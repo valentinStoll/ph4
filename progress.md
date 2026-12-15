@@ -40,6 +40,8 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Playwright browsers live in the repo: `PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers` (git-ignored; set in npm scripts). `~/Library/Caches` is not writable.
 - npm cache is `.npm-cache/` (see `.npmrc`). Network: only the npm registry and Playwright CDN.
 - Write temp files under `$TMPDIR` or `.shots/`, never `/tmp`. No `rm -rf` (denied); use `rm -r` on specific paths inside the repo if needed.
+- In the sandboxed single-process Chromium, redirects (301) served via route interception are not followed (follow-up request bypasses the route → ERR_NAME_NOT_RESOLVED). Always link with trailing slashes; tests check redirects via `fileForPathname` directly.
+- Viewports are defined once in `scripts/viewports.mjs`; `shoot.mjs` clears `.shots/<id>/` before shooting.
 - Do not `git commit`; the orchestrator commits after verifier PASS.
 
 ## Notes for later tasks (from verifier/reviewer)

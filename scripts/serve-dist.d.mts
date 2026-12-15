@@ -4,7 +4,8 @@ export const ORIGIN: string;
 export const SINGLE_PROCESS_CHROMIUM: boolean;
 export const CHROMIUM_ARGS: string[];
 export function basePath(): string;
-export function fileForPathname(pathname: string, distDir?: string): string | null;
+export type PathnameMatch = { file: string; redirect?: never } | { redirect: string; file?: never };
+export function fileForPathname(pathname: string, distDir?: string): PathnameMatch | null;
 export function serveDist(
   context: BrowserContext,
   options?: { distDir?: string; origin?: string },

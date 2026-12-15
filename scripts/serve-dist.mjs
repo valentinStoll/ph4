@@ -53,25 +53,32 @@ function isFile(path) {
   return existsSync(path) && statSync(path).isFile();
 }
 
-/** Maps a URL pathname to a file inside dist, or null when missing. */
+/**
+ * Maps a URL pathname to `{ file }` inside dist, to `{ redirect }` (the
+ * slashed pathname) for a directory requested without trailing slash, as
+ * GitHub Pages does, or to null when missing or malformed.
+ */
 export function fileForPathname(pathname, distDir = 'dist') {
   const root = resolveDistDir(distDir);
   const base = basePath();
-  let path = decodeURIComponent(pathname);
+  let path;
+  try {
+    path = decodeURIComponent(pathname);
+  } catch (error) {
+    if (error instanceof URIError) return null;
+    throw error;
+  }
   if (base !== '/') {
-    if (path === base.slice(0, -1)) path = '/';
-    else if (path.startsWith(base)) path = path.slice(base.length - 1);
-    else return null;
+    if (path === base.slice(0, -1)) return { redirect: base };
+    if (!path.startsWith(base)) return null;
+    path = path.slice(base.length - 1);
   }
   const target = resolve(root, '.' + path);
   if (target !== root && !target.startsWith(root + sep)) return null;
-  if (path.endsWith('/')) {
-    const index = join(target, 'index.html');
-    return isFile(index) ? index : null;
-  }
-  if (isFile(target)) return target;
   const index = join(target, 'index.html');
-  return isFile(index) ? index : null;
+  if (path.endsWith('/')) return isFile(index) ? { file: index } : null;
+  if (isFile(target)) return { file: target };
+  return isFile(index) ? { redirect: `${pathname}/` } : null;
 }
 
 function contentTypeFor(file) {
@@ -89,10 +96,17 @@ export async function serveDist(context, { distDir = 'dist', origin = ORIGIN } =
   }
   const notFoundPage = join(root, '404.html');
   await context.route(`${origin}/**`, async (route) => {
-    const { pathname } = new URL(route.request().url());
-    const file = fileForPathname(pathname, distDir);
-    if (file) {
-      await route.fulfill({ status: 200, path: file, contentType: contentTypeFor(file) });
+    const url = new URL(route.request().url());
+    const match = fileForPathname(url.pathname, distDir);
+    if (match?.redirect) {
+      const location = new URL(match.redirect + url.search, url).href;
+      await route.fulfill({ status: 301, headers: { location } });
+    } else if (match?.file) {
+      await route.fulfill({
+        status: 200,
+        path: match.file,
+        contentType: contentTypeFor(match.file),
+      });
     } else if (isFile(notFoundPage)) {
       await route.fulfill({ status: 404, path: notFoundPage, contentType: CONTENT_TYPES['.html'] });
     } else {

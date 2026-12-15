@@ -1,5 +1,5 @@
 import { test, expect } from './fixtures';
-import { ORIGIN, discoverRoutes } from '../scripts/serve-dist.mjs';
+import { ORIGIN, basePath, discoverRoutes, fileForPathname } from '../scripts/serve-dist.mjs';
 
 const routes = discoverRoutes({ includeTest: true });
 const GOOGLE_FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
@@ -14,11 +14,13 @@ for (const route of routes) {
     // Anything not on the fake origin is aborted and recorded as a failure.
     await context.route(
       (url) => url.origin !== ORIGIN,
-      async (request) => {
-        externalRequests.push(request.request().url());
-        await request.abort();
+      async (route) => {
+        externalRequests.push(route.request().url());
+        await route.abort();
       },
     );
+    // Overlaps with externalRequests, kept for a clearer failure message when
+    // a page falls back to Google Fonts instead of the self-hosted files.
     const fontRequests: string[] = [];
     page.on('request', (request) => {
       const { hostname } = new URL(request.url());
@@ -34,3 +36,18 @@ for (const route of routes) {
     expect(externalRequests, 'requests outside the site').toEqual([]);
   });
 }
+
+test('directory path without trailing slash redirects to the slashed path', async ({ page }) => {
+  const base = basePath();
+  expect(fileForPathname(`${base}test/assets`)).toEqual({ redirect: `${base}test/assets/` });
+  const redirectResponse = page.waitForResponse((response) =>
+    response.url().endsWith(`${base}test/assets`),
+  );
+  // In the sandboxed single-process Chromium the redirected request bypasses
+  // route interception and fails to resolve the fake origin, so the navigation
+  // itself may reject; the 301 is what this test is about.
+  await page.goto(`${base}test/assets`).catch(() => null);
+  const response = await redirectResponse;
+  expect(response.status()).toBe(301);
+  expect(response.headers().location).toBe(`${ORIGIN}${base}test/assets/`);
+});

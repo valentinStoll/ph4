@@ -1,19 +1,10 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 import { CHROMIUM_ARGS, ORIGIN } from './scripts/serve-dist.mjs';
+import { VIEWPORTS } from './scripts/viewports.mjs';
 
 // No webServer: the sandbox forbids binding ports. tests/fixtures.ts serves
 // dist/ through request interception on the fake ORIGIN instead.
-const desktop = {
-  ...devices['Desktop Chrome'],
-  viewport: { width: 1280, height: 800 },
-};
-const mobile = {
-  ...devices['Desktop Chrome'],
-  viewport: { width: 390, height: 844 },
-  deviceScaleFactor: 2,
-  isMobile: true,
-  hasTouch: true,
-};
+const { desktop, mobile } = VIEWPORTS;
 
 export default defineConfig({
   testDir: 'tests',

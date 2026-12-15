@@ -1,4 +1,4 @@
-import { test as base, expect } from '@playwright/test';
+import { test as base, expect, type BrowserContextOptions } from '@playwright/test';
 import { SINGLE_PROCESS_CHROMIUM, serveDist } from '../scripts/serve-dist.mjs';
 
 // Every test context gets dist/ served on the fake origin (see playwright.config.ts).
@@ -27,13 +27,26 @@ const ownBrowserTest = base.extend({
       baseURL,
       locale,
       colorScheme,
+      reducedMotion,
+      forcedColors,
+      javaScriptEnabled,
+      timezoneId,
+      screen,
+      geolocation,
+      permissions,
+      offline,
+      extraHTTPHeaders,
+      ignoreHTTPSErrors,
+      bypassCSP,
+      acceptDownloads,
     },
     use,
   ) => {
     const browser = await playwright[browserName].launch(launchOptions);
     try {
-      const context = await browser.newContext({
-        ...contextOptions,
+      // Mirror Playwright's own context fixture: explicit options override
+      // contextOptions only when they are set.
+      const explicitOptions: BrowserContextOptions = {
         viewport,
         deviceScaleFactor,
         isMobile,
@@ -42,7 +55,23 @@ const ownBrowserTest = base.extend({
         baseURL,
         locale,
         colorScheme,
-      });
+        reducedMotion,
+        forcedColors,
+        javaScriptEnabled,
+        timezoneId,
+        screen,
+        geolocation,
+        permissions,
+        offline,
+        extraHTTPHeaders,
+        ignoreHTTPSErrors,
+        bypassCSP,
+        acceptDownloads,
+      };
+      const definedOptions = Object.fromEntries(
+        Object.entries(explicitOptions).filter(([, value]) => value !== undefined),
+      );
+      const context = await browser.newContext({ ...contextOptions, ...definedOptions });
       await serveDist(context);
       await use(context);
     } finally {
