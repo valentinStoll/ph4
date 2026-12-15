@@ -1,0 +1,94 @@
+---
+/**
+ * "Uhrzeit: Aus / Beispiel" toggle for the schedule bar (SPEC §6,
+ * Zeit-Runde5). Progressive enhancement: rendered `hidden` and revealed by
+ * the inline script; without JS the bar simply shows the dayparts.
+ * Sets `data-clock="off" | "example"` on every `[data-schedule]` on the page
+ * and keeps all clock toggles in sync (aria-pressed).
+ */
+const labelId = 'schedule-clock-label';
+---
+
+<div class="clock-toggle" data-schedule-clock-toggle hidden>
+  <span id={labelId} class="clock-toggle__label">
+    uhrzeit
+  </span>
+  <div class="clock-toggle__group" role="group" aria-labelledby={labelId}>
+    <button type="button" class="clock-toggle__button" data-clock-value="off" aria-pressed="true">
+      Aus
+    </button>
+    <button
+      type="button"
+      class="clock-toggle__button"
+      data-clock-value="example"
+      aria-pressed="false"
+    >
+      Beispiel
+    </button>
+  </div>
+</div>
+
+<script>
+  const toggles = document.querySelectorAll<HTMLElement>('[data-schedule-clock-toggle]');
+
+  function setClock(value: string) {
+    document.querySelectorAll<HTMLElement>('[data-schedule]').forEach((schedule) => {
+      schedule.dataset.clock = value;
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-clock-value]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.clockValue === value));
+    });
+  }
+
+  toggles.forEach((toggle) => {
+    toggle.hidden = false;
+    toggle.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('[data-clock-value]');
+      if (button?.dataset.clockValue) setClock(button.dataset.clockValue);
+    });
+  });
+</script>
+
+<style>
+  /* Segmented square toggle (Zeit-Runde5 controls). */
+  .clock-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .clock-toggle[hidden] {
+    display: none;
+  }
+
+  .clock-toggle__label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+
+  .clock-toggle__group {
+    display: flex;
+    border: var(--rule) solid var(--ink);
+  }
+
+  .clock-toggle__button {
+    height: 36px;
+    padding: 0 12px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .clock-toggle__button + .clock-toggle__button {
+    border-left: var(--rule) solid var(--ink);
+  }
+
+  .clock-toggle__button[aria-pressed='true'] {
+    background: var(--accent);
+    color: var(--paper);
+  }
+</style>

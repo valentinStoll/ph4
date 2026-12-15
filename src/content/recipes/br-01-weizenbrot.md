@@ -31,7 +31,8 @@ plans:
     schedule:
       start: { day: vorabend, clock: "21:00" }
       segments:
-        - { from: 0, to: 13, kind: starter, label: starter, duration: über nacht + morgens }
+        - { from: 0, to: 9, kind: starter, label: starter, duration: über nacht }
+        - { from: 9, to: 13, kind: starter, label: starter, duration: 3–4 h }
         - { from: 13, to: 14, kind: dough, label: autolyse, duration: 45 min }
         - { from: 14, to: 19, kind: dough, label: stockgare, duration: 4–6 h }
         - { from: 19, to: 20, kind: dough, label: formen, duration: 40 min }

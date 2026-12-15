@@ -12,7 +12,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 1.3 Layout shell
 ## Phase 2
 - [x] 2.1 MorphNav
-- [ ] 2.2 Schedule bar
+- [x] 2.2 Schedule bar
 - [ ] 2.3 Starter jar
 - [ ] 2.4 Oven-spring loaf
 - [ ] 2.5 Reveal motion
@@ -56,6 +56,8 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Focusable elements inside `overflow: hidden` need ≥10px room or the corners clip.
 - Favicons/OG files are linked from BaseLayout but only exist after 4.2.
 - 5.2: MorphNav (React, client:load) ships ~71 KB gzip JS on every page. If mobile perf < 90, consider `client:idle`, or `inert` on the page behind the open dialog (aria-modal hardening).
+- Polish (5.1): ScheduleBar mobile notes after a 2-line note drift ~12px below their tick; place each note from its own hour.
+- `src/content/` is authoritative; `content/recipes/` placeholders are the original handover and now differ (BR-01 starter segment split 0–9/9–13 as in the mockup; starter keys renamed).
 
 ## Assumptions
 (decisions taken because SPEC was silent; one line each)
@@ -97,9 +99,17 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 2.1: Hide on scroll from Motion6 c: translateY out over .4s `cubic-bezier(.65,0,.35,1)` after 120px scrolled, 6px jitter threshold; never while open or focused (Tab to the hidden pill brings it back). Reduced motion: no morph, no slide (instant).
 - 2.1: List order Starter (ST-00 → `/starter/`) then recipes by `order`, as in Motion4. Recipe href `/rezepte/<collection id>/` (e.g. `/rezepte/br-01-weizenbrot/`); 3.2 must use the same slug. Preview: loaf photo 220×165 (4:3) AVIF+WebP 1x/2x via `getImage`, decorative (`alt=""`, `aria-hidden`; the link names it); caption mono `code · plan label · plan duration` (starter: `ST-00 · 1:1:1`). The starter has no photo, so hovering it shows an empty concrete box; the panel opens on the first recipe photo. Preview hidden on mobile (≤767px).
 - 2.1: `scripts/shoot.mjs --open-nav` adds `<route>-nav-open.png` viewport shots with the panel open. tsconfig.json reformatted by Prettier (it failed `prettier --check`).
+- 2.2: Contract: `ScheduleBar` renders one root per plan, `[data-schedule][data-plan="<plan id>"]` (prop `hidden` sets the initial `hidden` attribute; 3.2 switches plans by toggling `hidden`). `data-clock="off|example"` on each root picks dayparts or example clock times; `ScheduleClockToggle` (vanilla inline script, rendered `hidden` until JS runs, buttons `[data-clock-value]` with `aria-pressed`) sets it on every `[data-schedule]` of the page. One toggle per page (fixed label id).
+- 2.2: Both orientations are in the markup, switched at 768px by CSS; the drawing is `aria-hidden`, the `<figure>` carries a visually hidden list of segments and notes with example day/clock times plus "danach: genießen".
+- 2.2: Fills as in Zeit-Runde5: starter = `repeating-linear-gradient(135deg, …)` hatch (SPEC "light diagonal hatch"; the mockup draws it this way), `cool` (auskühlen) = dither-light like the mockup's auskühlen segment (overrides the earlier "plain" note, since the mockup defines it). Chips white `#fff` per mockup, sit above the ticks (z-index).
+- 2.2: Geometry in src/lib/schedule.ts: dayparts nachts 22–6, morgens 6–11, mittags 11–14, nachmittags 14–18, abends 18–22 (from the mockup percentages); bands and day labels < 2.5 h unlabeled; chips only for segments ≥ 2 h; clock marks every full 3rd hour; days split at midnight from `start.day`.
+- 2.2: Daypart/clock labels use ink instead of mockup muted (muted on concrete is below AA). Mobile shows no day labels (Zeit-Mobil2 has none). Mobile notes flow in a column (each reserves the space to the next note) so wrapped notes push later ones down instead of overlapping; fixed −6px shift instead of the mockup's −40%.
+- 2.2: BR-01 "Über Nacht": the 0–13 h starter segment ("über nacht + morgens") was split into 0–9 "über nacht" and 9–13 "3–4 h" (as in the mockup and the existing step/tick at 9 h) because it was exactly as long as the fridge (13 h), violating "fridge clearly the biggest". The empty "An einem Tag" plan renders `zeitplan folgt · TODO(valentin)`.
+- 2.2: Legend (du/starter/teig/kühlschrank/ofen) from the mockups is part of ScheduleBar. Check page `/test/schedule/` (noindex, out of sitemap).
 
 ## Blocked
 (task, reason, what was tried)
 
 ## Questions for Valentin
 - MorphNav: the starter (ST-00) entry has no photo, so its preview shows an empty concrete box (like the Motion4 placeholder). Do you want a starter/jar photo for it?
+- BR-01 "An einem Tag": no schedule data exists, so the schedule bar shows "zeitplan folgt". Please add segments/ticks/notes for this plan.
