@@ -16,7 +16,7 @@ verifier subagent checks it (tests + screenshots vs. reference mockups) →
 on FAIL fix and re-verify (max 3 rounds, then mark BLOCKED with reason) →
 on PASS commit "feat(task-X.Y): …" and tick it in progress.md.
 After each phase run the reviewer subagent and fix its findings.
-Phase 2 tasks marked [P] may run in parallel in separate git worktrees, merge afterwards.
+Phase 2 tasks marked [P] may run in parallel in git worktrees under .worktrees/ (inside the repo; the sandbox blocks writes outside it), merge afterwards.
 Never deploy, never push to main, never invent personal texts (use TODO(valentin)).
 Done when every task is ticked or BLOCKED and REPORT.md is written.
 ```

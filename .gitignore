@@ -4,3 +4,4 @@ dist/
 .astro/
 content/rohmaterial-aus-chat.md
 .npm-cache/
+.worktrees/
