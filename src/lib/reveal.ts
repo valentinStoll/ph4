@@ -96,8 +96,12 @@ function bindReveal(element: HTMLElement): PageInitCleanup | void {
  */
 export function initReveal() {
   document.documentElement.setAttribute(REVEAL_READY_ATTRIBUTE, '');
-  document.addEventListener('astro:page-load', () =>
-    document.documentElement.setAttribute(REVEAL_READY_ATTRIBUTE, ''),
-  );
+  // The swap replaces <html>'s attributes (the head script does not run again):
+  // arm and mark ready again before the new page paints.
+  document.addEventListener('astro:after-swap', () => {
+    const root = document.documentElement;
+    if (!reducedMotion.matches) root.classList.add(REVEAL_ARMED_CLASS);
+    root.setAttribute(REVEAL_READY_ATTRIBUTE, '');
+  });
   onEachPageLoad('[data-reveal]', bindReveal);
 }

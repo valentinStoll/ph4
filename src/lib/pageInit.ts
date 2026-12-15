@@ -14,7 +14,7 @@ export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 /**
  * Marks an element as bound. The value lists the selectors (one per line)
- * whose init already ran on it, so several inits can share one element.
+ * (or names) whose init already ran on it, so several inits can share one element.
  */
 export const PAGE_INIT_ATTRIBUTE = 'data-page-init';
 
@@ -31,27 +31,29 @@ function setBoundSelectors(element: HTMLElement, selectors: string[]) {
 
 /**
  * Runs `init` for every element matching `selector`, now and on every
- * `astro:page-load`. Elements already bound for this selector are skipped.
+ * `astro:page-load`. Elements already bound for this `name` (defaults to the
+ * selector; pass one when two inits share a selector) are skipped.
  * Cleanups returned by `init` run before the next page swap; the element is
  * unmarked then, so a persisted element is bound again on the next page.
  */
 export function onEachPageLoad(
   selector: string,
   init: (element: HTMLElement) => PageInitCleanup | void,
+  name: string = selector,
 ) {
   const cleanups: PageInitCleanup[] = [];
 
   const bindAll = () => {
     document.querySelectorAll<HTMLElement>(selector).forEach((element) => {
       const bound = boundSelectors(element);
-      if (bound.includes(selector)) return;
-      setBoundSelectors(element, [...bound, selector]);
+      if (bound.includes(name)) return;
+      setBoundSelectors(element, [...bound, name]);
       const cleanup = init(element);
       cleanups.push(() => {
         cleanup?.();
         setBoundSelectors(
           element,
-          boundSelectors(element).filter((entry) => entry !== selector),
+          boundSelectors(element).filter((entry) => entry !== name),
         );
       });
     });

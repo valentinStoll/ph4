@@ -1,0 +1,21 @@
+/*
+ * Page transition (SPEC §7, port of Motion3-Seitenwechsel "a · blauer
+ * wischer"). The wipe itself is the fixed panel from src/lib/pageWipe.ts;
+ * the browser's own cross-fade of the root snapshot is switched off, so only
+ * the wipe is visible. Under reduced motion no panel is ever shown.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--accent);
+  pointer-events: none;
+  visibility: hidden;
+  transform: scaleX(0);
+}

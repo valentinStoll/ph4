@@ -22,7 +22,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 3.1b Above-the-fold sizing (priority fix, Valentin's feedback)
 - [x] 3.3 Mobile parts list bar
 - [x] 3.4 Starter page
-- [ ] 3.5 Page transition
+- [x] 3.5 Page transition
 ## Phase 4
 - [ ] 4.1 Recipe PDF
 - [ ] 4.2 Favicons and OG images
@@ -72,6 +72,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 5.1 polish: "+30-40 %" in BR-02 step text breaks before "%"; render numbers + % with a non-breaking space (typographic fix, not a content change).
 - Phase 3 review: `onEachPageLoad` binds per selector, so two calls with the same selector and different init functions skip the second silently; key by selector + init identity or document it.
 - 3.5: re-check the parts sheet flag (inline script using `document.currentScript`) after client-side navigation.
+- Phase 3 review: `onEachPageLoad` `name` parameter is unused by callers (keep and document, or drop). Page wipe restarts the cover from 0 when a new navigation starts mid-wipe (one-frame jump; cosmetic).
 
 ## Assumptions
 (decisions taken because SPEC was silent; one line each)
@@ -150,6 +151,8 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 3.3: `PartsSheet` = fixed black bar (56px + 2px rule + safe-area inset; `<button aria-haspopup=dialog aria-expanded aria-controls>`) + native `<dialog>` `showModal()` with a second PartsList (`idPrefix="sheet-parts"`), flat concrete sheet, flat ink scrim (35 %), slide .45s `--ease` via `data-state`; Esc (cancel event), close button ("schließen ↓" bar as in the mockup) and backdrop click close with the slide, instant under reduced motion; focus returns to the bar; `html.parts-sheet-open` locks scroll; sheet closes if the viewport grows past 767px. Swipe-down not built. Page padding: `body:has([data-parts-sheet='on'])` gets bar height + safe-area bottom padding on mobile, so the footer ends above the bar. The bar/close focus ring is the paper outline inset (`.focus-outline`), because viewfinder corners would clip at the screen edge. Count label `n zutaten` is updated by `recipeControls` (counts rows of the active variant; the sheet copy is a second table with the same `data-variant`).
 - 3.3: Existing recipe tests now scope to `.recipe-aside` (the page has two parts lists); the "andere menge" test is desktop/laptop only because on mobile the list is in the sheet (covered by tests/parts-sheet.spec.ts). `onEachPageLoad` keys by selector, so the sheet init binds on `[data-recipe][data-parts-sheet="on"]`. `shoot.mjs --open-parts` saves `<route>-parts-open.png` on mobile.
 - 3.4: the starter hero's right half is empty on desktop (the jar sits in its own row below, StarterJar reused unchanged); 5.1 may decide whether to move the jar into the hero.
+- 3.5: Wipe = fixed `.page-wipe` panel (child of `<html>`, survives Astro's swap) driven by `src/lib/pageWipe.ts`: cover 420ms on `astro:before-preparation` (the navigation loader waits for it), 80ms hold, uncover 420ms after `astro:page-load` (~920ms total, Motion3 curve and scaleX/origin keyframes); back navigation mirrors the direction. The browser's root cross-fade is disabled in `src/styles/transition.css`. Reduced motion: no panel, instant. MorphNav is NOT persisted (re-hydrated per page: closed, current props, no focus on a removed node); focus stays on body after navigation so the next Tab hits the skip link. Reveal re-arms in `astro:after-swap` (html attributes are replaced); the parts-sheet inline flag script re-runs on its own in the swapped body (tested). `onEachPageLoad` got an optional `name` (binding key, default selector) so two inits can share a selector. Mid-wipe frames: `.shots/3.5/frames/`.
+- 3.5: page wipe failsafe hides the panel after 6 s if the next page has not loaded (old page visible again until the swap). Acceptable for a static site.
 
 ## Blocked
 (task, reason, what was tried)
