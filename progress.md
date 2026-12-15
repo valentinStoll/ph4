@@ -18,7 +18,8 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 2.5 Reveal motion
 ## Phase 3
 - [x] 3.1 Home page
-- [ ] 3.2 Recipe page
+- [x] 3.2 Recipe page
+- [ ] 3.1b Above-the-fold sizing (priority fix, Valentin's feedback; after 3.2 because it also targets the recipe page)
 - [ ] 3.3 Mobile parts list bar
 - [ ] 3.4 Starter page
 - [ ] 3.5 Page transition
@@ -67,6 +68,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 5.2: if Lighthouse mobile performance < 95 or TBT > 100 ms, port MorphNav to a vanilla island via onEachPageLoad (saves ~67 KB gzip/page); first try client:idle.
 - New vanilla component scripts: bind through `onEachPageLoad(selector, init)` (src/lib/pageInit.ts) and return a cleanup; use `REDUCED_MOTION_QUERY` from there. Tests that click the MorphNav must wait for `astro-island:not([ssr])` first.
 - REPORT: on desktop the hover photo (mockup position right 230px) covers the end of long names, e.g. "SAUERTEIG-TO…". Faithful to the mockup; mention in REPORT.md.
+- 5.1 polish: hide the schedule clock toggle when the active plan has no schedule segments ("zeitplan folgt").
 
 ## Assumptions
 (decisions taken because SPEC was silent; one line each)
@@ -133,6 +135,13 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 3.1: Mobile follows Final-Mobil-Start: starter as full-bleed ink box (heading "Erst der Starter" 52px, intro from content, small static ASCII jar, StarterButton `onInk` "Zum Starter" with 35 % accent fill at rest, full fill on hover/focus); the desktop StarterJar block is `display: none` on mobile. The intro CTA and margin note stay on mobile (SPEC order), wordmark 43vw (mockup 168px) on mobile.
 - 3.1: Recipe rows (src/components/RecipeList.astro): code stencil (14px on mobile instead of the mockup's mono, SPEC wins), meta = first plan label + duration. Focus/hover corners sit on the name (`.viewfinder` span); the row link's own ::after corners are switched off. Desktop photo position as in the mockup (right 230px, overlapping the end of long names, above them). Mobile photo 4:3 (mockup 3:2, SPEC §2 wins), expands via grid-template-rows; centre row = IntersectionObserver band `-49% 0px -49% 0px`, closest row to the centre wins; mobile active row turns accent without corners (as in the mockup). The list bleeds into the page margin with `overflow-x: clip` because the hidden, scaled-up corners widened the page at 390px.
 - 3.1: "Was ich gelernt habe" uses the two-column style; questions are the recipe FAQ questions per tag, deduplicated (currently TODO placeholders); on mobile the two columns stack (mockup mixes them in one list with tags on the right). Column headers are `<h3>` with the Tag component labels ("ging schief" / "abkürzung", not "abkürzungen, die funktionieren").
+- 3.2: Recipe page `src/pages/rezepte/[slug].astro` (slug = collection id). All variants/plans are server-rendered with `data-variant`/`data-plan` (inactive `hidden`); `src/lib/recipeControls.ts` (via `onEachPageLoad('[data-recipe]')`) toggles them for the whole page root, rewrites `[data-amount]` cells and sets `aria-pressed`, so a second PartsList copy (3.3 sheet, own `idPrefix`) stays in sync. Controls carry `data-recipe-controls` and are `hidden` until the script runs (no JS: default variant/plan, no toggles, no "andere menge").
+- 3.2: Page title keeps the BaseLayout format `<Name> · pH4` (1.3) instead of "<Name> – pH4". Hero "Rezept als PDF" is a mono text link under the meta line (no mockup position); `/pdf/<slug>.pdf` 404s until 4.1. Schedule head shows only "zeiten nur als beispiel" (no "ca. x h arbeit" data) and the existing clock toggle below the heading.
+- 3.2: "andere menge" opens a panel in the parts list: factors 0,5× / 1× / 1,5× / 2× (square segments like the clock toggle); g/ml rounded half up to whole units, other units to one decimal (src/lib/scaling.ts). Bake-time hint is a generic rule of thumb marked "schätzung" (`BAKE_TIME_HINTS`, TODO(valentin) to check). Header stays "1 laib".
+- 3.2: Parts list footer shows `loaf.basket` as is ("gärkorb oval 30 cm"), not "für meinen …" (grammar differs per basket, e.g. "kastenform mit deckel"; matches the mobile mockup). Stand = `updated` frontmatter (new optional schema field) → git commit date of the file → build date, formatted `MM/JJJJ` (src/lib/recipeStand.ts).
+- 3.2: Name uses `hyphens: auto` (lang de) so "Weizenbrot" breaks as WEIZEN-BROT in the 5/12 column; line-height .9 (mockup .82) against umlaut collisions. Work plan: one `<tbody>` per run of consecutive same-phase steps with a `th scope=rowgroup`; on mobile the same table is restyled (phase heading line, duration below the text in ink instead of the mockup muted, since it sits on concrete). Mobile: code + meta in one line above the name (plan label dropped as in the mockup), aside stacked before the work plan, title block as 4 fields without objekt, crumb photo hidden (not in the mobile mockup), FAQ question in body type with the tag right. FAQ first entry open as in Final-Rezept; toggle hover tint rgba(accent,.12) from the mockup.
+- 3.2: Sticky aside test lengthens the work plan column in the test, because with the placeholder steps the aside is taller than the work plan and has no room to stick.
+- 3.2: A toggle group (Mehl or Plan) is not rendered when the recipe has only one option (BR-01: plan only; BR-05: mehl only).
 
 ## Blocked
 (task, reason, what was tried)
@@ -140,3 +149,4 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 ## Questions for Valentin
 - MorphNav: the starter (ST-00) entry has no photo, so its preview shows an empty concrete box (like the Motion4 placeholder). Do you want a starter/jar photo for it?
 - BR-01 "An einem Tag": no schedule data exists, so the schedule bar shows "zeitplan folgt". Please add segments/ticks/notes for this plan.
+- "andere menge": the bake-time hint per factor (`BAKE_TIME_HINTS` in src/lib/scaling.ts, e.g. "backzeit grob 10 min länger", labelled "schätzung") is generic wording I wrote. Please confirm or replace it.

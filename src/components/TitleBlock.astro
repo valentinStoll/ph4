@@ -1,0 +1,137 @@
+---
+/**
+ * Schriftfeld (title block, SPEC §5 item 4, Final-Rezept aside): objekt /
+ * blatt / plan / dauer / stand on millimetre paper. Plan and duration exist
+ * once per plan (`data-plan`, inactive ones `hidden`) and follow the plan
+ * toggle. Mobile (Final-Mobil-Rezept-Ganz): one row of four fields, the
+ * objekt field is left out (the name is the page heading right above).
+ */
+import type { RecipePlan } from '../lib/recipes';
+
+interface Props {
+  title: string;
+  code: string;
+  plans: RecipePlan[];
+  activePlan: string;
+  /** Formatted "stand" date, e.g. "12/2026". */
+  stand: string;
+  class?: string;
+}
+
+const { title, code, plans, activePlan, stand, class: extraClass } = Astro.props;
+---
+
+<dl class:list={['title-block', 'mm-paper', extraClass]} aria-label="Schriftfeld">
+  <div class="title-block__field title-block__field--object">
+    <dt>objekt</dt>
+    <dd class="title-block__object">{title}</dd>
+  </div>
+  <div class="title-block__field">
+    <dt>blatt</dt>
+    <dd>{code}</dd>
+  </div>
+  <div class="title-block__field">
+    <dt>plan</dt>
+    {plans.map((plan) => (
+      <dd class="title-block__lower" data-plan={plan.id} hidden={plan.id !== activePlan}>
+        {plan.label}
+      </dd>
+    ))}
+  </div>
+  <div class="title-block__field">
+    <dt>dauer</dt>
+    {plans.map((plan) => (
+      <dd class="title-block__lower" data-plan={plan.id} hidden={plan.id !== activePlan}>
+        {plan.duration}
+      </dd>
+    ))}
+  </div>
+  <div class="title-block__field">
+    <dt>stand</dt>
+    <dd>{stand}</dd>
+  </div>
+</dl>
+
+<style>
+  .title-block {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: var(--rule) solid var(--ink);
+  }
+
+  .title-block [hidden] {
+    display: none !important;
+  }
+
+  /* Inner rules: right border on the left column, bottom on the first rows. */
+  .title-block__field {
+    padding: 10px 12px;
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  .title-block__field:nth-child(even) {
+    border-right: var(--rule-thin) solid var(--ink);
+  }
+
+  .title-block__field:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .title-block__field--object {
+    grid-column: span 2;
+  }
+
+  dt {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .title-block__lower {
+    text-transform: lowercase;
+  }
+
+  .title-block__object {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 26px;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 767px) {
+    .title-block {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .title-block__field {
+      padding: 8px 10px;
+      border-bottom: 0;
+      border-right: var(--rule-thin) solid var(--ink);
+    }
+
+    .title-block__field:last-child {
+      border-right: 0;
+    }
+
+    .title-block__field--object {
+      display: none;
+    }
+
+    dt {
+      font-size: 8px;
+    }
+
+    dd {
+      font-size: 11px;
+    }
+  }
+</style>

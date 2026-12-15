@@ -1,0 +1,92 @@
+/**
+ * Client side of the recipe page (SPEC §5): flour/plan toggles and
+ * "andere menge" scaling, as progressive enhancement over server-rendered
+ * markup inside the `[data-recipe]` root:
+ * - `[data-variant]` / `[data-plan]` blocks: the inactive ones get `hidden`
+ *   (this includes ScheduleBar roots, which follow the same contract);
+ * - `[data-amount]` cells (with `data-unit`) are rewritten for the factor;
+ * - `[data-factor-hint]` shows the bake-time hint of the active factor;
+ * - buttons `[data-recipe-option="variant|plan|factor"][data-value]` set the
+ *   state and get `aria-pressed`;
+ * - `[data-scale-toggle]` opens its `aria-controls` panel;
+ * - `[data-recipe-controls]` are hidden in the markup and revealed here.
+ * Several copies of a control (e.g. the 3.3 mobile sheet) stay in sync
+ * because everything is applied to the whole root.
+ */
+import { formatAmount, scaleAmount } from './scaling';
+import type { PageInitCleanup } from './pageInit';
+
+type RecipeOption = 'variant' | 'plan' | 'factor';
+
+interface RecipeState {
+  variant: string;
+  plan: string;
+  factor: string;
+}
+
+function isRecipeOption(value: string | undefined): value is RecipeOption {
+  return value === 'variant' || value === 'plan' || value === 'factor';
+}
+
+function applyState(root: HTMLElement, state: RecipeState) {
+  root.querySelectorAll<HTMLElement>('[data-variant]').forEach((element) => {
+    element.hidden = element.dataset.variant !== state.variant;
+  });
+  root.querySelectorAll<HTMLElement>('[data-plan]').forEach((element) => {
+    element.hidden = element.dataset.plan !== state.plan;
+  });
+  root.querySelectorAll<HTMLElement>('[data-factor-hint]').forEach((element) => {
+    element.hidden = element.dataset.factorHint !== state.factor;
+  });
+  const factor = Number(state.factor);
+  root.querySelectorAll<HTMLElement>('[data-amount]').forEach((element) => {
+    const unit = element.dataset.unit ?? '';
+    element.textContent = formatAmount(
+      scaleAmount(Number(element.dataset.amount), unit, factor),
+      unit,
+    );
+  });
+  root.querySelectorAll<HTMLButtonElement>('[data-recipe-option]').forEach((button) => {
+    const option = button.dataset.recipeOption;
+    if (!isRecipeOption(option)) return;
+    button.setAttribute('aria-pressed', String(button.dataset.value === state[option]));
+  });
+  root.dataset.activeVariant = state.variant;
+  root.dataset.activePlan = state.plan;
+  root.dataset.activeFactor = state.factor;
+}
+
+/** Binds one recipe page root; returns the cleanup for onEachPageLoad. */
+export function initRecipeControls(root: HTMLElement): PageInitCleanup {
+  const state: RecipeState = {
+    variant: root.dataset.activeVariant ?? '',
+    plan: root.dataset.activePlan ?? '',
+    factor: '1',
+  };
+
+  const onClick = (event: MouseEvent) => {
+    const target = event.target as Element;
+    const optionButton = target.closest<HTMLButtonElement>('[data-recipe-option]');
+    const option = optionButton?.dataset.recipeOption;
+    if (optionButton && isRecipeOption(option) && optionButton.dataset.value) {
+      state[option] = optionButton.dataset.value;
+      applyState(root, state);
+      return;
+    }
+    const scaleToggle = target.closest<HTMLButtonElement>('[data-scale-toggle]');
+    if (scaleToggle) {
+      const panel = document.getElementById(scaleToggle.getAttribute('aria-controls') ?? '');
+      if (!panel) return;
+      const open = scaleToggle.getAttribute('aria-expanded') !== 'true';
+      scaleToggle.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    }
+  };
+
+  root.querySelectorAll<HTMLElement>('[data-recipe-controls]').forEach((control) => {
+    control.hidden = false;
+  });
+  applyState(root, state);
+  root.addEventListener('click', onClick);
+  return () => root.removeEventListener('click', onClick);
+}

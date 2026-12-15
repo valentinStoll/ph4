@@ -1,0 +1,151 @@
+---
+/**
+ * Mehl / Plan toggles (SPEC §5 item 3, Final-Rezept): square segments in a
+ * 2px ink frame, the active one accent filled with paper text. A group with
+ * a single option is left out; with no group left nothing renders.
+ *
+ * Buttons carry `data-recipe-option="variant|plan"` and `data-value`; the
+ * recipe page script sets `aria-pressed` and swaps the content. Rendered
+ * `hidden` (`data-recipe-controls`) and revealed by that script, so without
+ * JS the default variant and plan simply show.
+ */
+interface ToggleOption {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  variants: ToggleOption[];
+  plans: ToggleOption[];
+}
+
+const { variants, plans } = Astro.props;
+
+const groups = [
+  { option: 'variant', label: 'mehl', options: variants },
+  { option: 'plan', label: 'plan', options: plans },
+].filter((group) => group.options.length > 1);
+---
+
+{groups.length > 0 && (
+  <div class="recipe-toggles" data-recipe-controls hidden>
+    {groups.map((group) => (
+      <div class="recipe-toggles__group">
+        <span id={`toggle-${group.option}-label`} class="recipe-toggles__label">
+          {group.label}
+        </span>
+        <div
+          class="recipe-toggles__segments"
+          role="group"
+          aria-labelledby={`toggle-${group.option}-label`}
+        >
+          {group.options.map((option, index) => (
+            <button
+              type="button"
+              class="recipe-toggles__button"
+              data-recipe-option={group.option}
+              data-value={option.id}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+)}
+
+<style>
+  .recipe-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px 40px;
+    padding: 18px 0;
+    border-top: var(--rule) solid var(--ink);
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .recipe-toggles[hidden] {
+    display: none;
+  }
+
+  .recipe-toggles__group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .recipe-toggles__label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .recipe-toggles__segments {
+    display: flex;
+    border: var(--rule) solid var(--ink);
+  }
+
+  .recipe-toggles__button {
+    height: 44px;
+    padding: 0 16px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 20px;
+    line-height: 1;
+    text-transform: uppercase;
+    transition:
+      background-color var(--dur-fast),
+      color var(--dur-fast);
+  }
+
+  .recipe-toggles__button + .recipe-toggles__button {
+    border-left: var(--rule) solid var(--ink);
+  }
+
+  /* Final-Rezept `.seg button:hover`: faint accent tint. */
+  @media (hover: hover) {
+    .recipe-toggles__button:hover {
+      background-color: rgba(26, 53, 196, 0.12);
+    }
+  }
+
+  .recipe-toggles__button[aria-pressed='true'] {
+    background-color: var(--accent);
+    color: var(--paper);
+  }
+
+  /* Final-Mobil-Rezept-Ganz: stacked groups, full-width segments. */
+  @media (max-width: 767px) {
+    .recipe-toggles {
+      display: grid;
+      gap: 12px;
+      padding: 16px 0;
+      border: 0;
+    }
+
+    .recipe-toggles[hidden] {
+      display: none;
+    }
+
+    .recipe-toggles__group {
+      display: block;
+    }
+
+    .recipe-toggles__label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 9px;
+    }
+
+    .recipe-toggles__button {
+      flex: 1 1 auto;
+      height: 40px;
+      padding: 0 12px;
+      font-size: 17px;
+    }
+  }
+</style>

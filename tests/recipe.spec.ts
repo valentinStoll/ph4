@@ -1,0 +1,280 @@
+import AxeBuilder from '@axe-core/playwright';
+import { readFileSync, readdirSync } from 'node:fs';
+import type { Page } from '@playwright/test';
+import { test, expect } from './fixtures';
+import { basePath } from '../scripts/serve-dist.mjs';
+
+// Recipe page (task 3.2): BR-01 in detail, smoke checks for every recipe.
+const RECIPES_DIR = 'src/content/recipes';
+const RECIPE_IDS = readdirSync(RECIPES_DIR)
+  .filter((file) => file.endsWith('.md'))
+  .map((file) => file.replace(/\.md$/, ''));
+const recipePath = (id: string) => `${basePath()}rezepte/${id}/`;
+const BR01 = 'br-01-weizenbrot';
+/** BR-05 is the recipe with two flour variants. */
+const BR05 = 'br-05-sauerteig-toast';
+
+interface Ingredient {
+  amount: number;
+  unit: string;
+  name: string;
+}
+
+/** Ingredients per variant id, read from the recipe frontmatter (flow-map lines). */
+function ingredientsByVariant(id: string): Map<string, Ingredient[]> {
+  const source = readFileSync(`${RECIPES_DIR}/${id}.md`, 'utf8');
+  const block = source.slice(source.indexOf('\nvariants:'), source.indexOf('\nplans:'));
+  const variants = new Map<string, Ingredient[]>();
+  for (const chunk of block.split(/^\s+- id: /m).slice(1)) {
+    const ingredients = [
+      ...chunk.matchAll(/\{ amount: ([\d.]+), unit: (\w+), name: "?([^"}]+?)"? \}/g),
+    ].map((match) => ({ amount: Number(match[1]), unit: match[2], name: match[3] }));
+    variants.set(chunk.split(/\s/)[0], ingredients);
+  }
+  return variants;
+}
+
+/** Expected display: grams rounded half up, German decimal comma otherwise. */
+function expectedAmount({ amount, unit }: Ingredient, factor: number): string {
+  const scaled =
+    unit === 'g' || unit === 'ml'
+      ? Math.round(amount * factor)
+      : Math.round(amount * factor * 10) / 10;
+  return `${String(scaled).replace('.', ',')} ${unit}`;
+}
+
+const partsRows = (page: Page) => page.locator('.parts-list__table:not([hidden]) tbody tr');
+
+async function visibleAmounts(page: Page): Promise<string[]> {
+  return partsRows(page).locator('.parts-list__amount').allTextContents();
+}
+
+async function openPage(page: Page, id: string) {
+  await page.goto(recipePath(id));
+  await page.evaluate(() => document.fonts.ready);
+}
+
+/** Marks the window; a reload or navigation drops the marker. */
+async function markWindow(page: Page) {
+  await page.evaluate(() => ((window as unknown as { __recipeMarker: number }).__recipeMarker = 1));
+}
+
+async function expectSameDocument(page: Page, url: string) {
+  expect(page.url()).toBe(url);
+  expect(
+    await page.evaluate(() => (window as unknown as { __recipeMarker?: number }).__recipeMarker),
+  ).toBe(1);
+}
+
+test.describe('BR-01', () => {
+  test.beforeEach(async ({ page }) => openPage(page, BR01));
+
+  test('hero, SEO and order of sections', async ({ page }) => {
+    await expect(page).toHaveTitle('Weizenbrot · pH4');
+    await expect(page.locator('h1')).toHaveText('Weizenbrot');
+    await expect(page.locator('.recipe-hero__code')).toHaveText('BR-01');
+    await expect(page.locator('.recipe-hero__meta > span:not([hidden])')).toHaveText(
+      'Über Nacht · ca. 24 h · 1 laib',
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      new RegExp(`/og/${BR01}\\.png$`),
+    );
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      'content',
+      'TODO(valentin): ein Satz',
+    );
+    await expect(page.locator('a', { hasText: 'Rezept als PDF' })).toHaveAttribute(
+      'href',
+      `${basePath()}pdf/${BR01}.pdf`,
+    );
+    const hero = page.locator('.recipe-hero__img');
+    await expect(hero).toHaveAttribute('loading', 'eager');
+    await expect(hero).toHaveAttribute('fetchpriority', 'high');
+    await expect(page.locator('.recipe-hero source[type="image/avif"]')).toHaveCount(1);
+    await expect(page.locator('[data-dimension-label]')).toHaveText('30 × 20 cm');
+    await expect(page.locator('.recipe-aside__crumb-img')).toHaveAttribute('loading', 'lazy');
+
+    const headings = await page.locator('main h2').allTextContents();
+    expect(headings.map((text) => text.trim())).toEqual([
+      'Stückliste',
+      'Arbeitsplan',
+      'Beispiel-Zeitplan',
+      'Was ich gelernt habe',
+    ]);
+  });
+
+  test('parts list, title block and work plan show the content data', async ({ page }) => {
+    const [ingredients] = [...ingredientsByVariant(BR01).values()];
+    await expect(partsRows(page)).toHaveCount(ingredients.length);
+    expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, 1)));
+    await expect(page.locator('.parts-list__foot')).toContainText('gärkorb oval 30 cm');
+    await expect(page.locator('.title-block')).toContainText(/stand\s*\d{2}\/\d{4}/);
+
+    const workPlan = page.locator('.work-plan__table:not([hidden])');
+    await expect(workPlan.locator('.work-plan__number').first()).toHaveText('010');
+    // Mittags has two consecutive steps: one row header spanning both.
+    await expect(workPlan.locator('.work-plan__phase', { hasText: /^Mittags$/ })).toHaveAttribute(
+      'rowspan',
+      '2',
+    );
+    await expect(workPlan.locator('.work-plan__note')).toHaveCount(1);
+    await expect(page.locator('.work-plan__closing')).toHaveText(
+      'Geh nach dem Teig, nicht nach der Uhr.',
+    );
+  });
+
+  test('plan toggle swaps meta, steps, title block and schedule without reload', async ({
+    page,
+  }) => {
+    const url = page.url();
+    await markWindow(page);
+    const overnight = page.getByRole('button', { name: 'Über Nacht' });
+    const oneDay = page.getByRole('button', { name: 'An einem Tag' });
+    await expect(overnight).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-schedule][data-plan="nacht"]')).toBeVisible();
+
+    await oneDay.click();
+    await expect(oneDay).toHaveAttribute('aria-pressed', 'true');
+    await expect(overnight).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('.recipe-hero__meta > span:not([hidden])')).toHaveText(
+      'An einem Tag · ca. 12 h · 1 laib',
+    );
+    await expect(page.locator('.work-plan__table[data-plan="tag"]')).toBeVisible();
+    await expect(page.locator('.work-plan__table[data-plan="nacht"]')).toBeHidden();
+    await expect(page.locator('[data-schedule][data-plan="tag"]')).toBeVisible();
+    await expect(page.locator('[data-schedule][data-plan="nacht"]')).toBeHidden();
+    await expect(page.locator('.title-block')).toContainText('ca. 12 h');
+    // Amounts do not depend on the plan.
+    const [ingredients] = [...ingredientsByVariant(BR01).values()];
+    expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, 1)));
+
+    await overnight.click();
+    await expect(page.locator('.work-plan__table[data-plan="nacht"]')).toBeVisible();
+    await expectSameDocument(page, url);
+  });
+
+  test('andere menge scales all amounts (0.5×, 1.5×, 2×) with a bake-time estimate', async ({
+    page,
+  }) => {
+    const url = page.url();
+    await markWindow(page);
+    const [ingredients] = [...ingredientsByVariant(BR01).values()];
+    const toggle = page.getByRole('button', { name: 'andere menge' });
+    await expect(page.locator('[data-scale-panel]')).toBeHidden();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('[data-scale-panel]')).toBeVisible();
+
+    for (const [label, factor] of [
+      ['0,5×', 0.5],
+      ['1,5×', 1.5],
+      ['2×', 2],
+      ['1×', 1],
+    ] as const) {
+      await page.getByRole('button', { name: label, exact: true }).click();
+      await expect(page.getByRole('button', { name: label, exact: true })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, factor)));
+      await expect(page.locator('.parts-list__hint')).toContainText('schätzung');
+    }
+    // Spot checks of the half-up rounding: 365 × 0.5 = 182.5 → 183, 225 × 1.5 = 337.5 → 338.
+    await page.getByRole('button', { name: '0,5×', exact: true }).click();
+    expect(await visibleAmounts(page)).toContain('183 g');
+    await page.getByRole('button', { name: '1,5×', exact: true }).click();
+    expect(await visibleAmounts(page)).toContain('338 g');
+    await expect(page.locator('.parts-list__hint')).toContainText('länger');
+    await expectSameDocument(page, url);
+  });
+
+  test('FAQ opens and closes with the keyboard', async ({ page }) => {
+    const entries = page.locator('.recipe-faq__entry');
+    const second = entries.nth(1);
+    await expect(entries.first()).toHaveAttribute('open', '');
+    await expect(second).not.toHaveAttribute('open', '');
+    await second.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(second).toHaveAttribute('open', '');
+    await expect(second.locator('.recipe-faq__plus')).toHaveCSS('transform', /matrix/);
+    await page.keyboard.press('Space');
+    await expect(second).not.toHaveAttribute('open', '');
+  });
+
+  test('desktop: the aside stays in view while the work plan scrolls', async ({
+    page,
+  }, testInfo) => {
+    test.skip(!testInfo.project.name.startsWith('desktop'), 'desktop only');
+    const aside = page.locator('.recipe-aside');
+    await expect(aside).toHaveCSS('position', 'sticky');
+    // Placeholder steps are shorter than the aside: lengthen the work plan
+    // column so there is room to stick.
+    await page.locator('.recipe-work').evaluate((work) => (work.style.minHeight = '3000px'));
+    const start = (await aside.boundingBox())!;
+    for (const offset of [400, 1200, 2000]) {
+      await page.evaluate((y) => window.scrollTo(0, y), start.y + offset);
+      await expect.poll(async () => Math.round((await aside.boundingBox())!.y)).toBe(24);
+    }
+  });
+});
+
+test('BR-05: flour toggle swaps the parts list and keeps the scale factor', async ({ page }) => {
+  await openPage(page, BR05);
+  const url = page.url();
+  await markWindow(page);
+  const variants = ingredientsByVariant(BR05);
+  const [standard, wholegrain] = [...variants.values()];
+  expect(variants.size).toBe(2);
+
+  await page.getByRole('button', { name: 'andere menge' }).click();
+  await page.getByRole('button', { name: '1,5×', exact: true }).click();
+  expect(await visibleAmounts(page)).toEqual(standard.map((i) => expectedAmount(i, 1.5)));
+
+  await page.getByRole('button', { name: 'Dinkelvollkorn' }).click();
+  await expect(page.getByRole('button', { name: 'Dinkelvollkorn' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  expect(await visibleAmounts(page)).toEqual(wholegrain.map((i) => expectedAmount(i, 1.5)));
+  await expect(partsRows(page).locator('.parts-list__name')).toHaveText(
+    wholegrain.map((i) => i.name),
+  );
+
+  await page.getByRole('button', { name: 'Standard' }).click();
+  expect(await visibleAmounts(page)).toEqual(standard.map((i) => expectedAmount(i, 1.5)));
+  await expectSameDocument(page, url);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('default variant and plan show, toggles stay hidden', async ({ page }) => {
+    await page.goto(recipePath(BR05));
+    await expect(page.locator('.recipe-toggles')).toBeHidden();
+    await expect(page.locator('[data-scale-toggle]')).toBeHidden();
+    await expect(page.locator('.parts-list__table[data-variant="standard"]')).toBeVisible();
+    await expect(page.locator('.parts-list__table[data-variant="dinkelvollkorn"]')).toBeHidden();
+  });
+});
+
+for (const id of RECIPE_IDS) {
+  test(`smoke ${id}: renders, no overflow, no axe violations`, async ({ page }) => {
+    await openPage(page, id);
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(partsRows(page).first()).toBeVisible();
+    await expect(page.locator('.work-plan__table:not([hidden])')).toHaveCount(1);
+    // Single-option groups are not rendered.
+    const source = readFileSync(`${RECIPES_DIR}/${id}.md`, 'utf8');
+    const planCount = (source.split('plans:')[1].match(/^\s+- id: /gm) ?? []).length;
+    await expect(page.getByRole('group', { name: 'plan' })).toHaveCount(planCount > 1 ? 1 : 0);
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations.map((violation) => violation.id)).toEqual([]);
+  });
+}

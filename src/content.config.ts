@@ -141,6 +141,8 @@ const recipeSchema = z.object({
   title: z.string().min(1),
   subtitle: z.string().min(1),
   order: z.number().int().nonnegative(),
+  // Optional "stand" date (YYYY-MM-DD); falls back to the git commit date.
+  updated: z.coerce.date().optional(),
   loaf: z.object({
     lengthCm: z.number().positive(),
     widthCm: z.number().positive(),

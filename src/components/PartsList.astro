@@ -1,0 +1,273 @@
+---
+/**
+ * Stückliste (SPEC §5 item 4, Final-Rezept aside): black header bar,
+ * millimetre paper body, numbered rows pos · amount · ingredient, footer
+ * with the basket and the "andere menge" control.
+ *
+ * Every variant is rendered (`data-variant`, inactive ones `hidden`); the
+ * recipe page script switches variants, scales `[data-amount]` and shows the
+ * matching `[data-factor-hint]`. Several copies may live on one page (task
+ * 3.3 puts one into the mobile sheet): pass a unique `idPrefix` per copy;
+ * the script keeps all copies in sync.
+ *
+ * Without JS the default variant at standard size shows and the
+ * "andere menge" control stays hidden.
+ */
+import type { RecipeVariant } from '../lib/recipes';
+import { BAKE_TIME_HINTS, SCALE_FACTORS, formatAmount, formatFactor } from '../lib/scaling';
+
+interface Props {
+  variants: RecipeVariant[];
+  /** Id of the initially shown variant. */
+  activeVariant: string;
+  /** Standard size, e.g. "gärkorb oval 30 cm" (loaf.basket). */
+  basket: string;
+  /** Prefix for element ids; unique per copy on the page. */
+  idPrefix?: string;
+  class?: string;
+}
+
+const { variants, activeVariant, basket, idPrefix = 'parts', class: extraClass } = Astro.props;
+const titleId = `${idPrefix}-title`;
+const scalePanelId = `${idPrefix}-scale`;
+const position = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<section class:list={['parts-list', 'mm-paper', extraClass]} aria-labelledby={titleId}>
+  <div class="parts-list__head">
+    <h2 id={titleId} class="parts-list__title">
+      Stückliste
+    </h2>
+    <span class="parts-list__yield">1 laib</span>
+  </div>
+
+  {variants.map((variant) => (
+    <table
+      class="parts-list__table"
+      data-variant={variant.id}
+      hidden={variant.id !== activeVariant}
+    >
+      <caption class="visually-hidden">Zutaten {variant.label}</caption>
+      <thead class="visually-hidden">
+        <tr>
+          <th scope="col">Pos.</th>
+          <th scope="col">Menge</th>
+          <th scope="col">Zutat</th>
+        </tr>
+      </thead>
+      <tbody>
+        {variant.ingredients.map((ingredient, index) => (
+          <tr>
+            <td class="parts-list__pos">{position(index)}</td>
+            <td
+              class="parts-list__amount"
+              data-amount={ingredient.amount}
+              data-unit={ingredient.unit}
+            >
+              {formatAmount(ingredient.amount, ingredient.unit)}
+            </td>
+            <td class="parts-list__name">{ingredient.name}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ))}
+
+  <div class="parts-list__foot">
+    <span>{basket}</span>
+    <button
+      type="button"
+      class="parts-list__scale-toggle"
+      aria-expanded="false"
+      aria-controls={scalePanelId}
+      data-scale-toggle
+      data-recipe-controls
+      hidden
+    >
+      andere menge
+    </button>
+  </div>
+
+  <div id={scalePanelId} class="parts-list__scale" data-scale-panel hidden>
+    <div class="parts-list__factors" role="group" aria-label="Menge">
+      {SCALE_FACTORS.map((factor) => (
+        <button
+          type="button"
+          class="parts-list__factor"
+          data-recipe-option="factor"
+          data-value={factor}
+          aria-pressed={factor === 1 ? 'true' : 'false'}
+        >
+          {formatFactor(factor)}
+        </button>
+      ))}
+    </div>
+    <p class="parts-list__hint" aria-live="polite">
+      {SCALE_FACTORS.map((factor) => (
+        <span data-factor-hint={factor} hidden={factor !== 1}>
+          {BAKE_TIME_HINTS[factor]}
+        </span>
+      ))}
+      <span> · schätzung</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  /* Final-Rezept: 2px ink frame, black header, rows with 1px rules. */
+  .parts-list {
+    border: var(--rule) solid var(--ink);
+  }
+
+  .parts-list [hidden] {
+    display: none !important;
+  }
+
+  .parts-list__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-xs);
+    padding: 12px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .parts-list__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 30px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .parts-list__yield,
+  .parts-list__foot,
+  .parts-list__hint {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .parts-list__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .parts-list__table td {
+    padding: 10px 12px;
+    border-top: var(--rule-thin) solid rgba(17, 17, 17, 0.25);
+    vertical-align: baseline;
+  }
+
+  .parts-list__pos {
+    width: 1%;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .parts-list__amount {
+    width: 1%;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .parts-list__name {
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  .parts-list__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-xs);
+    padding: 12px;
+    border-top: var(--rule-thin) solid rgba(17, 17, 17, 0.25);
+  }
+
+  /* SPEC §5: accent link "andere menge". */
+  .parts-list__scale-toggle {
+    flex: none;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .parts-list__scale-toggle[aria-expanded='true'] {
+    text-decoration-thickness: 2px;
+  }
+
+  .parts-list__scale {
+    display: grid;
+    gap: 10px;
+    padding: 0 12px 14px;
+  }
+
+  /* Square segments like the recipe toggles, small (ScheduleClockToggle size). */
+  .parts-list__factors {
+    display: flex;
+    justify-self: start;
+    border: var(--rule) solid var(--ink);
+  }
+
+  .parts-list__factor {
+    height: 36px;
+    padding: 0 12px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 16px;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .parts-list__factor + .parts-list__factor {
+    border-left: var(--rule) solid var(--ink);
+  }
+
+  .parts-list__factor[aria-pressed='true'] {
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  @media (max-width: 767px) {
+    .parts-list__head {
+      padding: 10px 12px;
+    }
+
+    .parts-list__title {
+      font-size: 24px;
+    }
+
+    .parts-list__yield,
+    .parts-list__foot {
+      font-size: 9px;
+    }
+
+    .parts-list__table td {
+      padding: 9px 12px;
+      border-top-color: var(--ink);
+    }
+
+    .parts-list__pos {
+      font-size: 9px;
+    }
+
+    .parts-list__amount {
+      font-size: 12px;
+    }
+
+    .parts-list__name {
+      font-size: 16px;
+    }
+
+    .parts-list__foot {
+      padding: 10px 12px;
+      border-top-color: var(--ink);
+    }
+  }
+</style>

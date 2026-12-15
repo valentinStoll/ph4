@@ -1,0 +1,416 @@
+---
+/**
+ * Recipe page (SPEC §5; Final-Rezept desktop, Final-Mobil-Rezept-Ganz
+ * mobile). Order: hero, Mehl/Plan toggles, parts list + title block + crumb
+ * (sticky aside) next to the work plan, Beispiel-Zeitplan, FAQ.
+ *
+ * All variants and plans are server-rendered; inactive ones are `hidden`
+ * and src/lib/recipeControls.ts swaps them without reload. Mobile shows the
+ * aside stacked before the work plan (SPEC fallback; the bottom sheet comes
+ * in task 3.3).
+ */
+import type { GetStaticPaths } from 'astro';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Reveal from '../../components/Reveal.astro';
+import DimensionLine from '../../components/DimensionLine.astro';
+import RecipeToggles from '../../components/RecipeToggles.astro';
+import PartsList from '../../components/PartsList.astro';
+import TitleBlock from '../../components/TitleBlock.astro';
+import WorkPlan from '../../components/WorkPlan.astro';
+import ScheduleBar from '../../components/ScheduleBar.astro';
+import ScheduleClockToggle from '../../components/ScheduleClockToggle.astro';
+import RecipeFaq from '../../components/RecipeFaq.astro';
+import { getSortedRecipes, type RecipeEntry } from '../../lib/recipes';
+import { resolvePhoto } from '../../lib/photos';
+import { formatStand, recipeStandDate } from '../../lib/recipeStand';
+import { formatNumber } from '../../lib/scaling';
+import { withBase } from '../../lib/url';
+
+export const getStaticPaths = (async () => {
+  const recipes = await getSortedRecipes();
+  return recipes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  entry: RecipeEntry;
+}
+
+const { entry } = Astro.props;
+const recipe = entry.data;
+const slug = entry.id;
+const defaultVariant = recipe.variants[0];
+const defaultPlan = recipe.plans[0];
+const stand = formatStand(recipeStandDate(entry));
+const length = formatNumber(recipe.loaf.lengthCm);
+const width = formatNumber(recipe.loaf.widthCm);
+const pdfHref = withBase(`/pdf/${slug}.pdf`);
+---
+
+<BaseLayout title={recipe.title} description={recipe.subtitle} ogImage={`/og/${slug}.png`}>
+  <div
+    class="page recipe"
+    data-recipe
+    data-active-variant={defaultVariant.id}
+    data-active-plan={defaultPlan.id}
+  >
+    <section class="recipe-hero" aria-labelledby="recipe-title">
+      <div class="recipe-hero__text">
+        <span class="recipe-hero__code">{recipe.code}</span>
+        <Reveal as="h1" trigger="load" id="recipe-title" class="recipe-hero__name">
+          {recipe.title}
+        </Reveal>
+        <p class="recipe-hero__subtitle">{recipe.subtitle}</p>
+        <p class="recipe-hero__meta">
+          {recipe.plans.map((plan) => (
+            <span data-plan={plan.id} hidden={plan.id !== defaultPlan.id}>
+              <span class="recipe-hero__plan-label">{plan.label} · </span>
+              {plan.duration} · 1 laib
+            </span>
+          ))}
+        </p>
+        <a class="recipe-hero__pdf" href={pdfHref}>
+          Rezept als PDF
+        </a>
+      </div>
+      <figure class="recipe-hero__photo">
+        <Picture
+          src={resolvePhoto(recipe.photos.loaf)}
+          formats={['avif', 'webp']}
+          widths={[480, 720, 960, 1440]}
+          sizes="(max-width: 767px) calc(100vw - 36px), min(56vw, 740px)"
+          width={960}
+          height={720}
+          alt={`${recipe.title}, der ganze Laib`}
+          loading="eager"
+          fetchpriority="high"
+          class="recipe-hero__img"
+        />
+        <DimensionLine
+          label={`${length} × ${width} cm`}
+          srLabel={`Laib etwa ${length} cm lang und ${width} cm breit`}
+          offsetBottom={22}
+          size="s"
+        />
+      </figure>
+    </section>
+
+    <RecipeToggles variants={recipe.variants} plans={recipe.plans} />
+
+    <div class="recipe-body">
+      <aside class="recipe-aside" aria-label="Stückliste und Schriftfeld">
+        <PartsList
+          variants={recipe.variants}
+          activeVariant={defaultVariant.id}
+          basket={recipe.loaf.basket}
+        />
+        <TitleBlock
+          title={recipe.title}
+          code={recipe.code}
+          plans={recipe.plans}
+          activePlan={defaultPlan.id}
+          stand={stand}
+          class="recipe-aside__title-block"
+        />
+        <figure class="recipe-aside__crumb">
+          <Picture
+            src={resolvePhoto(recipe.photos.crumb)}
+            formats={['avif', 'webp']}
+            widths={[400, 800]}
+            sizes="(max-width: 767px) calc(100vw - 36px), 380px"
+            width={400}
+            height={300}
+            alt={`Anschnitt von ${recipe.title}`}
+            loading="lazy"
+            decoding="async"
+            class="recipe-aside__crumb-img"
+          />
+          <figcaption class="recipe-aside__caption">so sieht die krume aus</figcaption>
+        </figure>
+      </aside>
+
+      <section class="recipe-work" aria-labelledby="arbeitsplan">
+        <Reveal as="h2" id="arbeitsplan" class="recipe-heading">
+          Arbeitsplan
+        </Reveal>
+        <WorkPlan plans={recipe.plans} activePlan={defaultPlan.id} />
+      </section>
+    </div>
+
+    <section class="recipe-schedule" aria-labelledby="zeitplan">
+      <div class="recipe-schedule__head">
+        <Reveal as="h2" id="zeitplan" class="recipe-heading">
+          Beispiel-Zeitplan
+        </Reveal>
+        <span class="recipe-schedule__hint">zeiten nur als beispiel</span>
+      </div>
+      <ScheduleClockToggle />
+      <div class="recipe-schedule__bars">
+        {recipe.plans.map((plan) => (
+          <ScheduleBar plan={plan} hidden={plan.id !== defaultPlan.id} />
+        ))}
+      </div>
+    </section>
+
+    <RecipeFaq entries={recipe.faq} />
+  </div>
+</BaseLayout>
+
+<script>
+  import { onEachPageLoad } from '../../lib/pageInit';
+  import { initRecipeControls } from '../../lib/recipeControls';
+
+  onEachPageLoad('[data-recipe]', initRecipeControls);
+</script>
+
+<style>
+  .recipe [hidden] {
+    display: none !important;
+  }
+
+  /* Hero (Final-Rezept: 5fr / 7fr, gap 48px, bottom-aligned). */
+  .recipe-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--grid-gutter);
+    align-items: end;
+    padding: 56px 0 48px;
+  }
+
+  .recipe-hero__code {
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Multi-line Display: line-height .9 keeps umlaut dots off the line above. */
+  .recipe :global(.recipe-hero__name) {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(96px, 10vw, 150px);
+    line-height: 0.9;
+    text-transform: uppercase;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .recipe-hero__subtitle {
+    max-width: 34ch;
+    margin-top: 22px;
+    font-size: 20px;
+    line-height: 1.45;
+  }
+
+  .recipe-hero__meta {
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    text-transform: lowercase;
+  }
+
+  .recipe-hero__pdf {
+    display: inline-block;
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    text-transform: lowercase;
+    text-underline-offset: 2px;
+  }
+
+  .recipe-hero__photo {
+    position: relative;
+    padding-bottom: 56px;
+  }
+
+  .recipe-hero__photo :global(.recipe-hero__img),
+  .recipe-aside__crumb :global(.recipe-aside__crumb-img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  /* Body: sticky aside 4/12, work plan 8/12 (Final-Rezept, gap 56px). */
+  .recipe-body {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 56px;
+    align-items: start;
+    margin-top: 56px;
+  }
+
+  .recipe-aside {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .recipe-aside__crumb {
+    margin-top: 8px;
+  }
+
+  .recipe-aside__caption {
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .recipe :global(.recipe-heading) {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .recipe-work :global(.recipe-heading) {
+    margin-bottom: 18px;
+  }
+
+  /* Beispiel-Zeitplan. */
+  .recipe-schedule {
+    margin-top: var(--space-2xl);
+  }
+
+  .recipe-schedule__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-s);
+    margin-bottom: 6px;
+  }
+
+  .recipe-schedule__hint {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+
+  .recipe-schedule__bars {
+    margin-top: 16px;
+  }
+
+  .recipe :global(.recipe-faq) {
+    padding: var(--space-2xl) 0 var(--space-xl);
+  }
+
+  /* Mobile (Final-Mobil-Rezept-Ganz): one column, code + meta line on top. */
+  @media (max-width: 767px) {
+    .recipe-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding: 8px 0 0;
+    }
+
+    .recipe-hero__text {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas:
+        'code meta'
+        'name name'
+        'subtitle subtitle'
+        'pdf pdf';
+      column-gap: 8px;
+      align-items: baseline;
+    }
+
+    .recipe-hero__code {
+      grid-area: code;
+      font-size: 14px;
+    }
+
+    .recipe-hero__meta {
+      grid-area: meta;
+      margin: 0;
+      font-size: 10px;
+    }
+
+    .recipe-hero__plan-label {
+      display: none;
+    }
+
+    .recipe-hero__meta > span::before {
+      content: '· ';
+    }
+
+    .recipe :global(.recipe-hero__name) {
+      grid-area: name;
+      margin: 8px 0 10px;
+      font-size: 64px;
+    }
+
+    .recipe-hero__subtitle {
+      grid-area: subtitle;
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    .recipe-hero__pdf {
+      grid-area: pdf;
+      justify-self: start;
+      margin: 0 0 16px;
+      font-size: 10px;
+    }
+
+    .recipe-hero__photo {
+      padding-bottom: 48px;
+    }
+
+    .recipe-body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 34px;
+      margin-top: 8px;
+    }
+
+    .recipe-aside {
+      position: static;
+      gap: 0;
+    }
+
+    .recipe-aside :global(.recipe-aside__title-block) {
+      border-top: 0;
+    }
+
+    /* Not in the mobile mockup. */
+    .recipe-aside__crumb {
+      display: none;
+    }
+
+    .recipe :global(.recipe-heading) {
+      font-size: 34px;
+      line-height: 0.9;
+    }
+
+    .recipe-work :global(.recipe-heading) {
+      margin-bottom: 0;
+    }
+
+    .recipe-schedule {
+      margin-top: 34px;
+    }
+
+    .recipe-schedule__head {
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .recipe-schedule__hint {
+      font-size: 9px;
+    }
+
+    .recipe :global(.recipe-faq) {
+      padding: 34px 0 36px;
+    }
+  }
+</style>

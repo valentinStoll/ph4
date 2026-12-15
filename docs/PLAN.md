@@ -35,6 +35,8 @@ Legend: **[P]** = can run in parallel with other [P] tasks of the same phase (se
 ## Phase 3 – Pages
 - **3.1 Home page** per SPEC §4. Recipe rows from the collection, hover photo, mobile active row by scroll position.
   ✔ Visual compare with `reference/mockups/Final-Start.dc.html` and `Final-Mobil-Start.dc.html`.
+- **3.1b Above-the-fold sizing** (priority fix from Valentin's feedback). Target viewport laptop 1512×860 (14" MacBook minus browser chrome), added as Playwright project "laptop" in `scripts/viewports.mjs` and used by `shoot.mjs` and the tests. Scale sizes down proportionally (wordmark, recipe title, hero photo, spacing) with clamp() using vh/vw so large screens still get large type; keep design, hierarchy, proportions; do not remove or reorder elements.
+  ✔ At 1512×860 without scrolling: home shows the "pH4" wordmark, the complete oven-spring loaf incl. dimension line, and the CTA "Zuerst: Starter füttern"; recipe page BR-01 shows heading, photo, toggles and the headings of Stückliste and Arbeitsplan. Asserted in Playwright via bounding boxes (bottom ≤ viewport height). 1280×800 and 390×844 not worse; mobile first screen shows at least wordmark + loaf. SPEC §4/§5 updated with the new sizes and the above-the-fold rule.
 - **3.2 Recipe page** per SPEC §5: hero, flour/plan toggles (swap amounts and steps client-side), parts list, title block, work plan, schedule, FAQ, "andere menge" scaling.
   ✔ Visual compare with `Final-Rezept` and `Final-Mobil-Rezept-Ganz`; toggles change content without reload; scaling 0.5×/1.5× correct.
 - **3.3 Mobile parts list bar** (bottom sheet) + fallback stacked mode behind a flag.
