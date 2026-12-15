@@ -4,7 +4,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 
 ## Phase 0
 - [x] 0.1 Scaffold
-- [ ] 0.2 Assets and fonts
+- [x] 0.2 Assets and fonts
 - [ ] 0.3 Test harness
 ## Phase 1
 - [ ] 1.1 Tokens and base CSS
@@ -45,6 +45,9 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 (decisions taken because SPEC was silent; one line each)
 - 0.1: npm scripts set `ASTRO_TELEMETRY_DISABLED=1` because Astro telemetry writes to `~/Library/Preferences` (blocked by the sandbox).
 - 0.1: `site`/`base` come from env `PH4_SITE` (default `https://example.org`) and `PH4_BASE` (default `/`); `trailingSlash: 'always'`.
+- 0.2: Fonts via @fontsource static packages (latin + latin-ext, weights per SPEC only); Rock Salt ships no latin-ext subset, so latin only. Imports must omit `.css` (package `exports` map `./*` → `./*.css`).
+- 0.2: Photos duplicated byte-identical into `src/assets/photos/` for `astro:assets`; `public/photos/` stays as-is for plain URLs.
+- 0.2: Internal check page lives at `/test/assets/` (noindex, filtered out of the sitemap); remove or keep before deploy is decided in 4.4/5.x.
 
 ## Blocked
 (task, reason, what was tried)

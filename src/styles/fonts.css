@@ -1,0 +1,32 @@
+/*
+ * Self-hosted fonts (SPEC §1 "Type"). Single source for every layout.
+ * Only latin + latin-ext subsets and only the weights the spec uses.
+ * All @fontsource faces ship with `font-display: swap`.
+ */
+
+/* Wordmark, giant headline, codes */
+@import '@fontsource/big-shoulders-stencil-display/latin-900';
+@import '@fontsource/big-shoulders-stencil-display/latin-ext-900';
+
+/* Recipe names, section headings, buttons, toggles */
+@import '@fontsource/big-shoulders-display/latin-900';
+@import '@fontsource/big-shoulders-display/latin-ext-900';
+
+/* Body and step text; italic 400 for the closing line on recipe pages */
+@import '@fontsource/schibsted-grotesk/latin-400';
+@import '@fontsource/schibsted-grotesk/latin-ext-400';
+@import '@fontsource/schibsted-grotesk/latin-500';
+@import '@fontsource/schibsted-grotesk/latin-ext-500';
+@import '@fontsource/schibsted-grotesk/latin-400-italic';
+@import '@fontsource/schibsted-grotesk/latin-ext-400-italic';
+
+/* Numbers, durations, labels, meta lines */
+@import '@fontsource/martian-mono/latin-400';
+@import '@fontsource/martian-mono/latin-ext-400';
+
+/* Margin notes (Rock Salt has no latin-ext subset) */
+@import '@fontsource/rock-salt/latin-400';
+
+/* PDF body only */
+@import '@fontsource/caveat/latin-500';
+@import '@fontsource/caveat/latin-ext-500';

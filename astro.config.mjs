@@ -13,5 +13,9 @@ export default defineConfig({
   base,
   output: 'static',
   trailingSlash: 'always',
-  integrations: [react(), sitemap()],
+  integrations: [
+    react(),
+    // Internal check pages under /test/ stay out of the sitemap.
+    sitemap({ filter: (page) => !new URL(page).pathname.includes('/test/') }),
+  ],
 });
