@@ -113,11 +113,20 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
           class="recipe-aside__parts"
         />
         <TitleBlock
-          title={recipe.title}
-          code={recipe.code}
-          plans={recipe.plans}
+          fields={[
+            { label: 'objekt', value: recipe.title, object: true, hideOnMobile: true },
+            { label: 'blatt', value: recipe.code },
+            {
+              label: 'plan',
+              perPlan: Object.fromEntries(recipe.plans.map((plan) => [plan.id, plan.label])),
+            },
+            {
+              label: 'dauer',
+              perPlan: Object.fromEntries(recipe.plans.map((plan) => [plan.id, plan.duration])),
+            },
+            { label: 'stand', value: stand },
+          ]}
           activePlan={defaultPlan.id}
-          stand={stand}
           class="recipe-aside__title-block"
         />
         <figure class="recipe-aside__crumb">

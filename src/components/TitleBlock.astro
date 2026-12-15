@@ -1,55 +1,58 @@
 ---
 /**
- * Schriftfeld (title block, SPEC §5 item 4, Final-Rezept aside): objekt /
- * blatt / plan / dauer / stand on millimetre paper. Plan and duration exist
- * once per plan (`data-plan`, inactive ones `hidden`) and follow the plan
- * toggle. Mobile (Final-Mobil-Rezept-Ganz): one row of four fields, the
- * objekt field is left out (the name is the page heading right above).
+ * Schriftfeld (title block, SPEC §5 item 4, Final-Rezept aside): a grid of
+ * label/value fields on millimetre paper. A field has either a plain `value`
+ * or `perPlan` values (one `dd` per plan id, inactive ones `hidden`, following
+ * the plan toggle via `data-plan`). Mobile (Final-Mobil-Rezept-Ganz): one row
+ * of fields; `hideOnMobile` fields (the object name, already the page heading
+ * right above) are left out.
  */
-import type { RecipePlan } from '../lib/recipes';
+export interface TitleBlockField {
+  label: string;
+  value?: string;
+  /** Values keyed by plan id; the active plan's one is visible. */
+  perPlan?: Record<string, string>;
+  /** Large display type spanning both columns (the object name). */
+  object?: boolean;
+  /** Render the value lowercase. */
+  lower?: boolean;
+  hideOnMobile?: boolean;
+}
 
 interface Props {
-  title: string;
-  code: string;
-  plans: RecipePlan[];
-  activePlan: string;
-  /** Formatted "stand" date, e.g. "12/2026". */
-  stand: string;
+  fields: TitleBlockField[];
+  activePlan?: string;
   class?: string;
 }
 
-const { title, code, plans, activePlan, stand, class: extraClass } = Astro.props;
+const { fields, activePlan, class: extraClass } = Astro.props;
 ---
 
 <dl class:list={['title-block', 'mm-paper', extraClass]} aria-label="Schriftfeld">
-  <div class="title-block__field title-block__field--object">
-    <dt>objekt</dt>
-    <dd class="title-block__object">{title}</dd>
-  </div>
-  <div class="title-block__field">
-    <dt>blatt</dt>
-    <dd>{code}</dd>
-  </div>
-  <div class="title-block__field">
-    <dt>plan</dt>
-    {plans.map((plan) => (
-      <dd class="title-block__lower" data-plan={plan.id} hidden={plan.id !== activePlan}>
-        {plan.label}
-      </dd>
-    ))}
-  </div>
-  <div class="title-block__field">
-    <dt>dauer</dt>
-    {plans.map((plan) => (
-      <dd class="title-block__lower" data-plan={plan.id} hidden={plan.id !== activePlan}>
-        {plan.duration}
-      </dd>
-    ))}
-  </div>
-  <div class="title-block__field">
-    <dt>stand</dt>
-    <dd>{stand}</dd>
-  </div>
+  {fields.map((field) => (
+    <div
+      class:list={[
+        'title-block__field',
+        {
+          'title-block__field--object': field.object,
+          'title-block__field--hide-mobile': field.hideOnMobile,
+        },
+      ]}
+    >
+      <dt>{field.label}</dt>
+      {field.perPlan ? (
+        Object.entries(field.perPlan).map(([planId, value]) => (
+          <dd class="title-block__lower" data-plan={planId} hidden={planId !== activePlan}>
+            {value}
+          </dd>
+        ))
+      ) : (
+        <dd class:list={{ 'title-block__object': field.object, 'title-block__lower': field.lower }}>
+          {field.value}
+        </dd>
+      )}
+    </div>
+  ))}
 </dl>
 
 <style>
@@ -109,7 +112,9 @@ const { title, code, plans, activePlan, stand, class: extraClass } = Astro.props
 
   @media (max-width: 767px) {
     .title-block {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-auto-columns: minmax(0, 1fr);
     }
 
     .title-block__field {
@@ -122,7 +127,7 @@ const { title, code, plans, activePlan, stand, class: extraClass } = Astro.props
       border-right: 0;
     }
 
-    .title-block__field--object {
+    .title-block__field--hide-mobile {
       display: none;
     }
 

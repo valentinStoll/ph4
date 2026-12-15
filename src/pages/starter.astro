@@ -1,0 +1,229 @@
+---
+/**
+ * Starter page (SPEC §9: "same layout family" as the recipe page, own fields;
+ * no dedicated mockup). Order: hero (code, name, subtitle, mono meta line),
+ * animated StarterJar with the rhythm rows instead of a photo, then a
+ * two-column body like the recipe page: aside "Fütterung" + Schriftfeld next
+ * to the (still empty) Arbeitsplan. The content has no feeding steps, amounts
+ * or FAQ yet, so the plan is a TODO(valentin) placeholder and no FAQ renders.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Reveal from '../components/Reveal.astro';
+import StarterJar from '../components/StarterJar.astro';
+import TitleBlock from '../components/TitleBlock.astro';
+import Button from '../components/Button.astro';
+import { getStarter } from '../lib/recipes';
+import { withBase } from '../lib/url';
+
+const starter = (await getStarter()).data;
+const recipesHref = withBase('/#rezepte');
+---
+
+<BaseLayout title={starter.title} description={starter.subtitle}>
+  <div class="page starter-page">
+    <section class="starter-hero" aria-labelledby="starter-title">
+      <span class="starter-hero__code">{starter.code}</span>
+      <Reveal as="h1" trigger="load" id="starter-title" class="starter-hero__name">
+        {starter.title}
+      </Reveal>
+      <p class="starter-hero__subtitle">{starter.subtitle}</p>
+      <p class="starter-hero__meta">
+        {starter.feeding.ratio} · {starter.feeding.schedule}
+      </p>
+    </section>
+
+    <StarterJar stages={starter.jarStages} class="starter-page__jar">
+      <p class="starter-page__intro">{starter.intro}</p>
+      <Fragment slot="note">die = striche sind mein gummiband.</Fragment>
+    </StarterJar>
+
+    <div class="starter-body">
+      <aside class="starter-aside" aria-label="Fütterung und Schriftfeld">
+        <section aria-labelledby="fuetterung">
+          <h2 id="fuetterung" class="starter-aside__title">
+            Fütterung
+          </h2>
+          <dl class="starter-feed">
+            <div class="starter-feed__row">
+              <dt>verhältnis</dt>
+              <dd>{starter.feeding.ratio}</dd>
+            </div>
+            <div class="starter-feed__row">
+              <dt>mehl</dt>
+              <dd>{starter.flour}</dd>
+            </div>
+            <div class="starter-feed__row">
+              <dt>rhythmus</dt>
+              <dd>{starter.feeding.schedule}</dd>
+            </div>
+          </dl>
+        </section>
+        <TitleBlock
+          fields={[
+            { label: 'objekt', value: starter.title, object: true, hideOnMobile: true },
+            { label: 'blatt', value: starter.code },
+            { label: 'mehl', value: starter.flour, lower: true },
+          ]}
+        />
+      </aside>
+
+      <section class="starter-work" aria-labelledby="fuettern">
+        <Reveal as="h2" id="fuettern" class="starter-work__heading">
+          So füttere ich ihn
+        </Reveal>
+        <p class="starter-work__todo">TODO(valentin): Arbeitsschritte zum Füttern</p>
+      </section>
+    </div>
+
+    <div class="starter-back">
+      <Button href={recipesHref} variant="frame" size="small">
+        Zu allen Rezepten
+      </Button>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Hero: sized by the viewport height like the recipe hero, so hero and the
+   * top of the jar stay above the fold at 1512×860 (SPEC §5). */
+  .starter-hero {
+    padding: clamp(24px, 3.3vh, 56px) 0 clamp(16px, 2.5vh, 32px);
+  }
+
+  .starter-hero__code {
+    display: block;
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .starter-page :global(.starter-hero__name) {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(72px, min(10vw, 14vh), 150px);
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .starter-hero__subtitle {
+    max-width: 34ch;
+    margin-top: clamp(10px, 2vh, 22px);
+    font-size: 20px;
+    line-height: 1.45;
+  }
+
+  .starter-hero__meta {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    text-transform: lowercase;
+  }
+
+  .starter-page__intro {
+    max-width: 40ch;
+    margin-bottom: var(--space-s);
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  .starter-body {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 56px;
+    align-items: start;
+    margin-top: clamp(32px, 6vh, 64px);
+  }
+
+  .starter-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .starter-aside__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 34px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .starter-feed {
+    margin: 12px 0 0;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .starter-feed__row {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  .starter-feed dt {
+    flex: 0 0 96px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink);
+  }
+
+  .starter-feed dd {
+    margin: 0;
+    text-transform: lowercase;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .starter-page :global(.starter-work__heading) {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .starter-work__todo {
+    margin-top: 18px;
+    padding: 16px 0;
+    border-top: var(--rule) solid var(--ink);
+    border-bottom: var(--rule-thin) solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .starter-back {
+    padding: var(--space-xl) 0;
+  }
+
+  @media (max-width: 767px) {
+    .starter-hero {
+      padding: 8px 0 var(--space-s);
+    }
+
+    .starter-page :global(.starter-hero__name) {
+      font-size: 64px;
+    }
+
+    .starter-hero__subtitle {
+      font-size: 16px;
+    }
+
+    .starter-body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 34px;
+      margin-top: 34px;
+    }
+
+    .starter-page :global(.starter-work__heading) {
+      font-size: 34px;
+      line-height: 0.9;
+    }
+  }
+</style>

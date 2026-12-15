@@ -21,7 +21,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 3.2 Recipe page
 - [x] 3.1b Above-the-fold sizing (priority fix, Valentin's feedback)
 - [x] 3.3 Mobile parts list bar
-- [ ] 3.4 Starter page
+- [x] 3.4 Starter page
 - [ ] 3.5 Page transition
 ## Phase 4
 - [ ] 4.1 Recipe PDF
@@ -149,6 +149,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 3.3: `PARTS_LIST_MOBILE_MODE` (`'sheet' | 'stacked'`, src/config.ts, default `sheet`) is read at build time in the recipe page. `stacked`: no bar/dialog/flag script rendered, current stacked layout (verified manually: 0 `data-parts-bar` in dist). `sheet`: an inline script right inside the recipe root sets `data-parts-sheet="on"` while parsing (no layout jump); only then CSS (mobile ≤767px) hides the stacked parts list and shows the bar, so without JS the stacked list stays and no bar shows. The Schriftfeld stays stacked (takes the top rule when the list is hidden), unlike the mockup's sheet which also repeats it.
 - 3.3: `PartsSheet` = fixed black bar (56px + 2px rule + safe-area inset; `<button aria-haspopup=dialog aria-expanded aria-controls>`) + native `<dialog>` `showModal()` with a second PartsList (`idPrefix="sheet-parts"`), flat concrete sheet, flat ink scrim (35 %), slide .45s `--ease` via `data-state`; Esc (cancel event), close button ("schließen ↓" bar as in the mockup) and backdrop click close with the slide, instant under reduced motion; focus returns to the bar; `html.parts-sheet-open` locks scroll; sheet closes if the viewport grows past 767px. Swipe-down not built. Page padding: `body:has([data-parts-sheet='on'])` gets bar height + safe-area bottom padding on mobile, so the footer ends above the bar. The bar/close focus ring is the paper outline inset (`.focus-outline`), because viewfinder corners would clip at the screen edge. Count label `n zutaten` is updated by `recipeControls` (counts rows of the active variant; the sheet copy is a second table with the same `data-variant`).
 - 3.3: Existing recipe tests now scope to `.recipe-aside` (the page has two parts lists); the "andere menge" test is desktop/laptop only because on mobile the list is in the sheet (covered by tests/parts-sheet.spec.ts). `onEachPageLoad` keys by selector, so the sheet init binds on `[data-recipe][data-parts-sheet="on"]`. `shoot.mjs --open-parts` saves `<route>-parts-open.png` on mobile.
+- 3.4: the starter hero's right half is empty on desktop (the jar sits in its own row below, StarterJar reused unchanged); 5.1 may decide whether to move the jar into the hero.
 
 ## Blocked
 (task, reason, what was tried)
@@ -158,3 +159,4 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - BR-01 "An einem Tag": no schedule data exists, so the schedule bar shows "zeitplan folgt". Please add segments/ticks/notes for this plan.
 - Mobile bar label: SPEC has the open question "Stückliste" vs "Zutaten · Stückliste". Built as "Stückliste · n zutaten ↑" (SPEC/mockup). Would you prefer "Zutaten · Stückliste"?
 - "andere menge": the bake-time hint per factor (`BAKE_TIME_HINTS` in src/lib/scaling.ts, e.g. "backzeit grob 10 min länger", labelled "schätzung") is generic wording I wrote. Please confirm or replace it.
+- 3.4: No starter mockup; `src/pages/starter.astro` composed from the recipe family: hero (code, title, subtitle, mono meta line, sized like the recipe hero), StarterJar (full, with note and rhythm rows, intro in its text slot) instead of a photo, then 4/8 body: aside "Fütterung" (definition list verhältnis/mehl/rhythmus from content, no invented amounts) + small own Schriftfeld (objekt/blatt/verhältnis; TitleBlock not reused because it requires recipe plans, no "stand") next to a "So füttere ich ihn" section with a `TODO(valentin)` placeholder (content has no feeding steps). No FAQ (content has none). "Zu allen Rezepten" frame button links to `/#rezepte`. Note text "die = striche sind mein gummiband." reused from home (the same jar caption).

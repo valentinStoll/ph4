@@ -1,0 +1,77 @@
+import AxeBuilder from '@axe-core/playwright';
+import { readFileSync } from 'node:fs';
+import { test, expect } from './fixtures';
+import { basePath } from '../scripts/serve-dist.mjs';
+
+// Starter page (task 3.4): /starter/, same layout family as the recipe page.
+const PATH = `${basePath()}starter/`;
+const source = readFileSync('src/content/starter/st-00-starter.md', 'utf8');
+const field = (key: string) => source.match(new RegExp(`^${key}: "?([^"\\n]+)"?$`, 'm'))![1];
+
+test.beforeEach(async ({ page }) => {
+  await page.goto(PATH);
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.scrollTo(0, 0));
+});
+
+test('renders code, title and the three rhythm rows from content', async ({ page }) => {
+  await expect(page).toHaveTitle('Starter · pH4');
+  await expect(page.locator('.starter-hero__code')).toHaveText(field('code'));
+  await expect(page.locator('h1')).toContainText(field('title'));
+  const labels = [...source.matchAll(/label: "?([^",}]+)"?,/g)].map((m) => m[1].trim());
+  expect(labels).toHaveLength(3);
+  const rows = page.locator('.starter-jar__stage');
+  await expect(rows).toHaveCount(3);
+  for (const [index, label] of labels.entries()) {
+    await expect(rows.nth(index)).toContainText(label);
+  }
+});
+
+test('jar animates, or stays static under reduced motion', async ({ page }, testInfo) => {
+  const jar = page.locator('[data-starter-jar]');
+  const reduced = testInfo.project.name.includes('reduced');
+  await expect(jar).toHaveAttribute('data-running', String(!reduced));
+  if (!reduced) {
+    const first = await jar.locator('[data-starter-jar-art]').textContent();
+    await expect
+      .poll(async () => jar.locator('[data-starter-jar-art]').textContent(), { timeout: 3000 })
+      .not.toBe(first);
+  }
+});
+
+test('hero and the whole jar art are in the first screen (laptop, desktop)', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name.startsWith('mobile'), 'desktop rule');
+  const viewport = page.viewportSize()!;
+  const heroBox = (await page.locator('.starter-hero').boundingBox())!;
+  expect(heroBox.y + heroBox.height).toBeLessThanOrEqual(viewport.height);
+  const jarBox = (await page.locator('[data-starter-jar-art]').boundingBox())!;
+  expect(jarBox.y + jarBox.height).toBeLessThanOrEqual(viewport.height);
+});
+
+test('no horizontal overflow, no axe violations', async ({ page }) => {
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(results.violations.map((violation) => violation.id)).toEqual([]);
+});
+
+test('links to /starter/ resolve and back link points to the recipe list', async ({ page }) => {
+  await page.goto(basePath());
+  const hrefs = await page
+    .locator('a[href$="/starter/"]')
+    .evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
+  expect(hrefs.length).toBeGreaterThan(0);
+  for (const href of hrefs) {
+    const response = await page.goto(href);
+    expect(response?.status(), href).toBe(200);
+  }
+  await page.goto(PATH);
+  await expect(page.getByRole('link', { name: 'Zu allen Rezepten' })).toHaveAttribute(
+    'href',
+    /#rezepte$/,
+  );
+});
