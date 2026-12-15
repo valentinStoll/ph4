@@ -1,8 +1,10 @@
 // Full-page screenshots of every built route for desktop/laptop/mobile, normal and
-// reduced motion. Usage: node scripts/shoot.mjs <task-id> [--routes=/,/x/] [--include-test] [--open-nav]
+// reduced motion. Usage: node scripts/shoot.mjs <task-id> [--routes=/,/x/] [--include-test] [--open-nav] [--open-parts]
 // Output: .shots/<task-id>/<viewport>[-reduced]/<route-slug>.png
 // --open-nav also saves a viewport shot with the MorphNav panel open
 // (<route-slug>-nav-open.png) on pages that have the nav.
+// --open-parts also saves a viewport shot with the mobile parts sheet open
+// (<route-slug>-parts-open.png) where the bottom bar is visible.
 // The task folder is cleared first. Exits non-zero if any route failed.
 import { mkdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -18,7 +20,7 @@ const { CHROMIUM_ARGS, ORIGIN, basePath, serveDist, discoverRoutes, routeSlug } 
 const { VIEWPORTS } = await import('./viewports.mjs');
 
 const USAGE =
-  'Usage: node scripts/shoot.mjs <task-id> [--routes=/,/x/] [--include-test] [--open-nav]';
+  'Usage: node scripts/shoot.mjs <task-id> [--routes=/,/x/] [--include-test] [--open-nav] [--open-parts]';
 const args = process.argv.slice(2);
 const taskId = args.find((arg) => !arg.startsWith('--'));
 if (!taskId) {
@@ -31,6 +33,7 @@ if (!/^[\w.-]+$/.test(taskId) || taskId.startsWith('..')) {
 }
 const includeTest = args.includes('--include-test');
 const openNav = args.includes('--open-nav');
+const openParts = args.includes('--open-parts');
 const routesArg = args.find((arg) => arg.startsWith('--routes='));
 // Explicit routes are site paths ("/", "/rezepte/x/"); prefix them with the
 // base path like discovered routes.
@@ -110,6 +113,15 @@ for (const [name, contextOptions] of Object.entries(VIEWPORTS)) {
             await page.screenshot({ path: navFile });
             shots++;
             console.log(`shot ${variant} ${route} (nav open) -> ${navFile}`);
+          }
+          const partsBar = page.locator('[data-parts-bar]');
+          if (openParts && (await partsBar.isVisible())) {
+            await partsBar.click();
+            await page.waitForTimeout(reduced ? SETTLE_REDUCED_MS : NAV_SETTLE_MS);
+            const partsFile = join(outDir, `${routeSlug(route)}-parts-open.png`);
+            await page.screenshot({ path: partsFile });
+            shots++;
+            console.log(`shot ${variant} ${route} (parts sheet open) -> ${partsFile}`);
           }
         } catch (error) {
           failures.push(`${variant} ${route}: ${error.message}`);

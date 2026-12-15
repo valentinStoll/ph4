@@ -43,7 +43,8 @@ function expectedAmount({ amount, unit }: Ingredient, factor: number): string {
   return `${String(scaled).replace('.', ',')} ${unit}`;
 }
 
-const partsRows = (page: Page) => page.locator('.parts-list__table:not([hidden]) tbody tr');
+const partsRows = (page: Page) =>
+  page.locator('.recipe-aside .parts-list__table:not([hidden]) tbody tr');
 
 async function visibleAmounts(page: Page): Promise<string[]> {
   return partsRows(page).locator('.parts-list__amount').allTextContents();
@@ -95,7 +96,7 @@ test.describe('BR-01', () => {
     await expect(page.locator('[data-dimension-label]')).toHaveText('30 × 20 cm');
     await expect(page.locator('.recipe-aside__crumb-img')).toHaveAttribute('loading', 'lazy');
 
-    const headings = await page.locator('main h2').allTextContents();
+    const headings = await page.locator('main h2:not(dialog h2)').allTextContents();
     expect(headings.map((text) => text.trim())).toEqual([
       'Stückliste',
       'Arbeitsplan',
@@ -108,7 +109,9 @@ test.describe('BR-01', () => {
     const [ingredients] = [...ingredientsByVariant(BR01).values()];
     await expect(partsRows(page)).toHaveCount(ingredients.length);
     expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, 1)));
-    await expect(page.locator('.parts-list__foot')).toContainText('gärkorb oval 30 cm');
+    await expect(page.locator('.recipe-aside .parts-list__foot')).toContainText(
+      'gärkorb oval 30 cm',
+    );
     await expect(page.locator('.title-block')).toContainText(/stand\s*\d{2}\/\d{4}/);
 
     const workPlan = page.locator('.work-plan__table:not([hidden])');
@@ -156,15 +159,17 @@ test.describe('BR-01', () => {
 
   test('andere menge scales all amounts (0.5×, 1.5×, 2×) with a bake-time estimate', async ({
     page,
-  }) => {
+  }, testInfo) => {
+    // On mobile the list lives in the bottom sheet (tests/parts-sheet.spec.ts).
+    test.skip(testInfo.project.name.startsWith('mobile'), 'desktop and laptop only');
     const url = page.url();
     await markWindow(page);
     const [ingredients] = [...ingredientsByVariant(BR01).values()];
     const toggle = page.getByRole('button', { name: 'andere menge' });
-    await expect(page.locator('[data-scale-panel]')).toBeHidden();
+    await expect(page.locator('.recipe-aside [data-scale-panel]')).toBeHidden();
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('[data-scale-panel]')).toBeVisible();
+    await expect(page.locator('.recipe-aside [data-scale-panel]')).toBeVisible();
 
     for (const [label, factor] of [
       ['0,5×', 0.5],
@@ -178,14 +183,14 @@ test.describe('BR-01', () => {
         'true',
       );
       expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, factor)));
-      await expect(page.locator('.parts-list__hint')).toContainText('schätzung');
+      await expect(page.locator('.recipe-aside .parts-list__hint')).toContainText('schätzung');
     }
     // Spot checks of the half-up rounding: 365 × 0.5 = 182.5 → 183, 225 × 1.5 = 337.5 → 338.
     await page.getByRole('button', { name: '0,5×', exact: true }).click();
     expect(await visibleAmounts(page)).toContain('183 g');
     await page.getByRole('button', { name: '1,5×', exact: true }).click();
     expect(await visibleAmounts(page)).toContain('338 g');
-    await expect(page.locator('.parts-list__hint')).toContainText('länger');
+    await expect(page.locator('.recipe-aside .parts-list__hint')).toContainText('länger');
     await expectSameDocument(page, url);
   });
 
@@ -219,7 +224,11 @@ test.describe('BR-01', () => {
   });
 });
 
-test('BR-05: flour toggle swaps the parts list and keeps the scale factor', async ({ page }) => {
+test('BR-05: flour toggle swaps the parts list and keeps the scale factor', async ({
+  page,
+}, testInfo) => {
+  // On mobile the list lives in the bottom sheet (tests/parts-sheet.spec.ts).
+  test.skip(testInfo.project.name.startsWith('mobile'), 'desktop and laptop only');
   await openPage(page, BR05);
   const url = page.url();
   await markWindow(page);
@@ -252,17 +261,26 @@ test.describe('without JavaScript', () => {
   test('default variant and plan show, toggles stay hidden', async ({ page }) => {
     await page.goto(recipePath(BR05));
     await expect(page.locator('.recipe-toggles')).toBeHidden();
-    await expect(page.locator('[data-scale-toggle]')).toBeHidden();
-    await expect(page.locator('.parts-list__table[data-variant="standard"]')).toBeVisible();
-    await expect(page.locator('.parts-list__table[data-variant="dinkelvollkorn"]')).toBeHidden();
+    await expect(page.locator('.recipe-aside [data-scale-toggle]')).toBeHidden();
+    await expect(
+      page.locator('.recipe-aside .parts-list__table[data-variant="standard"]'),
+    ).toBeVisible();
+    await expect(
+      page.locator('.recipe-aside .parts-list__table[data-variant="dinkelvollkorn"]'),
+    ).toBeHidden();
   });
 });
 
 for (const id of RECIPE_IDS) {
-  test(`smoke ${id}: renders, no overflow, no axe violations`, async ({ page }) => {
+  test(`smoke ${id}: renders, no overflow, no axe violations`, async ({ page }, testInfo) => {
     await openPage(page, id);
     await expect(page.locator('h1')).toBeVisible();
-    await expect(partsRows(page).first()).toBeVisible();
+    // Mobile shows the list in the bottom sheet instead of the aside.
+    if (testInfo.project.name.startsWith('mobile')) {
+      await expect(page.locator('[data-parts-bar]')).toBeVisible();
+    } else {
+      await expect(partsRows(page).first()).toBeVisible();
+    }
     await expect(page.locator('.work-plan__table:not([hidden])')).toHaveCount(1);
     // Single-option groups are not rendered.
     const source = readFileSync(`${RECIPES_DIR}/${id}.md`, 'utf8');

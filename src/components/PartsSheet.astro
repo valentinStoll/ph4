@@ -1,0 +1,164 @@
+---
+/**
+ * Mobile Stückliste (SPEC §5, Final-Mobil-Rezept): a black bar fixed to the
+ * bottom ("Stückliste · n zutaten ↑") opens a modal sheet with a second
+ * PartsList. `src/lib/partsSheet.ts` wires it; `recipeControls` keeps the
+ * sheet copy and the count in sync with the Mehl toggle and the scale factor.
+ *
+ * Shown only when the recipe root carries `data-parts-sheet="on"` (set by an
+ * inline script, so without JS the stacked list simply stays), and only on
+ * mobile (≤767px).
+ */
+import type { RecipeVariant } from '../lib/recipes';
+import PartsList from './PartsList.astro';
+
+interface Props {
+  variants: RecipeVariant[];
+  activeVariant: string;
+  basket: string;
+}
+
+const { variants, activeVariant, basket } = Astro.props;
+const initialCount = variants.find((variant) => variant.id === activeVariant)?.ingredients.length;
+---
+
+<button
+  type="button"
+  class="parts-bar focus-outline"
+  aria-haspopup="dialog"
+  aria-expanded="false"
+  aria-controls="parts-sheet"
+  data-parts-bar
+>
+  <span class="parts-bar__title">Stückliste</span>
+  <span class="parts-bar__count">
+    <span aria-hidden="true">· </span>
+    <span data-parts-count>{initialCount}</span> zutaten
+    <span aria-hidden="true"> ↑</span>
+  </span>
+</button>
+
+<dialog id="parts-sheet" class="parts-sheet" aria-label="Stückliste" data-parts-sheet-dialog>
+  <button type="button" class="parts-sheet__close focus-outline" data-parts-close>
+    <span class="parts-bar__title">Stückliste</span>
+    <span class="parts-bar__count">
+      schließen <span aria-hidden="true">↓</span>
+    </span>
+  </button>
+  <div class="parts-sheet__body">
+    <PartsList
+      variants={variants}
+      activeVariant={activeVariant}
+      basket={basket}
+      idPrefix="sheet-parts"
+    />
+  </div>
+</dialog>
+
+<style is:global>
+  :root {
+    --parts-bar-height: 56px;
+  }
+
+  .parts-bar,
+  .parts-sheet {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    [data-parts-sheet='on'] .parts-bar {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-sizing: content-box;
+      height: var(--parts-bar-height);
+      padding: 0 var(--page-margin, 18px) env(safe-area-inset-bottom);
+      border-top: var(--rule) solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* The page ends above the fixed bar, footer included. */
+    body:has([data-parts-sheet='on']) {
+      padding-bottom: calc(var(--parts-bar-height) + var(--rule) + env(safe-area-inset-bottom));
+    }
+
+    .parts-bar__title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 22px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .parts-bar__count {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: lowercase;
+    }
+
+    .parts-bar:focus-visible,
+    .parts-sheet__close:focus-visible {
+      outline-color: var(--paper);
+      outline-offset: -6px;
+    }
+
+    /* Flat bottom sheet: no radius, no shadow; the scrim is a flat ink tone. */
+    .parts-sheet[open] {
+      position: fixed;
+      inset: auto 0 0;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: none;
+      max-height: 88dvh;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: var(--concrete, #b7b5b0);
+      color: var(--ink);
+      overflow: hidden;
+      transform: translateY(100%);
+      transition: transform 0.45s var(--ease);
+    }
+
+    .parts-sheet[open][data-state='open'] {
+      transform: none;
+    }
+
+    .parts-sheet::backdrop {
+      background: rgba(17, 17, 17, 0.35);
+      opacity: 0;
+      transition: opacity 0.45s var(--ease);
+    }
+
+    .parts-sheet[data-state='open']::backdrop {
+      opacity: 1;
+    }
+
+    .parts-sheet__close {
+      display: flex;
+      flex: none;
+      justify-content: space-between;
+      align-items: center;
+      height: var(--parts-bar-height);
+      padding: 0 var(--page-margin, 18px);
+      border-top: var(--rule) solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .parts-sheet__body {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 14px var(--page-margin, 18px) calc(22px + env(safe-area-inset-bottom));
+    }
+  }
+
+  html.parts-sheet-open {
+    overflow: hidden;
+  }
+</style>

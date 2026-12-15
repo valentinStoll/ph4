@@ -8,6 +8,7 @@
  * - `[data-factor-hint]` shows the bake-time hint of the active factor;
  * - buttons `[data-recipe-option="variant|plan|factor"][data-value]` set the
  *   state and get `aria-pressed`;
+ * - `[data-parts-count]` shows the ingredient count of the active variant;
  * - `[data-scale-toggle]` opens its `aria-controls` panel;
  * - `[data-recipe-controls]` are hidden in the markup and revealed here.
  * Several copies of a control (e.g. the 3.3 mobile sheet) stay in sync
@@ -45,6 +46,13 @@ function applyState(root: HTMLElement, state: RecipeState) {
       scaleAmount(Number(element.dataset.amount), unit, factor),
       unit,
     );
+  });
+  // Several copies of the table exist (page + sheet): count one.
+  const activeRows = root
+    .querySelector(`table[data-variant="${state.variant}"]`)
+    ?.querySelectorAll('tbody tr');
+  root.querySelectorAll<HTMLElement>('[data-parts-count]').forEach((element) => {
+    element.textContent = String(activeRows?.length ?? 0);
   });
   root.querySelectorAll<HTMLButtonElement>('[data-recipe-option]').forEach((button) => {
     const option = button.dataset.recipeOption;

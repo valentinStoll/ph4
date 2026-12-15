@@ -10,3 +10,11 @@ export const DEFAULT_OG_IMAGE = '/og/default.png';
 
 /** Browser UI colour: the concrete fallback tone (SPEC §1 `--concrete`). */
 export const THEME_COLOR = '#b7b5b0';
+
+/**
+ * How the Stückliste appears on mobile recipe pages (SPEC §5): `sheet` = black
+ * bar fixed to the bottom that opens a sheet; `stacked` = fallback, the parts
+ * list stays stacked before the work plan and no bar is rendered.
+ */
+export type PartsListMobileMode = 'sheet' | 'stacked';
+export const PARTS_LIST_MOBILE_MODE: PartsListMobileMode = 'sheet';

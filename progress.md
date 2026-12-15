@@ -20,7 +20,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 3.1 Home page
 - [x] 3.2 Recipe page
 - [x] 3.1b Above-the-fold sizing (priority fix, Valentin's feedback)
-- [ ] 3.3 Mobile parts list bar
+- [x] 3.3 Mobile parts list bar
 - [ ] 3.4 Starter page
 - [ ] 3.5 Page transition
 ## Phase 4
@@ -70,6 +70,8 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - REPORT: on desktop the hover photo (mockup position right 230px) covers the end of long names, e.g. "SAUERTEIG-TO…". Faithful to the mockup; mention in REPORT.md.
 - 5.1 polish: hide the schedule clock toggle when the active plan has no schedule segments ("zeitplan folgt").
 - 5.1 polish: "+30-40 %" in BR-02 step text breaks before "%"; render numbers + % with a non-breaking space (typographic fix, not a content change).
+- Phase 3 review: `onEachPageLoad` binds per selector, so two calls with the same selector and different init functions skip the second silently; key by selector + init identity or document it.
+- 3.5: re-check the parts sheet flag (inline script using `document.currentScript`) after client-side navigation.
 
 ## Assumptions
 (decisions taken because SPEC was silent; one line each)
@@ -144,6 +146,9 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 3.2: Sticky aside test lengthens the work plan column in the test, because with the placeholder steps the aside is taller than the work plan and has no room to stick.
 - 3.2: A toggle group (Mehl or Plan) is not rendered when the recipe has only one option (BR-01: plan only; BR-05: mehl only).
 - 3.1b: Laptop viewport 1512×860 added as Playwright projects `laptop`/`laptop-reduced` and as shoot.mjs variant; desktop-only tests (`startsWith('desktop')`) now skip only mobile projects, the reveal performance samples stay on `desktop`. Above the fold via viewport-height caps: wordmark `clamp(240px, 45vh, 50vw)`, home loaf column `min(7/12, 34vh × 900/581)` pinned right (text column grows), recipe photo column `min(7/12, 52vh × 4/3)`, recipe name `clamp(72px, min(10vw, 14vh), 150px)` (BR-01 now fits one line on desktop/laptop), vertical paddings `clamp(…, 2.8–3.3vh, …)`. Mobile sizes unchanged (already met). SPEC §4/§5 updated with Valentin's authorisation.
+- 3.3: `PARTS_LIST_MOBILE_MODE` (`'sheet' | 'stacked'`, src/config.ts, default `sheet`) is read at build time in the recipe page. `stacked`: no bar/dialog/flag script rendered, current stacked layout (verified manually: 0 `data-parts-bar` in dist). `sheet`: an inline script right inside the recipe root sets `data-parts-sheet="on"` while parsing (no layout jump); only then CSS (mobile ≤767px) hides the stacked parts list and shows the bar, so without JS the stacked list stays and no bar shows. The Schriftfeld stays stacked (takes the top rule when the list is hidden), unlike the mockup's sheet which also repeats it.
+- 3.3: `PartsSheet` = fixed black bar (56px + 2px rule + safe-area inset; `<button aria-haspopup=dialog aria-expanded aria-controls>`) + native `<dialog>` `showModal()` with a second PartsList (`idPrefix="sheet-parts"`), flat concrete sheet, flat ink scrim (35 %), slide .45s `--ease` via `data-state`; Esc (cancel event), close button ("schließen ↓" bar as in the mockup) and backdrop click close with the slide, instant under reduced motion; focus returns to the bar; `html.parts-sheet-open` locks scroll; sheet closes if the viewport grows past 767px. Swipe-down not built. Page padding: `body:has([data-parts-sheet='on'])` gets bar height + safe-area bottom padding on mobile, so the footer ends above the bar. The bar/close focus ring is the paper outline inset (`.focus-outline`), because viewfinder corners would clip at the screen edge. Count label `n zutaten` is updated by `recipeControls` (counts rows of the active variant; the sheet copy is a second table with the same `data-variant`).
+- 3.3: Existing recipe tests now scope to `.recipe-aside` (the page has two parts lists); the "andere menge" test is desktop/laptop only because on mobile the list is in the sheet (covered by tests/parts-sheet.spec.ts). `onEachPageLoad` keys by selector, so the sheet init binds on `[data-recipe][data-parts-sheet="on"]`. `shoot.mjs --open-parts` saves `<route>-parts-open.png` on mobile.
 
 ## Blocked
 (task, reason, what was tried)
@@ -151,4 +156,5 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 ## Questions for Valentin
 - MorphNav: the starter (ST-00) entry has no photo, so its preview shows an empty concrete box (like the Motion4 placeholder). Do you want a starter/jar photo for it?
 - BR-01 "An einem Tag": no schedule data exists, so the schedule bar shows "zeitplan folgt". Please add segments/ticks/notes for this plan.
+- Mobile bar label: SPEC has the open question "Stückliste" vs "Zutaten · Stückliste". Built as "Stückliste · n zutaten ↑" (SPEC/mockup). Would you prefer "Zutaten · Stückliste"?
 - "andere menge": the bake-time hint per factor (`BAKE_TIME_HINTS` in src/lib/scaling.ts, e.g. "backzeit grob 10 min länger", labelled "schätzung") is generic wording I wrote. Please confirm or replace it.

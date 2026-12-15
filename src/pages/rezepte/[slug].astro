@@ -6,8 +6,9 @@
  *
  * All variants and plans are server-rendered; inactive ones are `hidden`
  * and src/lib/recipeControls.ts swaps them without reload. Mobile shows the
- * aside stacked before the work plan (SPEC fallback; the bottom sheet comes
- * in task 3.3).
+ * Stückliste in a bottom bar + sheet (PartsSheet; PARTS_LIST_MOBILE_MODE
+ * 'sheet') or, as fallback mode 'stacked', the aside stacked before the work
+ * plan. Without JS the stacked list always stays.
  */
 import type { GetStaticPaths } from 'astro';
 import { Picture } from 'astro:assets';
@@ -16,11 +17,13 @@ import Reveal from '../../components/Reveal.astro';
 import DimensionLine from '../../components/DimensionLine.astro';
 import RecipeToggles from '../../components/RecipeToggles.astro';
 import PartsList from '../../components/PartsList.astro';
+import PartsSheet from '../../components/PartsSheet.astro';
 import TitleBlock from '../../components/TitleBlock.astro';
 import WorkPlan from '../../components/WorkPlan.astro';
 import ScheduleBar from '../../components/ScheduleBar.astro';
 import ScheduleClockToggle from '../../components/ScheduleClockToggle.astro';
 import RecipeFaq from '../../components/RecipeFaq.astro';
+import { PARTS_LIST_MOBILE_MODE } from '../../config';
 import { getSortedRecipes, type RecipeEntry } from '../../lib/recipes';
 import { resolvePhoto } from '../../lib/photos';
 import { formatStand, recipeStandDate } from '../../lib/recipeStand';
@@ -44,6 +47,9 @@ const defaultPlan = recipe.plans[0];
 const stand = formatStand(recipeStandDate(entry));
 const length = formatNumber(recipe.loaf.lengthCm);
 const width = formatNumber(recipe.loaf.widthCm);
+/** Runs while parsing, before first paint: no layout jump when the sheet mode kicks in. */
+const PARTS_SHEET_FLAG_SCRIPT = "document.currentScript.parentElement.dataset.partsSheet='on'";
+const partsSheetMode = PARTS_LIST_MOBILE_MODE === 'sheet';
 const pdfHref = withBase(`/pdf/${slug}.pdf`);
 ---
 
@@ -54,6 +60,7 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
     data-active-variant={defaultVariant.id}
     data-active-plan={defaultPlan.id}
   >
+    {partsSheetMode && <script is:inline set:html={PARTS_SHEET_FLAG_SCRIPT} />}
     <section class="recipe-hero" aria-labelledby="recipe-title">
       <div class="recipe-hero__text">
         <span class="recipe-hero__code">{recipe.code}</span>
@@ -103,6 +110,7 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
           variants={recipe.variants}
           activeVariant={defaultVariant.id}
           basket={recipe.loaf.basket}
+          class="recipe-aside__parts"
         />
         <TitleBlock
           title={recipe.title}
@@ -153,14 +161,24 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
     </section>
 
     <RecipeFaq entries={recipe.faq} />
+
+    {partsSheetMode && (
+      <PartsSheet
+        variants={recipe.variants}
+        activeVariant={defaultVariant.id}
+        basket={recipe.loaf.basket}
+      />
+    )}
   </div>
 </BaseLayout>
 
 <script>
   import { onEachPageLoad } from '../../lib/pageInit';
   import { initRecipeControls } from '../../lib/recipeControls';
+  import { initPartsSheet } from '../../lib/partsSheet';
 
   onEachPageLoad('[data-recipe]', initRecipeControls);
+  onEachPageLoad('[data-recipe][data-parts-sheet="on"]', initPartsSheet);
 </script>
 
 <style>
@@ -384,6 +402,16 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
 
     .recipe-aside :global(.recipe-aside__title-block) {
       border-top: 0;
+    }
+
+    /* Sheet mode: the list lives in the bottom sheet; the Schriftfeld stays
+     * stacked and takes over the top rule. */
+    .recipe[data-parts-sheet='on'] :global(.recipe-aside__parts) {
+      display: none;
+    }
+
+    .recipe[data-parts-sheet='on'] .recipe-aside :global(.recipe-aside__title-block) {
+      border-top: var(--rule) solid var(--ink);
     }
 
     /* Not in the mobile mockup. */
