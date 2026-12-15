@@ -9,7 +9,8 @@
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
     "format": "prettier --write .",
-    "test:visual": "node -e \"console.log('test:visual: Playwright harness is set up in task 0.3; nothing to run yet.')\""
+    "test:visual": "npm run build && PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright test && node scripts/shoot.mjs latest",
+    "shoot": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node scripts/shoot.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -26,6 +27,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "prettier": "^3.10.3",

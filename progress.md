@@ -5,7 +5,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 ## Phase 0
 - [x] 0.1 Scaffold
 - [x] 0.2 Assets and fonts
-- [ ] 0.3 Test harness
+- [x] 0.3 Test harness
 ## Phase 1
 - [ ] 1.1 Tokens and base CSS
 - [ ] 1.2 Content collection
@@ -35,7 +35,8 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 
 ## Build environment notes (read before running anything)
 - Commands run in a sandbox. **Binding a local port fails with EPERM**: `astro dev`, `astro preview`, `http-server`, Lighthouse etc. cannot listen. Do not try to work around this.
-- Playwright therefore does **not** use a web server. Tests and scripts load the built site from `dist/` through request interception on a fake origin: `context.route('http://ph4.test/**', route => route.fulfill({ path: <file in dist> }))` (map `/x/` → `dist/x/index.html`, unknown → `dist/404.html` with status 404). Use the shared helper in `tests/serve-dist.ts` / `scripts/serve-dist.mjs` once it exists (task 0.3). Run `npm run build` before tests.
+- Playwright therefore does **not** use a web server. Tests and scripts load the built site from `dist/` through request interception on a fake origin: `context.route('http://ph4.test/**', route => route.fulfill({ path: <file in dist> }))` (map `/x/` → `dist/x/index.html`, unknown → `dist/404.html` with status 404). Shared helper: `scripts/serve-dist.mjs` (`serveDist`, `discoverRoutes`, `routeSlug`, `ORIGIN`, `CHROMIUM_ARGS`). Tests import `test`/`expect` from `tests/fixtures.ts` (serving is automatic). `npm run test:visual` builds then runs Playwright; `npm run shoot -- <task> [--include-test] [--routes=/,/x/]` writes `.shots/<task>/<desktop|mobile>[-reduced]/<slug>.png`.
+- Chromium must run with `--single-process` here (Mach port rendezvous is denied by the sandbox); such a browser dies when a context closes, so the fixture launches one browser per test and shoot.mjs one per variant. Pass `CHROMIUM_ARGS` to any other `chromium.launch()`.
 - Playwright browsers live in the repo: `PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers` (git-ignored; set in npm scripts). `~/Library/Caches` is not writable.
 - npm cache is `.npm-cache/` (see `.npmrc`). Network: only the npm registry and Playwright CDN.
 - Write temp files under `$TMPDIR` or `.shots/`, never `/tmp`. No `rm -rf` (denied); use `rm -r` on specific paths inside the repo if needed.
@@ -48,6 +49,8 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 0.2: Fonts via @fontsource static packages (latin + latin-ext, weights per SPEC only); Rock Salt ships no latin-ext subset, so latin only. Imports must omit `.css` (package `exports` map `./*` → `./*.css`).
 - 0.2: Photos duplicated byte-identical into `src/assets/photos/` for `astro:assets`; `public/photos/` stays as-is for plain URLs.
 - 0.2: Internal check page lives at `/test/assets/` (noindex, filtered out of the sitemap); remove or keep before deploy is decided in 4.4/5.x.
+- 0.3: Chromium launched with `--single-process` on macOS only (`CHROMIUM_ARGS`); CI/Linux uses the normal multi-process browser and shared worker browser.
+- 0.3: Smoke test also covers `/test/` routes; shoot.mjs scrolls through each page so `loading="lazy"` images appear in full-page shots.
 
 ## Blocked
 (task, reason, what was tried)

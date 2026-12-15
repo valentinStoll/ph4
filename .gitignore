@@ -6,3 +6,6 @@ content/rohmaterial-aus-chat.md
 .npm-cache/
 .worktrees/
 .playwright-browsers/
+test-results/
+playwright-report/
+blob-report/
