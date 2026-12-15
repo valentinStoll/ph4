@@ -1,5 +1,9 @@
 {
-  "sandbox": { "enabled": true, "autoAllowBashIfSandboxed": false },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": false
+  },
   "permissions": {
     "defaultMode": "acceptEdits",
     "allow": [
