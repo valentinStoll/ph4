@@ -5,3 +5,4 @@ dist/
 content/rohmaterial-aus-chat.md
 .npm-cache/
 .worktrees/
+.playwright-browsers/

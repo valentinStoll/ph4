@@ -3,7 +3,7 @@
 Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress, `[!]` BLOCKED (reason below).
 
 ## Phase 0
-- [ ] 0.1 Scaffold
+- [x] 0.1 Scaffold
 - [ ] 0.2 Assets and fonts
 - [ ] 0.3 Test harness
 ## Phase 1
@@ -33,8 +33,18 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [ ] 5.3 Code review
 - [ ] 5.4 Report
 
+## Build environment notes (read before running anything)
+- Commands run in a sandbox. **Binding a local port fails with EPERM**: `astro dev`, `astro preview`, `http-server`, Lighthouse etc. cannot listen. Do not try to work around this.
+- Playwright therefore does **not** use a web server. Tests and scripts load the built site from `dist/` through request interception on a fake origin: `context.route('http://ph4.test/**', route => route.fulfill({ path: <file in dist> }))` (map `/x/` → `dist/x/index.html`, unknown → `dist/404.html` with status 404). Use the shared helper in `tests/serve-dist.ts` / `scripts/serve-dist.mjs` once it exists (task 0.3). Run `npm run build` before tests.
+- Playwright browsers live in the repo: `PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers` (git-ignored; set in npm scripts). `~/Library/Caches` is not writable.
+- npm cache is `.npm-cache/` (see `.npmrc`). Network: only the npm registry and Playwright CDN.
+- Write temp files under `$TMPDIR` or `.shots/`, never `/tmp`. No `rm -rf` (denied); use `rm -r` on specific paths inside the repo if needed.
+- Do not `git commit`; the orchestrator commits after verifier PASS.
+
 ## Assumptions
 (decisions taken because SPEC was silent; one line each)
+- 0.1: npm scripts set `ASTRO_TELEMETRY_DISABLED=1` because Astro telemetry writes to `~/Library/Preferences` (blocked by the sandbox).
+- 0.1: `site`/`base` come from env `PH4_SITE` (default `https://example.org`) and `PH4_BASE` (default `/`); `trailingSlash: 'always'`.
 
 ## Blocked
 (task, reason, what was tried)

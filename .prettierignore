@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.shots/
+.npm-cache/
+.worktrees/
+.playwright-browsers/
+public/
+reference/
+content/
+docs/
+package-lock.json
+*.md
+.claude/

@@ -1,0 +1,17 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
+
+// Deployment target is configurable so the GitHub Pages workflow can set
+// the final origin and sub-path without code changes.
+const site = process.env.PH4_SITE ?? 'https://example.org';
+const base = process.env.PH4_BASE ?? '/';
+
+export default defineConfig({
+  site,
+  base,
+  output: 'static',
+  trailingSlash: 'always',
+  integrations: [react(), sitemap()],
+});
