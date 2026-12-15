@@ -1,0 +1,87 @@
+---
+/**
+ * Accent dimension line (SPEC §4 item 3, §5 item 2; Final-Start,
+ * Final-Rezept): a 2px horizontal line with end ticks and a centred mono
+ * label below it, e.g. "Länge × Breite" or "30 × 20 cm". Length and width
+ * only, never a height.
+ *
+ * Positioned absolutely: the parent must be `position: relative` and leave
+ * room at the bottom (Final-Start: padding-bottom 64px with bottom 26px,
+ * Final-Rezept: 56px with 22px). The line spans the parent's full width.
+ *
+ * The drawing is aria-hidden. Pass `srLabel` to expose the measurement in
+ * words (e.g. on recipe pages); without it the line is purely decorative.
+ */
+interface Props {
+  /** Visible label, e.g. "Länge × Breite" or "30 × 20 cm". */
+  label: string;
+  /** Spoken alternative, e.g. "Laib etwa 30 cm lang und 20 cm breit". */
+  srLabel?: string;
+  /** Distance of the line from the parent's bottom edge in px. */
+  bottom?: number;
+  /** Label size: `m` 12px (home), `s` 11px (recipe hero). */
+  size?: 'm' | 's';
+  class?: string;
+}
+
+const { label, srLabel, bottom = 26, size = 'm', class: extraClass } = Astro.props;
+---
+
+<div
+  class:list={['dimension-line', `dimension-line--${size}`, extraClass]}
+  style={`--dimension-bottom: ${bottom}px`}
+  data-dimension-line
+>
+  <span class="dimension-line__drawing" aria-hidden="true">
+    <span class="dimension-line__tick dimension-line__tick--start"></span>
+    <span class="dimension-line__tick dimension-line__tick--end"></span>
+    <span class="dimension-line__label" data-dimension-label>
+      {label}
+    </span>
+  </span>
+  {srLabel && <span class="visually-hidden">{srLabel}</span>}
+</div>
+
+<style>
+  .dimension-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--dimension-bottom);
+    /* Accent is allowed here: the line is a large graphic element. */
+    border-top: 2px solid var(--accent);
+    pointer-events: none;
+  }
+
+  .dimension-line__tick {
+    position: absolute;
+    top: -8px;
+    height: 14px;
+    border-left: 2px solid var(--accent);
+  }
+
+  .dimension-line__tick--start {
+    left: 0;
+  }
+
+  .dimension-line__tick--end {
+    right: 0;
+  }
+
+  .dimension-line__label {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    transform: translateX(-50%);
+    padding: 0 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .dimension-line--s .dimension-line__label {
+    font-size: 11px;
+  }
+</style>

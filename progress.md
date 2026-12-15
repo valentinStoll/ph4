@@ -14,7 +14,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 2.1 MorphNav
 - [x] 2.2 Schedule bar
 - [x] 2.3 Starter jar
-- [ ] 2.4 Oven-spring loaf
+- [x] 2.4 Oven-spring loaf
 - [ ] 2.5 Reveal motion
 ## Phase 3
 - [ ] 3.1 Home page
@@ -112,6 +112,9 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 2.3: `StarterJar` (src/components/StarterJar.astro, logic in src/lib/starterJar.ts) is a vanilla inline script, `setInterval` 120 ms × 120 ticks = 14.4 s as in `JAR_JS` (texture changes each tick, DOM written only if the string changed); pauses offscreen (IntersectionObserver) and on hidden tab. Server renders tick 88 (stage "verdoppelt", near peak) as the static frame for no-JS and reduced motion; no timer under reduced motion. `<pre aria-hidden>` + visually hidden "ASCII-Glas mit Starter, der aufgeht und wieder fällt." (mockup aria-label). Root exposes `data-stage`, `data-level`, `data-running`.
 - 2.3: Starter schema: `jarStages` now exactly 3 entries with a required `time` ("0 h", "4–6 h", "danach", values from Final-Start). Component slots: default (heading/text above rows), `note` (Rock Salt figcaption with arrow, pencil, −2°), `actions` (button).
 - 2.3: Row highlight = accent label, inactive labels `--muted` (mockup #6E6B66 is below 3:1 on concrete); weight stays 900 (only 900 is loaded, as in the mockup). Time column always ink (small text: no accent, no muted on concrete). Jar font shrinks below 11px to fit its column (`min(11px, 100cqi / 46.4)`, Martian Mono advance 0.8em); mobile stacks jar above text, labels 28px.
+- 2.4: `OvenSpringLoaf` is CSS only (keyframes ported from Final-Start incl. the 92 % hold before the fade); reduced motion sets `animation: none` + last frame explicitly. Default `role="img"` with the mockup aria-label; `decorative` prop for aria-hidden use. No offscreen pausing (pure CSS background animation).
+- 2.4: `DimensionLine` is horizontal only (no mockup has a vertical one), absolutely positioned across the parent's width at `bottom` px (home 26 of 64px room, recipe 22 of 56px, `size="s"` 11px label). Drawing aria-hidden; optional `srLabel` gives a spoken text ("Laib etwa 30 cm lang und 20 cm breit"). Mobile uses the same accent line below the photo; the mockup's thin ink line with a chip over the photo (Final-Mobil-Rezept-Ganz) is not ported because SPEC lists the mobile dimension line as an open issue.
+- 2.4: `MarginNote` arrows: `down-left` (Final-Start) and `up-left` (Final-Rezept work plan) paths, `-right` variants mirrored with scaleX(-1); `arrow="end"` puts the arrow after the text via row-reverse. Size clamped to 12–17px, rotation to −1.5…−3°. Check page `/test/loaf/` (noindex, out of sitemap).
 
 ## Blocked
 (task, reason, what was tried)

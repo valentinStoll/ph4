@@ -1,0 +1,127 @@
+---
+/**
+ * Handwritten margin note (SPEC §1 "Margin notes"): Rock Salt, pencil or
+ * accent, slightly rotated, with a hand-drawn arrow SVG ported from the
+ * mockups.
+ *
+ * Arrow paths (viewBox 0 0 46 34):
+ * - `down-left`: Final-Start home note and starter note, tip bottom left.
+ * - `up-left`: Final-Rezept work plan note, tip top left.
+ * - `down-right` / `up-right`: the same strokes mirrored.
+ *
+ * `arrow="start"` draws the arrow before the text, `"end"` after it
+ * (Final-Start home note: text right-aligned, arrow after it).
+ * The arrow is aria-hidden; the text is read normally.
+ */
+type ArrowDirection = 'down-left' | 'up-left' | 'down-right' | 'up-right';
+
+interface Props {
+  direction?: ArrowDirection;
+  /** Arrow before (`start`) or after (`end`) the text. */
+  arrow?: 'start' | 'end';
+  /** Rendered element; `figcaption` inside a figure. */
+  as?: 'div' | 'p' | 'figcaption';
+  /** Font size in px, SPEC range 12–17. */
+  size?: number;
+  /** Rotation in degrees, SPEC range −1.5 to −3. */
+  rotate?: number;
+  /** Arrow width in px (height follows the 46:34 viewBox). */
+  arrowWidth?: number;
+  tone?: 'pencil' | 'accent';
+  class?: string;
+}
+
+const {
+  direction = 'down-left',
+  arrow = 'start',
+  as: Element = 'div',
+  size = 15,
+  rotate = -2,
+  arrowWidth = 36,
+  tone = 'pencil',
+  class: extraClass,
+} = Astro.props;
+
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+const fontSize = clamp(size, 12, 17);
+const rotation = clamp(rotate, -3, -1.5);
+
+const ARROW_PATHS: Record<'down-left' | 'up-left', [shaft: string, head: string]> = {
+  'down-left': ['M44 6 C 30 2, 16 8, 6 24', 'M6 24 L 6 13 M6 24 L 16 20'],
+  'up-left': ['M30 32 C 28 20, 22 12, 10 4', 'M10 4 L 21 5 M10 4 L 13 15'],
+};
+const mirrored = direction.endsWith('-right');
+const [shaft, head] = ARROW_PATHS[direction.startsWith('up') ? 'up-left' : 'down-left'];
+const arrowHeight = Math.round((arrowWidth * 34) / 46);
+---
+
+<Element
+  class:list={[
+    'margin-note',
+    `margin-note--${tone}`,
+    arrow === 'end' && 'margin-note--arrow-end',
+    extraClass,
+  ]}
+  style={`--note-size: ${fontSize}px; --note-rotate: ${rotation}deg`}
+  data-margin-note
+  data-direction={direction}
+>
+  <svg
+    class:list={['margin-note__arrow', mirrored && 'margin-note__arrow--mirrored']}
+    width={arrowWidth}
+    height={arrowHeight}
+    viewBox="0 0 46 34"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path d={shaft} />
+    <path d={head} />
+  </svg>
+  <span class="margin-note__text">
+    <slot />
+  </span>
+</Element>
+
+<style>
+  .margin-note {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    margin: 0;
+    transform: rotate(var(--note-rotate));
+  }
+
+  .margin-note--pencil {
+    color: var(--pencil);
+  }
+
+  .margin-note--accent {
+    color: var(--accent);
+  }
+
+  .margin-note__arrow {
+    flex: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .margin-note__arrow--mirrored {
+    transform: scaleX(-1);
+  }
+
+  .margin-note__text {
+    font-family: var(--font-hand);
+    font-size: var(--note-size);
+    line-height: 1.5;
+  }
+
+  /* Arrow after the text: visual order only, the SVG is aria-hidden. */
+  .margin-note--arrow-end {
+    flex-direction: row-reverse;
+  }
+
+  .margin-note--arrow-end .margin-note__text {
+    text-align: right;
+  }
+</style>
