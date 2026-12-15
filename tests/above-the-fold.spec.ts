@@ -1,0 +1,75 @@
+import type { Locator, Page } from '@playwright/test';
+import { test, expect } from './fixtures';
+
+// Above-the-fold rule (SPEC §4/§5, task 3.1b): on the first screen, without
+// scrolling, the key elements are fully inside the viewport. Laptop 1512×860
+// is the target; desktop 1280×800 gets the same guarantee, mobile 390×844 at
+// least wordmark + loaf. Layout boxes do not depend on the reveal or the loaf
+// frame, so the motion and reduced-motion projects are checked alike.
+
+const RECIPE_PATH = '/rezepte/br-01-weizenbrot/';
+
+const isMobileProject = (projectName: string) => projectName.startsWith('mobile');
+
+async function openAtTop(page: Page, path: string) {
+  await page.goto(path);
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.scrollTo(0, 0));
+}
+
+async function expectInFirstScreen(page: Page, locator: Locator, name: string) {
+  const viewport = page.viewportSize()!;
+  const box = await locator.boundingBox();
+  expect(box, `${name} has a layout box`).not.toBeNull();
+  expect(box!.y, `${name} top`).toBeGreaterThanOrEqual(0);
+  expect(box!.y + box!.height, `${name} bottom`).toBeLessThanOrEqual(viewport.height);
+  expect(box!.x, `${name} left`).toBeGreaterThanOrEqual(0);
+  expect(box!.x + box!.width, `${name} right`).toBeLessThanOrEqual(viewport.width);
+}
+
+test('home: wordmark and complete loaf are in the first screen', async ({ page }) => {
+  await openAtTop(page, '/');
+  const intro = page.locator('[data-home-section="intro"]');
+  await expectInFirstScreen(page, page.locator('[data-home-section="wordmark"]'), 'wordmark');
+  await expectInFirstScreen(page, intro.locator('[data-oven-spring-loaf]'), 'loaf');
+  await expectInFirstScreen(page, intro.locator('[data-dimension-line]'), 'dimension line');
+  await expectInFirstScreen(page, intro.locator('[data-dimension-label]'), 'dimension label');
+});
+
+test('home: margin note and starter CTA are in the first screen (desktop, laptop)', async ({
+  page,
+}, testInfo) => {
+  test.skip(isMobileProject(testInfo.project.name), 'mobile only needs wordmark + loaf');
+  await openAtTop(page, '/');
+  const intro = page.locator('[data-home-section="intro"]');
+  await expectInFirstScreen(page, intro.locator('.home-intro__note'), 'margin note');
+  await expectInFirstScreen(
+    page,
+    intro.getByRole('link', { name: /Zuerst: Starter füttern/ }),
+    'starter CTA',
+  );
+});
+
+test('recipe: hero, toggles and the Stückliste/Arbeitsplan headings are in the first screen (desktop, laptop)', async ({
+  page,
+}, testInfo) => {
+  test.skip(isMobileProject(testInfo.project.name), 'mobile scrolls to the parts list');
+  await openAtTop(page, RECIPE_PATH);
+  const toggles = page.locator('.recipe-toggles[data-recipe-controls]');
+  // Rendered hidden until the controls script has run.
+  await expect(toggles).toBeVisible();
+  await expectInFirstScreen(page, page.locator('#recipe-title'), 'recipe name');
+  await expectInFirstScreen(page, page.locator('.recipe-hero img'), 'hero photo');
+  await expectInFirstScreen(
+    page,
+    page.locator('.recipe-hero [data-dimension-label]'),
+    'dimension label',
+  );
+  await expectInFirstScreen(page, toggles, 'toggles');
+  await expectInFirstScreen(
+    page,
+    page.locator('.recipe-aside .parts-list__head').first(),
+    'Stückliste header bar',
+  );
+  await expectInFirstScreen(page, page.locator('#arbeitsplan'), 'Arbeitsplan heading');
+});

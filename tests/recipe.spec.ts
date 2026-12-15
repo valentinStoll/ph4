@@ -205,7 +205,7 @@ test.describe('BR-01', () => {
   test('desktop: the aside stays in view while the work plan scrolls', async ({
     page,
   }, testInfo) => {
-    test.skip(!testInfo.project.name.startsWith('desktop'), 'desktop only');
+    test.skip(testInfo.project.name.startsWith('mobile'), 'desktop and laptop only');
     const aside = page.locator('.recipe-aside');
     await expect(aside).toHaveCSS('position', 'sticky');
     // Placeholder steps are shorter than the aside: lengthen the work plan

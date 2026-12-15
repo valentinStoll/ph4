@@ -66,7 +66,7 @@ test('one row per recipe, each linking to its recipe page', async ({ page }) => 
 });
 
 test('desktop: hover and focus show the photo and the accent name', async ({ page }, testInfo) => {
-  test.skip(!testInfo.project.name.startsWith('desktop'), 'desktop only');
+  test.skip(testInfo.project.name.startsWith('mobile'), 'desktop and laptop only');
   const accent = await accentColor(page);
   const [first, second] = [page.locator(ROW).nth(0), page.locator(ROW).nth(1)];
   await expect(photoOf(first)).toHaveCSS('opacity', '0');

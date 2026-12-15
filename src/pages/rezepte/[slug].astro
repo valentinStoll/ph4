@@ -168,13 +168,17 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
     display: none !important;
   }
 
-  /* Hero (Final-Rezept: 5fr / 7fr, gap 48px, bottom-aligned). */
+  /* Hero (Final-Rezept: 5fr / 7fr, gap 48px, bottom-aligned). The photo
+   * column is capped by the viewport height (photo 52vh tall, 4:3) so hero,
+   * toggles and the Stückliste/Arbeitsplan headings fit above the fold
+   * (SPEC §5, laptop 1512×860); the text column takes the rest. */
   .recipe-hero {
+    --photo-column: min(calc((100% - var(--grid-gutter)) * 7 / 12), calc(52vh * 4 / 3));
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 1fr) var(--photo-column);
     gap: var(--grid-gutter);
     align-items: end;
-    padding: 56px 0 48px;
+    padding: clamp(24px, 3.3vh, 56px) 0 clamp(24px, 3.3vh, 48px);
   }
 
   .recipe-hero__code {
@@ -192,7 +196,7 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
     margin-top: 12px;
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: clamp(96px, 10vw, 150px);
+    font-size: clamp(72px, min(10vw, 14vh), 150px);
     line-height: 0.9;
     text-transform: uppercase;
     hyphens: auto;
@@ -243,7 +247,7 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     gap: 56px;
     align-items: start;
-    margin-top: 56px;
+    margin-top: clamp(24px, 3.3vh, 56px);
   }
 
   .recipe-aside {

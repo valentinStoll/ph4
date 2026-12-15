@@ -6,4 +6,8 @@ export interface ViewportOptions {
   hasTouch: boolean;
 }
 
-export const VIEWPORTS: { desktop: ViewportOptions; mobile: ViewportOptions };
+export const VIEWPORTS: {
+  desktop: ViewportOptions;
+  laptop: ViewportOptions;
+  mobile: ViewportOptions;
+};

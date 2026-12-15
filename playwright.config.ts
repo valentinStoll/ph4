@@ -4,7 +4,7 @@ import { VIEWPORTS } from './scripts/viewports.mjs';
 
 // No webServer: the sandbox forbids binding ports. tests/fixtures.ts serves
 // dist/ through request interception on the fake ORIGIN instead.
-const { desktop, mobile } = VIEWPORTS;
+const { desktop, laptop, mobile } = VIEWPORTS;
 
 export default defineConfig({
   testDir: 'tests',
@@ -18,10 +18,15 @@ export default defineConfig({
   },
   projects: [
     { name: 'desktop', use: desktop },
+    { name: 'laptop', use: laptop },
     { name: 'mobile', use: mobile },
     {
       name: 'desktop-reduced',
       use: { ...desktop, contextOptions: { reducedMotion: 'reduce' } },
+    },
+    {
+      name: 'laptop-reduced',
+      use: { ...laptop, contextOptions: { reducedMotion: 'reduce' } },
     },
     {
       name: 'mobile-reduced',

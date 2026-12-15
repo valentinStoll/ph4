@@ -19,7 +19,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 ## Phase 3
 - [x] 3.1 Home page
 - [x] 3.2 Recipe page
-- [ ] 3.1b Above-the-fold sizing (priority fix, Valentin's feedback; after 3.2 because it also targets the recipe page)
+- [x] 3.1b Above-the-fold sizing (priority fix, Valentin's feedback)
 - [ ] 3.3 Mobile parts list bar
 - [ ] 3.4 Starter page
 - [ ] 3.5 Page transition
@@ -36,7 +36,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 
 ## Build environment notes (read before running anything)
 - Commands run in a sandbox. **Binding a local port fails with EPERM**: `astro dev`, `astro preview`, `http-server`, Lighthouse etc. cannot listen. Do not try to work around this.
-- Playwright therefore does **not** use a web server. Tests and scripts load the built site from `dist/` through request interception on a fake origin: `context.route('http://ph4.test/**', route => route.fulfill({ path: <file in dist> }))` (map `/x/` → `dist/x/index.html`, unknown → `dist/404.html` with status 404). Shared helper: `scripts/serve-dist.mjs` (`serveDist`, `discoverRoutes`, `routeSlug`, `ORIGIN`, `CHROMIUM_ARGS`). Tests import `test`/`expect` from `tests/fixtures.ts` (serving is automatic). `npm run test:visual` builds then runs Playwright; `npm run shoot -- <task> [--include-test] [--routes=/,/x/]` writes `.shots/<task>/<desktop|mobile>[-reduced]/<slug>.png`.
+- Playwright therefore does **not** use a web server. Tests and scripts load the built site from `dist/` through request interception on a fake origin: `context.route('http://ph4.test/**', route => route.fulfill({ path: <file in dist> }))` (map `/x/` → `dist/x/index.html`, unknown → `dist/404.html` with status 404). Shared helper: `scripts/serve-dist.mjs` (`serveDist`, `discoverRoutes`, `routeSlug`, `ORIGIN`, `CHROMIUM_ARGS`). Tests import `test`/`expect` from `tests/fixtures.ts` (serving is automatic). `npm run test:visual` builds then runs Playwright; `npm run shoot -- <task> [--include-test] [--routes=/,/x/]` writes `.shots/<task>/<desktop|laptop|mobile>[-reduced]/<slug>.png`.
 - Chromium must run with `--single-process` here (Mach port rendezvous is denied by the sandbox); such a browser dies when a context closes, so the fixture launches one browser per test and shoot.mjs one per variant. Pass `CHROMIUM_ARGS` to any other `chromium.launch()`.
 - Playwright browsers live in the repo: `PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers` (git-ignored; set in npm scripts). `~/Library/Caches` is not writable.
 - npm cache is `.npm-cache/` (see `.npmrc`). Network: only the npm registry and Playwright CDN.
@@ -69,6 +69,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - New vanilla component scripts: bind through `onEachPageLoad(selector, init)` (src/lib/pageInit.ts) and return a cleanup; use `REDUCED_MOTION_QUERY` from there. Tests that click the MorphNav must wait for `astro-island:not([ssr])` first.
 - REPORT: on desktop the hover photo (mockup position right 230px) covers the end of long names, e.g. "SAUERTEIG-TO…". Faithful to the mockup; mention in REPORT.md.
 - 5.1 polish: hide the schedule clock toggle when the active plan has no schedule segments ("zeitplan folgt").
+- 5.1 polish: "+30-40 %" in BR-02 step text breaks before "%"; render numbers + % with a non-breaking space (typographic fix, not a content change).
 
 ## Assumptions
 (decisions taken because SPEC was silent; one line each)
@@ -142,6 +143,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 3.2: Name uses `hyphens: auto` (lang de) so "Weizenbrot" breaks as WEIZEN-BROT in the 5/12 column; line-height .9 (mockup .82) against umlaut collisions. Work plan: one `<tbody>` per run of consecutive same-phase steps with a `th scope=rowgroup`; on mobile the same table is restyled (phase heading line, duration below the text in ink instead of the mockup muted, since it sits on concrete). Mobile: code + meta in one line above the name (plan label dropped as in the mockup), aside stacked before the work plan, title block as 4 fields without objekt, crumb photo hidden (not in the mobile mockup), FAQ question in body type with the tag right. FAQ first entry open as in Final-Rezept; toggle hover tint rgba(accent,.12) from the mockup.
 - 3.2: Sticky aside test lengthens the work plan column in the test, because with the placeholder steps the aside is taller than the work plan and has no room to stick.
 - 3.2: A toggle group (Mehl or Plan) is not rendered when the recipe has only one option (BR-01: plan only; BR-05: mehl only).
+- 3.1b: Laptop viewport 1512×860 added as Playwright projects `laptop`/`laptop-reduced` and as shoot.mjs variant; desktop-only tests (`startsWith('desktop')`) now skip only mobile projects, the reveal performance samples stay on `desktop`. Above the fold via viewport-height caps: wordmark `clamp(240px, 45vh, 50vw)`, home loaf column `min(7/12, 34vh × 900/581)` pinned right (text column grows), recipe photo column `min(7/12, 52vh × 4/3)`, recipe name `clamp(72px, min(10vw, 14vh), 150px)` (BR-01 now fits one line on desktop/laptop), vertical paddings `clamp(…, 2.8–3.3vh, …)`. Mobile sizes unchanged (already met). SPEC §4/§5 updated with Valentin's authorisation.
 
 ## Blocked
 (task, reason, what was tried)

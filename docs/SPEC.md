@@ -56,23 +56,26 @@ Live design canvas (all mockups, for humans): https://claude.ai/artifact/5i2X5rM
 ## 4. Home page (`/`)
 Order (see `reference/mockups/Final-Start.dc.html`):
 1. MorphNav pill.
-2. Giant "pH4" in stencil (~50vw, line-height .82). Reveal: Fade & Sweep (§7).
-3. Two-column intro: left short text (TODO(valentin)) + starter CTA "Zuerst: Starter füttern" with code ST-00 (accent filled); right the stippled loaf with oven spring, an accent dimension line "Länge × Breite" (no height) and a Rock Salt note "das ohr! entsteht im ofen…" with arrow.
+2. Giant "pH4" in stencil, line-height .82, `font-size: clamp(240px, 45vh, 50vw)` (bounded by the viewport height so the first screen holds the intro; mobile ≤767px: 43vw). Reveal: Fade & Sweep (§7).
+3. Two-column intro: left short text (TODO(valentin)) + starter CTA "Zuerst: Starter füttern" with code ST-00 (accent filled); right the stippled loaf with oven spring, an accent dimension line "Länge × Breite" (no height) and a Rock Salt note "das ohr! entsteht im ofen…" with arrow. Intro padding-top `clamp(16px, 2.8vh, 48px)`; the loaf column is `min(7/12 of the row, 34vh × 900/581)` (loaf at most 34vh tall, pinned to the right edge), the text column takes the rest.
 4. Starter section: code ST-00 row, ASCII jar animation (starter rises and falls in a ~14s loop, `=` marks the rubber band) with note; heading "Erst der Starter", short text, rhythm rows "gefüttert / verdoppelt, jetzt backen / fällt wieder zusammen" highlighted in sync with the jar; button "So füttere ich ihn" (fill from bottom). Source logic for the jar: see `JAR_JS` in `reference/mockups/Final-Start.dc.html`.
 5. Recipe list: rows with code BR-0X (stencil), huge name (Display, clamp(84px, 9.5vw, 136px)), plan + duration right (mono). Hover/focus: name turns accent, viewfinder corners, graded photo (4:3, 280px, rotated −2°, 2px ink outline) appears. Mobile: the row in the vertical centre of the viewport becomes active and expands its photo below.
 6. "Was ich gelernt habe": two columns (ging schief / abkürzungen) or the FAQ style from the recipe page; content TODO(valentin).
 7. Footer.
 
+**Above the fold (binding, task 3.1b).** At laptop 1512×860 (14" MacBook default scaling minus browser chrome; Playwright project `laptop`) and at desktop 1280×800, without scrolling: the "pH4" wordmark, the complete oven-spring loaf incl. dimension line and its label, the margin note and the CTA "Zuerst: Starter füttern" are fully visible. Mobile 390×844: at least wordmark + loaf (incl. dimension line). Sizes scale with `clamp()`/`min()` on vh and vw so taller screens still get larger type; never fix this by removing or reordering elements. Asserted in `tests/above-the-fold.spec.ts`; later changes must keep it green.
+
 ## 5. Recipe page (`/rezepte/[slug]`)
 Order (see `reference/mockups/Final-Rezept.dc.html`):
 1. MorphNav pill.
-2. Hero: left code (stencil), name (Display, clamp(96px, 10vw, 150px)), subtitle, meta line (mono: plan · duration · 1 laib); right the graded loaf photo with accent dimension line "L × B cm".
+2. Hero: left code (stencil), name (Display, `clamp(72px, min(10vw, 14vh), 150px)`, line-height .9, hyphenation as fallback; mobile 64px), subtitle, meta line (mono: plan · duration · 1 laib); right the graded loaf photo (4:3) with accent dimension line "L × B cm". Photo column `min(7/12 of the row, 52vh × 4/3)` (photo at most 52vh tall), text column takes the rest. Hero padding `clamp(24px, 3.3vh, 56px)` top / `clamp(24px, 3.3vh, 48px)` bottom, gap hero/toggles → body `clamp(24px, 3.3vh, 56px)`.
 3. Toggles as square segments (2px ink frame, active = accent fill, paper text): **Mehl** (only variants Valentin tested, e.g. Standard / Dinkelvollkorn / Weizenvollkorn) and **Plan** (Über Nacht / An einem Tag). Toggling swaps quantities and steps without reload.
 4. Two columns: left sticky aside (4/12): **Stückliste** (black header bar, millimetre paper body, numbered rows: pos · amount (mono, right-aligned) · ingredient; footer "für meinen gärkorb, oval 30 cm" + accent link "andere menge"), **Schriftfeld** (title block: objekt / blatt / plan / dauer / stand), crumb photo with mono caption. Right (8/12): **Arbeitsplan** table: phase (Display 34px, rowspan) · AG number (mono 010, 020…) · step text · duration (mono, right). Pencil margin notes with arrows where relevant. Closing line in italics: "Geh nach dem Teig, nicht nach der Uhr."
 5. **Beispiel-Zeitplan** (below the work plan, as extra info): see §6.
 6. "Was ich gelernt habe" as accordion (`<details>`): tag + question (Display 40px) + "+" rotating 45° when open; answers 19px.
 7. Footer.
 - "andere menge": small option to scale the dough; scales all amounts and shows a rough bake-time hint. Standard size is Valentin's basket.
+- **Above the fold (binding, task 3.1b).** At laptop 1512×860 and desktop 1280×800, without scrolling: name, hero photo incl. dimension line, toggles, the Stückliste header bar and the Arbeitsplan heading are fully visible (asserted in `tests/above-the-fold.spec.ts`, same rules as §4).
 - **Mobile** (`reference/mockups/Final-Mobil-Rezept-Ganz.dc.html`): single column; hero, toggles (full-width segments), work plan in the foreground, schedule vertical, FAQ. The parts list lives in a **black bar fixed to the bottom** ("Stückliste · 6 zutaten ↑") that opens as a sheet over the page; fallback if this proves impractical: stacked (parts list before work plan). Open question: label "Stückliste" may not read as "ingredients" to everyone; consider "Zutaten · Stückliste".
 
 ## 6. Schedule bar ("Beispiel-Zeitplan")

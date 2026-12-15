@@ -157,24 +157,29 @@ const lessonColumns = LESSON_TAGS.map((tag) => ({
 </BaseLayout>
 
 <style>
-  /* Giant stencil wordmark (Final-Start: 50vw, line-height .82). */
+  /* Giant stencil wordmark (Final-Start: 50vw, line-height .82), bounded by
+   * the viewport height so wordmark, loaf and CTA fit above the fold
+   * (SPEC §4, laptop 1512×860). */
   .home :global(.home-wordmark) {
     margin: 8px 0 0 -6px;
     font-family: var(--font-stencil);
     font-weight: 900;
-    font-size: 50vw;
+    font-size: clamp(240px, 45vh, 50vw);
     line-height: 0.82;
     letter-spacing: -0.01em;
     text-transform: uppercase;
   }
 
-  /* Intro: 5fr / 7fr, gap 48px, bottom-aligned. */
+  /* Intro: 5fr / 7fr, gap 48px, bottom-aligned. The loaf column is capped by
+   * the viewport height (loaf 34vh tall, sprite 900 × 581) so the loaf and
+   * its dimension line stay above the fold; the text column takes the rest. */
   .home-intro {
+    --loaf-column: min(calc((100% - var(--grid-gutter)) * 7 / 12), calc(34vh * 900 / 581));
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 1fr) var(--loaf-column);
     gap: var(--grid-gutter);
     align-items: end;
-    padding: 48px 0 var(--space-2xl);
+    padding: clamp(16px, 2.8vh, 48px) 0 var(--space-2xl);
   }
 
   .home-intro__text {

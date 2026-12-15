@@ -1,4 +1,4 @@
-// Full-page screenshots of every built route for desktop/mobile, normal and
+// Full-page screenshots of every built route for desktop/laptop/mobile, normal and
 // reduced motion. Usage: node scripts/shoot.mjs <task-id> [--routes=/,/x/] [--include-test] [--open-nav]
 // Output: .shots/<task-id>/<viewport>[-reduced]/<route-slug>.png
 // --open-nav also saves a viewport shot with the MorphNav panel open
