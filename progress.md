@@ -17,7 +17,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 2.4 Oven-spring loaf
 - [x] 2.5 Reveal motion
 ## Phase 3
-- [ ] 3.1 Home page
+- [x] 3.1 Home page
 - [ ] 3.2 Recipe page
 - [ ] 3.3 Mobile parts list bar
 - [ ] 3.4 Starter page
@@ -66,6 +66,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 5.2: a real Chrome DevTools trace of the sweep is not possible in the sandbox (`browser.startTracing` IO fails); Valentin should check it once in a real browser.
 - 5.2: if Lighthouse mobile performance < 95 or TBT > 100 ms, port MorphNav to a vanilla island via onEachPageLoad (saves ~67 KB gzip/page); first try client:idle.
 - New vanilla component scripts: bind through `onEachPageLoad(selector, init)` (src/lib/pageInit.ts) and return a cleanup; use `REDUCED_MOTION_QUERY` from there. Tests that click the MorphNav must wait for `astro-island:not([ssr])` first.
+- REPORT: on desktop the hover photo (mockup position right 230px) covers the end of long names, e.g. "SAUERTEIG-TO…". Faithful to the mockup; mention in REPORT.md.
 
 ## Assumptions
 (decisions taken because SPEC was silent; one line each)
@@ -128,6 +129,10 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Review 2: Schedule legend is built from the segment kinds present in the plan (order of `SEGMENT_KINDS`), so BR-01 "Über Nacht" now also lists "auskühlen". Shared schedule styles moved to `src/components/ScheduleBar.css` (classes span ScheduleBar/-Horizontal/-Vertical); orientation styles stay scoped in their components.
 - Review 2: StarterJar starts its loop at `JAR_STATIC_TICK` (88), so the first animated frame equals the server frame; the jar `<pre>` is `role="img"` with the German aria-label. Its note is a `MarginNote as="figcaption"` (down-left arrow, 15px, −2°, as before).
 - Review 2: No-JS MorphNav fallback: `<noscript>` list of the nav links, visually hidden until a link inside has focus, then a paper panel with ink border below the pill (skip-link chip style).
+- 3.1: Home intro text is `TODO(valentin): kurzer Einleitungstext.` (mockup copy is personal); the mobile mono line "sauerteig · … · seit holland" is left out. Starter code row right side shows content data (`feeding.ratio · feeding.schedule`) instead of the mockup line; jar note keeps the mockup text "die = striche sind mein gummiband." (describes the `=` band defined in SPEC); recipe count label is "<n> brote" (no "alle selbst erprobt").
+- 3.1: Mobile follows Final-Mobil-Start: starter as full-bleed ink box (heading "Erst der Starter" 52px, intro from content, small static ASCII jar, StarterButton `onInk` "Zum Starter" with 35 % accent fill at rest, full fill on hover/focus); the desktop StarterJar block is `display: none` on mobile. The intro CTA and margin note stay on mobile (SPEC order), wordmark 43vw (mockup 168px) on mobile.
+- 3.1: Recipe rows (src/components/RecipeList.astro): code stencil (14px on mobile instead of the mockup's mono, SPEC wins), meta = first plan label + duration. Focus/hover corners sit on the name (`.viewfinder` span); the row link's own ::after corners are switched off. Desktop photo position as in the mockup (right 230px, overlapping the end of long names, above them). Mobile photo 4:3 (mockup 3:2, SPEC §2 wins), expands via grid-template-rows; centre row = IntersectionObserver band `-49% 0px -49% 0px`, closest row to the centre wins; mobile active row turns accent without corners (as in the mockup). The list bleeds into the page margin with `overflow-x: clip` because the hidden, scaled-up corners widened the page at 390px.
+- 3.1: "Was ich gelernt habe" uses the two-column style; questions are the recipe FAQ questions per tag, deduplicated (currently TODO placeholders); on mobile the two columns stack (mockup mixes them in one list with tags on the right). Column headers are `<h3>` with the Tag component labels ("ging schief" / "abkürzung", not "abkürzungen, die funktionieren").
 
 ## Blocked
 (task, reason, what was tried)

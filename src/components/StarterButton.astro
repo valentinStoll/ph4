@@ -9,6 +9,10 @@
  * - `frame`: 2px ink frame that fills with accent from the bottom on hover
  *   and focus, label turns paper (Final-Start `.fillup`, "So füttere ich ihn").
  *
+ * - `frame` with `onInk`: paper frame and label for ink surfaces (Final-Mobil-
+ *   Start starter box, "Zum Starter"); a third of the fill shows at rest
+ *   because touch screens have no hover.
+ *
  * Focus corners come from the global focus style (styles/focus.css).
  */
 interface Props {
@@ -17,13 +21,23 @@ interface Props {
   href: string;
   /** Stencil code shown before the label (cta only), e.g. "ST-00". */
   code?: string;
+  /** Frame variant on an ink surface: paper frame and label. */
+  onInk?: boolean;
   class?: string;
 }
 
-const { variant = 'frame', href, code, class: extraClass } = Astro.props;
+const { variant = 'frame', href, code, onInk = false, class: extraClass } = Astro.props;
 ---
 
-<a href={href} class:list={['starter-button', `starter-button--${variant}`, extraClass]}>
+<a
+  href={href}
+  class:list={[
+    'starter-button',
+    `starter-button--${variant}`,
+    onInk && 'starter-button--on-ink',
+    extraClass,
+  ]}
+>
   {variant === 'cta' && code && <span class="starter-button__code">{code}</span>}
   <span class="starter-button__label">
     <slot />
@@ -92,6 +106,13 @@ const { variant = 'frame', href, code, class: extraClass } = Astro.props;
       background-size: 100% 100%;
       color: var(--paper);
     }
+  }
+
+  /* Final-Mobil-Start "Zum Starter": paper on ink, accent fill a third up. */
+  .starter-button--on-ink {
+    border-color: var(--paper);
+    color: var(--paper);
+    background-size: 100% 35%;
   }
 
   @media (max-width: 767px) {

@@ -1,18 +1,432 @@
 ---
-// Temporary placeholder page; replaced by the home page in task 3.1.
+/**
+ * Home page (SPEC §4; Final-Start desktop, Final-Mobil-Start mobile).
+ * Order: wordmark, intro with loaf, starter, recipe list, lessons, footer
+ * (MorphNav and footer come from BaseLayout).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Reveal from '../components/Reveal.astro';
+import StarterButton from '../components/StarterButton.astro';
+import OvenSpringLoaf from '../components/OvenSpringLoaf.astro';
+import DimensionLine from '../components/DimensionLine.astro';
+import MarginNote from '../components/MarginNote.astro';
+import StarterJar from '../components/StarterJar.astro';
+import RecipeList from '../components/RecipeList.astro';
+import Tag from '../components/Tag.astro';
+import { getSortedRecipes, getStarter, type FaqTag } from '../lib/recipes';
+import { SITE_NAME } from '../config';
+import { withBase } from '../lib/url';
+
+const recipes = await getSortedRecipes();
+const starter = (await getStarter()).data;
+const starterHref = withBase('/starter/');
+
+/** Small static jar for the compact mobile starter box (Final-Mobil-Start). */
+const COMPACT_JAR = [
+  '   .-------.',
+  '   |       |',
+  '   |~~~~~~~|',
+  '   |::.:.::|',
+  '   |:.::.::|',
+  '   |::::.::|',
+  "   '-------'",
+].join('\n');
+
+/**
+ * "Was ich gelernt habe": no site-level FAQ exists, so the recipe FAQ
+ * questions are collected per tag (duplicates once).
+ */
+const LESSON_TAGS: FaqTag[] = ['ging schief', 'abkürzung'];
+const lessonColumns = LESSON_TAGS.map((tag) => ({
+  tag,
+  questions: [
+    ...new Set(
+      recipes.flatMap(({ data }) =>
+        data.faq.filter((entry) => entry.tag === tag).map((entry) => entry.question),
+      ),
+    ),
+  ],
+}));
 ---
 
-<!doctype html>
-<html lang="de">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>pH4</title>
-  </head>
-  <body>
-    <main>
-      <h1>pH4</h1>
-      <p>Diese Seite entsteht gerade.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  title={SITE_NAME}
+  description="pH4: Sauerteig-Rezepte mit Stückliste, Arbeitsplan und Beispiel-Zeitplan."
+>
+  <div class="page home">
+    <Reveal as="h1" trigger="load" class="home-wordmark" data-home-section="wordmark">
+      pH4
+    </Reveal>
+
+    <section class="home-intro" aria-label="Einleitung" data-home-section="intro">
+      <div class="home-intro__text">
+        <p class="home-intro__lead">TODO(valentin): kurzer Einleitungstext.</p>
+        <StarterButton variant="cta" code={starter.code} href={starterHref}>
+          Zuerst: Starter füttern
+        </StarterButton>
+      </div>
+      <figure class="home-intro__loaf">
+        <OvenSpringLoaf />
+        <DimensionLine label="Länge × Breite" offsetBottom={26} />
+        <MarginNote
+          as="figcaption"
+          arrowPosition="end"
+          size={17}
+          rotate={-3}
+          arrowWidth={44}
+          class="home-intro__note"
+        >
+          das ohr! entsteht im ofen,
+          <br />
+          wenn der schnitt aufreißt.
+        </MarginNote>
+      </figure>
+    </section>
+
+    <section class="home-starter" aria-label="Starter" data-home-section="starter">
+      <!-- Desktop (Final-Start): code row, animated jar, rhythm rows. -->
+      <div class="home-starter__full">
+        <div class="home-starter__code-row">
+          <span class="home-code">{starter.code}</span>
+          <span class="t-mono">
+            {starter.feeding.ratio} · {starter.feeding.schedule}
+          </span>
+        </div>
+        <StarterJar stages={starter.jarStages} class="home-starter__jar">
+          <Reveal as="h2" class="home-starter__heading">
+            Erst der
+            <br />
+            Starter
+          </Reveal>
+          <p class="home-starter__intro">{starter.intro}</p>
+          <Fragment slot="note">die = striche sind mein gummiband.</Fragment>
+          <StarterButton slot="actions" href={starterHref} class="home-starter__button">
+            So füttere ich ihn
+          </StarterButton>
+        </StarterJar>
+      </div>
+
+      <!-- Mobile (Final-Mobil-Start): compact ink box with a small static jar. -->
+      <div class="home-starter__compact">
+        <div>
+          <span class="home-starter__compact-code">{starter.code}</span>
+          <Reveal as="h2" class="home-starter__compact-heading">
+            Erst der Starter
+          </Reveal>
+          <p class="home-starter__compact-intro">{starter.intro}</p>
+          <StarterButton href={starterHref} onInk class="home-starter__compact-button">
+            Zum Starter
+          </StarterButton>
+        </div>
+        <pre class="home-starter__compact-jar" aria-hidden="true">{COMPACT_JAR}</pre>
+      </div>
+    </section>
+
+    <section class="home-recipes" aria-labelledby="rezepte" data-home-section="recipes">
+      <div class="home-section-head">
+        <Reveal as="h2" id="rezepte" class="home-recipes__heading">
+          Rezepte
+        </Reveal>
+        <span class="t-mono home-recipes__count">{recipes.length} brote</span>
+      </div>
+      <RecipeList recipes={recipes} />
+    </section>
+
+    <section class="home-lessons" aria-labelledby="gelernt" data-home-section="lessons">
+      <Reveal as="h2" id="gelernt" class="home-lessons__heading">
+        Was ich gelernt habe
+      </Reveal>
+      <div class="home-lessons__columns">
+        {lessonColumns.map(({ tag, questions }) => (
+          <div class="home-lessons__column">
+            <h3 class="home-lessons__tag">
+              <Tag label={tag} />
+            </h3>
+            <ul class="home-lessons__list">
+              {questions.length > 0 ? (
+                questions.map((question) => <li class="home-lessons__item">{question}</li>)
+              ) : (
+                <li class="home-lessons__item">TODO(valentin)</li>
+              )}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Giant stencil wordmark (Final-Start: 50vw, line-height .82). */
+  .home :global(.home-wordmark) {
+    margin: 8px 0 0 -6px;
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: 50vw;
+    line-height: 0.82;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  /* Intro: 5fr / 7fr, gap 48px, bottom-aligned. */
+  .home-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--grid-gutter);
+    align-items: end;
+    padding: 48px 0 var(--space-2xl);
+  }
+
+  .home-intro__text {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    align-items: flex-start;
+  }
+
+  .home-intro__lead {
+    max-width: 34ch;
+    font-size: 21px;
+    line-height: 1.4;
+  }
+
+  .home-intro__loaf {
+    position: relative;
+    padding: 36px 0 64px;
+  }
+
+  .home-intro__loaf :global(.home-intro__note) {
+    position: absolute;
+    right: 0;
+    top: -40px;
+  }
+
+  /* Starter (desktop). */
+  .home-starter {
+    padding-bottom: var(--space-2xl);
+  }
+
+  .home-starter__code-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-s);
+    padding-top: 14px;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .home-code {
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .home-starter__full :global(.home-starter__jar) {
+    margin-top: 40px;
+  }
+
+  .home-starter__full :global(.home-starter__heading) {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(64px, 9.4vw, 120px);
+    line-height: 0.82;
+    text-transform: uppercase;
+  }
+
+  .home-starter__intro {
+    max-width: 40ch;
+    margin: 24px 0 28px;
+  }
+
+  .home-starter__full :global(.home-starter__button) {
+    margin-top: 28px;
+  }
+
+  .home-starter__compact {
+    display: none;
+  }
+
+  /* Section heads. */
+  .home-recipes {
+    padding-bottom: var(--space-2xl);
+  }
+
+  .home-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-s);
+    margin-bottom: 14px;
+  }
+
+  .home :global(.home-recipes__heading),
+  .home :global(.home-lessons__heading) {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .home :global(.home-recipes__heading) {
+    font-size: 40px;
+    line-height: 1;
+  }
+
+  .home-recipes__count {
+    white-space: nowrap;
+  }
+
+  /* Lessons: two columns, ging schief / abkürzung (Final-Start). */
+  .home-lessons {
+    padding-bottom: var(--space-xl);
+  }
+
+  .home :global(.home-lessons__heading) {
+    margin-bottom: 28px;
+    font-size: 72px;
+    line-height: 0.9;
+  }
+
+  .home-lessons__columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+  }
+
+  .home-lessons__tag {
+    margin-bottom: 10px;
+    font-size: inherit;
+    line-height: 1;
+  }
+
+  .home-lessons__list {
+    list-style: none;
+  }
+
+  .home-lessons__item {
+    padding: 12px 0;
+    border-top: var(--rule-thin) solid var(--ink);
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 767px) {
+    .home :global(.home-wordmark) {
+      margin: 10px 0 0;
+      font-size: 43vw;
+      line-height: 0.8;
+    }
+
+    .home-intro {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-m);
+      padding: 14px 0 0;
+    }
+
+    .home-intro__lead {
+      font-size: 18px;
+    }
+
+    .home-intro__loaf {
+      padding-top: 72px;
+    }
+
+    .home-intro__loaf :global(.home-intro__note) {
+      top: 0;
+    }
+
+    /* Starter: compact ink box, full bleed (Final-Mobil-Start). */
+    .home-starter {
+      padding-bottom: 0;
+    }
+
+    .home-starter__full {
+      display: none;
+    }
+
+    .home-starter__compact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 120px;
+      gap: var(--space-xs);
+      align-items: end;
+      margin: 34px calc(-1 * var(--page-margin)) 0;
+      padding: 22px var(--page-margin);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .home-starter__compact-code {
+      font-family: var(--font-stencil);
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .home-starter__compact :global(.home-starter__compact-heading) {
+      margin: 6px 0 10px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 52px;
+      line-height: 0.85;
+      text-transform: uppercase;
+    }
+
+    .home-starter__compact-intro {
+      margin-bottom: 14px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .home-starter__compact :global(.home-starter__compact-button) {
+      padding: 9px 14px;
+      font-size: 18px;
+    }
+
+    .home-starter__compact-jar {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.25;
+      white-space: pre;
+    }
+
+    .home-recipes {
+      padding: 30px 0 0;
+    }
+
+    .home-section-head {
+      margin-bottom: 12px;
+    }
+
+    .home :global(.home-recipes__heading),
+    .home :global(.home-lessons__heading) {
+      font-size: 34px;
+      line-height: 0.9;
+    }
+
+    .home-lessons {
+      padding: 34px 0 36px;
+    }
+
+    .home :global(.home-lessons__heading) {
+      margin-bottom: 6px;
+    }
+
+    .home-lessons__columns {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-s);
+    }
+
+    .home-lessons__tag {
+      margin: 8px 0;
+    }
+
+    .home-lessons__item {
+      padding: 14px 0;
+      font-size: 16px;
+    }
+  }
+</style>

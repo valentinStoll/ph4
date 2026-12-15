@@ -1,0 +1,350 @@
+---
+/**
+ * Home page recipe list (SPEC §4 item 5, Final-Start / Final-Mobil-Start).
+ *
+ * One row per recipe: stencil code, huge name, default plan + duration.
+ * Each row links to `/rezepte/<collection id>/` (same slug as MorphNav).
+ *
+ * - Desktop: hover or keyboard focus turns the name accent, shows viewfinder
+ *   corners around the name and a graded photo (4:3, 280px, rotated −2°,
+ *   2px ink outline). CSS only.
+ * - Mobile (≤767px): the row crossing the vertical centre of the viewport
+ *   gets `data-active` (small IntersectionObserver script) and expands its
+ *   photo below the name.
+ *
+ * The focus corners sit on the name, not on the whole row, so the global
+ * link ::after corners are switched off for the row (src/styles/focus.css).
+ */
+import { Picture } from 'astro:assets';
+import { resolvePhoto } from '../lib/photos';
+import type { RecipeEntry } from '../lib/recipes';
+import { withBase } from '../lib/url';
+
+interface Props {
+  recipes: RecipeEntry[];
+}
+
+const { recipes } = Astro.props;
+---
+
+<ol class="recipe-list" data-recipe-list>
+  {recipes.map(({ id, data }) => {
+    const plan = data.plans[0];
+    return (
+      <li class="recipe-list__item">
+        <a href={withBase(`/rezepte/${id}/`)} class="recipe-row" data-recipe-row>
+          <span class="recipe-row__code">{data.code}</span>
+          <span class="recipe-row__name-cell">
+            <span class="recipe-row__name viewfinder">{data.title}</span>
+          </span>
+          <span class="recipe-row__meta">
+            <span class="recipe-row__plan">{plan.label}</span>
+            <span class="recipe-row__duration">{plan.duration}</span>
+          </span>
+          <span class="recipe-row__photo" aria-hidden="true">
+            <span class="recipe-row__photo-frame">
+              <Picture
+                src={resolvePhoto(data.photos.loaf)}
+                formats={['avif', 'webp']}
+                widths={[280, 560, 720]}
+                sizes="(max-width: 767px) calc(100vw - 36px), 280px"
+                width={280}
+                height={210}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                class="recipe-row__img"
+              />
+            </span>
+          </span>
+        </a>
+      </li>
+    );
+  })}
+</ol>
+
+<script>
+  import { onEachPageLoad } from '../lib/pageInit';
+
+  const MOBILE_QUERY = '(max-width: 767px)';
+  /** Thin band around the vertical centre of the viewport. */
+  const CENTRE_BAND = '-49% 0px -49% 0px';
+
+  /**
+   * Marks the row at the viewport centre with `data-active` on mobile.
+   * Desktop uses CSS hover/focus only, so the observer runs only while the
+   * mobile query matches.
+   */
+  function trackActiveRow(list: HTMLElement) {
+    const rows = [...list.querySelectorAll<HTMLElement>('[data-recipe-row]')];
+    const mobile = window.matchMedia(MOBILE_QUERY);
+    const inBand = new Set<HTMLElement>();
+    let observer: IntersectionObserver | undefined;
+
+    function setActive(activeRow: HTMLElement | undefined) {
+      rows.forEach((row) => row.toggleAttribute('data-active', row === activeRow));
+    }
+
+    /** Of the rows in the band, the one closest to the viewport centre. */
+    function pickActive() {
+      const centre = window.innerHeight / 2;
+      let closest: HTMLElement | undefined;
+      let closestDistance = Infinity;
+      inBand.forEach((row) => {
+        const { top, bottom } = row.getBoundingClientRect();
+        const distance = centre < top ? top - centre : centre > bottom ? centre - bottom : 0;
+        if (distance < closestDistance) {
+          closest = row;
+          closestDistance = distance;
+        }
+      });
+      setActive(closest);
+    }
+
+    function start() {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const row = entry.target as HTMLElement;
+            if (entry.isIntersecting) inBand.add(row);
+            else inBand.delete(row);
+          });
+          pickActive();
+        },
+        { rootMargin: CENTRE_BAND },
+      );
+      rows.forEach((row) => observer!.observe(row));
+    }
+
+    function stop() {
+      observer?.disconnect();
+      observer = undefined;
+      inBand.clear();
+      setActive(undefined);
+    }
+
+    function onQueryChange() {
+      stop();
+      if (mobile.matches) start();
+    }
+
+    onQueryChange();
+    mobile.addEventListener('change', onQueryChange);
+    return () => {
+      mobile.removeEventListener('change', onQueryChange);
+      stop();
+    };
+  }
+
+  onEachPageLoad('[data-recipe-list]', trackActiveRow);
+</script>
+
+<style>
+  /* The hidden name corners start scaled up (1.25) and would widen the page
+     on narrow screens: clip sideways at the page edges (the list bleeds into
+     the page margin so visible corners keep their room). */
+  .recipe-list {
+    margin-inline: calc(-1 * var(--page-margin));
+    padding-inline: var(--page-margin);
+    overflow-x: clip;
+    list-style: none;
+  }
+
+  .recipe-list__item {
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .recipe-list__item:last-child {
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  /* Final-Start row: 110px code, name, 200px meta. */
+  .recipe-row {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) 200px;
+    align-items: center;
+    padding: 14px 0 10px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* Corners sit on the name (below), not around the whole row. */
+  .recipe-row:focus-visible::after {
+    content: none;
+  }
+
+  .recipe-row__code {
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .recipe-row__name {
+    --vf-size: 16px;
+    --vf-offset: 10px;
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(84px, 9.5vw, 136px);
+    line-height: 0.82;
+    text-transform: uppercase;
+    transition: color var(--dur-fast);
+  }
+
+  .recipe-row__meta {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    line-height: 1.6;
+    text-align: right;
+    text-transform: lowercase;
+  }
+
+  .recipe-row__plan,
+  .recipe-row__duration {
+    display: block;
+    white-space: nowrap;
+  }
+
+  /* Desktop preview photo: floats over the rows, left of the meta column. */
+  .recipe-row__photo {
+    position: absolute;
+    right: 230px;
+    top: 50%;
+    z-index: 2;
+    width: 280px;
+    margin-top: -105px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(8px) rotate(-2deg);
+    transition:
+      opacity 0.25s,
+      transform 0.35s var(--ease);
+  }
+
+  .recipe-row__photo-frame {
+    display: block;
+  }
+
+  .recipe-row__photo :global(.recipe-row__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    outline: var(--rule) solid var(--ink);
+  }
+
+  /* Active state: hover (pointer), keyboard focus, or centre row on mobile. */
+  .recipe-row:focus-visible .recipe-row__name,
+  .recipe-row[data-active] .recipe-row__name {
+    color: var(--accent);
+  }
+
+  /* Corners for keyboard focus and hover; the mobile centre row only turns
+     accent (Final-Mobil-Start). */
+  .recipe-row:focus-visible .recipe-row__name::after {
+    opacity: 1;
+    transform: none;
+  }
+
+  .recipe-row:focus-visible .recipe-row__photo {
+    opacity: 1;
+    transform: rotate(-2deg);
+  }
+
+  @media (hover: hover) {
+    .recipe-row:hover .recipe-row__name {
+      color: var(--accent);
+    }
+
+    .recipe-row:hover .recipe-row__name::after {
+      opacity: 1;
+      transform: none;
+    }
+
+    .recipe-row:hover .recipe-row__photo {
+      opacity: 1;
+      transform: rotate(-2deg);
+    }
+  }
+
+  /* Mobile (Final-Mobil-Start): code + meta line, name below, photo expands
+     in the flow under the active row. */
+  @media (max-width: 767px) {
+    .recipe-row {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas:
+        'code meta'
+        'name name'
+        'photo photo';
+      align-items: baseline;
+      column-gap: var(--space-xs);
+      padding: 12px 0 14px;
+    }
+
+    .recipe-row__code {
+      grid-area: code;
+      font-size: 14px;
+    }
+
+    .recipe-row__meta {
+      grid-area: meta;
+      font-size: 10px;
+    }
+
+    .recipe-row__plan,
+    .recipe-row__duration {
+      display: inline;
+    }
+
+    .recipe-row__duration::before {
+      content: ' · ';
+    }
+
+    .recipe-row__name-cell {
+      grid-area: name;
+      margin-top: 6px;
+    }
+
+    .recipe-row__name {
+      --vf-size: 12px;
+      --vf-offset: 8px;
+      font-size: 52px;
+      line-height: 0.85;
+    }
+
+    .recipe-row__photo {
+      grid-area: photo;
+      position: static;
+      display: grid;
+      grid-template-rows: 0fr;
+      width: auto;
+      margin-top: 0;
+      transform: none;
+      transition:
+        grid-template-rows 0.35s var(--ease),
+        margin-top 0.35s var(--ease),
+        opacity 0.25s;
+    }
+
+    .recipe-row__photo-frame {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .recipe-row__photo :global(.recipe-row__img) {
+      outline: none;
+    }
+
+    .recipe-row[data-active] .recipe-row__photo,
+    .recipe-row:focus-visible .recipe-row__photo {
+      grid-template-rows: 1fr;
+      margin-top: 10px;
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
