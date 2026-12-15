@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Animation – Seitenwechsel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@900&family=Big+Shoulders+Display:wght@900&family=Schibsted+Grotesk:wght@400;500&family=Martian+Mono:wght@400&display=swap">
+<style>
+body{margin:0}a{color:#111111}
+.texa{background-image:url(../../public/assets/concrete-a.jpg);background-size:1024px 1024px;background-color:#B7B5B0}
+.sheet{background:linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(rgba(255,255,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),url(../../public/assets/paper-fine.jpg) 0 0/512px 512px #ECEAE4}
+.ctl{height:40px;padding:0 14px;border:2px solid #111111;background:transparent;font-family: 'Martian Mono', monospace;font-size:11px;cursor:pointer}
+.ctl:hover{background:rgba(26,53,196,.12)}
+@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}}
+.scr{position:relative;height:460px;overflow:hidden;border:2px solid #111111}
+.ovA{position:absolute;inset:0;background:#1A35C4;z-index:3;animation:wipe .9s cubic-bezier(.7,0,.2,1) both}
+@keyframes wipe{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+.ovB{position:absolute;left:24px;top:24px;z-index:3;font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase;font-size:64px;line-height:.82;animation:fly .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fly{0%{transform:translateY(150px) scale(.55);transform-origin:left top}60%{transform:none}100%{transform:none;opacity:0}}
+.ovC{position:absolute;inset:0;z-index:3;animation:sheet .9s cubic-bezier(.7,0,.2,1) both}
+@keyframes sheet{0%{transform:translateY(100%)}50%{transform:none}100%{transform:translateY(-100%)}}
+.in{animation:fin .5s ease both .35s}@keyframes fin{from{opacity:0}}
+.nm{transition:color .2s}.nm:hover{color:#1A35C4}
+</style>
+</helmet>
+<div class="texa" style="width: 1280px; height: 640px; box-sizing: border-box; padding: 36px 48px; color: #111111">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px">
+<span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 1">3 · Seitenwechsel</span><span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #4A4845">auf einen rezeptnamen klicken</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px"><div><p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 11px">a · blauer wischer</p><div class="scr texa">
+<sc-if value="{{list0}}" hint-placeholder-val="{{ true }}"><div style="padding: 24px"><p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 10px">rezepte · klick auf einen namen</p><button type="button" class="nm" onClick="{{go0}}" style="display: block; width: 100%; text-align: left; padding: 10px 0 6px; border: 0; border-top: 2px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 46px; line-height: .85; cursor: pointer">Weizenbrot</button><button type="button" class="nm" onClick="{{go0}}" style="display: block; width: 100%; text-align: left; padding: 10px 0 6px; border: 0; border-top: 2px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 46px; line-height: .85; cursor: pointer">Vollkornbrot</button><button type="button" class="nm" onClick="{{go0}}" style="display: block; width: 100%; text-align: left; padding: 10px 0 6px; border: 0; border-top: 2px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 46px; line-height: .85; cursor: pointer">Saatenbrot</button><div style="border-top: 2px solid #111111"></div></div></sc-if>
+<sc-if value="{{rec0}}" hint-placeholder-val="{{ false }}"><div class="in" style="padding: 24px">
+<button type="button" onClick="{{back0}}" class="ctl" style="height: 32px">← alle rezepte</button>
+<p style="margin: 18px 0 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 64px; line-height: .82">Vollkorn<br>brot</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px">
+<div class="sheet" style="height: 150px; border: 2px solid #111111"><div style="padding: 8px; background: #111111; color: #E9E7E2; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px">Stückliste</div></div>
+<div style="height: 150px; background: #A9A7A2; display: flex; align-items: center; justify-content: center; font-family: 'Martian Mono', monospace; font-size: 10px">foto</div></div></div></sc-if>
+<sc-if value="{{t0}}" hint-placeholder-val="{{ false }}"><div class="ovA" aria-hidden="true"></div></sc-if>
+</div></div><div><p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 11px">b · name wird zum titel</p><div class="scr texa">
+<sc-if value="{{list1}}" hint-placeholder-val="{{ true }}"><div style="padding: 24px"><p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 10px">rezepte · klick auf einen namen</p><button type="button" class="nm" onClick="{{go1}}" style="display: block; width: 100%; text-align: left; padding: 10px 0 6px; border: 0; border-top: 2px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 46px; line-height: .85; cursor: pointer">Weizenbrot</button><button type="button" class="nm" onClick="{{go1}}" style="display: block; width: 100%; text-align: left; padding: 10px 0 6px; border: 0; border-top: 2px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 46px; line-height: .85; cursor: pointer">Vollkornbrot</button><button type="button" class="nm" onClick="{{go1}}" style="display: block; width: 100%; text-align: left; padding: 10px 0 6px; border: 0; border-top: 2px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 46px; line-height: .85; cursor: pointer">Saatenbrot</button><div style="border-top: 2px solid #111111"></div></div></sc-if>
+<sc-if value="{{rec1}}" hint-placeholder-val="{{ false }}"><div class="in" style="padding: 24px">
+<button type="button" onClick="{{back1}}" class="ctl" style="height: 32px">← alle rezepte</button>
+<p style="margin: 18px 0 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 64px; line-height: .82">Vollkorn<br>brot</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px">
+<div class="sheet" style="height: 150px; border: 2px solid #111111"><div style="padding: 8px; background: #111111; color: #E9E7E2; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px">Stückliste</div></div>
+<div style="height: 150px; background: #A9A7A2; display: flex; align-items: center; justify-content: center; font-family: 'Martian Mono', monospace; font-size: 10px">foto</div></div></div></sc-if>
+<sc-if value="{{t1}}" hint-placeholder-val="{{ false }}"><div class="ovB" aria-hidden="true">Vollkorn<br>brot</div></sc-if>
+</div></div><div><p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 11px">c · millimeterblatt schiebt sich drüber</p><div class="scr texa">
+<sc-if value="{{list2}}" hint-placeholder-val="{{ true }}"><div style="padding: 24px"><p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 10px">rezepte · klick auf einen namen</p><button type="button" class="nm" onClick="{{go2}}" style="display: block; width: 100%; text-align: left; padding: 10px 0 6px; border: 0; border-top: 2px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 46px; line-height: .85; cursor: pointer">Weizenbrot</button><button type="button" class="nm" onClick="{{go2}}" style="display: block; width: 100%; text-align: left; padding: 10px 0 6px; border: 0; border-top: 2px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 46px; line-height: .85; cursor: pointer">Vollkornbrot</button><button type="button" class="nm" onClick="{{go2}}" style="display: block; width: 100%; text-align: left; padding: 10px 0 6px; border: 0; border-top: 2px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 46px; line-height: .85; cursor: pointer">Saatenbrot</button><div style="border-top: 2px solid #111111"></div></div></sc-if>
+<sc-if value="{{rec2}}" hint-placeholder-val="{{ false }}"><div class="in" style="padding: 24px">
+<button type="button" onClick="{{back2}}" class="ctl" style="height: 32px">← alle rezepte</button>
+<p style="margin: 18px 0 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 64px; line-height: .82">Vollkorn<br>brot</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px">
+<div class="sheet" style="height: 150px; border: 2px solid #111111"><div style="padding: 8px; background: #111111; color: #E9E7E2; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px">Stückliste</div></div>
+<div style="height: 150px; background: #A9A7A2; display: flex; align-items: center; justify-content: center; font-family: 'Martian Mono', monospace; font-size: 10px">foto</div></div></div></sc-if>
+<sc-if value="{{t2}}" hint-placeholder-val="{{ false }}"><div class="ovC sheet" aria-hidden="true"></div></sc-if>
+</div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":640}}'>
+class Component extends DCLogic {
+  nav(i, toRecipe) {
+    const s = this.state || {};
+    if (s['t' + i]) return;
+    this.setState({ ['t' + i]: true });
+    setTimeout(() => this.setState({ ['v' + i]: toRecipe }), 420);
+    setTimeout(() => this.setState({ ['t' + i]: false }), 920);
+  }
+  renderVals() {
+    const s = this.state || {};
+    const v = {};
+    for (let i = 0; i < 3; i++) {
+      const rec = !!s['v' + i];
+      v['list' + i] = !rec; v['rec' + i] = rec; v['t' + i] = !!s['t' + i];
+      v['go' + i] = () => this.nav(i, true);
+      v['back' + i] = () => this.nav(i, false);
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>

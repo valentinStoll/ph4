@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mobil Startseite</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@900&family=Big+Shoulders+Display:wght@900&family=Schibsted+Grotesk:wght@400;500&family=Martian+Mono:wght@400&display=swap">
+<style>
+body{margin:0}a{color:#111111}
+.texa{background-image:url(../../public/assets/concrete-a.jpg);background-size:1024px 1024px;background-color:#B7B5B0}
+.sheet{background:linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(rgba(255,255,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),url(../../public/assets/paper-fine.jpg) 0 0/512px 512px #ECEAE4}
+.ctl{height:40px;padding:0 14px;border:2px solid #111111;background:transparent;font-family: 'Martian Mono', monospace;font-size:11px;cursor:pointer}
+.ctl:hover{background:rgba(26,53,196,.12)}
+@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}}
+body{margin:0}a{color:#111111}a:hover{color:#1A35C4}
+.texa{background-image:url(../../public/assets/concrete-a.jpg);background-size:1024px 1024px;background-color:#B7B5B0}
+.texb{position:absolute;inset:0;background-image:url(../../public/assets/concrete-b.jpg);background-size:1024px 1024px;animation:lt 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes lt{from{opacity:0}to{opacity:1}}
+.oven{width:100%;aspect-ratio:900/581;background-image:url(../../public/assets/stipple-sprite.png);background-size:100% 1200%;background-repeat:no-repeat;mix-blend-mode:multiply;animation:ov 8s infinite}
+@keyframes ov{0%{background-position:0 0;opacity:0}4%{background-position:0 0;opacity:1;animation-timing-function:steps(11,end)}50%{background-position:0 100%;opacity:1}92%{background-position:0 100%;opacity:1}100%{background-position:0 100%;opacity:0}}
+.seg button{transition:background .2s,color .2s}.seg button:hover{background:rgba(26,53,196,.12)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.oven{background-position:0 100%}}
+details.faq summary{list-style:none;cursor:pointer}details.faq summary::-webkit-details-marker{display:none}
+details.faq .pl{transition:transform .3s cubic-bezier(.2,.8,.2,1)}details.faq[open] .pl{transform:rotate(45deg)}
+details.faq summary:hover .q{color:#1A35C4}details.faq .ans{animation:op .35s ease both}@keyframes op{from{opacity:0;transform:translateY(-6px)}}
+.sheet{background:linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(rgba(255,255,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),url(../../public/assets/paper-fine.jpg) 0 0/512px 512px #ECEAE4}
+.sheet{background:linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(rgba(255,255,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),url(../../public/assets/paper-fine.jpg) 0 0/512px 512px #ECEAE4}
+.vp{width:390px;height:844px;overflow-y:auto;overflow-x:hidden;position:relative}
+.vp::-webkit-scrollbar{width:0}
+.pill{display:inline-flex;align-items:center;gap:14px;height:40px;padding:0 14px;border:2px solid #111111;background:#E9E7E2}
+.chip{height:40px;padding:0 12px;border:0;background:transparent;font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase;font-size:17px;cursor:pointer}
+.corner{position:relative}
+
+.gph{background-image:url(../../public/assets/grade-sprite.jpg);background-size:500% 200%;background-repeat:no-repeat}
+.pill{display:inline-flex;align-items:center;gap:18px;height:44px;padding:0 16px;border:2px solid #111111;background:#E9E7E2}
+.fillup{background-image:linear-gradient(#1A35C4,#1A35C4);background-repeat:no-repeat;background-position:0 100%;background-size:100% 0;transition:background-size .35s cubic-bezier(.2,.8,.2,1),color .2s}
+.fillup:hover{background-size:100% 100%;color:#E9E7E2!important}
+</style>
+</helmet>
+<div class="texa" style="width: 390px; height: 2050px; color: #111111; position: relative; overflow: hidden">
+<div style="display: flex; justify-content: center; padding: 12px 0"><div class="pill"><span style="font-family: 'Big Shoulders Stencil Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px">pH4</span><span style="font-family: 'Martian Mono', monospace; font-size: 9px">rezepte +</span></div></div>
+<div style="padding: 10px 18px 0">
+<span style="font-family: 'Martian Mono', monospace; font-size: 10px">sauerteig · 6 rezepte · seit holland</span>
+<div style="font-family: 'Big Shoulders Stencil Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 168px; line-height: .8; margin: 12px 0 14px">pH4</div>
+<p style="margin: 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 18px; line-height: 1.4">Sauerteig, so wie ich ihn backe.</p>
+<div class="oven" style="margin: 18px 0 4px"></div>
+<div style="display: flex; align-items: center; gap: 6px; font-family: 'Martian Mono', monospace; font-size: 9px"><span style="flex: 1; border-top: 1px solid #111111"></span>31 cm<span style="flex: 1; border-top: 1px solid #111111"></span></div>
+</div>
+<div style="margin: 34px 0 0; padding: 22px 18px; background: #111111; color: #E9E7E2; display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 12px; align-items: end">
+<div><span style="font-family: 'Martian Mono', monospace; font-size: 10px">ST-00</span>
+<div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 52px; line-height: .85; margin: 6px 0 10px">Starter</div>
+<p style="margin: 0 0 14px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; line-height: 1.45; color: #CFCDC8">Füttern, verdoppeln, fallen. Mein Rhythmus.</p>
+<span style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 2px solid #E9E7E2; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px; background: linear-gradient(to top, #1A35C4 35%, transparent 35%)">Zum Starter</span></div>
+<pre style="margin: 0; font-family: 'Martian Mono', monospace; font-size: 11px; line-height: 1.25; color: #E9E7E2">   .-------.
+   |       |
+   |~~~~~~~|
+   |::.:.::|
+   |:.::.::|
+   |::::.::|
+   '-------'</pre></div>
+<div style="padding: 30px 18px 0">
+<h2 style="margin: 0 0 12px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: .9; font-weight: 900">Rezepte</h2>
+<div style="padding: 12px 0 14px; border-top: 2px solid #111111; ">
+<span style="font-family: 'Martian Mono', monospace; font-size: 10px">BR-01</span>
+<div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 52px; line-height: .85; margin-top: 6px">Weizenbrot</div></div><div style="padding: 12px 0 14px; border-top: 2px solid #111111; color: #1A35C4">
+<span style="font-family: 'Martian Mono', monospace; font-size: 10px">BR-02 · aktiv beim scrollen</span>
+<div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 52px; line-height: .85; margin-top: 6px">Vollkornbrot</div><div style="margin-top: 10px"><div class="gph" role="img" aria-label="foto" style="width: 100%; aspect-ratio: 3 / 2; background-position: 0% 100%; "></div></div></div><div style="padding: 12px 0 14px; border-top: 2px solid #111111; ">
+<span style="font-family: 'Martian Mono', monospace; font-size: 10px">BR-03</span>
+<div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 52px; line-height: .85; margin-top: 6px">Saatenbrot</div></div><div style="padding: 12px 0 14px; border-top: 2px solid #111111; ">
+<span style="font-family: 'Martian Mono', monospace; font-size: 10px">BR-04</span>
+<div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 52px; line-height: .85; margin-top: 6px">Toast</div></div><div style="padding: 12px 0 14px; border-top: 2px solid #111111; ">
+<span style="font-family: 'Martian Mono', monospace; font-size: 10px">BR-05</span>
+<div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 52px; line-height: .85; margin-top: 6px">Ciabatta</div></div><div style="border-top: 2px solid #111111"></div>
+<h2 style="margin: 34px 0 6px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: .9; font-weight: 900">Was ich gelernt habe</h2><div style="display: flex; justify-content: space-between; gap: 10px; padding: 14px 0; border-top: 1px solid #111111"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-size: 16px">Brot ist flach auseinandergelaufen</span><span style="flex: none; height: 20px; padding: 0 6px; font-family: 'Martian Mono', monospace; font-size: 8px; line-height: 20px; background: #1A35C4; color: #E9E7E2; border: 1px solid #1A35C4">ging schief</span></div><div style="display: flex; justify-content: space-between; gap: 10px; padding: 14px 0; border-top: 1px solid #111111"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-size: 16px">Salz erst beim Falten</span><span style="flex: none; height: 20px; padding: 0 6px; font-family: 'Martian Mono', monospace; font-size: 8px; line-height: 20px; background: transparent; color: #111111; border: 1px solid #111111">abkürzung</span></div><div style="display: flex; justify-content: space-between; gap: 10px; padding: 14px 0; border-top: 1px solid #111111"><span style="font-family: 'Schibsted Grotesk', sans-serif; font-size: 16px">Krume zu feucht</span><span style="flex: none; height: 20px; padding: 0 6px; font-family: 'Martian Mono', monospace; font-size: 8px; line-height: 20px; background: #1A35C4; color: #E9E7E2; border: 1px solid #1A35C4">ging schief</span></div><div style="border-top: 1px solid #111111"></div></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0"><div style="margin-top: 36px; padding: 16px 18px 28px; border-top: 2px solid #111111; display: flex; justify-content: space-between; font-family: 'Martian Mono', monospace; font-size: 9px"><span>© 2026 pH4</span><span>impressum · datenschutz</span></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2050}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

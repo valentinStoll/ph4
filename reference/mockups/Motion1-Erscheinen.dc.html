@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Animation – Erscheinen und Tempo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@900&family=Big+Shoulders+Display:wght@900&family=Schibsted+Grotesk:wght@400;500&family=Martian+Mono:wght@400&display=swap">
+<style>
+body{margin:0}a{color:#111111}
+.texa{background-image:url(../../public/assets/concrete-a.jpg);background-size:1024px 1024px;background-color:#B7B5B0}
+.sheet{background:linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(rgba(255,255,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),url(../../public/assets/paper-fine.jpg) 0 0/512px 512px #ECEAE4}
+.ctl{height:40px;padding:0 14px;border:2px solid #111111;background:transparent;font-family: 'Martian Mono', monospace;font-size:11px;cursor:pointer}
+.ctl:hover{background:rgba(26,53,196,.12)}
+@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}}
+.demo{--d:.7s;--e:cubic-bezier(.2,.8,.2,1)}
+.ln{display:block;overflow:hidden}
+.clip.r0 .ln>span{display:block;animation:upA var(--d) var(--e) both}.clip.r1 .ln>span{display:block;animation:upB var(--d) var(--e) both}
+.clip .ln:nth-child(2)>span{animation-delay:calc(var(--d)*.15)!important}
+@keyframes upA{from{transform:translateY(105%)}}@keyframes upB{from{transform:translateY(105%)}}
+.sweep{position:relative;display:inline-block}
+.sweep.r0 .bar{animation:swA calc(var(--d)*1.4) var(--e) both}.sweep.r1 .bar{animation:swB calc(var(--d)*1.4) var(--e) both}
+.sweep.r0 .tx{animation:shA calc(var(--d)*1.4) steps(1,end) both}.sweep.r1 .tx{animation:shB calc(var(--d)*1.4) steps(1,end) both}
+@keyframes swA{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}50.01%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes swB{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}50.01%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes shA{0%{opacity:0}50%{opacity:1}}@keyframes shB{0%{opacity:0}50%{opacity:1}}
+.sl{position:relative;display:block}.sl .a{display:block;clip-path:inset(0 0 52% 0)}.sl .b{position:absolute;inset:0;clip-path:inset(48% 0 0 0)}
+.slice.r0 .a{animation:saA var(--d) var(--e) both}.slice.r0 .b{animation:sbA var(--d) var(--e) both}
+.slice.r1 .a{animation:saB var(--d) var(--e) both}.slice.r1 .b{animation:sbB var(--d) var(--e) both}
+@keyframes saA{from{transform:translateX(-18%);opacity:0}}@keyframes sbA{from{transform:translateX(18%);opacity:0}}
+@keyframes saB{from{transform:translateX(-18%);opacity:0}}@keyframes sbB{from{transform:translateX(18%);opacity:0}}
+.fu.r0{animation:fuA var(--d) var(--e) both;animation-delay:calc(var(--d)*.35)}.fu.r1{animation:fuB var(--d) var(--e) both;animation-delay:calc(var(--d)*.35)}
+@keyframes fuA{from{opacity:0;transform:translateY(12px)}}@keyframes fuB{from{opacity:0;transform:translateY(12px)}}
+</style>
+</helmet>
+<div class="texa" style="width: 1280px; height: 640px; box-sizing: border-box; padding: 36px 48px; color: #111111">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px">
+<span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 1">1 · Erscheinen und Tempo</span><span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #4A4845">play drücken, dann abspielen und tempo wechseln</span></div>
+<div style="display: flex; gap: 24px; align-items: center; margin-bottom: 24px">
+<button type="button" class="ctl" onClick="{{replay}}" style="background: #111111; color: #E9E7E2">▶ nochmal abspielen</button>
+<span style="font-family: 'Martian Mono', monospace; font-size: 11px">tempo:</span><div style="display: flex"><button type="button" class="ctl" onClick="{{set0}}" style="background: {{bg0}}; color: {{fg0}}; margin-left: -2px">ruhig 1,1 s</button><button type="button" class="ctl" onClick="{{set1}}" style="background: {{bg1}}; color: {{fg1}}; margin-left: -2px">mittel 0,7 s</button><button type="button" class="ctl" onClick="{{set2}}" style="background: {{bg2}}; color: {{fg2}}; margin-left: -2px">knackig 0,4 s</button></div></div>
+<div class="demo" style="--d: {{dur}}; --e: {{ease}}; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px"><div style="padding: 24px; border: 2px solid #111111; min-height: 260px"><p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 11px">a · clip reveal: zeile gleitet aus einer kante</p><div class="clip {{r}}" style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 76px; line-height: 0.82"><span class="ln"><span>Vollkorn</span></span><span class="ln"><span>brot</span></span></div><p class="fu {{r}}" style="margin: 18px 0 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 16px; line-height: 1.45">Weizen- und Dinkelvollkorn. Mein Alltagsbrot.</p></div><div style="padding: 24px; border: 2px solid #111111; min-height: 260px"><p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 11px">b · fade and sweep: blauer balken wischt drüber</p><div class="sweep {{r}}" style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 76px; line-height: 0.82"><span class="tx" style="display: block">Vollkorn<br>brot</span><span class="bar" aria-hidden="true" style="position: absolute; inset: 0; background: #1A35C4"></span></div><p class="fu {{r}}" style="margin: 18px 0 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 16px; line-height: 1.45">Weizen- und Dinkelvollkorn. Mein Alltagsbrot.</p></div><div style="padding: 24px; border: 2px solid #111111; min-height: 260px"><p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 11px">c · sliced letters: hälften setzen sich zusammen</p><div class="slice {{r}}" style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 76px; line-height: 0.82"><span class="sl"><span class="a">Vollkorn<br>brot</span><span class="b" aria-hidden="true">Vollkorn<br>brot</span></span></div><p class="fu {{r}}" style="margin: 18px 0 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 16px; line-height: 1.45">Weizen- und Dinkelvollkorn. Mein Alltagsbrot.</p></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const run = s.run || 0, t = s.t === undefined ? 1 : s.t;
+    const durs = ['1.1s', '0.7s', '0.4s'];
+    const eases = ['cubic-bezier(.25,.8,.25,1)', 'cubic-bezier(.2,.8,.2,1)', 'cubic-bezier(.7,0,.2,1)'];
+    const v = { r: 'r' + (run % 2), dur: durs[t], ease: eases[t], replay: () => this.setState({ run: run + 1 }) };
+    for (let i = 0; i < 3; i++) {
+      v['set' + i] = () => this.setState({ t: i, run: run + 1 });
+      v['bg' + i] = t === i ? '#1A35C4' : 'transparent';
+      v['fg' + i] = t === i ? '#E9E7E2' : '#111111';
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>

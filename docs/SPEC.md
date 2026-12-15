@@ -1,0 +1,145 @@
+# pH4 – design spec (binding)
+
+Look: Swiss modernism with a touch of brutalism and the motif of a **technical plan**: strict grid, huge type, concrete background, parts list and title block on millimetre paper, pencil notes in the margin. One accent colour. Calm, but alive through small purposeful motion.
+
+Live design canvas (all mockups, for humans): https://claude.ai/artifact/5i2X5rMsCcQb1Vig8cMDQK — pages "Finale Mockups", "Kleine Teile", "Animationen", "Zeitplan", "Rezept-PDF". Copies of the relevant mockup files are in `reference/mockups/`.
+
+## 1. Tokens
+
+### Colours
+| Token | Value | Use |
+|---|---|---|
+| `--ink` | `#111111` | text, rules, frames |
+| `--paper` | `#E9E7E2` | paper surfaces, text on ink/blue |
+| `--muted` | `#4A4845` | secondary text |
+| `--accent` | `#1A35C4` (Klein blue) | only for large elements/areas: active toggle, starter CTA, "ging schief" tag, schedule "genießen", focus corners, hover name colour |
+| `--pencil` | `#3A3A3A` | handwritten notes |
+| `--concrete` | `#B7B5B0` | fallback under the concrete texture |
+
+### Type
+| Role | Font | Notes |
+|---|---|---|
+| Wordmark "pH4", giant headline, codes (BR-02, ST-00) | Big Shoulders Stencil Display 900 | uppercase via `text-transform`; written as `pH4` in source |
+| Recipe names, section headings, buttons, toggles | Big Shoulders Display 900 | uppercase, tight leading (.82–.9) |
+| Body text, step text | Schibsted Grotesk 400/500 | 17–21px desktop, 16px mobile, line-height 1.45 |
+| Numbers, durations, labels, meta lines | Martian Mono 400 | 9–13px, lowercase labels |
+| Margin notes | Rock Salt | 12–17px, colour pencil or accent, rotated −1.5° to −3°, with hand-drawn arrow SVG |
+| PDF body only | Caveat 500 | see §8 |
+
+### Surfaces and textures (files in `public/assets/`)
+- **Page background:** `concrete-a.jpg` tiled at 1024px over `--concrete`; a second layer `concrete-b.jpg` crossfades in and out over 14s (`alternate`, ease-in-out) to suggest moving light. Disable the crossfade under reduced motion.
+- **Millimetre paper** (parts list, title block, PDF): `paper-fine.jpg` at 512px with a white wash and a white grid:
+  ```css
+  background:
+    linear-gradient(rgba(255,255,255,.55) 1px, transparent 1px) 0 0/8px 8px,
+    linear-gradient(90deg, rgba(255,255,255,.55) 1px, transparent 1px) 0 0/8px 8px,
+    linear-gradient(rgba(255,255,255,.9) 1px, transparent 1px) 0 0/40px 40px,
+    linear-gradient(90deg, rgba(255,255,255,.9) 1px, transparent 1px) 0 0/40px 40px,
+    linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)),
+    url(/assets/paper-fine.jpg) 0 0/512px 512px #ECEAE4;
+  ```
+- **Dither fills** for the schedule bar: `dither-light.png` (dough working), `dither-mid.png` (fridge), both at 8px, `image-rendering: pixelated`.
+- **Stippled loaf with oven spring:** `stipple-sprite.png`, 12 frames stacked vertically (each 900×581). CSS: `aspect-ratio: 900/581; background-size: 100% 1200%; mix-blend-mode: multiply;` keyframes over 8s: hidden → frame 0 at 4% → `steps(11, end)` to frame 11 at 50% → hold → fade at 100%. Reduced motion: show last frame.
+
+## 2. Photos
+- Keep the real background and light. **Do not cut out.**
+- Colour look "Film & Teal" at 60 % strength over the natural image: slight warmth, matte blacks, fine grain, a hint of teal in the shadows. Apply at build or once with `tools/photo_look.py` (documented there). `public/photos/` already contains five graded examples.
+- Photos 4:3 (recipe hero, crumb, list preview). Lazy-load below the fold.
+
+## 3. Global components
+- **MorphNav:** a small pill fixed top centre: wordmark "pH4" (stencil 22px) + mono label "rezepte +". Click opens it into a panel (width/height transition ~.5s `cubic-bezier(.2,.8,.2,1)`) with the recipe list (Display 30px) left and a photo preview right that changes on hover/focus; "schließen ×" closes. Hides on scroll down, returns on scroll up. Keyboard: Esc closes, focus trapped while open. (Idea to keep in mind: the pill could be the wordmark only; do not implement unless trivial.)
+- **Buttons:** 2px ink frame or filled; hover = **viewfinder corners** (four 12–16px corner brackets in accent scale in). Exception: the starter CTA/button uses **fill from bottom** in accent.
+- **Focus (keyboard):** viewfinder corners in accent (same as hover), never remove focus visibility.
+- **Footer:** stencil "pH4" left; mono links impressum · datenschutz · github right; 2px top rule.
+- **Tags:** "ging schief" = accent fill, paper text; "abkürzung" = 1px ink outline. Mono 10px.
+
+## 4. Home page (`/`)
+Order (see `reference/mockups/Final-Start.dc.html`):
+1. MorphNav pill.
+2. Giant "pH4" in stencil (~50vw, line-height .82). Reveal: Fade & Sweep (§7).
+3. Two-column intro: left short text (TODO(valentin)) + starter CTA "Zuerst: Starter füttern" with code ST-00 (accent filled); right the stippled loaf with oven spring, an accent dimension line "Länge × Breite" (no height) and a Rock Salt note "das ohr! entsteht im ofen…" with arrow.
+4. Starter section: code ST-00 row, ASCII jar animation (starter rises and falls in a ~14s loop, `=` marks the rubber band) with note; heading "Erst der Starter", short text, rhythm rows "gefüttert / verdoppelt, jetzt backen / fällt wieder zusammen" highlighted in sync with the jar; button "So füttere ich ihn" (fill from bottom). Source logic for the jar: see `JAR_JS` in `reference/mockups/Final-Start.dc.html`.
+5. Recipe list: rows with code BR-0X (stencil), huge name (Display, clamp(84px, 9.5vw, 136px)), plan + duration right (mono). Hover/focus: name turns accent, viewfinder corners, graded photo (4:3, 280px, rotated −2°, 2px ink outline) appears. Mobile: the row in the vertical centre of the viewport becomes active and expands its photo below.
+6. "Was ich gelernt habe": two columns (ging schief / abkürzungen) or the FAQ style from the recipe page; content TODO(valentin).
+7. Footer.
+
+## 5. Recipe page (`/rezepte/[slug]`)
+Order (see `reference/mockups/Final-Rezept.dc.html`):
+1. MorphNav pill.
+2. Hero: left code (stencil), name (Display, clamp(96px, 10vw, 150px)), subtitle, meta line (mono: plan · duration · 1 laib); right the graded loaf photo with accent dimension line "L × B cm".
+3. Toggles as square segments (2px ink frame, active = accent fill, paper text): **Mehl** (only variants Valentin tested, e.g. Standard / Dinkelvollkorn / Weizenvollkorn) and **Plan** (Über Nacht / An einem Tag). Toggling swaps quantities and steps without reload.
+4. Two columns: left sticky aside (4/12): **Stückliste** (black header bar, millimetre paper body, numbered rows: pos · amount (mono, right-aligned) · ingredient; footer "für meinen gärkorb, oval 30 cm" + accent link "andere menge"), **Schriftfeld** (title block: objekt / blatt / plan / dauer / stand), crumb photo with mono caption. Right (8/12): **Arbeitsplan** table: phase (Display 34px, rowspan) · AG number (mono 010, 020…) · step text · duration (mono, right). Pencil margin notes with arrows where relevant. Closing line in italics: "Geh nach dem Teig, nicht nach der Uhr."
+5. **Beispiel-Zeitplan** (below the work plan, as extra info): see §6.
+6. "Was ich gelernt habe" as accordion (`<details>`): tag + question (Display 40px) + "+" rotating 45° when open; answers 19px.
+7. Footer.
+- "andere menge": small option to scale the dough; scales all amounts and shows a rough bake-time hint. Standard size is Valentin's basket.
+- **Mobile** (`reference/mockups/Final-Mobil-Rezept-Ganz.dc.html`): single column; hero, toggles (full-width segments), work plan in the foreground, schedule vertical, FAQ. The parts list lives in a **black bar fixed to the bottom** ("Stückliste · 6 zutaten ↑") that opens as a sheet over the page; fallback if this proves impractical: stacked (parts list before work plan). Open question: label "Stückliste" may not read as "ingredients" to everyone; consider "Zutaten · Stückliste".
+
+## 6. Schedule bar ("Beispiel-Zeitplan")
+Reference: `reference/mockups/Zeit-Runde5.dc.html` (desktop), `Zeit-Mobil2.dc.html` (mobile).
+- One horizontal bar, 46px high, roughly true proportions (fridge clearly the biggest part), starting the **evening before** (starter out of the fridge + feed), then morning feed, mix, etc.
+- Segment fills: starter = light diagonal hatch, dough at room temp = `dither-light`, fridge = `dither-mid`, oven = ink. 1px ink borders. Labels in white chips (mono 10px, two lines: name / duration), right-aligned inside the segment.
+- Hand steps = 3px ink ticks crossing the bar; above them **handwritten notes** (Rock Salt 11px, pencil, rotated −1.5°) on up to three levels so nothing overlaps; the last note right-aligned.
+- Below: day labels (vorabend / tag 1 / tag 2) and parts of day (morgens / mittags / nachmittags / abends / nachts) when the clock is off; parts shorter than ~2.5h stay unlabeled. Optional toggle "Uhrzeit: Aus / Beispiel" (example start 21:00 the evening before).
+- Ends with a small accent box "genießen", same height as the bar.
+- Follows the Plan toggle (Über Nacht / An einem Tag).
+- Mobile: the same bar vertical, notes in a column to the right, chips in their own column.
+- Data comes from the recipe file (§9), not hard-coded.
+
+## 7. Motion (tempo "mittel": ~0.7s base, `cubic-bezier(.2,.8,.2,1)`)
+Reference: `reference/mockups/Motion*.dc.html`.
+- **Fade & Sweep with dotted edge** for headings on enter (once per element, IntersectionObserver): a band with halftone-dot edges (`radial-gradient` dots masked by a linear gradient) travels across; behind it the text unmasks via a moving `mask-image` and sharpens from 8px blur. Used for the giant "pH4" on load and section headings. Needs polish: smooth, no jank, ~1s.
+- **Buttons:** viewfinder corners (hover/focus); starter: fill from bottom.
+- **Page transition:** blue wipe (accent panel covers ~420ms, content swaps, uncovers by ~920ms). Use Astro View Transitions. Alternative kept in mind: millimetre sheet sliding over (do not build).
+- **MorphNav** as in §3.
+- **Oven spring** sprite and **ASCII jar** loops as in §1 and §4.
+- Everything off or instant under `prefers-reduced-motion`.
+
+## 8. Recipe PDF (one per recipe)
+Reference: `reference/mockups/PDF3-4-Lebendig-Spalte.dc.html`. A4, design over printer-friendliness.
+- Left sidebar (260px) on concrete: stencil "pH4", code, recipe name (Display 44px), parts list on millimetre paper, meta lines, URL at the bottom. Exactly like the mockup.
+- Right on millimetre paper: "So mach ich's:" and only the essentials in **Caveat** (~29px), daypart as a left column with blue underline, short lines slightly tilted (±0.6°), one ringed value (e.g. +50 %), section rules between dayparts. One tip in Rock Salt (accent). Signature "– Valentin, MM/JJ".
+- Build: an `/pdf/[slug]` page with `@page { size: A4; margin: 0 }`, rendered to PDF at build time with Playwright (`scripts/build-pdfs.mjs`), linked from the recipe page ("Rezept als PDF"). Later Valentin may replace Caveat with his own handwriting font (Calligraphr).
+
+## 9. Content model
+Recipes as Markdown/MDX content collection `src/content/recipes/*.md` with frontmatter validated by zod:
+```yaml
+code: BR-02
+title: Vollkornbrot
+subtitle: TODO(valentin)
+order: 2
+loaf: { lengthCm: 30, widthCm: 20, basket: "gärkorb oval 30 cm" }
+photos: { loaf: /photos/oval.jpg, crumb: /photos/krume.jpg }
+variants:            # flour toggle; first = default
+  - id: standard
+    label: Standard
+    ingredients: [{ amount: 285, unit: g, name: Weizenmehl 1050 }, …]
+plans:               # plan toggle; first = default
+  - id: nacht
+    label: Über Nacht
+    duration: ca. 21 h
+    steps:
+      - { phase: Mittags, text: "…", duration: "45 min", note?: "…" }
+    schedule:        # for the schedule bar, hours from start
+      start: { day: vorabend, clock: "21:00" }
+      segments: [{ from: 0, to: 12, kind: starter, label: starter, duration: über nacht }, …]
+      ticks: [0, 12, 16, …]
+      notes: [{ at: 0, text: "starter aus dem kühlschrank, füttern", row: 0, align: left }, …]
+faq:
+  - { tag: ging schief, question: "…", answer: "…" }
+pdf: { lines: [{ part: mittags, text: "…" }, …], tip: "…" }
+```
+Starter page `/starter` (ST-00) uses the same layout family with its own fields (rhythm, feeding ratio).
+
+## 10. Small parts
+- **Favicon:** stencil "pH4" in ink on the concrete texture with the stippled loaf faded behind (reference `Klein-Favicon3.dc.html`, variant i). Generate 16/32/48 ICO + 180 apple-touch + 512 PNG + SVG fallback with `scripts/build-icons.mjs`.
+- **Link preview (OG image, 1200×630):** graphic: concrete, stencil "pH4", recipe name in Display, mono meta line, stippled loaf bottom right (variant a). Generate per page at build. Known issue: the round loaf does not fit Toast; acceptable for now, note it.
+- **404:** "404" stencil, "Diese Seite ist nicht aufgegangen.", short text, button "Zu allen Rezepten", a flattened faded loaf.
+- **Impressum / Datenschutz:** simple pages in the same layout; texts TODO(valentin) (German § 5 DDG; no trackers, self-hosted fonts → minimal privacy text).
+
+## 11. Open points (do not block on these)
+- Top 5 recipes and all personal texts (Valentin).
+- Real loaf dimensions per recipe.
+- Mobile: findability/label of the parts list bar; dimension line on mobile not yet correct.
+- Toast OG image.
+- Domain (e.g. ph4-sauerteig.de) decided at the end; build with a configurable `site` URL.

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Animation – Fade and Sweep Feinschliff</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@900&family=Big+Shoulders+Display:wght@900&family=Schibsted+Grotesk:wght@400;500&family=Martian+Mono:wght@400&display=swap">
+<style>
+body{margin:0}a{color:#111111}
+.texa{background-image:url(../../public/assets/concrete-a.jpg);background-size:1024px 1024px;background-color:#B7B5B0}
+.sheet{background:linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(rgba(255,255,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),url(../../public/assets/paper-fine.jpg) 0 0/512px 512px #ECEAE4}
+.ctl{height:40px;padding:0 14px;border:2px solid #111111;background:transparent;font-family: 'Martian Mono', monospace;font-size:11px;cursor:pointer}
+.ctl:hover{background:rgba(26,53,196,.12)}
+@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}}
+.demo{--d:1s}
+.word{position:relative;display:inline-block;font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase;font-size:120px;line-height:.85}
+.sub{display:block;margin-top:14px;font-family: 'Schibsted Grotesk', sans-serif;font-size:18px;color:#4A4845}
+/* draft: solid bar grows and shrinks, text pops at midpoint */
+.d .bar{position:absolute;inset:0;background:#1A35C4;transform:scaleX(0)}
+.d.r0 .bar{animation:dA var(--d) cubic-bezier(.2,.8,.2,1) both}.d.r1 .bar{animation:dB var(--d) cubic-bezier(.2,.8,.2,1) both}
+.d.r0 .tx{animation:pA var(--d) steps(1,end) both}.d.r1 .tx{animation:pB var(--d) steps(1,end) both}
+@keyframes dA{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}50.01%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes dB{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}50.01%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes pA{0%{opacity:0}50%{opacity:1}}@keyframes pB{0%{opacity:0}50%{opacity:1}}
+/* refined: band with feathered edges travels across, text is unmasked behind it and sharpens */
+.f{overflow:hidden;padding:0 12px;margin:0 -12px}
+.f .tx{display:block;-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);
+-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.f.r0 .tx{animation:mA var(--d) cubic-bezier(.65,0,.35,1) both, bA var(--d) cubic-bezier(.65,0,.35,1) both}.f.r1 .tx{animation:mB var(--d) cubic-bezier(.65,0,.35,1) both, bB var(--d) cubic-bezier(.65,0,.35,1) both}
+@keyframes mA{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes mB{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes bA{from{filter:blur(8px);letter-spacing:.04em}to{filter:blur(0);letter-spacing:0}}
+@keyframes bB{from{filter:blur(8px);letter-spacing:.04em}to{filter:blur(0);letter-spacing:0}}
+.band{position:absolute;top:-6%;bottom:-6%;left:0;width:34%;pointer-events:none;transform:translateX(-110%)}
+.f.r0 .band{animation:tA var(--d) cubic-bezier(.65,0,.35,1) both}.f.r1 .band{animation:tB var(--d) cubic-bezier(.65,0,.35,1) both}
+@keyframes tA{0%{transform:translateX(-110%);opacity:1}80%{opacity:1}100%{transform:translateX(320%);opacity:0}}
+@keyframes tB{0%{transform:translateX(-110%);opacity:1}80%{opacity:1}100%{transform:translateX(320%);opacity:0}}
+.soft .band{background:linear-gradient(90deg,transparent,rgba(26,53,196,.85) 40%,#1A35C4 60%,transparent)}
+.dots .band{background:radial-gradient(circle,#1A35C4 46%,transparent 52%) 0 0/7px 7px;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%,#000 60%,transparent);mask-image:linear-gradient(90deg,transparent,#000 45%,#000 60%,transparent)}
+.dots .band::after{content:"";position:absolute;inset:0 38% 0 46%;background:#1A35C4}
+.sub2{opacity:0}.f.r0 .sub2{animation:sA .6s cubic-bezier(.65,0,.35,1) calc(var(--d)*.55) both}.f.r1 .sub2{animation:sB .6s cubic-bezier(.65,0,.35,1) calc(var(--d)*.55) both}
+.d.r0 .sub2{animation:sA .6s cubic-bezier(.65,0,.35,1) calc(var(--d)*.55) both}.d.r1 .sub2{animation:sB .6s cubic-bezier(.65,0,.35,1) calc(var(--d)*.55) both}
+@keyframes sA{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sB{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div class="texa" style="width: 1280px; height: 560px; box-sizing: border-box; padding: 36px 48px; color: #111111">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px">
+<span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 1">5 · Fade and Sweep, Feinschliff</span><span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #4A4845">tempo mittel · zeitlupe zum genauen hinsehen</span></div>
+<div style="display: flex; gap: 12px; align-items: center; margin-bottom: 20px">
+<button type="button" class="ctl" onClick="{{replay}}" style="background: #111111; color: #E9E7E2">▶ nochmal abspielen</button>
+<button type="button" class="ctl" onClick="{{slow}}" style="background: {{slowBg}}">{{slowTx}}</button></div>
+<div class="demo" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; --d: {{dur}}">
+<div><p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 11px">entwurf · wie bisher</p>
+<div style="height: 330px; border: 2px solid #111111; padding: 40px 28px; box-sizing: border-box; overflow: hidden">
+<div class="d {{r}}"><span class="word"><span class="tx">Brot</span><span class="band"></span><span class="bar"></span></span>
+<span class="sub sub2">Sauerteig, so wie ich ihn backe.</span></div></div>
+<p style="margin: 12px 0 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; line-height: 1.45; color: #4A4845">Harter Balken, Text springt in der Mitte an. Wirkt mechanisch.</p></div>
+<div><p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 11px">feinschliff a · weiche kante</p>
+<div style="height: 330px; border: 2px solid #111111; padding: 40px 28px; box-sizing: border-box; overflow: hidden">
+<div class="f soft {{r}}"><span class="word"><span class="tx">Brot</span><span class="band"></span><span class="bar"></span></span>
+<span class="sub sub2">Sauerteig, so wie ich ihn backe.</span></div></div>
+<p style="margin: 12px 0 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; line-height: 1.45; color: #4A4845">Ein Lichtstreifen mit weichen Rändern zieht durch. Dahinter blendet der Text fließend ein und wird scharf.</p></div>
+<div><p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 11px">feinschliff b · rasterkante</p>
+<div style="height: 330px; border: 2px solid #111111; padding: 40px 28px; box-sizing: border-box; overflow: hidden">
+<div class="f dots {{r}}"><span class="word"><span class="tx">Brot</span><span class="band"></span><span class="bar"></span></span>
+<span class="sub sub2">Sauerteig, so wie ich ihn backe.</span></div></div>
+<p style="margin: 12px 0 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; line-height: 1.45; color: #4A4845">Gleicher Ablauf, aber die Ränder lösen sich in Punkte auf. Greift das Stippling vom Laib auf.</p></div>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const run = s.run || 0;
+    const slow = !!s.slow;
+    return { r: 'r' + (run % 2), dur: slow ? '3s' : '1s', slowBg: slow ? 'rgba(26,53,196,.18)' : 'transparent',
+             slowTx: slow ? 'zeitlupe an' : 'zeitlupe aus',
+             replay: () => this.setState({ run: run + 1 }),
+             slow: () => this.setState({ slow: !slow, run: run + 1 }) };
+  }
+}
+</script>
+</body>
+</html>

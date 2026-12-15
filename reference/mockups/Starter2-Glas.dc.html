@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Starter – Glas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Schibsted+Grotesk:wght@400;500&family=Fragment+Mono&family=Reenie+Beanie&display=swap">
+<style>
+body{margin:0}a{color:#111111}a:hover{color:#1F3FE0}
+.texa{background-image:url(../../public/assets/concrete-a.jpg);background-size:1024px 1024px;background-color:#B7B5B0}
+.texb{position:absolute;inset:0;background-image:url(../../public/assets/concrete-b.jpg);background-size:1024px 1024px;animation:lt 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes lt{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div class="texa" style="position: relative; overflow: hidden; width: 100%; min-height: 880px; color: #111111"><div class="texb" aria-hidden="true"></div><div style="position: relative; max-width: 1360px; margin: 0 auto; padding: 72px 40px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid #111111; padding-top: 14px">
+<span style="font-family: 'Fragment Mono', monospace; font-size: 13px; ">ST-00 · zuerst</span><span style="font-family: 'Fragment Mono', monospace; font-size: 13px; ">ohne den läuft keins der rezepte</span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; margin-top: 40px">
+<figure style="position: relative; margin: 0">
+<pre role="img" aria-label="ASCII-Glas mit Starter, der aufgeht und wieder fällt" style="margin: 0; font-family: 'Fragment Mono', monospace; font-size: 12px; line-height: 1.05; color: #111111">{{art}}</pre>
+<figcaption style="margin: 10px 0 0 12px; color: #1F3FE0; font-family: 'Reenie Beanie', cursive; font-size: 26px; line-height: 0.9; transform: rotate(-2deg)">die = striche sind mein gummiband:<br>so hoch stand er nach dem füttern.</figcaption>
+</figure>
+<div>
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-size: 120px; font-weight: 900; text-transform: uppercase; line-height: 0.82">Erst der<br>Starter</h2>
+<p style="margin: 24px 0 28px; max-width: 40ch; font-family: 'Schibsted Grotesk', sans-serif; font-size: 19px; line-height: 1.45">Mein Starter lebt im Glas. Ich backe, wenn er sich verdoppelt hat. Das Glas links zeigt den Rhythmus.</p>
+<div style="display: flex; gap: 20px; align-items: baseline; padding: 12px 0; border-top: 1px solid #111111; color: {{c0}}"><span style="font-family: 'Fragment Mono', monospace; font-size: 13px; flex: 0 0 70px">0 h</span><span style="font-family: 'Big Shoulders Display', sans-serif; font-size: 34px; text-transform: uppercase; line-height: 1; font-weight: {{w0}}">gefüttert</span></div><div style="display: flex; gap: 20px; align-items: baseline; padding: 12px 0; border-top: 1px solid #111111; color: {{c1}}"><span style="font-family: 'Fragment Mono', monospace; font-size: 13px; flex: 0 0 70px">4–6 h</span><span style="font-family: 'Big Shoulders Display', sans-serif; font-size: 34px; text-transform: uppercase; line-height: 1; font-weight: {{w1}}">verdoppelt, jetzt backen</span></div><div style="display: flex; gap: 20px; align-items: baseline; padding: 12px 0; border-top: 1px solid #111111; color: {{c2}}"><span style="font-family: 'Fragment Mono', monospace; font-size: 13px; flex: 0 0 70px">danach</span><span style="font-family: 'Big Shoulders Display', sans-serif; font-size: 34px; text-transform: uppercase; line-height: 1; font-weight: {{w2}}">fällt wieder zusammen</span></div>
+<div style="border-top: 1px solid #111111"></div>
+<a href="#" style="display: inline-block; margin-top: 28px; padding: 14px 20px; background: #111111; color: #E9E7E2; font-family: 'Big Shoulders Display', sans-serif; font-size: 30px; font-weight: 900; text-transform: uppercase; text-decoration: none; line-height: 1">So füttere ich ihn</a>
+</div>
+</div>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":880}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) this.timer = setInterval(() => this.setState({ t: ((this.state && this.state.t) || 0) + 1 }), 120);
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+  hash(a, b) {
+    const h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+    return h - Math.floor(h);
+  }
+  jar(t) {
+    const cols = 58, rows = 36, left = 6, right = 51, bottom = 34, top = 3;
+    const cycle = 120;
+    const ph = (t % cycle) / cycle;
+    const level = 0.32 + 0.5 * (ph < 0.75 ? Math.sin(ph / 0.75 * Math.PI / 2) : 1 - (ph - 0.75) / 0.25);
+    const surface = bottom - Math.round(level * (bottom - top - 2));
+    const band = bottom - Math.round(0.32 * (bottom - top - 2));
+    const dense = '%#&@8B';
+    const out = [];
+    for (let j = 0; j < rows; j++) {
+      let line = '';
+      for (let i = 0; i < cols; i++) {
+        const inside = i > left && i < right && j > top && j < bottom;
+        if (j === top && (i === left || i === right)) { line += '.'; continue; }
+        if ((i === left || i === right) && j > top && j < bottom) { line += '|'; continue; }
+        if (j === bottom && i >= left && i <= right) { line += (i === left || i === right) ? "'" : '-'; continue; }
+        if (j === band && (i === left - 1 || i === right + 1)) { line += '='; continue; }
+        if (!inside) { line += ' '; continue; }
+        const dome = Math.round(1.6 * Math.cos((i - (left + right) / 2) / (right - left) * Math.PI));
+        const s = surface - dome;
+        if (j < s) { line += (j === s - 1 && this.hash(i, Math.floor(t / 3)) > 0.8) ? '.' : ' '; continue; }
+        const b = this.hash(i, j + Math.floor(t / 2));
+        if (b > 0.975) { line += 'o'; continue; }
+        if (b > 0.955) { line += '°'; continue; }
+        if (j === s) { line += '~'; continue; }
+        const k = Math.floor(this.hash(i, j) * 6 + t * 0.1);
+        line += dense[k % dense.length];
+      }
+      out.push(line);
+    }
+    const stage = ph < 0.15 ? 0 : (ph < 0.75 ? 1 : 2);
+    return { art: out.join('\n'), stage };
+  }
+  renderVals() {
+    const j = this.jar((this.state && this.state.t) || 0);
+    const on = '#111111', off = '#8A8781';
+    return { art: j.art, c0: j.stage === 0 ? on : off, c1: j.stage === 1 ? on : off, c2: j.stage === 2 ? on : off,
+             w0: j.stage === 0 ? '900' : '400', w1: j.stage === 1 ? '900' : '400', w2: j.stage === 2 ? '900' : '400' };
+  }
+}
+</script>
+</body>
+</html>

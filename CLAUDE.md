@@ -1,0 +1,26 @@
+# pH4 – project rules for Claude Code
+
+pH4 is Valentin's personal sourdough recipe site: a reference book of his own tested recipes ("so mache ich das"), not a blog, not a tutorial. It is also a GitHub portfolio piece. The design is fully decided; your job is to build it faithfully.
+
+## Read first
+1. `docs/SPEC.md`: binding design spec (tokens, pages, components, motion).
+2. `docs/PLAN.md`: task list with acceptance criteria. Work top to bottom.
+3. `progress.md`: what is done. Update it after every task.
+4. `reference/`: the approved mockups (HTML from the design canvas) and screenshots notes. When SPEC and a mockup disagree, SPEC wins.
+
+## Hard rules
+- **Language:** site content in German. All code, comments, commit messages, log output in English.
+- **Stack:** Astro (latest stable) + React islands only where interactive. Static output. Deploy target GitHub Pages (do not deploy; only prepare the workflow file).
+- **No new design decisions.** If something is undefined, pick the most conservative option consistent with SPEC, note it in `progress.md` under "Assumptions", and move on.
+- **Texts:** never invent personal texts for Valentin. Use the placeholders from `content/` and mark them `TODO(valentin)`. Raw notes in `content/rohmaterial-aus-chat.md` are private input; never copy them verbatim onto the site and keep the file git-ignored.
+- **Anti AI look:** no gradients, glows, rounded cards, emoji, generic hero illustrations, Inter/system fonts, purple. Use the Hallmark skill if installed (`github.com/nutlope/hallmark`) for a final pass.
+- **Accessibility:** semantic HTML, visible focus (viewfinder corners, see SPEC), `prefers-reduced-motion` respected everywhere, alt texts, contrast AA for body text.
+- **Performance:** no client JS on pages that do not need it; images as AVIF/WebP with explicit sizes; fonts self-hosted via `@fontsource` or local files, `font-display: swap`.
+- **Git:** one commit per task, message `feat(task-X.Y): …`. Never force-push. Work on branch `build/overnight`.
+- **Safety:** do not publish, deploy, or push to `main`. Do not delete files outside the repo. Do not add paid services or trackers.
+
+## Naming
+Use clear English names (`RecipeLayout`, `PartsList`, `ScheduleBar`, `MorphNav`, `StarterJar`). Avoid vague names like `data`, `item2`, `helper`. Flag bad names in review.
+
+## Definition of done (whole project)
+All tasks in `docs/PLAN.md` checked, `npm run build` passes with no warnings, `npm run check` (astro check) clean, Playwright visual checks pass for desktop 1280 and mobile 390, Lighthouse accessibility ≥ 95 on home and one recipe page.

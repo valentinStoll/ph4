@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>pH4 – Startseite</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@900&family=Big+Shoulders+Display:wght@900&family=Schibsted+Grotesk:wght@400;500&family=Martian+Mono:wght@400&family=Rock+Salt&display=swap">
+<style>
+body{margin:0}a{color:#111111}a:hover{color:#1A35C4}
+.texa{background-image:url(../../public/assets/concrete-a.jpg);background-size:1024px 1024px;background-color:#B7B5B0}
+.texb{position:absolute;inset:0;background-image:url(../../public/assets/concrete-b.jpg);background-size:1024px 1024px;animation:lt 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes lt{from{opacity:0}to{opacity:1}}
+.oven{width:100%;aspect-ratio:900/581;background-image:url(../../public/assets/stipple-sprite.png);background-size:100% 1200%;background-repeat:no-repeat;mix-blend-mode:multiply;animation:ov 8s infinite}
+@keyframes ov{0%{background-position:0 0;opacity:0}4%{background-position:0 0;opacity:1;animation-timing-function:steps(11,end)}50%{background-position:0 100%;opacity:1}92%{background-position:0 100%;opacity:1}100%{background-position:0 100%;opacity:0}}
+.wipe{animation:wp 1.1s cubic-bezier(.7,0,.2,1) both}@keyframes wp{from{clip-path:inset(0 100% 0 0)}}
+.vf{position:relative;display:inline-block}.vf i{position:absolute;width:16px;height:16px;border:0 solid #1A35C4;opacity:0;transform:scale(1.25);transition:opacity .2s,transform .3s}
+.row:hover .vf i,.row.on .vf i{opacity:1;transform:none}.row .nm{transition:color .2s}.row:hover .nm,.row.on .nm{color:#1A35C4}
+.row .pv{opacity:0;transform:translateY(8px) rotate(-2deg);transition:opacity .25s,transform .35s}.row:hover .pv,.row.on .pv{opacity:1;transform:rotate(-2deg)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.oven{background-position:0 100%}}
+
+.gph{background-image:url(../../public/assets/grade-sprite.jpg);background-size:500% 200%;background-repeat:no-repeat}
+.pill{display:inline-flex;align-items:center;gap:18px;height:44px;padding:0 16px;border:2px solid #111111;background:#E9E7E2}
+.fillup{background-image:linear-gradient(#1A35C4,#1A35C4);background-repeat:no-repeat;background-position:0 100%;background-size:100% 0;transition:background-size .35s cubic-bezier(.2,.8,.2,1),color .2s}
+.fillup:hover{background-size:100% 100%;color:#E9E7E2!important}
+</style>
+</helmet>
+<div class="texa" style="position: relative; overflow: hidden; width: 100%; min-height: 3500px; color: #111111">
+<div class="texb" aria-hidden="true"></div>
+<div style="position: relative; max-width: 1360px; margin: 0 auto; padding: 0 40px; box-sizing: border-box">
+<header style="display: flex; justify-content: center; padding: 20px 0"><div class="pill"><span style="font-family: 'Big Shoulders Stencil Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px">pH4</span><span style="font-family: 'Martian Mono', monospace; font-size: 10px">rezepte +</span></div></header>
+<h1 class="wipe" style="margin: 8px 0 0 -6px; font-family: 'Big Shoulders Stencil Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 50vw; line-height: 0.82; letter-spacing: -0.01em">pH4</h1>
+<section style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: end; padding: 48px 0 120px">
+<div style="display: flex; flex-direction: column; gap: 36px">
+<p style="margin: 0; max-width: 34ch; font-family: 'Schibsted Grotesk', sans-serif; font-size: 21px; line-height: 1.4">Hey, ich bin Valentin. Das sind meine Sauerteig-Rezepte, genau so, wie ich sie backe. Kein Tutorial, nur mein Weg.</p>
+<a href="#" style="align-self: flex-start; display: inline-flex; gap: 18px; align-items: baseline; padding: 16px 22px; background: #1A35C4; color: #E9E7E2; text-decoration: none">
+<span style="font-family: 'Big Shoulders Stencil Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 16px; letter-spacing: 0.04em">ST-00</span><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 38px; line-height: 1">Zuerst: Starter füttern</span></a>
+</div>
+<figure style="position: relative; margin: 0; padding: 36px 0 64px 0">
+<div class="oven" role="img" aria-label="Gestippelte Grafik meines Laibs, der im Ofen aufgeht"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 26px; border-top: 2px solid #1A35C4"><span style="position: absolute; left: 0; top: -8px; height: 14px; border-left: 2px solid #1A35C4"></span><span style="position: absolute; right: 0; top: -8px; height: 14px; border-left: 2px solid #1A35C4"></span><span style="position: absolute; left: 50%; top: 8px; transform: translateX(-50%); font-family: 'Martian Mono', monospace; font-size: 12px; color: #1A35C4; padding: 0 8px">30 × 20 cm</span></div>
+<figcaption style="position: absolute; right: 0; top: -40px; display: flex; gap: 6px; color: #3A3A3A; transform: rotate(-3deg)">
+<span style="font-family: 'Rock Salt', cursive; font-size: 17px; line-height: 1.5; text-align: right">das ohr! entsteht im ofen,<br>wenn der schnitt aufreißt.</span><svg width="44" height="33" viewBox="0 0 46 34" fill="none" aria-hidden="true" style="flex: none"><path d="M44 6 C 30 2, 16 8, 6 24" stroke="#3A3A3A" stroke-width="2" stroke-linecap="round"/><path d="M6 24 L 6 13 M6 24 L 16 20" stroke="#3A3A3A" stroke-width="2" stroke-linecap="round"/></svg></figcaption>
+</figure>
+</section>
+<section style="padding: 0 0 120px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid #111111; padding-top: 14px">
+<span style="font-family: 'Big Shoulders Stencil Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px; letter-spacing: 0.04em">ST-00</span><span style="font-family: 'Martian Mono', monospace; font-size: 12px">ohne den läuft keins der rezepte</span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; margin-top: 40px">
+<figure style="margin: 0">
+<pre role="img" aria-label="ASCII-Glas mit Starter, der aufgeht und wieder fällt" style="margin: 0; font-family: 'Martian Mono', monospace; font-size: 11px; line-height: 1.1; color: #111111">{{art}}</pre>
+<figcaption style="display: flex; gap: 6px; margin: 12px 0 0 12px; color: #3A3A3A; transform: rotate(-2deg)"><svg width="36" height="27" viewBox="0 0 46 34" fill="none" aria-hidden="true" style="flex: none"><path d="M44 6 C 30 2, 16 8, 6 24" stroke="#3A3A3A" stroke-width="2" stroke-linecap="round"/><path d="M6 24 L 6 13 M6 24 L 16 20" stroke="#3A3A3A" stroke-width="2" stroke-linecap="round"/></svg><span style="font-family: 'Rock Salt', cursive; font-size: 15px; line-height: 1.5">die = striche sind mein gummiband.</span></figcaption>
+</figure>
+<div>
+<h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 120px; line-height: 0.82">Erst der<br>Starter</h2>
+<p style="margin: 24px 0 28px; max-width: 40ch; font-family: 'Schibsted Grotesk', sans-serif; font-size: 19px; line-height: 1.45">Mein Starter lebt im Glas. Ich backe, wenn er sich verdoppelt hat. Das Glas zeigt den Rhythmus.</p>
+<div style="display: flex; gap: 20px; align-items: baseline; padding: 12px 0; border-top: 1px solid #111111; color: {{c0}}"><span style="flex: 0 0 70px; font-family: 'Martian Mono', monospace; font-size: 12px">0 h</span><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 1; font-weight: {{w0}}">gefüttert</span></div><div style="display: flex; gap: 20px; align-items: baseline; padding: 12px 0; border-top: 1px solid #111111; color: {{c1}}"><span style="flex: 0 0 70px; font-family: 'Martian Mono', monospace; font-size: 12px">4–6 h</span><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 1; font-weight: {{w1}}">verdoppelt, jetzt backen</span></div><div style="display: flex; gap: 20px; align-items: baseline; padding: 12px 0; border-top: 1px solid #111111; color: {{c2}}"><span style="flex: 0 0 70px; font-family: 'Martian Mono', monospace; font-size: 12px">danach</span><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 1; font-weight: {{w2}}">fällt wieder zusammen</span></div><div style="border-top: 1px solid #111111"></div>
+<a href="#" style="display: inline-block; margin-top: 28px; padding: 14px 20px; border: 2px solid #111111; color: #111111; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 30px; line-height: 1; text-decoration: none" class="fillup">So füttere ich ihn</a>
+</div></div>
+</section>
+<section style="padding-bottom: 120px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px"><h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 1">Rezepte</h2><span style="font-family: 'Martian Mono', monospace; font-size: 12px">5 brote · alle selbst erprobt</span></div>
+<a href="#" class="row" style="position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr) 200px; align-items: center; padding: 14px 0 10px; border-top: 2px solid #111111; text-decoration: none; color: #111111">
+<span style="font-family: 'Big Shoulders Stencil Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px; letter-spacing: 0.04em">BR-01</span>
+<span><span class="vf"><span class="nm" style="display: block; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(84px, 9.5vw, 136px); line-height: 0.82">Weizenbrot</span><i style="left:-12px;top:-6px;border-width:2px 0 0 2px"></i><i style="right:-12px;top:-6px;border-width:2px 2px 0 0"></i><i style="left:-12px;bottom:-2px;border-width:0 0 2px 2px"></i><i style="right:-12px;bottom:-2px;border-width:0 2px 2px 0"></i></span></span>
+<span style="font-family: 'Martian Mono', monospace; font-size: 12px; text-align: right; line-height: 1.6">über nacht<br>ca. 20 h</span>
+<div class="pv" style="position: absolute; right: 230px; top: 50%; margin-top: -105px; width: 280px; z-index: 2; pointer-events: none"><div class="gph" role="img" aria-label="foto" style="width: 100%; aspect-ratio: 4 / 3; background-position: 25% 100%; outline: 2px solid #111111"></div></div>
+</a><a href="#" class="row on" style="position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr) 200px; align-items: center; padding: 14px 0 10px; border-top: 2px solid #111111; text-decoration: none; color: #111111">
+<span style="font-family: 'Big Shoulders Stencil Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px; letter-spacing: 0.04em">BR-02</span>
+<span><span class="vf"><span class="nm" style="display: block; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(84px, 9.5vw, 136px); line-height: 0.82">Vollkornbrot</span><i style="left:-12px;top:-6px;border-width:2px 0 0 2px"></i><i style="right:-12px;top:-6px;border-width:2px 2px 0 0"></i><i style="left:-12px;bottom:-2px;border-width:0 0 2px 2px"></i><i style="right:-12px;bottom:-2px;border-width:0 2px 2px 0"></i></span></span>
+<span style="font-family: 'Martian Mono', monospace; font-size: 12px; text-align: right; line-height: 1.6">über nacht<br>ca. 21 h</span>
+<div class="pv" style="position: absolute; right: 230px; top: 50%; margin-top: -105px; width: 280px; z-index: 2; pointer-events: none"><div class="gph" role="img" aria-label="foto" style="width: 100%; aspect-ratio: 4 / 3; background-position: 0% 100%; outline: 2px solid #111111"></div></div>
+</a><a href="#" class="row" style="position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr) 200px; align-items: center; padding: 14px 0 10px; border-top: 2px solid #111111; text-decoration: none; color: #111111">
+<span style="font-family: 'Big Shoulders Stencil Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px; letter-spacing: 0.04em">BR-03</span>
+<span><span class="vf"><span class="nm" style="display: block; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(84px, 9.5vw, 136px); line-height: 0.82">Saatenbrot</span><i style="left:-12px;top:-6px;border-width:2px 0 0 2px"></i><i style="right:-12px;top:-6px;border-width:2px 2px 0 0"></i><i style="left:-12px;bottom:-2px;border-width:0 0 2px 2px"></i><i style="right:-12px;bottom:-2px;border-width:0 2px 2px 0"></i></span></span>
+<span style="font-family: 'Martian Mono', monospace; font-size: 12px; text-align: right; line-height: 1.6">über nacht<br>ca. 22 h</span>
+<div class="pv" style="position: absolute; right: 230px; top: 50%; margin-top: -105px; width: 280px; z-index: 2; pointer-events: none"><div class="gph" role="img" aria-label="foto" style="width: 100%; aspect-ratio: 4 / 3; background-position: 50% 100%; outline: 2px solid #111111"></div></div>
+</a><a href="#" class="row" style="position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr) 200px; align-items: center; padding: 14px 0 10px; border-top: 2px solid #111111; text-decoration: none; color: #111111">
+<span style="font-family: 'Big Shoulders Stencil Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px; letter-spacing: 0.04em">BR-04</span>
+<span><span class="vf"><span class="nm" style="display: block; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(84px, 9.5vw, 136px); line-height: 0.82">Toast</span><i style="left:-12px;top:-6px;border-width:2px 0 0 2px"></i><i style="right:-12px;top:-6px;border-width:2px 2px 0 0"></i><i style="left:-12px;bottom:-2px;border-width:0 0 2px 2px"></i><i style="right:-12px;bottom:-2px;border-width:0 2px 2px 0"></i></span></span>
+<span style="font-family: 'Martian Mono', monospace; font-size: 12px; text-align: right; line-height: 1.6">an einem tag<br>ca. 8 h</span>
+<div class="pv" style="position: absolute; right: 230px; top: 50%; margin-top: -105px; width: 280px; z-index: 2; pointer-events: none"><div class="gph" role="img" aria-label="foto" style="width: 100%; aspect-ratio: 4 / 3; background-position: 100% 100%; outline: 2px solid #111111"></div></div>
+</a><a href="#" class="row" style="position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr) 200px; align-items: center; padding: 14px 0 10px; border-top: 2px solid #111111; text-decoration: none; color: #111111">
+<span style="font-family: 'Big Shoulders Stencil Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px; letter-spacing: 0.04em">BR-05</span>
+<span><span class="vf"><span class="nm" style="display: block; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(84px, 9.5vw, 136px); line-height: 0.82">Ciabatta</span><i style="left:-12px;top:-6px;border-width:2px 0 0 2px"></i><i style="right:-12px;top:-6px;border-width:2px 2px 0 0"></i><i style="left:-12px;bottom:-2px;border-width:0 0 2px 2px"></i><i style="right:-12px;bottom:-2px;border-width:0 2px 2px 0"></i></span></span>
+<span style="font-family: 'Martian Mono', monospace; font-size: 12px; text-align: right; line-height: 1.6">an einem tag<br>ca. 9 h</span>
+<div class="pv" style="position: absolute; right: 230px; top: 50%; margin-top: -105px; width: 280px; z-index: 2; pointer-events: none"><div class="gph" role="img" aria-label="foto" style="width: 100%; aspect-ratio: 4 / 3; background-position: 75% 100%; outline: 2px solid #111111"></div></div>
+</a><div style="border-top: 2px solid #111111"></div>
+</section>
+<section style="padding-bottom: 96px">
+<h2 style="margin: 0 0 28px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 72px; line-height: 0.9">Was ich gelernt habe</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+<div><span style="display: inline-block; margin-bottom: 10px; padding: 4px 8px; background: #1A35C4; color: #E9E7E2; font-family: 'Martian Mono', monospace; font-size: 11px">ging schief</span><ul style="list-style: none; margin: 0; padding: 0"><li style="padding: 12px 0; border-top: 1px solid #111111; font-family: 'Schibsted Grotesk', sans-serif; font-size: 18px; line-height: 1.45">Teig zu früh in den Kühlschrank, Brot blieb flach.</li><li style="padding: 12px 0; border-top: 1px solid #111111; font-family: 'Schibsted Grotesk', sans-serif; font-size: 18px; line-height: 1.45">Ohne Dampf gebacken, Kruste riss überall auf.</li></ul></div>
+<div><span style="display: inline-block; margin-bottom: 10px; padding: 4px 8px; border: 1px solid #111111; font-family: 'Martian Mono', monospace; font-size: 11px">abkürzungen, die funktionieren</span><ul style="list-style: none; margin: 0; padding: 0"><li style="padding: 12px 0; border-top: 1px solid #111111; font-family: 'Schibsted Grotesk', sans-serif; font-size: 18px; line-height: 1.45">Salz gebe ich oft erst beim Falten dazu. Kein Unterschied gemerkt.</li><li style="padding: 12px 0; border-top: 1px solid #111111; font-family: 'Schibsted Grotesk', sans-serif; font-size: 18px; line-height: 1.45">Teig zu fest? 10–15 g Wasser nachschütten, fertig.</li></ul></div>
+</div>
+</section>
+<footer style="display: flex; justify-content: space-between; align-items: baseline; padding: 24px 0 40px; border-top: 2px solid #111111">
+<span style="font-family: 'Big Shoulders Stencil Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 20px">pH4</span>
+<span style="display: flex; gap: 24px; font-family: 'Martian Mono', monospace; font-size: 11px"><a href="#">impressum</a><a href="#">datenschutz</a><a href="#">github</a></span></footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3500}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) this.timer = setInterval(() => this.setState({ t: ((this.state && this.state.t) || 0) + 1 }), 120);
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+  hash(a, b) {
+    const h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+    return h - Math.floor(h);
+  }
+  jar(t) {
+    const cols = 58, rows = 36, left = 6, right = 51, bottom = 34, top = 3;
+    const ph = (t % 120) / 120;
+    const level = 0.32 + 0.5 * (ph < 0.75 ? Math.sin(ph / 0.75 * Math.PI / 2) : 1 - (ph - 0.75) / 0.25);
+    const surface = bottom - Math.round(level * (bottom - top - 2));
+    const band = bottom - Math.round(0.32 * (bottom - top - 2));
+    const dense = '%#&@8B';
+    const out = [];
+    for (let j = 0; j < rows; j++) {
+      let line = '';
+      for (let i = 0; i < cols; i++) {
+        const inside = i > left && i < right && j > top && j < bottom;
+        if (j === top && (i === left || i === right)) { line += '.'; continue; }
+        if ((i === left || i === right) && j > top && j < bottom) { line += '|'; continue; }
+        if (j === bottom && i >= left && i <= right) { line += (i === left || i === right) ? "'" : '-'; continue; }
+        if (j === band && (i === left - 1 || i === right + 1)) { line += '='; continue; }
+        if (!inside) { line += ' '; continue; }
+        const dome = Math.round(1.6 * Math.cos((i - (left + right) / 2) / (right - left) * Math.PI));
+        const s = surface - dome;
+        if (j < s) { line += ' '; continue; }
+        const b = this.hash(i, j + Math.floor(t / 2));
+        if (b > 0.975) { line += 'o'; continue; }
+        if (b > 0.955) { line += '°'; continue; }
+        if (j === s) { line += '~'; continue; }
+        line += dense[Math.floor(this.hash(i, j) * 6 + t * 0.1) % dense.length];
+      }
+      out.push(line);
+    }
+    return { art: out.join('\n'), stage: ph < 0.15 ? 0 : (ph < 0.75 ? 1 : 2) };
+  }
+  renderVals() {
+    const j = this.jar((this.state && this.state.t) || 0);
+    const on = '#1A35C4', off = '#6E6B66';
+    return { art: j.art, c0: j.stage === 0 ? on : off, c1: j.stage === 1 ? on : off, c2: j.stage === 2 ? on : off,
+             w0: j.stage === 0 ? '900' : '400', w1: j.stage === 1 ? '900' : '400', w2: j.stage === 2 ? '900' : '400' };
+  }
+}
+</script>
+</body>
+</html>

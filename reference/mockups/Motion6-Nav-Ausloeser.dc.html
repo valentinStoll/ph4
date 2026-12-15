@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Animation – Navigation Auslöser</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@900&family=Big+Shoulders+Display:wght@900&family=Schibsted+Grotesk:wght@400;500&family=Martian+Mono:wght@400&display=swap">
+<style>
+body{margin:0}a{color:#111111}
+.texa{background-image:url(../../public/assets/concrete-a.jpg);background-size:1024px 1024px;background-color:#B7B5B0}
+.sheet{background:linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(rgba(255,255,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.9) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),url(../../public/assets/paper-fine.jpg) 0 0/512px 512px #ECEAE4}
+.ctl{height:40px;padding:0 14px;border:2px solid #111111;background:transparent;font-family: 'Martian Mono', monospace;font-size:11px;cursor:pointer}
+.ctl:hover{background:rgba(26,53,196,.12)}
+@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}}
+.win{position:relative;height:380px;border:2px solid #111111;overflow:hidden}
+.morph{position:absolute;left:50%;top:14px;transform:translateX(-50%);border:2px solid #111111;background:#E9E7E2;overflow:hidden;
+transition:width .5s cubic-bezier(.65,0,.35,1),height .5s cubic-bezier(.65,0,.35,1),top .4s cubic-bezier(.65,0,.35,1),opacity .3s}
+.it{transition:color .2s,padding-left .25s}.it:hover{color:#1A35C4;padding-left:6px}
+.ln{height:10px;background:rgba(17,17,17,.12);margin:0 0 10px}
+</style>
+</helmet>
+<div class="texa" style="width: 1280px; height: 600px; box-sizing: border-box; padding: 36px 48px; color: #111111">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px">
+<span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 40px; line-height: 1">6 · Morph-Navigation: wann erscheint sie?</span><span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #4A4845">leiste anklicken oder drüberfahren</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px"><div><p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 11px">a · immer sichtbar, klick öffnet</p><div class="win texa"><div style="padding: 90px 24px 0"><div class="ln" style="width: 70%"></div><div class="ln" style="width: 92%"></div><div class="ln" style="width: 85%"></div><div class="ln" style="width: 60%"></div><div class="ln" style="width: 90%"></div><div class="ln" style="width: 78%"></div><div class="ln" style="width: 88%"></div><div class="ln" style="width: 50%"></div><div class="ln" style="width: 82%"></div><div class="ln" style="width: 74%"></div><div class="ln" style="width: 90%"></div><div class="ln" style="width: 66%"></div><div class="ln" style="width: 80%"></div><div class="ln" style="width: 58%"></div></div>
+<div class="morph" style="width: {{wa}}; height: {{ha}}; top: {{topa}}">
+<button type="button" onClick="{{togglea}}" style="display: flex; width: 100%; justify-content: space-between; align-items: center; height: 44px; padding: 0 14px; border: 0; background: transparent; cursor: pointer">
+<span style="font-family: 'Big Shoulders Stencil Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px">Valentin backt</span><span style="font-family: 'Martian Mono', monospace; font-size: 10px">{{btna}}</span></button>
+<sc-if value="{{opena}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 14px; padding: 2px 14px 14px">
+<div><button type="button" class="it" onMouseEnter="{{ha_0}}" style="display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; border-top: 1px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; cursor: pointer">Starter</button><button type="button" class="it" onMouseEnter="{{ha_1}}" style="display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; border-top: 1px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; cursor: pointer">Weizenbrot</button><button type="button" class="it" onMouseEnter="{{ha_2}}" style="display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; border-top: 1px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; cursor: pointer">Vollkornbrot</button><button type="button" class="it" onMouseEnter="{{ha_3}}" style="display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; border-top: 1px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; cursor: pointer">Saatenbrot</button><button type="button" class="it" onMouseEnter="{{ha_4}}" style="display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; border-top: 1px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; cursor: pointer">Toast</button></div>
+<div style="height: 150px; background: #A9A7A2; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-family: 'Martian Mono', monospace; font-size: 9px">foto {{pva}}</div></div>
+</sc-if></div></div>
+<p style="margin: 12px 0 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; line-height: 1.45; color: #4A4845">Die Leiste sitzt fest oben in der Mitte. Ein Klick klappt sie auf. Funktioniert gleich mit Maus, Touch und Tastatur.</p></div><div><p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 11px">b · immer sichtbar, hover öffnet</p><div class="win texa"><div style="padding: 90px 24px 0"><div class="ln" style="width: 70%"></div><div class="ln" style="width: 92%"></div><div class="ln" style="width: 85%"></div><div class="ln" style="width: 60%"></div><div class="ln" style="width: 90%"></div><div class="ln" style="width: 78%"></div><div class="ln" style="width: 88%"></div><div class="ln" style="width: 50%"></div><div class="ln" style="width: 82%"></div><div class="ln" style="width: 74%"></div><div class="ln" style="width: 90%"></div><div class="ln" style="width: 66%"></div><div class="ln" style="width: 80%"></div><div class="ln" style="width: 58%"></div></div>
+<div class="morph" style="width: {{wb}}; height: {{hb}}; top: {{topb}}" onMouseEnter="{{hoverIn}}" onMouseLeave="{{hoverOut}}">
+<button type="button" onClick="{{toggleb}}" style="display: flex; width: 100%; justify-content: space-between; align-items: center; height: 44px; padding: 0 14px; border: 0; background: transparent; cursor: pointer">
+<span style="font-family: 'Big Shoulders Stencil Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px">Valentin backt</span><span style="font-family: 'Martian Mono', monospace; font-size: 10px">{{btnb}}</span></button>
+<sc-if value="{{openb}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 14px; padding: 2px 14px 14px">
+<div><button type="button" class="it" onMouseEnter="{{hb_0}}" style="display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; border-top: 1px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; cursor: pointer">Starter</button><button type="button" class="it" onMouseEnter="{{hb_1}}" style="display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; border-top: 1px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; cursor: pointer">Weizenbrot</button><button type="button" class="it" onMouseEnter="{{hb_2}}" style="display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; border-top: 1px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; cursor: pointer">Vollkornbrot</button><button type="button" class="it" onMouseEnter="{{hb_3}}" style="display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; border-top: 1px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; cursor: pointer">Saatenbrot</button><button type="button" class="it" onMouseEnter="{{hb_4}}" style="display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; border-top: 1px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; cursor: pointer">Toast</button></div>
+<div style="height: 150px; background: #A9A7A2; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-family: 'Martian Mono', monospace; font-size: 9px">foto {{pvb}}</div></div>
+</sc-if></div></div>
+<p style="margin: 12px 0 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; line-height: 1.45; color: #4A4845">Öffnet schon beim Drüberfahren, mit kurzer Verzögerung. Schneller, aber öffnet auch mal ungewollt. Auf dem Handy trotzdem Klick.</p></div><div><p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 11px">c · wie a, versteckt sich beim scrollen</p><div class="win texa"><div style="padding: 90px 24px 0"><div class="ln" style="width: 70%"></div><div class="ln" style="width: 92%"></div><div class="ln" style="width: 85%"></div><div class="ln" style="width: 60%"></div><div class="ln" style="width: 90%"></div><div class="ln" style="width: 78%"></div><div class="ln" style="width: 88%"></div><div class="ln" style="width: 50%"></div><div class="ln" style="width: 82%"></div><div class="ln" style="width: 74%"></div><div class="ln" style="width: 90%"></div><div class="ln" style="width: 66%"></div><div class="ln" style="width: 80%"></div><div class="ln" style="width: 58%"></div></div>
+<div class="morph" style="width: {{wc}}; height: {{hc}}; top: {{topc}}">
+<button type="button" onClick="{{togglec}}" style="display: flex; width: 100%; justify-content: space-between; align-items: center; height: 44px; padding: 0 14px; border: 0; background: transparent; cursor: pointer">
+<span style="font-family: 'Big Shoulders Stencil Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px">Valentin backt</span><span style="font-family: 'Martian Mono', monospace; font-size: 10px">{{btnc}}</span></button>
+<sc-if value="{{openc}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 14px; padding: 2px 14px 14px">
+<div><button type="button" class="it" onMouseEnter="{{hc_0}}" style="display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; border-top: 1px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; cursor: pointer">Starter</button><button type="button" class="it" onMouseEnter="{{hc_1}}" style="display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; border-top: 1px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; cursor: pointer">Weizenbrot</button><button type="button" class="it" onMouseEnter="{{hc_2}}" style="display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; border-top: 1px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; cursor: pointer">Vollkornbrot</button><button type="button" class="it" onMouseEnter="{{hc_3}}" style="display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; border-top: 1px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; cursor: pointer">Saatenbrot</button><button type="button" class="it" onMouseEnter="{{hc_4}}" style="display: block; width: 100%; text-align: left; padding: 5px 0; border: 0; border-top: 1px solid #111111; background: transparent; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; cursor: pointer">Toast</button></div>
+<div style="height: 150px; background: #A9A7A2; display: flex; align-items: flex-end; padding: 6px; box-sizing: border-box; font-family: 'Martian Mono', monospace; font-size: 9px">foto {{pvc}}</div></div>
+</sc-if></div></div>
+<div style="display: flex; gap: 8px; margin-top: 10px">
+<button type="button" class="ctl" onClick="{{down}}" style="height: 32px">↓ runter scrollen</button>
+<button type="button" class="ctl" onClick="{{up}}" style="height: 32px">↑ hoch scrollen</button></div>
+<p style="margin: 10px 0 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; line-height: 1.45; color: #4A4845">Beim Lesen nach unten verschwindet sie, sobald man hochscrollt, ist sie wieder da. Mehr Platz fürs Rezept.</p></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const names = ['Starter', 'Weizenbrot', 'Vollkornbrot', 'Saatenbrot', 'Toast'];
+    const v = {};
+    for (const k of ['a', 'b', 'c']) {
+      const open = !!s['open' + k];
+      v['open' + k] = open;
+      v['w' + k] = open ? '92%' : '230px';
+      v['h' + k] = open ? '330px' : '44px';
+      v['btn' + k] = open ? 'schließen ×' : 'rezepte +';
+      v['top' + k] = (k === 'c' && s.hidden && !open) ? '-60px' : '14px';
+      v['pv' + k] = names[s['pv' + k] || 0].toLowerCase();
+      v['toggle' + k] = () => this.setState({ ['open' + k]: !open });
+    }
+    v.hoverIn = () => { clearTimeout(this._t); this._t = setTimeout(() => this.setState({ openb: true }), 150); };
+    v.hoverOut = () => { clearTimeout(this._t); this._t = setTimeout(() => this.setState({ openb: false }), 300); };
+    v.down = () => this.setState({ hidden: true, openc: false });
+    v.up = () => this.setState({ hidden: false });
+    Object.assign(v, {
+      ha_0: () => this.setState({ pva: 0 }),
+      ha_1: () => this.setState({ pva: 1 }),
+      ha_2: () => this.setState({ pva: 2 }),
+      ha_3: () => this.setState({ pva: 3 }),
+      ha_4: () => this.setState({ pva: 4 }),
+      hb_0: () => this.setState({ pvb: 0 }),
+      hb_1: () => this.setState({ pvb: 1 }),
+      hb_2: () => this.setState({ pvb: 2 }),
+      hb_3: () => this.setState({ pvb: 3 }),
+      hb_4: () => this.setState({ pvb: 4 }),
+      hc_0: () => this.setState({ pvc: 0 }),
+      hc_1: () => this.setState({ pvc: 1 }),
+      hc_2: () => this.setState({ pvc: 2 }),
+      hc_3: () => this.setState({ pvc: 3 }),
+      hc_4: () => this.setState({ pvc: 4 })
+    });
+    return v;
+  }
+}
+</script>
+</body>
+</html>
