@@ -1,18 +1,24 @@
 ---
 /**
- * Small mono label on steps and FAQ entries (SPEC §3 tags).
- * `failed` = "ging schief" (accent fill, paper text),
- * `shortcut` = "abkürzung" (1px ink outline). Text defaults to those labels.
+ * Small mono label on steps and FAQ entries (SPEC §3 tags). Takes the content
+ * value of a FAQ tag and renders it as text:
+ * "ging schief" = accent fill, paper text; "abkürzung" = 1px ink outline.
  */
+import type { FaqTag } from '../lib/recipes';
+
 interface Props {
-  kind: 'failed' | 'shortcut';
+  label: FaqTag;
 }
 
-const { kind } = Astro.props;
-const defaultLabel = kind === 'failed' ? 'ging schief' : 'abkürzung';
+const MODIFIER_BY_TAG: Record<FaqTag, 'failed' | 'shortcut'> = {
+  'ging schief': 'failed',
+  abkürzung: 'shortcut',
+};
+
+const { label } = Astro.props;
 ---
 
-<span class:list={['tag', `tag--${kind}`]}><slot>{defaultLabel}</slot></span>
+<span class:list={['tag', `tag--${MODIFIER_BY_TAG[label]}`]}>{label}</span>
 
 <style>
   .tag {

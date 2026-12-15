@@ -22,9 +22,11 @@ interface Props {
 const { title, description, ogImage = DEFAULT_OG_IMAGE, canonical, noindex = false } = Astro.props;
 
 const fullTitle = title === SITE_NAME ? SITE_NAME : `${title} · ${SITE_NAME}`;
+if (!Astro.site) throw new Error('BaseLayout: `site` is not configured in astro.config.mjs');
+// Astro.url.pathname already includes the base.
 const canonicalUrl = canonical
   ? absoluteUrl(canonical, Astro.site)
-  : new URL(Astro.url.pathname, Astro.site ?? 'https://example.org').href;
+  : new URL(Astro.url.pathname, Astro.site).href;
 const ogImageUrl = absoluteUrl(ogImage, Astro.site);
 ---
 
@@ -59,9 +61,12 @@ const ogImageUrl = absoluteUrl(ogImage, Astro.site);
     <meta name="twitter:image" content={ogImageUrl} />
   </head>
   <body>
-    <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+    <a class="skip-link" href="#inhalt">
+      Zum Inhalt
+    </a>
     <slot name="header" />
-    <main id="inhalt">
+    <!-- Skip-link target: focusable by script/anchor, not a tab stop. -->
+    <main id="inhalt" tabindex="-1" class="focus-outline">
       <slot />
     </main>
     <Footer />
@@ -79,12 +84,16 @@ const ogImageUrl = absoluteUrl(ogImage, Astro.site);
     background: var(--paper);
     color: var(--ink);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-mono);
     text-decoration: none;
     transform: translateY(calc(-100% - 40px));
   }
 
   .skip-link:focus {
     transform: none;
+  }
+
+  main:focus {
+    outline: none;
   }
 </style>

@@ -6,38 +6,40 @@ import { join, resolve } from 'node:path';
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { photoFileName } from './lib/photos';
+import { DAYPARTS, SCHEDULE_DAYS } from './lib/schedule';
 
 // PH4_CONTENT_DIR lets scripts/check-content-invalid.mjs point the recipe
 // loader at a temporary folder with broken frontmatter.
 const RECIPES_DIR = process.env.PH4_CONTENT_DIR ?? 'src/content/recipes';
 const STARTER_DIR = 'src/content/starter';
 // Photos are referenced as "/photos/<file>" and resolved from src/assets/photos
-// for astro:assets (see getRecipePhoto in src/lib/recipes.ts).
+// for astro:assets (see resolvePhoto in src/lib/photos.ts).
 const PHOTO_SOURCE_DIR = resolve('src/assets/photos');
 const PHOTO_PATH = /^\/photos\/([\w.-]+\.(?:jpe?g|png|webp|avif))$/;
 
-const code = z.string().regex(/^[A-Z]{2}-\d{2}$/, 'code must look like "BR-01"');
+const codeSchema = z.string().regex(/^[A-Z]{2}-\d{2}$/, 'code must look like "BR-01"');
 
-const photoPath = z
+const photoPathSchema = z
   .string()
   .regex(PHOTO_PATH, 'photo must be "/photos/<file>.jpg|png|webp|avif"')
-  .refine((path) => existsSync(join(PHOTO_SOURCE_DIR, path.replace('/photos/', ''))), {
+  .refine((path) => existsSync(join(PHOTO_SOURCE_DIR, photoFileName(path))), {
     message: 'photo file not found in src/assets/photos',
   });
 
-const ingredient = z.object({
+const ingredientSchema = z.object({
   amount: z.number().nonnegative(),
   unit: z.string().min(1),
   name: z.string().min(1),
 });
 
-const variant = z.object({
+const variantSchema = z.object({
   id: z.string().min(1),
   label: z.string().min(1),
-  ingredients: z.array(ingredient).min(1),
+  ingredients: z.array(ingredientSchema).min(1),
 });
 
-const step = z.object({
+const stepSchema = z.object({
   phase: z.string().min(1),
   text: z.string().min(1),
   // Empty while a placeholder step has no duration yet.
@@ -45,7 +47,7 @@ const step = z.object({
   note: z.string().optional(),
 });
 
-const segment = z
+const scheduleSegmentSchema = z
   .object({
     from: z.number().nonnegative(),
     to: z.number(),
@@ -55,23 +57,23 @@ const segment = z
   })
   .refine((s) => s.to > s.from, { message: 'segment "to" must be greater than "from"' });
 
-const scheduleNote = z.object({
+const scheduleNoteSchema = z.object({
   at: z.number().nonnegative(),
   text: z.string().min(1),
   row: z.number().int().min(0).max(2),
   align: z.enum(['left', 'right']),
 });
 
-const schedule = z
+const scheduleSchema = z
   .object({
     start: z.object({
-      day: z.string().min(1),
+      day: z.enum(SCHEDULE_DAYS),
       clock: z.string().regex(/^\d{2}:\d{2}$/, 'clock must be "HH:MM"'),
     }),
     // Hours from start.
-    segments: z.array(segment),
+    segments: z.array(scheduleSegmentSchema),
     ticks: z.array(z.number()),
-    notes: z.array(scheduleNote),
+    notes: z.array(scheduleNoteSchema),
   })
   .superRefine((value, ctx) => {
     const { segments, ticks, notes } = value;
@@ -114,25 +116,28 @@ const schedule = z
     });
   });
 
-const plan = z.object({
+const planSchema = z.object({
   id: z.string().min(1),
   label: z.string().min(1),
   duration: z.string().min(1),
-  steps: z.array(step).min(1),
-  schedule,
+  steps: z.array(stepSchema).min(1),
+  schedule: scheduleSchema,
 });
 
-const faqEntry = z.object({
-  tag: z.enum(['ging schief', 'abkürzung']),
+/** FAQ tags (SPEC §3); Tag.astro maps them to its visual modifiers. */
+export const FAQ_TAGS = ['ging schief', 'abkürzung'] as const;
+
+const faqEntrySchema = z.object({
+  tag: z.enum(FAQ_TAGS),
   question: z.string().min(1),
   answer: z.string().min(1),
 });
 
-const uniqueIds = (items: { id: string }[]) =>
+const hasUniqueIds = (items: { id: string }[]) =>
   new Set(items.map((item) => item.id)).size === items.length;
 
 const recipeSchema = z.object({
-  code,
+  code: codeSchema,
   title: z.string().min(1),
   subtitle: z.string().min(1),
   order: z.number().int().nonnegative(),
@@ -141,26 +146,29 @@ const recipeSchema = z.object({
     widthCm: z.number().positive(),
     basket: z.string().min(1),
   }),
-  photos: z.object({ loaf: photoPath, crumb: photoPath }),
+  photos: z.object({ loaf: photoPathSchema, crumb: photoPathSchema }),
   // First variant / plan is the default.
-  variants: z.array(variant).min(1).refine(uniqueIds, { message: 'variant ids must be unique' }),
-  plans: z.array(plan).min(1).refine(uniqueIds, { message: 'plan ids must be unique' }),
-  faq: z.array(faqEntry),
+  variants: z
+    .array(variantSchema)
+    .min(1)
+    .refine(hasUniqueIds, { message: 'variant ids must be unique' }),
+  plans: z.array(planSchema).min(1).refine(hasUniqueIds, { message: 'plan ids must be unique' }),
+  faq: z.array(faqEntrySchema),
   pdf: z.object({
-    lines: z.array(z.object({ part: z.string().min(1), text: z.string().min(1) })).min(1),
+    lines: z.array(z.object({ part: z.enum(DAYPARTS), text: z.string().min(1) })).min(1),
     tip: z.string().min(1),
   }),
 });
 
 const starterSchema = z.object({
-  code,
+  code: codeSchema,
   title: z.string().min(1),
   subtitle: z.string().min(1),
   flour: z.string().min(1),
-  feeding: z.object({ ratio: z.string().min(1), rhythm: z.string().min(1) }),
+  feeding: z.object({ ratio: z.string().min(1), schedule: z.string().min(1) }),
   // Stages of the jar after a feed (StarterJar labels).
-  rhythm: z.array(z.object({ label: z.string().min(1), hint: z.string().min(1) })).min(1),
-  text: z.string().min(1),
+  jarStages: z.array(z.object({ label: z.string().min(1), hint: z.string().min(1) })).min(1),
+  intro: z.string().min(1),
 });
 
 const recipes = defineCollection({

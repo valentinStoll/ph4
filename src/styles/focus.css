@@ -28,6 +28,9 @@
   --vf-stroke: 2px;
   --vf-color: var(--accent);
   --vf-duration: 0.3s; /* Motion2-Buttons: transform .3s, opacity .2s */
+  /* Larger corners for buttons (Motion2-Buttons: 14px arms, 10px outside). */
+  --vf-size-button: 14px;
+  --vf-offset-button: 10px;
 }
 
 :where(a[href], button, summary, [tabindex]:not([tabindex='-1']), .viewfinder) {
@@ -35,7 +38,9 @@
 }
 
 /* Shared corner drawing, used by focus and by .viewfinder hover. */
-:where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(.focus-outline):focus-visible::after,
+:where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(
+    .focus-outline
+  ):focus-visible::after,
 .viewfinder::after {
   content: '';
   position: absolute;
@@ -55,11 +60,15 @@
 }
 
 /* Focus: corners replace the outline and scale in from slightly outside. */
-:where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(.focus-outline):focus-visible {
+:where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(
+    .focus-outline
+  ):focus-visible {
   outline: none;
 }
 
-:where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(.focus-outline):focus-visible::after {
+:where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(
+    .focus-outline
+  ):focus-visible::after {
   animation: viewfinder-in var(--vf-duration) var(--ease) both;
 }
 
@@ -83,19 +92,19 @@
     transform var(--vf-duration) var(--ease);
 }
 
-.viewfinder:hover::after,
 .viewfinder:focus-visible::after {
   opacity: 1;
   transform: none;
   animation: none;
 }
 
-/* Under reduced motion the global rule in base.css makes transitions and
- * animations instant; corners still appear, just without scaling. */
-@media (prefers-reduced-motion: reduce) {
-  :where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(.focus-outline):focus-visible::after,
-  .viewfinder::after {
+/* Hover corners only where a real pointer can hover (no sticky tap state). */
+@media (hover: hover) {
+  .viewfinder:hover::after {
+    opacity: 1;
+    transform: none;
     animation: none;
-    transition: none;
   }
 }
+
+/* Reduced motion: handled by the global rule in base.css (corners appear instantly). */

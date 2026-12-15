@@ -1,5 +1,4 @@
 // Typed access to the content collections (no rendering here).
-import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type RecipeEntry = CollectionEntry<'recipes'>;
@@ -12,6 +11,7 @@ export type RecipeSchedule = RecipePlan['schedule'];
 export type ScheduleSegment = RecipeSchedule['segments'][number];
 export type ScheduleNote = RecipeSchedule['notes'][number];
 export type FaqEntry = Recipe['faq'][number];
+export type FaqTag = FaqEntry['tag'];
 export type StarterEntry = CollectionEntry<'starter'>;
 export type Starter = StarterEntry['data'];
 
@@ -35,16 +35,4 @@ export async function getStarter(): Promise<StarterEntry> {
     throw new Error(`Expected exactly one starter entry, found ${entries.length}`);
   }
   return entries[0];
-}
-
-const photoModules = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/photos/*.{jpg,jpeg,png,webp,avif}',
-  { eager: true },
-);
-
-/** Resolves a frontmatter photo path ("/photos/oval.jpg") for astro:assets. */
-export function getRecipePhoto(path: string): ImageMetadata {
-  const module = photoModules[`../assets/photos/${path.replace(/^\/photos\//, '')}`];
-  if (!module) throw new Error(`Photo ${path} not found in src/assets/photos`);
-  return module.default;
 }

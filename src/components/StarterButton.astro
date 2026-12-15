@@ -25,13 +25,15 @@ const { variant = 'frame', href, code, class: extraClass } = Astro.props;
 
 <a href={href} class:list={['starter-button', `starter-button--${variant}`, extraClass]}>
   {variant === 'cta' && code && <span class="starter-button__code">{code}</span>}
-  <span class="starter-button__label"><slot /></span>
+  <span class="starter-button__label">
+    <slot />
+  </span>
 </a>
 
 <style>
   .starter-button {
-    --vf-size: 14px;
-    --vf-offset: 10px;
+    --vf-size: var(--vf-size-button);
+    --vf-offset: var(--vf-offset-button);
     text-decoration: none;
     font-family: var(--font-display);
     font-weight: 900;
@@ -48,10 +50,6 @@ const { variant = 'frame', href, code, class: extraClass } = Astro.props;
     row-gap: 8px;
     padding: 16px 22px;
     background: var(--accent);
-    color: var(--paper);
-  }
-
-  .starter-button--cta:hover {
     color: var(--paper);
   }
 
@@ -84,10 +82,16 @@ const { variant = 'frame', href, code, class: extraClass } = Astro.props;
       color var(--dur-fast);
   }
 
-  .starter-button--frame:hover,
   .starter-button--frame:focus-visible {
     background-size: 100% 100%;
     color: var(--paper);
+  }
+
+  @media (hover: hover) {
+    .starter-button--frame:hover {
+      background-size: 100% 100%;
+      color: var(--paper);
+    }
   }
 
   @media (max-width: 767px) {

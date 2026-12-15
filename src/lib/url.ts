@@ -27,8 +27,11 @@ export function withBase(path: string): string {
   return joined + suffix;
 }
 
-/** Absolute URL on the configured `site` origin, base-aware. */
+/**
+ * Absolute URL on the configured `site` origin, base-aware. Throws when
+ * `site` is not set (astro.config.mjs always provides one).
+ */
 export function absoluteUrl(path: string, site: URL | undefined): string {
-  const origin = site ?? new URL('https://example.org');
-  return new URL(withBase(path), origin).href;
+  if (!site) throw new Error('absoluteUrl: `site` is not configured in astro.config.mjs');
+  return new URL(withBase(path), site).href;
 }

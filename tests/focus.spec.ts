@@ -4,7 +4,8 @@ import { basePath } from '../scripts/serve-dist.mjs';
 
 const PAGE = `${basePath()}test/components/`;
 const ACCENT = 'rgb(26, 53, 196)';
-const INTERACTIVE = 'a[href], button, summary, input, select, textarea, [tabindex]:not([tabindex="-1"])';
+const INTERACTIVE =
+  'a[href], button, summary, input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 interface FocusIndicator {
   tag: string;

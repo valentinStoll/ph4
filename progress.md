@@ -71,7 +71,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 1.1: `.t-mono` applies `text-transform: lowercase` (SPEC "lowercase labels"); `--lh-display` .86 (middle of .82–.9); `--sheet #ECEAE4` token for the paper base colour from the SPEC stack.
 - 1.1: Reduced motion kills all animations/transitions globally (0.01ms, 1 iteration) and removes the concrete crossfade.
 - 1.2: Starter is its own collection `starter` (`src/content/starter/`), recipes in `src/content/recipes/`; recipe loader base overridable via `PH4_CONTENT_DIR` (used only by `npm run test:content`, which is also the first step of `test:visual`).
-- 1.2: Photo paths stay `/photos/<file>` in frontmatter; schema checks the file exists in `src/assets/photos/`, `getRecipePhoto()` resolves it to `ImageMetadata` for `<Picture>`.
+- 1.2: Photo paths stay `/photos/<file>` in frontmatter; schema checks the file exists in `src/assets/photos/`, `resolvePhoto()` (src/lib/photos.ts) resolves it to `ImageMetadata` for `<Picture>`.
 - 1.2: Placeholder fix: BR-01 oven segment `duration: 1,5 h` was unquoted inside a YAML flow map (comma split it into `1` + a stray key); quoted as `"1,5 h"`, value unchanged.
 - 1.2: Schema allows empty step `duration` and ingredient `amount: 0` (placeholders), and plans with empty `segments` (then `ticks`/`notes` must be empty too). Ticks and note `at` must lie within first `from` … last `to`. No fields had to be added to the placeholder files.
 - 1.2: Internal check page `/test/content/` (noindex, out of sitemap) lists codes/titles/variant and plan counts.
@@ -83,6 +83,13 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 1.3: GitHub URL lives in `src/config.ts` (`GITHUB_URL`, placeholder `https://github.com/`, TODO(valentin)). Footer links sit in a `<nav aria-label="Rechtliches und Quellcode">`.
 - 1.3: BaseLayout wraps the default slot in `<main id="inhalt">`; named slot `header` renders before it (for MorphNav). Skip link "Zum Inhalt" is a paper chip top left, shown on focus.
 - 1.3: Internal check page `/test/components/` (noindex, out of sitemap); `tests/focus.spec.ts` saves focused-button crops to `.shots/tests/`.
+- Review 1: Starter schema keys renamed in `src/content/starter/st-00-starter.md` (`feeding.rhythm` → `feeding.schedule`, `rhythm` → `jarStages`, `text` → `intro`; values unchanged). The `content/` placeholder copy still uses the old key names; src is authoritative.
+- Review 1: `schedule.start.day` is an enum `vorabend | tag 1 | tag 2` and `pdf.lines[].part` an enum `vorabend | morgens | mittags | nachmittags | abends | nachts` (SPEC §6 set plus `vorabend`, used by BR-01); constants and the day-index mapping (vorabend 0, tag 1 → 1, tag 2 → 2) live in `src/lib/schedule.ts`.
+- Review 1: Text links hover quietly (underline thickens to 2px); no accent colour on link hover. Hover-only effects (`.viewfinder` corners, starter frame fill) are wrapped in `@media (hover: hover)`; focus-visible stays unconditional.
+- Review 1: `will-change: opacity` removed from the concrete crossfade layer; 5.2 should check its paint/layer cost in a performance trace.
+- Review 1: `<main id="inhalt" tabindex="-1">` so the skip link moves focus there; it has no focus ring (`main:focus { outline: none }`) and is not a tab stop. `absoluteUrl()` and BaseLayout throw if `site` is missing (astro.config.mjs always sets one).
+- Review 1: `<Tag label="ging schief|abkürzung">` takes the FAQ content value (`FAQ_TAGS` in content.config.ts, `FaqTag` in src/lib/recipes.ts). Button corner sizes are tokens `--vf-size-button`/`--vf-offset-button` in focus.css.
+- Phase 2 [P] tasks run sequentially: `git worktree add` fails in the sandbox (`.git/worktrees` is not writable).
 
 ## Blocked
 (task, reason, what was tried)

@@ -3,7 +3,8 @@
 // Not linked anywhere, `noindex`, and excluded from the sitemap.
 import { Picture } from 'astro:assets';
 import '../../styles/global.css';
-import { getRecipePhoto, getSortedRecipes, getStarter } from '../../lib/recipes';
+import { resolvePhoto } from '../../lib/photos';
+import { getSortedRecipes, getStarter } from '../../lib/recipes';
 
 const recipes = await getSortedRecipes();
 const starter = await getStarter();
@@ -23,7 +24,7 @@ const starter = await getStarter();
         {recipes.map(({ id, data }) => (
           <li class="content-row">
             <Picture
-              src={getRecipePhoto(data.photos.loaf)}
+              src={resolvePhoto(data.photos.loaf)}
               formats={['avif', 'webp']}
               width={120}
               alt={`${data.title}, Laib`}
@@ -45,7 +46,7 @@ const starter = await getStarter();
             <p class="t-stencil content-code">{starter.data.code}</p>
             <h2 class="t-display">{starter.data.title}</h2>
             <p class="t-mono">
-              {starter.id} · {starter.data.feeding.ratio} · {starter.data.rhythm.length} stufen
+              {starter.id} · {starter.data.feeding.ratio} · {starter.data.jarStages.length} stufen
             </p>
           </div>
         </li>

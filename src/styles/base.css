@@ -100,6 +100,7 @@ body {
   position: relative;
   isolation: isolate;
   min-height: 100vh;
+  min-height: 100svh;
   font-family: var(--font-body);
   font-size: var(--fs-body);
   font-weight: 400;
@@ -117,7 +118,6 @@ body::before {
   background-size: var(--tile-concrete) var(--tile-concrete);
   background-repeat: repeat;
   opacity: 0;
-  will-change: opacity;
   animation: concrete-light var(--dur-light) ease-in-out infinite alternate;
 }
 
@@ -134,8 +134,9 @@ a {
   color: var(--ink);
 }
 
+/* Quiet hover: accent is reserved for large elements (SPEC §1). */
 a:hover {
-  color: var(--accent);
+  text-decoration-thickness: 2px;
 }
 
 /* ---------- Focus baseline ---------- */
@@ -269,14 +270,29 @@ a:hover {
   .grid-12 > .span-m-4 {
     grid-column: span 4;
   }
+  .grid-12 > .span-m-5 {
+    grid-column: span 5;
+  }
   .grid-12 > .span-m-6 {
     grid-column: span 6;
+  }
+  .grid-12 > .span-m-7 {
+    grid-column: span 7;
   }
   .grid-12 > .span-m-8 {
     grid-column: span 8;
   }
   .grid-12 > .span-m-9 {
     grid-column: span 9;
+  }
+  .grid-12 > .span-m-10 {
+    grid-column: span 10;
+  }
+  .grid-12 > .span-m-11 {
+    grid-column: span 11;
+  }
+  .grid-12 > .span-m-12 {
+    grid-column: span 12;
   }
 }
 

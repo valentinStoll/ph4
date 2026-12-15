@@ -18,17 +18,25 @@ import { withBase } from '../../lib/url';
     <p class="t-mono">interne prüfseite · mit tab durchspringen</p>
 
     <section aria-labelledby="buttons">
-      <h2 id="buttons" class="t-mono check__label">button · frame / filled</h2>
+      <h2 id="buttons" class="t-mono check__label">
+        button · frame / filled
+      </h2>
       <div class="check__row">
         <Button>Über Nacht</Button>
         <Button variant="filled">Gleicher Tag</Button>
-        <Button href={withBase('/')} size="small">Zu allen Rezepten</Button>
-        <Button href={withBase('/')} variant="filled" size="small">Rezept als PDF</Button>
+        <Button href={withBase('/')} size="small">
+          Zu allen Rezepten
+        </Button>
+        <Button href={withBase('/')} variant="filled" size="small">
+          Rezept als PDF
+        </Button>
       </div>
     </section>
 
     <section aria-labelledby="starter">
-      <h2 id="starter" class="t-mono check__label">starter · füllen von unten</h2>
+      <h2 id="starter" class="t-mono check__label">
+        starter · füllen von unten
+      </h2>
       <div class="check__row">
         <StarterButton variant="cta" code="ST-00" href={withBase('/')}>
           Zuerst: Starter füttern
@@ -38,18 +46,22 @@ import { withBase } from '../../lib/url';
     </section>
 
     <section aria-labelledby="tags">
-      <h2 id="tags" class="t-mono check__label">tags</h2>
+      <h2 id="tags" class="t-mono check__label">
+        tags
+      </h2>
       <div class="check__row">
-        <Tag kind="failed" />
-        <Tag kind="shortcut" />
+        <Tag label="ging schief" />
+        <Tag label="abkürzung" />
       </div>
     </section>
 
     <section aria-labelledby="text">
-      <h2 id="text" class="t-mono check__label">text · link · details</h2>
+      <h2 id="text" class="t-mono check__label">
+        text · link · details
+      </h2>
       <p class="t-body check__text">
-        Ein Satz mit einem <a href={withBase('/test/tokens/')}>Textlink zur Token-Seite</a> mitten im
-        Fließtext.
+        Ein Satz mit einem <a href={withBase('/test/tokens/')}>Textlink zur Token-Seite</a> mitten
+        im Fließtext.
       </p>
       <details class="check__details">
         <summary class="t-display">Warum über Nacht?</summary>
