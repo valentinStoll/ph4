@@ -1,0 +1,69 @@
+/*
+ * Design tokens (SPEC §1, §7). Single source for colours, type families,
+ * motion and layout measures. Values for spacing and grid are taken from the
+ * reference mockups (Final-Start / Final-Rezept desktop, Final-Mobil-* mobile).
+ */
+
+:root {
+  /* Colours (SPEC §1) */
+  --ink: #111111;
+  --paper: #e9e7e2;
+  --muted: #4a4845;
+  --accent: #1a35c4;
+  --pencil: #3a3a3a;
+  --concrete: #b7b5b0;
+  /* Base tone under the millimetre paper texture (SPEC §1 surfaces) */
+  --sheet: #eceae4;
+
+  /* Font families per role (SPEC §1 type); generic family only as last resort */
+  --font-stencil: 'Big Shoulders Stencil Display', 'Big Shoulders Display', sans-serif;
+  --font-display: 'Big Shoulders Display', 'Big Shoulders Stencil Display', sans-serif;
+  --font-body: 'Schibsted Grotesk', sans-serif;
+  --font-mono: 'Martian Mono', monospace;
+  --font-hand: 'Rock Salt', cursive;
+  --font-pdf-hand: 'Caveat', cursive;
+
+  /* Type scale */
+  --fs-body: 19px; /* desktop 17–21px; 16px on mobile (see below) */
+  --lh-body: 1.45;
+  --lh-display: 0.86; /* SPEC: .82–.9 */
+  --fs-mono: 12px; /* SPEC: 9–13px */
+  --fs-hand: 15px; /* SPEC: 12–17px */
+
+  /* Motion (SPEC §7, tempo "mittel") */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 0.7s;
+  --dur-fast: 0.2s; /* small colour/opacity changes in the mockups */
+  --dur-light: 14s; /* concrete crossfade */
+
+  /* Rules and frames */
+  --rule: 2px; /* section rules, button frames */
+  --rule-thin: 1px; /* list rows */
+
+  /* Layout (mockups: max-width 1360px, side padding 40px / 18px mobile) */
+  --page-max: 1360px;
+  --page-margin: 40px;
+  --grid-columns: 12;
+  --grid-gutter: 48px; /* most common column gap in the desktop mockups */
+
+  /* Spacing scale (values recurring in the mockups) */
+  --space-2xs: 6px;
+  --space-xs: 12px;
+  --space-s: 20px;
+  --space-m: 28px;
+  --space-l: 48px;
+  --space-xl: 96px;
+  --space-2xl: 120px; /* section bottom padding on the home page */
+
+  /* Texture tile sizes (SPEC §1 surfaces) */
+  --tile-concrete: 1024px;
+  --tile-paper: 512px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --fs-body: 16px;
+    --page-margin: 18px;
+    --grid-gutter: 16px;
+  }
+}

@@ -7,7 +7,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 0.2 Assets and fonts
 - [x] 0.3 Test harness
 ## Phase 1
-- [ ] 1.1 Tokens and base CSS
+- [x] 1.1 Tokens and base CSS
 - [ ] 1.2 Content collection
 - [ ] 1.3 Layout shell
 ## Phase 2
@@ -42,6 +42,12 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Write temp files under `$TMPDIR` or `.shots/`, never `/tmp`. No `rm -rf` (denied); use `rm -r` on specific paths inside the repo if needed.
 - Do not `git commit`; the orchestrator commits after verifier PASS.
 
+## Notes for later tasks (from verifier/reviewer)
+- `--muted` on raw concrete is ~4.4:1 (below AA): never put muted body text directly on concrete; use ink, or muted only on paper.
+- Codes like `ST-00`/`BR-01` need `white-space: nowrap`.
+- Global reduced-motion rule ends animations instantly; sprites/animations must set their static reduced-motion state explicitly (e.g. loaf shows last frame).
+- Accent only on large elements (SPEC §1): no accent on small labels/numbers.
+
 ## Assumptions
 (decisions taken because SPEC was silent; one line each)
 - 0.1: npm scripts set `ASTRO_TELEMETRY_DISABLED=1` because Astro telemetry writes to `~/Library/Preferences` (blocked by the sandbox).
@@ -51,6 +57,11 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 0.2: Internal check page lives at `/test/assets/` (noindex, filtered out of the sitemap); remove or keep before deploy is decided in 4.4/5.x.
 - 0.3: Chromium launched with `--single-process` on macOS only (`CHROMIUM_ARGS`); CI/Linux uses the normal multi-process browser and shared worker browser.
 - 0.3: Smoke test also covers `/test/` routes; shoot.mjs scrolls through each page so `loading="lazy"` images appear in full-page shots.
+- 1.1: Texture URLs are root-relative (`url('/assets/…')`) in src CSS; Vite prefixes `PH4_BASE` at build (verified: `/ph4/assets/concrete-a.jpg` with `PH4_BASE=/ph4/`).
+- 1.1: Concrete layer A is the `html` (canvas) background, layer B a body-sized `body::before` crossfading via opacity only; both scroll with the content as in the mockups (a fixed layer covered only the first viewport in full-page shots).
+- 1.1: Breakpoint 768px (mobile ≤767px). Layout tokens from mockups: page max 1360px, margin 40px / 18px mobile, gutter 48px / 16px mobile (mobile gutter chosen conservatively), body 19px / 16px mobile.
+- 1.1: `.t-mono` applies `text-transform: lowercase` (SPEC "lowercase labels"); `--lh-display` .86 (middle of .82–.9); `--sheet #ECEAE4` token for the paper base colour from the SPEC stack.
+- 1.1: Reduced motion kills all animations/transitions globally (0.01ms, 1 iteration) and removes the concrete crossfade.
 
 ## Blocked
 (task, reason, what was tried)
