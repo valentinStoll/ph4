@@ -8,7 +8,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 0.3 Test harness
 ## Phase 1
 - [x] 1.1 Tokens and base CSS
-- [ ] 1.2 Content collection
+- [x] 1.2 Content collection
 - [ ] 1.3 Layout shell
 ## Phase 2
 - [ ] 2.1 MorphNav
@@ -49,6 +49,8 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Codes like `ST-00`/`BR-01` need `white-space: nowrap`.
 - Global reduced-motion rule ends animations instantly; sprites/animations must set their static reduced-motion state explicitly (e.g. loaf shows last frame).
 - Accent only on large elements (SPEC §1): no accent on small labels/numbers.
+- 2.2: segment kind `cool` (auskühlen) has no SPEC fill; pick the most conservative (paper/plain with 1px ink border) and note it. Map `schedule.start.day` to day labels in src/lib, not by ad-hoc string matching.
+- 3.2/4.1: Schriftfeld "stand" and PDF signature need a date; use an optional `updated` frontmatter date, falling back to the git commit date of the file.
 
 ## Assumptions
 (decisions taken because SPEC was silent; one line each)
@@ -64,6 +66,11 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 1.1: Breakpoint 768px (mobile ≤767px). Layout tokens from mockups: page max 1360px, margin 40px / 18px mobile, gutter 48px / 16px mobile (mobile gutter chosen conservatively), body 19px / 16px mobile.
 - 1.1: `.t-mono` applies `text-transform: lowercase` (SPEC "lowercase labels"); `--lh-display` .86 (middle of .82–.9); `--sheet #ECEAE4` token for the paper base colour from the SPEC stack.
 - 1.1: Reduced motion kills all animations/transitions globally (0.01ms, 1 iteration) and removes the concrete crossfade.
+- 1.2: Starter is its own collection `starter` (`src/content/starter/`), recipes in `src/content/recipes/`; recipe loader base overridable via `PH4_CONTENT_DIR` (used only by `npm run test:content`, which is also the first step of `test:visual`).
+- 1.2: Photo paths stay `/photos/<file>` in frontmatter; schema checks the file exists in `src/assets/photos/`, `getRecipePhoto()` resolves it to `ImageMetadata` for `<Picture>`.
+- 1.2: Placeholder fix: BR-01 oven segment `duration: 1,5 h` was unquoted inside a YAML flow map (comma split it into `1` + a stray key); quoted as `"1,5 h"`, value unchanged.
+- 1.2: Schema allows empty step `duration` and ingredient `amount: 0` (placeholders), and plans with empty `segments` (then `ticks`/`notes` must be empty too). Ticks and note `at` must lie within first `from` … last `to`. No fields had to be added to the placeholder files.
+- 1.2: Internal check page `/test/content/` (noindex, out of sitemap) lists codes/titles/variant and plan counts.
 
 ## Blocked
 (task, reason, what was tried)

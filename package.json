@@ -9,7 +9,8 @@
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
     "format": "prettier --write .",
-    "test:visual": "npm run build && PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright test && node scripts/shoot.mjs latest",
+    "test:visual": "npm run test:content && npm run build && PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright test && node scripts/shoot.mjs latest",
+    "test:content": "node scripts/check-content-invalid.mjs",
     "shoot": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node scripts/shoot.mjs"
   },
   "dependencies": {

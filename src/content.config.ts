@@ -1,0 +1,176 @@
+// Content collections (SPEC §9): recipes (BR-*) and the starter (ST-00).
+// Frontmatter is validated at build time; any schema violation fails
+// `astro build` and `astro check`.
+import { existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// PH4_CONTENT_DIR lets scripts/check-content-invalid.mjs point the recipe
+// loader at a temporary folder with broken frontmatter.
+const RECIPES_DIR = process.env.PH4_CONTENT_DIR ?? 'src/content/recipes';
+const STARTER_DIR = 'src/content/starter';
+// Photos are referenced as "/photos/<file>" and resolved from src/assets/photos
+// for astro:assets (see getRecipePhoto in src/lib/recipes.ts).
+const PHOTO_SOURCE_DIR = resolve('src/assets/photos');
+const PHOTO_PATH = /^\/photos\/([\w.-]+\.(?:jpe?g|png|webp|avif))$/;
+
+const code = z.string().regex(/^[A-Z]{2}-\d{2}$/, 'code must look like "BR-01"');
+
+const photoPath = z
+  .string()
+  .regex(PHOTO_PATH, 'photo must be "/photos/<file>.jpg|png|webp|avif"')
+  .refine((path) => existsSync(join(PHOTO_SOURCE_DIR, path.replace('/photos/', ''))), {
+    message: 'photo file not found in src/assets/photos',
+  });
+
+const ingredient = z.object({
+  amount: z.number().nonnegative(),
+  unit: z.string().min(1),
+  name: z.string().min(1),
+});
+
+const variant = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  ingredients: z.array(ingredient).min(1),
+});
+
+const step = z.object({
+  phase: z.string().min(1),
+  text: z.string().min(1),
+  // Empty while a placeholder step has no duration yet.
+  duration: z.string(),
+  note: z.string().optional(),
+});
+
+const segment = z
+  .object({
+    from: z.number().nonnegative(),
+    to: z.number(),
+    kind: z.enum(['starter', 'dough', 'fridge', 'oven', 'cool']),
+    label: z.string().min(1),
+    duration: z.string().min(1),
+  })
+  .refine((s) => s.to > s.from, { message: 'segment "to" must be greater than "from"' });
+
+const scheduleNote = z.object({
+  at: z.number().nonnegative(),
+  text: z.string().min(1),
+  row: z.number().int().min(0).max(2),
+  align: z.enum(['left', 'right']),
+});
+
+const schedule = z
+  .object({
+    start: z.object({
+      day: z.string().min(1),
+      clock: z.string().regex(/^\d{2}:\d{2}$/, 'clock must be "HH:MM"'),
+    }),
+    // Hours from start.
+    segments: z.array(segment),
+    ticks: z.array(z.number()),
+    notes: z.array(scheduleNote),
+  })
+  .superRefine((value, ctx) => {
+    const { segments, ticks, notes } = value;
+    for (let i = 1; i < segments.length; i++) {
+      if (segments[i].from < segments[i - 1].to) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['segments', i],
+          message: 'segments must be ascending and must not overlap',
+        });
+      }
+    }
+    // With no segments yet (placeholder plan) there is no range to check.
+    if (segments.length === 0) {
+      if (ticks.length > 0 || notes.length > 0) {
+        ctx.addIssue({ code: 'custom', message: 'ticks/notes need at least one segment' });
+      }
+      return;
+    }
+    const start = segments[0].from;
+    const end = segments[segments.length - 1].to;
+    const inRange = (hour: number) => hour >= start && hour <= end;
+    ticks.forEach((tick, i) => {
+      if (!inRange(tick)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['ticks', i],
+          message: `tick ${tick} is outside ${start}–${end}`,
+        });
+      }
+    });
+    notes.forEach((note, i) => {
+      if (!inRange(note.at)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['notes', i, 'at'],
+          message: `note at ${note.at} is outside ${start}–${end}`,
+        });
+      }
+    });
+  });
+
+const plan = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  duration: z.string().min(1),
+  steps: z.array(step).min(1),
+  schedule,
+});
+
+const faqEntry = z.object({
+  tag: z.enum(['ging schief', 'abkürzung']),
+  question: z.string().min(1),
+  answer: z.string().min(1),
+});
+
+const uniqueIds = (items: { id: string }[]) =>
+  new Set(items.map((item) => item.id)).size === items.length;
+
+const recipeSchema = z.object({
+  code,
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+  order: z.number().int().nonnegative(),
+  loaf: z.object({
+    lengthCm: z.number().positive(),
+    widthCm: z.number().positive(),
+    basket: z.string().min(1),
+  }),
+  photos: z.object({ loaf: photoPath, crumb: photoPath }),
+  // First variant / plan is the default.
+  variants: z.array(variant).min(1).refine(uniqueIds, { message: 'variant ids must be unique' }),
+  plans: z.array(plan).min(1).refine(uniqueIds, { message: 'plan ids must be unique' }),
+  faq: z.array(faqEntry),
+  pdf: z.object({
+    lines: z.array(z.object({ part: z.string().min(1), text: z.string().min(1) })).min(1),
+    tip: z.string().min(1),
+  }),
+});
+
+const starterSchema = z.object({
+  code,
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+  flour: z.string().min(1),
+  feeding: z.object({ ratio: z.string().min(1), rhythm: z.string().min(1) }),
+  // Stages of the jar after a feed (StarterJar labels).
+  rhythm: z.array(z.object({ label: z.string().min(1), hint: z.string().min(1) })).min(1),
+  text: z.string().min(1),
+});
+
+const recipes = defineCollection({
+  loader: glob({ pattern: '*.md', base: RECIPES_DIR }),
+  schema: recipeSchema,
+});
+
+const starter = defineCollection({
+  loader: glob({ pattern: '*.md', base: STARTER_DIR }),
+  schema: starterSchema,
+});
+
+export const collections = { recipes, starter };
