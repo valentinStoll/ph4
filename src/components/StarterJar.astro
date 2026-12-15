@@ -10,9 +10,10 @@
  * - The inline script animates every `[data-starter-jar]` and pauses while
  *   it is offscreen or the tab is hidden.
  *
- * Slots: default (heading + text above the rows), `note` (Rock Salt margin
- * note under the jar), `actions` (button below the rows).
+ * Slots: default (heading + text above the rows), `note` (MarginNote under
+ * the jar), `actions` (button below the rows).
  */
+import MarginNote from './MarginNote.astro';
 import { JAR_STATIC_TICK, JAR_STAGE_COUNT, renderJarFrame } from '../lib/starterJar';
 
 interface Stage {
@@ -43,25 +44,16 @@ const hasNote = Astro.slots.has('note');
   data-level={frame.level.toFixed(2)}
 >
   <figure class="starter-jar__figure">
-    <pre class="starter-jar__art" aria-hidden="true" data-starter-jar-art>{frame.art}</pre>
-    <span class="visually-hidden">ASCII-Glas mit Starter, der aufgeht und wieder fällt.</span>
+    <pre
+      class="starter-jar__art"
+      role="img"
+      aria-label="ASCII-Glas mit Starter, der aufgeht und wieder fällt."
+      data-starter-jar-art
+    >{frame.art}</pre>
     {hasNote && (
-      <figcaption class="starter-jar__note">
-        <svg
-          width="36"
-          height="27"
-          viewBox="0 0 46 34"
-          fill="none"
-          aria-hidden="true"
-          class="starter-jar__arrow"
-        >
-          <path d="M44 6 C 30 2, 16 8, 6 24" />
-          <path d="M6 24 L 6 13 M6 24 L 16 20" />
-        </svg>
-        <span class="starter-jar__note-text">
-          <slot name="note" />
-        </span>
-      </figcaption>
+      <MarginNote as="figcaption" class="starter-jar__note" arrowDirection="down-left">
+        <slot name="note" />
+      </MarginNote>
     )}
   </figure>
 
@@ -80,10 +72,12 @@ const hasNote = Astro.slots.has('note');
 </div>
 
 <script>
-  import { JAR_TICK_MS, renderJarFrame } from '../lib/starterJar';
+  import { REDUCED_MOTION_QUERY, onEachPageLoad } from '../lib/pageInit';
+  import { JAR_STATIC_TICK, JAR_TICK_MS, renderJarFrame } from '../lib/starterJar';
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
 
+  /** Animates one jar; the cleanup stops the timer and drops all listeners. */
   function animateJar(root: HTMLElement) {
     const art = root.querySelector<HTMLElement>('[data-starter-jar-art]');
     if (!art) return;
@@ -91,7 +85,8 @@ const hasNote = Astro.slots.has('note');
     const staticArt = art.textContent ?? '';
     const staticStage = root.dataset.stage ?? '';
     const staticLevel = root.dataset.level ?? '';
-    let tick = 0;
+    // Start from the server-rendered frame so the first draw does not jump.
+    let tick = JAR_STATIC_TICK;
     let timer: number | undefined;
     let onScreen = false;
 
@@ -100,6 +95,11 @@ const hasNote = Astro.slots.has('note');
       if (art!.textContent !== frame.art) art!.textContent = frame.art;
       root.dataset.stage = String(frame.stage);
       root.dataset.level = frame.level.toFixed(2);
+    }
+
+    function stop() {
+      window.clearInterval(timer);
+      timer = undefined;
     }
 
     function update() {
@@ -111,29 +111,38 @@ const hasNote = Astro.slots.has('note');
           draw();
         }, JAR_TICK_MS);
       } else if (!shouldRun && timer !== undefined) {
-        window.clearInterval(timer);
-        timer = undefined;
+        stop();
       }
       // State hook for tests and debugging.
       root.dataset.running = String(timer !== undefined);
     }
 
-    new IntersectionObserver((entries) => {
-      onScreen = entries.some((entry) => entry.isIntersecting);
-      update();
-    }).observe(root);
-    document.addEventListener('visibilitychange', update);
-    reducedMotion.addEventListener('change', () => {
+    function onMotionPreferenceChange() {
       if (reducedMotion.matches) {
-        art.textContent = staticArt;
+        art!.textContent = staticArt;
         root.dataset.stage = staticStage;
         root.dataset.level = staticLevel;
       }
       update();
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      onScreen = entries.some((entry) => entry.isIntersecting);
+      update();
     });
+    observer.observe(root);
+    document.addEventListener('visibilitychange', update);
+    reducedMotion.addEventListener('change', onMotionPreferenceChange);
+
+    return () => {
+      observer.disconnect();
+      stop();
+      document.removeEventListener('visibilitychange', update);
+      reducedMotion.removeEventListener('change', onMotionPreferenceChange);
+    };
   }
 
-  document.querySelectorAll<HTMLElement>('[data-starter-jar]').forEach(animateJar);
+  onEachPageLoad('[data-starter-jar]', animateJar);
 </script>
 
 <style>
@@ -161,25 +170,9 @@ const hasNote = Astro.slots.has('note');
     white-space: pre;
   }
 
-  .starter-jar__note {
-    display: flex;
-    gap: 6px;
+  /* Typography and arrow come from MarginNote; only the placement here. */
+  .starter-jar__figure :global(.starter-jar__note) {
     margin: 12px 0 0 12px;
-    color: var(--pencil);
-    transform: rotate(-2deg);
-  }
-
-  .starter-jar__arrow {
-    flex: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-  }
-
-  .starter-jar__note-text {
-    font-family: var(--font-hand);
-    font-size: var(--fs-hand);
-    line-height: 1.5;
   }
 
   .starter-jar__stages {

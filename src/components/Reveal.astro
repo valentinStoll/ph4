@@ -20,23 +20,36 @@ type Props = {
 
 const { as: Tag = 'h2', trigger = 'enter', ...attributes } = Astro.props;
 
-const html = await Astro.slots.render('default');
-const ENTITIES: Record<string, string> = {
-  '&amp;': '&',
-  '&lt;': '<',
-  '&gt;': '>',
-  '&quot;': '"',
-  '&#39;': "'",
-  '&#x27;': "'",
-  '&nbsp;': ' ',
+const slotHtml = await Astro.slots.render('default');
+const NAMED_ENTITIES: Record<string, string> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  nbsp: '\u00a0',
 };
+
+/** Decodes numeric (`&#8211;`, `&#x2013;`) and the common named entities. */
+function decodeEntities(text: string): string {
+  return text.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (entity, body: string) => {
+    if (body.startsWith('#')) {
+      const hex = body[1] === 'x' || body[1] === 'X';
+      const codePoint = Number.parseInt(body.slice(hex ? 2 : 1), hex ? 16 : 10);
+      return Number.isFinite(codePoint) && codePoint <= 0x10ffff
+        ? String.fromCodePoint(codePoint)
+        : entity;
+    }
+    return NAMED_ENTITIES[body.toLowerCase()] ?? entity;
+  });
+}
+
 // Plain text for the blurred ghost (CSS `content: attr()`), line breaks kept.
-const ghostText = html
-  .replace(/\s+/g, ' ')
-  .replace(/\s*<br\s*\/?>\s*/gi, '\n')
-  .replace(/<[^>]*>/g, '')
-  .replace(/&(?:amp|lt|gt|quot|nbsp|#39|#x27);/g, (entity) => ENTITIES[entity] ?? entity)
-  .trim();
+const ghostText = decodeEntities(
+  slotHtml
+    .replace(/\s+/g, ' ')
+    .replace(/\s*<br\s*\/?>\s*/gi, '\n')
+    .replace(/<[^>]*>/g, ''),
+).trim();
 ---
 
 <Tag data-reveal={trigger} {...attributes}>
@@ -44,7 +57,7 @@ const ghostText = html
     <span class="reveal__window">
       <span class="reveal__text" data-reveal-ghost={ghostText}>
         <span class="reveal__sharp">
-          <Fragment set:html={html} />
+          <Fragment set:html={slotHtml} />
         </span>
       </span>
     </span>
@@ -55,8 +68,6 @@ const ghostText = html
 <script>
   import { initReveal } from '../lib/reveal';
 
-  // Astro bundles this module once per page. Run now and on every
-  // View Transitions navigation; initReveal skips already bound elements.
+  // Binds now and after every View Transitions navigation (onEachPageLoad).
   initReveal();
-  document.addEventListener('astro:page-load', initReveal);
 </script>

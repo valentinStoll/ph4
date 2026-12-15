@@ -33,10 +33,10 @@ const { lengthCm, widthCm } = recipe.loaf;
       </div>
       <figure class="check__loaf" data-check-loaf>
         <OvenSpringLoaf />
-        <DimensionLine label="Länge × Breite" bottom={26} />
+        <DimensionLine label="Länge × Breite" offsetBottom={26} />
         <MarginNote
           as="figcaption"
-          arrow="end"
+          arrowPosition="end"
           size={17}
           rotate={-3}
           arrowWidth={44}
@@ -66,21 +66,21 @@ const { lengthCm, widthCm } = recipe.loaf;
         <DimensionLine
           label={`${lengthCm} × ${widthCm} cm`}
           srLabel={`Laib etwa ${lengthCm} cm lang und ${widthCm} cm breit`}
-          bottom={22}
+          offsetBottom={22}
           size="s"
         />
       </figure>
     </section>
 
     <section class="check__variants" aria-label="Pfeilrichtungen">
-      <MarginNote direction="down-left">down-left, pfeil vorne</MarginNote>
-      <MarginNote direction="up-left" size={14} rotate={-1.5} arrowWidth={34}>
+      <MarginNote arrowDirection="down-left">down-left, pfeil vorne</MarginNote>
+      <MarginNote arrowDirection="up-left" size={14} rotate={-1.5} arrowWidth={34}>
         up-left, wie im arbeitsplan
       </MarginNote>
-      <MarginNote direction="down-right" arrow="end">
+      <MarginNote arrowDirection="down-right" arrowPosition="end">
         down-right, pfeil hinten
       </MarginNote>
-      <MarginNote direction="up-right" arrow="end" tone="accent" size={12}>
+      <MarginNote arrowDirection="up-right" arrowPosition="end" tone="accent" size={12}>
         up-right, akzent
       </MarginNote>
     </section>

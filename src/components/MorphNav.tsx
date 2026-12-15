@@ -21,6 +21,7 @@ import {
   type FocusEvent,
   type KeyboardEvent,
 } from 'react';
+import { REDUCED_MOTION_QUERY } from '../lib/pageInit';
 
 /** Pre-rendered preview photo (astro:assets URLs, 1x/2x). */
 export interface NavPreviewPhoto {
@@ -36,7 +37,7 @@ export interface NavEntry {
   title: string;
   href: string;
   /** Short mono caption under the preview, e.g. "Über Nacht · ca. 24 h". */
-  meta: string;
+  previewCaption: string;
   photo?: NavPreviewPhoto;
 }
 
@@ -59,13 +60,11 @@ const HIDE_AFTER_PX = 120;
 /** Ignore scroll jitter smaller than this (px). */
 const SCROLL_DELTA_PX = 6;
 
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-
 function prefersReducedMotion(): boolean {
   return window.matchMedia(REDUCED_MOTION_QUERY).matches;
 }
 
-function focusableIn(container: HTMLElement): HTMLElement[] {
+function focusableElementsIn(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
 }
 
@@ -85,15 +84,15 @@ export default function MorphNav({ entries }: MorphNavProps) {
   const [phase, setPhase] = useState<MorphPhase>('closed');
   const [scrolledAway, setScrolledAway] = useState(false);
   const [focusInside, setFocusInside] = useState(false);
-  const firstWithPhoto = Math.max(
+  const firstPhotoIndex = Math.max(
     0,
     entries.findIndex((entry) => entry.photo),
   );
-  const [previewIndex, setPreviewIndex] = useState(firstWithPhoto);
+  const [previewIndex, setPreviewIndex] = useState(firstPhotoIndex);
 
   const isOpen = phase === 'opening' || phase === 'open';
   const panelMounted = phase !== 'closed';
-  const hidden = scrolledAway && phase === 'closed' && !focusInside;
+  const pillHidden = scrolledAway && phase === 'closed' && !focusInside;
 
   /** Animates the frame from its current size to `target`, then calls `done`. */
   const morphTo = useCallback((target: FrameSize, done: () => void) => {
@@ -166,10 +165,10 @@ export default function MorphNav({ entries }: MorphNavProps) {
     if (!frame || !panel || !toggle) return;
     if (focusPanelRef.current) {
       focusPanelRef.current = false;
-      focusableIn(panel)[0]?.focus({ preventScroll: true });
+      focusableElementsIn(panel)[0]?.focus({ preventScroll: true });
     }
     // Open on a photo, not on the focused first entry (the starter has none).
-    setPreviewIndex(firstWithPhoto);
+    setPreviewIndex(firstPhotoIndex);
     if (prefersReducedMotion()) {
       setPhase('open');
       return;
@@ -187,7 +186,7 @@ export default function MorphNav({ entries }: MorphNavProps) {
       frame.style.height = `${start.height}px`;
     }
     morphTo(target, () => setPhase('open'));
-  }, [phase, morphTo, firstWithPhoto]);
+  }, [phase, morphTo, firstPhotoIndex]);
 
   useEffect(() => () => cancelMorphRef.current?.(), []);
 
@@ -240,7 +239,7 @@ export default function MorphNav({ entries }: MorphNavProps) {
   // Focus trap: Tab / Shift+Tab cycle between the pill and the panel links.
   const onFrameKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'Tab' || !isOpen || !frameRef.current) return;
-    const focusable = focusableIn(frameRef.current);
+    const focusable = focusableElementsIn(frameRef.current);
     if (focusable.length === 0) return;
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
@@ -264,7 +263,7 @@ export default function MorphNav({ entries }: MorphNavProps) {
   const preview = entries[previewIndex];
 
   return (
-    <div className={`morph-nav${hidden ? ' morph-nav--hidden' : ''}`}>
+    <div className={`morph-nav${pillHidden ? ' morph-nav--hidden' : ''}`}>
       <div
         ref={frameRef}
         className={`morph-nav__frame morph-nav__frame--${phase}`}
@@ -331,7 +330,7 @@ export default function MorphNav({ entries }: MorphNavProps) {
               </div>
               {preview && (
                 <figcaption className="morph-nav__caption t-mono">
-                  <span className="morph-nav__code">{preview.code}</span> · {preview.meta}
+                  <span className="morph-nav__code">{preview.code}</span> · {preview.previewCaption}
                 </figcaption>
               )}
             </figure>

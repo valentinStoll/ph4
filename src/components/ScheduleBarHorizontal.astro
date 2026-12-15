@@ -1,0 +1,190 @@
+---
+/**
+ * Horizontal schedule drawing (desktop ≥ 768px, Zeit-Runde5): notes above
+ * the bar, segments with chips and hand-step ticks, "genießen" at the end,
+ * day labels and dayparts / example clock times below. aria-hidden; the
+ * figure in ScheduleBar carries the text alternative.
+ */
+import type { ScheduleView } from '../lib/schedule';
+import ScheduleChip from './ScheduleChip.astro';
+
+interface Props {
+  view: ScheduleView;
+}
+
+const { view } = Astro.props;
+---
+
+<div class="schedule__horizontal" aria-hidden="true">
+  <div class="sh__notes" style={`--rows: ${view.maxNoteRow}`}>
+    {view.horizontalNotes.map((note) => (
+      <p
+        class:list={['schedule__note', 'sh__note', `sh__note--${note.align}`]}
+        style={
+          note.align === 'right'
+            ? `right: calc(100% - ${note.offset}); --row: ${note.row}`
+            : `left: ${note.offset}; --row: ${note.row}`
+        }
+      >
+        {note.align === 'right' ? `${note.text} ↓` : `↓ ${note.text}`}
+      </p>
+    ))}
+  </div>
+  <div class="sh__bar schedule__bar">
+    {view.segments.map((segment) => (
+      <div
+        class:list={['sh__segment', 'schedule__segment', `schedule__fill--${segment.kind}`]}
+        data-kind={segment.kind}
+        style={`left: ${segment.offset}; width: ${segment.length}`}
+      >
+        {segment.hasChip && (
+          <span class="sh__chip-anchor">
+            <ScheduleChip label={segment.label} duration={segment.duration} />
+          </span>
+        )}
+      </div>
+    ))}
+    {view.ticks.map((offset) => (
+      <span class="sh__tick" style={`left: ${offset}`} />
+    ))}
+  </div>
+  <div class="schedule__end sh__end">genießen</div>
+  <div class="sh__days">
+    {view.dayBands.map((band) => (
+      <div class="sh__day" style={`left: ${band.offset}; width: ${band.length}`}>
+        {band.label && <span class="schedule__day-label">{band.label}</span>}
+      </div>
+    ))}
+  </div>
+  <div class="sh__parts">
+    <div class="schedule__dayparts">
+      {view.daypartBands.map((band) => (
+        <div class="sh__part" style={`left: ${band.offset}; width: ${band.length}`}>
+          {band.label && <span class="schedule__part-label">{band.label}</span>}
+        </div>
+      ))}
+    </div>
+    <div class="schedule__clock">
+      {view.clockLabels.map((label) => (
+        <span class="sh__mark schedule__clock-label" style={`left: ${label.offset}`}>
+          {label.clock}
+        </span>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Values from Zeit-Runde5. */
+  .schedule__horizontal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  @media (max-width: 767px) {
+    .schedule__horizontal {
+      display: none;
+    }
+  }
+
+  .schedule__horizontal > :not(.sh__end) {
+    grid-column: 1;
+  }
+
+  .sh__notes {
+    position: relative;
+    /* Rows sit 48px apart, 4px above the bar (Zeit-Runde5: 102px for 2 rows). */
+    height: calc(54px + var(--rows) * 48px);
+  }
+
+  .sh__note {
+    position: absolute;
+    bottom: calc(4px + var(--row) * 48px);
+    max-width: 230px;
+    margin: 0;
+    line-height: 1.25;
+    transform: rotate(-1.5deg);
+  }
+
+  .sh__note--right {
+    text-align: right;
+  }
+
+  .sh__bar {
+    position: relative;
+    height: var(--bar-height);
+    margin-top: 6px;
+  }
+
+  .sh__segment {
+    top: 0;
+    height: 100%;
+  }
+
+  .sh__chip-anchor {
+    position: absolute;
+    /* Above the hand-step ticks that fall inside long segments. */
+    z-index: 1;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .sh__tick {
+    position: absolute;
+    top: -6px;
+    width: 3px;
+    height: calc(100% + 12px);
+    background: var(--ink);
+  }
+
+  .sh__end {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    display: flex;
+    align-items: center;
+    height: var(--bar-height);
+    margin-left: 10px;
+    padding: 0 10px;
+  }
+
+  .sh__days {
+    position: relative;
+    height: 16px;
+    margin-top: 12px;
+  }
+
+  .sh__day {
+    position: absolute;
+    top: 0;
+    border-left: 1px solid var(--ink);
+    padding-left: 6px;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .sh__parts {
+    position: relative;
+    height: 14px;
+    margin-top: 4px;
+  }
+
+  .sh__part {
+    position: absolute;
+    top: 0;
+    border-left: 1px dotted var(--muted);
+    padding-left: 4px;
+    font-size: 9px;
+    line-height: 1.5;
+    overflow: hidden;
+  }
+
+  .sh__mark {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    font-size: 9px;
+    line-height: 1.5;
+  }
+</style>

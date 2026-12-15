@@ -7,7 +7,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { photoFileName } from './lib/photos';
-import { DAYPARTS, SCHEDULE_DAYS } from './lib/schedule';
+import { DAYPARTS, SCHEDULE_DAYS, SEGMENT_KINDS } from './lib/schedule';
 
 // PH4_CONTENT_DIR lets scripts/check-content-invalid.mjs point the recipe
 // loader at a temporary folder with broken frontmatter.
@@ -51,7 +51,7 @@ const scheduleSegmentSchema = z
   .object({
     from: z.number().nonnegative(),
     to: z.number(),
-    kind: z.enum(['starter', 'dough', 'fridge', 'oven', 'cool']),
+    kind: z.enum(SEGMENT_KINDS),
     label: z.string().min(1),
     duration: z.string().min(1),
   })

@@ -11,6 +11,7 @@
  * which the inline head script in BaseLayout sets before first paint when
  * motion is allowed. Without JS or under reduced motion nothing is hidden.
  */
+import { REDUCED_MOTION_QUERY, onEachPageLoad, type PageInitCleanup } from './pageInit';
 
 export const REVEAL_ARMED_CLASS = 'reveal-armed';
 /** Set on <html> once this module ran; the head script's failsafe checks it. */
@@ -18,7 +19,7 @@ export const REVEAL_READY_ATTRIBUTE = 'data-reveal-ready';
 /** Last animation of the sweep (band, see reveal.css); its end marks done. */
 const FINAL_ANIMATION = 'reveal-band';
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
 let observer: IntersectionObserver | undefined;
 
 function motionAllowed(): boolean {
@@ -29,7 +30,8 @@ function markDone(element: HTMLElement) {
   element.setAttribute('data-reveal-done', '');
 }
 
-function reveal(element: HTMLElement) {
+/** Starts the reveal; returns a cleanup that drops the pending end listener. */
+function reveal(element: HTMLElement): PageInitCleanup | void {
   if (element.hasAttribute('data-revealed')) return;
   element.setAttribute('data-revealed', '');
   if (!motionAllowed()) {
@@ -42,7 +44,11 @@ function reveal(element: HTMLElement) {
     markDone(element);
   };
   element.addEventListener('animationend', onEnd);
+  return () => element.removeEventListener('animationend', onEnd);
 }
+
+/** Cleanups of reveals started by the observer, per element. */
+const revealCleanups = new WeakMap<Element, PageInitCleanup>();
 
 function getObserver(): IntersectionObserver {
   observer ??= new IntersectionObserver(
@@ -50,7 +56,8 @@ function getObserver(): IntersectionObserver {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         observer?.unobserve(entry.target);
-        reveal(entry.target as HTMLElement);
+        const cleanup = reveal(entry.target as HTMLElement);
+        if (cleanup) revealCleanups.set(entry.target, cleanup);
       }
     },
     // Start when the heading is a little inside the viewport, not at the edge.
@@ -59,22 +66,38 @@ function getObserver(): IntersectionObserver {
   return observer;
 }
 
+/** Binds one `[data-reveal]` element; the cleanup stops pending work. */
+function bindReveal(element: HTMLElement): PageInitCleanup | void {
+  if (!motionAllowed() || !('IntersectionObserver' in window)) {
+    return reveal(element);
+  }
+  if (element.dataset.reveal === 'load') {
+    // Next frame, so the hidden start state has been painted once.
+    let cleanup: PageInitCleanup | void;
+    const frame = requestAnimationFrame(() => {
+      cleanup = reveal(element);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      cleanup?.();
+    };
+  }
+  getObserver().observe(element);
+  return () => {
+    observer?.unobserve(element);
+    revealCleanups.get(element)?.();
+    revealCleanups.delete(element);
+  };
+}
+
 /**
- * Binds every not yet bound `[data-reveal]` element. Idempotent: safe to call
- * on first load and again on every `astro:page-load`.
+ * Binds every `[data-reveal]` element now and after every View Transitions
+ * navigation (see onEachPageLoad). Call once per page.
  */
 export function initReveal() {
   document.documentElement.setAttribute(REVEAL_READY_ATTRIBUTE, '');
-  const elements = document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-reveal-bound])');
-  for (const element of elements) {
-    element.setAttribute('data-reveal-bound', '');
-    if (!motionAllowed() || !('IntersectionObserver' in window)) {
-      reveal(element);
-    } else if (element.dataset.reveal === 'load') {
-      // Next frame, so the hidden start state has been painted once.
-      requestAnimationFrame(() => reveal(element));
-    } else {
-      getObserver().observe(element);
-    }
-  }
+  document.addEventListener('astro:page-load', () =>
+    document.documentElement.setAttribute(REVEAL_READY_ATTRIBUTE, ''),
+  );
+  onEachPageLoad('[data-reveal]', bindReveal);
 }

@@ -29,7 +29,7 @@ const labelId = 'schedule-clock-label';
 </div>
 
 <script>
-  const toggles = document.querySelectorAll<HTMLElement>('[data-schedule-clock-toggle]');
+  import { onEachPageLoad } from '../lib/pageInit';
 
   function setClock(value: string) {
     document.querySelectorAll<HTMLElement>('[data-schedule]').forEach((schedule) => {
@@ -40,12 +40,14 @@ const labelId = 'schedule-clock-label';
     });
   }
 
-  toggles.forEach((toggle) => {
-    toggle.hidden = false;
-    toggle.addEventListener('click', (event) => {
+  onEachPageLoad('[data-schedule-clock-toggle]', (toggle) => {
+    const onClick = (event: MouseEvent) => {
       const button = (event.target as Element).closest<HTMLButtonElement>('[data-clock-value]');
       if (button?.dataset.clockValue) setClock(button.dataset.clockValue);
-    });
+    };
+    toggle.hidden = false;
+    toggle.addEventListener('click', onClick);
+    return () => toggle.removeEventListener('click', onClick);
   });
 </script>
 

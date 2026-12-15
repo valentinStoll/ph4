@@ -47,14 +47,18 @@ test('jar loops in ~14 s and the rows follow its level', async ({ page }, testIn
   await page.clock.install({ time: 0 });
   await page.clock.pauseAt(1_000);
   await page.goto(PAGE);
+  const serverFrame = await readJar(page);
   await page.locator('[data-starter-jar]').scrollIntoViewIfNeeded();
-  // The IntersectionObserver starts the timer and draws tick 0.
-  await expect(page.locator('[data-starter-jar]')).toHaveAttribute('data-stage', '0');
+  // The IntersectionObserver starts the timer at the server frame (doubled,
+  // near the peak), so the first draw does not jump.
+  await expect(page.locator('[data-starter-jar]')).toHaveAttribute('data-running', 'true');
   await page.clock.runFor(TICK_MS / 2);
 
   const start = await readJar(page);
-  expect(start.stage).toBe(0);
-  expect(start.highlighted).toEqual([0]);
+  expect(start.stage).toBe(1);
+  expect(start.highlighted).toEqual([1]);
+  expect(start.level).toBe(serverFrame.level);
+  expect(start.art).toBe(serverFrame.art);
 
   const samples: JarState[] = [start];
   for (let elapsed = TICK_MS; elapsed <= LOOP_MS; elapsed += TICK_MS) {
@@ -72,26 +76,28 @@ test('jar loops in ~14 s and the rows follow its level', async ({ page }, testIn
   }
 
   const peak = samples.reduce((best, sample) => (sample.level > best.level ? sample : best));
+  const trough = samples.reduce((low, sample) => (sample.level < low.level ? sample : low));
   expect(peak.level).toBeGreaterThan(0.8);
-  // The surface at the peak is clearly higher (smaller row) than at the start.
-  expect(surfaceRow(peak.art)).toBeLessThan(surfaceRow(start.art) - 10);
+  // The surface at the peak is clearly higher (smaller row) than when fed.
+  expect(surfaceRow(peak.art)).toBeLessThan(surfaceRow(trough.art) - 10);
   // The rubber band "=" sits on both sides of the jar.
   expect(start.art).toMatch(/^ {5}=\|.*\|= *$/m);
 
-  // Every stage occurs, in order 0 → 1 → 2 → 0 within one loop.
+  // Every stage occurs, in order 1 → 2 → 0 → 1 within one loop.
   const stages = samples.map((sample) => sample.stage);
   const changes = stages.filter((stage, i) => i === 0 || stage !== stages[i - 1]);
-  expect(changes).toEqual([0, 1, 2, 0]);
+  expect(changes).toEqual([1, 2, 0, 1]);
 
   // Period: after 14.4 s (120 ticks) the frame repeats in level and stage;
-  // tick 0 and tick 120 differ only in the bubbling texture.
+  // the frames differ only in the bubbling texture.
   const last = samples[samples.length - 1];
   expect(last.level).toBe(start.level);
   expect(last.stage).toBe(start.stage);
   expect(surfaceRow(last.art)).toBe(surfaceRow(start.art));
-  const firstFall = stages.indexOf(2);
-  const loopStart = stages.indexOf(0, firstFall);
-  expect(loopStart * TICK_MS).toBe(LOOP_MS);
+  // Fed again (stage 0) after the fall, and the fed stage lasts 15 % of the loop.
+  const fedStart = stages.indexOf(0, stages.indexOf(2));
+  const fedEnd = stages.indexOf(1, fedStart);
+  expect((fedEnd - fedStart) * TICK_MS).toBe(LOOP_MS * 0.15);
 });
 
 test('jar pauses while offscreen', async ({ page }, testInfo) => {
@@ -139,12 +145,10 @@ test('reduced motion: static jar, no row cycling', async ({ page }, testInfo) =>
 test('jar fits its column and has a text alternative', async ({ page }) => {
   await page.goto(PAGE);
   const art = page.locator('[data-starter-jar-art]');
-  await expect(art).toHaveAttribute('aria-hidden', 'true');
+  await expect(art).toHaveAttribute('role', 'img');
+  await expect(art).toHaveAttribute('aria-label', /ASCII-Glas mit Starter/);
   const fits = await art.evaluate((pre) => pre.scrollWidth <= pre.parentElement!.clientWidth + 1);
   expect(fits).toBe(true);
-  await expect(page.locator('[data-starter-jar] figure .visually-hidden')).toHaveText(
-    /ASCII-Glas mit Starter/,
-  );
   // Row labels come from the starter content.
   await expect(page.locator('[data-stage-index]')).toHaveText([
     /gefüttert/,

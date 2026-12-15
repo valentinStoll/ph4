@@ -6,7 +6,7 @@
  * only, never a height.
  *
  * Positioned absolutely: the parent must be `position: relative` and leave
- * room at the bottom (Final-Start: padding-bottom 64px with bottom 26px,
+ * room at the bottom (Final-Start: padding-bottom 64px with offsetBottom 26px,
  * Final-Rezept: 56px with 22px). The line spans the parent's full width.
  *
  * The drawing is aria-hidden. Pass `srLabel` to expose the measurement in
@@ -18,18 +18,18 @@ interface Props {
   /** Spoken alternative, e.g. "Laib etwa 30 cm lang und 20 cm breit". */
   srLabel?: string;
   /** Distance of the line from the parent's bottom edge in px. */
-  bottom?: number;
+  offsetBottom?: number;
   /** Label size: `m` 12px (home), `s` 11px (recipe hero). */
   size?: 'm' | 's';
   class?: string;
 }
 
-const { label, srLabel, bottom = 26, size = 'm', class: extraClass } = Astro.props;
+const { label, srLabel, offsetBottom = 26, size = 'm', class: extraClass } = Astro.props;
 ---
 
 <div
   class:list={['dimension-line', `dimension-line--${size}`, extraClass]}
-  style={`--dimension-bottom: ${bottom}px`}
+  style={`--dimension-bottom: ${offsetBottom}px`}
   data-dimension-line
 >
   <span class="dimension-line__drawing" aria-hidden="true">

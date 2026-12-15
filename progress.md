@@ -64,6 +64,8 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 3.1/3.4: on real pages starter heading/intro come from content or are `TODO(valentin)`, never mockup copy as personal text.
 - Display/stencil headings with line-height ~.82–.86 that wrap: umlaut dots (Ü, Ä) collide with the line above. Check wrapped headings on mobile in 3.x; add a bit of padding-top or line-height ≥ .9 for multi-line headings.
 - 5.2: a real Chrome DevTools trace of the sweep is not possible in the sandbox (`browser.startTracing` IO fails); Valentin should check it once in a real browser.
+- 5.2: if Lighthouse mobile performance < 95 or TBT > 100 ms, port MorphNav to a vanilla island via onEachPageLoad (saves ~67 KB gzip/page); first try client:idle.
+- New vanilla component scripts: bind through `onEachPageLoad(selector, init)` (src/lib/pageInit.ts) and return a cleanup; use `REDUCED_MOTION_QUERY` from there. Tests that click the MorphNav must wait for `astro-island:not([ssr])` first.
 
 ## Assumptions
 (decisions taken because SPEC was silent; one line each)
@@ -121,6 +123,11 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 2.5: `Reveal` (src/components/Reveal.astro, `as`, `trigger="load|enter"`) + `initReveal()` (src/lib/reveal.ts, one shared IntersectionObserver, rootMargin bottom −10 %, unobserve after first hit; idempotent via `data-reveal-bound`, runs on module load and on `astro:page-load`). States: `data-revealed` (sweep runs), `data-reveal-done` (all motion styles dropped). Hidden start state only under `html.reveal-armed`, set by an inline head script in BaseLayout when motion is allowed; failsafe removes it after 4 s if the module never ran. No JS / reduced motion: static, fully visible.
 - 2.5: Compositor-only port of Motion5 "rasterkante": soft edge = static mask on a window that slides in by transform while the text counter-slides (instead of animating mask-position); 8px blur = static blurred ghost copy (`::before` with `content: attr()`) fading by opacity and narrowing by scaleX (instead of animating filter and letter-spacing); band = radial-gradient dots masked by a linear gradient with solid core, moved by transform. Headless desktop sample: ~16.7 ms average frame, 0 long tasks.
 - 2.5: Sweep easing is the Motion5 curve (new token `--ease-sweep` .65,0,.35,1, `--dur-sweep` 1s), not the base `--ease`: with `--ease` the band crosses in ~0.35 s and the sweep no longer reads as ~1 s. Reveal box is `width: fit-content` (sweep spans the text, as in the mockup); centred headings would need extra alignment. Check page `/test/reveal/` (noindex, out of sitemap).
+
+- Review 2: `onEachPageLoad` marks bound elements with `data-page-init` (newline-separated list of the bound selectors, so several inits can share one element) and unmarks them in the `astro:before-swap` cleanup; it replaces `data-reveal-bound`.
+- Review 2: Schedule legend is built from the segment kinds present in the plan (order of `SEGMENT_KINDS`), so BR-01 "Über Nacht" now also lists "auskühlen". Shared schedule styles moved to `src/components/ScheduleBar.css` (classes span ScheduleBar/-Horizontal/-Vertical); orientation styles stay scoped in their components.
+- Review 2: StarterJar starts its loop at `JAR_STATIC_TICK` (88), so the first animated frame equals the server frame; the jar `<pre>` is `role="img"` with the German aria-label. Its note is a `MarginNote as="figcaption"` (down-left arrow, 15px, −2°, as before).
+- Review 2: No-JS MorphNav fallback: `<noscript>` list of the nav links, visually hidden until a link inside has focus, then a paper panel with ink border below the pill (skip-link chip style).
 
 ## Blocked
 (task, reason, what was tried)

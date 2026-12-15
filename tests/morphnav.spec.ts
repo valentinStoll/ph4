@@ -9,24 +9,32 @@ const TOGGLE = '[data-morph-nav-toggle]';
 const FRAME = '.morph-nav__frame';
 const DIALOG = '[role="dialog"][aria-modal="true"]';
 const PANEL_LINKS = `${DIALOG} .morph-nav__link`;
-/** Morph (.5s) plus a margin. */
-const MORPH_SETTLE_MS = 700;
+const OPEN = /morph-nav__frame--open/;
+const CLOSED = /morph-nav__frame--closed/;
+/** Mid-close: well inside the .5s morph. */
+const MID_CLOSE_MS = 150;
 
 async function openWithKeyboard(page: Page) {
   await page.keyboard.press('Tab'); // skip link
   await page.keyboard.press('Tab'); // pill
   await expect(page.locator(TOGGLE)).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.locator(FRAME)).toHaveClass(/morph-nav__frame--open/);
+  await expect(page.locator(FRAME)).toHaveClass(OPEN);
 }
 
 async function isFocusInsideDialog(page: Page) {
   return page.evaluate((selector) => !!document.activeElement?.closest(selector), DIALOG);
 }
 
+/** Waits until the React island has hydrated (Astro drops `ssr` then). */
+async function waitForHydration(page: Page) {
+  await page.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached' });
+}
+
 test.beforeEach(async ({ page }) => {
   await page.goto(PAGE);
   await page.evaluate(() => document.fonts.ready);
+  await waitForHydration(page);
 });
 
 test('skip link comes first, then the pill', async ({ page }) => {
@@ -75,17 +83,17 @@ test('keyboard only: open, trap focus, Esc closes and returns focus', async ({ p
   await page.keyboard.press('Escape');
   await expect(toggle).toBeFocused();
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.locator(FRAME)).toHaveClass(/morph-nav__frame--closed/);
+  await expect(page.locator(FRAME)).toHaveClass(CLOSED);
   await expect(page.locator(DIALOG)).toHaveCount(0);
   await expect(page.locator('.morph-nav__panel')).toHaveCount(0);
 });
 
 test('"schließen" closes the panel', async ({ page }) => {
   await page.locator(TOGGLE).click();
-  await expect(page.locator(FRAME)).toHaveClass(/morph-nav__frame--open/);
+  await expect(page.locator(FRAME)).toHaveClass(OPEN);
   await expect(page.locator(TOGGLE)).toContainText('schließen');
   await page.locator(TOGGLE).click();
-  await expect(page.locator(FRAME)).toHaveClass(/morph-nav__frame--closed/);
+  await expect(page.locator(FRAME)).toHaveClass(CLOSED);
   await expect(page.locator(TOGGLE)).toContainText('rezepte');
 });
 
@@ -93,7 +101,6 @@ test('axe: no violations with the panel closed and open', async ({ page }) => {
   const closed = await new AxeBuilder({ page }).analyze();
   expect(closed.violations).toEqual([]);
   await openWithKeyboard(page);
-  await page.waitForTimeout(MORPH_SETTLE_MS);
   const open = await new AxeBuilder({ page }).analyze();
   expect(open.violations).toEqual([]);
 });
@@ -114,14 +121,13 @@ test('opening causes no layout shift of the page content', async ({ page }) => {
     });
   const before = await readLayout();
   await page.locator(TOGGLE).click();
-  await page.waitForTimeout(MORPH_SETTLE_MS);
-  await expect(page.locator(FRAME)).toHaveClass(/morph-nav__frame--open/);
+  await expect(page.locator(FRAME)).toHaveClass(OPEN);
   expect(await readLayout()).toEqual(before);
 });
 
 test('open panel fits the viewport', async ({ page }) => {
   await page.locator(TOGGLE).click();
-  await page.waitForTimeout(MORPH_SETTLE_MS);
+  await expect(page.locator(FRAME)).toHaveClass(OPEN);
   const viewport = page.viewportSize()!;
   const frame = await page.locator(FRAME).boundingBox();
   expect(frame).not.toBeNull();
@@ -153,22 +159,33 @@ test('hides on scroll down, returns on scroll up', async ({ page }) => {
     document.querySelector('main')!.style.minHeight = '3000px';
   });
   const nav = page.locator('.morph-nav');
-  await page.evaluate(() => window.scrollTo(0, 400));
-  await page.waitForTimeout(100);
-  await page.evaluate(() => window.scrollTo(0, 900));
+  const navBottom = () =>
+    nav.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom };
+    });
+  // Scroll, then let the scroll event and the nav's rAF update run.
+  const scrollTo = (y: number) =>
+    page.evaluate(
+      (top) =>
+        new Promise<void>((resolve) => {
+          window.scrollTo(0, top);
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        }),
+      y,
+    );
+  await scrollTo(400);
+  await scrollTo(900);
   await expect(nav).toHaveClass(/morph-nav--hidden/);
-  await page.waitForTimeout(600);
-  const hiddenBox = await nav.boundingBox();
-  expect(hiddenBox!.y + hiddenBox!.height).toBeLessThanOrEqual(0);
+  // Slid out completely once the .4s transform has finished.
+  await expect.poll(async () => (await navBottom()).bottom).toBeLessThanOrEqual(0);
 
-  await page.evaluate(() => window.scrollTo(0, 600));
+  await scrollTo(600);
   await expect(nav).not.toHaveClass(/morph-nav--hidden/);
-  await page.waitForTimeout(600);
-  const shownBox = await nav.boundingBox();
-  expect(shownBox!.y).toBeGreaterThanOrEqual(0);
+  await expect.poll(async () => (await navBottom()).top).toBeGreaterThanOrEqual(0);
 
   // Keyboard focus brings it back while scrolled down.
-  await page.evaluate(() => window.scrollTo(0, 1200));
+  await scrollTo(1200);
   await expect(nav).toHaveClass(/morph-nav--hidden/);
   await page.locator(TOGGLE).focus();
   await expect(nav).not.toHaveClass(/morph-nav--hidden/);
@@ -192,7 +209,8 @@ test('motion: morph animates; reduced motion opens instantly', async ({ page }, 
       ),
     );
   }, TOGGLE);
-  await page.waitForTimeout(MORPH_SETTLE_MS);
+  await expect(page.locator(FRAME)).toHaveClass(OPEN);
+  await expect(page.locator(FRAME)).not.toHaveClass(/morph-nav__frame--morphing/);
   const openWidth = (await page.locator(FRAME).boundingBox())!.width;
   if (reduced) {
     expect(state.className).toContain('morph-nav__frame--open');
@@ -204,18 +222,23 @@ test('motion: morph animates; reduced motion opens instantly', async ({ page }, 
   }
 });
 
-test('re-opening mid-close ends fully open', async ({ page }) => {
+test('re-opening mid-close ends fully open', async ({ page }, testInfo) => {
+  const reduced = testInfo.project.name.endsWith('-reduced');
   const toggle = page.locator(TOGGLE);
+  const frame = page.locator(FRAME);
   await toggle.click();
-  await page.waitForTimeout(MORPH_SETTLE_MS);
-  const openBox = await page.locator(FRAME).boundingBox();
+  await expect(frame).toHaveClass(OPEN);
+  await expect(frame).not.toHaveClass(/morph-nav__frame--morphing/);
+  const openBox = await frame.boundingBox();
   await toggle.click();
-  await page.waitForTimeout(150);
+  // Deliberate: re-open while the closing morph is still running.
+  await page.waitForTimeout(MID_CLOSE_MS);
+  // Reduced motion closes instantly, so there is no closing phase to hit.
+  await expect(frame).toHaveClass(reduced ? CLOSED : /morph-nav__frame--closing/);
   await toggle.click();
-  await page.waitForTimeout(MORPH_SETTLE_MS);
-  await expect(page.locator(FRAME)).toHaveClass(/morph-nav__frame--open/);
-  expect(await page.locator(FRAME).boundingBox()).toEqual(openBox);
+  await expect(frame).toHaveClass(OPEN);
+  await expect(frame).not.toHaveClass(/morph-nav__frame--morphing/);
+  expect(await frame.boundingBox()).toEqual(openBox);
   await toggle.click();
-  await page.waitForTimeout(MORPH_SETTLE_MS);
-  await expect(page.locator(FRAME)).toHaveClass(/morph-nav__frame--closed/);
+  await expect(frame).toHaveClass(CLOSED);
 });

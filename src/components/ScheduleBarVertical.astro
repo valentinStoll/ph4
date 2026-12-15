@@ -1,0 +1,156 @@
+---
+/**
+ * Vertical schedule drawing (mobile < 768px, Zeit-Mobil2): dayparts / example
+ * clock times, the bar with ticks, chips beside it and the notes in a column
+ * (each note reserves the space down to the next one, so long notes push
+ * later ones down instead of overlapping). aria-hidden; the figure in
+ * ScheduleBar carries the text alternative.
+ */
+import type { ScheduleView } from '../lib/schedule';
+import ScheduleChip from './ScheduleChip.astro';
+
+interface Props {
+  view: ScheduleView;
+}
+
+const { view } = Astro.props;
+---
+
+<div class="schedule__vertical" aria-hidden="true">
+  <div class="sv__grid">
+    <div class="sv__axis">
+      <div class="schedule__dayparts">
+        {view.daypartBands.map((band) => (
+          <div class="sv__part" style={`top: ${band.offset}; height: ${band.length}`}>
+            {band.label && <span class="schedule__part-label">{band.label}</span>}
+          </div>
+        ))}
+      </div>
+      <div class="schedule__clock">
+        {view.clockLabels.map((label) => (
+          <span class="sv__mark schedule__clock-label" style={`top: ${label.offset}`}>
+            {label.clock}
+          </span>
+        ))}
+      </div>
+    </div>
+    <div class="sv__bar schedule__bar">
+      {view.segments.map((segment) => (
+        <div
+          class:list={['sv__segment', 'schedule__segment', `schedule__fill--${segment.kind}`]}
+          data-kind={segment.kind}
+          style={`top: ${segment.offset}; height: ${segment.length}`}
+        />
+      ))}
+      {view.ticks.map((offset) => (
+        <span class="sv__tick" style={`top: ${offset}`} />
+      ))}
+    </div>
+    <div class="sv__chips">
+      {view.chipSegments.map((segment) => (
+        <span class="sv__chip-anchor" style={`top: ${segment.middle}`}>
+          <ScheduleChip label={segment.label} duration={segment.duration} />
+        </span>
+      ))}
+    </div>
+    <div class="sv__notes" style={`--first: ${view.firstNoteFraction}`}>
+      {view.verticalNotes.map((note) => (
+        <div class="sv__note-slot" style={`--slot: ${note.slotFraction}`}>
+          <p class="schedule__note sv__note">← {note.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="schedule__end sv__end">genießen</div>
+</div>
+
+<style>
+  /* Values from Zeit-Mobil2. */
+  .schedule__vertical {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .schedule__vertical {
+      display: block;
+    }
+  }
+
+  .sv__grid {
+    display: grid;
+    grid-template-columns: 62px 40px 78px minmax(0, 1fr);
+    gap: 10px;
+    height: var(--sv-height);
+  }
+
+  .sv__axis,
+  .sv__bar,
+  .sv__chips,
+  .schedule__dayparts,
+  .schedule__clock {
+    position: relative;
+    height: 100%;
+  }
+
+  .sv__part {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dotted var(--muted);
+    padding-top: 2px;
+    font-size: 8px;
+    line-height: 1.5;
+    overflow: hidden;
+  }
+
+  .sv__mark {
+    position: absolute;
+    left: 0;
+    transform: translateY(-50%);
+    font-size: 9px;
+    line-height: 1.5;
+  }
+
+  .sv__segment {
+    left: 0;
+    width: 100%;
+  }
+
+  .sv__tick {
+    position: absolute;
+    left: -6px;
+    width: calc(100% + 12px);
+    height: 3px;
+    background: var(--ink);
+  }
+
+  .sv__chip-anchor {
+    position: absolute;
+    left: 0;
+    transform: translateY(-50%);
+  }
+
+  .sv__notes {
+    padding-top: calc(var(--sv-height) * var(--first));
+  }
+
+  .sv__note-slot {
+    min-height: calc(var(--sv-height) * var(--slot));
+    padding-bottom: 6px;
+  }
+
+  .sv__note {
+    max-width: 140px;
+    margin: 0;
+    line-height: 1.35;
+    /* Mockup: translateY(-40%) of a one-line note; a fixed shift keeps the
+       flow-based stacking collision-free for multi-line notes. */
+    transform: translateY(-6px) rotate(-2deg);
+  }
+
+  .sv__end {
+    display: inline-block;
+    margin: 14px 0 0 72px;
+    padding: 4px 8px;
+  }
+</style>

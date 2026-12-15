@@ -102,6 +102,8 @@ for (const [name, contextOptions] of Object.entries(VIEWPORTS)) {
           console.log(`shot ${variant} ${route} -> ${file}`);
           const navToggle = page.locator('[data-morph-nav-toggle]');
           if (openNav && (await navToggle.count()) > 0) {
+            // Clicking before React hydrated would do nothing.
+            await page.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached' });
             await navToggle.click();
             await page.waitForTimeout(reduced ? SETTLE_REDUCED_MS : NAV_SETTLE_MS);
             const navFile = join(outDir, `${routeSlug(route)}-nav-open.png`);

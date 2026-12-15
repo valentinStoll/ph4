@@ -1,10 +1,11 @@
 ---
 /**
  * Schedule bar "Beispiel-Zeitplan" (SPEC §6) for one plan, rendered from the
- * plan's `schedule` data. Static: both orientations are in the markup and a
- * media query picks one (horizontal ≥ 768px, Zeit-Runde5; vertical below,
+ * plan's `schedule` data (geometry: buildScheduleView in src/lib/schedule.ts).
+ * Static: both orientations are in the markup and a media query picks one
+ * (ScheduleBarHorizontal ≥ 768px, Zeit-Runde5; ScheduleBarVertical below,
  * Zeit-Mobil2). Screen readers get a visually hidden list instead of the
- * drawing.
+ * drawing. Shared styles: ScheduleBar.css.
  *
  * Contract for the recipe page (plan toggle) and ScheduleClockToggle:
  * - root `[data-schedule]` with `data-plan="<plan id>"`; switch plans by
@@ -13,16 +14,10 @@
  *   clock times (ScheduleClockToggle sets it on every `[data-schedule]`).
  */
 import type { RecipePlan } from '../lib/recipes';
-import {
-  MIN_CHIP_HOURS,
-  clockMarks,
-  dayBands,
-  daypartBands,
-  exampleTimeAt,
-  notesInTimeOrder,
-  percentOnAxis,
-  scheduleSpan,
-} from '../lib/schedule';
+import { buildScheduleView, exampleTimeAt, scheduleSpan } from '../lib/schedule';
+import ScheduleBarHorizontal from './ScheduleBarHorizontal.astro';
+import ScheduleBarVertical from './ScheduleBarVertical.astro';
+import './ScheduleBar.css';
 
 interface Props {
   plan: RecipePlan;
@@ -32,50 +27,17 @@ interface Props {
 
 const { plan, hidden = false } = Astro.props;
 const { schedule } = plan;
-const { start, end } = scheduleSpan(schedule);
-const span = end - start;
-const isEmpty = schedule.segments.length === 0;
-
-const pct = (hour: number) => `${percentOnAxis(schedule, hour).toFixed(3)}%`;
-const share = (hours: number) => (span > 0 ? hours / span : 0).toFixed(5);
-
-const segments = schedule.segments.map((segment) => ({
-  ...segment,
-  left: pct(segment.from),
-  size: pct(start + segment.to - segment.from),
-  middle: pct((segment.from + segment.to) / 2),
-  hasChip: segment.to - segment.from >= MIN_CHIP_HOURS,
-}));
-const chipSegments = segments.filter((segment) => segment.hasChip);
-const ticks = schedule.ticks.map(pct);
-const days = dayBands(schedule);
-const dayparts = daypartBands(schedule);
-const marks = clockMarks(schedule);
-const maxRow = Math.max(0, ...schedule.notes.map((note) => note.row));
-
-// Vertical layout: notes flow in a column; each one reserves the space down
-// to the next note, so long notes push later ones down instead of overlapping.
-const verticalNotes = notesInTimeOrder(schedule.notes);
-const firstNoteShare = verticalNotes.length > 0 ? share(verticalNotes[0].at - start) : '0';
-const verticalNoteSlots = verticalNotes.map((note, index) => {
-  const next = verticalNotes[index + 1];
-  return { text: note.text, slotShare: next ? share(next.at - note.at) : '0' };
-});
+const view = buildScheduleView(schedule);
+const { start } = scheduleSpan(schedule);
 
 const describeTime = (hour: number) => {
   const time = exampleTimeAt(schedule, hour);
   return `${time.day} ${time.clock}`;
 };
 const captionId = `schedule-${plan.id}-caption`;
-const legend = [
-  { kind: 'starter', label: 'starter' },
-  { kind: 'dough', label: 'teig' },
-  { kind: 'fridge', label: 'kühlschrank' },
-  { kind: 'oven', label: 'ofen' },
-];
 ---
 
-{isEmpty ? (
+{view.isEmpty ? (
   <p class="schedule-empty t-mono" data-schedule data-plan={plan.id} hidden={hidden}>
     zeitplan folgt · TODO(valentin)
   </p>
@@ -102,11 +64,11 @@ const legend = [
         ))}
         <li>danach: genießen</li>
       </ol>
-      {schedule.notes.length > 0 && (
+      {view.notesInOrder.length > 0 && (
         <>
           <p>Handgriffe:</p>
           <ol>
-            {verticalNotes.map((note) => (
+            {view.notesInOrder.map((note) => (
               <li>
                 {describeTime(note.at)}: {note.text}
               </li>
@@ -116,136 +78,15 @@ const legend = [
       )}
     </div>
 
-    <div class="schedule__horizontal" aria-hidden="true">
-      <div class="sh__notes" style={`--rows: ${maxRow}`}>
-        {schedule.notes.map((note) => (
-          <p
-            class:list={['schedule__note', 'sh__note', `sh__note--${note.align}`]}
-            style={
-              note.align === 'right'
-                ? `right: calc(100% - ${pct(note.at)}); --row: ${note.row}`
-                : `left: ${pct(note.at)}; --row: ${note.row}`
-            }
-          >
-            {note.align === 'right' ? `${note.text} ↓` : `↓ ${note.text}`}
-          </p>
-        ))}
-      </div>
-      <div class="sh__bar schedule__bar">
-        {segments.map((segment) => (
-          <div
-            class:list={['sh__segment', 'schedule__segment', `schedule__fill--${segment.kind}`]}
-            data-kind={segment.kind}
-            style={`left: ${segment.left}; width: ${segment.size}`}
-          >
-            {segment.hasChip && (
-              <span class="sh__chip-anchor">
-                <span class="schedule__chip">
-                  {segment.label}
-                  <br />
-                  {segment.duration}
-                </span>
-              </span>
-            )}
-          </div>
-        ))}
-        {ticks.map((left) => (
-          <span class="sh__tick" style={`left: ${left}`} />
-        ))}
-      </div>
-      <div class="schedule__end sh__end">genießen</div>
-      <div class="sh__days">
-        {days.map((band) => (
-          <div
-            class="sh__day"
-            style={`left: ${pct(band.from)}; width: ${pct(start + band.to - band.from)}`}
-          >
-            {band.label && <span class="schedule__day-label">{band.label}</span>}
-          </div>
-        ))}
-      </div>
-      <div class="sh__parts">
-        <div class="schedule__dayparts">
-          {dayparts.map((band) => (
-            <div
-              class="sh__part"
-              style={`left: ${pct(band.from)}; width: ${pct(start + band.to - band.from)}`}
-            >
-              {band.label && <span class="schedule__part-label">{band.label}</span>}
-            </div>
-          ))}
-        </div>
-        <div class="schedule__clock">
-          {marks.map((mark) => (
-            <span class="sh__mark schedule__clock-label" style={`left: ${pct(mark.at)}`}>
-              {mark.clock}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-
-    <div class="schedule__vertical" aria-hidden="true">
-      <div class="sv__grid">
-        <div class="sv__axis">
-          <div class="schedule__dayparts">
-            {dayparts.map((band) => (
-              <div
-                class="sv__part"
-                style={`top: ${pct(band.from)}; height: ${pct(start + band.to - band.from)}`}
-              >
-                {band.label && <span class="schedule__part-label">{band.label}</span>}
-              </div>
-            ))}
-          </div>
-          <div class="schedule__clock">
-            {marks.map((mark) => (
-              <span class="sv__mark schedule__clock-label" style={`top: ${pct(mark.at)}`}>
-                {mark.clock}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div class="sv__bar schedule__bar">
-          {segments.map((segment) => (
-            <div
-              class:list={['sv__segment', 'schedule__segment', `schedule__fill--${segment.kind}`]}
-              data-kind={segment.kind}
-              style={`top: ${segment.left}; height: ${segment.size}`}
-            />
-          ))}
-          {ticks.map((top) => (
-            <span class="sv__tick" style={`top: ${top}`} />
-          ))}
-        </div>
-        <div class="sv__chips">
-          {chipSegments.map((segment) => (
-            <span class="sv__chip-anchor" style={`top: ${segment.middle}`}>
-              <span class="schedule__chip">
-                {segment.label}
-                <br />
-                {segment.duration}
-              </span>
-            </span>
-          ))}
-        </div>
-        <div class="sv__notes" style={`--first: ${firstNoteShare}`}>
-          {verticalNoteSlots.map((slot) => (
-            <div class="sv__note-slot" style={`--slot: ${slot.slotShare}`}>
-              <p class="schedule__note sv__note">← {slot.text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div class="schedule__end sv__end">genießen</div>
-    </div>
+    <ScheduleBarHorizontal view={view} />
+    <ScheduleBarVertical view={view} />
 
     <ul class="schedule__legend" aria-hidden="true">
       <li>
         <span class="schedule__legend-tick" />
         du
       </li>
-      {legend.map((entry) => (
+      {view.legend.map((entry) => (
         <li>
           <span class:list={['schedule__legend-swatch', `schedule__fill--${entry.kind}`]} />
           {entry.label}
@@ -254,322 +95,3 @@ const legend = [
     </ul>
   </figure>
 )}
-
-<style>
-  /* Values from Zeit-Runde5 (desktop) and Zeit-Mobil2 (mobile). */
-  .schedule {
-    --bar-height: 46px;
-    --sv-height: 760px;
-    --chip-bg: #fff;
-    margin: 0;
-    color: var(--ink);
-  }
-
-  .schedule[hidden],
-  .schedule-empty[hidden] {
-    display: none;
-  }
-
-  .schedule-empty {
-    color: var(--ink);
-  }
-
-  /* ---------- Fills (SPEC §1, §6) ---------- */
-  .schedule__fill--starter {
-    /* Light diagonal hatch (SPEC §6), drawn as in the mockups. */
-    background: repeating-linear-gradient(135deg, rgba(17, 17, 17, 0.55) 0 1px, #fff 1px 7px);
-  }
-
-  .schedule__fill--dough,
-  .schedule__fill--cool {
-    background: url('/assets/dither-light.png') 0 0 / 8px 8px #fff;
-    image-rendering: pixelated;
-  }
-
-  .schedule__fill--fridge {
-    background: url('/assets/dither-mid.png') 0 0 / 8px 8px #fff;
-    image-rendering: pixelated;
-  }
-
-  .schedule__fill--oven {
-    background: var(--ink);
-  }
-
-  .schedule__segment {
-    position: absolute;
-    border: 1px solid var(--ink);
-  }
-
-  .schedule__chip {
-    display: inline-block;
-    padding: 3px 6px;
-    background: var(--chip-bg);
-    border: 1px solid var(--ink);
-    font-family: var(--font-mono);
-    font-size: 10px;
-    line-height: 1.25;
-    white-space: nowrap;
-  }
-
-  .schedule__note {
-    font-family: var(--font-hand);
-    font-size: 11px;
-    color: var(--pencil);
-  }
-
-  .schedule__end {
-    background: var(--accent);
-    color: var(--paper);
-    font-family: var(--font-display);
-    font-weight: 900;
-    text-transform: uppercase;
-    font-size: 14px;
-    line-height: 1;
-  }
-
-  /* Clock toggle: dayparts by default, example times with data-clock. */
-  .schedule[data-clock='example'] .schedule__dayparts,
-  .schedule:not([data-clock='example']) .schedule__clock {
-    display: none;
-  }
-
-  .schedule__part-label,
-  .schedule__clock-label,
-  .schedule__day-label {
-    font-family: var(--font-mono);
-    white-space: nowrap;
-  }
-
-  /* ---------- Horizontal (desktop, Zeit-Runde5) ---------- */
-  .schedule__horizontal {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .schedule__vertical {
-    display: none;
-  }
-
-  .schedule__horizontal > :not(.sh__end) {
-    grid-column: 1;
-  }
-
-  .sh__notes {
-    position: relative;
-    /* Rows sit 48px apart, 4px above the bar (Zeit-Runde5: 102px for 2 rows). */
-    height: calc(54px + var(--rows) * 48px);
-  }
-
-  .sh__note {
-    position: absolute;
-    bottom: calc(4px + var(--row) * 48px);
-    max-width: 230px;
-    margin: 0;
-    line-height: 1.25;
-    transform: rotate(-1.5deg);
-  }
-
-  .sh__note--right {
-    text-align: right;
-  }
-
-  .sh__bar {
-    position: relative;
-    height: var(--bar-height);
-    margin-top: 6px;
-  }
-
-  .sh__segment {
-    top: 0;
-    height: 100%;
-  }
-
-  .sh__chip-anchor {
-    position: absolute;
-    /* Above the hand-step ticks that fall inside long segments. */
-    z-index: 1;
-    right: 6px;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-
-  .sh__tick {
-    position: absolute;
-    top: -6px;
-    width: 3px;
-    height: calc(100% + 12px);
-    background: var(--ink);
-  }
-
-  .sh__end {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: end;
-    display: flex;
-    align-items: center;
-    height: var(--bar-height);
-    margin-left: 10px;
-    padding: 0 10px;
-  }
-
-  .sh__days {
-    position: relative;
-    height: 16px;
-    margin-top: 12px;
-  }
-
-  .sh__day {
-    position: absolute;
-    top: 0;
-    border-left: 1px solid var(--ink);
-    padding-left: 6px;
-    font-size: 10px;
-    line-height: 1.6;
-  }
-
-  .sh__parts {
-    position: relative;
-    height: 14px;
-    margin-top: 4px;
-  }
-
-  .sh__part {
-    position: absolute;
-    top: 0;
-    border-left: 1px dotted var(--muted);
-    padding-left: 4px;
-    font-size: 9px;
-    line-height: 1.5;
-    overflow: hidden;
-  }
-
-  .sh__mark {
-    position: absolute;
-    top: 0;
-    transform: translateX(-50%);
-    font-size: 9px;
-    line-height: 1.5;
-  }
-
-  /* ---------- Legend ---------- */
-  .schedule__legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 22px;
-    margin-top: 16px;
-    list-style: none;
-    font-family: var(--font-mono);
-    font-size: 9px;
-  }
-
-  .schedule__legend-tick {
-    display: inline-block;
-    width: 3px;
-    height: 14px;
-    margin-right: 6px;
-    vertical-align: middle;
-    background: var(--ink);
-  }
-
-  .schedule__legend-swatch {
-    display: inline-block;
-    width: 22px;
-    height: 12px;
-    margin-right: 5px;
-    vertical-align: middle;
-    border: 1px solid var(--ink);
-  }
-
-  /* ---------- Vertical (mobile, Zeit-Mobil2) ---------- */
-  @media (max-width: 767px) {
-    .schedule__horizontal {
-      display: none;
-    }
-
-    .schedule__vertical {
-      display: block;
-    }
-
-    .schedule__legend {
-      gap: 8px 12px;
-    }
-  }
-
-  .sv__grid {
-    display: grid;
-    grid-template-columns: 62px 40px 78px minmax(0, 1fr);
-    gap: 10px;
-    height: var(--sv-height);
-  }
-
-  .sv__axis,
-  .sv__bar,
-  .sv__chips,
-  .schedule__vertical .schedule__dayparts,
-  .schedule__vertical .schedule__clock {
-    position: relative;
-    height: 100%;
-  }
-
-  .sv__part {
-    position: absolute;
-    left: 0;
-    right: 0;
-    border-top: 1px dotted var(--muted);
-    padding-top: 2px;
-    font-size: 8px;
-    line-height: 1.5;
-    overflow: hidden;
-  }
-
-  .sv__mark {
-    position: absolute;
-    left: 0;
-    transform: translateY(-50%);
-    font-size: 9px;
-    line-height: 1.5;
-  }
-
-  .sv__segment {
-    left: 0;
-    width: 100%;
-  }
-
-  .sv__tick {
-    position: absolute;
-    left: -6px;
-    width: calc(100% + 12px);
-    height: 3px;
-    background: var(--ink);
-  }
-
-  .sv__chip-anchor {
-    position: absolute;
-    left: 0;
-    transform: translateY(-50%);
-  }
-
-  .sv__notes {
-    padding-top: calc(var(--sv-height) * var(--first));
-  }
-
-  .sv__note-slot {
-    min-height: calc(var(--sv-height) * var(--slot));
-    padding-bottom: 6px;
-  }
-
-  .sv__note {
-    max-width: 140px;
-    margin: 0;
-    line-height: 1.35;
-    /* Mockup: translateY(-40%) of a one-line note; a fixed shift keeps the
-       flow-based stacking collision-free for multi-line notes. */
-    transform: translateY(-6px) rotate(-2deg);
-  }
-
-  .sv__end {
-    display: inline-block;
-    margin: 14px 0 0 72px;
-    padding: 4px 8px;
-  }
-</style>

@@ -4,6 +4,8 @@
  * pre-renders the preview photos as optimized AVIF/WebP (4:3) and hands
  * plain data to the React island. A static spacer keeps the page content
  * below the fixed pill (Final-Start header: 20px + 44px + 20px).
+ * Without JS the pill cannot open; a <noscript> list of the same links stays
+ * visually hidden until a link in it gets keyboard focus.
  */
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -50,7 +52,7 @@ const entries: NavEntry[] = [
     code: starter.code,
     title: starter.title,
     href: withBase('/starter/'),
-    meta: starter.feeding.ratio,
+    previewCaption: starter.feeding.ratio,
   },
   ...(await Promise.all(
     recipes.map(async ({ id, data }) => {
@@ -59,7 +61,7 @@ const entries: NavEntry[] = [
         code: data.code,
         title: data.title,
         href: withBase(`/rezepte/${id}/`),
-        meta: `${plan.label} · ${plan.duration}`,
+        previewCaption: `${plan.label} · ${plan.duration}`,
         photo: await renderPreview(resolvePhoto(data.photos.loaf)),
       };
     }),
@@ -70,5 +72,14 @@ const entries: NavEntry[] = [
 <header class="site-header">
   <nav aria-label="Hauptnavigation">
     <MorphNavIsland client:load entries={entries} />
+    <noscript>
+      <ul class="morph-nav-fallback">
+        {entries.map((entry) => (
+          <li>
+            <a href={entry.href}>{entry.title}</a>
+          </li>
+        ))}
+      </ul>
+    </noscript>
   </nav>
 </header>

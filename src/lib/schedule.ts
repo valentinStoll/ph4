@@ -30,16 +30,30 @@ export const DAYPARTS = [
 ] as const;
 export type Daypart = (typeof DAYPARTS)[number];
 
+/** Segment kinds of the schedule bar, in legend order (SPEC §6 fills). */
+export const SEGMENT_KINDS = ['starter', 'dough', 'fridge', 'oven', 'cool'] as const;
+export type SegmentKind = (typeof SEGMENT_KINDS)[number];
+
+/** Legend labels per segment kind (German UI text). */
+export const SEGMENT_KIND_LABELS: Record<SegmentKind, string> = {
+  starter: 'starter',
+  dough: 'teig',
+  fridge: 'kühlschrank',
+  oven: 'ofen',
+  cool: 'auskühlen',
+};
+
 // ---------------------------------------------------------------------------
 // Schedule bar geometry (task 2.2, SPEC §6). Pure functions: hours on the
 // schedule axis are converted to percentages of the whole span and to example
-// clock times. Layout itself is CSS (ScheduleBar.astro).
+// clock times. buildScheduleView() prepares everything the components
+// (ScheduleBar*.astro) draw; layout itself is CSS.
 // ---------------------------------------------------------------------------
 
 /** Minimal schedule shape (matches `RecipeSchedule` from the content schema). */
 export interface ScheduleInput {
   start: { day: ScheduleDay; clock: string };
-  segments: { from: number; to: number; kind: string; label: string; duration: string }[];
+  segments: { from: number; to: number; kind: SegmentKind; label: string; duration: string }[];
   ticks: number[];
   notes: { at: number; text: string; row: number; align: 'left' | 'right' }[];
 }
@@ -101,6 +115,24 @@ export function scheduleSpan(schedule: ScheduleInput): { start: number; end: num
 export function percentOnAxis(schedule: ScheduleInput, hour: number): number {
   const { start, end } = scheduleSpan(schedule);
   return end > start ? ((hour - start) / (end - start)) * 100 : 0;
+}
+
+/** Schedule hour as a CSS percentage of the span, e.g. "42.000%". */
+export function toAxisPercent(schedule: ScheduleInput, hour: number): string {
+  return `${percentOnAxis(schedule, hour).toFixed(3)}%`;
+}
+
+/** A duration in hours as a CSS percentage of the span (width/height). */
+export function lengthOnAxis(schedule: ScheduleInput, hours: number): string {
+  const { start, end } = scheduleSpan(schedule);
+  const percent = end > start ? (hours / (end - start)) * 100 : 0;
+  return `${percent.toFixed(3)}%`;
+}
+
+/** A duration in hours as a fraction (0–1) of the span, for calc(). */
+export function fractionOfSpan(schedule: ScheduleInput, hours: number): string {
+  const { start, end } = scheduleSpan(schedule);
+  return (end > start ? hours / (end - start) : 0).toFixed(5);
 }
 
 /** Hours since the start of the start day (midnight) at schedule hour 0. */
@@ -208,4 +240,111 @@ export function notesInTimeOrder<T extends { at: number }>(notes: T[]): T[] {
     .map((note, index) => ({ note, index }))
     .sort((a, b) => a.note.at - b.note.at || a.index - b.index)
     .map(({ note }) => note);
+}
+
+// ---------------------------------------------------------------------------
+// View model for the schedule bar components.
+// ---------------------------------------------------------------------------
+
+/** A stretch on the axis as CSS percentages (`left`/`top`, `width`/`height`). */
+export interface AxisPlacement {
+  offset: string;
+  length: string;
+}
+
+export interface ScheduleSegmentView extends AxisPlacement {
+  kind: SegmentKind;
+  label: string;
+  duration: string;
+  /** Centre of the segment (vertical chips). */
+  middle: string;
+  hasChip: boolean;
+}
+
+export interface ScheduleBandView extends AxisPlacement {
+  /** Empty when the band is too short to carry its label. */
+  label: string;
+}
+
+export interface ScheduleView {
+  isEmpty: boolean;
+  segments: ScheduleSegmentView[];
+  /** Segments long enough for a chip (vertical layout draws them apart). */
+  chipSegments: ScheduleSegmentView[];
+  /** Hand-step ticks as axis offsets. */
+  ticks: string[];
+  dayBands: ScheduleBandView[];
+  daypartBands: ScheduleBandView[];
+  clockLabels: { offset: string; clock: string }[];
+  /** Horizontal notes, positioned at their hour on the axis. */
+  horizontalNotes: { text: string; row: number; align: 'left' | 'right'; offset: string }[];
+  /** Highest note row (horizontal layout reserves space for all rows). */
+  maxNoteRow: number;
+  /** Vertical notes in time order; each reserves the space to the next. */
+  verticalNotes: { text: string; slotFraction: string }[];
+  /** Space above the first vertical note, as a fraction of the span. */
+  firstNoteFraction: string;
+  /** Notes in time order with their example time (screen-reader list). */
+  notesInOrder: { at: number; text: string }[];
+  /** Legend entries for the segment kinds that occur, in SEGMENT_KINDS order. */
+  legend: { kind: SegmentKind; label: string }[];
+}
+
+/** Everything the schedule bar draws, derived from the schedule data. */
+export function buildScheduleView(schedule: ScheduleInput): ScheduleView {
+  const { start } = scheduleSpan(schedule);
+  const place = (from: number, to: number): AxisPlacement => ({
+    offset: toAxisPercent(schedule, from),
+    length: lengthOnAxis(schedule, to - from),
+  });
+  const toBandView = (band: AxisBand): ScheduleBandView => ({
+    ...place(band.from, band.to),
+    label: band.label,
+  });
+
+  const segments = schedule.segments.map((segment) => ({
+    ...place(segment.from, segment.to),
+    kind: segment.kind,
+    label: segment.label,
+    duration: segment.duration,
+    middle: toAxisPercent(schedule, (segment.from + segment.to) / 2),
+    hasChip: segment.to - segment.from >= MIN_CHIP_HOURS,
+  }));
+
+  const notesInOrder = notesInTimeOrder(schedule.notes);
+  const kindsPresent = new Set(schedule.segments.map((segment) => segment.kind));
+
+  return {
+    isEmpty: schedule.segments.length === 0,
+    segments,
+    chipSegments: segments.filter((segment) => segment.hasChip),
+    ticks: schedule.ticks.map((tick) => toAxisPercent(schedule, tick)),
+    dayBands: dayBands(schedule).map(toBandView),
+    daypartBands: daypartBands(schedule).map(toBandView),
+    clockLabels: clockMarks(schedule).map((mark) => ({
+      offset: toAxisPercent(schedule, mark.at),
+      clock: mark.clock,
+    })),
+    horizontalNotes: schedule.notes.map((note) => ({
+      text: note.text,
+      row: note.row,
+      align: note.align,
+      offset: toAxisPercent(schedule, note.at),
+    })),
+    maxNoteRow: Math.max(0, ...schedule.notes.map((note) => note.row)),
+    verticalNotes: notesInOrder.map((note, index) => {
+      const next = notesInOrder[index + 1];
+      return {
+        text: note.text,
+        slotFraction: next ? fractionOfSpan(schedule, next.at - note.at) : '0',
+      };
+    }),
+    firstNoteFraction:
+      notesInOrder.length > 0 ? fractionOfSpan(schedule, notesInOrder[0].at - start) : '0',
+    notesInOrder,
+    legend: SEGMENT_KINDS.filter((kind) => kindsPresent.has(kind)).map((kind) => ({
+      kind,
+      label: SEGMENT_KIND_LABELS[kind],
+    })),
+  };
 }

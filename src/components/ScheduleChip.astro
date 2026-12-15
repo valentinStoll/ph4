@@ -1,0 +1,31 @@
+---
+/**
+ * White label chip on a schedule segment ("kühlschrank / 12–14 h"),
+ * Zeit-Runde5 / Zeit-Mobil2. Positioned by the orientation component.
+ */
+interface Props {
+  label: string;
+  duration: string;
+}
+
+const { label, duration } = Astro.props;
+---
+
+<span class="schedule__chip">
+  {label}
+  <br />
+  {duration}
+</span>
+
+<style>
+  .schedule__chip {
+    display: inline-block;
+    padding: 3px 6px;
+    background: var(--chip-bg);
+    border: 1px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+</style>
