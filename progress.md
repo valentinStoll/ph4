@@ -11,7 +11,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 1.2 Content collection
 - [x] 1.3 Layout shell
 ## Phase 2
-- [ ] 2.1 MorphNav
+- [x] 2.1 MorphNav
 - [ ] 2.2 Schedule bar
 - [ ] 2.3 Starter jar
 - [ ] 2.4 Oven-spring loaf
@@ -55,6 +55,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Every link is `position: relative` (via `:where`, zero specificity): absolutely positioned children (e.g. hover photo in a recipe row) anchor to the link. Set `position` via a class to override.
 - Focusable elements inside `overflow: hidden` need ≥10px room or the corners clip.
 - Favicons/OG files are linked from BaseLayout but only exist after 4.2.
+- 5.2: MorphNav (React, client:load) ships ~71 KB gzip JS on every page. If mobile perf < 90, consider `client:idle`, or `inert` on the page behind the open dialog (aria-modal hardening).
 
 ## Assumptions
 (decisions taken because SPEC was silent; one line each)
@@ -90,8 +91,15 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Review 1: `<main id="inhalt" tabindex="-1">` so the skip link moves focus there; it has no focus ring (`main:focus { outline: none }`) and is not a tab stop. `absoluteUrl()` and BaseLayout throw if `site` is missing (astro.config.mjs always sets one).
 - Review 1: `<Tag label="ging schief|abkürzung">` takes the FAQ content value (`FAQ_TAGS` in content.config.ts, `FaqTag` in src/lib/recipes.ts). Button corner sizes are tokens `--vf-size-button`/`--vf-offset-button` in focus.css.
 - Phase 2 [P] tasks run sequentially: `git worktree add` fails in the sandbox (`.git/worktrees` is not writable).
+- 2.1: MorphNav hydrates with `client:load` (primary navigation, visible and clickable on first paint; SSR renders the closed pill, so no shift). Mounted in BaseLayout right after the skip link inside `<header class="site-header"><nav aria-label="Hauptnavigation">`; the header is an in-flow spacer (20+44+20px desktop, 12+40+12px mobile, Final-Start / Final-Mobil-Start) so content starts below the fixed pill.
+- 2.1: While open the whole frame (pill + panel) is `role="dialog" aria-modal="true" aria-label="Rezepte"` with focus trapped (pill "schließen" + links); closed it is a plain button with `aria-expanded`/`aria-controls`. The panel is unmounted when closed (no hidden tab stops). Click outside also closes (without moving focus); Esc closes and focuses the pill.
+- 2.1: Morph = measured pixel width/height transition .5s `--ease` (SPEC, not Motion6's .65,0,.35,1); the frame clips (`overflow: hidden`) only while morphing so focus corners can overhang at rest. Open width `min(760px, 100vw - 2 × page margin)`; panel max-height = viewport minus pill, list scrolls. Panel padding-top 10px (mockup 4px) so the first link's focus corners are not clipped.
+- 2.1: Hide on scroll from Motion6 c: translateY out over .4s `cubic-bezier(.65,0,.35,1)` after 120px scrolled, 6px jitter threshold; never while open or focused (Tab to the hidden pill brings it back). Reduced motion: no morph, no slide (instant).
+- 2.1: List order Starter (ST-00 → `/starter/`) then recipes by `order`, as in Motion4. Recipe href `/rezepte/<collection id>/` (e.g. `/rezepte/br-01-weizenbrot/`); 3.2 must use the same slug. Preview: loaf photo 220×165 (4:3) AVIF+WebP 1x/2x via `getImage`, decorative (`alt=""`, `aria-hidden`; the link names it); caption mono `code · plan label · plan duration` (starter: `ST-00 · 1:1:1`). The starter has no photo, so hovering it shows an empty concrete box; the panel opens on the first recipe photo. Preview hidden on mobile (≤767px).
+- 2.1: `scripts/shoot.mjs --open-nav` adds `<route>-nav-open.png` viewport shots with the panel open. tsconfig.json reformatted by Prettier (it failed `prettier --check`).
 
 ## Blocked
 (task, reason, what was tried)
 
 ## Questions for Valentin
+- MorphNav: the starter (ST-00) entry has no photo, so its preview shows an empty concrete box (like the Motion4 placeholder). Do you want a starter/jar photo for it?

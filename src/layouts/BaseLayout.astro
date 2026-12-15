@@ -2,10 +2,12 @@
 /**
  * Page shell: head (meta, canonical, Open Graph, Twitter, favicons), skip
  * link, <main id="inhalt"> around the default slot, footer.
- * Named slot `header` renders before <main> (site navigation).
+ * MorphNav (site navigation) follows the skip link; the named slot `header`
+ * renders after it, before <main>.
  */
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
+import MorphNav from '../components/MorphNav.astro';
 import { DEFAULT_OG_IMAGE, SITE_NAME, THEME_COLOR } from '../config';
 import { absoluteUrl, withBase } from '../lib/url';
 
@@ -64,6 +66,7 @@ const ogImageUrl = absoluteUrl(ogImage, Astro.site);
     <a class="skip-link" href="#inhalt">
       Zum Inhalt
     </a>
+    <MorphNav />
     <slot name="header" />
     <!-- Skip-link target: focusable by script/anchor, not a tab stop. -->
     <main id="inhalt" tabindex="-1" class="focus-outline">

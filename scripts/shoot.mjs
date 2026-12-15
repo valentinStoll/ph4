@@ -1,6 +1,8 @@
 // Full-page screenshots of every built route for desktop/mobile, normal and
-// reduced motion. Usage: node scripts/shoot.mjs <task-id> [--routes=/,/x/] [--include-test]
+// reduced motion. Usage: node scripts/shoot.mjs <task-id> [--routes=/,/x/] [--include-test] [--open-nav]
 // Output: .shots/<task-id>/<viewport>[-reduced]/<route-slug>.png
+// --open-nav also saves a viewport shot with the MorphNav panel open
+// (<route-slug>-nav-open.png) on pages that have the nav.
 // The task folder is cleared first. Exits non-zero if any route failed.
 import { mkdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -15,7 +17,8 @@ const { CHROMIUM_ARGS, ORIGIN, basePath, serveDist, discoverRoutes, routeSlug } 
   await import('./serve-dist.mjs');
 const { VIEWPORTS } = await import('./viewports.mjs');
 
-const USAGE = 'Usage: node scripts/shoot.mjs <task-id> [--routes=/,/x/] [--include-test]';
+const USAGE =
+  'Usage: node scripts/shoot.mjs <task-id> [--routes=/,/x/] [--include-test] [--open-nav]';
 const args = process.argv.slice(2);
 const taskId = args.find((arg) => !arg.startsWith('--'));
 if (!taskId) {
@@ -27,6 +30,7 @@ if (!/^[\w.-]+$/.test(taskId) || taskId.startsWith('..')) {
   process.exit(1);
 }
 const includeTest = args.includes('--include-test');
+const openNav = args.includes('--open-nav');
 const routesArg = args.find((arg) => arg.startsWith('--routes='));
 // Explicit routes are site paths ("/", "/rezepte/x/"); prefix them with the
 // base path like discovered routes.
@@ -40,6 +44,8 @@ const routes = routesArg
 
 const SETTLE_MS = 1500;
 const SETTLE_REDUCED_MS = 300;
+/** MorphNav morph (.5s) plus image fade. */
+const NAV_SETTLE_MS = 900;
 const IMAGE_DECODE_TIMEOUT_MS = 5000;
 
 /** Scrolls through the page so lazy images load, then returns to the top. */
@@ -94,6 +100,15 @@ for (const [name, contextOptions] of Object.entries(VIEWPORTS)) {
           await page.screenshot({ path: file, fullPage: true });
           shots++;
           console.log(`shot ${variant} ${route} -> ${file}`);
+          const navToggle = page.locator('[data-morph-nav-toggle]');
+          if (openNav && (await navToggle.count()) > 0) {
+            await navToggle.click();
+            await page.waitForTimeout(reduced ? SETTLE_REDUCED_MS : NAV_SETTLE_MS);
+            const navFile = join(outDir, `${routeSlug(route)}-nav-open.png`);
+            await page.screenshot({ path: navFile });
+            shots++;
+            console.log(`shot ${variant} ${route} (nav open) -> ${navFile}`);
+          }
         } catch (error) {
           failures.push(`${variant} ${route}: ${error.message}`);
           console.error(`fail ${variant} ${route}: ${error.message}`);

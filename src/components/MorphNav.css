@@ -1,0 +1,194 @@
+/*
+ * MorphNav (SPEC §3). Sizes from Final-Start / Final-Mobil-Start (pill) and
+ * Motion4-Navigation b (panel); hide-on-scroll from Motion6-Nav-Ausloeser c.
+ * Plain CSS because the markup is rendered by the React island.
+ */
+
+.site-header {
+  --morph-top: 20px;
+  --morph-pill-height: 44px;
+  --morph-border: var(--rule);
+  /* Open panel: Motion4 fills its column; capped for wide screens. */
+  --morph-open-width: min(760px, 100vw - 2 * var(--page-margin));
+
+  /* In-flow spacer so page content starts below the fixed pill. */
+  height: calc(2 * var(--morph-top) + var(--morph-pill-height));
+}
+
+@media (max-width: 767px) {
+  .site-header {
+    --morph-top: 12px;
+    --morph-pill-height: 40px;
+  }
+}
+
+.morph-nav {
+  position: fixed;
+  top: var(--morph-top);
+  left: 50%;
+  z-index: 50;
+  /* Not shrink-to-fit against the 50% left offset: size to the frame. */
+  width: max-content;
+  transform: translateX(-50%);
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.morph-nav--hidden {
+  transform: translate(-50%, calc(-100% - var(--morph-top) - 4px));
+}
+
+.morph-nav__frame {
+  display: flex;
+  flex-direction: column;
+  border: var(--morph-border) solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Clip only while the size animates: at rest the focus corners may overhang. */
+.morph-nav__frame--morphing {
+  overflow: hidden;
+  transition:
+    width 0.5s var(--ease),
+    height 0.5s var(--ease);
+}
+
+.morph-nav__frame--open {
+  width: var(--morph-open-width);
+}
+
+.morph-nav__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex: none;
+  width: 100%;
+  height: calc(var(--morph-pill-height) - 2 * var(--morph-border));
+  padding: 0 16px;
+  white-space: nowrap;
+}
+
+.morph-nav__wordmark {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.morph-nav__label {
+  font-size: 10px;
+  line-height: 1;
+}
+
+.morph-nav__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 20px;
+  flex: none;
+  width: calc(var(--morph-open-width) - 2 * var(--morph-border));
+  /* Stay inside the viewport; the list scrolls if it is longer. */
+  max-height: calc(100dvh - 2 * var(--morph-top) - var(--morph-pill-height));
+  overflow-y: auto;
+  /* 10px top keeps the focus corners of the first link unclipped. */
+  padding: 10px 16px 16px;
+}
+
+.morph-nav__list {
+  list-style: none;
+}
+
+.morph-nav__link {
+  display: block;
+  padding: 6px 0;
+  border-top: var(--rule-thin) solid var(--ink);
+  font-size: 30px;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    color var(--dur-fast),
+    padding-left 0.25s;
+}
+
+.morph-nav__link:focus-visible {
+  color: var(--accent);
+  padding-left: 8px;
+}
+
+@media (hover: hover) {
+  .morph-nav__link:hover {
+    color: var(--accent);
+    padding-left: 8px;
+  }
+}
+
+.morph-nav__preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.morph-nav__photo {
+  display: grid;
+  aspect-ratio: 4 / 3;
+  border: var(--rule-thin) solid var(--ink);
+  background: var(--concrete);
+}
+
+/* All previews stacked in one cell; the active one fades in. */
+.morph-nav__photo picture {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+
+.morph-nav__photo .morph-nav__picture--active {
+  opacity: 1;
+}
+
+.morph-nav__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.morph-nav__caption {
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.morph-nav__code {
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .morph-nav__toggle {
+    gap: 14px;
+    padding: 0 14px;
+  }
+
+  .morph-nav__wordmark {
+    font-size: 18px;
+  }
+
+  .morph-nav__label {
+    font-size: 9px;
+  }
+
+  /* No hover on touch and no room: list only (preview hidden). */
+  .morph-nav__panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px 14px 14px;
+  }
+
+  .morph-nav__preview {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morph-nav,
+  .morph-nav__frame--morphing,
+  .morph-nav__link,
+  .morph-nav__photo picture {
+    transition: none;
+  }
+}
