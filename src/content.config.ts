@@ -166,8 +166,18 @@ const starterSchema = z.object({
   subtitle: z.string().min(1),
   flour: z.string().min(1),
   feeding: z.object({ ratio: z.string().min(1), schedule: z.string().min(1) }),
-  // Stages of the jar after a feed (StarterJar labels).
-  jarStages: z.array(z.object({ label: z.string().min(1), hint: z.string().min(1) })).min(1),
+  // Stages of the jar after a feed, in order: fed, doubled, falling
+  // (StarterJar rows; the jar animation has exactly these three phases).
+  // `time` is the mono time column, e.g. "4–6 h".
+  jarStages: z
+    .array(
+      z.object({
+        label: z.string().min(1),
+        time: z.string().min(1),
+        hint: z.string().min(1),
+      }),
+    )
+    .length(3),
   intro: z.string().min(1),
 });
 

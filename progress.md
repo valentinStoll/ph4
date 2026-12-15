@@ -13,7 +13,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 ## Phase 2
 - [x] 2.1 MorphNav
 - [x] 2.2 Schedule bar
-- [ ] 2.3 Starter jar
+- [x] 2.3 Starter jar
 - [ ] 2.4 Oven-spring loaf
 - [ ] 2.5 Reveal motion
 ## Phase 3
@@ -58,6 +58,9 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 5.2: MorphNav (React, client:load) ships ~71 KB gzip JS on every page. If mobile perf < 90, consider `client:idle`, or `inert` on the page behind the open dialog (aria-modal hardening).
 - Polish (5.1): ScheduleBar mobile notes after a 2-line note drift ~12px below their tick; place each note from its own hour.
 - `src/content/` is authoritative; `content/recipes/` placeholders are the original handover and now differ (BR-01 starter segment split 0–9/9–13 as in the mockup; starter keys renamed).
+- 3.5: inline component scripts (StarterJar, ScheduleBar clock toggle, reveal) must init on `astro:page-load` and not double-start once View Transitions are on.
+- 3.1: Final-Mobil-Start shows the starter as a compact ink box (small static jar, 52px heading, "Zum Starter" button) on mobile — follow that mockup on mobile.
+- 3.1/3.4: on real pages starter heading/intro come from content or are `TODO(valentin)`, never mockup copy as personal text.
 
 ## Assumptions
 (decisions taken because SPEC was silent; one line each)
@@ -106,6 +109,9 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 2.2: Daypart/clock labels use ink instead of mockup muted (muted on concrete is below AA). Mobile shows no day labels (Zeit-Mobil2 has none). Mobile notes flow in a column (each reserves the space to the next note) so wrapped notes push later ones down instead of overlapping; fixed −6px shift instead of the mockup's −40%.
 - 2.2: BR-01 "Über Nacht": the 0–13 h starter segment ("über nacht + morgens") was split into 0–9 "über nacht" and 9–13 "3–4 h" (as in the mockup and the existing step/tick at 9 h) because it was exactly as long as the fridge (13 h), violating "fridge clearly the biggest". The empty "An einem Tag" plan renders `zeitplan folgt · TODO(valentin)`.
 - 2.2: Legend (du/starter/teig/kühlschrank/ofen) from the mockups is part of ScheduleBar. Check page `/test/schedule/` (noindex, out of sitemap).
+- 2.3: `StarterJar` (src/components/StarterJar.astro, logic in src/lib/starterJar.ts) is a vanilla inline script, `setInterval` 120 ms × 120 ticks = 14.4 s as in `JAR_JS` (texture changes each tick, DOM written only if the string changed); pauses offscreen (IntersectionObserver) and on hidden tab. Server renders tick 88 (stage "verdoppelt", near peak) as the static frame for no-JS and reduced motion; no timer under reduced motion. `<pre aria-hidden>` + visually hidden "ASCII-Glas mit Starter, der aufgeht und wieder fällt." (mockup aria-label). Root exposes `data-stage`, `data-level`, `data-running`.
+- 2.3: Starter schema: `jarStages` now exactly 3 entries with a required `time` ("0 h", "4–6 h", "danach", values from Final-Start). Component slots: default (heading/text above rows), `note` (Rock Salt figcaption with arrow, pencil, −2°), `actions` (button).
+- 2.3: Row highlight = accent label, inactive labels `--muted` (mockup #6E6B66 is below 3:1 on concrete); weight stays 900 (only 900 is loaded, as in the mockup). Time column always ink (small text: no accent, no muted on concrete). Jar font shrinks below 11px to fit its column (`min(11px, 100cqi / 46.4)`, Martian Mono advance 0.8em); mobile stacks jar above text, labels 28px.
 
 ## Blocked
 (task, reason, what was tried)

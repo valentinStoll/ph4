@@ -1,0 +1,57 @@
+---
+// Internal starter jar check page (task 2.3). Not linked, noindex, out of the
+// sitemap. Heading, text and note are the Final-Start mockup texts.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StarterJar from '../../components/StarterJar.astro';
+import StarterButton from '../../components/StarterButton.astro';
+import { getStarter } from '../../lib/recipes';
+import { withBase } from '../../lib/url';
+
+const starter = (await getStarter()).data;
+---
+
+<BaseLayout title="Starterglas" description="Interne Prüfseite für das Starterglas." noindex>
+  <div class="page check">
+    <p class="t-mono">interne prüfseite · {starter.code} · glas und rhythmus</p>
+    <StarterJar stages={starter.jarStages}>
+      <h1 class="t-display check__title">
+        Erst der
+        <br />
+        Starter
+      </h1>
+      <p class="check__intro">
+        Mein Starter lebt im Glas. Ich backe, wenn er sich verdoppelt hat. Das Glas zeigt den
+        Rhythmus.
+      </p>
+      <Fragment slot="note">die = striche sind mein gummiband.</Fragment>
+      <StarterButton slot="actions" href={withBase('starter/')} class="check__button">
+        So füttere ich ihn
+      </StarterButton>
+    </StarterJar>
+  </div>
+</BaseLayout>
+
+<style>
+  .check {
+    padding-top: var(--space-l);
+    padding-bottom: var(--space-2xl);
+  }
+
+  .check > .t-mono {
+    margin-bottom: 40px;
+  }
+
+  .check__title {
+    font-size: clamp(64px, 9.4vw, 120px);
+    line-height: 0.82;
+  }
+
+  .check__intro {
+    margin: 24px 0 28px;
+    max-width: 40ch;
+  }
+
+  :global(.check__button) {
+    margin-top: 28px;
+  }
+</style>

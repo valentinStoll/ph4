@@ -5,8 +5,8 @@ subtitle: "TODO(valentin): ein Satz"
 flour: Weizenvollkorn
 feeding: { ratio: "1:1:1", schedule: "einmal täglich, bei Zimmertemperatur" }
 jarStages:
-  - { label: gefüttert, hint: "TODO(valentin)" }
-  - { label: "verdoppelt, jetzt backen", hint: "TODO(valentin)" }
-  - { label: fällt wieder zusammen, hint: "TODO(valentin)" }
+  - { label: gefüttert, time: "0 h", hint: "TODO(valentin)" }
+  - { label: "verdoppelt, jetzt backen", time: "4–6 h", hint: "TODO(valentin)" }
+  - { label: fällt wieder zusammen, time: danach, hint: "TODO(valentin)" }
 intro: "TODO(valentin)"
 ---
