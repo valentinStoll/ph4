@@ -9,7 +9,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 ## Phase 1
 - [x] 1.1 Tokens and base CSS
 - [x] 1.2 Content collection
-- [ ] 1.3 Layout shell
+- [x] 1.3 Layout shell
 ## Phase 2
 - [ ] 2.1 MorphNav
 - [ ] 2.2 Schedule bar
@@ -51,6 +51,10 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Accent only on large elements (SPEC §1): no accent on small labels/numbers.
 - 2.2: segment kind `cool` (auskühlen) has no SPEC fill; pick the most conservative (paper/plain with 1px ink border) and note it. Map `schedule.start.day` to day labels in src/lib, not by ad-hoc string matching.
 - 3.2/4.1: Schriftfeld "stand" and PDF signature need a date; use an optional `updated` frontmatter date, falling back to the git commit date of the file.
+- Focus corners are drawn on `::after` of every focusable element (src/styles/focus.css). Components must NOT use `::after` on links/buttons/summary (e.g. FAQ "+" → use a child `<span aria-hidden>`), or opt into `.focus-outline`.
+- Every link is `position: relative` (via `:where`, zero specificity): absolutely positioned children (e.g. hover photo in a recipe row) anchor to the link. Set `position` via a class to override.
+- Focusable elements inside `overflow: hidden` need ≥10px room or the corners clip.
+- Favicons/OG files are linked from BaseLayout but only exist after 4.2.
 
 ## Assumptions
 (decisions taken because SPEC was silent; one line each)
@@ -71,6 +75,14 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 1.2: Placeholder fix: BR-01 oven segment `duration: 1,5 h` was unquoted inside a YAML flow map (comma split it into `1` + a stray key); quoted as `"1,5 h"`, value unchanged.
 - 1.2: Schema allows empty step `duration` and ingredient `amount: 0` (placeholders), and plans with empty `segments` (then `ticks`/`notes` must be empty too). Ticks and note `at` must lie within first `from` … last `to`. No fields had to be added to the placeholder files.
 - 1.2: Internal check page `/test/content/` (noindex, out of sitemap) lists codes/titles/variant and plan counts.
+- 1.3: Focus corners are drawn on `::after` with eight flat single-colour background layers (no markup); every `a[href]`, `button`, `summary`, `[tabindex]` gets `position: relative` via zero-specificity `:where()`. Elements that need their own `::after` add `.focus-outline` (accent outline fallback); img/input/select/textarea keep the outline. Corner size: 12px/8px offset globally (Klein-Fokus), 14px/10px offset on buttons (Motion2-Buttons); scale-in from 1.25 over .3s `--ease`.
+- 1.3: Focusable elements inside `overflow: hidden` containers need ≥ 10px padding or the corners clip (no automatic fix).
+- 1.3: Accent starter CTA keeps its fill on hover (already accent, Final-Start has no hover); focus shows corners. Frame starter button fills accent from the bottom on hover and focus (.35s, Final-Start `.fillup`). CTA label 38px desktop, 30px and wrapping on mobile.
+- 1.3: Frame/filled buttons keep their label colour on hover (corners only). Sizes `large` (30px, padding 14/20) and `small` (18px, padding 8/12 from Klein-404).
+- 1.3: OG image defaults to `/og/default.png`, favicon links point to `/favicon.ico`, `/favicon.svg`, `/apple-touch-icon.png`; files are produced in task 4.2. `theme-color` = `--concrete` #b7b5b0. Title format `<title> · pH4`.
+- 1.3: GitHub URL lives in `src/config.ts` (`GITHUB_URL`, placeholder `https://github.com/`, TODO(valentin)). Footer links sit in a `<nav aria-label="Rechtliches und Quellcode">`.
+- 1.3: BaseLayout wraps the default slot in `<main id="inhalt">`; named slot `header` renders before it (for MorphNav). Skip link "Zum Inhalt" is a paper chip top left, shown on focus.
+- 1.3: Internal check page `/test/components/` (noindex, out of sitemap); `tests/focus.spec.ts` saves focused-button crops to `.shots/tests/`.
 
 ## Blocked
 (task, reason, what was tried)

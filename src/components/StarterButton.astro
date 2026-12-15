@@ -1,0 +1,98 @@
+---
+/**
+ * Starter link (SPEC §3, §7: the starter is the exception to the viewfinder
+ * hover and fills from the bottom in accent instead).
+ *
+ * - `cta`: accent-filled call to action with the stencil code (Final-Start
+ *   hero, "Zuerst: Starter füttern" + ST-00). Already accent, so hover keeps
+ *   the fill; keyboard focus shows the viewfinder corners.
+ * - `frame`: 2px ink frame that fills with accent from the bottom on hover
+ *   and focus, label turns paper (Final-Start `.fillup`, "So füttere ich ihn").
+ *
+ * Focus corners come from the global focus style (styles/focus.css).
+ */
+interface Props {
+  variant?: 'cta' | 'frame';
+  /** Base-aware URL of the starter page. */
+  href: string;
+  /** Stencil code shown before the label (cta only), e.g. "ST-00". */
+  code?: string;
+  class?: string;
+}
+
+const { variant = 'frame', href, code, class: extraClass } = Astro.props;
+---
+
+<a href={href} class:list={['starter-button', `starter-button--${variant}`, extraClass]}>
+  {variant === 'cta' && code && <span class="starter-button__code">{code}</span>}
+  <span class="starter-button__label"><slot /></span>
+</a>
+
+<style>
+  .starter-button {
+    --vf-size: 14px;
+    --vf-offset: 10px;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  /* Accent call to action (Final-Start hero). */
+  .starter-button--cta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 18px;
+    row-gap: 8px;
+    padding: 16px 22px;
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  .starter-button--cta:hover {
+    color: var(--paper);
+  }
+
+  .starter-button__code {
+    font-family: var(--font-stencil);
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .starter-button--cta .starter-button__label {
+    font-size: 38px;
+  }
+
+  /* Frame button filling from the bottom (Final-Start `.fillup`). A flat
+   * single-colour background layer grows in height; ::after stays free for
+   * the focus corners. */
+  .starter-button--frame {
+    display: inline-block;
+    padding: 14px 20px;
+    border: var(--rule) solid var(--ink);
+    color: var(--ink);
+    font-size: 30px;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 0;
+    transition:
+      background-size 0.35s var(--ease),
+      color var(--dur-fast);
+  }
+
+  .starter-button--frame:hover,
+  .starter-button--frame:focus-visible {
+    background-size: 100% 100%;
+    color: var(--paper);
+  }
+
+  @media (max-width: 767px) {
+    .starter-button--cta .starter-button__label {
+      font-size: 30px;
+    }
+  }
+</style>

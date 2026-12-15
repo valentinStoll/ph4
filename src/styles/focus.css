@@ -1,0 +1,101 @@
+/*
+ * Keyboard focus: viewfinder corners (SPEC §3 "Focus", reference
+ * Klein-Fokus variant b, Motion2-Buttons variant b).
+ *
+ * Four 2px corner brackets in --accent sit just outside the element. They are
+ * drawn on the element's ::after with eight solid-colour background layers
+ * (a flat colour fill, not a visual gradient), so no extra markup is needed.
+ *
+ * How it applies:
+ * - Every link, button, summary, label-less focusable ([tabindex]) gets the
+ *   corners on :focus-visible. The pseudo-element is only created while
+ *   focused and scales in with a short keyframe animation.
+ * - `.viewfinder` keeps the corners mounted and also shows them on :hover
+ *   (buttons, SPEC §3), transitioning instead of animating.
+ * - Elements that cannot host pseudo-elements (img, input, select, textarea,
+ *   iframe, video) and anything marked `.focus-outline` (because it needs
+ *   its own ::after) keep the accent outline from base.css.
+ * - Hosts get `position: relative` at zero specificity so the corners anchor
+ *   to them; components may override it with absolute/fixed/sticky.
+ * - The corners extend `--vf-offset` beyond the element: avoid
+ *   `overflow: hidden` on direct containers of focusable elements, or pad
+ *   them by at least that offset.
+ */
+
+:root {
+  --vf-size: 12px; /* bracket arm length (Klein-Fokus) */
+  --vf-offset: 8px; /* distance outside the element's border box */
+  --vf-stroke: 2px;
+  --vf-color: var(--accent);
+  --vf-duration: 0.3s; /* Motion2-Buttons: transform .3s, opacity .2s */
+}
+
+:where(a[href], button, summary, [tabindex]:not([tabindex='-1']), .viewfinder) {
+  position: relative;
+}
+
+/* Shared corner drawing, used by focus and by .viewfinder hover. */
+:where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(.focus-outline):focus-visible::after,
+.viewfinder::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--vf-offset));
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--vf-color), var(--vf-color)) left top / var(--vf-size) var(--vf-stroke),
+    linear-gradient(var(--vf-color), var(--vf-color)) left top / var(--vf-stroke) var(--vf-size),
+    linear-gradient(var(--vf-color), var(--vf-color)) right top / var(--vf-size) var(--vf-stroke),
+    linear-gradient(var(--vf-color), var(--vf-color)) right top / var(--vf-stroke) var(--vf-size),
+    linear-gradient(var(--vf-color), var(--vf-color)) left bottom / var(--vf-size) var(--vf-stroke),
+    linear-gradient(var(--vf-color), var(--vf-color)) left bottom / var(--vf-stroke) var(--vf-size),
+    linear-gradient(var(--vf-color), var(--vf-color)) right bottom / var(--vf-size) var(--vf-stroke),
+    linear-gradient(var(--vf-color), var(--vf-color)) right bottom / var(--vf-stroke) var(--vf-size);
+  background-repeat: no-repeat;
+}
+
+/* Focus: corners replace the outline and scale in from slightly outside. */
+:where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(.focus-outline):focus-visible {
+  outline: none;
+}
+
+:where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(.focus-outline):focus-visible::after {
+  animation: viewfinder-in var(--vf-duration) var(--ease) both;
+}
+
+@keyframes viewfinder-in {
+  from {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hover corners (buttons): always mounted, hidden until hover or focus. */
+.viewfinder::after {
+  opacity: 0;
+  transform: scale(1.25);
+  transition:
+    opacity 0.2s,
+    transform var(--vf-duration) var(--ease);
+}
+
+.viewfinder:hover::after,
+.viewfinder:focus-visible::after {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* Under reduced motion the global rule in base.css makes transitions and
+ * animations instant; corners still appear, just without scaling. */
+@media (prefers-reduced-motion: reduce) {
+  :where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(.focus-outline):focus-visible::after,
+  .viewfinder::after {
+    animation: none;
+    transition: none;
+  }
+}

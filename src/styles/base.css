@@ -13,7 +13,8 @@
  *                every child spans all columns below 768px unless .span-m-* is set
  *   .visually-hidden  accessible but not shown
  *
- * No border-radius, no box-shadow, no gradients other than the SPEC paper grid.
+ * No border-radius, no box-shadow, no gradients other than the SPEC paper grid
+ * (focus.css draws the viewfinder corners with flat single-colour layers).
  */
 
 /* ---------- Reset ---------- */
@@ -138,7 +139,10 @@ a:hover {
 }
 
 /* ---------- Focus baseline ---------- */
-/* Fallback until the viewfinder-corner focus (task 1.3); never removed. */
+/*
+ * Accent outline for anything focus.css does not turn into viewfinder corners
+ * (img, input, select, textarea, .focus-outline, ...). Never removed.
+ */
 :focus-visible {
   outline: var(--rule) solid var(--accent);
   outline-offset: 4px;

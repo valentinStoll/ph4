@@ -1,0 +1,88 @@
+---
+/**
+ * Button or button-styled link (SPEC §3, §7). Hover and keyboard focus show
+ * the viewfinder corners in accent (Motion2-Buttons variant b).
+ * Renders <a> when `href` is given, otherwise <button>.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props {
+  /** `frame`: 2px ink frame; `filled`: ink fill with paper text. */
+  variant?: 'frame' | 'filled';
+  /** `large` (30px, Final-Start/Motion2) or `small` (18px, Klein-404). */
+  size?: 'large' | 'small';
+  /** Site-internal links must already be base-aware (see withBase). */
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+  attributes?: HTMLAttributes<'a'> & HTMLAttributes<'button'>;
+}
+
+const {
+  variant = 'frame',
+  size = 'large',
+  href,
+  type = 'button',
+  class: extraClass,
+  attributes = {},
+} = Astro.props;
+
+const classList = ['button', `button--${variant}`, `button--${size}`, 'viewfinder', extraClass];
+---
+
+{
+  href ? (
+    <a href={href} class:list={classList} {...attributes}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={classList} {...attributes}>
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .button {
+    /* Button corners: Motion2-Buttons (14px arms, 10px outside). */
+    --vf-size: 14px;
+    --vf-offset: 10px;
+    display: inline-block;
+    border: var(--rule) solid var(--ink);
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button--large {
+    padding: 14px 20px;
+    font-size: 30px;
+  }
+
+  .button--small {
+    padding: 8px 12px;
+    font-size: 18px;
+  }
+
+  .button--frame {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .button--filled {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Hover is the corners only; keep the label colour steady. */
+  .button--frame:hover {
+    color: var(--ink);
+  }
+
+  .button--filled:hover {
+    color: var(--paper);
+  }
+</style>

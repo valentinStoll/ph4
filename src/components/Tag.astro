@@ -1,0 +1,38 @@
+---
+/**
+ * Small mono label on steps and FAQ entries (SPEC §3 tags).
+ * `failed` = "ging schief" (accent fill, paper text),
+ * `shortcut` = "abkürzung" (1px ink outline). Text defaults to those labels.
+ */
+interface Props {
+  kind: 'failed' | 'shortcut';
+}
+
+const { kind } = Astro.props;
+const defaultLabel = kind === 'failed' ? 'ging schief' : 'abkürzung';
+---
+
+<span class:list={['tag', `tag--${kind}`]}><slot>{defaultLabel}</slot></span>
+
+<style>
+  .tag {
+    display: inline-block;
+    padding: 4px 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-transform: lowercase;
+    white-space: nowrap;
+  }
+
+  .tag--failed {
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  .tag--shortcut {
+    border: var(--rule-thin) solid var(--ink);
+    color: var(--ink);
+  }
+</style>

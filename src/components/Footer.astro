@@ -1,0 +1,59 @@
+---
+/** Site footer (SPEC §3): stencil wordmark left, mono links right, 2px rule. */
+import { GITHUB_URL } from '../config';
+import { withBase } from '../lib/url';
+
+const links = [
+  { label: 'impressum', href: withBase('/impressum/') },
+  { label: 'datenschutz', href: withBase('/datenschutz/') },
+  { label: 'github', href: GITHUB_URL },
+];
+---
+
+<div class="page">
+  <footer class="site-footer">
+    <span class="site-footer__wordmark">pH4</span>
+    <nav aria-label="Rechtliches und Quellcode">
+      <ul class="site-footer__links">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </footer>
+</div>
+
+<style>
+  /* Final-Start / Final-Rezept footer. */
+  .site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding: 24px 0 40px;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .site-footer__wordmark {
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    text-transform: lowercase;
+  }
+</style>
