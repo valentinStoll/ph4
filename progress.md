@@ -15,7 +15,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 2.2 Schedule bar
 - [x] 2.3 Starter jar
 - [x] 2.4 Oven-spring loaf
-- [ ] 2.5 Reveal motion
+- [x] 2.5 Reveal motion
 ## Phase 3
 - [ ] 3.1 Home page
 - [ ] 3.2 Recipe page
@@ -59,8 +59,11 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Polish (5.1): ScheduleBar mobile notes after a 2-line note drift ~12px below their tick; place each note from its own hour.
 - `src/content/` is authoritative; `content/recipes/` placeholders are the original handover and now differ (BR-01 starter segment split 0–9/9–13 as in the mockup; starter keys renamed).
 - 3.5: inline component scripts (StarterJar, ScheduleBar clock toggle, reveal) must init on `astro:page-load` and not double-start once View Transitions are on.
+- 3.5: View Transitions replace <html> attributes on swap, dropping `reveal-armed`; reveals then fail safe (static, no sweep). To keep the sweep after navigation, re-run the head arming script (`data-astro-rerun`) or re-add the class in `astro:after-swap`.
 - 3.1: Final-Mobil-Start shows the starter as a compact ink box (small static jar, 52px heading, "Zum Starter" button) on mobile — follow that mockup on mobile.
 - 3.1/3.4: on real pages starter heading/intro come from content or are `TODO(valentin)`, never mockup copy as personal text.
+- Display/stencil headings with line-height ~.82–.86 that wrap: umlaut dots (Ü, Ä) collide with the line above. Check wrapped headings on mobile in 3.x; add a bit of padding-top or line-height ≥ .9 for multi-line headings.
+- 5.2: a real Chrome DevTools trace of the sweep is not possible in the sandbox (`browser.startTracing` IO fails); Valentin should check it once in a real browser.
 
 ## Assumptions
 (decisions taken because SPEC was silent; one line each)
@@ -115,6 +118,9 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 2.4: `OvenSpringLoaf` is CSS only (keyframes ported from Final-Start incl. the 92 % hold before the fade); reduced motion sets `animation: none` + last frame explicitly. Default `role="img"` with the mockup aria-label; `decorative` prop for aria-hidden use. No offscreen pausing (pure CSS background animation).
 - 2.4: `DimensionLine` is horizontal only (no mockup has a vertical one), absolutely positioned across the parent's width at `bottom` px (home 26 of 64px room, recipe 22 of 56px, `size="s"` 11px label). Drawing aria-hidden; optional `srLabel` gives a spoken text ("Laib etwa 30 cm lang und 20 cm breit"). Mobile uses the same accent line below the photo; the mockup's thin ink line with a chip over the photo (Final-Mobil-Rezept-Ganz) is not ported because SPEC lists the mobile dimension line as an open issue.
 - 2.4: `MarginNote` arrows: `down-left` (Final-Start) and `up-left` (Final-Rezept work plan) paths, `-right` variants mirrored with scaleX(-1); `arrow="end"` puts the arrow after the text via row-reverse. Size clamped to 12–17px, rotation to −1.5…−3°. Check page `/test/loaf/` (noindex, out of sitemap).
+- 2.5: `Reveal` (src/components/Reveal.astro, `as`, `trigger="load|enter"`) + `initReveal()` (src/lib/reveal.ts, one shared IntersectionObserver, rootMargin bottom −10 %, unobserve after first hit; idempotent via `data-reveal-bound`, runs on module load and on `astro:page-load`). States: `data-revealed` (sweep runs), `data-reveal-done` (all motion styles dropped). Hidden start state only under `html.reveal-armed`, set by an inline head script in BaseLayout when motion is allowed; failsafe removes it after 4 s if the module never ran. No JS / reduced motion: static, fully visible.
+- 2.5: Compositor-only port of Motion5 "rasterkante": soft edge = static mask on a window that slides in by transform while the text counter-slides (instead of animating mask-position); 8px blur = static blurred ghost copy (`::before` with `content: attr()`) fading by opacity and narrowing by scaleX (instead of animating filter and letter-spacing); band = radial-gradient dots masked by a linear gradient with solid core, moved by transform. Headless desktop sample: ~16.7 ms average frame, 0 long tasks.
+- 2.5: Sweep easing is the Motion5 curve (new token `--ease-sweep` .65,0,.35,1, `--dur-sweep` 1s), not the base `--ease`: with `--ease` the band crosses in ~0.35 s and the sweep no longer reads as ~1 s. Reveal box is `width: fit-content` (sweep spans the text, as in the mockup); centred headings would need extra alignment. Check page `/test/reveal/` (noindex, out of sitemap).
 
 ## Blocked
 (task, reason, what was tried)

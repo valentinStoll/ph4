@@ -1,0 +1,62 @@
+---
+/**
+ * Fade & Sweep reveal for headings (SPEC §7, Motion5-Sweep-Feinschliff
+ * "rasterkante"). Wrap plain heading text:
+ *
+ *   <Reveal as="h1" trigger="load" class="hero-title">pH4</Reveal>
+ *   <Reveal as="h2">Zeitplan</Reveal>
+ *
+ * `trigger="load"` reveals on page load, `"enter"` (default) when the element
+ * enters the viewport. The slot should be text (inline markup and <br> are
+ * kept in the heading; the blurred ghost copy uses the plain text).
+ * Styles: src/styles/reveal.css; logic: src/lib/reveal.ts.
+ */
+import type { HTMLAttributes, HTMLTag } from 'astro/types';
+
+type Props = {
+  as?: HTMLTag;
+  trigger?: 'load' | 'enter';
+} & HTMLAttributes<'h1'>;
+
+const { as: Tag = 'h2', trigger = 'enter', ...attributes } = Astro.props;
+
+const html = await Astro.slots.render('default');
+const ENTITIES: Record<string, string> = {
+  '&amp;': '&',
+  '&lt;': '<',
+  '&gt;': '>',
+  '&quot;': '"',
+  '&#39;': "'",
+  '&#x27;': "'",
+  '&nbsp;': ' ',
+};
+// Plain text for the blurred ghost (CSS `content: attr()`), line breaks kept.
+const ghostText = html
+  .replace(/\s+/g, ' ')
+  .replace(/\s*<br\s*\/?>\s*/gi, '\n')
+  .replace(/<[^>]*>/g, '')
+  .replace(/&(?:amp|lt|gt|quot|nbsp|#39|#x27);/g, (entity) => ENTITIES[entity] ?? entity)
+  .trim();
+---
+
+<Tag data-reveal={trigger} {...attributes}>
+  <span class="reveal__box">
+    <span class="reveal__window">
+      <span class="reveal__text" data-reveal-ghost={ghostText}>
+        <span class="reveal__sharp">
+          <Fragment set:html={html} />
+        </span>
+      </span>
+    </span>
+    <span class="reveal__band" aria-hidden="true"></span>
+  </span>
+</Tag>
+
+<script>
+  import { initReveal } from '../lib/reveal';
+
+  // Astro bundles this module once per page. Run now and on every
+  // View Transitions navigation; initReveal skips already bound elements.
+  initReveal();
+  document.addEventListener('astro:page-load', initReveal);
+</script>

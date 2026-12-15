@@ -1,0 +1,181 @@
+/*
+ * Fade & Sweep with dotted edge (SPEC §7; port of Motion5-Sweep-Feinschliff
+ * "feinschliff b · rasterkante"). Markup from src/components/Reveal.astro,
+ * state attributes from src/lib/reveal.ts:
+ *   [data-reveal]                    static, fully visible (no JS / reduced motion)
+ *   .reveal-armed [data-reveal]      hidden start state (JS on, motion allowed)
+ *   [data-revealed]                  sweep runs
+ *   [data-reveal-done]               all motion styles dropped again
+ *
+ * Compositor-only per frame: the mockup animates mask-position, filter blur
+ * and letter-spacing (paint/layout every frame). Here
+ *   - the soft reveal edge is a static mask on .reveal__window, which slides
+ *     in by transform while .reveal__text slides the opposite way, so the
+ *     text stands still and only the mask edge travels;
+ *   - the 8px blur is a static blurred ghost copy (::before) that fades out
+ *     by opacity (and narrows by scaleX instead of letter-spacing) while the
+ *     sharp text fades in;
+ *   - the dotted band moves by transform and opacity, as in the mockup.
+ *
+ * Easing is the mockup's in-out curve (--ease-sweep), not the base --ease:
+ * with --ease the band crosses in the first ~0.35s and the rest of the
+ * second is an invisible tail, so the sweep would not read as ~1s.
+ */
+
+.reveal__box {
+  /* Text width, so the sweep spans the words, not the whole column. A BFC
+     keeps the window's negative margins from collapsing outwards. */
+  display: flow-root;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.reveal__window,
+.reveal__text,
+.reveal__sharp {
+  display: block;
+}
+
+.reveal__text {
+  position: relative;
+}
+
+.reveal__band {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Band and slid-out window must not widen the page. */
+  .reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__box {
+    overflow-x: clip;
+  }
+
+  /* Window = text width + 52 % feather (mockup: 20 % of a 260 % mask). The
+     block padding keeps glyphs that overhang a tight line-height unmasked. */
+  .reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__window {
+    width: 152%;
+    margin-block: -0.2em;
+    padding-block: 0.2em;
+    mask-image: linear-gradient(90deg, #000 65.79%, transparent);
+    mask-repeat: no-repeat;
+    transform: translateX(-100%);
+  }
+
+  .reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__text {
+    width: 65.79%; /* back to the text width: 100 % / 1.52 */
+    transform: translateX(152%);
+  }
+
+  .reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__sharp {
+    opacity: 0;
+  }
+
+  .reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__text::before {
+    content: attr(data-reveal-ghost);
+    content: attr(data-reveal-ghost) / '';
+    position: absolute;
+    inset: 0;
+    white-space: pre-line;
+    filter: blur(8px);
+    transform: scaleX(1.04);
+    transform-origin: left center;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Halftone band: accent dots whose edges fade out, solid core inside. */
+  .reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__band {
+    display: block;
+    position: absolute;
+    top: -6%;
+    bottom: -6%;
+    left: 0;
+    width: 34%;
+    pointer-events: none;
+    background: radial-gradient(circle, var(--accent) 46%, transparent 52%) 0 0 / 7px 7px;
+    mask-image: linear-gradient(90deg, transparent, #000 45%, #000 60%, transparent);
+    transform: translateX(-110%);
+  }
+
+  .reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__band::after {
+    content: '';
+    position: absolute;
+    inset: 0 38% 0 46%;
+    background: var(--accent);
+  }
+
+  .reveal-armed [data-revealed]:not([data-reveal-done]) .reveal__window {
+    animation: reveal-window var(--dur-sweep) var(--ease-sweep) both;
+  }
+
+  .reveal-armed [data-revealed]:not([data-reveal-done]) .reveal__text {
+    animation: reveal-text var(--dur-sweep) var(--ease-sweep) both;
+  }
+
+  .reveal-armed [data-revealed]:not([data-reveal-done]) .reveal__sharp {
+    animation: reveal-sharp var(--dur-sweep) var(--ease-sweep) both;
+  }
+
+  .reveal-armed [data-revealed]:not([data-reveal-done]) .reveal__text::before {
+    animation: reveal-ghost var(--dur-sweep) var(--ease-sweep) both;
+  }
+
+  .reveal-armed [data-revealed]:not([data-reveal-done]) .reveal__band {
+    animation: reveal-band var(--dur-sweep) var(--ease-sweep) both;
+  }
+}
+
+@keyframes reveal-window {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes reveal-text {
+  from {
+    transform: translateX(152%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes reveal-sharp {
+  from {
+    opacity: 0;
+  }
+  60%,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-ghost {
+  from {
+    opacity: 1;
+    transform: scaleX(1.04);
+  }
+  to {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+/* Name is read by src/lib/reveal.ts (end of the sweep). */
+@keyframes reveal-band {
+  0% {
+    transform: translateX(-110%);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(320%);
+    opacity: 0;
+  }
+}

@@ -37,6 +37,19 @@ const ogImageUrl = absoluteUrl(ogImage, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Arms the reveal start state before first paint, only when motion is
+         allowed (src/lib/reveal.ts). Failsafe: if the reveal module never
+         ran, disarm so headings cannot stay hidden. -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+        root.classList.add('reveal-armed');
+        setTimeout(function () {
+          if (!root.hasAttribute('data-reveal-ready')) root.classList.remove('reveal-armed');
+        }, 4000);
+      })();
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />

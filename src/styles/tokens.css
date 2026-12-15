@@ -33,6 +33,8 @@
   /* Motion (SPEC §7, tempo "mittel") */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur: 0.7s;
+  --ease-sweep: cubic-bezier(0.65, 0, 0.35, 1); /* reveal sweep, Motion5 */
+  --dur-sweep: 1s; /* reveal sweep, SPEC: ~1s */
   --dur-fast: 0.2s; /* small colour/opacity changes in the mockups */
   --dur-light: 14s; /* concrete crossfade */
 
