@@ -3,9 +3,9 @@
 // Not linked, noindex, out of the sitemap.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ScheduleBar from '../../components/ScheduleBar.astro';
-import { getSortedRecipes } from '../../lib/recipes';
+import { getVisibleRecipes } from '../../lib/recipes';
 
-const recipes = await getSortedRecipes();
+const recipes = await getVisibleRecipes();
 const recipe = recipes.find((entry) => entry.data.code === 'BR-01') ?? recipes[0];
 ---
 

@@ -147,29 +147,40 @@ const faqEntrySchema = z.object({
 const hasUniqueIds = (items: { id: string }[]) =>
   new Set(items.map((item) => item.id)).size === items.length;
 
-const recipeSchema = z.object({
-  code: codeSchema,
-  title: z.string().min(1),
-  subtitle: z.string().min(1),
-  order: z.number().int().nonnegative(),
-  // Optional "stand" date (YYYY-MM-DD); falls back to the git commit date.
-  updated: z.coerce.date().optional(),
-  loaf: z.object({
-    lengthCm: z.number().positive(),
-    widthCm: z.number().positive(),
-    basket: z.string().min(1),
-    // Yield label at 1x for the parts list header and the PDF; default "1 laib".
-    yieldLabel: z.string().min(1).optional(),
-  }),
-  photos: z.object({ loaf: photoPathSchema, crumb: photoPathSchema }),
-  // First variant / plan is the default.
-  variants: z
-    .array(variantSchema)
-    .min(1)
-    .refine(hasUniqueIds, { message: 'variant ids must be unique' }),
-  plans: z.array(planSchema).min(1).refine(hasUniqueIds, { message: 'plan ids must be unique' }),
-  faq: z.array(faqEntrySchema),
-});
+const recipeSchema = z
+  .object({
+    code: codeSchema,
+    title: z.string().min(1),
+    subtitle: z.string().min(1),
+    order: z.number().int().nonnegative(),
+    // Optional "stand" date (YYYY-MM-DD); falls back to the git commit date.
+    updated: z.coerce.date().optional(),
+    loaf: z.object({
+      lengthCm: z.number().positive(),
+      widthCm: z.number().positive(),
+      basket: z.string().min(1),
+      // Yield label at 1x for the parts list header and the PDF; default "1 laib".
+      yieldLabel: z.string().min(1).optional(),
+    }),
+    // Optional while a recipe has no photos yet (placeholder frames are shown);
+    // a published recipe needs them (see refine below).
+    photos: z.object({ loaf: photoPathSchema, crumb: photoPathSchema }).optional(),
+    // First variant / plan is the default.
+    variants: z
+      .array(variantSchema)
+      .min(1)
+      .refine(hasUniqueIds, { message: 'variant ids must be unique' }),
+    plans: z.array(planSchema).min(1).refine(hasUniqueIds, { message: 'plan ids must be unique' }),
+    faq: z.array(faqEntrySchema),
+    // Texts are still a draft (placeholders / unreviewed); remove once checked.
+    draft: z.boolean(),
+    // Only published recipes are part of the production build (src/lib/recipes.ts).
+    published: z.boolean(),
+  })
+  .refine((recipe) => !recipe.published || recipe.photos !== undefined, {
+    path: ['photos'],
+    message: 'a published recipe needs photos (loaf and crumb)',
+  });
 
 const starterSchema = z.object({
   code: codeSchema,

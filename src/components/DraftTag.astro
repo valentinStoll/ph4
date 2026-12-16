@@ -1,0 +1,31 @@
+---
+/**
+ * Small mono "entwurf" marker for unpublished recipes. Only rendered where
+ * unpublished recipes are visible at all (astro dev, drafts build); the
+ * production build never contains such a recipe.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: extraClass } = Astro.props;
+---
+
+<span class:list={['draft-tag', extraClass]}>entwurf</span>
+
+<style>
+  .draft-tag {
+    display: inline-block;
+    padding: 2px 6px;
+    border: var(--rule-thin) dashed var(--ink);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: lowercase;
+    margin-left: 8px;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+</style>

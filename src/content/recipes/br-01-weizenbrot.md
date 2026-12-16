@@ -53,39 +53,41 @@ plans:
   - id: tag
     label: An einem Tag
     duration: ca. 13 h
-    steps:  # ENTWURF: Annahmen von Claude, nicht von Valentin getestet (siehe progress.md)
-      - { phase: Morgens, text: "Entwurf: Starter füttern und bei Raumtemperatur stehen lassen, bis er verdoppelt ist.", duration: "3–4 h" }
+    steps:  # ENTWURF: Annahmen von Claude, nicht von Valentin getestet (siehe progress.md); gleicher Ablauf wie "Über Nacht", nur ohne Kühlschrank
+      - { phase: Morgens, text: "Entwurf: Starter füttern, warten bis er verdoppelt ist.", duration: "3–4 h" }
       - { phase: Morgens, text: "Entwurf: Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
       - { phase: Mittags, text: "Entwurf: Starter und Salz einarbeiten.", duration: "10 min", note: "salz kommt bei mir oft erst beim 1. falten rein. merkt keiner." }
       - { phase: Mittags, text: "Entwurf: Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h", note: "geh nach dem teig, nicht nach der uhr" }
       - { phase: Nachmittags, text: "Entwurf: Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
       - { phase: Abends, text: "Entwurf: Stückgare im Gärkorb bei Raumtemperatur.", duration: "1–1,5 h" }
-      - { phase: Abends, text: "Entwurf: Topf bei 250 °C vorheizen, damit er heiß ist, wenn der Teig aus dem Kühlschrank kommt (Start noch während der Stückgare).", duration: "50 min" }
-      - { phase: Abends, text: "Entwurf: Gärkorb 20–30 min in den Kühlschrank stellen, dann lässt sich der Teig sauberer einschneiden.", duration: "20–30 min" }
+      - { phase: Abends, text: "Entwurf: Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare).", duration: "50 min" }
       - { phase: Abends, text: "Entwurf: Einschneiden, 20 min mit Deckel, 20–25 min ohne bei 230 °C.", duration: "40–45 min" }
       - { phase: Abends, text: "Entwurf: Mindestens 2 h auskühlen lassen.", duration: "2 h" }
-    schedule:  # ENTWURF, Stunden ab Start (Starter füttern, 07:00)
+    schedule:
       start: { day: tag 1, clock: "07:00" }
       segments:
-        - { from: 0, to: 3.5, kind: starter, label: starter, duration: 3–4 h }
-        - { from: 3.5, to: 4.5, kind: dough, label: autolyse, duration: 45 min }
-        - { from: 4.5, to: 9.5, kind: dough, label: stockgare, duration: 4–6 h }
-        - { from: 9.5, to: 10.25, kind: dough, label: formen, duration: 40 min }
+        - { from: 0, to: 3.5, kind: starter, label: starter, duration: "3–4 h" }
+        - { from: 3.5, to: 4.5, kind: dough, label: autolyse, duration: "45 min" }
+        - { from: 4.5, to: 9.5, kind: dough, label: stockgare, duration: "4–6 h" }
+        - { from: 9.5, to: 10.25, kind: dough, label: formen, duration: "40 min" }
         - { from: 10.25, to: 11.75, kind: dough, label: stückgare, duration: "1–1,5 h" }
-        - { from: 11.75, to: 12.25, kind: fridge, label: kühlen, duration: 20–30 min }
-        - { from: 12.25, to: 13, kind: oven, label: ofen, duration: 40–45 min }
-        - { from: 13, to: 15, kind: cool, label: auskühlen, duration: 2 h }
-      ticks: [0, 3.5, 4.5, 5.5, 6.5, 7.5, 9.5, 11.4, 11.75, 12.25]
+        - { from: 11.75, to: 12.5, kind: oven, label: ofen, duration: "40–45 min" }
+        - { from: 12.5, to: 14.5, kind: cool, label: auskühlen, duration: "2 h" }
+      ticks: [0, 3.5, 4.5, 5.5, 6.5, 7.5, 9.5, 10.92, 11.75]
       notes:
         - { at: 0, text: "starter füttern", row: 0, align: left }
         - { at: 3.5, text: "mehl + wasser mischen", row: 1, align: left }
         - { at: 4.5, text: "starter + salz rein", row: 0, align: left }
         - { at: 5.5, text: "dehnen & falten", row: 2, align: left }
         - { at: 9.5, text: "formen", row: 1, align: left }
-        - { at: 11.4, text: "ofen vorheizen", row: 1, align: left }
-        - { at: 11.75, text: "kurz kühlen", row: 2, align: left }
-        - { at: 12.25, text: "einschneiden, ab in den ofen", row: 0, align: right }
+        - { at: 10.92, text: "ofen vorheizen", row: 2, align: left }
+        - { at: 11.75, text: "einschneiden, ab in den ofen", row: 0, align: right }
 faq:
-  - { tag: ging schief, question: "TODO(valentin): Frage", answer: "TODO(valentin)" }
-  - { tag: abkürzung, question: "TODO(valentin): Frage", answer: "TODO(valentin)" }
+  - { tag: ging schief, question: "Der Laib reißt seitlich auf statt nach oben.", answer: "Wahrscheinlich lag der Schnitt zu tief an der Flanke. Er gehört auf die Oberseite: 2–3 cm seitlich der Mitte, etwa 1 cm tief, im flachen Winkel von rund 30°, ohne abzusetzen." }
+  - { tag: ging schief, question: "Die Krume ist feucht und klebrig.", answer: "Meist wurde es zu früh angeschnitten, oder der Deckel blieb zu lange drauf. 2–3 h auskühlen lassen, den Deckel früher abnehmen (z. B. nach 15 statt 20 Minuten) und auf 96–98 °C Kerntemperatur backen." }
+  - { tag: abkürzung, question: "Wann ist die Stockgare fertig?", answer: "Nach Volumen statt nach Uhr: bei hellem Teig etwa +50 %, bei Vollkorn oder Saaten etwa +30–40 %. Eine Markierung mit Klebeband am Gefäß hilft." }
+  - { tag: abkürzung, question: "Der Teig ist zu fest.", answer: "Beim Salz 10–15 g Wasser nachgeben." }
+  - { tag: abkürzung, question: "Der Teig lässt sich warm schlecht einschneiden.", answer: "Den Gärkorb vor dem Einschneiden 20–30 min in den Kühlschrank oder das Gefrierfach stellen." }
+draft: true
+published: true
 ---

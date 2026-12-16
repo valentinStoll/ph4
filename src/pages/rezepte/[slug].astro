@@ -25,15 +25,17 @@ import WorkPlan from '../../components/WorkPlan.astro';
 import ScheduleBar from '../../components/ScheduleBar.astro';
 import RecipeFaq from '../../components/RecipeFaq.astro';
 import { PARTS_LIST_MOBILE_MODE, PDF_PREVIEW } from '../../config';
+import DraftTag from '../../components/DraftTag.astro';
+import PhotoPlaceholder from '../../components/PhotoPlaceholder.astro';
 import { pdfMetaText } from '../../lib/pdfAssets';
-import { getSortedRecipes, type RecipeEntry } from '../../lib/recipes';
+import { getVisibleRecipes, type RecipeEntry } from '../../lib/recipes';
 import { resolvePhoto } from '../../lib/photos';
 import { formatRevisionStamp, recipeRevisionDate } from '../../lib/recipeStand';
 import { formatNumber } from '../../lib/scaling';
 import { withBase } from '../../lib/url';
 
 export const getStaticPaths = (async () => {
-  const recipes = await getSortedRecipes();
+  const recipes = await getVisibleRecipes();
   return recipes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }) satisfies GetStaticPaths;
 
@@ -74,20 +76,25 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
             {recipe.plans.length === 1 ? `${plan.label} · ${plan.duration}` : plan.duration}
           </span>
         ))}
+        {!recipe.published && <DraftTag class="recipe-hero__draft" />}
       </Fragment>
       <figure slot="visual" class="recipe-hero__photo">
-        <Picture
-          src={resolvePhoto(recipe.photos.loaf)}
-          formats={['avif', 'webp']}
-          widths={[480, 720, 960, 1440]}
-          sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), min(56vw, 740px)"
-          width={960}
-          height={720}
-          alt={`${recipe.title}, der ganze Laib`}
-          loading="eager"
-          fetchpriority="high"
-          class="recipe-hero__img"
-        />
+        {recipe.photos ? (
+          <Picture
+            src={resolvePhoto(recipe.photos.loaf)}
+            formats={['avif', 'webp']}
+            widths={[480, 720, 960, 1440]}
+            sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), min(56vw, 740px)"
+            width={960}
+            height={720}
+            alt={`${recipe.title}, der ganze Laib`}
+            loading="eager"
+            fetchpriority="high"
+            class="recipe-hero__img"
+          />
+        ) : (
+          <PhotoPlaceholder class="recipe-hero__img" />
+        )}
         <DimensionLine
           label={`${length} × ${width} cm`}
           srLabel={`Laib etwa ${length} cm lang und ${width} cm breit`}
@@ -126,18 +133,22 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
           class="recipe-aside__title-block"
         />
         <figure class="recipe-aside__crumb">
-          <Picture
-            src={resolvePhoto(recipe.photos.crumb)}
-            formats={['avif', 'webp']}
-            widths={[400, 800]}
-            sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), 380px"
-            width={400}
-            height={300}
-            alt={`Anschnitt von ${recipe.title}`}
-            loading="lazy"
-            decoding="async"
-            class="recipe-aside__crumb-img"
-          />
+          {recipe.photos ? (
+            <Picture
+              src={resolvePhoto(recipe.photos.crumb)}
+              formats={['avif', 'webp']}
+              widths={[400, 800]}
+              sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), 380px"
+              width={400}
+              height={300}
+              alt={`Anschnitt von ${recipe.title}`}
+              loading="lazy"
+              decoding="async"
+              class="recipe-aside__crumb-img"
+            />
+          ) : (
+            <PhotoPlaceholder class="recipe-aside__crumb-img" />
+          )}
           <figcaption class="recipe-aside__caption">
             <span class="recipe-aside__caption-label">detail</span>
             <span class="recipe-aside__caption-text">krume · {recipe.title}</span>

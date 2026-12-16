@@ -134,6 +134,8 @@ faq:
   - { tag: ging schief, question: "…", answer: "…" }
 ```
 The PDF sheet has no own fields: its lines are derived from the default plan (one condensed line per step, grouped by daypart) and the tip from the first step note, else the first FAQ answer (Valentin, feedback round 2).
+
+Recipe frontmatter also carries `published` (boolean, required) and `draft` (boolean). Until launch every recipe is built and shown in dev and production; unpublished ones carry a small mono "entwurf" tag (home row, MorphNav, recipe hero). The env switch `PH4_ONLY_PUBLISHED=1` (build or dev) removes unpublished recipes everywhere: routes, home list, MorphNav, sitemap, PDFs, og images. A published recipe must have photos; without photos a recipe shows a "foto folgt" frame.
 Starter page `/starter` (ST-00) uses the same layout family with its own fields (rhythm, feeding ratio).
 
 ## 10. Small parts

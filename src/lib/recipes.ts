@@ -28,6 +28,22 @@ export async function getSortedRecipes(): Promise<RecipeEntry[]> {
   return entries.sort((a, b) => a.data.order - b.data.order);
 }
 
+/**
+ * Until launch, unpublished recipes (`published: false`) are shown in dev and
+ * production, with an "entwurf" tag. PH4_ONLY_PUBLISHED=1 (env, at build or dev
+ * start) drops them everywhere: pages, lists, nav, sitemap, PDFs, og cards.
+ */
+export const SHOW_UNPUBLISHED = process.env.PH4_ONLY_PUBLISHED !== '1';
+
+/**
+ * Recipes that are listed and routed: every page, nav, list, sitemap, PDF and
+ * og card derives from this. Use it instead of getSortedRecipes().
+ */
+export async function getVisibleRecipes(): Promise<RecipeEntry[]> {
+  const recipes = await getSortedRecipes();
+  return SHOW_UNPUBLISHED ? recipes : recipes.filter(({ data }) => data.published);
+}
+
 /** The single starter entry (ST-00). */
 export async function getStarter(): Promise<StarterEntry> {
   const entries = await getCollection('starter');

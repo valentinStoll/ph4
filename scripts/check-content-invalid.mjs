@@ -29,6 +29,18 @@ const CASES = [
     replace: 'duration: 1–1,5 h }',
     expect: 'duration must look like',
   },
+  {
+    name: 'missing published flag (B-074)',
+    find: /^published: true$/m,
+    replace: '',
+    expect: 'published',
+  },
+  {
+    name: 'published recipe without photos (B-074)',
+    find: /^photos: .*$/m,
+    replace: '',
+    expect: 'needs photos',
+  },
 ];
 
 function runCase({ name, find, replace, expect }) {

@@ -1,8 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
-import { readdirSync } from 'node:fs';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
+import { builtRecipeIds } from '../scripts/recipe-sources.mjs';
 import { settleAnimations, waitForScrollEnd } from './helpers';
 
 // Home page (task 3.1).
@@ -16,10 +16,8 @@ const COMPACT_JAR_HEIGHT = { min: 90, max: 102 };
 const COMPACT_JAR_TEXT_WIDTH = { min: 85, max: 100 };
 const COMPACT_JAR_MAX_WIDTH_PX = 120;
 const SECTION_ORDER = ['wordmark', 'intro', 'starter', 'recipes', 'lessons'];
-/** Collection ids = recipe file names (glob loader), in the same folder the build reads. */
-const RECIPE_IDS = readdirSync('src/content/recipes')
-  .filter((file) => file.endsWith('.md'))
-  .map((file) => file.replace(/\.md$/, ''));
+/** Collection ids = recipe file names of the published recipes (the production build). */
+const RECIPE_IDS = builtRecipeIds();
 
 async function accentColor(page: Page): Promise<string> {
   return page.evaluate(() => {

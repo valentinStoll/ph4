@@ -8,17 +8,19 @@
  * Without JS the pill cannot open; a <noscript> list of the same links stays
  * visually hidden until a link in it gets keyboard focus.
  */
-import { getSortedRecipes, getStarter } from '../lib/recipes';
+import DraftTag from './DraftTag.astro';
+import { getVisibleRecipes, getStarter } from '../lib/recipes';
 import { withBase } from '../lib/url';
 import './MorphNav.css';
 
 const starter = (await getStarter()).data;
-const recipes = await getSortedRecipes();
+const recipes = await getVisibleRecipes();
 
 interface NavEntry {
   code: string;
   title: string;
   href: string;
+  unpublished?: boolean;
 }
 
 const homeHref = withBase('/');
@@ -29,6 +31,7 @@ const entries: NavEntry[] = [
     code: data.code,
     title: data.title,
     href: withBase(`/rezepte/${id}/`),
+    unpublished: !data.published,
   })),
 ];
 ---
@@ -62,6 +65,7 @@ const entries: NavEntry[] = [
               <li>
                 <a class="morph-nav__link t-display" href={entry.href}>
                   {entry.title}
+                  {entry.unpublished && <DraftTag />}
                 </a>
               </li>
             ))}
@@ -73,7 +77,10 @@ const entries: NavEntry[] = [
       <ul class="morph-nav-fallback">
         {entries.map((entry) => (
           <li>
-            <a href={entry.href}>{entry.title}</a>
+            <a href={entry.href}>
+              {entry.title}
+              {entry.unpublished && ' (entwurf)'}
+            </a>
           </li>
         ))}
       </ul>

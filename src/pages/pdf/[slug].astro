@@ -11,14 +11,14 @@ import '../../styles/fonts.css';
 import '../../styles/tokens.css';
 import { SITE_NAME } from '../../config';
 import { SITE_NOTES } from '../../content/site';
-import { getSortedRecipes, type RecipeEntry } from '../../lib/recipes';
+import { getVisibleRecipes, type RecipeEntry } from '../../lib/recipes';
 import { formatRevisionStampShort, recipeRevisionDate } from '../../lib/recipeStand';
 import { deriveSheetLines, pickTip, splitRingedValues, toSheetLines } from '../../lib/pdfLines';
 import { formatAmount, formatYield } from '../../lib/scaling';
 import { withBase } from '../../lib/url';
 
 export const getStaticPaths = (async () => {
-  const recipes = await getSortedRecipes();
+  const recipes = await getVisibleRecipes();
   return recipes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }) satisfies GetStaticPaths;
 

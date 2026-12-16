@@ -10,12 +10,13 @@ import OvenSpringLoaf from '../../components/OvenSpringLoaf.astro';
 import DimensionLine from '../../components/DimensionLine.astro';
 import MarginNote from '../../components/MarginNote.astro';
 import StarterButton from '../../components/StarterButton.astro';
-import { getSortedRecipes, getStarter } from '../../lib/recipes';
+import { getVisibleRecipes, getStarter } from '../../lib/recipes';
 import { resolvePhoto } from '../../lib/photos';
 import { SITE_NOTES } from '../../content/site';
 import { withBase } from '../../lib/url';
 
-const recipes = await getSortedRecipes();
+// Only recipes with photos (unpublished drafts may have none).
+const recipes = (await getVisibleRecipes()).filter(({ data }) => data.photos);
 const recipe = (recipes.find((entry) => entry.data.code === 'BR-01') ?? recipes[0]).data;
 const starter = (await getStarter()).data;
 const { lengthCm, widthCm } = recipe.loaf;
@@ -60,7 +61,7 @@ const { lengthCm, widthCm } = recipe.loaf;
       </div>
       <figure class="check__photo" data-check-photo>
         <Picture
-          src={resolvePhoto(recipe.photos.loaf)}
+          src={resolvePhoto(recipe.photos!.loaf)}
           formats={['avif', 'webp']}
           widths={[640, 960, 1280]}
           sizes="(max-width: 767px) 100vw, (pointer: coarse) and (max-height: 500px) 100vw, 760px"

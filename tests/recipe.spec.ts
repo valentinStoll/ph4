@@ -1,14 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
+import { builtRecipeIds } from '../scripts/recipe-sources.mjs';
 
 // Recipe page (task 3.2): BR-01 in detail, smoke checks for every recipe.
 const RECIPES_DIR = 'src/content/recipes';
-const RECIPE_IDS = readdirSync(RECIPES_DIR)
-  .filter((file) => file.endsWith('.md'))
-  .map((file) => file.replace(/\.md$/, ''));
+const RECIPE_IDS = builtRecipeIds();
 const recipePath = (id: string) => `${basePath()}rezepte/${id}/`;
 const BR01 = 'br-01-weizenbrot';
 /** BR-05 is the recipe with two flour variants. */
@@ -70,12 +69,13 @@ async function expectSameDocument(page: Page, url: string) {
   ).toBe(1);
 }
 
-test('single-plan recipe keeps the plan name in the hero meta (no toggle)', async ({ page }) => {
+test('BR-05 offers both plans (same day first) and shows the duration in the hero meta', async ({
+  page,
+}) => {
   await openPage(page, BR05);
-  await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText(
-    'An einem Tag · ca. 12 h',
-  );
-  await expect(page.getByRole('button', { name: 'Über Nacht' })).toHaveCount(0);
+  await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText('ca. 12 h');
+  await expect(page.getByRole('group', { name: 'plan' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Über Nacht' })).toHaveCount(1);
 });
 
 test.describe('BR-01', () => {

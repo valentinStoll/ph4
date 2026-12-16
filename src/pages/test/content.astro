@@ -4,9 +4,9 @@
 import { Picture } from 'astro:assets';
 import '../../styles/global.css';
 import { resolvePhoto } from '../../lib/photos';
-import { getSortedRecipes, getStarter } from '../../lib/recipes';
+import { getVisibleRecipes, getStarter } from '../../lib/recipes';
 
-const recipes = await getSortedRecipes();
+const recipes = await getVisibleRecipes();
 const starter = await getStarter();
 ---
 
@@ -23,12 +23,14 @@ const starter = await getStarter();
       <ul class="content-list">
         {recipes.map(({ id, data }) => (
           <li class="content-row">
-            <Picture
-              src={resolvePhoto(data.photos.loaf)}
-              formats={['avif', 'webp']}
-              width={120}
-              alt={`${data.title}, Laib`}
-            />
+            {data.photos && (
+              <Picture
+                src={resolvePhoto(data.photos.loaf)}
+                formats={['avif', 'webp']}
+                width={120}
+                alt={`${data.title}, Laib`}
+              />
+            )}
             <div>
               <p class="t-stencil content-code">{data.code}</p>
               <h2 class="t-display">{data.title}</h2>

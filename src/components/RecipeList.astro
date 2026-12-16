@@ -19,6 +19,8 @@
  */
 import { Picture } from 'astro:assets';
 import { resolvePhoto } from '../lib/photos';
+import DraftTag from './DraftTag.astro';
+import PhotoPlaceholder from './PhotoPlaceholder.astro';
 import type { RecipeEntry } from '../lib/recipes';
 import { withBase } from '../lib/url';
 
@@ -32,30 +34,44 @@ const { recipes } = Astro.props;
 <ol class="recipe-list" data-recipe-list>
   {recipes.map(({ id, data }) => {
     const plan = data.plans[0];
+    // A long single word (e.g. "Roggenmischbrot") must fit the mobile column.
+    const longestWord = Math.max(...data.title.split(/[\s-]+/).map((word) => word.length));
+    const mobileNameSize =
+      longestWord > 11 ? `min(52px, calc((100vw - 36px) / ${longestWord * 0.5}))` : undefined;
     return (
       <li class="recipe-list__item">
         <a href={withBase(`/rezepte/${id}/`)} class="recipe-row" data-recipe-row>
           <span class="recipe-row__code">{data.code}</span>
           <span class="recipe-row__name-cell">
-            <span class="recipe-row__name viewfinder">{data.title}</span>
+            <span
+              class="recipe-row__name viewfinder"
+              style={mobileNameSize && `--mobile-name-size: ${mobileNameSize}`}
+            >
+              {data.title}
+            </span>
             <span class="recipe-row__photo" aria-hidden="true">
               <span class="recipe-row__photo-frame">
-                <Picture
-                  src={resolvePhoto(data.photos.loaf)}
-                  formats={['avif', 'webp']}
-                  widths={[280, 560, 720]}
-                  sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), 280px"
-                  width={280}
-                  height={210}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  class="recipe-row__img"
-                />
+                {data.photos ? (
+                  <Picture
+                    src={resolvePhoto(data.photos.loaf)}
+                    formats={['avif', 'webp']}
+                    widths={[280, 560, 720]}
+                    sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), 280px"
+                    width={280}
+                    height={210}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    class="recipe-row__img"
+                  />
+                ) : (
+                  <PhotoPlaceholder class="recipe-row__img" />
+                )}
               </span>
             </span>
           </span>
           <span class="recipe-row__meta">
+            {!data.published && <DraftTag class="recipe-row__draft" />}
             <span class="recipe-row__plan">{plan.label}</span>
             <span class="recipe-row__duration">{plan.duration}</span>
           </span>
@@ -246,6 +262,10 @@ const { recipes } = Astro.props;
     text-transform: lowercase;
   }
 
+  .recipe-row__meta :global(.recipe-row__draft) {
+    margin: 0 6px 4px 0;
+  }
+
   .recipe-row__plan,
   .recipe-row__duration {
     display: block;
@@ -382,7 +402,7 @@ const { recipes } = Astro.props;
       margin-top: 6px;
       --vf-size: 12px;
       --vf-offset: 8px;
-      font-size: 52px;
+      font-size: var(--mobile-name-size, 52px);
       line-height: 0.85;
     }
 

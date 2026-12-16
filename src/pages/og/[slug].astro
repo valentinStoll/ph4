@@ -10,7 +10,7 @@ import '../../styles/fonts.css';
 import '../../styles/tokens.css';
 import { SITE_NAME } from '../../config';
 import { SITE_NOTES } from '../../content/site';
-import { getSortedRecipes, getStarter } from '../../lib/recipes';
+import { getVisibleRecipes, getStarter } from '../../lib/recipes';
 import { withBase } from '../../lib/url';
 
 interface Card {
@@ -20,7 +20,7 @@ interface Card {
 }
 
 export const getStaticPaths = (async () => {
-  const recipes = await getSortedRecipes();
+  const recipes = await getVisibleRecipes();
   const starter = (await getStarter()).data;
   const reserved = ['icon', 'default', 'starter'];
   const clash = recipes.find(({ id }) => reserved.includes(id));
@@ -58,6 +58,11 @@ interface Props {
 }
 
 const { card } = Astro.props;
+// A single long word (e.g. "Roggenmischbrot") cannot break inside the 660px
+// title column: shrink the title so the longest word fits. Words up to 12
+// letters keep the full 112px.
+const longestWord = Math.max(0, ...(card?.title.split(/[\s-]+/).map((word) => word.length) ?? []));
+const titleSize = longestWord > 12 ? Math.floor(650 / (longestWord * 0.5)) : 112;
 const stylesheetVars = {
   'concrete-url': `url(${withBase('/assets/concrete-a.jpg')})`,
   'loaf-url': `url(${withBase('/assets/stipple-sprite.png')})`,
@@ -76,7 +81,7 @@ const stylesheetVars = {
     {card ? (
       <div class="og" data-og-card>
         <div class="og__wordmark">pH4</div>
-        <h1 class="og__title" data-og-title>
+        <h1 class="og__title" data-og-title style={`font-size: ${titleSize}px`}>
           {card.title}
         </h1>
         <p class="og__meta" data-og-meta>
