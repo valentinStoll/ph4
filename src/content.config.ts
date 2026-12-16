@@ -56,6 +56,9 @@ const stepSchema = z.object({
   // Empty while a placeholder step has no duration yet.
   duration: z.union([z.literal(''), durationSchema]),
   note: z.string().optional(),
+  // Own short wording for the PDF sheet line (B-092); without it the sheet
+  // shows the full step text. Never cut automatically.
+  pdf: z.string().min(1).optional(),
   // Bake step: the hint for other amounts ("andere menge") sits next to its time.
   bake: z.boolean().optional(),
 });

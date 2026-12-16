@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { FONT_FACES, assertFontsLoaded } from '../scripts/font-check.mjs';
-import { condenseStep, splitRingedValues, toSheetLines } from '../src/lib/pdfLines';
+import { sheetLineText, splitRingedValues, toSheetLines } from '../src/lib/pdfLines';
 import { factorToken, pdfSheetName } from '../src/lib/pdfAssets';
 import {
   DEV_UI_SELECTOR,
@@ -128,27 +128,22 @@ test.describe('PDF content helpers', () => {
     expect(PREVIEW_WIDTH).toBe(PDF_PREVIEW.width);
   });
 
-  test('condenses the bake step clause by clause, other steps to their head', () => {
+  test('sheet line: pdf wording, else the full text; duration unless named or bake step', () => {
+    const bake = 'topf 50 min bei 250 °C vorheizen · einschneiden · 20 min mit deckel 250 °C';
     expect(
-      condenseStep({
-        phase: 'Tag 2',
-        text: 'Topf 50 min bei 250 °C vorheizen, einschneiden, 20 min mit Deckel bei 250 °C, 20–25 min ohne Deckel bei 220 °C.',
-        duration: '1,5 h',
-        bake: true,
-      }),
-    ).toBe(
-      'topf 50 min bei 250 °C vorheizen · einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C',
-    );
+      sheetLineText({ phase: 'Tag 2', text: 'Topf …', pdf: bake, duration: '1,5 h', bake: true }),
+    ).toBe(bake);
     expect(
-      condenseStep({
+      sheetLineText({
         phase: 'Morgens',
         text: 'Mehl und Wasser mischen (Autolyse).',
+        pdf: 'mehl + wasser mischen (autolyse)',
         duration: '45 min',
       }),
-    ).toBe('mehl + wasser mischen · 45 min');
+    ).toBe('mehl + wasser mischen (autolyse) · 45 min');
     const placeholder = 'Backen. TODO(valentin): Temperatur und Zeit.';
-    expect(condenseStep({ phase: 'Abends', text: placeholder, duration: '', bake: true })).toBe(
-      placeholder,
+    expect(sheetLineText({ phase: 'Abends', text: placeholder, duration: '', bake: true })).toBe(
+      'Backen. TODO(valentin): Temperatur und Zeit',
     );
   });
 
@@ -290,7 +285,8 @@ test.describe('PDF sheet content is derived from the recipe (B-072)', () => {
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'fixed A4 layout, runs once');
     await page.goto(`${basePath()}pdf/br-01-weizenbrot/`);
-    const notes = page.locator('.notes');
+    // The lines; the tip may be the one-line placeholder (B-092).
+    const notes = page.locator('.notes__lines');
     await expect(notes).not.toContainText('TODO');
     await expect(page.locator('.underline')).toHaveText([
       'vorabend',
@@ -301,7 +297,7 @@ test.describe('PDF sheet content is derived from the recipe (B-072)', () => {
       'tag 2',
     ]);
     await expect(page.locator('.ring')).toHaveCount(1);
-    await expect(page.locator('.tip')).toContainText('tipp: ');
+    await expect(page.locator('.tip')).toContainText(/^(tipp: |TODO\(valentin\))/);
   });
 });
 

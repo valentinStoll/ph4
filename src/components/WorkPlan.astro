@@ -9,10 +9,14 @@
  * Mobile (Final-Mobil-Rezept-Ganz) restyles the same table: the phase
  * becomes a heading line above its steps, the duration moves below the step
  * text.
+ *
+ * Weighed amounts in a step text ("30 g Leinsamen") are `[data-amount]` spans
+ * like the parts list, so "andere menge" scales them too (B-091).
  */
 import type { RecipePlan, RecipeStep } from '../lib/recipes';
 import { SITE_NOTES } from '../content/site';
 import { glueUnits } from '../lib/typography';
+import { formatAmount, splitStepAmounts } from '../lib/scaling';
 import MarginNote from './MarginNote.astro';
 
 interface Props {
@@ -70,7 +74,19 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
                   class="work-plan__step-text"
                   data-note-target={step.note ? 'step-text' : undefined}
                 >
-                  {glueUnits(step.text)}
+                  {splitStepAmounts(step.text).map((part) =>
+                    'text' in part ? (
+                      glueUnits(part.text)
+                    ) : (
+                      <span
+                        class="work-plan__amount"
+                        data-amount={part.amount}
+                        data-unit={part.unit}
+                      >
+                        {formatAmount(part.amount, part.unit)}
+                      </span>
+                    ),
+                  )}
                   {step.bake && <span class="work-plan__hint" data-factor-hint hidden />}
                 </span>
                 {step.note && (
@@ -98,6 +114,11 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
 <style>
   .work-plan [hidden] {
     display: none !important;
+  }
+
+  /* Number and unit stay on one line, like glueUnits does for the other values. */
+  .work-plan__amount {
+    white-space: nowrap;
   }
 
   .work-plan__table {

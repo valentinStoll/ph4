@@ -67,6 +67,34 @@ export const MIN_LABELED_PART_HOURS = 2.5;
 export const MIN_CHIP_HOURS = 2;
 /** Example clock marks every three hours (Zeit-Runde5 "Beispiel"). */
 export const CLOCK_MARK_STEP_HOURS = 3;
+/** Horizontal chips: inset from the segment's right end (Zeit-Runde5). */
+const CHIP_INSET_PX = 6;
+/** Chip padding (2 × 6px) plus border (2 × 1px) around its mono text. */
+const CHIP_FRAME_PX = 14;
+/** Least gap between two horizontal chips. */
+const CHIP_GAP_PX = 4;
+
+/** Widest chip line in characters (the chip font is monospaced). */
+function chipChars(segment: { label: string; duration: string }): number {
+  return Math.max([...segment.label].length, [...segment.duration].length);
+}
+
+/**
+ * `right` of each horizontal chip (see ScheduleSegmentView.chipInset): the
+ * next chip ends CHIP_INSET_PX before its segment's end and is chipChars ch
+ * wide; this chip has to end CHIP_GAP_PX before that chip starts.
+ */
+function chipInsets(segments: ScheduleInput['segments'], hasChip: boolean[]): string[] {
+  return segments.map((segment, index) => {
+    const nextIndex = hasChip.findIndex((chip, candidate) => chip && candidate > index);
+    if (!hasChip[index] || nextIndex < 0) return `${CHIP_INSET_PX}px`;
+    const next = segments[nextIndex];
+    // Distance between the two segment ends, in % of this segment's width.
+    const distance = ((next.to - segment.to) / (segment.to - segment.from)) * 100;
+    const needed = CHIP_FRAME_PX + CHIP_INSET_PX + CHIP_GAP_PX;
+    return `max(${CHIP_INSET_PX}px, ${chipChars(next)}ch + ${needed}px - ${distance.toFixed(3)}%)`;
+  });
+}
 
 /** A labelled stretch of the axis, in schedule hours. */
 export interface AxisBand {
@@ -233,6 +261,14 @@ export interface ScheduleSegmentView extends AxisPlacement {
   /** Centre of the segment (vertical chips). */
   middle: string;
   hasChip: boolean;
+  /**
+   * Horizontal chips: CSS `right` of the chip inside its segment. 6px as in
+   * Zeit-Runde5, more when the next chip reaches left past this segment's end
+   * (a short segment like "auskühlen" behind a long one), so chips never
+   * overlap (B-088). Resolved against the segment width (percentages) and the
+   * chip's mono font (`ch`).
+   */
+  chipInset: string;
 }
 
 export interface ScheduleBandView extends AxisPlacement {
@@ -548,13 +584,16 @@ export function buildScheduleView(schedule: ScheduleInput): ScheduleView {
     label: band.label,
   });
 
-  const segments = schedule.segments.map((segment) => ({
+  const hasChip = schedule.segments.map((segment) => segment.to - segment.from >= MIN_CHIP_HOURS);
+  const insets = chipInsets(schedule.segments, hasChip);
+  const segments = schedule.segments.map((segment, index) => ({
     ...place(segment.from, segment.to),
     kind: segment.kind,
     label: segment.label,
     duration: segment.duration,
     middle: toAxisPercent(schedule, (segment.from + segment.to) / 2),
-    hasChip: segment.to - segment.from >= MIN_CHIP_HOURS,
+    hasChip: hasChip[index],
+    chipInset: insets[index],
   }));
 
   const notesInOrder = notesInTimeOrder(schedule.notes);

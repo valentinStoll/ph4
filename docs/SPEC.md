@@ -126,7 +126,7 @@ plans:               # plan toggle; first = default
     label: Über Nacht
     duration: ca. 21 h
     steps:
-      - { phase: Mittags, text: "…", duration: "45 min", note?: "…" }
+      - { phase: Mittags, text: "…", pdf?: "…", duration: "45 min", note?: "…" }
     schedule:        # for the schedule bar, hours from start
       start: { day: vorabend, clock: "21:00" }
       segments: [{ from: 0, to: 12, kind: starter, label: starter, duration: über nacht }, …]
@@ -137,7 +137,7 @@ faq:
 ```
 **FAQ placement (Valentin, round 3).** General questions (not tied to one recipe, e.g. "Wann ist die Stockgare fertig?", starter sluggish, oven spring in general) live once in `src/content/faq/general.md` (`entries` like `faq` below, `draft: true`) and are shown only on the home page ("Was ich gelernt habe", anchor `#gelernt`). A recipe's `faq` holds only recipe-specific entries (may be empty); the recipe FAQ section always ends with a link to the general questions. Questions that appeared in several recipes were moved there once. No new questions are written; drafts stay marked as drafts.
 Work-plan steps may carry `bake: true` (the step where the bake time appears; the bake-time hint for other amounts renders there) and `note` (margin note).
-The PDF sheet has no own fields: its lines are derived from the default plan (one condensed line per step, grouped by daypart) and the tip from the first step note, else the first FAQ answer (Valentin, feedback round 2).
+PDF sheet lines (Valentin, B-092): one line per step of the sheet's plan, grouped by daypart. A step may carry an optional short `pdf` wording for its sheet line (`{ phase, text, pdf?, duration, … }`); without it the sheet shows the full step text. Lines are never cut automatically; the step duration follows after " · " unless the line already names it (the bake step keeps its own times). Weighed amounts (g/ml) in step texts and `pdf` lines scale with the amount factor like the parts list. The tip is one line: the first step note, else the first FAQ answer, that fits one line; else a TODO placeholder.
 
 Recipe frontmatter also carries `published` (boolean, required) and `draft` (boolean). Until launch every recipe is built and shown in dev and production; unpublished ones carry a small mono "entwurf" tag (home row, MorphNav, recipe hero). The env switch `PH4_ONLY_PUBLISHED=1` (build or dev) removes unpublished recipes everywhere: routes, home list, MorphNav, sitemap, PDFs, og images. A published recipe must have photos; without photos a recipe shows a "foto folgt" frame.
 Starter page `/starter` (ST-00) uses the same layout family with its own fields (rhythm, feeding ratio).

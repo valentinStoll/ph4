@@ -17,21 +17,21 @@ variants:
       - { amount: 30, unit: g, name: "Leinsamen (Quellstück)" }
       - { amount: 60, unit: g, name: "Wasser, heiß (Quellstück)" }
       - { amount: 20, unit: g, name: Hanfsamen }
-plans:
+plans:  # pdf lines: Entwurf, TODO(valentin): prüfen
   - id: nacht
     label: Über Nacht
     duration: ca. 24 h
     steps:
-      - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", duration: "5 min" }
-      - { phase: Vorabend, text: "30 g Leinsamen mit 60 g heißem Wasser übergießen und mindestens 1 h quellen lassen, besser über Nacht oder bis es abgekühlt ist (Quellstück).", duration: "5 min" }
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
-      - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
-      - { phase: Mittags, text: "Starter, Salz, 20 g Hanfsamen und das Quellstück einarbeiten.", duration: "10 min" }
-      - { phase: Mittags, text: "Stockgare mit 3–4 Mal Dehnen und Falten, bis +30–40 % Volumen.", duration: "4–6 h" }
-      - { phase: Nachmittags, text: "Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
-      - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", duration: "10–14 h" }
-      - { phase: Tag 2, text: "Topf 50 min bei 250 °C vorheizen, einschneiden, 20 min mit Deckel bei 250 °C, 25–30 min ohne Deckel bei 220 °C.", duration: "1,5 h", bake: true, note: "fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben." }
-      - { phase: Tag 2, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
+      - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter aus dem kühlschrank nehmen + füttern", duration: "5 min" }
+      - { phase: Vorabend, text: "30 g Leinsamen mit 60 g heißem Wasser übergießen und mindestens 1 h quellen lassen, besser über Nacht oder bis es abgekühlt ist (Quellstück).", pdf: "quellstück: 30 g leinsamen mit 60 g heißem wasser übergießen, mind. 1 h quellen, besser über nacht oder bis abgekühlt", duration: "5 min" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, warten bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", pdf: "mehl + wasser mischen (autolyse)", duration: "45 min" }
+      - { phase: Mittags, text: "Starter, Salz, 20 g Hanfsamen und das Quellstück einarbeiten.", pdf: "starter, salz, 20 g hanfsamen + quellstück einarbeiten", duration: "10 min" }
+      - { phase: Mittags, text: "Stockgare mit 3–4 Mal Dehnen und Falten, bis +30–40 % Volumen.", pdf: "stockgare, 3–4× dehnen + falten, bis +30–40 % volumen", duration: "4–6 h" }
+      - { phase: Nachmittags, text: "Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", pdf: "vorformen, 20 min ruhen, straff formen, in den gärkorb", duration: "40 min" }
+      - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", pdf: "abgedeckt in den kühlschrank", duration: "10–14 h" }
+      - { phase: Tag 2, text: "Topf 50 min bei 250 °C vorheizen, einschneiden, 20 min mit Deckel bei 250 °C, 25–30 min ohne Deckel bei 220 °C.", pdf: "topf 50 min bei 250 °C vorheizen · einschneiden · 20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C", duration: "1,5 h", bake: true, note: "fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben." }
+      - { phase: Tag 2, text: "Mindestens 2 h auskühlen lassen.", pdf: "mindestens 2 h auskühlen lassen", duration: "2 h" }
     schedule:
       start: { day: vorabend, clock: "21:00" }
       segments:
@@ -57,16 +57,16 @@ plans:
     label: An einem Tag
     duration: ca. 13 h
     steps:
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
-      - { phase: Morgens, text: "30 g Leinsamen mit 60 g heißem Wasser übergießen und mindestens 1 h quellen lassen (Quellstück).", duration: "5 min" }
-      - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
-      - { phase: Mittags, text: "Starter, Salz, 20 g Hanfsamen und das Quellstück einarbeiten.", duration: "10 min" }
-      - { phase: Mittags, text: "Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, bis +30–40 % Volumen.", duration: "4–6 h" }
-      - { phase: Nachmittags, text: "Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
-      - { phase: Abends, text: "Stückgare im Gärkorb bei Raumtemperatur.", duration: "1–1,5 h" }
-      - { phase: Abends, text: "Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare).", duration: "50 min" }
-      - { phase: Abends, text: "Einschneiden, 20 min mit Deckel bei 250 °C, 25–30 min ohne Deckel bei 220 °C.", duration: "45–50 min", bake: true, note: "fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben." }
-      - { phase: Abends, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, warten bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "30 g Leinsamen mit 60 g heißem Wasser übergießen und mindestens 1 h quellen lassen (Quellstück).", pdf: "quellstück: 30 g leinsamen mit 60 g heißem wasser übergießen, mind. 1 h quellen", duration: "5 min" }
+      - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", pdf: "mehl + wasser mischen (autolyse)", duration: "45 min" }
+      - { phase: Mittags, text: "Starter, Salz, 20 g Hanfsamen und das Quellstück einarbeiten.", pdf: "starter, salz, 20 g hanfsamen + quellstück einarbeiten", duration: "10 min" }
+      - { phase: Mittags, text: "Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, bis +30–40 % Volumen.", pdf: "stockgare bei raumtemperatur, 3–4× dehnen + falten, bis +30–40 % volumen", duration: "4–6 h" }
+      - { phase: Nachmittags, text: "Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", pdf: "vorformen, 20 min ruhen, straff formen, in den gärkorb", duration: "40 min" }
+      - { phase: Abends, text: "Stückgare im Gärkorb bei Raumtemperatur.", pdf: "stückgare im gärkorb bei raumtemperatur", duration: "1–1,5 h" }
+      - { phase: Abends, text: "Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare).", pdf: "topf 50 min bei 250 °C vorheizen (noch während der stückgare)", duration: "50 min" }
+      - { phase: Abends, text: "Einschneiden, 20 min mit Deckel bei 250 °C, 25–30 min ohne Deckel bei 220 °C.", pdf: "einschneiden · 20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C", duration: "45–50 min", bake: true, note: "fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben." }
+      - { phase: Abends, text: "Mindestens 2 h auskühlen lassen.", pdf: "mindestens 2 h auskühlen lassen", duration: "2 h" }
     schedule:
       start: { day: tag 1, clock: "07:00" }
       segments:

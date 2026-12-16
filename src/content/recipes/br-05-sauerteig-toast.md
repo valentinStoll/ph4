@@ -19,19 +19,19 @@ variants:
     label: Dinkelvollkorn
     ingredients:
       - { amount: 0, unit: g, name: "TODO(valentin)" }
-plans:
+plans:  # pdf lines: Entwurf, TODO(valentin): prüfen
   - id: tag
     label: An einem Tag
     duration: ca. 12 h
     steps:
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
-      - { phase: Morgens, text: "Mehl, Haferdrink, Zucker und Starter mischen, Salz zugeben, kräftig kneten bis zum Fenstertest, am Ende die Butter einarbeiten.", duration: "" }
-      - { phase: Mittags, text: "Stockgare bei Raumtemperatur, bis +50 % Volumen.", duration: "4–6 h" }
-      - { phase: Nachmittags, text: "Teig in 3 gleich schwere Stücke teilen, Luft herausdrücken, eng aufrollen, in die Kastenform legen.", duration: "40 min" }
-      - { phase: Abends, text: "Stückgare in der Form, Deckel drauf, sobald der Teig noch 1,5–2 cm unterhalb des Formrands ist.", duration: "1–1,5 h" }
-      - { phase: Abends, text: "Ofen vorheizen (Start noch während der Stückgare). TODO(valentin): Temperatur.", duration: "30 min" }
-      - { phase: Abends, text: "Mit Deckel backen. TODO(valentin): Temperatur und Zeit.", duration: "", bake: true }
-      - { phase: Abends, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, warten bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "Mehl, Haferdrink, Zucker und Starter mischen, Salz zugeben, kräftig kneten bis zum Fenstertest, am Ende die Butter einarbeiten.", pdf: "mehl, haferdrink, zucker + starter mischen, salz rein, kräftig kneten bis zum fenstertest, am ende butter rein", duration: "" }
+      - { phase: Mittags, text: "Stockgare bei Raumtemperatur, bis +50 % Volumen.", pdf: "stockgare bei raumtemperatur bis +50 % volumen", duration: "4–6 h" }
+      - { phase: Nachmittags, text: "Teig in 3 gleich schwere Stücke teilen, Luft herausdrücken, eng aufrollen, in die Kastenform legen.", pdf: "teig in 3 gleich schwere stücke teilen, luft rausdrücken, eng aufrollen, in die kastenform", duration: "40 min" }
+      - { phase: Abends, text: "Stückgare in der Form, Deckel drauf, sobald der Teig noch 1,5–2 cm unterhalb des Formrands ist.", pdf: "stückgare in der form, deckel drauf bei 1,5–2 cm unter formrand", duration: "1–1,5 h" }
+      - { phase: Abends, text: "Ofen vorheizen (Start noch während der Stückgare). TODO(valentin): Temperatur.", pdf: "ofen vorheizen (während der stückgare). TODO(valentin): Temperatur", duration: "30 min" }
+      - { phase: Abends, text: "Mit Deckel backen. TODO(valentin): Temperatur und Zeit.", pdf: "mit deckel backen. TODO(valentin): Temperatur und Zeit", duration: "", bake: true }
+      - { phase: Abends, text: "Mindestens 2 h auskühlen lassen.", pdf: "mindestens 2 h auskühlen lassen", duration: "2 h" }
     schedule:
       start: { day: tag 1, clock: "07:00" }
       segments:
@@ -53,16 +53,16 @@ plans:
     label: Über Nacht
     duration: ca. 24 h
     steps:
-      - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", duration: "5 min" }
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
-      - { phase: Morgens, text: "Mehl, Haferdrink, Zucker und Starter mischen, Salz zugeben, kräftig kneten bis zum Fenstertest, am Ende die Butter einarbeiten.", duration: "" }
-      - { phase: Mittags, text: "Stockgare, bis +50 % Volumen.", duration: "4–6 h" }
-      - { phase: Nachmittags, text: "Teig in 3 gleich schwere Stücke teilen, Luft herausdrücken, eng aufrollen, in die Kastenform legen.", duration: "40 min" }
-      - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", duration: "10–14 h" }
-      - { phase: Tag 2, text: "Stückgare bei Raumtemperatur, Deckel drauf, sobald der Teig noch 1,5–2 cm unterhalb des Formrands ist.", duration: "1–1,5 h" }
-      - { phase: Tag 2, text: "Ofen vorheizen (Start noch während der Stückgare). TODO(valentin): Temperatur.", duration: "30 min" }
-      - { phase: Tag 2, text: "Mit Deckel backen. TODO(valentin): Temperatur und Zeit.", duration: "", bake: true }
-      - { phase: Tag 2, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
+      - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter aus dem kühlschrank nehmen + füttern", duration: "5 min" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, warten bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "Mehl, Haferdrink, Zucker und Starter mischen, Salz zugeben, kräftig kneten bis zum Fenstertest, am Ende die Butter einarbeiten.", pdf: "mehl, haferdrink, zucker + starter mischen, salz rein, kräftig kneten bis zum fenstertest, am ende butter rein", duration: "" }
+      - { phase: Mittags, text: "Stockgare, bis +50 % Volumen.", pdf: "stockgare bis +50 % volumen", duration: "4–6 h" }
+      - { phase: Nachmittags, text: "Teig in 3 gleich schwere Stücke teilen, Luft herausdrücken, eng aufrollen, in die Kastenform legen.", pdf: "teig in 3 gleich schwere stücke teilen, luft rausdrücken, eng aufrollen, in die kastenform", duration: "40 min" }
+      - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", pdf: "abgedeckt in den kühlschrank", duration: "10–14 h" }
+      - { phase: Tag 2, text: "Stückgare bei Raumtemperatur, Deckel drauf, sobald der Teig noch 1,5–2 cm unterhalb des Formrands ist.", pdf: "stückgare bei raumtemperatur, deckel drauf bei 1,5–2 cm unter formrand", duration: "1–1,5 h" }
+      - { phase: Tag 2, text: "Ofen vorheizen (Start noch während der Stückgare). TODO(valentin): Temperatur.", pdf: "ofen vorheizen (während der stückgare). TODO(valentin): Temperatur", duration: "30 min" }
+      - { phase: Tag 2, text: "Mit Deckel backen. TODO(valentin): Temperatur und Zeit.", pdf: "mit deckel backen. TODO(valentin): Temperatur und Zeit", duration: "", bake: true }
+      - { phase: Tag 2, text: "Mindestens 2 h auskühlen lassen.", pdf: "mindestens 2 h auskühlen lassen", duration: "2 h" }
     schedule:
       start: { day: vorabend, clock: "21:00" }
       segments:

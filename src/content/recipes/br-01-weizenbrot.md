@@ -16,20 +16,20 @@ variants:
       - { amount: 11, unit: g, name: Salz }
 # TODO(valentin): confirm the work-plan margin notes (salt note from the approved Final-Rezept mockup; Stockgare tape tip and doneness tip are drafts)
 # TODO(valentin): confirm the core temperature 96–98 °C in the FAQ "Krume feucht" (draft, from the notes)
-plans:
+plans:  # pdf lines: Entwurf, TODO(valentin): prüfen
   - id: nacht
     label: Über Nacht
     duration: ca. 24 h
     steps:  # Platzhalter-Ablauf, Texte TODO(valentin)
-      - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", duration: "5 min" }
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
-      - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
-      - { phase: Mittags, text: "Starter und Salz einarbeiten.", duration: "10 min", note: "salz kommt bei mir oft erst beim 1. falten rein. merkt keiner." }
-      - { phase: Mittags, text: "Stockgare mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h", note: "klebeband ans gefäß: anfangsstand markieren, dann siehst du die +50 %." }
-      - { phase: Nachmittags, text: "Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
-      - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", duration: "10–14 h" }
-      - { phase: Tag 2, text: "Topf 50 min bei 250 °C vorheizen, einschneiden, 20 min mit Deckel bei 250 °C, 20–25 min ohne Deckel bei 220 °C.", duration: "1,5 h", bake: true, note: "fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben." }
-      - { phase: Tag 2, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
+      - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter aus dem kühlschrank nehmen + füttern", duration: "5 min" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, warten bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", pdf: "mehl + wasser mischen (autolyse)", duration: "45 min" }
+      - { phase: Mittags, text: "Starter und Salz einarbeiten.", pdf: "starter + salz einarbeiten", duration: "10 min", note: "salz kommt bei mir oft erst beim 1. falten rein. merkt keiner." }
+      - { phase: Mittags, text: "Stockgare mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", pdf: "stockgare, 3–4× dehnen + falten, bis +50 % volumen", duration: "4–6 h", note: "klebeband ans gefäß: anfangsstand markieren, dann siehst du die +50 %." }
+      - { phase: Nachmittags, text: "Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", pdf: "vorformen, 20 min ruhen, straff formen, in den gärkorb", duration: "40 min" }
+      - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", pdf: "abgedeckt in den kühlschrank", duration: "10–14 h" }
+      - { phase: Tag 2, text: "Topf 50 min bei 250 °C vorheizen, einschneiden, 20 min mit Deckel bei 250 °C, 20–25 min ohne Deckel bei 220 °C.", pdf: "topf 50 min bei 250 °C vorheizen · einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C", duration: "1,5 h", bake: true, note: "fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben." }
+      - { phase: Tag 2, text: "Mindestens 2 h auskühlen lassen.", pdf: "mindestens 2 h auskühlen lassen", duration: "2 h" }
     schedule:
       start: { day: vorabend, clock: "21:00" }
       segments:
@@ -55,15 +55,15 @@ plans:
     label: An einem Tag
     duration: ca. 13 h
     steps:  # ENTWURF: Annahmen von Claude, nicht von Valentin getestet (siehe progress.md); gleicher Ablauf wie "Über Nacht", nur ohne Kühlschrank
-      - { phase: Morgens, text: "Entwurf: Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
-      - { phase: Morgens, text: "Entwurf: Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
-      - { phase: Mittags, text: "Entwurf: Starter und Salz einarbeiten.", duration: "10 min", note: "salz kommt bei mir oft erst beim 1. falten rein. merkt keiner." }
-      - { phase: Mittags, text: "Entwurf: Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h", note: "klebeband ans gefäß: anfangsstand markieren, dann siehst du die +50 %." }
-      - { phase: Nachmittags, text: "Entwurf: Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
-      - { phase: Abends, text: "Entwurf: Stückgare im Gärkorb bei Raumtemperatur.", duration: "1–1,5 h" }
-      - { phase: Abends, text: "Entwurf: Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare).", duration: "50 min" }
-      - { phase: Abends, text: "Entwurf: Einschneiden, 20 min mit Deckel bei 250 °C, 20–25 min ohne Deckel bei 220 °C.", duration: "40–45 min", bake: true, note: "fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben." }
-      - { phase: Abends, text: "Entwurf: Mindestens 2 h auskühlen lassen.", duration: "2 h" }
+      - { phase: Morgens, text: "Entwurf: Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, warten bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "Entwurf: Mehl und Wasser mischen (Autolyse).", pdf: "mehl + wasser mischen (autolyse)", duration: "45 min" }
+      - { phase: Mittags, text: "Entwurf: Starter und Salz einarbeiten.", pdf: "starter + salz einarbeiten", duration: "10 min", note: "salz kommt bei mir oft erst beim 1. falten rein. merkt keiner." }
+      - { phase: Mittags, text: "Entwurf: Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", pdf: "stockgare bei raumtemperatur, 3–4× dehnen + falten, bis +50 % volumen", duration: "4–6 h", note: "klebeband ans gefäß: anfangsstand markieren, dann siehst du die +50 %." }
+      - { phase: Nachmittags, text: "Entwurf: Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", pdf: "vorformen, 20 min ruhen, straff formen, in den gärkorb", duration: "40 min" }
+      - { phase: Abends, text: "Entwurf: Stückgare im Gärkorb bei Raumtemperatur.", pdf: "stückgare im gärkorb bei raumtemperatur", duration: "1–1,5 h" }
+      - { phase: Abends, text: "Entwurf: Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare).", pdf: "topf 50 min bei 250 °C vorheizen (noch während der stückgare)", duration: "50 min" }
+      - { phase: Abends, text: "Entwurf: Einschneiden, 20 min mit Deckel bei 250 °C, 20–25 min ohne Deckel bei 220 °C.", pdf: "einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C", duration: "40–45 min", bake: true, note: "fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben." }
+      - { phase: Abends, text: "Entwurf: Mindestens 2 h auskühlen lassen.", pdf: "mindestens 2 h auskühlen lassen", duration: "2 h" }
     schedule:
       start: { day: tag 1, clock: "07:00" }
       segments:

@@ -65,3 +65,42 @@ export function formatYield(factor: number, label: string = DEFAULT_YIELD_LABEL)
 export function formatBasket(factor: number, basket: string): string {
   return factor === 1 ? basket : `bei 1×: ${basket}`;
 }
+
+/** A piece of a step text: plain text, or a weighed amount that scales. */
+export type StepTextPart = { text: string } | { amount: number; unit: string };
+
+/**
+ * A weighed amount inside a step text ("30 g Leinsamen", "60 g Wasser",
+ * "1,5 ml"): German decimal comma, a plain or no-break space, unit g or ml.
+ * Not a range end ("20–25 g" stays as written) and not part of a longer word.
+ * Temperatures, times, percentages and lengths have other units and never
+ * match (B-091).
+ */
+const STEP_AMOUNT = /(?<![\d,.–-])(\d+(?:,\d+)?)[  ](g|ml)(?![\p{L}\d])/gu;
+
+/** Splits a step text into plain text and weighed amounts (see STEP_AMOUNT). */
+export function splitStepAmounts(text: string): StepTextPart[] {
+  const parts: StepTextPart[] = [];
+  let position = 0;
+  for (const match of text.matchAll(STEP_AMOUNT)) {
+    if (match.index > position) parts.push({ text: text.slice(position, match.index) });
+    parts.push({ amount: Number(match[1].replace(',', '.')), unit: match[2] });
+    position = match.index + match[0].length;
+  }
+  if (position < text.length) parts.push({ text: text.slice(position) });
+  return parts;
+}
+
+/**
+ * Step text with its weighed amounts scaled like the parts list
+ * (scaleAmount, formatAmount): "30 g Leinsamen" at 2× → "60 g Leinsamen".
+ */
+export function scaleStepText(text: string, factor: number): string {
+  return splitStepAmounts(text)
+    .map((part) =>
+      'text' in part
+        ? part.text
+        : formatAmount(scaleAmount(part.amount, part.unit, factor), part.unit),
+    )
+    .join('');
+}

@@ -13,20 +13,20 @@ variants:
       - { amount: 0, unit: g, name: "Wasser, 75–85 % vom Mehl (TODO(valentin): Menge)" }
       - { amount: 0, unit: g, name: "Starter (TODO(valentin): Menge)" }
       - { amount: 0, unit: g, name: "Salz (TODO(valentin): Menge)" }
-plans:
+plans:  # pdf lines: Entwurf, TODO(valentin): prüfen
   - id: nacht
     label: Über Nacht
     duration: ca. 24 h
     steps:
-      - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", duration: "5 min" }
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
-      - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
-      - { phase: Mittags, text: "Starter und Salz einarbeiten.", duration: "10 min" }
-      - { phase: Mittags, text: "Stockgare mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h" }
-      - { phase: Nachmittags, text: "In die Form geben, bis in die Ecken dehnen.", duration: "40 min" }
-      - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", duration: "10–14 h" }
-      - { phase: Tag 2, text: "Ofen vorheizen und backen. TODO(valentin): Temperatur und Zeit.", duration: "", bake: true }
-      - { phase: Tag 2, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
+      - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter aus dem kühlschrank nehmen + füttern", duration: "5 min" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, warten bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", pdf: "mehl + wasser mischen (autolyse)", duration: "45 min" }
+      - { phase: Mittags, text: "Starter und Salz einarbeiten.", pdf: "starter + salz einarbeiten", duration: "10 min" }
+      - { phase: Mittags, text: "Stockgare mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", pdf: "stockgare, 3–4× dehnen + falten, bis +50 % volumen", duration: "4–6 h" }
+      - { phase: Nachmittags, text: "In die Form geben, bis in die Ecken dehnen.", pdf: "in die form geben, bis in die ecken dehnen", duration: "40 min" }
+      - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", pdf: "abgedeckt in den kühlschrank", duration: "10–14 h" }
+      - { phase: Tag 2, text: "Ofen vorheizen und backen. TODO(valentin): Temperatur und Zeit.", pdf: "ofen vorheizen + backen. TODO(valentin): Temperatur und Zeit", duration: "", bake: true }
+      - { phase: Tag 2, text: "Mindestens 2 h auskühlen lassen.", pdf: "mindestens 2 h auskühlen lassen", duration: "2 h" }
     schedule:
       start: { day: vorabend, clock: "21:00" }
       segments:
@@ -52,15 +52,15 @@ plans:
     label: An einem Tag
     duration: ca. 13 h
     steps:
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
-      - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
-      - { phase: Mittags, text: "Starter und Salz einarbeiten.", duration: "10 min" }
-      - { phase: Mittags, text: "Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h" }
-      - { phase: Nachmittags, text: "In die Form geben, bis in die Ecken dehnen.", duration: "40 min" }
-      - { phase: Abends, text: "Stückgare in der Form bei Raumtemperatur.", duration: "1–1,5 h" }
-      - { phase: Abends, text: "Ofen vorheizen (Start noch während der Stückgare). TODO(valentin): Temperatur.", duration: "50 min" }
-      - { phase: Abends, text: "Backen. TODO(valentin): Temperatur und Zeit.", duration: "", bake: true }
-      - { phase: Abends, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, warten bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", pdf: "mehl + wasser mischen (autolyse)", duration: "45 min" }
+      - { phase: Mittags, text: "Starter und Salz einarbeiten.", pdf: "starter + salz einarbeiten", duration: "10 min" }
+      - { phase: Mittags, text: "Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", pdf: "stockgare bei raumtemperatur, 3–4× dehnen + falten, bis +50 % volumen", duration: "4–6 h" }
+      - { phase: Nachmittags, text: "In die Form geben, bis in die Ecken dehnen.", pdf: "in die form geben, bis in die ecken dehnen", duration: "40 min" }
+      - { phase: Abends, text: "Stückgare in der Form bei Raumtemperatur.", pdf: "stückgare in der form bei raumtemperatur", duration: "1–1,5 h" }
+      - { phase: Abends, text: "Ofen vorheizen (Start noch während der Stückgare). TODO(valentin): Temperatur.", pdf: "ofen vorheizen (noch während der stückgare). TODO(valentin): Temperatur", duration: "50 min" }
+      - { phase: Abends, text: "Backen. TODO(valentin): Temperatur und Zeit.", pdf: "backen. TODO(valentin): Temperatur und Zeit", duration: "", bake: true }
+      - { phase: Abends, text: "Mindestens 2 h auskühlen lassen.", pdf: "mindestens 2 h auskühlen lassen", duration: "2 h" }
     schedule:
       start: { day: tag 1, clock: "07:00" }
       segments:

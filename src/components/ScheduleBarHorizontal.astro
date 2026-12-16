@@ -48,7 +48,7 @@ const TICK_CENTRE_PX = 1.5;
         style={`left: ${segment.offset}; width: ${segment.length}`}
       >
         {segment.hasChip && (
-          <span class="sh__chip-anchor">
+          <span class="sh__chip-anchor" style={`right: ${segment.chipInset}`}>
             <ScheduleChip label={segment.label} duration={segment.duration} />
           </span>
         )}
@@ -135,8 +135,10 @@ const TICK_CENTRE_PX = 1.5;
     position: absolute;
     /* Above the hand-step ticks that fall inside long segments. */
     z-index: 1;
-    right: 6px;
     top: 50%;
+    /* `right` comes from the view (chipInset); its `ch` is the chip mono glyph. */
+    font-family: var(--font-mono);
+    font-size: 10px;
     transform: translateY(-50%);
   }
 

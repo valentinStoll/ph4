@@ -19,8 +19,12 @@ export interface PdfSheetLine {
 /** Fixed tilt pattern from the mockup; deterministic so builds are reproducible. */
 const TILTS = [0.4, -0.3, 0.6, -0.5, -0.6];
 
-/** Marks the first percentage value ("+50 %", "30–40 %") of the whole sheet as ringed. */
-const RINGED_VALUE = /[+−-]?\d+(?:[–-]\d+)?\s?%/;
+/**
+ * Marks the first percentage value ("+50 %", "+30–40 %") of the whole sheet as
+ * ringed. The texts come through glueUnits, so a range may carry a word joiner
+ * after its dash and the unit a no-break space (B-090).
+ */
+const RINGED_VALUE = /[+−-]?\d+(?:[–-]\u2060?\d+)?\s?%/;
 
 export function toSheetLines(lines: PdfLine[]): PdfSheetLine[] {
   return lines.map((line, index) => ({
@@ -54,97 +58,56 @@ export function splitRingedValues(texts: string[]): TextSegment[][] {
   });
 }
 
-/** Longest head of a condensed step before it is cut at its last " und ". */
-const MAX_HEAD_CHARS = 34;
-/** Key value of a step: percentage or temperature ("+50 %", "250 °C", "20–25 min"). */
-const KEY_VALUE = /[+−-]?\d+(?:[–-]\d+)?\s?(?:%|°C)/i;
-
-/**
- * Kitchen shorthand for condensed heads, so the sheet keeps room for the full
- * bake step (B-087): "+" as in the schedule notes ("mehl + wasser mischen"),
- * and the fridge step without "abgedeckt" (the work plan on the page keeps it).
- */
-const SHEET_SHORTHANDS: [RegExp, string][] = [
-  [/ und /g, ' + '],
-  [/^abgedeckt (in den kühlschrank)/, '$1'],
-];
-
-/** A time span in a text ("50 min", "3–4 h"). */
-const TIME_VALUE = /\d\s?(?:min|h)\b/;
-
 interface PlanStepInput {
   phase: string;
   text: string;
   duration: string;
   note?: string;
-  /** The baking step (oven data the sheet must keep in full, B-087). */
+  /** Valentin's own wording for the sheet (B-092); else the full step text. */
+  pdf?: string;
+  /** The baking step: its times are in the text, so no duration is added. */
   bake?: boolean;
 }
 
 /**
- * The bake step keeps every clause (preheating, scoring, the times and
- * temperatures with and without lid), each shortened to lower case:
- * "einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C".
+ * The sheet line of one work-plan step (B-092): the step's `pdf` wording, else
+ * the full step text (only a leading "Entwurf:" marker and the closing full
+ * stop dropped). Never cut automatically. The duration follows after " · "
+ * unless the line already names it or the step is the bake step.
  */
-function condenseBakeStep(sentence: string): string {
-  return (
-    sentence
-      .replace(/[.\s]+$/, '')
-      // Clauses end at a semicolon or a comma (not a decimal comma like "1,5 h").
-      .split(/;\s*|,(?!\d)\s*/)
-      .map((clause) =>
-        clause
-          .trim()
-          .toLowerCase()
-          .replace(/°c\b/g, '°C')
-          // "mit deckel bei 250 °C" → "mit deckel 250 °C" (only at the clause end).
-          .replace(/ bei ([^ ]+ °C)$/, ' $1'),
-      )
-      .filter(Boolean)
-      .join(' · ')
-  );
+export function sheetLineText(step: PlanStepInput): string {
+  const text = step.pdf ?? step.text.replace(/^Entwurf:\s*/, '').replace(/\.\s*$/, '');
+  if (step.bake || !step.duration || text.includes(step.duration)) return text;
+  return `${text} · ${step.duration}`;
 }
 
-/**
- * Condenses one work-plan step to a short sheet line: the head of its text
- * (up to the first comma, full stop, semicolon or bracket), a key value
- * (percentage or temperature from the rest of the text) and its duration.
- * Placeholder text stays untouched so the TODO stays visible. The bake step
- * keeps all its clauses (condenseBakeStep).
- */
-export function condenseStep(step: PlanStepInput): string {
-  if (step.text.includes(TODO_MARKER)) return step.text;
-  const sentence = step.text.replace(/^Entwurf:\s*/, '');
-  if (step.bake) return condenseBakeStep(sentence);
-  const [head = sentence] = sentence.split(/[,.;(]/);
-  let title = head.trim().toLowerCase().replace(/°c\b/g, '°C');
-  if (title.length > MAX_HEAD_CHARS && title.includes(' und ')) {
-    title = title.slice(0, title.lastIndexOf(' und '));
-  }
-  for (const [pattern, shorthand] of SHEET_SHORTHANDS) title = title.replace(pattern, shorthand);
-  const rest = sentence.slice(head.length);
-  // Do not repeat a value the head already names ("topf 50 min bei 250 °C vorheizen").
-  const keyValue = KEY_VALUE.test(title) ? undefined : KEY_VALUE.exec(rest)?.[0];
-  const duration = TIME_VALUE.test(title) ? undefined : step.duration;
-  return [title, keyValue, duration].filter(Boolean).join(' · ');
-}
-
-/** Sheet lines of a plan: one condensed line per step, grouped by the step's phase. */
+/** Sheet lines of a plan: one line per step, grouped by the step's phase. */
 export function deriveSheetLines(steps: PlanStepInput[]): PdfLine[] {
-  return steps.map((step) => ({ part: step.phase.toLowerCase(), text: condenseStep(step) }));
+  return steps.map((step) => ({ part: step.phase.toLowerCase(), text: sheetLineText(step) }));
 }
 
 /**
- * The one tip on the sheet: the first work-plan note, else the first FAQ
- * answer that is not a placeholder, else the placeholder itself.
+ * Longest tip (with its "tipp: " prefix) that stays on one line of the
+ * 260px Rock Salt tip box (about 7.7px per character at 12px; B-092).
+ */
+export const MAX_TIP_CHARS = 32;
+/** Prefix of the tip on the sheet. */
+export const TIP_PREFIX = 'tipp: ';
+
+/**
+ * The one tip on the sheet, one line long (B-092): the first work-plan note,
+ * else the first FAQ answer that is not a placeholder, that fits on one line
+ * (MAX_TIP_CHARS); else the placeholder, so Valentin writes a short one.
  */
 export function pickTip(
   steps: PlanStepInput[],
   faq: { answer: string }[],
 ): { text: string; isPlaceholder: boolean } {
-  const note = steps.find((step) => step.note)?.note;
-  if (note) return { text: note, isPlaceholder: false };
-  const answer = faq.find((entry) => !entry.answer.includes(TODO_MARKER))?.answer;
-  if (answer) return { text: answer, isPlaceholder: false };
-  return { text: `${TODO_MARKER}: ein Tipp`, isPlaceholder: true };
+  const candidates = [
+    ...steps.flatMap((step) => (step.note ? [step.note] : [])),
+    ...faq.filter((entry) => !entry.answer.includes(TODO_MARKER)).map((entry) => entry.answer),
+  ];
+  const fitting = candidates.find((text) => TIP_PREFIX.length + text.length <= MAX_TIP_CHARS);
+  if (fitting) return { text: fitting, isPlaceholder: false };
+  return { text: `${TODO_MARKER}: ein kurzer Tipp`, isPlaceholder: true };
 }
