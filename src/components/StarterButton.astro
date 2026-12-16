@@ -56,12 +56,13 @@ const { variant = 'frame', href, code, onInk = false, class: extraClass } = Astr
   }
 
   /* Accent call to action (Final-Start hero). */
+  /* Never wraps (QA Q6): code and label stay on one line. */
   .starter-button--cta {
     display: inline-flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: baseline;
     column-gap: 18px;
-    row-gap: 8px;
+    white-space: nowrap;
     padding: 16px 22px;
     background: var(--accent);
     color: var(--paper);

@@ -1,14 +1,17 @@
 ---
 /**
  * Home "Was ich gelernt habe" (SPEC §4 item 6, Final-Start): two columns,
- * ging schief / abkürzung, fed by getLessonColumns().
+ * ging schief / abkürzung, fed by getLessonColumns(). Each question is a
+ * FaqItem accordion like on the recipe pages (Valentin round 3, B-079); the
+ * column heading names the tag, so the items omit it. All start closed.
  */
+import FaqItem from './FaqItem.astro';
 import Reveal from './Reveal.astro';
 import Tag from './Tag.astro';
-import type { FaqTag } from '../lib/recipes';
+import type { FaqEntry, FaqTag } from '../lib/recipes';
 
 interface Props {
-  columns: { tag: FaqTag; questions: string[] }[];
+  columns: { tag: FaqTag; entries: FaqEntry[] }[];
 }
 
 const { columns } = Astro.props;
@@ -19,18 +22,16 @@ const { columns } = Astro.props;
     Was ich gelernt habe
   </Reveal>
   <div class="home-lessons__columns">
-    {columns.map(({ tag, questions }) => (
+    {columns.map(({ tag, entries }) => (
       <div class="home-lessons__column">
         <h3 class="home-lessons__tag">
           <Tag label={tag} />
         </h3>
-        <ul class="home-lessons__list">
-          {questions.length > 0 ? (
-            questions.map((question) => <li class="home-lessons__item">{question}</li>)
-          ) : (
-            <li class="home-lessons__item">TODO(valentin)</li>
-          )}
-        </ul>
+        {entries.length > 0 ? (
+          entries.map((entry) => <FaqItem entry={entry} class="home-lessons__item" />)
+        ) : (
+          <p class="home-lessons__todo">TODO(valentin)</p>
+        )}
       </div>
     ))}
   </div>
@@ -63,15 +64,9 @@ const { columns } = Astro.props;
     line-height: 1;
   }
 
-  .home-lessons__list {
-    list-style: none;
-  }
-
-  .home-lessons__item {
+  .home-lessons__todo {
     padding: 12px 0;
-    border-top: var(--rule-thin) solid var(--ink);
-    font-size: 18px;
-    line-height: 1.45;
+    border-top: var(--rule) solid var(--ink);
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
@@ -94,9 +89,8 @@ const { columns } = Astro.props;
       margin: 8px 0;
     }
 
-    .home-lessons__item {
-      padding: 14px 0;
-      font-size: 16px;
+    .home-lessons__todo {
+      border-top-width: var(--rule-thin);
     }
   }
 </style>

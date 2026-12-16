@@ -232,7 +232,7 @@ test.describe('BR-01', () => {
     await second.locator('summary').focus();
     await page.keyboard.press('Enter');
     await expect(second).toHaveAttribute('open', '');
-    await expect(second.locator('.recipe-faq__plus')).toHaveCSS('transform', /matrix/);
+    await expect(second.locator('.faq-item__plus')).toHaveCSS('transform', /matrix/);
     await page.keyboard.press('Space');
     await expect(second).not.toHaveAttribute('open', '');
   });

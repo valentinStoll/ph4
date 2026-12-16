@@ -65,10 +65,10 @@ export async function getGeneralFaq(): Promise<FaqEntry[]> {
 /** "Was ich gelernt habe" tags, in column order. */
 const LESSON_TAGS: FaqTag[] = ['ging schief', 'abkürzung'];
 
-/** Home page "Was ich gelernt habe": the general questions grouped per tag. */
-export function getLessonColumns(entries: FaqEntry[]): { tag: FaqTag; questions: string[] }[] {
+/** Home page "Was ich gelernt habe": the general FAQ entries grouped per tag. */
+export function getLessonColumns(entries: FaqEntry[]): { tag: FaqTag; entries: FaqEntry[] }[] {
   return LESSON_TAGS.map((tag) => ({
     tag,
-    questions: entries.filter((entry) => entry.tag === tag).map((entry) => entry.question),
+    entries: entries.filter((entry) => entry.tag === tag),
   }));
 }

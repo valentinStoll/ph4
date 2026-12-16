@@ -210,7 +210,7 @@ test.describe('recipe /rezepte/br-01-weizenbrot/', () => {
       { name: 'PDF preview', selector: '.recipe-pdf__img', text: false },
       { name: 'PDF download', selector: '.recipe-pdf__action a.button' },
       { name: 'FAQ entries', selector: '.recipe-faq__entry', min: 2 },
-      { name: 'FAQ questions', selector: '.recipe-faq__question', min: 2 },
+      { name: 'FAQ questions', selector: '.recipe-faq .faq-item__question', min: 2 },
       { name: 'footer', selector: '.site-footer' },
       ...(mobile ? [{ name: 'parts bar', selector: '.parts-bar' }] : []),
     ]);

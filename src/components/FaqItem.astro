@@ -1,0 +1,170 @@
+---
+/**
+ * One "Was ich gelernt habe" accordion entry (SPEC §5 item 6, Final-Rezept),
+ * shared by the recipe FAQ and the home lessons so the same element looks the
+ * same everywhere (QA Q8). Native <details>: works without JS, keyboard
+ * (Enter/Space) and touch come from the browser, the expanded state is
+ * exposed to assistive tech.
+ *
+ * Summary = optional tag · question (Display 40px) · "+" that turns 45° when
+ * open. The "+" is a child span: ::after on summary is reserved for the focus
+ * corners (src/styles/focus.css). Mobile: question stays Display (smaller
+ * step), answer in body type, so both read apart (Valentin round 3, B-080).
+ * The answer fades in; there is no height animation, and the global
+ * reduced-motion rule ends the fade instantly.
+ */
+import { glueUnits } from '../lib/typography';
+import Tag from './Tag.astro';
+import type { FaqEntry } from '../lib/recipes';
+
+interface Props {
+  entry: FaqEntry;
+  /** Show the tag in the summary (recipe FAQ); off where a column heading names it (home). */
+  showTag?: boolean;
+  open?: boolean;
+  class?: string;
+}
+
+const { entry, showTag = false, open = false, class: extraClass } = Astro.props;
+---
+
+<details class:list={['faq-item', showTag && 'faq-item--tagged', extraClass]} open={open}>
+  <summary class="faq-item__summary">
+    {showTag && (
+      <span class="faq-item__tag">
+        <Tag label={entry.tag} />
+      </span>
+    )}
+    <span class="faq-item__question">{glueUnits(entry.question)}</span>
+    <span class="faq-item__plus" aria-hidden="true">
+      +
+    </span>
+  </summary>
+  <p class="faq-item__answer">{glueUnits(entry.answer)}</p>
+</details>
+
+<style>
+  .faq-item {
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .faq-item:last-of-type {
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .faq-item__summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq-item--tagged .faq-item__summary {
+    grid-template-columns: 130px minmax(0, 1fr) 40px;
+  }
+
+  .faq-item__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__tag {
+    justify-self: start;
+  }
+
+  .faq-item__question {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 40px;
+    line-height: 0.95;
+    text-transform: uppercase;
+    transition: color var(--dur-fast);
+  }
+
+  @media (hover: hover) {
+    .faq-item__summary:hover .faq-item__question {
+      color: var(--accent);
+    }
+  }
+
+  .faq-item__plus {
+    justify-self: end;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 44px;
+    line-height: 1;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .faq-item[open] .faq-item__plus {
+    transform: rotate(45deg);
+  }
+
+  .faq-item__answer {
+    max-width: 60ch;
+    margin: 0 0 20px;
+    font-size: 19px;
+    line-height: 1.5;
+    animation: faq-item-open 0.35s ease both;
+  }
+
+  /* Answer aligned under the question, past the tag column (130px + 16px gap). */
+  .faq-item--tagged .faq-item__answer {
+    margin-left: 146px;
+  }
+
+  @keyframes faq-item-open {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .faq-item {
+      border-top-width: var(--rule-thin);
+    }
+
+    .faq-item:last-of-type {
+      border-bottom-width: var(--rule-thin);
+    }
+
+    .faq-item__summary,
+    .faq-item--tagged .faq-item__summary {
+      grid-template-columns: minmax(0, 1fr) 20px;
+      grid-template-areas: 'question plus';
+      gap: 10px;
+      padding: 14px 0;
+    }
+
+    /* Final-Mobil-Rezept-Ganz: tag on the right, before the "+". */
+    .faq-item--tagged .faq-item__summary {
+      grid-template-columns: minmax(0, 1fr) auto 20px;
+      grid-template-areas: 'question tag plus';
+    }
+
+    .faq-item__tag {
+      grid-area: tag;
+    }
+
+    /* Display, a clear step above the 16px body answer (B-080). */
+    .faq-item__question {
+      grid-area: question;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .faq-item__plus {
+      grid-area: plus;
+      font-size: 24px;
+    }
+
+    .faq-item__answer,
+    .faq-item--tagged .faq-item__answer {
+      margin: 0 0 14px;
+      font-size: 16px;
+    }
+  }
+</style>

@@ -4,7 +4,8 @@
  * the left, the oven-spring loaf with dimension line and margin note on the
  * right. The loaf column spans from the viewport centre to the right edge;
  * wordmark, loaf and CTA stay above the fold at 1512×860. The note's arrow
- * tip is anchored on the ear of the loaf.
+ * tip is anchored on the ear of the loaf. Mobile portrait: text, loaf, then
+ * a smaller CTA right under the loaf (Valentin round 3, B-083).
  */
 import StarterButton from './StarterButton.astro';
 import OvenSpringLoaf from './OvenSpringLoaf.astro';
@@ -23,7 +24,7 @@ const { starter, starterHref } = Astro.props;
 <section class="home-intro" aria-label="Einleitung" data-home-section="intro">
   <div class="home-intro__text">
     <p class="home-intro__lead">TODO(valentin): kurzer Einleitungstext.</p>
-    <StarterButton variant="cta" code={starter.code} href={starterHref}>
+    <StarterButton variant="cta" code={starter.code} href={starterHref} class="home-intro__cta">
       Zuerst: Starter füttern
     </StarterButton>
   </div>
@@ -130,6 +131,32 @@ const { starter, starterHref } = Astro.props;
       font-size: 18px;
     }
 
+    /* Portrait: the CTA follows the loaf (B-083). The text block dissolves
+     * into the grid so the CTA can be ordered after the figure. */
+    .home-intro__text {
+      display: contents;
+    }
+
+    .home-intro :global(.home-intro__cta) {
+      order: 1;
+      justify-self: start;
+      align-items: center;
+      column-gap: 12px;
+      min-height: 44px;
+      /* The figure's bottom padding ends just under the dimension label:
+       * replace the grid gap by a small one so the CTA sits close under it. */
+      margin-top: calc(10px - var(--space-m));
+      padding: 10px 14px;
+    }
+
+    .home-intro :global(.home-intro__cta .starter-button__code) {
+      font-size: 13px;
+    }
+
+    .home-intro :global(.home-intro__cta .starter-button__label) {
+      font-size: 22px;
+    }
+
     .home-intro__loaf {
       padding-top: 72px;
     }
@@ -159,8 +186,25 @@ const { starter, starterHref } = Astro.props;
       padding-top: 0;
     }
 
+    /* Landscape keeps the CTA under the text, in the hero size (B-053). */
     .home-intro__text {
+      display: flex;
       gap: 20px;
+    }
+
+    .home-intro :global(.home-intro__cta) {
+      order: 0;
+      min-height: 0;
+      margin-top: 0;
+      padding: 16px 22px;
+    }
+
+    .home-intro :global(.home-intro__cta .starter-button__code) {
+      font-size: 16px;
+    }
+
+    .home-intro :global(.home-intro__cta .starter-button__label) {
+      font-size: 30px;
     }
 
     .home-intro__lead {

@@ -1,18 +1,14 @@
 ---
 /**
  * "Was ich gelernt habe" accordion (SPEC §5 item 6, Final-Rezept): one
- * <details> per FAQ entry; summary = tag · question (Display 40px) · "+"
- * that turns 45° when open. The "+" is a child span: ::after on summary is
- * reserved for the focus corners (src/styles/focus.css).
- * Mobile (Final-Mobil-Rezept-Ganz): question in body type, tag on the right.
+ * FaqItem (<details>) per FAQ entry with its tag; the first one starts open.
  * Only recipe-specific questions live here; general ones live once on the home
  * page, a link below the list leads there (SPEC §9).
  */
 import type { FaqEntry } from '../lib/recipes';
-import { glueUnits } from '../lib/typography';
 import { withBase } from '../lib/url';
+import FaqItem from './FaqItem.astro';
 import Reveal from './Reveal.astro';
-import Tag from './Tag.astro';
 
 interface Props {
   entries: FaqEntry[];
@@ -28,18 +24,7 @@ const { entries } = Astro.props;
     </Reveal>
   </div>
   {entries.map((entry, index) => (
-    <details class="recipe-faq__entry" open={index === 0}>
-      <summary class="recipe-faq__summary">
-        <span class="recipe-faq__tag">
-          <Tag label={entry.tag} />
-        </span>
-        <span class="recipe-faq__question">{glueUnits(entry.question)}</span>
-        <span class="recipe-faq__plus" aria-hidden="true">
-          +
-        </span>
-      </summary>
-      <p class="recipe-faq__answer">{glueUnits(entry.answer)}</p>
-    </details>
+    <FaqItem entry={entry} showTag open={index === 0} class="recipe-faq__entry" />
   ))}
   <p class="recipe-faq__more">
     <a href={`${withBase('/')}#gelernt`}>Allgemeine Fragen</a> zu Teig, Starter und Ofen stehen auf
@@ -64,60 +49,6 @@ const { entries } = Astro.props;
     text-transform: uppercase;
   }
 
-  .recipe-faq__entry {
-    border-top: var(--rule) solid var(--ink);
-  }
-
-  .recipe-faq__entry:last-of-type {
-    border-bottom: var(--rule) solid var(--ink);
-  }
-
-  .recipe-faq__summary {
-    display: grid;
-    grid-template-columns: 130px minmax(0, 1fr) 40px;
-    align-items: center;
-    gap: 16px;
-    padding: 16px 0;
-    list-style: none;
-    cursor: pointer;
-  }
-
-  .recipe-faq__summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .recipe-faq__tag {
-    justify-self: start;
-  }
-
-  .recipe-faq__question {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 40px;
-    line-height: 0.95;
-    text-transform: uppercase;
-    transition: color var(--dur-fast);
-  }
-
-  @media (hover: hover) {
-    .recipe-faq__summary:hover .recipe-faq__question {
-      color: var(--accent);
-    }
-  }
-
-  .recipe-faq__plus {
-    justify-self: end;
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 44px;
-    line-height: 1;
-    transition: transform 0.3s var(--ease);
-  }
-
-  .recipe-faq__entry[open] .recipe-faq__plus {
-    transform: rotate(45deg);
-  }
-
   .recipe-faq__more {
     margin-top: 20px;
     font-size: 17px;
@@ -129,21 +60,6 @@ const { entries } = Astro.props;
     text-underline-offset: 3px;
   }
 
-  .recipe-faq__answer {
-    max-width: 60ch;
-    margin: 0 0 20px 146px;
-    font-size: 19px;
-    line-height: 1.5;
-    animation: recipe-faq-open 0.35s ease both;
-  }
-
-  @keyframes recipe-faq-open {
-    from {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-  }
-
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .recipe-faq__head {
       display: block;
@@ -152,44 +68,6 @@ const { entries } = Astro.props;
 
     .recipe-faq :global(.recipe-faq__heading) {
       font-size: 34px;
-    }
-
-    .recipe-faq__entry {
-      border-top-width: var(--rule-thin);
-    }
-
-    .recipe-faq__entry:last-of-type {
-      border-bottom-width: var(--rule-thin);
-    }
-
-    .recipe-faq__summary {
-      grid-template-columns: minmax(0, 1fr) auto 20px;
-      grid-template-areas: 'question tag plus';
-      gap: 10px;
-      padding: 14px 0;
-    }
-
-    .recipe-faq__tag {
-      grid-area: tag;
-    }
-
-    .recipe-faq__question {
-      grid-area: question;
-      font-family: var(--font-body);
-      font-weight: 400;
-      font-size: 16px;
-      line-height: 1.45;
-      text-transform: none;
-    }
-
-    .recipe-faq__plus {
-      grid-area: plus;
-      font-size: 24px;
-    }
-
-    .recipe-faq__answer {
-      margin: 0 0 14px;
-      font-size: 16px;
     }
   }
 </style>
