@@ -1,0 +1,45 @@
+---
+/**
+ * One headed section of a legal page (Impressum, Datenschutz). The body is a
+ * slot; until Valentin supplies the real text it holds a TODO(valentin) line.
+ */
+interface Props {
+  title: string;
+  id: string;
+}
+
+const { title, id } = Astro.props;
+---
+
+<section class="legal-section" aria-labelledby={id}>
+  <h2 id={id} class="legal-section__title">{title}</h2>
+  <div class="legal-section__body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .legal-section {
+    padding-top: var(--space-s);
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .legal-section__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 30px;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .legal-section__body {
+    max-width: 62ch;
+    margin-top: var(--space-xs);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .legal-section__body :global(p + p) {
+    margin-top: var(--space-xs);
+  }
+</style>

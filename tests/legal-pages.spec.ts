@@ -1,0 +1,89 @@
+import AxeBuilder from '@axe-core/playwright';
+import { readFileSync } from 'node:fs';
+import { test, expect } from './fixtures';
+import { basePath } from '../scripts/serve-dist.mjs';
+
+// Task 4.3: 404, Impressum, Datenschutz. Legal texts are TODO(valentin)
+// placeholders; the markers must stay until Valentin fills them in.
+const BASE = basePath();
+const NOT_FOUND = `${BASE}404.html`;
+const LEGAL = [
+  { path: `${BASE}impressum/`, title: 'Impressum · pH4', h1: 'Impressum' },
+  { path: `${BASE}datenschutz/`, title: 'Datenschutz · pH4', h1: 'Datenschutz' },
+];
+
+test('404 shows heading, text and a button to the recipes, and is noindex', async ({ page }) => {
+  await page.goto(NOT_FOUND);
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('h1')).toHaveText('Diese Seite ist nicht aufgegangen.');
+  await expect(page.locator('.not-found__code')).toHaveText('404');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  const button = page.getByRole('link', { name: 'Zu allen Rezepten' });
+  await expect(button).toHaveAttribute('href', `${BASE}#rezepte`);
+  await button.click();
+  await expect(page).toHaveURL(new RegExp(`${BASE}#rezepte$`));
+  await expect(page.locator('h1')).not.toHaveText('Diese Seite ist nicht aufgegangen.');
+});
+
+test('404 loaf is flattened, faded and static', async ({ page }) => {
+  await page.goto(NOT_FOUND);
+  const loaf = page.locator('.not-found__loaf');
+  await expect(loaf).toHaveCSS('animation-name', 'none');
+  await expect(loaf).toHaveCSS('opacity', '0.5');
+  const transform = await loaf.evaluate((el) => getComputedStyle(el).transform);
+  expect(transform).toBe('matrix(1, 0, 0, 0.45, 0, 0)');
+});
+
+test('unknown path is answered with the 404 page', async ({ page }) => {
+  const response = await page.goto(`${BASE}gibt-es-nicht/`);
+  expect(response?.status()).toBe(404);
+  await expect(page.locator('h1')).toHaveText('Diese Seite ist nicht aufgegangen.');
+});
+
+for (const { path, title, h1 } of LEGAL) {
+  test(`${path} renders structure with TODO placeholders only`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('h1')).toContainText(h1);
+    const sections = page.locator('.legal-section');
+    expect(await sections.count()).toBeGreaterThanOrEqual(3);
+    for (const body of await sections.locator('.legal-section__body').allTextContents()) {
+      expect(body).toContain('TODO(valentin)');
+    }
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  });
+
+  test(`${path} has no accessibility violations`, async ({ page }) => {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations).toEqual([]);
+  });
+}
+
+test('404 has no accessibility violations', async ({ page }) => {
+  await page.goto(NOT_FOUND);
+  await page.evaluate(() => document.fonts.ready);
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test('footer links resolve to the legal pages', async ({ page }) => {
+  await page.goto(BASE);
+  for (const [name, path, h1] of [
+    ['impressum', `${BASE}impressum/`, 'Impressum'],
+    ['datenschutz', `${BASE}datenschutz/`, 'Datenschutz'],
+  ]) {
+    await page.goto(BASE);
+    await page.getByRole('navigation', { name: 'Rechtliches und Quellcode' }).getByRole('link', { name }).click();
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+    await expect(page.locator('h1')).toContainText(h1);
+  }
+});
+
+test('legal pages are in the sitemap source, 404 is not', () => {
+  const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
+  expect(sitemap).toContain('/impressum/');
+  expect(sitemap).toContain('/datenschutz/');
+  expect(sitemap).not.toContain('404');
+});

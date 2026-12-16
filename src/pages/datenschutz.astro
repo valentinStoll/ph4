@@ -1,0 +1,46 @@
+---
+/**
+ * Datenschutz (SPEC §9: no trackers, self-hosted fonts, so a minimal text).
+ * Structure only; every content line is a TODO(valentin) placeholder and
+ * needs a legal check before publishing.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import LegalSection from '../components/LegalSection.astro';
+---
+
+<BaseLayout title="Datenschutz" description="Datenschutzerklärung von pH4.">
+  <div class="page legal-page">
+    <PageHero
+      code="DSGVO"
+      title="Datenschutz"
+      subtitle="Wie diese Seite mit Daten umgeht."
+      titleId="datenschutz-title"
+    />
+    <div class="legal-page__sections">
+      <LegalSection id="verantwortlicher" title="Verantwortlicher">
+        <p>TODO(valentin): Name und Kontaktdaten wie im Impressum.</p>
+      </LegalSection>
+      <LegalSection id="hosting" title="Hosting und Server-Logfiles">
+        <p>TODO(valentin): Angaben zum Hosting-Anbieter und zu dessen Logfiles ergänzen.</p>
+      </LegalSection>
+      <LegalSection id="tracking" title="Cookies, Tracking und Schriften">
+        <p>
+          TODO(valentin): Aussage zu Cookies und Tracking sowie zu lokal eingebundenen Schriften
+          prüfen und formulieren.
+        </p>
+      </LegalSection>
+      <LegalSection id="rechte" title="Deine Rechte">
+        <p>TODO(valentin): Betroffenenrechte und Beschwerderecht bei der Aufsichtsbehörde ergänzen.</p>
+      </LegalSection>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal-page__sections {
+    display: grid;
+    gap: var(--space-l);
+    padding-bottom: var(--space-xl);
+  }
+</style>

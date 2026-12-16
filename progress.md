@@ -29,7 +29,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 ## Phase 4
 - [x] 4.1 Recipe PDF
 - [x] 4.2 Favicons and OG images
-- [ ] 4.3 404, Impressum, Datenschutz
+- [x] 4.3 404, Impressum, Datenschutz
 - [ ] 4.4 GitHub Pages workflow
 ## Phase 5
 - [ ] 5.0 Usability audit
@@ -213,6 +213,10 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 4.2: Favicon artwork (variant i): concrete tile, ink stencil "PH4" (uppercase like the wordmark, 56 % of the tile), stippled loaf inside the tile (left/right 6 %, top 22 %, opacity .45). 16/32/48 ICO (PNG entries), 180 apple-touch and 512 `icon-512.png` are downscaled from one 512 render. `favicon.svg` carries the same artwork on a flat concrete tone (no texture): loaf as embedded 160 px palette PNG, latin-900 font embedded as base64 (~27 kb).
 - 4.2: OG images are PNG (not AVIF/WebP) because link-preview crawlers need PNG/JPEG. The round loaf not fitting the Toast card is a known SPEC issue and was not addressed.
 - 4.2: OG meta lines wrap inside the left column (max 520px, loaf is right 46 %); a wrapped line starts with the "·" separator instead of ending on it. build-icons fails if the measured text (Range rect / scrollWidth) is wider than the column or within 24px of the loaf.
+- 4.3: 404 follows Klein-404 variant b with the mockup texts ("Passiert mir auch manchmal. Alle Rezepte, die funktionieren, findest du auf der Startseite." is mockup copy, confirm wording). Built as `dist/404.html`; button goes to `withBase('/#rezepte')`. Loaf is the last OvenSpringLoaf frame with animation off, scaleY(.45), opacity .5 (static, so reduced motion needs no special case). 404 is `noindex`; it is not in the sitemap (Astro excludes 404 by itself).
+- 4.3: Impressum and Datenschutz are indexable (SPEC defines nothing), structure only: headings per § 5 DDG / DSGVO topics, every body is a `TODO(valentin)` line. New component `LegalSection`. Heading choices (Anbieter, Kontakt, Verantwortlich für den Inhalt, Haftung; Verantwortlicher, Hosting, Cookies/Tracking/Schriften, Rechte) are conservative guesses; no legal claims written.
+- 4.3: `/404.html` is not discovered by `discoverRoutes` (not an index.html), so the generic smoke test skips it; `tests/legal-pages.spec.ts` covers it.
+- 4.3: On mobile the 404 loaf leaves its absolute bottom-right spot and flows as a full-width static block below the button (no mobile 404 mockup). Noindex pages (404, test pages) emit no canonical link and no og:url.
 
 ## Blocked
 (task, reason, what was tried)
@@ -233,3 +237,4 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 3.1b2: crumb caption is built from data ("krume · <title>", lowercase via CSS); `SITE_NOTES.crumbCaption` removed.
 - Home hover photo: to never cover any text it now fits inside its row (about 169×129 px at 1512 instead of 280 px) and the row's plan/duration fade out while hovered. A slightly larger photo (~190 px) would be possible by also using the row padding. Is the smaller photo OK?
 - Starter timing: the jar rows (from the mockup) say "verdoppelt" at 4–6 h, your raw notes say about 3–4 h after a 1:1:1 feeding. The drafted text now says 3–4 h. Which is right for your starter? (Then the jar row should match.)
+- 404 / Impressum / Datenschutz: the 404 text is copied from the approved mockup (variant b); all legal texts are TODO(valentin) placeholders. Please supply name, address, contact (Impressum § 5 DDG) and review the Datenschutz structure (hosting provider, cookies/fonts statement).

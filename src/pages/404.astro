@@ -1,0 +1,84 @@
+---
+/**
+ * 404 (SPEC §9, Klein-404 variant b): stencil "404", heading, short text,
+ * button to the recipes, a flattened faded loaf. Built as dist/404.html, which
+ * GitHub Pages serves for unknown paths; all links and assets go through
+ * withBase. The loaf is the last OvenSpringLoaf frame, static and squashed.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import OvenSpringLoaf from '../components/OvenSpringLoaf.astro';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout
+  title="Seite nicht gefunden"
+  description="Diese Seite gibt es nicht."
+  noindex
+>
+  <div class="page not-found">
+    <section class="not-found__text" aria-labelledby="not-found-title">
+      <p class="not-found__code t-stencil">404</p>
+      <h1 id="not-found-title" class="not-found__title">Diese Seite ist nicht aufgegangen.</h1>
+      {/* TODO(valentin): confirm wording (copied from the approved 404 mockup, variant b). */}
+      <p class="not-found__lead">
+        Passiert mir auch manchmal. Alle Rezepte, die funktionieren, findest du auf der Startseite.
+      </p>
+      <Button href={withBase('/#rezepte')} size="small">Zu allen Rezepten</Button>
+    </section>
+    <OvenSpringLoaf decorative class="not-found__loaf" />
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found {
+    position: relative;
+    min-height: min(60vh, 520px);
+    padding-block: var(--space-m) var(--space-l);
+  }
+
+  .not-found__code {
+    font-size: clamp(96px, min(14vw, 20vh), 190px);
+    line-height: 0.8;
+  }
+
+  .not-found__title {
+    max-width: 14ch;
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(40px, min(6vw, 8vh), 72px);
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .not-found__lead {
+    max-width: 34ch;
+    margin: var(--space-xs) 0 var(--space-s);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  /* Flattened, faded loaf (Klein-404: scaleY .45, opacity .5), bottom right. */
+  .not-found :global(.oven-spring-loaf.not-found__loaf) {
+    position: absolute;
+    right: 0;
+    bottom: var(--space-l);
+    width: min(40%, 520px);
+    animation: none;
+    background-position: 0 100%;
+    opacity: 0.5;
+    transform: scaleY(0.45);
+    transform-origin: bottom;
+    pointer-events: none;
+  }
+
+  @media (max-width: 767px) {
+    .not-found :global(.oven-spring-loaf.not-found__loaf) {
+      position: static;
+      width: 100%;
+      /* Pull the squashed loaf up into the empty top of its layout box. */
+      margin-top: calc(var(--space-s) - 0.35 * (100vw - 2 * var(--page-margin)));
+    }
+  }
+</style>
