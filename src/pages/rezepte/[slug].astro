@@ -343,14 +343,11 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
 
     /* Sheet mode: the list lives in the bottom sheet; the Schriftfeld stays
      * stacked and takes over the top rule. */
-    :global(html.js) .recipe[data-parts-sheet='on'] :global(.recipe-aside__parts) {
+    .recipe[data-parts-sheet='on'] :global(.recipe-aside__parts) {
       display: none;
     }
 
-    :global(html.js)
-      .recipe[data-parts-sheet='on']
-      .recipe-aside
-      :global(.recipe-aside__title-block) {
+    .recipe[data-parts-sheet='on'] .recipe-aside :global(.recipe-aside__title-block) {
       border-top: var(--rule) solid var(--ink);
     }
 

@@ -51,7 +51,8 @@ test('every interactive element shows accent focus when tabbed to', async ({ pag
     expect(indicator, `focus after Tab #${index + 1}`).not.toBeNull();
     if (!indicator) continue;
     const label = `${indicator.tag} "${indicator.text}"`;
-    seen.push(label);
+    // Index keeps same-named elements apart (header and footer wordmark).
+    seen.push(`${label} #${index}`);
 
     const hasCorners =
       indicator.cornerContent !== 'none' &&

@@ -1,8 +1,8 @@
 /**
  * MorphNav (SPEC §3, reference Motion4-Navigation b / Motion6-Nav-Ausloeser c).
  *
- * A fixed pill top centre ("pH4" + "rezepte +") that morphs into a panel with
- * the recipe list and a photo preview. While open the frame is a modal dialog
+ * A fixed pill top centre (wordmark link "pH4" to home + "rezepte +" button) that morphs into a panel with
+ * the list of links. While open the frame is a modal dialog
  * (focus trapped, Esc closes and returns focus to the pill). The pill hides on
  * scroll down and returns on scroll up, never while open or focused.
  *
@@ -23,26 +23,16 @@ import {
 } from 'react';
 import { REDUCED_MOTION_QUERY } from '../lib/pageInit';
 
-/** Pre-rendered preview photo (astro:assets URLs, 1x/2x). */
-export interface NavPreviewPhoto {
-  avifSrcset: string;
-  webpSrc: string;
-  webpSrcset: string;
-  width: number;
-  height: number;
-}
-
 export interface NavEntry {
   code: string;
   title: string;
   href: string;
-  /** Short mono caption under the preview, e.g. "Über Nacht · ca. 24 h". */
-  previewCaption: string;
-  photo?: NavPreviewPhoto;
 }
 
 interface MorphNavProps {
   entries: NavEntry[];
+  /** Target of the "pH4" wordmark link (home page). */
+  homeHref: string;
 }
 
 /** closed → opening → open → closing → closed */
@@ -68,9 +58,10 @@ function focusableElementsIn(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
 }
 
-export default function MorphNav({ entries }: MorphNavProps) {
+export default function MorphNav({ entries, homeHref }: MorphNavProps) {
   const panelId = useId();
   const frameRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closedSizeRef = useRef<FrameSize | null>(null);
@@ -84,11 +75,6 @@ export default function MorphNav({ entries }: MorphNavProps) {
   const [phase, setPhase] = useState<MorphPhase>('closed');
   const [scrolledAway, setScrolledAway] = useState(false);
   const [focusInside, setFocusInside] = useState(false);
-  const firstPhotoIndex = Math.max(
-    0,
-    entries.findIndex((entry) => entry.photo),
-  );
-  const [previewIndex, setPreviewIndex] = useState(firstPhotoIndex);
 
   const isOpen = phase === 'opening' || phase === 'open';
   const panelMounted = phase !== 'closed';
@@ -161,14 +147,12 @@ export default function MorphNav({ entries }: MorphNavProps) {
     if (phase !== 'opening') return;
     const frame = frameRef.current;
     const panel = panelRef.current;
-    const toggle = toggleRef.current;
-    if (!frame || !panel || !toggle) return;
+    const bar = barRef.current;
+    if (!frame || !panel || !bar) return;
     if (focusPanelRef.current) {
       focusPanelRef.current = false;
       focusableElementsIn(panel)[0]?.focus({ preventScroll: true });
     }
-    // Open on a photo, not on the focused first entry (the starter has none).
-    setPreviewIndex(firstPhotoIndex);
     if (prefersReducedMotion()) {
       setPhase('open');
       return;
@@ -177,7 +161,7 @@ export default function MorphNav({ entries }: MorphNavProps) {
     const borders = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
     const target = {
       width: panel.offsetWidth + parseFloat(style.borderLeftWidth) * 2,
-      height: toggle.offsetHeight + panel.offsetHeight + borders,
+      height: bar.offsetHeight + panel.offsetHeight + borders,
     };
     // Start from the size measured in open(), before the panel was mounted.
     const start = morphStartRef.current;
@@ -186,7 +170,7 @@ export default function MorphNav({ entries }: MorphNavProps) {
       frame.style.height = `${start.height}px`;
     }
     morphTo(target, () => setPhase('open'));
-  }, [phase, morphTo, firstPhotoIndex]);
+  }, [phase, morphTo]);
 
   useEffect(() => () => cancelMorphRef.current?.(), []);
 
@@ -260,8 +244,6 @@ export default function MorphNav({ entries }: MorphNavProps) {
     }
   };
 
-  const preview = entries[previewIndex];
-
   return (
     <div className={`morph-nav${pillHidden ? ' morph-nav--hidden' : ''}`}>
       <div
@@ -274,66 +256,37 @@ export default function MorphNav({ entries }: MorphNavProps) {
         onFocus={onFrameFocus}
         onBlur={onFrameBlur}
       >
-        <button
-          ref={toggleRef}
-          type="button"
-          className="morph-nav__toggle"
-          aria-expanded={isOpen}
-          aria-controls={panelId}
-          data-morph-nav-toggle
-          onClick={() => (isOpen ? close(true) : open())}
-        >
-          <span className="morph-nav__wordmark t-stencil">pH4</span>
-          <span className="morph-nav__label t-mono">
+        <div ref={barRef} className="morph-nav__bar">
+          <a
+            className="morph-nav__wordmark t-stencil"
+            href={homeHref}
+            aria-label="pH4, zur Startseite"
+          >
+            pH4
+          </a>
+          <button
+            ref={toggleRef}
+            type="button"
+            className="morph-nav__toggle t-mono"
+            aria-expanded={isOpen}
+            aria-controls={panelId}
+            data-morph-nav-toggle
+            onClick={() => (isOpen ? close(true) : open())}
+          >
             {isOpen ? 'schließen' : 'rezepte'} <span aria-hidden="true">{isOpen ? '×' : '+'}</span>
-          </span>
-        </button>
+          </button>
+        </div>
         {panelMounted && (
           <div ref={panelRef} id={panelId} className="morph-nav__panel" inert={phase === 'closing'}>
             <ul className="morph-nav__list">
-              {entries.map((entry, index) => (
+              {entries.map((entry) => (
                 <li key={entry.code}>
-                  <a
-                    className="morph-nav__link t-display"
-                    href={entry.href}
-                    onMouseEnter={() => setPreviewIndex(index)}
-                    onFocus={() => setPreviewIndex(index)}
-                  >
+                  <a className="morph-nav__link t-display" href={entry.href}>
                     {entry.title}
                   </a>
                 </li>
               ))}
             </ul>
-            <figure className="morph-nav__preview" aria-hidden="true">
-              <div className="morph-nav__photo">
-                {entries.map(
-                  (entry, index) =>
-                    entry.photo && (
-                      <picture
-                        key={entry.code}
-                        className={
-                          index === previewIndex ? 'morph-nav__picture--active' : undefined
-                        }
-                      >
-                        <source type="image/avif" srcSet={entry.photo.avifSrcset} />
-                        <img
-                          src={entry.photo.webpSrc}
-                          srcSet={entry.photo.webpSrcset}
-                          width={entry.photo.width}
-                          height={entry.photo.height}
-                          alt=""
-                          decoding="async"
-                        />
-                      </picture>
-                    ),
-                )}
-              </div>
-              {preview && (
-                <figcaption className="morph-nav__caption t-mono">
-                  <span className="morph-nav__code">{preview.code}</span> · {preview.previewCaption}
-                </figcaption>
-              )}
-            </figure>
           </div>
         )}
       </div>

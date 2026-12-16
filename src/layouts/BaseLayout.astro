@@ -38,15 +38,12 @@ const ogImageUrl = absoluteUrl(ogImage, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Before first paint: flags scripting (`js` class gates the mobile parts
-         bar, re-added after View Transitions swaps in src/lib/pageInit.ts) and
-         arms the reveal start state, only when motion is allowed
+    <!-- Before first paint: arms the reveal start state, only when motion is allowed
          (src/lib/reveal.ts). Failsafe: if the reveal module never ran, disarm
          so headings cannot stay hidden. -->
     <script is:inline>
       (function () {
         var root = document.documentElement;
-        root.classList.add('js');
         if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
         root.classList.add('reveal-armed');
         setTimeout(function () {
@@ -54,6 +51,26 @@ const ogImageUrl = absoluteUrl(ogImage, Astro.site);
         }, 4000);
       })();
     </script>
+    <!-- No JS: the mobile parts bar cannot open its sheet, so show the stacked
+         list instead (the bar and its hiding rules are plain CSS otherwise). -->
+    <noscript>
+      <style>
+        @media (max-width: 767px) {
+          [data-parts-sheet='on'] .parts-bar {
+            display: none !important;
+          }
+          [data-parts-sheet='on'] .recipe-aside__parts {
+            display: block !important;
+          }
+          [data-parts-sheet='on'] .recipe-aside__title-block {
+            border-top: 0 !important;
+          }
+          body:has([data-parts-sheet='on']) {
+            padding-bottom: 0 !important;
+          }
+        }
+      </style>
+    </noscript>
     <ClientRouter />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -96,11 +113,6 @@ const ogImageUrl = absoluteUrl(ogImage, Astro.site);
 
 <script>
   import '../lib/pageWipe';
-
-  // The swap replaces <html>'s attributes: flag scripting again for the new page.
-  document.addEventListener('astro:after-swap', () => {
-    document.documentElement.classList.add('js');
-  });
 </script>
 
 <style>

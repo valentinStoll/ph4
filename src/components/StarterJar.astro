@@ -10,6 +10,9 @@
  * - The inline script animates every `[data-starter-jar]` and pauses while
  *   it is offscreen or the tab is hidden.
  *
+ * `artOnly` renders just the jar (no note, stages or text), e.g. on the ink
+ * starter box of the mobile home page; the colour then follows `currentColor`.
+ *
  * Slots: default (heading + text above the rows), `note` (MarginNote under
  * the jar), `actions` (button below the rows).
  */
@@ -25,20 +28,22 @@ interface Stage {
 interface Props {
   /** Exactly three stages: fed, doubled, falling (starter `jarStages`). */
   stages: Stage[];
+  /** Jar only: no note, rhythm rows or slots. */
+  artOnly?: boolean;
   class?: string;
 }
 
-const { stages, class: extraClass } = Astro.props;
+const { stages, artOnly = false, class: extraClass } = Astro.props;
 if (stages.length !== JAR_STAGE_COUNT) {
   throw new Error(`StarterJar needs ${JAR_STAGE_COUNT} stages, got ${stages.length}`);
 }
 
 const frame = renderJarFrame(JAR_STATIC_TICK);
-const hasNote = Astro.slots.has('note');
+const hasNote = !artOnly && Astro.slots.has('note');
 ---
 
 <div
-  class:list={['starter-jar', extraClass]}
+  class:list={['starter-jar', artOnly && 'starter-jar--art-only', extraClass]}
   data-starter-jar
   data-stage={frame.stage}
   data-level={frame.level.toFixed(2)}
@@ -57,18 +62,20 @@ const hasNote = Astro.slots.has('note');
     )}
   </figure>
 
-  <div class="starter-jar__text">
-    <slot />
-    <ol class="starter-jar__stages">
-      {stages.map((stage, index) => (
-        <li class="starter-jar__stage" data-stage-index={index}>
-          <span class="starter-jar__time">{stage.time}</span>
-          <span class="starter-jar__label">{stage.label}</span>
-        </li>
-      ))}
-    </ol>
-    <slot name="actions" />
-  </div>
+  {!artOnly && (
+    <div class="starter-jar__text">
+      <slot />
+      <ol class="starter-jar__stages">
+        {stages.map((stage, index) => (
+          <li class="starter-jar__stage" data-stage-index={index}>
+            <span class="starter-jar__time">{stage.time}</span>
+            <span class="starter-jar__label">{stage.label}</span>
+          </li>
+        ))}
+      </ol>
+      <slot name="actions" />
+    </div>
+  )}
 </div>
 
 <script>
@@ -168,6 +175,14 @@ const hasNote = Astro.slots.has('note');
     line-height: 1.1;
     color: var(--ink);
     white-space: pre;
+  }
+
+  .starter-jar--art-only {
+    display: block;
+  }
+
+  .starter-jar--art-only .starter-jar__art {
+    color: inherit;
   }
 
   /* Typography and arrow come from MarginNote; only the placement here. */

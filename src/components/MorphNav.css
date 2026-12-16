@@ -8,8 +8,8 @@
   --morph-top: 20px;
   --morph-pill-height: 44px;
   --morph-border: var(--rule);
-  /* Open panel: Motion4 fills its column; capped for wide screens. */
-  --morph-open-width: min(760px, 100vw - 2 * var(--page-margin));
+  /* Open panel: link list only, one column. */
+  --morph-open-width: min(420px, 100vw - 2 * var(--page-margin));
 
   /* In-flow spacer so page content starts below the fixed pill. */
   height: calc(2 * var(--morph-top) + var(--morph-pill-height));
@@ -57,32 +57,38 @@
   width: var(--morph-open-width);
 }
 
-.morph-nav__toggle {
+.morph-nav__bar {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  gap: 18px;
   flex: none;
   width: 100%;
   height: calc(var(--morph-pill-height) - 2 * var(--morph-border));
-  padding: 0 16px;
   white-space: nowrap;
+}
+
+/* Two separate interactive elements that together fill the whole bar, so the
+   pill padding is part of their tap targets (WCAG 2.5.8). */
+.morph-nav__wordmark,
+.morph-nav__toggle {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
 }
 
 .morph-nav__wordmark {
   font-size: 22px;
   line-height: 1;
+  text-decoration: none;
 }
 
-.morph-nav__label {
+.morph-nav__toggle {
+  gap: 0.6em;
   font-size: 10px;
   line-height: 1;
 }
 
 .morph-nav__panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
-  gap: 20px;
   flex: none;
   width: calc(var(--morph-open-width) - 2 * var(--morph-border));
   /* Stay inside the viewport; the list scrolls if it is longer. */
@@ -120,48 +126,9 @@
   }
 }
 
-.morph-nav__preview {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.morph-nav__photo {
-  display: grid;
-  aspect-ratio: 4 / 3;
-  border: var(--rule-thin) solid var(--ink);
-  background: var(--concrete);
-}
-
-/* All previews stacked in one cell; the active one fades in. */
-.morph-nav__photo picture {
-  grid-area: 1 / 1;
-  opacity: 0;
-  transition: opacity var(--dur-fast);
-}
-
-.morph-nav__photo .morph-nav__picture--active {
-  opacity: 1;
-}
-
-.morph-nav__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.morph-nav__caption {
-  font-size: 10px;
-  line-height: 1.5;
-}
-
-.morph-nav__code {
-  white-space: nowrap;
-}
-
 @media (max-width: 767px) {
+  .morph-nav__wordmark,
   .morph-nav__toggle {
-    gap: 14px;
     padding: 0 14px;
   }
 
@@ -169,26 +136,19 @@
     font-size: 18px;
   }
 
-  .morph-nav__label {
+  .morph-nav__toggle {
     font-size: 9px;
   }
 
-  /* No hover on touch and no room: list only (preview hidden). */
   .morph-nav__panel {
-    grid-template-columns: minmax(0, 1fr);
     padding: 10px 14px 14px;
-  }
-
-  .morph-nav__preview {
-    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .morph-nav,
   .morph-nav__frame--morphing,
-  .morph-nav__link,
-  .morph-nav__photo picture {
+  .morph-nav__link {
     transition: none;
   }
 }

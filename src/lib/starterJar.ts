@@ -101,14 +101,3 @@ export function renderJarFrame(tick: number): JarFrame {
   const stage = phase < 0.15 ? 0 : phase < 0.75 ? 1 : 2;
   return { art: lines.join('\n'), stage, level };
 }
-
-/** Small static jar for the compact mobile starter box (Final-Mobil-Start). */
-export const COMPACT_JAR = [
-  '   .-------.',
-  '   |       |',
-  '   |~~~~~~~|',
-  '   |::.:.::|',
-  '   |:.::.::|',
-  '   |::::.::|',
-  "   '-------'",
-].join('\n');

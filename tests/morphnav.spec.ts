@@ -6,6 +6,7 @@ import { basePath } from '../scripts/serve-dist.mjs';
 // MorphNav (task 2.1) on a page that uses BaseLayout.
 const PAGE = `${basePath()}test/components/`;
 const TOGGLE = '[data-morph-nav-toggle]';
+const WORDMARK = '.morph-nav__wordmark';
 const FRAME = '.morph-nav__frame';
 const DIALOG = '[role="dialog"][aria-modal="true"]';
 const PANEL_LINKS = `${DIALOG} .morph-nav__link`;
@@ -16,7 +17,8 @@ const MID_CLOSE_MS = 150;
 
 async function openWithKeyboard(page: Page) {
   await page.keyboard.press('Tab'); // skip link
-  await page.keyboard.press('Tab'); // pill
+  await page.keyboard.press('Tab'); // wordmark link
+  await page.keyboard.press('Tab'); // toggle
   await expect(page.locator(TOGGLE)).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator(FRAME)).toHaveClass(OPEN);
@@ -37,9 +39,11 @@ test.beforeEach(async ({ page }) => {
   await waitForHydration(page);
 });
 
-test('skip link comes first, then the pill', async ({ page }) => {
+test('skip link comes first, then the wordmark link, then the toggle', async ({ page }) => {
   await page.keyboard.press('Tab');
   await expect(page.locator('.skip-link')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator(WORDMARK)).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.locator(TOGGLE)).toBeFocused();
   await expect(page.locator(TOGGLE)).toHaveAttribute('aria-expanded', 'false');
@@ -58,21 +62,27 @@ test('keyboard only: open, trap focus, Esc closes and returns focus', async ({ p
   const linkCount = await links.count();
   expect(linkCount).toBeGreaterThanOrEqual(2);
   await expect(links.first()).toBeFocused();
-  await expect(links.first()).toHaveAttribute('href', /\/starter\/$/);
+  await expect(links.first()).toHaveText('Start');
+  await expect(links.first()).toHaveAttribute('href', basePath());
+  await expect(links.nth(1)).toHaveAttribute('href', /\/starter\/$/);
 
-  // Tab through all links, then the pill ("schließen"), then wrap to the first link.
+  // Tab through all links, then wrap to the pill (wordmark link, "schließen").
   for (let index = 1; index < linkCount; index += 1) {
     await page.keyboard.press('Tab');
     await expect(links.nth(index)).toBeFocused();
   }
   await page.keyboard.press('Tab');
+  await expect(page.locator(WORDMARK)).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(toggle).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(links.first()).toBeFocused();
 
-  // Shift+Tab cycles backwards: first link → pill → last link.
+  // Shift+Tab cycles backwards: first link → toggle → wordmark → last link.
   await page.keyboard.press('Shift+Tab');
   await expect(toggle).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.locator(WORDMARK)).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   await expect(links.last()).toBeFocused();
   for (let step = 0; step < linkCount + 2; step += 1) {
@@ -134,23 +144,46 @@ test('open panel fits the viewport', async ({ page }) => {
   expect(frame!.x).toBeGreaterThanOrEqual(0);
   expect(frame!.x + frame!.width).toBeLessThanOrEqual(viewport.width);
   expect(frame!.y + frame!.height).toBeLessThanOrEqual(viewport.height);
-  const previewVisible = await page.locator('.morph-nav__preview').isVisible();
-  expect(previewVisible).toBe(viewport.width >= 768);
+  // List only: no photo preview in the panel, on any viewport.
+  await expect(page.locator('.morph-nav__panel img, .morph-nav__preview')).toHaveCount(0);
 });
 
-test('preview follows hover and focus (desktop)', async ({ page }) => {
-  test.skip(page.viewportSize()!.width < 768, 'preview is hidden on mobile');
-  await openWithKeyboard(page);
-  const caption = page.locator('.morph-nav__caption');
-  // Opens on the first photo even though focus sits on the starter.
-  await expect(caption).toContainText('BR-01');
-  await page.keyboard.press('Tab'); // second entry: first recipe
-  await expect(caption).toContainText('BR-01');
-  await page.locator('.morph-nav__link').nth(2).hover();
-  await expect(caption).toContainText('BR-02');
-  const activeImage = page.locator('.morph-nav__picture--active img');
-  await expect(activeImage).toHaveCount(1);
-  await expect(activeImage).toHaveAttribute('src', /\.webp$/);
+test('wordmark links home; the pill has two separate interactive elements', async ({ page }) => {
+  const wordmark = page.locator(WORDMARK);
+  await expect(wordmark).toHaveText('pH4');
+  await expect(wordmark).toHaveAttribute('href', `${basePath()}`);
+  await expect(page.locator(`.morph-nav__bar ${TOGGLE}`)).toHaveCount(1);
+  expect(await wordmark.evaluate((el) => !!el.closest('button'))).toBe(false);
+  const wordmarkBox = (await wordmark.boundingBox())!;
+  const toggleBox = (await page.locator(TOGGLE).boundingBox())!;
+  expect(wordmarkBox.x + wordmarkBox.width).toBeLessThanOrEqual(toggleBox.x);
+  await wordmark.click();
+  await expect(page).toHaveURL(new RegExp(`${basePath()}$`));
+  await expect(page.locator('.home-wordmark')).toBeVisible();
+});
+
+test('wordmark and toggle are tap targets of at least 24px and cover the whole pill', async ({
+  page,
+}) => {
+  const wordmark = (await page.locator(WORDMARK).boundingBox())!;
+  const toggle = (await page.locator(TOGGLE).boundingBox())!;
+  const frame = (await page.locator(FRAME).boundingBox())!;
+  expect(wordmark.height).toBeGreaterThanOrEqual(24);
+  expect(toggle.height).toBeGreaterThanOrEqual(24);
+  expect(wordmark.width).toBeGreaterThanOrEqual(24);
+  expect(toggle.width).toBeGreaterThanOrEqual(24);
+  // Together they span the frame minus its 2px border on both sides.
+  expect(wordmark.x).toBeCloseTo(frame.x + 2, 0);
+  expect(wordmark.x + wordmark.width).toBeCloseTo(toggle.x, 0);
+  expect(toggle.x + toggle.width).toBeCloseTo(frame.x + frame.width - 2, 0);
+});
+
+test('every page type offers a way home (wordmark and footer links)', async ({ page }) => {
+  for (const path of ['', 'starter/', 'rezepte/br-01-weizenbrot/']) {
+    await page.goto(`${basePath()}${path}`);
+    await expect(page.locator(WORDMARK)).toHaveAttribute('href', basePath());
+    await expect(page.locator('.site-footer__wordmark')).toHaveAttribute('href', basePath());
+  }
 });
 
 test('hides on scroll down, returns on scroll up', async ({ page }) => {

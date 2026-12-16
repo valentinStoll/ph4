@@ -5,9 +5,10 @@
  * PartsList. `src/lib/partsSheet.ts` wires it; `recipeControls` keeps the
  * sheet copy and the count in sync with the Mehl toggle and the scale factor.
  *
- * Shown only when the recipe root carries `data-parts-sheet="on"` (rendered
- * statically) and <html> has the `js` class (BaseLayout head script), so
- * without JS the stacked list simply stays. Mobile only (≤767px).
+ * Shown whenever the recipe root carries `data-parts-sheet="on"` (rendered
+ * statically): pure CSS, no script needed for the closed bar, so it is there
+ * on the very first paint. Without JS a <noscript><style> in BaseLayout turns
+ * the bar off and the stacked list back on. Mobile only (≤767px).
  */
 import type { RecipeVariant } from '../lib/recipes';
 import PartsList from './PartsList.astro';
@@ -71,7 +72,7 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
   }
 
   @media (max-width: 767px) {
-    html.js [data-parts-sheet='on'] .parts-bar {
+    [data-parts-sheet='on'] .parts-bar {
       position: fixed;
       inset: auto 0 0;
       z-index: 20;
@@ -87,7 +88,7 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
     }
 
     /* The page ends above the fixed bar, footer included. */
-    html.js body:has([data-parts-sheet='on']) {
+    body:has([data-parts-sheet='on']) {
       padding-bottom: calc(var(--parts-bar-height) + var(--rule) + env(safe-area-inset-bottom));
     }
 

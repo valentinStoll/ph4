@@ -12,7 +12,6 @@ import HomeLessons from '../components/HomeLessons.astro';
 import StarterJar from '../components/StarterJar.astro';
 import RecipeList from '../components/RecipeList.astro';
 import { getLessonColumns, getSortedRecipes, getStarter } from '../lib/recipes';
-import { COMPACT_JAR } from '../lib/starterJar';
 import { SITE_NAME } from '../config';
 import { withBase } from '../lib/url';
 
@@ -55,7 +54,7 @@ const starterHref = withBase('/starter/');
         </StarterJar>
       </div>
 
-      <!-- Mobile (Final-Mobil-Start): compact ink box with a small static jar. -->
+      <!-- Mobile (Final-Mobil-Start): ink box with the animated jar below the text. -->
       <div class="home-starter__compact">
         <div>
           <span class="home-starter__compact-code">{starter.code}</span>
@@ -67,7 +66,7 @@ const starterHref = withBase('/starter/');
             Zum Starter
           </StarterButton>
         </div>
-        <pre class="home-starter__compact-jar" aria-hidden="true">{COMPACT_JAR}</pre>
+        <StarterJar stages={starter.jarStages} artOnly class="home-starter__compact-jar" />
       </div>
     </section>
 
@@ -190,9 +189,8 @@ const starterHref = withBase('/starter/');
 
     .home-starter__compact {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 120px;
-      gap: var(--space-xs);
-      align-items: end;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-s);
       margin: 34px calc(-1 * var(--page-margin)) 0;
       padding: 22px var(--page-margin);
       background: var(--ink);
@@ -223,16 +221,18 @@ const starterHref = withBase('/starter/');
       line-height: 1.45;
     }
 
+    /* Final-Mobil-Start "Zum Starter": 40px high, 14px padding, 18px label. */
     .home-starter__compact :global(.home-starter__compact-button) {
-      padding: 9px 14px;
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 14px;
       font-size: 18px;
     }
 
-    .home-starter__compact-jar {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      line-height: 1.25;
-      white-space: pre;
+    /* Full box width: the jar font shrinks with the column (StarterJar). */
+    .home-starter__compact :global(.home-starter__compact-jar) {
+      color: var(--paper);
     }
 
     .home-recipes {

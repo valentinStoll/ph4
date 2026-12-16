@@ -1,5 +1,5 @@
 ---
-/** Site footer (SPEC §3): stencil wordmark left, mono links right, 2px rule. */
+/** Site footer (SPEC §3): stencil wordmark (link home) left, mono links right, 2px rule. */
 import { GITHUB_URL } from '../config';
 import { withBase } from '../lib/url';
 
@@ -12,7 +12,13 @@ const links = [
 
 <div class="page">
   <footer class="site-footer">
-    <span class="site-footer__wordmark t-stencil">pH4</span>
+    <a
+      class="site-footer__wordmark t-stencil"
+      href={withBase('/')}
+      aria-label="pH4, zur Startseite"
+    >
+      pH4
+    </a>
     <nav aria-label="Rechtliches und Quellcode">
       <ul class="site-footer__links">
         {links.map((link) => (
@@ -39,6 +45,7 @@ const links = [
   .site-footer__wordmark {
     font-size: 20px;
     line-height: 1;
+    text-decoration: none;
   }
 
   .site-footer__links {

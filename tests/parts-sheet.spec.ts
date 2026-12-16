@@ -53,6 +53,20 @@ test.describe('mobile bar and sheet', () => {
     expect(footerBox.y + footerBox.height).toBeLessThanOrEqual(barBox.y);
   });
 
+  test('cold first load: bar visible and stacked list hidden before any script ran', async ({
+    page,
+  }) => {
+    // Bundled scripts never load: the closed bar must be pure CSS.
+    await page.route('**/*.js', (route) => route.abort());
+    await page.goto(BR01, { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('[data-recipe][data-active-factor]')).toHaveCount(0);
+    await expect(page.locator(BAR)).toBeVisible();
+    await expect(page.locator('.recipe-aside .parts-list')).toBeHidden();
+    const barBox = (await page.locator(BAR).boundingBox())!;
+    expect(barBox.y + barBox.height).toBeCloseTo(page.viewportSize()!.height, 0);
+  });
+
   test('keyboard: Enter opens, focus moves into the sheet, Esc closes and returns focus', async ({
     page,
   }) => {

@@ -158,6 +158,7 @@ test('mobile: parts sheet works after client-side navigation', async ({ page }, 
   await expect(page.locator('[data-recipe]')).toHaveAttribute('data-parts-sheet', 'on');
   const bar = page.locator('[data-parts-bar]');
   await expect(bar).toBeVisible();
+  await expect(page.locator('.recipe-aside .parts-list')).toBeHidden();
   await bar.tap();
   await expect(bar).toHaveAttribute('aria-expanded', 'true');
   expect(
