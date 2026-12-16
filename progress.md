@@ -44,6 +44,7 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 medium → stop criterion met; batches 1–8 committed. Open: B-005, B-015 (low), plus "needs Valentin" rows. 5.3b only if usage is left.
 
 ## Where to continue
+**Stopped 2026-12-17 on the disk rule:** after batch G (commit 8dba198) `df -h ~` showed 1.97 GB free even after cleaning `.shots/` (it holds only batch-f and batch-g, ~5 MB). The repo itself is small (dist 34 MB, no large caches); the space is used outside the project. Resume when ≥ 2 GB are free: batch H (B-079 home FAQ accordions, B-080 mobile FAQ questions, B-083 mobile starter CTA below the loaf) → batch I (B-076 schedule notes as handwriting) → B-087 (PDF bake step condensed too far) → QA matrix → 5.1–5.4.
 Round 3 in progress (see next section). After its batches: QA matrix (docs/QA.md × every route × 1512/1280/390, fresh critic per cell group, results in BUGS.md "QA matrix"), fix all fails, re-run until all pass. Only then 5.1 → 5.4 again (refresh REPORT.md).
 
 ## Valentin feedback round 3 (2026-12-17)
