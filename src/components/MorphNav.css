@@ -161,7 +161,9 @@
 /* ---------- No-JS fallback (<noscript> list in MorphNav.astro) ---------- */
 /* Visually hidden like .visually-hidden until a link inside is focused, then
    a paper panel below the pill (same chip style as the skip link). */
-.morph-nav-fallback:not(:focus-within) {
+/* The fallback only exists without JS (noscript content is not parsed when scripting is on).
+   It opens on keyboard focus, and on hover or tap of the dead "rezepte +" toggle (B-050). */
+nav:not(:hover):not(:focus-within) .morph-nav-fallback {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -171,7 +173,7 @@
   white-space: nowrap;
 }
 
-.morph-nav-fallback:focus-within {
+nav:is(:hover, :focus-within) .morph-nav-fallback {
   position: fixed;
   top: calc(var(--morph-top) + var(--morph-pill-height) + 8px);
   left: 50%;
