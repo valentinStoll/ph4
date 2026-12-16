@@ -22,7 +22,6 @@ const { entries } = Astro.props;
     <Reveal as="h2" id="gelernt" class="recipe-faq__heading">
       Was ich gelernt habe
     </Reveal>
-    <span class="recipe-faq__hint">antippen zum aufklappen</span>
   </div>
   {entries.map((entry, index) => (
     <details class="recipe-faq__entry" open={index === 0}>
@@ -55,13 +54,6 @@ const { entries } = Astro.props;
     font-size: 72px;
     line-height: 0.9;
     text-transform: uppercase;
-  }
-
-  .recipe-faq__hint {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.6;
-    white-space: nowrap;
   }
 
   .recipe-faq__entry {
@@ -141,11 +133,6 @@ const { entries } = Astro.props;
 
     .recipe-faq :global(.recipe-faq__heading) {
       font-size: 34px;
-    }
-
-    /* Not in Final-Mobil-Rezept-Ganz. */
-    .recipe-faq__hint {
-      display: none;
     }
 
     .recipe-faq__entry {

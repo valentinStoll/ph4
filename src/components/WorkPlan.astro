@@ -64,7 +64,12 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
               )}
               <td class="work-plan__number">{number}</td>
               <td class="work-plan__text">
-                {step.text}
+                <span
+                  class="work-plan__step-text"
+                  data-note-target={step.note ? 'step-text' : undefined}
+                >
+                  {step.text}
+                </span>
                 {step.note && (
                   <MarginNote
                     arrowDirection="up-left"
@@ -154,9 +159,16 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
     line-height: 1.45;
   }
 
+  .work-plan__step-text {
+    display: block;
+  }
+
+  /* The note comments on the step above it: the arrow tip touches the
+   * bottom-left of the step text; rotation pivots around the tip. */
   .work-plan__text :global(.work-plan__note) {
     max-width: 360px;
-    margin-top: 8px;
+    margin-top: 2px;
+    transform-origin: 8px 3px;
   }
 
   .work-plan__closing {

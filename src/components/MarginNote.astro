@@ -12,6 +12,15 @@
  * `arrowPosition="start"` draws the arrow before the text, `"end"` after it
  * (Final-Start home note: text right-aligned, arrow after it).
  * The arrow is aria-hidden; the text is read normally.
+ *
+ * Anchored mode (`anchored`): the note is absolutely positioned so that the
+ * arrow tip lands exactly on a target point. The parent (position: relative)
+ * sets `--anchor-x` / `--anchor-y` on the note class (any CSS length, also per
+ * breakpoint); the arrow is drawn to `arrowSize` (viewBox w × h, CSS height
+ * may stretch it via `arrowHeight`) so the tip sits at a known offset from the
+ * note edge. The tip is the end of the `[data-arrow-shaft]` path (tests rely
+ * on it). Down arrows put the tip at the bottom (text at the top), up arrows
+ * at the top (text at the bottom).
  */
 type ArrowDirection = 'down-left' | 'up-left' | 'down-right' | 'up-right';
 
@@ -27,6 +36,14 @@ interface Props {
   rotate?: number;
   /** Arrow width in px (height follows the 46:34 viewBox). */
   arrowWidth?: number;
+  /** Anchored mode, see above. */
+  anchored?: boolean;
+  /** Anchored mode: arrow drawing box [width, height] in px. */
+  arrowSize?: [number, number];
+  /** Anchored mode: CSS height of the arrow (stretches the drawing), default its height. */
+  arrowHeight?: string;
+  /** Anchored mode: max width of the note (text wraps). */
+  maxWidth?: string;
   tone?: 'pencil' | 'accent';
   class?: string;
 }
@@ -38,6 +55,10 @@ const {
   size = 15,
   rotate = -2,
   arrowWidth = 36,
+  anchored = false,
+  arrowSize = [60, 110],
+  arrowHeight,
+  maxWidth,
   tone = 'pencil',
   class: extraClass,
 } = Astro.props;
@@ -52,7 +73,44 @@ const ARROW_PATHS: Record<'down-left' | 'up-left', [shaft: string, head: string]
 };
 const mirrored = arrowDirection.endsWith('-right');
 const [shaft, head] = ARROW_PATHS[arrowDirection.startsWith('up') ? 'up-left' : 'down-left'];
-const arrowHeight = Math.round((arrowWidth * 34) / 46);
+const fixedArrowHeight = Math.round((arrowWidth * 34) / 46);
+
+/** Distance of the tip from the nearest arrow edge, in px (anchored mode). */
+const TIP_INSET = 5;
+const tipPointsDown = arrowDirection.startsWith('down');
+
+/**
+ * Anchored arrow: a hand-drawn S-curve from the far corner to the tip with
+ * two short barbs rotated ±30° off the end tangent. Tip: bottom-left for
+ * down arrows, top-left for up arrows (mirrored by CSS for `-right`).
+ */
+function anchoredArrow(width: number, height: number) {
+  const tip = { x: TIP_INSET, y: tipPointsDown ? height - TIP_INSET : TIP_INSET };
+  const from = { x: width - 4, y: tipPointsDown ? 4 : height - 4 };
+  const c1 = { x: width * 0.55, y: tipPointsDown ? 2 : height - 2 };
+  const c2 = { x: tip.x + width * 0.18, y: tipPointsDown ? height * 0.3 : height * 0.7 };
+  const shaft = `M${from.x} ${from.y} C${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${tip.x} ${tip.y}`;
+  // Barbs point back along the tangent, spread ±30°.
+  const angle = Math.atan2(c2.y - tip.y, c2.x - tip.x);
+  const barb = (delta: number) => {
+    const a = angle + delta;
+    return `M${tip.x} ${tip.y} L${(tip.x + 11 * Math.cos(a)).toFixed(1)} ${(tip.y + 11 * Math.sin(a)).toFixed(1)}`;
+  };
+  const spread = (30 * Math.PI) / 180;
+  return { shaft, head: `${barb(spread)} ${barb(-spread)}` };
+}
+
+const [drawW, drawH] = arrowSize;
+const arrow = anchored ? anchoredArrow(drawW, drawH) : null;
+// Tip distance from the note edge on the arrow's side (left edge when the
+// arrow comes first, right edge when it comes last), after optional mirroring.
+const tipScreenX = mirrored ? drawW - TIP_INSET : TIP_INSET;
+const tipFromEdge = arrowPosition === 'start' ? tipScreenX : drawW - tipScreenX;
+const anchoredStyle = anchored
+  ? `--tip-x: ${tipFromEdge}px; --tip-y: ${TIP_INSET}px;` +
+    (maxWidth ? ` --note-max: ${maxWidth};` : '') +
+    (arrowHeight ? ` --arrow-h: ${arrowHeight};` : ` --arrow-h: ${drawH}px;`)
+  : '';
 ---
 
 <Element
@@ -60,22 +118,26 @@ const arrowHeight = Math.round((arrowWidth * 34) / 46);
     'margin-note',
     `margin-note--${tone}`,
     arrowPosition === 'end' && 'margin-note--arrow-end',
+    anchored && 'margin-note--anchored',
+    anchored && (tipPointsDown ? 'margin-note--tip-down' : 'margin-note--tip-up'),
+    anchored && (arrowPosition === 'start' ? 'margin-note--tip-left' : 'margin-note--tip-right'),
     extraClass,
   ]}
-  style={`--note-size: ${fontSize}px; --note-rotate: ${rotation}deg`}
+  style={`--note-size: ${fontSize}px; --note-rotate: ${rotation}deg; ${anchoredStyle}`}
   data-margin-note
   data-direction={arrowDirection}
 >
   <svg
     class:list={['margin-note__arrow', mirrored && 'margin-note__arrow--mirrored']}
-    width={arrowWidth}
-    height={arrowHeight}
-    viewBox="0 0 46 34"
+    width={anchored ? drawW : arrowWidth}
+    height={anchored ? undefined : fixedArrowHeight}
+    viewBox={anchored ? `0 0 ${drawW} ${drawH}` : '0 0 46 34'}
+    preserveAspectRatio={anchored ? 'none' : undefined}
     fill="none"
     aria-hidden="true"
   >
-    <path d={shaft} />
-    <path d={head} />
+    <path d={arrow ? arrow.shaft : shaft} data-arrow-shaft />
+    <path d={arrow ? arrow.head : head} />
   </svg>
   <span class="margin-note__text">
     <slot />
@@ -108,6 +170,44 @@ const arrowHeight = Math.round((arrowWidth * 34) / 46);
 
   .margin-note__arrow--mirrored {
     transform: scaleX(-1);
+  }
+
+  /* Anchored: the arrow tip sits exactly on (--anchor-x, --anchor-y) of the
+   * positioned parent; rotation pivots around the tip. */
+  .margin-note--anchored {
+    position: absolute;
+    width: max-content;
+    max-width: var(--note-max, none);
+  }
+
+  .margin-note--anchored .margin-note__arrow {
+    height: var(--arrow-h);
+  }
+
+  .margin-note--anchored .margin-note__arrow path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .margin-note--tip-left {
+    left: calc(var(--anchor-x) - var(--tip-x));
+    transform-origin: var(--tip-x) var(--tip-origin-y);
+  }
+
+  .margin-note--tip-right {
+    right: calc(100% - var(--anchor-x) - var(--tip-x));
+    transform-origin: calc(100% - var(--tip-x)) var(--tip-origin-y);
+  }
+
+  .margin-note--tip-down {
+    --tip-origin-y: calc(100% - var(--tip-y));
+    bottom: calc(100% - var(--anchor-y) - var(--tip-y));
+    align-items: flex-start;
+  }
+
+  .margin-note--tip-up {
+    --tip-origin-y: var(--tip-y);
+    top: calc(var(--anchor-y) - var(--tip-y));
+    align-items: flex-end;
   }
 
   .margin-note__text {

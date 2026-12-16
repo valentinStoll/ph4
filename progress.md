@@ -86,6 +86,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 
 ## Order note
 - Valentin's feedback of 2026-12-16 assumed 3.2/3.1b were still open; they were already done (3.2, 3.1b, 3.3, 3.4, 3.5 committed). New points therefore run as 3.1b part 2 and 3.1c after the Phase 3 review fixes, before Phase 4. Point 8 (PDF link + preview) is part of 4.1.
+- 5.3: `NOTE_SHOTS` debug overlay in tests/margin-notes.spec.ts draws the target dot ~25px off on mobile (live geometry is correct); fix the overlay so debug shots can be trusted.
 
 ## Assumptions
 - P3 review fixes: starter hero meta gap is now 10px via `--hero-meta-gap` on `.starter-page` (recipe 14px); recipe hero code sits ~4px lower than before (PageHero wrapper divs). Fluid hero/section sizes live as tokens in tokens.css. The `js` class on <html> gates the mobile parts bar (BaseLayout head script + `astro:after-swap`).
@@ -174,6 +175,25 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 3.1c(a) focus.spec distinguishes same-named elements (header and footer "pH4") by tab index.
 
 - 5.1: mobile home starter box is ~523px tall (jar below text, ~120px black gap above the jar's surface); consider cropping the empty top rows of the jar art on mobile.
+
+### 3.1c (b) Margin notes and kicker lines
+- Margin note inventory (all real pages; the schedule-bar hand notes have no arrows and stay):
+  - Home loaf note "das ohr! …": was an arrow pointing at nothing. Now anchored (MarginNote `anchored`): tip on the ear of the loaf's last frame (72 % / 22 % of the loaf, 80 % on mobile, 12px text kept inside the column), arrow down-right, text above the loaf edge. Target hook `data-note-target="loaf-ear"`.
+  - Jar note "die = striche sind mein gummiband" (home desktop block, starter page): arrow now rises from below the jar along its right edge to the right `=` of the rubber band (jar art is addressed in em/rows via `--band-row`, advance 0.7em). Same on mobile (starter page). Home mobile uses the art-only jar without a note (as before).
+  - Work plan step notes: mechanism anchors the arrow tip on the bottom-left of the step text (`data-note-target="step-text"`). The only one (BR-01 step 050) was later removed as a duplicate of the closing line (see kicker audit below).
+  - Removed notes: BR-01 step 050 note (duplicate); all other notes found a target.
+- Tests: `tests/margin-notes.spec.ts` computes the tip from the end of the `[data-arrow-shaft]` path (screen matrix) and asserts <= 12px to the target at 1512, 1280, 390 (+ reduced projects). `NOTE_SHOTS=<dir>` writes zoomed screenshots with tip (red) and target (blue).
+- Kicker audit (keep/drop):
+  - Home "ST-00" code (keep: sheet code) and "1:1:1 · einmal täglich, bei zimmertemperatur" (keep: starter rhythm, not repeated in that section; real values joined by "·").
+  - Home "3 brote" (keep: count). Recipe rows "über nacht / ca. 24 h" (keep: plan and duration).
+  - Recipe hero "BR-01" code (keep). Hero meta "über nacht · ca. 24 h · 1 laib" -> with 2+ plans only "ca. 24 h" (plan name is in the toggle right below, "1 laib" in the Stückliste header); single-plan recipes (BR-05, no toggle) keep "<plan label> · <duration>", e.g. "an einem tag · ca. 12 h".
+  - Work-plan note "geh nach dem teig, nicht nach der uhr" (BR-01 step 050, both plans) removed from `src/content/recipes/br-01-weizenbrot.md`: it duplicated the closing line "Geh nach dem Teig, nicht nach der Uhr." about 300px below on the same screen. The `content/recipes` handover copy keeps it. The note mechanism and its test stay (test skips while no note exists).
+  - Mobile `--fs-mono` stays 12px globally (nav, skip link, jar times use it); instead "3 brote" gets 10px on mobile like the hero and row meta.
+  - Starter hero meta "1:1:1 · einmal täglich, …" (drop: repeated in the "Fütterung" block on the same screen).
+  - "zeiten nur als beispiel" next to "Beispiel-Zeitplan" (drop: heading already says it; `SITE_NOTES.scheduleCaption` removed).
+  - "antippen zum aufklappen" next to the FAQ heading (drop: instruction filler, the +/x icons say it).
+  - Kept as functional labels, not kickers: toggle label "plan", table heads, Stückliste "1 laib" and footer, dimension-line labels, crumb caption "krume · <name>" (Valentin's spec), "· schätzung" on the bake-time hint (placeholder).
+  - Style unified: Martian Mono `--fs-mono` (12px, mobile 10px), lowercase; hero meta moved from 11px to the token. SPEC §5 got a "Kicker lines" rule and the margin-note rule.
 
 ## Blocked
 (task, reason, what was tried)

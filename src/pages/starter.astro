@@ -1,7 +1,7 @@
 ---
 /**
  * Starter page (SPEC §9: "same layout family" as the recipe page, own fields;
- * no dedicated mockup). Order: hero (code, name, subtitle, mono meta line),
+ * no dedicated mockup). Order: hero (code, name, subtitle),
  * animated StarterJar with the rhythm rows instead of a photo, then a
  * two-column body like the recipe page: aside "Fütterung" + Schriftfeld next
  * to the (still empty) Arbeitsplan. The content has no feeding steps, amounts
@@ -27,11 +27,7 @@ const recipesHref = withBase('/#rezepte');
       title={starter.title}
       subtitle={starter.subtitle}
       titleId="starter-title"
-    >
-      <Fragment slot="meta">
-        {starter.feeding.ratio} · {starter.feeding.schedule}
-      </Fragment>
-    </PageHero>
+    />
 
     <StarterJar stages={starter.jarStages} class="starter-page__jar">
       <p class="starter-page__intro">{starter.intro}</p>

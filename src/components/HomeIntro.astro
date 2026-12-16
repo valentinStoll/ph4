@@ -3,7 +3,8 @@
  * Home intro (SPEC §4 item 2, Final-Start): short text and the starter CTA on
  * the left, the oven-spring loaf with dimension line and margin note on the
  * right. The loaf column spans from the viewport centre to the right edge;
- * wordmark, loaf and CTA stay above the fold at 1512×860.
+ * wordmark, loaf and CTA stay above the fold at 1512×860. The note's arrow
+ * tip is anchored on the ear of the loaf.
  */
 import StarterButton from './StarterButton.astro';
 import OvenSpringLoaf from './OvenSpringLoaf.astro';
@@ -27,23 +28,31 @@ const { starter, starterHref } = Astro.props;
     </StarterButton>
   </div>
   <figure class="home-intro__loaf">
-    <OvenSpringLoaf />
+    <div class="home-intro__loaf-art">
+      <OvenSpringLoaf />
+      <!-- Target of the note: the ear (raised lip along the cut) on the loaf's last frame. -->
+      <span class="home-intro__ear" data-note-target="loaf-ear" aria-hidden="true"></span>
+      <MarginNote
+        as="figcaption"
+        anchored
+        arrowDirection="down-right"
+        arrowPosition="end"
+        arrowSize={[56, 110]}
+        arrowHeight="var(--loaf-arrow-h)"
+        maxWidth="19em"
+        size={17}
+        rotate={-3}
+        class="home-intro__note"
+      >
+        {SITE_NOTES.loafNote.map((line, index) => (
+          <>
+            {index > 0 && <br />}
+            {line}
+          </>
+        ))}
+      </MarginNote>
+    </div>
     <DimensionLine label="Länge × Breite" offsetBottom={26} />
-    <MarginNote
-      as="figcaption"
-      arrowPosition="end"
-      size={17}
-      rotate={-3}
-      arrowWidth={44}
-      class="home-intro__note"
-    >
-      {SITE_NOTES.loafNote.map((line, index) => (
-        <>
-          {index > 0 && <br />}
-          {line}
-        </>
-      ))}
-    </MarginNote>
   </figure>
 </section>
 
@@ -83,10 +92,30 @@ const { starter, starterHref } = Astro.props;
     padding: 36px 0 64px;
   }
 
-  .home-intro__loaf :global(.home-intro__note) {
+  .home-intro__loaf-art {
+    position: relative;
+  }
+
+  /* The ear sits at 72 % / 22 % of the loaf's last frame; the note's arrow
+   * tip is anchored to the same point. */
+  .home-intro__loaf-art {
+    --ear-x: 72%;
+    --ear-y: 22%;
+    /* Long enough that the note text clears the loaf's top edge. */
+    --loaf-arrow-h: 150px;
+  }
+
+  .home-intro__ear {
     position: absolute;
-    right: 0;
-    top: -40px;
+    left: var(--ear-x);
+    top: var(--ear-y);
+    width: 0;
+    height: 0;
+  }
+
+  .home-intro__loaf-art :global(.home-intro__note) {
+    --anchor-x: var(--ear-x);
+    --anchor-y: var(--ear-y);
   }
 
   @media (max-width: 767px) {
@@ -105,8 +134,13 @@ const { starter, starterHref } = Astro.props;
       padding-top: 72px;
     }
 
-    .home-intro__loaf :global(.home-intro__note) {
-      top: 0;
+    .home-intro__loaf-art {
+      --ear-x: 80%;
+      --loaf-arrow-h: 110px;
+    }
+
+    .home-intro__loaf-art :global(.home-intro__note .margin-note__text) {
+      font-size: 12px;
     }
   }
 </style>

@@ -17,7 +17,14 @@
  * the jar), `actions` (button below the rows).
  */
 import MarginNote from './MarginNote.astro';
-import { JAR_STATIC_TICK, JAR_STAGE_COUNT, renderJarFrame } from '../lib/starterJar';
+import {
+  JAR_BAND_COL_RIGHT,
+  JAR_BAND_ROW,
+  JAR_ROWS,
+  JAR_STATIC_TICK,
+  JAR_STAGE_COUNT,
+  renderJarFrame,
+} from '../lib/starterJar';
 
 interface Stage {
   label: string;
@@ -49,17 +56,35 @@ const hasNote = !artOnly && Astro.slots.has('note');
   data-level={frame.level.toFixed(2)}
 >
   <figure class="starter-jar__figure">
-    <pre
-      class="starter-jar__art"
-      role="img"
-      aria-label="ASCII-Glas mit Starter, der aufgeht und wieder fällt."
-      data-starter-jar-art
-    >{frame.art}</pre>
-    {hasNote && (
-      <MarginNote as="figcaption" class="starter-jar__note" arrowDirection="down-left">
-        <slot name="note" />
-      </MarginNote>
-    )}
+    <div
+      class="starter-jar__art-wrap"
+      style={`--band-col: ${JAR_BAND_COL_RIGHT}; --band-row: ${JAR_BAND_ROW}; --jar-rows: ${JAR_ROWS}`}
+    >
+      <pre
+        class="starter-jar__art"
+        role="img"
+        aria-label="ASCII-Glas mit Starter, der aufgeht und wieder fällt."
+        data-starter-jar-art
+      >{frame.art}</pre>
+      {hasNote && (
+        <>
+          <span class="starter-jar__band" data-note-target="jar-band" aria-hidden="true" />
+          <MarginNote
+            as="figcaption"
+            anchored
+            arrowDirection="up-left"
+            arrowPosition="end"
+            arrowSize={[40, 150]}
+            arrowHeight="var(--note-arrow-h)"
+            size={15}
+            maxWidth="min(100cqi, 380px)"
+            class="starter-jar__note"
+          >
+            <slot name="note" />
+          </MarginNote>
+        </>
+      )}
+    </div>
   </figure>
 
   {!artOnly && (
@@ -166,12 +191,40 @@ const hasNote = !artOnly && Astro.slots.has('note');
     container-type: inline-size;
   }
 
-  /* 58 columns; Martian Mono advances 0.8em, so shrink below 11px only when
-     the column is narrower than the 58 × 8.8px jar. */
+  /* The wrapper carries the art's font size so em units address character
+   * cells: 0.7em per column (Martian Mono advance), 1.1em per row (see the pre below). */
+  .starter-jar__art-wrap {
+    --jar-font-size: min(11px, 100cqi / 46.4);
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: var(--jar-font-size);
+    /* Room for the note below the jar. */
+    margin-bottom: 52px;
+  }
+
+  /* Target: just right of the right `=` mark of the rubber band. The note's
+   * arrow rises from below the jar along its outer right edge to this point. */
+  .starter-jar__band {
+    position: absolute;
+    left: calc((var(--band-col) + 1.1) * 0.7em);
+    top: calc((var(--band-row) + 0.5) * 1.1em);
+    width: 0;
+    height: 0;
+  }
+
+  .starter-jar__art-wrap :global(.starter-jar__note) {
+    --anchor-x: calc((var(--band-col) + 1.1) * 0.7em);
+    --anchor-y: calc((var(--band-row) + 0.5) * 1.1em);
+    /* Tip to a bit below the jar's bottom edge (row count × 1.1em) + 34px. */
+    --note-arrow-h: calc((var(--jar-rows) - var(--band-row)) * 1.1em + 34px);
+  }
+
+  /* 58 columns; Martian Mono advances 0.7em; the jar shrinks below 11px
+     only when the column is narrower than that. */
   .starter-jar__art {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: min(11px, 100cqi / 46.4);
+    font-size: inherit;
     line-height: 1.1;
     color: var(--ink);
     white-space: pre;
@@ -183,11 +236,6 @@ const hasNote = !artOnly && Astro.slots.has('note');
 
   .starter-jar--art-only .starter-jar__art {
     color: inherit;
-  }
-
-  /* Typography and arrow come from MarginNote; only the placement here. */
-  .starter-jar__figure :global(.starter-jar__note) {
-    margin: 12px 0 0 12px;
   }
 
   .starter-jar__stages {

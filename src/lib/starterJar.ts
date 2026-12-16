@@ -22,6 +22,13 @@ const BOTTOM = 34;
 const TOP = 3;
 /** Starter level right after feeding; the rubber band marks it. */
 const FED_LEVEL = 0.32;
+/** Row of the rubber band `=` marks (constant, the band marks the fed level). */
+export const JAR_BAND_ROW = BOTTOM - Math.round(FED_LEVEL * (BOTTOM - TOP - 2));
+/** Column of the right `=` mark (just outside the right wall). */
+export const JAR_BAND_COL_RIGHT = RIGHT + 1;
+/** Rows and columns of the art, for placing things relative to it. */
+export const JAR_ROWS = ROWS;
+export const JAR_COLS = COLS;
 const DENSE_CHARS = '%#&@8B';
 
 export interface JarFrame {

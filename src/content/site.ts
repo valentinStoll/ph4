@@ -9,9 +9,6 @@ export const SITE_NOTES = {
   // TODO(valentin): confirm wording (from mockup)
   /** Margin note at the home page loaf, one entry per line. */
   loafNote: ['das ohr! entsteht im ofen,', 'wenn der schnitt aufreißt.'],
-  // TODO(valentin): confirm wording (from mockup)
-  /** Hint next to the "Beispiel-Zeitplan" heading. */
-  scheduleCaption: 'zeiten nur als beispiel',
 } as const;
 
 /**

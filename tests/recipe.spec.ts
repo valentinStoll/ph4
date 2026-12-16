@@ -67,6 +67,14 @@ async function expectSameDocument(page: Page, url: string) {
   ).toBe(1);
 }
 
+test('single-plan recipe keeps the plan name in the hero meta (no toggle)', async ({ page }) => {
+  await openPage(page, BR05);
+  await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText(
+    'An einem Tag · ca. 12 h',
+  );
+  await expect(page.getByRole('button', { name: 'Über Nacht' })).toHaveCount(0);
+});
+
 test.describe('BR-01', () => {
   test.beforeEach(async ({ page }) => openPage(page, BR01));
 
@@ -74,9 +82,7 @@ test.describe('BR-01', () => {
     await expect(page).toHaveTitle('Weizenbrot · pH4');
     await expect(page.locator('h1')).toHaveText('Weizenbrot');
     await expect(page.locator('.page-hero__code')).toHaveText('BR-01');
-    await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText(
-      'Über Nacht · ca. 24 h · 1 laib',
-    );
+    await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText('ca. 24 h');
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
       new RegExp(`/og/${BR01}\\.png$`),
@@ -121,7 +127,7 @@ test.describe('BR-01', () => {
       'rowspan',
       '2',
     );
-    await expect(workPlan.locator('.work-plan__note')).toHaveCount(1);
+    await expect(workPlan.locator('.work-plan__note')).toHaveCount(0);
     await expect(page.locator('.work-plan__closing')).toHaveText(
       'Geh nach dem Teig, nicht nach der Uhr.',
     );
@@ -140,9 +146,7 @@ test.describe('BR-01', () => {
     await oneDay.click();
     await expect(oneDay).toHaveAttribute('aria-pressed', 'true');
     await expect(overnight).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText(
-      'An einem Tag · ca. 13 h · 1 laib',
-    );
+    await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText('ca. 13 h');
     await expect(page.locator('.work-plan__table[data-plan="tag"]')).toBeVisible();
     await expect(page.locator('.work-plan__table[data-plan="nacht"]')).toBeHidden();
     await expect(page.locator('[data-schedule][data-plan="tag"]')).toBeVisible();

@@ -27,7 +27,6 @@ import { PARTS_LIST_MOBILE_MODE } from '../../config';
 import { getSortedRecipes, type RecipeEntry } from '../../lib/recipes';
 import { resolvePhoto } from '../../lib/photos';
 import { formatRevisionStamp, recipeRevisionDate } from '../../lib/recipeStand';
-import { SITE_NOTES } from '../../content/site';
 import { formatNumber } from '../../lib/scaling';
 import { withBase } from '../../lib/url';
 
@@ -69,8 +68,7 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
       <Fragment slot="meta">
         {recipe.plans.map((plan) => (
           <span data-plan={plan.id} hidden={plan.id !== defaultPlan.id} class="recipe-hero__plan">
-            <span class="recipe-hero__plan-label">{plan.label} · </span>
-            {plan.duration} · 1 laib
+            {recipe.plans.length === 1 ? `${plan.label} · ${plan.duration}` : plan.duration}
           </span>
         ))}
       </Fragment>
@@ -157,7 +155,6 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
     <section class="recipe-schedule" aria-labelledby="zeitplan">
       <div class="recipe-schedule__head">
         <SectionHeading id="zeitplan">Beispiel-Zeitplan</SectionHeading>
-        <span class="recipe-schedule__hint">{SITE_NOTES.scheduleCaption}</span>
       </div>
       <div class="recipe-schedule__bars">
         {recipe.plans.map((plan) => (
@@ -292,13 +289,6 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
     margin-bottom: 6px;
   }
 
-  .recipe-schedule__hint {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.6;
-    white-space: nowrap;
-  }
-
   .recipe-schedule__bars {
     margin-top: 16px;
   }
@@ -307,16 +297,8 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
     padding: var(--space-2xl) 0 var(--space-xl);
   }
 
-  /* Mobile (Final-Mobil-Rezept-Ganz): one column, code + meta line on top. */
+  /* Mobile (Final-Mobil-Rezept-Ganz): one column, code + duration on top. */
   @media (max-width: 767px) {
-    .recipe-hero__plan-label {
-      display: none;
-    }
-
-    .recipe-hero__plan::before {
-      content: '· ';
-    }
-
     .recipe-hero__pdf {
       margin: 0;
       font-size: 10px;
@@ -367,10 +349,6 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
     .recipe-schedule__head {
       display: block;
       margin-bottom: 14px;
-    }
-
-    .recipe-schedule__hint {
-      font-size: 9px;
     }
 
     .recipe :global(.recipe-faq) {
