@@ -181,6 +181,11 @@ const starterSchema = z.object({
     )
     .length(3),
   intro: z.string().min(1),
+  // Explanation sections of the starter page (right column); each body entry
+  // is one paragraph.
+  sections: z
+    .array(z.object({ heading: z.string().min(1), body: z.array(z.string().min(1)).min(1) }))
+    .min(1),
   // Margin note under the jar.
   jarNote: z.string().min(1),
 });

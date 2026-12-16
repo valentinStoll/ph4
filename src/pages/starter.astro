@@ -66,7 +66,17 @@ const recipesHref = withBase('/#rezepte');
 
       <section class="starter-work" aria-labelledby="fuettern">
         <SectionHeading id="fuettern">So füttere ich ihn</SectionHeading>
-        <p class="starter-work__todo">TODO(valentin): Arbeitsschritte zum Füttern</p>
+        <!-- TODO(valentin): add concrete feeding steps; the sections are drafts. -->
+        <div class="starter-work__sections">
+          {starter.sections.map((section) => (
+            <section class="starter-work__section" data-starter-section>
+              <h3 class="starter-work__subheading">{section.heading}</h3>
+              {section.body.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </section>
+          ))}
+        </div>
       </section>
     </div>
 
@@ -144,13 +154,33 @@ const recipesHref = withBase('/#rezepte');
     line-height: 1.6;
   }
 
-  .starter-work__todo {
+  .starter-work__sections {
     margin-top: 18px;
-    padding: 16px 0;
     border-top: var(--rule) solid var(--ink);
+  }
+
+  .starter-work__section {
+    padding: 22px 0;
     border-bottom: var(--rule-thin) solid var(--ink);
-    font-family: var(--font-mono);
-    font-size: 13px;
+  }
+
+  .starter-work__subheading {
+    margin-bottom: 10px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 24px;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .starter-work__section p {
+    max-width: 60ch;
+    font-size: var(--fs-body);
+    line-height: 1.5;
+  }
+
+  .starter-work__section p + p {
+    margin-top: 0.7em;
   }
 
   .starter-back {

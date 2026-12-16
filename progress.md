@@ -21,7 +21,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 3.2 Recipe page
 - [x] 3.1b Above-the-fold sizing (priority fix, Valentin's feedback)
 - [x] 3.1b part 2 Layout feedback (Valentin: loaf size, hover photo, recipe hero spacing, BR-01 one-day plan, schedule clock, crumb frame)
-- [~] 3.1c Navigation, mobile and content feedback (a DONE: nav home + no photo preview in MorphNav + mobile bar bug + mobile starter; b: margin notes + kickers; c: photos + starter explanations)
+- [x] 3.1c Navigation, mobile and content feedback ( nav home + no photo preview in MorphNav + mobile bar bug + mobile starter; b: margin notes + kickers; c: photos + starter explanations)
 - [x] 3.3 Mobile parts list bar
 - [x] 3.4 Starter page
 - [x] 3.5 Page transition
@@ -195,10 +195,16 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
   - Kept as functional labels, not kickers: toggle label "plan", table heads, Stückliste "1 laib" and footer, dimension-line labels, crumb caption "krume · <name>" (Valentin's spec), "· schätzung" on the bake-time hint (placeholder).
   - Style unified: Martian Mono `--fs-mono` (12px, mobile 10px), lowercase; hero meta moved from 11px to the token. SPEC §5 got a "Kicker lines" rule and the margin-note rule.
 
+- 3.1c(c) photos: oval.jpg (whole-grain look) now BR-02, BR-01 uses rund.jpg (assumption). BR-01 loaf dimensions (30 x 20 cm, oval basket) are TODO(valentin) and do not fit a round loaf; left unchanged.
+- 3.1c(c) starter drafts (every paragraph prefixed "Entwurf: ", `sections` in st-00-starter.md; intro replaced by a draft too). Claims and sources (R = raw notes, V = Valentin's message): 1:1:1 = starter:flour:water by weight, 50/50/50 example (V, R); 1:2:2 when warmer or longer until baking, slower with more food (V, R "über 24 °C ... 1:2:2"); warmer faster / cooler slower (V); about 4–6 h at room temperature (jarStages in content); over 24 °C feed twice daily or 1:2:2 (R); cold starter wakes faster with ~45 °C water (R); rye whole grain usually best, wheat whole grain when the bread should have no rye since about half the starter weight is flour that ends up in the dough (V); T65 almost as good as whole grain (R); rye to wheat by feeding wheat for a few feedings (V); intro: wheat whole-grain starter, fed once daily, bake when doubled (R, jarStages). Page: sections sit under "So füttere ich ihn" (right column), the TODO placeholder is now an HTML comment.
+- 3.1c (c) text fixes after verification: starter ready time 3–4 h after 1:1:1 feeding (raw notes; the 4–6 h was the bulk-ferment figure); 45 °C is the feeding water, starter kept warm afterwards (raw notes context); "T65 mit Malz" (raw-note qualifier kept); "über 24 °C" without "deutlich". The 50 g/50 g/50 g example is illustrative only (no source). "1:2:2 arbeitet langsamer und hält länger durch" is an inference, not stated by Valentin. Home starter section only got the one-sentence intro (compact layout); the full explanation lives on /starter/.
+
 ## Blocked
 (task, reason, what was tried)
 
 ## Questions for Valentin
+- Photos: oval.jpg (whole-grain look) is now at BR-02, BR-01 Weizenbrot shows rund.jpg. Is that right, and do you have your own Weizenbrot photo?
+- Please review the drafted starter texts (marked 'Entwurf'): intro, 1:1:1 / 1:2:2, temperature, flour, rye to wheat.
 - BR-01 "An einem Tag": please review the drafted same-day plan (steps and schedule, all marked "Entwurf"), including whether it needs more starter than the overnight plan.
 - Mobile bar label: SPEC has the open question "Stückliste" vs "Zutaten · Stückliste". Built as "Stückliste · n zutaten ↑" (SPEC/mockup). Would you prefer "Zutaten · Stückliste"?
 - "andere menge": the bake-time hint per factor (`BAKE_TIME_HINTS` in src/lib/scaling.ts, e.g. "backzeit grob 10 min länger", labelled "schätzung") is generic wording I wrote. Please confirm or replace it.
@@ -211,3 +217,4 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 3.1b2 fix round 1: hover photo is as tall as its own row (name line box + 12px, 4:3, i.e. ~123×164px at 1512, smaller than the old 280px) so it never reaches neighbouring names; the row's own plan/duration fades to opacity 0 (.25s) on desktop hover/focus-visible so no text sits under the photo (instant under reduced motion via the global rule).
 - 3.1b2: crumb caption is built from data ("krume · <title>", lowercase via CSS); `SITE_NOTES.crumbCaption` removed.
 - Home hover photo: to never cover any text it now fits inside its row (about 169×129 px at 1512 instead of 280 px) and the row's plan/duration fade out while hovered. A slightly larger photo (~190 px) would be possible by also using the row padding. Is the smaller photo OK?
+- Starter timing: the jar rows (from the mockup) say "verdoppelt" at 4–6 h, your raw notes say about 3–4 h after a 1:1:1 feeding. The drafted text now says 3–4 h. Which is right for your starter? (Then the jar row should match.)

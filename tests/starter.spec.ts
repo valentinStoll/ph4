@@ -27,6 +27,25 @@ test('renders code, title and the three rhythm rows from content', async ({ page
   }
 });
 
+test('explanation sections from content render as drafts', async ({ page }) => {
+  const headings = [...source.matchAll(/^ {2}- heading: (.+)$/gm)].map((m) => m[1].trim());
+  expect(headings.length).toBeGreaterThanOrEqual(4);
+  const sections = page.locator('[data-starter-section]');
+  await expect(sections).toHaveCount(headings.length);
+  for (const [index, heading] of headings.entries()) {
+    await expect(sections.nth(index).locator('h3')).toHaveText(heading);
+  }
+  for (const paragraph of await sections.locator('p').allTextContents()) {
+    expect(paragraph).toMatch(/^Entwurf: /);
+  }
+});
+
+test('home starter intro comes from content', async ({ page }) => {
+  await page.goto(basePath());
+  const intro = field('intro');
+  await expect(page.locator('.home-starter__intro')).toHaveText(intro);
+});
+
 test('jar animates, or stays static under reduced motion', async ({ page }, testInfo) => {
   const jar = page.locator('[data-starter-jar]');
   const reduced = testInfo.project.name.includes('reduced');

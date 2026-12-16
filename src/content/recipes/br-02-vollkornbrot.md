@@ -4,7 +4,7 @@ title: Vollkornbrot
 subtitle: "TODO(valentin): ein Satz"
 order: 2
 loaf: { lengthCm: 28, widthCm: 19, basket: "gärkorb oval 30 cm" }  # TODO(valentin): echte Maße
-photos: { loaf: /photos/rund.jpg, crumb: /photos/krume.jpg }
+photos: { loaf: /photos/oval.jpg, crumb: /photos/krume.jpg }
 variants:
   - id: weizenvollkorn
     label: Weizenvollkorn 50 %
