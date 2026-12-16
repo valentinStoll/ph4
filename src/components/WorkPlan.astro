@@ -12,6 +12,7 @@
  */
 import type { RecipePlan, RecipeStep } from '../lib/recipes';
 import { SITE_NOTES } from '../content/site';
+import { glueUnits } from '../lib/typography';
 import MarginNote from './MarginNote.astro';
 
 interface Props {
@@ -69,7 +70,7 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
                   class="work-plan__step-text"
                   data-note-target={step.note ? 'step-text' : undefined}
                 >
-                  {step.text}
+                  {glueUnits(step.text)}
                 </span>
                 {step.note && (
                   <MarginNote

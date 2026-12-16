@@ -116,12 +116,6 @@ export function lengthOnAxis(schedule: ScheduleInput, hours: number): string {
   return `${percent.toFixed(3)}%`;
 }
 
-/** A duration in hours as a fraction (0–1) of the span, for calc(). */
-export function fractionOfSpan(schedule: ScheduleInput, hours: number): string {
-  const { start, end } = scheduleSpan(schedule);
-  return (end > start ? hours / (end - start) : 0).toFixed(5);
-}
-
 /** Hours since the start of the start day (midnight) at schedule hour 0. */
 function startClockHours(schedule: ScheduleInput): number {
   return clockToHours(schedule.start.clock);
@@ -259,19 +253,43 @@ export interface ScheduleView {
   horizontalNotes: { text: string; row: number; align: 'left' | 'right'; offset: string }[];
   /** Highest note row (horizontal layout reserves space for all rows). */
   maxNoteRow: number;
-  /** Vertical notes in time order; each reserves the space to the next. */
-  verticalNotes: { text: string; slotFraction: string }[];
-  /** Space above the first vertical note, as a fraction of the span. */
-  firstNoteFraction: string;
+  /** Vertical notes in time order; `offset` is the centre in px on the vertical bar. */
+  verticalNotes: { text: string; offset: string }[];
   /** Notes in time order with their example time (screen-reader list). */
   notesInOrder: { at: number; text: string }[];
   /** Legend entries for the segment kinds that occur, in SEGMENT_KINDS order. */
   legend: { kind: SegmentKind; label: string }[];
 }
 
+/** Height of the vertical bar in px (`--sv-height` in ScheduleBar.css). */
+const VERTICAL_BAR_PX = 760;
+const NOTE_LINE_PX = 13.2;
+/** Room for the -2deg tilt of a note box. */
+const NOTE_TILT_PX = 5;
+/** Characters (with the arrow) that fit on one line of the 144px note column. */
+const NOTE_LINE_CHARS = 19;
+
+/**
+ * Each vertical note is centred on its own hour; only when the (estimated)
+ * box of the previous note would touch it, it moves down by the missing px.
+ */
+function placeVerticalNotes(
+  schedule: ScheduleInput,
+  notes: { at: number; text: string }[],
+): { text: string; offset: string }[] {
+  let previousEdge = -Infinity;
+  return notes.map((note) => {
+    const lines = note.text.length + 2 > NOTE_LINE_CHARS ? 2 : 1;
+    const half = (lines * NOTE_LINE_PX + NOTE_TILT_PX) / 2;
+    const own = (percentOnAxis(schedule, note.at) / 100) * VERTICAL_BAR_PX;
+    const centre = Math.max(own, previousEdge + half);
+    previousEdge = centre + half;
+    return { text: note.text, offset: `${centre.toFixed(1)}px` };
+  });
+}
+
 /** Everything the schedule bar draws, derived from the schedule data. */
 export function buildScheduleView(schedule: ScheduleInput): ScheduleView {
-  const { start } = scheduleSpan(schedule);
   const place = (from: number, to: number): AxisPlacement => ({
     offset: toAxisPercent(schedule, from),
     length: lengthOnAxis(schedule, to - from),
@@ -310,15 +328,7 @@ export function buildScheduleView(schedule: ScheduleInput): ScheduleView {
       offset: toAxisPercent(schedule, note.at),
     })),
     maxNoteRow: Math.max(0, ...schedule.notes.map((note) => note.row)),
-    verticalNotes: notesInOrder.map((note, index) => {
-      const next = notesInOrder[index + 1];
-      return {
-        text: note.text,
-        slotFraction: next ? fractionOfSpan(schedule, next.at - note.at) : '0',
-      };
-    }),
-    firstNoteFraction:
-      notesInOrder.length > 0 ? fractionOfSpan(schedule, notesInOrder[0].at - start) : '0',
+    verticalNotes: placeVerticalNotes(schedule, notesInOrder),
     notesInOrder,
     legend: SEGMENT_KINDS.filter((kind) => kindsPresent.has(kind)).map((kind) => ({
       kind,

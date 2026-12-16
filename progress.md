@@ -62,7 +62,6 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Focusable elements inside `overflow: hidden` need ≥10px room or the corners clip.
 - Favicons/OG files are linked from BaseLayout but only exist after 4.2.
 - 5.2: MorphNav (React, client:load) ships ~71 KB gzip JS on every page. If mobile perf < 90, consider `client:idle`, or `inert` on the page behind the open dialog (aria-modal hardening).
-- Polish (5.1): ScheduleBar mobile notes after a 2-line note drift ~12px below their tick; place each note from its own hour.
 - `src/content/` is authoritative; `content/recipes/` placeholders are the original handover and now differ (BR-01 starter segment split 0–9/9–13 as in the mockup; starter keys renamed).
 - 3.5: inline component scripts (StarterJar, ScheduleBar clock toggle, reveal) must init on `astro:page-load` and not double-start once View Transitions are on.
 - 3.5: View Transitions replace <html> attributes on swap, dropping `reveal-armed`; reveals then fail safe (static, no sweep). To keep the sweep after navigation, re-run the head arming script (`data-astro-rerun`) or re-add the class in `astro:after-swap`.
@@ -71,12 +70,9 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Display/stencil headings with line-height ~.82–.86 that wrap: umlaut dots (Ü, Ä) collide with the line above. Check wrapped headings on mobile in 3.x; add a bit of padding-top or line-height ≥ .9 for multi-line headings.
 - 5.2: a real Chrome DevTools trace of the sweep is not possible in the sandbox (`browser.startTracing` IO fails); Valentin should check it once in a real browser.
 - 5.2: if Lighthouse mobile performance < 95 or TBT > 100 ms, port MorphNav to a vanilla island via onEachPageLoad (saves ~67 KB gzip/page); first try client:idle.
-- 5.1: ~120px gap between the schedule legend and the PDF block at 1512 (section padding + margin-top add up); Stückliste rows on the print sheet are not baseline-aligned (mono amount sits 2–3px high).
 - 5.4: REPORT.md must say the PDF preview is a screenshot of the print page (not rasterised from the PDF), and that the PDFs are nearly empty until Valentin fills `pdf.lines`/`pdf.tip`.
 - New vanilla component scripts: bind through `onEachPageLoad(selector, init)` (src/lib/pageInit.ts) and return a cleanup; use `REDUCED_MOTION_QUERY` from there. Tests that click the MorphNav must wait for `astro-island:not([ssr])` first.
 - REPORT: on desktop the hover photo (mockup position right 230px) covers the end of long names, e.g. "SAUERTEIG-TO…". Faithful to the mockup; mention in REPORT.md.
-- 5.1 polish: hide the schedule clock toggle when the active plan has no schedule segments ("zeitplan folgt").
-- 5.1 polish: "+30-40 %" in BR-02 step text breaks before "%"; render numbers + % with a non-breaking space (typographic fix, not a content change).
 - Phase 3 review: `onEachPageLoad` binds per selector, so two calls with the same selector and different init functions skip the second silently; key by selector + init identity or document it.
 - 3.5: re-check the parts sheet flag (inline script using `document.currentScript`) after client-side navigation.
 - Phase 3 review: `onEachPageLoad` `name` parameter is unused by callers (keep and document, or drop). Page wipe restarts the cover from 0 when a new navigation starts mid-wipe (one-frame jump; cosmetic).
@@ -224,6 +220,9 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - review-4: 404 loaf mobile margin uses `calc(var(--space-s) - 35%)` (percentage of the container width) instead of 100vw.
 - review-4: deploy workflow defaults base to `/` for `<owner>.github.io` repos, validates site/base, runs `npm run test:content` (no browser needed), uses `fetch-depth: 0`.
 - 5.0: Audit method and findings are in `docs/usability-audit.md`. Fixes: footer link/wordmark hit areas (mobile only, padding with negative margin, row gap 30px; on mobile the viewfinder focus corners of these links are therefore larger than Klein-Fokus, desktop unchanged), "andere menge" hit area, `scroll-padding-block: 72px` on `html`, 44px minimum on mobile toggles, scale factors and (opt-in `touchTarget` on Button) the PDF and starter-page buttons; the 404 button and home "Zum Starter" (SPEC §2 item 4: 40px) keep their specified sizes. MorphNav makes the rest of <body> inert while open and marks the current link with aria-current. The pill's 36px inner targets are unchanged (would alter the approved pill size).
+- 5.1: Mobile schedule notes are absolutely positioned and centred on their own hour (line-height 1.2) instead of flow-stacked; the 11px hand font wraps to two lines in the 144px column, which used to push later notes down 15-17px.
+- 5.1: PDF block top margin on recipe pages is `--space-xl` (96px) instead of `--space-2xl` (120px) so the gap after the schedule legend matches the section rhythm tokens; numbers + short units get a non-breaking space via `glueUnits` (src/lib/typography.ts), applied to work plan steps, FAQ and the PDF sheet.
+- 5.1: Starter hero right half (desktop) and the mobile home starter box gap are left unchanged: neither SPEC nor the mockups prescribe a different layout (see docs/anti-slop-pass.md).
 
 ## Blocked
 (task, reason, what was tried)

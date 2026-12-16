@@ -168,3 +168,24 @@ test('screen readers get the schedule as a list', async ({ page }) => {
   await expect(items.first()).toContainText('vorabend 21:00');
   await expect(items.last()).toHaveText('danach: genießen');
 });
+
+test('mobile notes are centred on their own hour (no drift below the tick)', async ({ page }) => {
+  test.skip(!(await isMobile(page)), 'vertical drawing is mobile only');
+  for (const planId of PLANS) {
+    const root = page.locator(`figure[data-schedule][data-plan="${planId}"]`);
+    if ((await root.count()) === 0) continue; // placeholder plan
+    const bar = (await root.locator('.sv__bar').boundingBox())!;
+    const notes = root.locator('.sv__note');
+    const count = await notes.count();
+    expect(count).toBeGreaterThan(0);
+    for (let i = 0; i < count; i++) {
+      const top = await notes.nth(i).evaluate((element) => (element as HTMLElement).style.top);
+      const box = (await notes.nth(i).boundingBox())!;
+      const expected = bar.y + parseFloat(top);
+      expect(
+        Math.abs(box.y + box.height / 2 - expected),
+        `note ${i} of ${planId}`,
+      ).toBeLessThanOrEqual(2);
+    }
+  }
+});

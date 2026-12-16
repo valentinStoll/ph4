@@ -7,6 +7,7 @@
  * Mobile (Final-Mobil-Rezept-Ganz): question in body type, tag on the right.
  */
 import type { FaqEntry } from '../lib/recipes';
+import { glueUnits } from '../lib/typography';
 import Reveal from './Reveal.astro';
 import Tag from './Tag.astro';
 
@@ -29,12 +30,12 @@ const { entries } = Astro.props;
         <span class="recipe-faq__tag">
           <Tag label={entry.tag} />
         </span>
-        <span class="recipe-faq__question">{entry.question}</span>
+        <span class="recipe-faq__question">{glueUnits(entry.question)}</span>
         <span class="recipe-faq__plus" aria-hidden="true">
           +
         </span>
       </summary>
-      <p class="recipe-faq__answer">{entry.answer}</p>
+      <p class="recipe-faq__answer">{glueUnits(entry.answer)}</p>
     </details>
   ))}
 </section>

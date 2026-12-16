@@ -1,9 +1,8 @@
 ---
 /**
  * Vertical schedule drawing (mobile < 768px, Zeit-Mobil2): example clock times,
- * the bar with ticks, chips beside it and the notes in a column
- * (each note reserves the space down to the next one, so long notes push
- * later ones down instead of overlapping). aria-hidden; the figure in
+ * the bar with ticks, chips beside it and the notes in a column (each note is
+ * centred on its own hour, so it never drifts away from its tick). aria-hidden; the figure in
  * ScheduleBar carries the text alternative.
  */
 import type { ScheduleView } from '../lib/schedule';
@@ -45,11 +44,9 @@ const { view } = Astro.props;
         </span>
       ))}
     </div>
-    <div class="sv__notes" style={`--first: ${view.firstNoteFraction}`}>
+    <div class="sv__notes">
       {view.verticalNotes.map((note) => (
-        <div class="sv__note-slot" style={`--slot: ${note.slotFraction}`}>
-          <p class="schedule__note sv__note">← {note.text}</p>
-        </div>
+        <p class="schedule__note sv__note" style={`top: ${note.offset}`}>← {note.text}</p>
       ))}
     </div>
   </div>
@@ -125,21 +122,18 @@ const { view } = Astro.props;
   }
 
   .sv__notes {
-    padding-top: calc(var(--sv-height) * var(--first));
-  }
-
-  .sv__note-slot {
-    min-height: calc(var(--sv-height) * var(--slot));
-    padding-bottom: 6px;
+    position: relative;
+    height: 100%;
   }
 
   .sv__note {
+    position: absolute;
+    left: 0;
     max-width: 140px;
     margin: 0;
-    line-height: 1.35;
-    /* Mockup: translateY(-40%) of a one-line note; a fixed shift keeps the
-       flow-based stacking collision-free for multi-line notes. */
-    transform: translateY(-6px) rotate(-2deg);
+    line-height: 1.2;
+    /* Centred on its own hour (Zeit-Mobil2 uses -40 % of a one-line note). */
+    transform: translateY(-50%) rotate(-2deg);
   }
 
   .sv__end {

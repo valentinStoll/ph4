@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from 'node:fs';
 import { test, expect } from './fixtures';
 import { ORIGIN, basePath, discoverRoutes, fileForPathname } from '../scripts/serve-dist.mjs';
 
@@ -50,4 +51,38 @@ test('directory path without trailing slash redirects to the slashed path', asyn
   const response = await redirectResponse;
   expect(response.status()).toBe(301);
   expect(response.headers().location).toBe(`${ORIGIN}${base}test/assets/`);
+});
+
+// Anti-slop pass (task 5.1): flat design, no rounded cards, shadows or glows in the built CSS.
+test.describe('built CSS stays flat', () => {
+  const cssFiles = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+      entry.isDirectory()
+        ? cssFiles(`${dir}/${entry.name}`)
+        : entry.name.endsWith('.css')
+          ? [`${dir}/${entry.name}`]
+          : [],
+    );
+
+  test('no box-shadow, text-shadow or drop-shadow', () => {
+    const css = cssFiles('dist')
+      .map((file) => readFileSync(file, 'utf8'))
+      .join('\n');
+    expect(css).not.toMatch(/(box|text)-shadow\s*:\s*(?!none)/);
+    expect(css).not.toMatch(/drop-shadow\(/);
+  });
+
+  test('border-radius only for the circle annotation (50%)', () => {
+    const css = cssFiles('dist')
+      .map((file) => readFileSync(file, 'utf8'))
+      .join('\n');
+    const radii = [...css.matchAll(/border-radius\s*:\s*([^;}]+)/g)].map((m) => m[1].trim());
+    for (const radius of radii) expect(radius).toMatch(/^(0|50%|none)$/);
+  });
+});
+
+test('numbers and units are glued with a non-breaking space (BR-02 "+30–40 %")', () => {
+  const html = readFileSync(`dist/rezepte/br-02-vollkornbrot/index.html`, 'utf8');
+  expect(html).toContain('40 %');
+  expect(html).not.toContain('40 %');
 });
