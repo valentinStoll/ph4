@@ -64,7 +64,8 @@ for (const planId of PLANS) {
     const chips = await visibleBoxes(root.locator('.schedule__chip'));
     expect(notes.length).toBeGreaterThan(0);
     expect(chips.length).toBeGreaterThan(0);
-    expectNoOverlap('notes', notes);
+    // Rotated horizontal notes have overlapping AABBs by design; tests/schedule-notes.spec.ts checks their quads.
+    if (await isMobile(page)) expectNoOverlap('notes', notes);
     expectNoOverlap('chips', chips);
     expectNoOverlap('notes vs chips', notes, chips);
     expectNoOverlap('day labels', await visibleBoxes(root.locator('.schedule__day-label')));

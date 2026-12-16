@@ -5,7 +5,7 @@
  * example clock times and day labels below. aria-hidden; the
  * figure in ScheduleBar carries the text alternative.
  */
-import type { ScheduleView } from '../lib/schedule';
+import { NOTE_BASELINE_PX, type ScheduleView } from '../lib/schedule';
 import ScheduleChip from './ScheduleChip.astro';
 
 interface Props {
@@ -16,18 +16,22 @@ const { view } = Astro.props;
 ---
 
 <div class="schedule__horizontal" aria-hidden="true">
-  <div class="sh__notes" style={`--rows: ${view.maxNoteRow}`}>
+  <div
+    class="sh__notes"
+    style={`--notes-height: ${view.horizontalNotesHeight + NOTE_BASELINE_PX}px; --baseline: ${NOTE_BASELINE_PX}px`}
+  >
     {view.horizontalNotes.map((note) => (
-      <p
-        class:list={['schedule__note', 'sh__note', `sh__note--${note.align}`]}
-        style={
-          note.align === 'right'
-            ? `right: calc(100% - ${note.offset}); --row: ${note.row}`
-            : `left: ${note.offset}; --row: ${note.row}`
-        }
-      >
-        {note.align === 'right' ? `${note.text} ↓` : `↓ ${note.text}`}
-      </p>
+      <>
+        {note.shift > 0 && (
+          <span class="sh__leader" style={`left: ${note.offset}; width: ${note.shift}px`} />
+        )}
+        <p
+          class="schedule__note sh__note"
+          style={`left: calc(${note.offset} + ${note.shift}px); --angle: -${note.angle}deg`}
+        >
+          {note.text}
+        </p>
+      </>
     ))}
   </div>
   <div class="sh__bar schedule__bar">
@@ -85,21 +89,27 @@ const { view } = Astro.props;
 
   .sh__notes {
     position: relative;
-    /* Rows sit 48px apart, 4px above the bar (Zeit-Runde5: 102px for 2 rows). */
-    height: calc(54px + var(--rows) * 48px);
+    /* Room for the rotated notes (computed in lib/schedule.ts). */
+    height: var(--notes-height);
   }
 
+  /* Written diagonally upwards, starting at the tick (B-071). */
   .sh__note {
     position: absolute;
-    bottom: calc(4px + var(--row) * 48px);
-    max-width: 230px;
+    bottom: var(--baseline);
     margin: 0;
-    line-height: 1.25;
-    transform: rotate(-1.5deg);
+    line-height: 14px;
+    white-space: nowrap;
+    transform-origin: 0 100%;
+    transform: rotate(var(--angle));
   }
 
-  .sh__note--right {
-    text-align: right;
+  /* Thin leader from the tick to a note that was shifted sideways. */
+  .sh__leader {
+    position: absolute;
+    bottom: var(--baseline);
+    height: 0;
+    border-top: 1px solid var(--ink);
   }
 
   .sh__bar {

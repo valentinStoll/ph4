@@ -249,16 +249,124 @@ export interface ScheduleView {
   ticks: string[];
   dayBands: ScheduleBandView[];
   clockLabels: { offset: string; clock: string }[];
-  /** Horizontal notes, positioned at their hour on the axis. */
-  horizontalNotes: { text: string; row: number; align: 'left' | 'right'; offset: string }[];
-  /** Highest note row (horizontal layout reserves space for all rows). */
-  maxNoteRow: number;
+  /** Horizontal notes, written diagonally upwards from their tick (see layoutHorizontalNotes). */
+  horizontalNotes: HorizontalNote[];
+  /** Vertical room in px the rotated horizontal notes need above the bar. */
+  horizontalNotesHeight: number;
   /** Vertical notes in time order; `offset` is the centre in px on the vertical bar. */
   verticalNotes: { text: string; offset: string }[];
   /** Notes in time order with their example time (screen-reader list). */
   notesInOrder: { at: number; text: string }[];
   /** Legend entries for the segment kinds that occur, in SEGMENT_KINDS order. */
   legend: { kind: SegmentKind; label: string }[];
+}
+
+/** A diagonal note on the horizontal bar. */
+export interface HorizontalNote {
+  text: string;
+  /** Tick position on the axis (CSS percentage). */
+  offset: string;
+  /** Sideways shift in px when the note would otherwise hit a neighbour (0 = none). */
+  shift: number;
+  /** Rotation in degrees, counter-clockwise (positive = upwards). */
+  angle: number;
+}
+
+/** Upward angles (deg), cycled by note index: varied, but stable between builds. */
+const NOTE_ANGLES = [38, 52, 31, 46, 55, 35, 49, 42];
+const NOTE_ANGLE_FALLBACKS = [30, 34, 38, 42, 46, 50, 55];
+/** Approximate Rock Salt 11px metrics, measured in the browser. */
+const NOTE_CHAR_PX = 7.2;
+const NOTE_BOX_HEIGHT_PX = 14;
+/** Narrowest bar the layout is computed for (about the bar width at a 1280px viewport). */
+const NOTE_LAYOUT_BAR_PX = 800;
+const NOTE_GAP_PX = 4;
+const NOTE_SHIFT_STEP_PX = 6;
+/** Distance of the note baseline above the bar (clears the 6px tick overhang). */
+export const NOTE_BASELINE_PX = 9;
+
+type Point = [number, number];
+
+/** Corners of the rotated text box, origin at the note start, y up. */
+function noteQuad(x: number, width: number, angle: number): Point[] {
+  const rad = (angle * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  const pad = NOTE_GAP_PX / 2;
+  return (
+    [
+      [-pad, -pad],
+      [width + pad, -pad],
+      [width + pad, NOTE_BOX_HEIGHT_PX + pad],
+      [-pad, NOTE_BOX_HEIGHT_PX + pad],
+    ] as Point[]
+  ).map(([u, v]): Point => [x + u * cos - v * sin, u * sin + v * cos]);
+}
+
+/** Separating-axis test for two convex quads. */
+function quadsOverlap(a: Point[], b: Point[]): boolean {
+  for (const quad of [a, b]) {
+    for (let i = 0; i < quad.length; i++) {
+      const [x1, y1] = quad[i];
+      const [x2, y2] = quad[(i + 1) % quad.length];
+      const axis: Point = [y1 - y2, x2 - x1];
+      const project = (points: Point[]) => {
+        const values = points.map(([x, y]) => x * axis[0] + y * axis[1]);
+        return [Math.min(...values), Math.max(...values)];
+      };
+      const [minA, maxA] = project(a);
+      const [minB, maxB] = project(b);
+      if (maxA <= minB || maxB <= minA) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Diagonal notes (Valentin's feedback on B-071): every note starts at its
+ * tick and rises at its own angle. The layout is computed at build time for
+ * a nominal bar width; a note that would hit an earlier one is shifted
+ * sideways (drawn with a leader line back to its tick).
+ */
+function layoutHorizontalNotes(schedule: ScheduleInput): {
+  notes: HorizontalNote[];
+  height: number;
+} {
+  const placed: Point[][] = [];
+  let height = 0;
+  const notes = notesInTimeOrder(schedule.notes).map((note, index) => {
+    const preferred = NOTE_ANGLES[index % NOTE_ANGLES.length];
+    const width = note.text.length * NOTE_CHAR_PX;
+    const tickX = (percentOnAxis(schedule, note.at) / 100) * NOTE_LAYOUT_BAR_PX;
+    // Try the preferred angle first, then the others; shift sideways only if none fits.
+    let angle = preferred;
+    let shift = Infinity;
+    for (const candidate of [preferred, ...NOTE_ANGLE_FALLBACKS]) {
+      let candidateShift = 0;
+      while (
+        placed.some((quad) =>
+          quadsOverlap(quad, noteQuad(tickX + candidateShift, width, candidate)),
+        )
+      ) {
+        candidateShift += NOTE_SHIFT_STEP_PX;
+      }
+      if (candidateShift < shift) {
+        shift = candidateShift;
+        angle = candidate;
+      }
+      if (shift === 0) break;
+    }
+    placed.push(noteQuad(tickX + shift, width, angle));
+    const rad = (angle * Math.PI) / 180;
+    height = Math.max(height, width * Math.sin(rad) + NOTE_BOX_HEIGHT_PX * Math.cos(rad));
+    return {
+      text: note.text,
+      offset: toAxisPercent(schedule, note.at),
+      shift,
+      angle,
+    };
+  });
+  return { notes, height: Math.ceil(height) };
 }
 
 /** Height of the vertical bar in px; the single source for `--sv-height` (set inline by ScheduleBarVertical). */
@@ -329,6 +437,7 @@ export function buildScheduleView(schedule: ScheduleInput): ScheduleView {
   }));
 
   const notesInOrder = notesInTimeOrder(schedule.notes);
+  const horizontal = layoutHorizontalNotes(schedule);
   const kindsPresent = new Set(schedule.segments.map((segment) => segment.kind));
 
   return {
@@ -341,13 +450,8 @@ export function buildScheduleView(schedule: ScheduleInput): ScheduleView {
       offset: toAxisPercent(schedule, mark.at),
       clock: mark.clock,
     })),
-    horizontalNotes: schedule.notes.map((note) => ({
-      text: note.text,
-      row: note.row,
-      align: note.align,
-      offset: toAxisPercent(schedule, note.at),
-    })),
-    maxNoteRow: Math.max(0, ...schedule.notes.map((note) => note.row)),
+    horizontalNotes: horizontal.notes,
+    horizontalNotesHeight: horizontal.height,
     verticalNotes: placeVerticalNotes(schedule, notesInOrder),
     notesInOrder,
     legend: SEGMENT_KINDS.filter((kind) => kindsPresent.has(kind)).map((kind) => ({
