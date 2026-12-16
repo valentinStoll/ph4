@@ -3,6 +3,8 @@ import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { FONT_FACES, assertFontsLoaded } from '../scripts/font-check.mjs';
 import { splitRingedValues, toSheetLines } from '../src/lib/pdfLines';
+import { PDF_SIZE_MARKER, pdfMetaText } from '../src/lib/pdfAssets';
+import { matchPdfAsset } from '../scripts/dev-pdf.mjs';
 
 const slugs = readdirSync('dist/rezepte', { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
@@ -86,4 +88,25 @@ test('recipe page: PDF block sits between schedule and FAQ with a loading previe
   await expect
     .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth))
     .toBe(480);
+});
+
+test.describe('PDF dev fallbacks', () => {
+  test('size label never shows the build marker in dev', () => {
+    expect(pdfMetaText(true)).toBe('pdf');
+    expect(pdfMetaText(false)).toBe(`pdf · ${PDF_SIZE_MARKER}`);
+  });
+
+  test('dev middleware matches only PDF assets below the base', () => {
+    expect(matchPdfAsset('/pdf/br-01-weizenbrot.pdf', '/')).toEqual({
+      slug: 'br-01-weizenbrot',
+      kind: 'pdf',
+    });
+    expect(matchPdfAsset('/ph4/pdf/br-01-weizenbrot-preview.webp', '/ph4/')).toEqual({
+      slug: 'br-01-weizenbrot',
+      kind: 'preview',
+    });
+    expect(matchPdfAsset('/pdf/br-01-weizenbrot/', '/')).toBeNull();
+    expect(matchPdfAsset('/pdf/concrete-print.jpg', '/')).toBeNull();
+    expect(matchPdfAsset('/pdf/x.pdf', '/ph4/')).toBeNull();
+  });
 });

@@ -25,6 +25,7 @@ import WorkPlan from '../../components/WorkPlan.astro';
 import ScheduleBar from '../../components/ScheduleBar.astro';
 import RecipeFaq from '../../components/RecipeFaq.astro';
 import { PARTS_LIST_MOBILE_MODE, PDF_PREVIEW } from '../../config';
+import { pdfMetaText } from '../../lib/pdfAssets';
 import { getSortedRecipes, type RecipeEntry } from '../../lib/recipes';
 import { resolvePhoto } from '../../lib/photos';
 import { formatRevisionStamp, recipeRevisionDate } from '../../lib/recipeStand';
@@ -182,8 +183,8 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
         <Button href={pdfHref} download variant="frame" size="small" touchTarget>
           Rezept als PDF
         </Button>
-        <!-- __PDF_SIZE__ is replaced with the file size by scripts/build-pdfs.mjs. -->
-        <span class="recipe-pdf__meta">pdf · __PDF_SIZE__</span>
+        <!-- In the build, the size marker is replaced with the file size by scripts/build-pdfs.mjs; dev shows plain "pdf". -->
+        <span class="recipe-pdf__meta">{pdfMetaText(import.meta.env.DEV)}</span>
       </div>
     </section>
 

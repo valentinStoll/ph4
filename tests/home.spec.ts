@@ -188,3 +188,30 @@ test('no horizontal overflow', async ({ page }) => {
   );
   expect(overflow).toBe(0);
 });
+
+test('mobile home: compact starter jar matches Final-Mobil-Start and is animated', async ({
+  page,
+}, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith('mobile'), 'compact jar is mobile only');
+  await page.goto(PAGE);
+  const jar = page.locator('.home-starter__compact [data-starter-jar-art]');
+  await jar.scrollIntoViewIfNeeded();
+  // Mockup: 11 px mono, 12 columns x 7 rows at line-height 1.25 (about 92 x 96 px).
+  const box = await jar.boundingBox();
+  expect(box!.height).toBeGreaterThan(90);
+  expect(box!.height).toBeLessThan(102);
+  const textWidth = await jar.evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return range.getBoundingClientRect().width;
+  });
+  expect(textWidth).toBeGreaterThan(85);
+  expect(textWidth).toBeLessThan(100);
+  expect(box!.width).toBeLessThanOrEqual(120);
+  if (!testInfo.project.name.endsWith('-reduced')) {
+    await expect(page.locator('.home-starter__compact [data-starter-jar]')).toHaveAttribute(
+      'data-running',
+      'true',
+    );
+  }
+});

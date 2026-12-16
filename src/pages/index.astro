@@ -54,7 +54,7 @@ const starterHref = withBase('/starter/');
         </StarterJar>
       </div>
 
-      <!-- Mobile (Final-Mobil-Start): ink box with the animated jar below the text. -->
+      <!-- Mobile (Final-Mobil-Start): ink box, text left, compact animated jar right (B-002). -->
       <div class="home-starter__compact">
         <div>
           <span class="home-starter__compact-code">{starter.code}</span>
@@ -189,8 +189,9 @@ const starterHref = withBase('/starter/');
 
     .home-starter__compact {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-s);
+      grid-template-columns: minmax(0, 1fr) 120px;
+      gap: 12px;
+      align-items: end;
       margin: 34px calc(-1 * var(--page-margin)) 0;
       padding: 22px var(--page-margin);
       background: var(--ink);
@@ -230,7 +231,7 @@ const starterHref = withBase('/starter/');
       font-size: 18px;
     }
 
-    /* Full box width: the jar font shrinks with the column (StarterJar). */
+    /* 120 px column right of the text, bottom-aligned (Final-Mobil-Start). */
     .home-starter__compact :global(.home-starter__compact-jar) {
       color: var(--paper);
     }

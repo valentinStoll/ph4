@@ -39,6 +39,9 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [ ] 5.3b Transition variants (low priority; 3 alternatives on /test/transitions/, blue wipe stays default, SPEC unchanged)
 - [ ] 5.4 Report
 
+## Quality loop (active since 2026-12-16)
+Valentin finds the site far from finished. Mode: BUGS.md is the work list. Rounds: one read-only critic per lens (a first-time visitor, b one-thumb mobile, c baking BR-01 from the page, d design critic vs SPEC/mockups, e broken things) at 1512/1280/390 → findings in BUGS.md → builder fixes highest severity in small batches → verifier re-checks → mark fixed, commit "fix: …" per batch. Repeat until a full round finds no high and at most a few medium. Then 5.1 (part 1 committed as a9ef5f6, verification pending) → 5.4; 5.3b only if usage is left.
+
 ## Build environment notes (read before running anything)
 - Commands run in a sandbox. **Binding a local port fails with EPERM**: `astro dev`, `astro preview`, `http-server`, Lighthouse etc. cannot listen. Do not try to work around this.
 - Playwright therefore does **not** use a web server. Tests and scripts load the built site from `dist/` through request interception on a fake origin: `context.route('http://ph4.test/**', route => route.fulfill({ path: <file in dist> }))` (map `/x/` → `dist/x/index.html`, unknown → `dist/404.html` with status 404). Shared helper: `scripts/serve-dist.mjs` (`serveDist`, `discoverRoutes`, `routeSlug`, `ORIGIN`, `CHROMIUM_ARGS`). Tests import `test`/`expect` from `tests/fixtures.ts` (serving is automatic). `npm run test:visual` builds then runs Playwright; `npm run shoot -- <task> [--include-test] [--routes=/,/x/]` writes `.shots/<task>/<desktop|laptop|mobile>[-reduced]/<slug>.png`.

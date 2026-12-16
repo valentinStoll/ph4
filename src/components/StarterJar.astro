@@ -10,8 +10,9 @@
  * - The inline script animates every `[data-starter-jar]` and pauses while
  *   it is offscreen or the tab is hidden.
  *
- * `artOnly` renders just the jar (no note, stages or text), e.g. on the ink
- * starter box of the mobile home page; the colour then follows `currentColor`.
+ * `artOnly` renders just a compact jar (12 x 7 characters, Final-Mobil-Start;
+ * no note, stages or text) for the ink starter box of the mobile home page;
+ * the colour then follows `currentColor`. It animates like the full jar.
  *
  * Slots: default (heading + text above the rows), `note` (MarginNote under
  * the jar), `actions` (button below the rows).
@@ -23,6 +24,7 @@ import {
   JAR_ROWS,
   JAR_STATIC_TICK,
   JAR_STAGE_COUNT,
+  renderCompactJarFrame,
   renderJarFrame,
 } from '../lib/starterJar';
 
@@ -45,13 +47,14 @@ if (stages.length !== JAR_STAGE_COUNT) {
   throw new Error(`StarterJar needs ${JAR_STAGE_COUNT} stages, got ${stages.length}`);
 }
 
-const frame = renderJarFrame(JAR_STATIC_TICK);
+const frame = (artOnly ? renderCompactJarFrame : renderJarFrame)(JAR_STATIC_TICK);
 const hasNote = !artOnly && Astro.slots.has('note');
 ---
 
 <div
   class:list={['starter-jar', artOnly && 'starter-jar--art-only', extraClass]}
   data-starter-jar
+  data-jar-compact={artOnly ? 'true' : undefined}
   data-stage={frame.stage}
   data-level={frame.level.toFixed(2)}
 >
@@ -105,7 +108,12 @@ const hasNote = !artOnly && Astro.slots.has('note');
 
 <script>
   import { REDUCED_MOTION_QUERY, onEachPageLoad } from '../lib/pageInit';
-  import { JAR_STATIC_TICK, JAR_TICK_MS, renderJarFrame } from '../lib/starterJar';
+  import {
+    JAR_STATIC_TICK,
+    JAR_TICK_MS,
+    renderCompactJarFrame,
+    renderJarFrame,
+  } from '../lib/starterJar';
 
   const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
 
@@ -113,6 +121,7 @@ const hasNote = !artOnly && Astro.slots.has('note');
   function animateJar(root: HTMLElement) {
     const art = root.querySelector<HTMLElement>('[data-starter-jar-art]');
     if (!art) return;
+    const render = root.dataset.jarCompact ? renderCompactJarFrame : renderJarFrame;
     // The static server frame stays as long as the jar has not moved.
     const staticArt = art.textContent ?? '';
     const staticStage = root.dataset.stage ?? '';
@@ -123,7 +132,7 @@ const hasNote = !artOnly && Astro.slots.has('note');
     let onScreen = false;
 
     function draw() {
-      const frame = renderJarFrame(tick);
+      const frame = render(tick);
       if (art!.textContent !== frame.art) art!.textContent = frame.art;
       root.dataset.stage = String(frame.stage);
       root.dataset.level = frame.level.toFixed(2);
@@ -232,6 +241,16 @@ const hasNote = !artOnly && Astro.slots.has('note');
 
   .starter-jar--art-only {
     display: block;
+  }
+
+  /* Compact jar: fixed 11 px like the mockup, no room for a note. */
+  .starter-jar--art-only .starter-jar__art-wrap {
+    --jar-font-size: 11px;
+    margin-bottom: 0;
+  }
+
+  .starter-jar--art-only .starter-jar__art {
+    line-height: 1.25;
   }
 
   .starter-jar--art-only .starter-jar__art {

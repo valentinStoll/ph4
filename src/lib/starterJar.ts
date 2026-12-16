@@ -108,3 +108,33 @@ export function renderJarFrame(tick: number): JarFrame {
   const stage = phase < 0.15 ? 0 : phase < 0.75 ? 1 : 2;
   return { art: lines.join('\n'), stage, level };
 }
+
+/** Compact jar (Final-Mobil-Start): 12 columns x 7 rows, 11 px mono, rendered next to the text. */
+export const COMPACT_JAR_COLS = 12;
+export const COMPACT_JAR_ROWS = 7;
+const COMPACT_INNER_ROWS = 5;
+const COMPACT_INNER_COLS = 7;
+
+/**
+ * Renders the compact jar at animation tick `tick`: the same rise-and-fall
+ * cycle and stages as `renderJarFrame`, drawn like the jar in the mobile
+ * mockup (`.-------.` lid, `~` surface, `:` and `.` starter).
+ */
+export function renderCompactJarFrame(tick: number): JarFrame {
+  const { stage, level } = renderJarFrame(tick);
+  // 2 filled rows right after feeding, 4 at the peak.
+  const filled = Math.max(1, Math.round(level * COMPACT_INNER_ROWS));
+  const lines = ['   .-------.'];
+  for (let row = 0; row < COMPACT_INNER_ROWS; row++) {
+    const fromBottom = COMPACT_INNER_ROWS - row;
+    let inner = '';
+    for (let col = 0; col < COMPACT_INNER_COLS; col++) {
+      if (fromBottom > filled) inner += ' ';
+      else if (fromBottom === filled) inner += '~';
+      else inner += hash(col, row + Math.floor(tick / 2)) > 0.55 ? ':' : '.';
+    }
+    lines.push(`   |${inner}|`);
+  }
+  lines.push("   '-------'");
+  return { art: lines.join('\n'), stage, level };
+}
