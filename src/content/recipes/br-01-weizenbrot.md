@@ -88,7 +88,4 @@ plans:
 faq:
   - { tag: ging schief, question: "TODO(valentin): Frage", answer: "TODO(valentin)" }
   - { tag: abkürzung, question: "TODO(valentin): Frage", answer: "TODO(valentin)" }
-pdf:
-  lines: [{ part: vorabend, text: "TODO(valentin)" }]
-  tip: "TODO(valentin)"
 ---

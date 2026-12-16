@@ -4,7 +4,7 @@ import { basePath } from '../scripts/serve-dist.mjs';
 import { FONT_FACES, assertFontsLoaded } from '../scripts/font-check.mjs';
 import { splitRingedValues, toSheetLines } from '../src/lib/pdfLines';
 import { PDF_SIZE_MARKER, pdfMetaText } from '../src/lib/pdfAssets';
-import { PREVIEW_WIDTH, matchPdfAsset } from '../scripts/dev-pdf.mjs';
+import { PREVIEW_WIDTH, matchPdfAsset, renderPrintAssets } from '../scripts/dev-pdf.mjs';
 import { PDF_PREVIEW } from '../src/config';
 
 const slugs = readdirSync('dist/rezepte', { withFileTypes: true })
@@ -19,6 +19,8 @@ test.describe('PDF files', () => {
       const pdf = readFileSync(`dist/pdf/${slug}.pdf`).toString('latin1');
       expect(pdf.startsWith('%PDF')).toBe(true);
       expect(pdf.match(/\/Type\s*\/Page(?![A-Za-z])/g)).toHaveLength(1);
+      // Concrete and millimetre-paper textures are embedded (B-072).
+      expect(pdf.match(/\/Subtype\s*\/Image/g)?.length ?? 0).toBeGreaterThanOrEqual(2);
       // A4 in points (595 x 842).
       expect(pdf).toMatch(/\/MediaBox\s*\[\s*0 0 59[45]\.\d+ 841\.\d+\s*\]/);
     });
@@ -128,5 +130,49 @@ test.describe('PDF dev fallbacks', () => {
     expect(matchPdfAsset('/pdf/br-01-weizenbrot/', '/')).toBeNull();
     expect(matchPdfAsset('/pdf/concrete-print.jpg', '/')).toBeNull();
     expect(matchPdfAsset('/pdf/x.pdf', '/ph4/')).toBeNull();
+  });
+});
+
+test.describe('dev PDF route (B-072)', () => {
+  test('renderPrintAssets of the dev integration yields a one-page PDF with textures', async ({
+    page,
+    context,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'fixed A4 layout, runs once');
+    const { default: sharp } = await import('sharp');
+    const failed: string[] = [];
+    page.on('response', (response) => {
+      if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`);
+    });
+    await page.setViewportSize({ width: 794, height: 1123 });
+    await page.goto(`${basePath()}pdf/br-01-weizenbrot/`, { waitUntil: 'networkidle' });
+    const { pdf, preview } = await renderPrintAssets(page, context, sharp);
+    expect(failed).toEqual([]);
+    const text = pdf.toString('latin1');
+    expect(text.startsWith('%PDF')).toBe(true);
+    expect(text.match(/\/Type\s*\/Page(?![A-Za-z])/g)).toHaveLength(1);
+    expect(text.match(/\/Subtype\s*\/Image/g)?.length ?? 0).toBeGreaterThanOrEqual(2);
+    expect((await sharp(preview).metadata()).width).toBe(PREVIEW_WIDTH);
+  });
+});
+
+test.describe('PDF sheet content is derived from the recipe (B-072)', () => {
+  test('BR-01 print page lists steps per daypart and a tip, without TODO lines', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'fixed A4 layout, runs once');
+    await page.goto(`${basePath()}pdf/br-01-weizenbrot/`);
+    const notes = page.locator('.notes');
+    await expect(notes).not.toContainText('TODO');
+    await expect(page.locator('.underline')).toHaveText([
+      'vorabend',
+      'morgens',
+      'mittags',
+      'nachmittags',
+      'abends',
+      'tag 2',
+    ]);
+    await expect(page.locator('.ring')).toHaveCount(1);
+    await expect(page.locator('.tip')).toContainText('tipp: ');
   });
 });

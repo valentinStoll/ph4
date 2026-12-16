@@ -7,7 +7,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { photoFileName } from './lib/photos';
-import { DAYPARTS, SCHEDULE_DAYS, SEGMENT_KINDS } from './lib/schedule';
+import { SCHEDULE_DAYS, SEGMENT_KINDS } from './lib/schedule';
 
 // PH4_CONTENT_DIR lets scripts/check-content-invalid.mjs point the recipe
 // loader at a temporary folder with broken frontmatter.
@@ -169,10 +169,6 @@ const recipeSchema = z.object({
     .refine(hasUniqueIds, { message: 'variant ids must be unique' }),
   plans: z.array(planSchema).min(1).refine(hasUniqueIds, { message: 'plan ids must be unique' }),
   faq: z.array(faqEntrySchema),
-  pdf: z.object({
-    lines: z.array(z.object({ part: z.enum(DAYPARTS), text: z.string().min(1) })).min(1),
-    tip: z.string().min(1),
-  }),
 });
 
 const starterSchema = z.object({

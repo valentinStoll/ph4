@@ -132,8 +132,8 @@ plans:               # plan toggle; first = default
       notes: [{ at: 0, text: "starter aus dem kühlschrank, füttern", row: 0, align: left }, …]
 faq:
   - { tag: ging schief, question: "…", answer: "…" }
-pdf: { lines: [{ part: mittags, text: "…" }, …], tip: "…" }
 ```
+The PDF sheet has no own fields: its lines are derived from the default plan (one condensed line per step, grouped by daypart) and the tip from the first step note, else the first FAQ answer (Valentin, feedback round 2).
 Starter page `/starter` (ST-00) uses the same layout family with its own fields (rhythm, feeding ratio).
 
 ## 10. Small parts

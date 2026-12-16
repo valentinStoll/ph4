@@ -1,15 +1,17 @@
 // Content preparation for the recipe PDF (SPEC §8, PDF3-4-Lebendig-Spalte).
-import type { Daypart } from './schedule';
-
 export interface PdfLine {
-  part: Daypart;
+  /** Daypart label ("mittags") or, for steps outside the dayparts, the plan's phase ("tag 2"). */
+  part: string;
   text: string;
 }
+
+/** Marker of text that Valentin still has to write. */
+const TODO_MARKER = 'TODO(valentin)';
 
 /** One line on the sheet; `partLabel` is set on the first line of a daypart. */
 export interface PdfSheetLine {
   text: string;
-  partLabel?: Daypart;
+  partLabel?: string;
   /** Slight tilt in degrees, cycling through a fixed pattern (±0.6°). */
   tilt: number;
 }
@@ -50,4 +52,60 @@ export function splitRingedValues(texts: string[]): TextSegment[][] {
     if (rest) segments.push({ text: rest, ringed: false });
     return segments;
   });
+}
+
+/** Longest head of a condensed step before it is cut at its last " und ". */
+const MAX_HEAD_CHARS = 34;
+/** Key value of a step: percentage or temperature ("+50 %", "250 °C", "20–25 min"). */
+const KEY_VALUE = /[+−-]?\d+(?:[–-]\d+)?\s?(?:%|°C)/i;
+
+/** A time span in a text ("50 min", "3–4 h"). */
+const TIME_VALUE = /\d\s?(?:min|h)\b/;
+
+interface PlanStepInput {
+  phase: string;
+  text: string;
+  duration: string;
+  note?: string;
+}
+
+/**
+ * Condenses one work-plan step to a short sheet line: the head of its text
+ * (up to the first comma, full stop, semicolon or bracket), a key value
+ * (percentage or temperature from the rest of the text) and its duration.
+ * Placeholder text stays untouched so the TODO stays visible.
+ */
+export function condenseStep(step: PlanStepInput): string {
+  if (step.text.includes(TODO_MARKER)) return step.text;
+  const sentence = step.text.replace(/^Entwurf:\s*/, '');
+  const [head = sentence] = sentence.split(/[,.;(]/);
+  let title = head.trim().toLowerCase().replace(/°c\b/g, '°C');
+  if (title.length > MAX_HEAD_CHARS && title.includes(' und ')) {
+    title = title.slice(0, title.lastIndexOf(' und '));
+  }
+  const rest = sentence.slice(head.length);
+  // Do not repeat a value the head already names ("topf 50 min bei 250 °C vorheizen").
+  const keyValue = KEY_VALUE.test(title) ? undefined : KEY_VALUE.exec(rest)?.[0];
+  const duration = TIME_VALUE.test(title) ? undefined : step.duration;
+  return [title, keyValue, duration].filter(Boolean).join(' · ');
+}
+
+/** Sheet lines of a plan: one condensed line per step, grouped by the step's phase. */
+export function deriveSheetLines(steps: PlanStepInput[]): PdfLine[] {
+  return steps.map((step) => ({ part: step.phase.toLowerCase(), text: condenseStep(step) }));
+}
+
+/**
+ * The one tip on the sheet: the first work-plan note, else the first FAQ
+ * answer that is not a placeholder, else the placeholder itself.
+ */
+export function pickTip(
+  steps: PlanStepInput[],
+  faq: { answer: string }[],
+): { text: string; isPlaceholder: boolean } {
+  const note = steps.find((step) => step.note)?.note;
+  if (note) return { text: note, isPlaceholder: false };
+  const answer = faq.find((entry) => !entry.answer.includes(TODO_MARKER))?.answer;
+  if (answer) return { text: answer, isPlaceholder: false };
+  return { text: `${TODO_MARKER}: ein Tipp`, isPlaceholder: true };
 }

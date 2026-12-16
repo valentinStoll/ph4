@@ -21,5 +21,4 @@ plans:
     steps: [{ phase: Mittags, text: "TODO(valentin) – Ablauf wie BR-01, Stockgare bis +30–40 %", duration: "" }]
     schedule: { start: { day: vorabend, clock: "21:00" }, segments: [], ticks: [], notes: [] }
 faq: [{ tag: ging schief, question: "TODO(valentin)", answer: "TODO(valentin)" }]
-pdf: { lines: [{ part: mittags, text: "TODO(valentin)" }], tip: "TODO(valentin)" }
 ---

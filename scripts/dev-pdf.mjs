@@ -2,7 +2,9 @@
 // that scripts/build-pdfs.mjs writes (dist/pdf/<slug>.pdf and
 // <slug>-preview.webp) do not exist. This middleware renders them on demand
 // from the running dev server's print page /pdf/<slug>/ with Playwright and
-// caches them for a minute.
+// caches them for a minute. The print page's textures are public files
+// (public/pdf/concrete-print.jpg, public/assets/paper-fine.jpg), so they load
+// under `astro dev` too.
 // Fallbacks when Chromium is unavailable: the PDF URL redirects to the print
 // page (which opens fine in the browser), the preview is a plain SVG frame.
 import { join } from 'node:path';
@@ -33,6 +35,30 @@ function placeholderSvg() {
   );
 }
 
+/**
+ * Renders the open print page (794 x 1123 viewport) to the PDF and the preview
+ * image. Same CDP call as scripts/build-pdfs.mjs: `printBackground` keeps the
+ * textures, and page.pdf() fails in the sandboxed Chromium.
+ * @param {import('@playwright/test').Page} page
+ * @param {import('@playwright/test').BrowserContext} context
+ * @param {(input: Buffer) => import('sharp').Sharp} sharp
+ */
+export async function renderPrintAssets(page, context, sharp) {
+  await page.evaluate(() => document.fonts.ready);
+  const session = await context.newCDPSession(page);
+  const { data } = await session.send('Page.printToPDF', {
+    printBackground: true,
+    preferCSSPageSize: true,
+    transferMode: 'ReturnAsBase64',
+  });
+  const png = await page.screenshot({ type: 'png' });
+  const preview = await sharp(png)
+    .resize({ width: PREVIEW_WIDTH })
+    .webp({ quality: 82 })
+    .toBuffer();
+  return { pdf: Buffer.from(data, 'base64'), preview };
+}
+
 export default function devPdf() {
   let base = '/';
   const cache = new Map();
@@ -54,14 +80,7 @@ export default function devPdf() {
         // Unknown slugs hit the 404 page: never serve that as a PDF.
         if (!response?.ok())
           throw new Error(`print page /pdf/${slug}/ answered ${response?.status()}`);
-        await page.evaluate(() => document.fonts.ready);
-        const pdf = await page.pdf({ printBackground: true, preferCSSPageSize: true });
-        const png = await page.screenshot({ type: 'png' });
-        const preview = await sharp(png)
-          .resize({ width: PREVIEW_WIDTH })
-          .webp({ quality: 82 })
-          .toBuffer();
-        return { pdf, preview };
+        return await renderPrintAssets(page, context, sharp);
       } finally {
         await browser.close();
       }

@@ -25,5 +25,4 @@ plans:
     steps: [{ phase: Morgens, text: "TODO(valentin) – kneten bis Fenstertest, Butter am Ende, 3 gleiche Stücke, Deckel bei 1,5–2 cm unter Rand", duration: "" }]
     schedule: { start: { day: tag 1, clock: "07:00" }, segments: [], ticks: [], notes: [] }
 faq: [{ tag: abkürzung, question: "TODO(valentin)", answer: "TODO(valentin)" }]
-pdf: { lines: [{ part: morgens, text: "TODO(valentin)" }], tip: "TODO(valentin)" }
 ---

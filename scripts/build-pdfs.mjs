@@ -8,10 +8,10 @@
 // PDF itself to an image would need an extra rasteriser).
 // Fails (exit 1) when a recipe has no PDF, a PDF has not exactly one page, or
 // the sheet content overflows the A4 page.
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FONT_FACES } from './font-check.mjs';
-import { DIST, PROJECT_ROOT, reportFailures, withDistPage } from './render-dist.mjs';
+import { DIST, reportFailures, withDistPage } from './render-dist.mjs';
 
 const { default: sharp } = await import('sharp');
 
@@ -20,9 +20,6 @@ const PDF_DIR = join(DIST, 'pdf');
 const PAGE = { width: 794, height: 1123 };
 /** Placeholder in the recipe page that receives the PDF file size. */
 const SIZE_MARKER = '__PDF_SIZE__';
-/** Print-only concrete texture for the sidebar (the web one is 2048 px, ~540 kb in a PDF). */
-const CONCRETE_SOURCE = join(PROJECT_ROOT, 'public/assets/concrete-a.jpg');
-const CONCRETE_PRINT = { file: join(PDF_DIR, 'concrete-print.jpg'), size: 1024, quality: 70 };
 const PRINT_FONTS = [
   FONT_FACES.stencil,
   FONT_FACES.display,
@@ -97,13 +94,6 @@ if (recipeSlugs.length === 0 || missing.length > 0) {
   process.exit(1);
 }
 
-// Smaller sidebar texture for the PDFs only; the print page links to this file.
-mkdirSync(PDF_DIR, { recursive: true });
-await sharp(CONCRETE_SOURCE)
-  .resize(CONCRETE_PRINT.size, CONCRETE_PRINT.size)
-  .jpeg({ quality: CONCRETE_PRINT.quality, mozjpeg: true })
-  .toFile(CONCRETE_PRINT.file);
-
 const failures = [];
 for (const slug of printSlugs) {
   try {
@@ -134,6 +124,13 @@ for (const slug of printSlugs) {
         writeFileSync(pdfFile, Buffer.from(data, 'base64'));
         const pages = countPdfPages(readFileSync(pdfFile));
         if (pages !== 1) throw new Error(`PDF has ${pages} pages, expected 1`);
+        // Both textures (concrete sidebar, millimetre paper) are embedded images.
+        const images = (
+          readFileSync(pdfFile)
+            .toString('latin1')
+            .match(/\/Subtype\s*\/Image/g) ?? []
+        ).length;
+        if (images < 2) throw new Error(`PDF embeds ${images} images, background textures missing`);
 
         const screenshot = await page.screenshot({ type: 'png' });
         await sharp(screenshot)
