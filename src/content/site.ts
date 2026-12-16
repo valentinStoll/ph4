@@ -9,6 +9,9 @@ export const SITE_NOTES = {
   // TODO(valentin): confirm wording (from mockup)
   /** Margin note at the home page loaf, one entry per line. */
   loafNote: ['das ohr! entsteht im ofen,', 'wenn der schnitt aufreißt.'],
+  // TODO(valentin): confirm wording (from mockup)
+  /** Closing line under the work steps, on the recipe page and (lowercase) on the PDF. */
+  closing: 'Geh nach dem Teig, nicht nach der Uhr.',
 } as const;
 
 /**

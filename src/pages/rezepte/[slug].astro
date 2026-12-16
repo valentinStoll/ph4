@@ -13,6 +13,7 @@
 import type { GetStaticPaths } from 'astro';
 import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
 import PageHero from '../../components/PageHero.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import DimensionLine from '../../components/DimensionLine.astro';
@@ -23,7 +24,7 @@ import TitleBlock from '../../components/TitleBlock.astro';
 import WorkPlan from '../../components/WorkPlan.astro';
 import ScheduleBar from '../../components/ScheduleBar.astro';
 import RecipeFaq from '../../components/RecipeFaq.astro';
-import { PARTS_LIST_MOBILE_MODE } from '../../config';
+import { PARTS_LIST_MOBILE_MODE, PDF_PREVIEW } from '../../config';
 import { getSortedRecipes, type RecipeEntry } from '../../lib/recipes';
 import { resolvePhoto } from '../../lib/photos';
 import { formatRevisionStamp, recipeRevisionDate } from '../../lib/recipeStand';
@@ -49,6 +50,7 @@ const length = formatNumber(recipe.loaf.lengthCm);
 const width = formatNumber(recipe.loaf.widthCm);
 const partsSheetMode = PARTS_LIST_MOBILE_MODE === 'sheet';
 const pdfHref = withBase(`/pdf/${slug}.pdf`);
+const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
 ---
 
 <BaseLayout title={recipe.title} description={recipe.subtitle} ogImage={`/og/${slug}.png`}>
@@ -72,9 +74,6 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
           </span>
         ))}
       </Fragment>
-      <a class="recipe-hero__pdf" href={pdfHref}>
-        Rezept als PDF
-      </a>
       <figure slot="visual" class="recipe-hero__photo">
         <Picture
           src={resolvePhoto(recipe.photos.loaf)}
@@ -163,6 +162,31 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
       </div>
     </section>
 
+    <section class="recipe-pdf" aria-label="Rezept als PDF">
+      <figure class="recipe-pdf__sheet">
+        <img
+          src={pdfPreviewSrc}
+          width={PDF_PREVIEW.width}
+          height={PDF_PREVIEW.height}
+          alt={`Vorschau: erste Seite des Rezept-PDFs ${recipe.title}`}
+          loading="lazy"
+          decoding="async"
+          class="recipe-pdf__img"
+        />
+        <figcaption class="recipe-aside__caption">
+          <span class="recipe-aside__caption-label">pdf</span>
+          <span class="recipe-aside__caption-text">{recipe.title} · a4</span>
+        </figcaption>
+      </figure>
+      <div class="recipe-pdf__action">
+        <Button href={pdfHref} download variant="frame" size="small">
+          Rezept als PDF
+        </Button>
+        <!-- __PDF_SIZE__ is replaced with the file size by scripts/build-pdfs.mjs. -->
+        <span class="recipe-pdf__meta">pdf · __PDF_SIZE__</span>
+      </div>
+    </section>
+
     <RecipeFaq entries={recipe.faq} />
 
     {partsSheetMode && (
@@ -189,16 +213,6 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
 <style>
   .recipe [hidden] {
     display: none !important;
-  }
-
-  .recipe-hero__pdf {
-    display: inline-block;
-    margin-top: 14px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.6;
-    text-transform: lowercase;
-    text-underline-offset: 2px;
   }
 
   .recipe-hero__photo {
@@ -233,13 +247,18 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
 
   /* Crumb photo framed like the Stückliste/Schriftfeld: 2px ink frame, paper
    * ground, caption bar with a black label cell, rules 2px ink. */
-  .recipe-aside__crumb {
-    margin-top: 8px;
+  .recipe-aside__crumb,
+  .recipe-pdf__sheet {
     border: var(--rule) solid var(--ink);
     background: var(--paper);
   }
 
-  .recipe-aside__crumb :global(.recipe-aside__crumb-img) {
+  .recipe-aside__crumb {
+    margin-top: 8px;
+  }
+
+  .recipe-aside__crumb :global(.recipe-aside__crumb-img),
+  .recipe-pdf__img {
     display: block;
   }
 
@@ -293,17 +312,45 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
     margin-top: 16px;
   }
 
+  /* PDF block: framed first-page preview (like the crumb photo) next to the link. */
+  .recipe-pdf {
+    display: flex;
+    align-items: flex-end;
+    gap: 32px;
+    margin-top: var(--space-2xl);
+  }
+
+  .recipe-pdf__sheet {
+    width: 220px;
+    flex: none;
+    margin: 0;
+  }
+
+  /* Whole-pixel height: no fractional page height (bar/footer maths). */
+  .recipe-pdf__img {
+    width: 100%;
+    height: 311px;
+  }
+
+  .recipe-pdf__action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .recipe-pdf__meta {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    text-transform: lowercase;
+  }
+
   .recipe :global(.recipe-faq) {
     padding: var(--space-2xl) 0 var(--space-xl);
   }
 
   /* Mobile (Final-Mobil-Rezept-Ganz): one column, code + duration on top. */
   @media (max-width: 767px) {
-    .recipe-hero__pdf {
-      margin: 0;
-      font-size: 10px;
-    }
-
     .recipe-hero__photo {
       padding-bottom: 48px;
     }
@@ -349,6 +396,13 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
     .recipe-schedule__head {
       display: block;
       margin-bottom: 14px;
+    }
+
+    .recipe-pdf {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      margin-top: 34px;
     }
 
     .recipe :global(.recipe-faq) {

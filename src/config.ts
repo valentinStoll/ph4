@@ -18,3 +18,6 @@ export const THEME_COLOR = '#b7b5b0';
  */
 export type PartsListMobileMode = 'sheet' | 'stacked';
 export const PARTS_LIST_MOBILE_MODE: PartsListMobileMode = 'sheet';
+
+/** Size of the generated PDF first-page preview (scripts/build-pdfs.mjs). */
+export const PDF_PREVIEW = { width: 480, height: 679 } as const;

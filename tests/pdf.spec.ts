@@ -1,0 +1,82 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { test, expect } from './fixtures';
+import { basePath } from '../scripts/serve-dist.mjs';
+import { splitRingedValues, toSheetLines } from '../src/lib/pdfLines';
+
+const slugs = readdirSync('dist/rezepte', { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name);
+
+test.describe('PDF files', () => {
+  for (const slug of slugs) {
+    test(`${slug}: one A4 page and a preview image`, () => {
+      expect(existsSync(`dist/pdf/${slug}-preview.webp`)).toBe(true);
+      const pdf = readFileSync(`dist/pdf/${slug}.pdf`).toString('latin1');
+      expect(pdf.startsWith('%PDF')).toBe(true);
+      expect(pdf.match(/\/Type\s*\/Page(?![A-Za-z])/g)).toHaveLength(1);
+      // A4 in points (595 x 842).
+      expect(pdf).toMatch(/\/MediaBox\s*\[\s*0 0 59[45]\.\d+ 841\.\d+\s*\]/);
+    });
+  }
+});
+
+test.describe('PDF content helpers', () => {
+  test('rings only the first percentage value; groups dayparts', () => {
+    const lines = toSheetLines([
+      { part: 'mittags', text: 'stockgare bis +50 % (4–5 h)' },
+      { part: 'mittags', text: 'noch 30 % mehr' },
+      { part: 'abends', text: 'formen' },
+    ]);
+    expect(lines.map((line) => line.partLabel)).toEqual(['mittags', undefined, 'abends']);
+    expect(lines.every((line) => Math.abs(line.tilt) <= 0.6)).toBe(true);
+    const segments = splitRingedValues(lines.map((line) => line.text));
+    expect(segments[0].filter((s) => s.ringed).map((s) => s.text)).toEqual(['+50 %']);
+    expect(segments[1].some((s) => s.ringed)).toBe(false);
+  });
+});
+
+test('print page: fonts, sidebar width and A4 size', async ({ page }) => {
+  await page.setViewportSize({ width: 794, height: 1123 });
+  await page.goto(`${basePath()}pdf/${slugs[0]}/`);
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('nav, footer, script[src]')).toHaveCount(0);
+  const fonts = await page.evaluate(() => ({
+    caveat: document.fonts.check('500 29px Caveat'),
+    rockSalt: document.fonts.check('12px "Rock Salt"'),
+    stencil: document.fonts.check('900 54px "Big Shoulders Stencil Display"'),
+  }));
+  expect(fonts).toEqual({ caveat: true, rockSalt: true, stencil: true });
+  const sidebar = await page.locator('.side').boundingBox();
+  expect(sidebar?.width).toBe(260);
+  const sheet = await page.locator('[data-pdf-sheet]').boundingBox();
+  expect([sheet?.width, sheet?.height]).toEqual([794, 1123]);
+  await expect(page.locator('.side__url')).toContainText('example.org');
+});
+
+test('recipe page: PDF block sits between schedule and FAQ with a loading preview', async ({
+  page,
+}) => {
+  const slug = slugs[0];
+  await page.goto(`${basePath()}rezepte/${slug}/`);
+  const link = page.locator('a', { hasText: 'Rezept als PDF' });
+  await expect(link).toHaveCount(1);
+  await expect(link).toHaveAttribute('href', `${basePath()}pdf/${slug}.pdf`);
+  await expect(link).toHaveAttribute('download', '');
+  await expect(page.locator('.recipe-pdf__meta')).toHaveText(/^pdf · \d+ kb$/);
+
+  const order = await page.evaluate(() => {
+    const top = (selector: string) => document.querySelector(selector)!.getBoundingClientRect().top;
+    return [top('.recipe-schedule'), top('.recipe-pdf'), top('.recipe-faq')];
+  });
+  expect(order[0]).toBeLessThan(order[1]);
+  expect(order[1]).toBeLessThan(order[2]);
+
+  const img = page.locator('.recipe-pdf__img');
+  await expect(img).toHaveAttribute('loading', 'lazy');
+  await expect(img).toHaveAttribute('alt', /^Vorschau: erste Seite des Rezept-PDFs /);
+  await img.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth))
+    .toBe(480);
+});

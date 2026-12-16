@@ -27,7 +27,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 3.5 Page transition
 - [x] Phase 3 review fixes
 ## Phase 4
-- [ ] 4.1 Recipe PDF
+- [x] 4.1 Recipe PDF
 - [ ] 4.2 Favicons and OG images
 - [ ] 4.3 404, Impressum, Datenschutz
 - [ ] 4.4 GitHub Pages workflow
@@ -71,6 +71,10 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Display/stencil headings with line-height ~.82–.86 that wrap: umlaut dots (Ü, Ä) collide with the line above. Check wrapped headings on mobile in 3.x; add a bit of padding-top or line-height ≥ .9 for multi-line headings.
 - 5.2: a real Chrome DevTools trace of the sweep is not possible in the sandbox (`browser.startTracing` IO fails); Valentin should check it once in a real browser.
 - 5.2: if Lighthouse mobile performance < 95 or TBT > 100 ms, port MorphNav to a vanilla island via onEachPageLoad (saves ~67 KB gzip/page); first try client:idle.
+- 5.2: recipe PDFs are ~713 kb, ~540 kb of it the 2048px concrete JPEG in the sidebar (260 css px wide). Use a ~1024px lower-quality copy on the print page only (target 200–250 kb per PDF).
+- 5.3: build-pdfs overflow guard only checks `.notes` scrollHeight; a long sidebar Stückliste/title is clipped silently by `.sheet-a4 overflow:hidden`, and lines can run under the absolutely positioned signature. Extend the guard. Also: `PREVIEW_WIDTH` in scripts/build-pdfs.mjs duplicates `PDF_PREVIEW` in src/config.ts (read from one place).
+- 5.1: ~120px gap between the schedule legend and the PDF block at 1512 (section padding + margin-top add up); Stückliste rows on the print sheet are not baseline-aligned (mono amount sits 2–3px high).
+- 5.4: REPORT.md must say the PDF preview is a screenshot of the print page (not rasterised from the PDF), and that the PDFs are nearly empty until Valentin fills `pdf.lines`/`pdf.tip`.
 - New vanilla component scripts: bind through `onEachPageLoad(selector, init)` (src/lib/pageInit.ts) and return a cleanup; use `REDUCED_MOTION_QUERY` from there. Tests that click the MorphNav must wait for `astro-island:not([ssr])` first.
 - REPORT: on desktop the hover photo (mockup position right 230px) covers the end of long names, e.g. "SAUERTEIG-TO…". Faithful to the mockup; mention in REPORT.md.
 - 5.1 polish: hide the schedule clock toggle when the active plan has no schedule segments ("zeitplan folgt").
@@ -198,6 +202,12 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 3.1c(c) photos: oval.jpg (whole-grain look) now BR-02, BR-01 uses rund.jpg (assumption). BR-01 loaf dimensions (30 x 20 cm, oval basket) are TODO(valentin) and do not fit a round loaf; left unchanged.
 - 3.1c(c) starter drafts (every paragraph prefixed "Entwurf: ", `sections` in st-00-starter.md; intro replaced by a draft too). Claims and sources (R = raw notes, V = Valentin's message): 1:1:1 = starter:flour:water by weight, 50/50/50 example (V, R); 1:2:2 when warmer or longer until baking, slower with more food (V, R "über 24 °C ... 1:2:2"); warmer faster / cooler slower (V); about 4–6 h at room temperature (jarStages in content); over 24 °C feed twice daily or 1:2:2 (R); cold starter wakes faster with ~45 °C water (R); rye whole grain usually best, wheat whole grain when the bread should have no rye since about half the starter weight is flour that ends up in the dough (V); T65 almost as good as whole grain (R); rye to wheat by feeding wheat for a few feedings (V); intro: wheat whole-grain starter, fed once daily, bake when doubled (R, jarStages). Page: sections sit under "So füttere ich ihn" (right column), the TODO placeholder is now an HTML comment.
 - 3.1c (c) text fixes after verification: starter ready time 3–4 h after 1:1:1 feeding (raw notes; the 4–6 h was the bulk-ferment figure); 45 °C is the feeding water, starter kept warm afterwards (raw notes context); "T65 mit Malz" (raw-note qualifier kept); "über 24 °C" without "deutlich". The 50 g/50 g/50 g example is illustrative only (no source). "1:2:2 arbeitet langsamer und hält länger durch" is an inference, not stated by Valentin. Home starter section only got the one-sentence intro (compact layout); the full explanation lives on /starter/.
+- 4.1: Preview image = Playwright screenshot of the `/pdf/<slug>/` print page (A4 794x1123 CSS px, 2x, resized to 480 px wide, webp), not a rasterised PDF page; same page the PDF is rendered from. PDF written via CDP `Page.printToPDF` (base64), because `page.pdf()` fails with IO.read in the sandbox.
+- 4.1: File size ("pdf · NNN kb") is filled by `scripts/build-pdfs.mjs` into the built recipe HTML (marker `__PDF_SIZE__`), since PDFs exist only after `astro build`.
+- 4.1: Ringed value rule (src/lib/pdfLines.ts): the first percentage value ("+50 %", "30–40 %") in the PDF lines. Content `pdf.lines` are still TODO(valentin) placeholders, so no ring shows yet.
+- 4.1: Closing line "geh nach dem teig, nicht nach der uhr." (from the mockup) lives in `SITE_NOTES.pdfClosing` (TODO(valentin) confirm). Site URL at sidebar bottom = host + base of `PH4_SITE`/`PH4_BASE` (example.org for now).
+- 4.1: `/pdf/*` is excluded from the sitemap (astro.config.mjs). The build fails on missing PDF, page count != 1, or content overflowing the A4 sheet.
+- 4.1: PDF is ~710 kb (embedded textures).
 
 ## Blocked
 (task, reason, what was tried)

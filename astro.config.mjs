@@ -15,7 +15,9 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     react(),
-    // Internal check pages under /test/ stay out of the sitemap.
-    sitemap({ filter: (page) => !new URL(page).pathname.includes('/test/') }),
+    // Internal check pages (/test/) and the PDF print pages (/pdf/) stay out of the sitemap.
+    sitemap({
+      filter: (page) => !/\/(test|pdf)\//.test(new URL(page).pathname),
+    }),
   ],
 });

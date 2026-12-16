@@ -11,6 +11,7 @@
  * text.
  */
 import type { RecipePlan, RecipeStep } from '../lib/recipes';
+import { SITE_NOTES } from '../content/site';
 import MarginNote from './MarginNote.astro';
 
 interface Props {
@@ -89,7 +90,7 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
       ))}
     </table>
   ))}
-  <p class="work-plan__closing">Geh nach dem Teig, nicht nach der Uhr.</p>
+  <p class="work-plan__closing">{SITE_NOTES.closing}</p>
 </div>
 
 <style>
