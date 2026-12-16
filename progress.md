@@ -71,8 +71,6 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Display/stencil headings with line-height ~.82–.86 that wrap: umlaut dots (Ü, Ä) collide with the line above. Check wrapped headings on mobile in 3.x; add a bit of padding-top or line-height ≥ .9 for multi-line headings.
 - 5.2: a real Chrome DevTools trace of the sweep is not possible in the sandbox (`browser.startTracing` IO fails); Valentin should check it once in a real browser.
 - 5.2: if Lighthouse mobile performance < 95 or TBT > 100 ms, port MorphNav to a vanilla island via onEachPageLoad (saves ~67 KB gzip/page); first try client:idle.
-- 5.2: recipe PDFs are ~713 kb, ~540 kb of it the 2048px concrete JPEG in the sidebar (260 css px wide). Use a ~1024px lower-quality copy on the print page only (target 200–250 kb per PDF).
-- 5.3: build-pdfs overflow guard only checks `.notes` scrollHeight; a long sidebar Stückliste/title is clipped silently by `.sheet-a4 overflow:hidden`, and lines can run under the absolutely positioned signature. Extend the guard. Also: `PREVIEW_WIDTH` in scripts/build-pdfs.mjs duplicates `PDF_PREVIEW` in src/config.ts (read from one place).
 - 5.1: ~120px gap between the schedule legend and the PDF block at 1512 (section padding + margin-top add up); Stückliste rows on the print sheet are not baseline-aligned (mono amount sits 2–3px high).
 - 5.4: REPORT.md must say the PDF preview is a screenshot of the print page (not rasterised from the PDF), and that the PDFs are nearly empty until Valentin fills `pdf.lines`/`pdf.tip`.
 - New vanilla component scripts: bind through `onEachPageLoad(selector, init)` (src/lib/pageInit.ts) and return a cleanup; use `REDUCED_MOTION_QUERY` from there. Tests that click the MorphNav must wait for `astro-island:not([ssr])` first.
@@ -218,6 +216,13 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 4.3: `/404.html` is not discovered by `discoverRoutes` (not an index.html), so the generic smoke test skips it; `tests/legal-pages.spec.ts` covers it.
 - 4.3: On mobile the 404 loaf leaves its absolute bottom-right spot and flows as a full-width static block below the button (no mobile 404 mockup). Noindex pages (404, test pages) emit no canonical link and no og:url.
 - 4.4: Workflow is workflow_dispatch only; site/base resolve as input > repo variable (PH4_SITE/PH4_BASE) > default (https://<owner lowercased>.github.io, /<repo>/). Node 22; actions checkout@v4, setup-node@v4, configure-pages@v5, upload-pages-artifact@v3, deploy-pages@v4 (majors from memory, not verified online). No .nojekyll (deploy-pages does not run Jekyll). CHROMIUM_ARGS is already empty on linux, so scripts unchanged. No README existed; created a minimal README.md with the deploy section (English).
+
+- review-4: the PDF sidebar texture is a 1024 px / q70 mozjpeg copy of concrete-a.jpg that `scripts/build-pdfs.mjs` writes to `dist/pdf/concrete-print.jpg` at build time (no extra committed asset). PDFs went from ~730 kb to ~201-207 kb.
+- review-4: the PDF preview width is read from the `width` attribute of the preview `<img>` in the built recipe page (source: `PDF_PREVIEW` in src/config.ts); no second constant.
+- review-4: shared render helper `scripts/render-dist.mjs` fails on any same-origin response >= 400 or failed request; font check `scripts/font-check.mjs` loads each face and compares loaded FontFace families (replaces `document.fonts.check`).
+- review-4: print page mono text 9px -> 10px; "So mach ich's:" is an `<h2>` with unchanged look. Overflow guard proven by injecting CSS: `.parts__row{padding:120px 0}` trips "sidebar .parts ends N px below the sheet", `.closing{margin-top:850px}` trips "notes run 32px into the signature" (both reverted).
+- review-4: 404 loaf mobile margin uses `calc(var(--space-s) - 35%)` (percentage of the container width) instead of 100vw.
+- review-4: deploy workflow defaults base to `/` for `<owner>.github.io` repos, validates site/base, runs `npm run test:content` (no browser needed), uses `fetch-depth: 0`.
 
 ## Blocked
 (task, reason, what was tried)

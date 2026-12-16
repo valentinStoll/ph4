@@ -23,8 +23,13 @@ export function recipeRevisionDate(entry: RecipeEntry): Date {
   return (entry.filePath && gitCommitDate(entry.filePath)) || new Date();
 }
 
-/** "MM/JJJJ", e.g. "12/2026". */
+/** "MM/JJJJ", e.g. "12/2026" (UTC, so the stamp does not depend on the build machine's timezone). */
 export function formatRevisionStamp(date: Date): string {
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  return `${month}/${date.getFullYear()}`;
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  return `${month}/${date.getUTCFullYear()}`;
+}
+
+/** "MM/JJ", e.g. "12/26" (PDF signature). */
+export function formatRevisionStampShort(date: Date): string {
+  return `${formatRevisionStamp(date).slice(0, 3)}${String(date.getUTCFullYear()).slice(-2)}`;
 }

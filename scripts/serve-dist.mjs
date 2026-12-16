@@ -14,7 +14,7 @@ export const ORIGIN = 'http://ph4.test';
 export const SINGLE_PROCESS_CHROMIUM = process.platform === 'darwin';
 export const CHROMIUM_ARGS = SINGLE_PROCESS_CHROMIUM ? ['--single-process'] : [];
 
-const PROJECT_ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
+export const PROJECT_ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 
 const CONTENT_TYPES = {
   '.html': 'text/html; charset=utf-8',

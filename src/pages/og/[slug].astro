@@ -9,6 +9,7 @@ import type { GetStaticPaths } from 'astro';
 import '../../styles/fonts.css';
 import '../../styles/tokens.css';
 import { SITE_NAME } from '../../config';
+import { SITE_NOTES } from '../../content/site';
 import { getSortedRecipes, getStarter } from '../../lib/recipes';
 import { withBase } from '../../lib/url';
 
@@ -21,9 +22,16 @@ interface Card {
 export const getStaticPaths = (async () => {
   const recipes = await getSortedRecipes();
   const starter = (await getStarter()).data;
+  const reserved = ['icon', 'default', 'starter'];
+  const clash = recipes.find(({ id }) => reserved.includes(id));
+  if (clash) {
+    throw new Error(
+      `Recipe id "${clash.id}" collides with a reserved og card slug (${reserved.join(', ')}).`,
+    );
+  }
   const cards: Record<string, Card> = {
     // Home and every page without own image (404, Impressum, Datenschutz).
-    default: { title: 'Sauerteig-Rezepte', meta: 'stückliste · arbeitsplan · zeitplan' },
+    default: { ...SITE_NOTES.ogDefault },
     starter: {
       code: starter.code,
       title: starter.title,
@@ -39,8 +47,6 @@ export const getStaticPaths = (async () => {
       meta: `${data.code} · ${plan.label.toLowerCase()} · ${plan.duration.replace(/ /g, '\u00a0')}`,
     };
   }
-  if ('icon' in cards)
-    throw new Error('A recipe slug must not be "icon" (reserved for the favicon).');
   return [
     { params: { slug: 'icon' }, props: { card: null } },
     ...Object.entries(cards).map(([slug, card]) => ({ params: { slug }, props: { card } })),

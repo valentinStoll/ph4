@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
+import { FONT_FACES, assertFontsLoaded } from '../scripts/font-check.mjs';
 import { splitRingedValues, toSheetLines } from '../src/lib/pdfLines';
 
 const slugs = readdirSync('dist/rezepte', { withFileTypes: true })
@@ -9,7 +10,8 @@ const slugs = readdirSync('dist/rezepte', { withFileTypes: true })
 
 test.describe('PDF files', () => {
   for (const slug of slugs) {
-    test(`${slug}: one A4 page and a preview image`, () => {
+    test(`${slug}: one A4 page and a preview image`, ({}, testInfo) => {
+      test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
       expect(existsSync(`dist/pdf/${slug}-preview.webp`)).toBe(true);
       const pdf = readFileSync(`dist/pdf/${slug}.pdf`).toString('latin1');
       expect(pdf.startsWith('%PDF')).toBe(true);
@@ -35,24 +37,29 @@ test.describe('PDF content helpers', () => {
   });
 });
 
-test('print page: fonts, sidebar width and A4 size', async ({ page }) => {
-  await page.setViewportSize({ width: 794, height: 1123 });
-  await page.goto(`${basePath()}pdf/${slugs[0]}/`);
-  await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-  await expect(page.locator('nav, footer, script[src]')).toHaveCount(0);
-  const fonts = await page.evaluate(() => ({
-    caveat: document.fonts.check('500 29px Caveat'),
-    rockSalt: document.fonts.check('12px "Rock Salt"'),
-    stencil: document.fonts.check('900 54px "Big Shoulders Stencil Display"'),
-  }));
-  expect(fonts).toEqual({ caveat: true, rockSalt: true, stencil: true });
-  const sidebar = await page.locator('.side').boundingBox();
-  expect(sidebar?.width).toBe(260);
-  const sheet = await page.locator('[data-pdf-sheet]').boundingBox();
-  expect([sheet?.width, sheet?.height]).toEqual([794, 1123]);
-  await expect(page.locator('.side__url')).toContainText('example.org');
-});
+for (const slug of slugs) {
+  test(`print page ${slug}: fonts, sidebar width and A4 size`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'fixed A4 layout, runs once per recipe');
+    await page.setViewportSize({ width: 794, height: 1123 });
+    await page.goto(`${basePath()}pdf/${slug}/`);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('nav, footer, script[src]')).toHaveCount(0);
+    await assertFontsLoaded(page, [
+      FONT_FACES.pdfHand,
+      FONT_FACES.hand,
+      FONT_FACES.stencil,
+      FONT_FACES.display,
+      FONT_FACES.body,
+      FONT_FACES.mono,
+    ]);
+    await expect(page.getByRole('heading', { level: 2, name: "So mach ich's:" })).toBeVisible();
+    const sidebar = await page.locator('.side').boundingBox();
+    expect(sidebar?.width).toBe(260);
+    const sheet = await page.locator('[data-pdf-sheet]').boundingBox();
+    expect([sheet?.width, sheet?.height]).toEqual([794, 1123]);
+    await expect(page.locator('.side__url')).toContainText('example.org');
+  });
+}
 
 test('recipe page: PDF block sits between schedule and FAQ with a loading preview', async ({
   page,

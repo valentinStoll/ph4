@@ -8,6 +8,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import OvenSpringLoaf from '../components/OvenSpringLoaf.astro';
+import { SITE_NOTES } from '../content/site';
 import { withBase } from '../lib/url';
 ---
 
@@ -19,12 +20,9 @@ import { withBase } from '../lib/url';
   <div class="page not-found">
     <section class="not-found__text" aria-labelledby="not-found-title">
       <p class="not-found__code t-stencil">404</p>
-      <h1 id="not-found-title" class="not-found__title">Diese Seite ist nicht aufgegangen.</h1>
-      {/* TODO(valentin): confirm wording (copied from the approved 404 mockup, variant b). */}
-      <p class="not-found__lead">
-        Passiert mir auch manchmal. Alle Rezepte, die funktionieren, findest du auf der Startseite.
-      </p>
-      <Button href={withBase('/#rezepte')} size="small">Zu allen Rezepten</Button>
+      <h1 id="not-found-title" class="not-found__title">{SITE_NOTES.notFound.title}</h1>
+      <p class="not-found__lead">{SITE_NOTES.notFound.lead}</p>
+      <Button href={withBase('/#rezepte')} size="small">{SITE_NOTES.notFound.button}</Button>
     </section>
     <OvenSpringLoaf decorative class="not-found__loaf" />
   </div>
@@ -77,8 +75,9 @@ import { withBase } from '../lib/url';
     .not-found :global(.oven-spring-loaf.not-found__loaf) {
       position: static;
       width: 100%;
-      /* Pull the squashed loaf up into the empty top of its layout box. */
-      margin-top: calc(var(--space-s) - 0.35 * (100vw - 2 * var(--page-margin)));
+      /* Pull the squashed loaf up into the empty top of its layout box; a margin
+         percentage is relative to the container width (100vw would include the scrollbar). */
+      margin-top: calc(var(--space-s) - 35%);
     }
   }
 </style>

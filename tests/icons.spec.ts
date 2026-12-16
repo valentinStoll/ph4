@@ -16,17 +16,20 @@ function pngSize(file: string) {
 
 test.describe('generated images', () => {
   for (const slug of ['default', 'starter', ...recipeSlugs]) {
-    test(`og/${slug}.png is 1200x630`, () => {
+    test(`og/${slug}.png is 1200x630`, ({}, testInfo) => {
+      test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
       expect(pngSize(`dist/og/${slug}.png`)).toEqual({ width: 1200, height: 630 });
     });
   }
 
-  test('apple-touch-icon is 180 px, icon-512 is 512 px', () => {
+  test('apple-touch-icon is 180 px, icon-512 is 512 px', ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
     expect(pngSize('dist/apple-touch-icon.png')).toEqual({ width: 180, height: 180 });
     expect(pngSize('dist/icon-512.png')).toEqual({ width: 512, height: 512 });
   });
 
-  test('favicon.ico holds 16, 32 and 48 px entries', () => {
+  test('favicon.ico holds 16, 32 and 48 px entries', ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
     const ico = readFileSync('dist/favicon.ico');
     expect(ico.readUInt16LE(2)).toBe(1);
     const count = ico.readUInt16LE(4);
@@ -39,14 +42,16 @@ test.describe('generated images', () => {
     }
   });
 
-  test('favicon.svg is a valid square SVG with the font embedded', () => {
+  test('favicon.svg is a valid square SVG with the font embedded', ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
     const svg = readFileSync('dist/favicon.svg', 'utf8');
     expect(svg).toContain('<svg');
     expect(svg).toContain('viewBox="0 0 64 64"');
     expect(svg).toContain('data:font/woff2;base64,');
   });
 
-  test('og source pages are noindex and out of the sitemap', () => {
+  test('og source pages are noindex and out of the sitemap', ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
     expect(readFileSync('dist/og/default/index.html', 'utf8')).toContain('name="robots"');
     expect(existsSync('dist/og/icon/index.html')).toBe(true);
     const sitemap = readdirSync('dist')

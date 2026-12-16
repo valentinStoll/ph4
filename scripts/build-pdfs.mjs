@@ -8,25 +8,29 @@
 // PDF itself to an image would need an extra rasteriser).
 // Fails (exit 1) when a recipe has no PDF, a PDF has not exactly one page, or
 // the sheet content overflows the A4 page.
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { FONT_FACES } from './font-check.mjs';
+import { DIST, PROJECT_ROOT, reportFailures, withDistPage } from './render-dist.mjs';
 
-const PROJECT_ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
-process.env.PLAYWRIGHT_BROWSERS_PATH ??= join(PROJECT_ROOT, '.playwright-browsers');
-
-const { chromium } = await import('@playwright/test');
 const { default: sharp } = await import('sharp');
-const { CHROMIUM_ARGS, ORIGIN, basePath, serveDist } = await import('./serve-dist.mjs');
 
-const DIST = join(PROJECT_ROOT, 'dist');
 const PDF_DIR = join(DIST, 'pdf');
 /** A4 at 96 dpi; the print page is laid out at exactly this size. */
 const PAGE = { width: 794, height: 1123 };
-/** Preview width in px; must match PDF_PREVIEW in src/config.ts. */
-const PREVIEW_WIDTH = 480;
 /** Placeholder in the recipe page that receives the PDF file size. */
 const SIZE_MARKER = '__PDF_SIZE__';
+/** Print-only concrete texture for the sidebar (the web one is 2048 px, ~540 kb in a PDF). */
+const CONCRETE_SOURCE = join(PROJECT_ROOT, 'public/assets/concrete-a.jpg');
+const CONCRETE_PRINT = { file: join(PDF_DIR, 'concrete-print.jpg'), size: 1024, quality: 70 };
+const PRINT_FONTS = [
+  FONT_FACES.stencil,
+  FONT_FACES.display,
+  FONT_FACES.body,
+  FONT_FACES.mono,
+  FONT_FACES.hand,
+  FONT_FACES.pdfHand,
+];
 
 function listDirs(dir) {
   return existsSync(dir)
@@ -41,6 +45,48 @@ function countPdfPages(buffer) {
   return (buffer.toString('latin1').match(/\/Type\s*\/Page(?![A-Za-z])/g) ?? []).length;
 }
 
+/** Preview width from the <img> of the built recipe page (PDF_PREVIEW in src/config.ts). */
+function previewWidth(recipeHtml) {
+  const tag = recipeHtml.match(/<img[^>]*class="[^"]*recipe-pdf__img[^"]*"[^>]*>/)?.[0];
+  const width = Number(tag?.match(/\swidth="(\d+)"/)?.[1]);
+  if (!width) throw new Error('preview <img> with a width attribute not found on the recipe page');
+  return width;
+}
+
+/**
+ * Reports content that `.sheet-a4 { overflow: hidden }` would clip silently:
+ * the notes column, any sidebar child below the sheet bottom, and the notes
+ * text running into the absolutely positioned signature. Returns '' when fine.
+ */
+function findOverflow() {
+  const sheet = document.querySelector('[data-pdf-sheet]');
+  const side = sheet?.querySelector('.side');
+  const notes = sheet?.querySelector('.notes');
+  const signature = sheet?.querySelector('.signature');
+  if (!sheet || !side || !notes || !signature) return 'print sheet not found';
+  const sheetBottom = sheet.getBoundingClientRect().bottom;
+  const problems = [];
+  if (notes.scrollHeight > notes.clientHeight)
+    problems.push(`notes overflow by ${notes.scrollHeight - notes.clientHeight}px`);
+  if (side.scrollHeight > side.clientHeight)
+    problems.push(`sidebar overflows by ${side.scrollHeight - side.clientHeight}px`);
+  for (const child of side.children) {
+    const bottom = child.getBoundingClientRect().bottom;
+    if (bottom > sheetBottom) {
+      problems.push(`sidebar .${child.className.split(' ')[0] || child.tagName} ends ${Math.round(bottom - sheetBottom)}px below the sheet`);
+    }
+  }
+  const signatureTop = signature.getBoundingClientRect().top;
+  const lastBottom = Math.max(
+    ...[...notes.children]
+      .filter((child) => child !== signature)
+      .map((child) => child.getBoundingClientRect().bottom),
+  );
+  if (lastBottom > signatureTop)
+    problems.push(`notes run ${Math.round(lastBottom - signatureTop)}px into the signature`);
+  return problems.join('; ');
+}
+
 const recipeSlugs = listDirs(join(DIST, 'rezepte'));
 const printSlugs = listDirs(PDF_DIR);
 const missing = recipeSlugs.filter((slug) => !printSlugs.includes(slug));
@@ -49,64 +95,57 @@ if (recipeSlugs.length === 0 || missing.length > 0) {
   process.exit(1);
 }
 
+// Smaller sidebar texture for the PDFs only; the print page links to this file.
+mkdirSync(PDF_DIR, { recursive: true });
+await sharp(CONCRETE_SOURCE)
+  .resize(CONCRETE_PRINT.size, CONCRETE_PRINT.size)
+  .jpeg({ quality: CONCRETE_PRINT.quality, mozjpeg: true })
+  .toFile(CONCRETE_PRINT.file);
+
 const failures = [];
 for (const slug of printSlugs) {
-  // One browser per page: a single-process browser dies with its context.
-  const browser = await chromium.launch({ args: CHROMIUM_ARGS });
   try {
-    const context = await browser.newContext({
-      baseURL: ORIGIN,
-      viewport: PAGE,
-      deviceScaleFactor: 2,
-    });
-    await serveDist(context);
-    const page = await context.newPage();
-    await page.goto(`${basePath()}pdf/${slug}/`, { waitUntil: 'load' });
-    await page.evaluate(() => document.fonts.ready);
+    await withDistPage(
+      { path: `pdf/${slug}/`, viewport: PAGE, deviceScaleFactor: 2, fonts: PRINT_FONTS },
+      async ({ page, context }) => {
+        const overflow = await page.evaluate(findOverflow);
+        if (overflow) throw new Error(`sheet content does not fit A4: ${overflow}`);
 
-    const overflow = await page.evaluate(() => {
-      const sheet = document.querySelector('[data-pdf-sheet]');
-      const notes = sheet?.querySelector('.notes');
-      return notes ? notes.scrollHeight - notes.clientHeight : -1;
-    });
-    if (overflow !== 0) {
-      throw new Error(
-        overflow < 0 ? 'print sheet not found' : `sheet content overflows A4 by ${overflow}px`,
-      );
-    }
+        const recipePage = join(DIST, 'rezepte', slug, 'index.html');
+        const recipeHtml = readFileSync(recipePage, 'utf8');
+        if (!recipeHtml.includes(SIZE_MARKER)) {
+          throw new Error(`${SIZE_MARKER} not found in the recipe page (already filled or removed?)`);
+        }
+        const width = previewWidth(recipeHtml);
 
-    const pdfFile = join(PDF_DIR, `${slug}.pdf`);
-    // CDP directly with base64 transfer: page.pdf() reads a stream (IO.read),
-    // which fails in the sandboxed single-process Chromium.
-    const session = await context.newCDPSession(page);
-    const { data } = await session.send('Page.printToPDF', {
-      printBackground: true,
-      preferCSSPageSize: true,
-      transferMode: 'ReturnAsBase64',
-    });
-    writeFileSync(pdfFile, Buffer.from(data, 'base64'));
-    const pages = countPdfPages(readFileSync(pdfFile));
-    if (pages !== 1) throw new Error(`PDF has ${pages} pages, expected 1`);
+        const pdfFile = join(PDF_DIR, `${slug}.pdf`);
+        // CDP directly with base64 transfer: page.pdf() reads a stream (IO.read),
+        // which fails in the sandboxed single-process Chromium.
+        const session = await context.newCDPSession(page);
+        const { data } = await session.send('Page.printToPDF', {
+          printBackground: true,
+          preferCSSPageSize: true,
+          transferMode: 'ReturnAsBase64',
+        });
+        writeFileSync(pdfFile, Buffer.from(data, 'base64'));
+        const pages = countPdfPages(readFileSync(pdfFile));
+        if (pages !== 1) throw new Error(`PDF has ${pages} pages, expected 1`);
 
-    const screenshot = await page.screenshot({ type: 'png' });
-    await sharp(screenshot)
-      .resize({ width: PREVIEW_WIDTH })
-      .webp({ quality: 82 })
-      .toFile(join(PDF_DIR, `${slug}-preview.webp`));
+        const screenshot = await page.screenshot({ type: 'png' });
+        await sharp(screenshot)
+          .resize({ width })
+          .webp({ quality: 82 })
+          .toFile(join(PDF_DIR, `${slug}-preview.webp`));
 
-    // Fill the file size into the recipe page ("pdf · 240 kb").
-    const recipePage = join(DIST, 'rezepte', slug, 'index.html');
-    const kb = Math.max(1, Math.round(statSync(pdfFile).size / 1024));
-    writeFileSync(recipePage, readFileSync(recipePage, 'utf8').replaceAll(SIZE_MARKER, `${kb} kb`));
-    console.log(`build-pdfs: ${slug}.pdf (${kb} kb, 1 page) + preview`);
+        // Fill the file size into the recipe page ("pdf · 240 kb").
+        const kb = Math.max(1, Math.round(statSync(pdfFile).size / 1024));
+        writeFileSync(recipePage, recipeHtml.replaceAll(SIZE_MARKER, `${kb} kb`));
+        console.log(`build-pdfs: ${slug}.pdf (${kb} kb, 1 page) + preview`);
+      },
+    );
   } catch (error) {
     failures.push(`${slug}: ${error instanceof Error ? error.message : error}`);
-  } finally {
-    await browser.close();
   }
 }
 
-if (failures.length > 0) {
-  console.error(`build-pdfs failed:\n  ${failures.join('\n  ')}`);
-  process.exit(1);
-}
+reportFailures('build-pdfs', failures);

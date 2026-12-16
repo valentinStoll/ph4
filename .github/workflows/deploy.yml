@@ -16,8 +16,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -30,8 +28,12 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
+      # Full history: the recipe "stand" date comes from `git log`.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -50,11 +52,22 @@ jobs:
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
         run: |
+          # A user/organisation site (<owner>.github.io) lives at the root.
+          default_base="/${REPO}/"
+          if [ "${REPO,,}" = "${OWNER,,}.github.io" ]; then default_base="/"; fi
           site="${INPUT_SITE:-${VAR_SITE:-https://${OWNER,,}.github.io}}"
-          base="${INPUT_BASE:-${VAR_BASE:-/${REPO}/}}"
+          base="${INPUT_BASE:-${VAR_BASE:-$default_base}}"
           site="${site%/}"
           case "$base" in /*) ;; *) base="/$base" ;; esac
           case "$base" in */) ;; *) base="$base/" ;; esac
+          # Reject anything that could inject into $GITHUB_ENV or the build.
+          case "$site$base" in *$'\n'*|*$'\r'*) echo "site/base must not contain line breaks" >&2; exit 1 ;; esac
+          if ! [[ "$site" =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?$ ]]; then
+            echo "Invalid site '$site': expected https://host[:port]" >&2; exit 1
+          fi
+          if ! [[ "$base" =~ ^/([A-Za-z0-9._~-]+/)*$ ]]; then
+            echo "Invalid base '$base': expected /segment/ or /" >&2; exit 1
+          fi
           echo "PH4_SITE=$site" >> "$GITHUB_ENV"
           echo "PH4_BASE=$base" >> "$GITHUB_ENV"
           echo "Building for $site$base"
@@ -66,6 +79,9 @@ jobs:
 
       - run: npm run check
 
+      # Invalid frontmatter must fail the build (runs astro build into a temp folder; no browser).
+      - run: npm run test:content
+
       - run: npm run build
 
       - uses: actions/upload-pages-artifact@v3
@@ -75,6 +91,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

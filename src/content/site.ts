@@ -12,6 +12,16 @@ export const SITE_NOTES = {
   // TODO(valentin): confirm wording (from mockup)
   /** Closing line under the work steps, on the recipe page and (lowercase) on the PDF. */
   closing: 'Geh nach dem Teig, nicht nach der Uhr.',
+  // TODO(valentin): confirm wording
+  /** Link preview card (og/default.png) for the home page and pages without own image. */
+  ogDefault: { title: 'Sauerteig-Rezepte', meta: 'stückliste · arbeitsplan · zeitplan' },
+  // TODO(valentin): confirm wording (copied from the approved 404 mockup, variant b)
+  /** 404 page. */
+  notFound: {
+    title: 'Diese Seite ist nicht aufgegangen.',
+    lead: 'Passiert mir auch manchmal. Alle Rezepte, die funktionieren, findest du auf der Startseite.',
+    button: 'Zu allen Rezepten',
+  },
 } as const;
 
 /**

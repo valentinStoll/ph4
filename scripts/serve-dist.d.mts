@@ -1,6 +1,7 @@
 import type { BrowserContext } from '@playwright/test';
 
 export const ORIGIN: string;
+export const PROJECT_ROOT: string;
 export const SINGLE_PROCESS_CHROMIUM: boolean;
 export const CHROMIUM_ARGS: string[];
 export function basePath(): string;
