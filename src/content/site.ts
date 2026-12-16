@@ -26,12 +26,13 @@ export const SITE_NOTES = {
 
 /**
  * Rough bake-time hint per scale factor, clearly an estimate (general rule of
- * thumb, not Valentin's measured times).
+ * thumb, not Valentin's measured times). Shown right after the bake time in the
+ * work-plan step marked `bake: true`; none at 1× (the plan's time applies).
+ * Neutral on loaf count: "2×" may be two loaves or one big one.
  */
-export const BAKE_TIME_HINTS: Record<ScaleFactor, string> = {
+export const BAKE_TIME_HINTS: Partial<Record<ScaleFactor, string>> = {
   // TODO(valentin): confirm wording
   0.5: 'TODO(valentin): backzeit grob 10–15 min kürzer',
-  1: 'TODO(valentin): backzeit wie im arbeitsplan',
   1.5: 'TODO(valentin): backzeit grob 10 min länger',
   2: 'TODO(valentin): backzeit grob 15–20 min länger',
 };

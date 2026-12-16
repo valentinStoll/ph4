@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
-import { builtRecipeIds } from '../scripts/recipe-sources.mjs';
+import { builtRecipeIds, readRecipeSources } from '../scripts/recipe-sources.mjs';
 import { settleAnimations, waitForScrollEnd } from './helpers';
 
 // Home page (task 3.1).
@@ -18,6 +18,10 @@ const COMPACT_JAR_MAX_WIDTH_PX = 120;
 const SECTION_ORDER = ['wordmark', 'intro', 'starter', 'recipes', 'lessons'];
 /** Collection ids = recipe file names of the published recipes (the production build). */
 const RECIPE_IDS = builtRecipeIds();
+/** Rows with a photo (recipes without photos show a placeholder frame, no <picture>). */
+const PHOTO_ROW_COUNT = readRecipeSources().filter(
+  ({ id, source }) => RECIPE_IDS.includes(id) && /^photos:/m.test(source),
+).length;
 
 async function accentColor(page: Page): Promise<string> {
   return page.evaluate(() => {
@@ -75,7 +79,7 @@ test('one row per recipe, each linking to its recipe page', async ({ page }) => 
   await expect(image).toHaveAttribute('loading', 'lazy');
   await expect(image).toHaveAttribute('width', /\d+/);
   await expect(image).toHaveAttribute('height', /\d+/);
-  await expect(page.locator(`${ROW} source[type="image/avif"]`)).toHaveCount(RECIPE_IDS.length);
+  await expect(page.locator(`${ROW} source[type="image/avif"]`)).toHaveCount(PHOTO_ROW_COUNT);
 });
 
 test('desktop: hover and focus show the photo and the accent name', async ({ page }, testInfo) => {

@@ -5,9 +5,12 @@
  * that turns 45° when open. The "+" is a child span: ::after on summary is
  * reserved for the focus corners (src/styles/focus.css).
  * Mobile (Final-Mobil-Rezept-Ganz): question in body type, tag on the right.
+ * Only recipe-specific questions live here; general ones live once on the home
+ * page, a link below the list leads there (SPEC §9).
  */
 import type { FaqEntry } from '../lib/recipes';
 import { glueUnits } from '../lib/typography';
+import { withBase } from '../lib/url';
 import Reveal from './Reveal.astro';
 import Tag from './Tag.astro';
 
@@ -38,6 +41,10 @@ const { entries } = Astro.props;
       <p class="recipe-faq__answer">{glueUnits(entry.answer)}</p>
     </details>
   ))}
+  <p class="recipe-faq__more">
+    <a href={`${withBase('/')}#gelernt`}>Allgemeine Fragen</a> zu Teig, Starter und Ofen stehen auf
+    der Startseite.
+  </p>
 </section>
 
 <style>
@@ -109,6 +116,17 @@ const { entries } = Astro.props;
 
   .recipe-faq__entry[open] .recipe-faq__plus {
     transform: rotate(45deg);
+  }
+
+  .recipe-faq__more {
+    margin-top: 20px;
+    font-size: 17px;
+  }
+
+  .recipe-faq__more a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .recipe-faq__answer {

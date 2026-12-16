@@ -106,22 +106,22 @@ Alle offenen Fragen aus `progress.md` und die Zeilen "needs Valentin" aus `BUGS.
 
 ## 6. Offene TODO(valentin)-Texte
 
-103 Fundstellen in 20 Dateien in `src/` (Test-Seiten ausgenommen), davon 69 in den acht Rezeptdateien (Tabelle unten).
+Rund 100 Fundstellen in `src/` (Test-Seiten ausgenommen), davon 67 in den acht Rezeptdateien (Tabelle unten), 1 in den allgemeinen FAQ (Stand Runde 3).
 
 **Startseite**
 - Einleitungstext: `src/components/HomeIntro.astro`.
-- "Was ich gelernt habe": Platzhalter `src/components/HomeLessons.astro`, Fragen kommen aus den FAQ der Rezepte.
+- "Was ich gelernt habe": zeigt die allgemeinen Fragen (Entwurf) aus `src/content/faq/general.md`, 4 Stück, aus den Rezepten dorthin verschoben; Rezeptseiten zeigen nur rezeptspezifische Fragen plus Link hierher.
 - Texte zu bestätigen (aus Mockup): Randnotiz "das ohr! …", Standard-OG-Text: `src/content/site.ts`.
 
 **Rezept-Entwürfe BR-01 bis BR-08** (B-073, B-074). Alle acht Rezepte sind vollständig angelegt, alle mit `draft: true` (Texte aus deinen Notizen umformuliert, nichts wörtlich kopiert). `published: true` nur bei BR-01, BR-02 und BR-05 (haben Fotos); BR-03, 04, 06, 07 und 08 sind `published: false` und fehlen im Produktions-Build vollständig (Startseite, Navigation, Seite, PDF, OG-Bild, Sitemap). Wie du ein Rezept freischaltest, steht in `README-UEBERGABE.md` ("Rezept veröffentlichen"). Alle Zeiten und Temperaturen der neuen Pläne sind Entwurf: "An einem Tag" ist der Plan "Über Nacht" ohne Kühlschrank (Stockgare bei Raumtemperatur, formen, kurze Stückgare mit Vorheizen, am selben Tag backen), Backwerte stammen vom BR-01-Muster.
 
 | Rezept | veröffentlicht | TODO(valentin) | aus den Notizen | offen (TODO) |
 |---|---|---|---|---|
-| BR-01 Weizenbrot | ja | 4 | Mengen, Ablauf, 5 FAQ (Schnitt, Krume, Stockgare nach Volumen, zu fester Teig, Einschneiden) | Untertitel, Maße, Schritttexte bestätigen |
-| BR-02 Vollkornbrot | ja | 3 | 50 % Vollkorn, ca. 72 %, Stockgare früh prüfen (+30–40 %), 3 FAQ | Untertitel, Maße, echte Mengen |
-| BR-03 Roggenmischbrot | nein | 3 | alle Mengen, Stockgare 0,5–1 h kürzer, 3 FAQ | Untertitel, Maße, Fotos |
-| BR-04 Saatenbrot | nein | 8 | Lein-Quellstück, Hanf, Saaten mit dem Salz, länger backen, Variante "groß" 1,5×, 4 FAQ | Untertitel, Maße, Saatenmengen, Fotos; Basis (Weizenbrot-Mehle) ist meine Annahme |
-| BR-05 Sauerteig-Toast | ja | 10 | alle Mengen, Fenstertest, 3 Stücke, Deckel bei 1,5–2 cm, Kochstück, 2 FAQ | Untertitel, Maße, Dinkel-Variante, Backtemperatur und -zeit, 1 FAQ "ging schief" |
+| BR-01 Weizenbrot | ja | 5 | Mengen, Ablauf, 3 FAQ (Schnitt, Krume, Einschneiden); Backen 250/220 °C, Garprobe als Randnotiz (Entwurf) | Untertitel, Maße, Schritttexte, kern 96–98 °C bestätigen |
+| BR-02 Vollkornbrot | ja | 3 | 50 % Vollkorn, ca. 72 %, Stockgare früh prüfen (+30–40 %), keine eigene FAQ (nur allgemeine) | Untertitel, Maße, echte Mengen |
+| BR-03 Roggenmischbrot | nein | 3 | alle Mengen, Stockgare 0,5–1 h kürzer, 2 FAQ | Untertitel, Maße, Fotos |
+| BR-04 Saatenbrot | nein | 4 | 30 g Lein-Quellstück mit 60 g heißem Wasser, 20 g Hanf mit dem Salz, länger backen, 2 FAQ (Variante "groß" entfernt) | Untertitel, Maße, Fotos; Basis (Weizenbrot-Mehle) ist meine Annahme |
+| BR-05 Sauerteig-Toast | ja | 11 | alle Mengen, Fenstertest, 3 Stücke, Deckel bei 1,5–2 cm, Kochstück, 2 FAQ | Untertitel, Maße, Formgröße, Dinkel-Variante, Backtemperatur und -zeit, 1 FAQ "ging schief" |
 | BR-06 Focaccia | nein | 13 | 75–85 % Hydration, Mehl mit 13 % Eiweiß, FAQ "Teig riss" | alle Mengen, Backwerte, Formgröße, 1 FAQ, Fotos |
 | BR-07 Ciabatta | nein | 13 | nur der Name (Notizen enthalten keine Daten) | alle Mengen, Backwerte, Maße, 1 FAQ, Fotos |
 | BR-08 Baguette | nein | 15 | nur der Name (Formskizze fehlt) | alle Mengen, Backwerte, Formskizze, Maße, 1 FAQ, Fotos |
@@ -132,7 +132,7 @@ Ohne Fotos zeigen Entwürfe einen Rahmen "foto folgt" (Hero, Krume, Listenfoto).
 - Untertitel, drei Hinweise zu den Glas-Zeilen, alle Entwurfstexte, konkrete Fütterungsschritte (Platzhalter in `starter.astro`).
 
 **Rezeptfunktionen**
-- Backzeit-Hinweise je Faktor: `src/content/site.ts` (4 Zeilen).
+- Backzeit-Hinweise je Faktor: `src/content/site.ts` (3 Zeilen, erscheinen nur direkt hinter der Backzeit im Arbeitsplan, bei 1× nicht).
 - Zeitplan "zeitplan folgt" bei leerem Plan: `src/components/ScheduleBar.astro`.
 - Schlusszeile "Geh nach dem Teig, nicht nach der Uhr." und 404-Text bestätigen: `src/content/site.ts`.
 

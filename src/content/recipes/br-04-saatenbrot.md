@@ -8,38 +8,29 @@ loaf: { lengthCm: 30, widthCm: 20, basket: "gärkorb oval 30 cm" }  # TODO(valen
 variants:
   - id: standard
     label: Standard
-    ingredients:  # ANNAHME: Mehl, Wasser, Starter und Salz wie BR-01 (die Notizen nennen nur Saaten und "groß = 1,5-fach"); TODO(valentin): Basis und Saatenmengen
+    ingredients:  # ANNAHME: Teig wie BR-01 (Weizenbrot), dazu Saaten; Basis TODO(valentin): bestätigen. Quellstück: 30 g Leinsamen + 60 g heißes Wasser.
       - { amount: 350, unit: g, name: Weizenmehl T65 }
       - { amount: 225, unit: g, name: Weizenmehl T55 }
       - { amount: 365, unit: g, name: Wasser }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
-      - { amount: 0, unit: g, name: "TODO(valentin): Leinsamen (Quellstück), Menge" }
-      - { amount: 0, unit: g, name: "TODO(valentin): Hanfsamen, Menge" }
-  - id: gross
-    label: Groß (1,5×)
-    ingredients:
-      - { amount: 525, unit: g, name: Weizenmehl T65 }
-      - { amount: 337.5, unit: g, name: Weizenmehl T55 }
-      - { amount: 547.5, unit: g, name: Wasser }
-      - { amount: 180, unit: g, name: Starter }
-      - { amount: 16.5, unit: g, name: Salz }
-      - { amount: 0, unit: g, name: "TODO(valentin): Leinsamen (Quellstück), Menge" }
-      - { amount: 0, unit: g, name: "TODO(valentin): Hanfsamen, Menge" }
+      - { amount: 30, unit: g, name: "Leinsamen (Quellstück)" }
+      - { amount: 60, unit: g, name: "Wasser, heiß (Quellstück)" }
+      - { amount: 20, unit: g, name: Hanfsamen }
 plans:
   - id: nacht
     label: Über Nacht
     duration: ca. 24 h
     steps:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", duration: "5 min" }
-      - { phase: Morgens, text: "Starter füttern, warten bis er verdoppelt ist.", duration: "3–4 h" }
-      - { phase: Morgens, text: "Leinsamen als Quellstück ansetzen.", duration: "5 min" }
+      - { phase: Vorabend, text: "30 g Leinsamen mit 60 g heißem Wasser übergießen und mindestens 1 h quellen lassen, besser über Nacht oder bis es abgekühlt ist (Quellstück).", duration: "5 min" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
       - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
-      - { phase: Mittags, text: "Starter, Salz und Saaten (Hanfsamen, Leinsamen-Quellstück) einarbeiten.", duration: "10 min" }
+      - { phase: Mittags, text: "Starter, Salz, 20 g Hanfsamen und das Quellstück einarbeiten.", duration: "10 min" }
       - { phase: Mittags, text: "Stockgare mit 3–4 Mal Dehnen und Falten, bis +30–40 % Volumen.", duration: "4–6 h" }
       - { phase: Nachmittags, text: "Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
       - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", duration: "10–14 h" }
-      - { phase: Tag 2, text: "Topf 50 min bei 250 °C vorheizen, einschneiden, 20 min mit Deckel, 25–30 min ohne bei 230 °C.", duration: "1,5 h" }
+      - { phase: Tag 2, text: "Topf 50 min bei 250 °C vorheizen, einschneiden, 20 min mit Deckel bei 250 °C, 25–30 min ohne Deckel bei 220 °C.", duration: "1,5 h", bake: true, note: "fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben." }
       - { phase: Tag 2, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
     schedule:
       start: { day: vorabend, clock: "21:00" }
@@ -66,15 +57,15 @@ plans:
     label: An einem Tag
     duration: ca. 13 h
     steps:
-      - { phase: Morgens, text: "Starter füttern, warten bis er verdoppelt ist.", duration: "3–4 h" }
-      - { phase: Morgens, text: "Leinsamen als Quellstück ansetzen.", duration: "5 min" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
+      - { phase: Morgens, text: "30 g Leinsamen mit 60 g heißem Wasser übergießen und mindestens 1 h quellen lassen (Quellstück).", duration: "5 min" }
       - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
-      - { phase: Mittags, text: "Starter, Salz und Saaten (Hanfsamen, Leinsamen-Quellstück) einarbeiten.", duration: "10 min" }
+      - { phase: Mittags, text: "Starter, Salz, 20 g Hanfsamen und das Quellstück einarbeiten.", duration: "10 min" }
       - { phase: Mittags, text: "Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, bis +30–40 % Volumen.", duration: "4–6 h" }
       - { phase: Nachmittags, text: "Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
       - { phase: Abends, text: "Stückgare im Gärkorb bei Raumtemperatur.", duration: "1–1,5 h" }
       - { phase: Abends, text: "Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare).", duration: "50 min" }
-      - { phase: Abends, text: "Einschneiden, 20 min mit Deckel, 25–30 min ohne bei 230 °C.", duration: "45–50 min" }
+      - { phase: Abends, text: "Einschneiden, 20 min mit Deckel bei 250 °C, 25–30 min ohne Deckel bei 220 °C.", duration: "45–50 min", bake: true, note: "fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben." }
       - { phase: Abends, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
     schedule:
       start: { day: tag 1, clock: "07:00" }
@@ -97,9 +88,7 @@ plans:
         - { at: 11.75, text: "einschneiden, ab in den ofen", row: 0, align: right }
 faq:
   - { tag: ging schief, question: "Die Stockgare lief 12–16 Stunden.", answer: "Bei Raumtemperatur reichen 4–6 h. Läuft sie viel länger, wird das Glutengerüst schwach und der Teig hält seine Form nicht mehr." }
-  - { tag: ging schief, question: "Im Ofen geht das Brot kaum auf.", answer: "Mögliche Ursachen: Übergare, ein Starter, der nicht auf dem Höhepunkt war, ein zu kalter Topf (großen Topf 50–60 min vorheizen) oder ein zu flacher Schnitt. Bei viel Vollkorn oder Saaten fällt der Ofentrieb ohnehin geringer aus." }
-  - { tag: abkürzung, question: "Wohin mit den Saaten?", answer: "Die Saaten kommen erst mit dem Salz dazu, nicht schon in die Autolyse. Leinsamen vorher quellen lassen." }
-  - { tag: abkürzung, question: "Wann ist die Stockgare fertig?", answer: "Nach Volumen statt nach Uhr: bei hellem Teig etwa +50 %, bei Vollkorn oder Saaten etwa +30–40 %. Eine Markierung mit Klebeband am Gefäß hilft." }
+  - { tag: abkürzung, question: "Wohin mit den Saaten?", answer: "Die Saaten kommen erst mit dem Salz dazu, nicht schon in die Autolyse. Leinsamen vorher als Quellstück quellen lassen." }
 draft: true
 published: false
 ---

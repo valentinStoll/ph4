@@ -19,13 +19,13 @@ plans:
     duration: ca. 24 h
     steps:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", duration: "5 min" }
-      - { phase: Morgens, text: "Starter füttern, warten bis er verdoppelt ist.", duration: "3–4 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
       - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
       - { phase: Mittags, text: "Starter und Salz einarbeiten.", duration: "10 min" }
       - { phase: Mittags, text: "Stockgare mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h" }
       - { phase: Nachmittags, text: "Teig vorsichtig zu Rechtecken formen, nicht straff.", duration: "40 min" }
       - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", duration: "10–14 h" }
-      - { phase: Tag 2, text: "Ofen vorheizen und backen. TODO(valentin): Temperatur und Zeit.", duration: "" }
+      - { phase: Tag 2, text: "Ofen vorheizen und backen. TODO(valentin): Temperatur und Zeit.", duration: "", bake: true }
       - { phase: Tag 2, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
     schedule:
       start: { day: vorabend, clock: "21:00" }
@@ -52,14 +52,14 @@ plans:
     label: An einem Tag
     duration: ca. 13 h
     steps:
-      - { phase: Morgens, text: "Starter füttern, warten bis er verdoppelt ist.", duration: "3–4 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
       - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
       - { phase: Mittags, text: "Starter und Salz einarbeiten.", duration: "10 min" }
       - { phase: Mittags, text: "Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h" }
       - { phase: Nachmittags, text: "Teig vorsichtig zu Rechtecken formen, nicht straff.", duration: "40 min" }
       - { phase: Abends, text: "Stückgare auf dem Tuch bei Raumtemperatur.", duration: "1–1,5 h" }
       - { phase: Abends, text: "Ofen vorheizen (Start noch während der Stückgare). TODO(valentin): Temperatur.", duration: "50 min" }
-      - { phase: Abends, text: "Backen. TODO(valentin): Temperatur und Zeit.", duration: "" }
+      - { phase: Abends, text: "Backen. TODO(valentin): Temperatur und Zeit.", duration: "", bake: true }
       - { phase: Abends, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
     schedule:
       start: { day: tag 1, clock: "07:00" }
@@ -82,8 +82,6 @@ plans:
         - { at: 11.75, text: "ab in den ofen", row: 0, align: right }
 faq:
   - { tag: ging schief, question: "TODO(valentin): Frage", answer: "TODO(valentin)" }
-  - { tag: abkürzung, question: "Der Starter ist kalt und träge.", answer: "Beim Füttern Wasser mit etwa 45 °C nehmen und den Starter an einen warmen Ort stellen, so kommt er schneller in Gang." }
-  - { tag: abkürzung, question: "Wann ist die Stockgare fertig?", answer: "Nach Volumen statt nach Uhr: bei hellem Teig etwa +50 %, bei Vollkorn oder Saaten etwa +30–40 %. Eine Markierung mit Klebeband am Gefäß hilft." }
 draft: true
 published: false
 ---

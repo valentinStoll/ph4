@@ -14,20 +14,21 @@ variants:
       - { amount: 365, unit: g, name: Wasser }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
-# TODO(valentin): confirm the two work-plan margin notes (from the approved Final-Rezept mockup: "geh nach dem teig, nicht nach der uhr" and the salt note)
+# TODO(valentin): confirm the work-plan margin notes (salt note from the approved Final-Rezept mockup; Stockgare tape tip and doneness tip are drafts)
+# TODO(valentin): confirm the core temperature 96–98 °C in the FAQ "Krume feucht" (draft, from the notes)
 plans:
   - id: nacht
     label: Über Nacht
     duration: ca. 24 h
     steps:  # Platzhalter-Ablauf, Texte TODO(valentin)
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", duration: "5 min" }
-      - { phase: Morgens, text: "Starter füttern, warten bis er verdoppelt ist.", duration: "3–4 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
       - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
       - { phase: Mittags, text: "Starter und Salz einarbeiten.", duration: "10 min", note: "salz kommt bei mir oft erst beim 1. falten rein. merkt keiner." }
-      - { phase: Mittags, text: "Stockgare mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h", note: "geh nach dem teig, nicht nach der uhr" }
+      - { phase: Mittags, text: "Stockgare mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h", note: "klebeband ans gefäß: anfangsstand markieren, dann siehst du die +50 %." }
       - { phase: Nachmittags, text: "Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
       - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", duration: "10–14 h" }
-      - { phase: Tag 2, text: "Topf 50 min bei 250 °C vorheizen, einschneiden, 20 min mit Deckel, 20–25 min ohne bei 230 °C.", duration: "1,5 h" }
+      - { phase: Tag 2, text: "Topf 50 min bei 250 °C vorheizen, einschneiden, 20 min mit Deckel bei 250 °C, 20–25 min ohne Deckel bei 220 °C.", duration: "1,5 h", bake: true, note: "fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben." }
       - { phase: Tag 2, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
     schedule:
       start: { day: vorabend, clock: "21:00" }
@@ -54,14 +55,14 @@ plans:
     label: An einem Tag
     duration: ca. 13 h
     steps:  # ENTWURF: Annahmen von Claude, nicht von Valentin getestet (siehe progress.md); gleicher Ablauf wie "Über Nacht", nur ohne Kühlschrank
-      - { phase: Morgens, text: "Entwurf: Starter füttern, warten bis er verdoppelt ist.", duration: "3–4 h" }
+      - { phase: Morgens, text: "Entwurf: Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
       - { phase: Morgens, text: "Entwurf: Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
       - { phase: Mittags, text: "Entwurf: Starter und Salz einarbeiten.", duration: "10 min", note: "salz kommt bei mir oft erst beim 1. falten rein. merkt keiner." }
-      - { phase: Mittags, text: "Entwurf: Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h", note: "geh nach dem teig, nicht nach der uhr" }
+      - { phase: Mittags, text: "Entwurf: Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h", note: "klebeband ans gefäß: anfangsstand markieren, dann siehst du die +50 %." }
       - { phase: Nachmittags, text: "Entwurf: Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
       - { phase: Abends, text: "Entwurf: Stückgare im Gärkorb bei Raumtemperatur.", duration: "1–1,5 h" }
       - { phase: Abends, text: "Entwurf: Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare).", duration: "50 min" }
-      - { phase: Abends, text: "Entwurf: Einschneiden, 20 min mit Deckel, 20–25 min ohne bei 230 °C.", duration: "40–45 min" }
+      - { phase: Abends, text: "Entwurf: Einschneiden, 20 min mit Deckel bei 250 °C, 20–25 min ohne Deckel bei 220 °C.", duration: "40–45 min", bake: true, note: "fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben." }
       - { phase: Abends, text: "Entwurf: Mindestens 2 h auskühlen lassen.", duration: "2 h" }
     schedule:
       start: { day: tag 1, clock: "07:00" }
@@ -85,8 +86,6 @@ plans:
 faq:
   - { tag: ging schief, question: "Der Laib reißt seitlich auf statt nach oben.", answer: "Wahrscheinlich lag der Schnitt zu tief an der Flanke. Er gehört auf die Oberseite: 2–3 cm seitlich der Mitte, etwa 1 cm tief, im flachen Winkel von rund 30°, ohne abzusetzen." }
   - { tag: ging schief, question: "Die Krume ist feucht und klebrig.", answer: "Meist wurde es zu früh angeschnitten, oder der Deckel blieb zu lange drauf. 2–3 h auskühlen lassen, den Deckel früher abnehmen (z. B. nach 15 statt 20 Minuten) und auf 96–98 °C Kerntemperatur backen." }
-  - { tag: abkürzung, question: "Wann ist die Stockgare fertig?", answer: "Nach Volumen statt nach Uhr: bei hellem Teig etwa +50 %, bei Vollkorn oder Saaten etwa +30–40 %. Eine Markierung mit Klebeband am Gefäß hilft." }
-  - { tag: abkürzung, question: "Der Teig ist zu fest.", answer: "Beim Salz 10–15 g Wasser nachgeben." }
   - { tag: abkürzung, question: "Der Teig lässt sich warm schlecht einschneiden.", answer: "Den Gärkorb vor dem Einschneiden 20–30 min in den Kühlschrank oder das Gefrierfach stellen." }
 draft: true
 published: true

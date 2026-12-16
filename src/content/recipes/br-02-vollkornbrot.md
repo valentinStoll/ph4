@@ -20,13 +20,13 @@ plans:
     duration: ca. 24 h
     steps:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", duration: "5 min" }
-      - { phase: Morgens, text: "Starter füttern, warten bis er verdoppelt ist.", duration: "3–4 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
       - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
       - { phase: Mittags, text: "Starter und Salz einarbeiten.", duration: "10 min" }
       - { phase: Mittags, text: "Stockgare mit 3–4 Mal Dehnen und Falten, früh prüfen, bis +30–40 % Volumen.", duration: "4–6 h" }
       - { phase: Nachmittags, text: "Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
       - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", duration: "10–14 h" }
-      - { phase: Tag 2, text: "Topf 50 min bei 250 °C vorheizen, einschneiden, 20 min mit Deckel, 20–25 min ohne bei 230 °C.", duration: "1,5 h" }
+      - { phase: Tag 2, text: "Topf 50 min bei 250 °C vorheizen, einschneiden, 20 min mit Deckel bei 250 °C, 20–25 min ohne Deckel bei 220 °C.", duration: "1,5 h", bake: true, note: "fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben." }
       - { phase: Tag 2, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
     schedule:
       start: { day: vorabend, clock: "21:00" }
@@ -53,14 +53,14 @@ plans:
     label: An einem Tag
     duration: ca. 13 h
     steps:
-      - { phase: Morgens, text: "Starter füttern, warten bis er verdoppelt ist.", duration: "3–4 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
       - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
       - { phase: Mittags, text: "Starter und Salz einarbeiten.", duration: "10 min" }
       - { phase: Mittags, text: "Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, früh prüfen, bis +30–40 % Volumen.", duration: "4–6 h" }
       - { phase: Nachmittags, text: "Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
       - { phase: Abends, text: "Stückgare im Gärkorb bei Raumtemperatur.", duration: "1–1,5 h" }
       - { phase: Abends, text: "Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare).", duration: "50 min" }
-      - { phase: Abends, text: "Einschneiden, 20 min mit Deckel, 20–25 min ohne bei 230 °C.", duration: "40–45 min" }
+      - { phase: Abends, text: "Einschneiden, 20 min mit Deckel bei 250 °C, 20–25 min ohne Deckel bei 220 °C.", duration: "40–45 min", bake: true, note: "fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben." }
       - { phase: Abends, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
     schedule:
       start: { day: tag 1, clock: "07:00" }
@@ -81,10 +81,7 @@ plans:
         - { at: 9.5, text: "formen", row: 1, align: left }
         - { at: 10.92, text: "ofen vorheizen", row: 2, align: left }
         - { at: 11.75, text: "einschneiden, ab in den ofen", row: 0, align: right }
-faq:
-  - { tag: ging schief, question: "Im Ofen geht das Brot kaum auf.", answer: "Mögliche Ursachen: Übergare, ein Starter, der nicht auf dem Höhepunkt war, ein zu kalter Topf (großen Topf 50–60 min vorheizen) oder ein zu flacher Schnitt. Bei viel Vollkorn oder Saaten fällt der Ofentrieb ohnehin geringer aus." }
-  - { tag: abkürzung, question: "Wann ist die Stockgare fertig?", answer: "Nach Volumen statt nach Uhr: bei hellem Teig etwa +50 %, bei Vollkorn oder Saaten etwa +30–40 %. Eine Markierung mit Klebeband am Gefäß hilft." }
-  - { tag: abkürzung, question: "Der Teig ist zu fest.", answer: "Beim Salz 10–15 g Wasser nachgeben." }
+faq: []
 draft: true
 published: true
 ---

@@ -131,8 +131,8 @@ test.describe('BR-01', () => {
       'rowspan',
       '2',
     );
-    // Restored margin notes (B-065): salt on step 040, "geh nach dem teig" on the Stockgare step.
-    await expect(workPlan.locator('.work-plan__note')).toHaveCount(2);
+    // Margin notes (B-065, B-084): salt on step 040, tape tip on the Stockgare step, doneness on the bake step.
+    await expect(workPlan.locator('.work-plan__note')).toHaveCount(3);
     await expect(page.locator('.work-plan__closing')).toHaveText(
       'Geh nach dem Teig, nicht nach der Uhr.',
     );
@@ -192,11 +192,17 @@ test.describe('BR-01', () => {
         'true',
       );
       expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, factor)));
-      await expect(page.locator('.recipe-aside .parts-list__hint')).toContainText('schätzung');
-      // B-059: the separator never starts a line alone.
-      expect(await page.locator('.recipe-aside .parts-list__hint').innerText()).toMatch(
-        /\S\u00A0· schätzung$/,
-      );
+      // C11: the bake-time hint sits right after the bake step text, not in the Stückliste.
+      await expect(page.locator('.recipe-aside .parts-list__hint')).toHaveCount(0);
+      const hint = page.locator('.work-plan__table:not([hidden]) [data-factor-hint]');
+      await expect(hint).toHaveCount(1);
+      if (factor === 1) {
+        await expect(hint).toBeHidden();
+      } else {
+        await expect(hint).toContainText('schätzung');
+        // B-059: the separator never starts a line alone.
+        expect(await hint.innerText()).toMatch(/\S\u00A0· schätzung$/);
+      }
       // B-006: yield and basket follow the factor.
       const yieldText = factor === 1 ? '1 laib' : `${label} menge`;
       await expect(page.locator('.recipe-aside .parts-list__yield')).toHaveText(yieldText);
@@ -212,7 +218,9 @@ test.describe('BR-01', () => {
     expect(await visibleAmounts(page)).toContain('5,5 g');
     await page.getByRole('button', { name: '1,5×', exact: true }).click();
     expect(await visibleAmounts(page)).toContain('338 g');
-    await expect(page.locator('.recipe-aside .parts-list__hint')).toContainText('länger');
+    await expect(page.locator('.work-plan__table:not([hidden]) [data-factor-hint]')).toContainText(
+      'länger',
+    );
     await expectSameDocument(page, url);
   });
 

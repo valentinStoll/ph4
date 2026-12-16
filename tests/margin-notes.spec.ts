@@ -193,6 +193,6 @@ test('starter page: jar note points at the rubber band', async ({ page }, testIn
 
 test('recipe page: work plan notes point at their step', async ({ page }, testInfo) => {
   await page.goto(`${basePath()}rezepte/br-01-weizenbrot/`);
-  // BR-01 has two work plan notes (salt, "geh nach dem teig").
-  await checkNotes(page, testInfo, ['step', 'step'], 'recipe');
+  // BR-01 has three work plan notes (salt, tape tip on the Stockgare step, doneness on the bake step).
+  await checkNotes(page, testInfo, ['step', 'step', 'step'], 'recipe');
 });

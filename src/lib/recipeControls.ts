@@ -5,8 +5,8 @@
  * - `[data-variant]` / `[data-plan]` blocks: the inactive ones get `hidden`
  *   (this includes ScheduleBar roots, which follow the same contract);
  * - `[data-amount]` cells (with `data-unit`) are rewritten for the factor;
- * - `[data-factor-hint]` (a status region) shows the bake-time hint of the
- *   active factor;
+ * - `[data-factor-hint]` (inside the bake step of the work plan, `bake: true`)
+ *   shows the bake-time hint of the active factor and stays hidden at 1×;
  * - buttons `[data-recipe-option="variant|plan|factor"][data-value]` set the
  *   state and get `aria-pressed`;
  * - `[data-yield]` (with `data-yield-label`) and `[data-basket]` follow the factor ("2× menge", "bei 1×: gärkorb …");
@@ -48,9 +48,10 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
   root.querySelectorAll<HTMLElement>('[data-plan]').forEach((element) => {
     element.hidden = element.dataset.plan !== state.plan;
   });
-  const hint = `${BAKE_TIME_HINTS[state.factor as ScaleFactor] ?? ''}\u00A0· schätzung`;
+  const hintText = BAKE_TIME_HINTS[state.factor as ScaleFactor];
   root.querySelectorAll<HTMLElement>('[data-factor-hint]').forEach((element) => {
-    element.textContent = hint;
+    element.hidden = !hintText;
+    element.textContent = hintText ? `${hintText}\u00A0· schätzung` : '';
   });
   root.querySelectorAll<HTMLElement>('[data-amount]').forEach((element) => {
     const unit = element.dataset.unit ?? '';

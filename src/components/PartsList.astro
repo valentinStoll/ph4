@@ -5,8 +5,7 @@
  * with the basket and the "andere menge" control.
  *
  * Every variant is rendered (`data-variant`, inactive ones `hidden`); the
- * recipe page script switches variants, scales `[data-amount]` and shows the
- * matching bake-time hint into `[data-factor-hint]`. Several copies may live on one page (task
+ * recipe page script switches variants and scales `[data-amount]`. Several copies may live on one page (task
  * 3.3 puts one into the mobile sheet): pass a unique `idPrefix` per copy;
  * the script keeps all copies in sync.
  *
@@ -21,7 +20,6 @@ import {
   formatFactor,
   formatYield,
 } from '../lib/scaling';
-import { BAKE_TIME_HINTS } from '../content/site';
 
 interface FeedRow {
   /** Row name, e.g. "Verhältnis". */
@@ -168,9 +166,6 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
             </button>
           ))}
         </div>
-        <p class="parts-list__hint" role="status" data-factor-hint>
-          {BAKE_TIME_HINTS[1]}&nbsp;· schätzung
-        </p>
       </div>
     </>
   )}
@@ -205,8 +200,7 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
   }
 
   .parts-list__yield,
-  .parts-list__foot,
-  .parts-list__hint {
+  .parts-list__foot {
     font-family: var(--font-mono);
     font-size: 10px;
     line-height: 1.6;

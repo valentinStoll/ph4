@@ -1,4 +1,4 @@
-// Content collections (SPEC §9): recipes (BR-*) and the starter (ST-00).
+// Content collections (SPEC §9): recipes (BR-*), the starter (ST-00) and the general FAQ.
 // Frontmatter is validated at build time; any schema violation fails
 // `astro build` and `astro check`.
 import { existsSync } from 'node:fs';
@@ -56,6 +56,8 @@ const stepSchema = z.object({
   // Empty while a placeholder step has no duration yet.
   duration: z.union([z.literal(''), durationSchema]),
   note: z.string().optional(),
+  // Bake step: the hint for other amounts ("andere menge") sits next to its time.
+  bake: z.boolean().optional(),
 });
 
 const scheduleSegmentSchema = z
@@ -215,9 +217,22 @@ const recipes = defineCollection({
   schema: recipeSchema,
 });
 
+// General questions, shown once on the home page (SPEC §9); recipe files only
+// carry recipe-specific entries.
+const generalFaqSchema = z.object({
+  entries: z.array(faqEntrySchema).min(1),
+  // Texts are still a draft; remove once checked.
+  draft: z.boolean(),
+});
+
+const generalFaq = defineCollection({
+  loader: glob({ pattern: '*.md', base: 'src/content/faq' }),
+  schema: generalFaqSchema,
+});
+
 const starter = defineCollection({
   loader: glob({ pattern: '*.md', base: STARTER_DIR }),
   schema: starterSchema,
 });
 
-export const collections = { recipes, starter };
+export const collections = { recipes, starter, generalFaq };

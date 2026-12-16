@@ -3,7 +3,7 @@ code: BR-05
 title: Sauerteig-Toast
 subtitle: "TODO(valentin): ein Satz"
 order: 5
-loaf: { lengthCm: 25, widthCm: 11, basket: "kastenform mit deckel" }  # TODO(valentin): echte Maße
+loaf: { lengthCm: 25, widthCm: 11, basket: "kastenform mit deckel, TODO(valentin): größe", yieldLabel: "1 toastbrot" }  # TODO(valentin): echte Maße der Form (lengthCm/widthCm sind Platzhalter)
 photos: { loaf: /photos/toast.jpg, crumb: /photos/toastscheibe.jpg }
 variants:
   - id: standard
@@ -24,13 +24,13 @@ plans:
     label: An einem Tag
     duration: ca. 12 h
     steps:
-      - { phase: Morgens, text: "Starter füttern, warten bis er verdoppelt ist.", duration: "3–4 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
       - { phase: Morgens, text: "Mehl, Haferdrink, Zucker und Starter mischen, Salz zugeben, kräftig kneten bis zum Fenstertest, am Ende die Butter einarbeiten.", duration: "" }
       - { phase: Mittags, text: "Stockgare bei Raumtemperatur, bis +50 % Volumen.", duration: "4–6 h" }
       - { phase: Nachmittags, text: "Teig in 3 gleich schwere Stücke teilen, Luft herausdrücken, eng aufrollen, in die Kastenform legen.", duration: "40 min" }
       - { phase: Abends, text: "Stückgare in der Form, Deckel drauf, sobald der Teig noch 1,5–2 cm unterhalb des Formrands ist.", duration: "1–1,5 h" }
       - { phase: Abends, text: "Ofen vorheizen (Start noch während der Stückgare). TODO(valentin): Temperatur.", duration: "30 min" }
-      - { phase: Abends, text: "Mit Deckel backen. TODO(valentin): Temperatur und Zeit.", duration: "" }
+      - { phase: Abends, text: "Mit Deckel backen. TODO(valentin): Temperatur und Zeit.", duration: "", bake: true }
       - { phase: Abends, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
     schedule:
       start: { day: tag 1, clock: "07:00" }
@@ -54,14 +54,14 @@ plans:
     duration: ca. 24 h
     steps:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", duration: "5 min" }
-      - { phase: Morgens, text: "Starter füttern, warten bis er verdoppelt ist.", duration: "3–4 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", duration: "3–4 h" }
       - { phase: Morgens, text: "Mehl, Haferdrink, Zucker und Starter mischen, Salz zugeben, kräftig kneten bis zum Fenstertest, am Ende die Butter einarbeiten.", duration: "" }
       - { phase: Mittags, text: "Stockgare, bis +50 % Volumen.", duration: "4–6 h" }
       - { phase: Nachmittags, text: "Teig in 3 gleich schwere Stücke teilen, Luft herausdrücken, eng aufrollen, in die Kastenform legen.", duration: "40 min" }
       - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", duration: "10–14 h" }
       - { phase: Tag 2, text: "Stückgare bei Raumtemperatur, Deckel drauf, sobald der Teig noch 1,5–2 cm unterhalb des Formrands ist.", duration: "1–1,5 h" }
       - { phase: Tag 2, text: "Ofen vorheizen (Start noch während der Stückgare). TODO(valentin): Temperatur.", duration: "30 min" }
-      - { phase: Tag 2, text: "Mit Deckel backen. TODO(valentin): Temperatur und Zeit.", duration: "" }
+      - { phase: Tag 2, text: "Mit Deckel backen. TODO(valentin): Temperatur und Zeit.", duration: "", bake: true }
       - { phase: Tag 2, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
     schedule:
       start: { day: vorabend, clock: "21:00" }

@@ -71,6 +71,7 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
                   data-note-target={step.note ? 'step-text' : undefined}
                 >
                   {glueUnits(step.text)}
+                  {step.bake && <span class="work-plan__hint" data-factor-hint hidden />}
                 </span>
                 {step.note && (
                   <MarginNote
@@ -173,10 +174,24 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
     transform-origin: 8px 3px;
   }
 
+  /* Bake-time estimate for other amounts, right after the bake step text. */
+  .work-plan__hint {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  /* Closing line in handwriting: same look as the margin notes, no arrow. */
   .work-plan__closing {
-    margin-top: 18px;
+    margin-top: 28px;
+    font-family: var(--font-hand);
     font-size: 17px;
-    font-style: italic;
+    line-height: 1.5;
+    color: var(--pencil);
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
   }
 
   /* Mobile: phase as a heading line, AG number left, duration below the text. */
@@ -237,7 +252,8 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
     }
 
     .work-plan__closing {
-      font-size: 15px;
+      margin-top: 22px;
+      font-size: 14px;
     }
   }
 </style>

@@ -53,22 +53,22 @@ export async function getStarter(): Promise<StarterEntry> {
   return entries[0];
 }
 
+/** General questions (src/content/faq/general.md), shown once on the home page. */
+export async function getGeneralFaq(): Promise<FaqEntry[]> {
+  const entries = await getCollection('generalFaq');
+  if (entries.length !== 1) {
+    throw new Error(`Expected exactly one general FAQ file, found ${entries.length}`);
+  }
+  return entries[0].data.entries;
+}
+
 /** "Was ich gelernt habe" tags, in column order. */
 const LESSON_TAGS: FaqTag[] = ['ging schief', 'abkürzung'];
 
-/**
- * Home page "Was ich gelernt habe": no site-level FAQ exists, so the recipe
- * FAQ questions are collected per tag (duplicates once).
- */
-export function getLessonColumns(recipes: RecipeEntry[]): { tag: FaqTag; questions: string[] }[] {
+/** Home page "Was ich gelernt habe": the general questions grouped per tag. */
+export function getLessonColumns(entries: FaqEntry[]): { tag: FaqTag; questions: string[] }[] {
   return LESSON_TAGS.map((tag) => ({
     tag,
-    questions: [
-      ...new Set(
-        recipes.flatMap(({ data }) =>
-          data.faq.filter((entry) => entry.tag === tag).map((entry) => entry.question),
-        ),
-      ),
-    ],
+    questions: entries.filter((entry) => entry.tag === tag).map((entry) => entry.question),
   }));
 }
