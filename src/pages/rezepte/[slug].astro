@@ -27,7 +27,7 @@ import RecipeFaq from '../../components/RecipeFaq.astro';
 import { PARTS_LIST_MOBILE_MODE, PDF_PREVIEW } from '../../config';
 import DraftTag from '../../components/DraftTag.astro';
 import PhotoPlaceholder from '../../components/PhotoPlaceholder.astro';
-import { pdfMetaText } from '../../lib/pdfAssets';
+import { pdfPreviewName, pdfSheetName } from '../../lib/pdfAssets';
 import { getVisibleRecipes, type RecipeEntry } from '../../lib/recipes';
 import { resolvePhoto } from '../../lib/photos';
 import { formatRevisionStamp, recipeRevisionDate } from '../../lib/recipeStand';
@@ -52,8 +52,17 @@ const stand = formatRevisionStamp(recipeRevisionDate(entry));
 const length = formatNumber(recipe.loaf.lengthCm);
 const width = formatNumber(recipe.loaf.widthCm);
 const partsSheetMode = PARTS_LIST_MOBILE_MODE === 'sheet';
-const pdfHref = withBase(`/pdf/${slug}.pdf`);
-const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
+// Without JS the links point at the default sheet (default plan, 1×);
+// src/lib/recipeControls.ts swaps them for the active plan × factor.
+const pdfFile = `${pdfSheetName(slug, defaultPlan.id, 1, defaultPlan.id)}.pdf`;
+const pdfHref = withBase(`/pdf/${pdfFile}`);
+const pdfPreviewSrc = withBase(`/pdf/${pdfPreviewName(slug)}`);
+const pdfLinkData = {
+  'data-pdf-link': true,
+  'data-pdf-dir': withBase('/pdf/'),
+  'data-pdf-slug': slug,
+  'data-pdf-default-plan': defaultPlan.id,
+};
 ---
 
 <BaseLayout title={recipe.title} description={recipe.subtitle} ogImage={`/og/${slug}.png`}>
@@ -180,7 +189,8 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
         <!-- The preview is a second link to the same file; the button is the one tab stop. -->
         <a
           href={pdfHref}
-          download
+          download={pdfFile}
+          {...pdfLinkData}
           tabindex="-1"
           aria-hidden="true"
           class="recipe-pdf__preview-link"
@@ -202,9 +212,14 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
         <p class="recipe-pdf__text">
           Stückliste und Ablauf auf einer Seite, zum Ausdrucken oder Aufhängen in der Küche.
         </p>
-        <!-- In the build, the size marker is replaced with the file size by scripts/build-pdfs.mjs; dev omits the size. -->
-        <p class="recipe-pdf__meta">{pdfMetaText(import.meta.env.DEV)}</p>
-        <Button href={pdfHref} download variant="frame" touchTarget class="recipe-pdf__button">
+        <Button
+          href={pdfHref}
+          download={pdfFile}
+          {...pdfLinkData}
+          variant="frame"
+          touchTarget
+          class="recipe-pdf__button"
+        >
           PDF laden
         </Button>
       </div>
@@ -341,7 +356,7 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
   }
 
   /* PDF section: large first-page preview lying slightly askew on the concrete,
-   * heading, one line, meta and download button beside it. */
+   * heading, one line and the download button directly under it. */
   .recipe-pdf {
     display: grid;
     grid-template-columns: minmax(0, 43%) minmax(0, 1fr);
@@ -376,15 +391,7 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
     margin: 0;
   }
 
-  .recipe-pdf__meta {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--fs-mono);
-    text-transform: lowercase;
-  }
-
   .recipe-pdf__action :global(.recipe-pdf__button) {
-    margin-top: 8px;
     white-space: nowrap;
   }
 
@@ -464,7 +471,9 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
       align-items: stretch;
     }
 
+    /* The touch button is inline-flex, so the label is centred by justify-content. */
     .recipe-pdf__action :global(.button.recipe-pdf__button) {
+      justify-content: center;
       margin-inline: 10px;
       text-align: center;
     }

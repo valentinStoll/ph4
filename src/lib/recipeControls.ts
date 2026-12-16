@@ -13,6 +13,8 @@
  * - `[data-parts-factor]` (closed mobile bar) shows the factor unless it is 1×;
  * - `[data-parts-count]` shows the ingredient count of the active variant;
  * - `[data-scale-toggle]` opens its `aria-controls` panel;
+ * - `[data-pdf-link]` links (with `data-pdf-dir`, `data-pdf-slug`,
+ *   `data-pdf-default-plan`) point at the PDF of the active plan × factor;
  * - `[data-recipe-controls]` are hidden in the markup and revealed here.
  * Several copies of a control (e.g. the 3.3 mobile sheet) stay in sync
  * because everything is applied to the whole root.
@@ -27,6 +29,7 @@ import {
   scaleAmount,
   type ScaleFactor,
 } from './scaling';
+import { pdfSheetName } from './pdfAssets';
 import type { PageInitCleanup } from './pageInit';
 
 type RecipeOption = 'variant' | 'plan' | 'factor';
@@ -69,6 +72,12 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
   root.querySelectorAll<HTMLElement>('[data-parts-factor]').forEach((element) => {
     element.hidden = state.factor === 1;
     element.textContent = state.factor === 1 ? '' : `${formatFactor(state.factor)} · `;
+  });
+  root.querySelectorAll<HTMLAnchorElement>('[data-pdf-link]').forEach((link) => {
+    const { pdfDir = '', pdfSlug = '', pdfDefaultPlan = '' } = link.dataset;
+    const file = `${pdfSheetName(pdfSlug, state.plan, state.factor, pdfDefaultPlan)}.pdf`;
+    link.href = `${pdfDir}${file}`;
+    link.download = file;
   });
   // Several copies of the table exist (page + sheet): count one.
   const activeRows = root

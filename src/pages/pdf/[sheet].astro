@@ -1,36 +1,67 @@
 ---
 /**
- * Print page of one recipe (SPEC §8, PDF3-4-Lebendig-Spalte): the A4 sheet
- * that scripts/build-pdfs.mjs renders to dist/pdf/<slug>.pdf and to the
- * preview image. Own minimal layout: no navigation, footer, page wipe or
- * client JS; noindex and not in the sitemap.
+ * Print page of one recipe sheet (SPEC §8, PDF3-4-Lebendig-Spalte): the A4
+ * sheet that scripts/build-pdfs.mjs renders to dist/pdf/<sheet>.pdf. One page
+ * per plan × amount factor of the recipe page (Valentin round 3 C2); names
+ * from pdfSheetName (src/lib/pdfAssets.ts). The default sheet (default plan,
+ * 1×) also gives the preview image. Own minimal layout: no navigation,
+ * footer, page wipe or client JS; noindex and not in the sitemap.
  */
 import type { GetStaticPaths } from 'astro';
 import { glueUnits } from '../../lib/typography';
 import '../../styles/fonts.css';
 import '../../styles/tokens.css';
 import { SITE_NAME } from '../../config';
-import { SITE_NOTES } from '../../content/site';
+import { BAKE_TIME_HINTS, SITE_NOTES } from '../../content/site';
 import { getVisibleRecipes, type RecipeEntry } from '../../lib/recipes';
 import { formatRevisionStampShort, recipeRevisionDate } from '../../lib/recipeStand';
 import { deriveSheetLines, pickTip, splitRingedValues, toSheetLines } from '../../lib/pdfLines';
-import { formatAmount, formatYield } from '../../lib/scaling';
+import { pdfSheetName } from '../../lib/pdfAssets';
+import {
+  SCALE_FACTORS,
+  formatAmount,
+  formatBasket,
+  formatYield,
+  scaleAmount,
+  type ScaleFactor,
+} from '../../lib/scaling';
 import { withBase } from '../../lib/url';
 
 export const getStaticPaths = (async () => {
   const recipes = await getVisibleRecipes();
-  return recipes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  return recipes.flatMap((entry) => {
+    const defaultPlanId = entry.data.plans[0].id;
+    return entry.data.plans.flatMap((plan) =>
+      SCALE_FACTORS.map((factor) => ({
+        params: { sheet: pdfSheetName(entry.id, plan.id, factor, defaultPlanId) },
+        props: { entry, planId: plan.id, factor },
+      })),
+    );
+  });
 }) satisfies GetStaticPaths;
 
 interface Props {
   entry: RecipeEntry;
+  planId: string;
+  factor: ScaleFactor;
 }
 
-const { entry } = Astro.props;
+const { entry, planId, factor } = Astro.props;
 const recipe = entry.data;
+// Flour variant: always the default one (the PDFs follow plan × amount only).
 const [variant] = recipe.variants;
-const [plan] = recipe.plans;
-const sheetLines = toSheetLines(deriveSheetLines(plan.steps));
+const plan = recipe.plans.find((candidate) => candidate.id === planId)!;
+// Bake-time hint of the factor, after the bake step's line as on the recipe
+// page. Left out while the bake step itself is a placeholder (no time to adjust
+// yet), so the hint cannot push the sheet past one page.
+const bakeHint = BAKE_TIME_HINTS[factor];
+const sheetLines = toSheetLines(
+  deriveSheetLines(plan.steps).map((line, index) =>
+    bakeHint && plan.steps[index].bake && !line.text.includes('TODO(valentin)')
+      ? { ...line, text: `${line.text} · ${bakeHint} · schätzung` }
+      : line,
+  ),
+);
 const tip = pickTip(plan.steps, recipe.faq);
 const segments = splitRingedValues(sheetLines.map((line) => glueUnits(line.text)));
 // "MM/JJ" for the signature. The 1024 px sidebar texture lives in public/pdf/
@@ -70,12 +101,17 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
           {variant.ingredients.map((ingredient) => (
             <div class="parts__row">
               <span class="parts__name">{ingredient.name}</span>
-              <span class="parts__amount">{formatAmount(ingredient.amount, ingredient.unit)}</span>
+              <span class="parts__amount">
+                {formatAmount(
+                  scaleAmount(ingredient.amount, ingredient.unit, factor),
+                  ingredient.unit,
+                )}
+              </span>
             </div>
           ))}
         </section>
         <p class="side__meta">
-          {formatYield(1, recipe.loaf.yieldLabel)} · {recipe.loaf.basket}
+          {formatYield(factor, recipe.loaf.yieldLabel)} · {formatBasket(factor, recipe.loaf.basket)}
           <br />
           {plan.label.toLowerCase()} · {plan.duration}
         </p>
@@ -277,8 +313,9 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
     line-height: 1.05;
   }
 
+  /* 22px (was 26px): the ten-step overnight plan of BR-05 must still fit. */
   .closing {
-    margin: 26px 0 0;
+    margin: 22px 0 0;
   }
 
   .tip {

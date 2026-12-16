@@ -1,31 +1,94 @@
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { FONT_FACES, assertFontsLoaded } from '../scripts/font-check.mjs';
 import { splitRingedValues, toSheetLines } from '../src/lib/pdfLines';
-import { PDF_SIZE_MARKER, pdfMetaText } from '../src/lib/pdfAssets';
-import { PREVIEW_WIDTH, matchPdfAsset, renderPrintAssets } from '../scripts/dev-pdf.mjs';
+import { factorToken, pdfSheetName } from '../src/lib/pdfAssets';
+import {
+  DEV_UI_SELECTOR,
+  PREVIEW_WIDTH,
+  matchPdfAsset,
+  renderPrintAssets,
+} from '../scripts/dev-pdf.mjs';
 import { PDF_PREVIEW } from '../src/config';
 
 const slugs = readdirSync('dist/rezepte', { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name);
 
+const unique = (values: string[]) => [...new Set(values)];
+
+/** Plans (default first) and amount factors that the built recipe page offers. */
+function recipeOptions(slug: string) {
+  const html = readFileSync(`dist/rezepte/${slug}/index.html`, 'utf8');
+  const defaultPlan = html.match(/data-pdf-default-plan="([^"]+)"/)![1];
+  const plans = unique([...html.matchAll(/\sdata-plan="([^"]+)"/g)].map((match) => match[1]));
+  const factors = unique(
+    [...html.matchAll(/data-recipe-option="factor"[^>]*data-value="([^"]+)"/g)].map(
+      (match) => match[1],
+    ),
+  ).map(Number);
+  return { defaultPlan, plans, factors };
+}
+
+function expectOneA4Page(file: string) {
+  const pdf = readFileSync(file).toString('latin1');
+  expect(pdf.startsWith('%PDF'), file).toBe(true);
+  expect(pdf.match(/\/Type\s*\/Page(?![A-Za-z])/g), file).toHaveLength(1);
+  // Concrete and millimetre-paper textures are embedded (B-072).
+  expect(pdf.match(/\/Subtype\s*\/Image/g)?.length ?? 0, file).toBeGreaterThanOrEqual(2);
+  // A4 in points (595 x 842).
+  expect(pdf, file).toMatch(/\/MediaBox\s*\[\s*0 0 59[45]\.\d+ 841\.\d+\s*\]/);
+}
+
 test.describe('PDF files', () => {
   for (const slug of slugs) {
     test(`${slug}: one A4 page and a preview image`, ({}, testInfo) => {
       test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
       expect(existsSync(`dist/pdf/${slug}-preview.webp`)).toBe(true);
-      const pdf = readFileSync(`dist/pdf/${slug}.pdf`).toString('latin1');
-      expect(pdf.startsWith('%PDF')).toBe(true);
-      expect(pdf.match(/\/Type\s*\/Page(?![A-Za-z])/g)).toHaveLength(1);
-      // Concrete and millimetre-paper textures are embedded (B-072).
-      expect(pdf.match(/\/Subtype\s*\/Image/g)?.length ?? 0).toBeGreaterThanOrEqual(2);
-      // A4 in points (595 x 842).
-      expect(pdf).toMatch(/\/MediaBox\s*\[\s*0 0 59[45]\.\d+ 841\.\d+\s*\]/);
+      expectOneA4Page(`dist/pdf/${slug}.pdf`);
+    });
+
+    // B-085: one PDF per plan × amount factor of the page, each one A4 page.
+    test(`${slug}: a one-page PDF for every plan × factor`, ({}, testInfo) => {
+      test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
+      const { defaultPlan, plans, factors } = recipeOptions(slug);
+      expect(plans[0]).toBe(defaultPlan);
+      expect(factors).toEqual([0.5, 1, 1.5, 2]);
+      for (const plan of plans) {
+        for (const factor of factors) {
+          expectOneA4Page(`dist/pdf/${pdfSheetName(slug, plan, factor, defaultPlan)}.pdf`);
+        }
+      }
+      // Only the default sheet has a preview image.
+      const previews = readdirSync('dist/pdf').filter(
+        (name) => name.startsWith(`${slug}-`) && name.endsWith('-preview.webp'),
+      );
+      expect(previews).toEqual([`${slug}-preview.webp`]);
     });
   }
+
+  test('file names: default sheet keeps the recipe name, others name plan and factor', () => {
+    expect(pdfSheetName('br-01-weizenbrot', 'nacht', 1, 'nacht')).toBe('br-01-weizenbrot');
+    expect(pdfSheetName('br-01-weizenbrot', 'nacht', 2, 'nacht')).toBe('br-01-weizenbrot-nacht-2x');
+    expect(pdfSheetName('br-01-weizenbrot', 'tag', 1, 'nacht')).toBe('br-01-weizenbrot-tag-1x');
+    expect(factorToken(1.5)).toBe('1-5x');
+    expect(factorToken(0.5)).toBe('0-5x');
+  });
+
+  // B-077: previews come from the production build, never with dev UI.
+  test('built print pages and previews never contain the dev toolbar', ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
+    const sheets = readdirSync('dist/pdf', { withFileTypes: true }).filter((entry) =>
+      entry.isDirectory(),
+    );
+    expect(sheets.length).toBeGreaterThan(0);
+    for (const sheet of sheets) {
+      const html = readFileSync(join('dist/pdf', sheet.name, 'index.html'), 'utf8');
+      expect(html, sheet.name).not.toContain(DEV_UI_SELECTOR);
+    }
+  });
 });
 
 test.describe('PDF content helpers', () => {
@@ -86,8 +149,10 @@ test('recipe page: PDF section sits between schedule and FAQ with a loading prev
   const link = page.locator('a', { hasText: 'PDF laden' });
   await expect(link).toHaveCount(1);
   await expect(link).toHaveAttribute('href', `${basePath()}pdf/${slug}.pdf`);
-  await expect(link).toHaveAttribute('download', '');
-  await expect(page.locator('.recipe-pdf__meta')).toHaveText(/^a4 · 1 seite · \d+ kb$/);
+  await expect(link).toHaveAttribute('download', `${slug}.pdf`);
+  // B-078: no "a4 · 1 seite · <size>" meta line.
+  await expect(page.locator('.recipe-pdf__meta')).toHaveCount(0);
+  await expect(page.locator('section.recipe-pdf')).not.toContainText('a4 · 1 seite');
 
   const order = await page.evaluate(() => {
     const top = (selector: string) => document.querySelector(selector)!.getBoundingClientRect().top;
@@ -99,7 +164,7 @@ test('recipe page: PDF section sits between schedule and FAQ with a loading prev
   // B-009: the preview is part of the download, without a second tab stop.
   const previewLink = page.locator('a.recipe-pdf__preview-link');
   await expect(previewLink).toHaveAttribute('href', `${basePath()}pdf/${slug}.pdf`);
-  await expect(previewLink).toHaveAttribute('download', '');
+  await expect(previewLink).toHaveAttribute('download', `${slug}.pdf`);
   await expect(previewLink).toHaveAttribute('tabindex', '-1');
   await expect(previewLink).toHaveAttribute('aria-hidden', 'true');
   await expect(previewLink.locator('.recipe-pdf__img')).toHaveCount(1);
@@ -114,18 +179,18 @@ test('recipe page: PDF section sits between schedule and FAQ with a loading prev
 });
 
 test.describe('PDF dev fallbacks', () => {
-  test('size label never shows the build marker in dev', () => {
-    expect(pdfMetaText(true)).toBe('a4 · 1 seite');
-    expect(pdfMetaText(false)).toBe(`a4 · 1 seite · ${PDF_SIZE_MARKER}`);
-  });
-
   test('dev middleware matches only PDF assets below the base', () => {
     expect(matchPdfAsset('/pdf/br-01-weizenbrot.pdf', '/')).toEqual({
-      slug: 'br-01-weizenbrot',
+      sheet: 'br-01-weizenbrot',
+      kind: 'pdf',
+    });
+    // Same names as the build (B-085).
+    expect(matchPdfAsset('/pdf/br-01-weizenbrot-tag-1-5x.pdf', '/')).toEqual({
+      sheet: 'br-01-weizenbrot-tag-1-5x',
       kind: 'pdf',
     });
     expect(matchPdfAsset('/ph4/pdf/br-01-weizenbrot-preview.webp', '/ph4/')).toEqual({
-      slug: 'br-01-weizenbrot',
+      sheet: 'br-01-weizenbrot',
       kind: 'preview',
     });
     expect(matchPdfAsset('/pdf/br-01-weizenbrot/', '/')).toBeNull();
@@ -147,7 +212,14 @@ test.describe('dev PDF route (B-072)', () => {
     });
     await page.setViewportSize({ width: 794, height: 1123 });
     await page.goto(`${basePath()}pdf/br-01-weizenbrot/`, { waitUntil: 'networkidle' });
+    // B-077: what the dev server injects must not reach the PDF or preview.
+    await page.evaluate((selector) => {
+      const toolbar = document.createElement(selector);
+      toolbar.textContent = 'dev toolbar';
+      document.body.append(toolbar);
+    }, DEV_UI_SELECTOR);
     const { pdf, preview } = await renderPrintAssets(page, context, sharp);
+    await expect(page.locator(DEV_UI_SELECTOR)).toHaveCount(0);
     expect(failed).toEqual([]);
     const text = pdf.toString('latin1');
     expect(text.startsWith('%PDF')).toBe(true);
@@ -245,9 +317,84 @@ test('recipe page: PDF section layout, preview ratio, one-line button, real file
   // Full width minus the 2 x 10px room for the viewfinder corners.
   if (mobile) expect(metrics.width).toBeGreaterThanOrEqual(metrics.parent - 21);
 
-  const kb = Number(
-    (await page.locator('.recipe-pdf__meta').textContent())!.match(/(\d+) kb$/)![1],
+  // B-078: the button sits directly under the text; no rule around the heading.
+  const gap = await page.evaluate(() => {
+    const text = document.querySelector('.recipe-pdf__text')!.getBoundingClientRect();
+    const link = document.querySelector('.recipe-pdf__action a.button')!.getBoundingClientRect();
+    return link.top - text.bottom;
+  });
+  expect(gap).toBeGreaterThanOrEqual(0);
+  expect(gap).toBeLessThanOrEqual(24);
+  const rules = await section.evaluate(
+    (el) =>
+      [el, ...el.querySelectorAll('*')].filter((node) => {
+        if (node.matches('.recipe-pdf__sheet, .recipe-pdf__sheet *, a.button')) return false;
+        const style = getComputedStyle(node);
+        return (
+          node.tagName === 'HR' ||
+          parseFloat(style.borderTopWidth) > 0 ||
+          parseFloat(style.borderBottomWidth) > 0
+        );
+      }).length,
   );
-  const bytes = statSync(join('dist', 'pdf', `${slug}.pdf`)).size;
-  expect(kb).toBe(Math.max(1, Math.round(bytes / 1024)));
+  expect(rules).toBe(0);
+});
+
+// B-085: the button follows the plan toggle and the amount control.
+test('recipe page: PDF links follow plan and amount', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.startsWith('mobile'), 'same script; mobile runs the sheet copy');
+  const slug = 'br-01-weizenbrot';
+  const { defaultPlan, plans } = recipeOptions(slug);
+  const otherPlan = plans.find((plan) => plan !== defaultPlan)!;
+  await page.goto(`${basePath()}rezepte/${slug}/`);
+  const links = page.locator('section.recipe-pdf [data-pdf-link]');
+  await expect(links).toHaveCount(2);
+  const expectFile = async (file: string) => {
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute('href', `${basePath()}pdf/${file}`);
+      await expect(link).toHaveAttribute('download', file);
+    }
+    expect(existsSync(join('dist', 'pdf', file)), file).toBe(true);
+  };
+  await expectFile(`${slug}.pdf`);
+
+  await page
+    .locator(`.recipe-toggles [data-recipe-option="plan"][data-value="${otherPlan}"]`)
+    .click();
+  await expectFile(`${pdfSheetName(slug, otherPlan, 1, defaultPlan)}.pdf`);
+
+  await page.locator('.recipe-aside [data-scale-toggle]').click();
+  await page.locator('.recipe-aside [data-recipe-option="factor"][data-value="2"]').click();
+  await expectFile(`${pdfSheetName(slug, otherPlan, 2, defaultPlan)}.pdf`);
+
+  await page
+    .locator(`.recipe-toggles [data-recipe-option="plan"][data-value="${defaultPlan}"]`)
+    .click();
+  await expectFile(`${slug}-${defaultPlan}-2x.pdf`);
+
+  await page.locator('.recipe-aside [data-recipe-option="factor"][data-value="1"]').click();
+  await expectFile(`${slug}.pdf`);
+});
+
+// B-085: the sheet of a plan × factor shows that plan's steps and the scaled amounts.
+test('print page of a plan × factor: scaled amounts, plan steps, plan and amount in the meta', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'fixed A4 layout, runs once');
+  const slug = 'br-01-weizenbrot';
+  await page.goto(`${basePath()}pdf/${slug}/`);
+  const baseAmounts = await page.locator('.parts__amount').allTextContents();
+  await page.goto(`${basePath()}pdf/${slug}-tag-2x/`);
+  const amounts = await page.locator('.parts__amount').allTextContents();
+  expect(amounts).toHaveLength(baseAmounts.length);
+  amounts.forEach((amount, index) => {
+    const base = Number(baseAmounts[index].split(' ')[0].replace(',', '.'));
+    const value = Number(amount.split(' ')[0].replace(',', '.'));
+    expect(Math.abs(value - base * 2)).toBeLessThanOrEqual(0.5);
+  });
+  const meta = page.locator('.side__meta');
+  await expect(meta).toContainText('2× menge');
+  await expect(meta).toContainText('an einem tag');
+  // The same-day plan has no "vorabend" daypart.
+  expect(await page.locator('.underline').allTextContents()).not.toContain('vorabend');
 });

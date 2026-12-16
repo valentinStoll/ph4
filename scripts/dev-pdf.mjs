@@ -1,8 +1,10 @@
 // Dev-only Astro integration: `astro dev` has no build step, so the files
-// that scripts/build-pdfs.mjs writes (dist/pdf/<slug>.pdf and
-// <slug>-preview.webp) do not exist. This middleware renders them on demand
-// from the running dev server's print page /pdf/<slug>/ with Playwright and
-// caches them for a minute. The print page's textures are public files
+// that scripts/build-pdfs.mjs writes (dist/pdf/<sheet>.pdf for every plan ×
+// amount factor, <slug>-preview.webp) do not exist. This middleware renders
+// them on demand, under the same names, from the running dev server's print
+// page /pdf/<sheet>/ with Playwright and caches them for a minute. The dev
+// server injects the Astro dev toolbar into every page; it is removed before
+// printing, so neither the PDF nor the preview shows it (B-077). The print page's textures are public files
 // (public/pdf/concrete-print.jpg, public/assets/paper-fine.jpg), so they load
 // under `astro dev` too.
 // Fallbacks when Chromium is unavailable: the PDF URL redirects to the print
@@ -16,13 +18,19 @@ export const PREVIEW_WIDTH = 794;
 const CACHE_MS = 60_000;
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
-/** Matches `<base>pdf/<slug>.pdf` or `<base>pdf/<slug>-preview.webp`; null otherwise. */
+/** Dev-only UI that the dev server injects into pages; never part of a PDF or preview. */
+export const DEV_UI_SELECTOR = 'astro-dev-toolbar';
+
+/**
+ * Matches `<base>pdf/<sheet>.pdf` or `<base>pdf/<slug>-preview.webp` (names
+ * from src/lib/pdfAssets.ts); null otherwise.
+ */
 export function matchPdfAsset(pathname, base) {
   const prefix = base.endsWith('/') ? base : `${base}/`;
   if (!pathname.startsWith(`${prefix}pdf/`)) return null;
   const match = pathname.slice(prefix.length).match(/^pdf\/([a-z0-9-]+?)(-preview\.webp|\.pdf)$/);
   if (!match) return null;
-  return { slug: match[1], kind: match[2] === '.pdf' ? 'pdf' : 'preview' };
+  return { sheet: match[1], kind: match[2] === '.pdf' ? 'pdf' : 'preview' };
 }
 
 function placeholderSvg() {
@@ -36,6 +44,18 @@ function placeholderSvg() {
 }
 
 /**
+ * Removes the dev toolbar from the page and keeps it hidden should the dev
+ * client add it again.
+ * @param {import('@playwright/test').Page} page
+ */
+export async function hideDevUi(page) {
+  await page.addStyleTag({ content: `${DEV_UI_SELECTOR} { display: none !important; }` });
+  await page.evaluate((selector) => {
+    document.querySelectorAll(selector).forEach((element) => element.remove());
+  }, DEV_UI_SELECTOR);
+}
+
+/**
  * Renders the open print page (794 x 1123 viewport) to the PDF and the preview
  * image. Same CDP call as scripts/build-pdfs.mjs: `printBackground` keeps the
  * textures, and page.pdf() fails in the sandboxed Chromium.
@@ -45,6 +65,7 @@ function placeholderSvg() {
  */
 export async function renderPrintAssets(page, context, sharp) {
   await page.evaluate(() => document.fonts.ready);
+  await hideDevUi(page);
   const session = await context.newCDPSession(page);
   const { data } = await session.send('Page.printToPDF', {
     printBackground: true,
@@ -63,8 +84,8 @@ export default function devPdf() {
   let base = '/';
   const cache = new Map();
 
-  async function render(slug, origin) {
-    const hit = cache.get(slug);
+  async function render(sheet, origin) {
+    const hit = cache.get(sheet);
     if (hit && Date.now() - hit.at < CACHE_MS) return hit.files;
     const files = (async () => {
       process.env.PLAYWRIGHT_BROWSERS_PATH ??= join(ROOT, '.playwright-browsers');
@@ -74,19 +95,19 @@ export default function devPdf() {
       try {
         const context = await browser.newContext({ viewport: PAGE, deviceScaleFactor: 2 });
         const page = await context.newPage();
-        const response = await page.goto(`${origin}${base}pdf/${slug}/`, {
+        const response = await page.goto(`${origin}${base}pdf/${sheet}/`, {
           waitUntil: 'networkidle',
         });
         // Unknown slugs hit the 404 page: never serve that as a PDF.
         if (!response?.ok())
-          throw new Error(`print page /pdf/${slug}/ answered ${response?.status()}`);
+          throw new Error(`print page /pdf/${sheet}/ answered ${response?.status()}`);
         return await renderPrintAssets(page, context, sharp);
       } finally {
         await browser.close();
       }
     })();
-    cache.set(slug, { at: Date.now(), files });
-    files.catch(() => cache.delete(slug));
+    cache.set(sheet, { at: Date.now(), files });
+    files.catch(() => cache.delete(sheet));
     return files;
   }
 
@@ -105,17 +126,17 @@ export default function devPdf() {
             const address = server.httpServer?.address();
             if (!address || typeof address === 'string')
               throw new Error('dev server address unknown');
-            const files = await render(asset.slug, `http://localhost:${address.port}`);
+            const files = await render(asset.sheet, `http://localhost:${address.port}`);
             const isPdf = asset.kind === 'pdf';
             res.setHeader('Content-Type', isPdf ? 'application/pdf' : 'image/webp');
             res.end(isPdf ? files.pdf : files.preview);
           } catch (error) {
             console.warn(
-              `[ph4-dev-pdf] ${asset.slug}: ${error instanceof Error ? error.message : error}`,
+              `[ph4-dev-pdf] ${asset.sheet}: ${error instanceof Error ? error.message : error}`,
             );
             if (asset.kind === 'pdf') {
               res.statusCode = 302;
-              res.setHeader('Location', `${base}pdf/${asset.slug}/`);
+              res.setHeader('Location', `${base}pdf/${asset.sheet}/`);
               res.end();
             } else {
               res.setHeader('Content-Type', 'image/svg+xml');

@@ -106,7 +106,7 @@ Reference: `reference/mockups/Motion*.dc.html`.
 Reference: `reference/mockups/PDF3-4-Lebendig-Spalte.dc.html`. A4, design over printer-friendliness.
 - Left sidebar (260px) on concrete: stencil "pH4", code, recipe name (Display 44px), parts list on millimetre paper, meta lines, URL at the bottom. Exactly like the mockup.
 - Right on millimetre paper: "So mach ich's:" and only the essentials in **Caveat** (~29px), daypart as a left column with blue underline, short lines slightly tilted (±0.6°), one ringed value (e.g. +50 %), section rules between dayparts. One tip in Rock Salt (accent). Signature "– Valentin, MM/JJ".
-- Build: an `/pdf/[slug]` page with `@page { size: A4; margin: 0 }`, rendered to PDF at build time with Playwright (`scripts/build-pdfs.mjs`), linked from the recipe page ("Rezept als PDF"). Later Valentin may replace Caveat with his own handwriting font (Calligraphr).
+- Build: one print page `/pdf/[sheet]` per recipe × plan × amount factor with `@page { size: A4; margin: 0 }`, each rendered to its own PDF at build time with Playwright (`scripts/build-pdfs.mjs`; default plan at 1× keeps `<slug>.pdf`, others `<slug>-<plan>-<factor>x.pdf`). The recipe page section "Rezept zum Mitnehmen" (preview of the default sheet, one line of text, button "PDF laden") links to the file matching the current plan and amount (Valentin, round 3). Later Valentin may replace Caveat with his own handwriting font (Calligraphr).
 
 ## 9. Content model
 Recipes as Markdown/MDX content collection `src/content/recipes/*.md` with frontmatter validated by zod:
