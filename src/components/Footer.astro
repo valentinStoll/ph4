@@ -58,4 +58,25 @@ const links = [
     line-height: 1.6;
     text-transform: lowercase;
   }
+
+  /* Touch (mobile only, desktop keeps the small focus corners): link boxes
+     grow to 44px tall without moving the layout. Wrapped rows keep a gap of
+     at least 2 x 15px so the enlarged boxes never overlap. */
+  @media (max-width: 767px) {
+    .site-footer__links {
+      row-gap: 30px;
+    }
+
+    .site-footer__links a,
+    .site-footer__wordmark {
+      display: inline-block;
+      padding-block: 15px;
+      margin-block: -15px;
+    }
+
+    .site-footer__wordmark {
+      padding-inline: 7px;
+      margin-inline: -7px;
+    }
+  }
 </style>

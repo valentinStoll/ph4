@@ -193,6 +193,14 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
     text-underline-offset: 2px;
   }
 
+  /* Touch: 44px tall hit area without moving the layout. */
+  @media (max-width: 767px) {
+    .parts-list__scale-toggle {
+      padding-block: 15px;
+      margin-block: -15px;
+    }
+  }
+
   .parts-list__scale-toggle[aria-expanded='true'] {
     text-decoration-thickness: 2px;
   }
@@ -231,6 +239,10 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
   }
 
   @media (max-width: 767px) {
+    .parts-list__factor {
+      height: 44px;
+    }
+
     .parts-list__head {
       padding: 10px 12px;
     }

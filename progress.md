@@ -32,7 +32,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 4.3 404, Impressum, Datenschutz
 - [x] 4.4 GitHub Pages workflow
 ## Phase 5
-- [ ] 5.0 Usability audit
+- [x] 5.0 Usability audit
 - [ ] 5.1 Anti-slop pass
 - [ ] 5.2 Accessibility and performance
 - [ ] 5.3 Code review
@@ -223,6 +223,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - review-4: print page mono text 9px -> 10px; "So mach ich's:" is an `<h2>` with unchanged look. Overflow guard proven by injecting CSS: `.parts__row{padding:120px 0}` trips "sidebar .parts ends N px below the sheet", `.closing{margin-top:850px}` trips "notes run 32px into the signature" (both reverted).
 - review-4: 404 loaf mobile margin uses `calc(var(--space-s) - 35%)` (percentage of the container width) instead of 100vw.
 - review-4: deploy workflow defaults base to `/` for `<owner>.github.io` repos, validates site/base, runs `npm run test:content` (no browser needed), uses `fetch-depth: 0`.
+- 5.0: Audit method and findings are in `docs/usability-audit.md`. Fixes: footer link/wordmark hit areas (mobile only, padding with negative margin, row gap 30px; on mobile the viewfinder focus corners of these links are therefore larger than Klein-Fokus, desktop unchanged), "andere menge" hit area, `scroll-padding-block: 72px` on `html`, 44px minimum on mobile toggles, scale factors and (opt-in `touchTarget` on Button) the PDF and starter-page buttons; the 404 button and home "Zum Starter" (SPEC §2 item 4: 40px) keep their specified sizes. MorphNav makes the rest of <body> inert while open and marks the current link with aria-current. The pill's 36px inner targets are unchanged (would alter the approved pill size).
 
 ## Blocked
 (task, reason, what was tried)
@@ -245,3 +246,4 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Starter timing: the jar rows (from the mockup) say "verdoppelt" at 4–6 h, your raw notes say about 3–4 h after a 1:1:1 feeding. The drafted text now says 3–4 h. Which is right for your starter? (Then the jar row should match.)
 - 404 / Impressum / Datenschutz: the 404 text is copied from the approved mockup (variant b); all legal texts are TODO(valentin) placeholders. Please supply name, address, contact (Impressum § 5 DDG) and review the Datenschutz structure (hosting provider, cookies/fonts statement).
 - 4.4: Should the site be deployed under a custom domain (then set variable PH4_SITE to it and PH4_BASE to `/`)? Default assumes `https://<owner>.github.io/<repo>/`.
+- 5.0: MorphNav pill: inner links/buttons are 36px tall on touch (pill is 44px with border). May I make the pill 52px tall on mobile for 44px tap targets? Also: which real GitHub URL for the footer link (currently the generic https://github.com/)? Also: home "Zum Starter" is 40px per SPEC (meets WCAG 2.5.8); do you want 44px?

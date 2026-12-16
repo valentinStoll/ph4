@@ -27,6 +27,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Keyboard focus scrolls elements clear of the fixed nav pill (top) and the
+     mobile parts bar (bottom). */
+  scroll-padding-block: 72px 72px;
 }
 
 body,

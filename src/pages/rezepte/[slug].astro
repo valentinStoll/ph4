@@ -179,7 +179,7 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
         </figcaption>
       </figure>
       <div class="recipe-pdf__action">
-        <Button href={pdfHref} download variant="frame" size="small">
+        <Button href={pdfHref} download variant="frame" size="small" touchTarget>
           Rezept als PDF
         </Button>
         <!-- __PDF_SIZE__ is replaced with the file size by scripts/build-pdfs.mjs. -->

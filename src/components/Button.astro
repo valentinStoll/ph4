@@ -14,6 +14,8 @@ type Props = Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type' | 'href
   /** Site-internal links must already be base-aware (see withBase). */
   href?: string;
   type?: 'button' | 'submit' | 'reset';
+  /** Mobile: at least 44px tall. For buttons whose size SPEC does not fix. */
+  touchTarget?: boolean;
 };
 
 const {
@@ -21,11 +23,12 @@ const {
   size = 'large',
   href,
   type = 'button',
+  touchTarget = false,
   class: extraClass,
   ...rest
 } = Astro.props;
 
-const classList = ['button', `button--${variant}`, `button--${size}`, 'viewfinder', extraClass];
+const classList = ['button', `button--${variant}`, `button--${size}`, 'viewfinder', touchTarget && 'button--touch', extraClass];
 ---
 
 {href ? (
@@ -64,6 +67,15 @@ const classList = ['button', `button--${variant}`, `button--${size}`, 'viewfinde
   .button--frame {
     background: transparent;
     color: var(--ink);
+  }
+
+  /* Touch: at least 44px tall (tap target). */
+  @media (max-width: 767px) {
+    .button--touch {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
   }
 
   .button--filled {

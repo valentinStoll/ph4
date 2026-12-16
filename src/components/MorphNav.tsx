@@ -54,6 +54,11 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia(REDUCED_MOTION_QUERY).matches;
 }
 
+function isCurrentPage(href: string): boolean {
+  const normalize = (path: string) => path.replace(/\/+$/, '');
+  return normalize(href) === normalize(window.location.pathname);
+}
+
 function focusableElementsIn(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
 }
@@ -194,6 +199,23 @@ export default function MorphNav({ entries, homeHref }: MorphNavProps) {
     };
   }, [isOpen, close]);
 
+  // While open the nav is modal: everything else in <body> is inert, so
+  // neither Tab nor a screen reader can reach the page behind it. Removed on
+  // close and on unmount (View Transition swap).
+  useEffect(() => {
+    if (!isOpen) return;
+    const frame = frameRef.current;
+    const background = Array.from(document.body.children).filter(
+      (element): element is HTMLElement =>
+        element instanceof HTMLElement && !element.contains(frame),
+    );
+    const alreadyInert = background.filter((element) => element.inert);
+    for (const element of background) element.inert = true;
+    return () => {
+      for (const element of background) element.inert = alreadyInert.includes(element);
+    };
+  }, [isOpen]);
+
   // Hide on scroll down, show on scroll up (rAF-throttled, passive).
   useEffect(() => {
     let lastY = window.scrollY;
@@ -281,7 +303,11 @@ export default function MorphNav({ entries, homeHref }: MorphNavProps) {
             <ul className="morph-nav__list">
               {entries.map((entry) => (
                 <li key={entry.code}>
-                  <a className="morph-nav__link t-display" href={entry.href}>
+                  <a
+                    className="morph-nav__link t-display"
+                    href={entry.href}
+                    aria-current={isCurrentPage(entry.href) ? 'page' : undefined}
+                  >
                     {entry.title}
                   </a>
                 </li>
