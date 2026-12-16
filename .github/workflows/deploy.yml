@@ -1,0 +1,83 @@
+# Manual deploy to GitHub Pages. Intentionally no push/schedule triggers:
+# nothing is published until someone runs this workflow by hand.
+name: Deploy to GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: 'Site origin, e.g. https://user.github.io (empty: repository variable PH4_SITE, else https://<owner>.github.io)'
+        required: false
+        default: ''
+      base:
+        description: 'Base path with leading and trailing slash, e.g. /ph4/ (empty: repository variable PH4_BASE, else /<repo-name>/)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Must match the npm scripts: build-pdfs and build-icons launch Chromium from here.
+  PLAYWRIGHT_BROWSERS_PATH: .playwright-browsers
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/configure-pages@v5
+
+      # Priority: workflow input > repository variable > default derived from the repo.
+      - name: Resolve site and base
+        env:
+          INPUT_SITE: ${{ inputs.site }}
+          INPUT_BASE: ${{ inputs.base }}
+          VAR_SITE: ${{ vars.PH4_SITE }}
+          VAR_BASE: ${{ vars.PH4_BASE }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          site="${INPUT_SITE:-${VAR_SITE:-https://${OWNER,,}.github.io}}"
+          base="${INPUT_BASE:-${VAR_BASE:-/${REPO}/}}"
+          site="${site%/}"
+          case "$base" in /*) ;; *) base="/$base" ;; esac
+          case "$base" in */) ;; *) base="$base/" ;; esac
+          echo "PH4_SITE=$site" >> "$GITHUB_ENV"
+          echo "PH4_BASE=$base" >> "$GITHUB_ENV"
+          echo "Building for $site$base"
+
+      - run: npm ci
+
+      - name: Install Chromium for PDF and icon rendering
+        run: npx playwright install --with-deps chromium
+
+      - run: npm run check
+
+      - run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

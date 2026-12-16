@@ -30,7 +30,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 4.1 Recipe PDF
 - [x] 4.2 Favicons and OG images
 - [x] 4.3 404, Impressum, Datenschutz
-- [ ] 4.4 GitHub Pages workflow
+- [x] 4.4 GitHub Pages workflow
 ## Phase 5
 - [ ] 5.0 Usability audit
 - [ ] 5.1 Anti-slop pass
@@ -217,6 +217,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 4.3: Impressum and Datenschutz are indexable (SPEC defines nothing), structure only: headings per § 5 DDG / DSGVO topics, every body is a `TODO(valentin)` line. New component `LegalSection`. Heading choices (Anbieter, Kontakt, Verantwortlich für den Inhalt, Haftung; Verantwortlicher, Hosting, Cookies/Tracking/Schriften, Rechte) are conservative guesses; no legal claims written.
 - 4.3: `/404.html` is not discovered by `discoverRoutes` (not an index.html), so the generic smoke test skips it; `tests/legal-pages.spec.ts` covers it.
 - 4.3: On mobile the 404 loaf leaves its absolute bottom-right spot and flows as a full-width static block below the button (no mobile 404 mockup). Noindex pages (404, test pages) emit no canonical link and no og:url.
+- 4.4: Workflow is workflow_dispatch only; site/base resolve as input > repo variable (PH4_SITE/PH4_BASE) > default (https://<owner lowercased>.github.io, /<repo>/). Node 22; actions checkout@v4, setup-node@v4, configure-pages@v5, upload-pages-artifact@v3, deploy-pages@v4 (majors from memory, not verified online). No .nojekyll (deploy-pages does not run Jekyll). CHROMIUM_ARGS is already empty on linux, so scripts unchanged. No README existed; created a minimal README.md with the deploy section (English).
 
 ## Blocked
 (task, reason, what was tried)
@@ -238,3 +239,4 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Home hover photo: to never cover any text it now fits inside its row (about 169×129 px at 1512 instead of 280 px) and the row's plan/duration fade out while hovered. A slightly larger photo (~190 px) would be possible by also using the row padding. Is the smaller photo OK?
 - Starter timing: the jar rows (from the mockup) say "verdoppelt" at 4–6 h, your raw notes say about 3–4 h after a 1:1:1 feeding. The drafted text now says 3–4 h. Which is right for your starter? (Then the jar row should match.)
 - 404 / Impressum / Datenschutz: the 404 text is copied from the approved mockup (variant b); all legal texts are TODO(valentin) placeholders. Please supply name, address, contact (Impressum § 5 DDG) and review the Datenschutz structure (hosting provider, cookies/fonts statement).
+- 4.4: Should the site be deployed under a custom domain (then set variable PH4_SITE to it and PH4_BASE to `/`)? Default assumes `https://<owner>.github.io/<repo>/`.
