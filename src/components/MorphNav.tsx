@@ -189,7 +189,21 @@ export default function MorphNav({ entries, homeHref }: MorphNavProps) {
       }
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (!frameRef.current?.contains(event.target as Node)) close(false);
+      if (frameRef.current?.contains(event.target as Node)) return;
+      close(false);
+      // The dismissing tap must only close the nav: close() lifts `inert`, so
+      // this tap's click would otherwise land on the page below (B-060).
+      const swallow = (clickEvent: MouseEvent) => {
+        clickEvent.preventDefault();
+        clickEvent.stopPropagation();
+        cleanup();
+      };
+      const cleanup = () => {
+        document.removeEventListener('click', swallow, true);
+        window.clearTimeout(timer);
+      };
+      const timer = window.setTimeout(cleanup, 500);
+      document.addEventListener('click', swallow, true);
     };
     document.addEventListener('keydown', onKeyDown);
     document.addEventListener('pointerdown', onPointerDown);

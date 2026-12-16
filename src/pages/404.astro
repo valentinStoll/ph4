@@ -83,11 +83,28 @@ import { withBase } from '../lib/url';
   }
 
   /* Phone landscape: the loaf follows the viewport height, aligned right (B-055). */
-  @media (min-width: 768px) and (pointer: coarse) and (max-height: 500px) {
+  @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
+    /* Text left, loaf beside it, so the button stays on the first screen (B-064). */
+    .not-found {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: var(--grid-gutter);
+      align-items: end;
+      padding-block: var(--space-xs) var(--space-s);
+    }
+
+    .not-found__code {
+      font-size: clamp(56px, 18vh, 96px);
+    }
+
+    .not-found__title {
+      font-size: clamp(28px, 9vh, 40px);
+    }
+
     .not-found :global(.oven-spring-loaf.not-found__loaf) {
       --loaf-w: calc(46vh * 900 / 581);
       width: var(--loaf-w);
-      margin: calc(var(--space-s) - var(--loaf-w) * 0.355) 0 0 auto;
+      margin: 0;
     }
   }
 </style>

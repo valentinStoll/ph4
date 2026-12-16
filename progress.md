@@ -40,7 +40,8 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [ ] 5.4 Report
 
 ## Quality loop (active since 2026-12-16)
-Valentin finds the site far from finished. Mode: BUGS.md is the work list. Rounds: one read-only critic per lens (a first-time visitor, b one-thumb mobile, c baking BR-01 from the page, d design critic vs SPEC/mockups, e broken things) at 1512/1280/390 → findings in BUGS.md → builder fixes highest severity in small batches → verifier re-checks → mark fixed, commit "fix: …" per batch. Repeat until a full round finds no high and at most a few medium. Then 5.1 (part 1 committed as a9ef5f6, verification pending) → 5.4; 5.3b only if usage is left.
+Valentin finds the site far from finished. Mode: BUGS.md is the work list. Rounds: one read-only critic per lens (a first-time visitor, b one-thumb mobile, c baking BR-01 from the page, d design critic vs SPEC/mockups, e broken things) at 1512/1280/390 → findings in BUGS.md → builder fixes highest severity in small batches → verifier re-checks → mark fixed, commit "fix: …" per batch. Repeat until a full round finds no high and at most a few medium. Then 5.1 (part 1 committed as a9ef5f6, verification pending) → 5.4;
+Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 medium → stop criterion met; batches 1–8 committed. Open: B-005, B-015 (low), plus "needs Valentin" rows. 5.3b only if usage is left.
 
 ## Build environment notes (read before running anything)
 - Commands run in a sandbox. **Binding a local port fails with EPERM**: `astro dev`, `astro preview`, `http-server`, Lighthouse etc. cannot listen. Do not try to work around this.
@@ -239,6 +240,7 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 - bugs-b5: B-048 range glue uses U+2060 word joiner after the dash plus nbsp before the unit.
 
 - bugs-b7: B-052 keeps NBSP only between a number and its unit; words wrap in cells. B-056 moves the yield into the sheet bar (the sheet's PartsList keeps just a visually hidden h2). B-053/54/55 use `(min-width: 768px) and (pointer: coarse) and (max-height: 500px)`; starter jar text becomes ~7px there (58vh cap).
+- bugs-b8: swallow-click window is 500 ms; schedule note nudge assumes the 360 column (slightly generous at 390); Schriftfeld cell padding is 6px below 400px; 404 landscape layout is a grid (text + loaf), no new design.
 
 ## Blocked
 (task, reason, what was tried)

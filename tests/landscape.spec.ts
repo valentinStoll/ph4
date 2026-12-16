@@ -160,3 +160,46 @@ test('landscape: starter jar and 404 loaf are capped by height', async ({ page }
   const loaf = await page.locator('.not-found__loaf').evaluate((el) => el.getBoundingClientRect().height);
   expect(loaf).toBeLessThanOrEqual(0.6 * 390);
 });
+
+// B-061/B-064: every short touch landscape viewport (not only >= 768px wide) gets
+// the landscape layouts.
+const SMALL_LANDSCAPES = [
+  { width: 844, height: 390 },
+  { width: 740, height: 360 },
+  { width: 667, height: 375 },
+];
+
+for (const size of SMALL_LANDSCAPES) {
+  test(`landscape ${size.width}x${size.height}: home, row photo, starter jar and 404 fit`, async ({
+    page,
+  }) => {
+    const vh = size.height;
+    await page.setViewportSize(size);
+    await page.goto(basePath());
+    await page.evaluate(() => document.fonts.ready);
+    const cta = await page.locator('.home-intro__text a').first().boundingBox();
+    expect(cta!.y + cta!.height, 'home CTA in first viewport').toBeLessThanOrEqual(vh);
+
+    const row = page.locator('.recipe-row').first();
+    await row.scrollIntoViewIfNeeded();
+    await row.evaluate((el) => el.setAttribute('data-active', ''));
+    await page.waitForTimeout(600);
+    const photo = await row.locator('.recipe-row__img').evaluate((el) => el.getBoundingClientRect().height);
+    expect(photo).toBeLessThanOrEqual(0.6 * vh);
+
+    await page.goto(`${basePath()}starter/`);
+    await page.evaluate(() => document.fonts.ready);
+    const jar = await page.locator('.starter-jar__art').first().evaluate((el) => el.getBoundingClientRect().height);
+    expect(jar).toBeLessThanOrEqual(vh);
+
+    await page.goto(`${basePath()}404.html`);
+    await page.evaluate(() => document.fonts.ready);
+    const button = await page.locator('.not-found a').first().boundingBox();
+    expect(button!.y + button!.height, '404 button in first viewport').toBeLessThanOrEqual(vh);
+
+    await page.goto(BR01);
+    await page.evaluate(() => document.fonts.ready);
+    const hero = await page.locator('.recipe-hero__img').first().evaluate((el) => el.getBoundingClientRect().height);
+    expect(hero).toBeLessThanOrEqual(0.6 * vh);
+  });
+}

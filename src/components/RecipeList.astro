@@ -419,7 +419,7 @@ const { recipes } = Astro.props;
 
   /* Phone landscape: the expanded photo is capped by the viewport height like
      the recipe hero (52vh, 4:3), so the page jump stays small (B-054). */
-  @media (min-width: 768px) and (pointer: coarse) and (max-height: 500px) {
+  @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
     .recipe-row__photo {
       width: min(100%, calc(50vh * 4 / 3));
     }

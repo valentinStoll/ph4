@@ -147,7 +147,7 @@ const { starter, starterHref } = Astro.props;
   /* Phone landscape (short touch viewport): text left, loaf right, loaf sized
    * by the viewport height (SPEC §4); the note arrow is lengthened by the ear
    * height so the note text stays above the loaf (B-037). */
-  @media (min-width: 768px) and (pointer: coarse) and (max-height: 500px) {
+  @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
     .home-intro {
       --loaf-w: calc(50vh * 900 / 581);
       /* The intro rises beside the wordmark (its height: 0.8 line height + 10px margin),

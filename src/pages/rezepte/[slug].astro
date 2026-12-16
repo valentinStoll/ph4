@@ -366,7 +366,7 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
     }
 
     /* Phone landscape: photo at most 52vh tall (SPEC §5), 4:3, left-aligned. */
-    @media (min-width: 768px) {
+    @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
       .recipe-hero__photo {
         width: min(100%, calc(52vh * 4 / 3));
       }

@@ -27,8 +27,9 @@ interface Props {
 
 const { fields, activePlan, class: extraClass } = Astro.props;
 
-/** Only number and unit stay together ("12 h"); words wrap inside the cell (B-052). */
-const keepTogether = (value: string) => value.replace(/(\d) (?=\p{L})/gu, '$1\u00A0');
+/** Number+unit and "ca." + number stay together ("12 h", "ca. 13 h"); words wrap inside the cell (B-052). */
+const keepTogether = (value: string) =>
+  value.replace(/(\d) (?=\p{L})/gu, '$1\u00A0').replace(/\bca\. (?=\d)/g, 'ca.\u00A0');
 ---
 
 <dl class:list={['title-block', 'mm-paper', extraClass]} aria-label="Schriftfeld">
@@ -131,6 +132,13 @@ const keepTogether = (value: string) => value.replace(/(\d) (?=\p{L})/gu, '$1\u0
 
     .title-block__field:last-child {
       border-right: 0;
+    }
+
+    /* At 360px four cells leave 59px; "ca. 24 h" needs about 62px (B-063). */
+    @media (max-width: 399px) {
+      .title-block__field {
+        padding-inline: 6px;
+      }
     }
 
     .title-block__field--hide-mobile {

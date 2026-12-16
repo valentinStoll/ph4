@@ -318,7 +318,7 @@ const hasNote = !artOnly && Astro.slots.has('note');
 
   /* Phone landscape: jar and stages side by side, jar height capped by the
      viewport (B-055); art-only (home compact) jars keep their fixed size. */
-  @media (min-width: 768px) and (pointer: coarse) and (max-height: 500px) {
+  @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
     .starter-jar:not(.starter-jar--art-only) {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       gap: var(--space-m);

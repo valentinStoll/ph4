@@ -266,8 +266,28 @@ const VERTICAL_BAR_PX = 760;
 const NOTE_LINE_PX = 13.2;
 /** Room for the -2deg tilt of a note box. */
 const NOTE_TILT_PX = 5;
-/** Characters (with the arrow) that fit on one line of the 144px note column. */
-const NOTE_LINE_CHARS = 19;
+/**
+ * Characters (with the arrow) that fit on one line of the note column at the
+ * narrowest supported phone (360px: about 114px). Wider phones wrap less, so
+ * the nudge is only ever a little generous there (B-062).
+ */
+const NOTE_LINE_CHARS = 15;
+
+/** Greedy word-wrap estimate of the lines a note (with its arrow) needs. */
+function estimateNoteLines(text: string): number {
+  let lines = 1;
+  let used = 2; // "← "
+  for (const word of text.split(' ')) {
+    const needed = used === 2 ? word.length : word.length + 1;
+    if (used + needed > NOTE_LINE_CHARS && used > 2) {
+      lines += 1;
+      used = word.length;
+    } else {
+      used += needed;
+    }
+  }
+  return lines;
+}
 
 /**
  * Each vertical note is centred on its own hour; only when the (estimated)
@@ -279,7 +299,7 @@ function placeVerticalNotes(
 ): { text: string; offset: string }[] {
   let previousEdge = -Infinity;
   return notes.map((note) => {
-    const lines = note.text.length + 2 > NOTE_LINE_CHARS ? 2 : 1;
+    const lines = estimateNoteLines(note.text);
     const half = (lines * NOTE_LINE_PX + NOTE_TILT_PX) / 2;
     const own = (percentOnAxis(schedule, note.at) / 100) * VERTICAL_BAR_PX;
     const centre = Math.max(own, previousEdge + half);
