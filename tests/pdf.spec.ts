@@ -59,7 +59,13 @@ for (const slug of slugs) {
     expect(sidebar?.width).toBe(260);
     const sheet = await page.locator('[data-pdf-sheet]').boundingBox();
     expect([sheet?.width, sheet?.height]).toEqual([794, 1123]);
-    await expect(page.locator('.side__url')).toContainText('example.org');
+    // B-003: no URL line unless PH4_SITE names a real address.
+    if (process.env.PH4_SITE) {
+      await expect(page.locator('.side__url')).toContainText(new URL(process.env.PH4_SITE).host);
+    } else {
+      await expect(page.locator('.side__url')).toHaveCount(0);
+      await expect(page.locator('body')).not.toContainText('example.org');
+    }
   });
 }
 
@@ -80,6 +86,14 @@ test('recipe page: PDF block sits between schedule and FAQ with a loading previe
   });
   expect(order[0]).toBeLessThan(order[1]);
   expect(order[1]).toBeLessThan(order[2]);
+
+  // B-009: the preview is part of the download, without a second tab stop.
+  const previewLink = page.locator('a.recipe-pdf__preview-link');
+  await expect(previewLink).toHaveAttribute('href', `${basePath()}pdf/${slug}.pdf`);
+  await expect(previewLink).toHaveAttribute('download', '');
+  await expect(previewLink).toHaveAttribute('tabindex', '-1');
+  await expect(previewLink).toHaveAttribute('aria-hidden', 'true');
+  await expect(previewLink.locator('.recipe-pdf__img')).toHaveCount(1);
 
   const img = page.locator('.recipe-pdf__img');
   await expect(img).toHaveAttribute('loading', 'lazy');

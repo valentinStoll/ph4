@@ -103,6 +103,30 @@ const { recipes } = Astro.props;
       setActive(closest);
     }
 
+    /**
+     * Re-reads the geometry directly: the observer only reports crossings, so
+     * a jump to /#rezepte (load, hashchange) would otherwise leave no row
+     * active until the first manual scroll.
+     */
+    function evaluate() {
+      if (!mobile.matches) return;
+      inBand.clear();
+      const tolerance = window.innerHeight * 0.01;
+      rows.forEach((row) => {
+        const { top, bottom } = row.getBoundingClientRect();
+        const centre = window.innerHeight / 2;
+        if (top - tolerance <= centre && bottom + tolerance >= centre) inBand.add(row);
+      });
+      pickActive();
+    }
+
+    /** After a jump the scroll position settles a moment later. */
+    function evaluateAfterJump() {
+      evaluate();
+      window.addEventListener('scrollend', evaluate, { once: true });
+      window.setTimeout(evaluate, 400);
+    }
+
     function start() {
       observer = new IntersectionObserver(
         (entries) => {
@@ -131,9 +155,14 @@ const { recipes } = Astro.props;
     }
 
     onQueryChange();
+    evaluateAfterJump();
     mobile.addEventListener('change', onQueryChange);
+    window.addEventListener('hashchange', evaluateAfterJump);
+    window.addEventListener('load', evaluateAfterJump, { once: true });
     return () => {
       mobile.removeEventListener('change', onQueryChange);
+      window.removeEventListener('hashchange', evaluateAfterJump);
+      window.removeEventListener('load', evaluateAfterJump);
       stop();
     };
   }

@@ -14,7 +14,7 @@ import { SITE_NOTES } from '../../content/site';
 import { getSortedRecipes, type RecipeEntry } from '../../lib/recipes';
 import { formatRevisionStampShort, recipeRevisionDate } from '../../lib/recipeStand';
 import { splitRingedValues, toSheetLines } from '../../lib/pdfLines';
-import { formatAmount } from '../../lib/scaling';
+import { formatAmount, formatYield } from '../../lib/scaling';
 import { withBase } from '../../lib/url';
 
 export const getStaticPaths = (async () => {
@@ -36,7 +36,10 @@ const segments = splitRingedValues(sheetLines.map((line) => glueUnits(line.text)
 // scripts/build-pdfs.mjs (smaller than the web texture, keeps the PDFs small).
 const signature = formatRevisionStampShort(recipeRevisionDate(entry));
 // Site address at the bottom of the sidebar: host and base path of `site`.
-const siteAddress = `${Astro.site!.host}${withBase('/').replace(/\/$/, '')}`;
+// Omitted when PH4_SITE is not set (the default example.org is not an address).
+const siteAddress = process.env.PH4_SITE
+  ? `${Astro.site!.host}${withBase('/').replace(/\/$/, '')}`
+  : '';
 const stylesheetVars = {
   'concrete-url': `url(${withBase('/pdf/concrete-print.jpg')})`,
   'paper-texture': `url(${withBase('/assets/paper-fine.jpg')})`,
@@ -70,11 +73,11 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
           ))}
         </section>
         <p class="side__meta">
-          1 laib · {recipe.loaf.basket}
+          {formatYield(1, recipe.loaf.yieldLabel)} · {recipe.loaf.basket}
           <br />
           {plan.label.toLowerCase()} · {plan.duration}
         </p>
-        <p class="side__url">{siteAddress}</p>
+        {siteAddress && <p class="side__url">{siteAddress}</p>}
       </aside>
 
       <main class="notes mm-paper">

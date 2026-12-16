@@ -177,6 +177,29 @@ test('mobile: the row at the viewport centre is active and shows its photo', asy
   await expect(page.locator(`${ROW}[data-active]`)).toHaveCount(0);
 });
 
+test('B-012: arriving at /#rezepte activates the centre row once', async ({
+  page,
+}, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith('mobile'), 'mobile only');
+  await page.goto(`${PAGE}#rezepte`);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(600);
+  // Whatever row sits at the vertical centre after the jump is active (none in a gap).
+  const result = await page.evaluate(() => {
+    const centre = window.innerHeight / 2;
+    const rows = [...document.querySelectorAll<HTMLElement>('[data-recipe-row]')];
+    const atCentre = rows.filter((row) => {
+      const { top, bottom } = row.getBoundingClientRect();
+      return top <= centre && bottom >= centre;
+    });
+    return {
+      atCentre: atCentre.map((row) => row.dataset.recipeRow ?? row.id),
+      active: rows.filter((row) => row.hasAttribute('data-active')).length,
+    };
+  });
+  expect(result.active).toBe(result.atCentre.length);
+});
+
 test('axe: no violations', async ({ page }) => {
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);

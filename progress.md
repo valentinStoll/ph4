@@ -226,6 +226,10 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 - 5.1: Mobile schedule notes are absolutely positioned and centred on their own hour (line-height 1.2) instead of flow-stacked; the 11px hand font wraps to two lines in the 144px column, which used to push later notes down 15-17px.
 - 5.1: PDF block top margin on recipe pages is `--space-xl` (96px) instead of `--space-2xl` (120px) so the gap after the schedule legend matches the section rhythm tokens; numbers + short units get a non-breaking space via `glueUnits` (src/lib/typography.ts), applied to work plan steps, FAQ and the PDF sheet.
 - 5.1: Starter hero right half (desktop) and the mobile home starter box gap are left unchanged: neither SPEC nor the mockups prescribe a different layout (see docs/anti-slop-pass.md).
+- bugs-b2: scaling wording is count-free (header "2× menge", basket "bei 1×: <basket>"); optional `loaf.yieldLabel` (default "1 laib") labels 1× only.
+- bugs-b2: B-004 not changed: SPEC §2 says codes are stencil, the mockup uses Martian Mono 10px; SPEC wins.
+- bugs-b2: the sheet's inner list header keeps only the yield ("2× menge") under the sheet's black title bar; the list h2 stays visually hidden as the dialog label.
+- bugs-b2: PDF preview image link is aria-hidden with tabindex -1 (button is the accessible link).
 
 ## Blocked
 (task, reason, what was tried)
@@ -249,3 +253,6 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 - 404 / Impressum / Datenschutz: the 404 text is copied from the approved mockup (variant b); all legal texts are TODO(valentin) placeholders. Please supply name, address, contact (Impressum § 5 DDG) and review the Datenschutz structure (hosting provider, cookies/fonts statement).
 - 4.4: Should the site be deployed under a custom domain (then set variable PH4_SITE to it and PH4_BASE to `/`)? Default assumes `https://<owner>.github.io/<repo>/`.
 - 5.0: MorphNav pill: inner links/buttons are 36px tall on touch (pill is 44px with border). May I make the pill 52px tall on mobile for 44px tap targets? Also: which real GitHub URL for the footer link (currently the generic https://github.com/)? Also: home "Zum Starter" is 40px per SPEC (meets WCAG 2.5.8); do you want 44px?
+- Mobile sheet: the black sheet bar carries "Stückliste", the list's own header only shows the yield ("2× menge"). OK, or should the yield move into the bar?
+- Does 2× mean two loaves or one big one? (Affects the basket line and the bake-time hint; the page now says only "2× menge" and "bei 1×: <basket>".) BR-05 yield word: "1 laib", "1 kasten" or "1 toastbrot" (set `loaf.yieldLabel`; BUGS B-016)?
+- Without PH4_SITE the build omits canonical/og:url and the PDF URL line; og:image is site-relative. Fine until deploy?

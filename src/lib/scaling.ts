@@ -39,3 +39,19 @@ export function formatAmount(value: number, unit: string): string {
 export function formatFactor(factor: number): string {
   return `${formatNumber(factor)}×`;
 }
+
+/** Yield label at the standard size (loaf.yieldLabel; default). */
+export const DEFAULT_YIELD_LABEL = '1 laib';
+
+/**
+ * Header text for a factor. Count-free on purpose: "2×" may mean two loaves or
+ * one big one, so it only names the factor ("2× menge"); 1× keeps the label.
+ */
+export function formatYield(factor: number, label: string = DEFAULT_YIELD_LABEL): string {
+  return factor === 1 ? label : `${formatFactor(factor)} menge`;
+}
+
+/** Basket/tin line: at other factors it is marked as the 1× reference. */
+export function formatBasket(factor: number, basket: string): string {
+  return factor === 1 ? basket : `bei 1×: ${basket}`;
+}

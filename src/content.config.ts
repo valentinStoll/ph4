@@ -147,6 +147,8 @@ const recipeSchema = z.object({
     lengthCm: z.number().positive(),
     widthCm: z.number().positive(),
     basket: z.string().min(1),
+    // Yield label at 1x for the parts list header and the PDF; default "1 laib".
+    yieldLabel: z.string().min(1).optional(),
   }),
   photos: z.object({ loaf: photoPathSchema, crumb: photoPathSchema }),
   // First variant / plan is the default.

@@ -105,6 +105,7 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
           variants={recipe.variants}
           activeVariant={defaultVariant.id}
           basket={recipe.loaf.basket}
+          yieldLabel={recipe.loaf.yieldLabel}
           class="recipe-aside__parts"
         />
         <TitleBlock
@@ -165,15 +166,18 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
 
     <section class="recipe-pdf" aria-label="Rezept als PDF">
       <figure class="recipe-pdf__sheet">
-        <img
-          src={pdfPreviewSrc}
-          width={PDF_PREVIEW.width}
-          height={PDF_PREVIEW.height}
-          alt={`Vorschau: erste Seite des Rezept-PDFs ${recipe.title}`}
-          loading="lazy"
-          decoding="async"
-          class="recipe-pdf__img"
-        />
+        <!-- The preview is a second link to the same file; the button is the one tab stop. -->
+        <a href={pdfHref} download tabindex="-1" aria-hidden="true" class="recipe-pdf__preview-link">
+          <img
+            src={pdfPreviewSrc}
+            width={PDF_PREVIEW.width}
+            height={PDF_PREVIEW.height}
+            alt={`Vorschau: erste Seite des Rezept-PDFs ${recipe.title}`}
+            loading="lazy"
+            decoding="async"
+            class="recipe-pdf__img"
+          />
+        </a>
         <figcaption class="recipe-aside__caption">
           <span class="recipe-aside__caption-label">pdf</span>
           <span class="recipe-aside__caption-text">{recipe.title} · a4</span>
@@ -195,6 +199,7 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
         variants={recipe.variants}
         activeVariant={defaultVariant.id}
         basket={recipe.loaf.basket}
+        yieldLabel={recipe.loaf.yieldLabel}
       />
     )}
   </div>
@@ -260,6 +265,10 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
 
   .recipe-aside__crumb :global(.recipe-aside__crumb-img),
   .recipe-pdf__img {
+    display: block;
+  }
+
+  .recipe-pdf__preview-link {
     display: block;
   }
 

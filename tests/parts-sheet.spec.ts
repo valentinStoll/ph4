@@ -190,6 +190,35 @@ test.describe('mobile bar and sheet', () => {
     ).toEqual(doubled.map((cell) => cell.shown));
   });
 
+  test('B-007/B-008/B-011: one sheet title, factor in the closed bar, no stray dot', async ({
+    page,
+  }) => {
+    await openPage(page, BR01);
+    const bar = page.locator(BAR);
+    // No leading separator in the right-hand group, no factor at 1×.
+    const count = bar.locator('.parts-bar__count');
+    expect((await count.innerText()).trim()).toMatch(/^\d+ zutaten/);
+    await bar.tap();
+    await sheetSettled(page);
+    // The title is shown once: the sheet bar; the list's own h2 is visually hidden.
+    const visibleTitles = await page
+      .locator(`${SHEET} :text-is("Stückliste")`)
+      .evaluateAll(
+        (nodes) => nodes.filter((node) => (node as HTMLElement).offsetParent !== null && node.getBoundingClientRect().width > 2 && !node.closest('.visually-hidden') && !node.classList.contains('visually-hidden')).length,
+      );
+    expect(visibleTitles).toBe(1);
+    await expect(page.locator(`${SHEET} .parts-list__yield`)).toHaveText('1 laib');
+    await page.locator(`${SHEET} [data-scale-toggle]`).tap();
+    await page.locator(`${SHEET} [data-value="2"]`).tap();
+    await expect(page.locator(`${SHEET} .parts-list__yield`)).toHaveText('2× menge');
+    await expect(page.locator(`${SHEET} .parts-list__foot span`).first()).toHaveText(
+      'bei 1×: gärkorb oval 30 cm',
+    );
+    await page.locator(`${SHEET} [data-parts-close]`).tap();
+    await expect.poll(() => sheetOpen(page)).toBe(false);
+    expect((await count.innerText()).trim()).toMatch(/^2× · \d+ zutaten/);
+  });
+
   test('axe: no violations with the sheet open', async ({ page }) => {
     await openPage(page, BR01);
     await page.locator(BAR).tap();

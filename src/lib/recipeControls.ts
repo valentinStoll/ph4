@@ -9,6 +9,8 @@
  *   active factor;
  * - buttons `[data-recipe-option="variant|plan|factor"][data-value]` set the
  *   state and get `aria-pressed`;
+ * - `[data-yield]` (with `data-yield-label`) and `[data-basket]` follow the factor ("2× menge", "bei 1×: gärkorb …");
+ * - `[data-parts-factor]` (closed mobile bar) shows the factor unless it is 1×;
  * - `[data-parts-count]` shows the ingredient count of the active variant;
  * - `[data-scale-toggle]` opens its `aria-controls` panel;
  * - `[data-recipe-controls]` are hidden in the markup and revealed here.
@@ -16,7 +18,14 @@
  * because everything is applied to the whole root.
  */
 import { BAKE_TIME_HINTS } from '../content/site';
-import { formatAmount, scaleAmount, type ScaleFactor } from './scaling';
+import {
+  formatAmount,
+  formatBasket,
+  formatFactor,
+  formatYield,
+  scaleAmount,
+  type ScaleFactor,
+} from './scaling';
 import type { PageInitCleanup } from './pageInit';
 
 type RecipeOption = 'variant' | 'plan' | 'factor';
@@ -48,6 +57,16 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
       scaleAmount(Number(element.dataset.amount), unit, state.factor),
       unit,
     );
+  });
+  root.querySelectorAll<HTMLElement>('[data-yield]').forEach((element) => {
+    element.textContent = formatYield(state.factor, element.dataset.yieldLabel);
+  });
+  root.querySelectorAll<HTMLElement>('[data-basket]').forEach((element) => {
+    element.textContent = formatBasket(state.factor, element.dataset.basket ?? '');
+  });
+  root.querySelectorAll<HTMLElement>('[data-parts-factor]').forEach((element) => {
+    element.hidden = state.factor === 1;
+    element.textContent = state.factor === 1 ? '' : `${formatFactor(state.factor)} · `;
   });
   // Several copies of the table exist (page + sheet): count one.
   const activeRows = root

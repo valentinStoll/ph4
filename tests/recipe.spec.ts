@@ -188,6 +188,13 @@ test.describe('BR-01', () => {
       );
       expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, factor)));
       await expect(page.locator('.recipe-aside .parts-list__hint')).toContainText('schätzung');
+      // B-006: yield and basket follow the factor.
+      const yieldText = factor === 1 ? '1 laib' : `${label} menge`;
+      await expect(page.locator('.recipe-aside .parts-list__yield')).toHaveText(yieldText);
+      const basketText = factor === 1 ? 'gärkorb oval 30 cm' : 'bei 1×: gärkorb oval 30 cm';
+      await expect(page.locator('.recipe-aside .parts-list__foot span').first()).toHaveText(
+        basketText,
+      );
     }
     // Spot checks of the half-up rounding: 365 × 0.5 = 182.5 → 183, 225 × 1.5 = 337.5 → 338.
     await page.getByRole('button', { name: '0,5×', exact: true }).click();

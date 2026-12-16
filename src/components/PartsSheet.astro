@@ -17,9 +17,10 @@ interface Props {
   variants: RecipeVariant[];
   activeVariant: string;
   basket: string;
+  yieldLabel?: string;
 }
 
-const { variants, activeVariant, basket } = Astro.props;
+const { variants, activeVariant, basket, yieldLabel } = Astro.props;
 const initialCount = variants.find((variant) => variant.id === activeVariant)?.ingredients.length;
 ---
 
@@ -33,7 +34,7 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
 >
   <span class="parts-bar__title">Stückliste</span>
   <span class="parts-bar__count">
-    <span aria-hidden="true">· </span>
+    <span data-parts-factor hidden></span>
     <span data-parts-count>{initialCount}</span> zutaten
     <span aria-hidden="true"> ↑</span>
   </span>
@@ -56,6 +57,8 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
       variants={variants}
       activeVariant={activeVariant}
       basket={basket}
+      yieldLabel={yieldLabel}
+      hideTitle
       idPrefix="sheet-parts"
     />
   </div>

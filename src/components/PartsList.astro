@@ -14,7 +14,13 @@
  * "andere menge" control stays hidden.
  */
 import type { RecipeVariant } from '../lib/recipes';
-import { SCALE_FACTORS, formatAmount, formatFactor } from '../lib/scaling';
+import {
+  DEFAULT_YIELD_LABEL,
+  SCALE_FACTORS,
+  formatAmount,
+  formatFactor,
+  formatYield,
+} from '../lib/scaling';
 import { BAKE_TIME_HINTS } from '../content/site';
 
 interface Props {
@@ -23,12 +29,24 @@ interface Props {
   activeVariant: string;
   /** Standard size, e.g. "gärkorb oval 30 cm" (loaf.basket). */
   basket: string;
+  /** Yield label at 1× (default "1 laib"). */
+  yieldLabel?: string;
+  /** Sheet copy: the sheet's own bar already shows the title. */
+  hideTitle?: boolean;
   /** Prefix for element ids; unique per copy on the page. */
   idPrefix?: string;
   class?: string;
 }
 
-const { variants, activeVariant, basket, idPrefix = 'parts', class: extraClass } = Astro.props;
+const {
+  variants,
+  activeVariant,
+  basket,
+  yieldLabel = DEFAULT_YIELD_LABEL,
+  hideTitle = false,
+  idPrefix = 'parts',
+  class: extraClass,
+} = Astro.props;
 const titleId = `${idPrefix}-title`;
 const scalePanelId = `${idPrefix}-scale`;
 const position = (index: number) => String(index + 1).padStart(2, '0');
@@ -36,10 +54,14 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
 
 <section class:list={['parts-list', 'mm-paper', extraClass]} aria-labelledby={titleId}>
   <div class="parts-list__head">
-    <h2 id={titleId} class="parts-list__title">
+    <h2 id={titleId} class:list={['parts-list__title', { 'visually-hidden': hideTitle }]}>
       Stückliste
     </h2>
-    <span class="parts-list__yield">1 laib</span>
+    <span
+      class="parts-list__yield"
+      data-yield
+      data-yield-label={yieldLabel}
+    >{formatYield(1, yieldLabel)}</span>
   </div>
 
   {variants.map((variant) => (
@@ -75,7 +97,7 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
   ))}
 
   <div class="parts-list__foot">
-    <span>{basket}</span>
+    <span data-basket={basket}>{basket}</span>
     <button
       type="button"
       class="parts-list__scale-toggle"

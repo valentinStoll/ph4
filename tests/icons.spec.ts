@@ -2,7 +2,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test, expect } from './fixtures';
 import { basePath, fileForPathname } from '../scripts/serve-dist.mjs';
 
-const SITE = (process.env.PH4_SITE ?? 'https://example.org').replace(/\/+$/, '');
+// Without PH4_SITE the layout omits the origin (B-014): og:image is site-relative.
+const SITE = process.env.PH4_SITE ? process.env.PH4_SITE.replace(/\/+$/, '') : '';
 const recipeSlugs = readdirSync('dist/rezepte', { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name);
@@ -71,6 +72,8 @@ test.describe('head tags resolve', () => {
   for (const { route, image } of pages) {
     test(`${route || 'home'}: icons and og:image`, async ({ page }) => {
       await page.goto(`${basePath()}${route}`);
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(SITE ? 1 : 0);
+      await expect(page.locator('meta[property="og:url"]')).toHaveCount(SITE ? 1 : 0);
       await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
         'content',
         `${SITE}${basePath()}${image}`,
