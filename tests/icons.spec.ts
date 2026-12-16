@@ -1,0 +1,87 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { test, expect } from './fixtures';
+import { basePath, fileForPathname } from '../scripts/serve-dist.mjs';
+
+const SITE = (process.env.PH4_SITE ?? 'https://example.org').replace(/\/+$/, '');
+const recipeSlugs = readdirSync('dist/rezepte', { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name);
+
+/** Width and height from the PNG IHDR chunk. */
+function pngSize(file: string) {
+  const buffer = readFileSync(file);
+  expect(buffer.subarray(1, 4).toString('latin1')).toBe('PNG');
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+}
+
+test.describe('generated images', () => {
+  for (const slug of ['default', 'starter', ...recipeSlugs]) {
+    test(`og/${slug}.png is 1200x630`, () => {
+      expect(pngSize(`dist/og/${slug}.png`)).toEqual({ width: 1200, height: 630 });
+    });
+  }
+
+  test('apple-touch-icon is 180 px, icon-512 is 512 px', () => {
+    expect(pngSize('dist/apple-touch-icon.png')).toEqual({ width: 180, height: 180 });
+    expect(pngSize('dist/icon-512.png')).toEqual({ width: 512, height: 512 });
+  });
+
+  test('favicon.ico holds 16, 32 and 48 px entries', () => {
+    const ico = readFileSync('dist/favicon.ico');
+    expect(ico.readUInt16LE(2)).toBe(1);
+    const count = ico.readUInt16LE(4);
+    const sizes = Array.from({ length: count }, (_, index) => ico[6 + 16 * index]);
+    expect(sizes).toEqual([16, 32, 48]);
+    // Every entry is a PNG.
+    for (let index = 0; index < count; index++) {
+      const offset = ico.readUInt32LE(6 + 16 * index + 12);
+      expect(ico.subarray(offset + 1, offset + 4).toString('latin1')).toBe('PNG');
+    }
+  });
+
+  test('favicon.svg is a valid square SVG with the font embedded', () => {
+    const svg = readFileSync('dist/favicon.svg', 'utf8');
+    expect(svg).toContain('<svg');
+    expect(svg).toContain('viewBox="0 0 64 64"');
+    expect(svg).toContain('data:font/woff2;base64,');
+  });
+
+  test('og source pages are noindex and out of the sitemap', () => {
+    expect(readFileSync('dist/og/default/index.html', 'utf8')).toContain('name="robots"');
+    expect(existsSync('dist/og/icon/index.html')).toBe(true);
+    const sitemap = readdirSync('dist')
+      .filter((name) => /^sitemap.*\.xml$/.test(name))
+      .map((name) => readFileSync(`dist/${name}`, 'utf8'))
+      .join('');
+    expect(sitemap).not.toContain('/og/');
+  });
+});
+
+test.describe('head tags resolve', () => {
+  const pages = [
+    { route: '', image: 'og/default.png' },
+    { route: 'starter/', image: 'og/starter.png' },
+    ...recipeSlugs.map((slug) => ({ route: `rezepte/${slug}/`, image: `og/${slug}.png` })),
+  ];
+  for (const { route, image } of pages) {
+    test(`${route || 'home'}: icons and og:image`, async ({ page }) => {
+      await page.goto(`${basePath()}${route}`);
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+        'content',
+        `${SITE}${basePath()}${image}`,
+      );
+      await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+        'content',
+        `${SITE}${basePath()}${image}`,
+      );
+      const hrefs = await page
+        .locator('link[rel="icon"], link[rel="apple-touch-icon"]')
+        .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
+      expect(hrefs).toHaveLength(3);
+      for (const href of [...hrefs, `${basePath()}${image}`]) {
+        // Resolve like the static host would (fetch/page.request bypass the route here).
+        expect(fileForPathname(href)?.file, href).toBeTruthy();
+      }
+    });
+  }
+});

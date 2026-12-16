@@ -15,9 +15,9 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     react(),
-    // Internal check pages (/test/) and the PDF print pages (/pdf/) stay out of the sitemap.
+    // Internal check pages (/test/) the PDF print pages (/pdf/) and the image sources (/og/) stay out of the sitemap.
     sitemap({
-      filter: (page) => !/\/(test|pdf)\//.test(new URL(page).pathname),
+      filter: (page) => !/\/(test|pdf|og)\//.test(new URL(page).pathname),
     }),
   ],
 });

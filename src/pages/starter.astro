@@ -20,7 +20,7 @@ const starter = (await getStarter()).data;
 const recipesHref = withBase('/#rezepte');
 ---
 
-<BaseLayout title={starter.title} description={starter.subtitle}>
+<BaseLayout title={starter.title} description={starter.subtitle} ogImage="/og/starter.png">
   <div class="page starter-page">
     <PageHero
       code={starter.code}

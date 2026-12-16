@@ -28,7 +28,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] Phase 3 review fixes
 ## Phase 4
 - [x] 4.1 Recipe PDF
-- [ ] 4.2 Favicons and OG images
+- [x] 4.2 Favicons and OG images
 - [ ] 4.3 404, Impressum, Datenschutz
 - [ ] 4.4 GitHub Pages workflow
 ## Phase 5
@@ -208,6 +208,11 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 4.1: Closing line "geh nach dem teig, nicht nach der uhr." (from the mockup) lives in `SITE_NOTES.pdfClosing` (TODO(valentin) confirm). Site URL at sidebar bottom = host + base of `PH4_SITE`/`PH4_BASE` (example.org for now).
 - 4.1: `/pdf/*` is excluded from the sitemap (astro.config.mjs). The build fails on missing PDF, page count != 1, or content overflowing the A4 sheet.
 - 4.1: PDF is ~710 kb (embedded textures).
+- 4.2: Icons and OG images are rendered after `astro build` by `scripts/build-icons.mjs` (Chromium over `serveDist`, like build-pdfs) from noindex source pages `src/pages/og/[slug].astro` (`/og/icon/`, `/og/default/`, `/og/starter/`, one per recipe; excluded from the sitemap). Output goes to `dist/` only (not `public/`), so `astro dev` has no icon files.
+- 4.2: Home and all pages without an own image share `og/default.png` (title "Sauerteig-Rezepte", meta "stückliste · arbeitsplan · zeitplan", no personal text); recipes use `og/<slug>.png`, the starter `og/starter.png`. Card follows Klein-Vorschau variant a scaled x3.16; title is 112 px so "Vollkornbrot" fits one line (no hyphenation).
+- 4.2: Favicon artwork (variant i): concrete tile, ink stencil "PH4" (uppercase like the wordmark, 56 % of the tile), stippled loaf inside the tile (left/right 6 %, top 22 %, opacity .45). 16/32/48 ICO (PNG entries), 180 apple-touch and 512 `icon-512.png` are downscaled from one 512 render. `favicon.svg` carries the same artwork on a flat concrete tone (no texture): loaf as embedded 160 px palette PNG, latin-900 font embedded as base64 (~27 kb).
+- 4.2: OG images are PNG (not AVIF/WebP) because link-preview crawlers need PNG/JPEG. The round loaf not fitting the Toast card is a known SPEC issue and was not addressed.
+- 4.2: OG meta lines wrap inside the left column (max 520px, loaf is right 46 %); a wrapped line starts with the "·" separator instead of ending on it. build-icons fails if the measured text (Range rect / scrollWidth) is wider than the column or within 24px of the loaf.
 
 ## Blocked
 (task, reason, what was tried)

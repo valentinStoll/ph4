@@ -10,6 +10,8 @@
  * The element only fills the width of its container; dimension line and
  * margin note are positioned by the parent (see DimensionLine, MarginNote).
  */
+import { withBase } from '../lib/url';
+
 interface Props {
   /** German text alternative. Ignored when `decorative` is set. */
   label?: string;
@@ -23,14 +25,22 @@ const {
   decorative = false,
   class: extraClass,
 } = Astro.props;
+// Set inline: a root-absolute url() in the scoped style is not rewritten with the base.
+const spriteStyle = `--loaf-sprite: url(${withBase('/assets/stipple-sprite.png')})`;
 ---
 
 {decorative ? (
-  <div class:list={['oven-spring-loaf', extraClass]} aria-hidden="true" data-oven-spring-loaf />
+  <div
+    class:list={['oven-spring-loaf', extraClass]}
+    style={spriteStyle}
+    aria-hidden="true"
+    data-oven-spring-loaf
+  />
 ) : (
   <div
     class:list={['oven-spring-loaf', extraClass]}
     role="img"
+    style={spriteStyle}
     aria-label={label}
     data-oven-spring-loaf
   />
@@ -40,8 +50,7 @@ const {
   .oven-spring-loaf {
     width: 100%;
     aspect-ratio: 900 / 581;
-    /* Root-relative: Vite prefixes the configured base at build. */
-    background-image: url('/assets/stipple-sprite.png');
+    background-image: var(--loaf-sprite);
     background-size: 100% 1200%;
     background-repeat: no-repeat;
     background-position: 0 0;

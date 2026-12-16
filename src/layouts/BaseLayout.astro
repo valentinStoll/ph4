@@ -15,7 +15,7 @@ import { absoluteUrl, withBase } from '../lib/url';
 interface Props {
   title: string;
   description: string;
-  /** Site path of the preview image; per-page `/og/<slug>.png` from task 4.2. */
+  /** Site path of the preview image; per-page `/og/<slug>.png` (scripts/build-icons.mjs). */
   ogImage?: string;
   /** Site path of the canonical page; defaults to the current page. */
   canonical?: string;
@@ -78,7 +78,7 @@ const ogImageUrl = absoluteUrl(ogImage, Astro.site);
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content={THEME_COLOR} />
 
-    <!-- Icon files are generated in task 4.2 (scripts/build-icons.mjs). -->
+    <!-- Icon files are generated at build by scripts/build-icons.mjs. -->
     <link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
