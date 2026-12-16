@@ -143,4 +143,24 @@ const { starter, starterHref } = Astro.props;
       font-size: 12px;
     }
   }
+
+  /* Phone landscape (short touch viewport): text left, loaf right, loaf sized
+   * by the viewport height (SPEC §4); the note arrow is lengthened by the ear
+   * height so the note text stays above the loaf (B-037). */
+  @media (min-width: 768px) and (pointer: coarse) and (max-height: 500px) {
+    .home-intro {
+      --loaf-w: calc(56vh * 900 / 581);
+      grid-template-columns: minmax(0, 1fr) min(var(--loaf-w), 60%);
+      gap: var(--grid-gutter);
+      align-items: end;
+    }
+
+    .home-intro__loaf {
+      padding-top: 84px;
+    }
+
+    .home-intro__loaf-art {
+      --loaf-arrow-h: calc(var(--loaf-w) * 581 / 900 * 0.22 + 64px);
+    }
+  }
 </style>

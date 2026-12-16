@@ -178,6 +178,13 @@ const starterHref = withBase('/starter/');
       line-height: 0.8;
     }
 
+    /* Phone landscape: wordmark sized by height, not width (B-038). */
+    @media (min-width: 768px) {
+      .home :global(.home-wordmark) {
+        font-size: min(43vw, 38vh);
+      }
+    }
+
     /* Starter: compact ink box, full bleed (Final-Mobil-Start). */
     .home-starter {
       padding-bottom: 0;

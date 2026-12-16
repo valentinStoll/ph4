@@ -76,3 +76,40 @@ test('landscape: the nav panel opens within the viewport and links are 44px tall
   const panel = (await page.locator('.morph-nav__panel').boundingBox())!;
   expect(panel.y + panel.height).toBeLessThanOrEqual(390);
 });
+
+// B-037/B-038: hero visuals respect the short viewport; note and loaf do not overlap.
+test('landscape: home loaf is capped by height and the note text clears the loaf', async ({
+  page,
+}) => {
+  await page.goto(basePath());
+  await page.evaluate(() => document.fonts.ready);
+  const geometry = await page.evaluate(() => {
+    const rect = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+    const loaf = rect('.home-intro__loaf-art .oven-spring-loaf');
+    const note = rect('.home-intro__note .margin-note__text');
+    const cta = rect('.home-intro__text');
+    const label = rect('[data-dimension-label]');
+    return {
+      loaf: { top: loaf.top + scrollY, bottom: loaf.bottom + scrollY, left: loaf.left, right: loaf.right, height: loaf.height },
+      note: { top: note.top + scrollY, bottom: note.bottom + scrollY, left: note.left, right: note.right },
+      cta: { right: cta.right },
+      label: { top: label.top + scrollY },
+    };
+  });
+  expect(geometry.loaf.height).toBeLessThanOrEqual(0.6 * 390);
+  const overlapsLoaf =
+    geometry.note.bottom > geometry.loaf.top + 4 &&
+    geometry.note.top < geometry.loaf.bottom &&
+    geometry.note.right > geometry.loaf.left &&
+    geometry.note.left < geometry.loaf.right;
+  expect(overlapsLoaf).toBe(false);
+  expect(geometry.cta.right).toBeLessThanOrEqual(geometry.loaf.left + 1);
+  expect(geometry.label.top).toBeGreaterThan(geometry.loaf.bottom);
+});
+
+test('landscape: recipe hero photo is at most 52vh tall', async ({ page }) => {
+  await page.goto(BR01);
+  await page.evaluate(() => document.fonts.ready);
+  const height = await page.locator('.recipe-hero__img').first().evaluate((el) => el.getBoundingClientRect().height);
+  expect(height).toBeLessThanOrEqual(0.52 * 390 + 1);
+});

@@ -110,6 +110,8 @@ const { variant = 'frame', href, code, onInk = false, class: extraClass } = Astr
 
   /* Final-Mobil-Start "Zum Starter": paper on ink, accent fill a third up. */
   .starter-button--on-ink {
+    /* Corners sit on the ink box: paper keeps them at 3:1 or more (B-040). */
+    --vf-color: var(--paper);
     border-color: var(--paper);
     color: var(--paper);
     background-size: 100% 35%;

@@ -193,8 +193,8 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
 
     .work-plan__row {
       display: grid;
-      grid-template-columns: 38px minmax(0, 1fr);
-      column-gap: 4px;
+      grid-template-columns: 42px minmax(0, 1fr);
+      column-gap: 0; /* no gap: the cell rules must join into one line (B-039) */
     }
 
     .work-plan__row > *,

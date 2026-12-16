@@ -233,6 +233,11 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 - bugs-b2: PDF preview image link is aria-hidden with tabindex -1 (button is the accessible link).
 - bugs-b4: overnight plan phases relabelled to the example clock times and the oven segment split into preheat note + bake (derived from step 080 text, no new baking facts); small g/ml amounts below 20 scale in 0,5 g steps.
 
+- bugs-b5: B-040 focus corners on ink use the paper colour via --vf-color (set on .starter-button--on-ink); parts bar/sheet already use paper outlines. SPEC says accent corners everywhere; see Questions.
+- bugs-b5: B-043 auskühlen has no SPEC pattern; chose a plain white fill so it differs from dough's dither-light.
+- bugs-b5: B-038 landscape home uses two columns (text left, loaf right, loaf 56vh wide-based) with the short-touch condition `(min-width: 768px) and (pointer: coarse) and (max-height: 500px)`.
+- bugs-b5: B-048 range glue uses U+2060 word joiner after the dash plus nbsp before the unit.
+
 ## Blocked
 (task, reason, what was tried)
 
@@ -266,3 +271,5 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 - B-030: water/dough/room/fridge temperature and pot size are nowhere on the page. Add them to step texts, or a structural field?
 - B-031: BR-01 takes the starter "aus dem Kühlschrank", the starter page says fed daily at room temperature; how much to feed to get the 120 g?
 - B-032: the PDF always shows the "über nacht" plan; one PDF per plan, or only the default plan?
+- B-042: the recipe PDF block is the only section without heading or rule (looks unfinished). Give it a SectionHeading ("Zum Ausdrucken"?) like the other sections?
+- B-040: May focus corners on dark surfaces (starter box) be paper instead of accent for contrast (WCAG 1.4.11)? Applied as a conservative fix.

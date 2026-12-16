@@ -1,10 +1,15 @@
 const NBSP = ' ';
+/** Word joiner: forbids the line break the browser would allow after a dash. */
+const WORD_JOINER = '⁠';
 
 /**
- * Keeps a number and its unit on one line ("30 %", "250 °C", "2 h"):
- * replaces the plain space between a digit and a short unit with a
- * non-breaking space. Typographic only, the wording is untouched.
+ * Keeps a number and its unit on one line ("30 %", "250 °C", "2 h") and keeps
+ * ranges together ("30–40 %"): replaces the plain space between a digit and a
+ * short unit with a non-breaking space and glues "number–number" with a word
+ * joiner. Typographic only, the wording is untouched.
  */
 export function glueUnits(text: string): string {
-  return text.replace(/(\d) (%|°C|°|h|g|kg|ml|l|min|cm)(?![\p{L}\d])/gu, `$1${NBSP}$2`);
+  return text
+    .replace(/(\d) (%|°C|°|h|g|kg|ml|l|min|cm)(?![\p{L}\d])/gu, `$1${NBSP}$2`)
+    .replace(/(\d)([–-])(\d)/g, `$1$2${WORD_JOINER}$3`);
 }

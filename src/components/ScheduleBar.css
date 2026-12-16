@@ -29,10 +29,14 @@
   background: repeating-linear-gradient(135deg, rgba(17, 17, 17, 0.55) 0 1px, #fff 1px 7px);
 }
 
-.schedule__fill--dough,
-.schedule__fill--cool {
+.schedule__fill--dough {
   background: url('/assets/dither-light.png') 0 0 / 8px 8px #fff;
   image-rendering: pixelated;
+}
+
+/* Cooling: plain paper-white fill, so it differs from dough in bar and legend (B-043). */
+.schedule__fill--cool {
+  background: #fff;
 }
 
 .schedule__fill--fridge {

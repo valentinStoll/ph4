@@ -26,6 +26,10 @@ interface Props {
 }
 
 const { fields, activePlan, class: extraClass } = Astro.props;
+
+/** Short values stay on one line ("über nacht"); long ones may wrap. */
+const keepTogether = (value: string) =>
+  value.length <= 12 ? value.replace(/ /g, '\u00A0') : value;
 ---
 
 <dl class:list={['title-block', 'mm-paper', extraClass]} aria-label="Schriftfeld">
@@ -43,12 +47,12 @@ const { fields, activePlan, class: extraClass } = Astro.props;
       {field.perPlan ? (
         Object.entries(field.perPlan).map(([planId, value]) => (
           <dd class="title-block__lower" data-plan={planId} hidden={planId !== activePlan}>
-            {value}
+            {keepTogether(value)}
           </dd>
         ))
       ) : (
         <dd class:list={{ 'title-block__object': field.object, 'title-block__lower': field.lower }}>
-          {field.value}
+          {field.object ? field.value : keepTogether(field.value ?? '')}
         </dd>
       )}
     </div>
@@ -132,7 +136,7 @@ const { fields, activePlan, class: extraClass } = Astro.props;
     }
 
     dt {
-      font-size: 8px;
+      font-size: 9px; /* SPEC §2 mono minimum */
     }
 
     dd {

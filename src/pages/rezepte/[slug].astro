@@ -365,6 +365,13 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
       padding-bottom: 48px;
     }
 
+    /* Phone landscape: photo at most 52vh tall (SPEC §5), 4:3, left-aligned. */
+    @media (min-width: 768px) {
+      .recipe-hero__photo {
+        width: min(100%, calc(52vh * 4 / 3));
+      }
+    }
+
     .recipe-body {
       grid-template-columns: minmax(0, 1fr);
       gap: 34px;
