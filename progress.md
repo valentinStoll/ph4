@@ -91,6 +91,7 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 
 ## Assumptions
 - P3 review fixes: starter hero meta gap is now 10px via `--hero-meta-gap` on `.starter-page` (recipe 14px); recipe hero code sits ~4px lower than before (PageHero wrapper divs). Fluid hero/section sizes live as tokens in tokens.css. The `js` class on <html> gates the mobile parts bar (BaseLayout head script + `astro:after-swap`).
+- bugs-b3: No PostCSS/custom-media plugin is installed and @custom-media cannot be shared across Astro component styles, so the mobile-layout condition `(max-width: 767px), (pointer: coarse) and (max-height: 500px)` is written literally in every CSS query and once as `MOBILE_QUERY` in src/lib/pageInit.ts for JS. The two `min-width: 768px` desktop-only queries (base.css grid spans, RecipeList meta fade) were changed to exclude short touch viewports. Image `sizes` attributes still use max-width 767px (only affects which source is picked). New `landscape` (844x390 touch) entry in scripts/viewports.mjs and Playwright project that runs only tests/landscape.spec.ts; shoot.mjs now also shoots it. Landscape home shows the full-height PH4 hero (unchanged hero sizing, not a new design).
 (decisions taken because SPEC was silent; one line each)
 - 0.1: npm scripts set `ASTRO_TELEMETRY_DISABLED=1` because Astro telemetry writes to `~/Library/Preferences` (blocked by the sandbox).
 - 0.1: `site`/`base` come from env `PH4_SITE` (default `https://example.org`) and `PH4_BASE` (default `/`); `trailingSlash: 'always'`.
@@ -256,3 +257,6 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 - Mobile sheet: the black sheet bar carries "Stückliste", the list's own header only shows the yield ("2× menge"). OK, or should the yield move into the bar?
 - Does 2× mean two loaves or one big one? (Affects the basket line and the bake-time hint; the page now says only "2× menge" and "bei 1×: <basket>".) BR-05 yield word: "1 laib", "1 kasten" or "1 toastbrot" (set `loaf.yieldLabel`; BUGS B-016)?
 - Without PH4_SITE the build omits canonical/og:url and the PDF URL line; og:image is site-relative. Fine until deploy?
+- B-020: all nav controls sit in the top 50px (pill, "schließen ×"), the hardest reach for one thumb. SPEC §3 fixes the pill top centre. Move the open panel's close control to the bottom on mobile?
+- B-021: on mobile home the centre row's photo expanding/collapsing while scrolling shifts everything below by ~276px (SPEC §5.5). Keep, or reserve the photo space / overlay the photo instead?
+- B-024: flour and plan toggles exist only at the top of the recipe page, not in the mobile parts sheet. Add them to the sheet?

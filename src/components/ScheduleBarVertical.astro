@@ -59,7 +59,7 @@ const { view } = Astro.props;
     display: none;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .schedule__vertical {
       display: block;
     }

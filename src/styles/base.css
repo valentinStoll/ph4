@@ -221,7 +221,7 @@ a:hover {
   grid-column: 1 / -1;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 768px) and (not (pointer: coarse)), (min-width: 768px) and (min-height: 501px) {
   .grid-12 > .span-1 {
     grid-column: span 1;
   }
@@ -260,7 +260,7 @@ a:hover {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
   .grid-12 > .span-m-1 {
     grid-column: span 1;
   }

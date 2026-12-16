@@ -180,7 +180,7 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
   }
 
   /* Mobile: phase as a heading line, AG number left, duration below the text. */
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .work-plan__table,
     .work-plan__phase-run,
     .work-plan__table caption {

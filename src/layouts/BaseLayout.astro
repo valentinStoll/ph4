@@ -58,7 +58,7 @@ const ogImageUrl = siteIsReal ? absoluteUrl(ogImage, Astro.site) : withBase(ogIm
          list instead (the bar and its hiding rules are plain CSS otherwise). -->
     <noscript>
       <style>
-        @media (max-width: 767px) {
+        @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
           [data-parts-sheet='on'] .parts-bar {
             display: none !important;
           }

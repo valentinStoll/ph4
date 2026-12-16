@@ -6,9 +6,8 @@
  * sheet opens and closes instantly. The sheet closes when the viewport grows
  * past the mobile breakpoint.
  */
-import { REDUCED_MOTION_QUERY, type PageInitCleanup } from './pageInit';
+import { MOBILE_QUERY, REDUCED_MOTION_QUERY, type PageInitCleanup } from './pageInit';
 
-const MOBILE_QUERY = '(max-width: 767px)';
 const SCROLL_LOCK_CLASS = 'parts-sheet-open';
 /** Fallback if `transitionend` never fires (slide is .45s). */
 const CLOSE_FALLBACK_MS = 600;

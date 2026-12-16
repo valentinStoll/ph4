@@ -73,7 +73,7 @@ const { view } = Astro.props;
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .schedule__horizontal {
       display: none;
     }

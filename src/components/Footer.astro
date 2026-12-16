@@ -59,14 +59,17 @@ const links = [
     text-transform: lowercase;
   }
 
-  /* Touch (mobile only, desktop keeps the small focus corners): link boxes
+  /* Touch (desktop mouse keeps the small focus corners): link boxes
      grow to 44px tall without moving the layout. Wrapped rows keep a gap of
      at least 2 x 15px so the enlarged boxes never overlap. */
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .site-footer__links {
       row-gap: 30px;
     }
+  }
 
+  /* Hit areas only (no visual change), so touch tablets get them too. */
+  @media (max-width: 767px), (pointer: coarse) {
     .site-footer__links a,
     .site-footer__wordmark {
       display: inline-block;

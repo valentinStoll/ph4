@@ -108,7 +108,7 @@ const hasVisual = Astro.slots.has('visual');
     display: none;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .page-hero {
       padding: 8px 0 var(--space-s);
     }

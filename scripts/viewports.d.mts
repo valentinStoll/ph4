@@ -10,4 +10,5 @@ export const VIEWPORTS: {
   desktop: ViewportOptions;
   laptop: ViewportOptions;
   mobile: ViewportOptions;
+  landscape: ViewportOptions;
 };

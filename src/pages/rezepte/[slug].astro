@@ -80,7 +80,7 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
           src={resolvePhoto(recipe.photos.loaf)}
           formats={['avif', 'webp']}
           widths={[480, 720, 960, 1440]}
-          sizes="(max-width: 767px) calc(100vw - 36px), min(56vw, 740px)"
+          sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), min(56vw, 740px)"
           width={960}
           height={720}
           alt={`${recipe.title}, der ganze Laib`}
@@ -130,7 +130,7 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
             src={resolvePhoto(recipe.photos.crumb)}
             formats={['avif', 'webp']}
             widths={[400, 800]}
-            sizes="(max-width: 767px) calc(100vw - 36px), 380px"
+            sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), 380px"
             width={400}
             height={300}
             alt={`Anschnitt von ${recipe.title}`}
@@ -360,7 +360,7 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
   }
 
   /* Mobile (Final-Mobil-Rezept-Ganz): one column, code + duration on top. */
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .recipe-hero__photo {
       padding-bottom: 48px;
     }

@@ -297,7 +297,7 @@ const hasNote = !artOnly && Astro.slots.has('note');
     line-height: 1;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .starter-jar {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-m);

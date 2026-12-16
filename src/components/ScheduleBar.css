@@ -100,7 +100,7 @@
   border: 1px solid var(--ink);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
   .schedule__legend {
     gap: 8px 12px;
   }

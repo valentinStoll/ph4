@@ -71,7 +71,7 @@ import { withBase } from '../lib/url';
     pointer-events: none;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .not-found :global(.oven-spring-loaf.not-found__loaf) {
       position: static;
       width: 100%;

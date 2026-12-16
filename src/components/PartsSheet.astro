@@ -74,7 +74,7 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
     display: none;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     [data-parts-sheet='on'] .parts-bar {
       position: fixed;
       inset: auto 0 0;

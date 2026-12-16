@@ -106,3 +106,27 @@ test('MorphNav makes the page behind inert while open and sets aria-current', as
   await page.locator('[data-morph-nav-toggle]').click();
   await expect(page.locator('[role="dialog"] [aria-current="page"]')).toHaveText('Weizenbrot');
 });
+
+test('mobile: sheet scale factors are 44px wide and nav panel links 44px tall (B-022, B-025)', async ({
+  page,
+}, testInfo) => {
+  test.skip(!isMobileProject(testInfo.project.name), 'tap targets only matter on touch');
+  await openPage(page, BR05);
+  await page.locator('[data-recipe][data-active-factor]').waitFor({ state: 'attached' });
+  await page.locator('[data-parts-bar]').tap();
+  await page.locator('#parts-sheet [data-scale-toggle]').tap();
+  const widths = await page
+    .locator('#parts-sheet [data-recipe-option="factor"]')
+    .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)));
+  expect(widths.length).toBeGreaterThan(0);
+  for (const width of widths) expect(width).toBeGreaterThanOrEqual(MIN_TAP);
+  await page.locator('#parts-sheet [data-parts-close]').tap();
+  await page.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached' });
+  await page.locator('[data-morph-nav-toggle]').tap();
+  await page.waitForTimeout(700);
+  const links = await page
+    .locator('.morph-nav__link')
+    .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));
+  expect(links.length).toBeGreaterThan(0);
+  for (const height of links) expect(height).toBeGreaterThanOrEqual(MIN_TAP);
+});

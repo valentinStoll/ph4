@@ -27,4 +27,12 @@ export const VIEWPORTS = {
     isMobile: true,
     hasTouch: true,
   },
+  // Phone turned sideways: short touch viewport, must get the mobile layout.
+  landscape: {
+    userAgent: devices['Pixel 7'].userAgent,
+    viewport: { width: 844, height: 390 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+  },
 };

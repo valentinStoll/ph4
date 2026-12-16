@@ -15,7 +15,7 @@
   height: calc(2 * var(--morph-top) + var(--morph-pill-height));
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
   .site-header {
     --morph-top: 12px;
     --morph-pill-height: 40px;
@@ -126,7 +126,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
   .morph-nav__wordmark,
   .morph-nav__toggle {
     padding: 0 14px;
@@ -142,6 +142,11 @@
 
   .morph-nav__panel {
     padding: 10px 14px 14px;
+  }
+
+  /* 30px type + 2 x 7px = 44px tap height (plus the 1px rule). */
+  .morph-nav__link {
+    padding-block: 7px;
   }
 }
 

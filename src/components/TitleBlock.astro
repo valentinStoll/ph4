@@ -110,7 +110,7 @@ const { fields, activePlan, class: extraClass } = Astro.props;
     text-transform: uppercase;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .title-block {
       grid-auto-flow: column;
       grid-template-columns: none;

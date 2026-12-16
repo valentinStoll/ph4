@@ -202,7 +202,7 @@ const columns = Array.from({ length: 12 }, (_, index) => index + 1);
     border: var(--rule) solid var(--ink);
     background: var(--paper);
   }
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .token-title {
       font-size: 96px;
     }

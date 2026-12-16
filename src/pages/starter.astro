@@ -187,7 +187,7 @@ const recipesHref = withBase('/#rezepte');
     padding: var(--space-xl) 0;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .starter-body {
       grid-template-columns: minmax(0, 1fr);
       gap: 34px;

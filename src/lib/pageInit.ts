@@ -11,7 +11,8 @@
 
 /** Media query for users who asked for less motion. */
 export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-
+/** Mobile layout: narrow viewports and short touch viewports (phone landscape). Keep in sync with the CSS media queries. */
+export const MOBILE_QUERY = '(max-width: 767px), (pointer: coarse) and (max-height: 500px)';
 export type PageInitCleanup = () => void;
 
 const registeredSelectors = new Set<string>();

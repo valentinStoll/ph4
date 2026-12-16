@@ -115,7 +115,7 @@ const { variant = 'frame', href, code, onInk = false, class: extraClass } = Astr
     background-size: 100% 35%;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .starter-button--cta .starter-button__label {
       font-size: 30px;
     }

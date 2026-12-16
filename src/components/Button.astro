@@ -70,7 +70,7 @@ const classList = ['button', `button--${variant}`, `button--${size}`, 'viewfinde
   }
 
   /* Touch: at least 44px tall (tap target). */
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .button--touch {
       display: inline-flex;
       align-items: center;

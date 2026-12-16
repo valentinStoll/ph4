@@ -71,7 +71,7 @@
   --tile-paper: 512px;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
   :root {
     --fs-body: 16px;
     --page-margin: 18px;

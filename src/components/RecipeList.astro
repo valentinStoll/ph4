@@ -44,7 +44,7 @@ const { recipes } = Astro.props;
                   src={resolvePhoto(data.photos.loaf)}
                   formats={['avif', 'webp']}
                   widths={[280, 560, 720]}
-                  sizes="(max-width: 767px) calc(100vw - 36px), 280px"
+                  sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), 280px"
                   width={280}
                   height={210}
                   alt=""
@@ -66,9 +66,8 @@ const { recipes } = Astro.props;
 </ol>
 
 <script>
-  import { onEachPageLoad } from '../lib/pageInit';
+  import { MOBILE_QUERY, onEachPageLoad } from '../lib/pageInit';
 
-  const MOBILE_QUERY = '(max-width: 767px)';
   /** Thin band around the vertical centre of the viewport. */
   const CENTRE_BAND = '-49% 0px -49% 0px';
 
@@ -249,7 +248,7 @@ const { recipes } = Astro.props;
     white-space: nowrap;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 768px) and (not (pointer: coarse)), (min-width: 768px) and (min-height: 501px) {
     .recipe-row__meta {
       transition: opacity 0.25s;
     }
@@ -336,7 +335,7 @@ const { recipes } = Astro.props;
 
   /* Mobile (Final-Mobil-Start): code + meta line, name below, photo expands
      in the flow under the active row. */
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .recipe-row {
       grid-template-columns: auto minmax(0, 1fr);
       grid-template-areas:
