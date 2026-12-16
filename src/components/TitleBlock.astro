@@ -27,9 +27,8 @@ interface Props {
 
 const { fields, activePlan, class: extraClass } = Astro.props;
 
-/** Short values stay on one line ("über nacht"); long ones may wrap. */
-const keepTogether = (value: string) =>
-  value.length <= 12 ? value.replace(/ /g, '\u00A0') : value;
+/** Only number and unit stay together ("12 h"); words wrap inside the cell (B-052). */
+const keepTogether = (value: string) => value.replace(/(\d) (?=\p{L})/gu, '$1\u00A0');
 ---
 
 <dl class:list={['title-block', 'mm-paper', extraClass]} aria-label="Schriftfeld">
@@ -72,6 +71,7 @@ const keepTogether = (value: string) =>
 
   /* Inner rules: right border on the left column, bottom on the first rows. */
   .title-block__field {
+    min-width: 0;
     padding: 10px 12px;
     border-bottom: var(--rule-thin) solid var(--ink);
   }
@@ -97,6 +97,8 @@ const keepTogether = (value: string) =>
 
   dd {
     margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-family: var(--font-mono);
     font-size: 13px;
     line-height: 1.6;

@@ -48,7 +48,7 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
   root.querySelectorAll<HTMLElement>('[data-plan]').forEach((element) => {
     element.hidden = element.dataset.plan !== state.plan;
   });
-  const hint = `${BAKE_TIME_HINTS[state.factor as ScaleFactor] ?? ''} · schätzung`;
+  const hint = `${BAKE_TIME_HINTS[state.factor as ScaleFactor] ?? ''}\u00A0· schätzung`;
   root.querySelectorAll<HTMLElement>('[data-factor-hint]').forEach((element) => {
     element.textContent = hint;
   });

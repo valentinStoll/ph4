@@ -208,10 +208,10 @@ test.describe('mobile bar and sheet', () => {
         (nodes) => nodes.filter((node) => (node as HTMLElement).offsetParent !== null && node.getBoundingClientRect().width > 2 && !node.closest('.visually-hidden') && !node.classList.contains('visually-hidden')).length,
       );
     expect(visibleTitles).toBe(1);
-    await expect(page.locator(`${SHEET} .parts-list__yield`)).toHaveText('1 laib');
+    await expect(page.locator(`${SHEET} [data-yield]`)).toHaveText('1 laib');
     await page.locator(`${SHEET} [data-scale-toggle]`).tap();
     await page.locator(`${SHEET} [data-value="2"]`).tap();
-    await expect(page.locator(`${SHEET} .parts-list__yield`)).toHaveText('2× menge');
+    await expect(page.locator(`${SHEET} [data-yield]`)).toHaveText('2× menge');
     await expect(page.locator(`${SHEET} .parts-list__foot span`).first()).toHaveText(
       'bei 1×: gärkorb oval 30 cm',
     );

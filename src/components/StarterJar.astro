@@ -315,4 +315,17 @@ const hasNote = !artOnly && Astro.slots.has('note');
       font-size: 28px;
     }
   }
+
+  /* Phone landscape: jar and stages side by side, jar height capped by the
+     viewport (B-055); art-only (home compact) jars keep their fixed size. */
+  @media (min-width: 768px) and (pointer: coarse) and (max-height: 500px) {
+    .starter-jar:not(.starter-jar--art-only) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-m);
+    }
+
+    .starter-jar:not(.starter-jar--art-only) .starter-jar__art-wrap {
+      --jar-font-size: min(11px, 100cqi / 46.4, calc(58vh / (var(--jar-rows) * 1.1)));
+    }
+  }
 </style>

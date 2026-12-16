@@ -149,14 +149,27 @@ const { starter, starterHref } = Astro.props;
    * height so the note text stays above the loaf (B-037). */
   @media (min-width: 768px) and (pointer: coarse) and (max-height: 500px) {
     .home-intro {
-      --loaf-w: calc(56vh * 900 / 581);
+      --loaf-w: calc(50vh * 900 / 581);
+      /* The intro rises beside the wordmark (its height: 0.8 line height + 10px margin),
+         so wordmark, intro text, CTA and the loaf's top share the first screen (B-053). */
+      --loaf-lift: calc(var(--wordmark-size, 27vh) * 0.8 + 46px);
       grid-template-columns: minmax(0, 1fr) min(var(--loaf-w), 60%);
       gap: var(--grid-gutter);
       align-items: end;
+      padding-top: 0;
+    }
+
+    .home-intro__text {
+      gap: 20px;
+    }
+
+    .home-intro__lead {
+      font-size: 16px;
     }
 
     .home-intro__loaf {
-      padding-top: 84px;
+      padding-top: 72px;
+      padding-bottom: 56px;
     }
 
     .home-intro__loaf-art {

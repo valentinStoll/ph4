@@ -238,6 +238,8 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 - bugs-b5: B-038 landscape home uses two columns (text left, loaf right, loaf 56vh wide-based) with the short-touch condition `(min-width: 768px) and (pointer: coarse) and (max-height: 500px)`.
 - bugs-b5: B-048 range glue uses U+2060 word joiner after the dash plus nbsp before the unit.
 
+- bugs-b7: B-052 keeps NBSP only between a number and its unit; words wrap in cells. B-056 moves the yield into the sheet bar (the sheet's PartsList keeps just a visually hidden h2). B-053/54/55 use `(min-width: 768px) and (pointer: coarse) and (max-height: 500px)`; starter jar text becomes ~7px there (58vh cap).
+
 ## Blocked
 (task, reason, what was tried)
 
@@ -273,3 +275,4 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 - B-032: the PDF always shows the "über nacht" plan; one PDF per plan, or only the default plan?
 - B-042: the recipe PDF block is the only section without heading or rule (looks unfinished). Give it a SectionHeading ("Zum Ausdrucken"?) like the other sections?
 - B-040: May focus corners on dark surfaces (starter box) be paper instead of accent for contrast (WCAG 1.4.11)? Applied as a conservative fix.
+- B-057: the PDF is always 1× even when the page shows 2×. Add a short note next to the download (e.g. "pdf · 1× menge · 201 kb"), or generate PDFs per factor?

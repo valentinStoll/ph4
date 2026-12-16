@@ -31,7 +31,7 @@ interface Props {
   basket: string;
   /** Yield label at 1× (default "1 laib"). */
   yieldLabel?: string;
-  /** Sheet copy: the sheet's own bar already shows the title. */
+  /** Sheet copy: the sheet's own bar shows title and yield; only a hidden heading stays. */
   hideTitle?: boolean;
   /** Prefix for element ids; unique per copy on the page. */
   idPrefix?: string;
@@ -53,16 +53,18 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
 ---
 
 <section class:list={['parts-list', 'mm-paper', extraClass]} aria-labelledby={titleId}>
-  <div class="parts-list__head">
-    <h2 id={titleId} class:list={['parts-list__title', { 'visually-hidden': hideTitle }]}>
-      Stückliste
-    </h2>
-    <span
-      class="parts-list__yield"
-      data-yield
-      data-yield-label={yieldLabel}
-    >{formatYield(1, yieldLabel)}</span>
-  </div>
+  {hideTitle ? (
+    <h2 id={titleId} class="visually-hidden">Stückliste</h2>
+  ) : (
+    <div class="parts-list__head">
+      <h2 id={titleId} class="parts-list__title">Stückliste</h2>
+      <span
+        class="parts-list__yield"
+        data-yield
+        data-yield-label={yieldLabel}
+      >{formatYield(1, yieldLabel)}</span>
+    </div>
+  )}
 
   {variants.map((variant) => (
     <table
@@ -126,7 +128,7 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
       ))}
     </div>
     <p class="parts-list__hint" role="status" data-factor-hint>
-      {BAKE_TIME_HINTS[1]} · schätzung
+      {BAKE_TIME_HINTS[1]}&nbsp;· schätzung
     </p>
   </div>
 </section>

@@ -81,4 +81,13 @@ import { withBase } from '../lib/url';
       margin-top: calc(var(--space-s) - 35%);
     }
   }
+
+  /* Phone landscape: the loaf follows the viewport height, aligned right (B-055). */
+  @media (min-width: 768px) and (pointer: coarse) and (max-height: 500px) {
+    .not-found :global(.oven-spring-loaf.not-found__loaf) {
+      --loaf-w: calc(46vh * 900 / 581);
+      width: var(--loaf-w);
+      margin: calc(var(--space-s) - var(--loaf-w) * 0.355) 0 0 auto;
+    }
+  }
 </style>

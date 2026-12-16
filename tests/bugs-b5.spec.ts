@@ -150,19 +150,61 @@ test('B-047: Schriftfeld labels are at least 9px', async ({ page }) => {
   for (const size of sizes) expect(size).toBeGreaterThanOrEqual(9);
 });
 
-test('B-048: Schriftfeld short values stay on one line on mobile', async ({ page }) => {
-  test.skip(!isMobileWidth(page), 'mobile Schriftfeld only');
-  await open(page, BR01);
-  const wrapped = await page.locator('.title-block dd:not([hidden])').evaluateAll((els) =>
-    els
-      .filter((el) => el.getBoundingClientRect().height > 0)
-      .map((el) => {
-        const line = parseFloat(getComputedStyle(el).lineHeight);
-        return el.getBoundingClientRect().height > line * 1.2;
-      }),
-  );
-  expect(wrapped.length).toBeGreaterThan(0);
-  expect(wrapped.every((value) => !value)).toBe(true);
+// B-052 (reopens B-048a): values never overflow their cell, at any width, for every
+// recipe, plan and flour variant; neighbouring cells never overlap.
+test('B-052: Schriftfeld values stay inside their cells', async ({ page }) => {
+  test.setTimeout(120_000);
+  const widths = isMobileWidth(page) ? [390, 360] : [page.viewportSize()!.width];
+  const recipes = [BR01, BR02, `${BASE}rezepte/br-05-sauerteig-toast/`];
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of recipes) {
+      await open(page, path);
+      const options = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('.recipe-toggles [data-recipe-option]')].map(
+          (el) => `${el.dataset.recipeOption}:${el.dataset.value}`,
+        ),
+      );
+      const combos = options.length ? options : [''];
+      for (const combo of combos) {
+        if (combo) {
+          const [option, value] = combo.split(':');
+          await page
+            .locator(`.recipe-toggles [data-recipe-option="${option}"][data-value="${value}"]`)
+            .first()
+            .click();
+        }
+        const problems = await page.evaluate(() => {
+          const out: string[] = [];
+          const cells = [...document.querySelectorAll<HTMLElement>('.title-block__field')].filter(
+            (el) => el.getBoundingClientRect().width > 0,
+          );
+          for (const cell of cells) {
+            const box = cell.getBoundingClientRect();
+            for (const value of cell.querySelectorAll<HTMLElement>('dd:not([hidden])')) {
+              if (value.scrollWidth > value.clientWidth + 0.5) out.push(`overflow: ${value.textContent}`);
+              const range = document.createRange();
+              range.selectNodeContents(value);
+              for (const rect of range.getClientRects()) {
+                if (rect.right > box.right + 0.5 || rect.left < box.left - 0.5)
+                  out.push(`outside: ${value.textContent}`);
+              }
+            }
+          }
+          for (let i = 0; i < cells.length; i += 1)
+            for (let j = i + 1; j < cells.length; j += 1) {
+              const a = cells[i].getBoundingClientRect();
+              const b = cells[j].getBoundingClientRect();
+              const overlap = Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+                Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+              if (overlap) out.push(`cells overlap: ${i}/${j}`);
+            }
+          return out;
+        });
+        expect(problems, `${path} ${combo} @${width}`).toEqual([]);
+      }
+    }
+  }
 });
 
 test('B-048: ranges stay together with their unit', async ({ page }) => {

@@ -180,9 +180,9 @@ nav:is(:hover, :focus-within) .morph-nav-fallback {
   z-index: 51;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0;
   /* Room for the focus corners (≥ 10px). */
-  padding: 16px 24px;
+  padding: 8px 24px;
   transform: translateX(-50%);
   border: var(--rule) solid var(--ink);
   background: var(--paper);
@@ -190,4 +190,11 @@ nav:is(:hover, :focus-within) .morph-nav-fallback {
   font-family: var(--font-mono);
   font-size: var(--fs-mono);
   list-style: none;
+}
+
+/* Links are 44px tall hit areas (B-058). */
+.morph-nav-fallback a {
+  display: block;
+  padding: 15px 0;
+  line-height: 1.2;
 }

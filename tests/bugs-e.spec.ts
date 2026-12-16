@@ -44,5 +44,8 @@ test.describe('without JS (B-050)', () => {
     await page.locator('[data-morph-nav-toggle]').hover();
     await expect(fallback.getByRole('link', { name: 'Weizenbrot' })).toBeVisible();
     expect((await fallback.boundingBox())?.height ?? 0).toBeGreaterThan(40);
+    // B-058: touch-sized hit areas.
+    const heights = await fallback.locator('a').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+    for (const height of heights) expect(height).toBeGreaterThanOrEqual(44);
   });
 });

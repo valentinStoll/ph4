@@ -180,8 +180,12 @@ const starterHref = withBase('/starter/');
 
     /* Phone landscape: wordmark sized by height, not width (B-038). */
     @media (min-width: 768px) {
+      .home {
+        --wordmark-size: min(43vw, 27vh);
+      }
+
       .home :global(.home-wordmark) {
-        font-size: min(43vw, 38vh);
+        font-size: var(--wordmark-size);
       }
     }
 

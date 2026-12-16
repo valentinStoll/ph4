@@ -55,8 +55,8 @@ test('landscape: the sheet opens, scrolls inside, and closes via the reachable c
   expect(box.y).toBeGreaterThanOrEqual(0);
   expect(box.y + box.height).toBeLessThanOrEqual(390);
   const body = page.locator('#parts-sheet .parts-sheet__body');
-  const scrolls = await body.evaluate((el) => el.scrollHeight > el.clientHeight);
-  expect(scrolls).toBe(true);
+  // The body scrolls inside the sheet whenever the list is taller than the space (B-056 made it shorter).
+  expect(await body.evaluate((el) => getComputedStyle(el).overflowY)).toBe('auto');
   await close.tap();
   await expect(dialog).toBeHidden();
 });
@@ -112,4 +112,51 @@ test('landscape: recipe hero photo is at most 52vh tall', async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
   const height = await page.locator('.recipe-hero__img').first().evaluate((el) => el.getBoundingClientRect().height);
   expect(height).toBeLessThanOrEqual(0.52 * 390 + 1);
+});
+
+// B-053: wordmark, intro text and CTA, plus the top of the loaf, are on the first screen.
+test('landscape: home first screen shows the CTA and the top of the loaf', async ({ page }) => {
+  await page.goto(basePath());
+  await page.evaluate(() => document.fonts.ready);
+  const boxes = await page.evaluate(() => {
+    const rect = (selector: string) => {
+      const box = document.querySelector(selector)!.getBoundingClientRect();
+      return { top: box.top, bottom: box.bottom };
+    };
+    return {
+      cta: rect('.home-intro__text a'),
+      lead: rect('.home-intro__lead'),
+      loaf: rect('.home-intro__loaf-art .oven-spring-loaf'),
+      wordmark: rect('.home-wordmark'),
+    };
+  });
+  expect(boxes.wordmark.top).toBeLessThan(390);
+  expect(boxes.lead.bottom).toBeLessThanOrEqual(390);
+  expect(boxes.cta.bottom).toBeLessThanOrEqual(390);
+  expect(boxes.loaf.top).toBeLessThan(390 - 60);
+});
+
+// B-054: the expanded row photo stays small in landscape.
+test('landscape: the active row photo is at most 0.6 x the viewport height', async ({ page }) => {
+  await page.goto(basePath());
+  await page.evaluate(() => document.fonts.ready);
+  const row = page.locator('.recipe-row').first();
+  await row.scrollIntoViewIfNeeded();
+  await row.evaluate((el) => el.setAttribute('data-active', ''));
+  await page.waitForTimeout(600);
+  const height = await row.locator('.recipe-row__img').evaluate((el) => el.getBoundingClientRect().height);
+  expect(height).toBeGreaterThan(40);
+  expect(height).toBeLessThanOrEqual(0.6 * 390);
+});
+
+// B-055: starter jar and 404 loaf respect the viewport height.
+test('landscape: starter jar and 404 loaf are capped by height', async ({ page }) => {
+  await page.goto(`${basePath()}starter/`);
+  await page.evaluate(() => document.fonts.ready);
+  const jar = await page.locator('.starter-jar__art').first().evaluate((el) => el.getBoundingClientRect().height);
+  expect(jar).toBeLessThanOrEqual(0.7 * 390);
+  await page.goto(`${basePath()}404.html`);
+  await page.evaluate(() => document.fonts.ready);
+  const loaf = await page.locator('.not-found__loaf').evaluate((el) => el.getBoundingClientRect().height);
+  expect(loaf).toBeLessThanOrEqual(0.6 * 390);
 });
