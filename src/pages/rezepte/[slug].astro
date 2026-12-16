@@ -164,8 +164,8 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
       </div>
     </section>
 
-    <section class="recipe-pdf" aria-label="Rezept als PDF">
-      <figure class="recipe-pdf__sheet">
+    <section class="recipe-pdf" aria-labelledby="pdf-heading">
+      <div class="recipe-pdf__sheet">
         <!-- The preview is a second link to the same file; the button is the one tab stop. -->
         <a
           href={pdfHref}
@@ -184,17 +184,18 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
             class="recipe-pdf__img"
           />
         </a>
-        <figcaption class="recipe-aside__caption">
-          <span class="recipe-aside__caption-label">pdf</span>
-          <span class="recipe-aside__caption-text">{recipe.title} · a4</span>
-        </figcaption>
-      </figure>
+      </div>
       <div class="recipe-pdf__action">
-        <Button href={pdfHref} download variant="frame" size="small" touchTarget>
-          Rezept als PDF
+        <SectionHeading id="pdf-heading">Rezept zum Mitnehmen</SectionHeading>
+        <!-- TODO(valentin): replace this neutral draft line with your own wording. -->
+        <p class="recipe-pdf__text">
+          Stückliste und Ablauf auf einer Seite, zum Ausdrucken oder Aufhängen in der Küche.
+        </p>
+        <!-- In the build, the size marker is replaced with the file size by scripts/build-pdfs.mjs; dev omits the size. -->
+        <p class="recipe-pdf__meta">{pdfMetaText(import.meta.env.DEV)}</p>
+        <Button href={pdfHref} download variant="frame" touchTarget class="recipe-pdf__button">
+          PDF laden
         </Button>
-        <!-- In the build, the size marker is replaced with the file size by scripts/build-pdfs.mjs; dev shows plain "pdf". -->
-        <span class="recipe-pdf__meta">{pdfMetaText(import.meta.env.DEV)}</span>
       </div>
     </section>
 
@@ -328,37 +329,52 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
     margin-top: 16px;
   }
 
-  /* PDF block: framed first-page preview (like the crumb photo) next to the link. */
+  /* PDF section: large first-page preview lying slightly askew on the concrete,
+   * heading, one line, meta and download button beside it. */
   .recipe-pdf {
-    display: flex;
-    align-items: flex-end;
-    gap: 32px;
-    margin-top: var(--space-xl);
+    display: grid;
+    grid-template-columns: minmax(0, 43%) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2xl);
+    margin-top: var(--space-2xl);
   }
 
   .recipe-pdf__sheet {
-    width: 220px;
-    flex: none;
     margin: 0;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    transform: rotate(-3deg);
   }
 
-  /* Whole-pixel height: no fractional page height (bar/footer maths). */
+  /* A4 ratio from the width/height attributes. */
   .recipe-pdf__img {
+    display: block;
     width: 100%;
-    height: 311px;
+    height: auto;
   }
 
   .recipe-pdf__action {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: 16px;
+  }
+
+  .recipe-pdf__text {
+    max-width: 36ch;
+    margin: 0;
   }
 
   .recipe-pdf__meta {
+    margin: 0;
     font-family: var(--font-mono);
     font-size: var(--fs-mono);
     text-transform: lowercase;
+  }
+
+  .recipe-pdf__action :global(.recipe-pdf__button) {
+    margin-top: 8px;
+    white-space: nowrap;
   }
 
   .recipe :global(.recipe-faq) {
@@ -422,10 +438,29 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
     }
 
     .recipe-pdf {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 16px;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: 28px;
       margin-top: 34px;
+    }
+
+    .recipe-pdf__sheet {
+      transform: rotate(-2deg);
+      margin: 6px 8px 0;
+    }
+
+    .recipe-pdf__action {
+      align-items: stretch;
+    }
+
+    .recipe-pdf__action :global(.button.recipe-pdf__button) {
+      margin-inline: 10px;
+      text-align: center;
+    }
+
+    /* Full-width button: the hidden (scaled up) corners must not widen the page. */
+    .recipe-pdf__action :global(.button.recipe-pdf__button::after) {
+      transform: none;
     }
 
     .recipe :global(.recipe-faq) {

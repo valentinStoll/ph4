@@ -1,4 +1,5 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { FONT_FACES, assertFontsLoaded } from '../scripts/font-check.mjs';
@@ -77,16 +78,16 @@ for (const slug of slugs) {
   });
 }
 
-test('recipe page: PDF block sits between schedule and FAQ with a loading preview', async ({
+test('recipe page: PDF section sits between schedule and FAQ with a loading preview', async ({
   page,
 }) => {
   const slug = slugs[0];
   await page.goto(`${basePath()}rezepte/${slug}/`);
-  const link = page.locator('a', { hasText: 'Rezept als PDF' });
+  const link = page.locator('a', { hasText: 'PDF laden' });
   await expect(link).toHaveCount(1);
   await expect(link).toHaveAttribute('href', `${basePath()}pdf/${slug}.pdf`);
   await expect(link).toHaveAttribute('download', '');
-  await expect(page.locator('.recipe-pdf__meta')).toHaveText(/^pdf · \d+ kb$/);
+  await expect(page.locator('.recipe-pdf__meta')).toHaveText(/^a4 · 1 seite · \d+ kb$/);
 
   const order = await page.evaluate(() => {
     const top = (selector: string) => document.querySelector(selector)!.getBoundingClientRect().top;
@@ -109,13 +110,13 @@ test('recipe page: PDF block sits between schedule and FAQ with a loading previe
   await img.scrollIntoViewIfNeeded();
   await expect
     .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth))
-    .toBe(480);
+    .toBe(PDF_PREVIEW.width);
 });
 
 test.describe('PDF dev fallbacks', () => {
   test('size label never shows the build marker in dev', () => {
-    expect(pdfMetaText(true)).toBe('pdf');
-    expect(pdfMetaText(false)).toBe(`pdf · ${PDF_SIZE_MARKER}`);
+    expect(pdfMetaText(true)).toBe('a4 · 1 seite');
+    expect(pdfMetaText(false)).toBe(`a4 · 1 seite · ${PDF_SIZE_MARKER}`);
   });
 
   test('dev middleware matches only PDF assets below the base', () => {
@@ -175,4 +176,78 @@ test.describe('PDF sheet content is derived from the recipe (B-072)', () => {
     await expect(page.locator('.ring')).toHaveCount(1);
     await expect(page.locator('.tip')).toContainText('tipp: ');
   });
+});
+
+// B-075: the PDF section is a section of its own after the Beispiel-Zeitplan.
+test('recipe page: PDF section layout, preview ratio, one-line button, real file size', async ({
+  page,
+}, testInfo) => {
+  const slug = slugs[0];
+  const mobile = testInfo.project.name.startsWith('mobile');
+  await page.goto(`${basePath()}rezepte/${slug}/`);
+  const section = page.locator('section.recipe-pdf');
+  await expect(
+    section.getByRole('heading', { name: 'Rezept zum Mitnehmen', level: 2 }),
+  ).toHaveCount(1);
+  // Exactly one PDF entry point (button); the preview link is aria-hidden.
+  await expect(page.locator('a', { hasText: 'Rezept als PDF' })).toHaveCount(0);
+  const after = await page.evaluate(
+    () =>
+      !!(
+        document
+          .querySelector('#zeitplan')!
+          .closest('section')!
+          .compareDocumentPosition(document.querySelector('section.recipe-pdf')!) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+      ),
+  );
+  expect(after).toBe(true);
+
+  const img = page.locator('.recipe-pdf__img');
+  await img.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth))
+    .toBe(PDF_PREVIEW.width);
+  const natural = await img.evaluate((el: HTMLImageElement) => el.naturalHeight / el.naturalWidth);
+  expect(Math.abs(natural / (297 / 210) - 1)).toBeLessThan(0.02);
+  const box = await page.locator('.recipe-pdf__sheet').evaluate((el) => {
+    const rect = el.getBoundingClientRect();
+    const sectionRect = el.closest('section')!.getBoundingClientRect();
+    return { width: rect.width, section: sectionRect.width };
+  });
+  if (!mobile) expect(box.width / box.section).toBeGreaterThan(0.38);
+  const angle = await page.locator('.recipe-pdf__sheet').evaluate((el) => {
+    const m = new DOMMatrix(getComputedStyle(el).transform);
+    return (Math.atan2(m.b, m.a) * 180) / Math.PI;
+  });
+  if (mobile) {
+    expect(angle).toBeLessThan(0);
+    expect(angle).toBeGreaterThanOrEqual(-2.01);
+  } else {
+    expect(angle).toBeCloseTo(-3, 1);
+  }
+
+  const button = section.locator('a.button');
+  await expect(button).toHaveText('PDF laden');
+  const metrics = await button.evaluate((el) => {
+    const style = getComputedStyle(el);
+    return {
+      whiteSpace: style.whiteSpace,
+      height: el.getBoundingClientRect().height,
+      fontSize: parseFloat(style.fontSize),
+      width: el.getBoundingClientRect().width,
+      parent: el.parentElement!.getBoundingClientRect().width,
+    };
+  });
+  expect(metrics.whiteSpace).toBe('nowrap');
+  expect(metrics.height).toBeGreaterThanOrEqual(44);
+  expect(metrics.height).toBeLessThan(metrics.fontSize * 3);
+  // Full width minus the 2 x 10px room for the viewfinder corners.
+  if (mobile) expect(metrics.width).toBeGreaterThanOrEqual(metrics.parent - 21);
+
+  const kb = Number(
+    (await page.locator('.recipe-pdf__meta').textContent())!.match(/(\d+) kb$/)![1],
+  );
+  const bytes = statSync(join('dist', 'pdf', `${slug}.pdf`)).size;
+  expect(kb).toBe(Math.max(1, Math.round(bytes / 1024)));
 });

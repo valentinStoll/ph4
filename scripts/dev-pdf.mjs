@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const PAGE = { width: 794, height: 1123 };
 /** Same as PDF_PREVIEW.width in src/config.ts (tests/pdf.spec.ts checks they match). */
-export const PREVIEW_WIDTH = 480;
+export const PREVIEW_WIDTH = 794;
 const CACHE_MS = 60_000;
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 

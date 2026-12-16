@@ -94,7 +94,7 @@ test.describe('BR-01', () => {
       'content',
       'TODO(valentin): ein Satz',
     );
-    await expect(page.locator('a', { hasText: 'Rezept als PDF' })).toHaveAttribute(
+    await expect(page.locator('a', { hasText: 'PDF laden' })).toHaveAttribute(
       'href',
       `${basePath()}pdf/${BR01}.pdf`,
     );
@@ -110,6 +110,7 @@ test.describe('BR-01', () => {
       'Stückliste',
       'Arbeitsplan',
       'Beispiel-Zeitplan',
+      'Rezept zum Mitnehmen',
       'Was ich gelernt habe',
     ]);
   });

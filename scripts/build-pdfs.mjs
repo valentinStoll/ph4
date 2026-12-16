@@ -138,7 +138,7 @@ for (const slug of printSlugs) {
           .webp({ quality: 82 })
           .toFile(join(PDF_DIR, `${slug}-preview.webp`));
 
-        // Fill the file size into the recipe page ("pdf · 240 kb").
+        // Fill the file size into the recipe page ("a4 · 1 seite · 240 kb").
         const kb = Math.max(1, Math.round(statSync(pdfFile).size / 1024));
         writeFileSync(recipePage, recipeHtml.replaceAll(SIZE_MARKER, `${kb} kb`));
         console.log(`build-pdfs: ${slug}.pdf (${kb} kb, 1 page) + preview`);

@@ -278,8 +278,8 @@ const NOTE_ANGLE_FALLBACKS = [30, 34, 38, 42, 46, 50, 55];
 /** Approximate Rock Salt 11px metrics, measured in the browser. */
 const NOTE_CHAR_PX = 7.2;
 const NOTE_BOX_HEIGHT_PX = 14;
-/** Narrowest bar the layout is computed for (about the bar width at a 1280px viewport). */
-const NOTE_LAYOUT_BAR_PX = 800;
+/** Narrowest horizontal bar the layout is computed for (bar width at a 768px viewport is 602px). */
+const NOTE_LAYOUT_BAR_PX = 600;
 const NOTE_GAP_PX = 4;
 const NOTE_SHIFT_STEP_PX = 6;
 /** Distance of the note baseline above the bar (clears the 6px tick overhang). */

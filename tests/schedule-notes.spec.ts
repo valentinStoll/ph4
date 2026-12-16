@@ -10,8 +10,23 @@ test.beforeEach(async ({}, testInfo) => {
   test.skip(testInfo.project.name.endsWith('-reduced'), 'geometry is motion-independent');
 });
 
-for (const slug of RECIPES) {
-  test(`${slug}: schedule notes do not overlap anything`, async ({ page }) => {
+// Extra widths run once (laptop project): the notes are laid out for the
+// narrowest horizontal bar (viewport >= 768px).
+const EXTRA_WIDTHS = [1024, 800, 768];
+
+const CASES = RECIPES.flatMap((slug) => [
+  { slug, width: 0 },
+  ...EXTRA_WIDTHS.map((width) => ({ slug, width })),
+]);
+
+for (const { slug, width } of CASES) {
+  test(`${slug}: schedule notes do not overlap anything${width ? ` at ${width}px` : ''}`, async ({
+    page,
+  }, testInfo) => {
+    if (width) {
+      test.skip(testInfo.project.name !== 'laptop', 'extra widths run once');
+      await page.setViewportSize({ width, height: 900 });
+    }
     await page.goto(`${basePath()}rezepte/${slug}/`);
     await page.evaluate(() => document.fonts.ready);
     const toggles = page.locator('button[data-recipe-option="plan"]');
