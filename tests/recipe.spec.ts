@@ -192,7 +192,9 @@ test.describe('BR-01', () => {
       expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, factor)));
       await expect(page.locator('.recipe-aside .parts-list__hint')).toContainText('schätzung');
       // B-059: the separator never starts a line alone.
-      expect(await page.locator('.recipe-aside .parts-list__hint').innerText()).toMatch(/\S\u00A0· schätzung$/);
+      expect(await page.locator('.recipe-aside .parts-list__hint').innerText()).toMatch(
+        /\S\u00A0· schätzung$/,
+      );
       // B-006: yield and basket follow the factor.
       const yieldText = factor === 1 ? '1 laib' : `${label} menge`;
       await expect(page.locator('.recipe-aside .parts-list__yield')).toHaveText(yieldText);

@@ -50,7 +50,9 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
   <button type="button" class="parts-sheet__close focus-outline" data-parts-close autofocus>
     <span class="parts-bar__title">Stückliste</span>
     <span class="parts-bar__count">
-      <span data-yield data-yield-label={yieldLabel ?? DEFAULT_YIELD_LABEL}>{formatYield(1, yieldLabel ?? DEFAULT_YIELD_LABEL)}</span>
+      <span data-yield data-yield-label={yieldLabel ?? DEFAULT_YIELD_LABEL}>
+        {formatYield(1, yieldLabel ?? DEFAULT_YIELD_LABEL)}
+      </span>
       <span aria-hidden="true"> · </span>schließen <span aria-hidden="true">↓</span>
     </span>
   </button>

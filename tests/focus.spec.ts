@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './fixtures';
+import { settleAnimations } from './helpers';
 import { basePath } from '../scripts/serve-dist.mjs';
 
 const PAGE = `${basePath()}test/components/`;
@@ -45,8 +46,8 @@ test('every interactive element shows accent focus when tabbed to', async ({ pag
   const seen: string[] = [];
   for (let index = 0; index < expectedCount; index += 1) {
     await page.keyboard.press('Tab');
-    // Let the corner scale-in finish (0.3s) before reading the final state.
-    await page.waitForTimeout(400);
+    // Let the corner scale-in finish before reading the final state.
+    await settleAnimations(page);
     const indicator = await readFocusIndicator(page);
     expect(indicator, `focus after Tab #${index + 1}`).not.toBeNull();
     if (!indicator) continue;
@@ -87,7 +88,7 @@ test('focused button screenshot', async ({ page }, testInfo) => {
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Tab');
   await expect(button).toBeFocused();
-  await page.waitForTimeout(400);
+  await settleAnimations(page);
   const box = await button.boundingBox();
   expect(box).not.toBeNull();
   if (!box) return;

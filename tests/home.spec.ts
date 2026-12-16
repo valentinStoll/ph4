@@ -3,10 +3,18 @@ import { readdirSync } from 'node:fs';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
+import { settleAnimations, waitForScrollEnd } from './helpers';
 
 // Home page (task 3.1).
 const PAGE = basePath();
 const ROW = '[data-recipe-row]';
+/** Hover photo: gap to the row's own name; rotation adds up to ~7px to its bounding box (px). */
+const PHOTO_NAME_GAP_MIN_PX = 8;
+const PHOTO_ROW_OVERHANG_PX = 24 + 8;
+/** Compact starter jar on mobile (Final-Mobil-Start): 12 columns x 7 rows of 11px mono, px. */
+const COMPACT_JAR_HEIGHT = { min: 90, max: 102 };
+const COMPACT_JAR_TEXT_WIDTH = { min: 85, max: 100 };
+const COMPACT_JAR_MAX_WIDTH_PX = 120;
 const SECTION_ORDER = ['wordmark', 'intro', 'starter', 'recipes', 'lessons'];
 /** Collection ids = recipe file names (glob loader), in the same folder the build reads. */
 const RECIPE_IDS = readdirSync('src/content/recipes')
@@ -111,9 +119,9 @@ test('desktop: the hover photo never covers any recipe name or its own row meta'
     await row.hover();
     await expect(photoOf(row)).toHaveCSS('opacity', '1');
     await expect(row.locator('.recipe-row__meta')).toHaveCSS('opacity', '0');
-    // Settle the 0.35s rise before measuring; the box of the rotated image is
+    // Settle the rise before measuring; the box of the rotated image is
     // slightly larger than the image (conservative).
-    await page.waitForTimeout(450);
+    await settleAnimations(page);
     const photo = (await row.locator('.recipe-row__img').boundingBox())!;
     for (let other = 0; other < count; other++) {
       const name = (await nameOf(rows.nth(other)).boundingBox())!;
@@ -125,11 +133,11 @@ test('desktop: the hover photo never covers any recipe name or its own row meta'
     const ownName = (await nameOf(row).boundingBox())!;
     // 24px gap (the rotated box is up to ~7px wider), or pulled back to the row edge.
     if (photo.x >= ownName.x + ownName.width) {
-      expect(photo.x - (ownName.x + ownName.width)).toBeGreaterThanOrEqual(8);
+      expect(photo.x - (ownName.x + ownName.width)).toBeGreaterThanOrEqual(PHOTO_NAME_GAP_MIN_PX);
     }
     const rowBox = (await row.boundingBox())!;
     expect(photo.x + photo.width, `row ${index}: photo inside the row`).toBeLessThanOrEqual(
-      rowBox.x + rowBox.width + 24 + 8,
+      rowBox.x + rowBox.width + PHOTO_ROW_OVERHANG_PX,
     );
     // Other rows keep their meta text visible.
     for (let other = 0; other < count; other++) {
@@ -177,27 +185,24 @@ test('mobile: the row at the viewport centre is active and shows its photo', asy
   await expect(page.locator(`${ROW}[data-active]`)).toHaveCount(0);
 });
 
-test('B-012: arriving at /#rezepte activates the centre row once', async ({
-  page,
-}, testInfo) => {
+test('B-012: arriving at /#rezepte activates the centre row once', async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.startsWith('mobile'), 'mobile only');
   await page.goto(`${PAGE}#rezepte`);
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(600);
+  await waitForScrollEnd(page);
   // Whatever row sits at the vertical centre after the jump is active (none in a gap).
-  const result = await page.evaluate(() => {
-    const centre = window.innerHeight / 2;
-    const rows = [...document.querySelectorAll<HTMLElement>('[data-recipe-row]')];
-    const atCentre = rows.filter((row) => {
-      const { top, bottom } = row.getBoundingClientRect();
-      return top <= centre && bottom >= centre;
+  const activeMinusCentre = () =>
+    page.evaluate(() => {
+      const centre = window.innerHeight / 2;
+      const rows = [...document.querySelectorAll<HTMLElement>('[data-recipe-row]')];
+      const atCentre = rows.filter((row) => {
+        const { top, bottom } = row.getBoundingClientRect();
+        return top <= centre && bottom >= centre;
+      });
+      return rows.filter((row) => row.hasAttribute('data-active')).length - atCentre.length;
     });
-    return {
-      atCentre: atCentre.map((row) => row.dataset.recipeRow ?? row.id),
-      active: rows.filter((row) => row.hasAttribute('data-active')).length,
-    };
-  });
-  expect(result.active).toBe(result.atCentre.length);
+  // The component re-evaluates on scrollend: poll until it has caught up.
+  await expect.poll(activeMinusCentre).toBe(0);
 });
 
 test('axe: no violations', async ({ page }) => {
@@ -221,16 +226,16 @@ test('mobile home: compact starter jar matches Final-Mobil-Start and is animated
   await jar.scrollIntoViewIfNeeded();
   // Mockup: 11 px mono, 12 columns x 7 rows at line-height 1.25 (about 92 x 96 px).
   const box = await jar.boundingBox();
-  expect(box!.height).toBeGreaterThan(90);
-  expect(box!.height).toBeLessThan(102);
+  expect(box!.height).toBeGreaterThan(COMPACT_JAR_HEIGHT.min);
+  expect(box!.height).toBeLessThan(COMPACT_JAR_HEIGHT.max);
   const textWidth = await jar.evaluate((el) => {
     const range = document.createRange();
     range.selectNodeContents(el);
     return range.getBoundingClientRect().width;
   });
-  expect(textWidth).toBeGreaterThan(85);
-  expect(textWidth).toBeLessThan(100);
-  expect(box!.width).toBeLessThanOrEqual(120);
+  expect(textWidth).toBeGreaterThan(COMPACT_JAR_TEXT_WIDTH.min);
+  expect(textWidth).toBeLessThan(COMPACT_JAR_TEXT_WIDTH.max);
+  expect(box!.width).toBeLessThanOrEqual(COMPACT_JAR_MAX_WIDTH_PX);
   if (!testInfo.project.name.endsWith('-reduced')) {
     await expect(page.locator('.home-starter__compact [data-starter-jar]')).toHaveAttribute(
       'data-running',

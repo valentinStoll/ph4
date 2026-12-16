@@ -5,7 +5,10 @@
 
 /** Faces the print and OG pages use (CSS font shorthand + family name). */
 export const FONT_FACES = {
-  stencil: { font: '900 54px "Big Shoulders Stencil Display"', family: 'Big Shoulders Stencil Display' },
+  stencil: {
+    font: '900 54px "Big Shoulders Stencil Display"',
+    family: 'Big Shoulders Stencil Display',
+  },
   display: { font: '900 44px "Big Shoulders Display"', family: 'Big Shoulders Display' },
   body: { font: '400 14px "Schibsted Grotesk"', family: 'Schibsted Grotesk' },
   mono: { font: '400 12px "Martian Mono"', family: 'Martian Mono' },

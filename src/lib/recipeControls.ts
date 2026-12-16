@@ -118,6 +118,7 @@ export function initRecipeControls(root: HTMLElement): PageInitCleanup {
     control.hidden = false;
   });
   renderRecipeState(root, state);
-  root.addEventListener('click', onClick);
-  return () => root.removeEventListener('click', onClick);
+  const listeners = new AbortController();
+  root.addEventListener('click', onClick, { signal: listeners.signal });
+  return () => listeners.abort();
 }

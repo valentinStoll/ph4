@@ -26,13 +26,13 @@ interface FrameSize {
 }
 
 /** Morph duration in ms (SPEC §3 ~.5s); CSS uses the same value. */
-const MORPH_MS = 500;
+export const MORPH_MS = 500;
 /** The pill stays visible above this scroll offset (px). */
 const HIDE_AFTER_PX = 120;
 /** Ignore scroll jitter smaller than this (px). */
 const SCROLL_DELTA_PX = 6;
 /** How long the tap that dismissed the open nav stays swallowed (ms). */
-const SWALLOW_CLICK_MS = 500;
+export const SWALLOW_CLICK_MS = 500;
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
 
@@ -40,7 +40,9 @@ const prefersReducedMotion = () => window.matchMedia(REDUCED_MOTION_QUERY).match
 
 function isCurrentPage(href: string): boolean {
   const normalize = (path: string) => path.replace(/\/+$/, '');
-  return normalize(new URL(href, window.location.href).pathname) === normalize(window.location.pathname);
+  return (
+    normalize(new URL(href, window.location.href).pathname) === normalize(window.location.pathname)
+  );
 }
 
 function focusableElementsIn(container: HTMLElement): HTMLElement[] {
@@ -54,8 +56,12 @@ export function initMorphNav(root: HTMLElement): () => void {
   const toggleLabel = root.querySelector<HTMLElement>('[data-morph-nav-label]');
   const toggleIcon = root.querySelector<HTMLElement>('[data-morph-nav-icon]');
   const template = root.querySelector<HTMLTemplateElement>('template[data-morph-nav-panel]');
-  if (!frame || !toggle || !toggleLabel || !toggleIcon || !template) return () => {};
-  const bar = frame.querySelector<HTMLElement>('.morph-nav__bar')!;
+  const bar = frame?.querySelector<HTMLElement>('.morph-nav__bar');
+  if (!frame || !bar || !toggle || !toggleLabel || !toggleIcon || !template) return () => {};
+
+  /** Every listener below registers with this signal; cleanup aborts it once. */
+  const listeners = new AbortController();
+  const { signal } = listeners;
 
   let phase: MorphPhase = 'closed';
   let scrolledAway = false;
@@ -66,6 +72,8 @@ export function initMorphNav(root: HTMLElement): () => void {
   let morphStart: FrameSize | null = null;
   let cancelMorph: (() => void) | null = null;
   let cancelModal: (() => void) | null = null;
+  /** Removes the pending outside-tap click swallow (and its timer), if any. */
+  let stopSwallowing: (() => void) | null = null;
 
   const isOpen = () => phase === 'opening' || phase === 'open';
 
@@ -121,20 +129,22 @@ export function initMorphNav(root: HTMLElement): () => void {
       close(false);
       // The dismissing tap must only close the nav: close() lifts `inert`, so
       // this tap's click would otherwise land on the page below (B-060).
+      stopSwallowing?.();
       const swallow = (clickEvent: MouseEvent) => {
         clickEvent.preventDefault();
         clickEvent.stopPropagation();
-        stopSwallowing();
+        stopSwallowing?.();
       };
-      const stopSwallowing = () => {
+      const timer = window.setTimeout(() => stopSwallowing?.(), SWALLOW_CLICK_MS);
+      stopSwallowing = () => {
         document.removeEventListener('click', swallow, true);
         window.clearTimeout(timer);
+        stopSwallowing = null;
       };
-      const timer = window.setTimeout(stopSwallowing, SWALLOW_CLICK_MS);
       document.addEventListener('click', swallow, true);
     };
-    document.addEventListener('keydown', onKeyDown);
-    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown, { signal });
+    document.addEventListener('pointerdown', onPointerDown, { signal });
 
     // Everything else in <body> is inert, so neither Tab nor a screen reader
     // reaches the page behind. Restored on close and on unmount.
@@ -179,7 +189,8 @@ export function initMorphNav(root: HTMLElement): () => void {
     } else if (!panel) {
       panel = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
       for (const link of panel.querySelectorAll<HTMLAnchorElement>('.morph-nav__link')) {
-        if (isCurrentPage(link.getAttribute('href') ?? '')) link.setAttribute('aria-current', 'page');
+        if (isCurrentPage(link.getAttribute('href') ?? ''))
+          link.setAttribute('aria-current', 'page');
       }
       frame.append(panel);
     }
@@ -224,46 +235,58 @@ export function initMorphNav(root: HTMLElement): () => void {
     setPhase('opening');
   };
 
-  function close(returnFocus: boolean) {
+  const close = (returnFocus: boolean) => {
     if (phase === 'closed' || phase === 'closing') return;
-    if (returnFocus) toggle!.focus({ preventScroll: true });
+    if (returnFocus) toggle.focus({ preventScroll: true });
     if (prefersReducedMotion() || !closedSize) {
       setPhase('closed');
       return;
     }
     setPhase('closing');
     morphTo(closedSize, () => setPhase('closed'));
-  }
+  };
 
-  toggle.addEventListener('click', () => (isOpen() ? close(true) : open()));
+  toggle.addEventListener('click', () => (isOpen() ? close(true) : open()), { signal });
 
   // Focus trap: Tab / Shift+Tab cycle between the pill and the panel links.
-  frame.addEventListener('keydown', (event) => {
-    if (event.key !== 'Tab' || !isOpen()) return;
-    const focusable = focusableElementsIn(frame);
-    if (focusable.length === 0) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    const active = document.activeElement;
-    if (event.shiftKey && (active === first || !frame.contains(active))) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && (active === last || !frame.contains(active))) {
-      event.preventDefault();
-      first.focus();
-    }
-  });
+  frame.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.key !== 'Tab' || !isOpen()) return;
+      const focusable = focusableElementsIn(frame);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !frame.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !frame.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
+    },
+    { signal },
+  );
 
-  frame.addEventListener('focusin', () => {
-    focusInside = true;
-    renderPill();
-  });
-  frame.addEventListener('focusout', (event) => {
-    if (!frame.contains(event.relatedTarget as Node | null)) {
-      focusInside = false;
+  frame.addEventListener(
+    'focusin',
+    () => {
+      focusInside = true;
       renderPill();
-    }
-  });
+    },
+    { signal },
+  );
+  frame.addEventListener(
+    'focusout',
+    (event) => {
+      if (!frame.contains(event.relatedTarget as Node | null)) {
+        focusInside = false;
+        renderPill();
+      }
+    },
+    { signal },
+  );
 
   // Hide on scroll down, show on scroll up (rAF-throttled, passive).
   let lastY = window.scrollY;
@@ -287,13 +310,14 @@ export function initMorphNav(root: HTMLElement): () => void {
     frameRequested = true;
     window.requestAnimationFrame(updateOnScroll);
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true, signal });
 
   root.setAttribute('data-morph-nav-ready', '');
 
   return () => {
     cancelMorph?.();
     cancelModal?.();
-    window.removeEventListener('scroll', onScroll);
+    stopSwallowing?.();
+    listeners.abort();
   };
 }

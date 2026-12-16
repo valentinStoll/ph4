@@ -35,7 +35,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 5.0 Usability audit
 - [x] 5.1 Anti-slop pass
 - [x] 5.2 Accessibility and performance
-- [ ] 5.3 Code review
+- [x] 5.3 Code review
 - [ ] 5.3b Transition variants (low priority; 3 alternatives on /test/transitions/, blue wipe stays default, SPEC unchanged)
 - [ ] 5.4 Report
 
@@ -243,6 +243,7 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 - 5.2: MorphNav is vanilla (src/lib/morphNav.ts, markup in MorphNav.astro with the list in a `<template>`); React and @astrojs/react removed. The panel id is the static `morph-nav-panel`. Hydration waits in tests/shoot became `.morph-nav[data-morph-nav-ready]`. Numbers and the a11y checklist are in docs/performance.md; `node scripts/measure-perf.mjs` re-measures (no network throttling possible, bytes are gzip size for text).
 - 5.2: Dimension-line label text is now ink instead of accent (12px accent on concrete is 3.7-4.2:1, below AA); line and ticks stay accent. Small deviation from the mockup, driven by AA; revert only together with a darker accent for text.
 - 5.2: Concrete textures are AVIF via `image-set()` with the JPEG fallback and the loaf sprite is WebP with a PNG fallback (scripts/optimize-textures.mjs, run by hand; AVIF quality 50 is visually close at display size). latin-ext fonts are declared with unicode-range in fonts.css because the @fontsource latin-ext CSS has none.
+- 5.3: The deploy workflow strips `dist/test/` and `dist/assets/grade-sprite.jpg` after the build (only the built /test/ pages reference the sprite; verified by grep over dist). robots.txt disallows `/test/` as a second line of defence. The media-query guard allows one intentional broader copy, `(max-width: 767px), (pointer: coarse)` (touch hit areas in PartsList and Footer), listed in tests/media-query-sync.spec.ts. Module-level document listeners in pageWipe.ts and reveal.ts (`astro:before-preparation`, `astro:page-load`, `astro:after-swap`) are registered once per document lifetime and intentionally never removed. One time wait remains (bugs-b8: click swallow is a 500 ms timer, `SWALLOW_EXPIRED_MS`). Prettier is not enforced (33 files already differ, no CI step); not reformatted.
 
 ## Blocked
 (task, reason, what was tried)

@@ -1,9 +1,9 @@
 import { test, expect } from './fixtures';
+import { MIN_TAP_TARGET, expectNavOpen } from './helpers';
 import { basePath } from '../scripts/serve-dist.mjs';
 
 // Regression tests from the usability audit (task 5.0, docs/usability-audit.md).
 const BR05 = `${basePath()}rezepte/br-05-sauerteig-toast/`;
-const MIN_TAP = 44;
 
 const isMobileProject = (name: string) => name.startsWith('mobile');
 
@@ -23,7 +23,7 @@ test('mobile: footer links, wordmark, toggles and buttons are at least 44px tall
       .locator(selector)
       .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));
     expect(heights.length, selector).toBeGreaterThan(0);
-    for (const height of heights) expect(height, selector).toBeGreaterThanOrEqual(MIN_TAP);
+    for (const height of heights) expect(height, selector).toBeGreaterThanOrEqual(MIN_TAP_TARGET);
   }
   // Scale factors live in the sheet copy of the parts list.
   await page.locator('[data-recipe][data-active-factor]').waitFor({ state: 'attached' });
@@ -33,7 +33,7 @@ test('mobile: footer links, wordmark, toggles and buttons are at least 44px tall
     .locator('#parts-sheet [data-recipe-option="factor"]')
     .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));
   expect(factorHeights.length).toBeGreaterThan(0);
-  for (const height of factorHeights) expect(height).toBeGreaterThanOrEqual(MIN_TAP);
+  for (const height of factorHeights) expect(height).toBeGreaterThanOrEqual(MIN_TAP_TARGET);
   // The "andere menge" toggle and every other control in the sheet.
   const sheetTargets = await page
     .locator('#parts-sheet :is(button, a):visible')
@@ -45,7 +45,7 @@ test('mobile: footer links, wordmark, toggles and buttons are at least 44px tall
     );
   expect(sheetTargets.length).toBeGreaterThan(2);
   for (const target of sheetTargets)
-    expect(target.height, target.label).toBeGreaterThanOrEqual(MIN_TAP);
+    expect(target.height, target.label).toBeGreaterThanOrEqual(MIN_TAP_TARGET);
 });
 
 test('mobile: a footer link focused by keyboard is not hidden behind the parts bar', async ({
@@ -61,13 +61,17 @@ test('mobile: a footer link focused by keyboard is not hidden behind the parts b
       window.scrollBy(0, rect.bottom - window.innerHeight + 20);
     });
     await link.focus(); // already visible: only scroll-padding can lift it
-    await page.waitForTimeout(150);
-    const covered = await link.evaluate((el) => {
-      const bar = document.querySelector('.parts-bar')!.getBoundingClientRect();
-      const rect = el.getBoundingClientRect();
-      return rect.bottom > bar.top;
-    });
-    expect(covered, (await link.textContent()) ?? '').toBe(false);
+    await expect
+      .poll(
+        () =>
+          link.evaluate((el) => {
+            const bar = document.querySelector('.parts-bar')!.getBoundingClientRect();
+            const rect = el.getBoundingClientRect();
+            return rect.bottom > bar.top;
+          }),
+        { message: (await link.textContent()) ?? '' },
+      )
+      .toBe(false);
   }
 });
 
@@ -119,14 +123,14 @@ test('mobile: sheet scale factors are 44px wide and nav panel links 44px tall (B
     .locator('#parts-sheet [data-recipe-option="factor"]')
     .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)));
   expect(widths.length).toBeGreaterThan(0);
-  for (const width of widths) expect(width).toBeGreaterThanOrEqual(MIN_TAP);
+  for (const width of widths) expect(width).toBeGreaterThanOrEqual(MIN_TAP_TARGET);
   await page.locator('#parts-sheet [data-parts-close]').tap();
   await page.locator('.morph-nav[data-morph-nav-ready]').first().waitFor({ state: 'attached' });
   await page.locator('[data-morph-nav-toggle]').tap();
-  await page.waitForTimeout(700);
+  await expectNavOpen(page);
   const links = await page
     .locator('.morph-nav__link')
     .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));
   expect(links.length).toBeGreaterThan(0);
-  for (const height of links) expect(height).toBeGreaterThanOrEqual(MIN_TAP);
+  for (const height of links) expect(height).toBeGreaterThanOrEqual(MIN_TAP_TARGET);
 });

@@ -12,8 +12,6 @@ const DIALOG = '[role="dialog"][aria-modal="true"]';
 const PANEL_LINKS = `${DIALOG} .morph-nav__link`;
 const OPEN = /morph-nav__frame--open/;
 const CLOSED = /morph-nav__frame--closed/;
-/** Mid-close: well inside the .5s morph. */
-const MID_CLOSE_MS = 150;
 
 async function openWithKeyboard(page: Page) {
   await page.keyboard.press('Tab'); // skip link
@@ -264,8 +262,8 @@ test('re-opening mid-close ends fully open', async ({ page }, testInfo) => {
   await expect(frame).not.toHaveClass(/morph-nav__frame--morphing/);
   const openBox = await frame.boundingBox();
   await toggle.click();
-  // Deliberate: re-open while the closing morph is still running.
-  await page.waitForTimeout(MID_CLOSE_MS);
+  // Deliberate: re-open while the closing morph is still running (the closing
+  // class is set synchronously by the click and lasts for the whole morph).
   // Reduced motion closes instantly, so there is no closing phase to hit.
   await expect(frame).toHaveClass(reduced ? CLOSED : /morph-nav__frame--closing/);
   await toggle.click();

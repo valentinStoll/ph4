@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
+import { settleAnimations } from './helpers';
 import { discoverRoutes } from '../scripts/serve-dist.mjs';
 
 // Final accessibility pass (task 5.2): the checks Lighthouse weights that
@@ -29,7 +30,9 @@ test('document: lang=de, unique non-empty titles, one h1, no skipped heading lev
     await openRoute(page, route);
     const doc = await page.evaluate(() => {
       const levels = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')]
-        .filter((heading) => heading.getClientRects().length > 0 || heading.closest('[hidden]') === null)
+        .filter(
+          (heading) => heading.getClientRects().length > 0 || heading.closest('[hidden]') === null,
+        )
         .map((heading) => Number(heading.tagName[1]));
       return {
         lang: document.documentElement.lang,
@@ -40,12 +43,22 @@ test('document: lang=de, unique non-empty titles, one h1, no skipped heading lev
     });
     expect(doc.lang, route).toBe('de');
     expect(doc.title, route).not.toBe('');
-    expect(titles.get(doc.title), `${route} reuses the title of ${titles.get(doc.title)}`).toBeUndefined();
+    expect(
+      titles.get(doc.title),
+      `${route} reuses the title of ${titles.get(doc.title)}`,
+    ).toBeUndefined();
     titles.set(doc.title, route);
-    expect(doc.levels.filter((level) => level === 1), `${route} h1 count`).toHaveLength(1);
+    expect(
+      doc.levels.filter((level) => level === 1),
+      `${route} h1 count`,
+    ).toHaveLength(1);
     expect(doc.levels[0], `${route} first heading`).toBe(1);
     doc.levels.forEach((level, index) => {
-      if (index > 0) expect(level - doc.levels[index - 1], `${route} heading order ${doc.levels}`).toBeLessThanOrEqual(1);
+      if (index > 0)
+        expect(
+          level - doc.levels[index - 1],
+          `${route} heading order ${doc.levels}`,
+        ).toBeLessThanOrEqual(1);
     });
     expect(doc.imagesWithoutAlt, `${route} images without alt`).toBe(0);
   }
@@ -61,14 +74,20 @@ test('document: lang=de, unique non-empty titles, one h1, no skipped heading lev
 test('text contrast is at least AA on concrete and paper', async ({ page }) => {
   for (const route of ROUTES) {
     await openRoute(page, route);
-    // Let reveal sweeps and starter animations settle.
-    await page.waitForTimeout(800);
+    // Let reveal sweeps (started, not yet done) and CSS transitions settle.
+    await page.waitForFunction(
+      () => !document.querySelector('[data-revealed]:not([data-reveal-done])'),
+    );
+    await settleAnimations(page);
     const failures = await page.evaluate(() => {
       const WORST_CONCRETE: [number, number, number] = [155, 154, 152];
       const parse = (value: string): [number, number, number, number] | null => {
         const match = value.match(/rgba?\(([^)]+)\)/);
         if (!match) return null;
-        const [r, g, b, a = 1] = match[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+        const [r, g, b, a = 1] = match[1]
+          .split(/[ ,/]+/)
+          .filter(Boolean)
+          .map(Number);
         return [r, g, b, a];
       };
       const luminance = ([r, g, b]: number[]) => {
@@ -112,7 +131,8 @@ test('text contrast is at least AA on concrete and paper', async ({ page }) => {
         if (effectiveOpacity(element) < 0.99) continue;
         const rects = element.getClientRects();
         if (rects.length === 0 || (rects[0].width <= 1 && rects[0].height <= 1)) continue;
-        if (element.closest('[data-reveal-ghost]') && element.classList.contains('reveal__ghost')) continue;
+        if (element.closest('[data-reveal-ghost]') && element.classList.contains('reveal__ghost'))
+          continue;
         const color = parse(style.color);
         if (!color) continue;
         const size = parseFloat(style.fontSize);
@@ -120,7 +140,9 @@ test('text contrast is at least AA on concrete and paper', async ({ page }) => {
         const large = size >= 24 || (bold && size >= 18.66);
         const value = ratio(color.slice(0, 3), backdrop(element));
         if (value < (large ? 3 : 4.5)) {
-          out.push(`${value.toFixed(2)} ${style.color} ${size}px "${text.slice(0, 30)}" in ${element.className || element.tagName}`);
+          out.push(
+            `${value.toFixed(2)} ${style.color} ${size}px "${text.slice(0, 30)}" in ${element.className || element.tagName}`,
+          );
         }
       }
       return out;

@@ -167,7 +167,13 @@ const pdfPreviewSrc = withBase(`/pdf/${slug}-preview.webp`);
     <section class="recipe-pdf" aria-label="Rezept als PDF">
       <figure class="recipe-pdf__sheet">
         <!-- The preview is a second link to the same file; the button is the one tab stop. -->
-        <a href={pdfHref} download tabindex="-1" aria-hidden="true" class="recipe-pdf__preview-link">
+        <a
+          href={pdfHref}
+          download
+          tabindex="-1"
+          aria-hidden="true"
+          class="recipe-pdf__preview-link"
+        >
           <img
             src={pdfPreviewSrc}
             width={PDF_PREVIEW.width}

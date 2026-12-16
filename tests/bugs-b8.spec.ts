@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
+import { SWALLOW_EXPIRED_MS, expectNavOpen, waitForScrollEnd } from './helpers';
 
 // B-060: a tap outside the open nav only closes it. B-062: vertical schedule
 // notes stay apart at 360. Runs in the touch "mobile" project and sets its own
@@ -25,8 +26,7 @@ async function prepare(page: Page, path: string, size: { width: number; height: 
 
 async function openNav(page: Page) {
   await page.locator(TOGGLE).tap();
-  await expect(page.locator(FRAME)).toHaveClass(/morph-nav__frame--open/);
-  await page.waitForTimeout(700);
+  await expectNavOpen(page);
 }
 
 /** Taps the centre of `selector`, which must lie outside the open panel. */
@@ -40,7 +40,7 @@ async function tapOutside(page: Page, selector: string) {
   expect(inside, `${selector} must be outside the panel`).toBe(false);
   await page.touchscreen.tap(x, y);
   await expect(page.locator(FRAME)).toHaveClass(/morph-nav__frame--closed/);
-  await page.waitForTimeout(300);
+  await expect(page.locator(FRAME)).not.toHaveClass(/morph-nav__frame--morphing/);
 }
 
 for (const size of PHONES) {
@@ -56,7 +56,7 @@ for (const size of PHONES) {
       const rect = el.getBoundingClientRect();
       window.scrollBy(0, rect.top - window.innerHeight * 0.8);
     });
-    await page.waitForTimeout(300);
+    await waitForScrollEnd(page);
     await tapOutside(page, '.recipe-toggles__button[aria-pressed="false"]');
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
     expect(new URL(page.url()).pathname).toBe(BR01);
@@ -79,7 +79,7 @@ for (const size of PHONES) {
       const rect = el.getBoundingClientRect();
       window.scrollBy(0, rect.top - window.innerHeight * 0.75);
     });
-    await page.waitForTimeout(300);
+    await waitForScrollEnd(page);
     await tapOutside(page, '[data-recipe-row]');
     expect(new URL(page.url()).pathname).toBe(home);
   });
@@ -88,7 +88,8 @@ for (const size of PHONES) {
     await prepare(page, BR01, size);
     await openNav(page);
     await tapOutside(page, '[data-parts-bar]');
-    await page.waitForTimeout(600);
+    // Time wait: the click swallow is a 500 ms timer in the app (no DOM state to observe).
+    await page.waitForTimeout(SWALLOW_EXPIRED_MS);
     // A later click is not swallowed.
     await page.locator('[data-parts-bar]').tap();
     await expect(page.locator('#parts-sheet')).toBeVisible();
@@ -118,17 +119,20 @@ test('360: vertical schedule notes do not overlap', async ({ page }) => {
 
 test('360: the Schriftfeld keeps "ca." with its number', async ({ page }) => {
   await prepare(page, BR01, { width: 360, height: 740 });
-  const broken = await page.evaluate(() =>
-    [...document.querySelectorAll('.title-block dd')].filter(
-      (el) => /ca\. \d/.test(el.textContent ?? ''),
-    ).length,
+  const broken = await page.evaluate(
+    () =>
+      [...document.querySelectorAll('.title-block dd')].filter((el) =>
+        /ca\. \d/.test(el.textContent ?? ''),
+      ).length,
   );
   expect(broken).toBe(0);
   // No value wraps mid-glue: a "ca." value stays on one line.
   const lines = await page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>('.title-block dd')]
       .filter((el) => el.offsetParent && /ca\./.test(el.textContent ?? ''))
-      .map((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight))),
+      .map((el) =>
+        Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)),
+      ),
   );
   expect(lines.length).toBeGreaterThan(0);
   for (const count of lines) expect(count).toBe(1);

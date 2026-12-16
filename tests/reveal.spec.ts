@@ -1,6 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
+import { afterFrames } from './helpers';
 import { basePath } from '../scripts/serve-dist.mjs';
 
 // Fade & Sweep reveal (task 2.5): src/lib/reveal.ts, src/styles/reveal.css.
@@ -57,9 +58,10 @@ test('section heading reveals once after entering the viewport', async ({ page }
 
   // Leave and come back: no second sweep.
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(200);
+  await afterFrames(page);
   await heading.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(200);
+  // A second sweep would start within a few frames (observer callback).
+  await afterFrames(page);
   expect(await animationCount(page, FIRST_HEADING)).toBe(0);
   await expect(heading).toHaveAttribute('data-reveal-done', '');
 });

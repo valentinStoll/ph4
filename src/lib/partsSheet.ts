@@ -22,6 +22,9 @@ export function initPartsSheet(root: HTMLElement): PageInitCleanup | void {
   const mobile = window.matchMedia(MOBILE_QUERY);
   let closing = false;
   let fallbackTimer: number | undefined;
+  /** All listeners register with this signal; cleanup aborts it. */
+  const listeners = new AbortController();
+  const { signal } = listeners;
 
   const open = () => {
     if (dialog.open) return;
@@ -78,18 +81,14 @@ export function initPartsSheet(root: HTMLElement): PageInitCleanup | void {
     if (!mobile.matches && dialog.open) finishClose();
   };
 
-  bar.addEventListener('click', onBarClick);
-  closeButton?.addEventListener('click', close);
-  dialog.addEventListener('click', onDialogClick);
-  dialog.addEventListener('cancel', onCancel);
-  mobile.addEventListener('change', onViewportChange);
+  bar.addEventListener('click', onBarClick, { signal });
+  closeButton?.addEventListener('click', close, { signal });
+  dialog.addEventListener('click', onDialogClick, { signal });
+  dialog.addEventListener('cancel', onCancel, { signal });
+  mobile.addEventListener('change', onViewportChange, { signal });
 
   return () => {
-    bar.removeEventListener('click', onBarClick);
-    closeButton?.removeEventListener('click', close);
-    dialog.removeEventListener('click', onDialogClick);
-    dialog.removeEventListener('cancel', onCancel);
-    mobile.removeEventListener('change', onViewportChange);
+    listeners.abort();
     window.clearTimeout(fallbackTimer);
     dialog.removeEventListener('transitionend', onTransitionEnd);
     document.documentElement.classList.remove(SCROLL_LOCK_CLASS);

@@ -172,14 +172,16 @@ const hasNote = !artOnly && Astro.slots.has('note');
       update();
     });
     observer.observe(root);
-    document.addEventListener('visibilitychange', update);
-    reducedMotion.addEventListener('change', onMotionPreferenceChange);
+    const listeners = new AbortController();
+    document.addEventListener('visibilitychange', update, { signal: listeners.signal });
+    reducedMotion.addEventListener('change', onMotionPreferenceChange, {
+      signal: listeners.signal,
+    });
 
     return () => {
       observer.disconnect();
       stop();
-      document.removeEventListener('visibilitychange', update);
-      reducedMotion.removeEventListener('change', onMotionPreferenceChange);
+      listeners.abort();
     };
   }
 

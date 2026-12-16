@@ -12,17 +12,17 @@ import { SITE_NOTES } from '../content/site';
 import { withBase } from '../lib/url';
 ---
 
-<BaseLayout
-  title="Seite nicht gefunden"
-  description="Diese Seite gibt es nicht."
-  noindex
->
+<BaseLayout title="Seite nicht gefunden" description="Diese Seite gibt es nicht." noindex>
   <div class="page not-found">
     <section class="not-found__text" aria-labelledby="not-found-title">
       <p class="not-found__code t-stencil">404</p>
-      <h1 id="not-found-title" class="not-found__title">{SITE_NOTES.notFound.title}</h1>
+      <h1 id="not-found-title" class="not-found__title">
+        {SITE_NOTES.notFound.title}
+      </h1>
       <p class="not-found__lead">{SITE_NOTES.notFound.lead}</p>
-      <Button href={withBase('/#rezepte')} size="small">{SITE_NOTES.notFound.button}</Button>
+      <Button href={withBase('/#rezepte')} size="small">
+        {SITE_NOTES.notFound.button}
+      </Button>
     </section>
     <OvenSpringLoaf decorative class="not-found__loaf" />
   </div>

@@ -9,8 +9,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PAGE = { width: 794, height: 1123 };
-/** Same as PDF_PREVIEW.width in src/config.ts. */
-const PREVIEW_WIDTH = 480;
+/** Same as PDF_PREVIEW.width in src/config.ts (tests/pdf.spec.ts checks they match). */
+export const PREVIEW_WIDTH = 480;
 const CACHE_MS = 60_000;
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
@@ -24,7 +24,7 @@ export function matchPdfAsset(pathname, base) {
 }
 
 function placeholderSvg() {
-  const { width } = { width: PREVIEW_WIDTH };
+  const width = PREVIEW_WIDTH;
   const height = Math.round((width * PAGE.height) / PAGE.width);
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">` +
@@ -48,13 +48,19 @@ export default function devPdf() {
       try {
         const context = await browser.newContext({ viewport: PAGE, deviceScaleFactor: 2 });
         const page = await context.newPage();
-        const response = await page.goto(`${origin}${base}pdf/${slug}/`, { waitUntil: 'networkidle' });
+        const response = await page.goto(`${origin}${base}pdf/${slug}/`, {
+          waitUntil: 'networkidle',
+        });
         // Unknown slugs hit the 404 page: never serve that as a PDF.
-        if (!response?.ok()) throw new Error(`print page /pdf/${slug}/ answered ${response?.status()}`);
+        if (!response?.ok())
+          throw new Error(`print page /pdf/${slug}/ answered ${response?.status()}`);
         await page.evaluate(() => document.fonts.ready);
         const pdf = await page.pdf({ printBackground: true, preferCSSPageSize: true });
         const png = await page.screenshot({ type: 'png' });
-        const preview = await sharp(png).resize({ width: PREVIEW_WIDTH }).webp({ quality: 82 }).toBuffer();
+        const preview = await sharp(png)
+          .resize({ width: PREVIEW_WIDTH })
+          .webp({ quality: 82 })
+          .toBuffer();
         return { pdf, preview };
       } finally {
         await browser.close();
@@ -78,13 +84,16 @@ export default function devPdf() {
           if (!asset) return next();
           try {
             const address = server.httpServer?.address();
-            if (!address || typeof address === 'string') throw new Error('dev server address unknown');
+            if (!address || typeof address === 'string')
+              throw new Error('dev server address unknown');
             const files = await render(asset.slug, `http://localhost:${address.port}`);
             const isPdf = asset.kind === 'pdf';
             res.setHeader('Content-Type', isPdf ? 'application/pdf' : 'image/webp');
             res.end(isPdf ? files.pdf : files.preview);
           } catch (error) {
-            console.warn(`[ph4-dev-pdf] ${asset.slug}: ${error instanceof Error ? error.message : error}`);
+            console.warn(
+              `[ph4-dev-pdf] ${asset.slug}: ${error instanceof Error ? error.message : error}`,
+            );
             if (asset.kind === 'pdf') {
               res.statusCode = 302;
               res.setHeader('Location', `${base}pdf/${asset.slug}/`);

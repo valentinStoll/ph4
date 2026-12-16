@@ -1,10 +1,22 @@
 import { test, expect } from './fixtures';
+import { settleAnimations } from './helpers';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { glueUnits } from '../src/lib/typography';
 
 // Quality loop batch 5 (B-039 … B-048). Landscape checks live in landscape.spec.ts.
 const BASE = basePath();
 const BR01 = `${BASE}rezepte/br-01-weizenbrot/`;
+/** WCAG 1.4.11: minimum contrast for UI components and graphics. */
+const NON_TEXT_CONTRAST = 3;
+/** Ink colour of the starter box background (--ink) as rgb. */
+const INK_RGB = [17, 17, 17];
+/** Accepted desktop body text size on the legal pages and the 404 (px). */
+const BODY_MIN_PX = 17;
+const BODY_MAX_PX = 21;
+/** Phone widths checked for the Schriftfeld (the second is the narrowest supported). */
+const PHONE_WIDTHS = [390, 360];
+/** The Schriftfeld test loops over many pages and variants. */
+const LONG_TEST_MS = 120_000;
 const BR02 = `${BASE}rezepte/br-02-vollkornbrot/`;
 
 type Page = import('@playwright/test').Page;
@@ -39,7 +51,7 @@ test('B-040: focus corners on the ink starter box are paper coloured (>= 3:1)', 
   await link.focus();
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Tab');
-  await page.waitForTimeout(450);
+  await settleAnimations(page);
   const colour = await link.evaluate((el) => {
     const corners = getComputedStyle(el, '::after');
     return corners.backgroundImage.match(/rgb\([^)]*\)/)?.[0] ?? '';
@@ -52,8 +64,8 @@ test('B-040: focus corners on the ink starter box are paper coloured (>= 3:1)', 
     });
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   };
-  const ratio = (luminance(channels) + 0.05) / (luminance([17, 17, 17]) + 0.05);
-  expect(ratio).toBeGreaterThanOrEqual(3);
+  const ratio = (luminance(channels) + 0.05) / (luminance(INK_RGB) + 0.05);
+  expect(ratio).toBeGreaterThanOrEqual(NON_TEXT_CONTRAST);
 });
 
 test('B-041: body text on the legal pages and the 404 is 17-21px on desktop', async ({ page }) => {
@@ -64,9 +76,12 @@ test('B-041: body text on the legal pages and the 404 is 17-21px on desktop', as
     [`${BASE}404.html`, '.not-found__lead'],
   ]) {
     await open(page, path);
-    const size = await page.locator(selector).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-    expect(size, path).toBeGreaterThanOrEqual(17);
-    expect(size, path).toBeLessThanOrEqual(21);
+    const size = await page
+      .locator(selector)
+      .first()
+      .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    expect(size, path).toBeGreaterThanOrEqual(BODY_MIN_PX);
+    expect(size, path).toBeLessThanOrEqual(BODY_MAX_PX);
   }
 });
 
@@ -153,11 +168,12 @@ test('B-047: Schriftfeld labels are at least 9px', async ({ page }) => {
 // B-052 (reopens B-048a): values never overflow their cell, at any width, for every
 // recipe, plan and flour variant; neighbouring cells never overlap.
 test('B-052: Schriftfeld values stay inside their cells', async ({ page }) => {
-  test.setTimeout(120_000);
-  const widths = isMobileWidth(page) ? [390, 360] : [page.viewportSize()!.width];
+  test.setTimeout(LONG_TEST_MS);
+  const widths = isMobileWidth(page) ? PHONE_WIDTHS : [page.viewportSize()!.width];
+  const { height } = page.viewportSize()!;
   const recipes = [BR01, BR02, `${BASE}rezepte/br-05-sauerteig-toast/`];
   for (const width of widths) {
-    await page.setViewportSize({ width, height: 800 });
+    await page.setViewportSize({ width, height });
     for (const path of recipes) {
       await open(page, path);
       const options = await page.evaluate(() =>
@@ -182,7 +198,8 @@ test('B-052: Schriftfeld values stay inside their cells', async ({ page }) => {
           for (const cell of cells) {
             const box = cell.getBoundingClientRect();
             for (const value of cell.querySelectorAll<HTMLElement>('dd:not([hidden])')) {
-              if (value.scrollWidth > value.clientWidth + 0.5) out.push(`overflow: ${value.textContent}`);
+              if (value.scrollWidth > value.clientWidth + 0.5)
+                out.push(`overflow: ${value.textContent}`);
               const range = document.createRange();
               range.selectNodeContents(value);
               for (const rect of range.getClientRects()) {
@@ -195,7 +212,8 @@ test('B-052: Schriftfeld values stay inside their cells', async ({ page }) => {
             for (let j = i + 1; j < cells.length; j += 1) {
               const a = cells[i].getBoundingClientRect();
               const b = cells[j].getBoundingClientRect();
-              const overlap = Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+              const overlap =
+                Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
                 Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
               if (overlap) out.push(`cells overlap: ${i}/${j}`);
             }
@@ -211,7 +229,10 @@ test('B-048: ranges stay together with their unit', async ({ page }) => {
   expect(glueUnits('+30–40 %')).toBe('+30–⁠40 %');
   expect(glueUnits('250 °C')).toBe('250 °C');
   await open(page, BR02);
-  const text = await page.locator('.work-plan').first().evaluate((el) => el.textContent ?? '');
+  const text = await page
+    .locator('.work-plan')
+    .first()
+    .evaluate((el) => el.textContent ?? '');
   const range = text.match(/\d+–⁠\d+/);
   if (range) expect(text).toContain(range[0]);
 });

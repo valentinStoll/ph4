@@ -46,7 +46,9 @@ const { view } = Astro.props;
     </div>
     <div class="sv__notes">
       {view.verticalNotes.map((note) => (
-        <p class="schedule__note sv__note" style={`top: ${note.offset}`}>← {note.text}</p>
+        <p class="schedule__note sv__note" style={`top: ${note.offset}`}>
+          ← {note.text}
+        </p>
       ))}
     </div>
   </div>

@@ -49,7 +49,9 @@ const ogImageUrl = siteIsReal ? absoluteUrl(ogImage, Astro.site) : withBase(ogIm
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Before first paint: arms the reveal start state, only when motion is allowed
          (src/lib/reveal.ts). Failsafe: if the reveal module never ran, disarm
-         so headings cannot stay hidden. -->
+         so headings cannot stay hidden. The media query string is an inline copy of
+         REDUCED_MOTION_QUERY (src/lib/pageInit.ts), inverted; tests/media-query-sync.spec.ts
+         keeps them in sync. -->
     <script is:inline>
       (function () {
         var root = document.documentElement;
@@ -80,11 +82,9 @@ const ogImageUrl = siteIsReal ? absoluteUrl(ogImage, Astro.site) : withBase(ogIm
         }
       </style>
     </noscript>
-    {
-      [stencilFont, displayFont, bodyFont, monoFont].map((href) => (
-        <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
-      ))
-    }
+    {[stencilFont, displayFont, bodyFont, monoFont].map((href) => (
+      <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+    ))}
     <ClientRouter />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

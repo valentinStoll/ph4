@@ -81,6 +81,10 @@ const { recipes } = Astro.props;
     const mobile = window.matchMedia(MOBILE_QUERY);
     const inBand = new Set<HTMLElement>();
     let observer: IntersectionObserver | undefined;
+    let settleTimer: number | undefined;
+    /** All listeners register with this signal; cleanup aborts it. */
+    const listeners = new AbortController();
+    const { signal } = listeners;
 
     function setActive(activeRow: HTMLElement | undefined) {
       rows.forEach((row) => row.toggleAttribute('data-active', row === activeRow));
@@ -122,8 +126,9 @@ const { recipes } = Astro.props;
     /** After a jump the scroll position settles a moment later. */
     function evaluateAfterJump() {
       evaluate();
-      window.addEventListener('scrollend', evaluate, { once: true });
-      window.setTimeout(evaluate, 400);
+      window.addEventListener('scrollend', evaluate, { once: true, signal });
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(evaluate, 400);
     }
 
     function start() {
@@ -155,13 +160,12 @@ const { recipes } = Astro.props;
 
     onQueryChange();
     evaluateAfterJump();
-    mobile.addEventListener('change', onQueryChange);
-    window.addEventListener('hashchange', evaluateAfterJump);
-    window.addEventListener('load', evaluateAfterJump, { once: true });
+    mobile.addEventListener('change', onQueryChange, { signal });
+    window.addEventListener('hashchange', evaluateAfterJump, { signal });
+    window.addEventListener('load', evaluateAfterJump, { once: true, signal });
     return () => {
-      mobile.removeEventListener('change', onQueryChange);
-      window.removeEventListener('hashchange', evaluateAfterJump);
-      window.removeEventListener('load', evaluateAfterJump);
+      listeners.abort();
+      window.clearTimeout(settleTimer);
       stop();
     };
   }
@@ -248,7 +252,8 @@ const { recipes } = Astro.props;
     white-space: nowrap;
   }
 
-  @media (min-width: 768px) and (not (pointer: coarse)), (min-width: 768px) and (min-height: 501px) {
+  @media (min-width: 768px) and (not (pointer: coarse)),
+    (min-width: 768px) and (min-height: 501px) {
     .recipe-row__meta {
       transition: opacity 0.25s;
     }

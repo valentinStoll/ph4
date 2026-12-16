@@ -20,10 +20,7 @@ export const DIST = join(PROJECT_ROOT, 'dist');
  * Throws when a same-origin request fails or answers >= 400, or when one of
  * `fonts` ({ font, family }[]) is not loaded.
  */
-export async function withDistPage(
-  { path, viewport, deviceScaleFactor = 1, fonts = [] },
-  work,
-) {
+export async function withDistPage({ path, viewport, deviceScaleFactor = 1, fonts = [] }, work) {
   const browser = await chromium.launch({ args: CHROMIUM_ARGS });
   try {
     const context = await browser.newContext({ baseURL: ORIGIN, viewport, deviceScaleFactor });

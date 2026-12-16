@@ -73,7 +73,9 @@ function findOverflow() {
   for (const child of side.children) {
     const bottom = child.getBoundingClientRect().bottom;
     if (bottom > sheetBottom) {
-      problems.push(`sidebar .${child.className.split(' ')[0] || child.tagName} ends ${Math.round(bottom - sheetBottom)}px below the sheet`);
+      problems.push(
+        `sidebar .${child.className.split(' ')[0] || child.tagName} ends ${Math.round(bottom - sheetBottom)}px below the sheet`,
+      );
     }
   }
   const signatureTop = signature.getBoundingClientRect().top;
@@ -114,7 +116,9 @@ for (const slug of printSlugs) {
         const recipePage = join(DIST, 'rezepte', slug, 'index.html');
         const recipeHtml = readFileSync(recipePage, 'utf8');
         if (!recipeHtml.includes(SIZE_MARKER)) {
-          throw new Error(`${SIZE_MARKER} not found in the recipe page (already filled or removed?)`);
+          throw new Error(
+            `${SIZE_MARKER} not found in the recipe page (already filled or removed?)`,
+          );
         }
         const width = previewWidth(recipeHtml);
 

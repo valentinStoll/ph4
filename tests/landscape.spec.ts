@@ -1,10 +1,18 @@
 import { test, expect } from './fixtures';
+import { MIN_TAP_TARGET, expectNavOpen, settleAnimations, viewportHeight } from './helpers';
 import { basePath } from '../scripts/serve-dist.mjs';
 
 // B-017/B-018/B-019: a phone turned sideways (844x390, touch) gets the mobile
 // layout. Runs only in the "landscape" project (see playwright.config.ts).
+/** Max share of the viewport height for loaf, expanded row photo and hero photo (B-054). */
+const PHOTO_MAX_VH = 0.6;
+/** Max share of the viewport height for the recipe hero photo. */
+const HERO_MAX_VH = 0.52;
+/** Max share of the viewport height for the starter jar. */
+const JAR_MAX_VH = 0.7;
+/** The home loaf must start at least this far (px) above the fold. */
+const LOAF_PEEK_PX = 60;
 const BR01 = `${basePath()}rezepte/br-01-weizenbrot/`;
-const MIN_TAP = 44;
 
 async function openPage(page: import('@playwright/test').Page, path: string) {
   await page.goto(path);
@@ -38,7 +46,7 @@ test('landscape: tap targets are at least 44px tall', async ({ page }) => {
       .locator(selector)
       .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));
     expect(heights.length, selector).toBeGreaterThan(0);
-    for (const height of heights) expect(height, selector).toBeGreaterThanOrEqual(MIN_TAP);
+    for (const height of heights) expect(height, selector).toBeGreaterThanOrEqual(MIN_TAP_TARGET);
   }
 });
 
@@ -49,11 +57,11 @@ test('landscape: the sheet opens, scrolls inside, and closes via the reachable c
   await page.locator('[data-parts-bar]').tap();
   const dialog = page.locator('#parts-sheet');
   await expect(dialog).toBeVisible();
-  await page.waitForTimeout(600);
+  await settleAnimations(page);
   const close = page.locator('#parts-sheet [data-parts-close]');
   const box = (await close.boundingBox())!;
   expect(box.y).toBeGreaterThanOrEqual(0);
-  expect(box.y + box.height).toBeLessThanOrEqual(390);
+  expect(box.y + box.height).toBeLessThanOrEqual(viewportHeight(page));
   const body = page.locator('#parts-sheet .parts-sheet__body');
   // The body scrolls inside the sheet whenever the list is taller than the space (B-056 made it shorter).
   expect(await body.evaluate((el) => getComputedStyle(el).overflowY)).toBe('auto');
@@ -67,14 +75,14 @@ test('landscape: the nav panel opens within the viewport and links are 44px tall
   await openPage(page, BR01);
   await page.locator('.morph-nav[data-morph-nav-ready]').first().waitFor({ state: 'attached' });
   await page.locator('[data-morph-nav-toggle]').tap();
-  await page.waitForTimeout(700);
+  await expectNavOpen(page);
   const links = await page
     .locator('.morph-nav__link')
     .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));
   expect(links.length).toBeGreaterThan(0);
-  for (const height of links) expect(height).toBeGreaterThanOrEqual(MIN_TAP);
+  for (const height of links) expect(height).toBeGreaterThanOrEqual(MIN_TAP_TARGET);
   const panel = (await page.locator('.morph-nav__panel').boundingBox())!;
-  expect(panel.y + panel.height).toBeLessThanOrEqual(390);
+  expect(panel.y + panel.height).toBeLessThanOrEqual(viewportHeight(page));
 });
 
 // B-037/B-038: hero visuals respect the short viewport; note and loaf do not overlap.
@@ -90,13 +98,24 @@ test('landscape: home loaf is capped by height and the note text clears the loaf
     const cta = rect('.home-intro__text');
     const label = rect('[data-dimension-label]');
     return {
-      loaf: { top: loaf.top + scrollY, bottom: loaf.bottom + scrollY, left: loaf.left, right: loaf.right, height: loaf.height },
-      note: { top: note.top + scrollY, bottom: note.bottom + scrollY, left: note.left, right: note.right },
+      loaf: {
+        top: loaf.top + scrollY,
+        bottom: loaf.bottom + scrollY,
+        left: loaf.left,
+        right: loaf.right,
+        height: loaf.height,
+      },
+      note: {
+        top: note.top + scrollY,
+        bottom: note.bottom + scrollY,
+        left: note.left,
+        right: note.right,
+      },
       cta: { right: cta.right },
       label: { top: label.top + scrollY },
     };
   });
-  expect(geometry.loaf.height).toBeLessThanOrEqual(0.6 * 390);
+  expect(geometry.loaf.height).toBeLessThanOrEqual(PHOTO_MAX_VH * viewportHeight(page));
   const overlapsLoaf =
     geometry.note.bottom > geometry.loaf.top + 4 &&
     geometry.note.top < geometry.loaf.bottom &&
@@ -110,8 +129,11 @@ test('landscape: home loaf is capped by height and the note text clears the loaf
 test('landscape: recipe hero photo is at most 52vh tall', async ({ page }) => {
   await page.goto(BR01);
   await page.evaluate(() => document.fonts.ready);
-  const height = await page.locator('.recipe-hero__img').first().evaluate((el) => el.getBoundingClientRect().height);
-  expect(height).toBeLessThanOrEqual(0.52 * 390 + 1);
+  const height = await page
+    .locator('.recipe-hero__img')
+    .first()
+    .evaluate((el) => el.getBoundingClientRect().height);
+  expect(height).toBeLessThanOrEqual(HERO_MAX_VH * viewportHeight(page) + 1);
 });
 
 // B-053: wordmark, intro text and CTA, plus the top of the loaf, are on the first screen.
@@ -130,10 +152,10 @@ test('landscape: home first screen shows the CTA and the top of the loaf', async
       wordmark: rect('.home-wordmark'),
     };
   });
-  expect(boxes.wordmark.top).toBeLessThan(390);
-  expect(boxes.lead.bottom).toBeLessThanOrEqual(390);
-  expect(boxes.cta.bottom).toBeLessThanOrEqual(390);
-  expect(boxes.loaf.top).toBeLessThan(390 - 60);
+  expect(boxes.wordmark.top).toBeLessThan(viewportHeight(page));
+  expect(boxes.lead.bottom).toBeLessThanOrEqual(viewportHeight(page));
+  expect(boxes.cta.bottom).toBeLessThanOrEqual(viewportHeight(page));
+  expect(boxes.loaf.top).toBeLessThan(viewportHeight(page) - LOAF_PEEK_PX);
 });
 
 // B-054: the expanded row photo stays small in landscape.
@@ -143,22 +165,29 @@ test('landscape: the active row photo is at most 0.6 x the viewport height', asy
   const row = page.locator('.recipe-row').first();
   await row.scrollIntoViewIfNeeded();
   await row.evaluate((el) => el.setAttribute('data-active', ''));
-  await page.waitForTimeout(600);
-  const height = await row.locator('.recipe-row__img').evaluate((el) => el.getBoundingClientRect().height);
+  await settleAnimations(page);
+  const height = await row
+    .locator('.recipe-row__img')
+    .evaluate((el) => el.getBoundingClientRect().height);
   expect(height).toBeGreaterThan(40);
-  expect(height).toBeLessThanOrEqual(0.6 * 390);
+  expect(height).toBeLessThanOrEqual(PHOTO_MAX_VH * viewportHeight(page));
 });
 
 // B-055: starter jar and 404 loaf respect the viewport height.
 test('landscape: starter jar and 404 loaf are capped by height', async ({ page }) => {
   await page.goto(`${basePath()}starter/`);
   await page.evaluate(() => document.fonts.ready);
-  const jar = await page.locator('.starter-jar__art').first().evaluate((el) => el.getBoundingClientRect().height);
-  expect(jar).toBeLessThanOrEqual(0.7 * 390);
+  const jar = await page
+    .locator('.starter-jar__art')
+    .first()
+    .evaluate((el) => el.getBoundingClientRect().height);
+  expect(jar).toBeLessThanOrEqual(JAR_MAX_VH * viewportHeight(page));
   await page.goto(`${basePath()}404.html`);
   await page.evaluate(() => document.fonts.ready);
-  const loaf = await page.locator('.not-found__loaf').evaluate((el) => el.getBoundingClientRect().height);
-  expect(loaf).toBeLessThanOrEqual(0.6 * 390);
+  const loaf = await page
+    .locator('.not-found__loaf')
+    .evaluate((el) => el.getBoundingClientRect().height);
+  expect(loaf).toBeLessThanOrEqual(PHOTO_MAX_VH * viewportHeight(page));
 });
 
 // B-061/B-064: every short touch landscape viewport (not only >= 768px wide) gets
@@ -173,7 +202,7 @@ for (const size of SMALL_LANDSCAPES) {
   test(`landscape ${size.width}x${size.height}: home, row photo, starter jar and 404 fit`, async ({
     page,
   }) => {
-    const vh = size.height;
+    const vh = size.height; // this test sets its own viewport
     await page.setViewportSize(size);
     await page.goto(basePath());
     await page.evaluate(() => document.fonts.ready);
@@ -183,13 +212,18 @@ for (const size of SMALL_LANDSCAPES) {
     const row = page.locator('.recipe-row').first();
     await row.scrollIntoViewIfNeeded();
     await row.evaluate((el) => el.setAttribute('data-active', ''));
-    await page.waitForTimeout(600);
-    const photo = await row.locator('.recipe-row__img').evaluate((el) => el.getBoundingClientRect().height);
-    expect(photo).toBeLessThanOrEqual(0.6 * vh);
+    await settleAnimations(page);
+    const photo = await row
+      .locator('.recipe-row__img')
+      .evaluate((el) => el.getBoundingClientRect().height);
+    expect(photo).toBeLessThanOrEqual(PHOTO_MAX_VH * vh);
 
     await page.goto(`${basePath()}starter/`);
     await page.evaluate(() => document.fonts.ready);
-    const jar = await page.locator('.starter-jar__art').first().evaluate((el) => el.getBoundingClientRect().height);
+    const jar = await page
+      .locator('.starter-jar__art')
+      .first()
+      .evaluate((el) => el.getBoundingClientRect().height);
     expect(jar).toBeLessThanOrEqual(vh);
 
     await page.goto(`${basePath()}404.html`);
@@ -199,7 +233,10 @@ for (const size of SMALL_LANDSCAPES) {
 
     await page.goto(BR01);
     await page.evaluate(() => document.fonts.ready);
-    const hero = await page.locator('.recipe-hero__img').first().evaluate((el) => el.getBoundingClientRect().height);
-    expect(hero).toBeLessThanOrEqual(0.6 * vh);
+    const hero = await page
+      .locator('.recipe-hero__img')
+      .first()
+      .evaluate((el) => el.getBoundingClientRect().height);
+    expect(hero).toBeLessThanOrEqual(PHOTO_MAX_VH * vh);
   });
 }

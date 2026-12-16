@@ -54,15 +54,17 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
 
 <section class:list={['parts-list', 'mm-paper', extraClass]} aria-labelledby={titleId}>
   {hideTitle ? (
-    <h2 id={titleId} class="visually-hidden">Stückliste</h2>
+    <h2 id={titleId} class="visually-hidden">
+      Stückliste
+    </h2>
   ) : (
     <div class="parts-list__head">
-      <h2 id={titleId} class="parts-list__title">Stückliste</h2>
-      <span
-        class="parts-list__yield"
-        data-yield
-        data-yield-label={yieldLabel}
-      >{formatYield(1, yieldLabel)}</span>
+      <h2 id={titleId} class="parts-list__title">
+        Stückliste
+      </h2>
+      <span class="parts-list__yield" data-yield data-yield-label={yieldLabel}>
+        {formatYield(1, yieldLabel)}
+      </span>
     </div>
   )}
 

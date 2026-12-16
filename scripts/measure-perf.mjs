@@ -13,7 +13,13 @@ const ROUTES = ['/', '/rezepte/br-01-weizenbrot/'];
 const OBSERVE_MS = 5000;
 const RUNS = 3;
 
-const TYPE_BY_RESOURCE = { script: 'js', stylesheet: 'css', font: 'fonts', image: 'images', document: 'html' };
+const TYPE_BY_RESOURCE = {
+  script: 'js',
+  stylesheet: 'css',
+  font: 'fonts',
+  image: 'images',
+  document: 'html',
+};
 
 const OBSERVERS = `
   window.__perf = { lcp: 0, tbt: 0, cls: 0, longTasks: [] };
@@ -85,5 +91,7 @@ for (const route of ROUTES) {
       ` | total ${kb(sum(last))}`,
   );
   console.log('long tasks (ms, run 1):', runs[0].perf.longTasks.join(', ') || 'none');
-  if (process.env.PERF_FILES) for (const f of last.files) console.log(`  ${f.type.padEnd(6)} ${kb(f.wire).padStart(7)}  ${f.url}`);
+  if (process.env.PERF_FILES)
+    for (const f of last.files)
+      console.log(`  ${f.type.padEnd(6)} ${kb(f.wire).padStart(7)}  ${f.url}`);
 }

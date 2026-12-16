@@ -205,7 +205,14 @@ test.describe('mobile bar and sheet', () => {
     const visibleTitles = await page
       .locator(`${SHEET} :text-is("Stückliste")`)
       .evaluateAll(
-        (nodes) => nodes.filter((node) => (node as HTMLElement).offsetParent !== null && node.getBoundingClientRect().width > 2 && !node.closest('.visually-hidden') && !node.classList.contains('visually-hidden')).length,
+        (nodes) =>
+          nodes.filter(
+            (node) =>
+              (node as HTMLElement).offsetParent !== null &&
+              node.getBoundingClientRect().width > 2 &&
+              !node.closest('.visually-hidden') &&
+              !node.classList.contains('visually-hidden'),
+          ).length,
       );
     expect(visibleTitles).toBe(1);
     await expect(page.locator(`${SHEET} [data-yield]`)).toHaveText('1 laib');

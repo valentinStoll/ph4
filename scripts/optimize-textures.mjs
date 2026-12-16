@@ -9,4 +9,6 @@ const dir = new URL('../public/assets/', import.meta.url).pathname;
 for (const name of ['concrete-a', 'concrete-b']) {
   await sharp(`${dir}${name}.jpg`).avif({ quality: 50, effort: 4 }).toFile(`${dir}${name}.avif`);
 }
-await sharp(`${dir}stipple-sprite.png`).webp({ lossless: true, effort: 6 }).toFile(`${dir}stipple-sprite.webp`);
+await sharp(`${dir}stipple-sprite.png`)
+  .webp({ lossless: true, effort: 6 })
+  .toFile(`${dir}stipple-sprite.webp`);

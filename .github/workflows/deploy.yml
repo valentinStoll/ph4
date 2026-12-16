@@ -51,6 +51,7 @@ jobs:
           VAR_BASE: ${{ vars.PH4_BASE }}
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
+        shell: bash
         run: |
           # A user/organisation site (<owner>.github.io) lives at the root.
           default_base="/${REPO}/"
@@ -83,6 +84,11 @@ jobs:
       - run: npm run test:content
 
       - run: npm run build
+
+      # The built /test/ pages are dev tooling (Playwright, shoot --include-test) and
+      # grade-sprite.jpg is used only by them: neither is published.
+      - name: Strip test pages from the artifact
+        run: rm -r dist/test dist/assets/grade-sprite.jpg
 
       - uses: actions/upload-pages-artifact@v3
         with:

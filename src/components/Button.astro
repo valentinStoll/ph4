@@ -28,7 +28,14 @@ const {
   ...rest
 } = Astro.props;
 
-const classList = ['button', `button--${variant}`, `button--${size}`, 'viewfinder', touchTarget && 'button--touch', extraClass];
+const classList = [
+  'button',
+  `button--${variant}`,
+  `button--${size}`,
+  'viewfinder',
+  touchTarget && 'button--touch',
+  extraClass,
+];
 ---
 
 {href ? (

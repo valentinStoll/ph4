@@ -80,7 +80,10 @@ test('footer links resolve to the legal pages', async ({ page }) => {
     ['datenschutz', `${BASE}datenschutz/`, 'Datenschutz'],
   ]) {
     await page.goto(BASE);
-    await page.getByRole('navigation', { name: 'Rechtliches und Quellcode' }).getByRole('link', { name }).click();
+    await page
+      .getByRole('navigation', { name: 'Rechtliches und Quellcode' })
+      .getByRole('link', { name })
+      .click();
     await expect(page).toHaveURL(new RegExp(`${path}$`));
     await expect(page.locator('h1')).toContainText(h1);
   }

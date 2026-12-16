@@ -40,11 +40,12 @@ function reveal(element: HTMLElement): PageInitCleanup | void {
   }
   const onEnd = (event: AnimationEvent) => {
     if (event.animationName !== FINAL_ANIMATION) return;
-    element.removeEventListener('animationend', onEnd);
+    listeners.abort();
     markDone(element);
   };
-  element.addEventListener('animationend', onEnd);
-  return () => element.removeEventListener('animationend', onEnd);
+  const listeners = new AbortController();
+  element.addEventListener('animationend', onEnd, { signal: listeners.signal });
+  return () => listeners.abort();
 }
 
 /** Cleanups of reveals started by the observer, per element. */

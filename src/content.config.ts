@@ -45,7 +45,10 @@ const variantSchema = z.object({
 const DURATION_PATTERN = /^(über nacht|(ca\. )?\d+(,\d+)?(–\d+(,\d+)?)? (min|h))$/;
 const durationSchema = z
   .string()
-  .regex(DURATION_PATTERN, 'duration must look like "45 min", "3–4 h", "1–1,5 h" (quote values with a comma)');
+  .regex(
+    DURATION_PATTERN,
+    'duration must look like "45 min", "3–4 h", "1–1,5 h" (quote values with a comma)',
+  );
 
 const stepSchema = z.object({
   phase: z.string().min(1),

@@ -4,7 +4,8 @@ import { basePath } from '../scripts/serve-dist.mjs';
 import { FONT_FACES, assertFontsLoaded } from '../scripts/font-check.mjs';
 import { splitRingedValues, toSheetLines } from '../src/lib/pdfLines';
 import { PDF_SIZE_MARKER, pdfMetaText } from '../src/lib/pdfAssets';
-import { matchPdfAsset } from '../scripts/dev-pdf.mjs';
+import { PREVIEW_WIDTH, matchPdfAsset } from '../scripts/dev-pdf.mjs';
+import { PDF_PREVIEW } from '../src/config';
 
 const slugs = readdirSync('dist/rezepte', { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
@@ -25,6 +26,11 @@ test.describe('PDF files', () => {
 });
 
 test.describe('PDF content helpers', () => {
+  test('dev preview width equals PDF_PREVIEW.width', ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
+    expect(PREVIEW_WIDTH).toBe(PDF_PREVIEW.width);
+  });
+
   test('rings only the first percentage value; groups dayparts', () => {
     const lines = toSheetLines([
       { part: 'mittags', text: 'stockgare bis +50 % (4–5 h)' },

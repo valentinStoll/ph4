@@ -11,8 +11,11 @@
 
 /** Media query for users who asked for less motion. */
 export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-/** Mobile layout: narrow viewports and short touch viewports (phone landscape). Keep in sync with the CSS media queries. */
+/** Mobile layout: narrow viewports and short touch viewports (phone landscape). Keep in sync with the CSS media queries (tests/media-query-sync.spec.ts). */
 export const MOBILE_QUERY = '(max-width: 767px), (pointer: coarse) and (max-height: 500px)';
+/** Short touch viewports in landscape (phones). Keep in sync with the CSS media queries (tests/media-query-sync.spec.ts). */
+export const SHORT_TOUCH_LANDSCAPE_QUERY =
+  '(pointer: coarse) and (max-height: 500px) and (orientation: landscape)';
 export type PageInitCleanup = () => void;
 
 const registeredSelectors = new Set<string>();
