@@ -2,7 +2,7 @@
 /**
  * Horizontal schedule drawing (desktop ≥ 768px, Zeit-Runde5): notes above
  * the bar, segments with chips and hand-step ticks, "genießen" at the end,
- * day labels and dayparts / example clock times below. aria-hidden; the
+ * example clock times and day labels below. aria-hidden; the
  * figure in ScheduleBar carries the text alternative.
  */
 import type { ScheduleView } from '../lib/schedule';
@@ -49,28 +49,20 @@ const { view } = Astro.props;
     ))}
   </div>
   <div class="schedule__end sh__end">genießen</div>
+  <div class="sh__clock">
+    {view.clockLabels.map((label) => (
+      <span class="sh__mark" style={`left: ${label.offset}`}>
+        <span class="sh__mark-tick" />
+        <span class="schedule__clock-label">{label.clock}</span>
+      </span>
+    ))}
+  </div>
   <div class="sh__days">
     {view.dayBands.map((band) => (
       <div class="sh__day" style={`left: ${band.offset}; width: ${band.length}`}>
         {band.label && <span class="schedule__day-label">{band.label}</span>}
       </div>
     ))}
-  </div>
-  <div class="sh__parts">
-    <div class="schedule__dayparts">
-      {view.daypartBands.map((band) => (
-        <div class="sh__part" style={`left: ${band.offset}; width: ${band.length}`}>
-          {band.label && <span class="schedule__part-label">{band.label}</span>}
-        </div>
-      ))}
-    </div>
-    <div class="schedule__clock">
-      {view.clockLabels.map((label) => (
-        <span class="sh__mark schedule__clock-label" style={`left: ${label.offset}`}>
-          {label.clock}
-        </span>
-      ))}
-    </div>
   </div>
 </div>
 
@@ -149,10 +141,37 @@ const { view } = Astro.props;
     padding: 0 10px;
   }
 
+  /* Example clock times: each label is centred under its own small tick. */
+  .sh__clock {
+    position: relative;
+    height: 28px;
+    margin-top: 6px;
+  }
+
+  .sh__mark {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(-50%);
+  }
+
+  .sh__mark-tick {
+    width: 1px;
+    height: 7px;
+    background: var(--ink);
+  }
+
+  .sh__mark .schedule__clock-label {
+    margin-top: 2px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
   .sh__days {
     position: relative;
     height: 16px;
-    margin-top: 12px;
   }
 
   .sh__day {
@@ -162,29 +181,5 @@ const { view } = Astro.props;
     padding-left: 6px;
     font-size: 10px;
     line-height: 1.6;
-  }
-
-  .sh__parts {
-    position: relative;
-    height: 14px;
-    margin-top: 4px;
-  }
-
-  .sh__part {
-    position: absolute;
-    top: 0;
-    border-left: 1px dotted var(--muted);
-    padding-left: 4px;
-    font-size: 9px;
-    line-height: 1.5;
-    overflow: hidden;
-  }
-
-  .sh__mark {
-    position: absolute;
-    top: 0;
-    transform: translateX(-50%);
-    font-size: 9px;
-    line-height: 1.5;
   }
 </style>

@@ -58,7 +58,7 @@ export interface ScheduleInput {
   notes: { at: number; text: string; row: number; align: 'left' | 'right' }[];
 }
 
-/** Parts of the day shorter than this stay unlabeled (SPEC §6: "~2.5h"). */
+/** Day bands shorter than this stay unlabeled (SPEC §6: "~2.5h"). */
 export const MIN_LABELED_PART_HOURS = 2.5;
 /**
  * Segments shorter than this get no chip (Zeit-Runde5: 2 h segments carry a
@@ -67,19 +67,6 @@ export const MIN_LABELED_PART_HOURS = 2.5;
 export const MIN_CHIP_HOURS = 2;
 /** Example clock marks every three hours (Zeit-Runde5 "Beispiel"). */
 export const CLOCK_MARK_STEP_HOURS = 3;
-
-/**
- * Start hour (on the 24h clock) of each daypart, in order through the day.
- * Derived from the mockups: nachts 22–6, morgens 6–11, mittags 11–14,
- * nachmittags 14–18, abends 18–22.
- */
-const DAYPART_STARTS: { hour: number; label: Daypart }[] = [
-  { hour: 6, label: 'morgens' },
-  { hour: 11, label: 'mittags' },
-  { hour: 14, label: 'nachmittags' },
-  { hour: 18, label: 'abends' },
-  { hour: 22, label: 'nachts' },
-];
 
 /** A labelled stretch of the axis, in schedule hours. */
 export interface AxisBand {
@@ -201,35 +188,28 @@ export function dayBands(schedule: ScheduleInput): AxisBand[] {
   );
 }
 
-/** Daypart of a clock time (hours since midnight of any day). */
-export function daypartAt(clockHours: number): Daypart {
-  const hourOfDay = ((clockHours % 24) + 24) % 24;
-  let current = DAYPART_STARTS[DAYPART_STARTS.length - 1].label; // nachts before 6
-  for (const part of DAYPART_STARTS) {
-    if (hourOfDay >= part.hour) current = part.label;
-  }
-  return current;
-}
+/**
+ * Marks closer to the start label than this share of the span are dropped
+ * (≈ 40px on the narrowest desktop bar, more on the vertical one).
+ */
+export const MIN_CLOCK_MARK_GAP = 0.07;
 
-/** Daypart bands (morgens … nachts); short ones stay unlabeled. */
-export function daypartBands(schedule: ScheduleInput): AxisBand[] {
-  return bandsAtClockBoundaries(
-    schedule,
-    DAYPART_STARTS.map((part) => part.hour),
-    daypartAt,
-    MIN_LABELED_PART_HOURS,
-  );
-}
-
-/** Example clock marks at every full 3rd hour of the day inside the span. */
+/**
+ * Example clock marks (always shown): the start time first, then every full
+ * 3rd hour of the day inside the span, except marks that would crowd the
+ * start label.
+ */
 export function clockMarks(schedule: ScheduleInput): { at: number; clock: string }[] {
   const { start, end } = scheduleSpan(schedule);
   if (end <= start) return [];
   const offset = startClockHours(schedule);
-  const marks: { at: number; clock: string }[] = [];
+  const marks = [{ at: start, clock: formatClock(start + offset) }];
   const first = Math.ceil((start + offset) / CLOCK_MARK_STEP_HOURS) * CLOCK_MARK_STEP_HOURS;
   for (let clockHours = first; clockHours - offset <= end; clockHours += CLOCK_MARK_STEP_HOURS) {
-    marks.push({ at: clockHours - offset, clock: formatClock(clockHours) });
+    const at = clockHours - offset;
+    if ((at - start) / (end - start) >= MIN_CLOCK_MARK_GAP) {
+      marks.push({ at, clock: formatClock(clockHours) });
+    }
   }
   return marks;
 }
@@ -274,7 +254,6 @@ export interface ScheduleView {
   /** Hand-step ticks as axis offsets. */
   ticks: string[];
   dayBands: ScheduleBandView[];
-  daypartBands: ScheduleBandView[];
   clockLabels: { offset: string; clock: string }[];
   /** Horizontal notes, positioned at their hour on the axis. */
   horizontalNotes: { text: string; row: number; align: 'left' | 'right'; offset: string }[];
@@ -320,7 +299,6 @@ export function buildScheduleView(schedule: ScheduleInput): ScheduleView {
     chipSegments: segments.filter((segment) => segment.hasChip),
     ticks: schedule.ticks.map((tick) => toAxisPercent(schedule, tick)),
     dayBands: dayBands(schedule).map(toBandView),
-    daypartBands: daypartBands(schedule).map(toBandView),
     clockLabels: clockMarks(schedule).map((mark) => ({
       offset: toAxisPercent(schedule, mark.at),
       clock: mark.clock,

@@ -22,7 +22,6 @@ import PartsSheet from '../../components/PartsSheet.astro';
 import TitleBlock from '../../components/TitleBlock.astro';
 import WorkPlan from '../../components/WorkPlan.astro';
 import ScheduleBar from '../../components/ScheduleBar.astro';
-import ScheduleClockToggle from '../../components/ScheduleClockToggle.astro';
 import RecipeFaq from '../../components/RecipeFaq.astro';
 import { PARTS_LIST_MOBILE_MODE } from '../../config';
 import { getSortedRecipes, type RecipeEntry } from '../../lib/recipes';
@@ -140,7 +139,10 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
             decoding="async"
             class="recipe-aside__crumb-img"
           />
-          <figcaption class="recipe-aside__caption">{SITE_NOTES.crumbCaption}</figcaption>
+          <figcaption class="recipe-aside__caption">
+            <span class="recipe-aside__caption-label">detail a</span>
+            <span class="recipe-aside__caption-text">krume · {recipe.title}</span>
+          </figcaption>
         </figure>
       </aside>
 
@@ -157,7 +159,6 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
         <SectionHeading id="zeitplan">Beispiel-Zeitplan</SectionHeading>
         <span class="recipe-schedule__hint">{SITE_NOTES.scheduleCaption}</span>
       </div>
-      <ScheduleClockToggle />
       <div class="recipe-schedule__bars">
         {recipe.plans.map((plan) => (
           <ScheduleBar plan={plan} hidden={plan.id !== defaultPlan.id} />
@@ -233,15 +234,45 @@ const pdfHref = withBase(`/pdf/${slug}.pdf`);
     gap: 20px;
   }
 
+  /* Crumb photo framed like the Stückliste/Schriftfeld: 2px ink frame, paper
+   * ground, caption bar with a black label cell, rules 2px ink. */
   .recipe-aside__crumb {
     margin-top: 8px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .recipe-aside__crumb :global(.recipe-aside__crumb-img) {
+    display: block;
   }
 
   .recipe-aside__caption {
-    margin-top: 8px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: stretch;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .recipe-aside__caption-label {
+    padding: 8px 12px;
+    border-right: var(--rule) solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 16px;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .recipe-aside__caption-text {
+    align-self: center;
+    padding: 6px 12px;
     font-family: var(--font-mono);
     font-size: 10px;
     line-height: 1.6;
+    text-transform: lowercase;
   }
 
   .recipe-work :global(.recipe-work__heading) {

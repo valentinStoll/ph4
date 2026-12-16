@@ -7,11 +7,10 @@
  * Zeit-Mobil2). Screen readers get a visually hidden list instead of the
  * drawing. Shared styles: ScheduleBar.css.
  *
- * Contract for the recipe page (plan toggle) and ScheduleClockToggle:
- * - root `[data-schedule]` with `data-plan="<plan id>"`; switch plans by
- *   toggling the `hidden` attribute (prop `hidden` sets the initial state);
- * - `data-clock="off" | "example"` on the root picks dayparts or example
- *   clock times (ScheduleClockToggle sets it on every `[data-schedule]`).
+ * Contract for the recipe page (plan toggle): root `[data-schedule]` with
+ * `data-plan="<plan id>"`; switch plans by toggling the `hidden` attribute
+ * (prop `hidden` sets the initial state). Example clock times are always
+ * drawn below the bar, there is no clock toggle.
  */
 import type { RecipePlan } from '../lib/recipes';
 import { buildScheduleView, exampleTimeAt, scheduleSpan } from '../lib/schedule';
@@ -46,7 +45,6 @@ const captionId = `schedule-${plan.id}-caption`;
     class="schedule"
     data-schedule
     data-plan={plan.id}
-    data-clock="off"
     hidden={hidden}
     aria-labelledby={captionId}
   >

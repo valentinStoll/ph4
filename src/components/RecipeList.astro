@@ -7,7 +7,9 @@
  *
  * - Desktop: hover or keyboard focus turns the name accent, shows viewfinder
  *   corners around the name and a graded photo (4:3, 280px, rotated −2°,
- *   2px ink outline). CSS only.
+ *   2px ink outline). The photo sits 24px after the end of the name (it is
+ *   positioned against the shrink-wrapped name cell), pulled back to the
+ *   row's right edge when there is no room. CSS only.
  * - Mobile (≤767px): the row crossing the vertical centre of the viewport
  *   gets `data-active` (small IntersectionObserver script) and expands its
  *   photo below the name.
@@ -36,26 +38,26 @@ const { recipes } = Astro.props;
           <span class="recipe-row__code">{data.code}</span>
           <span class="recipe-row__name-cell">
             <span class="recipe-row__name viewfinder">{data.title}</span>
+            <span class="recipe-row__photo" aria-hidden="true">
+              <span class="recipe-row__photo-frame">
+                <Picture
+                  src={resolvePhoto(data.photos.loaf)}
+                  formats={['avif', 'webp']}
+                  widths={[280, 560, 720]}
+                  sizes="(max-width: 767px) calc(100vw - 36px), 280px"
+                  width={280}
+                  height={210}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  class="recipe-row__img"
+                />
+              </span>
+            </span>
           </span>
           <span class="recipe-row__meta">
             <span class="recipe-row__plan">{plan.label}</span>
             <span class="recipe-row__duration">{plan.duration}</span>
-          </span>
-          <span class="recipe-row__photo" aria-hidden="true">
-            <span class="recipe-row__photo-frame">
-              <Picture
-                src={resolvePhoto(data.photos.loaf)}
-                formats={['avif', 'webp']}
-                widths={[280, 560, 720]}
-                sizes="(max-width: 767px) calc(100vw - 36px), 280px"
-                width={280}
-                height={210}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                class="recipe-row__img"
-              />
-            </span>
           </span>
         </a>
       </li>
@@ -160,6 +162,8 @@ const { recipes } = Astro.props;
 
   /* Final-Start row: 110px code, name, 200px meta. */
   .recipe-row {
+    --name-size: clamp(84px, 9.5vw, 136px);
+    container-type: inline-size;
     display: grid;
     grid-template-columns: 110px minmax(0, 1fr) 200px;
     align-items: center;
@@ -182,13 +186,21 @@ const { recipes } = Astro.props;
     white-space: nowrap;
   }
 
+  /* Shrink-wraps the name so the photo can anchor to its end. */
+  .recipe-row__name-cell {
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+  }
+
   .recipe-row__name {
     --vf-size: 16px;
     --vf-offset: 10px;
     display: inline-block;
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: clamp(84px, 9.5vw, 136px);
+    font-size: var(--name-size);
     line-height: 0.82;
     text-transform: uppercase;
     transition: color var(--dur-fast);
@@ -208,14 +220,32 @@ const { recipes } = Astro.props;
     white-space: nowrap;
   }
 
-  /* Desktop preview photo: floats over the rows, left of the meta column. */
+  @media (min-width: 768px) {
+    .recipe-row__meta {
+      transition: opacity 0.25s;
+    }
+
+    .recipe-row:focus-visible .recipe-row__meta {
+      opacity: 0;
+    }
+  }
+
+  /* Desktop preview photo: starts 24px after the end of the name and is as
+     tall as its own row (name line box + 12px, 4:3), so it never reaches the
+     neighbouring rows' names. If it would leave the row (cell starts at
+     110px), it is pulled back to the row's right edge, which it may overshoot
+     by --photo-bleed (into the page margin) so even the longest name keeps its
+     gap. Its own row's plan/duration fades out while it is shown. */
   .recipe-row__photo {
+    --photo-height: calc(var(--name-size) * 0.82 + 12px);
+    --photo-width: calc(var(--photo-height) * 4 / 3);
+    --photo-bleed: 24px;
     position: absolute;
-    right: 230px;
-    top: 50%;
+    left: min(calc(100% + 24px), calc(100cqw + var(--photo-bleed) - 110px - var(--photo-width)));
+    top: -8px;
     z-index: 2;
-    width: 280px;
-    margin-top: -105px;
+    width: var(--photo-width);
+    height: var(--photo-height);
     pointer-events: none;
     opacity: 0;
     transform: translateY(8px) rotate(-2deg);
@@ -226,13 +256,13 @@ const { recipes } = Astro.props;
 
   .recipe-row__photo-frame {
     display: block;
+    height: 100%;
   }
 
   .recipe-row__photo :global(.recipe-row__img) {
     display: block;
     width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
+    height: 100%;
     object-fit: cover;
     outline: var(--rule) solid var(--ink);
   }
@@ -263,6 +293,10 @@ const { recipes } = Astro.props;
     .recipe-row:hover .recipe-row__name::after {
       opacity: 1;
       transform: none;
+    }
+
+    .recipe-row:hover .recipe-row__meta {
+      opacity: 0;
     }
 
     .recipe-row:hover .recipe-row__photo {
@@ -304,12 +338,15 @@ const { recipes } = Astro.props;
       content: ' · ';
     }
 
+    /* The cell dissolves: name and photo become grid items of the row. */
     .recipe-row__name-cell {
-      grid-area: name;
-      margin-top: 6px;
+      display: contents;
     }
 
     .recipe-row__name {
+      grid-area: name;
+      justify-self: start;
+      margin-top: 6px;
       --vf-size: 12px;
       --vf-offset: 8px;
       font-size: 52px;
@@ -322,6 +359,7 @@ const { recipes } = Astro.props;
       display: grid;
       grid-template-rows: 0fr;
       width: auto;
+      height: auto;
       margin-top: 0;
       transform: none;
       transition:
@@ -331,11 +369,14 @@ const { recipes } = Astro.props;
     }
 
     .recipe-row__photo-frame {
+      height: auto;
       min-height: 0;
       overflow: hidden;
     }
 
     .recipe-row__photo :global(.recipe-row__img) {
+      height: auto;
+      aspect-ratio: 4 / 3;
       outline: none;
     }
 

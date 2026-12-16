@@ -1,7 +1,7 @@
 ---
 /**
- * Vertical schedule drawing (mobile < 768px, Zeit-Mobil2): dayparts / example
- * clock times, the bar with ticks, chips beside it and the notes in a column
+ * Vertical schedule drawing (mobile < 768px, Zeit-Mobil2): example clock times,
+ * the bar with ticks, chips beside it and the notes in a column
  * (each note reserves the space down to the next one, so long notes push
  * later ones down instead of overlapping). aria-hidden; the figure in
  * ScheduleBar carries the text alternative.
@@ -19,20 +19,12 @@ const { view } = Astro.props;
 <div class="schedule__vertical" aria-hidden="true">
   <div class="sv__grid">
     <div class="sv__axis">
-      <div class="schedule__dayparts">
-        {view.daypartBands.map((band) => (
-          <div class="sv__part" style={`top: ${band.offset}; height: ${band.length}`}>
-            {band.label && <span class="schedule__part-label">{band.label}</span>}
-          </div>
-        ))}
-      </div>
-      <div class="schedule__clock">
-        {view.clockLabels.map((label) => (
-          <span class="sv__mark schedule__clock-label" style={`top: ${label.offset}`}>
-            {label.clock}
-          </span>
-        ))}
-      </div>
+      {view.clockLabels.map((label) => (
+        <span class="sv__mark" style={`top: ${label.offset}`}>
+          <span class="schedule__clock-label">{label.clock}</span>
+          <span class="sv__mark-tick" />
+        </span>
+      ))}
     </div>
     <div class="sv__bar schedule__bar">
       {view.segments.map((segment) => (
@@ -85,30 +77,32 @@ const { view } = Astro.props;
 
   .sv__axis,
   .sv__bar,
-  .sv__chips,
-  .schedule__dayparts,
-  .schedule__clock {
+  .sv__chips {
     position: relative;
     height: 100%;
   }
 
-  .sv__part {
-    position: absolute;
-    left: 0;
-    right: 0;
-    border-top: 1px dotted var(--muted);
-    padding-top: 2px;
-    font-size: 8px;
-    line-height: 1.5;
-    overflow: hidden;
-  }
-
+  /* Clock time right-aligned against its own tick, centred on the hour. */
   .sv__mark {
     position: absolute;
     left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
     transform: translateY(-50%);
-    font-size: 9px;
+  }
+
+  .sv__mark .schedule__clock-label {
+    font-size: 10px;
     line-height: 1.5;
+  }
+
+  .sv__mark-tick {
+    width: 7px;
+    height: 1px;
+    background: var(--ink);
   }
 
   .sv__segment {

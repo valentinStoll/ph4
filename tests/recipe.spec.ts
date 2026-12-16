@@ -141,13 +141,13 @@ test.describe('BR-01', () => {
     await expect(oneDay).toHaveAttribute('aria-pressed', 'true');
     await expect(overnight).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText(
-      'An einem Tag · ca. 12 h · 1 laib',
+      'An einem Tag · ca. 13 h · 1 laib',
     );
     await expect(page.locator('.work-plan__table[data-plan="tag"]')).toBeVisible();
     await expect(page.locator('.work-plan__table[data-plan="nacht"]')).toBeHidden();
     await expect(page.locator('[data-schedule][data-plan="tag"]')).toBeVisible();
     await expect(page.locator('[data-schedule][data-plan="nacht"]')).toBeHidden();
-    await expect(page.locator('.title-block')).toContainText('ca. 12 h');
+    await expect(page.locator('.title-block')).toContainText('ca. 13 h');
     // Amounts do not depend on the plan.
     const [ingredients] = [...ingredientsByVariant(BR01).values()];
     expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, 1)));

@@ -2,8 +2,8 @@
 /**
  * Home intro (SPEC §4 item 2, Final-Start): short text and the starter CTA on
  * the left, the oven-spring loaf with dimension line and margin note on the
- * right. The loaf column is capped by the viewport height so wordmark, loaf
- * and CTA stay above the fold at 1512×860.
+ * right. The loaf column spans from the viewport centre to the right edge;
+ * wordmark, loaf and CTA stay above the fold at 1512×860.
  */
 import StarterButton from './StarterButton.astro';
 import OvenSpringLoaf from './OvenSpringLoaf.astro';
@@ -48,15 +48,20 @@ const { starter, starterHref } = Astro.props;
 </section>
 
 <style>
-  /* Intro: 5fr / 7fr, gap 48px, bottom-aligned. The loaf column is capped by
-   * the viewport height (loaf 34vh tall, sprite 900 × 581) so the loaf and
-   * its dimension line stay above the fold; the text column takes the rest. */
+  /* Intro: the loaf column is half the row, i.e. it starts at the horizontal
+   * centre of the viewport and is pinned right. The loaf is taller than the
+   * old 34vh cap, so the intro is pulled up by the extra height into the
+   * empty space right of the wordmark (the wordmark ends left of the centre);
+   * the CTA and the loaf's dimension line keep their place above the fold.
+   * Percent margins refer to the row width: loaf height = 50 % × 581/900. */
   .home-intro {
-    --loaf-column: min(calc((100% - var(--grid-gutter)) * 7 / 12), calc(34vh * 900 / 581));
+    --loaf-column: 50%;
+    --loaf-lift: max(0px, calc(50% * 581 / 900 - 34vh));
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--loaf-column);
     gap: var(--grid-gutter);
     align-items: end;
+    margin-top: calc(-1 * var(--loaf-lift));
     padding: clamp(16px, 2.8vh, 48px) 0 var(--space-2xl);
   }
 
@@ -86,6 +91,7 @@ const { starter, starterHref } = Astro.props;
 
   @media (max-width: 767px) {
     .home-intro {
+      --loaf-lift: 0px;
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-m);
       padding: 14px 0 0;

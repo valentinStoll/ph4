@@ -72,7 +72,7 @@ const hasVisual = Astro.slots.has('visual');
 
   /* Multi-line Display: line-height .9 keeps umlaut dots off the line above. */
   .page-hero :global(.page-hero__name) {
-    margin-top: 12px;
+    margin-top: 8px;
     font-family: var(--font-display);
     font-weight: 900;
     font-size: var(--hero-title-size);
@@ -87,6 +87,12 @@ const hasVisual = Astro.slots.has('visual');
     margin-top: var(--hero-subtitle-gap);
     font-size: 20px;
     line-height: 1.45;
+  }
+
+  /* Recipe hero: reserve a two-line subtitle (Valentin writes 1–2 lines) so
+     the heading does not jump when the text grows. */
+  .page-hero--visual .page-hero__subtitle {
+    min-height: calc(2 * 1.45em);
   }
 
   .page-hero__meta {
@@ -143,6 +149,7 @@ const hasVisual = Astro.slots.has('visual');
 
     .page-hero--visual .page-hero__subtitle {
       grid-area: subtitle;
+      min-height: 0;
       margin: 0 0 10px;
       font-size: 16px;
     }
@@ -153,6 +160,7 @@ const hasVisual = Astro.slots.has('visual');
     }
 
     .page-hero__subtitle {
+      min-height: 0;
       font-size: 16px;
     }
   }

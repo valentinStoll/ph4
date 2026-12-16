@@ -24,6 +24,13 @@ async function accentColor(page: Page): Promise<string> {
   });
 }
 
+interface Box {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 const photoOf = (row: Locator) => row.locator('.recipe-row__photo');
 const nameOf = (row: Locator) => row.locator('.recipe-row__name');
 
@@ -89,6 +96,60 @@ test('desktop: hover and focus show the photo and the accent name', async ({ pag
   expect(cornerOpacity).toBe('1');
   // No mobile active state on desktop.
   await expect(page.locator(`${ROW}[data-active]`)).toHaveCount(0);
+});
+
+test('desktop: the hover photo never covers any recipe name or its own row meta', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name.startsWith('mobile'), 'desktop and laptop only');
+  const rows = page.locator(ROW);
+  const count = await rows.count();
+  const intersects = (a: Box, b: Box) =>
+    a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+  for (let index = 0; index < count; index++) {
+    const row = rows.nth(index);
+    await row.hover();
+    await expect(photoOf(row)).toHaveCSS('opacity', '1');
+    await expect(row.locator('.recipe-row__meta')).toHaveCSS('opacity', '0');
+    // Settle the 0.35s rise before measuring; the box of the rotated image is
+    // slightly larger than the image (conservative).
+    await page.waitForTimeout(450);
+    const photo = (await row.locator('.recipe-row__img').boundingBox())!;
+    for (let other = 0; other < count; other++) {
+      const name = (await nameOf(rows.nth(other)).boundingBox())!;
+      expect(
+        intersects(photo, name),
+        `row ${index}: photo ${JSON.stringify(photo)} covers name of row ${other} ${JSON.stringify(name)}`,
+      ).toBe(false);
+    }
+    const ownName = (await nameOf(row).boundingBox())!;
+    // 24px gap (the rotated box is up to ~7px wider), or pulled back to the row edge.
+    if (photo.x >= ownName.x + ownName.width) {
+      expect(photo.x - (ownName.x + ownName.width)).toBeGreaterThanOrEqual(8);
+    }
+    const rowBox = (await row.boundingBox())!;
+    expect(photo.x + photo.width, `row ${index}: photo inside the row`).toBeLessThanOrEqual(
+      rowBox.x + rowBox.width + 24 + 8,
+    );
+    // Other rows keep their meta text visible.
+    for (let other = 0; other < count; other++) {
+      if (other !== index) {
+        await expect(rows.nth(other).locator('.recipe-row__meta')).toHaveCSS('opacity', '1');
+      }
+    }
+  }
+});
+
+test('desktop: the loaf column starts at the horizontal centre or right of it', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name.startsWith('mobile'), 'desktop and laptop only');
+  const loaf = (await page
+    .locator('[data-home-section="intro"] [data-oven-spring-loaf]')
+    .boundingBox())!;
+  const viewport = page.viewportSize()!;
+  expect(loaf.x).toBeGreaterThanOrEqual(viewport.width / 2 - 1);
+  expect(loaf.width).toBeGreaterThan(viewport.width * 0.4);
 });
 
 test('mobile: the row at the viewport centre is active and shows its photo', async ({

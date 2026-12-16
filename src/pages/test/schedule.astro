@@ -3,7 +3,6 @@
 // Not linked, noindex, out of the sitemap.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ScheduleBar from '../../components/ScheduleBar.astro';
-import ScheduleClockToggle from '../../components/ScheduleClockToggle.astro';
 import { getSortedRecipes } from '../../lib/recipes';
 
 const recipes = await getSortedRecipes();
@@ -14,7 +13,6 @@ const recipe = recipes.find((entry) => entry.data.code === 'BR-01') ?? recipes[0
   <div class="page check">
     <h1 class="t-display check__title">Zeitplan</h1>
     <p class="t-mono">interne prüfseite · {recipe.data.code} · alle pläne</p>
-    <ScheduleClockToggle />
     {recipe.data.plans.map((plan) => (
       <section class="check__plan" aria-labelledby={`plan-${plan.id}`}>
         <h2 id={`plan-${plan.id}`} class="t-mono check__label">

@@ -49,10 +49,39 @@ plans:
         - { at: 33, text: "einschneiden, ab in den ofen", row: 0, align: right }
   - id: tag
     label: An einem Tag
-    duration: ca. 12 h
-    steps:
-      - { phase: Morgens, text: "TODO(valentin)", duration: "" }
-    schedule: { start: { day: tag 1, clock: "07:00" }, segments: [], ticks: [], notes: [] }
+    duration: ca. 13 h
+    steps:  # ENTWURF: Annahmen von Claude, nicht von Valentin getestet (siehe progress.md)
+      - { phase: Morgens, text: "Entwurf: Starter füttern und bei Raumtemperatur stehen lassen, bis er verdoppelt ist.", duration: "3–4 h" }
+      - { phase: Morgens, text: "Entwurf: Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
+      - { phase: Mittags, text: "Entwurf: Starter und Salz einarbeiten.", duration: "10 min" }
+      - { phase: Mittags, text: "Entwurf: Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h", note: "geh nach dem teig, nicht nach der uhr" }
+      - { phase: Nachmittags, text: "Entwurf: Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
+      - { phase: Abends, text: "Entwurf: Stückgare im Gärkorb bei Raumtemperatur.", duration: "1–1,5 h" }
+      - { phase: Abends, text: "Entwurf: Topf bei 250 °C vorheizen, damit er heiß ist, wenn der Teig aus dem Kühlschrank kommt (Start noch während der Stückgare).", duration: "50 min" }
+      - { phase: Abends, text: "Entwurf: Gärkorb 20–30 min in den Kühlschrank stellen, dann lässt sich der Teig sauberer einschneiden.", duration: "20–30 min" }
+      - { phase: Abends, text: "Entwurf: Einschneiden, 20 min mit Deckel, 20–25 min ohne bei 230 °C.", duration: "40–45 min" }
+      - { phase: Abends, text: "Entwurf: Mindestens 2 h auskühlen lassen.", duration: "2 h" }
+    schedule:  # ENTWURF, Stunden ab Start (Starter füttern, 07:00)
+      start: { day: tag 1, clock: "07:00" }
+      segments:
+        - { from: 0, to: 3.5, kind: starter, label: starter, duration: 3–4 h }
+        - { from: 3.5, to: 4.5, kind: dough, label: autolyse, duration: 45 min }
+        - { from: 4.5, to: 9.5, kind: dough, label: stockgare, duration: 4–6 h }
+        - { from: 9.5, to: 10.25, kind: dough, label: formen, duration: 40 min }
+        - { from: 10.25, to: 11.75, kind: dough, label: stückgare, duration: 1–1,5 h }
+        - { from: 11.75, to: 12.25, kind: fridge, label: kühlen, duration: 20–30 min }
+        - { from: 12.25, to: 13, kind: oven, label: ofen, duration: 40–45 min }
+        - { from: 13, to: 15, kind: cool, label: auskühlen, duration: 2 h }
+      ticks: [0, 3.5, 4.5, 5.5, 6.5, 7.5, 9.5, 11.4, 11.75, 12.25]
+      notes:
+        - { at: 0, text: "starter füttern", row: 0, align: left }
+        - { at: 3.5, text: "mehl + wasser mischen", row: 1, align: left }
+        - { at: 4.5, text: "starter + salz rein", row: 0, align: left }
+        - { at: 5.5, text: "dehnen & falten", row: 2, align: left }
+        - { at: 9.5, text: "formen", row: 1, align: left }
+        - { at: 11.4, text: "ofen vorheizen", row: 1, align: left }
+        - { at: 11.75, text: "kurz kühlen", row: 2, align: left }
+        - { at: 12.25, text: "einschneiden, ab in den ofen", row: 0, align: right }
 faq:
   - { tag: ging schief, question: "TODO(valentin): Frage", answer: "TODO(valentin)" }
   - { tag: abkürzung, question: "TODO(valentin): Frage", answer: "TODO(valentin)" }

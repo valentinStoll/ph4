@@ -68,13 +68,64 @@ for (const planId of PLANS) {
     expectNoOverlap('chips', chips);
     expectNoOverlap('notes vs chips', notes, chips);
     expectNoOverlap('day labels', await visibleBoxes(root.locator('.schedule__day-label')));
-    expectNoOverlap('dayparts', await visibleBoxes(root.locator('.schedule__part-label')));
 
-    await root.evaluate((element) => ((element as HTMLElement).dataset.clock = 'example'));
-    expectNoOverlap('clock labels', await visibleBoxes(root.locator('.schedule__clock-label')));
+    const clocks = await visibleBoxes(root.locator('.schedule__clock-label'));
+    expect(clocks.length).toBeGreaterThan(2);
+    expectNoOverlap('clock labels', clocks);
+    expectNoOverlap('clock labels vs notes', clocks, notes);
+    expectNoOverlap('clock labels vs chips', clocks, chips);
+    expectNoOverlap(
+      'clock labels vs day labels',
+      clocks,
+      await visibleBoxes(root.locator('.schedule__day-label')),
+    );
   });
 
-  test(`plan ${planId}: fridge is the largest segment, genießen matches the bar`, async ({
+  test(`plan ${planId}: the start time leads and no label crowds it`, async ({ page }) => {
+    const root = page.locator(`figure[data-schedule][data-plan="${planId}"]`);
+    if ((await root.count()) === 0) return; // placeholder plan
+    const mobile = await isMobile(page);
+    const labels = await visibleBoxes(root.locator('.schedule__clock-label'));
+    await expect(root.locator('.schedule__clock-label:visible').first()).toHaveText(
+      planId === 'nacht' ? '21:00' : '07:00',
+    );
+    const centre = (box: Box) => (mobile ? box.y + box.height / 2 : box.x + box.width / 2);
+    for (const label of labels.slice(1)) {
+      expect(centre(label) - centre(labels[0])).toBeGreaterThanOrEqual(40);
+    }
+  });
+
+  test(`plan ${planId}: clock labels sit under their ticks, below the bar`, async ({ page }) => {
+    const root = page.locator(`figure[data-schedule][data-plan="${planId}"]`);
+    if ((await root.count()) === 0) return; // placeholder plan
+    const mobile = await isMobile(page);
+    const bar = (await root.locator(mobile ? '.sv__bar' : '.sh__bar').boundingBox())!;
+    const marks = root.locator(mobile ? '.sv__mark' : '.sh__mark');
+    const count = await marks.count();
+    expect(count).toBeGreaterThan(2);
+    for (let i = 0; i < count; i++) {
+      const tick = (await marks
+        .nth(i)
+        .locator(mobile ? '.sv__mark-tick' : '.sh__mark-tick')
+        .boundingBox())!;
+      const label = (await marks.nth(i).locator('.schedule__clock-label').boundingBox())!;
+      if (mobile) {
+        expect(
+          Math.abs(label.y + label.height / 2 - (tick.y + tick.height / 2)),
+          `label ${i} y`,
+        ).toBeLessThanOrEqual(2);
+        expect(label.x + label.width, `label ${i} left of the bar`).toBeLessThanOrEqual(bar.x);
+      } else {
+        expect(
+          Math.abs(label.x + label.width / 2 - (tick.x + tick.width / 2)),
+          `label ${i} x`,
+        ).toBeLessThanOrEqual(2);
+        expect(label.y, `label ${i} below the bar`).toBeGreaterThanOrEqual(bar.y + bar.height);
+      }
+    }
+  });
+
+  test(`plan ${planId}: genießen matches the bar, a long fridge phase is the largest segment`, async ({
     page,
   }) => {
     const root = page.locator(`figure[data-schedule][data-plan="${planId}"]`);
@@ -90,7 +141,10 @@ for (const planId of PLANS) {
       if ((await segment.getAttribute('data-kind')) === 'fridge') fridge = Math.max(fridge, size);
       else largestOther = Math.max(largestOther, size);
     }
-    expect(fridge).toBeGreaterThan(largestOther);
+    // SPEC §6 "fridge clearly the biggest" applies to plans with a long fridge
+    // phase (overnight); the same-day plan only chills the banneton briefly.
+    if (planId === 'nacht') expect(fridge).toBeGreaterThan(largestOther);
+    else expect(fridge).toBeLessThan(largestOther);
 
     if (!mobile) {
       const bar = (await root.locator('.sh__bar').boundingBox())!;
@@ -101,26 +155,10 @@ for (const planId of PLANS) {
   });
 }
 
-test('clock toggle switches dayparts and example times', async ({ page }) => {
-  const toggle = page.locator('[data-schedule-clock-toggle]');
-  await expect(toggle).toBeVisible();
+test('no clock toggle, example times are always shown', async ({ page }) => {
+  await expect(page.locator('[data-schedule-clock-toggle]')).toHaveCount(0);
   const root = page.locator('figure[data-schedule]').first();
-  const off = toggle.locator('[data-clock-value="off"]');
-  const example = toggle.locator('[data-clock-value="example"]');
-  await expect(off).toHaveAttribute('aria-pressed', 'true');
-  await expect(root.locator('.schedule__part-label:visible').first()).toBeVisible();
-  await expect(root.locator('.schedule__clock-label:visible')).toHaveCount(0);
-
-  await example.click();
-  await expect(example).toHaveAttribute('aria-pressed', 'true');
-  await expect(off).toHaveAttribute('aria-pressed', 'false');
-  await expect(root).toHaveAttribute('data-clock', 'example');
   await expect(root.locator('.schedule__clock-label:visible').first()).toHaveText('21:00');
-  await expect(root.locator('.schedule__part-label:visible')).toHaveCount(0);
-
-  await off.click();
-  await expect(root).toHaveAttribute('data-clock', 'off');
-  await expect(root.locator('.schedule__clock-label:visible')).toHaveCount(0);
 });
 
 test('screen readers get the schedule as a list', async ({ page }) => {
