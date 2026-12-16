@@ -48,7 +48,7 @@ const hasVisual = Astro.slots.has('visual');
     padding: var(--hero-pad-top) 0 var(--hero-pad-bottom);
   }
 
-  /* Recipe hero (Final-Rezept: 5fr / 7fr, bottom-aligned). The photo column
+  /* Recipe hero (Final-Rezept: 5fr / 7fr, vertically centred, B-069). The photo column
    * is capped by the viewport height (photo 52vh tall, 4:3) so hero, toggles
    * and the Stückliste/Arbeitsplan headings fit above the fold (SPEC §5). */
   .page-hero--visual {
@@ -56,7 +56,7 @@ const hasVisual = Astro.slots.has('visual');
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--photo-column);
     gap: var(--grid-gutter);
-    align-items: end;
+    align-items: center;
   }
 
   .page-hero__code {

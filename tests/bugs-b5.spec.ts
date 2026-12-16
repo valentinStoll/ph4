@@ -98,14 +98,23 @@ test('B-043: legend swatches for teig and auskühlen differ', async ({ page }) =
   if (fills.cool !== null) expect(fills.cool).not.toBe(fills.dough);
 });
 
-test('B-044: starter column headings share one size', async ({ page }) => {
-  test.skip(isMobileWidth(page), 'two columns on desktop only');
+test('B-067: starter Fütterung uses the recipe Stückliste styling', async ({ page }) => {
   await open(page, `${BASE}starter/`);
-  const sizes = await page.evaluate(() => [
-    getComputedStyle(document.querySelector('.starter-aside__title')!).fontSize,
-    getComputedStyle(document.querySelector('#fuettern')!).fontSize,
-  ]);
-  expect(sizes[0]).toBe(sizes[1]);
+  const feed = await page.evaluate(() => {
+    const list = document.querySelector('.parts-list--feed')!;
+    const title = list.querySelector('.parts-list__title')!;
+    return {
+      bar: getComputedStyle(list.querySelector('.parts-list__head')!).backgroundColor,
+      titleSize: getComputedStyle(title).fontSize,
+      paper: getComputedStyle(list).backgroundImage !== 'none',
+      positions: [...list.querySelectorAll('.parts-list__pos')].map((el) => el.textContent),
+      amountFont: getComputedStyle(list.querySelector('.parts-list__amount')!).fontFamily,
+    };
+  });
+  expect(feed.bar).toBe('rgb(17, 17, 17)');
+  expect(feed.paper).toBe(true);
+  expect(feed.positions).toEqual(['01', '02', '03']);
+  expect(feed.amountFont).toMatch(/mono/i);
 });
 
 test('B-045: both tag styles have the same height', async ({ page }) => {

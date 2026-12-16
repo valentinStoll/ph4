@@ -223,11 +223,13 @@ const hasNote = !artOnly && Astro.slots.has('note');
     height: 0;
   }
 
+  /* B-066: the tip sits a hair below the glyph centre so the arrowhead reads as
+   * pointing at the "=" line (measured: it looked slightly above at 0). */
   .starter-jar__art-wrap :global(.starter-jar__note) {
     --anchor-x: calc((var(--band-col) + 1.1) * 0.7em);
-    --anchor-y: calc((var(--band-row) + 0.5) * 1.1em);
+    --anchor-y: calc((var(--band-row) + 0.5) * 1.1em + 0.1em);
     /* Tip to a bit below the jar's bottom edge (row count × 1.1em) + 34px. */
-    --note-arrow-h: calc((var(--jar-rows) - var(--band-row)) * 1.1em + 34px);
+    --note-arrow-h: calc((var(--jar-rows) - var(--band-row)) * 1.1em + 34px - 0.1em);
   }
 
   /* 58 columns; Martian Mono advances 0.7em; the jar shrinks below 11px

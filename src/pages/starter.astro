@@ -11,6 +11,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import StarterJar from '../components/StarterJar.astro';
+import PartsList from '../components/PartsList.astro';
 import TitleBlock from '../components/TitleBlock.astro';
 import Button from '../components/Button.astro';
 import { getStarter } from '../lib/recipes';
@@ -36,25 +37,17 @@ const recipesHref = withBase('/#rezepte');
 
     <div class="starter-body">
       <aside class="starter-aside" aria-label="Fütterung und Schriftfeld">
-        <section aria-labelledby="fuetterung">
-          <h2 id="fuetterung" class="starter-aside__title">
-            Fütterung
-          </h2>
-          <dl class="starter-feed">
-            <div class="starter-feed__row">
-              <dt>verhältnis</dt>
-              <dd>{starter.feeding.ratio}</dd>
-            </div>
-            <div class="starter-feed__row">
-              <dt>mehl</dt>
-              <dd>{starter.flour}</dd>
-            </div>
-            <div class="starter-feed__row">
-              <dt>rhythmus</dt>
-              <dd>{starter.feeding.schedule}</dd>
-            </div>
-          </dl>
-        </section>
+        <PartsList
+          feed={{
+            title: 'Fütterung',
+            rows: [
+              { label: 'Verhältnis', value: starter.feeding.ratio },
+              { label: 'Mehl', value: starter.flour },
+              { label: 'Rhythmus', value: starter.feeding.schedule },
+            ],
+          }}
+          idPrefix="feeding"
+        />
         <TitleBlock
           fields={[
             { label: 'objekt', value: starter.title, object: true, hideOnMobile: true },
@@ -116,42 +109,6 @@ const recipesHref = withBase('/#rezepte');
     display: flex;
     flex-direction: column;
     gap: 20px;
-  }
-
-  .starter-aside__title {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: var(--section-heading-size);
-    line-height: var(--section-heading-leading);
-    text-transform: uppercase;
-  }
-
-  .starter-feed {
-    margin: 12px 0 0;
-    border-top: var(--rule) solid var(--ink);
-  }
-
-  .starter-feed__row {
-    display: flex;
-    gap: 16px;
-    align-items: baseline;
-    padding: 10px 0;
-    border-bottom: var(--rule-thin) solid var(--ink);
-  }
-
-  .starter-feed dt {
-    flex: 0 0 96px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink);
-  }
-
-  .starter-feed dd {
-    margin: 0;
-    text-transform: lowercase;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    line-height: 1.6;
   }
 
   .starter-work__sections {

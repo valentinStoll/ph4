@@ -95,8 +95,19 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
           range.setStart(text, offset + col);
           range.setEnd(text, offset + col + 1);
           const glyph = pageRect(range.getBoundingClientRect());
-          // Tip just right of the glyph, at its vertical middle.
-          target = { x: glyph.x + glyph.width, y: glyph.y + glyph.height / 2 };
+          // Tip just right of the glyph, at the vertical middle of the drawn
+          // "=" strokes (B-066): the range rect is the font's content box, the
+          // ink sits lower, so locate it via the canvas text metrics.
+          const style = getComputedStyle(art);
+          const ctx = document.createElement('canvas').getContext('2d')!;
+          ctx.font = `${style.fontSize} ${style.fontFamily}`;
+          const metrics = ctx.measureText('=');
+          const inkMiddleAboveBaseline =
+            (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
+          target = {
+            x: glyph.x + glyph.width,
+            y: glyph.y + metrics.fontBoundingBoxAscent - inkMiddleAboveBaseline,
+          };
         } else {
           label = 'step';
           const stepText = note.parentElement!.querySelector('[data-note-target="step-text"]')!;
@@ -154,6 +165,13 @@ async function checkNotes(
         document.querySelectorAll('[data-note-dot]').forEach((d) => d.remove()),
       );
     }
+    if (note.label.startsWith('jar')) {
+      // B-066: the arrowhead must sit on the "=" line, not above it.
+      expect(
+        Math.abs(note.tip.y - note.target.y),
+        `${note.label}: vertical offset to the "=" glyph centre`,
+      ).toBeLessThanOrEqual(3);
+    }
     expect(
       distance,
       `${note.label}: tip (${note.tip.x.toFixed(0)},${note.tip.y.toFixed(0)}) vs target (${note.target.x.toFixed(0)},${note.target.y.toFixed(0)})`,
@@ -175,9 +193,6 @@ test('starter page: jar note points at the rubber band', async ({ page }, testIn
 
 test('recipe page: work plan notes point at their step', async ({ page }, testInfo) => {
   await page.goto(`${basePath()}rezepte/br-01-weizenbrot/`);
-  // The mechanism stays, but BR-01 currently has no step note (the closing line
-  // says the same); skip until a recipe has one.
-  const hasNotes = (await page.locator('[data-margin-note]').count()) > 0;
-  test.skip(!hasNotes, 'no work plan notes in the content');
-  await checkNotes(page, testInfo, ['step'], 'recipe');
+  // BR-01 has two work plan notes (salt, "geh nach dem teig").
+  await checkNotes(page, testInfo, ['step', 'step'], 'recipe');
 });

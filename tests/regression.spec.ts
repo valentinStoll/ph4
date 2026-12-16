@@ -135,7 +135,7 @@ test.describe('starter /starter/', () => {
       { name: 'jar note', selector: '.starter-jar .margin-note' },
       { name: 'intro', selector: '.starter-page__intro' },
       { name: 'rhythm rows', selector: '.starter-jar__stage', min: 3 },
-      { name: 'feeding title', selector: '.starter-aside__title' },
+      { name: 'feeding title', selector: '.parts-list--feed .parts-list__title' },
       { name: 'feeding rows', selector: '.starter-feed__row', min: 1 },
       { name: 'title block', selector: '.title-block__field', min: 2 },
       { name: 'explanation heading', selector: '.starter-work .section-heading' },
@@ -151,6 +151,14 @@ test.describe('starter /starter/', () => {
       ...SHOT,
       mask: [page.locator('.starter-jar__art-wrap'), page.locator('.title-block')],
     });
+  });
+
+  test('feeding list baseline', async ({ page }) => {
+    await open(page, 'starter/');
+    const feeding = page.locator('.parts-list--feed');
+    await feeding.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    await expect(feeding).toHaveScreenshot('starter-feeding.png', SHOT);
   });
 });
 

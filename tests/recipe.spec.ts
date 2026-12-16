@@ -130,7 +130,8 @@ test.describe('BR-01', () => {
       'rowspan',
       '2',
     );
-    await expect(workPlan.locator('.work-plan__note')).toHaveCount(0);
+    // Restored margin notes (B-065): salt on step 040, "geh nach dem teig" on the Stockgare step.
+    await expect(workPlan.locator('.work-plan__note')).toHaveCount(2);
     await expect(page.locator('.work-plan__closing')).toHaveText(
       'Geh nach dem Teig, nicht nach der Uhr.',
     );

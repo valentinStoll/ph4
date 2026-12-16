@@ -23,12 +23,25 @@ import {
 } from '../lib/scaling';
 import { BAKE_TIME_HINTS } from '../content/site';
 
+interface FeedRow {
+  /** Row name, e.g. "Verhältnis". */
+  label: string;
+  /** Mono value in the amount column, e.g. "1:1:1". */
+  value: string;
+}
+
 interface Props {
-  variants: RecipeVariant[];
+  variants?: RecipeVariant[];
   /** Id of the initially shown variant. */
-  activeVariant: string;
+  activeVariant?: string;
   /** Standard size, e.g. "gärkorb oval 30 cm" (loaf.basket). */
-  basket: string;
+  basket?: string;
+  /**
+   * Feed mode (starter page "Fütterung"): the same black bar, millimetre
+   * paper and numbered rows, but label/value rows instead of ingredients; no
+   * variants, scaling or footer.
+   */
+  feed?: { title: string; rows: FeedRow[] };
   /** Yield label at 1× (default "1 laib"). */
   yieldLabel?: string;
   /** Sheet copy: the sheet's own bar shows title and yield; only a hidden heading stays. */
@@ -39,9 +52,10 @@ interface Props {
 }
 
 const {
-  variants,
-  activeVariant,
-  basket,
+  variants = [],
+  activeVariant = '',
+  basket = '',
+  feed,
   yieldLabel = DEFAULT_YIELD_LABEL,
   hideTitle = false,
   idPrefix = 'parts',
@@ -52,87 +66,114 @@ const scalePanelId = `${idPrefix}-scale`;
 const position = (index: number) => String(index + 1).padStart(2, '0');
 ---
 
-<section class:list={['parts-list', 'mm-paper', extraClass]} aria-labelledby={titleId}>
-  {hideTitle ? (
-    <h2 id={titleId} class="visually-hidden">
-      Stückliste
-    </h2>
+<section
+  class:list={['parts-list', 'mm-paper', feed && 'parts-list--feed', extraClass]}
+  aria-labelledby={titleId}
+>
+  {feed ? (
+    <>
+      <div class="parts-list__head">
+        <h2 id={titleId} class="parts-list__title">
+          {feed.title}
+        </h2>
+      </div>
+      <table class="parts-list__table">
+        <caption class="visually-hidden">{feed.title}</caption>
+        <tbody>
+          {feed.rows.map((row, index) => (
+            <tr class="starter-feed__row">
+              <td class="parts-list__pos">{position(index)}</td>
+              <td class="parts-list__name">{row.label}</td>
+              <td class="parts-list__amount">{row.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
   ) : (
-    <div class="parts-list__head">
-      <h2 id={titleId} class="parts-list__title">
-        Stückliste
-      </h2>
-      <span class="parts-list__yield" data-yield data-yield-label={yieldLabel}>
-        {formatYield(1, yieldLabel)}
-      </span>
-    </div>
-  )}
+    <>
+      {hideTitle ? (
+        <h2 id={titleId} class="visually-hidden">
+          Stückliste
+        </h2>
+      ) : (
+        <div class="parts-list__head">
+          <h2 id={titleId} class="parts-list__title">
+            Stückliste
+          </h2>
+          <span class="parts-list__yield" data-yield data-yield-label={yieldLabel}>
+            {formatYield(1, yieldLabel)}
+          </span>
+        </div>
+      )}
 
-  {variants.map((variant) => (
-    <table
-      class="parts-list__table"
-      data-variant={variant.id}
-      hidden={variant.id !== activeVariant}
-    >
-      <caption class="visually-hidden">Zutaten {variant.label}</caption>
-      <thead class="visually-hidden">
-        <tr>
-          <th scope="col">Pos.</th>
-          <th scope="col">Menge</th>
-          <th scope="col">Zutat</th>
-        </tr>
-      </thead>
-      <tbody>
-        {variant.ingredients.map((ingredient, index) => (
-          <tr>
-            <td class="parts-list__pos">{position(index)}</td>
-            <td
-              class="parts-list__amount"
-              data-amount={ingredient.amount}
-              data-unit={ingredient.unit}
-            >
-              {formatAmount(ingredient.amount, ingredient.unit)}
-            </td>
-            <td class="parts-list__name">{ingredient.name}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  ))}
+      {variants.map((variant) => (
+        <table
+          class="parts-list__table"
+          data-variant={variant.id}
+          hidden={variant.id !== activeVariant}
+        >
+          <caption class="visually-hidden">Zutaten {variant.label}</caption>
+          <thead class="visually-hidden">
+            <tr>
+              <th scope="col">Pos.</th>
+              <th scope="col">Menge</th>
+              <th scope="col">Zutat</th>
+            </tr>
+          </thead>
+          <tbody>
+            {variant.ingredients.map((ingredient, index) => (
+              <tr>
+                <td class="parts-list__pos">{position(index)}</td>
+                <td
+                  class="parts-list__amount"
+                  data-amount={ingredient.amount}
+                  data-unit={ingredient.unit}
+                >
+                  {formatAmount(ingredient.amount, ingredient.unit)}
+                </td>
+                <td class="parts-list__name">{ingredient.name}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ))}
 
-  <div class="parts-list__foot">
-    <span data-basket={basket}>{basket}</span>
-    <button
-      type="button"
-      class="parts-list__scale-toggle"
-      aria-expanded="false"
-      aria-controls={scalePanelId}
-      data-scale-toggle
-      data-recipe-controls
-      hidden
-    >
-      andere menge
-    </button>
-  </div>
-
-  <div id={scalePanelId} class="parts-list__scale" data-scale-panel hidden>
-    <div class="parts-list__factors" role="group" aria-label="Menge">
-      {SCALE_FACTORS.map((factor) => (
+      <div class="parts-list__foot">
+        <span data-basket={basket}>{basket}</span>
         <button
           type="button"
-          class="parts-list__factor"
-          data-recipe-option="factor"
-          data-value={factor}
-          aria-pressed={factor === 1 ? 'true' : 'false'}
+          class="parts-list__scale-toggle"
+          aria-expanded="false"
+          aria-controls={scalePanelId}
+          data-scale-toggle
+          data-recipe-controls
+          hidden
         >
-          {formatFactor(factor)}
+          andere menge
         </button>
-      ))}
-    </div>
-    <p class="parts-list__hint" role="status" data-factor-hint>
-      {BAKE_TIME_HINTS[1]}&nbsp;· schätzung
-    </p>
-  </div>
+      </div>
+
+      <div id={scalePanelId} class="parts-list__scale" data-scale-panel hidden>
+        <div class="parts-list__factors" role="group" aria-label="Menge">
+          {SCALE_FACTORS.map((factor) => (
+            <button
+              type="button"
+              class="parts-list__factor"
+              data-recipe-option="factor"
+              data-value={factor}
+              aria-pressed={factor === 1 ? 'true' : 'false'}
+            >
+              {formatFactor(factor)}
+            </button>
+          ))}
+        </div>
+        <p class="parts-list__hint" role="status" data-factor-hint>
+          {BAKE_TIME_HINTS[1]}&nbsp;· schätzung
+        </p>
+      </div>
+    </>
+  )}
 </section>
 
 <style>
@@ -200,6 +241,19 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
   .parts-list__name {
     font-size: 17px;
     line-height: 1.35;
+  }
+
+  /* Feed rows: label left, mono value right; long values wrap. */
+  .parts-list--feed .parts-list__amount {
+    width: auto;
+    max-width: 60%;
+    white-space: normal;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .parts-list--feed .parts-list__name {
+    width: 35%;
   }
 
   .parts-list__foot {
