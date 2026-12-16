@@ -1,0 +1,279 @@
+import type { Locator, Page } from '@playwright/test';
+import { test, expect } from './fixtures';
+import { basePath } from '../scripts/serve-dist.mjs';
+
+// Regression guard for the four key pages (home, starter, BR-01, PDF print
+// page) at 1512x860 (project "laptop") and 390x844 (project "mobile").
+//
+// (a) Element presence: every significant element must be visible and carry
+//     content. This is the primary guard; it fails when a part of a page is
+//     removed or breaks (e.g. the work-plan margin notes that once vanished
+//     unnoticed, B-065).
+// (b) Screenshot baselines (toHaveScreenshot): first screen per page (clipped
+//     to the viewport) plus the full PDF page. A batch that INTENTIONALLY
+//     changes a page updates the baselines for just that test with
+//     `npx playwright test tests/regression.spec.ts -g "<name>" --update-snapshots`;
+//     the verifier looks at the new images before accepting them.
+//
+// maxDiffPixelRatio 0.01: tolerates sub-pixel anti-aliasing and font
+// hinting noise between runs (about 1 % of the pixels), but fails when a
+// block, a note or a heading disappears or moves. Dynamic parts (animated
+// jar, "stand" date, PDF size text, signature date) are masked.
+
+test.use({ reducedMotion: 'reduce' });
+test.beforeEach(({}, testInfo) => {
+  test.skip(
+    !['laptop', 'mobile'].includes(testInfo.project.name),
+    'regression runs at 1512 and 390',
+  );
+});
+
+interface Expectation {
+  /** Human-readable name for failure messages. */
+  name: string;
+  selector: string;
+  /** Minimum number of visible matches (default 1). */
+  min?: number;
+  /** Require non-empty text (default true); set false for pure graphics. */
+  text?: boolean;
+}
+
+/** Returns the visible matches of a selector. */
+async function visibleMatches(page: Page, selector: string): Promise<Locator[]> {
+  const all = await page.locator(selector).all();
+  const visible: Locator[] = [];
+  for (const item of all) if (await item.isVisible()) visible.push(item);
+  return visible;
+}
+
+async function assertPresent(page: Page, expectations: Expectation[]) {
+  const missing: string[] = [];
+  for (const { name, selector, min = 1, text = true } of expectations) {
+    const visible = await visibleMatches(page, selector);
+    if (visible.length < min) {
+      missing.push(`${name} (${selector}): ${visible.length} visible, expected >= ${min}`);
+      continue;
+    }
+    if (!text) continue;
+    for (const item of visible) {
+      const content = ((await item.textContent()) ?? '').trim();
+      if (!content) {
+        missing.push(`${name} (${selector}): visible but empty`);
+        break;
+      }
+    }
+  }
+  expect(missing, `missing or empty elements:\n${missing.join('\n')}`).toEqual([]);
+}
+
+async function open(page: Page, path: string) {
+  await page.goto(`${basePath()}${path}`);
+  await page.evaluate(() => document.fonts.ready);
+  // Reduced motion shows every reveal in its final state; give it a frame.
+  await page.waitForTimeout(300);
+}
+
+const isMobileViewport = (page: Page) => (page.viewportSize()?.width ?? 0) < 700;
+
+const SHOT = { maxDiffPixelRatio: 0.01, animations: 'disabled' as const };
+
+test.describe('home /', () => {
+  test('elements are present', async ({ page }) => {
+    await open(page, '');
+    const mobile = isMobileViewport(page);
+    await assertPresent(page, [
+      { name: 'wordmark', selector: '.home-wordmark' },
+      { name: 'nav wordmark', selector: '.morph-nav__wordmark' },
+      { name: 'nav toggle', selector: '.morph-nav__toggle', text: false },
+      { name: 'intro lead', selector: '.home-intro__lead' },
+      { name: 'CTA', selector: '.starter-button' },
+      { name: 'loaf art', selector: '.home-intro__loaf-art', text: false },
+      { name: 'loaf note', selector: '.home-intro__loaf .margin-note' },
+      {
+        name: 'dimension line',
+        selector: '.home-intro__loaf .dimension-line .dimension-line__label',
+      },
+      ...(mobile
+        ? [
+            { name: 'compact starter box', selector: '.home-starter__compact' },
+            { name: 'compact starter heading', selector: '.home-starter__compact-heading' },
+          ]
+        : [
+            { name: 'starter box', selector: '.home-starter__full' },
+            { name: 'starter heading', selector: '.home-starter__heading' },
+            { name: 'jar', selector: '.home-starter__full .starter-jar__art', text: false },
+            { name: 'jar note', selector: '.home-starter__full .margin-note' },
+            { name: 'jar stages', selector: '.home-starter__full .starter-jar__stage', min: 3 },
+          ]),
+      { name: 'recipe rows', selector: '.recipe-row', min: 3 },
+      { name: 'recipe codes', selector: '.recipe-row__code', min: 3 },
+      { name: 'lessons heading', selector: '.home-lessons__heading' },
+      { name: 'lesson columns', selector: '.home-lessons__column', min: 2 },
+      { name: 'lesson items', selector: '.home-lessons__item', min: 3 },
+      { name: 'footer', selector: '.site-footer' },
+      { name: 'footer links', selector: '.site-footer__links a', min: 2 },
+    ]);
+  });
+
+  test('first screen baseline', async ({ page }) => {
+    await open(page, '');
+    await expect(page).toHaveScreenshot('home.png', {
+      ...SHOT,
+      mask: [page.locator('.starter-jar__art-wrap')],
+    });
+  });
+});
+
+test.describe('starter /starter/', () => {
+  test('elements are present', async ({ page }) => {
+    await open(page, 'starter/');
+    await assertPresent(page, [
+      { name: 'code', selector: '.page-hero__code' },
+      { name: 'title', selector: '.page-hero__name' },
+      { name: 'subtitle', selector: '.page-hero__subtitle' },
+      { name: 'jar', selector: '.starter-jar__art', text: false },
+      { name: 'jar note', selector: '.starter-jar .margin-note' },
+      { name: 'intro', selector: '.starter-page__intro' },
+      { name: 'rhythm rows', selector: '.starter-jar__stage', min: 3 },
+      { name: 'feeding title', selector: '.starter-aside__title' },
+      { name: 'feeding rows', selector: '.starter-feed__row', min: 1 },
+      { name: 'title block', selector: '.title-block__field', min: 2 },
+      { name: 'explanation heading', selector: '.starter-work .section-heading' },
+      { name: 'explanation sections', selector: '[data-starter-section]', min: 4 },
+      { name: 'back button', selector: '.starter-back a.button' },
+      { name: 'footer', selector: '.site-footer' },
+    ]);
+  });
+
+  test('first screen baseline', async ({ page }) => {
+    await open(page, 'starter/');
+    await expect(page).toHaveScreenshot('starter.png', {
+      ...SHOT,
+      mask: [page.locator('.starter-jar__art-wrap'), page.locator('.title-block')],
+    });
+  });
+});
+
+test.describe('recipe /rezepte/br-01-weizenbrot/', () => {
+  const PATH = 'rezepte/br-01-weizenbrot/';
+
+  test('elements are present', async ({ page }) => {
+    await open(page, PATH);
+    const mobile = isMobileViewport(page);
+    await assertPresent(page, [
+      { name: 'hero code', selector: '.page-hero__code' },
+      { name: 'title', selector: '.page-hero__name' },
+      { name: 'subtitle', selector: '.page-hero__subtitle' },
+      { name: 'hero meta', selector: '.page-hero__meta' },
+      { name: 'hero photo', selector: '.recipe-hero__img', text: false },
+      {
+        name: 'hero dimension line',
+        selector: '.recipe-hero__photo + .dimension-line, .dimension-line',
+      },
+      { name: 'toggles', selector: '.recipe-toggles__button', min: 2 },
+      // Mobile moves the parts list into a sheet behind the bottom bar and
+      // hides the crumb photo (by design, see the recipe page styles).
+      ...(mobile
+        ? []
+        : [
+            { name: 'parts list', selector: '.parts-list' },
+            { name: 'parts rows', selector: '.parts-list__table tbody tr', min: 5 },
+            { name: 'parts amounts', selector: '.parts-list__amount', min: 5 },
+            { name: 'crumb photo', selector: '.recipe-aside__crumb-img', text: false },
+            { name: 'crumb caption', selector: '.recipe-aside__caption' },
+          ]),
+      { name: 'Schriftfeld', selector: '.title-block__field', min: 2 },
+      { name: 'work plan heading', selector: '.recipe-work .section-heading' },
+      { name: 'work plan steps', selector: '.work-plan__row', min: 9 },
+      { name: 'work plan step text', selector: '.work-plan__step-text', min: 9 },
+      // B-065: the handwritten margin notes of the work plan.
+      { name: 'work plan margin notes', selector: '.work-plan .margin-note', min: 2 },
+      { name: 'work plan closing line', selector: '.work-plan__closing' },
+      { name: 'schedule heading', selector: '.recipe-schedule__head' },
+      {
+        name: 'schedule segments',
+        selector: mobile ? '.sv__segment' : '.sh__segment',
+        min: 5,
+        text: false,
+      },
+      { name: 'schedule notes', selector: mobile ? '.sv__notes *' : '.schedule__note', min: 5 },
+      { name: 'schedule chips', selector: '.schedule__chip', min: 3 },
+      { name: 'schedule legend', selector: '.schedule__legend li', min: 4 },
+      { name: 'PDF preview', selector: '.recipe-pdf__img', text: false },
+      { name: 'PDF download', selector: '.recipe-pdf__action a.button' },
+      { name: 'FAQ entries', selector: '.recipe-faq__entry', min: 2 },
+      { name: 'FAQ questions', selector: '.recipe-faq__question', min: 2 },
+      { name: 'footer', selector: '.site-footer' },
+      ...(mobile ? [{ name: 'parts bar', selector: '.parts-bar' }] : []),
+    ]);
+  });
+
+  test('images are decoded', async ({ page }) => {
+    await open(page, PATH);
+    for (const selector of ['.recipe-hero__img', '.recipe-aside__crumb-img', '.recipe-pdf__img']) {
+      const img = page.locator(selector).first();
+      if (!(await img.isVisible())) continue; // crumb photo is hidden on mobile
+      await img.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+        .toBe(true);
+    }
+  });
+
+  test('first screen baseline', async ({ page }) => {
+    await open(page, PATH);
+    await expect(page).toHaveScreenshot('recipe-br-01.png', {
+      ...SHOT,
+      mask: [page.locator('.title-block')],
+    });
+  });
+
+  test('work plan baseline', async ({ page }) => {
+    await open(page, PATH);
+    const plan = page.locator('.work-plan').first();
+    await plan.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    await expect(plan).toHaveScreenshot('recipe-br-01-work-plan.png', SHOT);
+  });
+});
+
+test.describe('PDF print page /pdf/br-01-weizenbrot/', () => {
+  const PATH = 'pdf/br-01-weizenbrot/';
+
+  test('elements are present', async ({ page }) => {
+    await open(page, PATH);
+    await assertPresent(page, [
+      { name: 'sheet', selector: '.sheet-a4' },
+      { name: 'sidebar', selector: '.side' },
+      { name: 'code', selector: '.side__code' },
+      { name: 'title', selector: '.side__title' },
+      { name: 'sidebar parts', selector: '.parts__row', min: 5 },
+      { name: 'sidebar part amounts', selector: '.parts__amount', min: 5 },
+      { name: 'notes heading', selector: '.notes__heading' },
+      { name: 'steps', selector: '.notes__lines .line', min: 1 },
+      { name: 'tip', selector: '.tip' },
+      { name: 'signature', selector: '.signature' },
+    ]);
+  });
+
+  test('textures are applied', async ({ page }) => {
+    await open(page, PATH);
+    // Computed background-image of the sheet or the sidebar must be a texture.
+    const images = await page.evaluate(() =>
+      ['.sheet-a4', '.side', 'body'].map((sel) => {
+        const el = document.querySelector(sel)!;
+        return getComputedStyle(el).backgroundImage;
+      }),
+    );
+    expect(images.some((image) => image !== 'none')).toBe(true);
+  });
+
+  test('full page baseline', async ({ page }) => {
+    await open(page, PATH);
+    await expect(page).toHaveScreenshot('pdf-br-01.png', {
+      ...SHOT,
+      fullPage: true,
+      mask: [page.locator('.signature')],
+    });
+  });
+});

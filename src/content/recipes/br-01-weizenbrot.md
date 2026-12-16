@@ -14,6 +14,7 @@ variants:
       - { amount: 365, unit: g, name: Wasser }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
+# TODO(valentin): confirm the two work-plan margin notes (from the approved Final-Rezept mockup: "geh nach dem teig, nicht nach der uhr" and the salt note)
 plans:
   - id: nacht
     label: Über Nacht
@@ -22,8 +23,8 @@ plans:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", duration: "5 min" }
       - { phase: Morgens, text: "Starter füttern, warten bis er verdoppelt ist.", duration: "3–4 h" }
       - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
-      - { phase: Mittags, text: "Starter und Salz einarbeiten.", duration: "10 min" }
-      - { phase: Mittags, text: "Stockgare mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h" }
+      - { phase: Mittags, text: "Starter und Salz einarbeiten.", duration: "10 min", note: "salz kommt bei mir oft erst beim 1. falten rein. merkt keiner." }
+      - { phase: Mittags, text: "Stockgare mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h", note: "geh nach dem teig, nicht nach der uhr" }
       - { phase: Nachmittags, text: "Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
       - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", duration: "10–14 h" }
       - { phase: Tag 2, text: "Topf 50 min bei 250 °C vorheizen, einschneiden, 20 min mit Deckel, 20–25 min ohne bei 230 °C.", duration: "1,5 h" }
@@ -55,8 +56,8 @@ plans:
     steps:  # ENTWURF: Annahmen von Claude, nicht von Valentin getestet (siehe progress.md)
       - { phase: Morgens, text: "Entwurf: Starter füttern und bei Raumtemperatur stehen lassen, bis er verdoppelt ist.", duration: "3–4 h" }
       - { phase: Morgens, text: "Entwurf: Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
-      - { phase: Mittags, text: "Entwurf: Starter und Salz einarbeiten.", duration: "10 min" }
-      - { phase: Mittags, text: "Entwurf: Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h" }
+      - { phase: Mittags, text: "Entwurf: Starter und Salz einarbeiten.", duration: "10 min", note: "salz kommt bei mir oft erst beim 1. falten rein. merkt keiner." }
+      - { phase: Mittags, text: "Entwurf: Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h", note: "geh nach dem teig, nicht nach der uhr" }
       - { phase: Nachmittags, text: "Entwurf: Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
       - { phase: Abends, text: "Entwurf: Stückgare im Gärkorb bei Raumtemperatur.", duration: "1–1,5 h" }
       - { phase: Abends, text: "Entwurf: Topf bei 250 °C vorheizen, damit er heiß ist, wenn der Teig aus dem Kühlschrank kommt (Start noch während der Stückgare).", duration: "50 min" }

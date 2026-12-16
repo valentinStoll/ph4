@@ -43,6 +43,9 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 Valentin finds the site far from finished. Mode: BUGS.md is the work list. Rounds: one read-only critic per lens (a first-time visitor, b one-thumb mobile, c baking BR-01 from the page, d design critic vs SPEC/mockups, e broken things) at 1512/1280/390 → findings in BUGS.md → builder fixes highest severity in small batches → verifier re-checks → mark fixed, commit "fix: …" per batch. Repeat until a full round finds no high and at most a few medium. Then 5.1 (part 1 committed as a9ef5f6, verification pending) → 5.4;
 Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 medium → stop criterion met; batches 1–8 committed. Open: B-005, B-015 (low), plus "needs Valentin" rows. 5.3b only if usage is left.
 
+## Valentin feedback round 2 (2026-12-16, after the night session)
+BUGS.md B-065…B-074. Order: R0 restore work-plan margin notes (removed in 1abc191) + visual/element regression baselines (home, starter, BR-01, PDF page at 1512×860 and 390×844; verifier runs them every batch) → A small layout (B-066 jar arrow, B-067 Fütterung as Stückliste, B-069 hero centring, B-070 "detail") → B PDF (B-072) → C diagonal schedule notes (B-071) → D wipe rework (B-068) → E content drafts + `published` (B-073, B-074) → quality loop lenses → 5.1–5.4 again.
+
 ## Build environment notes (read before running anything)
 - Commands run in a sandbox. **Binding a local port fails with EPERM**: `astro dev`, `astro preview`, `http-server`, Lighthouse etc. cannot listen. Do not try to work around this.
 - Playwright therefore does **not** use a web server. Tests and scripts load the built site from `dist/` through request interception on a fake origin: `context.route('http://ph4.test/**', route => route.fulfill({ path: <file in dist> }))` (map `/x/` → `dist/x/index.html`, unknown → `dist/404.html` with status 404). Shared helper: `scripts/serve-dist.mjs` (`serveDist`, `discoverRoutes`, `routeSlug`, `ORIGIN`, `CHROMIUM_ARGS`). Tests import `test`/`expect` from `tests/fixtures.ts` (serving is automatic). `npm run test:visual` builds then runs Playwright; `npm run shoot -- <task> [--include-test] [--routes=/,/x/]` writes `.shots/<task>/<desktop|laptop|mobile>[-reduced]/<slug>.png`.
@@ -52,6 +55,7 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 - Write temp files under `$TMPDIR` or `.shots/`, never `/tmp`. No `rm -rf` (denied); use `rm -r` on specific paths inside the repo if needed.
 - In the sandboxed single-process Chromium, redirects (301) served via route interception are not followed (follow-up request bypasses the route → ERR_NAME_NOT_RESOLVED). Always link with trailing slashes; tests check redirects via `fileForPathname` directly.
 - Viewports are defined once in `scripts/viewports.mjs`; `shoot.mjs` clears `.shots/<id>/` before shooting.
+- Regression guard: `tests/regression.spec.ts` (projects laptop 1512x860 and mobile 390x844 only) checks element presence plus `toHaveScreenshot` baselines in `tests/regression.spec.ts-snapshots/` (committed; names carry project and `darwin`). The verifier runs `npx playwright test tests/regression.spec.ts` on EVERY batch. When a batch INTENTIONALLY changes a page, the builder updates only the affected baselines (`npx playwright test tests/regression.spec.ts -g "<test name>" --update-snapshots`) and the verifier LOOKS at the new baseline images before accepting them. Rebuild (`npm run build`) first, the tests read `dist/`.
 - Do not `git commit`; the orchestrator commits after verifier PASS.
 
 ## Notes for later tasks (from verifier/reviewer)
@@ -250,6 +254,7 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 (task, reason, what was tried)
 
 ## Questions for Valentin
+- Arbeitsplan notes restored (BR-01 Stockgare "geh nach dem teig, nicht nach der uhr", salt step note from the mockup). The first duplicates the closing line "Geh nach dem Teig, nicht nach der Uhr." directly below the plan: keep both or drop the closing line?
 - Photos: oval.jpg (whole-grain look) is now at BR-02, BR-01 Weizenbrot shows rund.jpg. Is that right, and do you have your own Weizenbrot photo?
 - Please review the drafted starter texts (marked 'Entwurf'): intro, 1:1:1 / 1:2:2, temperature, flour, rye to wheat.
 - BR-01 "An einem Tag": please review the drafted same-day plan (steps and schedule, all marked "Entwurf"), including whether it needs more starter than the overnight plan.
