@@ -208,7 +208,13 @@ Siehe `README.md`. Kurz: in den Repo-Einstellungen Pages auf "GitHub Actions" st
 
 ## 13. Übergangs-Varianten
 
-Folgt, falls Zeit blieb. (Aufgabe 5.3b: drei Alternativen zum blauen Wipe auf `/test/transitions/`; der blaue Wipe bleibt Standard.)
+Drei Alternativen zum blauen Wischer, jeweils etwa 0,9 s, reduzierte Bewegung = sofortiger Wechsel. Der blaue Wischer bleibt Standard und unverändert; die Varianten laden nur, wenn sie gewählt sind.
+
+- **Zeichenblatt** (`blatt`): Ein Bogen Millimeterpapier schiebt sich von unten über die Seite, danach werden Raster und Rahmen gezeichnet; beim Aufdecken fährt er nach oben weg. Fühlt sich nach Zeichentisch an, ruhig und dicht; Kosten: zwei Rasterebenen, günstig.
+- **Schriftfeld** (`schriftfeld`): Ein Papierblatt schiebt sich hoch, und ein Schriftfeld mit Code und Titel der Zielseite (z. B. BR-01 · WEIZENBROT, Stencil) wird in drei Stufen gestempelt, dann hebt das Blatt ab. Wirkt am meisten nach Plan und zeigt, wohin es geht; Kosten: Text aus der Adresse abgeleitet, keine eigenen Texte.
+- **Schalung** (`schalung`): Zwei Betonhälften schließen sich von links und rechts, in der Fuge zeichnet sich kurz eine blaue Passlinie, dann öffnen sie sich wieder. Wirkt am schwersten und handfestesten; Kosten: zwei Flächen, sehr günstig.
+
+Ausprobieren: `npm run dev`, dann `/test/transitions/` öffnen, eine Variante wählen (der Knopf öffnet danach BR-01; mit Zurück siehst du die Gegenrichtung). Alternativ `?transition=blatt`, `schriftfeld`, `schalung` oder `wipe` (zurück zum Standard) an eine beliebige Adresse hängen; gespeichert wird in `localStorage` unter `ph4-transition`. Mehrkosten auf jeder Seite: etwa 2,3 KB roh bzw. 1 KB gzip im Wipe-Chunk; der Variantencode (4,5 KB, 1,8 KB gzip) lädt nur bei gesetztem Schlüssel. Mid-Transition-Bilder: `.shots/transitions/`.
 
 ## 14. Backlog
 

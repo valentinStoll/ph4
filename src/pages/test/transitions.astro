@@ -1,0 +1,149 @@
+---
+// Internal page for comparing page transitions (task 5.3b). Not linked,
+// noindex, out of the sitemap, stripped from the deploy. Buttons store the
+// choice in localStorage (`ph4-transition`) and navigate to a real recipe page.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import { withBase } from '../../lib/url';
+
+const target = withBase('/rezepte/br-01-weizenbrot/');
+const options = [
+  {
+    name: 'wipe',
+    label: 'Standard: blaue Blende',
+    note: 'Der Blaue Wischer, unverändert (Standard der Seite).',
+  },
+  {
+    name: 'blatt',
+    label: 'Zeichenblatt',
+    note: 'Millimeterpapier schiebt sich hoch, die Gitterlinien werden gezeichnet.',
+  },
+  {
+    name: 'schriftfeld',
+    label: 'Schriftfeld',
+    note: 'Ein Schriftfeld mit Code und Titel der Zielseite wird gestempelt.',
+  },
+  {
+    name: 'schalung',
+    label: 'Schalung',
+    note: 'Zwei Betonhälften schließen sich, blaue Passlinie in der Fuge.',
+  },
+];
+---
+
+<BaseLayout title="Übergänge" description="Interne Prüfseite für Seitenwechsel-Varianten." noindex>
+  <div class="page check">
+    <h1 class="t-display check__title">Übergänge</h1>
+    <p class="t-mono">interne prüfseite · drei alternativen zur blauen blende</p>
+    <p class="t-body check__text">
+      Wähle eine Variante. Sie wird in diesem Browser gespeichert (<code>localStorage</code>,
+      Schlüssel <code>ph4-transition</code>) und gilt für jeden Seitenwechsel, bis du „Standard“
+      wählst. Der Knopf öffnet danach Rezept BR-01; mit der Zurück-Taste siehst du die
+      Gegenrichtung. Alternativ: <code>?transition=blatt</code>, <code>schriftfeld</code>,{' '}
+      <code>schalung</code>
+      oder <code>wipe</code> an eine beliebige Adresse hängen. Mit reduzierter Bewegung gibt es
+      keinen Übergang.
+    </p>
+    <p class="t-mono check__active">
+      aktiv: <strong data-transition-active>Standard: blaue Blende</strong>
+    </p>
+    <ul class="check__list">
+      {options.map((option) => (
+        <li class="check__item">
+          <Button
+            variant="frame"
+            size="small"
+            data-transition-choice={option.name}
+            data-target={target}
+          >
+            {option.label}
+          </Button>
+          <p class="t-body">{option.note}</p>
+        </li>
+      ))}
+    </ul>
+    <p>
+      <a href={withBase('/')}>Zurück zur Startseite</a>
+    </p>
+  </div>
+</BaseLayout>
+
+<script>
+  import { navigate } from 'astro:transitions/client';
+  import {
+    TRANSITION_VARIANTS,
+    getTransitionVariant,
+    setTransitionVariant,
+  } from '../../lib/pageWipe';
+
+  const LABELS: Record<string, string> = {
+    wipe: 'Standard: blaue Blende',
+    blatt: 'Zeichenblatt',
+    schriftfeld: 'Schriftfeld',
+    schalung: 'Schalung',
+  };
+
+  function init() {
+    const indicator = document.querySelector<HTMLElement>('[data-transition-active]');
+    const show = () => {
+      const name = getTransitionVariant() ?? 'wipe';
+      if (indicator) {
+        indicator.textContent = LABELS[name];
+        indicator.dataset.transitionChoice = name;
+      }
+      document.querySelectorAll<HTMLElement>('button[data-transition-choice]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.transitionChoice === name));
+      });
+    };
+    show();
+    document.querySelectorAll<HTMLElement>('button[data-transition-choice]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const name = TRANSITION_VARIANTS.find(
+          (variant) => variant === button.dataset.transitionChoice,
+        );
+        await setTransitionVariant(name);
+        show();
+        navigate(button.dataset.target ?? '/');
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  .check {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    padding-top: var(--space-l);
+    padding-bottom: var(--space-xl);
+  }
+  .check__title {
+    font-size: clamp(44px, 9vw, 72px);
+  }
+  .check__text {
+    max-width: 62ch;
+  }
+  .check__list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-m);
+  }
+  .check__item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+    align-items: center;
+  }
+  .check__item p {
+    max-width: 48ch;
+  }
+  [data-transition-active] {
+    color: var(--accent);
+  }
+  button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+</style>
