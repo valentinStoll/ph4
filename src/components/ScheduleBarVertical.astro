@@ -5,7 +5,7 @@
  * centred on its own hour, so it never drifts away from its tick). aria-hidden; the figure in
  * ScheduleBar carries the text alternative.
  */
-import type { ScheduleView } from '../lib/schedule';
+import { VERTICAL_BAR_PX, type ScheduleView } from '../lib/schedule';
 import ScheduleChip from './ScheduleChip.astro';
 
 interface Props {
@@ -15,7 +15,7 @@ interface Props {
 const { view } = Astro.props;
 ---
 
-<div class="schedule__vertical" aria-hidden="true">
+<div class="schedule__vertical" aria-hidden="true" style={`--sv-height: ${VERTICAL_BAR_PX}px`}>
   <div class="sv__grid">
     <div class="sv__axis">
       {view.clockLabels.map((label) => (

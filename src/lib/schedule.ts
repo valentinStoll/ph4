@@ -261,8 +261,8 @@ export interface ScheduleView {
   legend: { kind: SegmentKind; label: string }[];
 }
 
-/** Height of the vertical bar in px (`--sv-height` in ScheduleBar.css). */
-const VERTICAL_BAR_PX = 760;
+/** Height of the vertical bar in px; the single source for `--sv-height` (set inline by ScheduleBarVertical). */
+export const VERTICAL_BAR_PX = 760;
 const NOTE_LINE_PX = 13.2;
 /** Room for the -2deg tilt of a note box. */
 const NOTE_TILT_PX = 5;

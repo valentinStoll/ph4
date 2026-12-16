@@ -33,7 +33,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 4.4 GitHub Pages workflow
 ## Phase 5
 - [x] 5.0 Usability audit
-- [ ] 5.1 Anti-slop pass
+- [x] 5.1 Anti-slop pass
 - [ ] 5.2 Accessibility and performance
 - [ ] 5.3 Code review
 - [ ] 5.3b Transition variants (low priority; 3 alternatives on /test/transitions/, blue wipe stays default, SPEC unchanged)

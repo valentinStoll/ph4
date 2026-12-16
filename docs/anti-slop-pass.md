@@ -23,3 +23,8 @@ Screenshots `.shots/5.1/{desktop,laptop,mobile}` reviewed for home and BR-01 (la
 - Starter page hero right half is empty on desktop; mobile home starter box is ~523px tall with a black gap above the jar. SPEC/mockups do not prescribe otherwise, so left unchanged.
 - PDF margin of 96px instead of 120px is my reading of "section rhythm".
 - Mobile notes may overlap by a pixel or two only if two long notes sit closer than ~13px; not the case with current data.
+
+## Completion (2026-12-16)
+- The page-by-page mockup comparison that part 1 skipped was done by critic round d of the quality loop (BUGS.md B-037…B-048, all fixed except B-042, which needs Valentin).
+- glueUnits checked for false positives in the built pages: only real units match ("3 große" is excluded by the lookahead).
+- The vertical schedule height is now a single source: `VERTICAL_BAR_PX` in src/lib/schedule.ts sets `--sv-height` inline.
