@@ -39,11 +39,19 @@ const variantSchema = z.object({
   ingredients: z.array(ingredientSchema).min(1),
 });
 
+// Durations read like "45 min", "3–4 h", "1–1,5 h", "ca. 24 h" or "über nacht".
+// Unquoted YAML flow values break at the comma ("1–1,5 h" -> "1–1"), so a value
+// without a unit fails the build instead of printing wrong.
+const DURATION_PATTERN = /^(über nacht|(ca\. )?\d+(,\d+)?(–\d+(,\d+)?)? (min|h))$/;
+const durationSchema = z
+  .string()
+  .regex(DURATION_PATTERN, 'duration must look like "45 min", "3–4 h", "1–1,5 h" (quote values with a comma)');
+
 const stepSchema = z.object({
   phase: z.string().min(1),
   text: z.string().min(1),
   // Empty while a placeholder step has no duration yet.
-  duration: z.string(),
+  duration: z.union([z.literal(''), durationSchema]),
   note: z.string().optional(),
 });
 
@@ -53,7 +61,7 @@ const scheduleSegmentSchema = z
     to: z.number(),
     kind: z.enum(SEGMENT_KINDS),
     label: z.string().min(1),
-    duration: z.string().min(1),
+    duration: durationSchema,
   })
   .refine((s) => s.to > s.from, { message: 'segment "to" must be greater than "from"' });
 
@@ -119,7 +127,7 @@ const scheduleSchema = z
 const planSchema = z.object({
   id: z.string().min(1),
   label: z.string().min(1),
-  duration: z.string().min(1),
+  duration: durationSchema,
   steps: z.array(stepSchema).min(1),
   schedule: scheduleSchema,
 });

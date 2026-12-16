@@ -23,6 +23,7 @@ import {
   formatBasket,
   formatFactor,
   formatYield,
+  formatIngredientCount,
   scaleAmount,
   type ScaleFactor,
 } from './scaling';
@@ -73,7 +74,7 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
     .querySelector(`table[data-variant="${state.variant}"]`)
     ?.querySelectorAll('tbody tr');
   root.querySelectorAll<HTMLElement>('[data-parts-count]').forEach((element) => {
-    element.textContent = String(activeRows?.length ?? 0);
+    element.textContent = formatIngredientCount(activeRows?.length ?? 0);
   });
   root.querySelectorAll<HTMLButtonElement>('[data-recipe-option]').forEach((button) => {
     const option = button.dataset.recipeOption;

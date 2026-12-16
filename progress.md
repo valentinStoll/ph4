@@ -231,6 +231,7 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 - bugs-b2: B-004 not changed: SPEC §2 says codes are stencil, the mockup uses Martian Mono 10px; SPEC wins.
 - bugs-b2: the sheet's inner list header keeps only the yield ("2× menge") under the sheet's black title bar; the list h2 stays visually hidden as the dialog label.
 - bugs-b2: PDF preview image link is aria-hidden with tabindex -1 (button is the accessible link).
+- bugs-b4: overnight plan phases relabelled to the example clock times and the oven segment split into preheat note + bake (derived from step 080 text, no new baking facts); small g/ml amounts below 20 scale in 0,5 g steps.
 
 ## Blocked
 (task, reason, what was tried)
@@ -260,3 +261,8 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 - B-020: all nav controls sit in the top 50px (pill, "schließen ×"), the hardest reach for one thumb. SPEC §3 fixes the pill top centre. Move the open panel's close control to the bottom on mobile?
 - B-021: on mobile home the centre row's photo expanding/collapsing while scrolling shifts everything below by ~276px (SPEC §5.5). Keep, or reserve the photo space / overlay the photo instead?
 - B-024: flour and plan toggles exist only at the top of the recipe page, not in the mobile parts sheet. Add them to the sheet?
+- B-027: BR-01 "über nacht" says "ca. 24 h", but its example schedule runs vorabend 21:00 → tag 2 07:30 (34,5 h). Which total is right, or should the schedule change?
+- B-029: BR-01 bake: is the lid-on phase at 250 °C or 230 °C? And what is your doneness sign (sound, core temperature, colour)?
+- B-030: water/dough/room/fridge temperature and pot size are nowhere on the page. Add them to step texts, or a structural field?
+- B-031: BR-01 takes the starter "aus dem Kühlschrank", the starter page says fed daily at room temperature; how much to feed to get the 120 g?
+- B-032: the PDF always shows the "über nacht" plan; one PDF per plan, or only the default plan?

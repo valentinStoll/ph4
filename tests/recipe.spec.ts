@@ -36,10 +36,13 @@ function ingredientsByVariant(id: string): Map<string, Ingredient[]> {
 
 /** Expected display: grams rounded half up, German decimal comma otherwise. */
 function expectedAmount({ amount, unit }: Ingredient, factor: number): string {
+  const exact = amount * factor;
   const scaled =
     unit === 'g' || unit === 'ml'
-      ? Math.round(amount * factor)
-      : Math.round(amount * factor * 10) / 10;
+      ? exact < 20
+        ? Math.round(exact * 2) / 2
+        : Math.round(exact)
+      : Math.round(exact * 10) / 10;
   return `${String(scaled).replace('.', ',')} ${unit}`;
 }
 
@@ -199,6 +202,8 @@ test.describe('BR-01', () => {
     // Spot checks of the half-up rounding: 365 × 0.5 = 182.5 → 183, 225 × 1.5 = 337.5 → 338.
     await page.getByRole('button', { name: '0,5×', exact: true }).click();
     expect(await visibleAmounts(page)).toContain('183 g');
+    // Small amounts keep half grams: salt 11 g × 0.5 = 5.5 g.
+    expect(await visibleAmounts(page)).toContain('5,5 g');
     await page.getByRole('button', { name: '1,5×', exact: true }).click();
     expect(await visibleAmounts(page)).toContain('338 g');
     await expect(page.locator('.recipe-aside .parts-list__hint')).toContainText('länger');

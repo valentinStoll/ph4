@@ -43,14 +43,15 @@ test.describe('mobile bar and sheet', () => {
     await expect(bar).toBeVisible();
     await expect(bar).toContainText('Stückliste');
     const rows = await page.locator('.recipe-aside .parts-list__table tbody tr').count();
-    await expect(bar).toContainText(`${rows} zutaten`);
+    await expect(bar).toContainText(rows === 1 ? '1 zutat ' : `${rows} zutaten`);
     await expect(page.locator('.recipe-aside .parts-list')).toBeHidden();
 
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const barBox = (await bar.boundingBox())!;
     const footerBox = (await page.locator('.site-footer').boundingBox())!;
     expect(barBox.y + barBox.height).toBeCloseTo(page.viewportSize()!.height, 0);
-    expect(footerBox.y + footerBox.height).toBeLessThanOrEqual(barBox.y);
+    // 1px tolerance: the page height is fractional, the scroll end is rounded.
+    expect(footerBox.y + footerBox.height).toBeLessThanOrEqual(barBox.y + 1);
   });
 
   test('cold first load: bar visible and stacked list hidden before any script ran', async ({
@@ -151,7 +152,7 @@ test.describe('mobile bar and sheet', () => {
     for (let i = 0; i < (await variantButtons.count()); i++) {
       await variantButtons.nth(i).click();
       const rows = await page.locator(`${SHEET} .parts-list__table:not([hidden]) tbody tr`).count();
-      await expect(bar).toContainText(`${rows} zutaten`);
+      await expect(bar).toContainText(rows === 1 ? '1 zutat ' : `${rows} zutaten`);
       await bar.tap();
       await sheetSettled(page);
       const aside = await page
@@ -197,7 +198,7 @@ test.describe('mobile bar and sheet', () => {
     const bar = page.locator(BAR);
     // No leading separator in the right-hand group, no factor at 1×.
     const count = bar.locator('.parts-bar__count');
-    expect((await count.innerText()).trim()).toMatch(/^\d+ zutaten/);
+    expect((await count.innerText()).trim()).toMatch(/^\d+ zutat(en)?/);
     await bar.tap();
     await sheetSettled(page);
     // The title is shown once: the sheet bar; the list's own h2 is visually hidden.
@@ -216,7 +217,7 @@ test.describe('mobile bar and sheet', () => {
     );
     await page.locator(`${SHEET} [data-parts-close]`).tap();
     await expect.poll(() => sheetOpen(page)).toBe(false);
-    expect((await count.innerText()).trim()).toMatch(/^2× · \d+ zutaten/);
+    expect((await count.innerText()).trim()).toMatch(/^2× · \d+ zutat(en)?/);
   });
 
   test('axe: no violations with the sheet open', async ({ page }) => {

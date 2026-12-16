@@ -21,11 +21,11 @@ plans:
     steps:  # Platzhalter-Ablauf, Texte TODO(valentin)
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", duration: "5 min" }
       - { phase: Morgens, text: "Starter füttern, warten bis er verdoppelt ist.", duration: "3–4 h" }
-      - { phase: Mittags, text: "Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
+      - { phase: Morgens, text: "Mehl und Wasser mischen (Autolyse).", duration: "45 min" }
       - { phase: Mittags, text: "Starter und Salz einarbeiten.", duration: "10 min" }
-      - { phase: Nachmittags, text: "Stockgare mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h" }
-      - { phase: Abends, text: "Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
-      - { phase: Nachts, text: "Abgedeckt in den Kühlschrank.", duration: "10–14 h" }
+      - { phase: Mittags, text: "Stockgare mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen.", duration: "4–6 h" }
+      - { phase: Nachmittags, text: "Vorformen, 20 min ruhen, straff formen, in den Gärkorb.", duration: "40 min" }
+      - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", duration: "10–14 h" }
       - { phase: Tag 2, text: "Topf 50 min bei 250 °C vorheizen, einschneiden, 20 min mit Deckel, 20–25 min ohne bei 230 °C.", duration: "1,5 h" }
       - { phase: Tag 2, text: "Mindestens 2 h auskühlen lassen.", duration: "2 h" }
     schedule:
@@ -36,17 +36,19 @@ plans:
         - { from: 13, to: 14, kind: dough, label: autolyse, duration: 45 min }
         - { from: 14, to: 19, kind: dough, label: stockgare, duration: 4–6 h }
         - { from: 19, to: 20, kind: dough, label: formen, duration: 40 min }
-        - { from: 20, to: 33, kind: fridge, label: kühlschrank, duration: 10–14 h }
-        - { from: 33, to: 34.5, kind: oven, label: ofen, duration: "1,5 h" }
+        - { from: 20, to: 33.83, kind: fridge, label: kühlschrank, duration: 10–14 h }
+        - { from: 33.83, to: 34.5, kind: oven, label: ofen, duration: 40–45 min }
         - { from: 34.5, to: 36.5, kind: cool, label: auskühlen, duration: 2 h }
-      ticks: [0, 9, 13, 14, 15, 16, 17, 19, 20, 33]
+      ticks: [0, 9, 13, 14, 15, 16, 17, 19, 20, 33, 33.83]
       notes:
         - { at: 0, text: "starter raus, füttern", row: 0, align: left }
         - { at: 9, text: "nochmal füttern", row: 1, align: left }
+        - { at: 13, text: "mehl + wasser mischen", row: 2, align: left }
         - { at: 14, text: "starter + salz rein", row: 0, align: left }
         - { at: 15, text: "dehnen & falten", row: 1, align: left }
         - { at: 19, text: "formen", row: 2, align: left }
-        - { at: 33, text: "einschneiden, ab in den ofen", row: 0, align: right }
+        - { at: 33, text: "ofen vorheizen", row: 1, align: left }
+        - { at: 33.83, text: "einschneiden, ab in den ofen", row: 0, align: right }
   - id: tag
     label: An einem Tag
     duration: ca. 13 h
@@ -68,7 +70,7 @@ plans:
         - { from: 3.5, to: 4.5, kind: dough, label: autolyse, duration: 45 min }
         - { from: 4.5, to: 9.5, kind: dough, label: stockgare, duration: 4–6 h }
         - { from: 9.5, to: 10.25, kind: dough, label: formen, duration: 40 min }
-        - { from: 10.25, to: 11.75, kind: dough, label: stückgare, duration: 1–1,5 h }
+        - { from: 10.25, to: 11.75, kind: dough, label: stückgare, duration: "1–1,5 h" }
         - { from: 11.75, to: 12.25, kind: fridge, label: kühlen, duration: 20–30 min }
         - { from: 12.25, to: 13, kind: oven, label: ofen, duration: 40–45 min }
         - { from: 13, to: 15, kind: cool, label: auskühlen, duration: 2 h }

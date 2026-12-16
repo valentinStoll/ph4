@@ -10,6 +10,7 @@
  * on the very first paint. Without JS a <noscript><style> in BaseLayout turns
  * the bar off and the stacked list back on. Mobile only (≤767px).
  */
+import { formatIngredientCount } from '../lib/scaling';
 import type { RecipeVariant } from '../lib/recipes';
 import PartsList from './PartsList.astro';
 
@@ -35,7 +36,7 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
   <span class="parts-bar__title">Stückliste</span>
   <span class="parts-bar__count">
     <span data-parts-factor hidden></span>
-    <span data-parts-count>{initialCount}</span> zutaten
+    <span data-parts-count>{formatIngredientCount(initialCount ?? 0)}</span>
     <span aria-hidden="true"> ↑</span>
   </span>
 </button>

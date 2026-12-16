@@ -22,6 +22,13 @@ const CASES = [
     replace: '{ from: 12, to: 14, kind: dough',
     expect: 'must not overlap',
   },
+  {
+    // YAML flow trap (B-026): the comma ends an unquoted value, leaving "1–1".
+    name: 'unquoted duration with a comma',
+    find: 'duration: "1–1,5 h" }',
+    replace: 'duration: 1–1,5 h }',
+    expect: 'duration must look like',
+  },
 ];
 
 function runCase({ name, find, replace, expect }) {

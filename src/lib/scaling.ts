@@ -7,16 +7,21 @@
 export const SCALE_FACTORS = [0.5, 1, 1.5, 2] as const;
 export type ScaleFactor = (typeof SCALE_FACTORS)[number];
 
-/** Units weighed on a kitchen scale: rounded to whole numbers. */
-const WHOLE_UNITS = new Set(['g', 'ml']);
+/** Units weighed on a kitchen scale. */
+const WEIGHED_UNITS = new Set(['g', 'ml']);
+/** Below this, weighed amounts (salt, yeast) keep half-gram steps. */
+const HALF_GRAM_LIMIT = 20;
 
 /**
- * Scaled amount: grams (and ml) rounded half up to whole units, anything
- * else (pieces, spoons) to one decimal.
+ * Scaled amount: grams (and ml) from 20 upwards rounded half up to whole
+ * units, smaller ones (salt, yeast) to 0,5 steps; anything else (pieces,
+ * spoons) to one decimal.
  */
 export function scaleAmount(amount: number, unit: string, factor: number): number {
   const scaled = amount * factor;
-  if (WHOLE_UNITS.has(unit.toLowerCase())) return Math.round(scaled);
+  if (WEIGHED_UNITS.has(unit.toLowerCase())) {
+    return scaled < HALF_GRAM_LIMIT ? Math.round(scaled * 2) / 2 : Math.round(scaled);
+  }
   return Math.round(scaled * 10) / 10;
 }
 
@@ -33,6 +38,11 @@ export function formatNumber(value: number): string {
 /** Amount with unit as shown in the parts list ("338 g"). */
 export function formatAmount(value: number, unit: string): string {
   return `${formatNumber(value)} ${unit}`;
+}
+
+/** Ingredient count with singular/plural ("1 zutat", "5 zutaten"). */
+export function formatIngredientCount(count: number): string {
+  return `${count} ${count === 1 ? 'zutat' : 'zutaten'}`;
 }
 
 /** Factor label for the buttons ("0,5×"). */
