@@ -37,7 +37,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 5.2 Accessibility and performance
 - [x] 5.3 Code review
 - [ ] 5.3b Transition variants (low priority; 3 alternatives on /test/transitions/, blue wipe stays default, SPEC unchanged)
-- [ ] 5.4 Report
+- [x] 5.4 Report
 
 ## Quality loop (active since 2026-12-16)
 Valentin finds the site far from finished. Mode: BUGS.md is the work list. Rounds: one read-only critic per lens (a first-time visitor, b one-thumb mobile, c baking BR-01 from the page, d design critic vs SPEC/mockups, e broken things) at 1512/1280/390 → findings in BUGS.md → builder fixes highest severity in small batches → verifier re-checks → mark fixed, commit "fix: …" per batch. Repeat until a full round finds no high and at most a few medium. Then 5.1 (part 1 committed as a9ef5f6, verification pending) → 5.4;

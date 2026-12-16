@@ -1,0 +1,218 @@
+# pH4: Bericht für Valentin
+
+Stand: 2026-12-16, Branch `build/overnight`. Nichts wurde deployt oder gepusht.
+
+## 1. Kurzfassung
+
+Die Seite steht komplett: Startseite, drei Rezeptseiten (BR-01, BR-02, BR-05), Starter-Seite, 404, Impressum, Datenschutz, Rezept-PDFs, Favicons und OG-Bilder, dazu ein manueller GitHub-Pages-Workflow. Design, Bewegung (Morph-Navigation, Starter-Glas, Laib mit Ofentrieb, Reveal, blauer Seitenwechsel) und Barrierefreiheit sind nach SPEC umgesetzt und per Playwright getestet. Die Qualitätsschleife hat 64 Funde ergeben, 48 sind behoben, 12 brauchen dich. Es fehlen vor allem deine eigenen Texte: Einleitung, Untertitel, FAQ, PDF-Zeilen, Mengen und Schritte für BR-02 und BR-05, Impressum und Datenschutz (siehe Abschnitt 6). Heute zu tun: (1) die 25 Fragen in Abschnitt 5 beantworten, vor allem Starter-Zeit, Dauer BR-01, Ofentemperatur und PDF je Plan; (2) einmal in `npm run dev` einen PDF-Link öffnen, weil ich das hier nicht testen konnte; (3) Lighthouse selbst laufen lassen; (4) echte GitHub-URL und Impressumsdaten eintragen, bevor du veröffentlichst.
+
+## 2. Was gebaut wurde
+
+- **Startseite `/`**: Wortmarke, Einleitung mit Starter-Button, gepunkteter Laib mit Ofentrieb, Bemaßungslinie und Randnotiz; Starter-Block mit animiertem ASCII-Glas; Rezeptliste mit Foto bei Hover (mobil: Zeile in der Mitte klappt auf); "Was ich gelernt habe".
+- **Rezeptseiten `/rezepte/<slug>/`**: Hero mit Foto und Schriftfeld, Stückliste mit Umschalter für Mehl, Plan und "andere menge" (0,5× bis 2×), Arbeitsplan, Zeitplan-Balken (horizontal und vertikal, Beispiel-Uhrzeiten), FAQ, PDF-Block. Mobil: schwarze Stücklisten-Leiste unten mit Sheet.
+- **Starter `/starter/`**: Glas, Fütterungsrhythmus, Fütterung, Entwurfstexte (alle mit "Entwurf:" markiert). Es gab kein Mockup; die Seite ist aus der Rezeptseiten-Familie zusammengesetzt.
+- **Navigation**: Morph-Pille oben mittig (reines TypeScript, kein React), Focus-Trap, Esc, Hide-on-Scroll, Fallback ohne JavaScript.
+- **Seitenwechsel**: blaue Wipe-Blende über Astro View Transitions; bei reduzierter Bewegung sofort.
+- **PDF**: pro Rezept ein A4-Blatt unter `/pdf/<slug>.pdf` (ca. 200 kb), beim Build per Chromium erzeugt, mit Vorschaubild auf der Rezeptseite. In `npm run dev` rendert ein Dev-Plugin (`scripts/dev-pdf.mjs`) PDF und Vorschau bei Bedarf.
+- **Favicons und OG**: `favicon.svg`/`.ico`, Apple-Touch-Icon, 512er-Icon; ein OG-Bild pro Rezept, eines für den Starter, eines als Standard. Alles beim Build gerendert.
+- **404, Impressum, Datenschutz**: 404 nach Mockup (Variante b), Rechtstexte nur als Gliederung mit TODO-Zeilen.
+- **Deploy**: `.github/workflows/deploy.yml`, nur manuell (`workflow_dispatch`), siehe Abschnitt 10.
+- **Tests**: Playwright für Desktop 1512/1280, Mobil 390, Querformat 844×390 und reduzierte Bewegung; axe-Suite für alle Seiten.
+
+## 3. Qualitätsschleife
+
+Runden: a (Erstbesucher), b (Daumen mobil), c (BR-01 wirklich backen), d (Design gegen SPEC/Mockups), e (Kaputtes), dann a2 und b2 als Wiederholung. b2 fand 0 high und 2 medium, damit war das Abbruchkriterium erreicht. Acht Fix-Batches, je ein Commit "fix: …".
+
+Zahlen aus `BUGS.md` (64 Funde, B-001 bis B-064):
+
+| Status | Anzahl |
+|---|---|
+| behoben | 48 |
+| braucht dich | 12 (B-010, 016, 020, 021, 024, 027, 029, 030, 031, 032, 042, 057) |
+| offen (low) | 2 (B-005, B-015) |
+| bewusst nicht geändert | 2 (B-004 SPEC gewinnt; B-023 Swipe-zum-Schließen zurückgestellt) |
+
+Wichtigste behobene Funde:
+- **B-001, dein Fund "PDF geht nicht"**: Ursache war, dass PDF, Vorschau und Größenangabe erst im Build entstehen; im Dev-Server gab es 404 und `__PDF_SIZE__` im Text. Der gebaute Stand war in Ordnung. Jetzt rendert das Dev-Plugin bei Bedarf, mit Fallback.
+- **B-002, dein Fund "Glas mobil zu groß"**: kompaktes, animiertes 12×7-Glas in einer Spalte rechts neben dem Text, wie im Mockup Final-Mobil-Start.
+- B-006/B-013: "1 laib" und Gärkorb blieben bei 2× stehen. Jetzt "2× menge" und "bei 1×: <Korb>".
+- B-026: Dauer "1–1,5 h" wurde wegen eines YAML-Kommas als "1–1" gelesen. Behoben, das Schema und ein Test lehnen so etwas jetzt ab.
+- B-028: im Zeitplan "Über Nacht" stand "einschneiden, ab in den Ofen" 50 min vor dem heißen Topf. Jetzt mit Vorheizen-Notiz wie im Tagesplan.
+- B-037/B-038/B-053 bis B-055/B-061/B-064: Handy im Querformat (Randnotiz über dem Laib, Hero zu groß, Foto größer als der Bildschirm, Layouts nur ab 768 px).
+- B-049: doppelte id `inhalt` im Impressum (Hauptbereich bekam falschen Namen).
+- B-052: Schriftfeld-Werte liefen mobil ineinander ("an einem taca. 12 h").
+- B-060: Tippen neben die offene Navigation löste zusätzlich die Seite darunter aus.
+- B-017/B-018/B-022/B-025/B-058: Touch-Größen und Querformat bei den Rezepten.
+
+## 4. Abweichungen von SPEC/Mockup
+
+Nur was du sehen würdest:
+
+**Navigation und Startseite**
+- Wordmark ist Link zur Startseite; Nav-Panel ist nur eine Liste ohne Foto-Vorschau (dein Feedback 3.1c).
+- Hover-Foto in der Rezeptliste ist kleiner als im Mockup (ca. 169×129 px bei 1512), damit es nie Text verdeckt; die Plan-/Dauerzeile blendet dabei aus.
+- Mobiler Starter-Kasten: animiertes Mini-Glas in rechter Spalte, "ST-00" in Stencil statt Mono (SPEC).
+- Erklärtext der Startseite und Einleitung sind TODO statt Mockup-Text (persönlicher Text).
+- Startseite Querformat (Handy): zwei Spalten, kein Mockup dafür.
+
+**Rezeptseite**
+- Beschriftung der Stückliste mobil: "Stückliste · n zutaten ↑".
+- Kicker-Zeilen reduziert (doppelte Infos entfernt), "krume · <Name>" aus Daten gebaut.
+- Notiz "geh nach dem teig, nicht nach der uhr" im Arbeitsplan entfernt, weil sie 300 px darunter als Schlusszeile doppelt stand.
+- Mobil: Stückliste als Sheet statt gestapelt; Krume-Foto mobil ausgeblendet (nicht im Mobil-Mockup).
+- "Rezept als PDF" sitzt nur noch im PDF-Block nach dem Zeitplan (mit Vorschaubild), nicht mehr im Hero (dein Feedback, Punkt 8).
+- BR-01-Fotos getauscht: BR-01 zeigt `rund.jpg`, BR-02 `oval.jpg` (Annahme, Frage 1).
+- Auskühlen im Zeitplan: schlichte weiße Füllung, weil SPEC kein Muster definiert.
+
+**Fokus, Farben, Schrift**
+- Fokus-Ecken auf Schwarz (Starter-Kasten, Leisten) in Papierfarbe statt Blau, wegen Kontrast (Frage 22).
+- Beschriftung der Bemaßungslinie ist Tinte statt Blau (AA-Kontrast, Frage 24).
+- Schriftfeld-Labels mobil 9 px; Codes (ST-00, BR-01) in Stencil laut SPEC, nicht Mono wie im Mockup.
+
+**Technik**
+- PDF-Vorschau ist ein Screenshot der Druckseite, kein aus dem PDF gerastertes Bild.
+- OG-Bilder sind PNG, nicht AVIF/WebP, weil Link-Vorschauen PNG/JPEG brauchen.
+- Texturen als AVIF, Laib-Sprite als WebP, mit Fallbacks.
+
+## 5. Fragen an dich
+
+Alle offenen Fragen aus `progress.md` und die Zeilen "needs Valentin" aus `BUGS.md`, dedupliziert.
+
+1. **Fotos** (Rezeptseiten, Liste): `oval.jpg` ist jetzt BR-02, BR-01 zeigt `rund.jpg`. Stimmt das, und hast du ein eigenes Weizenbrot-Foto?
+2. **Starter-Entwurfstexte** (`src/content/starter/st-00-starter.md`, alle mit "Entwurf:"): Einleitung, 1:1:1 / 1:2:2, Temperatur, Mehl, Roggen auf Weizen umstellen. Bitte prüfen oder in deinen Worten neu schreiben. "1:2:2 arbeitet langsamer" ist von mir abgeleitet, nicht von dir.
+3. **BR-01 "An einem Tag"** (`src/content/recipes/br-01-weizenbrot.md`): kompletter Plan ist Entwurf (Start 07:00, Autolyse 45 min, Stockgare 4–6 h, Ofen 19:15). Bitte prüfen, auch ob mehr Starter nötig ist als beim Übernacht-Plan.
+4. **Mobile Leiste**: "Stückliste · n zutaten ↑" (so in SPEC/Mockup) oder "Zutaten · Stückliste"?
+5. **Backzeit-Hinweis bei "andere menge"** (`BAKE_TIME_HINTS` in `src/content/site.ts`, z. B. "backzeit grob 15–20 min länger", Zusatz "schätzung"): generische Formulierung von mir. Bestätigen oder ersetzen.
+6. **Hover-Foto Startseite**: reicht die kleinere Größe (ca. 169 px)? Mit Zeilen-Padding wären ca. 190 px möglich.
+7. **Starter-Zeit (B-010)**: Glas-Zeile sagt "verdoppelt" bei 4–6 h, deine Notizen und BR-01 sagen 3–4 h. Was stimmt für deinen Starter? Die Glas-Zeile in `st-00-starter.md` muss dann passen.
+8. **404, Impressum, Datenschutz**: 404-Text stammt aus dem Mockup (Wortlaut bestätigen). Für das Impressum brauche ich Name, Anschrift, Kontakt (§ 5 DDG); bei der Datenschutz-Gliederung Hosting-Anbieter und Aussage zu Cookies/Schriften prüfen.
+9. **Domain (4.4)**: eigene Domain? Dann Variable `PH4_SITE` setzen und `PH4_BASE` auf `/`. Standard ist `https://<owner>.github.io/<repo>/`.
+10. **Nav und Footer (5.0)**: (a) Pille mobil 52 px hoch für 44-px-Tippflächen? (b) Echte GitHub-URL (`GITHUB_URL` in `src/config.ts`, aktuell `https://github.com/`). (c) "Zum Starter" mobil 40 px (SPEC) oder 44 px?
+11. **Menge und Ausbeute**: Bedeutet 2× zwei Laibe oder einen großen? (Betrifft Korb-Zeile und Backzeit-Hinweis.) Und BR-05 (B-016): Ausbeute-Wort "1 laib", "1 kasten" oder "1 toastbrot" (`loaf.yieldLabel`)?
+12. **Build ohne `PH4_SITE`**: dann fehlen canonical, og:url und die URL-Zeile im PDF. Für lokale Builds ok, solange du beim Deploy `PH4_SITE` setzt?
+13. **Navigation im Daumenbereich (B-020)**: alle Bedienelemente der Nav liegen oben (SPEC §3). Schließen-Knopf mobil nach unten legen?
+14. **Aufklappendes Foto mobil (B-021/B-015)**: die Mittelzeile verschiebt beim Scrollen alles darunter um ca. 276 px (CLS ≈ 0,3). So lassen, Platz für das Foto reservieren oder Foto überlagern (SPEC §5.5)?
+15. **Mehl- und Plan-Umschalter im Sheet (B-024)**: nur oben auf der Seite. Auch im mobilen Sheet anbieten?
+16. **Dauer BR-01 (B-027)**: "ca. 24 h", aber der Beispielplan läuft von Vorabend 21:00 bis Ofen aus 07:30 (34,5 h). Welche Zahl stimmt, oder soll der Zeitplan geändert werden? Und was misst "dauer"?
+17. **Ofen BR-01 (B-029)**: Deckel-Phase bei 250 °C oder 230 °C? Woran erkennst du "gar" (Klopfen, Kerntemperatur, Farbe)?
+18. **Temperaturen (B-030)**: Wassertemperatur, Teigtemperatur, Raum- und Kühlschranktemperatur, Topfgröße stehen nirgends. In die Schritttexte oder als eigenes Feld (z. B. neben dem Gärkorb)?
+19. **Starter-Quelle (B-031)**: BR-01 nimmt den Starter "aus dem Kühlschrank", die Starter-Seite sagt täglich bei Zimmertemperatur. Wie viel füttern, damit 120 g herauskommen?
+20. **PDF und Pläne (B-032)**: das PDF zeigt immer "über nacht". Ein PDF pro Plan oder nur der Standardplan? Die `pdf.lines` sind noch leer.
+21. **PDF-Block (B-042)**: einziger Abschnitt ohne Überschrift und Linie. Überschrift "Zum Ausdrucken"?
+22. **Fokus auf Schwarz (B-040)**: Papier-Ecken statt Blau, bereits als konservative Lösung umgesetzt. OK?
+23. **PDF und 2× (B-057)**: PDF ist immer 1×. Hinweis "pdf · 1× menge · 201 kb" ergänzen oder PDF je Menge erzeugen?
+24. **Bemaßungslinie (5.2)**: Beschriftung in Tinte lassen, oder blau mit einem dunkleren Blau nur für kleine Schrift?
+25. **Starter-Seite (3.4)**: kein Mockup, Aufbau von mir. Rechte Hero-Hälfte auf Desktop ist leer, das Glas sitzt darunter. Passt das, oder soll das Glas in den Hero?
+
+## 6. Offene TODO(valentin)-Texte
+
+53 Fundstellen in 15 Dateien in `src/` (Test-Seiten ausgenommen).
+
+**Startseite**
+- Einleitungstext: `src/components/HomeIntro.astro`.
+- "Was ich gelernt habe": Platzhalter `src/components/HomeLessons.astro`, Fragen kommen aus den FAQ der Rezepte.
+- Texte zu bestätigen (aus Mockup): Randnotiz "das ohr! …", Standard-OG-Text: `src/content/site.ts`.
+
+**BR-01 Weizenbrot** (`src/content/recipes/br-01-weizenbrot.md`, 7 Stellen)
+- Untertitel, echte Maße, Schritttexte, 2 FAQ-Einträge, `pdf.lines`, `pdf.tip`.
+- Zusätzlich alle Texte "Entwurf:" im Tagesplan.
+
+**BR-02 Vollkornbrot** (`br-02-vollkornbrot.md`, 6 Stellen)
+- Untertitel, Maße, echte Mengen, Schritte (Platzhalter), FAQ, PDF-Zeilen und Tipp.
+
+**BR-05 Sauerteig-Toast** (`br-05-sauerteig-toast.md`, 6 Stellen)
+- Untertitel, Maße, Zutaten (nur ein Platzhalter), Schritte, FAQ, PDF-Zeilen und Tipp.
+
+**Starter** (`src/content/starter/st-00-starter.md`, `src/pages/starter.astro`)
+- Untertitel, drei Hinweise zu den Glas-Zeilen, alle Entwurfstexte, konkrete Fütterungsschritte (Platzhalter in `starter.astro`).
+
+**Rezeptfunktionen**
+- Backzeit-Hinweise je Faktor: `src/content/site.ts` (4 Zeilen).
+- Zeitplan "zeitplan folgt" bei leerem Plan: `src/components/ScheduleBar.astro`.
+- Schlusszeile "Geh nach dem Teig, nicht nach der Uhr." und 404-Text bestätigen: `src/content/site.ts`.
+
+**Impressum** (`src/pages/impressum.astro`, 4 Zeilen): Anbieter, Kontakt, Verantwortlicher für den Inhalt, Haftung.
+
+**Datenschutz** (`src/pages/datenschutz.astro`, 4 Zeilen): Verantwortlicher, Hosting, Cookies/Tracking/Schriften, Rechte.
+
+**Config**: GitHub-URL `src/config.ts`.
+
+## 7. Usability-Audit: offene Punkte
+
+Aus `docs/usability-audit.md` (13 Punkte, 4 behoben, 9 offen) und offenen BUGS:
+
+1. Pille mobil 36 px innen statt 44 px: Pille auf 52 px erhöhen (Frage 10a).
+2. GitHub-Link: Platzhalter-URL, öffnet im selben Tab: echte URL eintragen, evtl. `target="_blank" rel="noopener"`.
+3. Home-Zeilenfotos nur bei Hover oder Mittelzeile sichtbar: so gelassen; optional kleine Fotos in allen Zeilen auf Touch.
+4. Nach Seitenwechsel liegt der Fokus auf `body`: Fokus auf `main` setzen (Screenreader-Gewinn, kleine Änderung).
+5. 404-Button springt nach `/#rezepte`: ok; alternativ Link auf `/`.
+6. Mobile Stücklisten-Leiste verdeckt untere 56 px: kein Handlungsbedarf, Seite hat Polster.
+7. Sichtbare TODO-Texte: vor Veröffentlichung füllen (Abschnitt 6).
+8. "andere menge" überlappt bei 320 px den Faktor-Knopf um 3 px: Rand verkleinern.
+9. "Zum Starter" 40 px laut SPEC statt 44 px (Frage 10c); optische Markierung der aktuellen Seite im Nav-Panel nicht gebaut (nur `aria-current`).
+10. BUGS B-005: schlägt das Dev-PDF-Rendering fehl, speichert der Redirect die HTML-Druckseite als Download (nur Dev).
+11. BUGS B-015/B-021: Layoutsprung beim Aufklappen der Rezeptzeile (Frage 14).
+
+## 8. Leistung und Barrierefreiheit
+
+Aus `docs/performance.md` (390×844, 4× CPU-Drossel, Median aus 3 Läufen):
+
+| Messwert | Start vorher | Start nachher | BR-01 vorher | BR-01 nachher |
+|---|---|---|---|---|
+| JS (gzip) | 78,1 KB | 10,6 KB | 77,9 KB | 10,5 KB |
+| CSS (gzip) | 6,7 KB | 6,8 KB | 8,6 KB | 8,7 KB |
+| Schriften | 173,3 KB | 143,4 KB | 198,7 KB | 143,7 KB |
+| Bilder | 2458 KB | 647 KB | 1178 KB | 276 KB |
+| HTML (gzip) | 9,2 KB | 7,2 KB | 12,5 KB | 10,4 KB |
+| Gesamt | 2725 KB | 815 KB | 1476 KB | 449 KB |
+| TBT | 0 ms | 0 ms | 0 ms | 18 ms |
+| CLS | 0 | 0 | 0 | 0 |
+
+Haupthebel: Navigation ohne React, Texturen als AVIF, latin-ext-Schriften nur bei Bedarf. Netzwerk-Drosselung war nicht möglich, LCP-Werte sind deshalb zu optimistisch; die Bytes sind aussagekräftig.
+
+Barrierefreiheit: axe (WCAG 2.2 AA plus best-practice) meldet 0 Verstöße auf allen Seiten; Kontrast wird für Text auf Textur separat berechnet; ein Fund (Bemaßungsbeschriftung) wurde behoben.
+
+**Lighthouse lief nicht im Sandbox.** Bitte selbst ausführen (Chrome DevTools, Tab Lighthouse, oder `npx lighthouse http://localhost:4321/ --view` gegen `npm run preview`) für Start und eine Rezeptseite; Ziel Barrierefreiheit ≥ 95. Zusätzlich einmal in den DevTools unter Performance den Reveal-Sweep und den Concrete-Crossfade aufzeichnen; ein echter Trace war im Sandbox nicht möglich.
+
+## 9. Lokal starten
+
+```
+npm ci
+PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers npx playwright install chromium   # einmal, für PDFs, Icons, Tests
+npm run dev            # Entwicklung
+npm run build          # Astro-Build + PDFs + Icons/OG
+npm run check          # astro check
+npm run test:visual    # baut und startet Playwright
+npm run shoot -- <name>   # Screenshots nach .shots/<name>/
+```
+
+**Dev-PDF**: Das Dev-Plugin konnte ich hier nicht ausführen (der Sandbox erlaubt keinen Port). Bitte einmal in `npm run dev` ein Rezept öffnen und den PDF-Link, die Vorschau und den Download prüfen. Im gebauten Stand (`npm run build`, dann `npm run preview`) war alles in Ordnung.
+
+## 10. Deployen
+
+Siehe `README.md`. Kurz: in den Repo-Einstellungen Pages auf "GitHub Actions" stellen, optional `PH4_SITE`/`PH4_BASE` als Variablen setzen, dann Actions, "Deploy to GitHub Pages", Run workflow. Der Workflow läuft nur manuell, entfernt `dist/test/` aus dem Deploy und gibt `robots.txt` mit Sitemap-Verweis aus. Ich habe nichts deployt und nichts nach `main` oder zum Remote gepusht; alles liegt auf `build/overnight` (Tags `phase-0` bis `phase-4`).
+
+## 11. Screenshots
+
+`.shots/final/<viewport>/<seite>.png`, erzeugt mit `npm run shoot -- final`. Viewports: `desktop` (1280), `laptop` (1512×860), `mobile` (390) jeweils auch als `-reduced` (reduzierte Bewegung), dazu `landscape` (844×390). Pro Viewport: Startseite, drei Rezepte, Starter, Impressum, Datenschutz, 404, PDF-Druckseiten und OG-Bilder. `.shots/` ist nicht im Repo (git-ignoriert), du musst die Aufnahmen bei Bedarf selbst neu erzeugen. Stichproben (Laptop und Mobil Startseite) angesehen: Layout wie beschrieben, Platzhalter-TODOs sichtbar.
+
+## 12. Sandbox-Grenzen
+
+- Kein Port-Binding: `astro dev`, `astro preview`, Lighthouse konnten nicht laufen; Tests laden `dist/` über Request-Interception auf einer Fake-Origin.
+- Chromium nur mit `--single-process` (macOS-Sandbox); pro Test ein eigener Browser.
+- `page.pdf()` scheitert (IO.read); PDFs entstehen über `Page.printToPDF` per CDP.
+- Keine Git-Worktrees (`.git/worktrees` schreibgeschützt); Phase-2-Aufgaben liefen nacheinander.
+- Der Dev-Server und damit das Dev-PDF-Plugin wurde nie live gestartet.
+- Kein DevTools-Performance-Trace und keine Netzwerk-Drosselung.
+- Hallmark-Skill war nicht installiert, der Anti-Slop-Durchgang lief per Hand (`docs/anti-slop-pass.md`).
+
+## 13. Übergangs-Varianten
+
+Folgt, falls Zeit blieb. (Aufgabe 5.3b: drei Alternativen zum blauen Wipe auf `/test/transitions/`; der blaue Wipe bleibt Standard.)
+
+## 14. Backlog
+
+- Ausrüstungsseite: Foto, Erklärung, evtl. Affiliate-Link je Gerät.
+- Technik-Anleitungen (Einschneiden, Dehnen und Falten, Formen) mit deinen Fotos/Videos.
+- Kurzer Abschnitt zu den Mehlen, die du nutzt, und ihren Unterschieden (Inhalt noch zu besprechen).
+- Aus der Qualitätsschleife zurückgestellt: Swipe-nach-unten zum Schließen des Sheets (B-023); `NOTE_SHOTS`-Debug-Overlay in `tests/margin-notes.spec.ts` zeichnet den Zielpunkt mobil um ca. 25 px daneben (nur Debug).
