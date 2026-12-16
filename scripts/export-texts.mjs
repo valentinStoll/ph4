@@ -1,0 +1,748 @@
+// Regenerates docs/TEXTE.md (every user-facing text, grouped by page, with status)
+// from src/content, src/pages and the built dist/. Run `npm run build` first,
+// then `npm run texte`. `yaml` is a transitive dependency (via Astro).
+import { createRequire } from 'node:module';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+const ROOT = process.cwd();
+const require = createRequire(join(ROOT, 'package.json'));
+const YAML = require('yaml');
+
+const fm = (path) => YAML.parse(readFileSync(path, 'utf8').split(/^---$/m)[1]);
+const decode = (s) =>
+  s
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\u00a0/g, ' ')
+    .replace(/[\u2060\u00ad\u200b]/g, '');
+const strip = (s) =>
+  decode(s.replace(/<br[^>]*>/g, ' / ').replace(/<[^>]+>/g, ''))
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const TODO = 'TODO(valentin)';
+const F = 'fertig',
+  E = 'Entwurf',
+  T = 'TODO(valentin)',
+  FB = 'fertig (bestätigen)';
+const auto = (text, fallback = E) => (String(text).includes(TODO) ? T : fallback);
+
+const groups = []; // { title, intro?, rows: [ort, text, status] }
+let current;
+const group = (title, intro) => {
+  current = { title, intro, rows: [] };
+  groups.push(current);
+};
+const row = (ort, text, status) => current.rows.push([ort, String(text), status]);
+
+const cfgSite = readFileSync('src/content/site.ts', 'utf8');
+const general = fm('src/content/faq/general.md');
+const starter = fm('src/content/starter/st-00-starter.md');
+const recipeFiles = readdirSync('src/content/recipes')
+  .filter((f) => f.endsWith('.md'))
+  .sort();
+const recipes = recipeFiles.map((file) => ({
+  file,
+  slug: file.replace(/\.md$/, ''),
+  data: fm(join('src/content/recipes', file)),
+}));
+const fmtNum = (n) => String(n).replace('.', ',');
+const pos = (i) => String(i + 1).padStart(2, '0');
+
+// ---------- Überall ----------
+group(
+  'Überall',
+  'Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hier einmal und werden bei den einzelnen Seiten nicht wiederholt.',
+);
+row('Sprunglink (nur Tastatur) · BaseLayout.astro', 'Zum Inhalt', F);
+row(
+  'Browser-Tab und Link-Vorschau · Muster für alle Seiten außer der Startseite · BaseLayout.astro',
+  '<Seitenname> · pH4',
+  F,
+);
+row('Navigation · Wortmarke · MorphNav.astro', 'pH4', F);
+row('Navigation · Wortmarke, vorgelesen · MorphNav.astro', 'pH4, zur Startseite', F);
+row('Navigation · Bereich, vorgelesen · MorphNav.astro', 'Hauptnavigation', F);
+row('Navigation · Knopf geschlossen · MorphNav.astro', 'rezepte / +', F);
+row('Navigation · Knopf offen · morphNav.ts', 'schließen / ×', F);
+row('Navigation · offenes Menü, vorgelesen · morphNav.ts', 'Rezepte', F);
+row('Navigation · erster Eintrag · MorphNav.astro', 'Start', F);
+row(
+  'Navigation · weitere Einträge · MorphNav.astro',
+  'Titel von Starter und allen Rezepten (siehe dort)',
+  F,
+);
+row('Navigation · Marke bei unveröffentlichten Rezepten · DraftTag.astro', 'entwurf', F);
+row(
+  'Navigation ohne JavaScript · Zusatz bei unveröffentlichten Rezepten · MorphNav.astro',
+  '(entwurf)',
+  F,
+);
+row('Fußzeile · Wortmarke · Footer.astro', 'pH4', F);
+row('Fußzeile · Wortmarke, vorgelesen · Footer.astro', 'pH4, zur Startseite', F);
+row('Fußzeile · Bereich, vorgelesen · Footer.astro', 'Rechtliches und Quellcode', F);
+row('Fußzeile · Link 1 · Footer.astro', 'impressum', F);
+row('Fußzeile · Link 2 · Footer.astro', 'datenschutz', F);
+row('Fußzeile · Link 3 · Footer.astro', 'github', F);
+row('Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro', 'foto folgt', F);
+row('Fragen · Markierung · Tag.astro (Inhalt aus den Fragen)', 'ging schief', F);
+row('Fragen · Markierung · Tag.astro (Inhalt aus den Fragen)', 'abkürzung', F);
+row('Fragen · Aufklapp-Zeichen · FaqItem.astro', '+', F);
+row('Rezeptseite · Hero · Marke bei unveröffentlichten Rezepten · DraftTag.astro', 'entwurf', F);
+row(
+  'Rezeptseite · Umschalter · Beschriftung Mehl (nur bei mehr als einer Mehl-Variante) · RecipeToggles.astro',
+  'mehl',
+  F,
+);
+row(
+  'Rezeptseite · Umschalter · Beschriftung Plan (nur bei mehr als einem Plan) · RecipeToggles.astro',
+  'plan',
+  F,
+);
+row(
+  'Rezeptseite · Seitenspalte, vorgelesen · rezepte/[slug].astro',
+  'Stückliste und Schriftfeld',
+  F,
+);
+row('Rezeptseite · Stückliste · Überschrift · PartsList.astro', 'Stückliste', F);
+row(
+  'Rezeptseite · Stückliste · Tabellenbeschriftung, vorgelesen · PartsList.astro',
+  'Zutaten <Mehl-Variante>',
+  F,
+);
+row(
+  'Rezeptseite · Stückliste · Spaltenköpfe, vorgelesen · PartsList.astro',
+  'Pos. / Menge / Zutat',
+  F,
+);
+row('Rezeptseite · Stückliste · Knopf · PartsList.astro', 'andere menge', F);
+row('Rezeptseite · Stückliste · Mengen-Auswahl, vorgelesen · PartsList.astro', 'Menge', F);
+row('Rezeptseite · Stückliste · Faktoren · scaling.ts', '0,5× / 1× / 1,5× / 2×', F);
+row(
+  'Rezeptseite · Stückliste · Kopf bei anderem Faktor · scaling.ts',
+  '<Faktor> menge (z. B. 2× menge)',
+  F,
+);
+row(
+  'Rezeptseite · Stückliste · Fußzeile bei anderem Faktor · scaling.ts',
+  'bei 1×: <Gärkorb/Form>',
+  F,
+);
+row(
+  'Rezeptseite · Stückliste · Standard-Ertrag, wenn das Rezept keinen eigenen nennt · scaling.ts',
+  '1 laib',
+  F,
+);
+row('Rezeptseite mobil · Stückliste-Leiste · PartsSheet.astro', 'Stückliste', F);
+row('Rezeptseite mobil · Stückliste-Leiste · Zähler · scaling.ts', '<n> zutaten / 1 zutat', F);
+row(
+  'Rezeptseite mobil · Stückliste-Leiste · Faktor vor dem Zähler (nur bei anderem Faktor) · recipeControls.ts',
+  '<Faktor> · (z. B. 2× · )',
+  F,
+);
+row('Rezeptseite mobil · Stückliste-Leiste · Pfeil · PartsSheet.astro', '↑', F);
+row(
+  'Rezeptseite mobil · offene Stückliste · Kopf · PartsSheet.astro',
+  'Stückliste / <Ertrag> · schließen ↓',
+  F,
+);
+row('Rezeptseite · Schriftfeld · vorgelesen · TitleBlock.astro', 'Schriftfeld', F);
+row(
+  'Rezeptseite · Schriftfeld · Feldnamen · rezepte/[slug].astro',
+  'objekt / blatt / plan / dauer / stand',
+  F,
+);
+row('Rezeptseite · Krume · Beschriftung links · rezepte/[slug].astro', 'detail', F);
+row('Rezeptseite · Arbeitsplan · Überschrift · rezepte/[slug].astro', 'Arbeitsplan', F);
+row(
+  'Rezeptseite · Arbeitsplan · Tabellenbeschriftung, vorgelesen · WorkPlan.astro',
+  'Arbeitsplan „<Plan>“',
+  F,
+);
+row(
+  'Rezeptseite · Arbeitsplan · Spaltenköpfe · WorkPlan.astro',
+  'phase / ag / arbeitsgang / dauer',
+  F,
+);
+row(
+  'Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,5× · site.ts › BAKE_TIME_HINTS',
+  'TODO(valentin): backzeit grob 10–15 min kürzer · schätzung',
+  T,
+);
+row(
+  'Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 1,5× · site.ts › BAKE_TIME_HINTS',
+  'TODO(valentin): backzeit grob 10 min länger · schätzung',
+  T,
+);
+row(
+  'Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 2× · site.ts › BAKE_TIME_HINTS',
+  'TODO(valentin): backzeit grob 15–20 min länger · schätzung',
+  T,
+);
+row(
+  'Rezeptseite · Arbeitsplan · Schlusssatz · site.ts › SITE_NOTES.closing',
+  'Geh nach dem Teig, nicht nach der Uhr.',
+  FB,
+);
+row('Rezeptseite · Zeitplan · Überschrift · rezepte/[slug].astro', 'Beispiel-Zeitplan', F);
+row('Rezeptseite · Zeitplan · Ende der Leiste · ScheduleBarHorizontal.astro', 'genießen', F);
+row('Rezeptseite · Zeitplan · Legende · ScheduleBar.astro', 'du', F);
+row(
+  'Rezeptseite · Zeitplan · Legende (nur die Arten, die im Plan vorkommen) · schedule.ts',
+  'starter / teig / kühlschrank / ofen / auskühlen',
+  F,
+);
+row(
+  'Rezeptseite · Zeitplan mobil · Pfeil vor jedem Handgriff · ScheduleBarVertical.astro',
+  '← <Handgriff>',
+  F,
+);
+row(
+  'Rezeptseite · Zeitplan · Platzhalter, solange ein Plan keinen Zeitplan hat · ScheduleBar.astro',
+  'zeitplan folgt · TODO(valentin)',
+  T,
+);
+row(
+  'Rezeptseite · Zeitplan · vorgelesen · Titel · ScheduleBar.astro',
+  'Beispiel-Zeitplan „<Plan>“',
+  F,
+);
+row(
+  'Rezeptseite · Zeitplan · vorgelesen · Start · ScheduleBar.astro',
+  'Start als Beispiel: <Tag> <Uhrzeit> Uhr.',
+  F,
+);
+row(
+  'Rezeptseite · Zeitplan · vorgelesen · je Abschnitt · ScheduleBar.astro',
+  '<Abschnitt>, <Dauer>: <Tag> <Uhrzeit> bis <Tag> <Uhrzeit>',
+  F,
+);
+row(
+  'Rezeptseite · Zeitplan · vorgelesen · letzter Abschnitt · ScheduleBar.astro',
+  'danach: genießen',
+  F,
+);
+row(
+  'Rezeptseite · Zeitplan · vorgelesen · Liste der Handgriffe · ScheduleBar.astro',
+  'Handgriffe: / <Tag> <Uhrzeit>: <Handgriff>',
+  F,
+);
+row('Rezeptseite · Zeitplan · Tagesnamen · schedule.ts', 'vorabend / tag 1 / tag 2', F);
+row('Rezeptseite · PDF-Bereich · Überschrift · rezepte/[slug].astro', 'Rezept zum Mitnehmen', F);
+row(
+  'Rezeptseite · PDF-Bereich · Text · rezepte/[slug].astro',
+  'Stückliste und Ablauf auf einer Seite, zum Ausdrucken oder Aufhängen in der Küche.',
+  E,
+);
+row('Rezeptseite · PDF-Bereich · Knopf · rezepte/[slug].astro', 'PDF laden', F);
+row('Rezeptseite · Fragen · Überschrift · RecipeFaq.astro', 'Was ich gelernt habe', F);
+row(
+  'Rezeptseite · Fragen · Hinweis unter der Liste (Link auf „Allgemeine Fragen“) · RecipeFaq.astro',
+  'Allgemeine Fragen zu Teig, Starter und Ofen stehen auf der Startseite.',
+  E,
+);
+
+// ---------- Startseite ----------
+group('Startseite');
+row('Browser-Tab und Link-Vorschau · Titel · index.astro', 'pH4', F);
+row(
+  'Suchmaschinen und Link-Vorschau · Beschreibung · index.astro',
+  'pH4: Sauerteig-Rezepte mit Stückliste, Arbeitsplan und Beispiel-Zeitplan.',
+  E,
+);
+row(
+  'Link-Vorschau-Bild · Titel · site.ts › SITE_NOTES.ogDefault.title (auch für 404, Impressum, Datenschutz)',
+  'Sauerteig-Rezepte',
+  FB,
+);
+row(
+  'Link-Vorschau-Bild · Zeile · site.ts › SITE_NOTES.ogDefault.meta',
+  'stückliste · arbeitsplan · zeitplan',
+  FB,
+);
+row('Link-Vorschau-Bild · Wortmarke · og/[slug].astro', 'pH4', F);
+row('Wortmarke oben · index.astro', 'pH4', F);
+row('Einleitung · Bereich, vorgelesen · HomeIntro.astro', 'Einleitung', F);
+row('Einleitung · Text · HomeIntro.astro', 'TODO(valentin): kurzer Einleitungstext.', T);
+row('Einleitung · Knopf · Code · st-00-starter.md › code', 'ST-00', F);
+row('Einleitung · Knopf · Text · HomeIntro.astro', 'Zuerst: Starter füttern', F);
+row(
+  'Einleitung · Laib-Grafik, vorgelesen · OvenSpringLoaf.astro',
+  'Gestippelte Grafik meines Laibs, der im Ofen aufgeht',
+  F,
+);
+row(
+  'Einleitung · Randnotiz am Laib (zwei Zeilen) · site.ts › SITE_NOTES.loafNote',
+  'das ohr! entsteht im ofen, / wenn der schnitt aufreißt.',
+  FB,
+);
+row('Einleitung · Maßlinie unter dem Laib · HomeIntro.astro', 'Länge × Breite', F);
+row('Starter · Bereich, vorgelesen · index.astro', 'Starter', F);
+row('Starter · Code · st-00-starter.md › code', 'ST-00', F);
+row(
+  'Starter · Zeile neben dem Code (Desktop) · st-00-starter.md › feeding.ratio, feeding.schedule',
+  `${starter.feeding.ratio} · ${starter.feeding.schedule}`,
+  E,
+);
+row('Starter · Überschrift Desktop (zwei Zeilen) · index.astro', 'Erst der / Starter', F);
+row('Starter · Überschrift mobil · index.astro', 'Erst der Starter', F);
+row(
+  'Starter · Text (Desktop und mobil) · st-00-starter.md › intro',
+  starter.intro,
+  auto(starter.intro),
+);
+row(
+  'Starter · Glas, vorgelesen · StarterJar.astro',
+  'ASCII-Glas mit Starter, der aufgeht und wieder fällt.',
+  F,
+);
+starter.jarStages.forEach((s, i) =>
+  row(
+    `Starter · Glas-Stufe ${i + 1} (Zeit / Text) · st-00-starter.md › jarStages[${i}]`,
+    `${s.time} / ${s.label}`,
+    F,
+  ),
+);
+row('Starter · Randnotiz am Glas (Desktop) · st-00-starter.md › jarNote', starter.jarNote, FB);
+row('Starter · Knopf Desktop · index.astro', 'So füttere ich ihn', F);
+row('Starter · Knopf mobil · index.astro', 'Zum Starter', F);
+row('Rezepte · Überschrift · index.astro', 'Rezepte', F);
+row('Rezepte · Zähler · index.astro', `${recipes.length} brote`, F);
+for (const { file, data } of recipes) {
+  const plan = data.plans[0];
+  row(
+    `Rezepte · Zeile ${data.code} (Code / Name / Plan / Dauer) · ${file} › code, title, plans[0].label, plans[0].duration`,
+    `${data.code} / ${data.title} / ${plan.label} / ${plan.duration}`,
+    E,
+  );
+  if (!data.published) row(`Rezepte · Zeile ${data.code} · Marke · DraftTag.astro`, 'entwurf', F);
+}
+row('Was ich gelernt habe · Überschrift · HomeLessons.astro', 'Was ich gelernt habe', F);
+row('Was ich gelernt habe · Spalte 1 · Kopf · HomeLessons.astro', 'ging schief', F);
+row('Was ich gelernt habe · Spalte 2 · Kopf · HomeLessons.astro', 'abkürzung', F);
+for (const tag of ['ging schief', 'abkürzung']) {
+  general.entries.forEach((entry, i) => {
+    if (entry.tag !== tag) return;
+    row(
+      `Was ich gelernt habe · Spalte „${tag}“ · Frage · general.md › entries[${i}].question`,
+      entry.question,
+      auto(entry.question),
+    );
+    row(
+      `Was ich gelernt habe · Spalte „${tag}“ · Antwort · general.md › entries[${i}].answer`,
+      entry.answer,
+      auto(entry.answer),
+    );
+  });
+}
+if (
+  !general.entries.some((e) => e.tag === 'ging schief') ||
+  !general.entries.some((e) => e.tag === 'abkürzung')
+)
+  row('Was ich gelernt habe · leere Spalte · HomeLessons.astro', 'TODO(valentin)', T);
+
+// ---------- Starter ----------
+group('Starter', 'Seite /starter/.');
+row('Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro', `${starter.title} · pH4`, F);
+row(
+  'Suchmaschinen und Link-Vorschau · Beschreibung · st-00-starter.md › subtitle',
+  starter.subtitle,
+  auto(starter.subtitle),
+);
+row(
+  'Link-Vorschau-Bild · Code / Titel · st-00-starter.md › code, title',
+  `${starter.code} / ${starter.title}`,
+  F,
+);
+row(
+  'Link-Vorschau-Bild · Zeile · og/[slug].astro',
+  `${starter.code} · ${starter.feeding.ratio} · ${starter.feeding.schedule}`,
+  E,
+);
+row('Hero · Code · st-00-starter.md › code', starter.code, F);
+row('Hero · Titel · st-00-starter.md › title', starter.title, F);
+row('Hero · Untertitel · st-00-starter.md › subtitle', starter.subtitle, auto(starter.subtitle));
+row(
+  'Glas · vorgelesen · StarterJar.astro',
+  'ASCII-Glas mit Starter, der aufgeht und wieder fällt.',
+  F,
+);
+row('Glas · Text · st-00-starter.md › intro', starter.intro, auto(starter.intro));
+starter.jarStages.forEach((s, i) =>
+  row(
+    `Glas · Stufe ${i + 1} (Zeit / Text) · st-00-starter.md › jarStages[${i}]`,
+    `${s.time} / ${s.label}`,
+    F,
+  ),
+);
+row('Glas · Randnotiz · st-00-starter.md › jarNote', starter.jarNote, FB);
+row('Seitenspalte · vorgelesen · starter.astro', 'Fütterung und Schriftfeld', F);
+row('Fütterung · Überschrift · starter.astro', 'Fütterung', F);
+row(
+  'Fütterung · Zeile 01 · starter.astro / st-00-starter.md › feeding.ratio',
+  `Verhältnis / ${starter.feeding.ratio}`,
+  E,
+);
+row(
+  'Fütterung · Zeile 02 · starter.astro / st-00-starter.md › flour',
+  `Mehl / ${starter.flour}`,
+  E,
+);
+row(
+  'Fütterung · Zeile 03 · starter.astro / st-00-starter.md › feeding.schedule',
+  `Rhythmus / ${starter.feeding.schedule}`,
+  E,
+);
+row('Schriftfeld · objekt (nur Desktop) · starter.astro', `objekt / ${starter.title}`, F);
+row('Schriftfeld · blatt · starter.astro', `blatt / ${starter.code}`, F);
+row('Schriftfeld · mehl · st-00-starter.md › flour', `mehl / ${starter.flour.toLowerCase()}`, E);
+row('Hauptteil · Überschrift · starter.astro', 'So füttere ich ihn', F);
+starter.sections.forEach((section, i) => {
+  row(
+    `Hauptteil · Abschnitt ${i + 1} · Überschrift · st-00-starter.md › sections[${i}].heading`,
+    section.heading,
+    auto(section.heading),
+  );
+  section.body.forEach((p, j) =>
+    row(
+      `Hauptteil · Abschnitt ${i + 1} · Absatz ${j + 1} · st-00-starter.md › sections[${i}].body[${j}]`,
+      p,
+      auto(p),
+    ),
+  );
+});
+row('Knopf unten · starter.astro', 'Zu allen Rezepten', F);
+
+// ---------- Recipes ----------
+const recipeHtml = (slug) => readFileSync(join('dist/rezepte', slug, 'index.html'), 'utf8');
+for (const { file, slug, data } of recipes) {
+  const html = recipeHtml(slug);
+  const st = (text) => auto(text);
+  group(
+    `${data.code} ${data.title}`,
+    `Seite /rezepte/${slug}/${data.published ? '' : ' (noch nicht veröffentlicht, Marke „entwurf“)'}. Quelle: ${file}.`,
+  );
+  row('Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro', `${data.title} · pH4`, F);
+  row(
+    `Suchmaschinen und Link-Vorschau · Beschreibung · ${file} › subtitle`,
+    data.subtitle,
+    st(data.subtitle),
+  );
+  const p0 = data.plans[0];
+  row(
+    'Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro',
+    `${data.code} / ${data.title} / ${data.code} · ${p0.label.toLowerCase()} · ${p0.duration}`,
+    F,
+  );
+  row(`Hero · Code · ${file} › code`, data.code, F);
+  row(`Hero · Titel (auch Navigation, Rezeptliste, Schriftfeld) · ${file} › title`, data.title, F);
+  row(`Hero · Untertitel · ${file} › subtitle`, data.subtitle, st(data.subtitle));
+  data.plans.forEach((plan) =>
+    row(
+      `Hero · Zeile unter dem Untertitel, Plan „${plan.label}“ · ${file} › plans.${plan.id}.duration`,
+      data.plans.length === 1 ? `${plan.label} · ${plan.duration}` : plan.duration,
+      E,
+    ),
+  );
+  if (data.photos)
+    row('Hero · Foto, vorgelesen · rezepte/[slug].astro', `${data.title}, der ganze Laib`, F);
+  else row('Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro', 'foto folgt', F);
+  const L = fmtNum(data.loaf.lengthCm),
+    W = fmtNum(data.loaf.widthCm);
+  row(`Hero · Maßlinie · ${file} › loaf.lengthCm, loaf.widthCm`, `${L} × ${W} cm`, E);
+  row(
+    'Hero · Maßlinie, vorgelesen · rezepte/[slug].astro',
+    `Laib etwa ${L} cm lang und ${W} cm breit`,
+    E,
+  );
+  if (data.variants.length > 1)
+    data.variants.forEach((v, i) =>
+      row(
+        `Umschalter mehl · Option ${i + 1} · ${file} › variants[${i}].label`,
+        v.label,
+        st(v.label),
+      ),
+    );
+  else
+    row(
+      `Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · ${file} › variants[0].label`,
+      data.variants[0].label,
+      st(data.variants[0].label),
+    );
+  if (data.plans.length > 1)
+    data.plans.forEach((p, i) =>
+      row(`Umschalter plan · Option ${i + 1} · ${file} › plans.${p.id}.label`, p.label, F),
+    );
+  row(
+    `Stückliste · Kopf rechts (Ertrag) · ${file} › loaf.yieldLabel`,
+    data.loaf.yieldLabel ?? '1 laib',
+    data.loaf.yieldLabel ? st(data.loaf.yieldLabel) : F,
+  );
+  data.variants.forEach((v, vi) =>
+    v.ingredients.forEach((ing, i) =>
+      row(
+        `Stückliste${data.variants.length > 1 ? ` „${v.label}“` : ''} · Pos. ${pos(i)} (Menge / Zutat) · ${file} › variants[${vi}].ingredients[${i}]`,
+        `${fmtNum(ing.amount)} ${ing.unit} / ${ing.name}`,
+        st(ing.name),
+      ),
+    ),
+  );
+  row(
+    `Stückliste · Fußzeile (Gärkorb/Form) · ${file} › loaf.basket`,
+    data.loaf.basket,
+    st(data.loaf.basket),
+  );
+  data.plans.forEach((p) => {
+    row(`Schriftfeld · plan („${p.label}“) · ${file} › plans.${p.id}.label`, p.label, F);
+    row(`Schriftfeld · dauer („${p.label}“) · ${file} › plans.${p.id}.duration`, p.duration, E);
+  });
+  const stand = /<dt[^>]*>stand<\/dt>\s*<dd[^>]*>([^<]*)</.exec(html)?.[1];
+  row(
+    'Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts',
+    decode(stand ?? '?'),
+    F,
+  );
+  if (data.photos)
+    row('Krume · Foto, vorgelesen · rezepte/[slug].astro', `Anschnitt von ${data.title}`, F);
+  else row('Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro', 'foto folgt', F);
+  row('Krume · Bildunterschrift rechts · rezepte/[slug].astro', `krume · ${data.title}`, F);
+  // Work plan
+  data.plans.forEach((plan) => {
+    let lastPhase;
+    plan.steps.forEach((step, i) => {
+      const no = String((i + 1) * 10).padStart(3, '0');
+      const base = `Arbeitsplan „${plan.label}“ · ${no}`;
+      const src = `${file} › plans.${plan.id}.steps[${i}]`;
+      if (step.phase !== lastPhase)
+        row(`Arbeitsplan „${plan.label}“ · Phase ab ${no} · ${src}.phase`, step.phase, E);
+      lastPhase = step.phase;
+      row(
+        `${base} · Arbeitsgang${step.bake ? ' (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“)' : ''} · ${src}.text`,
+        step.text,
+        st(step.text),
+      );
+      if (step.duration) row(`${base} · Dauer · ${src}.duration`, step.duration, E);
+      if (step.note) row(`${base} · Randnotiz · ${src}.note`, step.note, st(step.note));
+    });
+  });
+  // Schedule
+  const figures = html.split('data-schedule').slice(1);
+  data.plans.forEach((plan) => {
+    const sched = plan.schedule;
+    const src = `${file} › plans.${plan.id}.schedule`;
+    if (!sched.segments.length) {
+      row(`Zeitplan „${plan.label}“ · Platzhalter`, 'zeitplan folgt · TODO(valentin)', T);
+      return;
+    }
+    const fig = figures.find((f) => f.includes(`data-plan="${plan.id}"`)) ?? '';
+    const days = [...fig.matchAll(/schedule__day-label[^>]*>([^<]*)</g)].map((m) => decode(m[1]));
+    row(
+      `Zeitplan „${plan.label}“ · Tagesnamen unter der Leiste (aus dem Start ${sched.start.day} ${sched.start.clock}) · ${src}.start`,
+      [...new Set(days)].join(' / '),
+      F,
+    );
+    sched.segments.forEach((s, i) =>
+      row(
+        `Zeitplan „${plan.label}“ · Abschnitt ${i + 1} (Name / Dauer) · ${src}.segments[${i}]`,
+        `${s.label} / ${s.duration}`,
+        E,
+      ),
+    );
+    sched.notes.forEach((n, i) =>
+      row(`Zeitplan „${plan.label}“ · Handgriff ${i + 1} · ${src}.notes[${i}]`, n.text, st(n.text)),
+    );
+  });
+  row(
+    'PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro',
+    `Vorschau: erste Seite des Rezept-PDFs ${data.title}`,
+    F,
+  );
+  // FAQ
+  if (!data.faq.length) row('Was ich gelernt habe · keine eigenen Fragen', '(keine)', T);
+  data.faq.forEach((entry, i) => {
+    row(
+      `Was ich gelernt habe · Frage ${i + 1} · Markierung · ${file} › faq[${i}].tag`,
+      entry.tag,
+      F,
+    );
+    row(
+      `Was ich gelernt habe · Frage ${i + 1} · Frage · ${file} › faq[${i}].question`,
+      entry.question,
+      st(entry.question),
+    );
+    row(
+      `Was ich gelernt habe · Frage ${i + 1} · Antwort · ${file} › faq[${i}].answer`,
+      entry.answer,
+      st(entry.answer),
+    );
+  });
+}
+
+// ---------- PDF ----------
+group(
+  'PDF',
+  'Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind automatisch gekürzte Arbeitsgänge (Text bis zum ersten Komma, ein wichtiger Wert, Dauer). Wer eine Zeile ändern will, ändert den Arbeitsgang auf der Rezeptseite. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.',
+);
+row('Allgemein · Dateititel · pdf/[sheet].astro', '<Rezeptname> (PDF) · pH4', F);
+row('Allgemein · Wortmarke links · pdf/[sheet].astro', 'pH4', F);
+row('Allgemein · Stückliste · Überschrift · pdf/[sheet].astro', 'Stückliste', F);
+row('Allgemein · Notizseite · Überschrift · pdf/[sheet].astro', "So mach ich's:", F);
+row(
+  'Allgemein · Schlusssatz (klein geschrieben) · site.ts › SITE_NOTES.closing',
+  'geh nach dem teig, nicht nach der uhr.',
+  FB,
+);
+row(
+  'Allgemein · Tipp · Vorsatz · pdf/[sheet].astro (Tipp = erste Randnotiz des Plans, sonst erste Antwort aus „Was ich gelernt habe“)',
+  'tipp: <Text>',
+  F,
+);
+row('Allgemein · Unterschrift · pdf/[sheet].astro', '– Valentin, <MM/JJ>', F);
+for (const { file, slug, data } of recipes) {
+  const html = readFileSync(join('dist/pdf', slug, 'index.html'), 'utf8').replace(
+    /<style[\s\S]*?<\/style>/g,
+    '',
+  );
+  const meta = /<p class="side__meta"[^>]*>([\s\S]*?)<\/p>/.exec(html)[1];
+  const tip = strip(/<p class="tip"[^>]*>([\s\S]*?)<\/p>/.exec(html)[1]);
+  const sig = strip(/<p class="signature"[^>]*>([\s\S]*?)<\/p>/.exec(html)[1]);
+  const lines = [...html.matchAll(/<div class="line[^"]*"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => {
+    const spans = m[1];
+    const label = /class="underline"[^>]*>([^<]*)</.exec(spans)?.[1];
+    const body = spans.replace(/^<span[^>]*>(?:<span[^>]*>[^<]*<\/span>)?<\/span>/, '');
+    return { label: label && decode(label), text: strip(body) };
+  });
+  const plan = data.plans[0];
+  const P = `${data.code} ${data.title} („${plan.label}“, 1×)`;
+  const S = ` · pdf/[sheet].astro aus ${file}`;
+  row(`${P} · Code / Titel${S}`, `${data.code} / ${data.title}`, F);
+  data.variants[0].ingredients.forEach((ing, i) =>
+    row(
+      `${P} · Stückliste · Zeile ${pos(i)} (Zutat / Menge)${S}`,
+      `${ing.name} / ${fmtNum(ing.amount)} ${ing.unit}`,
+      auto(ing.name),
+    ),
+  );
+  row(`${P} · Zeile unter der Stückliste${S}`, strip(meta), auto(strip(meta)));
+  lines.forEach((l, i) => {
+    if (l.label) row(`${P} · Tageszeit ab Zeile ${i + 1}${S}`, l.label, E);
+    row(
+      `${P} · Zeile ${i + 1} (aus Arbeitsgang ${String((i + 1) * 10).padStart(3, '0')})${S}`,
+      l.text,
+      auto(l.text),
+    );
+  });
+  row(`${P} · Tipp${S}`, tip, auto(tip));
+  row(`${P} · Unterschrift${S}`, sig, F);
+}
+
+// ---------- 404 ----------
+group('404', 'Seite für Adressen, die es nicht gibt.');
+row('Browser-Tab · 404.astro', 'Seite nicht gefunden · pH4', F);
+row('Beschreibung · 404.astro', 'Diese Seite gibt es nicht.', F);
+row('Große Zahl · 404.astro', '404', F);
+row('Überschrift · site.ts › SITE_NOTES.notFound.title', 'Diese Seite ist nicht aufgegangen.', FB);
+row(
+  'Text · site.ts › SITE_NOTES.notFound.lead',
+  'Passiert mir auch manchmal. Alle Rezepte, die funktionieren, findest du auf der Startseite.',
+  FB,
+);
+row('Knopf · site.ts › SITE_NOTES.notFound.button', 'Zu allen Rezepten', FB);
+
+// ---------- Legal ----------
+const legal = (name, file) => {
+  const src = readFileSync(`src/pages/${file}`, 'utf8');
+  const head = /title="([^"]+)" description="([^"]+)"/.exec(src);
+  row(`Browser-Tab · ${file}`, `${head[1]} · pH4`, F);
+  row(`Beschreibung · ${file}`, head[2], E);
+  const hero = /code="([^"]+)"\s+title="([^"]+)"\s+subtitle="([^"]+)"/.exec(src);
+  row(`Hero · Code · ${file}`, hero[1], F);
+  row(`Hero · Titel · ${file}`, hero[2], F);
+  row(`Hero · Untertitel · ${file}`, hero[3], E);
+  for (const m of src.matchAll(
+    /<LegalSection id="[^"]+" title="([^"]+)">([\s\S]*?)<\/LegalSection>/g,
+  )) {
+    row(`Abschnitt „${m[1]}“ · Überschrift · ${file}`, m[1], F);
+    const body = strip(m[2]);
+    row(`Abschnitt „${m[1]}“ · Text · ${file}`, body, auto(body));
+  }
+};
+group('Impressum', 'Seite /impressum/.');
+legal('Impressum', 'impressum.astro');
+group('Datenschutz', 'Seite /datenschutz/.');
+legal('Datenschutz', 'datenschutz.astro');
+
+// ---------- Output ----------
+const esc = (s) =>
+  s.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/</g, '‹').replace(/>/g, '›');
+const all = groups.flatMap((g) => g.rows);
+const count = (s) => all.filter((r) => r[2].startsWith(s)).length;
+const out = [];
+out.push('# Texte der Seite');
+out.push('');
+out.push(
+  'Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).',
+);
+out.push('');
+out.push(
+  `Stand: ${new Date().toISOString().slice(0, 10)}. Gesamt: **${all.length} Texte**, davon **${count('fertig')} fertig**, **${count('Entwurf')} Entwurf**, **${count('TODO')} TODO(valentin)**.`,
+);
+out.push('');
+out.push('## So ist die Liste zu lesen');
+out.push('');
+out.push(
+  '- **fertig**: abgestimmt, aus SPEC oder Mockup, oder eine neutrale Beschriftung (Knöpfe, Spaltenköpfe, vorgelesene Bezeichnungen). „fertig (bestätigen)“ heißt: aus dem Mockup übernommen, im Code aber noch als „bitte bestätigen“ markiert. Zählt als fertig.',
+);
+out.push(
+  '- **Entwurf**: Text steht, ist aber noch nicht von dir freigegeben. Dazu gehört alles aus Rezepten und Startertext, die als Entwurf markiert sind (alle acht Rezepte sind es zurzeit), Texte mit „Entwurf:“ davor und neutrale Sätze, die Claude ohne Vorlage geschrieben hat.',
+);
+out.push('- **TODO(valentin)**: Platzhalter, hier fehlt dein Text.');
+out.push('');
+out.push('Weitere Hinweise:');
+out.push('');
+out.push(
+  '- Steht in „Aktueller Text“ ein „ / “, sind das Teile, die getrennt angezeigt werden (z. B. Menge und Zutat in zwei Spalten, oder zwei Zeilen).',
+);
+out.push('- Spitze Klammern wie ‹Plan› sind Stellen, die automatisch gefüllt werden.');
+out.push('- „vorgelesen“ heißt: nur für Screenreader, nicht sichtbar.');
+out.push(
+  '- Groß- und Kleinschreibung wie in der Quelle. Manche Stellen zeigt die Seite per Gestaltung in Großbuchstaben oder klein (z. B. die Mono-Zeilen).',
+);
+out.push(
+  '- Rezepte, die noch nicht veröffentlicht sind, tragen auf der Seite die Marke „entwurf“ (siehe „Überall“).',
+);
+out.push('');
+for (const g of groups) {
+  const c = (s) => g.rows.filter((r) => r[2].startsWith(s)).length;
+  out.push(`## ${g.title}`);
+  out.push('');
+  if (g.intro) {
+    out.push(g.intro);
+    out.push('');
+  }
+  out.push(
+    `${g.rows.length} Texte: ${c('fertig')} fertig, ${c('Entwurf')} Entwurf, ${c('TODO')} TODO(valentin).`,
+  );
+  out.push('');
+  out.push('| Ort/Feld | Aktueller Text | Status |');
+  out.push('| --- | --- | --- |');
+  for (const [o, t, s] of g.rows) out.push(`| ${esc(o)} | ${esc(t)} | ${s} |`);
+  out.push('');
+}
+writeFileSync('docs/TEXTE.md', out.join('\n'));
+console.log(
+  'rows',
+  all.length,
+  'fertig',
+  count('fertig'),
+  'Entwurf',
+  count('Entwurf'),
+  'TODO',
+  count('TODO'),
+);

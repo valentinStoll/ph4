@@ -11,7 +11,8 @@
     "format": "prettier --write .",
     "test:visual": "npm run test:content && npm run build && PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright test && node scripts/shoot.mjs latest",
     "test:content": "node scripts/check-content-invalid.mjs",
-    "shoot": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node scripts/shoot.mjs"
+    "shoot": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node scripts/shoot.mjs",
+    "texte": "node scripts/export-texts.mjs && prettier --write docs/TEXTE.md"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
