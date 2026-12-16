@@ -258,6 +258,8 @@ BUGS.md B-065…B-075. Order: R0 restore work-plan margin notes (removed in 1abc
 - B-075: the recipe PDF is its own section "Rezept zum Mitnehmen" after the Beispiel-Zeitplan (the old small "Rezept als PDF" item is gone; one entry point, the "PDF laden" button). The file size is not known when Astro renders, so the page carries a `__PDF_SIZE__` marker that `scripts/build-pdfs.mjs` replaces with the real byte size of the generated PDF (deterministic, same build run); `astro dev` omits the size ("a4 · 1 seite"). The preview (794x1123 webp) is a screenshot of the very print page the PDF is rendered from, not a rasterised PDF (no extra rasteriser dependency). The short line is a neutral draft marked `TODO(valentin)` in the source. Full-width mobile button keeps 10px side room for the viewfinder corners and its hidden corners are not scaled up (they widened the page by 36px).
 - B-071 follow-up: schedule note layout is now computed for a 600px bar (the bar is 602px wide at a 768px viewport, not 800 as assumed before); tests/schedule-notes.spec.ts also checks 1024, 800 and 768px viewports.
 
+- B-068 (page wipe rework): panel now moves by translateX only (was scaleX), with halftone-dot edges in the reveal band's dot recipe, easing read from the `--ease-sweep` token, cover 420 ms / uncover 500 ms (SPEC ~920 ms total, the former 80 ms hold is replaced by a "page ready" wait: fonts, first-viewport images, 2 frames, capped at 800 ms). New page's reveal sweeps are paused (`html.wipe-hold`) until the uncover starts. A navigation started mid-wipe finishes/reverses the cover from the current offset. Reduced motion stays instant (no opacity change). Focus handling unchanged (body/skip link, as before).
+
 ## Blocked
 (task, reason, what was tried)
 

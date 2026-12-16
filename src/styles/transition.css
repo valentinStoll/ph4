@@ -1,8 +1,9 @@
 /*
  * Page transition (SPEC §7, port of Motion3-Seitenwechsel "a · blauer
- * wischer"). The wipe itself is the fixed panel from src/lib/pageWipe.ts;
- * the browser's own cross-fade of the root snapshot is switched off, so only
- * the wipe is visible. Under reduced motion no panel is ever shown.
+ * wischer"). The wipe itself is the fixed panel from src/lib/pageWipe.ts,
+ * moved by transform only with the site's sweep easing (--ease-sweep). The
+ * browser's own cross-fade of the root snapshot is switched off, so only the
+ * wipe is visible. Under reduced motion no panel is ever shown.
  */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -11,11 +12,44 @@
 }
 
 .page-wipe {
+  --wipe-edge: clamp(36px, 6vw, 84px);
   position: fixed;
   inset: 0;
   z-index: 1000;
   background: var(--accent);
   pointer-events: none;
   visibility: hidden;
-  transform: scaleX(0);
+  transform: translateX(calc(-100% - var(--wipe-edge)));
+}
+
+/* Halftone edges on both sides (same dot recipe as the reveal sweep band,
+   reveal.css), solid at the panel, fading out. They travel with the panel. */
+.page-wipe::before,
+.page-wipe::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--wipe-edge);
+  background: radial-gradient(circle, var(--accent) 46%, transparent 52%) 0 0 / 7px 7px;
+}
+
+.page-wipe::before {
+  right: 100%;
+  mask-image: linear-gradient(270deg, #000, transparent);
+}
+
+.page-wipe::after {
+  left: 100%;
+  mask-image: linear-gradient(90deg, #000, transparent);
+}
+
+/* New page is covered and still getting ready: its reveal sweeps wait for the
+   uncover, so they are seen, not spent under the panel. */
+.wipe-hold .reveal__window,
+.wipe-hold .reveal__text,
+.wipe-hold .reveal__text::before,
+.wipe-hold .reveal__sharp,
+.wipe-hold .reveal__band {
+  animation-play-state: paused !important;
 }

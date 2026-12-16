@@ -1,13 +1,19 @@
 /**
- * Blue page wipe (SPEC §7, Motion3-Seitenwechsel "a"): an accent panel
- * covers the viewport (scaleX 0 → 1 from the left, 420ms), the page swaps
- * behind it, then it uncovers towards the right (420ms), ~920ms in total.
- * Back navigation mirrors the direction.
+ * Blue page wipe (SPEC §7, Motion3-Seitenwechsel "a"): an accent panel with
+ * halftone-dot edges (same dot recipe as the reveal sweep band) slides over
+ * the viewport (420ms), the page swaps behind it, then the panel leaves
+ * (500ms), ~920ms in total. Back navigation mirrors the direction.
+ *
+ * Transform-only (translateX of one GPU layer), easing is the site's
+ * `--ease-sweep` token (read from CSS, shared with the reveal sweep).
  *
  * The panel is a child of <html>, which Astro's swap leaves untouched, so it
  * survives the DOM swap. The loader of the navigation waits for the cover
- * animation; the uncover starts on `astro:page-load`. Reduced motion:
- * nothing is shown, navigation is instant.
+ * animation. After the swap the page stays covered until it is ready (fonts
+ * loaded, first-viewport images decoded, two frames painted); meanwhile
+ * `wipe-hold` on <html> keeps the new page's reveal sweeps paused, so they
+ * start together with the uncover instead of running unseen under the panel.
+ * Reduced motion: nothing is shown, navigation is instant.
  *
  * Task 5.3b: when localStorage `ph4-transition` names one of three
  * alternatives (set by `?transition=<name>` or /test/transitions/), the
@@ -17,11 +23,17 @@
 import { REDUCED_MOTION_QUERY } from './pageInit';
 
 const COVER_MS = 420;
-const HOLD_MS = 80;
-const UNCOVER_MS = 420;
-const EASE = 'cubic-bezier(0.7, 0, 0.2, 1)'; // Motion3 wipe curve
+const UNCOVER_MS = 500;
+/** A navigation started mid-wipe finishes the cover in at least this long. */
+const MIN_RECOVER_MS = 160;
+/** Fallback if the `--ease-sweep` token is missing. */
+const FALLBACK_EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
+/** Waiting for fonts/images under the cover never takes longer than this. */
+const READY_TIMEOUT_MS = 800;
 /** The panel never stays up longer than this, whatever happens to a navigation. */
 const FAILSAFE_MS = 6000;
+/** Set on <html> while the covered new page waits; reveals stay paused (transition.css). */
+const HOLD_CLASS = 'wipe-hold';
 
 export const WIPE_PANEL_CLASS = 'page-wipe';
 
@@ -66,12 +78,17 @@ const wipe: {
   panel?: HTMLElement;
   covered: boolean;
   backward: boolean;
+  /** Bumped per navigation so a stale uncover never runs. */
+  run: number;
   failsafe?: number;
-  uncoverTimer?: number;
-} = { covered: false, backward: false };
+} = { covered: false, backward: false, run: 0 };
 
 /** Read at navigation time so a changed OS setting applies without reload. */
 const prefersReducedMotion = () => window.matchMedia(REDUCED_MOTION_QUERY).matches;
+
+const easing = () =>
+  getComputedStyle(document.documentElement).getPropertyValue('--ease-sweep').trim() ||
+  FALLBACK_EASE;
 
 function getPanel(): HTMLElement {
   if (!wipe.panel?.isConnected) {
@@ -85,25 +102,48 @@ function getPanel(): HTMLElement {
 
 function hide() {
   window.clearTimeout(wipe.failsafe);
-  window.clearTimeout(wipe.uncoverTimer);
   wipe.covered = false;
+  wipe.run++;
+  document.documentElement.classList.remove(HOLD_CLASS);
   if (!wipe.panel) return;
   wipe.panel.getAnimations().forEach((animation) => animation.cancel());
   wipe.panel.style.visibility = 'hidden';
+  wipe.panel.style.willChange = '';
 }
 
-function sweep(element: HTMLElement, from: number, to: number, duration: number) {
-  return element.animate([{ transform: `scaleX(${from})` }, { transform: `scaleX(${to})` }], {
+/** Off-screen resting positions; `side` -1 = left of the viewport, 1 = right. */
+const offscreen = (side: -1 | 1) => `translateX(calc(${side * 100}% + ${side} * var(--wipe-edge)))`;
+
+function slide(element: HTMLElement, from: string, to: string, duration: number) {
+  return element.animate([{ transform: from }, { transform: to }], {
     duration,
-    easing: EASE,
+    easing: easing(),
     fill: 'forwards',
   });
 }
 
-/** Current horizontal scale of the panel (0 when hidden or never shown). */
-function currentScale(element: HTMLElement): number {
-  if (getComputedStyle(element).visibility === 'hidden') return 0;
-  return new DOMMatrixReadOnly(getComputedStyle(element).transform).a;
+/** Current horizontal offset of the panel in px (null when hidden or never shown). */
+function currentOffset(element: HTMLElement): number | null {
+  const style = getComputedStyle(element);
+  if (style.visibility === 'hidden') return null;
+  return new DOMMatrixReadOnly(style.transform).e;
+}
+
+const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+
+/** The swapped-in page is painted with its fonts and first-viewport images. */
+async function pageReady() {
+  const images = Array.from(document.images).filter((image) => {
+    const box = image.getBoundingClientRect();
+    return box.bottom > 0 && box.top < window.innerHeight && !image.complete;
+  });
+  const settled = Promise.allSettled([
+    document.fonts.ready,
+    ...images.map((image) => image.decode()),
+  ]);
+  await nextFrame();
+  await Promise.race([settled, new Promise((resolve) => setTimeout(resolve, READY_TIMEOUT_MS))]);
+  await nextFrame();
 }
 
 document.addEventListener('astro:before-preparation', (event) => {
@@ -115,13 +155,21 @@ document.addEventListener('astro:before-preparation', (event) => {
     return;
   }
   const element = getPanel();
-  // A navigation started mid-wipe continues from where the panel is now.
-  const startScale = currentScale(element);
+  // A navigation started mid-wipe continues from where the panel is now: it
+  // finishes the cover (or slides back in if it was already leaving).
+  const offset = currentOffset(element);
   hide();
   wipe.backward = event.direction === 'back';
+  const side = wipe.backward ? 1 : -1;
+  const travel = window.innerWidth;
+  const from = offset === null ? offscreen(side) : `translateX(${offset}px)`;
+  const duration =
+    offset === null
+      ? COVER_MS
+      : Math.max(MIN_RECOVER_MS, COVER_MS * Math.min(1, Math.abs(offset) / travel));
   element.style.visibility = 'visible';
-  element.style.transformOrigin = wipe.backward ? 'right' : 'left';
-  const cover = sweep(element, startScale, 1, COVER_MS);
+  element.style.willChange = 'transform';
+  const cover = slide(element, from, 'translateX(0)', duration);
   wipe.covered = true;
   wipe.failsafe = window.setTimeout(hide, FAILSAFE_MS);
   const load = event.loader;
@@ -136,15 +184,27 @@ document.addEventListener('astro:before-preparation', (event) => {
   };
 });
 
-document.addEventListener('astro:page-load', () => {
+// The swap replaces <html>'s attributes: hold the new page's reveals again.
+document.addEventListener('astro:after-swap', () => {
+  if (wipe.covered) document.documentElement.classList.add(HOLD_CLASS);
+});
+
+document.addEventListener('astro:page-load', async () => {
   if (variantModule?.isVariantActive()) {
     variantModule.uncoverVariant();
     return;
   }
   const element = wipe.panel;
   if (!wipe.covered || !element) return;
-  wipe.uncoverTimer = window.setTimeout(() => {
-    element.style.transformOrigin = wipe.backward ? 'left' : 'right';
-    sweep(element, 1, 0, UNCOVER_MS).finished.then(hide, () => undefined);
-  }, HOLD_MS);
+  const run = wipe.run;
+  await pageReady();
+  if (run !== wipe.run || !wipe.covered) return; // another navigation took over
+  document.documentElement.classList.remove(HOLD_CLASS);
+  const side = wipe.backward ? -1 : 1;
+  slide(element, 'translateX(0)', offscreen(side), UNCOVER_MS).finished.then(
+    () => {
+      if (run === wipe.run) hide();
+    },
+    () => undefined,
+  );
 });

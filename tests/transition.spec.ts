@@ -23,7 +23,7 @@ async function openHome(page: Page) {
 const sameDocument = (page: Page) =>
   page.evaluate(() => (window as unknown as { __marker?: number }).__marker === 1);
 
-/** Records the wipe panel's scaleX and visibility on every frame. */
+/** Records the wipe panel's covered fraction (`scale`: 1 = full cover, from translateX) and visibility on every frame. */
 async function recordWipe(page: Page) {
   await page.evaluate(() => {
     const samples: { scale: number; visible: boolean }[] = [];
@@ -33,7 +33,7 @@ async function recordWipe(page: Page) {
       if (panel) {
         const style = getComputedStyle(panel);
         samples.push({
-          scale: new DOMMatrixReadOnly(style.transform).a,
+          scale: 1 - Math.min(1, Math.abs(new DOMMatrixReadOnly(style.transform).e) / innerWidth),
           visible: style.visibility === 'visible',
         });
       }
@@ -234,4 +234,110 @@ test('capture mid-wipe frames', async ({ page }, testInfo) => {
     return true;
   });
   await page.screenshot({ path: `${FRAMES_DIR}/3-uncover-210ms.png` });
+});
+
+// B-068: polish of the wipe (transform-only, no FOUC, one wipe, clean state).
+test('no FOUC: fonts are loaded and the new page is styled when the uncover starts', async ({
+  page,
+}, testInfo) => {
+  test.skip(isReduced(testInfo.project.name), 'no wipe under reduced motion');
+  await openHome(page);
+  await page.evaluate(() => {
+    (window as unknown as { __atUncover?: unknown }).__atUncover = undefined;
+    const tick = () => {
+      const panel = document.querySelector('.page-wipe');
+      const leaving = panel
+        ?.getAnimations()
+        .some(
+          (a) => (a.effect as KeyframeEffect).getKeyframes()[0].transform === 'translateX(0px)',
+        );
+      if (leaving && location.pathname.includes('weizenbrot')) {
+        const title = document.querySelector('h1#recipe-title');
+        (window as unknown as { __atUncover: unknown }).__atUncover = {
+          fonts: document.fonts.status,
+          family: title ? getComputedStyle(title).fontFamily : '',
+          size: title ? parseFloat(getComputedStyle(title).fontSize) : 0,
+          hold: document.documentElement.classList.contains('wipe-hold'),
+        };
+        return;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  await clickRecipe(page);
+  await expect(page).toHaveURL(BR01);
+  await waitForWipeGone(page);
+  const seen = (await page.evaluate(
+    () => (window as unknown as { __atUncover: unknown }).__atUncover,
+  )) as { fonts: string; family: string; size: number; hold: boolean };
+  expect(seen.fonts).toBe('loaded');
+  expect(seen.family).toMatch(/\S/);
+  expect(seen.size).toBeGreaterThan(40);
+  // Reveals were released together with the uncover.
+  expect(await page.evaluate(() => document.documentElement.classList.contains('wipe-hold'))).toBe(
+    false,
+  );
+});
+
+test('only one wipe per navigation, transform-only', async ({ page }, testInfo) => {
+  test.skip(isReduced(testInfo.project.name), 'no wipe under reduced motion');
+  await openHome(page);
+  await page.evaluate(() => {
+    const seen = { panels: 0, covers: 0, nonTransform: 0 };
+    (window as unknown as { __once: typeof seen }).__once = seen;
+    let covered = false;
+    const tick = () => {
+      const panels = document.querySelectorAll('.page-wipe');
+      seen.panels = Math.max(seen.panels, panels.length);
+      for (const a of panels[0]?.getAnimations() ?? []) {
+        const frames = (a.effect as KeyframeEffect).getKeyframes();
+        if (
+          frames.some((f) =>
+            Object.keys(f).some(
+              (k) => !['transform', 'easing', 'offset', 'composite', 'computedOffset'].includes(k),
+            ),
+          )
+        )
+          seen.nonTransform++;
+      }
+      const visible = panels[0] && getComputedStyle(panels[0]).visibility === 'visible';
+      if (visible && !covered) seen.covers++;
+      covered = !!visible;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  await clickRecipe(page);
+  await expect(page).toHaveURL(BR01);
+  await waitForWipeGone(page);
+  await page.waitForTimeout(300);
+  const seen = await page.evaluate(
+    () =>
+      (window as unknown as { __once: { panels: number; covers: number; nonTransform: number } })
+        .__once,
+  );
+  expect(seen).toEqual({ panels: 1, covers: 1, nonTransform: 0 });
+});
+
+test('rapid double navigation ends in a clean state', async ({ page }) => {
+  await openHome(page);
+  await clickRecipe(page);
+  await page.waitForTimeout(150);
+  // Second navigation while the first wipe is still covering.
+  await page.evaluate(() => {
+    const link = document.querySelector<HTMLAnchorElement>(
+      'a[href$="rezepte/br-02-vollkornbrot/"]',
+    );
+    link?.click();
+  });
+  await expect(page).toHaveURL(/br-0[12]-/);
+  await waitForWipeGone(page);
+  await page.waitForTimeout(300);
+  expect(await sameDocument(page)).toBe(true);
+  expect(await page.locator('.page-wipe').count()).toBeLessThanOrEqual(1);
+  expect(await page.evaluate(() => document.documentElement.classList.contains('wipe-hold'))).toBe(
+    false,
+  );
+  await expect(page.locator('main h1').first()).toBeVisible();
 });
