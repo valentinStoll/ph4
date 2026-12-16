@@ -22,6 +22,7 @@ export function initPartsSheet(root: HTMLElement): PageInitCleanup | void {
   const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
   const mobile = window.matchMedia(MOBILE_QUERY);
   let closing = false;
+  let fallbackTimer: number | undefined;
 
   const open = () => {
     if (dialog.open) return;
@@ -35,15 +36,23 @@ export function initPartsSheet(root: HTMLElement): PageInitCleanup | void {
     closeButton?.focus();
   };
 
+  /** Ends a close: runs once from `transitionend` or the fallback timer. */
   const finishClose = () => {
+    window.clearTimeout(fallbackTimer);
+    dialog.removeEventListener('transitionend', onTransitionEnd);
+    closing = false;
     if (!dialog.open) return;
     dialog.close();
     delete dialog.dataset.state;
     document.documentElement.classList.remove(SCROLL_LOCK_CLASS);
     bar.setAttribute('aria-expanded', 'false');
-    closing = false;
     bar.focus();
   };
+
+  // Transitions of children bubble up: only the sheet's own slide counts.
+  function onTransitionEnd(event: TransitionEvent) {
+    if (event.target === dialog) finishClose();
+  }
 
   const close = () => {
     if (!dialog.open || closing) return;
@@ -53,9 +62,8 @@ export function initPartsSheet(root: HTMLElement): PageInitCleanup | void {
     }
     closing = true;
     dialog.dataset.state = 'closing';
-    const done = () => finishClose();
-    dialog.addEventListener('transitionend', done, { once: true });
-    window.setTimeout(done, CLOSE_FALLBACK_MS);
+    dialog.addEventListener('transitionend', onTransitionEnd);
+    fallbackTimer = window.setTimeout(finishClose, CLOSE_FALLBACK_MS);
   };
 
   const onBarClick = () => open();
@@ -68,13 +76,7 @@ export function initPartsSheet(root: HTMLElement): PageInitCleanup | void {
     close();
   };
   const onViewportChange = () => {
-    if (!mobile.matches && dialog.open) {
-      dialog.close();
-      delete dialog.dataset.state;
-      document.documentElement.classList.remove(SCROLL_LOCK_CLASS);
-      bar.setAttribute('aria-expanded', 'false');
-      closing = false;
-    }
+    if (!mobile.matches && dialog.open) finishClose();
   };
 
   bar.addEventListener('click', onBarClick);
@@ -89,6 +91,8 @@ export function initPartsSheet(root: HTMLElement): PageInitCleanup | void {
     dialog.removeEventListener('click', onDialogClick);
     dialog.removeEventListener('cancel', onCancel);
     mobile.removeEventListener('change', onViewportChange);
+    window.clearTimeout(fallbackTimer);
+    dialog.removeEventListener('transitionend', onTransitionEnd);
     document.documentElement.classList.remove(SCROLL_LOCK_CLASS);
   };
 }

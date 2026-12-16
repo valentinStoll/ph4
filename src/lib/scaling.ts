@@ -39,14 +39,3 @@ export function formatAmount(value: number, unit: string): string {
 export function formatFactor(factor: number): string {
   return `${formatNumber(factor)}×`;
 }
-
-/**
- * Rough bake-time hint per factor, clearly an estimate (general rule of
- * thumb, not Valentin's measured times). TODO(valentin): check the wording.
- */
-export const BAKE_TIME_HINTS: Record<ScaleFactor, string> = {
-  0.5: 'backzeit grob 10–15 min kürzer',
-  1: 'backzeit wie im arbeitsplan',
-  1.5: 'backzeit grob 10 min länger',
-  2: 'backzeit grob 15–20 min länger',
-};

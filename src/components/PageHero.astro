@@ -1,0 +1,159 @@
+---
+/**
+ * Page hero shared by the recipe and starter pages: stencil code, giant
+ * Display title (reveals on load), subtitle. Slots: `meta` (mono line under
+ * the subtitle), default (extra links under the text), `visual` (photo
+ * column on the right; without it the text takes the full width).
+ * Fluid sizes come from the `--hero-*` tokens (above-the-fold rule).
+ *
+ * Mobile: with a visual the text becomes a grid with code and meta on one
+ * line (Final-Mobil-Rezept-Ganz).
+ */
+import Reveal from './Reveal.astro';
+
+interface Props {
+  code: string;
+  title: string;
+  subtitle: string;
+  titleId?: string;
+  class?: string;
+}
+
+const { code, title, subtitle, titleId = 'page-title', class: extraClass } = Astro.props;
+const hasVisual = Astro.slots.has('visual');
+---
+
+<section
+  class:list={['page-hero', { 'page-hero--visual': hasVisual }, extraClass]}
+  aria-labelledby={titleId}
+>
+  <div class="page-hero__text">
+    <span class="page-hero__code">{code}</span>
+    <Reveal as="h1" trigger="load" id={titleId} class="page-hero__name">
+      {title}
+    </Reveal>
+    <p class="page-hero__subtitle">{subtitle}</p>
+    <div class="page-hero__meta">
+      <slot name="meta" />
+    </div>
+    <div class="page-hero__extra">
+      <slot />
+    </div>
+  </div>
+  {hasVisual && <slot name="visual" />}
+</section>
+
+<style>
+  .page-hero {
+    padding: var(--hero-pad-top) 0 var(--hero-pad-bottom);
+  }
+
+  /* Recipe hero (Final-Rezept: 5fr / 7fr, bottom-aligned). The photo column
+   * is capped by the viewport height (photo 52vh tall, 4:3) so hero, toggles
+   * and the Stückliste/Arbeitsplan headings fit above the fold (SPEC §5). */
+  .page-hero--visual {
+    --photo-column: min(calc((100% - var(--grid-gutter)) * 7 / 12), calc(52vh * 4 / 3));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--photo-column);
+    gap: var(--grid-gutter);
+    align-items: end;
+  }
+
+  .page-hero__code {
+    display: block;
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Multi-line Display: line-height .9 keeps umlaut dots off the line above. */
+  .page-hero :global(.page-hero__name) {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--hero-title-size);
+    line-height: 0.9;
+    text-transform: uppercase;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .page-hero__subtitle {
+    max-width: 34ch;
+    margin-top: var(--hero-subtitle-gap);
+    font-size: 20px;
+    line-height: 1.45;
+  }
+
+  .page-hero__meta {
+    margin-top: var(--hero-meta-gap);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    text-transform: lowercase;
+  }
+
+  .page-hero__meta:empty,
+  .page-hero__extra:empty {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .page-hero {
+      padding: 8px 0 var(--space-s);
+    }
+
+    .page-hero--visual {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding-bottom: 0;
+    }
+
+    .page-hero--visual .page-hero__text {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas:
+        'code meta'
+        'name name'
+        'subtitle subtitle'
+        'extra extra';
+      column-gap: 8px;
+      align-items: baseline;
+    }
+
+    .page-hero--visual .page-hero__code {
+      grid-area: code;
+      font-size: 14px;
+    }
+
+    .page-hero--visual .page-hero__meta {
+      grid-area: meta;
+      margin: 0;
+      font-size: 10px;
+    }
+
+    .page-hero--visual :global(.page-hero__name) {
+      grid-area: name;
+      margin: 8px 0 10px;
+    }
+
+    .page-hero--visual .page-hero__subtitle {
+      grid-area: subtitle;
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    .page-hero--visual .page-hero__extra {
+      grid-area: extra;
+      margin: 0 0 16px;
+    }
+
+    .page-hero__subtitle {
+      font-size: 16px;
+    }
+  }
+</style>

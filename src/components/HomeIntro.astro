@@ -1,0 +1,106 @@
+---
+/**
+ * Home intro (SPEC §4 item 2, Final-Start): short text and the starter CTA on
+ * the left, the oven-spring loaf with dimension line and margin note on the
+ * right. The loaf column is capped by the viewport height so wordmark, loaf
+ * and CTA stay above the fold at 1512×860.
+ */
+import StarterButton from './StarterButton.astro';
+import OvenSpringLoaf from './OvenSpringLoaf.astro';
+import DimensionLine from './DimensionLine.astro';
+import MarginNote from './MarginNote.astro';
+import { SITE_NOTES } from '../content/site';
+
+interface Props {
+  starter: { code: string };
+  starterHref: string;
+}
+
+const { starter, starterHref } = Astro.props;
+---
+
+<section class="home-intro" aria-label="Einleitung" data-home-section="intro">
+  <div class="home-intro__text">
+    <p class="home-intro__lead">TODO(valentin): kurzer Einleitungstext.</p>
+    <StarterButton variant="cta" code={starter.code} href={starterHref}>
+      Zuerst: Starter füttern
+    </StarterButton>
+  </div>
+  <figure class="home-intro__loaf">
+    <OvenSpringLoaf />
+    <DimensionLine label="Länge × Breite" offsetBottom={26} />
+    <MarginNote
+      as="figcaption"
+      arrowPosition="end"
+      size={17}
+      rotate={-3}
+      arrowWidth={44}
+      class="home-intro__note"
+    >
+      {SITE_NOTES.loafNote.map((line, index) => (
+        <>
+          {index > 0 && <br />}
+          {line}
+        </>
+      ))}
+    </MarginNote>
+  </figure>
+</section>
+
+<style>
+  /* Intro: 5fr / 7fr, gap 48px, bottom-aligned. The loaf column is capped by
+   * the viewport height (loaf 34vh tall, sprite 900 × 581) so the loaf and
+   * its dimension line stay above the fold; the text column takes the rest. */
+  .home-intro {
+    --loaf-column: min(calc((100% - var(--grid-gutter)) * 7 / 12), calc(34vh * 900 / 581));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--loaf-column);
+    gap: var(--grid-gutter);
+    align-items: end;
+    padding: clamp(16px, 2.8vh, 48px) 0 var(--space-2xl);
+  }
+
+  .home-intro__text {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    align-items: flex-start;
+  }
+
+  .home-intro__lead {
+    max-width: 34ch;
+    font-size: 21px;
+    line-height: 1.4;
+  }
+
+  .home-intro__loaf {
+    position: relative;
+    padding: 36px 0 64px;
+  }
+
+  .home-intro__loaf :global(.home-intro__note) {
+    position: absolute;
+    right: 0;
+    top: -40px;
+  }
+
+  @media (max-width: 767px) {
+    .home-intro {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-m);
+      padding: 14px 0 0;
+    }
+
+    .home-intro__lead {
+      font-size: 18px;
+    }
+
+    .home-intro__loaf {
+      padding-top: 72px;
+    }
+
+    .home-intro__loaf :global(.home-intro__note) {
+      top: 0;
+    }
+  }
+</style>

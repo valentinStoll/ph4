@@ -1,0 +1,29 @@
+---
+/**
+ * Section heading (Display 900, uppercase) shared by the recipe and starter
+ * pages: "Arbeitsplan", "Beispiel-Zeitplan", "So füttere ich ihn". Size comes
+ * from the `--section-heading-*` tokens. Reveals when it enters the viewport.
+ */
+import Reveal from './Reveal.astro';
+
+interface Props {
+  id?: string;
+  class?: string;
+}
+
+const { id, class: extraClass } = Astro.props;
+---
+
+<Reveal as="h2" id={id} class:list={['section-heading', extraClass]}>
+  <slot />
+</Reveal>
+
+<style>
+  :global(.section-heading) {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--section-heading-size);
+    line-height: var(--section-heading-leading);
+    text-transform: uppercase;
+  }
+</style>

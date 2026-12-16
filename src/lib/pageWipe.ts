@@ -20,30 +20,35 @@ const FAILSAFE_MS = 6000;
 
 export const WIPE_PANEL_CLASS = 'page-wipe';
 
-const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
-let panel: HTMLElement | undefined;
-let covered = false;
-let backward = false;
-let failsafe: number | undefined;
-let uncoverTimer: number | undefined;
+/** Module state of the single wipe panel. */
+const wipe: {
+  panel?: HTMLElement;
+  covered: boolean;
+  backward: boolean;
+  failsafe?: number;
+  uncoverTimer?: number;
+} = { covered: false, backward: false };
+
+/** Read at navigation time so a changed OS setting applies without reload. */
+const prefersReducedMotion = () => window.matchMedia(REDUCED_MOTION_QUERY).matches;
 
 function getPanel(): HTMLElement {
-  if (!panel?.isConnected) {
-    panel = document.createElement('div');
-    panel.className = WIPE_PANEL_CLASS;
-    panel.setAttribute('aria-hidden', 'true');
-    document.documentElement.append(panel);
+  if (!wipe.panel?.isConnected) {
+    wipe.panel = document.createElement('div');
+    wipe.panel.className = WIPE_PANEL_CLASS;
+    wipe.panel.setAttribute('aria-hidden', 'true');
+    document.documentElement.append(wipe.panel);
   }
-  return panel;
+  return wipe.panel;
 }
 
 function hide() {
-  window.clearTimeout(failsafe);
-  window.clearTimeout(uncoverTimer);
-  covered = false;
-  if (!panel) return;
-  panel.getAnimations().forEach((animation) => animation.cancel());
-  panel.style.visibility = 'hidden';
+  window.clearTimeout(wipe.failsafe);
+  window.clearTimeout(wipe.uncoverTimer);
+  wipe.covered = false;
+  if (!wipe.panel) return;
+  wipe.panel.getAnimations().forEach((animation) => animation.cancel());
+  wipe.panel.style.visibility = 'hidden';
 }
 
 function sweep(element: HTMLElement, from: number, to: number, duration: number) {
@@ -54,27 +59,41 @@ function sweep(element: HTMLElement, from: number, to: number, duration: number)
   });
 }
 
+/** Current horizontal scale of the panel (0 when hidden or never shown). */
+function currentScale(element: HTMLElement): number {
+  if (getComputedStyle(element).visibility === 'hidden') return 0;
+  return new DOMMatrixReadOnly(getComputedStyle(element).transform).a;
+}
+
 document.addEventListener('astro:before-preparation', (event) => {
-  if (reducedMotion.matches) return;
-  hide();
-  backward = event.direction === 'back';
+  if (prefersReducedMotion()) return;
   const element = getPanel();
+  // A navigation started mid-wipe continues from where the panel is now.
+  const startScale = currentScale(element);
+  hide();
+  wipe.backward = event.direction === 'back';
   element.style.visibility = 'visible';
-  element.style.transformOrigin = backward ? 'right' : 'left';
-  const cover = sweep(element, 0, 1, COVER_MS);
-  covered = true;
-  failsafe = window.setTimeout(hide, FAILSAFE_MS);
+  element.style.transformOrigin = wipe.backward ? 'right' : 'left';
+  const cover = sweep(element, startScale, 1, COVER_MS);
+  wipe.covered = true;
+  wipe.failsafe = window.setTimeout(hide, FAILSAFE_MS);
   const load = event.loader;
   event.loader = async () => {
-    await Promise.all([load(), cover.finished.catch(() => undefined)]);
+    try {
+      await Promise.all([load(), cover.finished.catch(() => undefined)]);
+    } catch (error) {
+      // A failed navigation must not leave the panel covering the page.
+      hide();
+      throw error;
+    }
   };
 });
 
 document.addEventListener('astro:page-load', () => {
-  if (!covered || !panel) return;
-  const element = panel;
-  uncoverTimer = window.setTimeout(() => {
-    element.style.transformOrigin = backward ? 'left' : 'right';
+  const element = wipe.panel;
+  if (!wipe.covered || !element) return;
+  wipe.uncoverTimer = window.setTimeout(() => {
+    element.style.transformOrigin = wipe.backward ? 'left' : 'right';
     sweep(element, 1, 0, UNCOVER_MS).finished.then(hide, () => undefined);
   }, HOLD_MS);
 });

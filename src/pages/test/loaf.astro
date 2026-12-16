@@ -12,6 +12,7 @@ import MarginNote from '../../components/MarginNote.astro';
 import StarterButton from '../../components/StarterButton.astro';
 import { getSortedRecipes, getStarter } from '../../lib/recipes';
 import { resolvePhoto } from '../../lib/photos';
+import { SITE_NOTES } from '../../content/site';
 import { withBase } from '../../lib/url';
 
 const recipes = await getSortedRecipes();
@@ -42,9 +43,12 @@ const { lengthCm, widthCm } = recipe.loaf;
           arrowWidth={44}
           class="check__note"
         >
-          das ohr! entsteht im ofen,
-          <br />
-          wenn der schnitt aufreißt.
+          {SITE_NOTES.loafNote.map((line, index) => (
+            <>
+              {index > 0 && <br />}
+              {line}
+            </>
+          ))}
         </MarginNote>
       </figure>
     </section>

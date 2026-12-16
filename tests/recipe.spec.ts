@@ -73,8 +73,8 @@ test.describe('BR-01', () => {
   test('hero, SEO and order of sections', async ({ page }) => {
     await expect(page).toHaveTitle('Weizenbrot · pH4');
     await expect(page.locator('h1')).toHaveText('Weizenbrot');
-    await expect(page.locator('.recipe-hero__code')).toHaveText('BR-01');
-    await expect(page.locator('.recipe-hero__meta > span:not([hidden])')).toHaveText(
+    await expect(page.locator('.page-hero__code')).toHaveText('BR-01');
+    await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText(
       'Über Nacht · ca. 24 h · 1 laib',
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
@@ -92,7 +92,7 @@ test.describe('BR-01', () => {
     const hero = page.locator('.recipe-hero__img');
     await expect(hero).toHaveAttribute('loading', 'eager');
     await expect(hero).toHaveAttribute('fetchpriority', 'high');
-    await expect(page.locator('.recipe-hero source[type="image/avif"]')).toHaveCount(1);
+    await expect(page.locator('.page-hero source[type="image/avif"]')).toHaveCount(1);
     await expect(page.locator('[data-dimension-label]')).toHaveText('30 × 20 cm');
     await expect(page.locator('.recipe-aside__crumb-img')).toHaveAttribute('loading', 'lazy');
 
@@ -140,7 +140,7 @@ test.describe('BR-01', () => {
     await oneDay.click();
     await expect(oneDay).toHaveAttribute('aria-pressed', 'true');
     await expect(overnight).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.locator('.recipe-hero__meta > span:not([hidden])')).toHaveText(
+    await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText(
       'An einem Tag · ca. 12 h · 1 laib',
     );
     await expect(page.locator('.work-plan__table[data-plan="tag"]')).toBeVisible();

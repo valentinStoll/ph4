@@ -48,6 +48,17 @@ const wipeSamples = (page: Page) =>
     () => (window as unknown as { __wipe: { scale: number; visible: boolean }[] }).__wipe,
   );
 
+/** The wipe panel is gone (never created under reduced motion) or hidden. */
+const waitForWipeGone = (page: Page) =>
+  expect
+    .poll(() =>
+      page.evaluate(() => {
+        const panel = document.querySelector('.page-wipe');
+        return !panel || getComputedStyle(panel).visibility === 'hidden';
+      }),
+    )
+    .toBe(true);
+
 async function clickRecipe(page: Page) {
   await page.locator(`[data-recipe-row][href$="rezepte/br-01-weizenbrot/"]`).click();
 }
@@ -64,7 +75,7 @@ test('home to recipe and back without reload; the wipe covers and uncovers', asy
   expect(await sameDocument(page)).toBe(true);
 
   // Wait until the wipe (if any) is over.
-  await page.waitForTimeout(1500);
+  await waitForWipeGone(page);
   const samples = await wipeSamples(page);
   if (reduced) {
     expect(samples.filter((sample) => sample.visible)).toHaveLength(0);
@@ -183,7 +194,7 @@ test('axe is clean on a page reached client-side', async ({ page }) => {
   await openHome(page);
   await clickRecipe(page);
   await expect(page).toHaveURL(BR01);
-  await page.waitForTimeout(1500);
+  await waitForWipeGone(page);
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
 });

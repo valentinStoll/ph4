@@ -9,4 +9,6 @@ jarStages:
   - { label: "verdoppelt, jetzt backen", time: "4–6 h", hint: "TODO(valentin)" }
   - { label: fällt wieder zusammen, time: danach, hint: "TODO(valentin)" }
 intro: "TODO(valentin)"
+# TODO(valentin): confirm wording (from mockup)
+jarNote: "die = striche sind mein gummiband."
 ---

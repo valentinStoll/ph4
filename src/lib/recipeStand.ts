@@ -1,5 +1,5 @@
 /**
- * "stand" date of a recipe (Schriftfeld, later the PDF signature): the
+ * revision ("stand") date of a recipe (Schriftfeld, later the PDF signature): the
  * optional `updated` frontmatter date, else the last git commit date of the
  * recipe file, else the build date (uncommitted new file).
  */
@@ -18,13 +18,13 @@ function gitCommitDate(filePath: string): Date | undefined {
   }
 }
 
-export function recipeStandDate(entry: RecipeEntry): Date {
+export function recipeRevisionDate(entry: RecipeEntry): Date {
   if (entry.data.updated) return entry.data.updated;
   return (entry.filePath && gitCommitDate(entry.filePath)) || new Date();
 }
 
 /** "MM/JJJJ", e.g. "12/2026". */
-export function formatStand(date: Date): string {
+export function formatRevisionStamp(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   return `${month}/${date.getFullYear()}`;
 }

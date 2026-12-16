@@ -22,6 +22,13 @@ async function openPage(page: Page, path: string) {
 const sheetOpen = (page: Page) =>
   page.evaluate(() => (document.querySelector('#parts-sheet') as HTMLDialogElement).open);
 
+/** Waits until the sheet has slid in and no transition is running. */
+const sheetSettled = (page: Page) =>
+  page.waitForFunction(() => {
+    const dialog = document.querySelector('#parts-sheet') as HTMLDialogElement;
+    return dialog.open && dialog.dataset.state === 'open' && dialog.getAnimations().length === 0;
+  });
+
 const sheetAmounts = (page: Page) =>
   page.locator(`${SHEET} .parts-list__table:not([hidden]) .parts-list__amount`).allTextContents();
 
@@ -82,7 +89,7 @@ test.describe('mobile bar and sheet', () => {
     await bar.tap();
     expect(await sheetOpen(page)).toBe(true);
     await expect(page.locator(SHEET)).toHaveAttribute('data-state', 'open');
-    await page.waitForTimeout(600); // slide finished
+    await sheetSettled(page);
     const sheetBox = (await page.locator(SHEET).boundingBox())!;
     expect(sheetBox.y + sheetBox.height).toBeCloseTo(page.viewportSize()!.height, 0);
 
@@ -91,10 +98,34 @@ test.describe('mobile bar and sheet', () => {
     await expect(bar).toBeFocused();
 
     await bar.tap();
-    await page.waitForTimeout(600);
+    await sheetSettled(page);
     // The backdrop is the area above the sheet.
-    await page.touchscreen.tap(195, 20);
+    await page.touchscreen.tap(page.viewportSize()!.width / 2, 20);
     await expect.poll(() => sheetOpen(page)).toBe(false);
+  });
+
+  test('reopening right after a close is not closed by a stale timer', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name.endsWith('reduced'), 'needs the slide transition');
+    await openPage(page, BR01);
+    const bar = page.locator(BAR);
+    await bar.tap();
+    await sheetSettled(page);
+    await page.locator(`${SHEET} [data-parts-close]`).tap();
+    await expect.poll(() => sheetOpen(page)).toBe(false);
+    // Reopen at once; the close fallback timer (600 ms) would fire during this open sheet.
+    await bar.tap();
+    await sheetSettled(page);
+    const stillOpen = await page.evaluate(
+      () =>
+        new Promise<boolean>((resolve) => {
+          const dialog = document.querySelector('#parts-sheet') as HTMLDialogElement;
+          setTimeout(() => resolve(dialog.open), 800);
+        }),
+    );
+    expect(stillOpen).toBe(true);
+    await expect(bar).toHaveAttribute('aria-expanded', 'true');
   });
 
   test('sheet follows the Mehl toggle, the scale factor and the count', async ({ page }) => {
@@ -108,7 +139,7 @@ test.describe('mobile bar and sheet', () => {
       const rows = await page.locator(`${SHEET} .parts-list__table:not([hidden]) tbody tr`).count();
       await expect(bar).toContainText(`${rows} zutaten`);
       await bar.tap();
-      await page.waitForTimeout(500);
+      await sheetSettled(page);
       const aside = await page
         .locator('.recipe-aside .parts-list__table:not([hidden]) .parts-list__amount')
         .allTextContents();
@@ -120,7 +151,7 @@ test.describe('mobile bar and sheet', () => {
     // Back to the first variant (the last one may hold placeholder amounts of 0).
     await variantButtons.first().click();
     await bar.tap();
-    await page.waitForTimeout(500);
+    await sheetSettled(page);
     const before = await sheetAmounts(page);
     await page.locator(`${SHEET} [data-scale-toggle]`).tap();
     await page.locator(`${SHEET} [data-value="2"]`).tap();
@@ -149,7 +180,7 @@ test.describe('mobile bar and sheet', () => {
     await openPage(page, BR01);
     await page.locator(BAR).tap();
     await expect(page.locator(SHEET)).toHaveAttribute('data-state', 'open');
-    await page.waitForTimeout(600);
+    await sheetSettled(page);
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations.map((violation) => violation.id)).toEqual([]);
   });

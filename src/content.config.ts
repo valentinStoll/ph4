@@ -181,6 +181,8 @@ const starterSchema = z.object({
     )
     .length(3),
   intro: z.string().min(1),
+  // Margin note under the jar.
+  jarNote: z.string().min(1),
 });
 
 const recipes = defineCollection({

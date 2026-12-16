@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 
 test('renders code, title and the three rhythm rows from content', async ({ page }) => {
   await expect(page).toHaveTitle('Starter · pH4');
-  await expect(page.locator('.starter-hero__code')).toHaveText(field('code'));
+  await expect(page.locator('.page-hero__code')).toHaveText(field('code'));
   await expect(page.locator('h1')).toContainText(field('title'));
   const labels = [...source.matchAll(/label: "?([^",}]+)"?,/g)].map((m) => m[1].trim());
   expect(labels).toHaveLength(3);
@@ -44,7 +44,7 @@ test('hero and the whole jar art are in the first screen (laptop, desktop)', asy
 }, testInfo) => {
   test.skip(testInfo.project.name.startsWith('mobile'), 'desktop rule');
   const viewport = page.viewportSize()!;
-  const heroBox = (await page.locator('.starter-hero').boundingBox())!;
+  const heroBox = (await page.locator('.page-hero').boundingBox())!;
   expect(heroBox.y + heroBox.height).toBeLessThanOrEqual(viewport.height);
   const jarBox = (await page.locator('[data-starter-jar-art]').boundingBox())!;
   expect(jarBox.y + jarBox.height).toBeLessThanOrEqual(viewport.height);

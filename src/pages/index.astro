@@ -7,46 +7,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Reveal from '../components/Reveal.astro';
 import StarterButton from '../components/StarterButton.astro';
-import OvenSpringLoaf from '../components/OvenSpringLoaf.astro';
-import DimensionLine from '../components/DimensionLine.astro';
-import MarginNote from '../components/MarginNote.astro';
+import HomeIntro from '../components/HomeIntro.astro';
+import HomeLessons from '../components/HomeLessons.astro';
 import StarterJar from '../components/StarterJar.astro';
 import RecipeList from '../components/RecipeList.astro';
-import Tag from '../components/Tag.astro';
-import { getSortedRecipes, getStarter, type FaqTag } from '../lib/recipes';
+import { getLessonColumns, getSortedRecipes, getStarter } from '../lib/recipes';
+import { COMPACT_JAR } from '../lib/starterJar';
 import { SITE_NAME } from '../config';
 import { withBase } from '../lib/url';
 
 const recipes = await getSortedRecipes();
 const starter = (await getStarter()).data;
 const starterHref = withBase('/starter/');
-
-/** Small static jar for the compact mobile starter box (Final-Mobil-Start). */
-const COMPACT_JAR = [
-  '   .-------.',
-  '   |       |',
-  '   |~~~~~~~|',
-  '   |::.:.::|',
-  '   |:.::.::|',
-  '   |::::.::|',
-  "   '-------'",
-].join('\n');
-
-/**
- * "Was ich gelernt habe": no site-level FAQ exists, so the recipe FAQ
- * questions are collected per tag (duplicates once).
- */
-const LESSON_TAGS: FaqTag[] = ['ging schief', 'abkürzung'];
-const lessonColumns = LESSON_TAGS.map((tag) => ({
-  tag,
-  questions: [
-    ...new Set(
-      recipes.flatMap(({ data }) =>
-        data.faq.filter((entry) => entry.tag === tag).map((entry) => entry.question),
-      ),
-    ),
-  ],
-}));
 ---
 
 <BaseLayout
@@ -58,30 +30,7 @@ const lessonColumns = LESSON_TAGS.map((tag) => ({
       pH4
     </Reveal>
 
-    <section class="home-intro" aria-label="Einleitung" data-home-section="intro">
-      <div class="home-intro__text">
-        <p class="home-intro__lead">TODO(valentin): kurzer Einleitungstext.</p>
-        <StarterButton variant="cta" code={starter.code} href={starterHref}>
-          Zuerst: Starter füttern
-        </StarterButton>
-      </div>
-      <figure class="home-intro__loaf">
-        <OvenSpringLoaf />
-        <DimensionLine label="Länge × Breite" offsetBottom={26} />
-        <MarginNote
-          as="figcaption"
-          arrowPosition="end"
-          size={17}
-          rotate={-3}
-          arrowWidth={44}
-          class="home-intro__note"
-        >
-          das ohr! entsteht im ofen,
-          <br />
-          wenn der schnitt aufreißt.
-        </MarginNote>
-      </figure>
-    </section>
+    <HomeIntro starter={starter} starterHref={starterHref} />
 
     <section class="home-starter" aria-label="Starter" data-home-section="starter">
       <!-- Desktop (Final-Start): code row, animated jar, rhythm rows. -->
@@ -99,7 +48,7 @@ const lessonColumns = LESSON_TAGS.map((tag) => ({
             Starter
           </Reveal>
           <p class="home-starter__intro">{starter.intro}</p>
-          <Fragment slot="note">die = striche sind mein gummiband.</Fragment>
+          <Fragment slot="note">{starter.jarNote}</Fragment>
           <StarterButton slot="actions" href={starterHref} class="home-starter__button">
             So füttere ich ihn
           </StarterButton>
@@ -132,27 +81,7 @@ const lessonColumns = LESSON_TAGS.map((tag) => ({
       <RecipeList recipes={recipes} />
     </section>
 
-    <section class="home-lessons" aria-labelledby="gelernt" data-home-section="lessons">
-      <Reveal as="h2" id="gelernt" class="home-lessons__heading">
-        Was ich gelernt habe
-      </Reveal>
-      <div class="home-lessons__columns">
-        {lessonColumns.map(({ tag, questions }) => (
-          <div class="home-lessons__column">
-            <h3 class="home-lessons__tag">
-              <Tag label={tag} />
-            </h3>
-            <ul class="home-lessons__list">
-              {questions.length > 0 ? (
-                questions.map((question) => <li class="home-lessons__item">{question}</li>)
-              ) : (
-                <li class="home-lessons__item">TODO(valentin)</li>
-              )}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
+    <HomeLessons columns={getLessonColumns(recipes)} />
   </div>
 </BaseLayout>
 
@@ -168,42 +97,6 @@ const lessonColumns = LESSON_TAGS.map((tag) => ({
     line-height: 0.82;
     letter-spacing: -0.01em;
     text-transform: uppercase;
-  }
-
-  /* Intro: 5fr / 7fr, gap 48px, bottom-aligned. The loaf column is capped by
-   * the viewport height (loaf 34vh tall, sprite 900 × 581) so the loaf and
-   * its dimension line stay above the fold; the text column takes the rest. */
-  .home-intro {
-    --loaf-column: min(calc((100% - var(--grid-gutter)) * 7 / 12), calc(34vh * 900 / 581));
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--loaf-column);
-    gap: var(--grid-gutter);
-    align-items: end;
-    padding: clamp(16px, 2.8vh, 48px) 0 var(--space-2xl);
-  }
-
-  .home-intro__text {
-    display: flex;
-    flex-direction: column;
-    gap: 36px;
-    align-items: flex-start;
-  }
-
-  .home-intro__lead {
-    max-width: 34ch;
-    font-size: 21px;
-    line-height: 1.4;
-  }
-
-  .home-intro__loaf {
-    position: relative;
-    padding: 36px 0 64px;
-  }
-
-  .home-intro__loaf :global(.home-intro__note) {
-    position: absolute;
-    right: 0;
-    top: -40px;
   }
 
   /* Starter (desktop). */
@@ -267,54 +160,16 @@ const lessonColumns = LESSON_TAGS.map((tag) => ({
     margin-bottom: 14px;
   }
 
-  .home :global(.home-recipes__heading),
-  .home :global(.home-lessons__heading) {
+  .home :global(.home-recipes__heading) {
     font-family: var(--font-display);
     font-weight: 900;
-    text-transform: uppercase;
-  }
-
-  .home :global(.home-recipes__heading) {
     font-size: 40px;
     line-height: 1;
+    text-transform: uppercase;
   }
 
   .home-recipes__count {
     white-space: nowrap;
-  }
-
-  /* Lessons: two columns, ging schief / abkürzung (Final-Start). */
-  .home-lessons {
-    padding-bottom: var(--space-xl);
-  }
-
-  .home :global(.home-lessons__heading) {
-    margin-bottom: 28px;
-    font-size: 72px;
-    line-height: 0.9;
-  }
-
-  .home-lessons__columns {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--grid-gutter);
-  }
-
-  .home-lessons__tag {
-    margin-bottom: 10px;
-    font-size: inherit;
-    line-height: 1;
-  }
-
-  .home-lessons__list {
-    list-style: none;
-  }
-
-  .home-lessons__item {
-    padding: 12px 0;
-    border-top: var(--rule-thin) solid var(--ink);
-    font-size: 18px;
-    line-height: 1.45;
   }
 
   @media (max-width: 767px) {
@@ -322,24 +177,6 @@ const lessonColumns = LESSON_TAGS.map((tag) => ({
       margin: 10px 0 0;
       font-size: 43vw;
       line-height: 0.8;
-    }
-
-    .home-intro {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-m);
-      padding: 14px 0 0;
-    }
-
-    .home-intro__lead {
-      font-size: 18px;
-    }
-
-    .home-intro__loaf {
-      padding-top: 72px;
-    }
-
-    .home-intro__loaf :global(.home-intro__note) {
-      top: 0;
     }
 
     /* Starter: compact ink box, full bleed (Final-Mobil-Start). */
@@ -406,32 +243,9 @@ const lessonColumns = LESSON_TAGS.map((tag) => ({
       margin-bottom: 12px;
     }
 
-    .home :global(.home-recipes__heading),
-    .home :global(.home-lessons__heading) {
+    .home :global(.home-recipes__heading) {
       font-size: 34px;
       line-height: 0.9;
-    }
-
-    .home-lessons {
-      padding: 34px 0 36px;
-    }
-
-    .home :global(.home-lessons__heading) {
-      margin-bottom: 6px;
-    }
-
-    .home-lessons__columns {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-s);
-    }
-
-    .home-lessons__tag {
-      margin: 8px 0;
-    }
-
-    .home-lessons__item {
-      padding: 14px 0;
-      font-size: 16px;
     }
   }
 </style>

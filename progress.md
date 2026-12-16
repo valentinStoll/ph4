@@ -20,18 +20,23 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - [x] 3.1 Home page
 - [x] 3.2 Recipe page
 - [x] 3.1b Above-the-fold sizing (priority fix, Valentin's feedback)
+- [ ] 3.1b part 2 Layout feedback (Valentin: loaf size, hover photo, recipe hero spacing, BR-01 one-day plan, schedule clock, crumb frame)
+- [ ] 3.1c Navigation, mobile and content feedback (a: nav home + no photo preview in MorphNav + mobile bar bug + mobile starter; b: margin notes + kickers; c: photos + starter explanations)
 - [x] 3.3 Mobile parts list bar
 - [x] 3.4 Starter page
 - [x] 3.5 Page transition
+- [x] Phase 3 review fixes
 ## Phase 4
 - [ ] 4.1 Recipe PDF
 - [ ] 4.2 Favicons and OG images
 - [ ] 4.3 404, Impressum, Datenschutz
 - [ ] 4.4 GitHub Pages workflow
 ## Phase 5
+- [ ] 5.0 Usability audit
 - [ ] 5.1 Anti-slop pass
 - [ ] 5.2 Accessibility and performance
 - [ ] 5.3 Code review
+- [ ] 5.3b Transition variants (low priority; 3 alternatives on /test/transitions/, blue wipe stays default, SPEC unchanged)
 - [ ] 5.4 Report
 
 ## Build environment notes (read before running anything)
@@ -74,7 +79,16 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - 3.5: re-check the parts sheet flag (inline script using `document.currentScript`) after client-side navigation.
 - Phase 3 review: `onEachPageLoad` `name` parameter is unused by callers (keep and document, or drop). Page wipe restarts the cover from 0 when a new navigation starts mid-wipe (one-frame jump; cosmetic).
 
+## Backlog (do not build)
+- Equipment page: photo, explanation, maybe an affiliate link per item.
+- Technique guides (scoring, stretch & fold, shaping) with Valentin's own photos/videos.
+- Short section on the flours Valentin uses and their differences (content to be discussed).
+
+## Order note
+- Valentin's feedback of 2026-12-16 assumed 3.2/3.1b were still open; they were already done (3.2, 3.1b, 3.3, 3.4, 3.5 committed). New points therefore run as 3.1b part 2 and 3.1c after the Phase 3 review fixes, before Phase 4. Point 8 (PDF link + preview) is part of 4.1.
+
 ## Assumptions
+- P3 review fixes: starter hero meta gap is now 10px via `--hero-meta-gap` on `.starter-page` (recipe 14px); recipe hero code sits ~4px lower than before (PageHero wrapper divs). Fluid hero/section sizes live as tokens in tokens.css. The `js` class on <html> gates the mobile parts bar (BaseLayout head script + `astro:after-swap`).
 (decisions taken because SPEC was silent; one line each)
 - 0.1: npm scripts set `ASTRO_TELEMETRY_DISABLED=1` because Astro telemetry writes to `~/Library/Preferences` (blocked by the sandbox).
 - 0.1: `site`/`base` come from env `PH4_SITE` (default `https://example.org`) and `PH4_BASE` (default `/`); `trailingSlash: 'always'`.
@@ -158,7 +172,6 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 (task, reason, what was tried)
 
 ## Questions for Valentin
-- MorphNav: the starter (ST-00) entry has no photo, so its preview shows an empty concrete box (like the Motion4 placeholder). Do you want a starter/jar photo for it?
 - BR-01 "An einem Tag": no schedule data exists, so the schedule bar shows "zeitplan folgt". Please add segments/ticks/notes for this plan.
 - Mobile bar label: SPEC has the open question "Stückliste" vs "Zutaten · Stückliste". Built as "Stückliste · n zutaten ↑" (SPEC/mockup). Would you prefer "Zutaten · Stückliste"?
 - "andere menge": the bake-time hint per factor (`BAKE_TIME_HINTS` in src/lib/scaling.ts, e.g. "backzeit grob 10 min länger", labelled "schätzung") is generic wording I wrote. Please confirm or replace it.

@@ -1,0 +1,102 @@
+---
+/**
+ * Home "Was ich gelernt habe" (SPEC §4 item 6, Final-Start): two columns,
+ * ging schief / abkürzung, fed by getLessonColumns().
+ */
+import Reveal from './Reveal.astro';
+import Tag from './Tag.astro';
+import type { FaqTag } from '../lib/recipes';
+
+interface Props {
+  columns: { tag: FaqTag; questions: string[] }[];
+}
+
+const { columns } = Astro.props;
+---
+
+<section class="home-lessons" aria-labelledby="gelernt" data-home-section="lessons">
+  <Reveal as="h2" id="gelernt" class="home-lessons__heading">
+    Was ich gelernt habe
+  </Reveal>
+  <div class="home-lessons__columns">
+    {columns.map(({ tag, questions }) => (
+      <div class="home-lessons__column">
+        <h3 class="home-lessons__tag">
+          <Tag label={tag} />
+        </h3>
+        <ul class="home-lessons__list">
+          {questions.length > 0 ? (
+            questions.map((question) => <li class="home-lessons__item">{question}</li>)
+          ) : (
+            <li class="home-lessons__item">TODO(valentin)</li>
+          )}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  /* Lessons: two columns, ging schief / abkürzung (Final-Start). */
+  .home-lessons {
+    padding-bottom: var(--space-xl);
+  }
+
+  .home-lessons :global(.home-lessons__heading) {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    font-size: 72px;
+    line-height: 0.9;
+  }
+
+  .home-lessons__columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+  }
+
+  .home-lessons__tag {
+    margin-bottom: 10px;
+    font-size: inherit;
+    line-height: 1;
+  }
+
+  .home-lessons__list {
+    list-style: none;
+  }
+
+  .home-lessons__item {
+    padding: 12px 0;
+    border-top: var(--rule-thin) solid var(--ink);
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 767px) {
+    .home-lessons {
+      padding: 34px 0 36px;
+    }
+
+    .home-lessons :global(.home-lessons__heading) {
+      margin-bottom: 6px;
+      font-size: 34px;
+      line-height: 0.9;
+    }
+
+    .home-lessons__columns {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-s);
+    }
+
+    .home-lessons__tag {
+      margin: 8px 0;
+    }
+
+    .home-lessons__item {
+      padding: 14px 0;
+      font-size: 16px;
+    }
+  }
+</style>

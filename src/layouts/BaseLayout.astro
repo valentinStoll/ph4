@@ -38,12 +38,15 @@ const ogImageUrl = absoluteUrl(ogImage, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Arms the reveal start state before first paint, only when motion is
-         allowed (src/lib/reveal.ts). Failsafe: if the reveal module never
-         ran, disarm so headings cannot stay hidden. -->
+    <!-- Before first paint: flags scripting (`js` class gates the mobile parts
+         bar, re-added after View Transitions swaps in src/lib/pageInit.ts) and
+         arms the reveal start state, only when motion is allowed
+         (src/lib/reveal.ts). Failsafe: if the reveal module never ran, disarm
+         so headings cannot stay hidden. -->
     <script is:inline>
       (function () {
         var root = document.documentElement;
+        root.classList.add('js');
         if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
         root.classList.add('reveal-armed');
         setTimeout(function () {
@@ -93,6 +96,11 @@ const ogImageUrl = absoluteUrl(ogImage, Astro.site);
 
 <script>
   import '../lib/pageWipe';
+
+  // The swap replaces <html>'s attributes: flag scripting again for the new page.
+  document.addEventListener('astro:after-swap', () => {
+    document.documentElement.classList.add('js');
+  });
 </script>
 
 <style>

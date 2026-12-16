@@ -59,10 +59,10 @@ test('recipe: hero, toggles and the Stückliste/Arbeitsplan headings are in the 
   // Rendered hidden until the controls script has run.
   await expect(toggles).toBeVisible();
   await expectInFirstScreen(page, page.locator('#recipe-title'), 'recipe name');
-  await expectInFirstScreen(page, page.locator('.recipe-hero img'), 'hero photo');
+  await expectInFirstScreen(page, page.locator('.page-hero img'), 'hero photo');
   await expectInFirstScreen(
     page,
-    page.locator('.recipe-hero [data-dimension-label]'),
+    page.locator('.page-hero [data-dimension-label]'),
     'dimension label',
   );
   await expectInFirstScreen(page, toggles, 'toggles');

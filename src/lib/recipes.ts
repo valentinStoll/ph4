@@ -36,3 +36,23 @@ export async function getStarter(): Promise<StarterEntry> {
   }
   return entries[0];
 }
+
+/** "Was ich gelernt habe" tags, in column order. */
+const LESSON_TAGS: FaqTag[] = ['ging schief', 'abkürzung'];
+
+/**
+ * Home page "Was ich gelernt habe": no site-level FAQ exists, so the recipe
+ * FAQ questions are collected per tag (duplicates once).
+ */
+export function getLessonColumns(recipes: RecipeEntry[]): { tag: FaqTag; questions: string[] }[] {
+  return LESSON_TAGS.map((tag) => ({
+    tag,
+    questions: [
+      ...new Set(
+        recipes.flatMap(({ data }) =>
+          data.faq.filter((entry) => entry.tag === tag).map((entry) => entry.question),
+        ),
+      ),
+    ],
+  }));
+}

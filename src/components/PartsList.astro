@@ -6,7 +6,7 @@
  *
  * Every variant is rendered (`data-variant`, inactive ones `hidden`); the
  * recipe page script switches variants, scales `[data-amount]` and shows the
- * matching `[data-factor-hint]`. Several copies may live on one page (task
+ * matching bake-time hint into `[data-factor-hint]`. Several copies may live on one page (task
  * 3.3 puts one into the mobile sheet): pass a unique `idPrefix` per copy;
  * the script keeps all copies in sync.
  *
@@ -14,7 +14,8 @@
  * "andere menge" control stays hidden.
  */
 import type { RecipeVariant } from '../lib/recipes';
-import { BAKE_TIME_HINTS, SCALE_FACTORS, formatAmount, formatFactor } from '../lib/scaling';
+import { SCALE_FACTORS, formatAmount, formatFactor } from '../lib/scaling';
+import { BAKE_TIME_HINTS } from '../content/site';
 
 interface Props {
   variants: RecipeVariant[];
@@ -102,13 +103,8 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
         </button>
       ))}
     </div>
-    <p class="parts-list__hint" aria-live="polite">
-      {SCALE_FACTORS.map((factor) => (
-        <span data-factor-hint={factor} hidden={factor !== 1}>
-          {BAKE_TIME_HINTS[factor]}
-        </span>
-      ))}
-      <span> · schätzung</span>
+    <p class="parts-list__hint" role="status" data-factor-hint>
+      {BAKE_TIME_HINTS[1]} · schätzung
     </p>
   </div>
 </section>

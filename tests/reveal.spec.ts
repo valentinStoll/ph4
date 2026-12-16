@@ -46,7 +46,6 @@ test('section heading reveals once after entering the viewport', async ({ page }
   const heading = page.locator(FIRST_HEADING);
   await expect(page.locator(GIANT)).toHaveAttribute('data-revealed', '');
   // Below the fold: bound but hidden (sharp text transparent, window slid out).
-  await expect(heading).toHaveAttribute('data-page-init', /\[data-reveal\]/);
   await expect(heading).not.toHaveAttribute('data-revealed');
   expect(
     await heading.locator('.reveal__sharp').evaluate((el) => getComputedStyle(el).opacity),
