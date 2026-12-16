@@ -5,7 +5,7 @@
  * example clock times and day labels below. aria-hidden; the
  * figure in ScheduleBar carries the text alternative.
  */
-import { NOTE_BASELINE_PX, type ScheduleView } from '../lib/schedule';
+import type { ScheduleView } from '../lib/schedule';
 import ScheduleChip from './ScheduleChip.astro';
 
 interface Props {
@@ -13,21 +13,27 @@ interface Props {
 }
 
 const { view } = Astro.props;
+/** Half the 3px tick: strokes start at the tick's centre. */
+const TICK_CENTRE_PX = 1.5;
 ---
 
 <div class="schedule__horizontal" aria-hidden="true">
-  <div
-    class="sh__notes"
-    style={`--notes-height: ${view.horizontalNotesHeight + NOTE_BASELINE_PX}px; --baseline: ${NOTE_BASELINE_PX}px`}
-  >
+  <div class="sh__notes" style={`--notes-height: ${view.horizontalNotesHeight}px`}>
     {view.horizontalNotes.map((note) => (
       <>
-        {note.shift > 0 && (
-          <span class="sh__leader" style={`left: ${note.offset}; width: ${note.shift}px`} />
-        )}
+        <svg
+          class="sh__stroke"
+          style={`left: calc(${note.offset} + ${TICK_CENTRE_PX}px)`}
+          width={note.startX}
+          height={note.startY}
+          fill="none"
+        >
+          <path d={note.strokePath} />
+        </svg>
         <p
           class="schedule__note sh__note"
-          style={`left: calc(${note.offset} + ${note.shift}px); --angle: -${note.angle}deg`}
+          data-cluster={note.cluster}
+          style={`left: calc(${note.offset} + ${TICK_CENTRE_PX + note.startX}px); bottom: ${note.startY}px; --angle: -${note.angle}deg`}
         >
           {note.text}
         </p>
@@ -93,10 +99,9 @@ const { view } = Astro.props;
     height: var(--notes-height);
   }
 
-  /* Written diagonally upwards, starting at the tick (B-071). */
+  /* Written diagonally upwards from a little above the tick (B-071, B-076). */
   .sh__note {
     position: absolute;
-    bottom: var(--baseline);
     margin: 0;
     line-height: 14px;
     white-space: nowrap;
@@ -104,12 +109,15 @@ const { view } = Astro.props;
     transform: rotate(var(--angle));
   }
 
-  /* Thin leader from the tick to a note that was shifted sideways. */
-  .sh__leader {
+  /* Slanted pencil stroke from the tick to the note start (MarginNote arrow ink). */
+  .sh__stroke {
     position: absolute;
-    bottom: var(--baseline);
-    height: 0;
-    border-top: 1px solid var(--ink);
+    bottom: 0;
+    overflow: visible;
+    color: var(--pencil);
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
   }
 
   .sh__bar {

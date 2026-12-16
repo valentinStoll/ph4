@@ -4,7 +4,14 @@ import { basePath } from '../scripts/serve-dist.mjs';
 // B-071: handwritten schedule notes never overlap each other, the bar labels or
 // the section heading, and stay inside the viewport (1512, 1280 and 390 via the
 // desktop/laptop/mobile projects). The quads follow the rotated note boxes.
-const RECIPES = ['br-01-weizenbrot', 'br-02-vollkornbrot', 'br-05-sauerteig-toast'];
+// B-076: on the horizontal bar every note hangs on a slanted stroke from its
+// tick, clusters fan out (first steepest) and the notes do not share a baseline.
+const RECIPES = [
+  'br-01-weizenbrot',
+  'br-02-vollkornbrot',
+  'br-04-saatenbrot',
+  'br-05-sauerteig-toast',
+];
 
 test.beforeEach(async ({}, testInfo) => {
   test.skip(testInfo.project.name.endsWith('-reduced'), 'geometry is motion-independent');
@@ -32,6 +39,7 @@ for (const { slug, width } of CASES) {
     const toggles = page.locator('button[data-recipe-option="plan"]');
     const planCount = Math.max(1, await toggles.count());
     let checkedNotes = 0;
+    let checkedStrokes = 0;
 
     for (let plan = 0; plan < planCount; plan++) {
       if ((await toggles.count()) > 0) await toggles.nth(plan).click();
@@ -86,7 +94,7 @@ for (const { slug, width } of CASES) {
         };
         const visible = (el: Element) => (el as HTMLElement).getClientRects().length > 0;
         const figure = [...document.querySelectorAll('figure[data-schedule]')].find(visible);
-        if (!figure) return { notes: 0, problems: [] as string[] };
+        if (!figure) return { notes: 0, horizontal: 0, problems: [] as string[] };
         const notes = [...figure.querySelectorAll<HTMLElement>('.schedule__note')].filter(visible);
         const quads = notes.map(quadOf);
         const problems: string[] = [];
@@ -117,12 +125,51 @@ for (const { slug, width } of CASES) {
             }
           }
         });
-        return { notes: notes.length, problems };
+        // B-076 (horizontal layout only): slanted strokes from tick to note,
+        // fanned clusters, no common baseline.
+        const strokes = [...figure.querySelectorAll<SVGElement>('.sh__stroke')].filter(visible);
+        if (strokes.length > 0) {
+          if (strokes.length !== notes.length) problems.push('every note needs its stroke');
+          strokes.forEach((stroke, i) => {
+            const r = stroke.getBoundingClientRect();
+            const angle = (Math.atan2(r.height, r.width) * 180) / Math.PI;
+            const label = notes[i]?.textContent;
+            if (angle < 10 || angle > 80) {
+              problems.push(`stroke of "${label}" is not slanted (${angle.toFixed(1)}°)`);
+            }
+            // The stroke ends at the note start (bottom-left corner of the note box).
+            const [startX, startY] = quads[i][3];
+            if (Math.hypot(r.right - startX, r.top - startY) > 4) {
+              problems.push(`stroke of "${label}" does not reach its note`);
+            }
+          });
+          const upwardAngle = (el: HTMLElement) => {
+            const m = new DOMMatrix(getComputedStyle(el).transform);
+            return (Math.atan2(-m.b, m.a) * 180) / Math.PI;
+          };
+          const clusters = new Map<string, number[]>();
+          notes.forEach((note) => {
+            const key = note.dataset.cluster ?? '';
+            clusters.set(key, [...(clusters.get(key) ?? []), upwardAngle(note)]);
+          });
+          for (const [key, angles] of clusters) {
+            if (angles.some((angle, i) => i > 0 && angle >= angles[i - 1])) {
+              problems.push(`cluster ${key} is not fanned steep to flat: ${angles.join(', ')}`);
+            }
+          }
+          const baselines = new Set(quads.map((quad) => Math.round(quad[3][1])));
+          if (notes.length > 2 && baselines.size < 2) problems.push('notes share one baseline');
+        }
+        return { notes: notes.length, horizontal: strokes.length, problems };
       });
       expect(result.problems).toEqual([]);
       checkedNotes += result.notes;
+      checkedStrokes += result.horizontal;
     }
     // BR-01 carries note data for both plans; the others have no schedule yet.
-    if (slug === 'br-01-weizenbrot') expect(checkedNotes).toBeGreaterThan(10);
+    if (slug === 'br-01-weizenbrot') {
+      expect(checkedNotes).toBeGreaterThan(10);
+      if (testInfo.project.name !== 'mobile') expect(checkedStrokes).toBe(checkedNotes);
+    }
   });
 }

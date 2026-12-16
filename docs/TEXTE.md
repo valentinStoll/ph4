@@ -1200,16 +1200,16 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-01-weizenbrot.md | starter aus dem kühlschrank nehmen · 5 min | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-01-weizenbrot.md | morgens | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-01-weizenbrot.md | starter füttern · 3–4 h | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-01-weizenbrot.md | mehl und wasser mischen · 45 min | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-01-weizenbrot.md | mehl + wasser mischen · 45 min | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 4 · pdf/[sheet].astro aus br-01-weizenbrot.md | mittags | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-01-weizenbrot.md | starter und salz einarbeiten · 10 min | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-01-weizenbrot.md | starter + salz einarbeiten · 10 min | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-01-weizenbrot.md | stockgare mit 3–4 mal dehnen · +50 % · 4–6 h | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-01-weizenbrot.md | nachmittags | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-01-weizenbrot.md | vorformen · 40 min | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-01-weizenbrot.md | abends | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-01-weizenbrot.md | abgedeckt in den kühlschrank · 10–14 h | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-01-weizenbrot.md | in den kühlschrank · 10–14 h | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-01-weizenbrot.md | tag 2 | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-01-weizenbrot.md | topf 50 min bei 250 °C vorheizen | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-01-weizenbrot.md | topf 50 min bei 250 °C vorheizen · einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-01-weizenbrot.md | mindestens 2 h auskühlen lassen | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-01-weizenbrot.md | tipp: salz kommt bei mir oft erst beim 1. falten rein. merkt keiner. | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-01-weizenbrot.md | – Valentin, 12/26 | fertig |
@@ -1224,16 +1224,16 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-02-vollkornbrot.md | starter aus dem kühlschrank nehmen · 5 min | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-02-vollkornbrot.md | morgens | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-02-vollkornbrot.md | starter füttern · 3–4 h | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-02-vollkornbrot.md | mehl und wasser mischen · 45 min | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-02-vollkornbrot.md | mehl + wasser mischen · 45 min | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 4 · pdf/[sheet].astro aus br-02-vollkornbrot.md | mittags | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-02-vollkornbrot.md | starter und salz einarbeiten · 10 min | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-02-vollkornbrot.md | starter + salz einarbeiten · 10 min | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-02-vollkornbrot.md | stockgare mit 3–4 mal dehnen · +30–40 % · 4–6 h | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-02-vollkornbrot.md | nachmittags | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-02-vollkornbrot.md | vorformen · 40 min | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-02-vollkornbrot.md | abends | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-02-vollkornbrot.md | abgedeckt in den kühlschrank · 10–14 h | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-02-vollkornbrot.md | in den kühlschrank · 10–14 h | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-02-vollkornbrot.md | tag 2 | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-02-vollkornbrot.md | topf 50 min bei 250 °C vorheizen | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-02-vollkornbrot.md | topf 50 min bei 250 °C vorheizen · einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-02-vollkornbrot.md | mindestens 2 h auskühlen lassen | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-02-vollkornbrot.md | tipp: fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-02-vollkornbrot.md | – Valentin, 12/26 | fertig |
@@ -1249,16 +1249,16 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | starter aus dem kühlschrank nehmen · 5 min | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | morgens | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | starter füttern · 3–4 h | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | mehl und wasser mischen · 45 min | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | mehl + wasser mischen · 45 min | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 4 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | mittags | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | starter und salz einarbeiten · 10 min | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | starter + salz einarbeiten · 10 min | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | stockgare mit 3–4 mal dehnen · 3–5,5 h | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | nachmittags | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | vorformen · 40 min | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | abends | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | abgedeckt in den kühlschrank · 10–14 h | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | in den kühlschrank · 10–14 h | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | tag 2 | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | topf 50 min bei 250 °C vorheizen | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | topf 50 min bei 250 °C vorheizen · einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | mindestens 2 h auskühlen lassen | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-03-roggenmischbrot.md | tipp: fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-03-roggenmischbrot.md | – Valentin, 12/26 | fertig |
@@ -1277,16 +1277,16 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-04-saatenbrot.md | 30 g leinsamen mit 60 g heißem wasser übergießen · 5 min | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 3 · pdf/[sheet].astro aus br-04-saatenbrot.md | morgens | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-04-saatenbrot.md | starter füttern · 3–4 h | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-04-saatenbrot.md | mehl und wasser mischen · 45 min | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-04-saatenbrot.md | mehl + wasser mischen · 45 min | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 5 · pdf/[sheet].astro aus br-04-saatenbrot.md | mittags | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-04-saatenbrot.md | starter · 10 min | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-04-saatenbrot.md | stockgare mit 3–4 mal dehnen · +30–40 % · 4–6 h | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-04-saatenbrot.md | nachmittags | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-04-saatenbrot.md | vorformen · 40 min | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-04-saatenbrot.md | abends | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-04-saatenbrot.md | abgedeckt in den kühlschrank · 10–14 h | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-04-saatenbrot.md | in den kühlschrank · 10–14 h | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 9 · pdf/[sheet].astro aus br-04-saatenbrot.md | tag 2 | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-04-saatenbrot.md | topf 50 min bei 250 °C vorheizen | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-04-saatenbrot.md | topf 50 min bei 250 °C vorheizen · einschneiden · 20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-04-saatenbrot.md | mindestens 2 h auskühlen lassen | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-04-saatenbrot.md | tipp: fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-04-saatenbrot.md | – Valentin, 12/26 | fertig |
@@ -1322,14 +1322,14 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-06 Focaccia („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-06-focaccia.md | starter aus dem kühlschrank nehmen · 5 min | Entwurf |
 | BR-06 Focaccia („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-06-focaccia.md | morgens | Entwurf |
 | BR-06 Focaccia („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-06-focaccia.md | starter füttern · 3–4 h | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-06-focaccia.md | mehl und wasser mischen · 45 min | Entwurf |
+| BR-06 Focaccia („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-06-focaccia.md | mehl + wasser mischen · 45 min | Entwurf |
 | BR-06 Focaccia („Über Nacht“, 1×) · Tageszeit ab Zeile 4 · pdf/[sheet].astro aus br-06-focaccia.md | mittags | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-06-focaccia.md | starter und salz einarbeiten · 10 min | Entwurf |
+| BR-06 Focaccia („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-06-focaccia.md | starter + salz einarbeiten · 10 min | Entwurf |
 | BR-06 Focaccia („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-06-focaccia.md | stockgare mit 3–4 mal dehnen · +50 % · 4–6 h | Entwurf |
 | BR-06 Focaccia („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-06-focaccia.md | nachmittags | Entwurf |
 | BR-06 Focaccia („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-06-focaccia.md | in die form geben · 40 min | Entwurf |
 | BR-06 Focaccia („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-06-focaccia.md | abends | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-06-focaccia.md | abgedeckt in den kühlschrank · 10–14 h | Entwurf |
+| BR-06 Focaccia („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-06-focaccia.md | in den kühlschrank · 10–14 h | Entwurf |
 | BR-06 Focaccia („Über Nacht“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-06-focaccia.md | tag 2 | Entwurf |
 | BR-06 Focaccia („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-06-focaccia.md | Ofen vorheizen und backen. TODO(valentin): Temperatur und Zeit. | TODO(valentin) |
 | BR-06 Focaccia („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-06-focaccia.md | mindestens 2 h auskühlen lassen | Entwurf |
@@ -1345,14 +1345,14 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-07-ciabatta.md | starter aus dem kühlschrank nehmen · 5 min | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-07-ciabatta.md | morgens | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-07-ciabatta.md | starter füttern · 3–4 h | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-07-ciabatta.md | mehl und wasser mischen · 45 min | Entwurf |
+| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-07-ciabatta.md | mehl + wasser mischen · 45 min | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Tageszeit ab Zeile 4 · pdf/[sheet].astro aus br-07-ciabatta.md | mittags | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-07-ciabatta.md | starter und salz einarbeiten · 10 min | Entwurf |
+| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-07-ciabatta.md | starter + salz einarbeiten · 10 min | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-07-ciabatta.md | stockgare mit 3–4 mal dehnen · +50 % · 4–6 h | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-07-ciabatta.md | nachmittags | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-07-ciabatta.md | teig vorsichtig zu rechtecken formen · 40 min | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-07-ciabatta.md | abends | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-07-ciabatta.md | abgedeckt in den kühlschrank · 10–14 h | Entwurf |
+| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-07-ciabatta.md | in den kühlschrank · 10–14 h | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-07-ciabatta.md | tag 2 | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-07-ciabatta.md | Ofen vorheizen und backen. TODO(valentin): Temperatur und Zeit. | TODO(valentin) |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-07-ciabatta.md | mindestens 2 h auskühlen lassen | Entwurf |
@@ -1368,14 +1368,14 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-08 Baguette („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-08-baguette.md | starter aus dem kühlschrank nehmen · 5 min | Entwurf |
 | BR-08 Baguette („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-08-baguette.md | morgens | Entwurf |
 | BR-08 Baguette („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-08-baguette.md | starter füttern · 3–4 h | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-08-baguette.md | mehl und wasser mischen · 45 min | Entwurf |
+| BR-08 Baguette („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-08-baguette.md | mehl + wasser mischen · 45 min | Entwurf |
 | BR-08 Baguette („Über Nacht“, 1×) · Tageszeit ab Zeile 4 · pdf/[sheet].astro aus br-08-baguette.md | mittags | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-08-baguette.md | starter und salz einarbeiten · 10 min | Entwurf |
+| BR-08 Baguette („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-08-baguette.md | starter + salz einarbeiten · 10 min | Entwurf |
 | BR-08 Baguette („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-08-baguette.md | stockgare mit 3–4 mal dehnen · +50 % · 4–6 h | Entwurf |
 | BR-08 Baguette („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-08-baguette.md | nachmittags | Entwurf |
 | BR-08 Baguette („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-08-baguette.md | Teiglinge länglich formen. TODO(valentin): Formskizze. | TODO(valentin) |
 | BR-08 Baguette („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-08-baguette.md | abends | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-08-baguette.md | abgedeckt in den kühlschrank · 10–14 h | Entwurf |
+| BR-08 Baguette („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-08-baguette.md | in den kühlschrank · 10–14 h | Entwurf |
 | BR-08 Baguette („Über Nacht“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-08-baguette.md | tag 2 | Entwurf |
 | BR-08 Baguette („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-08-baguette.md | Ofen vorheizen und backen. TODO(valentin): Temperatur und Zeit. | TODO(valentin) |
 | BR-08 Baguette („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-08-baguette.md | mindestens 2 h auskühlen lassen | Entwurf |

@@ -53,8 +53,9 @@ const [variant] = recipe.variants;
 const plan = recipe.plans.find((candidate) => candidate.id === planId)!;
 // Bake-time hint of the factor, after the bake step's line as on the recipe
 // page. Left out while the bake step itself is a placeholder (no time to adjust
-// yet), so the hint cannot push the sheet past one page.
-const bakeHint = BAKE_TIME_HINTS[factor];
+// yet), so the hint cannot push the sheet past one page. "backzeit" is
+// dropped: on the sheet the hint directly follows the bake times (B-087).
+const bakeHint = BAKE_TIME_HINTS[factor]?.replace('backzeit ', '');
 const sheetLines = toSheetLines(
   deriveSheetLines(plan.steps).map((line, index) =>
     bakeHint && plan.steps[index].bake && !line.text.includes('TODO(valentin)')

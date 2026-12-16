@@ -5,8 +5,8 @@ import { createRequire } from 'node:module';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 const ROOT = process.cwd();
-const require = createRequire(join(ROOT, 'package.json'));
-const YAML = require('yaml');
+const requireFromRoot = createRequire(join(ROOT, 'package.json'));
+const YAML = requireFromRoot('yaml');
 
 const fm = (path) => YAML.parse(readFileSync(path, 'utf8').split(/^---$/m)[1]);
 const decode = (s) =>
@@ -41,7 +41,6 @@ const group = (title, intro) => {
 };
 const row = (ort, text, status) => current.rows.push([ort, String(text), status]);
 
-const cfgSite = readFileSync('src/content/site.ts', 'utf8');
 const general = fm('src/content/faq/general.md');
 const starter = fm('src/content/starter/st-00-starter.md');
 const recipeFiles = readdirSync('src/content/recipes')
@@ -656,7 +655,7 @@ row(
 row('Knopf · site.ts › SITE_NOTES.notFound.button', 'Zu allen Rezepten', FB);
 
 // ---------- Legal ----------
-const legal = (name, file) => {
+const legal = (file) => {
   const src = readFileSync(`src/pages/${file}`, 'utf8');
   const head = /title="([^"]+)" description="([^"]+)"/.exec(src);
   row(`Browser-Tab · ${file}`, `${head[1]} · pH4`, F);
@@ -674,9 +673,9 @@ const legal = (name, file) => {
   }
 };
 group('Impressum', 'Seite /impressum/.');
-legal('Impressum', 'impressum.astro');
+legal('impressum.astro');
 group('Datenschutz', 'Seite /datenschutz/.');
-legal('Datenschutz', 'datenschutz.astro');
+legal('datenschutz.astro');
 
 // ---------- Output ----------
 const esc = (s) =>

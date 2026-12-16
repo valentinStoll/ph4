@@ -59,6 +59,16 @@ const MAX_HEAD_CHARS = 34;
 /** Key value of a step: percentage or temperature ("+50 %", "250 °C", "20–25 min"). */
 const KEY_VALUE = /[+−-]?\d+(?:[–-]\d+)?\s?(?:%|°C)/i;
 
+/**
+ * Kitchen shorthand for condensed heads, so the sheet keeps room for the full
+ * bake step (B-087): "+" as in the schedule notes ("mehl + wasser mischen"),
+ * and the fridge step without "abgedeckt" (the work plan on the page keeps it).
+ */
+const SHEET_SHORTHANDS: [RegExp, string][] = [
+  [/ und /g, ' + '],
+  [/^abgedeckt (in den kühlschrank)/, '$1'],
+];
+
 /** A time span in a text ("50 min", "3–4 h"). */
 const TIME_VALUE = /\d\s?(?:min|h)\b/;
 
@@ -67,22 +77,51 @@ interface PlanStepInput {
   text: string;
   duration: string;
   note?: string;
+  /** The baking step (oven data the sheet must keep in full, B-087). */
+  bake?: boolean;
+}
+
+/**
+ * The bake step keeps every clause (preheating, scoring, the times and
+ * temperatures with and without lid), each shortened to lower case:
+ * "einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C".
+ */
+function condenseBakeStep(sentence: string): string {
+  return (
+    sentence
+      .replace(/[.\s]+$/, '')
+      // Clauses end at a semicolon or a comma (not a decimal comma like "1,5 h").
+      .split(/;\s*|,(?!\d)\s*/)
+      .map((clause) =>
+        clause
+          .trim()
+          .toLowerCase()
+          .replace(/°c\b/g, '°C')
+          // "mit deckel bei 250 °C" → "mit deckel 250 °C" (only at the clause end).
+          .replace(/ bei ([^ ]+ °C)$/, ' $1'),
+      )
+      .filter(Boolean)
+      .join(' · ')
+  );
 }
 
 /**
  * Condenses one work-plan step to a short sheet line: the head of its text
  * (up to the first comma, full stop, semicolon or bracket), a key value
  * (percentage or temperature from the rest of the text) and its duration.
- * Placeholder text stays untouched so the TODO stays visible.
+ * Placeholder text stays untouched so the TODO stays visible. The bake step
+ * keeps all its clauses (condenseBakeStep).
  */
 export function condenseStep(step: PlanStepInput): string {
   if (step.text.includes(TODO_MARKER)) return step.text;
   const sentence = step.text.replace(/^Entwurf:\s*/, '');
+  if (step.bake) return condenseBakeStep(sentence);
   const [head = sentence] = sentence.split(/[,.;(]/);
   let title = head.trim().toLowerCase().replace(/°c\b/g, '°C');
   if (title.length > MAX_HEAD_CHARS && title.includes(' und ')) {
     title = title.slice(0, title.lastIndexOf(' und '));
   }
+  for (const [pattern, shorthand] of SHEET_SHORTHANDS) title = title.replace(pattern, shorthand);
   const rest = sentence.slice(head.length);
   // Do not repeat a value the head already names ("topf 50 min bei 250 °C vorheizen").
   const keyValue = KEY_VALUE.test(title) ? undefined : KEY_VALUE.exec(rest)?.[0];

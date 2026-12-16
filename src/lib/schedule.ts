@@ -266,29 +266,50 @@ export interface HorizontalNote {
   text: string;
   /** Tick position on the axis (CSS percentage). */
   offset: string;
-  /** Sideways shift in px when the note would otherwise hit a neighbour (0 = none). */
-  shift: number;
+  /** Note start relative to the tick centre at the top of the tick, in px (y up). */
+  startX: number;
+  startY: number;
   /** Rotation in degrees, counter-clockwise (positive = upwards). */
   angle: number;
+  /** Index of the cluster of close ticks the note belongs to (fanned together). */
+  cluster: number;
+  /** Hand-drawn connector from the tick to the note start (SVG path, y down). */
+  strokePath: string;
 }
 
-/** Upward angles (deg), cycled by note index: varied, but stable between builds. */
-const NOTE_ANGLES = [38, 52, 31, 46, 55, 35, 49, 42];
-const NOTE_ANGLE_FALLBACKS = [30, 34, 38, 42, 46, 50, 55];
+/** Fan of a cluster: the first note rises steepest, the last flattest (B-076). */
+const FAN_STEEPEST_DEG = 55;
+const FAN_FLATTEST_DEG = 30;
+/** Isolated notes: a mid angle with a small, stable variation by note index. */
+const SINGLE_NOTE_DEG = 42;
+const SINGLE_NOTE_VARIATION_DEG = [0, -4, 3, -2, 5, -5, 2];
+/** Start heights above the tick top (px), cycled by note index: no common baseline. */
+const NOTE_START_HEIGHTS_PX = [13, 19, 15, 22, 14, 18];
+/** The connector leans a little steeper than its text, like a quick pencil stroke. */
+const STROKE_EXTRA_DEG = 14;
+const STROKE_MAX_DEG = 72;
+/** Connectors never get flatter than this (they must read as slanted strokes). */
+const STROKE_MIN_DEG = 22;
+/** The connector stops short of the text. */
+const STROKE_GAP_PX = 2;
 /** Approximate Rock Salt 11px metrics, measured in the browser. */
 const NOTE_CHAR_PX = 7.2;
 const NOTE_BOX_HEIGHT_PX = 14;
+/** Ticks closer than this (at the nominal bar) form one cluster. */
+const NOTE_CLUSTER_GAP_PX = 4 * NOTE_BOX_HEIGHT_PX;
 /** Narrowest horizontal bar the layout is computed for (bar width at a 768px viewport is 602px). */
 const NOTE_LAYOUT_BAR_PX = 600;
+/** Room right of the bar a note may use ("genießen" column and page margin). */
+const NOTE_RIGHT_ALLOWANCE_PX = 90;
 const NOTE_GAP_PX = 4;
-const NOTE_SHIFT_STEP_PX = 6;
-/** Distance of the note baseline above the bar (clears the 6px tick overhang). */
-export const NOTE_BASELINE_PX = 9;
+const NOTE_LIFT_STEP_PX = 3;
+const NOTE_SHIFT_STEP_PX = 4;
+const NOTE_MAX_NUDGE_PX = 120;
 
 type Point = [number, number];
 
-/** Corners of the rotated text box, origin at the note start, y up. */
-function noteQuad(x: number, width: number, angle: number): Point[] {
+/** Corners of the rotated text box starting at (x, y), y up. */
+function noteQuad(x: number, y: number, width: number, angle: number): Point[] {
   const rad = (angle * Math.PI) / 180;
   const cos = Math.cos(rad);
   const sin = Math.sin(rad);
@@ -300,7 +321,20 @@ function noteQuad(x: number, width: number, angle: number): Point[] {
       [width + pad, NOTE_BOX_HEIGHT_PX + pad],
       [-pad, NOTE_BOX_HEIGHT_PX + pad],
     ] as Point[]
-  ).map(([u, v]): Point => [x + u * cos - v * sin, u * sin + v * cos]);
+  ).map(([u, v]): Point => [x + u * cos - v * sin, y + u * sin + v * cos]);
+}
+
+/** A thin quad around the connector from the tick top (x, 0) to (x + dx, dy). */
+function strokeQuad(x: number, dx: number, dy: number): Point[] {
+  const length = Math.hypot(dx, dy) || 1;
+  const nx = (-dy / length) * 1.5;
+  const ny = (dx / length) * 1.5;
+  return [
+    [x - nx, -ny],
+    [x + dx - nx, dy - ny],
+    [x + dx + nx, dy + ny],
+    [x + nx, ny],
+  ];
 }
 
 /** Separating-axis test for two convex quads. */
@@ -322,51 +356,138 @@ function quadsOverlap(a: Point[], b: Point[]): boolean {
   return true;
 }
 
+/** Groups consecutive notes whose ticks are closer than NOTE_CLUSTER_GAP_PX. */
+function clusterNotes(tickXs: number[]): number[][] {
+  const clusters: number[][] = [];
+  tickXs.forEach((x, index) => {
+    const current = clusters[clusters.length - 1];
+    if (current && x - tickXs[current[current.length - 1]] < NOTE_CLUSTER_GAP_PX) {
+      current.push(index);
+    } else {
+      clusters.push([index]);
+    }
+  });
+  return clusters;
+}
+
+/** Angles of one cluster: fanned from steep to flat; flattened less if the last note would run off the right. */
+function clusterAngles(members: number[], tickXs: number[], widths: number[]): number[] {
+  if (members.length === 1) {
+    const index = members[0];
+    let angle =
+      SINGLE_NOTE_DEG + SINGLE_NOTE_VARIATION_DEG[index % SINGLE_NOTE_VARIATION_DEG.length];
+    while (exceedsRight(tickXs[index], widths[index], angle) && angle < FAN_STEEPEST_DEG)
+      angle += 1;
+    return [angle];
+  }
+  let flattest = FAN_FLATTEST_DEG;
+  const fan = () =>
+    members.map(
+      (_, position) =>
+        FAN_STEEPEST_DEG - ((FAN_STEEPEST_DEG - flattest) * position) / (members.length - 1),
+    );
+  while (
+    flattest < FAN_STEEPEST_DEG - 10 &&
+    fan().some((angle, position) =>
+      exceedsRight(tickXs[members[position]], widths[members[position]], angle),
+    )
+  ) {
+    flattest += 1;
+  }
+  return fan().map((angle) => Math.round(angle));
+}
+
+function exceedsRight(tickX: number, width: number, angle: number): boolean {
+  const reach = tickX + width * Math.cos((angle * Math.PI) / 180) + 12;
+  return reach > NOTE_LAYOUT_BAR_PX + NOTE_RIGHT_ALLOWANCE_PX;
+}
+
+/** A slightly bowed pencil stroke from the tick (bottom left) to the note start (top right). */
+function connectorPath(dx: number, dy: number): string {
+  const length = Math.hypot(dx, dy);
+  const endX = dx - (dx / length) * STROKE_GAP_PX;
+  const endY = dy - (dy / length) * STROKE_GAP_PX;
+  // Bow to the upper left by ~5 % of the length.
+  const bow = length * 0.05;
+  const controlX = endX / 2 - (dy / length) * bow;
+  const controlY = endY / 2 + (dx / length) * bow;
+  const toSvg = (x: number, y: number) => `${x.toFixed(1)} ${(dy - y).toFixed(1)}`;
+  return `M${toSvg(0, 0)} Q${toSvg(controlX, controlY)} ${toSvg(endX, endY)}`;
+}
+
 /**
- * Diagonal notes (Valentin's feedback on B-071): every note starts at its
- * tick and rises at its own angle. The layout is computed at build time for
- * a nominal bar width; a note that would hit an earlier one is shifted
- * sideways (drawn with a leader line back to its tick).
+ * Diagonal handwritten notes (B-071, B-076). Every note starts a little above
+ * its tick, joined to it by a slanted pencil stroke; start heights vary so the
+ * notes do not sit on one baseline. Notes with close ticks form a cluster and
+ * fan out (first steepest, last flattest). The layout is computed at build
+ * time for a nominal bar width; a note that would hit an earlier note or
+ * stroke starts higher, or further right with a flatter stroke.
  */
 function layoutHorizontalNotes(schedule: ScheduleInput): {
   notes: HorizontalNote[];
   height: number;
 } {
+  const ordered = notesInTimeOrder(schedule.notes);
+  const tickXs = ordered.map(
+    (note) => (percentOnAxis(schedule, note.at) / 100) * NOTE_LAYOUT_BAR_PX,
+  );
+  const widths = ordered.map((note) => note.text.length * NOTE_CHAR_PX);
+  const clusters = clusterNotes(tickXs);
+  const angles: number[] = [];
+  const clusterOf: number[] = [];
+  clusters.forEach((members, clusterIndex) => {
+    clusterAngles(members, tickXs, widths).forEach((angle, position) => {
+      angles[members[position]] = angle;
+      clusterOf[members[position]] = clusterIndex;
+    });
+  });
+
+  // Nudges (lift, shift) ordered by how far they move the note.
+  const nudges: [number, number][] = [];
+  for (let lift = 0; lift <= NOTE_MAX_NUDGE_PX; lift += NOTE_LIFT_STEP_PX) {
+    for (let shift = 0; shift <= NOTE_MAX_NUDGE_PX; shift += NOTE_SHIFT_STEP_PX) {
+      nudges.push([lift, shift]);
+    }
+  }
+  nudges.sort((a, b) => a[0] + a[1] - (b[0] + b[1]) || a[0] - b[0]);
+
   const placed: Point[][] = [];
   let height = 0;
-  const notes = notesInTimeOrder(schedule.notes).map((note, index) => {
-    const preferred = NOTE_ANGLES[index % NOTE_ANGLES.length];
-    const width = note.text.length * NOTE_CHAR_PX;
-    const tickX = (percentOnAxis(schedule, note.at) / 100) * NOTE_LAYOUT_BAR_PX;
-    // Try the preferred angle first, then the others; shift sideways only if none fits.
-    let angle = preferred;
-    let shift = Infinity;
-    for (const candidate of [preferred, ...NOTE_ANGLE_FALLBACKS]) {
-      let candidateShift = 0;
-      while (
-        placed.some((quad) =>
-          quadsOverlap(quad, noteQuad(tickX + candidateShift, width, candidate)),
-        )
-      ) {
-        candidateShift += NOTE_SHIFT_STEP_PX;
+  const notes = ordered.map((note, index) => {
+    const angle = angles[index];
+    const strokeRad = (Math.min(angle + STROKE_EXTRA_DEG, STROKE_MAX_DEG) * Math.PI) / 180;
+    const baseHeight = NOTE_START_HEIGHTS_PX[index % NOTE_START_HEIGHTS_PX.length];
+    const tickX = tickXs[index];
+    let start: Point = [baseHeight / Math.tan(strokeRad), baseHeight];
+    for (const [lift, shift] of nudges) {
+      const dy = baseHeight + lift;
+      const dx = dy / Math.tan(strokeRad) + shift;
+      if ((Math.atan2(dy, dx) * 180) / Math.PI < STROKE_MIN_DEG) continue;
+      const box = noteQuad(tickX + dx, dy, widths[index], angle);
+      const stroke = strokeQuad(tickX, dx, dy);
+      if (!placed.some((other) => quadsOverlap(other, box) || quadsOverlap(other, stroke))) {
+        start = [dx, dy];
+        break;
       }
-      if (candidateShift < shift) {
-        shift = candidateShift;
-        angle = candidate;
-      }
-      if (shift === 0) break;
     }
-    placed.push(noteQuad(tickX + shift, width, angle));
+    const [dx, dy] = start;
+    placed.push(noteQuad(tickX + dx, dy, widths[index], angle), strokeQuad(tickX, dx, dy));
     const rad = (angle * Math.PI) / 180;
-    height = Math.max(height, width * Math.sin(rad) + NOTE_BOX_HEIGHT_PX * Math.cos(rad));
+    height = Math.max(
+      height,
+      dy + widths[index] * Math.sin(rad) + NOTE_BOX_HEIGHT_PX * Math.cos(rad),
+    );
     return {
       text: note.text,
       offset: toAxisPercent(schedule, note.at),
-      shift,
+      startX: Math.round(dx * 10) / 10,
+      startY: Math.round(dy * 10) / 10,
       angle,
+      cluster: clusterOf[index],
+      strokePath: connectorPath(dx, dy),
     };
   });
-  return { notes, height: Math.ceil(height) };
+  return { notes, height: Math.ceil(height) + 2 };
 }
 
 /** Height of the vertical bar in px; the single source for `--sv-height` (set inline by ScheduleBarVertical). */

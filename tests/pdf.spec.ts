@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { FONT_FACES, assertFontsLoaded } from '../scripts/font-check.mjs';
-import { splitRingedValues, toSheetLines } from '../src/lib/pdfLines';
+import { condenseStep, splitRingedValues, toSheetLines } from '../src/lib/pdfLines';
 import { factorToken, pdfSheetName } from '../src/lib/pdfAssets';
 import {
   DEV_UI_SELECTOR,
@@ -67,6 +67,37 @@ test.describe('PDF files', () => {
       );
       expect(previews).toEqual([`${slug}-preview.webp`]);
     });
+
+    // B-087: the sheet keeps the whole bake step: scoring and the times and
+    // temperatures with and without lid, as far as the step text has them.
+    test(`${slug}: every sheet keeps scoring and the lid-on/lid-off bake data`, ({}, testInfo) => {
+      test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
+      const { defaultPlan, plans, factors } = recipeOptions(slug);
+      const source = readFileSync(`src/content/recipes/${slug}.md`, 'utf8');
+      let checked = 0;
+      for (const plan of plans) {
+        const block = source.split(/\n {2}- id: /).find((part) => part.startsWith(`${plan}\n`));
+        const bakeText = block?.match(/text: "([^"]*)"[^\n]*bake: true/)?.[1] ?? '';
+        if (bakeText.includes('TODO(valentin)')) continue;
+        const expected = [
+          /einschneiden/i.test(bakeText) ? 'einschneiden' : '',
+          ...[...bakeText.matchAll(/(\d+(?:–\d+)? min) (mit|ohne) Deckel bei (\d+ °C)/g)].map(
+            ([, time, lid, temperature]) => `${time} ${lid} deckel ${temperature}`,
+          ),
+        ].filter(Boolean);
+        for (const factor of factors) {
+          const sheet = pdfSheetName(slug, plan, factor, defaultPlan);
+          const text = readFileSync(`dist/pdf/${sheet}/index.html`, 'utf8')
+            .replace(/<[^>]+>/g, '')
+            .replace(/[⁠]/g, '')
+            .replace(/ |&nbsp;/g, ' ');
+          for (const part of expected) expect(text, sheet).toContain(part);
+          if (expected.length === 3) checked += 1;
+        }
+      }
+      // BR-01 to BR-04 have real bake data in both plans.
+      if (/^br-0[1-4]-/.test(slug)) expect(checked).toBe(plans.length * factors.length);
+    });
   }
 
   test('file names: default sheet keeps the recipe name, others name plan and factor', () => {
@@ -95,6 +126,30 @@ test.describe('PDF content helpers', () => {
   test('dev preview width equals PDF_PREVIEW.width', ({}, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
     expect(PREVIEW_WIDTH).toBe(PDF_PREVIEW.width);
+  });
+
+  test('condenses the bake step clause by clause, other steps to their head', () => {
+    expect(
+      condenseStep({
+        phase: 'Tag 2',
+        text: 'Topf 50 min bei 250 °C vorheizen, einschneiden, 20 min mit Deckel bei 250 °C, 20–25 min ohne Deckel bei 220 °C.',
+        duration: '1,5 h',
+        bake: true,
+      }),
+    ).toBe(
+      'topf 50 min bei 250 °C vorheizen · einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C',
+    );
+    expect(
+      condenseStep({
+        phase: 'Morgens',
+        text: 'Mehl und Wasser mischen (Autolyse).',
+        duration: '45 min',
+      }),
+    ).toBe('mehl + wasser mischen · 45 min');
+    const placeholder = 'Backen. TODO(valentin): Temperatur und Zeit.';
+    expect(condenseStep({ phase: 'Abends', text: placeholder, duration: '', bake: true })).toBe(
+      placeholder,
+    );
   });
 
   test('rings only the first percentage value; groups dayparts', () => {
