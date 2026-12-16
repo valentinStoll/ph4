@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import devPdf from './scripts/dev-pdf.mjs';
 
@@ -15,7 +14,6 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   integrations: [
-    react(),
     // `astro dev` only: renders /pdf/<slug>.pdf and the preview on demand (see scripts/dev-pdf.mjs).
     devPdf(),
     // Internal check pages (/test/) the PDF print pages (/pdf/) and the image sources (/og/) stay out of the sitemap.

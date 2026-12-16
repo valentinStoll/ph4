@@ -10,9 +10,5 @@
     ".shots",
     "test-results",
     "playwright-report"
-  ],
-  "compilerOptions": {
-    "jsx": "react-jsx",
-    "jsxImportSource": "react"
-  }
+  ]
 }

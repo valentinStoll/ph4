@@ -94,6 +94,10 @@ button {
 html {
   background-color: var(--concrete);
   background-image: url('/assets/concrete-a.jpg');
+  background-image: image-set(
+    url('/assets/concrete-a.avif') type('image/avif'),
+    url('/assets/concrete-a.jpg') type('image/jpeg')
+  );
   background-size: var(--tile-concrete) var(--tile-concrete);
   background-repeat: repeat;
   color: var(--ink);
@@ -118,6 +122,10 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background-image: url('/assets/concrete-b.jpg');
+  background-image: image-set(
+    url('/assets/concrete-b.avif') type('image/avif'),
+    url('/assets/concrete-b.jpg') type('image/jpeg')
+  );
   background-size: var(--tile-concrete) var(--tile-concrete);
   background-repeat: repeat;
   opacity: 0;

@@ -1,13 +1,13 @@
 ---
 /**
- * Site navigation (SPEC §3 MorphNav). Lists Start, the starter and all
- * recipes and hands plain data to the React island; the "pH4" wordmark in the
- * pill links home. A static spacer keeps the page content
- * below the fixed pill (Final-Start header: 20px + 44px + 20px).
+ * Site navigation (SPEC §3 MorphNav). Renders the closed pill (wordmark link
+ * "pH4" + "rezepte +" button) and the link list of Start, the starter and all
+ * recipes as a <template>; src/lib/morphNav.ts (vanilla, no framework) clones
+ * the list into the panel when the pill opens. A static spacer keeps the page
+ * content below the fixed pill (Final-Start header: 20px + 44px + 20px).
  * Without JS the pill cannot open; a <noscript> list of the same links stays
  * visually hidden until a link in it gets keyboard focus.
  */
-import MorphNavIsland, { type NavEntry } from './MorphNav';
 import { getSortedRecipes, getStarter } from '../lib/recipes';
 import { withBase } from '../lib/url';
 import './MorphNav.css';
@@ -15,6 +15,13 @@ import './MorphNav.css';
 const starter = (await getStarter()).data;
 const recipes = await getSortedRecipes();
 
+interface NavEntry {
+  code: string;
+  title: string;
+  href: string;
+}
+
+const homeHref = withBase('/');
 const entries: NavEntry[] = [
   { code: 'START', title: 'Start', href: withBase('/') },
   { code: starter.code, title: starter.title, href: withBase('/starter/') },
@@ -28,7 +35,38 @@ const entries: NavEntry[] = [
 
 <header class="site-header">
   <nav aria-label="Hauptnavigation">
-    <MorphNavIsland client:load entries={entries} homeHref={withBase('/')} />
+    <div class="morph-nav">
+      <div class="morph-nav__frame morph-nav__frame--closed">
+        <div class="morph-nav__bar">
+          <a class="morph-nav__wordmark t-stencil" href={homeHref} aria-label="pH4, zur Startseite">
+            pH4
+          </a>
+          <button
+            type="button"
+            class="morph-nav__toggle t-mono"
+            aria-expanded="false"
+            aria-controls="morph-nav-panel"
+            data-morph-nav-toggle
+          >
+            <span data-morph-nav-label>rezepte</span>
+            <span aria-hidden="true" data-morph-nav-icon>+</span>
+          </button>
+        </div>
+      </div>
+      <template data-morph-nav-panel>
+        <div id="morph-nav-panel" class="morph-nav__panel">
+          <ul class="morph-nav__list">
+            {entries.map((entry) => (
+              <li>
+                <a class="morph-nav__link t-display" href={entry.href}>
+                  {entry.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </template>
+    </div>
     <noscript>
       <ul class="morph-nav-fallback">
         {entries.map((entry) => (
@@ -40,3 +78,10 @@ const entries: NavEntry[] = [
     </noscript>
   </nav>
 </header>
+
+<script>
+  import { initMorphNav } from '../lib/morphNav';
+  import { onEachPageLoad } from '../lib/pageInit';
+
+  onEachPageLoad('.morph-nav', initMorphNav);
+</script>

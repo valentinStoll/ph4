@@ -14,7 +14,6 @@
     "shoot": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node scripts/shoot.mjs"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.10",
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource/big-shoulders-display": "^5.3.1",
     "@fontsource/big-shoulders-stencil-display": "^5.3.1",
@@ -22,16 +21,12 @@
     "@fontsource/martian-mono": "^5.3.1",
     "@fontsource/rock-salt": "^5.3.1",
     "@fontsource/schibsted-grotesk": "^5.3.1",
-    "astro": "^7.5.2",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "astro": "^7.5.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.6",

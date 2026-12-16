@@ -1,7 +1,7 @@
 /*
  * MorphNav (SPEC §3). Sizes from Final-Start / Final-Mobil-Start (pill) and
  * Motion4-Navigation b (panel); hide-on-scroll from Motion6-Nav-Ausloeser c.
- * Plain CSS because the markup is rendered by the React island.
+ * Behaviour in src/lib/morphNav.ts.
  */
 
 .site-header {

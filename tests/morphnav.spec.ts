@@ -28,9 +28,9 @@ async function isFocusInsideDialog(page: Page) {
   return page.evaluate((selector) => !!document.activeElement?.closest(selector), DIALOG);
 }
 
-/** Waits until the React island has hydrated (Astro drops `ssr` then). */
+/** Waits until the nav script has bound the pill. */
 async function waitForHydration(page: Page) {
-  await page.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached' });
+  await page.locator('.morph-nav[data-morph-nav-ready]').first().waitFor({ state: 'attached' });
 }
 
 test.beforeEach(async ({ page }) => {

@@ -77,7 +77,8 @@ const { label, srLabel, offsetBottom = 26, size = 'm', class: extraClass } = Ast
     font-family: var(--font-mono);
     font-size: 12px;
     line-height: 1.5;
-    color: var(--accent);
+    /* Ink, not accent: 12px accent text on the concrete texture is 3.7-4.2:1 (below AA). The line and ticks stay accent. */
+    color: var(--ink);
     white-space: nowrap;
   }
 

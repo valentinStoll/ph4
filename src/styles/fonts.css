@@ -1,32 +1,85 @@
 /*
  * Self-hosted fonts (SPEC §1 "Type"). Single source for every layout.
  * Only latin + latin-ext subsets and only the weights the spec uses.
- * All @fontsource faces ship with `font-display: swap`.
+ * All faces use `font-display: swap`. The @fontsource latin-ext files ship without
+ * `unicode-range`, which made every page download them; the latin-ext faces
+ * are therefore declared below with their range and only load for such glyphs.
  */
 
 /* Wordmark, giant headline, codes */
 @import '@fontsource/big-shoulders-stencil-display/latin-900';
-@import '@fontsource/big-shoulders-stencil-display/latin-ext-900';
 
 /* Recipe names, section headings, buttons, toggles */
 @import '@fontsource/big-shoulders-display/latin-900';
-@import '@fontsource/big-shoulders-display/latin-ext-900';
 
 /* Body and step text; italic 400 for the closing line on recipe pages */
 @import '@fontsource/schibsted-grotesk/latin-400';
-@import '@fontsource/schibsted-grotesk/latin-ext-400';
 @import '@fontsource/schibsted-grotesk/latin-500';
-@import '@fontsource/schibsted-grotesk/latin-ext-500';
 @import '@fontsource/schibsted-grotesk/latin-400-italic';
-@import '@fontsource/schibsted-grotesk/latin-ext-400-italic';
 
 /* Numbers, durations, labels, meta lines */
 @import '@fontsource/martian-mono/latin-400';
-@import '@fontsource/martian-mono/latin-ext-400';
 
 /* Margin notes (Rock Salt has no latin-ext subset) */
 @import '@fontsource/rock-salt/latin-400';
 
 /* PDF body only */
 @import '@fontsource/caveat/latin-500';
-@import '@fontsource/caveat/latin-ext-500';
+
+/* latin-ext: loaded only when a page uses one of these glyphs (no German text does). */
+@font-face {
+  font-family: 'Big Shoulders Stencil Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 900;
+  src: url('@fontsource/big-shoulders-stencil-display/files/big-shoulders-stencil-display-latin-ext-900-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 900;
+  src: url('@fontsource/big-shoulders-display/files/big-shoulders-display-latin-ext-900-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-ext-400-italic.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Martian Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/martian-mono/files/martian-mono-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('@fontsource/caveat/files/caveat-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}

@@ -26,7 +26,8 @@ const {
   class: extraClass,
 } = Astro.props;
 // Set inline: a root-absolute url() in the scoped style is not rewritten with the base.
-const spriteStyle = `--loaf-sprite: url(${withBase('/assets/stipple-sprite.png')})`;
+// Lossless WebP (~0.37 MB) with the PNG (1.3 MB) as fallback.
+const spriteStyle = `--loaf-sprite: image-set(url(${withBase('/assets/stipple-sprite.webp')}) type('image/webp'), url(${withBase('/assets/stipple-sprite.png')}) type('image/png')); --loaf-sprite-fallback: url(${withBase('/assets/stipple-sprite.png')})`;
 ---
 
 {decorative ? (
@@ -56,6 +57,13 @@ const spriteStyle = `--loaf-sprite: url(${withBase('/assets/stipple-sprite.png')
     background-position: 0 0;
     mix-blend-mode: multiply;
     animation: oven-spring 8s infinite;
+  }
+
+  /* Browsers without image-set() type(): a var() holding it would compute to none, so use the PNG. */
+  @supports not (background-image: image-set(url('x.png') type('image/png'))) {
+    .oven-spring-loaf {
+      background-image: var(--loaf-sprite-fallback);
+    }
   }
 
   /* Frame n of 12 sits at background-position-y n / 11 × 100 %. */

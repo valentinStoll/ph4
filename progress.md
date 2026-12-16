@@ -34,7 +34,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 ## Phase 5
 - [x] 5.0 Usability audit
 - [x] 5.1 Anti-slop pass
-- [ ] 5.2 Accessibility and performance
+- [x] 5.2 Accessibility and performance
 - [ ] 5.3 Code review
 - [ ] 5.3b Transition variants (low priority; 3 alternatives on /test/transitions/, blue wipe stays default, SPEC unchanged)
 - [ ] 5.4 Report
@@ -65,7 +65,6 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 - Every link is `position: relative` (via `:where`, zero specificity): absolutely positioned children (e.g. hover photo in a recipe row) anchor to the link. Set `position` via a class to override.
 - Focusable elements inside `overflow: hidden` need ≥10px room or the corners clip.
 - Favicons/OG files are linked from BaseLayout but only exist after 4.2.
-- 5.2: MorphNav (React, client:load) ships ~71 KB gzip JS on every page. If mobile perf < 90, consider `client:idle`, or `inert` on the page behind the open dialog (aria-modal hardening).
 - `src/content/` is authoritative; `content/recipes/` placeholders are the original handover and now differ (BR-01 starter segment split 0–9/9–13 as in the mockup; starter keys renamed).
 - 3.5: inline component scripts (StarterJar, ScheduleBar clock toggle, reveal) must init on `astro:page-load` and not double-start once View Transitions are on.
 - 3.5: View Transitions replace <html> attributes on swap, dropping `reveal-armed`; reveals then fail safe (static, no sweep). To keep the sweep after navigation, re-run the head arming script (`data-astro-rerun`) or re-add the class in `astro:after-swap`.
@@ -73,9 +72,8 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 - 3.1/3.4: on real pages starter heading/intro come from content or are `TODO(valentin)`, never mockup copy as personal text.
 - Display/stencil headings with line-height ~.82–.86 that wrap: umlaut dots (Ü, Ä) collide with the line above. Check wrapped headings on mobile in 3.x; add a bit of padding-top or line-height ≥ .9 for multi-line headings.
 - 5.2: a real Chrome DevTools trace of the sweep is not possible in the sandbox (`browser.startTracing` IO fails); Valentin should check it once in a real browser.
-- 5.2: if Lighthouse mobile performance < 95 or TBT > 100 ms, port MorphNav to a vanilla island via onEachPageLoad (saves ~67 KB gzip/page); first try client:idle.
 - 5.4: REPORT.md must say the PDF preview is a screenshot of the print page (not rasterised from the PDF), and that the PDFs are nearly empty until Valentin fills `pdf.lines`/`pdf.tip`.
-- New vanilla component scripts: bind through `onEachPageLoad(selector, init)` (src/lib/pageInit.ts) and return a cleanup; use `REDUCED_MOTION_QUERY` from there. Tests that click the MorphNav must wait for `astro-island:not([ssr])` first.
+- New vanilla component scripts: bind through `onEachPageLoad(selector, init)` (src/lib/pageInit.ts) and return a cleanup; use `REDUCED_MOTION_QUERY` from there. Tests that click the MorphNav must wait for `.morph-nav[data-morph-nav-ready]` first.
 - REPORT: on desktop the hover photo (mockup position right 230px) covers the end of long names, e.g. "SAUERTEIG-TO…". Faithful to the mockup; mention in REPORT.md.
 - Phase 3 review: `onEachPageLoad` binds per selector, so two calls with the same selector and different init functions skip the second silently; key by selector + init identity or document it.
 - 3.5: re-check the parts sheet flag (inline script using `document.currentScript`) after client-side navigation.
@@ -242,6 +240,10 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 - bugs-b7: B-052 keeps NBSP only between a number and its unit; words wrap in cells. B-056 moves the yield into the sheet bar (the sheet's PartsList keeps just a visually hidden h2). B-053/54/55 use `(min-width: 768px) and (pointer: coarse) and (max-height: 500px)`; starter jar text becomes ~7px there (58vh cap).
 - bugs-b8: swallow-click window is 500 ms; schedule note nudge assumes the 360 column (slightly generous at 390); Schriftfeld cell padding is 6px below 400px; 404 landscape layout is a grid (text + loaf), no new design.
 
+- 5.2: MorphNav is vanilla (src/lib/morphNav.ts, markup in MorphNav.astro with the list in a `<template>`); React and @astrojs/react removed. The panel id is the static `morph-nav-panel`. Hydration waits in tests/shoot became `.morph-nav[data-morph-nav-ready]`. Numbers and the a11y checklist are in docs/performance.md; `node scripts/measure-perf.mjs` re-measures (no network throttling possible, bytes are gzip size for text).
+- 5.2: Dimension-line label text is now ink instead of accent (12px accent on concrete is 3.7-4.2:1, below AA); line and ticks stay accent. Small deviation from the mockup, driven by AA; revert only together with a darker accent for text.
+- 5.2: Concrete textures are AVIF via `image-set()` with the JPEG fallback and the loaf sprite is WebP with a PNG fallback (scripts/optimize-textures.mjs, run by hand; AVIF quality 50 is visually close at display size). latin-ext fonts are declared with unicode-range in fonts.css because the @fontsource latin-ext CSS has none.
+
 ## Blocked
 (task, reason, what was tried)
 
@@ -278,3 +280,4 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 - B-042: the recipe PDF block is the only section without heading or rule (looks unfinished). Give it a SectionHeading ("Zum Ausdrucken"?) like the other sections?
 - B-040: May focus corners on dark surfaces (starter box) be paper instead of accent for contrast (WCAG 1.4.11)? Applied as a conservative fix.
 - B-057: the PDF is always 1× even when the page shows 2×. Add a short note next to the download (e.g. "pdf · 1× menge · 201 kb"), or generate PDFs per factor?
+- 5.2: The dimension-line label (e.g. "ca. 30 cm") is now ink instead of accent blue, because 12px accent text on concrete is only 3.7–4.2:1 (WCAG AA needs 4.5:1); the line and ticks stay blue. Keep ink, or keep blue text with a darker accent shade for small text?

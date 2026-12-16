@@ -65,7 +65,7 @@ test('landscape: the nav panel opens within the viewport and links are 44px tall
   page,
 }) => {
   await openPage(page, BR01);
-  await page.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached' });
+  await page.locator('.morph-nav[data-morph-nav-ready]').first().waitFor({ state: 'attached' });
   await page.locator('[data-morph-nav-toggle]').tap();
   await page.waitForTimeout(700);
   const links = await page

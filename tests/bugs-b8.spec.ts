@@ -20,7 +20,7 @@ async function prepare(page: Page, path: string, size: { width: number; height: 
   await page.setViewportSize(size);
   await page.goto(path);
   await page.evaluate(() => document.fonts.ready);
-  await page.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached' });
+  await page.locator('.morph-nav[data-morph-nav-ready]').first().waitFor({ state: 'attached' });
 }
 
 async function openNav(page: Page) {

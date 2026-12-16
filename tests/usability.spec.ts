@@ -73,7 +73,7 @@ test('mobile: a footer link focused by keyboard is not hidden behind the parts b
 
 test('MorphNav makes the page behind inert while open and sets aria-current', async ({ page }) => {
   await openPage(page, BR05);
-  await page.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached' });
+  await page.locator('.morph-nav[data-morph-nav-ready]').first().waitFor({ state: 'attached' });
   const inertCount = () => page.evaluate(() => document.querySelectorAll('body > [inert]').length);
   expect(await inertCount()).toBe(0);
   await page.locator('[data-morph-nav-toggle]').click();
@@ -121,7 +121,7 @@ test('mobile: sheet scale factors are 44px wide and nav panel links 44px tall (B
   expect(widths.length).toBeGreaterThan(0);
   for (const width of widths) expect(width).toBeGreaterThanOrEqual(MIN_TAP);
   await page.locator('#parts-sheet [data-parts-close]').tap();
-  await page.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached' });
+  await page.locator('.morph-nav[data-morph-nav-ready]').first().waitFor({ state: 'attached' });
   await page.locator('[data-morph-nav-toggle]').tap();
   await page.waitForTimeout(700);
   const links = await page
