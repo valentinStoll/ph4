@@ -5,7 +5,6 @@ import { test, expect } from './fixtures';
 // columns (B-079), FAQ questions distinct from answers (B-080), mobile hero
 // CTA small and below the loaf (B-083).
 
-const RECIPE_PATH = '/rezepte/br-01-weizenbrot/';
 const isMobileProject = (projectName: string) => projectName.startsWith('mobile');
 
 async function open(page: Page, path: string) {
@@ -136,27 +135,18 @@ test.describe('home lessons', () => {
     await summary.click();
     expect(await expanded()).toBe(true);
   });
-
-  test('same accordion style as the recipe FAQ', async ({ page }) => {
-    const home = await fontOf(page.locator('.home-lessons .faq-item__question'));
-    await open(page, RECIPE_PATH);
-    const recipe = await fontOf(page.locator('.recipe-faq .faq-item__question'));
-    expect(home).toEqual(recipe);
-  });
 });
 
-for (const path of ['/', RECIPE_PATH]) {
-  test(`FAQ questions differ from answers in face and size (${path})`, async ({ page }) => {
-    await open(page, path);
-    const item = page.locator('.faq-item').first();
-    if (!(await isOpen(item))) await item.locator('summary').click();
-    const question = await fontOf(item.locator('.faq-item__question'));
-    const answer = await fontOf(item.locator('.faq-item__answer'));
-    expect(question.family).not.toBe(answer.family);
-    expect(question.weight).toBeGreaterThanOrEqual(700);
-    expect(question.size).toBeGreaterThanOrEqual(answer.size * 1.25);
-  });
-}
+test('FAQ questions differ from answers in face and size', async ({ page }) => {
+  await open(page, '/');
+  const item = page.locator('.faq-item').first();
+  if (!(await isOpen(item))) await item.locator('summary').click();
+  const question = await fontOf(item.locator('.faq-item__question'));
+  const answer = await fontOf(item.locator('.faq-item__answer'));
+  expect(question.family).not.toBe(answer.family);
+  expect(question.weight).toBeGreaterThanOrEqual(700);
+  expect(question.size).toBeGreaterThanOrEqual(answer.size * 1.25);
+});
 
 test('home starter button: one line, at least 44px tall (round 5: the only one)', async ({
   page,

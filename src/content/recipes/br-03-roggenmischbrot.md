@@ -101,8 +101,6 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md (Grundablauf Laib), pdf line
         - { at: 9, text: "formen", row: 1, align: left }
         - { at: 9.83, text: "ofen vorheizen", row: 2, align: left }
         - { at: 10.67, text: "einschneiden, ab in den ofen", row: 0, align: right }
-faq:
-  - { tag: ging schief, question: "Die Kruste am Ausbund wird fast schwarz.", answer: "Mit Malz im T65 wird die Kruste schneller braun. Die offene Phase kürzen oder nach dem Deckel etwas kühler weiterbacken." }
 draft: true
 published: false
 ---

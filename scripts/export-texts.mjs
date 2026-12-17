@@ -732,25 +732,11 @@ for (const { file, slug, data } of recipes) {
     `Vorschau: erste Seite des Rezept-PDFs ${data.title}`,
     F,
   );
-  // FAQ
-  if (!data.faq.length) row('Was ich gelernt habe · keine eigenen Fragen', '(keine)', T);
-  data.faq.forEach((entry, i) => {
-    row(
-      `Was ich gelernt habe · Frage ${i + 1} · Markierung · ${file} › faq[${i}].tag`,
-      entry.tag,
-      F,
-    );
-    row(
-      `Was ich gelernt habe · Frage ${i + 1} · Frage · ${file} › faq[${i}].question`,
-      entry.question,
-      st(entry.question),
-    );
-    row(
-      `Was ich gelernt habe · Frage ${i + 1} · Antwort · ${file} › faq[${i}].answer`,
-      entry.answer,
-      st(entry.answer),
-    );
-  });
+  row(
+    'Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro',
+    '? / Was ich gelernt habe →',
+    F,
+  );
 }
 
 // ---------- PDF ----------

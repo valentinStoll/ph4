@@ -80,8 +80,6 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
         - { at: 5.25, text: "falten, nasse hände", row: 2, align: left }
         - { at: 8.5, text: "teilen", row: 1, align: left }
         - { at: 9.17, text: "ab in den ofen", row: 0, align: right }
-faq:
-  - { tag: ging schief, question: "TODO(valentin): Frage", answer: "TODO(valentin)" }
 bakeTimeHint: false  # loaf hint does not fit tin/tray bakes, TODO(valentin): eigene werte
 draft: true
 published: false

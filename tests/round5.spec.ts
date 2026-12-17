@@ -404,3 +404,69 @@ test.describe('9. home structure', () => {
     }
   });
 });
+
+test.describe('10. FAQ only on the home page', () => {
+  const RECIPES = readdirSync('src/content/recipes')
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => file.replace(/\.md$/, ''));
+
+  test('no recipe has an FAQ of its own', ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
+    for (const id of RECIPES) {
+      const source = readFileSync(`src/content/recipes/${id}.md`, 'utf8');
+      const front = YAML.parse(source.split('---')[1]);
+      expect(front.faq, id).toBeUndefined();
+    }
+  });
+
+  for (const id of ['br-01-weizenbrot', 'br-04-saatenbrot']) {
+    test(`${id}: one lessons link, one line, to the home FAQ`, async ({ page }, testInfo) => {
+      await open(page, `rezepte/${id}/`);
+      await expect(page.locator('.recipe-faq, .recipe .faq-item')).toHaveCount(0);
+      const link = page.locator('.lessons-link:visible');
+      await expect(link).toHaveCount(1);
+      await expect(link).toHaveAttribute('href', `${basePath()}#gelernt`);
+      await expect(link.locator('.lessons-link__mark')).toHaveText('?');
+      await expect(link.locator('.lessons-link__label')).toHaveText(/^Was ich gelernt habe\s*→$/);
+      const label = link.locator('.lessons-link__label');
+      const lines = await label.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element.firstChild!);
+        return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
+      });
+      expect(lines).toBe(1);
+      expect(await label.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(
+        true,
+      );
+
+      const mobile = testInfo.project.name.startsWith('mobile');
+      if (mobile) {
+        await expect(link).toHaveClass(/recipe-work__lessons/);
+        const after = await link.evaluate((element) => {
+          const closing = document.querySelector('.work-plan__closing')!.getBoundingClientRect();
+          return element.getBoundingClientRect().top - closing.bottom;
+        });
+        expect(after).toBeGreaterThanOrEqual(0);
+        expect(after).toBeLessThan(80);
+      } else {
+        await expect(link).toHaveClass(/recipe-aside__lessons/);
+        const fit = await link.evaluate((element) => ({
+          last: element === element.parentElement!.lastElementChild,
+          width: element.getBoundingClientRect().width,
+          parts: document.querySelector('.recipe-aside .parts-list')!.getBoundingClientRect().width,
+        }));
+        expect(fit.last).toBe(true);
+        expect(Math.abs(fit.width - fit.parts)).toBeLessThanOrEqual(1);
+      }
+    });
+  }
+
+  test('home FAQ has the moved recipe questions', async ({ page }) => {
+    await open(page, '');
+    const questions = page.locator('.home-lessons .faq-item__question');
+    await expect(questions.filter({ hasText: 'Wohin mit den Saaten?' })).toHaveCount(1);
+    await expect(
+      questions.filter({ hasText: 'Der Toast geht in der Form nicht bis zum Deckel auf.' }),
+    ).toHaveCount(1);
+  });
+});

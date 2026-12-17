@@ -24,7 +24,7 @@ import PartsSheet from '../../components/PartsSheet.astro';
 import TitleBlock from '../../components/TitleBlock.astro';
 import WorkPlan from '../../components/WorkPlan.astro';
 import ScheduleBar from '../../components/ScheduleBar.astro';
-import RecipeFaq from '../../components/RecipeFaq.astro';
+import LessonsLink from '../../components/LessonsLink.astro';
 import { PARTS_LIST_MOBILE_MODE, PDF_PREVIEW } from '../../config';
 import DraftTag from '../../components/DraftTag.astro';
 import PhotoPlaceholder from '../../components/PhotoPlaceholder.astro';
@@ -222,6 +222,8 @@ const pdfLinkData = {
           caption={`krume · ${recipe.title}`}
           class="recipe-aside__crumb"
         />
+        <!-- Round 5: the FAQ lives only on the home page; last sidebar box. -->
+        <LessonsLink class="recipe-aside__lessons" />
       </aside>
 
       <section class="recipe-work" aria-labelledby="arbeitsplan">
@@ -233,6 +235,8 @@ const pdfLinkData = {
           activePlan={defaultPlan.id}
           bakeTimeHint={recipe.bakeTimeHint}
         />
+        <!-- Mobile (no sidebar): right after the closing line. -->
+        <LessonsLink class="recipe-work__lessons" />
       </section>
     </div>
 
@@ -287,8 +291,6 @@ const pdfLinkData = {
         </Button>
       </div>
     </section>
-
-    <RecipeFaq entries={recipe.faq} />
 
     {partsSheetMode && (
       <PartsSheet
@@ -388,6 +390,12 @@ const pdfLinkData = {
     gap: 20px;
   }
 
+  /* Desktop: the FAQ link is the sidebar's last box; the copy after the
+   * Arbeitsplan is for mobile only (round 5, block 10). */
+  .recipe-work :global(.recipe-work__lessons) {
+    display: none;
+  }
+
   /* PDF sheet framed like the crumb photo (DetailPhoto): 2px ink frame, paper. */
   .recipe-pdf__sheet {
     border: var(--rule) solid var(--ink);
@@ -435,6 +443,9 @@ const pdfLinkData = {
     align-items: center;
     gap: var(--space-2xl);
     margin-top: var(--space-2xl);
+    /* Round 5, block 10: the recipe FAQ that used to close the page is gone;
+     * keep its bottom space so the tilted sheet clears the footer rule. */
+    padding-bottom: var(--space-2xl);
   }
 
   .recipe-pdf__sheet {
@@ -465,10 +476,6 @@ const pdfLinkData = {
 
   .recipe-pdf__action :global(.recipe-pdf__button) {
     white-space: nowrap;
-  }
-
-  .recipe :global(.recipe-faq) {
-    padding: var(--space-2xl) 0 var(--space-xl);
   }
 
   /* Mobile (Final-Mobil-Rezept-Ganz): one column, code + duration on top. */
@@ -514,6 +521,16 @@ const pdfLinkData = {
       display: none;
     }
 
+    /* The FAQ link follows the Arbeitsplan on mobile instead (round 5). */
+    .recipe-aside :global(.recipe-aside__lessons) {
+      display: none;
+    }
+
+    .recipe-work :global(.recipe-work__lessons) {
+      display: grid;
+      margin-top: 20px;
+    }
+
     .recipe-work :global(.recipe-work__heading) {
       margin-bottom: 0;
     }
@@ -532,6 +549,7 @@ const pdfLinkData = {
       align-items: start;
       gap: 28px;
       margin-top: 34px;
+      padding-bottom: 36px;
     }
 
     .recipe-pdf__sheet {
@@ -554,10 +572,6 @@ const pdfLinkData = {
     /* Full-width button: the hidden (scaled up) corners must not widen the page. */
     .recipe-pdf__action :global(.button.recipe-pdf__button::after) {
       transform: none;
-    }
-
-    .recipe :global(.recipe-faq) {
-      padding: 34px 0 36px;
     }
   }
 </style>

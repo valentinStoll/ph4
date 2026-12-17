@@ -167,12 +167,6 @@ const planSchema = z.object({
 /** FAQ tags (SPEC §3); Tag.astro maps them to its visual modifiers. */
 export const FAQ_TAGS = ['ging schief', 'abkürzung'] as const;
 
-const faqEntrySchema = z.object({
-  tag: z.enum(FAQ_TAGS),
-  question: z.string().min(1),
-  answer: z.string().min(1),
-});
-
 const hasUniqueIds = (items: { id: string }[]) =>
   new Set(items.map((item) => item.id)).size === items.length;
 
@@ -205,7 +199,6 @@ const recipeSchema = z
     // Two-row variant toggle (BR-02): every variant names one option per axis.
     variantAxes: z.array(variantAxisSchema).optional(),
     plans: z.array(planSchema).min(1).refine(hasUniqueIds, { message: 'plan ids must be unique' }),
-    faq: z.array(faqEntrySchema),
     // The bake-time hint for other amounts (BAKE_TIME_HINTS) under the bake
     // step. Its values are for a loaf; false for tin and tray bakes until
     // Valentin gives their values (B-103).

@@ -113,9 +113,6 @@ plans:  # Grundablauf Laib from incoming/rezepte-sauerteig.md; preheat stays 50 
         - { at: 9.5, text: "formen", row: 1, align: left }
         - { at: 10.33, text: "ofen vorheizen", row: 2, align: left }
         - { at: 11.17, text: "einschneiden, ab in den ofen", row: 0, align: right }
-faq:
-  - { tag: ging schief, question: "Der Laib reißt seitlich auf statt nach oben.", answer: "Wahrscheinlich lag der Schnitt zu tief an der Flanke. Er gehört auf die Oberseite: 2–3 cm seitlich der Mitte, etwa 1 cm tief, im flachen Winkel von rund 30°, ohne abzusetzen." }
-  - { tag: abkürzung, question: "Der Teig lässt sich warm schlecht einschneiden.", answer: "Den Gärkorb vor dem Einschneiden 20–30 min in den Kühlschrank oder das Gefrierfach stellen." }
 draft: true
 published: true
 ---

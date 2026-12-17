@@ -88,9 +88,6 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md (Grundablauf Laib), pdf line
         - { at: 10, text: "formen", row: 1, align: left }
         - { at: 11.08, text: "ofen vorheizen", row: 2, align: left }
         - { at: 11.92, text: "einschneiden, ab in den ofen", row: 0, align: right }
-faq:
-  - { tag: ging schief, question: "Die Stockgare lief 12–16 Stunden.", answer: "Bei Raumtemperatur reichen 4–6 h. Läuft sie viel länger, wird das Glutengerüst schwach und der Teig hält seine Form nicht mehr." }
-  - { tag: abkürzung, question: "Wohin mit den Saaten?", answer: "Die Saaten kommen erst mit dem Salz dazu, nicht schon in die Autolyse. Leinsamen vorher als Quellstück quellen lassen." }
 draft: true
 published: false
 ---

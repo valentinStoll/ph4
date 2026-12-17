@@ -21,10 +21,10 @@
 import { answerBlocks } from '../lib/answerBlocks';
 import { glueUnits } from '../lib/typography';
 import Tag from './Tag.astro';
-import type { FaqEntry, GeneralFaqEntry } from '../lib/recipes';
+import type { GeneralFaqEntry } from '../lib/recipes';
 
 interface Props {
-  entry: FaqEntry | GeneralFaqEntry;
+  entry: GeneralFaqEntry;
   /**
    * Reserve the tag column in the summary (recipe FAQ; home topics where any
    * question has a tag). An entry without a tag leaves the column empty.

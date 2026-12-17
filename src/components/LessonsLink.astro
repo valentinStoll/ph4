@@ -1,0 +1,87 @@
+---
+/**
+ * Link from a recipe page to the FAQ on the home page (Valentin round 5,
+ * block 10: the recipe pages have no FAQ of their own any more).
+ *
+ * Two parts like the box headers of the sidebar: a black field with "?" on
+ * the left, "WAS ICH GELERNT HABE →" on paper on the right, in a 2px ink
+ * frame; viewfinder corners on hover and focus (.viewfinder). It never wraps.
+ * Desktop: the last box of the sticky sidebar, same width as the others.
+ * Mobile (no sidebar): full width right after the Arbeitsplan closing line.
+ */
+import { withBase } from '../lib/url';
+
+interface Props {
+  class?: string;
+}
+
+const { class: extraClass } = Astro.props;
+---
+
+<a href={`${withBase('/')}#gelernt`} class:list={['lessons-link', 'viewfinder', extraClass]}>
+  <span class="lessons-link__mark" aria-hidden="true">
+    ?
+  </span>
+  <span class="lessons-link__label">
+    Was ich gelernt habe <span aria-hidden="true">→</span>
+  </span>
+</a>
+
+<style>
+  .lessons-link {
+    --vf-size: var(--vf-size-button);
+    --vf-offset: var(--vf-offset-button);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: stretch;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* Black field like the box headers (Stückliste, Schriftfeld). */
+  .lessons-link__mark {
+    display: grid;
+    place-items: center;
+    min-width: 54px;
+    padding: 12px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .lessons-link__label {
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
+    padding: 12px 14px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 24px;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .lessons-link__mark {
+      min-width: 48px;
+      font-size: 26px;
+    }
+
+    .lessons-link__label {
+      font-size: 22px;
+    }
+
+    /* Full width on mobile: the hidden (scaled up) viewfinder corners must not
+     * widen the page (same as the PDF button). */
+    .lessons-link.viewfinder::after {
+      transform: none;
+    }
+  }
+</style>

@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-17. Gesamt: **1508 Texte**, davon **343 fertig**, **1101 Entwurf**, **64 TODO(valentin)**.
+Stand: 2026-12-17. Gesamt: **1503 Texte**, davon **347 fertig**, **1101 Entwurf**, **55 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -100,7 +100,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-150 Texte: 56 fertig, 92 Entwurf, 2 TODO(valentin).
+177 Texte: 65 fertig, 110 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -206,23 +206,47 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[13].tag | ging schief | fertig |
 | Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[13].question | Welcher Fehler ist mir am häufigsten passiert? | Entwurf |
 | Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[13].answer | Zu wenig Spannung beim Formen. Der Laib läuft dann im Topf in die Breite, statt nach oben zu gehen. Deshalb forme ich ihn erst vor, lasse ihn kurz ruhen und forme ihn dann richtig straff. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[14].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[14].question | Die Stockgare lief 12–16 Stunden. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[14].answer | Bei Raumtemperatur reichen 4–6 h. Läuft sie viel länger, wird das Glutengerüst schwach und der Teig hält seine Form nicht mehr. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[15].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[15].question | Wohin mit den Saaten? | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[15].answer | Die Saaten kommen erst mit dem Salz dazu, nicht schon in die Autolyse. Leinsamen vorher als Quellstück quellen lassen. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[16].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[16].question | Geht es beim Toast auch ohne Kochstück? | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[16].answer | Das Kochstück kannst du auch weglassen. Dann gibst du die 25 g Mehl und die 125 g Haferdrink einfach direkt mit in den Teig. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[17].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[17].question | Wann wird der Toast gebacken, damit er mild bleibt? | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[17].answer | Am selben Tag. Kräftig kneten (Fenstertest), beim Formen die Luft herausdrücken und eng aufrollen. | Entwurf |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Backen & Aufbewahren | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[14].tag | ging schief | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[14].question | Mein Brot geht im Ofen kaum auf. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[14].answer | Wenn man danach googelt oder TikTok oder eine KI fragt, heißt es immer gleich Übergare oder ein zu inaktiver Starter. Das kann natürlich sein, war bei mir aber in den seltensten Fällen das Problem. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 2 · general.md › entries[14].answer | Bei mir lag es meistens daran, dass mein Teig nicht genug Spannung hatte und im Topf eher in die Breite ging, als schön nach oben aufzugehen. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 3 · general.md › entries[14].answer | Außerdem sollte man gerade bei Broten mit viel Vollkorn oder Saaten nicht zu viel erwarten. Die gehen in der Regel nicht so weit auf wie ein reines Weizenbrot. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[15].tag | abkürzung | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[15].question | Wie viel soll das Brot im Ofen noch aufgehen? | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[15].answer | Je nach Brotsorte etwa 20 bis 50 %. Ein helles Weizenbrot geht eher mehr auf, Brote mit Vollkorn oder Saaten eher weniger. Das meiste passiert direkt in den ersten 15 bis 20 Minuten. Sobald du den Deckel abnimmst, siehst du also direkt, ob es geklappt hat. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[16].tag | ging schief | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[16].question | Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[16].answer | Das passiert mir, wenn ich es nicht mehr abwarten kann und das Brot zu früh anschneide. Das Auskühlen ist wirklich wichtig, dabei entweicht noch einiges an Feuchtigkeit aus dem Brot. Falls das nichts bringt, kannst du auch versuchen, den Deckel im Ofen ein paar Minuten früher abzunehmen. Denn solange der Deckel drauf ist, entweicht kaum Feuchtigkeit. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[17].tag | abkürzung | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[17].question | Wie halte ich mein Brot länger frisch? | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[17].answer | Wenn ich mein Brot nicht innerhalb der nächsten 2 bis 3 Tage aufbrauche, schneide ich es in Scheiben und friere sie ein. Dann einfach wieder auftauen, kurz in der Pfanne, im Toaster oder im Airfryer warm machen, und man hat wieder ein (fast) perfektes, frisches Brot. Ich muss allerdings sagen, dass es natürlich nicht 100 % das Gleiche ist wie ein frisch gebackenes Brot. Aber der Unterschied ist wirklich klein, und für den Alltag ist das einfach viel praktischer. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[18].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[18].question | Mein Brot geht im Ofen kaum auf. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[18].answer | Wenn man danach googelt oder TikTok oder eine KI fragt, heißt es immer gleich Übergare oder ein zu inaktiver Starter. Das kann natürlich sein, war bei mir aber in den seltensten Fällen das Problem. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 2 · general.md › entries[18].answer | Bei mir lag es meistens daran, dass mein Teig nicht genug Spannung hatte und im Topf eher in die Breite ging, als schön nach oben aufzugehen. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 3 · general.md › entries[18].answer | Außerdem sollte man gerade bei Broten mit viel Vollkorn oder Saaten nicht zu viel erwarten. Die gehen in der Regel nicht so weit auf wie ein reines Weizenbrot. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[19].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[19].question | Wie viel soll das Brot im Ofen noch aufgehen? | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[19].answer | Je nach Brotsorte etwa 20 bis 50 %. Ein helles Weizenbrot geht eher mehr auf, Brote mit Vollkorn oder Saaten eher weniger. Das meiste passiert direkt in den ersten 15 bis 20 Minuten. Sobald du den Deckel abnimmst, siehst du also direkt, ob es geklappt hat. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[20].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[20].question | Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[20].answer | Das passiert mir, wenn ich es nicht mehr abwarten kann und das Brot zu früh anschneide. Das Auskühlen ist wirklich wichtig, dabei entweicht noch einiges an Feuchtigkeit aus dem Brot. Falls das nichts bringt, kannst du auch versuchen, den Deckel im Ofen ein paar Minuten früher abzunehmen. Denn solange der Deckel drauf ist, entweicht kaum Feuchtigkeit. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[21].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[21].question | Wie halte ich mein Brot länger frisch? | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[21].answer | Wenn ich mein Brot nicht innerhalb der nächsten 2 bis 3 Tage aufbrauche, schneide ich es in Scheiben und friere sie ein. Dann einfach wieder auftauen, kurz in der Pfanne, im Toaster oder im Airfryer warm machen, und man hat wieder ein (fast) perfektes, frisches Brot. Ich muss allerdings sagen, dass es natürlich nicht 100 % das Gleiche ist wie ein frisch gebackenes Brot. Aber der Unterschied ist wirklich klein, und für den Alltag ist das einfach viel praktischer. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[22].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[22].question | Der Laib reißt seitlich auf statt nach oben. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[22].answer | Wahrscheinlich lag der Schnitt zu tief an der Flanke. Er gehört auf die Oberseite, 2–3 cm seitlich der Mitte, etwa 1 cm tief, im flachen Winkel von rund 30°, ohne abzusetzen. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[23].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[23].question | Der Teig lässt sich warm schlecht einschneiden. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[23].answer | Den Gärkorb vor dem Einschneiden 20–30 min in den Kühlschrank oder das Gefrierfach stellen. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[24].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[24].question | Die Kruste am Ausbund wird fast schwarz. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[24].answer | Mit Malz im T65 wird die Kruste schneller braun. Die offene Phase kürzen oder nach dem Deckel etwas kühler weiterbacken. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[25].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[25].question | Der Toast geht in der Form nicht bis zum Deckel auf. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[25].answer | Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied. | Entwurf |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Mehl | fertig |
-| Was ich gelernt habe · Thema „Mehl“ · Frage · general.md › entries[18].question | Welche Mehle verwende ich? | Entwurf |
+| Was ich gelernt habe · Thema „Mehl“ · Frage · general.md › entries[26].question | Welche Mehle verwende ich? | Entwurf |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › intro | Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g. | Entwurf |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml · Kopfleiste · FlourTable.astro | Mehle | fertig |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml · Spaltenköpfe (Herkunft klein unter dem Mehl) · FlourTable.astro | Mehl / Eiweiß / Besonderheit / Wofür | fertig |
@@ -242,18 +266,21 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › rules[0] | Die Backstärke steht im Eiweiß, nicht in der Type-Zahl. Für Brot nehme ich mindestens 11 g, für viel Wasser 12 bis 14 g. | Entwurf |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › rules[1] | Mehr Ballaststoffe heißt mehr Wasser im Teig und eine schnellere Gärung, deshalb gebe ich je nach Mehl ein paar Gramm Wasser mehr dazu. | Entwurf |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › rules[2] | Vollkorn lagere ich kühl und verbrauche es innerhalb von 1 bis 3 Monaten. | Entwurf |
+| Was ich gelernt habe · Thema „Mehl“ · Frage · Markierung · general.md › entries[27].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Mehl“ · Frage · general.md › entries[27].question | Der Teig riss beim Dehnen und war zu flüssig. | Entwurf |
+| Was ich gelernt habe · Thema „Mehl“ · Antwort Absatz 1 · general.md › entries[27].answer | Zu schwaches Mehl für 80 % Wasser (Tipo 00 mit etwa 9,8 % Eiweiß). Auf den Eiweißwert achten, nicht auf die Type. Mindestens 13 %. | Entwurf |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Equipment | fertig |
-| Was ich gelernt habe · Thema „Equipment“ · Frage · general.md › entries[19].question | Was brauche ich am Anfang? | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 1 · general.md › entries[19].answer | Ich kann gar nicht genau sagen, was man am Anfang wirklich braucht. Als ich angefangen habe, habe ich direkt ein Sauerteig-Starter-Kit mit Gärkorb, Starterglas, Messer und Topf bekommen. Mehr braucht man definitiv nicht. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 2 · general.md › entries[19].answer | Gläser | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 3 · general.md › entries[19].answer | Was die Arbeit angenehmer macht, sind 2 bis 3 alte Gläser für den Starter, da tun es auch Joghurtgläser. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 4 · general.md › entries[19].answer | Topf | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 5 · general.md › entries[19].answer | Als Topf habe ich mir damals einfach einen Gusseisentopf von Ikea geholt. Der kostet unter 50 € und macht seinen Job wirklich gut. Ich habe ehrlich gesagt keinen Unterschied zu einem Topf von Le Creuset gemerkt, außer dass der deutlich cooler aussieht, haha. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 6 · general.md › entries[19].answer | Rühren und Kneten | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 7 · general.md › entries[19].answer | Den Danish Dough Whisk, also diesen Stab zum Umrühren, finde ich dagegen extrem unpraktisch und verwende ihn kaum. Ich rühre am Anfang lieber alles mit einem Löffel um und knete den Teig dann mit der Hand. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 8 · general.md › entries[19].answer | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 9 · general.md › entries[19].answer | Für den Anfang | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 10 · general.md › entries[19].answer | Zusammengefasst tun es für den Anfang ein Gärkorb und ein Glas für den Starter. Einen Gusseisentopf kannst du dir besorgen, wenn du merkst, dass dir das Backen Spaß macht. Vorher reicht auch eine Schale Wasser im Ofen, so wie beim Ciabatta. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Frage · general.md › entries[28].question | Was brauche ich am Anfang? | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 1 · general.md › entries[28].answer | Ich kann gar nicht genau sagen, was man am Anfang wirklich braucht. Als ich angefangen habe, habe ich direkt ein Sauerteig-Starter-Kit mit Gärkorb, Starterglas, Messer und Topf bekommen. Mehr braucht man definitiv nicht. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 2 · general.md › entries[28].answer | Gläser | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 3 · general.md › entries[28].answer | Was die Arbeit angenehmer macht, sind 2 bis 3 alte Gläser für den Starter, da tun es auch Joghurtgläser. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 4 · general.md › entries[28].answer | Topf | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 5 · general.md › entries[28].answer | Als Topf habe ich mir damals einfach einen Gusseisentopf von Ikea geholt. Der kostet unter 50 € und macht seinen Job wirklich gut. Ich habe ehrlich gesagt keinen Unterschied zu einem Topf von Le Creuset gemerkt, außer dass der deutlich cooler aussieht, haha. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 6 · general.md › entries[28].answer | Rühren und Kneten | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 7 · general.md › entries[28].answer | Den Danish Dough Whisk, also diesen Stab zum Umrühren, finde ich dagegen extrem unpraktisch und verwende ihn kaum. Ich rühre am Anfang lieber alles mit einem Löffel um und knete den Teig dann mit der Hand. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 8 · general.md › entries[28].answer | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 9 · general.md › entries[28].answer | Für den Anfang | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 10 · general.md › entries[28].answer | Zusammengefasst tun es für den Anfang ein Gärkorb und ein Glas für den Starter. Einen Gusseisentopf kannst du dir besorgen, wenn du merkst, dass dir das Backen Spaß macht. Vorher reicht auch eine Schale Wasser im Ofen, so wie beim Ciabatta. | Entwurf |
 
 ## Starter
 
@@ -308,7 +335,7 @@ Seite /starter/.
 
 Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
-139 Texte: 20 fertig, 115 Entwurf, 4 TODO(valentin).
+134 Texte: 19 fertig, 111 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -445,18 +472,13 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Zeitplan „An einem Tag“ · Handgriff 6 · br-01-weizenbrot.md › plans.tag.schedule.notes[5] | ofen vorheizen | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 7 · br-01-weizenbrot.md › plans.tag.schedule.notes[6] | einschneiden, ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Weizenbrot | fertig |
-| Was ich gelernt habe · Frage 1 · Markierung · br-01-weizenbrot.md › faq[0].tag | ging schief | fertig |
-| Was ich gelernt habe · Frage 1 · Frage · br-01-weizenbrot.md › faq[0].question | Der Laib reißt seitlich auf statt nach oben. | Entwurf |
-| Was ich gelernt habe · Frage 1 · Antwort · br-01-weizenbrot.md › faq[0].answer | Wahrscheinlich lag der Schnitt zu tief an der Flanke. Er gehört auf die Oberseite: 2–3 cm seitlich der Mitte, etwa 1 cm tief, im flachen Winkel von rund 30°, ohne abzusetzen. | Entwurf |
-| Was ich gelernt habe · Frage 2 · Markierung · br-01-weizenbrot.md › faq[1].tag | abkürzung | fertig |
-| Was ich gelernt habe · Frage 2 · Frage · br-01-weizenbrot.md › faq[1].question | Der Teig lässt sich warm schlecht einschneiden. | Entwurf |
-| Was ich gelernt habe · Frage 2 · Antwort · br-01-weizenbrot.md › faq[1].answer | Den Gärkorb vor dem Einschneiden 20–30 min in den Kühlschrank oder das Gefrierfach stellen. | Entwurf |
+| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
 
 ## BR-02 Vollkornbrot
 
 Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
-145 Texte: 19 fertig, 121 Entwurf, 5 TODO(valentin).
+145 Texte: 20 fertig, 121 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -604,13 +626,13 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Zeitplan „An einem Tag“ · Handgriff 6 · br-02-vollkornbrot.md › plans.tag.schedule.notes[5] | ofen vorheizen | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 7 · br-02-vollkornbrot.md › plans.tag.schedule.notes[6] | einschneiden, ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Vollkornbrot | fertig |
-| Was ich gelernt habe · keine eigenen Fragen | (keine) | TODO(valentin) |
+| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
 
 ## BR-03 Roggenmischbrot
 
 Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-03-roggenmischbrot.md.
 
-129 Texte: 19 fertig, 106 Entwurf, 4 TODO(valentin).
+127 Texte: 19 fertig, 104 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -740,15 +762,13 @@ Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entw
 | Zeitplan „An einem Tag“ · Handgriff 6 · br-03-roggenmischbrot.md › plans.tag.schedule.notes[5] | ofen vorheizen | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 7 · br-03-roggenmischbrot.md › plans.tag.schedule.notes[6] | einschneiden, ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Roggenmischbrot | fertig |
-| Was ich gelernt habe · Frage 1 · Markierung · br-03-roggenmischbrot.md › faq[0].tag | ging schief | fertig |
-| Was ich gelernt habe · Frage 1 · Frage · br-03-roggenmischbrot.md › faq[0].question | Die Kruste am Ausbund wird fast schwarz. | Entwurf |
-| Was ich gelernt habe · Frage 1 · Antwort · br-03-roggenmischbrot.md › faq[0].answer | Mit Malz im T65 wird die Kruste schneller braun. Die offene Phase kürzen oder nach dem Deckel etwas kühler weiterbacken. | Entwurf |
+| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
 
 ## BR-04 Saatenbrot
 
 Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-04-saatenbrot.md.
 
-129 Texte: 18 fertig, 107 Entwurf, 4 TODO(valentin).
+124 Texte: 17 fertig, 103 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -875,18 +895,13 @@ Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf�
 | Zeitplan „An einem Tag“ · Handgriff 6 · br-04-saatenbrot.md › plans.tag.schedule.notes[5] | ofen vorheizen | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 7 · br-04-saatenbrot.md › plans.tag.schedule.notes[6] | einschneiden, ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Saatenbrot | fertig |
-| Was ich gelernt habe · Frage 1 · Markierung · br-04-saatenbrot.md › faq[0].tag | ging schief | fertig |
-| Was ich gelernt habe · Frage 1 · Frage · br-04-saatenbrot.md › faq[0].question | Die Stockgare lief 12–16 Stunden. | Entwurf |
-| Was ich gelernt habe · Frage 1 · Antwort · br-04-saatenbrot.md › faq[0].answer | Bei Raumtemperatur reichen 4–6 h. Läuft sie viel länger, wird das Glutengerüst schwach und der Teig hält seine Form nicht mehr. | Entwurf |
-| Was ich gelernt habe · Frage 2 · Markierung · br-04-saatenbrot.md › faq[1].tag | abkürzung | fertig |
-| Was ich gelernt habe · Frage 2 · Frage · br-04-saatenbrot.md › faq[1].question | Wohin mit den Saaten? | Entwurf |
-| Was ich gelernt habe · Frage 2 · Antwort · br-04-saatenbrot.md › faq[1].answer | Die Saaten kommen erst mit dem Salz dazu, nicht schon in die Autolyse. Leinsamen vorher als Quellstück quellen lassen. | Entwurf |
+| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
 
 ## BR-05 Sauerteig-Toast
 
 Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
-146 Texte: 21 fertig, 118 Entwurf, 7 TODO(valentin).
+135 Texte: 18 fertig, 112 Entwurf, 5 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1024,24 +1039,13 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Zeitplan „Über Nacht“ · Handgriff 6 · br-05-sauerteig-toast.md › plans.nacht.schedule.notes[5] | raus aus dem kühlschrank | Entwurf |
 | Zeitplan „Über Nacht“ · Handgriff 7 · br-05-sauerteig-toast.md › plans.nacht.schedule.notes[6] | deckel drauf, ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Sauerteig-Toast | fertig |
-| Was ich gelernt habe · Frage 1 · Markierung · br-05-sauerteig-toast.md › faq[0].tag | ging schief | fertig |
-| Was ich gelernt habe · Frage 1 · Frage · br-05-sauerteig-toast.md › faq[0].question | TODO(valentin): Frage | TODO(valentin) |
-| Was ich gelernt habe · Frage 1 · Antwort · br-05-sauerteig-toast.md › faq[0].answer | TODO(valentin) | TODO(valentin) |
-| Was ich gelernt habe · Frage 2 · Markierung · br-05-sauerteig-toast.md › faq[1].tag | abkürzung | fertig |
-| Was ich gelernt habe · Frage 2 · Frage · br-05-sauerteig-toast.md › faq[1].question | Wann wird der Toast gebacken, damit er mild bleibt? | Entwurf |
-| Was ich gelernt habe · Frage 2 · Antwort · br-05-sauerteig-toast.md › faq[1].answer | Am selben Tag: kräftig kneten (Fenstertest), beim Formen die Luft herausdrücken und eng aufrollen. | Entwurf |
-| Was ich gelernt habe · Frage 3 · Markierung · br-05-sauerteig-toast.md › faq[2].tag | abkürzung | fertig |
-| Was ich gelernt habe · Frage 3 · Frage · br-05-sauerteig-toast.md › faq[2].question | Der Toast geht in der Form nicht bis zum Deckel auf. | Entwurf |
-| Was ich gelernt habe · Frage 3 · Antwort · br-05-sauerteig-toast.md › faq[2].answer | Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied. | Entwurf |
-| Was ich gelernt habe · Frage 4 · Markierung · br-05-sauerteig-toast.md › faq[3].tag | abkürzung | fertig |
-| Was ich gelernt habe · Frage 4 · Frage · br-05-sauerteig-toast.md › faq[3].question | Geht es auch ohne Kochstück? | Entwurf |
-| Was ich gelernt habe · Frage 4 · Antwort · br-05-sauerteig-toast.md › faq[3].answer | Das Kochstück kannst du auch weglassen. Dann gibst du die 25 g Mehl und die 125 g Haferdrink einfach direkt mit in den Teig. | Entwurf |
+| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
 
 ## BR-06 Focaccia
 
 Seite /rezepte/br-06-focaccia/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-06-focaccia.md.
 
-97 Texte: 17 fertig, 76 Entwurf, 4 TODO(valentin).
+92 Texte: 16 fertig, 74 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1136,18 +1140,13 @@ Seite /rezepte/br-06-focaccia/ (noch nicht veröffentlicht, Marke „entwurf“)
 | Zeitplan „An einem Tag“ · Handgriff 4 · br-06-focaccia.md › plans.tag.schedule.notes[3] | in die form | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 5 · br-06-focaccia.md › plans.tag.schedule.notes[4] | dellen, ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Focaccia | fertig |
-| Was ich gelernt habe · Frage 1 · Markierung · br-06-focaccia.md › faq[0].tag | ging schief | fertig |
-| Was ich gelernt habe · Frage 1 · Frage · br-06-focaccia.md › faq[0].question | Der Teig riss beim Dehnen und war zu flüssig. | Entwurf |
-| Was ich gelernt habe · Frage 1 · Antwort · br-06-focaccia.md › faq[0].answer | Zu schwaches Mehl für 80 % Wasser (Tipo 00 mit etwa 9,8 % Eiweiß). Auf den Eiweißwert achten, nicht auf die Type: mindestens 13 %. | Entwurf |
-| Was ich gelernt habe · Frage 2 · Markierung · br-06-focaccia.md › faq[1].tag | abkürzung | fertig |
-| Was ich gelernt habe · Frage 2 · Frage · br-06-focaccia.md › faq[1].question | TODO(valentin): Frage | TODO(valentin) |
-| Was ich gelernt habe · Frage 2 · Antwort · br-06-focaccia.md › faq[1].answer | TODO(valentin) | TODO(valentin) |
+| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
 
 ## BR-07 Ciabatta
 
 Seite /rezepte/br-07-ciabatta/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-07-ciabatta.md.
 
-111 Texte: 16 fertig, 89 Entwurf, 6 TODO(valentin).
+109 Texte: 16 fertig, 89 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1259,15 +1258,13 @@ Seite /rezepte/br-07-ciabatta/ (noch nicht veröffentlicht, Marke „entwurf“)
 | Zeitplan „An einem Tag“ · Handgriff 5 · br-07-ciabatta.md › plans.tag.schedule.notes[4] | teilen | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 6 · br-07-ciabatta.md › plans.tag.schedule.notes[5] | ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Ciabatta | fertig |
-| Was ich gelernt habe · Frage 1 · Markierung · br-07-ciabatta.md › faq[0].tag | ging schief | fertig |
-| Was ich gelernt habe · Frage 1 · Frage · br-07-ciabatta.md › faq[0].question | TODO(valentin): Frage | TODO(valentin) |
-| Was ich gelernt habe · Frage 1 · Antwort · br-07-ciabatta.md › faq[0].answer | TODO(valentin) | TODO(valentin) |
+| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
 
 ## BR-08 Baguette
 
 Seite /rezepte/br-08-baguette/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-08-baguette.md.
 
-113 Texte: 16 fertig, 91 Entwurf, 6 TODO(valentin).
+111 Texte: 16 fertig, 91 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1381,9 +1378,7 @@ Seite /rezepte/br-08-baguette/ (noch nicht veröffentlicht, Marke „entwurf“)
 | Zeitplan „An einem Tag“ · Handgriff 5 · br-08-baguette.md › plans.tag.schedule.notes[4] | teilen + formen | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 6 · br-08-baguette.md › plans.tag.schedule.notes[5] | schneiden, ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Baguette | fertig |
-| Was ich gelernt habe · Frage 1 · Markierung · br-08-baguette.md › faq[0].tag | ging schief | fertig |
-| Was ich gelernt habe · Frage 1 · Frage · br-08-baguette.md › faq[0].question | TODO(valentin): Frage | TODO(valentin) |
-| Was ich gelernt habe · Frage 1 · Antwort · br-08-baguette.md › faq[0].answer | TODO(valentin) | TODO(valentin) |
+| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
 
 ## PDF
 

@@ -95,7 +95,8 @@ export const TIP_PREFIX = 'tipp: ';
 
 /**
  * The one tip on the sheet, one line long (B-092): the first work-plan note,
- * else the first FAQ answer that is not a placeholder, that fits on one line
+ * else the first given answer that is not a placeholder (round 5: recipes no
+ * longer have their own FAQ, so the sheet passes none), that fits on one line
  * (MAX_TIP_CHARS); else the placeholder, so Valentin writes a short one.
  */
 export function pickTip(

@@ -243,10 +243,9 @@ test('recipe page: PDF section sits between schedule and FAQ with a loading prev
 
   const order = await page.evaluate(() => {
     const top = (selector: string) => document.querySelector(selector)!.getBoundingClientRect().top;
-    return [top('.recipe-schedule'), top('.recipe-pdf'), top('.recipe-faq')];
+    return [top('.recipe-schedule'), top('.recipe-pdf')];
   });
   expect(order[0]).toBeLessThan(order[1]);
-  expect(order[1]).toBeLessThan(order[2]);
 
   // B-009: the preview is part of the download, without a second tab stop.
   const previewLink = page.locator('a.recipe-pdf__preview-link');

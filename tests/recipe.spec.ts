@@ -115,7 +115,6 @@ test.describe('BR-01', () => {
       'Arbeitsplan',
       'Beispiel-Zeitplan',
       'Rezept zum Mitnehmen',
-      'Was ich gelernt habe',
     ]);
   });
 
@@ -228,17 +227,11 @@ test.describe('BR-01', () => {
     await expectSameDocument(page, url);
   });
 
-  test('FAQ opens and closes with the keyboard', async ({ page }) => {
-    const entries = page.locator('.recipe-faq__entry');
-    const second = entries.nth(1);
-    await expect(entries.first()).toHaveAttribute('open', '');
-    await expect(second).not.toHaveAttribute('open', '');
-    await second.locator('summary').focus();
-    await page.keyboard.press('Enter');
-    await expect(second).toHaveAttribute('open', '');
-    await expect(second.locator('.faq-item__plus')).toHaveCSS('transform', /matrix/);
-    await page.keyboard.press('Space');
-    await expect(second).not.toHaveAttribute('open', '');
+  test('no FAQ of its own, the lessons link leads to the home FAQ', async ({ page }) => {
+    await expect(page.locator('.recipe-faq, .faq-item')).toHaveCount(0);
+    const link = page.locator('.lessons-link:visible');
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAttribute('href', `${basePath()}#gelernt`);
   });
 
   test('desktop: the aside stays in view while the work plan scrolls', async ({

@@ -120,13 +120,6 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
         - { at: 20.5, text: "formen, kühlschrank", row: 1, align: left }
         - { at: 37.5, text: "raus aus dem kühlschrank", row: 2, align: left }
         - { at: 39, text: "deckel drauf, ab in den ofen", row: 0, align: right }
-faq:
-  - { tag: ging schief, question: "TODO(valentin): Frage", answer: "TODO(valentin)" }
-  - { tag: abkürzung, question: "Wann wird der Toast gebacken, damit er mild bleibt?", answer: "Am selben Tag: kräftig kneten (Fenstertest), beim Formen die Luft herausdrücken und eng aufrollen." }
-  # Valentin's text (round 4), word for word; draft until he confirms.
-  - { tag: abkürzung, question: "Der Toast geht in der Form nicht bis zum Deckel auf.", answer: "Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied." }
-  # Answer: Valentin's text (batch rezepte-sauerteig), word for word; question wording is a draft.
-  - { tag: abkürzung, question: "Geht es auch ohne Kochstück?", answer: "Das Kochstück kannst du auch weglassen. Dann gibst du die 25 g Mehl und die 125 g Haferdrink einfach direkt mit in den Teig." }
 bakeTimeHint: false  # loaf hint does not fit tin/tray bakes, TODO(valentin): eigene werte
 draft: true
 published: true
