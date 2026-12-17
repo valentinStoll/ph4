@@ -13,8 +13,8 @@
  * The answer fades in; there is no height animation, and the global
  * reduced-motion rule ends the fade instantly.
  * Answers keep Valentin's wording and are split into paragraphs and small
- * mono subheadings (src/lib/answerBlocks.ts; same label style as the flour
- * table groups, QA Q8/Q26).
+ * Display subheadings (src/lib/answerBlocks.ts; same style as the starter page
+ * subheadings, QA Q8/Q26).
  * An entry without a text answer (general FAQ "flours: true") takes its
  * answer from the default slot.
  */
@@ -169,15 +169,16 @@ const isLong = blocks.length >= 3;
     margin-top: 0.7em;
   }
 
-  /* Subheading inside a long answer: small mono label, like the flour table
-   * group headings. */
+  /* Subheading inside a long answer (Valentin round 4): same style as the
+   * starter page subheadings (Display, uppercase), so it stands out clearly
+   * between the 40px question and the 19px answer text. */
   .faq-item__subheading {
-    margin: 1.4em 0 4px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 400;
-    line-height: 1.4;
-    text-transform: lowercase;
+    margin: 1.3em 0 6px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 24px;
+    line-height: 1.1;
+    text-transform: uppercase;
   }
 
   /* Variant A (aside): readable measure, tag and topic in the right space. */
@@ -300,6 +301,11 @@ const isLong = blocks.length >= 3;
       flex-direction: row;
       align-items: center;
       margin: -4px 0 14px;
+    }
+
+    /* Between the 22px question and the 16px answer text. */
+    .faq-item__subheading {
+      font-size: 18px;
     }
 
     .faq-item__answer,

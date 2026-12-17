@@ -109,7 +109,7 @@ Only the squeeze part: put `-ss <start> -t <length>` before `-i` (whole clip is 
 All: muted, playsinline, no audio track, sources attach ~300 px before the frame is in view, fixed 4:3 frame (no layout shift, heights measured equal before/after play), reduced motion = poster with a 44 px play button (nothing loads until it is pressed). Checked with a recorded dummy WebM: A plays once on hover and on tap (390) and returns to the photo; B loops in view and pauses outside; C maps scroll to time (1.84 → 2.75 s over 600 px); no horizontal overflow at 390. Real seeking for C could not be tested here (the test server has no range requests; GitHub Pages has).
 
 ## FAQ polish round 4 (variants for Valentin, 2026-12-17)
-Answer structure is live (Valentin's wording split only, verified word for word): paragraphs at blank lines, `### ` lines are small mono subheadings (src/lib/answerBlocks.ts, same label style as the flour table groups). Split: Was brauche ich am Anfang (with the 4 subheadings as given), Mein Brot geht im Ofen kaum auf, Der Teig klebt am Gärkorb fest, Mein Gärkorb ist eigentlich zu klein, Woher bekomme ich einen Starter, Wie oft backe ich, Discard. Answers of up to 4 sentences stay one paragraph. QA Q26 added.
+Answer structure is live (Valentin's wording split only, verified word for word): paragraphs at blank lines, `### ` lines are subheadings (src/lib/answerBlocks.ts). Valentin round 4: subheadings bigger and heavier, now the starter page subheading style (Display 900, uppercase, 24px; 18px on mobile, below the 22px questions). Split: Was brauche ich am Anfang (with the 4 subheadings as given), Mein Brot geht im Ofen kaum auf, Der Teig klebt am Gärkorb fest, Mein Gärkorb ist eigentlich zu klein, Woher bekomme ich einen Starter, Wie oft backe ich, Discard. Answers of up to 4 sentences stay one paragraph. QA Q26 added.
 
 Pick one each (screenshots in .shots/r4-variants/, `<page>-<1512|1280|390>-<a|b|c>.jpg`):
 - /test/faq-layout/ (answer width; FaqItem prop `answerLayout`, live site unchanged):
@@ -117,7 +117,7 @@ Pick one each (screenshots in .shots/r4-variants/, `<page>-<1512|1280|390>-<a|b|
   - B Zwei Spalten: long answers (3+ blocks) in two columns from 1100 px, short answers stay one column at 60ch.
   - C Volle Breite: full content width at 22 px; lines run to ~120 characters at 1512, too long to read comfortably.
   - **Recommendation: A.** Keeps a readable measure on every width and fills the empty right side with useful information. One question: the tag then shows twice in an open item (left in the question row, right next to the answer); I would keep only "aus: ‹topic›" on the right.
-- /test/flour-table/ (FlourSheet = A, FlourCards = B; live FAQ keeps the current table):
+- /test/flour-table/: DECIDED by Valentin ("Mehle auch in einer Tabelle im Stückliste-Stil"): variant A is live as FlourTable.astro; variant B and the test page are removed.
   - A Eine Tabelle: mm paper, black header bar, Mehl (Herkunft small below) · Eiweiß · Besonderheit · Wofür, group rows, rules only between groups; at 390 each row becomes a block with labelled lines.
   - B Karten: one square card per flour in a 4-column grid (1 column at 390), Eiweiß large.
   - **Recommendation: A.** The Eiweiß values stand in one column and can be compared at a glance, which is the point of the list (Valentin's first rule: the baking strength is in the protein). The cards look tidy but spread the values over rows and leave gaps where a group has one flour.

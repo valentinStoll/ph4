@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-17. Gesamt: **1373 Texte**, davon **310 fertig**, **967 Entwurf**, **96 TODO(valentin)**.
+Stand: 2026-12-17. Gesamt: **1374 Texte**, davon **311 fertig**, **967 Entwurf**, **96 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -96,7 +96,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-136 Texte: 49 fertig, 86 Entwurf, 1 TODO(valentin).
+137 Texte: 50 fertig, 86 Entwurf, 1 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -207,7 +207,8 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Mehl | fertig |
 | Was ich gelernt habe · Thema „Mehl“ · Frage · general.md › entries[18].question | Welche Mehle verwende ich? | Entwurf |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › intro | Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g. | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml · Spaltenköpfe · FlourTable.astro | Mehl / Herkunft / Eiweiß / Besonderheit / Wofür | fertig |
+| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml · Kopfleiste · FlourTable.astro | Mehle / werte pro 100 g | fertig |
+| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml · Spaltenköpfe (Herkunft klein unter dem Mehl) · FlourTable.astro | Mehl / Eiweiß / Besonderheit / Wofür | fertig |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[0].heading | Helle Weizenmehle | Entwurf |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[0].flours[0] (Ballaststoffe nicht angezeigt) | T55 / T550 (Tarwebloem T55/505) / Molen de Windotter / 14,1 g / mit Weizengluten aufgestärkt, stärkstes Mehl / Ciabatta, Focaccia, Toast, Teige mit 75–85 % Wasser | Entwurf |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[0].flours[1] (Ballaststoffe nicht angezeigt) | T65 (Franse Tarwebloem T65) / Molen de Windotter / 11,1 g / mit Malz und Enzym, bräunt gut, kräftiger Geschmack / Baguette, Landbrot, Standardbrot (68–75 % Wasser) | Entwurf |

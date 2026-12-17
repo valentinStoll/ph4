@@ -367,9 +367,10 @@ for (const topic of TOPICS) {
       const fl = `${at} · Mehltabelle · flours.yaml`;
       const st = flours.draft ? E : F;
       row(`${fl} › intro`, flours.intro, st);
+      row(`${fl} · Kopfleiste · FlourTable.astro`, 'Mehle / werte pro 100 g', F);
       row(
-        `${fl} · Spaltenköpfe · FlourTable.astro`,
-        'Mehl / Herkunft / Eiweiß / Besonderheit / Wofür',
+        `${fl} · Spaltenköpfe (Herkunft klein unter dem Mehl) · FlourTable.astro`,
+        'Mehl / Eiweiß / Besonderheit / Wofür',
         F,
       );
       flours.groups.forEach((group, g) => {

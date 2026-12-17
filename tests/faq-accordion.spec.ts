@@ -61,36 +61,34 @@ test.describe('home lessons', () => {
     ).toHaveText('ging schief');
   });
 
-  test('flour question opens a table (desktop) or stacked blocks (mobile)', async ({
+  test('flour question opens the Stückliste-style table, stacked rows on mobile', async ({
     page,
   }, testInfo) => {
     const item = page.locator('.home-lessons__item', { hasText: 'Welche Mehle verwende ich?' });
     await item.locator('summary').click();
-    await expect(item.locator('.flour-table__intro')).toContainText('pro 100 g');
-    await expect(item.locator('.flour-table__rules p')).toHaveCount(3);
+    await expect(item.locator('.flour-sheet__intro')).toContainText('pro 100 g');
+    await expect(item.locator('.flour-sheet__rules p')).toHaveCount(3);
     await expect(item).not.toContainText(/(^|[^\d,])13\sg/); // rye fibre value, hidden
     await expect(item).not.toContainText('keine Angabe');
-    const table = item.locator('.flour-table__table');
-    const stacked = item.locator('.flour-table__stacked');
+    // Stückliste language: black header bar on millimetre paper.
+    await expect(item.locator('.flour-sheet.mm-paper .flour-sheet__head')).toHaveCSS(
+      'background-color',
+      'rgb(17, 17, 17)',
+    );
+    const table = item.locator('.flour-sheet__table');
+    await expect(table.locator('.flour-sheet__row')).toHaveCount(10);
+    await expect(table.locator('.flour-sheet__group-row')).toHaveText([
+      'Helle Weizenmehle',
+      'Dunkleres Weizenmehl',
+      'Vollkornmehle',
+    ]);
+    const header = table.locator('.flour-sheet__columns');
     if (isMobileProject(testInfo.project.name)) {
-      await expect(table).toBeHidden();
-      await expect(stacked.locator('.flour-table__card')).toHaveCount(10);
+      // Rows become blocks; the column header is not needed.
+      await expect(header).toBeHidden();
     } else {
-      await expect(stacked).toBeHidden();
-      await expect(table.locator('tbody tr:not(.flour-table__group-row)')).toHaveCount(10);
       // Ballaststoffe are kept in the data but never shown (Valentin: not reliable).
-      await expect(table.locator('thead th')).toHaveText([
-        'Mehl',
-        'Herkunft',
-        'Eiweiß',
-        'Besonderheit',
-        'Wofür',
-      ]);
-      await expect(table.locator('.flour-table__group')).toHaveText([
-        'Helle Weizenmehle',
-        'Dunkleres Weizenmehl',
-        'Vollkornmehle',
-      ]);
+      await expect(header.locator('th')).toHaveText(['Mehl', 'Eiweiß', 'Besonderheit', 'Wofür']);
     }
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
