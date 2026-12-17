@@ -1425,7 +1425,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-01-weizenbrot.md | vorformen, 20 min ruhen, straff formen, naht oben in den gärkorb · 40 min | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-01-weizenbrot.md | abgedeckt in den kühlschrank · 12–14 h | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 9 · pdf/[sheet].astro aus br-01-weizenbrot.md | tag 2 | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-01-weizenbrot.md | topf 50 min auf 250 °C · kalt stürzen, einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-01-weizenbrot.md | topf 50 min auf 250 °C · kalt stürzen, 1 cm einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-01-weizenbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-01-weizenbrot.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-01-weizenbrot.md | – Valentin, 12/26 | fertig |
@@ -1451,7 +1451,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-02-vollkornbrot.md | vorformen, 20 min ruhen, straff formen, naht oben in den gärkorb · 40 min | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-02-vollkornbrot.md | abgedeckt in den kühlschrank · 12–14 h | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 9 · pdf/[sheet].astro aus br-02-vollkornbrot.md | tag 2 | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-02-vollkornbrot.md | topf 50 min auf 250 °C · kalt stürzen, einschneiden · 20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-02-vollkornbrot.md | topf 50 min auf 250 °C · kalt stürzen, 1 cm einschneiden · 20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-02-vollkornbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-02-vollkornbrot.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-02-vollkornbrot.md | – Valentin, 12/26 | fertig |
@@ -1476,7 +1476,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | vorformen, 20 min ruhen, straff formen, naht oben in den gärkorb · 40 min | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | abgedeckt in den kühlschrank · 12–14 h | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 9 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | tag 2 | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | topf 50 min auf 250 °C · kalt stürzen, einschneiden · 15–20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C, letzte 10 min ohne topf aufs rost | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | topf 50 min auf 250 °C · kalt stürzen, 1 cm einschneiden · 15–20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C, letzte 10 min ohne topf aufs rost | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-03-roggenmischbrot.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-03-roggenmischbrot.md | – Valentin, 12/26 | fertig |
@@ -1505,7 +1505,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-04-saatenbrot.md | vorformen, 20 min ruhen, straff formen, naht oben in den gärkorb (max. 2/3 voll) · 40 min | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-04-saatenbrot.md | abgedeckt in den kühlschrank · 12–14 h | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 10 · pdf/[sheet].astro aus br-04-saatenbrot.md | tag 2 | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-04-saatenbrot.md | topf 50 min auf 250 °C · kalt stürzen, einschneiden · 20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-04-saatenbrot.md | topf 50 min auf 250 °C · kalt stürzen, 1 cm einschneiden · 20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 11 (aus Arbeitsgang 110) · pdf/[sheet].astro aus br-04-saatenbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-04-saatenbrot.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-04-saatenbrot.md | – Valentin, 12/26 | fertig |

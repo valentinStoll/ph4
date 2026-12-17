@@ -2,7 +2,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
+import YAML from 'yaml';
 import { HOME_INTRO } from '../src/content/site';
+import { sheetLineText } from '../src/lib/pdfLines';
 
 // Round 5 (Valentin's fixed list): one block per describe.
 
@@ -306,5 +308,29 @@ test.describe('7. design', () => {
       return image;
     });
     expect(wipe).toBe('none');
+  });
+});
+
+test.describe('8. leftovers', () => {
+  test('every sheet line keeps the temperatures, depths and lid times of its step', ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
+    const squash = (text: string) => text.toLowerCase().replace(/\s/g, '');
+    let checked = 0;
+    for (const file of readdirSync('src/content/recipes').filter((name) => name.endsWith('.md'))) {
+      const data = YAML.parse(
+        readFileSync(`src/content/recipes/${file}`, 'utf8').split(/^---$/m)[1],
+      );
+      for (const plan of data.plans)
+        for (const step of plan.steps) {
+          const line = squash(sheetLineText(step));
+          const facts = [
+            ...step.text.matchAll(/\d+(?:–\d+)? ?(?:°C|cm)|\d+(?:–\d+)? min (?:mit|ohne) Deckel/g),
+          ].map(([fact]) => squash(fact));
+          for (const fact of facts)
+            expect(line, `${file} ${plan.id}: ${step.text}`).toContain(fact);
+          checked += facts.length;
+        }
+    }
+    expect(checked).toBeGreaterThan(20);
   });
 });

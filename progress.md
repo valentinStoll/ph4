@@ -71,7 +71,7 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
   ```
   Then `npm run build`; the popup picks the files up automatically (OriginVideo.astro).
 - [x] 7. Design: home wordmark with a barely visible white worn-print texture clipped to the letters (public/assets/wear-fine.png from scripts/make-wear-texture.mjs); /test/texture/ shows A flat (live) · B fein · C kräftig on the starter CTA, a pressed toggle and a still frame of the page wipe; nothing applied until Valentin picks. Shots .shots/final/b7-home-*.jpg, b7-test-texture-*.jpg.
-- [ ] 8. Leftovers
+- [x] 8. Leftovers: sheet lines are never cut at a comma (B-092 rule, tests/bugs-j.spec.ts); checked every step against its sheet line, restored the scoring depth "1 cm" in the bake lines (BR-01…BR-04) and "ca. 4 h ab starter" in the baguette Stockgare; new test: every °C, cm and lid time of a step is on its sheet line (tests/round5.spec.ts). tools/photo_look.py was already committed (711ab36).
 - [ ] 9. Home structure (Valentin decided, added 2026-12-17): intro = wordmark + lead + loaf, no button; then "Erst der Starter" section (sentence, jar with stage rows, the only starter button "So füttere ich ihn"); Rezepte; Mehl-Übersicht; FAQ "Was ich gelernt habe"; "Über pH4" with the second intro paragraph. Loaf note "damit dein brot genauso aufgeht". Jar: rubber-band note removed, mono scale labels "start" / "×2" (also /starter/).
 - [ ] 10. FAQ only on home: no recipe FAQ or hint section; recipe-only questions moved to the general FAQ (draft); sidebar button "? | WAS ICH GELERNT HABE →" (after the Arbeitsplan closing line on mobile).
 - [ ] 11. Recipe subtitles (final, also meta description)
@@ -86,6 +86,7 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [ ] 20. Legal: no Impressum; short /datenschutz page linked in the footer (GitHub Pages hosting with IP logs, no cookies, no tracking, local fonts; Verantwortlich Valentin Stoll, e-mail TODO(valentin)).
 
 Assumptions (round 5):
+- Block 8: the sheet bake line says "kalt stürzen, 1 cm einschneiden" without "leicht bemehlen": with it the BR-04 overnight sheets at 0,5×/1,5×/2× (with the bake-time hint) no longer fit one A4 page. The light dusting stays in the step text on the page. The BR-03 "30–60 min kürzer als beim Weizenbrot" is a comparison, not an instruction, and stays off the sheet.
 - Block 7: the texture is generated (seeded white specks and a few short scratches on transparent PNG, 512 px tile at 256 px), not a photo scan; only the letters get it (background-clip: text), forced colours show plain text. The page wipe variants are shown as a still panel; the halftone edges of the wipe are not part of the preview.
 - Block 6: BR-02 crumb crop keeps the whole slice with margin and part of the hand below (same framing as the BR-01 crumb after "zu sehr gecroppt"); live without the look until photo_look.py runs. The old krume.jpg stays in src/assets/photos (unused by BR-02 now).
 - Block 6: the popup is 168 px wide, portrait like the recording, under the name; the video loops while it is open and pauses when it closes; reduced motion shows the poster, a tap plays it once. The producer → video mapping is data (flours.yaml › originVideos). No poster could be extracted here, so the popup shows a framed "video folgt" until the files exist.
