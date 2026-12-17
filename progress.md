@@ -44,12 +44,15 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 medium → stop criterion met; batches 1–8 committed. Open: B-005, B-015 (low), plus "needs Valentin" rows. 5.3b only if usage is left.
 
 ## Where to continue
-**Stopped 2026-12-17 ~01:00 (paused until 01:50 Europe/Berlin), during QA round 1.** Round 3 batches F, G, H, I, J and docs/TEXTE.md are committed (last commit c197f1d); B-076…B-092 fixed. The shell also failed with "fork failed: resource temporarily unavailable" (probably leftover Chromium processes from the critics), so the last notes were written with the file tool and are NOT committed yet: docs/qa/round-1-1512.md, this section.
+**Paused 2026-12-17 on Valentin's request (stop at a clean point and wait).** Round 3 batches F–J and docs/TEXTE.md are committed; B-076…B-092 fixed. QA round 1 results so far are committed in docs/qa/:
+- 1512×860: all four cells done (home+starter, published, drafts, PDF/404/legal) → docs/qa/round-1-1512.md
+- 1280×800: home+starter, published, drafts done → docs/qa/round-1-1280.md
+Critics run at most three at a time, one browser each, closed after use (an earlier run hit the process limit: "fork failed").
 Resume in this order:
-1. Check `df -h ~` (disk rule) and that the shell works; commit docs/qa/ + progress.md.
-2. QA round 1, wave 1 (1512): re-run the draft-recipe cell (BR-03, BR-04, BR-06, BR-07, BR-08) with a fresh critic; the other three 1512 cells are done (fails in docs/qa/round-1-1512.md).
-3. Waves 2 (1280×800) and 3 (390×844): four fresh critics each (home+starter, published recipes, draft recipes, PDF/404/legal), same prompt as wave 1, screenshots under .shots/qa-1/<viewport>/<group>/ as JPEG.
-4. Write the full matrix into BUGS.md ("QA matrix" section: rows Q1–Q24, columns route × viewport) and add every fail as a B-row; fix in batches (builder → verify → commit), then re-run the failing cells with fresh critics until all pass.
+1. `df -h ~` (disk rule; keep only the current and previous .shots round — .shots/qa-1 is the current round, batch-j the previous).
+2. Remaining QA round 1 cells, each with a fresh verifier critic (same prompt as the committed cells): 1280 PDF/404/legal; then 390×844 home+starter, published, drafts, PDF/404/legal. Save each result to docs/qa/round-1-<viewport>.md.
+3. Write the full matrix into BUGS.md ("QA matrix": rows Q1–Q24, columns route × viewport) and add every fail as a B-row (dedupe across viewports). Most important so far (medium): schedule chips covering the oven segment/ticks; bake hint pushes the doneness arrow off its step; "0 g" rows on BR-06/07/08; invented oven times in schedules (BR-05/06/07/08); BR-05 Dinkel variant "0 g TODO"; visible "Entwurf: " prefixes (BR-01 same-day, starter); starter jar "4–6 h"; rules above headings (starter, legal); button placement/nowrap (starter back link, 404, toggles); general FAQ questions still on BR-03/BR-04.
+4. Fix in batches (builder → verify → commit), re-run failing cells with fresh critics until all pass.
 5. Then 5.1 → 5.4 again (refresh REPORT.md, incl. drafts, TEXTE.md, round 3).
 
 ## Valentin feedback round 3 (2026-12-17)
