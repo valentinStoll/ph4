@@ -208,3 +208,27 @@ test.describe('4. flour overview on home', () => {
     await expect(page.locator('#mehl-uebersicht')).toBeInViewport();
   });
 });
+
+test.describe('5. FAQ', () => {
+  test('flour group headings use the equipment subheading style', async ({ page }) => {
+    await open(page, '');
+    const style = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((element) => {
+          const css = getComputedStyle(element);
+          return [css.fontFamily, css.fontSize, css.fontWeight, css.textTransform].join('|');
+        });
+    expect(await style('.flour-sheet__group-row th')).toBe(await style('.faq-item__subheading'));
+  });
+
+  test('FAQ stays grouped by topic with tags, answer-width variants stay on the test page', async ({
+    page,
+  }) => {
+    await open(page, '');
+    expect(await page.locator('.home-lessons .faq-item__tag').count()).toBeGreaterThan(0);
+    const response = await page.goto(`${basePath()}test/faq-layout/`);
+    expect(response?.status()).toBe(200);
+  });
+});

@@ -131,15 +131,18 @@ const titleId = `${idPrefix}-title`;
     white-space: nowrap;
   }
 
-  /* Group header row: mono label with an ink rule above (the only rules). */
+  /* Group header row with an ink rule above (the only rules). Round 5: the
+   * same style as the equipment subheadings (FaqItem .faq-item__subheading:
+   * Display, uppercase, 24px, 18px on mobile). */
   .flour-sheet__group-row th {
-    padding: 14px 12px 4px;
+    padding: 18px 12px 6px;
     border-top: var(--rule) solid var(--ink);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 400;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.1;
     text-align: left;
-    text-transform: lowercase;
+    text-transform: uppercase;
   }
 
   .flour-sheet__row > * {
@@ -203,6 +206,10 @@ const titleId = `${idPrefix}-title`;
 
     .flour-sheet__columns {
       display: none;
+    }
+
+    .flour-sheet__group-row th {
+      font-size: 18px;
     }
 
     .flour-sheet__table,
