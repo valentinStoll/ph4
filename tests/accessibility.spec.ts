@@ -133,12 +133,19 @@ test('text contrast is at least AA on concrete and paper', async ({ page }) => {
         if (rects.length === 0 || (rects[0].width <= 1 && rects[0].height <= 1)) continue;
         if (element.closest('[data-reveal-ghost]') && element.classList.contains('reveal__ghost'))
           continue;
-        const color = parse(style.color);
+        // Text filled by its own background (background-clip: text, the
+        // worn-print wordmark): the fill is the text colour, the backdrop
+        // starts at the parent.
+        const clippedFill = style.backgroundClip === 'text';
+        const color = parse(clippedFill ? style.backgroundColor : style.color);
         if (!color) continue;
         const size = parseFloat(style.fontSize);
         const bold = Number(style.fontWeight) >= 700;
         const large = size >= 24 || (bold && size >= 18.66);
-        const value = ratio(color.slice(0, 3), backdrop(element));
+        const value = ratio(
+          color.slice(0, 3),
+          backdrop(clippedFill ? element.parentElement! : element),
+        );
         if (value < (large ? 3 : 4.5)) {
           out.push(
             `${value.toFixed(2)} ${style.color} ${size}px "${text.slice(0, 30)}" in ${element.className || element.tagName}`,

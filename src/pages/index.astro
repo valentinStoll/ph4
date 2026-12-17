@@ -171,6 +171,27 @@ const starterHref = withBase('/starter/');
     text-transform: uppercase;
   }
 
+  /* Worn print (Valentin round 5): a barely visible white speck texture on
+   * the letters only. The texture is clipped to the glyphs of the sharp text
+   * layer, so the concrete around them stays clean (public/assets/wear-fine.png,
+   * scripts/make-wear-texture.mjs). Forced colours: plain text. */
+  .home :global(.home-wordmark .reveal__sharp) {
+    background-color: var(--ink);
+    background-image: url('/assets/wear-fine.png');
+    background-size: 256px 256px;
+    background-repeat: repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    .home :global(.home-wordmark .reveal__sharp) {
+      background: none;
+      color: CanvasText;
+    }
+  }
+
   /* Starter (desktop). */
   .home-starter {
     padding-bottom: var(--space-2xl);

@@ -70,7 +70,7 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
   ffmpeg -i "$IN" -frames:v 1 -vf "scale=336:-2" -y public/media/muehle-windotter-poster.jpg
   ```
   Then `npm run build`; the popup picks the files up automatically (OriginVideo.astro).
-- [ ] 7. Design (wordmark texture, /test/texture/)
+- [x] 7. Design: home wordmark with a barely visible white worn-print texture clipped to the letters (public/assets/wear-fine.png from scripts/make-wear-texture.mjs); /test/texture/ shows A flat (live) · B fein · C kräftig on the starter CTA, a pressed toggle and a still frame of the page wipe; nothing applied until Valentin picks. Shots .shots/final/b7-home-*.jpg, b7-test-texture-*.jpg.
 - [ ] 8. Leftovers
 - [ ] 9. Home structure (Valentin decided, added 2026-12-17): intro = wordmark + lead + loaf, no button; then "Erst der Starter" section (sentence, jar with stage rows, the only starter button "So füttere ich ihn"); Rezepte; Mehl-Übersicht; FAQ "Was ich gelernt habe"; "Über pH4" with the second intro paragraph. Loaf note "damit dein brot genauso aufgeht". Jar: rubber-band note removed, mono scale labels "start" / "×2" (also /starter/).
 - [ ] 10. FAQ only on home: no recipe FAQ or hint section; recipe-only questions moved to the general FAQ (draft); sidebar button "? | WAS ICH GELERNT HABE →" (after the Arbeitsplan closing line on mobile).
@@ -79,8 +79,14 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [ ] 13. Starter row tag "ST-00 →" in every Stückliste
 - [ ] 14. Saatenbrot seed crust step + "1 Handvoll · Leinsamen für die Kruste" (not scaled)
 - [ ] 15. PDF: short lines (Stückliste, steps per daypart, one tip), nothing cut; sentence next to the preview unchanged
+- [ ] 16. Variant names (correction, the working titles are replaced): Weizenbrot Pain de Campagne · Weißbrot · Landbrot; Vollkornbrot Hell · Dunkel (Basis axis); Roggenmischbrot Mischbrot · Bauernbrot. Everywhere (buttons, overview, PDF).
+- [ ] 17. Starter times everywhere exactly 1:1:1 → 3–6 h, 1:3:3 → 8–12 h, 1:5:5 → 10–16 h; once in FAQ and Merkhilfe "im Sommer schneller, im Winter langsamer"; grep for other time values, list in REPORT.md.
+- [ ] 18. FAQ: drop "oder schreib mir"; Klopftest and Klebeband am Glas as FAQ entries, removed as recipe margin notes.
+- [ ] 19. Recipe margin notes exactly as given (all recipes: autolyse, salz, gärkorb where a basket is used; per recipe BR-02 dinkel variant, BR-03, BR-04, BR-05 only if not in the steps, BR-06, BR-07 ×2, BR-08); all other recipe margin notes removed; steps unchanged.
+- [ ] 20. Legal: no Impressum; short /datenschutz page linked in the footer (GitHub Pages hosting with IP logs, no cookies, no tracking, local fonts; Verantwortlich Valentin Stoll, e-mail TODO(valentin)).
 
 Assumptions (round 5):
+- Block 7: the texture is generated (seeded white specks and a few short scratches on transparent PNG, 512 px tile at 256 px), not a photo scan; only the letters get it (background-clip: text), forced colours show plain text. The page wipe variants are shown as a still panel; the halftone edges of the wipe are not part of the preview.
 - Block 6: BR-02 crumb crop keeps the whole slice with margin and part of the hand below (same framing as the BR-01 crumb after "zu sehr gecroppt"); live without the look until photo_look.py runs. The old krume.jpg stays in src/assets/photos (unused by BR-02 now).
 - Block 6: the popup is 168 px wide, portrait like the recording, under the name; the video loops while it is open and pauses when it closes; reduced motion shows the poster, a tap plays it once. The producer → video mapping is data (flours.yaml › originVideos). No poster could be extracted here, so the popup shows a framed "video folgt" until the files exist.
 - Block 4: taste lines are shortened from "Im Vergleich zur Basis" (only taste, crust and crumb, no dough handling). The base variant reads "basis". The toast whole-grain variants have no comparison line in the files: "TODO(valentin): geschmack im Vergleich zu Hell". Only recipes with more than one flour variant are listed; untested variants carry the same "noch nicht gebacken" tag.

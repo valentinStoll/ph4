@@ -1,0 +1,149 @@
+---
+// Internal page (Valentin round 5, block 7): texture variants for the blue
+// surfaces (starter call to action, pressed toggle, page wipe). Not linked,
+// noindex, out of the sitemap, stripped from the deploy. The live site keeps
+// the flat blue until Valentin picks one. Textures: public/assets/wear-*.png
+// (scripts/make-wear-texture.mjs); "fein" is the one on the home wordmark.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StarterButton from '../../components/StarterButton.astro';
+import { withBase } from '../../lib/url';
+
+const variants = [
+  {
+    id: 'flat',
+    label: 'A · Wie jetzt',
+    note: 'Flaches Blau ohne Struktur.',
+  },
+  {
+    id: 'fine',
+    label: 'B · Fein',
+    note: 'Dieselbe Abnutzung wie auf dem pH4-Schriftzug, kleine weiße Punkte und kaum sichtbar.',
+  },
+  {
+    id: 'coarse',
+    label: 'C · Kräftig',
+    note: 'Gröbere Punkte und mehr Kratzer, wie ein oft benutzter Stempel.',
+  },
+] as const;
+const starterHref = withBase('/starter/');
+---
+
+<BaseLayout
+  title="Textur"
+  description="Interne Prüfseite für Texturen auf den blauen Flächen."
+  noindex
+>
+  <div class="page check">
+    <h1 class="t-display check__title">Textur</h1>
+    <p class="t-mono">interne prüfseite · drei varianten für die blauen flächen</p>
+    {variants.map((variant) => (
+      <section
+        class:list={['check__variant', `texture--${variant.id}`]}
+        aria-labelledby={`variante-${variant.id}`}
+        data-texture-variant={variant.id}
+      >
+        <h2 id={`variante-${variant.id}`} class="check__variant-title">
+          {variant.label}
+        </h2>
+        <p class="check__note">{variant.note}</p>
+        <div class="texture__row">
+          <StarterButton variant="cta" code="ST-00" href={starterHref}>
+            Zuerst: Starter füttern
+          </StarterButton>
+          <span class="texture__toggle" aria-hidden="true">
+            Über Nacht
+          </span>
+        </div>
+        <p class="t-mono texture__label">seitenwechsel (standbild)</p>
+        <div class="texture__wipe" aria-hidden="true" />
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .check {
+    padding-bottom: var(--space-xl);
+  }
+
+  .check__title {
+    margin: 40px 0 8px;
+  }
+
+  .check__variant {
+    margin-top: var(--space-xl);
+  }
+
+  .check__variant-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .check__note {
+    max-width: 70ch;
+    margin: 10px 0 20px;
+  }
+
+  .texture__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m);
+  }
+
+  /* Same look as a pressed recipe toggle (RecipeToggles). */
+  .texture__toggle {
+    display: inline-block;
+    padding: 12px 16px;
+    border: var(--rule) solid var(--ink);
+    background-color: var(--accent);
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .texture__label {
+    margin: var(--space-m) 0 8px;
+  }
+
+  /* Still frame of the page wipe panel (styles/transition.css). */
+  .texture__wipe {
+    height: 220px;
+    background-color: var(--accent);
+  }
+
+  /* Texture layers over the flat accent. */
+  .texture--fine :global(.starter-button--cta),
+  .texture--fine .texture__toggle,
+  .texture--fine .texture__wipe {
+    background-image: url('/assets/wear-fine.png');
+    background-size: 256px 256px;
+  }
+
+  .texture--coarse :global(.starter-button--cta),
+  .texture--coarse .texture__toggle,
+  .texture--coarse .texture__wipe {
+    background-image: url('/assets/wear-coarse.png');
+    background-size: 256px 256px;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .check__variant {
+      margin-top: var(--space-l);
+    }
+
+    .check__variant-title {
+      font-size: 28px;
+    }
+
+    .texture__wipe {
+      height: 160px;
+    }
+  }
+</style>

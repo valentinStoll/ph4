@@ -280,3 +280,31 @@ test.describe('6. media', () => {
     );
   });
 });
+
+test.describe('7. design', () => {
+  test('the wordmark letters carry the worn-print texture', async ({ page }) => {
+    await open(page, '');
+    const sharp = page.locator('.home-wordmark .reveal__sharp');
+    const css = await sharp.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { image: style.backgroundImage, clip: style.backgroundClip };
+    });
+    expect(css.image).toContain('wear-fine');
+    expect(css.clip).toBe('text');
+  });
+
+  test('blue buttons and the wipe stay flat; variants live on /test/texture/', async ({ page }) => {
+    await open(page, 'test/texture/');
+    await expect(page.locator('[data-texture-variant]')).toHaveCount(3);
+    await open(page, 'starter/');
+    const wipe = await page.evaluate(() => {
+      const probe = document.createElement('div');
+      probe.className = 'page-wipe';
+      document.body.append(probe);
+      const image = getComputedStyle(probe).backgroundImage;
+      probe.remove();
+      return image;
+    });
+    expect(wipe).toBe('none');
+  });
+});
