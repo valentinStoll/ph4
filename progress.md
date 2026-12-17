@@ -78,7 +78,13 @@ Photos (done, commit c22ef3b). Contact sheet: .shots/media/contact-sheet.jpg (ca
 - BR-01 detail = IMG_1226, 4:3 around the whole slice with the cut loaf below (Valentin asked for the whole bread, not a close crop), 1600×1200.
 - Starter page = IMG_1190, square crop around the jar (a 4:3 landscape crop would cut the jar), 1400×1400, framed DetailPhoto below the Fütterung block, alt text and caption as given.
 - rund.jpg and krume.jpg stay in src/assets/photos (krume.jpg is still BR-02's crumb).
-- Look: tools/photo_look.py cannot run here (no PIL, and its modules grade.py / grade2.py are not in the repo). tools/photo_look.mjs is a Node/sharp port of its formula; the missing helpers are reconstructed from their names and arguments (see the file header). Tuned to match the existing photos (milder levels, little white balance; a stronger balance turned the white table mint). Question for Valentin: if you still have grade.py/grade2.py, add them to tools/ and I re-render the three photos with the original script.
+- Look: Valentin replaced tools/photo_look.py with the original standalone script (numpy + Pillow only). It cannot run in this sandbox: neither package is installed and pip cannot reach PyPI (the proxy certificate is rejected, OSStatus -26276). The live photos were made with a Node approximation (removed now, nothing else used it). **To do for Valentin** (crops are prepared at full resolution in .shots/media/crops/, same boxes as the live photos; needs `python3 -m pip install numpy pillow` once):
+  ```sh
+  python3 tools/photo_look.py .shots/media/crops/weizenbrot.jpg src/assets/photos/weizenbrot.jpg --width 2000
+  python3 tools/photo_look.py .shots/media/crops/weizenbrot-krume.jpg src/assets/photos/weizenbrot-krume.jpg --width 1600
+  python3 tools/photo_look.py .shots/media/crops/starter-glas.jpg src/assets/photos/starter-glas.jpg --width 1400
+  ```
+  Then `npm run build`; BR-01's first-screen regression baselines need an update (`npx playwright test tests/regression.spec.ts -g "first screen baseline" --update-snapshots`).
 - Missing JPGs were first only HEIC; HEIC decoding fails in the sandbox (black frames), Valentin converted them with sips.
 
 Video (variants built, the file itself still needs Valentin): IMG_1234.mov is 4.9 s, HEVC 3840×2160 with an audio track. There is no ffmpeg here, and AVFoundation decoding hangs in the sandbox, so the web files are not made yet. Run these in the repo root (ffmpeg rotates the iPhone clip upright on its own; crop is a centred 4:3; the look is approximated with eq/colorbalance at the same 60 % strength; no grain in video, it costs too much bitrate):
@@ -92,8 +98,8 @@ ffmpeg -i incoming/IMG_1234.mov -an -vf "$LOOK" -c:v libvpx-vp9 -b:v 0 -crf 38 -
 # C: scroll scrubbing needs a keyframe on every frame (bigger file; if over 1.5 MB use -crf 30 or scale=640:480 in LOOK)
 ffmpeg -i incoming/IMG_1234.mov -an -vf "$LOOK" -c:v libx264 -preset slow -crf 28 -g 1 -movflags +faststart public/media/krume-federt-scrub.mp4
 # Poster: first frame, then the exact photo look
-ffmpeg -i incoming/IMG_1234.mov -frames:v 1 -vf "crop='min(iw,ih*4/3)':'min(ih,iw*3/4)',scale=1600:1200" -y public/media/poster-raw.jpg
-node tools/photo_look.mjs public/media/poster-raw.jpg public/media/krume-federt-poster.jpg 0 0 1600 1200 800 && rm public/media/poster-raw.jpg
+ffmpeg -i incoming/IMG_1234.mov -frames:v 1 -vf "crop='min(iw,ih*4/3)':'min(ih,iw*3/4)'" -y public/media/poster-raw.jpg
+python3 tools/photo_look.py public/media/poster-raw.jpg public/media/krume-federt-poster.jpg --width 800 && rm public/media/poster-raw.jpg
 ls -la public/media
 ```
 Only the squeeze part: put `-ss <start> -t <length>` before `-i` (whole clip is 4.9 s, inside the 3–6 s target). After that `npm run build`; /test/crumb-video/ picks the files up automatically (missing files = poster with "video folgt").
