@@ -367,7 +367,7 @@ for (const topic of TOPICS) {
       const fl = `${at} · Mehltabelle · flours.yaml`;
       const st = flours.draft ? E : F;
       row(`${fl} › intro`, flours.intro, st);
-      row(`${fl} · Kopfleiste · FlourTable.astro`, 'Mehle / werte pro 100 g', F);
+      row(`${fl} · Kopfleiste · FlourTable.astro`, 'Mehle', F);
       row(
         `${fl} · Spaltenköpfe (Herkunft klein unter dem Mehl) · FlourTable.astro`,
         'Mehl / Eiweiß / Besonderheit / Wofür',
@@ -454,7 +454,6 @@ if (starter.photo) {
 }
 row('Schriftfeld · objekt (nur Desktop) · starter.astro', `objekt / ${starter.title}`, F);
 row('Schriftfeld · blatt · starter.astro', `blatt / ${starter.code}`, F);
-row('Schriftfeld · mehl · st-00-starter.md › flour', `mehl / ${starter.flour.toLowerCase()}`, E);
 row('Hauptteil · Überschrift · starter.astro', 'So füttere ich ihn', F);
 starter.sections.forEach((section, i) => {
   row(
@@ -552,8 +551,16 @@ for (const { file, slug, data } of recipes) {
     st(data.loaf.basket),
   );
   data.plans.forEach((p) => {
-    row(`Schriftfeld · plan („${p.label}“) · ${file} › plans.${p.id}.label`, p.label, F);
-    row(`Schriftfeld · dauer („${p.label}“) · ${file} › plans.${p.id}.duration`, p.duration, E);
+    row(
+      `Schriftfeld · plan, nur Desktop („${p.label}“) · ${file} › plans.${p.id}.label`,
+      p.label,
+      F,
+    );
+    row(
+      `Schriftfeld · dauer, nur Desktop („${p.label}“) · ${file} › plans.${p.id}.duration`,
+      p.duration,
+      E,
+    );
   });
   const stand = /<dt[^>]*>stand<\/dt>\s*<dd[^>]*>([^<]*)</.exec(html)?.[1];
   row(
@@ -714,10 +721,10 @@ const legal = (file) => {
   const head = /title="([^"]+)" description="([^"]+)"/.exec(src);
   row(`Browser-Tab · ${file}`, `${head[1]} · pH4`, F);
   row(`Beschreibung · ${file}`, head[2], E);
-  const hero = /code="([^"]+)"\s+title="([^"]+)"\s+subtitle="([^"]+)"/.exec(src);
+  // Legal heroes have no subtitle (B-093).
+  const hero = /code="([^"]+)"\s+title="([^"]+)"/.exec(src);
   row(`Hero · Code · ${file}`, hero[1], F);
   row(`Hero · Titel · ${file}`, hero[2], F);
-  row(`Hero · Untertitel · ${file}`, hero[3], E);
   for (const m of src.matchAll(
     /<LegalSection id="[^"]+" title="([^"]+)">([\s\S]*?)<\/LegalSection>/g,
   )) {

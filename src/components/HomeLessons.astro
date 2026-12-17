@@ -64,6 +64,17 @@ const { topics, flours } = Astro.props;
     margin-top: var(--space-l);
   }
 
+  /* Rules only between questions: none directly under a topic heading and
+   * none closing a topic (no rule between topics, none above the footer
+   * rule; QA Q5, B-096). */
+  .home-lessons__topic :global(.home-lessons__item:first-of-type) {
+    border-top: 0;
+  }
+
+  .home-lessons__topic :global(.home-lessons__item:last-of-type) {
+    border-bottom: 0;
+  }
+
   /* Topic: Display, a step between the section heading (72px) and the
    * questions (40px). */
   .home-lessons__topic-heading {
@@ -80,8 +91,10 @@ const { topics, flours } = Astro.props;
       padding: 34px 0 36px;
     }
 
+    /* Clear gap before the first topic, so the 34px section heading and
+     * the 28px topic heading do not read as one heading (B-096). */
     .home-lessons :global(.home-lessons__heading) {
-      margin-bottom: 14px;
+      margin-bottom: 40px;
       font-size: 34px;
       line-height: 0.9;
     }
@@ -92,7 +105,7 @@ const { topics, flours } = Astro.props;
 
     /* Between the section heading (34px) and the questions (22px). */
     .home-lessons__topic-heading {
-      margin: 18px 0 6px;
+      margin: 0 0 6px;
       font-size: 28px;
     }
   }

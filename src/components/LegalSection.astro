@@ -21,11 +21,7 @@ const { title, id } = Astro.props;
 </section>
 
 <style>
-  .legal-section {
-    padding-top: var(--space-s);
-    border-top: var(--rule-thin) solid var(--ink);
-  }
-
+  /* No rule above the heading: the Display H2 already separates (B-093, QA Q5). */
   .legal-section__title {
     font-family: var(--font-display);
     font-weight: 900;

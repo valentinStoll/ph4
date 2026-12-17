@@ -64,7 +64,6 @@ const recipesHref = withBase('/#rezepte');
           fields={[
             { label: 'objekt', value: starter.title, object: true, hideOnMobile: true },
             { label: 'blatt', value: starter.code },
-            { label: 'mehl', value: starter.flour, lower: true },
           ]}
         />
       </aside>
@@ -82,13 +81,12 @@ const recipesHref = withBase('/#rezepte');
             </section>
           ))}
         </div>
+        <div class="starter-back">
+          <Button href={recipesHref} variant="frame" size="small" touchTarget>
+            Zu allen Rezepten
+          </Button>
+        </div>
       </section>
-    </div>
-
-    <div class="starter-back">
-      <Button href={recipesHref} variant="frame" size="small" touchTarget>
-        Zu allen Rezepten
-      </Button>
     </div>
   </div>
 </BaseLayout>
@@ -115,6 +113,7 @@ const recipesHref = withBase('/#rezepte');
     gap: 56px;
     align-items: start;
     margin-top: clamp(32px, 6vh, 64px);
+    padding-bottom: var(--space-xl);
   }
 
   .starter-aside {
@@ -123,14 +122,22 @@ const recipesHref = withBase('/#rezepte');
     gap: 20px;
   }
 
+  /* No rule under the heading and none after the last section: only rules
+   * between sections separate anything (QA Q5, B-095). */
   .starter-work__sections {
     margin-top: 18px;
-    border-top: var(--rule) solid var(--ink);
   }
 
   .starter-work__section {
     padding: 22px 0;
-    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  .starter-work__section + .starter-work__section {
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .starter-work__section:last-child {
+    padding-bottom: 0;
   }
 
   .starter-work__subheading {
@@ -152,8 +159,9 @@ const recipesHref = withBase('/#rezepte');
     margin-top: 0.7em;
   }
 
+  /* Back link in the text column, ~16px under the last section (B-094). */
   .starter-back {
-    padding: var(--space-xl) 0;
+    margin-top: 16px;
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {

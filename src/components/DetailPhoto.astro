@@ -74,6 +74,11 @@ const height = Math.round((width * ratioHeight) / ratioWidth);
     object-fit: cover;
   }
 
+  /* The figure frame already draws the edge; no inner border (B-099). */
+  .detail-photo :global(.photo-placeholder) {
+    border: 0;
+  }
+
   .detail-photo__caption {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);

@@ -139,6 +139,7 @@ test('360: the Schriftfeld keeps "ca." with its number', async ({ page }) => {
         Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)),
       ),
   );
-  expect(lines.length).toBeGreaterThan(0);
-  for (const count of lines) expect(count).toBe(1);
+  // B-100: at 360 (mobile) dauer is hidden (the hero meta shows it), so no
+  // "ca." value is visible any more; the glue check above still covers it.
+  expect(lines).toEqual([]);
 });

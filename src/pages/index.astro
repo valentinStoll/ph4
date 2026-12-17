@@ -239,11 +239,12 @@ const starterHref = withBase('/starter/');
       line-height: 1.45;
     }
 
-    /* Final-Mobil-Start "Zum Starter": 14px padding, 18px label, SPEC §2 item 4. */
+    /* Final-Mobil-Start "Zum Starter": 14px padding, 18px label, SPEC §4 item 4.
+     * 44px tall instead of SPEC's 40px: touch target (QA Q6, B-094). */
     .home-starter__compact :global(.home-starter__compact-button) {
       display: inline-flex;
       align-items: center;
-      height: 40px;
+      height: 44px;
       padding: 0 14px;
       font-size: 18px;
     }

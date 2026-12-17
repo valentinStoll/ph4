@@ -14,7 +14,8 @@ import Reveal from './Reveal.astro';
 interface Props {
   code: string;
   title: string;
-  subtitle: string;
+  /** Omitted where it would only restate the title (legal pages, B-093). */
+  subtitle?: string;
   titleId?: string;
   class?: string;
 }
@@ -32,7 +33,7 @@ const hasVisual = Astro.slots.has('visual');
     <Reveal as="h1" trigger="load" id={titleId} class="page-hero__name">
       {title}
     </Reveal>
-    <p class="page-hero__subtitle">{subtitle}</p>
+    {subtitle && <p class="page-hero__subtitle">{subtitle}</p>}
     <div class="page-hero__meta">
       <slot name="meta" />
     </div>

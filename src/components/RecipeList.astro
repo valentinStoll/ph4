@@ -12,7 +12,8 @@
  *   row's right edge when there is no room. CSS only.
  * - Mobile (≤767px): the row crossing the vertical centre of the viewport
  *   gets `data-active` (small IntersectionObserver script) and expands its
- *   photo below the name.
+ *   photo below the name. While a row has keyboard focus it is the active row
+ *   instead, and it is kept fully in view while the photos resize (B-097).
  *
  * The focus corners sit on the name, not on the whole row, so the global
  * link ::after corners are switched off for the row (src/styles/focus.css).
@@ -86,6 +87,8 @@ const { recipes } = Astro.props;
 
   /** Thin band around the vertical centre of the viewport. */
   const CENTRE_BAND = '-49% 0px -49% 0px';
+  /** Photo expand/collapse transition (0.35s) plus a margin. */
+  const RESIZE_SETTLE_MS = 450;
 
   /**
    * Marks the row at the viewport centre with `data-active` on mobile.
@@ -98,6 +101,9 @@ const { recipes } = Astro.props;
     const inBand = new Set<HTMLElement>();
     let observer: IntersectionObserver | undefined;
     let settleTimer: number | undefined;
+    /** Row with keyboard focus (focus-visible); it overrides the centre row. */
+    let focusedRow: HTMLElement | undefined;
+    let followFrame: number | undefined;
     /** All listeners register with this signal; cleanup aborts it. */
     const listeners = new AbortController();
     const { signal } = listeners;
@@ -108,6 +114,10 @@ const { recipes } = Astro.props;
 
     /** Of the rows in the band, the one closest to the viewport centre. */
     function pickActive() {
+      if (focusedRow) {
+        setActive(focusedRow);
+        return;
+      }
       const centre = window.innerHeight / 2;
       let closest: HTMLElement | undefined;
       let closestDistance = Infinity;
@@ -139,6 +149,49 @@ const { recipes } = Astro.props;
       pickActive();
     }
 
+    /**
+     * Keeps the focused row fully in view while the photos expand and
+     * collapse (the rows around it change height), frame by frame until the
+     * transition has settled. Scrolls only when the row leaves the viewport.
+     */
+    function followFocusedRow(row: HTMLElement) {
+      if (followFrame !== undefined) cancelAnimationFrame(followFrame);
+      const until = performance.now() + RESIZE_SETTLE_MS;
+      // Same clearance as the browser's own focus scrolling (html scroll-padding).
+      const rootStyle = getComputedStyle(document.documentElement);
+      const clearTop = parseFloat(rootStyle.scrollPaddingTop) || 0;
+      const clearBottom = parseFloat(rootStyle.scrollPaddingBottom) || 0;
+      const step = () => {
+        if (focusedRow !== row) {
+          followFrame = undefined;
+          return;
+        }
+        const { top, bottom } = row.getBoundingClientRect();
+        if (top < clearTop || bottom > window.innerHeight - clearBottom) {
+          row.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        }
+        followFrame = performance.now() < until ? requestAnimationFrame(step) : undefined;
+      };
+      followFrame = requestAnimationFrame(step);
+    }
+
+    function onFocusIn(event: FocusEvent) {
+      if (!mobile.matches) return;
+      const row = (event.target as HTMLElement).closest<HTMLElement>('[data-recipe-row]');
+      if (!row || !row.matches(':focus-visible')) return;
+      focusedRow = row;
+      setActive(row);
+      followFocusedRow(row);
+    }
+
+    function onFocusOut(event: FocusEvent) {
+      if (!focusedRow) return;
+      const next = event.relatedTarget as HTMLElement | null;
+      if (next?.closest('[data-recipe-row]')) return; // focusin takes over
+      focusedRow = undefined;
+      evaluate();
+    }
+
     /** After a jump the scroll position settles a moment later. */
     function evaluateAfterJump() {
       evaluate();
@@ -163,6 +216,7 @@ const { recipes } = Astro.props;
     }
 
     function stop() {
+      focusedRow = undefined;
       observer?.disconnect();
       observer = undefined;
       inBand.clear();
@@ -179,9 +233,13 @@ const { recipes } = Astro.props;
     mobile.addEventListener('change', onQueryChange, { signal });
     window.addEventListener('hashchange', evaluateAfterJump, { signal });
     window.addEventListener('load', evaluateAfterJump, { once: true, signal });
+    list.addEventListener('focusin', onFocusIn, { signal });
+    list.addEventListener('focusout', onFocusOut, { signal });
     return () => {
       listeners.abort();
       window.clearTimeout(settleTimer);
+      if (followFrame !== undefined) cancelAnimationFrame(followFrame);
+      focusedRow = undefined;
       stop();
     };
   }
@@ -318,6 +376,11 @@ const { recipes } = Astro.props;
     height: 100%;
     object-fit: cover;
     outline: var(--rule) solid var(--ink);
+  }
+
+  /* The placeholder's own 2px border is the frame; no second outline (B-099). */
+  .recipe-row__photo :global(.photo-placeholder) {
+    outline: none;
   }
 
   /* Active state: hover (pointer), keyboard focus, or centre row on mobile. */

@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-17. Gesamt: **1431 Texte**, davon **308 fertig**, **1073 Entwurf**, **50 TODO(valentin)**.
+Stand: 2026-12-17. Gesamt: **1428 Texte**, davon **308 fertig**, **1070 Entwurf**, **50 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -207,7 +207,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Mehl | fertig |
 | Was ich gelernt habe · Thema „Mehl“ · Frage · general.md › entries[18].question | Welche Mehle verwende ich? | Entwurf |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › intro | Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g. | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml · Kopfleiste · FlourTable.astro | Mehle / werte pro 100 g | fertig |
+| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml · Kopfleiste · FlourTable.astro | Mehle | fertig |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml · Spaltenköpfe (Herkunft klein unter dem Mehl) · FlourTable.astro | Mehl / Eiweiß / Besonderheit / Wofür | fertig |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[0].heading | Helle Weizenmehle | Entwurf |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[0].flours[0] (Ballaststoffe nicht angezeigt) | T55 / T550 (Tarwebloem T55/505) / Molen de Windotter / 14,1 g / mit Weizengluten aufgestärkt, stärkstes Mehl / Ciabatta, Focaccia, Toast, Teige mit 75–85 % Wasser | Entwurf |
@@ -242,7 +242,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 Seite /starter/.
 
-41 Texte: 17 fertig, 22 Entwurf, 2 TODO(valentin).
+40 Texte: 17 fertig, 21 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -268,7 +268,6 @@ Seite /starter/.
 | Foto Starterglas · Alternativtext, vorgelesen · st-00-starter.md › photo.alt | Aktiver Weizenvollkorn-Starter im Glas, von oben, mit Blasen an der Oberfläche. | fertig |
 | Schriftfeld · objekt (nur Desktop) · starter.astro | objekt / Starter | fertig |
 | Schriftfeld · blatt · starter.astro | blatt / ST-00 | fertig |
-| Schriftfeld · mehl · st-00-starter.md › flour | mehl / weizenvollkorn | Entwurf |
 | Hauptteil · Überschrift · starter.astro | So füttere ich ihn | fertig |
 | Hauptteil · Abschnitt 1 · Überschrift · st-00-starter.md › sections[0].heading | Was 1:1:1 heißt | Entwurf |
 | Hauptteil · Abschnitt 1 · Absatz 1 · st-00-starter.md › sections[0].body[0] | Entwurf: 1:1:1 sind Gewichtsteile von Starter, Mehl und Wasser. Beispiel: 50 g Starter, 50 g Mehl und 50 g Wasser. | Entwurf |
@@ -317,10 +316,10 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Stückliste · Pos. 04 (Menge / Zutat) · br-01-weizenbrot.md › variants[0].ingredients[3] | 120 g / Starter | Entwurf |
 | Stückliste · Pos. 05 (Menge / Zutat) · br-01-weizenbrot.md › variants[0].ingredients[4] | 11 g / Salz | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-01-weizenbrot.md › loaf.basket | gärkorb oval 30 cm | Entwurf |
-| Schriftfeld · plan („Über Nacht“) · br-01-weizenbrot.md › plans.nacht.label | Über Nacht | fertig |
-| Schriftfeld · dauer („Über Nacht“) · br-01-weizenbrot.md › plans.nacht.duration | ca. 24 h | Entwurf |
-| Schriftfeld · plan („An einem Tag“) · br-01-weizenbrot.md › plans.tag.label | An einem Tag | fertig |
-| Schriftfeld · dauer („An einem Tag“) · br-01-weizenbrot.md › plans.tag.duration | ca. 13 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („Über Nacht“) · br-01-weizenbrot.md › plans.nacht.label | Über Nacht | fertig |
+| Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-01-weizenbrot.md › plans.nacht.duration | ca. 24 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („An einem Tag“) · br-01-weizenbrot.md › plans.tag.label | An einem Tag | fertig |
+| Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-01-weizenbrot.md › plans.tag.duration | ca. 13 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Weizenbrot | fertig |
 | Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Weizenbrot | fertig |
@@ -446,10 +445,10 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Stückliste · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[4] | 120 g / Starter | Entwurf |
 | Stückliste · Pos. 06 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[5] | 11 g / Salz | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-02-vollkornbrot.md › loaf.basket | gärkorb oval 30 cm | Entwurf |
-| Schriftfeld · plan („Über Nacht“) · br-02-vollkornbrot.md › plans.nacht.label | Über Nacht | fertig |
-| Schriftfeld · dauer („Über Nacht“) · br-02-vollkornbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
-| Schriftfeld · plan („An einem Tag“) · br-02-vollkornbrot.md › plans.tag.label | An einem Tag | fertig |
-| Schriftfeld · dauer („An einem Tag“) · br-02-vollkornbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („Über Nacht“) · br-02-vollkornbrot.md › plans.nacht.label | Über Nacht | fertig |
+| Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-02-vollkornbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („An einem Tag“) · br-02-vollkornbrot.md › plans.tag.label | An einem Tag | fertig |
+| Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-02-vollkornbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Vollkornbrot | fertig |
 | Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Vollkornbrot | fertig |
@@ -580,10 +579,10 @@ Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entw
 | Stückliste „Roggen 10 %“ · Pos. 05 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[4] | 120 g / Starter | Entwurf |
 | Stückliste „Roggen 10 %“ · Pos. 06 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[5] | 11 g / Salz | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-03-roggenmischbrot.md › loaf.basket | gärkorb oval 30 cm | Entwurf |
-| Schriftfeld · plan („Über Nacht“) · br-03-roggenmischbrot.md › plans.nacht.label | Über Nacht | fertig |
-| Schriftfeld · dauer („Über Nacht“) · br-03-roggenmischbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
-| Schriftfeld · plan („An einem Tag“) · br-03-roggenmischbrot.md › plans.tag.label | An einem Tag | fertig |
-| Schriftfeld · dauer („An einem Tag“) · br-03-roggenmischbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („Über Nacht“) · br-03-roggenmischbrot.md › plans.nacht.label | Über Nacht | fertig |
+| Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-03-roggenmischbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („An einem Tag“) · br-03-roggenmischbrot.md › plans.tag.label | An einem Tag | fertig |
+| Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-03-roggenmischbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Roggenmischbrot | fertig |
@@ -711,10 +710,10 @@ Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf�
 | Stückliste · Pos. 07 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[6] | 60 g / Wasser, kochend (Quellstück) | Entwurf |
 | Stückliste · Pos. 08 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[7] | 20 g / Hanfsamen | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-04-saatenbrot.md › loaf.basket | gärkorb oval 30 cm | Entwurf |
-| Schriftfeld · plan („Über Nacht“) · br-04-saatenbrot.md › plans.nacht.label | Über Nacht | fertig |
-| Schriftfeld · dauer („Über Nacht“) · br-04-saatenbrot.md › plans.nacht.duration | ca. 25 h | Entwurf |
-| Schriftfeld · plan („An einem Tag“) · br-04-saatenbrot.md › plans.tag.label | An einem Tag | fertig |
-| Schriftfeld · dauer („An einem Tag“) · br-04-saatenbrot.md › plans.tag.duration | ca. 13 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („Über Nacht“) · br-04-saatenbrot.md › plans.nacht.label | Über Nacht | fertig |
+| Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-04-saatenbrot.md › plans.nacht.duration | ca. 25 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („An einem Tag“) · br-04-saatenbrot.md › plans.tag.label | An einem Tag | fertig |
+| Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-04-saatenbrot.md › plans.tag.duration | ca. 13 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Saatenbrot | fertig |
@@ -859,10 +858,10 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Stückliste „Dinkelvollkorn“ · Pos. 08 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[7] | 9 g / Salz | Entwurf |
 | Stückliste „Dinkelvollkorn“ · Pos. 09 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[8] | 50 g / Butter, weich | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-05-sauerteig-toast.md › loaf.basket | kastenform mit deckel, TODO(valentin): größe | TODO(valentin) |
-| Schriftfeld · plan („An einem Tag“) · br-05-sauerteig-toast.md › plans.tag.label | An einem Tag | fertig |
-| Schriftfeld · dauer („An einem Tag“) · br-05-sauerteig-toast.md › plans.tag.duration | ca. 12 h | Entwurf |
-| Schriftfeld · plan („Über Nacht“) · br-05-sauerteig-toast.md › plans.nacht.label | Über Nacht | fertig |
-| Schriftfeld · dauer („Über Nacht“) · br-05-sauerteig-toast.md › plans.nacht.duration | ca. 28 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („An einem Tag“) · br-05-sauerteig-toast.md › plans.tag.label | An einem Tag | fertig |
+| Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-05-sauerteig-toast.md › plans.tag.duration | ca. 12 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („Über Nacht“) · br-05-sauerteig-toast.md › plans.nacht.label | Über Nacht | fertig |
+| Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-05-sauerteig-toast.md › plans.nacht.duration | ca. 28 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Sauerteig-Toast | fertig |
 | Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Sauerteig-Toast | fertig |
@@ -987,10 +986,10 @@ Seite /rezepte/br-06-focaccia/ (noch nicht veröffentlicht, Marke „entwurf“)
 | Stückliste · Pos. 04 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[3] | 15 ml / Olivenöl (im Teig) | Entwurf |
 | Stückliste · Pos. 05 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[4] | 10 g / Salz | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-06-focaccia.md › loaf.basket | backform, ca. 30 × 20 cm | Entwurf |
-| Schriftfeld · plan („Über Nacht“) · br-06-focaccia.md › plans.nacht.label | Über Nacht | fertig |
-| Schriftfeld · dauer („Über Nacht“) · br-06-focaccia.md › plans.nacht.duration | ca. 24 h | Entwurf |
-| Schriftfeld · plan („An einem Tag“) · br-06-focaccia.md › plans.tag.label | An einem Tag | fertig |
-| Schriftfeld · dauer („An einem Tag“) · br-06-focaccia.md › plans.tag.duration | ca. 10 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („Über Nacht“) · br-06-focaccia.md › plans.nacht.label | Über Nacht | fertig |
+| Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-06-focaccia.md › plans.nacht.duration | ca. 24 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („An einem Tag“) · br-06-focaccia.md › plans.tag.label | An einem Tag | fertig |
+| Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-06-focaccia.md › plans.tag.duration | ca. 10 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Focaccia | fertig |
@@ -1093,10 +1092,10 @@ Seite /rezepte/br-07-ciabatta/ (noch nicht veröffentlicht, Marke „entwurf“)
 | Stückliste · Pos. 04 (Menge / Zutat) · br-07-ciabatta.md › variants[0].ingredients[3] | 120 g / Starter | Entwurf |
 | Stückliste · Pos. 05 (Menge / Zutat) · br-07-ciabatta.md › variants[0].ingredients[4] | 10 g / Salz | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-07-ciabatta.md › loaf.basket | blech mit backpapier | Entwurf |
-| Schriftfeld · plan („Über Nacht“) · br-07-ciabatta.md › plans.nacht.label | Über Nacht | fertig |
-| Schriftfeld · dauer („Über Nacht“) · br-07-ciabatta.md › plans.nacht.duration | ca. 27 h | Entwurf |
-| Schriftfeld · plan („An einem Tag“) · br-07-ciabatta.md › plans.tag.label | An einem Tag | fertig |
-| Schriftfeld · dauer („An einem Tag“) · br-07-ciabatta.md › plans.tag.duration | ca. 10 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („Über Nacht“) · br-07-ciabatta.md › plans.nacht.label | Über Nacht | fertig |
+| Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-07-ciabatta.md › plans.nacht.duration | ca. 27 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („An einem Tag“) · br-07-ciabatta.md › plans.tag.label | An einem Tag | fertig |
+| Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-07-ciabatta.md › plans.tag.duration | ca. 10 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Ciabatta | fertig |
@@ -1213,10 +1212,10 @@ Seite /rezepte/br-08-baguette/ (noch nicht veröffentlicht, Marke „entwurf“)
 | Stückliste · Pos. 04 (Menge / Zutat) · br-08-baguette.md › variants[0].ingredients[3] | 100 g / Starter | Entwurf |
 | Stückliste · Pos. 05 (Menge / Zutat) · br-08-baguette.md › variants[0].ingredients[4] | 10 g / Salz | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-08-baguette.md › loaf.basket | bemehltes geschirrtuch | Entwurf |
-| Schriftfeld · plan („Über Nacht“) · br-08-baguette.md › plans.nacht.label | Über Nacht | fertig |
-| Schriftfeld · dauer („Über Nacht“) · br-08-baguette.md › plans.nacht.duration | ca. 26 h | Entwurf |
-| Schriftfeld · plan („An einem Tag“) · br-08-baguette.md › plans.tag.label | An einem Tag | fertig |
-| Schriftfeld · dauer („An einem Tag“) · br-08-baguette.md › plans.tag.duration | ca. 10 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („Über Nacht“) · br-08-baguette.md › plans.nacht.label | Über Nacht | fertig |
+| Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-08-baguette.md › plans.nacht.duration | ca. 26 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („An einem Tag“) · br-08-baguette.md › plans.tag.label | An einem Tag | fertig |
+| Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-08-baguette.md › plans.tag.duration | ca. 10 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Baguette | fertig |
@@ -1542,7 +1541,7 @@ Seite für Adressen, die es nicht gibt.
 
 Seite /impressum/.
 
-13 Texte: 7 fertig, 2 Entwurf, 4 TODO(valentin).
+12 Texte: 7 fertig, 1 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1550,7 +1549,6 @@ Seite /impressum/.
 | Beschreibung · impressum.astro | Impressum und Anbieterkennzeichnung von pH4. | Entwurf |
 | Hero · Code · impressum.astro | § 5 DDG | fertig |
 | Hero · Titel · impressum.astro | Impressum | fertig |
-| Hero · Untertitel · impressum.astro | Angaben zum Anbieter dieser Seite. | Entwurf |
 | Abschnitt „Anbieter“ · Überschrift · impressum.astro | Anbieter | fertig |
 | Abschnitt „Anbieter“ · Text · impressum.astro | TODO(valentin): Vor- und Nachname sowie ladungsfähige Anschrift (Straße, PLZ, Ort). | TODO(valentin) |
 | Abschnitt „Kontakt“ · Überschrift · impressum.astro | Kontakt | fertig |
@@ -1564,7 +1562,7 @@ Seite /impressum/.
 
 Seite /datenschutz/.
 
-13 Texte: 7 fertig, 2 Entwurf, 4 TODO(valentin).
+12 Texte: 7 fertig, 1 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1572,7 +1570,6 @@ Seite /datenschutz/.
 | Beschreibung · datenschutz.astro | Datenschutzerklärung von pH4. | Entwurf |
 | Hero · Code · datenschutz.astro | DSGVO | fertig |
 | Hero · Titel · datenschutz.astro | Datenschutz | fertig |
-| Hero · Untertitel · datenschutz.astro | Wie diese Seite mit Daten umgeht. | Entwurf |
 | Abschnitt „Verantwortlicher“ · Überschrift · datenschutz.astro | Verantwortlicher | fertig |
 | Abschnitt „Verantwortlicher“ · Text · datenschutz.astro | TODO(valentin): Name und Kontaktdaten wie im Impressum. | TODO(valentin) |
 | Abschnitt „Hosting und Server-Logfiles“ · Überschrift · datenschutz.astro | Hosting und Server-Logfiles | fertig |

@@ -1,7 +1,8 @@
 ---
 /**
- * Vertical schedule drawing (mobile < 768px, Zeit-Mobil2): example clock times,
- * the bar with ticks, chips beside it and the notes in a column (each note is
+ * Vertical schedule drawing (mobile < 768px, Zeit-Mobil2): example clock times
+ * with the day labels (vorabend / tag 1 / tag 2, same day bands as the
+ * horizontal bar, SPEC §6), the bar with ticks, chips beside it and the notes in a column (each note is
  * centred on its own hour, so it never drifts away from its tick). aria-hidden; the figure in
  * ScheduleBar carries the text alternative.
  */
@@ -24,6 +25,14 @@ const { view } = Astro.props;
           <span class="sv__mark-tick" />
         </span>
       ))}
+      {view.dayBands.map(
+        (band) =>
+          band.label && (
+            <span class="sv__day" style={`top: ${band.offset}`}>
+              <span class="schedule__day-label">{band.label}</span>
+            </span>
+          ),
+      )}
     </div>
     <div class="sv__bar schedule__bar">
       {view.segments.map((segment) => (
@@ -94,6 +103,22 @@ const { view } = Astro.props;
   }
 
   .sv__mark .schedule__clock-label {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  /* Day label right under the clock time at the day's start (each day starts
+   * at the start time or at midnight, both carry a clock time), at the left
+   * edge of the axis column like the band start on the horizontal bar; the
+   * longest label ("vorabend") needs the full column (B-101). */
+  .sv__day {
+    position: absolute;
+    left: 0;
+    margin-top: 8px;
+  }
+
+  .sv__day .schedule__day-label {
+    display: block;
     font-size: 10px;
     line-height: 1.5;
   }

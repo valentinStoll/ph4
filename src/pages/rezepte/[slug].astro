@@ -129,13 +129,17 @@ const pdfLinkData = {
           fields={[
             { label: 'objekt', value: recipe.title, object: true, hideOnMobile: true },
             { label: 'blatt', value: recipe.code },
+            // Mobile: plan and dauer sit right above in the plan toggle and the
+            // hero meta, so they are left out like objekt (QA Q2, B-100).
             {
               label: 'plan',
               perPlan: Object.fromEntries(recipe.plans.map((plan) => [plan.id, plan.label])),
+              hideOnMobile: true,
             },
             {
               label: 'dauer',
               perPlan: Object.fromEntries(recipe.plans.map((plan) => [plan.id, plan.duration])),
+              hideOnMobile: true,
             },
             { label: 'stand', value: stand },
           ]}
@@ -423,10 +427,11 @@ const pdfLinkData = {
       align-items: stretch;
     }
 
-    /* The touch button is inline-flex, so the label is centred by justify-content. */
+    /* The touch button is inline-flex, so the label is centred by justify-content.
+     * It spans the text column; the focus corners (10px out) stay inside the
+     * 18px page margin (B-100). */
     .recipe-pdf__action :global(.button.recipe-pdf__button) {
       justify-content: center;
-      margin-inline: 10px;
       text-align: center;
     }
 

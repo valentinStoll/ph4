@@ -53,6 +53,8 @@ const { variant = 'frame', href, code, onInk = false, class: extraClass } = Astr
     font-weight: 900;
     text-transform: uppercase;
     line-height: 1;
+    /* Never wraps (QA Q6, B-094). */
+    white-space: nowrap;
   }
 
   /* Accent call to action (Final-Start hero). */

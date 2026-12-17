@@ -137,7 +137,8 @@ test.describe('starter /starter/', () => {
       { name: 'rhythm rows', selector: '.starter-jar__stage', min: 3 },
       { name: 'feeding title', selector: '.parts-list--feed .parts-list__title' },
       { name: 'feeding rows', selector: '.starter-feed__row', min: 1 },
-      { name: 'title block', selector: '.title-block__field', min: 2 },
+      // objekt (desktop only) and blatt; mehl repeated the Fütterung (B-095).
+      { name: 'title block', selector: '.title-block__field', min: 1 },
       { name: 'explanation heading', selector: '.starter-work .section-heading' },
       { name: 'explanation sections', selector: '[data-starter-section]', min: 4 },
       { name: 'back button', selector: '.starter-back a.button' },

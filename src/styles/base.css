@@ -30,6 +30,9 @@ html {
   /* Keyboard focus scrolls elements clear of the fixed nav pill (top) and the
      mobile parts bar (bottom). */
   scroll-padding-block: 72px 72px;
+  /* No grey flash on tap (nav toggle, FAQ summaries, rows): every control
+     has its own pressed/active state (QA Q16, B-098). */
+  -webkit-tap-highlight-color: transparent;
 }
 
 body,
