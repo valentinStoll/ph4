@@ -1,0 +1,81 @@
+---
+// Internal page (Valentin round 4): two layouts for the flour list in the
+// Stückliste language, with the real data. Not linked, noindex, out of the
+// sitemap, stripped from the deploy. The live FAQ keeps the current table
+// until Valentin picks one.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FlourCards from '../../components/FlourCards.astro';
+import FlourSheet from '../../components/FlourSheet.astro';
+import { getFlours } from '../../lib/recipes';
+
+const flours = await getFlours();
+---
+
+<BaseLayout
+  title="Mehltabelle"
+  description="Interne Prüfseite für die Darstellung der Mehle."
+  noindex
+>
+  <div class="page check">
+    <h1 class="t-display check__title">Mehltabelle</h1>
+    <p class="t-mono">interne prüfseite · zwei varianten im stil der stückliste</p>
+
+    <section class="check__variant" aria-labelledby="variante-a">
+      <h2 id="variante-a" class="check__variant-title">
+        A · Eine Tabelle
+      </h2>
+      <p class="check__note">
+        Gruppenzeilen, Eiweiß direkt nach dem Mehl, Herkunft klein darunter, viel Zeilenhöhe, Linien
+        nur zwischen den Gruppen. Auf dem Handy werden die Zeilen zu Blöcken.
+      </p>
+      <FlourSheet flours={flours} idPrefix="variante-a-mehle" />
+    </section>
+
+    <section class="check__variant" aria-labelledby="variante-b">
+      <h2 id="variante-b" class="check__variant-title">
+        B · Karten
+      </h2>
+      <p class="check__note">
+        Jedes Mehl als kompakte Karte im Raster: Name, Herkunft, Eiweiß groß, Besonderheit, Wofür.
+      </p>
+      <FlourCards flours={flours} idPrefix="variante-b-mehle" />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .check {
+    padding-bottom: var(--space-xl);
+  }
+
+  .check__title {
+    margin: 40px 0 8px;
+  }
+
+  .check__variant {
+    margin-top: var(--space-xl);
+  }
+
+  .check__variant-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .check__note {
+    max-width: 70ch;
+    margin: 10px 0 20px;
+  }
+
+  @media (max-width: 767px) {
+    .check__variant {
+      margin-top: var(--space-l);
+    }
+
+    .check__variant-title {
+      font-size: 28px;
+    }
+  }
+</style>

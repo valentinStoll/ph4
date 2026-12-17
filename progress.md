@@ -72,6 +72,20 @@ Questions for Valentin (round 4):
 - "Woher bekomme ich einen Starter?": you want "oder schreib mir" added. Context: the site has no contact option yet (Impressum data is still open, C13). Add it once a contact option exists; which one (mail, Instagram)?
 - Flour list: "Wie wird das Brot fluffiger?" says "Welche Mehle ich benutze, findest du weiter unten." With the topic order the Mehl topic is indeed further down (after Teig & Gare), so it still fits; say if you want a link there instead.
 
+## FAQ polish round 4 (variants for Valentin, 2026-12-17)
+Answer structure is live (Valentin's wording split only, verified word for word): paragraphs at blank lines, `### ` lines are small mono subheadings (src/lib/answerBlocks.ts, same label style as the flour table groups). Split: Was brauche ich am Anfang (with the 4 subheadings as given), Mein Brot geht im Ofen kaum auf, Der Teig klebt am Gärkorb fest, Mein Gärkorb ist eigentlich zu klein, Woher bekomme ich einen Starter, Wie oft backe ich, Discard. Answers of up to 4 sentences stay one paragraph. QA Q26 added.
+
+Pick one each (screenshots in .shots/r4-variants/, `<page>-<1512|1280|390>-<a|b|c>.jpg`):
+- /test/faq-layout/ (answer width; FaqItem prop `answerLayout`, live site unchanged):
+  - A Lesebreite + Randspalte: answer aligned with the question text, ~70 characters; right side holds the tag and "aus: ‹topic›". On 390 the tag and topic sit as one small line below the answer.
+  - B Zwei Spalten: long answers (3+ blocks) in two columns from 1100 px, short answers stay one column at 60ch.
+  - C Volle Breite: full content width at 22 px; lines run to ~120 characters at 1512, too long to read comfortably.
+  - **Recommendation: A.** Keeps a readable measure on every width and fills the empty right side with useful information. One question: the tag then shows twice in an open item (left in the question row, right next to the answer); I would keep only "aus: ‹topic›" on the right.
+- /test/flour-table/ (FlourSheet = A, FlourCards = B; live FAQ keeps the current table):
+  - A Eine Tabelle: mm paper, black header bar, Mehl (Herkunft small below) · Eiweiß · Besonderheit · Wofür, group rows, rules only between groups; at 390 each row becomes a block with labelled lines.
+  - B Karten: one square card per flour in a 4-column grid (1 column at 390), Eiweiß large.
+  - **Recommendation: A.** The Eiweiß values stand in one column and can be compared at a glance, which is the point of the list (Valentin's first rule: the baking strength is in the protein). The cards look tidy but spread the values over rows and leave gaps where a group has one flour.
+
 ## Valentin feedback round 3 (2026-12-17)
 Quality process: docs/QA.md is the checklist (built from all feedback). builder runs on the session model (model line removed from .claude/agents/builder.md, uncommitted, Valentin's file); reviewer stays Sonnet. Questions for Valentin always carry the original explanation/context.
 BUGS.md B-076…B-086. Batches: F content + SPEC (B-081 FAQ placement, B-082 unagreed elements, B-084 closing line + Stockgare note, B-086 answers) → G PDF (B-077 no dev toolbar, B-078 section without meta/rule, B-085 PDF per plan × factor) → H layout (B-079 home FAQ accordions, B-080 mobile FAQ questions, B-083 mobile starter CTA below the loaf) → I schedule handwriting (B-076) → QA matrix → 5.1–5.4.

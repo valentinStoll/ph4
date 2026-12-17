@@ -1,0 +1,105 @@
+---
+// Internal page (Valentin round 4): three answer-width variants for the
+// general FAQ, with real content and the answers open. Not linked, noindex,
+// out of the sitemap, stripped from the deploy. The live site keeps the
+// default layout until Valentin picks one.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqItem from '../../components/FaqItem.astro';
+import { getGeneralFaq } from '../../lib/recipes';
+
+const entries = await getGeneralFaq();
+const SAMPLE_QUESTIONS = [
+  'Was brauche ich am Anfang?',
+  'Mein Gärkorb ist eigentlich zu klein.',
+  'Mein Brot geht im Ofen kaum auf.',
+];
+const samples = SAMPLE_QUESTIONS.map((question) => {
+  const entry = entries.find((candidate) => candidate.question === question);
+  if (!entry) throw new Error(`FAQ sample not found: ${question}`);
+  // Same rule as the home page: reserve the tag column if the topic has tags.
+  const showTag = entries.some((other) => other.topic === entry.topic && other.tag);
+  return { entry, showTag };
+});
+const variants = [
+  {
+    id: 'aside',
+    label: 'A · Lesebreite + Randspalte',
+    note: 'Antwort beginnt bündig mit der Frage, ca. 70 Zeichen breit. Rechts stehen Markierung und „aus: Thema“, damit die Fläche nicht leer wirkt.',
+  },
+  {
+    id: 'columns',
+    label: 'B · Zwei Spalten',
+    note: 'Lange Antworten in zwei Textspalten mit je ca. 60 Zeichen auf breiten Bildschirmen, sonst eine Spalte. Kurze Antworten bleiben einspaltig.',
+  },
+  {
+    id: 'large',
+    label: 'C · Volle Breite, größere Schrift',
+    note: 'Antwort über die ganze Inhaltsbreite, Schrift 22 px statt 19 px.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="FAQ-Layout"
+  description="Interne Prüfseite für die Breite der FAQ-Antworten."
+  noindex
+>
+  <div class="page check">
+    <h1 class="t-display check__title">FAQ-Layout</h1>
+    <p class="t-mono">interne prüfseite · drei varianten für die antwortbreite</p>
+    {variants.map((variant) => (
+      <section class="check__variant" aria-labelledby={`variante-${variant.id}`}>
+        <h2 id={`variante-${variant.id}`} class="check__variant-title">
+          {variant.label}
+        </h2>
+        <p class="check__note">{variant.note}</p>
+        {samples.map(({ entry, showTag }) => (
+          <FaqItem
+            entry={entry}
+            showTag={showTag}
+            open
+            answerLayout={variant.id}
+            topic={entry.topic}
+          />
+        ))}
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .check {
+    padding-bottom: var(--space-xl);
+  }
+
+  .check__title {
+    margin: 40px 0 8px;
+  }
+
+  .check__variant {
+    margin-top: var(--space-xl);
+  }
+
+  .check__variant-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .check__note {
+    max-width: 70ch;
+    margin: 10px 0 20px;
+  }
+
+  @media (max-width: 767px) {
+    .check__variant {
+      margin-top: var(--space-l);
+    }
+
+    .check__variant-title {
+      font-size: 28px;
+    }
+  }
+</style>

@@ -9,6 +9,7 @@ Built from all of Valentin's feedback so far (BUGS.md rows marked "(Valentin)", 
 - **Q3 No invented texts.** No personal text Valentin did not give; gaps are `TODO(valentin)`. Drafted content carries `draft: true`.
 - **Q4 No verbatim copy** from content/rohmaterial-aus-chat.md (tests/paraphrase.spec.ts must pass).
 - **Q25 Valentin's texts: keep his voice.** No colons or dashes as sentence structure, no list-like AI phrasing; plain sentences with periods. Only fix spelling and sentence structure.
+- **Q26 No wall of text.** Long answers are split into paragraphs; no wall of text. Small subheadings only where an answer clearly covers several things (mono label, like the flour table groups).
 
 ## 2. Layout and typography
 
