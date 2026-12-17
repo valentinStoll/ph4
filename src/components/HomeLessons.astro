@@ -1,62 +1,50 @@
 ---
 /**
- * Home "Was ich gelernt habe" (SPEC §4 item 6, Final-Start): two columns,
- * ging schief / abkürzung, then the group "erste schritte" across the full
- * width below them (Valentin round 4; its placement is an open design
- * question, progress.md). Fed by getLessonGroups(). Each question is a
- * FaqItem accordion like on the recipe pages (B-079); the group heading names
- * the tag, so the items omit it. All start closed. The entry with
- * `flours: true` gets the flour table as its answer.
+ * Home "Was ich gelernt habe" (SPEC §4 item 6): the general questions grouped
+ * by topic (Valentin round 4, variant A), fed by getLessonTopics(). Each topic
+ * is a Display heading with its FaqItem accordions below, full width, no rule
+ * between topics. A question keeps its small tag (ging schief / abkürzung);
+ * in a topic where any question has a tag the tag column is reserved for all,
+ * so the questions line up. All start closed. The entry with `flours: true`
+ * gets the flour table as its answer.
  */
 import FaqItem from './FaqItem.astro';
 import FlourTable from './FlourTable.astro';
 import Reveal from './Reveal.astro';
-import Tag from './Tag.astro';
-import type { FlourList, LessonGroup } from '../lib/recipes';
+import type { FlourList, LessonTopic } from '../lib/recipes';
 
 interface Props {
-  groups: { columns: LessonGroup[]; below: LessonGroup };
+  topics: LessonTopic[];
   flours: FlourList;
 }
 
-const { groups, flours } = Astro.props;
-const groupList = [
-  ...groups.columns.map((group) => ({ group, wide: false })),
-  { group: groups.below, wide: true },
-];
+const { topics, flours } = Astro.props;
 ---
 
 <section class="home-lessons" aria-labelledby="gelernt" data-home-section="lessons">
   <Reveal as="h2" id="gelernt" class="home-lessons__heading">
     Was ich gelernt habe
   </Reveal>
-  <div class="home-lessons__columns">
-    {groupList.map(({ group, wide }) => (
-      <div class:list={['home-lessons__column', wide && 'home-lessons__column--wide']}>
-        <h3 class="home-lessons__tag">
-          <Tag label={group.tag} />
-        </h3>
-        {group.entries.length > 0 ? (
-          group.entries.map((entry) =>
-            entry.flours ? (
-              <FaqItem entry={entry} class="home-lessons__item">
-                <FlourTable flours={flours} />
-              </FaqItem>
-            ) : (
-              <FaqItem entry={entry} class="home-lessons__item" />
-            ),
-          )
-        ) : (
-          <p class="home-lessons__todo">TODO(valentin)</p>
+  {topics.map(({ topic, entries }) => {
+    const showTag = entries.some((entry) => entry.tag !== undefined);
+    return (
+      <div class="home-lessons__topic">
+        <h3 class="home-lessons__topic-heading">{topic}</h3>
+        {entries.map((entry) =>
+          entry.flours ? (
+            <FaqItem entry={entry} showTag={showTag} class="home-lessons__item">
+              <FlourTable flours={flours} />
+            </FaqItem>
+          ) : (
+            <FaqItem entry={entry} showTag={showTag} class="home-lessons__item" />
+          ),
         )}
       </div>
-    ))}
-  </div>
+    );
+  })}
 </section>
 
 <style>
-  /* Lessons: two columns, ging schief / abkürzung (Final-Start), then
-   * "erste schritte" across both columns. */
   .home-lessons {
     padding-bottom: var(--space-xl);
   }
@@ -65,31 +53,26 @@ const groupList = [
     font-family: var(--font-display);
     font-weight: 900;
     text-transform: uppercase;
-    margin-bottom: 28px;
+    /* Clear gap before the first topic heading, so the two Display lines do
+     * not read as one block. */
+    margin-bottom: var(--space-l);
     font-size: 72px;
     line-height: 0.9;
   }
 
-  .home-lessons__columns {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--grid-gutter);
+  .home-lessons__topic + .home-lessons__topic {
+    margin-top: var(--space-l);
   }
 
-  .home-lessons__column--wide {
-    grid-column: 1 / -1;
-    margin-top: var(--space-m);
-  }
-
-  .home-lessons__tag {
-    margin-bottom: 10px;
-    font-size: inherit;
-    line-height: 1;
-  }
-
-  .home-lessons__todo {
-    padding: 12px 0;
-    border-top: var(--rule) solid var(--ink);
+  /* Topic: Display, a step between the section heading (72px) and the
+   * questions (40px). */
+  .home-lessons__topic-heading {
+    margin-bottom: 12px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 0.9;
+    text-transform: uppercase;
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
@@ -98,26 +81,19 @@ const groupList = [
     }
 
     .home-lessons :global(.home-lessons__heading) {
-      margin-bottom: 6px;
+      margin-bottom: 14px;
       font-size: 34px;
       line-height: 0.9;
     }
 
-    .home-lessons__columns {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-s);
+    .home-lessons__topic + .home-lessons__topic {
+      margin-top: var(--space-m);
     }
 
-    .home-lessons__column--wide {
-      margin-top: 0;
-    }
-
-    .home-lessons__tag {
-      margin: 8px 0;
-    }
-
-    .home-lessons__todo {
-      border-top-width: var(--rule-thin);
+    /* Between the section heading (34px) and the questions (22px). */
+    .home-lessons__topic-heading {
+      margin: 18px 0 6px;
+      font-size: 28px;
     }
   }
 </style>

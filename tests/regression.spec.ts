@@ -108,7 +108,7 @@ test.describe('home /', () => {
       { name: 'recipe rows', selector: '.recipe-row', min: 3 },
       { name: 'recipe codes', selector: '.recipe-row__code', min: 3 },
       { name: 'lessons heading', selector: '.home-lessons__heading' },
-      { name: 'lesson columns', selector: '.home-lessons__column', min: 2 },
+      { name: 'lesson topics', selector: '.home-lessons__topic', min: 6 },
       { name: 'lesson items', selector: '.home-lessons__item', min: 3 },
       { name: 'footer', selector: '.site-footer' },
       { name: 'footer links', selector: '.site-footer__links a', min: 2 },

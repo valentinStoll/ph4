@@ -40,6 +40,18 @@ const group = (title, intro) => {
   groups.push(current);
 };
 const row = (ort, text, status) => current.rows.push([ort, String(text), status]);
+// FAQ answers: paragraphs split at blank lines, "### " lines are subheadings
+// (same rule as src/lib/answerBlocks.ts).
+const answerBlocks = (text) =>
+  text
+    .split(/\n\s*\n|\n(?=### )|(?<=^### .*)\n/m)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) =>
+      part.startsWith('### ')
+        ? { heading: true, text: part.slice(4).trim() }
+        : { heading: false, text: part.replace(/\s*\n\s*/g, ' ') },
+    );
 
 const general = fm('src/content/faq/general.md');
 const starter = fm('src/content/starter/st-00-starter.md');
@@ -323,28 +335,49 @@ for (const { file, data } of recipes) {
   if (!data.published) row(`Rezepte · Zeile ${data.code} · Marke · DraftTag.astro`, 'entwurf', F);
 }
 row('Was ich gelernt habe · Überschrift · HomeLessons.astro', 'Was ich gelernt habe', F);
-row('Was ich gelernt habe · Spalte 1 · Kopf · HomeLessons.astro', 'ging schief', F);
-row('Was ich gelernt habe · Spalte 2 · Kopf · HomeLessons.astro', 'abkürzung', F);
-for (const tag of ['ging schief', 'abkürzung']) {
-  general.entries.forEach((entry, i) => {
-    if (entry.tag !== tag) return;
-    row(
-      `Was ich gelernt habe · Spalte „${tag}“ · Frage · general.md › entries[${i}].question`,
-      entry.question,
-      auto(entry.question),
-    );
-    row(
-      `Was ich gelernt habe · Spalte „${tag}“ · Antwort · general.md › entries[${i}].answer`,
-      entry.answer,
-      auto(entry.answer),
-    );
-  });
+// Topics in the order of src/lib/faqTopics.ts (read as text, no TS import).
+const TOPICS = [
+  ...readFileSync('src/lib/faqTopics.ts', 'utf8').matchAll(/^\s+'([^']+)',$/gm),
+].map((match) => match[1]);
+const flours = YAML.parse(readFileSync('src/content/flours/flours.yaml', 'utf8'));
+for (const topic of TOPICS) {
+  const entries = general.entries
+    .map((entry, i) => ({ entry, i }))
+    .filter(({ entry }) => entry.topic === topic);
+  if (entries.length === 0) continue;
+  row(`Was ich gelernt habe · Thema · Überschrift · general.md › topic`, topic, F);
+  for (const { entry, i } of entries) {
+    const at = `Was ich gelernt habe · Thema „${topic}“`;
+    if (entry.tag) row(`${at} · Frage · Markierung · general.md › entries[${i}].tag`, entry.tag, F);
+    row(`${at} · Frage · general.md › entries[${i}].question`, entry.question, auto(entry.question));
+    if (entry.answer) {
+      answerBlocks(entry.answer).forEach((block, n) =>
+        row(
+          `${at} · Antwort ${block.heading ? 'Zwischenüberschrift' : 'Absatz'} ${n + 1} · general.md › entries[${i}].answer`,
+          block.text,
+          auto(entry.answer),
+        ),
+      );
+    }
+    if (entry.flours) {
+      const fl = `${at} · Mehltabelle · flours.yaml`;
+      const st = flours.draft ? E : F;
+      row(`${fl} › intro`, flours.intro, st);
+      row(`${fl} · Spaltenköpfe · FlourTable.astro`, 'Mehl / Herkunft / Eiweiß / Besonderheit / Wofür', F);
+      flours.groups.forEach((group, g) => {
+        row(`${fl} › groups[${g}].heading`, group.heading, st);
+        group.flours.forEach((flour, f) =>
+          row(
+            `${fl} › groups[${g}].flours[${f}] (Ballaststoffe nicht angezeigt)`,
+            [flour.name, flour.origin, flour.protein, flour.note, flour.use].join(' / '),
+            st,
+          ),
+        );
+      });
+      flours.rules.forEach((rule, r) => row(`${fl} › rules[${r}]`, rule, st));
+    }
+  }
 }
-if (
-  !general.entries.some((e) => e.tag === 'ging schief') ||
-  !general.entries.some((e) => e.tag === 'abkürzung')
-)
-  row('Was ich gelernt habe · leere Spalte · HomeLessons.astro', 'TODO(valentin)', T);
 
 // ---------- Starter ----------
 group('Starter', 'Seite /starter/.');

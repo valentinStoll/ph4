@@ -31,33 +31,34 @@ test.describe('home lessons', () => {
     await open(page, '/');
   });
 
-  test('two columns plus "erste schritte" below, closed accordions', async ({ page }, testInfo) => {
-    const columns = page.locator('.home-lessons__column');
-    await expect(columns).toHaveCount(3);
-    await expect(columns.nth(0).locator('.home-lessons__tag')).toHaveText('ging schief');
-    await expect(columns.nth(1).locator('.home-lessons__tag')).toHaveText('abkürzung');
-    await expect(columns.nth(2).locator('.home-lessons__tag')).toHaveText('erste schritte');
+  test('questions grouped by topic, full width, closed accordions', async ({ page }) => {
+    const topics = page.locator('.home-lessons__topic');
+    await expect(page.locator('.home-lessons__topic-heading')).toHaveText([
+      'Erste Schritte',
+      'Starter',
+      'Teig & Gare',
+      'Backen & Aufbewahren',
+      'Mehl',
+      'Equipment',
+    ]);
     const items = page.locator('.home-lessons__item');
-    expect(await items.count()).toBeGreaterThanOrEqual(3);
+    expect(await items.count()).toBeGreaterThanOrEqual(20);
     for (const item of await items.all()) {
       expect(await item.evaluate((element) => element.tagName)).toBe('DETAILS');
       expect(await isOpen(item)).toBe(false);
     }
-    if (!isMobileProject(testInfo.project.name)) {
-      const [left, right] = await Promise.all([
-        columns.nth(0).boundingBox(),
-        columns.nth(1).boundingBox(),
-      ]);
-      expect(right!.x).toBeGreaterThan(left!.x + left!.width - 1);
-      expect(Math.abs(right!.y - left!.y)).toBeLessThan(2);
+    // Full width: every topic starts at the same x and is as wide as the section.
+    const section = await page.locator('.home-lessons').boundingBox();
+    for (const topic of await topics.all()) {
+      const box = await topic.boundingBox();
+      expect(Math.abs(box!.x - section!.x)).toBeLessThan(2);
+      expect(Math.abs(box!.width - section!.width)).toBeLessThan(2);
     }
-    // "erste schritte" spans the full width below both columns.
-    const [first, below] = await Promise.all([
-      columns.nth(0).boundingBox(),
-      columns.nth(2).boundingBox(),
-    ]);
-    expect(below!.y).toBeGreaterThan(first!.y + first!.height - 1);
-    expect(Math.abs(below!.x - first!.x)).toBeLessThan(2);
+    // Tags stay on tagged questions; untagged topics show none.
+    await expect(topics.nth(0).locator('.tag')).toHaveCount(0);
+    await expect(
+      topics.nth(1).locator('.home-lessons__item', { hasText: 'Flüssigkeit' }).locator('.tag'),
+    ).toHaveText('ging schief');
   });
 
   test('flour question opens a table (desktop) or stacked blocks (mobile)', async ({
@@ -67,6 +68,8 @@ test.describe('home lessons', () => {
     await item.locator('summary').click();
     await expect(item.locator('.flour-table__intro')).toContainText('pro 100 g');
     await expect(item.locator('.flour-table__rules p')).toHaveCount(3);
+    await expect(item).not.toContainText(/(^|[^\d,])13\sg/); // rye fibre value, hidden
+    await expect(item).not.toContainText('keine Angabe');
     const table = item.locator('.flour-table__table');
     const stacked = item.locator('.flour-table__stacked');
     if (isMobileProject(testInfo.project.name)) {
@@ -75,6 +78,14 @@ test.describe('home lessons', () => {
     } else {
       await expect(stacked).toBeHidden();
       await expect(table.locator('tbody tr:not(.flour-table__group-row)')).toHaveCount(10);
+      // Ballaststoffe are kept in the data but never shown (Valentin: not reliable).
+      await expect(table.locator('thead th')).toHaveText([
+        'Mehl',
+        'Herkunft',
+        'Eiweiß',
+        'Besonderheit',
+        'Wofür',
+      ]);
       await expect(table.locator('.flour-table__group')).toHaveText([
         'Helle Weizenmehle',
         'Dunkleres Weizenmehl',

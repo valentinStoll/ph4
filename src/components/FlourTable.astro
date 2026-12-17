@@ -5,8 +5,9 @@
  * flours grouped under small subheadings, then the rules as plain sentences.
  *
  * Same table language as the Stückliste (SPEC §5): mono values right-aligned,
- * ink rules, square edges. Desktop and tablet get a real table. At 390 the six
- * columns do not fit, so each flour becomes a compact stacked block (name,
+ * ink rules, square edges. Ballaststoffe stay in the data but are never shown
+ * (Valentin: the values are not reliable). Desktop and tablet get a real
+ * table. At 390 the five columns do not fit, so each flour becomes a compact stacked block (name,
  * origin, then label/value rows); no horizontal scrolling inside the answer.
  * Only one of the two layouts is displayed, so assistive tech reads one.
  */
@@ -32,9 +33,6 @@ const groupIdPrefix = 'mehle-gruppe';
         <th scope="col" class="flour-table__number">
           Eiweiß
         </th>
-        <th scope="col" class="flour-table__number">
-          Ballaststoffe
-        </th>
         <th scope="col">Besonderheit</th>
         <th scope="col">Wofür</th>
       </tr>
@@ -42,7 +40,7 @@ const groupIdPrefix = 'mehle-gruppe';
     {flours.groups.map((group) => (
       <tbody>
         <tr class="flour-table__group-row">
-          <th scope="rowgroup" colspan="6" class="flour-table__group">
+          <th scope="rowgroup" colspan="5" class="flour-table__group">
             {group.heading}
           </th>
         </tr>
@@ -53,7 +51,6 @@ const groupIdPrefix = 'mehle-gruppe';
             </th>
             <td>{flour.origin}</td>
             <td class="flour-table__number">{glueUnits(flour.protein)}</td>
-            <td class="flour-table__number">{glueUnits(flour.fiber)}</td>
             <td>{glueUnits(flour.note)}</td>
             <td>{glueUnits(flour.use)}</td>
           </tr>
@@ -75,8 +72,6 @@ const groupIdPrefix = 'mehle-gruppe';
             <dl class="flour-table__facts">
               <dt>Eiweiß</dt>
               <dd class="flour-table__number">{glueUnits(flour.protein)}</dd>
-              <dt>Ballaststoffe</dt>
-              <dd class="flour-table__number">{glueUnits(flour.fiber)}</dd>
               <dt>Besonderheit</dt>
               <dd>{glueUnits(flour.note)}</dd>
               <dt>Wofür</dt>

@@ -21,7 +21,10 @@ import type { FaqEntry, GeneralFaqEntry } from '../lib/recipes';
 
 interface Props {
   entry: FaqEntry | GeneralFaqEntry;
-  /** Show the tag in the summary (recipe FAQ); off where a column heading names it (home). */
+  /**
+   * Reserve the tag column in the summary (recipe FAQ; home topics where any
+   * question has a tag). An entry without a tag leaves the column empty.
+   */
   showTag?: boolean;
   open?: boolean;
   class?: string;
@@ -32,11 +35,7 @@ const { entry, showTag = false, open = false, class: extraClass } = Astro.props;
 
 <details class:list={['faq-item', showTag && 'faq-item--tagged', extraClass]} open={open}>
   <summary class="faq-item__summary">
-    {showTag && (
-      <span class="faq-item__tag">
-        <Tag label={entry.tag} />
-      </span>
-    )}
+    {showTag && <span class="faq-item__tag">{entry.tag && <Tag label={entry.tag} />}</span>}
     <span class="faq-item__question">{glueUnits(entry.question)}</span>
     <span class="faq-item__plus" aria-hidden="true">
       +

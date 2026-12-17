@@ -7,6 +7,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { photoFileName } from './lib/photos';
+import { GENERAL_FAQ_TOPICS } from './lib/faqTopics';
 import { SCHEDULE_DAYS, SEGMENT_KINDS } from './lib/schedule';
 
 // PH4_CONTENT_DIR lets scripts/check-content-invalid.mjs point the recipe
@@ -220,17 +221,13 @@ const recipes = defineCollection({
   schema: recipeSchema,
 });
 
-/**
- * General FAQ groups: the recipe tags plus "erste schritte" (Valentin round 4),
- * shown as a third group below the two home columns.
- */
-export const GENERAL_FAQ_TAGS = [...FAQ_TAGS, 'erste schritte'] as const;
-
 // An entry has a text answer, or `flours: true` to render the flour table
 // from src/content/flours/flours.yaml as its answer.
 const generalFaqEntrySchema = z
   .object({
-    tag: z.enum(GENERAL_FAQ_TAGS),
+    topic: z.enum(GENERAL_FAQ_TOPICS),
+    // Optional small tag (ging schief / abkürzung); entries without one show none.
+    tag: z.enum(FAQ_TAGS).optional(),
     question: z.string().min(1),
     answer: z.string().min(1).optional(),
     flours: z.literal(true).optional(),
@@ -257,6 +254,7 @@ const flourSchema = z.object({
   name: z.string().min(1),
   origin: z.string().min(1),
   protein: z.string().min(1),
+  // Kept in the data, never shown on the site (Valentin: values not reliable).
   fiber: z.string().min(1),
   note: z.string().min(1),
   use: z.string().min(1),

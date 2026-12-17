@@ -1,76 +1,80 @@
 # Flours Valentin uses right now (general FAQ "Welche Mehle verwende ich?").
-# One place for the whole answer: replace this file when Valentin sends the
-# updated version. Values per 100 g; "–" = unknown, "ca." = typical value.
+# Built 1:1 from Valentin's list (incoming/mehl-uebersicht.md, round 4); one
+# place for the whole answer, replace it when he updates the list.
+# Values per 100 g from the pack or the maker's shop; "–" = no reliable value
+# ("keine Angabe"). `fiber` stays in the data but is NOT shown on the site:
+# Valentin's warning, the fibre values are not reliable.
 draft: true
 intro: "Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g."
 groups:
   - heading: Helle Weizenmehle
     flours:
       - name: "T55 / T550 (Tarwebloem T55/505)"
-        origin: Molen de Windotter
+        origin: "Molen de Windotter"
         protein: "14,1 g"
         fiber: "2,7 g"
         note: "mit Weizengluten aufgestärkt, stärkstes Mehl"
         use: "Ciabatta, Focaccia, Toast, Teige mit 75–85 % Wasser"
       - name: "T65 (Franse Tarwebloem T65)"
-        origin: Molen de Windotter
+        origin: "Molen de Windotter"
         protein: "11,1 g"
         fiber: "1,4 g"
         note: "mit Malz und Enzym, bräunt gut, kräftiger Geschmack"
         use: "Baguette, Landbrot, Standardbrot (68–75 % Wasser)"
-      - name: "Weizenmehl Type 550 S-fit"
-        origin: Heimatsmühle
+      - name: "Weizenmehl Type 550 S-Fit"
+        origin: "Heimatsmühle"
         protein: "12 g"
-        fiber: "–"
-        note: "für ein deutsches 550 sehr backstark"
+        fiber: "4,1 g"
+        note: "laut Packung hoher Feuchtklebergehalt, für ein deutsches 550 sehr backstark"
         use: "Weißbrot, gern 50/50 mit 1050"
-      - name: "Weizenmehl (vermutlich Type 550)"
-        origin: Alnatura
-        protein: "11 g"
-        fiber: "3,5 g"
-        note: "normales Supermarktmehl"
+      - name: "Weizenmehl (Tarwebloem)"
+        origin: "Luna e Terra (Demeter)"
+        protein: "–"
+        fiber: "–"
+        note: "Type unbekannt"
         use: "helle Brote, besser gemischt mit stärkerem Mehl"
   - heading: Dunkleres Weizenmehl
     flours:
       - name: "Weizenmehl Type 1050"
-        origin: Heimatsmühle
+        origin: "Heimatsmühle"
         protein: "12 g"
         fiber: "5,5 g"
         note: "kein Vollkorn, aber kräftiger und dunkler"
         use: "helles Landbrot, Mischungen, Ersatz für T65 in Vollkornbroten"
   - heading: Vollkornmehle
     flours:
-      - name: Weizenvollkorn
-        origin: Heimatsmühle
-        protein: "ca. 11 g"
-        fiber: "–"
-        note: "bindet mehr Wasser, gärt schneller"
-        use: "Vollkornanteil im Brot"
-      - name: Weizenvollkorn
-        origin: Alnatura
+      - name: "Weizenvollkorn"
+        origin: "Heimatsmühle"
         protein: "11 g"
-        fiber: "–"
+        fiber: "10 g"
         note: "bindet mehr Wasser, gärt schneller"
         use: "Vollkornanteil im Brot"
-      - name: Dinkelvollkorn
-        origin: Heimatsmühle
+      - name: "Weizenvollkorn"
+        origin: "Luna e Terra (Demeter)"
         protein: "–"
         fiber: "–"
+        note: "wie oben"
+        use: "Vollkornanteil im Brot"
+      - name: "Dinkelvollkorn"
+        origin: "Heimatsmühle"
+        protein: "12 g"
+        fiber: "12 g"
         note: "empfindliches Gluten: wenig kneten, sanft falten"
         use: "Dinkelanteil bis ca. 30 %"
-      - name: Dinkelvollkorn
-        origin: Alnatura
-        protein: "14 g"
-        fiber: "8,4 g"
-        note: "empfindliches Gluten (Wert der Demeter-Variante)"
-        use: "Dinkelanteil bis ca. 30 %"
-      - name: Roggenvollkorn
-        origin: Alnatura
-        protein: "ca. 8–9,5 g"
+      - name: "Dinkelvollkorn (Volkoren Speltmeel)"
+        origin: "Luna e Terra (Demeter)"
+        protein: "–"
         fiber: "–"
+        note: "wie oben"
+        use: "Dinkelanteil bis ca. 30 %"
+      - name: "Roggenvollkorn (Roggemeel Volkoren)"
+        origin: "Luna e Terra (Demeter)"
+        protein: "9,5 g"
+        fiber: "13 g"
         note: "kaum backstarkes Gluten, viel Aroma, hält Brot lange saftig"
         use: "Starter füttern, 10–20 % im Brot"
-# Three plain sentences below the table, no list markers (Valentin's voice, QA Q25).
+# Three plain sentences below the table, no list markers (Valentin's voice,
+# QA Q25); kept as written before, not the shorter "Faustregeln" of the list.
 rules:
   - "Die Backstärke steht im Eiweiß, nicht in der Type-Zahl. Für Brot nehme ich mindestens 11 g, für viel Wasser 12 bis 14 g."
   - "Mehr Ballaststoffe heißt mehr Wasser im Teig und eine schnellere Gärung, deshalb gebe ich je nach Mehl ein paar Gramm Wasser mehr dazu."

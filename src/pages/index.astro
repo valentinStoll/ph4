@@ -14,7 +14,7 @@ import RecipeList from '../components/RecipeList.astro';
 import {
   getFlours,
   getGeneralFaq,
-  getLessonGroups,
+  getLessonTopics,
   getVisibleRecipes,
   getStarter,
 } from '../lib/recipes';
@@ -86,7 +86,7 @@ const starterHref = withBase('/starter/');
       <RecipeList recipes={recipes} />
     </section>
 
-    <HomeLessons groups={getLessonGroups(await getGeneralFaq())} flours={await getFlours()} />
+    <HomeLessons topics={getLessonTopics(await getGeneralFaq())} flours={await getFlours()} />
   </div>
 </BaseLayout>
 
