@@ -44,16 +44,12 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 medium → stop criterion met; batches 1–8 committed. Open: B-005, B-015 (low), plus "needs Valentin" rows. 5.3b only if usage is left.
 
 ## Where to continue
-**Paused 2026-12-17 on Valentin's request (stop at a clean point and wait).** Round 3 batches F–J and docs/TEXTE.md are committed; B-076…B-092 fixed. QA round 1 results so far are committed in docs/qa/:
-- 1512×860: all four cells done (home+starter, published, drafts, PDF/404/legal) → docs/qa/round-1-1512.md
-- 1280×800: home+starter, published, drafts done → docs/qa/round-1-1280.md
-Critics run at most three at a time, one browser each, closed after use (an earlier run hit the process limit: "fork failed").
-Resume in this order:
-1. `df -h ~` (disk rule; keep only the current and previous .shots round — .shots/qa-1 is the current round, batch-j the previous).
-2. Remaining QA round 1 cells, each with a fresh verifier critic (same prompt as the committed cells): 1280 PDF/404/legal; then 390×844 home+starter, published, drafts, PDF/404/legal. Save each result to docs/qa/round-1-<viewport>.md.
-3. Write the full matrix into BUGS.md ("QA matrix": rows Q1–Q24, columns route × viewport) and add every fail as a B-row (dedupe across viewports). Most important so far (medium): schedule chips covering the oven segment/ticks; bake hint pushes the doneness arrow off its step; "0 g" rows on BR-06/07/08; invented oven times in schedules (BR-05/06/07/08); BR-05 Dinkel variant "0 g TODO"; visible "Entwurf: " prefixes (BR-01 same-day, starter); starter jar "4–6 h"; rules above headings (starter, legal); button placement/nowrap (starter back link, 404, toggles); general FAQ questions still on BR-03/BR-04.
-4. Fix in batches (builder → verify → commit), re-run failing cells with fresh critics until all pass.
-5. Then 5.1 → 5.4 again (refresh REPORT.md, incl. drafts, TEXTE.md, round 3).
+QA round 1 is complete (all 12 cells: 1512, 1280, 390 × home+starter, published, drafts, PDF/404/legal; results in docs/qa/). Matrix and deduplicated fails B-093…B-111 are in BUGS.md ("QA matrix (round 1)").
+Next:
+1. `df -h ~` (disk rule; .shots/qa-1 is the current round).
+2. Fix in batches, builder → verify → commit: batch K (layout/CSS: B-093…B-101), batch L (logic: B-102…B-107, B-110), batch M (content: B-108, B-109, the fixable parts of B-111).
+3. Re-run failing cells with fresh critics (desktop cells first, they predate round 4) until all pass.
+4. Then 5.1 → 5.4 again (refresh REPORT.md, incl. drafts, TEXTE.md, rounds 3 and 4).
 
 ## Valentin round 4 (2026-12-17): new BR-01 media + general FAQ texts
 Order: (1) media from incoming/ (photos BR-01 hero + detail, crumb squeeze video, 3 variants on /test/crumb-video/), (2) general FAQ content, then continue "Where to continue".
