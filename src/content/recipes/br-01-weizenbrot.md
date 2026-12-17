@@ -1,7 +1,7 @@
 ---
 code: BR-01
 title: Weizenbrot
-subtitle: "TODO(valentin): ein Satz"
+subtitle: "Krachende Kruste, offene Krume und gerade so viel Säure, dass man es merkt."
 order: 1
 loaf: { lengthCm: 30, widthCm: 20, sizePlaceholder: true, basket: "gärkorb oval 30 cm" }  # TODO(valentin): echte Maße
 # Photos: Valentin round 4 (IMG_1209, IMG_1226); rund.jpg stays in src/assets/photos.

@@ -74,7 +74,7 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [x] 8. Leftovers: sheet lines are never cut at a comma (B-092 rule, tests/bugs-j.spec.ts); checked every step against its sheet line, restored the scoring depth "1 cm" in the bake lines (BR-01…BR-04) and "ca. 4 h ab starter" in the baguette Stockgare; new test: every °C, cm and lid time of a step is on its sheet line (tests/round5.spec.ts). tools/photo_look.py was already committed (711ab36).
 - [x] 9. Home structure: intro = wordmark + lead + loaf, no button; "Erst der Starter" right after it with Valentin's sentence, jar with stage rows and the only starter button "So füttere ich ihn" (same block on mobile, order heading, sentence, jar, rows, button; the ink box is gone); then Rezepte, Mehl-Übersicht, FAQ, "Über pH4" with the second paragraph. Loaf note "damit dein brot genauso aufgeht". Jar: note removed, mono scale labels "start" (at the = band) and "×2" (twice the fed level) on home and /starter/. Shots .shots/final/b9-*.
 - [x] 10. FAQ only on home: no recipe FAQ or hint section; recipe-only questions moved to the general FAQ (draft); sidebar button "? | WAS ICH GELERNT HABE →" (after the Arbeitsplan closing line on mobile).
-- [ ] 11. Recipe subtitles (final, also meta description)
+- [x] 11. Recipe subtitles (final, also meta description): Valentin's eight sentences verbatim; the page already used the subtitle as meta and og description.
 - [ ] 12. Meta descriptions home + starter
 - [ ] 13. Starter row tag "ST-00 →" in every Stückliste
 - [ ] 14. Saatenbrot seed crust step + "1 Handvoll · Leinsamen für die Kruste" (not scaled)
@@ -86,6 +86,7 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [ ] 20. Legal: no Impressum; short /datenschutz page linked in the footer (GitHub Pages hosting with IP logs, no cookies, no tracking, local fonts; Verantwortlich Valentin Stoll, e-mail TODO(valentin)).
 
 Assumptions (round 5):
+- Block 11: the BR-08 subtitle runs to three lines in the 1512 hero (the hero reserves two); left as is, nothing below overlaps.
 - Block 10: nine recipe-only questions moved into the general FAQ (Teig & Gare, Backen & Aufbewahren, Mehl), each marked draft in a comment with its source recipe; colons in three answers rewritten as commas or periods. The recipe FAQ placeholders ("TODO(valentin)" questions) were dropped, not moved.
 - Block 10: the PDF tip now comes from the recipe notes only (there is no recipe FAQ to pick from). The "Was ich gelernt habe" link points to the home FAQ heading (#gelernt). The PDF section keeps the bottom space the recipe FAQ used to give, so the tilted sheet clears the footer rule.
 - Block 10: the label never wraps (checked at 320, 390, 1280 and 1512); on mobile the hidden viewfinder corners are not scaled, so the full-width box does not widen the page.

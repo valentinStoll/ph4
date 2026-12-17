@@ -92,7 +92,7 @@ test.describe('BR-01', () => {
     );
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       'content',
-      'TODO(valentin): ein Satz',
+      'Krachende Kruste, offene Krume und gerade so viel Säure, dass man es merkt.',
     );
     await expect(page.locator('a', { hasText: 'PDF laden' })).toHaveAttribute(
       'href',

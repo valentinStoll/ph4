@@ -1,7 +1,7 @@
 ---
 code: BR-08
 title: Baguette
-subtitle: "TODO(valentin): ein Satz"
+subtitle: "Französisches T65, lange geführt. Goldene Kruste mit aufgesprungenen Schnitten, innen weich und aromatisch."
 order: 8
 loaf: { lengthCm: 35, widthCm: 8, sizePlaceholder: true, basket: "bemehltes geschirrtuch", yieldLabel: "3 baguettes" }  # Länge aus incoming/rezepte-sauerteig.md (auf ca. 35 cm auslängen), Breite TODO(valentin)
 # photos: TODO(valentin): loaf + crumb photo in src/assets/photos, then set published: true

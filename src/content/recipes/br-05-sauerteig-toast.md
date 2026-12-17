@@ -1,7 +1,7 @@
 ---
 code: BR-05
 title: Sauerteig-Toast
-subtitle: "TODO(valentin): ein Satz"
+subtitle: "Duftet schon im Ofen nach Butter. Goldbraun, fluffig und so, wie Toast eigentlich schmecken sollte."
 order: 5
 loaf: { lengthCm: 25, widthCm: 11, sizePlaceholder: true, basket: "kastenform mit deckel, TODO(valentin): größe", yieldLabel: "1 toastbrot" }  # TODO(valentin): echte Maße der Form (lengthCm/widthCm sind Platzhalter)
 photos: { loaf: /photos/toast.jpg, crumb: /photos/toastscheibe.jpg }

@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-17. Gesamt: **1503 Texte**, davon **347 fertig**, **1101 Entwurf**, **55 TODO(valentin)**.
+Stand: 2026-12-17. Gesamt: **1503 Texte**, davon **347 fertig**, **1117 Entwurf**, **39 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -335,16 +335,16 @@ Seite /starter/.
 
 Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
-134 Texte: 19 fertig, 111 Entwurf, 4 TODO(valentin).
+134 Texte: 19 fertig, 113 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
 | Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro | Weizenbrot · pH4 | fertig |
-| Suchmaschinen und Link-Vorschau · Beschreibung · br-01-weizenbrot.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Suchmaschinen und Link-Vorschau · Beschreibung · br-01-weizenbrot.md › subtitle | Krachende Kruste, offene Krume und gerade so viel Säure, dass man es merkt. | Entwurf |
 | Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro | BR-01 / Weizenbrot / BR-01 · über nacht · ca. 24 h | fertig |
 | Hero · Code · br-01-weizenbrot.md › code | BR-01 | fertig |
 | Hero · Titel (auch Navigation, Rezeptliste, Schriftfeld) · br-01-weizenbrot.md › title | Weizenbrot | fertig |
-| Hero · Untertitel · br-01-weizenbrot.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Hero · Untertitel · br-01-weizenbrot.md › subtitle | Krachende Kruste, offene Krume und gerade so viel Säure, dass man es merkt. | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-01-weizenbrot.md › plans.nacht.duration | ca. 24 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-01-weizenbrot.md › plans.tag.duration | ca. 12 h | Entwurf |
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Weizenbrot, der ganze Laib | fertig |
@@ -478,16 +478,16 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
 Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
-145 Texte: 20 fertig, 121 Entwurf, 4 TODO(valentin).
+145 Texte: 20 fertig, 123 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
 | Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro | Vollkornbrot · pH4 | fertig |
-| Suchmaschinen und Link-Vorschau · Beschreibung · br-02-vollkornbrot.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Suchmaschinen und Link-Vorschau · Beschreibung · br-02-vollkornbrot.md › subtitle | Saftige Krume und volles Getreidearoma. Ein Brot, das lange satt hält und tagelang frisch bleibt. | Entwurf |
 | Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro | BR-02 / Vollkornbrot / BR-02 · über nacht · ca. 23 h | fertig |
 | Hero · Code · br-02-vollkornbrot.md › code | BR-02 | fertig |
 | Hero · Titel (auch Navigation, Rezeptliste, Schriftfeld) · br-02-vollkornbrot.md › title | Vollkornbrot | fertig |
-| Hero · Untertitel · br-02-vollkornbrot.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Hero · Untertitel · br-02-vollkornbrot.md › subtitle | Saftige Krume und volles Getreidearoma. Ein Brot, das lange satt hält und tagelang frisch bleibt. | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-02-vollkornbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-02-vollkornbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Vollkornbrot, der ganze Laib | fertig |
@@ -632,16 +632,16 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
 Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-03-roggenmischbrot.md.
 
-127 Texte: 19 fertig, 104 Entwurf, 4 TODO(valentin).
+127 Texte: 19 fertig, 106 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
 | Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro | Roggenmischbrot · pH4 | fertig |
-| Suchmaschinen und Link-Vorschau · Beschreibung · br-03-roggenmischbrot.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Suchmaschinen und Link-Vorschau · Beschreibung · br-03-roggenmischbrot.md › subtitle | 20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch. | Entwurf |
 | Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro | BR-03 / Roggenmischbrot / BR-03 · über nacht · ca. 23 h | fertig |
 | Hero · Code · br-03-roggenmischbrot.md › code | BR-03 | fertig |
 | Hero · Titel (auch Navigation, Rezeptliste, Schriftfeld) · br-03-roggenmischbrot.md › title | Roggenmischbrot | fertig |
-| Hero · Untertitel · br-03-roggenmischbrot.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Hero · Untertitel · br-03-roggenmischbrot.md › subtitle | 20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch. | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-03-roggenmischbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-03-roggenmischbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
@@ -768,16 +768,16 @@ Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entw
 
 Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-04-saatenbrot.md.
 
-124 Texte: 17 fertig, 103 Entwurf, 4 TODO(valentin).
+124 Texte: 17 fertig, 105 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
 | Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro | Saatenbrot · pH4 | fertig |
-| Suchmaschinen und Link-Vorschau · Beschreibung · br-04-saatenbrot.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Suchmaschinen und Link-Vorschau · Beschreibung · br-04-saatenbrot.md › subtitle | Hanf und Leinsamen. Nussiges Aroma, saftige Krume und knusprige Leinsamen auf der Kruste. | Entwurf |
 | Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro | BR-04 / Saatenbrot / BR-04 · über nacht · ca. 25 h | fertig |
 | Hero · Code · br-04-saatenbrot.md › code | BR-04 | fertig |
 | Hero · Titel (auch Navigation, Rezeptliste, Schriftfeld) · br-04-saatenbrot.md › title | Saatenbrot | fertig |
-| Hero · Untertitel · br-04-saatenbrot.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Hero · Untertitel · br-04-saatenbrot.md › subtitle | Hanf und Leinsamen. Nussiges Aroma, saftige Krume und knusprige Leinsamen auf der Kruste. | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-04-saatenbrot.md › plans.nacht.duration | ca. 25 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-04-saatenbrot.md › plans.tag.duration | ca. 13 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
@@ -901,16 +901,16 @@ Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf�
 
 Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
-135 Texte: 18 fertig, 112 Entwurf, 5 TODO(valentin).
+135 Texte: 18 fertig, 114 Entwurf, 3 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
 | Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro | Sauerteig-Toast · pH4 | fertig |
-| Suchmaschinen und Link-Vorschau · Beschreibung · br-05-sauerteig-toast.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Suchmaschinen und Link-Vorschau · Beschreibung · br-05-sauerteig-toast.md › subtitle | Duftet schon im Ofen nach Butter. Goldbraun, fluffig und so, wie Toast eigentlich schmecken sollte. | Entwurf |
 | Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro | BR-05 / Sauerteig-Toast / BR-05 · an einem tag · ca. 12 h | fertig |
 | Hero · Code · br-05-sauerteig-toast.md › code | BR-05 | fertig |
 | Hero · Titel (auch Navigation, Rezeptliste, Schriftfeld) · br-05-sauerteig-toast.md › title | Sauerteig-Toast | fertig |
-| Hero · Untertitel · br-05-sauerteig-toast.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Hero · Untertitel · br-05-sauerteig-toast.md › subtitle | Duftet schon im Ofen nach Butter. Goldbraun, fluffig und so, wie Toast eigentlich schmecken sollte. | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-05-sauerteig-toast.md › plans.tag.duration | ca. 12 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-05-sauerteig-toast.md › plans.nacht.duration | ca. 28 h | Entwurf |
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast | fertig |
@@ -1045,16 +1045,16 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
 Seite /rezepte/br-06-focaccia/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-06-focaccia.md.
 
-92 Texte: 16 fertig, 74 Entwurf, 2 TODO(valentin).
+92 Texte: 16 fertig, 76 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
 | Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro | Focaccia · pH4 | fertig |
-| Suchmaschinen und Link-Vorschau · Beschreibung · br-06-focaccia.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Suchmaschinen und Link-Vorschau · Beschreibung · br-06-focaccia.md › subtitle | Viel Wasser, gutes Olivenöl und Meersalz. Außen knusprig, innen luftig mit großen Poren. | Entwurf |
 | Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro | BR-06 / Focaccia / BR-06 · über nacht · ca. 24 h | fertig |
 | Hero · Code · br-06-focaccia.md › code | BR-06 | fertig |
 | Hero · Titel (auch Navigation, Rezeptliste, Schriftfeld) · br-06-focaccia.md › title | Focaccia | fertig |
-| Hero · Untertitel · br-06-focaccia.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Hero · Untertitel · br-06-focaccia.md › subtitle | Viel Wasser, gutes Olivenöl und Meersalz. Außen knusprig, innen luftig mit großen Poren. | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-06-focaccia.md › plans.nacht.duration | ca. 24 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-06-focaccia.md › plans.tag.duration | ca. 10 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
@@ -1146,16 +1146,16 @@ Seite /rezepte/br-06-focaccia/ (noch nicht veröffentlicht, Marke „entwurf“)
 
 Seite /rezepte/br-07-ciabatta/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-07-ciabatta.md.
 
-109 Texte: 16 fertig, 89 Entwurf, 4 TODO(valentin).
+109 Texte: 16 fertig, 91 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
 | Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro | Ciabatta · pH4 | fertig |
-| Suchmaschinen und Link-Vorschau · Beschreibung · br-07-ciabatta.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Suchmaschinen und Link-Vorschau · Beschreibung · br-07-ciabatta.md › subtitle | Dünne, splittrige Kruste und eine offene, glänzende Krume. Zum Belegen oder einfach mit Olivenöl. | Entwurf |
 | Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro | BR-07 / Ciabatta / BR-07 · über nacht · ca. 27 h | fertig |
 | Hero · Code · br-07-ciabatta.md › code | BR-07 | fertig |
 | Hero · Titel (auch Navigation, Rezeptliste, Schriftfeld) · br-07-ciabatta.md › title | Ciabatta | fertig |
-| Hero · Untertitel · br-07-ciabatta.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Hero · Untertitel · br-07-ciabatta.md › subtitle | Dünne, splittrige Kruste und eine offene, glänzende Krume. Zum Belegen oder einfach mit Olivenöl. | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-07-ciabatta.md › plans.nacht.duration | ca. 27 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-07-ciabatta.md › plans.tag.duration | ca. 10 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
@@ -1264,16 +1264,16 @@ Seite /rezepte/br-07-ciabatta/ (noch nicht veröffentlicht, Marke „entwurf“)
 
 Seite /rezepte/br-08-baguette/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-08-baguette.md.
 
-111 Texte: 16 fertig, 91 Entwurf, 4 TODO(valentin).
+111 Texte: 16 fertig, 93 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
 | Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro | Baguette · pH4 | fertig |
-| Suchmaschinen und Link-Vorschau · Beschreibung · br-08-baguette.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Suchmaschinen und Link-Vorschau · Beschreibung · br-08-baguette.md › subtitle | Französisches T65, lange geführt. Goldene Kruste mit aufgesprungenen Schnitten, innen weich und aromatisch. | Entwurf |
 | Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro | BR-08 / Baguette / BR-08 · über nacht · ca. 26 h | fertig |
 | Hero · Code · br-08-baguette.md › code | BR-08 | fertig |
 | Hero · Titel (auch Navigation, Rezeptliste, Schriftfeld) · br-08-baguette.md › title | Baguette | fertig |
-| Hero · Untertitel · br-08-baguette.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Hero · Untertitel · br-08-baguette.md › subtitle | Französisches T65, lange geführt. Goldene Kruste mit aufgesprungenen Schnitten, innen weich und aromatisch. | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-08-baguette.md › plans.nacht.duration | ca. 26 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-08-baguette.md › plans.tag.duration | ca. 10 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |

@@ -1,7 +1,7 @@
 ---
 code: BR-07
 title: Ciabatta
-subtitle: "TODO(valentin): ein Satz"
+subtitle: "Dünne, splittrige Kruste und eine offene, glänzende Krume. Zum Belegen oder einfach mit Olivenöl."
 order: 7
 loaf: { lengthCm: 30, widthCm: 12, sizePlaceholder: true, basket: "blech mit backpapier", yieldLabel: "4 ciabatta" }  # TODO(valentin): echte Maße
 # photos: TODO(valentin): loaf + crumb photo in src/assets/photos, then set published: true

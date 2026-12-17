@@ -1,7 +1,7 @@
 ---
 code: BR-06
 title: Focaccia
-subtitle: "TODO(valentin): ein Satz"
+subtitle: "Viel Wasser, gutes Olivenöl und Meersalz. Außen knusprig, innen luftig mit großen Poren."
 order: 6
 loaf: { lengthCm: 30, widthCm: 20, basket: "backform, ca. 30 × 20 cm", yieldLabel: "1 blech" }  # Form aus incoming/rezepte-sauerteig.md, TODO(valentin): prüfen
 # photos: TODO(valentin): loaf + crumb photo in src/assets/photos, then set published: true

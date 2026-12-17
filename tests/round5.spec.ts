@@ -470,3 +470,35 @@ test.describe('10. FAQ only on the home page', () => {
     ).toHaveCount(1);
   });
 });
+
+test.describe('11. recipe subtitles', () => {
+  const SUBTITLES: Record<string, string> = {
+    'br-01-weizenbrot':
+      'Krachende Kruste, offene Krume und gerade so viel Säure, dass man es merkt.',
+    'br-02-vollkornbrot':
+      'Saftige Krume und volles Getreidearoma. Ein Brot, das lange satt hält und tagelang frisch bleibt.',
+    'br-03-roggenmischbrot': '20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch.',
+    'br-04-saatenbrot':
+      'Hanf und Leinsamen. Nussiges Aroma, saftige Krume und knusprige Leinsamen auf der Kruste.',
+    'br-05-sauerteig-toast':
+      'Duftet schon im Ofen nach Butter. Goldbraun, fluffig und so, wie Toast eigentlich schmecken sollte.',
+    'br-06-focaccia':
+      'Viel Wasser, gutes Olivenöl und Meersalz. Außen knusprig, innen luftig mit großen Poren.',
+    'br-07-ciabatta':
+      'Dünne, splittrige Kruste und eine offene, glänzende Krume. Zum Belegen oder einfach mit Olivenöl.',
+    'br-08-baguette':
+      'Französisches T65, lange geführt. Goldene Kruste mit aufgesprungenen Schnitten, innen weich und aromatisch.',
+  };
+
+  for (const [id, subtitle] of Object.entries(SUBTITLES)) {
+    test(`${id}: subtitle and meta description`, async ({ page }) => {
+      await open(page, `rezepte/${id}/`);
+      await expect(page.locator('.page-hero__subtitle')).toHaveText(subtitle);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', subtitle);
+      await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
+        'content',
+        subtitle,
+      );
+    });
+  }
+});

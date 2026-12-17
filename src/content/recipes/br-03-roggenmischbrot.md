@@ -1,7 +1,7 @@
 ---
 code: BR-03
 title: Roggenmischbrot
-subtitle: "TODO(valentin): ein Satz"
+subtitle: "20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch."
 order: 3
 loaf: { lengthCm: 30, widthCm: 20, sizePlaceholder: true, basket: "gärkorb oval 30 cm" }  # TODO(valentin): echte Maße
 # photos: TODO(valentin): loaf + crumb photo in src/assets/photos, then set published: true
