@@ -17,9 +17,6 @@ jarStages:
       note: "im winter eher 4–6 h",
     }
   - { label: fällt wieder zusammen, time: danach, hint: "TODO(valentin)" }
-# Home starter box text (the starter page no longer shows it, Valentin round 5).
-# ENTWURF, TODO(valentin): rewrite in your own words
-intro: "Entwurf: Mein Starter ist ein Weizenvollkorn-Starter. Ich füttere ihn einmal am Tag und backe, wenn er verdoppelt ist."
 # Valentin round 5 (final wording, use exactly).
 sections:
   - heading: Was 1:1:1 heißt
@@ -46,8 +43,6 @@ feedGuide:
   - { when: "in 3–4 h backen", ratio: "1:1:1", peak: "3–4 h" }
   - { when: nachmittags backen, ratio: "1:3:3", peak: "6–8 h", unconfirmed: true }
   - { when: nächster Morgen, ratio: "1:5:5 (abends)", peak: "10–12 h" }
-# TODO(valentin): confirm wording (from mockup)
-jarNote: "die = striche sind mein gummiband."
 # Valentin round 4 (IMG_1190, photo look, square crop around the jar).
 photo:
   src: /photos/starter-glas.jpg

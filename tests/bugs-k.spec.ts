@@ -37,10 +37,10 @@ test.describe('B-094: buttons never wrap and are touch sized', () => {
     }
   });
 
-  test('home "Zum Starter" is 44px tall on touch', async ({ page }) => {
-    test.skip(!isMobile(page), 'compact starter box is mobile only');
+  test('home "So füttere ich ihn" is 44px tall on touch', async ({ page }) => {
+    test.skip(!isMobile(page), 'touch only');
     await open(page, '');
-    const button = page.locator('.home-starter__compact-button');
+    const button = page.locator('.home-starter__button');
     await expect(button).toHaveCSS('white-space', 'nowrap');
     expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(MIN_TAP_TARGET);
   });

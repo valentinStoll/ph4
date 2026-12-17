@@ -23,7 +23,6 @@ const starter = (await getStarter()).data;
         Mein Starter lebt im Glas. Ich backe, wenn er sich verdoppelt hat. Das Glas zeigt den
         Rhythmus.
       </p>
-      <Fragment slot="note">{starter.jarNote}</Fragment>
       <StarterButton slot="actions" href={withBase('starter/')} class="check__button">
         So füttere ich ihn
       </StarterButton>

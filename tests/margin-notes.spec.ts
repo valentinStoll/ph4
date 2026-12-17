@@ -29,7 +29,6 @@ interface NoteGeometry {
  * Collects the visible notes of a page with their tip and the expected target
  * point. Target rules per note kind:
  * - loaf note: the `loaf-ear` anchor of the loaf,
- * - jar note: right edge of the right `=` glyph of the jar art,
  * - work plan note: bottom-left corner of the step text it comments on.
  */
 async function measureNotes(page: Page): Promise<NoteGeometry[]> {
@@ -83,31 +82,6 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
           ) {
             throw new Error('loaf-ear target is outside the ridge area of the loaf sprite');
           }
-        } else if (note.closest('[data-starter-jar]') && !note.closest('.starter-jar__stage')) {
-          label = 'jar';
-          const art = note.closest('[data-starter-jar]')!.querySelector('[data-starter-jar-art]')!;
-          const text = art.firstChild as Text;
-          const lines = text.data.split('\n');
-          const row = lines.findIndex((line) => line.includes('='));
-          const offset = lines.slice(0, row).reduce((sum, line) => sum + line.length + 1, 0);
-          const col = lines[row].lastIndexOf('=');
-          const range = document.createRange();
-          range.setStart(text, offset + col);
-          range.setEnd(text, offset + col + 1);
-          const glyph = pageRect(range.getBoundingClientRect());
-          // Tip just right of the glyph, at the vertical middle of the drawn
-          // "=" strokes (B-066): the range rect is the font's content box, the
-          // ink sits lower, so locate it via the canvas text metrics.
-          const style = getComputedStyle(art);
-          const ctx = document.createElement('canvas').getContext('2d')!;
-          ctx.font = `${style.fontSize} ${style.fontFamily}`;
-          const metrics = ctx.measureText('=');
-          const inkMiddleAboveBaseline =
-            (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
-          target = {
-            x: glyph.x + glyph.width,
-            y: glyph.y + metrics.fontBoundingBoxAscent - inkMiddleAboveBaseline,
-          };
         } else if (note.closest('.starter-jar__stage')) {
           // Round 5: stage note under its row, arrow up at the time column.
           label = 'stage';
@@ -210,13 +184,6 @@ async function checkNotes(
         document.querySelectorAll('[data-note-dot]').forEach((d) => d.remove()),
       );
     }
-    if (note.label.startsWith('jar')) {
-      // B-066: the arrowhead must sit on the "=" line, not above it.
-      expect(
-        Math.abs(note.tip.y - note.target.y),
-        `${note.label}: vertical offset to the "=" glyph centre`,
-      ).toBeLessThanOrEqual(3);
-    }
     expect(
       distance,
       `${note.label}: tip (${note.tip.x.toFixed(0)},${note.tip.y.toFixed(0)}) vs target (${note.target.x.toFixed(0)},${note.target.y.toFixed(0)})`,
@@ -224,16 +191,13 @@ async function checkNotes(
   }
 }
 
-test('home: loaf and jar notes point at their targets', async ({ page }, testInfo) => {
+test('home: wordmark and loaf notes point at their targets', async ({ page }, testInfo) => {
   await page.goto(basePath());
-  // Mobile hides the full jar block (and its note); desktop hides the compact one.
-  const expected = testInfo.project.name.startsWith('mobile')
-    ? ['wordmark', 'loaf']
-    : ['wordmark', 'loaf', 'jar'];
-  await checkNotes(page, testInfo, expected, 'home');
+  // Round 5: the jar has scale labels instead of a note (tests/round5.spec.ts).
+  await checkNotes(page, testInfo, ['wordmark', 'loaf'], 'home');
 });
 
-test('starter page: jar note points at the rubber band', async ({ page }, testInfo) => {
+test('starter page: stage and section notes point at their targets', async ({ page }, testInfo) => {
   await page.goto(`${basePath()}starter/`);
   // Round 5: stage note, the temperature note beside the text and the flour
   // note with its arrow on "Roggenanteil" (desktop) or under the text (mobile).
@@ -241,7 +205,7 @@ test('starter page: jar note points at the rubber band', async ({ page }, testIn
   await checkNotes(
     page,
     testInfo,
-    mobile ? ['jar', 'stage', 'section', 'section'] : ['jar', 'stage', 'section', 'target'],
+    mobile ? ['stage', 'section', 'section'] : ['stage', 'section', 'target'],
     'starter',
   );
 });

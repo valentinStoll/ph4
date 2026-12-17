@@ -1,8 +1,9 @@
 ---
 /**
  * Home page (SPEC §4; Final-Start desktop, Final-Mobil-Start mobile).
- * Order: wordmark, intro with loaf, starter, recipe list, flour overview
- * (#mehl-uebersicht), lessons, footer
+ * Order (Valentin round 5, block 9): wordmark, intro (lead + loaf), starter
+ * ("Erst der Starter", jar, the only starter button), recipe list, flour
+ * overview (#mehl-uebersicht), lessons (FAQ), "Über pH4", footer
  * (MorphNav and footer come from BaseLayout).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -23,7 +24,6 @@ import {
   getStarter,
 } from '../lib/recipes';
 import { SITE_NAME } from '../config';
-import { stripDraftMarker } from '../lib/draftText';
 import { withBase } from '../lib/url';
 
 const recipes = await getVisibleRecipes();
@@ -65,10 +65,12 @@ const starterHref = withBase('/starter/');
       </MarginNote>
     </div>
 
-    <HomeIntro starter={starter} starterHref={starterHref} />
+    <HomeIntro />
 
     <section class="home-starter" aria-label="Starter" data-home-section="starter">
-      <!-- Desktop (Final-Start): code row, animated jar, rhythm rows. -->
+      <!-- Code row, animated jar, stage rows, the only starter button on the
+           home page (Valentin round 5, block 9; also on mobile, in the order
+           heading, sentence, jar, stage rows, button). -->
       <div class="home-starter__full">
         <div class="home-starter__code-row">
           <span class="home-code">{starter.code}</span>
@@ -82,27 +84,11 @@ const starterHref = withBase('/starter/');
             <br />
             Starter
           </Reveal>
-          <p class="home-starter__intro">{stripDraftMarker(starter.intro)}</p>
-          <Fragment slot="note">{starter.jarNote}</Fragment>
+          <p class="home-starter__intro">{HOME_INTRO.starterLead}</p>
           <StarterButton slot="actions" href={starterHref} class="home-starter__button">
             So füttere ich ihn
           </StarterButton>
         </StarterJar>
-      </div>
-
-      <!-- Mobile (Final-Mobil-Start): ink box, text left, compact animated jar right (B-002). -->
-      <div class="home-starter__compact">
-        <div>
-          <span class="home-starter__compact-code">{starter.code}</span>
-          <Reveal as="h2" class="home-starter__compact-heading">
-            Erst der Starter
-          </Reveal>
-          <p class="home-starter__compact-intro">{stripDraftMarker(starter.intro)}</p>
-          <StarterButton href={starterHref} onInk class="home-starter__compact-button">
-            Zum Starter
-          </StarterButton>
-        </div>
-        <StarterJar stages={starter.jarStages} artOnly class="home-starter__compact-jar" />
       </div>
     </section>
 
@@ -119,6 +105,16 @@ const starterHref = withBase('/starter/');
     <FlourOverview recipes={recipes} />
 
     <HomeLessons topics={getLessonTopics(await getGeneralFaq())} flours={await getFlours()} />
+
+    <!-- Valentin round 5: his second intro paragraph, verbatim, at the end. -->
+    <section class="home-about" aria-labelledby="ueber" data-home-section="about">
+      <div class="home-section-head">
+        <Reveal as="h2" id="ueber" class="home-recipes__heading">
+          Über pH4
+        </Reveal>
+      </div>
+      <p class="home-about__text">{HOME_INTRO.about}</p>
+    </section>
   </div>
 </BaseLayout>
 
@@ -236,8 +232,13 @@ const starterHref = withBase('/starter/');
     margin-top: 28px;
   }
 
-  .home-starter__compact {
-    display: none;
+  /* "Über pH4": Valentin's second paragraph in the body measure. */
+  .home-about {
+    padding-bottom: var(--space-2xl);
+  }
+
+  .home-about__text {
+    max-width: 68ch;
   }
 
   /* Section heads. */
@@ -283,63 +284,36 @@ const starterHref = withBase('/starter/');
       }
     }
 
-    /* Starter: compact ink box, full bleed (Final-Mobil-Start). */
+    /* Starter: heading and sentence first, then jar, stage rows and the
+     * button (the jar's text column dissolves into its grid). */
     .home-starter {
-      padding-bottom: 0;
+      padding: 30px 0 0;
     }
 
-    .home-starter__full {
-      display: none;
+    .home-starter__full :global(.home-starter__jar) {
+      margin-top: 18px;
     }
 
-    .home-starter__compact {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 120px;
-      gap: 12px;
-      align-items: end;
-      margin: 34px calc(-1 * var(--page-margin)) 0;
-      padding: 22px var(--page-margin);
-      background: var(--ink);
-      color: var(--paper);
+    .home-starter__full :global(.home-starter__jar .starter-jar__text) {
+      display: contents;
     }
 
-    .home-starter__compact-code {
-      font-family: var(--font-stencil);
-      font-weight: 900;
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      white-space: nowrap;
+    .home-starter__full :global(.home-starter__jar .starter-jar__figure) {
+      order: 2;
     }
 
-    .home-starter__compact :global(.home-starter__compact-heading) {
-      margin: 6px 0 10px;
-      font-family: var(--font-display);
-      font-weight: 900;
-      font-size: 52px;
-      line-height: 0.85;
-      text-transform: uppercase;
+    .home-starter__full :global(.home-starter__jar .starter-jar__stages) {
+      order: 3;
     }
 
-    .home-starter__compact-intro {
-      margin-bottom: 14px;
-      font-size: 14px;
-      line-height: 1.45;
+    .home-starter__full :global(.home-starter__button) {
+      order: 4;
+      justify-self: start;
+      margin-top: 0;
     }
 
-    /* Final-Mobil-Start "Zum Starter": 14px padding, 18px label, SPEC §4 item 4.
-     * 44px tall instead of SPEC's 40px: touch target (QA Q6, B-094). */
-    .home-starter__compact :global(.home-starter__compact-button) {
-      display: inline-flex;
-      align-items: center;
-      height: 44px;
-      padding: 0 14px;
-      font-size: 18px;
-    }
-
-    /* 120 px column right of the text, bottom-aligned (Final-Mobil-Start). */
-    .home-starter__compact :global(.home-starter__compact-jar) {
-      color: var(--paper);
+    .home-starter__intro {
+      margin: 0;
     }
 
     .home-recipes {

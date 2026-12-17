@@ -68,7 +68,7 @@ test('loaf has a German text alternative', async ({ page }) => {
 test('margin note has an arrow and is rotated', async ({ page }) => {
   await page.goto(PAGE);
   const note = page.locator('[data-check-loaf] [data-margin-note]');
-  await expect(note).toContainText('das ohr! entsteht im ofen');
+  await expect(note).toContainText('damit dein brot');
   await expect(note.locator('svg[aria-hidden="true"] path')).toHaveCount(2);
   const angle = await note.evaluate((element) => {
     const { a, b } = new DOMMatrix(getComputedStyle(element).transform);

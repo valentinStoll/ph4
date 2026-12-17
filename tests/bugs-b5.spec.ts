@@ -1,15 +1,10 @@
 import { test, expect } from './fixtures';
-import { settleAnimations } from './helpers';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { glueUnits } from '../src/lib/typography';
 
 // Quality loop batch 5 (B-039 … B-048). Landscape checks live in landscape.spec.ts.
 const BASE = basePath();
 const BR01 = `${BASE}rezepte/br-01-weizenbrot/`;
-/** WCAG 1.4.11: minimum contrast for UI components and graphics. */
-const NON_TEXT_CONTRAST = 3;
-/** Ink colour of the starter box background (--ink) as rgb. */
-const INK_RGB = [17, 17, 17];
 /** Accepted desktop body text size on the legal pages and the 404 (px). */
 const BODY_MIN_PX = 17;
 const BODY_MAX_PX = 21;
@@ -40,32 +35,6 @@ test('B-039: work-plan rules join into one line on mobile', async ({ page }) => 
   );
   expect(gaps.length).toBeGreaterThan(3);
   for (const gap of gaps) expect(gap).toBeLessThan(0.6);
-});
-
-test('B-040: focus corners on the ink starter box are paper coloured (>= 3:1)', async ({
-  page,
-}) => {
-  test.skip(!isMobileWidth(page), 'ink starter box is mobile only');
-  await open(page, `${BASE}`);
-  const link = page.locator('.home-starter__compact a');
-  await link.focus();
-  await page.keyboard.press('Shift+Tab');
-  await page.keyboard.press('Tab');
-  await settleAnimations(page);
-  const colour = await link.evaluate((el) => {
-    const corners = getComputedStyle(el, '::after');
-    return corners.backgroundImage.match(/rgb\([^)]*\)/)?.[0] ?? '';
-  });
-  const channels = colour.match(/\d+/g)!.map(Number);
-  const luminance = (rgb: number[]) => {
-    const [r, g, b] = rgb.map((v) => {
-      const c = v / 255;
-      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-    });
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-  const ratio = (luminance(channels) + 0.05) / (luminance(INK_RGB) + 0.05);
-  expect(ratio).toBeGreaterThanOrEqual(NON_TEXT_CONTRAST);
 });
 
 test('B-041: body text on the legal pages and the 404 is 17-21px on desktop', async ({ page }) => {

@@ -158,44 +158,21 @@ for (const path of ['/', RECIPE_PATH]) {
   });
 }
 
-test('home hero CTA: one line, at least 44px tall; on mobile small and right below the loaf', async ({
+test('home starter button: one line, at least 44px tall (round 5: the only one)', async ({
   page,
-}, testInfo) => {
+}) => {
   await open(page, '/');
-  const intro = page.locator('[data-home-section="intro"]');
-  const cta = intro.getByRole('link', { name: /Zuerst: Starter füttern/ });
-  const ctaBox = (await cta.boundingBox())!;
-  expect(ctaBox.height).toBeGreaterThanOrEqual(44);
-  const label = cta.locator('.starter-button__label');
-  // One line box: a wrapped label would return one client rect per line.
-  const lineCount = await label.evaluate((element) => {
+  const button = page
+    .locator('[data-home-section="starter"]')
+    .getByRole('link', { name: 'So füttere ich ihn' });
+  await expect(button).toHaveCount(1);
+  const box = (await button.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  const lineCount = await button.locator('.starter-button__label').evaluate((element) => {
     const range = document.createRange();
     range.selectNodeContents(element);
     return range.getClientRects().length;
   });
   expect(lineCount).toBe(1);
-  const code = (await cta.locator('.starter-button__code').boundingBox())!;
-  const labelBox = (await label.boundingBox())!;
-  // Code and label share one row.
-  expect(Math.abs(code.y + code.height / 2 - (labelBox.y + labelBox.height / 2))).toBeLessThan(
-    labelBox.height / 2,
-  );
-
-  if (!isMobileProject(testInfo.project.name)) return;
-  const figure = (await intro.locator('.home-intro__loaf').boundingBox())!;
-  const dimensionLabel = (await intro.locator('[data-dimension-label]').boundingBox())!;
-  expect(ctaBox.y, 'CTA below the loaf figure').toBeGreaterThanOrEqual(figure.y + figure.height);
-  expect(ctaBox.y, 'CTA below the dimension label').toBeGreaterThan(
-    dimensionLabel.y + dimensionLabel.height,
-  );
-  // Round 5: Valentin's CTA lead sits between the loaf and the CTA.
-  const ctaLead = (await intro.locator('.home-intro__cta-lead').boundingBox())!;
-  expect(ctaLead.y - (figure.y + figure.height), 'CTA lead close to the loaf').toBeLessThanOrEqual(
-    24,
-  );
-  expect(ctaBox.y - (ctaLead.y + ctaLead.height), 'CTA right under its lead').toBeLessThanOrEqual(
-    16,
-  );
-  expect(ctaBox.height, 'smaller than the desktop CTA').toBeLessThanOrEqual(56);
-  expect(ctaBox.x + ctaBox.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
 });

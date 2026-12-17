@@ -11,11 +11,15 @@ const ROW = '[data-recipe-row]';
 /** Hover photo: gap to the row's own name; rotation adds up to ~7px to its bounding box (px). */
 const PHOTO_NAME_GAP_MIN_PX = 8;
 const PHOTO_ROW_OVERHANG_PX = 24 + 8;
-/** Compact starter jar on mobile (Final-Mobil-Start): 12 columns x 7 rows of 11px mono, px. */
-const COMPACT_JAR_HEIGHT = { min: 90, max: 102 };
-const COMPACT_JAR_TEXT_WIDTH = { min: 85, max: 100 };
-const COMPACT_JAR_MAX_WIDTH_PX = 120;
-const SECTION_ORDER = ['wordmark', 'intro', 'starter', 'recipes', 'flour-overview', 'lessons'];
+const SECTION_ORDER = [
+  'wordmark',
+  'intro',
+  'starter',
+  'recipes',
+  'flour-overview',
+  'lessons',
+  'about',
+];
 /** Collection ids = recipe file names of the published recipes (the production build). */
 const RECIPE_IDS = builtRecipeIds();
 /** Rows with a photo (recipes without photos show a placeholder frame, no <picture>). */
@@ -63,7 +67,7 @@ test('sections appear in SPEC order, followed by the footer', async ({ page }) =
     return !!(lessons.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING);
   });
   expect(footerBelowLessons).toBe(true);
-  await expect(page.locator('a', { hasText: 'Zuerst: Starter füttern' })).toHaveAttribute(
+  await expect(page.locator('a', { hasText: 'So füttere ich ihn' })).toHaveAttribute(
     'href',
     `${PAGE}starter/`,
   );
@@ -217,31 +221,4 @@ test('no horizontal overflow', async ({ page }) => {
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBe(0);
-});
-
-test('mobile home: compact starter jar matches Final-Mobil-Start and is animated', async ({
-  page,
-}, testInfo) => {
-  test.skip(!testInfo.project.name.startsWith('mobile'), 'compact jar is mobile only');
-  await page.goto(PAGE);
-  const jar = page.locator('.home-starter__compact [data-starter-jar-art]');
-  await jar.scrollIntoViewIfNeeded();
-  // Mockup: 11 px mono, 12 columns x 7 rows at line-height 1.25 (about 92 x 96 px).
-  const box = await jar.boundingBox();
-  expect(box!.height).toBeGreaterThan(COMPACT_JAR_HEIGHT.min);
-  expect(box!.height).toBeLessThan(COMPACT_JAR_HEIGHT.max);
-  const textWidth = await jar.evaluate((el) => {
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    return range.getBoundingClientRect().width;
-  });
-  expect(textWidth).toBeGreaterThan(COMPACT_JAR_TEXT_WIDTH.min);
-  expect(textWidth).toBeLessThan(COMPACT_JAR_TEXT_WIDTH.max);
-  expect(box!.width).toBeLessThanOrEqual(COMPACT_JAR_MAX_WIDTH_PX);
-  if (!testInfo.project.name.endsWith('-reduced')) {
-    await expect(page.locator('.home-starter__compact [data-starter-jar]')).toHaveAttribute(
-      'data-running',
-      'true',
-    );
-  }
 });

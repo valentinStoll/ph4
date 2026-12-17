@@ -254,7 +254,6 @@ const starterSchema = z.object({
       }),
     )
     .length(3),
-  intro: z.string().min(1),
   // Explanation sections of the starter page (right column); each body entry
   // is one paragraph.
   sections: z
@@ -282,8 +281,6 @@ const starterSchema = z.object({
       }),
     )
     .optional(),
-  // Margin note under the jar.
-  jarNote: z.string().min(1),
   // Framed "detail" photo in the aside, below the Fütterung block.
   photo: z
     .object({ src: photoPathSchema, alt: z.string().min(1), caption: z.string().min(1) })

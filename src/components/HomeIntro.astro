@@ -1,34 +1,22 @@
 ---
 /**
- * Home intro (SPEC §4 item 2, Final-Start): short text and the starter CTA on
- * the left, the oven-spring loaf with dimension line and margin note on the
- * right. The loaf column spans from the viewport centre to the right edge;
- * wordmark, loaf and CTA stay above the fold at 1512×860. The note's arrow
- * tip is anchored on the ear of the loaf. Mobile portrait: text, loaf, then
- * a smaller CTA right under the loaf (Valentin round 3, B-083).
+ * Home intro (SPEC §4 item 2, Final-Start; Valentin round 5, block 9): the
+ * lead paragraph on the left, the oven-spring loaf with dimension line and
+ * margin note on the right. No button: the starter section right below has
+ * the only starter button. The loaf column spans from the viewport centre to
+ * the right edge; wordmark, text and loaf stay above the fold at 1512×860.
+ * The note's arrow tip is anchored on the loaf. Mobile portrait: text, then
+ * the loaf.
  */
-import StarterButton from './StarterButton.astro';
 import OvenSpringLoaf from './OvenSpringLoaf.astro';
 import DimensionLine from './DimensionLine.astro';
 import MarginNote from './MarginNote.astro';
 import { HOME_INTRO, SITE_NOTES } from '../content/site';
-
-interface Props {
-  starter: { code: string };
-  starterHref: string;
-}
-
-const { starter, starterHref } = Astro.props;
 ---
 
 <section class="home-intro" aria-label="Einleitung" data-home-section="intro">
   <div class="home-intro__text">
     <p class="home-intro__lead">{HOME_INTRO.lead}</p>
-    <p class="home-intro__body">{HOME_INTRO.body}</p>
-    <p class="home-intro__cta-lead">{HOME_INTRO.ctaLead}</p>
-    <StarterButton variant="cta" code={starter.code} href={starterHref} class="home-intro__cta">
-      Zuerst: Starter füttern
-    </StarterButton>
   </div>
   <figure class="home-intro__loaf">
     <div class="home-intro__loaf-art">
@@ -77,34 +65,19 @@ const { starter, starterHref } = Astro.props;
     padding: clamp(16px, 2.8vh, 48px) 0 var(--space-2xl);
   }
 
+  /* Only the lead now (no button): it sits at the loaf's middle. */
   .home-intro__text {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    align-self: center;
   }
 
-  /* Lead larger; the second paragraph smaller and set apart (Valentin round 5);
-   * the CTA lead sits directly above the blue CTA. */
+  /* The lead in the larger intro size (Valentin round 5). */
   .home-intro__lead {
     max-width: 52ch;
     font-size: 20px;
     line-height: 1.4;
-  }
-
-  .home-intro__body {
-    max-width: 72ch;
-    margin-top: 20px;
-    font-size: 15px;
-    line-height: 1.45;
-  }
-
-  .home-intro__cta-lead {
-    max-width: 60ch;
-    margin-top: 20px;
-    margin-bottom: 10px;
-    font-size: 15px;
-    line-height: 1.4;
-    font-weight: 600;
   }
 
   .home-intro__loaf {
@@ -150,47 +123,6 @@ const { starter, starterHref } = Astro.props;
       font-size: 18px;
     }
 
-    .home-intro__body,
-    .home-intro__cta-lead {
-      font-size: 15px;
-    }
-
-    .home-intro__body {
-      margin-top: 0;
-    }
-
-    /* The CTA lead follows the loaf together with the CTA. */
-    .home-intro__cta-lead {
-      order: 1;
-      margin: calc(10px - var(--space-m)) 0 0;
-    }
-
-    /* Portrait: the CTA follows the loaf (B-083). The text block dissolves
-     * into the grid so the CTA can be ordered after the figure. */
-    .home-intro__text {
-      display: contents;
-    }
-
-    .home-intro :global(.home-intro__cta) {
-      order: 1;
-      justify-self: start;
-      align-items: center;
-      column-gap: 12px;
-      min-height: 44px;
-      /* The figure's bottom padding ends just under the dimension label:
-       * replace the grid gap by a small one so the CTA sits close under it. */
-      margin-top: calc(8px - var(--space-m));
-      padding: 10px 14px;
-    }
-
-    .home-intro :global(.home-intro__cta .starter-button__code) {
-      font-size: 13px;
-    }
-
-    .home-intro :global(.home-intro__cta .starter-button__label) {
-      font-size: 22px;
-    }
-
     .home-intro__loaf {
       padding-top: 72px;
     }
@@ -212,7 +144,7 @@ const { starter, starterHref } = Astro.props;
     .home-intro {
       --loaf-w: calc(50vh * 900 / 581);
       /* The intro rises beside the wordmark (its height: 0.8 line height + 10px margin),
-         so wordmark, intro text, CTA and the loaf's top share the first screen (B-053). */
+         so wordmark, intro text and the loaf's top share the first screen (B-053). */
       --loaf-lift: calc(var(--wordmark-size, 27vh) * 0.8 + 46px);
       grid-template-columns: minmax(0, 1fr) min(var(--loaf-w), 60%);
       gap: var(--grid-gutter);
@@ -220,34 +152,8 @@ const { starter, starterHref } = Astro.props;
       padding-top: 0;
     }
 
-    /* Landscape keeps the CTA under the text, in the hero size (B-053). */
-    .home-intro__text {
-      display: flex;
-      gap: 20px;
-    }
-
-    .home-intro :global(.home-intro__cta) {
-      order: 0;
-      min-height: 0;
-      margin-top: 0;
-      padding: 16px 22px;
-    }
-
-    .home-intro :global(.home-intro__cta .starter-button__code) {
-      font-size: 16px;
-    }
-
-    .home-intro :global(.home-intro__cta .starter-button__label) {
-      font-size: 30px;
-    }
-
     .home-intro__lead {
       font-size: 16px;
-    }
-
-    .home-intro__body,
-    .home-intro__cta-lead {
-      font-size: 13px;
     }
 
     .home-intro__loaf {

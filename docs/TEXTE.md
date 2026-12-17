@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-17. Gesamt: **1512 Texte**, davon **346 fertig**, **1102 Entwurf**, **64 TODO(valentin)**.
+Stand: 2026-12-17. Gesamt: **1508 Texte**, davon **343 fertig**, **1101 Entwurf**, **64 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -100,7 +100,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-154 Texte: 59 fertig, 93 Entwurf, 2 TODO(valentin).
+150 Texte: 56 fertig, 92 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -113,27 +113,23 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Einleitung · Bereich, vorgelesen · HomeIntro.astro | Einleitung | fertig |
 | Wortmarke · Randnotiz mit Pfeil · site.ts › HOME_INTRO.wordmarkNote | pH4 steht für den pH-Wert von Sauerteig | fertig |
 | Einleitung · Leitabsatz (groß) · site.ts › HOME_INTRO.lead | pH4 ist mein persönliches Notizbuch, in dem ich meine Rezepte sammle und sie jetzt auch mit dir teilen will. Hier zeige ich dir, wie ich Sauerteigbrote backe, was ich bisher gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze. | fertig |
-| Einleitung · zweiter Absatz (kleiner) · site.ts › HOME_INTRO.body | Sobald man sich mit Sauerteig beschäftigt, wird man von allen Seiten mit Infos, Tipps und Rezepten erschlagen. So ging es mir auch, als ich letztes Jahr angefangen habe. Deshalb zeige ich euch hier die Rezepte, die ich selbst verwende, und was für mich funktioniert. Ganz ehrlich, ich halte mich auch nicht immer ans Rezept oder an den Zeitplan, und es klappt trotzdem. Es ist wirklich nicht so deep. Probier's einfach aus. | fertig |
-| Einleitung · Satz über dem Knopf · site.ts › HOME_INTRO.ctaLead | Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen Starter. | fertig |
-| Einleitung · Knopf · Code · st-00-starter.md › code | ST-00 | fertig |
-| Einleitung · Knopf · Text · HomeIntro.astro | Zuerst: Starter füttern | fertig |
+| Über pH4 · Text (Valentins zweiter Absatz) · site.ts › HOME_INTRO.about | Sobald man sich mit Sauerteig beschäftigt, wird man von allen Seiten mit Infos, Tipps und Rezepten erschlagen. So ging es mir auch, als ich letztes Jahr angefangen habe. Deshalb zeige ich euch hier die Rezepte, die ich selbst verwende, und was für mich funktioniert. Ganz ehrlich, ich halte mich auch nicht immer ans Rezept oder an den Zeitplan, und es klappt trotzdem. Es ist wirklich nicht so deep. Probier's einfach aus. | fertig |
+| Starter · Satz unter „Erst der Starter“ · site.ts › HOME_INTRO.starterLead | Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen Starter. | fertig |
 | Einleitung · Laib-Grafik, vorgelesen · OvenSpringLoaf.astro | Gestippelte Grafik meines Laibs, der im Ofen aufgeht | fertig |
-| Einleitung · Randnotiz am Laib (zwei Zeilen) · site.ts › SITE_NOTES.loafNote | das ohr! entsteht im ofen, / wenn der schnitt aufreißt. | fertig (bestätigen) |
+| Einleitung · Randnotiz am Laib (zwei Zeilen) · site.ts › SITE_NOTES.loafNote | damit dein brot / genauso aufgeht | fertig |
 | Einleitung · Maßlinie unter dem Laib · HomeIntro.astro | Länge × Breite | fertig |
 | Starter · Bereich, vorgelesen · index.astro | Starter | fertig |
 | Starter · Code · st-00-starter.md › code | ST-00 | fertig |
 | Starter · Zeile neben dem Code (Desktop) · st-00-starter.md › feeding.ratio, feeding.schedule | 1:1:1 · am Tag vor dem Backen, sonst alle 5–7 Tage | Entwurf |
-| Starter · Überschrift Desktop (zwei Zeilen) · index.astro | Erst der / Starter | fertig |
-| Starter · Überschrift mobil · index.astro | Erst der Starter | fertig |
-| Starter · Text (Desktop und mobil) · st-00-starter.md › intro | Entwurf: Mein Starter ist ein Weizenvollkorn-Starter. Ich füttere ihn einmal am Tag und backe, wenn er verdoppelt ist. | Entwurf |
+| Starter · Überschrift · index.astro | Erst der Starter | fertig |
 | Starter · Glas, vorgelesen · StarterJar.astro | ASCII-Glas mit Starter, der aufgeht und wieder fällt. | fertig |
 | Starter · Glas-Stufe 1 (Zeit / Text) · st-00-starter.md › jarStages[0] | 0 h / gefüttert | fertig |
 | Starter · Glas-Stufe 2 (Zeit / Text) · st-00-starter.md › jarStages[1] | 3–4 h / verdoppelt, jetzt backen | fertig |
 | Starter · Glas-Stufe 3 (Zeit / Text) · st-00-starter.md › jarStages[2] | danach / fällt wieder zusammen | fertig |
-| Starter · Randnotiz am Glas (Desktop) · st-00-starter.md › jarNote | die = striche sind mein gummiband. | fertig (bestätigen) |
-| Starter · Knopf Desktop · index.astro | So füttere ich ihn | fertig |
-| Starter · Knopf mobil · index.astro | Zum Starter | fertig |
+| Starter · Glas, Skala · StarterJar.astro | start / ×2 | fertig |
+| Starter · Knopf (der einzige auf der Startseite) · index.astro | So füttere ich ihn | fertig |
 | Rezepte · Überschrift · index.astro | Rezepte | fertig |
+| Über pH4 · Überschrift · index.astro | Über pH4 | fertig |
 | Rezepte · Zähler · index.astro | 8 brote | fertig |
 | Rezepte · Zeile BR-01 (Code / Name / Plan / Dauer) · br-01-weizenbrot.md › code, title, plans[0].label, plans[0].duration | BR-01 / Weizenbrot / Über Nacht / ca. 24 h | Entwurf |
 | Rezepte · Zeile BR-02 (Code / Name / Plan / Dauer) · br-02-vollkornbrot.md › code, title, plans[0].label, plans[0].duration | BR-02 / Vollkornbrot / Über Nacht / ca. 23 h | Entwurf |
@@ -279,7 +275,7 @@ Seite /starter/.
 | Glas · Stufe 2 (Zeit / Text) · st-00-starter.md › jarStages[1] | 3–4 h / verdoppelt, jetzt backen | fertig |
 | Glas · Stufe 3 (Zeit / Text) · st-00-starter.md › jarStages[2] | danach / fällt wieder zusammen | fertig |
 | Glas · Stufe 2 · Randnotiz · st-00-starter.md › jarStages[1].note | im winter eher 4–6 h | fertig |
-| Glas · Randnotiz · st-00-starter.md › jarNote | die = striche sind mein gummiband. | fertig (bestätigen) |
+| Glas · Skala · StarterJar.astro | start / ×2 | fertig |
 | Seitenspalte · vorgelesen · starter.astro | Fütterung, Foto und Schriftfeld | fertig |
 | Fütterung · Überschrift · starter.astro | Fütterung | fertig |
 | Fütterung · Zeile 01 · starter.astro / st-00-starter.md › feeding.ratio | Verhältnis / 1:1:1 | fertig |

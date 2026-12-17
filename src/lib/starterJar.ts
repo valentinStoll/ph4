@@ -24,6 +24,11 @@ const TOP = 3;
 const FED_LEVEL = 0.32;
 /** Row of the rubber band `=` marks (constant, the band marks the fed level). */
 export const JAR_BAND_ROW = BOTTOM - Math.round(FED_LEVEL * (BOTTOM - TOP - 2));
+/**
+ * Row of the "×2" scale mark: twice the fed level, where the starter has
+ * doubled (Valentin round 5: scale labels like on a measuring jug).
+ */
+export const JAR_DOUBLE_ROW = BOTTOM - Math.round(2 * FED_LEVEL * (BOTTOM - TOP - 2));
 /** Column of the right `=` mark (just outside the right wall). */
 export const JAR_BAND_COL_RIGHT = RIGHT + 1;
 /** Rows and columns of the art, for placing things relative to it. */

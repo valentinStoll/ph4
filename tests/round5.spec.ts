@@ -14,37 +14,27 @@ async function open(page: Page, path: string) {
 }
 
 test.describe('1. home intro', () => {
-  test('Valentin’s texts verbatim, CTA lead right above the CTA, wordmark note visible', async ({
-    page,
-  }) => {
+  test('Valentin’s lead verbatim, wordmark note visible', async ({ page }) => {
     await open(page, '');
     await expect(page.locator('.home-intro__lead')).toHaveText(HOME_INTRO.lead);
-    await expect(page.locator('.home-intro__body')).toHaveText(HOME_INTRO.body);
-    await expect(page.locator('.home-intro__cta-lead')).toHaveText(HOME_INTRO.ctaLead);
     const note = page.locator('.home-wordmark-note:visible');
     await expect(note).toHaveCount(1);
     await expect(note).toHaveText(HOME_INTRO.wordmarkNote);
-    const ctaLead = (await page.locator('.home-intro__cta-lead').boundingBox())!;
-    const cta = (await page.locator('.home-intro__cta').boundingBox())!;
-    const gap = cta.y - (ctaLead.y + ctaLead.height);
-    expect(gap).toBeGreaterThanOrEqual(0);
-    expect(gap).toBeLessThanOrEqual(16);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       page.viewportSize()!.width,
     );
   });
 
-  test('1512×860: wordmark, loaf and CTA above the fold, text not under the wordmark', async ({
+  test('1512×860: wordmark, lead and loaf above the fold, text not under the wordmark', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1512, height: 860 });
     await open(page, '');
     const wordmark = (await page.locator('.home-wordmark').boundingBox())!;
     const lead = (await page.locator('.home-intro__lead').boundingBox())!;
-    const cta = (await page.locator('.home-intro__cta').boundingBox())!;
     const loaf = (await page.locator('.home-intro__loaf').boundingBox())!;
     expect(lead.y).toBeGreaterThanOrEqual(wordmark.y + wordmark.height);
-    expect(cta.y + cta.height).toBeLessThanOrEqual(860);
+    expect(lead.y + lead.height).toBeLessThanOrEqual(860);
     expect(loaf.y + loaf.height).toBeLessThanOrEqual(860);
   });
 });
@@ -332,5 +322,85 @@ test.describe('8. leftovers', () => {
         }
     }
     expect(checked).toBeGreaterThan(20);
+  });
+});
+
+test.describe('9. home structure', () => {
+  test('section order, no button in the intro, one starter button', async ({ page }) => {
+    await open(page, '');
+    const order = await page
+      .locator('[data-home-section]')
+      .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.homeSection));
+    expect(order).toEqual([
+      'wordmark',
+      'intro',
+      'starter',
+      'recipes',
+      'flour-overview',
+      'lessons',
+      'about',
+    ]);
+    await expect(page.locator('.home-intro a, .home-intro button')).toHaveCount(0);
+    const starterLinks = page.locator('main a[href$="/starter/"]:visible');
+    await expect(starterLinks).toHaveCount(1);
+    await expect(starterLinks).toHaveText('So füttere ich ihn');
+    const starter = page.locator('[data-home-section="starter"]');
+    await expect(starter.locator('h2')).toHaveText(/Erst der\s*Starter/);
+    await expect(starter).toContainText(HOME_INTRO.starterLead);
+    await expect(starter.locator('.starter-jar__stage:visible')).toHaveCount(3);
+    await expect(page.locator('[data-home-section="about"] h2')).toHaveText('Über pH4');
+    await expect(page.locator('.home-about__text')).toHaveText(HOME_INTRO.about);
+    expect(HOME_INTRO.about).toContain('euch');
+  });
+
+  test('mobile starter order: heading, sentence, jar, stage rows, button', async ({
+    page,
+  }, testInfo) => {
+    test.skip(!testInfo.project.name.startsWith('mobile'), 'mobile only');
+    await open(page, '');
+    const starter = page.locator('[data-home-section="starter"]');
+    const top = async (selector: string) =>
+      (await starter.locator(selector).first().boundingBox())!.y;
+    const ys = [
+      await top('h2'),
+      await top('.home-starter__intro'),
+      await top('.starter-jar__figure'),
+      await top('.starter-jar__stages'),
+      await top('a[href$="/starter/"]'),
+    ];
+    expect([...ys].sort((a, b) => a - b)).toEqual(ys);
+  });
+
+  test('loaf note and jar scale labels (home and starter page)', async ({ page }) => {
+    await open(page, '');
+    await expect(page.locator('.home-intro__note')).toHaveText(/damit dein brot\s*genauso aufgeht/);
+    for (const path of ['', 'starter/']) {
+      await open(page, path);
+      const scale = page.locator('[data-jar-scale]').first();
+      await expect(scale.locator('.starter-jar__scale-mark')).toHaveText(['start', '×2']);
+      await expect(page.locator('body')).not.toContainText('gummiband');
+      const [start, double] = await scale
+        .locator('.starter-jar__scale-mark')
+        .evaluateAll((marks) => marks.map((mark) => mark.getBoundingClientRect().top));
+      expect(double).toBeLessThan(start);
+      // "start" sits on the line of the rubber band's "=" marks.
+      const offset = await page
+        .locator('[data-starter-jar]')
+        .first()
+        .evaluate((jar) => {
+          const art = jar.querySelector('[data-starter-jar-art]')!;
+          const text = art.firstChild as Text;
+          const lines = text.data.split('\n');
+          const row = lines.findIndex((line) => line.includes('='));
+          const at = lines.slice(0, row).reduce((sum, line) => sum + line.length + 1, 0);
+          const range = document.createRange();
+          range.setStart(text, at + lines[row].lastIndexOf('='));
+          range.setEnd(text, at + lines[row].lastIndexOf('=') + 1);
+          const glyph = range.getBoundingClientRect();
+          const mark = jar.querySelector('.starter-jar__scale-mark')!.getBoundingClientRect();
+          return Math.abs(glyph.top + glyph.height / 2 - (mark.top + mark.height / 2));
+        });
+      expect(offset).toBeLessThanOrEqual(3);
+    }
   });
 });

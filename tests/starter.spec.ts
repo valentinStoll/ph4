@@ -42,10 +42,11 @@ test('explanation sections from content render without the draft marker', async 
   expect(await sections.locator('p').allTextContents()).toEqual(paragraphs);
 });
 
-test('home starter intro comes from content', async ({ page }) => {
+test('home starter sentence is Valentin’s (round 5)', async ({ page }) => {
   await page.goto(basePath());
-  const intro = field('intro').replace(/^Entwurf:\s*/, '');
-  await expect(page.locator('.home-starter__intro')).toHaveText(intro);
+  await expect(page.locator('.home-starter__intro')).toHaveText(
+    'Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen Starter.',
+  );
 });
 
 test('jar animates, or stays static under reduced motion', async ({ page }, testInfo) => {

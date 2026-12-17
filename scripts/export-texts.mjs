@@ -303,17 +303,15 @@ row(
   F,
 );
 row(
-  'Einleitung · zweiter Absatz (kleiner) · site.ts › HOME_INTRO.body',
+  'Über pH4 · Text (Valentins zweiter Absatz) · site.ts › HOME_INTRO.about',
   "Sobald man sich mit Sauerteig beschäftigt, wird man von allen Seiten mit Infos, Tipps und Rezepten erschlagen. So ging es mir auch, als ich letztes Jahr angefangen habe. Deshalb zeige ich euch hier die Rezepte, die ich selbst verwende, und was für mich funktioniert. Ganz ehrlich, ich halte mich auch nicht immer ans Rezept oder an den Zeitplan, und es klappt trotzdem. Es ist wirklich nicht so deep. Probier's einfach aus.",
   F,
 );
 row(
-  'Einleitung · Satz über dem Knopf · site.ts › HOME_INTRO.ctaLead',
+  'Starter · Satz unter „Erst der Starter“ · site.ts › HOME_INTRO.starterLead',
   'Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen Starter.',
   F,
 );
-row('Einleitung · Knopf · Code · st-00-starter.md › code', 'ST-00', F);
-row('Einleitung · Knopf · Text · HomeIntro.astro', 'Zuerst: Starter füttern', F);
 row(
   'Einleitung · Laib-Grafik, vorgelesen · OvenSpringLoaf.astro',
   'Gestippelte Grafik meines Laibs, der im Ofen aufgeht',
@@ -321,8 +319,8 @@ row(
 );
 row(
   'Einleitung · Randnotiz am Laib (zwei Zeilen) · site.ts › SITE_NOTES.loafNote',
-  'das ohr! entsteht im ofen, / wenn der schnitt aufreißt.',
-  FB,
+  'damit dein brot / genauso aufgeht',
+  F,
 );
 row('Einleitung · Maßlinie unter dem Laib · HomeIntro.astro', 'Länge × Breite', F);
 row('Starter · Bereich, vorgelesen · index.astro', 'Starter', F);
@@ -332,13 +330,7 @@ row(
   `${starter.feeding.ratio} · ${starter.feeding.schedule}`,
   E,
 );
-row('Starter · Überschrift Desktop (zwei Zeilen) · index.astro', 'Erst der / Starter', F);
-row('Starter · Überschrift mobil · index.astro', 'Erst der Starter', F);
-row(
-  'Starter · Text (Desktop und mobil) · st-00-starter.md › intro',
-  starter.intro,
-  auto(starter.intro),
-);
+row('Starter · Überschrift · index.astro', 'Erst der Starter', F);
 row(
   'Starter · Glas, vorgelesen · StarterJar.astro',
   'ASCII-Glas mit Starter, der aufgeht und wieder fällt.',
@@ -351,10 +343,10 @@ starter.jarStages.forEach((s, i) =>
     F,
   ),
 );
-row('Starter · Randnotiz am Glas (Desktop) · st-00-starter.md › jarNote', starter.jarNote, FB);
-row('Starter · Knopf Desktop · index.astro', 'So füttere ich ihn', F);
-row('Starter · Knopf mobil · index.astro', 'Zum Starter', F);
+row('Starter · Glas, Skala · StarterJar.astro', 'start / ×2', F);
+row('Starter · Knopf (der einzige auf der Startseite) · index.astro', 'So füttere ich ihn', F);
 row('Rezepte · Überschrift · index.astro', 'Rezepte', F);
+row('Über pH4 · Überschrift · index.astro', 'Über pH4', F);
 row('Rezepte · Zähler · index.astro', `${recipes.length} brote`, F);
 for (const { file, data } of recipes) {
   const plan = data.plans[0];
@@ -473,7 +465,7 @@ starter.jarStages.forEach(
     s.note &&
     row(`Glas · Stufe ${i + 1} · Randnotiz · st-00-starter.md › jarStages[${i}].note`, s.note, F),
 );
-row('Glas · Randnotiz · st-00-starter.md › jarNote', starter.jarNote, FB);
+row('Glas · Skala · StarterJar.astro', 'start / ×2', F);
 row('Seitenspalte · vorgelesen · starter.astro', 'Fütterung, Foto und Schriftfeld', F);
 row('Fütterung · Überschrift · starter.astro', 'Fütterung', F);
 row(

@@ -45,18 +45,15 @@ test('home: wordmark and complete loaf are in the first screen', async ({ page }
   await expectInFirstScreen(page, intro.locator('[data-dimension-label]'), 'dimension label');
 });
 
-test('home: margin note and starter CTA are in the first screen (desktop, laptop)', async ({
+test('home: margin note and lead are in the first screen (desktop, laptop)', async ({
   page,
 }, testInfo) => {
   test.skip(isMobileProject(testInfo.project.name), 'mobile only needs wordmark + loaf');
   await openAtTop(page, '/');
   const intro = page.locator('[data-home-section="intro"]');
   await expectInFirstScreen(page, intro.locator('.home-intro__note'), 'margin note');
-  await expectInFirstScreen(
-    page,
-    intro.getByRole('link', { name: /Zuerst: Starter füttern/ }),
-    'starter CTA',
-  );
+  // Round 5, block 9: the intro has no button any more.
+  await expectInFirstScreen(page, intro.locator('.home-intro__lead'), 'lead');
 });
 
 test('recipe: hero, toggles and the Stückliste/Arbeitsplan headings are in the first screen (desktop, laptop)', async ({

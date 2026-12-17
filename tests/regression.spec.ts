@@ -80,36 +80,33 @@ const SHOT = { maxDiffPixelRatio: 0.01, animations: 'disabled' as const };
 test.describe('home /', () => {
   test('elements are present', async ({ page }) => {
     await open(page, '');
-    const mobile = isMobileViewport(page);
     await assertPresent(page, [
       { name: 'wordmark', selector: '.home-wordmark' },
       { name: 'nav wordmark', selector: '.morph-nav__wordmark' },
       { name: 'nav toggle', selector: '.morph-nav__toggle', text: false },
       { name: 'intro lead', selector: '.home-intro__lead' },
-      { name: 'CTA', selector: '.starter-button' },
       { name: 'loaf art', selector: '.home-intro__loaf-art', text: false },
       { name: 'loaf note', selector: '.home-intro__loaf .margin-note' },
       {
         name: 'dimension line',
         selector: '.home-intro__loaf .dimension-line .dimension-line__label',
       },
-      ...(mobile
-        ? [
-            { name: 'compact starter box', selector: '.home-starter__compact' },
-            { name: 'compact starter heading', selector: '.home-starter__compact-heading' },
-          ]
-        : [
-            { name: 'starter box', selector: '.home-starter__full' },
-            { name: 'starter heading', selector: '.home-starter__heading' },
-            { name: 'jar', selector: '.home-starter__full .starter-jar__art', text: false },
-            { name: 'jar note', selector: '.home-starter__full .margin-note' },
-            { name: 'jar stages', selector: '.home-starter__full .starter-jar__stage', min: 3 },
-          ]),
+      // Round 5, block 9: one starter block on all widths, scale labels
+      // instead of the jar note, "Über pH4" at the end.
+      { name: 'starter box', selector: '.home-starter__full' },
+      { name: 'starter heading', selector: '.home-starter__heading' },
+      { name: 'starter sentence', selector: '.home-starter__intro' },
+      { name: 'jar', selector: '.home-starter__full .starter-jar__art', text: false },
+      { name: 'jar scale', selector: '.home-starter__full .starter-jar__scale-mark', min: 2 },
+      { name: 'jar stages', selector: '.home-starter__full .starter-jar__stage', min: 3 },
+      { name: 'starter button', selector: '.home-starter__button' },
       { name: 'recipe rows', selector: '.recipe-row', min: 3 },
       { name: 'recipe codes', selector: '.recipe-row__code', min: 3 },
       { name: 'lessons heading', selector: '.home-lessons__heading' },
       { name: 'lesson topics', selector: '.home-lessons__topic', min: 6 },
       { name: 'lesson items', selector: '.home-lessons__item', min: 3 },
+      { name: 'about heading', selector: '[data-home-section="about"] h2' },
+      { name: 'about text', selector: '.home-about__text' },
       { name: 'footer', selector: '.site-footer' },
       { name: 'footer links', selector: '.site-footer__links a', min: 2 },
     ]);

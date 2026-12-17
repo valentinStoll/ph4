@@ -136,8 +136,9 @@ test('landscape: recipe hero photo is at most 52vh tall', async ({ page }) => {
   expect(height).toBeLessThanOrEqual(HERO_MAX_VH * viewportHeight(page) + 1);
 });
 
-// B-053: wordmark, intro text and CTA, plus the top of the loaf, are on the first screen.
-test('landscape: home first screen shows the CTA and the top of the loaf', async ({ page }) => {
+// B-053: wordmark, intro text and the top of the loaf are on the first screen
+// (round 5, block 9: no button in the intro any more).
+test('landscape: home first screen shows the lead and the top of the loaf', async ({ page }) => {
   await page.goto(basePath());
   await page.evaluate(() => document.fonts.ready);
   const boxes = await page.evaluate(() => {
@@ -146,7 +147,6 @@ test('landscape: home first screen shows the CTA and the top of the loaf', async
       return { top: box.top, bottom: box.bottom };
     };
     return {
-      cta: rect('.home-intro__text a'),
       lead: rect('.home-intro__lead'),
       loaf: rect('.home-intro__loaf-art .oven-spring-loaf'),
       wordmark: rect('.home-wordmark'),
@@ -154,7 +154,6 @@ test('landscape: home first screen shows the CTA and the top of the loaf', async
   });
   expect(boxes.wordmark.top).toBeLessThan(viewportHeight(page));
   expect(boxes.lead.bottom).toBeLessThanOrEqual(viewportHeight(page));
-  expect(boxes.cta.bottom).toBeLessThanOrEqual(viewportHeight(page));
   expect(boxes.loaf.top).toBeLessThan(viewportHeight(page) - LOAF_PEEK_PX);
 });
 

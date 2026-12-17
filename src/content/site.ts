@@ -6,9 +6,8 @@
 import type { ScaleFactor } from '../lib/scaling';
 
 export const SITE_NOTES = {
-  // TODO(valentin): confirm wording (from mockup)
-  /** Margin note at the home page loaf, one entry per line. */
-  loafNote: ['das ohr! entsteht im ofen,', 'wenn der schnitt aufreißt.'],
+  /** Margin note at the home page loaf, one entry per line (Valentin round 5). */
+  loafNote: ['damit dein brot', 'genauso aufgeht'],
   // TODO(valentin): confirm wording (from mockup)
   /** Closing line under the work steps, on the recipe page and (lowercase) on the PDF. */
   closing: 'Geh nach dem Teig, nicht nach der Uhr.',
@@ -28,12 +27,14 @@ export const SITE_NOTES = {
  * Home intro, Valentin's final wording (round 5, use exactly).
  */
 export const HOME_INTRO = {
-  /** Lead paragraph, larger. */
+  /** Intro paragraph next to the loaf (Valentin round 5, block 9: the intro is
+   * wordmark, this lead and the loaf; no button). */
   lead: 'pH4 ist mein persönliches Notizbuch, in dem ich meine Rezepte sammle und sie jetzt auch mit dir teilen will. Hier zeige ich dir, wie ich Sauerteigbrote backe, was ich bisher gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze.',
-  /** Second paragraph, smaller and set apart. */
-  body: "Sobald man sich mit Sauerteig beschäftigt, wird man von allen Seiten mit Infos, Tipps und Rezepten erschlagen. So ging es mir auch, als ich letztes Jahr angefangen habe. Deshalb zeige ich euch hier die Rezepte, die ich selbst verwende, und was für mich funktioniert. Ganz ehrlich, ich halte mich auch nicht immer ans Rezept oder an den Zeitplan, und es klappt trotzdem. Es ist wirklich nicht so deep. Probier's einfach aus.",
-  /** Line directly above the blue starter CTA. */
-  ctaLead: 'Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen Starter.',
+  /** Section "Über pH4" at the end of the home page (Valentin's second
+   * paragraph, verbatim, with "euch"). */
+  about: "Sobald man sich mit Sauerteig beschäftigt, wird man von allen Seiten mit Infos, Tipps und Rezepten erschlagen. So ging es mir auch, als ich letztes Jahr angefangen habe. Deshalb zeige ich euch hier die Rezepte, die ich selbst verwende, und was für mich funktioniert. Ganz ehrlich, ich halte mich auch nicht immer ans Rezept oder an den Zeitplan, und es klappt trotzdem. Es ist wirklich nicht so deep. Probier's einfach aus.",
+  /** Sentence under "Erst der Starter", above the jar. */
+  starterLead: 'Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen Starter.',
   /** Handwritten note with arrow at the "pH4" wordmark. */
   wordmarkNote: 'pH4 steht für den pH-Wert von Sauerteig',
 } as const;
