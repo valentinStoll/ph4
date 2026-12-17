@@ -1,0 +1,211 @@
+---
+/**
+ * Answer of the general FAQ entry "Welche Mehle verwende ich?" (Valentin round
+ * 4), rendered from src/content/flours/flours.yaml: intro sentence, the
+ * flours grouped under small subheadings, then the rules as plain sentences.
+ *
+ * Same table language as the Stückliste (SPEC §5): mono values right-aligned,
+ * ink rules, square edges. Desktop and tablet get a real table. At 390 the six
+ * columns do not fit, so each flour becomes a compact stacked block (name,
+ * origin, then label/value rows); no horizontal scrolling inside the answer.
+ * Only one of the two layouts is displayed, so assistive tech reads one.
+ */
+import { glueUnits } from '../lib/typography';
+import type { FlourList } from '../lib/recipes';
+
+interface Props {
+  flours: FlourList;
+}
+
+const { flours } = Astro.props;
+const groupIdPrefix = 'mehle-gruppe';
+---
+
+<div class="flour-table">
+  <p class="flour-table__intro">{glueUnits(flours.intro)}</p>
+
+  <table class="flour-table__table">
+    <thead>
+      <tr>
+        <th scope="col">Mehl</th>
+        <th scope="col">Herkunft</th>
+        <th scope="col" class="flour-table__number">
+          Eiweiß
+        </th>
+        <th scope="col" class="flour-table__number">
+          Ballaststoffe
+        </th>
+        <th scope="col">Besonderheit</th>
+        <th scope="col">Wofür</th>
+      </tr>
+    </thead>
+    {flours.groups.map((group) => (
+      <tbody>
+        <tr class="flour-table__group-row">
+          <th scope="rowgroup" colspan="6" class="flour-table__group">
+            {group.heading}
+          </th>
+        </tr>
+        {group.flours.map((flour) => (
+          <tr>
+            <th scope="row" class="flour-table__name">
+              {flour.name}
+            </th>
+            <td>{flour.origin}</td>
+            <td class="flour-table__number">{glueUnits(flour.protein)}</td>
+            <td class="flour-table__number">{glueUnits(flour.fiber)}</td>
+            <td>{glueUnits(flour.note)}</td>
+            <td>{glueUnits(flour.use)}</td>
+          </tr>
+        ))}
+      </tbody>
+    ))}
+  </table>
+
+  <div class="flour-table__stacked">
+    {flours.groups.map((group, groupIndex) => (
+      <section aria-labelledby={`${groupIdPrefix}-${groupIndex}`}>
+        <h4 id={`${groupIdPrefix}-${groupIndex}`} class="flour-table__group">
+          {group.heading}
+        </h4>
+        {group.flours.map((flour) => (
+          <div class="flour-table__card">
+            <p class="flour-table__name">{flour.name}</p>
+            <p class="flour-table__origin">{flour.origin}</p>
+            <dl class="flour-table__facts">
+              <dt>Eiweiß</dt>
+              <dd class="flour-table__number">{glueUnits(flour.protein)}</dd>
+              <dt>Ballaststoffe</dt>
+              <dd class="flour-table__number">{glueUnits(flour.fiber)}</dd>
+              <dt>Besonderheit</dt>
+              <dd>{glueUnits(flour.note)}</dd>
+              <dt>Wofür</dt>
+              <dd>{glueUnits(flour.use)}</dd>
+            </dl>
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+
+  {flours.rules.length > 0 && (
+    <div class="flour-table__rules">
+      {flours.rules.map((rule) => (
+        <p>{glueUnits(rule)}</p>
+      ))}
+    </div>
+  )}
+</div>
+
+<style>
+  .flour-table__intro {
+    max-width: 60ch;
+    margin-bottom: 16px;
+  }
+
+  .flour-table__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  /* Header: mono labels on a heavy ink rule, like the Stückliste head. */
+  .flour-table__table thead th {
+    padding: 0 10px 8px 0;
+    border-bottom: var(--rule) solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    text-align: left;
+    text-transform: lowercase;
+    white-space: nowrap;
+  }
+
+  .flour-table__table td,
+  .flour-table__table tbody th {
+    padding: 9px 10px 9px 0;
+    border-bottom: var(--rule-thin) solid var(--ink);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .flour-table__name {
+    font-weight: 700;
+  }
+
+  .flour-table__table .flour-table__number,
+  .flour-table__table thead .flour-table__number {
+    padding-right: 20px;
+    font-family: var(--font-mono);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* Group subheadings: small mono label above its rows. */
+  .flour-table__group {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: lowercase;
+  }
+
+  .flour-table__table .flour-table__group {
+    padding: 20px 0 6px;
+  }
+
+  .flour-table__stacked {
+    display: none;
+  }
+
+  .flour-table__rules {
+    max-width: 60ch;
+    margin-top: 18px;
+  }
+
+  .flour-table__rules p + p {
+    margin-top: 8px;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .flour-table__table {
+      display: none;
+    }
+
+    .flour-table__stacked {
+      display: block;
+    }
+
+    .flour-table__stacked .flour-table__group {
+      margin: 16px 0 4px;
+    }
+
+    .flour-table__card {
+      padding: 10px 0;
+      border-top: var(--rule-thin) solid var(--ink);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .flour-table__origin {
+      margin-bottom: 6px;
+    }
+
+    .flour-table__facts {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 2px 12px;
+    }
+
+    .flour-table__facts dt {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.8;
+      text-transform: lowercase;
+    }
+
+    .flour-table__facts .flour-table__number {
+      font-family: var(--font-mono);
+    }
+  }
+</style>

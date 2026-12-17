@@ -220,10 +220,29 @@ const recipes = defineCollection({
   schema: recipeSchema,
 });
 
+/**
+ * General FAQ groups: the recipe tags plus "erste schritte" (Valentin round 4),
+ * shown as a third group below the two home columns.
+ */
+export const GENERAL_FAQ_TAGS = [...FAQ_TAGS, 'erste schritte'] as const;
+
+// An entry has a text answer, or `flours: true` to render the flour table
+// from src/content/flours/flours.yaml as its answer.
+const generalFaqEntrySchema = z
+  .object({
+    tag: z.enum(GENERAL_FAQ_TAGS),
+    question: z.string().min(1),
+    answer: z.string().min(1).optional(),
+    flours: z.literal(true).optional(),
+  })
+  .refine((entry) => (entry.answer === undefined) !== (entry.flours === undefined), {
+    message: 'a general FAQ entry needs either an answer or flours: true',
+  });
+
 // General questions, shown once on the home page (SPEC §9); recipe files only
 // carry recipe-specific entries.
 const generalFaqSchema = z.object({
-  entries: z.array(faqEntrySchema).min(1),
+  entries: z.array(generalFaqEntrySchema).min(1),
   // Texts are still a draft; remove once checked.
   draft: z.boolean(),
 });
@@ -233,9 +252,34 @@ const generalFaq = defineCollection({
   schema: generalFaqSchema,
 });
 
+// Values per 100 g as display strings: "14,1 g", "ca. 11 g", "–" when unknown.
+const flourSchema = z.object({
+  name: z.string().min(1),
+  origin: z.string().min(1),
+  protein: z.string().min(1),
+  fiber: z.string().min(1),
+  note: z.string().min(1),
+  use: z.string().min(1),
+});
+
+// The flours Valentin uses (one file, replaced as a whole when he updates it).
+const floursSchema = z.object({
+  draft: z.boolean(),
+  intro: z.string().min(1),
+  groups: z
+    .array(z.object({ heading: z.string().min(1), flours: z.array(flourSchema).min(1) }))
+    .min(1),
+  rules: z.array(z.string().min(1)),
+});
+
+const flours = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: 'src/content/flours' }),
+  schema: floursSchema,
+});
+
 const starter = defineCollection({
   loader: glob({ pattern: '*.md', base: STARTER_DIR }),
   schema: starterSchema,
 });
 
-export const collections = { recipes, starter, generalFaq };
+export const collections = { recipes, starter, generalFaq, flours };

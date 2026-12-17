@@ -1,11 +1,75 @@
 ---
 # General questions (not tied to one recipe). Shown once on the home page
-# ("Was ich gelernt habe"); recipe pages link here. All texts are drafts moved
-# from the recipe files, TODO(valentin): confirm or rewrite in your own words.
+# ("Was ich gelernt habe"); recipe pages link here. Valentin's own texts
+# (round 4), kept word for word; draft until he confirms them.
+# "Welche Mehle verwende ich?" renders the flour table from
+# src/content/flours/flours.yaml (one place, easy to replace).
 draft: true
 entries:
-  - { tag: ging schief, question: "Im Ofen geht das Brot kaum auf.", answer: "Mögliche Ursachen: Übergare, ein Starter, der nicht auf dem Höhepunkt war, ein zu kalter Topf (50–60 min vorheizen) oder ein zu flacher Schnitt. Bei viel Vollkorn oder Saaten fällt der Ofentrieb ohnehin geringer aus." }
-  - { tag: abkürzung, question: "Wann ist die Stockgare fertig?", answer: "Nach Volumen statt nach Uhr: bei hellem Teig etwa +50 %, bei Vollkorn oder Saaten etwa +30–40 %. Eine Markierung mit Klebeband am Gefäß hilft." }
-  - { tag: abkürzung, question: "Der Teig ist zu fest.", answer: "Beim Salz 10–15 g Wasser nachgeben." }
-  - { tag: abkürzung, question: "Der Starter ist kalt und träge.", answer: "Beim Füttern Wasser mit etwa 45 °C nehmen und den Starter an einen warmen Ort stellen, so kommt er schneller in Gang." }
+  # ging schief
+  - tag: ging schief
+    question: "Da steht Flüssigkeit auf meinem Starter. Ist der kaputt?"
+    answer: "Das ist ganz normal. Der Starter wurde einfach länger nicht gefüttert. Ich schütte die Flüssigkeit weg und füttere ihn wie gewohnt. Es kann ein paar Fütterungen dauern, bis er wieder bei alter Stärke ist."
+  - tag: ging schief
+    question: "Mein Brot geht im Ofen kaum auf."
+    answer: "Wenn man danach googelt oder TikTok oder eine KI fragt, heißt es immer gleich Übergare oder ein zu inaktiver Starter. Das kann natürlich sein, war bei mir aber in den seltensten Fällen das Problem. Bei mir lag es meistens daran, dass mein Teig nicht genug Spannung hatte und im Topf eher in die Breite ging, als schön nach oben aufzugehen. Außerdem sollte man gerade bei Broten mit viel Vollkorn oder Saaten nicht zu viel erwarten. Die gehen in der Regel nicht so weit auf wie ein reines Weizenbrot."
+  - tag: ging schief
+    question: "Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht."
+    answer: "Das passiert mir, wenn ich es nicht mehr abwarten kann und das Brot zu früh anschneide. Das Auskühlen ist wirklich wichtig, dabei entweicht noch einiges an Feuchtigkeit aus dem Brot. Falls das nichts bringt, kannst du auch versuchen, den Deckel im Ofen ein paar Minuten früher abzunehmen. Denn solange der Deckel drauf ist, entweicht kaum Feuchtigkeit."
+  - tag: ging schief
+    question: "Der Teig klebt am Gärkorb fest."
+    answer: "Ich würde auf jeden Fall empfehlen, das Gärkörbchen richtig großzügig zu bemehlen, genauso wie den Topf. Hau lieber etwas zu viel Mehl drauf, es darf gerne überall eine richtige Schicht sein. Durch die Feuchtigkeit im Kühlschrank ist die Gefahr groß, dass der Teig am Gärkorb hängen bleibt. Und nichts ist ärgerlicher, als wenn ein perfektes Brot im letzten Schritt beim Stürzen in den Topf aufreißt. Hab keine Angst vor zu viel Mehl. Nach dem Backen kannst du es ganz einfach wieder abklopfen."
+  - tag: ging schief
+    question: "Welcher Fehler ist mir am häufigsten passiert?"
+    answer: "Zu wenig Spannung beim Formen. Der Laib läuft dann im Topf in die Breite, statt nach oben zu gehen. Deshalb forme ich ihn erst vor, lasse ihn kurz ruhen und forme ihn dann richtig straff."
+  # abkürzung
+  - tag: abkürzung
+    question: "Welcher Teil des Starters kommt zurück in den Kühlschrank?"
+    answer: "Ich möchte immer einen möglichst aktiven und gesunden Starter behalten. Deshalb nehme ich direkt beim Teigmischen eine kleine Menge vom aktiven Starter und füttere sie nochmal im Verhältnis 1:1:1. Dann lasse ich sie noch 1 h bei Zimmertemperatur stehen, bevor sie in den Kühlschrank kommt. Dort lasse ich den Starter bis zu einer Woche, aber meistens brauche ich ihn eh schon vorher wieder."
+  # TODO(valentin): confirm "8 bis 12 h" (progress.md, Questions).
+  - tag: abkürzung
+    question: "Mein Starter ist zu früh fertig."
+    answer: "Wenn du nicht die Möglichkeit hast, den Starter später zu füttern, kannst du ihn auch einfach in einem höheren Verhältnis wie 1:5:5 füttern. Dadurch hat er mehr Futter und braucht entsprechend länger, bis er an seinem Peak ankommt. Bei so einem Verhältnis würde ich je nach Temperatur grob von 8 bis 12 h ausgehen."
+  - tag: abkürzung
+    question: "Wie viel soll das Brot im Ofen noch aufgehen?"
+    answer: "Je nach Brotsorte etwa 20 bis 50 %. Ein helles Weizenbrot geht eher mehr auf, Brote mit Vollkorn oder Saaten eher weniger. Das meiste passiert direkt in den ersten 15 bis 20 Minuten. Sobald du den Deckel abnimmst, siehst du also direkt, ob es geklappt hat."
+  - tag: abkürzung
+    question: "Wie wird das Brot fluffiger?"
+    answer: "Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres Mehl gebracht. Welche Mehle ich benutze, findest du weiter unten."
+  - tag: abkürzung
+    question: "Mild oder sauer, woran liegt das?"
+    answer: "Es kommt immer darauf an. Als grobe Regel kann man sich aber merken, dass ein Teig, der warm und kurz geht, eher mild wird. Geht er lange und kalt, zum Beispiel über Nacht im Kühlschrank, wird das Brot saurer und aromatischer."
+  - tag: abkürzung
+    question: "Mein Gärkorb ist eigentlich zu klein."
+    answer: "Wenn der Gärkorb schon von Beginn an mehr als zu zwei Dritteln gefüllt ist, wäre ich vorsichtig. Der Teig geht im Kühlschrank nochmal ein bisschen auf, und übergelaufener Teig im Kühlschrank macht keinen Spaß. Du kannst dir aber auch einen Gärkorb aus einem Nudelsieb und einem gut bemehlten Küchentuch bauen. Das funktioniert genauso. Zur Not kannst du den Teig auch einfach über Nacht in eine Schüssel geben, so habe ich auch angefangen. Allerdings kommt dann keine Luft an den Teig, und er bleibt klebrig und lässt sich schlecht stürzen und einschneiden."
+  - tag: abkürzung
+    question: "Wie halte ich mein Brot länger frisch?"
+    answer: "Wenn ich mein Brot nicht innerhalb der nächsten 2 bis 3 Tage aufbrauche, schneide ich es in Scheiben und friere sie ein. Dann einfach wieder auftauen, kurz in der Pfanne, im Toaster oder im Airfryer warm machen, und man hat wieder ein (fast) perfektes, frisches Brot. Ich muss allerdings sagen, dass es natürlich nicht 100 % das Gleiche ist wie ein frisch gebackenes Brot. Aber der Unterschied ist wirklich klein, und für den Alltag ist das einfach viel praktischer."
+  # erste schritte
+  - tag: erste schritte
+    question: "Ich will anfangen. Was sollte ich wissen?"
+    answer: "Probier es einfach aus. Es ist wirklich gar nicht so schwer, und du hast schnell Erfolge. Bei mir hat tatsächlich schon das allererste Brot richtig gut geklappt. Die ganzen Feinheiten lernst du im Prozess, und du entwickelst langsam ein Verständnis dafür, worauf es wirklich ankommt."
+  # TODO(valentin): add "oder schreib mir" once a contact option exists (progress.md, Questions).
+  - tag: erste schritte
+    question: "Woher bekomme ich einen Starter?"
+    answer: "Ich habe meinen Starter bei der KEEK Bakkerij in Utrecht gekauft. Der Starter ist bereits über 10 Jahre alt. Das ist der einfachste und schnellste Weg, um an eine schon richtig aktive Sauerteigkultur zu kommen. Ehrlich gesagt habe ich keine andere Möglichkeit getestet. Ich habe einfach einmal einen gekauft und pflege ihn seitdem. Ich würde dir also empfehlen, bei deiner Bäckerei vor Ort oder bei Freunden nachzufragen."
+  - tag: erste schritte
+    question: "Was brauche ich am Anfang?"
+    answer: "Ich kann gar nicht genau sagen, was man am Anfang wirklich braucht. Als ich angefangen habe, habe ich direkt ein Sauerteig-Starter-Kit mit Gärkorb, Starterglas, Messer und Topf bekommen. Mehr braucht man definitiv nicht. Was die Arbeit angenehmer macht, sind 2 bis 3 alte Gläser für den Starter, da tun es auch Joghurtgläser. Als Topf habe ich mir damals einfach einen Gusseisentopf von Ikea geholt. Der kostet unter 50 € und macht seinen Job wirklich gut. Ich habe ehrlich gesagt keinen Unterschied zu einem Topf von Le Creuset gemerkt, außer dass der deutlich cooler aussieht, haha. Den Danish Dough Whisk, also diesen Stab zum Umrühren, finde ich dagegen extrem unpraktisch und verwende ihn kaum. Ich rühre am Anfang lieber alles mit einem Löffel um und knete den Teig dann mit der Hand. Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. Zusammengefasst tun es für den Anfang ein Gärkorb und ein Glas für den Starter. Einen Gusseisentopf kannst du dir besorgen, wenn du merkst, dass dir das Backen Spaß macht. Vorher reicht auch eine Schale Wasser im Ofen, so wie beim Ciabatta."
+  - tag: erste schritte
+    question: "Woran erkenne ich, dass die Stockgare fertig ist?"
+    answer: "Vor allem am Volumen. Bei hellem Teig sind es etwa 50 % mehr, bei Vollkorn oder Saaten eher 30 bis 40 %. Am einfachsten markierst du dir den Anfangsstand mit einem Klebeband am Gefäß. Außerdem ist der Teig dann schön gewölbt und hat am Rand und an der Oberfläche Blasen."
+  - tag: erste schritte
+    question: "Wie oft backe ich, und passt das in den Alltag?"
+    answer: "Ich backe in der Regel 1 bis 2 Mal die Woche, meistens direkt 2 Brote auf einmal. Das lässt sich eigentlich gut in den Alltag integrieren, gerade wenn man mal einen Nachmittag in der Woche von zu Hause aus lernen oder arbeiten kann. Abends den Starter rausstellen, morgens füttern und am Nachmittag einmal kurz den Teig machen. Dann lerne ich meistens weiter und gehe alle 30 Minuten kurz in die Küche, um den Teig zu falten. Auf den ersten Blick wirkt das alles sehr aufwendig, aber die meiste Zeit wartest du einfach und lässt den Teig arbeiten."
+  - tag: erste schritte
+    question: "Was ist Discard, und muss ich den wegwerfen?"
+    answer: "Discard ist der Teil, der jedes Mal beim Füttern des Starters übrig bleibt. Man muss ihn nicht wegschmeißen, man kann ihn auch sammeln und für andere Rezepte verwenden. Damit habe ich allerdings selbst noch keine Erfahrung gemacht. Schau einfach mal auf TikTok oder in Instagram-Reels. Das ist immer eine gute Inspirationsquelle für neue und ausgefallene Sauerteig-Rezepte."
+  - tag: erste schritte
+    question: "Was ist dein Lieblingsbrot?"
+    answer: "Momentan ist mein Lieblingsbrot das Saatenbrot. Aber ein klassisches, reines Weizenbrot ist auch immer richtig gut."
+  # Answer = intro, table and rules from src/content/flours/flours.yaml.
+  - tag: erste schritte
+    question: "Welche Mehle verwende ich?"
+    flours: true
 ---

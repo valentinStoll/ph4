@@ -55,6 +55,26 @@ Resume in this order:
 4. Fix in batches (builder → verify → commit), re-run failing cells with fresh critics until all pass.
 5. Then 5.1 → 5.4 again (refresh REPORT.md, incl. drafts, TEXTE.md, round 3).
 
+## Valentin round 4 (2026-12-17): new BR-01 media + general FAQ texts
+Order: (1) media from incoming/ (photos BR-01 hero + detail, crumb squeeze video, 3 variants on /test/crumb-video/), (2) general FAQ content, then continue "Where to continue".
+Status:
+- [~] 2. General FAQ: content and code written, NOT yet built/checked/committed (shell down, see below). Files: src/content/faq/general.md (Valentin's texts word for word, draft: true), src/content/flours/flours.yaml (new, the whole flour answer in one replaceable file), src/content.config.ts (GENERAL_FAQ_TAGS with "erste schritte", entry = answer or `flours: true`, flours collection), src/lib/recipes.ts (getFlours, getLessonGroups replaces getLessonColumns), src/components/FlourTable.astro (new), HomeLessons.astro (third group below the columns), FaqItem.astro (slot answer), Tag.astro, src/pages/index.astro, docs/QA.md (Q25 Valentin's voice). Recipe FAQ: removed "Die Krume ist feucht und klebrig" (BR-01, plus its 96–98 °C TODO comment), "Der Laib läuft breit…" (BR-03); added the toast question to BR-05 (abkürzung).
+  Still to do once the shell works: grep for other users of getLessonColumns/FaqTag (tests/home.spec.ts, tests/faq-accordion.spec.ts likely count columns/entries), `npm run check`, build, tests, update regression baseline for home, TEXTE.md, commit "feat(faq): Valentin's general FAQ texts and flour table".
+- [ ] 1. Media: not started. Needs the shell (python for tools/photo_look.py, ffmpeg check).
+Blocked 2026-12-17: every Bash command (also in subagents) exits 1 with no output, even `echo ok`. Earlier the same symptom was the process limit ("fork failed"); it cleared on its own. File edits still work.
+
+Assumptions (round 4):
+- Flour answer: the two messages differ. Used the table rows/columns from the flour block (second message) and the intro sentence and three rules as plain sentences from the first message ("Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g."; rules without list markers), because the first one is phrased in Valentin's voice and matches the new QA Q25 (no colons, no list-like phrasing).
+- Flour table at 390: each flour as a compact stacked block (name, origin, then label/value rows), no horizontal scrolling. Cleaner than a 6-column table scrolled sideways inside an accordion; group subheadings stay.
+- "erste schritte" tag uses the existing ink-outline tag style (same as "abkürzung"); no new colour.
+- "Move the toast question to BR-05": there was no toast question in the general FAQ; Valentin's toast entry was added to BR-05 (abkürzung). The BR-05 TODO placeholder question stays.
+
+Questions for Valentin (round 4):
+- Design: "erste schritte" is shown as a third group across the full width below the two columns ("ging schief" / "abkürzung"), same accordion style and an outlined tag like "abkürzung". Context: you asked for a new third group below the two columns; the tag look and the full-width placement are not in SPEC. OK, or should it get its own tag style or sit as a third column?
+- "Mein Starter ist zu früh fertig": please confirm "8 bis 12 h" for a 1:5:5 feed (you marked it as to be confirmed).
+- "Woher bekomme ich einen Starter?": you want "oder schreib mir" added. Context: the site has no contact option yet (Impressum data is still open, C13). Add it once a contact option exists; which one (mail, Instagram)?
+- Flours: you said an updated list will follow. Replace src/content/flours/flours.yaml as a whole; the intro and rules are in the same file.
+
 ## Valentin feedback round 3 (2026-12-17)
 Quality process: docs/QA.md is the checklist (built from all feedback). builder runs on the session model (model line removed from .claude/agents/builder.md, uncommitted, Valentin's file); reviewer stays Sonnet. Questions for Valentin always carry the original explanation/context.
 BUGS.md B-076…B-086. Batches: F content + SPEC (B-081 FAQ placement, B-082 unagreed elements, B-084 closing line + Stockgare note, B-086 answers) → G PDF (B-077 no dev toolbar, B-078 section without meta/rule, B-085 PDF per plan × factor) → H layout (B-079 home FAQ accordions, B-080 mobile FAQ questions, B-083 mobile starter CTA below the loaf) → I schedule handwriting (B-076) → QA matrix → 5.1–5.4.

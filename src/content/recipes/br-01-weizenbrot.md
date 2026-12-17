@@ -15,7 +15,6 @@ variants:
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
 # TODO(valentin): confirm the work-plan margin notes (salt note from the approved Final-Rezept mockup; Stockgare tape tip and doneness tip are drafts)
-# TODO(valentin): confirm the core temperature 96–98 °C in the FAQ "Krume feucht" (draft, from the notes)
 plans:  # pdf lines: Entwurf, TODO(valentin): prüfen
   - id: nacht
     label: Über Nacht
@@ -85,7 +84,6 @@ plans:  # pdf lines: Entwurf, TODO(valentin): prüfen
         - { at: 11.75, text: "einschneiden, ab in den ofen", row: 0, align: right }
 faq:
   - { tag: ging schief, question: "Der Laib reißt seitlich auf statt nach oben.", answer: "Wahrscheinlich lag der Schnitt zu tief an der Flanke. Er gehört auf die Oberseite: 2–3 cm seitlich der Mitte, etwa 1 cm tief, im flachen Winkel von rund 30°, ohne abzusetzen." }
-  - { tag: ging schief, question: "Die Krume ist feucht und klebrig.", answer: "Meist wurde es zu früh angeschnitten, oder der Deckel blieb zu lange drauf. 2–3 h auskühlen lassen, den Deckel früher abnehmen (z. B. nach 15 statt 20 Minuten) und auf 96–98 °C Kerntemperatur backen." }
   - { tag: abkürzung, question: "Der Teig lässt sich warm schlecht einschneiden.", answer: "Den Gärkorb vor dem Einschneiden 20–30 min in den Kühlschrank oder das Gefrierfach stellen." }
 draft: true
 published: true

@@ -86,6 +86,8 @@ plans:  # pdf lines: Entwurf, TODO(valentin): prüfen
 faq:
   - { tag: ging schief, question: "TODO(valentin): Frage", answer: "TODO(valentin)" }
   - { tag: abkürzung, question: "Wann wird der Toast gebacken, damit er mild bleibt?", answer: "Am selben Tag: kräftig kneten (Fenstertest), beim Formen die Luft herausdrücken und eng aufrollen." }
+  # Valentin's text (round 4), word for word; draft until he confirms.
+  - { tag: abkürzung, question: "Der Toast geht in der Form nicht bis zum Deckel auf.", answer: "Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied." }
   - { tag: abkürzung, question: "Wie bleibt die Krume länger weich?", answer: "Mit Kochstück (Tangzhong): Es bindet mehr Wasser. Dafür 25 g T55 und 125 g Haferdrink aus dem Teig nehmen." }
 draft: true
 published: true

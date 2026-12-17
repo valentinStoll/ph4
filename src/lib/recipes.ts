@@ -12,6 +12,9 @@ export type ScheduleSegment = RecipeSchedule['segments'][number];
 export type ScheduleNote = RecipeSchedule['notes'][number];
 export type FaqEntry = Recipe['faq'][number];
 export type FaqTag = FaqEntry['tag'];
+export type GeneralFaqEntry = CollectionEntry<'generalFaq'>['data']['entries'][number];
+export type GeneralFaqTag = GeneralFaqEntry['tag'];
+export type FlourList = CollectionEntry<'flours'>['data'];
 export type StarterEntry = CollectionEntry<'starter'>;
 export type Starter = StarterEntry['data'];
 
@@ -54,7 +57,7 @@ export async function getStarter(): Promise<StarterEntry> {
 }
 
 /** General questions (src/content/faq/general.md), shown once on the home page. */
-export async function getGeneralFaq(): Promise<FaqEntry[]> {
+export async function getGeneralFaq(): Promise<GeneralFaqEntry[]> {
   const entries = await getCollection('generalFaq');
   if (entries.length !== 1) {
     throw new Error(`Expected exactly one general FAQ file, found ${entries.length}`);
@@ -62,13 +65,36 @@ export async function getGeneralFaq(): Promise<FaqEntry[]> {
   return entries[0].data.entries;
 }
 
-/** "Was ich gelernt habe" tags, in column order. */
-const LESSON_TAGS: FaqTag[] = ['ging schief', 'abkürzung'];
+/** The flour list (src/content/flours/flours.yaml) for the general FAQ. */
+export async function getFlours(): Promise<FlourList> {
+  const entries = await getCollection('flours');
+  if (entries.length !== 1) {
+    throw new Error(`Expected exactly one flour file, found ${entries.length}`);
+  }
+  return entries[0].data;
+}
+
+export interface LessonGroup {
+  tag: GeneralFaqTag;
+  entries: GeneralFaqEntry[];
+}
+
+/** "Was ich gelernt habe" tags: two columns, then "erste schritte" below them. */
+const LESSON_COLUMN_TAGS: GeneralFaqTag[] = ['ging schief', 'abkürzung'];
+const LESSON_BELOW_TAG: GeneralFaqTag = 'erste schritte';
+
+const groupByTag = (entries: GeneralFaqEntry[], tag: GeneralFaqTag): LessonGroup => ({
+  tag,
+  entries: entries.filter((entry) => entry.tag === tag),
+});
 
 /** Home page "Was ich gelernt habe": the general FAQ entries grouped per tag. */
-export function getLessonColumns(entries: FaqEntry[]): { tag: FaqTag; entries: FaqEntry[] }[] {
-  return LESSON_TAGS.map((tag) => ({
-    tag,
-    entries: entries.filter((entry) => entry.tag === tag),
-  }));
+export function getLessonGroups(entries: GeneralFaqEntry[]): {
+  columns: LessonGroup[];
+  below: LessonGroup;
+} {
+  return {
+    columns: LESSON_COLUMN_TAGS.map((tag) => groupByTag(entries, tag)),
+    below: groupByTag(entries, LESSON_BELOW_TAG),
+  };
 }

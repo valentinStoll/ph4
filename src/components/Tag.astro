@@ -3,16 +3,19 @@
  * Small mono label on steps and FAQ entries (SPEC §3 tags). Takes the content
  * value of a FAQ tag and renders it as text:
  * "ging schief" = accent fill, paper text; "abkürzung" = 1px ink outline.
+ * "erste schritte" (general FAQ only) uses the ink outline as well; its own
+ * look is an open design question for Valentin (progress.md).
  */
-import type { FaqTag } from '../lib/recipes';
+import type { GeneralFaqTag } from '../lib/recipes';
 
 interface Props {
-  label: FaqTag;
+  label: GeneralFaqTag;
 }
 
-const MODIFIER_BY_TAG: Record<FaqTag, 'failed' | 'shortcut'> = {
+const MODIFIER_BY_TAG: Record<GeneralFaqTag, 'failed' | 'shortcut'> = {
   'ging schief': 'failed',
   abkürzung: 'shortcut',
+  'erste schritte': 'shortcut',
 };
 
 const { label } = Astro.props;

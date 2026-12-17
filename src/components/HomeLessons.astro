@@ -1,20 +1,29 @@
 ---
 /**
  * Home "Was ich gelernt habe" (SPEC §4 item 6, Final-Start): two columns,
- * ging schief / abkürzung, fed by getLessonColumns(). Each question is a
- * FaqItem accordion like on the recipe pages (Valentin round 3, B-079); the
- * column heading names the tag, so the items omit it. All start closed.
+ * ging schief / abkürzung, then the group "erste schritte" across the full
+ * width below them (Valentin round 4; its placement is an open design
+ * question, progress.md). Fed by getLessonGroups(). Each question is a
+ * FaqItem accordion like on the recipe pages (B-079); the group heading names
+ * the tag, so the items omit it. All start closed. The entry with
+ * `flours: true` gets the flour table as its answer.
  */
 import FaqItem from './FaqItem.astro';
+import FlourTable from './FlourTable.astro';
 import Reveal from './Reveal.astro';
 import Tag from './Tag.astro';
-import type { FaqEntry, FaqTag } from '../lib/recipes';
+import type { FlourList, LessonGroup } from '../lib/recipes';
 
 interface Props {
-  columns: { tag: FaqTag; entries: FaqEntry[] }[];
+  groups: { columns: LessonGroup[]; below: LessonGroup };
+  flours: FlourList;
 }
 
-const { columns } = Astro.props;
+const { groups, flours } = Astro.props;
+const groupList = [
+  ...groups.columns.map((group) => ({ group, wide: false })),
+  { group: groups.below, wide: true },
+];
 ---
 
 <section class="home-lessons" aria-labelledby="gelernt" data-home-section="lessons">
@@ -22,13 +31,21 @@ const { columns } = Astro.props;
     Was ich gelernt habe
   </Reveal>
   <div class="home-lessons__columns">
-    {columns.map(({ tag, entries }) => (
-      <div class="home-lessons__column">
+    {groupList.map(({ group, wide }) => (
+      <div class:list={['home-lessons__column', wide && 'home-lessons__column--wide']}>
         <h3 class="home-lessons__tag">
-          <Tag label={tag} />
+          <Tag label={group.tag} />
         </h3>
-        {entries.length > 0 ? (
-          entries.map((entry) => <FaqItem entry={entry} class="home-lessons__item" />)
+        {group.entries.length > 0 ? (
+          group.entries.map((entry) =>
+            entry.flours ? (
+              <FaqItem entry={entry} class="home-lessons__item">
+                <FlourTable flours={flours} />
+              </FaqItem>
+            ) : (
+              <FaqItem entry={entry} class="home-lessons__item" />
+            ),
+          )
         ) : (
           <p class="home-lessons__todo">TODO(valentin)</p>
         )}
@@ -38,7 +55,8 @@ const { columns } = Astro.props;
 </section>
 
 <style>
-  /* Lessons: two columns, ging schief / abkürzung (Final-Start). */
+  /* Lessons: two columns, ging schief / abkürzung (Final-Start), then
+   * "erste schritte" across both columns. */
   .home-lessons {
     padding-bottom: var(--space-xl);
   }
@@ -56,6 +74,11 @@ const { columns } = Astro.props;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--grid-gutter);
+  }
+
+  .home-lessons__column--wide {
+    grid-column: 1 / -1;
+    margin-top: var(--space-m);
   }
 
   .home-lessons__tag {
@@ -83,6 +106,10 @@ const { columns } = Astro.props;
     .home-lessons__columns {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-s);
+    }
+
+    .home-lessons__column--wide {
+      margin-top: 0;
     }
 
     .home-lessons__tag {

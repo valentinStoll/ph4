@@ -8,6 +8,7 @@ Built from all of Valentin's feedback so far (BUGS.md rows marked "(Valentin)", 
 - **Q2 No empty meta.** No kicker, subline or meta line without real value for the reader (example: "a4 · 1 seite"). Check every page.
 - **Q3 No invented texts.** No personal text Valentin did not give; gaps are `TODO(valentin)`. Drafted content carries `draft: true`.
 - **Q4 No verbatim copy** from content/rohmaterial-aus-chat.md (tests/paraphrase.spec.ts must pass).
+- **Q25 Valentin's texts: keep his voice.** No colons or dashes as sentence structure, no list-like AI phrasing; plain sentences with periods. Only fix spelling and sentence structure.
 
 ## 2. Layout and typography
 

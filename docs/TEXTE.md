@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-16. Gesamt: **1290 Texte**, davon **292 fertig**, **902 Entwurf**, **96 TODO(valentin)**.
+Stand: 2026-12-17. Gesamt: **1303 Texte**, davon **291 fertig**, **916 Entwurf**, **96 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -96,7 +96,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-52 Texte: 32 fertig, 19 Entwurf, 1 TODO(valentin).
+68 Texte: 32 fertig, 35 Entwurf, 1 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -144,14 +144,30 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Was ich gelernt habe · Überschrift · HomeLessons.astro | Was ich gelernt habe | fertig |
 | Was ich gelernt habe · Spalte 1 · Kopf · HomeLessons.astro | ging schief | fertig |
 | Was ich gelernt habe · Spalte 2 · Kopf · HomeLessons.astro | abkürzung | fertig |
-| Was ich gelernt habe · Spalte „ging schief“ · Frage · general.md › entries[0].question | Im Ofen geht das Brot kaum auf. | Entwurf |
-| Was ich gelernt habe · Spalte „ging schief“ · Antwort · general.md › entries[0].answer | Mögliche Ursachen: Übergare, ein Starter, der nicht auf dem Höhepunkt war, ein zu kalter Topf (50–60 min vorheizen) oder ein zu flacher Schnitt. Bei viel Vollkorn oder Saaten fällt der Ofentrieb ohnehin geringer aus. | Entwurf |
-| Was ich gelernt habe · Spalte „abkürzung“ · Frage · general.md › entries[1].question | Wann ist die Stockgare fertig? | Entwurf |
-| Was ich gelernt habe · Spalte „abkürzung“ · Antwort · general.md › entries[1].answer | Nach Volumen statt nach Uhr: bei hellem Teig etwa +50 %, bei Vollkorn oder Saaten etwa +30–40 %. Eine Markierung mit Klebeband am Gefäß hilft. | Entwurf |
-| Was ich gelernt habe · Spalte „abkürzung“ · Frage · general.md › entries[2].question | Der Teig ist zu fest. | Entwurf |
-| Was ich gelernt habe · Spalte „abkürzung“ · Antwort · general.md › entries[2].answer | Beim Salz 10–15 g Wasser nachgeben. | Entwurf |
-| Was ich gelernt habe · Spalte „abkürzung“ · Frage · general.md › entries[3].question | Der Starter ist kalt und träge. | Entwurf |
-| Was ich gelernt habe · Spalte „abkürzung“ · Antwort · general.md › entries[3].answer | Beim Füttern Wasser mit etwa 45 °C nehmen und den Starter an einen warmen Ort stellen, so kommt er schneller in Gang. | Entwurf |
+| Was ich gelernt habe · Spalte „ging schief“ · Frage · general.md › entries[0].question | Da steht Flüssigkeit auf meinem Starter. Ist der kaputt? | Entwurf |
+| Was ich gelernt habe · Spalte „ging schief“ · Antwort · general.md › entries[0].answer | Das ist ganz normal. Der Starter wurde einfach länger nicht gefüttert. Ich schütte die Flüssigkeit weg und füttere ihn wie gewohnt. Es kann ein paar Fütterungen dauern, bis er wieder bei alter Stärke ist. | Entwurf |
+| Was ich gelernt habe · Spalte „ging schief“ · Frage · general.md › entries[1].question | Mein Brot geht im Ofen kaum auf. | Entwurf |
+| Was ich gelernt habe · Spalte „ging schief“ · Antwort · general.md › entries[1].answer | Wenn man danach googelt oder TikTok oder eine KI fragt, heißt es immer gleich Übergare oder ein zu inaktiver Starter. Das kann natürlich sein, war bei mir aber in den seltensten Fällen das Problem. Bei mir lag es meistens daran, dass mein Teig nicht genug Spannung hatte und im Topf eher in die Breite ging, als schön nach oben aufzugehen. Außerdem sollte man gerade bei Broten mit viel Vollkorn oder Saaten nicht zu viel erwarten. Die gehen in der Regel nicht so weit auf wie ein reines Weizenbrot. | Entwurf |
+| Was ich gelernt habe · Spalte „ging schief“ · Frage · general.md › entries[2].question | Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht. | Entwurf |
+| Was ich gelernt habe · Spalte „ging schief“ · Antwort · general.md › entries[2].answer | Das passiert mir, wenn ich es nicht mehr abwarten kann und das Brot zu früh anschneide. Das Auskühlen ist wirklich wichtig, dabei entweicht noch einiges an Feuchtigkeit aus dem Brot. Falls das nichts bringt, kannst du auch versuchen, den Deckel im Ofen ein paar Minuten früher abzunehmen. Denn solange der Deckel drauf ist, entweicht kaum Feuchtigkeit. | Entwurf |
+| Was ich gelernt habe · Spalte „ging schief“ · Frage · general.md › entries[3].question | Der Teig klebt am Gärkorb fest. | Entwurf |
+| Was ich gelernt habe · Spalte „ging schief“ · Antwort · general.md › entries[3].answer | Ich würde auf jeden Fall empfehlen, das Gärkörbchen richtig großzügig zu bemehlen, genauso wie den Topf. Hau lieber etwas zu viel Mehl drauf, es darf gerne überall eine richtige Schicht sein. Durch die Feuchtigkeit im Kühlschrank ist die Gefahr groß, dass der Teig am Gärkorb hängen bleibt. Und nichts ist ärgerlicher, als wenn ein perfektes Brot im letzten Schritt beim Stürzen in den Topf aufreißt. Hab keine Angst vor zu viel Mehl. Nach dem Backen kannst du es ganz einfach wieder abklopfen. | Entwurf |
+| Was ich gelernt habe · Spalte „ging schief“ · Frage · general.md › entries[4].question | Welcher Fehler ist mir am häufigsten passiert? | Entwurf |
+| Was ich gelernt habe · Spalte „ging schief“ · Antwort · general.md › entries[4].answer | Zu wenig Spannung beim Formen. Der Laib läuft dann im Topf in die Breite, statt nach oben zu gehen. Deshalb forme ich ihn erst vor, lasse ihn kurz ruhen und forme ihn dann richtig straff. | Entwurf |
+| Was ich gelernt habe · Spalte „abkürzung“ · Frage · general.md › entries[5].question | Welcher Teil des Starters kommt zurück in den Kühlschrank? | Entwurf |
+| Was ich gelernt habe · Spalte „abkürzung“ · Antwort · general.md › entries[5].answer | Ich möchte immer einen möglichst aktiven und gesunden Starter behalten. Deshalb nehme ich direkt beim Teigmischen eine kleine Menge vom aktiven Starter und füttere sie nochmal im Verhältnis 1:1:1. Dann lasse ich sie noch 1 h bei Zimmertemperatur stehen, bevor sie in den Kühlschrank kommt. Dort lasse ich den Starter bis zu einer Woche, aber meistens brauche ich ihn eh schon vorher wieder. | Entwurf |
+| Was ich gelernt habe · Spalte „abkürzung“ · Frage · general.md › entries[6].question | Mein Starter ist zu früh fertig. | Entwurf |
+| Was ich gelernt habe · Spalte „abkürzung“ · Antwort · general.md › entries[6].answer | Wenn du nicht die Möglichkeit hast, den Starter später zu füttern, kannst du ihn auch einfach in einem höheren Verhältnis wie 1:5:5 füttern. Dadurch hat er mehr Futter und braucht entsprechend länger, bis er an seinem Peak ankommt. Bei so einem Verhältnis würde ich je nach Temperatur grob von 8 bis 12 h ausgehen. | Entwurf |
+| Was ich gelernt habe · Spalte „abkürzung“ · Frage · general.md › entries[7].question | Wie viel soll das Brot im Ofen noch aufgehen? | Entwurf |
+| Was ich gelernt habe · Spalte „abkürzung“ · Antwort · general.md › entries[7].answer | Je nach Brotsorte etwa 20 bis 50 %. Ein helles Weizenbrot geht eher mehr auf, Brote mit Vollkorn oder Saaten eher weniger. Das meiste passiert direkt in den ersten 15 bis 20 Minuten. Sobald du den Deckel abnimmst, siehst du also direkt, ob es geklappt hat. | Entwurf |
+| Was ich gelernt habe · Spalte „abkürzung“ · Frage · general.md › entries[8].question | Wie wird das Brot fluffiger? | Entwurf |
+| Was ich gelernt habe · Spalte „abkürzung“ · Antwort · general.md › entries[8].answer | Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres Mehl gebracht. Welche Mehle ich benutze, findest du weiter unten. | Entwurf |
+| Was ich gelernt habe · Spalte „abkürzung“ · Frage · general.md › entries[9].question | Mild oder sauer, woran liegt das? | Entwurf |
+| Was ich gelernt habe · Spalte „abkürzung“ · Antwort · general.md › entries[9].answer | Es kommt immer darauf an. Als grobe Regel kann man sich aber merken, dass ein Teig, der warm und kurz geht, eher mild wird. Geht er lange und kalt, zum Beispiel über Nacht im Kühlschrank, wird das Brot saurer und aromatischer. | Entwurf |
+| Was ich gelernt habe · Spalte „abkürzung“ · Frage · general.md › entries[10].question | Mein Gärkorb ist eigentlich zu klein. | Entwurf |
+| Was ich gelernt habe · Spalte „abkürzung“ · Antwort · general.md › entries[10].answer | Wenn der Gärkorb schon von Beginn an mehr als zu zwei Dritteln gefüllt ist, wäre ich vorsichtig. Der Teig geht im Kühlschrank nochmal ein bisschen auf, und übergelaufener Teig im Kühlschrank macht keinen Spaß. Du kannst dir aber auch einen Gärkorb aus einem Nudelsieb und einem gut bemehlten Küchentuch bauen. Das funktioniert genauso. Zur Not kannst du den Teig auch einfach über Nacht in eine Schüssel geben, so habe ich auch angefangen. Allerdings kommt dann keine Luft an den Teig, und er bleibt klebrig und lässt sich schlecht stürzen und einschneiden. | Entwurf |
+| Was ich gelernt habe · Spalte „abkürzung“ · Frage · general.md › entries[11].question | Wie halte ich mein Brot länger frisch? | Entwurf |
+| Was ich gelernt habe · Spalte „abkürzung“ · Antwort · general.md › entries[11].answer | Wenn ich mein Brot nicht innerhalb der nächsten 2 bis 3 Tage aufbrauche, schneide ich es in Scheiben und friere sie ein. Dann einfach wieder auftauen, kurz in der Pfanne, im Toaster oder im Airfryer warm machen, und man hat wieder ein (fast) perfektes, frisches Brot. Ich muss allerdings sagen, dass es natürlich nicht 100 % das Gleiche ist wie ein frisch gebackenes Brot. Aber der Unterschied ist wirklich klein, und für den Alltag ist das einfach viel praktischer. | Entwurf |
 
 ## Starter
 
@@ -200,7 +216,7 @@ Seite /starter/.
 
 Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
-122 Texte: 19 fertig, 101 Entwurf, 2 TODO(valentin).
+119 Texte: 18 fertig, 99 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -320,12 +336,9 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Was ich gelernt habe · Frage 1 · Markierung · br-01-weizenbrot.md › faq[0].tag | ging schief | fertig |
 | Was ich gelernt habe · Frage 1 · Frage · br-01-weizenbrot.md › faq[0].question | Der Laib reißt seitlich auf statt nach oben. | Entwurf |
 | Was ich gelernt habe · Frage 1 · Antwort · br-01-weizenbrot.md › faq[0].answer | Wahrscheinlich lag der Schnitt zu tief an der Flanke. Er gehört auf die Oberseite: 2–3 cm seitlich der Mitte, etwa 1 cm tief, im flachen Winkel von rund 30°, ohne abzusetzen. | Entwurf |
-| Was ich gelernt habe · Frage 2 · Markierung · br-01-weizenbrot.md › faq[1].tag | ging schief | fertig |
-| Was ich gelernt habe · Frage 2 · Frage · br-01-weizenbrot.md › faq[1].question | Die Krume ist feucht und klebrig. | Entwurf |
-| Was ich gelernt habe · Frage 2 · Antwort · br-01-weizenbrot.md › faq[1].answer | Meist wurde es zu früh angeschnitten, oder der Deckel blieb zu lange drauf. 2–3 h auskühlen lassen, den Deckel früher abnehmen (z. B. nach 15 statt 20 Minuten) und auf 96–98 °C Kerntemperatur backen. | Entwurf |
-| Was ich gelernt habe · Frage 3 · Markierung · br-01-weizenbrot.md › faq[2].tag | abkürzung | fertig |
-| Was ich gelernt habe · Frage 3 · Frage · br-01-weizenbrot.md › faq[2].question | Der Teig lässt sich warm schlecht einschneiden. | Entwurf |
-| Was ich gelernt habe · Frage 3 · Antwort · br-01-weizenbrot.md › faq[2].answer | Den Gärkorb vor dem Einschneiden 20–30 min in den Kühlschrank oder das Gefrierfach stellen. | Entwurf |
+| Was ich gelernt habe · Frage 2 · Markierung · br-01-weizenbrot.md › faq[1].tag | abkürzung | fertig |
+| Was ich gelernt habe · Frage 2 · Frage · br-01-weizenbrot.md › faq[1].question | Der Teig lässt sich warm schlecht einschneiden. | Entwurf |
+| Was ich gelernt habe · Frage 2 · Antwort · br-01-weizenbrot.md › faq[1].answer | Den Gärkorb vor dem Einschneiden 20–30 min in den Kühlschrank oder das Gefrierfach stellen. | Entwurf |
 
 ## BR-02 Vollkornbrot
 
@@ -450,7 +463,7 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
 Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-03-roggenmischbrot.md.
 
-116 Texte: 18 fertig, 96 Entwurf, 2 TODO(valentin).
+113 Texte: 17 fertig, 94 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -567,9 +580,6 @@ Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entw
 | Was ich gelernt habe · Frage 1 · Markierung · br-03-roggenmischbrot.md › faq[0].tag | ging schief | fertig |
 | Was ich gelernt habe · Frage 1 · Frage · br-03-roggenmischbrot.md › faq[0].question | Die Kruste am Ausbund wird fast schwarz. | Entwurf |
 | Was ich gelernt habe · Frage 1 · Antwort · br-03-roggenmischbrot.md › faq[0].answer | T65 mit Malz bräunt schneller. Die offene Phase kürzen oder nach dem Deckel etwas kühler weiterbacken. | Entwurf |
-| Was ich gelernt habe · Frage 2 · Markierung · br-03-roggenmischbrot.md › faq[1].tag | ging schief | fertig |
-| Was ich gelernt habe · Frage 2 · Frage · br-03-roggenmischbrot.md › faq[1].question | Der Laib läuft breit und hat wenig Ofentrieb. | Entwurf |
-| Was ich gelernt habe · Frage 2 · Antwort · br-03-roggenmischbrot.md › faq[1].answer | Häufigste Ursachen: zu lange Stockgare, vor allem wenn der Teig aus der Knetmaschine schon warm war, oder beim Formen fehlte die Spannung. | Entwurf |
 
 ## BR-04 Saatenbrot
 
@@ -706,7 +716,7 @@ Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf�
 
 Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
-112 Texte: 18 fertig, 84 Entwurf, 10 TODO(valentin).
+115 Texte: 19 fertig, 86 Entwurf, 10 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -820,8 +830,11 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Was ich gelernt habe · Frage 2 · Frage · br-05-sauerteig-toast.md › faq[1].question | Wann wird der Toast gebacken, damit er mild bleibt? | Entwurf |
 | Was ich gelernt habe · Frage 2 · Antwort · br-05-sauerteig-toast.md › faq[1].answer | Am selben Tag: kräftig kneten (Fenstertest), beim Formen die Luft herausdrücken und eng aufrollen. | Entwurf |
 | Was ich gelernt habe · Frage 3 · Markierung · br-05-sauerteig-toast.md › faq[2].tag | abkürzung | fertig |
-| Was ich gelernt habe · Frage 3 · Frage · br-05-sauerteig-toast.md › faq[2].question | Wie bleibt die Krume länger weich? | Entwurf |
-| Was ich gelernt habe · Frage 3 · Antwort · br-05-sauerteig-toast.md › faq[2].answer | Mit Kochstück (Tangzhong): Es bindet mehr Wasser. Dafür 25 g T55 und 125 g Haferdrink aus dem Teig nehmen. | Entwurf |
+| Was ich gelernt habe · Frage 3 · Frage · br-05-sauerteig-toast.md › faq[2].question | Der Toast geht in der Form nicht bis zum Deckel auf. | Entwurf |
+| Was ich gelernt habe · Frage 3 · Antwort · br-05-sauerteig-toast.md › faq[2].answer | Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied. | Entwurf |
+| Was ich gelernt habe · Frage 4 · Markierung · br-05-sauerteig-toast.md › faq[3].tag | abkürzung | fertig |
+| Was ich gelernt habe · Frage 4 · Frage · br-05-sauerteig-toast.md › faq[3].question | Wie bleibt die Krume länger weich? | Entwurf |
+| Was ich gelernt habe · Frage 4 · Antwort · br-05-sauerteig-toast.md › faq[3].answer | Mit Kochstück (Tangzhong): Es bindet mehr Wasser. Dafür 25 g T55 und 125 g Haferdrink aus dem Teig nehmen. | Entwurf |
 
 ## BR-06 Focaccia
 

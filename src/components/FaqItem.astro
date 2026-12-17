@@ -12,13 +12,15 @@
  * step), answer in body type, so both read apart (Valentin round 3, B-080).
  * The answer fades in; there is no height animation, and the global
  * reduced-motion rule ends the fade instantly.
+ * An entry without a text answer (general FAQ "flours: true") takes its
+ * answer from the default slot.
  */
 import { glueUnits } from '../lib/typography';
 import Tag from './Tag.astro';
-import type { FaqEntry } from '../lib/recipes';
+import type { FaqEntry, GeneralFaqEntry } from '../lib/recipes';
 
 interface Props {
-  entry: FaqEntry;
+  entry: FaqEntry | GeneralFaqEntry;
   /** Show the tag in the summary (recipe FAQ); off where a column heading names it (home). */
   showTag?: boolean;
   open?: boolean;
@@ -40,7 +42,13 @@ const { entry, showTag = false, open = false, class: extraClass } = Astro.props;
       +
     </span>
   </summary>
-  <p class="faq-item__answer">{glueUnits(entry.answer)}</p>
+  {entry.answer !== undefined ? (
+    <p class="faq-item__answer">{glueUnits(entry.answer)}</p>
+  ) : (
+    <div class="faq-item__answer faq-item__answer--wide">
+      <slot />
+    </div>
+  )}
 </details>
 
 <style>
@@ -108,6 +116,11 @@ const { entry, showTag = false, open = false, class: extraClass } = Astro.props;
     font-size: 19px;
     line-height: 1.5;
     animation: faq-item-open 0.35s ease both;
+  }
+
+  /* Slot answers (flour table) use the full column width. */
+  .faq-item__answer--wide {
+    max-width: none;
   }
 
   /* Answer aligned under the question, past the tag column (130px + 16px gap). */

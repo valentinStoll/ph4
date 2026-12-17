@@ -31,11 +31,12 @@ test.describe('home lessons', () => {
     await open(page, '/');
   });
 
-  test('two columns of closed accordions, one per tag', async ({ page }, testInfo) => {
+  test('two columns plus "erste schritte" below, closed accordions', async ({ page }, testInfo) => {
     const columns = page.locator('.home-lessons__column');
-    await expect(columns).toHaveCount(2);
+    await expect(columns).toHaveCount(3);
     await expect(columns.nth(0).locator('.home-lessons__tag')).toHaveText('ging schief');
     await expect(columns.nth(1).locator('.home-lessons__tag')).toHaveText('abkürzung');
+    await expect(columns.nth(2).locator('.home-lessons__tag')).toHaveText('erste schritte');
     const items = page.locator('.home-lessons__item');
     expect(await items.count()).toBeGreaterThanOrEqual(3);
     for (const item of await items.all()) {
@@ -50,6 +51,40 @@ test.describe('home lessons', () => {
       expect(right!.x).toBeGreaterThan(left!.x + left!.width - 1);
       expect(Math.abs(right!.y - left!.y)).toBeLessThan(2);
     }
+    // "erste schritte" spans the full width below both columns.
+    const [first, below] = await Promise.all([
+      columns.nth(0).boundingBox(),
+      columns.nth(2).boundingBox(),
+    ]);
+    expect(below!.y).toBeGreaterThan(first!.y + first!.height - 1);
+    expect(Math.abs(below!.x - first!.x)).toBeLessThan(2);
+  });
+
+  test('flour question opens a table (desktop) or stacked blocks (mobile)', async ({
+    page,
+  }, testInfo) => {
+    const item = page.locator('.home-lessons__item', { hasText: 'Welche Mehle verwende ich?' });
+    await item.locator('summary').click();
+    await expect(item.locator('.flour-table__intro')).toContainText('pro 100 g');
+    await expect(item.locator('.flour-table__rules p')).toHaveCount(3);
+    const table = item.locator('.flour-table__table');
+    const stacked = item.locator('.flour-table__stacked');
+    if (isMobileProject(testInfo.project.name)) {
+      await expect(table).toBeHidden();
+      await expect(stacked.locator('.flour-table__card')).toHaveCount(10);
+    } else {
+      await expect(stacked).toBeHidden();
+      await expect(table.locator('tbody tr:not(.flour-table__group-row)')).toHaveCount(10);
+      await expect(table.locator('.flour-table__group')).toHaveText([
+        'Helle Weizenmehle',
+        'Dunkleres Weizenmehl',
+        'Vollkornmehle',
+      ]);
+    }
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
   });
 
   test('a question opens and closes with click, Enter and Space', async ({ page }) => {

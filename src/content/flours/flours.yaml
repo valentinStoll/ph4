@@ -1,0 +1,77 @@
+# Flours Valentin uses right now (general FAQ "Welche Mehle verwende ich?").
+# One place for the whole answer: replace this file when Valentin sends the
+# updated version. Values per 100 g; "–" = unknown, "ca." = typical value.
+draft: true
+intro: "Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g."
+groups:
+  - heading: Helle Weizenmehle
+    flours:
+      - name: "T55 / T550 (Tarwebloem T55/505)"
+        origin: Molen de Windotter
+        protein: "14,1 g"
+        fiber: "2,7 g"
+        note: "mit Weizengluten aufgestärkt, stärkstes Mehl"
+        use: "Ciabatta, Focaccia, Toast, Teige mit 75–85 % Wasser"
+      - name: "T65 (Franse Tarwebloem T65)"
+        origin: Molen de Windotter
+        protein: "11,1 g"
+        fiber: "1,4 g"
+        note: "mit Malz und Enzym, bräunt gut, kräftiger Geschmack"
+        use: "Baguette, Landbrot, Standardbrot (68–75 % Wasser)"
+      - name: "Weizenmehl Type 550 S-fit"
+        origin: Heimatsmühle
+        protein: "12 g"
+        fiber: "–"
+        note: "für ein deutsches 550 sehr backstark"
+        use: "Weißbrot, gern 50/50 mit 1050"
+      - name: "Weizenmehl (vermutlich Type 550)"
+        origin: Alnatura
+        protein: "11 g"
+        fiber: "3,5 g"
+        note: "normales Supermarktmehl"
+        use: "helle Brote, besser gemischt mit stärkerem Mehl"
+  - heading: Dunkleres Weizenmehl
+    flours:
+      - name: "Weizenmehl Type 1050"
+        origin: Heimatsmühle
+        protein: "12 g"
+        fiber: "5,5 g"
+        note: "kein Vollkorn, aber kräftiger und dunkler"
+        use: "helles Landbrot, Mischungen, Ersatz für T65 in Vollkornbroten"
+  - heading: Vollkornmehle
+    flours:
+      - name: Weizenvollkorn
+        origin: Heimatsmühle
+        protein: "ca. 11 g"
+        fiber: "–"
+        note: "bindet mehr Wasser, gärt schneller"
+        use: "Vollkornanteil im Brot"
+      - name: Weizenvollkorn
+        origin: Alnatura
+        protein: "11 g"
+        fiber: "–"
+        note: "bindet mehr Wasser, gärt schneller"
+        use: "Vollkornanteil im Brot"
+      - name: Dinkelvollkorn
+        origin: Heimatsmühle
+        protein: "–"
+        fiber: "–"
+        note: "empfindliches Gluten: wenig kneten, sanft falten"
+        use: "Dinkelanteil bis ca. 30 %"
+      - name: Dinkelvollkorn
+        origin: Alnatura
+        protein: "14 g"
+        fiber: "8,4 g"
+        note: "empfindliches Gluten (Wert der Demeter-Variante)"
+        use: "Dinkelanteil bis ca. 30 %"
+      - name: Roggenvollkorn
+        origin: Alnatura
+        protein: "ca. 8–9,5 g"
+        fiber: "–"
+        note: "kaum backstarkes Gluten, viel Aroma, hält Brot lange saftig"
+        use: "Starter füttern, 10–20 % im Brot"
+# Three plain sentences below the table, no list markers (Valentin's voice, QA Q25).
+rules:
+  - "Die Backstärke steht im Eiweiß, nicht in der Type-Zahl. Für Brot nehme ich mindestens 11 g, für viel Wasser 12 bis 14 g."
+  - "Mehr Ballaststoffe heißt mehr Wasser im Teig und eine schnellere Gärung, deshalb gebe ich je nach Mehl ein paar Gramm Wasser mehr dazu."
+  - "Vollkorn lagere ich kühl und verbrauche es innerhalb von 1 bis 3 Monaten."

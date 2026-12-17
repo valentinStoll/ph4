@@ -11,7 +11,13 @@ import HomeIntro from '../components/HomeIntro.astro';
 import HomeLessons from '../components/HomeLessons.astro';
 import StarterJar from '../components/StarterJar.astro';
 import RecipeList from '../components/RecipeList.astro';
-import { getGeneralFaq, getLessonColumns, getVisibleRecipes, getStarter } from '../lib/recipes';
+import {
+  getFlours,
+  getGeneralFaq,
+  getLessonGroups,
+  getVisibleRecipes,
+  getStarter,
+} from '../lib/recipes';
 import { SITE_NAME } from '../config';
 import { withBase } from '../lib/url';
 
@@ -80,7 +86,7 @@ const starterHref = withBase('/starter/');
       <RecipeList recipes={recipes} />
     </section>
 
-    <HomeLessons columns={getLessonColumns(await getGeneralFaq())} />
+    <HomeLessons groups={getLessonGroups(await getGeneralFaq())} flours={await getFlours()} />
   </div>
 </BaseLayout>
 

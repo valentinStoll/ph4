@@ -84,7 +84,6 @@ plans:  # pdf lines: Entwurf, TODO(valentin): prüfen
         - { at: 11.25, text: "einschneiden, ab in den ofen", row: 0, align: right }
 faq:
   - { tag: ging schief, question: "Die Kruste am Ausbund wird fast schwarz.", answer: "T65 mit Malz bräunt schneller. Die offene Phase kürzen oder nach dem Deckel etwas kühler weiterbacken." }
-  - { tag: ging schief, question: "Der Laib läuft breit und hat wenig Ofentrieb.", answer: "Häufigste Ursachen: zu lange Stockgare, vor allem wenn der Teig aus der Knetmaschine schon warm war, oder beim Formen fehlte die Spannung." }
 draft: true
 published: false
 ---
