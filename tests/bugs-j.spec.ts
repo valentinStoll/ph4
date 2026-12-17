@@ -78,27 +78,27 @@ test.describe('B-091: weighed amounts in step texts follow the factor', () => {
     test.skip(testInfo.project.name !== 'desktop', 'same script on every viewport');
     await page.goto(`${basePath()}rezepte/br-04-saatenbrot/`);
     const plan = page.locator('.work-plan__table:visible');
-    await expect(plan).toContainText('30 g Leinsamen mit 60 g heißem Wasser');
+    await expect(plan).toContainText('30 g Leinsamen mit 60 g kochendem Wasser');
     await expect(plan).toContainText('20 g Hanfsamen');
     await page.locator('.recipe-aside [data-scale-toggle]').click();
     await page.locator('.recipe-aside [data-recipe-option="factor"][data-value="2"]').click();
-    await expect(plan).toContainText('60 g Leinsamen mit 120 g heißem Wasser');
+    await expect(plan).toContainText('60 g Leinsamen mit 120 g kochendem Wasser');
     await expect(plan).toContainText('40 g Hanfsamen');
     // Temperatures, times and percentages stay.
     await expect(plan).toContainText('250 °C');
     await expect(plan).toContainText(/\+30–\u2060?40\u00a0%/);
-    await expect(plan).toContainText('mindestens 1 h');
+    await expect(plan).toContainText('mindestens 2 h');
     await page.locator('.recipe-aside [data-recipe-option="factor"][data-value="0.5"]').click();
-    await expect(plan).toContainText('15 g Leinsamen mit 30 g heißem Wasser');
+    await expect(plan).toContainText('15 g Leinsamen mit 30 g kochendem Wasser');
     await expect(plan).toContainText('10 g Hanfsamen');
   });
 
   test('PDF: BR-04 sheets carry the scaled step amounts', ({}, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'file checks run once');
     const expected: Record<string, string[]> = {
-      '0-5x': ['15 g leinsamen mit 30 g heißem wasser', '10 g hanfsamen'],
-      '1-5x': ['45 g leinsamen mit 90 g heißem wasser', '30 g hanfsamen'],
-      '2x': ['60 g leinsamen mit 120 g heißem wasser', '40 g hanfsamen'],
+      '0-5x': ['15 g leinsamen mit 30 g kochendem wasser', '10 g hanfsamen'],
+      '1-5x': ['45 g leinsamen mit 90 g kochendem wasser', '30 g hanfsamen'],
+      '2x': ['60 g leinsamen mit 120 g kochendem wasser', '40 g hanfsamen'],
     };
     for (const plan of ['nacht', 'tag']) {
       for (const [token, parts] of Object.entries(expected)) {
@@ -150,10 +150,8 @@ test.describe('B-092: PDF lines are never cut, the tip is one line', () => {
   test('the four reported lines keep what was missing', () => {
     const line = (sheet: string, start: string) =>
       sheetLines(sheet).find((text) => text.startsWith(start)) ?? '';
-    expect(line('br-05-sauerteig-toast', 'mehl')).toMatch(
-      /^mehl, haferdrink, zucker \+ starter mischen, salz .*kneten.*butter/,
-    );
-    const seeds = line('br-04-saatenbrot', 'starter, salz');
+    expect(line('br-05-sauerteig-toast', 'salz')).toMatch(/^salz rein, .*kneten.*butter/);
+    const seeds = line('br-04-saatenbrot', 'salz,');
     for (const part of ['salz', '20 g hanfsamen', 'quellstück', 'einarbeiten']) {
       expect(seeds).toContain(part);
     }

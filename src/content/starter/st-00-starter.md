@@ -19,6 +19,13 @@ sections:
     body:
       - "Entwurf: Je wärmer, desto schneller ist der Starter oben, je kühler, desto später. Bei Zimmertemperatur dauert es nach dem Füttern bei mir etwa 3–4 h, bis er verdoppelt ist."
       - "Entwurf: Über 24 °C füttere ich zweimal am Tag oder 1:2:2. Ist der Starter kalt, füttere ich ihn mit etwa 45 °C warmem Wasser und stelle ihn danach warm, dann wird er schneller wach."
+  # Entwurf aus incoming/rezepte-sauerteig.md (Starter vorbereiten), TODO(valentin): prüfen
+  - heading: Wann ich füttere
+    body:
+      - "Entwurf: Wenn ich in 3–4 h backen will, füttere ich 1:1:1. Dann ist der Starter nach etwa 3–4 h auf dem Höhepunkt."
+      - "Entwurf: Soll es am selben Tag nachmittags losgehen, füttere ich morgens 1:2:2. Der Höhepunkt kommt dann nach etwa 5–6 h."
+      - "Entwurf: Für den nächsten Morgen füttere ich abends 1:5:5. Dann braucht er etwa 10–12 h."
+      - "Entwurf: Kommt der Starter aus dem Kühlschrank, füttere ich ihn zweimal bei Zimmertemperatur. Danach ist er wieder kräftig."
   - heading: Welches Mehl
     body:
       - "Entwurf: Für einen Starter ist Roggenvollkorn meist am besten. Ich nehme oft Weizenvollkorn, wenn kein Roggen ins Brot soll: Etwa die Hälfte des Starters ist Mehl, und das landet im Teig."

@@ -128,6 +128,67 @@ Pick one each (screenshots in .shots/r4-variants/, `<page>-<1512|1280|390>-<a|b|
   - B Karten: one square card per flour in a 4-column grid (1 column at 390), Eiweiß large.
   - **Recommendation: A.** The Eiweiß values stand in one column and can be compared at a glance, which is the point of the list (Valentin's first rule: the baking strength is in the protein). The cards look tidy but spread the values over rows and leave gaps where a group has one flour.
 
+## Recipe drafts round 4 (2026-12-17, from incoming/rezepte-sauerteig.md)
+All of BR-02…BR-08 and the starter page now follow Valentin's source file. Everything stays `draft: true`; BR-01 is unchanged (its page values win, differences below). 220 °C without lid on every loaf, preheat 50 min. No regression baseline changed.
+- **Loaves BR-02/03/04:**
+  - Grundablauf from the file: autolyse 45 min, starter + 30 min, salt + 30 min.
+  - Folds every 30 min until the file's target; preshape + 20 min; fridge 12–14 h; cool at least 2 h.
+  - Same-day: Stückgare, then a preheat step; the "20–30 min in the fridge" tip is a margin note, because same-day steps must not mention the fridge.
+- **BR-02:** new amounts (285 g 1050/T65, 160 g Weizenvollkorn, 130 g Dinkelvollkorn, 400 g Wasser, 120 g Starter, 11 g Salz); 3 gentle folds, +30–40 %.
+- **BR-03:** amounts unchanged; second flour toggle "Roggen 10 %" (260 T65 / 255 T55 / 60 Roggenvollkorn / 375 Wasser).
+- **BR-04:**
+  - Amounts as instructed; Quellstück at least 2 h ahead and fully cooled.
+  - +30–40 %; basket at most two thirds full.
+  - Large 1,5× via the existing scaling only.
+- **BR-05:**
+  - The Kochstück toast is the standard; Dinkelvollkorn is the second toggle.
+  - Valentin's tip "Das Kochstück kannst du auch weglassen…" is word for word, as an abkürzung FAQ "Geht es auch ohne Kochstück?" (question wording drafted).
+  - The FAQ "Wie bleibt die Krume länger weich?" was removed, because the Kochstück answers it.
+  - Overnight plan kept (fridge overnight, 1–2 h at room temperature).
+  - 200 °C with lid, 35–40 min.
+- **BR-06 Focaccia:**
+  - 500 g T55, 390 g Wasser, 120 g Starter, 15 ml Olivenöl, 10 g Salz; tin 30 × 20 cm.
+  - 22–25 min at 220 °C on the lowest rack.
+- **BR-07 Ciabatta:**
+  - Baked on the tray with steam: 240 °C, 10 min steam + 10–15 min.
+  - Sandwich-roll variant as a margin note.
+- **BR-08 Baguette:**
+  - Shaping and Stückgare in the cloth as one step; scoring as its own step.
+  - 250 °C with steam for 10 min, then about 12 min at 230 °C; length 35 cm.
+- **ST-00:** new section "Wann ich füttere" (1:1:1 / 1:2:2 / 1:5:5 / from the fridge), all "Entwurf:".
+- **PDF lines:** shortened again for every changed recipe so each sheet stays on one A4 page.
+- **Tests:** tests/bugs-j.spec.ts follows the new BR-04 wording ("kochendem", "mindestens 2 h") and the split steps.
+
+Assumptions (recipe drafts round 4):
+- Plan `duration` counts from the morning feed to the end of baking, in whole hours.
+- Fridge segments where the file gives a range: 13 h for loaves, 14 h for focaccia, 16 h for ciabatta and baguette (bake in the morning).
+- Schedule start times:
+  - Loaves: overnight 21:00, same-day 09:30, so autolyse is at 13:00 as in the file.
+  - Ciabatta, baguette and toast same-day: 06:30.
+  - Toast, ciabatta and baguette overnight: 18:00, with one "starter über nacht" segment, because two starter chips overlap at 768–800 px (B-088).
+- Toast overnight Stockgare is drawn at 4 h, the upper end of 3–4 h.
+- Durations the file doesn't give stay empty (toast kneading, focaccia mixing, baguette scoring).
+- New margin notes are drafts taken from the file's tips.
+- New labels: "backform, ca. 30 × 20 cm", "blech mit backpapier" and "bemehltes geschirrtuch".
+- Plan order: overnight stays the default for ciabatta and baguette, though the file calls same-day "klassisch". See the question below.
+
+Questions for Valentin (recipe drafts round 4):
+- BR-01: the file differs from the page, and the page was kept:
+  1. Flour: 290 g T65 + 285 g T55 (file) or 350 + 225 (page)?
+  2. Preheat: 45 min (file) or 50 (page)?
+  3. Without lid: 210–220 °C, 20–25 min (file) or 220 °C (page)?
+  4. Fridge: 12–14 h (file) or 10–14 h (page)?
+  5. Stockgare: 5–6 h from the starter (file) or 4–6 h (page)? Should BR-01 also get the separate starter and salt steps the other loaves now have?
+  6. Add the German-flour variant (290 g 550 S-Fit + 285 g 1050, 375 g Wasser) as a second flour toggle?
+  7. The same-day "20–30 min basket in the fridge" tip is only an FAQ entry on BR-01. Add it as a margin note?
+- Saatenbrot 1,5×: the scaling gives 713/150/578/180/16,5/45/90/30 g; the file says 715/150/580/180/16/45/90/30 g. Is the rounding OK? The 1,5× bake hint is global ("grob 10 min länger"), while the file says +5 min. A per-recipe hint would need new UI, so it wasn't built.
+- The global bake-time hints are wrong for baguette, ciabatta, focaccia and toast. Should they be hidden on those recipes, or get their own values?
+- Ciabatta and baguette: should same-day become the default plan, since the file calls it "klassisch"?
+- Toast: add Weizenvollkorn as a third flour option? Add "two toasts with one tin" as an FAQ entry?
+- Focaccia protein: at least 13 % (FAQ) or 12 g (file)?
+- BR-04 FAQ "Bei Raumtemperatur reichen 4–6 h": the page now says 5–6 h. Should the answer change?
+- Dimensions still open: loaf and basket sizes for BR-02…BR-05 and BR-07, and the baguette width.
+
 ## Valentin feedback round 3 (2026-12-17)
 Quality process: docs/QA.md is the checklist (built from all feedback). builder runs on the session model (model line removed from .claude/agents/builder.md, uncommitted, Valentin's file); reviewer stays Sonnet. Questions for Valentin always carry the original explanation/context.
 BUGS.md B-076…B-086. Batches: F content + SPEC (B-081 FAQ placement, B-082 unagreed elements, B-084 closing line + Stockgare note, B-086 answers) → G PDF (B-077 no dev toolbar, B-078 section without meta/rule, B-085 PDF per plan × factor) → H layout (B-079 home FAQ accordions, B-080 mobile FAQ questions, B-083 mobile starter CTA below the loaf) → I schedule handwriting (B-076) → QA matrix → 5.1–5.4.
@@ -414,10 +475,10 @@ BUGS.md B-065…B-075. Order: R0 restore work-plan margin notes (removed in 1abc
 - B-021: on mobile home the centre row's photo expanding/collapsing while scrolling shifts everything below by ~276px (SPEC §5.5). Keep, or reserve the photo space / overlay the photo instead?
 - B-027: BR-01 "über nacht" says "ca. 24 h", but its example schedule runs vorabend 21:00 → tag 2 07:30 (34,5 h). Which total is right, or should the schedule change?
 - B-031: BR-01 takes the starter "aus dem Kühlschrank", the starter page says fed daily at room temperature; how much to feed to get the 120 g?
-- B-073: Ciabatta and Baguette: the notes hold no data (amounts, hydration, bake). Please supply them (and the Baguette shaping sketch), plus photos for BR-03, 04, 06, 07, 08 before publishing.
+- (Data supplied round 4 via incoming/rezepte-sauerteig.md; photos still open.) B-073: Ciabatta and Baguette: the notes hold no data (amounts, hydration, bake). Please supply them (and the Baguette shaping sketch), plus photos for BR-03, 04, 06, 07, 08 before publishing.
 - B-073: Please review the drafted FAQ answers (paraphrased from your notes, impersonal wording) and the subtitles (all TODO).
 - Answered round 3 (removed from this list): Arbeitsplan duplicate note and closing line, photos oval/rund, mobile bar label, hover photo size, pill and tap sizes, GitHub footer link, close control position, toggles in the sheet, domain, paper focus corners, dimension label colour, bake temperatures 250/220 °C, doneness, water/room temperatures and pot size, "2× menge" meaning, toast yield label, PDF per plan × factor, toast overnight plan, Saatenbrot seed amounts.
-- Saatenbrot BR-04 (batch F): your notes say 30 g Leinsamen soaked with 60 g hot water (at least 1 h, better overnight or until cooled) plus 20 g Hanfsamen with the salt, but do not name the base dough. I assumed the Weizenbrot dough (350 T65, 225 T55, 365 Wasser, 120 Starter, 11 Salz) because the old draft used it. Is that right, or does the seed bread need more water for the seeds? In the overnight plan the Quellstück is set up the evening before, in the same-day plan in the morning (about 1 h before mixing). The "groß 1,5×" variant is removed (you never asked for it).
+- (Superseded round 4: BR-04 amounts now from incoming/rezepte-sauerteig.md.) Saatenbrot BR-04 (batch F): your notes say 30 g Leinsamen soaked with 60 g hot water (at least 1 h, better overnight or until cooled) plus 20 g Hanfsamen with the salt, but do not name the base dough. I assumed the Weizenbrot dough (350 T65, 225 T55, 365 Wasser, 120 Starter, 11 Salz) because the old draft used it. Is that right, or does the seed bread need more water for the seeds? In the overnight plan the Quellstück is set up the evening before, in the same-day plan in the morning (about 1 h before mixing). The "groß 1,5×" variant is removed (you never asked for it).
 - Doneness (batch F): the knock-on-the-bottom / colour / thermometer hint is a margin note (Rock Salt, draft wording) on the bake step of BR-01 to BR-04, and was set as one tip because it is not a question in the FAQ (I may not write new questions). The core temperature 96–98 °C stays only in the existing BR-01 FAQ "Krume feucht und klebrig" and is marked in the file as TODO(valentin): confirm. Is 96–98 °C right for your loaves, and do you want the hint as a note, a step, or a FAQ entry?
 - Starter amount (batch F): every "Starter füttern" step now says to prepare a bit more than the recipe needs so enough is left for a fresh starter. The actual extra amount (e.g. +20 g) is not given anywhere; tell me the number if you want it in the text and in the Stückliste.
 - FAQ placement (batch F): moved to the home page once ("Was ich gelernt habe", file `src/content/faq/general.md`): "Wann ist die Stockgare fertig?" (was in 7 recipes), "Der Teig ist zu fest." (2), "Im Ofen geht das Brot kaum auf." (2, pot size removed), "Der Starter ist kalt und träge." (2). BR-01's three questions (Laib reißt seitlich auf, Krume feucht, einschneiden warm) stay on BR-01 because they exist only there, although they would also fit "general". Move them too? BR-02 now has no own questions, only the link to the general ones.
