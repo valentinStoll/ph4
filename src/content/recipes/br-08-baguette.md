@@ -3,7 +3,7 @@ code: BR-08
 title: Baguette
 subtitle: "TODO(valentin): ein Satz"
 order: 8
-loaf: { lengthCm: 35, widthCm: 8, basket: "bemehltes geschirrtuch", yieldLabel: "3 baguettes" }  # Länge aus incoming/rezepte-sauerteig.md (auf ca. 35 cm auslängen), Breite TODO(valentin)
+loaf: { lengthCm: 35, widthCm: 8, sizePlaceholder: true, basket: "bemehltes geschirrtuch", yieldLabel: "3 baguettes" }  # Länge aus incoming/rezepte-sauerteig.md (auf ca. 35 cm auslängen), Breite TODO(valentin)
 # photos: TODO(valentin): loaf + crumb photo in src/assets/photos, then set published: true
 variants:
   - id: standard
@@ -86,6 +86,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
         - { at: 9.5, text: "schneiden, ab in den ofen", row: 0, align: right }
 faq:
   - { tag: ging schief, question: "TODO(valentin): Frage", answer: "TODO(valentin)" }
+bakeTimeHint: false  # loaf hint does not fit tin/tray bakes, TODO(valentin): eigene werte
 draft: true
 published: false
 ---

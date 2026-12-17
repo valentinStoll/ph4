@@ -3,7 +3,7 @@ code: BR-07
 title: Ciabatta
 subtitle: "TODO(valentin): ein Satz"
 order: 7
-loaf: { lengthCm: 30, widthCm: 12, basket: "blech mit backpapier", yieldLabel: "4 ciabatta" }  # TODO(valentin): echte Maße
+loaf: { lengthCm: 30, widthCm: 12, sizePlaceholder: true, basket: "blech mit backpapier", yieldLabel: "4 ciabatta" }  # TODO(valentin): echte Maße
 # photos: TODO(valentin): loaf + crumb photo in src/assets/photos, then set published: true
 variants:
   - id: standard
@@ -82,6 +82,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
         - { at: 9.17, text: "ab in den ofen", row: 0, align: right }
 faq:
   - { tag: ging schief, question: "TODO(valentin): Frage", answer: "TODO(valentin)" }
+bakeTimeHint: false  # loaf hint does not fit tin/tray bakes, TODO(valentin): eigene werte
 draft: true
 published: false
 ---

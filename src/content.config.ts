@@ -164,6 +164,9 @@ const recipeSchema = z
     loaf: z.object({
       lengthCm: z.number().positive(),
       widthCm: z.number().positive(),
+      // lengthCm/widthCm are placeholders (TODO in the frontmatter): the page
+      // shows "TODO(valentin): maße" instead of the numbers (B-110).
+      sizePlaceholder: z.boolean().default(false),
       basket: z.string().min(1),
       // Yield label at 1x for the parts list header and the PDF; default "1 laib".
       yieldLabel: z.string().min(1).optional(),
@@ -178,6 +181,10 @@ const recipeSchema = z
       .refine(hasUniqueIds, { message: 'variant ids must be unique' }),
     plans: z.array(planSchema).min(1).refine(hasUniqueIds, { message: 'plan ids must be unique' }),
     faq: z.array(faqEntrySchema),
+    // The bake-time hint for other amounts (BAKE_TIME_HINTS) under the bake
+    // step. Its values are for a loaf; false for tin and tray bakes until
+    // Valentin gives their values (B-103).
+    bakeTimeHint: z.boolean().default(true),
     // Texts are still a draft (placeholders / unreviewed); remove once checked.
     draft: z.boolean(),
     // Only published recipes are part of the production build (src/lib/recipes.ts).

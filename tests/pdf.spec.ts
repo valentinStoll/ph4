@@ -19,17 +19,19 @@ const slugs = readdirSync('dist/rezepte', { withFileTypes: true })
 
 const unique = (values: string[]) => [...new Set(values)];
 
-/** Plans (default first) and amount factors that the built recipe page offers. */
+/** Flour variants, plans (default first) and amount factors that the built recipe page offers. */
 function recipeOptions(slug: string) {
   const html = readFileSync(`dist/rezepte/${slug}/index.html`, 'utf8');
   const defaultPlan = html.match(/data-pdf-default-plan="([^"]+)"/)![1];
+  const defaultVariant = html.match(/data-pdf-default-variant="([^"]+)"/)![1];
+  const variants = unique([...html.matchAll(/\sdata-variant="([^"]+)"/g)].map((match) => match[1]));
   const plans = unique([...html.matchAll(/\sdata-plan="([^"]+)"/g)].map((match) => match[1]));
   const factors = unique(
     [...html.matchAll(/data-recipe-option="factor"[^>]*data-value="([^"]+)"/g)].map(
       (match) => match[1],
     ),
   ).map(Number);
-  return { defaultPlan, plans, factors };
+  return { defaultPlan, defaultVariant, variants, plans, factors };
 }
 
 function expectOneA4Page(file: string) {
@@ -50,17 +52,31 @@ test.describe('PDF files', () => {
       expectOneA4Page(`dist/pdf/${slug}.pdf`);
     });
 
-    // B-085: one PDF per plan × amount factor of the page, each one A4 page.
-    test(`${slug}: a one-page PDF for every plan × factor`, ({}, testInfo) => {
+    // B-085, B-105: one PDF per flour variant × plan × factor of the page,
+    // each one A4 page.
+    test(`${slug}: a one-page PDF for every variant × plan × factor`, ({}, testInfo) => {
       test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
-      const { defaultPlan, plans, factors } = recipeOptions(slug);
+      const { defaultPlan, defaultVariant, variants, plans, factors } = recipeOptions(slug);
       expect(plans[0]).toBe(defaultPlan);
+      expect(variants[0]).toBe(defaultVariant);
       expect(factors).toEqual([0.5, 1, 1.5, 2]);
-      for (const plan of plans) {
-        for (const factor of factors) {
-          expectOneA4Page(`dist/pdf/${pdfSheetName(slug, plan, factor, defaultPlan)}.pdf`);
-        }
-      }
+      const expected = variants.flatMap((variant) =>
+        plans.flatMap((plan) =>
+          factors.map((factor) =>
+            pdfSheetName(slug, plan, factor, defaultPlan, {
+              id: variant,
+              defaultId: defaultVariant,
+            }),
+          ),
+        ),
+      );
+      expect(unique(expected)).toHaveLength(variants.length * plans.length * factors.length);
+      for (const sheet of expected) expectOneA4Page(`dist/pdf/${sheet}.pdf`);
+      // Exactly these sheets for the recipe (no slug is the prefix of another).
+      const built = readdirSync('dist/pdf').filter(
+        (name) => (name === `${slug}.pdf` || name.startsWith(`${slug}-`)) && name.endsWith('.pdf'),
+      );
+      expect(built.sort()).toEqual(expected.map((sheet) => `${sheet}.pdf`).sort());
       // Only the default sheet has a preview image.
       const previews = readdirSync('dist/pdf').filter(
         (name) => name.startsWith(`${slug}-`) && name.endsWith('-preview.webp'),
@@ -102,6 +118,21 @@ test.describe('PDF files', () => {
 
   test('file names: default sheet keeps the recipe name, others name plan and factor', () => {
     expect(pdfSheetName('br-01-weizenbrot', 'nacht', 1, 'nacht')).toBe('br-01-weizenbrot');
+    // B-105: the default variant keeps the names, another variant adds its id.
+    const standard = { id: 'standard', defaultId: 'standard' };
+    const dinkel = { id: 'dinkelvollkorn', defaultId: 'standard' };
+    expect(pdfSheetName('br-05-sauerteig-toast', 'tag', 1, 'tag', standard)).toBe(
+      'br-05-sauerteig-toast',
+    );
+    expect(pdfSheetName('br-05-sauerteig-toast', 'nacht', 2, 'tag', standard)).toBe(
+      'br-05-sauerteig-toast-nacht-2x',
+    );
+    expect(pdfSheetName('br-05-sauerteig-toast', 'tag', 1, 'tag', dinkel)).toBe(
+      'br-05-sauerteig-toast-dinkelvollkorn',
+    );
+    expect(pdfSheetName('br-05-sauerteig-toast', 'nacht', 0.5, 'tag', dinkel)).toBe(
+      'br-05-sauerteig-toast-dinkelvollkorn-nacht-0-5x',
+    );
     expect(pdfSheetName('br-01-weizenbrot', 'nacht', 2, 'nacht')).toBe('br-01-weizenbrot-nacht-2x');
     expect(pdfSheetName('br-01-weizenbrot', 'tag', 1, 'nacht')).toBe('br-01-weizenbrot-tag-1x');
     expect(factorToken(1.5)).toBe('1-5x');

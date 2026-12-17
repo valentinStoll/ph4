@@ -66,17 +66,32 @@ export function formatBasket(factor: number, basket: string): string {
   return factor === 1 ? basket : `bei 1×: ${basket}`;
 }
 
+/**
+ * A weighed amount inside a step text: one value ("30 g") or a range
+ * ("10–15 g", `amountTo` set), with the range dash as written.
+ */
+export interface StepAmount {
+  amount: number;
+  amountTo?: number;
+  dash?: string;
+  unit: string;
+}
+
 /** A piece of a step text: plain text, or a weighed amount that scales. */
-export type StepTextPart = { text: string } | { amount: number; unit: string };
+export type StepTextPart = { text: string } | StepAmount;
 
 /**
  * A weighed amount inside a step text ("30 g Leinsamen", "60 g Wasser",
  * "1,5 ml"): German decimal comma, a plain or no-break space, unit g or ml.
- * Not a range end ("20–25 g" stays as written) and not part of a longer word.
- * Temperatures, times, percentages and lengths have other units and never
- * match (B-091).
+ * A range ("10–15 g", en dash or hyphen, optionally glued with a word joiner
+ * by glueUnits) is one amount and scales at both ends (B-104). Not part of a
+ * longer number or word. Temperatures, times, percentages and lengths have
+ * other units and never match (B-091).
  */
-const STEP_AMOUNT = /(?<![\d,.–-])(\d+(?:,\d+)?)[  ](g|ml)(?![\p{L}\d])/gu;
+const STEP_AMOUNT =
+  /(?<![\d,.–-])(\d+(?:,\d+)?)(?:([–-])\u2060?(\d+(?:,\d+)?))?[ \u00A0](g|ml)(?![\p{L}\d])/gu;
+
+const parseNumber = (value: string) => Number(value.replace(',', '.'));
 
 /** Splits a step text into plain text and weighed amounts (see STEP_AMOUNT). */
 export function splitStepAmounts(text: string): StepTextPart[] {
@@ -84,7 +99,12 @@ export function splitStepAmounts(text: string): StepTextPart[] {
   let position = 0;
   for (const match of text.matchAll(STEP_AMOUNT)) {
     if (match.index > position) parts.push({ text: text.slice(position, match.index) });
-    parts.push({ amount: Number(match[1].replace(',', '.')), unit: match[2] });
+    const [, from, dash, to, unit] = match;
+    parts.push(
+      to === undefined
+        ? { amount: parseNumber(from), unit }
+        : { amount: parseNumber(from), amountTo: parseNumber(to), dash, unit },
+    );
     position = match.index + match[0].length;
   }
   if (position < text.length) parts.push({ text: text.slice(position) });
@@ -92,15 +112,22 @@ export function splitStepAmounts(text: string): StepTextPart[] {
 }
 
 /**
+ * A step amount at a factor, rounded like the parts list (scaleAmount):
+ * "30 g" at 2× → "60 g", "10–15 g" at 0,5× → "5–7,5 g".
+ */
+export function formatStepAmount(part: StepAmount, factor: number): string {
+  const from = scaleAmount(part.amount, part.unit, factor);
+  if (part.amountTo === undefined) return formatAmount(from, part.unit);
+  const to = scaleAmount(part.amountTo, part.unit, factor);
+  return `${formatNumber(from)}${part.dash ?? '–'}${formatAmount(to, part.unit)}`;
+}
+
+/**
  * Step text with its weighed amounts scaled like the parts list
- * (scaleAmount, formatAmount): "30 g Leinsamen" at 2× → "60 g Leinsamen".
+ * (formatStepAmount): "30 g Leinsamen" at 2× → "60 g Leinsamen".
  */
 export function scaleStepText(text: string, factor: number): string {
   return splitStepAmounts(text)
-    .map((part) =>
-      'text' in part
-        ? part.text
-        : formatAmount(scaleAmount(part.amount, part.unit, factor), part.unit),
-    )
+    .map((part) => ('text' in part ? part.text : formatStepAmount(part, factor)))
     .join('');
 }

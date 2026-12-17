@@ -1,12 +1,11 @@
 // Content preparation for the recipe PDF (SPEC §8, PDF3-4-Lebendig-Spalte).
+import { TODO_MARKER, stripDraftMarker } from './draftText';
+
 export interface PdfLine {
   /** Daypart label ("mittags") or, for steps outside the dayparts, the plan's phase ("tag 2"). */
   part: string;
   text: string;
 }
-
-/** Marker of text that Valentin still has to write. */
-const TODO_MARKER = 'TODO(valentin)';
 
 /** One line on the sheet; `partLabel` is set on the first line of a daypart. */
 export interface PdfSheetLine {
@@ -76,7 +75,7 @@ interface PlanStepInput {
  * unless the line already names it or the step is the bake step.
  */
 export function sheetLineText(step: PlanStepInput): string {
-  const text = step.pdf ?? step.text.replace(/^Entwurf:\s*/, '').replace(/\.\s*$/, '');
+  const text = step.pdf ?? stripDraftMarker(step.text).replace(/\.\s*$/, '');
   if (step.bake || !step.duration || text.includes(step.duration)) return text;
   return `${text} · ${step.duration}`;
 }

@@ -73,6 +73,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
 faq:
   - { tag: ging schief, question: "Der Teig riss beim Dehnen und war zu flüssig.", answer: "Zu schwaches Mehl für 80 % Wasser (Tipo 00 mit etwa 9,8 % Eiweiß). Auf den Eiweißwert achten, nicht auf die Type: mindestens 13 %." }
   - { tag: abkürzung, question: "TODO(valentin): Frage", answer: "TODO(valentin)" }
+bakeTimeHint: false  # loaf hint does not fit tin/tray bakes, TODO(valentin): eigene werte
 draft: true
 published: false
 ---

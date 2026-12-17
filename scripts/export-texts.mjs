@@ -502,17 +502,33 @@ for (const { file, slug, data } of recipes) {
       E,
     ),
   );
+  // Same rule as rezepte/[slug].astro: a recipe with its own yield label is no loaf.
+  const isLoaf = data.loaf.yieldLabel === undefined;
+  const shapeNoun = isLoaf ? 'Laib' : data.title;
   if (data.photos)
-    row('Hero · Foto, vorgelesen · rezepte/[slug].astro', `${data.title}, der ganze Laib`, F);
+    row(
+      'Hero · Foto, vorgelesen · rezepte/[slug].astro',
+      isLoaf ? `${data.title}, der ganze Laib` : data.title,
+      F,
+    );
   else row('Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro', 'foto folgt', F);
   const L = fmtNum(data.loaf.lengthCm),
     W = fmtNum(data.loaf.widthCm);
-  row(`Hero · Maßlinie · ${file} › loaf.lengthCm, loaf.widthCm`, `${L} × ${W} cm`, E);
-  row(
-    'Hero · Maßlinie, vorgelesen · rezepte/[slug].astro',
-    `Laib etwa ${L} cm lang und ${W} cm breit`,
-    E,
-  );
+  if (data.loaf.sizePlaceholder) {
+    row(`Hero · Maßlinie · ${file} › loaf.sizePlaceholder`, 'TODO(valentin): maße', T);
+    row(
+      'Hero · Maßlinie, vorgelesen · rezepte/[slug].astro',
+      `${shapeNoun}, TODO(valentin): maße`,
+      T,
+    );
+  } else {
+    row(`Hero · Maßlinie · ${file} › loaf.lengthCm, loaf.widthCm`, `${L} × ${W} cm`, E);
+    row(
+      'Hero · Maßlinie, vorgelesen · rezepte/[slug].astro',
+      `${shapeNoun} etwa ${L} cm lang und ${W} cm breit`,
+      E,
+    );
+  }
   if (data.variants.length > 1)
     data.variants.forEach((v, i) =>
       row(
@@ -583,7 +599,7 @@ for (const { file, slug, data } of recipes) {
         row(`Arbeitsplan „${plan.label}“ · Phase ab ${no} · ${src}.phase`, step.phase, E);
       lastPhase = step.phase;
       row(
-        `${base} · Arbeitsgang${step.bake ? ' (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“)' : ''} · ${src}.text`,
+        `${base} · Arbeitsgang${step.bake && data.bakeTimeHint !== false ? ' (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“)' : ''} · ${src}.text`,
         step.text,
         st(step.text),
       );

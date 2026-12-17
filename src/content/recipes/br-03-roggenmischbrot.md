@@ -3,7 +3,7 @@ code: BR-03
 title: Roggenmischbrot
 subtitle: "TODO(valentin): ein Satz"
 order: 3
-loaf: { lengthCm: 30, widthCm: 20, basket: "gärkorb oval 30 cm" }  # TODO(valentin): echte Maße
+loaf: { lengthCm: 30, widthCm: 20, sizePlaceholder: true, basket: "gärkorb oval 30 cm" }  # TODO(valentin): echte Maße
 # photos: TODO(valentin): loaf + crumb photo in src/assets/photos, then set published: true
 variants:
   - id: roggen-20
@@ -94,7 +94,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md (Grundablauf Laib), pdf line
         - { at: 9.83, text: "ofen vorheizen", row: 2, align: left }
         - { at: 10.67, text: "einschneiden, ab in den ofen", row: 0, align: right }
 faq:
-  - { tag: ging schief, question: "Die Kruste am Ausbund wird fast schwarz.", answer: "T65 mit Malz bräunt schneller. Die offene Phase kürzen oder nach dem Deckel etwas kühler weiterbacken." }
+  - { tag: ging schief, question: "Die Kruste am Ausbund wird fast schwarz.", answer: "Mit Malz im T65 wird die Kruste schneller braun. Die offene Phase kürzen oder nach dem Deckel etwas kühler weiterbacken." }
 draft: true
 published: false
 ---

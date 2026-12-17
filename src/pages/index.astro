@@ -19,6 +19,7 @@ import {
   getStarter,
 } from '../lib/recipes';
 import { SITE_NAME } from '../config';
+import { stripDraftMarker } from '../lib/draftText';
 import { withBase } from '../lib/url';
 
 const recipes = await getVisibleRecipes();
@@ -52,7 +53,7 @@ const starterHref = withBase('/starter/');
             <br />
             Starter
           </Reveal>
-          <p class="home-starter__intro">{starter.intro}</p>
+          <p class="home-starter__intro">{stripDraftMarker(starter.intro)}</p>
           <Fragment slot="note">{starter.jarNote}</Fragment>
           <StarterButton slot="actions" href={starterHref} class="home-starter__button">
             So füttere ich ihn
@@ -67,7 +68,7 @@ const starterHref = withBase('/starter/');
           <Reveal as="h2" class="home-starter__compact-heading">
             Erst der Starter
           </Reveal>
-          <p class="home-starter__compact-intro">{starter.intro}</p>
+          <p class="home-starter__compact-intro">{stripDraftMarker(starter.intro)}</p>
           <StarterButton href={starterHref} onInk class="home-starter__compact-button">
             Zum Starter
           </StarterButton>

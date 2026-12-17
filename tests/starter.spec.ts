@@ -27,7 +27,7 @@ test('renders code, title and the three rhythm rows from content', async ({ page
   }
 });
 
-test('explanation sections from content render as drafts', async ({ page }) => {
+test('explanation sections from content render without the draft marker', async ({ page }) => {
   const headings = [...source.matchAll(/^ {2}- heading: (.+)$/gm)].map((m) => m[1].trim());
   expect(headings.length).toBeGreaterThanOrEqual(4);
   const sections = page.locator('[data-starter-section]');
@@ -35,14 +35,16 @@ test('explanation sections from content render as drafts', async ({ page }) => {
   for (const [index, heading] of headings.entries()) {
     await expect(sections.nth(index).locator('h3')).toHaveText(heading);
   }
-  for (const paragraph of await sections.locator('p').allTextContents()) {
-    expect(paragraph).toMatch(/^Entwurf: /);
-  }
+  // B-107: "Entwurf: " stays in the data, never on the page.
+  const paragraphs = [...source.matchAll(/^ {6}- "(.+)"$/gm)].map((m) =>
+    m[1].replace(/^Entwurf:\s*/, ''),
+  );
+  expect(await sections.locator('p').allTextContents()).toEqual(paragraphs);
 });
 
 test('home starter intro comes from content', async ({ page }) => {
   await page.goto(basePath());
-  const intro = field('intro');
+  const intro = field('intro').replace(/^Entwurf:\s*/, '');
   await expect(page.locator('.home-starter__intro')).toHaveText(intro);
 });
 

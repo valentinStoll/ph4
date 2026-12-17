@@ -10,21 +10,30 @@
  * becomes a heading line above its steps, the duration moves below the step
  * text.
  *
- * Weighed amounts in a step text ("30 g Leinsamen") are `[data-amount]` spans
- * like the parts list, so "andere menge" scales them too (B-091).
+ * Weighed amounts in a step text ("30 g Leinsamen", ranges "10–15 g") are
+ * `[data-amount]` spans like the parts list, so "andere menge" scales them
+ * too (B-091, B-104).
+ *
+ * The bake step (`bake: true`) gets the bake-time hint for other amounts
+ * below its margin note, outside the note target, so the note's arrow keeps
+ * pointing at the step text (B-103). Recipes with `bakeTimeHint: false` get
+ * no hint.
  */
 import type { RecipePlan, RecipeStep } from '../lib/recipes';
 import { SITE_NOTES } from '../content/site';
 import { glueUnits } from '../lib/typography';
-import { formatAmount, splitStepAmounts } from '../lib/scaling';
+import { stripDraftMarker } from '../lib/draftText';
+import { formatStepAmount, splitStepAmounts } from '../lib/scaling';
 import MarginNote from './MarginNote.astro';
 
 interface Props {
   plans: RecipePlan[];
   activePlan: string;
+  /** Show the bake-time hint at other amounts (recipe `bakeTimeHint`). */
+  bakeTimeHint: boolean;
 }
 
-const { plans, activePlan } = Astro.props;
+const { plans, activePlan, bakeTimeHint } = Astro.props;
 
 interface PhaseRun {
   phase: string;
@@ -74,20 +83,21 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
                   class="work-plan__step-text"
                   data-note-target={step.note ? 'step-text' : undefined}
                 >
-                  {splitStepAmounts(step.text).map((part) =>
+                  {splitStepAmounts(stripDraftMarker(step.text)).map((part) =>
                     'text' in part ? (
                       glueUnits(part.text)
                     ) : (
                       <span
                         class="work-plan__amount"
                         data-amount={part.amount}
+                        data-amount-to={part.amountTo}
+                        data-dash={part.dash}
                         data-unit={part.unit}
                       >
-                        {formatAmount(part.amount, part.unit)}
+                        {formatStepAmount(part, 1)}
                       </span>
                     ),
                   )}
-                  {step.bake && <span class="work-plan__hint" data-factor-hint hidden />}
                 </span>
                 {step.note && (
                   <MarginNote
@@ -99,6 +109,9 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
                   >
                     {step.note}
                   </MarginNote>
+                )}
+                {step.bake && bakeTimeHint && (
+                  <span class="work-plan__hint" data-factor-hint hidden />
                 )}
               </td>
               <td class="work-plan__duration">{step.duration}</td>
@@ -195,7 +208,7 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
     transform-origin: 8px 3px;
   }
 
-  /* Bake-time estimate for other amounts, right after the bake step text. */
+  /* Bake-time estimate for other amounts, after the bake step text and its note. */
   .work-plan__hint {
     display: block;
     margin-top: 4px;

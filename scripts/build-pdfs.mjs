@@ -1,5 +1,6 @@
 // Runs after `astro build`: renders every print page dist/pdf/<sheet>/ (one
-// per recipe plan × amount factor, see src/lib/pdfAssets.ts) to
+// per recipe plan × amount factor, and per flour variant for recipes with
+// several, see src/lib/pdfAssets.ts) to
 // dist/pdf/<sheet>.pdf (A4, one page). The default sheet of a recipe (its
 // name is the recipe slug) also gives the first-page preview image
 // dist/pdf/<slug>-preview.webp (pdfPreviewName in src/lib/pdfAssets.ts).

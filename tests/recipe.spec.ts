@@ -102,7 +102,8 @@ test.describe('BR-01', () => {
     await expect(hero).toHaveAttribute('loading', 'eager');
     await expect(hero).toHaveAttribute('fetchpriority', 'high');
     await expect(page.locator('.page-hero source[type="image/avif"]')).toHaveCount(1);
-    await expect(page.locator('[data-dimension-label]')).toHaveText('30 × 20 cm');
+    // B-110: BR-01's sizes are placeholders, shown as TODO and not as numbers.
+    await expect(page.locator('[data-dimension-label]')).toHaveText('TODO(valentin): maße');
     await expect(page.locator('.recipe-aside__crumb .detail-photo__img')).toHaveAttribute(
       'loading',
       'lazy',
@@ -203,8 +204,8 @@ test.describe('BR-01', () => {
         await expect(hint).toBeHidden();
       } else {
         await expect(hint).toContainText('schätzung');
-        // B-059: the separator never starts a line alone.
-        expect(await hint.innerText()).toMatch(/\S\u00A0· schätzung$/);
+        // B-059, B-103: "· schätzung" is glued to the hint and never wraps alone.
+        expect(await hint.innerText()).toMatch(/\S\u00A0·\u00A0schätzung$/);
       }
       // B-006: yield and basket follow the factor.
       const yieldText = factor === 1 ? '1 laib' : `${label} menge`;

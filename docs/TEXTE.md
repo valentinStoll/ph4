@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-17. Gesamt: **1428 Texte**, davon **308 fertig**, **1070 Entwurf**, **50 TODO(valentin)**.
+Stand: 2026-12-17. Gesamt: **1428 Texte**, davon **308 fertig**, **1056 Entwurf**, **64 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -291,7 +291,7 @@ Seite /starter/.
 
 Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
-119 Texte: 18 fertig, 99 Entwurf, 2 TODO(valentin).
+119 Texte: 18 fertig, 97 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -304,8 +304,8 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-01-weizenbrot.md › plans.nacht.duration | ca. 24 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-01-weizenbrot.md › plans.tag.duration | ca. 13 h | Entwurf |
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Weizenbrot, der ganze Laib | fertig |
-| Hero · Maßlinie · br-01-weizenbrot.md › loaf.lengthCm, loaf.widthCm | 30 × 20 cm | Entwurf |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 30 cm lang und 20 cm breit | Entwurf |
+| Hero · Maßlinie · br-01-weizenbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
 | Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-01-weizenbrot.md › variants[0].label | Standard | Entwurf |
 | Umschalter plan · Option 1 · br-01-weizenbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Option 2 · br-01-weizenbrot.md › plans.tag.label | An einem Tag | fertig |
@@ -419,7 +419,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
 Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
-118 Texte: 16 fertig, 99 Entwurf, 3 TODO(valentin).
+118 Texte: 16 fertig, 97 Entwurf, 5 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -432,8 +432,8 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-02-vollkornbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-02-vollkornbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Vollkornbrot, der ganze Laib | fertig |
-| Hero · Maßlinie · br-02-vollkornbrot.md › loaf.lengthCm, loaf.widthCm | 28 × 19 cm | Entwurf |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 28 cm lang und 19 cm breit | Entwurf |
+| Hero · Maßlinie · br-02-vollkornbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
 | Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-02-vollkornbrot.md › variants[0].label | Standard | Entwurf |
 | Umschalter plan · Option 1 · br-02-vollkornbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Option 2 · br-02-vollkornbrot.md › plans.tag.label | An einem Tag | fertig |
@@ -546,7 +546,7 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
 Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-03-roggenmischbrot.md.
 
-127 Texte: 17 fertig, 108 Entwurf, 2 TODO(valentin).
+127 Texte: 17 fertig, 106 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -559,8 +559,8 @@ Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entw
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-03-roggenmischbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-03-roggenmischbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · Maßlinie · br-03-roggenmischbrot.md › loaf.lengthCm, loaf.widthCm | 30 × 20 cm | Entwurf |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 30 cm lang und 20 cm breit | Entwurf |
+| Hero · Maßlinie · br-03-roggenmischbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
 | Umschalter mehl · Option 1 · br-03-roggenmischbrot.md › variants[0].label | Roggen 20 % | Entwurf |
 | Umschalter mehl · Option 2 · br-03-roggenmischbrot.md › variants[1].label | Roggen 10 % | Entwurf |
 | Umschalter plan · Option 1 · br-03-roggenmischbrot.md › plans.nacht.label | Über Nacht | fertig |
@@ -676,13 +676,13 @@ Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entw
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Roggenmischbrot | fertig |
 | Was ich gelernt habe · Frage 1 · Markierung · br-03-roggenmischbrot.md › faq[0].tag | ging schief | fertig |
 | Was ich gelernt habe · Frage 1 · Frage · br-03-roggenmischbrot.md › faq[0].question | Die Kruste am Ausbund wird fast schwarz. | Entwurf |
-| Was ich gelernt habe · Frage 1 · Antwort · br-03-roggenmischbrot.md › faq[0].answer | T65 mit Malz bräunt schneller. Die offene Phase kürzen oder nach dem Deckel etwas kühler weiterbacken. | Entwurf |
+| Was ich gelernt habe · Frage 1 · Antwort · br-03-roggenmischbrot.md › faq[0].answer | Mit Malz im T65 wird die Kruste schneller braun. Die offene Phase kürzen oder nach dem Deckel etwas kühler weiterbacken. | Entwurf |
 
 ## BR-04 Saatenbrot
 
 Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-04-saatenbrot.md.
 
-129 Texte: 18 fertig, 109 Entwurf, 2 TODO(valentin).
+129 Texte: 18 fertig, 107 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -695,8 +695,8 @@ Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf�
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-04-saatenbrot.md › plans.nacht.duration | ca. 25 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-04-saatenbrot.md › plans.tag.duration | ca. 13 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · Maßlinie · br-04-saatenbrot.md › loaf.lengthCm, loaf.widthCm | 30 × 20 cm | Entwurf |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 30 cm lang und 20 cm breit | Entwurf |
+| Hero · Maßlinie · br-04-saatenbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
 | Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-04-saatenbrot.md › variants[0].label | Standard | Entwurf |
 | Umschalter plan · Option 1 · br-04-saatenbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Option 2 · br-04-saatenbrot.md › plans.tag.label | An einem Tag | fertig |
@@ -820,7 +820,7 @@ Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf�
 
 Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
-132 Texte: 19 fertig, 108 Entwurf, 5 TODO(valentin).
+132 Texte: 19 fertig, 106 Entwurf, 7 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -832,9 +832,9 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Hero · Untertitel · br-05-sauerteig-toast.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-05-sauerteig-toast.md › plans.tag.duration | ca. 12 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-05-sauerteig-toast.md › plans.nacht.duration | ca. 28 h | Entwurf |
-| Hero · Foto, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast, der ganze Laib | fertig |
-| Hero · Maßlinie · br-05-sauerteig-toast.md › loaf.lengthCm, loaf.widthCm | 25 × 11 cm | Entwurf |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 25 cm lang und 11 cm breit | Entwurf |
+| Hero · Foto, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast | fertig |
+| Hero · Maßlinie · br-05-sauerteig-toast.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast, TODO(valentin): maße | TODO(valentin) |
 | Umschalter mehl · Option 1 · br-05-sauerteig-toast.md › variants[0].label | Standard | Entwurf |
 | Umschalter mehl · Option 2 · br-05-sauerteig-toast.md › variants[1].label | Dinkelvollkorn | Entwurf |
 | Umschalter plan · Option 1 · br-05-sauerteig-toast.md › plans.tag.label | An einem Tag | fertig |
@@ -883,7 +883,7 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-05-sauerteig-toast.md › plans.tag.steps[6].text | Stückgare in der Form. Wenn zum Rand nur noch 1,5–2 cm fehlen, kommt der Deckel drauf. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Dauer · br-05-sauerteig-toast.md › plans.tag.steps[6].duration | 3–4 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 080 · br-05-sauerteig-toast.md › plans.tag.steps[7].phase | Abends | Entwurf |
-| Arbeitsplan „An einem Tag“ · 080 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-05-sauerteig-toast.md › plans.tag.steps[7].text | Den Ofen auf 200 °C vorheizen. Den Toast mit Deckel 35–40 min bei 200 °C backen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 080 · Arbeitsgang · br-05-sauerteig-toast.md › plans.tag.steps[7].text | Den Ofen auf 200 °C vorheizen. Den Toast mit Deckel 35–40 min bei 200 °C backen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 080 · Dauer · br-05-sauerteig-toast.md › plans.tag.steps[7].duration | 35–40 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 090 · Arbeitsgang · br-05-sauerteig-toast.md › plans.tag.steps[8].text | Sofort aus der Form stürzen und 2 h auskühlen lassen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 090 · Dauer · br-05-sauerteig-toast.md › plans.tag.steps[8].duration | 2 h | Entwurf |
@@ -910,7 +910,7 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Arbeitsplan „Über Nacht“ · Phase ab 090 · br-05-sauerteig-toast.md › plans.nacht.steps[8].phase | Tag 2 | Entwurf |
 | Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang · br-05-sauerteig-toast.md › plans.nacht.steps[8].text | Morgens 1–2 h bei Raumtemperatur stehen lassen. Wenn zum Rand nur noch 1,5–2 cm fehlen, kommt der Deckel drauf. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 090 · Dauer · br-05-sauerteig-toast.md › plans.nacht.steps[8].duration | 1–2 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 100 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-05-sauerteig-toast.md › plans.nacht.steps[9].text | Den Ofen auf 200 °C vorheizen. Den Toast mit Deckel 35–40 min bei 200 °C backen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 100 · Arbeitsgang · br-05-sauerteig-toast.md › plans.nacht.steps[9].text | Den Ofen auf 200 °C vorheizen. Den Toast mit Deckel 35–40 min bei 200 °C backen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 100 · Dauer · br-05-sauerteig-toast.md › plans.nacht.steps[9].duration | 35–40 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · 110 · Arbeitsgang · br-05-sauerteig-toast.md › plans.nacht.steps[10].text | Sofort aus der Form stürzen und 2 h auskühlen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 110 · Dauer · br-05-sauerteig-toast.md › plans.nacht.steps[10].duration | 2 h | Entwurf |
@@ -975,7 +975,7 @@ Seite /rezepte/br-06-focaccia/ (noch nicht veröffentlicht, Marke „entwurf“)
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-06-focaccia.md › plans.tag.duration | ca. 10 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · Maßlinie · br-06-focaccia.md › loaf.lengthCm, loaf.widthCm | 30 × 20 cm | Entwurf |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 30 cm lang und 20 cm breit | Entwurf |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Focaccia etwa 30 cm lang und 20 cm breit | Entwurf |
 | Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-06-focaccia.md › variants[0].label | Standard | Entwurf |
 | Umschalter plan · Option 1 · br-06-focaccia.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Option 2 · br-06-focaccia.md › plans.tag.label | An einem Tag | fertig |
@@ -1010,7 +1010,7 @@ Seite /rezepte/br-06-focaccia/ (noch nicht veröffentlicht, Marke „entwurf“)
 | Arbeitsplan „Über Nacht“ · Phase ab 060 · br-06-focaccia.md › plans.nacht.steps[5].phase | Tag 2 | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-06-focaccia.md › plans.nacht.steps[5].text | Den Teig bei Raumtemperatur stehen lassen, bis er weich und blasig ist. Mit geölten Fingern in die Ecken schieben, nicht mehr falten. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Dauer · br-06-focaccia.md › plans.nacht.steps[5].duration | 1,5–2 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-06-focaccia.md › plans.nacht.steps[6].text | Den Ofen auf 220 °C vorheizen. Mit geölten Fingern Dellen in den Teig drücken, Olivenöl und grobes Meersalz darauf geben, dazu Belag nach Wahl. Auf der untersten Schiene 22–25 min bei 220 °C backen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-06-focaccia.md › plans.nacht.steps[6].text | Den Ofen auf 220 °C vorheizen. Mit geölten Fingern Dellen in den Teig drücken, Olivenöl und grobes Meersalz darauf geben, dazu Belag nach Wahl. Auf der untersten Schiene 22–25 min bei 220 °C backen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Dauer · br-06-focaccia.md › plans.nacht.steps[6].duration | 22–25 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · 080 · Arbeitsgang · br-06-focaccia.md › plans.nacht.steps[7].text | Sofort aus der Form nehmen und 15–20 min auskühlen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 080 · Dauer · br-06-focaccia.md › plans.nacht.steps[7].duration | 15–20 min | Entwurf |
@@ -1026,7 +1026,7 @@ Seite /rezepte/br-06-focaccia/ (noch nicht veröffentlicht, Marke „entwurf“)
 | Arbeitsplan „An einem Tag“ · Phase ab 040 · br-06-focaccia.md › plans.tag.steps[3].phase | Abends | Entwurf |
 | Arbeitsplan „An einem Tag“ · 040 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[3].text | Die Form mit Backpapier auslegen und reichlich Olivenöl hineingeben. Den Teig hineingeben, mit geölten Fingern in die Ecken schieben und 45 min ruhen lassen. Nicht mehr falten. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 040 · Dauer · br-06-focaccia.md › plans.tag.steps[3].duration | 45 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-06-focaccia.md › plans.tag.steps[4].text | Den Ofen auf 220 °C vorheizen. Mit geölten Fingern Dellen in den Teig drücken, Olivenöl und grobes Meersalz darauf geben, dazu Belag nach Wahl. Auf der untersten Schiene 22–25 min bei 220 °C backen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[4].text | Den Ofen auf 220 °C vorheizen. Mit geölten Fingern Dellen in den Teig drücken, Olivenöl und grobes Meersalz darauf geben, dazu Belag nach Wahl. Auf der untersten Schiene 22–25 min bei 220 °C backen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 050 · Dauer · br-06-focaccia.md › plans.tag.steps[4].duration | 22–25 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[5].text | Sofort aus der Form nehmen und 15–20 min auskühlen lassen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Dauer · br-06-focaccia.md › plans.tag.steps[5].duration | 15–20 min | Entwurf |
@@ -1067,7 +1067,7 @@ Seite /rezepte/br-06-focaccia/ (noch nicht veröffentlicht, Marke „entwurf“)
 
 Seite /rezepte/br-07-ciabatta/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-07-ciabatta.md.
 
-111 Texte: 16 fertig, 91 Entwurf, 4 TODO(valentin).
+111 Texte: 16 fertig, 89 Entwurf, 6 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1080,8 +1080,8 @@ Seite /rezepte/br-07-ciabatta/ (noch nicht veröffentlicht, Marke „entwurf“)
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-07-ciabatta.md › plans.nacht.duration | ca. 27 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-07-ciabatta.md › plans.tag.duration | ca. 10 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · Maßlinie · br-07-ciabatta.md › loaf.lengthCm, loaf.widthCm | 30 × 12 cm | Entwurf |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 30 cm lang und 12 cm breit | Entwurf |
+| Hero · Maßlinie · br-07-ciabatta.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Ciabatta, TODO(valentin): maße | TODO(valentin) |
 | Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-07-ciabatta.md › variants[0].label | Standard | Entwurf |
 | Umschalter plan · Option 1 · br-07-ciabatta.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Option 2 · br-07-ciabatta.md › plans.tag.label | An einem Tag | fertig |
@@ -1123,7 +1123,7 @@ Seite /rezepte/br-07-ciabatta/ (noch nicht veröffentlicht, Marke „entwurf“)
 | Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[8].text | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 4 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 090 · Dauer · br-07-ciabatta.md › plans.nacht.steps[8].duration | 30–40 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · 090 · Randnotiz · br-07-ciabatta.md › plans.nacht.steps[8].note | für sandwich-brötchen teile ich in 8 quadrate statt 4 streifen und backe sie 15–18 min. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 100 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-07-ciabatta.md › plans.nacht.steps[9].text | Den Ofen mit Blech und einer Schale Wasser auf 240 °C vorheizen, am besten schon während der Ruhezeit. Die Ciabatta mit dem Backpapier aufs heiße Blech setzen und 10 min mit Dampf backen. Dann die Wasserschale herausnehmen und 10–15 min fertig backen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 100 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[9].text | Den Ofen mit Blech und einer Schale Wasser auf 240 °C vorheizen, am besten schon während der Ruhezeit. Die Ciabatta mit dem Backpapier aufs heiße Blech setzen und 10 min mit Dampf backen. Dann die Wasserschale herausnehmen und 10–15 min fertig backen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 100 · Dauer · br-07-ciabatta.md › plans.nacht.steps[9].duration | 20–25 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · 110 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[10].text | 30–40 min auskühlen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 110 · Dauer · br-07-ciabatta.md › plans.nacht.steps[10].duration | 30–40 min | Entwurf |
@@ -1144,7 +1144,7 @@ Seite /rezepte/br-07-ciabatta/ (noch nicht veröffentlicht, Marke „entwurf“)
 | Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[5].text | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 4 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Dauer · br-07-ciabatta.md › plans.tag.steps[5].duration | 30–40 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Randnotiz · br-07-ciabatta.md › plans.tag.steps[5].note | für sandwich-brötchen teile ich in 8 quadrate statt 4 streifen und backe sie 15–18 min. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-07-ciabatta.md › plans.tag.steps[6].text | Den Ofen mit Blech und einer Schale Wasser auf 240 °C vorheizen, am besten schon während der Ruhezeit. Die Ciabatta mit dem Backpapier aufs heiße Blech setzen und 10 min mit Dampf backen. Dann die Wasserschale herausnehmen und 10–15 min fertig backen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[6].text | Den Ofen mit Blech und einer Schale Wasser auf 240 °C vorheizen, am besten schon während der Ruhezeit. Die Ciabatta mit dem Backpapier aufs heiße Blech setzen und 10 min mit Dampf backen. Dann die Wasserschale herausnehmen und 10–15 min fertig backen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Dauer · br-07-ciabatta.md › plans.tag.steps[6].duration | 20–25 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 080 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[7].text | 30–40 min auskühlen lassen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 080 · Dauer · br-07-ciabatta.md › plans.tag.steps[7].duration | 30–40 min | Entwurf |
@@ -1187,7 +1187,7 @@ Seite /rezepte/br-07-ciabatta/ (noch nicht veröffentlicht, Marke „entwurf“)
 
 Seite /rezepte/br-08-baguette/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-08-baguette.md.
 
-113 Texte: 16 fertig, 93 Entwurf, 4 TODO(valentin).
+113 Texte: 16 fertig, 91 Entwurf, 6 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1200,8 +1200,8 @@ Seite /rezepte/br-08-baguette/ (noch nicht veröffentlicht, Marke „entwurf“)
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-08-baguette.md › plans.nacht.duration | ca. 26 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-08-baguette.md › plans.tag.duration | ca. 10 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · Maßlinie · br-08-baguette.md › loaf.lengthCm, loaf.widthCm | 35 × 8 cm | Entwurf |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 35 cm lang und 8 cm breit | Entwurf |
+| Hero · Maßlinie · br-08-baguette.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Baguette, TODO(valentin): maße | TODO(valentin) |
 | Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-08-baguette.md › variants[0].label | Standard | Entwurf |
 | Umschalter plan · Option 1 · br-08-baguette.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Option 2 · br-08-baguette.md › plans.tag.label | An einem Tag | fertig |
@@ -1242,7 +1242,7 @@ Seite /rezepte/br-08-baguette/ (noch nicht veröffentlicht, Marke „entwurf“)
 | Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[8].text | Jedes Stück zu einem Rechteck von etwa 20 cm flach drücken. Das obere Drittel zur Mitte falten und andrücken, dann das untere Drittel darüber legen und andrücken. Längs zuklappen und die Naht mit dem Handballen fest verschließen. Dann von der Mitte nach außen rollen und zu den Enden hin mehr Druck geben, in 2–3 Durchgängen bis auf etwa 35 cm. Mit der Naht nach oben ins bemehlte Tuch legen, mit einer Falte im Tuch zwischen den Teiglingen. Dann im Tuch gehen lassen (Stückgare). Kalter Teig braucht länger. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 090 · Dauer · br-08-baguette.md › plans.nacht.steps[8].duration | 1–1,5 h | Entwurf |
 | Arbeitsplan „Über Nacht“ · 100 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[9].text | Die Baguettes auf Backpapier rollen und mit 3–4 Schnitten fast längs einschneiden. Die Klinge liegt dabei flach, etwa 20°, und jeder Schnitt überlappt den nächsten ein wenig. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 110 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-08-baguette.md › plans.nacht.steps[10].text | Den Ofen mit einem Blech und einem leeren Blech am Boden auf 250 °C vorheizen, am besten schon während der Stückgare. Die Baguettes aufs heiße Blech ziehen und eine Tasse heißes Wasser aufs untere Blech gießen. 10 min mit Dampf backen, dann das untere Blech herausnehmen und bei 230 °C etwa 12 min fertig backen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 110 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[10].text | Den Ofen mit einem Blech und einem leeren Blech am Boden auf 250 °C vorheizen, am besten schon während der Stückgare. Die Baguettes aufs heiße Blech ziehen und eine Tasse heißes Wasser aufs untere Blech gießen. 10 min mit Dampf backen, dann das untere Blech herausnehmen und bei 230 °C etwa 12 min fertig backen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 110 · Dauer · br-08-baguette.md › plans.nacht.steps[10].duration | ca. 22 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · 120 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[11].text | 20 min auskühlen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 120 · Dauer · br-08-baguette.md › plans.nacht.steps[11].duration | 20 min | Entwurf |
@@ -1265,7 +1265,7 @@ Seite /rezepte/br-08-baguette/ (noch nicht veröffentlicht, Marke „entwurf“)
 | Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-08-baguette.md › plans.tag.steps[6].text | Jedes Stück zu einem Rechteck von etwa 20 cm flach drücken. Das obere Drittel zur Mitte falten und andrücken, dann das untere Drittel darüber legen und andrücken. Längs zuklappen und die Naht mit dem Handballen fest verschließen. Dann von der Mitte nach außen rollen und zu den Enden hin mehr Druck geben, in 2–3 Durchgängen bis auf etwa 35 cm. Mit der Naht nach oben ins bemehlte Tuch legen, mit einer Falte im Tuch zwischen den Teiglingen. Dann im Tuch gehen lassen (Stückgare). | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Dauer · br-08-baguette.md › plans.tag.steps[6].duration | 45–60 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 080 · Arbeitsgang · br-08-baguette.md › plans.tag.steps[7].text | Die Baguettes auf Backpapier rollen und mit 3–4 Schnitten fast längs einschneiden. Die Klinge liegt dabei flach, etwa 20°, und jeder Schnitt überlappt den nächsten ein wenig. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 090 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-08-baguette.md › plans.tag.steps[8].text | Den Ofen mit einem Blech und einem leeren Blech am Boden auf 250 °C vorheizen, am besten schon während der Stückgare. Die Baguettes aufs heiße Blech ziehen und eine Tasse heißes Wasser aufs untere Blech gießen. 10 min mit Dampf backen, dann das untere Blech herausnehmen und bei 230 °C etwa 12 min fertig backen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 090 · Arbeitsgang · br-08-baguette.md › plans.tag.steps[8].text | Den Ofen mit einem Blech und einem leeren Blech am Boden auf 250 °C vorheizen, am besten schon während der Stückgare. Die Baguettes aufs heiße Blech ziehen und eine Tasse heißes Wasser aufs untere Blech gießen. 10 min mit Dampf backen, dann das untere Blech herausnehmen und bei 230 °C etwa 12 min fertig backen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 090 · Dauer · br-08-baguette.md › plans.tag.steps[8].duration | ca. 22 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 100 · Arbeitsgang · br-08-baguette.md › plans.tag.steps[9].text | 20 min auskühlen lassen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 100 · Dauer · br-08-baguette.md › plans.tag.steps[9].duration | 20 min | Entwurf |

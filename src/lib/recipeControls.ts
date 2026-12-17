@@ -4,8 +4,9 @@
  * markup inside the `[data-recipe]` root:
  * - `[data-variant]` / `[data-plan]` blocks: the inactive ones get `hidden`
  *   (this includes ScheduleBar roots, which follow the same contract);
- * - `[data-amount]` cells (with `data-unit`) are rewritten for the factor;
- * - `[data-factor-hint]` (inside the bake step of the work plan, `bake: true`)
+ * - `[data-amount]` cells (with `data-unit`; ranges also `data-amount-to`
+ *   and `data-dash`) are rewritten for the factor;
+ * - `[data-factor-hint]` (below the bake step of the work plan, `bake: true`)
  *   shows the bake-time hint of the active factor and stays hidden at 1×;
  * - buttons `[data-recipe-option="variant|plan|factor"][data-value]` set the
  *   state and get `aria-pressed`;
@@ -14,19 +15,19 @@
  * - `[data-parts-count]` shows the ingredient count of the active variant;
  * - `[data-scale-toggle]` opens its `aria-controls` panel;
  * - `[data-pdf-link]` links (with `data-pdf-dir`, `data-pdf-slug`,
- *   `data-pdf-default-plan`) point at the PDF of the active plan × factor;
+ *   `data-pdf-default-plan`, `data-pdf-default-variant`) point at the PDF of
+ *   the active variant × plan × factor;
  * - `[data-recipe-controls]` are hidden in the markup and revealed here.
  * Several copies of a control (e.g. the 3.3 mobile sheet) stay in sync
  * because everything is applied to the whole root.
  */
 import { BAKE_TIME_HINTS } from '../content/site';
 import {
-  formatAmount,
   formatBasket,
   formatFactor,
   formatYield,
   formatIngredientCount,
-  scaleAmount,
+  formatStepAmount,
   type ScaleFactor,
 } from './scaling';
 import { pdfSheetName } from './pdfAssets';
@@ -54,13 +55,19 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
   const hintText = BAKE_TIME_HINTS[state.factor as ScaleFactor];
   root.querySelectorAll<HTMLElement>('[data-factor-hint]').forEach((element) => {
     element.hidden = !hintText;
-    element.textContent = hintText ? `${hintText}\u00A0· schätzung` : '';
+    // "· schätzung" stays together and on the line of the hint's end (B-103).
+    element.textContent = hintText ? `${hintText}\u00A0·\u00A0schätzung` : '';
   });
   root.querySelectorAll<HTMLElement>('[data-amount]').forEach((element) => {
-    const unit = element.dataset.unit ?? '';
-    element.textContent = formatAmount(
-      scaleAmount(Number(element.dataset.amount), unit, state.factor),
-      unit,
+    const { amount, amountTo, dash, unit = '' } = element.dataset;
+    element.textContent = formatStepAmount(
+      {
+        amount: Number(amount),
+        amountTo: amountTo === undefined ? undefined : Number(amountTo),
+        dash,
+        unit,
+      },
+      state.factor,
     );
   });
   root.querySelectorAll<HTMLElement>('[data-yield]').forEach((element) => {
@@ -74,8 +81,12 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
     element.textContent = state.factor === 1 ? '' : `${formatFactor(state.factor)} · `;
   });
   root.querySelectorAll<HTMLAnchorElement>('[data-pdf-link]').forEach((link) => {
-    const { pdfDir = '', pdfSlug = '', pdfDefaultPlan = '' } = link.dataset;
-    const file = `${pdfSheetName(pdfSlug, state.plan, state.factor, pdfDefaultPlan)}.pdf`;
+    const { pdfDir = '', pdfSlug = '', pdfDefaultPlan = '', pdfDefaultVariant = '' } = link.dataset;
+    const sheet = pdfSheetName(pdfSlug, state.plan, state.factor, pdfDefaultPlan, {
+      id: state.variant,
+      defaultId: pdfDefaultVariant,
+    });
+    const file = `${sheet}.pdf`;
     link.href = `${pdfDir}${file}`;
     link.download = file;
   });

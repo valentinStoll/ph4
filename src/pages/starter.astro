@@ -17,6 +17,7 @@ import PartsList from '../components/PartsList.astro';
 import TitleBlock from '../components/TitleBlock.astro';
 import Button from '../components/Button.astro';
 import { resolvePhoto } from '../lib/photos';
+import { stripDraftMarker } from '../lib/draftText';
 import { getStarter } from '../lib/recipes';
 import { withBase } from '../lib/url';
 
@@ -34,7 +35,7 @@ const recipesHref = withBase('/#rezepte');
     />
 
     <StarterJar stages={starter.jarStages} class="starter-page__jar">
-      <p class="starter-page__intro">{starter.intro}</p>
+      <p class="starter-page__intro">{stripDraftMarker(starter.intro)}</p>
       <Fragment slot="note">{starter.jarNote}</Fragment>
     </StarterJar>
 
@@ -76,7 +77,7 @@ const recipesHref = withBase('/#rezepte');
             <section class="starter-work__section" data-starter-section>
               <h3 class="starter-work__subheading">{section.heading}</h3>
               {section.body.map((paragraph) => (
-                <p>{paragraph}</p>
+                <p>{stripDraftMarker(paragraph)}</p>
               ))}
             </section>
           ))}

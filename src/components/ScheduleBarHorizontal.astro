@@ -4,6 +4,10 @@
  * the bar, segments with chips and hand-step ticks, "genießen" at the end,
  * example clock times and day labels below. aria-hidden; the
  * figure in ScheduleBar carries the text alternative.
+ *
+ * Chips start at the right end of their segment; src/lib/scheduleChips.ts
+ * then keeps each one inside its segment and off the ticks for the actual
+ * bar width, or hides it where it does not fit (B-102).
  */
 import type { ScheduleView } from '../lib/schedule';
 import ScheduleChip from './ScheduleChip.astro';
@@ -76,6 +80,13 @@ const TICK_CENTRE_PX = 1.5;
   </div>
 </div>
 
+<script>
+  import { onEachPageLoad } from '../lib/pageInit';
+  import { initScheduleChips } from '../lib/scheduleChips';
+
+  onEachPageLoad('.schedule__horizontal', initScheduleChips);
+</script>
+
 <style>
   /* Values from Zeit-Runde5. */
   .schedule__horizontal {
@@ -140,6 +151,10 @@ const TICK_CENTRE_PX = 1.5;
     font-family: var(--font-mono);
     font-size: 10px;
     transform: translateY(-50%);
+  }
+
+  .sh__chip-anchor[hidden] {
+    display: none;
   }
 
   .sh__tick {

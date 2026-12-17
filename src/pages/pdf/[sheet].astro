@@ -2,8 +2,9 @@
 /**
  * Print page of one recipe sheet (SPEC §8, PDF3-4-Lebendig-Spalte): the A4
  * sheet that scripts/build-pdfs.mjs renders to dist/pdf/<sheet>.pdf. One page
- * per plan × amount factor of the recipe page (Valentin round 3 C2); names
- * from pdfSheetName (src/lib/pdfAssets.ts). The default sheet (default plan,
+ * per plan × amount factor of the recipe page (Valentin round 3 C2), and per
+ * flour variant where a recipe has several (B-105); names from pdfSheetName
+ * (src/lib/pdfAssets.ts). The default sheet (default plan,
  * 1×) also gives the preview image. Own minimal layout: no navigation,
  * footer, page wipe or client JS; noindex and not in the sitemap.
  */
@@ -38,31 +39,42 @@ export const getStaticPaths = (async () => {
   const recipes = await getVisibleRecipes();
   return recipes.flatMap((entry) => {
     const defaultPlanId = entry.data.plans[0].id;
-    return entry.data.plans.flatMap((plan) =>
-      SCALE_FACTORS.map((factor) => ({
-        params: { sheet: pdfSheetName(entry.id, plan.id, factor, defaultPlanId) },
-        props: { entry, planId: plan.id, factor },
-      })),
+    const defaultVariantId = entry.data.variants[0].id;
+    return entry.data.variants.flatMap((variant) =>
+      entry.data.plans.flatMap((plan) =>
+        SCALE_FACTORS.map((factor) => ({
+          params: {
+            sheet: pdfSheetName(entry.id, plan.id, factor, defaultPlanId, {
+              id: variant.id,
+              defaultId: defaultVariantId,
+            }),
+          },
+          props: { entry, variantId: variant.id, planId: plan.id, factor },
+        })),
+      ),
     );
   });
 }) satisfies GetStaticPaths;
 
 interface Props {
   entry: RecipeEntry;
+  variantId: string;
   planId: string;
   factor: ScaleFactor;
 }
 
-const { entry, planId, factor } = Astro.props;
+const { entry, variantId, planId, factor } = Astro.props;
 const recipe = entry.data;
-// Flour variant: always the default one (the PDFs follow plan × amount only).
-const [variant] = recipe.variants;
+const variant = recipe.variants.find((candidate) => candidate.id === variantId)!;
 const plan = recipe.plans.find((candidate) => candidate.id === planId)!;
 // Bake-time hint of the factor, after the bake step's line as on the recipe
 // page. Left out while the bake step itself is a placeholder (no time to adjust
 // yet), so the hint cannot push the sheet past one page. "backzeit" is
 // dropped: on the sheet the hint directly follows the bake times (B-087).
-const bakeHint = BAKE_TIME_HINTS[factor]?.replace('backzeit ', '');
+// Recipes with `bakeTimeHint: false` (tin and tray bakes) get none (B-103).
+const bakeHint = recipe.bakeTimeHint
+  ? BAKE_TIME_HINTS[factor]?.replace('backzeit ', '')
+  : undefined;
 const sheetLines = toSheetLines(
   deriveSheetLines(plan.steps)
     // Weighed amounts in the steps follow the factor like the parts list (B-091).

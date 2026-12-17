@@ -33,6 +33,7 @@ import { getVisibleRecipes, type RecipeEntry } from '../../lib/recipes';
 import { resolvePhoto } from '../../lib/photos';
 import { formatRevisionStamp, recipeRevisionDate } from '../../lib/recipeStand';
 import { formatNumber } from '../../lib/scaling';
+import { TODO_MARKER } from '../../lib/draftText';
 import { withBase } from '../../lib/url';
 
 export const getStaticPaths = (async () => {
@@ -52,6 +53,17 @@ const defaultPlan = recipe.plans[0];
 const stand = formatRevisionStamp(recipeRevisionDate(entry));
 const length = formatNumber(recipe.loaf.lengthCm);
 const width = formatNumber(recipe.loaf.widthCm);
+// A recipe without its own yield label bakes one loaf ("1 laib"); tin and
+// tray bakes (toast, focaccia, ciabatta, baguette) are named by their title.
+const isLoaf = recipe.loaf.yieldLabel === undefined;
+const shapeNoun = isLoaf ? 'Laib' : recipe.title;
+// Placeholder sizes are never shown as numbers (B-110).
+const dimensionLabel = recipe.loaf.sizePlaceholder
+  ? `${TODO_MARKER}: maße`
+  : `${length} × ${width} cm`;
+const dimensionSrLabel = recipe.loaf.sizePlaceholder
+  ? `${shapeNoun}, ${TODO_MARKER}: maße`
+  : `${shapeNoun} etwa ${length} cm lang und ${width} cm breit`;
 const partsSheetMode = PARTS_LIST_MOBILE_MODE === 'sheet';
 // Without JS the links point at the default sheet (default plan, 1×);
 // src/lib/recipeControls.ts swaps them for the active plan × factor.
@@ -63,6 +75,7 @@ const pdfLinkData = {
   'data-pdf-dir': withBase('/pdf/'),
   'data-pdf-slug': slug,
   'data-pdf-default-plan': defaultPlan.id,
+  'data-pdf-default-variant': defaultVariant.id,
 };
 ---
 
@@ -97,7 +110,7 @@ const pdfLinkData = {
             sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), min(56vw, 740px)"
             width={960}
             height={720}
-            alt={`${recipe.title}, der ganze Laib`}
+            alt={isLoaf ? `${recipe.title}, der ganze Laib` : recipe.title}
             loading="eager"
             fetchpriority="high"
             class="recipe-hero__img"
@@ -106,8 +119,8 @@ const pdfLinkData = {
           <PhotoPlaceholder class="recipe-hero__img" />
         )}
         <DimensionLine
-          label={`${length} × ${width} cm`}
-          srLabel={`Laib etwa ${length} cm lang und ${width} cm breit`}
+          label={dimensionLabel}
+          srLabel={dimensionSrLabel}
           offsetBottom={22}
           size="s"
         />
@@ -158,7 +171,11 @@ const pdfLinkData = {
         <SectionHeading id="arbeitsplan" class="recipe-work__heading">
           Arbeitsplan
         </SectionHeading>
-        <WorkPlan plans={recipe.plans} activePlan={defaultPlan.id} />
+        <WorkPlan
+          plans={recipe.plans}
+          activePlan={defaultPlan.id}
+          bakeTimeHint={recipe.bakeTimeHint}
+        />
       </section>
     </div>
 

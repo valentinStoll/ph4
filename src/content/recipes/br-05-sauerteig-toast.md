@@ -3,7 +3,7 @@ code: BR-05
 title: Sauerteig-Toast
 subtitle: "TODO(valentin): ein Satz"
 order: 5
-loaf: { lengthCm: 25, widthCm: 11, basket: "kastenform mit deckel, TODO(valentin): größe", yieldLabel: "1 toastbrot" }  # TODO(valentin): echte Maße der Form (lengthCm/widthCm sind Platzhalter)
+loaf: { lengthCm: 25, widthCm: 11, sizePlaceholder: true, basket: "kastenform mit deckel, TODO(valentin): größe", yieldLabel: "1 toastbrot" }  # TODO(valentin): echte Maße der Form (lengthCm/widthCm sind Platzhalter)
 photos: { loaf: /photos/toast.jpg, crumb: /photos/toastscheibe.jpg }
 variants:
   - id: standard
@@ -102,6 +102,7 @@ faq:
   - { tag: abkürzung, question: "Der Toast geht in der Form nicht bis zum Deckel auf.", answer: "Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied." }
   # Answer: Valentin's text (batch rezepte-sauerteig), word for word; question wording is a draft.
   - { tag: abkürzung, question: "Geht es auch ohne Kochstück?", answer: "Das Kochstück kannst du auch weglassen. Dann gibst du die 25 g Mehl und die 125 g Haferdrink einfach direkt mit in den Teig." }
+bakeTimeHint: false  # loaf hint does not fit tin/tray bakes, TODO(valentin): eigene werte
 draft: true
 published: true
 ---
