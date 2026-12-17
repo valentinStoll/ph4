@@ -363,6 +363,22 @@ for (const { file, data } of recipes) {
   );
   if (!data.published) row(`Rezepte · Zeile ${data.code} · Marke · DraftTag.astro`, 'entwurf', F);
 }
+row('Mehl-Übersicht · Überschrift · FlourOverview.astro', 'Welches Mehl ergibt welches Brot?', F);
+row(
+  'Mehl-Übersicht · Spaltenköpfe · FlourOverview.astro',
+  'variante / mehl / im vergleich zur basis',
+  F,
+);
+for (const { file, data } of recipes) {
+  if (data.variants.length < 2) continue;
+  data.variants.forEach((v, i) =>
+    row(
+      `Mehl-Übersicht · ${data.code} „${v.label}“ (Geschmack, gekürzt aus rezept-varianten.md) · ${file} › variants[${i}].taste`,
+      v.taste ?? (i === 0 ? 'basis' : 'TODO(valentin): geschmack'),
+      v.taste ? auto(v.taste) : i === 0 ? F : T,
+    ),
+  );
+}
 row('Was ich gelernt habe · Überschrift · HomeLessons.astro', 'Was ich gelernt habe', F);
 // Topics in the order of src/lib/faqTopics.ts (read as text, no TS import).
 const TOPICS = [...readFileSync('src/lib/faqTopics.ts', 'utf8').matchAll(/^\s+'([^']+)',$/gm)].map(

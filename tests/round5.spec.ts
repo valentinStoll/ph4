@@ -181,3 +181,30 @@ test.describe('3. recipes and flour variants', () => {
     }
   });
 });
+
+test.describe('4. flour overview on home', () => {
+  test('sits right below the recipe list with one row per flour variant', async ({ page }) => {
+    await open(page, '');
+    const sections = await page
+      .locator('[data-home-section]')
+      .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.homeSection));
+    expect(sections.indexOf('flour-overview')).toBe(sections.indexOf('recipes') + 1);
+    const overview = page.locator('#mehl-uebersicht');
+    await expect(overview.locator('h2')).toHaveText('Welches Mehl ergibt welches Brot?');
+    await expect(overview.locator('.flour-overview__group')).toHaveCount(4);
+    await expect(overview.locator('.flour-overview__row')).toHaveCount(12);
+    const tastes = await overview.locator('.flour-overview__taste').allInnerTexts();
+    for (const taste of tastes.filter((text) => !text.startsWith('TODO')))
+      expect(taste).not.toContain(':');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      page.viewportSize()!.width,
+    );
+  });
+
+  test('the recipe link next to the flour toggle lands on the overview', async ({ page }) => {
+    await open(page, 'rezepte/br-03-roggenmischbrot/');
+    await page.locator('.recipe-toggles__overview').click();
+    await expect(page).toHaveURL(/#mehl-uebersicht$/);
+    await expect(page.locator('#mehl-uebersicht')).toBeInViewport();
+  });
+});

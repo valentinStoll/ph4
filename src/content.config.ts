@@ -46,6 +46,9 @@ const variantSchema = z.object({
   flours: z.string().min(1).optional(),
   tested: z.boolean().default(true),
   note: z.string().min(1).optional(),
+  // One short taste line for the home overview "Welches Mehl ergibt welches
+  // Brot?" (shortened from "Im Vergleich zur Basis" in rezept-varianten.md).
+  taste: z.string().min(1).optional(),
   axes: z.record(z.string(), z.string()).optional(),
   // Own loaf photo; without it the recipe photo shows with a "foto folgt" note.
   photo: photoPathSchema.optional(),

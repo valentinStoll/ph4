@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-17. Gesamt: **1496 Texte**, davon **339 fertig**, **1095 Entwurf**, **62 TODO(valentin)**.
+Stand: 2026-12-17. Gesamt: **1510 Texte**, davon **344 fertig**, **1102 Entwurf**, **64 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -98,7 +98,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-140 Texte: 54 fertig, 86 Entwurf, 0 TODO(valentin).
+154 Texte: 59 fertig, 93 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -146,6 +146,20 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezepte · Zeile BR-07 · Marke · DraftTag.astro | entwurf | fertig |
 | Rezepte · Zeile BR-08 (Code / Name / Plan / Dauer) · br-08-baguette.md › code, title, plans[0].label, plans[0].duration | BR-08 / Baguette / Über Nacht / ca. 26 h | Entwurf |
 | Rezepte · Zeile BR-08 · Marke · DraftTag.astro | entwurf | fertig |
+| Mehl-Übersicht · Überschrift · FlourOverview.astro | Welches Mehl ergibt welches Brot? | fertig |
+| Mehl-Übersicht · Spaltenköpfe · FlourOverview.astro | variante / mehl / im vergleich zur basis | fertig |
+| Mehl-Übersicht · BR-01 „Malzig“ (Geschmack, gekürzt aus rezept-varianten.md) · br-01-weizenbrot.md › variants[0].taste | basis | fertig |
+| Mehl-Übersicht · BR-01 „Mild“ (Geschmack, gekürzt aus rezept-varianten.md) · br-01-weizenbrot.md › variants[1].taste | Hellere, weniger malzige Kruste, milder im Geschmack. | Entwurf |
+| Mehl-Übersicht · BR-01 „Herzhaft“ (Geschmack, gekürzt aus rezept-varianten.md) · br-01-weizenbrot.md › variants[2].taste | Kräftig gebräunte Kruste, deutlich aromatischer, fast wie ein helles Landbrot. | Entwurf |
+| Mehl-Übersicht · BR-02 „Herzhaft · Weizen + Dinkel“ (Geschmack, gekürzt aus rezept-varianten.md) · br-02-vollkornbrot.md › variants[0].taste | basis | fertig |
+| Mehl-Übersicht · BR-02 „Herzhaft · Weizen“ (Geschmack, gekürzt aus rezept-varianten.md) · br-02-vollkornbrot.md › variants[1].taste | Krume ähnlich dunkel und kompakt, kräftig-weizig statt nussig. | Entwurf |
+| Mehl-Übersicht · BR-02 „Mild · Weizen + Dinkel“ (Geschmack, gekürzt aus rezept-varianten.md) · br-02-vollkornbrot.md › variants[2].taste | Hellere Krume, weniger kräftige Kruste, die nussige Dinkelnote bleibt. | Entwurf |
+| Mehl-Übersicht · BR-02 „Mild · Weizen“ (Geschmack, gekürzt aus rezept-varianten.md) · br-02-vollkornbrot.md › variants[3].taste | Hellere, lockerere Krume, milder und ohne die nussige Dinkelnote. | Entwurf |
+| Mehl-Übersicht · BR-03 „Mild“ (Geschmack, gekürzt aus rezept-varianten.md) · br-03-roggenmischbrot.md › variants[0].taste | Hellere Kruste, im Geschmack kaum zu unterscheiden. | Entwurf |
+| Mehl-Übersicht · BR-03 „Herzhaft“ (Geschmack, gekürzt aus rezept-varianten.md) · br-03-roggenmischbrot.md › variants[1].taste | Dunklere, dichtere Krume, deutlich herzhafter, wie ein klassisches Mischbrot vom Bäcker. | Entwurf |
+| Mehl-Übersicht · BR-05 „Hell“ (Geschmack, gekürzt aus rezept-varianten.md) · br-05-sauerteig-toast.md › variants[0].taste | basis | fertig |
+| Mehl-Übersicht · BR-05 „Dinkelvollkorn“ (Geschmack, gekürzt aus rezept-varianten.md) · br-05-sauerteig-toast.md › variants[1].taste | TODO(valentin): geschmack im Vergleich zu Hell | TODO(valentin) |
+| Mehl-Übersicht · BR-05 „Weizenvollkorn“ (Geschmack, gekürzt aus rezept-varianten.md) · br-05-sauerteig-toast.md › variants[2].taste | TODO(valentin): geschmack im Vergleich zu Hell | TODO(valentin) |
 | Was ich gelernt habe · Überschrift · HomeLessons.astro | Was ich gelernt habe | fertig |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Erste Schritte | fertig |
 | Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[0].question | Ich will anfangen. Was sollte ich wissen? | Entwurf |

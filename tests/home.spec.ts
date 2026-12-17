@@ -15,7 +15,7 @@ const PHOTO_ROW_OVERHANG_PX = 24 + 8;
 const COMPACT_JAR_HEIGHT = { min: 90, max: 102 };
 const COMPACT_JAR_TEXT_WIDTH = { min: 85, max: 100 };
 const COMPACT_JAR_MAX_WIDTH_PX = 120;
-const SECTION_ORDER = ['wordmark', 'intro', 'starter', 'recipes', 'lessons'];
+const SECTION_ORDER = ['wordmark', 'intro', 'starter', 'recipes', 'flour-overview', 'lessons'];
 /** Collection ids = recipe file names of the published recipes (the production build). */
 const RECIPE_IDS = builtRecipeIds();
 /** Rows with a photo (recipes without photos show a placeholder frame, no <picture>). */

@@ -51,13 +51,21 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [x] 1. Home intro: Valentin's lead, second paragraph, CTA lead and wordmark note, verbatim (src/content/site.ts › HOME_INTRO). 1512×860: wordmark ends y 409, lead starts 436, CTA ends 826, loaf ends 826. Shots .shots/final/b1-home-1512.jpg, -390.jpg.
 - [x] 2. Starter page: Valentin's subtitle and section texts verbatim; no intro beside the jar (stage rows centred next to it); stage 2 "3–4 h / verdoppelt, jetzt backen" with the note "im winter eher 4–6 h"; Fütterung rows incl. Lagerung (same PartsList as the recipe Stückliste); notes at "Temperatur und Zeit" and at "Roggenanteil"; heading "Weizen auf Roggen umstellen"; Merkhilfe table (PartsList feed with three columns); jar photo re-cropped around the opening. Shots .shots/final/b2-starter-1512.jpg, -390.jpg.
 - [x] 3. Recipes from rezepte-sauerteig.md + rezept-varianten.md: BR-01 now 290 g T65 + 285 g T55 + 365 g Wasser with the source plans (overnight ca. 24 h from 21:00, same day ca. 12 h from 09:30); flour toggles with a working-title name and the flours small below it (one `label` field per variant, BR-02 per axis option); BR-02 two rows (Basis × Vollkorn, four amount sets); BR-03 Mild / Herzhaft; BR-05 Hell / Dinkelvollkorn / Weizenvollkorn; untested variants show "noch nicht gebacken" and their note under the toggles; variants without their own photo (`variants[].photo`) show the base photo with "foto folgt"; link "welches mehl ergibt welches brot?" to /#mehl-uebersicht; one PDF per variant × plan × factor. Shots .shots/final/b3-*.
-- [ ] 4. Flour overview on home
+- [x] 4. Flour overview on home: section #mehl-uebersicht (FlourOverview.astro) right below the recipe list, Stückliste language; one group per recipe with variants, rows variant / mehl / im vergleich zur basis (`variants[].taste`). Shots .shots/final/b4-mehl-uebersicht-1512.jpg, -390.jpg.
 - [ ] 5. FAQ
 - [ ] 6. Media
 - [ ] 7. Design (wordmark texture, /test/texture/)
 - [ ] 8. Leftovers
+- [ ] 9. Home structure (Valentin decided, added 2026-12-17): intro = wordmark + lead + loaf, no button; then "Erst der Starter" section (sentence, jar with stage rows, the only starter button "So füttere ich ihn"); Rezepte; Mehl-Übersicht; FAQ "Was ich gelernt habe"; "Über pH4" with the second intro paragraph. Loaf note "damit dein brot genauso aufgeht". Jar: rubber-band note removed, mono scale labels "start" / "×2" (also /starter/).
+- [ ] 10. FAQ only on home: no recipe FAQ or hint section; recipe-only questions moved to the general FAQ (draft); sidebar button "? | WAS ICH GELERNT HABE →" (after the Arbeitsplan closing line on mobile).
+- [ ] 11. Recipe subtitles (final, also meta description)
+- [ ] 12. Meta descriptions home + starter
+- [ ] 13. Starter row tag "ST-00 →" in every Stückliste
+- [ ] 14. Saatenbrot seed crust step + "1 Handvoll · Leinsamen für die Kruste" (not scaled)
+- [ ] 15. PDF: short lines (Stückliste, steps per daypart, one tip), nothing cut; sentence next to the preview unchanged
 
 Assumptions (round 5):
+- Block 4: taste lines are shortened from "Im Vergleich zur Basis" (only taste, crust and crumb, no dough handling). The base variant reads "basis". The toast whole-grain variants have no comparison line in the files: "TODO(valentin): geschmack im Vergleich zu Hell". Only recipes with more than one flour variant are listed; untested variants carry the same "noch nicht gebacken" tag.
 - Block 3: preheat stays 50 min (Valentin's round-4 rule) although the source files say 45 min. Question: 45 or 50?
 - Block 3: tested = only the variants the source calls the base (BR-01 Malzig, BR-02 Herzhaft · Weizen + Dinkel, BR-05 Hell). BR-03 has no tested base in the files any more (the old 20 % version used T65); both Mild and Herzhaft are marked "noch nicht gebacken". Question: which ones have you actually baked?
 - Block 3: the "noch nicht gebacken" tag sits in a small info line under the toggles (with the variant's note), not inside the button, so the buttons stay name + flours only.

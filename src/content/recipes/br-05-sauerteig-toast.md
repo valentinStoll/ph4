@@ -24,6 +24,7 @@ variants:
       - { amount: 50, unit: g, name: "Butter, weich" }
   - id: dinkelvollkorn
     label: Dinkelvollkorn
+    taste: "TODO(valentin): geschmack im Vergleich zu Hell"
     flours: T55 + Dinkelvollkorn
     tested: false
     note: "Nur 6–8 min kneten. Die Stockgare ist kürzer, eher 2,5–3,5 h."
@@ -39,6 +40,7 @@ variants:
       - { amount: 50, unit: g, name: "Butter, weich" }
   - id: weizenvollkorn
     label: Weizenvollkorn
+    taste: "TODO(valentin): geschmack im Vergleich zu Hell"
     flours: T55 + Weizenvollkorn
     tested: false
     note: "Gleiche Mengen wie mit Dinkelvollkorn, aber normal 10 min kneten."

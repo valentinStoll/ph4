@@ -1,0 +1,249 @@
+---
+/**
+ * Home section "Welches Mehl ergibt welches Brot?" (round 5, block 4): one
+ * compact table in the Stückliste language of the FAQ flour table (FlourTable):
+ * millimetre paper, black header bar, mono column labels. One row group per
+ * recipe with flour variants (group row = code and title, linked), one row per
+ * variant: name, flours, one short taste line (`variants[].taste`). The base
+ * variant (the first) has no taste line; it reads "basis", the line the others
+ * are compared with. Untested variants carry the "noch nicht gebacken" tag.
+ *
+ * At 390 the rows become stacked blocks (name, then flours and taste with
+ * small labels), no sideways scrolling.
+ */
+import DraftTag from './DraftTag.astro';
+import { glueUnits } from '../lib/typography';
+import { withBase } from '../lib/url';
+import type { RecipeEntry, RecipeVariant, Recipe } from '../lib/recipes';
+
+interface Props {
+  recipes: RecipeEntry[];
+}
+
+const { recipes } = Astro.props;
+
+/** Flours of a variant: its own field, else its axis options (BR-02). */
+function variantFlours(recipe: Recipe, variant: RecipeVariant): string {
+  if (variant.flours) return variant.flours;
+  return (recipe.variantAxes ?? [])
+    .map((axis) => axis.options.find((option) => option.id === variant.axes?.[axis.id])?.flours)
+    .filter(Boolean)
+    .join(' · ');
+}
+
+const groups = recipes
+  .filter((entry) => entry.data.variants.length > 1)
+  .map((entry) => ({
+    href: withBase(`/rezepte/${entry.id}/`),
+    code: entry.data.code,
+    title: entry.data.title,
+    rows: entry.data.variants.map((variant, index) => ({
+      label: variant.label,
+      flours: variantFlours(entry.data, variant),
+      taste: variant.taste ?? (index === 0 ? null : 'TODO(valentin): geschmack'),
+      tested: variant.tested,
+    })),
+  }));
+---
+
+<section
+  id="mehl-uebersicht"
+  class="flour-overview"
+  aria-labelledby="mehl-uebersicht-title"
+  data-home-section="flour-overview"
+>
+  <div class="flour-overview__sheet mm-paper">
+    <div class="flour-overview__head">
+      <h2 id="mehl-uebersicht-title" class="flour-overview__title">
+        Welches Mehl ergibt welches Brot?
+      </h2>
+    </div>
+    <table class="flour-overview__table" role="table">
+      <thead class="flour-overview__columns" role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">
+            variante
+          </th>
+          <th scope="col" role="columnheader">
+            mehl
+          </th>
+          <th scope="col" role="columnheader">
+            im vergleich zur basis
+          </th>
+        </tr>
+      </thead>
+      {groups.map((group) => (
+        <tbody class="flour-overview__group" role="rowgroup">
+          <tr class="flour-overview__group-row" role="row">
+            <th scope="rowgroup" colspan="3" role="rowheader">
+              <a href={group.href} class="flour-overview__recipe">
+                <span class="flour-overview__code">{group.code}</span> {group.title}
+              </a>
+            </th>
+          </tr>
+          {group.rows.map((row) => (
+            <tr class="flour-overview__row" role="row">
+              <th scope="row" role="rowheader" class="flour-overview__variant">
+                {row.label}
+                {!row.tested && <DraftTag label="noch nicht gebacken" />}
+              </th>
+              <td role="cell" class="flour-overview__flours" data-label="mehl">
+                {row.flours}
+              </td>
+              <td role="cell" class="flour-overview__taste" data-label="geschmack">
+                {row.taste === null ? (
+                  <span class="flour-overview__base">basis</span>
+                ) : (
+                  glueUnits(row.taste)
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+  </div>
+</section>
+
+<style>
+  .flour-overview {
+    padding-bottom: var(--space-2xl);
+    scroll-margin-top: var(--space-l);
+  }
+
+  .flour-overview__sheet {
+    color: var(--ink);
+  }
+
+  /* Black header bar, like the Stückliste head. */
+  .flour-overview__head {
+    padding: 12px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .flour-overview__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 30px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .flour-overview__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .flour-overview__columns th {
+    padding: 10px 12px 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    text-align: left;
+    text-transform: lowercase;
+    white-space: nowrap;
+  }
+
+  /* Recipe row: mono code and title with an ink rule above (the only rules). */
+  .flour-overview__group-row th {
+    padding: 14px 12px 4px;
+    border-top: var(--rule) solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    text-align: left;
+    text-transform: lowercase;
+  }
+
+  .flour-overview__recipe {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .flour-overview__code {
+    font-weight: 700;
+  }
+
+  .flour-overview__row > * {
+    padding: 8px 12px;
+    font-size: 15px;
+    line-height: 1.4;
+    text-align: left;
+    vertical-align: baseline;
+  }
+
+  .flour-overview__group .flour-overview__row:last-child > * {
+    padding-bottom: 16px;
+  }
+
+  .flour-overview__variant {
+    width: 26%;
+    font-weight: 700;
+  }
+
+  .flour-overview__variant :global(.draft-tag) {
+    font-weight: 400;
+  }
+
+  .flour-overview__flours {
+    width: 26%;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .flour-overview__base {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* 390: stacked rows, no sideways scrolling. */
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .flour-overview__title {
+      font-size: 24px;
+    }
+
+    .flour-overview__columns {
+      display: none;
+    }
+
+    .flour-overview__table,
+    .flour-overview__group,
+    .flour-overview__group-row,
+    .flour-overview__group-row th {
+      display: block;
+    }
+
+    .flour-overview__row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      padding: 8px 12px 10px;
+    }
+
+    .flour-overview__row > *,
+    .flour-overview__group .flour-overview__row:last-child > * {
+      width: auto;
+      padding: 0;
+      font-size: 14px;
+    }
+
+    .flour-overview__flours,
+    .flour-overview__taste {
+      display: grid;
+      grid-template-columns: 80px minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .flour-overview__flours::before,
+    .flour-overview__taste::before {
+      content: attr(data-label);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+  }
+</style>

@@ -33,6 +33,7 @@ variants:
       - { amount: 11, unit: g, name: Salz }
   - id: herzhaft-weizen
     label: Herzhaft · Weizen
+    taste: "Krume ähnlich dunkel und kompakt, kräftig-weizig statt nussig."
     flours: "1050, Weizenvollkorn"
     tested: false
     axes: { basis: herzhaft, vollkorn: weizen }
@@ -45,6 +46,7 @@ variants:
       - { amount: 11, unit: g, name: Salz }
   - id: mild-weizen-dinkel
     label: Mild · Weizen + Dinkel
+    taste: "Hellere Krume, weniger kräftige Kruste, die nussige Dinkelnote bleibt."
     flours: "T65 + T55 (oder 550), Weizen- + Dinkelvollkorn"
     tested: false
     axes: { basis: mild, vollkorn: weizen-dinkel }
@@ -59,6 +61,7 @@ variants:
       - { amount: 11, unit: g, name: Salz }
   - id: mild-weizen
     label: Mild · Weizen
+    taste: "Hellere, lockerere Krume, milder und ohne die nussige Dinkelnote."
     flours: "T65 + T55 (oder 550), Weizenvollkorn"
     tested: false
     axes: { basis: mild, vollkorn: weizen }

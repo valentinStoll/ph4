@@ -1,7 +1,8 @@
 ---
 /**
  * Home page (SPEC §4; Final-Start desktop, Final-Mobil-Start mobile).
- * Order: wordmark, intro with loaf, starter, recipe list, lessons, footer
+ * Order: wordmark, intro with loaf, starter, recipe list, flour overview
+ * (#mehl-uebersicht), lessons, footer
  * (MorphNav and footer come from BaseLayout).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -11,6 +12,7 @@ import HomeIntro from '../components/HomeIntro.astro';
 import HomeLessons from '../components/HomeLessons.astro';
 import StarterJar from '../components/StarterJar.astro';
 import RecipeList from '../components/RecipeList.astro';
+import FlourOverview from '../components/FlourOverview.astro';
 import MarginNote from '../components/MarginNote.astro';
 import { HOME_INTRO } from '../content/site';
 import {
@@ -113,6 +115,8 @@ const starterHref = withBase('/starter/');
       </div>
       <RecipeList recipes={recipes} />
     </section>
+
+    <FlourOverview recipes={recipes} />
 
     <HomeLessons topics={getLessonTopics(await getGeneralFaq())} flours={await getFlours()} />
   </div>
