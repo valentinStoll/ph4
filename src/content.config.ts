@@ -34,10 +34,30 @@ const ingredientSchema = z.object({
   name: z.string().min(1),
 });
 
+// Round 5: flour variants. `label` is the working title (easy to rename in
+// the recipe file), `flours` the small line under it on the toggle button.
+// Untested variants carry the tag "noch nicht gebacken"; `note` holds the
+// variant's own particulars (from incoming/rezept-varianten.md). `axes` puts
+// the variant on a two-row toggle (recipe `variantAxes`), e.g.
+// { basis: mild, vollkorn: weizen }.
 const variantSchema = z.object({
   id: z.string().min(1),
   label: z.string().min(1),
+  flours: z.string().min(1).optional(),
+  tested: z.boolean().default(true),
+  note: z.string().min(1).optional(),
+  axes: z.record(z.string(), z.string()).optional(),
+  // Own loaf photo; without it the recipe photo shows with a "foto folgt" note.
+  photo: photoPathSchema.optional(),
   ingredients: z.array(ingredientSchema).min(1),
+});
+
+const variantAxisSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  options: z
+    .array(z.object({ id: z.string().min(1), label: z.string().min(1), flours: z.string().min(1) }))
+    .min(2),
 });
 
 // Durations read like "45 min", "3–4 h", "1–1,5 h", "ca. 24 h" or "über nacht".
@@ -179,6 +199,8 @@ const recipeSchema = z
       .array(variantSchema)
       .min(1)
       .refine(hasUniqueIds, { message: 'variant ids must be unique' }),
+    // Two-row variant toggle (BR-02): every variant names one option per axis.
+    variantAxes: z.array(variantAxisSchema).optional(),
     plans: z.array(planSchema).min(1).refine(hasUniqueIds, { message: 'plan ids must be unique' }),
     faq: z.array(faqEntrySchema),
     // The bake-time hint for other amounts (BAKE_TIME_HINTS) under the bake
@@ -193,7 +215,17 @@ const recipeSchema = z
   .refine((recipe) => !recipe.published || recipe.photos !== undefined, {
     path: ['photos'],
     message: 'a published recipe needs photos (loaf and crumb)',
-  });
+  })
+  .refine(
+    (recipe) =>
+      !recipe.variantAxes ||
+      recipe.variants.every((variant) =>
+        recipe.variantAxes!.every((axis) =>
+          axis.options.some((option) => option.id === variant.axes?.[axis.id]),
+        ),
+      ),
+    { path: ['variants'], message: 'with variantAxes every variant needs one option per axis' },
+  );
 
 const starterSchema = z.object({
   code: codeSchema,

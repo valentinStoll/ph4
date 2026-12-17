@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-17. Gesamt: **1431 Texte**, davon **328 fertig**, **1041 Entwurf**, **62 TODO(valentin)**.
+Stand: 2026-12-17. Gesamt: **1496 Texte**, davon **339 fertig**, **1095 Entwurf**, **62 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -22,7 +22,7 @@ Weitere Hinweise:
 
 Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hier einmal und werden bei den einzelnen Seiten nicht wiederholt.
 
-67 Texte: 61 fertig, 2 Entwurf, 4 TODO(valentin).
+69 Texte: 63 fertig, 2 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -45,6 +45,8 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Fußzeile · Link 2 · Footer.astro | datenschutz | fertig |
 | Fußzeile · Link 3 · Footer.astro | github | fertig |
 | Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Rezept · Link neben dem Mehl-Umschalter · RecipeToggles.astro | welches mehl ergibt welches brot? | fertig |
+| Rezept-Foto · Hinweis bei Mehl-Varianten ohne eigenes Foto · rezepte/[slug].astro | foto folgt | fertig |
 | Fragen · Markierung · Tag.astro (Inhalt aus den Fragen) | ging schief | fertig |
 | Fragen · Markierung · Tag.astro (Inhalt aus den Fragen) | abkürzung | fertig |
 | Fragen · Aufklapp-Zeichen · FaqItem.astro | + | fertig |
@@ -294,7 +296,7 @@ Seite /starter/.
 
 Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
-119 Texte: 18 fertig, 97 Entwurf, 4 TODO(valentin).
+139 Texte: 20 fertig, 115 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -305,24 +307,39 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Hero · Titel (auch Navigation, Rezeptliste, Schriftfeld) · br-01-weizenbrot.md › title | Weizenbrot | fertig |
 | Hero · Untertitel · br-01-weizenbrot.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-01-weizenbrot.md › plans.nacht.duration | ca. 24 h | Entwurf |
-| Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-01-weizenbrot.md › plans.tag.duration | ca. 13 h | Entwurf |
+| Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-01-weizenbrot.md › plans.tag.duration | ca. 12 h | Entwurf |
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Weizenbrot, der ganze Laib | fertig |
 | Hero · Maßlinie · br-01-weizenbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
-| Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-01-weizenbrot.md › variants[0].label | Standard | Entwurf |
+| Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[0].label, flours | Malzig / T65 + T55 | Entwurf |
+| Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[1].label, flours | Mild / 550 S-Fit | Entwurf |
+| Umschalter mehl · Option 3 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[2].label, flours | Herzhaft / 550 S-Fit + 1050 | Entwurf |
+| Mehl-Variante „Mild“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
+| Mehl-Variante „Mild“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[1].note | 5 g mehr Wasser als die Basis, weil das 550 S-Fit etwas mehr Ballaststoffe hat. Sonst alles wie die Basis. | Entwurf |
+| Mehl-Variante „Herzhaft“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
+| Mehl-Variante „Herzhaft“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[2].note | 375 g Wasser passt. Fühlt sich der Teig beim ersten Falten fest an, beim Salz 10 g Wasser dazugeben. Stockgare etwas kürzer, eher 4,5–5,5 h, weil das 1050 mehr Nährstoffe hat. | Entwurf |
 | Umschalter plan · Option 1 · br-01-weizenbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Option 2 · br-01-weizenbrot.md › plans.tag.label | An einem Tag | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-01-weizenbrot.md › loaf.yieldLabel | 1 laib | fertig |
-| Stückliste · Pos. 01 (Menge / Zutat) · br-01-weizenbrot.md › variants[0].ingredients[0] | 350 g / Weizenmehl T65 | Entwurf |
-| Stückliste · Pos. 02 (Menge / Zutat) · br-01-weizenbrot.md › variants[0].ingredients[1] | 225 g / Weizenmehl T55 | Entwurf |
-| Stückliste · Pos. 03 (Menge / Zutat) · br-01-weizenbrot.md › variants[0].ingredients[2] | 365 g / Wasser | Entwurf |
-| Stückliste · Pos. 04 (Menge / Zutat) · br-01-weizenbrot.md › variants[0].ingredients[3] | 120 g / Starter | Entwurf |
-| Stückliste · Pos. 05 (Menge / Zutat) · br-01-weizenbrot.md › variants[0].ingredients[4] | 11 g / Salz | Entwurf |
+| Stückliste „Malzig“ · Pos. 01 (Menge / Zutat) · br-01-weizenbrot.md › variants[0].ingredients[0] | 290 g / Weizenmehl T65 | Entwurf |
+| Stückliste „Malzig“ · Pos. 02 (Menge / Zutat) · br-01-weizenbrot.md › variants[0].ingredients[1] | 285 g / Weizenmehl T55 | Entwurf |
+| Stückliste „Malzig“ · Pos. 03 (Menge / Zutat) · br-01-weizenbrot.md › variants[0].ingredients[2] | 365 g / Wasser | Entwurf |
+| Stückliste „Malzig“ · Pos. 04 (Menge / Zutat) · br-01-weizenbrot.md › variants[0].ingredients[3] | 120 g / Starter | Entwurf |
+| Stückliste „Malzig“ · Pos. 05 (Menge / Zutat) · br-01-weizenbrot.md › variants[0].ingredients[4] | 11 g / Salz | Entwurf |
+| Stückliste „Mild“ · Pos. 01 (Menge / Zutat) · br-01-weizenbrot.md › variants[1].ingredients[0] | 575 g / Weizenmehl 550 S-Fit | Entwurf |
+| Stückliste „Mild“ · Pos. 02 (Menge / Zutat) · br-01-weizenbrot.md › variants[1].ingredients[1] | 370 g / Wasser | Entwurf |
+| Stückliste „Mild“ · Pos. 03 (Menge / Zutat) · br-01-weizenbrot.md › variants[1].ingredients[2] | 120 g / Starter | Entwurf |
+| Stückliste „Mild“ · Pos. 04 (Menge / Zutat) · br-01-weizenbrot.md › variants[1].ingredients[3] | 11 g / Salz | Entwurf |
+| Stückliste „Herzhaft“ · Pos. 01 (Menge / Zutat) · br-01-weizenbrot.md › variants[2].ingredients[0] | 290 g / Weizenmehl 550 S-Fit | Entwurf |
+| Stückliste „Herzhaft“ · Pos. 02 (Menge / Zutat) · br-01-weizenbrot.md › variants[2].ingredients[1] | 285 g / Weizenmehl Type 1050 | Entwurf |
+| Stückliste „Herzhaft“ · Pos. 03 (Menge / Zutat) · br-01-weizenbrot.md › variants[2].ingredients[2] | 375 g / Wasser | Entwurf |
+| Stückliste „Herzhaft“ · Pos. 04 (Menge / Zutat) · br-01-weizenbrot.md › variants[2].ingredients[3] | 120 g / Starter | Entwurf |
+| Stückliste „Herzhaft“ · Pos. 05 (Menge / Zutat) · br-01-weizenbrot.md › variants[2].ingredients[4] | 11 g / Salz | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-01-weizenbrot.md › loaf.basket | gärkorb oval 30 cm | Entwurf |
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-01-weizenbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-01-weizenbrot.md › plans.nacht.duration | ca. 24 h | Entwurf |
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-01-weizenbrot.md › plans.tag.label | An einem Tag | fertig |
-| Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-01-weizenbrot.md › plans.tag.duration | ca. 13 h | Entwurf |
+| Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-01-weizenbrot.md › plans.tag.duration | ca. 12 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Weizenbrot | fertig |
 | Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Weizenbrot | fertig |
@@ -332,59 +349,64 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Arbeitsplan „Über Nacht“ · Phase ab 020 · br-01-weizenbrot.md › plans.nacht.steps[1].phase | Morgens | Entwurf |
 | Arbeitsplan „Über Nacht“ · 020 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[1].text | Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 020 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[1].duration | 3–4 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 030 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[2].text | Mehl und Wasser mischen (Autolyse). | Entwurf |
+| Arbeitsplan „Über Nacht“ · Phase ab 030 · br-01-weizenbrot.md › plans.nacht.steps[2].phase | Mittags | Entwurf |
+| Arbeitsplan „Über Nacht“ · 030 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[2].text | Mehl und Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 030 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[2].duration | 45 min | Entwurf |
-| Arbeitsplan „Über Nacht“ · Phase ab 040 · br-01-weizenbrot.md › plans.nacht.steps[3].phase | Mittags | Entwurf |
-| Arbeitsplan „Über Nacht“ · 040 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[3].text | Starter und Salz einarbeiten. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 040 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[3].duration | 10 min | Entwurf |
-| Arbeitsplan „Über Nacht“ · 040 · Randnotiz · br-01-weizenbrot.md › plans.nacht.steps[3].note | salz kommt bei mir oft erst beim 1. falten rein. merkt keiner. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 050 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[4].text | Stockgare mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 050 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[4].duration | 4–6 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 050 · Randnotiz · br-01-weizenbrot.md › plans.nacht.steps[4].note | klebeband ans gefäß: anfangsstand markieren, dann siehst du die +50 %. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 040 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[3].text | Starter einarbeiten und 30 min ruhen lassen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 040 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[3].duration | 30 min | Entwurf |
+| Arbeitsplan „Über Nacht“ · 050 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[4].text | Salz einarbeiten und 30 min ruhen lassen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 050 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[4].duration | 30 min | Entwurf |
+| Arbeitsplan „Über Nacht“ · 050 · Randnotiz · br-01-weizenbrot.md › plans.nacht.steps[4].note | salz kommt bei mir oft erst beim 1. falten rein. merkt keiner. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 060 · br-01-weizenbrot.md › plans.nacht.steps[5].phase | Nachmittags | Entwurf |
-| Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[5].text | Vorformen, 20 min ruhen, straff formen, in den Gärkorb. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 060 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[5].duration | 40 min | Entwurf |
+| Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[5].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +50 % Volumen, der Teig ist gewölbt und hat Blasen am Rand. Ab dem Starter gerechnet sind das etwa 5–6 h. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 060 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[5].duration | 4–5 h | Entwurf |
+| Arbeitsplan „Über Nacht“ · 060 · Randnotiz · br-01-weizenbrot.md › plans.nacht.steps[5].note | klebeband ans gefäß: anfangsstand markieren, dann siehst du die +50 %. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 070 · br-01-weizenbrot.md › plans.nacht.steps[6].phase | Abends | Entwurf |
-| Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[6].text | Abgedeckt in den Kühlschrank. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 070 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[6].duration | 10–14 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · Phase ab 080 · br-01-weizenbrot.md › plans.nacht.steps[7].phase | Tag 2 | Entwurf |
-| Arbeitsplan „Über Nacht“ · 080 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-01-weizenbrot.md › plans.nacht.steps[7].text | Topf 50 min bei 250 °C vorheizen, einschneiden, 20 min mit Deckel bei 250 °C, 20–25 min ohne Deckel bei 220 °C. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 080 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[7].duration | 1,5 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 080 · Randnotiz · br-01-weizenbrot.md › plans.nacht.steps[7].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[8].text | Mindestens 2 h auskühlen lassen. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 090 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[8].duration | 2 h | Entwurf |
+| Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[6].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 070 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[6].duration | 40 min | Entwurf |
+| Arbeitsplan „Über Nacht“ · 080 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[7].text | Abgedeckt in den Kühlschrank. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 080 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[7].duration | 12–14 h | Entwurf |
+| Arbeitsplan „Über Nacht“ · Phase ab 090 · br-01-weizenbrot.md › plans.nacht.steps[8].phase | Tag 2 | Entwurf |
+| Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-01-weizenbrot.md › plans.nacht.steps[8].text | Topf 50 min bei 250 °C vorheizen. Den Teig direkt aus dem Kühlschrank stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 20–25 min ohne Deckel bei 220 °C. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 090 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[8].duration | 1,5 h | Entwurf |
+| Arbeitsplan „Über Nacht“ · 090 · Randnotiz · br-01-weizenbrot.md › plans.nacht.steps[8].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 100 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[9].text | Mindestens 2 h auf dem Gitter auskühlen lassen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 100 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[9].duration | 2 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 010 · br-01-weizenbrot.md › plans.tag.steps[0].phase | Morgens | Entwurf |
-| Arbeitsplan „An einem Tag“ · 010 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[0].text | Entwurf: Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 010 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[0].text | Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 010 · Dauer · br-01-weizenbrot.md › plans.tag.steps[0].duration | 3–4 h | Entwurf |
-| Arbeitsplan „An einem Tag“ · 020 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[1].text | Entwurf: Mehl und Wasser mischen (Autolyse). | Entwurf |
+| Arbeitsplan „An einem Tag“ · Phase ab 020 · br-01-weizenbrot.md › plans.tag.steps[1].phase | Mittags | Entwurf |
+| Arbeitsplan „An einem Tag“ · 020 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[1].text | Mehl und Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 020 · Dauer · br-01-weizenbrot.md › plans.tag.steps[1].duration | 45 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · Phase ab 030 · br-01-weizenbrot.md › plans.tag.steps[2].phase | Mittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 030 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[2].text | Entwurf: Starter und Salz einarbeiten. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 030 · Dauer · br-01-weizenbrot.md › plans.tag.steps[2].duration | 10 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 030 · Randnotiz · br-01-weizenbrot.md › plans.tag.steps[2].note | salz kommt bei mir oft erst beim 1. falten rein. merkt keiner. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 040 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[3].text | Entwurf: Stockgare bei Raumtemperatur mit 3–4 Mal Dehnen und Falten, bis +50 % Volumen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 040 · Dauer · br-01-weizenbrot.md › plans.tag.steps[3].duration | 4–6 h | Entwurf |
-| Arbeitsplan „An einem Tag“ · 040 · Randnotiz · br-01-weizenbrot.md › plans.tag.steps[3].note | klebeband ans gefäß: anfangsstand markieren, dann siehst du die +50 %. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 030 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[2].text | Starter einarbeiten und 30 min ruhen lassen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 030 · Dauer · br-01-weizenbrot.md › plans.tag.steps[2].duration | 30 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 040 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[3].text | Salz einarbeiten und 30 min ruhen lassen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 040 · Dauer · br-01-weizenbrot.md › plans.tag.steps[3].duration | 30 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 040 · Randnotiz · br-01-weizenbrot.md › plans.tag.steps[3].note | salz kommt bei mir oft erst beim 1. falten rein. merkt keiner. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 050 · br-01-weizenbrot.md › plans.tag.steps[4].phase | Nachmittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[4].text | Entwurf: Vorformen, 20 min ruhen, straff formen, in den Gärkorb. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Dauer · br-01-weizenbrot.md › plans.tag.steps[4].duration | 40 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[4].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +50 % Volumen, der Teig ist gewölbt und hat Blasen am Rand. Ab dem Starter gerechnet sind das etwa 5–6 h. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 050 · Dauer · br-01-weizenbrot.md › plans.tag.steps[4].duration | 4–5 h | Entwurf |
+| Arbeitsplan „An einem Tag“ · 050 · Randnotiz · br-01-weizenbrot.md › plans.tag.steps[4].note | klebeband ans gefäß: anfangsstand markieren, dann siehst du die +50 %. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 060 · br-01-weizenbrot.md › plans.tag.steps[5].phase | Abends | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[5].text | Entwurf: Stückgare im Gärkorb bei Raumtemperatur. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Dauer · br-01-weizenbrot.md › plans.tag.steps[5].duration | 1–1,5 h | Entwurf |
-| Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[6].text | Entwurf: Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare). | Entwurf |
-| Arbeitsplan „An einem Tag“ · 070 · Dauer · br-01-weizenbrot.md › plans.tag.steps[6].duration | 50 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 080 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-01-weizenbrot.md › plans.tag.steps[7].text | Entwurf: Einschneiden, 20 min mit Deckel bei 250 °C, 20–25 min ohne Deckel bei 220 °C. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 080 · Dauer · br-01-weizenbrot.md › plans.tag.steps[7].duration | 40–45 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 080 · Randnotiz · br-01-weizenbrot.md › plans.tag.steps[7].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 090 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[8].text | Entwurf: Mindestens 2 h auskühlen lassen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 090 · Dauer · br-01-weizenbrot.md › plans.tag.steps[8].duration | 2 h | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[5].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Dauer · br-01-weizenbrot.md › plans.tag.steps[5].duration | 40 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[6].text | Stückgare im Gärkorb, bis eine Delle bei der Fingerprobe langsam zurückfedert. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 070 · Dauer · br-01-weizenbrot.md › plans.tag.steps[6].duration | 1–1,5 h | Entwurf |
+| Arbeitsplan „An einem Tag“ · 070 · Randnotiz · br-01-weizenbrot.md › plans.tag.steps[6].note | die letzten 20–30 min stelle ich den gärkorb in den kühlschrank. dann lässt er sich leichter einschneiden. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 080 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[7].text | Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare). | Entwurf |
+| Arbeitsplan „An einem Tag“ · 080 · Dauer · br-01-weizenbrot.md › plans.tag.steps[7].duration | 50 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 090 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-01-weizenbrot.md › plans.tag.steps[8].text | Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 20–25 min ohne Deckel bei 220 °C. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 090 · Dauer · br-01-weizenbrot.md › plans.tag.steps[8].duration | 40–45 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 090 · Randnotiz · br-01-weizenbrot.md › plans.tag.steps[8].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 100 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[9].text | Mindestens 2 h auf dem Gitter auskühlen lassen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 100 · Dauer · br-01-weizenbrot.md › plans.tag.steps[9].duration | 2 h | Entwurf |
 | Zeitplan „Über Nacht“ · Tagesnamen unter der Leiste (aus dem Start vorabend 21:00) · br-01-weizenbrot.md › plans.nacht.schedule.start | vorabend / tag 1 / tag 2 | fertig |
 | Zeitplan „Über Nacht“ · Abschnitt 1 (Name / Dauer) · br-01-weizenbrot.md › plans.nacht.schedule.segments[0] | starter / über nacht | Entwurf |
 | Zeitplan „Über Nacht“ · Abschnitt 2 (Name / Dauer) · br-01-weizenbrot.md › plans.nacht.schedule.segments[1] | starter / 3–4 h | Entwurf |
 | Zeitplan „Über Nacht“ · Abschnitt 3 (Name / Dauer) · br-01-weizenbrot.md › plans.nacht.schedule.segments[2] | autolyse / 45 min | Entwurf |
-| Zeitplan „Über Nacht“ · Abschnitt 4 (Name / Dauer) · br-01-weizenbrot.md › plans.nacht.schedule.segments[3] | stockgare / 4–6 h | Entwurf |
+| Zeitplan „Über Nacht“ · Abschnitt 4 (Name / Dauer) · br-01-weizenbrot.md › plans.nacht.schedule.segments[3] | stockgare / 5–6 h | Entwurf |
 | Zeitplan „Über Nacht“ · Abschnitt 5 (Name / Dauer) · br-01-weizenbrot.md › plans.nacht.schedule.segments[4] | formen / 40 min | Entwurf |
-| Zeitplan „Über Nacht“ · Abschnitt 6 (Name / Dauer) · br-01-weizenbrot.md › plans.nacht.schedule.segments[5] | kühlschrank / 10–14 h | Entwurf |
+| Zeitplan „Über Nacht“ · Abschnitt 6 (Name / Dauer) · br-01-weizenbrot.md › plans.nacht.schedule.segments[5] | kühlschrank / 12–14 h | Entwurf |
 | Zeitplan „Über Nacht“ · Abschnitt 7 (Name / Dauer) · br-01-weizenbrot.md › plans.nacht.schedule.segments[6] | ofen / 40–45 min | Entwurf |
 | Zeitplan „Über Nacht“ · Abschnitt 8 (Name / Dauer) · br-01-weizenbrot.md › plans.nacht.schedule.segments[7] | auskühlen / 2 h | Entwurf |
 | Zeitplan „Über Nacht“ · Handgriff 1 · br-01-weizenbrot.md › plans.nacht.schedule.notes[0] | starter raus, füttern | Entwurf |
@@ -395,10 +417,10 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Zeitplan „Über Nacht“ · Handgriff 6 · br-01-weizenbrot.md › plans.nacht.schedule.notes[5] | formen | Entwurf |
 | Zeitplan „Über Nacht“ · Handgriff 7 · br-01-weizenbrot.md › plans.nacht.schedule.notes[6] | ofen vorheizen | Entwurf |
 | Zeitplan „Über Nacht“ · Handgriff 8 · br-01-weizenbrot.md › plans.nacht.schedule.notes[7] | einschneiden, ab in den ofen | Entwurf |
-| Zeitplan „An einem Tag“ · Tagesnamen unter der Leiste (aus dem Start tag 1 07:00) · br-01-weizenbrot.md › plans.tag.schedule.start | tag 1 | fertig |
+| Zeitplan „An einem Tag“ · Tagesnamen unter der Leiste (aus dem Start tag 1 09:30) · br-01-weizenbrot.md › plans.tag.schedule.start | tag 1 | fertig |
 | Zeitplan „An einem Tag“ · Abschnitt 1 (Name / Dauer) · br-01-weizenbrot.md › plans.tag.schedule.segments[0] | starter / 3–4 h | Entwurf |
 | Zeitplan „An einem Tag“ · Abschnitt 2 (Name / Dauer) · br-01-weizenbrot.md › plans.tag.schedule.segments[1] | autolyse / 45 min | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 3 (Name / Dauer) · br-01-weizenbrot.md › plans.tag.schedule.segments[2] | stockgare / 4–6 h | Entwurf |
+| Zeitplan „An einem Tag“ · Abschnitt 3 (Name / Dauer) · br-01-weizenbrot.md › plans.tag.schedule.segments[2] | stockgare / 5–6 h | Entwurf |
 | Zeitplan „An einem Tag“ · Abschnitt 4 (Name / Dauer) · br-01-weizenbrot.md › plans.tag.schedule.segments[3] | formen / 40 min | Entwurf |
 | Zeitplan „An einem Tag“ · Abschnitt 5 (Name / Dauer) · br-01-weizenbrot.md › plans.tag.schedule.segments[4] | stückgare / 1–1,5 h | Entwurf |
 | Zeitplan „An einem Tag“ · Abschnitt 6 (Name / Dauer) · br-01-weizenbrot.md › plans.tag.schedule.segments[5] | ofen / 40–45 min | Entwurf |
@@ -422,7 +444,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
 Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
-118 Texte: 16 fertig, 97 Entwurf, 5 TODO(valentin).
+145 Texte: 19 fertig, 121 Entwurf, 5 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -437,16 +459,43 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Vollkornbrot, der ganze Laib | fertig |
 | Hero · Maßlinie · br-02-vollkornbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
-| Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-02-vollkornbrot.md › variants[0].label | Standard | Entwurf |
+| Umschalter mehl „basis“ · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.basis.options[0] | Mild / T65 + T55 oder 550 | Entwurf |
+| Umschalter mehl „basis“ · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.basis.options[1] | Herzhaft / 1050 | Entwurf |
+| Umschalter mehl „vollkorn“ · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.vollkorn.options[0] | Weizen / Weizenvollkorn | Entwurf |
+| Umschalter mehl „vollkorn“ · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.vollkorn.options[1] | Weizen + Dinkel / Weizen- + Dinkelvollkorn | Entwurf |
+| Mehl-Variante „Herzhaft · Weizen“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
+| Mehl-Variante „Herzhaft · Weizen“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[1].note | 5 g mehr Wasser als die Basis, weil Weizenvollkorn etwas mehr bindet als Dinkelvollkorn. 3–4 normale Faltrunden. | Entwurf |
+| Mehl-Variante „Mild · Weizen + Dinkel“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
+| Mehl-Variante „Mild · Weizen + Dinkel“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[2].note | 10 g weniger Wasser als die Basis, weil T65 und T55 weniger binden als 1050. Weiterhin nur 3 sanfte Faltrunden wegen des Dinkels. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge. | Entwurf |
+| Mehl-Variante „Mild · Weizen“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
+| Mehl-Variante „Mild · Weizen“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[3].note | 3–4 normale Faltrunden, ohne Dinkel reißt der Teig weniger. Stockgare und Backzeit wie die Basis. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge. | Entwurf |
 | Umschalter plan · Option 1 · br-02-vollkornbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Option 2 · br-02-vollkornbrot.md › plans.tag.label | An einem Tag | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-02-vollkornbrot.md › loaf.yieldLabel | 1 laib | fertig |
-| Stückliste · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[0] | 285 g / Weizenmehl 1050 (oder T65) | Entwurf |
-| Stückliste · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[1] | 160 g / Weizenvollkornmehl | Entwurf |
-| Stückliste · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[2] | 130 g / Dinkelvollkornmehl | Entwurf |
-| Stückliste · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[3] | 400 g / Wasser | Entwurf |
-| Stückliste · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[4] | 120 g / Starter | Entwurf |
-| Stückliste · Pos. 06 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[5] | 11 g / Salz | Entwurf |
+| Stückliste „Herzhaft · Weizen + Dinkel“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[0] | 285 g / Weizenmehl 1050 (oder T65) | Entwurf |
+| Stückliste „Herzhaft · Weizen + Dinkel“ · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[1] | 160 g / Weizenvollkornmehl | Entwurf |
+| Stückliste „Herzhaft · Weizen + Dinkel“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[2] | 130 g / Dinkelvollkornmehl | Entwurf |
+| Stückliste „Herzhaft · Weizen + Dinkel“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[3] | 400 g / Wasser | Entwurf |
+| Stückliste „Herzhaft · Weizen + Dinkel“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[4] | 120 g / Starter | Entwurf |
+| Stückliste „Herzhaft · Weizen + Dinkel“ · Pos. 06 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[5] | 11 g / Salz | Entwurf |
+| Stückliste „Herzhaft · Weizen“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[0] | 285 g / Weizenmehl Type 1050 | Entwurf |
+| Stückliste „Herzhaft · Weizen“ · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[1] | 290 g / Weizenvollkornmehl | Entwurf |
+| Stückliste „Herzhaft · Weizen“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[2] | 405 g / Wasser | Entwurf |
+| Stückliste „Herzhaft · Weizen“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[3] | 120 g / Starter | Entwurf |
+| Stückliste „Herzhaft · Weizen“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[4] | 11 g / Salz | Entwurf |
+| Stückliste „Mild · Weizen + Dinkel“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[0] | 175 g / Weizenmehl T65 | Entwurf |
+| Stückliste „Mild · Weizen + Dinkel“ · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[1] | 110 g / Weizenmehl T55 | Entwurf |
+| Stückliste „Mild · Weizen + Dinkel“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[2] | 160 g / Weizenvollkornmehl | Entwurf |
+| Stückliste „Mild · Weizen + Dinkel“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[3] | 130 g / Dinkelvollkornmehl | Entwurf |
+| Stückliste „Mild · Weizen + Dinkel“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[4] | 390 g / Wasser | Entwurf |
+| Stückliste „Mild · Weizen + Dinkel“ · Pos. 06 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[5] | 120 g / Starter | Entwurf |
+| Stückliste „Mild · Weizen + Dinkel“ · Pos. 07 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[6] | 11 g / Salz | Entwurf |
+| Stückliste „Mild · Weizen“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[0] | 175 g / Weizenmehl T65 | Entwurf |
+| Stückliste „Mild · Weizen“ · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[1] | 110 g / Weizenmehl T55 | Entwurf |
+| Stückliste „Mild · Weizen“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[2] | 290 g / Weizenvollkornmehl | Entwurf |
+| Stückliste „Mild · Weizen“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[3] | 395 g / Wasser | Entwurf |
+| Stückliste „Mild · Weizen“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[4] | 120 g / Starter | Entwurf |
+| Stückliste „Mild · Weizen“ · Pos. 06 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[5] | 11 g / Salz | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-02-vollkornbrot.md › loaf.basket | gärkorb oval 30 cm | Entwurf |
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-02-vollkornbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-02-vollkornbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
@@ -549,7 +598,7 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
 Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-03-roggenmischbrot.md.
 
-127 Texte: 17 fertig, 106 Entwurf, 4 TODO(valentin).
+129 Texte: 19 fertig, 106 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -564,23 +613,25 @@ Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entw
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · Maßlinie · br-03-roggenmischbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
-| Umschalter mehl · Option 1 · br-03-roggenmischbrot.md › variants[0].label | Roggen 20 % | Entwurf |
-| Umschalter mehl · Option 2 · br-03-roggenmischbrot.md › variants[1].label | Roggen 10 % | Entwurf |
+| Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-03-roggenmischbrot.md › variants[0].label, flours | Mild / 550 S-Fit | Entwurf |
+| Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-03-roggenmischbrot.md › variants[1].label, flours | Herzhaft / 1050 | Entwurf |
+| Mehl-Variante „Mild“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
+| Mehl-Variante „Mild“ · Hinweis unter dem Umschalter · br-03-roggenmischbrot.md › variants[0].note | Geht auch mit 230 g Weizenmehl T65 und 230 g Weizenmehl T55, gleiche Wassermenge. | Entwurf |
+| Mehl-Variante „Herzhaft“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
+| Mehl-Variante „Herzhaft“ · Hinweis unter dem Umschalter · br-03-roggenmischbrot.md › variants[1].note | 10 g mehr Wasser, weil das 1050 mehr bindet. Stockgare eher 4–4,5 h, 1050 und Roggen gären zusammen schneller. Früh die Fingerprobe machen. | Entwurf |
 | Umschalter plan · Option 1 · br-03-roggenmischbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Option 2 · br-03-roggenmischbrot.md › plans.tag.label | An einem Tag | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-03-roggenmischbrot.md › loaf.yieldLabel | 1 laib | fertig |
-| Stückliste „Roggen 20 %“ · Pos. 01 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[0] | 230 g / Weizenmehl T65 | Entwurf |
-| Stückliste „Roggen 20 %“ · Pos. 02 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[1] | 230 g / Weizenmehl T55 | Entwurf |
-| Stückliste „Roggen 20 %“ · Pos. 03 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[2] | 115 g / Roggenvollkornmehl | Entwurf |
-| Stückliste „Roggen 20 %“ · Pos. 04 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[3] | 390 g / Wasser | Entwurf |
-| Stückliste „Roggen 20 %“ · Pos. 05 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[4] | 120 g / Starter | Entwurf |
-| Stückliste „Roggen 20 %“ · Pos. 06 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[5] | 11 g / Salz | Entwurf |
-| Stückliste „Roggen 10 %“ · Pos. 01 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[0] | 260 g / Weizenmehl T65 | Entwurf |
-| Stückliste „Roggen 10 %“ · Pos. 02 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[1] | 255 g / Weizenmehl T55 | Entwurf |
-| Stückliste „Roggen 10 %“ · Pos. 03 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[2] | 60 g / Roggenvollkornmehl | Entwurf |
-| Stückliste „Roggen 10 %“ · Pos. 04 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[3] | 375 g / Wasser | Entwurf |
-| Stückliste „Roggen 10 %“ · Pos. 05 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[4] | 120 g / Starter | Entwurf |
-| Stückliste „Roggen 10 %“ · Pos. 06 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[5] | 11 g / Salz | Entwurf |
+| Stückliste „Mild“ · Pos. 01 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[0] | 460 g / Weizenmehl 550 S-Fit | Entwurf |
+| Stückliste „Mild“ · Pos. 02 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[1] | 115 g / Roggenvollkornmehl | Entwurf |
+| Stückliste „Mild“ · Pos. 03 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[2] | 390 g / Wasser | Entwurf |
+| Stückliste „Mild“ · Pos. 04 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[3] | 120 g / Starter | Entwurf |
+| Stückliste „Mild“ · Pos. 05 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[4] | 11 g / Salz | Entwurf |
+| Stückliste „Herzhaft“ · Pos. 01 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[0] | 460 g / Weizenmehl Type 1050 | Entwurf |
+| Stückliste „Herzhaft“ · Pos. 02 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[1] | 115 g / Roggenvollkornmehl | Entwurf |
+| Stückliste „Herzhaft“ · Pos. 03 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[2] | 400 g / Wasser | Entwurf |
+| Stückliste „Herzhaft“ · Pos. 04 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[3] | 120 g / Starter | Entwurf |
+| Stückliste „Herzhaft“ · Pos. 05 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[4] | 11 g / Salz | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-03-roggenmischbrot.md › loaf.basket | gärkorb oval 30 cm | Entwurf |
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-03-roggenmischbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-03-roggenmischbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
@@ -823,7 +874,7 @@ Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf�
 
 Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
-132 Texte: 19 fertig, 106 Entwurf, 7 TODO(valentin).
+146 Texte: 21 fertig, 118 Entwurf, 7 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -838,19 +889,24 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast | fertig |
 | Hero · Maßlinie · br-05-sauerteig-toast.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast, TODO(valentin): maße | TODO(valentin) |
-| Umschalter mehl · Option 1 · br-05-sauerteig-toast.md › variants[0].label | Standard | Entwurf |
-| Umschalter mehl · Option 2 · br-05-sauerteig-toast.md › variants[1].label | Dinkelvollkorn | Entwurf |
+| Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[0].label, flours | Hell / T55 | Entwurf |
+| Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[1].label, flours | Dinkelvollkorn / T55 + Dinkelvollkorn | Entwurf |
+| Umschalter mehl · Option 3 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[2].label, flours | Weizenvollkorn / T55 + Weizenvollkorn | Entwurf |
+| Mehl-Variante „Dinkelvollkorn“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
+| Mehl-Variante „Dinkelvollkorn“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[1].note | Nur 6–8 min kneten. Die Stockgare ist kürzer, eher 2,5–3,5 h. | Entwurf |
+| Mehl-Variante „Weizenvollkorn“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
+| Mehl-Variante „Weizenvollkorn“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[2].note | Gleiche Mengen wie mit Dinkelvollkorn, aber normal 10 min kneten. | Entwurf |
 | Umschalter plan · Option 1 · br-05-sauerteig-toast.md › plans.tag.label | An einem Tag | fertig |
 | Umschalter plan · Option 2 · br-05-sauerteig-toast.md › plans.nacht.label | Über Nacht | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-05-sauerteig-toast.md › loaf.yieldLabel | 1 toastbrot | Entwurf |
-| Stückliste „Standard“ · Pos. 01 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[0] | 25 g / Weizenmehl T55 (Kochstück) | Entwurf |
-| Stückliste „Standard“ · Pos. 02 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[1] | 125 g / Haferdrink (Kochstück) | Entwurf |
-| Stückliste „Standard“ · Pos. 03 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[2] | 415 g / Weizenmehl T55 | Entwurf |
-| Stückliste „Standard“ · Pos. 04 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[3] | 125 g / Haferdrink | Entwurf |
-| Stückliste „Standard“ · Pos. 05 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[4] | 120 g / Starter | Entwurf |
-| Stückliste „Standard“ · Pos. 06 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[5] | 15 g / Zucker | Entwurf |
-| Stückliste „Standard“ · Pos. 07 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[6] | 9 g / Salz | Entwurf |
-| Stückliste „Standard“ · Pos. 08 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[7] | 50 g / Butter, weich | Entwurf |
+| Stückliste „Hell“ · Pos. 01 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[0] | 25 g / Weizenmehl T55 (Kochstück) | Entwurf |
+| Stückliste „Hell“ · Pos. 02 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[1] | 125 g / Haferdrink (Kochstück) | Entwurf |
+| Stückliste „Hell“ · Pos. 03 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[2] | 415 g / Weizenmehl T55 | Entwurf |
+| Stückliste „Hell“ · Pos. 04 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[3] | 125 g / Haferdrink | Entwurf |
+| Stückliste „Hell“ · Pos. 05 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[4] | 120 g / Starter | Entwurf |
+| Stückliste „Hell“ · Pos. 06 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[5] | 15 g / Zucker | Entwurf |
+| Stückliste „Hell“ · Pos. 07 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[6] | 9 g / Salz | Entwurf |
+| Stückliste „Hell“ · Pos. 08 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[7] | 50 g / Butter, weich | Entwurf |
 | Stückliste „Dinkelvollkorn“ · Pos. 01 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[0] | 25 g / Weizenmehl T55 (Kochstück) | Entwurf |
 | Stückliste „Dinkelvollkorn“ · Pos. 02 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[1] | 125 g / Haferdrink (Kochstück) | Entwurf |
 | Stückliste „Dinkelvollkorn“ · Pos. 03 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[2] | 265 g / Weizenmehl T55 | Entwurf |
@@ -860,6 +916,15 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Stückliste „Dinkelvollkorn“ · Pos. 07 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[6] | 15 g / Zucker | Entwurf |
 | Stückliste „Dinkelvollkorn“ · Pos. 08 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[7] | 9 g / Salz | Entwurf |
 | Stückliste „Dinkelvollkorn“ · Pos. 09 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[8] | 50 g / Butter, weich | Entwurf |
+| Stückliste „Weizenvollkorn“ · Pos. 01 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[0] | 25 g / Weizenmehl T55 (Kochstück) | Entwurf |
+| Stückliste „Weizenvollkorn“ · Pos. 02 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[1] | 125 g / Haferdrink (Kochstück) | Entwurf |
+| Stückliste „Weizenvollkorn“ · Pos. 03 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[2] | 265 g / Weizenmehl T55 | Entwurf |
+| Stückliste „Weizenvollkorn“ · Pos. 04 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[3] | 150 g / Weizenvollkornmehl | Entwurf |
+| Stückliste „Weizenvollkorn“ · Pos. 05 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[4] | 140 g / Haferdrink | Entwurf |
+| Stückliste „Weizenvollkorn“ · Pos. 06 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[5] | 120 g / Starter | Entwurf |
+| Stückliste „Weizenvollkorn“ · Pos. 07 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[6] | 15 g / Zucker | Entwurf |
+| Stückliste „Weizenvollkorn“ · Pos. 08 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[7] | 9 g / Salz | Entwurf |
+| Stückliste „Weizenvollkorn“ · Pos. 09 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[8] | 50 g / Butter, weich | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-05-sauerteig-toast.md › loaf.basket | kastenform mit deckel, TODO(valentin): größe | TODO(valentin) |
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-05-sauerteig-toast.md › plans.tag.label | An einem Tag | fertig |
 | Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-05-sauerteig-toast.md › plans.tag.duration | ca. 12 h | Entwurf |
@@ -1324,27 +1389,28 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | Allgemein · Tipp · Vorsatz · pdf/[sheet].astro (Tipp = erste Randnotiz des Plans, sonst erste Antwort aus „Was ich gelernt habe“) | tipp: ‹Text› | fertig |
 | Allgemein · Unterschrift · pdf/[sheet].astro | – Valentin, ‹MM/JJ› | fertig |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Code / Titel · pdf/[sheet].astro aus br-01-weizenbrot.md | BR-01 / Weizenbrot | fertig |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Weizenmehl T65 / 350 g | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Weizenmehl T55 / 225 g | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Weizenmehl T65 / 290 g | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Weizenmehl T55 / 285 g | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Wasser / 365 g | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Starter / 120 g | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Salz / 11 g | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-01-weizenbrot.md | 1 laib · gärkorb oval 30 cm / über nacht · ca. 24 h | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-01-weizenbrot.md | vorabend | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-01-weizenbrot.md | starter aus dem kühlschrank nehmen + füttern · 5 min | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-01-weizenbrot.md | starter raus, füttern · 5 min | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-01-weizenbrot.md | morgens | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-01-weizenbrot.md | starter füttern, etwas mehr ansetzen, warten bis verdoppelt · 3–4 h | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-01-weizenbrot.md | mehl + wasser mischen (autolyse) · 45 min | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 4 · pdf/[sheet].astro aus br-01-weizenbrot.md | mittags | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-01-weizenbrot.md | starter + salz einarbeiten · 10 min | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-01-weizenbrot.md | stockgare, 3–4× dehnen + falten, bis +50 % volumen · 4–6 h | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-01-weizenbrot.md | starter füttern, etwas mehr ansetzen, bis verdoppelt · 3–4 h | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 3 · pdf/[sheet].astro aus br-01-weizenbrot.md | mittags | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-01-weizenbrot.md | mehl + wasser mischen (autolyse), noch ohne starter + salz · 45 min | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-01-weizenbrot.md | starter einarbeiten, 30 min ruhen | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-01-weizenbrot.md | salz einarbeiten, 30 min ruhen | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-01-weizenbrot.md | nachmittags | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-01-weizenbrot.md | vorformen, 20 min ruhen, straff formen, in den gärkorb · 40 min | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-01-weizenbrot.md | stockgare, 3–4× falten alle 30 min, bis +50 % (5–6 h ab starter) · 4–5 h | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-01-weizenbrot.md | abends | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-01-weizenbrot.md | abgedeckt in den kühlschrank · 10–14 h | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-01-weizenbrot.md | tag 2 | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-01-weizenbrot.md | topf 50 min bei 250 °C vorheizen · einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-01-weizenbrot.md | mindestens 2 h auskühlen lassen | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-01-weizenbrot.md | vorformen, 20 min ruhen, straff formen, naht oben in den gärkorb · 40 min | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-01-weizenbrot.md | abgedeckt in den kühlschrank · 12–14 h | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 9 · pdf/[sheet].astro aus br-01-weizenbrot.md | tag 2 | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-01-weizenbrot.md | topf 50 min auf 250 °C · kalt stürzen, einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-01-weizenbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-01-weizenbrot.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-01-weizenbrot.md | – Valentin, 12/26 | fertig |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Code / Titel · pdf/[sheet].astro aus br-02-vollkornbrot.md | BR-02 / Vollkornbrot | fertig |
@@ -1374,12 +1440,11 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-02-vollkornbrot.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-02-vollkornbrot.md | – Valentin, 12/26 | fertig |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Code / Titel · pdf/[sheet].astro aus br-03-roggenmischbrot.md | BR-03 / Roggenmischbrot | fertig |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Weizenmehl T65 / 230 g | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Weizenmehl T55 / 230 g | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Roggenvollkornmehl / 115 g | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Wasser / 390 g | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Starter / 120 g | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 06 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Salz / 11 g | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Weizenmehl 550 S-Fit / 460 g | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Roggenvollkornmehl / 115 g | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Wasser / 390 g | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Starter / 120 g | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Salz / 11 g | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 1 laib · gärkorb oval 30 cm / über nacht · ca. 23 h | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | vorabend | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | starter raus, füttern · 5 min | Entwurf |

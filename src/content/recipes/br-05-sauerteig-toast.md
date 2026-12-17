@@ -5,10 +5,15 @@ subtitle: "TODO(valentin): ein Satz"
 order: 5
 loaf: { lengthCm: 25, widthCm: 11, sizePlaceholder: true, basket: "kastenform mit deckel, TODO(valentin): größe", yieldLabel: "1 toastbrot" }  # TODO(valentin): echte Maße der Form (lengthCm/widthCm sind Platzhalter)
 photos: { loaf: /photos/toast.jpg, crumb: /photos/toastscheibe.jpg }
+# Round 5: Hell · Dinkelvollkorn · Weizenvollkorn (incoming/rezepte-sauerteig.md);
+# names are working titles. Whether the two wholegrain versions were baked is
+# not in the source: marked untested, TODO(valentin): bestätigen.
 variants:
   - id: standard
-    label: Standard
-    ingredients:  # Entwurf aus incoming/rezepte-sauerteig.md (Kochstück-Version), TODO(valentin): prüfen
+    label: Hell
+    flours: T55
+    tested: true
+    ingredients:  # Kochstück-Version
       - { amount: 25, unit: g, name: "Weizenmehl T55 (Kochstück)" }
       - { amount: 125, unit: g, name: "Haferdrink (Kochstück)" }
       - { amount: 415, unit: g, name: Weizenmehl T55 }
@@ -19,11 +24,29 @@ variants:
       - { amount: 50, unit: g, name: "Butter, weich" }
   - id: dinkelvollkorn
     label: Dinkelvollkorn
-    ingredients:  # Entwurf aus incoming/rezepte-sauerteig.md (30 % Dinkelvollkorn), TODO(valentin): prüfen
+    flours: T55 + Dinkelvollkorn
+    tested: false
+    note: "Nur 6–8 min kneten. Die Stockgare ist kürzer, eher 2,5–3,5 h."
+    ingredients:  # 30 % Dinkelvollkorn
       - { amount: 25, unit: g, name: "Weizenmehl T55 (Kochstück)" }
       - { amount: 125, unit: g, name: "Haferdrink (Kochstück)" }
       - { amount: 265, unit: g, name: Weizenmehl T55 }
       - { amount: 150, unit: g, name: Dinkelvollkornmehl }
+      - { amount: 140, unit: g, name: Haferdrink }
+      - { amount: 120, unit: g, name: Starter }
+      - { amount: 15, unit: g, name: Zucker }
+      - { amount: 9, unit: g, name: Salz }
+      - { amount: 50, unit: g, name: "Butter, weich" }
+  - id: weizenvollkorn
+    label: Weizenvollkorn
+    flours: T55 + Weizenvollkorn
+    tested: false
+    note: "Gleiche Mengen wie mit Dinkelvollkorn, aber normal 10 min kneten."
+    ingredients:  # "Mit Weizenvollkorn gleiche Mengen, normal 10 Min kneten."
+      - { amount: 25, unit: g, name: "Weizenmehl T55 (Kochstück)" }
+      - { amount: 125, unit: g, name: "Haferdrink (Kochstück)" }
+      - { amount: 265, unit: g, name: Weizenmehl T55 }
+      - { amount: 150, unit: g, name: Weizenvollkornmehl }
       - { amount: 140, unit: g, name: Haferdrink }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 15, unit: g, name: Zucker }

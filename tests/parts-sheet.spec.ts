@@ -42,7 +42,9 @@ test.describe('mobile bar and sheet', () => {
     const bar = page.locator(BAR);
     await expect(bar).toBeVisible();
     await expect(bar).toContainText('Stückliste');
-    const rows = await page.locator('.recipe-aside .parts-list__table tbody tr').count();
+    const rows = await page
+      .locator('.recipe-aside .parts-list__table:not([hidden]) tbody tr')
+      .count();
     await expect(bar).toContainText(rows === 1 ? '1 zutat ' : `${rows} zutaten`);
     await expect(page.locator('.recipe-aside .parts-list')).toBeHidden();
 

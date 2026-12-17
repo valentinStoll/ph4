@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
@@ -85,5 +86,98 @@ test.describe('2. starter page', () => {
     const art = (await page.locator('.starter-page__jar .starter-jar__figure').boundingBox())!;
     const text = (await page.locator('.starter-page__jar .starter-jar__text').boundingBox())!;
     expect(Math.abs(art.y + art.height / 2 - (text.y + text.height / 2))).toBeLessThanOrEqual(4);
+  });
+});
+
+test.describe('3. recipes and flour variants', () => {
+  const variantButtons = (page: Page) =>
+    page.locator('.recipe-toggles [data-recipe-option="variant"]');
+  const visibleRows = (page: Page) =>
+    page
+      .locator('.recipe-aside .parts-list__table:not([hidden]) .parts-list__amount')
+      .allTextContents();
+
+  test('BR-01 uses the source amounts and names its variants with the flours', async ({ page }) => {
+    await open(page, 'rezepte/br-01-weizenbrot/');
+    await expect(variantButtons(page).locator('.recipe-toggles__name')).toHaveText([
+      'Malzig',
+      'Mild',
+      'Herzhaft',
+    ]);
+    await expect(variantButtons(page).locator('.recipe-toggles__flours')).toHaveText([
+      'T65 + T55',
+      '550 S-Fit',
+      '550 S-Fit + 1050',
+    ]);
+    const rows = await page
+      .locator('.parts-list__table[data-variant="malzig"]')
+      .first()
+      .locator('.parts-list__amount')
+      .allTextContents();
+    expect(rows.slice(0, 3)).toEqual(['290 g', '285 g', '365 g']);
+    // Tested default: no "noch nicht gebacken" line.
+    await expect(page.locator('.recipe-variant-info [data-variant]:visible')).toHaveCount(0);
+    await expect(page.locator('.recipe-toggles__overview')).toHaveAttribute(
+      'href',
+      `${basePath()}#mehl-uebersicht`,
+    );
+  });
+
+  test('an untested variant shows the tag, its note and the base photo with "foto folgt"', async ({
+    page,
+  }) => {
+    await open(page, 'rezepte/br-01-weizenbrot/');
+    await variantButtons(page).filter({ hasText: 'Mild' }).click();
+    const info = page.locator('.recipe-variant-info [data-variant="mild"]');
+    await expect(info).toBeVisible();
+    await expect(info).toContainText('noch nicht gebacken');
+    await expect(page.locator('.recipe-hero__photo-note:visible')).toHaveText('foto folgt');
+    await expect(page.locator('img[data-variant-fallback]')).toBeVisible();
+    await expect(page.locator('[data-pdf-link]').first()).toHaveAttribute(
+      'href',
+      new RegExp('br-01-weizenbrot-mild\\.pdf$'),
+    );
+  });
+
+  test('BR-02 has two axes that pick one of four amount sets', async ({ page }) => {
+    await open(page, 'rezepte/br-02-vollkornbrot/');
+    const axis = (id: string) => page.locator(`.recipe-toggles [data-axis="${id}"]`);
+    await expect(axis('basis')).toHaveCount(2);
+    await expect(axis('vollkorn')).toHaveCount(2);
+    const seen = new Set<string>();
+    for (const basis of ['mild', 'herzhaft'])
+      for (const vollkorn of ['weizen', 'weizen-dinkel']) {
+        await axis('basis')
+          .and(page.locator(`[data-value="${basis}"]`))
+          .click();
+        await axis('vollkorn')
+          .and(page.locator(`[data-value="${vollkorn}"]`))
+          .click();
+        seen.add((await visibleRows(page)).join('|'));
+      }
+    expect(seen.size).toBe(4);
+  });
+
+  test('BR-03 and BR-05 offer the listed variants', async ({ page }) => {
+    await open(page, 'rezepte/br-03-roggenmischbrot/');
+    await expect(variantButtons(page).locator('.recipe-toggles__name')).toHaveText([
+      'Mild',
+      'Herzhaft',
+    ]);
+    await open(page, 'rezepte/br-05-sauerteig-toast/');
+    await expect(variantButtons(page).locator('.recipe-toggles__name')).toHaveText([
+      'Hell',
+      'Dinkelvollkorn',
+      'Weizenvollkorn',
+    ]);
+  });
+
+  test('every recipe bakes without lid at 220 °C', ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
+    for (const file of readdirSync('src/content/recipes').filter((name) => name.endsWith('.md'))) {
+      const source = readFileSync(`src/content/recipes/${file}`, 'utf8');
+      for (const match of source.matchAll(/ohne Deckel (?:bei|auf) (\d+) °C/g))
+        expect(match[1], file).toBe('220');
+    }
   });
 });

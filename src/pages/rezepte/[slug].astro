@@ -70,6 +70,16 @@ const partsSheetMode = PARTS_LIST_MOBILE_MODE === 'sheet';
 const pdfFile = `${pdfSheetName(slug, defaultPlan.id, 1, defaultPlan.id)}.pdf`;
 const pdfHref = withBase(`/pdf/${pdfFile}`);
 const pdfPreviewSrc = withBase(`/pdf/${pdfPreviewName(slug)}`);
+// Round 5: variants with their own loaf photo; the others show the recipe
+// photo, with a small "foto folgt" note for every variant but the first.
+const variantsWithPhoto = recipe.variants.filter((variant) => variant.photo);
+const variantsOnBasePhoto = recipe.variants
+  .filter((variant) => !variant.photo)
+  .map((variant) => variant.id);
+const variantAxesData = recipe.variantAxes
+  ? JSON.stringify(Object.fromEntries(recipe.variants.map((v) => [v.id, v.axes ?? {}])))
+  : undefined;
+const overviewHref = withBase('/#mehl-uebersicht');
 const pdfLinkData = {
   'data-pdf-link': true,
   'data-pdf-dir': withBase('/pdf/'),
@@ -85,6 +95,7 @@ const pdfLinkData = {
     data-recipe
     data-active-variant={defaultVariant.id}
     data-active-plan={defaultPlan.id}
+    data-variant-axes={variantAxesData}
     data-parts-sheet={partsSheetMode ? 'on' : undefined}
   >
     <PageHero
@@ -102,8 +113,25 @@ const pdfLinkData = {
         {!recipe.published && <DraftTag class="recipe-hero__draft" />}
       </Fragment>
       <figure slot="visual" class="recipe-hero__photo">
+        {variantsWithPhoto.map((variant) => (
+          <Picture
+            src={resolvePhoto(variant.photo!)}
+            formats={['avif', 'webp']}
+            widths={[480, 720, 960, 1440]}
+            sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), min(56vw, 740px)"
+            width={960}
+            height={720}
+            alt={`${recipe.title}, ${variant.label}`}
+            loading="lazy"
+            class="recipe-hero__img"
+            data-variant={variant.id}
+            hidden={variant.id !== defaultVariant.id}
+          />
+        ))}
         {recipe.photos ? (
           <Picture
+            data-variant-fallback={variantsOnBasePhoto.join(' ')}
+            hidden={!variantsOnBasePhoto.includes(defaultVariant.id)}
             src={resolvePhoto(recipe.photos.loaf)}
             formats={['avif', 'webp']}
             widths={[480, 720, 960, 1440]}
@@ -118,6 +146,15 @@ const pdfLinkData = {
         ) : (
           <PhotoPlaceholder class="recipe-hero__img" />
         )}
+        {recipe.photos &&
+          recipe.variants.slice(1).map(
+            (variant) =>
+              !variant.photo && (
+                <span class="recipe-hero__photo-note" data-variant={variant.id} hidden>
+                  foto folgt
+                </span>
+              ),
+          )}
         <DimensionLine
           label={dimensionLabel}
           srLabel={dimensionSrLabel}
@@ -127,7 +164,27 @@ const pdfLinkData = {
       </figure>
     </PageHero>
 
-    <RecipeToggles variants={recipe.variants} plans={recipe.plans} />
+    <RecipeToggles
+      variants={recipe.variants}
+      plans={recipe.plans}
+      variantAxes={recipe.variantAxes}
+      overviewHref={overviewHref}
+    />
+    {recipe.variants.length > 1 && (
+      <div class="recipe-variant-info" data-recipe-controls hidden>
+        {recipe.variants.map(
+          (variant) =>
+            (!variant.tested || variant.note) && (
+              <p data-variant={variant.id} hidden={variant.id !== defaultVariant.id}>
+                {!variant.tested && (
+                  <DraftTag label="noch nicht gebacken" class="recipe-variant-info__tag" />
+                )}
+                {variant.note && <span class="recipe-variant-info__note">{variant.note}</span>}
+              </p>
+            ),
+        )}
+      </div>
+    )}
 
     <div class="recipe-body">
       <aside class="recipe-aside" aria-label="Stückliste und Schriftfeld">
@@ -270,6 +327,48 @@ const pdfLinkData = {
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+  }
+
+  .recipe-hero__photo :global(.recipe-hero__img[hidden]) {
+    display: none;
+  }
+
+  /* Round 5: a variant without its own photo shows the recipe photo with a
+   * small note, like the "detail" label of the crumb frame. */
+  .recipe-hero__photo-note {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 8px;
+    background: var(--paper);
+    border: var(--rule) solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .recipe-hero__photo-note[hidden] {
+    display: none;
+  }
+
+  /* Active variant: "noch nicht gebacken" tag and its particulars. */
+  .recipe-variant-info {
+    padding: 12px 0 0;
+  }
+
+  .recipe-variant-info[hidden],
+  .recipe-variant-info p[hidden] {
+    display: none;
+  }
+
+  .recipe-variant-info p {
+    max-width: 80ch;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .recipe-variant-info :global(.recipe-variant-info__tag) {
+    margin: 0 10px 0 0;
   }
 
   /* Body: sticky aside 4/12, work plan 8/12 (Final-Rezept, gap 56px). */

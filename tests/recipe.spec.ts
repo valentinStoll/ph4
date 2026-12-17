@@ -130,10 +130,10 @@ test.describe('BR-01', () => {
 
     const workPlan = page.locator('.work-plan__table:not([hidden])');
     await expect(workPlan.locator('.work-plan__number').first()).toHaveText('010');
-    // Mittags has two consecutive steps: one row header spanning both.
+    // Mittags has three consecutive steps: one row header spanning all.
     await expect(workPlan.locator('.work-plan__phase', { hasText: /^Mittags$/ })).toHaveAttribute(
       'rowspan',
-      '2',
+      '3',
     );
     // Margin notes (B-065, B-084): salt on step 040, tape tip on the Stockgare step, doneness on the bake step.
     await expect(workPlan.locator('.work-plan__note')).toHaveCount(3);
@@ -155,12 +155,12 @@ test.describe('BR-01', () => {
     await oneDay.click();
     await expect(oneDay).toHaveAttribute('aria-pressed', 'true');
     await expect(overnight).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText('ca. 13 h');
+    await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText('ca. 12 h');
     await expect(page.locator('.work-plan__table[data-plan="tag"]')).toBeVisible();
     await expect(page.locator('.work-plan__table[data-plan="nacht"]')).toBeHidden();
     await expect(page.locator('[data-schedule][data-plan="tag"]')).toBeVisible();
     await expect(page.locator('[data-schedule][data-plan="nacht"]')).toBeHidden();
-    await expect(page.locator('.title-block')).toContainText('ca. 13 h');
+    await expect(page.locator('.title-block')).toContainText('ca. 12 h');
     // Amounts do not depend on the plan.
     const [ingredients] = [...ingredientsByVariant(BR01).values()];
     expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, 1)));
@@ -215,13 +215,13 @@ test.describe('BR-01', () => {
         basketText,
       );
     }
-    // Spot checks of the half-up rounding: 365 × 0.5 = 182.5 → 183, 225 × 1.5 = 337.5 → 338.
+    // Spot checks of the half-up rounding: 365 × 0.5 = 182.5 → 183, 285 × 1.5 = 427.5 → 428.
     await page.getByRole('button', { name: '0,5×', exact: true }).click();
     expect(await visibleAmounts(page)).toContain('183 g');
     // Small amounts keep half grams: salt 11 g × 0.5 = 5.5 g.
     expect(await visibleAmounts(page)).toContain('5,5 g');
     await page.getByRole('button', { name: '1,5×', exact: true }).click();
-    expect(await visibleAmounts(page)).toContain('338 g');
+    expect(await visibleAmounts(page)).toContain('428 g');
     await expect(page.locator('.work-plan__table:not([hidden]) [data-factor-hint]')).toContainText(
       'länger',
     );
@@ -268,7 +268,7 @@ test('BR-05: flour toggle swaps the parts list and keeps the scale factor', asyn
   await markWindow(page);
   const variants = ingredientsByVariant(BR05);
   const [standard, wholegrain] = [...variants.values()];
-  expect(variants.size).toBe(2);
+  expect(variants.size).toBe(3);
 
   await page.getByRole('button', { name: 'andere menge' }).click();
   await page.getByRole('button', { name: '1,5×', exact: true }).click();
@@ -284,7 +284,7 @@ test('BR-05: flour toggle swaps the parts list and keeps the scale factor', asyn
     wholegrain.map((i) => i.name),
   );
 
-  await page.getByRole('button', { name: 'Standard' }).click();
+  await page.getByRole('button', { name: /^Hell/ }).click();
   expect(await visibleAmounts(page)).toEqual(standard.map((i) => expectedAmount(i, 1.5)));
   await expectSameDocument(page, url);
 });

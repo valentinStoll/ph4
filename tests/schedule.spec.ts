@@ -88,7 +88,7 @@ for (const planId of PLANS) {
     const mobile = await isMobile(page);
     const labels = await visibleBoxes(root.locator('.schedule__clock-label'));
     await expect(root.locator('.schedule__clock-label:visible').first()).toHaveText(
-      planId === 'nacht' ? '21:00' : '07:00',
+      planId === 'nacht' ? '21:00' : '09:30',
     );
     const centre = (box: Box) => (mobile ? box.y + box.height / 2 : box.x + box.width / 2);
     for (const label of labels.slice(1)) {

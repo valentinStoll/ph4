@@ -39,6 +39,17 @@ interface RecipeState {
   variant: string;
   plan: string;
   factor: number;
+  /** Two-row variant toggle (round 5): selected option per axis. */
+  axes: Record<string, string>;
+}
+
+/** Variant id → its option per axis (`data-variant-axes`, JSON). */
+function readVariantAxes(root: HTMLElement): Record<string, Record<string, string>> {
+  try {
+    return JSON.parse(root.dataset.variantAxes ?? '{}');
+  } catch {
+    return {};
+  }
 }
 
 function isRecipeOption(value: string | undefined): value is RecipeOption {
@@ -48,6 +59,10 @@ function isRecipeOption(value: string | undefined): value is RecipeOption {
 function renderRecipeState(root: HTMLElement, state: RecipeState) {
   root.querySelectorAll<HTMLElement>('[data-variant]').forEach((element) => {
     element.hidden = element.dataset.variant !== state.variant;
+  });
+  // The recipe photo stands in for every variant without its own photo.
+  root.querySelectorAll<HTMLElement>('[data-variant-fallback]').forEach((element) => {
+    element.hidden = !(element.dataset.variantFallback ?? '').split(' ').includes(state.variant);
   });
   root.querySelectorAll<HTMLElement>('[data-plan]').forEach((element) => {
     element.hidden = element.dataset.plan !== state.plan;
@@ -97,6 +112,10 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
   root.querySelectorAll<HTMLElement>('[data-parts-count]').forEach((element) => {
     element.textContent = formatIngredientCount(activeRows?.length ?? 0);
   });
+  root.querySelectorAll<HTMLButtonElement>('[data-recipe-option="axis"]').forEach((button) => {
+    const axis = button.dataset.axis ?? '';
+    button.setAttribute('aria-pressed', String(state.axes[axis] === button.dataset.value));
+  });
   root.querySelectorAll<HTMLButtonElement>('[data-recipe-option]').forEach((button) => {
     const option = button.dataset.recipeOption;
     if (!isRecipeOption(option)) return;
@@ -109,16 +128,28 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
 
 /** Binds one recipe page root; returns the cleanup for onEachPageLoad. */
 export function initRecipeControls(root: HTMLElement): PageInitCleanup {
+  const variantAxes = readVariantAxes(root);
+  const initialVariant = root.dataset.activeVariant ?? '';
   const state: RecipeState = {
-    variant: root.dataset.activeVariant ?? '',
+    variant: initialVariant,
     plan: root.dataset.activePlan ?? '',
     factor: 1,
+    axes: { ...(variantAxes[initialVariant] ?? {}) },
   };
 
   const onClick = (event: MouseEvent) => {
     const target = event.target as Element;
     const optionButton = target.closest<HTMLButtonElement>('[data-recipe-option]');
     const option = optionButton?.dataset.recipeOption;
+    if (optionButton && option === 'axis' && optionButton.dataset.axis) {
+      state.axes[optionButton.dataset.axis] = optionButton.dataset.value ?? '';
+      const match = Object.entries(variantAxes).find(([, axes]) =>
+        Object.entries(state.axes).every(([axis, value]) => axes[axis] === value),
+      );
+      if (match) state.variant = match[0];
+      renderRecipeState(root, state);
+      return;
+    }
     if (optionButton && isRecipeOption(option) && optionButton.dataset.value) {
       if (option === 'factor') state.factor = Number(optionButton.dataset.value);
       else state[option] = optionButton.dataset.value;

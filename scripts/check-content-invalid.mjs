@@ -18,8 +18,8 @@ const CASES = [
   { name: 'invalid code', find: /^code: BR-01$/m, replace: 'code: X1', expect: 'code' },
   {
     name: 'overlapping schedule segments',
-    find: '{ from: 13, to: 14, kind: dough',
-    replace: '{ from: 12, to: 14, kind: dough',
+    find: '{ from: 16, to: 16.75, kind: dough',
+    replace: '{ from: 15, to: 16.75, kind: dough',
     expect: 'must not overlap',
   },
   {

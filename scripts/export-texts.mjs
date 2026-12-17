@@ -102,6 +102,16 @@ row('Fußzeile · Link 1 · Footer.astro', 'impressum', F);
 row('Fußzeile · Link 2 · Footer.astro', 'datenschutz', F);
 row('Fußzeile · Link 3 · Footer.astro', 'github', F);
 row('Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro', 'foto folgt', F);
+row(
+  'Rezept · Link neben dem Mehl-Umschalter · RecipeToggles.astro',
+  'welches mehl ergibt welches brot?',
+  F,
+);
+row(
+  'Rezept-Foto · Hinweis bei Mehl-Varianten ohne eigenes Foto · rezepte/[slug].astro',
+  'foto folgt',
+  F,
+);
 row('Fragen · Markierung · Tag.astro (Inhalt aus den Fragen)', 'ging schief', F);
 row('Fragen · Markierung · Tag.astro (Inhalt aus den Fragen)', 'abkürzung', F);
 row('Fragen · Aufklapp-Zeichen · FaqItem.astro', '+', F);
@@ -577,15 +587,40 @@ for (const { file, slug, data } of recipes) {
       E,
     );
   }
-  if (data.variants.length > 1)
-    data.variants.forEach((v, i) =>
-      row(
-        `Umschalter mehl · Option ${i + 1} · ${file} › variants[${i}].label`,
-        v.label,
-        st(v.label),
+  if (data.variantAxes)
+    data.variantAxes.forEach((axis) =>
+      axis.options.forEach((o, i) =>
+        row(
+          `Umschalter mehl „${axis.label}“ · Option ${i + 1} (Name / Mehle, Name ist Arbeitstitel) · ${file} › variantAxes.${axis.id}.options[${i}]`,
+          `${o.label} / ${o.flours}`,
+          E,
+        ),
       ),
     );
-  else
+  else if (data.variants.length > 1)
+    data.variants.forEach((v, i) =>
+      row(
+        `Umschalter mehl · Option ${i + 1} (Name${v.flours ? ' / Mehle' : ''}, Name ist Arbeitstitel) · ${file} › variants[${i}].label${v.flours ? ', flours' : ''}`,
+        v.flours ? `${v.label} / ${v.flours}` : v.label,
+        v.flours ? E : st(v.label),
+      ),
+    );
+  if (data.variants.length > 1)
+    data.variants.forEach((v, i) => {
+      if (v.tested === false)
+        row(
+          `Mehl-Variante „${v.label}“ · Marke unter dem Umschalter · rezepte/[slug].astro`,
+          'noch nicht gebacken',
+          F,
+        );
+      if (v.note)
+        row(
+          `Mehl-Variante „${v.label}“ · Hinweis unter dem Umschalter · ${file} › variants[${i}].note`,
+          v.note,
+          st(v.note),
+        );
+    });
+  if (data.variants.length === 1)
     row(
       `Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · ${file} › variants[0].label`,
       data.variants[0].label,

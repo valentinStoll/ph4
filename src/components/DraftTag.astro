@@ -5,13 +5,15 @@
  * production build never contains such a recipe.
  */
 interface Props {
+  /** Round 5: the same marker says "noch nicht gebacken" on untested variants. */
+  label?: string;
   class?: string;
 }
 
-const { class: extraClass } = Astro.props;
+const { label = 'entwurf', class: extraClass } = Astro.props;
 ---
 
-<span class:list={['draft-tag', extraClass]}>entwurf</span>
+<span class:list={['draft-tag', extraClass]}>{label}</span>
 
 <style>
   .draft-tag {

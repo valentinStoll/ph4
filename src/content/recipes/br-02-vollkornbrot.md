@@ -5,14 +5,69 @@ subtitle: "TODO(valentin): ein Satz"
 order: 2
 loaf: { lengthCm: 28, widthCm: 19, sizePlaceholder: true, basket: "gärkorb oval 30 cm" }  # TODO(valentin): echte Maße
 photos: { loaf: /photos/oval.jpg, crumb: /photos/krume.jpg }
+# Round 5: four amount sets from incoming/rezept-varianten.md on a two-row
+# toggle (Basis × Vollkorn). Names are working titles (labels), easy to rename.
+variantAxes:
+  - id: basis
+    label: basis
+    options:
+      - { id: mild, label: Mild, flours: "T65 + T55 oder 550" }
+      - { id: herzhaft, label: Herzhaft, flours: "1050" }
+  - id: vollkorn
+    label: vollkorn
+    options:
+      - { id: weizen, label: Weizen, flours: Weizenvollkorn }
+      - { id: weizen-dinkel, label: Weizen + Dinkel, flours: "Weizen- + Dinkelvollkorn" }
 variants:
   - id: standard
-    label: Standard
-    ingredients:  # Entwurf aus incoming/rezepte-sauerteig.md (ca. 50 % Vollkorn), TODO(valentin): prüfen
+    label: Herzhaft · Weizen + Dinkel
+    flours: "1050, Weizen- + Dinkelvollkorn"
+    tested: true
+    axes: { basis: herzhaft, vollkorn: weizen-dinkel }
+    ingredients:  # incoming/rezept-varianten.md Variante 6 (= Basis, gebacken 14.12.)
       - { amount: 285, unit: g, name: "Weizenmehl 1050 (oder T65)" }
       - { amount: 160, unit: g, name: Weizenvollkornmehl }
       - { amount: 130, unit: g, name: Dinkelvollkornmehl }
       - { amount: 400, unit: g, name: Wasser }
+      - { amount: 120, unit: g, name: Starter }
+      - { amount: 11, unit: g, name: Salz }
+  - id: herzhaft-weizen
+    label: Herzhaft · Weizen
+    flours: "1050, Weizenvollkorn"
+    tested: false
+    axes: { basis: herzhaft, vollkorn: weizen }
+    note: "5 g mehr Wasser als die Basis, weil Weizenvollkorn etwas mehr bindet als Dinkelvollkorn. 3–4 normale Faltrunden."
+    ingredients:  # Variante 5
+      - { amount: 285, unit: g, name: Weizenmehl Type 1050 }
+      - { amount: 290, unit: g, name: Weizenvollkornmehl }
+      - { amount: 405, unit: g, name: Wasser }
+      - { amount: 120, unit: g, name: Starter }
+      - { amount: 11, unit: g, name: Salz }
+  - id: mild-weizen-dinkel
+    label: Mild · Weizen + Dinkel
+    flours: "T65 + T55 (oder 550), Weizen- + Dinkelvollkorn"
+    tested: false
+    axes: { basis: mild, vollkorn: weizen-dinkel }
+    note: "10 g weniger Wasser als die Basis, weil T65 und T55 weniger binden als 1050. Weiterhin nur 3 sanfte Faltrunden wegen des Dinkels. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge."
+    ingredients:  # Variante 4
+      - { amount: 175, unit: g, name: Weizenmehl T65 }
+      - { amount: 110, unit: g, name: Weizenmehl T55 }
+      - { amount: 160, unit: g, name: Weizenvollkornmehl }
+      - { amount: 130, unit: g, name: Dinkelvollkornmehl }
+      - { amount: 390, unit: g, name: Wasser }
+      - { amount: 120, unit: g, name: Starter }
+      - { amount: 11, unit: g, name: Salz }
+  - id: mild-weizen
+    label: Mild · Weizen
+    flours: "T65 + T55 (oder 550), Weizenvollkorn"
+    tested: false
+    axes: { basis: mild, vollkorn: weizen }
+    note: "3–4 normale Faltrunden, ohne Dinkel reißt der Teig weniger. Stockgare und Backzeit wie die Basis. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge."
+    ingredients:  # Variante 3
+      - { amount: 175, unit: g, name: Weizenmehl T65 }
+      - { amount: 110, unit: g, name: Weizenmehl T55 }
+      - { amount: 290, unit: g, name: Weizenvollkornmehl }
+      - { amount: 395, unit: g, name: Wasser }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
 plans:  # Entwurf aus incoming/rezepte-sauerteig.md (Grundablauf Laib), pdf lines: TODO(valentin): prüfen

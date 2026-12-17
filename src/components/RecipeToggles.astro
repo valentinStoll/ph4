@@ -12,47 +12,93 @@
 interface ToggleOption {
   id: string;
   label: string;
+  /** Small second line on the button (round 5: the variant's flours). */
+  flours?: string;
+}
+
+interface VariantAxis {
+  id: string;
+  label: string;
+  options: ToggleOption[];
 }
 
 interface Props {
-  variants: ToggleOption[];
+  variants: (ToggleOption & { axes?: Record<string, string> })[];
   plans: ToggleOption[];
+  /** Two-row variant toggle (BR-02): one group per axis instead of one "mehl" group. */
+  variantAxes?: VariantAxis[];
+  /** Id of the overview section on the home page (round 5, block 4). */
+  overviewHref?: string;
 }
 
-const { variants, plans } = Astro.props;
+const { variants, plans, variantAxes, overviewHref } = Astro.props;
+const defaultAxes = variants[0]?.axes ?? {};
 
-const groups = [
-  { option: 'variant', label: 'mehl', options: variants },
-  { option: 'plan', label: 'plan', options: plans },
+type Group = {
+  option: 'variant' | 'plan' | 'axis';
+  key: string;
+  label: string;
+  options: ToggleOption[];
+  axis?: string;
+};
+
+const variantGroups: Group[] = variantAxes
+  ? variantAxes.map((axis) => ({
+      option: 'axis' as const,
+      key: `axis-${axis.id}`,
+      label: axis.label,
+      options: axis.options,
+      axis: axis.id,
+    }))
+  : [{ option: 'variant' as const, key: 'variant', label: 'mehl', options: variants }];
+
+const groups: Group[] = [
+  ...variantGroups,
+  { option: 'plan' as const, key: 'plan', label: 'plan', options: plans },
 ].filter((group) => group.options.length > 1);
+const hasVariantToggle = variants.length > 1;
 ---
 
 {groups.length > 0 && (
   <div class="recipe-toggles" data-recipe-controls hidden>
     {groups.map((group) => (
       <div class="recipe-toggles__group">
-        <span id={`toggle-${group.option}-label`} class="recipe-toggles__label">
+        <span id={`toggle-${group.key}-label`} class="recipe-toggles__label">
           {group.label}
         </span>
         <div
           class="recipe-toggles__segments"
           role="group"
-          aria-labelledby={`toggle-${group.option}-label`}
+          aria-labelledby={`toggle-${group.key}-label`}
         >
           {group.options.map((option, index) => (
             <button
               type="button"
-              class="recipe-toggles__button"
+              class:list={[
+                'recipe-toggles__button',
+                option.flours && 'recipe-toggles__button--flours',
+              ]}
               data-recipe-option={group.option}
+              data-axis={group.axis}
               data-value={option.id}
-              aria-pressed={index === 0 ? 'true' : 'false'}
+              aria-pressed={
+                (group.axis ? defaultAxes[group.axis] === option.id : index === 0)
+                  ? 'true'
+                  : 'false'
+              }
             >
-              {option.label}
+              <span class="recipe-toggles__name">{option.label}</span>
+              {option.flours && <span class="recipe-toggles__flours">{option.flours}</span>}
             </button>
           ))}
         </div>
       </div>
     ))}
+    {hasVariantToggle && overviewHref && (
+      <a class="recipe-toggles__overview" href={overviewHref}>
+        welches mehl ergibt welches brot?
+      </a>
+    )}
   </div>
 )}
 
@@ -103,6 +149,35 @@ const groups = [
       color var(--dur-fast);
   }
 
+  /* Round 5: variant name with its flours small below it. */
+  .recipe-toggles__button--flours {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 3px;
+    height: auto;
+    min-height: 52px;
+    padding: 6px 14px;
+    text-align: left;
+  }
+
+  .recipe-toggles__flours {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 1.2;
+    text-transform: none;
+    white-space: normal;
+  }
+
+  .recipe-toggles__overview {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
   .recipe-toggles__button + .recipe-toggles__button {
     border-left: var(--rule) solid var(--ink);
   }
@@ -147,6 +222,12 @@ const groups = [
       height: 44px;
       padding: 0 12px;
       font-size: 17px;
+    }
+
+    .recipe-toggles__button--flours {
+      height: auto;
+      min-height: 52px;
+      padding: 6px 10px;
     }
   }
 </style>

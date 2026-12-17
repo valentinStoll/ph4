@@ -50,7 +50,7 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "ScreenRecording_09-27-2026 19-31-08_1.mov".
 - [x] 1. Home intro: Valentin's lead, second paragraph, CTA lead and wordmark note, verbatim (src/content/site.ts › HOME_INTRO). 1512×860: wordmark ends y 409, lead starts 436, CTA ends 826, loaf ends 826. Shots .shots/final/b1-home-1512.jpg, -390.jpg.
 - [x] 2. Starter page: Valentin's subtitle and section texts verbatim; no intro beside the jar (stage rows centred next to it); stage 2 "3–4 h / verdoppelt, jetzt backen" with the note "im winter eher 4–6 h"; Fütterung rows incl. Lagerung (same PartsList as the recipe Stückliste); notes at "Temperatur und Zeit" and at "Roggenanteil"; heading "Weizen auf Roggen umstellen"; Merkhilfe table (PartsList feed with three columns); jar photo re-cropped around the opening. Shots .shots/final/b2-starter-1512.jpg, -390.jpg.
-- [ ] 3. Recipes from rezepte-sauerteig.md + rezept-varianten.md
+- [x] 3. Recipes from rezepte-sauerteig.md + rezept-varianten.md: BR-01 now 290 g T65 + 285 g T55 + 365 g Wasser with the source plans (overnight ca. 24 h from 21:00, same day ca. 12 h from 09:30); flour toggles with a working-title name and the flours small below it (one `label` field per variant, BR-02 per axis option); BR-02 two rows (Basis × Vollkorn, four amount sets); BR-03 Mild / Herzhaft; BR-05 Hell / Dinkelvollkorn / Weizenvollkorn; untested variants show "noch nicht gebacken" and their note under the toggles; variants without their own photo (`variants[].photo`) show the base photo with "foto folgt"; link "welches mehl ergibt welches brot?" to /#mehl-uebersicht; one PDF per variant × plan × factor. Shots .shots/final/b3-*.
 - [ ] 4. Flour overview on home
 - [ ] 5. FAQ
 - [ ] 6. Media
@@ -58,6 +58,12 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [ ] 8. Leftovers
 
 Assumptions (round 5):
+- Block 3: preheat stays 50 min (Valentin's round-4 rule) although the source files say 45 min. Question: 45 or 50?
+- Block 3: tested = only the variants the source calls the base (BR-01 Malzig, BR-02 Herzhaft · Weizen + Dinkel, BR-05 Hell). BR-03 has no tested base in the files any more (the old 20 % version used T65); both Mild and Herzhaft are marked "noch nicht gebacken". Question: which ones have you actually baked?
+- Block 3: the "noch nicht gebacken" tag sits in a small info line under the toggles (with the variant's note), not inside the button, so the buttons stay name + flours only.
+- Block 3: BR-03 "Roggen 10 %" variant removed (not in the source files). BR-04 Saatenbrot only at normal size (the size factors stay the generic andere menge, no second loaf size).
+- Block 3: all lid-off bake temperatures are 220 °C (checked by tests/round5.spec.ts).
+- Block 3: BR-01 FAQ and margin notes kept; the variant notes are Valentin's lines from rezept-varianten.md, colons rewritten as plain sentences.
 - Block 2: Merkhilfe 1:3:3 peak "6–8 h" is not in incoming/rezepte-sauerteig.md (it has 1:2:2 → 5–6 h and 1:5:5 → 10–12 h); interpolated from that logic and shown with "TODO(valentin): bestätigen".
 - Block 2: the "Wann ich füttere" draft section is replaced by the Merkhilfe (same content as a table); the old "Roggen auf Weizen umstellen" draft is replaced by Valentin's "Weizen auf Roggen umstellen".
 - Block 2: Fütterung box: it already was the recipe Stückliste component (black bar, mm paper, numbered rows); kept the label-then-value order (a mono value before the label, as in the ingredient rows, would read "1:1:1 Verhältnis"). Lagerung added as row 04.

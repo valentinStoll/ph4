@@ -155,8 +155,10 @@ test.describe('B-092: PDF lines are never cut, the tip is one line', () => {
     for (const part of ['salz', '20 g hanfsamen', 'quellstück', 'einarbeiten']) {
       expect(seeds).toContain(part);
     }
-    expect(line('br-01-weizenbrot', 'vorformen')).toContain('straff formen, in den gärkorb');
-    expect(line('br-01-weizenbrot', 'starter aus dem kühlschrank')).toContain('füttern');
+    expect(line('br-01-weizenbrot', 'vorformen')).toContain(
+      'straff formen, naht oben in den gärkorb',
+    );
+    expect(line('br-01-weizenbrot', 'starter raus')).toContain('füttern');
   });
 
   test('pickTip takes the first note or answer that fits one line, else the placeholder', () => {

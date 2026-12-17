@@ -24,7 +24,13 @@ function recipeOptions(slug: string) {
   const html = readFileSync(`dist/rezepte/${slug}/index.html`, 'utf8');
   const defaultPlan = html.match(/data-pdf-default-plan="([^"]+)"/)![1];
   const defaultVariant = html.match(/data-pdf-default-variant="([^"]+)"/)![1];
-  const variants = unique([...html.matchAll(/\sdata-variant="([^"]+)"/g)].map((match) => match[1]));
+  // Variant order follows the parts-list tables (photo notes and info lines
+  // also carry data-variant, but only for some variants).
+  const variants = unique(
+    [...html.matchAll(/class="parts-list__table" data-variant="([^"]+)"/g)].map(
+      (match) => match[1],
+    ),
+  );
   const plans = unique([...html.matchAll(/\sdata-plan="([^"]+)"/g)].map((match) => match[1]));
   const factors = unique(
     [...html.matchAll(/data-recipe-option="factor"[^>]*data-value="([^"]+)"/g)].map(

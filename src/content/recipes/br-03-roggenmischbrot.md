@@ -5,23 +5,29 @@ subtitle: "TODO(valentin): ein Satz"
 order: 3
 loaf: { lengthCm: 30, widthCm: 20, sizePlaceholder: true, basket: "gärkorb oval 30 cm" }  # TODO(valentin): echte Maße
 # photos: TODO(valentin): loaf + crumb photo in src/assets/photos, then set published: true
+# Round 5: Mild (550 S-Fit) and Herzhaft (1050) from incoming/rezept-varianten.md
+# (Varianten 7 and 8); the 10 % rye variant is gone. Names are working titles.
 variants:
-  - id: roggen-20
-    label: Roggen 20 %
-    ingredients:  # Entwurf aus incoming/rezepte-sauerteig.md, ca. 74 % Hydration (klebriger als Weizenbrot)
-      - { amount: 230, unit: g, name: Weizenmehl T65 }
-      - { amount: 230, unit: g, name: Weizenmehl T55 }
+  - id: mild
+    label: Mild
+    flours: 550 S-Fit
+    tested: false
+    note: "Geht auch mit 230 g Weizenmehl T65 und 230 g Weizenmehl T55, gleiche Wassermenge."
+    ingredients:  # Variante 7
+      - { amount: 460, unit: g, name: Weizenmehl 550 S-Fit }
       - { amount: 115, unit: g, name: Roggenvollkornmehl }
       - { amount: 390, unit: g, name: Wasser }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
-  - id: roggen-10
-    label: Roggen 10 %
-    ingredients:  # Entwurf aus incoming/rezepte-sauerteig.md (Variante mit 10 % Roggen)
-      - { amount: 260, unit: g, name: Weizenmehl T65 }
-      - { amount: 255, unit: g, name: Weizenmehl T55 }
-      - { amount: 60, unit: g, name: Roggenvollkornmehl }
-      - { amount: 375, unit: g, name: Wasser }
+  - id: herzhaft
+    label: Herzhaft
+    flours: "1050"
+    tested: false
+    note: "10 g mehr Wasser, weil das 1050 mehr bindet. Stockgare eher 4–4,5 h, 1050 und Roggen gären zusammen schneller. Früh die Fingerprobe machen."
+    ingredients:  # Variante 8
+      - { amount: 460, unit: g, name: Weizenmehl Type 1050 }
+      - { amount: 115, unit: g, name: Roggenvollkornmehl }
+      - { amount: 400, unit: g, name: Wasser }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
 plans:  # Entwurf aus incoming/rezepte-sauerteig.md (Grundablauf Laib), pdf lines: TODO(valentin): prüfen
