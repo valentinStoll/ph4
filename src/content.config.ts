@@ -200,7 +200,11 @@ const starterSchema = z.object({
   title: z.string().min(1),
   subtitle: z.string().min(1),
   flour: z.string().min(1),
-  feeding: z.object({ ratio: z.string().min(1), schedule: z.string().min(1) }),
+  feeding: z.object({
+    ratio: z.string().min(1),
+    schedule: z.string().min(1),
+    storage: z.string().min(1).optional(),
+  }),
   // Stages of the jar after a feed, in order: fed, doubled, falling
   // (StarterJar rows; the jar animation has exactly these three phases).
   // `time` is the mono time column, e.g. "4–6 h".
@@ -210,6 +214,8 @@ const starterSchema = z.object({
         label: z.string().min(1),
         time: z.string().min(1),
         hint: z.string().min(1),
+        // Small handwritten note at the stage row (starter page only).
+        note: z.string().min(1).optional(),
       }),
     )
     .length(3),
@@ -217,8 +223,30 @@ const starterSchema = z.object({
   // Explanation sections of the starter page (right column); each body entry
   // is one paragraph.
   sections: z
-    .array(z.object({ heading: z.string().min(1), body: z.array(z.string().min(1)).min(1) }))
+    .array(
+      z.object({
+        heading: z.string().min(1),
+        body: z.array(z.string().min(1)).min(1),
+        // Handwritten margin note; with `target` its arrow points at that word
+        // (first occurrence in the body).
+        note: z
+          .object({ text: z.string().min(1), target: z.string().min(1).optional() })
+          .optional(),
+      }),
+    )
     .min(1),
+  // Merkhilfe table (Stückliste style): when to bake → feed ratio → peak after.
+  feedGuide: z
+    .array(
+      z.object({
+        when: z.string().min(1),
+        ratio: z.string().min(1),
+        peak: z.string().min(1),
+        // Value not from Valentin's sources yet: shown with a TODO(valentin) marker.
+        unconfirmed: z.boolean().default(false),
+      }),
+    )
+    .optional(),
   // Margin note under the jar.
   jarNote: z.string().min(1),
   // Framed "detail" photo in the aside, below the Fütterung block.

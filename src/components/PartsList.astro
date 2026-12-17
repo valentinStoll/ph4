@@ -26,6 +26,10 @@ interface FeedRow {
   label: string;
   /** Mono value in the amount column, e.g. "1:1:1". */
   value: string;
+  /** Optional second mono value (third column), e.g. the peak time in the Merkhilfe. */
+  extra?: string;
+  /** Marks `extra` as not yet confirmed (TODO(valentin) under the value). */
+  extraTodo?: string;
 }
 
 interface Props {
@@ -39,7 +43,12 @@ interface Props {
    * paper and numbered rows, but label/value rows instead of ingredients; no
    * variants, scaling or footer.
    */
-  feed?: { title: string; rows: FeedRow[] };
+  feed?: {
+    title: string;
+    rows: FeedRow[];
+    /** Optional column heads (mono, small): label, value, extra. */
+    columns?: [string, string, string?];
+  };
   /** Yield label at 1× (default "1 laib"). */
   yieldLabel?: string;
   /** Sheet copy: the sheet's own bar shows title and yield; only a hidden heading stays. */
@@ -77,12 +86,30 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
       </div>
       <table class="parts-list__table">
         <caption class="visually-hidden">{feed.title}</caption>
+        {feed.columns && (
+          <thead>
+            <tr class="parts-list__columns">
+              <th scope="col">
+                <span class="visually-hidden">Nr.</span>
+              </th>
+              {feed.columns.filter(Boolean).map((column) => (
+                <th scope="col">{column}</th>
+              ))}
+            </tr>
+          </thead>
+        )}
         <tbody>
           {feed.rows.map((row, index) => (
             <tr class="starter-feed__row">
               <td class="parts-list__pos">{position(index)}</td>
               <td class="parts-list__name">{row.label}</td>
               <td class="parts-list__amount">{row.value}</td>
+              {row.extra !== undefined && (
+                <td class="parts-list__amount parts-list__extra">
+                  {row.extra}
+                  {row.extraTodo && <span class="parts-list__todo">{row.extraTodo}</span>}
+                </td>
+              )}
             </tr>
           ))}
         </tbody>
@@ -250,6 +277,30 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
     width: 35%;
   }
 
+  /* Column heads (Merkhilfe): small mono labels like the Stückliste footer. */
+  .parts-list__columns th {
+    padding: 8px 12px 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    text-align: left;
+  }
+
+  .parts-list__columns th:last-child {
+    text-align: right;
+  }
+
+  .parts-list--feed .parts-list__extra {
+    width: 1%;
+    white-space: nowrap;
+  }
+
+  .parts-list__todo {
+    display: block;
+    font-size: 10px;
+    white-space: normal;
+  }
+
   .parts-list__foot {
     display: flex;
     justify-content: space-between;
@@ -326,6 +377,12 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
 
     .parts-list__title {
       font-size: 24px;
+    }
+
+    /* Three-column feed tables (Merkhilfe) fit 390px: tighter cells. */
+    .parts-list--feed .parts-list__columns th,
+    .parts-list--feed .parts-list__table td {
+      padding-inline: 8px;
     }
 
     .parts-list__yield,

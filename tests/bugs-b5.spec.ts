@@ -101,7 +101,8 @@ test('B-043: legend swatches for teig and auskühlen differ', async ({ page }) =
 test('B-067: starter Fütterung uses the recipe Stückliste styling', async ({ page }) => {
   await open(page, `${BASE}starter/`);
   const feed = await page.evaluate(() => {
-    const list = document.querySelector('.parts-list--feed')!;
+    // The first feed list is the Fütterung (the Merkhilfe follows in the text column).
+    const list = document.querySelector('.starter-aside .parts-list--feed')!;
     const title = list.querySelector('.parts-list__title')!;
     return {
       bar: getComputedStyle(list.querySelector('.parts-list__head')!).backgroundColor,
@@ -113,7 +114,8 @@ test('B-067: starter Fütterung uses the recipe Stückliste styling', async ({ p
   });
   expect(feed.bar).toBe('rgb(17, 17, 17)');
   expect(feed.paper).toBe(true);
-  expect(feed.positions).toEqual(['01', '02', '03']);
+  // Round 5: Verhältnis, Mehl, Rhythmus, Lagerung.
+  expect(feed.positions).toEqual(['01', '02', '03', '04']);
   expect(feed.amountFont).toMatch(/mono/i);
 });
 

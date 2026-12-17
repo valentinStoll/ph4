@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-17. Gesamt: **1431 Texte**, davon **312 fertig**, **1056 Entwurf**, **63 TODO(valentin)**.
+Stand: 2026-12-17. Gesamt: **1431 Texte**, davon **328 fertig**, **1041 Entwurf**, **62 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -118,13 +118,13 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Einleitung · Maßlinie unter dem Laib · HomeIntro.astro | Länge × Breite | fertig |
 | Starter · Bereich, vorgelesen · index.astro | Starter | fertig |
 | Starter · Code · st-00-starter.md › code | ST-00 | fertig |
-| Starter · Zeile neben dem Code (Desktop) · st-00-starter.md › feeding.ratio, feeding.schedule | 1:1:1 · einmal täglich, bei Zimmertemperatur | Entwurf |
+| Starter · Zeile neben dem Code (Desktop) · st-00-starter.md › feeding.ratio, feeding.schedule | 1:1:1 · am Tag vor dem Backen, sonst alle 5–7 Tage | Entwurf |
 | Starter · Überschrift Desktop (zwei Zeilen) · index.astro | Erst der / Starter | fertig |
 | Starter · Überschrift mobil · index.astro | Erst der Starter | fertig |
 | Starter · Text (Desktop und mobil) · st-00-starter.md › intro | Entwurf: Mein Starter ist ein Weizenvollkorn-Starter. Ich füttere ihn einmal am Tag und backe, wenn er verdoppelt ist. | Entwurf |
 | Starter · Glas, vorgelesen · StarterJar.astro | ASCII-Glas mit Starter, der aufgeht und wieder fällt. | fertig |
 | Starter · Glas-Stufe 1 (Zeit / Text) · st-00-starter.md › jarStages[0] | 0 h / gefüttert | fertig |
-| Starter · Glas-Stufe 2 (Zeit / Text) · st-00-starter.md › jarStages[1] | 4–6 h / verdoppelt, jetzt backen | fertig |
+| Starter · Glas-Stufe 2 (Zeit / Text) · st-00-starter.md › jarStages[1] | 3–4 h / verdoppelt, jetzt backen | fertig |
 | Starter · Glas-Stufe 3 (Zeit / Text) · st-00-starter.md › jarStages[2] | danach / fällt wieder zusammen | fertig |
 | Starter · Randnotiz am Glas (Desktop) · st-00-starter.md › jarNote | die = striche sind mein gummiband. | fertig (bestätigen) |
 | Starter · Knopf Desktop · index.astro | So füttere ich ihn | fertig |
@@ -245,49 +245,49 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 Seite /starter/.
 
-40 Texte: 17 fertig, 21 Entwurf, 2 TODO(valentin).
+40 Texte: 33 fertig, 6 Entwurf, 1 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
 | Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro | Starter · pH4 | fertig |
-| Suchmaschinen und Link-Vorschau · Beschreibung · st-00-starter.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Suchmaschinen und Link-Vorschau · Beschreibung · st-00-starter.md › subtitle | Ein Starter ist Mehl und Wasser, in dem wilde Hefen und Milchsäurebakterien leben. Die Hefen lassen das Brot aufgehen, die Bakterien machen es sauer. | Entwurf |
 | Link-Vorschau-Bild · Code / Titel · st-00-starter.md › code, title | ST-00 / Starter | fertig |
-| Link-Vorschau-Bild · Zeile · og/[slug].astro | ST-00 · 1:1:1 · einmal täglich, bei Zimmertemperatur | Entwurf |
+| Link-Vorschau-Bild · Zeile · og/[slug].astro | ST-00 · 1:1:1 · am Tag vor dem Backen, sonst alle 5–7 Tage | Entwurf |
 | Hero · Code · st-00-starter.md › code | ST-00 | fertig |
 | Hero · Titel · st-00-starter.md › title | Starter | fertig |
-| Hero · Untertitel · st-00-starter.md › subtitle | TODO(valentin): ein Satz | TODO(valentin) |
+| Hero · Untertitel · st-00-starter.md › subtitle | Ein Starter ist Mehl und Wasser, in dem wilde Hefen und Milchsäurebakterien leben. Die Hefen lassen das Brot aufgehen, die Bakterien machen es sauer. | fertig |
 | Glas · vorgelesen · StarterJar.astro | ASCII-Glas mit Starter, der aufgeht und wieder fällt. | fertig |
-| Glas · Text · st-00-starter.md › intro | Entwurf: Mein Starter ist ein Weizenvollkorn-Starter. Ich füttere ihn einmal am Tag und backe, wenn er verdoppelt ist. | Entwurf |
 | Glas · Stufe 1 (Zeit / Text) · st-00-starter.md › jarStages[0] | 0 h / gefüttert | fertig |
-| Glas · Stufe 2 (Zeit / Text) · st-00-starter.md › jarStages[1] | 4–6 h / verdoppelt, jetzt backen | fertig |
+| Glas · Stufe 2 (Zeit / Text) · st-00-starter.md › jarStages[1] | 3–4 h / verdoppelt, jetzt backen | fertig |
 | Glas · Stufe 3 (Zeit / Text) · st-00-starter.md › jarStages[2] | danach / fällt wieder zusammen | fertig |
+| Glas · Stufe 2 · Randnotiz · st-00-starter.md › jarStages[1].note | im winter eher 4–6 h | fertig |
 | Glas · Randnotiz · st-00-starter.md › jarNote | die = striche sind mein gummiband. | fertig (bestätigen) |
 | Seitenspalte · vorgelesen · starter.astro | Fütterung, Foto und Schriftfeld | fertig |
 | Fütterung · Überschrift · starter.astro | Fütterung | fertig |
-| Fütterung · Zeile 01 · starter.astro / st-00-starter.md › feeding.ratio | Verhältnis / 1:1:1 | Entwurf |
-| Fütterung · Zeile 02 · starter.astro / st-00-starter.md › flour | Mehl / Weizenvollkorn | Entwurf |
-| Fütterung · Zeile 03 · starter.astro / st-00-starter.md › feeding.schedule | Rhythmus / einmal täglich, bei Zimmertemperatur | Entwurf |
+| Fütterung · Zeile 01 · starter.astro / st-00-starter.md › feeding.ratio | Verhältnis / 1:1:1 | fertig |
+| Fütterung · Zeile 02 · starter.astro / st-00-starter.md › flour | Mehl / Weizenvollkorn | fertig |
+| Fütterung · Zeile 03 · starter.astro / st-00-starter.md › feeding.schedule | Rhythmus / am Tag vor dem Backen, sonst alle 5–7 Tage | fertig |
+| Fütterung · Zeile 04 · starter.astro / st-00-starter.md › feeding.storage | Lagerung / Kühlschrank | fertig |
 | Foto Starterglas · Beschriftung (Kasten / Text) · DetailPhoto.astro / st-00-starter.md › photo.caption | detail / so sieht mein aktiver starter aus (hier mit weizenvollkorn) | fertig |
 | Foto Starterglas · Alternativtext, vorgelesen · st-00-starter.md › photo.alt | Aktiver Weizenvollkorn-Starter im Glas, von oben, mit Blasen an der Oberfläche. | fertig |
 | Schriftfeld · objekt (nur Desktop) · starter.astro | objekt / Starter | fertig |
 | Schriftfeld · blatt · starter.astro | blatt / ST-00 | fertig |
 | Hauptteil · Überschrift · starter.astro | So füttere ich ihn | fertig |
 | Hauptteil · Abschnitt 1 · Überschrift · st-00-starter.md › sections[0].heading | Was 1:1:1 heißt | Entwurf |
-| Hauptteil · Abschnitt 1 · Absatz 1 · st-00-starter.md › sections[0].body[0] | Entwurf: 1:1:1 sind Gewichtsteile von Starter, Mehl und Wasser. Beispiel: 50 g Starter, 50 g Mehl und 50 g Wasser. | Entwurf |
-| Hauptteil · Abschnitt 1 · Absatz 2 · st-00-starter.md › sections[0].body[1] | Entwurf: 1:2:2 nehme ich, wenn es warm ist oder bis zum Backen mehr Zeit vergeht. Mit der doppelten Menge Futter arbeitet er langsamer und hält länger durch. | Entwurf |
+| Hauptteil · Abschnitt 1 · Absatz 1 · st-00-starter.md › sections[0].body[0] | 1:1:1 sind Anteile von Starter, Mehl und Wasser. Zum Beispiel 50 g Starter, 50 g Mehl und 50 g Wasser. Ein höheres Verhältnis, z. B. 1:3:3, füttere ich ab und zu, wenn es sehr warm ist oder ich erst zu einem späteren Zeitpunkt backen will. | fertig |
 | Hauptteil · Abschnitt 2 · Überschrift · st-00-starter.md › sections[1].heading | Temperatur und Zeit | Entwurf |
-| Hauptteil · Abschnitt 2 · Absatz 1 · st-00-starter.md › sections[1].body[0] | Entwurf: Je wärmer, desto schneller ist der Starter oben, je kühler, desto später. Bei Zimmertemperatur dauert es nach dem Füttern bei mir etwa 3–4 h, bis er verdoppelt ist. | Entwurf |
-| Hauptteil · Abschnitt 2 · Absatz 2 · st-00-starter.md › sections[1].body[1] | Entwurf: Über 24 °C füttere ich zweimal am Tag oder 1:2:2. Ist der Starter kalt, füttere ich ihn mit etwa 45 °C warmem Wasser und stelle ihn danach warm, dann wird er schneller wach. | Entwurf |
-| Hauptteil · Abschnitt 3 · Überschrift · st-00-starter.md › sections[2].heading | Wann ich füttere | Entwurf |
-| Hauptteil · Abschnitt 3 · Absatz 1 · st-00-starter.md › sections[2].body[0] | Entwurf: Wenn ich in 3–4 h backen will, füttere ich 1:1:1. Dann ist der Starter nach etwa 3–4 h auf dem Höhepunkt. | Entwurf |
-| Hauptteil · Abschnitt 3 · Absatz 2 · st-00-starter.md › sections[2].body[1] | Entwurf: Soll es am selben Tag nachmittags losgehen, füttere ich morgens 1:2:2. Der Höhepunkt kommt dann nach etwa 5–6 h. | Entwurf |
-| Hauptteil · Abschnitt 3 · Absatz 3 · st-00-starter.md › sections[2].body[2] | Entwurf: Für den nächsten Morgen füttere ich abends 1:5:5. Dann braucht er etwa 10–12 h. | Entwurf |
-| Hauptteil · Abschnitt 3 · Absatz 4 · st-00-starter.md › sections[2].body[3] | Entwurf: Kommt der Starter aus dem Kühlschrank, füttere ich ihn zweimal bei Zimmertemperatur. Danach ist er wieder kräftig. | Entwurf |
-| Hauptteil · Abschnitt 4 · Überschrift · st-00-starter.md › sections[3].heading | Welches Mehl | Entwurf |
-| Hauptteil · Abschnitt 4 · Absatz 1 · st-00-starter.md › sections[3].body[0] | Entwurf: Für einen Starter ist Roggenvollkorn meist am besten. Ich nehme oft Weizenvollkorn, wenn kein Roggen ins Brot soll: Etwa die Hälfte des Starters ist Mehl, und das landet im Teig. | Entwurf |
-| Hauptteil · Abschnitt 4 · Absatz 2 · st-00-starter.md › sections[3].body[1] | Entwurf: Fehlt das Vollkorn, geht T65 mit Malz fast genauso gut. | Entwurf |
-| Hauptteil · Abschnitt 5 · Überschrift · st-00-starter.md › sections[4].heading | Roggen auf Weizen umstellen | Entwurf |
-| Hauptteil · Abschnitt 5 · Absatz 1 · st-00-starter.md › sections[4].body[0] | Entwurf: Einen Roggenstarter stelle ich um, indem ich ihn einige Fütterungen lang mit Weizenmehl füttere. | Entwurf |
+| Hauptteil · Abschnitt 2 · Absatz 1 · st-00-starter.md › sections[1].body[0] | Je wärmer, desto schneller erreicht der Starter seinen Peak. Bei Zimmertemperatur erreicht mein Starter nach etwa 3–4 h sein Maximum. Du wirst aber merken, dass das im Sommer schneller geht als im Winter. | fertig |
+| Hauptteil · Abschnitt 2 · Randnotiz · st-00-starter.md › sections[1].note | Wenn es mal schnell gehen soll: Starter in den Ofen und Licht an. Bei 26–28 °C erreicht der Starter oft schon nach 2–3 h seinen Peak. | fertig |
+| Hauptteil · Abschnitt 3 · Überschrift · st-00-starter.md › sections[2].heading | Welches Mehl | Entwurf |
+| Hauptteil · Abschnitt 3 · Absatz 1 · st-00-starter.md › sections[2].body[0] | Roggenvollkorn ist eigentlich das beste Futter für den Starter. Da ich aber nicht in allen Broten einen Roggenanteil haben will, nehme ich meistens Weizenvollkorn. Das passt für alle meine Rezepte. | fertig |
+| Hauptteil · Abschnitt 3 · Randnotiz (Pfeil auf „Roggenanteil“) · st-00-starter.md › sections[2].note | Der Starter, der in deinem Teig landet, besteht ja zur Hälfte aus Mehl. | fertig |
+| Hauptteil · Abschnitt 4 · Überschrift · st-00-starter.md › sections[3].heading | Weizen auf Roggen umstellen | Entwurf |
+| Hauptteil · Abschnitt 4 · Absatz 1 · st-00-starter.md › sections[3].body[0] | Man kann den Starter auch ganz einfach umstellen. Ich füttere meinen Weizenstarter einfach ein paar Mal mit Roggenmehl. Dann ist der Weizenanteil irgendwann nur noch verschwindend gering, und ich habe einen reinen Roggenstarter. | fertig |
+| Merkhilfe · Überschrift · starter.astro | Merkhilfe | fertig |
+| Merkhilfe · Spaltenköpfe · starter.astro | wann backen / fütterung / peak nach ca. | fertig |
+| Merkhilfe · Zeile 01 · st-00-starter.md › feedGuide[0] | in 3–4 h backen / 1:1:1 / 3–4 h | fertig |
+| Merkhilfe · Zeile 02 · st-00-starter.md › feedGuide[1] | nachmittags backen / 1:3:3 / 6–8 h (TODO(valentin): bestätigen) | TODO(valentin) |
+| Merkhilfe · Zeile 03 · st-00-starter.md › feedGuide[2] | nächster Morgen / 1:5:5 (abends) / 10–12 h | fertig |
 | Knopf unten · starter.astro | Zu allen Rezepten | fertig |
 
 ## BR-01 Weizenbrot

@@ -83,7 +83,7 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
           ) {
             throw new Error('loaf-ear target is outside the ridge area of the loaf sprite');
           }
-        } else if (note.closest('[data-starter-jar]')) {
+        } else if (note.closest('[data-starter-jar]') && !note.closest('.starter-jar__stage')) {
           label = 'jar';
           const art = note.closest('[data-starter-jar]')!.querySelector('[data-starter-jar-art]')!;
           const text = art.firstChild as Text;
@@ -108,6 +108,42 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
             x: glyph.x + glyph.width,
             y: glyph.y + metrics.fontBoundingBoxAscent - inkMiddleAboveBaseline,
           };
+        } else if (note.closest('.starter-jar__stage')) {
+          // Round 5: stage note under its row, arrow up at the time column.
+          label = 'stage';
+          const rect = pageRect(
+            note
+              .closest('.starter-jar__stage')!
+              .querySelector('.starter-jar__time')!
+              .getBoundingClientRect(),
+          );
+          target = {
+            x: Math.min(Math.max(tip.x, rect.x), rect.x + rect.width),
+            y: Math.min(Math.max(tip.y, rect.y), rect.y + rect.height),
+          };
+        } else if (note.closest('[data-starter-section]')) {
+          const section = note.closest('[data-starter-section]')!;
+          const word = section.querySelector('[data-starter-note-target]');
+          if (note.classList.contains('starter-work__note--anchored') && word) {
+            // Arrow tip on the target word.
+            label = 'target';
+            const rect = pageRect(word.getBoundingClientRect());
+            target = {
+              x: Math.min(Math.max(tip.x, rect.x), rect.x + rect.width),
+              y: Math.min(Math.max(tip.y, rect.y), rect.y + rect.height),
+            };
+          } else {
+            // Static note beside (desktop) or under (mobile) the text: the tip
+            // points at the paragraph block.
+            label = 'section';
+            const rect = pageRect(
+              section.querySelector('[data-starter-text]')!.getBoundingClientRect(),
+            );
+            target = {
+              x: Math.min(Math.max(tip.x, rect.x), rect.x + rect.width),
+              y: Math.min(Math.max(tip.y, rect.y), rect.y + rect.height),
+            };
+          }
         } else if (note.closest('.home-wordmark-row')) {
           // Round 5: the name note points at the wordmark; target = the point
           // of the wordmark box nearest to the tip.
@@ -199,7 +235,15 @@ test('home: loaf and jar notes point at their targets', async ({ page }, testInf
 
 test('starter page: jar note points at the rubber band', async ({ page }, testInfo) => {
   await page.goto(`${basePath()}starter/`);
-  await checkNotes(page, testInfo, ['jar'], 'starter');
+  // Round 5: stage note, the temperature note beside the text and the flour
+  // note with its arrow on "Roggenanteil" (desktop) or under the text (mobile).
+  const mobile = testInfo.project.name.startsWith('mobile');
+  await checkNotes(
+    page,
+    testInfo,
+    mobile ? ['jar', 'stage', 'section', 'section'] : ['jar', 'stage', 'section', 'target'],
+    'starter',
+  );
 });
 
 test('recipe page: work plan notes point at their step', async ({ page }, testInfo) => {

@@ -49,7 +49,7 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 ## Round 5 (Valentin's fixed list, 2026-12-17)
 Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "ScreenRecording_09-27-2026 19-31-08_1.mov".
 - [x] 1. Home intro: Valentin's lead, second paragraph, CTA lead and wordmark note, verbatim (src/content/site.ts › HOME_INTRO). 1512×860: wordmark ends y 409, lead starts 436, CTA ends 826, loaf ends 826. Shots .shots/final/b1-home-1512.jpg, -390.jpg.
-- [ ] 2. Starter page
+- [x] 2. Starter page: Valentin's subtitle and section texts verbatim; no intro beside the jar (stage rows centred next to it); stage 2 "3–4 h / verdoppelt, jetzt backen" with the note "im winter eher 4–6 h"; Fütterung rows incl. Lagerung (same PartsList as the recipe Stückliste); notes at "Temperatur und Zeit" and at "Roggenanteil"; heading "Weizen auf Roggen umstellen"; Merkhilfe table (PartsList feed with three columns); jar photo re-cropped around the opening. Shots .shots/final/b2-starter-1512.jpg, -390.jpg.
 - [ ] 3. Recipes from rezepte-sauerteig.md + rezept-varianten.md
 - [ ] 4. Flour overview on home
 - [ ] 5. FAQ
@@ -58,6 +58,12 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [ ] 8. Leftovers
 
 Assumptions (round 5):
+- Block 2: Merkhilfe 1:3:3 peak "6–8 h" is not in incoming/rezepte-sauerteig.md (it has 1:2:2 → 5–6 h and 1:5:5 → 10–12 h); interpolated from that logic and shown with "TODO(valentin): bestätigen".
+- Block 2: the "Wann ich füttere" draft section is replaced by the Merkhilfe (same content as a table); the old "Roggen auf Weizen umstellen" draft is replaced by Valentin's "Weizen auf Roggen umstellen".
+- Block 2: Fütterung box: it already was the recipe Stückliste component (black bar, mm paper, numbered rows); kept the label-then-value order (a mono value before the label, as in the ingredient rows, would read "1:1:1 Verhältnis"). Lagerung added as row 04.
+- Block 2: notes: "Temperatur und Zeit" note sits in a 14em column right of the text (under it on mobile); the flour note's arrow tip is placed by a small script on the word "Roggenanteil" (desktop); without JS and on mobile it sits under the text with an up arrow. The arrow crosses the line above the word slightly.
+- Block 2: the starter `intro` stays in the data for the home starter box (still a draft there); it is no longer shown on /starter/.
+- Block 2: jar photo re-crop: square 2650 px around the jar opening (centre of the rim) from IMG_1190.jpg. tools/photo_look.py cannot run here (no numpy/Pillow), so the live photo is the plain crop without the look for now; the command in "Media round 4" (.shots/media/crops/starter-glas.jpg is the new crop) produces the graded version.
 - Block 1: the second paragraph is "set apart" by space (22px) and a smaller size (15px vs 20px lead), no rule (Q5: rules only where needed). The CTA lead is 15px semibold, 10px above the CTA.
 - Block 1: the wordmark note sits right of the wordmark's top (Rock Salt 16px, arrow pointing down-left at the "4"); on mobile there is no room beside the wordmark, so a second instance sits under it with an up-left arrow (only one is displayed at a time).
 - Block 1: mobile portrait: the full text comes before the loaf (order text, loaf, CTA lead, CTA as before), so the loaf is no longer in the first mobile screen; only the wordmark and the intro's start are (tests/above-the-fold.spec.ts).

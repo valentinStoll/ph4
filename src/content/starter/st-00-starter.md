@@ -1,38 +1,51 @@
 ---
 code: ST-00
 title: Starter
-subtitle: "TODO(valentin): ein Satz"
+subtitle: "Ein Starter ist Mehl und Wasser, in dem wilde Hefen und Milchsäurebakterien leben. Die Hefen lassen das Brot aufgehen, die Bakterien machen es sauer."
 flour: Weizenvollkorn
-feeding: { ratio: "1:1:1", schedule: "einmal täglich, bei Zimmertemperatur" }
+# Valentin round 5 (final wording).
+feeding:
+  ratio: "1:1:1"
+  schedule: "am Tag vor dem Backen, sonst alle 5–7 Tage"
+  storage: Kühlschrank
 jarStages:
   - { label: gefüttert, time: "0 h", hint: "TODO(valentin)" }
-  - { label: "verdoppelt, jetzt backen", time: "4–6 h", hint: "TODO(valentin)" }
+  - {
+      label: "verdoppelt, jetzt backen",
+      time: "3–4 h",
+      hint: "TODO(valentin)",
+      note: "im winter eher 4–6 h",
+    }
   - { label: fällt wieder zusammen, time: danach, hint: "TODO(valentin)" }
-# ENTWURF (all intro/sections texts below are drafts, TODO(valentin): rewrite in your own words)
+# Home starter box text (the starter page no longer shows it, Valentin round 5).
+# ENTWURF, TODO(valentin): rewrite in your own words
 intro: "Entwurf: Mein Starter ist ein Weizenvollkorn-Starter. Ich füttere ihn einmal am Tag und backe, wenn er verdoppelt ist."
+# Valentin round 5 (final wording, use exactly).
 sections:
   - heading: Was 1:1:1 heißt
     body:
-      - "Entwurf: 1:1:1 sind Gewichtsteile von Starter, Mehl und Wasser. Beispiel: 50 g Starter, 50 g Mehl und 50 g Wasser."
-      - "Entwurf: 1:2:2 nehme ich, wenn es warm ist oder bis zum Backen mehr Zeit vergeht. Mit der doppelten Menge Futter arbeitet er langsamer und hält länger durch."
+      - "1:1:1 sind Anteile von Starter, Mehl und Wasser. Zum Beispiel 50 g Starter, 50 g Mehl und 50 g Wasser. Ein höheres Verhältnis, z. B. 1:3:3, füttere ich ab und zu, wenn es sehr warm ist oder ich erst zu einem späteren Zeitpunkt backen will."
   - heading: Temperatur und Zeit
     body:
-      - "Entwurf: Je wärmer, desto schneller ist der Starter oben, je kühler, desto später. Bei Zimmertemperatur dauert es nach dem Füttern bei mir etwa 3–4 h, bis er verdoppelt ist."
-      - "Entwurf: Über 24 °C füttere ich zweimal am Tag oder 1:2:2. Ist der Starter kalt, füttere ich ihn mit etwa 45 °C warmem Wasser und stelle ihn danach warm, dann wird er schneller wach."
-  # Entwurf aus incoming/rezepte-sauerteig.md (Starter vorbereiten), TODO(valentin): prüfen
-  - heading: Wann ich füttere
-    body:
-      - "Entwurf: Wenn ich in 3–4 h backen will, füttere ich 1:1:1. Dann ist der Starter nach etwa 3–4 h auf dem Höhepunkt."
-      - "Entwurf: Soll es am selben Tag nachmittags losgehen, füttere ich morgens 1:2:2. Der Höhepunkt kommt dann nach etwa 5–6 h."
-      - "Entwurf: Für den nächsten Morgen füttere ich abends 1:5:5. Dann braucht er etwa 10–12 h."
-      - "Entwurf: Kommt der Starter aus dem Kühlschrank, füttere ich ihn zweimal bei Zimmertemperatur. Danach ist er wieder kräftig."
+      - "Je wärmer, desto schneller erreicht der Starter seinen Peak. Bei Zimmertemperatur erreicht mein Starter nach etwa 3–4 h sein Maximum. Du wirst aber merken, dass das im Sommer schneller geht als im Winter."
+    note:
+      text: "Wenn es mal schnell gehen soll: Starter in den Ofen und Licht an. Bei 26–28 °C erreicht der Starter oft schon nach 2–3 h seinen Peak."
   - heading: Welches Mehl
     body:
-      - "Entwurf: Für einen Starter ist Roggenvollkorn meist am besten. Ich nehme oft Weizenvollkorn, wenn kein Roggen ins Brot soll: Etwa die Hälfte des Starters ist Mehl, und das landet im Teig."
-      - "Entwurf: Fehlt das Vollkorn, geht T65 mit Malz fast genauso gut."
-  - heading: Roggen auf Weizen umstellen
+      - "Roggenvollkorn ist eigentlich das beste Futter für den Starter. Da ich aber nicht in allen Broten einen Roggenanteil haben will, nehme ich meistens Weizenvollkorn. Das passt für alle meine Rezepte."
+    note:
+      text: "Der Starter, der in deinem Teig landet, besteht ja zur Hälfte aus Mehl."
+      target: Roggenanteil
+  - heading: Weizen auf Roggen umstellen
     body:
-      - "Entwurf: Einen Roggenstarter stelle ich um, indem ich ihn einige Fütterungen lang mit Weizenmehl füttere."
+      - "Man kann den Starter auch ganz einfach umstellen. Ich füttere meinen Weizenstarter einfach ein paar Mal mit Roggenmehl. Dann ist der Weizenanteil irgendwann nur noch verschwindend gering, und ich habe einen reinen Roggenstarter."
+# Merkhilfe (Valentin round 5): when to bake, feed ratio, peak after about.
+# 1:3:3 is not in incoming/rezepte-sauerteig.md (it has 1:2:2 → 5–6 h and
+# 1:5:5 → 10–12 h); 6–8 h is interpolated from that logic, TODO(valentin): bestätigen.
+feedGuide:
+  - { when: "in 3–4 h backen", ratio: "1:1:1", peak: "3–4 h" }
+  - { when: nachmittags backen, ratio: "1:3:3", peak: "6–8 h", unconfirmed: true }
+  - { when: nächster Morgen, ratio: "1:5:5 (abends)", peak: "10–12 h" }
 # TODO(valentin): confirm wording (from mockup)
 jarNote: "die = striche sind mein gummiband."
 # Valentin round 4 (IMG_1190, photo look, square crop around the jar).

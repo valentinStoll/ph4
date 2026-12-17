@@ -133,7 +133,9 @@ test.describe('starter /starter/', () => {
       { name: 'subtitle', selector: '.page-hero__subtitle' },
       { name: 'jar', selector: '.starter-jar__art', text: false },
       { name: 'jar note', selector: '.starter-jar .margin-note' },
-      { name: 'intro', selector: '.starter-page__intro' },
+      { name: 'stage note', selector: '.starter-jar__stage-note' },
+      { name: 'section notes', selector: '.starter-work__note', min: 2 },
+      { name: 'merkhilfe rows', selector: '.starter-work__guide .starter-feed__row', min: 3 },
       { name: 'rhythm rows', selector: '.starter-jar__stage', min: 3 },
       { name: 'feeding title', selector: '.parts-list--feed .parts-list__title' },
       { name: 'feeding rows', selector: '.starter-feed__row', min: 1 },
@@ -156,7 +158,7 @@ test.describe('starter /starter/', () => {
 
   test('feeding list baseline', async ({ page }) => {
     await open(page, 'starter/');
-    const feeding = page.locator('.parts-list--feed');
+    const feeding = page.locator('.starter-aside .parts-list--feed');
     await feeding.scrollIntoViewIfNeeded();
     await page.waitForTimeout(300);
     await expect(feeding).toHaveScreenshot('starter-feeding.png', SHOT);

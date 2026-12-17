@@ -427,13 +427,12 @@ row(
 );
 row('Hero · Code · st-00-starter.md › code', starter.code, F);
 row('Hero · Titel · st-00-starter.md › title', starter.title, F);
-row('Hero · Untertitel · st-00-starter.md › subtitle', starter.subtitle, auto(starter.subtitle));
+row('Hero · Untertitel · st-00-starter.md › subtitle', starter.subtitle, auto(starter.subtitle, F));
 row(
   'Glas · vorgelesen · StarterJar.astro',
   'ASCII-Glas mit Starter, der aufgeht und wieder fällt.',
   F,
 );
-row('Glas · Text · st-00-starter.md › intro', starter.intro, auto(starter.intro));
 starter.jarStages.forEach((s, i) =>
   row(
     `Glas · Stufe ${i + 1} (Zeit / Text) · st-00-starter.md › jarStages[${i}]`,
@@ -441,24 +440,36 @@ starter.jarStages.forEach((s, i) =>
     F,
   ),
 );
+starter.jarStages.forEach(
+  (s, i) =>
+    s.note &&
+    row(`Glas · Stufe ${i + 1} · Randnotiz · st-00-starter.md › jarStages[${i}].note`, s.note, F),
+);
 row('Glas · Randnotiz · st-00-starter.md › jarNote', starter.jarNote, FB);
 row('Seitenspalte · vorgelesen · starter.astro', 'Fütterung, Foto und Schriftfeld', F);
 row('Fütterung · Überschrift · starter.astro', 'Fütterung', F);
 row(
   'Fütterung · Zeile 01 · starter.astro / st-00-starter.md › feeding.ratio',
   `Verhältnis / ${starter.feeding.ratio}`,
-  E,
+  F,
 );
 row(
   'Fütterung · Zeile 02 · starter.astro / st-00-starter.md › flour',
   `Mehl / ${starter.flour}`,
-  E,
+  F,
 );
 row(
   'Fütterung · Zeile 03 · starter.astro / st-00-starter.md › feeding.schedule',
   `Rhythmus / ${starter.feeding.schedule}`,
-  E,
+  F,
 );
+if (starter.feeding.storage) {
+  row(
+    'Fütterung · Zeile 04 · starter.astro / st-00-starter.md › feeding.storage',
+    `Lagerung / ${starter.feeding.storage}`,
+    F,
+  );
+}
 if (starter.photo) {
   row(
     'Foto Starterglas · Beschriftung (Kasten / Text) · DetailPhoto.astro / st-00-starter.md › photo.caption',
@@ -484,10 +495,28 @@ starter.sections.forEach((section, i) => {
     row(
       `Hauptteil · Abschnitt ${i + 1} · Absatz ${j + 1} · st-00-starter.md › sections[${i}].body[${j}]`,
       p,
-      auto(p),
+      auto(p, F),
     ),
   );
+  if (section.note) {
+    row(
+      `Hauptteil · Abschnitt ${i + 1} · Randnotiz${section.note.target ? ` (Pfeil auf „${section.note.target}“)` : ''} · st-00-starter.md › sections[${i}].note`,
+      section.note.text,
+      F,
+    );
+  }
 });
+if (starter.feedGuide) {
+  row('Merkhilfe · Überschrift · starter.astro', 'Merkhilfe', F);
+  row('Merkhilfe · Spaltenköpfe · starter.astro', 'wann backen / fütterung / peak nach ca.', F);
+  starter.feedGuide.forEach((r, i) =>
+    row(
+      `Merkhilfe · Zeile ${String(i + 1).padStart(2, '0')} · st-00-starter.md › feedGuide[${i}]`,
+      `${r.when} / ${r.ratio} / ${r.peak}${r.unconfirmed ? ' (TODO(valentin): bestätigen)' : ''}`,
+      r.unconfirmed ? T : F,
+    ),
+  );
+}
 row('Knopf unten · starter.astro', 'Zu allen Rezepten', F);
 
 // ---------- Recipes ----------

@@ -56,11 +56,12 @@ test.describe('B-094: buttons never wrap and are touch sized', () => {
     expect(whiteSpace.filter((value) => value !== 'nowrap')).toEqual([]);
   });
 
-  test('/starter/ back link sits in the text column, ~16px under the last section', async ({
+  test('/starter/ back link sits in the text column, ~16px under the last block', async ({
     page,
   }) => {
     await open(page, 'starter/');
-    const last = (await page.locator('.starter-work__section').last().boundingBox())!;
+    // Round 5: the Merkhilfe table is the last block of the text column.
+    const last = (await page.locator('.starter-work__guide').boundingBox())!;
     const back = (await page.locator('.starter-back a.button').boundingBox())!;
     await expect(page.locator('.starter-back a.button')).toHaveCSS('white-space', 'nowrap');
     expect(Math.abs(back.x - last.x)).toBeLessThanOrEqual(1);
