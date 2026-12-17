@@ -336,9 +336,9 @@ for (const { file, data } of recipes) {
 }
 row('Was ich gelernt habe · Überschrift · HomeLessons.astro', 'Was ich gelernt habe', F);
 // Topics in the order of src/lib/faqTopics.ts (read as text, no TS import).
-const TOPICS = [
-  ...readFileSync('src/lib/faqTopics.ts', 'utf8').matchAll(/^\s+'([^']+)',$/gm),
-].map((match) => match[1]);
+const TOPICS = [...readFileSync('src/lib/faqTopics.ts', 'utf8').matchAll(/^\s+'([^']+)',$/gm)].map(
+  (match) => match[1],
+);
 const flours = YAML.parse(readFileSync('src/content/flours/flours.yaml', 'utf8'));
 for (const topic of TOPICS) {
   const entries = general.entries
@@ -349,7 +349,11 @@ for (const topic of TOPICS) {
   for (const { entry, i } of entries) {
     const at = `Was ich gelernt habe · Thema „${topic}“`;
     if (entry.tag) row(`${at} · Frage · Markierung · general.md › entries[${i}].tag`, entry.tag, F);
-    row(`${at} · Frage · general.md › entries[${i}].question`, entry.question, auto(entry.question));
+    row(
+      `${at} · Frage · general.md › entries[${i}].question`,
+      entry.question,
+      auto(entry.question),
+    );
     if (entry.answer) {
       answerBlocks(entry.answer).forEach((block, n) =>
         row(
@@ -363,7 +367,11 @@ for (const topic of TOPICS) {
       const fl = `${at} · Mehltabelle · flours.yaml`;
       const st = flours.draft ? E : F;
       row(`${fl} › intro`, flours.intro, st);
-      row(`${fl} · Spaltenköpfe · FlourTable.astro`, 'Mehl / Herkunft / Eiweiß / Besonderheit / Wofür', F);
+      row(
+        `${fl} · Spaltenköpfe · FlourTable.astro`,
+        'Mehl / Herkunft / Eiweiß / Besonderheit / Wofür',
+        F,
+      );
       flours.groups.forEach((group, g) => {
         row(`${fl} › groups[${g}].heading`, group.heading, st);
         group.flours.forEach((flour, f) =>
