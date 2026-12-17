@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-17. Gesamt: **1510 Texte**, davon **344 fertig**, **1102 Entwurf**, **64 TODO(valentin)**.
+Stand: 2026-12-17. Gesamt: **1512 Texte**, davon **346 fertig**, **1102 Entwurf**, **64 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -22,7 +22,7 @@ Weitere Hinweise:
 
 Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hier einmal und werden bei den einzelnen Seiten nicht wiederholt.
 
-69 Texte: 63 fertig, 2 Entwurf, 4 TODO(valentin).
+71 Texte: 65 fertig, 2 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -45,6 +45,8 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Fußzeile · Link 2 · Footer.astro | datenschutz | fertig |
 | Fußzeile · Link 3 · Footer.astro | github | fertig |
 | Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro | foto folgt | fertig |
+| FAQ Mehle · Mühlen-Video, Platzhalter im Popup · OriginVideo.astro | video folgt | fertig |
+| FAQ Mehle · Mühlen-Video, vorgelesen am Namen · OriginVideo.astro | (Video der Mühle) | fertig |
 | Rezept · Link neben dem Mehl-Umschalter · RecipeToggles.astro | welches mehl ergibt welches brot? | fertig |
 | Rezept-Foto · Hinweis bei Mehl-Varianten ohne eigenes Foto · rezepte/[slug].astro | foto folgt | fertig |
 | Fragen · Markierung · Tag.astro (Inhalt aus den Fragen) | ging schief | fertig |

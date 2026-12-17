@@ -4,7 +4,7 @@ title: Vollkornbrot
 subtitle: "TODO(valentin): ein Satz"
 order: 2
 loaf: { lengthCm: 28, widthCm: 19, sizePlaceholder: true, basket: "gärkorb oval 30 cm" }  # TODO(valentin): echte Maße
-photos: { loaf: /photos/oval.jpg, crumb: /photos/krume.jpg }
+photos: { loaf: /photos/oval.jpg, crumb: /photos/vollkornbrot-krume.jpg }
 # Round 5: four amount sets from incoming/rezept-varianten.md on a two-row
 # toggle (Basis × Vollkorn). Names are working titles (labels), easy to rename.
 variantAxes:

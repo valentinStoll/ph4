@@ -53,7 +53,23 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [x] 3. Recipes from rezepte-sauerteig.md + rezept-varianten.md: BR-01 now 290 g T65 + 285 g T55 + 365 g Wasser with the source plans (overnight ca. 24 h from 21:00, same day ca. 12 h from 09:30); flour toggles with a working-title name and the flours small below it (one `label` field per variant, BR-02 per axis option); BR-02 two rows (Basis × Vollkorn, four amount sets); BR-03 Mild / Herzhaft; BR-05 Hell / Dinkelvollkorn / Weizenvollkorn; untested variants show "noch nicht gebacken" and their note under the toggles; variants without their own photo (`variants[].photo`) show the base photo with "foto folgt"; link "welches mehl ergibt welches brot?" to /#mehl-uebersicht; one PDF per variant × plan × factor. Shots .shots/final/b3-*.
 - [x] 4. Flour overview on home: section #mehl-uebersicht (FlourOverview.astro) right below the recipe list, Stückliste language; one group per recipe with variants, rows variant / mehl / im vergleich zur basis (`variants[].taste`). Shots .shots/final/b4-mehl-uebersicht-1512.jpg, -390.jpg.
 - [x] 5. FAQ: grouped by topic (variant A, round 4) with tags on each question; answer-width variants stay on /test/faq-layout/ until Valentin picks; the Mehl answer's group headings (Helle Weizenmehle, …) now use the equipment subheading style (Display, uppercase, 24px / 18px mobile). Shots .shots/final/b5-faq-mehl-1512.jpg, -390.jpg.
-- [ ] 6. Media
+- [x] 6. Media: BR-02 crumb from IMG_1182 (4:3 crop of the whole slice, like BR-01) in the detail frame; mill name "Molen de Windotter" in the flour table with dotted underline, camera icon and a framed popup (hover/focus on desktop, tap on mobile, Escape closes) that plays the loop; until the files exist the popup shows "video folgt". Shots .shots/final/b6-br-02-krume-*.jpg, b6-muehle-popup-*.jpg.
+  **To do for Valentin (no ffmpeg here; AVFoundation/avconvert and Quick Look hang or are blocked in the sandbox; the recording is HEVC 1170×1542, 9.9 s):**
+  ```sh
+  # Look for the three photos (needs `python3 -m pip install numpy pillow` once)
+  python3 tools/photo_look.py .shots/media/crops/vollkornbrot-krume.jpg src/assets/photos/vollkornbrot-krume.jpg --width 1600
+  python3 tools/photo_look.py .shots/media/crops/weizenbrot.jpg src/assets/photos/weizenbrot.jpg --width 2000
+  python3 tools/photo_look.py .shots/media/crops/weizenbrot-krume.jpg src/assets/photos/weizenbrot-krume.jpg --width 1600
+  python3 tools/photo_look.py .shots/media/crops/starter-glas.jpg src/assets/photos/starter-glas.jpg --width 1400
+  # Mill loop as a boomerang (forward, then reversed), 336 px wide (2x the 168 px popup), no audio.
+  # Optional: put -ss <start> -t <length> before -i to use only a part (keep 3-5 s).
+  IN="incoming/ScreenRecording_09-27-2026 19-31-08_1.mov"
+  BOOM="scale=336:-2,fps=30,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1"
+  ffmpeg -i "$IN" -an -filter_complex "$BOOM" -c:v libx264 -profile:v high -crf 27 -pix_fmt yuv420p -movflags +faststart public/media/muehle-windotter.mp4
+  ffmpeg -i "$IN" -an -filter_complex "$BOOM" -c:v libvpx-vp9 -b:v 0 -crf 38 -row-mt 1 public/media/muehle-windotter.webm
+  ffmpeg -i "$IN" -frames:v 1 -vf "scale=336:-2" -y public/media/muehle-windotter-poster.jpg
+  ```
+  Then `npm run build`; the popup picks the files up automatically (OriginVideo.astro).
 - [ ] 7. Design (wordmark texture, /test/texture/)
 - [ ] 8. Leftovers
 - [ ] 9. Home structure (Valentin decided, added 2026-12-17): intro = wordmark + lead + loaf, no button; then "Erst der Starter" section (sentence, jar with stage rows, the only starter button "So füttere ich ihn"); Rezepte; Mehl-Übersicht; FAQ "Was ich gelernt habe"; "Über pH4" with the second intro paragraph. Loaf note "damit dein brot genauso aufgeht". Jar: rubber-band note removed, mono scale labels "start" / "×2" (also /starter/).
@@ -65,6 +81,8 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [ ] 15. PDF: short lines (Stückliste, steps per daypart, one tip), nothing cut; sentence next to the preview unchanged
 
 Assumptions (round 5):
+- Block 6: BR-02 crumb crop keeps the whole slice with margin and part of the hand below (same framing as the BR-01 crumb after "zu sehr gecroppt"); live without the look until photo_look.py runs. The old krume.jpg stays in src/assets/photos (unused by BR-02 now).
+- Block 6: the popup is 168 px wide, portrait like the recording, under the name; the video loops while it is open and pauses when it closes; reduced motion shows the poster, a tap plays it once. The producer → video mapping is data (flours.yaml › originVideos). No poster could be extracted here, so the popup shows a framed "video folgt" until the files exist.
 - Block 4: taste lines are shortened from "Im Vergleich zur Basis" (only taste, crust and crumb, no dough handling). The base variant reads "basis". The toast whole-grain variants have no comparison line in the files: "TODO(valentin): geschmack im Vergleich zu Hell". Only recipes with more than one flour variant are listed; untested variants carry the same "noch nicht gebacken" tag.
 - Block 3: preheat stays 50 min (Valentin's round-4 rule) although the source files say 45 min. Question: 45 or 50?
 - Block 3: tested = only the variants the source calls the base (BR-01 Malzig, BR-02 Herzhaft · Weizen + Dinkel, BR-05 Hell). BR-03 has no tested base in the files any more (the old 20 % version used T65); both Mild and Herzhaft are marked "noch nicht gebacken". Question: which ones have you actually baked?

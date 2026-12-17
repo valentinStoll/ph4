@@ -79,3 +79,8 @@ rules:
   - "Die Backstärke steht im Eiweiß, nicht in der Type-Zahl. Für Brot nehme ich mindestens 11 g, für viel Wasser 12 bis 14 g."
   - "Mehr Ballaststoffe heißt mehr Wasser im Teig und eine schnellere Gärung, deshalb gebe ich je nach Mehl ein paar Gramm Wasser mehr dazu."
   - "Vollkorn lagere ich kühl und verbrauche es innerhalb von 1 bis 3 Monaten."
+# Round 5: loop video of the mill (incoming screen recording); files in
+# public/media/<stem>.webm|.mp4 and <stem>-poster.jpg (ffmpeg commands in
+# progress.md). Missing files = framed "video folgt" placeholder.
+originVideos:
+  "Molen de Windotter": muehle-windotter

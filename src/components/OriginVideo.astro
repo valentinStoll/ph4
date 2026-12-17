@@ -1,0 +1,216 @@
+---
+/**
+ * Producer name with a small loop video (round 5, block 6: the mill of
+ * "Molen de Windotter" in the FAQ flour table).
+ *
+ * The name gets a dotted underline and a small camera icon. Hover (fine
+ * pointer) or keyboard focus shows a small framed popup under the name that
+ * plays the loop; on touch a tap toggles it. Escape closes it. The video is
+ * muted, playsinline, and its sources attach only when the popup opens.
+ * Reduced motion: the popup shows the poster; a tap on it plays the loop once.
+ *
+ * Until public/media/<stem>.webm|.mp4 exist (ffmpeg commands in progress.md)
+ * the popup shows the poster, or a framed "video folgt" placeholder when the
+ * poster is missing too.
+ */
+import { existsSync } from 'node:fs';
+import { withBase } from '../lib/url';
+
+interface Props {
+  name: string;
+  /** Media stem in public/media/ (flours.yaml › originVideos). */
+  stem: string;
+  /** Unique per instance (the name can appear in several rows). */
+  id: string;
+}
+
+const { name, stem, id } = Astro.props;
+const hasFile = (file: string) => existsSync(`public/media/${file}`);
+const sources = [
+  { file: `${stem}.webm`, type: 'video/webm' },
+  { file: `${stem}.mp4`, type: 'video/mp4' },
+]
+  .filter(({ file }) => hasFile(file))
+  .map(({ file, type }) => ({ src: withBase(`/media/${file}`), type }));
+const posterUrl = hasFile(`${stem}-poster.jpg`) ? withBase(`/media/${stem}-poster.jpg`) : null;
+const popupId = `${id}-video`;
+---
+
+<span class="origin-video" data-origin-video>
+  <button type="button" class="origin-video__trigger" aria-expanded="false" aria-controls={popupId}>
+    <span class="origin-video__name">{name}</span>
+    <svg class="origin-video__icon" viewBox="0 0 16 12" aria-hidden="true">
+      <rect x="0.75" y="2.75" width="10.5" height="8.5" />
+      <path d="M11.25 5.5 L15.25 3.25 V10.75 L11.25 8.5" />
+      <path d="M3 2.75 L4 0.75 H7 L8 2.75" />
+    </svg>
+    <span class="visually-hidden"> (Video der Mühle)</span>
+  </button>
+  <span class="origin-video__popup" id={popupId} hidden>
+    {sources.length > 0 ? (
+      <video
+        class="origin-video__video"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster={posterUrl ?? undefined}
+        aria-label={`Die Mühle von ${name}`}
+        data-sources={JSON.stringify(sources)}
+      />
+    ) : posterUrl ? (
+      <img class="origin-video__video" src={posterUrl} alt={`Die Mühle von ${name}`} />
+    ) : (
+      <span class="origin-video__pending">video folgt</span>
+    )}
+  </span>
+</span>
+
+<style>
+  .origin-video {
+    position: relative;
+    display: inline-block;
+  }
+
+  .origin-video__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .origin-video__name {
+    text-decoration: underline dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .origin-video__icon {
+    flex: none;
+    width: 14px;
+    height: 11px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: miter;
+  }
+
+  /* Small framed popup under the name (Stückliste frame: 2px ink). */
+  .origin-video__popup {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 5;
+    display: block;
+    width: 168px;
+    padding: 4px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .origin-video__popup[hidden] {
+    display: none;
+  }
+
+  /* The recording is portrait (1170 × 1542). */
+  .origin-video__video,
+  .origin-video__pending {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1170 / 1542;
+    object-fit: cover;
+  }
+
+  .origin-video__pending {
+    display: grid;
+    place-items: center;
+    border: var(--rule-thin) dashed var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink);
+  }
+</style>
+
+<script>
+  import { REDUCED_MOTION_QUERY, onEachPageLoad } from '../lib/pageInit';
+
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
+
+  function attachSources(video: HTMLVideoElement) {
+    if (video.dataset.loaded) return;
+    const sources: { src: string; type: string }[] = JSON.parse(video.dataset.sources ?? '[]');
+    for (const { src, type } of sources) {
+      const source = document.createElement('source');
+      source.src = src;
+      source.type = type;
+      video.append(source);
+    }
+    video.dataset.loaded = 'true';
+    video.load();
+  }
+
+  onEachPageLoad('[data-origin-video]', (root) => {
+    const trigger = root.querySelector<HTMLButtonElement>('.origin-video__trigger')!;
+    const popup = root.querySelector<HTMLElement>('.origin-video__popup')!;
+    const video = popup.querySelector<HTMLVideoElement>('video');
+
+    const show = () => {
+      popup.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      if (!video) return;
+      attachSources(video);
+      if (!reducedMotion.matches) video.play().catch(() => undefined);
+    };
+    const hide = () => {
+      popup.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      video?.pause();
+    };
+    const toggle = () => (popup.hidden ? show() : hide());
+
+    const onEnter = () => finePointer.matches && show();
+    const onLeave = () => finePointer.matches && document.activeElement !== trigger && hide();
+    const onClick = () => (finePointer.matches ? show() : toggle());
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !popup.hidden) {
+        hide();
+        trigger.focus();
+      }
+    };
+    const onFocusOut = (event: FocusEvent) => {
+      if (!root.contains(event.relatedTarget as Node | null)) hide();
+    };
+    const onOutside = (event: PointerEvent) => {
+      if (!root.contains(event.target as Node)) hide();
+    };
+    // Reduced motion: a tap on the poster plays the loop once.
+    const onVideoClick = () => {
+      if (!video || !reducedMotion.matches) return;
+      video.loop = false;
+      video.currentTime = 0;
+      video.play().catch(() => undefined);
+    };
+
+    root.addEventListener('mouseenter', onEnter);
+    root.addEventListener('mouseleave', onLeave);
+    // Keyboard focus opens it; a tap's focus is left to the click handler.
+    const onFocus = () => trigger.matches(':focus-visible') && show();
+    trigger.addEventListener('focus', onFocus);
+    trigger.addEventListener('click', onClick);
+    root.addEventListener('keydown', onKey);
+    root.addEventListener('focusout', onFocusOut);
+    document.addEventListener('pointerdown', onOutside);
+    video?.addEventListener('click', onVideoClick);
+    return () => {
+      document.removeEventListener('pointerdown', onOutside);
+      hide();
+    };
+  });
+</script>

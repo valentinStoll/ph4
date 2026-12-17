@@ -102,6 +102,8 @@ row('Fußzeile · Link 1 · Footer.astro', 'impressum', F);
 row('Fußzeile · Link 2 · Footer.astro', 'datenschutz', F);
 row('Fußzeile · Link 3 · Footer.astro', 'github', F);
 row('Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro', 'foto folgt', F);
+row('FAQ Mehle · Mühlen-Video, Platzhalter im Popup · OriginVideo.astro', 'video folgt', F);
+row('FAQ Mehle · Mühlen-Video, vorgelesen am Namen · OriginVideo.astro', '(Video der Mühle)', F);
 row(
   'Rezept · Link neben dem Mehl-Umschalter · RecipeToggles.astro',
   'welches mehl ergibt welches brot?',

@@ -13,6 +13,7 @@
  * says the values are per 100 g, so the head bar carries only the title (B-096). The
  * cells keep explicit roles so the table semantics survive the display change.
  */
+import OriginVideo from './OriginVideo.astro';
 import { glueUnits } from '../lib/typography';
 import type { FlourList } from '../lib/recipes';
 
@@ -50,18 +51,28 @@ const titleId = `${idPrefix}-title`;
           </th>
         </tr>
       </thead>
-      {flours.groups.map((group) => (
+      {flours.groups.map((group, groupIndex) => (
         <tbody class="flour-sheet__group" role="rowgroup">
           <tr class="flour-sheet__group-row" role="row">
             <th scope="rowgroup" colspan="4" role="rowheader">
               {group.heading}
             </th>
           </tr>
-          {group.flours.map((flour) => (
+          {group.flours.map((flour, flourIndex) => (
             <tr class="flour-sheet__row" role="row">
               <th scope="row" role="rowheader" class="flour-sheet__flour">
                 <span class="flour-sheet__name">{flour.name}</span>
-                <span class="flour-sheet__origin">{flour.origin}</span>
+                <span class="flour-sheet__origin">
+                  {flours.originVideos[flour.origin] ? (
+                    <OriginVideo
+                      name={flour.origin}
+                      stem={flours.originVideos[flour.origin]}
+                      id={`${idPrefix}-${groupIndex}-${flourIndex}`}
+                    />
+                  ) : (
+                    flour.origin
+                  )}
+                </span>
               </th>
               <td role="cell" class="flour-sheet__protein" data-label="eiweiß">
                 {glueUnits(flour.protein)}

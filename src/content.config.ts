@@ -342,6 +342,9 @@ const floursSchema = z.object({
     .array(z.object({ heading: z.string().min(1), flours: z.array(flourSchema).min(1) }))
     .min(1),
   rules: z.array(z.string().min(1)),
+  // Producer name -> media stem in public/media/ (round 5: mill loop video,
+  // played in a small popup at the producer name in the flour table).
+  originVideos: z.record(z.string().min(1), z.string().min(1)).default({}),
 });
 
 const flours = defineCollection({
