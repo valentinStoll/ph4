@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-17. Gesamt: **1503 Texte**, davon **347 fertig**, **1117 Entwurf**, **39 TODO(valentin)**.
+Stand: 2026-12-17. Gesamt: **1503 Texte**, davon **349 fertig**, **1115 Entwurf**, **39 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -100,12 +100,12 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-177 Texte: 65 fertig, 110 Entwurf, 2 TODO(valentin).
+177 Texte: 66 fertig, 109 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
 | Browser-Tab und Link-Vorschau · Titel · index.astro | pH4 | fertig |
-| Suchmaschinen und Link-Vorschau · Beschreibung · index.astro | pH4: Sauerteig-Rezepte mit Stückliste, Arbeitsplan und Beispiel-Zeitplan. | Entwurf |
+| Suchmaschinen und Link-Vorschau · Beschreibung · site.ts › META_DESCRIPTIONS.home | Mein persönliches Sauerteig-Notizbuch. Wie ich backe, was ich gelernt habe und was dabei schiefgelaufen ist. | fertig |
 | Link-Vorschau-Bild · Titel · site.ts › SITE_NOTES.ogDefault.title (auch für 404, Impressum, Datenschutz) | Sauerteig-Rezepte | fertig (bestätigen) |
 | Link-Vorschau-Bild · Zeile · site.ts › SITE_NOTES.ogDefault.meta | stückliste · arbeitsplan · zeitplan | fertig (bestätigen) |
 | Link-Vorschau-Bild · Wortmarke · og/[slug].astro | pH4 | fertig |
@@ -286,12 +286,12 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 Seite /starter/.
 
-40 Texte: 33 fertig, 6 Entwurf, 1 TODO(valentin).
+40 Texte: 34 fertig, 5 Entwurf, 1 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
 | Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro | Starter · pH4 | fertig |
-| Suchmaschinen und Link-Vorschau · Beschreibung · st-00-starter.md › subtitle | Ein Starter ist Mehl und Wasser, in dem wilde Hefen und Milchsäurebakterien leben. Die Hefen lassen das Brot aufgehen, die Bakterien machen es sauer. | Entwurf |
+| Suchmaschinen und Link-Vorschau · Beschreibung · site.ts › META_DESCRIPTIONS.starter | Das Herz jedes Sauerteigs. So füttere und lagere ich meinen Starter und halte ihn ohne großen Aufwand fit. | fertig |
 | Link-Vorschau-Bild · Code / Titel · st-00-starter.md › code, title | ST-00 / Starter | fertig |
 | Link-Vorschau-Bild · Zeile · og/[slug].astro | ST-00 · 1:1:1 · am Tag vor dem Backen, sonst alle 5–7 Tage | Entwurf |
 | Hero · Code · st-00-starter.md › code | ST-00 | fertig |

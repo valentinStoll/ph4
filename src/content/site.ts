@@ -24,6 +24,16 @@ export const SITE_NOTES = {
 } as const;
 
 /**
+ * Meta descriptions (search results and link previews), Valentin's final
+ * wording (round 5, block 12). Recipe pages use their subtitle.
+ */
+export const META_DESCRIPTIONS = {
+  home: 'Mein persönliches Sauerteig-Notizbuch. Wie ich backe, was ich gelernt habe und was dabei schiefgelaufen ist.',
+  starter:
+    'Das Herz jedes Sauerteigs. So füttere und lagere ich meinen Starter und halte ihn ohne großen Aufwand fit.',
+} as const;
+
+/**
  * Home intro, Valentin's final wording (round 5, use exactly).
  */
 export const HOME_INTRO = {

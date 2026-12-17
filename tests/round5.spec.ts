@@ -502,3 +502,29 @@ test.describe('11. recipe subtitles', () => {
     });
   }
 });
+
+test.describe('12. meta descriptions', () => {
+  const PAGES: [string, string][] = [
+    [
+      '',
+      'Mein persönliches Sauerteig-Notizbuch. Wie ich backe, was ich gelernt habe und was dabei schiefgelaufen ist.',
+    ],
+    [
+      'starter/',
+      'Das Herz jedes Sauerteigs. So füttere und lagere ich meinen Starter und halte ihn ohne großen Aufwand fit.',
+    ],
+  ];
+  for (const [path, description] of PAGES) {
+    test(`/${path}: meta and og description`, async ({ page }) => {
+      await open(page, path);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+        'content',
+        description,
+      );
+      await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
+        'content',
+        description,
+      );
+    });
+  }
+});

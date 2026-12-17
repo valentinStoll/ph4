@@ -21,6 +21,7 @@ import { resolvePhoto } from '../lib/photos';
 import { stripDraftMarker } from '../lib/draftText';
 import { getStarter } from '../lib/recipes';
 import { withBase } from '../lib/url';
+import { META_DESCRIPTIONS } from '../content/site';
 
 const starter = (await getStarter()).data;
 
@@ -39,7 +40,7 @@ function markNoteTarget(paragraph: string, target?: string) {
 const recipesHref = withBase('/#rezepte');
 ---
 
-<BaseLayout title={starter.title} description={starter.subtitle} ogImage="/og/starter.png">
+<BaseLayout title={starter.title} description={META_DESCRIPTIONS.starter} ogImage="/og/starter.png">
   <div class="page starter-page">
     <PageHero
       code={starter.code}

@@ -75,7 +75,7 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [x] 9. Home structure: intro = wordmark + lead + loaf, no button; "Erst der Starter" right after it with Valentin's sentence, jar with stage rows and the only starter button "So füttere ich ihn" (same block on mobile, order heading, sentence, jar, rows, button; the ink box is gone); then Rezepte, Mehl-Übersicht, FAQ, "Über pH4" with the second paragraph. Loaf note "damit dein brot genauso aufgeht". Jar: note removed, mono scale labels "start" (at the = band) and "×2" (twice the fed level) on home and /starter/. Shots .shots/final/b9-*.
 - [x] 10. FAQ only on home: no recipe FAQ or hint section; recipe-only questions moved to the general FAQ (draft); sidebar button "? | WAS ICH GELERNT HABE →" (after the Arbeitsplan closing line on mobile).
 - [x] 11. Recipe subtitles (final, also meta description): Valentin's eight sentences verbatim; the page already used the subtitle as meta and og description.
-- [ ] 12. Meta descriptions home + starter
+- [x] 12. Meta descriptions home + starter (site.ts › META_DESCRIPTIONS; the starter subtitle on the page is unchanged).
 - [ ] 13. Starter row tag "ST-00 →" in every Stückliste
 - [ ] 14. Saatenbrot seed crust step + "1 Handvoll · Leinsamen für die Kruste" (not scaled)
 - [ ] 15. PDF: short lines (Stückliste, steps per daypart, one tip), nothing cut; sentence next to the preview unchanged

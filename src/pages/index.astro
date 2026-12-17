@@ -15,7 +15,7 @@ import StarterJar from '../components/StarterJar.astro';
 import RecipeList from '../components/RecipeList.astro';
 import FlourOverview from '../components/FlourOverview.astro';
 import MarginNote from '../components/MarginNote.astro';
-import { HOME_INTRO } from '../content/site';
+import { HOME_INTRO, META_DESCRIPTIONS } from '../content/site';
 import {
   getFlours,
   getGeneralFaq,
@@ -31,10 +31,7 @@ const starter = (await getStarter()).data;
 const starterHref = withBase('/starter/');
 ---
 
-<BaseLayout
-  title={SITE_NAME}
-  description="pH4: Sauerteig-Rezepte mit Stückliste, Arbeitsplan und Beispiel-Zeitplan."
->
+<BaseLayout title={SITE_NAME} description={META_DESCRIPTIONS.home}>
   <div class="page home">
     <div class="home-wordmark-row">
       <Reveal as="h1" trigger="load" class="home-wordmark" data-home-section="wordmark">

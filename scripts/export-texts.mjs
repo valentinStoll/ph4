@@ -275,9 +275,9 @@ row(
 group('Startseite');
 row('Browser-Tab und Link-Vorschau · Titel · index.astro', 'pH4', F);
 row(
-  'Suchmaschinen und Link-Vorschau · Beschreibung · index.astro',
-  'pH4: Sauerteig-Rezepte mit Stückliste, Arbeitsplan und Beispiel-Zeitplan.',
-  E,
+  'Suchmaschinen und Link-Vorschau · Beschreibung · site.ts › META_DESCRIPTIONS.home',
+  'Mein persönliches Sauerteig-Notizbuch. Wie ich backe, was ich gelernt habe und was dabei schiefgelaufen ist.',
+  F,
 );
 row(
   'Link-Vorschau-Bild · Titel · site.ts › SITE_NOTES.ogDefault.title (auch für 404, Impressum, Datenschutz)',
@@ -431,9 +431,9 @@ for (const topic of TOPICS) {
 group('Starter', 'Seite /starter/.');
 row('Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro', `${starter.title} · pH4`, F);
 row(
-  'Suchmaschinen und Link-Vorschau · Beschreibung · st-00-starter.md › subtitle',
-  starter.subtitle,
-  auto(starter.subtitle),
+  'Suchmaschinen und Link-Vorschau · Beschreibung · site.ts › META_DESCRIPTIONS.starter',
+  'Das Herz jedes Sauerteigs. So füttere und lagere ich meinen Starter und halte ihn ohne großen Aufwand fit.',
+  F,
 );
 row(
   'Link-Vorschau-Bild · Code / Titel · st-00-starter.md › code, title',
