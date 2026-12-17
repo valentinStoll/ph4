@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-17. Gesamt: **1428 Texte**, davon **308 fertig**, **1056 Entwurf**, **64 TODO(valentin)**.
+Stand: 2026-12-17. Gesamt: **1431 Texte**, davon **312 fertig**, **1056 Entwurf**, **63 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -96,7 +96,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-137 Texte: 50 fertig, 86 Entwurf, 1 TODO(valentin).
+140 Texte: 54 fertig, 86 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -107,7 +107,10 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Link-Vorschau-Bild · Wortmarke · og/[slug].astro | pH4 | fertig |
 | Wortmarke oben · index.astro | pH4 | fertig |
 | Einleitung · Bereich, vorgelesen · HomeIntro.astro | Einleitung | fertig |
-| Einleitung · Text · HomeIntro.astro | TODO(valentin): kurzer Einleitungstext. | TODO(valentin) |
+| Wortmarke · Randnotiz mit Pfeil · site.ts › HOME_INTRO.wordmarkNote | pH4 steht für den pH-Wert von Sauerteig | fertig |
+| Einleitung · Leitabsatz (groß) · site.ts › HOME_INTRO.lead | pH4 ist mein persönliches Notizbuch, in dem ich meine Rezepte sammle und sie jetzt auch mit dir teilen will. Hier zeige ich dir, wie ich Sauerteigbrote backe, was ich bisher gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze. | fertig |
+| Einleitung · zweiter Absatz (kleiner) · site.ts › HOME_INTRO.body | Sobald man sich mit Sauerteig beschäftigt, wird man von allen Seiten mit Infos, Tipps und Rezepten erschlagen. So ging es mir auch, als ich letztes Jahr angefangen habe. Deshalb zeige ich euch hier die Rezepte, die ich selbst verwende, und was für mich funktioniert. Ganz ehrlich, ich halte mich auch nicht immer ans Rezept oder an den Zeitplan, und es klappt trotzdem. Es ist wirklich nicht so deep. Probier's einfach aus. | fertig |
+| Einleitung · Satz über dem Knopf · site.ts › HOME_INTRO.ctaLead | Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen Starter. | fertig |
 | Einleitung · Knopf · Code · st-00-starter.md › code | ST-00 | fertig |
 | Einleitung · Knopf · Text · HomeIntro.astro | Zuerst: Starter füttern | fertig |
 | Einleitung · Laib-Grafik, vorgelesen · OvenSpringLoaf.astro | Gestippelte Grafik meines Laibs, der im Ofen aufgeht | fertig |

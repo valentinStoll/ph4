@@ -280,7 +280,26 @@ row(
 row('Link-Vorschau-Bild · Wortmarke · og/[slug].astro', 'pH4', F);
 row('Wortmarke oben · index.astro', 'pH4', F);
 row('Einleitung · Bereich, vorgelesen · HomeIntro.astro', 'Einleitung', F);
-row('Einleitung · Text · HomeIntro.astro', 'TODO(valentin): kurzer Einleitungstext.', T);
+row(
+  'Wortmarke · Randnotiz mit Pfeil · site.ts › HOME_INTRO.wordmarkNote',
+  'pH4 steht für den pH-Wert von Sauerteig',
+  F,
+);
+row(
+  'Einleitung · Leitabsatz (groß) · site.ts › HOME_INTRO.lead',
+  'pH4 ist mein persönliches Notizbuch, in dem ich meine Rezepte sammle und sie jetzt auch mit dir teilen will. Hier zeige ich dir, wie ich Sauerteigbrote backe, was ich bisher gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze.',
+  F,
+);
+row(
+  'Einleitung · zweiter Absatz (kleiner) · site.ts › HOME_INTRO.body',
+  "Sobald man sich mit Sauerteig beschäftigt, wird man von allen Seiten mit Infos, Tipps und Rezepten erschlagen. So ging es mir auch, als ich letztes Jahr angefangen habe. Deshalb zeige ich euch hier die Rezepte, die ich selbst verwende, und was für mich funktioniert. Ganz ehrlich, ich halte mich auch nicht immer ans Rezept oder an den Zeitplan, und es klappt trotzdem. Es ist wirklich nicht so deep. Probier's einfach aus.",
+  F,
+);
+row(
+  'Einleitung · Satz über dem Knopf · site.ts › HOME_INTRO.ctaLead',
+  'Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen Starter.',
+  F,
+);
 row('Einleitung · Knopf · Code · st-00-starter.md › code', 'ST-00', F);
 row('Einleitung · Knopf · Text · HomeIntro.astro', 'Zuerst: Starter füttern', F);
 row(

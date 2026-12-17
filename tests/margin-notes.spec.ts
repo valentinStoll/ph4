@@ -108,6 +108,15 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
             x: glyph.x + glyph.width,
             y: glyph.y + metrics.fontBoundingBoxAscent - inkMiddleAboveBaseline,
           };
+        } else if (note.closest('.home-wordmark-row')) {
+          // Round 5: the name note points at the wordmark; target = the point
+          // of the wordmark box nearest to the tip.
+          label = 'wordmark';
+          const rect = pageRect(document.querySelector('.home-wordmark')!.getBoundingClientRect());
+          target = {
+            x: Math.min(Math.max(tip.x, rect.x), rect.x + rect.width),
+            y: Math.min(Math.max(tip.y, rect.y), rect.y + rect.height),
+          };
         } else {
           label = 'step';
           const stepText = note.parentElement!.querySelector('[data-note-target="step-text"]')!;
@@ -182,7 +191,9 @@ async function checkNotes(
 test('home: loaf and jar notes point at their targets', async ({ page }, testInfo) => {
   await page.goto(basePath());
   // Mobile hides the full jar block (and its note); desktop hides the compact one.
-  const expected = testInfo.project.name.startsWith('mobile') ? ['loaf'] : ['loaf', 'jar'];
+  const expected = testInfo.project.name.startsWith('mobile')
+    ? ['wordmark', 'loaf']
+    : ['wordmark', 'loaf', 'jar'];
   await checkNotes(page, testInfo, expected, 'home');
 });
 

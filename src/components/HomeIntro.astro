@@ -11,7 +11,7 @@ import StarterButton from './StarterButton.astro';
 import OvenSpringLoaf from './OvenSpringLoaf.astro';
 import DimensionLine from './DimensionLine.astro';
 import MarginNote from './MarginNote.astro';
-import { SITE_NOTES } from '../content/site';
+import { HOME_INTRO, SITE_NOTES } from '../content/site';
 
 interface Props {
   starter: { code: string };
@@ -23,7 +23,9 @@ const { starter, starterHref } = Astro.props;
 
 <section class="home-intro" aria-label="Einleitung" data-home-section="intro">
   <div class="home-intro__text">
-    <p class="home-intro__lead">TODO(valentin): kurzer Einleitungstext.</p>
+    <p class="home-intro__lead">{HOME_INTRO.lead}</p>
+    <p class="home-intro__body">{HOME_INTRO.body}</p>
+    <p class="home-intro__cta-lead">{HOME_INTRO.ctaLead}</p>
     <StarterButton variant="cta" code={starter.code} href={starterHref} class="home-intro__cta">
       Zuerst: Starter füttern
     </StarterButton>
@@ -78,14 +80,31 @@ const { starter, starterHref } = Astro.props;
   .home-intro__text {
     display: flex;
     flex-direction: column;
-    gap: 36px;
     align-items: flex-start;
   }
 
+  /* Lead larger; the second paragraph smaller and set apart (Valentin round 5);
+   * the CTA lead sits directly above the blue CTA. */
   .home-intro__lead {
-    max-width: 34ch;
-    font-size: 21px;
+    max-width: 52ch;
+    font-size: 20px;
     line-height: 1.4;
+  }
+
+  .home-intro__body {
+    max-width: 72ch;
+    margin-top: 20px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .home-intro__cta-lead {
+    max-width: 60ch;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 600;
   }
 
   .home-intro__loaf {
@@ -131,6 +150,21 @@ const { starter, starterHref } = Astro.props;
       font-size: 18px;
     }
 
+    .home-intro__body,
+    .home-intro__cta-lead {
+      font-size: 15px;
+    }
+
+    .home-intro__body {
+      margin-top: 0;
+    }
+
+    /* The CTA lead follows the loaf together with the CTA. */
+    .home-intro__cta-lead {
+      order: 1;
+      margin: calc(10px - var(--space-m)) 0 0;
+    }
+
     /* Portrait: the CTA follows the loaf (B-083). The text block dissolves
      * into the grid so the CTA can be ordered after the figure. */
     .home-intro__text {
@@ -145,7 +179,7 @@ const { starter, starterHref } = Astro.props;
       min-height: 44px;
       /* The figure's bottom padding ends just under the dimension label:
        * replace the grid gap by a small one so the CTA sits close under it. */
-      margin-top: calc(10px - var(--space-m));
+      margin-top: calc(8px - var(--space-m));
       padding: 10px 14px;
     }
 
@@ -209,6 +243,11 @@ const { starter, starterHref } = Astro.props;
 
     .home-intro__lead {
       font-size: 16px;
+    }
+
+    .home-intro__body,
+    .home-intro__cta-lead {
+      font-size: 13px;
     }
 
     .home-intro__loaf {

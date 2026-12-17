@@ -44,12 +44,24 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 medium → stop criterion met; batches 1–8 committed. Open: B-005, B-015 (low), plus "needs Valentin" rows. 5.3b only if usage is left.
 
 ## Where to continue
-QA round 1 is complete (all 12 cells: 1512, 1280, 390 × home+starter, published, drafts, PDF/404/legal; results in docs/qa/). Matrix and deduplicated fails B-093…B-111 are in BUGS.md ("QA matrix (round 1)").
-Next:
-1. `df -h ~` (disk rule; .shots/qa-1 is the current round).
-2. Fix in batches, builder → verify → commit: batch K (layout/CSS: B-093…B-101), batch L (logic: B-102…B-107, B-110), batch M (content: B-108, B-109, the fixable parts of B-111).
-3. Re-run failing cells with fresh critics (desktop cells first, they predate round 4) until all pass.
-4. Then 5.1 → 5.4 again (refresh REPORT.md, incl. drafts, TEXTE.md, rounds 3 and 4).
+**Round 5 mode (2026-12-17, Valentin):** no open-ended quality loop. Work through the fixed list in "Round 5" below, in order, one commit per numbered block; then write REPORT.md (per block, screenshots at 1512 and 390 in .shots/final/) and stop. QA batch M (B-108, B-109, B-111) was not started when its builder stopped (no changes left behind); it is not part of round 5 and stays open in BUGS.md.
+
+## Round 5 (Valentin's fixed list, 2026-12-17)
+Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "ScreenRecording_09-27-2026 19-31-08_1.mov".
+- [x] 1. Home intro: Valentin's lead, second paragraph, CTA lead and wordmark note, verbatim (src/content/site.ts › HOME_INTRO). 1512×860: wordmark ends y 409, lead starts 436, CTA ends 826, loaf ends 826. Shots .shots/final/b1-home-1512.jpg, -390.jpg.
+- [ ] 2. Starter page
+- [ ] 3. Recipes from rezepte-sauerteig.md + rezept-varianten.md
+- [ ] 4. Flour overview on home
+- [ ] 5. FAQ
+- [ ] 6. Media
+- [ ] 7. Design (wordmark texture, /test/texture/)
+- [ ] 8. Leftovers
+
+Assumptions (round 5):
+- Block 1: the second paragraph is "set apart" by space (22px) and a smaller size (15px vs 20px lead), no rule (Q5: rules only where needed). The CTA lead is 15px semibold, 10px above the CTA.
+- Block 1: the wordmark note sits right of the wordmark's top (Rock Salt 16px, arrow pointing down-left at the "4"); on mobile there is no room beside the wordmark, so a second instance sits under it with an up-left arrow (only one is displayed at a time).
+- Block 1: mobile portrait: the full text comes before the loaf (order text, loaf, CTA lead, CTA as before), so the loaf is no longer in the first mobile screen; only the wordmark and the intro's start are (tests/above-the-fold.spec.ts).
+- Block 1: phone landscape (360–390px high) cannot show Valentin's full text and the CTA in the first screen without cutting the text; the text is never cut, so there only the intro's start must be in the first screen (tests/landscape.spec.ts).
 
 ## Valentin round 4 (2026-12-17): new BR-01 media + general FAQ texts
 Order: (1) media from incoming/ (photos BR-01 hero + detail, crumb squeeze video, 3 variants on /test/crumb-video/), (2) general FAQ content, then continue "Where to continue".

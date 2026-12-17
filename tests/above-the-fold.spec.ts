@@ -27,9 +27,18 @@ async function expectInFirstScreen(page: Page, locator: Locator, name: string) {
   expect(box!.x + box!.width, `${name} right`).toBeLessThanOrEqual(viewport.width);
 }
 
-test('home: wordmark and complete loaf are in the first screen', async ({ page }) => {
+test('home: wordmark and complete loaf are in the first screen', async ({ page }, testInfo) => {
+  // Round 5: on mobile Valentin's full intro text comes before the loaf (text
+  // never cut), so there only the wordmark and the intro's start must be in the
+  // first screen; desktop and laptop keep the whole loaf.
   await openAtTop(page, '/');
   const intro = page.locator('[data-home-section="intro"]');
+  if (isMobileProject(testInfo.project.name)) {
+    await expectInFirstScreen(page, page.locator('[data-home-section="wordmark"]'), 'wordmark');
+    const lead = (await intro.locator('.home-intro__lead').boundingBox())!;
+    expect(lead.y, 'intro starts in the first screen').toBeLessThan(page.viewportSize()!.height);
+    return;
+  }
   await expectInFirstScreen(page, page.locator('[data-home-section="wordmark"]'), 'wordmark');
   await expectInFirstScreen(page, intro.locator('[data-oven-spring-loaf]'), 'loaf');
   await expectInFirstScreen(page, intro.locator('[data-dimension-line]'), 'dimension line');

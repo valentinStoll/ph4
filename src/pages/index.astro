@@ -11,6 +11,8 @@ import HomeIntro from '../components/HomeIntro.astro';
 import HomeLessons from '../components/HomeLessons.astro';
 import StarterJar from '../components/StarterJar.astro';
 import RecipeList from '../components/RecipeList.astro';
+import MarginNote from '../components/MarginNote.astro';
+import { HOME_INTRO } from '../content/site';
 import {
   getFlours,
   getGeneralFaq,
@@ -32,9 +34,34 @@ const starterHref = withBase('/starter/');
   description="pH4: Sauerteig-Rezepte mit Stückliste, Arbeitsplan und Beispiel-Zeitplan."
 >
   <div class="page home">
-    <Reveal as="h1" trigger="load" class="home-wordmark" data-home-section="wordmark">
-      pH4
-    </Reveal>
+    <div class="home-wordmark-row">
+      <Reveal as="h1" trigger="load" class="home-wordmark" data-home-section="wordmark">
+        pH4
+      </Reveal>
+      <!-- Valentin round 5: what the name means, arrow at the wordmark. -->
+      <MarginNote
+        arrowDirection="down-left"
+        arrowPosition="start"
+        arrowWidth={46}
+        size={16}
+        rotate={-3}
+        class="home-wordmark-note home-wordmark-note--wide"
+      >
+        {HOME_INTRO.wordmarkNote}
+      </MarginNote>
+      <!-- Mobile: no room beside the wordmark, so the note sits under it,
+           arrow pointing up at it (only one of the two is displayed). -->
+      <MarginNote
+        arrowDirection="up-left"
+        arrowPosition="start"
+        arrowWidth={34}
+        size={13}
+        rotate={-2}
+        class="home-wordmark-note home-wordmark-note--narrow"
+      >
+        {HOME_INTRO.wordmarkNote}
+      </MarginNote>
+    </div>
 
     <HomeIntro starter={starter} starterHref={starterHref} />
 
@@ -95,6 +122,41 @@ const starterHref = withBase('/starter/');
   /* Giant stencil wordmark (Final-Start: 50vw, line-height .82), bounded by
    * the viewport height so wordmark, loaf and CTA fit above the fold
    * (SPEC §4, laptop 1512×860). */
+  /* Wordmark with the handwritten name note beside its top right
+   * (Valentin round 5); the note stays above the lifted loaf. */
+  .home-wordmark-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .home-wordmark-row :global(.home-wordmark-note) {
+    flex: 0 1 15em;
+    margin: clamp(16px, 4vh, 40px) 0 0 -6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-wordmark-row :global(.home-wordmark-note--narrow) {
+    display: none;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .home-wordmark-row {
+      flex-wrap: wrap;
+    }
+
+    .home-wordmark-row :global(.home-wordmark-note--wide) {
+      display: none;
+    }
+
+    .home-wordmark-row :global(.home-wordmark-note--narrow) {
+      display: flex;
+      flex: 1 1 100%;
+      margin: -8px 0 0 22%;
+    }
+  }
+
   .home :global(.home-wordmark) {
     margin: 8px 0 0 -6px;
     font-family: var(--font-stencil);

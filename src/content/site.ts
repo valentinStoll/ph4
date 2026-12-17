@@ -25,6 +25,20 @@ export const SITE_NOTES = {
 } as const;
 
 /**
+ * Home intro, Valentin's final wording (round 5, use exactly).
+ */
+export const HOME_INTRO = {
+  /** Lead paragraph, larger. */
+  lead: 'pH4 ist mein persönliches Notizbuch, in dem ich meine Rezepte sammle und sie jetzt auch mit dir teilen will. Hier zeige ich dir, wie ich Sauerteigbrote backe, was ich bisher gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze.',
+  /** Second paragraph, smaller and set apart. */
+  body: "Sobald man sich mit Sauerteig beschäftigt, wird man von allen Seiten mit Infos, Tipps und Rezepten erschlagen. So ging es mir auch, als ich letztes Jahr angefangen habe. Deshalb zeige ich euch hier die Rezepte, die ich selbst verwende, und was für mich funktioniert. Ganz ehrlich, ich halte mich auch nicht immer ans Rezept oder an den Zeitplan, und es klappt trotzdem. Es ist wirklich nicht so deep. Probier's einfach aus.",
+  /** Line directly above the blue starter CTA. */
+  ctaLead: 'Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen Starter.',
+  /** Handwritten note with arrow at the "pH4" wordmark. */
+  wordmarkNote: 'pH4 steht für den pH-Wert von Sauerteig',
+} as const;
+
+/**
  * Rough bake-time hint per scale factor, clearly an estimate (general rule of
  * thumb, not Valentin's measured times). Shown right after the bake time in the
  * work-plan step marked `bake: true`; none at 1× (the plan's time applies).

@@ -188,7 +188,14 @@ test('home hero CTA: one line, at least 44px tall; on mobile small and right bel
   expect(ctaBox.y, 'CTA below the dimension label').toBeGreaterThan(
     dimensionLabel.y + dimensionLabel.height,
   );
-  expect(ctaBox.y - (figure.y + figure.height), 'CTA close to the loaf').toBeLessThanOrEqual(24);
+  // Round 5: Valentin's CTA lead sits between the loaf and the CTA.
+  const ctaLead = (await intro.locator('.home-intro__cta-lead').boundingBox())!;
+  expect(ctaLead.y - (figure.y + figure.height), 'CTA lead close to the loaf').toBeLessThanOrEqual(
+    24,
+  );
+  expect(ctaBox.y - (ctaLead.y + ctaLead.height), 'CTA right under its lead').toBeLessThanOrEqual(
+    16,
+  );
   expect(ctaBox.height, 'smaller than the desktop CTA').toBeLessThanOrEqual(56);
   expect(ctaBox.x + ctaBox.width).toBeLessThanOrEqual(page.viewportSize()!.width);
 });

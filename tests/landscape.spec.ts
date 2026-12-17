@@ -206,8 +206,11 @@ for (const size of SMALL_LANDSCAPES) {
     await page.setViewportSize(size);
     await page.goto(basePath());
     await page.evaluate(() => document.fonts.ready);
-    const cta = await page.locator('.home-intro__text a').first().boundingBox();
-    expect(cta!.y + cta!.height, 'home CTA in first viewport').toBeLessThanOrEqual(vh);
+    // Round 5: Valentin's full intro text is longer than a phone-landscape
+    // screen; the text is never cut, so only the intro's start must be in the
+    // first viewport (the CTA follows after scrolling).
+    const lead = await page.locator('.home-intro__lead').boundingBox();
+    expect(lead!.y, 'home intro starts in first viewport').toBeLessThan(vh);
 
     const row = page.locator('.recipe-row').first();
     await row.scrollIntoViewIfNeeded();
