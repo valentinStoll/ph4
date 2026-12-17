@@ -60,7 +60,7 @@ Order: (1) media from incoming/ (photos BR-01 hero + detail, crumb squeeze video
 Status:
 - [x] 2. General FAQ: committed in f5b00ec (Valentin's texts, flour table), then restructured by topic (variant A, Valentin's decision) and the flour list rebuilt from incoming/mehl-uebersicht.md (commit "feat(faq): general FAQ by topic, corrected flour list").
   Structure: entries carry `topic` (GENERAL_FAQ_TOPICS in src/lib/faqTopics.ts: Erste Schritte, Starter, Teig & Gare, Backen & Aufbewahren, Mehl, Equipment) and an optional tag (ging schief / abkürzung). The former "erste schritte" entries have no tag. Flour list: Ballaststoffe kept in flours.yaml (`fiber`), never shown; "keine Angabe" → "–"; intro and the three rule sentences kept as written before (not the list's shorter "Faustregeln"); "wie oben" kept word for word.
-- [~] 1. Media: see "Media round 4" below.
+- [x] 1. Media: photos done; video variants built, web files need Valentin's ffmpeg run (see "Media round 4").
 
 Assumptions (round 4):
 - Flour table at 390: each flour as a compact stacked block (name, origin, then label/value rows), no horizontal scrolling. Cleaner than a 5-column table scrolled sideways inside an accordion; group subheadings stay.
@@ -71,6 +71,42 @@ Questions for Valentin (round 4):
 - "Mein Starter ist zu früh fertig": please confirm "8 bis 12 h" for a 1:5:5 feed (you marked it as to be confirmed).
 - "Woher bekomme ich einen Starter?": you want "oder schreib mir" added. Context: the site has no contact option yet (Impressum data is still open, C13). Add it once a contact option exists; which one (mail, Instagram)?
 - Flour list: "Wie wird das Brot fluffiger?" says "Welche Mehle ich benutze, findest du weiter unten." With the topic order the Mehl topic is indeed further down (after Teig & Gare), so it still fits; say if you want a link there instead.
+
+## Media round 4 (2026-12-17)
+Photos (done, commit c22ef3b). Contact sheet: .shots/media/contact-sheet.jpg (candidates + current photos), final picks .shots/media/chosen.jpg.
+- BR-01 hero = IMG_1209 (the only whole-loaf shot), crop "hero A": 4:3 around the loaf with a little table around it, 2000×1500. Chosen over the full-width crop because the loaf fills the frame like rund.jpg did.
+- BR-01 detail = IMG_1226, 4:3 around the whole slice with the cut loaf below (Valentin asked for the whole bread, not a close crop), 1600×1200.
+- Starter page = IMG_1190, square crop around the jar (a 4:3 landscape crop would cut the jar), 1400×1400, framed DetailPhoto below the Fütterung block, alt text and caption as given.
+- rund.jpg and krume.jpg stay in src/assets/photos (krume.jpg is still BR-02's crumb).
+- Look: tools/photo_look.py cannot run here (no PIL, and its modules grade.py / grade2.py are not in the repo). tools/photo_look.mjs is a Node/sharp port of its formula; the missing helpers are reconstructed from their names and arguments (see the file header). Tuned to match the existing photos (milder levels, little white balance; a stronger balance turned the white table mint). Question for Valentin: if you still have grade.py/grade2.py, add them to tools/ and I re-render the three photos with the original script.
+- Missing JPGs were first only HEIC; HEIC decoding fails in the sandbox (black frames), Valentin converted them with sips.
+
+Video (variants built, the file itself still needs Valentin): IMG_1234.mov is 4.9 s, HEVC 3840×2160 with an audio track. There is no ffmpeg here, and AVFoundation decoding hangs in the sandbox, so the web files are not made yet. Run these in the repo root (ffmpeg rotates the iPhone clip upright on its own; crop is a centred 4:3; the look is approximated with eq/colorbalance at the same 60 % strength; no grain in video, it costs too much bitrate):
+
+```sh
+mkdir -p public/media
+LOOK="crop='min(iw,ih*4/3)':'min(ih,iw*3/4)',scale=960:720:flags=lanczos,colorchannelmixer=rr=1.036:bb=0.928,eq=saturation=0.92:contrast=0.92:brightness=0.03,colorbalance=rs=-0.012:gs=0.004:bs=0.012:rh=0.009:bh=-0.009,format=yuv420p"
+# A and B: muted loop, H.264 + WebM (target ≤ 1.5 MB each)
+ffmpeg -i incoming/IMG_1234.mov -an -vf "$LOOK" -c:v libx264 -profile:v high -preset slow -crf 26 -maxrate 2M -bufsize 4M -movflags +faststart public/media/krume-federt.mp4
+ffmpeg -i incoming/IMG_1234.mov -an -vf "$LOOK" -c:v libvpx-vp9 -b:v 0 -crf 38 -row-mt 1 public/media/krume-federt.webm
+# C: scroll scrubbing needs a keyframe on every frame (bigger file; if over 1.5 MB use -crf 30 or scale=640:480 in LOOK)
+ffmpeg -i incoming/IMG_1234.mov -an -vf "$LOOK" -c:v libx264 -preset slow -crf 28 -g 1 -movflags +faststart public/media/krume-federt-scrub.mp4
+# Poster: first frame, then the exact photo look
+ffmpeg -i incoming/IMG_1234.mov -frames:v 1 -vf "crop='min(iw,ih*4/3)':'min(ih,iw*3/4)',scale=1600:1200" -y public/media/poster-raw.jpg
+node tools/photo_look.mjs public/media/poster-raw.jpg public/media/krume-federt-poster.jpg 0 0 1600 1200 800 && rm public/media/poster-raw.jpg
+ls -la public/media
+```
+Only the squeeze part: put `-ss <start> -t <length>` before `-i` (whole clip is 4.9 s, inside the 3–6 s target). After that `npm run build`; /test/crumb-video/ picks the files up automatically (missing files = poster with "video folgt").
+
+/test/crumb-video/ (CrumbVideo.astro, frames at the recipe aside width; pick one):
+- A Hover/Tipp: the photo stands; hover (mouse) or tap plays the squeeze once in place, then the photo returns.
+  Quiet by default, the motion is a small reward for curiosity; on touch it needs a tap.
+- B Schleife: the video loops silently while the frame is in view, handwritten "federt zurück" points at it.
+  Most visible; motion keeps running next to the work plan, which can distract while reading.
+- C Scroll: the squeeze follows the scroll position while the frame passes through the viewport.
+  Playful and tied to reading; needs the keyframe-dense file and feels odd when scrolling fast.
+- Recommendation: A. It keeps the reference-book calm of the recipe page and still shows the spring-back on demand.
+All: muted, playsinline, no audio track, sources attach ~300 px before the frame is in view, fixed 4:3 frame (no layout shift, heights measured equal before/after play), reduced motion = poster with a 44 px play button (nothing loads until it is pressed). Checked with a recorded dummy WebM: A plays once on hover and on tap (390) and returns to the photo; B loops in view and pauses outside; C maps scroll to time (1.84 → 2.75 s over 600 px); no horizontal overflow at 390. Real seeking for C could not be tested here (the test server has no range requests; GitHub Pages has).
 
 ## FAQ polish round 4 (variants for Valentin, 2026-12-17)
 Answer structure is live (Valentin's wording split only, verified word for word): paragraphs at blank lines, `### ` lines are small mono subheadings (src/lib/answerBlocks.ts, same label style as the flour table groups). Split: Was brauche ich am Anfang (with the 4 subheadings as given), Mein Brot geht im Ofen kaum auf, Der Teig klebt am Gärkorb fest, Mein Gärkorb ist eigentlich zu klein, Woher bekomme ich einen Starter, Wie oft backe ich, Discard. Answers of up to 4 sentences stay one paragraph. QA Q26 added.

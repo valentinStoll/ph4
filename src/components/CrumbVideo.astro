@@ -1,0 +1,332 @@
+---
+/**
+ * Crumb squeeze video in the framed "detail" style (Valentin round 4, test
+ * page /test/crumb-video/; not on a recipe page until he picks a variant).
+ *
+ * Variants:
+ * - `hover`: the photo shows; hover (fine pointer) or tap plays the squeeze
+ *   once in place, then the photo returns.
+ * - `loop`: the video loops silently while the frame is in view, with a
+ *   handwritten note "federt zurück" pointing at it.
+ * - `scrub`: the squeeze follows the scroll position while the frame passes
+ *   through the viewport (needs a file with dense keyframes, see progress.md).
+ *
+ * All: muted, playsinline, no audio track, lazy (sources attach shortly
+ * before the frame scrolls into view), fixed 4:3 frame so nothing shifts.
+ * Reduced motion: poster only with a play button; a tap plays it once.
+ * Until the files exist in public/media/ (ffmpeg commands in progress.md) the
+ * frame shows the poster with a small "video folgt" note.
+ */
+import { existsSync } from 'node:fs';
+import { getImage } from 'astro:assets';
+import MarginNote from './MarginNote.astro';
+import { resolvePhoto } from '../lib/photos';
+import { withBase } from '../lib/url';
+
+interface Props {
+  variant: 'hover' | 'loop' | 'scrub';
+  caption: string;
+  /** Fallback poster while public/media/ has no poster yet. */
+  fallbackPhoto: string;
+  class?: string;
+}
+
+const { variant, caption, fallbackPhoto, class: extraClass } = Astro.props;
+const MEDIA = 'krume-federt';
+const hasFile = (file: string) => existsSync(`public/media/${file}`);
+// Scrubbing needs dense keyframes, so the scrub variant has its own files.
+const stem = variant === 'scrub' ? `${MEDIA}-scrub` : MEDIA;
+const sources = [
+  { file: `${stem}.webm`, type: 'video/webm' },
+  { file: `${stem}.mp4`, type: 'video/mp4' },
+]
+  .filter(({ file }) => hasFile(file))
+  .map(({ file, type }) => ({ src: withBase(`/media/${file}`), type }));
+const hasVideo = sources.length > 0;
+const posterUrl = hasFile(`${MEDIA}-poster.jpg`)
+  ? withBase(`/media/${MEDIA}-poster.jpg`)
+  : (await getImage({ src: resolvePhoto(fallbackPhoto), width: 800, format: 'webp' })).src;
+---
+
+<figure
+  class:list={['crumb-video', `crumb-video--${variant}`, extraClass]}
+  data-crumb-video={variant}
+  data-has-video={hasVideo ? 'true' : 'false'}
+>
+  <div class="crumb-video__stage">
+    <img
+      class="crumb-video__poster"
+      src={posterUrl}
+      alt=""
+      width="800"
+      height="600"
+      loading="lazy"
+    />
+    {hasVideo && (
+      <video
+        class="crumb-video__video"
+        muted
+        playsinline
+        preload="none"
+        poster={posterUrl}
+        loop={variant === 'loop'}
+        aria-label="Die Krume wird zusammengedrückt und federt zurück."
+        data-sources={JSON.stringify(sources)}
+      />
+    )}
+    {hasVideo && (
+      <button class="crumb-video__play" type="button" aria-label="Video abspielen" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M6 4 L16 10 L6 16 Z" />
+        </svg>
+      </button>
+    )}
+    {!hasVideo && <span class="crumb-video__pending">video folgt</span>}
+  </div>
+  {variant === 'loop' && (
+    <MarginNote
+      class="crumb-video__note"
+      arrowDirection="down-left"
+      arrowPosition="end"
+      size={15}
+      rotate={-2.5}
+    >
+      federt zurück
+    </MarginNote>
+  )}
+  <figcaption class="crumb-video__caption">
+    <span class="crumb-video__label">detail</span>
+    <span class="crumb-video__text">{caption}</span>
+  </figcaption>
+</figure>
+
+<script>
+  // One controller per frame; re-run after View-Transition navigation.
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  function attachSources(video: HTMLVideoElement) {
+    if (video.dataset.loaded) return;
+    const sources: { src: string; type: string }[] = JSON.parse(video.dataset.sources ?? '[]');
+    for (const { src, type } of sources) {
+      const source = document.createElement('source');
+      source.src = src;
+      source.type = type;
+      video.append(source);
+    }
+    video.dataset.loaded = 'true';
+    video.preload = 'auto';
+    video.load();
+  }
+
+  function playOnce(frame: HTMLElement, video: HTMLVideoElement) {
+    attachSources(video);
+    video.loop = false;
+    video.currentTime = 0;
+    frame.classList.add('is-playing');
+    video.play().catch(() => frame.classList.remove('is-playing'));
+  }
+
+  function setup(frame: HTMLElement) {
+    if (frame.dataset.ready || frame.dataset.hasVideo !== 'true') return;
+    frame.dataset.ready = 'true';
+    const variant = frame.dataset.crumbVideo;
+    const video = frame.querySelector<HTMLVideoElement>('.crumb-video__video');
+    const play = frame.querySelector<HTMLButtonElement>('.crumb-video__play');
+    if (!video || !play) return;
+
+    // Played once (hover variant, reduced-motion button): back to the photo.
+    video.addEventListener('ended', () => frame.classList.remove('is-playing'));
+
+    // Reduced motion: poster with a play button, a tap plays once.
+    if (reducedMotion.matches) {
+      play.hidden = false;
+      play.addEventListener('click', () => playOnce(frame, video));
+      return;
+    }
+
+    // Lazy: attach the sources shortly before the frame is in view.
+    const nearObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          attachSources(video);
+          nearObserver.disconnect();
+        }
+      },
+      { rootMargin: '300px 0px' },
+    );
+    nearObserver.observe(frame);
+
+    if (variant === 'hover') {
+      if (finePointer.matches) {
+        frame.addEventListener('pointerenter', () => {
+          if (!frame.classList.contains('is-playing')) playOnce(frame, video);
+        });
+      }
+      // Touch and keyboard: the frame itself is the control.
+      play.hidden = finePointer.matches;
+      play.addEventListener('click', () => playOnce(frame, video));
+      frame.querySelector('.crumb-video__stage')?.addEventListener('click', (event) => {
+        if (event.target !== play && !play.contains(event.target as Node)) playOnce(frame, video);
+      });
+    }
+
+    if (variant === 'loop') {
+      const viewObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            attachSources(video);
+            video.loop = true;
+            frame.classList.add('is-playing');
+            video.play().catch(() => frame.classList.remove('is-playing'));
+          } else {
+            video.pause();
+          }
+        },
+        { threshold: 0.4 },
+      );
+      viewObserver.observe(frame);
+    }
+
+    if (variant === 'scrub') {
+      frame.classList.add('is-playing');
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+        const rect = frame.getBoundingClientRect();
+        const viewport = window.innerHeight;
+        const progress = Math.min(1, Math.max(0, (viewport - rect.top) / (viewport + rect.height)));
+        video.currentTime = progress * (video.duration - 0.05);
+      };
+      const request = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      };
+      video.addEventListener('loadedmetadata', update);
+      window.addEventListener('scroll', request, { passive: true });
+      document.addEventListener(
+        'astro:before-swap',
+        () => window.removeEventListener('scroll', request),
+        {
+          once: true,
+        },
+      );
+    }
+  }
+
+  const init = () => document.querySelectorAll<HTMLElement>('[data-crumb-video]').forEach(setup);
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  /* Same frame as DetailPhoto: 2px ink frame, paper, caption bar. */
+  .crumb-video {
+    position: relative;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .crumb-video__stage {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .crumb-video__poster,
+  .crumb-video__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .crumb-video__video {
+    opacity: 0;
+    transition: opacity var(--dur-fast) ease;
+  }
+
+  .crumb-video.is-playing .crumb-video__video {
+    opacity: 1;
+  }
+
+  .crumb-video--hover .crumb-video__stage {
+    cursor: pointer;
+  }
+
+  .crumb-video__play {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .crumb-video__play[hidden] {
+    display: none;
+  }
+
+  .crumb-video__play svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+
+  .crumb-video__pending {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 4px 8px;
+    border: var(--rule-thin) solid var(--ink);
+    background: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  /* "federt zurück": handwritten, outside the frame, arrow pointing in. */
+  .crumb-video :global(.crumb-video__note) {
+    position: absolute;
+    top: -46px;
+    right: 8px;
+    color: var(--accent);
+  }
+
+  .crumb-video__caption {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: stretch;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .crumb-video__label {
+    padding: 8px 12px;
+    border-right: var(--rule) solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 16px;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .crumb-video__text {
+    align-self: center;
+    padding: 6px 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+    text-transform: lowercase;
+  }
+</style>
