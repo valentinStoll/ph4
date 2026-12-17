@@ -44,8 +44,13 @@ Valentin finds the site far from finished. Mode: BUGS.md is the work list. Round
 Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 medium → stop criterion met; batches 1–8 committed. Open: B-005, B-015 (low), plus "needs Valentin" rows. 5.3b only if usage is left.
 
 ## Where to continue
-**Stopped 2026-12-17 on the disk rule:** after batch G (commit 8dba198) `df -h ~` showed 1.97 GB free even after cleaning `.shots/` (it holds only batch-f and batch-g, ~5 MB). The repo itself is small (dist 34 MB, no large caches); the space is used outside the project. Resumed 2026-12-17 (39 GB free). Order: batch H → docs/TEXTE.md (Valentin: every user-facing text grouped by page — Startseite, Starter, BR-01…BR-08, PDF, 404 — with field/location, current text, draft/TODO status; plain markdown; own commit) (B-079 home FAQ accordions, B-080 mobile FAQ questions, B-083 mobile starter CTA below the loaf); then batch I (B-076 schedule notes as handwriting) → B-087 (PDF bake step condensed too far) → QA matrix → 5.1–5.4.
-Round 3 in progress (see next section). After its batches: QA matrix (docs/QA.md × every route × 1512/1280/390, fresh critic per cell group, results in BUGS.md "QA matrix"), fix all fails, re-run until all pass. Only then 5.1 → 5.4 again (refresh REPORT.md).
+**Stopped 2026-12-17 ~01:00 (paused until 01:50 Europe/Berlin), during QA round 1.** Round 3 batches F, G, H, I, J and docs/TEXTE.md are committed (last commit c197f1d); B-076…B-092 fixed. The shell also failed with "fork failed: resource temporarily unavailable" (probably leftover Chromium processes from the critics), so the last notes were written with the file tool and are NOT committed yet: docs/qa/round-1-1512.md, this section.
+Resume in this order:
+1. Check `df -h ~` (disk rule) and that the shell works; commit docs/qa/ + progress.md.
+2. QA round 1, wave 1 (1512): re-run the draft-recipe cell (BR-03, BR-04, BR-06, BR-07, BR-08) with a fresh critic; the other three 1512 cells are done (fails in docs/qa/round-1-1512.md).
+3. Waves 2 (1280×800) and 3 (390×844): four fresh critics each (home+starter, published recipes, draft recipes, PDF/404/legal), same prompt as wave 1, screenshots under .shots/qa-1/<viewport>/<group>/ as JPEG.
+4. Write the full matrix into BUGS.md ("QA matrix" section: rows Q1–Q24, columns route × viewport) and add every fail as a B-row; fix in batches (builder → verify → commit), then re-run the failing cells with fresh critics until all pass.
+5. Then 5.1 → 5.4 again (refresh REPORT.md, incl. drafts, TEXTE.md, round 3).
 
 ## Valentin feedback round 3 (2026-12-17)
 Quality process: docs/QA.md is the checklist (built from all feedback). builder runs on the session model (model line removed from .claude/agents/builder.md, uncommitted, Valentin's file); reviewer stays Sonnet. Questions for Valentin always carry the original explanation/context.
