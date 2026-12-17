@@ -187,8 +187,12 @@ test.describe('recipe /rezepte/br-01-weizenbrot/', () => {
             { name: 'parts list', selector: '.parts-list' },
             { name: 'parts rows', selector: '.parts-list__table tbody tr', min: 5 },
             { name: 'parts amounts', selector: '.parts-list__amount', min: 5 },
-            { name: 'crumb photo', selector: '.recipe-aside__crumb-img', text: false },
-            { name: 'crumb caption', selector: '.recipe-aside__caption' },
+            {
+              name: 'crumb photo',
+              selector: '.recipe-aside__crumb .detail-photo__img',
+              text: false,
+            },
+            { name: 'crumb caption', selector: '.recipe-aside__crumb .detail-photo__caption' },
           ]),
       { name: 'Schriftfeld', selector: '.title-block__field', min: 2 },
       { name: 'work plan heading', selector: '.recipe-work .section-heading' },
@@ -218,7 +222,11 @@ test.describe('recipe /rezepte/br-01-weizenbrot/', () => {
 
   test('images are decoded', async ({ page }) => {
     await open(page, PATH);
-    for (const selector of ['.recipe-hero__img', '.recipe-aside__crumb-img', '.recipe-pdf__img']) {
+    for (const selector of [
+      '.recipe-hero__img',
+      '.recipe-aside__crumb .detail-photo__img',
+      '.recipe-pdf__img',
+    ]) {
       const img = page.locator(selector).first();
       if (!(await img.isVisible())) continue; // crumb photo is hidden on mobile
       await img.scrollIntoViewIfNeeded();

@@ -214,6 +214,10 @@ const starterSchema = z.object({
     .min(1),
   // Margin note under the jar.
   jarNote: z.string().min(1),
+  // Framed "detail" photo in the aside, below the Fütterung block.
+  photo: z
+    .object({ src: photoPathSchema, alt: z.string().min(1), caption: z.string().min(1) })
+    .optional(),
 });
 
 const recipes = defineCollection({

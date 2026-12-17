@@ -1,0 +1,105 @@
+---
+/**
+ * Framed "detail" photo (SPEC §5, Final-Rezept crumb frame): 2px ink frame on
+ * paper, the photo 4:3 (or as given), and a caption bar with a black Display
+ * label cell and a mono caption. Shared by the recipe aside (crumb) and the
+ * starter page (starter jar), so the element looks the same everywhere
+ * (QA Q8). Without a photo it shows the "foto folgt" placeholder.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import PhotoPlaceholder from './PhotoPlaceholder.astro';
+
+interface Props {
+  src?: ImageMetadata;
+  alt: string;
+  caption: string;
+  label?: string;
+  /** Aspect ratio of the frame, e.g. "4 / 3" (default) or "1 / 1". */
+  ratio?: string;
+  sizes?: string;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  caption,
+  label = 'detail',
+  ratio = '4 / 3',
+  sizes = '(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), 380px',
+  class: extraClass,
+} = Astro.props;
+const [ratioWidth, ratioHeight] = ratio.split('/').map((part) => Number(part.trim()));
+const width = 400;
+const height = Math.round((width * ratioHeight) / ratioWidth);
+---
+
+<figure class:list={['detail-photo', extraClass]} style={`--detail-ratio: ${ratio}`}>
+  {src ? (
+    <Picture
+      src={src}
+      formats={['avif', 'webp']}
+      widths={[400, 800]}
+      sizes={sizes}
+      width={width}
+      height={height}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      class="detail-photo__img"
+    />
+  ) : (
+    <PhotoPlaceholder class="detail-photo__img" />
+  )}
+  <figcaption class="detail-photo__caption">
+    <span class="detail-photo__label">{label}</span>
+    <span class="detail-photo__text">{caption}</span>
+  </figcaption>
+</figure>
+
+<style>
+  /* Framed like the Stückliste/Schriftfeld: 2px ink frame, paper ground,
+   * caption bar with a black label cell, rules 2px ink. */
+  .detail-photo {
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .detail-photo :global(.detail-photo__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--detail-ratio);
+    object-fit: cover;
+  }
+
+  .detail-photo__caption {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: stretch;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .detail-photo__label {
+    padding: 8px 12px;
+    border-right: var(--rule) solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 16px;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .detail-photo__text {
+    align-self: center;
+    padding: 6px 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+    text-transform: lowercase;
+  }
+</style>

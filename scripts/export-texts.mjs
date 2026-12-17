@@ -422,7 +422,7 @@ starter.jarStages.forEach((s, i) =>
   ),
 );
 row('Glas · Randnotiz · st-00-starter.md › jarNote', starter.jarNote, FB);
-row('Seitenspalte · vorgelesen · starter.astro', 'Fütterung und Schriftfeld', F);
+row('Seitenspalte · vorgelesen · starter.astro', 'Fütterung, Foto und Schriftfeld', F);
 row('Fütterung · Überschrift · starter.astro', 'Fütterung', F);
 row(
   'Fütterung · Zeile 01 · starter.astro / st-00-starter.md › feeding.ratio',
@@ -439,6 +439,18 @@ row(
   `Rhythmus / ${starter.feeding.schedule}`,
   E,
 );
+if (starter.photo) {
+  row(
+    'Foto Starterglas · Beschriftung (Kasten / Text) · DetailPhoto.astro / st-00-starter.md › photo.caption',
+    `detail / ${starter.photo.caption}`,
+    F,
+  );
+  row(
+    'Foto Starterglas · Alternativtext, vorgelesen · st-00-starter.md › photo.alt',
+    starter.photo.alt,
+    F,
+  );
+}
 row('Schriftfeld · objekt (nur Desktop) · starter.astro', `objekt / ${starter.title}`, F);
 row('Schriftfeld · blatt · starter.astro', `blatt / ${starter.code}`, F);
 row('Schriftfeld · mehl · st-00-starter.md › flour', `mehl / ${starter.flour.toLowerCase()}`, E);

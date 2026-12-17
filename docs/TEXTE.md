@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-17. Gesamt: **1371 Texte**, davon **308 fertig**, **967 Entwurf**, **96 TODO(valentin)**.
+Stand: 2026-12-17. Gesamt: **1373 Texte**, davon **310 fertig**, **967 Entwurf**, **96 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -241,7 +241,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 Seite /starter/.
 
-34 Texte: 15 fertig, 17 Entwurf, 2 TODO(valentin).
+36 Texte: 17 fertig, 17 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -258,11 +258,13 @@ Seite /starter/.
 | Glas · Stufe 2 (Zeit / Text) · st-00-starter.md › jarStages[1] | 4–6 h / verdoppelt, jetzt backen | fertig |
 | Glas · Stufe 3 (Zeit / Text) · st-00-starter.md › jarStages[2] | danach / fällt wieder zusammen | fertig |
 | Glas · Randnotiz · st-00-starter.md › jarNote | die = striche sind mein gummiband. | fertig (bestätigen) |
-| Seitenspalte · vorgelesen · starter.astro | Fütterung und Schriftfeld | fertig |
+| Seitenspalte · vorgelesen · starter.astro | Fütterung, Foto und Schriftfeld | fertig |
 | Fütterung · Überschrift · starter.astro | Fütterung | fertig |
 | Fütterung · Zeile 01 · starter.astro / st-00-starter.md › feeding.ratio | Verhältnis / 1:1:1 | Entwurf |
 | Fütterung · Zeile 02 · starter.astro / st-00-starter.md › flour | Mehl / Weizenvollkorn | Entwurf |
 | Fütterung · Zeile 03 · starter.astro / st-00-starter.md › feeding.schedule | Rhythmus / einmal täglich, bei Zimmertemperatur | Entwurf |
+| Foto Starterglas · Beschriftung (Kasten / Text) · DetailPhoto.astro / st-00-starter.md › photo.caption | detail / so sieht mein aktiver starter aus (hier mit weizenvollkorn) | fertig |
+| Foto Starterglas · Alternativtext, vorgelesen · st-00-starter.md › photo.alt | Aktiver Weizenvollkorn-Starter im Glas, von oben, mit Blasen an der Oberfläche. | fertig |
 | Schriftfeld · objekt (nur Desktop) · starter.astro | objekt / Starter | fertig |
 | Schriftfeld · blatt · starter.astro | blatt / ST-00 | fertig |
 | Schriftfeld · mehl · st-00-starter.md › flour | mehl / weizenvollkorn | Entwurf |

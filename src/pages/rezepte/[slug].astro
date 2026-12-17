@@ -18,6 +18,7 @@ import PageHero from '../../components/PageHero.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import DimensionLine from '../../components/DimensionLine.astro';
 import RecipeToggles from '../../components/RecipeToggles.astro';
+import DetailPhoto from '../../components/DetailPhoto.astro';
 import PartsList from '../../components/PartsList.astro';
 import PartsSheet from '../../components/PartsSheet.astro';
 import TitleBlock from '../../components/TitleBlock.astro';
@@ -141,28 +142,12 @@ const pdfLinkData = {
           activePlan={defaultPlan.id}
           class="recipe-aside__title-block"
         />
-        <figure class="recipe-aside__crumb">
-          {recipe.photos ? (
-            <Picture
-              src={resolvePhoto(recipe.photos.crumb)}
-              formats={['avif', 'webp']}
-              widths={[400, 800]}
-              sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), 380px"
-              width={400}
-              height={300}
-              alt={`Anschnitt von ${recipe.title}`}
-              loading="lazy"
-              decoding="async"
-              class="recipe-aside__crumb-img"
-            />
-          ) : (
-            <PhotoPlaceholder class="recipe-aside__crumb-img" />
-          )}
-          <figcaption class="recipe-aside__caption">
-            <span class="recipe-aside__caption-label">detail</span>
-            <span class="recipe-aside__caption-text">krume · {recipe.title}</span>
-          </figcaption>
-        </figure>
+        <DetailPhoto
+          src={recipe.photos ? resolvePhoto(recipe.photos.crumb) : undefined}
+          alt={`Anschnitt von ${recipe.title}`}
+          caption={`krume · ${recipe.title}`}
+          class="recipe-aside__crumb"
+        />
       </aside>
 
       <section class="recipe-work" aria-labelledby="arbeitsplan">
@@ -259,8 +244,7 @@ const pdfLinkData = {
     padding-bottom: 56px;
   }
 
-  .recipe-hero__photo :global(.recipe-hero__img),
-  .recipe-aside__crumb :global(.recipe-aside__crumb-img) {
+  .recipe-hero__photo :global(.recipe-hero__img) {
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 3;
@@ -284,54 +268,22 @@ const pdfLinkData = {
     gap: 20px;
   }
 
-  /* Crumb photo framed like the Stückliste/Schriftfeld: 2px ink frame, paper
-   * ground, caption bar with a black label cell, rules 2px ink. */
-  .recipe-aside__crumb,
+  /* PDF sheet framed like the crumb photo (DetailPhoto): 2px ink frame, paper. */
   .recipe-pdf__sheet {
     border: var(--rule) solid var(--ink);
     background: var(--paper);
   }
 
-  .recipe-aside__crumb {
+  .recipe-aside :global(.recipe-aside__crumb) {
     margin-top: 8px;
   }
 
-  .recipe-aside__crumb :global(.recipe-aside__crumb-img),
   .recipe-pdf__img {
     display: block;
   }
 
   .recipe-pdf__preview-link {
     display: block;
-  }
-
-  .recipe-aside__caption {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: stretch;
-    border-top: var(--rule) solid var(--ink);
-  }
-
-  .recipe-aside__caption-label {
-    padding: 8px 12px;
-    border-right: var(--rule) solid var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 16px;
-    line-height: 1;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .recipe-aside__caption-text {
-    align-self: center;
-    padding: 6px 12px;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    line-height: 1.6;
-    text-transform: lowercase;
   }
 
   .recipe-work :global(.recipe-work__heading) {
@@ -438,7 +390,7 @@ const pdfLinkData = {
     }
 
     /* Not in the mobile mockup. */
-    .recipe-aside__crumb {
+    .recipe-aside :global(.recipe-aside__crumb) {
       display: none;
     }
 

@@ -103,7 +103,10 @@ test.describe('BR-01', () => {
     await expect(hero).toHaveAttribute('fetchpriority', 'high');
     await expect(page.locator('.page-hero source[type="image/avif"]')).toHaveCount(1);
     await expect(page.locator('[data-dimension-label]')).toHaveText('30 × 20 cm');
-    await expect(page.locator('.recipe-aside__crumb-img')).toHaveAttribute('loading', 'lazy');
+    await expect(page.locator('.recipe-aside__crumb .detail-photo__img')).toHaveAttribute(
+      'loading',
+      'lazy',
+    );
 
     const headings = await page.locator('main h2:not(dialog h2)').allTextContents();
     expect(headings.map((text) => text.trim())).toEqual([

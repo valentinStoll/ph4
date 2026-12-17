@@ -28,4 +28,9 @@ sections:
       - "Entwurf: Einen Roggenstarter stelle ich um, indem ich ihn einige Fütterungen lang mit Weizenmehl füttere."
 # TODO(valentin): confirm wording (from mockup)
 jarNote: "die = striche sind mein gummiband."
+# Valentin round 4 (IMG_1190, photo look, square crop around the jar).
+photo:
+  src: /photos/starter-glas.jpg
+  alt: "Aktiver Weizenvollkorn-Starter im Glas, von oben, mit Blasen an der Oberfläche."
+  caption: "so sieht mein aktiver starter aus (hier mit weizenvollkorn)"
 ---

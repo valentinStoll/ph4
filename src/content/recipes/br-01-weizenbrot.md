@@ -4,7 +4,8 @@ title: Weizenbrot
 subtitle: "TODO(valentin): ein Satz"
 order: 1
 loaf: { lengthCm: 30, widthCm: 20, basket: "gärkorb oval 30 cm" }  # TODO(valentin): echte Maße
-photos: { loaf: /photos/rund.jpg, crumb: /photos/krume.jpg }
+# Photos: Valentin round 4 (IMG_1209, IMG_1226); rund.jpg stays in src/assets/photos.
+photos: { loaf: /photos/weizenbrot.jpg, crumb: /photos/weizenbrot-krume.jpg }
 variants:
   - id: standard
     label: Standard
