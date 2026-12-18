@@ -74,9 +74,22 @@ export function formatYield(factor: number, label: string = DEFAULT_YIELD_LABEL)
   return factor === 1 ? label : `${formatFactor(factor)} menge`;
 }
 
-/** Basket/tin line: at other factors it is marked as the 1× reference. */
+/** Valentin round 7: the proofing-basket line per factor for loaf breads. */
+export const BASKET_HINTS: Record<number, string> = {
+  0.5: 'kleinerer gärkorb',
+  1.5: 'größerer gärkorb',
+  2: '2 gärkörbe',
+};
+
+/**
+ * Basket/tin line. A proofing basket ("gärkorb …") names the basket to use at
+ * the other factors (BASKET_HINTS); tins, trays and cloths are marked as the
+ * 1× reference ("bei 1×: …").
+ */
 export function formatBasket(factor: number, basket: string): string {
-  return factor === 1 ? basket : `bei 1×: ${basket}`;
+  if (factor === 1) return basket;
+  if (basket.startsWith('gärkorb') && BASKET_HINTS[factor]) return BASKET_HINTS[factor];
+  return `bei 1×: ${basket}`;
 }
 
 /**

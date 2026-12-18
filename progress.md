@@ -51,6 +51,8 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 - [x] 41. Home order Mehle → "Welches Mehl ergibt welches Brot?" → FAQ; overview as menu cards (accent heading, flour · dotted leader · accent bread name · camera icon, italic serif description, hover row background), stacked on mobile; Valentin's texts verbatim; light flours "T65/T55/550 S-Fit" everywhere; no "noch nicht gebacken"; toast base "Buttertoast".
 - [x] Answer 1: `tested` removed from schema and all recipe files ("noch nicht gebacken" gone from data and pages).
 - [x] Answer 2: merged light flours keep their amounts (the 550 S-Fit water: BR-02 note "gleiche Wassermenge", BR-03 390 g was the S-Fit value, BR-05 had no separate S-Fit value); `unconfirmed` and "TODO(valentin): menge" removed.
+- [x] Answer 4: basket line per factor (1× "gärkorb oval 25 × 15 cm", 0,5× "kleinerer gärkorb", 1,5× "größerer gärkorb", 2× "2 gärkörbe"; tins, trays, cloths keep "bei 1×: …"); "oval 30 cm" replaced in BR-01..04 data (Stückliste, PDF), content/ placeholders and SPEC. Reference mockups untouched.
+- [x] Answers 3 and 5: no change (blue hover stays, captions stay lowercase).
 
 Assumptions (round 7):
 - 41: CLAUDE.md says "no rounded cards" and base.css "no border-radius"; Valentin now asks explicitly for cards with concentric radii, so his request wins. Only the overview cards and their hover rows are rounded. Card radius 16px (not given), row hover area 8px inside the card frame.

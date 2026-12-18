@@ -160,10 +160,21 @@ row(
   F,
 );
 row(
-  'Rezeptseite · Stückliste · Fußzeile bei anderem Faktor · scaling.ts',
-  'bei 1×: <Gärkorb/Form>',
+  'Rezeptseite · Stückliste · Fußzeile bei anderem Faktor, Form/Blech/Tuch · scaling.ts',
+  'bei 1×: <Form>',
   F,
 );
+// Valentin round 7: the proofing-basket line per factor.
+for (const [factor, hint] of [
+  ['0,5×', 'kleinerer gärkorb'],
+  ['1,5×', 'größerer gärkorb'],
+  ['2×', '2 gärkörbe'],
+])
+  row(
+    `Rezeptseite · Stückliste · Fußzeile Gärkorb bei ${factor} · scaling.ts › BASKET_HINTS`,
+    hint,
+    F,
+  );
 row(
   'Rezeptseite · Stückliste · Standard-Ertrag, wenn das Rezept keinen eigenen nennt · scaling.ts',
   '1 laib',

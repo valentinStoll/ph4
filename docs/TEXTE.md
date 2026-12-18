@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1377 Texte**, davon **344 fertig**, **1008 Entwurf**, **25 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1380 Texte**, davon **347 fertig**, **1008 Entwurf**, **25 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -22,7 +22,7 @@ Weitere Hinweise:
 
 Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hier einmal und werden bei den einzelnen Seiten nicht wiederholt.
 
-71 Texte: 65 fertig, 2 Entwurf, 4 TODO(valentin).
+74 Texte: 68 fertig, 2 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -63,7 +63,10 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezeptseite · Stückliste · Faktoren · scaling.ts | 0,5× / 1× / 1,5× / 2× | fertig |
 | Rezeptseite · Stückliste · Kopf je Faktor, Laib-Brote (0,5× / 1× / 1,5× / 2×) · scaling.ts › LOAF_YIELDS | kleiner laib / 1 laib / großer laib / 2 laibe | fertig |
 | Rezeptseite · Stückliste · Kopf bei anderem Faktor, Toast, Focaccia, Ciabatta · scaling.ts | ‹Faktor› menge (z. B. 2× menge) | fertig |
-| Rezeptseite · Stückliste · Fußzeile bei anderem Faktor · scaling.ts | bei 1×: ‹Gärkorb/Form› | fertig |
+| Rezeptseite · Stückliste · Fußzeile bei anderem Faktor, Form/Blech/Tuch · scaling.ts | bei 1×: ‹Form› | fertig |
+| Rezeptseite · Stückliste · Fußzeile Gärkorb bei 0,5× · scaling.ts › BASKET_HINTS | kleinerer gärkorb | fertig |
+| Rezeptseite · Stückliste · Fußzeile Gärkorb bei 1,5× · scaling.ts › BASKET_HINTS | größerer gärkorb | fertig |
+| Rezeptseite · Stückliste · Fußzeile Gärkorb bei 2× · scaling.ts › BASKET_HINTS | 2 gärkörbe | fertig |
 | Rezeptseite · Stückliste · Standard-Ertrag, wenn das Rezept keinen eigenen nennt · scaling.ts | 1 laib | fertig |
 | Rezeptseite mobil · Stückliste-Leiste · PartsSheet.astro | Stückliste | fertig |
 | Rezeptseite mobil · Stückliste-Leiste · Zähler · scaling.ts | ‹n› zutaten / 1 zutat | fertig |
@@ -384,7 +387,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Stückliste „Landbrot“ · Pos. 03 (Menge / Zutat) · br-01-weizenbrot.md › variants[2].ingredients[2] | 375 g / Wasser | Entwurf |
 | Stückliste „Landbrot“ · Pos. 04 (Menge / Zutat) · br-01-weizenbrot.md › variants[2].ingredients[3] | 120 g / Starter | Entwurf |
 | Stückliste „Landbrot“ · Pos. 05 (Menge / Zutat) · br-01-weizenbrot.md › variants[2].ingredients[4] | 11 g / Salz | Entwurf |
-| Stückliste · Fußzeile (Gärkorb/Form) · br-01-weizenbrot.md › loaf.basket | gärkorb oval 30 cm | Entwurf |
+| Stückliste · Fußzeile (Gärkorb/Form) · br-01-weizenbrot.md › loaf.basket | gärkorb oval 25 × 15 cm | Entwurf |
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-01-weizenbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-01-weizenbrot.md › plans.nacht.duration | ca. 24 h | Entwurf |
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-01-weizenbrot.md › plans.tag.label | An einem Tag | fertig |
@@ -535,7 +538,7 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Stückliste „Hell · Weizen“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[2] | 395 g / Wasser | Entwurf |
 | Stückliste „Hell · Weizen“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[3] | 120 g / Starter | Entwurf |
 | Stückliste „Hell · Weizen“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[4] | 11 g / Salz | Entwurf |
-| Stückliste · Fußzeile (Gärkorb/Form) · br-02-vollkornbrot.md › loaf.basket | gärkorb oval 30 cm | Entwurf |
+| Stückliste · Fußzeile (Gärkorb/Form) · br-02-vollkornbrot.md › loaf.basket | gärkorb oval 25 × 15 cm | Entwurf |
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-02-vollkornbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-02-vollkornbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-02-vollkornbrot.md › plans.tag.label | An einem Tag | fertig |
@@ -670,7 +673,7 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 | Stückliste „Bauernbrot“ · Pos. 03 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[2] | 400 g / Wasser | Entwurf |
 | Stückliste „Bauernbrot“ · Pos. 04 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[3] | 120 g / Starter | Entwurf |
 | Stückliste „Bauernbrot“ · Pos. 05 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[4] | 11 g / Salz | Entwurf |
-| Stückliste · Fußzeile (Gärkorb/Form) · br-03-roggenmischbrot.md › loaf.basket | gärkorb oval 30 cm | Entwurf |
+| Stückliste · Fußzeile (Gärkorb/Form) · br-03-roggenmischbrot.md › loaf.basket | gärkorb oval 25 × 15 cm | Entwurf |
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-03-roggenmischbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-03-roggenmischbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-03-roggenmischbrot.md › plans.tag.label | An einem Tag | fertig |
@@ -803,7 +806,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 | Stückliste · Pos. 07 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[6] | 60 g / Wasser, kochend (Quellstück) | Entwurf |
 | Stückliste · Pos. 08 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[7] | 20 g / Hanfsamen | Entwurf |
 | Stückliste · Pos. 09 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[8] | 1 Handvoll / Leinsamen für die Kruste | Entwurf |
-| Stückliste · Fußzeile (Gärkorb/Form) · br-04-saatenbrot.md › loaf.basket | gärkorb oval 30 cm | Entwurf |
+| Stückliste · Fußzeile (Gärkorb/Form) · br-04-saatenbrot.md › loaf.basket | gärkorb oval 25 × 15 cm | Entwurf |
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-04-saatenbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-04-saatenbrot.md › plans.nacht.duration | ca. 25 h | Entwurf |
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-04-saatenbrot.md › plans.tag.label | An einem Tag | fertig |

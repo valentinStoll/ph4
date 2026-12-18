@@ -3,7 +3,7 @@ code: BR-03
 title: Roggenmischbrot
 subtitle: "20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch."
 order: 3
-loaf: { lengthCm: 30, widthCm: 20, sizePlaceholder: true, basket: "gärkorb oval 30 cm" }  # TODO(valentin): echte Maße
+loaf: { lengthCm: 30, widthCm: 20, sizePlaceholder: true, basket: "gärkorb oval 25 × 15 cm" }  # TODO(valentin): echte Maße
 # photos: TODO(valentin): loaf + crumb photo in src/assets/photos, then set published: true
 # Round 5: Mischbrot (550 S-Fit) and Bauernbrot (1050) from incoming/rezept-varianten.md
 # (Varianten 7 and 8); the 10 % rye variant is gone. Names are working titles.

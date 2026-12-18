@@ -222,9 +222,7 @@ test.describe('mobile bar and sheet', () => {
     await page.locator(`${SHEET} [data-value="2"]`).tap();
     // Round 6, block 37: loaf breads name the size.
     await expect(page.locator(`${SHEET} [data-yield]`)).toHaveText('2 laibe');
-    await expect(page.locator(`${SHEET} .parts-list__foot span`).first()).toHaveText(
-      'bei 1×: gärkorb oval 30 cm',
-    );
+    await expect(page.locator(`${SHEET} .parts-list__foot span`).first()).toHaveText('2 gärkörbe');
     await page.locator(`${SHEET} [data-parts-close]`).tap();
     await expect.poll(() => sheetOpen(page)).toBe(false);
     expect((await count.innerText()).trim()).toMatch(/^2× · \d+ zutat(en)?/);

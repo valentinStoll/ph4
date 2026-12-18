@@ -3,7 +3,7 @@ code: BR-01
 title: Weizenbrot
 subtitle: "Krachende Kruste, offene Krume und gerade so viel Säure, dass man es merkt."
 order: 1
-loaf: { lengthCm: 30, widthCm: 20, sizePlaceholder: true, basket: "gärkorb oval 30 cm" }  # TODO(valentin): echte Maße
+loaf: { lengthCm: 30, widthCm: 20, sizePlaceholder: true, basket: "gärkorb oval 25 × 15 cm" }  # TODO(valentin): echte Maße
 # Photos: Valentin round 4 (IMG_1209, IMG_1226); rund.jpg stays in src/assets/photos.
 photos: { loaf: /photos/weizenbrot.jpg, crumb: /photos/weizenbrot-krume.jpg }
 # Round 5: incoming/rezepte-sauerteig.md + incoming/rezept-varianten.md are the

@@ -10,7 +10,7 @@
  *   shows the bake-time hint of the active factor and stays hidden at 1×;
  * - buttons `[data-recipe-option="variant|plan|factor"][data-value]` set the
  *   state and get `aria-pressed`;
- * - `[data-yield]` (with `data-yield-label`) and `[data-basket]` follow the factor ("2× menge", "bei 1×: gärkorb …");
+ * - `[data-yield]` (with `data-yield-label`) and `[data-basket]` follow the factor ("2 laibe", "2 gärkörbe", "bei 1×: kastenform …");
  * - `[data-parts-factor]` (closed mobile bar) shows the factor unless it is 1×;
  * - `[data-parts-count]` shows the ingredient count of the active variant;
  * - `[data-scale-toggle]` opens its `aria-controls` panel;

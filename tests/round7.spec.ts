@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
+import { formatBasket } from '../src/lib/scaling';
 
 // Round 7 (Valentin's blocks 41–43): one block per describe.
 
@@ -196,5 +197,24 @@ test.describe('41. flour overview as menu cards', () => {
     await open(page, 'pdf/br-05-sauerteig-toast/');
     await expect(page.locator('body')).toContainText(/buttertoast/i);
     await expect(page.locator('body')).not.toContainText(/\bhell\b/i);
+  });
+});
+
+test.describe('Answer 4. basket line per factor', () => {
+  test('formatBasket names the basket for loaf breads, tins keep "bei 1×"', () => {
+    expect(formatBasket(1, 'gärkorb oval 25 × 15 cm')).toBe('gärkorb oval 25 × 15 cm');
+    expect(formatBasket(0.5, 'gärkorb oval 25 × 15 cm')).toBe('kleinerer gärkorb');
+    expect(formatBasket(1.5, 'gärkorb oval 25 × 15 cm')).toBe('größerer gärkorb');
+    expect(formatBasket(2, 'gärkorb oval 25 × 15 cm')).toBe('2 gärkörbe');
+    expect(formatBasket(2, 'backform, ca. 30 × 20 cm')).toBe('bei 1×: backform, ca. 30 × 20 cm');
+  });
+
+  test('no "oval 30 cm" left on recipe pages and PDF sheets', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name.startsWith('mobile'), 'runs once per desktop project');
+    for (const path of ['rezepte/br-01-weizenbrot/', 'pdf/br-01-weizenbrot/']) {
+      await open(page, path);
+      expect(await page.content()).not.toContain('oval 30');
+      await expect(page.locator('body')).toContainText('gärkorb oval 25 × 15 cm');
+    }
   });
 });

@@ -5,7 +5,7 @@ import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { builtRecipeIds } from '../scripts/recipe-sources.mjs';
 import YAML from 'yaml';
-import { LOAF_YIELDS } from '../src/lib/scaling';
+import { BASKET_HINTS, LOAF_YIELDS } from '../src/lib/scaling';
 
 // Recipe page (task 3.2): BR-01 in detail, smoke checks for every recipe.
 const RECIPES_DIR = 'src/content/recipes';
@@ -123,7 +123,7 @@ test.describe('BR-01', () => {
     await expect(partsRows(page)).toHaveCount(ingredients.length);
     expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, 1)));
     await expect(page.locator('.recipe-aside .parts-list__foot')).toContainText(
-      'gärkorb oval 30 cm',
+      'gärkorb oval 25 × 15 cm',
     );
     await expect(page.locator('.title-block')).toContainText(/stand\s*\d{2}\/\d{4}/);
 
@@ -213,7 +213,8 @@ test.describe('BR-01', () => {
       // Round 6, block 37: loaf breads name the size.
       const yieldText = LOAF_YIELDS[factor];
       await expect(page.locator('.recipe-aside .parts-list__yield')).toHaveText(yieldText);
-      const basketText = factor === 1 ? 'gärkorb oval 30 cm' : 'bei 1×: gärkorb oval 30 cm';
+      // Valentin round 7: the basket line names the basket per factor.
+      const basketText = factor === 1 ? 'gärkorb oval 25 × 15 cm' : BASKET_HINTS[factor];
       await expect(page.locator('.recipe-aside .parts-list__foot span').first()).toHaveText(
         basketText,
       );
@@ -282,7 +283,7 @@ test('BR-05: flour toggle swaps the parts list and keeps the scale factor', asyn
     wholegrain.map((i) => (i.name === 'Starter' ? /^Starter\s*ST-00\s*→$/ : i.name)),
   );
 
-  await page.getByRole('button', { name: /^Hell/ }).click();
+  await page.getByRole('button', { name: /^Buttertoast/ }).click();
   expect(await visibleAmounts(page)).toEqual(standard.map((i) => expectedAmount(i, 1.5)));
   await expectSameDocument(page, url);
 });
