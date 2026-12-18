@@ -160,3 +160,22 @@ test.describe('P-12: a space before the arrow in "schließen ↓"', () => {
     expect(await arrow(`${SHEET} .parts-sheet__close`)).toBe(' ↓');
   });
 });
+
+test.describe('P-13: parts list head in lowercase', () => {
+  const heads: Array<[string, string]> = [
+    ['br-05-sauerteig-toast', '1 toastbrot'],
+    ['br-06-focaccia', '1 focaccia'],
+    ['br-07-ciabatta', '2 ciabatta'],
+  ];
+  for (const [slug, head] of heads) {
+    test(`${slug}: "${head}"`, async ({ page }, testInfo) => {
+      test.skip(isMobile(testInfo.project.name), 'the page list is desktop only');
+      await openRecipe(page, `${basePath()}rezepte/${slug}/`);
+      await expect(page.locator('.recipe-aside .parts-list__yield')).toHaveCSS(
+        'text-transform',
+        'lowercase',
+      );
+      expect(await page.locator('.recipe-aside .parts-list__yield').innerText()).toBe(head);
+    });
+  }
+});

@@ -271,6 +271,11 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
     line-height: 1.6;
   }
 
+  /* Mono labels are lowercase (SPEC §1): "1 toastbrot", "2 ciabatta" (review P-13). */
+  .parts-list__yield {
+    text-transform: lowercase;
+  }
+
   .parts-list__table {
     width: 100%;
     border-collapse: collapse;
