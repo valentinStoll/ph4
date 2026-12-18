@@ -149,3 +149,14 @@ test.describe('P-11: toggle labels at 10px on the phone', () => {
     for (const [, size] of sizes) expect(size).toBe('10px');
   });
 });
+
+test.describe('P-12: a space before the arrow in "schließen ↓"', () => {
+  test('open sheet arrow has a leading space like the closed bar', async ({ page }, testInfo) => {
+    test.skip(!isMobile(testInfo.project.name), 'phone only');
+    await openRecipe(page, BR02);
+    const arrow = (selector: string) =>
+      page.locator(`${selector} .parts-bar__count > [aria-hidden="true"]`).textContent();
+    expect(await arrow('[data-parts-bar]')).toBe(' ↑');
+    expect(await arrow(`${SHEET} .parts-sheet__close`)).toBe(' ↓');
+  });
+});
