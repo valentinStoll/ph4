@@ -73,7 +73,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
       - { phase: Mittags, text: "Stockgare warm, bis der Teig etwa +50 % Volumen hat. Mit Dinkelvollkorn geht es schneller, dann sind es eher 2,5–3,5 h.", pdf: "stockgare warm bis +50 % (dinkel 2,5–3,5 h)", duration: "3–4 h" }
       - { phase: Nachmittags, text: "Den Teig in 3 gleich schwere Stücke teilen, rund formen und 15 min ruhen lassen. Dann flach drücken, die Luft herausdrücken, eng aufrollen und mit der Naht nach unten in die gefettete Form legen.", pdf: "3 gleiche stücke, rund formen, 15 min ruhen, flach drücken, eng aufrollen, naht unten in die gefettete form", duration: "30 min" }
       - { phase: Nachmittags, text: "Stückgare in der Form. Wenn zum Rand nur noch 1,5–2 cm fehlen, kommt der Deckel drauf.", pdf: "stückgare bis 1,5–2 cm unter den rand, deckel drauf", duration: "3–4 h" }
-      - { phase: Abends, text: "Den Ofen auf 200 °C vorheizen. Den Toast mit Deckel 35–40 min bei 200 °C backen.", pdf: "ofen auf 200 °C · 35–40 min mit deckel 200 °C", duration: "35–40 min", bake: true }
+      - { phase: Abends, text: "Den Ofen auf 200 °C vorheizen. Den Toast mit Deckel 35–40 min bei 200 °C backen.", pdf: "ofen auf 200 °C vorheizen · 35–40 min mit deckel 200 °C", duration: "35–40 min", bake: true }
       - { phase: Abends, text: "Sofort aus der Form stürzen und 2 h auskühlen lassen.", pdf: "sofort stürzen, 2 h auskühlen lassen", duration: "2 h" }
     schedule:
       start: { day: tag 1, clock: "06:30" }
@@ -106,7 +106,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
       - { phase: Nachmittags, text: "Den Teig in 3 gleich schwere Stücke teilen, rund formen und 15 min ruhen lassen. Dann flach drücken, die Luft herausdrücken, eng aufrollen und mit der Naht nach unten in die gefettete Form legen.", pdf: "3 gleiche stücke, rund formen, 15 min ruhen, flach drücken, eng aufrollen, naht unten in die gefettete form", duration: "30 min" }
       - { phase: Nachmittags, text: "Die Form abdecken und direkt in den Kühlschrank stellen. Über Nacht wird der Toast etwas säuerlicher.", pdf: "abgedeckt direkt in den kühlschrank", duration: "über nacht" }
       - { phase: Tag 2, text: "Morgens 1–2 h bei Raumtemperatur stehen lassen. Wenn zum Rand nur noch 1,5–2 cm fehlen, kommt der Deckel drauf.", pdf: "bei raumtemperatur bis 1,5–2 cm unter den rand, deckel drauf", duration: "1–2 h" }
-      - { phase: Tag 2, text: "Den Ofen auf 200 °C vorheizen. Den Toast mit Deckel 35–40 min bei 200 °C backen.", pdf: "ofen auf 200 °C · 35–40 min mit deckel 200 °C", duration: "35–40 min", bake: true }
+      - { phase: Tag 2, text: "Den Ofen auf 200 °C vorheizen. Den Toast mit Deckel 35–40 min bei 200 °C backen.", pdf: "ofen auf 200 °C vorheizen · 35–40 min mit deckel 200 °C", duration: "35–40 min", bake: true }
       - { phase: Tag 2, text: "Sofort aus der Form stürzen und 2 h auskühlen lassen.", pdf: "sofort stürzen, 2 h auskühlen lassen", duration: "2 h" }
     schedule:
       start: { day: vorabend, clock: "18:00" }
