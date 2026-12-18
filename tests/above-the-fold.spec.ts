@@ -75,11 +75,8 @@ test('recipe: hero, toggles and the Stückliste/Arbeitsplan headings are in the 
 }, testInfo) => {
   test.skip(isMobileProject(testInfo.project.name), 'mobile scrolls to the parts list');
   await openAtTop(page, RECIPE_PATH);
-  // Valentin will write 1–2 lines: the criteria must also hold with two lines.
-  await page.locator('.page-hero__subtitle').evaluate((element) => {
-    element.textContent =
-      'Ein zweizeiliger Untertitel, der etwas länger ausfällt als ein einzelner Satz und umbricht.';
-  });
+  // Round 6, block 38: the subtitles are final (round 5, block 11), so the
+  // real one is measured; no injected two-line stand-in any more.
   const toggles = page.locator('.recipe-toggles[data-recipe-controls]');
   // Rendered hidden until the controls script has run.
   await expect(toggles).toBeVisible();

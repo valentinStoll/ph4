@@ -58,8 +58,11 @@ One commit per block, then REPORT.md (screenshots 1512 / 390 in .shots/final/) a
 - [x] 35. T65, T55 and 550 S-Fit as one light flour entry: BR-02 Hell "T65, T55 oder 550 S-Fit" (Dunkel = 1050), BR-03 Mischbrot the same, BR-05 "550 S-Fit, T55 oder T65"; flour and liquid amounts of the changed variants marked "TODO(valentin): menge". Old amounts side by side in REPORT.md.
 - [x] 36. Every flour variant has a hint line, the first one too; without a note "TODO(valentin): hinweis zu dieser variante". Existing hint texts unchanged.
 - [x] 37. Amount labels: loaf breads (BR-01 to BR-04) say "kleiner laib", "1 laib", "großer laib", "2 laibe" in the Stückliste head (page, sheet, PDF); toast, focaccia, ciabatta keep "<Faktor> menge".
+- [x] 38. Link "welches mehl ergibt welches brot?" in the same place on all recipes with variants: own line, left, under the toggles (as on BR-02).
 
 Assumptions (round 6):
+
+- Block 38: the link is a full-width item of the toggle row (desktop), 6px under the toggles; mobile already stacked it under them (unchanged). To keep the Stückliste bar and "Arbeitsplan" starting in the first screen at 1280×800 after blocks 33–38 added lines, the space under the toggles is a bit tighter (toggle row padding 18/12 instead of 18/18, hint line 8px instead of 12px above, body gap clamp(20px, 3vh, 56px) instead of clamp(24px, 3.3vh, 56px)). The above-the-fold test now measures the real BR-01 subtitle (subtitles are final since round 5) instead of an injected two-line one.
 
 - Block 37: "oben" = the yield in the black Stückliste head (it said "0,5× menge"); the factor buttons below the list keep "0,5× / 1× / 1,5× / 2×". Written lowercase like the existing "1 laib" in that mono head. "Laib-Brote" = recipes without an own yield label (BR-01 to BR-04). Unchanged: Toast "1 toastbrot" / "0,5× menge" / "1,5× menge" / "2× menge"; Focaccia "1 blech" / "N× menge"; Ciabatta "4 ciabatta" / "N× menge". The basket line keeps "bei 1×: …".
 

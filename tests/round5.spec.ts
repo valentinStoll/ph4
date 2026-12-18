@@ -1049,3 +1049,29 @@ test.describe('37. amount labels', () => {
     expect(formatYield(0.5, '4 ciabatta')).toBe('0,5× menge');
   });
 });
+
+test.describe('38. flour overview link in the same place', () => {
+  test('on every recipe with variants: own line, left, under the toggles', async ({ page }) => {
+    const places: { x: number; belowToggles: boolean }[] = [];
+    for (const id of [
+      'br-01-weizenbrot',
+      'br-02-vollkornbrot',
+      'br-03-roggenmischbrot',
+      'br-05-sauerteig-toast',
+    ]) {
+      await open(page, `rezepte/${id}/`);
+      const link = page.locator('.recipe-toggles__overview');
+      await expect(link).toHaveText('welches mehl ergibt welches brot?');
+      const linkBox = (await link.boundingBox())!;
+      const groups = await page
+        .locator('.recipe-toggles__group')
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().bottom));
+      const container = (await page.locator('.recipe-toggles').boundingBox())!;
+      places.push({
+        x: Math.round(linkBox.x - container.x),
+        belowToggles: linkBox.y >= Math.max(...groups) - 1,
+      });
+    }
+    for (const place of places) expect(place).toEqual({ x: 0, belowToggles: true });
+  });
+});

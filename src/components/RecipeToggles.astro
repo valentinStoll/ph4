@@ -123,7 +123,8 @@ const hasVariantToggle = variants.length > 1;
     flex-wrap: wrap;
     align-items: center;
     gap: 18px 40px;
-    padding: 18px 0;
+    /* Round 6, block 38: 12px under the link line (was 18px). */
+    padding: 18px 0 12px;
     border-top: var(--rule) solid var(--ink);
     border-bottom: var(--rule) solid var(--ink);
   }
@@ -186,7 +187,12 @@ const hasVariantToggle = variants.length > 1;
     white-space: normal;
   }
 
+  /* Round 6, block 38: always on its own line under the toggles, left, as on
+   * BR-02 (where the two axes leave no room beside it). */
   .recipe-toggles__overview {
+    flex-basis: 100%;
+    /* Closer to the toggles than the 18px row gap: it belongs to them. */
+    margin-top: -12px;
     font-family: var(--font-mono);
     font-size: 11px;
     line-height: 1.6;
@@ -243,6 +249,11 @@ const hasVariantToggle = variants.length > 1;
       height: auto;
       min-height: 52px;
       padding: 6px 10px;
+    }
+
+    /* Stacked grid: the normal 12px gap (tap targets keep their space). */
+    .recipe-toggles__overview {
+      margin-top: 0;
     }
   }
 </style>
