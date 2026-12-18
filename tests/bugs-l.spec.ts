@@ -258,7 +258,7 @@ test.describe('B-105: PDFs follow the flour variant', () => {
     desktopOnly(testInfo);
     expect(sheetText('br-05-sauerteig-toast-dinkelvollkorn')).toContain('Dinkelvollkornmehl');
     expect(sheetText('br-05-sauerteig-toast')).not.toContain('Dinkelvollkornmehl');
-    expect(sheetText('br-03-roggenmischbrot-herzhaft-nacht-1-5x')).toContain('1,5× menge');
+    expect(sheetText('br-03-roggenmischbrot-herzhaft-nacht-1-5x')).toContain('großer laib');
   });
 });
 

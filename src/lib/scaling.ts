@@ -54,10 +54,23 @@ export function formatFactor(factor: number): string {
 export const DEFAULT_YIELD_LABEL = '1 laib';
 
 /**
- * Header text for a factor. Count-free on purpose: "2×" may mean two loaves or
- * one big one, so it only names the factor ("2× menge"); 1× keeps the label.
+ * Round 6, block 37 (Valentin's words, lowercase like the mono header): the
+ * loaf breads (default yield "1 laib") name the size instead of the factor.
+ */
+export const LOAF_YIELDS: Record<number, string> = {
+  0.5: 'kleiner laib',
+  1: '1 laib',
+  1.5: 'großer laib',
+  2: '2 laibe',
+};
+
+/**
+ * Header text for a factor. Loaf breads: LOAF_YIELDS. Tin and tray bakes (own
+ * yield label) stay count-free ("2× menge"): "2×" may mean two pieces or one
+ * big one; 1× keeps the label.
  */
 export function formatYield(factor: number, label: string = DEFAULT_YIELD_LABEL): string {
+  if (label === DEFAULT_YIELD_LABEL && LOAF_YIELDS[factor]) return LOAF_YIELDS[factor];
   return factor === 1 ? label : `${formatFactor(factor)} menge`;
 }
 

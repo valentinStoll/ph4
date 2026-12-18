@@ -57,8 +57,11 @@ One commit per block, then REPORT.md (screenshots 1512 / 390 in .shots/final/) a
 - [x] 34. "Welches Mehl ergibt welches Brot?" and "Mehle": own sections with a "Was ich gelernt habe" heading, folding like the FAQ; no "basis" in the overview; "noch nicht gebacken" per Valentin's list; picture icon with crumb photo per bread (hidden until a photo exists, demo on /test/crumb-photo/). Table design unchanged.
 - [x] 35. T65, T55 and 550 S-Fit as one light flour entry: BR-02 Hell "T65, T55 oder 550 S-Fit" (Dunkel = 1050), BR-03 Mischbrot the same, BR-05 "550 S-Fit, T55 oder T65"; flour and liquid amounts of the changed variants marked "TODO(valentin): menge". Old amounts side by side in REPORT.md.
 - [x] 36. Every flour variant has a hint line, the first one too; without a note "TODO(valentin): hinweis zu dieser variante". Existing hint texts unchanged.
+- [x] 37. Amount labels: loaf breads (BR-01 to BR-04) say "kleiner laib", "1 laib", "großer laib", "2 laibe" in the Stückliste head (page, sheet, PDF); toast, focaccia, ciabatta keep "<Faktor> menge".
 
 Assumptions (round 6):
+
+- Block 37: "oben" = the yield in the black Stückliste head (it said "0,5× menge"); the factor buttons below the list keep "0,5× / 1× / 1,5× / 2×". Written lowercase like the existing "1 laib" in that mono head. "Laib-Brote" = recipes without an own yield label (BR-01 to BR-04). Unchanged: Toast "1 toastbrot" / "0,5× menge" / "1,5× menge" / "2× menge"; Focaccia "1 blech" / "N× menge"; Ciabatta "4 ciabatta" / "N× menge". The basket line keeps "bei 1×: …".
 
 - Block 36: "every variant" = every variant of the recipes with a flour toggle (BR-01, 02, 03, 05); recipes with one variant have no toggle and no hint line. The placeholder is page-side (no new content text in the files): BR-01 Pain de Campagne, BR-02 Dunkel · Weizen + Dinkel and BR-05 Hell show it. TEXTE.md lists them as TODO.
 

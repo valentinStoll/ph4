@@ -6,6 +6,7 @@ import YAML from 'yaml';
 import { HOME_INTRO } from '../src/content/site';
 import { sheetLineText } from '../src/lib/pdfLines';
 import { builtRecipeIds } from '../scripts/recipe-sources.mjs';
+import { SCALE_FACTORS, formatYield } from '../src/lib/scaling';
 
 // Round 5 (Valentin's fixed list): one block per describe.
 
@@ -1028,4 +1029,23 @@ test.describe('36. every flour variant has a hint', () => {
       await expect(page.locator('.recipe-variant-info [data-variant]:visible')).toHaveCount(1);
     });
   }
+});
+
+test.describe('37. amount labels', () => {
+  test('loaf breads name the size, tin and tray bakes keep the factor', () => {
+    expect(SCALE_FACTORS.map((factor) => formatYield(factor))).toEqual([
+      'kleiner laib',
+      '1 laib',
+      'großer laib',
+      '2 laibe',
+    ]);
+    expect(SCALE_FACTORS.map((factor) => formatYield(factor, '1 toastbrot'))).toEqual([
+      '0,5× menge',
+      '1 toastbrot',
+      '1,5× menge',
+      '2× menge',
+    ]);
+    expect(formatYield(2, '1 blech')).toBe('2× menge');
+    expect(formatYield(0.5, '4 ciabatta')).toBe('0,5× menge');
+  });
 });

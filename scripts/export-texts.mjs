@@ -150,7 +150,12 @@ row('Rezeptseite · Stückliste · Knopf · PartsList.astro', 'andere menge', F)
 row('Rezeptseite · Stückliste · Mengen-Auswahl, vorgelesen · PartsList.astro', 'Menge', F);
 row('Rezeptseite · Stückliste · Faktoren · scaling.ts', '0,5× / 1× / 1,5× / 2×', F);
 row(
-  'Rezeptseite · Stückliste · Kopf bei anderem Faktor · scaling.ts',
+  'Rezeptseite · Stückliste · Kopf je Faktor, Laib-Brote (0,5× / 1× / 1,5× / 2×) · scaling.ts › LOAF_YIELDS',
+  'kleiner laib / 1 laib / großer laib / 2 laibe',
+  F,
+);
+row(
+  'Rezeptseite · Stückliste · Kopf bei anderem Faktor, Toast, Focaccia, Ciabatta · scaling.ts',
   '<Faktor> menge (z. B. 2× menge)',
   F,
 );

@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1364 Texte**, davon **322 fertig**, **1015 Entwurf**, **27 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1365 Texte**, davon **323 fertig**, **1015 Entwurf**, **27 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -22,7 +22,7 @@ Weitere Hinweise:
 
 Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hier einmal und werden bei den einzelnen Seiten nicht wiederholt.
 
-70 Texte: 64 fertig, 2 Entwurf, 4 TODO(valentin).
+71 Texte: 65 fertig, 2 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -61,7 +61,8 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezeptseite · Stückliste · Knopf · PartsList.astro | andere menge | fertig |
 | Rezeptseite · Stückliste · Mengen-Auswahl, vorgelesen · PartsList.astro | Menge | fertig |
 | Rezeptseite · Stückliste · Faktoren · scaling.ts | 0,5× / 1× / 1,5× / 2× | fertig |
-| Rezeptseite · Stückliste · Kopf bei anderem Faktor · scaling.ts | ‹Faktor› menge (z. B. 2× menge) | fertig |
+| Rezeptseite · Stückliste · Kopf je Faktor, Laib-Brote (0,5× / 1× / 1,5× / 2×) · scaling.ts › LOAF_YIELDS | kleiner laib / 1 laib / großer laib / 2 laibe | fertig |
+| Rezeptseite · Stückliste · Kopf bei anderem Faktor, Toast, Focaccia, Ciabatta · scaling.ts | ‹Faktor› menge (z. B. 2× menge) | fertig |
 | Rezeptseite · Stückliste · Fußzeile bei anderem Faktor · scaling.ts | bei 1×: ‹Gärkorb/Form› | fertig |
 | Rezeptseite · Stückliste · Standard-Ertrag, wenn das Rezept keinen eigenen nennt · scaling.ts | 1 laib | fertig |
 | Rezeptseite mobil · Stückliste-Leiste · PartsSheet.astro | Stückliste | fertig |

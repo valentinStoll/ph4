@@ -480,7 +480,7 @@ test('print page of a plan × factor: scaled amounts, plan steps, plan and amoun
     expect(Math.abs(value - base * 2)).toBeLessThanOrEqual(0.5);
   });
   const meta = page.locator('.side__meta');
-  await expect(meta).toContainText('2× menge');
+  await expect(meta).toContainText('2 laibe');
   await expect(meta).toContainText('an einem tag');
   // The same-day plan has no "vorabend" daypart.
   expect(await page.locator('.underline').allTextContents()).not.toContain('vorabend');

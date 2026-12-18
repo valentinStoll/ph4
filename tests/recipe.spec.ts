@@ -5,6 +5,7 @@ import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { builtRecipeIds } from '../scripts/recipe-sources.mjs';
 import YAML from 'yaml';
+import { LOAF_YIELDS } from '../src/lib/scaling';
 
 // Recipe page (task 3.2): BR-01 in detail, smoke checks for every recipe.
 const RECIPES_DIR = 'src/content/recipes';
@@ -211,7 +212,8 @@ test.describe('BR-01', () => {
         expect(await hint.innerText()).toMatch(/\S\u00A0·\u00A0schätzung$/);
       }
       // B-006: yield and basket follow the factor.
-      const yieldText = factor === 1 ? '1 laib' : `${label} menge`;
+      // Round 6, block 37: loaf breads name the size.
+      const yieldText = LOAF_YIELDS[factor];
       await expect(page.locator('.recipe-aside .parts-list__yield')).toHaveText(yieldText);
       const basketText = factor === 1 ? 'gärkorb oval 30 cm' : 'bei 1×: gärkorb oval 30 cm';
       await expect(page.locator('.recipe-aside .parts-list__foot span').first()).toHaveText(

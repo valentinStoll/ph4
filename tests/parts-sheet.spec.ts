@@ -220,7 +220,8 @@ test.describe('mobile bar and sheet', () => {
     await expect(page.locator(`${SHEET} [data-yield]`)).toHaveText('1 laib');
     await page.locator(`${SHEET} [data-scale-toggle]`).tap();
     await page.locator(`${SHEET} [data-value="2"]`).tap();
-    await expect(page.locator(`${SHEET} [data-yield]`)).toHaveText('2× menge');
+    // Round 6, block 37: loaf breads name the size.
+    await expect(page.locator(`${SHEET} [data-yield]`)).toHaveText('2 laibe');
     await expect(page.locator(`${SHEET} .parts-list__foot span`).first()).toHaveText(
       'bei 1×: gärkorb oval 30 cm',
     );
