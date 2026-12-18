@@ -1,6 +1,43 @@
 # pH4: Bericht für Valentin
 
-Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. Runde 10, Runde 9, Runde 8, Runde 7, Runde 6 und Runde 5 stehen direkt hier unten; die Abschnitte 1 bis 14 beschreiben den Stand vom 2026-12-16 (Impressum und Rezept-FAQ gibt es inzwischen nicht mehr).
+Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. Runde 11, Runde 10, Runde 9, Runde 8, Runde 7, Runde 6 und Runde 5 stehen direkt hier unten; die Abschnitte 1 bis 14 beschreiben den Stand vom 2026-12-16 (Impressum und Rezept-FAQ gibt es inzwischen nicht mehr).
+
+## Runde 11 (Blöcke 65 bis 67)
+
+Stand: 2026-12-18. Ein Commit pro Block auf `build/overnight` (7b1cd77, 470b4ef, 74df672), dazu ein kleiner Nachtrag zu Block 65 (b1d41b4: zwei ältere Tests klicken jetzt die Notiz an, die gerade sichtbar ist). Nichts deployt, nichts gepusht. Screenshots in `.shots/final/` (nicht im Repo), jeweils bei 1512 und 390 px Breite, wo nichts anderes steht.
+
+### Was sich geändert hat, pro Block
+
+- **65, Mehl-Notiz auf schmalen Fenstern** (`b65-mehl-notiz-390-br01`, `b65-mehl-notiz-390-br02`, `b65-mehl-notiz-820-br02`, Desktop unverändert: `b65-mehl-notiz-1512-br02`): Wo die Notiz nicht neben die Kästen passt (Handy, schmale Fenster), steht „welches mehl was ergibt? hier lang“ jetzt unter der Variantenbeschreibung statt zwischen Kästen und Beschreibung. Der Pfeil läuft rechts neben der Beschreibung nach oben, biegt unter den Kästen ab und zeigt von unten auf die Mitte der letzten Kastengruppe (Regeln aus Block 25). Auf dem Handy hält die Beschreibung rechts einen schmalen Streifen für den Pfeil frei. Beim Umschalten der Variante (Beschreibung wird länger oder kürzer) wandert der Pfeil mit. Gemessen auf Weizenbrot, Vollkornbrot und Toast bei 1512, 1280, 1024, 820 und 390 px: Die Pfeilspitze sitzt genau mittig, 3 px unter den Kästen, und der Pfeil kreuzt keinen Text. Bei 1512 und 1280 steht die Notiz wie bisher neben den Kästen.
+- **66, Foto-Workflow** (kein Screenshot): Neuer Ordner `incoming/fotos/` (im Repo ist nur die leere `.gitkeep`; alles andere in `incoming/` ignoriert git jetzt), Skript `tools/fotos.sh` (ausführbar) und `npm run fotos`. Es nimmt jede HEIC- oder JPG-Datei in `incoming/fotos/`, deren bearbeitete Version in `src/assets/photos/` fehlt oder älter ist. HEIC wird mit `sips` zu JPG (Zwischendatei, danach gelöscht), JPG wird direkt genommen. Dann läuft `.venv/bin/python tools/photo_look.py <jpg> src/assets/photos/<name>.jpg --width 1600 --strength 0.6`. Am Ende steht eine Liste: verarbeitet, schon aktuell, ignoriert (z. B. `.mov`), fehlgeschlagen. Es wird nichts zugeschnitten, Leerzeichen im Namen funktionieren. Fehlt `.venv`, bricht es mit dem Befehl zum Anlegen ab. In der README steht unter „Fotos“ die Kurzanleitung mit den drei Schritten, in `CLAUDE.md` die neue Regel: Liegen in `incoming/fotos/` unbearbeitete Fotos, weise ich dich zu Beginn jeder Sitzung auf `npm run fotos` hin und bearbeite selbst nie Fotos. (Heute liegt dort nichts.)
+- **67, Über pH4** (`b67-ueber-1512`, `b67-ueber-390`, `b67-ueber-390-weiter`): Dein Text steht wortgetreu da, in Absätzen. „Wie alles angefangen hat“ ist eine kleine Zwischenüberschrift im Stil der Zwischenüberschriften auf der Starter-Seite und in den FAQ-Antworten. Rechts neben dem ganzen Abschnitt (Überschrift und Text) steht dein Foto, auf dem Handy zwischen Überschrift und Text. Solange `src/assets/photos/valentin.jpg` fehlt, steht dort „foto folgt“ im gleichen Rahmen wie die Krumenfotos (4:3). Sobald die Datei da ist (z. B. über `npm run fotos` mit `incoming/fotos/valentin.HEIC`), wird sie automatisch genommen und der Rahmen übernimmt ihr Seitenverhältnis (Block 62). Der alte Über-pH4-Absatz ist weg.
+
+### So testest du `npm run fotos` (Block 66)
+
+Ich konnte das Skript hier mit deiner `.venv` in einer Kopie des Projekts durchlaufen lassen, mit künstlichen Testbildern: JPG mit Leerzeichen im Namen, gedrehtes Hochformat, zweiter Lauf, neuere Datei, fehlende `.venv`. Alles lief wie erwartet. Nur den HEIC-Schritt nicht, weil meine Umgebung `sips` blockiert. Bitte einmal so im Projektordner:
+
+1. **Fehlende .venv:** `mv .venv .venv-weg; npm run fotos; mv .venv-weg .venv`. Erwartet: Abbruch mit „.venv is missing …“ und der Zeile `python3 -m venv .venv && .venv/bin/pip install numpy pillow`.
+2. **HEIC mit Leerzeichen:** `cp "incoming/IMG_1226 2.HEIC" "incoming/fotos/test foto.HEIC"` (oder ein beliebiges Hochformat-HEIC vom iPhone), dann `npm run fotos`. Erwartet: `Processed: test foto.HEIC -> src/assets/photos/test foto.jpg`. Öffne die JPG: aufrecht (nicht gekippt), 1600 px breit, nichts abgeschnitten, mit deinem Look. Prüfen: `sips -g pixelWidth -g pixelHeight "src/assets/photos/test foto.jpg"`. Das Verhältnis muss dem Original entsprechen.
+3. **JPG:** `cp incoming/IMG_1182.jpg incoming/fotos/test-jpg.jpg`, dann `npm run fotos`. Erwartet: nur `test-jpg.jpg` wird verarbeitet, `test foto.HEIC` steht unter „Up to date (skipped)“.
+4. **Nochmal:** `npm run fotos`. Erwartet: „Nothing to do …“.
+5. **Neuere Datei:** `touch "incoming/fotos/test foto.HEIC"`, dann `npm run fotos`. Erwartet: das Foto wird neu verarbeitet.
+6. **Aufräumen:** `rm "incoming/fotos/test foto.HEIC" incoming/fotos/test-jpg.jpg "src/assets/photos/test foto.jpg" src/assets/photos/test-jpg.jpg`. Danach zeigt `git status` keine Testdateien mehr.
+
+Falls bei Schritt 2 etwas schiefgeht, schick mir die Ausgabe.
+
+### Annahmen
+
+- **65:** Bei mittleren Breiten (z. B. 820 px) liegt zwischen Kästen und Beschreibung die Trennlinie des Mehl-Bereichs. Der Pfeil kreuzt sie, anders kommt er nicht zu den Kästen. Text kreuzt er nie.
+- **66:** `tools/photo_look.py` beachtet die Drehung aus der Kamera (EXIF) nicht, und `sips` behält sie beim Umwandeln. Ein Hochformat-Foto vom iPhone käme sonst gekippt heraus. Darum richtet das Skript das Foto vorher auf. Das ist nur eine Drehung, ohne Zuschnitt und ohne Farbänderung. `photo_look.py` selbst ist unverändert. Die Meldungen des Skripts sind englisch, weil laut `CLAUDE.md` alle Log-Ausgaben englisch sind. Der README-Abschnitt heißt „Fotos“ wie gewünscht, ist aber englisch wie der Rest der README. Liegen `name.HEIC` und `name.jpg` beide im Ordner, gewinnt die neuere Datei.
+- **67:** Der Fotorahmen hat keine DETAIL-Leiste, damit ich keine Bildunterschrift erfinden muss. Der Alt-Text ist „Valentin“. „Handy über dem Text“ habe ich so verstanden: erst die Überschrift (jeder Abschnitt der Startseite beginnt damit), dann das Foto, dann der Text.
+
+### Fragen an dich (Runde 11)
+
+1. **Foto bei „Über pH4“ ohne Leiste:** Passt der Rahmen ohne die DETAIL-Leiste, oder soll eine Leiste mit Text darunter? Wenn ja, mit welchem Text?
+
+### Prüfungen
+
+`npm run build` ohne Fehler und ohne „does not fit“, `npm run check` 0 Fehler, 0 Warnungen, `npm run test:content` bestanden (4 von 4), `npx prettier --check .` sauber. Volle Playwright-Suite: 2795 bestanden, 0 fehlgeschlagen, 841 übersprungen (Tests nur für Desktop oder nur fürs Handy). Neue Tests in `tests/round11.spec.ts` (Lage der Mehl-Notiz, Pfeil nach Variantenwechsel, Über-pH4-Text wortgetreu, Fotorahmen und Lage). Die Randnotiz-Prüfung (`tests/margin-notes.spec.ts`) misst die neue Notiz wie alle anderen und prüft bei ihrem langen Pfeil Punkte entlang der Linie gegen jeden Text. Die BR-01-Vergleichsbilder fürs Handy (erster Bildschirm, Arbeitsplan) sind neu aufgenommen, weil die Notiz dort jetzt unter der Beschreibung steht. Ich habe sie vorher angesehen. `docs/TEXTE.md` ist neu erzeugt.
 
 ## Runde 10 (Blöcke 62 bis 64)
 

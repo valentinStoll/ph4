@@ -56,6 +56,7 @@ Assumptions (round 11):
 
 - 65: On windows where the description and boxes are separated by the toggles' bottom rule (tablet widths), the arrow crosses that rule (it cannot reach the boxes otherwise); it crosses no text. The fixed "Stückliste" bar on phones is left out of the overlap test, since it floats over everything that scrolls under it.
 - 66: photo_look.py ignores the EXIF rotation tag (and sips keeps it when converting HEIC), so a portrait iPhone photo would come out sideways; fotos.sh first writes an upright copy when the tag is set (rotation only, JPG quality 95; no crop, no colour change) and leaves photo_look.py untouched. Script output is English (CLAUDE.md: log output in English); the README section is titled "Fotos" as asked, its body in English like the rest of the README. Other files in incoming/fotos/ (e.g. .mov) are listed as ignored. If both name.HEIC and name.jpg lie there, the newer one wins, the other counts as up to date.
+- Checks: build clean, astro check 0/0, test:content 4/4, prettier clean, full Playwright 2795 passed, 0 failed, 841 skipped. Report: REPORT.md "Runde 11" (with the fotos.sh test steps for Valentin).
 - 67: The photo frame has no caption bar (DetailPhoto's caption is optional now), so no caption text is invented; alt text "Valentin". "Handy über dem Text" read as: section heading first (every home section starts with its heading), then the photo, then the text. Paragraph spacing 0.7em as in the FAQ answers.
 
 ## Round 10 (Valentin's blocks 62–64, 2026-12-18)
