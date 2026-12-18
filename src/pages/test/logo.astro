@@ -1,0 +1,251 @@
+---
+// Internal page (Valentin round 6, block 31): three subtle ways to lift the
+// textured pH4 wordmark off the concrete, plus places where the same could
+// fit. Not linked, noindex, out of the sitemap, stripped from the deploy.
+// Nothing here is used on the live site until Valentin picks one.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const variants = [
+  {
+    id: 'flat',
+    label: 'A · Wie jetzt',
+    note: 'Schwarz mit feiner Abnutzung, liegt flach auf dem Beton.',
+  },
+  {
+    id: 'shadow',
+    label: 'B · Weicher Schatten',
+    note: 'Ein kurzer, weicher Schatten nach unten. Die Buchstaben liegen wie aufgeklebt auf der Fläche.',
+  },
+  {
+    id: 'emboss',
+    label: 'C · Leichte Prägung',
+    note: 'Oben links eine helle Kante, unten rechts eine dunkle. Wirkt wie in Papier gedrückt.',
+  },
+  {
+    id: 'paper',
+    label: 'D · Papierkante',
+    note: 'Ein schmaler papierheller Rand um jeden Buchstaben und ein kleiner Schatten, wie ein ausgeschnittener Aufkleber.',
+  },
+] as const;
+
+// Other places where the same lift could fit (shown with variant B).
+const places = [
+  {
+    id: 'nav',
+    label: 'Navigation · pH4 in der Pille',
+  },
+  {
+    id: 'heading',
+    label: 'Abschnittsüberschriften · z. B. „Was ich gelernt habe“',
+  },
+  {
+    id: 'sheet',
+    label: 'Stückliste · schwarzer Kopfbalken',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Logo-Haptik"
+  description="Interne Prüfseite für das pH4-Logo auf dem Hintergrund."
+  noindex
+>
+  <div class="page check">
+    <h1 class="t-display check__title">Logo-Haptik</h1>
+    <p class="t-mono">interne prüfseite · drei varianten neben dem jetzigen stand</p>
+    {variants.map((variant) => (
+      <section
+        class:list={['check__variant', `lift--${variant.id}`]}
+        aria-labelledby={`variante-${variant.id}`}
+        data-logo-variant={variant.id}
+      >
+        <h2 id={`variante-${variant.id}`} class="check__variant-title">
+          {variant.label}
+        </h2>
+        <p class="check__note">{variant.note}</p>
+        <p class="logo-sample" aria-hidden="true">
+          <span class="logo-sample__letters">pH4</span>
+        </p>
+      </section>
+    ))}
+
+    <section class="check__variant" aria-labelledby="weitere-stellen" data-logo-places>
+      <h2 id="weitere-stellen" class="check__variant-title">
+        Weitere Stellen
+      </h2>
+      <p class="check__note">
+        Jeweils links wie jetzt, rechts mit dem weichen Schatten aus Variante B.
+      </p>
+      {places.map((place) => (
+        <div class="place" data-logo-place={place.id}>
+          <p class="t-mono place__label">{place.label}</p>
+          <div class="place__pair">
+            {['flat', 'shadow'].map((look) => (
+              <div class:list={['place__item', `place--${look}`]} aria-hidden="true">
+                {place.id === 'nav' && <span class="place__pill t-stencil">pH4</span>}
+                {place.id === 'heading' && <span class="place__heading">Was ich gelernt habe</span>}
+                {place.id === 'sheet' && (
+                  <span class="place__bar">
+                    <span>Stückliste</span>
+                    <span class="t-mono">1 laib</span>
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .check {
+    padding-bottom: var(--space-xl);
+  }
+
+  .check__title {
+    margin: 40px 0 8px;
+  }
+
+  .check__variant {
+    margin-top: var(--space-xl);
+  }
+
+  .check__variant-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .check__note {
+    max-width: 70ch;
+    margin: 10px 0 20px;
+  }
+
+  /* Same letters as the home wordmark (index.astro), a bit smaller. */
+  .logo-sample {
+    margin: 0;
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: clamp(120px, 22vw, 300px);
+    line-height: 0.82;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  /* Worn print, as on the home wordmark. */
+  .logo-sample__letters {
+    display: inline-block;
+    padding: 0.04em 0.06em;
+    background-color: var(--ink);
+    background-image: url('/assets/wear-fine.png');
+    background-size: 256px 256px;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* The lift is a filter on a wrapper, so it follows the clipped glyphs. */
+  .lift--shadow .logo-sample {
+    filter: drop-shadow(0 3px 4px rgb(17 17 17 / 0.28));
+  }
+
+  .lift--emboss .logo-sample {
+    filter: drop-shadow(-1px -1px 0 rgb(255 255 255 / 0.55))
+      drop-shadow(1px 2px 1px rgb(17 17 17 / 0.3));
+  }
+
+  .lift--paper .logo-sample {
+    filter: drop-shadow(2px 0 0 var(--paper)) drop-shadow(-2px 0 0 var(--paper))
+      drop-shadow(0 2px 0 var(--paper)) drop-shadow(0 -2px 0 var(--paper))
+      drop-shadow(0 2px 3px rgb(17 17 17 / 0.22));
+  }
+
+  @media (forced-colors: active) {
+    .logo-sample {
+      filter: none !important;
+    }
+
+    .logo-sample__letters {
+      background: none;
+      color: CanvasText;
+    }
+  }
+
+  .place {
+    margin-top: var(--space-m);
+  }
+
+  .place__label {
+    margin-bottom: 10px;
+  }
+
+  .place__pair {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    align-items: center;
+  }
+
+  .place__item {
+    flex: 1 1 280px;
+  }
+
+  .place--shadow {
+    filter: drop-shadow(0 2px 3px rgb(17 17 17 / 0.28));
+  }
+
+  /* Closed nav pill (MorphNav.css). */
+  .place__pill {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 16px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .place__heading {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  /* Black head bar of the Stückliste (PartsList). */
+  .place__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    max-width: 420px;
+    padding: 10px 14px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 22px;
+    text-transform: uppercase;
+  }
+
+  .place__bar .t-mono {
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: lowercase;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .check__variant {
+      margin-top: var(--space-l);
+    }
+
+    .check__variant-title {
+      font-size: 28px;
+    }
+  }
+</style>

@@ -51,8 +51,11 @@ One commit per block, then REPORT.md (screenshots 1512 / 390 in .shots/final/) a
 - [x] 28. S-Fit under Heimatsmühle; FAQ "weiter oben"; Merkhilfe keeps "bald backen".
 - [x] 29. BR-01 to BR-07 published without draft flag, no "entwurf" anywhere; BR-08 off the site (data kept). Urgent fix (Valentin): recipes vanished, cause and URL list in REPORT.md; test "BR-01 to BR-07 are online, BR-08 is not".
 - [x] 30. Nav: wordmark leads home with the accent hover; no "Start" link, Starter first.
+- [x] 31. Test page /test/logo/: three subtle lifts for the textured wordmark (soft shadow, light emboss, paper edge) next to the current look, plus three other places (nav pill, section headings, Stückliste bar). Nothing used live.
 
 Assumptions (round 6):
+
+- Block 31: all lifts are CSS `filter: drop-shadow` on a wrapper, so they follow the clipped, textured glyphs (B soft shadow 0 3px 4px at 28 % ink; C emboss with a light edge up-left and a dark one down-right; D a 2px paper edge plus a small shadow). The page follows /test/texture/ (noindex, not linked, out of the sitemap, stripped from the deploy). The other places are shown with variant B only.
 
 - Block 30: the camera icon (OriginVideo, mill video) had no blue hover in the code, only the default ink. "Same blue hover" is read as the accent colour (--accent, the blue of focus corners and nav links): the wordmark "pH4" in the nav pill and the camera trigger (name + icon) both turn accent on hover (fine pointer only), with the same short colour transition. Touch has no hover.
 
