@@ -18,6 +18,8 @@ variants:
       - { amount: 60, unit: g, name: "Wasser, kochend (Quellstück)" }
       - { amount: 20, unit: g, name: Hanfsamen }
       - { amount: 1, unit: Handvoll, name: Leinsamen für die Kruste, fixed: true }
+# Round 6, block 33: Valentin recommends this plan (it is also the default).
+recommendedPlan: nacht
 plans:  # Entwurf aus incoming/rezepte-sauerteig.md (Grundablauf Laib), pdf lines: TODO(valentin): prüfen
   - id: nacht
     label: Über Nacht

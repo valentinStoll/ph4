@@ -346,11 +346,11 @@ row('Rezepte · Überschrift · index.astro', 'Rezepte', F);
 row('Über pH4 · Überschrift · index.astro', 'Über pH4', F);
 row('Rezepte · Zähler · index.astro', `${recipes.length} brote`, F);
 for (const { file, data } of recipes) {
-  const plan = data.plans[0];
+  // Round 6, block 33: no plan or time on the home rows.
   row(
-    `Rezepte · Zeile ${data.code} (Code / Name / Plan / Dauer) · ${file} › code, title, plans[0].label, plans[0].duration`,
-    `${data.code} / ${data.title} / ${plan.label} / ${plan.duration}`,
-    E,
+    `Rezepte · Zeile ${data.code} (Code / Name) · ${file} › code, title`,
+    `${data.code} / ${data.title}`,
+    F,
   );
   if (!data.published) row(`Rezepte · Zeile ${data.code} · Marke · DraftTag.astro`, 'entwurf', F);
 }
@@ -638,7 +638,11 @@ for (const { file, slug, data } of recipes) {
     );
   if (data.plans.length > 1)
     data.plans.forEach((p, i) =>
-      row(`Umschalter plan · Option ${i + 1} · ${file} › plans.${p.id}.label`, p.label, F),
+      row(
+        `Umschalter plan · Option ${i + 1}${p.id === data.recommendedPlan ? ' (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan)' : ''} · ${file} › plans.${p.id}.label`,
+        p.id === data.recommendedPlan ? `${p.label} / empfohlen` : p.label,
+        F,
+      ),
     );
   row(
     `Stückliste · Kopf rechts (Ertrag) · ${file} › loaf.yieldLabel`,

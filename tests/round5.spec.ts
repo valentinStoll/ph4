@@ -865,3 +865,42 @@ test.describe('26. Merkhilfe times', () => {
     }
   });
 });
+
+test.describe('33. times: no times on the home rows, rough totals, recommended plan', () => {
+  const RECOMMENDED: Record<string, string | undefined> = {
+    'br-01-weizenbrot': 'Über Nacht',
+    'br-02-vollkornbrot': 'Über Nacht',
+    'br-03-roggenmischbrot': 'Über Nacht',
+    'br-04-saatenbrot': 'Über Nacht',
+    'br-05-sauerteig-toast': 'An einem Tag',
+    'br-06-focaccia': undefined,
+    'br-07-ciabatta': undefined,
+  };
+
+  test('home recipe rows show no plan and no time', async ({ page }) => {
+    await open(page, '');
+    const rows = page.locator('[data-recipe-row]');
+    await expect(rows).toHaveCount(7);
+    for (const text of await rows.allTextContents()) {
+      expect(text).not.toMatch(/über nacht|an einem tag|\d\s*h\b|ca\./i);
+    }
+  });
+
+  for (const [id, recommended] of Object.entries(RECOMMENDED)) {
+    test(`${id}: rough total, recommended plan pressed and marked`, async ({ page }) => {
+      await open(page, `rezepte/${id}/`);
+      for (const total of await page.locator('.recipe-hero__plan').allTextContents()) {
+        expect(total.trim()).toMatch(/^ca\. \d+ h$/);
+      }
+      const plans = page.locator('.recipe-toggles button[data-recipe-option="plan"]');
+      const marked = plans.filter({ hasText: 'empfohlen' });
+      if (recommended) {
+        await expect(marked).toHaveCount(1);
+        await expect(marked.locator('.recipe-toggles__name')).toHaveText(recommended);
+        await expect(marked).toHaveAttribute('aria-pressed', 'true');
+      } else {
+        await expect(marked).toHaveCount(0);
+      }
+    });
+  }
+});

@@ -2,7 +2,8 @@
 /**
  * Home page recipe list (SPEC §4 item 5, Final-Start / Final-Mobil-Start).
  *
- * One row per recipe: stencil code, huge name, default plan + duration.
+ * One row per recipe: stencil code, huge name (round 6, block 33: no plan
+ * or time; the meta cell only holds the "entwurf" tag of a preview build).
  * Each row links to `/rezepte/<collection id>/` (same slug as MorphNav).
  *
  * - Desktop: hover or keyboard focus turns the name accent, shows viewfinder
@@ -34,7 +35,6 @@ const { recipes } = Astro.props;
 
 <ol class="recipe-list" data-recipe-list>
   {recipes.map(({ id, data }) => {
-    const plan = data.plans[0];
     // A long single word (e.g. "Roggenmischbrot") must fit the mobile column.
     const longestWord = Math.max(...data.title.split(/[\s-]+/).map((word) => word.length));
     const mobileNameSize =
@@ -73,8 +73,6 @@ const { recipes } = Astro.props;
           </span>
           <span class="recipe-row__meta">
             {!data.published && <DraftTag class="recipe-row__draft" />}
-            <span class="recipe-row__plan">{plan.label}</span>
-            <span class="recipe-row__duration">{plan.duration}</span>
           </span>
         </a>
       </li>
@@ -324,12 +322,6 @@ const { recipes } = Astro.props;
     margin: 0 6px 4px 0;
   }
 
-  .recipe-row__plan,
-  .recipe-row__duration {
-    display: block;
-    white-space: nowrap;
-  }
-
   @media (min-width: 768px) and (not (pointer: coarse)),
     (min-width: 768px) and (min-height: 501px) {
     .recipe-row__meta {
@@ -443,15 +435,6 @@ const { recipes } = Astro.props;
     .recipe-row__meta {
       grid-area: meta;
       font-size: 10px;
-    }
-
-    .recipe-row__plan,
-    .recipe-row__duration {
-      display: inline;
-    }
-
-    .recipe-row__duration::before {
-      content: ' · ';
     }
 
     /* The cell dissolves: name and photo become grid items of the row. */

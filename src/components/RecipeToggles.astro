@@ -16,6 +16,9 @@ interface ToggleOption {
   flours?: string;
 }
 
+/** Small second line on the recommended plan's button (round 6, block 33). */
+const RECOMMENDED_HINT = 'empfohlen';
+
 interface VariantAxis {
   id: string;
   label: string;
@@ -29,9 +32,11 @@ interface Props {
   variantAxes?: VariantAxis[];
   /** Id of the overview section on the home page (round 5, block 4). */
   overviewHref?: string;
+  /** Plan the recipe recommends (round 6, block 33); its button says so. */
+  recommendedPlan?: string;
 }
 
-const { variants, plans, variantAxes, overviewHref } = Astro.props;
+const { variants, plans, variantAxes, overviewHref, recommendedPlan } = Astro.props;
 const defaultAxes = variants[0]?.axes ?? {};
 
 type Group = {
@@ -54,7 +59,16 @@ const variantGroups: Group[] = variantAxes
 
 const groups: Group[] = [
   ...variantGroups,
-  { option: 'plan' as const, key: 'plan', label: 'plan', options: plans },
+  {
+    option: 'plan' as const,
+    key: 'plan',
+    label: 'plan',
+    options: plans.map((plan) => ({
+      id: plan.id,
+      label: plan.label,
+      flours: plan.id === recommendedPlan ? RECOMMENDED_HINT : undefined,
+    })),
+  },
 ].filter((group) => group.options.length > 1);
 const hasVariantToggle = variants.length > 1;
 ---
@@ -76,7 +90,8 @@ const hasVariantToggle = variants.length > 1;
               type="button"
               class:list={[
                 'recipe-toggles__button',
-                option.flours && 'recipe-toggles__button--flours',
+                // Two-line buttons: every button of the group, so they share one height.
+                group.options.some((other) => other.flours) && 'recipe-toggles__button--flours',
               ]}
               data-recipe-option={group.option}
               data-axis={group.axis}

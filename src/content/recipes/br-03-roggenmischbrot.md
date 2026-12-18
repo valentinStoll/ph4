@@ -32,6 +32,8 @@ variants:
       - { amount: 400, unit: g, name: Wasser }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
+# Round 6, block 33: Valentin recommends this plan (it is also the default).
+recommendedPlan: nacht
 plans:  # Entwurf aus incoming/rezepte-sauerteig.md (Grundablauf Laib), pdf lines: TODO(valentin): prüfen
   - id: nacht
     label: Über Nacht

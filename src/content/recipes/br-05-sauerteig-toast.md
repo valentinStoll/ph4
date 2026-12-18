@@ -54,6 +54,8 @@ variants:
       - { amount: 15, unit: g, name: Zucker }
       - { amount: 9, unit: g, name: Salz }
       - { amount: 50, unit: g, name: "Butter, weich" }
+# Round 6, block 33: Valentin recommends this plan (it is also the default).
+recommendedPlan: tag
 plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): prüfen
   - id: tag
     label: An einem Tag

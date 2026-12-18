@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1369 Texte**, davon **321 fertig**, **1024 Entwurf**, **24 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1369 Texte**, davon **328 fertig**, **1017 Entwurf**, **24 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -99,7 +99,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-172 Texte: 62 fertig, 108 Entwurf, 2 TODO(valentin).
+172 Texte: 69 fertig, 101 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -129,13 +129,13 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezepte · Überschrift · index.astro | Rezepte | fertig |
 | Über pH4 · Überschrift · index.astro | Über pH4 | fertig |
 | Rezepte · Zähler · index.astro | 7 brote | fertig |
-| Rezepte · Zeile BR-01 (Code / Name / Plan / Dauer) · br-01-weizenbrot.md › code, title, plans[0].label, plans[0].duration | BR-01 / Weizenbrot / Über Nacht / ca. 24 h | Entwurf |
-| Rezepte · Zeile BR-02 (Code / Name / Plan / Dauer) · br-02-vollkornbrot.md › code, title, plans[0].label, plans[0].duration | BR-02 / Vollkornbrot / Über Nacht / ca. 23 h | Entwurf |
-| Rezepte · Zeile BR-03 (Code / Name / Plan / Dauer) · br-03-roggenmischbrot.md › code, title, plans[0].label, plans[0].duration | BR-03 / Roggenmischbrot / Über Nacht / ca. 23 h | Entwurf |
-| Rezepte · Zeile BR-04 (Code / Name / Plan / Dauer) · br-04-saatenbrot.md › code, title, plans[0].label, plans[0].duration | BR-04 / Saatenbrot / Über Nacht / ca. 25 h | Entwurf |
-| Rezepte · Zeile BR-05 (Code / Name / Plan / Dauer) · br-05-sauerteig-toast.md › code, title, plans[0].label, plans[0].duration | BR-05 / Sauerteig-Toast / An einem Tag / ca. 12 h | Entwurf |
-| Rezepte · Zeile BR-06 (Code / Name / Plan / Dauer) · br-06-focaccia.md › code, title, plans[0].label, plans[0].duration | BR-06 / Focaccia / Über Nacht / ca. 24 h | Entwurf |
-| Rezepte · Zeile BR-07 (Code / Name / Plan / Dauer) · br-07-ciabatta.md › code, title, plans[0].label, plans[0].duration | BR-07 / Ciabatta / Über Nacht / ca. 27 h | Entwurf |
+| Rezepte · Zeile BR-01 (Code / Name) · br-01-weizenbrot.md › code, title | BR-01 / Weizenbrot | fertig |
+| Rezepte · Zeile BR-02 (Code / Name) · br-02-vollkornbrot.md › code, title | BR-02 / Vollkornbrot | fertig |
+| Rezepte · Zeile BR-03 (Code / Name) · br-03-roggenmischbrot.md › code, title | BR-03 / Roggenmischbrot | fertig |
+| Rezepte · Zeile BR-04 (Code / Name) · br-04-saatenbrot.md › code, title | BR-04 / Saatenbrot | fertig |
+| Rezepte · Zeile BR-05 (Code / Name) · br-05-sauerteig-toast.md › code, title | BR-05 / Sauerteig-Toast | fertig |
+| Rezepte · Zeile BR-06 (Code / Name) · br-06-focaccia.md › code, title | BR-06 / Focaccia | fertig |
+| Rezepte · Zeile BR-07 (Code / Name) · br-07-ciabatta.md › code, title | BR-07 / Ciabatta | fertig |
 | Mehl-Übersicht · Überschrift · FlourOverview.astro | Welches Mehl ergibt welches Brot? | fertig |
 | Mehl-Übersicht · Spaltenköpfe · FlourOverview.astro | variante / mehl / im vergleich zur basis | fertig |
 | Mehl-Übersicht · BR-01 „Pain de Campagne“ (Geschmack, gekürzt aus rezept-varianten.md) · br-01-weizenbrot.md › variants[0].taste | basis | fertig |
@@ -352,7 +352,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Mehl-Variante „Weißbrot“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[1].note | 5 g mehr Wasser als die Basis, weil das 550 S-Fit etwas mehr Ballaststoffe hat. Sonst alles wie die Basis. | Entwurf |
 | Mehl-Variante „Landbrot“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
 | Mehl-Variante „Landbrot“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[2].note | 375 g Wasser passt. Fühlt sich der Teig beim ersten Falten fest an, beim Salz 10 g Wasser dazugeben. Stockgare etwas kürzer, eher 4,5–5,5 h, weil das 1050 mehr Nährstoffe hat. | Entwurf |
-| Umschalter plan · Option 1 · br-01-weizenbrot.md › plans.nacht.label | Über Nacht | fertig |
+| Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-01-weizenbrot.md › plans.nacht.label | Über Nacht / empfohlen | fertig |
 | Umschalter plan · Option 2 · br-01-weizenbrot.md › plans.tag.label | An einem Tag | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-01-weizenbrot.md › loaf.yieldLabel | 1 laib | fertig |
 | Stückliste „Pain de Campagne“ · Pos. 01 (Menge / Zutat) · br-01-weizenbrot.md › variants[0].ingredients[0] | 290 g / Weizenmehl T65 | Entwurf |
@@ -497,7 +497,7 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Mehl-Variante „Hell · Weizen + Dinkel“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[2].note | 10 g weniger Wasser als die Basis, weil T65 und T55 weniger binden als 1050. Weiterhin nur 3 sanfte Faltrunden wegen des Dinkels. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge. | Entwurf |
 | Mehl-Variante „Hell · Weizen“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
 | Mehl-Variante „Hell · Weizen“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[3].note | 3–4 normale Faltrunden, ohne Dinkel reißt der Teig weniger. Stockgare und Backzeit wie die Basis. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge. | Entwurf |
-| Umschalter plan · Option 1 · br-02-vollkornbrot.md › plans.nacht.label | Über Nacht | fertig |
+| Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-02-vollkornbrot.md › plans.nacht.label | Über Nacht / empfohlen | fertig |
 | Umschalter plan · Option 2 · br-02-vollkornbrot.md › plans.tag.label | An einem Tag | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-02-vollkornbrot.md › loaf.yieldLabel | 1 laib | fertig |
 | Stückliste „Dunkel · Weizen + Dinkel“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[0] | 285 g / Weizenmehl 1050 (oder T65) | Entwurf |
@@ -648,7 +648,7 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 | Mehl-Variante „Mischbrot“ · Hinweis unter dem Umschalter · br-03-roggenmischbrot.md › variants[0].note | Geht auch mit 230 g Weizenmehl T65 und 230 g Weizenmehl T55, gleiche Wassermenge. | Entwurf |
 | Mehl-Variante „Bauernbrot“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
 | Mehl-Variante „Bauernbrot“ · Hinweis unter dem Umschalter · br-03-roggenmischbrot.md › variants[1].note | 10 g mehr Wasser, weil das 1050 mehr bindet. Stockgare eher 4–4,5 h, 1050 und Roggen gären zusammen schneller. Früh die Fingerprobe machen. | Entwurf |
-| Umschalter plan · Option 1 · br-03-roggenmischbrot.md › plans.nacht.label | Über Nacht | fertig |
+| Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-03-roggenmischbrot.md › plans.nacht.label | Über Nacht / empfohlen | fertig |
 | Umschalter plan · Option 2 · br-03-roggenmischbrot.md › plans.tag.label | An einem Tag | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-03-roggenmischbrot.md › loaf.yieldLabel | 1 laib | fertig |
 | Stückliste „Mischbrot“ · Pos. 01 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[0] | 460 g / Weizenmehl 550 S-Fit | Entwurf |
@@ -782,7 +782,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 | Hero · Maßlinie · br-04-saatenbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
 | Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-04-saatenbrot.md › variants[0].label | Standard | Entwurf |
-| Umschalter plan · Option 1 · br-04-saatenbrot.md › plans.nacht.label | Über Nacht | fertig |
+| Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-04-saatenbrot.md › plans.nacht.label | Über Nacht / empfohlen | fertig |
 | Umschalter plan · Option 2 · br-04-saatenbrot.md › plans.tag.label | An einem Tag | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-04-saatenbrot.md › loaf.yieldLabel | 1 laib | fertig |
 | Stückliste · Pos. 01 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[0] | 475 g / Weizenmehl T65 | Entwurf |
@@ -929,7 +929,7 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Mehl-Variante „Dinkelvollkorn“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[1].note | Nur 6–8 min kneten. Die Stockgare ist kürzer, eher 2,5–3,5 h. | Entwurf |
 | Mehl-Variante „Weizenvollkorn“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
 | Mehl-Variante „Weizenvollkorn“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[2].note | Gleiche Mengen wie mit Dinkelvollkorn, aber normal 10 min kneten. | Entwurf |
-| Umschalter plan · Option 1 · br-05-sauerteig-toast.md › plans.tag.label | An einem Tag | fertig |
+| Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-05-sauerteig-toast.md › plans.tag.label | An einem Tag / empfohlen | fertig |
 | Umschalter plan · Option 2 · br-05-sauerteig-toast.md › plans.nacht.label | Über Nacht | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-05-sauerteig-toast.md › loaf.yieldLabel | 1 toastbrot | Entwurf |
 | Stückliste „Hell“ · Pos. 01 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[0] | 25 g / Weizenmehl T55 (Kochstück) | Entwurf |

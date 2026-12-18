@@ -53,8 +53,11 @@ One commit per block, then REPORT.md (screenshots 1512 / 390 in .shots/final/) a
 - [x] 30. Nav: wordmark leads home with the accent hover; no "Start" link, Starter first.
 - [x] 31. Test page /test/logo/: three subtle lifts for the textured wordmark (soft shadow, light emboss, paper edge) next to the current look, plus three other places (nav pill, section headings, Stückliste bar). Nothing used live.
 - [x] 32. Home starter: the line "1:1:1 · am tag vor dem backen, sonst alle 5–7 tage" is gone; sentence "Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen aktiven Starter." with "aktiven" in italics.
+- [x] 33. Times: home rows without plan or time; recipe totals are rough "ca. N h"; recommended plan marked ("empfohlen") on BR-01 to BR-04 (Über Nacht) and BR-05 (An einem Tag); BR-06/07 unchanged.
 
 Assumptions (round 6):
+
+- Block 33: the recipe totals already were rounded ("ca. 24 h", no spans like "23–25 h" anywhere as a total); each matches the Beispiel-Zeitplan from the morning starter feed to the end of baking (e.g. BR-01 overnight: 12,5 h → 36,4 h = ca. 24 h). Unchanged. The recommendation is a small second line "empfohlen" on the plan button (same style as the flours line on the Mehl buttons); the recommended plan is also the one pressed when the page opens (new field `recommendedPlan`). Home rows keep only code and name. Focaccia and Ciabatta as before: both open on "Über Nacht" (first plan), no mark; totals Focaccia ca. 24 h / ca. 10 h, Ciabatta ca. 27 h / ca. 10 h.
 
 - Block 32: italics, not bold: the body font has a real italic cut loaded (fonts.css), bold would be synthesised. The code "ST-00" stays alone on the rule above the jar; the feeding data stays on /starter/ and in the og card.
 

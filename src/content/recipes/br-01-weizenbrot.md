@@ -44,6 +44,8 @@ variants:
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
 # TODO(valentin): confirm the work-plan margin notes (salt note from the approved Final-Rezept mockup; Stockgare tape tip and doneness tip are drafts)
+# Round 6, block 33: Valentin recommends this plan (it is also the default).
+recommendedPlan: nacht
 plans:  # Grundablauf Laib from incoming/rezepte-sauerteig.md; preheat stays 50 min (round 4 rule), pdf lines: TODO(valentin): prüfen
   - id: nacht
     label: Über Nacht

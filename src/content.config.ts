@@ -206,6 +206,9 @@ const recipeSchema = z
     // Two-row variant toggle (BR-02): every variant names one option per axis.
     variantAxes: z.array(variantAxisSchema).optional(),
     plans: z.array(planSchema).min(1).refine(hasUniqueIds, { message: 'plan ids must be unique' }),
+    // Round 6, block 33: the plan the recipe recommends; its toggle button
+    // says "empfohlen". Without it no plan is marked (BR-06, BR-07 for now).
+    recommendedPlan: z.string().min(1).optional(),
     // The bake-time hint for other amounts (BAKE_TIME_HINTS) under the bake
     // step. Its values are for a loaf; false for tin and tray bakes until
     // Valentin gives their values (B-103).
@@ -217,6 +220,11 @@ const recipeSchema = z
     // a published recipe may still lack photos ("foto folgt" frames).
     published: z.boolean(),
   })
+  .refine(
+    (recipe) =>
+      !recipe.recommendedPlan || recipe.plans.some((plan) => plan.id === recipe.recommendedPlan),
+    { path: ['recommendedPlan'], message: 'recommendedPlan must name one of the plans' },
+  )
   .refine(
     (recipe) =>
       !recipe.variantAxes ||
