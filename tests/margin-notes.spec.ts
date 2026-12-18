@@ -48,7 +48,11 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
       width: rect.width,
       height: rect.height,
     });
-    const visible = (el: Element) => (el as HTMLElement).getClientRects().length > 0;
+    // A note inside a closed <details> still has boxes in Chromium; the flour
+    // section's video note (round 8, block 54) lives there and is checked in
+    // tests/round8.spec.ts with the section open.
+    const visible = (el: Element) =>
+      (el as HTMLElement).getClientRects().length > 0 && !el.closest('details:not([open])');
 
     return [...document.querySelectorAll<HTMLElement>('[data-margin-note]')]
       .filter(visible)
@@ -240,7 +244,11 @@ for (const path of OVERLAP_PAGES) {
       });
       const hit = (a: Box, b: Box) =>
         a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-      const visible = (el: Element) => (el as HTMLElement).getClientRects().length > 0;
+      // A note inside a closed <details> still has boxes in Chromium; the flour
+      // section's video note (round 8, block 54) lives there and is checked in
+      // tests/round8.spec.ts with the section open.
+      const visible = (el: Element) =>
+        (el as HTMLElement).getClientRects().length > 0 && !el.closest('details:not([open])');
       const notes = [...document.querySelectorAll<HTMLElement>('[data-margin-note]')].filter(
         visible,
       );

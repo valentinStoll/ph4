@@ -45,7 +45,7 @@ groups:
       - name: "Weizenmehl"
         protein: "10,6 g"
         fiber: "–"
-        description: "Type unbekannt. Für helle Brote, gemischt mit stärkerem Mehl."
+        description: "Für helle Brote, gemischt mit stärkerem Mehl."
       - name: "Weizenvollkorn"
         protein: "10,6 g"
         fiber: "–"
@@ -58,12 +58,9 @@ groups:
         protein: "9,5 g"
         fiber: "13 g"
         description: "Viel Aroma, hält das Brot lange saftig. Zum Füttern vom Starter und für 10–20 % im Brot."
-# Three plain sentences below the cards, no list markers (Valentin's voice,
-# QA Q25); kept as written before, not the shorter "Faustregeln" of the list.
-rules:
-  - "Die Backstärke steht im Eiweiß, nicht in der Type-Zahl. Für Brot nehme ich mindestens 11 g, für viel Wasser 12 bis 14 g."
-  - "Mehr Ballaststoffe heißt mehr Wasser im Teig und eine schnellere Gärung, deshalb gebe ich je nach Mehl ein paar Gramm Wasser mehr dazu."
-  - "Vollkorn lagere ich kühl und verbrauche es innerhalb von 1 bis 3 Monaten."
+# Round 8, block 54: small print directly under the cards (replaces the three
+# rule paragraphs; Valentin's wording).
+finePrint: "Wie stark ein Mehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu."
 # Round 5: loop video of the mill (`video`, a media stem): files in
 # public/media/<stem>.mp4 (MP4 only, round 7 block 48) and <stem>-poster.jpg.
 # Missing files = framed "video folgt" placeholder.

@@ -13,8 +13,16 @@
  *
  * Round 7, blocks 46/48: a brand with a mill video (Molen de Windotter) shows
  * it large right of its rows (OriginVideo), under them on the phone.
+ *
+ * Round 8, block 54: a handwritten note on the video ("hier wird das mehl noch
+ * ganz traditionell gemahlen", MarginNote, block 25 arrow rules): on desktop
+ * left of the video in the free space under the rows, arrow pointing right
+ * at the video; on the phone (no room beside it) under the video, arrow up
+ * at its middle. One of the two copies is display: none at any width. The
+ * three rule paragraphs became one line of small print under the cards.
  */
 import HomeFoldSection from './HomeFoldSection.astro';
+import MarginNote from './MarginNote.astro';
 import OriginVideo from './OriginVideo.astro';
 import { glueUnits } from '../lib/typography';
 import type { FlourList } from '../lib/recipes';
@@ -26,6 +34,7 @@ interface Props {
 }
 
 const { flours, idPrefix = 'mehle' } = Astro.props;
+const VIDEO_NOTE = 'hier wird das mehl noch ganz traditionell gemahlen';
 ---
 
 <HomeFoldSection id={idPrefix} title="Mehle" section="flours" class="flour-sheet-wrap">
@@ -41,36 +50,52 @@ const { flours, idPrefix = 'mehle' } = Astro.props;
           {group.heading}
         </h3>
         <div class="flour-sheet__body">
-          <ul class="menu-card__rows">
-            {group.flours.map((flour) => (
-              <li class="menu-card__row concentric" data-flour-row>
-                <p class="menu-card__line">
-                  <span class="menu-card__name" data-flour-name>
-                    {glueUnits(flour.name)}
-                  </span>
-                  <span class="menu-card__leader" aria-hidden="true" />
-                  <span class="menu-card__value" data-flour-protein>
-                    {glueUnits(`${flour.protein} Eiweiß`)}
-                  </span>
-                </p>
-                <p class="menu-card__description">{glueUnits(flour.description)}</p>
-              </li>
-            ))}
-          </ul>
+          <div class="flour-sheet__rows-column">
+            <ul class="menu-card__rows">
+              {group.flours.map((flour) => (
+                <li class="menu-card__row concentric" data-flour-row>
+                  <p class="menu-card__line">
+                    <span class="menu-card__name" data-flour-name>
+                      {glueUnits(flour.name)}
+                    </span>
+                    <span class="menu-card__leader" aria-hidden="true" />
+                    <span class="menu-card__value" data-flour-protein>
+                      {glueUnits(`${flour.protein} Eiweiß`)}
+                    </span>
+                  </p>
+                  <p class="menu-card__description">{glueUnits(flour.description)}</p>
+                </li>
+              ))}
+            </ul>
+            {group.video && (
+              <MarginNote
+                arrowDirection="right"
+                size={14}
+                arrowWidth={46}
+                class="flour-sheet__video-note flour-sheet__video-note--side"
+              >
+                {VIDEO_NOTE}
+              </MarginNote>
+            )}
+          </div>
           {group.video && (
             <OriginVideo name={group.heading} stem={group.video} class="flour-sheet__video" />
+          )}
+          {group.video && (
+            <MarginNote
+              arrowDirection="up"
+              size={14}
+              tipAt="50%"
+              class="flour-sheet__video-note flour-sheet__video-note--under"
+            >
+              {VIDEO_NOTE}
+            </MarginNote>
           )}
         </div>
       </section>
     ))}
   </div>
-  {flours.rules.length > 0 && (
-    <div class="flour-sheet__rules">
-      {flours.rules.map((rule) => (
-        <p>{glueUnits(rule)}</p>
-      ))}
-    </div>
-  )}
+  <p class="flour-sheet__fine-print">{glueUnits(flours.finePrint)}</p>
 </HomeFoldSection>
 
 <style>
@@ -94,13 +119,36 @@ const { flours, idPrefix = 'mehle' } = Astro.props;
     margin: 0 4px 4px 0;
   }
 
-  .flour-sheet__rules {
-    max-width: 60ch;
-    margin-top: 20px;
+  /* Rows column: the rows, then the video note in the free space under them
+   * (the column is as tall as the video beside it), its arrow reaching across
+   * the 24px column gap to the video's left edge. */
+  .flour-sheet__rows-column {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
   }
 
-  .flour-sheet__rules p + p {
-    margin-top: 10px;
+  .flour-sheet__card--video .flour-sheet__body {
+    align-items: stretch;
+  }
+
+  .flour-sheet__body :global(.flour-sheet__video-note--side) {
+    align-self: flex-end;
+    max-width: 30ch;
+    margin: 28px -26px auto 0;
+  }
+
+  .flour-sheet__body :global(.flour-sheet__video-note--under) {
+    display: none;
+  }
+
+  /* Round 8, block 54: small print directly under the cards, no box. */
+  .flour-sheet__fine-print {
+    max-width: 70ch;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
   }
 
   /* 390: the video under the brand's rows. */
@@ -118,6 +166,17 @@ const { flours, idPrefix = 'mehle' } = Astro.props;
     .flour-sheet__card--video :global(.flour-sheet__video) {
       width: min(100% - 24px, 320px);
       margin: 0 12px 12px;
+    }
+
+    .flour-sheet__body :global(.flour-sheet__video-note--side) {
+      display: none;
+    }
+
+    /* Under the video, as wide as it, the arrow up at its middle. */
+    .flour-sheet__body :global(.flour-sheet__video-note--under) {
+      display: flex;
+      width: min(100% - 24px, 320px);
+      margin: -14px 12px 16px;
     }
   }
 </style>

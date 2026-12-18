@@ -21,6 +21,8 @@
  * - `left` (viewBox 0 0 46 34): the arrow sits before the text, vertically
  *   centred, and points left. A note beside a block, centred on it, points at
  *   the block's middle height.
+ * - `right` (round 8, block 54): `left` mirrored, after the text, pointing
+ *   right (the note left of the mill video).
  * The arrow is aria-hidden; the text is read normally.
  *
  * Anchored mode (`anchored`): the note is absolutely positioned so that the
@@ -32,7 +34,7 @@
  * on it). Down arrows put the tip at the bottom (text at the top), up arrows
  * at the top (text at the bottom).
  */
-type ArrowDirection = 'down-left' | 'up-left' | 'down-right' | 'up-right' | 'up' | 'left';
+type ArrowDirection = 'down-left' | 'up-left' | 'down-right' | 'up-right' | 'up' | 'left' | 'right';
 
 interface Props {
   arrowDirection?: ArrowDirection;
@@ -102,8 +104,12 @@ const SIMPLE_ARROWS: Record<
   },
 };
 const simple =
-  arrowDirection === 'up' || arrowDirection === 'left' ? SIMPLE_ARROWS[arrowDirection] : null;
-const mirrored = arrowDirection.endsWith('-right');
+  arrowDirection === 'up' || arrowDirection === 'left'
+    ? SIMPLE_ARROWS[arrowDirection]
+    : arrowDirection === 'right'
+      ? SIMPLE_ARROWS.left
+      : null;
+const mirrored = arrowDirection.endsWith('-right') || arrowDirection === 'right';
 const [shaft, head] = simple
   ? simple.paths
   : ARROW_PATHS[arrowDirection.startsWith('up') ? 'up-left' : 'down-left'];
@@ -165,6 +171,7 @@ const anchoredStyle = anchored
     anchored && (arrowPosition === 'start' ? 'margin-note--tip-left' : 'margin-note--tip-right'),
     arrowDirection === 'up' && 'margin-note--arrow-top',
     arrowDirection === 'left' && 'margin-note--arrow-left',
+    arrowDirection === 'right' && 'margin-note--arrow-right',
     extraClass,
   ]}
   style={`--note-size: ${fontSize}px; --note-rotate: ${rotation}deg; ${anchoredStyle}${upStyle}`}
@@ -286,6 +293,17 @@ const anchoredStyle = anchored
   .margin-note--arrow-left {
     align-items: center;
     transform-origin: 0 50%;
+  }
+
+  /* `right`: the arrow after the text, vertically centred, tip on the right. */
+  .margin-note--arrow-right {
+    flex-direction: row-reverse;
+    align-items: center;
+    transform-origin: 100% 50%;
+  }
+
+  .margin-note--arrow-right .margin-note__text {
+    text-align: right;
   }
 
   /* Arrow after the text: visual order only, the SVG is aria-hidden. */

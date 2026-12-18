@@ -66,7 +66,8 @@ test.describe('home lessons', () => {
     await item.locator('summary').click();
     await expect(item.locator('h2')).toHaveText('Mehle');
     await expect(item.locator('.flour-sheet__intro')).toContainText('pro 100 g');
-    await expect(item.locator('.flour-sheet__rules p')).toHaveCount(3);
+    // Round 8, block 54: one line of small print instead of three rules.
+    await expect(item.locator('.flour-sheet__fine-print')).toHaveCount(1);
     await expect(item).not.toContainText(/(^|[^\d,])13\sg/); // rye fibre value, hidden
     await expect(item).not.toContainText('keine Angabe');
     await expect(item.locator('[data-flour-row]')).toHaveCount(10);

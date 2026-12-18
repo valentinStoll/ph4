@@ -419,7 +419,12 @@ const flours = YAML.parse(readFileSync('src/content/flours/flours.yaml', 'utf8')
       row(`${fl} › groups[${g}].flours[${f}].description`, flour.description, F);
     });
   });
-  flours.rules.forEach((rule, r) => row(`${fl} › rules[${r}]`, rule, st));
+  row(`${fl} › finePrint (Kleingedrucktes unter den Karten)`, flours.finePrint, st);
+  row(
+    'Mehle · Notiz neben dem Mühlen-Video · FlourTable.astro',
+    'hier wird das mehl noch ganz traditionell gemahlen',
+    F,
+  );
 }
 row('Was ich gelernt habe · Überschrift · HomeLessons.astro', 'Was ich gelernt habe', F);
 // Topics in the order of src/lib/faqTopics.ts (read as text, no TS import).

@@ -375,7 +375,8 @@ const floursSchema = z.object({
       }),
     )
     .min(1),
-  rules: z.array(z.string().min(1)),
+  // Round 8, block 54: small print under the cards (was three `rules`).
+  finePrint: z.string().min(1),
 });
 
 const flours = defineCollection({

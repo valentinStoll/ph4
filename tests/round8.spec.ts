@@ -229,3 +229,109 @@ test.describe('53. recipe button', () => {
     );
   });
 });
+
+test.describe('54. Mehle section', () => {
+  async function openFlours(page: Page) {
+    await open(page, '');
+    const section = page.locator('[data-home-section="flours"]');
+    await section.locator('summary').click();
+    await expect(section.locator('[data-flour-cards]')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await section.locator('.flour-sheet__video').scrollIntoViewIfNeeded();
+    return section;
+  }
+
+  test('handwritten note points at the mill video, beside it or under it', async ({
+    page,
+  }, testInfo) => {
+    const section = await openFlours(page);
+    const note = section.locator('.flour-sheet__video-note:visible');
+    await expect(note).toHaveCount(1);
+    await expect(note).toHaveText('hier wird das mehl noch ganz traditionell gemahlen');
+    await expect(note.locator('.margin-note__text')).toHaveCSS('font-family', /Rock Salt/);
+    const { tip, video, text, rows } = await note.evaluate((element) => {
+      const svg = element.querySelector('svg')!;
+      const shaft = element.querySelector<SVGPathElement>('[data-arrow-shaft]')!;
+      const end = shaft.getPointAtLength(shaft.getTotalLength());
+      const matrix = svg.getScreenCTM()!;
+      const box = (el: Element) => {
+        const rect = el.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+      };
+      return {
+        tip: {
+          x: matrix.a * end.x + matrix.c * end.y + matrix.e,
+          y: matrix.b * end.x + matrix.d * end.y + matrix.f,
+        },
+        video: box(document.querySelector('.flour-sheet__video')!),
+        text: box(element.querySelector('.margin-note__text')!),
+        rows: [...document.querySelectorAll('.flour-sheet__card--video [data-flour-row]')].map(box),
+      };
+    });
+    if (isMobile(testInfo.project.name)) {
+      // Under the video: the tip just below it, in the middle 30 % of its width.
+      expect(tip.y).toBeGreaterThanOrEqual(video.bottom);
+      expect(tip.y).toBeLessThanOrEqual(video.bottom + 16);
+      const width = video.right - video.left;
+      expect(tip.x).toBeGreaterThanOrEqual(video.left + width * 0.35);
+      expect(tip.x).toBeLessThanOrEqual(video.left + width * 0.65);
+    } else {
+      // Beside the video: the tip just left of it, on its body (10–90 % height).
+      expect(tip.x).toBeGreaterThanOrEqual(video.left - 8);
+      expect(tip.x).toBeLessThanOrEqual(video.left + 1);
+      const height = video.bottom - video.top;
+      expect(tip.y).toBeGreaterThanOrEqual(video.top + height * 0.1);
+      expect(tip.y).toBeLessThanOrEqual(video.top + height * 0.9);
+      expect(text.right).toBeLessThan(video.left);
+    }
+    for (const row of rows) {
+      const overlaps = !(
+        row.right <= text.left ||
+        row.left >= text.right ||
+        row.bottom <= text.top ||
+        row.top >= text.bottom
+      );
+      expect(overlaps).toBe(false);
+    }
+  });
+
+  test('Luna e Terra Weizenmehl line and the small print', async ({ page }) => {
+    const section = await openFlours(page);
+    const weizenmehl = section
+      .locator('[data-flour-brand]')
+      .nth(2)
+      .locator('[data-flour-row]')
+      .first();
+    expect(plain(await weizenmehl.locator('.menu-card__description').innerText())).toBe(
+      'Für helle Brote, gemischt mit stärkerem Mehl.',
+    );
+    const finePrint = section.locator('.flour-sheet__fine-print');
+    expect(plain(await finePrint.innerText())).toBe(
+      'Wie stark ein Mehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu.',
+    );
+    // Small print: smaller than the intro, muted, no box; right under the cards.
+    const intro = parseFloat(
+      await section.locator('.flour-sheet__intro').evaluate((el) => getComputedStyle(el).fontSize),
+    );
+    const style = await finePrint.evaluate((el) => {
+      const css = getComputedStyle(el);
+      return {
+        size: parseFloat(css.fontSize),
+        color: css.color,
+        border: css.borderTopWidth,
+        background: css.backgroundColor,
+      };
+    });
+    expect(style.size).toBeLessThan(intro);
+    expect(style.color).toBe('rgb(74, 72, 69)');
+    expect(style.border).toBe('0px');
+    expect(style.background).toBe('rgba(0, 0, 0, 0)');
+    const gap = await finePrint.evaluate(
+      (el) =>
+        el.getBoundingClientRect().top -
+        document.querySelector('[data-flour-cards]')!.getBoundingClientRect().bottom,
+    );
+    expect(gap).toBeLessThanOrEqual(16);
+    await expect(section.locator('.flour-sheet__rules')).toHaveCount(0);
+  });
+});
