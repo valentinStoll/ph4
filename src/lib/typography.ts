@@ -15,3 +15,12 @@ export function glueUnits(text: string): string {
     .replace(/(\d) × (\d)/g, `$1${NBSP}×${NBSP}$2`)
     .replace(/ø (\d)/g, `ø${NBSP}$1`);
 }
+
+/**
+ * Keeps a hyphenated word whole ("550 S-Fit" never breaks into "S-" / "Fit"):
+ * a word joiner after a hyphen between two letters (review P-14).
+ * Typographic only, the wording is untouched.
+ */
+export function glueHyphens(text: string): string {
+  return text.replace(/(\p{L})-(\p{L})/gu, `$1-${WORD_JOINER}$2`);
+}

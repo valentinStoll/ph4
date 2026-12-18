@@ -9,7 +9,7 @@
  * footer, page wipe or client JS; noindex and not in the sitemap.
  */
 import type { GetStaticPaths } from 'astro';
-import { glueUnits } from '../../lib/typography';
+import { glueHyphens, glueUnits } from '../../lib/typography';
 import '../../styles/fonts.css';
 import '../../styles/tokens.css';
 import { SITE_NAME } from '../../config';
@@ -125,7 +125,7 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
           <h2 class="parts__title">Stückliste</h2>
           {variant.ingredients.map((ingredient) => (
             <div class="parts__row">
-              <span class="parts__name">{ingredient.name}</span>
+              <span class="parts__name">{glueHyphens(ingredient.name)}</span>
               <span class="parts__amount">
                 {formatAmount(
                   ingredient.fixed

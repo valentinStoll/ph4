@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
+import { glueHyphens } from '../src/lib/typography';
 
 // Review round (docs/review/4-plan.md): focused tests for the P items.
 
@@ -176,6 +177,37 @@ test.describe('P-13: parts list head in lowercase', () => {
         'lowercase',
       );
       expect(await page.locator('.recipe-aside .parts-list__yield').innerText()).toBe(head);
+    });
+  }
+});
+
+test.describe('P-14: "S-Fit" stays whole on the PDF sheets', () => {
+  test('glueHyphens joins letter-hyphen-letter only', () => {
+    expect(glueHyphens('Weizenmehl 550 S-Fit')).toBe('Weizenmehl 550 S-⁠Fit');
+    expect(glueHyphens('T65/T55/550 S-Fit (Kochstück)')).toBe('T65/T55/550 S-⁠Fit (Kochstück)');
+    expect(glueHyphens('3-4 h')).toBe('3-4 h');
+  });
+
+  for (const sheet of ['br-01-weizenbrot', 'br-01-weizenbrot-mild', 'br-05-sauerteig-toast']) {
+    test(`${sheet}: no line break inside "S-Fit"`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== 'desktop', 'print page, one project is enough');
+      await page.setViewportSize({ width: 794, height: 1123 });
+      await page.goto(`${basePath()}pdf/${sheet}/`);
+      await page.evaluate(() => document.fonts.ready);
+      const lines = await page.locator('.parts__name').evaluateAll((names) =>
+        names
+          .filter((name) => (name.textContent ?? '').includes('S-'))
+          .map((name) => {
+            const node = name.firstChild!;
+            const start = (node.textContent ?? '').indexOf('S-');
+            const range = document.createRange();
+            range.setStart(node, start);
+            range.setEnd(node, start + 'S-⁠Fit'.length);
+            return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
+          }),
+      );
+      expect(lines.length).toBeGreaterThan(0);
+      for (const count of lines) expect(count).toBe(1);
     });
   }
 });
