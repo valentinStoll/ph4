@@ -18,6 +18,9 @@
  *   `data-pdf-default-plan`, `data-pdf-default-variant`) point at the PDF of
  *   the active variant × plan × factor;
  * - `[data-recipe-controls]` are hidden in the markup and revealed here.
+ * The chosen variant, plan and amount are kept in the address
+ * (`?variante=…&plan=…&menge=…`, defaults left out; review round, P-08), so
+ * "Zurück" from another page brings the choice back.
  * Several copies of a control (e.g. the 3.3 mobile sheet) stay in sync
  * because everything is applied to the whole root.
  */
@@ -142,26 +145,69 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
 /** URL parameter that preselects a variant (round 8, block 55: the bread
  * links in "Welches Mehl ergibt welches Brot?"), e.g. `?variante=roggen`. */
 export const VARIANT_PARAM = 'variante';
+/** URL parameter for the plan, e.g. `?plan=tag` (review round, P-08). */
+export const PLAN_PARAM = 'plan';
+/** URL parameter for the amount factor, e.g. `?menge=2` (review round, P-08). */
+export const FACTOR_PARAM = 'menge';
 
-/** The variant named in the URL when the page has it, else the rendered one. */
-function requestedVariant(root: HTMLElement): string {
-  const rendered = root.dataset.activeVariant ?? '';
-  const requested = new URLSearchParams(window.location.search).get(VARIANT_PARAM);
-  if (!requested) return rendered;
-  const known = [...root.querySelectorAll<HTMLElement>('[data-variant]')].some(
-    (element) => element.dataset.variant === requested,
-  );
-  return known ? requested : rendered;
+/** The value named in the URL when the page knows it, else the fallback. */
+function requestedValue(name: string, isKnown: (value: string) => boolean, fallback: string) {
+  const requested = new URLSearchParams(window.location.search).get(name);
+  return requested && isKnown(requested) ? requested : fallback;
+}
+
+/** Writes the non-default choices into the address; keeps the hash and the
+ * router's `history.state` (scroll data). */
+function writeRecipeStateToUrl(state: RecipeState, defaults: RecipeState) {
+  const url = new URL(window.location.href);
+  const entries: [string, string, string][] = [
+    [VARIANT_PARAM, state.variant, defaults.variant],
+    [PLAN_PARAM, state.plan, defaults.plan],
+    [FACTOR_PARAM, String(state.factor), String(defaults.factor)],
+  ];
+  for (const [name, value, fallback] of entries) {
+    if (value === fallback) url.searchParams.delete(name);
+    else url.searchParams.set(name, value);
+  }
+  if (url.href !== window.location.href) history.replaceState(history.state, '', url);
+}
+
+/** Opens or closes the "andere menge" panel of one toggle. */
+function setScalePanelOpen(toggle: HTMLButtonElement, open: boolean) {
+  const panel = document.getElementById(toggle.getAttribute('aria-controls') ?? '');
+  if (!panel) return;
+  toggle.setAttribute('aria-expanded', String(open));
+  panel.hidden = !open;
 }
 
 /** Binds one recipe page root; returns the cleanup for onEachPageLoad. */
 export function initRecipeControls(root: HTMLElement): PageInitCleanup {
   const variantAxes = readVariantAxes(root);
-  const initialVariant = requestedVariant(root);
-  const state: RecipeState = {
-    variant: initialVariant,
+  const defaults: RecipeState = {
+    variant: root.dataset.activeVariant ?? '',
     plan: root.dataset.activePlan ?? '',
     factor: 1,
+    axes: {},
+  };
+  /** True when a `[data-variant]` / `[data-plan]` block has this value. */
+  const isRendered = (key: 'variant' | 'plan') => (value: string) =>
+    [...root.querySelectorAll<HTMLElement>(`[data-${key}]`)].some(
+      (element) => element.dataset[key] === value,
+    );
+  const factorButtons = [
+    ...root.querySelectorAll<HTMLElement>('[data-recipe-option="factor"][data-value]'),
+  ];
+  const initialVariant = requestedValue(VARIANT_PARAM, isRendered('variant'), defaults.variant);
+  const state: RecipeState = {
+    variant: initialVariant,
+    plan: requestedValue(PLAN_PARAM, isRendered('plan'), defaults.plan),
+    factor: Number(
+      requestedValue(
+        FACTOR_PARAM,
+        (value) => factorButtons.some((button) => button.dataset.value === value),
+        String(defaults.factor),
+      ),
+    ),
     axes: { ...(variantAxes[initialVariant] ?? {}) },
   };
 
@@ -176,27 +222,31 @@ export function initRecipeControls(root: HTMLElement): PageInitCleanup {
       );
       if (match) state.variant = match[0];
       renderRecipeState(root, state);
+      writeRecipeStateToUrl(state, defaults);
       return;
     }
     if (optionButton && isRecipeOption(option) && optionButton.dataset.value) {
       if (option === 'factor') state.factor = Number(optionButton.dataset.value);
       else state[option] = optionButton.dataset.value;
       renderRecipeState(root, state);
+      writeRecipeStateToUrl(state, defaults);
       return;
     }
     const scaleToggle = target.closest<HTMLButtonElement>('[data-scale-toggle]');
-    if (scaleToggle) {
-      const panel = document.getElementById(scaleToggle.getAttribute('aria-controls') ?? '');
-      if (!panel) return;
-      const open = scaleToggle.getAttribute('aria-expanded') !== 'true';
-      scaleToggle.setAttribute('aria-expanded', String(open));
-      panel.hidden = !open;
-    }
+    if (scaleToggle)
+      setScalePanelOpen(scaleToggle, scaleToggle.getAttribute('aria-expanded') !== 'true');
   };
 
   root.querySelectorAll<HTMLElement>('[data-recipe-controls]').forEach((control) => {
     control.hidden = false;
   });
+  // An amount other than 1× from the address: open "andere menge" so the
+  // active factor is visible.
+  if (state.factor !== defaults.factor) {
+    root
+      .querySelectorAll<HTMLButtonElement>('[data-scale-toggle]')
+      .forEach((toggle) => setScalePanelOpen(toggle, true));
+  }
   renderRecipeState(root, state);
   const listeners = new AbortController();
   root.addEventListener('click', onClick, { signal: listeners.signal });

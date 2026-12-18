@@ -1,0 +1,108 @@
+import type { Page } from '@playwright/test';
+import { test, expect } from './fixtures';
+import { basePath } from '../scripts/serve-dist.mjs';
+
+// Review round (docs/review/4-plan.md): focused tests for the P items.
+
+const BR02 = `${basePath()}rezepte/br-02-vollkornbrot/`;
+const SHEET = '#parts-sheet';
+
+const isMobile = (name: string) => name.startsWith('mobile');
+
+async function openRecipe(page: Page, path: string) {
+  await page.goto(path);
+  await page.evaluate(() => document.fonts.ready);
+  // The controls work once the page script bound the root.
+  await page.locator('[data-recipe][data-active-factor]').waitFor({ state: 'attached' });
+}
+
+/** Waits until the mobile sheet has slid in and no transition is running. */
+const sheetSettled = (page: Page) =>
+  page.waitForFunction(() => {
+    const dialog = document.querySelector('#parts-sheet') as HTMLDialogElement;
+    return dialog.open && dialog.dataset.state === 'open' && dialog.getAnimations().length === 0;
+  });
+
+test.describe('P-08: variant, plan and amount kept in the address', () => {
+  test('BR-02 Hell + Weizen, An einem Tag, 2×: "Zurück" from the starter page keeps the choice', async ({
+    page,
+  }, testInfo) => {
+    const mobile = isMobile(testInfo.project.name);
+    await openRecipe(page, BR02);
+    await page.locator('[data-recipe-option="axis"][data-axis="basis"][data-value="mild"]').click();
+    await page
+      .locator('[data-recipe-option="axis"][data-axis="vollkorn"][data-value="weizen"]')
+      .click();
+    await page.locator('.plan-toggle [data-recipe-option="plan"][data-value="tag"]').click();
+    // The parts list with "andere menge": the aside on desktop, the sheet on the phone.
+    const parts = mobile ? SHEET : '.recipe-aside';
+    if (mobile) {
+      await page.locator('[data-parts-bar]').tap();
+      await sheetSettled(page);
+    }
+    await page.locator(`${parts} [data-scale-toggle]`).click();
+    await page.locator(`${parts} [data-recipe-option="factor"][data-value="2"]`).click();
+
+    const search = () => new URL(page.url()).searchParams;
+    await expect.poll(() => search().get('variante')).toBe('mild-weizen');
+    expect(search().get('plan')).toBe('tag');
+    expect(search().get('menge')).toBe('2');
+
+    await page.locator(`${parts} .parts-list__starter-link:visible`).click();
+    await page.waitForURL(/\/starter\/$/);
+    await page.goBack();
+    await page.waitForURL(/variante=mild-weizen/);
+    await page.locator('[data-recipe][data-active-factor="2"]').waitFor({ state: 'attached' });
+
+    const root = page.locator('[data-recipe]');
+    await expect(root).toHaveAttribute('data-active-variant', 'mild-weizen');
+    await expect(root).toHaveAttribute('data-active-plan', 'tag');
+    await expect(
+      page.locator('[data-recipe-option="axis"][data-axis="basis"][data-value="mild"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      page.locator('[data-recipe-option="axis"][data-axis="vollkorn"][data-value="weizen"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      page.locator('.plan-toggle [data-recipe-option="plan"][data-value="tag"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.recipe-aside [data-yield]')).toHaveText('2 laibe');
+    // "andere menge" opens so the active factor is visible.
+    await expect(page.locator('.recipe-aside [data-scale-toggle]')).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+    await expect(
+      page.locator('.recipe-aside [data-recipe-option="factor"][data-value="2"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    for (const link of await page.locator('[data-pdf-link]').all()) {
+      await expect(link).toHaveAttribute(
+        'href',
+        `${basePath()}pdf/br-02-vollkornbrot-mild-weizen-tag-2x.pdf`,
+      );
+    }
+  });
+
+  test('unknown values in the address fall back to the defaults', async ({ page }) => {
+    await openRecipe(page, `${BR02}?variante=x&plan=y&menge=9`);
+    const root = page.locator('[data-recipe]');
+    await expect(root).toHaveAttribute('data-active-variant', 'standard');
+    await expect(root).toHaveAttribute('data-active-plan', 'nacht');
+    await expect(root).toHaveAttribute('data-active-factor', '1');
+    await expect(page.locator('.recipe-aside [data-yield]')).toHaveText('1 laib');
+    await expect(page.locator('.recipe-aside [data-scale-toggle]')).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+  });
+
+  test('back to the defaults leaves the address without parameters and keeps the hash', async ({
+    page,
+  }) => {
+    await openRecipe(page, `${BR02}?plan=tag#zeitplan`);
+    await expect(page.locator('[data-recipe]')).toHaveAttribute('data-active-plan', 'tag');
+    await page.locator('.plan-toggle [data-recipe-option="plan"][data-value="nacht"]').click();
+    await expect.poll(() => new URL(page.url()).search).toBe('');
+    expect(new URL(page.url()).hash).toBe('#zeitplan');
+  });
+});

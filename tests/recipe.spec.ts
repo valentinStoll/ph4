@@ -72,7 +72,10 @@ async function markWindow(page: Page) {
 }
 
 async function expectSameDocument(page: Page, url: string) {
-  expect(page.url()).toBe(url);
+  // Review round (P-08): a choice writes ?variante/plan/menge into the address
+  // via history.replaceState, so compare the path only; the marker proves no reload.
+  const pathOf = (href: string) => href.split(/[?#]/)[0];
+  expect(pathOf(page.url())).toBe(pathOf(url));
   expect(
     await page.evaluate(() => (window as unknown as { __recipeMarker?: number }).__recipeMarker),
   ).toBe(1);
