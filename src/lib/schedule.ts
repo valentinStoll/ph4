@@ -81,19 +81,30 @@ function chipChars(segment: { label: string; duration: string }): number {
 
 /**
  * `right` of each horizontal chip (see ScheduleSegmentView.chipInset): the
- * next chip ends CHIP_INSET_PX before its segment's end and is chipChars ch
- * wide; this chip has to end CHIP_GAP_PX before that chip starts.
+ * next chip ends its own inset before its segment's end and is chipChars ch
+ * wide; this chip has to end CHIP_GAP_PX before that chip starts. The next
+ * chip's inset is CHIP_INSET_PX unless a third chip pushes it left in turn
+ * (design-7.3: three chips in a row around a short segment, BR-05 overnight);
+ * then its own expression is nested, with its % rescaled to this segment.
  */
 function chipInsets(segments: ScheduleInput['segments'], hasChip: boolean[]): string[] {
-  return segments.map((segment, index) => {
+  const plainInset = `${CHIP_INSET_PX}px`;
+  /** Inset of chip `index`; percentages count against a segment `hours` long. */
+  const insetOf = (index: number, hours: number): string => {
     const nextIndex = hasChip.findIndex((chip, candidate) => chip && candidate > index);
-    if (!hasChip[index] || nextIndex < 0) return `${CHIP_INSET_PX}px`;
+    if (nextIndex < 0) return plainInset;
     const next = segments[nextIndex];
-    // Distance between the two segment ends, in % of this segment's width.
-    const distance = ((next.to - segment.to) / (segment.to - segment.from)) * 100;
-    const needed = CHIP_FRAME_PX + CHIP_INSET_PX + CHIP_GAP_PX;
-    return `max(${CHIP_INSET_PX}px, ${chipChars(next)}ch + ${needed}px - ${distance.toFixed(3)}%)`;
-  });
+    // Distance between the two segment ends, in % of the reference width.
+    const distance = ((next.to - segments[index].to) / hours) * 100;
+    const nextInset = insetOf(nextIndex, hours);
+    const frame = CHIP_FRAME_PX + CHIP_GAP_PX;
+    const needed =
+      nextInset === plainInset ? `${frame + CHIP_INSET_PX}px` : `${frame}px + ${nextInset}`;
+    return `max(${plainInset}, ${chipChars(next)}ch + ${needed} - ${distance.toFixed(3)}%)`;
+  };
+  return segments.map((segment, index) =>
+    hasChip[index] ? insetOf(index, segment.to - segment.from) : plainInset,
+  );
 }
 
 /** A labelled stretch of the axis, in schedule hours. */
