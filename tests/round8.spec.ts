@@ -428,3 +428,25 @@ test.describe('55. bread names link to their variant', () => {
     expect(sizes.size).toBe(1);
   });
 });
+
+test.describe('56. Weizenbrot crumb photo', () => {
+  test('square crop over the full short side of IMG_1226, shown square', async ({
+    page,
+  }, testInfo) => {
+    const { default: sharp } = await import('sharp');
+    const meta = await sharp('src/assets/photos/weizenbrot-krume-quadrat.jpg').metadata();
+    expect([meta.width, meta.height]).toEqual([1600, 1600]);
+    test.skip(isMobile(testInfo.project.name), 'the crumb frame is desktop only');
+    await open(page, 'rezepte/br-01-weizenbrot/');
+    const img = page.locator('.recipe-aside__crumb:not([hidden]) img');
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+      .toBeGreaterThan(0);
+    const ratio = await img.evaluate(
+      (el: HTMLImageElement) =>
+        el.getBoundingClientRect().width / el.getBoundingClientRect().height,
+    );
+    expect(Math.abs(ratio - 1)).toBeLessThan(0.01);
+  });
+});
