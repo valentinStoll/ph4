@@ -386,17 +386,7 @@ test.describe('47. photos per variant', () => {
         .evaluate((el) => getComputedStyle(el).fontFamily),
     ).toContain('Rock Salt');
   });
-
-  test('overview: camera only at Landbrot and Dunkel · Weizen + Dinkel', async ({ page }) => {
-    const overview = await openOverview(page);
-    const triggers = overview.locator('[data-crumb-photo] .crumb-photo__trigger');
-    await expect(triggers).toHaveCount(2);
-    await expect(triggers.nth(0)).toHaveAttribute('aria-label', 'Krumenfoto: Landbrot');
-    await expect(triggers.nth(1)).toHaveAttribute(
-      'aria-label',
-      'Krumenfoto: Dunkel · Weizen + Dinkel',
-    );
-  });
+  // Round 8, block 55: the camera icons are gone (tests/round8.spec.ts).
 });
 
 test.describe('49. Mehle as menu cards', () => {

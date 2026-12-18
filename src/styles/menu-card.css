@@ -98,11 +98,6 @@
   white-space: nowrap;
 }
 
-.menu-card__line .crumb-photo {
-  margin-left: 0;
-  color: var(--accent);
-}
-
 .menu-card__description {
   margin: 2px 0 0;
   font-family: var(--font-serif);

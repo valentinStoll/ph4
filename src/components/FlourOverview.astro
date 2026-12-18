@@ -5,16 +5,24 @@
  * cards). One card per recipe with flour variants: a small accent heading
  * (recipe title, or `overviewTitle`), then one row per variant. A row reads
  * like a menu line: the flour on the left (large, medium weight), a dotted
- * leader, the bread name in the accent colour, and the camera icon with the
- * crumb photo when the variant has one (CrumbPhotoPopup). Below the line the
- * variant's description (`variants[].taste`) in an italic serif, muted.
+ * leader, the bread name in the accent colour. Below the line the variant's
+ * description (`variants[].taste`) in an italic serif, muted.
+ *
+ * Round 8, block 55: the bread name links to its recipe with exactly that
+ * variant preselected (`?variante=<id>`, read by recipeControls). With a
+ * fine pointer, hovering the name (or focusing the link with the keyboard)
+ * shows a small framed popup with the variant's crumb photo, or the
+ * "foto folgt" area when it has none; the same on every row. Touch gets the
+ * link only. Pure CSS: the lazy image loads only once the popup is shown.
  *
  * Layout and styles: src/styles/menu-card.css (shared with "Mehle").
  */
-import CrumbPhotoPopup from './CrumbPhotoPopup.astro';
+import { getImage } from 'astro:assets';
+import PhotoPlaceholder from './PhotoPlaceholder.astro';
 import HomeFoldSection from './HomeFoldSection.astro';
 import '../styles/menu-card.css';
 import { glueUnits } from '../lib/typography';
+import { resolvePhoto } from '../lib/photos';
 import { withBase } from '../lib/url';
 import type { RecipeEntry, RecipeVariant, Recipe } from '../lib/recipes';
 
@@ -40,20 +48,31 @@ function inOverviewOrder(recipe: Recipe): RecipeVariant[] {
   return [...recipe.variants].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 }
 
-const cards = recipes
-  .filter((entry) => entry.data.variants.length > 1)
-  .map((entry) => ({
-    id: entry.id,
-    href: withBase(`/rezepte/${entry.id}/`),
-    title: entry.data.overviewTitle ?? entry.data.title,
-    rows: inOverviewOrder(entry.data).map((variant) => ({
-      id: `${entry.id}-${variant.id}`,
-      bread: variant.label,
-      crumbPhoto: variant.crumbPhoto,
-      flours: variantFlours(entry.data, variant),
-      description: variant.taste ?? 'TODO(valentin): beschreibung',
+/** Popup image of a variant's own crumb photo (shown at 168 × 126). */
+async function crumbImage(path: string | undefined) {
+  if (!path) return undefined;
+  return getImage({ src: resolvePhoto(path), width: 336, format: 'webp' });
+}
+
+const cards = await Promise.all(
+  recipes
+    .filter((entry) => entry.data.variants.length > 1)
+    .map(async (entry) => ({
+      id: entry.id,
+      href: withBase(`/rezepte/${entry.id}/`),
+      title: entry.data.overviewTitle ?? entry.data.title,
+      rows: await Promise.all(
+        inOverviewOrder(entry.data).map(async (variant) => ({
+          id: `${entry.id}-${variant.id}`,
+          href: withBase(`/rezepte/${entry.id}/?variante=${encodeURIComponent(variant.id)}`),
+          bread: variant.label,
+          crumb: await crumbImage(variant.crumbPhoto),
+          flours: variantFlours(entry.data, variant),
+          description: variant.taste ?? 'TODO(valentin): beschreibung',
+        })),
+      ),
     })),
-  }));
+);
 ---
 
 <HomeFoldSection
@@ -76,10 +95,26 @@ const cards = recipes
                   {glueUnits(row.flours)}
                 </span>
                 <span class="menu-card__leader" aria-hidden="true" />
-                <span class="menu-card__value" data-overview-bread>
-                  {row.bread}
+                <span class="menu-card__value overview-bread">
+                  <a class="overview-bread__link" href={row.href} data-overview-bread>
+                    {row.bread}
+                  </a>
+                  <span class="overview-bread__photo" aria-hidden="true" data-overview-photo>
+                    {row.crumb ? (
+                      <img
+                        class="overview-bread__img"
+                        src={row.crumb.src}
+                        width="168"
+                        height="126"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <PhotoPlaceholder class="overview-bread__img overview-bread__placeholder" />
+                    )}
+                  </span>
                 </span>
-                <CrumbPhotoPopup src={row.crumbPhoto} name={row.bread} id={row.id} align="end" />
               </p>
               <p class="menu-card__description">{glueUnits(row.description)}</p>
             </li>
@@ -89,3 +124,53 @@ const cards = recipes
     ))}
   </div>
 </HomeFoldSection>
+
+<style>
+  .overview-bread {
+    position: relative;
+  }
+
+  .overview-bread__link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Framed popup under the name, right-aligned (Stückliste frame: 2px ink).
+   * Only with a fine pointer; touch gets the link alone. */
+  .overview-bread__photo {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 5;
+    display: none;
+    width: 176px;
+    padding: 4px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .overview-bread__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  /* The frame already draws the edge. */
+  .overview-bread :global(.overview-bread__placeholder) {
+    border: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .overview-bread__link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .overview-bread:hover .overview-bread__photo,
+    .overview-bread:has(.overview-bread__link:focus-visible) .overview-bread__photo {
+      display: block;
+    }
+  }
+</style>

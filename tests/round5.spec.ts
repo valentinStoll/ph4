@@ -879,8 +879,8 @@ test.describe('34. flour overview and flours as folding sections', () => {
     await expect(overview).not.toContainText(/basis/i);
     // Round 7, block 41: no "noch nicht gebacken" any more.
     await expect(page.locator('main')).not.toContainText('noch nicht gebacken');
-    // Round 7, block 47: camera icons only where a variant has a crumb photo.
-    await expect(overview.locator('[data-crumb-photo]')).toHaveCount(2);
+    // Round 8, block 55: no camera icons; the bread names link to their variant.
+    await expect(overview.locator('svg')).toHaveCount(0);
   });
 
   test('the recipe link opens the folded overview', async ({ page }) => {
@@ -889,26 +889,6 @@ test.describe('34. flour overview and flours as folding sections', () => {
     await expect(page).toHaveURL(/#mehl-uebersicht$/);
     await expect(page.locator('#mehl-uebersicht details')).toHaveAttribute('open', '');
     await expect(page.locator('#mehl-uebersicht [data-overview-card]').first()).toBeVisible();
-  });
-
-  test('picture icon shows the crumb photo on hover or tap', async ({ page }, testInfo) => {
-    await open(page, 'test/crumb-photo/');
-    const trigger = page.locator('.crumb-photo__trigger');
-    const popup = page.locator('.crumb-photo__popup');
-    await expect(trigger).toHaveAttribute('aria-label', 'Krumenfoto: Pain de Campagne');
-    await expect(popup).toBeHidden();
-    if (testInfo.project.name.startsWith('mobile')) {
-      await trigger.tap();
-      await expect(popup).toBeVisible();
-      await trigger.tap();
-      await expect(popup).toBeHidden();
-    } else {
-      await trigger.hover();
-      await expect(popup).toBeVisible();
-      await expect(popup.locator('img')).toHaveJSProperty('complete', true);
-      await page.mouse.move(0, 0);
-      await expect(popup).toBeHidden();
-    }
   });
 });
 

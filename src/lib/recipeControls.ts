@@ -139,10 +139,25 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
   root.dataset.activeFactor = String(state.factor);
 }
 
+/** URL parameter that preselects a variant (round 8, block 55: the bread
+ * links in "Welches Mehl ergibt welches Brot?"), e.g. `?variante=roggen`. */
+export const VARIANT_PARAM = 'variante';
+
+/** The variant named in the URL when the page has it, else the rendered one. */
+function requestedVariant(root: HTMLElement): string {
+  const rendered = root.dataset.activeVariant ?? '';
+  const requested = new URLSearchParams(window.location.search).get(VARIANT_PARAM);
+  if (!requested) return rendered;
+  const known = [...root.querySelectorAll<HTMLElement>('[data-variant]')].some(
+    (element) => element.dataset.variant === requested,
+  );
+  return known ? requested : rendered;
+}
+
 /** Binds one recipe page root; returns the cleanup for onEachPageLoad. */
 export function initRecipeControls(root: HTMLElement): PageInitCleanup {
   const variantAxes = readVariantAxes(root);
-  const initialVariant = root.dataset.activeVariant ?? '';
+  const initialVariant = requestedVariant(root);
   const state: RecipeState = {
     variant: initialVariant,
     plan: root.dataset.activePlan ?? '',

@@ -335,3 +335,96 @@ test.describe('54. Mehle section', () => {
     await expect(section.locator('.flour-sheet__rules')).toHaveCount(0);
   });
 });
+
+test.describe('55. bread names link to their variant', () => {
+  async function openOverview(page: Page) {
+    await open(page, '');
+    const overview = page.locator('#mehl-uebersicht');
+    await overview.locator('summary').click();
+    await expect(overview.locator('[data-overview-card]').first()).toBeVisible();
+    return overview;
+  }
+
+  test('no camera icons; every bread name is a variant link', async ({ page }) => {
+    const overview = await openOverview(page);
+    await expect(overview.locator('svg, button')).toHaveCount(0);
+    const rows = overview.locator('[data-overview-row]');
+    const links = overview.locator('a[data-overview-bread]');
+    await expect(links).toHaveCount(await rows.count());
+    for (const link of await links.all()) {
+      expect(await link.getAttribute('href')).toMatch(
+        /\/rezepte\/br-\d\d-[a-z-]+\/\?variante=[a-z-]+$/,
+      );
+    }
+  });
+
+  test('each link opens its recipe with exactly that variant selected', async ({ page }) => {
+    const overview = await openOverview(page);
+    const targets = await overview
+      .locator('a[data-overview-bread]')
+      .evaluateAll((links) =>
+        links.map((link) => ({ href: link.getAttribute('href')!, name: link.textContent!.trim() })),
+      );
+    for (const target of targets) {
+      await page.goto(target.href);
+      const variant = new URL(target.href, 'http://x').searchParams.get('variante')!;
+      await expect(page.locator('[data-recipe]')).toHaveAttribute('data-active-variant', variant);
+      // The parts list of that variant is the one shown.
+      await expect(
+        page.locator(`.parts-list__table[data-variant="${variant}"]`).first(),
+      ).not.toHaveAttribute('hidden', '');
+      // The pressed toggle buttons name the bread (BR-02: the axis buttons).
+      const pressed = await page
+        .locator('.recipe-toggles [aria-pressed="true"]')
+        .evaluateAll((buttons) => buttons.map((button) => button.textContent ?? ''));
+      expect(pressed.length, target.name).toBeGreaterThan(0);
+    }
+  });
+
+  test('an unknown variant in the URL keeps the default one', async ({ page }) => {
+    await open(page, 'rezepte/br-01-weizenbrot/?variante=gibt-es-nicht');
+    await expect(page.locator('[data-recipe]')).toHaveAttribute('data-active-variant', 'herzhaft');
+  });
+
+  test('hover shows the crumb photo or "foto folgt"; touch only the link', async ({
+    page,
+  }, testInfo) => {
+    const overview = await openOverview(page);
+    const photos = overview.locator('[data-overview-photo]');
+    if (isMobile(testInfo.project.name)) {
+      for (const photo of await photos.all()) {
+        expect(await photo.evaluate((el) => getComputedStyle(el).display)).toBe('none');
+      }
+      return;
+    }
+    const breads = overview.locator('.overview-bread');
+    const count = await breads.count();
+    const sizes = new Set<string>();
+    let withPhoto = 0;
+    for (let index = 0; index < count; index++) {
+      const bread = breads.nth(index);
+      const photo = bread.locator('[data-overview-photo]');
+      await expect(photo).toBeHidden();
+      await bread.locator('a').hover();
+      await expect(photo).toBeVisible();
+      const img = photo.locator('img');
+      if ((await img.count()) > 0) {
+        withPhoto++;
+        await expect
+          .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+          .toBe(true);
+      } else {
+        await expect(photo.locator('.photo-placeholder__label')).toHaveText('foto folgt');
+      }
+      const box = (await photo.boundingBox())!;
+      sizes.add(`${Math.round(box.width)}x${Math.round(box.height)}`);
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+      await page.mouse.move(0, 0);
+      await expect(photo).toBeHidden();
+    }
+    // Landbrot and Dunkel · Weizen + Dinkel have crumb photos; one popup size for all.
+    expect(withPhoto).toBe(2);
+    expect(sizes.size).toBe(1);
+  });
+});
