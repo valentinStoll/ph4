@@ -273,8 +273,9 @@ test('BR-05: flour toggle swaps the parts list and keeps the scale factor', asyn
     'true',
   );
   expect(await visibleAmounts(page)).toEqual(wholegrain.map((i) => expectedAmount(i, 1.5)));
+  // Round 5, block 13: the starter row also carries the "ST-00 →" tag.
   await expect(partsRows(page).locator('.parts-list__name')).toHaveText(
-    wholegrain.map((i) => i.name),
+    wholegrain.map((i) => (i.name === 'Starter' ? /^Starter\s*ST-00\s*→$/ : i.name)),
   );
 
   await page.getByRole('button', { name: /^Hell/ }).click();

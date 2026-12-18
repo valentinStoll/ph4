@@ -76,7 +76,7 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [x] 10. FAQ only on home: no recipe FAQ or hint section; recipe-only questions moved to the general FAQ (draft); sidebar button "? | WAS ICH GELERNT HABE →" (after the Arbeitsplan closing line on mobile).
 - [x] 11. Recipe subtitles (final, also meta description): Valentin's eight sentences verbatim; the page already used the subtitle as meta and og description.
 - [x] 12. Meta descriptions home + starter (site.ts › META_DESCRIPTIONS; the starter subtitle on the page is unchanged).
-- [ ] 13. Starter row tag "ST-00 →" in every Stückliste
+- [x] 13. Starter row tag "ST-00 →" in every Stückliste (PartsList, also in the mobile sheet; link box 44px tall on touch, tag moves whole to the next line when the cell is narrow)
 - [ ] 14. Saatenbrot seed crust step + "1 Handvoll · Leinsamen für die Kruste" (not scaled)
 - [ ] 15. PDF: short lines (Stückliste, steps per daypart, one tip), nothing cut; sentence next to the preview unchanged
 - [ ] 16. Variant names (correction, the working titles are replaced): Weizenbrot Pain de Campagne · Weißbrot · Landbrot; Vollkornbrot Hell · Dunkel (Basis axis); Roggenmischbrot Mischbrot · Bauernbrot. Everywhere (buttons, overview, PDF).
@@ -86,6 +86,7 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [ ] 20. Legal: no Impressum; short /datenschutz page linked in the footer (GitHub Pages hosting with IP logs, no cookies, no tracking, local fonts; Verantwortlich Valentin Stoll, e-mail TODO(valentin)).
 
 Assumptions (round 5):
+- Block 13: the starter row is found by the ingredient name "Starter"; the code ST-00 is fixed in PartsList. The PDF Stückliste has no tag (paper, no link). Hover fills the tag ink like a stamp.
 - Block 11: the BR-08 subtitle runs to three lines in the 1512 hero (the hero reserves two); left as is, nothing below overlaps.
 - Block 10: nine recipe-only questions moved into the general FAQ (Teig & Gare, Backen & Aufbewahren, Mehl), each marked draft in a comment with its source recipe; colons in three answers rewritten as commas or periods. The recipe FAQ placeholders ("TODO(valentin)" questions) were dropped, not moved.
 - Block 10: the PDF tip now comes from the recipe notes only (there is no recipe FAQ to pick from). The "Was ich gelernt habe" link points to the home FAQ heading (#gelernt). The PDF section keeps the bottom space the recipe FAQ used to give, so the tilted sheet clears the footer rule.

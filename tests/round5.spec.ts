@@ -528,3 +528,45 @@ test.describe('12. meta descriptions', () => {
     });
   }
 });
+
+test.describe('13. starter tag in the Stückliste', () => {
+  const RECIPES = readdirSync('src/content/recipes')
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => file.replace(/\.md$/, ''));
+
+  test('every recipe: the starter row links to /starter/', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'runs once');
+    for (const id of RECIPES) {
+      await open(page, `rezepte/${id}/`);
+      const tags = page.locator(
+        '.recipe-aside .parts-list__table:not([hidden]) [data-starter-tag]',
+      );
+      await expect(tags, id).toHaveCount(1);
+      await expect(tags).toHaveText(/^ST-00\s*→$/);
+      await expect(tags).toHaveAttribute('href', `${basePath()}starter/`);
+      const row = tags.locator('xpath=ancestor::tr');
+      await expect(row.locator('.parts-list__name')).toContainText('Starter');
+    }
+  });
+
+  test('narrow cell: the tag moves below the name in one piece', async ({ page }, testInfo) => {
+    await open(page, 'rezepte/br-01-weizenbrot/');
+    if (testInfo.project.name.startsWith('mobile')) await page.locator('.parts-bar').tap();
+    const tag = page.locator('[data-starter-tag]:visible').first();
+    const layout = await tag.evaluate((element) => {
+      const cell = element.parentElement as HTMLElement;
+      cell.style.width = '80px';
+      cell.style.maxWidth = '80px';
+      cell.closest('table')!.style.tableLayout = 'fixed';
+      const range = document.createRange();
+      range.selectNodeContents(cell.firstChild!);
+      const name = range.getBoundingClientRect();
+      // The tag is one inline-block box: one line means one box of one line height.
+      const tagBox = element.querySelector('.parts-list__starter-tag')!.getBoundingClientRect();
+      const lines = { size: tagBox.height < 26 ? 1 : 2 };
+      return { below: tagBox.top >= name.bottom - 1, lines: lines.size };
+    });
+    expect(layout.below).toBe(true);
+    expect(layout.lines).toBe(1);
+  });
+});

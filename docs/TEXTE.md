@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-17. Gesamt: **1503 Texte**, davon **349 fertig**, **1115 Entwurf**, **39 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1503 Texte**, davon **349 fertig**, **1115 Entwurf**, **39 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 

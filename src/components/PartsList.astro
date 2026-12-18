@@ -13,6 +13,7 @@
  * "andere menge" control stays hidden.
  */
 import type { RecipeVariant } from '../lib/recipes';
+import { withBase } from '../lib/url';
 import {
   DEFAULT_YIELD_LABEL,
   SCALE_FACTORS,
@@ -71,6 +72,10 @@ const {
 const titleId = `${idPrefix}-title`;
 const scalePanelId = `${idPrefix}-scale`;
 const position = (index: number) => String(index + 1).padStart(2, '0');
+/** Round 5, block 13: the starter row links to the starter page (ST-00). */
+const STARTER_CODE = 'ST-00';
+const starterHref = withBase('/starter/');
+const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
 ---
 
 <section
@@ -157,7 +162,24 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
                 >
                   {formatAmount(ingredient.amount, ingredient.unit)}
                 </td>
-                <td class="parts-list__name">{ingredient.name}</td>
+                <td class="parts-list__name">
+                  {ingredient.name}
+                  {isStarter(ingredient.name) && (
+                    <>
+                      {' '}
+                      <a
+                        class="parts-list__starter-link"
+                        href={starterHref}
+                        aria-label={`${STARTER_CODE}, so füttere ich den Starter`}
+                        data-starter-tag
+                      >
+                        <span class="parts-list__starter-tag">
+                          {STARTER_CODE} <span aria-hidden="true">→</span>
+                        </span>
+                      </a>
+                    </>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -262,6 +284,39 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
   .parts-list__name {
     font-size: 17px;
     line-height: 1.35;
+  }
+
+  /* Starter row: small mono code tag after the name. It never breaks inside;
+   * when the cell is too narrow the whole tag moves to its own line. */
+  .parts-list__starter-link {
+    display: inline-block;
+    margin-left: 6px;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+    vertical-align: 0.15em;
+  }
+
+  .parts-list__starter-tag {
+    display: inline-block;
+    padding: 1px 5px;
+    border: var(--rule-thin) solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .parts-list__starter-link:hover .parts-list__starter-tag {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Touch: 44px tall hit area without moving the layout (like "andere menge"). */
+  @media (max-width: 767px), (pointer: coarse) {
+    .parts-list__starter-link {
+      padding-block: 12px;
+      margin-block: -12px;
+    }
   }
 
   /* Feed rows: label left, mono value right; long values wrap. */
