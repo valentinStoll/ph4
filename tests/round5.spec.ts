@@ -199,7 +199,11 @@ test.describe('4. flour overview on home', () => {
 
   test('the recipe link next to the flour toggle lands on the overview', async ({ page }) => {
     await open(page, 'rezepte/br-03-roggenmischbrot/');
-    await page.locator('.recipe-toggles__overview').click();
+    // Round 11, block 65: beside the boxes, or under the description.
+    await page
+      .locator('.recipe-toggles__overview, [data-flour-overview-note]')
+      .locator('visible=true')
+      .click();
     await expect(page).toHaveURL(/#mehl-uebersicht$/);
     await expect(page.locator('#mehl-uebersicht')).toBeInViewport();
   });
@@ -307,8 +311,7 @@ test.describe('9. home structure', () => {
     await expect(starter).not.toContainText('alle 5–7 tage');
     await expect(starter.locator('.starter-jar__stage:visible')).toHaveCount(3);
     await expect(page.locator('[data-home-section="about"] h2')).toHaveText('Über pH4');
-    await expect(page.locator('.home-about__text')).toHaveText(HOME_INTRO.about);
-    expect(HOME_INTRO.about).toContain('euch');
+    // Round 11, block 67: Valentin's new about text (tests/round11.spec.ts).
   });
 
   test('mobile starter order: heading, sentence, jar, stage rows, button', async ({
@@ -887,7 +890,11 @@ test.describe('34. flour overview and flours as folding sections', () => {
 
   test('the recipe link opens the folded overview', async ({ page }) => {
     await open(page, 'rezepte/br-02-vollkornbrot/');
-    await page.locator('.recipe-toggles__overview').click();
+    // Round 11, block 65: beside the boxes, or under the description.
+    await page
+      .locator('.recipe-toggles__overview, [data-flour-overview-note]')
+      .locator('visible=true')
+      .click();
     await expect(page).toHaveURL(/#mehl-uebersicht$/);
     await expect(page.locator('#mehl-uebersicht details')).toHaveAttribute('open', '');
     await expect(page.locator('#mehl-uebersicht [data-overview-card]').first()).toBeVisible();
