@@ -8,6 +8,13 @@ import { test, expect } from './fixtures';
 // frame, so the motion and reduced-motion projects are checked alike.
 
 const RECIPE_PATH = '/rezepte/br-01-weizenbrot/';
+/** Round 12 (Valentin's answer 1): every recipe with the Mehl toggle and its note. */
+const RECIPE_PATHS = [
+  RECIPE_PATH,
+  '/rezepte/br-02-vollkornbrot/',
+  '/rezepte/br-03-roggenmischbrot/',
+  '/rezepte/br-05-sauerteig-toast/',
+];
 
 const isMobileProject = (projectName: string) => projectName.startsWith('mobile');
 
@@ -70,53 +77,49 @@ test('home: margin note and lead are in the first screen (desktop, laptop)', asy
   await expectInFirstScreen(page, intro.locator('.home-intro__lead'), 'lead');
 });
 
-test('recipe: hero, toggles and the Stückliste/Arbeitsplan headings are in the first screen (desktop, laptop)', async ({
-  page,
-}, testInfo) => {
-  test.skip(isMobileProject(testInfo.project.name), 'mobile scrolls to the parts list');
-  await openAtTop(page, RECIPE_PATH);
-  // Round 6, block 38: the subtitles are final (round 5, block 11), so the
-  // real one is measured; no injected two-line stand-in any more.
-  const toggles = page.locator('.recipe-toggles[data-recipe-controls]');
-  // Rendered hidden until the controls script has run.
-  await expect(toggles).toBeVisible();
-  await expectInFirstScreen(page, page.locator('#recipe-title'), 'recipe name');
-  // Round 7, block 47: the photo or its "foto folgt" area.
-  await expectInFirstScreen(
+for (const path of RECIPE_PATHS) {
+  test(`${path}: hero, toggles and the Stückliste/Arbeitsplan headings are in the first screen (desktop, laptop)`, async ({
     page,
-    page.locator('.page-hero img:visible, .page-hero .photo-placeholder:visible').first(),
-    'hero photo',
-  );
-  await expectInFirstScreen(
-    page,
-    page.locator('.page-hero [data-dimension-label]'),
-    'dimension label',
-  );
-  await expectInFirstScreen(page, toggles, 'toggles');
-  // Round 7 answers: BR-01 opens on Landbrot, whose note (Valentin's text) runs
-  // to two lines at 1280; the layout allows one line, the rest is slack.
-  const noteOverflow = await page
-    .locator('.recipe-variant-info p:not([hidden])')
-    .evaluate((note) => {
-      const lineHeight = parseFloat(getComputedStyle(note).lineHeight);
-      return Math.max(0, note.getBoundingClientRect().height - lineHeight);
-    });
-  // Round 12, blocks 68/77 (Valentin): the Mehl note stands under the
-  // description on every width, so its height is slack too.
-  const flourNote = await page.locator('[data-flour-overview-note]').evaluate((note) => {
-    const style = getComputedStyle(note);
-    return (
-      note.getBoundingClientRect().height +
-      parseFloat(style.marginTop) +
-      parseFloat(style.marginBottom)
+  }, testInfo) => {
+    test.skip(isMobileProject(testInfo.project.name), 'mobile scrolls to the parts list');
+    await openAtTop(page, path);
+    // Round 6, block 38: the subtitles are final (round 5, block 11), so the
+    // real one is measured; no injected two-line stand-in any more.
+    const toggles = page.locator('.recipe-toggles[data-recipe-controls]');
+    // Rendered hidden until the controls script has run.
+    await expect(toggles).toBeVisible();
+    await expectInFirstScreen(page, page.locator('#recipe-title'), 'recipe name');
+    // Round 7, block 47: the photo or its "foto folgt" area.
+    await expectInFirstScreen(
+      page,
+      page.locator('.page-hero img:visible, .page-hero .photo-placeholder:visible').first(),
+      'hero photo',
+    );
+    await expectInFirstScreen(
+      page,
+      page.locator('.page-hero [data-dimension-label]'),
+      'dimension label',
+    );
+    await expectInFirstScreen(page, toggles, 'toggles');
+    // Round 7 answers: BR-01 opens on Landbrot, whose note (Valentin's text) runs
+    // to two lines at 1280; the layout allows one line, the rest is slack.
+    const noteOverflow = await page
+      .locator('.recipe-variant-info p:not([hidden])')
+      .evaluate((note) => {
+        const lineHeight = parseFloat(getComputedStyle(note).lineHeight);
+        return Math.max(0, note.getBoundingClientRect().height - lineHeight);
+      });
+    await expectStartsInFirstScreen(
+      page,
+      page.locator('.recipe-aside .parts-list__head').first(),
+      'Stückliste header bar',
+      noteOverflow,
+    );
+    await expectStartsInFirstScreen(
+      page,
+      page.locator('#arbeitsplan'),
+      'Arbeitsplan heading',
+      noteOverflow,
     );
   });
-  const slack = noteOverflow + flourNote;
-  await expectStartsInFirstScreen(
-    page,
-    page.locator('.recipe-aside .parts-list__head').first(),
-    'Stückliste header bar',
-    slack,
-  );
-  await expectStartsInFirstScreen(page, page.locator('#arbeitsplan'), 'Arbeitsplan heading', slack);
-});
+}

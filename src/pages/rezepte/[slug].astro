@@ -371,6 +371,14 @@ const pdfLinkData = {
 </script>
 
 <style>
+  /* Round 12, Valentin's answer 1: with the Mehl note under the description
+   * (blocks 68/77) the Stückliste still starts in the first screen at
+   * 1280×800 and 1512×860: the hero bottom gap of the starter page, a
+   * tighter gap above the body and above the description. */
+  .recipe {
+    --hero-pad-bottom: clamp(16px, 2.5vh, 32px);
+  }
+
   .recipe [hidden] {
     display: none !important;
   }
@@ -413,7 +421,7 @@ const pdfLinkData = {
   .recipe-variant-info {
     width: fit-content;
     max-width: 100%;
-    padding: 8px 0 0;
+    padding: 4px 0 0;
   }
 
   .recipe-variant-info[hidden] {
@@ -447,7 +455,7 @@ const pdfLinkData = {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     gap: 56px;
     align-items: start;
-    margin-top: clamp(20px, 3vh, 56px);
+    margin-top: clamp(12px, 1.5vh, 56px);
   }
 
   .recipe-aside {
@@ -578,6 +586,11 @@ const pdfLinkData = {
       .recipe-hero__photo {
         width: min(100%, calc(52vh * 4 / 3));
       }
+    }
+
+    /* Phones keep the 8px above the description (answer 1 is for desktop). */
+    .recipe-variant-info {
+      padding-top: 8px;
     }
 
     .recipe-body {
