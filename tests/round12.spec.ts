@@ -126,10 +126,16 @@ test.describe('68. Mehl note under the description, short arrow at it', () => {
           const tip = shaft
             .getPointAtLength(shaft.getTotalLength())
             .matrixTransform(shaft.getScreenCTM()!);
-          const paragraph = link.closest('.recipe-variant-info')!.querySelector('p:not([hidden])')!;
-          const range = document.createRange();
-          range.selectNodeContents(paragraph);
-          const lines = [...range.getClientRects()];
+          // Block 77: the reserved area of all the recipe's descriptions.
+          const lines = [
+            ...link
+              .closest('.recipe-variant-info')!
+              .querySelectorAll('.recipe-variant-info__texts > p'),
+          ].flatMap((paragraph) => {
+            const range = document.createRange();
+            range.selectNodeContents(paragraph);
+            return [...range.getClientRects()];
+          });
           const arrow = link.querySelector('svg')!.getBoundingClientRect();
           return {
             tip: { x: tip.x, y: tip.y },
@@ -153,28 +159,52 @@ test.describe('68. Mehl note under the description, short arrow at it', () => {
       }
     });
   }
+});
 
-  test('the arrow stays at the middle after a variant switch', async ({ page }) => {
-    await open(page, 'rezepte/br-01-weizenbrot/');
-    for (const button of await page.locator('[data-recipe-option="variant"]').all()) {
-      await button.click();
-      const share = await page.locator('[data-flour-overview-note]').evaluate((link) => {
-        const shaft = link.querySelector<SVGPathElement>('[data-arrow-shaft]')!;
-        const tip = shaft
-          .getPointAtLength(shaft.getTotalLength())
-          .matrixTransform(shaft.getScreenCTM()!);
-        const paragraph = link.closest('.recipe-variant-info')!.querySelector('p:not([hidden])')!;
-        const range = document.createRange();
-        range.selectNodeContents(paragraph);
-        const lines = [...range.getClientRects()];
-        const left = Math.min(...lines.map((line) => line.left));
-        const right = Math.max(...lines.map((line) => line.right));
-        return (tip.x - left) / (right - left);
-      });
-      expect(share).toBeGreaterThan(0.35);
-      expect(share).toBeLessThan(0.65);
-    }
-  });
+test.describe('77. the Mehl note does not move on a variant switch', () => {
+  for (const slug of [
+    'br-01-weizenbrot',
+    'br-02-vollkornbrot',
+    'br-03-roggenmischbrot',
+    'br-05-sauerteig-toast',
+  ]) {
+    test(`${slug}: the description keeps the height of the longest, note and body stay put`, async ({
+      page,
+    }, testInfo) => {
+      const widths = isMobile(testInfo.project.name) ? [0] : [1512, 1280, 820];
+      for (const width of widths) {
+        if (width) await page.setViewportSize({ width, height: 900 });
+        await open(page, `rezepte/${slug}/`);
+        const measure = () =>
+          page.evaluate(() => {
+            const top = (selector: string) =>
+              Math.round(document.querySelector(selector)!.getBoundingClientRect().top + scrollY);
+            const left = Math.round(
+              document.querySelector('[data-flour-overview-note]')!.getBoundingClientRect().left,
+            );
+            return { note: top('[data-flour-overview-note]'), body: top('.recipe-body'), left };
+          });
+        const start = await measure();
+        const ids = await page
+          .locator('.recipe-variant-info__texts > p')
+          .evaluateAll((paragraphs) => paragraphs.map((p) => (p as HTMLElement).dataset.variant!));
+        for (const id of ids) {
+          await page.goto(`${basePath()}rezepte/${slug}/?variante=${id}`);
+          await page.evaluate(() => document.fonts.ready);
+          await expect(page.locator('[data-recipe]')).toHaveAttribute('data-active-variant', id);
+          expect(await measure(), `${slug} ${id} @${width || 'phone'}`).toEqual(start);
+          // Only the active description can be seen or read.
+          const shown = page.locator('.recipe-variant-info__texts > p:visible');
+          await expect(shown).toHaveCount(1);
+          await expect(shown).toHaveAttribute('data-variant', id);
+        }
+        // Switching by the toggle moves nothing either.
+        const option = page.locator('.recipe-toggles [data-recipe-option]').first();
+        await option.click();
+        expect(await measure()).toEqual(start);
+      }
+    });
+  }
 });
 
 /** The sheet look of blocks 69 and 76: 2px ink frame on lighter paper. */

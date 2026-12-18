@@ -176,7 +176,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Mehl-Übersicht · BR-05 „Weizenvollkorn“ · Mehl · br-05-sauerteig-toast.md › variants[2].flours | T65/T55/550 S-Fit + Weizenvollkorn | fertig |
 | Mehl-Übersicht · BR-05 „Weizenvollkorn“ · Beschreibung · br-05-sauerteig-toast.md › variants[2].taste | Herzhafter und kräftiger im Geschmack, mit vollem Getreidearoma. | fertig |
 | Mehl-Übersicht · Augen-Symbol (Touch), vorgelesen · FlourOverview.astro | Krume von ‹brot› ansehen | fertig |
-| Mehl-Übersicht · Foto-Overlay, Überschrift (vorgelesen) · crumbOverlay.ts | Krume: ‹brot› | fertig |
+| Mehl-Übersicht · Foto-Overlay, Name (vorgelesen) · crumbOverlay.ts | Krume: ‹brot› | fertig |
 | Mehl-Übersicht · Foto-Overlay, Foto (vorgelesen) · crumbOverlay.ts | Anschnitt von ‹brot› | fertig |
 | Mehl-Übersicht · Foto-Overlay, X (vorgelesen) · FlourOverview.astro | Schließen | fertig |
 | Mehl-Übersicht · Foto-Overlay ohne Foto · PhotoPlaceholder.astro | foto folgt | fertig |

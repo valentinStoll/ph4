@@ -101,16 +101,22 @@ test('recipe: hero, toggles and the Stückliste/Arbeitsplan headings are in the 
       const lineHeight = parseFloat(getComputedStyle(note).lineHeight);
       return Math.max(0, note.getBoundingClientRect().height - lineHeight);
     });
+  // Round 12, blocks 68/77 (Valentin): the Mehl note stands under the
+  // description on every width, so its height is slack too.
+  const flourNote = await page.locator('[data-flour-overview-note]').evaluate((note) => {
+    const style = getComputedStyle(note);
+    return (
+      note.getBoundingClientRect().height +
+      parseFloat(style.marginTop) +
+      parseFloat(style.marginBottom)
+    );
+  });
+  const slack = noteOverflow + flourNote;
   await expectStartsInFirstScreen(
     page,
     page.locator('.recipe-aside .parts-list__head').first(),
     'Stückliste header bar',
-    noteOverflow,
+    slack,
   );
-  await expectStartsInFirstScreen(
-    page,
-    page.locator('#arbeitsplan'),
-    'Arbeitsplan heading',
-    noteOverflow,
-  );
+  await expectStartsInFirstScreen(page, page.locator('#arbeitsplan'), 'Arbeitsplan heading', slack);
 });

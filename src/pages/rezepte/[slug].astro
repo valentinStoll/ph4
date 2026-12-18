@@ -207,11 +207,16 @@ const pdfLinkData = {
         {/* Round 6, block 36: every variant has a hint line, the first one too;
             without a note it shows a TODO(valentin) placeholder. Round 7,
             block 41: no "noch nicht gebacken" tag any more. */}
-        {recipe.variants.map((variant) => (
-          <p data-variant={variant.id} hidden={variant.id !== defaultVariant.id}>
-            <span class="recipe-variant-info__note">{variant.note ?? VARIANT_NOTE_TODO}</span>
-          </p>
-        ))}
+        {/* Round 12, block 77: all descriptions share one grid cell, the
+            inactive ones only invisible, so the box keeps the height of the
+            recipe's longest description and the note below never moves. */}
+        <div class="recipe-variant-info__texts">
+          {recipe.variants.map((variant) => (
+            <p data-variant={variant.id} hidden={variant.id !== defaultVariant.id}>
+              <span class="recipe-variant-info__note">{variant.note ?? VARIANT_NOTE_TODO}</span>
+            </p>
+          ))}
+        </div>
         {/* Round 12, block 68: under the description on every width. */}
         <FlourOverviewNote href={overviewHref} text={OVERVIEW_NOTE} />
       </div>
@@ -411,9 +416,23 @@ const pdfLinkData = {
     padding: 8px 0 0;
   }
 
-  .recipe-variant-info[hidden],
-  .recipe-variant-info p[hidden] {
+  .recipe-variant-info[hidden] {
     display: none;
+  }
+
+  .recipe-variant-info__texts {
+    display: grid;
+  }
+
+  .recipe-variant-info__texts > p {
+    grid-area: 1 / 1;
+  }
+
+  /* Overrides `.recipe [hidden]` below: the inactive description keeps its
+   * space (and stays out of the accessibility tree). */
+  .recipe .recipe-variant-info__texts > p[hidden] {
+    display: block !important;
+    visibility: hidden;
   }
 
   .recipe-variant-info p {

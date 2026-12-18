@@ -217,8 +217,9 @@ test.describe('B-099: one "foto folgt" placeholder style', () => {
         1,
       );
     }
-    const detail = page.locator('.detail-photo .photo-placeholder');
-    if ((await detail.count()) > 0) await expect(detail).toHaveCSS('border-top-style', 'none');
+    // Round 12, block 75: one crumb frame per variant, so several may exist.
+    for (const detail of await page.locator('.detail-photo .photo-placeholder').all())
+      await expect(detail).toHaveCSS('border-top-style', 'none');
   });
 
   test('home row placeholder: centred label, no extra outline', async ({ page }) => {

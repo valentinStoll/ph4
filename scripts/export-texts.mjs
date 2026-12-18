@@ -433,11 +433,7 @@ row(
   'Krume von <brot> ansehen',
   F,
 );
-row(
-  'Mehl-Übersicht · Foto-Overlay, Überschrift (vorgelesen) · crumbOverlay.ts',
-  'Krume: <brot>',
-  F,
-);
+row('Mehl-Übersicht · Foto-Overlay, Name (vorgelesen) · crumbOverlay.ts', 'Krume: <brot>', F);
 row(
   'Mehl-Übersicht · Foto-Overlay, Foto (vorgelesen) · crumbOverlay.ts',
   'Anschnitt von <brot>',

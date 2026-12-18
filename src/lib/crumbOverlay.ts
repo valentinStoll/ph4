@@ -15,9 +15,8 @@ export function initCrumbOverlay(root: HTMLElement): PageInitCleanup | void {
   if (!dialog) return;
   const image = dialog.querySelector<HTMLImageElement>('[data-crumb-overlay-img]');
   const placeholder = dialog.querySelector<HTMLElement>('[data-crumb-overlay-placeholder]');
-  const title = dialog.querySelector<HTMLElement>('[data-crumb-overlay-title]');
   const closeButton = dialog.querySelector<HTMLButtonElement>('[data-crumb-overlay-close]');
-  if (!image || !placeholder || !title || !closeButton) return;
+  if (!image || !placeholder || !closeButton) return;
 
   const listeners = new AbortController();
   const { signal } = listeners;
@@ -26,7 +25,7 @@ export function initCrumbOverlay(root: HTMLElement): PageInitCleanup | void {
   const open = (button: HTMLButtonElement) => {
     opener = button;
     const { photoSrc, photoWidth, photoHeight, bread } = button.dataset;
-    title.textContent = `Krume: ${bread ?? ''}`;
+    dialog.setAttribute('aria-label', `Krume: ${bread ?? ''}`);
     if (photoSrc) {
       image.src = photoSrc;
       image.alt = `Anschnitt von ${bread ?? ''}`;

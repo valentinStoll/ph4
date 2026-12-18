@@ -88,9 +88,11 @@ test.describe('50. variant hints', () => {
             })
             .click();
         }
-        const visible = page.locator('.recipe-variant-info [data-variant]:visible');
+        // Round 12, block 77: inactive hints keep their space (visibility:
+        // hidden), so wait for the switch instead of reading at once.
+        const visible = page.locator('.recipe-variant-info [data-variant]:not([hidden])');
         await expect(visible).toHaveCount(1);
-        expect(plain(await visible.innerText())).toBe(hint);
+        await expect.poll(async () => plain(await visible.innerText())).toBe(hint);
       }
     });
   }
