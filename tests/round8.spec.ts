@@ -214,3 +214,18 @@ test.describe('52. yield words per factor', () => {
     await expect(page.locator('body')).toContainText('2 Focaccias');
   });
 });
+
+test.describe('53. recipe button', () => {
+  test('"Noch Fragen? →" in the same place, to the home FAQ', async ({ page }, testInfo) => {
+    await open(page, 'rezepte/br-03-roggenmischbrot/');
+    const link = page.locator('.lessons-link:visible');
+    await expect(link).toHaveCount(1);
+    const label = (await link.locator('.lessons-link__label').textContent()) ?? '';
+    expect(plain(label).replace(/\s+/g, ' ')).toBe('Noch Fragen? →');
+    await expect(link).toHaveAttribute('href', `${basePath()}#gelernt`);
+    // Desktop: last box of the sidebar; mobile: after the Arbeitsplan.
+    await expect(link).toHaveClass(
+      isMobile(testInfo.project.name) ? /recipe-work__lessons/ : /recipe-aside__lessons/,
+    );
+  });
+});

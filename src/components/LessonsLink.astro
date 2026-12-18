@@ -4,7 +4,8 @@
  * block 10: the recipe pages have no FAQ of their own any more).
  *
  * Two parts like the box headers of the sidebar: a black field with "?" on
- * the left, "WAS ICH GELERNT HABE →" on paper on the right, in a 2px ink
+ * the left, the label on paper on the right (round 8, block 53: "Noch
+ * Fragen? →", was "Was ich gelernt habe →"; same place), in a 2px ink
  * frame; viewfinder corners on hover and focus (.viewfinder). It never wraps.
  * Desktop: the last box of the sticky sidebar, same width as the others.
  * Mobile (no sidebar): full width right after the Arbeitsplan closing line.
@@ -23,7 +24,7 @@ const { class: extraClass } = Astro.props;
     ?
   </span>
   <span class="lessons-link__label">
-    Was ich gelernt habe <span aria-hidden="true">→</span>
+    Noch Fragen? <span aria-hidden="true">→</span>
   </span>
 </a>
 

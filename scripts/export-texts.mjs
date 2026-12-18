@@ -795,8 +795,8 @@ for (const { file, slug, data } of recipes) {
     F,
   );
   row(
-    'Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro',
-    '? / Was ich gelernt habe →',
+    'Knopf zur FAQ der Startseite (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro',
+    '? / Noch Fragen? →',
     F,
   );
 }

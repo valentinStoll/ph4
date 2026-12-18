@@ -383,7 +383,8 @@ test.describe('10. FAQ only on the home page', () => {
       await expect(link).toHaveCount(1);
       await expect(link).toHaveAttribute('href', `${basePath()}#gelernt`);
       await expect(link.locator('.lessons-link__mark')).toHaveText('?');
-      await expect(link.locator('.lessons-link__label')).toHaveText(/^Was ich gelernt habe\s*→$/);
+      // Round 8, block 53: new label, same place.
+      await expect(link.locator('.lessons-link__label')).toHaveText(/^Noch Fragen\?\s*→$/);
       const label = link.locator('.lessons-link__label');
       const lines = await label.evaluate((element) => {
         const range = document.createRange();

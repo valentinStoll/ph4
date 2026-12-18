@@ -498,7 +498,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Zeitplan „An einem Tag“ · Handgriff 6 · br-01-weizenbrot.md › plans.tag.schedule.notes[5] | ofen vorheizen | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 7 · br-01-weizenbrot.md › plans.tag.schedule.notes[6] | einschneiden, ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Weizenbrot | fertig |
-| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
+| Knopf zur FAQ der Startseite (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Noch Fragen? → | fertig |
 
 ## BR-02 Vollkornbrot
 
@@ -657,7 +657,7 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Zeitplan „An einem Tag“ · Handgriff 6 · br-02-vollkornbrot.md › plans.tag.schedule.notes[5] | ofen vorheizen | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 7 · br-02-vollkornbrot.md › plans.tag.schedule.notes[6] | einschneiden, ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Vollkornbrot | fertig |
-| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
+| Knopf zur FAQ der Startseite (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Noch Fragen? → | fertig |
 
 ## BR-03 Roggenmischbrot
 
@@ -796,7 +796,7 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 | Zeitplan „An einem Tag“ · Handgriff 6 · br-03-roggenmischbrot.md › plans.tag.schedule.notes[5] | ofen vorheizen | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 7 · br-03-roggenmischbrot.md › plans.tag.schedule.notes[6] | einschneiden, ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Roggenmischbrot | fertig |
-| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
+| Knopf zur FAQ der Startseite (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Noch Fragen? → | fertig |
 
 ## BR-04 Saatenbrot
 
@@ -939,7 +939,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 | Zeitplan „An einem Tag“ · Handgriff 6 · br-04-saatenbrot.md › plans.tag.schedule.notes[5] | ofen vorheizen | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 7 · br-04-saatenbrot.md › plans.tag.schedule.notes[6] | einschneiden, ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Saatenbrot | fertig |
-| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
+| Knopf zur FAQ der Startseite (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Noch Fragen? → | fertig |
 
 ## BR-05 Sauerteig-Toast
 
@@ -1089,7 +1089,7 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Zeitplan „Über Nacht“ · Handgriff 6 · br-05-sauerteig-toast.md › plans.nacht.schedule.notes[5] | raus aus dem kühlschrank | Entwurf |
 | Zeitplan „Über Nacht“ · Handgriff 7 · br-05-sauerteig-toast.md › plans.nacht.schedule.notes[6] | deckel drauf, ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Sauerteig-Toast | fertig |
-| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
+| Knopf zur FAQ der Startseite (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Noch Fragen? → | fertig |
 
 ## BR-06 Focaccia
 
@@ -1195,7 +1195,7 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Zeitplan „An einem Tag“ · Handgriff 4 · br-06-focaccia.md › plans.tag.schedule.notes[3] | in die form | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 5 · br-06-focaccia.md › plans.tag.schedule.notes[4] | dellen, ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Focaccia | fertig |
-| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
+| Knopf zur FAQ der Startseite (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Noch Fragen? → | fertig |
 
 ## BR-07 Ciabatta
 
@@ -1320,7 +1320,7 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Zeitplan „An einem Tag“ · Handgriff 5 · br-07-ciabatta.md › plans.tag.schedule.notes[4] | teilen | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 6 · br-07-ciabatta.md › plans.tag.schedule.notes[5] | ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Ciabatta | fertig |
-| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
+| Knopf zur FAQ der Startseite (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Noch Fragen? → | fertig |
 
 ## PDF
 
