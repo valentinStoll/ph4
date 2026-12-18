@@ -218,3 +218,19 @@ test.describe('Answer 4. basket line per factor', () => {
     }
   });
 });
+
+test.describe('Answer 6. logo emboss', () => {
+  test('the home wordmark carries variant C, the nav pill does not', async ({ page }) => {
+    await open(page, '');
+    const filter = await page
+      .locator('[data-home-section="wordmark"]')
+      .evaluate((el) => getComputedStyle(el).filter);
+    expect(filter).toContain('drop-shadow');
+    expect(filter.match(/drop-shadow/g)).toHaveLength(2);
+    const navFilter = await page
+      .locator('.morph-nav')
+      .first()
+      .evaluate((el) => getComputedStyle(el).filter);
+    expect(navFilter).toBe('none');
+  });
+});
