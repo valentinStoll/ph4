@@ -154,7 +154,7 @@ row(
   F,
 );
 row(
-  'Rezeptseite · Stückliste · Kopf bei anderem Faktor, Toast, Focaccia, Ciabatta · scaling.ts',
+  'Rezeptseite · Stückliste · Kopf bei anderem Faktor, Form/Blech ohne eigene Wörter (zurzeit keins) · scaling.ts',
   '<Faktor> menge (z. B. 2× menge)',
   F,
 );
@@ -686,6 +686,12 @@ for (const { file, slug, data } of recipes) {
     data.loaf.yieldLabel ?? '1 laib',
     data.loaf.yieldLabel ? st(data.loaf.yieldLabel) : F,
   );
+  if (data.loaf.scaledYields)
+    row(
+      `Stückliste · Kopf bei 0,5× / 1,5× / 2× · ${file} › loaf.scaledYields`,
+      ['0.5', '1.5', '2'].map((factor) => data.loaf.scaledYields[factor]).join(' / '),
+      st(Object.values(data.loaf.scaledYields).join(' ')),
+    );
   data.variants.forEach((v, vi) =>
     v.ingredients.forEach((ing, i) =>
       row(

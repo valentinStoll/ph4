@@ -185,3 +185,32 @@ test.describe('51. plan notes', () => {
     });
   }
 });
+
+test.describe('52. yield words per factor', () => {
+  const YIELDS: [string, string[]][] = [
+    ['br-05-sauerteig-toast', ['kleinere Form', '1 Toastbrot', 'größere Form', '2 Toastbrote']],
+    ['br-06-focaccia', ['kleines Focaccia', '1 Focaccia', 'großes Focaccia', '2 Focaccias']],
+    // TODO(valentin): noch nicht final bestätigt.
+    ['br-07-ciabatta', ['1 Ciabatta', '2 Ciabatta', '3 Ciabatta', '4 Ciabatta']],
+  ];
+
+  for (const [slug, words] of YIELDS) {
+    test(`${slug}: the Stückliste header names the amount`, async ({ page }, testInfo) => {
+      test.skip(isMobile(testInfo.project.name), 'the sheet shares the code (parts-sheet.spec)');
+      await open(page, `rezepte/${slug}/`);
+      const header = page.locator('.recipe-aside .parts-list__yield');
+      await expect(header).toHaveText(words[1]);
+      await page.locator('.recipe-aside [data-scale-toggle]').click();
+      for (const [index, label] of ['0,5×', '1×', '1,5×', '2×'].entries()) {
+        await page.getByRole('button', { name: label, exact: true }).first().click();
+        await expect(header).toHaveText(words[index]);
+      }
+    });
+  }
+
+  test('PDF sheets carry the same words', async ({ page }, testInfo) => {
+    test.skip(isMobile(testInfo.project.name), 'file check, desktop only');
+    await open(page, 'pdf/br-06-focaccia-nacht-2x/');
+    await expect(page.locator('body')).toContainText('2 Focaccias');
+  });
+});

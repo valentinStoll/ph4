@@ -3,8 +3,9 @@ code: BR-07
 title: Ciabatta
 subtitle: "Dünne, splittrige Kruste und eine offene, glänzende Krume. Zum Belegen oder einfach mit Olivenöl."
 order: 7
-loaf: { lengthCm: 30, widthCm: 12, sizePlaceholder: true, basket: "blech mit backpapier", yieldLabel: "4 ciabatta" }  # TODO(valentin): echte Maße
+loaf: { lengthCm: 30, widthCm: 12, sizePlaceholder: true, basket: "blech mit backpapier", yieldLabel: "2 Ciabatta", scaledYields: { 0.5: "1 Ciabatta", 1.5: "3 Ciabatta", 2: "4 Ciabatta" } }  # TODO(valentin): echte Maße
 # photos: TODO(valentin): loaf + crumb photo in src/assets/photos, then set published: true
+# Round 8, block 52: header per factor 1 / 2 / 3 / 4 Ciabatta. TODO(valentin): noch nicht final bestätigt.
 variants:
   - id: standard
     label: Standard

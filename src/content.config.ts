@@ -207,6 +207,9 @@ const recipeSchema = z
       basket: z.string().min(1),
       // Yield label at 1x for the parts list header and the PDF; default "1 laib".
       yieldLabel: z.string().min(1).optional(),
+      // Round 8, block 52: header text at the other factors (keys 0.5, 1.5, 2;
+      // Valentin's wording) instead of "<factor> menge". With yieldLabel only.
+      scaledYields: z.record(z.string(), z.string().min(1)).optional(),
     }),
     // Optional while a recipe has no photos yet (placeholder frames are shown);
     // a published recipe needs them (see refine below).

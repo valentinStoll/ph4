@@ -55,6 +55,8 @@ interface Props {
   };
   /** Yield label at 1× (default "1 laib"). */
   yieldLabel?: string;
+  /** Header text at the other factors (round 8, block 52; loaf.scaledYields). */
+  scaledYields?: Record<string, string>;
   /** Sheet copy: the sheet's own bar shows title and yield; only a hidden heading stays. */
   hideTitle?: boolean;
   /** Prefix for element ids; unique per copy on the page. */
@@ -68,6 +70,7 @@ const {
   basket = '',
   feed,
   yieldLabel = DEFAULT_YIELD_LABEL,
+  scaledYields,
   hideTitle = false,
   idPrefix = 'parts',
   class: extraClass,
@@ -139,7 +142,12 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
           <h2 id={titleId} class="parts-list__title">
             Stückliste
           </h2>
-          <span class="parts-list__yield" data-yield data-yield-label={yieldLabel}>
+          <span
+            class="parts-list__yield"
+            data-yield
+            data-yield-label={yieldLabel}
+            data-scaled-yields={scaledYields && JSON.stringify(scaledYields)}
+          >
             {formatYield(1, yieldLabel)}
           </span>
         </div>

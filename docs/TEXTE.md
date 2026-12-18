@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1414 Texte**, davon **394 fertig**, **998 Entwurf**, **22 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1417 Texte**, davon **394 fertig**, **1001 Entwurf**, **22 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -61,7 +61,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezeptseite · Stückliste · Mengen-Auswahl, vorgelesen · PartsList.astro | Menge | fertig |
 | Rezeptseite · Stückliste · Faktoren · scaling.ts | 0,5× / 1× / 1,5× / 2× | fertig |
 | Rezeptseite · Stückliste · Kopf je Faktor, Laib-Brote (0,5× / 1× / 1,5× / 2×) · scaling.ts › LOAF_YIELDS | kleiner laib / 1 laib / großer laib / 2 laibe | fertig |
-| Rezeptseite · Stückliste · Kopf bei anderem Faktor, Toast, Focaccia, Ciabatta · scaling.ts | ‹Faktor› menge (z. B. 2× menge) | fertig |
+| Rezeptseite · Stückliste · Kopf bei anderem Faktor, Form/Blech ohne eigene Wörter (zurzeit keins) · scaling.ts | ‹Faktor› menge (z. B. 2× menge) | fertig |
 | Rezeptseite · Stückliste · Fußzeile bei anderem Faktor, Form/Blech/Tuch · scaling.ts | bei 1×: ‹Form› | fertig |
 | Rezeptseite · Stückliste · Fußzeile Gärkorb bei 0,5× · scaling.ts › BASKET_HINTS | kleinerer gärkorb | fertig |
 | Rezeptseite · Stückliste · Fußzeile Gärkorb bei 1,5× · scaling.ts › BASKET_HINTS | größerer gärkorb | fertig |
@@ -945,7 +945,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 
 Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
-140 Texte: 20 fertig, 117 Entwurf, 3 TODO(valentin).
+141 Texte: 20 fertig, 118 Entwurf, 3 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -971,7 +971,8 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, RecipeToggles.astro) · br-05-sauerteig-toast.md › plans.tag.choiceNote | meine empfehlung / für einen milden, leichten toast | fertig |
 | Umschalter plan · Option 2 · br-05-sauerteig-toast.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Notiz bei Hover/Antippen · br-05-sauerteig-toast.md › plans.nacht.choiceNote | für bessere verträglichkeit und eine sauerteig-note | fertig |
-| Stückliste · Kopf rechts (Ertrag) · br-05-sauerteig-toast.md › loaf.yieldLabel | 1 toastbrot | Entwurf |
+| Stückliste · Kopf rechts (Ertrag) · br-05-sauerteig-toast.md › loaf.yieldLabel | 1 Toastbrot | Entwurf |
+| Stückliste · Kopf bei 0,5× / 1,5× / 2× · br-05-sauerteig-toast.md › loaf.scaledYields | kleinere Form / größere Form / 2 Toastbrote | Entwurf |
 | Stückliste „Buttertoast“ · Pos. 01 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[0] | 25 g / Weizenmehl T65/T55/550 S-Fit (Kochstück) | Entwurf |
 | Stückliste „Buttertoast“ · Pos. 02 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[1] | 125 g / Haferdrink (Kochstück) | Entwurf |
 | Stückliste „Buttertoast“ · Pos. 03 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[2] | 415 g / Weizenmehl T65/T55/550 S-Fit | Entwurf |
@@ -1094,7 +1095,7 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
 Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 
-96 Texte: 18 fertig, 78 Entwurf, 0 TODO(valentin).
+97 Texte: 18 fertig, 79 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1114,7 +1115,8 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, RecipeToggles.astro) · br-06-focaccia.md › plans.nacht.choiceNote | meine empfehlung / für ein stärkeres sauerteig-aroma | fertig |
 | Umschalter plan · Option 2 · br-06-focaccia.md › plans.tag.label | An einem Tag | fertig |
 | Umschalter plan · Notiz bei Hover/Antippen · br-06-focaccia.md › plans.tag.choiceNote | mild und frisch, mit wenig säure | fertig |
-| Stückliste · Kopf rechts (Ertrag) · br-06-focaccia.md › loaf.yieldLabel | 1 blech | Entwurf |
+| Stückliste · Kopf rechts (Ertrag) · br-06-focaccia.md › loaf.yieldLabel | 1 Focaccia | Entwurf |
+| Stückliste · Kopf bei 0,5× / 1,5× / 2× · br-06-focaccia.md › loaf.scaledYields | kleines Focaccia / großes Focaccia / 2 Focaccias | Entwurf |
 | Stückliste · Pos. 01 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[0] | 500 g / Weizenmehl T55, mind. 12 % Eiweiß | Entwurf |
 | Stückliste · Pos. 02 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[1] | 390 g / Wasser | Entwurf |
 | Stückliste · Pos. 03 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[2] | 120 g / Starter | Entwurf |
@@ -1199,7 +1201,7 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 
 Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 
-115 Texte: 18 fertig, 95 Entwurf, 2 TODO(valentin).
+116 Texte: 18 fertig, 96 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1219,7 +1221,8 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, RecipeToggles.astro) · br-07-ciabatta.md › plans.nacht.choiceNote | meine empfehlung / für ein stärkeres sauerteig-aroma | fertig |
 | Umschalter plan · Option 2 · br-07-ciabatta.md › plans.tag.label | An einem Tag | fertig |
 | Umschalter plan · Notiz bei Hover/Antippen · br-07-ciabatta.md › plans.tag.choiceNote | mild und frisch, mit wenig säure | fertig |
-| Stückliste · Kopf rechts (Ertrag) · br-07-ciabatta.md › loaf.yieldLabel | 4 ciabatta | Entwurf |
+| Stückliste · Kopf rechts (Ertrag) · br-07-ciabatta.md › loaf.yieldLabel | 2 Ciabatta | Entwurf |
+| Stückliste · Kopf bei 0,5× / 1,5× / 2× · br-07-ciabatta.md › loaf.scaledYields | 1 Ciabatta / 3 Ciabatta / 4 Ciabatta | Entwurf |
 | Stückliste · Pos. 01 (Menge / Zutat) · br-07-ciabatta.md › variants[0].ingredients[0] | 500 g / Weizenmehl T55, mind. 12 % Eiweiß | Entwurf |
 | Stückliste · Pos. 02 (Menge / Zutat) · br-07-ciabatta.md › variants[0].ingredients[1] | 370 g / Wasser | Entwurf |
 | Stückliste · Pos. 03 (Menge / Zutat) · br-07-ciabatta.md › variants[0].ingredients[2] | 30 g / Wasser (mit dem Salz) | Entwurf |
@@ -1450,7 +1453,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 06 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Zucker / 15 g | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 07 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Salz / 9 g | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 08 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Butter, weich / 50 g | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Buttertoast / 1 toastbrot · kastenform mit deckel, TODO(valentin): größe / an einem tag · ca. 12 h | TODO(valentin) |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Buttertoast / 1 Toastbrot · kastenform mit deckel, TODO(valentin): größe / an einem tag · ca. 12 h | TODO(valentin) |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | morgens | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | starter füttern, etwas mehr ansetzen, bis verdoppelt · 3–6 h | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | kochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend) · 1 h | Entwurf |
@@ -1472,7 +1475,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-06 Focaccia („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Starter / 120 g | Entwurf |
 | BR-06 Focaccia („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Olivenöl (im Teig) / 15 ml | Entwurf |
 | BR-06 Focaccia („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Salz / 10 g | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-06-focaccia.md | 1 blech · backform, ca. 30 × 20 cm / über nacht · ca. 24 h | Entwurf |
+| BR-06 Focaccia („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-06-focaccia.md | 1 Focaccia · backform, ca. 30 × 20 cm / über nacht · ca. 24 h | Entwurf |
 | BR-06 Focaccia („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-06-focaccia.md | vorabend | Entwurf |
 | BR-06 Focaccia („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-06-focaccia.md | starter raus, füttern · 5 min | Entwurf |
 | BR-06 Focaccia („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-06-focaccia.md | morgens | Entwurf |
@@ -1494,7 +1497,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-07 Ciabatta („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Wasser (mit dem Salz) / 30 g | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Starter / 120 g | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Salz / 10 g | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-07-ciabatta.md | 4 ciabatta · blech mit backpapier / über nacht · ca. 27 h | Entwurf |
+| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-07-ciabatta.md | 2 Ciabatta · blech mit backpapier / über nacht · ca. 27 h | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-07-ciabatta.md | vorabend | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-07-ciabatta.md | starter raus, füttern · 5 min | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-07-ciabatta.md | morgens | Entwurf |

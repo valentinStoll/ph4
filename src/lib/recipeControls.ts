@@ -52,6 +52,15 @@ function readVariantAxes(root: HTMLElement): Record<string, Record<string, strin
   }
 }
 
+/** Header words per factor (`data-scaled-yields`, JSON; round 8, block 52). */
+function readScaledYields(element: HTMLElement): Record<string, string> {
+  try {
+    return JSON.parse(element.dataset.scaledYields ?? '{}');
+  } catch {
+    return {};
+  }
+}
+
 function isRecipeOption(value: string | undefined): value is RecipeOption {
   return value === 'variant' || value === 'plan' || value === 'factor';
 }
@@ -86,7 +95,11 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
     );
   });
   root.querySelectorAll<HTMLElement>('[data-yield]').forEach((element) => {
-    element.textContent = formatYield(state.factor, element.dataset.yieldLabel);
+    element.textContent = formatYield(
+      state.factor,
+      element.dataset.yieldLabel,
+      readScaledYields(element),
+    );
   });
   root.querySelectorAll<HTMLElement>('[data-basket]').forEach((element) => {
     element.textContent = formatBasket(state.factor, element.dataset.basket ?? '');

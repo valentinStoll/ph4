@@ -66,11 +66,18 @@ export const LOAF_YIELDS: Record<number, string> = {
 };
 
 /**
- * Header text for a factor. Loaf breads: LOAF_YIELDS. Tin and tray bakes (own
- * yield label) stay count-free ("2× menge"): "2×" may mean two pieces or one
- * big one; 1× keeps the label.
+ * Header text for a factor. Recipes with their own words per factor
+ * (`scaled`, round 8: toast, focaccia, ciabatta) use them; loaf breads:
+ * LOAF_YIELDS. Other tin and tray bakes (own yield label) stay count-free
+ * ("2× menge"): "2×" may mean two pieces or one big one; 1× keeps the label.
  */
-export function formatYield(factor: number, label: string = DEFAULT_YIELD_LABEL): string {
+export function formatYield(
+  factor: number,
+  label: string = DEFAULT_YIELD_LABEL,
+  scaled: Record<string, string> = {},
+): string {
+  // Round 8, block 52: the recipe's own words per factor (loaf.scaledYields).
+  if (factor !== 1 && scaled[String(factor)]) return scaled[String(factor)];
   if (label === DEFAULT_YIELD_LABEL && LOAF_YIELDS[factor]) return LOAF_YIELDS[factor];
   return factor === 1 ? label : `${formatFactor(factor)} menge`;
 }

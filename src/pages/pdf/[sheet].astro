@@ -143,7 +143,8 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
               <br />
             </>
           )}
-          {formatYield(factor, recipe.loaf.yieldLabel)} · {formatBasket(factor, recipe.loaf.basket)}
+          {formatYield(factor, recipe.loaf.yieldLabel, recipe.loaf.scaledYields)} ·{' '}
+          {formatBasket(factor, recipe.loaf.basket)}
           <br />
           {plan.label.toLowerCase()} · {plan.duration}
         </p>
