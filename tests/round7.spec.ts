@@ -523,3 +523,30 @@ test.describe('42. concentric radii', () => {
     expect(await radius('.menu-card .origin-video__media')).toBe(mobile ? '0px' : '1px');
   });
 });
+
+test.describe('43. Vollkorn variant boxes', () => {
+  test('one row when wide, otherwise Hell | Dunkel above Weizen | Weizen + Dinkel, aligned', async ({
+    page,
+  }, testInfo) => {
+    await open(page, 'rezepte/br-02-vollkornbrot/');
+    const firstBox = (axis: string) =>
+      page
+        .locator(`.recipe-toggles__button[data-axis="${axis}"]`)
+        .first()
+        .evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          return { x: Math.round(box.left), y: Math.round(box.top) };
+        });
+    const mobile = testInfo.project.name.startsWith('mobile');
+    if (!mobile) {
+      const wide = [await firstBox('basis'), await firstBox('vollkorn')];
+      expect(wide[1].y).toBe(wide[0].y);
+      // Narrow desktop: the groups wrap, but the boxes start at the same x.
+      await page.setViewportSize({ width: 784, height: 1000 });
+    }
+    const basis = await firstBox('basis');
+    const vollkorn = await firstBox('vollkorn');
+    expect(vollkorn.y).toBeGreaterThan(basis.y);
+    expect(vollkorn.x).toBe(basis.x);
+  });
+});

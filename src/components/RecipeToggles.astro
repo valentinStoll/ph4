@@ -74,7 +74,11 @@ const hasVariantToggle = variants.length > 1;
 ---
 
 {groups.length > 0 && (
-  <div class="recipe-toggles" data-recipe-controls hidden>
+  <div
+    class:list={['recipe-toggles', variantAxes && 'recipe-toggles--axes']}
+    data-recipe-controls
+    hidden
+  >
     {groups.map((group) => (
       <div class="recipe-toggles__group">
         <span id={`toggle-${group.key}-label`} class="recipe-toggles__label">
@@ -143,6 +147,14 @@ const hasVariantToggle = variants.length > 1;
     font-family: var(--font-mono);
     font-size: 11px;
     line-height: 1.6;
+  }
+
+  /* Round 7, block 43: with two flour axes (BR-02) the groups wrap below each
+   * other at narrow desktop widths (768–808px). Labels as wide as the
+   * longest ("vollkorn", 8 mono characters) keep the boxes in one column:
+   * Hell | Dunkel above Weizen | Weizen + Dinkel. */
+  .recipe-toggles--axes .recipe-toggles__label {
+    min-width: 8ch;
   }
 
   .recipe-toggles__segments {
