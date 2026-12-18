@@ -3,8 +3,14 @@
  * incoming/referenz-mehl-brot.html with the site's colours and type. Used by
  * "Welches Mehl ergibt welches Brot?" (FlourOverview) and "Mehle"
  * (FlourTable). Cards stacked in full width, no grid; inside, one row per
- * entry: name on the left (medium), a dotted leader, the value on the right
- * in the accent colour, and one italic serif line below in the muted colour.
+ * entry: name on the left, a dotted leader, the value on the right in the
+ * accent colour, and one line below in the muted colour.
+ *
+ * Round 9, block 61: only the site's families, as Valentin set them: Display
+ * for headings, Mono for labels and flour specs (flour names, protein
+ * values; 13px, the top of the SPEC's 9–13px mono range), the body font for
+ * descriptions (upright, like the texts on the recipe pages). The italic
+ * serif came from the reference sketch and is gone.
  * Rows get a light background on hover; its corners are concentric with the
  * card's (round 7, block 42: src/styles/radii.css, class `concentric`).
  */
@@ -79,8 +85,9 @@
 
 .menu-card__name {
   min-width: 0;
-  font-size: 19px;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
 }
 
 /* Dotted leader between name and value. */
@@ -98,10 +105,16 @@
   white-space: nowrap;
 }
 
+/* A flour spec as the value (protein in "Mehle"). */
+.menu-card__value--spec {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+}
+
 .menu-card__description {
   margin: 2px 0 0;
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.45;
   color: var(--muted);
@@ -148,9 +161,13 @@
     display: none;
   }
 
-  .menu-card__name,
+  /* Mono specs keep 13px. */
   .menu-card__value {
     font-size: 17px;
+  }
+
+  .menu-card__value--spec {
+    font-size: 13px;
   }
 
   .menu-card__value {

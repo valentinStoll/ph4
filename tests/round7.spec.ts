@@ -134,22 +134,16 @@ test.describe('41/44. flour overview as menu cards', () => {
     }
   });
 
-  test('styles: accent heading and bread, italic serif description, hover background', async ({
+  test('styles: accent heading and bread, muted description, hover background', async ({
     page,
   }, testInfo) => {
     const overview = await openOverview(page);
     const accent = 'rgb(26, 53, 196)';
     await expect(overview.locator('.menu-card__title').first()).toHaveCSS('color', accent);
     await expect(overview.locator('[data-overview-bread]').first()).toHaveCSS('color', accent);
-    await expect(overview.locator('[data-overview-flours]').first()).toHaveCSS(
-      'font-weight',
-      '500',
-    );
+    // Round 9, block 61: flour names in Mono, descriptions upright in the
+    // body font (tests/round9.spec.ts).
     const description = overview.locator('.menu-card__description').first();
-    await expect(description).toHaveCSS('font-style', 'italic');
-    expect(await description.evaluate((el) => getComputedStyle(el).fontFamily)).toContain(
-      'Source Serif 4',
-    );
     await expect(description).toHaveCSS('color', 'rgb(74, 72, 69)');
     if (!testInfo.project.name.startsWith('mobile')) {
       const row = overview.locator('[data-overview-row]').first();
@@ -449,10 +443,6 @@ test.describe('49. Mehle as menu cards', () => {
     // the cards may name Ballaststoffe).
     await expect(section.locator('[data-flour-cards]')).not.toContainText(
       /keine Angabe|Ballaststoff/,
-    );
-    await expect(section.locator('.menu-card__description').first()).toHaveCSS(
-      'font-style',
-      'italic',
     );
   });
 });

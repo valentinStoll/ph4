@@ -22,8 +22,6 @@
   --font-mono: 'Martian Mono', monospace;
   --font-hand: 'Rock Salt', cursive;
   --font-pdf-hand: 'Caveat', cursive;
-  /* Round 7, block 41: italic descriptions in the flour overview only */
-  --font-serif: 'Source Serif 4', Georgia, serif;
 
   /* Type scale */
   --fs-body: 19px; /* desktop 17–21px; 16px on mobile (see below) */

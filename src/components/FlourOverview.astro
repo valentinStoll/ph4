@@ -6,7 +6,7 @@
  * (recipe title, or `overviewTitle`), then one row per variant. A row reads
  * like a menu line: the flour on the left (large, medium weight), a dotted
  * leader, the bread name in the accent colour. Below the line the variant's
- * description (`variants[].taste`) in an italic serif, muted.
+ * description (`variants[].taste`) in the body font, muted (round 9, block 61).
  *
  * Round 8, block 55: the bread name links to its recipe with exactly that
  * variant preselected (`?variante=<id>`, read by recipeControls). With a
@@ -189,9 +189,11 @@ const cards = await Promise.all(
     object-fit: cover;
   }
 
-  /* The frame already draws the edge. */
+  /* The frame already draws the edge; Rock Salt has one weight (no faux
+   * bold from the name's 500). */
   .overview-bread :global(.overview-bread__placeholder) {
     border: 0;
+    font-weight: 400;
   }
 
   @media (hover: hover) and (pointer: fine) {
