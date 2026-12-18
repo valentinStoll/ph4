@@ -11,7 +11,7 @@ variantAxes:
   - id: basis
     label: basis
     options:
-      - { id: mild, label: Hell, flours: "T65 + T55 oder 550" }
+      - { id: mild, label: Hell, flours: "T65, T55 oder 550 S-Fit" }
       - { id: herzhaft, label: Dunkel, flours: "1050" }
   - id: vollkorn
     label: vollkorn
@@ -25,7 +25,7 @@ variants:
     tested: true
     axes: { basis: herzhaft, vollkorn: weizen-dinkel }
     ingredients:  # incoming/rezept-varianten.md Variante 6 (= Basis, gebacken 14.12.)
-      - { amount: 285, unit: g, name: "Weizenmehl 1050 (oder T65)" }
+      - { amount: 285, unit: g, name: Weizenmehl 1050 }
       - { amount: 160, unit: g, name: Weizenvollkornmehl }
       - { amount: 130, unit: g, name: Dinkelvollkornmehl }
       - { amount: 400, unit: g, name: Wasser }
@@ -39,7 +39,7 @@ variants:
     axes: { basis: herzhaft, vollkorn: weizen }
     note: "5 g mehr Wasser als die Basis, weil Weizenvollkorn etwas mehr bindet als Dinkelvollkorn. 3–4 normale Faltrunden."
     ingredients:  # Variante 5
-      - { amount: 285, unit: g, name: Weizenmehl Type 1050 }
+      - { amount: 285, unit: g, name: Weizenmehl 1050 }
       - { amount: 290, unit: g, name: Weizenvollkornmehl }
       - { amount: 405, unit: g, name: Wasser }
       - { amount: 120, unit: g, name: Starter }
@@ -47,30 +47,30 @@ variants:
   - id: mild-weizen-dinkel
     label: Hell · Weizen + Dinkel
     taste: "Hellere Krume, weniger kräftige Kruste, die nussige Dinkelnote bleibt."
-    flours: "T65 + T55 (oder 550), Weizen- + Dinkelvollkorn"
+    flours: "T65, T55 oder 550 S-Fit, Weizen- + Dinkelvollkorn"
     tested: false
     axes: { basis: mild, vollkorn: weizen-dinkel }
     note: "10 g weniger Wasser als die Basis, weil T65 und T55 weniger binden als 1050. Weiterhin nur 3 sanfte Faltrunden wegen des Dinkels. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge."
     ingredients:  # Variante 4
-      - { amount: 175, unit: g, name: Weizenmehl T65 }
-      - { amount: 110, unit: g, name: Weizenmehl T55 }
+      # Round 6, block 35: one light flour row (was 175 g T65 + 110 g T55); TODO(valentin): Mengen bestätigen
+      - { amount: 285, unit: g, name: "Weizenmehl T65, T55 oder 550 S-Fit", unconfirmed: true }
       - { amount: 160, unit: g, name: Weizenvollkornmehl }
       - { amount: 130, unit: g, name: Dinkelvollkornmehl }
-      - { amount: 390, unit: g, name: Wasser }
+      - { amount: 390, unit: g, name: Wasser, unconfirmed: true }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
   - id: mild-weizen
     label: Hell · Weizen
     taste: "Hellere, lockerere Krume, milder und ohne die nussige Dinkelnote."
-    flours: "T65 + T55 (oder 550), Weizenvollkorn"
+    flours: "T65, T55 oder 550 S-Fit, Weizenvollkorn"
     tested: false
     axes: { basis: mild, vollkorn: weizen }
     note: "3–4 normale Faltrunden, ohne Dinkel reißt der Teig weniger. Stockgare und Backzeit wie die Basis. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge."
     ingredients:  # Variante 3
-      - { amount: 175, unit: g, name: Weizenmehl T65 }
-      - { amount: 110, unit: g, name: Weizenmehl T55 }
+      # Round 6, block 35: one light flour row (was 175 g T65 + 110 g T55); TODO(valentin): Mengen bestätigen
+      - { amount: 285, unit: g, name: "Weizenmehl T65, T55 oder 550 S-Fit", unconfirmed: true }
       - { amount: 290, unit: g, name: Weizenvollkornmehl }
-      - { amount: 395, unit: g, name: Wasser }
+      - { amount: 395, unit: g, name: Wasser, unconfirmed: true }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
 # Round 6, block 33: Valentin recommends this plan (it is also the default).

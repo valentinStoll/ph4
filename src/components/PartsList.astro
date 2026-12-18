@@ -171,6 +171,11 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
                 </td>
                 <td class="parts-list__name">
                   {ingredient.name}
+                  {ingredient.unconfirmed && (
+                    <span class="parts-list__todo" data-amount-todo>
+                      TODO(valentin): menge
+                    </span>
+                  )}
                   {isStarter(ingredient.name) && (
                     <>
                       {' '}

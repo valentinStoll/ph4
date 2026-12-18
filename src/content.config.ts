@@ -34,6 +34,9 @@ const ingredientSchema = z.object({
   name: z.string().min(1),
   // Round 5, block 14: a rough amount ("1 Handvoll") that scaling leaves alone.
   fixed: z.boolean().optional(),
+  // Round 6, block 35: amount not confirmed by Valentin yet; the Stückliste
+  // shows a "TODO(valentin): menge" marker next to the ingredient.
+  unconfirmed: z.boolean().optional(),
 });
 
 // Round 5: flour variants. `label` is the working title (easy to rename in

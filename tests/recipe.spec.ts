@@ -18,20 +18,20 @@ interface Ingredient {
   amount: number;
   unit: string;
   name: string;
+  /** Round 6, block 35: the Stückliste adds "TODO(valentin): menge". */
+  unconfirmed?: boolean;
 }
 
 /** Ingredients per variant id, read from the recipe frontmatter (flow-map lines). */
 function ingredientsByVariant(id: string): Map<string, Ingredient[]> {
   const source = readFileSync(`${RECIPES_DIR}/${id}.md`, 'utf8');
-  const block = source.slice(source.indexOf('\nvariants:'), source.indexOf('\nplans:'));
-  const variants = new Map<string, Ingredient[]>();
-  for (const chunk of block.split(/^\s+- id: /m).slice(1)) {
-    const ingredients = [
-      ...chunk.matchAll(/\{ amount: ([\d.]+), unit: (\w+), name: "?([^"}]+?)"? \}/g),
-    ].map((match) => ({ amount: Number(match[1]), unit: match[2], name: match[3] }));
-    variants.set(chunk.split(/\s/)[0], ingredients);
-  }
-  return variants;
+  const data = YAML.parse(source.split(/^---$/m)[1]);
+  return new Map(
+    data.variants.map((variant: { id: string; ingredients: Ingredient[] }) => [
+      variant.id,
+      variant.ingredients,
+    ]),
+  );
 }
 
 /** Expected display: grams rounded half up, German decimal comma otherwise. */
@@ -279,7 +279,13 @@ test('BR-05: flour toggle swaps the parts list and keeps the scale factor', asyn
   expect(await visibleAmounts(page)).toEqual(wholegrain.map((i) => expectedAmount(i, 1.5)));
   // Round 5, block 13: the starter row also carries the "ST-00 →" tag.
   await expect(partsRows(page).locator('.parts-list__name')).toHaveText(
-    wholegrain.map((i) => (i.name === 'Starter' ? /^Starter\s*ST-00\s*→$/ : i.name)),
+    wholegrain.map((i) =>
+      i.name === 'Starter'
+        ? /^Starter\s*ST-00\s*→$/
+        : i.unconfirmed
+          ? `${i.name}TODO(valentin): menge`
+          : i.name,
+    ),
   );
 
   await page.getByRole('button', { name: /^Hell/ }).click();

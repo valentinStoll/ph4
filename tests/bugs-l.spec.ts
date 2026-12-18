@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './fixtures';
 import { basePath, discoverRoutes } from '../scripts/serve-dist.mjs';

@@ -11,13 +11,14 @@ variants:
   - id: mild
     label: Mischbrot
     taste: "Hellere Kruste, im Geschmack kaum zu unterscheiden."
-    flours: 550 S-Fit
+    flours: "T65, T55 oder 550 S-Fit"
     tested: true
     note: "Geht auch mit 230 g Weizenmehl T65 und 230 g Weizenmehl T55, gleiche Wassermenge."
     ingredients:  # Variante 7
-      - { amount: 460, unit: g, name: Weizenmehl 550 S-Fit }
+      # Round 6, block 35: T65, T55 and 550 S-Fit count as one light flour; TODO(valentin): Mengen bestätigen
+      - { amount: 460, unit: g, name: "Weizenmehl T65, T55 oder 550 S-Fit", unconfirmed: true }
       - { amount: 115, unit: g, name: Roggenvollkornmehl }
-      - { amount: 390, unit: g, name: Wasser }
+      - { amount: 390, unit: g, name: Wasser, unconfirmed: true }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
   - id: herzhaft

@@ -972,3 +972,34 @@ test.describe('34. flour overview and flours as folding sections', () => {
     }
   });
 });
+
+test.describe('35. light flours as one entry', () => {
+  const lightRow = (page: Page) =>
+    page.locator('.recipe-aside .parts-list__table:not([hidden]) .parts-list__name').first();
+
+  test('BR-02 Hell, BR-03 Mischbrot and BR-05 list one light flour with a TODO', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name.startsWith('mobile'), 'the aside list is desktop only');
+    await open(page, 'rezepte/br-02-vollkornbrot/');
+    await expect(
+      page.locator('.recipe-toggles [data-axis="basis"][data-value="mild"]'),
+    ).toContainText('T65, T55 oder 550 S-Fit');
+    await page.locator('.recipe-toggles [data-axis="basis"][data-value="mild"]').click();
+    await expect(lightRow(page)).toHaveText(
+      /^Weizenmehl T65, T55 oder 550 S-Fit\s*TODO\(valentin\): menge$/,
+    );
+    await page.locator('.recipe-toggles [data-axis="basis"][data-value="herzhaft"]').click();
+    await expect(lightRow(page)).toHaveText('Weizenmehl 1050');
+
+    await open(page, 'rezepte/br-03-roggenmischbrot/');
+    await expect(lightRow(page)).toContainText('Weizenmehl T65, T55 oder 550 S-Fit');
+
+    await open(page, 'rezepte/br-05-sauerteig-toast/');
+    const names = await page
+      .locator('.recipe-aside .parts-list__table:not([hidden]) .parts-list__name')
+      .allTextContents();
+    expect(names.filter((name) => name.includes('550 S-Fit, T55 oder T65'))).toHaveLength(2);
+    expect(names.join(' ')).not.toMatch(/Weizenmehl T55\b/);
+  });
+});
