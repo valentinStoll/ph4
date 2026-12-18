@@ -4,7 +4,7 @@ Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. 
 
 ## Runde 6 (Blöcke 28 bis 40)
 
-Stand: 2026-12-18. Ein Commit pro Block auf `build/overnight`, nichts deployt, nichts gepusht.
+Stand: 2026-12-18. Ein Commit pro Block auf `build/overnight`, nichts deployt, nichts gepusht. Screenshots in `.shots/final/` (nicht im Repo), jeweils bei 1512 und 390 px Breite. Nach jedem Block liefen Build und die betroffenen Playwright-Suiten, nach den Blöcken 29, 33, 34, 35, 36, 37, 38 und 40 die ganze Suite (Ergebnis des letzten Laufs unten unter „Prüfungen“).
 
 ### Dringender Fix: verschwundene Rezepte
 
@@ -21,6 +21,77 @@ Stand: 2026-12-18. Ein Commit pro Block auf `build/overnight`, nichts deployt, n
 - `/rezepte/br-05-sauerteig-toast/`
 - `/rezepte/br-06-focaccia/`
 - `/rezepte/br-07-ciabatta/`
+
+### Was sich geändert hat, pro Block
+
+28. **Kleinkram.** 550 S-Fit steht jetzt unter Heimatsmühle, die Marke „S-Fit“ ist weg. FAQ „Wie wird das Brot fluffiger?“ sagt „findest du weiter oben“. Merkhilfe bleibt bei „bald backen“. `b34-flours-open-1512.jpg`, `-390.jpg` (Heimatsmühle mit 550 S-Fit)
+29. **Entwürfe und Baguette.** BR-01 bis BR-07 ohne `draft`, nirgends mehr „entwurf“ (Karten, Navigation, Rezeptseiten). BR-08 Baguette ist nicht veröffentlicht: keine Seite, nicht in der Navigation, nicht auf der Startseite, nicht in der Übersicht, kein PDF, nicht in der Sitemap. Die Datei bleibt im Repo. Einzige Erwähnung: deine Mehltabelle nennt bei T65 „Baguette“ als Verwendung. `b29-nav-1512.jpg`, `b29-nav-390.jpg`, `b29-home-rezepte-1512.jpg`, `-390.jpg`
+30. **Navigation.** „pH4“ führt zur Startseite und wird beim Überfahren blau (Akzentfarbe). Der Link „Start“ ist weg, „Starter“ steht zuerst. Hinweis: Das Kamera-Icon hatte im Code bisher **keinen** blauen Hover, es blieb schwarz. Ich habe beiden denselben Akzent-Hover gegeben, damit sie gleich aussehen. `b30-wordmark-hover-1512.jpg` (Hover gibt es nur mit Maus), `b29-nav-390.jpg`
+31. **Logo-Haptik (Testseite `/test/logo/`, nichts übernommen).** A wie jetzt, B weicher Schatten, C leichte Prägung (helle Kante oben links, dunkle unten rechts), D Papierkante (schmaler papierheller Rand plus kleiner Schatten). Alles dezent, kein 3D-Block. Vorschläge für weitere Stellen, auf der Seite mit Variante B gezeigt: (1) „pH4“ in der Navigationspille, (2) die großen Abschnittsüberschriften wie „Was ich gelernt habe“, (3) der schwarze Kopfbalken der Stückliste. `b31-test-logo-1512.jpg`, `b31-test-logo-390.jpg`
+32. **Startseite, Starter.** Die Zeile „1:1:1 · am tag vor dem backen, sonst alle 5–7 tage“ ist weg. Der Satz lautet „Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen *aktiven* Starter.“, „aktiven“ kursiv (der echte Kursivschnitt der Grundschrift, fett wäre nur künstlich verstärkt). `b32-home-starter-1512.jpg`, `-390.jpg`
+33. **Zeitangaben.** Die Rezeptkarten auf der Startseite zeigen nur noch Code und Namen. Die Gesamtzeiten auf den Rezeptseiten waren schon grob gerundet („ca. 24 h“, nirgends eine Spanne wie „23–25 h“). Sie passen zum Beispielzeitplan, gerechnet vom Füttern am Morgen bis der Laib aus dem Ofen kommt, und bleiben so. Der empfohlene Plan trägt im Umschalter die zweite Zeile „empfohlen“ und ist beim Öffnen gewählt: BR-01 bis BR-04 „Über Nacht“, BR-05 „An einem Tag“. Die andere Option bleibt wählbar. **Focaccia und Ciabatta unverändert:** beide öffnen mit „Über Nacht“ (erster Plan), ohne Markierung. Gesamtzeiten Focaccia ca. 24 h (über Nacht) / ca. 10 h (an einem Tag), Ciabatta ca. 27 h / ca. 10 h. `b33-home-rezepte-1512.jpg`, `-390.jpg`, `b33-br-05-plan-1512.jpg`, `-390.jpg`, `b33-br-01-hero-1512.jpg`, `-390.jpg`
+34. **„Welches Mehl ergibt welches Brot?“ und „Mehle“.** Beide sind eigene Sections mit einer großen Überschrift wie „Was ich gelernt habe“ und klappen wie die FAQ auf (zu beim Laden, „+“ dreht sich). Der Link von den Rezeptseiten öffnet die Übersicht. Der schwarze Titelbalken über den Tabellen ist weg, weil sein Titel jetzt die Überschrift ist. Zeilen, Spalten und Linien sind unverändert. „Basis“ ist aus der Übersicht entfernt: Die Spalte heißt „geschmack“ (wie schon das Label auf dem Handy), bei der ersten Variante bleibt die Zelle leer. „noch nicht gebacken“ tragen nur noch Pain de Campagne, Hell · Weizen + Dinkel, Hell · Weizen und alle Toast-Varianten (T55). Das steht jetzt in den Daten und gilt deshalb auch auf den Rezeptseiten. Das Bild-Icon mit Krumenfoto ist eingebaut (Mechanismus wie beim Kamera-Icon), erscheint aber erst, wenn eine Variante ein `crumbPhoto` hat. Vorschau mit Beispielfoto auf `/test/crumb-photo/`. `b34-overview-closed-*.jpg`, `b34-overview-open-*.jpg`, `b34-flours-closed-*.jpg`, `b34-flours-open-*.jpg`, `b34-crumb-icon-hover-1512.jpg`, `-390.jpg`
+35. **Mehle vereinfacht.** Ein Eintrag für die hellen Mehle: Vollkornbrot Hell „Weizenmehl T65, T55 oder 550 S-Fit“ (vorher zwei Zeilen T65 + T55), Dunkel „Weizenmehl 1050“. Roggenmischbrot (Mischbrot) „Weizenmehl T65, T55 oder 550 S-Fit“. Toast „Weizenmehl 550 S-Fit, T55 oder T65“ (Kochstück und Teig). Die geänderten Mehl- und Flüssigkeitsmengen tragen in der Stückliste „TODO(valentin): menge“. `b35-br-02-hell-stueckliste-*.jpg`, `b35-br-03-stueckliste-*.jpg`, `b35-br-05-stueckliste-*.jpg`
+36. **Variantenhinweise.** Jede Variante hat eine Hinweiszeile, auch die erste. Ohne eigenen Hinweis steht „TODO(valentin): hinweis zu dieser variante“ (BR-01 Pain de Campagne, BR-02 Dunkel · Weizen + Dinkel, BR-05 Hell). Die vorhandenen Texte sind unverändert. `b36-br-01-hinweis-*.jpg`, `b36-br-05-hinweis-*.jpg`
+37. **Mengenauswahl.** Im Kopf der Stückliste (Seite, Handy-Sheet, PDF) steht bei den Laib-Broten BR-01 bis BR-04: 0,5× „kleiner laib“, 1× „1 laib“, 1,5× „großer laib“, 2× „2 laibe“ (klein geschrieben wie das bisherige „1 laib“). Die Knöpfe darunter bleiben „0,5× / 1× / 1,5× / 2×“. **Unverändert:** Toast „1 toastbrot“, sonst „0,5× menge“, „1,5× menge“, „2× menge“. Focaccia „1 blech“, sonst „N× menge“. Ciabatta „4 ciabatta“, sonst „N× menge“. `b37-br-01-grosser-laib-*.jpg`, `b37-br-05-faktor-*.jpg`
+38. **Link „welches mehl ergibt welches brot?“** Auf BR-01, 02, 03 und 05 steht er jetzt gleich: eigene Zeile, links, direkt unter den Umschaltern (wie beim Vollkornbrot). Damit Stückliste und Arbeitsplan bei 1280×800 trotz der neuen Zeilen noch im ersten Bildschirm beginnen, sind die Abstände unter den Umschaltern etwas enger. `b38-br-01-weizenbrot-link-*.jpg`, `b38-br-02-vollkornbrot-link-*.jpg`, `b38-br-03-roggenmischbrot-link-*.jpg`, `b38-br-05-sauerteig-toast-link-*.jpg`
+39. **Starter-Seite.** Merkhilfe „1:5:5“ ohne „(abends)“. Das Schriftfeld war kaputt, weil das Raster mit Feldpaaren rechnet: Unter „objekt STARTER“ gab es nur „blatt“, daneben eine leere Zelle mit einem Trennstrich ins Leere. Ein einzelnes letztes Feld geht jetzt über die ganze Breite. Bildunterschrift am Glas im Wortlaut „So sieht mein aktiver Starter vor dem Backen aus (hier als Weizenvollkorn-Starter).“ Die Bildleiste setzt alle Unterschriften klein, darum steht sie auf der Seite in Kleinbuchstaben. Vorher/nachher: `b39-schriftfeld-vorher-1512.jpg`, `b39-schriftfeld-nachher-1512.jpg` (auf dem Handy zeigt das Schriftfeld nur „blatt“, `-390.jpg`), außerdem `b39-merkhilfe-*.jpg`, `b39-glas-unterschrift-*.jpg`
+40. **Fehler.** Siehe die beiden Abschnitte unten. `b40-br-01-krume-1512.jpg` (auf dem Handy zeigt die Rezeptseite kein Krumenfoto, wie bisher)
+
+### Block 35: bisherige Mengen je Mehl
+
+Die Mengen sind nicht geändert, nur die hellen Mehle zusammengefasst. Bitte bestätigen, vor allem das Wasser.
+
+| Rezept · Variante | Mehl vorher | Mehl jetzt | Wasser / Flüssigkeit |
+| --- | --- | --- | --- |
+| BR-02 Dunkel · Weizen + Dinkel | 285 g 1050 (oder T65), 160 g Weizenvollkorn, 130 g Dinkelvollkorn | 285 g 1050, Rest gleich | 400 g Wasser |
+| BR-02 Dunkel · Weizen | 285 g 1050, 290 g Weizenvollkorn | gleich | 405 g Wasser |
+| BR-02 Hell · Weizen + Dinkel | 175 g T65 + 110 g T55, 160 g Weizenvollkorn, 130 g Dinkelvollkorn | 285 g T65, T55 oder 550 S-Fit, Rest gleich | 390 g Wasser (TODO) |
+| BR-02 Hell · Weizen | 175 g T65 + 110 g T55, 290 g Weizenvollkorn | 285 g T65, T55 oder 550 S-Fit, Rest gleich | 395 g Wasser (TODO) |
+| BR-03 Mischbrot | 460 g 550 S-Fit (Hinweis: oder 230 g T65 + 230 g T55), 115 g Roggenvollkorn | 460 g T65, T55 oder 550 S-Fit | 390 g Wasser (TODO) |
+| BR-03 Bauernbrot | 460 g 1050, 115 g Roggenvollkorn | gleich | 400 g Wasser |
+| BR-05 Hell | 25 g T55 (Kochstück), 415 g T55 | 25 g + 415 g 550 S-Fit, T55 oder T65 | 125 g Haferdrink im Kochstück, 125 g im Teig (TODO) |
+| BR-05 Dinkelvollkorn | 25 g T55 (Kochstück), 265 g T55, 150 g Dinkelvollkorn | 25 g + 265 g 550 S-Fit, T55 oder T65 | 125 g + 140 g Haferdrink (TODO) |
+| BR-05 Weizenvollkorn | 25 g T55 (Kochstück), 265 g T55, 150 g Weizenvollkorn | 25 g + 265 g 550 S-Fit, T55 oder T65 | 125 g + 140 g Haferdrink (TODO) |
+
+In deinen Varianten-Hinweisen steht schon: BR-02 Hell „Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge“, BR-01 Weißbrot „5 g mehr Wasser … weil das 550 S-Fit etwas mehr Ballaststoffe hat“. Die Hinweistexte habe ich nicht geändert (Block 36).
+
+### Block 40: Mühlen-Video
+
+**Ursache.** Die Videodateien gibt es nicht. Das Popup sucht beim Build nach drei Dateien und zeigt ohne sie „video folgt“. Der Ordner `public/media/` existiert gar nicht. In der Sandbox gibt es kein ffmpeg, deshalb konnte ich sie in Runde 5 nicht erzeugen. Die Befehle stehen seitdem in `progress.md`. Fehlende Dateien, die nur du lokal mit ffmpeg erzeugen kannst (Quelle `incoming/ScreenRecording_09-27-2026 19-31-08_1.mov`):
+
+- `public/media/muehle-windotter.mp4`
+- `public/media/muehle-windotter.webm`
+- `public/media/muehle-windotter-poster.jpg`
+
+```sh
+mkdir -p public/media
+IN="incoming/ScreenRecording_09-27-2026 19-31-08_1.mov"
+BOOM="scale=336:-2,fps=30,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1"
+ffmpeg -i "$IN" -an -filter_complex "$BOOM" -c:v libx264 -profile:v high -crf 27 -pix_fmt yuv420p -movflags +faststart public/media/muehle-windotter.mp4
+ffmpeg -i "$IN" -an -filter_complex "$BOOM" -c:v libvpx-vp9 -b:v 0 -crf 38 -row-mt 1 public/media/muehle-windotter.webm
+ffmpeg -i "$IN" -frames:v 1 -vf "scale=336:-2" -y public/media/muehle-windotter-poster.jpg
+npm run build
+```
+
+Danach die drei Dateien committen. Zusätzlich geändert: Das Popup bietet jetzt zuerst MP4 (H.264) an, dann WebM. Safari nimmt die erste Quelle, die es abspielen zu können glaubt, und ältere iPhones scheitern an VP9.
+
+### Block 40: Krumenfoto Weizenbrot
+
+Neu aus `IMG_1226` geschnitten, nur 2 % Rand je Seite. Scheibe und angeschnittener Laib sind ganz zu sehen, im Hochformat 1200×1600. Ein Hochformat-Rahmen hätte die mitlaufende Seitenspalte höher als den Bildschirm gemacht, „Was ich gelernt habe“ wäre beim Scrollen nicht mehr erreichbar gewesen. Darum bleibt der Rahmen 4:3, und das Foto sitzt ganz darin, mit Papier links und rechts. Der Look (`tools/photo_look.py`) fehlt weiterhin, der Befehl in `progress.md` gilt unverändert, der neue Ausschnitt liegt in `.shots/media/crops/weizenbrot-krume.jpg`.
+
+### Fragen an dich (Runde 6)
+
+1. **Toast „Hell“:** Nach deiner Regel („alle Varianten mit T65 oder T55“) ist auch der Hell-Toast als „noch nicht gebacken“ markiert, obwohl er bisher als dein gebackenes Grundrezept galt. So lassen oder bei Hell entfernen?
+2. **Block 35:** Passen die Mengen in der Tabelle oben für alle drei hellen Mehle gleich, vor allem das Wasser? Bis dahin steht „TODO(valentin): menge“ an den Zeilen.
+3. **Block 30:** Das Kamera-Icon hatte keinen blauen Hover. Ist der neue Akzent-Hover an „pH4“ und am Kamera-Icon das, was du meintest?
+4. **Block 37:** Sollen auch die Faktor-Knöpfe („0,5×“ usw.) die Namen tragen, oder nur der Kopf der Stückliste?
+5. **Block 39:** Die Bildunterschrift erscheint klein geschrieben wie alle Bildunterschriften. Soll sie ausnahmsweise mit Großbuchstaben stehen?
+6. **Block 31:** Welche Logo-Variante (B, C, D oder keine), und an welchen der drei weiteren Stellen?
+
+### Prüfungen
+
+Letzter Stand nach Block 40: `npm run build` ohne Fehler und ohne „does not fit“, `npm run check` 0 Fehler, 0 Warnungen, 0 Hinweise, `npm run test:content` 4 von 4 bestanden (der Fall „veröffentlicht ohne Fotos“ ist entfallen, weil veröffentlichte Rezepte jetzt „foto folgt“ zeigen dürfen), volle Playwright-Suite 2491 bestanden, 0 fehlgeschlagen. Der Build enthält genau die sieben Rezeptseiten BR-01 bis BR-07.
 
 ## Runde 5 (Blöcke 1 bis 27)
 
