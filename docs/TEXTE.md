@@ -45,7 +45,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Fußzeile · Link 2 · Footer.astro | github | fertig |
 | Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Mehle · Mühlen-Video, Platzhalter ohne Datei · OriginVideo.astro | video folgt | fertig |
-| Rezept · Link neben dem Mehl-Umschalter · RecipeToggles.astro | welches mehl ergibt welches brot? | fertig |
+| Rezept · Link rechtsbündig unter dem letzten Mehl-Kasten · RecipeToggles.astro | welches mehl ergibt welches brot? → | fertig |
 | Rezept-Foto · Hinweis bei Mehl-Varianten ohne eigenes Foto · rezepte/[slug].astro | foto folgt | fertig |
 | Fragen · Markierung · Tag.astro (Inhalt aus den Fragen) | ging schief | fertig |
 | Fragen · Markierung · Tag.astro (Inhalt aus den Fragen) | abkürzung | fertig |

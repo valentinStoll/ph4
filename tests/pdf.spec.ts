@@ -446,9 +446,7 @@ test('recipe page: PDF links follow plan and amount', async ({ page }, testInfo)
   };
   await expectFile(`${slug}.pdf`);
 
-  await page
-    .locator(`.plan-toggle [data-recipe-option="plan"][data-value="${otherPlan}"]`)
-    .click();
+  await page.locator(`.plan-toggle [data-recipe-option="plan"][data-value="${otherPlan}"]`).click();
   await expectFile(`${pdfSheetName(slug, otherPlan, 1, defaultPlan)}.pdf`);
 
   await page.locator('.recipe-aside [data-scale-toggle]').click();
