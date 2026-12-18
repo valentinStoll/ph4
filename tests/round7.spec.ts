@@ -276,6 +276,8 @@ test.describe('Answer 6. logo emboss', () => {
 test.describe('45. Weizenbrot crumb photo square', () => {
   test('fills a square frame without paper margins', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name.startsWith('mobile'), 'the crumb photo is desktop only');
+    // Tall enough for the full-width photo (round 7 answers: on laptops it shrinks).
+    await page.setViewportSize({ width: 1512, height: 1400 });
     await open(page, 'rezepte/br-01-weizenbrot/');
     // Round 7, block 47 and answers: the photo belongs to Landbrot, preselected.
     await expect(
@@ -581,6 +583,44 @@ test.describe('Answers round 7', () => {
     await expect(page.locator('[data-axis="vollkorn"][aria-pressed="true"]')).toContainText(
       'Weizen + Dinkel',
     );
+  });
+
+  test('BR-01 aside fits laptop screens, the crumb photo stays square', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name.startsWith('mobile'), 'the sticky aside is desktop only');
+    for (const viewport of [
+      { width: 1280, height: 800 },
+      { width: 1512, height: 982 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await open(page, 'rezepte/br-01-weizenbrot/');
+      for (const variant of ['Landbrot', 'Pain de Campagne', 'Weißbrot']) {
+        await page
+          .locator('.recipe-toggles [data-recipe-option="variant"]')
+          .filter({ hasText: variant })
+          .click();
+        const aside = page.locator('.recipe-aside');
+        const asideHeight = await aside.evaluate((el) => el.getBoundingClientRect().height);
+        expect(asideHeight + 24, `${variant} at ${viewport.width}`).toBeLessThanOrEqual(
+          viewport.height,
+        );
+        // Every box is whole: none ends below the aside.
+        const overflow = await aside.evaluate((el) => {
+          const bottom = el.getBoundingClientRect().bottom;
+          return Math.max(
+            ...[...el.children]
+              .filter((child) => (child as HTMLElement).offsetParent)
+              .map((child) => child.getBoundingClientRect().bottom - bottom),
+          );
+        });
+        expect(overflow).toBeLessThanOrEqual(0.5);
+        const photo = page.locator('.recipe-aside__crumb:visible .detail-photo__img');
+        const box = (await photo.boundingBox())!;
+        expect(Math.abs(box.width - box.height)).toBeLessThanOrEqual(1);
+        expect(box.width).toBeGreaterThan(40);
+      }
+    }
   });
 
   test('basket line at 1× names both baskets and keeps the sizes whole', async ({

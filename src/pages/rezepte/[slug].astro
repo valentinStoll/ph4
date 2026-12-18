@@ -71,6 +71,10 @@ const crumbFrames = (
   const square = src !== undefined && src.width === src.height;
   return { variant, src, square };
 });
+// Round 7 answers: with a square crumb photo every crumb frame of the recipe is
+// square, and the aside must fit a laptop screen (1280×800, 1512×982): the
+// square photo shrinks (stays square) until the sticky aside fits.
+const squareCrumbs = crumbFrames.some((frame) => frame.square);
 const slug = entry.id;
 const defaultVariant = getDefaultVariant(recipe);
 const defaultPlan = recipe.plans[0];
@@ -202,7 +206,10 @@ const pdfLinkData = {
     )}
 
     <div class="recipe-body">
-      <aside class="recipe-aside" aria-label="Stückliste und Schriftfeld">
+      <aside
+        class:list={['recipe-aside', squareCrumbs && 'recipe-aside--fit']}
+        aria-label="Stückliste und Schriftfeld"
+      >
         <PartsList
           variants={recipe.variants}
           activeVariant={defaultVariant.id}
@@ -234,7 +241,7 @@ const pdfLinkData = {
         {crumbFrames.map((frame) => (
           <DetailPhoto
             src={frame.src}
-            ratio={frame.square ? '1 / 1' : '4 / 3'}
+            ratio={squareCrumbs ? '1 / 1' : '4 / 3'}
             fit={frame.square ? 'cover' : 'contain'}
             pending={photosPending}
             alt={`Anschnitt von ${recipe.title}`}
@@ -419,6 +426,43 @@ const pdfLinkData = {
     margin-top: 8px;
   }
 
+  /* Round 7 answers: an aside with a square crumb photo fits the screen below
+   * its sticky top (24px above, 24px below). Only the photo gives way: it
+   * stays square, centred on the frame's paper; frame and caption bar keep
+   * the column width. */
+  .recipe-aside--fit {
+    container-type: inline-size;
+    max-height: calc(100dvh - 48px);
+  }
+
+  .recipe-aside--fit > :global(*) {
+    flex-shrink: 0;
+  }
+
+  /* Photo row: at most a square as wide as the frame (100cqw minus its 2px
+   * borders), less when the aside runs out of height. */
+  .recipe-aside--fit > :global(.recipe-aside__crumb) {
+    display: grid;
+    grid-template-rows: minmax(0, calc(100cqw - 2 * var(--rule))) auto;
+    flex-shrink: 1;
+    min-height: 0;
+  }
+
+  .recipe-aside--fit :global(.recipe-aside__crumb > picture) {
+    display: flex;
+    justify-content: center;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .recipe-aside--fit :global(.recipe-aside__crumb .detail-photo__img) {
+    justify-self: center;
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
   .recipe-pdf__img {
     display: block;
   }
@@ -513,6 +557,10 @@ const pdfLinkData = {
     .recipe-aside {
       position: static;
       gap: 0;
+    }
+
+    .recipe-aside--fit {
+      max-height: none;
     }
 
     .recipe-aside :global(.recipe-aside__title-block) {
