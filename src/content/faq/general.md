@@ -121,11 +121,6 @@ entries:
     question: "Der Laib reißt seitlich auf statt nach oben."
     answer: "Wahrscheinlich lag der Schnitt zu tief an der Flanke. Er gehört auf die Oberseite, 2–3 cm seitlich der Mitte, etwa 1 cm tief, im flachen Winkel von rund 30°, ohne abzusetzen."
   - topic: Backen & Aufbewahren
-    tag: abkürzung
-    # from BR-01 (draft)
-    question: "Der Teig lässt sich warm schlecht einschneiden."
-    answer: "Den Gärkorb vor dem Einschneiden 20–30 min in den Kühlschrank oder das Gefrierfach stellen."
-  - topic: Backen & Aufbewahren
     tag: ging schief
     # from BR-03 (draft)
     question: "Die Kruste am Ausbund wird fast schwarz."
