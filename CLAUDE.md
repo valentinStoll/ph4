@@ -19,6 +19,10 @@ pH4 is Valentin's personal sourdough recipe site: a reference book of his own te
 - **Git:** one commit per task, message `feat(task-X.Y): …`. Never force-push. Work on branch `build/overnight`.
 - **Safety:** do not publish, deploy, or push to `main`. Do not delete files outside the repo. Do not add paid services or trackers.
 
+## Photos
+- At the start of every session, check `incoming/fotos/`: if it holds photos without an edited version in `src/assets/photos/` (same name, `.jpg`, not older than the source), tell Valentin to run `npm run fotos`.
+- Never edit photos yourself (no crop, no resize, no colour look, no conversion); `npm run fotos` is Valentin's step.
+
 ## Naming
 Use clear English names (`RecipeLayout`, `PartsList`, `ScheduleBar`, `MorphNav`, `StarterJar`). Avoid vague names like `data`, `item2`, `helper`. Flag bad names in review.
 

@@ -12,3 +12,9 @@ blob-report/
 
 # Local Python environment for tools/photo_look.py (Valentin, round 8 answers)
 .venv/
+
+# Valentin's inbox (round 11, block 66): only the empty photo inbox is tracked.
+incoming/*
+!incoming/fotos/
+incoming/fotos/*
+!incoming/fotos/.gitkeep

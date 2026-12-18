@@ -9,6 +9,16 @@ Personal sourdough recipe site (Astro, static output). Content is German, code i
     npm run build    # astro build + recipe PDFs + icons/OG images
     npm run check
 
+## Fotos
+
+Valentin's own photos reach the site through `incoming/fotos/` (macOS only, needs `sips`):
+
+1. **Crop** the photo yourself. Nothing crops it later; the frame on the page takes the photo's ratio.
+2. **Put it into `incoming/fotos/`**, named like its target on the site, HEIC or JPG: `valentin.HEIC`, `weizenbrot-krume.jpg`.
+3. **Run `npm run fotos`**. It converts HEIC to JPG with `sips`, turns the photo upright (camera rotation tag), applies `tools/photo_look.py` (width 1600, strength 0.6) and writes `src/assets/photos/<name>.jpg`. Only photos whose edited version is missing or older are processed; at the end it lists what it did.
+
+Once, before the first run: `python3 -m venv .venv && .venv/bin/pip install numpy pillow`.
+
 ## Deploy to GitHub Pages (manual)
 
 The workflow `.github/workflows/deploy.yml` runs only via `workflow_dispatch`; nothing deploys automatically.
