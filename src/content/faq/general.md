@@ -83,11 +83,6 @@ entries:
     answer: "Zu wenig Spannung beim Formen. Der Laib läuft dann im Topf in die Breite, statt nach oben zu gehen. Deshalb forme ich ihn erst vor, lasse ihn kurz ruhen und forme ihn dann richtig straff."
   # Moved from the recipe pages (round 5, block 10): draft until Valentin confirms.
   - topic: Teig & Gare
-    tag: ging schief
-    # from BR-04 (draft)
-    question: "Die Stockgare lief 12–16 Stunden."
-    answer: "Bei Raumtemperatur reichen 4–6 h. Läuft sie viel länger, wird das Glutengerüst schwach und der Teig hält seine Form nicht mehr."
-  - topic: Teig & Gare
     tag: abkürzung
     # from BR-04 (draft)
     question: "Wohin mit den Saaten?"
