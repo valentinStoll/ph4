@@ -346,7 +346,8 @@ test.describe('55. bread names link to their variant', () => {
 
   test('no camera icons; every bread name is a variant link', async ({ page }) => {
     const overview = await openOverview(page);
-    await expect(overview.locator('svg, button')).toHaveCount(0);
+    // Round 9, block 60: the photo symbol after each name is the only svg.
+    await expect(overview.locator('button, svg:not([data-overview-photo-icon])')).toHaveCount(0);
     const rows = overview.locator('[data-overview-row]');
     const links = overview.locator('a[data-overview-bread]');
     await expect(links).toHaveCount(await rows.count());

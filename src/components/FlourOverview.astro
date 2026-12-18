@@ -15,6 +15,10 @@
  * "foto folgt" area when it has none; the same on every row. Touch gets the
  * link only. Pure CSS: the lazy image loads only once the popup is shown.
  *
+ * Round 9, block 60: a small, quiet photo symbol (a frame with a hill and a
+ * sun; no camera, no video) in the accent colour after every bread name marks
+ * the photo; hovering the name or the symbol shows it. Not on touch.
+ *
  * Layout and styles: src/styles/menu-card.css (shared with "Mehle").
  */
 import { getImage } from 'astro:assets';
@@ -99,6 +103,17 @@ const cards = await Promise.all(
                   <a class="overview-bread__link" href={row.href} data-overview-bread>
                     {row.bread}
                   </a>
+                  {/* Round 9, block 60: shows that a photo lies behind the name. */}
+                  <svg
+                    class="overview-bread__icon"
+                    viewBox="0 0 14 12"
+                    aria-hidden="true"
+                    data-overview-photo-icon
+                  >
+                    <rect x="0.75" y="0.75" width="12.5" height="10.5" />
+                    <path d="M0.75 9 L4.75 5 L8 8.25 L9.75 6.5 L13.25 10" />
+                    <circle cx="9.75" cy="3.75" r="1.1" />
+                  </svg>
                   <span class="overview-bread__photo" aria-hidden="true" data-overview-photo>
                     {row.crumb ? (
                       <img
@@ -135,6 +150,23 @@ const cards = await Promise.all(
     text-decoration: none;
   }
 
+  .overview-bread__icon {
+    display: none;
+    width: 13px;
+    height: 11px;
+    margin-left: 6px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+    vertical-align: -1px;
+  }
+
+  .overview-bread__icon circle {
+    fill: currentColor;
+    stroke: none;
+  }
+
   /* Framed popup under the name, right-aligned (Stückliste frame: 2px ink).
    * Only with a fine pointer; touch gets the link alone. */
   .overview-bread__photo {
@@ -163,6 +195,10 @@ const cards = await Promise.all(
   }
 
   @media (hover: hover) and (pointer: fine) {
+    .overview-bread__icon {
+      display: inline-block;
+    }
+
     .overview-bread__link:hover {
       text-decoration: underline;
       text-underline-offset: 3px;
