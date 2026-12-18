@@ -57,6 +57,7 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 - [x] 44. Overview layout as incoming/referenz-mehl-brot.html: one card per recipe, stacked full width, rows inside (flour, dotted leader, bread, camera), card radius 20px, padding 8px, row radius = 20 − 8 − 1; side-by-side screenshot with the reference.
 - [x] 45. BR-01 crumb photo cropped square (new file `weizenbrot-krume-quadrat.jpg`, 1150 × 1150 from the 1200 × 1600 shot, original kept); a square crumb gets a square frame and fills it (cover), other crumbs keep the 4:3 frame. Desktop only (the crumb frame is hidden on mobile). Sticky-aside test track lengthened (aside 1071px at 1512).
 - [x] 46. Mill video large (clamp 240–320px wide, 2px ink frame) right of the Molen de Windotter rows on desktop (table leaves a column free), under its rows on mobile; no popup, no trigger at the brand name. Poster `muehle-windotter-poster.jpg` (640 × 844) taken from a frame of Valentin's mp4 with Chromium (no ffmpeg). Without files: a calm "video folgt" area in the video ratio.
+- [x] 48. Mill video MP4 only (WebM source and the WebM ffmpeg line removed); the crumb video (IMG_1234) is off the site: CrumbVideo.astro and /test/crumb-video/ deleted (the older progress notes about it are history). public/media/ is not ignored and is committed (mp4 + poster).
 
 Assumptions (round 7):
 - 46/48: "Autoplay" respects prefers-reduced-motion (CLAUDE.md): then the poster stays and a tap plays the loop once. The video loads and plays only near the viewport and pauses outside it.
@@ -131,10 +132,9 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
   IN="incoming/ScreenRecording_09-27-2026 19-31-08_1.mov"
   BOOM="scale=336:-2,fps=30,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1"
   ffmpeg -i "$IN" -an -filter_complex "$BOOM" -c:v libx264 -profile:v high -crf 27 -pix_fmt yuv420p -movflags +faststart public/media/muehle-windotter.mp4
-  ffmpeg -i "$IN" -an -filter_complex "$BOOM" -c:v libvpx-vp9 -b:v 0 -crf 38 -row-mt 1 public/media/muehle-windotter.webm
   ffmpeg -i "$IN" -frames:v 1 -vf "scale=336:-2" -y public/media/muehle-windotter-poster.jpg
   ```
-  Then `npm run build`; the popup picks the files up automatically (OriginVideo.astro).
+  Then `npm run build`; the popup picks the files up automatically (OriginVideo.astro). (Round 7, block 48: Valentin supplied the mp4; MP4 only, no WebM; the popup became an inline video, block 46.)
 - [x] 7. Design: home wordmark with a barely visible white worn-print texture clipped to the letters (public/assets/wear-fine.png from scripts/make-wear-texture.mjs); /test/texture/ shows A flat (live) · B fein · C kräftig on the starter CTA, a pressed toggle and a still frame of the page wipe; nothing applied until Valentin picks. Shots .shots/final/b7-home-*.jpg, b7-test-texture-*.jpg.
 - [x] 8. Leftovers: sheet lines are never cut at a comma (B-092 rule, tests/bugs-j.spec.ts); checked every step against its sheet line, restored the scoring depth "1 cm" in the bake lines (BR-01…BR-04) and "ca. 4 h ab starter" in the baguette Stockgare; new test: every °C, cm and lid time of a step is on its sheet line (tests/round5.spec.ts). tools/photo_look.py was already committed (711ab36).
 - [x] 9. Home structure: intro = wordmark + lead + loaf, no button; "Erst der Starter" right after it with Valentin's sentence, jar with stage rows and the only starter button "So füttere ich ihn" (same block on mobile, order heading, sentence, jar, rows, button; the ink box is gone); then Rezepte, Mehl-Übersicht, FAQ, "Über pH4" with the second paragraph. Loaf note "damit dein brot genauso aufgeht". Jar: note removed, mono scale labels "start" (at the = band) and "×2" (twice the fed level) on home and /starter/. Shots .shots/final/b9-*.

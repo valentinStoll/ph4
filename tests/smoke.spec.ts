@@ -69,15 +69,21 @@ test.describe('built CSS stays flat', () => {
       .map((file) => readFileSync(file, 'utf8'))
       .join('\n');
     expect(css).not.toMatch(/(box|text)-shadow\s*:\s*(?!none)/);
-    expect(css).not.toMatch(/drop-shadow\(/);
+    // Round 7: the only drop-shadow is the logo emboss (Valentin's variant C)
+    // on the home wordmark, plus the variants on the /test/logo/ page.
+    const shadowSelectors = [...css.matchAll(/([^{}]+)\{[^{}]*drop-shadow\(/g)].map((m) => m[1]);
+    for (const selector of shadowSelectors)
+      expect(selector).toMatch(/home-wordmark|lift--|place--/);
   });
 
-  test('border-radius only for the circle annotation (50%)', () => {
+  test('border-radius only as 50 % (circle) or from CSS variables', () => {
     const css = cssFiles('dist')
       .map((file) => readFileSync(file, 'utf8'))
       .join('\n');
+    // Round 7, block 42: radii are concentric and set through variables,
+    // never as fixed values.
     const radii = [...css.matchAll(/border-radius\s*:\s*([^;}]+)/g)].map((m) => m[1].trim());
-    for (const radius of radii) expect(radius).toMatch(/^(0|50%|none)$/);
+    for (const radius of radii) expect(radius).toMatch(/^(0|50%|none|.*var\(--.*)$/);
   });
 });
 

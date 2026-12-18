@@ -73,5 +73,5 @@ rules:
   - "Mehr Ballaststoffe heißt mehr Wasser im Teig und eine schnellere Gärung, deshalb gebe ich je nach Mehl ein paar Gramm Wasser mehr dazu."
   - "Vollkorn lagere ich kühl und verbrauche es innerhalb von 1 bis 3 Monaten."
 # Round 5: loop video of the mill (`video`, a media stem): files in
-# public/media/<stem>.webm|.mp4 and <stem>-poster.jpg (ffmpeg commands in
-# progress.md). Missing files = framed "video folgt" placeholder.
+# public/media/<stem>.mp4 (MP4 only, round 7 block 48) and <stem>-poster.jpg.
+# Missing files = framed "video folgt" placeholder.
