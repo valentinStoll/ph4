@@ -8,6 +8,15 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - **No push to GitHub until the site is finished.** Until Valentin says the site is done, nothing is pushed (no branch, no `main`).
 - **Disk rule (round 12):** after every round keep only the current and the previous round's screenshots in `.shots/`; delete older ones (and `test-results/`).
 
+## Review round with 6 agents (2026-12-18, branch review/agenten)
+
+- Backup tag `sicherung-2026-12-18` (9b3085a) on the end of round 12; build/overnight frozen since.
+- Phase 1 reviews (docs/review/1-3), phase 2 plan (4-plan.md: 15 umsetzen, 39 fragen, 13 verworfen), phase 3: P-01…P-14 committed one by one and all passed the check (6-pruefung.md); P-15 not done (Saatenbrot night sheets would not fit A4). Nothing reverted.
+- FAQ: Claude Code drafts 15, 16, 18, 25, 26, 28 and the topic "Mehl" removed, 24 rewritten from Valentin's note (draft); no Valentin FAQ text changed.
+- Recipe pages keep variant/plan/amount in the URL (`?variante=&plan=&menge=`; defaults omitted).
+- Checks: build clean, check 0/0/0, test:content 4/4, prettier clean, full Playwright 2937 passed, 0 failed, 891 skipped.
+- Result and all open questions for Valentin (F-01…F-41): docs/review/5-ergebnis.md.
+
 ## Phase 0
 - [x] 0.1 Scaffold
 - [x] 0.2 Assets and fonts
