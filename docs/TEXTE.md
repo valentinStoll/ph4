@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1403 Texte**, davon **380 fertig**, **995 Entwurf**, **28 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1400 Texte**, davon **380 fertig**, **995 Entwurf**, **25 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -102,7 +102,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-199 Texte: 115 fertig, 81 Entwurf, 3 TODO(valentin).
+196 Texte: 115 fertig, 81 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -185,14 +185,11 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Mehle · flours.yaml › groups[1].flours[3] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Dinkelvollkorn / 12 g Eiweiß | fertig |
 | Mehle · flours.yaml › groups[1].flours[3].description | Empfindliches Gluten, sanft falten. Bis ca. 30 % im Brot. | fertig |
 | Mehle · flours.yaml › groups[2].heading (Karte) | LUNA E TERRA | fertig |
-| Mehle · flours.yaml › groups[2].flours[0] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenmehl | fertig |
-| Mehle · flours.yaml › groups[2].flours[0].protein | TODO(valentin): eiweiß | TODO(valentin) |
+| Mehle · flours.yaml › groups[2].flours[0] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenmehl / 10,6 g Eiweiß | fertig |
 | Mehle · flours.yaml › groups[2].flours[0].description | Type unbekannt. Für helle Brote, gemischt mit stärkerem Mehl. | fertig |
-| Mehle · flours.yaml › groups[2].flours[1] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenvollkorn | fertig |
-| Mehle · flours.yaml › groups[2].flours[1].protein | TODO(valentin): eiweiß | TODO(valentin) |
+| Mehle · flours.yaml › groups[2].flours[1] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenvollkorn / 10,6 g Eiweiß | fertig |
 | Mehle · flours.yaml › groups[2].flours[1].description | Für den Vollkornanteil im Brot. | fertig |
-| Mehle · flours.yaml › groups[2].flours[2] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Dinkelvollkorn | fertig |
-| Mehle · flours.yaml › groups[2].flours[2].protein | TODO(valentin): eiweiß | TODO(valentin) |
+| Mehle · flours.yaml › groups[2].flours[2] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Dinkelvollkorn / 14,2 g Eiweiß | fertig |
 | Mehle · flours.yaml › groups[2].flours[2].description | Bis ca. 30 % im Brot. | fertig |
 | Mehle · flours.yaml › groups[2].flours[3] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Roggenvollkorn / 9,5 g Eiweiß | fertig |
 | Mehle · flours.yaml › groups[2].flours[3].description | Viel Aroma, hält das Brot lange saftig. Zum Füttern vom Starter und für 10–20 % im Brot. | fertig |

@@ -389,8 +389,8 @@ test.describe('47. photos per variant', () => {
 });
 
 test.describe('49. Mehle as menu cards', () => {
-  /** Valentin's list: brand, then [name, protein or null, line]. */
-  const BRANDS: [string, [string, string | null, string][]][] = [
+  /** Valentin's list: brand, then [name, protein, line]. */
+  const BRANDS: [string, [string, string, string][]][] = [
     [
       'MOLEN DE WINDOTTER',
       [
@@ -426,9 +426,9 @@ test.describe('49. Mehle as menu cards', () => {
     [
       'LUNA E TERRA',
       [
-        ['Weizenmehl', null, 'Type unbekannt. Für helle Brote, gemischt mit stärkerem Mehl.'],
-        ['Weizenvollkorn', null, 'Für den Vollkornanteil im Brot.'],
-        ['Dinkelvollkorn', null, 'Bis ca. 30 % im Brot.'],
+        ['Weizenmehl', '10,6 g', 'Type unbekannt. Für helle Brote, gemischt mit stärkerem Mehl.'],
+        ['Weizenvollkorn', '10,6 g', 'Für den Vollkornanteil im Brot.'],
+        ['Dinkelvollkorn', '14,2 g', 'Bis ca. 30 % im Brot.'],
         [
           'Roggenvollkorn',
           '9,5 g',
@@ -438,7 +438,9 @@ test.describe('49. Mehle as menu cards', () => {
     ],
   ];
 
-  test('one card per brand with Valentin’s lines; no value means no leader', async ({ page }) => {
+  test('one card per brand with Valentin’s lines, every flour with protein and leader', async ({
+    page,
+  }) => {
     await open(page, '');
     const section = page.locator('[data-home-section="flours"]');
     await section.locator('summary').click();
@@ -453,15 +455,10 @@ test.describe('49. Mehle as menu cards', () => {
         const row = rowLocator.nth(rowIndex);
         expect(plain(await row.locator('[data-flour-name]').innerText())).toBe(name);
         expect(plain(await row.locator('.menu-card__description').innerText())).toBe(line);
-        if (protein) {
-          expect(plain(await row.locator('[data-flour-protein]').innerText())).toBe(
-            `${protein} Eiweiß`,
-          );
-          await expect(row.locator('.menu-card__leader')).toHaveCount(1);
-        } else {
-          await expect(row.locator('[data-flour-protein]')).toHaveCount(0);
-          await expect(row.locator('.menu-card__leader')).toHaveCount(0);
-        }
+        expect(plain(await row.locator('[data-flour-protein]').innerText())).toBe(
+          `${protein} Eiweiß`,
+        );
+        await expect(row.locator('.menu-card__leader')).toHaveCount(1);
       }
     }
     // No fibre values and no "keine Angabe" on the cards (the rule text below

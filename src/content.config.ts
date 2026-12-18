@@ -330,12 +330,11 @@ const generalFaq = defineCollection({
   schema: generalFaqSchema,
 });
 
-// Values per 100 g as display strings: "14,1 g". Round 7, block 49: a flour
-// without a known protein value leaves `protein` out (no value, no dotted
-// line on the card; TODO(valentin): eiweiß in the data).
+// Values per 100 g as display strings: "14,1 g". Round 7, block 49: every
+// flour has a protein value (Valentin supplied the Luna e Terra ones).
 const flourSchema = z.object({
   name: z.string().min(1),
-  protein: z.string().min(1).optional(),
+  protein: z.string().min(1),
   // Kept in the data, never shown on the site (Valentin: values not reliable).
   fiber: z.string().min(1),
   // The italic line under the flour (Valentin's wording).

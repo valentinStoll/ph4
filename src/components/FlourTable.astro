@@ -8,7 +8,7 @@
  * Round 7, block 49: menu cards like "Welches Mehl ergibt welches Brot?"
  * (src/styles/menu-card.css): one card per brand, one row per flour with the
  * name, a dotted leader and the protein value, Valentin's line below in
- * italics. A flour without a protein value shows neither value nor leader.
+ * italics.
  * Ballaststoffe stay in the data and are never shown.
  *
  * Round 7, blocks 46/48: a brand with a mill video (Molen de Windotter) shows
@@ -48,14 +48,10 @@ const { flours, idPrefix = 'mehle' } = Astro.props;
                   <span class="menu-card__name" data-flour-name>
                     {glueUnits(flour.name)}
                   </span>
-                  {flour.protein && (
-                    <>
-                      <span class="menu-card__leader" aria-hidden="true" />
-                      <span class="menu-card__value" data-flour-protein>
-                        {glueUnits(`${flour.protein} Eiweiß`)}
-                      </span>
-                    </>
-                  )}
+                  <span class="menu-card__leader" aria-hidden="true" />
+                  <span class="menu-card__value" data-flour-protein>
+                    {glueUnits(`${flour.protein} Eiweiß`)}
+                  </span>
                 </p>
                 <p class="menu-card__description">{glueUnits(flour.description)}</p>
               </li>

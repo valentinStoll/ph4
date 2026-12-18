@@ -413,11 +413,9 @@ const flours = YAML.parse(readFileSync('src/content/flours/flours.yaml', 'utf8')
     group.flours.forEach((flour, f) => {
       row(
         `${fl} › groups[${g}].flours[${f}] (Name / Eiweiß; Ballaststoffe nicht angezeigt)`,
-        flour.protein ? `${flour.name} / ${flour.protein} Eiweiß` : flour.name,
+        `${flour.name} / ${flour.protein} Eiweiß`,
         F,
       );
-      if (!flour.protein)
-        row(`${fl} › groups[${g}].flours[${f}].protein`, 'TODO(valentin): eiweiß', T);
       row(`${fl} › groups[${g}].flours[${f}].description`, flour.description, F);
     });
   });

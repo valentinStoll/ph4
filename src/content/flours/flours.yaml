@@ -8,8 +8,8 @@
 draft: true
 intro: "Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g."
 # Round 7, block 49: menu cards (name · dotted line · Eiweiß, one italic line
-# below), Valentin's wording verbatim. A flour without `protein` shows no value
-# and no dotted line. Older long names, notes and uses replaced by his lines.
+# below), Valentin's wording verbatim; every flour has a protein value (Luna e
+# Terra values added by Valentin). Older long names, notes and uses replaced by his lines.
 groups:
   - heading: "Molen de Windotter"
     video: muehle-windotter
@@ -42,16 +42,16 @@ groups:
         description: "Empfindliches Gluten, sanft falten. Bis ca. 30 % im Brot."
   - heading: "Luna e Terra"
     flours:
-      # TODO(valentin): eiweiß
       - name: "Weizenmehl"
+        protein: "10,6 g"
         fiber: "–"
         description: "Type unbekannt. Für helle Brote, gemischt mit stärkerem Mehl."
-      # TODO(valentin): eiweiß
       - name: "Weizenvollkorn"
+        protein: "10,6 g"
         fiber: "–"
         description: "Für den Vollkornanteil im Brot."
-      # TODO(valentin): eiweiß
       - name: "Dinkelvollkorn"
+        protein: "14,2 g"
         fiber: "–"
         description: "Bis ca. 30 % im Brot."
       - name: "Roggenvollkorn"
