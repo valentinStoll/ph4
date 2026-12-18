@@ -1,7 +1,8 @@
 ---
 /**
- * Stand-in for a recipe photo that does not exist yet (4:3, ink outline,
- * mono caption). Takes the size classes of the real <img>. The label is
+ * Stand-in for a recipe photo that does not exist yet (4:3). Round 7,
+ * block 47: a calm area in the photo's format with "foto folgt" in
+ * handwriting, never a broken image. Takes the size classes of the real <img>. The label is
  * centred by its own absolutely positioned span, so it stays centred whatever
  * `display` the image class sets (one placeholder style everywhere, B-099).
  * Inside a frame that already draws the edge (home row outline, detail photo
@@ -24,12 +25,9 @@ const { class: extraClass } = Astro.props;
     display: block;
     box-sizing: border-box;
     aspect-ratio: 4 / 3;
-    border: var(--rule) solid var(--ink);
-    background: var(--concrete);
-    color: var(--ink);
-    font-family: var(--font-mono);
-    font-size: var(--fs-mono);
-    text-transform: lowercase;
+    border: var(--rule-thin) solid var(--concrete);
+    background: var(--sheet);
+    color: var(--pencil);
   }
 
   .photo-placeholder__label {
@@ -38,5 +36,8 @@ const { class: extraClass } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-family: var(--font-hand);
+    font-size: var(--fs-hand);
+    transform: rotate(-2deg);
   }
 </style>

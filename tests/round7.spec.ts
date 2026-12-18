@@ -269,7 +269,12 @@ test.describe('45. Weizenbrot crumb photo square', () => {
   test('fills a square frame without paper margins', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name.startsWith('mobile'), 'the crumb photo is desktop only');
     await open(page, 'rezepte/br-01-weizenbrot/');
-    const frame = page.locator('.recipe-aside__crumb');
+    // Round 7, block 47: the photo belongs to Landbrot.
+    await page
+      .locator('.recipe-toggles [data-recipe-option="variant"]')
+      .filter({ hasText: 'Landbrot' })
+      .click();
+    const frame = page.locator('.recipe-aside__crumb:visible');
     const img = frame.locator('img');
     await img.scrollIntoViewIfNeeded();
     const [frameBox, imgBox] = [(await frame.boundingBox())!, (await img.boundingBox())!];
@@ -314,6 +319,71 @@ test.describe('46/48. mill video large beside Molen de Windotter', () => {
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       page.viewportSize()!.width,
+    );
+  });
+});
+
+test.describe('47. photos per variant', () => {
+  const heroPlaceholder = (page: Page) =>
+    page.locator('.recipe-hero__photo .photo-placeholder:visible');
+  const heroImage = (page: Page) => page.locator('.recipe-hero__photo img:visible');
+  const crumb = (page: Page) => page.locator('.recipe-aside__crumb:visible');
+
+  test('BR-01: Landbrot has the photos, the others "foto folgt"', async ({ page }, testInfo) => {
+    const desktop = !testInfo.project.name.startsWith('mobile');
+    await open(page, 'rezepte/br-01-weizenbrot/');
+    await expect(heroPlaceholder(page)).toHaveText('foto folgt');
+    await expect(heroImage(page)).toHaveCount(0);
+    const buttons = page.locator('.recipe-toggles [data-recipe-option="variant"]');
+    await buttons.filter({ hasText: 'Landbrot' }).click();
+    await expect(heroImage(page)).toHaveCount(1);
+    await expect(heroImage(page)).toHaveAttribute('alt', 'Weizenbrot, Landbrot');
+    await expect(heroPlaceholder(page)).toHaveCount(0);
+    if (desktop) {
+      await expect(crumb(page).locator('img')).toHaveCount(1);
+      await expect(crumb(page).locator('.photo-pending-tag')).toHaveCount(0);
+    }
+    await buttons.filter({ hasText: 'Weißbrot' }).click();
+    await expect(heroPlaceholder(page)).toHaveCount(1);
+    if (desktop) await expect(crumb(page).locator('.photo-placeholder')).toHaveCount(1);
+  });
+
+  test('BR-02: only Dunkel · Weizen + Dinkel has the photos', async ({ page }) => {
+    await open(page, 'rezepte/br-02-vollkornbrot/');
+    await expect(heroImage(page)).toHaveAttribute('alt', 'Vollkornbrot, Dunkel · Weizen + Dinkel');
+    await page.locator('.recipe-toggles [data-axis="basis"][data-value="mild"]').click();
+    await expect(heroPlaceholder(page)).toHaveText('foto folgt');
+  });
+
+  test('toast keeps its photos with a visible "foto folgt" tag', async ({ page }, testInfo) => {
+    await open(page, 'rezepte/br-05-sauerteig-toast/');
+    await expect(heroImage(page)).toHaveCount(1);
+    await expect(page.locator('.recipe-hero__pending')).toBeVisible();
+    await expect(page.locator('.recipe-hero__pending')).toHaveText('foto folgt');
+    if (!testInfo.project.name.startsWith('mobile'))
+      await expect(crumb(page).locator('.photo-pending-tag')).toBeVisible();
+  });
+
+  test('placeholder: calm area in 4:3 with handwriting', async ({ page }) => {
+    await open(page, 'rezepte/br-03-roggenmischbrot/');
+    const placeholder = heroPlaceholder(page);
+    const box = (await placeholder.boundingBox())!;
+    expect(Math.abs(box.width / box.height - 4 / 3)).toBeLessThan(0.02);
+    expect(
+      await placeholder
+        .locator('.photo-placeholder__label')
+        .evaluate((el) => getComputedStyle(el).fontFamily),
+    ).toContain('Rock Salt');
+  });
+
+  test('overview: camera only at Landbrot and Dunkel · Weizen + Dinkel', async ({ page }) => {
+    const overview = await openOverview(page);
+    const triggers = overview.locator('[data-crumb-photo] .crumb-photo__trigger');
+    await expect(triggers).toHaveCount(2);
+    await expect(triggers.nth(0)).toHaveAttribute('aria-label', 'Krumenfoto: Landbrot');
+    await expect(triggers.nth(1)).toHaveAttribute(
+      'aria-label',
+      'Krumenfoto: Dunkel · Weizen + Dinkel',
     );
   });
 });

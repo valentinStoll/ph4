@@ -32,6 +32,9 @@ variants:
       - { amount: 11, unit: g, name: Salz }
   - id: herzhaft
     label: Landbrot
+    # Round 7, block 47: the current BR-01 photos show this variant.
+    photo: /photos/weizenbrot.jpg
+    crumbPhoto: /photos/weizenbrot-krume-quadrat.jpg
     taste: "Kräftig gebräunte Kruste, cremefarbene Krume und deutlich mehr Aroma."
     flours: 550 S-Fit + 1050
     note: "375 g Wasser passt. Fühlt sich der Teig beim ersten Falten fest an, beim Salz 10 g Wasser dazugeben. Stockgare etwas kürzer, eher 4,5–5,5 h, weil das 1050 mehr Nährstoffe hat."

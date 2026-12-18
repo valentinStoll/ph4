@@ -23,6 +23,9 @@ variantAxes:
 variants:
   - id: standard
     label: Dunkel · Weizen + Dinkel
+    # Round 7, block 47: the current BR-02 photos show this variant.
+    photo: /photos/oval.jpg
+    crumbPhoto: /photos/vollkornbrot-krume.jpg
     flours: "1050 + Weizen- und Dinkelvollkorn"
     taste: "Volles Getreidearoma mit nussiger Dinkelnote."
     axes: { basis: herzhaft, vollkorn: weizen-dinkel }

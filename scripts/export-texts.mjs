@@ -599,13 +599,27 @@ for (const { file, slug, data } of recipes) {
   // Same rule as rezepte/[slug].astro: a recipe with its own yield label is no loaf.
   const isLoaf = data.loaf.yieldLabel === undefined;
   const shapeNoun = isLoaf ? 'Laib' : data.title;
-  if (data.photos)
+  // Round 7, block 47: photos per variant (BR-01, BR-02), else the recipe
+  // photos with a "foto folgt" tag, else the placeholder.
+  const photosPerVariant = data.variants.some((v) => v.photo || v.crumbPhoto);
+  if (photosPerVariant)
+    data.variants.forEach((v) =>
+      v.photo
+        ? row('Hero · Foto, vorgelesen · rezepte/[slug].astro', `${data.title}, ${v.label}`, F)
+        : row(
+            `Hero · „${v.label}“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro`,
+            'foto folgt',
+            F,
+          ),
+    );
+  else if (data.photos) {
     row(
       'Hero · Foto, vorgelesen · rezepte/[slug].astro',
       isLoaf ? `${data.title}, der ganze Laib` : data.title,
       F,
     );
-  else row('Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro', 'foto folgt', F);
+    row('Hero · Hinweis am Foto (wird ersetzt) · rezepte/[slug].astro', 'foto folgt', F);
+  } else row('Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro', 'foto folgt', F);
   const L = fmtNum(data.loaf.lengthCm),
     W = fmtNum(data.loaf.widthCm);
   if (data.loaf.sizePlaceholder) {
@@ -701,9 +715,24 @@ for (const { file, slug, data } of recipes) {
     decode(stand ?? '?'),
     F,
   );
-  if (data.photos)
+  if (photosPerVariant)
+    data.variants.forEach((v) =>
+      v.crumbPhoto
+        ? row(
+            `Krume · „${v.label}“ · Foto, vorgelesen · rezepte/[slug].astro`,
+            `Anschnitt von ${data.title}`,
+            F,
+          )
+        : row(
+            `Krume · „${v.label}“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro`,
+            'foto folgt',
+            F,
+          ),
+    );
+  else if (data.photos) {
     row('Krume · Foto, vorgelesen · rezepte/[slug].astro', `Anschnitt von ${data.title}`, F);
-  else row('Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro', 'foto folgt', F);
+    row('Krume · Hinweis am Foto (wird ersetzt) · DetailPhoto.astro', 'foto folgt', F);
+  } else row('Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro', 'foto folgt', F);
   row('Krume · Bildunterschrift rechts · rezepte/[slug].astro', `krume · ${data.title}`, F);
   // Work plan
   data.plans.forEach((plan) => {

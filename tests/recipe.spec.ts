@@ -98,16 +98,21 @@ test.describe('BR-01', () => {
       'href',
       `${basePath()}pdf/${BR01}.pdf`,
     );
-    const hero = page.locator('.recipe-hero__img');
-    await expect(hero).toHaveAttribute('loading', 'eager');
-    await expect(hero).toHaveAttribute('fetchpriority', 'high');
-    await expect(page.locator('.page-hero source[type="image/avif"]')).toHaveCount(1);
-    // B-110: BR-01's sizes are placeholders, shown as TODO and not as numbers.
-    await expect(page.locator('[data-dimension-label]')).toHaveText('TODO(valentin): maße');
-    await expect(page.locator('.recipe-aside__crumb .detail-photo__img')).toHaveAttribute(
+    // Round 7, block 47: the BR-01 photos belong to Landbrot; the default
+    // variant (Pain de Campagne) shows the "foto folgt" area.
+    await expect(page.locator('.recipe-hero__photo .photo-placeholder:visible')).toHaveText(
+      'foto folgt',
+    );
+    await expect(page.locator('img.recipe-hero__img[data-variant="herzhaft"]')).toHaveAttribute(
       'loading',
       'lazy',
     );
+    await expect(page.locator('.page-hero source[type="image/avif"]')).toHaveCount(1);
+    // B-110: BR-01's sizes are placeholders, shown as TODO and not as numbers.
+    await expect(page.locator('[data-dimension-label]')).toHaveText('TODO(valentin): maße');
+    await expect(
+      page.locator('.recipe-aside__crumb[data-variant="herzhaft"] img.detail-photo__img'),
+    ).toHaveAttribute('loading', 'lazy');
 
     const headings = await page.locator('main h2:not(dialog h2)').allTextContents();
     expect(headings.map((text) => text.trim())).toEqual([

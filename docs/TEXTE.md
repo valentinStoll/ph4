@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1379 Texte**, davon **346 fertig**, **1008 Entwurf**, **25 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1391 Texte**, davon **358 fertig**, **1008 Entwurf**, **25 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -348,7 +348,7 @@ Seite /starter/.
 
 Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
-132 Texte: 17 fertig, 112 Entwurf, 3 TODO(valentin).
+136 Texte: 21 fertig, 112 Entwurf, 3 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -360,7 +360,9 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Hero · Untertitel · br-01-weizenbrot.md › subtitle | Krachende Kruste, offene Krume und gerade so viel Säure, dass man es merkt. | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-01-weizenbrot.md › plans.nacht.duration | ca. 24 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-01-weizenbrot.md › plans.tag.duration | ca. 12 h | Entwurf |
-| Hero · Foto, vorgelesen · rezepte/[slug].astro | Weizenbrot, der ganze Laib | fertig |
+| Hero · „Pain de Campagne“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Hero · „Weißbrot“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Hero · Foto, vorgelesen · rezepte/[slug].astro | Weizenbrot, Landbrot | fertig |
 | Hero · Maßlinie · br-01-weizenbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
 | Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[0].label, flours | Pain de Campagne / T65 + T55 | Entwurf |
@@ -392,7 +394,9 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-01-weizenbrot.md › plans.tag.label | An einem Tag | fertig |
 | Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-01-weizenbrot.md › plans.tag.duration | ca. 12 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
-| Krume · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Weizenbrot | fertig |
+| Krume · „Pain de Campagne“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Krume · „Weißbrot“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Krume · „Landbrot“ · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Weizenbrot | fertig |
 | Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Weizenbrot | fertig |
 | Arbeitsplan „Über Nacht“ · Phase ab 010 · br-01-weizenbrot.md › plans.nacht.steps[0].phase | Vorabend | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[0].text | Starter aus dem Kühlschrank nehmen und füttern. | Entwurf |
@@ -489,7 +493,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
 Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
-142 Texte: 17 fertig, 122 Entwurf, 3 TODO(valentin).
+148 Texte: 23 fertig, 122 Entwurf, 3 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -501,7 +505,10 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Hero · Untertitel · br-02-vollkornbrot.md › subtitle | Saftige Krume und volles Getreidearoma. Ein Brot, das lange satt hält und tagelang frisch bleibt. | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-02-vollkornbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-02-vollkornbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
-| Hero · Foto, vorgelesen · rezepte/[slug].astro | Vollkornbrot, der ganze Laib | fertig |
+| Hero · Foto, vorgelesen · rezepte/[slug].astro | Vollkornbrot, Dunkel · Weizen + Dinkel | fertig |
+| Hero · „Dunkel · Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Hero · „Hell · Weizen + Dinkel“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Hero · „Hell · Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · Maßlinie · br-02-vollkornbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
 | Umschalter mehl „basis“ · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.basis.options[0] | Hell / T65/T55/550 S-Fit | Entwurf |
@@ -543,7 +550,10 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-02-vollkornbrot.md › plans.tag.label | An einem Tag | fertig |
 | Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-02-vollkornbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
-| Krume · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Vollkornbrot | fertig |
+| Krume · „Dunkel · Weizen + Dinkel“ · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Vollkornbrot | fertig |
+| Krume · „Dunkel · Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Krume · „Hell · Weizen + Dinkel“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Krume · „Hell · Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Vollkornbrot | fertig |
 | Arbeitsplan „Über Nacht“ · Phase ab 010 · br-02-vollkornbrot.md › plans.nacht.steps[0].phase | Vorabend | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Arbeitsgang · br-02-vollkornbrot.md › plans.nacht.steps[0].text | Starter aus dem Kühlschrank nehmen und füttern. | Entwurf |
@@ -918,7 +928,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 
 Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
-136 Texte: 16 fertig, 116 Entwurf, 4 TODO(valentin).
+138 Texte: 18 fertig, 116 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -931,6 +941,7 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-05-sauerteig-toast.md › plans.tag.duration | ca. 12 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-05-sauerteig-toast.md › plans.nacht.duration | ca. 28 h | Entwurf |
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast | fertig |
+| Hero · Hinweis am Foto (wird ersetzt) · rezepte/[slug].astro | foto folgt | fertig |
 | Hero · Maßlinie · br-05-sauerteig-toast.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast, TODO(valentin): maße | TODO(valentin) |
 | Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[0].label, flours | Buttertoast / T65/T55/550 S-Fit | Entwurf |
@@ -975,6 +986,7 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-05-sauerteig-toast.md › plans.nacht.duration | ca. 28 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Sauerteig-Toast | fertig |
+| Krume · Hinweis am Foto (wird ersetzt) · DetailPhoto.astro | foto folgt | fertig |
 | Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Sauerteig-Toast | fertig |
 | Arbeitsplan „An einem Tag“ · Phase ab 010 · br-05-sauerteig-toast.md › plans.tag.steps[0].phase | Morgens | Entwurf |
 | Arbeitsplan „An einem Tag“ · 010 · Arbeitsgang · br-05-sauerteig-toast.md › plans.tag.steps[0].text | Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist. | Entwurf |

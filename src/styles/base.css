@@ -12,6 +12,8 @@
  *   .grid-12     12-column grid; children use .span-1 … .span-12 (desktop),
  *                every child spans all columns below 768px unless .span-m-* is set
  *   .visually-hidden  accessible but not shown
+ *   .photo-pending-tag  small framed "foto folgt" tag on a photo that will be
+ *                replaced (round 7, block 47; the host positions it)
  *
  * No border-radius, no box-shadow, no gradients other than the SPEC paper grid
  * (focus.css draws the viewfinder corners with flat single-colour layers).
@@ -340,4 +342,16 @@ a:hover {
     animation: none !important;
     opacity: 0;
   }
+}
+
+/* Round 7, block 47: a photo that will be replaced carries this tag. */
+.photo-pending-tag {
+  z-index: 1;
+  padding: 3px 8px;
+  border: var(--rule) solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
 }

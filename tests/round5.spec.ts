@@ -118,17 +118,17 @@ test.describe('3. recipes and flour variants', () => {
     );
   });
 
-  test('a variant without own photo shows its note and the base photo with "foto folgt"', async ({
-    page,
-  }) => {
+  test('a variant without own photo shows its note and the "foto folgt" area', async ({ page }) => {
     await open(page, 'rezepte/br-01-weizenbrot/');
     // Round 6, block 34: Weißbrot is baked (no tag), it has its note but no own photo.
     await variantButtons(page).filter({ hasText: 'Weißbrot' }).click();
     const info = page.locator('.recipe-variant-info [data-variant="mild"]');
     await expect(info).toBeVisible();
     await expect(info).not.toContainText('noch nicht gebacken');
-    await expect(page.locator('.recipe-hero__photo-note:visible')).toHaveText('foto folgt');
-    await expect(page.locator('img[data-variant-fallback]')).toBeVisible();
+    // Round 7, block 47: the BR-01 photos belong to Landbrot; Weißbrot shows the placeholder.
+    await expect(page.locator('.recipe-hero__photo .photo-placeholder:visible')).toHaveText(
+      'foto folgt',
+    );
     await expect(page.locator('[data-pdf-link]').first()).toHaveAttribute(
       'href',
       new RegExp('br-01-weizenbrot-mild\\.pdf$'),
@@ -892,8 +892,8 @@ test.describe('34. flour overview and flours as folding sections', () => {
     await expect(overview).not.toContainText(/basis/i);
     // Round 7, block 41: no "noch nicht gebacken" any more.
     await expect(page.locator('main')).not.toContainText('noch nicht gebacken');
-    // No crumb photos yet: no camera icon.
-    await expect(overview.locator('[data-crumb-photo]')).toHaveCount(0);
+    // Round 7, block 47: camera icons only where a variant has a crumb photo.
+    await expect(overview.locator('[data-crumb-photo]')).toHaveCount(2);
   });
 
   test('the recipe link opens the folded overview', async ({ page }) => {

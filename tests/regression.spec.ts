@@ -225,12 +225,13 @@ test.describe('recipe /rezepte/br-01-weizenbrot/', () => {
   test('images are decoded', async ({ page }) => {
     await open(page, PATH);
     for (const selector of [
-      '.recipe-hero__img',
-      '.recipe-aside__crumb .detail-photo__img',
+      'img.recipe-hero__img',
+      '.recipe-aside__crumb img.detail-photo__img',
       '.recipe-pdf__img',
     ]) {
-      const img = page.locator(selector).first();
-      if (!(await img.isVisible())) continue; // crumb photo is hidden on mobile
+      // Hidden: crumb photo on mobile, photos of other variants (round 7, block 47).
+      const img = page.locator(`${selector}:visible`).first();
+      if ((await img.count()) === 0) continue;
       await img.scrollIntoViewIfNeeded();
       await expect
         .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))

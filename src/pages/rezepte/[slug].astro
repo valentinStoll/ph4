@@ -50,12 +50,27 @@ interface Props {
 
 const { entry } = Astro.props;
 const recipe = entry.data;
-/** Crumb photo in the aside, shown whole in the 4:3 frame (round 6, block 40:
- * the BR-01 crumb is the portrait shot, only lightly trimmed). */
-const crumbPhoto = recipe.photos ? resolvePhoto(recipe.photos.crumb) : undefined;
-// Round 7, block 45: a square crumb photo gets a square frame and fills it
-// (BR-01, cropped square); other ratios keep the 4:3 frame, shown whole.
-const crumbIsSquare = crumbPhoto !== undefined && crumbPhoto.width === crumbPhoto.height;
+/**
+ * Photos (round 7, block 47). A recipe whose variants carry their own photos
+ * (BR-01 Landbrot, BR-02 Dunkel · Weizen + Dinkel) shows per variant its loaf
+ * and crumb photo, or the calm "foto folgt" area; they switch with the Mehl
+ * toggle. Any other recipe keeps its recipe photos for every variant with a
+ * small visible "foto folgt" tag (they will be replaced), or the placeholder.
+ */
+const photosPerVariant = recipe.variants.some((variant) => variant.photo || variant.crumbPhoto);
+const photosPending = !photosPerVariant && recipe.photos !== undefined;
+/** Crumb frames: one per variant, or one for the recipe (`variant` null). */
+const crumbFrames = (
+  photosPerVariant
+    ? recipe.variants.map((variant) => ({ variant: variant.id, path: variant.crumbPhoto }))
+    : [{ variant: null, path: recipe.photos?.crumb }]
+).map(({ variant, path }) => {
+  const src = path ? resolvePhoto(path) : undefined;
+  // Round 7, block 45: a square crumb photo gets a square frame and fills it
+  // (BR-01, cropped square); other ratios keep the 4:3 frame, shown whole.
+  const square = src !== undefined && src.width === src.height;
+  return { variant, src, square };
+});
 const slug = entry.id;
 const defaultVariant = recipe.variants[0];
 const defaultPlan = recipe.plans[0];
@@ -79,12 +94,6 @@ const partsSheetMode = PARTS_LIST_MOBILE_MODE === 'sheet';
 const pdfFile = `${pdfSheetName(slug, defaultPlan.id, 1, defaultPlan.id)}.pdf`;
 const pdfHref = withBase(`/pdf/${pdfFile}`);
 const pdfPreviewSrc = withBase(`/pdf/${pdfPreviewName(slug)}`);
-// Round 5: variants with their own loaf photo; the others show the recipe
-// photo, with a small "foto folgt" note for every variant but the first.
-const variantsWithPhoto = recipe.variants.filter((variant) => variant.photo);
-const variantsOnBasePhoto = recipe.variants
-  .filter((variant) => !variant.photo)
-  .map((variant) => variant.id);
 const variantAxesData = recipe.variantAxes
   ? JSON.stringify(Object.fromEntries(recipe.variants.map((v) => [v.id, v.axes ?? {}])))
   : undefined;
@@ -122,25 +131,31 @@ const pdfLinkData = {
         {!recipe.published && <DraftTag class="recipe-hero__draft" />}
       </Fragment>
       <figure slot="visual" class="recipe-hero__photo">
-        {variantsWithPhoto.map((variant) => (
+        {photosPerVariant ? (
+          recipe.variants.map((variant) =>
+            variant.photo ? (
+              <Picture
+                src={resolvePhoto(variant.photo)}
+                formats={['avif', 'webp']}
+                widths={[480, 720, 960, 1440]}
+                sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), min(56vw, 740px)"
+                width={960}
+                height={720}
+                alt={`${recipe.title}, ${variant.label}`}
+                loading={variant.id === defaultVariant.id ? 'eager' : 'lazy'}
+                fetchpriority={variant.id === defaultVariant.id ? 'high' : undefined}
+                class="recipe-hero__img"
+                data-variant={variant.id}
+                hidden={variant.id !== defaultVariant.id}
+              />
+            ) : (
+              <span data-variant={variant.id} hidden={variant.id !== defaultVariant.id}>
+                <PhotoPlaceholder class="recipe-hero__img" />
+              </span>
+            ),
+          )
+        ) : recipe.photos ? (
           <Picture
-            src={resolvePhoto(variant.photo!)}
-            formats={['avif', 'webp']}
-            widths={[480, 720, 960, 1440]}
-            sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), min(56vw, 740px)"
-            width={960}
-            height={720}
-            alt={`${recipe.title}, ${variant.label}`}
-            loading="lazy"
-            class="recipe-hero__img"
-            data-variant={variant.id}
-            hidden={variant.id !== defaultVariant.id}
-          />
-        ))}
-        {recipe.photos ? (
-          <Picture
-            data-variant-fallback={variantsOnBasePhoto.join(' ')}
-            hidden={!variantsOnBasePhoto.includes(defaultVariant.id)}
             src={resolvePhoto(recipe.photos.loaf)}
             formats={['avif', 'webp']}
             widths={[480, 720, 960, 1440]}
@@ -155,15 +170,7 @@ const pdfLinkData = {
         ) : (
           <PhotoPlaceholder class="recipe-hero__img" />
         )}
-        {recipe.photos &&
-          recipe.variants.slice(1).map(
-            (variant) =>
-              !variant.photo && (
-                <span class="recipe-hero__photo-note" data-variant={variant.id} hidden>
-                  foto folgt
-                </span>
-              ),
-          )}
+        {photosPending && <span class="photo-pending-tag recipe-hero__pending">foto folgt</span>}
         <DimensionLine
           label={dimensionLabel}
           srLabel={dimensionSrLabel}
@@ -223,14 +230,19 @@ const pdfLinkData = {
           activePlan={defaultPlan.id}
           class="recipe-aside__title-block"
         />
-        <DetailPhoto
-          src={crumbPhoto}
-          ratio={crumbIsSquare ? '1 / 1' : '4 / 3'}
-          fit={crumbIsSquare ? 'cover' : 'contain'}
-          alt={`Anschnitt von ${recipe.title}`}
-          caption={`krume · ${recipe.title}`}
-          class="recipe-aside__crumb"
-        />
+        {crumbFrames.map((frame) => (
+          <DetailPhoto
+            src={frame.src}
+            ratio={frame.square ? '1 / 1' : '4 / 3'}
+            fit={frame.square ? 'cover' : 'contain'}
+            pending={photosPending}
+            alt={`Anschnitt von ${recipe.title}`}
+            caption={`krume · ${recipe.title}`}
+            class="recipe-aside__crumb"
+            data-variant={frame.variant ?? undefined}
+            hidden={frame.variant !== null && frame.variant !== defaultVariant.id}
+          />
+        ))}
         <!-- Round 5: the FAQ lives only on the home page; last sidebar box. -->
         <LessonsLink class="recipe-aside__lessons" />
       </aside>
@@ -345,21 +357,15 @@ const pdfLinkData = {
     display: none;
   }
 
-  /* Round 5: a variant without its own photo shows the recipe photo with a
-   * small note, like the "detail" label of the crumb frame. */
-  .recipe-hero__photo-note {
+  /* Round 7, block 47: photos that will be replaced carry a small tag. */
+  .recipe-hero__pending {
     position: absolute;
     top: 10px;
     left: 10px;
-    padding: 3px 8px;
-    background: var(--paper);
-    border: var(--rule) solid var(--ink);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.4;
   }
 
-  .recipe-hero__photo-note[hidden] {
+  .recipe-hero__photo [data-variant][hidden],
+  .recipe-aside :global(.recipe-aside__crumb[hidden]) {
     display: none;
   }
 
