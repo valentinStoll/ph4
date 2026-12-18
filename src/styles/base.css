@@ -15,8 +15,10 @@
  *   .photo-pending-tag  small framed "foto folgt" tag on a photo that will be
  *                replaced (round 7, block 47; the host positions it)
  *
- * No border-radius, no box-shadow, no gradients other than the SPEC paper grid
- * (focus.css draws the viewfinder corners with flat single-colour layers).
+ * No box-shadow, no gradients other than the SPEC paper grid (focus.css draws
+ * the viewfinder corners with flat single-colour layers). Radii only from
+ * src/styles/radii.css (concentric, round 7 block 42); the logo's light emboss
+ * is the one shadow (round 7).
  */
 
 /* ---------- Reset ---------- */

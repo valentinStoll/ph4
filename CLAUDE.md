@@ -13,7 +13,7 @@ pH4 is Valentin's personal sourdough recipe site: a reference book of his own te
 - **Stack:** Astro (latest stable) + React islands only where interactive. Static output. Deploy target GitHub Pages (do not deploy; only prepare the workflow file).
 - **No new design decisions.** If something is undefined, pick the most conservative option consistent with SPEC, note it in `progress.md` under "Assumptions", and move on.
 - **Texts:** never invent personal texts for Valentin. Use the placeholders from `content/` and mark them `TODO(valentin)`. Raw notes in `content/rohmaterial-aus-chat.md` are private input; never copy them verbatim onto the site and keep the file git-ignored.
-- **Anti AI look:** no gradients, glows, rounded cards, emoji, generic hero illustrations, Inter/system fonts, purple. Use the Hallmark skill if installed (`github.com/nutlope/hallmark`) for a final pass.
+- **Anti AI look:** no gradients, glows, emoji, generic hero illustrations, Inter/system fonts, purple. Exceptions decided by Valentin (round 7): rounded cards are allowed, with concentric radii as in block 42 (`src/styles/radii.css`); the light emboss (a subtle shadow) is allowed on the logo only. Use the Hallmark skill if installed (`github.com/nutlope/hallmark`) for a final pass.
 - **Accessibility:** semantic HTML, visible focus (viewfinder corners, see SPEC), `prefers-reduced-motion` respected everywhere, alt texts, contrast AA for body text.
 - **Performance:** no client JS on pages that do not need it; images as AVIF/WebP with explicit sizes; fonts self-hosted via `@fontsource` or local files, `font-display: swap`.
 - **Git:** one commit per task, message `feat(task-X.Y): …`. Never force-push. Work on branch `build/overnight`.
