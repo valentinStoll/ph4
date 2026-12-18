@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1391 Texte**, davon **358 fertig**, **1008 Entwurf**, **25 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1403 Texte**, davon **380 fertig**, **995 Entwurf**, **28 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -102,7 +102,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-187 Texte: 93 fertig, 94 Entwurf, 0 TODO(valentin).
+199 Texte: 115 fertig, 81 Entwurf, 3 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -170,20 +170,32 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Mehl-Übersicht · BR-05 „Weizenvollkorn“ · Beschreibung · br-05-sauerteig-toast.md › variants[2].taste | Herzhafter und kräftiger im Geschmack, mit vollem Getreidearoma. | fertig |
 | Mehle · Überschrift (ausklappbar) · FlourTable.astro | Mehle | fertig |
 | Mehle · flours.yaml › intro | Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g. | Entwurf |
-| Mehle · Spaltenköpfe · FlourTable.astro | Mehl / Eiweiß / Besonderheit / Wofür | fertig |
-| Mehle · flours.yaml › groups[0].heading (Marke, mit Mühlenvideo) | Molen de Windotter | Entwurf |
-| Mehle · flours.yaml › groups[0].flours[0] (Ballaststoffe nicht angezeigt) | T55 / T550 (Tarwebloem T55/505) / 14,1 g / mit Weizengluten aufgestärkt, stärkstes Mehl / Ciabatta, Focaccia, Toast, Teige mit 75–85 % Wasser | Entwurf |
-| Mehle · flours.yaml › groups[0].flours[1] (Ballaststoffe nicht angezeigt) | T65 (Franse Tarwebloem T65) / 11,1 g / mit Malz und Enzym, bräunt gut, kräftiger Geschmack / Baguette, Landbrot, Standardbrot (68–75 % Wasser) | Entwurf |
-| Mehle · flours.yaml › groups[1].heading (Marke) | Heimatsmühle | Entwurf |
-| Mehle · flours.yaml › groups[1].flours[0] (Ballaststoffe nicht angezeigt) | Weizenmehl Type 1050 / 12 g / kein Vollkorn, aber kräftiger und dunkler / helles Landbrot, Mischungen, Ersatz für T65 in Vollkornbroten | Entwurf |
-| Mehle · flours.yaml › groups[1].flours[1] (Ballaststoffe nicht angezeigt) | Weizenvollkorn / 11 g / bindet mehr Wasser, gärt schneller / Vollkornanteil im Brot | Entwurf |
-| Mehle · flours.yaml › groups[1].flours[2] (Ballaststoffe nicht angezeigt) | Dinkelvollkorn / 12 g / empfindliches Gluten: wenig kneten, sanft falten / Dinkelanteil bis ca. 30 % | Entwurf |
-| Mehle · flours.yaml › groups[1].flours[3] (Ballaststoffe nicht angezeigt) | Weizenmehl Type 550 S-Fit / 12 g / laut Packung hoher Feuchtklebergehalt, für ein deutsches 550 sehr backstark / Weißbrot, gern 50/50 mit 1050 | Entwurf |
-| Mehle · flours.yaml › groups[2].heading (Marke) | Luna e Terra (Demeter) | Entwurf |
-| Mehle · flours.yaml › groups[2].flours[0] (Ballaststoffe nicht angezeigt) | Weizenmehl (Tarwebloem) / – / Type unbekannt / helle Brote, besser gemischt mit stärkerem Mehl | Entwurf |
-| Mehle · flours.yaml › groups[2].flours[1] (Ballaststoffe nicht angezeigt) | Weizenvollkorn / – / bindet mehr Wasser, gärt schneller / Vollkornanteil im Brot | Entwurf |
-| Mehle · flours.yaml › groups[2].flours[2] (Ballaststoffe nicht angezeigt) | Dinkelvollkorn (Volkoren Speltmeel) / – / empfindliches Gluten: wenig kneten, sanft falten / Dinkelanteil bis ca. 30 % | Entwurf |
-| Mehle · flours.yaml › groups[2].flours[3] (Ballaststoffe nicht angezeigt) | Roggenvollkorn (Roggemeel Volkoren) / 9,5 g / kaum backstarkes Gluten, viel Aroma, hält Brot lange saftig / Starter füttern, 10–20 % im Brot | Entwurf |
+| Mehle · flours.yaml › groups[0].heading (Karte, mit Mühlenvideo) | MOLEN DE WINDOTTER | fertig |
+| Mehle · flours.yaml › groups[0].flours[0] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | T55 / 14,1 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[0].flours[0].description | Mit Weizengluten aufgestärkt, mein stärkstes Mehl. Gut für Ciabatta, Focaccia und Toast. | fertig |
+| Mehle · flours.yaml › groups[0].flours[1] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | T65 / 11,1 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[0].flours[1].description | Mit Malz, bräunt gut und schmeckt kräftig. Gut für Baguette, Landbrot und Standardbrot. | fertig |
+| Mehle · flours.yaml › groups[1].heading (Karte) | HEIMATSMÜHLE | fertig |
+| Mehle · flours.yaml › groups[1].flours[0] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | 550 S-Fit / 12 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[1].flours[0].description | Für ein deutsches 550 sehr backstark. Gut für Weißbrot, gern 50/50 mit 1050. | fertig |
+| Mehle · flours.yaml › groups[1].flours[1] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | 1050 / 12 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[1].flours[1].description | Kein Vollkorn, aber kräftiger und dunkler. Gut für Landbrot und Mischungen. | fertig |
+| Mehle · flours.yaml › groups[1].flours[2] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenvollkorn / 11 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[1].flours[2].description | Bindet mehr Wasser und gärt schneller. | fertig |
+| Mehle · flours.yaml › groups[1].flours[3] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Dinkelvollkorn / 12 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[1].flours[3].description | Empfindliches Gluten, sanft falten. Bis ca. 30 % im Brot. | fertig |
+| Mehle · flours.yaml › groups[2].heading (Karte) | LUNA E TERRA | fertig |
+| Mehle · flours.yaml › groups[2].flours[0] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenmehl | fertig |
+| Mehle · flours.yaml › groups[2].flours[0].protein | TODO(valentin): eiweiß | TODO(valentin) |
+| Mehle · flours.yaml › groups[2].flours[0].description | Type unbekannt. Für helle Brote, gemischt mit stärkerem Mehl. | fertig |
+| Mehle · flours.yaml › groups[2].flours[1] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenvollkorn | fertig |
+| Mehle · flours.yaml › groups[2].flours[1].protein | TODO(valentin): eiweiß | TODO(valentin) |
+| Mehle · flours.yaml › groups[2].flours[1].description | Für den Vollkornanteil im Brot. | fertig |
+| Mehle · flours.yaml › groups[2].flours[2] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Dinkelvollkorn | fertig |
+| Mehle · flours.yaml › groups[2].flours[2].protein | TODO(valentin): eiweiß | TODO(valentin) |
+| Mehle · flours.yaml › groups[2].flours[2].description | Bis ca. 30 % im Brot. | fertig |
+| Mehle · flours.yaml › groups[2].flours[3] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Roggenvollkorn / 9,5 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[2].flours[3].description | Viel Aroma, hält das Brot lange saftig. Zum Füttern vom Starter und für 10–20 % im Brot. | fertig |
 | Mehle · flours.yaml › rules[0] | Die Backstärke steht im Eiweiß, nicht in der Type-Zahl. Für Brot nehme ich mindestens 11 g, für viel Wasser 12 bis 14 g. | Entwurf |
 | Mehle · flours.yaml › rules[1] | Mehr Ballaststoffe heißt mehr Wasser im Teig und eine schnellere Gärung, deshalb gebe ich je nach Mehl ein paar Gramm Wasser mehr dazu. | Entwurf |
 | Mehle · flours.yaml › rules[2] | Vollkorn lagere ich kühl und verbrauche es innerhalb von 1 bis 3 Monaten. | Entwurf |

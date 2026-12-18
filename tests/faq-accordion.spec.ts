@@ -5,8 +5,6 @@ import { test, expect } from './fixtures';
 // columns (B-079), FAQ questions distinct from answers (B-080), mobile hero
 // CTA small and below the loaf (B-083).
 
-const isMobileProject = (projectName: string) => projectName.startsWith('mobile');
-
 async function open(page: Page, path: string) {
   await page.goto(path);
   await page.evaluate(() => document.fonts.ready);
@@ -60,36 +58,18 @@ test.describe('home lessons', () => {
     ).toHaveText('ging schief');
   });
 
-  test('flour section shows the Stückliste-style table, stacked rows on mobile', async ({
-    page,
-  }, testInfo) => {
+  test('flour section shows one menu card per brand (round 7, block 49)', async ({ page }) => {
     const item = page.locator('[data-home-section="flours"]');
     // Round 6, block 34: the section folds like the FAQ and starts closed.
     await expect(item.locator('details')).not.toHaveAttribute('open', '');
-    await expect(item.locator('.flour-sheet__table')).toBeHidden();
+    await expect(item.locator('[data-flour-cards]')).toBeHidden();
     await item.locator('summary').click();
     await expect(item.locator('h2')).toHaveText('Mehle');
     await expect(item.locator('.flour-sheet__intro')).toContainText('pro 100 g');
     await expect(item.locator('.flour-sheet__rules p')).toHaveCount(3);
     await expect(item).not.toContainText(/(^|[^\d,])13\sg/); // rye fibre value, hidden
     await expect(item).not.toContainText('keine Angabe');
-    // Stückliste language: millimetre paper (the title bar became the heading).
-    await expect(item.locator('.flour-sheet.mm-paper')).toBeVisible();
-    const table = item.locator('.flour-sheet__table');
-    await expect(table.locator('.flour-sheet__row')).toHaveCount(10);
-    await expect(table.locator('.flour-sheet__group-row')).toHaveText([
-      /^Molen de Windotter/, // plus the hidden video popup text
-      'Heimatsmühle',
-      'Luna e Terra (Demeter)',
-    ]);
-    const header = table.locator('.flour-sheet__columns');
-    if (isMobileProject(testInfo.project.name)) {
-      // Rows become blocks; the column header is not needed.
-      await expect(header).toBeHidden();
-    } else {
-      // Ballaststoffe are kept in the data but never shown (Valentin: not reliable).
-      await expect(header.locator('th')).toHaveText(['Mehl', 'Eiweiß', 'Besonderheit', 'Wofür']);
-    }
+    await expect(item.locator('[data-flour-row]')).toHaveCount(10);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );

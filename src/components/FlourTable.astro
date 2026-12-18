@@ -2,29 +2,23 @@
 /**
  * Home section "Mehle" (round 5, block 22; before: the answer of the FAQ entry
  * "Welche Mehle verwende ich?"), rendered from src/content/flours/flours.yaml.
- * One table in the Stückliste language: millimetre paper, black header bar,
- * columns Mehl · Eiweiß (mono, right) · Besonderheit · Wofür. One row group per
- * brand. Ballaststoffe stay in the data and are never shown.
+ * Round 6, block 34: the heading has the "Was ich gelernt habe" style and the
+ * section folds like the FAQ (HomeFoldSection).
  *
- * Round 7, block 46: a brand with a mill video (Molen de Windotter) shows it
- * large (OriginVideo), right of its rows on desktop (the table leaves a
- * column free for it) and under its rows on the phone. The video sits in its
- * own row at the top of the brand's row group; on desktop it is taken out of
- * the flow at that spot, on the phone it moves below the brand's rows.
+ * Round 7, block 49: menu cards like "Welches Mehl ergibt welches Brot?"
+ * (src/styles/menu-card.css): one card per brand, one row per flour with the
+ * name, a dotted leader and the protein value, Valentin's line below in
+ * italics. A flour without a protein value shows neither value nor leader.
+ * Ballaststoffe stay in the data and are never shown.
  *
- * Round 6, block 34: the heading "Mehle" has the "Was ich gelernt habe" style
- * and the section folds like the FAQ (HomeFoldSection); the sheet has no
- * black title bar any more, the table itself is unchanged.
- *
- * At 390 the rows become stacked blocks (name, then Eiweiß, Besonderheit and
- * Wofür below with small labels), no sideways scrolling. The intro sentence
- * says the values are per 100 g, so the head bar carries only the title (B-096). The
- * cells keep explicit roles so the table semantics survive the display change.
+ * Round 7, blocks 46/48: a brand with a mill video (Molen de Windotter) shows
+ * it large right of its rows (OriginVideo), under them on the phone.
  */
 import HomeFoldSection from './HomeFoldSection.astro';
 import OriginVideo from './OriginVideo.astro';
 import { glueUnits } from '../lib/typography';
 import type { FlourList } from '../lib/recipes';
+import '../styles/menu-card.css';
 
 interface Props {
   flours: FlourList;
@@ -32,63 +26,47 @@ interface Props {
 }
 
 const { flours, idPrefix = 'mehle' } = Astro.props;
-const titleId = `${idPrefix}-title`;
-const hasVideo = flours.groups.some((group) => group.video);
 ---
 
 <HomeFoldSection id={idPrefix} title="Mehle" section="flours" class="flour-sheet-wrap">
-  <div class:list={['flour-sheet', 'mm-paper', hasVideo && 'flour-sheet--with-video']}>
-    <p class="flour-sheet__intro">{glueUnits(flours.intro)}</p>
-    <table class="flour-sheet__table" role="table" aria-labelledby={titleId}>
-      <thead class="flour-sheet__columns" role="rowgroup">
-        <tr role="row">
-          <th scope="col" role="columnheader">
-            Mehl
-          </th>
-          <th scope="col" role="columnheader" class="flour-sheet__protein">
-            Eiweiß
-          </th>
-          <th scope="col" role="columnheader">
-            Besonderheit
-          </th>
-          <th scope="col" role="columnheader">
-            Wofür
-          </th>
-        </tr>
-      </thead>
-      {flours.groups.map((group) => (
-        <tbody class="flour-sheet__group" role="rowgroup">
+  <p class="flour-sheet__intro">{glueUnits(flours.intro)}</p>
+  <div class="menu-cards flour-sheet" data-flour-cards>
+    {flours.groups.map((group, groupIndex) => (
+      <section
+        class:list={['menu-card', group.video && 'flour-sheet__card--video']}
+        aria-labelledby={`${idPrefix}-brand-${groupIndex}`}
+        data-flour-brand
+      >
+        <h3 class="menu-card__title" id={`${idPrefix}-brand-${groupIndex}`}>
+          {group.heading}
+        </h3>
+        <div class="flour-sheet__body">
+          <ul class="menu-card__rows">
+            {group.flours.map((flour) => (
+              <li class="menu-card__row" data-flour-row>
+                <p class="menu-card__line">
+                  <span class="menu-card__name" data-flour-name>
+                    {glueUnits(flour.name)}
+                  </span>
+                  {flour.protein && (
+                    <>
+                      <span class="menu-card__leader" aria-hidden="true" />
+                      <span class="menu-card__value" data-flour-protein>
+                        {glueUnits(`${flour.protein} Eiweiß`)}
+                      </span>
+                    </>
+                  )}
+                </p>
+                <p class="menu-card__description">{glueUnits(flour.description)}</p>
+              </li>
+            ))}
+          </ul>
           {group.video && (
-            <tr class="flour-sheet__video-row" role="row">
-              <td colspan="4" role="cell">
-                <OriginVideo name={group.heading} stem={group.video} class="flour-sheet__video" />
-              </td>
-            </tr>
+            <OriginVideo name={group.heading} stem={group.video} class="flour-sheet__video" />
           )}
-          <tr class="flour-sheet__group-row" role="row">
-            <th scope="rowgroup" colspan="4" role="rowheader">
-              {group.heading}
-            </th>
-          </tr>
-          {group.flours.map((flour) => (
-            <tr class="flour-sheet__row" role="row">
-              <th scope="row" role="rowheader" class="flour-sheet__flour">
-                <span class="flour-sheet__name">{flour.name}</span>
-              </th>
-              <td role="cell" class="flour-sheet__protein" data-label="eiweiß">
-                {glueUnits(flour.protein)}
-              </td>
-              <td role="cell" class="flour-sheet__text" data-label="besonderheit">
-                {glueUnits(flour.note)}
-              </td>
-              <td role="cell" class="flour-sheet__text" data-label="wofür">
-                {glueUnits(flour.use)}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      ))}
-    </table>
+        </div>
+      </section>
+    ))}
   </div>
   {flours.rules.length > 0 && (
     <div class="flour-sheet__rules">
@@ -100,120 +78,23 @@ const hasVideo = flours.groups.some((group) => group.video);
 </HomeFoldSection>
 
 <style>
-  /* Round 5, block 23: readable sheet. Rows separated by thin concrete rules,
-   * 14px row padding, 17px text (16px on mobile), mono only for numbers and
-   * labels. Brand rows keep the ink rule above. Shared values with
-   * FlourOverview.astro so both tables read the same. */
-  .flour-sheet {
-    color: var(--ink);
-  }
-
-  /* The intro opens the sheet. */
   .flour-sheet__intro {
     max-width: 60ch;
-    padding: 16px 16px 4px;
+    margin-bottom: 16px;
     font-size: 17px;
     line-height: 1.5;
   }
 
-  .flour-sheet__table {
-    width: 100%;
-    border-collapse: collapse;
+  /* Rows left, the mill video right of them (round 7, blocks 46/48). */
+  .flour-sheet__card--video .flour-sheet__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(240px, 22vw, 320px);
+    gap: 24px;
+    align-items: start;
   }
 
-  .flour-sheet__columns th {
-    padding: 14px 16px 8px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 400;
-    color: var(--muted);
-    text-align: left;
-    text-transform: lowercase;
-    white-space: nowrap;
-  }
-
-  /* Brand row with an ink rule above. Round 5: the same style as the
-   * equipment subheadings (FaqItem .faq-item__subheading: Display,
-   * uppercase, 24px, 18px on mobile). */
-  .flour-sheet__group-row th {
-    padding: 28px 16px 10px;
-    border-top: var(--rule) solid var(--ink);
-    font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 900;
-    line-height: 1.1;
-    text-align: left;
-    text-transform: uppercase;
-  }
-
-  /* Round 7, block 46: the mill video in a free column right of the table,
-   * level with its brand row. Its row has no height; the figure keeps its
-   * static (top) position and is pinned to the right edge of the sheet. */
-  .flour-sheet--with-video {
-    --flour-video-width: clamp(240px, 22vw, 320px);
-    --flour-video-gap: 32px;
-    position: relative;
-  }
-
-  .flour-sheet--with-video .flour-sheet__table {
-    width: calc(100% - var(--flour-video-width) - var(--flour-video-gap));
-  }
-
-  .flour-sheet__video-row td {
-    height: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .flour-sheet__video-row :global(.flour-sheet__video) {
-    position: absolute;
-    right: 16px;
-    width: var(--flour-video-width);
-    margin-top: 28px;
-  }
-
-  .flour-sheet__row > * {
-    padding: 14px 16px;
-    border-top: var(--rule-thin) solid var(--concrete);
-    font-size: 17px;
-    line-height: 1.5;
-    text-align: left;
-    vertical-align: baseline;
-  }
-
-  .flour-sheet__group-row + .flour-sheet__row > * {
-    border-top: 0;
-  }
-
-  .flour-sheet__group .flour-sheet__row:last-child > * {
-    padding-bottom: 22px;
-  }
-
-  .flour-sheet__flour {
-    width: 28%;
-    font-weight: 400;
-  }
-
-  .flour-sheet__name {
-    display: block;
-    font-weight: 700;
-  }
-
-  .flour-sheet__table .flour-sheet__protein {
-    width: 1%;
-    padding-right: 32px;
-    font-family: var(--font-mono);
-    font-size: 15px;
-    text-align: right;
-    white-space: nowrap;
-  }
-
-  .flour-sheet__columns .flour-sheet__protein {
-    font-size: 11px;
-  }
-
-  .flour-sheet__table td.flour-sheet__text:nth-child(3) {
-    width: 34%;
+  .flour-sheet__card--video :global(.flour-sheet__video) {
+    margin: 0 4px 4px 0;
   }
 
   .flour-sheet__rules {
@@ -225,103 +106,20 @@ const hasVideo = flours.groups.some((group) => group.video);
     margin-top: 10px;
   }
 
-  /* 390: stacked rows, labels above the values, no sideways scrolling. */
+  /* 390: the video under the brand's rows. */
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    /* The video goes under its brand's rows, in the flow. */
-    .flour-sheet--with-video .flour-sheet__table {
-      width: 100%;
-    }
-
-    .flour-sheet__group {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .flour-sheet__video-row {
-      display: block;
-      order: 1;
-    }
-
-    .flour-sheet__video-row td {
-      display: block;
-      height: auto;
-      padding: 16px 12px 22px;
-    }
-
-    .flour-sheet__video-row :global(.flour-sheet__video) {
-      position: static;
-      width: min(100%, 320px);
-      margin-top: 0;
-    }
-
     .flour-sheet__intro {
-      padding: 14px 12px;
       font-size: 16px;
     }
 
-    .flour-sheet__columns {
-      display: none;
+    .flour-sheet__card--video .flour-sheet__body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
     }
 
-    .flour-sheet__group-row th {
-      padding: 24px 12px 6px;
-      font-size: 18px;
-    }
-
-    .flour-sheet__table,
-    .flour-sheet__group-row,
-    .flour-sheet__group-row th,
-    .flour-sheet__row {
-      display: block;
-    }
-
-    .flour-sheet__row {
-      margin: 0 12px;
-      padding: 14px 0 16px;
-      border-top: var(--rule-thin) solid var(--concrete);
-    }
-
-    .flour-sheet__group-row + .flour-sheet__row {
-      border-top: 0;
-      padding-top: 6px;
-    }
-
-    .flour-sheet__row > *,
-    .flour-sheet__group .flour-sheet__row:last-child > *,
-    .flour-sheet__table .flour-sheet__protein,
-    .flour-sheet__table td.flour-sheet__text:nth-child(3) {
-      display: block;
-      width: auto;
-      padding: 0;
-      border-top: 0;
-      font-size: 16px;
-      text-align: left;
-    }
-
-    .flour-sheet__flour {
-      margin-bottom: 4px;
-      font-size: 17px;
-    }
-
-    .flour-sheet__table .flour-sheet__protein {
-      font-size: 15px;
-    }
-
-    .flour-sheet__protein,
-    .flour-sheet__text {
-      margin-top: 10px;
-    }
-
-    /* Eiweiß, Besonderheit and Wofür with a small label above (SPEC §9, B-096). */
-    .flour-sheet__protein::before,
-    .flour-sheet__text::before {
-      content: attr(data-label);
-      display: block;
-      margin-bottom: 2px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      line-height: 1.4;
-      color: var(--muted);
+    .flour-sheet__card--video :global(.flour-sheet__video) {
+      width: min(100% - 24px, 320px);
+      margin: 0 12px 12px;
     }
   }
 </style>

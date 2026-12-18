@@ -403,20 +403,23 @@ const flours = YAML.parse(readFileSync('src/content/flours/flours.yaml', 'utf8')
   const st = flours.draft ? E : F;
   row('Mehle · Überschrift (ausklappbar) · FlourTable.astro', 'Mehle', F);
   row(`${fl} › intro`, flours.intro, st);
-  row('Mehle · Spaltenköpfe · FlourTable.astro', 'Mehl / Eiweiß / Besonderheit / Wofür', F);
+  // Round 7, block 49: one card per brand, Valentin's lines verbatim.
   flours.groups.forEach((group, g) => {
     row(
-      `${fl} › groups[${g}].heading (Marke${group.video ? ', mit Mühlenvideo' : ''})`,
-      group.heading,
-      st,
+      `${fl} › groups[${g}].heading (Karte${group.video ? ', mit Mühlenvideo' : ''})`,
+      group.heading.toUpperCase(),
+      F,
     );
-    group.flours.forEach((flour, f) =>
+    group.flours.forEach((flour, f) => {
       row(
-        `${fl} › groups[${g}].flours[${f}] (Ballaststoffe nicht angezeigt)`,
-        [flour.name, flour.protein, flour.note, flour.use].join(' / '),
-        st,
-      ),
-    );
+        `${fl} › groups[${g}].flours[${f}] (Name / Eiweiß; Ballaststoffe nicht angezeigt)`,
+        flour.protein ? `${flour.name} / ${flour.protein} Eiweiß` : flour.name,
+        F,
+      );
+      if (!flour.protein)
+        row(`${fl} › groups[${g}].flours[${f}].protein`, 'TODO(valentin): eiweiß', T);
+      row(`${fl} › groups[${g}].flours[${f}].description`, flour.description, F);
+    });
   });
   flours.rules.forEach((rule, r) => row(`${fl} › rules[${r}]`, rule, st));
 }

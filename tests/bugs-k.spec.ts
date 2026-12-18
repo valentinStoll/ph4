@@ -124,15 +124,12 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
     }
   });
 
-  test('flour sheet: no unit label, eiweiß labelled in stacked rows', async ({ page }) => {
+  test('flour cards: no unit label, protein named "Eiweiß"', async ({ page }) => {
     await expect(page.locator('.flour-sheet__unit')).toHaveCount(0);
     await expect(page.locator('.flour-sheet')).not.toContainText('werte pro 100 g');
-    if (!isMobile(page)) return;
-    const labels = await page
-      .locator('.flour-sheet__row .flour-sheet__protein')
-      .evaluateAll((cells) => cells.map((cell) => getComputedStyle(cell, '::before').content));
-    expect(labels.length).toBeGreaterThan(5);
-    expect(labels.every((label) => label === '"eiweiß"')).toBe(true);
+    const values = await page.locator('[data-flour-protein]').allTextContents();
+    expect(values.length).toBeGreaterThan(5);
+    for (const value of values) expect(value).toMatch(/Eiweiß$/);
   });
 
   test('one tag column width for every question of a tagged topic', async ({ page }) => {

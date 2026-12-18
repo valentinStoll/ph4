@@ -330,22 +330,24 @@ const generalFaq = defineCollection({
   schema: generalFaqSchema,
 });
 
-// Values per 100 g as display strings: "14,1 g", "ca. 11 g", "–" when unknown.
+// Values per 100 g as display strings: "14,1 g". Round 7, block 49: a flour
+// without a known protein value leaves `protein` out (no value, no dotted
+// line on the card; TODO(valentin): eiweiß in the data).
 const flourSchema = z.object({
   name: z.string().min(1),
-  protein: z.string().min(1),
+  protein: z.string().min(1).optional(),
   // Kept in the data, never shown on the site (Valentin: values not reliable).
   fiber: z.string().min(1),
-  note: z.string().min(1),
-  use: z.string().min(1),
+  // The italic line under the flour (Valentin's wording).
+  description: z.string().min(1),
 });
 
 // The flours Valentin uses (one file, replaced as a whole when he updates it).
 const floursSchema = z.object({
   draft: z.boolean(),
   intro: z.string().min(1),
-  // One group per brand (round 5, block 22); `video` is the media stem of the
-  // mill loop in public/media/, linked once at the brand name.
+  // One card per brand (round 5, block 22; round 7, block 49); `video` is the
+  // media stem of the mill loop in public/media/, shown beside the brand's rows.
   groups: z
     .array(
       z.object({

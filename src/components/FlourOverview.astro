@@ -9,11 +9,11 @@
  * crumb photo when the variant has one (CrumbPhotoPopup). Below the line the
  * variant's description (`variants[].taste`) in an italic serif, muted.
  *
- * Rows get a light background on hover; its corners are concentric with the
- * card's. At 390 flour and bread name stack, without the leader.
+ * Layout and styles: src/styles/menu-card.css (shared with "Mehle").
  */
 import CrumbPhotoPopup from './CrumbPhotoPopup.astro';
 import HomeFoldSection from './HomeFoldSection.astro';
+import '../styles/menu-card.css';
 import { glueUnits } from '../lib/typography';
 import { withBase } from '../lib/url';
 import type { RecipeEntry, RecipeVariant, Recipe } from '../lib/recipes';
@@ -62,26 +62,26 @@ const cards = recipes
   section="flour-overview"
   class="flour-overview"
 >
-  <div class="flour-overview__cards">
+  <div class="menu-cards">
     {cards.map((card) => (
-      <section
-        class="flour-overview__card"
-        aria-labelledby={`${card.id}-overview`}
-        data-overview-card
-      >
-        <h3 class="flour-overview__title" id={`${card.id}-overview`}>
+      <section class="menu-card" aria-labelledby={`${card.id}-overview`} data-overview-card>
+        <h3 class="menu-card__title" id={`${card.id}-overview`}>
           <a href={card.href}>{card.title}</a>
         </h3>
-        <ul class="flour-overview__rows">
+        <ul class="menu-card__rows">
           {card.rows.map((row) => (
-            <li class="flour-overview__row" data-overview-row>
-              <p class="flour-overview__line">
-                <span class="flour-overview__flours">{glueUnits(row.flours)}</span>
-                <span class="flour-overview__leader" aria-hidden="true" />
-                <span class="flour-overview__bread">{row.bread}</span>
+            <li class="menu-card__row" data-overview-row>
+              <p class="menu-card__line">
+                <span class="menu-card__name" data-overview-flours>
+                  {glueUnits(row.flours)}
+                </span>
+                <span class="menu-card__leader" aria-hidden="true" />
+                <span class="menu-card__value" data-overview-bread>
+                  {row.bread}
+                </span>
                 <CrumbPhotoPopup src={row.crumbPhoto} name={row.bread} id={row.id} align="end" />
               </p>
-              <p class="flour-overview__description">{glueUnits(row.description)}</p>
+              <p class="menu-card__description">{glueUnits(row.description)}</p>
             </li>
           ))}
         </ul>
@@ -89,135 +89,3 @@ const cards = recipes
     ))}
   </div>
 </HomeFoldSection>
-
-<style>
-  /* Round 7, block 44: layout of incoming/referenz-mehl-brot.html, colours
-   * and type from the site tokens. Cards stacked in full width, no grid; the
-   * variants are rows inside the card. The hover area of a row is concentric
-   * with the card: row radius = card radius - card padding - card border. */
-  .flour-overview__cards {
-    --overview-card-radius: 20px;
-    --overview-card-padding: 8px;
-    --overview-card-border: var(--rule-thin);
-    --overview-row-radius: calc(
-      var(--overview-card-radius) - var(--overview-card-padding) - var(--overview-card-border)
-    );
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .flour-overview__card {
-    padding: var(--overview-card-padding);
-    border: var(--overview-card-border) solid var(--concrete);
-    border-radius: var(--overview-card-radius);
-    background: var(--sheet);
-    color: var(--ink);
-  }
-
-  .flour-overview__title {
-    margin: 8px 12px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.14em;
-    line-height: 1.4;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
-  .flour-overview__title a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .flour-overview__title a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .flour-overview__rows {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .flour-overview__row {
-    padding: 10px 12px;
-    border-radius: var(--overview-row-radius);
-    transition: background-color var(--dur-fast);
-  }
-
-  .flour-overview__row:hover {
-    background: color-mix(in srgb, var(--ink) 5%, transparent);
-  }
-
-  .flour-overview__line {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin: 0;
-    line-height: 1.35;
-  }
-
-  .flour-overview__flours {
-    min-width: 0;
-    font-size: 19px;
-    font-weight: 500;
-  }
-
-  /* Dotted leader between flour and bread name. */
-  .flour-overview__leader {
-    flex: 1;
-    min-width: 20px;
-    border-bottom: 2px dotted var(--concrete);
-    transform: translateY(-4px);
-  }
-
-  .flour-overview__bread {
-    font-size: 18px;
-    font-weight: 500;
-    color: var(--accent);
-    white-space: nowrap;
-  }
-
-  .flour-overview__line :global(.crumb-photo) {
-    margin-left: 0;
-    color: var(--accent);
-  }
-
-  .flour-overview__description {
-    margin: 2px 0 0;
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 17px;
-    line-height: 1.45;
-    color: var(--muted);
-  }
-
-  /* 390: flour above the bread name, no leader. */
-  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .flour-overview__line {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-    }
-
-    .flour-overview__leader {
-      display: none;
-    }
-
-    .flour-overview__flours {
-      font-size: 17px;
-    }
-
-    .flour-overview__bread {
-      font-size: 17px;
-      white-space: normal;
-    }
-
-    .flour-overview__description {
-      font-size: 16px;
-    }
-  }
-</style>

@@ -7,66 +7,58 @@
 # Valentin's warning, the fibre values are not reliable.
 draft: true
 intro: "Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g."
+# Round 7, block 49: menu cards (name · dotted line · Eiweiß, one italic line
+# below), Valentin's wording verbatim. A flour without `protein` shows no value
+# and no dotted line. Older long names, notes and uses replaced by his lines.
 groups:
   - heading: "Molen de Windotter"
     video: muehle-windotter
     flours:
-      - name: "T55 / T550 (Tarwebloem T55/505)"
+      - name: "T55"
         protein: "14,1 g"
         fiber: "2,7 g"
-        note: "mit Weizengluten aufgestärkt, stärkstes Mehl"
-        use: "Ciabatta, Focaccia, Toast, Teige mit 75–85 % Wasser"
-      - name: "T65 (Franse Tarwebloem T65)"
+        description: "Mit Weizengluten aufgestärkt, mein stärkstes Mehl. Gut für Ciabatta, Focaccia und Toast."
+      - name: "T65"
         protein: "11,1 g"
         fiber: "1,4 g"
-        note: "mit Malz und Enzym, bräunt gut, kräftiger Geschmack"
-        use: "Baguette, Landbrot, Standardbrot (68–75 % Wasser)"
+        description: "Mit Malz, bräunt gut und schmeckt kräftig. Gut für Baguette, Landbrot und Standardbrot."
   - heading: "Heimatsmühle"
     flours:
-      - name: "Weizenmehl Type 1050"
+      - name: "550 S-Fit"
+        protein: "12 g"
+        fiber: "4,1 g"
+        description: "Für ein deutsches 550 sehr backstark. Gut für Weißbrot, gern 50/50 mit 1050."
+      - name: "1050"
         protein: "12 g"
         fiber: "5,5 g"
-        note: "kein Vollkorn, aber kräftiger und dunkler"
-        use: "helles Landbrot, Mischungen, Ersatz für T65 in Vollkornbroten"
+        description: "Kein Vollkorn, aber kräftiger und dunkler. Gut für Landbrot und Mischungen."
       - name: "Weizenvollkorn"
         protein: "11 g"
         fiber: "10 g"
-        note: "bindet mehr Wasser, gärt schneller"
-        use: "Vollkornanteil im Brot"
+        description: "Bindet mehr Wasser und gärt schneller."
       - name: "Dinkelvollkorn"
         protein: "12 g"
         fiber: "12 g"
-        note: "empfindliches Gluten: wenig kneten, sanft falten"
-        use: "Dinkelanteil bis ca. 30 %"
-      # 550 S-Fit is a Heimatsmühle flour (round 6, block 28).
-      - name: "Weizenmehl Type 550 S-Fit"
-        protein: "12 g"
-        fiber: "4,1 g"
-        note: "laut Packung hoher Feuchtklebergehalt, für ein deutsches 550 sehr backstark"
-        use: "Weißbrot, gern 50/50 mit 1050"
-  - heading: "Luna e Terra (Demeter)"
+        description: "Empfindliches Gluten, sanft falten. Bis ca. 30 % im Brot."
+  - heading: "Luna e Terra"
     flours:
-      - name: "Weizenmehl (Tarwebloem)"
-        protein: "–"
+      # TODO(valentin): eiweiß
+      - name: "Weizenmehl"
         fiber: "–"
-        note: "Type unbekannt"
-        use: "helle Brote, besser gemischt mit stärkerem Mehl"
+        description: "Type unbekannt. Für helle Brote, gemischt mit stärkerem Mehl."
+      # TODO(valentin): eiweiß
       - name: "Weizenvollkorn"
-        protein: "–"
         fiber: "–"
-        note: "bindet mehr Wasser, gärt schneller"
-        use: "Vollkornanteil im Brot"
-      - name: "Dinkelvollkorn (Volkoren Speltmeel)"
-        protein: "–"
+        description: "Für den Vollkornanteil im Brot."
+      # TODO(valentin): eiweiß
+      - name: "Dinkelvollkorn"
         fiber: "–"
-        note: "empfindliches Gluten: wenig kneten, sanft falten"
-        use: "Dinkelanteil bis ca. 30 %"
-      - name: "Roggenvollkorn (Roggemeel Volkoren)"
+        description: "Bis ca. 30 % im Brot."
+      - name: "Roggenvollkorn"
         protein: "9,5 g"
         fiber: "13 g"
-        note: "kaum backstarkes Gluten, viel Aroma, hält Brot lange saftig"
-        use: "Starter füttern, 10–20 % im Brot"
-# Three plain sentences below the table, no list markers (Valentin's voice,
+        description: "Viel Aroma, hält das Brot lange saftig. Zum Füttern vom Starter und für 10–20 % im Brot."
+# Three plain sentences below the cards, no list markers (Valentin's voice,
 # QA Q25); kept as written before, not the shorter "Faustregeln" of the list.
 rules:
   - "Die Backstärke steht im Eiweiß, nicht in der Type-Zahl. Für Brot nehme ich mindestens 11 g, für viel Wasser 12 bis 14 g."

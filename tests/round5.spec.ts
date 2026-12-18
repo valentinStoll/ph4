@@ -190,7 +190,7 @@ test.describe('4. flour overview on home', () => {
     await expect(overview.locator('[data-overview-card]')).toHaveCount(4);
     await expect(overview.locator('[data-overview-row]')).toHaveCount(12);
     await overview.locator('summary').click();
-    const descriptions = await overview.locator('.flour-overview__description').allInnerTexts();
+    const descriptions = await overview.locator('.menu-card__description').allInnerTexts();
     for (const description of descriptions) expect(description).not.toContain(':');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       page.viewportSize()!.width,
@@ -206,19 +206,7 @@ test.describe('4. flour overview on home', () => {
 });
 
 test.describe('5. FAQ', () => {
-  test('flour group headings use the equipment subheading style', async ({ page }) => {
-    await open(page, '');
-    const style = (selector: string) =>
-      page
-        .locator(selector)
-        .first()
-        .evaluate((element) => {
-          const css = getComputedStyle(element);
-          return [css.fontFamily, css.fontSize, css.fontWeight, css.textTransform].join('|');
-        });
-    expect(await style('.flour-sheet__group-row th')).toBe(await style('.faq-item__subheading'));
-  });
-
+  // Round 7, block 49: the brand headings are menu-card titles now (tests/round7.spec.ts).
   test('FAQ stays grouped by topic with tags, answer-width variants stay on the test page', async ({
     page,
   }) => {
@@ -808,15 +796,15 @@ test.describe('22. flours as own section', () => {
     await expect(
       page.locator('.home-lessons__item', { hasText: 'Welche Mehle verwende ich?' }),
     ).toHaveCount(0);
-    // One mill video, in the Windotter row group (round 7, block 46: shown
-    // large beside the rows); flour rows carry no origin.
+    // One mill video, in the Windotter card (round 7, blocks 46/49);
+    // flour rows carry no origin.
     await expect(page.locator('[data-origin-video]')).toHaveCount(1);
     await expect(
       flours
-        .locator('.flour-sheet__group', { hasText: 'Molen de Windotter' })
+        .locator('[data-flour-brand]', { hasText: 'Molen de Windotter' })
         .locator('[data-origin-video]'),
     ).toHaveCount(1);
-    await expect(flours.locator('.flour-sheet__row [data-origin-video]')).toHaveCount(0);
+    await expect(flours.locator('[data-flour-row] [data-origin-video]')).toHaveCount(0);
   });
 });
 

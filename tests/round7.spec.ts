@@ -94,8 +94,9 @@ const MENU: [string, [string, string, string][]][] = [
   ],
 ];
 
-/** Normalises the non-breaking spaces glueUnits() inserts. */
-const plain = (text: string) => text.replace(/[  ]/g, ' ').trim();
+/** Normalises the non-breaking spaces and word joiners glueUnits() inserts. */
+const plain = (text: string) =>
+  text.replace(/[\u00a0\u202f]/g, ' ').replace(/\u2060/g, '').trim();
 
 test.describe('41/44. flour overview as menu cards', () => {
   test('home order: Mehle, overview, FAQ', async ({ page }) => {
@@ -118,16 +119,14 @@ test.describe('41/44. flour overview as menu cards', () => {
     await expect(cards).toHaveCount(MENU.length);
     for (const [index, [title, rows]] of MENU.entries()) {
       const card = cards.nth(index);
-      expect((await card.locator('.flour-overview__title').innerText()).trim()).toBe(title);
+      expect((await card.locator('.menu-card__title').innerText()).trim()).toBe(title);
       const rowLocator = card.locator('[data-overview-row]');
       await expect(rowLocator).toHaveCount(rows.length);
       for (const [rowIndex, [flour, bread, description]] of rows.entries()) {
         const row = rowLocator.nth(rowIndex);
-        expect(plain(await row.locator('.flour-overview__flours').innerText())).toBe(flour);
-        expect(plain(await row.locator('.flour-overview__bread').innerText())).toBe(bread);
-        expect(plain(await row.locator('.flour-overview__description').innerText())).toBe(
-          description,
-        );
+        expect(plain(await row.locator('[data-overview-flours]').innerText())).toBe(flour);
+        expect(plain(await row.locator('[data-overview-bread]').innerText())).toBe(bread);
+        expect(plain(await row.locator('.menu-card__description').innerText())).toBe(description);
       }
     }
   });
@@ -137,13 +136,13 @@ test.describe('41/44. flour overview as menu cards', () => {
   }, testInfo) => {
     const overview = await openOverview(page);
     const accent = 'rgb(26, 53, 196)';
-    await expect(overview.locator('.flour-overview__title').first()).toHaveCSS('color', accent);
-    await expect(overview.locator('.flour-overview__bread').first()).toHaveCSS('color', accent);
-    await expect(overview.locator('.flour-overview__flours').first()).toHaveCSS(
+    await expect(overview.locator('.menu-card__title').first()).toHaveCSS('color', accent);
+    await expect(overview.locator('[data-overview-bread]').first()).toHaveCSS('color', accent);
+    await expect(overview.locator('[data-overview-flours]').first()).toHaveCSS(
       'font-weight',
       '500',
     );
-    const description = overview.locator('.flour-overview__description').first();
+    const description = overview.locator('.menu-card__description').first();
     await expect(description).toHaveCSS('font-style', 'italic');
     expect(await description.evaluate((el) => getComputedStyle(el).fontFamily)).toContain(
       'Source Serif 4',
@@ -192,9 +191,9 @@ test.describe('41/44. flour overview as menu cards', () => {
   test('leader on desktop; stacked without leader on mobile', async ({ page }, testInfo) => {
     const overview = await openOverview(page);
     const row = overview.locator('[data-overview-row]').first();
-    const leader = row.locator('.flour-overview__leader');
-    const flourBox = (await row.locator('.flour-overview__flours').boundingBox())!;
-    const breadBox = (await row.locator('.flour-overview__bread').boundingBox())!;
+    const leader = row.locator('.menu-card__leader');
+    const flourBox = (await row.locator('[data-overview-flours]').boundingBox())!;
+    const breadBox = (await row.locator('[data-overview-bread]').boundingBox())!;
     if (testInfo.project.name.startsWith('mobile')) {
       await expect(leader).toBeHidden();
       expect(breadBox.y).toBeGreaterThanOrEqual(flourBox.y + flourBox.height - 1);
@@ -304,12 +303,10 @@ test.describe('46/48. mill video large beside Molen de Windotter', () => {
 
     const box = (await figure.boundingBox())!;
     expect(box.width).toBeGreaterThanOrEqual(240);
-    const brand = flours.locator('.flour-sheet__group-row', { hasText: 'Molen de Windotter' });
+    const card = flours.locator('[data-flour-brand]', { hasText: 'Molen de Windotter' });
+    const brand = card.locator('[data-flour-row]').first();
     const brandBox = (await brand.boundingBox())!;
-    const lastRow = flours
-      .locator('.flour-sheet__group', { hasText: 'Molen de Windotter' })
-      .locator('.flour-sheet__row')
-      .last();
+    const lastRow = card.locator('[data-flour-row]').last();
     const lastBox = (await lastRow.boundingBox())!;
     if (testInfo.project.name.startsWith('mobile')) {
       expect(box.y).toBeGreaterThanOrEqual(lastBox.y + lastBox.height - 1);
@@ -384,6 +381,90 @@ test.describe('47. photos per variant', () => {
     await expect(triggers.nth(1)).toHaveAttribute(
       'aria-label',
       'Krumenfoto: Dunkel · Weizen + Dinkel',
+    );
+  });
+});
+
+test.describe('49. Mehle as menu cards', () => {
+  /** Valentin's list: brand, then [name, protein or null, line]. */
+  const BRANDS: [string, [string, string | null, string][]][] = [
+    [
+      'MOLEN DE WINDOTTER',
+      [
+        [
+          'T55',
+          '14,1 g',
+          'Mit Weizengluten aufgestärkt, mein stärkstes Mehl. Gut für Ciabatta, Focaccia und Toast.',
+        ],
+        [
+          'T65',
+          '11,1 g',
+          'Mit Malz, bräunt gut und schmeckt kräftig. Gut für Baguette, Landbrot und Standardbrot.',
+        ],
+      ],
+    ],
+    [
+      'HEIMATSMÜHLE',
+      [
+        [
+          '550 S-Fit',
+          '12 g',
+          'Für ein deutsches 550 sehr backstark. Gut für Weißbrot, gern 50/50 mit 1050.',
+        ],
+        [
+          '1050',
+          '12 g',
+          'Kein Vollkorn, aber kräftiger und dunkler. Gut für Landbrot und Mischungen.',
+        ],
+        ['Weizenvollkorn', '11 g', 'Bindet mehr Wasser und gärt schneller.'],
+        ['Dinkelvollkorn', '12 g', 'Empfindliches Gluten, sanft falten. Bis ca. 30 % im Brot.'],
+      ],
+    ],
+    [
+      'LUNA E TERRA',
+      [
+        ['Weizenmehl', null, 'Type unbekannt. Für helle Brote, gemischt mit stärkerem Mehl.'],
+        ['Weizenvollkorn', null, 'Für den Vollkornanteil im Brot.'],
+        ['Dinkelvollkorn', null, 'Bis ca. 30 % im Brot.'],
+        [
+          'Roggenvollkorn',
+          '9,5 g',
+          'Viel Aroma, hält das Brot lange saftig. Zum Füttern vom Starter und für 10–20 % im Brot.',
+        ],
+      ],
+    ],
+  ];
+
+  test('one card per brand with Valentin’s lines; no value means no leader', async ({ page }) => {
+    await open(page, '');
+    const section = page.locator('[data-home-section="flours"]');
+    await section.locator('summary').click();
+    const cards = section.locator('[data-flour-brand]');
+    await expect(cards).toHaveCount(BRANDS.length);
+    for (const [index, [brand, rows]] of BRANDS.entries()) {
+      const card = cards.nth(index);
+      expect((await card.locator('.menu-card__title').innerText()).trim()).toBe(brand);
+      const rowLocator = card.locator('[data-flour-row]');
+      await expect(rowLocator).toHaveCount(rows.length);
+      for (const [rowIndex, [name, protein, line]] of rows.entries()) {
+        const row = rowLocator.nth(rowIndex);
+        expect(plain(await row.locator('[data-flour-name]').innerText())).toBe(name);
+        expect(plain(await row.locator('.menu-card__description').innerText())).toBe(line);
+        if (protein) {
+          expect(plain(await row.locator('[data-flour-protein]').innerText())).toBe(
+            `${protein} Eiweiß`,
+          );
+          await expect(row.locator('.menu-card__leader')).toHaveCount(1);
+        } else {
+          await expect(row.locator('[data-flour-protein]')).toHaveCount(0);
+          await expect(row.locator('.menu-card__leader')).toHaveCount(0);
+        }
+      }
+    }
+    await expect(section).not.toContainText(/keine Angabe|Ballaststoff/);
+    await expect(section.locator('.menu-card__description').first()).toHaveCSS(
+      'font-style',
+      'italic',
     );
   });
 });
