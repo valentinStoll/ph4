@@ -121,11 +121,6 @@ entries:
     question: "Der Laib reißt seitlich auf statt nach oben."
     answer: "Wahrscheinlich lag der Schnitt zu tief an der Flanke. Er gehört auf die Oberseite, 2–3 cm seitlich der Mitte, etwa 1 cm tief, im flachen Winkel von rund 30°, ohne abzusetzen."
   - topic: Backen & Aufbewahren
-    tag: ging schief
-    # from BR-03 (draft)
-    question: "Die Kruste am Ausbund wird fast schwarz."
-    answer: "Mit Malz im T65 wird die Kruste schneller braun. Die offene Phase kürzen oder nach dem Deckel etwas kühler weiterbacken."
-  - topic: Backen & Aufbewahren
     tag: abkürzung
     # from BR-05 (draft; the answer is Valentin's text)
     question: "Der Toast geht in der Form nicht bis zum Deckel auf."
