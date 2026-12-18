@@ -60,9 +60,11 @@ test('keyboard only: open, trap focus, Esc closes and returns focus', async ({ p
   const linkCount = await links.count();
   expect(linkCount).toBeGreaterThanOrEqual(2);
   await expect(links.first()).toBeFocused();
-  await expect(links.first()).toHaveText('Start');
-  await expect(links.first()).toHaveAttribute('href', basePath());
-  await expect(links.nth(1)).toHaveAttribute('href', /\/starter\/$/);
+  // Round 6, block 30: no "Start" link (the wordmark leads home), Starter first.
+  await expect(links.first()).toHaveText('Starter');
+  await expect(links.first()).toHaveAttribute('href', /\/starter\/$/);
+  await expect(page.locator(PANEL_LINKS, { hasText: /^Start$/ })).toHaveCount(0);
+  await expect(page.locator(WORDMARK)).toHaveAttribute('href', basePath());
 
   // Tab through all links, then wrap to the pill (wordmark link, "schließen").
   for (let index = 1; index < linkCount; index += 1) {

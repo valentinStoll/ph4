@@ -1,8 +1,9 @@
 ---
 /**
  * Site navigation (SPEC §3 MorphNav). Renders the closed pill (wordmark link
- * "pH4" + "rezepte +" button) and the link list of Start, the starter and all
- * recipes as a <template>; src/lib/morphNav.ts (vanilla, no framework) clones
+ * "pH4" + "rezepte +" button) and the link list of the starter and all
+ * recipes as a <template> (round 6, block 30: no "Start" link, the wordmark
+ * leads home); src/lib/morphNav.ts (vanilla, no framework) clones
  * the list into the panel when the pill opens. A static spacer keeps the page
  * content below the fixed pill (Final-Start header: 20px + 44px + 20px).
  * Without JS the pill cannot open; a <noscript> list of the same links stays
@@ -25,7 +26,6 @@ interface NavEntry {
 
 const homeHref = withBase('/');
 const entries: NavEntry[] = [
-  { code: 'START', title: 'Start', href: withBase('/') },
   { code: starter.code, title: starter.title, href: withBase('/starter/') },
   ...recipes.map(({ id, data }) => ({
     code: data.code,
