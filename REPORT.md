@@ -67,21 +67,43 @@ Eigene Grundradien: Karte 20 px, Zeile 12 px, gerahmtes Medium 0.
 
 Bei Roggenmischbrot, Saatenbrot, Focaccia und Ciabatta gab es nie ein Foto, also bleibt dort die Fläche. Nur der Toast hatte eins, und das bleibt mit Hinweis.
 
-### Widersprüche, die ich bewusst aufgelöst habe
+### Widersprüche (von dir entschieden)
 
-- CLAUDE.md sagt „keine runden Karten“ und base.css „kein border-radius“. Deine Blöcke 41, 44 und 42 verlangen runde Karten, also gilt hier dein Auftrag. Der Smoke-Test lässt jetzt nur Radien aus Variablen zu.
-- Die Prägung am Logo ist ein `drop-shadow`. Der ist im Test nur für das Logo erlaubt, sonst nirgends.
+- **Runde Karten:** CLAUDE.md und base.css haben runde Karten verboten. Nach deiner Antwort sind sie jetzt in beiden Dateien erlaubt, mit konzentrischen Radien nach Block 42. Der Smoke-Test lässt nur Radien aus den Variablen zu.
+- **Prägung am Logo:** Die leichte Prägung ist ein `drop-shadow`. Sie ist jetzt in beiden Dateien am Logo erlaubt, sonst nirgends.
 - Source Serif 4 ist eine neue Schrift, lokal über @fontsource eingebunden, nur in kursiv 400.
 
-### Fragen an dich (Runde 7)
+### Deine Antworten auf die Fragen von Runde 7
 
-1. **Eiweiß-Angabe:** Rechts steht überall „… g Eiweiß“. Reicht nur „14,1 g“?
-2. **Weizenbrot beim ersten Aufruf:** Vorausgewählt ist Pain de Campagne, und dafür gibt es noch kein Foto. Darum zeigt das erste Bild „foto folgt“. Soll Landbrot vorausgewählt sein, solange nur dafür Fotos da sind?
-3. **Weizenbrot, Seitenleiste:** Mit dem quadratischen Krumenfoto ist die Seitenleiste neben dem Arbeitsplan auf dem Laptop höher als der Bildschirm. Sie scrollt mit, bis ihr Ende erreicht ist. Ist das so in Ordnung?
+1. **Eiweiß:** „14,1 g Eiweiß“ bleibt überall ausgeschrieben. Daran ändert sich nichts.
+2. **Vorauswahl:**
+   - Solange Fotos fehlen, ist die Variante mit Foto vorausgewählt: beim Weizenbrot Landbrot, beim Vollkornbrot Dunkel · Weizen + Dinkel. Das Vollkornbrot startete schon so.
+   - Die Reihenfolge der Knöpfe bleibt. Dafür gibt es in den Rezeptdaten ein neues Feld `defaultVariant`.
+   - Seite, Knöpfe, PDF-Link und PDF-Vorschau folgen dieser Vorauswahl. Der PDF-Link ohne Zusatz zeigt jetzt das Landbrot.
+   - In `progress.md` steht, was du zurückstellen musst, wenn alle Fotos da sind: die Zeile `defaultVariant: herzhaft` in `br-01-weizenbrot.md` löschen.
+3. **Seitenleiste Weizenbrot** (`r7a-aside-before-1280x800` / `-after-1280x800`, `r7a-aside-before-1512x982` / `-after-1512x982`):
+   - Die Seitenleiste passt jetzt bei 1280×800 und 1512×982 in den Bildschirm, mit 24 px Luft oben und unten.
+   - Nur das Krumenfoto wird kleiner und bleibt quadratisch. Es steht mittig im Rahmen. Rahmen und „detail“-Leiste behalten die volle Breite, damit die Beschriftung lesbar bleibt.
+   - Größe des Fotos: 69 px bei 1280×800, 251 px bei 1512×982 und 349 px bei 1920×1080.
+   - Die „foto folgt“-Flächen von Pain de Campagne und Weißbrot sind jetzt auch quadratisch und passen genauso.
+   - Ein Test prüft beide Größen für alle drei Varianten.
+4. **Gärkorb:**
+   - Bei 1× steht überall „gärkorb rund ø 22 cm oder oval 25 × 15 cm“: auf der Seite, im PDF und in den Vorlagen und der SPEC.
+   - Geändert sind BR-01 bis BR-04, die Vorlagen BR-01 und BR-02 in `content/recipes/`, die SPEC (mit beiden Körben) und der Kommentar in `PartsList.astro`.
+   - 0,5×, 1,5× und 2× bleiben, wie sie sind.
+   - Neu: „25 × 15 cm“ und „ø 22 cm“ brechen nicht mehr mitten in der Größe um. Vorher stand bei 1280 px „25 ×“ am Zeilenende.
+
+### Offene Fragen an dich (Runde 7)
+
+1. **Krumenfoto bei 1280×800:** Mit 69 px ist das Foto sehr klein. Ist das so in Ordnung, oder soll etwas anderes in der Seitenleiste Platz machen? Zum Beispiel könnte „Was ich gelernt habe“ wie auf dem Handy unter den Arbeitsplan rücken.
+2. **Andere Rezepte:** Auch die anderen Seitenleisten sind bei 1280×800 höher als der Bildschirm: Vollkornbrot 1010 px, Roggenmischbrot 989 px, Toast 1144 px. Beim Toast reicht es nicht einmal ohne Foto. Sollen die auch in den Bildschirm passen?
+3. **Hinweis zu Landbrot:** Dein Hinweis zum Landbrot ist bei 1280 px zweizeilig. Weil Landbrot jetzt vorausgewählt ist, beginnt die Stückliste bei 1280×800 etwa 20 px unter dem ersten Bildschirm. In Ordnung?
 
 ### Prüfungen
 
 Nach Block 43: `npm run build` ohne Fehler und ohne „does not fit“, `npm run check` 0 Fehler, 0 Warnungen, 0 Hinweise, `npm run test:content` bestanden, volle Playwright-Suite 2589 bestanden, 0 fehlgeschlagen (807 übersprungen, das sind die Tests, die nur für Desktop oder nur für das Handy gelten). Nach dem Nachtrag zu den Eiweißwerten liefen Build, `check`, `test:content` und die betroffenen Suiten (round7, round5, home, smoke, bugs-k, faq-accordion) noch einmal: 1578 bestanden, 0 fehlgeschlagen.
+
+Nach deinen Antworten auf Runde 7 und der Gärkorb-Ergänzung lief alles noch einmal: `npm run build` ohne Fehler und ohne „does not fit“, `npm run check` 0/0/0, `npm run test:content` bestanden. Die volle Playwright-Suite: 2605 bestanden, 0 fehlgeschlagen. Die BR-01-Vergleichsbilder (erster Bildschirm, Arbeitsplan, PDF) sind neu aufgenommen, weil jetzt Landbrot vorausgewählt ist und die Gärkorb-Zeile anders lautet. Ich habe sie vorher angesehen.
 
 ## Runde 6 (Blöcke 28 bis 40)
 
