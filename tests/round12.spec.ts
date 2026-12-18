@@ -176,3 +176,25 @@ test.describe('68. Mehl note under the description, short arrow at it', () => {
     }
   });
 });
+
+/** The sheet look of blocks 69 and 76: 2px ink frame on lighter paper. */
+async function expectSheet(page: Page, selector: string) {
+  const sheet = page.locator(selector);
+  await expect(sheet).toHaveCSS('border-top-width', '2px');
+  await expect(sheet).toHaveCSS('border-top-style', 'solid');
+  await expect(sheet).toHaveCSS('border-top-color', 'rgb(17, 17, 17)');
+  await expect(sheet).toHaveCSS('background-color', 'rgb(236, 234, 228)');
+  await expect(sheet).toHaveCSS('border-top-left-radius', '0px');
+}
+
+test.describe('69. Über pH4 on its own sheet (variant B)', () => {
+  test('heading, text and photo inside one framed sheet; no DETAIL bar', async ({ page }) => {
+    await open(page, '');
+    await expectSheet(page, '.home-about .home-sheet');
+    const sheet = page.locator('.home-about .home-sheet');
+    await expect(sheet.locator('h2')).toHaveText('Über pH4');
+    await expect(sheet.locator('.home-about__text p')).toHaveCount(6);
+    await expect(sheet.locator('.home-about__photo img')).toBeVisible();
+    await expect(sheet.locator('.home-about__photo figcaption')).toHaveCount(0);
+  });
+});

@@ -18,6 +18,7 @@ import FlourTable from '../components/FlourTable.astro';
 import MarginNote from '../components/MarginNote.astro';
 import { ABOUT, HOME_INTRO, META_DESCRIPTIONS } from '../content/site';
 import DetailPhoto from '../components/DetailPhoto.astro';
+import HomeSheet from '../components/HomeSheet.astro';
 import { findPhoto } from '../lib/photos';
 import {
   getFlours,
@@ -116,28 +117,31 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     <HomeLessons topics={getLessonTopics(await getGeneralFaq())} />
 
     <!-- Round 11, block 67: Valentin's text, verbatim, with his photo beside
-         the whole section (desktop right, phone between heading and text). -->
+         the whole section (desktop right, phone between heading and text).
+         Round 12, block 69: on its own sheet (variant B). -->
     <section class="home-about" aria-labelledby="ueber" data-home-section="about">
-      <div class="home-section-head home-about__head">
-        <Reveal as="h2" id="ueber" class="home-recipes__heading">
-          Über pH4
-        </Reveal>
-      </div>
-      <DetailPhoto
-        src={findPhoto(ABOUT.photo)}
-        alt={ABOUT.photoAlt}
-        sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), 400px"
-        class="home-about__photo"
-      />
-      <div class="home-about__text">
-        {ABOUT.intro.map((paragraph) => (
-          <p>{paragraph}</p>
-        ))}
-        <h3 class="home-about__subheading">{ABOUT.subheading}</h3>
-        {ABOUT.story.map((paragraph) => (
-          <p>{paragraph}</p>
-        ))}
-      </div>
+      <HomeSheet class="home-about__sheet">
+        <div class="home-section-head home-about__head">
+          <Reveal as="h2" id="ueber" class="home-recipes__heading">
+            Über pH4
+          </Reveal>
+        </div>
+        <DetailPhoto
+          src={findPhoto(ABOUT.photo)}
+          alt={ABOUT.photoAlt}
+          sizes="(max-width: 767px) calc(100vw - 72px), (pointer: coarse) and (max-height: 500px) calc(100vw - 72px), 400px"
+          class="home-about__photo"
+        />
+        <div class="home-about__text">
+          {ABOUT.intro.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+          <h3 class="home-about__subheading">{ABOUT.subheading}</h3>
+          {ABOUT.story.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </HomeSheet>
     </section>
   </div>
 </BaseLayout>
@@ -283,8 +287,13 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
 
   /* "Über pH4" (round 11, block 67): text in the body measure, Valentin's
    * photo beside the whole section (heading and text) on the right, in the
-   * grid of the recipe page (8/12 + 4/12, gap 56px). */
+   * grid of the recipe page (8/12 + 4/12, gap 56px). Round 12, block 69: all
+   * of it on its own sheet (HomeSheet). */
   .home-about {
+    padding-bottom: var(--space-2xl);
+  }
+
+  .home-about :global(.home-about__sheet) {
     display: grid;
     grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
     grid-template-areas:
@@ -293,7 +302,6 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     grid-template-rows: auto 1fr;
     column-gap: 56px;
     align-items: start;
-    padding-bottom: var(--space-2xl);
   }
 
   .home-about__head {
@@ -421,13 +429,16 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
 
     /* "Über pH4": heading, then Valentin's photo above the text. */
     .home-about {
+      padding-top: 30px;
+    }
+
+    .home-about :global(.home-about__sheet) {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas:
         'head'
         'photo'
         'text';
       grid-template-rows: auto;
-      padding-top: 30px;
     }
 
     .home-about :global(.home-about__photo) {

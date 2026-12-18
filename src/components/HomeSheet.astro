@@ -1,0 +1,51 @@
+---
+/**
+ * A sheet on the home page (round 12, blocks 69 and 76): a section set apart
+ * on its own sheet, framed in the page's style (2px ink frame, square like
+ * the Stückliste, Schriftfeld and photo frames) on lighter paper (--sheet,
+ * the tone of the Mehl cards and the "foto folgt" areas). Optional kicker on
+ * top in the style of the Mehl card heads (Mono, accent, uppercase).
+ * Used for "Über pH4" and for the two Mehl sections ("Alles zum Mehl").
+ */
+interface Props {
+  /** Small head line in Mono and accent, e.g. "Alles zum Mehl". */
+  kicker?: string;
+  class?: string;
+}
+
+const { kicker, class: extraClass } = Astro.props;
+---
+
+<div class:list={['home-sheet', extraClass]}>
+  {kicker && <p class="home-sheet__kicker">{kicker}</p>}
+  <slot />
+</div>
+
+<style>
+  .home-sheet {
+    padding: 40px 48px 44px;
+    border: var(--rule) solid var(--ink);
+    background: var(--sheet);
+  }
+
+  /* As the Mehl card heads (menu-card.css). */
+  .home-sheet__kicker {
+    margin: 0 0 18px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .home-sheet {
+      padding: 22px 16px 24px;
+    }
+
+    .home-sheet__kicker {
+      margin-bottom: 14px;
+    }
+  }
+</style>

@@ -53,11 +53,11 @@ test.describe('67. Über pH4', () => {
     const about = page.locator('[data-home-section="about"]');
     const photo = about.locator('.home-about__photo');
     await photo.scrollIntoViewIfNeeded();
-    // No valentin.jpg yet: the "foto folgt" frame, 4:3 like every placeholder.
-    await expect(photo.locator('.photo-placeholder')).toHaveText('foto folgt');
+    // Round 12: Valentin's photo (valentin.jpg, square) as delivered, whole.
+    await expect(photo.locator('img')).toBeVisible();
     await expect(photo.locator('figcaption')).toHaveCount(0);
     const box = (await photo.boundingBox())!;
-    expect(box.width / box.height).toBeCloseTo(4 / 3, 1);
+    expect(box.width / box.height).toBeCloseTo(1, 1);
     const head = (await about.locator('h2').boundingBox())!;
     const text = (await about.locator('.home-about__text').boundingBox())!;
     if (isMobile(testInfo.project.name)) {
