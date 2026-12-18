@@ -125,12 +125,6 @@ entries:
     # from BR-05 (draft; the answer is Valentin's text)
     question: "Der Toast geht in der Form nicht bis zum Deckel auf."
     answer: "Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied."
-  # Mehl
-  # Moved from BR-06 (round 5, block 10): draft until Valentin confirms.
-  - topic: Mehl
-    tag: ging schief
-    question: "Der Teig riss beim Dehnen und war zu flüssig."
-    answer: "Zu schwaches Mehl für 80 % Wasser (Tipo 00 mit etwa 9,8 % Eiweiß). Auf den Eiweißwert achten, nicht auf die Type. Mindestens 13 %."
   # Equipment
   - topic: Equipment
     question: "Was brauche ich am Anfang?"

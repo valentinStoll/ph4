@@ -35,7 +35,7 @@ test.describe('home lessons', () => {
       'Starter',
       'Teig & Gare',
       'Backen & Aufbewahren',
-      'Mehl',
+      // Review round (P-06): topic "Mehl" removed with its only question.
       'Equipment',
     ]);
     const items = page.locator('.home-lessons__item');
