@@ -84,6 +84,13 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [x] 18. FAQ: drop "oder schreib mir"; Klopftest and Klebeband am Glas as FAQ entries, removed as recipe margin notes.
 - [x] 19. Recipe margin notes exactly as given (all recipes: autolyse, salz, gärkorb where a basket is used; per recipe BR-02 dinkel variant, BR-03, BR-04, BR-05 only if not in the steps, BR-06, BR-07 ×2, BR-08); all other recipe margin notes removed; steps unchanged.
 - [x] 20. Legal: no Impressum; short /datenschutz page linked in the footer (GitHub Pages hosting with IP logs, no cookies, no tracking, local fonts; Verantwortlich Valentin Stoll, e-mail TODO(valentin)).
+- [x] 21. Home intro, Valentin's wording exactly ("pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. …").
+- [ ] 22. Flours as their own home section directly above the FAQ, grouped by brand (video linked once per brand).
+- [ ] 23. Readable tables (flour table and "Welches Mehl ergibt welches Brot?"): clear rows, spacing, calm type; stacked rows on mobile.
+- [ ] 24. List in REPORT.md every FAQ entry not from Valentin's own answers (doc "pH4 Texte"); do not delete.
+- [ ] 25. Margin-note arrows on all pages: point at the middle of the meant line/paragraph, never overlap, slight variation; starter jar note "im winter eher 4–6 h" right of its text; one screenshot per note.
+- [ ] 26. Merkhilfe: times only once, in the right column (values as in 17).
+- [ ] 27. "Über pH4": text untouched (Valentin edits it himself).
 
 Assumptions (round 5):
 - Block 20: /impressum/ is gone (page, footer link, sitemap, text export); the footer shows datenschutz and github. /datenschutz/ keeps its three headed sections (Verantwortlich, Hosting, Cookies, Tracking und Schriften), each two whole sentences; the e-mail address is "TODO(valentin): E-Mail-Adresse". Meta description "Wie pH4 mit deinen Daten umgeht." Not a legal review: Valentin should have the text checked before going live.

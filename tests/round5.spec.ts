@@ -817,3 +817,12 @@ test.describe('19. recipe margin notes', () => {
     await expect(note).toBeVisible();
   });
 });
+
+test.describe('21. home intro', () => {
+  test('Valentin’s intro, word for word', async ({ page }) => {
+    await open(page, '');
+    await expect(page.locator('.home-intro__lead')).toHaveText(
+      'pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. Hier zeige ich dir, wie ich meine Brote backe und was ich bisher in meiner Sauerteig-Journey gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze.',
+    );
+  });
+});

@@ -298,7 +298,7 @@ row(
 );
 row(
   'Einleitung · Leitabsatz (groß) · site.ts › HOME_INTRO.lead',
-  'pH4 ist mein persönliches Notizbuch, in dem ich meine Rezepte sammle und sie jetzt auch mit dir teilen will. Hier zeige ich dir, wie ich Sauerteigbrote backe, was ich bisher gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze.',
+  'pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. Hier zeige ich dir, wie ich meine Brote backe und was ich bisher in meiner Sauerteig-Journey gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze.',
   F,
 );
 row(
