@@ -87,12 +87,14 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [x] 21. Home intro, Valentin's wording exactly ("pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. …").
 - [x] 22. Flours as their own home section directly above the FAQ, grouped by brand (video linked once per brand).
 - [x] 23. Readable tables (flour table and "Welches Mehl ergibt welches Brot?"): clear rows, spacing, calm type; stacked rows on mobile.
-- [ ] 24. List in REPORT.md every FAQ entry not from Valentin's own answers (doc "pH4 Texte"); do not delete.
+- [x] 24. List in REPORT.md every FAQ entry not from Valentin's own answers (doc "pH4 Texte"); do not delete.
 - [ ] 25. Margin-note arrows on all pages: point at the middle of the meant line/paragraph, never overlap, slight variation; starter jar note "im winter eher 4–6 h" right of its text; one screenshot per note.
 - [ ] 26. Merkhilfe: times only once, in the right column (values as in 17).
 - [ ] 27. "Über pH4": text untouched (Valentin edits it himself).
 
 Assumptions (round 5):
+
+- Block 24: FAQ entries not from Valentin's own answers (doc "pH4 Texte"), none deleted (also in REPORT.md): Teig & Gare: "Die Stockgare lief 12–16 Stunden." (BR-04), "Wohin mit den Saaten?" (BR-04), "Geht es beim Toast auch ohne Kochstück?" (BR-05, answer is Valentin's tip word for word, question mine), "Wann wird der Toast gebacken, damit er mild bleibt?" (BR-05). Backen & Aufbewahren: "Woran erkenne ich, dass das Brot fertig ist?" (block 18, from his margin note), "Der Laib reißt seitlich auf statt nach oben." (BR-01), "Der Teig lässt sich warm schlecht einschneiden." (BR-01), "Die Kruste am Ausbund wird fast schwarz." (BR-03, reworded in batch L), "Der Toast geht in der Form nicht bis zum Deckel auf." (BR-05, answer marked as Valentin's text, question mine). Mehl: "Der Teig riss beim Dehnen und war zu flüssig." (BR-06). All other entries are his texts from round 4.
 
 - Block 23: both tables keep the Stückliste look (black head bar, millimetre paper, ink rule above each brand/recipe). New: thin concrete rules between rows (token --rule-thin, colour --concrete), 14px row padding, 17px text, column labels 11px muted mono. At 390 every row is a stacked block: name on top, then each value with a small label above it, a thin rule between blocks. No new colours or fonts.
 
