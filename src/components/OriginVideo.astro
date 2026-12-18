@@ -26,9 +26,11 @@ interface Props {
 
 const { name, stem, id } = Astro.props;
 const hasFile = (file: string) => existsSync(`public/media/${file}`);
+// Round 6, block 40: H.264 first. Safari on older iPhones reports WebM
+// support but may fail on VP9, and it takes the first playable source.
 const sources = [
-  { file: `${stem}.webm`, type: 'video/webm' },
   { file: `${stem}.mp4`, type: 'video/mp4' },
+  { file: `${stem}.webm`, type: 'video/webm' },
 ]
   .filter(({ file }) => hasFile(file))
   .map(({ file, type }) => ({ src: withBase(`/media/${file}`), type }));

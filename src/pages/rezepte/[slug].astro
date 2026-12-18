@@ -50,6 +50,9 @@ interface Props {
 
 const { entry } = Astro.props;
 const recipe = entry.data;
+/** Crumb photo in the aside, shown whole in the 4:3 frame (round 6, block 40:
+ * the BR-01 crumb is the portrait shot, only lightly trimmed). */
+const crumbPhoto = recipe.photos ? resolvePhoto(recipe.photos.crumb) : undefined;
 const slug = entry.id;
 const defaultVariant = recipe.variants[0];
 const defaultPlan = recipe.plans[0];
@@ -220,7 +223,8 @@ const pdfLinkData = {
           class="recipe-aside__title-block"
         />
         <DetailPhoto
-          src={recipe.photos ? resolvePhoto(recipe.photos.crumb) : undefined}
+          src={crumbPhoto}
+          fit="contain"
           alt={`Anschnitt von ${recipe.title}`}
           caption={`krume · ${recipe.title}`}
           class="recipe-aside__crumb"

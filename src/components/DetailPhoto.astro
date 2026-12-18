@@ -17,6 +17,11 @@ interface Props {
   label?: string;
   /** Aspect ratio of the frame, e.g. "4 / 3" (default) or "1 / 1". */
   ratio?: string;
+  /**
+   * Round 6, block 40: "contain" shows the whole photo inside the frame (paper
+   * around it) when its own ratio differs; "cover" (default) fills the frame.
+   */
+  fit?: 'cover' | 'contain';
   sizes?: string;
   class?: string;
 }
@@ -27,12 +32,17 @@ const {
   caption,
   label = 'detail',
   ratio = '4 / 3',
+  fit = 'cover',
   sizes = '(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), 380px',
   class: extraClass,
 } = Astro.props;
 const [ratioWidth, ratioHeight] = ratio.split('/').map((part) => Number(part.trim()));
 const width = 400;
-const height = Math.round((width * ratioHeight) / ratioWidth);
+// Contain: the image keeps its own ratio, the frame keeps `ratio`.
+const height =
+  fit === 'contain' && src
+    ? Math.round((width * src.height) / src.width)
+    : Math.round((width * ratioHeight) / ratioWidth);
 ---
 
 <figure class:list={['detail-photo', extraClass]} style={`--detail-ratio: ${ratio}`}>
@@ -47,7 +57,7 @@ const height = Math.round((width * ratioHeight) / ratioWidth);
       alt={alt}
       loading="lazy"
       decoding="async"
-      class="detail-photo__img"
+      class:list={['detail-photo__img', fit === 'contain' && 'detail-photo__img--contain']}
     />
   ) : (
     <PhotoPlaceholder class="detail-photo__img" />
@@ -72,6 +82,10 @@ const height = Math.round((width * ratioHeight) / ratioWidth);
     height: auto;
     aspect-ratio: var(--detail-ratio);
     object-fit: cover;
+  }
+
+  .detail-photo :global(.detail-photo__img--contain) {
+    object-fit: contain;
   }
 
   /* The figure frame already draws the edge; no inner border (B-099). */
