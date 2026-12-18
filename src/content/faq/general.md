@@ -87,11 +87,6 @@ entries:
     # from BR-05 (draft; the answer is Valentin's text)
     question: "Geht es beim Toast auch ohne Kochstück?"
     answer: "Das Kochstück kannst du auch weglassen. Dann gibst du die 25 g Mehl und die 125 g Haferdrink einfach direkt mit in den Teig."
-  - topic: Teig & Gare
-    tag: abkürzung
-    # from BR-05 (draft)
-    question: "Wann wird der Toast gebacken, damit er mild bleibt?"
-    answer: "Am selben Tag. Kräftig kneten (Fenstertest), beim Formen die Luft herausdrücken und eng aufrollen."
   # Backen & Aufbewahren
   - topic: Backen & Aufbewahren
     tag: ging schief
