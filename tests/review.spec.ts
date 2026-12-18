@@ -106,3 +106,16 @@ test.describe('P-08: variant, plan and amount kept in the address', () => {
     expect(new URL(page.url()).hash).toBe('#zeitplan');
   });
 });
+
+test.describe('P-09: reduced motion, the sheet backdrop has no fade', () => {
+  test('backdrop transition is 0s with reduced motion', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile-reduced', 'phone with reduced motion only');
+    await openRecipe(page, BR02);
+    await page.locator('[data-parts-bar]').tap();
+    await expect(page.locator(SHEET)).toHaveAttribute('data-state', 'open');
+    const duration = await page
+      .locator(SHEET)
+      .evaluate((dialog) => getComputedStyle(dialog, '::backdrop').transitionDuration);
+    expect(duration).toBe('0s');
+  });
+});

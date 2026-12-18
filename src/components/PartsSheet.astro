@@ -191,4 +191,12 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
   html.parts-sheet-open {
     overflow: hidden;
   }
+
+  /* SPEC §7: the global reduced-motion rule in base.css does not reach
+     ::backdrop, so the dimming behind the sheet stands at once (review P-09). */
+  @media (prefers-reduced-motion: reduce) {
+    .parts-sheet::backdrop {
+      transition: none;
+    }
+  }
 </style>
