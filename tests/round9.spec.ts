@@ -15,46 +15,7 @@ const isMobile = (name: string) => name.startsWith('mobile');
 
 // 59: replaced by round 10, block 63 (tests/round10.spec.ts).
 
-test.describe('60. photo symbol after the bread names', () => {
-  test('accent photo symbol after every name; hover on it shows the photo; none on touch', async ({
-    page,
-  }, testInfo) => {
-    await open(page, '');
-    const overview = page.locator('#mehl-uebersicht');
-    await overview.locator('summary').click();
-    const breads = overview.locator('.overview-bread');
-    const icons = overview.locator('[data-overview-photo-icon]');
-    await expect(icons).toHaveCount(await breads.count());
-    if (isMobile(testInfo.project.name)) {
-      for (const icon of await icons.all()) await expect(icon).toBeHidden();
-      return;
-    }
-    for (const index of [0, 2]) {
-      const bread = breads.nth(index);
-      const icon = bread.locator('[data-overview-photo-icon]');
-      await expect(icon).toBeVisible();
-      // Accent colour, like the name; right after it.
-      const [iconColor, nameColor, gap] = await bread.evaluate((el) => {
-        const svg = el.querySelector('svg')!;
-        const link = el.querySelector('a')!;
-        return [
-          getComputedStyle(svg).stroke,
-          getComputedStyle(link).color,
-          svg.getBoundingClientRect().left - link.getBoundingClientRect().right,
-        ];
-      });
-      expect(iconColor).toBe(nameColor);
-      expect(nameColor).toBe('rgb(26, 53, 196)');
-      expect(gap as number).toBeLessThanOrEqual(10);
-      const box = (await icon.boundingBox())!;
-      expect(box.width).toBeLessThanOrEqual(14);
-      await icon.hover();
-      await expect(bread.locator('[data-overview-photo]')).toBeVisible();
-      await page.mouse.move(0, 0);
-      await expect(bread.locator('[data-overview-photo]')).toBeHidden();
-    }
-  });
-});
+// 60: replaced by round 10, block 64 (tests/round10.spec.ts).
 
 test.describe('61. fonts in "Mehle" and "Welches Mehl ergibt welches Brot?"', () => {
   test('only the site families, the right one per role, no system fallback', async ({ page }) => {

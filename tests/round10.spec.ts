@@ -203,3 +203,35 @@ test.describe('63. handwritten way to the flour overview', () => {
     await expect.poll(async () => (await measure(page)).direction).toBe('up');
   });
 });
+
+test.describe('64. dotted bread names on the home page', () => {
+  test('accent dotted underline, hover shows the photo; touch: plain link', async ({
+    page,
+  }, testInfo) => {
+    await open(page, '');
+    const overview = page.locator('#mehl-uebersicht');
+    await overview.locator('summary').click();
+    // The photo symbol of block 60 is gone.
+    await expect(overview.locator('svg')).toHaveCount(0);
+    const links = overview.locator('a[data-overview-bread]');
+    const first = links.first();
+    const decoration = await first.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return {
+        line: style.textDecorationLine,
+        style: style.textDecorationStyle,
+        color: style.textDecorationColor,
+      };
+    });
+    if (isMobile(testInfo.project.name)) {
+      expect(decoration.line).toBe('none');
+      return;
+    }
+    expect(decoration).toEqual({ line: 'underline', style: 'dotted', color: 'rgb(26, 53, 196)' });
+    const bread = overview.locator('.overview-bread', { hasText: 'Landbrot' });
+    await bread.locator('a').hover();
+    await expect(bread.locator('[data-overview-photo] img')).toBeVisible();
+    await page.mouse.move(0, 0);
+    await expect(bread.locator('[data-overview-photo]')).toBeHidden();
+  });
+});

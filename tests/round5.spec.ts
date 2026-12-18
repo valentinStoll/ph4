@@ -881,8 +881,8 @@ test.describe('34. flour overview and flours as folding sections', () => {
     // Round 7, block 41: no "noch nicht gebacken" any more.
     await expect(page.locator('main')).not.toContainText('noch nicht gebacken');
     // Round 8, block 55: no camera icons; the bread names link to their variant.
-    // Round 9, block 60: only the photo symbols after the names (no camera).
-    await expect(overview.locator('svg:not([data-overview-photo-icon])')).toHaveCount(0);
+    // Round 10, block 64: no icons at all (dotted names instead).
+    await expect(overview.locator('svg')).toHaveCount(0);
   });
 
   test('the recipe link opens the folded overview', async ({ page }) => {
