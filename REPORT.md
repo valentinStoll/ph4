@@ -186,6 +186,59 @@ Sag mir einfach die Nummern, die ich so ändern soll, oder einen anderen Vorschl
   - Die Notiz zählt als Spielraum im ersten Bildschirm (siehe Frage 0).
 - `docs/TEXTE.md` ist neu erzeugt, mit Bildunterschriften, Kopfzeile und Overlay-Texten.
 
+### Runde 12, Antworten (2026-12-18)
+
+Ein Commit je Antwort auf `build/overnight` (bdb1e63, 7d3fb27 und der „·“-Commit). Screenshots in `.shots/final/` mit dem Präfix `r12a-`.
+
+**Antwort 1, Stückliste im ersten Bildschirm** (`r12a-erster-bildschirm-br-01-*`, `r12a-erster-bildschirm-br-05-*`): Ich habe nur die Abstände darüber verkleinert, die Schrift ist gleich geblieben. Kleiner wurden der Abstand unter dem Kopf, der über der Variantenbeschreibung und der vor der Stückliste. Bei 1280 × 800 beginnt die Stückliste beim Weizenbrot und beim Toast jetzt bei 798 px, also noch im ersten Bildschirm. Über dem Arbeitsplan bleiben mindestens 16 px, sonst berührt die Mehl-Notiz die Überschrift „Arbeitsplan“. Bei den anderen Rezepten und bei 1512 × 860 sind mindestens 24 px davon zu sehen. Die alte, strenge Prüfung (Aufgabe 3.1b) gilt wieder, jetzt für alle Rezepte mit Varianten.
+
+**Antwort 3, Toast:** Laib- und Krumenfoto gehören jetzt nur zum Buttertoast. Dinkelvollkorn und Weizenvollkorn zeigen „foto folgt“ wie in Block 47 (`r12a-toast-*-oben-1512`, `r12a-toast-*-krume-1512`). Eine Bildunterschrift steht nur noch unter einem eigenen Foto der Variante. Auf der Startseite steht das Toastfoto weiter in der Rezeptzeile.
+
+**Frage 2:** „krume vom vollkornbrot, hell mit weizen“ bleibt, ebenso „von der“ bei Focaccia und Ciabatta.
+
+**„·“-Liste, wie entschieden:**
+
+| Nr. | Stelle | jetzt |
+|---|---|---|
+| 1, 14 | Browser-Tab | unverändert „Weizenbrot · pH4“, „Weizenbrot (PDF) · pH4“ |
+| 2 | Handy, geöffnete Stückliste | „1 laib   schließen ↓“, nur Abstand (`r12a-dots-sheet-offen-390`) |
+| 3 | Handy, Leiste bei anderer Menge | „2×   5 zutaten ↑“, nur Abstand (`r12a-dots-leiste-2x-390`) |
+| 4 | Arbeitsplan, Backzeit-Hinweis | „… grob 10 min länger, schätzung“ (`r12a-dots-schaetzung-390`) |
+| 5 | Plan bei nur einem Plan | „über nacht, ca. 24 h“ (zurzeit nirgends sichtbar) |
+| 6 | Zeitplan-Platzhalter | „zeitplan folgt TODO(valentin)“ (zurzeit nirgends sichtbar) |
+| 7 | Seitenübergang | „pH4 blatt 1/1“ |
+| 8 | Link-Vorschaubilder | jeder Teil auf einer eigenen Zeile (`r12a-og-starter`, `r12a-og-br-03-roggenmischbrot`, `r12a-og-default`) |
+| 9, 10 | PDF, Zeile unter der Stückliste und Plan | Komma: „1 laib, gärkorb rund ø 22 cm oder oval 25 × 15 cm“, „über nacht, ca. 24 h“ |
+| 11 | PDF, jeder Arbeitsschritt | Die Dauer steht rechts in einer eigenen Spalte, wie auf der Website. |
+| 12 | PDF, Ofen-Schritt | Jeder Teil steht auf einer eigenen Zeile. |
+| 13 | PDF, Backzeit-Hinweis | eigene Zeile, mit Komma: „… grob 10–15 min länger, schätzung“ |
+
+Die internen Prüfseiten unter `/test/` habe ich so gelassen.
+
+Durch die eigene Dauer-Spalte und die Ofen-Teile auf eigenen Zeilen wurden 20 der 120 PDF-Blätter zu lang. Damit wieder alle auf eine Seite passen, habe ich im Notizbereich nur Abstände verkleinert, die Schrift ist gleich groß:
+- Rand oben: 50 auf 40 px
+- Zeilenhöhe der Überschrift „So mach ich's“: 1,25 auf 1,1
+- Abstand zwischen den Zeilen: 3 auf 2 px
+- Abstand vor dem Schlusssatz und dem Tipp: 16/18 auf 10 px
+- Unterschrift: 8 px tiefer
+
+Jetzt passen alle 120 Blätter. Beispiele: `r12a-pdf-br-01-weizenbrot`, `r12a-pdf-br-04-saatenbrot-nacht-2x`, `r12a-pdf-br-05-sauerteig-toast-nacht-2x`.
+
+**Frage zu Nr. 8:** Du schreibst, die Zeile „1:1:1 · am Tag vor dem Backen, sonst alle 5–7 Tage“ gibt es auf der Seite nicht mehr. Auf der Startseite ist sie tatsächlich weg (Block 32). Auf der Starter-Seite steht sie aber noch, im Kasten „Fütterung“: Verhältnis 1:1:1, Rhythmus „am Tag vor dem Backen, sonst alle 5–7 Tage“ (`r12a-starter-fuetterung-1512`). Das Vorschaubild der Starter-Seite habe ich deshalb inhaltlich gelassen und nur die Zeilen umgebrochen. Soll die Zeile auf der Starter-Seite und im Vorschaubild weg, oder bleibt sie an beiden Stellen?
+
+**Aufräumen:** Ich habe `test-results/` und alle Screenshot-Runden vor Runde 12 gelöscht. Ab jetzt behalte ich nach jeder Runde nur die aktuelle und die vorige Runde.
+
+**Prüfungen:**
+- `npm run build` mit allen 120 PDFs: ohne Fehler, ohne Warnungen, ohne „does not fit“.
+- `npm run check`: 0/0/0.
+- `npm run test:content`: 4 von 4.
+- prettier: sauber.
+- Volle Playwright-Suite: 2891 bestanden, 0 fehlgeschlagen, 853 übersprungen.
+- Vergleichsbilder: Ich habe die Unterschiede angesehen und nur diese erneuert:
+  - Rezeptseite BR-01 und Arbeitsplan bei 1512 (kleinere Abstände aus Antwort 1)
+  - PDF BR-01 bei 1512 und 390 (Dauer-Spalte, Umbrüche, Abstände)
+- `docs/TEXTE.md` ist neu erzeugt.
+
 ## Runde 11 (Blöcke 65 bis 67)
 
 Stand: 2026-12-18. Ein Commit pro Block auf `build/overnight` (7b1cd77, 470b4ef, 74df672), dazu ein kleiner Nachtrag zu Block 65 (b1d41b4: zwei ältere Tests klicken jetzt die Notiz an, die gerade sichtbar ist). Nichts deployt, nichts gepusht. Screenshots in `.shots/final/` (nicht im Repo), jeweils bei 1512 und 390 px Breite, wo nichts anderes steht.

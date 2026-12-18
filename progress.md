@@ -6,6 +6,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 
 - **Ciabatta yield:** the amount for 1× ("2 Ciabatta") comes anew once Valentin has baked it; the `TODO(valentin)` stays until then.
 - **No push to GitHub until the site is finished.** Until Valentin says the site is done, nothing is pushed (no branch, no `main`).
+- **Disk rule (round 12):** after every round keep only the current and the previous round's screenshots in `.shots/`; delete older ones (and `test-results/`).
 
 ## Phase 0
 - [x] 0.1 Scaffold
@@ -64,10 +65,13 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 - [x] 77. The Mehl note no longer moves on a variant switch: all variant descriptions share one grid cell, the inactive ones `visibility: hidden` (out of the accessibility tree), so the box keeps the height of the recipe's longest description on every width and the note and its arrow sit fixed below it. Older tests adjusted: above-the-fold counts the note's height as slack (since block 68 the Stückliste on BR-01 starts about 25px below the first screen at 1280×800 and 3px below at 1512×860; question to Valentin in REPORT.md), round 8 hints wait for the switch, B-099 checks every crumb placeholder, round 5/8/10 allow the touch eye svgs. The overlay is named by `aria-label` (no hidden h2 in the page outline).
 - [x] 76. "Mehle" and "Welches Mehl ergibt welches Brot?" together on one sheet (HomeSheet, kicker "Alles zum Mehl" in Mono, accent, uppercase), split by a 2px ink rule; 120px to the recipes above and the FAQ below on desktop, 30/34px on phones.
 
+- [x] Answers round 12: (1) spacing above the Stückliste reduced (hero padding, variant info, recipe body), text size unchanged; the strict above-the-fold test is back for every variant recipe. (3) Toast photos belong to Buttertoast only; Dinkel- and Weizenvollkorn show "foto folgt". (2) Caption "krume vom vollkornbrot, hell mit weizen" stays. "·" list done as decided (1/14 stay; 2/3/6/7 gone; 4/5/9/10/13 comma; 11 PDF duration in its own right column; 8/12 one part per line); PDF notes spacing tightened so all 120 sheets fit.
+
 Assumptions (round 12):
 
-- Checks: build clean, astro check 0/0/0, test:content 4/4, prettier clean, full Playwright 2879 passed, 0 failed, 847 skipped. Report: REPORT.md "Runde 12".
+- Checks: build clean, astro check 0/0/0, test:content 4/4, prettier clean, full Playwright 2879 passed, 0 failed, 847 skipped (after 77); after the answers 2891 passed, 0 failed, 853 skipped. Report: REPORT.md "Runde 12" and "Runde 12, Antworten".
 
+- "·" Nr. 8: the starter OG card keeps "1:1:1 / am Tag vor dem Backen, sonst alle 5–7 Tage" because the starter page still shows it in the Fütterung box; asked Valentin in REPORT.md.
 - 69/76: "Rahmen im Stil der Seite, helleres Papier" = the 2px ink frame of the Stückliste and title block, background `--sheet`, square corners, no mm grid.
 - 75: The caption follows the pattern "krume vom <variante>"; for single-variant recipes the bread's own name. Focaccia and Ciabatta take "von der" (correct German article). BR-02's labels are flour mixes, not bread names, so its captions name the bread first: "krume vom vollkornbrot, hell mit weizen". The toast variants share the Buttertoast photo (marked "foto folgt") and their captions name the variant shown.
 - 72: Touch = `(hover: none) and (pointer: coarse)`. The eye is rendered `hidden` and shown by the script, so there is no dead button without JS. Screen-reader texts: "Krume von <brot> ansehen", "Schließen", overlay heading "Krume: <brot>", photo alt "Anschnitt von <brot>". Overlay photo up to 1200px wide WebP in its own ratio, loaded only on tap.
