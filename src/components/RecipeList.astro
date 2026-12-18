@@ -36,6 +36,9 @@ const { recipes } = Astro.props;
 <ol class="recipe-list" data-recipe-list>
   {recipes.map(({ id, data }) => {
     // A long single word (e.g. "Roggenmischbrot") must fit the mobile column.
+    // Round 12, block 70: the preview takes the photo's own ratio, never cut.
+    const loaf = data.photos ? resolvePhoto(data.photos.loaf) : undefined;
+    const photoRatio = loaf ? `${loaf.width} / ${loaf.height}` : '4 / 3';
     const longestWord = Math.max(...data.title.split(/[\s-]+/).map((word) => word.length));
     const mobileNameSize =
       longestWord > 11 ? `min(52px, calc((100vw - 36px) / ${longestWord * 0.5}))` : undefined;
@@ -50,16 +53,20 @@ const { recipes } = Astro.props;
             >
               {data.title}
             </span>
-            <span class="recipe-row__photo" aria-hidden="true">
+            <span
+              class="recipe-row__photo"
+              aria-hidden="true"
+              style={`--photo-ratio: ${photoRatio}`}
+            >
               <span class="recipe-row__photo-frame">
-                {data.photos ? (
+                {loaf ? (
                   <Picture
-                    src={resolvePhoto(data.photos.loaf)}
+                    src={loaf}
                     formats={['avif', 'webp']}
                     widths={[280, 560, 720]}
                     sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), 280px"
                     width={280}
-                    height={210}
+                    height={Math.round((280 * loaf.height) / loaf.width)}
                     alt=""
                     loading="lazy"
                     decoding="async"
@@ -334,14 +341,14 @@ const { recipes } = Astro.props;
   }
 
   /* Desktop preview photo: starts 24px after the end of the name and is as
-     tall as its own row (name line box + 12px, 4:3), so it never reaches the
+     tall as its own row (name line box + 12px, the photo's ratio), so it never reaches the
      neighbouring rows' names. If it would leave the row (cell starts at
      110px), it is pulled back to the row's right edge, which it may overshoot
      by --photo-bleed (into the page margin) so even the longest name keeps its
      gap. Its own row's plan/duration fades out while it is shown. */
   .recipe-row__photo {
     --photo-height: calc(var(--name-size) * 0.82 + 12px);
-    --photo-width: calc(var(--photo-height) * 4 / 3);
+    --photo-width: calc(var(--photo-height) * var(--photo-ratio, 4 / 3));
     --photo-bleed: 24px;
     position: absolute;
     left: min(calc(100% + 24px), calc(100cqw + var(--photo-bleed) - 110px - var(--photo-width)));
@@ -362,11 +369,12 @@ const { recipes } = Astro.props;
     height: 100%;
   }
 
+  /* Round 12, block 70: the photo in its own ratio, never cut (no cover). */
   .recipe-row__photo :global(.recipe-row__img) {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    aspect-ratio: var(--photo-ratio, 4 / 3);
     outline: var(--rule) solid var(--ink);
   }
 
@@ -474,8 +482,6 @@ const { recipes } = Astro.props;
     }
 
     .recipe-row__photo :global(.recipe-row__img) {
-      height: auto;
-      aspect-ratio: 4 / 3;
       outline: none;
     }
 
@@ -492,7 +498,7 @@ const { recipes } = Astro.props;
      the recipe hero (52vh, 4:3), so the page jump stays small (B-054). */
   @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
     .recipe-row__photo {
-      width: min(100%, calc(50vh * 4 / 3));
+      width: min(100%, calc(50vh * var(--photo-ratio, 4 / 3)));
     }
   }
 </style>

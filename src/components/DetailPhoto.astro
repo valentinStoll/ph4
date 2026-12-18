@@ -92,8 +92,9 @@ const height = Math.round((width * ratioHeight) / ratioWidth);
     display: block;
     width: 100%;
     height: auto;
+    /* Round 12, block 70: the frame takes the file's ratio, so the photo is
+     * shown whole; no object-fit: cover on Valentin's photos. */
     aspect-ratio: var(--detail-ratio);
-    object-fit: cover;
   }
 
   /* The figure frame already draws the edge; no inner border (B-099). */
