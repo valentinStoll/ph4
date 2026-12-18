@@ -31,9 +31,11 @@ interface Props {
   activePlan: string;
   /** Show the bake-time hint at other amounts (recipe `bakeTimeHint`). */
   bakeTimeHint: boolean;
+  /** Initially shown flour variant (variant-only margin notes, round 5). */
+  activeVariant?: string;
 }
 
-const { plans, activePlan, bakeTimeHint } = Astro.props;
+const { plans, activePlan, bakeTimeHint, activeVariant = '' } = Astro.props;
 
 interface PhaseRun {
   phase: string;
@@ -81,7 +83,7 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
               <td class="work-plan__text">
                 <span
                   class="work-plan__step-text"
-                  data-note-target={step.note ? 'step-text' : undefined}
+                  data-note-target={step.note || step.extraNote ? 'step-text' : undefined}
                 >
                   {splitStepAmounts(stripDraftMarker(step.text)).map((part) =>
                     'text' in part ? (
@@ -109,6 +111,25 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
                   >
                     {step.note}
                   </MarginNote>
+                )}
+                {step.extraNote && (
+                  <span
+                    class="work-plan__extra-note"
+                    data-note-variants={step.extraNote.variants?.join(' ')}
+                    hidden={
+                      step.extraNote.variants && !step.extraNote.variants.includes(activeVariant)
+                    }
+                  >
+                    <MarginNote
+                      arrowDirection="up-left"
+                      size={14}
+                      rotate={-2.5}
+                      arrowWidth={30}
+                      class="work-plan__note"
+                    >
+                      {step.extraNote.text}
+                    </MarginNote>
+                  </span>
                 )}
                 {step.bake && bakeTimeHint && (
                   <span class="work-plan__hint" data-factor-hint hidden />
@@ -196,7 +217,8 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
     line-height: 1.45;
   }
 
-  .work-plan__step-text {
+  .work-plan__step-text,
+  .work-plan__extra-note {
     display: block;
   }
 

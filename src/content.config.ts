@@ -82,6 +82,11 @@ const stepSchema = z.object({
   // Empty while a placeholder step has no duration yet.
   duration: z.union([z.literal(''), durationSchema]),
   note: z.string().optional(),
+  // Round 5, block 19: a second margin note on the same step, optionally only
+  // for some flour variants (e.g. the Dinkel note on BR-02).
+  extraNote: z
+    .object({ text: z.string().min(1), variants: z.array(z.string().min(1)).optional() })
+    .optional(),
   // Own short wording for the PDF sheet line (B-092); without it the sheet
   // shows the full step text. Never cut automatically.
   pdf: z.string().min(1).optional(),

@@ -64,6 +64,10 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
   root.querySelectorAll<HTMLElement>('[data-variant-fallback]').forEach((element) => {
     element.hidden = !(element.dataset.variantFallback ?? '').split(' ').includes(state.variant);
   });
+  // Margin notes that belong to some flour variants only (round 5, block 19).
+  root.querySelectorAll<HTMLElement>('[data-note-variants]').forEach((element) => {
+    element.hidden = !(element.dataset.noteVariants ?? '').split(' ').includes(state.variant);
+  });
   root.querySelectorAll<HTMLElement>('[data-plan]').forEach((element) => {
     element.hidden = element.dataset.plan !== state.plan;
   });

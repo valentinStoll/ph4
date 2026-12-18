@@ -742,3 +742,78 @@ test.describe('18. FAQ additions', () => {
     }
   });
 });
+
+test.describe('19. recipe margin notes', () => {
+  const AUTOLYSE = 'autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein.';
+  const SALT =
+    'das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon.';
+  const BASKET = 'gärkorb großzügig bemehlen';
+  const EXPECTED: Record<string, string[]> = {
+    'br-01-weizenbrot': [AUTOLYSE, SALT, BASKET],
+    'br-02-vollkornbrot': [
+      AUTOLYSE,
+      SALT,
+      'dinkel reißt schneller, beim dehnen und falten vorsichtiger sein.',
+      BASKET,
+    ],
+    'br-03-roggenmischbrot': [
+      AUTOLYSE,
+      SALT,
+      'mit nassen händen arbeiten, roggen macht den teig klebriger.',
+      BASKET,
+    ],
+    'br-04-saatenbrot': [
+      'leinsamen müssen vorher quellen, sonst ziehen sie dem teig das wasser.',
+      AUTOLYSE,
+      SALT,
+      BASKET,
+    ],
+    'br-05-sauerteig-toast': [AUTOLYSE, SALT],
+    'br-06-focaccia': [
+      AUTOLYSE,
+      SALT,
+      'mit geölten fingern in die ecken schieben und kleine kuhlen in den teig drücken.',
+    ],
+    'br-07-ciabatta': [
+      AUTOLYSE,
+      SALT,
+      'nasse hände, sonst klebt alles.',
+      'nicht mehr formen, nur teilen. die luft soll im teig bleiben.',
+    ],
+    'br-08-baguette': [AUTOLYSE, SALT, 'naht richtig fest verschließen.'],
+  };
+
+  test('every plan carries exactly Valentin’s notes, in step order', ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
+    for (const [id, notes] of Object.entries(EXPECTED)) {
+      const data = YAML.parse(
+        readFileSync(`src/content/recipes/${id}.md`, 'utf8').split(/^---$/m)[1],
+      );
+      for (const plan of data.plans) {
+        const found = plan.steps.flatMap(
+          (step: { note?: string; extraNote?: { text: string } }) => [
+            ...(step.note ? [step.note] : []),
+            ...(step.extraNote ? [step.extraNote.text] : []),
+          ],
+        );
+        expect(found, `${id} ${plan.id}`).toEqual(notes);
+      }
+    }
+  });
+
+  test('BR-02: the Dinkel note shows only for the Dinkel variants', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name.startsWith('mobile'), 'toggles tested on desktop');
+    await open(page, 'rezepte/br-02-vollkornbrot/');
+    const note = page.locator('.work-plan__table:not([hidden]) .margin-note', {
+      hasText: 'dinkel reißt schneller',
+    });
+    await expect(note).toBeVisible();
+    const axis = (id: string, value: string) =>
+      page.locator(`.recipe-toggles [data-axis="${id}"][data-value="${value}"]`);
+    await axis('vollkorn', 'weizen').click();
+    await expect(note).toBeHidden();
+    await axis('vollkorn', 'weizen-dinkel').click();
+    await axis('basis', 'mild').click();
+    await expect(note).toBeVisible();
+  });
+});

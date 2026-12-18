@@ -126,8 +126,10 @@ test.describe('B-103: bake-time hint below the note, "· schätzung" kept togeth
     const measure = () =>
       hint.evaluate((element: HTMLElement) => {
         const cell = element.closest('.work-plan__text')!;
-        const target = cell.querySelector('[data-note-target]')!;
-        const note = cell.querySelector('.margin-note')!;
+        const target = cell.querySelector('.work-plan__step-text')!;
+        // Since round 5 (block 19) the bake step may carry no note: then the hint
+        // follows the step text itself.
+        const note = cell.querySelector('.margin-note') ?? target;
         // Top of the line that holds the character at `index` of the hint.
         const lineTop = (index: number) => {
           const range = document.createRange();

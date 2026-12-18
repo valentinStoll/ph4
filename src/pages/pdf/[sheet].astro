@@ -355,7 +355,11 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
   }
 
   .tip {
-    width: 260px;
+    /* Never wraps (round 5, block 19): umlauts make some 32-character tips
+     * wider than 260px; the notes column has room for them. */
+    width: max-content;
+    max-width: calc(100% - 34px);
+    white-space: nowrap;
     /* One line (pickTip, MAX_TIP_CHARS); 18px (mockup 28px) for the uncut lines. */
     margin: 18px 0 0 34px;
     font-family: var(--font-hand);
