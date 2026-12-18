@@ -13,7 +13,7 @@ async function open(page: Page, path: string) {
 }
 
 test.describe('B-093: legal pages without rules above H2 and without restating sublines', () => {
-  for (const path of ['impressum/', 'datenschutz/']) {
+  for (const path of ['datenschutz/']) {
     test(path, async ({ page }) => {
       await open(page, path);
       await expect(page.locator('.page-hero__subtitle')).toHaveCount(0);

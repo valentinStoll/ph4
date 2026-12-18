@@ -98,9 +98,8 @@ row(
 row('Fußzeile · Wortmarke · Footer.astro', 'pH4', F);
 row('Fußzeile · Wortmarke, vorgelesen · Footer.astro', 'pH4, zur Startseite', F);
 row('Fußzeile · Bereich, vorgelesen · Footer.astro', 'Rechtliches und Quellcode', F);
-row('Fußzeile · Link 1 · Footer.astro', 'impressum', F);
-row('Fußzeile · Link 2 · Footer.astro', 'datenschutz', F);
-row('Fußzeile · Link 3 · Footer.astro', 'github', F);
+row('Fußzeile · Link 1 · Footer.astro', 'datenschutz', F);
+row('Fußzeile · Link 2 · Footer.astro', 'github', F);
 row('Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro', 'foto folgt', F);
 row('FAQ Mehle · Mühlen-Video, Platzhalter im Popup · OriginVideo.astro', 'video folgt', F);
 row('FAQ Mehle · Mühlen-Video, vorgelesen am Namen · OriginVideo.astro', '(Video der Mühle)', F);
@@ -280,7 +279,7 @@ row(
   F,
 );
 row(
-  'Link-Vorschau-Bild · Titel · site.ts › SITE_NOTES.ogDefault.title (auch für 404, Impressum, Datenschutz)',
+  'Link-Vorschau-Bild · Titel · site.ts › SITE_NOTES.ogDefault.title (auch für 404, Datenschutz)',
   'Sauerteig-Rezepte',
   FB,
 );
@@ -815,9 +814,9 @@ row('Knopf · site.ts › SITE_NOTES.notFound.button', 'Zu allen Rezepten', FB);
 // ---------- Legal ----------
 const legal = (file) => {
   const src = readFileSync(`src/pages/${file}`, 'utf8');
-  const head = /title="([^"]+)" description="([^"]+)"/.exec(src);
+  const head = /title="([^"]+)"\s+description="([^"]+)"/.exec(src);
   row(`Browser-Tab · ${file}`, `${head[1]} · pH4`, F);
-  row(`Beschreibung · ${file}`, head[2], E);
+  row(`Beschreibung · ${file}`, head[2], F);
   // Legal heroes have no subtitle (B-093).
   const hero = /code="([^"]+)"\s+title="([^"]+)"/.exec(src);
   row(`Hero · Code · ${file}`, hero[1], F);
@@ -830,8 +829,6 @@ const legal = (file) => {
     row(`Abschnitt „${m[1]}“ · Text · ${file}`, body, auto(body));
   }
 };
-group('Impressum', 'Seite /impressum/.');
-legal('impressum.astro');
 group('Datenschutz', 'Seite /datenschutz/.');
 legal('datenschutz.astro');
 

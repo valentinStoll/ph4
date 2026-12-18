@@ -30,7 +30,7 @@ export const getStaticPaths = (async () => {
     );
   }
   const cards: Record<string, Card> = {
-    // Home and every page without own image (404, Impressum, Datenschutz).
+    // Home and every page without own image (404, Datenschutz).
     default: { ...SITE_NOTES.ogDefault },
     starter: {
       code: starter.code,

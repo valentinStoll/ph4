@@ -3,14 +3,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 
-// Task 4.3: 404, Impressum, Datenschutz. Legal texts are TODO(valentin)
-// placeholders until Valentin fills them in; tests must pass either way.
+// Task 4.3: 404 and Datenschutz (round 5, block 20: no Impressum).
 const BASE = basePath();
 const NOT_FOUND = `${BASE}404.html`;
-const LEGAL = [
-  { path: `${BASE}impressum/`, title: 'Impressum · pH4', h1: 'Impressum' },
-  { path: `${BASE}datenschutz/`, title: 'Datenschutz · pH4', h1: 'Datenschutz' },
-];
+const LEGAL = [{ path: `${BASE}datenschutz/`, title: 'Datenschutz · pH4', h1: 'Datenschutz' }];
 
 test('404 shows heading, text and a button to the recipes, and is noindex', async ({ page }) => {
   await page.goto(NOT_FOUND);
@@ -75,10 +71,7 @@ test('404 has no accessibility violations', async ({ page }) => {
 
 test('footer links resolve to the legal pages', async ({ page }) => {
   await page.goto(BASE);
-  for (const [name, path, h1] of [
-    ['impressum', `${BASE}impressum/`, 'Impressum'],
-    ['datenschutz', `${BASE}datenschutz/`, 'Datenschutz'],
-  ]) {
+  for (const [name, path, h1] of [['datenschutz', `${BASE}datenschutz/`, 'Datenschutz']]) {
     await page.goto(BASE);
     await page
       .getByRole('navigation', { name: 'Rechtliches und Quellcode' })
@@ -95,7 +88,27 @@ test('legal pages are in the sitemap source, 404 is not', ({}, testInfo) => {
     .filter((name) => /^sitemap.*\.xml$/.test(name))
     .map((name) => readFileSync(`dist/${name}`, 'utf8'))
     .join('');
-  expect(sitemap).toContain('/impressum/');
+  expect(sitemap).not.toContain('/impressum/');
   expect(sitemap).toContain('/datenschutz/');
   expect(sitemap).not.toContain('404');
+});
+
+test('round 5, block 20: no Impressum, Datenschutz in a few sentences', async ({ page }) => {
+  await page.goto(BASE);
+  const footer = page.getByRole('navigation', { name: 'Rechtliches und Quellcode' });
+  await expect(footer.getByRole('link')).toHaveText(['datenschutz', 'github']);
+  const response = await page.goto(`${BASE}impressum/`);
+  expect(response?.status()).toBe(404);
+  await page.goto(`${BASE}datenschutz/`);
+  const text = (await page.locator('.legal-page__sections').textContent()) ?? '';
+  for (const fact of [
+    'Valentin Stoll',
+    'TODO(valentin)',
+    'GitHub Pages',
+    'IP-Adresse',
+    'keine Cookies',
+    'kein Tracking',
+    'Schriften',
+  ])
+    expect(text).toContain(fact);
 });

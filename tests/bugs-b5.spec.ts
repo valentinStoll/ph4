@@ -40,7 +40,6 @@ test('B-039: work-plan rules join into one line on mobile', async ({ page }) => 
 test('B-041: body text on the legal pages and the 404 is 17-21px on desktop', async ({ page }) => {
   test.skip(isMobileWidth(page), 'desktop body size only');
   for (const [path, selector] of [
-    [`${BASE}impressum/`, '.legal-section__body p'],
     [`${BASE}datenschutz/`, '.legal-section__body p'],
     [`${BASE}404.html`, '.not-found__lead'],
   ]) {

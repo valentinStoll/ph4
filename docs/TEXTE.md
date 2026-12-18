@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1533 Texte**, davon **352 fertig**, **1147 Entwurf**, **34 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1518 Texte**, davon **344 fertig**, **1147 Entwurf**, **27 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -22,7 +22,7 @@ Weitere Hinweise:
 
 Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hier einmal und werden bei den einzelnen Seiten nicht wiederholt.
 
-71 Texte: 65 fertig, 2 Entwurf, 4 TODO(valentin).
+70 Texte: 64 fertig, 2 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -41,9 +41,8 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Fußzeile · Wortmarke · Footer.astro | pH4 | fertig |
 | Fußzeile · Wortmarke, vorgelesen · Footer.astro | pH4, zur Startseite | fertig |
 | Fußzeile · Bereich, vorgelesen · Footer.astro | Rechtliches und Quellcode | fertig |
-| Fußzeile · Link 1 · Footer.astro | impressum | fertig |
-| Fußzeile · Link 2 · Footer.astro | datenschutz | fertig |
-| Fußzeile · Link 3 · Footer.astro | github | fertig |
+| Fußzeile · Link 1 · Footer.astro | datenschutz | fertig |
+| Fußzeile · Link 2 · Footer.astro | github | fertig |
 | Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro | foto folgt | fertig |
 | FAQ Mehle · Mühlen-Video, Platzhalter im Popup · OriginVideo.astro | video folgt | fertig |
 | FAQ Mehle · Mühlen-Video, vorgelesen am Namen · OriginVideo.astro | (Video der Mühle) | fertig |
@@ -106,7 +105,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | --- | --- | --- |
 | Browser-Tab und Link-Vorschau · Titel · index.astro | pH4 | fertig |
 | Suchmaschinen und Link-Vorschau · Beschreibung · site.ts › META_DESCRIPTIONS.home | Mein persönliches Sauerteig-Notizbuch. Wie ich backe, was ich gelernt habe und was dabei schiefgelaufen ist. | fertig |
-| Link-Vorschau-Bild · Titel · site.ts › SITE_NOTES.ogDefault.title (auch für 404, Impressum, Datenschutz) | Sauerteig-Rezepte | fertig (bestätigen) |
+| Link-Vorschau-Bild · Titel · site.ts › SITE_NOTES.ogDefault.title (auch für 404, Datenschutz) | Sauerteig-Rezepte | fertig (bestätigen) |
 | Link-Vorschau-Bild · Zeile · site.ts › SITE_NOTES.ogDefault.meta | stückliste · arbeitsplan · zeitplan | fertig (bestätigen) |
 | Link-Vorschau-Bild · Wortmarke · og/[slug].astro | pH4 | fertig |
 | Wortmarke oben · index.astro | pH4 | fertig |
@@ -1642,44 +1641,21 @@ Seite für Adressen, die es nicht gibt.
 | Text · site.ts › SITE_NOTES.notFound.lead | Passiert mir auch manchmal. Alle Rezepte, die funktionieren, findest du auf der Startseite. | fertig (bestätigen) |
 | Knopf · site.ts › SITE_NOTES.notFound.button | Zu allen Rezepten | fertig (bestätigen) |
 
-## Impressum
-
-Seite /impressum/.
-
-12 Texte: 7 fertig, 1 Entwurf, 4 TODO(valentin).
-
-| Ort/Feld | Aktueller Text | Status |
-| --- | --- | --- |
-| Browser-Tab · impressum.astro | Impressum · pH4 | fertig |
-| Beschreibung · impressum.astro | Impressum und Anbieterkennzeichnung von pH4. | Entwurf |
-| Hero · Code · impressum.astro | § 5 DDG | fertig |
-| Hero · Titel · impressum.astro | Impressum | fertig |
-| Abschnitt „Anbieter“ · Überschrift · impressum.astro | Anbieter | fertig |
-| Abschnitt „Anbieter“ · Text · impressum.astro | TODO(valentin): Vor- und Nachname sowie ladungsfähige Anschrift (Straße, PLZ, Ort). | TODO(valentin) |
-| Abschnitt „Kontakt“ · Überschrift · impressum.astro | Kontakt | fertig |
-| Abschnitt „Kontakt“ · Text · impressum.astro | TODO(valentin): E-Mail-Adresse und gegebenenfalls Telefonnummer. | TODO(valentin) |
-| Abschnitt „Verantwortlich für den Inhalt“ · Überschrift · impressum.astro | Verantwortlich für den Inhalt | fertig |
-| Abschnitt „Verantwortlich für den Inhalt“ · Text · impressum.astro | TODO(valentin): Name und Anschrift, falls abweichend vom Anbieter. | TODO(valentin) |
-| Abschnitt „Haftung für Inhalte und Links“ · Überschrift · impressum.astro | Haftung für Inhalte und Links | fertig |
-| Abschnitt „Haftung für Inhalte und Links“ · Text · impressum.astro | TODO(valentin): Haftungshinweis ergänzen oder streichen (rechtlich prüfen). | TODO(valentin) |
-
 ## Datenschutz
 
 Seite /datenschutz/.
 
-12 Texte: 7 fertig, 1 Entwurf, 4 TODO(valentin).
+10 Texte: 7 fertig, 2 Entwurf, 1 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
 | Browser-Tab · datenschutz.astro | Datenschutz · pH4 | fertig |
-| Beschreibung · datenschutz.astro | Datenschutzerklärung von pH4. | Entwurf |
+| Beschreibung · datenschutz.astro | Wie pH4 mit deinen Daten umgeht. | fertig |
 | Hero · Code · datenschutz.astro | DSGVO | fertig |
 | Hero · Titel · datenschutz.astro | Datenschutz | fertig |
-| Abschnitt „Verantwortlicher“ · Überschrift · datenschutz.astro | Verantwortlicher | fertig |
-| Abschnitt „Verantwortlicher“ · Text · datenschutz.astro | TODO(valentin): Name und Kontaktdaten wie im Impressum. | TODO(valentin) |
-| Abschnitt „Hosting und Server-Logfiles“ · Überschrift · datenschutz.astro | Hosting und Server-Logfiles | fertig |
-| Abschnitt „Hosting und Server-Logfiles“ · Text · datenschutz.astro | TODO(valentin): Angaben zum Hosting-Anbieter und zu dessen Logfiles ergänzen. | TODO(valentin) |
+| Abschnitt „Verantwortlich“ · Überschrift · datenschutz.astro | Verantwortlich | fertig |
+| Abschnitt „Verantwortlich“ · Text · datenschutz.astro | Verantwortlich für diese Seite ist Valentin Stoll. Du erreichst mich per E-Mail unter TODO(valentin): E-Mail-Adresse. | TODO(valentin) |
+| Abschnitt „Hosting“ · Überschrift · datenschutz.astro | Hosting | fertig |
+| Abschnitt „Hosting“ · Text · datenschutz.astro | Die Seite wird über GitHub Pages ausgeliefert, einen Dienst von GitHub. Wenn du sie aufrufst, speichert GitHub in seinen Server-Logs technische Daten, darunter deine IP-Adresse. | Entwurf |
 | Abschnitt „Cookies, Tracking und Schriften“ · Überschrift · datenschutz.astro | Cookies, Tracking und Schriften | fertig |
-| Abschnitt „Cookies, Tracking und Schriften“ · Text · datenschutz.astro | TODO(valentin): Aussage zu Cookies und Tracking sowie zu lokal eingebundenen Schriften prüfen und formulieren. | TODO(valentin) |
-| Abschnitt „Deine Rechte“ · Überschrift · datenschutz.astro | Deine Rechte | fertig |
-| Abschnitt „Deine Rechte“ · Text · datenschutz.astro | TODO(valentin): Betroffenenrechte und Beschwerderecht bei der Aufsichtsbehörde ergänzen. | TODO(valentin) |
+| Abschnitt „Cookies, Tracking und Schriften“ · Text · datenschutz.astro | pH4 setzt keine Cookies und nutzt kein Tracking. Die Schriften liegen auf dieser Seite selbst und werden nicht von fremden Servern geladen. | Entwurf |

@@ -1,33 +1,36 @@
 ---
 /**
- * Datenschutz (SPEC §9: no trackers, self-hosted fonts, so a minimal text).
- * Structure only; every content line is a TODO(valentin) placeholder and
- * needs a legal check before publishing.
+ * Datenschutz (round 5, block 20): a few whole sentences, no Impressum.
+ * Hosting via GitHub Pages with IP addresses in GitHub's server logs, no
+ * cookies, no tracking, fonts served from this site. Valentin's e-mail
+ * address is still a TODO(valentin).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import LegalSection from '../components/LegalSection.astro';
 ---
 
-<BaseLayout title="Datenschutz" description="Datenschutzerklärung von pH4.">
+<BaseLayout title="Datenschutz" description="Wie pH4 mit deinen Daten umgeht.">
   <div class="page legal-page">
     <PageHero code="DSGVO" title="Datenschutz" titleId="datenschutz-title" />
     <div class="legal-page__sections">
-      <LegalSection id="verantwortlicher" title="Verantwortlicher">
-        <p>TODO(valentin): Name und Kontaktdaten wie im Impressum.</p>
-      </LegalSection>
-      <LegalSection id="hosting" title="Hosting und Server-Logfiles">
-        <p>TODO(valentin): Angaben zum Hosting-Anbieter und zu dessen Logfiles ergänzen.</p>
-      </LegalSection>
-      <LegalSection id="tracking" title="Cookies, Tracking und Schriften">
+      <LegalSection id="verantwortlich" title="Verantwortlich">
         <p>
-          TODO(valentin): Aussage zu Cookies und Tracking sowie zu lokal eingebundenen Schriften
-          prüfen und formulieren.
+          Verantwortlich für diese Seite ist Valentin Stoll. Du erreichst mich per E-Mail unter
+          TODO(valentin): E-Mail-Adresse.
         </p>
       </LegalSection>
-      <LegalSection id="rechte" title="Deine Rechte">
+      <LegalSection id="hosting" title="Hosting">
         <p>
-          TODO(valentin): Betroffenenrechte und Beschwerderecht bei der Aufsichtsbehörde ergänzen.
+          Die Seite wird über GitHub Pages ausgeliefert, einen Dienst von GitHub. Wenn du sie
+          aufrufst, speichert GitHub in seinen Server-Logs technische Daten, darunter deine
+          IP-Adresse.
+        </p>
+      </LegalSection>
+      <LegalSection id="cookies" title="Cookies, Tracking und Schriften">
+        <p>
+          pH4 setzt keine Cookies und nutzt kein Tracking. Die Schriften liegen auf dieser Seite
+          selbst und werden nicht von fremden Servern geladen.
         </p>
       </LegalSection>
     </div>
