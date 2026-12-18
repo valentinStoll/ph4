@@ -18,10 +18,10 @@ interface Props extends Omit<HTMLAttributes<'figure'>, 'class'> {
   caption: string;
   label?: string;
   /**
-   * Aspect ratio of the frame, e.g. "4 / 3". The photo always fills the frame
-   * (cover), never paper beside it (round 9, block 57). Without `ratio` the
-   * frame takes the photo's own ratio (4:3 for the placeholder). Valentin,
-   * round 9: crumb photos are always 4:3 in the full column width.
+   * Aspect ratio of the placeholder frame when there is no photo (default
+   * "4 / 3"). Round 10, block 62: a photo is never cropped or re-fitted; the
+   * frame always takes the photo's own ratio and shows it whole (Valentin
+   * crops and grades his photos himself).
    */
   ratio?: string;
   sizes?: string;
@@ -41,7 +41,7 @@ const {
   class: extraClass,
   ...figureAttributes
 } = Astro.props;
-const ratio = frameRatio ?? (src ? `${src.width} / ${src.height}` : '4 / 3');
+const ratio = src ? `${src.width} / ${src.height}` : (frameRatio ?? '4 / 3');
 const [ratioWidth, ratioHeight] = ratio.split('/').map((part) => Number(part.trim()));
 const width = 400;
 const height = Math.round((width * ratioHeight) / ratioWidth);

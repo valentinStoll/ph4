@@ -58,6 +58,11 @@ const recipe = entry.data;
  * toggle. Any other recipe keeps its recipe photos for every variant with a
  * small visible "foto folgt" tag (they will be replaced), or the placeholder.
  */
+/** Hero image height at 960px wide in the photo's own ratio (round 10, block 62). */
+function heroHeight(path: string): number {
+  const photo = resolvePhoto(path);
+  return Math.round((960 * photo.height) / photo.width);
+}
 const photosPerVariant = recipe.variants.some((variant) => variant.photo || variant.crumbPhoto);
 const photosPending = !photosPerVariant && recipe.photos !== undefined;
 /** Crumb frames: one per variant, or one for the recipe (`variant` null). */
@@ -66,9 +71,9 @@ const crumbFrames = (
     ? recipe.variants.map((variant) => ({ variant: variant.id, path: variant.crumbPhoto }))
     : [{ variant: null, path: recipe.photos?.crumb }]
 ).map(({ variant, path }) => ({ variant, src: path ? resolvePhoto(path) : undefined }));
-// Valentin, round 9: every crumb frame is 4:3 in the full column width and the
-// photo fills it (a square photo is cut a little at top and bottom). This
-// replaces the round 7 square frame that shrank to fit a laptop screen.
+// Round 10, block 62: every crumb frame has the full column width and takes the
+// photo's own ratio (BR-01: square), the photo shown whole; without a photo the
+// "foto folgt" frame is 4:3.
 const slug = entry.id;
 const defaultVariant = getDefaultVariant(recipe);
 const defaultPlan = recipe.plans[0];
@@ -138,7 +143,7 @@ const pdfLinkData = {
                 widths={[480, 720, 960, 1440]}
                 sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), min(56vw, 740px)"
                 width={960}
-                height={720}
+                height={heroHeight(variant.photo)}
                 alt={`${recipe.title}, ${variant.label}`}
                 loading={variant.id === defaultVariant.id ? 'eager' : 'lazy'}
                 fetchpriority={variant.id === defaultVariant.id ? 'high' : undefined}
@@ -159,7 +164,7 @@ const pdfLinkData = {
             widths={[480, 720, 960, 1440]}
             sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), min(56vw, 740px)"
             width={960}
-            height={720}
+            height={heroHeight(recipe.photos.loaf)}
             alt={isLoaf ? `${recipe.title}, der ganze Laib` : recipe.title}
             loading="eager"
             fetchpriority="high"
@@ -236,7 +241,6 @@ const pdfLinkData = {
           >
             <DetailPhoto
               src={frame.src}
-              ratio="4 / 3"
               pending={photosPending}
               alt={`Anschnitt von ${recipe.title}`}
               caption={`krume · ${recipe.title}`}
@@ -356,11 +360,16 @@ const pdfLinkData = {
     padding-bottom: 56px;
   }
 
+  /* Round 10, block 62: a hero photo keeps its own ratio (width/height
+   * attributes from the file), never cropped; the placeholder is 4:3. */
   .recipe-hero__photo :global(.recipe-hero__img) {
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 3;
-    object-fit: cover;
+  }
+
+  .recipe-hero__photo :global(img.recipe-hero__img) {
+    aspect-ratio: auto;
   }
 
   .recipe-hero__photo :global(.recipe-hero__img[hidden]) {

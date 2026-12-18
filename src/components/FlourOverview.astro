@@ -52,10 +52,13 @@ function inOverviewOrder(recipe: Recipe): RecipeVariant[] {
   return [...recipe.variants].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 }
 
-/** Popup image of a variant's own crumb photo (shown at 168 × 126). */
+/** Popup image of a variant's own crumb photo, 168px wide in its own ratio
+ * (round 10, block 62: never cropped). */
 async function crumbImage(path: string | undefined) {
   if (!path) return undefined;
-  return getImage({ src: resolvePhoto(path), width: 336, format: 'webp' });
+  const photo = resolvePhoto(path);
+  const image = await getImage({ src: photo, width: 336, format: 'webp' });
+  return { src: image.src, height: Math.round((168 * photo.height) / photo.width) };
 }
 
 const cards = await Promise.all(
@@ -120,7 +123,7 @@ const cards = await Promise.all(
                         class="overview-bread__img"
                         src={row.crumb.src}
                         width="168"
-                        height="126"
+                        height={row.crumb.height}
                         alt=""
                         loading="lazy"
                         decoding="async"
@@ -181,12 +184,11 @@ const cards = await Promise.all(
     background: var(--paper);
   }
 
+  /* The photo in its own ratio; the "foto folgt" area 4:3. */
   .overview-bread__img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
   }
 
   /* The frame already draws the edge; Rock Salt has one weight (no faux

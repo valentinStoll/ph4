@@ -417,13 +417,14 @@ test.describe('55. bread names link to their variant', () => {
         await expect(photo.locator('.photo-placeholder__label')).toHaveText('foto folgt');
       }
       const box = (await photo.boundingBox())!;
-      sizes.add(`${Math.round(box.width)}x${Math.round(box.height)}`);
+      // Round 10, block 62: one width; the height follows the photo's ratio.
+      sizes.add(`${Math.round(box.width)}`);
       expect(box.x).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
       await page.mouse.move(0, 0);
       await expect(photo).toBeHidden();
     }
-    // Landbrot and Dunkel · Weizen + Dinkel have crumb photos; one popup size for all.
+    // Landbrot and Dunkel · Weizen + Dinkel have crumb photos; one popup width for all.
     expect(withPhoto).toBe(2);
     expect(sizes.size).toBe(1);
   });
@@ -443,12 +444,11 @@ test.describe('56. Weizenbrot crumb photo', () => {
     await expect
       .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
       .toBeGreaterThan(0);
-    // Valentin, round 9: shown in the 4:3 crumb frame, filling it (cover).
+    // Round 10, block 62: shown whole in a square frame (tests/round10.spec.ts).
     const ratio = await img.evaluate(
       (el: HTMLImageElement) =>
         el.getBoundingClientRect().width / el.getBoundingClientRect().height,
     );
-    expect(Math.abs(ratio - 4 / 3)).toBeLessThan(0.01);
-    await expect(img).toHaveCSS('object-fit', 'cover');
+    expect(Math.abs(ratio - 1)).toBeLessThan(0.01);
   });
 });

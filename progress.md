@@ -46,6 +46,16 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 ## Where to continue
 **Round 5 mode (2026-12-17, Valentin):** no open-ended quality loop. Work through the fixed list in "Round 5" below, in order, one commit per numbered block; then write REPORT.md (per block, screenshots at 1512 and 390 in .shots/final/) and stop. QA batch M (B-108, B-109, B-111) was not started when its builder stopped (no changes left behind); it is not part of round 5 and stays open in BUGS.md.
 
+## Round 10 (Valentin's blocks 62–64, 2026-12-18)
+
+Answers to the round 9 questions: (1) card heads stay Mono; (2) settled by block 62 (no crop any more).
+
+- [x] 62. Photos Valentin crops and grades himself are never cropped, re-fitted or re-graded (he applies tools/photo_look.py himself); existing photos stay as they are. The frame takes the photo's own ratio and shows it whole: crumb frames (DetailPhoto: a photo always sets the ratio, `ratio` only shapes the 4:3 "foto folgt" frame), hero photos (Picture height from the file's ratio, no 4:3 box for real photos), the overview hover popup (168px wide, height from the photo). Every existing photo is already in its frame's ratio, so only BR-01 changes: Valentin's new square Weizenbrot crumb (src/assets/photos/weizenbrot-krume-quadrat.jpg, 1600 × 1600, committed as delivered) shows square and uncut at full column width; the DETAIL bar is as wide. Shots b62-br-01-krume-1512, b62-overview-popup-1512, b62-br-01-390 (no crumb frame on phones).
+
+Assumptions (round 10):
+
+- 62: The rule also covers hero photos and the overview popup, not only the DETAIL frame ("nicht mehr beschneiden"); today all hero photos are 4:3, so nothing visible changes there. Placeholders ("foto folgt") stay 4:3, so the BR-01 frame changes height when switching between Landbrot (square) and the other variants.
+
 ## Round 9 (Valentin's blocks 57–61, 2026-12-18)
 
 Answers to the round 8 questions: (1) Ciabatta 1× = "2 Ciabatta" is right; the TODO stays until Valentin confirms it while baking. (2) The frame shrinks with the photo, no paper beside it (= block 57). (3) Crop "mittig": Valentin made the photo himself with tools/photo_look.py from b56-crop-mittig.jpg and saved it as src/assets/photos/weizenbrot-krume-quadrat.jpg (committed as is, never to be overwritten); `.venv/` is git-ignored.
