@@ -22,7 +22,7 @@ variantAxes:
       - { id: weizen-dinkel, label: Weizen + Dinkel, flours: "Weizen- + Dinkelvollkorn" }
 variants:
   - id: standard
-    label: Dunkel · Weizen + Dinkel
+    label: Dunkel mit Weizen + Dinkel
     note: "Etwas vorsichtiger kneten und falten, der Dinkel reißt schneller."
     # Round 7, block 47: the current BR-02 photos show this variant.
     photo: /photos/oval.jpg
@@ -38,7 +38,7 @@ variants:
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
   - id: herzhaft-weizen
-    label: Dunkel · Weizen
+    label: Dunkel mit Weizen
     taste: "Dunkle Krume und ein kräftiger, weiziger Geschmack."
     flours: "1050 + Weizenvollkorn"
     axes: { basis: herzhaft, vollkorn: weizen }
@@ -50,7 +50,7 @@ variants:
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
   - id: mild-weizen-dinkel
-    label: Hell · Weizen + Dinkel
+    label: Hell mit Weizen + Dinkel
     taste: "Helle Krume, zartere Kruste und die nussige Note vom Dinkel."
     flours: "T65/T55/550 S-Fit + Weizen- und Dinkelvollkorn"
     axes: { basis: mild, vollkorn: weizen-dinkel }
@@ -64,7 +64,7 @@ variants:
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
   - id: mild-weizen
-    label: Hell · Weizen
+    label: Hell mit Weizen
     taste: "Helle, lockere Krume. Mild und weizig."
     flours: "T65/T55/550 S-Fit + Weizenvollkorn"
     axes: { basis: mild, vollkorn: weizen }

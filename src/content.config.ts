@@ -223,7 +223,7 @@ const recipeSchema = z
     // Two-row variant toggle (BR-02): every variant names one option per axis.
     variantAxes: z.array(variantAxisSchema).optional(),
     // Round 7 answers: while photos are missing, the variant that has photos is
-    // preselected (BR-01 Landbrot, BR-02 Dunkel · Weizen + Dinkel). The toggle
+    // preselected (BR-01 Landbrot, BR-02 Dunkel mit Weizen + Dinkel). The toggle
     // order stays as listed. Remove once every variant has its photos.
     defaultVariant: z.string().min(1).optional(),
     plans: z.array(planSchema).min(1).refine(hasUniqueIds, { message: 'plan ids must be unique' }),

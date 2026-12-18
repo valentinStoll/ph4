@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1423 Texte**, davon **402 fertig**, **999 Entwurf**, **22 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1431 Texte**, davon **410 fertig**, **999 Entwurf**, **22 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -155,14 +155,14 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Mehl-Übersicht · BR-01 „Landbrot“ · Mehl · br-01-weizenbrot.md › variants[2].flours | 550 S-Fit + 1050 | fertig |
 | Mehl-Übersicht · BR-01 „Landbrot“ · Beschreibung · br-01-weizenbrot.md › variants[2].taste | Kräftig gebräunte Kruste, cremefarbene Krume und deutlich mehr Aroma. | fertig |
 | Mehl-Übersicht · Karte BR-02 · Überschrift · br-02-vollkornbrot.md › title | VOLLKORNBROT | fertig |
-| Mehl-Übersicht · BR-02 „Dunkel · Weizen + Dinkel“ · Mehl · br-02-vollkornbrot.md › variants[0].flours | 1050 + Weizen- und Dinkelvollkorn | fertig |
-| Mehl-Übersicht · BR-02 „Dunkel · Weizen + Dinkel“ · Beschreibung · br-02-vollkornbrot.md › variants[0].taste | Volles Getreidearoma mit nussiger Dinkelnote. | fertig |
-| Mehl-Übersicht · BR-02 „Dunkel · Weizen“ · Mehl · br-02-vollkornbrot.md › variants[1].flours | 1050 + Weizenvollkorn | fertig |
-| Mehl-Übersicht · BR-02 „Dunkel · Weizen“ · Beschreibung · br-02-vollkornbrot.md › variants[1].taste | Dunkle Krume und ein kräftiger, weiziger Geschmack. | fertig |
-| Mehl-Übersicht · BR-02 „Hell · Weizen + Dinkel“ · Mehl · br-02-vollkornbrot.md › variants[2].flours | T65/T55/550 S-Fit + Weizen- und Dinkelvollkorn | fertig |
-| Mehl-Übersicht · BR-02 „Hell · Weizen + Dinkel“ · Beschreibung · br-02-vollkornbrot.md › variants[2].taste | Helle Krume, zartere Kruste und die nussige Note vom Dinkel. | fertig |
-| Mehl-Übersicht · BR-02 „Hell · Weizen“ · Mehl · br-02-vollkornbrot.md › variants[3].flours | T65/T55/550 S-Fit + Weizenvollkorn | fertig |
-| Mehl-Übersicht · BR-02 „Hell · Weizen“ · Beschreibung · br-02-vollkornbrot.md › variants[3].taste | Helle, lockere Krume. Mild und weizig. | fertig |
+| Mehl-Übersicht · BR-02 „Dunkel mit Weizen + Dinkel“ · Mehl · br-02-vollkornbrot.md › variants[0].flours | 1050 + Weizen- und Dinkelvollkorn | fertig |
+| Mehl-Übersicht · BR-02 „Dunkel mit Weizen + Dinkel“ · Beschreibung · br-02-vollkornbrot.md › variants[0].taste | Volles Getreidearoma mit nussiger Dinkelnote. | fertig |
+| Mehl-Übersicht · BR-02 „Dunkel mit Weizen“ · Mehl · br-02-vollkornbrot.md › variants[1].flours | 1050 + Weizenvollkorn | fertig |
+| Mehl-Übersicht · BR-02 „Dunkel mit Weizen“ · Beschreibung · br-02-vollkornbrot.md › variants[1].taste | Dunkle Krume und ein kräftiger, weiziger Geschmack. | fertig |
+| Mehl-Übersicht · BR-02 „Hell mit Weizen + Dinkel“ · Mehl · br-02-vollkornbrot.md › variants[2].flours | T65/T55/550 S-Fit + Weizen- und Dinkelvollkorn | fertig |
+| Mehl-Übersicht · BR-02 „Hell mit Weizen + Dinkel“ · Beschreibung · br-02-vollkornbrot.md › variants[2].taste | Helle Krume, zartere Kruste und die nussige Note vom Dinkel. | fertig |
+| Mehl-Übersicht · BR-02 „Hell mit Weizen“ · Mehl · br-02-vollkornbrot.md › variants[3].flours | T65/T55/550 S-Fit + Weizenvollkorn | fertig |
+| Mehl-Übersicht · BR-02 „Hell mit Weizen“ · Beschreibung · br-02-vollkornbrot.md › variants[3].taste | Helle, lockere Krume. Mild und weizig. | fertig |
 | Mehl-Übersicht · Karte BR-03 · Überschrift · br-03-roggenmischbrot.md › title | ROGGENMISCHBROT | fertig |
 | Mehl-Übersicht · BR-03 „Mischbrot“ · Mehl · br-03-roggenmischbrot.md › variants[0].flours | T65/T55/550 S-Fit + Roggenvollkorn | fertig |
 | Mehl-Übersicht · BR-03 „Mischbrot“ · Beschreibung · br-03-roggenmischbrot.md › variants[0].taste | Feine Roggensäure, helle Kruste und lange frisch. | fertig |
@@ -363,7 +363,7 @@ Seite /starter/.
 
 Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
-138 Texte: 23 fertig, 113 Entwurf, 2 TODO(valentin).
+140 Texte: 25 fertig, 113 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -414,7 +414,9 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Krume · „Pain de Campagne“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Krume · „Weißbrot“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Krume · „Landbrot“ · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Weizenbrot | fertig |
-| Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Weizenbrot | fertig |
+| Krume · „Pain de Campagne“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom pain de campagne | fertig |
+| Krume · „Weißbrot“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom weißbrot | fertig |
+| Krume · „Landbrot“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom landbrot | fertig |
 | Arbeitsplan „Über Nacht“ · Phase ab 010 · br-01-weizenbrot.md › plans.nacht.steps[0].phase | Vorabend | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[0].text | Starter aus dem Kühlschrank nehmen und füttern. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[0].duration | 5 min | Entwurf |
@@ -510,7 +512,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
 Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
-150 Texte: 25 fertig, 123 Entwurf, 2 TODO(valentin).
+153 Texte: 28 fertig, 123 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -522,58 +524,61 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Hero · Untertitel · br-02-vollkornbrot.md › subtitle | Saftige Krume und volles Getreidearoma. Ein Brot, das lange satt hält und tagelang frisch bleibt. | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-02-vollkornbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-02-vollkornbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
-| Hero · Foto, vorgelesen · rezepte/[slug].astro | Vollkornbrot, Dunkel · Weizen + Dinkel | fertig |
-| Hero · „Dunkel · Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · „Hell · Weizen + Dinkel“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · „Hell · Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Hero · Foto, vorgelesen · rezepte/[slug].astro | Vollkornbrot, Dunkel mit Weizen + Dinkel | fertig |
+| Hero · „Dunkel mit Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Hero · „Hell mit Weizen + Dinkel“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Hero · „Hell mit Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · Maßlinie · br-02-vollkornbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
 | Umschalter mehl „basis“ · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.basis.options[0] | Hell / T65/T55/550 S-Fit | Entwurf |
 | Umschalter mehl „basis“ · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.basis.options[1] | Dunkel / 1050 | Entwurf |
 | Umschalter mehl „vollkorn“ · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.vollkorn.options[0] | Weizen / Weizenvollkorn | Entwurf |
 | Umschalter mehl „vollkorn“ · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.vollkorn.options[1] | Weizen + Dinkel / Weizen- + Dinkelvollkorn | Entwurf |
-| Mehl-Variante „Dunkel · Weizen + Dinkel“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[0].note | Etwas vorsichtiger kneten und falten, der Dinkel reißt schneller. | Entwurf |
-| Mehl-Variante „Dunkel · Weizen“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[1].note | Etwas mehr Flüssigkeit, das 1050 und Weizenvollkorn ziehen beide Wasser. | Entwurf |
-| Mehl-Variante „Hell · Weizen + Dinkel“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[2].note | Etwas vorsichtiger kneten und falten, der Dinkel reißt schneller. | Entwurf |
-| Mehl-Variante „Hell · Weizen“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[3].note | Schön locker und mild, lässt sich gut formen. | Entwurf |
+| Mehl-Variante „Dunkel mit Weizen + Dinkel“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[0].note | Etwas vorsichtiger kneten und falten, der Dinkel reißt schneller. | Entwurf |
+| Mehl-Variante „Dunkel mit Weizen“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[1].note | Etwas mehr Flüssigkeit, das 1050 und Weizenvollkorn ziehen beide Wasser. | Entwurf |
+| Mehl-Variante „Hell mit Weizen + Dinkel“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[2].note | Etwas vorsichtiger kneten und falten, der Dinkel reißt schneller. | Entwurf |
+| Mehl-Variante „Hell mit Weizen“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[3].note | Schön locker und mild, lässt sich gut formen. | Entwurf |
 | Umschalter plan · Option 1 · br-02-vollkornbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, PlanToggle.astro) · br-02-vollkornbrot.md › plans.nacht.choiceNote | meine empfehlung / für mehr aroma und bessere verträglichkeit | fertig |
 | Umschalter plan · Option 2 · br-02-vollkornbrot.md › plans.tag.label | An einem Tag | fertig |
 | Umschalter plan · Notiz bei Hover/Antippen · br-02-vollkornbrot.md › plans.tag.choiceNote | wenn's mal schnell gehen muss | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-02-vollkornbrot.md › loaf.yieldLabel | 1 laib | fertig |
-| Stückliste „Dunkel · Weizen + Dinkel“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[0] | 285 g / Weizenmehl 1050 | Entwurf |
-| Stückliste „Dunkel · Weizen + Dinkel“ · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[1] | 160 g / Weizenvollkornmehl | Entwurf |
-| Stückliste „Dunkel · Weizen + Dinkel“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[2] | 130 g / Dinkelvollkornmehl | Entwurf |
-| Stückliste „Dunkel · Weizen + Dinkel“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[3] | 400 g / Wasser | Entwurf |
-| Stückliste „Dunkel · Weizen + Dinkel“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[4] | 120 g / Starter | Entwurf |
-| Stückliste „Dunkel · Weizen + Dinkel“ · Pos. 06 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[5] | 11 g / Salz | Entwurf |
-| Stückliste „Dunkel · Weizen“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[0] | 285 g / Weizenmehl 1050 | Entwurf |
-| Stückliste „Dunkel · Weizen“ · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[1] | 290 g / Weizenvollkornmehl | Entwurf |
-| Stückliste „Dunkel · Weizen“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[2] | 405 g / Wasser | Entwurf |
-| Stückliste „Dunkel · Weizen“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[3] | 120 g / Starter | Entwurf |
-| Stückliste „Dunkel · Weizen“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[4] | 11 g / Salz | Entwurf |
-| Stückliste „Hell · Weizen + Dinkel“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[0] | 285 g / Weizenmehl T65/T55/550 S-Fit | Entwurf |
-| Stückliste „Hell · Weizen + Dinkel“ · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[1] | 160 g / Weizenvollkornmehl | Entwurf |
-| Stückliste „Hell · Weizen + Dinkel“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[2] | 130 g / Dinkelvollkornmehl | Entwurf |
-| Stückliste „Hell · Weizen + Dinkel“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[3] | 390 g / Wasser | Entwurf |
-| Stückliste „Hell · Weizen + Dinkel“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[4] | 120 g / Starter | Entwurf |
-| Stückliste „Hell · Weizen + Dinkel“ · Pos. 06 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[5] | 11 g / Salz | Entwurf |
-| Stückliste „Hell · Weizen“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[0] | 285 g / Weizenmehl T65/T55/550 S-Fit | Entwurf |
-| Stückliste „Hell · Weizen“ · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[1] | 290 g / Weizenvollkornmehl | Entwurf |
-| Stückliste „Hell · Weizen“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[2] | 395 g / Wasser | Entwurf |
-| Stückliste „Hell · Weizen“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[3] | 120 g / Starter | Entwurf |
-| Stückliste „Hell · Weizen“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[4] | 11 g / Salz | Entwurf |
+| Stückliste „Dunkel mit Weizen + Dinkel“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[0] | 285 g / Weizenmehl 1050 | Entwurf |
+| Stückliste „Dunkel mit Weizen + Dinkel“ · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[1] | 160 g / Weizenvollkornmehl | Entwurf |
+| Stückliste „Dunkel mit Weizen + Dinkel“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[2] | 130 g / Dinkelvollkornmehl | Entwurf |
+| Stückliste „Dunkel mit Weizen + Dinkel“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[3] | 400 g / Wasser | Entwurf |
+| Stückliste „Dunkel mit Weizen + Dinkel“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[4] | 120 g / Starter | Entwurf |
+| Stückliste „Dunkel mit Weizen + Dinkel“ · Pos. 06 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[5] | 11 g / Salz | Entwurf |
+| Stückliste „Dunkel mit Weizen“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[0] | 285 g / Weizenmehl 1050 | Entwurf |
+| Stückliste „Dunkel mit Weizen“ · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[1] | 290 g / Weizenvollkornmehl | Entwurf |
+| Stückliste „Dunkel mit Weizen“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[2] | 405 g / Wasser | Entwurf |
+| Stückliste „Dunkel mit Weizen“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[3] | 120 g / Starter | Entwurf |
+| Stückliste „Dunkel mit Weizen“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[4] | 11 g / Salz | Entwurf |
+| Stückliste „Hell mit Weizen + Dinkel“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[0] | 285 g / Weizenmehl T65/T55/550 S-Fit | Entwurf |
+| Stückliste „Hell mit Weizen + Dinkel“ · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[1] | 160 g / Weizenvollkornmehl | Entwurf |
+| Stückliste „Hell mit Weizen + Dinkel“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[2] | 130 g / Dinkelvollkornmehl | Entwurf |
+| Stückliste „Hell mit Weizen + Dinkel“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[3] | 390 g / Wasser | Entwurf |
+| Stückliste „Hell mit Weizen + Dinkel“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[4] | 120 g / Starter | Entwurf |
+| Stückliste „Hell mit Weizen + Dinkel“ · Pos. 06 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[5] | 11 g / Salz | Entwurf |
+| Stückliste „Hell mit Weizen“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[0] | 285 g / Weizenmehl T65/T55/550 S-Fit | Entwurf |
+| Stückliste „Hell mit Weizen“ · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[1] | 290 g / Weizenvollkornmehl | Entwurf |
+| Stückliste „Hell mit Weizen“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[2] | 395 g / Wasser | Entwurf |
+| Stückliste „Hell mit Weizen“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[3] | 120 g / Starter | Entwurf |
+| Stückliste „Hell mit Weizen“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[4] | 11 g / Salz | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-02-vollkornbrot.md › loaf.basket | gärkorb rund ø 22 cm oder oval 25 × 15 cm | Entwurf |
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-02-vollkornbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-02-vollkornbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-02-vollkornbrot.md › plans.tag.label | An einem Tag | fertig |
 | Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-02-vollkornbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
-| Krume · „Dunkel · Weizen + Dinkel“ · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Vollkornbrot | fertig |
-| Krume · „Dunkel · Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Krume · „Hell · Weizen + Dinkel“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Krume · „Hell · Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Vollkornbrot | fertig |
+| Krume · „Dunkel mit Weizen + Dinkel“ · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Vollkornbrot | fertig |
+| Krume · „Dunkel mit Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Krume · „Hell mit Weizen + Dinkel“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Krume · „Hell mit Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Krume · „Dunkel mit Weizen + Dinkel“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom vollkornbrot, dunkel mit weizen + dinkel | fertig |
+| Krume · „Dunkel mit Weizen“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom vollkornbrot, dunkel mit weizen | fertig |
+| Krume · „Hell mit Weizen + Dinkel“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom vollkornbrot, hell mit weizen + dinkel | fertig |
+| Krume · „Hell mit Weizen“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom vollkornbrot, hell mit weizen | fertig |
 | Arbeitsplan „Über Nacht“ · Phase ab 010 · br-02-vollkornbrot.md › plans.nacht.steps[0].phase | Vorabend | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Arbeitsgang · br-02-vollkornbrot.md › plans.nacht.steps[0].text | Starter aus dem Kühlschrank nehmen und füttern. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Dauer · br-02-vollkornbrot.md › plans.nacht.steps[0].duration | 5 min | Entwurf |
@@ -669,7 +674,7 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
 Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 
-130 Texte: 19 fertig, 109 Entwurf, 2 TODO(valentin).
+131 Texte: 20 fertig, 109 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -710,7 +715,8 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 | Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-03-roggenmischbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Roggenmischbrot | fertig |
+| Krume · „Mischbrot“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom mischbrot | fertig |
+| Krume · „Bauernbrot“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom bauernbrot | fertig |
 | Arbeitsplan „Über Nacht“ · Phase ab 010 · br-03-roggenmischbrot.md › plans.nacht.steps[0].phase | Vorabend | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Arbeitsgang · br-03-roggenmischbrot.md › plans.nacht.steps[0].text | Starter aus dem Kühlschrank nehmen und füttern. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Dauer · br-03-roggenmischbrot.md › plans.nacht.steps[0].duration | 5 min | Entwurf |
@@ -845,7 +851,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 | Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-04-saatenbrot.md › plans.tag.duration | ca. 13 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Saatenbrot | fertig |
+| Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume vom saatenbrot | fertig |
 | Arbeitsplan „Über Nacht“ · Phase ab 010 · br-04-saatenbrot.md › plans.nacht.steps[0].phase | Vorabend | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Arbeitsgang · br-04-saatenbrot.md › plans.nacht.steps[0].text | Starter aus dem Kühlschrank nehmen und füttern. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[0].duration | 5 min | Entwurf |
@@ -951,7 +957,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 
 Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
-141 Texte: 20 fertig, 118 Entwurf, 3 TODO(valentin).
+143 Texte: 22 fertig, 118 Entwurf, 3 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1013,7 +1019,9 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Sauerteig-Toast | fertig |
 | Krume · Hinweis am Foto (wird ersetzt) · DetailPhoto.astro | foto folgt | fertig |
-| Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Sauerteig-Toast | fertig |
+| Krume · „Buttertoast“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom buttertoast | fertig |
+| Krume · „Dinkelvollkorn“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom dinkelvollkorn | fertig |
+| Krume · „Weizenvollkorn“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom weizenvollkorn | fertig |
 | Arbeitsplan „An einem Tag“ · Phase ab 010 · br-05-sauerteig-toast.md › plans.tag.steps[0].phase | Morgens | Entwurf |
 | Arbeitsplan „An einem Tag“ · 010 · Arbeitsgang · br-05-sauerteig-toast.md › plans.tag.steps[0].text | Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 010 · Dauer · br-05-sauerteig-toast.md › plans.tag.steps[0].duration | 3–6 h | Entwurf |
@@ -1135,7 +1143,7 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-06-focaccia.md › plans.tag.duration | ca. 10 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Focaccia | fertig |
+| Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume von der focaccia | fertig |
 | Arbeitsplan „Über Nacht“ · Phase ab 010 · br-06-focaccia.md › plans.nacht.steps[0].phase | Vorabend | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Arbeitsgang · br-06-focaccia.md › plans.nacht.steps[0].text | Starter aus dem Kühlschrank nehmen und füttern. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Dauer · br-06-focaccia.md › plans.nacht.steps[0].duration | 5 min | Entwurf |
@@ -1241,7 +1249,7 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-07-ciabatta.md › plans.tag.duration | ca. 10 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Ciabatta | fertig |
+| Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume von der ciabatta | fertig |
 | Arbeitsplan „Über Nacht“ · Phase ab 010 · br-07-ciabatta.md › plans.nacht.steps[0].phase | Vorabend | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[0].text | Starter aus dem Kühlschrank nehmen und füttern. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Dauer · br-07-ciabatta.md › plans.nacht.steps[0].duration | 5 min | Entwurf |
@@ -1375,7 +1383,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Wasser / 400 g | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Starter / 120 g | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 06 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Salz / 11 g | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-02-vollkornbrot.md | Dunkel · Weizen + Dinkel / 1 laib · gärkorb rund ø 22 cm oder oval 25 × 15 cm / über nacht · ca. 23 h | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-02-vollkornbrot.md | Dunkel mit Weizen + Dinkel / 1 laib · gärkorb rund ø 22 cm oder oval 25 × 15 cm / über nacht · ca. 23 h | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-02-vollkornbrot.md | vorabend | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-02-vollkornbrot.md | starter raus, füttern · 5 min | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-02-vollkornbrot.md | morgens | Entwurf |

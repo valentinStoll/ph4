@@ -778,7 +778,27 @@ for (const { file, slug, data } of recipes) {
     row('Krume · Foto, vorgelesen · rezepte/[slug].astro', `Anschnitt von ${data.title}`, F);
     row('Krume · Hinweis am Foto (wird ersetzt) · DetailPhoto.astro', 'foto folgt', F);
   } else row('Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro', 'foto folgt', F);
-  row('Krume · Bildunterschrift rechts · rezepte/[slug].astro', `krume · ${data.title}`, F);
+  // Mirrors src/lib/crumbCaption.ts (round 12, block 75).
+  {
+    const title = data.title.toLowerCase();
+    const preposition = ['focaccia', 'ciabatta'].includes(title) ? 'von der' : 'vom';
+    if (data.variants.length === 1)
+      row(
+        'Krume · Bildunterschrift rechts · rezepte/[slug].astro',
+        `krume ${preposition} ${title}`,
+        F,
+      );
+    else
+      data.variants.forEach((v) =>
+        row(
+          `Krume · „${v.label}“ · Bildunterschrift rechts · rezepte/[slug].astro`,
+          data.variantAxes
+            ? `krume ${preposition} ${title}, ${v.label.toLowerCase()}`
+            : `krume vom ${v.label.toLowerCase()}`,
+          F,
+        ),
+      );
+  }
   // Work plan
   data.plans.forEach((plan) => {
     let lastPhase;

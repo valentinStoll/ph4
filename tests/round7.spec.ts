@@ -37,22 +37,22 @@ const MENU: [string, [string, string, string][]][] = [
     [
       [
         'T65/T55/550 S-Fit + Weizenvollkorn',
-        'Hell · Weizen',
+        'Hell mit Weizen',
         'Helle, lockere Krume. Mild und weizig.',
       ],
       [
         'T65/T55/550 S-Fit + Weizen- und Dinkelvollkorn',
-        'Hell · Weizen + Dinkel',
+        'Hell mit Weizen + Dinkel',
         'Helle Krume, zartere Kruste und die nussige Note vom Dinkel.',
       ],
       [
         '1050 + Weizenvollkorn',
-        'Dunkel · Weizen',
+        'Dunkel mit Weizen',
         'Dunkle Krume und ein kräftiger, weiziger Geschmack.',
       ],
       [
         '1050 + Weizen- und Dinkelvollkorn',
-        'Dunkel · Weizen + Dinkel',
+        'Dunkel mit Weizen + Dinkel',
         'Volles Getreidearoma mit nussiger Dinkelnote.',
       ],
     ],
@@ -335,9 +335,12 @@ test.describe('47. photos per variant', () => {
     await expect(heroPlaceholder(page)).toHaveText('foto folgt');
   });
 
-  test('BR-02: only Dunkel · Weizen + Dinkel has the photos', async ({ page }) => {
+  test('BR-02: only Dunkel mit Weizen + Dinkel has the photos', async ({ page }) => {
     await open(page, 'rezepte/br-02-vollkornbrot/');
-    await expect(heroImage(page)).toHaveAttribute('alt', 'Vollkornbrot, Dunkel · Weizen + Dinkel');
+    await expect(heroImage(page)).toHaveAttribute(
+      'alt',
+      'Vollkornbrot, Dunkel mit Weizen + Dinkel',
+    );
     await page.locator('.recipe-toggles [data-axis="basis"][data-value="mild"]').click();
     await expect(heroPlaceholder(page)).toHaveText('foto folgt');
   });
@@ -523,7 +526,7 @@ test.describe('43. Vollkorn variant boxes', () => {
 });
 
 test.describe('Answers round 7', () => {
-  test('the variant with photos is preselected (BR-01 Landbrot, BR-02 Dunkel · Weizen + Dinkel)', async ({
+  test('the variant with photos is preselected (BR-01 Landbrot, BR-02 Dunkel mit Weizen + Dinkel)', async ({
     page,
   }) => {
     await open(page, 'rezepte/br-01-weizenbrot/');

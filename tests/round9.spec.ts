@@ -9,8 +9,6 @@ async function open(page: Page, path: string) {
   await page.evaluate(() => document.fonts.ready);
 }
 
-const isMobile = (name: string) => name.startsWith('mobile');
-
 // 57: replaced by round 10, block 62 (tests/round10.spec.ts).
 
 // 59: replaced by round 10, block 63 (tests/round10.spec.ts).

@@ -249,3 +249,55 @@ test.describe('76. Mehle and the overview on one sheet', () => {
     expect(Math.round(gaps.below)).toBe(expected[1]);
   });
 });
+
+test.describe('75. variant names "mit" and crumb captions per variant', () => {
+  const captions: Array<[string, string, string]> = [
+    ['br-01-weizenbrot', 'herzhaft', 'krume vom landbrot'],
+    ['br-01-weizenbrot', 'malzig', 'krume vom pain de campagne'],
+    ['br-02-vollkornbrot', 'standard', 'krume vom vollkornbrot, dunkel mit weizen + dinkel'],
+    ['br-02-vollkornbrot', 'mild-weizen', 'krume vom vollkornbrot, hell mit weizen'],
+    ['br-03-roggenmischbrot', 'mild', 'krume vom mischbrot'],
+    ['br-05-sauerteig-toast', 'dinkelvollkorn', 'krume vom dinkelvollkorn'],
+    ['br-04-saatenbrot', '', 'krume vom saatenbrot'],
+    ['br-06-focaccia', '', 'krume von der focaccia'],
+  ];
+  for (const [slug, variant, caption] of captions) {
+    test(`${slug} ${variant || 'only variant'}: "${caption}"`, async ({ page }, testInfo) => {
+      test.skip(isMobile(testInfo.project.name), 'the crumb frame is desktop only');
+      await open(page, `rezepte/${slug}/${variant ? `?variante=${variant}` : ''}`);
+      const frame = page.locator('.recipe-aside__crumb:visible');
+      await expect(frame).toHaveCount(1);
+      await expect(frame.locator('.detail-photo__caption')).toHaveText(
+        new RegExp(`${caption.replace(/[+]/g, '\\+')}$`),
+      );
+    });
+  }
+
+  test('BR-02 shows "… mit …" on the page and in the overview links; old ids still work', async ({
+    page,
+  }) => {
+    await open(page, 'rezepte/br-02-vollkornbrot/?variante=herzhaft-weizen');
+    const caption = page.locator(
+      '.recipe-aside__crumb[data-variant="herzhaft-weizen"] .detail-photo__caption',
+    );
+    await expect(caption).toHaveText(/krume vom vollkornbrot, dunkel mit weizen$/);
+    await expect(
+      page.locator('.recipe-aside__crumb[data-variant="herzhaft-weizen"]'),
+    ).not.toHaveAttribute('hidden');
+    const html = await page.content();
+    expect(html).not.toContain('Dunkel · Weizen');
+    expect(html).not.toContain('Hell · Weizen');
+    await open(page, '');
+    const links = await page
+      .locator('#mehl-uebersicht a[href*="br-02-vollkornbrot"]')
+      .evaluateAll((anchors) => anchors.map((a) => (a.textContent ?? '').trim()));
+    expect(links).toEqual(
+      expect.arrayContaining([
+        'Hell mit Weizen',
+        'Hell mit Weizen + Dinkel',
+        'Dunkel mit Weizen',
+        'Dunkel mit Weizen + Dinkel',
+      ]),
+    );
+  });
+});

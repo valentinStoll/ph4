@@ -20,6 +20,7 @@ import DimensionLine from '../../components/DimensionLine.astro';
 import RecipeToggles from '../../components/RecipeToggles.astro';
 import FlourOverviewNote from '../../components/FlourOverviewNote.astro';
 import { OVERVIEW_NOTE } from '../../lib/overviewNote';
+import { crumbCaption } from '../../lib/crumbCaption';
 import PlanToggle from '../../components/PlanToggle.astro';
 import DetailPhoto from '../../components/DetailPhoto.astro';
 import PartsList from '../../components/PartsList.astro';
@@ -55,7 +56,7 @@ const { entry } = Astro.props;
 const recipe = entry.data;
 /**
  * Photos (round 7, block 47). A recipe whose variants carry their own photos
- * (BR-01 Landbrot, BR-02 Dunkel · Weizen + Dinkel) shows per variant its loaf
+ * (BR-01 Landbrot, BR-02 Dunkel mit Weizen + Dinkel) shows per variant its loaf
  * and crumb photo, or the calm "foto folgt" area; they switch with the Mehl
  * toggle. Any other recipe keeps its recipe photos for every variant with a
  * small visible "foto folgt" tag (they will be replaced), or the placeholder.
@@ -67,12 +68,23 @@ function heroHeight(path: string): number {
 }
 const photosPerVariant = recipe.variants.some((variant) => variant.photo || variant.crumbPhoto);
 const photosPending = !photosPerVariant && recipe.photos !== undefined;
-/** Crumb frames: one per variant, or one for the recipe (`variant` null). */
+/**
+ * Crumb frames: one per variant whenever there is more than one, so the
+ * caption names the variant shown (round 12, block 75); else one for the
+ * recipe (`variant` null).
+ */
 const crumbFrames = (
-  photosPerVariant
-    ? recipe.variants.map((variant) => ({ variant: variant.id, path: variant.crumbPhoto }))
+  recipe.variants.length > 1
+    ? recipe.variants.map((variant) => ({
+        variant,
+        path: photosPerVariant ? variant.crumbPhoto : recipe.photos?.crumb,
+      }))
     : [{ variant: null, path: recipe.photos?.crumb }]
-).map(({ variant, path }) => ({ variant, src: path ? resolvePhoto(path) : undefined }));
+).map(({ variant, path }) => ({
+  variant: variant?.id ?? null,
+  caption: crumbCaption(recipe, variant),
+  src: path ? resolvePhoto(path) : undefined,
+}));
 // Round 10, block 62: every crumb frame has the full column width and takes the
 // photo's own ratio (BR-01: square), the photo shown whole; without a photo the
 // "foto folgt" frame is 4:3.
@@ -246,7 +258,7 @@ const pdfLinkData = {
               src={frame.src}
               pending={photosPending}
               alt={`Anschnitt von ${recipe.title}`}
-              caption={`krume · ${recipe.title}`}
+              caption={frame.caption}
               class="recipe-aside__crumb-photo"
             />
           </div>

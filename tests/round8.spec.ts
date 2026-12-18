@@ -424,7 +424,7 @@ test.describe('55. bread names link to their variant', () => {
       await page.mouse.move(0, 0);
       await expect(photo).toBeHidden();
     }
-    // Landbrot and Dunkel · Weizen + Dinkel have crumb photos; one popup width for all.
+    // Landbrot and Dunkel mit Weizen + Dinkel have crumb photos; one popup width for all.
     expect(withPhoto).toBe(2);
     expect(sizes.size).toBe(1);
   });
