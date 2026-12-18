@@ -117,9 +117,9 @@ entries:
   # Moved from the recipe pages (round 5, block 10): draft until Valentin confirms.
   - topic: Backen & Aufbewahren
     tag: ging schief
-    # from BR-01 (draft)
-    question: "Der Laib reißt seitlich auf statt nach oben."
-    answer: "Wahrscheinlich lag der Schnitt zu tief an der Flanke. Er gehört auf die Oberseite, 2–3 cm seitlich der Mitte, etwa 1 cm tief, im flachen Winkel von rund 30°, ohne abzusetzen."
+    # rewritten in the review round from Valentin's note on the first Vollkornbrot (draft)
+    question: "Der Schnitt saß zu weit an der Seite."
+    answer: "Das ist mir bei meinem ersten Vollkornbrot passiert. Der Laib ist dadurch etwas breit gelaufen. Seitdem schneide ich oben auf dem Laib ein und forme ihn straffer."
   - topic: Backen & Aufbewahren
     tag: abkürzung
     # from BR-05 (draft; the answer is Valentin's text)
