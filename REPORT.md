@@ -1,6 +1,81 @@
 # pH4: Bericht für Valentin
 
-Stand: 2026-12-16, Branch `build/overnight`. Nichts wurde deployt oder gepusht.
+Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. Runde 5 steht direkt hier unten; die Abschnitte 1 bis 14 beschreiben den Stand vom 2026-12-16 (Impressum und Rezept-FAQ gibt es inzwischen nicht mehr).
+
+## Runde 5 (Blöcke 1 bis 27)
+
+Stand: 2026-12-18. Ein Commit pro Block auf `build/overnight`, nichts deployt, nichts gepusht. Alle Screenshots liegen in `.shots/final/` (nicht im Repo), jeweils bei 1512 und 390 px Breite. Nach jedem Block liefen `npm run check`, `npm run build` und die Playwright-Tests; der letzte volle Lauf (nach Block 25) ergab 2397 bestandene Tests, danach liefen für Block 26 und 27 die betroffenen Suiten.
+
+### Was sich geändert hat, pro Block
+
+1. **Startseite, Einleitung**: deine Texte wörtlich, Randnotiz an der Wortmarke. `b1-home-1512.jpg`, `b1-home-390.jpg`
+2. **Starter-Seite**: deine Abschnittstexte wörtlich, kein Text neben dem Glas, Fütterung mit Lagerung, Merkhilfe als Tabelle. `b2-starter-1512.jpg`, `b2-starter-390.jpg`
+3. **Rezepte**: Mengen und Pläne aus deinen Dateien, Mehl-Umschalter mit Namen und Mehlen darunter. `b3-br-01-weizenbrot-*.jpg`, `b3-br-02-vollkornbrot-*.jpg`, `b3-br-05-sauerteig-toast-*.jpg`
+4. **Mehl-Übersicht** „Welches Mehl ergibt welches Brot?“ auf der Startseite unter den Rezepten. `b4-mehl-uebersicht-1512.jpg`, `-390.jpg`
+5. **FAQ** nach Themen, Markierungen an den Fragen. `b5-faq-mehl-1512.jpg`, `-390.jpg` (zeigt noch den alten Stand mit der Mehltabelle in der FAQ, siehe Block 22)
+6. **Medien**: Krume BR-02, Mühlenname mit Video-Popup (zeigt „video folgt“, bis du die ffmpeg-Befehle aus `progress.md` laufen lässt). `b6-br-02-krume-*.jpg`, `b6-muehle-popup-*.jpg`
+7. **Wortmarke** mit feiner Abnutzung, Varianten auf `/test/texture/`. `b7-home-*.jpg`, `b7-test-texture-*.jpg`
+8. **Reste**: PDF-Zeilen nie am Komma abgeschnitten, Einschnitttiefe wieder auf den Blättern. Keine sichtbare Änderung auf der Seite.
+9. **Startseite, Aufbau**: Einleitung, „Erst der Starter“ mit Glas, Rezepte, Mehl-Übersicht, FAQ, „Über pH4“. `b9-home-*.jpg`, `b9-home-starter-*.jpg`, `b9-starterseite-glas-1512.jpg`
+10. **FAQ nur noch auf der Startseite**: Rezeptseiten haben keine FAQ mehr, dafür den Kasten „? Was ich gelernt habe →“. `b10-recipe-aside-1512.png`, `b10-recipe-lessons-390.png`, `b10-recipe-end-1512.png`, `b10-recipe-end-390.png`
+11. **Untertitel** der acht Rezepte, wörtlich, auch als Beschreibung für Suchmaschinen. `b11-br-08-baguette-*.png`, `b11-br-03-roggenmischbrot-*.png`
+12. **Meta-Beschreibungen** für Startseite und Starter. Keine sichtbare Änderung.
+13. **„ST-00 →“** in der Starter-Zeile jeder Stückliste, verlinkt auf die Starter-Seite. `b13-partslist-1512.png`, `b13-partssheet-390.png`
+14. **Saatenbrot**: eigener Schritt für die Saatenkruste, „1 Handvoll Leinsamen für die Kruste“ wird nicht skaliert. `b14-saatenbrot-1512.png`, `b14-seedstep-390.png`, `b14-partssheet-390.png`
+15. **PDF**: kurze Zeilen, nichts abgeschnitten, „bemehlen“ wieder in jeder Backzeile. `b15-pdf-section-1512.png`, `-390.png`, `b15-sheet-br04-nacht-2x.png`
+16. **Variantennamen**: Pain de Campagne, Weißbrot, Landbrot; Hell, Dunkel; Mischbrot, Bauernbrot. Überall, auch im PDF. `b16-toggles-br01-*.png`, `b16-toggles-br02-*.png`, `b16-overview-*.png`, `b16-sheet-br02.png`
+17. **Starterzeiten** einheitlich 1:1:1 3–6 h, 1:3:3 8–12 h, 1:5:5 10–16 h, dazu einmal in der FAQ und einmal in der Merkhilfe „im Sommer schneller, im Winter langsamer“. `b17-merkhilfe-*.png`, `b17-jar-*.png`
+18. **FAQ**: „oder schreib mir“ ist weg, Klopftest als neuer FAQ-Eintrag, Klebeband stand schon in der Stockgare-Antwort; beide Randnotizen sind aus den Rezepten raus. `b18-faq-klopftest-*.png`, `b18-faq-klebeband-*.png`
+19. **Randnotizen in den Rezepten** genau nach deiner Liste. `b19-notes-br-01-weizenbrot-*.png`, `b19-notes-br-02-vollkornbrot-*.png`, `b19-notes-br-06-focaccia-*.png`, `b19-notes-br-07-ciabatta-*.png`, `b19-sheet-br04-tip.png`
+20. **Rechtliches**: kein Impressum mehr, kurze Datenschutzseite im Footer. `b20-datenschutz-*.png`, `b20-footer-390.png`
+21. **Einleitung** auf der Startseite in deinem Wortlaut. `b21-intro-1512.png`, `b21-intro-390.png`
+22. **Mehle als eigene Section** direkt über der FAQ, Überschrift „Mehle“, gruppiert nach Marke: Molen de Windotter, Heimatsmühle, S-Fit, Luna e Terra (Demeter). Das Mühlenvideo hängt einmal am Markennamen Windotter. Der FAQ-Eintrag „Welche Mehle verwende ich?“ ist weg, weil seine ganze Antwort die Tabelle war. Zeilen mit „wie oben“ wiederholen jetzt den gemeinten Text. `b22-flours-top-1512.png`, `b22-flours-top-390.png`, `b22-flours-1512.png`, `b22-flours-390.png`
+23. **Lesbare Tabellen** (Mehle und „Welches Mehl ergibt welches Brot?“): dünne Linien zwischen den Zeilen, mehr Abstand, 17 px Text, kleine graue Spaltenköpfe. Auf dem Handy ist jede Zeile ein eigener Block, Name oben, darunter jeder Wert mit kleinem Label darüber, keine gequetschte Tabelle. `b23-flours-1512.png`, `b23-flours-390.png`, `b23-overview-1512.png`, `b23-overview-390.png`
+24. **FAQ-Herkunft**: Liste unten, nichts gelöscht.
+25. **Pfeile der Randnotizen**: Jeder Pfeil zeigt jetzt auf die Mitte des gemeinten Textes. Steht die Notiz unter dem Text, kommt der Pfeil oben aus der Notiz und endet knapp unter der Mitte des Arbeitsschritts. Steht sie daneben, zeigt er von rechts auf die halbe Höhe des Absatzes. Position, Länge und Neigung variieren leicht von Schritt zu Schritt. Ein Test prüft auf allen Seiten, dass keine Notiz und kein Pfeil Text oder eine andere Notiz berührt. Die Glas-Notiz „im winter eher 4–6 h“ sitzt rechts neben „verdoppelt, jetzt backen“ (auf dem Handy darunter, weil daneben kein Platz ist). Focaccia hat zwei Notizen an einem Schritt, die stehen jetzt nebeneinander. Die Mehl-Notiz auf der Starter-Seite zeigte bisher auf das Wort „Roggenanteil“; das steht bei 1512 am Zeilenende, darum zeigt sie jetzt auf die Mitte des Absatzes. Die Notiz am Laib zeigt weiter auf die Kante des Laibs (eine Zeichnung, kein Text). Ein Screenshot pro Notiz, Dateiname `b25-<seite>-<nr>-<breite>.png`:
+    - Startseite: `b25-home-0-1512.png` und `b25-home-1-390.png` (Wortmarke), `b25-home-2-1512.png` und `b25-home-2-390.png` (Laib)
+    - Starter: `b25-starter-0-1512.png` und `b25-starter-1-390.png` (Glas), `b25-starter-2-1512.png` und `b25-starter-3-390.png` (Temperatur und Zeit), `b25-starter-4-1512.png` und `b25-starter-5-390.png` (Welches Mehl)
+    - Rezepte: `b25-br-01-weizenbrot-0…2`, `b25-br-02-vollkornbrot-0…3`, `b25-br-03-roggenmischbrot-0…3`, `b25-br-04-saatenbrot-0…3`, `b25-br-05-sauerteig-toast-0…1`, `b25-br-06-focaccia-0…2`, `b25-br-07-ciabatta-0…3`, `b25-br-08-baguette-0…2`, jeweils `-1512.png` und `-390.png`
+26. **Merkhilfe**: Zeiten nur noch rechts. Die erste Zeile heißt jetzt „bald backen“ statt „in 3–6 h backen“ (Frage unten). `b26-merkhilfe-1512.png`, `b26-merkhilfe-390.png`
+27. **Über pH4**: nicht angefasst.
+
+### Block 17: andere Starterzeiten, die noch auf der Seite stehen
+
+Gesucht auf allen gebauten Seiten. Bewusst stehen gelassen:
+
+- Starter-Seite, Glas-Notiz „im winter eher 4–6 h“ (deine Notiz, eine andere Bedingung).
+- Starter-Seite, Randnotiz „Bei 26–28 °C erreicht der Starter oft schon nach 2–3 h seinen Peak.“ (warm, eine andere Bedingung).
+- Die Zeiten „ab dem Starter gerechnet …“ in den Rezepten sind Stockgare-Zeiten, keine Starterzeiten.
+- Die Gesamtdauer der Rezepte („ca. 24 h“ usw.) ist unverändert.
+
+Die Merkhilfe-Zeile „in 3–6 h backen“ aus der Liste von Block 17 ist mit Block 26 weg.
+
+### Block 24: FAQ-Einträge, die nicht aus deinen Antworten stammen
+
+Alle übrigen Einträge sind deine Texte aus Runde 4. Diese hier habe ich ergänzt oder aus den Rezeptseiten übernommen (Block 10), keiner ist gelöscht:
+
+| Thema | Frage | Herkunft |
+| --- | --- | --- |
+| Teig & Gare | Die Stockgare lief 12–16 Stunden. | aus BR-04, von mir formuliert |
+| Teig & Gare | Wohin mit den Saaten? | aus BR-04, von mir formuliert |
+| Teig & Gare | Geht es beim Toast auch ohne Kochstück? | aus BR-05, Antwort ist dein Tipp wörtlich, die Frage ist von mir |
+| Teig & Gare | Wann wird der Toast gebacken, damit er mild bleibt? | aus BR-05, von mir formuliert |
+| Backen & Aufbewahren | Woran erkenne ich, dass das Brot fertig ist? | neu in Block 18, aus deiner Klopftest-Randnotiz von mir geschrieben |
+| Backen & Aufbewahren | Der Laib reißt seitlich auf statt nach oben. | aus BR-01, von mir formuliert |
+| Backen & Aufbewahren | Der Teig lässt sich warm schlecht einschneiden. | aus BR-01, von mir formuliert |
+| Backen & Aufbewahren | Die Kruste am Ausbund wird fast schwarz. | aus BR-03, von mir umformuliert |
+| Backen & Aufbewahren | Der Toast geht in der Form nicht bis zum Deckel auf. | aus BR-05, Antwort laut Kommentar dein Text, die Frage ist von mir |
+| Mehl | Der Teig riss beim Dehnen und war zu flüssig. | aus BR-06, von mir formuliert |
+
+In `src/content/faq/general.md` steht über jedem dieser Einträge ein Kommentar mit der Herkunft.
+
+### Fragen aus Runde 5
+
+- Block 22: Deine Antwort „Wie wird das Brot fluffiger?“ endet mit „Welche Mehle ich benutze, findest du weiter unten.“ Die Mehle stehen jetzt direkt über der FAQ, also wäre „weiter oben“ richtig. Ich habe deinen Text nicht geändert.
+- Block 26: Passt „bald backen“ für die erste Merkhilfe-Zeile? Andere Möglichkeiten wären „vormittags backen“ oder „gleich backen“.
+- Block 19: Soll BR-05 die Notiz „form gut mit butter einfetten“ trotzdem bekommen? Der Schritt sagt schon „in die gefettete Form legen“.
+- Block 20: Die E-Mail-Adresse auf der Datenschutzseite fehlt noch (TODO). Lass den Text vor dem Veröffentlichen prüfen, das ist keine Rechtsberatung.
+- Block 6: Das Mühlenvideo und der Foto-Look brauchen einmal deine Befehle aus `progress.md` (hier gibt es kein ffmpeg).
 
 ## 1. Kurzfassung
 
