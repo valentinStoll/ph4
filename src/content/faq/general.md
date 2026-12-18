@@ -54,7 +54,7 @@ entries:
   - topic: Teig & Gare
     tag: abkürzung
     question: "Wie wird das Brot fluffiger?"
-    answer: "Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres Mehl gebracht. Welche Mehle ich benutze, findest du weiter unten."
+    answer: "Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres Mehl gebracht. Welche Mehle ich benutze, findest du weiter oben."
   - topic: Teig & Gare
     tag: abkürzung
     question: "Mild oder sauer, woran liegt das?"

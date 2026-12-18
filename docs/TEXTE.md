@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1518 Texte**, davon **344 fertig**, **1147 Entwurf**, **27 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1517 Texte**, davon **344 fertig**, **1146 Entwurf**, **27 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -99,7 +99,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-180 Texte: 67 fertig, 111 Entwurf, 2 TODO(valentin).
+179 Texte: 67 fertig, 110 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -167,13 +167,12 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Mehle · flours.yaml › groups[1].flours[0] (Ballaststoffe nicht angezeigt) | Weizenmehl Type 1050 / 12 g / kein Vollkorn, aber kräftiger und dunkler / helles Landbrot, Mischungen, Ersatz für T65 in Vollkornbroten | Entwurf |
 | Mehle · flours.yaml › groups[1].flours[1] (Ballaststoffe nicht angezeigt) | Weizenvollkorn / 11 g / bindet mehr Wasser, gärt schneller / Vollkornanteil im Brot | Entwurf |
 | Mehle · flours.yaml › groups[1].flours[2] (Ballaststoffe nicht angezeigt) | Dinkelvollkorn / 12 g / empfindliches Gluten: wenig kneten, sanft falten / Dinkelanteil bis ca. 30 % | Entwurf |
-| Mehle · flours.yaml › groups[2].heading (Marke) | S-Fit | Entwurf |
-| Mehle · flours.yaml › groups[2].flours[0] (Ballaststoffe nicht angezeigt) | Weizenmehl Type 550 S-Fit / 12 g / laut Packung hoher Feuchtklebergehalt, für ein deutsches 550 sehr backstark / Weißbrot, gern 50/50 mit 1050 | Entwurf |
-| Mehle · flours.yaml › groups[3].heading (Marke) | Luna e Terra (Demeter) | Entwurf |
-| Mehle · flours.yaml › groups[3].flours[0] (Ballaststoffe nicht angezeigt) | Weizenmehl (Tarwebloem) / – / Type unbekannt / helle Brote, besser gemischt mit stärkerem Mehl | Entwurf |
-| Mehle · flours.yaml › groups[3].flours[1] (Ballaststoffe nicht angezeigt) | Weizenvollkorn / – / bindet mehr Wasser, gärt schneller / Vollkornanteil im Brot | Entwurf |
-| Mehle · flours.yaml › groups[3].flours[2] (Ballaststoffe nicht angezeigt) | Dinkelvollkorn (Volkoren Speltmeel) / – / empfindliches Gluten: wenig kneten, sanft falten / Dinkelanteil bis ca. 30 % | Entwurf |
-| Mehle · flours.yaml › groups[3].flours[3] (Ballaststoffe nicht angezeigt) | Roggenvollkorn (Roggemeel Volkoren) / 9,5 g / kaum backstarkes Gluten, viel Aroma, hält Brot lange saftig / Starter füttern, 10–20 % im Brot | Entwurf |
+| Mehle · flours.yaml › groups[1].flours[3] (Ballaststoffe nicht angezeigt) | Weizenmehl Type 550 S-Fit / 12 g / laut Packung hoher Feuchtklebergehalt, für ein deutsches 550 sehr backstark / Weißbrot, gern 50/50 mit 1050 | Entwurf |
+| Mehle · flours.yaml › groups[2].heading (Marke) | Luna e Terra (Demeter) | Entwurf |
+| Mehle · flours.yaml › groups[2].flours[0] (Ballaststoffe nicht angezeigt) | Weizenmehl (Tarwebloem) / – / Type unbekannt / helle Brote, besser gemischt mit stärkerem Mehl | Entwurf |
+| Mehle · flours.yaml › groups[2].flours[1] (Ballaststoffe nicht angezeigt) | Weizenvollkorn / – / bindet mehr Wasser, gärt schneller / Vollkornanteil im Brot | Entwurf |
+| Mehle · flours.yaml › groups[2].flours[2] (Ballaststoffe nicht angezeigt) | Dinkelvollkorn (Volkoren Speltmeel) / – / empfindliches Gluten: wenig kneten, sanft falten / Dinkelanteil bis ca. 30 % | Entwurf |
+| Mehle · flours.yaml › groups[2].flours[3] (Ballaststoffe nicht angezeigt) | Roggenvollkorn (Roggemeel Volkoren) / 9,5 g / kaum backstarkes Gluten, viel Aroma, hält Brot lange saftig / Starter füttern, 10–20 % im Brot | Entwurf |
 | Mehle · flours.yaml › rules[0] | Die Backstärke steht im Eiweiß, nicht in der Type-Zahl. Für Brot nehme ich mindestens 11 g, für viel Wasser 12 bis 14 g. | Entwurf |
 | Mehle · flours.yaml › rules[1] | Mehr Ballaststoffe heißt mehr Wasser im Teig und eine schnellere Gärung, deshalb gebe ich je nach Mehl ein paar Gramm Wasser mehr dazu. | Entwurf |
 | Mehle · flours.yaml › rules[2] | Vollkorn lagere ich kühl und verbrauche es innerhalb von 1 bis 3 Monaten. | Entwurf |
@@ -208,7 +207,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[8].answer | Vor allem am Volumen. Bei hellem Teig sind es etwa 50 % mehr, bei Vollkorn oder Saaten eher 30 bis 40 %. Am einfachsten markierst du dir den Anfangsstand mit einem Klebeband am Gefäß. Außerdem ist der Teig dann schön gewölbt und hat am Rand und an der Oberfläche Blasen. | Entwurf |
 | Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[9].tag | abkürzung | fertig |
 | Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[9].question | Wie wird das Brot fluffiger? | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[9].answer | Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres Mehl gebracht. Welche Mehle ich benutze, findest du weiter unten. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[9].answer | Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres Mehl gebracht. Welche Mehle ich benutze, findest du weiter oben. | Entwurf |
 | Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[10].tag | abkürzung | fertig |
 | Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[10].question | Mild oder sauer, woran liegt das? | Entwurf |
 | Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[10].answer | Es kommt immer darauf an. Als grobe Regel kann man sich aber merken, dass ein Teig, der warm und kurz geht, eher mild wird. Geht er lange und kalt, zum Beispiel über Nacht im Kühlschrank, wird das Brot saurer und aromatischer. | Entwurf |

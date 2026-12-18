@@ -46,6 +46,14 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 ## Where to continue
 **Round 5 mode (2026-12-17, Valentin):** no open-ended quality loop. Work through the fixed list in "Round 5" below, in order, one commit per numbered block; then write REPORT.md (per block, screenshots at 1512 and 390 in .shots/final/) and stop. QA batch M (B-108, B-109, B-111) was not started when its builder stopped (no changes left behind); it is not part of round 5 and stays open in BUGS.md.
 
+## Round 6 (Valentin's list, blocks 28–40, 2026-12-18)
+One commit per block, then REPORT.md (screenshots 1512 / 390 in .shots/final/) and stop. No new texts where none is given.
+- [x] 28. S-Fit under Heimatsmühle; FAQ "weiter oben"; Merkhilfe keeps "bald backen".
+
+Assumptions (round 6):
+
+- Block 28: 550 S-Fit is the last row of Heimatsmühle (after the two whole-grain flours, the order of the old list); its row text is unchanged. The brand "S-Fit" is gone.
+
 ## Round 5 (Valentin's fixed list, 2026-12-17)
 Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "ScreenRecording_09-27-2026 19-31-08_1.mov".
 - [x] 1. Home intro: Valentin's lead, second paragraph, CTA lead and wordmark note, verbatim (src/content/site.ts › HOME_INTRO). 1512×860: wordmark ends y 409, lead starts 436, CTA ends 826, loaf ends 826. Shots .shots/final/b1-home-1512.jpg, -390.jpg.
@@ -560,9 +568,7 @@ BUGS.md B-065…B-075. Order: R0 restore work-plan margin notes (removed in 1abc
 
 ## Questions for Valentin
 
-- Block 26: the first Merkhilfe row now reads "bald backen" (before: "in 3–6 h backen"), so the left column has no times. If you prefer another wording (for example "vormittags backen" or "gleich backen"), change `when` in src/content/starter/st-00-starter.md.
 
-- Block 22: your FAQ answer "Wie wird das Brot fluffiger?" ends with "Welche Mehle ich benutze, findest du weiter unten." The flour table now sits directly above the FAQ, so "weiter oben" would be right. Your text is unchanged; change it yourself?
 - PDF (B-092): the `pdf` lines are my hand-shortened drafts of your step texts (nothing dropped, see Assumptions batch J); please check or rewrite them. The sheet tip must now be one line (about 26 characters after "tipp: "), and none of your notes or FAQ answers is that short, so every sheet shows "TODO(valentin): ein kurzer Tipp". Write a short note (e.g. the mockup had "salz geht auch erst beim 1. falten"), or should there be a separate field for the sheet tip?
 - PDF (B-092): to fit the uncut lines, the handwriting on the sheet is 27 px instead of ~29 px. OK, or would you rather shorten the lines further?
 - (Superseded by B-092: lines are no longer shortened automatically; "abgedeckt" is back.) PDF sheet (batch I, B-087): the full bake step now needs up to five handwritten lines; to keep every sheet on one A4 page the fridge line reads "in den kühlschrank · 10–14 h" (without "abgedeckt") and "mehl und wasser" became "mehl + wasser". OK, or would you rather drop "topf … vorheizen" from the bake line (it is a separate step in the same-day plan anyway)?

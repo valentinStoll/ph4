@@ -38,8 +38,7 @@ groups:
         fiber: "12 g"
         note: "empfindliches Gluten: wenig kneten, sanft falten"
         use: "Dinkelanteil bis ca. 30 %"
-  - heading: "S-Fit"
-    flours:
+      # 550 S-Fit is a Heimatsmühle flour (round 6, block 28).
       - name: "Weizenmehl Type 550 S-Fit"
         protein: "12 g"
         fiber: "4,1 g"

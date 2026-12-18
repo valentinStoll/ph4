@@ -78,7 +78,6 @@ test.describe('home lessons', () => {
     await expect(table.locator('.flour-sheet__group-row')).toHaveText([
       /^Molen de Windotter/, // plus the hidden video popup text
       'Heimatsmühle',
-      'S-Fit',
       'Luna e Terra (Demeter)',
     ]);
     const header = table.locator('.flour-sheet__columns');
