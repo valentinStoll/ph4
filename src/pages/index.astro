@@ -30,6 +30,10 @@ import { withBase } from '../lib/url';
 const recipes = await getVisibleRecipes();
 const starter = (await getStarter()).data;
 const starterHref = withBase('/starter/');
+// Round 6, block 32: one word of the starter lead in italics.
+const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
+  HOME_INTRO.starterLeadEmphasis,
+);
 ---
 
 <BaseLayout title={SITE_NAME} description={META_DESCRIPTIONS.home}>
@@ -69,11 +73,9 @@ const starterHref = withBase('/starter/');
            home page (Valentin round 5, block 9; also on mobile, in the order
            heading, sentence, jar, stage rows, button). -->
       <div class="home-starter__full">
+        <!-- Round 6, block 32: only the code, no feeding line. -->
         <div class="home-starter__code-row">
           <span class="home-code">{starter.code}</span>
-          <span class="t-mono">
-            {starter.feeding.ratio} · {starter.feeding.schedule}
-          </span>
         </div>
         <StarterJar stages={starter.jarStages} class="home-starter__jar">
           <Reveal as="h2" class="home-starter__heading">
@@ -81,7 +83,11 @@ const starterHref = withBase('/starter/');
             <br />
             Starter
           </Reveal>
-          <p class="home-starter__intro">{HOME_INTRO.starterLead}</p>
+          <p class="home-starter__intro">
+            {starterLeadBefore}
+            <em>{HOME_INTRO.starterLeadEmphasis}</em>
+            {starterLeadAfter}
+          </p>
           <StarterButton slot="actions" href={starterHref} class="home-starter__button">
             So füttere ich ihn
           </StarterButton>
@@ -234,6 +240,11 @@ const starterHref = withBase('/starter/');
   .home-starter__intro {
     max-width: 40ch;
     margin: 24px 0 28px;
+  }
+
+  /* Real italic cut of the body font (fonts.css), no other change. */
+  .home-starter__intro em {
+    font-style: italic;
   }
 
   .home-starter__full :global(.home-starter__button) {

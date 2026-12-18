@@ -310,8 +310,8 @@ row(
   F,
 );
 row(
-  'Starter · Satz unter „Erst der Starter“ · site.ts › HOME_INTRO.starterLead',
-  'Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen Starter.',
+  'Starter · Satz unter „Erst der Starter“ (aktiven kursiv) · site.ts › HOME_INTRO.starterLead',
+  'Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen aktiven Starter.',
   F,
 );
 row(
@@ -327,11 +327,6 @@ row(
 row('Einleitung · Maßlinie unter dem Laib · HomeIntro.astro', 'Länge × Breite', F);
 row('Starter · Bereich, vorgelesen · index.astro', 'Starter', F);
 row('Starter · Code · st-00-starter.md › code', 'ST-00', F);
-row(
-  'Starter · Zeile neben dem Code (Desktop) · st-00-starter.md › feeding.ratio, feeding.schedule',
-  `${starter.feeding.ratio} · ${starter.feeding.schedule}`,
-  E,
-);
 row('Starter · Überschrift · index.astro', 'Erst der Starter', F);
 row(
   'Starter · Glas, vorgelesen · StarterJar.astro',

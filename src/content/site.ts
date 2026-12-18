@@ -43,8 +43,10 @@ export const HOME_INTRO = {
   /** Section "Über pH4" at the end of the home page (Valentin's second
    * paragraph, verbatim, with "euch"). */
   about: "Sobald man sich mit Sauerteig beschäftigt, wird man von allen Seiten mit Infos, Tipps und Rezepten erschlagen. So ging es mir auch, als ich letztes Jahr angefangen habe. Deshalb zeige ich euch hier die Rezepte, die ich selbst verwende, und was für mich funktioniert. Ganz ehrlich, ich halte mich auch nicht immer ans Rezept oder an den Zeitplan, und es klappt trotzdem. Es ist wirklich nicht so deep. Probier's einfach aus.",
-  /** Sentence under "Erst der Starter", above the jar. */
-  starterLead: 'Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen Starter.',
+  /** Sentence under "Erst der Starter", above the jar (round 6, block 32,
+   * Valentin's wording); the word `starterLeadEmphasis` is set in italics. */
+  starterLead: 'Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen aktiven Starter.',
+  starterLeadEmphasis: 'aktiven',
   /** Handwritten note with arrow at the "pH4" wordmark. */
   wordmarkNote: 'pH4 steht für den pH-Wert von Sauerteig',
 } as const;

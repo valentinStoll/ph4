@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1370 Texte**, davon **321 fertig**, **1025 Entwurf**, **24 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1369 Texte**, davon **321 fertig**, **1024 Entwurf**, **24 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -99,7 +99,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-173 Texte: 62 fertig, 109 Entwurf, 2 TODO(valentin).
+172 Texte: 62 fertig, 108 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -113,13 +113,12 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Wortmarke · Randnotiz mit Pfeil · site.ts › HOME_INTRO.wordmarkNote | pH4 steht für den pH-Wert von Sauerteig | fertig |
 | Einleitung · Leitabsatz (groß) · site.ts › HOME_INTRO.lead | pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. Hier zeige ich dir, wie ich meine Brote backe und was ich bisher in meiner Sauerteig-Journey gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze. | fertig |
 | Über pH4 · Text (Valentins zweiter Absatz) · site.ts › HOME_INTRO.about | Sobald man sich mit Sauerteig beschäftigt, wird man von allen Seiten mit Infos, Tipps und Rezepten erschlagen. So ging es mir auch, als ich letztes Jahr angefangen habe. Deshalb zeige ich euch hier die Rezepte, die ich selbst verwende, und was für mich funktioniert. Ganz ehrlich, ich halte mich auch nicht immer ans Rezept oder an den Zeitplan, und es klappt trotzdem. Es ist wirklich nicht so deep. Probier's einfach aus. | fertig |
-| Starter · Satz unter „Erst der Starter“ · site.ts › HOME_INTRO.starterLead | Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen Starter. | fertig |
+| Starter · Satz unter „Erst der Starter“ (aktiven kursiv) · site.ts › HOME_INTRO.starterLead | Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen aktiven Starter. | fertig |
 | Einleitung · Laib-Grafik, vorgelesen · OvenSpringLoaf.astro | Gestippelte Grafik meines Laibs, der im Ofen aufgeht | fertig |
 | Einleitung · Randnotiz am Laib (zwei Zeilen) · site.ts › SITE_NOTES.loafNote | damit dein brot / genauso aufgeht | fertig |
 | Einleitung · Maßlinie unter dem Laib · HomeIntro.astro | Länge × Breite | fertig |
 | Starter · Bereich, vorgelesen · index.astro | Starter | fertig |
 | Starter · Code · st-00-starter.md › code | ST-00 | fertig |
-| Starter · Zeile neben dem Code (Desktop) · st-00-starter.md › feeding.ratio, feeding.schedule | 1:1:1 · am Tag vor dem Backen, sonst alle 5–7 Tage | Entwurf |
 | Starter · Überschrift · index.astro | Erst der Starter | fertig |
 | Starter · Glas, vorgelesen · StarterJar.astro | ASCII-Glas mit Starter, der aufgeht und wieder fällt. | fertig |
 | Starter · Glas-Stufe 1 (Zeit / Text) · st-00-starter.md › jarStages[0] | 0 h / gefüttert | fertig |

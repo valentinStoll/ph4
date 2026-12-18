@@ -346,6 +346,11 @@ test.describe('9. home structure', () => {
     const starter = page.locator('[data-home-section="starter"]');
     await expect(starter.locator('h2')).toHaveText(/Erst der\s*Starter/);
     await expect(starter).toContainText(HOME_INTRO.starterLead);
+    // Round 6, block 32: "aktiven" in italics, no feeding line beside the code.
+    await expect(starter.locator('.home-starter__intro em')).toHaveText('aktiven');
+    await expect(starter.locator('.home-starter__intro em')).toHaveCSS('font-style', 'italic');
+    await expect(starter).not.toContainText('1:1:1');
+    await expect(starter).not.toContainText('alle 5–7 tage');
     await expect(starter.locator('.starter-jar__stage:visible')).toHaveCount(3);
     await expect(page.locator('[data-home-section="about"] h2')).toHaveText('Über pH4');
     await expect(page.locator('.home-about__text')).toHaveText(HOME_INTRO.about);
