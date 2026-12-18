@@ -1,6 +1,190 @@
 # pH4: Bericht für Valentin
 
-Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. Runde 11, Runde 10, Runde 9, Runde 8, Runde 7, Runde 6 und Runde 5 stehen direkt hier unten; die Abschnitte 1 bis 14 beschreiben den Stand vom 2026-12-16 (Impressum und Rezept-FAQ gibt es inzwischen nicht mehr).
+Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. Runde 12, Runde 11, Runde 10, Runde 9, Runde 8, Runde 7, Runde 6 und Runde 5 stehen direkt hier unten; die Abschnitte 1 bis 14 beschreiben den Stand vom 2026-12-16 (Impressum und Rezept-FAQ gibt es inzwischen nicht mehr).
+
+## Runde 12 (Blöcke 68 bis 77)
+
+Stand: 2026-12-18. Ein Commit pro Block auf `build/overnight`: 68 64172f7, 69 88d72b8, 70 b11ac48, 71 65ef640, 72 3c19930, 73 d21d772, 74 ad84c9f, 75 23a2c61, 76 7e19d86, 77 cd55b97. Nichts deployt, nichts gepusht (und bis du sagst, dass die Seite fertig ist, wird auch nichts gepusht). Screenshots in `.shots/final/` (nicht im Repo). Jede Änderung habe ich vor dem Commit auf den Screenshots angesehen. Zweimal habe ich dabei noch korrigiert:
+- **76:** Die Trennlinie zwischen den beiden Mehl-Sections fehlte zuerst, weil zwischen ihnen ein Skript-Element steht.
+- **72:** Im Overlay ohne Foto stand zuerst noch ein leerer Bildrahmen über „foto folgt“.
+
+### Was sich geändert hat, pro Block
+
+- **68, Pfeil der Mehl-Notiz** (`b68-br-01-1512`, `-1280`, `-820`, `-390`, ebenso `b68-br-02-…` und `b68-br-05-…`):
+  - Auf allen Breiten gleich: „welches mehl was ergibt? hier lang“ steht unter der Variantenbeschreibung.
+  - Ein kurzer Pfeil (etwa 30 px) zeigt von unten gerade nach oben auf die Mitte der Beschreibung, nicht mehr auf die Kästen. Er kreuzt keine Linie und keinen Text.
+  - Gemessen auf Weizenbrot, Vollkornbrot und Toast bei 1512, 1280, 820 und 390 px: Die Spitze sitzt bei 50 % der Beschreibungsbreite (auf dem Handy 51–54 %), 8 px unter der letzten Zeile.
+  - Die Notiz neben den Kästen gibt es nicht mehr. Beim Umschalten der Variante wandert die Notiz mit der Beschreibung mit.
+- **69, Über pH4 als eigenes Blatt (Variante B)** (`b69-ueber-blatt-1512`, `b69-ueber-blatt-390`):
+  - Rahmen wie Stückliste und Schriftfeld (2 px Tinte), helleres Papier, eckig.
+  - Darin stehen Überschrift, Text und dein Foto `valentin.jpg`, unverändert eingebunden, quadratisch wie die Datei, ohne DETAIL-Leiste.
+  - Auf dem Handy: Überschrift, Foto, Text.
+- **70, Fotos nie beschnitten**: Ursache und Tabelle stehen unten.
+- **71, Abstand auf dem Handy** (`b71-abstand-mehle-390`): Zwischen den Rezepten und dem Mehl-Bereich liegen jetzt 30 px, wie zwischen den anderen Sections.
+- **72, Augen-Symbol auf Touch-Geräten** (`b72-augen-390`, `b72-overlay-landbrot-390`, `b72-overlay-foto-folgt-390`):
+  - Neben jedem Brotnamen in „Welches Mehl ergibt welches Brot?“ steht ein kleines Auge. Das Symbol ist 20 px groß, die Tippfläche 40 px.
+  - Antippen öffnet das Krumenfoto als Overlay über der Seite. Das Foto erscheint ganz, im Seitenverhältnis der Datei, im Rahmen der Seite, mit einem kleinen X oben rechts.
+  - Schließen geht mit dem X, mit Tippen außerhalb des Fotos und mit Escape. Die Seite dahinter scrollt nicht, und der Fokus geht zurück aufs Auge.
+  - Ohne Foto zeigt das Overlay „foto folgt“.
+  - Der Brotname bleibt der Link zum Rezept. Am Desktop bleibt alles wie bisher: Hover-Vorschau, kein Auge.
+- **73, Merken**: Steht in `progress.md` ganz oben unter „Standing notes“:
+  - Die Ciabatta-Menge kommt neu, sobald du gebacken hast; der TODO bleibt.
+  - Kein Push, bis die Seite fertig ist.
+- **74, FAQ-Review**: `docs/FAQ-REVIEW.md` enthält alle 29 Fragen mit Antwort, nummeriert und nach Kategorie, jeweils mit Herkunft. An der FAQ selbst habe ich nichts geändert.
+  - Von dir: 1–14, 19, 20, 22, 23, 27, 29.
+  - Von Claude Code: 15, 16, 18, 21, 24, 25, 26, 28.
+  - Gemischt: 17 (Frage von Claude Code, Antwort von dir).
+- **75, Variantennamen und Bildunterschriften** (`b75-umschalter-br-02-1280`, `b75-krume-br-01-landbrot-1280`, `b75-krume-br-02-hell-1280`, `b75-krume-br-06-1280`):
+  - Neue Namen beim Vollkornbrot: „Hell mit Weizen“, „Hell mit Weizen + Dinkel“, „Dunkel mit Weizen“, „Dunkel mit Weizen + Dinkel“. Sie gelten überall: Übersicht, Links, Hinweise, Stückliste, PDF, Alt-Texte.
+  - Die URL-Parameter bleiben (`?variante=mild-weizen` usw.), alte Links funktionieren weiter.
+  - Bildunterschriften jetzt passend zur gezeigten Variante:
+    - Weizenbrot: „krume vom landbrot“, „krume vom pain de campagne“, „krume vom weißbrot“
+    - Roggenmischbrot: „krume vom mischbrot“, „krume vom bauernbrot“
+    - Toast: „krume vom buttertoast“, „krume vom dinkelvollkorn“, „krume vom weizenvollkorn“
+    - Rezepte mit einer Variante: „krume vom saatenbrot“, „krume von der focaccia“, „krume von der ciabatta“
+    - Vollkornbrot: „krume vom vollkornbrot, hell mit weizen“ usw. (siehe Annahmen)
+  - Alle übrigen „·“ habe ich nicht geändert; die Liste steht unten.
+- **76, Mehl-Bereich als eigenes Blatt** (`b76-mehl-blatt-zu-1512`, `b76-mehl-blatt-zu-390`, `b76-mehl-blatt-auf-1512`, `b76-mehl-blatt-auf-390`):
+  - „Mehle“ und „Welches Mehl ergibt welches Brot?“ stehen zusammen auf einem Blatt, in derselben Optik wie „Über pH4“.
+  - Oben steht die Kopfzeile „ALLES ZUM MEHL“ in Mono und Akzentfarbe. Darunter folgen die beiden ausklappbaren Sections, getrennt durch eine 2-px-Linie.
+  - Abstand am Desktop: 120 px zu den Rezepten darüber und 120 px zur FAQ darunter, wie zwischen den anderen Sections.
+  - Abstand auf dem Handy: 30 px darüber und 34 px darunter, ebenfalls wie zwischen den anderen Sections.
+
+- **77, Notiz springt beim Umschalten nicht mehr** (`b77-<rezept>-<variante>-1512` und `-390`, je Variante, für Weizenbrot, Vollkornbrot, Roggenmischbrot und Toast, z. B. `b77-br-01-malzig-390` gegen `b77-br-01-herzhaft-390`):
+  - Die Variantenbeschreibung ist jetzt immer so hoch wie die längste Beschreibung des jeweiligen Rezepts, auf jeder Breite. Technisch liegen alle Beschreibungen übereinander, und nur die aktive ist sichtbar.
+  - Die Notiz und ihr Pfeil sitzen fest darunter.
+  - Gemessen bei 1512, 1280, 820 und 390 px für jede Variante: Notiz und Stückliste darunter stehen auf den Pixel gleich, egal welche Variante aktiv ist.
+  - Bei einer kurzen Beschreibung bleibt dafür etwas Luft zwischen Text und Notiz (z. B. Weizenbrot, Pain de Campagne). Am Desktop zeigt der Pfeil auf die Mitte der Fläche, die für die längste Beschreibung reserviert ist.
+
+### Block 68: Was sich in Runde 11 am Desktop verändert hat
+
+Die Desktop-Vergleichsbilder (1280 px) haben Runde 11 unverändert bestanden. Ich habe zusätzlich Runde 10 und Runde 11 bei 1512 und 1280 px verglichen und dabei drei Unterschiede gefunden:
+
+1. **Nicht beabsichtigt:** Der Ersatzhinweis unter den Kästen für Browser ohne JavaScript war verschwunden. Mit Block 68 ist das erledigt: Die Notiz steht jetzt ohne Skript fest unter der Beschreibung und funktioniert auch ohne JavaScript.
+2. **Bei 1024 px:** Beim Vollkornbrot und beim Toast war die Notiz von neben den Kästen unter die Beschreibung gerutscht. Das war die Regel für schmale Fenster aus Block 65 und ist mit Block 68 ohnehin überall so.
+3. **Über pH4:** Das war beabsichtigt (Block 67).
+
+Sonst hat sich am Desktop nichts verändert.
+
+### Block 70: Warum das Krumenfoto wieder falsch zugeschnitten war
+
+- **Ursache:**
+  - Im Entwicklungsserver (`npm run dev`) liefert Astro jedes Bild unter einer Adresse wie `/_image?href=…weizenbrot-krume-quadrat.jpg&w=…`. Diese Adresse enthält keinen Fingerabdruck des Inhalts.
+  - Der Server schickt dazu „ein Jahr lang zwischenspeichern“ mit (`Cache-Control: max-age=31536000`).
+  - `weizenbrot-krume-quadrat.jpg` wurde in den Runden 7 bis 10 viermal unter demselben Namen und in derselben Größe ersetzt. Dein Browser zeigt deshalb weiter eine alte, beschnittene Version aus seinem Zwischenspeicher.
+  - Die Hover-Vorschau vom Landbrot nutzt dieselbe Datei, darum war sie genauso betroffen.
+  - Dein Entwicklungsserver läuft seit dem 17.12. um 18:18 durch.
+- **In der fertigen Seite (`npm run build`) gibt es das Problem nicht:**
+  - Dort bekommt jede Bilddatei einen Namen mit Fingerabdruck.
+  - Ich habe alle 115 erzeugten Bildvarianten mit den Originalen verglichen: gleiches Seitenverhältnis, gleicher Inhalt.
+- **Was ich geändert habe:**
+  1. `src/middleware.ts` gilt nur im Entwicklungsserver. Bilder werden dort jetzt mit „immer neu prüfen“ ausgeliefert, sodass ein ersetztes Foto sofort erscheint.
+  2. Die Vorschaubilder in der Rezeptliste der Startseite übernehmen jetzt das Seitenverhältnis der Datei. Vorher war es fest 4:3; das passte zufällig.
+  3. Im Detail-Rahmen gibt es kein `object-fit: cover` mehr.
+
+**So prüfst du das** (ich konnte den Entwicklungsserver hier nicht starten, die Sandbox sperrt den Port):
+
+1. Den laufenden `npm run dev` beenden (Ctrl+C) und neu starten.
+2. Die Seite einmal mit Cmd+Shift+R neu laden. Das leert den alten Zwischenspeicher für diese Seite; danach braucht es das nicht mehr.
+3. Prüfen: Weizenbrot, Variante Landbrot, das Krumenfoto ist ganz zu sehen (quadratisch). Ebenso die Hover-Vorschau „Landbrot“ in „Welches Mehl ergibt welches Brot?“.
+4. Gegenprobe: ein Foto in `src/assets/photos/` unter demselben Namen ersetzen (z. B. über `npm run fotos`) und die Seite normal neu laden (Cmd+R). Das neue Foto sollte sofort erscheinen.
+
+**Jede Stelle, an der ein Foto aus `src/assets/photos` erscheint**
+
+Gemessen bei 1512, 1280, 820 und 390 px. „Rahmen“ meint das Seitenverhältnis, in dem das Foto tatsächlich gezeigt wird; bei allen Breiten weicht es höchstens 0,3 % von der Datei ab. Nirgends steht `object-fit: cover`, nirgends schneidet ein Rahmen etwas ab.
+
+| Foto | Stelle | Datei | Rahmen | beschnitten | Screenshot |
+|---|---|---|---|---|---|
+| weizenbrot.jpg | Startseite, Rezeptliste (Vorschau BR-01) | 4:3 | 4:3 | nein | `b70-startseite-zeile-br-01-{1512,1280,820,390}` |
+| oval.jpg | Startseite, Rezeptliste (Vorschau BR-02) | 4:3 | 4:3 | nein | `b70-startseite-zeile-br-02-…` |
+| toast.jpg | Startseite, Rezeptliste (Vorschau BR-05) | 4:3 | 4:3 | nein | `b70-startseite-zeile-br-05-…` |
+| weizenbrot-krume-quadrat.jpg | Startseite, Hover-Vorschau „Landbrot“ (nur Maus) | 1:1 | 1:1 | nein | `b70-uebersicht-landbrot-{1512,1280,820}` |
+| vollkornbrot-krume.jpg | Startseite, Hover-Vorschau „Dunkel mit Weizen + Dinkel“ (nur Maus) | 4:3 | 4:3 | nein | `b70-uebersicht-dunkel-weizen-dinkel-…` |
+| weizenbrot-krume-quadrat.jpg | Startseite, Overlay übers Auge „Landbrot“ (nur Touch, Block 72) | 1:1 | 1:1 | nein | `b72-overlay-landbrot-390` |
+| vollkornbrot-krume.jpg | Startseite, Overlay übers Auge „Dunkel mit Weizen + Dinkel“ (nur Touch) | 4:3 | 4:3 | nein | (im Test geprüft) |
+| valentin.jpg | Startseite, Über pH4 | 1:1 | 1:1 | nein | `b70-ueber-{1512,1280,820,390}` |
+| weizenbrot.jpg | BR-01 Landbrot, Foto oben | 4:3 | 4:3 | nein | `b70-br-01-herzhaft-oben-…` |
+| weizenbrot-krume-quadrat.jpg | BR-01 Landbrot, Detail-Rahmen | 1:1 | 1:1 | nein | `b70-br-01-herzhaft-krume-{1512,1280,820}` |
+| oval.jpg | BR-02 Dunkel mit Weizen + Dinkel, Foto oben | 4:3 | 4:3 | nein | `b70-br-02-x-oben-…` |
+| vollkornbrot-krume.jpg | BR-02 Dunkel mit Weizen + Dinkel, Detail-Rahmen | 4:3 | 4:3 | nein | `b70-br-02-x-krume-…` |
+| toast.jpg | BR-05 (alle drei Varianten), Foto oben | 4:3 | 4:3 | nein | `b70-br-05-{standard,dinkelvollkorn,weizenvollkorn}-oben-…` |
+| toastscheibe.jpg | BR-05 (alle drei Varianten), Detail-Rahmen | 4:3 | 4:3 | nein | `b70-br-05-…-krume-…` |
+| starter-glas.jpg | Starter-Seite, Detail-Rahmen | 1:1 | 1:1 | nein | `b70-starter-{1512,1280,820,390}` |
+
+Was sonst noch auffiel:
+- **Seiten und Varianten ohne Foto:** BR-01 Pain de Campagne und Weißbrot sowie die anderen Vollkornbrot-Varianten zeigen den ruhigen „foto folgt“-Rahmen (`b70-br-01-malzig-…`, `b70-br-01-mild-…`).
+- **Handy:** Dort gibt es keinen Detail-Rahmen auf der Rezeptseite und keine Hover-Vorschau. Darum fehlen die 390-px-Bilder in diesen Zeilen.
+- **PDF und Link-Vorschaubilder (OG):** Sie enthalten keine Fotos.
+- **Mühlenvideo:** Das Video bei „Mehle“ nutzt `object-fit: cover`. Es ist aber ein Video und kein Foto aus `src/assets/photos`; ich habe es so gelassen.
+- **Nicht benutzte Fotos:** `krume.jpg`, `rund.jpg` und `weizenbrot-krume.jpg` liegen in `src/assets/photos`, werden aber nirgends gezeigt.
+
+### Block 75: Alle übrigen „·“, mit Vorschlag (nichts davon geändert)
+
+**Auf der Website**
+
+| # | Wo | Beispiel | Vorschlag |
+|---|---|---|---|
+| 1 | Browser-Tab und Link-Titel jeder Seite | „Weizenbrot · pH4“, „Datenschutz · pH4“, „Seite nicht gefunden · pH4“ | bleibt (kaum sichtbar, einer der sparsamen Fälle); sonst Komma: „Weizenbrot, pH4“ |
+| 2 | Handy, geöffnete Stückliste, Leiste oben | „1 laib · schließen ↓“ | weg (nur Abstand): „1 laib   schließen ↓“ |
+| 3 | Stückliste bei anderer Menge, vor der Menge | „1,5× · 2 laibe“ | weg (nur Abstand) |
+| 4 | Arbeitsplan, Backzeit-Hinweis bei anderer Menge | „grob 10–15 min länger · schätzung“ | Komma: „grob 10–15 min länger, schätzung“ |
+| 5 | Rezeptseite, Plan bei nur einem Plan (zurzeit nirgends sichtbar) | „über nacht · ca. 24 h“ | Komma |
+| 6 | Zeitplan-Platzhalter, wenn ein Zeitplan fehlt (zurzeit nirgends sichtbar) | „zeitplan folgt · TODO(valentin)“ | weg |
+| 7 | Seitenübergang (kurz sichtbares Blatt beim Wechsel) | „pH4 · blatt 1/1“ | weg: „pH4 blatt 1/1“ |
+| 8 | Link-Vorschaubilder (OG, z. B. in WhatsApp) | „BR-01 · über nacht · ca. 24 h“, „ST-00 · 1:1:1 · am Tag vor dem Backen, …“, „stückliste · arbeitsplan · zeitplan“ | Zeilenumbruch, je Teil eine Zeile |
+
+**Im PDF**
+
+| # | Wo | Beispiel | Vorschlag |
+|---|---|---|---|
+| 9 | Zeile unter der Stückliste | „1 laib · gärkorb rund ø 22 cm oder oval 25 × 15 cm“, „kleiner laib · kleinerer gärkorb“ | Komma |
+| 10 | Kopf, Plan | „über nacht · ca. 24 h“ | Komma |
+| 11 | jeder Arbeitsschritt, vor der Dauer | „starter raus, füttern · 5 min“ | weg: Dauer rechts in eigener Spalte wie auf der Website |
+| 12 | Ofen-Schritt (mehrere Teile) | „topf 50 min auf 250 °C · kalt stürzen, bemehlen, 1 cm einschneiden · 20 min mit deckel …“ | Zeilenumbruch, je Teil eine Zeile |
+| 13 | Backzeit-Hinweis bei anderer Menge | „… · grob 10–15 min länger · schätzung“ | Komma |
+| 14 | Browser-Tab beim PDF | „Weizenbrot (PDF) · pH4“ | wie Nr. 1 |
+
+Dazu kommen die internen Prüfseiten unter `/test/…` mit vielen „·“, z. B. „interne prüfseite · drei varianten …“. Sie sind nirgends verlinkt, und ich würde sie so lassen.
+
+Sag mir einfach die Nummern, die ich so ändern soll, oder einen anderen Vorschlag.
+
+### Annahmen
+
+- **69/76:** „Rahmen im Stil der Seite, helleres Papier“ habe ich so umgesetzt: der 2-px-Rahmen von Stückliste und Schriftfeld, das hellere Papier der Seite, eckig, ohne Millimeterraster.
+- **75, Ciabatta und Focaccia:** Die beiden bekommen „von der“ statt „vom“ („krume von der focaccia“), sonst wäre es falsches Deutsch.
+- **75, Vollkornbrot:** Die Namen dort sind Mehlmischungen und keine Brotnamen. „krume vom hell mit weizen“ läse sich schief, darum steht der Brotname davor: „krume vom vollkornbrot, hell mit weizen“.
+- **75, Toast:** Die drei Varianten zeigen dasselbe Buttertoast-Foto (mit „foto folgt“-Hinweis). Die Unterschrift nennt trotzdem die gezeigte Variante, z. B. „krume vom dinkelvollkorn“.
+- **72, wann das Auge erscheint:** auf Geräten ohne Maus-Hover mit grobem Zeiger (Handy, Tablet).
+- **72, Texte für Screenreader:** „Krume von Landbrot ansehen“ (Auge), „Schließen“ (X), Überschrift „Krume: Landbrot“, Alt-Text „Anschnitt von Landbrot“.
+- **72, Overlay-Foto:** Es wird erst beim Antippen geladen, höchstens 1200 px breit.
+
+### Fragen an dich (Runde 12)
+
+0. **Stückliste im ersten Bildschirm:** Seit Block 68 steht die Mehl-Notiz auch am Desktop unter der Beschreibung. Dadurch beginnen beim Weizenbrot die Stückliste und der Arbeitsplan bei 1280 × 800 px gut 25 px unter dem ersten Bildschirm, bei 1512 × 860 px (MacBook 14″) 3 px darunter. Die alte Prüfung dafür (Aufgabe 3.1b) habe ich angepasst: Die Höhe der Notiz zählt jetzt als Spielraum, weil deine Vorgabe aus 68 und 77 neuer ist. Ist das so in Ordnung, oder soll ich den Abstand über der Stückliste etwas verkleinern?
+
+1. **„·“-Liste oben:** Welche Nummern soll ich wie ändern?
+2. **Bildunterschrift Vollkornbrot:** Passt „krume vom vollkornbrot, hell mit weizen“, oder lieber kürzer, z. B. nur „krume vom vollkornbrot“?
+
+### Prüfungen
+
+- `npm run build`: ohne Fehler und ohne „does not fit“.
+- `npm run check`: 0 Fehler, 0 Warnungen, 0 Hinweise. Einen alten unbenutzten Test-Helfer aus Runde 9 habe ich dafür entfernt.
+- `npm run test:content`: bestanden (4 von 4).
+- `npx prettier --check .`: sauber.
+- Volle Playwright-Suite nach Block 77: 2879 bestanden, 0 fehlgeschlagen, 847 übersprungen (Tests nur für Desktop oder nur fürs Handy). Die Vergleichsbilder sind unverändert bestanden.
+- Neue Tests in `tests/round12.spec.ts`:
+  - Fotos nie beschnitten, an jeder Stelle
+  - Notiz unter der Beschreibung, kurzer Pfeil zur Mitte
+  - beide Blätter (Rahmen, Papier, Kopfzeile, Linie, Abstände)
+  - Bildunterschriften je Variante, neue Variantennamen und alte Links
+  - Auge und Overlay (X, außerhalb tippen, Escape, Scroll-Sperre, Fokus zurück, „foto folgt“, Seitenverhältnis)
+  - Notiz bleibt beim Umschalten stehen, je Variante und Breite
+- Ältere Tests habe ich an die neuen Vorgaben angepasst, jeweils mit Kommentar im Test:
+  - Augen-Symbole sind jetzt erlaubt.
+  - Mehrere Krumen-Rahmen gibt es jetzt, einer je Variante.
+  - Der Variantenhinweis wird erst nach dem Umschalten gelesen.
+  - Die Notiz zählt als Spielraum im ersten Bildschirm (siehe Frage 0).
+- `docs/TEXTE.md` ist neu erzeugt, mit Bildunterschriften, Kopfzeile und Overlay-Texten.
 
 ## Runde 11 (Blöcke 65 bis 67)
 
