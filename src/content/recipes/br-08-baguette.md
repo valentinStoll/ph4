@@ -34,7 +34,9 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
     schedule:
       start: { day: vorabend, clock: "18:00" }
       segments:
-        - { from: 0, to: 16, kind: starter, label: starter, duration: "über nacht" }
+        # design-7.2: two starter segments as in BR-01 to BR-04 (evening feed over night, morning feed 3–6 h).
+        - { from: 0, to: 12, kind: starter, label: starter, duration: "über nacht" }
+        - { from: 12, to: 16, kind: starter, label: starter, duration: "3–6 h" }
         - { from: 16, to: 16.75, kind: dough, label: autolyse, duration: "45 min" }
         - { from: 16.75, to: 20, kind: dough, label: stockgare, duration: "ca. 3 h" }
         - { from: 20, to: 36, kind: fridge, label: kühlschrank, duration: "12–16 h" }
