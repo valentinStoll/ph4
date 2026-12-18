@@ -1,6 +1,35 @@
 # pH4: Bericht für Valentin
 
-Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. Runde 9, Runde 8, Runde 7, Runde 6 und Runde 5 stehen direkt hier unten; die Abschnitte 1 bis 14 beschreiben den Stand vom 2026-12-16 (Impressum und Rezept-FAQ gibt es inzwischen nicht mehr).
+Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. Runde 10, Runde 9, Runde 8, Runde 7, Runde 6 und Runde 5 stehen direkt hier unten; die Abschnitte 1 bis 14 beschreiben den Stand vom 2026-12-16 (Impressum und Rezept-FAQ gibt es inzwischen nicht mehr).
+
+## Runde 10 (Blöcke 62 bis 64)
+
+Stand: 2026-12-18. Ein Commit pro Block auf `build/overnight` (1d87cc7, df5adff, 28bc686). Nichts deployt, nichts gepusht. Screenshots in `.shots/final/` (nicht im Repo), jeweils bei 1512 und 390 px Breite, wo nichts anderes steht.
+
+### Deine Antworten zu Runde 9
+
+1. **Kartenköpfe** bleiben in Mono, so wie sie sind.
+2. **Ausschnitt im 4:3-Rahmen:** Mit Block 62 erledigt, es wird nichts mehr beschnitten.
+
+### Was sich geändert hat, pro Block
+
+- **62, Fotos** (`b62-br-01-krume-1512`, `b62-overview-popup-1512`, `b62-br-01-390`): Fotos, die du selbst zuschneidest und mit `tools/photo_look.py` bearbeitest, werden nicht mehr beschnitten, neu eingepasst oder nachbearbeitet. Der Rahmen übernimmt das Seitenverhältnis des Fotos und zeigt es vollständig, die DETAIL-Leiste ist genauso breit. Das gilt für die Krumenfotos, die großen Fotos oben auf der Rezeptseite und das Foto beim Darüberfahren in der Übersicht. Die bestehenden Fotos haben alle schon das Format ihres Rahmens, bei ihnen ändert sich nichts. Dein neues Weizenbrot-Foto (1600 × 1600) ist so eingecheckt, wie du es geliefert hast: Es steht quadratisch und ungeschnitten in voller Breite der Seitenleiste. Auf dem Handy ist das Krumenfoto weiterhin ausgeblendet. Ich habe mir die Regel auch für spätere Sitzungen gemerkt.
+- **63, Weg zur Mehl-Übersicht** (`b63-br-01-*`, `b63-br-02-*`, `b63-br-03-*`, `b63-br-05-*`): Der kleine Link unter den Mehl-Kästen ist weg. Neben den Kästen steht jetzt in Handschrift „welches mehl was ergibt? hier lang“, mit einem kurzen geschwungenen Pfeil auf die Kästen. Die ganze Notiz ist ein Link zu „Welches Mehl ergibt welches Brot?“ auf der Startseite. Der Pfeil folgt den Regeln aus Block 25: Neben den Kästen zeigt er auf ihre Mitte (18 px daneben, auf halber Höhe). Wo rechts kein Platz ist, steht die Notiz unter den Kästen und der Pfeil zeigt von unten auf ihre Mitte. Gemessen bei 1512, 1280, 1024, 820 und 390 px auf Weizenbrot, Vollkornbrot, Roggenmischbrot und Toast: Bei 1512 und 1280 steht die Notiz daneben, bei 1024 je nach Rezept, darunter und auf dem Handy immer darunter. Nichts wird überdeckt. Auf allen Rezeptseiten mit Varianten sieht es gleich aus.
+- **64, Brotnamen auf der Startseite** (`b64-overview-1512` mit Foto beim Darüberfahren, `b64-overview-390`): Das Foto-Symbol ist weg. Die Brotnamen sind blau gepunktet unterstrichen, und beim Darüberfahren erscheint das Foto wie bisher. Auf Touch-Geräten gibt es keine gepunktete Linie, nur den Link.
+
+### Annahmen
+
+- **62:** Die Regel „nicht mehr beschneiden“ gilt bei mir auch für die großen Fotos oben auf der Rezeptseite und für das Foto beim Darüberfahren, nicht nur für den DETAIL-Rahmen. Heute sind alle großen Fotos 4:3, dort sieht man keinen Unterschied. Die „foto folgt“-Flächen bleiben 4:3. Beim Weizenbrot ändert der Rahmen darum seine Höhe, wenn man zwischen Landbrot (quadratisch) und den anderen Varianten wechselt.
+- **63:** „Rechts neben den Mehl-Kästen“ heißt rechts neben der letzten Kastengruppe, beim Vollkornbrot also neben „Weizen | Weizen + Dinkel“. Die Notiz ist klein geschrieben wie die anderen Tipps. Beim Darüberfahren wird ihr Text unterstrichen, weil sie ein Link ist.
+- **64:** Die gepunktete Linie bleibt auch beim Darüberfahren gepunktet. Es erscheint nur das Foto.
+
+### Fragen an dich (Runde 10)
+
+Keine.
+
+### Prüfungen
+
+`npm run build` ohne Fehler und ohne „does not fit“, `npm run check` 0 Fehler, 0 Warnungen, `npm run test:content` bestanden (4 von 4), `npx prettier --check .` sauber (nur die nicht eingecheckte `incoming/referenz-mehl-brot.html` meldet sich). Volle Playwright-Suite: 2767 bestanden, 0 fehlgeschlagen, 827 übersprungen (Tests nur für Desktop oder nur fürs Handy). Neue Tests in `tests/round10.spec.ts`. Die Randnotiz-Prüfung (`tests/margin-notes.spec.ts`) misst die neue Notiz wie alle anderen. Die BR-01-Vergleichsbilder (erster Bildschirm, Arbeitsplan) sind neu aufgenommen, weil der Bereich mit den Mehl-Kästen jetzt anders aussieht. Ich habe sie vorher angesehen. `docs/TEXTE.md` ist neu erzeugt.
 
 ## Runde 9 (Blöcke 57 bis 61)
 
