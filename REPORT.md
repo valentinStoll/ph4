@@ -1,6 +1,55 @@
 # pH4: Bericht für Valentin
 
-Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. Runde 8, Runde 7, Runde 6 und Runde 5 stehen direkt hier unten; die Abschnitte 1 bis 14 beschreiben den Stand vom 2026-12-16 (Impressum und Rezept-FAQ gibt es inzwischen nicht mehr).
+Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. Runde 9, Runde 8, Runde 7, Runde 6 und Runde 5 stehen direkt hier unten; die Abschnitte 1 bis 14 beschreiben den Stand vom 2026-12-16 (Impressum und Rezept-FAQ gibt es inzwischen nicht mehr).
+
+## Runde 9 (Blöcke 57 bis 61)
+
+Stand: 2026-12-18. Ein Commit pro Block auf `build/overnight`, dazu je ein Commit für deine Antworten zu Runde 8 und für deine Korrektur zu Block 57 (b60e3e0, 05cc4f6, db18a70, da82786, bad5556, 1dc86ee, 647acb0). Nichts deployt, nichts gepusht. Screenshots in `.shots/final/` (nicht im Repo), jeweils bei 1512 und 390 px Breite, wo nichts anderes steht.
+
+### Deine Antworten zu Runde 8
+
+1. **Ciabatta:** 1× = „2 Ciabatta“ bleibt so. Das `TODO(valentin)` bleibt stehen, bis du es beim Backen bestätigt hast.
+2. **Rahmen:** Ist mit Block 57 und deiner Korrektur erledigt (siehe unten).
+3. **Ausschnitt „mittig“:** Dein Foto aus `tools/photo_look.py` (`src/assets/photos/weizenbrot-krume-quadrat.jpg`) ist unverändert eingecheckt und wird nicht mehr überschrieben. `.venv/` steht in `.gitignore`.
+
+### Was sich geändert hat, pro Block
+
+- **57, Krumenfotos** (`b57-br-01-1512x982`, `b57-br-01-1280x800`, zum Vergleich `b57-br-06-*`): Zuerst habe ich es umgesetzt, wie du es beschrieben hattest: Der Rahmen bekam das Seitenverhältnis des Fotos und wurde kleiner, damit die Seitenleiste in den Bildschirm passt. Nach deiner Korrektur („diese Größe, so wie es dort ist“) sieht jetzt jedes Krumenfoto aus wie der Focaccia-Rahmen: 4:3, so breit wie die Seitenleiste, das Foto füllt den Rahmen ganz. Die Leiste „DETAIL | krume · …“ ist genauso breit. Nirgends ist Papier oder eine leere Fläche zu sehen. Dein quadratisches Weizenbrot-Foto wird dafür oben und unten etwas beschnitten. Am Computer ist die Scheibe oben knapp am Rahmen, der Laib unten ganz zu sehen. Auf dem Handy ist das Krumenfoto weiterhin ausgeblendet, darum gibt es kein 390-Bild.
+- **58, Über Nacht / An einem Tag** (`b58-br-01-{nacht,tag}-*`, `b58-br-05-{nacht,tag}-*`): Der Umschalter ist aus dem oberen Bereich verschwunden und steht in der Kopfzeile des Arbeitsplans: links „Arbeitsplan“, ganz rechts ein kompakter Umschalter. Die Knöpfe sind 34 px hoch, in der Display-Schrift mit 16 px, mit Rahmen und Blau wie die Mehl-Knöpfe, davor klein „plan“. Auf dem Handy steht er unter der Überschrift, in voller Breite. Deine Notizen aus Block 51 erscheinen weiter beim Darüberfahren oder Antippen. Bei 1512 px stehen sie links neben dem Umschalter, im freien Teil der Kopfzeile. Wo dort kein Platz ist (1280, 1024 px), stehen sie in einer eigenen Zeile darunter, rechtsbündig. Auf dem Handy stehen sie immer darunter. Gemessen auf Weizenbrot, Vollkornbrot, Toast und Ciabatta: Die Knöpfe bewegen sich nie, und nichts wird überdeckt.
+- **59, Link „welches mehl ergibt welches brot? →“** (`b59-br-01-*`, `b59-br-02-*`, `b59-br-03-*`, `b59-br-05-*`): Der Link steht jetzt in der Zeile der Mehl-Varianten, rechtsbündig direkt unter dem letzten Kasten. Beim Vollkornbrot steht er unter „Weizen | Weizen + Dinkel“. Er ist klein wie die Beschriftungen (Mono, 11 px), gedämpft, mit „→“ am Ende und erst beim Darüberfahren unterstrichen. Auf allen Rezeptseiten mit Varianten sieht er gleich aus.
+- **60, Foto-Symbol in der Übersicht** (`b60-overview-1512`, `b60-overview-390`): Hinter jedem Brotnamen steht ein kleines Foto-Symbol in Blau, 13 × 11 px: ein Rahmen mit Hügel und Sonne, keine Kamera, kein Video. Fährt man über den Namen oder das Symbol, erscheint das Foto (oder „foto folgt“). Auf Touch-Geräten gibt es weder Symbol noch Foto, nur den Link.
+- **61, Schriften** (`b61-uebersicht-nachher-*`, `b61-mehle-nachher-*`; vorher: `b60-overview-1512`, `b54-mehle-*`): Die Beschreibungen stehen jetzt in der normalen Fließtextschrift, aufrecht. Mehlnamen und Eiweißwerte stehen in Mono. Source Serif 4 ist komplett von der Seite entfernt. Ich habe in Chromium nachgesehen, mit welcher Schrift jedes Zeichen tatsächlich gezeichnet wird. In beiden Abschnitten sind es nur die selbst gehosteten Schriften der Seite, ohne System-Ersatzschrift, bei 1512 und 390 px. Ein Test prüft das jetzt dauerhaft.
+
+### Block 61: welche Schrift wo
+
+| Stelle | Vorher | Nachher |
+| --- | --- | --- |
+| Abschnitts-Überschriften („Mehle“, „Welches Mehl ergibt welches Brot?“) | Big Shoulders Display 900 | unverändert |
+| Kartenköpfe (WEIZENBROT, MOLEN DE WINDOTTER …) | Martian Mono 12 px, Großbuchstaben, blau | unverändert (siehe Frage 1) |
+| Mehlnamen links (T65 + T55, Weizenmehl …) | Schibsted Grotesk 500, 19 px | **Martian Mono 400, 13 px** |
+| Eiweißwerte rechts in „Mehle“ (14,1 g Eiweiß) | Schibsted Grotesk 500, 18 px | **Martian Mono 400, 13 px**, blau |
+| Brotnamen rechts in der Übersicht | Schibsted Grotesk 500, 18 px, blau | unverändert |
+| Beschreibungen unter den Zeilen | Source Serif 4, kursiv, 17 px | **Schibsted Grotesk 400, aufrecht, 17 px** (Handy 16 px), gedämpft |
+| Einleitung und Kleingedrucktes in „Mehle“ | Schibsted Grotesk | unverändert |
+| Notiz am Mühlen-Video, „foto folgt“ | Rock Salt | unverändert (im Foto-Popup jetzt 400 statt künstlich fett) |
+
+Mono hat 13 px. Das ist die obere Grenze, die die SPEC für Mono erlaubt (9 bis 13 px).
+
+### Annahmen
+
+- **57:** Für deine Korrektur ist die Regel aus Runde 7 weggefallen, dass die Seitenleiste von BR-01 bei 1280×800 und 1512×982 in den Bildschirm passt. Wie bei den anderen Rezepten ist sie dort jetzt höher als der Bildschirm.
+- **58:** Die kleine Beschriftung „plan“ vor dem Umschalter bleibt. Sie benennt die Knopfgruppe für Screenreader, wie „mehl“ oben. Wo die Notiz unter dem Umschalter steht, rutscht der Arbeitsplan kurz nach unten, solange sie zu sehen ist (wie in Block 51).
+- **59:** „Gedämpft“ auf dem grauen Betonhintergrund: Das gedämpfte Grau der Seite erreicht dort nur ein Kontrastverhältnis von 3,2:1, für AA braucht es 4,5:1. Der Link ist darum eine Mischung aus Schwarz und Grau (4,75:1). Er ist sichtbar heller als die Beschriftungen. Beim Darüberfahren kommt nur die Unterstreichung dazu.
+- **61:** Die Brotnamen sind weder Überschrift noch Beschriftung noch Mehlangabe. Sie bleiben darum in der Fließtextschrift.
+
+### Fragen an dich (Runde 9)
+
+1. **Kartenköpfe:** WEIZENBROT, MOLEN DE WINDOTTER usw. habe ich als Beschriftung gelesen, sie bleiben Mono. Sind sie für dich Überschriften? Dann würden sie Display.
+2. **Weizenbrot im 4:3-Rahmen:** Am Computer reicht die Scheibe oben bis an den Rahmen (`b57-br-01-1512x982`). Soll der Ausschnitt im Rahmen etwas tiefer sitzen, damit oben Luft bleibt? Unten würde dann mehr vom Laib abgeschnitten.
+
+### Prüfungen
+
+`npm run build` ohne Fehler und ohne „does not fit“, `npm run check` 0 Fehler, 0 Warnungen, 0 Hinweise, `npm run test:content` bestanden (4 von 4), `npx prettier --check .` sauber (nur die nicht eingecheckte `incoming/referenz-mehl-brot.html` meldet sich). Volle Playwright-Suite: 2759 bestanden, 0 fehlgeschlagen, 823 übersprungen (Tests nur für Desktop oder nur fürs Handy). Neue Tests in `tests/round9.spec.ts`. Die BR-01-Vergleichsbilder (erster Bildschirm, Laptop und Handy) sind neu aufgenommen, weil der Plan-Umschalter und der Link umgezogen sind. Ich habe sie vorher angesehen. `docs/TEXTE.md` ist neu erzeugt.
 
 ## Runde 8 (Blöcke 50 bis 56)
 
