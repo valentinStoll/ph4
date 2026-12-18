@@ -56,8 +56,11 @@ One commit per block, then REPORT.md (screenshots 1512 / 390 in .shots/final/) a
 - [x] 33. Times: home rows without plan or time; recipe totals are rough "ca. N h"; recommended plan marked ("empfohlen") on BR-01 to BR-04 (Über Nacht) and BR-05 (An einem Tag); BR-06/07 unchanged.
 - [x] 34. "Welches Mehl ergibt welches Brot?" and "Mehle": own sections with a "Was ich gelernt habe" heading, folding like the FAQ; no "basis" in the overview; "noch nicht gebacken" per Valentin's list; picture icon with crumb photo per bread (hidden until a photo exists, demo on /test/crumb-photo/). Table design unchanged.
 - [x] 35. T65, T55 and 550 S-Fit as one light flour entry: BR-02 Hell "T65, T55 oder 550 S-Fit" (Dunkel = 1050), BR-03 Mischbrot the same, BR-05 "550 S-Fit, T55 oder T65"; flour and liquid amounts of the changed variants marked "TODO(valentin): menge". Old amounts side by side in REPORT.md.
+- [x] 36. Every flour variant has a hint line, the first one too; without a note "TODO(valentin): hinweis zu dieser variante". Existing hint texts unchanged.
 
 Assumptions (round 6):
+
+- Block 36: "every variant" = every variant of the recipes with a flour toggle (BR-01, 02, 03, 05); recipes with one variant have no toggle and no hint line. The placeholder is page-side (no new content text in the files): BR-01 Pain de Campagne, BR-02 Dunkel · Weizen + Dinkel and BR-05 Hell show it. TEXTE.md lists them as TODO.
 
 - Block 35: BR-02 Hell rows 175 g T65 + 110 g T55 became one row of 285 g (their sum, which the variant notes already gave for 550 S-Fit); BR-03 Mischbrot keeps 460 g; BR-05 keeps 25 g (Kochstück) and 415/265 g. Marked unconfirmed (new ingredient flag `unconfirmed`, Stückliste shows "TODO(valentin): menge" under the name, also in the bottom sheet): the merged light flour rows and the water (BR-02 Hell, BR-03 Mischbrot) or the dough Haferdrink (BR-05, all three variants). Dunkel rows now read "Weizenmehl 1050" (the "(oder T65)" is gone, Dunkel = 1050). The variant notes still mention T65/T55 (block 36: notes are not changed). BR-01 and BR-04 are not part of the list and are unchanged.
 

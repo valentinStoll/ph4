@@ -625,12 +625,12 @@ for (const { file, slug, data } of recipes) {
           'noch nicht gebacken',
           F,
         );
-      if (v.note)
-        row(
-          `Mehl-Variante „${v.label}“ · Hinweis unter dem Umschalter · ${file} › variants[${i}].note`,
-          v.note,
-          st(v.note),
-        );
+      // Round 6, block 36: every variant has a hint; without a note a TODO.
+      row(
+        `Mehl-Variante „${v.label}“ · Hinweis unter dem Umschalter · ${file} › variants[${i}].note`,
+        v.note ?? 'TODO(valentin): hinweis zu dieser variante',
+        v.note ? st(v.note) : T,
+      );
     });
   if (data.variants.length === 1)
     row(

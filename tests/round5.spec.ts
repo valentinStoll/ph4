@@ -1003,3 +1003,29 @@ test.describe('35. light flours as one entry', () => {
     expect(names.join(' ')).not.toMatch(/Weizenmehl T55\b/);
   });
 });
+
+test.describe('36. every flour variant has a hint', () => {
+  for (const id of [
+    'br-01-weizenbrot',
+    'br-02-vollkornbrot',
+    'br-03-roggenmischbrot',
+    'br-05-sauerteig-toast',
+  ]) {
+    test(`${id}: one hint per variant, a TODO where there is no note`, async ({ page }) => {
+      await open(page, `rezepte/${id}/`);
+      const data = YAML.parse(
+        readFileSync(`src/content/recipes/${id}.md`, 'utf8').split(/^---$/m)[1],
+      );
+      const hints = page.locator('.recipe-variant-info [data-variant] .recipe-variant-info__note');
+      await expect(hints).toHaveText(
+        data.variants.map(
+          (variant: { note?: string }) =>
+            variant.note ?? 'TODO(valentin): hinweis zu dieser variante',
+        ),
+        { useInnerText: false },
+      );
+      // The hint of the active (first) variant is visible.
+      await expect(page.locator('.recipe-variant-info [data-variant]:visible')).toHaveCount(1);
+    });
+  }
+});
