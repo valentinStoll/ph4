@@ -4,6 +4,7 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { builtRecipeIds } from '../scripts/recipe-sources.mjs';
+import YAML from 'yaml';
 
 // Recipe page (task 3.2): BR-01 in detail, smoke checks for every recipe.
 const RECIPES_DIR = 'src/content/recipes';
@@ -134,8 +135,11 @@ test.describe('BR-01', () => {
       'rowspan',
       '3',
     );
-    // Margin notes (B-065, B-084): salt on step 040, tape tip on the Stockgare step, doneness on the bake step.
-    await expect(workPlan.locator('.work-plan__note')).toHaveCount(3);
+    // Margin notes (round 5, blocks 18/19): one per step note of the default plan.
+    const data = YAML.parse(readFileSync(`${RECIPES_DIR}/${BR01}.md`, 'utf8').split(/^---$/m)[1]);
+    const noteCount = data.plans[0].steps.filter((step: { note?: string }) => step.note).length;
+    expect(noteCount).toBeGreaterThan(0);
+    await expect(workPlan.locator('.work-plan__note')).toHaveCount(noteCount);
     await expect(page.locator('.work-plan__closing')).toHaveText(
       'Geh nach dem Teig, nicht nach der Uhr.',
     );

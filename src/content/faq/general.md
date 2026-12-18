@@ -11,7 +11,6 @@ entries:
   - topic: Erste Schritte
     question: "Ich will anfangen. Was sollte ich wissen?"
     answer: "Probier es einfach aus. Es ist wirklich gar nicht so schwer, und du hast schnell Erfolge. Bei mir hat tatsächlich schon das allererste Brot richtig gut geklappt. Die ganzen Feinheiten lernst du im Prozess, und du entwickelst langsam ein Verständnis dafür, worauf es wirklich ankommt."
-  # TODO(valentin): add "oder schreib mir" once a contact option exists (progress.md, Questions).
   - topic: Erste Schritte
     question: "Woher bekomme ich einen Starter?"
     answer: |-
@@ -117,6 +116,11 @@ entries:
     tag: abkürzung
     question: "Wie viel soll das Brot im Ofen noch aufgehen?"
     answer: "Je nach Brotsorte etwa 20 bis 50 %. Ein helles Weizenbrot geht eher mehr auf, Brote mit Vollkorn oder Saaten eher weniger. Das meiste passiert direkt in den ersten 15 bis 20 Minuten. Sobald du den Deckel abnimmst, siehst du also direkt, ob es geklappt hat."
+  # From the recipe margin note (round 5, block 18), written by Claude from Valentin's note: draft.
+  - topic: Backen & Aufbewahren
+    tag: abkürzung
+    question: "Woran erkenne ich, dass das Brot fertig ist?"
+    answer: "Ich drehe den Laib um und klopfe auf den Boden. Klingt er hohl, ist das Brot fertig. Die Farbe ist nur ein grober Hinweis, zu dunkel sollte es nicht werden. Sicher geht es mit einem Thermometer, vor allem bei großen Laiben."
   - topic: Backen & Aufbewahren
     tag: ging schief
     question: "Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht."

@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1509 Texte**, davon **351 fertig**, **1120 Entwurf**, **38 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1502 Texte**, davon **352 fertig**, **1112 Entwurf**, **38 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -100,7 +100,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-177 Texte: 66 fertig, 109 Entwurf, 2 TODO(valentin).
+180 Texte: 67 fertig, 111 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -227,26 +227,29 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[19].tag | abkürzung | fertig |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[19].question | Wie viel soll das Brot im Ofen noch aufgehen? | Entwurf |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[19].answer | Je nach Brotsorte etwa 20 bis 50 %. Ein helles Weizenbrot geht eher mehr auf, Brote mit Vollkorn oder Saaten eher weniger. Das meiste passiert direkt in den ersten 15 bis 20 Minuten. Sobald du den Deckel abnimmst, siehst du also direkt, ob es geklappt hat. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[20].tag | ging schief | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[20].question | Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[20].answer | Das passiert mir, wenn ich es nicht mehr abwarten kann und das Brot zu früh anschneide. Das Auskühlen ist wirklich wichtig, dabei entweicht noch einiges an Feuchtigkeit aus dem Brot. Falls das nichts bringt, kannst du auch versuchen, den Deckel im Ofen ein paar Minuten früher abzunehmen. Denn solange der Deckel drauf ist, entweicht kaum Feuchtigkeit. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[21].tag | abkürzung | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[21].question | Wie halte ich mein Brot länger frisch? | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[21].answer | Wenn ich mein Brot nicht innerhalb der nächsten 2 bis 3 Tage aufbrauche, schneide ich es in Scheiben und friere sie ein. Dann einfach wieder auftauen, kurz in der Pfanne, im Toaster oder im Airfryer warm machen, und man hat wieder ein (fast) perfektes, frisches Brot. Ich muss allerdings sagen, dass es natürlich nicht 100 % das Gleiche ist wie ein frisch gebackenes Brot. Aber der Unterschied ist wirklich klein, und für den Alltag ist das einfach viel praktischer. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[22].tag | ging schief | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[22].question | Der Laib reißt seitlich auf statt nach oben. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[22].answer | Wahrscheinlich lag der Schnitt zu tief an der Flanke. Er gehört auf die Oberseite, 2–3 cm seitlich der Mitte, etwa 1 cm tief, im flachen Winkel von rund 30°, ohne abzusetzen. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[23].tag | abkürzung | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[23].question | Der Teig lässt sich warm schlecht einschneiden. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[23].answer | Den Gärkorb vor dem Einschneiden 20–30 min in den Kühlschrank oder das Gefrierfach stellen. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[24].tag | ging schief | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[24].question | Die Kruste am Ausbund wird fast schwarz. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[24].answer | Mit Malz im T65 wird die Kruste schneller braun. Die offene Phase kürzen oder nach dem Deckel etwas kühler weiterbacken. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[25].tag | abkürzung | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[25].question | Der Toast geht in der Form nicht bis zum Deckel auf. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[25].answer | Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[20].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[20].question | Woran erkenne ich, dass das Brot fertig ist? | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[20].answer | Ich drehe den Laib um und klopfe auf den Boden. Klingt er hohl, ist das Brot fertig. Die Farbe ist nur ein grober Hinweis, zu dunkel sollte es nicht werden. Sicher geht es mit einem Thermometer, vor allem bei großen Laiben. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[21].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[21].question | Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[21].answer | Das passiert mir, wenn ich es nicht mehr abwarten kann und das Brot zu früh anschneide. Das Auskühlen ist wirklich wichtig, dabei entweicht noch einiges an Feuchtigkeit aus dem Brot. Falls das nichts bringt, kannst du auch versuchen, den Deckel im Ofen ein paar Minuten früher abzunehmen. Denn solange der Deckel drauf ist, entweicht kaum Feuchtigkeit. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[22].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[22].question | Wie halte ich mein Brot länger frisch? | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[22].answer | Wenn ich mein Brot nicht innerhalb der nächsten 2 bis 3 Tage aufbrauche, schneide ich es in Scheiben und friere sie ein. Dann einfach wieder auftauen, kurz in der Pfanne, im Toaster oder im Airfryer warm machen, und man hat wieder ein (fast) perfektes, frisches Brot. Ich muss allerdings sagen, dass es natürlich nicht 100 % das Gleiche ist wie ein frisch gebackenes Brot. Aber der Unterschied ist wirklich klein, und für den Alltag ist das einfach viel praktischer. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[23].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[23].question | Der Laib reißt seitlich auf statt nach oben. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[23].answer | Wahrscheinlich lag der Schnitt zu tief an der Flanke. Er gehört auf die Oberseite, 2–3 cm seitlich der Mitte, etwa 1 cm tief, im flachen Winkel von rund 30°, ohne abzusetzen. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[24].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[24].question | Der Teig lässt sich warm schlecht einschneiden. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[24].answer | Den Gärkorb vor dem Einschneiden 20–30 min in den Kühlschrank oder das Gefrierfach stellen. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[25].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[25].question | Die Kruste am Ausbund wird fast schwarz. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[25].answer | Mit Malz im T65 wird die Kruste schneller braun. Die offene Phase kürzen oder nach dem Deckel etwas kühler weiterbacken. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[26].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[26].question | Der Toast geht in der Form nicht bis zum Deckel auf. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[26].answer | Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied. | Entwurf |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Mehl | fertig |
-| Was ich gelernt habe · Thema „Mehl“ · Frage · general.md › entries[26].question | Welche Mehle verwende ich? | Entwurf |
+| Was ich gelernt habe · Thema „Mehl“ · Frage · general.md › entries[27].question | Welche Mehle verwende ich? | Entwurf |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › intro | Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g. | Entwurf |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml · Kopfleiste · FlourTable.astro | Mehle | fertig |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml · Spaltenköpfe (Herkunft klein unter dem Mehl) · FlourTable.astro | Mehl / Eiweiß / Besonderheit / Wofür | fertig |
@@ -266,21 +269,21 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › rules[0] | Die Backstärke steht im Eiweiß, nicht in der Type-Zahl. Für Brot nehme ich mindestens 11 g, für viel Wasser 12 bis 14 g. | Entwurf |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › rules[1] | Mehr Ballaststoffe heißt mehr Wasser im Teig und eine schnellere Gärung, deshalb gebe ich je nach Mehl ein paar Gramm Wasser mehr dazu. | Entwurf |
 | Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › rules[2] | Vollkorn lagere ich kühl und verbrauche es innerhalb von 1 bis 3 Monaten. | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Frage · Markierung · general.md › entries[27].tag | ging schief | fertig |
-| Was ich gelernt habe · Thema „Mehl“ · Frage · general.md › entries[27].question | Der Teig riss beim Dehnen und war zu flüssig. | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Antwort Absatz 1 · general.md › entries[27].answer | Zu schwaches Mehl für 80 % Wasser (Tipo 00 mit etwa 9,8 % Eiweiß). Auf den Eiweißwert achten, nicht auf die Type. Mindestens 13 %. | Entwurf |
+| Was ich gelernt habe · Thema „Mehl“ · Frage · Markierung · general.md › entries[28].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Mehl“ · Frage · general.md › entries[28].question | Der Teig riss beim Dehnen und war zu flüssig. | Entwurf |
+| Was ich gelernt habe · Thema „Mehl“ · Antwort Absatz 1 · general.md › entries[28].answer | Zu schwaches Mehl für 80 % Wasser (Tipo 00 mit etwa 9,8 % Eiweiß). Auf den Eiweißwert achten, nicht auf die Type. Mindestens 13 %. | Entwurf |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Equipment | fertig |
-| Was ich gelernt habe · Thema „Equipment“ · Frage · general.md › entries[28].question | Was brauche ich am Anfang? | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 1 · general.md › entries[28].answer | Ich kann gar nicht genau sagen, was man am Anfang wirklich braucht. Als ich angefangen habe, habe ich direkt ein Sauerteig-Starter-Kit mit Gärkorb, Starterglas, Messer und Topf bekommen. Mehr braucht man definitiv nicht. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 2 · general.md › entries[28].answer | Gläser | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 3 · general.md › entries[28].answer | Was die Arbeit angenehmer macht, sind 2 bis 3 alte Gläser für den Starter, da tun es auch Joghurtgläser. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 4 · general.md › entries[28].answer | Topf | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 5 · general.md › entries[28].answer | Als Topf habe ich mir damals einfach einen Gusseisentopf von Ikea geholt. Der kostet unter 50 € und macht seinen Job wirklich gut. Ich habe ehrlich gesagt keinen Unterschied zu einem Topf von Le Creuset gemerkt, außer dass der deutlich cooler aussieht, haha. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 6 · general.md › entries[28].answer | Rühren und Kneten | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 7 · general.md › entries[28].answer | Den Danish Dough Whisk, also diesen Stab zum Umrühren, finde ich dagegen extrem unpraktisch und verwende ihn kaum. Ich rühre am Anfang lieber alles mit einem Löffel um und knete den Teig dann mit der Hand. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 8 · general.md › entries[28].answer | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 9 · general.md › entries[28].answer | Für den Anfang | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 10 · general.md › entries[28].answer | Zusammengefasst tun es für den Anfang ein Gärkorb und ein Glas für den Starter. Einen Gusseisentopf kannst du dir besorgen, wenn du merkst, dass dir das Backen Spaß macht. Vorher reicht auch eine Schale Wasser im Ofen, so wie beim Ciabatta. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Frage · general.md › entries[29].question | Was brauche ich am Anfang? | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 1 · general.md › entries[29].answer | Ich kann gar nicht genau sagen, was man am Anfang wirklich braucht. Als ich angefangen habe, habe ich direkt ein Sauerteig-Starter-Kit mit Gärkorb, Starterglas, Messer und Topf bekommen. Mehr braucht man definitiv nicht. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 2 · general.md › entries[29].answer | Gläser | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 3 · general.md › entries[29].answer | Was die Arbeit angenehmer macht, sind 2 bis 3 alte Gläser für den Starter, da tun es auch Joghurtgläser. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 4 · general.md › entries[29].answer | Topf | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 5 · general.md › entries[29].answer | Als Topf habe ich mir damals einfach einen Gusseisentopf von Ikea geholt. Der kostet unter 50 € und macht seinen Job wirklich gut. Ich habe ehrlich gesagt keinen Unterschied zu einem Topf von Le Creuset gemerkt, außer dass der deutlich cooler aussieht, haha. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 6 · general.md › entries[29].answer | Rühren und Kneten | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 7 · general.md › entries[29].answer | Den Danish Dough Whisk, also diesen Stab zum Umrühren, finde ich dagegen extrem unpraktisch und verwende ihn kaum. Ich rühre am Anfang lieber alles mit einem Löffel um und knete den Teig dann mit der Hand. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 8 · general.md › entries[29].answer | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 9 · general.md › entries[29].answer | Für den Anfang | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 10 · general.md › entries[29].answer | Zusammengefasst tun es für den Anfang ein Gärkorb und ein Glas für den Starter. Einen Gusseisentopf kannst du dir besorgen, wenn du merkst, dass dir das Backen Spaß macht. Vorher reicht auch eine Schale Wasser im Ofen, so wie beim Ciabatta. | Entwurf |
 
 ## Starter
 
@@ -336,7 +339,7 @@ Seite /starter/.
 
 Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
-134 Texte: 19 fertig, 113 Entwurf, 2 TODO(valentin).
+130 Texte: 19 fertig, 109 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -400,7 +403,6 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Arbeitsplan „Über Nacht“ · Phase ab 060 · br-01-weizenbrot.md › plans.nacht.steps[5].phase | Nachmittags | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[5].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +50 % Volumen, der Teig ist gewölbt und hat Blasen am Rand. Ab dem Starter gerechnet sind das etwa 5–6 h. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[5].duration | 4–5 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 060 · Randnotiz · br-01-weizenbrot.md › plans.nacht.steps[5].note | klebeband ans gefäß: anfangsstand markieren, dann siehst du die +50 %. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 070 · br-01-weizenbrot.md › plans.nacht.steps[6].phase | Abends | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[6].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[6].duration | 40 min | Entwurf |
@@ -409,7 +411,6 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Arbeitsplan „Über Nacht“ · Phase ab 090 · br-01-weizenbrot.md › plans.nacht.steps[8].phase | Tag 2 | Entwurf |
 | Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-01-weizenbrot.md › plans.nacht.steps[8].text | Topf 50 min bei 250 °C vorheizen. Den Teig direkt aus dem Kühlschrank stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 20–25 min ohne Deckel bei 220 °C. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 090 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[8].duration | 1,5 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 090 · Randnotiz · br-01-weizenbrot.md › plans.nacht.steps[8].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 100 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[9].text | Mindestens 2 h auf dem Gitter auskühlen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 100 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[9].duration | 2 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 010 · br-01-weizenbrot.md › plans.tag.steps[0].phase | Morgens | Entwurf |
@@ -426,7 +427,6 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Arbeitsplan „An einem Tag“ · Phase ab 050 · br-01-weizenbrot.md › plans.tag.steps[4].phase | Nachmittags | Entwurf |
 | Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[4].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +50 % Volumen, der Teig ist gewölbt und hat Blasen am Rand. Ab dem Starter gerechnet sind das etwa 5–6 h. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 050 · Dauer · br-01-weizenbrot.md › plans.tag.steps[4].duration | 4–5 h | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Randnotiz · br-01-weizenbrot.md › plans.tag.steps[4].note | klebeband ans gefäß: anfangsstand markieren, dann siehst du die +50 %. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 060 · br-01-weizenbrot.md › plans.tag.steps[5].phase | Abends | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[5].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Dauer · br-01-weizenbrot.md › plans.tag.steps[5].duration | 40 min | Entwurf |
@@ -437,7 +437,6 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Arbeitsplan „An einem Tag“ · 080 · Dauer · br-01-weizenbrot.md › plans.tag.steps[7].duration | 50 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 090 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-01-weizenbrot.md › plans.tag.steps[8].text | Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 20–25 min ohne Deckel bei 220 °C. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 090 · Dauer · br-01-weizenbrot.md › plans.tag.steps[8].duration | 40–45 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 090 · Randnotiz · br-01-weizenbrot.md › plans.tag.steps[8].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 100 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[9].text | Mindestens 2 h auf dem Gitter auskühlen lassen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 100 · Dauer · br-01-weizenbrot.md › plans.tag.steps[9].duration | 2 h | Entwurf |
 | Zeitplan „Über Nacht“ · Tagesnamen unter der Leiste (aus dem Start vorabend 21:00) · br-01-weizenbrot.md › plans.nacht.schedule.start | vorabend / tag 1 / tag 2 | fertig |
@@ -479,7 +478,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
 Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
-145 Texte: 20 fertig, 123 Entwurf, 2 TODO(valentin).
+143 Texte: 20 fertig, 121 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -564,7 +563,6 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Arbeitsplan „Über Nacht“ · Phase ab 090 · br-02-vollkornbrot.md › plans.nacht.steps[8].phase | Tag 2 | Entwurf |
 | Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-02-vollkornbrot.md › plans.nacht.steps[8].text | Topf 50 min bei 250 °C vorheizen. Den Teig direkt aus dem Kühlschrank stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 090 · Dauer · br-02-vollkornbrot.md › plans.nacht.steps[8].duration | 1,5 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 090 · Randnotiz · br-02-vollkornbrot.md › plans.nacht.steps[8].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 100 · Arbeitsgang · br-02-vollkornbrot.md › plans.nacht.steps[9].text | Mindestens 2 h auf dem Gitter auskühlen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 100 · Dauer · br-02-vollkornbrot.md › plans.nacht.steps[9].duration | 2 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 010 · br-02-vollkornbrot.md › plans.tag.steps[0].phase | Morgens | Entwurf |
@@ -591,7 +589,6 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Arbeitsplan „An einem Tag“ · 080 · Dauer · br-02-vollkornbrot.md › plans.tag.steps[7].duration | 50 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 090 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-02-vollkornbrot.md › plans.tag.steps[8].text | Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 090 · Dauer · br-02-vollkornbrot.md › plans.tag.steps[8].duration | 45–50 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 090 · Randnotiz · br-02-vollkornbrot.md › plans.tag.steps[8].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 100 · Arbeitsgang · br-02-vollkornbrot.md › plans.tag.steps[9].text | Mindestens 2 h auf dem Gitter auskühlen lassen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 100 · Dauer · br-02-vollkornbrot.md › plans.tag.steps[9].duration | 2 h | Entwurf |
 | Zeitplan „Über Nacht“ · Tagesnamen unter der Leiste (aus dem Start vorabend 21:00) · br-02-vollkornbrot.md › plans.nacht.schedule.start | vorabend / tag 1 / tag 2 | fertig |
@@ -633,7 +630,7 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
 Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-03-roggenmischbrot.md.
 
-127 Texte: 19 fertig, 106 Entwurf, 2 TODO(valentin).
+125 Texte: 19 fertig, 104 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -700,7 +697,6 @@ Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entw
 | Arbeitsplan „Über Nacht“ · Phase ab 090 · br-03-roggenmischbrot.md › plans.nacht.steps[8].phase | Tag 2 | Entwurf |
 | Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-03-roggenmischbrot.md › plans.nacht.steps[8].text | Topf 50 min bei 250 °C vorheizen. Den Teig direkt aus dem Kühlschrank stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 15–20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C. Die letzten 10 min backe ich ohne Topf direkt auf dem Rost. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 090 · Dauer · br-03-roggenmischbrot.md › plans.nacht.steps[8].duration | 1,5 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 090 · Randnotiz · br-03-roggenmischbrot.md › plans.nacht.steps[8].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 100 · Arbeitsgang · br-03-roggenmischbrot.md › plans.nacht.steps[9].text | Mindestens 2 h auf dem Gitter auskühlen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 100 · Dauer · br-03-roggenmischbrot.md › plans.nacht.steps[9].duration | 2 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 010 · br-03-roggenmischbrot.md › plans.tag.steps[0].phase | Morgens | Entwurf |
@@ -727,7 +723,6 @@ Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entw
 | Arbeitsplan „An einem Tag“ · 080 · Dauer · br-03-roggenmischbrot.md › plans.tag.steps[7].duration | 50 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 090 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-03-roggenmischbrot.md › plans.tag.steps[8].text | Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 15–20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C. Die letzten 10 min backe ich ohne Topf direkt auf dem Rost. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 090 · Dauer · br-03-roggenmischbrot.md › plans.tag.steps[8].duration | 40–50 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 090 · Randnotiz · br-03-roggenmischbrot.md › plans.tag.steps[8].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 100 · Arbeitsgang · br-03-roggenmischbrot.md › plans.tag.steps[9].text | Mindestens 2 h auf dem Gitter auskühlen lassen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 100 · Dauer · br-03-roggenmischbrot.md › plans.tag.steps[9].duration | 2 h | Entwurf |
 | Zeitplan „Über Nacht“ · Tagesnamen unter der Leiste (aus dem Start vorabend 21:00) · br-03-roggenmischbrot.md › plans.nacht.schedule.start | vorabend / tag 1 / tag 2 | fertig |
@@ -769,7 +764,7 @@ Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entw
 
 Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-04-saatenbrot.md.
 
-127 Texte: 17 fertig, 108 Entwurf, 2 TODO(valentin).
+125 Texte: 17 fertig, 106 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -833,7 +828,6 @@ Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf�
 | Arbeitsplan „Über Nacht“ · Phase ab 110 · br-04-saatenbrot.md › plans.nacht.steps[10].phase | Tag 2 | Entwurf |
 | Arbeitsplan „Über Nacht“ · 110 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-04-saatenbrot.md › plans.nacht.steps[10].text | Topf 50 min bei 250 °C vorheizen. Den Teig direkt aus dem Kühlschrank stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 110 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[10].duration | 1,5 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 110 · Randnotiz · br-04-saatenbrot.md › plans.nacht.steps[10].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 120 · Arbeitsgang · br-04-saatenbrot.md › plans.nacht.steps[11].text | Mindestens 2 h auf dem Gitter auskühlen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 120 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[11].duration | 2 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 010 · br-04-saatenbrot.md › plans.tag.steps[0].phase | Morgens | Entwurf |
@@ -863,7 +857,6 @@ Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf�
 | Arbeitsplan „An einem Tag“ · 100 · Dauer · br-04-saatenbrot.md › plans.tag.steps[9].duration | 50 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 110 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-04-saatenbrot.md › plans.tag.steps[10].text | Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 110 · Dauer · br-04-saatenbrot.md › plans.tag.steps[10].duration | 45–50 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 110 · Randnotiz · br-04-saatenbrot.md › plans.tag.steps[10].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 120 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[11].text | Mindestens 2 h auf dem Gitter auskühlen lassen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 120 · Dauer · br-04-saatenbrot.md › plans.tag.steps[11].duration | 2 h | Entwurf |
 | Zeitplan „Über Nacht“ · Tagesnamen unter der Leiste (aus dem Start vorabend 21:00) · br-04-saatenbrot.md › plans.nacht.schedule.start | vorabend / tag 1 / tag 2 | fertig |

@@ -723,3 +723,22 @@ test.describe('17. starter times', () => {
     expect(steps).toBe(16);
   });
 });
+
+test.describe('18. FAQ additions', () => {
+  test('Klopftest and Klebeband are in the FAQ, not in the recipe notes', async ({ page }) => {
+    await open(page, '');
+    const lessons = page.locator('.home-lessons');
+    await expect(
+      lessons.locator('.faq-item__question', {
+        hasText: 'Woran erkenne ich, dass das Brot fertig ist?',
+      }),
+    ).toHaveCount(1);
+    await expect(lessons).toContainText(/klopfe auf den Boden/);
+    await expect(lessons).toContainText(/Klebeband/);
+    await expect(lessons).not.toContainText('schreib mir');
+    for (const file of readdirSync('src/content/recipes').filter((name) => name.endsWith('.md'))) {
+      const source = readFileSync(`src/content/recipes/${file}`, 'utf8');
+      expect(source, file).not.toMatch(/note: "[^"]*(klopfen|klebeband)/i);
+    }
+  });
+});

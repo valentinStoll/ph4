@@ -1,4 +1,5 @@
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
+import YAML from 'yaml';
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
@@ -212,6 +213,10 @@ test('starter page: stage and section notes point at their targets', async ({ pa
 
 test('recipe page: work plan notes point at their step', async ({ page }, testInfo) => {
   await page.goto(`${basePath()}rezepte/br-01-weizenbrot/`);
-  // BR-01 has three work plan notes (salt, tape tip on the Stockgare step, doneness on the bake step).
-  await checkNotes(page, testInfo, ['step', 'step', 'step'], 'recipe');
+  // One note per step note of BR-01's default plan (round 5, blocks 18/19).
+  const data = YAML.parse(
+    readFileSync('src/content/recipes/br-01-weizenbrot.md', 'utf8').split(/^---$/m)[1],
+  );
+  const count = data.plans[0].steps.filter((step: { note?: string }) => step.note).length;
+  await checkNotes(page, testInfo, Array<string>(count).fill('step'), 'recipe');
 });

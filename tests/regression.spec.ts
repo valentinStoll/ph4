@@ -199,7 +199,7 @@ test.describe('recipe /rezepte/br-01-weizenbrot/', () => {
       { name: 'work plan steps', selector: '.work-plan__row', min: 9 },
       { name: 'work plan step text', selector: '.work-plan__step-text', min: 9 },
       // B-065: the handwritten margin notes of the work plan.
-      { name: 'work plan margin notes', selector: '.work-plan .margin-note', min: 2 },
+      { name: 'work plan margin notes', selector: '.work-plan .margin-note', min: 1 },
       { name: 'work plan closing line', selector: '.work-plan__closing' },
       { name: 'schedule heading', selector: '.recipe-schedule__head' },
       {
