@@ -3,7 +3,7 @@ code: BR-02
 title: Vollkornbrot
 subtitle: "TODO(valentin): ein Satz"
 order: 2
-loaf: { lengthCm: 28, widthCm: 19, basket: "gärkorb oval 25 × 15 cm" }  # TODO(valentin): echte Maße
+loaf: { lengthCm: 28, widthCm: 19, basket: "gärkorb rund ø 22 cm oder oval 25 × 15 cm" }  # TODO(valentin): echte Maße
 photos: { loaf: /photos/rund.jpg, crumb: /photos/krume.jpg }
 variants:
   - id: weizenvollkorn

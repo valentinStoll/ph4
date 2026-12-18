@@ -3,7 +3,7 @@ code: BR-01
 title: Weizenbrot
 subtitle: "TODO(valentin): ein Satz"
 order: 1
-loaf: { lengthCm: 30, widthCm: 20, basket: "gärkorb oval 25 × 15 cm" }  # TODO(valentin): echte Maße
+loaf: { lengthCm: 30, widthCm: 20, basket: "gärkorb rund ø 22 cm oder oval 25 × 15 cm" }  # TODO(valentin): echte Maße
 photos: { loaf: /photos/oval.jpg, crumb: /photos/krume.jpg }
 variants:
   - id: standard

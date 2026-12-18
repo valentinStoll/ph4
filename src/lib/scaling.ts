@@ -2,6 +2,7 @@
  * "andere menge" (SPEC §5): scale the dough of a recipe. Shared by the server
  * render and the client script on the recipe page, so both format alike.
  */
+import { glueUnits } from './typography';
 
 /** Factors offered next to the parts list; 1 = Valentin's basket (standard). */
 export const SCALE_FACTORS = [0.5, 1, 1.5, 2] as const;
@@ -84,12 +85,12 @@ export const BASKET_HINTS: Record<number, string> = {
 /**
  * Basket/tin line. A proofing basket ("gärkorb …") names the basket to use at
  * the other factors (BASKET_HINTS); tins, trays and cloths are marked as the
- * 1× reference ("bei 1×: …").
+ * 1× reference ("bei 1×: …"). Sizes are glued ("25 × 15 cm" stays on one line).
  */
 export function formatBasket(factor: number, basket: string): string {
-  if (factor === 1) return basket;
+  if (factor === 1) return glueUnits(basket);
   if (basket.startsWith('gärkorb') && BASKET_HINTS[factor]) return BASKET_HINTS[factor];
-  return `bei 1×: ${basket}`;
+  return glueUnits(`bei 1×: ${basket}`);
 }
 
 /**

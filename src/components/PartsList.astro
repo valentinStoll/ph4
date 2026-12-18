@@ -18,6 +18,7 @@ import {
   DEFAULT_YIELD_LABEL,
   SCALE_FACTORS,
   formatAmount,
+  formatBasket,
   formatFactor,
   formatYield,
 } from '../lib/scaling';
@@ -37,7 +38,7 @@ interface Props {
   variants?: RecipeVariant[];
   /** Id of the initially shown variant. */
   activeVariant?: string;
-  /** Standard size, e.g. "gärkorb oval 25 × 15 cm" (loaf.basket). */
+  /** Standard size, e.g. "gärkorb rund ø 22 cm oder oval 25 × 15 cm" (loaf.basket). */
   basket?: string;
   /**
    * Feed mode (starter page "Fütterung"): the same black bar, millimetre
@@ -194,7 +195,7 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
       ))}
 
       <div class="parts-list__foot">
-        <span data-basket={basket}>{basket}</span>
+        <span data-basket={basket}>{formatBasket(1, basket)}</span>
         <button
           type="button"
           class="parts-list__scale-toggle"
