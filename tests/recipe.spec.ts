@@ -247,7 +247,7 @@ test.describe('BR-01', () => {
     await expect(aside).toHaveCSS('position', 'sticky');
     // Placeholder steps are shorter than the aside: lengthen the work plan
     // column so there is room to stick.
-    await page.locator('.recipe-work').evaluate((work) => (work.style.minHeight = '3000px'));
+    await page.locator('.recipe-work').evaluate((work) => (work.style.minHeight = '3600px'));
     const start = (await aside.boundingBox())!;
     for (const offset of [400, 1200, 2000]) {
       await page.evaluate((y) => window.scrollTo(0, y), start.y + offset);

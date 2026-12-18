@@ -5,7 +5,7 @@ subtitle: "Krachende Kruste, offene Krume und gerade so viel Säure, dass man es
 order: 1
 loaf: { lengthCm: 30, widthCm: 20, sizePlaceholder: true, basket: "gärkorb oval 25 × 15 cm" }  # TODO(valentin): echte Maße
 # Photos: Valentin round 4 (IMG_1209, IMG_1226); rund.jpg stays in src/assets/photos.
-photos: { loaf: /photos/weizenbrot.jpg, crumb: /photos/weizenbrot-krume.jpg }
+photos: { loaf: /photos/weizenbrot.jpg, crumb: /photos/weizenbrot-krume-quadrat.jpg }
 # Round 5: incoming/rezepte-sauerteig.md + incoming/rezept-varianten.md are the
 # source (Valentin lifted the "BR-01 protected" rule). Variant names are working
 # titles (label), easy to rename here; flours = small line under the name.

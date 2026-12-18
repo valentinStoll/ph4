@@ -264,3 +264,17 @@ test.describe('Answer 6. logo emboss', () => {
     expect(navFilter).toBe('none');
   });
 });
+
+test.describe('45. Weizenbrot crumb photo square', () => {
+  test('fills a square frame without paper margins', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name.startsWith('mobile'), 'the crumb photo is desktop only');
+    await open(page, 'rezepte/br-01-weizenbrot/');
+    const frame = page.locator('.recipe-aside__crumb');
+    const img = frame.locator('img');
+    await img.scrollIntoViewIfNeeded();
+    const [frameBox, imgBox] = [(await frame.boundingBox())!, (await img.boundingBox())!];
+    expect(Math.abs(imgBox.width - imgBox.height)).toBeLessThanOrEqual(1);
+    expect(Math.abs(imgBox.width - (frameBox.width - 4))).toBeLessThanOrEqual(1);
+    await expect(img).toHaveCSS('object-fit', 'cover');
+  });
+});

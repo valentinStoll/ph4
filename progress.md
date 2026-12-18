@@ -55,6 +55,7 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 - [x] Answers 3 and 5: no change (blue hover stays, captions stay lowercase).
 - [x] Answer 6: logo variant C (leichte Prägung, two flat drop-shadows) on the home wordmark only; off in forced colours. Other places stay open.
 - [x] 44. Overview layout as incoming/referenz-mehl-brot.html: one card per recipe, stacked full width, rows inside (flour, dotted leader, bread, camera), card radius 20px, padding 8px, row radius = 20 − 8 − 1; side-by-side screenshot with the reference.
+- [x] 45. BR-01 crumb photo cropped square (new file `weizenbrot-krume-quadrat.jpg`, 1150 × 1150 from the 1200 × 1600 shot, original kept); a square crumb gets a square frame and fills it (cover), other crumbs keep the 4:3 frame. Desktop only (the crumb frame is hidden on mobile). Sticky-aside test track lengthened (aside 1071px at 1512).
 
 Assumptions (round 7):
 - 41: CLAUDE.md says "no rounded cards" and base.css "no border-radius"; Valentin now asks explicitly for cards with concentric radii, so his request wins. Only the overview cards and their hover rows are rounded. Card radius 16px (not given), row hover area 8px inside the card frame.
