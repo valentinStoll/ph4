@@ -51,10 +51,11 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 Answers to the round 8 questions: (1) Ciabatta 1× = "2 Ciabatta" is right; the TODO stays until Valentin confirms it while baking. (2) The frame shrinks with the photo, no paper beside it (= block 57). (3) Crop "mittig": Valentin made the photo himself with tools/photo_look.py from b56-crop-mittig.jpg and saved it as src/assets/photos/weizenbrot-krume-quadrat.jpg (committed as is, never to be overwritten); `.venv/` is git-ignored.
 
 - [x] 57. Detail photos fill their frame: a photo always sets the frame to its own ratio (DetailPhoto has no `fit`/contain any more; `ratio` only shapes the placeholder). In the recipe aside the crumb sits in a slot (`.recipe-aside__crumb`, carries data-variant/hidden) that is a size container; in the fitting aside (BR-01, square crumb) the slot takes the height left over and the frame inside is a square as large as that allows plus a 34px caption bar, so photo, frame and "DETAIL | krume · weizenbrot" bar shrink together and share one width. Measured: 1512×982 frame 255px (photo 251), aside 934px; 1280×800 frame 73px (photo 69), aside 752px; 1512×1400 full column. Other recipes' crumbs are 4:3 photos in 4:3 frames (unchanged, already filled). Shots b57-br-01-1512x982, b57-br-01-1280x800.
+- [x] 57, Valentin's correction (same round): crumb photos are always as on the Focaccia page, a 4:3 frame in the full column width with the photo filling it (cover), caption bar as wide. The square BR-01 photo is cut a little at top and bottom. The shrinking frame and the round 7 rule "the BR-01 aside fits 1280×800 / 1512×982" are gone; the sticky aside is taller than those screens again, like the other recipes'. DetailPhoto: `ratio` sets the frame (photo always cover); without it the frame takes the photo's own ratio (starter jar, square).
 
 Assumptions (round 9):
 
-- 57: When the frame is narrower than the whole caption bar (under 210px, i.e. 1280×800), the bar keeps only the black "DETAIL" cell; the alt text names the photo. The photo never drops below 64px (at 1024×768 it would vanish otherwise; the aside may then run past the screen there, which was not required). The shrunk frame sits on the left edge of the column like the boxes above it.
+- 57: (superseded by Valentin's correction) the shrinking frame with a label-only caption bar below 210px.
 
 ## Round 8 (Valentin's blocks 50–56, 2026-12-18)
 

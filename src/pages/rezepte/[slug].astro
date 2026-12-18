@@ -64,17 +64,10 @@ const crumbFrames = (
   photosPerVariant
     ? recipe.variants.map((variant) => ({ variant: variant.id, path: variant.crumbPhoto }))
     : [{ variant: null, path: recipe.photos?.crumb }]
-).map(({ variant, path }) => {
-  const src = path ? resolvePhoto(path) : undefined;
-  // Round 7, block 45: a square crumb photo gets a square frame and fills it
-  // (BR-01, cropped square); other ratios keep the 4:3 frame, shown whole.
-  const square = src !== undefined && src.width === src.height;
-  return { variant, src, square };
-});
-// Round 7 answers: with a square crumb photo every crumb frame of the recipe is
-// square, and the aside must fit a laptop screen (1280×800, 1512×982): the
-// square photo shrinks (stays square) until the sticky aside fits.
-const squareCrumbs = crumbFrames.some((frame) => frame.square);
+).map(({ variant, path }) => ({ variant, src: path ? resolvePhoto(path) : undefined }));
+// Valentin, round 9: every crumb frame is 4:3 in the full column width and the
+// photo fills it (a square photo is cut a little at top and bottom). This
+// replaces the round 7 square frame that shrank to fit a laptop screen.
 const slug = entry.id;
 const defaultVariant = getDefaultVariant(recipe);
 const defaultPlan = recipe.plans[0];
@@ -206,10 +199,7 @@ const pdfLinkData = {
     )}
 
     <div class="recipe-body">
-      <aside
-        class:list={['recipe-aside', squareCrumbs && 'recipe-aside--fit']}
-        aria-label="Stückliste und Schriftfeld"
-      >
+      <aside class="recipe-aside" aria-label="Stückliste und Schriftfeld">
         <PartsList
           variants={recipe.variants}
           activeVariant={defaultVariant.id}
@@ -247,7 +237,7 @@ const pdfLinkData = {
           >
             <DetailPhoto
               src={frame.src}
-              ratio={squareCrumbs ? '1 / 1' : '4 / 3'}
+              ratio="4 / 3"
               pending={photosPending}
               alt={`Anschnitt von ${recipe.title}`}
               caption={`krume · ${recipe.title}`}
@@ -431,63 +421,6 @@ const pdfLinkData = {
     margin-top: 8px;
   }
 
-  /* Round 7 answers and round 9, block 57: an aside with a square crumb photo
-   * fits the screen below its sticky top (24px above, 24px below). The whole
-   * frame gives way: photo, frame and caption bar shrink together and stay
-   * as wide as the square photo, with no paper beside it. The slot is a
-   * size container that takes the height left over (flex basis: a frame as
-   * wide as the column); the frame inside is a square as large as the slot
-   * allows, plus the caption bar of fixed height. */
-  .recipe-aside--fit {
-    --crumb-caption-height: 34px;
-    container-type: inline-size;
-    max-height: calc(100dvh - 48px);
-  }
-
-  .recipe-aside--fit > :global(*) {
-    flex-shrink: 0;
-  }
-
-  .recipe-aside--fit > .recipe-aside__crumb {
-    container-type: size;
-    flex: 0 1 calc(100cqw + var(--crumb-caption-height));
-    /* Never below a 64px photo (below 1280×800 the aside may then run past
-     * the screen, as before round 7). */
-    min-height: calc(64px + 2 * var(--rule) + var(--crumb-caption-height));
-  }
-
-  .recipe-aside--fit :global(.recipe-aside__crumb-photo) {
-    container: crumb-frame / inline-size;
-    width: min(100cqw, 100cqh - var(--crumb-caption-height));
-  }
-
-  /* A frame too narrow for the whole caption bar (1280×800: about 70px)
-   * keeps only the black label cell; the alt text names the photo. */
-  @container crumb-frame (width < 210px) {
-    .recipe-aside--fit :global(.detail-photo__caption) {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .recipe-aside--fit :global(.detail-photo__label) {
-      padding-inline: 6px;
-      border-right: 0;
-    }
-
-    .recipe-aside--fit :global(.detail-photo__text) {
-      display: none;
-    }
-  }
-
-  .recipe-aside--fit :global(.recipe-aside__crumb-photo .detail-photo__caption) {
-    height: var(--crumb-caption-height);
-  }
-
-  .recipe-aside--fit :global(.recipe-aside__crumb-photo .detail-photo__text) {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
   .recipe-pdf__img {
     display: block;
   }
@@ -582,10 +515,6 @@ const pdfLinkData = {
     .recipe-aside {
       position: static;
       gap: 0;
-    }
-
-    .recipe-aside--fit {
-      max-height: none;
     }
 
     .recipe-aside :global(.recipe-aside__title-block) {
