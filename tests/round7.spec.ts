@@ -285,7 +285,8 @@ test.describe('45. Weizenbrot crumb photo square', () => {
         .locator('.recipe-toggles [data-recipe-option="variant"]')
         .filter({ hasText: 'Landbrot' }),
     ).toHaveAttribute('aria-pressed', 'true');
-    const frame = page.locator('.recipe-aside__crumb:visible');
+    // Round 9, block 57: the frame is the figure inside the slot.
+    const frame = page.locator('.recipe-aside__crumb:visible .detail-photo');
     const img = frame.locator('img');
     await img.scrollIntoViewIfNeeded();
     const [frameBox, imgBox] = [(await frame.boundingBox())!, (await img.boundingBox())!];

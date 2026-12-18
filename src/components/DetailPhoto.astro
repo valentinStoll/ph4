@@ -1,7 +1,7 @@
 ---
 /**
  * Framed "detail" photo (SPEC §5, Final-Rezept crumb frame): 2px ink frame on
- * paper, the photo 4:3 (or as given), and a caption bar with a black Display
+ * paper, the photo in its own ratio, and a caption bar with a black Display
  * label cell and a mono caption. Shared by the recipe aside (crumb) and the
  * starter page (starter jar), so the element looks the same everywhere
  * (QA Q8). Without a photo it shows the "foto folgt" placeholder.
@@ -17,13 +17,12 @@ interface Props extends Omit<HTMLAttributes<'figure'>, 'class'> {
   alt: string;
   caption: string;
   label?: string;
-  /** Aspect ratio of the frame, e.g. "4 / 3" (default) or "1 / 1". */
-  ratio?: string;
   /**
-   * Round 6, block 40: "contain" shows the whole photo inside the frame (paper
-   * around it) when its own ratio differs; "cover" (default) fills the frame.
+   * Aspect ratio of the placeholder frame when there is no photo, e.g. "4 / 3"
+   * (default) or "1 / 1". Round 9, block 57: a photo always sets the frame to
+   * its own ratio and fills it; no paper beside the picture.
    */
-  fit?: 'cover' | 'contain';
+  ratio?: string;
   sizes?: string;
   /** Round 7, block 47: the photo will be replaced; shows a small "foto folgt" tag. */
   pending?: boolean;
@@ -35,20 +34,15 @@ const {
   alt,
   caption,
   label = 'detail',
-  ratio = '4 / 3',
-  fit = 'cover',
+  ratio: placeholderRatio = '4 / 3',
   pending = false,
   sizes = '(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), 380px',
   class: extraClass,
   ...figureAttributes
 } = Astro.props;
-const [ratioWidth, ratioHeight] = ratio.split('/').map((part) => Number(part.trim()));
+const ratio = src ? `${src.width} / ${src.height}` : placeholderRatio;
 const width = 400;
-// Contain: the image keeps its own ratio, the frame keeps `ratio`.
-const height =
-  fit === 'contain' && src
-    ? Math.round((width * src.height) / src.width)
-    : Math.round((width * ratioHeight) / ratioWidth);
+const height = src ? Math.round((width * src.height) / src.width) : undefined;
 ---
 
 <figure
@@ -67,7 +61,7 @@ const height =
       alt={alt}
       loading="lazy"
       decoding="async"
-      class:list={['detail-photo__img', fit === 'contain' && 'detail-photo__img--contain']}
+      class="detail-photo__img"
     />
   ) : (
     <PhotoPlaceholder class="detail-photo__img" />
@@ -94,10 +88,6 @@ const height =
     height: auto;
     aspect-ratio: var(--detail-ratio);
     object-fit: cover;
-  }
-
-  .detail-photo :global(.detail-photo__img--contain) {
-    object-fit: contain;
   }
 
   /* The figure frame already draws the edge; no inner border (B-099). */
