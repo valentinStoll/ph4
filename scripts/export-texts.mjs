@@ -106,8 +106,8 @@ row('Fußzeile · Link 2 · Footer.astro', 'github', F);
 row('Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro', 'foto folgt', F);
 row('Mehle · Mühlen-Video, Platzhalter ohne Datei · OriginVideo.astro', 'video folgt', F);
 row(
-  'Rezept · Link rechtsbündig unter dem letzten Mehl-Kasten · RecipeToggles.astro',
-  'welches mehl ergibt welches brot? →',
+  'Rezept · Handschrift-Notiz mit Pfeil an den Mehl-Kästen, Link zur Übersicht · RecipeToggles.astro',
+  'welches mehl was ergibt? hier lang',
   F,
 );
 row(

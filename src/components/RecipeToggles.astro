@@ -11,7 +11,19 @@
  *
  * Round 9, block 58: the plan toggle moved into the Arbeitsplan heading row
  * (PlanToggle, with the round 8 plan notes).
+ *
+ * Round 10, block 63: the way to "Welches Mehl ergibt welches Brot?" is a
+ * handwritten note with a short curved arrow at the Mehl boxes, the whole
+ * note one link. Beside the last box group (arrow left, tip at its middle
+ * height, block 25) when the row has room for it; under the boxes (arrow up,
+ * tip at their middle) in narrow windows, on phones and without JS. One link
+ * with both drawings; the script shows the one that fits.
  */
+import MarginNote from './MarginNote.astro';
+
+/** Valentin's wording (round 10, block 63). */
+const OVERVIEW_NOTE = 'welches mehl was ergibt? hier lang';
+
 interface ToggleOption {
   id: string;
   label: string;
@@ -99,10 +111,25 @@ const hasVariantToggle = variants.length > 1;
             </button>
           ))}
         </div>
-        {/* Round 9, block 59: right under the last box, right-aligned. */}
         {groupIndex === groups.length - 1 && hasVariantToggle && overviewHref && (
-          <a class="recipe-toggles__overview" href={overviewHref}>
-            welches mehl ergibt welches brot? <span aria-hidden="true">→</span>
+          <a class="recipe-toggles__overview" href={overviewHref} data-overview-note>
+            <MarginNote
+              arrowDirection="left"
+              size={14}
+              arrowWidth={40}
+              class="recipe-toggles__overview-note recipe-toggles__overview-note--side"
+            >
+              {OVERVIEW_NOTE}
+            </MarginNote>
+            <MarginNote
+              arrowDirection="up"
+              size={14}
+              arrowWidth={26}
+              tipAt="50%"
+              class="recipe-toggles__overview-note recipe-toggles__overview-note--under"
+            >
+              {OVERVIEW_NOTE}
+            </MarginNote>
           </a>
         )}
       </div>
@@ -114,10 +141,10 @@ const hasVariantToggle = variants.length > 1;
   .recipe-toggles {
     display: flex;
     flex-wrap: wrap;
-    /* Top: the last group is taller by the link row; the boxes stay level. */
+    /* Top: the last group may be taller by the note row; the boxes stay level. */
     align-items: flex-start;
     gap: 18px 40px;
-    /* Round 6, block 38: 12px under the last line (the overview link). */
+    /* Round 6, block 38: 12px under the last line. */
     padding: 18px 0 12px;
     border-top: var(--rule) solid var(--ink);
     border-bottom: var(--rule) solid var(--ink);
@@ -127,8 +154,8 @@ const hasVariantToggle = variants.length > 1;
     display: none;
   }
 
-  /* Label left of the segments; the overview link (last group only) in a
-   * second row under the segments. */
+  /* Label left of the segments; the overview note (last group only) under
+   * the segments, or in a third column beside them. */
   .recipe-toggles__group {
     display: grid;
     grid-template-columns: auto auto;
@@ -192,23 +219,39 @@ const hasVariantToggle = variants.length > 1;
     white-space: normal;
   }
 
-  /* Round 9, block 59: in the toggles' row, right-aligned under the last
-   * box, small in the style of the labels, muted, underlined only on hover.
-   * The same on every recipe page. */
+  /* Round 10, block 63: the overview note. Under the segments by default,
+   * as wide as they are, so the up arrow's tip (50%) is at their middle. */
   .recipe-toggles__overview {
+    display: block;
     grid-column: 2;
-    justify-self: end;
-    margin-top: 6px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.6;
-    /* Muted, but AA on concrete (--muted alone: 3.2:1 on its darkest spot;
-     * this mix 4.75:1). */
-    color: color-mix(in srgb, var(--ink) 45%, var(--muted));
+    margin-top: 2px;
+    color: var(--pencil);
     text-decoration: none;
   }
 
-  .recipe-toggles__overview:hover {
+  .recipe-toggles__overview--side {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
+  }
+
+  .recipe-toggles__group:has(.recipe-toggles__overview--side) {
+    grid-template-columns: auto auto auto;
+  }
+
+  .recipe-toggles__overview :global(.recipe-toggles__overview-note--side),
+  .recipe-toggles__overview--side :global(.recipe-toggles__overview-note--under) {
+    display: none;
+  }
+
+  .recipe-toggles__overview--side :global(.recipe-toggles__overview-note--side) {
+    display: flex;
+    /* Short lines beside the boxes. */
+    max-width: 22ch;
+  }
+
+  .recipe-toggles__overview:hover :global(.margin-note__text) {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -267,9 +310,41 @@ const hasVariantToggle = variants.length > 1;
     }
 
     .recipe-toggles__overview {
-      display: block;
-      margin-top: 8px;
-      text-align: right;
+      margin-top: 4px;
     }
   }
 </style>
+
+<script>
+  import { onEachPageLoad } from '../lib/pageInit';
+
+  // Round 10, block 63: the note beside the boxes when that fits in the row
+  // (no wrap, inside the toggles), else under them; always under on phones.
+  const phone = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)');
+
+  onEachPageLoad('[data-overview-note]', (link) => {
+    const toggles = link.closest<HTMLElement>('.recipe-toggles')!;
+    const group = link.closest<HTMLElement>('.recipe-toggles__group')!;
+    const firstGroup = toggles.querySelector<HTMLElement>('.recipe-toggles__group')!;
+
+    const place = () => {
+      link.classList.remove('recipe-toggles__overview--side');
+      if (phone.matches || toggles.hidden) return;
+      link.classList.add('recipe-toggles__overview--side');
+      const note = link.querySelector('.recipe-toggles__overview-note--side')!;
+      const fits =
+        group.offsetTop === firstGroup.offsetTop &&
+        note.getBoundingClientRect().right <= toggles.getBoundingClientRect().right + 0.5;
+      if (!fits) link.classList.remove('recipe-toggles__overview--side');
+    };
+
+    const observer = new ResizeObserver(place);
+    observer.observe(toggles);
+    document.fonts.ready.then(place);
+    phone.addEventListener('change', place);
+    return () => {
+      observer.disconnect();
+      phone.removeEventListener('change', place);
+    };
+  });
+</script>

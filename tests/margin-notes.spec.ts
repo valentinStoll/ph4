@@ -102,6 +102,13 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
           } else if (note.closest('[data-starter-section]')) {
             label = 'section';
             block = note.closest('[data-starter-section]')!.querySelector('[data-starter-text]')!;
+          } else if (note.closest('[data-overview-note]')) {
+            // Round 10, block 63: the way to the flour overview, at the last
+            // box group (a box, not a text: measured by its edges below).
+            label = 'flour-link';
+            block = note
+              .closest('.recipe-toggles__group')!
+              .querySelector('.recipe-toggles__segments')!;
           } else if (note.closest('.home-wordmark-row')) {
             label = 'wordmark';
             block = document.querySelector('.home-wordmark')!;
@@ -117,7 +124,10 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
           const range = document.createRange();
           range.selectNodeContents(block);
           const lines = [...range.getClientRects()].filter((r) => r.width > 0);
-          const right = Math.max(...lines.map((r) => r.right)) + window.scrollX;
+          const right =
+            label === 'flour-link'
+              ? rect.x + rect.width
+              : Math.max(...lines.map((r) => r.right)) + window.scrollX;
           const side = note.dataset.direction === 'left';
           const zone = side
             ? {
@@ -215,7 +225,8 @@ test('recipe page: work plan notes point at their step', async ({ page }, testIn
     readFileSync('src/content/recipes/br-01-weizenbrot.md', 'utf8').split(/^---$/m)[1],
   );
   const count = data.plans[0].steps.filter((step: { note?: string }) => step.note).length;
-  await checkNotes(page, testInfo, Array<string>(count).fill('step'), 'recipe');
+  // Round 10, block 63: first the note at the Mehl boxes.
+  await checkNotes(page, testInfo, ['flour-link', ...Array<string>(count).fill('step')], 'recipe');
 });
 
 // Round 5, block 25: notes and arrows never overlap anything: no text line

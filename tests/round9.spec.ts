@@ -13,49 +13,7 @@ const isMobile = (name: string) => name.startsWith('mobile');
 
 // 57: replaced by round 10, block 62 (tests/round10.spec.ts).
 
-test.describe('59. overview link on the recipe page', () => {
-  for (const slug of [
-    'br-01-weizenbrot',
-    'br-02-vollkornbrot',
-    'br-03-roggenmischbrot',
-    'br-05-sauerteig-toast',
-  ]) {
-    test(`${slug}: right under the last box, small, muted, underline on hover`, async ({
-      page,
-    }, testInfo) => {
-      await open(page, `rezepte/${slug}/`);
-      const link = page.locator('.recipe-toggles__overview');
-      await expect(link).toHaveText('welches mehl ergibt welches brot? →');
-      await expect(link).toHaveAttribute('href', /#mehl-uebersicht$/);
-      const place = await link.evaluate((el) => {
-        const boxes = [...document.querySelectorAll('.recipe-toggles__segments')];
-        const last = boxes[boxes.length - 1].getBoundingClientRect();
-        const box = el.getBoundingClientRect();
-        const style = getComputedStyle(el);
-        return {
-          right: box.right - last.right,
-          below: box.top - last.bottom,
-          font: style.fontFamily,
-          size: style.fontSize,
-          color: style.color,
-          decoration: style.textDecorationLine,
-        };
-      });
-      expect(Math.abs(place.right)).toBeLessThan(1);
-      expect(place.below).toBeGreaterThanOrEqual(0);
-      expect(place.below).toBeLessThanOrEqual(10);
-      expect(place.font).toMatch(/mono/i);
-      expect(place.size).toBe('11px');
-      // Muted: lighter than the ink of the labels (AA is checked in accessibility.spec).
-      expect(place.color).not.toBe('rgb(17, 17, 17)');
-      expect(place.decoration).toBe('none');
-      if (!isMobile(testInfo.project.name)) {
-        await link.hover();
-        await expect(link).toHaveCSS('text-decoration-line', 'underline');
-      }
-    });
-  }
-});
+// 59: replaced by round 10, block 63 (tests/round10.spec.ts).
 
 test.describe('60. photo symbol after the bread names', () => {
   test('accent photo symbol after every name; hover on it shows the photo; none on touch', async ({

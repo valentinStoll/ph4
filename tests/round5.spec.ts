@@ -971,13 +971,7 @@ test.describe('37. amount labels', () => {
 });
 
 test.describe('38. flour overview link in the same place', () => {
-  // Round 9, block 59: new place, right under the last box (tests/round9.spec.ts).
-  test('the link text stays', async ({ page }) => {
-    await open(page, 'rezepte/br-01-weizenbrot/');
-    await expect(page.locator('.recipe-toggles__overview')).toHaveText(
-      'welches mehl ergibt welches brot? →',
-    );
-  });
+  // Round 10, block 63: a handwritten note at the boxes (tests/round10.spec.ts).
 });
 
 test.describe('39. starter page', () => {
