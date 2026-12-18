@@ -345,13 +345,39 @@ test.describe('47. photos per variant', () => {
     await expect(heroPlaceholder(page)).toHaveText('foto folgt');
   });
 
-  test('toast keeps its photos with a visible "foto folgt" tag', async ({ page }, testInfo) => {
+  // Round 12 (Valentin's answer): the toast photos show Buttertoast only; the
+  // other variants show "foto folgt" (as BR-01/BR-02), and no caption ever
+  // labels another variant's photo.
+  test('toast: Buttertoast has the photos, the others "foto folgt"', async ({ page }, testInfo) => {
+    const desktop = !testInfo.project.name.startsWith('mobile');
     await open(page, 'rezepte/br-05-sauerteig-toast/');
+    const buttons = page.locator('.recipe-toggles [data-recipe-option="variant"]');
+    await expect(buttons.filter({ hasText: 'Buttertoast' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
     await expect(heroImage(page)).toHaveCount(1);
-    await expect(page.locator('.recipe-hero__pending')).toBeVisible();
-    await expect(page.locator('.recipe-hero__pending')).toHaveText('foto folgt');
-    if (!testInfo.project.name.startsWith('mobile'))
-      await expect(crumb(page).locator('.photo-pending-tag')).toBeVisible();
+    await expect(heroImage(page)).toHaveAttribute('alt', 'Sauerteig-Toast, Buttertoast');
+    await expect(page.locator('.recipe-hero__pending')).toHaveCount(0);
+    if (desktop) {
+      await expect(crumb(page).locator('img')).toHaveCount(1);
+      await expect(crumb(page).locator('.photo-pending-tag')).toHaveCount(0);
+      await expect(crumb(page).locator('.detail-photo__caption')).toHaveText(
+        /krume vom buttertoast$/,
+      );
+    }
+    for (const name of ['Dinkelvollkorn', 'Weizenvollkorn']) {
+      await buttons.filter({ hasText: name }).click();
+      await expect(heroPlaceholder(page)).toHaveText('foto folgt');
+      await expect(heroImage(page)).toHaveCount(0);
+      if (desktop) {
+        await expect(crumb(page).locator('img')).toHaveCount(0);
+        await expect(crumb(page).locator('.photo-placeholder')).toHaveCount(1);
+        await expect(crumb(page).locator('.detail-photo__caption')).toHaveText(
+          new RegExp(`krume vom ${name.toLowerCase()}$`),
+        );
+      }
+    }
   });
 
   test('placeholder: calm area in 4:3 with handwriting', async ({ page }) => {

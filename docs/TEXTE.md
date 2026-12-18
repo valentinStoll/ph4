@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1437 Texte**, davon **416 fertig**, **999 Entwurf**, **22 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1439 Texte**, davon **418 fertig**, **999 Entwurf**, **22 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -963,7 +963,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 
 Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
-143 Texte: 22 fertig, 118 Entwurf, 3 TODO(valentin).
+145 Texte: 24 fertig, 118 Entwurf, 3 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -975,8 +975,9 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Hero · Untertitel · br-05-sauerteig-toast.md › subtitle | Duftet schon im Ofen nach Butter. Goldbraun, fluffig und so, wie Toast eigentlich schmecken sollte. | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-05-sauerteig-toast.md › plans.tag.duration | ca. 12 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-05-sauerteig-toast.md › plans.nacht.duration | ca. 28 h | Entwurf |
-| Hero · Foto, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast | fertig |
-| Hero · Hinweis am Foto (wird ersetzt) · rezepte/[slug].astro | foto folgt | fertig |
+| Hero · Foto, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast, Buttertoast | fertig |
+| Hero · „Dinkelvollkorn“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Hero · „Weizenvollkorn“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · Maßlinie · br-05-sauerteig-toast.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast, TODO(valentin): maße | TODO(valentin) |
 | Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[0].label, flours | Buttertoast / T65/T55/550 S-Fit | Entwurf |
@@ -1023,8 +1024,9 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-05-sauerteig-toast.md › plans.nacht.label | Über Nacht | fertig |
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-05-sauerteig-toast.md › plans.nacht.duration | ca. 28 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
-| Krume · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Sauerteig-Toast | fertig |
-| Krume · Hinweis am Foto (wird ersetzt) · DetailPhoto.astro | foto folgt | fertig |
+| Krume · „Buttertoast“ · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Sauerteig-Toast | fertig |
+| Krume · „Dinkelvollkorn“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Krume · „Weizenvollkorn“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Krume · „Buttertoast“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom buttertoast | fertig |
 | Krume · „Dinkelvollkorn“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom dinkelvollkorn | fertig |
 | Krume · „Weizenvollkorn“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom weizenvollkorn | fertig |

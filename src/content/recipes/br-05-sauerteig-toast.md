@@ -12,6 +12,10 @@ variants:
   # Round 6, block 35: one light flour entry; round 7, block 41: written "T65/T55/550 S-Fit"; amounts confirmed round 7 (550 S-Fit water)
   - id: standard
     label: Buttertoast
+    # Round 12 (Valentin): the toast photos show Buttertoast; the other
+    # variants show "foto folgt" (as block 47).
+    photo: /photos/toast.jpg
+    crumbPhoto: /photos/toastscheibe.jpg
     note: "Hier wird geknetet, nicht gefaltet. Die Butter erst einkneten, wenn der Teig schon glatt ist."
     flours: "T65/T55/550 S-Fit"
     taste: "Der Klassiker. Weich, fluffig und goldbraun aus der Form."
