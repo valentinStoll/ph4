@@ -570,3 +570,55 @@ test.describe('13. starter tag in the Stückliste', () => {
     expect(layout.lines).toBe(1);
   });
 });
+
+test.describe('14. Saatenbrot seed crust', () => {
+  const SEED_STEP =
+    'Den geformten Teigling oben kurz anfeuchten, in eine Schüssel mit Leinsamen drücken und mit der Saatenseite nach unten in den Gärkorb legen.';
+
+  test('the seed step follows shaping in both plans', ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
+    const source = readFileSync('src/content/recipes/br-04-saatenbrot.md', 'utf8');
+    const front = YAML.parse(source.split('---')[1]);
+    for (const plan of front.plans) {
+      const texts: string[] = plan.steps.map((step: { text: string }) => step.text);
+      const seed = texts.indexOf(SEED_STEP);
+      expect(seed, plan.id).toBeGreaterThan(0);
+      expect(texts[seed - 1], plan.id).toMatch(/straff formen/);
+    }
+  });
+
+  test('"1 Handvoll Leinsamen für die Kruste" is not scaled', async ({ page }, testInfo) => {
+    await open(page, 'rezepte/br-04-saatenbrot/');
+    const mobile = testInfo.project.name.startsWith('mobile');
+    if (mobile) await page.locator('.parts-bar').tap();
+    const scope = mobile ? '#parts-sheet' : '.recipe-aside';
+    const row = page
+      .locator(`${scope} .parts-list__table:not([hidden]) tr`)
+      .filter({ hasText: 'Leinsamen für die Kruste' });
+    await expect(row.locator('.parts-list__amount')).toHaveText('1 Handvoll');
+    await page.locator(`${scope} [data-scale-toggle]`).click();
+    await page.locator(`${scope} [data-recipe-option="factor"][data-value="2"]`).click();
+    await expect(
+      page
+        .locator(`${scope} .parts-list__table:not([hidden]) tr`)
+        .filter({ hasText: 'Wasser' })
+        .first()
+        .locator('.parts-list__amount'),
+    ).toHaveText('770 g');
+    await expect(row.locator('.parts-list__amount')).toHaveText('1 Handvoll');
+  });
+
+  test('PDF sheets keep "1 Handvoll" at every size', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'runs once');
+    for (const sheet of [
+      'br-04-saatenbrot',
+      'br-04-saatenbrot-nacht-2x',
+      'br-04-saatenbrot-tag-0-5x',
+    ]) {
+      await open(page, `pdf/${sheet}/`);
+      await expect(
+        page.locator('.parts__row').filter({ hasText: 'Leinsamen für die Kruste' }),
+      ).toContainText('1 Handvoll');
+    }
+  });
+});

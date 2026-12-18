@@ -77,7 +77,7 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [x] 11. Recipe subtitles (final, also meta description): Valentin's eight sentences verbatim; the page already used the subtitle as meta and og description.
 - [x] 12. Meta descriptions home + starter (site.ts › META_DESCRIPTIONS; the starter subtitle on the page is unchanged).
 - [x] 13. Starter row tag "ST-00 →" in every Stückliste (PartsList, also in the mobile sheet; link box 44px tall on touch, tag moves whole to the next line when the cell is narrow)
-- [ ] 14. Saatenbrot seed crust step + "1 Handvoll · Leinsamen für die Kruste" (not scaled)
+- [x] 14. Saatenbrot seed crust step + "1 Handvoll · Leinsamen für die Kruste" (not scaled)
 - [ ] 15. PDF: short lines (Stückliste, steps per daypart, one tip), nothing cut; sentence next to the preview unchanged
 - [ ] 16. Variant names (correction, the working titles are replaced): Weizenbrot Pain de Campagne · Weißbrot · Landbrot; Vollkornbrot Hell · Dunkel (Basis axis); Roggenmischbrot Mischbrot · Bauernbrot. Everywhere (buttons, overview, PDF).
 - [ ] 17. Starter times everywhere exactly 1:1:1 → 3–6 h, 1:3:3 → 8–12 h, 1:5:5 → 10–16 h; once in FAQ and Merkhilfe "im Sommer schneller, im Winter langsamer"; grep for other time values, list in REPORT.md.
@@ -86,6 +86,8 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [ ] 20. Legal: no Impressum; short /datenschutz page linked in the footer (GitHub Pages hosting with IP logs, no cookies, no tracking, local fonts; Verantwortlich Valentin Stoll, e-mail TODO(valentin)).
 
 Assumptions (round 5):
+- Block 14: the shaping step used to end "mit der Naht nach oben in den bemehlten Gärkorb legen"; with the new seed step after it that would put the loaf in the basket twice, so the shaping step now ends at "Dann straff formen." and the bowl hint stays there ("Statt Gärkorb geht auch eine Schüssel mit Tuch, …"). Its 40 min are split 35 + 5 min (the seed step). The old seed-crust margin note is gone (it is now the step).
+- Block 14: to keep the overnight sheets on one A4 page two BR-04 sheet lines are shorter: "abgedeckt in kühlschrank" and "oben anfeuchten, in leinsamen, saatenseite unten in gärkorb". The Handvoll row is an ingredient with `fixed: true`; page and PDF never scale it.
 - Block 13: the starter row is found by the ingredient name "Starter"; the code ST-00 is fixed in PartsList. The PDF Stückliste has no tag (paper, no link). Hover fills the tag ink like a stamp.
 - Block 11: the BR-08 subtitle runs to three lines in the 1512 hero (the hero reserves two); left as is, nothing below overlaps.
 - Block 10: nine recipe-only questions moved into the general FAQ (Teig & Gare, Backen & Aufbewahren, Mehl), each marked draft in a comment with its source recipe; colons in three answers rewritten as commas or periods. The recipe FAQ placeholders ("TODO(valentin)" questions) were dropped, not moved.

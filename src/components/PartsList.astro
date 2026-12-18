@@ -157,8 +157,8 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
                 <td class="parts-list__pos">{position(index)}</td>
                 <td
                   class="parts-list__amount"
-                  data-amount={ingredient.amount}
-                  data-unit={ingredient.unit}
+                  data-amount={ingredient.fixed ? undefined : ingredient.amount}
+                  data-unit={ingredient.fixed ? undefined : ingredient.unit}
                 >
                   {formatAmount(ingredient.amount, ingredient.unit)}
                 </td>

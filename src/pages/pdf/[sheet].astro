@@ -126,7 +126,9 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
               <span class="parts__name">{ingredient.name}</span>
               <span class="parts__amount">
                 {formatAmount(
-                  scaleAmount(ingredient.amount, ingredient.unit, factor),
+                  ingredient.fixed
+                    ? ingredient.amount
+                    : scaleAmount(ingredient.amount, ingredient.unit, factor),
                   ingredient.unit,
                 )}
               </span>

@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1503 Texte**, davon **349 fertig**, **1115 Entwurf**, **39 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1508 Texte**, davon **349 fertig**, **1120 Entwurf**, **39 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -768,7 +768,7 @@ Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entw
 
 Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-04-saatenbrot.md.
 
-124 Texte: 17 fertig, 105 Entwurf, 2 TODO(valentin).
+127 Texte: 17 fertig, 108 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -795,6 +795,7 @@ Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf�
 | Stückliste · Pos. 06 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[5] | 30 g / Leinsamen (Quellstück) | Entwurf |
 | Stückliste · Pos. 07 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[6] | 60 g / Wasser, kochend (Quellstück) | Entwurf |
 | Stückliste · Pos. 08 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[7] | 20 g / Hanfsamen | Entwurf |
+| Stückliste · Pos. 09 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[8] | 1 Handvoll / Leinsamen für die Kruste | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-04-saatenbrot.md › loaf.basket | gärkorb oval 30 cm | Entwurf |
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-04-saatenbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-04-saatenbrot.md › plans.nacht.duration | ca. 25 h | Entwurf |
@@ -822,17 +823,18 @@ Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf�
 | Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-04-saatenbrot.md › plans.nacht.steps[6].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +30–40 % Volumen. Ab dem Starter gerechnet sind das etwa 5–6 h. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[6].duration | 4–5 h | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 080 · br-04-saatenbrot.md › plans.nacht.steps[7].phase | Abends | Entwurf |
-| Arbeitsplan „Über Nacht“ · 080 · Arbeitsgang · br-04-saatenbrot.md › plans.nacht.steps[7].text | Vorformen und 20 min offen ruhen lassen. Dann straff formen und mit der Naht nach oben in den bemehlten Gärkorb legen. Eine Schüssel mit Tuch geht auch, sie sollte aber höchstens zu zwei Dritteln voll sein. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 080 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[7].duration | 40 min | Entwurf |
-| Arbeitsplan „Über Nacht“ · 080 · Randnotiz · br-04-saatenbrot.md › plans.nacht.steps[7].note | für eine saatenkruste rolle ich den teigling oben kurz über ein feuchtes tuch und drücke ihn in leinsamen. die saatenseite kommt nach unten in den gärkorb. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang · br-04-saatenbrot.md › plans.nacht.steps[8].text | Abgedeckt in den Kühlschrank. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 090 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[8].duration | 12–14 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · Phase ab 100 · br-04-saatenbrot.md › plans.nacht.steps[9].phase | Tag 2 | Entwurf |
-| Arbeitsplan „Über Nacht“ · 100 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-04-saatenbrot.md › plans.nacht.steps[9].text | Topf 50 min bei 250 °C vorheizen. Den Teig direkt aus dem Kühlschrank stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 100 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[9].duration | 1,5 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 100 · Randnotiz · br-04-saatenbrot.md › plans.nacht.steps[9].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 110 · Arbeitsgang · br-04-saatenbrot.md › plans.nacht.steps[10].text | Mindestens 2 h auf dem Gitter auskühlen lassen. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 110 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[10].duration | 2 h | Entwurf |
+| Arbeitsplan „Über Nacht“ · 080 · Arbeitsgang · br-04-saatenbrot.md › plans.nacht.steps[7].text | Vorformen und 20 min offen ruhen lassen. Dann straff formen. Statt Gärkorb geht auch eine Schüssel mit Tuch, sie sollte aber höchstens zu zwei Dritteln voll sein. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 080 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[7].duration | 35 min | Entwurf |
+| Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang · br-04-saatenbrot.md › plans.nacht.steps[8].text | Den geformten Teigling oben kurz anfeuchten, in eine Schüssel mit Leinsamen drücken und mit der Saatenseite nach unten in den Gärkorb legen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 090 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[8].duration | 5 min | Entwurf |
+| Arbeitsplan „Über Nacht“ · 100 · Arbeitsgang · br-04-saatenbrot.md › plans.nacht.steps[9].text | Abgedeckt in den Kühlschrank. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 100 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[9].duration | 12–14 h | Entwurf |
+| Arbeitsplan „Über Nacht“ · Phase ab 110 · br-04-saatenbrot.md › plans.nacht.steps[10].phase | Tag 2 | Entwurf |
+| Arbeitsplan „Über Nacht“ · 110 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-04-saatenbrot.md › plans.nacht.steps[10].text | Topf 50 min bei 250 °C vorheizen. Den Teig direkt aus dem Kühlschrank stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 110 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[10].duration | 1,5 h | Entwurf |
+| Arbeitsplan „Über Nacht“ · 110 · Randnotiz · br-04-saatenbrot.md › plans.nacht.steps[10].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 120 · Arbeitsgang · br-04-saatenbrot.md › plans.nacht.steps[11].text | Mindestens 2 h auf dem Gitter auskühlen lassen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 120 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[11].duration | 2 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 010 · br-04-saatenbrot.md › plans.tag.steps[0].phase | Morgens | Entwurf |
 | Arbeitsplan „An einem Tag“ · 010 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[0].text | Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 010 · Dauer · br-04-saatenbrot.md › plans.tag.steps[0].duration | 3–4 h | Entwurf |
@@ -849,19 +851,20 @@ Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf�
 | Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[5].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +30–40 % Volumen. Ab dem Starter gerechnet sind das etwa 5–6 h. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Dauer · br-04-saatenbrot.md › plans.tag.steps[5].duration | 4–5 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 070 · br-04-saatenbrot.md › plans.tag.steps[6].phase | Abends | Entwurf |
-| Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[6].text | Vorformen und 20 min offen ruhen lassen. Dann straff formen und mit der Naht nach oben in den bemehlten Gärkorb legen. Eine Schüssel mit Tuch geht auch, sie sollte aber höchstens zu zwei Dritteln voll sein. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 070 · Dauer · br-04-saatenbrot.md › plans.tag.steps[6].duration | 40 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 070 · Randnotiz · br-04-saatenbrot.md › plans.tag.steps[6].note | für eine saatenkruste rolle ich den teigling oben kurz über ein feuchtes tuch und drücke ihn in leinsamen. die saatenseite kommt nach unten in den gärkorb. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 080 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[7].text | Stückgare im Gärkorb bei Raumtemperatur. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 080 · Dauer · br-04-saatenbrot.md › plans.tag.steps[7].duration | 1–1,5 h | Entwurf |
-| Arbeitsplan „An einem Tag“ · 080 · Randnotiz · br-04-saatenbrot.md › plans.tag.steps[7].note | die letzten 20–30 min stelle ich den gärkorb in den kühlschrank. dann lässt er sich leichter einschneiden. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 090 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[8].text | Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare). | Entwurf |
-| Arbeitsplan „An einem Tag“ · 090 · Dauer · br-04-saatenbrot.md › plans.tag.steps[8].duration | 50 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 100 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-04-saatenbrot.md › plans.tag.steps[9].text | Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 100 · Dauer · br-04-saatenbrot.md › plans.tag.steps[9].duration | 45–50 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 100 · Randnotiz · br-04-saatenbrot.md › plans.tag.steps[9].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 110 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[10].text | Mindestens 2 h auf dem Gitter auskühlen lassen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 110 · Dauer · br-04-saatenbrot.md › plans.tag.steps[10].duration | 2 h | Entwurf |
+| Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[6].text | Vorformen und 20 min offen ruhen lassen. Dann straff formen. Statt Gärkorb geht auch eine Schüssel mit Tuch, sie sollte aber höchstens zu zwei Dritteln voll sein. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 070 · Dauer · br-04-saatenbrot.md › plans.tag.steps[6].duration | 35 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 080 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[7].text | Den geformten Teigling oben kurz anfeuchten, in eine Schüssel mit Leinsamen drücken und mit der Saatenseite nach unten in den Gärkorb legen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 080 · Dauer · br-04-saatenbrot.md › plans.tag.steps[7].duration | 5 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 090 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[8].text | Stückgare im Gärkorb bei Raumtemperatur. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 090 · Dauer · br-04-saatenbrot.md › plans.tag.steps[8].duration | 1–1,5 h | Entwurf |
+| Arbeitsplan „An einem Tag“ · 090 · Randnotiz · br-04-saatenbrot.md › plans.tag.steps[8].note | die letzten 20–30 min stelle ich den gärkorb in den kühlschrank. dann lässt er sich leichter einschneiden. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 100 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[9].text | Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare). | Entwurf |
+| Arbeitsplan „An einem Tag“ · 100 · Dauer · br-04-saatenbrot.md › plans.tag.steps[9].duration | 50 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 110 · Arbeitsgang (Backschritt, bekommt bei anderer Menge den Zusatz aus „Überall“) · br-04-saatenbrot.md › plans.tag.steps[10].text | Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 110 · Dauer · br-04-saatenbrot.md › plans.tag.steps[10].duration | 45–50 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 110 · Randnotiz · br-04-saatenbrot.md › plans.tag.steps[10].note | fertig? laib umdrehen und auf den boden klopfen: klingt hohl. farbe nur grob (nicht zu dunkel), sicher geht das thermometer, vor allem bei großen laiben. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 120 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[11].text | Mindestens 2 h auf dem Gitter auskühlen lassen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 120 · Dauer · br-04-saatenbrot.md › plans.tag.steps[11].duration | 2 h | Entwurf |
 | Zeitplan „Über Nacht“ · Tagesnamen unter der Leiste (aus dem Start vorabend 21:00) · br-04-saatenbrot.md › plans.nacht.schedule.start | vorabend / tag 1 / tag 2 | fertig |
 | Zeitplan „Über Nacht“ · Abschnitt 1 (Name / Dauer) · br-04-saatenbrot.md › plans.nacht.schedule.segments[0] | starter / über nacht | Entwurf |
 | Zeitplan „Über Nacht“ · Abschnitt 2 (Name / Dauer) · br-04-saatenbrot.md › plans.nacht.schedule.segments[1] | starter / 3–4 h | Entwurf |
@@ -1384,7 +1387,7 @@ Seite /rezepte/br-08-baguette/ (noch nicht veröffentlicht, Marke „entwurf“)
 
 Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind automatisch gekürzte Arbeitsgänge (Text bis zum ersten Komma, ein wichtiger Wert, Dauer). Wer eine Zeile ändern will, ändert den Arbeitsgang auf der Rezeptseite. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.
 
-208 Texte: 23 fertig, 176 Entwurf, 9 TODO(valentin).
+210 Texte: 23 fertig, 178 Entwurf, 9 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1480,6 +1483,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 06 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Leinsamen (Quellstück) / 30 g | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 07 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Wasser, kochend (Quellstück) / 60 g | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 08 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Hanfsamen / 20 g | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 09 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Leinsamen für die Kruste / 1 Handvoll | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-04-saatenbrot.md | 1 laib · gärkorb oval 30 cm / über nacht · ca. 25 h | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-04-saatenbrot.md | vorabend | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-04-saatenbrot.md | starter raus, füttern · 5 min | Entwurf |
@@ -1493,11 +1497,12 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-04-saatenbrot.md | nachmittags | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-04-saatenbrot.md | stockgare, 3–4× falten alle 30 min, bis +30–40 % (5–6 h ab starter) · 4–5 h | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-04-saatenbrot.md | abends | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-04-saatenbrot.md | vorformen, 20 min ruhen, straff formen, naht oben in den gärkorb (max. 2/3 voll) · 40 min | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-04-saatenbrot.md | abgedeckt in den kühlschrank · 12–14 h | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 10 · pdf/[sheet].astro aus br-04-saatenbrot.md | tag 2 | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-04-saatenbrot.md | topf 50 min auf 250 °C · kalt stürzen, 1 cm einschneiden · 20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 11 (aus Arbeitsgang 110) · pdf/[sheet].astro aus br-04-saatenbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-04-saatenbrot.md | vorformen, 20 min ruhen, straff formen · 35 min | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-04-saatenbrot.md | oben anfeuchten, in leinsamen, saatenseite unten in gärkorb · 5 min | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-04-saatenbrot.md | abgedeckt in kühlschrank · 12–14 h | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 11 · pdf/[sheet].astro aus br-04-saatenbrot.md | tag 2 | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 11 (aus Arbeitsgang 110) · pdf/[sheet].astro aus br-04-saatenbrot.md | topf 50 min auf 250 °C · kalt stürzen, 1 cm einschneiden · 20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 12 (aus Arbeitsgang 120) · pdf/[sheet].astro aus br-04-saatenbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-04-saatenbrot.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-04-saatenbrot.md | – Valentin, 12/26 | fertig |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Code / Titel · pdf/[sheet].astro aus br-05-sauerteig-toast.md | BR-05 / Sauerteig-Toast | fertig |
