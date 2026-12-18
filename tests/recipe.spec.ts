@@ -19,8 +19,6 @@ interface Ingredient {
   amount: number;
   unit: string;
   name: string;
-  /** Round 6, block 35: the Stückliste adds "TODO(valentin): menge". */
-  unconfirmed?: boolean;
 }
 
 /** Ingredients per variant id, read from the recipe frontmatter (flow-map lines). */
@@ -281,13 +279,7 @@ test('BR-05: flour toggle swaps the parts list and keeps the scale factor', asyn
   expect(await visibleAmounts(page)).toEqual(wholegrain.map((i) => expectedAmount(i, 1.5)));
   // Round 5, block 13: the starter row also carries the "ST-00 →" tag.
   await expect(partsRows(page).locator('.parts-list__name')).toHaveText(
-    wholegrain.map((i) =>
-      i.name === 'Starter'
-        ? /^Starter\s*ST-00\s*→$/
-        : i.unconfirmed
-          ? `${i.name}TODO(valentin): menge`
-          : i.name,
-    ),
+    wholegrain.map((i) => (i.name === 'Starter' ? /^Starter\s*ST-00\s*→$/ : i.name)),
   );
 
   await page.getByRole('button', { name: /^Hell/ }).click();

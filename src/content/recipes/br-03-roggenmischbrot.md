@@ -14,10 +14,10 @@ variants:
     flours: "T65/T55/550 S-Fit + Roggenvollkorn"
     note: "Geht auch mit 230 g Weizenmehl T65 und 230 g Weizenmehl T55, gleiche Wassermenge."
     ingredients:  # Variante 7
-      # Round 6, block 35: T65, T55 and 550 S-Fit count as one light flour; TODO(valentin): Mengen bestätigen
-      - { amount: 460, unit: g, name: "Weizenmehl T65/T55/550 S-Fit", unconfirmed: true }
+      # Round 6, block 35: T65, T55 and 550 S-Fit count as one light flour; amounts confirmed round 7 (550 S-Fit water)
+      - { amount: 460, unit: g, name: "Weizenmehl T65/T55/550 S-Fit" }
       - { amount: 115, unit: g, name: Roggenvollkornmehl }
-      - { amount: 390, unit: g, name: Wasser, unconfirmed: true }
+      - { amount: 390, unit: g, name: Wasser }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
   - id: herzhaft

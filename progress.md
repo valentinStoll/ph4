@@ -49,6 +49,8 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 ## Round 7 (Valentin's blocks 41–43 and his answers to the round 6 questions, 2026-12-18)
 
 - [x] 41. Home order Mehle → "Welches Mehl ergibt welches Brot?" → FAQ; overview as menu cards (accent heading, flour · dotted leader · accent bread name · camera icon, italic serif description, hover row background), stacked on mobile; Valentin's texts verbatim; light flours "T65/T55/550 S-Fit" everywhere; no "noch nicht gebacken"; toast base "Buttertoast".
+- [x] Answer 1: `tested` removed from schema and all recipe files ("noch nicht gebacken" gone from data and pages).
+- [x] Answer 2: merged light flours keep their amounts (the 550 S-Fit water: BR-02 note "gleiche Wassermenge", BR-03 390 g was the S-Fit value, BR-05 had no separate S-Fit value); `unconfirmed` and "TODO(valentin): menge" removed.
 
 Assumptions (round 7):
 - 41: CLAUDE.md says "no rounded cards" and base.css "no border-radius"; Valentin now asks explicitly for cards with concentric radii, so his request wins. Only the overview cards and their hover rows are rounded. Card radius 16px (not given), row hover area 8px inside the card frame.
@@ -616,12 +618,7 @@ BUGS.md B-065…B-075. Order: R0 restore work-plan margin notes (removed in 1abc
 
 ## Questions for Valentin
 
-- Round 6, block 34: the toast "Hell" (T55) is now "noch nicht gebacken" by the rule "all variants with T65 or T55", although it was the base you baked. Keep or remove?
-- Round 6, block 35: confirm the amounts (mainly water / Haferdrink) for the merged light flours; until then "TODO(valentin): menge" (table in REPORT.md).
-- Round 6, block 30: the camera icon had no blue hover; both it and the nav "pH4" now turn accent on hover. Is that what you meant?
-- Round 6, block 37: should the factor buttons ("0,5×" …) carry the names too, or only the Stückliste head?
-- Round 6, block 39: the jar caption shows lowercase like every photo caption; keep or set it with capitals as an exception?
-- Round 6, block 31: which logo lift (B soft shadow, C emboss, D paper edge, or none), and at which of the three other places?
+- Answered round 7 (removed from this list): toast tag, light-flour amounts, blue hover (keep), factor buttons (keep, basket line changes), jar caption (lowercase stays), logo lift (C on the logo only; other places later).
 - Round 6, urgent fix: please restart `npm run dev` (it runs since 2026-12-17 and may still hold the old flags).
 
 - PDF (B-092): the `pdf` lines are my hand-shortened drafts of your step texts (nothing dropped, see Assumptions batch J); please check or rewrite them. The sheet tip must now be one line (about 26 characters after "tipp: "), and none of your notes or FAQ answers is that short, so every sheet shows "TODO(valentin): ein kurzer Tipp". Write a short note (e.g. the mockup had "salz geht auch erst beim 1. falten"), or should there be a separate field for the sheet tip?

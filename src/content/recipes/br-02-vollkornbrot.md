@@ -50,11 +50,11 @@ variants:
     axes: { basis: mild, vollkorn: weizen-dinkel }
     note: "10 g weniger Wasser als die Basis, weil T65 und T55 weniger binden als 1050. Weiterhin nur 3 sanfte Faltrunden wegen des Dinkels. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge."
     ingredients:  # Variante 4
-      # Round 6, block 35: one light flour row (was 175 g T65 + 110 g T55); TODO(valentin): Mengen bestätigen
-      - { amount: 285, unit: g, name: "Weizenmehl T65/T55/550 S-Fit", unconfirmed: true }
+      # Round 6, block 35: one light flour row (was 175 g T65 + 110 g T55); amounts confirmed round 7
+      - { amount: 285, unit: g, name: "Weizenmehl T65/T55/550 S-Fit" }
       - { amount: 160, unit: g, name: Weizenvollkornmehl }
       - { amount: 130, unit: g, name: Dinkelvollkornmehl }
-      - { amount: 390, unit: g, name: Wasser, unconfirmed: true }
+      - { amount: 390, unit: g, name: Wasser }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
   - id: mild-weizen
@@ -64,10 +64,10 @@ variants:
     axes: { basis: mild, vollkorn: weizen }
     note: "3–4 normale Faltrunden, ohne Dinkel reißt der Teig weniger. Stockgare und Backzeit wie die Basis. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge."
     ingredients:  # Variante 3
-      # Round 6, block 35: one light flour row (was 175 g T65 + 110 g T55); TODO(valentin): Mengen bestätigen
-      - { amount: 285, unit: g, name: "Weizenmehl T65/T55/550 S-Fit", unconfirmed: true }
+      # Round 6, block 35: one light flour row (was 175 g T65 + 110 g T55); amounts confirmed round 7
+      - { amount: 285, unit: g, name: "Weizenmehl T65/T55/550 S-Fit" }
       - { amount: 290, unit: g, name: Weizenvollkornmehl }
-      - { amount: 395, unit: g, name: Wasser, unconfirmed: true }
+      - { amount: 395, unit: g, name: Wasser }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
 # Round 6, block 33: Valentin recommends this plan (it is also the default).

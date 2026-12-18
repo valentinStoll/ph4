@@ -9,16 +9,16 @@ photos: { loaf: /photos/toast.jpg, crumb: /photos/toastscheibe.jpg }
 # Round 5: Buttertoast (was "Hell") · Dinkelvollkorn · Weizenvollkorn
 # (incoming/rezepte-sauerteig.md).
 variants:
-  # Round 6, block 35: one light flour entry; round 7, block 41: written "T65/T55/550 S-Fit"; TODO(valentin): Mengen bestätigen
+  # Round 6, block 35: one light flour entry; round 7, block 41: written "T65/T55/550 S-Fit"; amounts confirmed round 7 (550 S-Fit water)
   - id: standard
     label: Buttertoast
     flours: "T65/T55/550 S-Fit"
     taste: "Der Klassiker. Weich, fluffig und goldbraun aus der Form."
     ingredients:  # Kochstück-Version
-      - { amount: 25, unit: g, name: "Weizenmehl T65/T55/550 S-Fit (Kochstück)", unconfirmed: true }
+      - { amount: 25, unit: g, name: "Weizenmehl T65/T55/550 S-Fit (Kochstück)" }
       - { amount: 125, unit: g, name: "Haferdrink (Kochstück)" }
-      - { amount: 415, unit: g, name: "Weizenmehl T65/T55/550 S-Fit", unconfirmed: true }
-      - { amount: 125, unit: g, name: Haferdrink, unconfirmed: true }
+      - { amount: 415, unit: g, name: "Weizenmehl T65/T55/550 S-Fit" }
+      - { amount: 125, unit: g, name: Haferdrink }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 15, unit: g, name: Zucker }
       - { amount: 9, unit: g, name: Salz }
@@ -29,11 +29,11 @@ variants:
     flours: "T65/T55/550 S-Fit + Dinkelvollkorn"
     note: "Nur 6–8 min kneten. Die Stockgare ist kürzer, eher 2,5–3,5 h."
     ingredients:  # 30 % Dinkelvollkorn
-      - { amount: 25, unit: g, name: "Weizenmehl T65/T55/550 S-Fit (Kochstück)", unconfirmed: true }
+      - { amount: 25, unit: g, name: "Weizenmehl T65/T55/550 S-Fit (Kochstück)" }
       - { amount: 125, unit: g, name: "Haferdrink (Kochstück)" }
-      - { amount: 265, unit: g, name: "Weizenmehl T65/T55/550 S-Fit", unconfirmed: true }
+      - { amount: 265, unit: g, name: "Weizenmehl T65/T55/550 S-Fit" }
       - { amount: 150, unit: g, name: Dinkelvollkornmehl }
-      - { amount: 140, unit: g, name: Haferdrink, unconfirmed: true }
+      - { amount: 140, unit: g, name: Haferdrink }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 15, unit: g, name: Zucker }
       - { amount: 9, unit: g, name: Salz }
@@ -44,11 +44,11 @@ variants:
     flours: "T65/T55/550 S-Fit + Weizenvollkorn"
     note: "Gleiche Mengen wie mit Dinkelvollkorn, aber normal 10 min kneten."
     ingredients:  # "Mit Weizenvollkorn gleiche Mengen, normal 10 Min kneten."
-      - { amount: 25, unit: g, name: "Weizenmehl T65/T55/550 S-Fit (Kochstück)", unconfirmed: true }
+      - { amount: 25, unit: g, name: "Weizenmehl T65/T55/550 S-Fit (Kochstück)" }
       - { amount: 125, unit: g, name: "Haferdrink (Kochstück)" }
-      - { amount: 265, unit: g, name: "Weizenmehl T65/T55/550 S-Fit", unconfirmed: true }
+      - { amount: 265, unit: g, name: "Weizenmehl T65/T55/550 S-Fit" }
       - { amount: 150, unit: g, name: Weizenvollkornmehl }
-      - { amount: 140, unit: g, name: Haferdrink, unconfirmed: true }
+      - { amount: 140, unit: g, name: Haferdrink }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 15, unit: g, name: Zucker }
       - { amount: 9, unit: g, name: Salz }

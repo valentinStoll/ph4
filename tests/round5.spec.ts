@@ -966,7 +966,7 @@ test.describe('35. light flours as one entry', () => {
   const lightRow = (page: Page) =>
     page.locator('.recipe-aside .parts-list__table:not([hidden]) .parts-list__name').first();
 
-  test('BR-02 Hell, BR-03 Mischbrot and BR-05 list one light flour with a TODO', async ({
+  test('BR-02 Hell, BR-03 Mischbrot and BR-05 list one light flour, amounts confirmed', async ({
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name.startsWith('mobile'), 'the aside list is desktop only');
@@ -975,9 +975,8 @@ test.describe('35. light flours as one entry', () => {
       page.locator('.recipe-toggles [data-axis="basis"][data-value="mild"]'),
     ).toContainText('T65/T55/550 S-Fit');
     await page.locator('.recipe-toggles [data-axis="basis"][data-value="mild"]').click();
-    await expect(lightRow(page)).toHaveText(
-      /^Weizenmehl T65\/T55\/550 S-Fit\s*TODO\(valentin\): menge$/,
-    );
+    // Valentin's answer (round 7): amounts confirmed, no TODO marker.
+    await expect(lightRow(page)).toHaveText('Weizenmehl T65/T55/550 S-Fit');
     await page.locator('.recipe-toggles [data-axis="basis"][data-value="herzhaft"]').click();
     await expect(lightRow(page)).toHaveText('Weizenmehl 1050');
 
@@ -990,6 +989,7 @@ test.describe('35. light flours as one entry', () => {
       .allTextContents();
     expect(names.filter((name) => name.includes('T65/T55/550 S-Fit'))).toHaveLength(2);
     expect(names.join(' ')).not.toMatch(/Weizenmehl T55\b/);
+    await expect(page.locator('main')).not.toContainText('TODO(valentin): menge');
   });
 });
 
