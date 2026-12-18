@@ -106,6 +106,9 @@ const groups = recipes
 </section>
 
 <style>
+  /* Round 5, block 23: readable sheet, same values as FlourTable.astro.
+   * Rows separated by thin concrete rules, 14px row padding, 17px text
+   * (16px on mobile), mono for flour names and labels. */
   .flour-overview {
     padding-bottom: var(--space-2xl);
     scroll-margin-top: var(--space-l);
@@ -117,7 +120,7 @@ const groups = recipes
 
   /* Black header bar, like the Stückliste head. */
   .flour-overview__head {
-    padding: 12px;
+    padding: 12px 16px;
     background: var(--ink);
     color: var(--paper);
   }
@@ -136,21 +139,22 @@ const groups = recipes
   }
 
   .flour-overview__columns th {
-    padding: 10px 12px 6px;
+    padding: 14px 16px 8px;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 400;
+    color: var(--muted);
     text-align: left;
     text-transform: lowercase;
     white-space: nowrap;
   }
 
-  /* Recipe row: mono code and title with an ink rule above (the only rules). */
+  /* Recipe row: mono code and title with an ink rule above. */
   .flour-overview__group-row th {
-    padding: 14px 12px 4px;
+    padding: 26px 16px 8px;
     border-top: var(--rule) solid var(--ink);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 400;
     text-align: left;
     text-transform: lowercase;
@@ -167,15 +171,20 @@ const groups = recipes
   }
 
   .flour-overview__row > * {
-    padding: 8px 12px;
-    font-size: 15px;
-    line-height: 1.4;
+    padding: 14px 16px;
+    border-top: var(--rule-thin) solid var(--concrete);
+    font-size: 17px;
+    line-height: 1.5;
     text-align: left;
     vertical-align: baseline;
   }
 
+  .flour-overview__group-row + .flour-overview__row > * {
+    border-top: 0;
+  }
+
   .flour-overview__group .flour-overview__row:last-child > * {
-    padding-bottom: 16px;
+    padding-bottom: 22px;
   }
 
   .flour-overview__variant {
@@ -188,19 +197,23 @@ const groups = recipes
   }
 
   .flour-overview__flours {
-    width: 26%;
+    width: 28%;
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .flour-overview__base {
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 14px;
     color: var(--muted);
   }
 
-  /* 390: stacked rows, no sideways scrolling. */
+  /* 390: stacked rows, labels above the values, no sideways scrolling. */
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .flour-overview__head {
+      padding: 12px;
+    }
+
     .flour-overview__title {
       font-size: 24px;
     }
@@ -212,37 +225,56 @@ const groups = recipes
     .flour-overview__table,
     .flour-overview__group,
     .flour-overview__group-row,
-    .flour-overview__group-row th {
+    .flour-overview__group-row th,
+    .flour-overview__row {
       display: block;
     }
 
+    .flour-overview__group-row th {
+      padding: 22px 12px 6px;
+    }
+
     .flour-overview__row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 4px;
-      padding: 8px 12px 10px;
+      margin: 0 12px;
+      padding: 14px 0 16px;
+      border-top: var(--rule-thin) solid var(--concrete);
+    }
+
+    .flour-overview__group-row + .flour-overview__row {
+      border-top: 0;
+      padding-top: 6px;
     }
 
     .flour-overview__row > *,
     .flour-overview__group .flour-overview__row:last-child > * {
+      display: block;
       width: auto;
       padding: 0;
+      border-top: 0;
+      font-size: 16px;
+    }
+
+    .flour-overview__variant {
+      font-size: 17px;
+    }
+
+    .flour-overview__flours {
       font-size: 14px;
     }
 
     .flour-overview__flours,
     .flour-overview__taste {
-      display: grid;
-      grid-template-columns: 80px minmax(0, 1fr);
-      gap: 8px;
+      margin-top: 10px;
     }
 
     .flour-overview__flours::before,
     .flour-overview__taste::before {
       content: attr(data-label);
+      display: block;
+      margin-bottom: 2px;
       font-family: var(--font-mono);
-      font-size: 10px;
-      line-height: 1.9;
+      font-size: 11px;
+      line-height: 1.4;
       color: var(--muted);
     }
   }

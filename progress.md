@@ -86,13 +86,15 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [x] 20. Legal: no Impressum; short /datenschutz page linked in the footer (GitHub Pages hosting with IP logs, no cookies, no tracking, local fonts; Verantwortlich Valentin Stoll, e-mail TODO(valentin)).
 - [x] 21. Home intro, Valentin's wording exactly ("pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. …").
 - [x] 22. Flours as their own home section directly above the FAQ, grouped by brand (video linked once per brand).
-- [ ] 23. Readable tables (flour table and "Welches Mehl ergibt welches Brot?"): clear rows, spacing, calm type; stacked rows on mobile.
+- [x] 23. Readable tables (flour table and "Welches Mehl ergibt welches Brot?"): clear rows, spacing, calm type; stacked rows on mobile.
 - [ ] 24. List in REPORT.md every FAQ entry not from Valentin's own answers (doc "pH4 Texte"); do not delete.
 - [ ] 25. Margin-note arrows on all pages: point at the middle of the meant line/paragraph, never overlap, slight variation; starter jar note "im winter eher 4–6 h" right of its text; one screenshot per note.
 - [ ] 26. Merkhilfe: times only once, in the right column (values as in 17).
 - [ ] 27. "Über pH4": text untouched (Valentin edits it himself).
 
 Assumptions (round 5):
+
+- Block 23: both tables keep the Stückliste look (black head bar, millimetre paper, ink rule above each brand/recipe). New: thin concrete rules between rows (token --rule-thin, colour --concrete), 14px row padding, 17px text, column labels 11px muted mono. At 390 every row is a stacked block: name on top, then each value with a small label above it, a thin rule between blocks. No new colours or fonts.
 
 - Block 22: the section heading is "Mehle" (the old table title), in the black head bar like "Welches Mehl ergibt welches Brot?"; the intro sentence sits on the sheet under the bar, the three rules stay below it. Brands in the order of the list: Molen de Windotter, Heimatsmühle, S-Fit, Luna e Terra (Demeter). S-Fit is its own brand as in the list, although the old data named Heimatsmühle as its origin. The mill video sits once in the Windotter brand row; the other brands have no video. Rows that said "wie oben" now repeat the text they referred to. The FAQ entry "Welche Mehle verwende ich?" is gone (its whole answer was the table).
 - Block 20: /impressum/ is gone (page, footer link, sitemap, text export); the footer shows datenschutz and github. /datenschutz/ keeps its three headed sections (Verantwortlich, Hosting, Cookies, Tracking und Schriften), each two whole sentences; the e-mail address is "TODO(valentin): E-Mail-Adresse". Meta description "Wie pH4 mit deinen Daten umgeht." Not a legal review: Valentin should have the text checked before going live.
