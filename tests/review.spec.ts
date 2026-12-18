@@ -133,3 +133,19 @@ test.describe('P-10: home fold rows at least 44px tall on the phone', () => {
     }
   });
 });
+
+test.describe('P-11: toggle labels at 10px on the phone', () => {
+  test('BR-02 "basis", "vollkorn" and "plan"', async ({ page }, testInfo) => {
+    test.skip(!isMobile(testInfo.project.name), 'phone only');
+    await openRecipe(page, BR02);
+    const sizes = await page
+      .locator('.recipe-toggles__label, .plan-toggle__label')
+      .evaluateAll((labels) =>
+        labels
+          .filter((label) => label.getClientRects().length > 0)
+          .map((label) => [label.textContent?.trim(), getComputedStyle(label).fontSize]),
+      );
+    expect(sizes.map(([text]) => text)).toEqual(['basis', 'vollkorn', 'plan']);
+    for (const [, size] of sizes) expect(size).toBe('10px');
+  });
+});
