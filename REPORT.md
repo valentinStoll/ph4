@@ -1,6 +1,87 @@
 # pH4: Bericht für Valentin
 
-Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. Runde 6 und Runde 5 stehen direkt hier unten; die Abschnitte 1 bis 14 beschreiben den Stand vom 2026-12-16 (Impressum und Rezept-FAQ gibt es inzwischen nicht mehr).
+Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. Runde 7, Runde 6 und Runde 5 stehen direkt hier unten; die Abschnitte 1 bis 14 beschreiben den Stand vom 2026-12-16 (Impressum und Rezept-FAQ gibt es inzwischen nicht mehr).
+
+## Runde 7 (Blöcke 41 bis 49 und deine Antworten)
+
+Stand: 2026-12-18. Ein Commit pro Block auf `build/overnight`, nichts deployt, nichts gepusht. Screenshots in `.shots/final/` (nicht im Repo), jeweils bei 1512 und 390 px Breite, wo nichts anderes steht.
+
+### Was sich geändert hat, pro Block
+
+- **41, Startseite und Übersicht** (`b41-overview-*`): Die Reihenfolge ist jetzt Mehle, dann „Welches Mehl ergibt welches Brot?“, dann FAQ. Beide Abschnitte klappen auf wie „Was ich gelernt habe“. „T65/T55/550 S-Fit“ steht überall mit Schrägstrichen. „noch nicht gebacken“ ist aus den Daten und von allen Seiten verschwunden. Toast „Hell“ heißt überall „Buttertoast“, auch im PDF. Deine Texte stehen wörtlich drin.
+- **44, Übersicht wie die Referenz** (`b44-overview-*`, Vergleich `b44-overview-vs-reference-*`): Eine Karte pro Rezept, die Karten untereinander in voller Breite, darin die Zeilen. Es gibt kein Raster mehr. Farben und Schriften kommen von der Seite. Die Referenz ist auf 760 px begrenzt; die Seite nutzt die volle Breite, wie du es wolltest. Auf dem Handy stehen Mehl und Brot untereinander, ohne Punktlinie. Für die kursive Beschreibung kam „Source Serif 4“ (über @fontsource, lokal) dazu.
+- **45, Krumenfoto Weizenbrot** (`b45-crumb-before-*`, `b45-crumb-after-*`, nebeneinander `b45-crumb-before-after-1512`): Quadratischer Ausschnitt ohne Papierrand, Laib und Krume sind beide zu sehen. Das Original bleibt im Repo. Auf dem Handy ist das Krumenfoto ausgeblendet, darum gibt es die Bilder in 1512 und 1280.
+- **46 und 48, Mühlen-Video** (`b46-mill-video-*`): Groß rechts neben Molen de Windotter, auf dem Handy darunter. Es gibt kein Popup mehr. Das Video ist stumm, läuft in Schleife und inline. Es lädt erst kurz bevor es ins Bild kommt und hält an, wenn es weg ist. Bei „Bewegung reduzieren“ bleibt das Standbild stehen, ein Klick spielt es einmal ab. Nur MP4, WebM ist überall entfernt. Das Krumen-Video (IMG_1234) ist mit Komponente und Testseite entfernt. `public/media/` ist eingecheckt und steht nicht in `.gitignore`. Das Standbild (`muehle-windotter-poster.jpg`) habe ich aus einem Frame deines Videos gezogen.
+- **47, Fotos pro Variante** (`b47-br01-pain-de-campagne-*`, `b47-br01-landbrot-*`, `b47-toast-*`): Laib- und Krumenfoto wechseln mit der Variante. Fehlt ein Foto, steht eine ruhige Fläche im Seitenformat mit handgeschriebenem „foto folgt“ da, kein kaputtes Bild. Das Kamera-Icon in der Übersicht gibt es nur bei Landbrot und Dunkel · Weizen + Dinkel. Liste unten.
+- **49, Mehle als Karten** (`b49-mehle-*`): Eine Karte pro Marke mit deinen Zeilen, wörtlich. Rechts steht nur Eiweiß, Ballaststoffe sind weg. Nachtrag: Deine Eiweißwerte für Luna e Terra sind drin (Weizenmehl 10,6 g, Weizenvollkorn 10,6 g, Dinkelvollkorn 14,2 g, Roggenvollkorn 9,5 g). Jetzt hat jedes Mehl einen Wert und eine Punktlinie. Die Regel „ohne Wert“ ist aus Daten, Komponente und Tests entfernt, und `protein` ist in den Mehl-Daten Pflicht. Das Video steht in der Windotter-Karte.
+- **42, konzentrische Radien** (`b42-card-row-hover-1512`, `b42-card-390`): Die drei Regeln stehen als CSS-Variablen in `src/styles/radii.css` (Klasse `concentric`). Liste unten.
+- **43, Vollkorn-Varianten** (`b43-before-*`, `b43-after-*`, dazu 784 und 1024/1280): Ab 816 px stand schon vorher alles in einer Reihe. Zwischen etwa 768 und 816 px brachen die Gruppen um, und die Kästen begannen versetzt, weil „basis“ und „vollkorn“ unterschiedlich breit sind. Jetzt haben die Beschriftungen eine gemeinsame Breite. Hell | Dunkel steht genau über Weizen | Weizen + Dinkel (`b43-before-784` gegen `b43-after-784`). Auf dem Handy war es schon so gruppiert.
+
+### Deine Antworten aus Runde 6
+
+1. „noch nicht gebacken“ ist komplett raus, aus Daten, Seiten, PDF und Tests.
+2. Die zusammengelegten hellen Mehle nutzen die bisherige Wassermenge von 550 S-Fit. Gleiche Werte sind geblieben, „TODO(valentin): menge“ ist weg.
+3. Der blaue Hover bleibt.
+4. Die Faktor-Knöpfe bleiben. Die Gärkorb-Zeile lautet je Faktor: 1× „gärkorb oval 25 × 15 cm“, 0,5× „kleinerer gärkorb“, 1,5× „größerer gärkorb“, 2× „2 gärkörbe“ (`a4-basket-1x-*`, `a4-basket-2x-*`).
+5. Die Bildunterschrift bleibt klein geschrieben.
+6. Logo-Variante C (leichte Prägung) gibt es nur am Logo (`a6-logo-*`).
+
+### „oval 30 cm“ ersetzt (Antwort 4)
+
+| Datei | Vorher | Nachher |
+| --- | --- | --- |
+| `src/content/recipes/br-01` bis `br-04` (basket) | gärkorb oval 30 cm | gärkorb oval 25 × 15 cm |
+| `content/recipes/br-01`, `br-02` (Vorlagen) | gärkorb oval 30 cm | gärkorb oval 25 × 15 cm |
+| `docs/SPEC.md` (Beispiel und Fußzeile) | oval 30 cm | oval 25 × 15 cm |
+| `src/components/PartsList.astro` (Kommentar) | oval 30 cm | oval 25 × 15 cm |
+
+Nicht geändert: die freigegebenen Mockups in `reference/` und der Verlauf in `progress.md`. `docs/TEXTE.md` ist neu erzeugt.
+
+### Radien vorher und nachher (Block 42)
+
+Eigene Grundradien: Karte 20 px, Zeile 12 px, gerahmtes Medium 0.
+
+| Stelle | Vorher | Nachher |
+| --- | --- | --- |
+| Übersichtskarte | 16 px fest | 20 px (`--radius-card`) |
+| Übersicht, Zeile beim Hover | 8 px fest, dann 11 px gerechnet | 11 px über `concentric` (20 − 8 − 1) |
+| Mehle-Karte, Zeile | 11 px gerechnet | 11 px über `concentric` |
+| Mühlen-Video, Rahmen in der Karte | 0 | 7 px Desktop, 0 Handy (Regel 2: zu klein, also eigener Radius 0) |
+| Mühlen-Video, Bild im Rahmen | 0 | 1 px Desktop, 0 Handy |
+| Alles andere (Varianten-Knöpfe, Fotorahmen, Kamera-Popup, Akkordeons, Menü, PDF-Vorschau, Rezeptzeilen) | 0 | 0, unverändert |
+
+### Wo „foto folgt“ steht (Block 47)
+
+| Rezept | Variante | Fehlt | Anzeige |
+| --- | --- | --- | --- |
+| BR-01 Weizenbrot | Pain de Campagne | Laib + Krume | Platzhalter „foto folgt“ |
+| BR-01 Weizenbrot | Weißbrot | Laib + Krume | Platzhalter „foto folgt“ |
+| BR-02 Vollkornbrot | Dunkel · Weizen | Laib + Krume | Platzhalter „foto folgt“ |
+| BR-02 Vollkornbrot | Hell · Weizen + Dinkel | Laib + Krume | Platzhalter „foto folgt“ |
+| BR-02 Vollkornbrot | Hell · Weizen | Laib + Krume | Platzhalter „foto folgt“ |
+| BR-03 Roggenmischbrot | alle Varianten | Laib + Krume | Platzhalter „foto folgt“ (es gab noch nie ein Foto) |
+| BR-04 Saatenbrot | – | Laib + Krume | Platzhalter „foto folgt“ (es gab noch nie ein Foto) |
+| BR-05 Sauerteig-Toast | alle Varianten | Laib + Krume | jetziges Foto bleibt, mit Hinweis „foto folgt“ |
+| BR-06 Focaccia | – | Laib + Krume | Platzhalter „foto folgt“ (es gab noch nie ein Foto) |
+| BR-07 Ciabatta | – | Laib + Krume | Platzhalter „foto folgt“ (es gab noch nie ein Foto) |
+
+Bei Roggenmischbrot, Saatenbrot, Focaccia und Ciabatta gab es nie ein Foto, also bleibt dort die Fläche. Nur der Toast hatte eins, und das bleibt mit Hinweis.
+
+### Widersprüche, die ich bewusst aufgelöst habe
+
+- CLAUDE.md sagt „keine runden Karten“ und base.css „kein border-radius“. Deine Blöcke 41, 44 und 42 verlangen runde Karten, also gilt hier dein Auftrag. Der Smoke-Test lässt jetzt nur Radien aus Variablen zu.
+- Die Prägung am Logo ist ein `drop-shadow`. Der ist im Test nur für das Logo erlaubt, sonst nirgends.
+- Source Serif 4 ist eine neue Schrift, lokal über @fontsource eingebunden, nur in kursiv 400.
+
+### Fragen an dich (Runde 7)
+
+1. **Eiweiß-Angabe:** Rechts steht überall „… g Eiweiß“. Reicht nur „14,1 g“?
+2. **Weizenbrot beim ersten Aufruf:** Vorausgewählt ist Pain de Campagne, und dafür gibt es noch kein Foto. Darum zeigt das erste Bild „foto folgt“. Soll Landbrot vorausgewählt sein, solange nur dafür Fotos da sind?
+3. **Weizenbrot, Seitenleiste:** Mit dem quadratischen Krumenfoto ist die Seitenleiste neben dem Arbeitsplan auf dem Laptop höher als der Bildschirm. Sie scrollt mit, bis ihr Ende erreicht ist. Ist das so in Ordnung?
+
+### Prüfungen
+
+Nach Block 43: `npm run build` ohne Fehler und ohne „does not fit“, `npm run check` 0 Fehler, 0 Warnungen, 0 Hinweise, `npm run test:content` bestanden, volle Playwright-Suite 2589 bestanden, 0 fehlgeschlagen (807 übersprungen, das sind die Tests, die nur für Desktop oder nur für das Handy gelten). Nach dem Nachtrag zu den Eiweißwerten liefen Build, `check`, `test:content` und die betroffenen Suiten (round7, round5, home, smoke, bugs-k, faq-accordion) noch einmal: 1578 bestanden, 0 fehlgeschlagen.
 
 ## Runde 6 (Blöcke 28 bis 40)
 
