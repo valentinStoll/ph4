@@ -29,7 +29,7 @@ import { PARTS_LIST_MOBILE_MODE, PDF_PREVIEW } from '../../config';
 import DraftTag from '../../components/DraftTag.astro';
 import PhotoPlaceholder from '../../components/PhotoPlaceholder.astro';
 import { pdfPreviewName, pdfSheetName } from '../../lib/pdfAssets';
-import { getVisibleRecipes, type RecipeEntry } from '../../lib/recipes';
+import { getDefaultVariant, getVisibleRecipes, type RecipeEntry } from '../../lib/recipes';
 import { resolvePhoto } from '../../lib/photos';
 import { formatRevisionStamp, recipeRevisionDate } from '../../lib/recipeStand';
 import { formatNumber } from '../../lib/scaling';
@@ -72,7 +72,7 @@ const crumbFrames = (
   return { variant, src, square };
 });
 const slug = entry.id;
-const defaultVariant = recipe.variants[0];
+const defaultVariant = getDefaultVariant(recipe);
 const defaultPlan = recipe.plans[0];
 const stand = formatRevisionStamp(recipeRevisionDate(entry));
 const length = formatNumber(recipe.loaf.lengthCm);
@@ -186,6 +186,7 @@ const pdfLinkData = {
       variantAxes={recipe.variantAxes}
       overviewHref={overviewHref}
       recommendedPlan={recipe.recommendedPlan}
+      defaultVariant={defaultVariant.id}
     />
     {recipe.variants.length > 1 && (
       <div class="recipe-variant-info" data-recipe-controls hidden>

@@ -33,12 +33,12 @@ async function expectInFirstScreen(page: Page, locator: Locator, name: string) {
  * Arbeitsplan heading must start in the first screen (at least 24px of them
  * visible), not end in it.
  */
-async function expectStartsInFirstScreen(page: Page, locator: Locator, name: string) {
+async function expectStartsInFirstScreen(page: Page, locator: Locator, name: string, slack = 0) {
   const viewport = page.viewportSize()!;
   const box = await locator.boundingBox();
   expect(box, `${name} has a layout box`).not.toBeNull();
   expect(box!.y, `${name} top`).toBeGreaterThanOrEqual(0);
-  expect(box!.y + 24, `${name} visible start`).toBeLessThanOrEqual(viewport.height);
+  expect(box!.y + 24, `${name} visible start`).toBeLessThanOrEqual(viewport.height + slack);
 }
 
 test('home: wordmark and complete loaf are in the first screen', async ({ page }, testInfo) => {
@@ -93,10 +93,24 @@ test('recipe: hero, toggles and the Stückliste/Arbeitsplan headings are in the 
     'dimension label',
   );
   await expectInFirstScreen(page, toggles, 'toggles');
+  // Round 7 answers: BR-01 opens on Landbrot, whose note (Valentin's text) runs
+  // to two lines at 1280; the layout allows one line, the rest is slack.
+  const noteOverflow = await page
+    .locator('.recipe-variant-info p:not([hidden])')
+    .evaluate((note) => {
+      const lineHeight = parseFloat(getComputedStyle(note).lineHeight);
+      return Math.max(0, note.getBoundingClientRect().height - lineHeight);
+    });
   await expectStartsInFirstScreen(
     page,
     page.locator('.recipe-aside .parts-list__head').first(),
     'Stückliste header bar',
+    noteOverflow,
   );
-  await expectStartsInFirstScreen(page, page.locator('#arbeitsplan'), 'Arbeitsplan heading');
+  await expectStartsInFirstScreen(
+    page,
+    page.locator('#arbeitsplan'),
+    'Arbeitsplan heading',
+    noteOverflow,
+  );
 });

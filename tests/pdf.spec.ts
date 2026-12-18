@@ -64,7 +64,8 @@ test.describe('PDF files', () => {
       test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
       const { defaultPlan, defaultVariant, variants, plans, factors } = recipeOptions(slug);
       expect(plans[0]).toBe(defaultPlan);
-      expect(variants[0]).toBe(defaultVariant);
+      // Round 7 answers: the default variant may be another than the first (BR-01 Landbrot).
+      expect(variants).toContain(defaultVariant);
       expect(factors).toEqual([0.5, 1, 1.5, 2]);
       const expected = variants.flatMap((variant) =>
         plans.flatMap((plan) =>

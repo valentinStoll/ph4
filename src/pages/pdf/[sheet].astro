@@ -14,7 +14,7 @@ import '../../styles/fonts.css';
 import '../../styles/tokens.css';
 import { SITE_NAME } from '../../config';
 import { BAKE_TIME_HINTS, SITE_NOTES } from '../../content/site';
-import { getVisibleRecipes, type RecipeEntry } from '../../lib/recipes';
+import { getDefaultVariant, getVisibleRecipes, type RecipeEntry } from '../../lib/recipes';
 import { formatRevisionStampShort, recipeRevisionDate } from '../../lib/recipeStand';
 import {
   TIP_PREFIX,
@@ -39,7 +39,7 @@ export const getStaticPaths = (async () => {
   const recipes = await getVisibleRecipes();
   return recipes.flatMap((entry) => {
     const defaultPlanId = entry.data.plans[0].id;
-    const defaultVariantId = entry.data.variants[0].id;
+    const defaultVariantId = getDefaultVariant(entry.data).id;
     return entry.data.variants.flatMap((variant) =>
       entry.data.plans.flatMap((plan) =>
         SCALE_FACTORS.map((factor) => ({

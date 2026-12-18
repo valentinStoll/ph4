@@ -277,11 +277,12 @@ test.describe('45. Weizenbrot crumb photo square', () => {
   test('fills a square frame without paper margins', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name.startsWith('mobile'), 'the crumb photo is desktop only');
     await open(page, 'rezepte/br-01-weizenbrot/');
-    // Round 7, block 47: the photo belongs to Landbrot.
-    await page
-      .locator('.recipe-toggles [data-recipe-option="variant"]')
-      .filter({ hasText: 'Landbrot' })
-      .click();
+    // Round 7, block 47 and answers: the photo belongs to Landbrot, preselected.
+    await expect(
+      page
+        .locator('.recipe-toggles [data-recipe-option="variant"]')
+        .filter({ hasText: 'Landbrot' }),
+    ).toHaveAttribute('aria-pressed', 'true');
     const frame = page.locator('.recipe-aside__crumb:visible');
     const img = frame.locator('img');
     await img.scrollIntoViewIfNeeded();
@@ -338,10 +339,9 @@ test.describe('47. photos per variant', () => {
   test('BR-01: Landbrot has the photos, the others "foto folgt"', async ({ page }, testInfo) => {
     const desktop = !testInfo.project.name.startsWith('mobile');
     await open(page, 'rezepte/br-01-weizenbrot/');
-    await expect(heroPlaceholder(page)).toHaveText('foto folgt');
-    await expect(heroImage(page)).toHaveCount(0);
+    // Round 7 answers: Landbrot (the variant with photos) is preselected.
     const buttons = page.locator('.recipe-toggles [data-recipe-option="variant"]');
-    await buttons.filter({ hasText: 'Landbrot' }).click();
+    await expect(buttons.filter({ hasText: 'Landbrot' })).toHaveAttribute('aria-pressed', 'true');
     await expect(heroImage(page)).toHaveCount(1);
     await expect(heroImage(page)).toHaveAttribute('alt', 'Weizenbrot, Landbrot');
     await expect(heroPlaceholder(page)).toHaveCount(0);
@@ -350,8 +350,11 @@ test.describe('47. photos per variant', () => {
       await expect(crumb(page).locator('.photo-pending-tag')).toHaveCount(0);
     }
     await buttons.filter({ hasText: 'Weißbrot' }).click();
-    await expect(heroPlaceholder(page)).toHaveCount(1);
+    await expect(heroPlaceholder(page)).toHaveText('foto folgt');
+    await expect(heroImage(page)).toHaveCount(0);
     if (desktop) await expect(crumb(page).locator('.photo-placeholder')).toHaveCount(1);
+    await buttons.filter({ hasText: 'Pain de Campagne' }).click();
+    await expect(heroPlaceholder(page)).toHaveText('foto folgt');
   });
 
   test('BR-02: only Dunkel · Weizen + Dinkel has the photos', async ({ page }) => {
@@ -551,5 +554,47 @@ test.describe('43. Vollkorn variant boxes', () => {
     const vollkorn = await firstBox('vollkorn');
     expect(vollkorn.y).toBeGreaterThan(basis.y);
     expect(vollkorn.x).toBe(basis.x);
+  });
+});
+
+test.describe('Answers round 7', () => {
+  test('the variant with photos is preselected (BR-01 Landbrot, BR-02 Dunkel · Weizen + Dinkel)', async ({
+    page,
+  }) => {
+    await open(page, 'rezepte/br-01-weizenbrot/');
+    const variants = page.locator('.recipe-toggles [data-recipe-option="variant"]');
+    // Toggle order stays as listed; only the preselection changes.
+    expect(
+      await variants
+        .locator('.recipe-toggles__name')
+        .evaluateAll((names) => names.map((name) => name.textContent?.trim())),
+    ).toEqual(['Pain de Campagne', 'Weißbrot', 'Landbrot']);
+    await expect(variants.filter({ hasText: 'Landbrot' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('a', { hasText: 'PDF laden' })).toHaveAttribute(
+      'href',
+      /pdf\/br-01-weizenbrot\.pdf$/,
+    );
+    await open(page, 'rezepte/br-02-vollkornbrot/');
+    await expect(
+      page.locator('[data-axis="basis"][aria-pressed="true"] .recipe-toggles__name'),
+    ).toHaveText('Dunkel');
+    await expect(page.locator('[data-axis="vollkorn"][aria-pressed="true"]')).toContainText(
+      'Weizen + Dinkel',
+    );
+  });
+
+  test('basket line at 1× names both baskets and keeps the sizes whole', async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name.startsWith('mobile'),
+      'the parts list is in the sheet on mobile',
+    );
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await open(page, 'rezepte/br-01-weizenbrot/');
+    const basket = page.locator('.recipe-aside [data-basket]');
+    expect(plain(await basket.innerText())).toBe('gärkorb rund ø 22 cm oder oval 25 × 15 cm');
+    expect(await basket.innerText()).toContain('25 × 15 cm');
+    expect(await basket.innerText()).toContain('ø 22 cm');
   });
 });

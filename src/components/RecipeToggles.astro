@@ -34,10 +34,13 @@ interface Props {
   overviewHref?: string;
   /** Plan the recipe recommends (round 6, block 33); its button says so. */
   recommendedPlan?: string;
+  /** Preselected variant (round 7); defaults to the first one. */
+  defaultVariant?: string;
 }
 
 const { variants, plans, variantAxes, overviewHref, recommendedPlan } = Astro.props;
-const defaultAxes = variants[0]?.axes ?? {};
+const defaultVariant = Astro.props.defaultVariant ?? variants[0]?.id;
+const defaultAxes = variants.find((variant) => variant.id === defaultVariant)?.axes ?? {};
 
 type Group = {
   option: 'variant' | 'plan' | 'axis';
@@ -101,7 +104,13 @@ const hasVariantToggle = variants.length > 1;
               data-axis={group.axis}
               data-value={option.id}
               aria-pressed={
-                (group.axis ? defaultAxes[group.axis] === option.id : index === 0)
+                (
+                  group.axis
+                    ? defaultAxes[group.axis] === option.id
+                    : group.option === 'variant'
+                      ? option.id === defaultVariant
+                      : index === 0
+                )
                   ? 'true'
                   : 'false'
               }

@@ -9,6 +9,9 @@ photos: { loaf: /photos/weizenbrot.jpg, crumb: /photos/weizenbrot-krume-quadrat.
 # Round 5: incoming/rezepte-sauerteig.md + incoming/rezept-varianten.md are the
 # source (Valentin lifted the "BR-01 protected" rule). Variant names are working
 # titles (label), easy to rename here; flours = small line under the name.
+# Round 7 answers: Landbrot is preselected while the other variants have no
+# photos; set back to the first variant (remove this line) once they do.
+defaultVariant: herzhaft
 variants:
   - id: malzig
     label: Pain de Campagne

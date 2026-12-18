@@ -33,6 +33,15 @@ function ingredientsByVariant(id: string): Map<string, Ingredient[]> {
   );
 }
 
+/** Ingredients of the preselected variant (`defaultVariant`, else the first). */
+function defaultIngredients(id: string): Ingredient[] {
+  const data = YAML.parse(readFileSync(`${RECIPES_DIR}/${id}.md`, 'utf8').split(/^---$/m)[1]);
+  const variant =
+    data.variants.find((candidate: { id: string }) => candidate.id === data.defaultVariant) ??
+    data.variants[0];
+  return variant.ingredients;
+}
+
 /** Expected display: grams rounded half up, German decimal comma otherwise. */
 function expectedAmount({ amount, unit }: Ingredient, factor: number): string {
   const exact = amount * factor;
@@ -98,14 +107,11 @@ test.describe('BR-01', () => {
       'href',
       `${basePath()}pdf/${BR01}.pdf`,
     );
-    // Round 7, block 47: the BR-01 photos belong to Landbrot; the default
-    // variant (Pain de Campagne) shows the "foto folgt" area.
-    await expect(page.locator('.recipe-hero__photo .photo-placeholder:visible')).toHaveText(
-      'foto folgt',
-    );
+    // Round 7 answers: Landbrot, the variant with photos, is preselected.
+    await expect(page.locator('.recipe-hero__photo .photo-placeholder:visible')).toHaveCount(0);
     await expect(page.locator('img.recipe-hero__img[data-variant="herzhaft"]')).toHaveAttribute(
       'loading',
-      'lazy',
+      'eager',
     );
     await expect(page.locator('.page-hero source[type="image/avif"]')).toHaveCount(1);
     // B-110: BR-01's sizes are placeholders, shown as TODO and not as numbers.
@@ -124,7 +130,7 @@ test.describe('BR-01', () => {
   });
 
   test('parts list, title block and work plan show the content data', async ({ page }) => {
-    const [ingredients] = [...ingredientsByVariant(BR01).values()];
+    const ingredients = defaultIngredients(BR01);
     await expect(partsRows(page)).toHaveCount(ingredients.length);
     expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, 1)));
     await expect(page.locator('.recipe-aside .parts-list__foot')).toContainText(
@@ -169,7 +175,7 @@ test.describe('BR-01', () => {
     await expect(page.locator('[data-schedule][data-plan="nacht"]')).toBeHidden();
     await expect(page.locator('.title-block')).toContainText('ca. 12 h');
     // Amounts do not depend on the plan.
-    const [ingredients] = [...ingredientsByVariant(BR01).values()];
+    const ingredients = defaultIngredients(BR01);
     expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, 1)));
 
     await overnight.click();
@@ -184,7 +190,7 @@ test.describe('BR-01', () => {
     test.skip(testInfo.project.name.startsWith('mobile'), 'desktop and laptop only');
     const url = page.url();
     await markWindow(page);
-    const [ingredients] = [...ingredientsByVariant(BR01).values()];
+    const ingredients = defaultIngredients(BR01);
     const toggle = page.getByRole('button', { name: 'andere menge' });
     await expect(page.locator('.recipe-aside [data-scale-panel]')).toBeHidden();
     await toggle.click();
@@ -225,9 +231,9 @@ test.describe('BR-01', () => {
         basketText,
       );
     }
-    // Spot checks of the half-up rounding: 365 × 0.5 = 182.5 → 183, 285 × 1.5 = 427.5 → 428.
+    // Spot checks of the half-up rounding (Landbrot): 375 × 0.5 = 187.5 → 188, 285 × 1.5 = 427.5 → 428.
     await page.getByRole('button', { name: '0,5×', exact: true }).click();
-    expect(await visibleAmounts(page)).toContain('183 g');
+    expect(await visibleAmounts(page)).toContain('188 g');
     // Small amounts keep half grams: salt 11 g × 0.5 = 5.5 g.
     expect(await visibleAmounts(page)).toContain('5,5 g');
     await page.getByRole('button', { name: '1,5×', exact: true }).click();

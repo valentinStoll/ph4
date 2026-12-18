@@ -18,6 +18,13 @@ export type FlourList = CollectionEntry<'flours'>['data'];
 export type StarterEntry = CollectionEntry<'starter'>;
 export type Starter = StarterEntry['data'];
 
+/** The preselected variant: `defaultVariant` if set, else the first one. */
+export function getDefaultVariant(recipe: Recipe): RecipeVariant {
+  return (
+    recipe.variants.find((variant) => variant.id === recipe.defaultVariant) ?? recipe.variants[0]
+  );
+}
+
 /** All recipes sorted by `order`; fails the build on duplicate codes. */
 export async function getSortedRecipes(): Promise<RecipeEntry[]> {
   const entries = await getCollection('recipes');

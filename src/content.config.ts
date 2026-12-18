@@ -207,13 +207,18 @@ const recipeSchema = z
     // Optional while a recipe has no photos yet (placeholder frames are shown);
     // a published recipe needs them (see refine below).
     photos: z.object({ loaf: photoPathSchema, crumb: photoPathSchema }).optional(),
-    // First variant / plan is the default.
+    // First plan is the default; the first variant too, unless `defaultVariant`
+    // names another one.
     variants: z
       .array(variantSchema)
       .min(1)
       .refine(hasUniqueIds, { message: 'variant ids must be unique' }),
     // Two-row variant toggle (BR-02): every variant names one option per axis.
     variantAxes: z.array(variantAxisSchema).optional(),
+    // Round 7 answers: while photos are missing, the variant that has photos is
+    // preselected (BR-01 Landbrot, BR-02 Dunkel · Weizen + Dinkel). The toggle
+    // order stays as listed. Remove once every variant has its photos.
+    defaultVariant: z.string().min(1).optional(),
     plans: z.array(planSchema).min(1).refine(hasUniqueIds, { message: 'plan ids must be unique' }),
     // Round 6, block 33: the plan the recipe recommends; its toggle button
     // says "empfohlen". Without it no plan is marked (BR-06, BR-07 for now).
@@ -233,6 +238,12 @@ const recipeSchema = z
     (recipe) =>
       !recipe.recommendedPlan || recipe.plans.some((plan) => plan.id === recipe.recommendedPlan),
     { path: ['recommendedPlan'], message: 'recommendedPlan must name one of the plans' },
+  )
+  .refine(
+    (recipe) =>
+      !recipe.defaultVariant ||
+      recipe.variants.some((variant) => variant.id === recipe.defaultVariant),
+    { path: ['defaultVariant'], message: 'defaultVariant must name one of the variants' },
   )
   .refine(
     (recipe) =>
