@@ -118,7 +118,7 @@ test.describe('3. recipes and flour variants', () => {
     );
   });
 
-  test('an untested variant shows its note and the base photo with "foto folgt"', async ({
+  test('a variant without own photo shows its note and the base photo with "foto folgt"', async ({
     page,
   }) => {
     await open(page, 'rezepte/br-01-weizenbrot/');

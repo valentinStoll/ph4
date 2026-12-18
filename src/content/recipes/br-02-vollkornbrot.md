@@ -23,7 +23,6 @@ variants:
     label: Dunkel · Weizen + Dinkel
     flours: "1050 + Weizen- und Dinkelvollkorn"
     taste: "Volles Getreidearoma mit nussiger Dinkelnote."
-    tested: true
     axes: { basis: herzhaft, vollkorn: weizen-dinkel }
     ingredients:  # incoming/rezept-varianten.md Variante 6 (= Basis, gebacken 14.12.)
       - { amount: 285, unit: g, name: Weizenmehl 1050 }
@@ -36,7 +35,6 @@ variants:
     label: Dunkel · Weizen
     taste: "Dunkle Krume und ein kräftiger, weiziger Geschmack."
     flours: "1050 + Weizenvollkorn"
-    tested: true
     axes: { basis: herzhaft, vollkorn: weizen }
     note: "5 g mehr Wasser als die Basis, weil Weizenvollkorn etwas mehr bindet als Dinkelvollkorn. 3–4 normale Faltrunden."
     ingredients:  # Variante 5
@@ -49,7 +47,6 @@ variants:
     label: Hell · Weizen + Dinkel
     taste: "Helle Krume, zartere Kruste und die nussige Note vom Dinkel."
     flours: "T65/T55/550 S-Fit + Weizen- und Dinkelvollkorn"
-    tested: false
     axes: { basis: mild, vollkorn: weizen-dinkel }
     note: "10 g weniger Wasser als die Basis, weil T65 und T55 weniger binden als 1050. Weiterhin nur 3 sanfte Faltrunden wegen des Dinkels. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge."
     ingredients:  # Variante 4
@@ -64,7 +61,6 @@ variants:
     label: Hell · Weizen
     taste: "Helle, lockere Krume. Mild und weizig."
     flours: "T65/T55/550 S-Fit + Weizenvollkorn"
-    tested: false
     axes: { basis: mild, vollkorn: weizen }
     note: "3–4 normale Faltrunden, ohne Dinkel reißt der Teig weniger. Stockgare und Backzeit wie die Basis. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge."
     ingredients:  # Variante 3

@@ -41,8 +41,8 @@ const ingredientSchema = z.object({
 
 // Round 5: flour variants. `label` is the working title (easy to rename in
 // the recipe file), `flours` the small line under it on the toggle button.
-// `tested` is kept as data only (round 7, block 41: the "noch nicht gebacken"
-// tag is no longer shown anywhere); `note` holds the
+// Round 7: no "tested" flag any more (Valentin: "noch nicht gebacken" is
+// gone from the data and the pages); `note` holds the
 // variant's own particulars (from incoming/rezept-varianten.md). `axes` puts
 // the variant on a two-row toggle (recipe `variantAxes`), e.g.
 // { basis: mild, vollkorn: weizen }.
@@ -50,7 +50,6 @@ const variantSchema = z.object({
   id: z.string().min(1),
   label: z.string().min(1),
   flours: z.string().min(1).optional(),
-  tested: z.boolean().default(true),
   note: z.string().min(1).optional(),
   // The description line of this bread in the home overview "Welches Mehl
   // ergibt welches Brot?" (round 7, block 41: Valentin's exact wording).

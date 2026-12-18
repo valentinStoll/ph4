@@ -6,16 +6,14 @@ subtitle: "Duftet schon im Ofen nach Butter. Goldbraun, fluffig und so, wie Toas
 order: 5
 loaf: { lengthCm: 25, widthCm: 11, sizePlaceholder: true, basket: "kastenform mit deckel, TODO(valentin): größe", yieldLabel: "1 toastbrot" }  # TODO(valentin): echte Maße der Form (lengthCm/widthCm sind Platzhalter)
 photos: { loaf: /photos/toast.jpg, crumb: /photos/toastscheibe.jpg }
-# Round 5: Hell · Dinkelvollkorn · Weizenvollkorn (incoming/rezepte-sauerteig.md);
-# names are working titles. Whether the two wholegrain versions were baked is
-# not in the source: marked untested, TODO(valentin): bestätigen.
+# Round 5: Buttertoast (was "Hell") · Dinkelvollkorn · Weizenvollkorn
+# (incoming/rezepte-sauerteig.md).
 variants:
   # Round 6, block 35: one light flour entry; round 7, block 41: written "T65/T55/550 S-Fit"; TODO(valentin): Mengen bestätigen
   - id: standard
     label: Buttertoast
     flours: "T65/T55/550 S-Fit"
     taste: "Der Klassiker. Weich, fluffig und goldbraun aus der Form."
-    tested: false
     ingredients:  # Kochstück-Version
       - { amount: 25, unit: g, name: "Weizenmehl T65/T55/550 S-Fit (Kochstück)", unconfirmed: true }
       - { amount: 125, unit: g, name: "Haferdrink (Kochstück)" }
@@ -29,7 +27,6 @@ variants:
     label: Dinkelvollkorn
     taste: "Etwas kerniger als der Klassiker, mit nussiger Dinkelnote."
     flours: "T65/T55/550 S-Fit + Dinkelvollkorn"
-    tested: false
     note: "Nur 6–8 min kneten. Die Stockgare ist kürzer, eher 2,5–3,5 h."
     ingredients:  # 30 % Dinkelvollkorn
       - { amount: 25, unit: g, name: "Weizenmehl T65/T55/550 S-Fit (Kochstück)", unconfirmed: true }
@@ -45,7 +42,6 @@ variants:
     label: Weizenvollkorn
     taste: "Herzhafter und kräftiger im Geschmack, mit vollem Getreidearoma."
     flours: "T65/T55/550 S-Fit + Weizenvollkorn"
-    tested: false
     note: "Gleiche Mengen wie mit Dinkelvollkorn, aber normal 10 min kneten."
     ingredients:  # "Mit Weizenvollkorn gleiche Mengen, normal 10 Min kneten."
       - { amount: 25, unit: g, name: "Weizenmehl T65/T55/550 S-Fit (Kochstück)", unconfirmed: true }
