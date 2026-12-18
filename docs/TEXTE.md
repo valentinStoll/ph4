@@ -1385,7 +1385,7 @@ Seite /rezepte/br-08-baguette/ (noch nicht veröffentlicht, Marke „entwurf“)
 
 ## PDF
 
-Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind automatisch gekürzte Arbeitsgänge (Text bis zum ersten Komma, ein wichtiger Wert, Dauer). Wer eine Zeile ändern will, ändert den Arbeitsgang auf der Rezeptseite. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.
+Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind kurze Fassungen der Arbeitsgänge (pro Arbeitsgang die eigene PDF-Zeile „pdf“ im Rezept, nie abgeschnitten; alle Zutaten, Temperaturen und Handgriffe bleiben drin), dazu die Dauer. Unten ein Tipp in einer Zeile. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.
 
 210 Texte: 23 fertig, 178 Entwurf, 9 TODO(valentin).
 
@@ -1419,7 +1419,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-01-weizenbrot.md | vorformen, 20 min ruhen, straff formen, naht oben in den gärkorb · 40 min | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-01-weizenbrot.md | abgedeckt in den kühlschrank · 12–14 h | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 9 · pdf/[sheet].astro aus br-01-weizenbrot.md | tag 2 | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-01-weizenbrot.md | topf 50 min auf 250 °C · kalt stürzen, 1 cm einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-01-weizenbrot.md | topf 50 min auf 250 °C · kalt stürzen, bemehlen, 1 cm einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-01-weizenbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-01-weizenbrot.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-01-weizenbrot.md | – Valentin, 12/26 | fertig |
@@ -1445,7 +1445,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-02-vollkornbrot.md | vorformen, 20 min ruhen, straff formen, naht oben in den gärkorb · 40 min | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-02-vollkornbrot.md | abgedeckt in den kühlschrank · 12–14 h | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 9 · pdf/[sheet].astro aus br-02-vollkornbrot.md | tag 2 | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-02-vollkornbrot.md | topf 50 min auf 250 °C · kalt stürzen, 1 cm einschneiden · 20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-02-vollkornbrot.md | topf 50 min auf 250 °C · kalt stürzen, bemehlen, 1 cm einschneiden · 20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-02-vollkornbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-02-vollkornbrot.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-02-vollkornbrot.md | – Valentin, 12/26 | fertig |
@@ -1470,7 +1470,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | vorformen, 20 min ruhen, straff formen, naht oben in den gärkorb · 40 min | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | abgedeckt in den kühlschrank · 12–14 h | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 9 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | tag 2 | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | topf 50 min auf 250 °C · kalt stürzen, 1 cm einschneiden · 15–20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C, letzte 10 min ohne topf aufs rost | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | topf 50 min auf 250 °C · kalt stürzen, bemehlen, 1 cm einschneiden · 15–20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C, letzte 10 min ohne topf aufs rost | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-03-roggenmischbrot.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-03-roggenmischbrot.md | – Valentin, 12/26 | fertig |
@@ -1501,7 +1501,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-04-saatenbrot.md | oben anfeuchten, in leinsamen, saatenseite unten in gärkorb · 5 min | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-04-saatenbrot.md | abgedeckt in kühlschrank · 12–14 h | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 11 · pdf/[sheet].astro aus br-04-saatenbrot.md | tag 2 | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 11 (aus Arbeitsgang 110) · pdf/[sheet].astro aus br-04-saatenbrot.md | topf 50 min auf 250 °C · kalt stürzen, 1 cm einschneiden · 20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 11 (aus Arbeitsgang 110) · pdf/[sheet].astro aus br-04-saatenbrot.md | topf 50 min auf 250 °C · kalt stürzen, bemehlen, 1 cm einschneiden · 20 min mit deckel 250 °C · 25–30 min ohne deckel 220 °C | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 12 (aus Arbeitsgang 120) · pdf/[sheet].astro aus br-04-saatenbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-04-saatenbrot.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-04-saatenbrot.md | – Valentin, 12/26 | fertig |
@@ -1572,7 +1572,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-07 Ciabatta („Über Nacht“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-07-ciabatta.md | tag 2 | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-07-ciabatta.md | bei raumtemperatur akklimatisieren · 1–2 h | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-07-ciabatta.md | auf bemehlte fläche kippen, nicht entgasen, 4 streifen, auf backpapier, leicht lang ziehen, ruhen · 30–40 min | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-07-ciabatta.md | 240 °C mit blech + wasserschale · 10 min mit dampf · wasser raus, 10–15 min fertig | Entwurf |
+| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-07-ciabatta.md | 240 °C mit blech + wasserschale · mit papier aufs heiße blech, 10 min mit dampf · wasser raus, 10–15 min fertig | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 11 (aus Arbeitsgang 110) · pdf/[sheet].astro aus br-07-ciabatta.md | auskühlen · 30–40 min | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-07-ciabatta.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-07-ciabatta.md | – Valentin, 12/26 | fertig |
@@ -1597,7 +1597,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-08 Baguette („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-08-baguette.md | kalt in 3 stücke teilen, locker vorformen, ruhen · 30 min | Entwurf |
 | BR-08 Baguette („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-08-baguette.md | auf 20 cm flach drücken, drittel falten, längs zu, naht fest, auf 35 cm rollen, naht oben ins tuch, stückgare (kalt länger) · 1–1,5 h | Entwurf |
 | BR-08 Baguette („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-08-baguette.md | auf backpapier rollen, 3–4 schnitte fast längs, flach (20°), überlappend | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 11 (aus Arbeitsgang 110) · pdf/[sheet].astro aus br-08-baguette.md | 250 °C mit leerem blech am boden · heißes wasser aufs blech · 10 min dampf · blech raus, 230 °C, ca. 12 min | Entwurf |
+| BR-08 Baguette („Über Nacht“, 1×) · Zeile 11 (aus Arbeitsgang 110) · pdf/[sheet].astro aus br-08-baguette.md | 250 °C mit leerem blech am boden · aufs heiße blech ziehen, heißes wasser aufs untere blech · 10 min dampf · blech raus, 230 °C, ca. 12 min | Entwurf |
 | BR-08 Baguette („Über Nacht“, 1×) · Zeile 12 (aus Arbeitsgang 120) · pdf/[sheet].astro aus br-08-baguette.md | auskühlen · 20 min | Entwurf |
 | BR-08 Baguette („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-08-baguette.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
 | BR-08 Baguette („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-08-baguette.md | – Valentin, 12/26 | fertig |

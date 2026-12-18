@@ -742,7 +742,7 @@ for (const { file, slug, data } of recipes) {
 // ---------- PDF ----------
 group(
   'PDF',
-  'Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind automatisch gekürzte Arbeitsgänge (Text bis zum ersten Komma, ein wichtiger Wert, Dauer). Wer eine Zeile ändern will, ändert den Arbeitsgang auf der Rezeptseite. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.',
+  'Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind kurze Fassungen der Arbeitsgänge (pro Arbeitsgang die eigene PDF-Zeile „pdf“ im Rezept, nie abgeschnitten; alle Zutaten, Temperaturen und Handgriffe bleiben drin), dazu die Dauer. Unten ein Tipp in einer Zeile. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.',
 );
 row('Allgemein · Dateititel · pdf/[sheet].astro', '<Rezeptname> (PDF) · pH4', F);
 row('Allgemein · Wortmarke links · pdf/[sheet].astro', 'pH4', F);

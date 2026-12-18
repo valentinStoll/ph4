@@ -622,3 +622,44 @@ test.describe('14. Saatenbrot seed crust', () => {
     }
   });
 });
+
+test.describe('15. PDF sheets: short lines, nothing cut', () => {
+  // Step wording → the short form it must keep on the sheet.
+  const ACTIONS: [RegExp, RegExp][] = [
+    [/bemehlen/i, /bemehlen/],
+    [/einschneiden/i, /einschneiden|schnitte/],
+    [/stürzen/i, /stürzen/],
+    [/aufs heiße Blech/i, /aufs heiße blech/],
+    [/in den Kühlschrank|in einer Dose in den/i, /kühlschrank/],
+    [/auskühlen/i, /auskühlen/],
+    [/Dehnen und Falten/i, /falten/],
+    [/Vorformen|vorformen/, /vorformen/],
+  ];
+
+  test('every sheet line keeps the actions of its step', ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
+    let checked = 0;
+    for (const file of readdirSync('src/content/recipes').filter((name) => name.endsWith('.md'))) {
+      const data = YAML.parse(
+        readFileSync(`src/content/recipes/${file}`, 'utf8').split(/^---$/m)[1],
+      );
+      for (const plan of data.plans)
+        for (const step of plan.steps) {
+          const line = sheetLineText(step).toLowerCase();
+          for (const [inStep, onSheet] of ACTIONS) {
+            if (!inStep.test(step.text)) continue;
+            expect(line, `${file} ${plan.id}: ${step.text}`).toMatch(onSheet);
+            checked += 1;
+          }
+        }
+    }
+    expect(checked).toBeGreaterThan(60);
+  });
+
+  test('the sentence next to the preview is unchanged', async ({ page }) => {
+    await open(page, 'rezepte/br-01-weizenbrot/');
+    await expect(page.locator('.recipe-pdf')).toContainText(
+      'Stückliste und Ablauf auf einer Seite, zum Ausdrucken oder Aufhängen in der Küche.',
+    );
+  });
+});

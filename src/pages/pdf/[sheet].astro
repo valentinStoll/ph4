@@ -319,9 +319,11 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
     margin-top: 3px;
   }
 
+  /* Round 5, block 15: 3px tighter than before, so the longest sheets
+   * (BR-04 overnight at 0,5×/1,5×/2×) keep every action on one A4 page. */
   .line--first {
-    margin-top: 8px;
-    padding-top: 6px;
+    margin-top: 6px;
+    padding-top: 5px;
     border-top: 1.5px solid rgba(46, 46, 46, 0.35);
   }
 
