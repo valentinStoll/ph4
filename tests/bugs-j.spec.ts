@@ -2,7 +2,13 @@ import { readFileSync } from 'node:fs';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { scaleStepText } from '../src/lib/scaling';
-import { MAX_TIP_CHARS, TIP_PREFIX, pickTip, sheetLineText } from '../src/lib/pdfLines';
+import {
+  MAX_TIP_CHARS,
+  TIP_PREFIX,
+  pickTip,
+  sheetLineDuration,
+  sheetLineText,
+} from '../src/lib/pdfLines';
 import { pdfSheetName } from '../src/lib/pdfAssets';
 import { SCALE_FACTORS } from '../src/lib/scaling';
 import { builtRecipeIds } from '../scripts/recipe-sources.mjs';
@@ -47,6 +53,9 @@ function sheetLines(sheet: string): string[] {
   return [...html.matchAll(/<div class="line[^"]*"[^>]*>([\s\S]*?)<\/div>/g)].map(([, inner]) =>
     inner
       .replace(/<span class="underline"[^>]*>[^<]*<\/span>/, '')
+      // Round 12: the duration column goes, the bake step's lines read as parts.
+      .replace(/<span class="line__duration"[^>]*>[^<]*<\/span>/, '')
+      .replace(/<br[^>]*>/g, ' · ')
       .replace(/<[^>]+>/g, '')
       .replace(/\u2060/g, '')
       .replace(/\u00a0|&nbsp;/g, ' ')
@@ -138,9 +147,11 @@ test.describe('B-092: PDF lines are never cut, the tip is one line', () => {
 
   test('without a pdf wording the full step text is used, never a head', () => {
     const text = 'Vorformen, 20 min ruhen, straff formen, in den Gärkorb.';
+    // Round 12: the duration is no longer part of the text (own column).
     expect(sheetLineText({ phase: 'Nachmittags', text, duration: '40 min' })).toBe(
-      'Vorformen, 20 min ruhen, straff formen, in den Gärkorb · 40 min',
+      'Vorformen, 20 min ruhen, straff formen, in den Gärkorb',
     );
+    expect(sheetLineDuration({ phase: 'Nachmittags', text, duration: '40 min' })).toBe('40 min');
     expect(
       sheetLineText({ phase: 'Tag 2', text: 'Mindestens 2 h auskühlen lassen.', duration: '2 h' }),
     ).toBe('Mindestens 2 h auskühlen lassen');

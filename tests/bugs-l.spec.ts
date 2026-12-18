@@ -115,7 +115,8 @@ test.describe('B-102: horizontal schedule chips stay in their segment and off th
   });
 });
 
-test.describe('B-103: bake-time hint below the note, "· schätzung" kept together', () => {
+// Round 12 ("·" list, 4): ", schätzung" instead of "· schätzung".
+test.describe('B-103: bake-time hint below the note, ", schätzung" kept together', () => {
   test('BR-01: the doneness note stays at the step text at every factor', async ({
     page,
   }, testInfo) => {
@@ -137,7 +138,7 @@ test.describe('B-103: bake-time hint below the note, "· schätzung" kept togeth
           return range.getClientRects()[0].top;
         };
         const content = element.textContent ?? '';
-        const separator = content.lastIndexOf('\u00a0·');
+        const separator = content.lastIndexOf(',\u00a0');
         return {
           insideTarget: target.contains(element),
           afterNote: !!(note.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING),
@@ -145,7 +146,7 @@ test.describe('B-103: bake-time hint below the note, "· schätzung" kept togeth
           hintBelowNote: element.hidden
             ? true
             : element.getBoundingClientRect().top >= note.getBoundingClientRect().bottom - 1,
-          // The word before "· schätzung" and "schätzung" share a line.
+          // The word before ", schätzung" and "schätzung" share a line.
           sameLine: element.hidden ? true : lineTop(separator - 1) === lineTop(content.length - 1),
         };
       });
@@ -163,7 +164,7 @@ test.describe('B-103: bake-time hint below the note, "· schätzung" kept togeth
       expect(Math.abs(scaled.noteOffset - atOne.noteOffset), factor).toBeLessThan(0.5);
       expect(scaled.hintBelowNote, factor).toBe(true);
       expect(scaled.sameLine, factor).toBe(true);
-      expect(await hint.textContent()).toMatch(/ · schätzung$/);
+      expect(await hint.textContent()).toMatch(/,\u00a0schätzung$/);
     }
   });
 

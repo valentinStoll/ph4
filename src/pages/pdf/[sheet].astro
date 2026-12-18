@@ -22,6 +22,7 @@ import {
   pickTip,
   splitRingedValues,
   toSheetLines,
+  SHEET_PART_SEPARATOR,
 } from '../../lib/pdfLines';
 import { pdfSheetName } from '../../lib/pdfAssets';
 import {
@@ -81,7 +82,8 @@ const sheetLines = toSheetLines(
     .map((line) => ({ ...line, text: scaleStepText(line.text, factor) }))
     .map((line, index) =>
       bakeHint && plan.steps[index].bake && !line.text.includes('TODO(valentin)')
-        ? { ...line, text: `${line.text} · ${bakeHint} · schätzung` }
+        ? // Round 12 ("·" list, 12/13): the hint is a part of its own line.
+          { ...line, text: `${line.text}${SHEET_PART_SEPARATOR}${bakeHint}, schätzung` }
         : line,
     ),
 );
@@ -143,10 +145,10 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
               <br />
             </>
           )}
-          {formatYield(factor, recipe.loaf.yieldLabel, recipe.loaf.scaledYields)} ·{' '}
+          {formatYield(factor, recipe.loaf.yieldLabel, recipe.loaf.scaledYields)},{' '}
           {formatBasket(factor, recipe.loaf.basket)}
           <br />
-          {plan.label.toLowerCase()} · {plan.duration}
+          {plan.label.toLowerCase()}, {plan.duration}
         </p>
         {siteAddress && <p class="side__url">{siteAddress}</p>}
       </aside>
@@ -161,8 +163,18 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
             >
               <span>{line.partLabel && <span class="underline">{line.partLabel}</span>}</span>
               <span>
+                {line.duration && <span class="line__duration">{glueUnits(line.duration)}</span>}
                 {segments[index].map((segment) =>
-                  segment.ringed ? <span class="ring">{segment.text}</span> : segment.text,
+                  segment.ringed ? (
+                    <span class="ring">{segment.text}</span>
+                  ) : (
+                    segment.text.split(SHEET_PART_SEPARATOR).map((part, partIndex) => (
+                      <>
+                        {partIndex > 0 && <br />}
+                        {part}
+                      </>
+                    ))
+                  ),
                 )}
               </span>
             </div>
@@ -300,7 +312,8 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
    * the uncut step lines (B-092) of the longest plans must fit one page. */
   .notes {
     position: relative;
-    padding: 50px 40px 40px 36px;
+    /* Round 12: 40px on top like the sidebar (was 50px). */
+    padding: 40px 40px 40px 36px;
     font-family: var(--font-pdf-hand);
     font-weight: 500;
     font-size: 27px;
@@ -312,26 +325,36 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
     margin: 0;
     font-weight: 500;
     font-size: 40px;
-    line-height: 1.25;
+    line-height: 1.1;
     color: var(--ink);
   }
 
   .notes__lines {
-    margin-top: 6px;
+    margin-top: 2px;
   }
 
   /* 124px: "nachmittags" (115px at 27px) plus a gap. */
   .line {
     display: grid;
     grid-template-columns: 124px minmax(0, 1fr);
-    margin-top: 3px;
+    /* Round 12: 2px (was 3px), room for the bake step's one-line parts. */
+    margin-top: 2px;
   }
 
   /* Round 5, block 15: 3px tighter than before, so the longest sheets
    * (BR-04 overnight at 0,5×/1,5×/2×) keep every action on one A4 page. */
+  /* Round 12 ("·" list, 11): the duration right-aligned on the step's first
+   * line, as in the recipe page's column; the lines below keep the full width,
+   * so the longest sheets still fit one page. */
+  .line__duration {
+    float: right;
+    padding-left: 14px;
+    white-space: nowrap;
+  }
+
   .line--first {
-    margin-top: 6px;
-    padding-top: 5px;
+    margin-top: 5px;
+    padding-top: 4px;
     border-top: 1.5px solid rgba(46, 46, 46, 0.35);
   }
 
@@ -352,7 +375,7 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
 
   /* 16px (mockup 26px): the ten-step overnight plan of BR-05 must still fit. */
   .closing {
-    margin: 16px 0 0;
+    margin: 10px 0 0;
   }
 
   .tip {
@@ -362,7 +385,7 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
     max-width: calc(100% - 34px);
     white-space: nowrap;
     /* One line (pickTip, MAX_TIP_CHARS); 18px (mockup 28px) for the uncut lines. */
-    margin: 18px 0 0 34px;
+    margin: 10px 0 0 34px;
     font-family: var(--font-hand);
     font-size: 12px;
     line-height: 1.7;
@@ -373,7 +396,7 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
   .signature {
     position: absolute;
     left: 36px;
-    bottom: 44px;
+    bottom: 36px;
     margin: 0;
     font-size: 24px;
   }

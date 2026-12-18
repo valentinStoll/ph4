@@ -303,7 +303,7 @@ row(
 );
 row(
   'Link-Vorschau-Bild · Zeile · site.ts › SITE_NOTES.ogDefault.meta',
-  'stückliste · arbeitsplan · zeitplan',
+  'stückliste / arbeitsplan / zeitplan (je eine Zeile)',
   FB,
 );
 row('Link-Vorschau-Bild · Wortmarke · og/[slug].astro', 'pH4', F);

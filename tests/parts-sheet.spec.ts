@@ -225,7 +225,8 @@ test.describe('mobile bar and sheet', () => {
     await expect(page.locator(`${SHEET} .parts-list__foot span`).first()).toHaveText('2 gärkörbe');
     await page.locator(`${SHEET} [data-parts-close]`).tap();
     await expect.poll(() => sheetOpen(page)).toBe(false);
-    expect((await count.innerText()).trim()).toMatch(/^2× · \d+ zutat(en)?/);
+    // Round 12 ("·" list, 3): a gap instead of the middle dot.
+    expect((await count.innerText()).trim()).toMatch(/^2×\s+\d+ zutat(en)?/);
   });
 
   test('axe: no violations with the sheet open', async ({ page }) => {

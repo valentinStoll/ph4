@@ -13,7 +13,8 @@ export const SITE_NOTES = {
   closing: 'Geh nach dem Teig, nicht nach der Uhr.',
   // TODO(valentin): confirm wording
   /** Link preview card (og/default.png) for the home page and pages without own image. */
-  ogDefault: { title: 'Sauerteig-Rezepte', meta: 'stückliste · arbeitsplan · zeitplan' },
+  // Round 12 ("·" list, 8): one meta part per line.
+  ogDefault: { title: 'Sauerteig-Rezepte', meta: ['stückliste', 'arbeitsplan', 'zeitplan'] },
   // TODO(valentin): confirm wording (copied from the approved 404 mockup, variant b)
   /** 404 page. */
   notFound: {

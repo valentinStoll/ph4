@@ -16,7 +16,8 @@ import { withBase } from '../../lib/url';
 interface Card {
   code?: string;
   title: string;
-  meta: string;
+  /** One part per line (round 12, "·" list, 8). */
+  meta: readonly string[];
 }
 
 export const getStaticPaths = (async () => {
@@ -35,7 +36,7 @@ export const getStaticPaths = (async () => {
     starter: {
       code: starter.code,
       title: starter.title,
-      meta: `${starter.code} · ${starter.feeding.ratio} · ${starter.feeding.schedule}`,
+      meta: [starter.code, starter.feeding.ratio, starter.feeding.schedule],
     },
   };
   for (const { id, data } of recipes) {
@@ -43,8 +44,7 @@ export const getStaticPaths = (async () => {
     cards[id] = {
       code: data.code,
       title: data.title,
-      // Non-breaking spaces keep "ca. 24 h" together when the meta line wraps.
-      meta: `${data.code} · ${plan.label.toLowerCase()} · ${plan.duration.replace(/ /g, '\u00a0')}`,
+      meta: [data.code, plan.label.toLowerCase(), plan.duration],
     };
   }
   return [
@@ -85,8 +85,12 @@ const stylesheetVars = {
           {card.title}
         </h1>
         <p class="og__meta" data-og-meta>
-          {/* Bind each separator to the next part, so a wrapped line never ends on "·". */}
-          {card.meta.split(' · ').join(' ·\u00a0')}
+          {card.meta.map((part, index) => (
+            <>
+              {index > 0 && <br />}
+              {part}
+            </>
+          ))}
         </p>
         <div class="loaf og__loaf" />
       </div>

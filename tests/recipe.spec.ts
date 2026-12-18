@@ -217,8 +217,8 @@ test.describe('BR-01', () => {
         await expect(hint).toBeHidden();
       } else {
         await expect(hint).toContainText('schätzung');
-        // B-059, B-103: "· schätzung" is glued to the hint and never wraps alone.
-        expect(await hint.innerText()).toMatch(/\S\u00A0·\u00A0schätzung$/);
+        // B-059, B-103 (round 12: comma): "schätzung" never wraps alone.
+        expect(await hint.innerText()).toMatch(/\S,\u00A0schätzung$/);
       }
       // B-006: yield and basket follow the factor.
       // Round 6, block 37: loaf breads name the size.

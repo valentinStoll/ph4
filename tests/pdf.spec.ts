@@ -3,7 +3,12 @@ import { join } from 'node:path';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { FONT_FACES, assertFontsLoaded } from '../scripts/font-check.mjs';
-import { sheetLineText, splitRingedValues, toSheetLines } from '../src/lib/pdfLines';
+import {
+  sheetLineDuration,
+  sheetLineText,
+  splitRingedValues,
+  toSheetLines,
+} from '../src/lib/pdfLines';
 import { factorToken, pdfSheetName } from '../src/lib/pdfAssets';
 import {
   DEV_UI_SELECTOR,
@@ -178,7 +183,25 @@ test.describe('PDF content helpers', () => {
         pdf: 'mehl + wasser mischen (autolyse)',
         duration: '45 min',
       }),
-    ).toBe('mehl + wasser mischen (autolyse) · 45 min');
+    ).toBe('mehl + wasser mischen (autolyse)');
+    // Round 12 ("·" list, 11): the duration goes to its own column.
+    expect(
+      sheetLineDuration({
+        phase: 'Morgens',
+        text: 'Mehl und Wasser mischen (Autolyse).',
+        pdf: 'mehl + wasser mischen (autolyse)',
+        duration: '45 min',
+      }),
+    ).toBe('45 min');
+    expect(
+      sheetLineDuration({
+        phase: 'Tag 2',
+        text: 'Topf …',
+        pdf: bake,
+        duration: '1,5 h',
+        bake: true,
+      }),
+    ).toBeUndefined();
     const placeholder = 'Backen. TODO(valentin): Temperatur und Zeit.';
     expect(sheetLineText({ phase: 'Abends', text: placeholder, duration: '', bake: true })).toBe(
       'Backen. TODO(valentin): Temperatur und Zeit',

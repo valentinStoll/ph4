@@ -132,7 +132,7 @@ const PLANS: Record<TransitionVariant, Plan> = {
         block,
         'padding:8px 16px;border-top:2px solid var(--ink);font:12px/1 var(--font-mono);' +
           'color:var(--ink);text-transform:uppercase;letter-spacing:0.08em;',
-        'pH4 · blatt 1/1',
+        'pH4 blatt 1/1',
       );
       const from = direction === 'back' ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)';
       return [

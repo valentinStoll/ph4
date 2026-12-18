@@ -58,7 +58,8 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
       >
         {formatYield(1, yieldLabel ?? DEFAULT_YIELD_LABEL)}
       </span>
-      <span aria-hidden="true"> · </span>schließen <span aria-hidden="true">↓</span>
+      <span class="parts-bar__close-label">schließen</span>
+      <span aria-hidden="true">↓</span>
     </span>
   </button>
   <div class="parts-sheet__body">
@@ -117,6 +118,16 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
       font-family: var(--font-mono);
       font-size: 10px;
       text-transform: lowercase;
+    }
+
+    /* Round 12 ("·" list, 2 and 3): space instead of a middle dot. */
+    .parts-bar__close-label,
+    .parts-bar__count [data-parts-factor] {
+      margin-inline: 0 0.8em;
+    }
+
+    .parts-bar__close-label {
+      margin-inline: 0.8em 0;
     }
 
     .parts-bar:focus-visible,

@@ -142,7 +142,7 @@ const pdfLinkData = {
       <Fragment slot="meta">
         {recipe.plans.map((plan) => (
           <span data-plan={plan.id} hidden={plan.id !== defaultPlan.id} class="recipe-hero__plan">
-            {recipe.plans.length === 1 ? `${plan.label} · ${plan.duration}` : plan.duration}
+            {recipe.plans.length === 1 ? `${plan.label}, ${plan.duration}` : plan.duration}
           </span>
         ))}
         {!recipe.published && <DraftTag class="recipe-hero__draft" />}
@@ -455,7 +455,7 @@ const pdfLinkData = {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     gap: 56px;
     align-items: start;
-    margin-top: clamp(12px, 1.5vh, 56px);
+    margin-top: clamp(16px, 1.5vh, 56px);
   }
 
   .recipe-aside {

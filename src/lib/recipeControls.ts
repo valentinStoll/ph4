@@ -79,8 +79,8 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
   const hintText = BAKE_TIME_HINTS[state.factor as ScaleFactor];
   root.querySelectorAll<HTMLElement>('[data-factor-hint]').forEach((element) => {
     element.hidden = !hintText;
-    // "· schätzung" stays together and on the line of the hint's end (B-103).
-    element.textContent = hintText ? `${hintText}\u00A0·\u00A0schätzung` : '';
+    // ", schätzung" stays on the line of the hint's end (B-103; round 12: comma).
+    element.textContent = hintText ? `${hintText},\u00A0schätzung` : '';
   });
   root.querySelectorAll<HTMLElement>('[data-amount]').forEach((element) => {
     const { amount, amountTo, dash, unit = '' } = element.dataset;
@@ -106,7 +106,7 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
   });
   root.querySelectorAll<HTMLElement>('[data-parts-factor]').forEach((element) => {
     element.hidden = state.factor === 1;
-    element.textContent = state.factor === 1 ? '' : `${formatFactor(state.factor)} · `;
+    element.textContent = state.factor === 1 ? '' : `${formatFactor(state.factor)} `;
   });
   root.querySelectorAll<HTMLAnchorElement>('[data-pdf-link]').forEach((link) => {
     const { pdfDir = '', pdfSlug = '', pdfDefaultPlan = '', pdfDefaultVariant = '' } = link.dataset;

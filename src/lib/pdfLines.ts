@@ -5,11 +5,14 @@ export interface PdfLine {
   /** Daypart label ("mittags") or, for steps outside the dayparts, the plan's phase ("tag 2"). */
   part: string;
   text: string;
+  /** Step duration for the right column (round 12: no " · " in the text). */
+  duration?: string;
 }
 
 /** One line on the sheet; `partLabel` is set on the first line of a daypart. */
 export interface PdfSheetLine {
   text: string;
+  duration?: string;
   partLabel?: string;
   /** Slight tilt in degrees, cycling through a fixed pattern (±0.6°). */
   tilt: number;
@@ -28,6 +31,7 @@ const RINGED_VALUE = /[+−-]?\d+(?:[–-]\u2060?\d+)?\s?%/;
 export function toSheetLines(lines: PdfLine[]): PdfSheetLine[] {
   return lines.map((line, index) => ({
     text: line.text,
+    duration: line.duration,
     partLabel: index === 0 || lines[index - 1].part !== line.part ? line.part : undefined,
     tilt: TILTS[index % TILTS.length],
   }));
@@ -71,18 +75,33 @@ interface PlanStepInput {
 /**
  * The sheet line of one work-plan step (B-092): the step's `pdf` wording, else
  * the full step text (only a leading "Entwurf:" marker and the closing full
- * stop dropped). Never cut automatically. The duration follows after " · "
- * unless the line already names it or the step is the bake step.
+ * stop dropped). Never cut automatically.
  */
 export function sheetLineText(step: PlanStepInput): string {
-  const text = step.pdf ?? stripDraftMarker(step.text).replace(/\.\s*$/, '');
-  if (step.bake || !step.duration || text.includes(step.duration)) return text;
-  return `${text} · ${step.duration}`;
+  return step.pdf ?? stripDraftMarker(step.text).replace(/\.\s*$/, '');
 }
+
+/**
+ * The step's duration for the sheet's right column, as on the recipe page
+ * (round 12, "·" list, 11): none for the bake step (its times are in the
+ * text) or when the line already names it.
+ */
+export function sheetLineDuration(step: PlanStepInput): string | undefined {
+  if (step.bake || !step.duration || sheetLineText(step).includes(step.duration)) return undefined;
+  return step.duration;
+}
+
+/** Parts of a sheet line written with " · " (the bake step): one line each
+ * (round 12, "·" list, 12). */
+export const SHEET_PART_SEPARATOR = ' · ';
 
 /** Sheet lines of a plan: one line per step, grouped by the step's phase. */
 export function deriveSheetLines(steps: PlanStepInput[]): PdfLine[] {
-  return steps.map((step) => ({ part: step.phase.toLowerCase(), text: sheetLineText(step) }));
+  return steps.map((step) => ({
+    part: step.phase.toLowerCase(),
+    text: sheetLineText(step),
+    duration: sheetLineDuration(step),
+  }));
 }
 
 /**
