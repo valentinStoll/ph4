@@ -13,7 +13,7 @@ variants:
   - id: malzig
     label: Pain de Campagne
     flours: T65 + T55
-    tested: true
+    tested: false
     ingredients:
       - { amount: 290, unit: g, name: Weizenmehl T65 }
       - { amount: 285, unit: g, name: Weizenmehl T55 }
@@ -24,7 +24,7 @@ variants:
     label: Weißbrot
     taste: "Hellere, weniger malzige Kruste, milder im Geschmack."
     flours: 550 S-Fit
-    tested: false
+    tested: true
     note: "5 g mehr Wasser als die Basis, weil das 550 S-Fit etwas mehr Ballaststoffe hat. Sonst alles wie die Basis."
     ingredients:
       - { amount: 575, unit: g, name: Weizenmehl 550 S-Fit }
@@ -35,7 +35,7 @@ variants:
     label: Landbrot
     taste: "Kräftig gebräunte Kruste, deutlich aromatischer, fast wie ein helles Landbrot."
     flours: 550 S-Fit + 1050
-    tested: false
+    tested: true
     note: "375 g Wasser passt. Fühlt sich der Teig beim ersten Falten fest an, beim Salz 10 g Wasser dazugeben. Stockgare etwas kürzer, eher 4,5–5,5 h, weil das 1050 mehr Nährstoffe hat."
     ingredients:
       - { amount: 290, unit: g, name: Weizenmehl 550 S-Fit }

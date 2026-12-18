@@ -35,7 +35,7 @@ variants:
     label: Dunkel · Weizen
     taste: "Krume ähnlich dunkel und kompakt, kräftig-weizig statt nussig."
     flours: "1050, Weizenvollkorn"
-    tested: false
+    tested: true
     axes: { basis: herzhaft, vollkorn: weizen }
     note: "5 g mehr Wasser als die Basis, weil Weizenvollkorn etwas mehr bindet als Dinkelvollkorn. 3–4 normale Faltrunden."
     ingredients:  # Variante 5

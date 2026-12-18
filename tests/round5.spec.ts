@@ -109,8 +109,10 @@ test.describe('3. recipes and flour variants', () => {
       .locator('.parts-list__amount')
       .allTextContents();
     expect(rows.slice(0, 3)).toEqual(['290 g', '285 g', '365 g']);
-    // Tested default: no "noch nicht gebacken" line.
-    await expect(page.locator('.recipe-variant-info [data-variant]:visible')).toHaveCount(0);
+    // Round 6, block 34: Pain de Campagne is not baked yet, so the default shows the tag.
+    await expect(page.locator('.recipe-variant-info [data-variant="malzig"]')).toContainText(
+      'noch nicht gebacken',
+    );
     await expect(page.locator('.recipe-toggles__overview')).toHaveAttribute(
       'href',
       `${basePath()}#mehl-uebersicht`,
@@ -121,10 +123,11 @@ test.describe('3. recipes and flour variants', () => {
     page,
   }) => {
     await open(page, 'rezepte/br-01-weizenbrot/');
+    // Round 6, block 34: Weißbrot is baked (no tag), it has its note but no own photo.
     await variantButtons(page).filter({ hasText: 'Weißbrot' }).click();
     const info = page.locator('.recipe-variant-info [data-variant="mild"]');
     await expect(info).toBeVisible();
-    await expect(info).toContainText('noch nicht gebacken');
+    await expect(info).not.toContainText('noch nicht gebacken');
     await expect(page.locator('.recipe-hero__photo-note:visible')).toHaveText('foto folgt');
     await expect(page.locator('img[data-variant-fallback]')).toBeVisible();
     await expect(page.locator('[data-pdf-link]').first()).toHaveAttribute(
@@ -238,6 +241,8 @@ test.describe('6. media', () => {
     page,
   }, testInfo) => {
     await open(page, '');
+    // Round 6, block 34: the section "Mehle" folds; open it first.
+    await page.locator('[data-home-section="flours"] summary').click();
     const root = page.locator('[data-origin-video]').first();
     const trigger = root.locator('.origin-video__trigger');
     const popup = root.locator('.origin-video__popup');
@@ -903,4 +908,67 @@ test.describe('33. times: no times on the home rows, rough totals, recommended p
       }
     });
   }
+});
+
+test.describe('34. flour overview and flours as folding sections', () => {
+  test('both sections fold like the FAQ, overview without "basis"', async ({ page }) => {
+    await open(page, '');
+    for (const [section, title] of [
+      ['flour-overview', 'Welches Mehl ergibt welches Brot?'],
+      ['flours', 'Mehle'],
+    ]) {
+      const root = page.locator(`[data-home-section="${section}"]`);
+      await expect(root.locator('summary h2')).toHaveText(title);
+      await expect(root.locator('table')).toBeHidden();
+      await root.locator('summary').click();
+      await expect(root.locator('table')).toBeVisible();
+      await expect(root.locator('details')).toHaveAttribute('open', '');
+    }
+    const overview = page.locator('[data-home-section="flour-overview"]');
+    await expect(overview).not.toContainText(/basis/i);
+    // Valentin's list: only these carry "noch nicht gebacken".
+    const tagged = await overview
+      .locator('.flour-overview__row')
+      .filter({ hasText: 'noch nicht gebacken' })
+      .locator('.flour-overview__variant')
+      .allTextContents();
+    expect(tagged.map((text) => text.replace('noch nicht gebacken', '').trim())).toEqual([
+      'Pain de Campagne',
+      'Hell · Weizen + Dinkel',
+      'Hell · Weizen',
+      'Hell',
+      'Dinkelvollkorn',
+      'Weizenvollkorn',
+    ]);
+    // No crumb photos yet: no picture icon.
+    await expect(overview.locator('[data-crumb-photo]')).toHaveCount(0);
+  });
+
+  test('the recipe link opens the folded overview', async ({ page }) => {
+    await open(page, 'rezepte/br-02-vollkornbrot/');
+    await page.locator('.recipe-toggles__overview').click();
+    await expect(page).toHaveURL(/#mehl-uebersicht$/);
+    await expect(page.locator('#mehl-uebersicht details')).toHaveAttribute('open', '');
+    await expect(page.locator('#mehl-uebersicht table')).toBeVisible();
+  });
+
+  test('picture icon shows the crumb photo on hover or tap', async ({ page }, testInfo) => {
+    await open(page, 'test/crumb-photo/');
+    const trigger = page.locator('.crumb-photo__trigger');
+    const popup = page.locator('.crumb-photo__popup');
+    await expect(trigger).toHaveAttribute('aria-label', 'Krumenfoto: Pain de Campagne');
+    await expect(popup).toBeHidden();
+    if (testInfo.project.name.startsWith('mobile')) {
+      await trigger.tap();
+      await expect(popup).toBeVisible();
+      await trigger.tap();
+      await expect(popup).toBeHidden();
+    } else {
+      await trigger.hover();
+      await expect(popup).toBeVisible();
+      await expect(popup.locator('img')).toHaveJSProperty('complete', true);
+      await page.mouse.move(0, 0);
+      await expect(popup).toBeHidden();
+    }
+  });
 });

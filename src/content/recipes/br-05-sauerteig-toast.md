@@ -12,7 +12,7 @@ variants:
   - id: standard
     label: Hell
     flours: T55
-    tested: true
+    tested: false
     ingredients:  # Kochstück-Version
       - { amount: 25, unit: g, name: "Weizenmehl T55 (Kochstück)" }
       - { amount: 125, unit: g, name: "Haferdrink (Kochstück)" }

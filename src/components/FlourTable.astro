@@ -7,11 +7,16 @@
  * brand; the brand row carries the mill video once (OriginVideo) where the
  * brand has one. Ballaststoffe stay in the data and are never shown.
  *
+ * Round 6, block 34: the heading "Mehle" has the "Was ich gelernt habe" style
+ * and the section folds like the FAQ (HomeFoldSection); the sheet has no
+ * black title bar any more, the table itself is unchanged.
+ *
  * At 390 the rows become stacked blocks (name, then Eiweiß, Besonderheit and
  * Wofür below with small labels), no sideways scrolling. The intro sentence
  * says the values are per 100 g, so the head bar carries only the title (B-096). The
  * cells keep explicit roles so the table semantics survive the display change.
  */
+import HomeFoldSection from './HomeFoldSection.astro';
 import OriginVideo from './OriginVideo.astro';
 import { glueUnits } from '../lib/typography';
 import type { FlourList } from '../lib/recipes';
@@ -25,18 +30,8 @@ const { flours, idPrefix = 'mehle' } = Astro.props;
 const titleId = `${idPrefix}-title`;
 ---
 
-<section
-  id={idPrefix}
-  class="flour-sheet-wrap"
-  aria-labelledby={titleId}
-  data-home-section="flours"
->
+<HomeFoldSection id={idPrefix} title="Mehle" section="flours" class="flour-sheet-wrap">
   <div class="flour-sheet mm-paper">
-    <div class="flour-sheet__head">
-      <h2 id={titleId} class="flour-sheet__title">
-        Mehle
-      </h2>
-    </div>
     <p class="flour-sheet__intro">{glueUnits(flours.intro)}</p>
     <table class="flour-sheet__table" role="table" aria-labelledby={titleId}>
       <thead class="flour-sheet__columns" role="rowgroup">
@@ -97,38 +92,18 @@ const titleId = `${idPrefix}-title`;
       ))}
     </div>
   )}
-</section>
+</HomeFoldSection>
 
 <style>
   /* Round 5, block 23: readable sheet. Rows separated by thin concrete rules,
    * 14px row padding, 17px text (16px on mobile), mono only for numbers and
    * labels. Brand rows keep the ink rule above. Shared values with
    * FlourOverview.astro so both tables read the same. */
-  .flour-sheet-wrap {
-    padding-bottom: var(--space-2xl);
-    scroll-margin-top: var(--space-l);
-  }
-
   .flour-sheet {
     color: var(--ink);
   }
 
-  /* Black header bar, like the Stückliste head. */
-  .flour-sheet__head {
-    padding: 12px 16px;
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .flour-sheet__title {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 30px;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
-  /* The intro sits on the sheet, under the head bar. */
+  /* The intro opens the sheet. */
   .flour-sheet__intro {
     max-width: 60ch;
     padding: 16px 16px 4px;
@@ -226,14 +201,6 @@ const titleId = `${idPrefix}-title`;
 
   /* 390: stacked rows, labels above the values, no sideways scrolling. */
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .flour-sheet__head {
-      padding: 12px;
-    }
-
-    .flour-sheet__title {
-      font-size: 24px;
-    }
-
     .flour-sheet__intro {
       padding: 14px 12px;
       font-size: 16px;

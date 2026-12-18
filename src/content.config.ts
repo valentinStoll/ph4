@@ -54,6 +54,9 @@ const variantSchema = z.object({
   axes: z.record(z.string(), z.string()).optional(),
   // Own loaf photo; without it the recipe photo shows with a "foto folgt" note.
   photo: photoPathSchema.optional(),
+  // Round 6, block 34: crumb photo of this bread for the picture icon in
+  // "Welches Mehl ergibt welches Brot?"; without it no icon is shown.
+  crumbPhoto: photoPathSchema.optional(),
   ingredients: z.array(ingredientSchema).min(1),
 });
 

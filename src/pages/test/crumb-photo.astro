@@ -1,0 +1,35 @@
+---
+// Internal page (round 6, block 34): the picture icon of "Welches Mehl ergibt
+// welches Brot?" with a real crumb photo, because no variant has its own
+// `crumbPhoto` yet (on the home page the icon is hidden until one exists).
+// Not linked, noindex, out of the sitemap, stripped from the deploy.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CrumbPhotoPopup from '../../components/CrumbPhotoPopup.astro';
+---
+
+<BaseLayout title="Krumenfoto" description="Interne Prüfseite für das Krumenfoto-Icon." noindex>
+  <div class="page check">
+    <h1 class="t-display check__title">Krumenfoto</h1>
+    <p class="t-mono">interne prüfseite · icon mit beispielfoto (krume weizenbrot)</p>
+    <p class="check__row">
+      <strong>Pain de Campagne</strong>
+      <CrumbPhotoPopup src="/photos/weizenbrot-krume.jpg" name="Pain de Campagne" id="check" />
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .check {
+    min-height: 60vh;
+    padding-bottom: var(--space-xl);
+  }
+
+  .check__title {
+    margin: 40px 0 8px;
+  }
+
+  .check__row {
+    margin-top: var(--space-l);
+    font-size: 17px;
+  }
+</style>

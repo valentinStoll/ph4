@@ -64,15 +64,17 @@ test.describe('home lessons', () => {
     page,
   }, testInfo) => {
     const item = page.locator('[data-home-section="flours"]');
+    // Round 6, block 34: the section folds like the FAQ and starts closed.
+    await expect(item.locator('details')).not.toHaveAttribute('open', '');
+    await expect(item.locator('.flour-sheet__table')).toBeHidden();
+    await item.locator('summary').click();
+    await expect(item.locator('h2')).toHaveText('Mehle');
     await expect(item.locator('.flour-sheet__intro')).toContainText('pro 100 g');
     await expect(item.locator('.flour-sheet__rules p')).toHaveCount(3);
     await expect(item).not.toContainText(/(^|[^\d,])13\sg/); // rye fibre value, hidden
     await expect(item).not.toContainText('keine Angabe');
-    // Stückliste language: black header bar on millimetre paper.
-    await expect(item.locator('.flour-sheet.mm-paper .flour-sheet__head')).toHaveCSS(
-      'background-color',
-      'rgb(17, 17, 17)',
-    );
+    // Stückliste language: millimetre paper (the title bar became the heading).
+    await expect(item.locator('.flour-sheet.mm-paper')).toBeVisible();
     const table = item.locator('.flour-sheet__table');
     await expect(table.locator('.flour-sheet__row')).toHaveCount(10);
     await expect(table.locator('.flour-sheet__group-row')).toHaveText([

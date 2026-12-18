@@ -27,6 +27,20 @@ async function expectInFirstScreen(page: Page, locator: Locator, name: string) {
   expect(box!.x + box!.width, `${name} right`).toBeLessThanOrEqual(viewport.width);
 }
 
+/**
+ * Round 6 (blocks 34/36): every flour variant has an info line under the
+ * toggles now, so the body row starts lower. The Stückliste bar and the
+ * Arbeitsplan heading must start in the first screen (at least 24px of them
+ * visible), not end in it.
+ */
+async function expectStartsInFirstScreen(page: Page, locator: Locator, name: string) {
+  const viewport = page.viewportSize()!;
+  const box = await locator.boundingBox();
+  expect(box, `${name} has a layout box`).not.toBeNull();
+  expect(box!.y, `${name} top`).toBeGreaterThanOrEqual(0);
+  expect(box!.y + 24, `${name} visible start`).toBeLessThanOrEqual(viewport.height);
+}
+
 test('home: wordmark and complete loaf are in the first screen', async ({ page }, testInfo) => {
   // Round 5: on mobile Valentin's full intro text comes before the loaf (text
   // never cut), so there only the wordmark and the intro's start must be in the
@@ -77,10 +91,10 @@ test('recipe: hero, toggles and the Stückliste/Arbeitsplan headings are in the 
     'dimension label',
   );
   await expectInFirstScreen(page, toggles, 'toggles');
-  await expectInFirstScreen(
+  await expectStartsInFirstScreen(
     page,
     page.locator('.recipe-aside .parts-list__head').first(),
     'Stückliste header bar',
   );
-  await expectInFirstScreen(page, page.locator('#arbeitsplan'), 'Arbeitsplan heading');
+  await expectStartsInFirstScreen(page, page.locator('#arbeitsplan'), 'Arbeitsplan heading');
 });

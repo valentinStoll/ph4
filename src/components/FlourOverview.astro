@@ -1,17 +1,21 @@
 ---
 /**
- * Home section "Welches Mehl ergibt welches Brot?" (round 5, block 4): one
- * compact table in the Stückliste language of the FAQ flour table (FlourTable):
- * millimetre paper, black header bar, mono column labels. One row group per
- * recipe with flour variants (group row = code and title, linked), one row per
- * variant: name, flours, one short taste line (`variants[].taste`). The base
- * variant (the first) has no taste line; it reads "basis", the line the others
- * are compared with. Untested variants carry the "noch nicht gebacken" tag.
+ * Home section "Welches Mehl ergibt welches Brot?" (round 5, block 4; round 6,
+ * block 34: own section with a "Was ich gelernt habe" style heading that folds
+ * like the FAQ, HomeFoldSection). One compact table in the Stückliste language
+ * of the flour table (FlourTable): millimetre paper, mono column labels. One
+ * row group per recipe with flour variants (group row = code and title,
+ * linked), one row per variant: name, flours, one short taste line
+ * (`variants[].taste`). The first variant has no taste line (empty cell; the
+ * word "basis" is gone). Untested variants carry the "noch nicht gebacken"
+ * tag; a variant with `crumbPhoto` gets a picture icon with its crumb photo.
  *
  * At 390 the rows become stacked blocks (name, then flours and taste with
  * small labels), no sideways scrolling.
  */
+import CrumbPhotoPopup from './CrumbPhotoPopup.astro';
 import DraftTag from './DraftTag.astro';
+import HomeFoldSection from './HomeFoldSection.astro';
 import { glueUnits } from '../lib/typography';
 import { withBase } from '../lib/url';
 import type { RecipeEntry, RecipeVariant, Recipe } from '../lib/recipes';
@@ -38,7 +42,9 @@ const groups = recipes
     code: entry.data.code,
     title: entry.data.title,
     rows: entry.data.variants.map((variant, index) => ({
+      id: `${entry.id}-${variant.id}`,
       label: variant.label,
+      crumbPhoto: variant.crumbPhoto,
       flours: variantFlours(entry.data, variant),
       taste: variant.taste ?? (index === 0 ? null : 'TODO(valentin): geschmack'),
       tested: variant.tested,
@@ -46,19 +52,14 @@ const groups = recipes
   }));
 ---
 
-<section
+<HomeFoldSection
   id="mehl-uebersicht"
+  title="Welches Mehl ergibt welches Brot?"
+  section="flour-overview"
   class="flour-overview"
-  aria-labelledby="mehl-uebersicht-title"
-  data-home-section="flour-overview"
 >
   <div class="flour-overview__sheet mm-paper">
-    <div class="flour-overview__head">
-      <h2 id="mehl-uebersicht-title" class="flour-overview__title">
-        Welches Mehl ergibt welches Brot?
-      </h2>
-    </div>
-    <table class="flour-overview__table" role="table">
+    <table class="flour-overview__table" role="table" aria-labelledby="mehl-uebersicht-title">
       <thead class="flour-overview__columns" role="rowgroup">
         <tr role="row">
           <th scope="col" role="columnheader">
@@ -68,7 +69,7 @@ const groups = recipes
             mehl
           </th>
           <th scope="col" role="columnheader">
-            im vergleich zur basis
+            geschmack
           </th>
         </tr>
       </thead>
@@ -85,17 +86,21 @@ const groups = recipes
             <tr class="flour-overview__row" role="row">
               <th scope="row" role="rowheader" class="flour-overview__variant">
                 {row.label}
+                <CrumbPhotoPopup src={row.crumbPhoto} name={row.label} id={row.id} />
                 {!row.tested && <DraftTag label="noch nicht gebacken" />}
               </th>
               <td role="cell" class="flour-overview__flours" data-label="mehl">
                 {row.flours}
               </td>
-              <td role="cell" class="flour-overview__taste" data-label="geschmack">
-                {row.taste === null ? (
-                  <span class="flour-overview__base">basis</span>
-                ) : (
-                  glueUnits(row.taste)
-                )}
+              <td
+                role="cell"
+                class:list={[
+                  'flour-overview__taste',
+                  row.taste === null && 'flour-overview__taste--empty',
+                ]}
+                data-label="geschmack"
+              >
+                {row.taste !== null && glueUnits(row.taste)}
               </td>
             </tr>
           ))}
@@ -103,34 +108,14 @@ const groups = recipes
       ))}
     </table>
   </div>
-</section>
+</HomeFoldSection>
 
 <style>
   /* Round 5, block 23: readable sheet, same values as FlourTable.astro.
    * Rows separated by thin concrete rules, 14px row padding, 17px text
    * (16px on mobile), mono for flour names and labels. */
-  .flour-overview {
-    padding-bottom: var(--space-2xl);
-    scroll-margin-top: var(--space-l);
-  }
-
   .flour-overview__sheet {
     color: var(--ink);
-  }
-
-  /* Black header bar, like the Stückliste head. */
-  .flour-overview__head {
-    padding: 12px 16px;
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .flour-overview__title {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 30px;
-    line-height: 1;
-    text-transform: uppercase;
   }
 
   .flour-overview__table {
@@ -202,22 +187,8 @@ const groups = recipes
     font-size: 14px;
   }
 
-  .flour-overview__base {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: var(--muted);
-  }
-
   /* 390: stacked rows, labels above the values, no sideways scrolling. */
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .flour-overview__head {
-      padding: 12px;
-    }
-
-    .flour-overview__title {
-      font-size: 24px;
-    }
-
     .flour-overview__columns {
       display: none;
     }
@@ -265,6 +236,11 @@ const groups = recipes
     .flour-overview__flours,
     .flour-overview__taste {
       margin-top: 10px;
+    }
+
+    /* The first variant has no taste line: no empty label. */
+    .flour-overview__taste--empty {
+      display: none !important;
     }
 
     .flour-overview__flours::before,

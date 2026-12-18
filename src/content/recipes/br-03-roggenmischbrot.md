@@ -12,7 +12,7 @@ variants:
     label: Mischbrot
     taste: "Hellere Kruste, im Geschmack kaum zu unterscheiden."
     flours: 550 S-Fit
-    tested: false
+    tested: true
     note: "Geht auch mit 230 g Weizenmehl T65 und 230 g Weizenmehl T55, gleiche Wassermenge."
     ingredients:  # Variante 7
       - { amount: 460, unit: g, name: Weizenmehl 550 S-Fit }
@@ -24,7 +24,7 @@ variants:
     label: Bauernbrot
     taste: "Dunklere, dichtere Krume, deutlich herzhafter, wie ein klassisches Mischbrot vom Bäcker."
     flours: "1050"
-    tested: false
+    tested: true
     note: "10 g mehr Wasser, weil das 1050 mehr bindet. Stockgare eher 4–4,5 h, 1050 und Roggen gären zusammen schneller. Früh die Fingerprobe machen."
     ingredients:  # Variante 8
       - { amount: 460, unit: g, name: Weizenmehl Type 1050 }

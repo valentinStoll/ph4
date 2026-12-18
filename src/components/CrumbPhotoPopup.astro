@@ -1,0 +1,171 @@
+---
+/**
+ * Small picture icon next to a bread in "Welches Mehl ergibt welches Brot?"
+ * (round 6, block 34): hover (fine pointer) or keyboard focus shows a small
+ * framed popup with the crumb photo of that bread; on touch a tap toggles it,
+ * Escape closes it. Same mechanism as the camera icon (OriginVideo).
+ *
+ * Without a photo nothing renders (the caller passes `src` only when the
+ * variant has `crumbPhoto`). The image loads lazily, only once the popup has
+ * been opened.
+ */
+import { getImage } from 'astro:assets';
+import { resolvePhoto } from '../lib/photos';
+
+interface Props {
+  /** Photo path as in the content ("/photos/<file>.jpg"). */
+  src?: string;
+  /** Bread name, for the button label and the alt text. */
+  name: string;
+  /** Unique per instance. */
+  id: string;
+}
+
+const { src, name, id } = Astro.props;
+const image = src
+  ? await getImage({ src: resolvePhoto(src), width: 336, format: 'webp' })
+  : undefined;
+const popupId = `${id}-crumb`;
+---
+
+{image && (
+  <span class="crumb-photo" data-crumb-photo>
+    <button
+      type="button"
+      class="crumb-photo__trigger"
+      aria-expanded="false"
+      aria-controls={popupId}
+      aria-label={`Krumenfoto: ${name}`}
+    >
+      <svg class="crumb-photo__icon" viewBox="0 0 16 12" aria-hidden="true">
+        <rect x="0.75" y="0.75" width="14.5" height="10.5" />
+        <path d="M0.75 9.5 L5.5 5 L9 8.25 L11 6.5 L15.25 10" />
+        <circle cx="11.5" cy="3.75" r="1.1" />
+      </svg>
+    </button>
+    <span class="crumb-photo__popup" id={popupId} hidden>
+      <img
+        class="crumb-photo__img"
+        data-src={image.src}
+        width="168"
+        height="126"
+        alt={`Krume: ${name}`}
+        decoding="async"
+      />
+    </span>
+  </span>
+)}
+
+<style>
+  .crumb-photo {
+    position: relative;
+    display: inline-block;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .crumb-photo__trigger {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .crumb-photo__trigger {
+      transition: color var(--dur-fast);
+    }
+
+    .crumb-photo__trigger:hover {
+      color: var(--accent);
+    }
+  }
+
+  .crumb-photo__icon {
+    width: 14px;
+    height: 11px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  /* Framed popup under the icon (Stückliste frame: 2px ink), like OriginVideo. */
+  .crumb-photo__popup {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 5;
+    display: block;
+    width: 176px;
+    padding: 4px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .crumb-photo__popup[hidden] {
+    display: none;
+  }
+
+  .crumb-photo__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../lib/pageInit';
+
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  onEachPageLoad('[data-crumb-photo]', (root) => {
+    const trigger = root.querySelector<HTMLButtonElement>('.crumb-photo__trigger')!;
+    const popup = root.querySelector<HTMLElement>('.crumb-photo__popup')!;
+    const img = popup.querySelector<HTMLImageElement>('img')!;
+
+    const show = () => {
+      if (!img.src && img.dataset.src) img.src = img.dataset.src;
+      popup.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+    };
+    const hide = () => {
+      popup.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+    };
+    const toggle = () => (popup.hidden ? show() : hide());
+
+    const onEnter = () => finePointer.matches && show();
+    const onLeave = () => finePointer.matches && document.activeElement !== trigger && hide();
+    const onClick = () => (finePointer.matches ? show() : toggle());
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !popup.hidden) {
+        hide();
+        trigger.focus();
+      }
+    };
+    const onFocusOut = (event: FocusEvent) => {
+      if (!root.contains(event.relatedTarget as Node | null)) hide();
+    };
+    const onOutside = (event: PointerEvent) => {
+      if (!root.contains(event.target as Node)) hide();
+    };
+    const onFocus = () => trigger.matches(':focus-visible') && show();
+
+    root.addEventListener('mouseenter', onEnter);
+    root.addEventListener('mouseleave', onLeave);
+    trigger.addEventListener('focus', onFocus);
+    trigger.addEventListener('click', onClick);
+    root.addEventListener('keydown', onKey);
+    root.addEventListener('focusout', onFocusOut);
+    document.addEventListener('pointerdown', onOutside);
+    return () => {
+      document.removeEventListener('pointerdown', onOutside);
+      hide();
+    };
+  });
+</script>

@@ -354,28 +354,30 @@ for (const { file, data } of recipes) {
   );
   if (!data.published) row(`Rezepte · Zeile ${data.code} · Marke · DraftTag.astro`, 'entwurf', F);
 }
-row('Mehl-Übersicht · Überschrift · FlourOverview.astro', 'Welches Mehl ergibt welches Brot?', F);
 row(
-  'Mehl-Übersicht · Spaltenköpfe · FlourOverview.astro',
-  'variante / mehl / im vergleich zur basis',
+  'Mehl-Übersicht · Überschrift (ausklappbar) · FlourOverview.astro',
+  'Welches Mehl ergibt welches Brot?',
   F,
 );
+row('Mehl-Übersicht · Spaltenköpfe · FlourOverview.astro', 'variante / mehl / geschmack', F);
 for (const { file, data } of recipes) {
   if (data.variants.length < 2) continue;
-  data.variants.forEach((v, i) =>
+  data.variants.forEach((v, i) => {
+    // The first variant has no taste line (round 6, block 34: no "basis").
+    if (i === 0 && !v.taste) return;
     row(
       `Mehl-Übersicht · ${data.code} „${v.label}“ (Geschmack, gekürzt aus rezept-varianten.md) · ${file} › variants[${i}].taste`,
-      v.taste ?? (i === 0 ? 'basis' : 'TODO(valentin): geschmack'),
-      v.taste ? auto(v.taste) : i === 0 ? F : T,
-    ),
-  );
+      v.taste ?? 'TODO(valentin): geschmack',
+      v.taste ? auto(v.taste) : T,
+    );
+  });
 }
 // Home section "Mehle" (FlourTable.astro), directly above the FAQ (round 5, block 22).
 const flours = YAML.parse(readFileSync('src/content/flours/flours.yaml', 'utf8'));
 {
   const fl = 'Mehle · flours.yaml';
   const st = flours.draft ? E : F;
-  row('Mehle · Kopfleiste · FlourTable.astro', 'Mehle', F);
+  row('Mehle · Überschrift (ausklappbar) · FlourTable.astro', 'Mehle', F);
   row(`${fl} › intro`, flours.intro, st);
   row('Mehle · Spaltenköpfe · FlourTable.astro', 'Mehl / Eiweiß / Besonderheit / Wofür', F);
   flours.groups.forEach((group, g) => {

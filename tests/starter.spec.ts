@@ -42,10 +42,10 @@ test('explanation sections from content render without the draft marker', async 
   expect(await sections.locator('p').allTextContents()).toEqual(paragraphs);
 });
 
-test('home starter sentence is Valentin’s (round 5)', async ({ page }) => {
+test('home starter sentence is Valentin’s (round 6, block 32)', async ({ page }) => {
   await page.goto(basePath());
   await expect(page.locator('.home-starter__intro')).toHaveText(
-    'Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen Starter.',
+    'Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen aktiven Starter.',
   );
 });
 

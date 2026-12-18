@@ -1,0 +1,145 @@
+---
+/**
+ * A home section that folds like the FAQ (round 6, block 34): "Welches Mehl
+ * ergibt welches Brot?" and "Mehle". The section heading has the style of
+ * "Was ich gelernt habe" (Display, uppercase, Reveal sweep) and sits in a
+ * native <details> summary with the FAQ "+", which turns 45° when open.
+ * Starts closed; works without JS. A link to the section's id (e.g. the
+ * recipe page link "welches mehl ergibt welches brot?" → #mehl-uebersicht)
+ * opens it.
+ */
+import Reveal from './Reveal.astro';
+
+interface Props {
+  /** Section id (link target). */
+  id: string;
+  title: string;
+  /** data-home-section value (section order tests). */
+  section: string;
+  class?: string;
+}
+
+const { id, title, section, class: extraClass } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<section
+  id={id}
+  class:list={['home-fold', extraClass]}
+  aria-labelledby={titleId}
+  data-home-section={section}
+  data-home-fold
+>
+  <details class="home-fold__details">
+    <summary class="home-fold__summary">
+      <Reveal as="h2" id={titleId} class="home-fold__heading">
+        {title}
+      </Reveal>
+      <span class="home-fold__plus" aria-hidden="true">
+        +
+      </span>
+    </summary>
+    <div class="home-fold__body">
+      <slot />
+    </div>
+  </details>
+</section>
+
+<style>
+  .home-fold {
+    padding-bottom: var(--space-xl);
+    scroll-margin-top: var(--space-l);
+  }
+
+  .home-fold__summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 16px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .home-fold__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Same as .home-lessons__heading (HomeLessons.astro). */
+  .home-fold :global(.home-fold__heading) {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 72px;
+    line-height: 0.9;
+    text-transform: uppercase;
+    transition: color var(--dur-fast);
+  }
+
+  @media (hover: hover) {
+    .home-fold__summary:hover :global(.home-fold__heading) {
+      color: var(--accent);
+    }
+  }
+
+  /* The FAQ "+" (FaqItem.astro). */
+  .home-fold__plus {
+    justify-self: end;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 44px;
+    line-height: 1;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .home-fold__details[open] .home-fold__plus {
+    transform: rotate(45deg);
+  }
+
+  .home-fold__body {
+    padding-top: var(--space-m);
+    animation: home-fold-open 0.35s ease both;
+  }
+
+  @keyframes home-fold-open {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .home-fold {
+      padding-bottom: var(--space-l);
+    }
+
+    .home-fold :global(.home-fold__heading) {
+      font-size: 34px;
+    }
+
+    .home-fold__plus {
+      font-size: 34px;
+    }
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../lib/pageInit';
+
+  /** Opens the folded section a link points at (#id), then scrolls to it. */
+  function openTarget() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const target = document.getElementById(id);
+    const details = target?.closest('[data-home-fold]')?.querySelector('details');
+    if (!target || !details || details.open) return;
+    details.open = true;
+    target.scrollIntoView();
+  }
+
+  onEachPageLoad('[data-home-fold]', () => {
+    openTarget();
+    window.addEventListener('hashchange', openTarget);
+    return () => window.removeEventListener('hashchange', openTarget);
+  });
+</script>
