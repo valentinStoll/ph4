@@ -851,12 +851,13 @@ test.describe('33. times: no times on the home rows, rough totals, recommended p
       for (const total of await page.locator('.recipe-hero__plan').allTextContents()) {
         expect(total.trim()).toMatch(/^ca\. \d+ h$/);
       }
-      const plans = page.locator('.recipe-toggles button[data-recipe-option="plan"]');
+      const plans = page.locator('.plan-toggle button[data-recipe-option="plan"]');
       // Round 8, block 51: no "empfohlen" line on the button any more (its
       // note says "meine empfehlung", tests/round8.spec.ts); still preselected.
       await expect(plans.filter({ hasText: 'empfohlen' })).toHaveCount(0);
       const pressed = plans.and(page.locator('[aria-pressed="true"]'));
-      await expect(pressed.locator('.recipe-toggles__name')).toHaveText(recommended!);
+      // Round 9, block 58: compact one-line buttons in the Arbeitsplan heading row.
+      await expect(pressed).toHaveText(recommended!);
     });
   }
 });

@@ -46,7 +46,7 @@ test.describe('B-102: horizontal schedule chips stay in their segment and off th
       let shown = 0;
       for (const slug of slugs) {
         await open(page, `rezepte/${slug}/`);
-        const toggles = page.locator('.recipe-toggles button[data-recipe-option="plan"]');
+        const toggles = page.locator('.plan-toggle button[data-recipe-option="plan"]');
         const planCount = Math.max(1, await toggles.count());
         for (let plan = 0; plan < planCount; plan++) {
           if ((await toggles.count()) > 0) await toggles.nth(plan).click();
@@ -178,7 +178,7 @@ test.describe('B-103: bake-time hint below the note, "· schätzung" kept togeth
       await expect(page.locator('[data-factor-hint]'), slug).toHaveCount(withHint ? 2 : 0);
       const defaultPlan = (await page.locator('[data-recipe]').getAttribute('data-active-plan'))!;
       const plans = await page
-        .locator('.recipe-toggles button[data-recipe-option="plan"]')
+        .locator('.plan-toggle button[data-recipe-option="plan"]')
         .evaluateAll((buttons) => buttons.map((button) => (button as HTMLElement).dataset.value!));
       for (const plan of plans) {
         const sheet = pdfSheetName(slug, plan, 2, defaultPlan);
@@ -244,7 +244,7 @@ test.describe('B-105: PDFs follow the flour variant', () => {
       .locator('.recipe-toggles [data-recipe-option="variant"][data-value="dinkelvollkorn"]')
       .click();
     await expectFile(`${slug}-dinkelvollkorn.pdf`);
-    await page.locator('.recipe-toggles [data-recipe-option="plan"][data-value="nacht"]').click();
+    await page.locator('.plan-toggle [data-recipe-option="plan"][data-value="nacht"]').click();
     await page.locator('.recipe-aside [data-scale-toggle]').click();
     await page.locator('.recipe-aside [data-recipe-option="factor"][data-value="2"]').click();
     await expectFile(`${slug}-dinkelvollkorn-nacht-2x.pdf`);

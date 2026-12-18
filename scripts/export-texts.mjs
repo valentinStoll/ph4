@@ -125,7 +125,7 @@ row(
   F,
 );
 row(
-  'Rezeptseite · Umschalter · Beschriftung Plan (nur bei mehr als einem Plan) · RecipeToggles.astro',
+  'Rezeptseite · Arbeitsplan-Kopfzeile · Umschalter, Beschriftung Plan (nur bei mehr als einem Plan) · PlanToggle.astro',
   'plan',
   F,
 );
@@ -681,7 +681,7 @@ for (const { file, slug, data } of recipes) {
       row(`Umschalter plan · Option ${i + 1} · ${file} › plans.${p.id}.label`, p.label, F);
       if (p.choiceNote)
         row(
-          `Umschalter plan · Notiz bei Hover/Antippen${p.id === data.recommendedPlan ? ' (empfohlen: erste Zeile „meine empfehlung“, RecipeToggles.astro)' : ''} · ${file} › plans.${p.id}.choiceNote`,
+          `Umschalter plan · Notiz bei Hover/Antippen${p.id === data.recommendedPlan ? ' (empfohlen: erste Zeile „meine empfehlung“, PlanToggle.astro)' : ''} · ${file} › plans.${p.id}.choiceNote`,
           p.id === data.recommendedPlan ? `meine empfehlung / ${p.choiceNote}` : p.choiceNote,
           F,
         );

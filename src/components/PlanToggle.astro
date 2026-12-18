@@ -1,0 +1,291 @@
+---
+/**
+ * Plan toggle in the Arbeitsplan heading row (round 9, block 58): the heading
+ * on the left, this compact segment toggle on the far right, about as tall as
+ * the heading line, not a large tile. On phones it sits under the heading in
+ * full width. Same look as the Mehl toggles (2px ink frame, the active
+ * segment accent filled), smaller.
+ *
+ * Buttons carry `data-recipe-option="plan"` and `data-value`; the recipe page
+ * script (recipeControls) sets `aria-pressed` and swaps the plan. Rendered
+ * `hidden` (`data-recipe-controls`) and revealed by that script, so without
+ * JS the default plan simply shows. With one plan nothing renders.
+ *
+ * Round 8, block 51 (kept): a small handwritten note (the plan's `choiceNote`,
+ * lowercase) appears on hover or keyboard focus, on touch when a button is
+ * tapped; the recommended plan's note starts with "meine empfehlung". It sits
+ * left of the toggle, in the free part of the heading row, when that has
+ * room, else on its own line under the toggle (always on phones): it never
+ * covers anything, and the buttons never move.
+ */
+interface Plan {
+  id: string;
+  label: string;
+  choiceNote?: string;
+}
+
+interface Props {
+  plans: Plan[];
+  /** Plan the recipe recommends (round 6, block 33). */
+  recommendedPlan?: string;
+  class?: string;
+}
+
+/** First line of the recommended plan's note (round 8, block 51). */
+const RECOMMENDED_LEAD = 'meine empfehlung';
+
+const { plans, recommendedPlan, class: extraClass } = Astro.props;
+const notes = plans
+  .filter((plan) => plan.choiceNote)
+  .map((plan) => ({
+    id: plan.id,
+    domId: `plan-note-${plan.id}`,
+    lead: plan.id === recommendedPlan ? RECOMMENDED_LEAD : undefined,
+    text: plan.choiceNote!,
+  }));
+const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
+---
+
+{plans.length > 1 && (
+  <div
+    class:list={['plan-toggle', extraClass]}
+    data-recipe-controls
+    data-plan-notes={notes.length > 0 ? '' : undefined}
+    hidden
+  >
+    <span id="toggle-plan-label" class="plan-toggle__label">
+      plan
+    </span>
+    <div class="plan-toggle__segments" role="group" aria-labelledby="toggle-plan-label">
+      {plans.map((plan, index) => (
+        <button
+          type="button"
+          class="plan-toggle__button"
+          data-recipe-option="plan"
+          data-value={plan.id}
+          aria-describedby={noteId(plan.id)}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          {plan.label}
+        </button>
+      ))}
+    </div>
+    {notes.map((note) => (
+      <p class="plan-toggle__note" id={note.domId} data-plan-note={note.id} hidden>
+        <span class="plan-toggle__note-body">
+          {note.lead && <span class="plan-toggle__note-lead">{note.lead}</span>}
+          <span>{note.text}</span>
+        </span>
+      </p>
+    ))}
+  </div>
+)}
+
+<style>
+  .plan-toggle {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px 12px;
+  }
+
+  .plan-toggle[hidden] {
+    display: none;
+  }
+
+  .plan-toggle__label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .plan-toggle__segments {
+    display: flex;
+    border: var(--rule) solid var(--ink);
+  }
+
+  /* Compact: one line, about as tall as the heading's capitals. */
+  .plan-toggle__button {
+    height: 34px;
+    padding: 0 12px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 16px;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-fast),
+      color var(--dur-fast);
+  }
+
+  .plan-toggle__button + .plan-toggle__button {
+    border-left: var(--rule) solid var(--ink);
+  }
+
+  /* Final-Rezept `.seg button:hover`: faint accent tint. */
+  @media (hover: hover) {
+    .plan-toggle__button:hover {
+      background-color: rgba(26, 53, 196, 0.12);
+    }
+  }
+
+  .plan-toggle__button[aria-pressed='true'] {
+    background-color: var(--accent);
+    color: var(--paper);
+  }
+
+  /* Handwritten note. Beside: left of the toggle (absolute, right-aligned to
+   * it, centred on its height). Below: its own line under the buttons,
+   * right-aligned (`--below`); only the text block is rotated. */
+  .plan-toggle__note {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 20px);
+    z-index: 1;
+    width: max-content;
+    /* Narrow beside the toggle, so it fits the free part of the heading row
+     * more often (three short lines stay within the heading's height). */
+    max-width: 22ch;
+    margin: 0;
+    color: var(--pencil);
+    font-family: var(--font-hand);
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: right;
+    text-transform: lowercase;
+    transform: translateY(-50%) rotate(-2deg);
+    pointer-events: none;
+  }
+
+  .plan-toggle__note[hidden] {
+    display: none;
+  }
+
+  .plan-toggle__note-lead {
+    display: block;
+    color: var(--accent);
+  }
+
+  .plan-toggle__note-body {
+    display: block;
+  }
+
+  /* contain: its text never widens the toggle (that would wrap the toggle
+   * under the heading and move the buttons). */
+  .plan-toggle__note--below {
+    position: static;
+    contain: inline-size;
+    flex-basis: 100%;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    transform: none;
+  }
+
+  .plan-toggle__note--below .plan-toggle__note-body {
+    width: max-content;
+    max-width: min(34ch, 100%);
+    margin-left: auto;
+    transform: rotate(-1deg);
+  }
+
+  /* Phones: under the heading, full width; label above the buttons. */
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .plan-toggle {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+
+    .plan-toggle[hidden] {
+      display: none;
+    }
+
+    .plan-toggle__label {
+      font-size: 9px;
+    }
+
+    .plan-toggle__button {
+      flex: 1 1 0;
+      height: 44px;
+      font-size: 17px;
+    }
+
+    .plan-toggle__note--below {
+      margin: 6px 0 10px;
+      text-align: left;
+    }
+
+    .plan-toggle__note--below .plan-toggle__note-body {
+      margin-left: 0;
+    }
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../lib/pageInit';
+
+  // Round 8, block 51: plan notes on hover / keyboard focus, on touch on tap.
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const phone = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)');
+  /** Space between the note and the heading text or the toggle. */
+  const NOTE_GAP = 20;
+
+  onEachPageLoad('[data-plan-notes]', (toggle) => {
+    const notes = [...toggle.querySelectorAll<HTMLElement>('[data-plan-note]')];
+    const buttons = [...toggle.querySelectorAll<HTMLButtonElement>('[data-recipe-option="plan"]')];
+    const heading = toggle.parentElement?.querySelector<HTMLElement>('h2');
+
+    const hide = () => notes.forEach((note) => (note.hidden = true));
+    /** Beside the toggle when the heading row leaves room on its left, else below. */
+    const place = (note: HTMLElement) => {
+      note.classList.remove('plan-toggle__note--below');
+      if (phone.matches || !heading) {
+        note.classList.add('plan-toggle__note--below');
+        return;
+      }
+      const headingText = document.createRange();
+      headingText.selectNodeContents(heading);
+      const room =
+        toggle.getBoundingClientRect().left - headingText.getBoundingClientRect().right - NOTE_GAP;
+      if (note.getBoundingClientRect().width + NOTE_GAP > room) {
+        note.classList.add('plan-toggle__note--below');
+      }
+    };
+    const show = (planId: string | undefined) => {
+      hide();
+      const note = notes.find((candidate) => candidate.dataset.planNote === planId);
+      if (!note) return;
+      note.hidden = false;
+      place(note);
+      // The hand font may load only now: place it again with its real width.
+      document.fonts.ready.then(() => !note.hidden && place(note));
+    };
+
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    for (const button of buttons) {
+      const plan = button.dataset.value;
+      button.addEventListener('mouseenter', () => finePointer.matches && show(plan), { signal });
+      button.addEventListener('mouseleave', () => finePointer.matches && hide(), { signal });
+      button.addEventListener('focus', () => button.matches(':focus-visible') && show(plan), {
+        signal,
+      });
+      button.addEventListener('blur', hide, { signal });
+      button.addEventListener('click', () => !finePointer.matches && show(plan), { signal });
+    }
+    document.addEventListener(
+      'pointerdown',
+      (event) => !toggle.contains(event.target as Node) && hide(),
+      { signal },
+    );
+    return () => {
+      listeners.abort();
+      hide();
+    };
+  });
+</script>

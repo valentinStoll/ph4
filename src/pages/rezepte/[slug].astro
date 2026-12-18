@@ -18,6 +18,7 @@ import PageHero from '../../components/PageHero.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import DimensionLine from '../../components/DimensionLine.astro';
 import RecipeToggles from '../../components/RecipeToggles.astro';
+import PlanToggle from '../../components/PlanToggle.astro';
 import DetailPhoto from '../../components/DetailPhoto.astro';
 import PartsList from '../../components/PartsList.astro';
 import PartsSheet from '../../components/PartsSheet.astro';
@@ -179,10 +180,8 @@ const pdfLinkData = {
 
     <RecipeToggles
       variants={recipe.variants}
-      plans={recipe.plans}
       variantAxes={recipe.variantAxes}
       overviewHref={overviewHref}
-      recommendedPlan={recipe.recommendedPlan}
       defaultVariant={defaultVariant.id}
     />
     {recipe.variants.length > 1 && (
@@ -250,9 +249,17 @@ const pdfLinkData = {
       </aside>
 
       <section class="recipe-work" aria-labelledby="arbeitsplan">
-        <SectionHeading id="arbeitsplan" class="recipe-work__heading">
-          Arbeitsplan
-        </SectionHeading>
+        {/* Round 9, block 58: the plan toggle sits in the heading row. */}
+        <div class="recipe-work__head">
+          <SectionHeading id="arbeitsplan" class="recipe-work__heading">
+            Arbeitsplan
+          </SectionHeading>
+          <PlanToggle
+            plans={recipe.plans}
+            recommendedPlan={recipe.recommendedPlan}
+            class="recipe-work__plan-toggle"
+          />
+        </div>
         <WorkPlan
           plans={recipe.plans}
           activePlan={defaultPlan.id}
@@ -429,8 +436,29 @@ const pdfLinkData = {
     display: block;
   }
 
-  .recipe-work :global(.recipe-work__heading) {
+  /* Round 9, block 58: heading left, plan toggle far right. Top-aligned so a
+   * note on its own line under the toggle never moves the buttons; the
+   * toggle (34px buttons + 2 × 2px frame) is centred on the heading line. */
+  .recipe-work__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 24px;
     margin-bottom: 18px;
+  }
+
+  .recipe-work :global(.recipe-work__heading) {
+    margin: 0;
+  }
+
+  .recipe-work__head :global(.recipe-work__plan-toggle) {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-top: calc(
+      (var(--section-heading-size) * var(--section-heading-leading) - 34px - 2 * var(--rule)) / 2
+    );
+    margin-left: auto;
   }
 
   /* Beispiel-Zeitplan. */
@@ -548,6 +576,18 @@ const pdfLinkData = {
 
     .recipe-work :global(.recipe-work__heading) {
       margin-bottom: 0;
+    }
+
+    /* Phones: the toggle under the heading, full width. */
+    .recipe-work__head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin-bottom: 0;
+    }
+
+    .recipe-work__head :global(.recipe-work__plan-toggle) {
+      margin: 0;
     }
 
     .recipe-schedule {

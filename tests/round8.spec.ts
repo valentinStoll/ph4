@@ -126,7 +126,7 @@ test.describe('51. plan notes', () => {
   for (const [slug, recommended, notes] of NOTES) {
     test(`${slug}: note on hover or tap, never over anything`, async ({ page }, testInfo) => {
       await open(page, `rezepte/${slug}/`);
-      const plans = page.locator('.recipe-toggles [data-recipe-option="plan"]');
+      const plans = page.locator('.plan-toggle [data-recipe-option="plan"]');
       // No "(empfohlen)" on the buttons; the recommended plan is preselected.
       await expect(plans.filter({ hasText: 'empfohlen' })).toHaveCount(0);
       await expect(plans.and(page.locator('[aria-pressed="true"]'))).toHaveAttribute(
@@ -154,12 +154,11 @@ test.describe('51. plan notes', () => {
           () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
         );
         const hits = await visibleNote.evaluate((note) => {
-          const box = note
-            .querySelector('.recipe-toggles__plan-note-body')!
-            .getBoundingClientRect();
+          const box = note.querySelector('.plan-toggle__note-body')!.getBoundingClientRect();
           return [
             ...document.querySelectorAll(
-              '.recipe-toggles button, .recipe-toggles__label, .recipe-toggles__overview, .recipe-variant-info p:not([hidden]), .page-hero, .recipe-body',
+              // Round 9, block 58: the toggle sits in the Arbeitsplan heading row.
+              '.plan-toggle button, .plan-toggle__label, .recipe-work__head h2, .recipe-work__head ~ *, .recipe-aside, .recipe-toggles',
             ),
           ]
             .filter((element) => {
