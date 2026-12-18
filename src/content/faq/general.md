@@ -38,11 +38,10 @@ entries:
     tag: abkürzung
     question: "Welcher Teil des Starters kommt zurück in den Kühlschrank?"
     answer: "Ich möchte immer einen möglichst aktiven und gesunden Starter behalten. Deshalb nehme ich direkt beim Teigmischen eine kleine Menge vom aktiven Starter und füttere sie nochmal im Verhältnis 1:1:1. Dann lasse ich sie noch 1 h bei Zimmertemperatur stehen, bevor sie in den Kühlschrank kommt. Dort lasse ich den Starter bis zu einer Woche, aber meistens brauche ich ihn eh schon vorher wieder."
-  # TODO(valentin): confirm "8 bis 12 h" (progress.md, Questions).
   - topic: Starter
     tag: abkürzung
     question: "Mein Starter ist zu früh fertig."
-    answer: "Wenn du nicht die Möglichkeit hast, den Starter später zu füttern, kannst du ihn auch einfach in einem höheren Verhältnis wie 1:5:5 füttern. Dadurch hat er mehr Futter und braucht entsprechend länger, bis er an seinem Peak ankommt. Bei so einem Verhältnis würde ich je nach Temperatur grob von 8 bis 12 h ausgehen."
+    answer: "Wenn du nicht die Möglichkeit hast, den Starter später zu füttern, kannst du ihn auch einfach in einem höheren Verhältnis wie 1:5:5 füttern. Dadurch hat er mehr Futter und braucht entsprechend länger, bis er an seinem Peak ankommt. Bei so einem Verhältnis würde ich je nach Temperatur grob von 10–16 h ausgehen. Im Sommer schneller, im Winter langsamer."
   - topic: Starter
     question: "Was ist Discard, und muss ich den wegwerfen?"
     answer: |-

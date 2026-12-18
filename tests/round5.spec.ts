@@ -47,7 +47,7 @@ test.describe('2. starter page', () => {
     );
     await expect(page.locator('.starter-page__intro')).toHaveCount(0);
     const stage = page.locator('.starter-page__jar .starter-jar__stage').nth(1);
-    await expect(stage.locator('.starter-jar__time')).toHaveText('3–4 h');
+    await expect(stage.locator('.starter-jar__time')).toHaveText('3–6 h');
     await expect(stage.locator('.starter-jar__label')).toHaveText('verdoppelt, jetzt backen');
     await expect(stage.locator('.starter-jar__stage-note')).toHaveText('im winter eher 4–6 h');
     const rows = page.locator('.starter-aside .starter-feed__row');
@@ -66,7 +66,7 @@ test.describe('2. starter page', () => {
     await expect(page.locator('[data-starter-note-target]')).toHaveText('Roggenanteil');
     const guide = page.locator('.starter-work__guide .starter-feed__row');
     await expect(guide).toHaveCount(3);
-    await expect(guide.nth(1)).toContainText('TODO(valentin)');
+    await expect(guide.nth(1)).toContainText('8–12 h');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       page.viewportSize()!.width,
     );
@@ -683,5 +683,43 @@ test.describe('16. variant names', () => {
     await expect(page.locator('body')).toContainText(/weißbrot/i);
     await open(page, 'pdf/br-03-roggenmischbrot-herzhaft/');
     await expect(page.locator('body')).toContainText(/bauernbrot/i);
+  });
+});
+
+test.describe('17. starter times', () => {
+  const TIMES = { '1:1:1': '3–6 h', '1:3:3': '8–12 h', '1:5:5': '10–16 h' };
+
+  test('Merkhilfe peaks and the season line', async ({ page }) => {
+    await open(page, 'starter/');
+    const guide = page.locator('.starter-work__guide');
+    for (const [ratio, time] of Object.entries(TIMES))
+      await expect(guide.locator('tr').filter({ hasText: ratio })).toContainText(time);
+    await expect(guide).toContainText('im Sommer schneller, im Winter langsamer');
+    await expect(guide).not.toContainText('TODO(valentin)');
+    await expect(page.locator('.starter-work')).toContainText('nach etwa 3–6 h sein Maximum');
+  });
+
+  test('FAQ 1:5:5 answer and recipe starter steps', ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
+    const faq = readFileSync('src/content/faq/general.md', 'utf8');
+    expect(faq).toContain('grob von 10–16 h ausgehen. Im Sommer schneller, im Winter langsamer.');
+    expect(faq.match(/im Sommer schneller, im Winter langsamer/gi)).toHaveLength(1);
+    let steps = 0;
+    for (const file of readdirSync('src/content/recipes').filter((name) => name.endsWith('.md'))) {
+      const data = YAML.parse(
+        readFileSync(`src/content/recipes/${file}`, 'utf8').split(/^---$/m)[1],
+      );
+      for (const plan of data.plans) {
+        for (const step of plan.steps)
+          if (/warten bis er verdoppelt ist/.test(step.text)) {
+            expect(step.duration, `${file} ${plan.id}`).toBe('3–6 h');
+            steps += 1;
+          }
+        for (const segment of plan.schedule?.segments ?? [])
+          if (segment.kind === 'starter' && segment.duration !== 'über nacht')
+            expect(segment.duration, `${file} ${plan.id}`).toBe('3–6 h');
+      }
+    }
+    expect(steps).toBe(16);
   });
 });

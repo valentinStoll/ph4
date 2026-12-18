@@ -20,7 +20,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
     duration: ca. 24 h
     steps:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter raus, füttern", duration: "5 min" }
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
       - { phase: Mittags, text: "Mehl, Wasser und Starter mischen. Dann Salz und 15 ml Olivenöl einarbeiten.", pdf: "mehl, wasser + starter mischen, salz + 15 ml olivenöl rein", duration: "" }
       - { phase: Mittags, text: "Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten.", pdf: "stockgare, 3–4× falten alle 30 min, nie kneten", duration: "3–4 h", note: "ich nehme für focaccia warmes wasser." }
       - { phase: Nachmittags, text: "Die Form mit Backpapier auslegen und reichlich Olivenöl hineingeben. Den Teig in die Form geben, abdecken und in den Kühlschrank stellen.", pdf: "form mit backpapier + viel öl, teig rein, abgedeckt in den kühlschrank", duration: "12–16 h" }
@@ -49,7 +49,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
     label: An einem Tag
     duration: ca. 10 h
     steps:
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
       - { phase: Mittags, text: "Mehl, Wasser und Starter mischen. Dann Salz und 15 ml Olivenöl einarbeiten.", pdf: "mehl, wasser + starter mischen, salz + 15 ml olivenöl rein", duration: "" }
       - { phase: Nachmittags, text: "Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten. Ab dem Starter gerechnet dauert die Stockgare etwa 5 h.", pdf: "stockgare, 3–4× falten alle 30 min, nie kneten (ca. 5 h ab starter)", duration: "ca. 5 h", note: "ich nehme für focaccia warmes wasser." }
       - { phase: Abends, text: "Die Form mit Backpapier auslegen und reichlich Olivenöl hineingeben. Den Teig hineingeben, mit geölten Fingern in die Ecken schieben und 45 min ruhen lassen. Nicht mehr falten.", pdf: "form mit backpapier + viel öl, teig rein, in die ecken schieben, 45 min ruhen", duration: "45 min" }
@@ -58,7 +58,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
     schedule:
       start: { day: tag 1, clock: "09:30" }
       segments:
-        - { from: 0, to: 3.5, kind: starter, label: starter, duration: "3–4 h" }
+        - { from: 0, to: 3.5, kind: starter, label: starter, duration: "3–6 h" }
         - { from: 3.5, to: 8.5, kind: dough, label: stockgare, duration: "ca. 5 h" }
         - { from: 8.5, to: 9.25, kind: dough, label: "in der form", duration: "45 min" }
         - { from: 9.25, to: 9.67, kind: oven, label: ofen, duration: "22–25 min" }

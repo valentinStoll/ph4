@@ -49,6 +49,8 @@ interface Props {
     rows: FeedRow[];
     /** Optional column heads (mono, small): label, value, extra. */
     columns?: [string, string, string?];
+    /** Optional mono line under the rows, like the Stückliste footer. */
+    note?: string;
   };
   /** Yield label at 1× (default "1 laib"). */
   yieldLabel?: string;
@@ -119,6 +121,11 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
           ))}
         </tbody>
       </table>
+      {feed.note && (
+        <p class="parts-list__foot" data-feed-note>
+          {feed.note}
+        </p>
+      )}
     </>
   ) : (
     <>

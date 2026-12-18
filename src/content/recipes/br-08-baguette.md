@@ -20,7 +20,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
     duration: ca. 26 h
     steps:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter raus, füttern", duration: "5 min" }
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
       - { phase: Morgens, text: "Mehl mit 320 g Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "mehl + 320 g wasser mischen (autolyse)", duration: "45 min" }
       - { phase: Morgens, text: "Starter einarbeiten und 30 min ruhen lassen.", pdf: "starter einarbeiten, 30 min ruhen", duration: "30 min" }
       - { phase: Morgens, text: "Salz mit den restlichen 20 g Wasser einarbeiten und 30 min ruhen lassen.", pdf: "salz + 20 g wasser einarbeiten, 30 min ruhen", duration: "30 min" }
@@ -56,7 +56,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
     label: An einem Tag
     duration: ca. 10 h
     steps:
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
       - { phase: Morgens, text: "Mehl mit 320 g Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "mehl + 320 g wasser mischen (autolyse)", duration: "45 min" }
       - { phase: Morgens, text: "Starter einarbeiten und 30 min ruhen lassen.", pdf: "starter einarbeiten, 30 min ruhen", duration: "30 min" }
       - { phase: Morgens, text: "Salz mit den restlichen 20 g Wasser einarbeiten und 30 min ruhen lassen.", pdf: "salz + 20 g wasser einarbeiten, 30 min ruhen", duration: "30 min" }
@@ -69,7 +69,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
     schedule:
       start: { day: tag 1, clock: "06:30" }
       segments:
-        - { from: 0, to: 3.5, kind: starter, label: starter, duration: "3–4 h" }
+        - { from: 0, to: 3.5, kind: starter, label: starter, duration: "3–6 h" }
         - { from: 3.5, to: 4.25, kind: dough, label: autolyse, duration: "45 min" }
         - { from: 4.25, to: 8.25, kind: dough, label: stockgare, duration: "ca. 4 h" }
         - { from: 8.25, to: 8.58, kind: dough, label: vorformen, duration: "20 min" }

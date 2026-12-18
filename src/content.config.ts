@@ -276,6 +276,8 @@ const starterSchema = z.object({
       }),
     )
     .optional(),
+  // One short line under the Merkhilfe (round 5, block 17).
+  feedGuideNote: z.string().min(1).optional(),
   // Framed "detail" photo in the aside, below the Fütterung block.
   photo: z
     .object({ src: photoPathSchema, alt: z.string().min(1), caption: z.string().min(1) })

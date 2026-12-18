@@ -12,7 +12,7 @@ jarStages:
   - { label: gefüttert, time: "0 h", hint: "TODO(valentin)" }
   - {
       label: "verdoppelt, jetzt backen",
-      time: "3–4 h",
+      time: "3–6 h",
       hint: "TODO(valentin)",
       note: "im winter eher 4–6 h",
     }
@@ -24,7 +24,7 @@ sections:
       - "1:1:1 sind Anteile von Starter, Mehl und Wasser. Zum Beispiel 50 g Starter, 50 g Mehl und 50 g Wasser. Ein höheres Verhältnis, z. B. 1:3:3, füttere ich ab und zu, wenn es sehr warm ist oder ich erst zu einem späteren Zeitpunkt backen will."
   - heading: Temperatur und Zeit
     body:
-      - "Je wärmer, desto schneller erreicht der Starter seinen Peak. Bei Zimmertemperatur erreicht mein Starter nach etwa 3–4 h sein Maximum. Du wirst aber merken, dass das im Sommer schneller geht als im Winter."
+      - "Je wärmer, desto schneller erreicht der Starter seinen Peak. Bei Zimmertemperatur erreicht mein Starter nach etwa 3–6 h sein Maximum. Du wirst aber merken, dass das im Sommer schneller geht als im Winter."
     note:
       text: "Wenn es mal schnell gehen soll: Starter in den Ofen und Licht an. Bei 26–28 °C erreicht der Starter oft schon nach 2–3 h seinen Peak."
   - heading: Welches Mehl
@@ -37,12 +37,12 @@ sections:
     body:
       - "Man kann den Starter auch ganz einfach umstellen. Ich füttere meinen Weizenstarter einfach ein paar Mal mit Roggenmehl. Dann ist der Weizenanteil irgendwann nur noch verschwindend gering, und ich habe einen reinen Roggenstarter."
 # Merkhilfe (Valentin round 5): when to bake, feed ratio, peak after about.
-# 1:3:3 is not in incoming/rezepte-sauerteig.md (it has 1:2:2 → 5–6 h and
-# 1:5:5 → 10–12 h); 6–8 h is interpolated from that logic, TODO(valentin): bestätigen.
+# Times are Valentin's uniform values (round 5, block 17), used everywhere.
 feedGuide:
-  - { when: "in 3–4 h backen", ratio: "1:1:1", peak: "3–4 h" }
-  - { when: nachmittags backen, ratio: "1:3:3", peak: "6–8 h", unconfirmed: true }
-  - { when: nächster Morgen, ratio: "1:5:5 (abends)", peak: "10–12 h" }
+  - { when: "in 3–6 h backen", ratio: "1:1:1", peak: "3–6 h" }
+  - { when: nachmittags backen, ratio: "1:3:3", peak: "8–12 h" }
+  - { when: nächster Morgen, ratio: "1:5:5 (abends)", peak: "10–16 h" }
+feedGuideNote: "im Sommer schneller, im Winter langsamer"
 # Valentin round 4 (IMG_1190, photo look, square crop around the jar).
 photo:
   src: /photos/starter-glas.jpg

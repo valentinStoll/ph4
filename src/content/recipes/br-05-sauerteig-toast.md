@@ -59,7 +59,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
     label: An einem Tag
     duration: ca. 12 h
     steps:
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
       - { phase: Morgens, text: "25 g Mehl und 125 g Haferdrink unter Rühren erhitzen, bis eine dicke Paste entsteht (Kochstück). Abkühlen lassen. Das geht auch schon am Vorabend.", pdf: "kochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend)", duration: "1 h" }
       - { phase: Morgens, text: "Das Kochstück mit Mehl, Haferdrink, Starter und Zucker mischen und 30 min ruhen lassen.", pdf: "kochstück, mehl, haferdrink, starter + zucker mischen, 30 min ruhen", duration: "30 min" }
       - { phase: Morgens, text: "Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten, bis der Teig den Fenstertest besteht.", pdf: "salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein bis zum fenstertest", duration: "" }
@@ -71,7 +71,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
     schedule:
       start: { day: tag 1, clock: "06:30" }
       segments:
-        - { from: 0, to: 3.5, kind: starter, label: starter, duration: "3–4 h" }
+        - { from: 0, to: 3.5, kind: starter, label: starter, duration: "3–6 h" }
         - { from: 3.5, to: 4, kind: dough, label: mischen, duration: "30 min" }
         - { from: 4, to: 7.5, kind: dough, label: stockgare, duration: "3–4 h" }
         - { from: 7.5, to: 8, kind: dough, label: formen, duration: "30 min" }
@@ -90,7 +90,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
     duration: ca. 28 h
     steps:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter raus, füttern", duration: "5 min" }
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
       - { phase: Morgens, text: "25 g Mehl und 125 g Haferdrink unter Rühren erhitzen, bis eine dicke Paste entsteht (Kochstück). Abkühlen lassen. Das geht auch schon am Vorabend.", pdf: "kochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend)", duration: "1 h" }
       - { phase: Morgens, text: "Das Kochstück mit Mehl, Haferdrink, Starter und Zucker mischen und 30 min ruhen lassen.", pdf: "kochstück, mehl, haferdrink, starter + zucker mischen, 30 min ruhen", duration: "30 min" }
       - { phase: Morgens, text: "Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten, bis der Teig den Fenstertest besteht.", pdf: "salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein bis zum fenstertest", duration: "" }

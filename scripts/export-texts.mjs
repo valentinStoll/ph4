@@ -536,6 +536,8 @@ if (starter.feedGuide) {
       r.unconfirmed ? T : F,
     ),
   );
+  if (starter.feedGuideNote)
+    row('Merkhilfe · Zeile darunter · st-00-starter.md › feedGuideNote', starter.feedGuideNote, F);
 }
 row('Knopf unten · starter.astro', 'Zu allen Rezepten', F);
 

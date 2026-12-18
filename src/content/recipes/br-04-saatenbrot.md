@@ -25,7 +25,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md (Grundablauf Laib), pdf line
     steps:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter raus, füttern", duration: "5 min" }
       - { phase: Vorabend, text: "30 g Leinsamen mit 60 g kochendem Wasser übergießen und quellen lassen (Quellstück). Es braucht mindestens 2 h und muss vor dem Einarbeiten komplett abgekühlt sein.", pdf: "30 g leinsamen mit 60 g kochendem wasser (quellstück), mind. 2 h, ganz abkühlen", duration: "5 min" }
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
       - { phase: Mittags, text: "Mehl und Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "mehl + wasser mischen (autolyse), noch ohne starter + salz", duration: "45 min" }
       - { phase: Mittags, text: "Starter einarbeiten und 30 min ruhen lassen.", pdf: "starter einarbeiten, 30 min ruhen", duration: "30 min" }
       - { phase: Mittags, text: "Salz, das abgekühlte Quellstück und 20 g Hanfsamen einarbeiten und 30 min ruhen lassen. Der Teig wirkt kurz zerrissen, das gibt sich beim Falten.", pdf: "salz, quellstück + 20 g hanfsamen einarbeiten, 30 min ruhen", duration: "30 min" }
@@ -39,7 +39,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md (Grundablauf Laib), pdf line
       start: { day: vorabend, clock: "21:00" }
       segments:
         - { from: 0, to: 12.5, kind: starter, label: starter, duration: "über nacht" }
-        - { from: 12.5, to: 16, kind: starter, label: starter, duration: "3–4 h" }
+        - { from: 12.5, to: 16, kind: starter, label: starter, duration: "3–6 h" }
         - { from: 16, to: 16.75, kind: dough, label: autolyse, duration: "45 min" }
         - { from: 16.75, to: 22.5, kind: dough, label: stockgare, duration: "5–6 h" }
         - { from: 22.5, to: 23.17, kind: dough, label: formen, duration: "40 min" }
@@ -60,7 +60,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md (Grundablauf Laib), pdf line
     label: An einem Tag
     duration: ca. 13 h
     steps:
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–4 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
       - { phase: Morgens, text: "30 g Leinsamen mit 60 g kochendem Wasser übergießen und quellen lassen (Quellstück). Es braucht mindestens 2 h und muss vor dem Einarbeiten komplett abgekühlt sein.", pdf: "30 g leinsamen mit 60 g kochendem wasser (quellstück), mind. 2 h, ganz abkühlen", duration: "5 min" }
       - { phase: Mittags, text: "Mehl und Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "mehl + wasser mischen (autolyse), noch ohne starter + salz", duration: "45 min" }
       - { phase: Mittags, text: "Starter einarbeiten und 30 min ruhen lassen.", pdf: "starter einarbeiten, 30 min ruhen", duration: "30 min" }
@@ -75,7 +75,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md (Grundablauf Laib), pdf line
     schedule:
       start: { day: tag 1, clock: "09:30" }
       segments:
-        - { from: 0, to: 3.5, kind: starter, label: starter, duration: "3–4 h" }
+        - { from: 0, to: 3.5, kind: starter, label: starter, duration: "3–6 h" }
         - { from: 3.5, to: 4.25, kind: dough, label: autolyse, duration: "45 min" }
         - { from: 4.25, to: 10, kind: dough, label: stockgare, duration: "5–6 h" }
         - { from: 10, to: 10.67, kind: dough, label: formen, duration: "40 min" }
