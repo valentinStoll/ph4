@@ -90,9 +90,11 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [x] 24. List in REPORT.md every FAQ entry not from Valentin's own answers (doc "pH4 Texte"); do not delete.
 - [x] 25. Margin-note arrows on all pages: point at the middle of the meant line/paragraph, never overlap, slight variation; starter jar note "im winter eher 4–6 h" right of its text; one screenshot per note.
 - [x] 26. Merkhilfe: times only once, in the right column (values as in 17).
-- [ ] 27. "Über pH4": text untouched (Valentin edits it himself).
+- [x] 27. "Über pH4": text untouched (Valentin edits it himself).
 
 Assumptions (round 5):
+
+- Block 27: "Über pH4" (src/content/site.ts › HOME_INTRO.about) is untouched in blocks 21–27; Valentin edits it himself. No commit changed it in this round after block 9.
 
 - Block 26: the Merkhilfe's first row said "in 3–6 h backen"; it now says "bald backen" (the other rows already had no times: "nachmittags backen", "nächster Morgen"). The times stay only in the right column: 3–6 h, 8–12 h, 10–16 h (values from block 17). "bald backen" is my wording, see Questions.
 
