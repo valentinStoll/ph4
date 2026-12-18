@@ -9,3 +9,6 @@ content/rohmaterial-aus-chat.md
 test-results/
 playwright-report/
 blob-report/
+
+# Local Python environment for tools/photo_look.py (Valentin, round 8 answers)
+.venv/
