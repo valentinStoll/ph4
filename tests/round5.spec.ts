@@ -1075,3 +1075,23 @@ test.describe('38. flour overview link in the same place', () => {
     for (const place of places) expect(place).toEqual({ x: 0, belowToggles: true });
   });
 });
+
+test.describe('39. starter page', () => {
+  test('Merkhilfe without "(abends)", jar caption, whole Schriftfeld', async ({
+    page,
+  }, testInfo) => {
+    await open(page, 'starter/');
+    await expect(page.locator('main')).not.toContainText('(abends)');
+    await expect(page.locator('.starter-aside__photo figcaption')).toContainText(
+      'So sieht mein aktiver Starter vor dem Backen aus (hier als Weizenvollkorn-Starter).',
+      { ignoreCase: true },
+    );
+    if (testInfo.project.name.startsWith('mobile')) return;
+    // The lone "blatt" field spans the block: no column rule into an empty cell.
+    const block = (await page.locator('.title-block').boundingBox())!;
+    const field = page.locator('.title-block__field').last();
+    const box = (await field.boundingBox())!;
+    expect(Math.abs(box.width - (block.width - 4))).toBeLessThanOrEqual(1);
+    await expect(field).toHaveCSS('border-right-width', '0px');
+  });
+});

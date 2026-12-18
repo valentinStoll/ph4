@@ -301,7 +301,7 @@ Seite /starter/.
 | Fütterung · Zeile 02 · starter.astro / st-00-starter.md › flour | Mehl / Weizenvollkorn | fertig |
 | Fütterung · Zeile 03 · starter.astro / st-00-starter.md › feeding.schedule | Rhythmus / am Tag vor dem Backen, sonst alle 5–7 Tage | fertig |
 | Fütterung · Zeile 04 · starter.astro / st-00-starter.md › feeding.storage | Lagerung / Kühlschrank | fertig |
-| Foto Starterglas · Beschriftung (Kasten / Text) · DetailPhoto.astro / st-00-starter.md › photo.caption | detail / so sieht mein aktiver starter aus (hier mit weizenvollkorn) | fertig |
+| Foto Starterglas · Beschriftung (Kasten / Text) · DetailPhoto.astro / st-00-starter.md › photo.caption | detail / So sieht mein aktiver Starter vor dem Backen aus (hier als Weizenvollkorn-Starter). | fertig |
 | Foto Starterglas · Alternativtext, vorgelesen · st-00-starter.md › photo.alt | Aktiver Weizenvollkorn-Starter im Glas, von oben, mit Blasen an der Oberfläche. | fertig |
 | Schriftfeld · objekt (nur Desktop) · starter.astro | objekt / Starter | fertig |
 | Schriftfeld · blatt · starter.astro | blatt / ST-00 | fertig |
@@ -320,7 +320,7 @@ Seite /starter/.
 | Merkhilfe · Spaltenköpfe · starter.astro | wann backen / fütterung / peak nach ca. | fertig |
 | Merkhilfe · Zeile 01 · st-00-starter.md › feedGuide[0] | bald backen / 1:1:1 / 3–6 h | fertig |
 | Merkhilfe · Zeile 02 · st-00-starter.md › feedGuide[1] | nachmittags backen / 1:3:3 / 8–12 h | fertig |
-| Merkhilfe · Zeile 03 · st-00-starter.md › feedGuide[2] | nächster Morgen / 1:5:5 (abends) / 10–16 h | fertig |
+| Merkhilfe · Zeile 03 · st-00-starter.md › feedGuide[2] | nächster Morgen / 1:5:5 / 10–16 h | fertig |
 | Merkhilfe · Zeile darunter · st-00-starter.md › feedGuideNote | im Sommer schneller, im Winter langsamer | fertig |
 | Knopf unten · starter.astro | Zu allen Rezepten | fertig |
 

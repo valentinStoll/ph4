@@ -41,11 +41,11 @@ sections:
 feedGuide:
   - { when: bald backen, ratio: "1:1:1", peak: "3–6 h" }
   - { when: nachmittags backen, ratio: "1:3:3", peak: "8–12 h" }
-  - { when: nächster Morgen, ratio: "1:5:5 (abends)", peak: "10–16 h" }
+  - { when: nächster Morgen, ratio: "1:5:5", peak: "10–16 h" }
 feedGuideNote: "im Sommer schneller, im Winter langsamer"
 # Valentin round 4 (IMG_1190, photo look, square crop around the jar).
 photo:
   src: /photos/starter-glas.jpg
   alt: "Aktiver Weizenvollkorn-Starter im Glas, von oben, mit Blasen an der Oberfläche."
-  caption: "so sieht mein aktiver starter aus (hier mit weizenvollkorn)"
+  caption: "So sieht mein aktiver Starter vor dem Backen aus (hier als Weizenvollkorn-Starter)."
 ---

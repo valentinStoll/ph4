@@ -59,8 +59,11 @@ One commit per block, then REPORT.md (screenshots 1512 / 390 in .shots/final/) a
 - [x] 36. Every flour variant has a hint line, the first one too; without a note "TODO(valentin): hinweis zu dieser variante". Existing hint texts unchanged.
 - [x] 37. Amount labels: loaf breads (BR-01 to BR-04) say "kleiner laib", "1 laib", "großer laib", "2 laibe" in the Stückliste head (page, sheet, PDF); toast, focaccia, ciabatta keep "<Faktor> menge".
 - [x] 38. Link "welches mehl ergibt welches brot?" in the same place on all recipes with variants: own line, left, under the toggles (as on BR-02).
+- [x] 39. Starter page: Merkhilfe "1:5:5" without "(abends)"; Schriftfeld "objekt STARTER" repaired (before/after screenshots); jar caption "So sieht mein aktiver Starter vor dem Backen aus (hier als Weizenvollkorn-Starter)."
 
 Assumptions (round 6):
+
+- Block 39: the Schriftfeld grid assumed pairs of fields after "objekt"; the starter page has only "blatt", which got the column rule and an empty cell beside it. A lone last field now spans both columns without that rule (the recipe pages have four fields and are unchanged; mobile shows only "blatt" anyway). The caption is stored with Valentin's exact wording and capitals; the caption bar sets its mono text lowercase like every photo caption on the site ("krume · weizenbrot"), so it reads lowercase on the page.
 
 - Block 38: the link is a full-width item of the toggle row (desktop), 6px under the toggles; mobile already stacked it under them (unchanged). To keep the Stückliste bar and "Arbeitsplan" starting in the first screen at 1280×800 after blocks 33–38 added lines, the space under the toggles is a bit tighter (toggle row padding 18/12 instead of 18/18, hint line 8px instead of 12px above, body gap clamp(20px, 3vh, 56px) instead of clamp(24px, 3.3vh, 56px)). The above-the-fold test now measures the real BR-01 subtitle (subtitles are final since round 5) instead of an injected two-line one.
 

@@ -90,6 +90,14 @@ const keepTogether = (value: string) =>
     grid-column: span 2;
   }
 
+  /* Round 6, block 39: a field left alone in the last row (the starter page
+   * has only objekt + blatt) spans both columns, without the column rule
+   * that otherwise ran into an empty cell. */
+  .title-block__field:nth-child(even):last-child {
+    grid-column: span 2;
+    border-right: 0;
+  }
+
   dt {
     font-family: var(--font-mono);
     font-size: 9px;
