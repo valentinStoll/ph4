@@ -830,8 +830,9 @@ test.describe('33. times: no times on the home rows, rough totals, recommended p
     'br-03-roggenmischbrot': 'Über Nacht',
     'br-04-saatenbrot': 'Über Nacht',
     'br-05-sauerteig-toast': 'An einem Tag',
-    'br-06-focaccia': undefined,
-    'br-07-ciabatta': undefined,
+    // Round 8, block 51: Focaccia and Ciabatta recommend the overnight plan too.
+    'br-06-focaccia': 'Über Nacht',
+    'br-07-ciabatta': 'Über Nacht',
   };
 
   test('home recipe rows show no plan and no time', async ({ page }) => {
@@ -850,14 +851,11 @@ test.describe('33. times: no times on the home rows, rough totals, recommended p
         expect(total.trim()).toMatch(/^ca\. \d+ h$/);
       }
       const plans = page.locator('.recipe-toggles button[data-recipe-option="plan"]');
-      const marked = plans.filter({ hasText: 'empfohlen' });
-      if (recommended) {
-        await expect(marked).toHaveCount(1);
-        await expect(marked.locator('.recipe-toggles__name')).toHaveText(recommended);
-        await expect(marked).toHaveAttribute('aria-pressed', 'true');
-      } else {
-        await expect(marked).toHaveCount(0);
-      }
+      // Round 8, block 51: no "empfohlen" line on the button any more (its
+      // note says "meine empfehlung", tests/round8.spec.ts); still preselected.
+      await expect(plans.filter({ hasText: 'empfohlen' })).toHaveCount(0);
+      const pressed = plans.and(page.locator('[aria-pressed="true"]'));
+      await expect(pressed.locator('.recipe-toggles__name')).toHaveText(recommended!);
     });
   }
 });

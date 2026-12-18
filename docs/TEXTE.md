@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1400 Texte**, davon **380 fertig**, **998 Entwurf**, **22 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1414 Texte**, davon **394 fertig**, **998 Entwurf**, **22 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -357,7 +357,7 @@ Seite /starter/.
 
 Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
-136 Texte: 21 fertig, 113 Entwurf, 2 TODO(valentin).
+138 Texte: 23 fertig, 113 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -380,8 +380,10 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Mehl-Variante „Pain de Campagne“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[0].note | Das T65 hat Malz und bräunt dadurch schön kräftig. | Entwurf |
 | Mehl-Variante „Weißbrot“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[1].note | Das 550 S-Fit nimmt etwas mehr Wasser auf, deshalb kommt hier ein bisschen mehr rein. | Entwurf |
 | Mehl-Variante „Landbrot“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[2].note | Das 1050 bindet mehr Wasser, deshalb kommt hier etwas mehr rein. Dafür bekommt das Brot eine kräftige Kruste und deutlich mehr Aroma. | Entwurf |
-| Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-01-weizenbrot.md › plans.nacht.label | Über Nacht / empfohlen | fertig |
+| Umschalter plan · Option 1 · br-01-weizenbrot.md › plans.nacht.label | Über Nacht | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, RecipeToggles.astro) · br-01-weizenbrot.md › plans.nacht.choiceNote | meine empfehlung / für mehr aroma und bessere verträglichkeit | fertig |
 | Umschalter plan · Option 2 · br-01-weizenbrot.md › plans.tag.label | An einem Tag | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen · br-01-weizenbrot.md › plans.tag.choiceNote | wenn's mal schnell gehen muss | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-01-weizenbrot.md › loaf.yieldLabel | 1 laib | fertig |
 | Stückliste „Pain de Campagne“ · Pos. 01 (Menge / Zutat) · br-01-weizenbrot.md › variants[0].ingredients[0] | 290 g / Weizenmehl T65 | Entwurf |
 | Stückliste „Pain de Campagne“ · Pos. 02 (Menge / Zutat) · br-01-weizenbrot.md › variants[0].ingredients[1] | 285 g / Weizenmehl T55 | Entwurf |
@@ -502,7 +504,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
 Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
-148 Texte: 23 fertig, 123 Entwurf, 2 TODO(valentin).
+150 Texte: 25 fertig, 123 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -528,8 +530,10 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Mehl-Variante „Dunkel · Weizen“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[1].note | Etwas mehr Flüssigkeit, das 1050 und Weizenvollkorn ziehen beide Wasser. | Entwurf |
 | Mehl-Variante „Hell · Weizen + Dinkel“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[2].note | Etwas vorsichtiger kneten und falten, der Dinkel reißt schneller. | Entwurf |
 | Mehl-Variante „Hell · Weizen“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[3].note | Schön locker und mild, lässt sich gut formen. | Entwurf |
-| Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-02-vollkornbrot.md › plans.nacht.label | Über Nacht / empfohlen | fertig |
+| Umschalter plan · Option 1 · br-02-vollkornbrot.md › plans.nacht.label | Über Nacht | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, RecipeToggles.astro) · br-02-vollkornbrot.md › plans.nacht.choiceNote | meine empfehlung / für mehr aroma und bessere verträglichkeit | fertig |
 | Umschalter plan · Option 2 · br-02-vollkornbrot.md › plans.tag.label | An einem Tag | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen · br-02-vollkornbrot.md › plans.tag.choiceNote | wenn's mal schnell gehen muss | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-02-vollkornbrot.md › loaf.yieldLabel | 1 laib | fertig |
 | Stückliste „Dunkel · Weizen + Dinkel“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[0] | 285 g / Weizenmehl 1050 | Entwurf |
 | Stückliste „Dunkel · Weizen + Dinkel“ · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[0].ingredients[1] | 160 g / Weizenvollkornmehl | Entwurf |
@@ -659,7 +663,7 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
 Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 
-128 Texte: 17 fertig, 109 Entwurf, 2 TODO(valentin).
+130 Texte: 19 fertig, 109 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -678,8 +682,10 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 | Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-03-roggenmischbrot.md › variants[1].label, flours | Bauernbrot / 1050 + Roggenvollkorn | Entwurf |
 | Mehl-Variante „Mischbrot“ · Hinweis unter dem Umschalter · br-03-roggenmischbrot.md › variants[0].note | Der Roggen bringt eine feine Säure und hält das Brot länger frisch. | Entwurf |
 | Mehl-Variante „Bauernbrot“ · Hinweis unter dem Umschalter · br-03-roggenmischbrot.md › variants[1].note | Das 1050 bindet mehr Wasser, deshalb kommt hier etwas mehr rein. | Entwurf |
-| Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-03-roggenmischbrot.md › plans.nacht.label | Über Nacht / empfohlen | fertig |
+| Umschalter plan · Option 1 · br-03-roggenmischbrot.md › plans.nacht.label | Über Nacht | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, RecipeToggles.astro) · br-03-roggenmischbrot.md › plans.nacht.choiceNote | meine empfehlung / für mehr aroma und bessere verträglichkeit | fertig |
 | Umschalter plan · Option 2 · br-03-roggenmischbrot.md › plans.tag.label | An einem Tag | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen · br-03-roggenmischbrot.md › plans.tag.choiceNote | wenn's mal schnell gehen muss | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-03-roggenmischbrot.md › loaf.yieldLabel | 1 laib | fertig |
 | Stückliste „Mischbrot“ · Pos. 01 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[0] | 460 g / Weizenmehl T65/T55/550 S-Fit | Entwurf |
 | Stückliste „Mischbrot“ · Pos. 02 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[1] | 115 g / Roggenvollkornmehl | Entwurf |
@@ -796,7 +802,7 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 
 Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 
-132 Texte: 17 fertig, 113 Entwurf, 2 TODO(valentin).
+134 Texte: 19 fertig, 113 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -812,8 +818,10 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 | Hero · Maßlinie · br-04-saatenbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
 | Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-04-saatenbrot.md › variants[0].label | Standard | Entwurf |
-| Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-04-saatenbrot.md › plans.nacht.label | Über Nacht / empfohlen | fertig |
+| Umschalter plan · Option 1 · br-04-saatenbrot.md › plans.nacht.label | Über Nacht | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, RecipeToggles.astro) · br-04-saatenbrot.md › plans.nacht.choiceNote | meine empfehlung / für mehr aroma und bessere verträglichkeit | fertig |
 | Umschalter plan · Option 2 · br-04-saatenbrot.md › plans.tag.label | An einem Tag | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen · br-04-saatenbrot.md › plans.tag.choiceNote | wenn's mal schnell gehen muss | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-04-saatenbrot.md › loaf.yieldLabel | 1 laib | fertig |
 | Stückliste · Pos. 01 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[0] | 475 g / Weizenmehl T65 | Entwurf |
 | Stückliste · Pos. 02 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[1] | 100 g / Weizenvollkornmehl | Entwurf |
@@ -937,7 +945,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 
 Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
-138 Texte: 18 fertig, 117 Entwurf, 3 TODO(valentin).
+140 Texte: 20 fertig, 117 Entwurf, 3 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -959,8 +967,10 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Mehl-Variante „Buttertoast“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[0].note | Hier wird geknetet, nicht gefaltet. Die Butter erst einkneten, wenn der Teig schon glatt ist. | Entwurf |
 | Mehl-Variante „Dinkelvollkorn“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[1].note | Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt. Kürzer kneten als beim hellen, der Dinkel verträgt nicht so viel. | Entwurf |
 | Mehl-Variante „Weizenvollkorn“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[2].note | Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt. | Entwurf |
-| Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-05-sauerteig-toast.md › plans.tag.label | An einem Tag / empfohlen | fertig |
+| Umschalter plan · Option 1 · br-05-sauerteig-toast.md › plans.tag.label | An einem Tag | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, RecipeToggles.astro) · br-05-sauerteig-toast.md › plans.tag.choiceNote | meine empfehlung / für einen milden, leichten toast | fertig |
 | Umschalter plan · Option 2 · br-05-sauerteig-toast.md › plans.nacht.label | Über Nacht | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen · br-05-sauerteig-toast.md › plans.nacht.choiceNote | für bessere verträglichkeit und eine sauerteig-note | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-05-sauerteig-toast.md › loaf.yieldLabel | 1 toastbrot | Entwurf |
 | Stückliste „Buttertoast“ · Pos. 01 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[0] | 25 g / Weizenmehl T65/T55/550 S-Fit (Kochstück) | Entwurf |
 | Stückliste „Buttertoast“ · Pos. 02 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[1] | 125 g / Haferdrink (Kochstück) | Entwurf |
@@ -1084,7 +1094,7 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
 Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 
-94 Texte: 16 fertig, 78 Entwurf, 0 TODO(valentin).
+96 Texte: 18 fertig, 78 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1101,7 +1111,9 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Focaccia etwa 30 cm lang und 20 cm breit | Entwurf |
 | Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-06-focaccia.md › variants[0].label | Standard | Entwurf |
 | Umschalter plan · Option 1 · br-06-focaccia.md › plans.nacht.label | Über Nacht | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, RecipeToggles.astro) · br-06-focaccia.md › plans.nacht.choiceNote | meine empfehlung / für ein stärkeres sauerteig-aroma | fertig |
 | Umschalter plan · Option 2 · br-06-focaccia.md › plans.tag.label | An einem Tag | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen · br-06-focaccia.md › plans.tag.choiceNote | mild und frisch, mit wenig säure | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-06-focaccia.md › loaf.yieldLabel | 1 blech | Entwurf |
 | Stückliste · Pos. 01 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[0] | 500 g / Weizenmehl T55, mind. 12 % Eiweiß | Entwurf |
 | Stückliste · Pos. 02 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[1] | 390 g / Wasser | Entwurf |
@@ -1187,7 +1199,7 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 
 Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 
-113 Texte: 16 fertig, 95 Entwurf, 2 TODO(valentin).
+115 Texte: 18 fertig, 95 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1204,7 +1216,9 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Ciabatta, TODO(valentin): maße | TODO(valentin) |
 | Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-07-ciabatta.md › variants[0].label | Standard | Entwurf |
 | Umschalter plan · Option 1 · br-07-ciabatta.md › plans.nacht.label | Über Nacht | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, RecipeToggles.astro) · br-07-ciabatta.md › plans.nacht.choiceNote | meine empfehlung / für ein stärkeres sauerteig-aroma | fertig |
 | Umschalter plan · Option 2 · br-07-ciabatta.md › plans.tag.label | An einem Tag | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen · br-07-ciabatta.md › plans.tag.choiceNote | mild und frisch, mit wenig säure | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-07-ciabatta.md › loaf.yieldLabel | 4 ciabatta | Entwurf |
 | Stückliste · Pos. 01 (Menge / Zutat) · br-07-ciabatta.md › variants[0].ingredients[0] | 500 g / Weizenmehl T55, mind. 12 % Eiweiß | Entwurf |
 | Stückliste · Pos. 02 (Menge / Zutat) · br-07-ciabatta.md › variants[0].ingredients[1] | 370 g / Wasser | Entwurf |

@@ -59,6 +59,7 @@ recommendedPlan: tag
 plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): prüfen
   - id: tag
     label: An einem Tag
+    choiceNote: "für einen milden, leichten toast"
     duration: ca. 12 h
     steps:
       - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
@@ -89,6 +90,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
         - { at: 11, text: "deckel drauf, ab in den ofen", row: 1, align: right }
   - id: nacht
     label: Über Nacht
+    choiceNote: "für bessere verträglichkeit und eine sauerteig-note"
     duration: ca. 28 h
     steps:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter raus, füttern", duration: "5 min" }

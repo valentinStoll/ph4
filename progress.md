@@ -49,9 +49,12 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 ## Round 8 (Valentin's blocks 50–56, 2026-12-18)
 
 - [x] 50. Variant hints replaced with Valentin's texts (BR-01, BR-02, BR-03, BR-05; `note` per variant, wording exact). Variants without a note before (Pain de Campagne, Dunkel · Weizen + Dinkel, Buttertoast) now have one. tests/round8.spec.ts checks every hint by clicking through the toggles.
+- [x] 51. Plan buttons without "empfohlen"; the recommended plan stays preselected (breads and Saatenbrot über nacht, toast an einem Tag, Focaccia and Ciabatta now `recommendedPlan: nacht`). New plan field `choiceNote` (Valentin's lowercase wording); a handwritten note (Rock Salt 13px, pencil, the lead "meine empfehlung" in accent) appears on hover or keyboard focus, on touch on tap (hidden again on a tap elsewhere). It sits right of the plan buttons, centred on them, when the toggles row has room; otherwise (and always on phones) as its own line under them. Notes are children of the toggles, so the hovered buttons never move. Buttons point at their note with aria-describedby. Measured on BR-01…07 at 1512, 1280, 1024, 820 and 390: no overlap anywhere. Shots b51-br-01-{nacht,tag}-{1512,390}, b51-br-05-{nacht,tag}-{1512,390}.
 
 Assumptions (round 8):
 
+- 51: "daneben" read as right of the plan buttons (right of the hovered button would cover the other button). Where the row has no room (BR-02 and BR-05 at 1512, several at 1280) the note takes its own line under the buttons, which moves the content below it down while shown; nothing is covered. The lead "meine empfehlung" is in the accent colour (SPEC allows pencil or accent for margin notes).
+- 51: base.css sets transition-duration 0.01ms for reduced motion on every element; with the default `transition-property: all` that makes every style change run a 0.01ms transition. Invisible, but tests that measure right after a class change must wait two frames (tests/round8.spec.ts does).
 ## Round 7 (Valentin's blocks 41–43 and his answers to the round 6 questions, 2026-12-18)
 
 - [x] 41. Home order Mehle → "Welches Mehl ergibt welches Brot?" → FAQ; overview as menu cards (accent heading, flour · dotted leader · accent bread name · camera icon, italic serif description, hover row background), stacked on mobile; Valentin's texts verbatim; light flours "T65/T55/550 S-Fit" everywhere; no "noch nicht gebacken"; toast base "Buttertoast".

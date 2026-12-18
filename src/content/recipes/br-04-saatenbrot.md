@@ -23,6 +23,7 @@ recommendedPlan: nacht
 plans:  # Entwurf aus incoming/rezepte-sauerteig.md (Grundablauf Laib), pdf lines: TODO(valentin): prüfen
   - id: nacht
     label: Über Nacht
+    choiceNote: "für mehr aroma und bessere verträglichkeit"
     duration: ca. 25 h
     steps:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter raus, füttern", duration: "5 min" }
@@ -60,6 +61,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md (Grundablauf Laib), pdf line
         - { at: 36.17, text: "einschneiden, ab in den ofen", row: 0, align: right }
   - id: tag
     label: An einem Tag
+    choiceNote: "wenn's mal schnell gehen muss"
     duration: ca. 13 h
     steps:
       - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }

@@ -170,6 +170,10 @@ const planSchema = z.object({
   id: z.string().min(1),
   label: z.string().min(1),
   duration: durationSchema,
+  // Round 8, block 51: handwritten note beside the plan button on hover or tap
+  // (lowercase, Valentin's wording). The recommended plan's note starts with
+  // "meine empfehlung" (added by RecipeToggles).
+  choiceNote: z.string().min(1).optional(),
   steps: z.array(stepSchema).min(1),
   schedule: scheduleSchema,
 });
@@ -221,7 +225,8 @@ const recipeSchema = z
     defaultVariant: z.string().min(1).optional(),
     plans: z.array(planSchema).min(1).refine(hasUniqueIds, { message: 'plan ids must be unique' }),
     // Round 6, block 33: the plan the recipe recommends; its toggle button
-    // says "empfohlen". Without it no plan is marked (BR-06, BR-07 for now).
+    // said "empfohlen"; round 8, block 51: its hover/tap note starts with
+    // "meine empfehlung". Without it no plan is marked.
     recommendedPlan: z.string().min(1).optional(),
     // The bake-time hint for other amounts (BAKE_TIME_HINTS) under the bake
     // step. Its values are for a loaf; false for tin and tray bakes until

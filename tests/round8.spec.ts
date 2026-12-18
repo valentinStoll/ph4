@@ -95,3 +95,93 @@ test.describe('50. variant hints', () => {
     });
   }
 });
+
+test.describe('51. plan notes', () => {
+  /** Recipe → [plan id, note lines]; the first plan is the recommended one. */
+  const BREAD = {
+    nacht: ['meine empfehlung', 'für mehr aroma und bessere verträglichkeit'],
+    tag: ["wenn's mal schnell gehen muss"],
+  };
+  const FOCACCIA = {
+    nacht: ['meine empfehlung', 'für ein stärkeres sauerteig-aroma'],
+    tag: ['mild und frisch, mit wenig säure'],
+  };
+  const NOTES: [string, string, Record<string, string[]>][] = [
+    ['br-01-weizenbrot', 'nacht', BREAD],
+    ['br-02-vollkornbrot', 'nacht', BREAD],
+    ['br-03-roggenmischbrot', 'nacht', BREAD],
+    ['br-04-saatenbrot', 'nacht', BREAD],
+    [
+      'br-05-sauerteig-toast',
+      'tag',
+      {
+        tag: ['meine empfehlung', 'für einen milden, leichten toast'],
+        nacht: ['für bessere verträglichkeit und eine sauerteig-note'],
+      },
+    ],
+    ['br-06-focaccia', 'nacht', FOCACCIA],
+    ['br-07-ciabatta', 'nacht', FOCACCIA],
+  ];
+
+  for (const [slug, recommended, notes] of NOTES) {
+    test(`${slug}: note on hover or tap, never over anything`, async ({ page }, testInfo) => {
+      await open(page, `rezepte/${slug}/`);
+      const plans = page.locator('.recipe-toggles [data-recipe-option="plan"]');
+      // No "(empfohlen)" on the buttons; the recommended plan is preselected.
+      await expect(plans.filter({ hasText: 'empfohlen' })).toHaveCount(0);
+      await expect(plans.and(page.locator('[aria-pressed="true"]'))).toHaveAttribute(
+        'data-value',
+        recommended,
+      );
+      const visibleNote = page.locator('[data-plan-note]:visible');
+      await expect(visibleNote).toHaveCount(0);
+      for (const [plan, lines] of Object.entries(notes)) {
+        const button = plans.and(page.locator(`[data-value="${plan}"]`));
+        if (isMobile(testInfo.project.name)) await button.tap();
+        else await button.hover();
+        await expect(visibleNote).toHaveCount(1);
+        expect(
+          (await visibleNote.innerText())
+            .split('\n')
+            .map((line) => line.trim().toLowerCase())
+            .filter(Boolean),
+        ).toEqual(lines);
+        await expect(visibleNote).toHaveCSS('font-family', /Rock Salt/);
+        // Nothing else of the page under the note's box.
+        // Two frames: under reduced motion every change still runs a 0.01ms
+        // transition (base.css), so measure the settled layout.
+        await page.evaluate(
+          () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+        );
+        const hits = await visibleNote.evaluate((note) => {
+          const box = note
+            .querySelector('.recipe-toggles__plan-note-body')!
+            .getBoundingClientRect();
+          return [
+            ...document.querySelectorAll(
+              '.recipe-toggles button, .recipe-toggles__label, .recipe-toggles__overview, .recipe-variant-info p:not([hidden]), .page-hero, .recipe-body',
+            ),
+          ]
+            .filter((element) => {
+              const other = element.getBoundingClientRect();
+              return (
+                other.width > 0 &&
+                !(
+                  other.right <= box.left ||
+                  other.left >= box.right ||
+                  other.bottom <= box.top ||
+                  other.top >= box.bottom
+                )
+              );
+            })
+            .map((element) => element.className);
+        });
+        expect(hits, `${plan} note overlaps`).toEqual([]);
+      }
+      if (!isMobile(testInfo.project.name)) {
+        await page.mouse.move(0, 0);
+        await expect(visibleNote).toHaveCount(0);
+      }
+    });
+  }
+});

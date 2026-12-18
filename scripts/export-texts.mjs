@@ -672,13 +672,15 @@ for (const { file, slug, data } of recipes) {
       st(data.variants[0].label),
     );
   if (data.plans.length > 1)
-    data.plans.forEach((p, i) =>
-      row(
-        `Umschalter plan · Option ${i + 1}${p.id === data.recommendedPlan ? ' (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan)' : ''} · ${file} › plans.${p.id}.label`,
-        p.id === data.recommendedPlan ? `${p.label} / empfohlen` : p.label,
-        F,
-      ),
-    );
+    data.plans.forEach((p, i) => {
+      row(`Umschalter plan · Option ${i + 1} · ${file} › plans.${p.id}.label`, p.label, F);
+      if (p.choiceNote)
+        row(
+          `Umschalter plan · Notiz bei Hover/Antippen${p.id === data.recommendedPlan ? ' (empfohlen: erste Zeile „meine empfehlung“, RecipeToggles.astro)' : ''} · ${file} › plans.${p.id}.choiceNote`,
+          p.id === data.recommendedPlan ? `meine empfehlung / ${p.choiceNote}` : p.choiceNote,
+          F,
+        );
+    });
   row(
     `Stückliste · Kopf rechts (Ertrag) · ${file} › loaf.yieldLabel`,
     data.loaf.yieldLabel ?? '1 laib',

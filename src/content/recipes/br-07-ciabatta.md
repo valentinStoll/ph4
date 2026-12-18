@@ -14,9 +14,12 @@ variants:
       - { amount: 30, unit: g, name: "Wasser (mit dem Salz)" }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 10, unit: g, name: Salz }
+# Round 8, block 51: Valentin recommends the overnight plan (also the default).
+recommendedPlan: nacht
 plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): prüfen
   - id: nacht
     label: Über Nacht
+    choiceNote: "für ein stärkeres sauerteig-aroma"
     duration: ca. 27 h
     steps:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter raus, füttern", duration: "5 min" }
@@ -53,6 +56,7 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
         - { at: 38.17, text: "ab in den ofen", row: 0, align: right }
   - id: tag
     label: An einem Tag
+    choiceNote: "mild und frisch, mit wenig säure"
     duration: ca. 10 h
     steps:
       - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }

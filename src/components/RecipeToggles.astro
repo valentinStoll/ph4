@@ -8,6 +8,13 @@
  * recipe page script sets `aria-pressed` and swaps the content. Rendered
  * `hidden` (`data-recipe-controls`) and revealed by that script, so without
  * JS the default variant and plan simply show.
+ *
+ * Round 8, block 51: no "empfohlen" line on the plan buttons any more. A
+ * small handwritten note (the plan's `choiceNote`, lowercase) appears beside
+ * the plan buttons on hover or keyboard focus, on touch when a button is
+ * tapped; the recommended plan's note starts with "meine empfehlung". It sits
+ * right of the buttons when the row has room for it and under them
+ * otherwise (always on phones), so it never covers anything.
  */
 interface ToggleOption {
   id: string;
@@ -16,8 +23,8 @@ interface ToggleOption {
   flours?: string;
 }
 
-/** Small second line on the recommended plan's button (round 6, block 33). */
-const RECOMMENDED_HINT = 'empfohlen';
+/** First line of the recommended plan's note (round 8, block 51). */
+const RECOMMENDED_LEAD = 'meine empfehlung';
 
 interface VariantAxis {
   id: string;
@@ -27,7 +34,7 @@ interface VariantAxis {
 
 interface Props {
   variants: (ToggleOption & { axes?: Record<string, string> })[];
-  plans: ToggleOption[];
+  plans: (ToggleOption & { choiceNote?: string })[];
   /** Two-row variant toggle (BR-02): one group per axis instead of one "mehl" group. */
   variantAxes?: VariantAxis[];
   /** Id of the overview section on the home page (round 5, block 4). */
@@ -66,13 +73,19 @@ const groups: Group[] = [
     option: 'plan' as const,
     key: 'plan',
     label: 'plan',
-    options: plans.map((plan) => ({
-      id: plan.id,
-      label: plan.label,
-      flours: plan.id === recommendedPlan ? RECOMMENDED_HINT : undefined,
-    })),
+    options: plans.map((plan) => ({ id: plan.id, label: plan.label })),
   },
 ].filter((group) => group.options.length > 1);
+/** Plan notes (round 8, block 51), only for plans that have one. */
+const planNotes = plans
+  .filter((plan) => plan.choiceNote)
+  .map((plan) => ({
+    id: plan.id,
+    domId: `plan-note-${plan.id}`,
+    lead: plan.id === recommendedPlan ? RECOMMENDED_LEAD : undefined,
+    text: plan.choiceNote!,
+  }));
+const planNoteId = (id: string) => planNotes.find((note) => note.id === id)?.domId;
 const hasVariantToggle = variants.length > 1;
 ---
 
@@ -83,7 +96,10 @@ const hasVariantToggle = variants.length > 1;
     hidden
   >
     {groups.map((group) => (
-      <div class="recipe-toggles__group">
+      <div
+        class="recipe-toggles__group"
+        data-plan-notes={group.option === 'plan' && planNotes.length > 0 ? '' : undefined}
+      >
         <span id={`toggle-${group.key}-label`} class="recipe-toggles__label">
           {group.label}
         </span>
@@ -103,6 +119,7 @@ const hasVariantToggle = variants.length > 1;
               data-recipe-option={group.option}
               data-axis={group.axis}
               data-value={option.id}
+              aria-describedby={group.option === 'plan' ? planNoteId(option.id) : undefined}
               aria-pressed={
                 (
                   group.axis
@@ -122,6 +139,19 @@ const hasVariantToggle = variants.length > 1;
         </div>
       </div>
     ))}
+    {
+      /* Round 8, block 51: direct children of the toggles, so showing one
+       * never moves the buttons (the script places it). */
+      groups.some((group) => group.option === 'plan') &&
+        planNotes.map((note) => (
+          <p class="recipe-toggles__plan-note" id={note.domId} data-plan-note={note.id} hidden>
+            <span class="recipe-toggles__plan-note-body">
+              {note.lead && <span class="recipe-toggles__plan-note-lead">{note.lead}</span>}
+              <span>{note.text}</span>
+            </span>
+          </p>
+        ))
+    }
     {hasVariantToggle && overviewHref && (
       <a class="recipe-toggles__overview" href={overviewHref}>
         welches mehl ergibt welches brot?
@@ -150,6 +180,65 @@ const hasVariantToggle = variants.length > 1;
     display: flex;
     align-items: center;
     gap: 14px;
+  }
+
+  /* Round 8, block 51: handwritten plan note. Beside the plan buttons
+   * (absolute; the script sets --note-x / --note-y right of the buttons,
+   * centred on their height) when the row has room, else as its own line
+   * under the buttons (`--below`, indented to them by --note-indent): it
+   * never covers anything, and the hovered buttons never move. */
+  .recipe-toggles {
+    position: relative;
+  }
+
+  .recipe-toggles__plan-note {
+    position: absolute;
+    top: var(--note-y, 0);
+    left: var(--note-x, 0);
+    z-index: 1;
+    width: max-content;
+    max-width: 34ch;
+    margin: 0;
+    color: var(--pencil);
+    font-family: var(--font-hand);
+    font-size: 13px;
+    line-height: 1.45;
+    text-transform: lowercase;
+    transform: translateY(-50%) rotate(-2deg);
+    pointer-events: none;
+  }
+
+  .recipe-toggles__plan-note[hidden] {
+    display: none;
+  }
+
+  .recipe-toggles__plan-note-lead {
+    display: block;
+    color: var(--accent);
+  }
+
+  /* Own line: only the text block is rotated (a full-width line would tilt
+   * into the buttons), and less, so it keeps clear of them. */
+  .recipe-toggles__plan-note--below {
+    position: static;
+    box-sizing: border-box;
+    flex-basis: 100%;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin-top: -6px;
+    padding-left: var(--note-indent, 0);
+    transform: none;
+  }
+
+  .recipe-toggles__plan-note-body {
+    display: block;
+  }
+
+  .recipe-toggles__plan-note--below .recipe-toggles__plan-note-body {
+    width: max-content;
+    max-width: min(34ch, 100%);
+    transform: rotate(-1deg);
   }
 
   .recipe-toggles__label {
@@ -240,6 +329,7 @@ const hasVariantToggle = variants.length > 1;
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .recipe-toggles {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 12px;
       padding: 16px 0;
       border: 0;
@@ -272,9 +362,73 @@ const hasVariantToggle = variants.length > 1;
       padding: 6px 10px;
     }
 
+    /* Round 8, block 51: under the plan buttons, the grid gap is the space. */
+    .recipe-toggles__plan-note--below {
+      margin-top: 0;
+    }
+
     /* Stacked grid: the normal 12px gap (tap targets keep their space). */
     .recipe-toggles__overview {
       margin-top: 0;
     }
   }
 </style>
+
+<script>
+  import { onEachPageLoad } from '../lib/pageInit';
+
+  // Round 8, block 51: plan notes on hover / keyboard focus, on touch on tap.
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  onEachPageLoad('[data-plan-notes]', (group) => {
+    const toggles = group.closest<HTMLElement>('.recipe-toggles')!;
+    const notes = [...toggles.querySelectorAll<HTMLElement>('[data-plan-note]')];
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>('[data-recipe-option="plan"]')];
+    const segments = group.querySelector<HTMLElement>('.recipe-toggles__segments')!;
+
+    const hide = () => notes.forEach((note) => (note.hidden = true));
+    const place = (note: HTMLElement) => {
+      const box = toggles.getBoundingClientRect();
+      const buttonsBox = segments.getBoundingClientRect();
+      note.classList.remove('recipe-toggles__plan-note--below');
+      note.style.setProperty('--note-x', `${buttonsBox.right - box.left + 20}px`);
+      note.style.setProperty('--note-y', `${buttonsBox.top + buttonsBox.height / 2 - box.top}px`);
+      note.style.setProperty('--note-indent', `${buttonsBox.left - box.left}px`);
+      // Room right of the buttons inside the toggles row, else its own line.
+      if (box.right - buttonsBox.right < note.getBoundingClientRect().width + 24) {
+        note.classList.add('recipe-toggles__plan-note--below');
+      }
+    };
+    const show = (planId: string | undefined) => {
+      hide();
+      const note = notes.find((candidate) => candidate.dataset.planNote === planId);
+      if (!note) return;
+      note.hidden = false;
+      place(note);
+      // The hand font may load only now: place it again with its real width.
+      document.fonts.ready.then(() => !note.hidden && place(note));
+    };
+
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    for (const button of buttons) {
+      const plan = button.dataset.value;
+      button.addEventListener('mouseenter', () => finePointer.matches && show(plan), { signal });
+      button.addEventListener('mouseleave', () => finePointer.matches && hide(), { signal });
+      button.addEventListener('focus', () => button.matches(':focus-visible') && show(plan), {
+        signal,
+      });
+      button.addEventListener('blur', hide, { signal });
+      button.addEventListener('click', () => !finePointer.matches && show(plan), { signal });
+    }
+    document.addEventListener(
+      'pointerdown',
+      (event) => !group.contains(event.target as Node) && hide(),
+      { signal },
+    );
+    return () => {
+      listeners.abort();
+      hide();
+    };
+  });
+</script>
