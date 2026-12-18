@@ -12,18 +12,10 @@
  * Round 9, block 58: the plan toggle moved into the Arbeitsplan heading row
  * (PlanToggle, with the round 8 plan notes).
  *
- * Round 10, block 63: the way to "Welches Mehl ergibt welches Brot?" is a
- * handwritten note with a short curved arrow at the Mehl boxes, the whole
- * note one link, beside the last box group (arrow left, tip at its middle
- * height, block 25) when the row has room for it.
- *
- * Round 11, block 65: where it does not fit (narrow windows, phones) the
- * note stands under the variant description instead (FlourOverviewNote).
- * The script here decides and writes `data-flour-note="side|below"` on
- * the recipe root; without JS neither note shows.
+ * Round 12, block 68: the handwritten way to "Welches Mehl ergibt welches
+ * Brot?" stands under the variant description (FlourOverviewNote), no
+ * longer at the boxes.
  */
-import MarginNote from './MarginNote.astro';
-import { OVERVIEW_NOTE } from '../lib/overviewNote';
 
 interface ToggleOption {
   id: string;
@@ -42,13 +34,11 @@ interface Props {
   variants: (ToggleOption & { axes?: Record<string, string> })[];
   /** Two-row variant toggle (BR-02): one group per axis instead of one "mehl" group. */
   variantAxes?: VariantAxis[];
-  /** Id of the overview section on the home page (round 5, block 4). */
-  overviewHref?: string;
   /** Preselected variant (round 7); defaults to the first one. */
   defaultVariant?: string;
 }
 
-const { variants, variantAxes, overviewHref } = Astro.props;
+const { variants, variantAxes } = Astro.props;
 const defaultVariant = Astro.props.defaultVariant ?? variants[0]?.id;
 const defaultAxes = variants.find((variant) => variant.id === defaultVariant)?.axes ?? {};
 
@@ -71,7 +61,6 @@ const variantGroups: Group[] = variantAxes
   : [{ option: 'variant' as const, key: 'variant', label: 'mehl', options: variants }];
 
 const groups: Group[] = variantGroups.filter((group) => group.options.length > 1);
-const hasVariantToggle = variants.length > 1;
 ---
 
 {groups.length > 0 && (
@@ -80,7 +69,7 @@ const hasVariantToggle = variants.length > 1;
     data-recipe-controls
     hidden
   >
-    {groups.map((group, groupIndex) => (
+    {groups.map((group) => (
       <div class="recipe-toggles__group">
         <span id={`toggle-${group.key}-label`} class="recipe-toggles__label">
           {group.label}
@@ -112,18 +101,6 @@ const hasVariantToggle = variants.length > 1;
             </button>
           ))}
         </div>
-        {groupIndex === groups.length - 1 && hasVariantToggle && overviewHref && (
-          <a class="recipe-toggles__overview" href={overviewHref} data-overview-note>
-            <MarginNote
-              arrowDirection="left"
-              size={14}
-              arrowWidth={40}
-              class="recipe-toggles__overview-note recipe-toggles__overview-note--side"
-            >
-              {OVERVIEW_NOTE}
-            </MarginNote>
-          </a>
-        )}
       </div>
     ))}
   </div>
@@ -146,8 +123,7 @@ const hasVariantToggle = variants.length > 1;
     display: none;
   }
 
-  /* Label left of the segments; the overview note (last group only) in a
-   * third column beside them. */
+  /* Label left of the segments. */
   .recipe-toggles__group {
     display: grid;
     grid-template-columns: auto auto;
@@ -211,38 +187,6 @@ const hasVariantToggle = variants.length > 1;
     white-space: normal;
   }
 
-  /* Round 10, block 63: the overview note beside the boxes, shown only when
-   * the script found room for it (round 11, block 65: else it stands under
-   * the variant description, FlourOverviewNote). */
-  .recipe-toggles__overview {
-    display: none;
-    color: var(--pencil);
-    text-decoration: none;
-  }
-
-  .recipe-toggles__overview--side {
-    display: block;
-    grid-column: 3;
-    grid-row: 1;
-    align-self: center;
-    margin: 0;
-  }
-
-  .recipe-toggles__group:has(.recipe-toggles__overview--side) {
-    grid-template-columns: auto auto auto;
-  }
-
-  .recipe-toggles__overview :global(.recipe-toggles__overview-note--side) {
-    display: flex;
-    /* Short lines beside the boxes. */
-    max-width: 22ch;
-  }
-
-  .recipe-toggles__overview:hover :global(.margin-note__text) {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
   .recipe-toggles__button + .recipe-toggles__button {
     border-left: var(--rule) solid var(--ink);
   }
@@ -297,45 +241,3 @@ const hasVariantToggle = variants.length > 1;
     }
   }
 </style>
-
-<script>
-  import { onEachPageLoad } from '../lib/pageInit';
-
-  // Round 10, block 63: the note beside the boxes when that fits in the row
-  // (no wrap, inside the toggles). Round 11, block 65: else, and always on
-  // phones, below the variant description (FlourOverviewNote draws it there).
-  const phone = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)');
-
-  onEachPageLoad('[data-overview-note]', (link) => {
-    const toggles = link.closest<HTMLElement>('.recipe-toggles')!;
-    const group = link.closest<HTMLElement>('.recipe-toggles__group')!;
-    const firstGroup = toggles.querySelector<HTMLElement>('.recipe-toggles__group')!;
-    const root = toggles.closest<HTMLElement>('[data-recipe]');
-
-    const sideFits = () => {
-      link.classList.remove('recipe-toggles__overview--side');
-      if (phone.matches || toggles.hidden) return false;
-      link.classList.add('recipe-toggles__overview--side');
-      const note = link.querySelector('.recipe-toggles__overview-note--side')!;
-      const fits =
-        group.offsetTop === firstGroup.offsetTop &&
-        note.getBoundingClientRect().right <= toggles.getBoundingClientRect().right + 0.5;
-      if (!fits) link.classList.remove('recipe-toggles__overview--side');
-      return fits;
-    };
-
-    const place = () => {
-      const side = sideFits();
-      if (root) root.dataset.flourNote = side ? 'side' : 'below';
-    };
-
-    const observer = new ResizeObserver(place);
-    observer.observe(toggles);
-    document.fonts.ready.then(place);
-    phone.addEventListener('change', place);
-    return () => {
-      observer.disconnect();
-      phone.removeEventListener('change', place);
-    };
-  });
-</script>

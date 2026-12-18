@@ -188,7 +188,6 @@ const pdfLinkData = {
     <RecipeToggles
       variants={recipe.variants}
       variantAxes={recipe.variantAxes}
-      overviewHref={overviewHref}
       defaultVariant={defaultVariant.id}
     />
     {recipe.variants.length > 1 && (
@@ -201,10 +200,10 @@ const pdfLinkData = {
             <span class="recipe-variant-info__note">{variant.note ?? VARIANT_NOTE_TODO}</span>
           </p>
         ))}
+        {/* Round 12, block 68: under the description on every width. */}
+        <FlourOverviewNote href={overviewHref} text={OVERVIEW_NOTE} />
       </div>
     )}
-    {/* Round 11, block 65: narrow windows and phones. */}
-    {recipe.variants.length > 1 && <FlourOverviewNote href={overviewHref} text={OVERVIEW_NOTE} />}
 
     <div class="recipe-body">
       <aside class="recipe-aside" aria-label="Stückliste und Schriftfeld">
@@ -392,8 +391,11 @@ const pdfLinkData = {
     display: none;
   }
 
-  /* Active variant: its particulars. */
+  /* Active variant: its particulars. As wide as its text (round 12, block
+   * 68), so the Mehl note's arrow (50%) points at the text's middle. */
   .recipe-variant-info {
+    width: fit-content;
+    max-width: 100%;
     padding: 8px 0 0;
   }
 
@@ -406,12 +408,6 @@ const pdfLinkData = {
     max-width: 80ch;
     font-size: 15px;
     line-height: 1.5;
-  }
-
-  /* Round 11, block 65: a free lane on the right for the overview note's
-   * arrow, which runs up past the description to the Mehl boxes. */
-  .recipe[data-flour-note='below'] .recipe-variant-info p {
-    padding-right: 36px;
   }
 
   /* Body: sticky aside 4/12, work plan 8/12 (Final-Rezept, gap 56px). */

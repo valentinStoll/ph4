@@ -1,22 +1,19 @@
 ---
 /**
- * The way to "Welches Mehl ergibt welches Brot?" on narrow windows and phones
- * (round 11, block 65, correcting block 63): the handwritten note
- * "welches mehl was ergibt? hier lang" stands under the variant description,
- * and a long hand-drawn arrow points up at the Mehl boxes. The whole note is
- * one link to the overview on the home page.
+ * The way to "Welches Mehl ergibt welches Brot?" on recipe pages (round 12,
+ * block 68, replacing blocks 63 and 65): the handwritten note
+ * "welches mehl was ergibt? hier lang" stands under the variant description
+ * on every width, with a short up arrow straight at the description. The
+ * whole note is one link to the overview on the home page.
  *
- * Block 25 arrow rules: the tip lands just under the middle of the last box group
- * (the arrow comes up from below), and the arrow never crosses text. It runs
- * up a free lane right of the description's lines (on phones the description
- * keeps that lane free while the note shows), turns in the gap under the
- * boxes and rises into the tip. The script measures the page and draws it.
- *
- * RecipeToggles decides: beside the last box group (block 63, desktop
- * unchanged) when that fits in the row, else this one; it writes
- * `data-flour-note="side|below"` on the recipe root. Rendered hidden
- * (`data-recipe-controls`), like the toggles; without JS neither shows.
+ * Block 25: the note sits in the description's box (as wide as its longest
+ * line), so the tip (50%) lands just under the middle of the text. It
+ * crosses no line and no text: nothing lies between description and note.
+ * It lives inside the description block, which is hidden without JS like
+ * the toggles.
  */
+import MarginNote from './MarginNote.astro';
+
 interface Props {
   href: string;
   text: string;
@@ -25,137 +22,45 @@ interface Props {
 const { href, text } = Astro.props;
 ---
 
-<a
-  class="flour-overview-note"
-  href={href}
-  data-flour-overview-note
-  data-margin-note
-  data-direction="up"
-  data-recipe-controls
-  hidden
->
-  <svg class="flour-overview-note__arrow" width="1" height="1" aria-hidden="true">
-    <path class="flour-overview-note__shaft" data-arrow-shaft></path>
-    <path class="flour-overview-note__head"></path>
-  </svg>
-  <span class="flour-overview-note__text margin-note__text">{text}</span>
+<a class="flour-overview-note" href={href} data-flour-overview-note>
+  <MarginNote
+    arrowDirection="up"
+    size={14}
+    arrowWidth={26}
+    tipAt="50%"
+    class="flour-overview-note__note"
+  >
+    {text}
+  </MarginNote>
 </a>
 
 <style>
-  /* Shown only in "below" mode (the script sets it on the recipe root). */
   .flour-overview-note {
-    position: relative;
-    display: none;
-    margin: 10px 0 8px;
-    padding-right: var(--lane-gap, 0px);
+    display: block;
+    margin-top: 2px;
     color: var(--pencil);
-    text-align: right;
     text-decoration: none;
   }
 
-  :global([data-flour-note='below']) .flour-overview-note:not([hidden]) {
-    display: block;
+  /* The text starts a bit left of the tip, so the arrow rises out of it. */
+  .flour-overview-note :global(.flour-overview-note__note) {
+    --tail-lead: 5em;
   }
 
-  .flour-overview-note__text {
-    display: inline-block;
-    font-family: var(--font-hand);
-    font-size: 14px;
-    line-height: 1.5;
-    text-align: left;
-    text-transform: lowercase;
-    transform: rotate(-2deg);
-  }
-
-  .flour-overview-note:hover .flour-overview-note__text {
+  .flour-overview-note:hover :global(.margin-note__text) {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
-  /* Drawn in the note's own coordinates; overflow shows the long arrow. */
-  .flour-overview-note__arrow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    overflow: visible;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    pointer-events: none;
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    /* Phones: more of the column for the text (fewer lines), and room
+     * before the Schriftfeld below. */
+    .flour-overview-note {
+      margin-bottom: 12px;
+    }
+
+    .flour-overview-note :global(.flour-overview-note__note) {
+      --tail-lead: 9em;
+    }
   }
 </style>
-
-<script>
-  import { onEachPageLoad } from '../lib/pageInit';
-
-  onEachPageLoad('[data-flour-overview-note]', (note) => {
-    const root = note.closest<HTMLElement>('[data-recipe]')!;
-    const toggles = root.querySelector<HTMLElement>('.recipe-toggles')!;
-    const description = root.querySelector<HTMLElement>('.recipe-variant-info');
-    const text = note.querySelector<HTMLElement>('.flour-overview-note__text')!;
-    const shaft = note.querySelector<SVGPathElement>('.flour-overview-note__shaft')!;
-    const head = note.querySelector<SVGPathElement>('.flour-overview-note__head')!;
-
-    /** Right end of the shown description's lines (viewport x). */
-    const linesRight = () => {
-      const paragraph = description?.querySelector<HTMLElement>('p:not([hidden])');
-      if (!paragraph) return -Infinity;
-      const range = document.createRange();
-      range.selectNodeContents(paragraph);
-      return Math.max(...[...range.getClientRects()].map((line) => line.right));
-    };
-
-    const draw = () => {
-      if (root.dataset.flourNote !== 'below' || note.hidden) return;
-      const groups = toggles.querySelectorAll<HTMLElement>('.recipe-toggles__segments');
-      const boxes = groups[groups.length - 1]?.getBoundingClientRect();
-      if (!boxes) return;
-      const contentRight = toggles.getBoundingClientRect().right;
-      // Block 25: the tip at the middle of the meant boxes, just below them.
-      const tipX = boxes.left + boxes.width / 2;
-      // The lane: right of every description line and right of the tip.
-      const laneX = Math.min(Math.max(linesRight() + 14, tipX + 22), contentRight - 4);
-      note.style.setProperty('--lane-gap', `${Math.round(contentRight - laneX + 16)}px`);
-
-      const origin = note.getBoundingClientRect();
-      const words = text.getBoundingClientRect();
-      const x = (viewportX: number) => (viewportX - origin.left).toFixed(1);
-      const y = (viewportY: number) => (viewportY - origin.top).toFixed(1);
-      const tipY = boxes.bottom + 3;
-      // The turn runs in the free strip just under the boxes.
-      const turnY = boxes.bottom + 12;
-      const startX = words.right + 6;
-      const startY = words.top + words.height / 2;
-      shaft.setAttribute(
-        'd',
-        `M${x(startX)} ${y(startY)} ` +
-          `Q${x(laneX)} ${y(startY)}, ${x(laneX)} ${y(startY - 12)} ` +
-          `L${x(laneX)} ${y(turnY + 10)} ` +
-          `Q${x(laneX)} ${y(turnY)}, ${x(laneX - 10)} ${y(turnY)} ` +
-          `L${x(tipX + 9)} ${y(turnY)} ` +
-          `Q${x(tipX)} ${y(turnY)}, ${x(tipX)} ${y(tipY)}`,
-      );
-      head.setAttribute(
-        'd',
-        `M${x(tipX - 4.5)} ${y(tipY + 7)} L${x(tipX)} ${y(tipY)} L${x(tipX + 4.5)} ${y(tipY + 7)}`,
-      );
-    };
-
-    const sizes = new ResizeObserver(draw);
-    sizes.observe(toggles);
-    sizes.observe(note);
-    if (description) sizes.observe(description);
-    // Side or below (RecipeToggles), the variant's description, the reveal.
-    const changes = new MutationObserver(draw);
-    changes.observe(root, { attributes: true, attributeFilter: ['data-flour-note'] });
-    if (description) changes.observe(description, { subtree: true, attributes: true });
-    changes.observe(note, { attributes: true, attributeFilter: ['hidden'] });
-    document.fonts.ready.then(draw);
-    return () => {
-      sizes.disconnect();
-      changes.disconnect();
-    };
-  });
-</script>

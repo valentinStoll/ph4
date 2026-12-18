@@ -102,19 +102,11 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
           } else if (note.closest('[data-starter-section]')) {
             label = 'section';
             block = note.closest('[data-starter-section]')!.querySelector('[data-starter-text]')!;
-          } else if (note.closest('[data-overview-note]')) {
-            // Round 10, block 63: the way to the flour overview, at the last
-            // box group (a box, not a text: measured by its edges below).
+          } else if (note.closest('[data-flour-overview-note]')) {
+            // Round 12, block 68: the way to the flour overview, under the
+            // variant description, its arrow up at the description's middle.
             label = 'flour-link';
-            block = note
-              .closest('.recipe-toggles__group')!
-              .querySelector('.recipe-toggles__segments')!;
-          } else if (note.matches('[data-flour-overview-note]')) {
-            // Round 11, block 65: the same way under the variant description
-            // (narrow windows, phones), its arrow up at the last box group.
-            label = 'flour-link';
-            const groups = document.querySelectorAll('.recipe-toggles__segments');
-            block = groups[groups.length - 1];
+            block = note.closest('.recipe-variant-info')!.querySelector('p:not([hidden])')!;
           } else if (note.closest('.home-wordmark-row')) {
             label = 'wordmark';
             block = document.querySelector('.home-wordmark')!;
@@ -130,10 +122,7 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
           const range = document.createRange();
           range.selectNodeContents(block);
           const lines = [...range.getClientRects()].filter((r) => r.width > 0);
-          const right =
-            label === 'flour-link'
-              ? rect.x + rect.width
-              : Math.max(...lines.map((r) => r.right)) + window.scrollX;
+          const right = Math.max(...lines.map((r) => r.right)) + window.scrollX;
           const side = note.dataset.direction === 'left';
           const zone = side
             ? {
@@ -231,7 +220,7 @@ test('recipe page: work plan notes point at their step', async ({ page }, testIn
     readFileSync('src/content/recipes/br-01-weizenbrot.md', 'utf8').split(/^---$/m)[1],
   );
   const count = data.plans[0].steps.filter((step: { note?: string }) => step.note).length;
-  // Round 10, block 63: first the note at the Mehl boxes.
+  // Round 12, block 68: first the Mehl note under the variant description.
   await checkNotes(page, testInfo, ['flour-link', ...Array<string>(count).fill('step')], 'recipe');
 });
 
@@ -273,25 +262,6 @@ for (const path of OVERLAP_PAGES) {
         const boxes = [
           shrink(note.querySelector('svg')!.getBoundingClientRect(), `arrow ${index}`),
         ];
-        // Round 11, block 65: the long arrow to the Mehl boxes is drawn in a
-        // 1px svg with visible overflow: check points along its paths.
-        if (note.matches('[data-flour-overview-note]')) {
-          boxes.length = 0;
-          for (const path of note.querySelectorAll('path')) {
-            const length = path.getTotalLength();
-            const matrix = path.getScreenCTM()!;
-            for (let step = 0; step <= 120; step++) {
-              const point = path.getPointAtLength((length * step) / 120).matrixTransform(matrix);
-              boxes.push({
-                left: point.x - 0.5,
-                top: point.y - 0.5,
-                right: point.x + 0.5,
-                bottom: point.y + 0.5,
-                what: `arrow ${index}`,
-              });
-            }
-          }
-        }
         const range = document.createRange();
         range.selectNodeContents(note.querySelector('.margin-note__text')!);
         for (const r of range.getClientRects())

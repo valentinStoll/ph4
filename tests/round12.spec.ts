@@ -103,3 +103,76 @@ test.describe('70. photos are never cut', () => {
     expectWhole(await photoFrames(page), 'home');
   });
 });
+
+test.describe('68. Mehl note under the description, short arrow at it', () => {
+  for (const slug of ['br-01-weizenbrot', 'br-02-vollkornbrot', 'br-05-sauerteig-toast']) {
+    test(`${slug}: under the description on every width, nothing crossed`, async ({
+      page,
+    }, testInfo) => {
+      const widths = isMobile(testInfo.project.name) ? [0] : [1512, 1280, 820];
+      for (const width of widths) {
+        if (width) await page.setViewportSize({ width, height: 900 });
+        await open(page, `rezepte/${slug}/`);
+        // No note at the boxes any more (blocks 63/65).
+        await expect(page.locator('.recipe-toggles [data-margin-note]')).toHaveCount(0);
+        const note = page.locator('[data-flour-overview-note]');
+        await expect(note).toBeVisible();
+        await expect(note).toHaveAttribute('href', /#mehl-uebersicht$/);
+        await expect(note.locator('.margin-note__text')).toHaveText(
+          'welches mehl was ergibt? hier lang',
+        );
+        const geometry = await note.evaluate((link) => {
+          const shaft = link.querySelector<SVGPathElement>('[data-arrow-shaft]')!;
+          const tip = shaft
+            .getPointAtLength(shaft.getTotalLength())
+            .matrixTransform(shaft.getScreenCTM()!);
+          const paragraph = link.closest('.recipe-variant-info')!.querySelector('p:not([hidden])')!;
+          const range = document.createRange();
+          range.selectNodeContents(paragraph);
+          const lines = [...range.getClientRects()];
+          const arrow = link.querySelector('svg')!.getBoundingClientRect();
+          return {
+            tip: { x: tip.x, y: tip.y },
+            left: Math.min(...lines.map((line) => line.left)),
+            right: Math.max(...lines.map((line) => line.right)),
+            bottom: Math.max(...lines.map((line) => line.bottom)),
+            arrowHeight: arrow.height,
+            toggles: document.querySelector('.recipe-toggles')!.getBoundingClientRect().bottom,
+          };
+        });
+        const where = `${slug} @${width || 'phone'}`;
+        // Block 25: tip just under the description, in the middle 30 % of its lines.
+        const span = geometry.right - geometry.left;
+        expect(geometry.tip.x, where).toBeGreaterThanOrEqual(geometry.left + span * 0.35);
+        expect(geometry.tip.x, where).toBeLessThanOrEqual(geometry.left + span * 0.65);
+        expect(geometry.tip.y, where).toBeGreaterThanOrEqual(geometry.bottom);
+        expect(geometry.tip.y, where).toBeLessThanOrEqual(geometry.bottom + 16);
+        // Short and direct; it starts below the toggles' rule, so crosses no line.
+        expect(geometry.arrowHeight, where).toBeLessThan(40);
+        expect(geometry.tip.y, where).toBeGreaterThan(geometry.toggles);
+      }
+    });
+  }
+
+  test('the arrow stays at the middle after a variant switch', async ({ page }) => {
+    await open(page, 'rezepte/br-01-weizenbrot/');
+    for (const button of await page.locator('[data-recipe-option="variant"]').all()) {
+      await button.click();
+      const share = await page.locator('[data-flour-overview-note]').evaluate((link) => {
+        const shaft = link.querySelector<SVGPathElement>('[data-arrow-shaft]')!;
+        const tip = shaft
+          .getPointAtLength(shaft.getTotalLength())
+          .matrixTransform(shaft.getScreenCTM()!);
+        const paragraph = link.closest('.recipe-variant-info')!.querySelector('p:not([hidden])')!;
+        const range = document.createRange();
+        range.selectNodeContents(paragraph);
+        const lines = [...range.getClientRects()];
+        const left = Math.min(...lines.map((line) => line.left));
+        const right = Math.max(...lines.map((line) => line.right));
+        return (tip.x - left) / (right - left);
+      });
+      expect(share).toBeGreaterThan(0.35);
+      expect(share).toBeLessThan(0.65);
+    }
+  });
+});

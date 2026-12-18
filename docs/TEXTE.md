@@ -45,7 +45,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Fußzeile · Link 2 · Footer.astro | github | fertig |
 | Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Mehle · Mühlen-Video, Platzhalter ohne Datei · OriginVideo.astro | video folgt | fertig |
-| Rezept · Handschrift-Notiz mit Pfeil an den Mehl-Kästen (Desktop daneben, schmal unter der Variantenbeschreibung), Link zur Übersicht · lib/overviewNote.ts | welches mehl was ergibt? hier lang | fertig |
+| Rezept · Handschrift-Notiz unter der Variantenbeschreibung, kurzer Pfeil auf die Beschreibung, Link zur Übersicht · lib/overviewNote.ts | welches mehl was ergibt? hier lang | fertig |
 | Rezept-Foto · Hinweis bei Mehl-Varianten ohne eigenes Foto · rezepte/[slug].astro | foto folgt | fertig |
 | Fragen · Markierung · Tag.astro (Inhalt aus den Fragen) | ging schief | fertig |
 | Fragen · Markierung · Tag.astro (Inhalt aus den Fragen) | abkürzung | fertig |

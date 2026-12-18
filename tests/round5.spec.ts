@@ -112,7 +112,8 @@ test.describe('3. recipes and flour variants', () => {
     expect(rows.slice(0, 3)).toEqual(['290 g', '285 g', '365 g']);
     // Round 7, block 41: no "noch nicht gebacken" tag anywhere.
     await expect(page.locator('main')).not.toContainText('noch nicht gebacken');
-    await expect(page.locator('.recipe-toggles__overview')).toHaveAttribute(
+    // Round 12, block 68: the link is the Mehl note under the description.
+    await expect(page.locator('[data-flour-overview-note]')).toHaveAttribute(
       'href',
       `${basePath()}#mehl-uebersicht`,
     );
@@ -199,11 +200,8 @@ test.describe('4. flour overview on home', () => {
 
   test('the recipe link next to the flour toggle lands on the overview', async ({ page }) => {
     await open(page, 'rezepte/br-03-roggenmischbrot/');
-    // Round 11, block 65: beside the boxes, or under the description.
-    await page
-      .locator('.recipe-toggles__overview, [data-flour-overview-note]')
-      .locator('visible=true')
-      .click();
+    // Round 12, block 68: the Mehl note under the description.
+    await page.locator('[data-flour-overview-note]').click();
     await expect(page).toHaveURL(/#mehl-uebersicht$/);
     await expect(page.locator('#mehl-uebersicht')).toBeInViewport();
   });
@@ -890,11 +888,8 @@ test.describe('34. flour overview and flours as folding sections', () => {
 
   test('the recipe link opens the folded overview', async ({ page }) => {
     await open(page, 'rezepte/br-02-vollkornbrot/');
-    // Round 11, block 65: beside the boxes, or under the description.
-    await page
-      .locator('.recipe-toggles__overview, [data-flour-overview-note]')
-      .locator('visible=true')
-      .click();
+    // Round 12, block 68: the Mehl note under the description.
+    await page.locator('[data-flour-overview-note]').click();
     await expect(page).toHaveURL(/#mehl-uebersicht$/);
     await expect(page.locator('#mehl-uebersicht details')).toHaveAttribute('open', '');
     await expect(page.locator('#mehl-uebersicht [data-overview-card]').first()).toBeVisible();
