@@ -84,11 +84,6 @@ entries:
   # Moved from the recipe pages (round 5, block 10): draft until Valentin confirms.
   - topic: Teig & Gare
     tag: abkürzung
-    # from BR-04 (draft)
-    question: "Wohin mit den Saaten?"
-    answer: "Die Saaten kommen erst mit dem Salz dazu, nicht schon in die Autolyse. Leinsamen vorher als Quellstück quellen lassen."
-  - topic: Teig & Gare
-    tag: abkürzung
     # from BR-05 (draft; the answer is Valentin's text)
     question: "Geht es beim Toast auch ohne Kochstück?"
     answer: "Das Kochstück kannst du auch weglassen. Dann gibst du die 25 g Mehl und die 125 g Haferdrink einfach direkt mit in den Teig."

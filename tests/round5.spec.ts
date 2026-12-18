@@ -422,7 +422,8 @@ test.describe('10. FAQ only on the home page', () => {
   test('home FAQ has the moved recipe questions', async ({ page }) => {
     await open(page, '');
     const questions = page.locator('.home-lessons .faq-item__question');
-    await expect(questions.filter({ hasText: 'Wohin mit den Saaten?' })).toHaveCount(1);
+    // Review round (P-02): the BR-04 draft "Wohin mit den Saaten?" was removed
+    // (it repeated the Saatenbrot step and margin note), so it is no longer expected.
     await expect(
       questions.filter({ hasText: 'Der Toast geht in der Form nicht bis zum Deckel auf.' }),
     ).toHaveCount(1);
