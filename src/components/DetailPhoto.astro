@@ -15,7 +15,9 @@ import PhotoPlaceholder from './PhotoPlaceholder.astro';
 interface Props extends Omit<HTMLAttributes<'figure'>, 'class'> {
   src?: ImageMetadata;
   alt: string;
-  caption: string;
+  /** Caption bar text; without one the frame has no caption bar (round 11,
+   * block 67: Valentin's portrait on the home page). */
+  caption?: string;
   label?: string;
   /**
    * Aspect ratio of the placeholder frame when there is no photo (default
@@ -69,10 +71,12 @@ const height = Math.round((width * ratioHeight) / ratioWidth);
     <PhotoPlaceholder class="detail-photo__img" />
   )}
   {src && pending && <span class="photo-pending-tag detail-photo__pending">foto folgt</span>}
-  <figcaption class="detail-photo__caption">
-    <span class="detail-photo__label">{label}</span>
-    <span class="detail-photo__text">{caption}</span>
-  </figcaption>
+  {caption && (
+    <figcaption class="detail-photo__caption">
+      <span class="detail-photo__label">{label}</span>
+      <span class="detail-photo__text">{caption}</span>
+    </figcaption>
+  )}
 </figure>
 
 <style>

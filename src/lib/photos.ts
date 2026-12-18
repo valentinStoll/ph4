@@ -20,3 +20,11 @@ export function resolvePhoto(path: string): ImageMetadata {
   if (!module) throw new Error(`Photo ${path} not found in src/assets/photos`);
   return module.default;
 }
+
+/**
+ * A photo that may not exist yet (round 11, block 67: Valentin's portrait):
+ * its ImageMetadata, or undefined so the page shows "foto folgt".
+ */
+export function findPhoto(fileName: string): ImageMetadata | undefined {
+  return photoModules[`../assets/photos/${fileName}`]?.default;
+}

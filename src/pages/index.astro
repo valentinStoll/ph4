@@ -16,7 +16,9 @@ import RecipeList from '../components/RecipeList.astro';
 import FlourOverview from '../components/FlourOverview.astro';
 import FlourTable from '../components/FlourTable.astro';
 import MarginNote from '../components/MarginNote.astro';
-import { HOME_INTRO, META_DESCRIPTIONS } from '../content/site';
+import { ABOUT, HOME_INTRO, META_DESCRIPTIONS } from '../content/site';
+import DetailPhoto from '../components/DetailPhoto.astro';
+import { findPhoto } from '../lib/photos';
 import {
   getFlours,
   getGeneralFaq,
@@ -113,14 +115,29 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
 
     <HomeLessons topics={getLessonTopics(await getGeneralFaq())} />
 
-    <!-- Valentin round 5: his second intro paragraph, verbatim, at the end. -->
+    <!-- Round 11, block 67: Valentin's text, verbatim, with his photo beside
+         the whole section (desktop right, phone between heading and text). -->
     <section class="home-about" aria-labelledby="ueber" data-home-section="about">
-      <div class="home-section-head">
+      <div class="home-section-head home-about__head">
         <Reveal as="h2" id="ueber" class="home-recipes__heading">
           Über pH4
         </Reveal>
       </div>
-      <p class="home-about__text">{HOME_INTRO.about}</p>
+      <DetailPhoto
+        src={findPhoto(ABOUT.photo)}
+        alt={ABOUT.photoAlt}
+        sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), 400px"
+        class="home-about__photo"
+      />
+      <div class="home-about__text">
+        {ABOUT.intro.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+        <h3 class="home-about__subheading">{ABOUT.subheading}</h3>
+        {ABOUT.story.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
     </section>
   </div>
 </BaseLayout>
@@ -264,13 +281,47 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     margin-top: 28px;
   }
 
-  /* "Über pH4": Valentin's second paragraph in the body measure. */
+  /* "Über pH4" (round 11, block 67): text in the body measure, Valentin's
+   * photo beside the whole section (heading and text) on the right, in the
+   * grid of the recipe page (8/12 + 4/12, gap 56px). */
   .home-about {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    grid-template-areas:
+      'head photo'
+      'text photo';
+    grid-template-rows: auto 1fr;
+    column-gap: 56px;
+    align-items: start;
     padding-bottom: var(--space-2xl);
   }
 
+  .home-about__head {
+    grid-area: head;
+  }
+
+  .home-about :global(.home-about__photo) {
+    grid-area: photo;
+  }
+
   .home-about__text {
+    grid-area: text;
     max-width: 68ch;
+  }
+
+  .home-about__text p + p {
+    margin-top: 0.7em;
+  }
+
+  /* Small subheading: the style of the in-text subheadings on the starter
+   * page and in the FAQ answers (Display 24px, uppercase). */
+  .home-about__subheading {
+    margin: 1.3em 0 6px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 24px;
+    line-height: 1.1;
+    text-transform: uppercase;
   }
 
   /* Section heads. */
@@ -364,6 +415,21 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     /* Kicker size on mobile (SPEC §5 "Kicker lines"), same as hero and row meta. */
     .home-recipes__count {
       font-size: 10px;
+    }
+
+    /* "Über pH4": heading, then Valentin's photo above the text. */
+    .home-about {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'head'
+        'photo'
+        'text';
+      grid-template-rows: auto;
+      padding-top: 30px;
+    }
+
+    .home-about :global(.home-about__photo) {
+      margin-bottom: 20px;
     }
   }
 </style>

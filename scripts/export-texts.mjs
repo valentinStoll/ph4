@@ -320,8 +320,39 @@ row(
   F,
 );
 row(
-  'Über pH4 · Text (Valentins zweiter Absatz) · site.ts › HOME_INTRO.about',
-  "Sobald man sich mit Sauerteig beschäftigt, wird man von allen Seiten mit Infos, Tipps und Rezepten erschlagen. So ging es mir auch, als ich letztes Jahr angefangen habe. Deshalb zeige ich euch hier die Rezepte, die ich selbst verwende, und was für mich funktioniert. Ganz ehrlich, ich halte mich auch nicht immer ans Rezept oder an den Zeitplan, und es klappt trotzdem. Es ist wirklich nicht so deep. Probier's einfach aus.",
+  'Über pH4 · Absatz 1 · site.ts › ABOUT.intro',
+  'pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. Hier zeige ich dir, wie ich meine Brote backe, was ich bisher in meiner Sauerteig-Journey gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze.',
+  F,
+);
+row(
+  'Über pH4 · Absatz 2 · site.ts › ABOUT.intro',
+  'Entstanden ist die Seite, weil ich meine selbst erprobten Rezepte festhalten und mit Freunden und Familie teilen wollte. Ich bekomme oft Fragen, wie genau ich vorgehe, was bei dem Thema auch absolut verständlich ist. Sobald man sich mit Sauerteig beschäftigt, wird man von allen Seiten mit Infos, Tipps und Rezepten erschlagen. So ging es mir am Anfang auch. Hier stehen jetzt all meine Kniffe und Tricks an einem Ort.',
+  F,
+);
+row(
+  'Über pH4 · Absatz 3 · site.ts › ABOUT.intro',
+  'Außerdem ist die Seite nicht ganz uneigennützig entstanden, denn ich hatte es satt, ständig in meiner Galerie nach den richtigen Screenshots zu suchen. Jetzt reicht ein Blick auf die Seite und ich habe alle Rezepte direkt griffbereit.',
+  F,
+);
+row('Über pH4 · Zwischenüberschrift · site.ts › ABOUT.subheading', 'Wie alles angefangen hat', F);
+row(
+  'Über pH4 · Absatz 4 · site.ts › ABOUT.story',
+  'Die Motivation, mich mit Sauerteig zu beschäftigen, hatte einen ganz pragmatischen Grund. Ich war gerade in mein Auslandssemester in den Niederlanden gestartet und vom Brot aus dem Supermarkt dort enttäuscht. Außerdem habe ich eine neue Challenge gesucht, ein Hobby, in das ich einmal wieder richtig eintauchen kann. Da ich eh gerne koche (und obwohl Backen eigentlich gar nicht mein Ding ist), hat mich das traditionelle Bäckerhandwerk interessiert.',
+  F,
+);
+row(
+  'Über pH4 · Absatz 5 · site.ts › ABOUT.story',
+  'Dazu kommt, dass ich mich gerne bewusst ernähre. Statt irgendeinem Industriebrot habe ich jetzt immer frisches, selbstgebackenes Brot zu Hause, das auch noch viel besser verträglich ist. Heute backe ich meistens ein- bis zweimal pro Woche, und das lässt sich super in den Alltag integrieren.',
+  F,
+);
+row(
+  'Über pH4 · Absatz 6 · site.ts › ABOUT.story',
+  "Und ganz ehrlich, ich halte mich auch nicht immer ans Rezept oder an den Zeitplan, und es klappt trotzdem. Es ist wirklich nicht so deep. Probier's einfach aus.",
+  F,
+);
+row(
+  'Über pH4 · Foto von Valentin (src/assets/photos/valentin.jpg), bis dahin · DetailPhoto.astro',
+  'foto folgt',
   F,
 );
 row(
