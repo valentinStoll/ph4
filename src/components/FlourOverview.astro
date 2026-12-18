@@ -19,6 +19,10 @@
  * are underlined with dots in the accent colour, which marks the photo behind
  * them; hovering the name shows it. Touch: no dotted line, only the link.
  *
+ * Round 12, block 72: on touch devices a small eye button sits next to each
+ * bread name; it opens the crumb photo (or "foto folgt") as an overlay
+ * (src/lib/crumbOverlay.ts). The bread name stays the recipe link.
+ *
  * Layout and styles: src/styles/menu-card.css (shared with "Mehle").
  */
 import { getImage } from 'astro:assets';
@@ -61,6 +65,15 @@ async function crumbImage(path: string | undefined) {
   return { src: image.src, height: Math.round((168 * photo.height) / photo.width) };
 }
 
+/** Overlay image for touch (block 72): up to 1200px wide, in its own ratio. */
+async function overlayImage(path: string | undefined) {
+  if (!path) return undefined;
+  const photo = resolvePhoto(path);
+  const width = Math.min(1200, photo.width);
+  const image = await getImage({ src: photo, width, format: 'webp' });
+  return { src: image.src, width, height: Math.round((width * photo.height) / photo.width) };
+}
+
 const cards = await Promise.all(
   recipes
     .filter((entry) => entry.data.variants.length > 1)
@@ -74,6 +87,7 @@ const cards = await Promise.all(
           href: withBase(`/rezepte/${entry.id}/?variante=${encodeURIComponent(variant.id)}`),
           bread: variant.label,
           crumb: await crumbImage(variant.crumbPhoto),
+          overlay: await overlayImage(variant.crumbPhoto),
           flours: variantFlours(entry.data, variant),
           description: variant.taste ?? 'TODO(valentin): beschreibung',
         })),
@@ -106,6 +120,29 @@ const cards = await Promise.all(
                   <a class="overview-bread__link" href={row.href} data-overview-bread>
                     {row.bread}
                   </a>
+                  <button
+                    type="button"
+                    class="overview-bread__eye"
+                    aria-label={`Krume von ${row.bread} ansehen`}
+                    aria-haspopup="dialog"
+                    hidden
+                    data-crumb-eye
+                    data-bread={row.bread}
+                    data-photo-src={row.overlay?.src}
+                    data-photo-width={row.overlay?.width}
+                    data-photo-height={row.overlay?.height}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M2 12c2.6-4.3 6-6.5 10-6.5s7.4 2.2 10 6.5c-2.6 4.3-6 6.5-10 6.5S4.6 16.3 2 12z" />
+                      <circle cx="12" cy="12" r="3.2" />
+                    </svg>
+                  </button>
                   <span class="overview-bread__photo" aria-hidden="true" data-overview-photo>
                     {row.crumb ? (
                       <img
@@ -130,7 +167,35 @@ const cards = await Promise.all(
       </section>
     ))}
   </div>
+  <dialog class="crumb-overlay" aria-labelledby="crumb-overlay-title" data-crumb-overlay>
+    <h2 class="visually-hidden" id="crumb-overlay-title" data-crumb-overlay-title>
+      Krume
+    </h2>
+    <div class="crumb-overlay__frame">
+      <img class="crumb-overlay__img" alt="" decoding="async" hidden data-crumb-overlay-img />
+      <span hidden data-crumb-overlay-placeholder>
+        <PhotoPlaceholder class="crumb-overlay__placeholder" />
+      </span>
+      <button
+        type="button"
+        class="crumb-overlay__close"
+        aria-label="Schließen"
+        data-crumb-overlay-close
+      >
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+          <path d="M3 3l10 10M13 3L3 13" />
+        </svg>
+      </button>
+    </div>
+  </dialog>
 </HomeFoldSection>
+
+<script>
+  import { onEachPageLoad } from '../lib/pageInit';
+  import { initCrumbOverlay } from '../lib/crumbOverlay';
+
+  onEachPageLoad('#mehl-uebersicht', initCrumbOverlay);
+</script>
 
 <style>
   .overview-bread {
@@ -168,6 +233,97 @@ const cards = await Promise.all(
   .overview-bread :global(.overview-bread__placeholder) {
     border: 0;
     font-weight: 400;
+  }
+
+  /* Block 72: the eye only on touch devices, once the script has shown it
+   * (rendered `hidden`, so without JS there is no dead button); 40px hit
+   * area, 20px icon. */
+  .overview-bread__eye {
+    display: none;
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .overview-bread__eye:not([hidden]) {
+      display: inline-grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      margin: -10px -8px -10px 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      vertical-align: middle;
+      cursor: pointer;
+    }
+  }
+
+  .overview-bread__eye svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+
+  .crumb-overlay {
+    width: min(560px, calc(100vw - 36px));
+    max-width: none;
+    max-height: calc(100dvh - 36px);
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .crumb-overlay::backdrop {
+    background: rgba(17, 17, 17, 0.35);
+  }
+
+  .crumb-overlay__frame {
+    position: relative;
+    padding: 4px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .crumb-overlay__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 48px);
+    object-fit: contain;
+  }
+
+  .crumb-overlay__img[hidden],
+  .crumb-overlay [hidden] {
+    display: none;
+  }
+
+  .crumb-overlay :global(.crumb-overlay__placeholder) {
+    border: 0;
+  }
+
+  .crumb-overlay__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .crumb-overlay__close svg {
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  :global(html.crumb-overlay-open) {
+    overflow: hidden;
   }
 
   @media (hover: hover) and (pointer: fine) {

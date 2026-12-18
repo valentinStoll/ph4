@@ -115,8 +115,11 @@ test.describe('64. dotted bread names on the home page', () => {
     await open(page, '');
     const overview = page.locator('#mehl-uebersicht');
     await overview.locator('summary').click();
-    // The photo symbol of block 60 is gone.
-    await expect(overview.locator('svg')).toHaveCount(0);
+    // The photo symbol of block 60 is gone (round 12, block 72: only the touch
+    // eye and its overlay carry svgs).
+    await expect(
+      overview.locator('svg:not([data-crumb-eye] svg, [data-crumb-overlay] svg)'),
+    ).toHaveCount(0);
     const links = overview.locator('a[data-overview-bread]');
     const first = links.first();
     const decoration = await first.evaluate((el) => {

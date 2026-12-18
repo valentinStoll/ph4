@@ -301,3 +301,77 @@ test.describe('75. variant names "mit" and crumb captions per variant', () => {
     );
   });
 });
+
+test.describe('72. touch: eye next to each bread name opens the crumb photo', () => {
+  test('desktop keeps the hover popup and shows no eye', async ({ page }, testInfo) => {
+    test.skip(isMobile(testInfo.project.name), 'desktop only');
+    await open(page, '');
+    await page.locator('#mehl-uebersicht summary').click();
+    await expect(page.locator('[data-crumb-eye]').first()).toBeHidden();
+  });
+
+  test('overlay with photo or "foto folgt", X, outside tap, Escape, scroll lock, focus back', async ({
+    page,
+  }, testInfo) => {
+    test.skip(!isMobile(testInfo.project.name), 'touch devices only');
+    await open(page, '');
+    await page.locator('#mehl-uebersicht summary').click();
+    const eyes = page.locator('#mehl-uebersicht [data-crumb-eye]');
+    const rows = page.locator('#mehl-uebersicht [data-overview-row]');
+    await expect(eyes).toHaveCount(await rows.count());
+    await expect(eyes.first()).toBeVisible();
+
+    const dialog = page.locator('[data-crumb-overlay]');
+    const landbrot = page.locator('[data-crumb-eye][data-bread="Landbrot"]');
+    // The name stays the recipe link.
+    await expect(
+      landbrot.locator('xpath=preceding-sibling::a[@data-overview-bread]'),
+    ).toHaveAttribute('href', /br-01-weizenbrot\/\?variante=herzhaft$/);
+
+    await landbrot.tap();
+    await expect(dialog).toBeVisible();
+    const img = dialog.locator('[data-crumb-overlay-img]');
+    await expect(img).toBeVisible();
+    await expect
+      .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth))
+      .toBeGreaterThan(0);
+    const shape = await img.evaluate((el: HTMLImageElement) => {
+      const box = el.getBoundingClientRect();
+      return {
+        frame: box.width / box.height,
+        file: el.naturalWidth / el.naturalHeight,
+        fit: getComputedStyle(el).objectFit,
+      };
+    });
+    expect(Math.abs(shape.frame / shape.file - 1)).toBeLessThan(0.01);
+    expect(shape.fit).not.toBe('cover');
+    await expect(page.locator('[data-crumb-overlay-close]')).toBeFocused();
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe(
+      'hidden',
+    );
+    await page.locator('[data-crumb-overlay-close]').tap();
+    await expect(dialog).toBeHidden();
+    await expect(landbrot).toBeFocused();
+    // The `close` event (lock release) is queued after close().
+    await expect
+      .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).overflow))
+      .not.toBe('hidden');
+
+    // No photo: "foto folgt"; closes on Escape.
+    const weissbrot = page.locator('[data-crumb-eye][data-bread="Weißbrot"]');
+    await weissbrot.tap();
+    await expect(dialog.locator('[data-crumb-overlay-placeholder]')).toBeVisible();
+    await expect(dialog).toContainText('foto folgt');
+    await expect(img).toBeHidden();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(weissbrot).toBeFocused();
+
+    // A tap outside the photo closes it.
+    await landbrot.tap();
+    await expect(dialog).toBeVisible();
+    await page.touchscreen.tap(8, 8);
+    await expect(dialog).toBeHidden();
+    await expect(landbrot).toBeFocused();
+  });
+});

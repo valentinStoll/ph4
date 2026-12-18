@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1431 Texte**, davon **410 fertig**, **999 Entwurf**, **22 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1437 Texte**, davon **416 fertig**, **999 Entwurf**, **22 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -102,7 +102,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-202 Texte: 123 fertig, 79 Entwurf, 0 TODO(valentin).
+208 Texte: 129 fertig, 79 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -175,6 +175,12 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Mehl-Übersicht · BR-05 „Dinkelvollkorn“ · Beschreibung · br-05-sauerteig-toast.md › variants[1].taste | Etwas kerniger als der Klassiker, mit nussiger Dinkelnote. | fertig |
 | Mehl-Übersicht · BR-05 „Weizenvollkorn“ · Mehl · br-05-sauerteig-toast.md › variants[2].flours | T65/T55/550 S-Fit + Weizenvollkorn | fertig |
 | Mehl-Übersicht · BR-05 „Weizenvollkorn“ · Beschreibung · br-05-sauerteig-toast.md › variants[2].taste | Herzhafter und kräftiger im Geschmack, mit vollem Getreidearoma. | fertig |
+| Mehl-Übersicht · Augen-Symbol (Touch), vorgelesen · FlourOverview.astro | Krume von ‹brot› ansehen | fertig |
+| Mehl-Übersicht · Foto-Overlay, Überschrift (vorgelesen) · crumbOverlay.ts | Krume: ‹brot› | fertig |
+| Mehl-Übersicht · Foto-Overlay, Foto (vorgelesen) · crumbOverlay.ts | Anschnitt von ‹brot› | fertig |
+| Mehl-Übersicht · Foto-Overlay, X (vorgelesen) · FlourOverview.astro | Schließen | fertig |
+| Mehl-Übersicht · Foto-Overlay ohne Foto · PhotoPlaceholder.astro | foto folgt | fertig |
+| Alles zum Mehl · Kopfzeile des Blatts · index.astro | ALLES ZUM MEHL | fertig |
 | Mehle · Überschrift (ausklappbar) · FlourTable.astro | Mehle | fertig |
 | Mehle · flours.yaml › intro | Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g. | Entwurf |
 | Mehle · flours.yaml › groups[0].heading (Karte, mit Mühlenvideo) | MOLEN DE WINDOTTER | fertig |

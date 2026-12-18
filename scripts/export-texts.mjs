@@ -427,6 +427,26 @@ for (const { file, data } of recipes) {
     );
   });
 }
+// Round 12, block 72: touch eye and photo overlay (screen-reader texts).
+row(
+  'Mehl-Übersicht · Augen-Symbol (Touch), vorgelesen · FlourOverview.astro',
+  'Krume von <brot> ansehen',
+  F,
+);
+row(
+  'Mehl-Übersicht · Foto-Overlay, Überschrift (vorgelesen) · crumbOverlay.ts',
+  'Krume: <brot>',
+  F,
+);
+row(
+  'Mehl-Übersicht · Foto-Overlay, Foto (vorgelesen) · crumbOverlay.ts',
+  'Anschnitt von <brot>',
+  F,
+);
+row('Mehl-Übersicht · Foto-Overlay, X (vorgelesen) · FlourOverview.astro', 'Schließen', F);
+row('Mehl-Übersicht · Foto-Overlay ohne Foto · PhotoPlaceholder.astro', 'foto folgt', F);
+// Round 12, block 76: the sheet with both Mehl sections.
+row('Alles zum Mehl · Kopfzeile des Blatts · index.astro', 'ALLES ZUM MEHL', F);
 // Home section "Mehle" (FlourTable.astro), directly above the FAQ (round 5, block 22).
 const flours = YAML.parse(readFileSync('src/content/flours/flours.yaml', 'utf8'));
 {
