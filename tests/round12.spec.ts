@@ -198,3 +198,54 @@ test.describe('69. Über pH4 on its own sheet (variant B)', () => {
     await expect(sheet.locator('.home-about__photo figcaption')).toHaveCount(0);
   });
 });
+
+test.describe('76. Mehle and the overview on one sheet', () => {
+  test('kicker, both folds split by a rule, section gaps as elsewhere', async ({
+    page,
+  }, testInfo) => {
+    await open(page, '');
+    await expectSheet(page, '.home-flour .home-sheet');
+    const sheet = page.locator('.home-flour .home-sheet');
+    const kicker = sheet.locator('.home-sheet__kicker');
+    await expect(kicker).toHaveText('Alles zum Mehl');
+    await expect(kicker).toHaveCSS('text-transform', 'uppercase');
+    await expect(kicker).toHaveCSS(
+      'color',
+      await page.evaluate(() => {
+        const probe = document.createElement('span');
+        probe.style.color = 'var(--accent)';
+        document.body.append(probe);
+        const color = getComputedStyle(probe).color;
+        probe.remove();
+        return color;
+      }),
+    );
+    const font = await kicker.evaluate((el) => getComputedStyle(el).fontFamily);
+    expect(font.toLowerCase()).toContain('mono');
+    await expect(sheet.locator('section.home-fold')).toHaveCount(2);
+    await expect(sheet.locator('#mehle')).toBeVisible();
+    await expect(sheet.locator('#mehl-uebersicht')).toBeVisible();
+    const overview = sheet.locator('#mehl-uebersicht');
+    await expect(overview).toHaveCSS('border-top-width', '2px');
+    await expect(overview).toHaveCSS('border-top-style', 'solid');
+
+    const gaps = await page.evaluate(() => {
+      const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      const recipesEnd = box('.home-recipes').bottom;
+      const recipesPadding = parseFloat(
+        getComputedStyle(document.querySelector('.home-recipes')!).paddingBottom,
+      );
+      const lessons = document.querySelector('.home-lessons')!;
+      return {
+        above: box('.home-flour__sheet').top - (recipesEnd - recipesPadding),
+        below:
+          box('.home-lessons').top +
+          parseFloat(getComputedStyle(lessons).paddingTop) -
+          box('.home-flour__sheet').bottom,
+      };
+    });
+    const expected = isMobile(testInfo.project.name) ? [30, 34] : [120, 120];
+    expect(Math.round(gaps.above)).toBe(expected[0]);
+    expect(Math.round(gaps.below)).toBe(expected[1]);
+  });
+});

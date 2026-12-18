@@ -109,10 +109,14 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     </section>
 
     <!-- Round 7, block 41: "Mehle" (the flours Valentin uses) first, then
-         "Welches Mehl ergibt welches Brot?", then the FAQ. -->
-    <FlourTable flours={await getFlours()} />
-
-    <FlourOverview recipes={recipes} />
+         "Welches Mehl ergibt welches Brot?", then the FAQ. Round 12, block
+         76: both together on one sheet, "Alles zum Mehl", split by a rule. -->
+    <div class="home-flour">
+      <HomeSheet kicker="Alles zum Mehl" class="home-flour__sheet">
+        <FlourTable flours={await getFlours()} />
+        <FlourOverview recipes={recipes} />
+      </HomeSheet>
+    </div>
 
     <HomeLessons topics={getLessonTopics(await getGeneralFaq())} />
 
@@ -285,6 +289,22 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     margin-top: 28px;
   }
 
+  /* Round 12, block 76: the Mehl sheet, the usual 120px to the FAQ. Inside
+   * it the two folding sections, split by a 2px ink rule. */
+  .home-flour {
+    padding-bottom: var(--space-2xl);
+  }
+
+  .home-flour :global(.home-fold) {
+    padding-bottom: 0;
+  }
+
+  .home-flour :global(.home-fold ~ .home-fold) {
+    margin-top: var(--space-m);
+    padding-top: var(--space-m);
+    border-top: var(--rule) solid var(--ink);
+  }
+
   /* "Über pH4" (round 11, block 67): text in the body measure, Valentin's
    * photo beside the whole section (heading and text) on the right, in the
    * grid of the recipe page (8/12 + 4/12, gap 56px). Round 12, block 69: all
@@ -425,6 +445,16 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     /* Kicker size on mobile (SPEC §5 "Kicker lines"), same as hero and row meta. */
     .home-recipes__count {
       font-size: 10px;
+    }
+
+    /* The FAQ brings its own 34px on top. */
+    .home-flour {
+      padding-bottom: 0;
+    }
+
+    .home-flour :global(.home-fold ~ .home-fold) {
+      margin-top: 18px;
+      padding-top: 18px;
     }
 
     /* "Über pH4": heading, then Valentin's photo above the text. */
