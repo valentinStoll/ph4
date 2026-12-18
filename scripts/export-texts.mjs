@@ -372,12 +372,35 @@ for (const { file, data } of recipes) {
     ),
   );
 }
+// Home section "Mehle" (FlourTable.astro), directly above the FAQ (round 5, block 22).
+const flours = YAML.parse(readFileSync('src/content/flours/flours.yaml', 'utf8'));
+{
+  const fl = 'Mehle · flours.yaml';
+  const st = flours.draft ? E : F;
+  row('Mehle · Kopfleiste · FlourTable.astro', 'Mehle', F);
+  row(`${fl} › intro`, flours.intro, st);
+  row('Mehle · Spaltenköpfe · FlourTable.astro', 'Mehl / Eiweiß / Besonderheit / Wofür', F);
+  flours.groups.forEach((group, g) => {
+    row(
+      `${fl} › groups[${g}].heading (Marke${group.video ? ', mit Mühlenvideo' : ''})`,
+      group.heading,
+      st,
+    );
+    group.flours.forEach((flour, f) =>
+      row(
+        `${fl} › groups[${g}].flours[${f}] (Ballaststoffe nicht angezeigt)`,
+        [flour.name, flour.protein, flour.note, flour.use].join(' / '),
+        st,
+      ),
+    );
+  });
+  flours.rules.forEach((rule, r) => row(`${fl} › rules[${r}]`, rule, st));
+}
 row('Was ich gelernt habe · Überschrift · HomeLessons.astro', 'Was ich gelernt habe', F);
 // Topics in the order of src/lib/faqTopics.ts (read as text, no TS import).
 const TOPICS = [...readFileSync('src/lib/faqTopics.ts', 'utf8').matchAll(/^\s+'([^']+)',$/gm)].map(
   (match) => match[1],
 );
-const flours = YAML.parse(readFileSync('src/content/flours/flours.yaml', 'utf8'));
 for (const topic of TOPICS) {
   const entries = general.entries
     .map((entry, i) => ({ entry, i }))
@@ -400,28 +423,6 @@ for (const topic of TOPICS) {
           auto(entry.answer),
         ),
       );
-    }
-    if (entry.flours) {
-      const fl = `${at} · Mehltabelle · flours.yaml`;
-      const st = flours.draft ? E : F;
-      row(`${fl} › intro`, flours.intro, st);
-      row(`${fl} · Kopfleiste · FlourTable.astro`, 'Mehle', F);
-      row(
-        `${fl} · Spaltenköpfe (Herkunft klein unter dem Mehl) · FlourTable.astro`,
-        'Mehl / Eiweiß / Besonderheit / Wofür',
-        F,
-      );
-      flours.groups.forEach((group, g) => {
-        row(`${fl} › groups[${g}].heading`, group.heading, st);
-        group.flours.forEach((flour, f) =>
-          row(
-            `${fl} › groups[${g}].flours[${f}] (Ballaststoffe nicht angezeigt)`,
-            [flour.name, flour.origin, flour.protein, flour.note, flour.use].join(' / '),
-            st,
-          ),
-        );
-      });
-      flours.rules.forEach((rule, r) => row(`${fl} › rules[${r}]`, rule, st));
     }
   }
 }

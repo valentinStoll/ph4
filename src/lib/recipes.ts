@@ -65,7 +65,7 @@ export async function getGeneralFaq(): Promise<GeneralFaqEntry[]> {
   return entries[0].data.entries;
 }
 
-/** The flour list (src/content/flours/flours.yaml) for the general FAQ. */
+/** The flour list (src/content/flours/flours.yaml) for the home section "Mehle". */
 export async function getFlours(): Promise<FlourList> {
   const entries = await getCollection('flours');
   if (entries.length !== 1) {

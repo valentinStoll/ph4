@@ -15,8 +15,6 @@
  * Answers keep Valentin's wording and are split into paragraphs and small
  * Display subheadings (src/lib/answerBlocks.ts; same style as the starter page
  * subheadings, QA Q8/Q26).
- * An entry without a text answer (general FAQ "flours: true") takes its
- * answer from the default slot.
  */
 import { answerBlocks } from '../lib/answerBlocks';
 import { glueUnits } from '../lib/typography';
@@ -51,7 +49,7 @@ const {
   answerLayout = 'default',
   topic,
 } = Astro.props;
-const blocks = entry.answer !== undefined ? answerBlocks(entry.answer) : [];
+const blocks = answerBlocks(entry.answer);
 // Two columns only pay off for answers with several paragraphs.
 const isLong = blocks.length >= 3;
 ---
@@ -74,21 +72,15 @@ const isLong = blocks.length >= 3;
     </span>
   </summary>
   <div class="faq-item__body">
-    {entry.answer !== undefined ? (
-      <div class="faq-item__answer">
-        {blocks.map((block) =>
-          block.kind === 'subheading' ? (
-            <h4 class="faq-item__subheading">{block.text}</h4>
-          ) : (
-            <p>{glueUnits(block.text)}</p>
-          ),
-        )}
-      </div>
-    ) : (
-      <div class="faq-item__answer faq-item__answer--wide">
-        <slot />
-      </div>
-    )}
+    <div class="faq-item__answer">
+      {blocks.map((block) =>
+        block.kind === 'subheading' ? (
+          <h4 class="faq-item__subheading">{block.text}</h4>
+        ) : (
+          <p>{glueUnits(block.text)}</p>
+        ),
+      )}
+    </div>
     {answerLayout === 'aside' && (
       <p class="faq-item__aside">
         {entry.tag && <Tag label={entry.tag} />}

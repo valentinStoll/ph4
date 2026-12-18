@@ -60,11 +60,10 @@ test.describe('home lessons', () => {
     ).toHaveText('ging schief');
   });
 
-  test('flour question opens the Stückliste-style table, stacked rows on mobile', async ({
+  test('flour section shows the Stückliste-style table, stacked rows on mobile', async ({
     page,
   }, testInfo) => {
-    const item = page.locator('.home-lessons__item', { hasText: 'Welche Mehle verwende ich?' });
-    await item.locator('summary').click();
+    const item = page.locator('[data-home-section="flours"]');
     await expect(item.locator('.flour-sheet__intro')).toContainText('pro 100 g');
     await expect(item.locator('.flour-sheet__rules p')).toHaveCount(3);
     await expect(item).not.toContainText(/(^|[^\d,])13\sg/); // rye fibre value, hidden
@@ -77,9 +76,10 @@ test.describe('home lessons', () => {
     const table = item.locator('.flour-sheet__table');
     await expect(table.locator('.flour-sheet__row')).toHaveCount(10);
     await expect(table.locator('.flour-sheet__group-row')).toHaveText([
-      'Helle Weizenmehle',
-      'Dunkleres Weizenmehl',
-      'Vollkornmehle',
+      /^Molen de Windotter/, // plus the hidden video popup text
+      'Heimatsmühle',
+      'S-Fit',
+      'Luna e Terra (Demeter)',
     ]);
     const header = table.locator('.flour-sheet__columns');
     if (isMobileProject(testInfo.project.name)) {

@@ -294,20 +294,15 @@ const recipes = defineCollection({
   schema: recipeSchema,
 });
 
-// An entry has a text answer, or `flours: true` to render the flour table
-// from src/content/flours/flours.yaml as its answer.
-const generalFaqEntrySchema = z
-  .object({
-    topic: z.enum(GENERAL_FAQ_TOPICS),
-    // Optional small tag (ging schief / abkürzung); entries without one show none.
-    tag: z.enum(FAQ_TAGS).optional(),
-    question: z.string().min(1),
-    answer: z.string().min(1).optional(),
-    flours: z.literal(true).optional(),
-  })
-  .refine((entry) => (entry.answer === undefined) !== (entry.flours === undefined), {
-    message: 'a general FAQ entry needs either an answer or flours: true',
-  });
+// Round 5, block 22: the flour table is its own home section, so every
+// entry has a text answer.
+const generalFaqEntrySchema = z.object({
+  topic: z.enum(GENERAL_FAQ_TOPICS),
+  // Optional small tag (ging schief / abkürzung); entries without one show none.
+  tag: z.enum(FAQ_TAGS).optional(),
+  question: z.string().min(1),
+  answer: z.string().min(1),
+});
 
 // General questions, shown once on the home page (SPEC §9); recipe files only
 // carry recipe-specific entries.
@@ -325,7 +320,6 @@ const generalFaq = defineCollection({
 // Values per 100 g as display strings: "14,1 g", "ca. 11 g", "–" when unknown.
 const flourSchema = z.object({
   name: z.string().min(1),
-  origin: z.string().min(1),
   protein: z.string().min(1),
   // Kept in the data, never shown on the site (Valentin: values not reliable).
   fiber: z.string().min(1),
@@ -337,13 +331,18 @@ const flourSchema = z.object({
 const floursSchema = z.object({
   draft: z.boolean(),
   intro: z.string().min(1),
+  // One group per brand (round 5, block 22); `video` is the media stem of the
+  // mill loop in public/media/, linked once at the brand name.
   groups: z
-    .array(z.object({ heading: z.string().min(1), flours: z.array(flourSchema).min(1) }))
+    .array(
+      z.object({
+        heading: z.string().min(1),
+        video: z.string().min(1).optional(),
+        flours: z.array(flourSchema).min(1),
+      }),
+    )
     .min(1),
   rules: z.array(z.string().min(1)),
-  // Producer name -> media stem in public/media/ (round 5: mill loop video,
-  // played in a small popup at the producer name in the flour table).
-  originVideos: z.record(z.string().min(1), z.string().min(1)).default({}),
 });
 
 const flours = defineCollection({

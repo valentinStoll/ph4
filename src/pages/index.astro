@@ -14,6 +14,7 @@ import HomeLessons from '../components/HomeLessons.astro';
 import StarterJar from '../components/StarterJar.astro';
 import RecipeList from '../components/RecipeList.astro';
 import FlourOverview from '../components/FlourOverview.astro';
+import FlourTable from '../components/FlourTable.astro';
 import MarginNote from '../components/MarginNote.astro';
 import { HOME_INTRO, META_DESCRIPTIONS } from '../content/site';
 import {
@@ -101,7 +102,10 @@ const starterHref = withBase('/starter/');
 
     <FlourOverview recipes={recipes} />
 
-    <HomeLessons topics={getLessonTopics(await getGeneralFaq())} flours={await getFlours()} />
+    <!-- Round 5, block 22: the flours Valentin uses, own section above the FAQ. -->
+    <FlourTable flours={await getFlours()} />
+
+    <HomeLessons topics={getLessonTopics(await getGeneralFaq())} />
 
     <!-- Valentin round 5: his second intro paragraph, verbatim, at the end. -->
     <section class="home-about" aria-labelledby="ueber" data-home-section="about">

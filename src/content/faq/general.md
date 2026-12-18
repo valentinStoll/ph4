@@ -2,8 +2,8 @@
 # General questions (not tied to one recipe). Shown once on the home page
 # ("Was ich gelernt habe", #gelernt), grouped by topic in the order of
 # GENERAL_FAQ_TOPICS (src/content.config.ts); recipe pages link here.
-# Each entry: topic, optional tag (ging schief / abkürzung), question, and
-# either answer or `flours: true` (flour table from src/content/flours/flours.yaml).
+# Each entry: topic, optional tag (ging schief / abkürzung), question, answer.
+# The flour table is its own home section (round 5, block 22).
 # Valentin's own texts (round 4), kept word for word; draft until he confirms.
 draft: true
 entries:
@@ -151,10 +151,6 @@ entries:
     question: "Der Toast geht in der Form nicht bis zum Deckel auf."
     answer: "Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied."
   # Mehl
-  # Answer = intro, table and rules from src/content/flours/flours.yaml.
-  - topic: Mehl
-    question: "Welche Mehle verwende ich?"
-    flours: true
   # Moved from BR-06 (round 5, block 10): draft until Valentin confirms.
   - topic: Mehl
     tag: ging schief

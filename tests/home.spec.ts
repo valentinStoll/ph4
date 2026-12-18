@@ -17,6 +17,7 @@ const SECTION_ORDER = [
   'starter',
   'recipes',
   'flour-overview',
+  'flours',
   'lessons',
   'about',
 ];

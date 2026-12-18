@@ -236,10 +236,6 @@ test.describe('6. media', () => {
     page,
   }, testInfo) => {
     await open(page, '');
-    await page.evaluate(() => {
-      const table = document.querySelector('.flour-sheet')!;
-      (table.closest('details') as HTMLDetailsElement).open = true;
-    });
     const root = page.locator('[data-origin-video]').first();
     const trigger = root.locator('.origin-video__trigger');
     const popup = root.locator('.origin-video__popup');
@@ -337,6 +333,7 @@ test.describe('9. home structure', () => {
       'starter',
       'recipes',
       'flour-overview',
+      'flours',
       'lessons',
       'about',
     ]);
@@ -824,5 +821,31 @@ test.describe('21. home intro', () => {
     await expect(page.locator('.home-intro__lead')).toHaveText(
       'pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. Hier zeige ich dir, wie ich meine Brote backe und was ich bisher in meiner Sauerteig-Journey gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze.',
     );
+  });
+});
+
+test.describe('22. flours as own section', () => {
+  test('flour section sits directly above the FAQ, grouped by brand, video once per brand', async ({
+    page,
+  }) => {
+    await open(page, '');
+    const sections = await page
+      .locator('[data-home-section]')
+      .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.homeSection));
+    expect(sections.indexOf('flours')).toBe(sections.indexOf('lessons') - 1);
+    const flours = page.locator('[data-home-section="flours"]');
+    await expect(flours.locator('h2')).toHaveText('Mehle');
+    await expect(page.locator('.home-lessons .flour-sheet')).toHaveCount(0);
+    await expect(
+      page.locator('.home-lessons__item', { hasText: 'Welche Mehle verwende ich?' }),
+    ).toHaveCount(0);
+    // One video trigger, in the Windotter brand row; flour rows carry no origin.
+    await expect(page.locator('[data-origin-video]')).toHaveCount(1);
+    await expect(
+      flours
+        .locator('.flour-sheet__group-row', { hasText: 'Molen de Windotter' })
+        .locator('[data-origin-video]'),
+    ).toHaveCount(1);
+    await expect(flours.locator('.flour-sheet__row [data-origin-video]')).toHaveCount(0);
   });
 });

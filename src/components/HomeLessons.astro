@@ -5,20 +5,18 @@
  * is a Display heading with its FaqItem accordions below, full width, no rule
  * between topics. A question keeps its small tag (ging schief / abkürzung);
  * in a topic where any question has a tag the tag column is reserved for all,
- * so the questions line up. All start closed. The entry with `flours: true`
- * gets the flour table as its answer.
+ * so the questions line up. All start closed. The flour table is its own
+ * section above (FlourTable, round 5 block 22).
  */
 import FaqItem from './FaqItem.astro';
-import FlourTable from './FlourTable.astro';
 import Reveal from './Reveal.astro';
-import type { FlourList, LessonTopic } from '../lib/recipes';
+import type { LessonTopic } from '../lib/recipes';
 
 interface Props {
   topics: LessonTopic[];
-  flours: FlourList;
 }
 
-const { topics, flours } = Astro.props;
+const { topics } = Astro.props;
 ---
 
 <section class="home-lessons" aria-labelledby="gelernt" data-home-section="lessons">
@@ -30,15 +28,9 @@ const { topics, flours } = Astro.props;
     return (
       <div class="home-lessons__topic">
         <h3 class="home-lessons__topic-heading">{topic}</h3>
-        {entries.map((entry) =>
-          entry.flours ? (
-            <FaqItem entry={entry} showTag={showTag} class="home-lessons__item">
-              <FlourTable flours={flours} />
-            </FaqItem>
-          ) : (
-            <FaqItem entry={entry} showTag={showTag} class="home-lessons__item" />
-          ),
-        )}
+        {entries.map((entry) => (
+          <FaqItem entry={entry} showTag={showTag} class="home-lessons__item" />
+        ))}
       </div>
     );
   })}

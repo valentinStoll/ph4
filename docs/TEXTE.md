@@ -157,6 +157,26 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Mehl-Übersicht · BR-05 „Hell“ (Geschmack, gekürzt aus rezept-varianten.md) · br-05-sauerteig-toast.md › variants[0].taste | basis | fertig |
 | Mehl-Übersicht · BR-05 „Dinkelvollkorn“ (Geschmack, gekürzt aus rezept-varianten.md) · br-05-sauerteig-toast.md › variants[1].taste | TODO(valentin): geschmack im Vergleich zu Hell | TODO(valentin) |
 | Mehl-Übersicht · BR-05 „Weizenvollkorn“ (Geschmack, gekürzt aus rezept-varianten.md) · br-05-sauerteig-toast.md › variants[2].taste | TODO(valentin): geschmack im Vergleich zu Hell | TODO(valentin) |
+| Mehle · Kopfleiste · FlourTable.astro | Mehle | fertig |
+| Mehle · flours.yaml › intro | Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g. | Entwurf |
+| Mehle · Spaltenköpfe · FlourTable.astro | Mehl / Eiweiß / Besonderheit / Wofür | fertig |
+| Mehle · flours.yaml › groups[0].heading (Marke, mit Mühlenvideo) | Molen de Windotter | Entwurf |
+| Mehle · flours.yaml › groups[0].flours[0] (Ballaststoffe nicht angezeigt) | T55 / T550 (Tarwebloem T55/505) / 14,1 g / mit Weizengluten aufgestärkt, stärkstes Mehl / Ciabatta, Focaccia, Toast, Teige mit 75–85 % Wasser | Entwurf |
+| Mehle · flours.yaml › groups[0].flours[1] (Ballaststoffe nicht angezeigt) | T65 (Franse Tarwebloem T65) / 11,1 g / mit Malz und Enzym, bräunt gut, kräftiger Geschmack / Baguette, Landbrot, Standardbrot (68–75 % Wasser) | Entwurf |
+| Mehle · flours.yaml › groups[1].heading (Marke) | Heimatsmühle | Entwurf |
+| Mehle · flours.yaml › groups[1].flours[0] (Ballaststoffe nicht angezeigt) | Weizenmehl Type 1050 / 12 g / kein Vollkorn, aber kräftiger und dunkler / helles Landbrot, Mischungen, Ersatz für T65 in Vollkornbroten | Entwurf |
+| Mehle · flours.yaml › groups[1].flours[1] (Ballaststoffe nicht angezeigt) | Weizenvollkorn / 11 g / bindet mehr Wasser, gärt schneller / Vollkornanteil im Brot | Entwurf |
+| Mehle · flours.yaml › groups[1].flours[2] (Ballaststoffe nicht angezeigt) | Dinkelvollkorn / 12 g / empfindliches Gluten: wenig kneten, sanft falten / Dinkelanteil bis ca. 30 % | Entwurf |
+| Mehle · flours.yaml › groups[2].heading (Marke) | S-Fit | Entwurf |
+| Mehle · flours.yaml › groups[2].flours[0] (Ballaststoffe nicht angezeigt) | Weizenmehl Type 550 S-Fit / 12 g / laut Packung hoher Feuchtklebergehalt, für ein deutsches 550 sehr backstark / Weißbrot, gern 50/50 mit 1050 | Entwurf |
+| Mehle · flours.yaml › groups[3].heading (Marke) | Luna e Terra (Demeter) | Entwurf |
+| Mehle · flours.yaml › groups[3].flours[0] (Ballaststoffe nicht angezeigt) | Weizenmehl (Tarwebloem) / – / Type unbekannt / helle Brote, besser gemischt mit stärkerem Mehl | Entwurf |
+| Mehle · flours.yaml › groups[3].flours[1] (Ballaststoffe nicht angezeigt) | Weizenvollkorn / – / bindet mehr Wasser, gärt schneller / Vollkornanteil im Brot | Entwurf |
+| Mehle · flours.yaml › groups[3].flours[2] (Ballaststoffe nicht angezeigt) | Dinkelvollkorn (Volkoren Speltmeel) / – / empfindliches Gluten: wenig kneten, sanft falten / Dinkelanteil bis ca. 30 % | Entwurf |
+| Mehle · flours.yaml › groups[3].flours[3] (Ballaststoffe nicht angezeigt) | Roggenvollkorn (Roggemeel Volkoren) / 9,5 g / kaum backstarkes Gluten, viel Aroma, hält Brot lange saftig / Starter füttern, 10–20 % im Brot | Entwurf |
+| Mehle · flours.yaml › rules[0] | Die Backstärke steht im Eiweiß, nicht in der Type-Zahl. Für Brot nehme ich mindestens 11 g, für viel Wasser 12 bis 14 g. | Entwurf |
+| Mehle · flours.yaml › rules[1] | Mehr Ballaststoffe heißt mehr Wasser im Teig und eine schnellere Gärung, deshalb gebe ich je nach Mehl ein paar Gramm Wasser mehr dazu. | Entwurf |
+| Mehle · flours.yaml › rules[2] | Vollkorn lagere ich kühl und verbrauche es innerhalb von 1 bis 3 Monaten. | Entwurf |
 | Was ich gelernt habe · Überschrift · HomeLessons.astro | Was ich gelernt habe | fertig |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Erste Schritte | fertig |
 | Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[0].question | Ich will anfangen. Was sollte ich wissen? | Entwurf |
@@ -248,41 +268,21 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[26].question | Der Toast geht in der Form nicht bis zum Deckel auf. | Entwurf |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[26].answer | Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied. | Entwurf |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Mehl | fertig |
-| Was ich gelernt habe · Thema „Mehl“ · Frage · general.md › entries[27].question | Welche Mehle verwende ich? | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › intro | Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g. | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml · Kopfleiste · FlourTable.astro | Mehle | fertig |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml · Spaltenköpfe (Herkunft klein unter dem Mehl) · FlourTable.astro | Mehl / Eiweiß / Besonderheit / Wofür | fertig |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[0].heading | Helle Weizenmehle | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[0].flours[0] (Ballaststoffe nicht angezeigt) | T55 / T550 (Tarwebloem T55/505) / Molen de Windotter / 14,1 g / mit Weizengluten aufgestärkt, stärkstes Mehl / Ciabatta, Focaccia, Toast, Teige mit 75–85 % Wasser | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[0].flours[1] (Ballaststoffe nicht angezeigt) | T65 (Franse Tarwebloem T65) / Molen de Windotter / 11,1 g / mit Malz und Enzym, bräunt gut, kräftiger Geschmack / Baguette, Landbrot, Standardbrot (68–75 % Wasser) | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[0].flours[2] (Ballaststoffe nicht angezeigt) | Weizenmehl Type 550 S-Fit / Heimatsmühle / 12 g / laut Packung hoher Feuchtklebergehalt, für ein deutsches 550 sehr backstark / Weißbrot, gern 50/50 mit 1050 | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[0].flours[3] (Ballaststoffe nicht angezeigt) | Weizenmehl (Tarwebloem) / Luna e Terra (Demeter) / – / Type unbekannt / helle Brote, besser gemischt mit stärkerem Mehl | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[1].heading | Dunkleres Weizenmehl | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[1].flours[0] (Ballaststoffe nicht angezeigt) | Weizenmehl Type 1050 / Heimatsmühle / 12 g / kein Vollkorn, aber kräftiger und dunkler / helles Landbrot, Mischungen, Ersatz für T65 in Vollkornbroten | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[2].heading | Vollkornmehle | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[2].flours[0] (Ballaststoffe nicht angezeigt) | Weizenvollkorn / Heimatsmühle / 11 g / bindet mehr Wasser, gärt schneller / Vollkornanteil im Brot | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[2].flours[1] (Ballaststoffe nicht angezeigt) | Weizenvollkorn / Luna e Terra (Demeter) / – / wie oben / Vollkornanteil im Brot | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[2].flours[2] (Ballaststoffe nicht angezeigt) | Dinkelvollkorn / Heimatsmühle / 12 g / empfindliches Gluten: wenig kneten, sanft falten / Dinkelanteil bis ca. 30 % | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[2].flours[3] (Ballaststoffe nicht angezeigt) | Dinkelvollkorn (Volkoren Speltmeel) / Luna e Terra (Demeter) / – / wie oben / Dinkelanteil bis ca. 30 % | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › groups[2].flours[4] (Ballaststoffe nicht angezeigt) | Roggenvollkorn (Roggemeel Volkoren) / Luna e Terra (Demeter) / 9,5 g / kaum backstarkes Gluten, viel Aroma, hält Brot lange saftig / Starter füttern, 10–20 % im Brot | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › rules[0] | Die Backstärke steht im Eiweiß, nicht in der Type-Zahl. Für Brot nehme ich mindestens 11 g, für viel Wasser 12 bis 14 g. | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › rules[1] | Mehr Ballaststoffe heißt mehr Wasser im Teig und eine schnellere Gärung, deshalb gebe ich je nach Mehl ein paar Gramm Wasser mehr dazu. | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Mehltabelle · flours.yaml › rules[2] | Vollkorn lagere ich kühl und verbrauche es innerhalb von 1 bis 3 Monaten. | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Frage · Markierung · general.md › entries[28].tag | ging schief | fertig |
-| Was ich gelernt habe · Thema „Mehl“ · Frage · general.md › entries[28].question | Der Teig riss beim Dehnen und war zu flüssig. | Entwurf |
-| Was ich gelernt habe · Thema „Mehl“ · Antwort Absatz 1 · general.md › entries[28].answer | Zu schwaches Mehl für 80 % Wasser (Tipo 00 mit etwa 9,8 % Eiweiß). Auf den Eiweißwert achten, nicht auf die Type. Mindestens 13 %. | Entwurf |
+| Was ich gelernt habe · Thema „Mehl“ · Frage · Markierung · general.md › entries[27].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Mehl“ · Frage · general.md › entries[27].question | Der Teig riss beim Dehnen und war zu flüssig. | Entwurf |
+| Was ich gelernt habe · Thema „Mehl“ · Antwort Absatz 1 · general.md › entries[27].answer | Zu schwaches Mehl für 80 % Wasser (Tipo 00 mit etwa 9,8 % Eiweiß). Auf den Eiweißwert achten, nicht auf die Type. Mindestens 13 %. | Entwurf |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Equipment | fertig |
-| Was ich gelernt habe · Thema „Equipment“ · Frage · general.md › entries[29].question | Was brauche ich am Anfang? | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 1 · general.md › entries[29].answer | Ich kann gar nicht genau sagen, was man am Anfang wirklich braucht. Als ich angefangen habe, habe ich direkt ein Sauerteig-Starter-Kit mit Gärkorb, Starterglas, Messer und Topf bekommen. Mehr braucht man definitiv nicht. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 2 · general.md › entries[29].answer | Gläser | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 3 · general.md › entries[29].answer | Was die Arbeit angenehmer macht, sind 2 bis 3 alte Gläser für den Starter, da tun es auch Joghurtgläser. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 4 · general.md › entries[29].answer | Topf | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 5 · general.md › entries[29].answer | Als Topf habe ich mir damals einfach einen Gusseisentopf von Ikea geholt. Der kostet unter 50 € und macht seinen Job wirklich gut. Ich habe ehrlich gesagt keinen Unterschied zu einem Topf von Le Creuset gemerkt, außer dass der deutlich cooler aussieht, haha. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 6 · general.md › entries[29].answer | Rühren und Kneten | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 7 · general.md › entries[29].answer | Den Danish Dough Whisk, also diesen Stab zum Umrühren, finde ich dagegen extrem unpraktisch und verwende ihn kaum. Ich rühre am Anfang lieber alles mit einem Löffel um und knete den Teig dann mit der Hand. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 8 · general.md › entries[29].answer | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 9 · general.md › entries[29].answer | Für den Anfang | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 10 · general.md › entries[29].answer | Zusammengefasst tun es für den Anfang ein Gärkorb und ein Glas für den Starter. Einen Gusseisentopf kannst du dir besorgen, wenn du merkst, dass dir das Backen Spaß macht. Vorher reicht auch eine Schale Wasser im Ofen, so wie beim Ciabatta. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Frage · general.md › entries[28].question | Was brauche ich am Anfang? | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 1 · general.md › entries[28].answer | Ich kann gar nicht genau sagen, was man am Anfang wirklich braucht. Als ich angefangen habe, habe ich direkt ein Sauerteig-Starter-Kit mit Gärkorb, Starterglas, Messer und Topf bekommen. Mehr braucht man definitiv nicht. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 2 · general.md › entries[28].answer | Gläser | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 3 · general.md › entries[28].answer | Was die Arbeit angenehmer macht, sind 2 bis 3 alte Gläser für den Starter, da tun es auch Joghurtgläser. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 4 · general.md › entries[28].answer | Topf | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 5 · general.md › entries[28].answer | Als Topf habe ich mir damals einfach einen Gusseisentopf von Ikea geholt. Der kostet unter 50 € und macht seinen Job wirklich gut. Ich habe ehrlich gesagt keinen Unterschied zu einem Topf von Le Creuset gemerkt, außer dass der deutlich cooler aussieht, haha. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 6 · general.md › entries[28].answer | Rühren und Kneten | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 7 · general.md › entries[28].answer | Den Danish Dough Whisk, also diesen Stab zum Umrühren, finde ich dagegen extrem unpraktisch und verwende ihn kaum. Ich rühre am Anfang lieber alles mit einem Löffel um und knete den Teig dann mit der Hand. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 8 · general.md › entries[28].answer | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 9 · general.md › entries[28].answer | Für den Anfang | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 10 · general.md › entries[28].answer | Zusammengefasst tun es für den Anfang ein Gärkorb und ein Glas für den Starter. Einen Gusseisentopf kannst du dir besorgen, wenn du merkst, dass dir das Backen Spaß macht. Vorher reicht auch eine Schale Wasser im Ofen, so wie beim Ciabatta. | Entwurf |
 
 ## Starter
 

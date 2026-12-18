@@ -1,12 +1,11 @@
 ---
 /**
- * Answer of the general FAQ entry "Welche Mehle verwende ich?", rendered from
- * src/content/flours/flours.yaml (Valentin round 4 picked variant A of
- * /test/flour-table/): one table in the Stückliste language. Millimetre paper, black header bar,
- * columns Mehl (Herkunft smaller underneath) · Eiweiß (mono, right) ·
- * Besonderheit · Wofür. Group header rows; ink rules only between groups, no
- * rules or zebra inside a group, generous row height. Ballaststoffe stay in
- * the data and are never shown.
+ * Home section "Mehle" (round 5, block 22; before: the answer of the FAQ entry
+ * "Welche Mehle verwende ich?"), rendered from src/content/flours/flours.yaml.
+ * One table in the Stückliste language: millimetre paper, black header bar,
+ * columns Mehl · Eiweiß (mono, right) · Besonderheit · Wofür. One row group per
+ * brand; the brand row carries the mill video once (OriginVideo) where the
+ * brand has one. Ballaststoffe stay in the data and are never shown.
  *
  * At 390 the rows become stacked blocks (name, then Eiweiß, Besonderheit and
  * Wofür below with small labels), no sideways scrolling. The intro sentence
@@ -26,15 +25,20 @@ const { flours, idPrefix = 'mehle' } = Astro.props;
 const titleId = `${idPrefix}-title`;
 ---
 
-<div class="flour-sheet-wrap">
-  <p class="flour-sheet__intro">{glueUnits(flours.intro)}</p>
-  <section class="flour-sheet mm-paper" aria-labelledby={titleId}>
+<section
+  id={idPrefix}
+  class="flour-sheet-wrap"
+  aria-labelledby={titleId}
+  data-home-section="flours"
+>
+  <div class="flour-sheet mm-paper">
     <div class="flour-sheet__head">
-      <h4 id={titleId} class="flour-sheet__title">
+      <h2 id={titleId} class="flour-sheet__title">
         Mehle
-      </h4>
+      </h2>
     </div>
-    <table class="flour-sheet__table" role="table">
+    <p class="flour-sheet__intro">{glueUnits(flours.intro)}</p>
+    <table class="flour-sheet__table" role="table" aria-labelledby={titleId}>
       <thead class="flour-sheet__columns" role="rowgroup">
         <tr role="row">
           <th scope="col" role="columnheader">
@@ -55,24 +59,21 @@ const titleId = `${idPrefix}-title`;
         <tbody class="flour-sheet__group" role="rowgroup">
           <tr class="flour-sheet__group-row" role="row">
             <th scope="rowgroup" colspan="4" role="rowheader">
-              {group.heading}
+              {group.video ? (
+                <OriginVideo
+                  name={group.heading}
+                  stem={group.video}
+                  id={`${idPrefix}-${groupIndex}`}
+                />
+              ) : (
+                group.heading
+              )}
             </th>
           </tr>
-          {group.flours.map((flour, flourIndex) => (
+          {group.flours.map((flour) => (
             <tr class="flour-sheet__row" role="row">
               <th scope="row" role="rowheader" class="flour-sheet__flour">
                 <span class="flour-sheet__name">{flour.name}</span>
-                <span class="flour-sheet__origin">
-                  {flours.originVideos[flour.origin] ? (
-                    <OriginVideo
-                      name={flour.origin}
-                      stem={flours.originVideos[flour.origin]}
-                      id={`${idPrefix}-${groupIndex}-${flourIndex}`}
-                    />
-                  ) : (
-                    flour.origin
-                  )}
-                </span>
               </th>
               <td role="cell" class="flour-sheet__protein" data-label="eiweiß">
                 {glueUnits(flour.protein)}
@@ -88,7 +89,7 @@ const titleId = `${idPrefix}-title`;
         </tbody>
       ))}
     </table>
-  </section>
+  </div>
   {flours.rules.length > 0 && (
     <div class="flour-sheet__rules">
       {flours.rules.map((rule) => (
@@ -96,12 +97,18 @@ const titleId = `${idPrefix}-title`;
       ))}
     </div>
   )}
-</div>
+</section>
 
 <style>
+  .flour-sheet-wrap {
+    padding-bottom: var(--space-2xl);
+    scroll-margin-top: var(--space-l);
+  }
+
+  /* The intro sits on the sheet, under the head bar. */
   .flour-sheet__intro {
     max-width: 60ch;
-    margin-bottom: 16px;
+    padding: 12px 12px 0;
   }
 
   .flour-sheet {
@@ -142,8 +149,8 @@ const titleId = `${idPrefix}-title`;
     white-space: nowrap;
   }
 
-  /* Group header row with an ink rule above (the only rules). Round 5: the
-   * same style as the equipment subheadings (FaqItem .faq-item__subheading:
+  /* Brand row with an ink rule above (the only rules). Round 5: the same
+   * style as the equipment subheadings (FaqItem .faq-item__subheading:
    * Display, uppercase, 24px, 18px on mobile). */
   .flour-sheet__group-row th {
     padding: 18px 12px 6px;
@@ -176,14 +183,6 @@ const titleId = `${idPrefix}-title`;
   .flour-sheet__name {
     display: block;
     font-weight: 700;
-  }
-
-  .flour-sheet__origin {
-    display: block;
-    margin-top: 2px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--muted);
   }
 
   .flour-sheet__table .flour-sheet__protein {

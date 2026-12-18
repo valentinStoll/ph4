@@ -97,9 +97,7 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
         .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
     const section = await size('#gelernt');
     const topic = await size('.home-lessons__topic-heading');
-    const flourTitle = await size('.flour-sheet__title');
     expect(topic).toBeLessThan(section);
-    expect(flourTitle).toBeLessThanOrEqual(topic);
     const heading = (await page.locator('#gelernt').boundingBox())!;
     const firstTopic = (await page.locator('.home-lessons__topic-heading').first().boundingBox())!;
     expect(firstTopic.y - (heading.y + heading.height)).toBeGreaterThanOrEqual(
@@ -130,11 +128,6 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
     await expect(page.locator('.flour-sheet__unit')).toHaveCount(0);
     await expect(page.locator('.flour-sheet')).not.toContainText('werte pro 100 g');
     if (!isMobile(page)) return;
-    await page
-      .locator('.home-lessons__item')
-      .filter({ has: page.locator('.flour-sheet') })
-      .locator('summary')
-      .click();
     const labels = await page
       .locator('.flour-sheet__row .flour-sheet__protein')
       .evaluateAll((cells) => cells.map((cell) => getComputedStyle(cell, '::before').content));

@@ -85,7 +85,7 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [x] 19. Recipe margin notes exactly as given (all recipes: autolyse, salz, gärkorb where a basket is used; per recipe BR-02 dinkel variant, BR-03, BR-04, BR-05 only if not in the steps, BR-06, BR-07 ×2, BR-08); all other recipe margin notes removed; steps unchanged.
 - [x] 20. Legal: no Impressum; short /datenschutz page linked in the footer (GitHub Pages hosting with IP logs, no cookies, no tracking, local fonts; Verantwortlich Valentin Stoll, e-mail TODO(valentin)).
 - [x] 21. Home intro, Valentin's wording exactly ("pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. …").
-- [ ] 22. Flours as their own home section directly above the FAQ, grouped by brand (video linked once per brand).
+- [x] 22. Flours as their own home section directly above the FAQ, grouped by brand (video linked once per brand).
 - [ ] 23. Readable tables (flour table and "Welches Mehl ergibt welches Brot?"): clear rows, spacing, calm type; stacked rows on mobile.
 - [ ] 24. List in REPORT.md every FAQ entry not from Valentin's own answers (doc "pH4 Texte"); do not delete.
 - [ ] 25. Margin-note arrows on all pages: point at the middle of the meant line/paragraph, never overlap, slight variation; starter jar note "im winter eher 4–6 h" right of its text; one screenshot per note.
@@ -93,6 +93,8 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [ ] 27. "Über pH4": text untouched (Valentin edits it himself).
 
 Assumptions (round 5):
+
+- Block 22: the section heading is "Mehle" (the old table title), in the black head bar like "Welches Mehl ergibt welches Brot?"; the intro sentence sits on the sheet under the bar, the three rules stay below it. Brands in the order of the list: Molen de Windotter, Heimatsmühle, S-Fit, Luna e Terra (Demeter). S-Fit is its own brand as in the list, although the old data named Heimatsmühle as its origin. The mill video sits once in the Windotter brand row; the other brands have no video. Rows that said "wie oben" now repeat the text they referred to. The FAQ entry "Welche Mehle verwende ich?" is gone (its whole answer was the table).
 - Block 20: /impressum/ is gone (page, footer link, sitemap, text export); the footer shows datenschutz and github. /datenschutz/ keeps its three headed sections (Verantwortlich, Hosting, Cookies, Tracking und Schriften), each two whole sentences; the e-mail address is "TODO(valentin): E-Mail-Adresse". Meta description "Wie pH4 mit deinen Daten umgeht." Not a legal review: Valentin should have the text checked before going live.
 - Block 19: placement: the autolyse note sits at the autolyse step (BR-05 at the Kochstück mixing step, BR-06 at the mixing step, both have no autolyse); the salt note at the salt step (BR-06 mixes and salts in one step, so it is a second note there); "gärkorb großzügig bemehlen" at the step that puts the loaf into the basket (BR-01 to BR-04; BR-05/06 bake in a tin, BR-07 on paper, BR-08 in a cloth). BR-02's Dinkel note shows only for the two Dinkel variants (new optional `extraNote` with `variants`). BR-05 "form gut mit butter einfetten" is not added: the shaping step already says "in die gefettete Form legen" — QUESTION for Valentin: add it anyway? All other notes are gone; steps unchanged.
 - Block 19: the PDF tip is now the first note that fits one line, "gärkorb großzügig bemehlen" for BR-01 to BR-04; it is set to never wrap (umlauts made it two lines in the old 260px box). BR-05 to BR-08 still show the tip placeholder.
@@ -547,6 +549,8 @@ BUGS.md B-065…B-075. Order: R0 restore work-plan margin notes (removed in 1abc
 (task, reason, what was tried)
 
 ## Questions for Valentin
+
+- Block 22: your FAQ answer "Wie wird das Brot fluffiger?" ends with "Welche Mehle ich benutze, findest du weiter unten." The flour table now sits directly above the FAQ, so "weiter oben" would be right. Your text is unchanged; change it yourself?
 - PDF (B-092): the `pdf` lines are my hand-shortened drafts of your step texts (nothing dropped, see Assumptions batch J); please check or rewrite them. The sheet tip must now be one line (about 26 characters after "tipp: "), and none of your notes or FAQ answers is that short, so every sheet shows "TODO(valentin): ein kurzer Tipp". Write a short note (e.g. the mockup had "salz geht auch erst beim 1. falten"), or should there be a separate field for the sheet tip?
 - PDF (B-092): to fit the uncut lines, the handwriting on the sheet is 27 px instead of ~29 px. OK, or would you rather shorten the lines further?
 - (Superseded by B-092: lines are no longer shortened automatically; "abgedeckt" is back.) PDF sheet (batch I, B-087): the full bake step now needs up to five handwritten lines; to keep every sheet on one A4 page the fridge line reads "in den kühlschrank · 10–14 h" (without "abgedeckt") and "mehl und wasser" became "mehl + wasser". OK, or would you rather drop "topf … vorheizen" from the bake line (it is a separate step in the same-day plan anyway)?
