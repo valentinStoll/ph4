@@ -2,6 +2,11 @@
 
 Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress, `[!]` BLOCKED (reason below).
 
+## Standing notes (Valentin, round 12, block 73)
+
+- **Ciabatta yield:** the amount for 1× ("2 Ciabatta") comes anew once Valentin has baked it; the `TODO(valentin)` stays until then.
+- **No push to GitHub until the site is finished.** Until Valentin says the site is done, nothing is pushed (no branch, no `main`).
+
 ## Phase 0
 - [x] 0.1 Scaffold
 - [x] 0.2 Assets and fonts
