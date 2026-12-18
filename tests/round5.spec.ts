@@ -92,9 +92,9 @@ test.describe('3. recipes and flour variants', () => {
   test('BR-01 uses the source amounts and names its variants with the flours', async ({ page }) => {
     await open(page, 'rezepte/br-01-weizenbrot/');
     await expect(variantButtons(page).locator('.recipe-toggles__name')).toHaveText([
-      'Malzig',
-      'Mild',
-      'Herzhaft',
+      'Pain de Campagne',
+      'Weißbrot',
+      'Landbrot',
     ]);
     await expect(variantButtons(page).locator('.recipe-toggles__flours')).toHaveText([
       'T65 + T55',
@@ -119,7 +119,7 @@ test.describe('3. recipes and flour variants', () => {
     page,
   }) => {
     await open(page, 'rezepte/br-01-weizenbrot/');
-    await variantButtons(page).filter({ hasText: 'Mild' }).click();
+    await variantButtons(page).filter({ hasText: 'Weißbrot' }).click();
     const info = page.locator('.recipe-variant-info [data-variant="mild"]');
     await expect(info).toBeVisible();
     await expect(info).toContainText('noch nicht gebacken');
@@ -153,8 +153,8 @@ test.describe('3. recipes and flour variants', () => {
   test('BR-03 and BR-05 offer the listed variants', async ({ page }) => {
     await open(page, 'rezepte/br-03-roggenmischbrot/');
     await expect(variantButtons(page).locator('.recipe-toggles__name')).toHaveText([
-      'Mild',
-      'Herzhaft',
+      'Mischbrot',
+      'Bauernbrot',
     ]);
     await open(page, 'rezepte/br-05-sauerteig-toast/');
     await expect(variantButtons(page).locator('.recipe-toggles__name')).toHaveText([
@@ -661,5 +661,27 @@ test.describe('15. PDF sheets: short lines, nothing cut', () => {
     await expect(page.locator('.recipe-pdf')).toContainText(
       'Stückliste und Ablauf auf einer Seite, zum Ausdrucken oder Aufhängen in der Küche.',
     );
+  });
+});
+
+test.describe('16. variant names', () => {
+  test('buttons, overview and PDF use the final names', async ({ page }) => {
+    await open(page, '');
+    const overview = page.locator('#mehl-uebersicht');
+    for (const name of ['Pain de Campagne', 'Weißbrot', 'Landbrot', 'Mischbrot', 'Bauernbrot'])
+      await expect(overview).toContainText(name);
+    await expect(overview).not.toContainText(/Malzig|Herzhaft/);
+    await open(page, 'rezepte/br-02-vollkornbrot/');
+    await expect(
+      page.locator('.recipe-toggles [data-axis="basis"] .recipe-toggles__name'),
+    ).toHaveText(['Hell', 'Dunkel']);
+  });
+
+  test('PDF sheets name the variant', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'runs once');
+    await open(page, 'pdf/br-01-weizenbrot-mild/');
+    await expect(page.locator('body')).toContainText(/weißbrot/i);
+    await open(page, 'pdf/br-03-roggenmischbrot-herzhaft/');
+    await expect(page.locator('body')).toContainText(/bauernbrot/i);
   });
 });

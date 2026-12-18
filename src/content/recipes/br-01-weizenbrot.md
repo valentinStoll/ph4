@@ -11,7 +11,7 @@ photos: { loaf: /photos/weizenbrot.jpg, crumb: /photos/weizenbrot-krume.jpg }
 # titles (label), easy to rename here; flours = small line under the name.
 variants:
   - id: malzig
-    label: Malzig
+    label: Pain de Campagne
     flours: T65 + T55
     tested: true
     ingredients:
@@ -21,7 +21,7 @@ variants:
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
   - id: mild
-    label: Mild
+    label: Weißbrot
     taste: "Hellere, weniger malzige Kruste, milder im Geschmack."
     flours: 550 S-Fit
     tested: false
@@ -32,7 +32,7 @@ variants:
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
   - id: herzhaft
-    label: Herzhaft
+    label: Landbrot
     taste: "Kräftig gebräunte Kruste, deutlich aromatischer, fast wie ein helles Landbrot."
     flours: 550 S-Fit + 1050
     tested: false

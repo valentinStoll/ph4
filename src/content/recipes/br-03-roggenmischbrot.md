@@ -5,11 +5,11 @@ subtitle: "20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch
 order: 3
 loaf: { lengthCm: 30, widthCm: 20, sizePlaceholder: true, basket: "gärkorb oval 30 cm" }  # TODO(valentin): echte Maße
 # photos: TODO(valentin): loaf + crumb photo in src/assets/photos, then set published: true
-# Round 5: Mild (550 S-Fit) and Herzhaft (1050) from incoming/rezept-varianten.md
+# Round 5: Mischbrot (550 S-Fit) and Bauernbrot (1050) from incoming/rezept-varianten.md
 # (Varianten 7 and 8); the 10 % rye variant is gone. Names are working titles.
 variants:
   - id: mild
-    label: Mild
+    label: Mischbrot
     taste: "Hellere Kruste, im Geschmack kaum zu unterscheiden."
     flours: 550 S-Fit
     tested: false
@@ -21,7 +21,7 @@ variants:
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
   - id: herzhaft
-    label: Herzhaft
+    label: Bauernbrot
     taste: "Dunklere, dichtere Krume, deutlich herzhafter, wie ein klassisches Mischbrot vom Bäcker."
     flours: "1050"
     tested: false

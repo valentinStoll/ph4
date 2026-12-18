@@ -136,6 +136,13 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
           ))}
         </section>
         <p class="side__meta">
+          {/* Round 5, block 16: the variant's name where a recipe has several. */}
+          {recipe.variants.length > 1 && (
+            <>
+              <span data-sheet-variant>{variant.label}</span>
+              <br />
+            </>
+          )}
           {formatYield(factor, recipe.loaf.yieldLabel)} · {formatBasket(factor, recipe.loaf.basket)}
           <br />
           {plan.label.toLowerCase()} · {plan.duration}

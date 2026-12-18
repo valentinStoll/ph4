@@ -11,8 +11,8 @@ variantAxes:
   - id: basis
     label: basis
     options:
-      - { id: mild, label: Mild, flours: "T65 + T55 oder 550" }
-      - { id: herzhaft, label: Herzhaft, flours: "1050" }
+      - { id: mild, label: Hell, flours: "T65 + T55 oder 550" }
+      - { id: herzhaft, label: Dunkel, flours: "1050" }
   - id: vollkorn
     label: vollkorn
     options:
@@ -20,7 +20,7 @@ variantAxes:
       - { id: weizen-dinkel, label: Weizen + Dinkel, flours: "Weizen- + Dinkelvollkorn" }
 variants:
   - id: standard
-    label: Herzhaft · Weizen + Dinkel
+    label: Dunkel · Weizen + Dinkel
     flours: "1050, Weizen- + Dinkelvollkorn"
     tested: true
     axes: { basis: herzhaft, vollkorn: weizen-dinkel }
@@ -32,7 +32,7 @@ variants:
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
   - id: herzhaft-weizen
-    label: Herzhaft · Weizen
+    label: Dunkel · Weizen
     taste: "Krume ähnlich dunkel und kompakt, kräftig-weizig statt nussig."
     flours: "1050, Weizenvollkorn"
     tested: false
@@ -45,7 +45,7 @@ variants:
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
   - id: mild-weizen-dinkel
-    label: Mild · Weizen + Dinkel
+    label: Hell · Weizen + Dinkel
     taste: "Hellere Krume, weniger kräftige Kruste, die nussige Dinkelnote bleibt."
     flours: "T65 + T55 (oder 550), Weizen- + Dinkelvollkorn"
     tested: false
@@ -60,7 +60,7 @@ variants:
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
   - id: mild-weizen
-    label: Mild · Weizen
+    label: Hell · Weizen
     taste: "Hellere, lockerere Krume, milder und ohne die nussige Dinkelnote."
     flours: "T65 + T55 (oder 550), Weizenvollkorn"
     tested: false
