@@ -1,6 +1,61 @@
 # pH4: Bericht für Valentin
 
-Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. Runde 7, Runde 6 und Runde 5 stehen direkt hier unten; die Abschnitte 1 bis 14 beschreiben den Stand vom 2026-12-16 (Impressum und Rezept-FAQ gibt es inzwischen nicht mehr).
+Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. Runde 8, Runde 7, Runde 6 und Runde 5 stehen direkt hier unten; die Abschnitte 1 bis 14 beschreiben den Stand vom 2026-12-16 (Impressum und Rezept-FAQ gibt es inzwischen nicht mehr).
+
+## Runde 8 (Blöcke 50 bis 56)
+
+Stand: 2026-12-18. Ein Commit pro Block auf `build/overnight` (bd14794, 142bda9, 02a457f, 15fbe5f, 36ebe2b, 2b87c68, 072ba0a). Nichts deployt, nichts gepusht. Screenshots liegen in `.shots/final/` (nicht im Repo), jeweils bei 1512 und 390 px Breite, wo nichts anderes steht. Deine Texte stehen wörtlich drin, auch die Groß- und Kleinschreibung.
+
+### Was sich geändert hat, pro Block
+
+- **50, Hinweise zu den Varianten** (`b50-br-01-*`, `b50-br-02-*`): Alle bisherigen Hinweise sind durch deine ersetzt (BR-01, BR-02, BR-03, Toast). Pain de Campagne, Dunkel · Weizen + Dinkel und Buttertoast hatten vorher keinen Hinweis und haben jetzt einen. Ein Test klickt jede Variante durch und vergleicht den Text.
+- **51, Über Nacht / An einem Tag** (`b51-br-01-{nacht,tag}-*`, `b51-br-05-{nacht,tag}-*`): „(empfohlen)“ ist weg, der empfohlene Plan bleibt vorausgewählt. Am Computer erscheint beim Darüberfahren deine handschriftliche Notiz, auf dem Handy beim Antippen. Vor der Begründung steht beim empfohlenen Plan „meine empfehlung“. Wenn neben den Knöpfen Platz ist, steht die Notiz rechts davon. Sonst bekommt sie eine eigene Zeile darunter, und auf dem Handy immer. Sie verdeckt nie etwas, gemessen bei 1512, 1280, 1024, 820 und 390 px auf BR-01 bis BR-07. Focaccia und Ciabatta haben jetzt „Über Nacht“ als Empfehlung, weil deine Notiz dort die Nacht empfiehlt.
+- **52, Mengen in der Stückliste** (`b52-toast-2x-*`): Die Überschrift der Stückliste nennt die Menge je Faktor in deinen Worten, auf der Seite, im Handy-Blatt und auf den PDFs. Toast: kleinere Form · 1 Toastbrot · größere Form · 2 Toastbrote. Focaccia: kleines Focaccia · 1 Focaccia · großes Focaccia · 2 Focaccias. Ciabatta: 1 · 2 · 3 · 4 Ciabatta, mit `TODO(valentin): noch nicht final bestätigt` in der Rezeptdatei.
+- **53, Knopf auf der Rezeptseite** (`b53-noch-fragen-*`): Der Text heißt jetzt „Noch Fragen? →“. Ort und Ziel sind gleich geblieben: am Computer die letzte Box der Seitenleiste, auf dem Handy nach dem Arbeitsplan.
+- **54, Mehle** (`b54-mehle-*`): Neben dem Mühlen-Video steht „hier wird das mehl noch ganz traditionell gemahlen“, mit einem Pfeil nach den Regeln aus Block 25. Am Computer steht die Notiz links vom Video, unter den Windotter-Zeilen, und der Pfeil zeigt auf die Mitte des Videos. Auf dem Handy ist daneben kein Platz, dort steht sie unter dem Video und der Pfeil zeigt nach oben. Beim Weizenmehl von Luna e Terra ist „Type unbekannt.“ gestrichen, die Zeile heißt „Für helle Brote, gemischt mit stärkerem Mehl.“ Die drei Regel-Absätze sind durch dein Kleingedrucktes direkt unter den Karten ersetzt. Es ist kleiner (13 px) und gedämpft, ohne eigenen Kasten.
+- **55, „Welches Mehl ergibt welches Brot?“** (`b55-overview-photo-1512`, `b55-overview-foto-folgt-1512`, `b55-overview-390`, `b55-link-br-02-*`): Das Kamera-Icon ist weg, mit Komponente und interner Testseite. Jeder Brotname ist ein Link aufs Rezept, in dem genau diese Variante vorausgewählt ist, über `?variante=<id>`, zum Beispiel `/rezepte/br-02-vollkornbrot/?variante=mild-weizen-dinkel`. Beim Vollkornbrot sind beide Knopfreihen richtig gesetzt. Eine unbekannte Variante in der Adresse lässt die Standardvariante stehen. Am Computer zeigt das Darüberfahren über den Brotnamen ein kleines gerahmtes Krumenfoto unter dem Namen. Ohne Foto erscheint die „foto folgt“-Fläche, in jeder Zeile gleich groß. Auf dem Handy gibt es nur den Link. Das Ganze braucht kein JavaScript, das Bild lädt erst beim ersten Zeigen.
+- **56, Krumenfoto Weizenbrot (Landbrot)** (`b56-br-01-1512`; die Ausschnitte siehe unten): Neu geschnitten, quadratisch über die volle kurze Seite, ohne Papierrand und ohne Polster. Danach kam der Film-&-Teal-Look mit Stärke 0,6 dazu, 1600 × 1600 px. Auf dem Handy ist das Krumenfoto weiterhin ausgeblendet, darum gibt es davon kein 390-Bild.
+
+### Block 56: welche Datei, welcher Ausschnitt
+
+**Das Original ist `IMG_1226`.** `IMG_1209` zeigt einen ganzen Laib ohne Anschnitt. Mit dem bisherigen Foto verglichen ist die Pixelabweichung bei IMG_1226 185, bei IMG_1209 2307, und im Bild sieht man dieselbe Scheibe auf demselben angeschnittenen Laib.
+
+Das Foto ist 4284 × 5712 px groß, das Quadrat also 4284 × 4284. Die Schnittfläche liegt bei etwa 36 % der Bildhöhe, darum kann das Quadrat nicht höher als bis zur Oberkante. Ganz oben angesetzt liegt die Schnittfläche bei 46 % des Quadrats, am nächsten an der Mitte. Diesen Ausschnitt nutzt die Seite.
+
+| Datei | Ausschnitt (Abstand von oben) | Auf der Seite |
+| --- | --- | --- |
+| `.shots/final/b56-crop-hoeher.jpg` | 0 px, Oberkante | ja |
+| `.shots/final/b56-crop-mittig.jpg` | 714 px, Bildmitte | nein |
+| `.shots/final/b56-crop-tiefer.jpg` | 1071 px, zwischen Mitte und Unterkante | nein |
+
+Alle drei nebeneinander: `.shots/final/b56-crops-vergleich.jpg` (von links: mittig, höher, tiefer). Die Ausschnitte in voller Auflösung ohne Look liegen in `.shots/media/crops/b56-crop-*.jpg`.
+
+**Look:** `tools/photo_look.py` läuft hier nicht, weil numpy und Pillow fehlen und pip PyPI nicht erreicht. Ich habe das Skript in Node (sharp) nachgebaut, mit derselben Rechnung. Nur das Korn hat andere Zufallszahlen, und das Verkleinern nutzt einen sehr ähnlichen Filter. Für den Look genau aus deinem Skript genügt ein Befehl:
+
+```sh
+python3 tools/photo_look.py .shots/media/crops/b56-crop-hoeher.jpg src/assets/photos/weizenbrot-krume-quadrat.jpg --width 1600 --strength 0.6
+```
+
+Wenn dir ein anderer Ausschnitt lieber ist, ersetze `hoeher` durch `mittig` oder `tiefer`.
+
+### Annahmen
+
+- **51:** „Daneben“ heißt bei mir rechts neben den Plan-Knöpfen. Direkt neben dem Knopf, über dem die Maus ist, würde die Notiz den anderen Knopf verdecken. Wo die Zeile zu schmal ist, rutscht der Inhalt darunter kurz nach unten, solange die Notiz zu sehen ist. Das passiert bei Vollkornbrot und Toast bei 1512 und bei mehreren Rezepten bei 1280. „meine empfehlung“ steht in Blau, wie es die SPEC für Randnotizen erlaubt.
+- **52:** Deine vier Angaben gelten der Reihe nach für 0,5× / 1× / 1,5× / 2×. Beim Ciabatta heißt 1× damit „2 Ciabatta“, vorher stand dort „4 ciabatta“.
+- **53:** Nur der Text ist neu. Das schwarze „?“-Feld links bleibt, so sieht der Knopf aus wie die anderen Boxen der Seitenleiste.
+- **54:** Die Notiz am Computer steht links vom Video, auf dem Handy darunter (siehe oben).
+- **55:** Es zählen nur eigene Krumenfotos der Variante, also Landbrot und Dunkel · Weizen + Dinkel. Die Toast-Zeilen zeigen „foto folgt“, weil die Toastfotos als „wird ersetzt“ markiert sind. Die Adresse wird nur beim Öffnen gelesen. Ein späteres Umschalten ändert sie nicht. Mit der Tastatur erscheint das Foto auch, wenn der Link den Fokus hat.
+- **56:** „mittig / etwas höher / etwas tiefer“ heißt bei mir: wo der Ausschnitt im Foto sitzt.
+
+### Fragen an dich (Runde 8)
+
+1. **Ciabatta-Mengen:** Stimmt 1× = „2 Ciabatta“ (0,5× = 1, 1,5× = 3, 2× = 4)? Vorher stand bei 1× „4 ciabatta“.
+2. **Krumenfoto am Bildschirm 1512 × 982:** Die Bilddatei hat keinen Rand mehr. Damit die Seitenleiste in den Bildschirm passt (deine Antwort aus Runde 7), wird das quadratische Foto aber kleiner als der Rahmen. Links und rechts sieht man dann Papier (`b56-br-01-1512`). Soll der Rahmen mitschrumpfen, damit nirgends Papier zu sehen ist? Rahmen und Bildunterschrift wären dann schmaler als die anderen Boxen.
+3. **Ausschnitt:** Ist „höher“ (Schnittfläche am nächsten an der Mitte) richtig, oder lieber „mittig“ oder „tiefer“?
+
+### Prüfungen
+
+`npm run build` ohne Fehler und ohne „does not fit“, `npm run check` 0 Fehler, 0 Warnungen, `npm run test:content` bestanden, `npx prettier --check .` sauber (nur die nicht eingecheckte `incoming/referenz-mehl-brot.html` meldet sich). Volle Playwright-Suite: 2715 bestanden, 0 fehlgeschlagen, 819 übersprungen (Tests nur für Desktop oder nur fürs Handy). Neue Tests stehen in `tests/round8.spec.ts`, einer oder mehrere pro Block. `docs/TEXTE.md` ist neu erzeugt.
 
 ## Runde 7 (Blöcke 41 bis 49 und deine Antworten)
 
