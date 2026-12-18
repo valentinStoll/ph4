@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1400 Texte**, davon **380 fertig**, **995 Entwurf**, **25 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1400 Texte**, davon **380 fertig**, **998 Entwurf**, **22 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -357,7 +357,7 @@ Seite /starter/.
 
 Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
-136 Texte: 21 fertig, 112 Entwurf, 3 TODO(valentin).
+136 Texte: 21 fertig, 113 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -377,9 +377,9 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[0].label, flours | Pain de Campagne / T65 + T55 | Entwurf |
 | Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[1].label, flours | Weißbrot / 550 S-Fit | Entwurf |
 | Umschalter mehl · Option 3 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[2].label, flours | Landbrot / 550 S-Fit + 1050 | Entwurf |
-| Mehl-Variante „Pain de Campagne“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[0].note | TODO(valentin): hinweis zu dieser variante | TODO(valentin) |
-| Mehl-Variante „Weißbrot“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[1].note | 5 g mehr Wasser als die Basis, weil das 550 S-Fit etwas mehr Ballaststoffe hat. Sonst alles wie die Basis. | Entwurf |
-| Mehl-Variante „Landbrot“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[2].note | 375 g Wasser passt. Fühlt sich der Teig beim ersten Falten fest an, beim Salz 10 g Wasser dazugeben. Stockgare etwas kürzer, eher 4,5–5,5 h, weil das 1050 mehr Nährstoffe hat. | Entwurf |
+| Mehl-Variante „Pain de Campagne“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[0].note | Das T65 hat Malz und bräunt dadurch schön kräftig. | Entwurf |
+| Mehl-Variante „Weißbrot“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[1].note | Das 550 S-Fit nimmt etwas mehr Wasser auf, deshalb kommt hier ein bisschen mehr rein. | Entwurf |
+| Mehl-Variante „Landbrot“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[2].note | Das 1050 bindet mehr Wasser, deshalb kommt hier etwas mehr rein. Dafür bekommt das Brot eine kräftige Kruste und deutlich mehr Aroma. | Entwurf |
 | Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-01-weizenbrot.md › plans.nacht.label | Über Nacht / empfohlen | fertig |
 | Umschalter plan · Option 2 · br-01-weizenbrot.md › plans.tag.label | An einem Tag | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-01-weizenbrot.md › loaf.yieldLabel | 1 laib | fertig |
@@ -502,7 +502,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
 Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
-148 Texte: 23 fertig, 122 Entwurf, 3 TODO(valentin).
+148 Texte: 23 fertig, 123 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -524,10 +524,10 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Umschalter mehl „basis“ · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.basis.options[1] | Dunkel / 1050 | Entwurf |
 | Umschalter mehl „vollkorn“ · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.vollkorn.options[0] | Weizen / Weizenvollkorn | Entwurf |
 | Umschalter mehl „vollkorn“ · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.vollkorn.options[1] | Weizen + Dinkel / Weizen- + Dinkelvollkorn | Entwurf |
-| Mehl-Variante „Dunkel · Weizen + Dinkel“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[0].note | TODO(valentin): hinweis zu dieser variante | TODO(valentin) |
-| Mehl-Variante „Dunkel · Weizen“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[1].note | 5 g mehr Wasser als die Basis, weil Weizenvollkorn etwas mehr bindet als Dinkelvollkorn. 3–4 normale Faltrunden. | Entwurf |
-| Mehl-Variante „Hell · Weizen + Dinkel“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[2].note | 10 g weniger Wasser als die Basis, weil T65 und T55 weniger binden als 1050. Weiterhin nur 3 sanfte Faltrunden wegen des Dinkels. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge. | Entwurf |
-| Mehl-Variante „Hell · Weizen“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[3].note | 3–4 normale Faltrunden, ohne Dinkel reißt der Teig weniger. Stockgare und Backzeit wie die Basis. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge. | Entwurf |
+| Mehl-Variante „Dunkel · Weizen + Dinkel“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[0].note | Etwas vorsichtiger kneten und falten, der Dinkel reißt schneller. | Entwurf |
+| Mehl-Variante „Dunkel · Weizen“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[1].note | Etwas mehr Flüssigkeit, das 1050 und Weizenvollkorn ziehen beide Wasser. | Entwurf |
+| Mehl-Variante „Hell · Weizen + Dinkel“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[2].note | Etwas vorsichtiger kneten und falten, der Dinkel reißt schneller. | Entwurf |
+| Mehl-Variante „Hell · Weizen“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[3].note | Schön locker und mild, lässt sich gut formen. | Entwurf |
 | Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-02-vollkornbrot.md › plans.nacht.label | Über Nacht / empfohlen | fertig |
 | Umschalter plan · Option 2 · br-02-vollkornbrot.md › plans.tag.label | An einem Tag | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-02-vollkornbrot.md › loaf.yieldLabel | 1 laib | fertig |
@@ -676,8 +676,8 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
 | Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-03-roggenmischbrot.md › variants[0].label, flours | Mischbrot / T65/T55/550 S-Fit + Roggenvollkorn | Entwurf |
 | Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-03-roggenmischbrot.md › variants[1].label, flours | Bauernbrot / 1050 + Roggenvollkorn | Entwurf |
-| Mehl-Variante „Mischbrot“ · Hinweis unter dem Umschalter · br-03-roggenmischbrot.md › variants[0].note | Geht auch mit 230 g Weizenmehl T65 und 230 g Weizenmehl T55, gleiche Wassermenge. | Entwurf |
-| Mehl-Variante „Bauernbrot“ · Hinweis unter dem Umschalter · br-03-roggenmischbrot.md › variants[1].note | 10 g mehr Wasser, weil das 1050 mehr bindet. Stockgare eher 4–4,5 h, 1050 und Roggen gären zusammen schneller. Früh die Fingerprobe machen. | Entwurf |
+| Mehl-Variante „Mischbrot“ · Hinweis unter dem Umschalter · br-03-roggenmischbrot.md › variants[0].note | Der Roggen bringt eine feine Säure und hält das Brot länger frisch. | Entwurf |
+| Mehl-Variante „Bauernbrot“ · Hinweis unter dem Umschalter · br-03-roggenmischbrot.md › variants[1].note | Das 1050 bindet mehr Wasser, deshalb kommt hier etwas mehr rein. | Entwurf |
 | Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-03-roggenmischbrot.md › plans.nacht.label | Über Nacht / empfohlen | fertig |
 | Umschalter plan · Option 2 · br-03-roggenmischbrot.md › plans.tag.label | An einem Tag | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-03-roggenmischbrot.md › loaf.yieldLabel | 1 laib | fertig |
@@ -937,7 +937,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 
 Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
-138 Texte: 18 fertig, 116 Entwurf, 4 TODO(valentin).
+138 Texte: 18 fertig, 117 Entwurf, 3 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -956,9 +956,9 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[0].label, flours | Buttertoast / T65/T55/550 S-Fit | Entwurf |
 | Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[1].label, flours | Dinkelvollkorn / T65/T55/550 S-Fit + Dinkelvollkorn | Entwurf |
 | Umschalter mehl · Option 3 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[2].label, flours | Weizenvollkorn / T65/T55/550 S-Fit + Weizenvollkorn | Entwurf |
-| Mehl-Variante „Buttertoast“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[0].note | TODO(valentin): hinweis zu dieser variante | TODO(valentin) |
-| Mehl-Variante „Dinkelvollkorn“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[1].note | Nur 6–8 min kneten. Die Stockgare ist kürzer, eher 2,5–3,5 h. | Entwurf |
-| Mehl-Variante „Weizenvollkorn“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[2].note | Gleiche Mengen wie mit Dinkelvollkorn, aber normal 10 min kneten. | Entwurf |
+| Mehl-Variante „Buttertoast“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[0].note | Hier wird geknetet, nicht gefaltet. Die Butter erst einkneten, wenn der Teig schon glatt ist. | Entwurf |
+| Mehl-Variante „Dinkelvollkorn“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[1].note | Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt. Kürzer kneten als beim hellen, der Dinkel verträgt nicht so viel. | Entwurf |
+| Mehl-Variante „Weizenvollkorn“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[2].note | Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt. | Entwurf |
 | Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-05-sauerteig-toast.md › plans.tag.label | An einem Tag / empfohlen | fertig |
 | Umschalter plan · Option 2 · br-05-sauerteig-toast.md › plans.nacht.label | Über Nacht | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-05-sauerteig-toast.md › loaf.yieldLabel | 1 toastbrot | Entwurf |

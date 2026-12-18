@@ -23,6 +23,7 @@ variantAxes:
 variants:
   - id: standard
     label: Dunkel · Weizen + Dinkel
+    note: "Etwas vorsichtiger kneten und falten, der Dinkel reißt schneller."
     # Round 7, block 47: the current BR-02 photos show this variant.
     photo: /photos/oval.jpg
     crumbPhoto: /photos/vollkornbrot-krume.jpg
@@ -41,7 +42,7 @@ variants:
     taste: "Dunkle Krume und ein kräftiger, weiziger Geschmack."
     flours: "1050 + Weizenvollkorn"
     axes: { basis: herzhaft, vollkorn: weizen }
-    note: "5 g mehr Wasser als die Basis, weil Weizenvollkorn etwas mehr bindet als Dinkelvollkorn. 3–4 normale Faltrunden."
+    note: "Etwas mehr Flüssigkeit, das 1050 und Weizenvollkorn ziehen beide Wasser."
     ingredients:  # Variante 5
       - { amount: 285, unit: g, name: Weizenmehl 1050 }
       - { amount: 290, unit: g, name: Weizenvollkornmehl }
@@ -53,7 +54,7 @@ variants:
     taste: "Helle Krume, zartere Kruste und die nussige Note vom Dinkel."
     flours: "T65/T55/550 S-Fit + Weizen- und Dinkelvollkorn"
     axes: { basis: mild, vollkorn: weizen-dinkel }
-    note: "10 g weniger Wasser als die Basis, weil T65 und T55 weniger binden als 1050. Weiterhin nur 3 sanfte Faltrunden wegen des Dinkels. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge."
+    note: "Etwas vorsichtiger kneten und falten, der Dinkel reißt schneller."
     ingredients:  # Variante 4
       # Round 6, block 35: one light flour row (was 175 g T65 + 110 g T55); amounts confirmed round 7
       - { amount: 285, unit: g, name: "Weizenmehl T65/T55/550 S-Fit" }
@@ -67,7 +68,7 @@ variants:
     taste: "Helle, lockere Krume. Mild und weizig."
     flours: "T65/T55/550 S-Fit + Weizenvollkorn"
     axes: { basis: mild, vollkorn: weizen }
-    note: "3–4 normale Faltrunden, ohne Dinkel reißt der Teig weniger. Stockgare und Backzeit wie die Basis. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge."
+    note: "Schön locker und mild, lässt sich gut formen."
     ingredients:  # Variante 3
       # Round 6, block 35: one light flour row (was 175 g T65 + 110 g T55); amounts confirmed round 7
       - { amount: 285, unit: g, name: "Weizenmehl T65/T55/550 S-Fit" }

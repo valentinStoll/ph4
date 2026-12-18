@@ -12,6 +12,7 @@ variants:
   # Round 6, block 35: one light flour entry; round 7, block 41: written "T65/T55/550 S-Fit"; amounts confirmed round 7 (550 S-Fit water)
   - id: standard
     label: Buttertoast
+    note: "Hier wird geknetet, nicht gefaltet. Die Butter erst einkneten, wenn der Teig schon glatt ist."
     flours: "T65/T55/550 S-Fit"
     taste: "Der Klassiker. Weich, fluffig und goldbraun aus der Form."
     ingredients:  # Kochstück-Version
@@ -27,7 +28,7 @@ variants:
     label: Dinkelvollkorn
     taste: "Etwas kerniger als der Klassiker, mit nussiger Dinkelnote."
     flours: "T65/T55/550 S-Fit + Dinkelvollkorn"
-    note: "Nur 6–8 min kneten. Die Stockgare ist kürzer, eher 2,5–3,5 h."
+    note: "Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt. Kürzer kneten als beim hellen, der Dinkel verträgt nicht so viel."
     ingredients:  # 30 % Dinkelvollkorn
       - { amount: 25, unit: g, name: "Weizenmehl T65/T55/550 S-Fit (Kochstück)" }
       - { amount: 125, unit: g, name: "Haferdrink (Kochstück)" }
@@ -42,7 +43,7 @@ variants:
     label: Weizenvollkorn
     taste: "Herzhafter und kräftiger im Geschmack, mit vollem Getreidearoma."
     flours: "T65/T55/550 S-Fit + Weizenvollkorn"
-    note: "Gleiche Mengen wie mit Dinkelvollkorn, aber normal 10 min kneten."
+    note: "Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt."
     ingredients:  # "Mit Weizenvollkorn gleiche Mengen, normal 10 Min kneten."
       - { amount: 25, unit: g, name: "Weizenmehl T65/T55/550 S-Fit (Kochstück)" }
       - { amount: 125, unit: g, name: "Haferdrink (Kochstück)" }

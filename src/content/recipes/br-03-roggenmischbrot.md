@@ -12,7 +12,7 @@ variants:
     label: Mischbrot
     taste: "Feine Roggensäure, helle Kruste und lange frisch."
     flours: "T65/T55/550 S-Fit + Roggenvollkorn"
-    note: "Geht auch mit 230 g Weizenmehl T65 und 230 g Weizenmehl T55, gleiche Wassermenge."
+    note: "Der Roggen bringt eine feine Säure und hält das Brot länger frisch."
     ingredients:  # Variante 7
       # Round 6, block 35: T65, T55 and 550 S-Fit count as one light flour; amounts confirmed round 7 (550 S-Fit water)
       - { amount: 460, unit: g, name: "Weizenmehl T65/T55/550 S-Fit" }
@@ -24,7 +24,7 @@ variants:
     label: Bauernbrot
     taste: "Dunkle Krume, kräftige Kruste und herzhaft wie vom Bäcker."
     flours: "1050 + Roggenvollkorn"
-    note: "10 g mehr Wasser, weil das 1050 mehr bindet. Stockgare eher 4–4,5 h, 1050 und Roggen gären zusammen schneller. Früh die Fingerprobe machen."
+    note: "Das 1050 bindet mehr Wasser, deshalb kommt hier etwas mehr rein."
     ingredients:  # Variante 8
       - { amount: 460, unit: g, name: Weizenmehl Type 1050 }
       - { amount: 115, unit: g, name: Roggenvollkornmehl }

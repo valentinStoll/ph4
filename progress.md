@@ -46,6 +46,12 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 ## Where to continue
 **Round 5 mode (2026-12-17, Valentin):** no open-ended quality loop. Work through the fixed list in "Round 5" below, in order, one commit per numbered block; then write REPORT.md (per block, screenshots at 1512 and 390 in .shots/final/) and stop. QA batch M (B-108, B-109, B-111) was not started when its builder stopped (no changes left behind); it is not part of round 5 and stays open in BUGS.md.
 
+## Round 8 (Valentin's blocks 50–56, 2026-12-18)
+
+- [x] 50. Variant hints replaced with Valentin's texts (BR-01, BR-02, BR-03, BR-05; `note` per variant, wording exact). Variants without a note before (Pain de Campagne, Dunkel · Weizen + Dinkel, Buttertoast) now have one. tests/round8.spec.ts checks every hint by clicking through the toggles.
+
+Assumptions (round 8):
+
 ## Round 7 (Valentin's blocks 41–43 and his answers to the round 6 questions, 2026-12-18)
 
 - [x] 41. Home order Mehle → "Welches Mehl ergibt welches Brot?" → FAQ; overview as menu cards (accent heading, flour · dotted leader · accent bread name · camera icon, italic serif description, hover row background), stacked on mobile; Valentin's texts verbatim; light flours "T65/T55/550 S-Fit" everywhere; no "noch nicht gebacken"; toast base "Buttertoast".

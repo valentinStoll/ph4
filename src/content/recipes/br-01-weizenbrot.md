@@ -15,6 +15,7 @@ defaultVariant: herzhaft
 variants:
   - id: malzig
     label: Pain de Campagne
+    note: "Das T65 hat Malz und bräunt dadurch schön kräftig."
     flours: T65 + T55
     taste: "Krachende Kruste, offene Krume und eine feine Säure."
     ingredients:
@@ -27,7 +28,7 @@ variants:
     label: Weißbrot
     taste: "Hellere Kruste und ein milder, runder Geschmack."
     flours: 550 S-Fit
-    note: "5 g mehr Wasser als die Basis, weil das 550 S-Fit etwas mehr Ballaststoffe hat. Sonst alles wie die Basis."
+    note: "Das 550 S-Fit nimmt etwas mehr Wasser auf, deshalb kommt hier ein bisschen mehr rein."
     ingredients:
       - { amount: 575, unit: g, name: Weizenmehl 550 S-Fit }
       - { amount: 370, unit: g, name: Wasser }
@@ -40,7 +41,7 @@ variants:
     crumbPhoto: /photos/weizenbrot-krume-quadrat.jpg
     taste: "Kräftig gebräunte Kruste, cremefarbene Krume und deutlich mehr Aroma."
     flours: 550 S-Fit + 1050
-    note: "375 g Wasser passt. Fühlt sich der Teig beim ersten Falten fest an, beim Salz 10 g Wasser dazugeben. Stockgare etwas kürzer, eher 4,5–5,5 h, weil das 1050 mehr Nährstoffe hat."
+    note: "Das 1050 bindet mehr Wasser, deshalb kommt hier etwas mehr rein. Dafür bekommt das Brot eine kräftige Kruste und deutlich mehr Aroma."
     ingredients:
       - { amount: 290, unit: g, name: Weizenmehl 550 S-Fit }
       - { amount: 285, unit: g, name: Weizenmehl Type 1050 }
