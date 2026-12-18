@@ -46,6 +46,18 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 ## Where to continue
 **Round 5 mode (2026-12-17, Valentin):** no open-ended quality loop. Work through the fixed list in "Round 5" below, in order, one commit per numbered block; then write REPORT.md (per block, screenshots at 1512 and 390 in .shots/final/) and stop. QA batch M (B-108, B-109, B-111) was not started when its builder stopped (no changes left behind); it is not part of round 5 and stays open in BUGS.md.
 
+## Round 7 (Valentin's blocks 41–43 and his answers to the round 6 questions, 2026-12-18)
+
+- [x] 41. Home order Mehle → "Welches Mehl ergibt welches Brot?" → FAQ; overview as menu cards (accent heading, flour · dotted leader · accent bread name · camera icon, italic serif description, hover row background), stacked on mobile; Valentin's texts verbatim; light flours "T65/T55/550 S-Fit" everywhere; no "noch nicht gebacken"; toast base "Buttertoast".
+
+Assumptions (round 7):
+- 41: CLAUDE.md says "no rounded cards" and base.css "no border-radius"; Valentin now asks explicitly for cards with concentric radii, so his request wins. Only the overview cards and their hover rows are rounded. Card radius 16px (not given), row hover area 8px inside the card frame.
+- 41: Italic serif = Source Serif 4 italic 400, self-hosted via @fontsource (token `--font-serif`, fallback Georgia). Used only for the overview descriptions.
+- 41: Card headings are the recipe titles in uppercase; BR-05 gets `overviewTitle: Toast` for Valentin's "TOAST". The heading links to the recipe.
+- 41: Cards in two columns from 1101px, one column below. Card background = `--sheet`, frame 1px `--concrete`, hover background ink at 5 %.
+- 41: The crumb-photo icon is now the camera icon of the mill video (Valentin: "Kamera-Icon"); its popup opens to the left of the icon in the cards.
+- 41: "T65/T55/550 S-Fit" is also used in the Stückliste ingredient names and the toggle flour lines ("immer"); the variant notes (Valentin's texts) are unchanged.
+
 ## Round 6 (Valentin's list, blocks 28–40, 2026-12-18)
 One commit per block, then REPORT.md (screenshots 1512 / 390 in .shots/final/) and stop. No new texts where none is given.
 - [x] 28. S-Fit under Heimatsmühle; FAQ "weiter oben"; Merkhilfe keeps "bald backen".

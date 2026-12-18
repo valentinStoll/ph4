@@ -41,7 +41,8 @@ const ingredientSchema = z.object({
 
 // Round 5: flour variants. `label` is the working title (easy to rename in
 // the recipe file), `flours` the small line under it on the toggle button.
-// Untested variants carry the tag "noch nicht gebacken"; `note` holds the
+// `tested` is kept as data only (round 7, block 41: the "noch nicht gebacken"
+// tag is no longer shown anywhere); `note` holds the
 // variant's own particulars (from incoming/rezept-varianten.md). `axes` puts
 // the variant on a two-row toggle (recipe `variantAxes`), e.g.
 // { basis: mild, vollkorn: weizen }.
@@ -51,8 +52,8 @@ const variantSchema = z.object({
   flours: z.string().min(1).optional(),
   tested: z.boolean().default(true),
   note: z.string().min(1).optional(),
-  // One short taste line for the home overview "Welches Mehl ergibt welches
-  // Brot?" (shortened from "Im Vergleich zur Basis" in rezept-varianten.md).
+  // The description line of this bread in the home overview "Welches Mehl
+  // ergibt welches Brot?" (round 7, block 41: Valentin's exact wording).
   taste: z.string().min(1).optional(),
   axes: z.record(z.string(), z.string()).optional(),
   // Own loaf photo; without it the recipe photo shows with a "foto folgt" note.
@@ -187,6 +188,9 @@ const recipeSchema = z
   .object({
     code: codeSchema,
     title: z.string().min(1),
+    // Round 7, block 41: card heading in "Welches Mehl ergibt welches Brot?"
+    // when it differs from the title (BR-05: "Toast").
+    overviewTitle: z.string().min(1).optional(),
     subtitle: z.string().min(1),
     order: z.number().int().nonnegative(),
     // Optional "stand" date (YYYY-MM-DD); falls back to the git commit date.

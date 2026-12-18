@@ -105,10 +105,11 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
       <RecipeList recipes={recipes} />
     </section>
 
-    <FlourOverview recipes={recipes} />
-
-    <!-- Round 5, block 22: the flours Valentin uses, own section above the FAQ. -->
+    <!-- Round 7, block 41: "Mehle" (the flours Valentin uses) first, then
+         "Welches Mehl ergibt welches Brot?", then the FAQ. -->
     <FlourTable flours={await getFlours()} />
+
+    <FlourOverview recipes={recipes} />
 
     <HomeLessons topics={getLessonTopics(await getGeneralFaq())} />
 

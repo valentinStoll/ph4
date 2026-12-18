@@ -1,6 +1,7 @@
 ---
 code: BR-05
 title: Sauerteig-Toast
+overviewTitle: Toast
 subtitle: "Duftet schon im Ofen nach Butter. Goldbraun, fluffig und so, wie Toast eigentlich schmecken sollte."
 order: 5
 loaf: { lengthCm: 25, widthCm: 11, sizePlaceholder: true, basket: "kastenform mit deckel, TODO(valentin): größe", yieldLabel: "1 toastbrot" }  # TODO(valentin): echte Maße der Form (lengthCm/widthCm sind Platzhalter)
@@ -9,15 +10,16 @@ photos: { loaf: /photos/toast.jpg, crumb: /photos/toastscheibe.jpg }
 # names are working titles. Whether the two wholegrain versions were baked is
 # not in the source: marked untested, TODO(valentin): bestätigen.
 variants:
-  # Round 6, block 35: one light flour entry "550 S-Fit, T55 oder T65"; TODO(valentin): Mengen bestätigen
+  # Round 6, block 35: one light flour entry; round 7, block 41: written "T65/T55/550 S-Fit"; TODO(valentin): Mengen bestätigen
   - id: standard
-    label: Hell
-    flours: "550 S-Fit, T55 oder T65"
+    label: Buttertoast
+    flours: "T65/T55/550 S-Fit"
+    taste: "Der Klassiker. Weich, fluffig und goldbraun aus der Form."
     tested: false
     ingredients:  # Kochstück-Version
-      - { amount: 25, unit: g, name: "Weizenmehl 550 S-Fit, T55 oder T65 (Kochstück)", unconfirmed: true }
+      - { amount: 25, unit: g, name: "Weizenmehl T65/T55/550 S-Fit (Kochstück)", unconfirmed: true }
       - { amount: 125, unit: g, name: "Haferdrink (Kochstück)" }
-      - { amount: 415, unit: g, name: "Weizenmehl 550 S-Fit, T55 oder T65", unconfirmed: true }
+      - { amount: 415, unit: g, name: "Weizenmehl T65/T55/550 S-Fit", unconfirmed: true }
       - { amount: 125, unit: g, name: Haferdrink, unconfirmed: true }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 15, unit: g, name: Zucker }
@@ -25,14 +27,14 @@ variants:
       - { amount: 50, unit: g, name: "Butter, weich" }
   - id: dinkelvollkorn
     label: Dinkelvollkorn
-    taste: "TODO(valentin): geschmack im Vergleich zu Hell"
-    flours: "550 S-Fit, T55 oder T65 + Dinkelvollkorn"
+    taste: "Etwas kerniger als der Klassiker, mit nussiger Dinkelnote."
+    flours: "T65/T55/550 S-Fit + Dinkelvollkorn"
     tested: false
     note: "Nur 6–8 min kneten. Die Stockgare ist kürzer, eher 2,5–3,5 h."
     ingredients:  # 30 % Dinkelvollkorn
-      - { amount: 25, unit: g, name: "Weizenmehl 550 S-Fit, T55 oder T65 (Kochstück)", unconfirmed: true }
+      - { amount: 25, unit: g, name: "Weizenmehl T65/T55/550 S-Fit (Kochstück)", unconfirmed: true }
       - { amount: 125, unit: g, name: "Haferdrink (Kochstück)" }
-      - { amount: 265, unit: g, name: "Weizenmehl 550 S-Fit, T55 oder T65", unconfirmed: true }
+      - { amount: 265, unit: g, name: "Weizenmehl T65/T55/550 S-Fit", unconfirmed: true }
       - { amount: 150, unit: g, name: Dinkelvollkornmehl }
       - { amount: 140, unit: g, name: Haferdrink, unconfirmed: true }
       - { amount: 120, unit: g, name: Starter }
@@ -41,14 +43,14 @@ variants:
       - { amount: 50, unit: g, name: "Butter, weich" }
   - id: weizenvollkorn
     label: Weizenvollkorn
-    taste: "TODO(valentin): geschmack im Vergleich zu Hell"
-    flours: "550 S-Fit, T55 oder T65 + Weizenvollkorn"
+    taste: "Herzhafter und kräftiger im Geschmack, mit vollem Getreidearoma."
+    flours: "T65/T55/550 S-Fit + Weizenvollkorn"
     tested: false
     note: "Gleiche Mengen wie mit Dinkelvollkorn, aber normal 10 min kneten."
     ingredients:  # "Mit Weizenvollkorn gleiche Mengen, normal 10 Min kneten."
-      - { amount: 25, unit: g, name: "Weizenmehl 550 S-Fit, T55 oder T65 (Kochstück)", unconfirmed: true }
+      - { amount: 25, unit: g, name: "Weizenmehl T65/T55/550 S-Fit (Kochstück)", unconfirmed: true }
       - { amount: 125, unit: g, name: "Haferdrink (Kochstück)" }
-      - { amount: 265, unit: g, name: "Weizenmehl 550 S-Fit, T55 oder T65", unconfirmed: true }
+      - { amount: 265, unit: g, name: "Weizenmehl T65/T55/550 S-Fit", unconfirmed: true }
       - { amount: 150, unit: g, name: Weizenvollkornmehl }
       - { amount: 140, unit: g, name: Haferdrink, unconfirmed: true }
       - { amount: 120, unit: g, name: Starter }

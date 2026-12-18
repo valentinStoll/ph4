@@ -180,12 +180,10 @@ const pdfLinkData = {
     {recipe.variants.length > 1 && (
       <div class="recipe-variant-info" data-recipe-controls hidden>
         {/* Round 6, block 36: every variant has a hint line, the first one too;
-            without a note it shows a TODO(valentin) placeholder. */}
+            without a note it shows a TODO(valentin) placeholder. Round 7,
+            block 41: no "noch nicht gebacken" tag any more. */}
         {recipe.variants.map((variant) => (
           <p data-variant={variant.id} hidden={variant.id !== defaultVariant.id}>
-            {!variant.tested && (
-              <DraftTag label="noch nicht gebacken" class="recipe-variant-info__tag" />
-            )}
             <span class="recipe-variant-info__note">{variant.note ?? VARIANT_NOTE_TODO}</span>
           </p>
         ))}
@@ -361,7 +359,7 @@ const pdfLinkData = {
     display: none;
   }
 
-  /* Active variant: "noch nicht gebacken" tag and its particulars. */
+  /* Active variant: its particulars. */
   .recipe-variant-info {
     padding: 8px 0 0;
   }
@@ -375,10 +373,6 @@ const pdfLinkData = {
     max-width: 80ch;
     font-size: 15px;
     line-height: 1.5;
-  }
-
-  .recipe-variant-info :global(.recipe-variant-info__tag) {
-    margin: 0 10px 0 0;
   }
 
   /* Body: sticky aside 4/12, work plan 8/12 (Final-Rezept, gap 56px). */

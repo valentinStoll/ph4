@@ -10,21 +10,21 @@ loaf: { lengthCm: 30, widthCm: 20, sizePlaceholder: true, basket: "gärkorb oval
 variants:
   - id: mild
     label: Mischbrot
-    taste: "Hellere Kruste, im Geschmack kaum zu unterscheiden."
-    flours: "T65, T55 oder 550 S-Fit"
+    taste: "Feine Roggensäure, helle Kruste und lange frisch."
+    flours: "T65/T55/550 S-Fit + Roggenvollkorn"
     tested: true
     note: "Geht auch mit 230 g Weizenmehl T65 und 230 g Weizenmehl T55, gleiche Wassermenge."
     ingredients:  # Variante 7
       # Round 6, block 35: T65, T55 and 550 S-Fit count as one light flour; TODO(valentin): Mengen bestätigen
-      - { amount: 460, unit: g, name: "Weizenmehl T65, T55 oder 550 S-Fit", unconfirmed: true }
+      - { amount: 460, unit: g, name: "Weizenmehl T65/T55/550 S-Fit", unconfirmed: true }
       - { amount: 115, unit: g, name: Roggenvollkornmehl }
       - { amount: 390, unit: g, name: Wasser, unconfirmed: true }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
   - id: herzhaft
     label: Bauernbrot
-    taste: "Dunklere, dichtere Krume, deutlich herzhafter, wie ein klassisches Mischbrot vom Bäcker."
-    flours: "1050"
+    taste: "Dunkle Krume, kräftige Kruste und herzhaft wie vom Bäcker."
+    flours: "1050 + Roggenvollkorn"
     tested: true
     note: "10 g mehr Wasser, weil das 1050 mehr bindet. Stockgare eher 4–4,5 h, 1050 und Roggen gären zusammen schneller. Früh die Fingerprobe machen."
     ingredients:  # Variante 8

@@ -110,17 +110,15 @@ test.describe('3. recipes and flour variants', () => {
       .locator('.parts-list__amount')
       .allTextContents();
     expect(rows.slice(0, 3)).toEqual(['290 g', '285 g', '365 g']);
-    // Round 6, block 34: Pain de Campagne is not baked yet, so the default shows the tag.
-    await expect(page.locator('.recipe-variant-info [data-variant="malzig"]')).toContainText(
-      'noch nicht gebacken',
-    );
+    // Round 7, block 41: no "noch nicht gebacken" tag anywhere.
+    await expect(page.locator('main')).not.toContainText('noch nicht gebacken');
     await expect(page.locator('.recipe-toggles__overview')).toHaveAttribute(
       'href',
       `${basePath()}#mehl-uebersicht`,
     );
   });
 
-  test('an untested variant shows the tag, its note and the base photo with "foto folgt"', async ({
+  test('an untested variant shows its note and the base photo with "foto folgt"', async ({
     page,
   }) => {
     await open(page, 'rezepte/br-01-weizenbrot/');
@@ -164,7 +162,7 @@ test.describe('3. recipes and flour variants', () => {
     ]);
     await open(page, 'rezepte/br-05-sauerteig-toast/');
     await expect(variantButtons(page).locator('.recipe-toggles__name')).toHaveText([
-      'Hell',
+      'Buttertoast',
       'Dinkelvollkorn',
       'Weizenvollkorn',
     ]);
@@ -181,19 +179,19 @@ test.describe('3. recipes and flour variants', () => {
 });
 
 test.describe('4. flour overview on home', () => {
-  test('sits right below the recipe list with one row per flour variant', async ({ page }) => {
+  test('sits right below "Mehle" with one row per flour variant', async ({ page }) => {
     await open(page, '');
     const sections = await page
       .locator('[data-home-section]')
       .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.homeSection));
-    expect(sections.indexOf('flour-overview')).toBe(sections.indexOf('recipes') + 1);
+    expect(sections.indexOf('flour-overview')).toBe(sections.indexOf('flours') + 1);
     const overview = page.locator('#mehl-uebersicht');
     await expect(overview.locator('h2')).toHaveText('Welches Mehl ergibt welches Brot?');
-    await expect(overview.locator('.flour-overview__group')).toHaveCount(4);
-    await expect(overview.locator('.flour-overview__row')).toHaveCount(12);
-    const tastes = await overview.locator('.flour-overview__taste').allInnerTexts();
-    for (const taste of tastes.filter((text) => !text.startsWith('TODO')))
-      expect(taste).not.toContain(':');
+    await expect(overview.locator('[data-overview-card]')).toHaveCount(4);
+    await expect(overview.locator('[data-overview-row]')).toHaveCount(12);
+    await overview.locator('summary').click();
+    const descriptions = await overview.locator('.flour-overview__description').allInnerTexts();
+    for (const description of descriptions) expect(description).not.toContain(':');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       page.viewportSize()!.width,
     );
@@ -340,8 +338,8 @@ test.describe('9. home structure', () => {
       'intro',
       'starter',
       'recipes',
-      'flour-overview',
       'flours',
+      'flour-overview',
       'lessons',
       'about',
     ]);
@@ -674,7 +672,7 @@ test.describe('16. variant names', () => {
     const overview = page.locator('#mehl-uebersicht');
     for (const name of ['Pain de Campagne', 'Weißbrot', 'Landbrot', 'Mischbrot', 'Bauernbrot'])
       await expect(overview).toContainText(name);
-    await expect(overview).not.toContainText(/Malzig|Herzhaft/);
+    await expect(overview).not.toContainText(/\b(Malzig|Herzhaft)\b/);
     await open(page, 'rezepte/br-02-vollkornbrot/');
     await expect(
       page.locator('.recipe-toggles [data-axis="basis"] .recipe-toggles__name'),
@@ -832,14 +830,16 @@ test.describe('21. home intro', () => {
 });
 
 test.describe('22. flours as own section', () => {
-  test('flour section sits directly above the FAQ, grouped by brand, video once per brand', async ({
+  test('flour section sits above the overview and the FAQ, grouped by brand, video once per brand', async ({
     page,
   }) => {
     await open(page, '');
     const sections = await page
       .locator('[data-home-section]')
       .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.homeSection));
-    expect(sections.indexOf('flours')).toBe(sections.indexOf('lessons') - 1);
+    // Round 7, block 41: Mehle, then the overview, then the FAQ.
+    expect(sections.indexOf('flours')).toBe(sections.indexOf('lessons') - 2);
+    expect(sections.indexOf('flour-overview')).toBe(sections.indexOf('lessons') - 1);
     const flours = page.locator('[data-home-section="flours"]');
     await expect(flours.locator('h2')).toHaveText('Mehle');
     await expect(page.locator('.home-lessons .flour-sheet')).toHaveCount(0);
@@ -920,28 +920,16 @@ test.describe('34. flour overview and flours as folding sections', () => {
     ]) {
       const root = page.locator(`[data-home-section="${section}"]`);
       await expect(root.locator('summary h2')).toHaveText(title);
-      await expect(root.locator('table')).toBeHidden();
+      await expect(root.locator('.home-fold__body')).toBeHidden();
       await root.locator('summary').click();
-      await expect(root.locator('table')).toBeVisible();
+      await expect(root.locator('.home-fold__body')).toBeVisible();
       await expect(root.locator('details')).toHaveAttribute('open', '');
     }
     const overview = page.locator('[data-home-section="flour-overview"]');
     await expect(overview).not.toContainText(/basis/i);
-    // Valentin's list: only these carry "noch nicht gebacken".
-    const tagged = await overview
-      .locator('.flour-overview__row')
-      .filter({ hasText: 'noch nicht gebacken' })
-      .locator('.flour-overview__variant')
-      .allTextContents();
-    expect(tagged.map((text) => text.replace('noch nicht gebacken', '').trim())).toEqual([
-      'Pain de Campagne',
-      'Hell · Weizen + Dinkel',
-      'Hell · Weizen',
-      'Hell',
-      'Dinkelvollkorn',
-      'Weizenvollkorn',
-    ]);
-    // No crumb photos yet: no picture icon.
+    // Round 7, block 41: no "noch nicht gebacken" any more.
+    await expect(page.locator('main')).not.toContainText('noch nicht gebacken');
+    // No crumb photos yet: no camera icon.
     await expect(overview.locator('[data-crumb-photo]')).toHaveCount(0);
   });
 
@@ -950,7 +938,7 @@ test.describe('34. flour overview and flours as folding sections', () => {
     await page.locator('.recipe-toggles__overview').click();
     await expect(page).toHaveURL(/#mehl-uebersicht$/);
     await expect(page.locator('#mehl-uebersicht details')).toHaveAttribute('open', '');
-    await expect(page.locator('#mehl-uebersicht table')).toBeVisible();
+    await expect(page.locator('#mehl-uebersicht [data-overview-card]').first()).toBeVisible();
   });
 
   test('picture icon shows the crumb photo on hover or tap', async ({ page }, testInfo) => {
@@ -985,22 +973,22 @@ test.describe('35. light flours as one entry', () => {
     await open(page, 'rezepte/br-02-vollkornbrot/');
     await expect(
       page.locator('.recipe-toggles [data-axis="basis"][data-value="mild"]'),
-    ).toContainText('T65, T55 oder 550 S-Fit');
+    ).toContainText('T65/T55/550 S-Fit');
     await page.locator('.recipe-toggles [data-axis="basis"][data-value="mild"]').click();
     await expect(lightRow(page)).toHaveText(
-      /^Weizenmehl T65, T55 oder 550 S-Fit\s*TODO\(valentin\): menge$/,
+      /^Weizenmehl T65\/T55\/550 S-Fit\s*TODO\(valentin\): menge$/,
     );
     await page.locator('.recipe-toggles [data-axis="basis"][data-value="herzhaft"]').click();
     await expect(lightRow(page)).toHaveText('Weizenmehl 1050');
 
     await open(page, 'rezepte/br-03-roggenmischbrot/');
-    await expect(lightRow(page)).toContainText('Weizenmehl T65, T55 oder 550 S-Fit');
+    await expect(lightRow(page)).toContainText('Weizenmehl T65/T55/550 S-Fit');
 
     await open(page, 'rezepte/br-05-sauerteig-toast/');
     const names = await page
       .locator('.recipe-aside .parts-list__table:not([hidden]) .parts-list__name')
       .allTextContents();
-    expect(names.filter((name) => name.includes('550 S-Fit, T55 oder T65'))).toHaveLength(2);
+    expect(names.filter((name) => name.includes('T65/T55/550 S-Fit'))).toHaveLength(2);
     expect(names.join(' ')).not.toMatch(/Weizenmehl T55\b/);
   });
 });

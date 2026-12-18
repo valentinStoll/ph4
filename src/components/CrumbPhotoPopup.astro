@@ -1,7 +1,7 @@
 ---
 /**
- * Small picture icon next to a bread in "Welches Mehl ergibt welches Brot?"
- * (round 6, block 34): hover (fine pointer) or keyboard focus shows a small
+ * Small camera icon next to a bread in "Welches Mehl ergibt welches Brot?"
+ * (round 6, block 34; round 7, block 41: the camera icon of OriginVideo): hover (fine pointer) or keyboard focus shows a small
  * framed popup with the crumb photo of that bread; on touch a tap toggles it,
  * Escape closes it. Same mechanism as the camera icon (OriginVideo).
  *
@@ -19,9 +19,11 @@ interface Props {
   name: string;
   /** Unique per instance. */
   id: string;
+  /** Popup edge: 'start' opens to the right of the icon, 'end' to the left. */
+  align?: 'start' | 'end';
 }
 
-const { src, name, id } = Astro.props;
+const { src, name, id, align = 'start' } = Astro.props;
 const image = src
   ? await getImage({ src: resolvePhoto(src), width: 336, format: 'webp' })
   : undefined;
@@ -29,7 +31,7 @@ const popupId = `${id}-crumb`;
 ---
 
 {image && (
-  <span class="crumb-photo" data-crumb-photo>
+  <span class:list={['crumb-photo', align === 'end' && 'crumb-photo--end']} data-crumb-photo>
     <button
       type="button"
       class="crumb-photo__trigger"
@@ -38,9 +40,9 @@ const popupId = `${id}-crumb`;
       aria-label={`Krumenfoto: ${name}`}
     >
       <svg class="crumb-photo__icon" viewBox="0 0 16 12" aria-hidden="true">
-        <rect x="0.75" y="0.75" width="14.5" height="10.5" />
-        <path d="M0.75 9.5 L5.5 5 L9 8.25 L11 6.5 L15.25 10" />
-        <circle cx="11.5" cy="3.75" r="1.1" />
+        <rect x="0.75" y="2.75" width="10.5" height="8.5" />
+        <path d="M11.25 5.5 L15.25 3.25 V10.75 L11.25 8.5" />
+        <path d="M3 2.75 L4 0.75 H7 L8 2.75" />
       </svg>
     </button>
     <span class="crumb-photo__popup" id={popupId} hidden>
@@ -103,6 +105,11 @@ const popupId = `${id}-crumb`;
     padding: 4px;
     border: var(--rule) solid var(--ink);
     background: var(--paper);
+  }
+
+  .crumb-photo--end .crumb-photo__popup {
+    right: 0;
+    left: auto;
   }
 
   .crumb-photo__popup[hidden] {

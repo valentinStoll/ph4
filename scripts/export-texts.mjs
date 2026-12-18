@@ -364,16 +364,25 @@ row(
   'Welches Mehl ergibt welches Brot?',
   F,
 );
-row('Mehl-Übersicht · Spaltenköpfe · FlourOverview.astro', 'variante / mehl / geschmack', F);
+// Round 7, block 41: one menu card per recipe (heading, then flour → bread
+// name and Valentin's description per variant).
 for (const { file, data } of recipes) {
   if (data.variants.length < 2) continue;
+  row(
+    `Mehl-Übersicht · Karte ${data.code} · Überschrift · ${file} › ${data.overviewTitle ? 'overviewTitle' : 'title'}`,
+    (data.overviewTitle ?? data.title).toUpperCase(),
+    F,
+  );
   data.variants.forEach((v, i) => {
-    // The first variant has no taste line (round 6, block 34: no "basis").
-    if (i === 0 && !v.taste) return;
     row(
-      `Mehl-Übersicht · ${data.code} „${v.label}“ (Geschmack, gekürzt aus rezept-varianten.md) · ${file} › variants[${i}].taste`,
-      v.taste ?? 'TODO(valentin): geschmack',
-      v.taste ? auto(v.taste) : T,
+      `Mehl-Übersicht · ${data.code} „${v.label}“ · Mehl · ${file} › variants[${i}].flours`,
+      v.flours ?? 'aus variantAxes',
+      F,
+    );
+    row(
+      `Mehl-Übersicht · ${data.code} „${v.label}“ · Beschreibung · ${file} › variants[${i}].taste`,
+      v.taste ?? 'TODO(valentin): beschreibung',
+      v.taste ? auto(v.taste, F) : T,
     );
   });
 }
@@ -624,12 +633,6 @@ for (const { file, slug, data } of recipes) {
     );
   if (data.variants.length > 1)
     data.variants.forEach((v, i) => {
-      if (v.tested === false)
-        row(
-          `Mehl-Variante „${v.label}“ · Marke unter dem Umschalter · rezepte/[slug].astro`,
-          'noch nicht gebacken',
-          F,
-        );
       // Round 6, block 36: every variant has a hint; without a note a TODO.
       row(
         `Mehl-Variante „${v.label}“ · Hinweis unter dem Umschalter · ${file} › variants[${i}].note`,

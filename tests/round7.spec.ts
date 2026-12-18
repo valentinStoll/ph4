@@ -1,0 +1,200 @@
+import type { Page } from '@playwright/test';
+import { test, expect } from './fixtures';
+import { basePath } from '../scripts/serve-dist.mjs';
+
+// Round 7 (Valentin's blocks 41–43): one block per describe.
+
+async function open(page: Page, path: string) {
+  await page.goto(`${basePath()}${path}`);
+  await page.evaluate(() => document.fonts.ready);
+}
+
+async function openOverview(page: Page) {
+  await open(page, '');
+  const overview = page.locator('#mehl-uebersicht');
+  await overview.locator('summary').click();
+  await expect(overview.locator('[data-overview-card]').first()).toBeVisible();
+  return overview;
+}
+
+/** Valentin's list, wording exact: card heading, then [flour, bread, description]. */
+const MENU: [string, [string, string, string][]][] = [
+  [
+    'WEIZENBROT',
+    [
+      ['T65 + T55', 'Pain de Campagne', 'Krachende Kruste, offene Krume und eine feine Säure.'],
+      ['550 S-Fit', 'Weißbrot', 'Hellere Kruste und ein milder, runder Geschmack.'],
+      [
+        '550 S-Fit + 1050',
+        'Landbrot',
+        'Kräftig gebräunte Kruste, cremefarbene Krume und deutlich mehr Aroma.',
+      ],
+    ],
+  ],
+  [
+    'VOLLKORNBROT',
+    [
+      [
+        '1050 + Weizen- und Dinkelvollkorn',
+        'Dunkel · Weizen + Dinkel',
+        'Volles Getreidearoma mit nussiger Dinkelnote.',
+      ],
+      [
+        '1050 + Weizenvollkorn',
+        'Dunkel · Weizen',
+        'Dunkle Krume und ein kräftiger, weiziger Geschmack.',
+      ],
+      [
+        'T65/T55/550 S-Fit + Weizen- und Dinkelvollkorn',
+        'Hell · Weizen + Dinkel',
+        'Helle Krume, zartere Kruste und die nussige Note vom Dinkel.',
+      ],
+      [
+        'T65/T55/550 S-Fit + Weizenvollkorn',
+        'Hell · Weizen',
+        'Helle, lockere Krume. Mild und weizig.',
+      ],
+    ],
+  ],
+  [
+    'ROGGENMISCHBROT',
+    [
+      [
+        'T65/T55/550 S-Fit + Roggenvollkorn',
+        'Mischbrot',
+        'Feine Roggensäure, helle Kruste und lange frisch.',
+      ],
+      [
+        '1050 + Roggenvollkorn',
+        'Bauernbrot',
+        'Dunkle Krume, kräftige Kruste und herzhaft wie vom Bäcker.',
+      ],
+    ],
+  ],
+  [
+    'TOAST',
+    [
+      [
+        'T65/T55/550 S-Fit',
+        'Buttertoast',
+        'Der Klassiker. Weich, fluffig und goldbraun aus der Form.',
+      ],
+      [
+        'T65/T55/550 S-Fit + Dinkelvollkorn',
+        'Dinkelvollkorn',
+        'Etwas kerniger als der Klassiker, mit nussiger Dinkelnote.',
+      ],
+      [
+        'T65/T55/550 S-Fit + Weizenvollkorn',
+        'Weizenvollkorn',
+        'Herzhafter und kräftiger im Geschmack, mit vollem Getreidearoma.',
+      ],
+    ],
+  ],
+];
+
+/** Normalises the non-breaking spaces glueUnits() inserts. */
+const plain = (text: string) => text.replace(/[  ]/g, ' ').trim();
+
+test.describe('41. flour overview as menu cards', () => {
+  test('home order: Mehle, overview, FAQ', async ({ page }) => {
+    await open(page, '');
+    const order = await page
+      .locator('[data-home-section]')
+      .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.homeSection));
+    const flours = order.indexOf('flours');
+    expect(order.slice(flours, flours + 3)).toEqual(['flours', 'flour-overview', 'lessons']);
+    for (const section of ['flours', 'flour-overview'])
+      await expect(page.locator(`[data-home-section="${section}"] summary h2`)).toHaveCSS(
+        'text-transform',
+        'uppercase',
+      );
+  });
+
+  test('cards and rows carry Valentin’s exact wording', async ({ page }) => {
+    const overview = await openOverview(page);
+    const cards = overview.locator('[data-overview-card]');
+    await expect(cards).toHaveCount(MENU.length);
+    for (const [index, [title, rows]] of MENU.entries()) {
+      const card = cards.nth(index);
+      expect((await card.locator('.flour-overview__title').innerText()).trim()).toBe(title);
+      const rowLocator = card.locator('[data-overview-row]');
+      await expect(rowLocator).toHaveCount(rows.length);
+      for (const [rowIndex, [flour, bread, description]] of rows.entries()) {
+        const row = rowLocator.nth(rowIndex);
+        expect(plain(await row.locator('.flour-overview__flours').innerText())).toBe(flour);
+        expect(plain(await row.locator('.flour-overview__bread').innerText())).toBe(bread);
+        expect(plain(await row.locator('.flour-overview__description').innerText())).toBe(
+          description,
+        );
+      }
+    }
+  });
+
+  test('styles: accent heading and bread, italic serif description, hover background', async ({
+    page,
+  }, testInfo) => {
+    const overview = await openOverview(page);
+    const accent = 'rgb(26, 53, 196)';
+    await expect(overview.locator('.flour-overview__title').first()).toHaveCSS('color', accent);
+    await expect(overview.locator('.flour-overview__bread').first()).toHaveCSS('color', accent);
+    await expect(overview.locator('.flour-overview__flours').first()).toHaveCSS(
+      'font-weight',
+      '500',
+    );
+    const description = overview.locator('.flour-overview__description').first();
+    await expect(description).toHaveCSS('font-style', 'italic');
+    expect(await description.evaluate((el) => getComputedStyle(el).fontFamily)).toContain(
+      'Source Serif 4',
+    );
+    await expect(description).toHaveCSS('color', 'rgb(74, 72, 69)');
+    if (!testInfo.project.name.startsWith('mobile')) {
+      const row = overview.locator('[data-overview-row]').first();
+      const before = await row.evaluate((el) => getComputedStyle(el).backgroundColor);
+      await row.hover();
+      await expect
+        .poll(() => row.evaluate((el) => getComputedStyle(el).backgroundColor))
+        .not.toBe(before);
+    }
+  });
+
+  test('leader on desktop; stacked without leader on mobile', async ({ page }, testInfo) => {
+    const overview = await openOverview(page);
+    const row = overview.locator('[data-overview-row]').first();
+    const leader = row.locator('.flour-overview__leader');
+    const flourBox = (await row.locator('.flour-overview__flours').boundingBox())!;
+    const breadBox = (await row.locator('.flour-overview__bread').boundingBox())!;
+    if (testInfo.project.name.startsWith('mobile')) {
+      await expect(leader).toBeHidden();
+      expect(breadBox.y).toBeGreaterThanOrEqual(flourBox.y + flourBox.height - 1);
+    } else {
+      await expect(leader).toBeVisible();
+      await expect(leader).toHaveCSS('border-bottom-style', 'dotted');
+      expect(breadBox.x).toBeGreaterThan(flourBox.x + flourBox.width);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      page.viewportSize()!.width,
+    );
+  });
+
+  test('no "noch nicht gebacken" and the toast base is "Buttertoast"', async ({
+    page,
+  }, testInfo) => {
+    for (const path of [
+      '',
+      'rezepte/br-01-weizenbrot/',
+      'rezepte/br-02-vollkornbrot/',
+      'rezepte/br-05-sauerteig-toast/',
+    ]) {
+      await open(page, path);
+      expect(await page.content()).not.toContain('noch nicht gebacken');
+    }
+    await expect(
+      page.locator('.recipe-toggles [data-recipe-option="variant"] .recipe-toggles__name').first(),
+    ).toHaveText('Buttertoast');
+    if (testInfo.project.name.startsWith('mobile')) return;
+    await open(page, 'pdf/br-05-sauerteig-toast/');
+    await expect(page.locator('body')).toContainText(/buttertoast/i);
+    await expect(page.locator('body')).not.toContainText(/\bhell\b/i);
+  });
+});

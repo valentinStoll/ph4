@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1365 Texte**, davon **323 fertig**, **1015 Entwurf**, **27 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1377 Texte**, davon **344 fertig**, **1008 Entwurf**, **25 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -100,7 +100,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-169 Texte: 66 fertig, 101 Entwurf, 2 TODO(valentin).
+187 Texte: 93 fertig, 94 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -138,16 +138,34 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezepte · Zeile BR-06 (Code / Name) · br-06-focaccia.md › code, title | BR-06 / Focaccia | fertig |
 | Rezepte · Zeile BR-07 (Code / Name) · br-07-ciabatta.md › code, title | BR-07 / Ciabatta | fertig |
 | Mehl-Übersicht · Überschrift (ausklappbar) · FlourOverview.astro | Welches Mehl ergibt welches Brot? | fertig |
-| Mehl-Übersicht · Spaltenköpfe · FlourOverview.astro | variante / mehl / geschmack | fertig |
-| Mehl-Übersicht · BR-01 „Weißbrot“ (Geschmack, gekürzt aus rezept-varianten.md) · br-01-weizenbrot.md › variants[1].taste | Hellere, weniger malzige Kruste, milder im Geschmack. | Entwurf |
-| Mehl-Übersicht · BR-01 „Landbrot“ (Geschmack, gekürzt aus rezept-varianten.md) · br-01-weizenbrot.md › variants[2].taste | Kräftig gebräunte Kruste, deutlich aromatischer, fast wie ein helles Landbrot. | Entwurf |
-| Mehl-Übersicht · BR-02 „Dunkel · Weizen“ (Geschmack, gekürzt aus rezept-varianten.md) · br-02-vollkornbrot.md › variants[1].taste | Krume ähnlich dunkel und kompakt, kräftig-weizig statt nussig. | Entwurf |
-| Mehl-Übersicht · BR-02 „Hell · Weizen + Dinkel“ (Geschmack, gekürzt aus rezept-varianten.md) · br-02-vollkornbrot.md › variants[2].taste | Hellere Krume, weniger kräftige Kruste, die nussige Dinkelnote bleibt. | Entwurf |
-| Mehl-Übersicht · BR-02 „Hell · Weizen“ (Geschmack, gekürzt aus rezept-varianten.md) · br-02-vollkornbrot.md › variants[3].taste | Hellere, lockerere Krume, milder und ohne die nussige Dinkelnote. | Entwurf |
-| Mehl-Übersicht · BR-03 „Mischbrot“ (Geschmack, gekürzt aus rezept-varianten.md) · br-03-roggenmischbrot.md › variants[0].taste | Hellere Kruste, im Geschmack kaum zu unterscheiden. | Entwurf |
-| Mehl-Übersicht · BR-03 „Bauernbrot“ (Geschmack, gekürzt aus rezept-varianten.md) · br-03-roggenmischbrot.md › variants[1].taste | Dunklere, dichtere Krume, deutlich herzhafter, wie ein klassisches Mischbrot vom Bäcker. | Entwurf |
-| Mehl-Übersicht · BR-05 „Dinkelvollkorn“ (Geschmack, gekürzt aus rezept-varianten.md) · br-05-sauerteig-toast.md › variants[1].taste | TODO(valentin): geschmack im Vergleich zu Hell | TODO(valentin) |
-| Mehl-Übersicht · BR-05 „Weizenvollkorn“ (Geschmack, gekürzt aus rezept-varianten.md) · br-05-sauerteig-toast.md › variants[2].taste | TODO(valentin): geschmack im Vergleich zu Hell | TODO(valentin) |
+| Mehl-Übersicht · Karte BR-01 · Überschrift · br-01-weizenbrot.md › title | WEIZENBROT | fertig |
+| Mehl-Übersicht · BR-01 „Pain de Campagne“ · Mehl · br-01-weizenbrot.md › variants[0].flours | T65 + T55 | fertig |
+| Mehl-Übersicht · BR-01 „Pain de Campagne“ · Beschreibung · br-01-weizenbrot.md › variants[0].taste | Krachende Kruste, offene Krume und eine feine Säure. | fertig |
+| Mehl-Übersicht · BR-01 „Weißbrot“ · Mehl · br-01-weizenbrot.md › variants[1].flours | 550 S-Fit | fertig |
+| Mehl-Übersicht · BR-01 „Weißbrot“ · Beschreibung · br-01-weizenbrot.md › variants[1].taste | Hellere Kruste und ein milder, runder Geschmack. | fertig |
+| Mehl-Übersicht · BR-01 „Landbrot“ · Mehl · br-01-weizenbrot.md › variants[2].flours | 550 S-Fit + 1050 | fertig |
+| Mehl-Übersicht · BR-01 „Landbrot“ · Beschreibung · br-01-weizenbrot.md › variants[2].taste | Kräftig gebräunte Kruste, cremefarbene Krume und deutlich mehr Aroma. | fertig |
+| Mehl-Übersicht · Karte BR-02 · Überschrift · br-02-vollkornbrot.md › title | VOLLKORNBROT | fertig |
+| Mehl-Übersicht · BR-02 „Dunkel · Weizen + Dinkel“ · Mehl · br-02-vollkornbrot.md › variants[0].flours | 1050 + Weizen- und Dinkelvollkorn | fertig |
+| Mehl-Übersicht · BR-02 „Dunkel · Weizen + Dinkel“ · Beschreibung · br-02-vollkornbrot.md › variants[0].taste | Volles Getreidearoma mit nussiger Dinkelnote. | fertig |
+| Mehl-Übersicht · BR-02 „Dunkel · Weizen“ · Mehl · br-02-vollkornbrot.md › variants[1].flours | 1050 + Weizenvollkorn | fertig |
+| Mehl-Übersicht · BR-02 „Dunkel · Weizen“ · Beschreibung · br-02-vollkornbrot.md › variants[1].taste | Dunkle Krume und ein kräftiger, weiziger Geschmack. | fertig |
+| Mehl-Übersicht · BR-02 „Hell · Weizen + Dinkel“ · Mehl · br-02-vollkornbrot.md › variants[2].flours | T65/T55/550 S-Fit + Weizen- und Dinkelvollkorn | fertig |
+| Mehl-Übersicht · BR-02 „Hell · Weizen + Dinkel“ · Beschreibung · br-02-vollkornbrot.md › variants[2].taste | Helle Krume, zartere Kruste und die nussige Note vom Dinkel. | fertig |
+| Mehl-Übersicht · BR-02 „Hell · Weizen“ · Mehl · br-02-vollkornbrot.md › variants[3].flours | T65/T55/550 S-Fit + Weizenvollkorn | fertig |
+| Mehl-Übersicht · BR-02 „Hell · Weizen“ · Beschreibung · br-02-vollkornbrot.md › variants[3].taste | Helle, lockere Krume. Mild und weizig. | fertig |
+| Mehl-Übersicht · Karte BR-03 · Überschrift · br-03-roggenmischbrot.md › title | ROGGENMISCHBROT | fertig |
+| Mehl-Übersicht · BR-03 „Mischbrot“ · Mehl · br-03-roggenmischbrot.md › variants[0].flours | T65/T55/550 S-Fit + Roggenvollkorn | fertig |
+| Mehl-Übersicht · BR-03 „Mischbrot“ · Beschreibung · br-03-roggenmischbrot.md › variants[0].taste | Feine Roggensäure, helle Kruste und lange frisch. | fertig |
+| Mehl-Übersicht · BR-03 „Bauernbrot“ · Mehl · br-03-roggenmischbrot.md › variants[1].flours | 1050 + Roggenvollkorn | fertig |
+| Mehl-Übersicht · BR-03 „Bauernbrot“ · Beschreibung · br-03-roggenmischbrot.md › variants[1].taste | Dunkle Krume, kräftige Kruste und herzhaft wie vom Bäcker. | fertig |
+| Mehl-Übersicht · Karte BR-05 · Überschrift · br-05-sauerteig-toast.md › overviewTitle | TOAST | fertig |
+| Mehl-Übersicht · BR-05 „Buttertoast“ · Mehl · br-05-sauerteig-toast.md › variants[0].flours | T65/T55/550 S-Fit | fertig |
+| Mehl-Übersicht · BR-05 „Buttertoast“ · Beschreibung · br-05-sauerteig-toast.md › variants[0].taste | Der Klassiker. Weich, fluffig und goldbraun aus der Form. | fertig |
+| Mehl-Übersicht · BR-05 „Dinkelvollkorn“ · Mehl · br-05-sauerteig-toast.md › variants[1].flours | T65/T55/550 S-Fit + Dinkelvollkorn | fertig |
+| Mehl-Übersicht · BR-05 „Dinkelvollkorn“ · Beschreibung · br-05-sauerteig-toast.md › variants[1].taste | Etwas kerniger als der Klassiker, mit nussiger Dinkelnote. | fertig |
+| Mehl-Übersicht · BR-05 „Weizenvollkorn“ · Mehl · br-05-sauerteig-toast.md › variants[2].flours | T65/T55/550 S-Fit + Weizenvollkorn | fertig |
+| Mehl-Übersicht · BR-05 „Weizenvollkorn“ · Beschreibung · br-05-sauerteig-toast.md › variants[2].taste | Herzhafter und kräftiger im Geschmack, mit vollem Getreidearoma. | fertig |
 | Mehle · Überschrift (ausklappbar) · FlourTable.astro | Mehle | fertig |
 | Mehle · flours.yaml › intro | Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g. | Entwurf |
 | Mehle · Spaltenköpfe · FlourTable.astro | Mehl / Eiweiß / Besonderheit / Wofür | fertig |
@@ -328,7 +346,7 @@ Seite /starter/.
 
 Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
-133 Texte: 18 fertig, 112 Entwurf, 3 TODO(valentin).
+132 Texte: 17 fertig, 112 Entwurf, 3 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -346,7 +364,6 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[0].label, flours | Pain de Campagne / T65 + T55 | Entwurf |
 | Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[1].label, flours | Weißbrot / 550 S-Fit | Entwurf |
 | Umschalter mehl · Option 3 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[2].label, flours | Landbrot / 550 S-Fit + 1050 | Entwurf |
-| Mehl-Variante „Pain de Campagne“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
 | Mehl-Variante „Pain de Campagne“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[0].note | TODO(valentin): hinweis zu dieser variante | TODO(valentin) |
 | Mehl-Variante „Weißbrot“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[1].note | 5 g mehr Wasser als die Basis, weil das 550 S-Fit etwas mehr Ballaststoffe hat. Sonst alles wie die Basis. | Entwurf |
 | Mehl-Variante „Landbrot“ · Hinweis unter dem Umschalter · br-01-weizenbrot.md › variants[2].note | 375 g Wasser passt. Fühlt sich der Teig beim ersten Falten fest an, beim Salz 10 g Wasser dazugeben. Stockgare etwas kürzer, eher 4,5–5,5 h, weil das 1050 mehr Nährstoffe hat. | Entwurf |
@@ -470,7 +487,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
 Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
-144 Texte: 19 fertig, 122 Entwurf, 3 TODO(valentin).
+142 Texte: 17 fertig, 122 Entwurf, 3 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -485,15 +502,13 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Vollkornbrot, der ganze Laib | fertig |
 | Hero · Maßlinie · br-02-vollkornbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
-| Umschalter mehl „basis“ · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.basis.options[0] | Hell / T65, T55 oder 550 S-Fit | Entwurf |
+| Umschalter mehl „basis“ · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.basis.options[0] | Hell / T65/T55/550 S-Fit | Entwurf |
 | Umschalter mehl „basis“ · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.basis.options[1] | Dunkel / 1050 | Entwurf |
 | Umschalter mehl „vollkorn“ · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.vollkorn.options[0] | Weizen / Weizenvollkorn | Entwurf |
 | Umschalter mehl „vollkorn“ · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.vollkorn.options[1] | Weizen + Dinkel / Weizen- + Dinkelvollkorn | Entwurf |
 | Mehl-Variante „Dunkel · Weizen + Dinkel“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[0].note | TODO(valentin): hinweis zu dieser variante | TODO(valentin) |
 | Mehl-Variante „Dunkel · Weizen“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[1].note | 5 g mehr Wasser als die Basis, weil Weizenvollkorn etwas mehr bindet als Dinkelvollkorn. 3–4 normale Faltrunden. | Entwurf |
-| Mehl-Variante „Hell · Weizen + Dinkel“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
 | Mehl-Variante „Hell · Weizen + Dinkel“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[2].note | 10 g weniger Wasser als die Basis, weil T65 und T55 weniger binden als 1050. Weiterhin nur 3 sanfte Faltrunden wegen des Dinkels. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge. | Entwurf |
-| Mehl-Variante „Hell · Weizen“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
 | Mehl-Variante „Hell · Weizen“ · Hinweis unter dem Umschalter · br-02-vollkornbrot.md › variants[3].note | 3–4 normale Faltrunden, ohne Dinkel reißt der Teig weniger. Stockgare und Backzeit wie die Basis. Statt T65 und T55 gehen auch 285 g Weizenmehl 550 S-Fit, gleiche Wassermenge. | Entwurf |
 | Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-02-vollkornbrot.md › plans.nacht.label | Über Nacht / empfohlen | fertig |
 | Umschalter plan · Option 2 · br-02-vollkornbrot.md › plans.tag.label | An einem Tag | fertig |
@@ -509,13 +524,13 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Stückliste „Dunkel · Weizen“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[2] | 405 g / Wasser | Entwurf |
 | Stückliste „Dunkel · Weizen“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[3] | 120 g / Starter | Entwurf |
 | Stückliste „Dunkel · Weizen“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[1].ingredients[4] | 11 g / Salz | Entwurf |
-| Stückliste „Hell · Weizen + Dinkel“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[0] | 285 g / Weizenmehl T65, T55 oder 550 S-Fit | Entwurf |
+| Stückliste „Hell · Weizen + Dinkel“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[0] | 285 g / Weizenmehl T65/T55/550 S-Fit | Entwurf |
 | Stückliste „Hell · Weizen + Dinkel“ · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[1] | 160 g / Weizenvollkornmehl | Entwurf |
 | Stückliste „Hell · Weizen + Dinkel“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[2] | 130 g / Dinkelvollkornmehl | Entwurf |
 | Stückliste „Hell · Weizen + Dinkel“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[3] | 390 g / Wasser | Entwurf |
 | Stückliste „Hell · Weizen + Dinkel“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[4] | 120 g / Starter | Entwurf |
 | Stückliste „Hell · Weizen + Dinkel“ · Pos. 06 (Menge / Zutat) · br-02-vollkornbrot.md › variants[2].ingredients[5] | 11 g / Salz | Entwurf |
-| Stückliste „Hell · Weizen“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[0] | 285 g / Weizenmehl T65, T55 oder 550 S-Fit | Entwurf |
+| Stückliste „Hell · Weizen“ · Pos. 01 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[0] | 285 g / Weizenmehl T65/T55/550 S-Fit | Entwurf |
 | Stückliste „Hell · Weizen“ · Pos. 02 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[1] | 290 g / Weizenvollkornmehl | Entwurf |
 | Stückliste „Hell · Weizen“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[2] | 395 g / Wasser | Entwurf |
 | Stückliste „Hell · Weizen“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[3] | 120 g / Starter | Entwurf |
@@ -638,14 +653,14 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · Maßlinie · br-03-roggenmischbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
-| Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-03-roggenmischbrot.md › variants[0].label, flours | Mischbrot / T65, T55 oder 550 S-Fit | Entwurf |
-| Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-03-roggenmischbrot.md › variants[1].label, flours | Bauernbrot / 1050 | Entwurf |
+| Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-03-roggenmischbrot.md › variants[0].label, flours | Mischbrot / T65/T55/550 S-Fit + Roggenvollkorn | Entwurf |
+| Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-03-roggenmischbrot.md › variants[1].label, flours | Bauernbrot / 1050 + Roggenvollkorn | Entwurf |
 | Mehl-Variante „Mischbrot“ · Hinweis unter dem Umschalter · br-03-roggenmischbrot.md › variants[0].note | Geht auch mit 230 g Weizenmehl T65 und 230 g Weizenmehl T55, gleiche Wassermenge. | Entwurf |
 | Mehl-Variante „Bauernbrot“ · Hinweis unter dem Umschalter · br-03-roggenmischbrot.md › variants[1].note | 10 g mehr Wasser, weil das 1050 mehr bindet. Stockgare eher 4–4,5 h, 1050 und Roggen gären zusammen schneller. Früh die Fingerprobe machen. | Entwurf |
 | Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-03-roggenmischbrot.md › plans.nacht.label | Über Nacht / empfohlen | fertig |
 | Umschalter plan · Option 2 · br-03-roggenmischbrot.md › plans.tag.label | An einem Tag | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-03-roggenmischbrot.md › loaf.yieldLabel | 1 laib | fertig |
-| Stückliste „Mischbrot“ · Pos. 01 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[0] | 460 g / Weizenmehl T65, T55 oder 550 S-Fit | Entwurf |
+| Stückliste „Mischbrot“ · Pos. 01 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[0] | 460 g / Weizenmehl T65/T55/550 S-Fit | Entwurf |
 | Stückliste „Mischbrot“ · Pos. 02 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[1] | 115 g / Roggenvollkornmehl | Entwurf |
 | Stückliste „Mischbrot“ · Pos. 03 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[2] | 390 g / Wasser | Entwurf |
 | Stückliste „Mischbrot“ · Pos. 04 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[0].ingredients[3] | 120 g / Starter | Entwurf |
@@ -901,7 +916,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 
 Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
-139 Texte: 19 fertig, 116 Entwurf, 4 TODO(valentin).
+136 Texte: 16 fertig, 116 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -916,38 +931,35 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast | fertig |
 | Hero · Maßlinie · br-05-sauerteig-toast.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast, TODO(valentin): maße | TODO(valentin) |
-| Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[0].label, flours | Hell / 550 S-Fit, T55 oder T65 | Entwurf |
-| Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[1].label, flours | Dinkelvollkorn / 550 S-Fit, T55 oder T65 + Dinkelvollkorn | Entwurf |
-| Umschalter mehl · Option 3 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[2].label, flours | Weizenvollkorn / 550 S-Fit, T55 oder T65 + Weizenvollkorn | Entwurf |
-| Mehl-Variante „Hell“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
-| Mehl-Variante „Hell“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[0].note | TODO(valentin): hinweis zu dieser variante | TODO(valentin) |
-| Mehl-Variante „Dinkelvollkorn“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
+| Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[0].label, flours | Buttertoast / T65/T55/550 S-Fit | Entwurf |
+| Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[1].label, flours | Dinkelvollkorn / T65/T55/550 S-Fit + Dinkelvollkorn | Entwurf |
+| Umschalter mehl · Option 3 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[2].label, flours | Weizenvollkorn / T65/T55/550 S-Fit + Weizenvollkorn | Entwurf |
+| Mehl-Variante „Buttertoast“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[0].note | TODO(valentin): hinweis zu dieser variante | TODO(valentin) |
 | Mehl-Variante „Dinkelvollkorn“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[1].note | Nur 6–8 min kneten. Die Stockgare ist kürzer, eher 2,5–3,5 h. | Entwurf |
-| Mehl-Variante „Weizenvollkorn“ · Marke unter dem Umschalter · rezepte/[slug].astro | noch nicht gebacken | fertig |
 | Mehl-Variante „Weizenvollkorn“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[2].note | Gleiche Mengen wie mit Dinkelvollkorn, aber normal 10 min kneten. | Entwurf |
 | Umschalter plan · Option 1 (zweite Zeile „empfohlen“, RecipeToggles.astro, recommendedPlan) · br-05-sauerteig-toast.md › plans.tag.label | An einem Tag / empfohlen | fertig |
 | Umschalter plan · Option 2 · br-05-sauerteig-toast.md › plans.nacht.label | Über Nacht | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-05-sauerteig-toast.md › loaf.yieldLabel | 1 toastbrot | Entwurf |
-| Stückliste „Hell“ · Pos. 01 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[0] | 25 g / Weizenmehl 550 S-Fit, T55 oder T65 (Kochstück) | Entwurf |
-| Stückliste „Hell“ · Pos. 02 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[1] | 125 g / Haferdrink (Kochstück) | Entwurf |
-| Stückliste „Hell“ · Pos. 03 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[2] | 415 g / Weizenmehl 550 S-Fit, T55 oder T65 | Entwurf |
-| Stückliste „Hell“ · Pos. 04 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[3] | 125 g / Haferdrink | Entwurf |
-| Stückliste „Hell“ · Pos. 05 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[4] | 120 g / Starter | Entwurf |
-| Stückliste „Hell“ · Pos. 06 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[5] | 15 g / Zucker | Entwurf |
-| Stückliste „Hell“ · Pos. 07 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[6] | 9 g / Salz | Entwurf |
-| Stückliste „Hell“ · Pos. 08 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[7] | 50 g / Butter, weich | Entwurf |
-| Stückliste „Dinkelvollkorn“ · Pos. 01 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[0] | 25 g / Weizenmehl 550 S-Fit, T55 oder T65 (Kochstück) | Entwurf |
+| Stückliste „Buttertoast“ · Pos. 01 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[0] | 25 g / Weizenmehl T65/T55/550 S-Fit (Kochstück) | Entwurf |
+| Stückliste „Buttertoast“ · Pos. 02 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[1] | 125 g / Haferdrink (Kochstück) | Entwurf |
+| Stückliste „Buttertoast“ · Pos. 03 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[2] | 415 g / Weizenmehl T65/T55/550 S-Fit | Entwurf |
+| Stückliste „Buttertoast“ · Pos. 04 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[3] | 125 g / Haferdrink | Entwurf |
+| Stückliste „Buttertoast“ · Pos. 05 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[4] | 120 g / Starter | Entwurf |
+| Stückliste „Buttertoast“ · Pos. 06 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[5] | 15 g / Zucker | Entwurf |
+| Stückliste „Buttertoast“ · Pos. 07 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[6] | 9 g / Salz | Entwurf |
+| Stückliste „Buttertoast“ · Pos. 08 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[7] | 50 g / Butter, weich | Entwurf |
+| Stückliste „Dinkelvollkorn“ · Pos. 01 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[0] | 25 g / Weizenmehl T65/T55/550 S-Fit (Kochstück) | Entwurf |
 | Stückliste „Dinkelvollkorn“ · Pos. 02 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[1] | 125 g / Haferdrink (Kochstück) | Entwurf |
-| Stückliste „Dinkelvollkorn“ · Pos. 03 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[2] | 265 g / Weizenmehl 550 S-Fit, T55 oder T65 | Entwurf |
+| Stückliste „Dinkelvollkorn“ · Pos. 03 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[2] | 265 g / Weizenmehl T65/T55/550 S-Fit | Entwurf |
 | Stückliste „Dinkelvollkorn“ · Pos. 04 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[3] | 150 g / Dinkelvollkornmehl | Entwurf |
 | Stückliste „Dinkelvollkorn“ · Pos. 05 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[4] | 140 g / Haferdrink | Entwurf |
 | Stückliste „Dinkelvollkorn“ · Pos. 06 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[5] | 120 g / Starter | Entwurf |
 | Stückliste „Dinkelvollkorn“ · Pos. 07 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[6] | 15 g / Zucker | Entwurf |
 | Stückliste „Dinkelvollkorn“ · Pos. 08 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[7] | 9 g / Salz | Entwurf |
 | Stückliste „Dinkelvollkorn“ · Pos. 09 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[1].ingredients[8] | 50 g / Butter, weich | Entwurf |
-| Stückliste „Weizenvollkorn“ · Pos. 01 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[0] | 25 g / Weizenmehl 550 S-Fit, T55 oder T65 (Kochstück) | Entwurf |
+| Stückliste „Weizenvollkorn“ · Pos. 01 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[0] | 25 g / Weizenmehl T65/T55/550 S-Fit (Kochstück) | Entwurf |
 | Stückliste „Weizenvollkorn“ · Pos. 02 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[1] | 125 g / Haferdrink (Kochstück) | Entwurf |
-| Stückliste „Weizenvollkorn“ · Pos. 03 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[2] | 265 g / Weizenmehl 550 S-Fit, T55 oder T65 | Entwurf |
+| Stückliste „Weizenvollkorn“ · Pos. 03 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[2] | 265 g / Weizenmehl T65/T55/550 S-Fit | Entwurf |
 | Stückliste „Weizenvollkorn“ · Pos. 04 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[3] | 150 g / Weizenvollkornmehl | Entwurf |
 | Stückliste „Weizenvollkorn“ · Pos. 05 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[4] | 140 g / Haferdrink | Entwurf |
 | Stückliste „Weizenvollkorn“ · Pos. 06 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[5] | 120 g / Starter | Entwurf |
@@ -1337,7 +1349,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-02-vollkornbrot.md | tipp: gärkorb großzügig bemehlen | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-02-vollkornbrot.md | – Valentin, 12/26 | fertig |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Code / Titel · pdf/[sheet].astro aus br-03-roggenmischbrot.md | BR-03 / Roggenmischbrot | fertig |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Weizenmehl T65, T55 oder 550 S-Fit / 460 g | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Weizenmehl T65/T55/550 S-Fit / 460 g | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Roggenvollkornmehl / 115 g | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Wasser / 390 g | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Starter / 120 g | Entwurf |
@@ -1393,15 +1405,15 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-04-saatenbrot.md | tipp: gärkorb großzügig bemehlen | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-04-saatenbrot.md | – Valentin, 12/26 | fertig |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Code / Titel · pdf/[sheet].astro aus br-05-sauerteig-toast.md | BR-05 / Sauerteig-Toast | fertig |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Weizenmehl 550 S-Fit, T55 oder T65 (Kochstück) / 25 g | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Weizenmehl T65/T55/550 S-Fit (Kochstück) / 25 g | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Haferdrink (Kochstück) / 125 g | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Weizenmehl 550 S-Fit, T55 oder T65 / 415 g | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Weizenmehl T65/T55/550 S-Fit / 415 g | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Haferdrink / 125 g | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Starter / 120 g | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 06 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Zucker / 15 g | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 07 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Salz / 9 g | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 08 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Butter, weich / 50 g | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Hell / 1 toastbrot · kastenform mit deckel, TODO(valentin): größe / an einem tag · ca. 12 h | TODO(valentin) |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Buttertoast / 1 toastbrot · kastenform mit deckel, TODO(valentin): größe / an einem tag · ca. 12 h | TODO(valentin) |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | morgens | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | starter füttern, etwas mehr ansetzen, bis verdoppelt · 3–6 h | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | kochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend) · 1 h | Entwurf |
