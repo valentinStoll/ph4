@@ -46,6 +46,14 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 ## Where to continue
 **Round 5 mode (2026-12-17, Valentin):** no open-ended quality loop. Work through the fixed list in "Round 5" below, in order, one commit per numbered block; then write REPORT.md (per block, screenshots at 1512 and 390 in .shots/final/) and stop. QA batch M (B-108, B-109, B-111) was not started when its builder stopped (no changes left behind); it is not part of round 5 and stays open in BUGS.md.
 
+## Round 11 (Valentin's blocks 65–67, 2026-12-18)
+
+- [x] 65. Mehl note on narrow windows and phones (correction to 63): where the note does not fit beside the boxes (block 63 rule, desktop unchanged), "welches mehl was ergibt? hier lang" now stands under the variant description instead of between boxes and description (FlourOverviewNote). Its arrow runs up a free lane right of the description's lines (on phones the description keeps 36px free on the right while the note shows), turns in the strip under the boxes and points up, tip 3px below the middle of the last box group (block 25). RecipeToggles decides side or below and writes `data-flour-note` on the recipe root; the note redraws on resize, font load and variant switch. Measured on BR-01/02/05 at 1512/1280/1024/820/390: tip dx 0, dy 3, no text crossed (sampled path points); margin-notes.spec now samples this long arrow instead of its 1px svg box. Shots b65-mehl-notiz-{1512,820,390}-br02, b65-mehl-notiz-390-br01.
+
+Assumptions (round 11):
+
+- 65: On windows where the description and boxes are separated by the toggles' bottom rule (tablet widths), the arrow crosses that rule (it cannot reach the boxes otherwise); it crosses no text. The fixed "Stückliste" bar on phones is left out of the overlap test, since it floats over everything that scrolls under it.
+
 ## Round 10 (Valentin's blocks 62–64, 2026-12-18)
 
 Answers to the round 9 questions: (1) card heads stay Mono; (2) settled by block 62 (no crop any more).

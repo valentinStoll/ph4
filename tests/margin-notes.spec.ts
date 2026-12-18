@@ -109,6 +109,12 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
             block = note
               .closest('.recipe-toggles__group')!
               .querySelector('.recipe-toggles__segments')!;
+          } else if (note.matches('[data-flour-overview-note]')) {
+            // Round 11, block 65: the same way under the variant description
+            // (narrow windows, phones), its arrow up at the last box group.
+            label = 'flour-link';
+            const groups = document.querySelectorAll('.recipe-toggles__segments');
+            block = groups[groups.length - 1];
           } else if (note.closest('.home-wordmark-row')) {
             label = 'wordmark';
             block = document.querySelector('.home-wordmark')!;
@@ -267,6 +273,25 @@ for (const path of OVERLAP_PAGES) {
         const boxes = [
           shrink(note.querySelector('svg')!.getBoundingClientRect(), `arrow ${index}`),
         ];
+        // Round 11, block 65: the long arrow to the Mehl boxes is drawn in a
+        // 1px svg with visible overflow: check points along its paths.
+        if (note.matches('[data-flour-overview-note]')) {
+          boxes.length = 0;
+          for (const path of note.querySelectorAll('path')) {
+            const length = path.getTotalLength();
+            const matrix = path.getScreenCTM()!;
+            for (let step = 0; step <= 120; step++) {
+              const point = path.getPointAtLength((length * step) / 120).matrixTransform(matrix);
+              boxes.push({
+                left: point.x - 0.5,
+                top: point.y - 0.5,
+                right: point.x + 0.5,
+                bottom: point.y + 0.5,
+                what: `arrow ${index}`,
+              });
+            }
+          }
+        }
         const range = document.createRange();
         range.selectNodeContents(note.querySelector('.margin-note__text')!);
         for (const r of range.getClientRects())
@@ -286,6 +311,10 @@ for (const path of OVERLAP_PAGES) {
         // The giant wordmark's font box reaches far below its glyphs (line
         // height .82): use the heading box instead.
         if (parent.closest('.home-wordmark')) continue;
+        // The phone's "Stückliste" bar is fixed at the viewport bottom and
+        // floats over whatever scrolls under it (round 11: the Mehl note
+        // under the description is the first note in the first screen).
+        if (parent.closest('.parts-bar')) continue;
         const range = document.createRange();
         range.selectNodeContents(node);
         for (const r of range.getClientRects())

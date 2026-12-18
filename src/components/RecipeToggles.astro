@@ -14,15 +14,16 @@
  *
  * Round 10, block 63: the way to "Welches Mehl ergibt welches Brot?" is a
  * handwritten note with a short curved arrow at the Mehl boxes, the whole
- * note one link. Beside the last box group (arrow left, tip at its middle
- * height, block 25) when the row has room for it; under the boxes (arrow up,
- * tip at their middle) in narrow windows, on phones and without JS. One link
- * with both drawings; the script shows the one that fits.
+ * note one link, beside the last box group (arrow left, tip at its middle
+ * height, block 25) when the row has room for it.
+ *
+ * Round 11, block 65: where it does not fit (narrow windows, phones) the
+ * note stands under the variant description instead (FlourOverviewNote).
+ * The script here decides and writes `data-flour-note="side|below"` on
+ * the recipe root; without JS neither note shows.
  */
 import MarginNote from './MarginNote.astro';
-
-/** Valentin's wording (round 10, block 63). */
-const OVERVIEW_NOTE = 'welches mehl was ergibt? hier lang';
+import { OVERVIEW_NOTE } from '../lib/overviewNote';
 
 interface ToggleOption {
   id: string;
@@ -121,15 +122,6 @@ const hasVariantToggle = variants.length > 1;
             >
               {OVERVIEW_NOTE}
             </MarginNote>
-            <MarginNote
-              arrowDirection="up"
-              size={14}
-              arrowWidth={26}
-              tipAt="50%"
-              class="recipe-toggles__overview-note recipe-toggles__overview-note--under"
-            >
-              {OVERVIEW_NOTE}
-            </MarginNote>
           </a>
         )}
       </div>
@@ -154,8 +146,8 @@ const hasVariantToggle = variants.length > 1;
     display: none;
   }
 
-  /* Label left of the segments; the overview note (last group only) under
-   * the segments, or in a third column beside them. */
+  /* Label left of the segments; the overview note (last group only) in a
+   * third column beside them. */
   .recipe-toggles__group {
     display: grid;
     grid-template-columns: auto auto;
@@ -219,17 +211,17 @@ const hasVariantToggle = variants.length > 1;
     white-space: normal;
   }
 
-  /* Round 10, block 63: the overview note. Under the segments by default,
-   * as wide as they are, so the up arrow's tip (50%) is at their middle. */
+  /* Round 10, block 63: the overview note beside the boxes, shown only when
+   * the script found room for it (round 11, block 65: else it stands under
+   * the variant description, FlourOverviewNote). */
   .recipe-toggles__overview {
-    display: block;
-    grid-column: 2;
-    margin-top: 2px;
+    display: none;
     color: var(--pencil);
     text-decoration: none;
   }
 
   .recipe-toggles__overview--side {
+    display: block;
     grid-column: 3;
     grid-row: 1;
     align-self: center;
@@ -240,12 +232,7 @@ const hasVariantToggle = variants.length > 1;
     grid-template-columns: auto auto auto;
   }
 
-  .recipe-toggles__overview :global(.recipe-toggles__overview-note--side),
-  .recipe-toggles__overview--side :global(.recipe-toggles__overview-note--under) {
-    display: none;
-  }
-
-  .recipe-toggles__overview--side :global(.recipe-toggles__overview-note--side) {
+  .recipe-toggles__overview :global(.recipe-toggles__overview-note--side) {
     display: flex;
     /* Short lines beside the boxes. */
     max-width: 22ch;
@@ -308,10 +295,6 @@ const hasVariantToggle = variants.length > 1;
       min-height: 52px;
       padding: 6px 10px;
     }
-
-    .recipe-toggles__overview {
-      margin-top: 4px;
-    }
   }
 </style>
 
@@ -319,23 +302,31 @@ const hasVariantToggle = variants.length > 1;
   import { onEachPageLoad } from '../lib/pageInit';
 
   // Round 10, block 63: the note beside the boxes when that fits in the row
-  // (no wrap, inside the toggles), else under them; always under on phones.
+  // (no wrap, inside the toggles). Round 11, block 65: else, and always on
+  // phones, below the variant description (FlourOverviewNote draws it there).
   const phone = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)');
 
   onEachPageLoad('[data-overview-note]', (link) => {
     const toggles = link.closest<HTMLElement>('.recipe-toggles')!;
     const group = link.closest<HTMLElement>('.recipe-toggles__group')!;
     const firstGroup = toggles.querySelector<HTMLElement>('.recipe-toggles__group')!;
+    const root = toggles.closest<HTMLElement>('[data-recipe]');
 
-    const place = () => {
+    const sideFits = () => {
       link.classList.remove('recipe-toggles__overview--side');
-      if (phone.matches || toggles.hidden) return;
+      if (phone.matches || toggles.hidden) return false;
       link.classList.add('recipe-toggles__overview--side');
       const note = link.querySelector('.recipe-toggles__overview-note--side')!;
       const fits =
         group.offsetTop === firstGroup.offsetTop &&
         note.getBoundingClientRect().right <= toggles.getBoundingClientRect().right + 0.5;
       if (!fits) link.classList.remove('recipe-toggles__overview--side');
+      return fits;
+    };
+
+    const place = () => {
+      const side = sideFits();
+      if (root) root.dataset.flourNote = side ? 'side' : 'below';
     };
 
     const observer = new ResizeObserver(place);

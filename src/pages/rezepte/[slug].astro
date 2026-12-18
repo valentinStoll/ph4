@@ -18,6 +18,8 @@ import PageHero from '../../components/PageHero.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import DimensionLine from '../../components/DimensionLine.astro';
 import RecipeToggles from '../../components/RecipeToggles.astro';
+import FlourOverviewNote from '../../components/FlourOverviewNote.astro';
+import { OVERVIEW_NOTE } from '../../lib/overviewNote';
 import PlanToggle from '../../components/PlanToggle.astro';
 import DetailPhoto from '../../components/DetailPhoto.astro';
 import PartsList from '../../components/PartsList.astro';
@@ -201,6 +203,8 @@ const pdfLinkData = {
         ))}
       </div>
     )}
+    {/* Round 11, block 65: narrow windows and phones. */}
+    {recipe.variants.length > 1 && <FlourOverviewNote href={overviewHref} text={OVERVIEW_NOTE} />}
 
     <div class="recipe-body">
       <aside class="recipe-aside" aria-label="Stückliste und Schriftfeld">
@@ -402,6 +406,12 @@ const pdfLinkData = {
     max-width: 80ch;
     font-size: 15px;
     line-height: 1.5;
+  }
+
+  /* Round 11, block 65: a free lane on the right for the overview note's
+   * arrow, which runs up past the description to the Mehl boxes. */
+  .recipe[data-flour-note='below'] .recipe-variant-info p {
+    padding-right: 36px;
   }
 
   /* Body: sticky aside 4/12, work plan 8/12 (Final-Rezept, gap 56px). */

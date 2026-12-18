@@ -113,22 +113,23 @@ test.describe('63. handwritten way to the flour overview', () => {
     'br-05-sauerteig-toast',
   ];
 
+  /** Both ways to the overview: beside the boxes (63) and below the description (round 11, 65). */
+  const NOTES = '[data-overview-note] [data-margin-note], [data-flour-overview-note]';
+
   /** The visible note: its direction, arrow tip and text box, and the last box group. */
   async function measure(page: Page) {
-    return page.locator('[data-overview-note]').evaluate((link) => {
-      const note = [...link.querySelectorAll<HTMLElement>('[data-margin-note]')].find(
+    return page.evaluate((selector) => {
+      const candidates = [...document.querySelectorAll<HTMLElement>(selector)].filter(
         (candidate) => candidate.getClientRects().length > 0,
-      )!;
-      const svg = note.querySelector('svg')!;
+      );
+      const note = candidates[0];
       const shaft = note.querySelector<SVGPathElement>('[data-arrow-shaft]')!;
       const end = shaft.getPointAtLength(shaft.getTotalLength());
-      const matrix = svg.getScreenCTM()!;
+      const matrix = shaft.getScreenCTM()!;
       const segments = [...document.querySelectorAll('.recipe-toggles__segments')];
       return {
         direction: note.dataset.direction,
-        visibleNotes: [...link.querySelectorAll('[data-margin-note]')].filter(
-          (candidate) => candidate.getClientRects().length > 0,
-        ).length,
+        visibleNotes: candidates.length,
         text: note.querySelector('.margin-note__text')!.textContent!.trim(),
         font: getComputedStyle(note.querySelector('.margin-note__text')!).fontFamily,
         tip: {
@@ -143,7 +144,7 @@ test.describe('63. handwritten way to the flour overview', () => {
           ),
         ].map((element) => element.getBoundingClientRect().toJSON()),
       };
-    });
+    }, NOTES);
   }
 
   for (const slug of SLUGS) {
@@ -151,8 +152,10 @@ test.describe('63. handwritten way to the flour overview', () => {
       page,
     }, testInfo) => {
       await open(page, `rezepte/${slug}/`);
-      const link = page.locator('[data-overview-note]');
-      await expect(link).toHaveAttribute('href', /#mehl-uebersicht$/);
+      for (const link of await page
+        .locator('[data-overview-note], [data-flour-overview-note]')
+        .all())
+        await expect(link).toHaveAttribute('href', /#mehl-uebersicht$/);
       // The old small link under the boxes is gone.
       await expect(page.locator('.recipe-toggles')).not.toContainText('ergibt welches brot');
       await page.locator('.recipe-toggles').scrollIntoViewIfNeeded();
@@ -189,12 +192,14 @@ test.describe('63. handwritten way to the flour overview', () => {
           );
         expect(overlaps).toBe(false);
       }
-      await link.click();
+      await page.locator(NOTES).locator('visible=true').locator('.margin-note__text').click();
       await expect(page).toHaveURL(/#mehl-uebersicht$/);
     });
   }
 
-  test('beside the boxes at 1512, under them at 820', async ({ page }, testInfo) => {
+  test('beside the boxes at 1512, below the description at 820 (round 11)', async ({
+    page,
+  }, testInfo) => {
     test.skip(isMobile(testInfo.project.name), 'phones: always under (test above)');
     await page.setViewportSize({ width: 1512, height: 982 });
     await open(page, 'rezepte/br-02-vollkornbrot/');
