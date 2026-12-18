@@ -5,13 +5,12 @@ import { test, expect } from './fixtures';
 import { basePath, discoverRoutes } from '../scripts/serve-dist.mjs';
 import { scaleStepText } from '../src/lib/scaling';
 import { pdfSheetName } from '../src/lib/pdfAssets';
+import { builtRecipeIds } from '../scripts/recipe-sources.mjs';
 
 // Batch L of the QA fix loop (QA round 1): B-102 … B-107, B-110.
 
 const RECIPE_DIR = 'src/content/recipes';
-const slugs = readdirSync(RECIPE_DIR)
-  .filter((name) => name.endsWith('.md'))
-  .map((name) => name.replace(/\.md$/, ''));
+const slugs = builtRecipeIds(); // round 6: only recipes in the build (no BR-08)
 const source = (slug: string) => readFileSync(join(RECIPE_DIR, `${slug}.md`), 'utf8');
 
 const desktopOnly = (testInfo: { project: { name: string } }) =>

@@ -5,6 +5,7 @@ import { basePath } from '../scripts/serve-dist.mjs';
 import YAML from 'yaml';
 import { HOME_INTRO } from '../src/content/site';
 import { sheetLineText } from '../src/lib/pdfLines';
+import { builtRecipeIds } from '../scripts/recipe-sources.mjs';
 
 // Round 5 (Valentin's fixed list): one block per describe.
 
@@ -404,9 +405,7 @@ test.describe('9. home structure', () => {
 });
 
 test.describe('10. FAQ only on the home page', () => {
-  const RECIPES = readdirSync('src/content/recipes')
-    .filter((file) => file.endsWith('.md'))
-    .map((file) => file.replace(/\.md$/, ''));
+  const RECIPES = builtRecipeIds(); // round 6: only recipes in the build (no BR-08)
 
   test('no recipe has an FAQ of its own', ({}, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
@@ -484,8 +483,6 @@ test.describe('11. recipe subtitles', () => {
       'Viel Wasser, gutes Olivenöl und Meersalz. Außen knusprig, innen luftig mit großen Poren.',
     'br-07-ciabatta':
       'Dünne, splittrige Kruste und eine offene, glänzende Krume. Zum Belegen oder einfach mit Olivenöl.',
-    'br-08-baguette':
-      'Französisches T65, lange geführt. Goldene Kruste mit aufgesprungenen Schnitten, innen weich und aromatisch.',
   };
 
   for (const [id, subtitle] of Object.entries(SUBTITLES)) {
@@ -528,9 +525,7 @@ test.describe('12. meta descriptions', () => {
 });
 
 test.describe('13. starter tag in the Stückliste', () => {
-  const RECIPES = readdirSync('src/content/recipes')
-    .filter((file) => file.endsWith('.md'))
-    .map((file) => file.replace(/\.md$/, ''));
+  const RECIPES = builtRecipeIds(); // round 6: only recipes in the build (no BR-08)
 
   test('every recipe: the starter row links to /starter/', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'runs once');

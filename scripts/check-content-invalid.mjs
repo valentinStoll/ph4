@@ -35,12 +35,6 @@ const CASES = [
     replace: '',
     expect: 'published',
   },
-  {
-    name: 'published recipe without photos (B-074)',
-    find: /^photos: .*$/m,
-    replace: '',
-    expect: 'needs photos',
-  },
 ];
 
 function runCase({ name, find, replace, expect }) {

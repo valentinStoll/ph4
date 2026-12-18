@@ -1,6 +1,6 @@
 // Recipe source files for scripts and tests: which recipes the build is
 // expected to contain. Mirrors getVisibleRecipes() (src/lib/recipes.ts):
-// unpublished recipes are built unless PH4_ONLY_PUBLISHED=1.
+// unpublished recipes are built only with PH4_SHOW_UNPUBLISHED=1.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PROJECT_ROOT } from './serve-dist.mjs';
@@ -8,7 +8,7 @@ import { PROJECT_ROOT } from './serve-dist.mjs';
 export const RECIPES_DIR = join(PROJECT_ROOT, 'src/content/recipes');
 
 /** True when the build under test includes unpublished recipes. */
-export const DRAFTS_BUILD = process.env.PH4_ONLY_PUBLISHED !== '1';
+export const DRAFTS_BUILD = process.env.PH4_SHOW_UNPUBLISHED === '1';
 
 /** All recipe files: `{ id, source, published }` (id = file name = URL slug). */
 export function readRecipeSources() {

@@ -3,10 +3,10 @@ import { join, relative } from 'node:path';
 import { test, expect } from '@playwright/test';
 import { DRAFTS_BUILD, readRecipeSources } from '../scripts/recipe-sources.mjs';
 
-// B-074: unpublished recipes must not appear anywhere in the production build,
-// when PH4_ONLY_PUBLISHED=1, and every published recipe has a consistent
-// overnight and same-day plan. File-system checks only (no browser). The dist
-// check is skipped for the default build, which includes unpublished recipes.
+// B-074 / round 6 block 29: unpublished recipes (BR-08) must not appear anywhere
+// in the build, and every published recipe has a consistent overnight and
+// same-day plan. File-system checks only (no browser). The dist check is
+// skipped for a preview build with PH4_SHOW_UNPUBLISHED=1.
 
 const DIST = 'dist';
 const recipes = readRecipeSources();
@@ -44,8 +44,10 @@ test.describe('unpublished recipes stay out of the production build', () => {
       // Routes, PDFs, previews and OG images carry the slug in their path.
       const byPath = files.filter((file) => relative(DIST, file).includes(recipe.id));
       expect(byPath).toEqual([]);
-      // HTML, sitemap, robots, scripts and styles: slug, code and title.
-      const needles = [recipe.id, code, title];
+      // HTML, sitemap, robots, scripts and styles: slug, code and the title as
+      // a link or heading text (the flour list may still name the bread, e.g.
+      // "Baguette, Landbrot" as a use of T65).
+      const needles = [recipe.id, code, `>${title}<`];
       const hits = files
         .filter((file) => TEXT_FILE.test(file))
         .flatMap((file) => {
@@ -57,6 +59,43 @@ test.describe('unpublished recipes stay out of the production build', () => {
       expect(hits).toEqual([]);
     });
   }
+});
+
+// Round 6 (urgent fix): the build has exactly the pages of BR-01 to BR-07, the
+// home page lists and the nav links all seven, BR-08 Baguette is not built.
+const ONLINE_RECIPES = [
+  'br-01-weizenbrot',
+  'br-02-vollkornbrot',
+  'br-03-roggenmischbrot',
+  'br-04-saatenbrot',
+  'br-05-sauerteig-toast',
+  'br-06-focaccia',
+  'br-07-ciabatta',
+];
+
+test.describe('BR-01 to BR-07 are online, BR-08 is not', () => {
+  test.skip(DRAFTS_BUILD, 'preview build includes unpublished recipes on purpose');
+  test.skip(!existsSync(DIST), 'dist/ missing, run npm run build first');
+
+  test('dist has exactly the seven recipe pages', () => {
+    const pages = readdirSync(join(DIST, 'rezepte'))
+      .filter((name) => existsSync(join(DIST, 'rezepte', name, 'index.html')))
+      .sort();
+    expect(pages).toEqual(ONLINE_RECIPES);
+    expect(existsSync(join(DIST, 'rezepte', 'br-08-baguette'))).toBe(false);
+  });
+
+  test('home list and nav link every online recipe, none links BR-08', () => {
+    const home = readFileSync(join(DIST, 'index.html'), 'utf8');
+    const rows = home.match(/class="recipe-row"/g) ?? [];
+    expect(rows).toHaveLength(ONLINE_RECIPES.length);
+    for (const id of ONLINE_RECIPES) {
+      // Home row and the nav panel template (plus the no-JS nav list).
+      const links = home.match(new RegExp(`href="[^"]*/rezepte/${id}/"`, 'g')) ?? [];
+      expect(links.length, id).toBeGreaterThanOrEqual(3);
+    }
+    expect(home).not.toContain('br-08-baguette');
+  });
 });
 
 const FRIDGE_TEXT = /kühlschrank|\bkühlen\b|gefrierfach/i;
@@ -89,17 +128,25 @@ test.describe('published recipes have both plans', () => {
       expect(tagStepTexts.filter((text) => FRIDGE_TEXT.test(text))).toEqual([]);
       // Both plans share the recipe's variants (one ingredient list per variant).
       expect(recipe.source.match(/^variants:/gm)).toHaveLength(1);
-      // Photos are required for a published recipe.
-      expect(recipe.source).toMatch(
-        /^photos: \{ loaf: \/photos\/[\w.-]+, crumb: \/photos\/[\w.-]+ \}$/m,
-      );
     });
   }
 
-  test('every recipe is flagged draft and published', () => {
+  test('every recipe is flagged published, BR-01 to BR-07 without a draft flag', () => {
     for (const recipe of recipes) {
-      expect(recipe.source, recipe.id).toMatch(/^draft: (true|false)$/m);
       expect(recipe.source, recipe.id).toMatch(/^published: (true|false)$/m);
     }
+    expect(published.map((recipe) => field(recipe.source, 'code'))).toEqual([
+      'BR-01',
+      'BR-02',
+      'BR-03',
+      'BR-04',
+      'BR-05',
+      'BR-06',
+      'BR-07',
+    ]);
+    for (const recipe of published) {
+      expect(recipe.source, recipe.id).not.toMatch(/^draft:/m);
+    }
+    expect(unpublished.map((recipe) => recipe.id)).toEqual(['br-08-baguette']);
   });
 });

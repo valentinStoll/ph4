@@ -71,6 +71,5 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
         - { at: 8.5, text: "in die form", row: 1, align: left }
         - { at: 9.25, text: "dellen, ab in den ofen", row: 0, align: right }
 bakeTimeHint: false  # loaf hint does not fit tin/tray bakes, TODO(valentin): eigene werte
-draft: true
-published: false
+published: true
 ---

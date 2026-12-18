@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1517 Texte**, davon **344 fertig**, **1146 Entwurf**, **27 TODO(valentin)**.
+Stand: 2026-12-18. Gesamt: **1370 Texte**, davon **321 fertig**, **1025 Entwurf**, **24 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -99,7 +99,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-179 Texte: 67 fertig, 110 Entwurf, 2 TODO(valentin).
+173 Texte: 62 fertig, 109 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -129,20 +129,14 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Starter · Knopf (der einzige auf der Startseite) · index.astro | So füttere ich ihn | fertig |
 | Rezepte · Überschrift · index.astro | Rezepte | fertig |
 | Über pH4 · Überschrift · index.astro | Über pH4 | fertig |
-| Rezepte · Zähler · index.astro | 8 brote | fertig |
+| Rezepte · Zähler · index.astro | 7 brote | fertig |
 | Rezepte · Zeile BR-01 (Code / Name / Plan / Dauer) · br-01-weizenbrot.md › code, title, plans[0].label, plans[0].duration | BR-01 / Weizenbrot / Über Nacht / ca. 24 h | Entwurf |
 | Rezepte · Zeile BR-02 (Code / Name / Plan / Dauer) · br-02-vollkornbrot.md › code, title, plans[0].label, plans[0].duration | BR-02 / Vollkornbrot / Über Nacht / ca. 23 h | Entwurf |
 | Rezepte · Zeile BR-03 (Code / Name / Plan / Dauer) · br-03-roggenmischbrot.md › code, title, plans[0].label, plans[0].duration | BR-03 / Roggenmischbrot / Über Nacht / ca. 23 h | Entwurf |
-| Rezepte · Zeile BR-03 · Marke · DraftTag.astro | entwurf | fertig |
 | Rezepte · Zeile BR-04 (Code / Name / Plan / Dauer) · br-04-saatenbrot.md › code, title, plans[0].label, plans[0].duration | BR-04 / Saatenbrot / Über Nacht / ca. 25 h | Entwurf |
-| Rezepte · Zeile BR-04 · Marke · DraftTag.astro | entwurf | fertig |
 | Rezepte · Zeile BR-05 (Code / Name / Plan / Dauer) · br-05-sauerteig-toast.md › code, title, plans[0].label, plans[0].duration | BR-05 / Sauerteig-Toast / An einem Tag / ca. 12 h | Entwurf |
 | Rezepte · Zeile BR-06 (Code / Name / Plan / Dauer) · br-06-focaccia.md › code, title, plans[0].label, plans[0].duration | BR-06 / Focaccia / Über Nacht / ca. 24 h | Entwurf |
-| Rezepte · Zeile BR-06 · Marke · DraftTag.astro | entwurf | fertig |
 | Rezepte · Zeile BR-07 (Code / Name / Plan / Dauer) · br-07-ciabatta.md › code, title, plans[0].label, plans[0].duration | BR-07 / Ciabatta / Über Nacht / ca. 27 h | Entwurf |
-| Rezepte · Zeile BR-07 · Marke · DraftTag.astro | entwurf | fertig |
-| Rezepte · Zeile BR-08 (Code / Name / Plan / Dauer) · br-08-baguette.md › code, title, plans[0].label, plans[0].duration | BR-08 / Baguette / Über Nacht / ca. 26 h | Entwurf |
-| Rezepte · Zeile BR-08 · Marke · DraftTag.astro | entwurf | fertig |
 | Mehl-Übersicht · Überschrift · FlourOverview.astro | Welches Mehl ergibt welches Brot? | fertig |
 | Mehl-Übersicht · Spaltenköpfe · FlourOverview.astro | variante / mehl / im vergleich zur basis | fertig |
 | Mehl-Übersicht · BR-01 „Pain de Campagne“ (Geschmack, gekürzt aus rezept-varianten.md) · br-01-weizenbrot.md › variants[0].taste | basis | fertig |
@@ -632,7 +626,7 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
 ## BR-03 Roggenmischbrot
 
-Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-03-roggenmischbrot.md.
+Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 
 130 Texte: 19 fertig, 109 Entwurf, 2 TODO(valentin).
 
@@ -771,7 +765,7 @@ Seite /rezepte/br-03-roggenmischbrot/ (noch nicht veröffentlicht, Marke „entw
 
 ## BR-04 Saatenbrot
 
-Seite /rezepte/br-04-saatenbrot/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-04-saatenbrot.md.
+Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 
 132 Texte: 17 fertig, 113 Entwurf, 2 TODO(valentin).
 
@@ -1058,7 +1052,7 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
 ## BR-06 Focaccia
 
-Seite /rezepte/br-06-focaccia/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-06-focaccia.md.
+Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 
 94 Texte: 16 fertig, 78 Entwurf, 0 TODO(valentin).
 
@@ -1161,7 +1155,7 @@ Seite /rezepte/br-06-focaccia/ (noch nicht veröffentlicht, Marke „entwurf“)
 
 ## BR-07 Ciabatta
 
-Seite /rezepte/br-07-ciabatta/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-07-ciabatta.md.
+Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 
 113 Texte: 16 fertig, 95 Entwurf, 2 TODO(valentin).
 
@@ -1281,136 +1275,11 @@ Seite /rezepte/br-07-ciabatta/ (noch nicht veröffentlicht, Marke „entwurf“)
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Ciabatta | fertig |
 | Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
 
-## BR-08 Baguette
-
-Seite /rezepte/br-08-baguette/ (noch nicht veröffentlicht, Marke „entwurf“). Quelle: br-08-baguette.md.
-
-116 Texte: 16 fertig, 98 Entwurf, 2 TODO(valentin).
-
-| Ort/Feld | Aktueller Text | Status |
-| --- | --- | --- |
-| Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro | Baguette · pH4 | fertig |
-| Suchmaschinen und Link-Vorschau · Beschreibung · br-08-baguette.md › subtitle | Französisches T65, lange geführt. Goldene Kruste mit aufgesprungenen Schnitten, innen weich und aromatisch. | Entwurf |
-| Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro | BR-08 / Baguette / BR-08 · über nacht · ca. 26 h | fertig |
-| Hero · Code · br-08-baguette.md › code | BR-08 | fertig |
-| Hero · Titel (auch Navigation, Rezeptliste, Schriftfeld) · br-08-baguette.md › title | Baguette | fertig |
-| Hero · Untertitel · br-08-baguette.md › subtitle | Französisches T65, lange geführt. Goldene Kruste mit aufgesprungenen Schnitten, innen weich und aromatisch. | Entwurf |
-| Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-08-baguette.md › plans.nacht.duration | ca. 26 h | Entwurf |
-| Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-08-baguette.md › plans.tag.duration | ca. 10 h | Entwurf |
-| Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · Maßlinie · br-08-baguette.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Baguette, TODO(valentin): maße | TODO(valentin) |
-| Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-08-baguette.md › variants[0].label | Standard | Entwurf |
-| Umschalter plan · Option 1 · br-08-baguette.md › plans.nacht.label | Über Nacht | fertig |
-| Umschalter plan · Option 2 · br-08-baguette.md › plans.tag.label | An einem Tag | fertig |
-| Stückliste · Kopf rechts (Ertrag) · br-08-baguette.md › loaf.yieldLabel | 3 baguettes | Entwurf |
-| Stückliste · Pos. 01 (Menge / Zutat) · br-08-baguette.md › variants[0].ingredients[0] | 500 g / Weizenmehl T65 | Entwurf |
-| Stückliste · Pos. 02 (Menge / Zutat) · br-08-baguette.md › variants[0].ingredients[1] | 320 g / Wasser | Entwurf |
-| Stückliste · Pos. 03 (Menge / Zutat) · br-08-baguette.md › variants[0].ingredients[2] | 20 g / Wasser (mit dem Salz) | Entwurf |
-| Stückliste · Pos. 04 (Menge / Zutat) · br-08-baguette.md › variants[0].ingredients[3] | 100 g / Starter | Entwurf |
-| Stückliste · Pos. 05 (Menge / Zutat) · br-08-baguette.md › variants[0].ingredients[4] | 10 g / Salz | Entwurf |
-| Stückliste · Fußzeile (Gärkorb/Form) · br-08-baguette.md › loaf.basket | bemehltes geschirrtuch | Entwurf |
-| Schriftfeld · plan, nur Desktop („Über Nacht“) · br-08-baguette.md › plans.nacht.label | Über Nacht | fertig |
-| Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-08-baguette.md › plans.nacht.duration | ca. 26 h | Entwurf |
-| Schriftfeld · plan, nur Desktop („An einem Tag“) · br-08-baguette.md › plans.tag.label | An einem Tag | fertig |
-| Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-08-baguette.md › plans.tag.duration | ca. 10 h | Entwurf |
-| Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
-| Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume · Baguette | fertig |
-| Arbeitsplan „Über Nacht“ · Phase ab 010 · br-08-baguette.md › plans.nacht.steps[0].phase | Vorabend | Entwurf |
-| Arbeitsplan „Über Nacht“ · 010 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[0].text | Starter aus dem Kühlschrank nehmen und füttern. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 010 · Dauer · br-08-baguette.md › plans.nacht.steps[0].duration | 5 min | Entwurf |
-| Arbeitsplan „Über Nacht“ · Phase ab 020 · br-08-baguette.md › plans.nacht.steps[1].phase | Morgens | Entwurf |
-| Arbeitsplan „Über Nacht“ · 020 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[1].text | Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 020 · Dauer · br-08-baguette.md › plans.nacht.steps[1].duration | 3–6 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 030 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[2].text | Mehl mit 320 g Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 030 · Dauer · br-08-baguette.md › plans.nacht.steps[2].duration | 45 min | Entwurf |
-| Arbeitsplan „Über Nacht“ · 030 · Randnotiz · br-08-baguette.md › plans.nacht.steps[2].note | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 040 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[3].text | Starter einarbeiten und 30 min ruhen lassen. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 040 · Dauer · br-08-baguette.md › plans.nacht.steps[3].duration | 30 min | Entwurf |
-| Arbeitsplan „Über Nacht“ · 050 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[4].text | Salz mit den restlichen 20 g Wasser einarbeiten und 30 min ruhen lassen. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 050 · Dauer · br-08-baguette.md › plans.nacht.steps[4].duration | 30 min | Entwurf |
-| Arbeitsplan „Über Nacht“ · 050 · Randnotiz · br-08-baguette.md › plans.nacht.steps[4].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
-| Arbeitsplan „Über Nacht“ · Phase ab 060 · br-08-baguette.md › plans.nacht.steps[5].phase | Mittags | Entwurf |
-| Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[5].text | 3 Runden Dehnen und Falten im Abstand von 30 min. Die Stockgare läuft hier nur bis etwa +40 % Volumen. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 060 · Dauer · br-08-baguette.md › plans.nacht.steps[5].duration | ca. 2 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[6].text | Den Teig in einer Dose in den Kühlschrank stellen. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 070 · Dauer · br-08-baguette.md › plans.nacht.steps[6].duration | 12–16 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · Phase ab 080 · br-08-baguette.md › plans.nacht.steps[7].phase | Tag 2 | Entwurf |
-| Arbeitsplan „Über Nacht“ · 080 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[7].text | Den kalten Teig in 3 Stücke teilen, locker zu Rechtecken vorformen und 30 min ruhen lassen. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 080 · Dauer · br-08-baguette.md › plans.nacht.steps[7].duration | 30 min | Entwurf |
-| Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[8].text | Jedes Stück zu einem Rechteck von etwa 20 cm flach drücken. Das obere Drittel zur Mitte falten und andrücken, dann das untere Drittel darüber legen und andrücken. Längs zuklappen und die Naht mit dem Handballen fest verschließen. Dann von der Mitte nach außen rollen und zu den Enden hin mehr Druck geben, in 2–3 Durchgängen bis auf etwa 35 cm. Mit der Naht nach oben ins bemehlte Tuch legen, mit einer Falte im Tuch zwischen den Teiglingen. Dann im Tuch gehen lassen (Stückgare). Kalter Teig braucht länger. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 090 · Dauer · br-08-baguette.md › plans.nacht.steps[8].duration | 1–1,5 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 090 · Randnotiz · br-08-baguette.md › plans.nacht.steps[8].note | naht richtig fest verschließen. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 100 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[9].text | Die Baguettes auf Backpapier rollen und mit 3–4 Schnitten fast längs einschneiden. Die Klinge liegt dabei flach, etwa 20°, und jeder Schnitt überlappt den nächsten ein wenig. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 110 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[10].text | Den Ofen mit einem Blech und einem leeren Blech am Boden auf 250 °C vorheizen, am besten schon während der Stückgare. Die Baguettes aufs heiße Blech ziehen und eine Tasse heißes Wasser aufs untere Blech gießen. 10 min mit Dampf backen, dann das untere Blech herausnehmen und bei 230 °C etwa 12 min fertig backen. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 110 · Dauer · br-08-baguette.md › plans.nacht.steps[10].duration | ca. 22 min | Entwurf |
-| Arbeitsplan „Über Nacht“ · 120 · Arbeitsgang · br-08-baguette.md › plans.nacht.steps[11].text | 20 min auskühlen lassen. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 120 · Dauer · br-08-baguette.md › plans.nacht.steps[11].duration | 20 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · Phase ab 010 · br-08-baguette.md › plans.tag.steps[0].phase | Morgens | Entwurf |
-| Arbeitsplan „An einem Tag“ · 010 · Arbeitsgang · br-08-baguette.md › plans.tag.steps[0].text | Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 010 · Dauer · br-08-baguette.md › plans.tag.steps[0].duration | 3–6 h | Entwurf |
-| Arbeitsplan „An einem Tag“ · 020 · Arbeitsgang · br-08-baguette.md › plans.tag.steps[1].text | Mehl mit 320 g Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 020 · Dauer · br-08-baguette.md › plans.tag.steps[1].duration | 45 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 020 · Randnotiz · br-08-baguette.md › plans.tag.steps[1].note | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 030 · Arbeitsgang · br-08-baguette.md › plans.tag.steps[2].text | Starter einarbeiten und 30 min ruhen lassen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 030 · Dauer · br-08-baguette.md › plans.tag.steps[2].duration | 30 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 040 · Arbeitsgang · br-08-baguette.md › plans.tag.steps[3].text | Salz mit den restlichen 20 g Wasser einarbeiten und 30 min ruhen lassen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 040 · Dauer · br-08-baguette.md › plans.tag.steps[3].duration | 30 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 040 · Randnotiz · br-08-baguette.md › plans.tag.steps[3].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
-| Arbeitsplan „An einem Tag“ · Phase ab 050 · br-08-baguette.md › plans.tag.steps[4].phase | Mittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-08-baguette.md › plans.tag.steps[4].text | Stockgare warm mit 3 Runden Dehnen und Falten im Abstand von 30 min, bis der Teig etwa +50–60 % Volumen hat. Ab dem Starter gerechnet sind das etwa 4 h. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Dauer · br-08-baguette.md › plans.tag.steps[4].duration | ca. 3 h | Entwurf |
-| Arbeitsplan „An einem Tag“ · Phase ab 060 · br-08-baguette.md › plans.tag.steps[5].phase | Nachmittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-08-baguette.md › plans.tag.steps[5].text | Den Teig in 3 Stücke teilen, locker zu Rechtecken vorformen und 20 min ruhen lassen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Dauer · br-08-baguette.md › plans.tag.steps[5].duration | 20 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-08-baguette.md › plans.tag.steps[6].text | Jedes Stück zu einem Rechteck von etwa 20 cm flach drücken. Das obere Drittel zur Mitte falten und andrücken, dann das untere Drittel darüber legen und andrücken. Längs zuklappen und die Naht mit dem Handballen fest verschließen. Dann von der Mitte nach außen rollen und zu den Enden hin mehr Druck geben, in 2–3 Durchgängen bis auf etwa 35 cm. Mit der Naht nach oben ins bemehlte Tuch legen, mit einer Falte im Tuch zwischen den Teiglingen. Dann im Tuch gehen lassen (Stückgare). | Entwurf |
-| Arbeitsplan „An einem Tag“ · 070 · Dauer · br-08-baguette.md › plans.tag.steps[6].duration | 45–60 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 070 · Randnotiz · br-08-baguette.md › plans.tag.steps[6].note | naht richtig fest verschließen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 080 · Arbeitsgang · br-08-baguette.md › plans.tag.steps[7].text | Die Baguettes auf Backpapier rollen und mit 3–4 Schnitten fast längs einschneiden. Die Klinge liegt dabei flach, etwa 20°, und jeder Schnitt überlappt den nächsten ein wenig. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 090 · Arbeitsgang · br-08-baguette.md › plans.tag.steps[8].text | Den Ofen mit einem Blech und einem leeren Blech am Boden auf 250 °C vorheizen, am besten schon während der Stückgare. Die Baguettes aufs heiße Blech ziehen und eine Tasse heißes Wasser aufs untere Blech gießen. 10 min mit Dampf backen, dann das untere Blech herausnehmen und bei 230 °C etwa 12 min fertig backen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 090 · Dauer · br-08-baguette.md › plans.tag.steps[8].duration | ca. 22 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 100 · Arbeitsgang · br-08-baguette.md › plans.tag.steps[9].text | 20 min auskühlen lassen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 100 · Dauer · br-08-baguette.md › plans.tag.steps[9].duration | 20 min | Entwurf |
-| Zeitplan „Über Nacht“ · Tagesnamen unter der Leiste (aus dem Start vorabend 18:00) · br-08-baguette.md › plans.nacht.schedule.start | vorabend / tag 1 / tag 2 | fertig |
-| Zeitplan „Über Nacht“ · Abschnitt 1 (Name / Dauer) · br-08-baguette.md › plans.nacht.schedule.segments[0] | starter / über nacht | Entwurf |
-| Zeitplan „Über Nacht“ · Abschnitt 2 (Name / Dauer) · br-08-baguette.md › plans.nacht.schedule.segments[1] | autolyse / 45 min | Entwurf |
-| Zeitplan „Über Nacht“ · Abschnitt 3 (Name / Dauer) · br-08-baguette.md › plans.nacht.schedule.segments[2] | stockgare / ca. 3 h | Entwurf |
-| Zeitplan „Über Nacht“ · Abschnitt 4 (Name / Dauer) · br-08-baguette.md › plans.nacht.schedule.segments[3] | kühlschrank / 12–16 h | Entwurf |
-| Zeitplan „Über Nacht“ · Abschnitt 5 (Name / Dauer) · br-08-baguette.md › plans.nacht.schedule.segments[4] | vorformen / 30 min | Entwurf |
-| Zeitplan „Über Nacht“ · Abschnitt 6 (Name / Dauer) · br-08-baguette.md › plans.nacht.schedule.segments[5] | stückgare / 1–1,5 h | Entwurf |
-| Zeitplan „Über Nacht“ · Abschnitt 7 (Name / Dauer) · br-08-baguette.md › plans.nacht.schedule.segments[6] | ofen / ca. 22 min | Entwurf |
-| Zeitplan „Über Nacht“ · Abschnitt 8 (Name / Dauer) · br-08-baguette.md › plans.nacht.schedule.segments[7] | auskühlen / 20 min | Entwurf |
-| Zeitplan „Über Nacht“ · Handgriff 1 · br-08-baguette.md › plans.nacht.schedule.notes[0] | starter raus, füttern | Entwurf |
-| Zeitplan „Über Nacht“ · Handgriff 2 · br-08-baguette.md › plans.nacht.schedule.notes[1] | nochmal füttern | Entwurf |
-| Zeitplan „Über Nacht“ · Handgriff 3 · br-08-baguette.md › plans.nacht.schedule.notes[2] | mehl + wasser mischen | Entwurf |
-| Zeitplan „Über Nacht“ · Handgriff 4 · br-08-baguette.md › plans.nacht.schedule.notes[3] | starter + salz rein | Entwurf |
-| Zeitplan „Über Nacht“ · Handgriff 5 · br-08-baguette.md › plans.nacht.schedule.notes[4] | dehnen & falten | Entwurf |
-| Zeitplan „Über Nacht“ · Handgriff 6 · br-08-baguette.md › plans.nacht.schedule.notes[5] | in die dose, kühlschrank | Entwurf |
-| Zeitplan „Über Nacht“ · Handgriff 7 · br-08-baguette.md › plans.nacht.schedule.notes[6] | formen | Entwurf |
-| Zeitplan „Über Nacht“ · Handgriff 8 · br-08-baguette.md › plans.nacht.schedule.notes[7] | schneiden, ab in den ofen | Entwurf |
-| Zeitplan „An einem Tag“ · Tagesnamen unter der Leiste (aus dem Start tag 1 06:30) · br-08-baguette.md › plans.tag.schedule.start | tag 1 | fertig |
-| Zeitplan „An einem Tag“ · Abschnitt 1 (Name / Dauer) · br-08-baguette.md › plans.tag.schedule.segments[0] | starter / 3–6 h | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 2 (Name / Dauer) · br-08-baguette.md › plans.tag.schedule.segments[1] | autolyse / 45 min | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 3 (Name / Dauer) · br-08-baguette.md › plans.tag.schedule.segments[2] | stockgare / ca. 4 h | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 4 (Name / Dauer) · br-08-baguette.md › plans.tag.schedule.segments[3] | vorformen / 20 min | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 5 (Name / Dauer) · br-08-baguette.md › plans.tag.schedule.segments[4] | stückgare / 45–60 min | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 6 (Name / Dauer) · br-08-baguette.md › plans.tag.schedule.segments[5] | ofen / ca. 22 min | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 7 (Name / Dauer) · br-08-baguette.md › plans.tag.schedule.segments[6] | auskühlen / 20 min | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 1 · br-08-baguette.md › plans.tag.schedule.notes[0] | starter füttern | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 2 · br-08-baguette.md › plans.tag.schedule.notes[1] | mehl + wasser mischen | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 3 · br-08-baguette.md › plans.tag.schedule.notes[2] | starter + salz rein | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 4 · br-08-baguette.md › plans.tag.schedule.notes[3] | dehnen & falten | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 5 · br-08-baguette.md › plans.tag.schedule.notes[4] | teilen + formen | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 6 · br-08-baguette.md › plans.tag.schedule.notes[5] | schneiden, ab in den ofen | Entwurf |
-| PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Baguette | fertig |
-| Knopf „Was ich gelernt habe“ (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Was ich gelernt habe → | fertig |
-
 ## PDF
 
 Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind kurze Fassungen der Arbeitsgänge (pro Arbeitsgang die eigene PDF-Zeile „pdf“ im Rezept, nie abgeschnitten; alle Zutaten, Temperaturen und Handgriffe bleiben drin), dazu die Dauer. Unten ein Tipp in einer Zeile. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.
 
-210 Texte: 23 fertig, 182 Entwurf, 5 TODO(valentin).
+185 Texte: 21 fertig, 160 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1599,31 +1468,6 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 11 (aus Arbeitsgang 110) · pdf/[sheet].astro aus br-07-ciabatta.md | auskühlen · 30–40 min | Entwurf |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-07-ciabatta.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
 | BR-07 Ciabatta („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-07-ciabatta.md | – Valentin, 12/26 | fertig |
-| BR-08 Baguette („Über Nacht“, 1×) · Code / Titel · pdf/[sheet].astro aus br-08-baguette.md | BR-08 / Baguette | fertig |
-| BR-08 Baguette („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-08-baguette.md | Weizenmehl T65 / 500 g | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-08-baguette.md | Wasser / 320 g | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-08-baguette.md | Wasser (mit dem Salz) / 20 g | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-08-baguette.md | Starter / 100 g | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-08-baguette.md | Salz / 10 g | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-08-baguette.md | 3 baguettes · bemehltes geschirrtuch / über nacht · ca. 26 h | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-08-baguette.md | vorabend | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-08-baguette.md | starter raus, füttern · 5 min | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-08-baguette.md | morgens | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-08-baguette.md | starter füttern, etwas mehr ansetzen, bis verdoppelt · 3–6 h | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-08-baguette.md | mehl + 320 g wasser mischen (autolyse) · 45 min | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-08-baguette.md | starter einarbeiten, 30 min ruhen | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-08-baguette.md | salz + 20 g wasser einarbeiten, 30 min ruhen | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-08-baguette.md | mittags | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-08-baguette.md | 3× falten alle 30 min, nur bis +40 % · ca. 2 h | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-08-baguette.md | in einer dose in den kühlschrank · 12–16 h | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-08-baguette.md | tag 2 | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-08-baguette.md | kalt in 3 stücke teilen, locker vorformen, ruhen · 30 min | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-08-baguette.md | auf 20 cm flach drücken, drittel falten, längs zu, naht fest, auf 35 cm rollen, naht oben ins tuch, stückgare (kalt länger) · 1–1,5 h | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-08-baguette.md | auf backpapier rollen, 3–4 schnitte fast längs, flach (20°), überlappend | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 11 (aus Arbeitsgang 110) · pdf/[sheet].astro aus br-08-baguette.md | 250 °C mit leerem blech am boden · aufs heiße blech ziehen, heißes wasser aufs untere blech · 10 min dampf · blech raus, 230 °C, ca. 12 min | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Zeile 12 (aus Arbeitsgang 120) · pdf/[sheet].astro aus br-08-baguette.md | auskühlen · 20 min | Entwurf |
-| BR-08 Baguette („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-08-baguette.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
-| BR-08 Baguette („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-08-baguette.md | – Valentin, 12/26 | fertig |
 
 ## 404
 

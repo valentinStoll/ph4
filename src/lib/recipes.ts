@@ -32,11 +32,11 @@ export async function getSortedRecipes(): Promise<RecipeEntry[]> {
 }
 
 /**
- * Until launch, unpublished recipes (`published: false`) are shown in dev and
- * production, with an "entwurf" tag. PH4_ONLY_PUBLISHED=1 (env, at build or dev
- * start) drops them everywhere: pages, lists, nav, sitemap, PDFs, og cards.
+ * Unpublished recipes (`published: false`, round 6: only BR-08) are left out
+ * everywhere: pages, lists, nav, sitemap, PDFs, og cards. PH4_SHOW_UNPUBLISHED=1
+ * (env, at build or dev start) shows them for a preview, with an "entwurf" tag.
  */
-export const SHOW_UNPUBLISHED = process.env.PH4_ONLY_PUBLISHED !== '1';
+export const SHOW_UNPUBLISHED = process.env.PH4_SHOW_UNPUBLISHED === '1';
 
 /**
  * Recipes that are listed and routed: every page, nav, list, sitemap, PDF and

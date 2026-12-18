@@ -210,14 +210,12 @@ const recipeSchema = z
     // step. Its values are for a loaf; false for tin and tray bakes until
     // Valentin gives their values (B-103).
     bakeTimeHint: z.boolean().default(true),
-    // Texts are still a draft (placeholders / unreviewed); remove once checked.
-    draft: z.boolean(),
-    // Only published recipes are part of the production build (src/lib/recipes.ts).
+    // Texts are still a draft (placeholders / unreviewed). Round 6, block 29:
+    // removed from BR-01 to BR-07; it has no effect on the site.
+    draft: z.boolean().optional(),
+    // Only published recipes are built (src/lib/recipes.ts). Round 6, block 29:
+    // a published recipe may still lack photos ("foto folgt" frames).
     published: z.boolean(),
-  })
-  .refine((recipe) => !recipe.published || recipe.photos !== undefined, {
-    path: ['photos'],
-    message: 'a published recipe needs photos (loaf and crumb)',
   })
   .refine(
     (recipe) =>

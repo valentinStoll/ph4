@@ -113,6 +113,5 @@ plans:  # Grundablauf Laib from incoming/rezepte-sauerteig.md; preheat stays 50 
         - { at: 9.5, text: "formen", row: 1, align: left }
         - { at: 10.33, text: "ofen vorheizen", row: 2, align: left }
         - { at: 11.17, text: "einschneiden, ab in den ofen", row: 0, align: right }
-draft: true
 published: true
 ---

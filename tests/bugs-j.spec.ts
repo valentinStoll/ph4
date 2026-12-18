@@ -5,11 +5,10 @@ import { scaleStepText } from '../src/lib/scaling';
 import { MAX_TIP_CHARS, TIP_PREFIX, pickTip, sheetLineText } from '../src/lib/pdfLines';
 import { pdfSheetName } from '../src/lib/pdfAssets';
 import { SCALE_FACTORS } from '../src/lib/scaling';
+import { builtRecipeIds } from '../scripts/recipe-sources.mjs';
 
 const RECIPE_DIR = 'src/content/recipes';
-const slugs = readdirSync(RECIPE_DIR)
-  .filter((name) => name.endsWith('.md'))
-  .map((name) => name.replace(/\.md$/, ''));
+const slugs = builtRecipeIds(); // round 6: only recipes in the build (no BR-08)
 
 interface SourceStep {
   phase: string;

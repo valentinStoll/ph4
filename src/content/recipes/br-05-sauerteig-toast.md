@@ -121,6 +121,5 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
         - { at: 37.5, text: "raus aus dem kühlschrank", row: 2, align: left }
         - { at: 39, text: "deckel drauf, ab in den ofen", row: 0, align: right }
 bakeTimeHint: false  # loaf hint does not fit tin/tray bakes, TODO(valentin): eigene werte
-draft: true
 published: true
 ---

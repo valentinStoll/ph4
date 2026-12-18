@@ -58,11 +58,14 @@ const starter = fm('src/content/starter/st-00-starter.md');
 const recipeFiles = readdirSync('src/content/recipes')
   .filter((f) => f.endsWith('.md'))
   .sort();
-const recipes = recipeFiles.map((file) => ({
-  file,
-  slug: file.replace(/\.md$/, ''),
-  data: fm(join('src/content/recipes', file)),
-}));
+// Round 6, block 29: only published recipes are on the site (BR-08 is not).
+const recipes = recipeFiles
+  .map((file) => ({
+    file,
+    slug: file.replace(/\.md$/, ''),
+    data: fm(join('src/content/recipes', file)),
+  }))
+  .filter(({ data }) => data.published);
 const fmtNum = (n) => String(n).replace('.', ',');
 const pos = (i) => String(i + 1).padStart(2, '0');
 

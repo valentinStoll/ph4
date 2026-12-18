@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
+import { builtRecipeIds } from '../scripts/recipe-sources.mjs';
 
 // The raw notes are private input (CLAUDE.md): recipes may paraphrase them but
 // never copy them. Fails if any run of RUN_LENGTH words from the notes appears
@@ -52,9 +53,7 @@ test('recipes do not copy word runs from the private raw notes', () => {
 // question running on into its answer. This reads the rendered text of every
 // element (hidden plans, variants and closed answers included), one text node
 // after the other as the page reads.
-const recipeSlugs = readdirSync(RECIPES_DIR)
-  .filter((name) => name.endsWith('.md'))
-  .map((name) => name.replace(/\.md$/, ''));
+const recipeSlugs = builtRecipeIds(); // round 6: only recipes in the build (no BR-08)
 const PAGES = ['', 'starter/', ...recipeSlugs.map((slug) => `rezepte/${slug}/`)];
 
 test('rendered home, starter and recipe pages do not copy the raw notes', async ({ page }) => {

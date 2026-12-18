@@ -91,6 +91,5 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md (Grundablauf Laib), pdf line
         - { at: 10, text: "formen", row: 1, align: left }
         - { at: 11.08, text: "ofen vorheizen", row: 2, align: left }
         - { at: 11.92, text: "einschneiden, ab in den ofen", row: 0, align: right }
-draft: true
-published: false
+published: true
 ---

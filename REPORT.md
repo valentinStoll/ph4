@@ -1,6 +1,26 @@
 # pH4: Bericht für Valentin
 
-Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. Runde 5 steht direkt hier unten; die Abschnitte 1 bis 14 beschreiben den Stand vom 2026-12-16 (Impressum und Rezept-FAQ gibt es inzwischen nicht mehr).
+Stand: 2026-12-18, Branch `build/overnight`. Nichts wurde deployt oder gepusht. Runde 6 und Runde 5 stehen direkt hier unten; die Abschnitte 1 bis 14 beschreiben den Stand vom 2026-12-16 (Impressum und Rezept-FAQ gibt es inzwischen nicht mehr).
+
+## Runde 6 (Blöcke 28 bis 40)
+
+Stand: 2026-12-18. Ein Commit pro Block auf `build/overnight`, nichts deployt, nichts gepusht.
+
+### Dringender Fix: verschwundene Rezepte
+
+**Ursache.** Ob ein Rezept auf der Seite erscheint, hängt am Feld `published`. Bis Runde 5 standen BR-03, BR-04, BR-06 und BR-07 auf `published: false`. Sie waren nur sichtbar, weil der Build unveröffentlichte Rezepte standardmäßig mitgebaut hat (mit Etikett „entwurf“), solange `PH4_ONLY_PUBLISHED` nicht gesetzt war. Mit `PH4_ONLY_PUBLISHED=1` wären sie verschwunden. Das Feld `draft` hat dabei keine Rolle gespielt, es wirkt sich nirgends auf die Seite aus. In Block 29 habe ich die Logik umgedreht, damit BR-08 verschwindet: Unveröffentlichte Rezepte fehlen jetzt immer. Ein Prozess, der die neue Regel schon kannte, aber noch die alten `published: false`-Werte im Speicher hatte, blendete deshalb BR-03, 04, 06 und 07 aus. Das passt zu deinem Dev-Server, der seit dem 17.12. läuft (`npm run dev`, Port 4321). Ich kann ihn aus der Sandbox weder sehen noch neu starten. Bitte einmal beenden und `npm run dev` neu starten.
+
+**Jetzt.** BR-01 bis BR-07 stehen auf `published: true` und haben kein `draft`-Feld mehr. Nur BR-08 steht auf `published: false`. Der alte Schalter `PH4_ONLY_PUBLISHED` ist weg. Mit `PH4_SHOW_UNPUBLISHED=1` lässt sich BR-08 zur Vorschau einblenden. Ein neuer Test (`tests/published.spec.ts`, „BR-01 to BR-07 are online, BR-08 is not“) prüft im Build: genau diese sieben Rezeptseiten, Startseite und Navigation verlinken alle sieben, BR-08 fehlt überall.
+
+**Erreichbare Rezept-URLs im Build** (`npm run build`, `dist/rezepte/`):
+
+- `/rezepte/br-01-weizenbrot/`
+- `/rezepte/br-02-vollkornbrot/`
+- `/rezepte/br-03-roggenmischbrot/`
+- `/rezepte/br-04-saatenbrot/`
+- `/rezepte/br-05-sauerteig-toast/`
+- `/rezepte/br-06-focaccia/`
+- `/rezepte/br-07-ciabatta/`
 
 ## Runde 5 (Blöcke 1 bis 27)
 

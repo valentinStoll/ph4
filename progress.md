@@ -49,8 +49,11 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 ## Round 6 (Valentin's list, blocks 28–40, 2026-12-18)
 One commit per block, then REPORT.md (screenshots 1512 / 390 in .shots/final/) and stop. No new texts where none is given.
 - [x] 28. S-Fit under Heimatsmühle; FAQ "weiter oben"; Merkhilfe keeps "bald backen".
+- [x] 29. BR-01 to BR-07 published without draft flag, no "entwurf" anywhere; BR-08 off the site (data kept). Urgent fix (Valentin): recipes vanished, cause and URL list in REPORT.md; test "BR-01 to BR-07 are online, BR-08 is not".
 
 Assumptions (round 6):
+
+- Block 29: visibility depends only on `published`; `draft` had no effect on the site and is gone from BR-01 to BR-07 (optional in the schema, BR-08 keeps it). Unpublished recipes are now left out by default (BR-08 everywhere: page, home, nav, overview, sitemap, PDFs, og image); `PH4_SHOW_UNPUBLISHED=1` shows them for a preview with the "entwurf" tag. `PH4_ONLY_PUBLISHED` is gone. A published recipe may lack photos (BR-03, 04, 06, 07 show "foto folgt" frames), so the schema rule "published needs photos" is removed. The flour list still says "Baguette" as a use of T65 (Valentin's flour text, not the recipe). TEXTE.md lists only published recipes. Urgent fix: Valentin saw BR-03 and others vanish; the repo and the build were right, most likely his dev server (running since 2026-12-17) combined the new rule with the old flags. Restart `npm run dev`.
 
 - Block 28: 550 S-Fit is the last row of Heimatsmühle (after the two whole-grain flours, the order of the old list); its row text is unchanged. The brand "S-Fit" is gone.
 
