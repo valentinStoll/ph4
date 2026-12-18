@@ -36,14 +36,9 @@ const MENU: [string, [string, string, string][]][] = [
     'VOLLKORNBROT',
     [
       [
-        '1050 + Weizen- und Dinkelvollkorn',
-        'Dunkel · Weizen + Dinkel',
-        'Volles Getreidearoma mit nussiger Dinkelnote.',
-      ],
-      [
-        '1050 + Weizenvollkorn',
-        'Dunkel · Weizen',
-        'Dunkle Krume und ein kräftiger, weiziger Geschmack.',
+        'T65/T55/550 S-Fit + Weizenvollkorn',
+        'Hell · Weizen',
+        'Helle, lockere Krume. Mild und weizig.',
       ],
       [
         'T65/T55/550 S-Fit + Weizen- und Dinkelvollkorn',
@@ -51,9 +46,14 @@ const MENU: [string, [string, string, string][]][] = [
         'Helle Krume, zartere Kruste und die nussige Note vom Dinkel.',
       ],
       [
-        'T65/T55/550 S-Fit + Weizenvollkorn',
-        'Hell · Weizen',
-        'Helle, lockere Krume. Mild und weizig.',
+        '1050 + Weizenvollkorn',
+        'Dunkel · Weizen',
+        'Dunkle Krume und ein kräftiger, weiziger Geschmack.',
+      ],
+      [
+        '1050 + Weizen- und Dinkelvollkorn',
+        'Dunkel · Weizen + Dinkel',
+        'Volles Getreidearoma mit nussiger Dinkelnote.',
       ],
     ],
   ],
@@ -97,7 +97,7 @@ const MENU: [string, [string, string, string][]][] = [
 /** Normalises the non-breaking spaces glueUnits() inserts. */
 const plain = (text: string) => text.replace(/[  ]/g, ' ').trim();
 
-test.describe('41. flour overview as menu cards', () => {
+test.describe('41/44. flour overview as menu cards', () => {
   test('home order: Mehle, overview, FAQ', async ({ page }) => {
     await open(page, '');
     const order = await page
@@ -157,6 +157,36 @@ test.describe('41. flour overview as menu cards', () => {
         .poll(() => row.evaluate((el) => getComputedStyle(el).backgroundColor))
         .not.toBe(before);
     }
+  });
+
+  test('cards stacked in full width (no grid); hover radius concentric with the card', async ({
+    page,
+  }) => {
+    const overview = await openOverview(page);
+    const cards = overview.locator('[data-overview-card]');
+    const boxes = await cards.evaluateAll((nodes) =>
+      nodes.map((node) => node.getBoundingClientRect().toJSON()),
+    );
+    for (const box of boxes) {
+      expect(Math.abs(box.x - boxes[0].x)).toBeLessThanOrEqual(1);
+      expect(Math.abs(box.width - boxes[0].width)).toBeLessThanOrEqual(1);
+    }
+    for (let i = 1; i < boxes.length; i++) expect(boxes[i].y).toBeGreaterThan(boxes[i - 1].bottom);
+    const body = await overview.locator('.home-fold__body').boundingBox();
+    expect(Math.abs(boxes[0].width - body!.width)).toBeLessThanOrEqual(1);
+    const card = await cards.first().evaluate((el) => {
+      const style = getComputedStyle(el);
+      return {
+        radius: parseFloat(style.borderTopLeftRadius),
+        padding: parseFloat(style.paddingLeft),
+        border: parseFloat(style.borderLeftWidth),
+      };
+    });
+    const row = await overview
+      .locator('[data-overview-row]')
+      .first()
+      .evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
+    expect(row).toBeCloseTo(card.radius - card.padding - card.border, 1);
   });
 
   test('leader on desktop; stacked without leader on mobile', async ({ page }, testInfo) => {

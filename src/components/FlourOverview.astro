@@ -33,13 +33,20 @@ function variantFlours(recipe: Recipe, variant: RecipeVariant): string {
     .join(' + ');
 }
 
+/** Variants in the overview order (`overviewOrder`), else in file order. */
+function inOverviewOrder(recipe: Recipe): RecipeVariant[] {
+  const order = recipe.overviewOrder;
+  if (!order) return recipe.variants;
+  return [...recipe.variants].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+}
+
 const cards = recipes
   .filter((entry) => entry.data.variants.length > 1)
   .map((entry) => ({
     id: entry.id,
     href: withBase(`/rezepte/${entry.id}/`),
     title: entry.data.overviewTitle ?? entry.data.title,
-    rows: entry.data.variants.map((variant) => ({
+    rows: inOverviewOrder(entry.data).map((variant) => ({
       id: `${entry.id}-${variant.id}`,
       bread: variant.label,
       crumbPhoto: variant.crumbPhoto,
@@ -84,29 +91,36 @@ const cards = recipes
 </HomeFoldSection>
 
 <style>
+  /* Round 7, block 44: layout of incoming/referenz-mehl-brot.html, colours
+   * and type from the site tokens. Cards stacked in full width, no grid; the
+   * variants are rows inside the card. The hover area of a row is concentric
+   * with the card: row radius = card radius - card padding - card border. */
   .flour-overview__cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-s);
-    align-items: start;
+    --overview-card-radius: 20px;
+    --overview-card-padding: 8px;
+    --overview-card-border: var(--rule-thin);
+    --overview-row-radius: calc(
+      var(--overview-card-radius) - var(--overview-card-padding) - var(--overview-card-border)
+    );
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
-  /* Card: thin concrete frame on the sheet tone. */
   .flour-overview__card {
-    padding: 22px 18px 8px;
-    border: var(--rule-thin) solid var(--concrete);
-    border-radius: 16px;
+    padding: var(--overview-card-padding);
+    border: var(--overview-card-border) solid var(--concrete);
+    border-radius: var(--overview-card-radius);
     background: var(--sheet);
     color: var(--ink);
   }
 
   .flour-overview__title {
-    margin: 0 0 10px;
-    padding: 0 8px;
+    margin: 8px 12px;
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 400;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.14em;
     line-height: 1.4;
     text-transform: uppercase;
     color: var(--accent);
@@ -128,10 +142,9 @@ const cards = recipes
     list-style: none;
   }
 
-  /* One menu line; the hover area sits 8px inside the card frame. */
   .flour-overview__row {
-    padding: 12px 8px 14px;
-    border-radius: 8px;
+    padding: 10px 12px;
+    border-radius: var(--overview-row-radius);
     transition: background-color var(--dur-fast);
   }
 
@@ -141,29 +154,28 @@ const cards = recipes
 
   .flour-overview__line {
     display: flex;
-    align-items: last baseline;
+    align-items: baseline;
     gap: 10px;
     margin: 0;
-    font-size: 19px;
     line-height: 1.35;
   }
 
   .flour-overview__flours {
-    flex: 0 1 auto;
     min-width: 0;
+    font-size: 19px;
     font-weight: 500;
   }
 
   /* Dotted leader between flour and bread name. */
   .flour-overview__leader {
-    flex: 1 1 24px;
-    min-width: 24px;
+    flex: 1;
+    min-width: 20px;
     border-bottom: 2px dotted var(--concrete);
-    transform: translateY(-0.3em);
+    transform: translateY(-4px);
   }
 
   .flour-overview__bread {
-    flex: 0 0 auto;
+    font-size: 18px;
     font-weight: 500;
     color: var(--accent);
     white-space: nowrap;
@@ -175,7 +187,7 @@ const cards = recipes
   }
 
   .flour-overview__description {
-    margin: 4px 0 0;
+    margin: 2px 0 0;
     font-family: var(--font-serif);
     font-style: italic;
     font-size: 17px;
@@ -183,35 +195,24 @@ const cards = recipes
     color: var(--muted);
   }
 
-  @media (max-width: 1100px) {
-    .flour-overview__cards {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
   /* 390: flour above the bread name, no leader. */
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .flour-overview__card {
-      padding: 18px 10px 6px;
-    }
-
     .flour-overview__line {
-      flex-wrap: wrap;
-      align-items: baseline;
-      column-gap: 8px;
-      row-gap: 2px;
-      font-size: 17px;
-    }
-
-    .flour-overview__flours {
-      flex-basis: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
     }
 
     .flour-overview__leader {
       display: none;
     }
 
+    .flour-overview__flours {
+      font-size: 17px;
+    }
+
     .flour-overview__bread {
+      font-size: 17px;
       white-space: normal;
     }
 

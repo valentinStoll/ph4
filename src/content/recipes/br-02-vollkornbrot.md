@@ -7,6 +7,8 @@ loaf: { lengthCm: 28, widthCm: 19, sizePlaceholder: true, basket: "gärkorb oval
 photos: { loaf: /photos/oval.jpg, crumb: /photos/vollkornbrot-krume.jpg }
 # Round 5: four amount sets from incoming/rezept-varianten.md on a two-row
 # toggle (Basis × Vollkorn). Names are working titles (labels), easy to rename.
+# Round 7, block 44: order in "Welches Mehl ergibt welches Brot?" (Valentin's list).
+overviewOrder: [mild-weizen, mild-weizen-dinkel, herzhaft-weizen, standard]
 variantAxes:
   - id: basis
     label: basis

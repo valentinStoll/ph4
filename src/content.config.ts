@@ -187,6 +187,9 @@ const recipeSchema = z
     // Round 7, block 41: card heading in "Welches Mehl ergibt welches Brot?"
     // when it differs from the title (BR-05: "Toast").
     overviewTitle: z.string().min(1).optional(),
+    // Round 7, block 44: row order in that overview when it differs from the
+    // variant order (BR-02: Hell before Dunkel, as in Valentin's list).
+    overviewOrder: z.array(z.string().min(1)).optional(),
     subtitle: z.string().min(1),
     order: z.number().int().nonnegative(),
     // Optional "stand" date (YYYY-MM-DD); falls back to the git commit date.

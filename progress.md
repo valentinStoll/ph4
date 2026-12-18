@@ -54,12 +54,13 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 - [x] Answer 4: basket line per factor (1× "gärkorb oval 25 × 15 cm", 0,5× "kleinerer gärkorb", 1,5× "größerer gärkorb", 2× "2 gärkörbe"; tins, trays, cloths keep "bei 1×: …"); "oval 30 cm" replaced in BR-01..04 data (Stückliste, PDF), content/ placeholders and SPEC. Reference mockups untouched.
 - [x] Answers 3 and 5: no change (blue hover stays, captions stay lowercase).
 - [x] Answer 6: logo variant C (leichte Prägung, two flat drop-shadows) on the home wordmark only; off in forced colours. Other places stay open.
+- [x] 44. Overview layout as incoming/referenz-mehl-brot.html: one card per recipe, stacked full width, rows inside (flour, dotted leader, bread, camera), card radius 20px, padding 8px, row radius = 20 − 8 − 1; side-by-side screenshot with the reference.
 
 Assumptions (round 7):
 - 41: CLAUDE.md says "no rounded cards" and base.css "no border-radius"; Valentin now asks explicitly for cards with concentric radii, so his request wins. Only the overview cards and their hover rows are rounded. Card radius 16px (not given), row hover area 8px inside the card frame.
 - 41: Italic serif = Source Serif 4 italic 400, self-hosted via @fontsource (token `--font-serif`, fallback Georgia). Used only for the overview descriptions.
 - 41: Card headings are the recipe titles in uppercase; BR-05 gets `overviewTitle: Toast` for Valentin's "TOAST". The heading links to the recipe.
-- 41: Cards in two columns from 1101px, one column below. Card background = `--sheet`, frame 1px `--concrete`, hover background ink at 5 %.
+- 41/44: Card background = `--sheet`, frame 1px `--concrete` (reference .5px), hover background ink at 5 %. Block 44: cards stacked in the full content width (Valentin: "in voller Breite"; the reference caps its section at 760px, not taken over). Type sizes stay at the site's readable scale (flour 19px, bread 18px, description 17px; reference 15/14/14). BR-02 rows in Valentin's list order via `overviewOrder`.
 - 41: The crumb-photo icon is now the camera icon of the mill video (Valentin: "Kamera-Icon"); its popup opens to the left of the icon in the cards.
 - 41: "T65/T55/550 S-Fit" is also used in the Stückliste ingredient names and the toggle flour lines ("immer"); the variant notes (Valentin's texts) are unchanged.
 
