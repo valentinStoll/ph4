@@ -520,7 +520,7 @@ starter.sections.forEach((section, i) => {
   );
   if (section.note) {
     row(
-      `Hauptteil · Abschnitt ${i + 1} · Randnotiz${section.note.target ? ` (Pfeil auf „${section.note.target}“)` : ''} · st-00-starter.md › sections[${i}].note`,
+      `Hauptteil · Abschnitt ${i + 1} · Randnotiz (Pfeil auf die Mitte des Absatzes) · st-00-starter.md › sections[${i}].note`,
       section.note.text,
       F,
     );

@@ -25,18 +25,6 @@ import { META_DESCRIPTIONS } from '../content/site';
 
 const starter = (await getStarter()).data;
 
-const escapeHtml = (text: string) =>
-  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-/** Wraps the first occurrence of `target` as the anchor of the section's note arrow. */
-function markNoteTarget(paragraph: string, target?: string) {
-  const html = escapeHtml(paragraph);
-  if (!target || !paragraph.includes(target)) return html;
-  return html.replace(
-    escapeHtml(target),
-    `<span class="starter-work__target" data-starter-note-target>${escapeHtml(target)}</span>`,
-  );
-}
 const recipesHref = withBase('/#rezepte');
 ---
 
@@ -90,7 +78,7 @@ const recipesHref = withBase('/#rezepte');
         <SectionHeading id="fuettern">So füttere ich ihn</SectionHeading>
         <!-- TODO(valentin): add concrete feeding steps; the sections are drafts. -->
         <div class="starter-work__sections">
-          {starter.sections.map((section) => (
+          {starter.sections.map((section, index) => (
             <section
               class:list={['starter-work__section', section.note && 'starter-work__section--note']}
               data-starter-section
@@ -98,32 +86,31 @@ const recipesHref = withBase('/#rezepte');
               <h3 class="starter-work__subheading">{section.heading}</h3>
               <div class="starter-work__text" data-starter-text>
                 {section.body.map((paragraph) => (
-                  <p set:html={markNoteTarget(stripDraftMarker(paragraph), section.note?.target)} />
+                  <p>{stripDraftMarker(paragraph)}</p>
                 ))}
-                {section.note?.target && (
-                  <MarginNote
-                    anchored
-                    arrowDirection="down-left"
-                    arrowSize={[90, 70]}
-                    maxWidth="30em"
-                    size={14}
-                    rotate={-2}
-                    class="starter-work__note starter-work__note--anchored"
-                  >
-                    {section.note.text}
-                  </MarginNote>
-                )}
               </div>
+              {/* Round 5, block 25: beside the text (desktop), the arrow points
+                  left at the middle of the paragraph; under it (mobile), the
+                  arrow points up at its middle. One of the two is displayed. */}
               {section.note && (
                 <MarginNote
-                  arrowDirection="up-left"
-                  arrowWidth={34}
+                  arrowDirection="left"
+                  arrowWidth={index % 2 ? 40 : 34}
                   size={14}
-                  rotate={-2}
-                  class:list={[
-                    'starter-work__note',
-                    section.note.target && 'starter-work__note--fallback',
-                  ]}
+                  rotate={index % 2 ? -2.6 : -1.8}
+                  class="starter-work__note starter-work__note--side"
+                >
+                  {section.note.text}
+                </MarginNote>
+              )}
+              {section.note && (
+                <MarginNote
+                  arrowDirection="up"
+                  arrowWidth={index % 2 ? 30 : 27}
+                  tipAt={index % 2 ? '46%' : '54%'}
+                  size={14}
+                  rotate={index % 2 ? -2 : -2.8}
+                  class="starter-work__note starter-work__note--below"
                 >
                   {section.note.text}
                 </MarginNote>
@@ -157,46 +144,6 @@ const recipesHref = withBase('/#rezepte');
     </div>
   </div>
 </BaseLayout>
-
-<script>
-  import { MOBILE_QUERY, onEachPageLoad } from '../lib/pageInit';
-
-  // Places a section's anchored note so its arrow tip sits on the target word
-  // and its text starts right of the paragraph (desktop only; mobile keeps the
-  // static note under the text).
-  const GAP = 20;
-
-  function anchorNote(section: HTMLElement): (() => void) | undefined {
-    const text = section.querySelector<HTMLElement>('[data-starter-text]');
-    const target = section.querySelector<HTMLElement>('[data-starter-note-target]');
-    const note = section.querySelector<HTMLElement>('.starter-work__note--anchored');
-    if (!text || !target || !note) return;
-    const place = () => {
-      if (window.matchMedia(MOBILE_QUERY).matches) {
-        delete section.dataset.noteAnchored;
-        return;
-      }
-      const box = text.getBoundingClientRect();
-      const word = target.getBoundingClientRect();
-      const paragraph = target.closest('p')!.getBoundingClientRect();
-      const x = word.left + word.width / 2 - box.left;
-      const y = word.top + 2 - box.top;
-      const tipX = word.left + word.width / 2;
-      const arrowWidth = Math.max(40, Math.max(box.right, paragraph.right) + GAP - tipX);
-      note.style.setProperty('--anchor-x', `${x}px`);
-      note.style.setProperty('--anchor-y', `${y}px`);
-      note.style.setProperty('--note-arrow-w', `${arrowWidth}px`);
-      section.dataset.noteAnchored = '';
-    };
-    place();
-    const observer = new ResizeObserver(place);
-    observer.observe(text);
-    document.fonts?.ready.then(place);
-    return () => observer.disconnect();
-  }
-
-  onEachPageLoad('.starter-work__section--note', anchorNote);
-</script>
 
 <style>
   /* Hero sizes are the --hero-* tokens; the starter keeps the jar's top above
@@ -262,37 +209,15 @@ const recipesHref = withBase('/#rezepte');
     grid-column: 1 / -1;
   }
 
-  .starter-work__text {
-    position: relative;
+  /* Side note: vertically centred on the paragraph, so the left arrow's tip
+   * points at its middle, a few px right of the text column (round 5, block 25). */
+  .starter-work__section :global(.starter-work__note--side) {
+    align-self: center;
+    margin-left: -14px;
   }
 
-  /* Static note: arrow tip at the paragraph's top right. */
-  .starter-work__section :global(.starter-work__note) {
-    margin: 4px 0 0 -26px;
-  }
-
-  /* The anchored note (arrow at the target word) is placed by the script;
-   * until then (and without JS) the static fallback note shows. */
-  .starter-work__text :global(.starter-work__note--anchored) {
+  .starter-work__section :global(.starter-work__note--below) {
     display: none;
-  }
-
-  .starter-work__section[data-note-anchored] :global(.starter-work__note--anchored) {
-    display: flex;
-  }
-
-  .starter-work__section[data-note-anchored] :global(.starter-work__note--fallback) {
-    display: none;
-  }
-
-  .starter-work__section :global(.starter-work__note--anchored .margin-note__arrow) {
-    width: var(--note-arrow-w, 90px);
-  }
-
-  /* The note's text starts right of the paragraph, as wide as the note column. */
-  .starter-work__text :global(.starter-work__note--anchored) {
-    width: calc(var(--note-arrow-w, 90px) + 6px + 14em);
-    max-width: none;
   }
 
   .starter-work :global(.starter-work__guide) {
@@ -319,13 +244,15 @@ const recipesHref = withBase('/#rezepte');
       display: block;
     }
 
-    .starter-work__section :global(.starter-work__note) {
-      margin: 10px 0 0 12px;
+    .starter-work__section :global(.starter-work__note--side) {
+      display: none;
     }
 
-    /* Up arrow: tip close under the text. */
-    .starter-work__section :global(.starter-work__note) {
-      margin-top: -14px;
+    /* Under the text: the up arrow's tip sits just below the paragraph. */
+    .starter-work__section :global(.starter-work__note--below) {
+      --tail-lead: 9em;
+      display: flex;
+      margin-top: 2px;
     }
 
     .starter-body {

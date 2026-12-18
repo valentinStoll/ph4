@@ -49,7 +49,9 @@ test.describe('2. starter page', () => {
     const stage = page.locator('.starter-page__jar .starter-jar__stage').nth(1);
     await expect(stage.locator('.starter-jar__time')).toHaveText('3–6 h');
     await expect(stage.locator('.starter-jar__label')).toHaveText('verdoppelt, jetzt backen');
-    await expect(stage.locator('.starter-jar__stage-note')).toHaveText('im winter eher 4–6 h');
+    await expect(stage.locator('.starter-jar__stage-note:visible')).toHaveText(
+      'im winter eher 4–6 h',
+    );
     const rows = page.locator('.starter-aside .starter-feed__row');
     await expect(rows).toHaveText([
       /Verhältnis\s*1:1:1/,
@@ -63,7 +65,6 @@ test.describe('2. starter page', () => {
       'Welches Mehl',
       'Weizen auf Roggen umstellen',
     ]);
-    await expect(page.locator('[data-starter-note-target]')).toHaveText('Roggenanteil');
     const guide = page.locator('.starter-work__guide .starter-feed__row');
     await expect(guide).toHaveCount(3);
     await expect(guide.nth(1)).toContainText('8–12 h');

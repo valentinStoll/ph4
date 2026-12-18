@@ -32,7 +32,6 @@ sections:
       - "Roggenvollkorn ist eigentlich das beste Futter für den Starter. Da ich aber nicht in allen Broten einen Roggenanteil haben will, nehme ich meistens Weizenvollkorn. Das passt für alle meine Rezepte."
     note:
       text: "Der Starter, der in deinem Teig landet, besteht ja zur Hälfte aus Mehl."
-      target: Roggenanteil
   - heading: Weizen auf Roggen umstellen
     body:
       - "Man kann den Starter auch ganz einfach umstellen. Ich füttere meinen Weizenstarter einfach ein paar Mal mit Roggenmehl. Dann ist der Weizenanteil irgendwann nur noch verschwindend gering, und ich habe einen reinen Roggenstarter."

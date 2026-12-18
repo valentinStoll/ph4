@@ -18,6 +18,11 @@
  * below its margin note, outside the note target, so the note's arrow keeps
  * pointing at the step text (B-103). Recipes with `bakeTimeHint: false` get
  * no hint.
+ *
+ * Round 5, block 25: step text and notes share a wrapper as wide as the step
+ * text; a note sits under the text and its `up` arrow points at the middle of
+ * the step text (never its start or end). Tip position, arrow size and
+ * rotation vary a little per step (`noteLook`), so the notes look drawn by hand.
  */
 import type { RecipePlan, RecipeStep } from '../lib/recipes';
 import { SITE_NOTES } from '../content/site';
@@ -41,6 +46,18 @@ interface PhaseRun {
   phase: string;
   /** Steps with their AG numbers ("010", "020", …). */
   steps: { step: RecipeStep; number: string }[];
+}
+
+/** Slight per-note variation: tip at 44–56 % of the step text, arrow 26–32 px. */
+const NOTE_LOOKS = [
+  { tipAt: '50%', arrowWidth: 28, rotate: -1.8 },
+  { tipAt: '45%', arrowWidth: 31, rotate: -2.6 },
+  { tipAt: '55%', arrowWidth: 27, rotate: -1.5 },
+  { tipAt: '47%', arrowWidth: 32, rotate: -2.2 },
+  { tipAt: '53%', arrowWidth: 29, rotate: -3 },
+];
+function noteLook(stepNumber: string, slot: number) {
+  return NOTE_LOOKS[(Number(stepNumber) / 10 + slot * 2) % NOTE_LOOKS.length];
 }
 
 /** Groups consecutive steps of the same phase (one <tbody> each). */
@@ -81,56 +98,66 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
               )}
               <td class="work-plan__number">{number}</td>
               <td class="work-plan__text">
-                <span
-                  class="work-plan__step-text"
-                  data-note-target={step.note || step.extraNote ? 'step-text' : undefined}
-                >
-                  {splitStepAmounts(stripDraftMarker(step.text)).map((part) =>
-                    'text' in part ? (
-                      glueUnits(part.text)
-                    ) : (
-                      <span
-                        class="work-plan__amount"
-                        data-amount={part.amount}
-                        data-amount-to={part.amountTo}
-                        data-dash={part.dash}
-                        data-unit={part.unit}
-                      >
-                        {formatStepAmount(part, 1)}
-                      </span>
-                    ),
-                  )}
-                </span>
-                {step.note && (
-                  <MarginNote
-                    arrowDirection="up-left"
-                    size={14}
-                    rotate={-1.5}
-                    arrowWidth={34}
-                    class="work-plan__note"
-                  >
-                    {step.note}
-                  </MarginNote>
-                )}
-                {step.extraNote && (
+                <div class="work-plan__noted">
                   <span
-                    class="work-plan__extra-note"
-                    data-note-variants={step.extraNote.variants?.join(' ')}
-                    hidden={
-                      step.extraNote.variants && !step.extraNote.variants.includes(activeVariant)
-                    }
+                    class="work-plan__step-text"
+                    data-note-target={step.note || step.extraNote ? 'step-text' : undefined}
                   >
-                    <MarginNote
-                      arrowDirection="up-left"
-                      size={14}
-                      rotate={-2.5}
-                      arrowWidth={30}
-                      class="work-plan__note"
-                    >
-                      {step.extraNote.text}
-                    </MarginNote>
+                    {splitStepAmounts(stripDraftMarker(step.text)).map((part) =>
+                      'text' in part ? (
+                        glueUnits(part.text)
+                      ) : (
+                        <span
+                          class="work-plan__amount"
+                          data-amount={part.amount}
+                          data-amount-to={part.amountTo}
+                          data-dash={part.dash}
+                          data-unit={part.unit}
+                        >
+                          {formatStepAmount(part, 1)}
+                        </span>
+                      ),
+                    )}
                   </span>
-                )}
+                  <div
+                    class:list={[
+                      'work-plan__notes',
+                      step.note && step.extraNote && 'work-plan__notes--paired',
+                    ]}
+                  >
+                    {step.note && (
+                      <MarginNote
+                        arrowDirection="up"
+                        size={14}
+                        {...noteLook(number, 0)}
+                        {...(step.extraNote ? { tipAt: '74%' } : {})}
+                        class="work-plan__note"
+                      >
+                        {step.note}
+                      </MarginNote>
+                    )}
+                    {step.extraNote && (
+                      <span
+                        class="work-plan__extra-note"
+                        data-note-variants={step.extraNote.variants?.join(' ')}
+                        hidden={
+                          step.extraNote.variants &&
+                          !step.extraNote.variants.includes(activeVariant)
+                        }
+                      >
+                        <MarginNote
+                          arrowDirection="up"
+                          size={14}
+                          {...noteLook(number, 1)}
+                          {...(step.note ? { tipAt: '26%' } : {})}
+                          class="work-plan__note"
+                        >
+                          {step.extraNote.text}
+                        </MarginNote>
+                      </span>
+                    )}
+                  </div>
+                </div>
                 {step.bake && bakeTimeHint && (
                   <span class="work-plan__hint" data-factor-hint hidden />
                 )}
@@ -222,12 +249,49 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
     display: block;
   }
 
-  /* The note comments on the step above it: the arrow tip touches the
-   * bottom-left of the step text; rotation pivots around the tip. */
+  /* Step text and its notes: as wide as the step text, so a note's tip at
+   * 50 % lands under the middle of the text (round 5, block 25). */
+  .work-plan__noted {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  /* The note comments on the step above it: the arrow tip sits just under
+   * the step text. The note does not widen the wrapper (contain), but its
+   * text keeps a readable width even under a short step. */
   .work-plan__text :global(.work-plan__note) {
-    max-width: 360px;
+    contain: inline-size;
     margin-top: 2px;
-    transform-origin: 8px 3px;
+  }
+
+  /* Two notes on one step (BR-06): side by side, each arrow at the middle
+   * part of the step text (tips at 74 % / 26 % of the two halves, so about
+   * 37 % / 63 % of the text). The text starts at the note's left edge and
+   * never runs into the neighbour. Variant-hidden extra note: the first note
+   * is alone again and points at the middle. */
+  .work-plan__notes--paired {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .work-plan__notes--paired > :global(*) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .work-plan__notes--paired :global(.work-plan__note) {
+    --tail-lead: 100%;
+    --text-overhang: 0px !important;
+  }
+
+  .work-plan__notes--paired:has(> [hidden]) :global(.work-plan__note) {
+    --tip-at: 50% !important;
+  }
+
+  /* Desktop: the note text may use the free space up to the duration column. */
+  .work-plan__text :global(.work-plan__note) {
+    --text-overhang: 3em;
   }
 
   /* Bake-time estimate for other amounts, after the bake step text and its note. */
@@ -301,6 +365,11 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
       border-top: 0;
       font-size: 10px;
       text-align: left;
+    }
+
+    /* Mobile: the text column ends at the page margin, no overhang. */
+    .work-plan__text :global(.work-plan__note) {
+      --text-overhang: 0px;
     }
 
     .work-plan__text :global(.work-plan__note .margin-note__text) {

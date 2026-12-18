@@ -11,6 +11,16 @@
  *
  * `arrowPosition="start"` draws the arrow before the text, `"end"` after it
  * (Final-Start home note: text right-aligned, arrow after it).
+ *
+ * Round 5, block 25 (arrows point at the body of the meant text, never at its
+ * start or end, and never cross anything):
+ * - `up` (viewBox 0 0 30 34): the arrow sits above the text and points up at
+ *   the text above the note. `tipAt` (CSS length or percentage of the note's
+ *   width, default 50%) is where the tip lands horizontally, so a note under a
+ *   paragraph points at its middle. The rotation pivots around the tip.
+ * - `left` (viewBox 0 0 46 34): the arrow sits before the text, vertically
+ *   centred, and points left. A note beside a block, centred on it, points at
+ *   the block's middle height.
  * The arrow is aria-hidden; the text is read normally.
  *
  * Anchored mode (`anchored`): the note is absolutely positioned so that the
@@ -22,7 +32,7 @@
  * on it). Down arrows put the tip at the bottom (text at the top), up arrows
  * at the top (text at the bottom).
  */
-type ArrowDirection = 'down-left' | 'up-left' | 'down-right' | 'up-right';
+type ArrowDirection = 'down-left' | 'up-left' | 'down-right' | 'up-right' | 'up' | 'left';
 
 interface Props {
   arrowDirection?: ArrowDirection;
@@ -36,6 +46,8 @@ interface Props {
   rotate?: number;
   /** Arrow width in px (height follows the 46:34 viewBox). */
   arrowWidth?: number;
+  /** `up` arrows: horizontal tip position in the note (length or %), default 50%. */
+  tipAt?: string;
   /** Anchored mode, see above. */
   anchored?: boolean;
   /** Anchored mode: arrow drawing box [width, height] in px. */
@@ -58,6 +70,7 @@ const {
   anchored = false,
   arrowSize = [60, 110],
   arrowHeight,
+  tipAt = '50%',
   maxWidth,
   tone = 'pencil',
   class: extraClass,
@@ -71,9 +84,38 @@ const ARROW_PATHS: Record<'down-left' | 'up-left', [shaft: string, head: string]
   'down-left': ['M44 6 C 30 2, 16 8, 6 24', 'M6 24 L 6 13 M6 24 L 16 20'],
   'up-left': ['M30 32 C 28 20, 22 12, 10 4', 'M10 4 L 21 5 M10 4 L 13 15'],
 };
+// Round 5: `up` (tip top left, tail below it) and `left` (tip left, centred).
+// Barbs are ±30° off the end tangent, like the anchored arrow.
+const SIMPLE_ARROWS: Record<
+  'up' | 'left',
+  { box: [number, number]; tip: [number, number]; paths: [string, string] }
+> = {
+  up: {
+    box: [30, 34],
+    tip: [8, 4],
+    paths: ['M24 33 C 25 22, 19 12, 8 4', 'M8 4 L 18 5 M8 4 L 12 13'],
+  },
+  left: {
+    box: [46, 34],
+    tip: [5, 16],
+    paths: ['M44 24 C 34 30, 20 10, 5 16', 'M5 16 L 15 17.4 M5 16 L 11.2 8.1'],
+  },
+};
+const simple =
+  arrowDirection === 'up' || arrowDirection === 'left' ? SIMPLE_ARROWS[arrowDirection] : null;
 const mirrored = arrowDirection.endsWith('-right');
-const [shaft, head] = ARROW_PATHS[arrowDirection.startsWith('up') ? 'up-left' : 'down-left'];
-const fixedArrowHeight = Math.round((arrowWidth * 34) / 46);
+const [shaft, head] = simple
+  ? simple.paths
+  : ARROW_PATHS[arrowDirection.startsWith('up') ? 'up-left' : 'down-left'];
+const viewBox = simple ? simple.box : [46, 34];
+const fixedArrowHeight = Math.round((arrowWidth * viewBox[1]) / viewBox[0]);
+// `up`: the arrow's left margin puts the tip at `tipAt`.
+const tipOffset = simple ? (arrowWidth * simple.tip[0]) / simple.box[0] : 0;
+const tipTop = simple ? (fixedArrowHeight * simple.tip[1]) / simple.box[1] : 0;
+const upStyle =
+  arrowDirection === 'up'
+    ? ` --tip-at: ${tipAt}; --tip-offset: ${tipOffset.toFixed(1)}px; --tip-top: ${tipTop.toFixed(1)}px;`
+    : '';
 
 /** Distance of the tip from the nearest arrow edge, in px (anchored mode). */
 const TIP_INSET = 5;
@@ -121,9 +163,11 @@ const anchoredStyle = anchored
     anchored && 'margin-note--anchored',
     anchored && (tipPointsDown ? 'margin-note--tip-down' : 'margin-note--tip-up'),
     anchored && (arrowPosition === 'start' ? 'margin-note--tip-left' : 'margin-note--tip-right'),
+    arrowDirection === 'up' && 'margin-note--arrow-top',
+    arrowDirection === 'left' && 'margin-note--arrow-left',
     extraClass,
   ]}
-  style={`--note-size: ${fontSize}px; --note-rotate: ${rotation}deg; ${anchoredStyle}`}
+  style={`--note-size: ${fontSize}px; --note-rotate: ${rotation}deg; ${anchoredStyle}${upStyle}`}
   data-margin-note
   data-direction={arrowDirection}
 >
@@ -131,7 +175,7 @@ const anchoredStyle = anchored
     class:list={['margin-note__arrow', mirrored && 'margin-note__arrow--mirrored']}
     width={anchored ? drawW : arrowWidth}
     height={anchored ? undefined : fixedArrowHeight}
-    viewBox={anchored ? `0 0 ${drawW} ${drawH}` : '0 0 46 34'}
+    viewBox={anchored ? `0 0 ${drawW} ${drawH}` : `0 0 ${viewBox[0]} ${viewBox[1]}`}
     preserveAspectRatio={anchored ? 'none' : undefined}
     fill="none"
     aria-hidden="true"
@@ -215,6 +259,33 @@ const anchoredStyle = anchored
     font-family: var(--font-hand);
     font-size: var(--note-size);
     line-height: 1.5;
+  }
+
+  /* `up`: arrow above the text, tip at --tip-at; rotation pivots at the tip. */
+  .margin-note--arrow-top {
+    flex-direction: column;
+    gap: 0;
+    transform-origin: var(--tip-at) var(--tip-top);
+  }
+
+  .margin-note--arrow-top .margin-note__arrow {
+    margin-left: calc(var(--tip-at) - var(--tip-offset));
+  }
+
+  /* The text starts a little left of the tip (or at the note's left edge), so
+   * the arrow always rises out of the text, also for a short note. The text
+   * may run --text-overhang past the note's right edge (free space there). */
+  .margin-note--arrow-top .margin-note__text {
+    --text-start: max(0px, calc(var(--tip-at) - var(--tail-lead, 3.5em)));
+    width: max-content;
+    max-width: calc(100% - var(--text-start) + var(--text-overhang, 0px));
+    margin-left: var(--text-start);
+  }
+
+  /* `left`: arrow vertically centred on the text, tip on the left. */
+  .margin-note--arrow-left {
+    align-items: center;
+    transform-origin: 0 50%;
   }
 
   /* Arrow after the text: visual order only, the SVG is aria-hidden. */

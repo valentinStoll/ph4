@@ -261,11 +261,9 @@ const starterSchema = z.object({
       z.object({
         heading: z.string().min(1),
         body: z.array(z.string().min(1)).min(1),
-        // Handwritten margin note; with `target` its arrow points at that word
-        // (first occurrence in the body).
-        note: z
-          .object({ text: z.string().min(1), target: z.string().min(1).optional() })
-          .optional(),
+        // Handwritten margin note beside the section text (round 5, block 25:
+        // the arrow points at the middle of the paragraph).
+        note: z.object({ text: z.string().min(1) }).optional(),
       }),
     )
     .min(1),

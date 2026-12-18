@@ -40,11 +40,10 @@ const starterHref = withBase('/starter/');
       </Reveal>
       <!-- Valentin round 5: what the name means, arrow at the wordmark. -->
       <MarginNote
-        arrowDirection="down-left"
-        arrowPosition="start"
-        arrowWidth={46}
+        arrowDirection="left"
+        arrowWidth={48}
         size={16}
-        rotate={-3}
+        rotate={-2.6}
         class="home-wordmark-note home-wordmark-note--wide"
       >
         {HOME_INTRO.wordmarkNote}
@@ -52,9 +51,9 @@ const starterHref = withBase('/starter/');
       <!-- Mobile: no room beside the wordmark, so the note sits under it,
            arrow pointing up at it (only one of the two is displayed). -->
       <MarginNote
-        arrowDirection="up-left"
-        arrowPosition="start"
-        arrowWidth={34}
+        arrowDirection="up"
+        arrowWidth={30}
+        tipAt="var(--wordmark-mid, 36%)"
         size={13}
         rotate={-2}
         class="home-wordmark-note home-wordmark-note--narrow"
@@ -123,8 +122,11 @@ const starterHref = withBase('/starter/');
   /* Giant stencil wordmark (Final-Start: 50vw, line-height .82), bounded by
    * the viewport height so wordmark, loaf and CTA fit above the fold
    * (SPEC §4, laptop 1512×860). */
-  /* Wordmark with the handwritten name note beside its top right
-   * (Valentin round 5); the note stays above the lifted loaf. */
+  /* Wordmark with the handwritten name note beside it (Valentin round 5).
+   * Round 5, block 25: the note is centred on the wordmark's height (lifted a
+   * little, so it stays clear of the loaf note) and its left arrow points at
+   * the letters' middle; on mobile the note sits under the wordmark and its
+   * up arrow points at the middle of the letters (--wordmark-mid). */
   .home-wordmark-row {
     display: flex;
     align-items: flex-start;
@@ -133,9 +135,14 @@ const starterHref = withBase('/starter/');
 
   .home-wordmark-row :global(.home-wordmark-note) {
     flex: 0 1 15em;
-    margin: clamp(16px, 4vh, 40px) 0 0 -6px;
     position: relative;
     z-index: 1;
+  }
+
+  .home-wordmark-row :global(.home-wordmark-note--wide) {
+    align-self: center;
+    top: -28px;
+    margin-left: 4px;
   }
 
   .home-wordmark-row :global(.home-wordmark-note--narrow) {
@@ -154,7 +161,7 @@ const starterHref = withBase('/starter/');
     .home-wordmark-row :global(.home-wordmark-note--narrow) {
       display: flex;
       flex: 1 1 100%;
-      margin: -8px 0 0 22%;
+      margin: 0;
     }
   }
 

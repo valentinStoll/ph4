@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import YAML from 'yaml';
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
@@ -11,7 +11,7 @@ import { basePath } from '../scripts/serve-dist.mjs';
 // included). Set NOTE_SHOTS=<dir> to write a zoomed screenshot per note with
 // tip (red) and target (blue) marked.
 
-const TOLERANCE_PX = 12;
+const TOLERANCE_PX = 4;
 
 interface Point {
   x: number;
@@ -30,7 +30,8 @@ interface NoteGeometry {
  * Collects the visible notes of a page with their tip and the expected target
  * point. Target rules per note kind:
  * - loaf note: the `loaf-ear` anchor of the loaf,
- * - work plan note: bottom-left corner of the step text it comments on.
+ * - all other notes (round 5, block 25): the middle of the meant text, see
+ *   the zone rules below.
  */
 async function measureNotes(page: Page): Promise<NoteGeometry[]> {
   return page.evaluate(() => {
@@ -83,56 +84,54 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
           ) {
             throw new Error('loaf-ear target is outside the ridge area of the loaf sprite');
           }
-        } else if (note.closest('.starter-jar__stage')) {
-          // Round 5: stage note under its row, arrow up at the time column.
-          label = 'stage';
-          const rect = pageRect(
-            note
-              .closest('.starter-jar__stage')!
-              .querySelector('.starter-jar__time')!
-              .getBoundingClientRect(),
-          );
-          target = {
-            x: Math.min(Math.max(tip.x, rect.x), rect.x + rect.width),
-            y: Math.min(Math.max(tip.y, rect.y), rect.y + rect.height),
-          };
-        } else if (note.closest('[data-starter-section]')) {
-          const section = note.closest('[data-starter-section]')!;
-          const word = section.querySelector('[data-starter-note-target]');
-          if (note.classList.contains('starter-work__note--anchored') && word) {
-            // Arrow tip on the target word.
-            label = 'target';
-            const rect = pageRect(word.getBoundingClientRect());
-            target = {
-              x: Math.min(Math.max(tip.x, rect.x), rect.x + rect.width),
-              y: Math.min(Math.max(tip.y, rect.y), rect.y + rect.height),
-            };
-          } else {
-            // Static note beside (desktop) or under (mobile) the text: the tip
-            // points at the paragraph block.
-            label = 'section';
-            const rect = pageRect(
-              section.querySelector('[data-starter-text]')!.getBoundingClientRect(),
-            );
-            target = {
-              x: Math.min(Math.max(tip.x, rect.x), rect.x + rect.width),
-              y: Math.min(Math.max(tip.y, rect.y), rect.y + rect.height),
-            };
-          }
-        } else if (note.closest('.home-wordmark-row')) {
-          // Round 5: the name note points at the wordmark; target = the point
-          // of the wordmark box nearest to the tip.
-          label = 'wordmark';
-          const rect = pageRect(document.querySelector('.home-wordmark')!.getBoundingClientRect());
-          target = {
-            x: Math.min(Math.max(tip.x, rect.x), rect.x + rect.width),
-            y: Math.min(Math.max(tip.y, rect.y), rect.y + rect.height),
-          };
         } else {
-          label = 'step';
-          const stepText = note.parentElement!.querySelector('[data-note-target="step-text"]')!;
-          const rect = pageRect(stepText.getBoundingClientRect());
-          target = { x: rect.x, y: rect.y + rect.height };
+          // Round 5, block 25: the tip lands on the body of the meant text,
+          // never its start or end. Beside a block (`left` arrow): just right
+          // of it, within the middle third of its height. Under a block (`up`
+          // arrow): just below it, within the middle 30 % of its width.
+          // `zone` is where the tip may sit; the target is the zone point
+          // nearest to the tip.
+          let block: Element;
+          if (note.closest('.starter-jar__stage')) {
+            label = 'stage';
+            block = note.closest('.starter-jar__stage')!.querySelector('.starter-jar__label')!;
+          } else if (note.closest('[data-starter-section]')) {
+            label = 'section';
+            block = note.closest('[data-starter-section]')!.querySelector('[data-starter-text]')!;
+          } else if (note.closest('.home-wordmark-row')) {
+            label = 'wordmark';
+            block = document.querySelector('.home-wordmark')!;
+          } else {
+            label = 'step';
+            block = note
+              .closest('.work-plan__noted')!
+              .querySelector('[data-note-target="step-text"]')!;
+          }
+          const rect = pageRect(block.getBoundingClientRect());
+          // Text blocks: measure the lines, not the box (a paragraph box can be
+          // wider than its longest line).
+          const range = document.createRange();
+          range.selectNodeContents(block);
+          const lines = [...range.getClientRects()].filter((r) => r.width > 0);
+          const right = Math.max(...lines.map((r) => r.right)) + window.scrollX;
+          const side = note.dataset.direction === 'left';
+          const zone = side
+            ? {
+                x0: right,
+                x1: right + 40,
+                y0: rect.y + rect.height / 3,
+                y1: rect.y + (rect.height * 2) / 3,
+              }
+            : {
+                x0: rect.x + (right - rect.x) * 0.35,
+                x1: rect.x + (right - rect.x) * 0.65,
+                y0: rect.y + rect.height,
+                y1: rect.y + rect.height + 16,
+              };
+          target = {
+            x: Math.min(Math.max(tip.x, zone.x0), zone.x1),
+            y: Math.min(Math.max(tip.y, zone.y0), zone.y1),
+          };
         }
         return { label: `${label}-${index}`, tip, target, box };
       });
@@ -200,15 +199,9 @@ test('home: wordmark and loaf notes point at their targets', async ({ page }, te
 
 test('starter page: stage and section notes point at their targets', async ({ page }, testInfo) => {
   await page.goto(`${basePath()}starter/`);
-  // Round 5: stage note, the temperature note beside the text and the flour
-  // note with its arrow on "Roggenanteil" (desktop) or under the text (mobile).
-  const mobile = testInfo.project.name.startsWith('mobile');
-  await checkNotes(
-    page,
-    testInfo,
-    mobile ? ['stage', 'section', 'section'] : ['stage', 'section', 'target'],
-    'starter',
-  );
+  // Stage note and the two section notes, beside (desktop) or under (mobile)
+  // their text.
+  await checkNotes(page, testInfo, ['stage', 'section', 'section'], 'starter');
 });
 
 test('recipe page: work plan notes point at their step', async ({ page }, testInfo) => {
@@ -220,3 +213,79 @@ test('recipe page: work plan notes point at their step', async ({ page }, testIn
   const count = data.plans[0].steps.filter((step: { note?: string }) => step.note).length;
   await checkNotes(page, testInfo, Array<string>(count).fill('step'), 'recipe');
 });
+
+// Round 5, block 25: notes and arrows never overlap anything: no text line
+// outside the note and no other note. Boxes are the rotated bounding boxes of
+// the arrow and of each note text line, shrunk by 1px against rounding.
+const OVERLAP_PAGES = [
+  '',
+  'starter/',
+  ...readdirSync('src/content/recipes')
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => `rezepte/${file.replace(/\.md$/, '')}/`),
+];
+
+for (const path of OVERLAP_PAGES) {
+  test(`notes overlap no text and no other note: /${path}`, async ({ page }) => {
+    await page.goto(`${basePath()}${path}`);
+    await page.evaluate(() => document.fonts.ready);
+    const overlaps = await page.evaluate(() => {
+      type Box = { left: number; top: number; right: number; bottom: number; what: string };
+      const shrink = (r: DOMRect, what: string): Box => ({
+        left: r.left + 1,
+        top: r.top + 1,
+        right: r.right - 1,
+        bottom: r.bottom - 1,
+        what,
+      });
+      const hit = (a: Box, b: Box) =>
+        a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      const visible = (el: Element) => (el as HTMLElement).getClientRects().length > 0;
+      const notes = [...document.querySelectorAll<HTMLElement>('[data-margin-note]')].filter(
+        visible,
+      );
+      const noteBoxes = notes.map((note, index) => {
+        const boxes = [
+          shrink(note.querySelector('svg')!.getBoundingClientRect(), `arrow ${index}`),
+        ];
+        const range = document.createRange();
+        range.selectNodeContents(note.querySelector('.margin-note__text')!);
+        for (const r of range.getClientRects())
+          if (r.width > 0) boxes.push(shrink(r, `note ${index}`));
+        return boxes;
+      });
+      // Text lines outside the notes.
+      const lines: Box[] = [];
+      const walker = document.createTreeWalker(
+        document.querySelector('main')!,
+        NodeFilter.SHOW_TEXT,
+      );
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const parent = node.parentElement!;
+        if (!node.textContent!.trim() || parent.closest('[data-margin-note]')) continue;
+        if (!visible(parent) || getComputedStyle(parent).visibility === 'hidden') continue;
+        // The giant wordmark's font box reaches far below its glyphs (line
+        // height .82): use the heading box instead.
+        if (parent.closest('.home-wordmark')) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        for (const r of range.getClientRects())
+          if (r.width > 0) lines.push(shrink(r, `"${node.textContent!.trim().slice(0, 30)}"`));
+      }
+      const wordmark = document.querySelector('.home-wordmark');
+      if (wordmark) lines.push(shrink(wordmark.getBoundingClientRect(), 'wordmark'));
+      const found: string[] = [];
+      noteBoxes.forEach((boxes, index) => {
+        for (const box of boxes) {
+          for (const line of lines) if (hit(box, line)) found.push(`${box.what} × ${line.what}`);
+          noteBoxes.forEach((other, otherIndex) => {
+            if (otherIndex <= index) return;
+            for (const o of other) if (hit(box, o)) found.push(`${box.what} × ${o.what}`);
+          });
+        }
+      });
+      return found;
+    });
+    expect(overlaps).toEqual([]);
+  });
+}

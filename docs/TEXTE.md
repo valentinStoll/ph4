@@ -320,10 +320,10 @@ Seite /starter/.
 | Hauptteil · Abschnitt 1 · Absatz 1 · st-00-starter.md › sections[0].body[0] | 1:1:1 sind Anteile von Starter, Mehl und Wasser. Zum Beispiel 50 g Starter, 50 g Mehl und 50 g Wasser. Ein höheres Verhältnis, z. B. 1:3:3, füttere ich ab und zu, wenn es sehr warm ist oder ich erst zu einem späteren Zeitpunkt backen will. | fertig |
 | Hauptteil · Abschnitt 2 · Überschrift · st-00-starter.md › sections[1].heading | Temperatur und Zeit | Entwurf |
 | Hauptteil · Abschnitt 2 · Absatz 1 · st-00-starter.md › sections[1].body[0] | Je wärmer, desto schneller erreicht der Starter seinen Peak. Bei Zimmertemperatur erreicht mein Starter nach etwa 3–6 h sein Maximum. Du wirst aber merken, dass das im Sommer schneller geht als im Winter. | fertig |
-| Hauptteil · Abschnitt 2 · Randnotiz · st-00-starter.md › sections[1].note | Wenn es mal schnell gehen soll: Starter in den Ofen und Licht an. Bei 26–28 °C erreicht der Starter oft schon nach 2–3 h seinen Peak. | fertig |
+| Hauptteil · Abschnitt 2 · Randnotiz (Pfeil auf die Mitte des Absatzes) · st-00-starter.md › sections[1].note | Wenn es mal schnell gehen soll: Starter in den Ofen und Licht an. Bei 26–28 °C erreicht der Starter oft schon nach 2–3 h seinen Peak. | fertig |
 | Hauptteil · Abschnitt 3 · Überschrift · st-00-starter.md › sections[2].heading | Welches Mehl | Entwurf |
 | Hauptteil · Abschnitt 3 · Absatz 1 · st-00-starter.md › sections[2].body[0] | Roggenvollkorn ist eigentlich das beste Futter für den Starter. Da ich aber nicht in allen Broten einen Roggenanteil haben will, nehme ich meistens Weizenvollkorn. Das passt für alle meine Rezepte. | fertig |
-| Hauptteil · Abschnitt 3 · Randnotiz (Pfeil auf „Roggenanteil“) · st-00-starter.md › sections[2].note | Der Starter, der in deinem Teig landet, besteht ja zur Hälfte aus Mehl. | fertig |
+| Hauptteil · Abschnitt 3 · Randnotiz (Pfeil auf die Mitte des Absatzes) · st-00-starter.md › sections[2].note | Der Starter, der in deinem Teig landet, besteht ja zur Hälfte aus Mehl. | fertig |
 | Hauptteil · Abschnitt 4 · Überschrift · st-00-starter.md › sections[3].heading | Weizen auf Roggen umstellen | Entwurf |
 | Hauptteil · Abschnitt 4 · Absatz 1 · st-00-starter.md › sections[3].body[0] | Man kann den Starter auch ganz einfach umstellen. Ich füttere meinen Weizenstarter einfach ein paar Mal mit Roggenmehl. Dann ist der Weizenanteil irgendwann nur noch verschwindend gering, und ich habe einen reinen Roggenstarter. | fertig |
 | Merkhilfe · Überschrift · starter.astro | Merkhilfe | fertig |
