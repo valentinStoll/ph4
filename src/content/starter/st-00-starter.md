@@ -37,8 +37,9 @@ sections:
       - "Man kann den Starter auch ganz einfach umstellen. Ich füttere meinen Weizenstarter einfach ein paar Mal mit Roggenmehl. Dann ist der Weizenanteil irgendwann nur noch verschwindend gering, und ich habe einen reinen Roggenstarter."
 # Merkhilfe (Valentin round 5): when to bake, feed ratio, peak after about.
 # Times are Valentin's uniform values (round 5, block 17), used everywhere.
+# Round 5, block 26: times only in the right column, none in "wann backen".
 feedGuide:
-  - { when: "in 3–6 h backen", ratio: "1:1:1", peak: "3–6 h" }
+  - { when: bald backen, ratio: "1:1:1", peak: "3–6 h" }
   - { when: nachmittags backen, ratio: "1:3:3", peak: "8–12 h" }
   - { when: nächster Morgen, ratio: "1:5:5 (abends)", peak: "10–16 h" }
 feedGuideNote: "im Sommer schneller, im Winter langsamer"

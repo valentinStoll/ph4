@@ -328,7 +328,7 @@ Seite /starter/.
 | Hauptteil · Abschnitt 4 · Absatz 1 · st-00-starter.md › sections[3].body[0] | Man kann den Starter auch ganz einfach umstellen. Ich füttere meinen Weizenstarter einfach ein paar Mal mit Roggenmehl. Dann ist der Weizenanteil irgendwann nur noch verschwindend gering, und ich habe einen reinen Roggenstarter. | fertig |
 | Merkhilfe · Überschrift · starter.astro | Merkhilfe | fertig |
 | Merkhilfe · Spaltenköpfe · starter.astro | wann backen / fütterung / peak nach ca. | fertig |
-| Merkhilfe · Zeile 01 · st-00-starter.md › feedGuide[0] | in 3–6 h backen / 1:1:1 / 3–6 h | fertig |
+| Merkhilfe · Zeile 01 · st-00-starter.md › feedGuide[0] | bald backen / 1:1:1 / 3–6 h | fertig |
 | Merkhilfe · Zeile 02 · st-00-starter.md › feedGuide[1] | nachmittags backen / 1:3:3 / 8–12 h | fertig |
 | Merkhilfe · Zeile 03 · st-00-starter.md › feedGuide[2] | nächster Morgen / 1:5:5 (abends) / 10–16 h | fertig |
 | Merkhilfe · Zeile darunter · st-00-starter.md › feedGuideNote | im Sommer schneller, im Winter langsamer | fertig |

@@ -850,3 +850,18 @@ test.describe('22. flours as own section', () => {
     await expect(flours.locator('.flour-sheet__row [data-origin-video]')).toHaveCount(0);
   });
 });
+
+test.describe('26. Merkhilfe times', () => {
+  test('times only in the right column', async ({ page }) => {
+    await open(page, 'starter/');
+    const rows = page.locator('.starter-work__guide .starter-feed__row');
+    await expect(rows).toHaveCount(3);
+    for (let i = 0; i < 3; i++) {
+      const cells = rows.nth(i).locator('th, td');
+      const texts = await cells.allInnerTexts();
+      // Last cell = peak time; none of the other cells carries an hour value.
+      expect(texts.at(-1)).toMatch(/\d+–\d+\s*h/);
+      for (const text of texts.slice(0, -1)) expect(text).not.toMatch(/\d\s*h\b/);
+    }
+  });
+});

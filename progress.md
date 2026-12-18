@@ -89,10 +89,12 @@ Inputs copied from ~/Downloads to incoming/ (untracked): rezept-varianten.md, "S
 - [x] 23. Readable tables (flour table and "Welches Mehl ergibt welches Brot?"): clear rows, spacing, calm type; stacked rows on mobile.
 - [x] 24. List in REPORT.md every FAQ entry not from Valentin's own answers (doc "pH4 Texte"); do not delete.
 - [x] 25. Margin-note arrows on all pages: point at the middle of the meant line/paragraph, never overlap, slight variation; starter jar note "im winter eher 4–6 h" right of its text; one screenshot per note.
-- [ ] 26. Merkhilfe: times only once, in the right column (values as in 17).
+- [x] 26. Merkhilfe: times only once, in the right column (values as in 17).
 - [ ] 27. "Über pH4": text untouched (Valentin edits it himself).
 
 Assumptions (round 5):
+
+- Block 26: the Merkhilfe's first row said "in 3–6 h backen"; it now says "bald backen" (the other rows already had no times: "nachmittags backen", "nächster Morgen"). The times stay only in the right column: 3–6 h, 8–12 h, 10–16 h (values from block 17). "bald backen" is my wording, see Questions.
 
 - Block 25: two new arrow kinds in MarginNote. `up`: the note sits under the text, its arrow rises from the top of the note and the tip lands just below the middle of the meant text (work plan steps, starter notes on mobile, jar note and wordmark note on mobile). `left`: the note sits beside the block, centred on its height, and the arrow points left at the middle of the block (starter section notes, jar note and wordmark note on desktop). Tip position (44–56 %), arrow size and rotation vary a little per step. The work plan wraps step text and notes in a box as wide as the step text, so "middle" is the middle of the text, not of the column. BR-06 has two notes on one step: they sit side by side, tips at about 37 % and 63 % of the step text. The jar note "im winter eher 4–6 h" now sits right of "verdoppelt, jetzt backen" (under it on mobile, where there is no room beside it). The flour note on the starter page no longer points at the word "Roggenanteil" (the word sits at the end of a line at 1512, and the arrow crossed text); it points at the middle of its paragraph, which is the Roggenanteil sentence. The script that placed it is gone. The loaf note on the home page is unchanged: it points at the loaf's ear, a drawing, not text. The crumb-video note only exists on a test page. Tests: margin-notes.spec checks every tip against the middle zone of its text (4px tolerance) and checks that no note or arrow overlaps any text line or other note on home, /starter/ and all eight recipes.
 
@@ -555,6 +557,8 @@ BUGS.md B-065…B-075. Order: R0 restore work-plan margin notes (removed in 1abc
 (task, reason, what was tried)
 
 ## Questions for Valentin
+
+- Block 26: the first Merkhilfe row now reads "bald backen" (before: "in 3–6 h backen"), so the left column has no times. If you prefer another wording (for example "vormittags backen" or "gleich backen"), change `when` in src/content/starter/st-00-starter.md.
 
 - Block 22: your FAQ answer "Wie wird das Brot fluffiger?" ends with "Welche Mehle ich benutze, findest du weiter unten." The flour table now sits directly above the FAQ, so "weiter oben" would be right. Your text is unchanged; change it yourself?
 - PDF (B-092): the `pdf` lines are my hand-shortened drafts of your step texts (nothing dropped, see Assumptions batch J); please check or rewrite them. The sheet tip must now be one line (about 26 characters after "tipp: "), and none of your notes or FAQ answers is that short, so every sheet shows "TODO(valentin): ein kurzer Tipp". Write a short note (e.g. the mockup had "salz geht auch erst beim 1. falten"), or should there be a separate field for the sheet tip?
