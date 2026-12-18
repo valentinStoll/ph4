@@ -119,3 +119,17 @@ test.describe('P-09: reduced motion, the sheet backdrop has no fade', () => {
     expect(duration).toBe('0s');
   });
 });
+
+test.describe('P-10: home fold rows at least 44px tall on the phone', () => {
+  test('"Mehle" and "Welches Mehl ergibt welches Brot?" summaries', async ({ page }, testInfo) => {
+    test.skip(!isMobile(testInfo.project.name), 'phone only');
+    await page.goto(basePath());
+    await page.evaluate(() => document.fonts.ready);
+    const summaries = page.locator('[data-home-fold] .home-fold__summary');
+    expect(await summaries.count()).toBeGreaterThanOrEqual(2);
+    for (const summary of await summaries.all()) {
+      const box = await summary.boundingBox();
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+    }
+  });
+});
