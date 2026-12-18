@@ -6,25 +6,22 @@
  * entry: name on the left (medium), a dotted leader, the value on the right
  * in the accent colour, and one italic serif line below in the muted colour.
  * Rows get a light background on hover; its corners are concentric with the
- * card's (radius variables below).
+ * card's (round 7, block 42: src/styles/radii.css, class `concentric`).
  */
 
 .menu-cards {
-  --menu-card-radius: 20px;
-  --menu-card-padding: 8px;
+  --menu-card-padding-x: 8px;
+  --menu-card-padding-y: 8px;
   --menu-card-border: var(--rule-thin);
-  --menu-row-radius: calc(
-    var(--menu-card-radius) - var(--menu-card-padding) - var(--menu-card-border)
-  );
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
 .menu-card {
-  padding: var(--menu-card-padding);
+  padding: var(--menu-card-padding-y) var(--menu-card-padding-x);
   border: var(--menu-card-border) solid var(--concrete);
-  border-radius: var(--menu-card-radius);
+  border-radius: var(--radius-card);
   background: var(--sheet);
   color: var(--ink);
 }
@@ -57,8 +54,14 @@
 }
 
 .menu-card__row {
+  /* Concentric with the card (radii.css): gap = card padding per axis. */
+  --outer-rx: var(--radius-card);
+  --outer-ry: var(--radius-card);
+  --outer-border: var(--menu-card-border);
+  --gap-x: var(--menu-card-padding-x);
+  --gap-y: var(--menu-card-padding-y);
+  --own-radius: var(--radius-row);
   padding: 10px 12px;
-  border-radius: var(--menu-row-radius);
   transition: background-color var(--dur-fast);
 }
 
@@ -109,8 +112,37 @@
   color: var(--muted);
 }
 
+/* A framed photo or video inside a card (the mill video in "Mehle"): its
+ * frame is concentric with the card, the picture inside with the frame. */
+.menu-card .origin-video {
+  --frame-gap: 4px; /* margin of the frame inside the card body */
+  --outer-rx: var(--radius-card);
+  --outer-ry: var(--radius-card);
+  --outer-border: var(--menu-card-border);
+  --gap-x: calc(var(--menu-card-padding-x) + var(--frame-gap));
+  --gap-y: calc(var(--menu-card-padding-y) + var(--frame-gap));
+  --own-radius: var(--radius-frame);
+  /* Exported for the picture inside (no self-reference: other names). */
+  --frame-rx: var(--concentric-rx);
+  --frame-ry: var(--concentric-ry);
+}
+
+.menu-card .origin-video__media {
+  --outer-rx: var(--frame-rx);
+  --outer-ry: var(--frame-ry);
+  --outer-border: var(--rule);
+  --gap-x: 4px; /* .origin-video padding */
+  --gap-y: 4px;
+  --own-radius: var(--radius-frame);
+}
+
 /* 390: name above the value, no leader. */
 @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+  /* The mill video sits 12px inside the card body here (FlourTable). */
+  .menu-card .origin-video {
+    --frame-gap: 12px;
+  }
+
   .menu-card__line {
     flex-direction: column;
     align-items: flex-start;

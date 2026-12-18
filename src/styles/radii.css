@@ -1,0 +1,51 @@
+/*
+ * Concentric radii (round 7, block 42). Valentin's rules for a box nested in
+ * a rounded box:
+ *   1. inner radius = outer radius − gap (padding) − outer border width
+ *      (one common centre);
+ *   2. it never gets smaller than half of the element's own default radius;
+ *      when the gap is that large it goes back to its own default radius
+ *      instead of shrinking further;
+ *   3. different horizontal and vertical gaps give separate radii per axis
+ *      (border-radius: rx / ry).
+ *
+ * Everything else on the site is square (radius 0): a box in a square box
+ * stays square by rule 1 (0 − gap − border < 0, own default 0).
+ *
+ * Use: give the nested element the class `concentric` and set its inputs
+ *   --outer-rx, --outer-ry   radius of the outer box per axis
+ *   --outer-border           border width of the outer box
+ *   --gap-x, --gap-y         distance from the outer box's inner edge
+ *   --own-radius             the element's own default radius
+ * The element exports its result as --concentric-rx / --concentric-ry; a
+ * box nested in it takes those (through its own variable names, e.g.
+ * --frame-rx, see menu-card.css) as its outer radius.
+ *
+ * Rule 2 without conditionals: with d = computed − own/2, the step
+ * clamp(0px, d × 1000, own) is `own` when d > 0 and 0 when d ≤ 0, so
+ * max(computed, own − step) is the computed radius when it is at least half
+ * the own radius, and the own radius otherwise.
+ */
+
+:root {
+  /* Own default radii (the only rounded boxes are the menu cards). */
+  --radius-card: 20px;
+  --radius-row: 12px; /* hover area of a card row */
+  --radius-frame: 0px; /* 2px ink frames (photos, video) are square on their own */
+}
+
+.concentric {
+  --concentric-cx: calc(var(--outer-rx) - var(--gap-x) - var(--outer-border));
+  --concentric-cy: calc(var(--outer-ry) - var(--gap-y) - var(--outer-border));
+  --concentric-rx: max(
+    var(--concentric-cx),
+    var(--own-radius) -
+      clamp(0px, (var(--concentric-cx) - var(--own-radius) / 2) * 1000, var(--own-radius))
+  );
+  --concentric-ry: max(
+    var(--concentric-cy),
+    var(--own-radius) -
+      clamp(0px, (var(--concentric-cy) - var(--own-radius) / 2) * 1000, var(--own-radius))
+  );
+  border-radius: var(--concentric-rx) / var(--concentric-ry);
+}

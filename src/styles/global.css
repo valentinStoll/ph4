@@ -1,6 +1,7 @@
 /* Single style entry for every layout and page: fonts, tokens, base. */
 @import './fonts.css';
 @import './tokens.css';
+@import './radii.css';
 @import './base.css';
 @import './focus.css';
 @import './reveal.css';

@@ -96,7 +96,10 @@ const MENU: [string, [string, string, string][]][] = [
 
 /** Normalises the non-breaking spaces and word joiners glueUnits() inserts. */
 const plain = (text: string) =>
-  text.replace(/[\u00a0\u202f]/g, ' ').replace(/\u2060/g, '').trim();
+  text
+    .replace(/[\u00a0\u202f]/g, ' ')
+    .replace(/\u2060/g, '')
+    .trim();
 
 test.describe('41/44. flour overview as menu cards', () => {
   test('home order: Mehle, overview, FAQ', async ({ page }) => {
@@ -461,10 +464,62 @@ test.describe('49. Mehle as menu cards', () => {
         }
       }
     }
-    await expect(section).not.toContainText(/keine Angabe|Ballaststoff/);
+    // No fibre values and no "keine Angabe" on the cards (the rule text below
+    // the cards may name Ballaststoffe).
+    await expect(section.locator('[data-flour-cards]')).not.toContainText(
+      /keine Angabe|Ballaststoff/,
+    );
     await expect(section.locator('.menu-card__description').first()).toHaveCSS(
       'font-style',
       'italic',
     );
+  });
+});
+
+test.describe('42. concentric radii', () => {
+  test('rules 1–3 from CSS variables: concentric, floor at half the own radius, per axis', async ({
+    page,
+  }) => {
+    await open(page, '');
+    const radius = (vars: Record<string, string>) =>
+      page.evaluate((style) => {
+        const box = document.createElement('div');
+        box.className = 'concentric';
+        for (const [name, value] of Object.entries(style)) box.style.setProperty(name, value);
+        document.body.append(box);
+        const css = getComputedStyle(box);
+        const result = [css.borderTopLeftRadius];
+        box.remove();
+        return result[0];
+      }, vars);
+    const base = { '--outer-rx': '20px', '--outer-ry': '20px', '--outer-border': '1px' };
+    // Rule 1: 20 − 8 − 1 = 11.
+    expect(
+      await radius({ ...base, '--gap-x': '8px', '--gap-y': '8px', '--own-radius': '12px' }),
+    ).toBe('11px');
+    // Rule 2: 20 − 14 − 1 = 5 < 12 / 2, back to the own radius 12.
+    expect(
+      await radius({ ...base, '--gap-x': '14px', '--gap-y': '14px', '--own-radius': '12px' }),
+    ).toBe('12px');
+    // Rule 3: x 20 − 4 − 1 = 15, y 20 − 10 − 1 = 9 (≥ 6).
+    expect(
+      await radius({ ...base, '--gap-x': '4px', '--gap-y': '10px', '--own-radius': '12px' }),
+    ).toBe('15px 9px');
+  });
+
+  test('cards and their nested boxes use the system', async ({ page }, testInfo) => {
+    await open(page, '');
+    await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+    const radius = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
+    expect(await radius('.menu-card')).toBe('20px');
+    expect(await radius('[data-overview-row]')).toBe('11px');
+    expect(await radius('[data-flour-row]')).toBe('11px');
+    const mobile = testInfo.project.name.startsWith('mobile');
+    expect(await radius('.menu-card .origin-video')).toBe(mobile ? '0px' : '7px');
+    expect(await radius('.menu-card .origin-video__media')).toBe(mobile ? '0px' : '1px');
   });
 });

@@ -31,10 +31,10 @@ const posterUrl = hasFile(`${stem}-poster.jpg`) ? withBase(`/media/${stem}-poste
 const label = `Die Mühle von ${name}`;
 ---
 
-<figure class:list={['origin-video', extraClass]} data-origin-video>
+<figure class:list={['origin-video', 'concentric', extraClass]} data-origin-video>
   {videoUrl ? (
     <video
-      class="origin-video__media"
+      class="origin-video__media concentric"
       muted
       loop
       playsinline
@@ -46,9 +46,19 @@ const label = `Die Mühle von ${name}`;
       data-src={videoUrl}
     />
   ) : posterUrl ? (
-    <img class="origin-video__media" src={posterUrl} alt={label} width="640" height="844" />
+    <img
+      class="origin-video__media concentric"
+      src={posterUrl}
+      alt={label}
+      width="640"
+      height="844"
+    />
   ) : (
-    <span class="origin-video__media origin-video__pending" role="img" aria-label={label}>
+    <span
+      class="origin-video__media origin-video__pending concentric"
+      role="img"
+      aria-label={label}
+    >
       video folgt
     </span>
   )}

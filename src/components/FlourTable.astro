@@ -43,7 +43,7 @@ const { flours, idPrefix = 'mehle' } = Astro.props;
         <div class="flour-sheet__body">
           <ul class="menu-card__rows">
             {group.flours.map((flour) => (
-              <li class="menu-card__row" data-flour-row>
+              <li class="menu-card__row concentric" data-flour-row>
                 <p class="menu-card__line">
                   <span class="menu-card__name" data-flour-name>
                     {glueUnits(flour.name)}
@@ -93,6 +93,7 @@ const { flours, idPrefix = 'mehle' } = Astro.props;
     align-items: start;
   }
 
+  /* 4px = --frame-gap in menu-card.css (concentric frame radius). */
   .flour-sheet__card--video :global(.flour-sheet__video) {
     margin: 0 4px 4px 0;
   }
@@ -117,6 +118,7 @@ const { flours, idPrefix = 'mehle' } = Astro.props;
       gap: 8px;
     }
 
+    /* 12px = --frame-gap on mobile in menu-card.css. */
     .flour-sheet__card--video :global(.flour-sheet__video) {
       width: min(100% - 24px, 320px);
       margin: 0 12px 12px;
