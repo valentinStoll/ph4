@@ -235,44 +235,6 @@ test.describe('6. media', () => {
     const crumb = page.locator('img[alt="Anschnitt von Vollkornbrot"]');
     await expect(crumb).toHaveAttribute('src', /vollkornbrot-krume/);
   });
-
-  test('mill name: dotted underline, camera icon and a popup on hover or tap', async ({
-    page,
-  }, testInfo) => {
-    await open(page, '');
-    // Round 6, block 34: the section "Mehle" folds; open it first.
-    await page.locator('[data-home-section="flours"] summary').click();
-    const root = page.locator('[data-origin-video]').first();
-    const trigger = root.locator('.origin-video__trigger');
-    const popup = root.locator('.origin-video__popup');
-    await expect(trigger).toContainText('Molen de Windotter');
-    await expect(trigger.locator('.origin-video__icon')).toBeVisible();
-    expect(
-      await trigger
-        .locator('.origin-video__name')
-        .evaluate((element) => getComputedStyle(element).textDecorationStyle),
-    ).toBe('dotted');
-    await trigger.scrollIntoViewIfNeeded();
-    await expect(popup).toBeHidden();
-    if (testInfo.project.name.startsWith('mobile')) {
-      await trigger.tap();
-      await expect(popup).toBeVisible();
-      await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-      await trigger.tap();
-      await expect(popup).toBeHidden();
-    } else {
-      await trigger.hover();
-      await expect(popup).toBeVisible();
-      await page.mouse.move(0, 0);
-      await expect(popup).toBeHidden();
-      await trigger.focus();
-      await page.keyboard.press('Escape');
-      await expect(popup).toBeHidden();
-    }
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
-      page.viewportSize()!.width,
-    );
-  });
 });
 
 test.describe('7. design', () => {
@@ -846,11 +808,12 @@ test.describe('22. flours as own section', () => {
     await expect(
       page.locator('.home-lessons__item', { hasText: 'Welche Mehle verwende ich?' }),
     ).toHaveCount(0);
-    // One video trigger, in the Windotter brand row; flour rows carry no origin.
+    // One mill video, in the Windotter row group (round 7, block 46: shown
+    // large beside the rows); flour rows carry no origin.
     await expect(page.locator('[data-origin-video]')).toHaveCount(1);
     await expect(
       flours
-        .locator('.flour-sheet__group-row', { hasText: 'Molen de Windotter' })
+        .locator('.flour-sheet__group', { hasText: 'Molen de Windotter' })
         .locator('[data-origin-video]'),
     ).toHaveCount(1);
     await expect(flours.locator('.flour-sheet__row [data-origin-video]')).toHaveCount(0);

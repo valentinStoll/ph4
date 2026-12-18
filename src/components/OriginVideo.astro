@@ -1,229 +1,133 @@
 ---
 /**
- * Producer name with a small loop video (round 5, block 6: the mill of
- * "Molen de Windotter" in the FAQ flour table).
+ * Loop video of a mill, shown inline next to its brand in the home section
+ * "Mehle" (round 5, block 6: was a small popup at the brand name; round 7,
+ * blocks 46 and 48: much larger, right of the Molen de Windotter rows on
+ * desktop, under them on the phone).
  *
- * The name gets a dotted underline and a small camera icon. Hover (fine
- * pointer) or keyboard focus shows a small framed popup under the name that
- * plays the loop; on touch a tap toggles it. Escape closes it. The video is
- * muted, playsinline, and its sources attach only when the popup opens.
- * Reduced motion: the popup shows the poster; a tap on it plays the loop once.
+ * Muted, autoplay, loop, playsinline, the poster as the first frame. The
+ * source attaches only when the video comes near the viewport, and it pauses
+ * when it leaves. Reduced motion: the poster stays; a tap plays the loop once.
  *
- * Until public/media/<stem>.webm|.mp4 exist (ffmpeg commands in progress.md)
- * the popup shows the poster, or a framed "video folgt" placeholder when the
- * poster is missing too.
+ * Files in public/media/: <stem>.mp4 (H.264, the only format, round 7 block
+ * 48) and <stem>-poster.jpg. Without the video the poster shows; without a
+ * poster too, a calm "video folgt" area in the same portrait ratio.
  */
 import { existsSync } from 'node:fs';
 import { withBase } from '../lib/url';
 
 interface Props {
+  /** Brand name, for the accessible label. */
   name: string;
-  /** Media stem in public/media/ (flours.yaml › originVideos). */
+  /** Media stem in public/media/ (flours.yaml › groups[].video). */
   stem: string;
-  /** Unique per instance (the name can appear in several rows). */
-  id: string;
+  class?: string;
 }
 
-const { name, stem, id } = Astro.props;
+const { name, stem, class: extraClass } = Astro.props;
 const hasFile = (file: string) => existsSync(`public/media/${file}`);
-// Round 6, block 40: H.264 first. Safari on older iPhones reports WebM
-// support but may fail on VP9, and it takes the first playable source.
-const sources = [
-  { file: `${stem}.mp4`, type: 'video/mp4' },
-  { file: `${stem}.webm`, type: 'video/webm' },
-]
-  .filter(({ file }) => hasFile(file))
-  .map(({ file, type }) => ({ src: withBase(`/media/${file}`), type }));
+const videoUrl = hasFile(`${stem}.mp4`) ? withBase(`/media/${stem}.mp4`) : null;
 const posterUrl = hasFile(`${stem}-poster.jpg`) ? withBase(`/media/${stem}-poster.jpg`) : null;
-const popupId = `${id}-video`;
+const label = `Die Mühle von ${name}`;
 ---
 
-<span class="origin-video" data-origin-video>
-  <button type="button" class="origin-video__trigger" aria-expanded="false" aria-controls={popupId}>
-    <span class="origin-video__name">{name}</span>
-    <svg class="origin-video__icon" viewBox="0 0 16 12" aria-hidden="true">
-      <rect x="0.75" y="2.75" width="10.5" height="8.5" />
-      <path d="M11.25 5.5 L15.25 3.25 V10.75 L11.25 8.5" />
-      <path d="M3 2.75 L4 0.75 H7 L8 2.75" />
-    </svg>
-    <span class="visually-hidden"> (Video der Mühle)</span>
-  </button>
-  <span class="origin-video__popup" id={popupId} hidden>
-    {sources.length > 0 ? (
-      <video
-        class="origin-video__video"
-        muted
-        loop
-        playsinline
-        preload="none"
-        poster={posterUrl ?? undefined}
-        aria-label={`Die Mühle von ${name}`}
-        data-sources={JSON.stringify(sources)}
-      />
-    ) : posterUrl ? (
-      <img class="origin-video__video" src={posterUrl} alt={`Die Mühle von ${name}`} />
-    ) : (
-      <span class="origin-video__pending">video folgt</span>
-    )}
-  </span>
-</span>
+<figure class:list={['origin-video', extraClass]} data-origin-video>
+  {videoUrl ? (
+    <video
+      class="origin-video__media"
+      muted
+      loop
+      playsinline
+      preload="none"
+      width="1080"
+      height="1424"
+      poster={posterUrl ?? undefined}
+      aria-label={label}
+      data-src={videoUrl}
+    />
+  ) : posterUrl ? (
+    <img class="origin-video__media" src={posterUrl} alt={label} width="640" height="844" />
+  ) : (
+    <span class="origin-video__media origin-video__pending" role="img" aria-label={label}>
+      video folgt
+    </span>
+  )}
+</figure>
 
 <style>
+  /* Framed like the crumb photo: 2px ink frame, paper inside. */
   .origin-video {
-    position: relative;
-    display: inline-block;
-  }
-
-  .origin-video__trigger {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-
-  /* Accent on hover (fine pointer), shared with the nav wordmark (round 6, block 30). */
-  @media (hover: hover) {
-    .origin-video__trigger {
-      transition: color var(--dur-fast);
-    }
-
-    .origin-video__trigger:hover {
-      color: var(--accent);
-    }
-  }
-
-  .origin-video__name {
-    text-decoration: underline dotted;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-
-  .origin-video__icon {
-    flex: none;
-    width: 14px;
-    height: 11px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linejoin: miter;
-  }
-
-  /* Small framed popup under the name (Stückliste frame: 2px ink). */
-  .origin-video__popup {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    z-index: 5;
-    display: block;
-    width: 168px;
+    margin: 0;
     padding: 4px;
     border: var(--rule) solid var(--ink);
     background: var(--paper);
   }
 
-  .origin-video__popup[hidden] {
-    display: none;
-  }
-
-  /* The recording is portrait (1170 × 1542). */
-  .origin-video__video,
-  .origin-video__pending {
+  /* The recording is portrait (1080 × 1424). */
+  .origin-video__media {
     display: block;
     width: 100%;
-    aspect-ratio: 1170 / 1542;
+    height: auto;
+    aspect-ratio: 1080 / 1424;
     object-fit: cover;
+    background: var(--concrete);
   }
 
   .origin-video__pending {
     display: grid;
     place-items: center;
-    border: var(--rule-thin) dashed var(--ink);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink);
+    font-family: var(--font-hand);
+    font-size: var(--fs-hand);
+    color: var(--pencil);
   }
 </style>
 
 <script>
   import { REDUCED_MOTION_QUERY, onEachPageLoad } from '../lib/pageInit';
 
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
 
-  function attachSources(video: HTMLVideoElement) {
-    if (video.dataset.loaded) return;
-    const sources: { src: string; type: string }[] = JSON.parse(video.dataset.sources ?? '[]');
-    for (const { src, type } of sources) {
-      const source = document.createElement('source');
-      source.src = src;
-      source.type = type;
-      video.append(source);
-    }
+  function attachSource(video: HTMLVideoElement) {
+    if (video.dataset.loaded || !video.dataset.src) return;
+    const source = document.createElement('source');
+    source.src = video.dataset.src;
+    source.type = 'video/mp4';
+    video.append(source);
     video.dataset.loaded = 'true';
     video.load();
   }
 
   onEachPageLoad('[data-origin-video]', (root) => {
-    const trigger = root.querySelector<HTMLButtonElement>('.origin-video__trigger')!;
-    const popup = root.querySelector<HTMLElement>('.origin-video__popup')!;
-    const video = popup.querySelector<HTMLVideoElement>('video');
+    const video = root.querySelector<HTMLVideoElement>('video');
+    if (!video) return;
 
-    const show = () => {
-      popup.hidden = false;
-      trigger.setAttribute('aria-expanded', 'true');
-      if (!video) return;
-      attachSources(video);
-      if (!reducedMotion.matches) video.play().catch(() => undefined);
-    };
-    const hide = () => {
-      popup.hidden = true;
-      trigger.setAttribute('aria-expanded', 'false');
-      video?.pause();
-    };
-    const toggle = () => (popup.hidden ? show() : hide());
+    // Autoplay while visible (not with reduced motion); load only near view.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          attachSource(video);
+          if (!reducedMotion.matches) video.play().catch(() => undefined);
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: '200px 0px' },
+    );
+    observer.observe(video);
 
-    const onEnter = () => finePointer.matches && show();
-    const onLeave = () => finePointer.matches && document.activeElement !== trigger && hide();
-    const onClick = () => (finePointer.matches ? show() : toggle());
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !popup.hidden) {
-        hide();
-        trigger.focus();
-      }
-    };
-    const onFocusOut = (event: FocusEvent) => {
-      if (!root.contains(event.relatedTarget as Node | null)) hide();
-    };
-    const onOutside = (event: PointerEvent) => {
-      if (!root.contains(event.target as Node)) hide();
-    };
     // Reduced motion: a tap on the poster plays the loop once.
-    const onVideoClick = () => {
-      if (!video || !reducedMotion.matches) return;
+    const onClick = () => {
+      if (!reducedMotion.matches) return;
+      attachSource(video);
       video.loop = false;
       video.currentTime = 0;
       video.play().catch(() => undefined);
     };
-
-    root.addEventListener('mouseenter', onEnter);
-    root.addEventListener('mouseleave', onLeave);
-    // Keyboard focus opens it; a tap's focus is left to the click handler.
-    const onFocus = () => trigger.matches(':focus-visible') && show();
-    trigger.addEventListener('focus', onFocus);
-    trigger.addEventListener('click', onClick);
-    root.addEventListener('keydown', onKey);
-    root.addEventListener('focusout', onFocusOut);
-    document.addEventListener('pointerdown', onOutside);
-    video?.addEventListener('click', onVideoClick);
+    video.addEventListener('click', onClick);
     return () => {
-      document.removeEventListener('pointerdown', onOutside);
-      hide();
+      observer.disconnect();
+      video.removeEventListener('click', onClick);
+      video.pause();
     };
   });
 </script>

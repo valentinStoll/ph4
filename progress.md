@@ -56,8 +56,10 @@ Loop status 2026-12-16: rounds a, b, c, d, e, a2, b2 done; b2 found 0 high / 2 m
 - [x] Answer 6: logo variant C (leichte Prägung, two flat drop-shadows) on the home wordmark only; off in forced colours. Other places stay open.
 - [x] 44. Overview layout as incoming/referenz-mehl-brot.html: one card per recipe, stacked full width, rows inside (flour, dotted leader, bread, camera), card radius 20px, padding 8px, row radius = 20 − 8 − 1; side-by-side screenshot with the reference.
 - [x] 45. BR-01 crumb photo cropped square (new file `weizenbrot-krume-quadrat.jpg`, 1150 × 1150 from the 1200 × 1600 shot, original kept); a square crumb gets a square frame and fills it (cover), other crumbs keep the 4:3 frame. Desktop only (the crumb frame is hidden on mobile). Sticky-aside test track lengthened (aside 1071px at 1512).
+- [x] 46. Mill video large (clamp 240–320px wide, 2px ink frame) right of the Molen de Windotter rows on desktop (table leaves a column free), under its rows on mobile; no popup, no trigger at the brand name. Poster `muehle-windotter-poster.jpg` (640 × 844) taken from a frame of Valentin's mp4 with Chromium (no ffmpeg). Without files: a calm "video folgt" area in the video ratio.
 
 Assumptions (round 7):
+- 46/48: "Autoplay" respects prefers-reduced-motion (CLAUDE.md): then the poster stays and a tap plays the loop once. The video loads and plays only near the viewport and pauses outside it.
 - 41: CLAUDE.md says "no rounded cards" and base.css "no border-radius"; Valentin now asks explicitly for cards with concentric radii, so his request wins. Only the overview cards and their hover rows are rounded. Card radius 16px (not given), row hover area 8px inside the card frame.
 - 41: Italic serif = Source Serif 4 italic 400, self-hosted via @fontsource (token `--font-serif`, fallback Georgia). Used only for the overview descriptions.
 - 41: Card headings are the recipe titles in uppercase; BR-05 gets `overviewTitle: Toast` for Valentin's "TOAST". The heading links to the recipe.

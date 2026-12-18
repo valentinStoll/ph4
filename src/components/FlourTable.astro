@@ -4,8 +4,13 @@
  * "Welche Mehle verwende ich?"), rendered from src/content/flours/flours.yaml.
  * One table in the Stückliste language: millimetre paper, black header bar,
  * columns Mehl · Eiweiß (mono, right) · Besonderheit · Wofür. One row group per
- * brand; the brand row carries the mill video once (OriginVideo) where the
- * brand has one. Ballaststoffe stay in the data and are never shown.
+ * brand. Ballaststoffe stay in the data and are never shown.
+ *
+ * Round 7, block 46: a brand with a mill video (Molen de Windotter) shows it
+ * large (OriginVideo), right of its rows on desktop (the table leaves a
+ * column free for it) and under its rows on the phone. The video sits in its
+ * own row at the top of the brand's row group; on desktop it is taken out of
+ * the flow at that spot, on the phone it moves below the brand's rows.
  *
  * Round 6, block 34: the heading "Mehle" has the "Was ich gelernt habe" style
  * and the section folds like the FAQ (HomeFoldSection); the sheet has no
@@ -28,10 +33,11 @@ interface Props {
 
 const { flours, idPrefix = 'mehle' } = Astro.props;
 const titleId = `${idPrefix}-title`;
+const hasVideo = flours.groups.some((group) => group.video);
 ---
 
 <HomeFoldSection id={idPrefix} title="Mehle" section="flours" class="flour-sheet-wrap">
-  <div class="flour-sheet mm-paper">
+  <div class:list={['flour-sheet', 'mm-paper', hasVideo && 'flour-sheet--with-video']}>
     <p class="flour-sheet__intro">{glueUnits(flours.intro)}</p>
     <table class="flour-sheet__table" role="table" aria-labelledby={titleId}>
       <thead class="flour-sheet__columns" role="rowgroup">
@@ -50,19 +56,18 @@ const titleId = `${idPrefix}-title`;
           </th>
         </tr>
       </thead>
-      {flours.groups.map((group, groupIndex) => (
+      {flours.groups.map((group) => (
         <tbody class="flour-sheet__group" role="rowgroup">
+          {group.video && (
+            <tr class="flour-sheet__video-row" role="row">
+              <td colspan="4" role="cell">
+                <OriginVideo name={group.heading} stem={group.video} class="flour-sheet__video" />
+              </td>
+            </tr>
+          )}
           <tr class="flour-sheet__group-row" role="row">
             <th scope="rowgroup" colspan="4" role="rowheader">
-              {group.video ? (
-                <OriginVideo
-                  name={group.heading}
-                  stem={group.video}
-                  id={`${idPrefix}-${groupIndex}`}
-                />
-              ) : (
-                group.heading
-              )}
+              {group.heading}
             </th>
           </tr>
           {group.flours.map((flour) => (
@@ -141,9 +146,30 @@ const titleId = `${idPrefix}-title`;
     text-transform: uppercase;
   }
 
-  /* The video trigger is a button; buttons drop the inherited uppercase. */
-  .flour-sheet__group-row :global(.origin-video__trigger) {
-    text-transform: inherit;
+  /* Round 7, block 46: the mill video in a free column right of the table,
+   * level with its brand row. Its row has no height; the figure keeps its
+   * static (top) position and is pinned to the right edge of the sheet. */
+  .flour-sheet--with-video {
+    --flour-video-width: clamp(240px, 22vw, 320px);
+    --flour-video-gap: 32px;
+    position: relative;
+  }
+
+  .flour-sheet--with-video .flour-sheet__table {
+    width: calc(100% - var(--flour-video-width) - var(--flour-video-gap));
+  }
+
+  .flour-sheet__video-row td {
+    height: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .flour-sheet__video-row :global(.flour-sheet__video) {
+    position: absolute;
+    right: 16px;
+    width: var(--flour-video-width);
+    margin-top: 28px;
   }
 
   .flour-sheet__row > * {
@@ -201,6 +227,33 @@ const titleId = `${idPrefix}-title`;
 
   /* 390: stacked rows, labels above the values, no sideways scrolling. */
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    /* The video goes under its brand's rows, in the flow. */
+    .flour-sheet--with-video .flour-sheet__table {
+      width: 100%;
+    }
+
+    .flour-sheet__group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flour-sheet__video-row {
+      display: block;
+      order: 1;
+    }
+
+    .flour-sheet__video-row td {
+      display: block;
+      height: auto;
+      padding: 16px 12px 22px;
+    }
+
+    .flour-sheet__video-row :global(.flour-sheet__video) {
+      position: static;
+      width: min(100%, 320px);
+      margin-top: 0;
+    }
+
     .flour-sheet__intro {
       padding: 14px 12px;
       font-size: 16px;
@@ -216,7 +269,6 @@ const titleId = `${idPrefix}-title`;
     }
 
     .flour-sheet__table,
-    .flour-sheet__group,
     .flour-sheet__group-row,
     .flour-sheet__group-row th,
     .flour-sheet__row {

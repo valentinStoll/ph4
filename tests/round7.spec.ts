@@ -278,3 +278,42 @@ test.describe('45. Weizenbrot crumb photo square', () => {
     await expect(img).toHaveCSS('object-fit', 'cover');
   });
 });
+
+test.describe('46/48. mill video large beside Molen de Windotter', () => {
+  test('mp4 only, muted loop inline with poster; right of the rows or below on mobile', async ({
+    page,
+  }, testInfo) => {
+    await open(page, '');
+    const flours = page.locator('[data-home-section="flours"]');
+    await flours.locator('summary').click();
+    const figure = flours.locator('[data-origin-video]');
+    const video = figure.locator('video');
+    await expect(video).toHaveJSProperty('muted', true);
+    await expect(video).toHaveJSProperty('loop', true);
+    await expect(video).toHaveAttribute('playsinline', '');
+    await expect(video).toHaveAttribute('poster', /muehle-windotter-poster\.jpg$/);
+    await figure.scrollIntoViewIfNeeded();
+    await expect(video.locator('source')).toHaveCount(1);
+    await expect(video.locator('source')).toHaveAttribute('type', 'video/mp4');
+    expect(await page.content()).not.toContain('.webm');
+
+    const box = (await figure.boundingBox())!;
+    expect(box.width).toBeGreaterThanOrEqual(240);
+    const brand = flours.locator('.flour-sheet__group-row', { hasText: 'Molen de Windotter' });
+    const brandBox = (await brand.boundingBox())!;
+    const lastRow = flours
+      .locator('.flour-sheet__group', { hasText: 'Molen de Windotter' })
+      .locator('.flour-sheet__row')
+      .last();
+    const lastBox = (await lastRow.boundingBox())!;
+    if (testInfo.project.name.startsWith('mobile')) {
+      expect(box.y).toBeGreaterThanOrEqual(lastBox.y + lastBox.height - 1);
+    } else {
+      expect(box.x).toBeGreaterThanOrEqual(brandBox.x + brandBox.width);
+      expect(Math.abs(box.y - brandBox.y)).toBeLessThanOrEqual(40);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      page.viewportSize()!.width,
+    );
+  });
+});
