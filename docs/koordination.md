@@ -19,11 +19,6 @@ Holder: none. The drawing agents A to D build only in their own copies under $TM
 
 | Agent | Task | Files |
 |---|---|---|
-| Grafik A | 01 Dehnen und Falten, 02 Coil Fold | src/components/step-graphics/01-*.astro, 02-*.astro (new), .shots/grafiken/a/ |
-| Grafik B | 03 Einrollen beim Formen, 04 Vernähen | src/components/step-graphics/03-*.astro, 04-*.astro (new), .shots/grafiken/b/ |
-| Grafik C | 05 Vom Gärkorb in den Topf, 06 Backen | src/components/step-graphics/05-*.astro, 06-*.astro (new), .shots/grafiken/c/ |
-| Mehl E | two calmer variants of the flour pantry, check page /test/mehl | new components (FlourPantry variants), src/pages/test/mehl.astro (new), .shots/mehl/ |
-| Grafik D | 07 Starter füttern | src/components/step-graphics/07-*.astro (new), .shots/grafiken/d/ |
 
 ## Anfragen
 
@@ -33,6 +28,9 @@ Holder: none. The drawing agents A to D build only in their own copies under $TM
 
 | Agent | Task | Commits |
 |---|---|---|
+| Grafik A–D | work-step drawings 01–07 on /test/grafiken | 482d033, 56edd43, 9ce7207, ebbbcda, b4b9656, 7f1da77, 743657d |
+| Mehl E | flour pantry variants B, C on /test/mehl | 9eaccc5 |
+| Antworten F | Valentin's answers 1, 2, 3, 5 on part 2 | 810aa84, d1cb7aa, 2ec822d, 4685a2e |
 | Einbau Teil 2 | Valentin's answers and points A to E, REPORT.md section 16 | 26f3655 … 19a1f5d |
 | Agent 21 | stopped by Valentin (aesthetics round restarts later), no document | none |
 | Einbau Teil 1 | points 01 to 16, REPORT.md section 15 | 8c34b71 … 76def6f |
