@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
+import { settleAnimations } from './helpers';
 import { ideasTest } from './ideen-fixtures';
 import { PROJECT_ROOT, basePath } from '../scripts/serve-dist.mjs';
 import { IDEAS_A } from '../src/ideas/registry-a';
@@ -29,6 +30,8 @@ const TEXT_FILE = /\.(html|css|js|xml|txt)$/;
 const IDEA_TRACES = /data-idee|data-ideen|ph4-ideen|ph4Ideas|ideas-panel|ideen-videos|\/ideen\//;
 
 const isDesktop = (projectName: string) => projectName === 'desktop';
+const isReduced = (projectName: string) => projectName.endsWith('-reduced');
+const isMobile = (projectName: string) => projectName.startsWith('mobile');
 const ideaAttributes = (page: Page) =>
   page.evaluate(() =>
     document.documentElement
@@ -203,4 +206,107 @@ ideasTest.describe('ideas build: switch, panel and gallery', () => {
       .analyze();
     expect(violations).toEqual([]);
   });
+});
+
+ideasTest.describe('I-03 Foto aus dem Raster', () => {
+  const ROW = '.recipe-list__item:first-child .recipe-row';
+  const VERSIONS = [{ version: 'a', cell: 4, durationMs: 350 }];
+
+  const photoState = (page: Page) =>
+    page.locator(ROW).evaluate((row) => {
+      const photo = row.querySelector<HTMLElement>('.recipe-row__photo')!;
+      const image = photo.querySelector('img')!;
+      const frame = photo.querySelector<HTMLElement>('.recipe-row__photo-frame')!;
+      return {
+        opacity: getComputedStyle(photo).opacity,
+        dot: parseFloat(getComputedStyle(photo).getPropertyValue('--idea3-dot')),
+        mask: getComputedStyle(image).maskImage,
+        maskSize: getComputedStyle(image).maskSize,
+        imageOutline: getComputedStyle(image).outlineStyle,
+        frameOutline: `${getComputedStyle(frame).outlineStyle} ${getComputedStyle(frame).outlineWidth}`,
+      };
+    });
+
+  async function openList(page: Page, query: string) {
+    await page.goto(`${HOME}${query}`);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator(ROW).scrollIntoViewIfNeeded();
+  }
+
+  ideasTest(
+    'off by default: the photo has no mask and keeps its own frame',
+    async ({ page }, testInfo) => {
+      ideasTest.skip(isMobile(testInfo.project.name), 'hover preview is desktop only');
+      await openList(page, '');
+      await page.locator(ROW).hover();
+      const state = await photoState(page);
+      expect(state.mask).toBe('none');
+      expect(state.imageOutline).toBe('solid');
+      expect(state.frameOutline).toContain('none');
+    },
+  );
+
+  for (const { version, cell, durationMs } of VERSIONS) {
+    ideasTest(
+      `${version}: hover grows a ${cell}px dot raster until the photo is closed`,
+      async ({ page }, testInfo) => {
+        ideasTest.skip(isMobile(testInfo.project.name) || isReduced(testInfo.project.name));
+        await openList(page, `?idee=3${version}`);
+        const before = await photoState(page);
+        expect(before.opacity).toBe('0');
+        expect(before.dot).toBe(0);
+        await page.locator(ROW).hover();
+        // The radius is a transition of the registered property, with the version's duration.
+        const transition = await page.locator(ROW).evaluate((row) => {
+          void (row as HTMLElement).offsetHeight;
+          const running = row
+            .querySelector('.recipe-row__photo')!
+            .getAnimations()
+            .find((animation) => (animation as CSSTransition).transitionProperty === '--idea3-dot');
+          return running?.effect?.getComputedTiming().duration;
+        });
+        expect(transition).toBe(durationMs);
+        await settleAnimations(page);
+        const after = await photoState(page);
+        expect(after.opacity).toBe('1');
+        expect(after.mask).toContain('radial-gradient');
+        expect(after.maskSize).toBe(`${cell}px ${cell}px, ${cell}px ${cell}px`);
+        // Two layers offset by half a cell: closed once the radius passes half a cell.
+        expect(after.dot).toBeGreaterThan(cell / 2);
+        // The 2px frame sits on the frame around the image, not on the masked image.
+        expect(after.imageOutline).toBe('none');
+        expect(after.frameOutline).toBe('solid 2px');
+      },
+    );
+
+    ideasTest(
+      `${version}: keyboard focus shows the photo the same way`,
+      async ({ page }, testInfo) => {
+        ideasTest.skip(isMobile(testInfo.project.name) || isReduced(testInfo.project.name));
+        await openList(page, `?idee=3${version}`);
+        await page.locator(ROW).focus();
+        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press('Tab');
+        await expect(page.locator(ROW)).toBeFocused();
+        await settleAnimations(page);
+        const state = await photoState(page);
+        expect(state.opacity).toBe('1');
+        expect(state.dot).toBeGreaterThan(cell / 2);
+      },
+    );
+
+    ideasTest(
+      `${version}: reduced motion and phones show the photo without a mask`,
+      async ({ page }, testInfo) => {
+        ideasTest.skip(!isMobile(testInfo.project.name) && !isReduced(testInfo.project.name));
+        await openList(page, `?idee=3${version}`);
+        if (!isMobile(testInfo.project.name)) await page.locator(ROW).hover();
+        await settleAnimations(page);
+        const state = await photoState(page);
+        expect(state.mask).toBe('none');
+        // Phones never frame the list photo; desktop keeps the frame on the image.
+        expect(state.imageOutline).toBe(isMobile(testInfo.project.name) ? 'none' : 'solid');
+      },
+    );
+  }
 });

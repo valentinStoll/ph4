@@ -1,7 +1,7 @@
 /**
  * Ideas of area A (home page, navigation, page transition, global elements):
  * I-01 to I-07 from docs/ideen/17-auswahl.md. Owner: agent 18.
- * Set `built: false` in the commit that implements a version.
+ * Set `built: true` in the commit that implements a version.
  */
 import type { IdeaEntry } from './types';
 
@@ -51,7 +51,7 @@ export const IDEAS_A: IdeaEntry[] = [
     area: 'A',
     tryPath: '/#rezepte',
     versions: [
-      { id: 'a', label: '0,35 s, Raster 4 px', built: false },
+      { id: 'a', label: '0,35 s, Raster 4 px', built: true },
       { id: 'b', label: '0,7 s, Raster 7 px, gut sichtbare Punkte', built: false },
     ],
   },

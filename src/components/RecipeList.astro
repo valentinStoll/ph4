@@ -23,6 +23,8 @@ import { Picture } from 'astro:assets';
 import { resolvePhoto } from '../lib/photos';
 import DraftTag from './DraftTag.astro';
 import PhotoPlaceholder from './PhotoPlaceholder.astro';
+import PhotoRaster from '../ideas/i03-photo-raster/PhotoRaster.astro';
+import { IDEAS_ENABLED } from '../lib/ideas';
 import type { RecipeEntry } from '../lib/recipes';
 import { withBase } from '../lib/url';
 
@@ -86,6 +88,7 @@ const { recipes } = Astro.props;
     );
   })}
 </ol>
+{IDEAS_ENABLED && <PhotoRaster />}
 
 <script>
   import { MOBILE_QUERY, onEachPageLoad } from '../lib/pageInit';
