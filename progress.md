@@ -31,6 +31,18 @@ Next (in this order):
 - [ ] 12 plan toggle: the handwritten note ("meine empfehlung …") must not push the work plan down on hover; measure layout shift on hover, tap and toggle on every page type at 1512 and 390, fix clear bugs, list findings in REPORT.md.
 - [ ] 13 BR-06 and BR-07: "an einem tag" is the recommendation and preselected on load; "meine empfehlung" moves to that option, texts word for word.
 - [ ] 14 crumb photo Landbrot: use `src/assets/photos/weizenbrot-krume-quadrat.jpg` on the recipe page and in the flour overview; crop only into a NEW file if a frame needs it, motif centred; before/after shots.
+- [ ] 15 amounts (Valentin, 2026-12-19, verbatim; his item "12", renumbered to avoid a clash):
+  > Mengen: neue Stufe 0,75×. Beschriftungen im Kopf der Stückliste:
+  >
+  > - Laib-Brote: 0,5× "mini Laib" · 0,75× "kleiner Laib" · 1× "1 Laib" · 1,5× "großer Laib" · 2× "2 Laibe"
+  > - Gärkorb-Hinweis: 0,5× "kleinerer gärkorb" · 0,75× "gärkorb oval 25 × 15 cm" · 1× "gärkorb rund ø 22 cm" · 1,5× "größerer gärkorb" · 2× "2 gärkörbe". Überall auf der Seite und im PDF, wo bisher "gärkorb rund ø 22 cm oder oval 25 × 15 cm" steht, entsprechend anpassen.
+  > - Toast: "mini Toast" · "kleiner Toast" · "1 Toastbrot" · "großer Toast" · "2 Toastbrote". Formhinweis darunter wie beim Gärkorb: 0,5× und 0,75× "kleinere form" · 1× wie bisher · 1,5× "größere form" · 2× "2 formen".
+  > - Focaccia: "mini Focaccia" · "kleines Focaccia" · "1 Focaccia" · "großes Focaccia" · "2 Focaccias"
+  > - Ciabatta: "1 Ciabatta" · "1 großes Ciabatta" · "2 Ciabatta" · "3 Ciabatta" · "4 Ciabatta" (TODO(valentin) bleibt)
+  >
+  > Backzeit-Hinweis, PDF und Hydration-Felder (I-10) laufen bei 0,75× mit.
+
+  Notes: the labels map in order to 0,5× · 0,75× · 1× · 1,5× · 2×. A new factor adds PDFs (today 120), so the gate's PDF count changes: state the new count. The 0,75× bake-time hint needs wording; if none exists, use a TODO(valentin) placeholder like the other factors. URL `menge=` handles 0.75 (P-08).
 - [ ] REPORT.md section, final full suite, `docs(einbau): report`.
 
 Open notes:
