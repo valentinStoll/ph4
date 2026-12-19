@@ -60,4 +60,4 @@ Dazu kommt `drawing.css` (0,3 KB), das sich die Zeichnungen teilen. Die CSS-Wert
 
 30 Videos in `.shots/ideen/20-check/videos/`, benannt wie die Galerie sie erwartet: `<nr><fassung>-<1512|390>.webm` (1a, 1b, 1c, 2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, je 1512 und 390). Nach der Nacharbeit neu aufgenommen: 1c, 2b, 4b, 5b, 7a, 7b. I-03 bei 390 zeigt, was ein Handy sieht: keine Änderung.
 
-Galerie: Der Ideen-Build kopiert alle 30 Videos nach `dist-ideen/ideen-videos/`, aber die Seite `/ideen/` zeigt sie noch nicht (überall „video folgt“). Ursache liegt in der Galerie-Technik (`listVideos()` sucht den Ordner vom gebündelten Code aus), nicht an den Ideen. Der Fix ist bei Agent 18 angefragt und war beim Abschluss dieses Berichts noch nicht nachgeprüft.
+Galerie: Nach dem Fix `3a29f63` (die Galerie sucht den Video-Ordner jetzt vom Arbeitsordner aus) zeigt `/ideen/` im Ideen-Build alle 30 Videos von Bereich A. Die Dateien in `dist-ideen/ideen-videos/` sind byte-gleich zu den Aufnahmen. Die 30 Felder von Bereich B zeigen noch „video folgt“. `dist/` enthält weiter keine Spur der Ideen.
