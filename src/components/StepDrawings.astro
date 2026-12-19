@@ -1,20 +1,27 @@
 ---
 /**
- * Cut and rise at the work plan (ideas round I-13 b, Valentin 2026-12-19):
+ * Drawings at the work plan (ideas round I-13 b, Valentin 2026-12-19):
  * the drawings of the steps given, static SVG, no script. Rendered twice by
  * WorkPlan: in the phase column under the phase name (laptop, `place="phase"`)
  * and under the step text (phone, `place="step"`); CSS shows one of them.
  *
- * - cut: the loaf (or the tin of the toast) in cross-section, dough as the
- *   dot raster "Teig", centre line, the one measure in blue.
+ * - cut: the loaf in cross-section, dough as the dot raster "Teig", centre
+ *   line, the one measure in blue.
  * - rise (at the Stockgare): no vessel. The dough ball before ("start") and
  *   after (the goal of this bread, "+50 %") side by side on one base line,
  *   all in ink; a dashed line carries the height at the start over to the
  *   ball at the goal. A goal with a range shows both ends.
  *
- * Scale: 8px per cm. The loaf is 20 cm wide (loaf.widthCm of the round
- * loaves) and the tin 9 × 10 cm; neither size is written anywhere, only the
- * measure from the step text is. The dough ball at the start has a free size
+ * Toast, Focaccia and Ciabatta are not cut (Einbau 24); they show their
+ * shaping in the same line types (src/lib/stepDrawings.ts names the kinds):
+ * rolls and tin-rise (toast), dimples and dimple-section (focaccia), divide
+ * (ciabatta). The words inside these drawings are drafts, as the mono line
+ * below each drawing says ("entwurf").
+ *
+ * Scale: the loaf 8px per cm, 20 cm wide (loaf.widthCm of the round loaves);
+ * the toast tin 5px per cm in its long section (21,5 × 11 cm); no size is
+ * written anywhere, only the measure from the step text is. The start level
+ * in the tin is free, like the ball at the start. The dough ball at the start has a free size
  * and no measure; the goal is the same ball with (1 + goal) times the volume,
  * so every length grows by the cube root of that.
  *
@@ -36,7 +43,7 @@ interface Props {
 const { recipeCode, plan, steps, place } = Astro.props;
 const planDrawings = stepDrawingsOf(recipeCode, plan);
 const drawings = steps.flatMap(({ number }) =>
-  planDrawings[number] ? [{ number, drawing: planDrawings[number] }] : [],
+  (planDrawings[number] ?? []).map((drawing) => ({ number, drawing })),
 );
 
 /** Pixels per centimetre. */
@@ -90,35 +97,241 @@ function loafCut() {
   };
 }
 
-/** Tin in section: the lid as a dashed line, the dough 1.5 to 2 cm below the rim. */
-function tinCut(measure: string) {
-  const cm = CM;
-  const tinWidth = 9 * cm;
-  const tinHeight = 10 * cm;
-  const left = 5;
-  const right = left + tinWidth;
-  const rim = 8;
-  const base = rim + tinHeight;
+/** A thin arrow to the right, from x to x. */
+const arrowRight = (from: number, to: number, y: number) =>
+  `M${from} ${y}H${to}M${to - 4} ${y - 3}L${to} ${y}L${to - 4} ${y + 3}`;
+
+/** A row of light domes between two walls: crests at `crest`, valleys at `valley`. */
+function domes(left: number, right: number, crest: number, valley: number, count: number) {
+  const span = (right - left) / count;
+  // A cubic with both handles at one height reaches three quarters of it.
+  const handle = round(valley + (crest - valley) / 0.75);
+  let path = '';
+  for (let index = 0; index < count; index += 1) {
+    const from = left + index * span;
+    path += `C${round(from + span * 0.25)} ${handle} ${round(from + span * 0.75)} ${handle} ${round(from + span)} ${valley}`;
+  }
+  return path;
+}
+
+/** The toast tin in its long section (21,5 × 11 cm), 5px per cm. */
+const TIN = { cm: 5, left: 2, width: 107.5, height: 55 };
+
+/** A rolled-up piece from its end: the roll and its windings, the seam at the bottom. */
+function roll(centreX: number, centreY: number, radius: number) {
+  const points: string[] = [];
+  const turns = 2.25;
+  for (let step = 0; step <= 48; step += 1) {
+    const share = step / 48;
+    const angle = Math.PI / 2 + share * turns * 2 * Math.PI;
+    const distance = radius * (1 - 0.82 * share);
+    points.push(
+      `${round(centreX + distance * Math.cos(angle))} ${round(centreY + distance * Math.sin(angle))}`,
+    );
+  }
+  return { centreX, centreY, radius, windings: `M${points.join('L')}` };
+}
+
+/** Toast, shaping: three pieces, each a strip, rolled up tight, seam down in the tin. */
+function toastRolls() {
+  const rowY = 14;
+  const pieces = [10, 31, 52].map((x) => ({ x, y: rowY, radius: 9 }));
+  const strip = { x: 84, y: 1, width: 12, height: 26, rx: 5 };
+  const single = roll(129, rowY, 12);
+  const rim = 42;
+  const base = rim + TIN.height;
+  const right = TIN.left + TIN.width;
+  const radius = 16;
+  const inTin = [1, 3, 5].map((sixth) =>
+    roll(round(TIN.left + (TIN.width * sixth) / 6), base - radius - 1, radius),
+  );
+  const seamX = inTin[1].centreX;
+  return {
+    width: 142,
+    height: base + 19,
+    pieces,
+    strip,
+    single,
+    arrows: arrowRight(66, 78, rowY) + arrowRight(101, 112, rowY),
+    tin: `M${TIN.left} ${rim}V${base}H${right}V${rim}`,
+    inTin,
+    // From the seam of the middle roll down to its word.
+    leader: `M${seamX} ${base + 1}V${base + 6}`,
+    labelAt: [seamX, base + 16],
+  };
+}
+
+/** Toast, Stückgare: the dough in the tin from the start up to the measure below the rim. */
+function tinRise(measure: string) {
+  const { cm, left, width, height } = TIN;
+  const right = left + width;
+  const rim = 10;
+  const base = rim + height;
   const [near, far] = (measure.match(/\d+(,\d+)?/g) ?? []).map(
     (value) => Number(value.replace(',', '.')) * cm,
   );
+  // Three light domes from the three rolls: crests at the nearer end of the
+  // measure, the valleys a little below the farther end.
+  const crest = rim + near;
+  const valley = rim + far + 2;
+  // The start: a free level (half the tin), no measure.
+  const startCrest = round(base - height * 0.5);
+  const startValley = startCrest + 3;
   const measureX = right + 7;
+  const labelX = measureX + 5;
   return {
-    width: measureX + 6 + labelWidth(measure),
-    height: base + 8,
-    left,
-    right,
-    rim,
-    base,
-    centre: left + tinWidth / 2,
+    width: labelX + labelWidth(measure),
+    height: base + 3,
     tin: `M${left} ${rim}V${base}H${right}V${rim}`,
-    lid: `M${left - 4} ${rim - 4}H${right + 4}`,
-    // The two levels of the dough: the range of the measure.
-    levels: `M${left} ${rim + far}H${right}M${left} ${rim + near}H${right}`,
-    dough: { x: left, y: rim + far, width: tinWidth, height: tinHeight - far },
-    bounds: `M${right} ${rim}H${measureX + 3}M${right} ${rim + near}H${measureX + 3}M${right} ${rim + far}H${measureX + 3}`,
-    measure: `M${measureX} ${rim}V${rim + far}M${measureX - 3} ${rim}h6M${measureX - 3} ${rim + near}h6M${measureX - 3} ${rim + far}h6`,
-    labelAt: [measureX + 6, round(rim + (near + far) / 2 + 3.5)],
+    lid: `M${left - 2} ${rim - 5}H${right + 2}`,
+    dough: `M${left} ${base}V${valley}${domes(left, right, crest, valley, 3)}V${base}Z`,
+    surface: `M${left} ${valley}${domes(left, right, crest, valley, 3)}`,
+    start: `M${left} ${startValley}${domes(left, right, startCrest, startValley, 3)}`,
+    bounds: `M${right} ${rim}H${measureX + 3}M${right} ${crest}H${measureX + 3}M${right} ${rim + far}H${measureX + 3}`,
+    measure: `M${measureX} ${rim}V${rim + far}M${measureX - 3} ${rim}h6M${measureX - 3} ${crest}h6M${measureX - 3} ${rim + far}h6`,
+    labelAt: [labelX, round(rim + (near + far) / 2 + 3.5)],
+    startLeader: `M${right} ${startValley}H${measureX + 3}`,
+    startLabelAt: [labelX, startValley + 3.5],
+  };
+}
+
+/** Focaccia: the tray from above, the dough with evenly spread dimples (offset rows). */
+function focacciaDimples() {
+  const tray = { x: 1, y: 1, width: 150, height: 100, rx: 10 };
+  const inset = 6;
+  const dough = {
+    x: tray.x + inset,
+    y: tray.y + inset,
+    width: tray.width - 2 * inset,
+    height: tray.height - 2 * inset,
+    rx: 7,
+  };
+  const radius = 4.5;
+  const rows = 5;
+  const dimples: { x: number; y: number }[] = [];
+  for (let row = 0; row < rows; row += 1) {
+    const count = row % 2 === 0 ? 6 : 5;
+    for (let index = 0; index < count; index += 1) {
+      dimples.push({
+        x: round(dough.x + (dough.width * (index + (row % 2 === 0 ? 0.5 : 1))) / 6),
+        y: round(dough.y + (dough.height * (row + 0.5)) / rows),
+      });
+    }
+  }
+  const { x, y, width, height, rx } = dough;
+  const outline = `M${x + rx} ${y}H${x + width - rx}A${rx} ${rx} 0 0 1 ${x + width} ${y + rx}V${y + height - rx}A${rx} ${rx} 0 0 1 ${x + width - rx} ${y + height}H${x + rx}A${rx} ${rx} 0 0 1 ${x} ${y + height - rx}V${y + rx}A${rx} ${rx} 0 0 1 ${x + rx} ${y}Z`;
+  const ring = (dimple: { x: number; y: number }, r: number) =>
+    `M${round(dimple.x - r)} ${dimple.y}A${r} ${r} 0 1 0 ${round(dimple.x + r)} ${dimple.y}A${r} ${r} 0 1 0 ${round(dimple.x - r)} ${dimple.y}Z`;
+  // The far wall of each dimple: a short arc inside its rim, on the upper left.
+  const wall = (dimple: { x: number; y: number }) => {
+    const r = radius - 2;
+    return `M${round(dimple.x - r)} ${round(dimple.y + 0.6)}A${r} ${r} 0 0 1 ${round(dimple.x + 0.6)} ${round(dimple.y - r)}`;
+  };
+  return {
+    width: tray.x + tray.width + 1,
+    height: tray.y + tray.height + 1,
+    tray,
+    // The raster leaves the dimples out (even-odd): they are pressed to the bottom.
+    dough: outline + dimples.map((dimple) => ring(dimple, radius)).join(''),
+    doughEdge: outline,
+    rims: dimples.map((dimple) => ring(dimple, radius)).join(''),
+    walls: dimples.map(wall).join(''),
+    count: dimples.length,
+  };
+}
+
+/** Focaccia: one dimple in section. Above the finger down to the bottom, below the dough sprung back. */
+function dimpleSection() {
+  const slab = 74;
+  const left = 3;
+  const thickness = 22;
+  const finger = 5;
+  const centre = left + slab / 2;
+  /** A slab of dough with one dip: its outline, and the dip alone from surface to surface. */
+  const profile = (top: number, depth: number, steep: boolean) => {
+    const base = top + thickness;
+    const bottom = top + depth;
+    const reach = steep ? finger + 5 : 13;
+    const waist = steep ? finger : 5;
+    const turn = round(bottom - (steep ? finger : depth * 0.5));
+    const shoulder = round(top + depth * 0.2);
+    // A cubic with both handles at one height reaches three quarters of it.
+    const handle = round(turn + (bottom - turn) / 0.75);
+    const curve = `C${centre - waist} ${top} ${centre - waist} ${shoulder} ${centre - waist} ${turn}C${centre - waist} ${handle} ${centre + waist} ${handle} ${centre + waist} ${turn}C${centre + waist} ${shoulder} ${centre + waist} ${top} ${centre + reach} ${top}`;
+    return {
+      base,
+      path: `M${left} ${base}V${top}H${centre - reach}${curve}H${left + slab}V${base}Z`,
+      dip: `M${centre - reach} ${top}${curve}`,
+      tray: `M${left - 3} ${base}H${left + slab + 3}`,
+      labelY: round(top + thickness / 2 + 3.5),
+    };
+  };
+  const pressedTop = 24;
+  const sprungTop = pressedTop + thickness + 16;
+  const pressed = profile(pressedTop, thickness - 1, true);
+  const sprung = profile(sprungTop, thickness * 0.55, false);
+  // The same pressed dimple under the sprung-back one: where the finger was.
+  const before = profile(sprungTop, thickness - 1, true);
+  const fingerTip = pressed.base - 2.5;
+  const labelX = left + slab + 9;
+  return {
+    // The labels are the longest part: 13 signs of the mono at 10px.
+    width: labelX + 13 * 7,
+    height: sprung.base + 3,
+    pressed: pressed.path,
+    sprung: sprung.path,
+    before: before.dip,
+    trays: pressed.tray + sprung.tray,
+    // The finger: two sides and a round tip, open at the top (it comes from above).
+    finger: `M${centre - finger + 1.5} 2V${round(fingerTip - finger + 1.5)}A${finger - 1.5} ${finger - 1.5} 0 0 0 ${centre + finger - 1.5} ${round(fingerTip - finger + 1.5)}V2`,
+    pressedLabelAt: [labelX, pressed.labelY],
+    sprungLabelAt: [labelX, sprung.labelY],
+  };
+}
+
+/** Ciabatta: the dough cut in two with the dough card, then both pieces upright on the tray. */
+function ciabattaDivide() {
+  // The dough from above, the card stands in the cut (seen on its edge).
+  const doughTop = 9;
+  const doughHeight = 38;
+  const half = 30;
+  const cut = 4;
+  const leftAt = 8;
+  const corner = 9;
+  const doughBottom = doughTop + doughHeight;
+  const cutAt = leftAt + half;
+  const halves = [
+    `M${cutAt} ${doughTop}H${leftAt + corner}A${corner} ${corner} 0 0 0 ${leftAt} ${doughTop + corner}V${doughBottom - corner}A${corner} ${corner} 0 0 0 ${leftAt + corner} ${doughBottom}H${cutAt}Z`,
+    `M${cutAt + cut} ${doughTop}H${cutAt + cut + half - corner}A${corner} ${corner} 0 0 1 ${cutAt + cut + half} ${doughTop + corner}V${doughBottom - corner}A${corner} ${corner} 0 0 1 ${cutAt + cut + half - corner} ${doughBottom}H${cutAt + cut}Z`,
+  ];
+  const card = { x: cutAt + 0.5, y: 1, width: cut - 1, height: doughHeight + 16 };
+  const shelfY = 4;
+  const labelX = cutAt + cut + half + 12;
+  // The tray from above with the two pieces upright, side by side.
+  const tray = { x: 1, y: doughBottom + 18, width: 112, height: 66, rx: 6 };
+  const piece = { width: 26, height: 50, rx: 6 };
+  const between = 22;
+  const firstX = round(tray.x + (tray.width - 2 * piece.width - between) / 2);
+  const pieceY = tray.y + (tray.height - piece.height) / 2;
+  const pieces = [firstX, firstX + piece.width + between].map((x) => ({ x, y: pieceY, ...piece }));
+  const gapFrom = firstX + piece.width + 3;
+  const gapTo = firstX + piece.width + between - 3;
+  const gapY = round(pieceY + piece.height / 2);
+  const gapCentre = (gapFrom + gapTo) / 2;
+  const trayBottom = tray.y + tray.height;
+  return {
+    width: Math.max(tray.x + tray.width + 1, labelX + labelWidth('teigkarte') + 6),
+    height: trayBottom + 17,
+    halves,
+    card,
+    cardLeader: `M${card.x + card.width} ${shelfY}H${labelX - 3}`,
+    cardLabelAt: [labelX, shelfY + 3.5],
+    tray,
+    pieces,
+    // The gap between the pieces: a thin line with two heads, and a leader to its word.
+    gap: `M${gapFrom} ${gapY}H${gapTo}M${gapFrom + 4} ${gapY - 3}L${gapFrom} ${gapY}L${gapFrom + 4} ${gapY + 3}M${gapTo - 4} ${gapY - 3}L${gapTo} ${gapY}L${gapTo - 4} ${gapY + 3}`,
+    gapLeader: `M${gapCentre} ${gapY + 4}V${trayBottom + 5}`,
+    gapLabelAt: [gapCentre, trayBottom + 14],
   };
 }
 
@@ -167,9 +380,23 @@ function riseOf(goal: string) {
   };
 }
 
-/* TODO(valentin): the mono line below a drawing is a draft (one word, shown with the "entwurf" mark). */
+/* TODO(valentin): the mono line below a drawing is a draft (shown with the "entwurf" mark). */
 const CUT_NOTE = 'schnitt';
 const RISE_NOTE = 'stockgare';
+/* TODO(valentin): drafts, Einbau 24: the lines below the new drawings and the words inside them. */
+const ROLLS_NOTE = 'formen';
+const TIN_RISE_NOTE = 'stückgare';
+const DIMPLES_NOTE = 'dellen';
+const DIMPLE_SECTION_NOTE = 'delle im schnitt';
+const DIVIDE_NOTE = 'teilen';
+const DRAFT_LABELS = {
+  seamDown: 'naht unten',
+  start: 'start',
+  toTheBottom: 'bis zum boden',
+  springsBack: 'federt zurück',
+  doughCard: 'teigkarte',
+  gap: 'abstand',
+};
 ---
 
 {drawings.length > 0 && (
@@ -218,7 +445,7 @@ const RISE_NOTE = 'stockgare';
           </span>
         );
       }
-      if (drawing.template === 'loaf') {
+      if (drawing.kind === 'cut') {
         const loaf = loafCut();
         return (
           <span class="step-drawing" data-drawing="cut" data-step={number}>
@@ -252,29 +479,221 @@ const RISE_NOTE = 'stockgare';
           </span>
         );
       }
-      const tin = tinCut(drawing.measure);
+      if (drawing.kind === 'rolls') {
+        const rolls = toastRolls();
+        return (
+          <span class="step-drawing" data-drawing="rolls" data-step={number}>
+            <svg
+              class="drawing"
+              width={rolls.width}
+              height={rolls.height}
+              viewBox={`0 0 ${rolls.width} ${rolls.height}`}
+              aria-hidden="true"
+              focusable="false"
+            >
+              {rolls.pieces.map((piece) => (
+                <>
+                  <circle
+                    class="drawing__dots"
+                    stroke="none"
+                    cx={piece.x}
+                    cy={piece.y}
+                    r={piece.radius}
+                  />
+                  <circle
+                    class="drawing__edge"
+                    cx={piece.x}
+                    cy={piece.y}
+                    r={piece.radius}
+                    data-rolls="piece"
+                  />
+                </>
+              ))}
+              <path class="drawing__thin" d={rolls.arrows} />
+              <rect class="drawing__dots" stroke="none" {...rolls.strip} />
+              <rect class="drawing__edge" {...rolls.strip} data-rolls="strip" />
+              {[rolls.single, ...rolls.inTin].map((rolled, index) => (
+                <>
+                  <circle
+                    class="drawing__dots"
+                    stroke="none"
+                    cx={rolled.centreX}
+                    cy={rolled.centreY}
+                    r={rolled.radius}
+                  />
+                  <circle
+                    class="drawing__edge"
+                    cx={rolled.centreX}
+                    cy={rolled.centreY}
+                    r={rolled.radius}
+                    data-rolls={index === 0 ? 'roll' : 'roll-in-tin'}
+                  />
+                  <path class="drawing__thin" d={rolled.windings} />
+                </>
+              ))}
+              <path class="drawing__edge" d={rolls.tin} data-rolls="tin" />
+              <path class="drawing__thin" d={rolls.leader} />
+              <text
+                class="drawing__label"
+                x={rolls.labelAt[0]}
+                y={rolls.labelAt[1]}
+                text-anchor="middle"
+              >
+                {glued(DRAFT_LABELS.seamDown)}
+              </text>
+            </svg>
+            <span class="drawing-note">
+              {ROLLS_NOTE}
+              <DraftTag />
+            </span>
+          </span>
+        );
+      }
+      if (drawing.kind === 'tin-rise') {
+        const tin = tinRise(drawing.measure);
+        return (
+          <span class="step-drawing" data-drawing="tin-rise" data-step={number}>
+            <svg
+              class="drawing"
+              width={tin.width}
+              height={tin.height}
+              viewBox={`0 0 ${tin.width} ${tin.height}`}
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path class="drawing__dots" stroke="none" d={tin.dough} />
+              <path class="drawing__thin" d={tin.surface} data-tin-rise="goal" />
+              <path class="drawing__hidden" d={tin.start} data-tin-rise="start" />
+              <path class="drawing__edge" d={tin.tin} />
+              <path class="drawing__hidden" d={tin.lid} data-tin-rise="lid" />
+              <path class="drawing__thin" d={tin.bounds + tin.startLeader} />
+              <path class="drawing__measure" d={tin.measure} />
+              <text
+                class="drawing__label"
+                x={tin.labelAt[0]}
+                y={tin.labelAt[1]}
+                data-drawing-measure
+              >
+                {glued(drawing.measure)}
+              </text>
+              <text class="drawing__label" x={tin.startLabelAt[0]} y={tin.startLabelAt[1]}>
+                {DRAFT_LABELS.start}
+              </text>
+            </svg>
+            <span class="drawing-note">
+              {TIN_RISE_NOTE}
+              <DraftTag />
+            </span>
+          </span>
+        );
+      }
+      if (drawing.kind === 'dimples') {
+        const tray = focacciaDimples();
+        return (
+          <span class="step-drawing" data-drawing="dimples" data-step={number}>
+            <svg
+              class="drawing"
+              width={tray.width}
+              height={tray.height}
+              viewBox={`0 0 ${tray.width} ${tray.height}`}
+              aria-hidden="true"
+              focusable="false"
+              data-dimples={tray.count}
+            >
+              <path class="drawing__dots" stroke="none" fill-rule="evenodd" d={tray.dough} />
+              <path class="drawing__thin" d={tray.doughEdge + tray.rims} />
+              <path class="drawing__thin" d={tray.walls} />
+              <rect class="drawing__edge" {...tray.tray} />
+            </svg>
+            <span class="drawing-note">
+              {DIMPLES_NOTE}
+              <DraftTag />
+            </span>
+          </span>
+        );
+      }
+      if (drawing.kind === 'dimple-section') {
+        const section = dimpleSection();
+        return (
+          <span class="step-drawing" data-drawing="dimple-section" data-step={number}>
+            <svg
+              class="drawing"
+              width={section.width}
+              height={section.height}
+              viewBox={`0 0 ${section.width} ${section.height}`}
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path class="drawing__dots" stroke="none" d={section.pressed} />
+              <path class="drawing__thin" d={section.pressed} data-dimple="pressed" />
+              <path class="drawing__dots" stroke="none" d={section.sprung} />
+              <path class="drawing__thin" d={section.sprung} data-dimple="sprung" />
+              <path class="drawing__hidden" d={section.before} data-dimple="before" />
+              <path class="drawing__edge" d={section.trays} />
+              <path class="drawing__thin" d={section.finger} data-dimple="finger" />
+              <text
+                class="drawing__label"
+                x={section.pressedLabelAt[0]}
+                y={section.pressedLabelAt[1]}
+              >
+                {glued(DRAFT_LABELS.toTheBottom)}
+              </text>
+              <text
+                class="drawing__label"
+                x={section.sprungLabelAt[0]}
+                y={section.sprungLabelAt[1]}
+              >
+                {glued(DRAFT_LABELS.springsBack)}
+              </text>
+            </svg>
+            <span class="drawing-note">
+              {DIMPLE_SECTION_NOTE}
+              <DraftTag />
+            </span>
+          </span>
+        );
+      }
+      const divide = ciabattaDivide();
       return (
-        <span class="step-drawing" data-drawing="cut" data-step={number}>
+        <span class="step-drawing" data-drawing="divide" data-step={number}>
           <svg
             class="drawing"
-            width={tin.width}
-            height={tin.height}
-            viewBox={`0 0 ${tin.width} ${tin.height}`}
+            width={divide.width}
+            height={divide.height}
+            viewBox={`0 0 ${divide.width} ${divide.height}`}
             aria-hidden="true"
             focusable="false"
           >
-            <rect class="drawing__dots" stroke="none" {...tin.dough} />
-            <path class="drawing__edge" d={tin.tin} />
-            <path class="drawing__hidden" d={tin.lid} />
-            <path class="drawing__axis" d={`M${tin.centre} 0V${tin.base + 8}`} />
-            <path class="drawing__thin" d={tin.levels + tin.bounds} />
-            <path class="drawing__measure" d={tin.measure} />
-            <text class="drawing__label" x={tin.labelAt[0]} y={tin.labelAt[1]} data-drawing-measure>
-              {glued(drawing.measure)}
+            {divide.halves.map((half) => (
+              <>
+                <path class="drawing__dots" stroke="none" d={half} />
+                <path class="drawing__edge" d={half} data-divide="half" />
+              </>
+            ))}
+            <rect class="drawing__paper drawing__thin" {...divide.card} data-divide="card" />
+            <path class="drawing__thin" d={divide.cardLeader} />
+            <text class="drawing__label" x={divide.cardLabelAt[0]} y={divide.cardLabelAt[1]}>
+              {DRAFT_LABELS.doughCard}
+            </text>
+            <rect class="drawing__edge" {...divide.tray} data-divide="tray" />
+            {divide.pieces.map((piece) => (
+              <>
+                <rect class="drawing__dots" stroke="none" {...piece} />
+                <rect class="drawing__edge" {...piece} data-divide="piece" />
+              </>
+            ))}
+            <path class="drawing__thin" d={divide.gap + divide.gapLeader} />
+            <text
+              class="drawing__label"
+              x={divide.gapLabelAt[0]}
+              y={divide.gapLabelAt[1]}
+              text-anchor="middle"
+            >
+              {DRAFT_LABELS.gap}
             </text>
           </svg>
           <span class="drawing-note">
-            {CUT_NOTE}
+            {DIVIDE_NOTE}
             <DraftTag />
           </span>
         </span>
