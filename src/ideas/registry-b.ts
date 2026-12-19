@@ -23,30 +23,6 @@ export const IDEAS_B: IdeaEntry[] = [
     ],
   },
   {
-    number: 9,
-    title: 'Der Zeitplan zeichnet sich',
-    summary:
-      'Kommt der Beispiel-Zeitplan ins Bild, wird er einmal mit gleichbleibender Geschwindigkeit freigelegt, sodass man in zwei Sekunden sieht, wo man etwas tun muss und wo man wartet.',
-    area: 'B',
-    tryPath: RECIPE_PATH,
-    versions: [
-      { id: 'a', label: '1 s, nur die Kante wandert', built: true },
-      { id: 'b', label: '2,1 s, mit blauer Stiftlinie, Marken erscheinen am Stift', built: true },
-    ],
-  },
-  {
-    number: 10,
-    title: 'Bäckerprozent-Maßstab',
-    summary:
-      'In der Stückliste zeigt ein Strich pro Zutat ihren Anteil am Mehl (Mehl = 100 %), damit man ohne Rechnen sieht, dass Ciabatta viel nasser ist als Weizenbrot.',
-    area: 'B',
-    tryPath: RECIPE_PATH,
-    versions: [
-      { id: 'a', label: 'eine Maßstabsleiste unter der letzten Zeile', built: true },
-      { id: 'b', label: 'ein Strich pro Zeile, Skala am Fuß', built: true },
-    ],
-  },
-  {
     number: 11,
     title: 'Zählwerk in der Stückliste',
     summary:

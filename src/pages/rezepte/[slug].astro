@@ -46,7 +46,6 @@ import { IDEAS_ENABLED } from '../../lib/ideas';
 import TimeBand from '../../ideas/i08-time-band/TimeBand.astro';
 import FromNow from '../../ideas/i08-time-band/FromNow.astro';
 import Counter from '../../ideas/i11-counter/Counter.astro';
-import ScheduleDraws from '../../ideas/i09-schedule-draws/ScheduleDraws.astro';
 import PartsFollow from '../../ideas/i12-parts-follow/PartsFollow.astro';
 import DrawingPatterns from '../../components/DrawingPatterns.astro';
 
@@ -314,7 +313,6 @@ const pdfLinkData = {
           <ScheduleBar plan={plan} hidden={plan.id !== defaultPlan.id} />
         ))}
       </div>
-      {IDEAS_ENABLED && <ScheduleDraws />}
     </section>
 
     <section class="recipe-pdf" aria-labelledby="pdf-heading">
@@ -377,11 +375,13 @@ const pdfLinkData = {
   import { onEachPageLoad } from '../../lib/pageInit';
   import { initRecipeControls } from '../../lib/recipeControls';
   import { initPartsSheet } from '../../lib/partsSheet';
+  import { initScheduleDraws } from '../../lib/scheduleDraws';
 
   onEachPageLoad('[data-recipe]', (root) => {
     const cleanups = [initRecipeControls(root), initPartsSheet(root)];
     return () => cleanups.forEach((cleanup) => cleanup?.());
   });
+  onEachPageLoad('.recipe-schedule__bars', initScheduleDraws);
 </script>
 
 <style>

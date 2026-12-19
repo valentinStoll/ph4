@@ -30,7 +30,12 @@ export async function settleAnimations(page: Page) {
     void document.body.offsetHeight;
     const finite = document
       .getAnimations()
-      .filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime ?? 0));
+      // A paused one waits for its moment (the schedule that draws itself when it comes into view).
+      .filter(
+        (animation) =>
+          animation.playState !== 'paused' &&
+          Number.isFinite(animation.effect?.getComputedTiming().endTime ?? 0),
+      );
     await Promise.all(finite.map((animation) => animation.finished.catch(() => undefined)));
   });
 }

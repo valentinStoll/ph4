@@ -1,6 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
+import { afterFrames } from './helpers';
 
 // Schedule bar (task 2.2) on the internal check page with every BR-01 plan.
 const PAGE = `${basePath()}test/schedule/`;
@@ -189,4 +190,223 @@ test('mobile notes are centred on their own hour (no drift below the tick)', asy
       ).toBeLessThanOrEqual(2);
     }
   }
+});
+
+// The Beispiel-Zeitplan draws itself on the recipe page (src/lib/scheduleDraws.ts).
+test.describe('the plan draws itself', () => {
+  const RECIPE = `${basePath()}rezepte/br-01-weizenbrot/`;
+  const BARS = '.recipe-schedule__bars';
+  const isReduced = (project: string) => project.endsWith('-reduced');
+
+  /** Every animation on the visible drawing, by the part it sits on. */
+  const covers = (page: Page) =>
+    page.locator(`${BARS} .schedule:not([hidden])`).evaluate((figure) => {
+      const drawing = [
+        ...figure.querySelectorAll<HTMLElement>('.schedule__horizontal, .schedule__vertical'),
+      ].find((element) => element.getClientRects().length > 0)!;
+      const list = (selector: string) =>
+        [...drawing.querySelectorAll<HTMLElement>(selector)].flatMap((element) =>
+          element.getAnimations().map((animation) => {
+            const effect = animation.effect as KeyframeEffect;
+            const timing = effect.getTiming();
+            const frames = effect.getKeyframes();
+            return {
+              state: animation.playState,
+              delay: Math.round(Number(timing.delay ?? 0)),
+              duration: Number(timing.duration),
+              end: Number(timing.delay ?? 0) + Number(timing.duration),
+              frames: frames.length,
+              steps: frames.filter((frame) => frame.easing === 'steps(1)').length,
+              properties: [
+                ...new Set(
+                  frames.flatMap((frame) =>
+                    Object.keys(frame).filter(
+                      (key) => !['offset', 'computedOffset', 'easing', 'composite'].includes(key),
+                    ),
+                  ),
+                ),
+              ],
+              letters: (element.textContent ?? '').replace(/\s/g, '').length,
+              signs: (element.textContent ?? '').trim().replace(/\s+/g, ' ').length,
+            };
+          }),
+        );
+      const pen = drawing.querySelector<HTMLElement>('.schedule-pen');
+      return {
+        bar: list('.schedule__bar'),
+        marks: list('.sh__mark, .sh__day, .sv__mark, .sv__day'),
+        notes: list('.sh__note, .sv__note'),
+        strokes: list('.sh__stroke'),
+        end: list('.schedule__end'),
+        pen: pen && {
+          colour: getComputedStyle(pen).backgroundColor,
+          animations: list('.schedule-pen'),
+        },
+        everything: list('*'),
+      };
+    });
+
+  async function showSchedule(page: Page) {
+    await page.evaluate(
+      (selector) => document.querySelector(selector)!.scrollIntoView({ block: 'start' }),
+      BARS,
+    );
+  }
+
+  test('reduced motion: the plan stands finished, nothing covers it', async ({
+    page,
+  }, testInfo) => {
+    test.skip(!isReduced(testInfo.project.name), 'reduced motion only');
+    await page.goto(RECIPE);
+    await afterFrames(page);
+    await expect(page.locator(BARS)).not.toHaveAttribute('data-schedule-drawing');
+    const state = await covers(page);
+    expect(state.everything).toEqual([]);
+    expect(state.pen).toBeNull();
+  });
+
+  test.describe('with movement', () => {
+    test.beforeEach(({}, testInfo) =>
+      test.skip(isReduced(testInfo.project.name), 'no movement under reduced motion'),
+    );
+
+    test('waits covered, then pen, marks one after the other, notes letter by letter, about 3 s', async ({
+      page,
+    }) => {
+      await page.goto(RECIPE);
+      await expect(page.locator(BARS)).toHaveAttribute('data-schedule-drawing', '');
+      const waiting = await covers(page);
+
+      // Everything waits; only transform, opacity and clip-path are animated.
+      expect(waiting.everything.length).toBeGreaterThan(10);
+      for (const animation of waiting.everything) {
+        expect(animation.state).toBe('paused');
+        expect(['clipPath', 'opacity', 'transform']).toEqual(
+          expect.arrayContaining(animation.properties),
+        );
+      }
+      // The pen: accent blue, 2.1 s, then it leaves.
+      expect(waiting.bar).toHaveLength(1);
+      expect(waiting.bar[0]).toMatchObject({ delay: 0, duration: 2100 });
+      expect(waiting.pen!.colour).toBe('rgb(26, 53, 196)');
+      expect(waiting.pen!.animations.map((animation) => animation.end)).toEqual([2100, 2300]);
+
+      // Texts come one after the other: no two marks and no two notes at once.
+      const apart = (delays: number[]) => {
+        const sorted = [...delays].sort((a, b) => a - b);
+        return sorted.slice(1).every((delay, index) => delay - sorted[index] >= 90);
+      };
+      expect(waiting.marks.length).toBeGreaterThan(3);
+      expect(apart(waiting.marks.map((mark) => mark.delay))).toBe(true);
+      expect(waiting.notes.length).toBeGreaterThan(3);
+      expect(apart(waiting.notes.map((note) => note.delay))).toBe(true);
+
+      // A note is written letter by letter: one step per letter, fast.
+      for (const note of waiting.notes) {
+        expect(note.properties).toEqual(['clipPath']);
+        // A space at a line break has no box, every other sign is one step.
+        expect(note.steps).toBeGreaterThanOrEqual(note.letters + 1);
+        expect(note.steps).toBeLessThanOrEqual(note.signs + 1);
+        expect(note.duration / note.steps).toBeLessThanOrEqual(26);
+        expect(note.delay).toBeLessThanOrEqual(2100 + 90 * waiting.notes.length);
+      }
+      // "genießen" last; the whole run takes about 3 s.
+      expect(waiting.end[0]).toMatchObject({ delay: 2100, duration: 350 });
+      const total = Math.max(...waiting.everything.map((animation) => animation.end));
+      expect(total).toBeGreaterThanOrEqual(2450);
+      expect(total).toBeLessThanOrEqual(3000);
+
+      // The run: no long task, no layout shift, the frames keep coming.
+      await page.evaluate(() => {
+        const record = { longTasks: 0, shift: 0, gaps: [] as number[], running: true };
+        Object.assign(window, { scheduleRecord: record });
+        new PerformanceObserver((list) => {
+          record.longTasks += list.getEntries().length;
+        }).observe({ type: 'longtask', buffered: false });
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            const shift = entry as PerformanceEntry & { value: number; hadRecentInput: boolean };
+            if (!shift.hadRecentInput) record.shift += shift.value;
+          }
+        }).observe({ type: 'layout-shift', buffered: false });
+        let last = performance.now();
+        const frame = (now: number) => {
+          record.gaps.push(now - last);
+          last = now;
+          if (record.running) requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      });
+      const before = await page
+        .locator('.recipe-schedule')
+        .evaluate((element: HTMLElement) => element.offsetHeight);
+      await showSchedule(page);
+      await afterFrames(page);
+      const startedAt = Date.now();
+      await expect(page.locator(BARS)).not.toHaveAttribute('data-schedule-drawing');
+      expect(Date.now() - startedAt).toBeLessThan(3600);
+      const record = await page.evaluate(() => {
+        const result = (
+          window as unknown as {
+            scheduleRecord: { longTasks: number; shift: number; gaps: number[]; running: boolean };
+          }
+        ).scheduleRecord;
+        result.running = false;
+        return result;
+      });
+      expect(record.longTasks).toBe(0);
+      expect(record.shift).toBe(0);
+      // The first frames belong to the scroll jump; after that no frame is dropped for long.
+      expect(Math.max(...record.gaps.slice(5))).toBeLessThan(50);
+
+      // Nothing stays on the elements, the section kept its height.
+      const done = await covers(page);
+      expect(done.everything).toEqual([]);
+      expect(done.pen).toBeNull();
+      expect(
+        await page
+          .locator('.recipe-schedule')
+          .evaluate((element: HTMLElement) => element.offsetHeight),
+      ).toBe(before);
+    });
+
+    test('a plan that is in view at page load is left alone', async ({ page }) => {
+      await page.goto(`${RECIPE}#zeitplan`);
+      await afterFrames(page);
+      await expect(page.locator(BARS)).not.toHaveAttribute('data-schedule-drawing');
+      expect((await covers(page)).everything).toEqual([]);
+    });
+
+    test('another plan draws itself again', async ({ page }) => {
+      await page.goto(`${RECIPE}#zeitplan`);
+      await afterFrames(page);
+      await page.evaluate(() => {
+        const [shown, other] = [
+          ...document.querySelectorAll<HTMLElement>('.recipe-schedule__bars [data-schedule]'),
+        ].sort((a, b) => Number(a.hidden) - Number(b.hidden));
+        shown.hidden = true;
+        other.hidden = false;
+      });
+      await expect(page.locator(BARS)).toHaveAttribute('data-schedule-drawing', '');
+      expect((await covers(page)).bar[0].state).toBe('running');
+      await expect(page.locator(BARS)).not.toHaveAttribute('data-schedule-drawing');
+    });
+
+    test('the drawing is hidden from screen readers, the plan is there as text', async ({
+      page,
+    }) => {
+      await page.goto(RECIPE);
+      await expect(page.locator(BARS)).toHaveAttribute('data-schedule-drawing', '');
+      const figure = page.locator(`${BARS} .schedule:not([hidden])`);
+      await expect(figure.locator('.schedule__horizontal')).toHaveAttribute('aria-hidden', 'true');
+      await expect(figure.locator('.schedule__vertical')).toHaveAttribute('aria-hidden', 'true');
+      expect(
+        await figure
+          .locator('.visually-hidden li')
+          .evaluateAll((items) =>
+            items.every((item) => item.getAnimations().length === 0 && item.textContent!.trim()),
+          ),
+      ).toBe(true);
+    });
+  });
 });

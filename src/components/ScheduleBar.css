@@ -108,3 +108,27 @@
     gap: 8px 12px;
   }
 }
+
+/* ---------- The plan draws itself (src/lib/scheduleDraws.ts) ---------- */
+/* The pen, the one extra blue, only while the plan draws itself. As tall as
+ * the bar with its "du" marks; it stands in the row of the clock times
+ * (laptop) or in the axis column (phone) and travels along the bar. */
+.schedule-pen {
+  position: absolute;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.schedule-pen--horizontal {
+  top: calc(-1 * (var(--bar-height) + 12px));
+  left: 0;
+  width: 2px;
+  height: calc(var(--bar-height) + 12px);
+}
+
+.schedule-pen--vertical {
+  top: 0;
+  left: 66px;
+  width: 52px;
+  height: 2px;
+}
