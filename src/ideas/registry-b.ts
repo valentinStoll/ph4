@@ -30,7 +30,7 @@ export const IDEAS_B: IdeaEntry[] = [
     area: 'B',
     tryPath: RECIPE_PATH,
     versions: [
-      { id: 'a', label: '1 s, nur die Kante wandert', built: false },
+      { id: 'a', label: '1 s, nur die Kante wandert', built: true },
       { id: 'b', label: '2,1 s, mit blauer Stiftlinie, Marken erscheinen am Stift', built: false },
     ],
   },

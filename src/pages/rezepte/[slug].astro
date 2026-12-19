@@ -46,6 +46,7 @@ import { IDEAS_ENABLED } from '../../lib/ideas';
 import TimeBand from '../../ideas/i08-time-band/TimeBand.astro';
 import FromNow from '../../ideas/i08-time-band/FromNow.astro';
 import Counter from '../../ideas/i11-counter/Counter.astro';
+import ScheduleDraws from '../../ideas/i09-schedule-draws/ScheduleDraws.astro';
 
 export const getStaticPaths = (async () => {
   const recipes = await getVisibleRecipes();
@@ -310,6 +311,7 @@ const pdfLinkData = {
           <ScheduleBar plan={plan} hidden={plan.id !== defaultPlan.id} />
         ))}
       </div>
+      {IDEAS_ENABLED && <ScheduleDraws />}
     </section>
 
     <section class="recipe-pdf" aria-labelledby="pdf-heading">

@@ -1,0 +1,42 @@
+---
+/**
+ * I-09 "Der Zeitplan zeichnet sich" (docs/ideen/17-auswahl.md). Carrier
+ * component: a marker inside the schedule section, the style of the pen line
+ * and the script (scheduleDraws.ts). The schedule components stay as they
+ * are; without JS and under reduced motion the plan stands finished.
+ */
+---
+
+<span data-schedule-draws hidden></span>
+
+<script>
+  import { onEachPageLoad } from '../../lib/pageInit';
+  import { initScheduleDraws } from './scheduleDraws';
+
+  onEachPageLoad('[data-schedule-draws]', initScheduleDraws);
+</script>
+
+<style is:global>
+  /* b: the pen, the one extra blue, only while the plan draws itself. As tall
+   * as the bar with its "du" marks; it stands in the row of the clock times
+   * (laptop) or in the axis column (phone) and travels along the bar. */
+  .schedule-pen {
+    position: absolute;
+    background: var(--accent);
+    pointer-events: none;
+  }
+
+  .schedule-pen--horizontal {
+    top: calc(-1 * (var(--bar-height) + 12px));
+    left: 0;
+    width: 2px;
+    height: calc(var(--bar-height) + 12px);
+  }
+
+  .schedule-pen--vertical {
+    top: 0;
+    left: 66px;
+    width: 52px;
+    height: 2px;
+  }
+</style>

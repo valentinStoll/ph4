@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { settleAnimations, waitForScrollEnd } from './helpers';
+import { afterFrames, settleAnimations, waitForScrollEnd } from './helpers';
 import { expect, ideasTest } from './ideen-fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { IDEAS_B } from '../src/ideas/registry-b';
@@ -293,6 +293,204 @@ ideasTest.describe('I-08 Zeit als Strecke', () => {
       await settleAnimations(page);
       await expect(first).toHaveText('14:20');
       expect(await first.evaluate((label) => label.children.length)).toBe(0);
+    });
+  });
+});
+
+ideasTest.describe('I-09 Der Zeitplan zeichnet sich', () => {
+  ideasTest.beforeEach(() => ideasTest.skip(!isBuilt(9, 'a'), 'I-09 a is not built yet'));
+
+  const section = (page: Page) => page.locator('.recipe-schedule');
+  /** The animations that cover the visible plan, by the part they sit on. */
+  const covers = (page: Page) =>
+    page.locator('.schedule:not([hidden])').evaluate((figure) => {
+      const drawing = [
+        ...figure.querySelectorAll<HTMLElement>('.schedule__horizontal, .schedule__vertical'),
+      ].find((element) => element.getClientRects().length > 0)!;
+      const horizontal = drawing.classList.contains('schedule__horizontal');
+      const bar = drawing.querySelector<HTMLElement>('.schedule__bar')!;
+      const length = horizontal ? bar.offsetWidth : bar.offsetHeight;
+      const share = (element: HTMLElement) => {
+        const place = horizontal ? element.style.left : element.style.top;
+        const percent = /([\d.]+)%/.exec(place);
+        return percent ? Number(percent[1]) / 100 : parseFloat(place) / length || 0;
+      };
+      const list = (selector: string) =>
+        [...drawing.querySelectorAll<HTMLElement>(selector)].flatMap((element) =>
+          element.getAnimations().map((animation) => {
+            const timing = animation.effect!.getTiming();
+            return {
+              state: animation.playState,
+              duration: Number(timing.duration),
+              delay: Math.round(timing.delay ?? 0),
+              easing: timing.easing ?? '',
+              expectedDelay: Math.round(share(element) * 2100),
+            };
+          }),
+        );
+      const pen = drawing.querySelector<HTMLElement>('.schedule-pen');
+      return {
+        horizontal,
+        bar: list('.schedule__bar'),
+        barClip: getComputedStyle(bar).clipPath,
+        marks: list('.sh__mark, .sh__day, .sv__mark, .sv__day'),
+        notes: list('.sh__stroke, .sh__note, .sv__note'),
+        end: list('.schedule__end'),
+        pen: pen && {
+          colour: getComputedStyle(pen).backgroundColor,
+          box: [pen.offsetWidth, pen.offsetHeight],
+          animations: list('.schedule-pen'),
+        },
+      };
+    });
+  const sweepEasing = (page: Page) =>
+    page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue('--ease-sweep').trim(),
+    );
+  async function showSchedule(page: Page) {
+    await page.locator('.recipe-schedule__bars').scrollIntoViewIfNeeded();
+    await page.evaluate(() =>
+      document.querySelector('.recipe-schedule__bars')!.scrollIntoView({ block: 'start' }),
+    );
+  }
+
+  ideasTest('off by default: the plan stands, nothing covers it', async ({ page }) => {
+    await openPage(page, recipeUrl(WHEAT));
+    await afterFrames(page);
+    await expect(section(page)).not.toHaveAttribute('data-schedule-drawing');
+    const state = await covers(page);
+    expect(state.bar).toEqual([]);
+    expect(state.barClip).toBe('none');
+    expect(state.pen).toBeNull();
+  });
+
+  ideasTest('reduced motion: nothing is covered, nothing moves', async ({ page }, testInfo) => {
+    ideasTest.skip(!isReduced(testInfo.project.name), 'reduced motion only');
+    await openPage(page, recipeUrl(WHEAT, `?idee=${isBuilt(9, 'b') ? '9b' : '9a'}`));
+    await afterFrames(page);
+    await expect(section(page)).not.toHaveAttribute('data-schedule-drawing');
+    const state = await covers(page);
+    expect(state.bar).toEqual([]);
+    expect(state.marks).toEqual([]);
+    expect(state.pen).toBeNull();
+  });
+
+  ideasTest.describe('with movement', () => {
+    ideasTest.beforeEach(({}, testInfo) =>
+      ideasTest.skip(isReduced(testInfo.project.name), 'no movement under reduced motion'),
+    );
+
+    ideasTest('a: the bar waits covered and is drawn once in 1 s', async ({ page }) => {
+      await openPage(page, recipeUrl(WHEAT, '?idee=9a'));
+      await expect(section(page)).toHaveAttribute('data-schedule-drawing', '');
+      const waiting = await covers(page);
+      // Only the edge travels: one animation on the bar, none on marks, notes or the end.
+      expect(waiting.bar).toHaveLength(1);
+      expect(waiting.bar[0]).toMatchObject({ state: 'paused', duration: 1000, delay: 0 });
+      // The token is written without leading zeros (.65), the animation reports 0.65.
+      const numbers = (easing: string) => (easing.match(/[\d.]+/g) ?? []).map(Number);
+      expect(numbers(waiting.bar[0].easing)).toEqual(numbers(await sweepEasing(page)));
+      expect(waiting.bar[0].easing).toContain('cubic-bezier');
+      expect(waiting.barClip).toBe(
+        waiting.horizontal ? 'inset(-6px 100% -6px 0px)' : 'inset(0px -6px 100%)',
+      );
+      expect(waiting.marks).toEqual([]);
+      expect(waiting.notes).toEqual([]);
+      expect(waiting.end).toEqual([]);
+      expect(waiting.pen).toBeNull();
+
+      const before = await section(page).evaluate((element: HTMLElement) => element.offsetHeight);
+      await showSchedule(page);
+      await expect(section(page)).not.toHaveAttribute('data-schedule-drawing');
+      // Nothing stays on the elements, the section kept its height.
+      const done = await covers(page);
+      expect(done.bar).toEqual([]);
+      expect(done.barClip).toBe('none');
+      expect(await section(page).evaluate((element: HTMLElement) => element.offsetHeight)).toBe(
+        before,
+      );
+    });
+
+    ideasTest('a: a plan that is in view at page load is left alone', async ({ page }) => {
+      await openPage(page, recipeUrl(WHEAT, '?idee=9a#zeitplan'));
+      await afterFrames(page);
+      await expect(section(page)).not.toHaveAttribute('data-schedule-drawing');
+      expect((await covers(page)).bar).toEqual([]);
+    });
+
+    ideasTest('a: another plan draws itself again', async ({ page }) => {
+      await openPage(page, recipeUrl(WHEAT, '?idee=9a'));
+      await showSchedule(page);
+      await expect(section(page)).not.toHaveAttribute('data-schedule-drawing');
+      await page.evaluate(() =>
+        document
+          .querySelector<HTMLElement>('[data-recipe-option="plan"][data-value="tag"]')!
+          .click(),
+      );
+      await expect(section(page)).toHaveAttribute('data-schedule-drawing', '');
+      await showSchedule(page);
+      await expect(section(page)).not.toHaveAttribute('data-schedule-drawing');
+      expect((await covers(page)).barClip).toBe('none');
+    });
+
+    ideasTest.describe('b', () => {
+      ideasTest.beforeEach(() => ideasTest.skip(!isBuilt(9, 'b'), 'I-09 b is not built yet'));
+
+      ideasTest('b: 2.1 s at even speed, the marks appear at the pen', async ({ page }) => {
+        await openPage(page, recipeUrl(WHEAT, '?idee=9b'));
+        await expect(section(page)).toHaveAttribute('data-schedule-drawing', '');
+        const waiting = await covers(page);
+        expect(waiting.bar).toHaveLength(1);
+        expect(waiting.bar[0]).toMatchObject({
+          state: 'paused',
+          duration: 2100,
+          delay: 0,
+          easing: 'linear',
+        });
+        // The pen: the one blue line, 2px, as long as the bar with its marks.
+        expect(waiting.pen).not.toBeNull();
+        expect(waiting.pen!.colour).toBe(ACCENT);
+        expect(Math.min(...waiting.pen!.box)).toBe(2);
+        expect(waiting.pen!.animations).toEqual([
+          expect.objectContaining({ duration: 2100, delay: 0, easing: 'linear' }),
+          expect.objectContaining({ duration: 200, delay: 2100 }),
+        ]);
+        // Clock times and day marks: when the pen passes them, 0.2 s.
+        expect(waiting.marks.length).toBeGreaterThan(5);
+        for (const mark of waiting.marks) {
+          expect(mark.duration).toBe(200);
+          expect(mark.delay).toBe(mark.expectedDelay);
+        }
+        // Pencil notes: 0.7 s behind the pen, 0.35 s.
+        expect(waiting.notes.length).toBeGreaterThan(2);
+        for (const note of waiting.notes) {
+          expect(note.duration).toBe(350);
+          expect(note.delay).toBe(note.expectedDelay + 700);
+        }
+        // "genießen" comes last.
+        expect(waiting.end).toEqual([expect.objectContaining({ duration: 350, delay: 2100 })]);
+
+        await showSchedule(page);
+        await expect(section(page)).not.toHaveAttribute('data-schedule-drawing');
+        const done = await covers(page);
+        expect(done.pen).toBeNull();
+        expect([...done.bar, ...done.marks, ...done.notes, ...done.end]).toEqual([]);
+        await expect(page.locator('.schedule-pen')).toHaveCount(0);
+      });
+
+      ideasTest('b: the "ab jetzt" switch waits for the drawing', async ({ page }) => {
+        ideasTest.skip(!isBuilt(8, 'b'), 'I-08 b is not built yet');
+        await openPage(page, recipeUrl(WHEAT, '?idee=8b,9b'));
+        const now = page.locator('[data-clock-switch] [data-clock-mode="now"]');
+        await expect(now).toHaveAttribute('aria-disabled', 'true');
+        await now.evaluate((button: HTMLElement) => button.click());
+        await expect(now).toHaveAttribute('aria-pressed', 'false');
+        await showSchedule(page);
+        await expect(section(page)).not.toHaveAttribute('data-schedule-drawing');
+        await expect(now).not.toHaveAttribute('aria-disabled');
+        await now.click();
+        await expect(now).toHaveAttribute('aria-pressed', 'true');
+      });
     });
   });
 });
