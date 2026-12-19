@@ -76,12 +76,23 @@ import { SITE_NOTES } from '../../content/site';
       --loaf-arrow-h: 120px;
     }
 
+    /* c: the first screen holds wordmark, scale and loaf only. The axis lies
+     * 91px + the row's top margin + 0.823 × the wordmark size below the top
+     * of the page (header, wordmark row, gap; measured). What is left of the
+     * screen is shared: half above the wordmark (less the 110px the numbers
+     * and the dimension line need below the axis), and the lead starts 20px
+     * below the screen's lower edge. Static, so nothing shifts. */
+    html[data-idee-1='c'] {
+      --idea1c-free: calc(100svh - 91px - 0.823 * var(--idea1-size));
+      --idea1c-top: max(24px, calc((var(--idea1c-free) - 110px) * 0.5));
+    }
+
     html[data-idee-1='c'] .home-wordmark-row {
-      margin-top: clamp(24px, 10vh, 110px);
+      margin-top: var(--idea1c-top);
     }
 
     html[data-idee-1='c'] .home-intro {
-      padding-top: clamp(96px, 16vh, 160px);
+      padding-top: max(96px, calc(var(--idea1c-free) - var(--idea1c-top) + 20px));
     }
   }
 

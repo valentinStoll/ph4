@@ -458,6 +458,13 @@ ideasTest.describe('I-01 pH-Skala als Horizont', () => {
       const state = await geometry(page);
       expect(state.lead.top).toBeGreaterThan(state.axis.bottom);
       if (isMobile(testInfo.project.name)) expect(state.loaf.bottom).toBeLessThan(state.lead.top);
+      if (!isMobile(testInfo.project.name)) {
+        // The first screen shows wordmark, scale and loaf only: lead and note start below it.
+        const viewport = page.viewportSize()!;
+        expect(state.lead.top).toBeGreaterThanOrEqual(viewport.height);
+        expect(state.axis.bottom).toBeLessThan(viewport.height);
+        expect(state.loaf.bottom).toBeLessThan(viewport.height);
+      }
     },
   );
 
