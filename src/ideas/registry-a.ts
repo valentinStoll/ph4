@@ -95,7 +95,7 @@ export const IDEAS_A: IdeaEntry[] = [
     area: 'A',
     tryPath: '/#mehl-uebersicht',
     versions: [
-      { id: 'a', label: 'Punkt ja oder nein, alle gleich groß', built: false },
+      { id: 'a', label: 'Punkt ja oder nein, alle gleich groß', built: true },
       {
         id: 'b',
         label: 'Punktfläche zeigt den Anteil am Mehl, hohler Ring heißt „eins von diesen“',

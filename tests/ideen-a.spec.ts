@@ -663,3 +663,139 @@ ideasTest.describe('I-02 Die Zeile geht auf', () => {
     });
   }
 });
+
+ideasTest.describe('I-06 Mehlmatrix', () => {
+  const SECTION = '#mehl-uebersicht';
+  const MATRIX = `${SECTION} .flour-matrix`;
+
+  async function openSheet(page: Page, query: string) {
+    await page.goto(`${HOME}${query}`);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator(`${SECTION} summary`).click();
+    await expect(page.locator(`${SECTION} .menu-cards`)).toBeVisible();
+  }
+
+  /** Filled cells per row label: "dot" or "ring", by column. */
+  const cells = (page: Page) =>
+    page.locator(`${MATRIX} tbody tr`).evaluateAll((rows) =>
+      Object.fromEntries(
+        rows.map((row) => [
+          row.querySelector('th')!.textContent!.trim(),
+          [...row.querySelectorAll('td')].map((cell) => {
+            const dot = cell.querySelector('.flour-matrix__dot');
+            if (!dot) return '';
+            return dot.classList.contains('flour-matrix__dot--one-of') ? 'ring' : 'dot';
+          }),
+        ]),
+      ),
+    );
+
+  ideasTest('off by default: the matrix is not shown', async ({ page }) => {
+    ideasTest.skip(!isBuilt(6, 'a'), 'not built yet');
+    await openSheet(page, '');
+    await expect(page.locator(MATRIX)).toBeHidden();
+  });
+
+  ideasTest(
+    'a: a real table, dots from the ingredients, heads lead to the recipes',
+    async ({ page }, testInfo) => {
+      ideasTest.skip(!isBuilt(6, 'a'), 'not built yet');
+      await openSheet(page, '?idee=6a');
+      const matrix = page.locator(MATRIX);
+      await expect(matrix).toBeVisible();
+      await expect(matrix.locator('.flour-matrix__legend')).toBeHidden();
+
+      const heads = matrix.locator('thead th a');
+      await expect(heads).toHaveCount(7);
+      await expect(matrix.locator('thead th[scope="col"]')).toHaveCount(8);
+      await expect(matrix.locator('tbody th[scope="row"]')).toHaveCount(7);
+      // Phones show "01" to "07"; the code stays in the accessible name.
+      await expect(heads.first().locator('.flour-matrix__prefix')).toBeVisible({
+        visible: !isMobile(testInfo.project.name),
+      });
+      await expect(heads.first()).toHaveAttribute('href', `${HOME}rezepte/br-01-weizenbrot/`);
+
+      // The unpublished baguette (BR-08) has no column; the pattern follows the recipes.
+      expect(await cells(page)).toEqual({
+        T55: ['dot', 'ring', 'ring', '', 'ring', 'dot', 'dot'],
+        T65: ['dot', 'ring', 'ring', 'dot', 'ring', '', ''],
+        '550 S-Fit': ['dot', 'ring', 'ring', '', 'ring', '', ''],
+        '1050': ['dot', 'dot', 'dot', '', '', '', ''],
+        Weizenvollkorn: ['', 'dot', '', 'dot', 'dot', '', ''],
+        Dinkelvollkorn: ['', 'dot', '', '', 'dot', '', ''],
+        Roggenvollkorn: ['', '', 'dot', '', '', '', ''],
+      });
+
+      // Every dot 8px, ink, with a hidden text; no blue in the table.
+      const dots = await matrix.locator('.flour-matrix__dot').evaluateAll((all) =>
+        all.map((dot) => {
+          const style = getComputedStyle(dot);
+          return `${style.width} ${style.height} ${style.backgroundColor} ${dot.textContent!.trim()}`;
+        }),
+      );
+      expect(new Set(dots)).toEqual(
+        new Set(['8px 8px rgb(17, 17, 17) enthalten', '8px 8px rgb(17, 17, 17) eins von diesen']),
+      );
+      const colours = await matrix
+        .locator('*')
+        .evaluateAll((all) => [...new Set(all.map((element) => getComputedStyle(element).color))]);
+      expect(colours).toEqual(['rgb(17, 17, 17)']);
+
+      // The table fits the sheet.
+      const fits = await matrix.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth + 1,
+      );
+      expect(fits).toBe(true);
+      if (isMobile(testInfo.project.name)) {
+        const widths = await matrix
+          .locator('thead th')
+          .evaluateAll((all) => all.map((cell) => Math.round(cell.getBoundingClientRect().width)));
+        // The sheet is narrower than 110 + 7 × 34: the seven columns share the rest.
+        expect(widths[0]).toBe(110);
+        expect(new Set(widths.slice(1)).size).toBe(1);
+        expect(widths[1]).toBeGreaterThanOrEqual(28);
+        expect(widths[1]).toBeLessThanOrEqual(34);
+      }
+
+      const results = await new AxeBuilder({ page }).include(MATRIX).withTags(AA_TAGS).analyze();
+      expect(results.violations).toEqual([]);
+
+      await heads.nth(1).click();
+      await page.waitForURL((url) => url.pathname.endsWith('/rezepte/br-02-vollkornbrot/'));
+    },
+  );
+
+  ideasTest('b: the area is the share, a ring means one of these', async ({ page }) => {
+    ideasTest.skip(!isBuilt(6, 'b'), 'not built yet');
+    await openSheet(page, '?idee=6b');
+    const matrix = page.locator(MATRIX);
+    await expect(matrix.locator('.flour-matrix__legend')).toBeVisible();
+    await expect(matrix.locator('.flour-matrix__legend')).toContainText('platzhalter');
+
+    const dot = (row: number, column: number) =>
+      matrix
+        .locator('tbody tr')
+        .nth(row)
+        .locator('td')
+        .nth(column)
+        .locator('.flour-matrix__dot')
+        .evaluate((element) => {
+          const style = getComputedStyle(element);
+          return {
+            size: parseFloat(style.width),
+            filled: style.backgroundColor === 'rgb(17, 17, 17)',
+            ring: style.borderTopWidth,
+          };
+        });
+
+    // BR-06 is all T55: the full dot. BR-04 has 100 g of 575 g whole wheat.
+    expect(await dot(0, 5)).toEqual({ size: 22, filled: true, ring: '0px' });
+    const small = await dot(4, 3);
+    expect(small.size).toBeCloseTo(22 * Math.sqrt(100 / 575), 1);
+    // BR-03: 460 g of 575 g is "T65/T55/550 S-Fit": a hollow ring.
+    const ring = await dot(0, 2);
+    expect(ring.filled).toBe(false);
+    expect(ring.ring).toBe('1px');
+    expect(ring.size).toBeCloseTo(22 * Math.sqrt(460 / 575), 1);
+  });
+});

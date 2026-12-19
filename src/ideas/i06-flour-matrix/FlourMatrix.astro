@@ -1,0 +1,194 @@
+---
+/**
+ * I-06 "Mehlmatrix" (docs/ideen/17-auswahl.md): a cross table flour × bread
+ * at the head of "Welches Mehl ergibt welches Brot?". A real <table>; the
+ * dots are CSS, every filled cell carries a hidden text. No JS, no blue
+ * (Q-01 and Q-02 stay open).
+ *
+ * - a: a dot says yes, all dots 8px.
+ * - b: the area of the dot is the share of this flour in the recipe (largest
+ *   value over the variants); a hollow ring means "one of these". A mono line
+ *   below names the rule (placeholder).
+ *
+ * The dots come from the ingredients of the recipes shown on the home page
+ * (src/ideas/data/flourKinds.ts); an unknown flour name stops the ideas build.
+ */
+import { FLOUR_KINDS, flourUses } from '../data/flourKinds';
+import { withBase } from '../../lib/url';
+import type { RecipeEntry } from '../../lib/recipes';
+
+interface Props {
+  recipes: RecipeEntry[];
+}
+
+/** Diameter of the dot that stands for a whole recipe's flour (b). */
+const FULL_DOT_PX = 22;
+
+const breads = Astro.props.recipes.map((entry) => ({
+  code: entry.data.code,
+  title: entry.data.title,
+  href: withBase(`/rezepte/${entry.id}/`),
+  uses: flourUses(entry.data.code, entry.data),
+}));
+
+const rows = FLOUR_KINDS.map((kind) => ({
+  ...kind,
+  cells: breads.map((bread) => {
+    const use = bread.uses.get(kind.id);
+    if (!use) return undefined;
+    return {
+      oneOf: use.oneOf,
+      // Area follows the share, so the diameter follows its square root.
+      size: `${(FULL_DOT_PX * Math.sqrt(use.share)).toFixed(1)}px`,
+    };
+  }),
+}));
+---
+
+<div class="flour-matrix" data-flour-matrix>
+  <table class="flour-matrix__table" aria-labelledby="mehl-uebersicht-title">
+    <thead>
+      <tr>
+        <th scope="col">
+          <span class="visually-hidden">Mehl</span>
+        </th>
+        {breads.map((bread) => (
+          <th scope="col">
+            <a class="flour-matrix__code" href={bread.href}>
+              <span class="flour-matrix__prefix">{bread.code.slice(0, 3)}</span>
+              {bread.code.slice(3)}
+              <span class="visually-hidden">{bread.title}</span>
+            </a>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <th scope="row">{row.label}</th>
+          {row.cells.map((cell) => (
+            <td>
+              {cell && (
+                <span
+                  class:list={['flour-matrix__dot', cell.oneOf && 'flour-matrix__dot--one-of']}
+                  style={`--idea6-size: ${cell.size}`}
+                >
+                  <span class="visually-hidden">
+                    {cell.oneOf ? 'eins von diesen' : 'enthalten'}
+                  </span>
+                </span>
+              )}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  {/* TODO(valentin): legend wording; the rule itself is to be confirmed. */}
+  <p class="flour-matrix__legend">
+    platzhalter: punktfläche = anteil am mehl, ring = eins von diesen
+  </p>
+</div>
+
+<style is:global>
+  .flour-matrix {
+    display: none;
+  }
+
+  html[data-idee-6] .flour-matrix {
+    display: block;
+    margin-bottom: var(--space-l);
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .flour-matrix__table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: calc(180px + 7 * 96px);
+    max-width: 100%;
+  }
+
+  .flour-matrix__table th,
+  .flour-matrix__table td {
+    height: 34px;
+    padding: 0;
+    border-bottom: var(--rule-thin) solid var(--ink);
+    font-weight: 400;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .flour-matrix__table thead th:first-child,
+  .flour-matrix__table tbody th {
+    width: 180px;
+    text-align: left;
+  }
+
+  .flour-matrix__code {
+    display: block;
+    line-height: 34px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .flour-matrix__code:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .flour-matrix__dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  html[data-idee-6='b'] .flour-matrix__dot {
+    box-sizing: border-box;
+    width: var(--idea6-size);
+    height: var(--idea6-size);
+  }
+
+  html[data-idee-6='b'] .flour-matrix__dot--one-of {
+    border: var(--rule-thin) solid var(--ink);
+    background: none;
+  }
+
+  .flour-matrix__legend {
+    display: none;
+    margin-top: var(--space-xs);
+    font-size: 10px;
+  }
+
+  html[data-idee-6='b'] .flour-matrix__legend {
+    display: block;
+  }
+
+  @media (max-width: 767px) {
+    html[data-idee-6] .flour-matrix {
+      margin-bottom: var(--space-m);
+      font-size: 10px;
+    }
+
+    .flour-matrix__table {
+      width: calc(110px + 7 * 34px);
+    }
+
+    .flour-matrix__table thead th:first-child,
+    .flour-matrix__table tbody th {
+      width: 110px;
+    }
+
+    .flour-matrix__prefix {
+      display: none;
+    }
+  }
+</style>
