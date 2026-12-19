@@ -26,6 +26,7 @@ import DetailPhoto from '../../components/DetailPhoto.astro';
 import PartsList from '../../components/PartsList.astro';
 import PartsSheet from '../../components/PartsSheet.astro';
 import TitleBlock from '../../components/TitleBlock.astro';
+import BakersFields from '../../components/BakersFields.astro';
 import WorkPlan from '../../components/WorkPlan.astro';
 import ScheduleBar from '../../components/ScheduleBar.astro';
 import LessonsLink from '../../components/LessonsLink.astro';
@@ -269,7 +270,13 @@ const pdfLinkData = {
           ]}
           activePlan={defaultPlan.id}
           class="recipe-aside__title-block"
-        />
+        >
+          <BakersFields
+            slot="second-row"
+            variants={recipe.variants}
+            activeVariant={defaultVariant.id}
+          />
+        </TitleBlock>
         {crumbFrames.map((frame) => (
           <div
             class="recipe-aside__crumb"

@@ -1,5 +1,6 @@
 /**
- * The fields under the rows of the Stückliste (ideas round I-10, form C):
+ * The fields in the second row of the Schriftfeld (ideas round I-10, form C;
+ * moved there from under the Stückliste by Valentin, 2026-12-19):
  * "hydration 72 %", and for breads with whole grain, rye, spelt or seeds in
  * the dough itself their shares ("vollkorn ca. 55 %", "davon dinkel ca. 20 %").
  * No number stands here: everything is computed from the grams of the recipe.
@@ -19,8 +20,9 @@
  * - the water of the Quellstück (Saatenbrot) does not count, the seeds soak
  *   it up;
  * - the rest water that goes in with the salt (Ciabatta, Baguette) counts.
- * Oil, butter and rows that are not weighed in grams ("1 Handvoll") count
- * nowhere.
+ * The toast also shows its butter share (butter ÷ all flour including the
+ * starter's, with "ca."). Oil and rows that are not weighed in grams
+ * ("1 Handvoll") count nowhere.
  *
  * Every ingredient name must stand in BAKERS_ROLES, otherwise the build stops
  * with an error (no guessing).
@@ -38,6 +40,7 @@ export type BakersRole =
   | 'soaker-water'
   | 'starter'
   | 'seeds'
+  | 'butter'
   | 'other';
 
 /** Ingredient name (as written in the recipes) → what it counts as. */
@@ -64,7 +67,7 @@ export const BAKERS_ROLES: Record<string, BakersRole> = {
   'Leinsamen für die Kruste': 'seeds',
   Salz: 'other',
   Zucker: 'other',
-  'Butter, weich': 'other',
+  'Butter, weich': 'butter',
   'Olivenöl (im Teig)': 'other',
 };
 
@@ -72,7 +75,7 @@ export const BAKERS_ROLES: Record<string, BakersRole> = {
 const STARTER_FLOUR_SHARE = 0.5;
 
 export interface BakersField {
-  id: 'hydration' | 'whole-grain' | 'spelt' | 'rye' | 'seeds';
+  id: 'hydration' | 'whole-grain' | 'spelt' | 'rye' | 'seeds' | 'butter';
   /** Mono label, lowercase like the Schriftfeld. */
   label: string;
   /** "72 %" or "ca. 55 %". */
@@ -92,6 +95,7 @@ export function bakersFields(ingredients: Ingredient[], factor = 1): BakersField
     'soaker-water': 0,
     starter: 0,
     seeds: 0,
+    butter: 0,
     other: 0,
   };
   for (const ingredient of ingredients) {
@@ -126,6 +130,8 @@ export function bakersFields(ingredients: Ingredient[], factor = 1): BakersField
   share('spelt', 'davon dinkel', grams['whole-spelt']);
   share('rye', 'davon roggen', grams['whole-rye']);
   share('seeds', 'saaten', grams.seeds);
+  // TODO(valentin): label "butter" is a draft.
+  share('butter', 'butter', grams.butter);
   return fields;
 }
 

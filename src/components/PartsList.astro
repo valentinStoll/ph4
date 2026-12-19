@@ -2,8 +2,8 @@
 /**
  * Stückliste (SPEC §5 item 4, Final-Rezept aside): black header bar,
  * millimetre paper body, numbered rows pos · amount · ingredient, footer
- * with the basket and the "andere menge" control. Between rows and footer:
- * hydration and flour shares as small fields (BakersFields).
+ * with the basket and the "andere menge" control. (Hydration and flour
+ * shares stand in the Schriftfeld: TitleBlock with BakersFields.)
  *
  * Every variant is rendered (`data-variant`, inactive ones `hidden`); the
  * recipe page script switches variants and scales `[data-amount]`. Several copies may live on one page (task
@@ -24,7 +24,6 @@ import {
   formatFactor,
   formatYield,
 } from '../lib/scaling';
-import BakersFields from './BakersFields.astro';
 import {
   AMOUNT_REST_CLASS,
   AMOUNT_WHOLE_CLASS,
@@ -224,7 +223,6 @@ const widths = amountWidths(variants);
         </table>
       ))}
 
-      <BakersFields variants={variants} activeVariant={activeVariant} />
       <div class="parts-list__foot">
         <span data-basket={basket}>{formatBasket(1, basket)}</span>
         <button

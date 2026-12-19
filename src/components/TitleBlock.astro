@@ -7,6 +7,11 @@
  * of fields; `hideOnMobile` fields (the object name, already the page heading
  * right above; on recipes also plan and dauer, shown by the plan toggle and the
  * hero meta) are left out.
+ *
+ * Slot `second-row` (Valentin, 2026-12-19, Einbau 21): a full-width row
+ * right under the object name, on the recipe pages hydration and flour
+ * shares (BakersFields). On phones, where the object name is left out, it is
+ * the second row under blatt and stand.
  */
 export interface TitleBlockField {
   label: string;
@@ -27,43 +32,65 @@ interface Props {
 }
 
 const { fields, activePlan, class: extraClass } = Astro.props;
+/** The object name stands alone on top; the other fields fill the two-column grid. */
+const headFields = fields.filter((field) => field.object);
+const gridFields = fields.filter((field) => !field.object);
 
 /** Number+unit and "ca." + number stay together ("12 h", "ca. 13 h"); words wrap inside the cell (B-052). */
 const keepTogether = (value: string) =>
   value.replace(/(\d) (?=\p{L})/gu, '$1\u00A0').replace(/\bca\. (?=\d)/g, 'ca.\u00A0');
 ---
 
-<dl class:list={['title-block', 'mm-paper', extraClass]} aria-label="Schriftfeld">
-  {fields.map((field) => (
-    <div
+<div class:list={['title-block', 'mm-paper', extraClass]} role="group" aria-label="Schriftfeld">
+  {headFields.length > 0 && (
+    <dl
       class:list={[
-        'title-block__field',
-        {
-          'title-block__field--object': field.object,
-          'title-block__field--hide-mobile': field.hideOnMobile,
-        },
+        'title-block__head',
+        { 'title-block__head--hide-mobile': headFields.every((field) => field.hideOnMobile) },
       ]}
     >
-      <dt>{field.label}</dt>
-      {field.perPlan ? (
-        Object.entries(field.perPlan).map(([planId, value]) => (
-          <dd class="title-block__lower" data-plan={planId} hidden={planId !== activePlan}>
-            {keepTogether(value)}
-          </dd>
-        ))
-      ) : (
-        <dd class:list={{ 'title-block__object': field.object, 'title-block__lower': field.lower }}>
-          {field.object ? field.value : keepTogether(field.value ?? '')}
-        </dd>
-      )}
+      {headFields.map((field) => (
+        <div class="title-block__field title-block__field--object">
+          <dt>{field.label}</dt>
+          <dd class="title-block__object">{field.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+  {Astro.slots.has('second-row') && (
+    <div class="title-block__second-row">
+      <slot name="second-row" />
     </div>
-  ))}
-</dl>
+  )}
+  <dl class="title-block__grid">
+    {gridFields.map((field) => (
+      <div
+        class:list={[
+          'title-block__field',
+          { 'title-block__field--hide-mobile': field.hideOnMobile },
+        ]}
+      >
+        <dt>{field.label}</dt>
+        {field.perPlan ? (
+          Object.entries(field.perPlan).map(([planId, value]) => (
+            <dd class="title-block__lower" data-plan={planId} hidden={planId !== activePlan}>
+              {keepTogether(value)}
+            </dd>
+          ))
+        ) : (
+          <dd class:list={{ 'title-block__lower': field.lower }}>
+            {keepTogether(field.value ?? '')}
+          </dd>
+        )}
+      </div>
+    ))}
+  </dl>
+</div>
 
 <style>
   .title-block {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-direction: column;
     border: var(--rule) solid var(--ink);
   }
 
@@ -71,29 +98,43 @@ const keepTogether = (value: string) =>
     display: none !important;
   }
 
+  .title-block dl {
+    margin: 0;
+  }
+
+  .title-block__head,
+  .title-block__second-row {
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  .title-block__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   /* Inner rules: right border on the left column, bottom on the first rows. */
   .title-block__field {
     min-width: 0;
     padding: 10px 12px;
+  }
+
+  .title-block__grid .title-block__field {
     border-bottom: var(--rule-thin) solid var(--ink);
   }
 
-  .title-block__field:nth-child(even) {
+  .title-block__grid .title-block__field:nth-child(odd) {
     border-right: var(--rule-thin) solid var(--ink);
   }
 
-  .title-block__field:nth-last-child(-n + 2) {
+  .title-block__grid .title-block__field:nth-last-child(-n + 2):nth-child(odd),
+  .title-block__grid .title-block__field:last-child {
     border-bottom: 0;
-  }
-
-  .title-block__field--object {
-    grid-column: span 2;
   }
 
   /* Round 6, block 39: a field left alone in the last row (the starter page
    * has only objekt + blatt) spans both columns, without the column rule
    * that otherwise ran into an empty cell. */
-  .title-block__field:nth-child(even):last-child {
+  .title-block__grid .title-block__field:nth-child(odd):last-child {
     grid-column: span 2;
     border-right: 0;
   }
@@ -127,19 +168,36 @@ const keepTogether = (value: string) =>
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .title-block {
+    .title-block__grid {
       grid-auto-flow: column;
       grid-template-columns: none;
       grid-auto-columns: minmax(0, 1fr);
     }
 
+    .title-block__head--hide-mobile {
+      display: none;
+    }
+
+    /* Second row here too: under the one row of fields. */
+    .title-block__second-row {
+      order: 1;
+      border-bottom: 0;
+      border-top: var(--rule-thin) solid var(--ink);
+    }
+
     .title-block__field {
       padding: 8px 10px;
+    }
+
+    .title-block__grid .title-block__field,
+    .title-block__grid .title-block__field:nth-child(odd):last-child {
+      grid-column: auto;
       border-bottom: 0;
       border-right: var(--rule-thin) solid var(--ink);
     }
 
-    .title-block__field:last-child {
+    .title-block__grid .title-block__field:last-child,
+    .title-block__grid .title-block__field:nth-child(odd):last-child {
       border-right: 0;
     }
 

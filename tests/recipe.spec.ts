@@ -355,7 +355,7 @@ for (const id of RECIPE_IDS) {
   });
 }
 
-// Hydration and flour shares under the rows of the Stückliste (I-10, form C;
+// Hydration and flour shares in the Schriftfeld (I-10, form C; Einbau 21;
 // rule in src/lib/bakersFields.ts). Expected numbers worked out by hand from
 // the grams: starter 1:1:1, its flour is whole wheat.
 test.describe('hydration and flour shares', () => {
@@ -380,14 +380,22 @@ test.describe('hydration and flour shares', () => {
       standard: ['hydration 70 %', 'vollkorn ca. 25 %', 'saaten ca. 8 %'],
     },
     'br-05-sauerteig-toast': {
-      standard: ['hydration 62 %'],
-      dinkelvollkorn: ['hydration 65 %', 'vollkorn ca. 42 %', 'davon dinkel ca. 30 %'],
-      weizenvollkorn: ['hydration 65 %', 'vollkorn ca. 42 %'],
+      // Einbau 21: the toast also shows its butter share (50 g on 500 g flour).
+      standard: ['hydration 62 %', 'butter ca. 10 %'],
+      dinkelvollkorn: [
+        'hydration 65 %',
+        'vollkorn ca. 42 %',
+        'davon dinkel ca. 30 %',
+        'butter ca. 10 %',
+      ],
+      weizenvollkorn: ['hydration 65 %', 'vollkorn ca. 42 %', 'butter ca. 10 %'],
     },
     'br-06-focaccia': { standard: ['hydration 80 %'] },
     'br-07-ciabatta': { standard: ['hydration 82 %'] },
   };
-  const ASIDE = '.recipe-aside .parts-list';
+  // Einbau 21 (Valentin): the fields are the second row of the Schriftfeld.
+  const ASIDE = '.recipe-aside .title-block';
+  const LIST = '.recipe-aside .parts-list';
   const fieldsByVariant = (page: Page) =>
     page
       .locator(`${ASIDE} [data-bakers-fields]`)
@@ -412,8 +420,10 @@ test.describe('hydration and flour shares', () => {
       for (const texts of Object.values(fields) as string[][]) {
         for (const text of texts) expect(text).not.toMatch(/(^| )0 %|^\S+$/);
       }
-      // One row shows: the one of the chosen variant, between the rows and the footer.
+      // One row shows: the one of the chosen variant, in the Schriftfeld only.
       await expect(page.locator(`${ASIDE} [data-bakers-fields]:not([hidden])`)).toHaveCount(1);
+      await expect(page.locator('.parts-list [data-bakers-fields]')).toHaveCount(0);
+      await expect(page.locator('[data-bakers-fields]')).toHaveCount(Object.keys(variants).length);
       // The old bars are gone.
       await expect(page.locator('[data-bakers-scale], .bakers-line')).toHaveCount(0);
     });
@@ -438,12 +448,12 @@ test.describe('hydration and flour shares', () => {
 
     // Every amount: computed from the grams shown at that amount.
     await page.goto(recipePath('br-02-vollkornbrot'));
-    await page.locator(`${ASIDE} [data-scale-toggle]`).click();
+    await page.locator(`${LIST} [data-scale-toggle]`).click();
     const factors = await page
-      .locator(`${ASIDE} [data-recipe-option="factor"]`)
+      .locator(`${LIST} [data-recipe-option="factor"]`)
       .evaluateAll((buttons) => buttons.map((button) => (button as HTMLElement).dataset.value!));
     for (const factor of factors) {
-      await page.locator(`${ASIDE} [data-recipe-option="factor"][data-value="${factor}"]`).click();
+      await page.locator(`${LIST} [data-recipe-option="factor"][data-value="${factor}"]`).click();
       const grams = await partsRows(page).evaluateAll((rows) =>
         Object.fromEntries(
           rows.map((row) => [
@@ -463,33 +473,68 @@ test.describe('hydration and flour shares', () => {
     }
   });
 
-  test('fields look like the Schriftfeld and fit the list', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name.startsWith('mobile'), 'aside list: laptop layout');
-    await openPage(page, 'br-02-vollkornbrot');
-    const row = page.locator(`${ASIDE} [data-bakers-fields]:not([hidden])`);
-    const titleLabel = page.locator('.title-block dt').first();
-    const style = (locator: ReturnType<Page['locator']>) =>
-      locator.evaluate((element) => {
-        const computed = getComputedStyle(element);
-        return [computed.fontFamily, computed.fontSize, computed.color];
+  test('second row of the Schriftfeld: under the object name, same type, nothing cut', async ({
+    page,
+  }, testInfo) => {
+    const mobile = testInfo.project.name.startsWith('mobile');
+    for (const id of ['br-02-vollkornbrot', 'br-05-sauerteig-toast']) {
+      await page.goto(
+        `${recipePath(id)}${id.startsWith('br-05') ? '?variante=dinkelvollkorn' : ''}`,
+      );
+      await page.evaluate(() => document.fonts.ready);
+      const row = page.locator(`${ASIDE} [data-bakers-fields]:not([hidden])`);
+      const style = (locator: ReturnType<Page['locator']>) =>
+        locator.evaluate((element) => {
+          const computed = getComputedStyle(element);
+          return [computed.fontFamily, computed.fontSize, computed.color];
+        });
+      // Label and value as the other fields of the Schriftfeld.
+      const gridField = page.locator('.title-block__grid .title-block__field:visible').first();
+      expect(await style(row.locator('dt').first())).toEqual(await style(gridField.locator('dt')));
+      expect(await style(row.locator('dd').first())).toEqual(
+        await style(gridField.locator('dd:visible')),
+      );
+      const geometry = await row.evaluate((element) => {
+        const block = element.closest('.title-block')!;
+        const box = (selector: string) => {
+          const found = block.querySelector<HTMLElement>(selector);
+          return found && found.getClientRects().length ? found.getBoundingClientRect() : null;
+        };
+        const blockBox = block.getBoundingClientRect();
+        return {
+          row: element.getBoundingClientRect(),
+          head: box('.title-block__head'),
+          grid: box('.title-block__grid')!,
+          block: blockBox,
+          cut: [...element.querySelectorAll<HTMLElement>('dt, dd')].filter((part) => {
+            const partBox = part.getBoundingClientRect();
+            return (
+              partBox.left < blockBox.left ||
+              partBox.right > blockBox.right ||
+              part.scrollWidth > part.clientWidth
+            );
+          }).length,
+          lines: new Set(
+            [...element.querySelectorAll('.bakers-fields__field')].map((field) =>
+              Math.round(field.getBoundingClientRect().top),
+            ),
+          ).size,
+        };
       });
-    // Label: the Schriftfeld's mono and muted colour, at the mono minimum of 10px (M-13).
-    const [labelFont, , labelColour] = await style(titleLabel);
-    expect(await style(row.locator('dt').first())).toEqual([labelFont, '10px', labelColour]);
-    expect(await style(row.locator('dd').first())).toEqual(
-      await style(page.locator('.title-block dd:not(.title-block__object)').first()),
-    );
-    // Nothing sticks out of the list, no value is cut.
-    const overflow = await row.evaluate((element) => {
-      const list = element.closest('.parts-list')!.getBoundingClientRect();
-      return [...element.querySelectorAll('dt, dd')].filter((part) => {
-        const box = part.getBoundingClientRect();
-        return (
-          box.left < list.left || box.right > list.right || part.scrollWidth > part.clientWidth
-        );
-      }).length;
-    });
-    expect(overflow).toBe(0);
+      expect(geometry.cut, id).toBe(0);
+      // All fields on one line, as wide as the Schriftfeld.
+      expect(geometry.lines, id).toBe(1);
+      expect(Math.abs(geometry.row.width - (geometry.block.width - 4)), id).toBeLessThanOrEqual(1);
+      if (mobile) {
+        // Phones leave the object name out: the row stands under blatt and stand.
+        expect(geometry.head, id).toBeNull();
+        expect(geometry.row.top, id).toBeGreaterThanOrEqual(geometry.grid.bottom - 0.5);
+      } else {
+        // Second row: under the object name, above blatt and plan.
+        expect(geometry.row.top, id).toBeGreaterThanOrEqual(geometry.head!.bottom - 0.5);
+        expect(geometry.row.bottom, id).toBeLessThanOrEqual(geometry.grid.top + 1.5);
+      }
+    }
   });
 });
 

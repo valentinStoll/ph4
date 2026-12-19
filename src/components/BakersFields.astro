@@ -1,8 +1,9 @@
 ---
 /**
- * Hydration and flour shares under the rows of the Stückliste (ideas round
- * I-10, form C): small fields in the style of the Schriftfeld, mono label
- * above mono value, thin ink rules between them. One row per flour variant
+ * Hydration and flour shares (ideas round I-10, form C) as the second row of
+ * the Schriftfeld (TitleBlock, slot `second-row`; Valentin, 2026-12-19,
+ * Einbau 21): fields like its own, mono label above mono value, thin ink
+ * rules between them. One row per flour variant
  * (`data-variant`); the recipe page script (recipeControls) switches the
  * variants and writes the values of the active amount (`data-bakers-values`).
  * Rule and numbers: src/lib/bakersFields.ts.
@@ -51,13 +52,13 @@ const glue = (value: string) => value.replaceAll(' ', ' ');
 ))}
 
 <style>
-  /* Fields like the Schriftfeld (TitleBlock): label 9px muted, value mono. */
+  /* Fields of the Schriftfeld (TitleBlock): label 9px muted, value mono 13px.
+   * They share the row evenly; a row too narrow for all wraps, its rules come
+   * from the fields (pulled out of the box, so only inner rules show). */
   .bakers-fields {
     display: flex;
     flex-wrap: wrap;
     margin: 0;
-    border-top: var(--rule-thin) solid var(--ink);
-    /* A wrapped row gets its rule from the fields; the last rule is clipped. */
     overflow: hidden;
   }
 
@@ -67,17 +68,15 @@ const glue = (value: string) => value.replaceAll(' ', ' ');
 
   .bakers-fields__field {
     flex: 1 1 auto;
-    padding: 8px 12px;
-    /* Rules on the left and above, pulled out of the box: only inner rules show. */
+    padding: 10px 12px;
     margin: -1px 0 0 -1px;
     border-top: var(--rule-thin) solid var(--ink);
     border-left: var(--rule-thin) solid var(--ink);
   }
 
-  /* 10px: the mono minimum (design round M-13); the Schriftfeld's 9px labels are its one exception. */
   dt {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 9px;
     line-height: 1.6;
     color: var(--muted);
     white-space: nowrap;
@@ -99,6 +98,13 @@ const glue = (value: string) => value.replaceAll(' ', ' ');
 
     dd {
       font-size: 11px;
+    }
+  }
+
+  /* Four fields (toast with whole grain and butter) on a narrow phone. */
+  @media (max-width: 399px) {
+    .bakers-fields__field {
+      padding-inline: 6px;
     }
   }
 </style>
