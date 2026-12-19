@@ -29,7 +29,7 @@ function jpegRatio(path: string): number {
 
 test.describe('62. photos shown whole in their own ratio', () => {
   const CRUMBS: [string, string][] = [
-    ['br-01-weizenbrot', 'src/assets/photos/weizenbrot-krume-quadrat.jpg'],
+    ['br-01-weizenbrot', 'src/assets/photos/weizenbrot-krume-mittig.jpg'],
     ['br-02-vollkornbrot', 'src/assets/photos/vollkornbrot-krume.jpg'],
     ['br-05-sauerteig-toast', 'src/assets/photos/toastscheibe.jpg'],
   ];
@@ -72,16 +72,49 @@ test.describe('62. photos shown whole in their own ratio', () => {
     });
   }
 
-  test('BR-01 crumb is square and uncut; the file is used as delivered', async ({
+  // Einbau 20 (Valentin): the Landbrot crumb is re-cropped so loaf and slice
+  // sit in the middle (weizenbrot-krume-mittig.jpg, 1428 × 1448 from the
+  // square photo with his look); the frame follows the photo's ratio.
+  test('BR-01 crumb: motif centred in the file, frame in the photo ratio', async ({
     page,
   }, testInfo) => {
-    test.skip(isMobile(testInfo.project.name), 'the crumb frame is desktop only');
+    const CRUMB = 'src/assets/photos/weizenbrot-krume-mittig.jpg';
+    const { default: sharp } = await import('sharp');
+    const { data, info } = await sharp(CRUMB).raw().toBuffer({ resolveWithObject: true });
+    expect([info.width, info.height]).toEqual([1428, 1448]);
+    // Bread = clearly brown pixels; the table and its shadow are grey.
+    const bounds = { left: info.width, right: 0, top: info.height, bottom: 0 };
+    for (let y = 0; y < info.height; y++) {
+      for (let x = 0; x < info.width; x++) {
+        const at = (y * info.width + x) * info.channels;
+        const [red, green, blue] = [data[at], data[at + 1], data[at + 2]];
+        const max = Math.max(red, green, blue);
+        const saturation = max ? (max - Math.min(red, green, blue)) / max : 0;
+        if (saturation > 0.28 && red > blue + 25) {
+          bounds.left = Math.min(bounds.left, x);
+          bounds.right = Math.max(bounds.right, x);
+          bounds.top = Math.min(bounds.top, y);
+          bounds.bottom = Math.max(bounds.bottom, y);
+        }
+      }
+    }
+    const margins = [
+      bounds.left,
+      info.width - 1 - bounds.right,
+      bounds.top,
+      info.height - 1 - bounds.bottom,
+    ];
+    // The same margin on all four sides (a few px of JPEG noise allowed).
+    expect(Math.max(...margins) - Math.min(...margins), margins.join('/')).toBeLessThanOrEqual(8);
+    // The square photo it was cut from stays as delivered.
     expect(jpegRatio('src/assets/photos/weizenbrot-krume-quadrat.jpg')).toBe(1);
+
+    test.skip(isMobile(testInfo.project.name), 'the crumb frame is desktop only');
     await open(page, 'rezepte/br-01-weizenbrot/');
     const img = page.locator('.recipe-aside__crumb:visible img');
     await img.scrollIntoViewIfNeeded();
     const box = (await img.boundingBox())!;
-    expect(Math.abs(box.width - box.height)).toBeLessThanOrEqual(1);
+    expect(Math.abs(box.width / box.height - jpegRatio(CRUMB))).toBeLessThan(0.01);
   });
 
   test('hero photos in their own ratio', async ({ page }) => {
@@ -92,7 +125,9 @@ test.describe('62. photos shown whole in their own ratio', () => {
     expect(Math.abs(box.width / box.height - ratio)).toBeLessThan(0.01);
   });
 
-  test('overview popup shows the Landbrot photo whole (square)', async ({ page }, testInfo) => {
+  test('overview popup shows the Landbrot photo whole, in its ratio', async ({
+    page,
+  }, testInfo) => {
     test.skip(isMobile(testInfo.project.name), 'no photo popup on touch');
     await open(page, '');
     await page.locator('#mehl-uebersicht summary').click();
@@ -101,7 +136,8 @@ test.describe('62. photos shown whole in their own ratio', () => {
     const img = bread.locator('[data-overview-photo] img');
     await expect(img).toBeVisible();
     const box = (await img.boundingBox())!;
-    expect(Math.abs(box.width - box.height)).toBeLessThanOrEqual(1);
+    const ratio = jpegRatio('src/assets/photos/weizenbrot-krume-mittig.jpg');
+    expect(Math.abs(box.width / box.height - ratio)).toBeLessThan(0.02);
   });
 });
 

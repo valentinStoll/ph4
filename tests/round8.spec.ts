@@ -493,11 +493,12 @@ test.describe('56. Weizenbrot crumb photo', () => {
     await expect
       .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
       .toBeGreaterThan(0);
-    // Round 10, block 62: shown whole in a square frame (tests/round10.spec.ts).
+    // Round 10, block 62: shown whole in the photo's ratio. Einbau 20: the
+    // page shows the centred crop of that square (tests/round10.spec.ts).
     const ratio = await img.evaluate(
       (el: HTMLImageElement) =>
         el.getBoundingClientRect().width / el.getBoundingClientRect().height,
     );
-    expect(Math.abs(ratio - 1)).toBeLessThan(0.01);
+    expect(Math.abs(ratio - 1428 / 1448)).toBeLessThan(0.01);
   });
 });

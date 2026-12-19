@@ -5,7 +5,7 @@ subtitle: "Krachende Kruste, offene Krume und gerade so viel Säure, dass man es
 order: 1
 loaf: { lengthCm: 25, widthCm: 20, heightCm: 10, sizeApprox: true, basket: "gärkorb rund ø 22 cm" }  # Valentin, 2026-12-19: ca. 25 × 20 cm, Höhe ca. 10 cm
 # Photos: Valentin round 4 (IMG_1209, IMG_1226); rund.jpg stays in src/assets/photos.
-photos: { loaf: /photos/weizenbrot.jpg, crumb: /photos/weizenbrot-krume-quadrat.jpg }
+photos: { loaf: /photos/weizenbrot.jpg, crumb: /photos/weizenbrot-krume-mittig.jpg }
 # Round 5: incoming/rezepte-sauerteig.md + incoming/rezept-varianten.md are the
 # source (Valentin lifted the "BR-01 protected" rule). Variant names are working
 # titles (label), easy to rename here; flours = small line under the name.
@@ -38,7 +38,7 @@ variants:
     label: Landbrot
     # Round 7, block 47: the current BR-01 photos show this variant.
     photo: /photos/weizenbrot.jpg
-    crumbPhoto: /photos/weizenbrot-krume-quadrat.jpg
+    crumbPhoto: /photos/weizenbrot-krume-mittig.jpg
     taste: "Kräftig gebräunte Kruste, cremefarbene Krume und deutlich mehr Aroma."
     flours: 550 S-Fit + 1050
     note: "Das 1050 bindet mehr Wasser, deshalb kommt hier etwas mehr rein. Dafür bekommt das Brot eine kräftige Kruste und deutlich mehr Aroma."
