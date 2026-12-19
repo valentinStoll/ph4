@@ -901,3 +901,50 @@ test.describe('M-15 hyphenated flour names stay whole', () => {
     });
   }
 });
+
+// ---------- M-16: Merkhilfe, column heads above their values ----------
+
+test.describe('M-16 Merkhilfe column heads', () => {
+  test('"fütterung" and "peak nach ca." end where their values end, on one line', async ({
+    page,
+  }) => {
+    await page.goto(`${basePath()}starter/`);
+    await page.evaluate(() => document.fonts.ready);
+    const guide = page.locator('.starter-work__guide');
+    const columns = await guide.evaluate((table) => {
+      /** Right edge and line count of the text inside a cell. */
+      const textBox = (cell: Element) => {
+        const range = document.createRange();
+        range.selectNodeContents(cell);
+        const rects = [...range.getClientRects()].filter((rect) => rect.width > 0);
+        return {
+          right: Math.max(...rects.map((rect) => rect.right)),
+          lines: new Set(rects.map((rect) => Math.round(rect.top))).size,
+        };
+      };
+      const heads = [...table.querySelectorAll('.parts-list__columns th')];
+      const firstRow = [...table.querySelectorAll('tbody tr:first-child td')];
+      return [2, 3].map((index) => ({
+        head: (heads[index].textContent ?? '').trim(),
+        headBox: textBox(heads[index]),
+        valueRight: textBox(firstRow[index]).right,
+      }));
+    });
+    expect(columns.map((column) => column.head)).toEqual(['fütterung', 'peak nach ca.']);
+    for (const column of columns) {
+      expect(column.headBox.lines, column.head).toBe(1);
+      expect(Math.abs(column.headBox.right - column.valueRight), column.head).toBeLessThanOrEqual(
+        1,
+      );
+    }
+    // The table still fits its column (phone: 354px content width).
+    const fits = await guide.evaluate((element) => {
+      const table = element.querySelector('table')!;
+      return table.getBoundingClientRect().width <= element.getBoundingClientRect().width + 0.5;
+    });
+    expect(fits).toBe(true);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+  });
+});

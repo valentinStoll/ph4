@@ -364,8 +364,12 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
     text-align: left;
   }
 
-  .parts-list__columns th:last-child {
+  /* A head shares the axis of its column (design round M-16): the value
+   * columns (third on) are right-aligned like their mono values, and a head
+   * stays on one line ("peak nach ca."). */
+  .parts-list__columns th:nth-child(n + 3) {
     text-align: right;
+    white-space: nowrap;
   }
 
   .parts-list--feed .parts-list__extra {
