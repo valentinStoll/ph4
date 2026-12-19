@@ -99,7 +99,7 @@ export const IDEAS_B: IdeaEntry[] = [
       {
         id: 'c',
         label: 'dazu läuft ein Strich im Takt des Glases über die Zeitachse',
-        built: false,
+        built: true,
       },
     ],
   },
