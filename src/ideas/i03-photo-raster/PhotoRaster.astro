@@ -12,7 +12,7 @@
  *   larger than half a cell, so the finished photo has no raster left.
  * - The 2px frame moves from the image to the frame around it, otherwise it
  *   would be rastered too. Rows without a photo ("foto folgt") are untouched.
- * - a: 0.35s, 4px cell. Leaving: the photo
+ * - a: 0.35s, 4px cell. b: 0.7s, 7px cell, `--ease-sweep`. Leaving: the photo
  *   fades in 0.2s as today, without raster (the radius resets after the fade).
  * - Without `@property` the radius is undefined and the fallback of var()
  *   shows the whole photo at once. Reduced motion: no mask.
@@ -41,6 +41,13 @@
         transition:
           opacity var(--dur-fast) var(--ease),
           --idea3-dot 0s linear var(--dur-fast);
+      }
+
+      html[data-idee-3='b'] .recipe-list .recipe-row__photo {
+        --idea3-cell: 7px;
+        --idea3-full: 4px;
+        --idea3-time: var(--dur);
+        --idea3-ease: var(--ease-sweep);
       }
 
       html[data-idee-3] .recipe-list .recipe-row__photo-frame:has(img) {

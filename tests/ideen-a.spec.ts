@@ -210,7 +210,10 @@ ideasTest.describe('ideas build: switch, panel and gallery', () => {
 
 ideasTest.describe('I-03 Foto aus dem Raster', () => {
   const ROW = '.recipe-list__item:first-child .recipe-row';
-  const VERSIONS = [{ version: 'a', cell: 4, durationMs: 350 }];
+  const VERSIONS = [
+    { version: 'a', cell: 4, durationMs: 350 },
+    { version: 'b', cell: 7, durationMs: 700 },
+  ];
 
   const photoState = (page: Page) =>
     page.locator(ROW).evaluate((row) => {

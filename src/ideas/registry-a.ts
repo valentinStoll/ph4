@@ -52,7 +52,7 @@ export const IDEAS_A: IdeaEntry[] = [
     tryPath: '/#rezepte',
     versions: [
       { id: 'a', label: '0,35 s, Raster 4 px', built: true },
-      { id: 'b', label: '0,7 s, Raster 7 px, gut sichtbare Punkte', built: false },
+      { id: 'b', label: '0,7 s, Raster 7 px, gut sichtbare Punkte', built: true },
     ],
   },
   {
