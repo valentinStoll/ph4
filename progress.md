@@ -8,6 +8,49 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - **No push to GitHub until the site is finished.** Until Valentin says the site is done, nothing is pushed (no branch, no `main`).
 - **Disk rule (round 12):** after every round keep only the current and the previous round's screenshots in `.shots/`; delete older ones (and `test-results/`).
 
+## Build-in of the idea decisions (Einbau, 2026-12-19, branch design/ideen) — PAUSED after point 02
+
+Brief: Valentin's decisions after the ideas round (docs/ideen/17-auswahl.md), built into the normal build without a switch, one commit per point. Start tag `sicherung-nach-ideen`. Paused on Valentin's request; nothing pushed. The REPORT.md section ("15. Einbau der Ideen") is not written yet.
+
+Done:
+
+- [x] 01 `8c34b71` I-02 b for good: the row opens, the name walks into the recipe head as pieces of the head itself (uniform scale, no cross-fade of two sizes). Code `src/lib/rowOpens.ts`, `src/styles/row-opens.css`; tests in `tests/transition.spec.ts`. Full suite after 01: 3565 passed, 0 failed outside the retired prototype specs.
+- [x] 02 `ee4689e` I-05 b for good: equipment drawings after Valentin's set (`src/components/EquipmentFigure.astro`, `EquipmentSheet.astro`), one drawing beside each section of "Was brauche ich am Anfang?", new section "Gärkorb" (draft), new question "Welches Equipment benutze ich?" (draft) with his measures. Tests in `tests/faq-accordion.spec.ts`. Gates: build 120 PDFs clean, check 0/0/0, prettier, test:content, texte, 2195 tests of the affected specs passed.
+
+Next (in this order):
+
+- [ ] 03 I-06 b: flour matrix as a menu card above the overview, dot sizes in a few fixed steps; before/after shots. Planned: first card inside `.menu-cards`, flour name + dotted leader per row, bread codes as column heads, three even dot sizes, legend marked as draft.
+- [ ] 04 I-09 b: schedule draws itself in about 3 s, compositor-only, labels staggered, hand notes typed letter by letter when the pen reaches them (planned: one stepped clip-path per note, no DOM changes while it runs).
+- [ ] 05 I-10 form C: fields like the title block under the parts list (HYDRATION, then "ca." shares). Rule from Valentin: starter is fed 1:1:1, so half whole-wheat flour, half water; shares only for breads with whole grain, rye, spelt or seeds in the dough itself. Compare hydration with incoming/rezept-varianten.md and list mismatches.
+- [ ] 06 I-11 b (digits keep their place, width reserved) · [ ] 07 I-12 (a on phones, b on desktop) · [ ] 08 I-13 b (gauge shows the dough rising, no jar)
+- [ ] 09 BR-04: light flours as one entry "T65/T55/550 S-Fit"; note for BR-06/BR-07 Pizzamehl (waiting for Valentin's flour data)
+- [ ] 10 remove the switch and every discarded idea (`?idee=`, panel, runtime, gallery, `build:ideen`, registries, `src/lib/ideas.ts`, `src/ideas/`, `tests/ideen-*`)
+- [ ] 11 I-02 b follow-up (Valentin): the name travels with the final line breaks of the recipe head from the first to the last frame, at every width. Today it starts on one line and parts into its lines on the way; planned change in `src/lib/rowOpens.ts`: all pieces share one transform (the head's block, scaled), frame shots at start, middle, end.
+- [ ] 12 plan toggle: the handwritten note ("meine empfehlung …") must not push the work plan down on hover; measure layout shift on hover, tap and toggle on every page type at 1512 and 390, fix clear bugs, list findings in REPORT.md.
+- [ ] 13 BR-06 and BR-07: "an einem tag" is the recommendation and preselected on load; "meine empfehlung" moves to that option, texts word for word.
+- [ ] 14 crumb photo Landbrot: use `src/assets/photos/weizenbrot-krume-quadrat.jpg` on the recipe page and in the flour overview; crop only into a NEW file if a frame needs it, motif centred; before/after shots.
+- [ ] REPORT.md section, final full suite, `docs(einbau): report`.
+
+Open notes:
+
+- The prototype tests (`tests/ideen-a.spec.ts`, `tests/ideen-b.spec.ts`) are skipped by `tests/ideen-fixtures.ts` since 01; they are the reference for moving tests of 03 to 08 and leave with point 10. `dist-ideen/` is stale and no longer used.
+- The I-10 mockup "Variante C" is not in the repo; point 05 follows Valentin's description (fields in the style of the Schriftfeld).
+- Screenshots so far: `.shots/einbau/01/`, `.shots/einbau/02/`, videos `.shots/einbau/videos/01-zeile-geht-auf-*.webm` (01 shots show the state before point 11).
+
+Assumptions (Einbau):
+
+- 01: the hover colour of the chosen name turns ink over the half beat while the rules part (was: at once); the recipe head is ink.
+- 01: with a transition variant chosen on /test/transitions/ the row does not open (the variant handles the page change).
+- 02: drawings are rendered at a fixed 1,25 px per unit and never scale; pieces with a measure share 4 units per cm. Oval basket seen from above (shows the oval), oval roaster from its long side (only its length is given). The pot's 11 cm are drawn without the knob.
+- 02: only the round basket's ø 22 cm is blue (as in version b), every other dimension line is ink.
+- 02: "Gusseisen, 3 l" and "Gusseisen, 4,7 l" and "8 cm hoch" stand as a mono line under the name, because a dimension line cannot show them. The kneading machine sentence is the answer text, not a caption.
+- 02: the text column of the answer with drawings is the left half (wider than the usual 60ch at 1512); phones stack text, then drawing.
+
+Drafts written for Valentin in 02 (marked "entwurf" on the page, `TODO(valentin)` in `src/content/faq/general.md`):
+
+- Section "Gärkorb": "Einen Gärkorb würde ich mir von Anfang an besorgen, weil er für die Gare wirklich wichtig ist. Im Notfall geht am Anfang aber auch eine Schüssel. Was du dabei beachten solltest, steht weiter oben bei der Frage zum zu kleinen Gärkorb."
+- Question "Welches Equipment benutze ich?" with answer "Das sind die Sachen, mit denen ich backe. Die Knetmaschine hilft und macht es entspannter, vor allem beim Toast, den man länger kneten muss." Labels: Gärkorb rund · Gärkorb oval (8 cm hoch) · Ikea VARDAGEN Topf (gusseisen · 3 l) · Le Creuset ovaler Bräter (gusseisen · 4,7 l) · Starterglas · Klinge · Knetmaschine.
+
 ## Design round, phase C: implementation (2026-12-19, branch design/final)
 
 Plan `docs/design/10-plan.md`, one commit per measure. M-07 ("foto folgt" in mono) and M-12 (mill video pausable) are dropped by Valentin and not built; none of Q-01 … Q-07 is built.
