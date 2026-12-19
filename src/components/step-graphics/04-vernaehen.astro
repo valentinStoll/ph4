@@ -2,7 +2,7 @@
 /**
  * Work-step drawing 04, "Vernähen" (Valentin, 2026-12-19): the loaf in the
  * oval proofing basket seen from above, seam up, as a sequence of three
- * frames. Small flaps of dough are pulled from the edge of the loaf across
+ * frames. Small flaps of dough are pinched a little inside the edge of the loaf and pulled across
  * the seam, in turns from the left and from the right, from the far end to
  * the near one; each flap lies on the one before, so the row reads as a
  * zigzag lacing.
@@ -37,6 +37,8 @@ const LOAF = { radiusX: 51, radiusY: 71 };
 const FLAP_COUNT = 7;
 const FIRST_FLAP_Y = 57;
 const FLAP_STEP = 14.5;
+/** How far inside the edge of the loaf a flap starts. */
+const ROOT_INSET = 9;
 const flapY = (index: number) => FIRST_FLAP_Y + index * FLAP_STEP;
 /** -1: pulled from the left edge, 1: from the right edge. */
 const flapSide = (index: number) => (index % 2 === 0 ? -1 : 1);
@@ -49,7 +51,7 @@ function loafHalfWidth(y: number, side: number, flapsLaid: number) {
   const share = Math.min(1, Math.abs(y - CENTRE_Y) / LOAF.radiusY);
   let halfWidth = LOAF.radiusX * (1 - share ** 2.5) ** (1 / 2.5);
   for (let index = 0; index < flapsLaid; index += 1) {
-    if (flapSide(index) === side) halfWidth -= 3.2 * Math.exp(-(((y - flapY(index)) / 6.5) ** 2));
+    if (flapSide(index) === side) halfWidth -= 1.8 * Math.exp(-(((y - flapY(index)) / 6.5) ** 2));
   }
   return Math.max(0, halfWidth);
 }
@@ -71,13 +73,14 @@ function flap(index: number, flapsLaid: number) {
   const y = flapY(index);
   // `reach` runs from the edge the flap comes from (negative) across the seam (positive).
   const at = (reach: number, dy: number): Point => [CENTRE_X - side * reach, y + dy];
-  // The root sits on the drawn-in edge of the loaf, the tip beyond the seam.
-  const rootTop = at(-loafHalfWidth(y - 9.5, side, flapsLaid) + 0.6, -9.5);
-  const rootBottom = at(-loafHalfWidth(y + 9, side, flapsLaid) + 0.6, 9);
+  // The root sits a little inside the edge of the loaf (the dough is pinched
+  // there and pulled), the tip beyond the seam.
+  const rootTop = at(-loafHalfWidth(y - 7, side, flapsLaid) + ROOT_INSET, -7);
+  const rootBottom = at(-loafHalfWidth(y + 7.5, side, flapsLaid) + ROOT_INSET, 7.5);
   // It runs at a slant towards the near end, so the row reads as a zigzag.
   const edge = smooth([
     rootTop,
-    at(-31, -8),
+    at(-27, -7),
     at(-14, -3.5),
     at(2, 2),
     at(12.5, 7.5),
@@ -85,15 +88,15 @@ function flap(index: number, flapsLaid: number) {
     at(12.5, 17.5),
     at(3, 16.5),
     at(-12, 12.5),
-    at(-30, 9.5),
+    at(-26, 10),
     rootBottom,
   ]);
   // The pull shows as two fine creases from the root towards the tip.
   const creases = [
-    smooth([at(-38, -2.5), at(-27, -0.5), at(-15, 3)]),
-    smooth([at(-36, 3.5), at(-24, 5), at(-10, 8.5)]),
+    smooth([at(-30, -1.5), at(-22, 0), at(-12, 3)]),
+    smooth([at(-29, 4), at(-20, 5.5), at(-8, 8.5)]),
   ];
-  const move = smooth([at(-66, -1), at(-44, 0.5), at(-18, 4.5), at(5, 10.5)]);
+  const move = smooth([at(-33, 1), at(-18, 4), at(5, 10.5)]);
   return { edge, creases, area: edge, move };
 }
 
