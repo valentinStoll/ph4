@@ -6,13 +6,15 @@
  * and the dough lies coiled. Frame 3 is the step between lifting and lying.
  *
  * Lifted, the dough is one band: a centre line with a changing thickness, from
- * which the outline is computed (`bandOutline`). Rolled up, the band lies on
- * itself, and its own outline draws the layers. Dough is the dot raster
+ * which the outline is computed (`bandOutline`). It is thick in the middle,
+ * over the hands, and thins towards both hanging ends, as slack dough does.
+ * Rolled up, the band lies on itself, and its own outline draws the layers. Dough is the dot raster
  * "Teig"; the hands are thin outlines on paper.
  *
  * Static inline SVG, no script. Frames have a fixed size (1px per unit), so
- * lines stay 1px and 2px, the raster stays on its 6px grid and labels are
- * 10px. They sit in a row and wrap; in a narrow column they stack.
+ * lines stay 1px and 2px and the raster stays on its 6px grid. Number and
+ * word of a frame are an HTML caption under it, as in drawing 07. The frames
+ * sit in a row and wrap; in a narrow column they stack.
  * Line types: src/styles/drawing.css; the page renders <DrawingPatterns />.
  *
  * TODO(valentin): the words in the frames are drafts.
@@ -22,11 +24,12 @@ import DraftTag from '../DraftTag.astro';
 
 type Point = [number, number];
 
-const FRAME = { width: 160, height: 150 };
-const FRAME_RECT = `M0 0H${FRAME.width}V${FRAME.height}H0Z`;
+/** The drawing spans x 0 to 160; the frame adds 2 on each side (164 wide, as in drawing 07). */
+const FRAME = { left: -2, width: 164, height: 134 };
+const FRAME_RECT = `M${FRAME.left} 0H${FRAME.left + FRAME.width}V${FRAME.height}H${FRAME.left}Z`;
 /** Glass dish from the side, open to the top; its floor line is y = 126, the inside floor 125. */
 const DISH = 'M13 76H16V120Q16 126 22 126H138Q144 126 144 120V76H147';
-const BASE_LINE = 'M2 127.5H158';
+const BASE_LINE = `M${FRAME.left} 127.5H${FRAME.left + FRAME.width}`;
 
 const round = (value: number) => Math.round(value * 100) / 100;
 
@@ -115,7 +118,7 @@ function arrowHead(x: number, y: number, direction: number) {
 }
 
 interface FrameDrawing {
-  /** Draft label under the frame. */
+  /** Draft word in the caption of the frame. */
   label: string;
   /** Outline of the dough band. */
   dough: string;
@@ -139,57 +142,58 @@ const FRAMES: FrameDrawing[] = [
   },
   {
     label: 'anheben',
+    // Slack dough over the hands: thick in the middle, thin at the hanging ends.
     dough: bandOutline(
       [
-        [58, 104],
-        [54, 88],
-        [60, 70],
-        [80, 60],
-        [100, 70],
-        [105, 84],
-        [103, 96],
+        [42, 106],
+        [42, 90],
+        [54, 73],
+        [80, 64],
+        [106, 73],
+        [117, 89],
+        [118, 103],
       ],
-      [15, 15, 12, 10, 12, 14, 13.5],
+      [4.5, 6.5, 11, 15.5, 11, 6.5, 4.5],
     ),
-    hands: { x: 94, y: 73 },
+    hands: { x: 94, y: 82 },
     arrow: { line: 'M20 72V46', head: arrowHead(20, 40, -90) },
   },
   {
     label: 'ablegen',
     dough: bandOutline(
       [
-        [75, 112.5],
-        [65, 113],
-        [54, 106],
-        [51, 91],
-        [60, 77],
-        [81, 70],
-        [100, 77],
-        [105, 90],
-        [103, 101],
+        [74, 120.5],
+        [60, 120],
+        [48, 111],
+        [46, 95],
+        [56, 81],
+        [80, 73],
+        [104, 81],
+        [114, 96],
+        [115, 109],
       ],
-      [12, 12.5, 13, 12.5, 11.5, 10, 12, 14, 13.5],
+      [4.5, 5.5, 7, 9.5, 12.5, 15.5, 11.5, 7, 4.5],
     ),
-    hands: { x: 95, y: 83 },
+    hands: { x: 94, y: 91 },
     arrow: { line: 'M26 36C26 48 24 56 21 62', head: arrowHead(18.5, 67.5, 114) },
   },
   {
     label: 'eingerollt',
+    // The thick middle lies on the thin end that rolled under.
     dough: bandOutline(
       [
-        [86, 115],
-        [72, 115],
-        [62, 115],
-        [52.5, 110.5],
-        [52.5, 99],
-        [62, 94.5],
-        [80, 93],
-        [96, 95],
-        [107, 101],
-        [111, 109],
-        [108.5, 116],
+        [92, 118.5],
+        [76, 118.5],
+        [62, 117.5],
+        [52, 111],
+        [51, 100],
+        [60, 94],
+        [80, 96.5],
+        [98, 99],
+        [108, 107],
+        [109, 119],
       ],
-      [10, 10, 10, 10.5, 10.5, 11, 11.5, 10.5, 10, 9, 9],
+      [5.5, 6.5, 7.5, 9, 11, 13, 14.5, 12, 8, 6],
     ),
   },
 ];
@@ -198,62 +202,62 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
 ---
 
 <figure class="step-graphic-02" data-step-graphic="02">
-  <div class="step-graphic-02__frames">
+  <ol class="step-graphic-02__frames">
     {frames.map((frame) => (
-      <svg
-        class="drawing step-graphic-02__frame"
-        width={FRAME.width}
-        height={FRAME.height}
-        viewBox={`0 0 ${FRAME.width} ${FRAME.height}`}
-        aria-hidden="true"
-        focusable="false"
-      >
-        <defs>
-          {/* Everything in the frame that is not dough: the far hand shows only there. */}
-          <clipPath id={`sg02-behind-${frame.number}`}>
-            <path clip-rule="evenodd" d={`${FRAME_RECT}${frame.dough}`} />
-          </clipPath>
-          <clipPath id={`sg02-frame-${frame.number}`}>
-            <path d={FRAME_RECT} />
-          </clipPath>
-        </defs>
-        <text class="drawing__label" x="0" y="9">
-          {frame.number}
-        </text>
-        <path class="drawing__thin" d={BASE_LINE} />
-        {frame.hands && (
-          <g clip-path={`url(#sg02-behind-${frame.number})`}>
-            <g
-              transform={`translate(${frame.hands.x + FAR_HAND_OFFSET.x} ${frame.hands.y + FAR_HAND_OFFSET.y}) rotate(${ARM_TURN})`}
-            >
-              <path class="step-graphic-02__hand" stroke-linejoin="round" d={HAND} />
+      <li class="step-graphic-02__frame">
+        <svg
+          class="drawing"
+          width={FRAME.width}
+          height={FRAME.height}
+          viewBox={`${FRAME.left} 0 ${FRAME.width} ${FRAME.height}`}
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            {/* Everything in the frame that is not dough: the far hand shows only there. */}
+            <clipPath id={`sg02-behind-${frame.number}`}>
+              <path clip-rule="evenodd" d={`${FRAME_RECT}${frame.dough}`} />
+            </clipPath>
+            <clipPath id={`sg02-frame-${frame.number}`}>
+              <path d={FRAME_RECT} />
+            </clipPath>
+          </defs>
+          <path class="drawing__thin" d={BASE_LINE} />
+          {frame.hands && (
+            <g clip-path={`url(#sg02-behind-${frame.number})`}>
+              <g
+                transform={`translate(${frame.hands.x + FAR_HAND_OFFSET.x} ${frame.hands.y + FAR_HAND_OFFSET.y}) rotate(${ARM_TURN})`}
+              >
+                <path class="step-graphic-02__hand" stroke-linejoin="round" d={HAND} />
+              </g>
             </g>
-          </g>
-        )}
-        <path class="drawing__dots drawing__thin" stroke-linejoin="round" d={frame.dough} />
-        <path class="drawing__edge" d={DISH} />
-        {frame.arrow && (
-          <>
-            <path class="drawing__thin" d={frame.arrow.line} />
-            <polygon class="step-graphic-02__arrowhead" points={frame.arrow.head} />
-          </>
-        )}
-        {frame.hands && (
-          <g clip-path={`url(#sg02-frame-${frame.number})`}>
-            <g transform={`translate(${frame.hands.x} ${frame.hands.y}) rotate(${ARM_TURN})`}>
-              <path class="step-graphic-02__hand" stroke-linejoin="round" d={HAND} />
-              <path class="drawing__thin" d={HAND_DETAIL} />
+          )}
+          <path class="drawing__dots drawing__thin" stroke-linejoin="round" d={frame.dough} />
+          <path class="drawing__edge" d={DISH} />
+          {frame.arrow && (
+            <>
+              <path class="drawing__thin" d={frame.arrow.line} />
+              <polygon class="step-graphic-02__arrowhead" points={frame.arrow.head} />
+            </>
+          )}
+          {frame.hands && (
+            <g clip-path={`url(#sg02-frame-${frame.number})`}>
+              <g transform={`translate(${frame.hands.x} ${frame.hands.y}) rotate(${ARM_TURN})`}>
+                <path class="step-graphic-02__hand" stroke-linejoin="round" d={HAND} />
+                <path class="drawing__thin" d={HAND_DETAIL} />
+              </g>
             </g>
-          </g>
-        )}
-        <text class="drawing__label" x="0" y="145">
-          {frame.label}
-        </text>
-      </svg>
+          )}
+        </svg>
+        <p class="drawing-note step-graphic-02__caption">
+          <span class="step-graphic-02__number">{frame.number}</span>
+          <span>{frame.label}</span>
+        </p>
+      </li>
     ))}
-  </div>
+  </ol>
   <p class="drawing-note step-graphic-02__note">
-    beschriftung
+    beschriftungen
     <DraftTag />
   </p>
   <figcaption class="visually-hidden">
@@ -272,16 +276,50 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
     text-transform: none;
   }
 
+  /* Frames of a fixed width in a row, as in drawing 07: they wrap to two
+   * columns on a phone and stand one below the other in a narrow column. */
   .step-graphic-02__frames {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 24px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  /* Fixed size, never fluid. */
   .step-graphic-02__frame {
     flex: none;
+    width: 164px;
+  }
+
+  /* Fixed size, never fluid: lines stay 1px and 2px, the dots keep their grid. */
+  .step-graphic-02__frame .drawing {
     max-width: none;
+  }
+
+  .step-graphic-02__caption {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0 0;
+    text-transform: lowercase;
+  }
+
+  .step-graphic-02__number {
+    flex: none;
+    min-width: 1.5em;
+    padding-right: 6px;
+    border-right: var(--rule-thin) solid var(--ink);
+  }
+
+  .step-graphic-02__note {
+    margin: 16px 0 0;
+    text-transform: lowercase;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .step-graphic-02__frames {
+      gap: 24px 16px;
+    }
   }
 
   .step-graphic-02__arrowhead {
@@ -293,9 +331,5 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
   .step-graphic-02__hand {
     fill: var(--paper);
     stroke-width: 1px;
-  }
-
-  .step-graphic-02__note {
-    margin: 10px 0 0;
   }
 </style>
