@@ -30,6 +30,7 @@ const BASE_SHIFT = 30 * (1 - 0.45);
   {/* TODO(valentin): both words are placeholders. */}
   <span class="target-loaf__word target-loaf__word--target">soll</span>
   <span class="target-loaf__word target-loaf__word--actual">ist</span>
+  <span class="drawing-note target-loaf__note">platzhalter: soll, ist</span>
 </div>
 
 <style is:global>
@@ -62,6 +63,15 @@ const BASE_SHIFT = 30 * (1 - 0.45);
     line-height: 1;
     color: var(--ink);
     transform: translateY(-50%);
+  }
+
+  /* The two words are new: marked as placeholders under the loaf, in the
+   * bottom padding of the page. */
+  .target-loaf__note {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    white-space: nowrap;
   }
 
   /* At the height of each crown: the dashed one and the flat one. */

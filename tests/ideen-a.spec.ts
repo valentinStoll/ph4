@@ -1033,6 +1033,13 @@ ideasTest.describe('I-07 Soll und Ist (404)', () => {
     await expect(path).toHaveCSS('fill', 'none');
     await expect(outline.locator('.target-loaf__word')).toHaveText(['soll', 'ist']);
     await expect(outline.locator('.target-loaf__word').first()).toHaveCSS('font-size', '10px');
+    // Both words are new: marked as placeholders at the drawing, above the footer.
+    const note = outline.locator('.drawing-note');
+    await expect(note).toHaveText('platzhalter: soll, ist');
+    await expect(note).toBeVisible();
+    const noteBox = (await note.boundingBox())!;
+    const footerBox = (await page.locator('footer').first().boundingBox())!;
+    expect(noteBox.y + noteBox.height).toBeLessThanOrEqual(footerBox.y);
 
     // As wide as the flat loaf, as high as the loaf of the home page (unsquashed
     // frame 900:581), standing on the same base.
