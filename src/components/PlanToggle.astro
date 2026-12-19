@@ -106,14 +106,16 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
     border: var(--rule) solid var(--ink);
   }
 
-  /* Compact: one line, about as tall as the heading's capitals. */
+  /* One line. Same label size and side padding as the flour toggle
+   * (RecipeToggles), so both read as one part (design round M-04); the flour
+   * toggle is taller only because it carries two lines. */
   .plan-toggle__button {
-    height: 34px;
-    padding: 0 12px;
+    height: 40px;
+    padding: 0 14px;
     color: var(--ink);
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: var(--fs-display-xs);
+    font-size: var(--fs-display-s);
     line-height: 1;
     text-transform: uppercase;
     white-space: nowrap;
@@ -213,6 +215,7 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
     .plan-toggle__button {
       flex: 1 1 0;
       height: 44px;
+      padding: 0 12px;
       font-size: 17px;
     }
 

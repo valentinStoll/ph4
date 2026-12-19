@@ -353,3 +353,51 @@ test.describe('M-03 type scale', () => {
     }
   });
 });
+
+// ---------- M-04: both toggles in one measure ----------
+
+test.describe('M-04 plan toggle', () => {
+  test('plan and flour toggle share the label size; the plan toggle is 40px high on desktop', async ({
+    page,
+  }) => {
+    await page.goto(`${basePath()}rezepte/br-01-weizenbrot/`);
+    const read = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((element) => {
+          const style = getComputedStyle(element);
+          return {
+            size: style.fontSize,
+            height: element.getBoundingClientRect().height,
+            paddingLeft: style.paddingLeft,
+          };
+        });
+    const plan = await read('.plan-toggle__button');
+    const flour = await read('.recipe-toggles__button');
+    const isMobile = page.viewportSize()!.width < 768;
+    expect(plan.size).toBe(flour.size);
+    if (isMobile) {
+      // Unchanged on the phone: 17px label, 44px tap height.
+      expect(plan).toEqual({ size: '17px', height: 44, paddingLeft: '12px' });
+    } else {
+      expect(plan).toEqual({ size: '20px', height: 40, paddingLeft: '14px' });
+    }
+  });
+
+  test('desktop: the toggle sits inside the "Arbeitsplan" heading line', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name.startsWith('mobile'), 'stacked on the phone');
+    await page.goto(`${basePath()}rezepte/br-01-weizenbrot/`);
+    const heading = (await page.locator('.recipe-work__heading').boundingBox())!;
+    const segments = (await page
+      .locator('.recipe-work__head .plan-toggle__segments')
+      .boundingBox())!;
+    expect(segments.y).toBeGreaterThanOrEqual(heading.y);
+    expect(segments.y + segments.height).toBeLessThanOrEqual(heading.y + heading.height);
+    // Centred on the heading line.
+    const offset = segments.y + segments.height / 2 - (heading.y + heading.height / 2);
+    expect(Math.abs(offset)).toBeLessThanOrEqual(1);
+  });
+});
