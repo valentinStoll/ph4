@@ -1,9 +1,8 @@
 /**
- * Rows of "Was kann ich mit meinem Mehl backen?" for the two calmer variants
- * (FlourPantryQuiet.astro, FlourPantryMinimal.astro; Valentin, 2026-12-19:
- * "zu überladen, vor allem durch den vielen Text"). Same grouping, links and
- * values as the current version (FlourPantry.astro): one group per bread
- * with several variants, the breads with one recipe share the last group.
+ * Rows of "Was kann ich mit meinem Mehl backen?" (FlourPantry.astro, and
+ * free to use for the new versions in src/components/flour-finder/): one
+ * group per bread with several variants, the breads with one recipe share
+ * the last group.
  *
  * The mix (Valentin, 2026-12-19: "Der Starter hat dort nichts zu suchen. Er
  * zählt nicht als Mehl, das fehlen kann, und gehört nicht in die Leiste."):
