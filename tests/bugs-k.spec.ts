@@ -146,13 +146,14 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
     const tagged = widths.filter((topic) => topic.length > 0);
     expect(tagged.length).toBeGreaterThan(0);
     for (const topic of tagged) expect(new Set(topic).size).toBe(1);
-    // Mobile: tags stay inside their column right of the question (no overlap).
+    // Mobile: tags do not overlap their question. Design round M-10: the tag
+    // sits above the question now (was: in a column right of it).
     if (!isMobile(page)) return;
     const overlaps = await page.locator('.faq-item--tagged .tag').evaluateAll(
       (tags) =>
         tags.filter((tag) => {
           const question = tag.closest('summary')!.querySelector('.faq-item__question')!;
-          return tag.getBoundingClientRect().left < question.getBoundingClientRect().right;
+          return tag.getBoundingClientRect().bottom > question.getBoundingClientRect().top;
         }).length,
     );
     expect(overlaps).toBe(0);

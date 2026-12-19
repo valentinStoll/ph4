@@ -678,3 +678,65 @@ test.describe('M-09 parts sheet timing', () => {
     expect(durations.backdrop).toBe('0s');
   });
 });
+
+// ---------- M-10: FAQ on the phone, tag above the question ----------
+
+test.describe('M-10 FAQ tag above the question (phone)', () => {
+  test('tag above on the left, question full width, untagged questions reserve nothing', async ({
+    page,
+  }, testInfo) => {
+    await page.goto(HOME);
+    await page.evaluate(() => document.fonts.ready);
+    const rows = await page.locator('.home-lessons .faq-item__summary').evaluateAll((summaries) =>
+      summaries.map((summary) => {
+        const box = (selector: string) => {
+          const element = summary.querySelector(selector);
+          const rect = element?.getBoundingClientRect();
+          return rect && rect.width > 0 ? rect : null;
+        };
+        const own = summary.getBoundingClientRect();
+        const question = box('.faq-item__question')!;
+        const plus = box('.faq-item__plus')!;
+        const tag = box('.tag');
+        const style = getComputedStyle(summary);
+        return {
+          height: own.height,
+          contentWidth: own.width,
+          questionWidth: question.width,
+          questionLeft: question.left - own.left,
+          plusWidth: plus.width,
+          plusCentredOnQuestion: Math.abs(
+            (plus.top + plus.bottom) / 2 - (question.top + question.bottom) / 2,
+          ),
+          tagAbove: tag ? question.top - tag.bottom : null,
+          tagLeft: tag ? tag.left - own.left : null,
+          topToQuestion: question.top - own.top - parseFloat(style.paddingTop),
+        };
+      }),
+    );
+    expect(rows.length).toBeGreaterThan(10);
+    const isMobile = testInfo.project.name.startsWith('mobile');
+    for (const row of rows) {
+      if (!isMobile) {
+        // Desktop unchanged: the tag keeps its own column on the left.
+        if (row.tagAbove !== null) expect(row.tagLeft).toBe(0);
+        continue;
+      }
+      // Full width minus the 10px gap and the 20px "+" column.
+      expect(Math.abs(row.questionWidth - (row.contentWidth - 30))).toBeLessThanOrEqual(1);
+      expect(row.questionLeft).toBe(0);
+      expect(row.plusCentredOnQuestion).toBeLessThanOrEqual(1);
+      expect(row.height).toBeGreaterThanOrEqual(44);
+      if (row.tagAbove === null) {
+        // No tag: the question starts right at the top padding.
+        expect(row.topToQuestion).toBeLessThanOrEqual(1);
+      } else {
+        expect(row.tagLeft).toBe(0);
+        // 6px under the tag; a one-line question sits up to 1px lower because
+        // the row centres on the taller "+".
+        expect(row.tagAbove).toBeGreaterThanOrEqual(6);
+        expect(row.tagAbove).toBeLessThanOrEqual(7.5);
+      }
+    }
+  });
+});

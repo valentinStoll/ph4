@@ -92,8 +92,6 @@ const isLong = blocks.length >= 3;
 
 <style>
   .faq-item {
-    /* Mobile tag column: "ging schief" in mono 10px plus tag padding. */
-    --faq-tag-column-mobile: 96px;
     border-top: var(--rule) solid var(--ink);
   }
 
@@ -265,17 +263,27 @@ const isLong = blocks.length >= 3;
       padding: 14px 0;
     }
 
-    /* Final-Mobil-Rezept-Ganz: tag on the right, before the "+". One fixed
-     * column (the widest tag, "ging schief") for every question of a tagged
-     * list, so the questions keep the same width (QA Q8, B-096). */
+    /* Design round M-10: the tag sits above the question, on the left, as it
+     * stands before the question on desktop. The question gets the full
+     * width in every list (same width for all, QA Q8, B-096) and breaks one
+     * line less. A question without a tag reserves no space. */
     .faq-item--tagged .faq-item__summary {
-      grid-template-columns: minmax(0, 1fr) var(--faq-tag-column-mobile) 20px;
-      grid-template-areas: 'question tag plus';
+      grid-template-areas:
+        'tag tag'
+        'question plus';
+      row-gap: 0;
     }
 
+    /* flex: the wrapper hugs the tag, so the 6px are measured from the tag. */
     .faq-item__tag {
       grid-area: tag;
-      justify-self: end;
+      display: flex;
+      justify-self: start;
+      margin-bottom: 6px;
+    }
+
+    .faq-item__tag:empty {
+      display: none;
     }
 
     /* Display, a clear step above the 16px body answer (B-080). */
