@@ -5,7 +5,7 @@
  * dough, lift until the ends come free, lower so that one end rolls under,
  * and the dough lies coiled. Frame 3 is the step between lifting and lying.
  *
- * The dough is one band in every frame: a centre line with a thickness, from
+ * Lifted, the dough is one band: a centre line with a changing thickness, from
  * which the outline is computed (`bandOutline`). Rolled up, the band lies on
  * itself, and its own outline draws the layers. Dough is the dot raster
  * "Teig"; the hands are thin outlines on paper.
@@ -132,69 +132,64 @@ const FAR_HAND_OFFSET = { x: -28, y: -1 };
 const FRAMES: FrameDrawing[] = [
   {
     label: 'unter die mitte',
-    dough: bandOutline(
-      [
-        [34, 115],
-        [80, 114.5],
-        [126, 115],
-      ],
-      [10, 10.5, 10],
-    ),
+    // At rest the dough is a slack mound, hand-drawn: wide foot, round top.
+    dough:
+      'M45 125C36 125 34 116 38 108C44 95 61 89.5 80 89.5C99 89.5 116 95 122 108C126 116 124 125 115 125Z',
     hands: { x: 95, y: 123 },
   },
   {
     label: 'anheben',
     dough: bandOutline(
       [
-        [45, 104],
-        [42, 84],
-        [52, 62],
-        [80, 52],
-        [108, 62],
-        [118, 84],
-        [115, 104],
+        [58, 104],
+        [54, 88],
+        [60, 70],
+        [80, 60],
+        [100, 70],
+        [105, 84],
+        [103, 96],
       ],
-      [8.5, 7, 8, 12, 8, 7, 8.5],
+      [15, 15, 12, 10, 12, 14, 13.5],
     ),
-    hands: { x: 95, y: 68 },
+    hands: { x: 94, y: 73 },
     arrow: { line: 'M20 72V46', head: arrowHead(20, 40, -90) },
   },
   {
     label: 'ablegen',
     dough: bandOutline(
       [
-        [78, 118.5],
-        [60, 118.5],
-        [47, 111],
-        [44, 96],
-        [52, 80],
-        [76, 72],
-        [100, 78],
-        [112, 94],
-        [112, 110],
+        [75, 112.5],
+        [65, 113],
+        [54, 106],
+        [51, 91],
+        [60, 77],
+        [81, 70],
+        [100, 77],
+        [105, 90],
+        [103, 101],
       ],
-      [6.5, 6.5, 7, 7, 8.5, 11, 9, 7.5, 7],
+      [12, 12.5, 13, 12.5, 11.5, 10, 12, 14, 13.5],
     ),
-    hands: { x: 91, y: 87 },
-    arrow: { line: 'M30 36C30 48 28 56 25 62', head: arrowHead(22.5, 67.5, 114) },
+    hands: { x: 95, y: 83 },
+    arrow: { line: 'M26 36C26 48 24 56 21 62', head: arrowHead(18.5, 67.5, 114) },
   },
   {
     label: 'eingerollt',
     dough: bandOutline(
       [
-        [90, 116.5],
-        [74, 116.5],
-        [60, 116.5],
-        [52.5, 112],
-        [52.5, 104],
-        [60, 99.5],
-        [80, 99],
-        [100, 99.5],
-        [112, 103],
-        [117, 110],
-        [113, 117.5],
+        [86, 115],
+        [72, 115],
+        [62, 115],
+        [52.5, 110.5],
+        [52.5, 99],
+        [62, 94.5],
+        [80, 93],
+        [96, 95],
+        [107, 101],
+        [111, 109],
+        [108.5, 116],
       ],
-      [8.5, 8.5, 8.5, 8.5, 8.5, 8.5, 8.5, 8.5, 8, 7.5, 7.5],
+      [10, 10, 10, 10.5, 10.5, 11, 11.5, 10.5, 10, 9, 9],
     ),
   },
 ];
