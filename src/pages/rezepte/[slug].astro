@@ -42,7 +42,6 @@ import { TODO_MARKER } from '../../lib/draftText';
 /** Hint line of a flour variant without its own note (round 6, block 36). */
 const VARIANT_NOTE_TODO = 'TODO(valentin): hinweis zu dieser variante';
 import { withBase } from '../../lib/url';
-import { IDEAS_ENABLED } from '../../lib/ideas';
 import PartsFollow from '../../components/PartsFollow.astro';
 import DrawingPatterns from '../../components/DrawingPatterns.astro';
 
@@ -361,7 +360,7 @@ const pdfLinkData = {
       />
     )}
     <PartsFollow recipe={recipe} />
-    {IDEAS_ENABLED && <DrawingPatterns />}
+    <DrawingPatterns />
   </div>
 </BaseLayout>
 

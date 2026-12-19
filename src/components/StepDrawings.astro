@@ -1,0 +1,327 @@
+---
+/**
+ * Cut and rise at the work plan (ideas round I-13 b, Valentin 2026-12-19):
+ * the drawings of the steps given, static SVG, no script. Rendered twice by
+ * WorkPlan: in the phase column under the phase name (laptop, `place="phase"`)
+ * and under the step text (phone, `place="step"`); CSS shows one of them.
+ *
+ * - cut: the loaf (or the tin of the toast) in cross-section, dough as the
+ *   dot raster "Teig", centre line, the one measure in blue.
+ * - rise (at the Stockgare): no vessel. The dough ball before ("start") and
+ *   after (the goal of this bread, "+50 %") side by side on one base line,
+ *   all in ink; a dashed line carries the height at the start over to the
+ *   ball at the goal. A goal with a range shows both ends.
+ *
+ * Scale: 8px per cm. The loaf is 20 cm wide (loaf.widthCm of the round
+ * loaves) and the tin 9 × 10 cm; neither size is written anywhere, only the
+ * measure from the step text is. The dough ball at the start has a free size
+ * and no measure; the goal is the same ball with (1 + goal) times the volume,
+ * so every length grows by the cube root of that.
+ *
+ * The step text says the same as the drawing, so every drawing is aria-hidden.
+ */
+import '../styles/drawing.css';
+import DraftTag from './DraftTag.astro';
+import type { RecipePlan, RecipeStep } from '../lib/recipes';
+import { goalPercents, stepDrawingsOf } from '../lib/stepDrawings';
+
+interface Props {
+  recipeCode: string;
+  plan: RecipePlan;
+  /** The steps whose drawings are shown here, with their AG numbers. */
+  steps: { step: RecipeStep; number: string }[];
+  place: 'phase' | 'step';
+}
+
+const { recipeCode, plan, steps, place } = Astro.props;
+const planDrawings = stepDrawingsOf(recipeCode, plan);
+const drawings = steps.flatMap(({ number }) =>
+  planDrawings[number] ? [{ number, drawing: planDrawings[number] }] : [],
+);
+
+/** Pixels per centimetre. */
+const CM = 8;
+const round = (value: number) => Math.round(value * 100) / 100;
+/** "1 cm" with the glued space of the site. */
+const glued = (text: string) => text.replace(/ /g, '\u00A0');
+/** Width of a mono label at 10px (0.6em per character). */
+const labelWidth = (text: string) => text.length * 6;
+
+/** Loaf in cross-section with the slanted cut and its depth. */
+function loafCut() {
+  const cm = CM;
+  const width = 20 * cm;
+  const height = 9.5 * cm;
+  const top = 18;
+  const base = top + height;
+  // Dome: two cubic curves from the base up to the top and down again.
+  const left = [
+    [0, base],
+    [0, base - 0.75 * height],
+    [0.2 * width, top],
+    [width / 2, top],
+  ];
+  const outline = `M0 ${base}C0 ${round(base - 0.75 * height)} ${round(0.2 * width)} ${top} ${width / 2} ${top}C${round(0.8 * width)} ${top} ${width} ${round(base - 0.75 * height)} ${width} ${base}Z`;
+  // The cut starts on the surface a little left of the top and goes 1 cm deep.
+  const at = 0.8;
+  const point = (axis: 0 | 1) =>
+    (1 - at) ** 3 * left[0][axis] +
+    3 * (1 - at) ** 2 * at * left[1][axis] +
+    3 * (1 - at) * at ** 2 * left[2][axis] +
+    at ** 3 * left[3][axis];
+  const start = [round(point(0)), round(point(1))];
+  const end = [round(start[0] + cm), round(start[1] + cm)];
+  const measureX = round(end[0] + 6);
+  const shelfY = 9;
+  const shelfX = measureX + 12;
+  return {
+    width,
+    height: round(base + 3),
+    cm,
+    outline,
+    centre: width / 2,
+    base,
+    cut: `M${start[0]} ${start[1]}L${end[0]} ${end[1]}`,
+    // Thin lines from both ends of the cut to the measure.
+    bounds: `M${start[0]} ${start[1]}H${measureX + 3}M${end[0]} ${end[1]}H${measureX + 3}`,
+    measure: `M${measureX} ${start[1]}V${end[1]}M${measureX - 3} ${start[1]}h6M${measureX - 3} ${end[1]}h6`,
+    leader: `M${measureX} ${round(start[1] - 1)}L${shelfX} ${shelfY}H${shelfX + 34}`,
+    labelAt: [shelfX + 2, shelfY - 3],
+  };
+}
+
+/** Tin in section: the lid as a dashed line, the dough 1.5 to 2 cm below the rim. */
+function tinCut(measure: string) {
+  const cm = CM;
+  const tinWidth = 9 * cm;
+  const tinHeight = 10 * cm;
+  const left = 5;
+  const right = left + tinWidth;
+  const rim = 8;
+  const base = rim + tinHeight;
+  const [near, far] = (measure.match(/\d+(,\d+)?/g) ?? []).map(
+    (value) => Number(value.replace(',', '.')) * cm,
+  );
+  const measureX = right + 7;
+  return {
+    width: measureX + 6 + labelWidth(measure),
+    height: base + 8,
+    left,
+    right,
+    rim,
+    base,
+    centre: left + tinWidth / 2,
+    tin: `M${left} ${rim}V${base}H${right}V${rim}`,
+    lid: `M${left - 4} ${rim - 4}H${right + 4}`,
+    // The two levels of the dough: the range of the measure.
+    levels: `M${left} ${rim + far}H${right}M${left} ${rim + near}H${right}`,
+    dough: { x: left, y: rim + far, width: tinWidth, height: tinHeight - far },
+    bounds: `M${right} ${rim}H${measureX + 3}M${right} ${rim + near}H${measureX + 3}M${right} ${rim + far}H${measureX + 3}`,
+    measure: `M${measureX} ${rim}V${rim + far}M${measureX - 3} ${rim}h6M${measureX - 3} ${rim + near}h6M${measureX - 3} ${rim + far}h6`,
+    labelAt: [measureX + 6, round(rim + (near + far) / 2 + 3.5)],
+  };
+}
+
+/** A dough ball in section: a dome on the base line, as wide and high as given. */
+function dome(centre: number, base: number, width: number, height: number) {
+  const left = centre - width / 2;
+  const right = centre + width / 2;
+  const top = base - height;
+  const shoulder = round(base - 0.75 * height);
+  return `M${round(left)} ${base}C${round(left)} ${shoulder} ${round(centre - 0.3 * width)} ${round(top)} ${centre} ${round(top)}C${round(centre + 0.3 * width)} ${round(top)} ${round(right)} ${shoulder} ${round(right)} ${base}Z`;
+}
+
+/** The dough rising: the ball at the start on the left, the ball at the goal on the right. */
+function riseOf(goal: string) {
+  const startWidth = 60;
+  const startHeight = 36;
+  const gap = 12;
+  // Volume grows by the goal, so every length grows by its cube root.
+  const factors = goalPercents(goal).map((percent) => Math.cbrt(1 + percent / 100));
+  const largest = Math.max(...factors);
+  const goalWidth = startWidth * largest;
+  const labelRoom = 14;
+  const base = round(labelRoom + startHeight * largest);
+  const startCentre = startWidth / 2;
+  // The goal label may be wider than its ball: both stay inside the drawing.
+  const goalCentre = round(startWidth + gap + Math.max(goalWidth, labelWidth(goal)) / 2);
+  const startTop = base - startHeight;
+  const goalTop = round(base - startHeight * largest);
+  const right = round(goalCentre + Math.max(goalWidth, labelWidth(goal)) / 2);
+  return {
+    width: right + 1,
+    height: base + 3,
+    base,
+    startCentre,
+    goalCentre,
+    start: dome(startCentre, base, startWidth, startHeight),
+    goal: dome(goalCentre, base, goalWidth, startHeight * largest),
+    // The lower end of a range ("+30–40 %"): a thin outline inside the goal.
+    between: factors
+      .filter((factor) => factor < largest)
+      .map((factor) => dome(goalCentre, base, startWidth * factor, startHeight * factor))
+      .join(''),
+    // The height at the start, carried over to the goal: what lies above it has risen.
+    level: `M${startCentre} ${startTop}H${round(goalCentre + goalWidth / 2)}`,
+    labelY: round(goalTop - 5),
+  };
+}
+
+/* TODO(valentin): the mono line below a drawing is a draft (one word, shown with the "entwurf" mark). */
+const CUT_NOTE = 'schnitt';
+const RISE_NOTE = 'stockgare';
+---
+
+{drawings.length > 0 && (
+  <span class:list={['step-drawings', `step-drawings--${place}`]} data-step-drawings={place}>
+    {drawings.map(({ number, drawing }) => {
+      if (drawing.kind === 'rise') {
+        const rise = riseOf(drawing.goal);
+        return (
+          <span class="step-drawing" data-drawing="rise" data-step={number}>
+            <svg
+              class="drawing"
+              width={rise.width}
+              height={rise.height}
+              viewBox={`0 0 ${rise.width} ${rise.height}`}
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path class="drawing__dots" stroke="none" d={rise.start} />
+              <path class="drawing__edge" d={rise.start} data-rise="start" />
+              <path class="drawing__dots" stroke="none" d={rise.goal} />
+              <path class="drawing__edge" d={rise.goal} data-rise="goal" />
+              {rise.between && <path class="drawing__thin" d={rise.between} data-rise="between" />}
+              <path class="drawing__hidden" d={rise.level} data-rise="level" />
+              <text
+                class="drawing__label"
+                x={rise.startCentre}
+                y={rise.labelY}
+                text-anchor="middle"
+              >
+                start
+              </text>
+              <text
+                class="drawing__label"
+                x={rise.goalCentre}
+                y={rise.labelY}
+                text-anchor="middle"
+                data-drawing-measure
+              >
+                {glued(drawing.goal)}
+              </text>
+            </svg>
+            <span class="drawing-note">
+              {RISE_NOTE}
+              <DraftTag />
+            </span>
+          </span>
+        );
+      }
+      if (drawing.template === 'loaf') {
+        const loaf = loafCut();
+        return (
+          <span class="step-drawing" data-drawing="cut" data-step={number}>
+            <svg
+              class="drawing"
+              width={loaf.width}
+              height={loaf.height}
+              viewBox={`0 0 ${loaf.width} ${loaf.height}`}
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path class="drawing__dots" stroke="none" d={loaf.outline} />
+              <path class="drawing__edge" d={loaf.outline} />
+              <path class="drawing__axis" d={`M${loaf.centre} 12V${loaf.base + 3}`} />
+              <path class="drawing__edge" d={loaf.cut} />
+              <path class="drawing__thin" d={loaf.bounds + loaf.leader} />
+              <path class="drawing__measure" d={loaf.measure} />
+              <text
+                class="drawing__label"
+                x={loaf.labelAt[0]}
+                y={loaf.labelAt[1]}
+                data-drawing-measure
+              >
+                {glued(drawing.measure)}
+              </text>
+            </svg>
+            <span class="drawing-note">
+              {CUT_NOTE}
+              <DraftTag />
+            </span>
+          </span>
+        );
+      }
+      const tin = tinCut(drawing.measure);
+      return (
+        <span class="step-drawing" data-drawing="cut" data-step={number}>
+          <svg
+            class="drawing"
+            width={tin.width}
+            height={tin.height}
+            viewBox={`0 0 ${tin.width} ${tin.height}`}
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect class="drawing__dots" stroke="none" {...tin.dough} />
+            <path class="drawing__edge" d={tin.tin} />
+            <path class="drawing__hidden" d={tin.lid} />
+            <path class="drawing__axis" d={`M${tin.centre} 0V${tin.base + 8}`} />
+            <path class="drawing__thin" d={tin.levels + tin.bounds} />
+            <path class="drawing__measure" d={tin.measure} />
+            <text class="drawing__label" x={tin.labelAt[0]} y={tin.labelAt[1]} data-drawing-measure>
+              {glued(drawing.measure)}
+            </text>
+          </svg>
+          <span class="drawing-note">
+            {CUT_NOTE}
+            <DraftTag />
+          </span>
+        </span>
+      );
+    })}
+  </span>
+)}
+
+<style is:global>
+  /* The phase cell is set in the display face: labels and note are mono, regular. */
+  .step-drawings {
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .step-drawings--phase {
+    display: block;
+    margin-top: 6px;
+  }
+
+  .step-drawings--step {
+    display: none;
+  }
+
+  .step-drawing {
+    display: block;
+  }
+
+  .step-drawing + .step-drawing {
+    margin-top: 12px;
+  }
+
+  .step-drawing .drawing-note {
+    display: block;
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .step-drawings--phase {
+      display: none;
+    }
+
+    .step-drawings--step {
+      display: block;
+      margin-top: 12px;
+    }
+  }
+</style>

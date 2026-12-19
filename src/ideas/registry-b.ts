@@ -7,21 +7,7 @@
  */
 import type { IdeaEntry } from './types';
 
-const RECIPE_PATH = '/rezepte/br-01-weizenbrot/';
-
 export const IDEAS_B: IdeaEntry[] = [
-  {
-    number: 13,
-    title: 'Schnitt und Pegel am Arbeitsplan',
-    summary:
-      'Jedes Brot bekommt im Arbeitsplan eine Schnittzeichnung dort, wo Valentin ein Zentimeter-Maß nennt, und an der Stockgare einen Pegel mit zwei Marken, damit die zwei unsichersten Handgriffe ablesbar werden.',
-    area: 'B',
-    tryPath: RECIPE_PATH,
-    versions: [
-      { id: 'a', label: 'nur die Schnittzeichnung, 120 px, ein Maß in Blau', built: true },
-      { id: 'b', label: 'Schnittzeichnung mit Punktraster, dazu der Pegel', built: true },
-    ],
-  },
   {
     number: 14,
     title: 'Glas am Maßstab',
