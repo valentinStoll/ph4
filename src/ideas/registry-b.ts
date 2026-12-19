@@ -11,30 +11,6 @@ const RECIPE_PATH = '/rezepte/br-01-weizenbrot/';
 
 export const IDEAS_B: IdeaEntry[] = [
   {
-    number: 8,
-    title: 'Zeit als Strecke: Band im Kopf, Zeitplan „ab jetzt“',
-    summary:
-      'Die 2-px-Linie unter dem Rezeptkopf wird zum maßstäblichen Zeitband mit den Schraffuren der Legende und der Zeitplan lässt sich auf die eigene Uhr stellen, damit jede Rezeptseite im ersten Bildschirm anders aussieht und „wann muss ich anfangen?“ beantwortet ist.',
-    area: 'B',
-    tryPath: RECIPE_PATH,
-    versions: [
-      { id: 'a', label: 'nur das Band im Kopf, ohne Zahl und Wort', built: true },
-      { id: 'b', label: 'dazu am Zeitplan der Umschalter „beispiel / ab jetzt“', built: true },
-    ],
-  },
-  {
-    number: 11,
-    title: 'Zählwerk in der Stückliste',
-    summary:
-      'Beim Wechsel von Menge oder Mehl bewegen sich in der Gramm-Spalte nur die Ziffern, die sich ändern, sodass man ohne Farbe sieht, welche Zeilen sich geändert haben.',
-    area: 'B',
-    tryPath: RECIPE_PATH,
-    versions: [
-      { id: 'a', label: 'die Zahl springt in vier Schritten auf den neuen Wert', built: true },
-      { id: 'b', label: 'Rollen je Ziffer, von rechts nach links versetzt', built: true },
-    ],
-  },
-  {
     number: 12,
     title: 'Die Stückliste liest mit',
     summary:

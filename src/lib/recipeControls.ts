@@ -36,6 +36,7 @@ import {
   type ScaleFactor,
 } from './scaling';
 import { pdfSheetName } from './pdfAssets';
+import { writeAmountCell } from './amountCell';
 import type { PageInitCleanup } from './pageInit';
 
 type RecipeOption = 'variant' | 'plan' | 'factor';
@@ -89,7 +90,7 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
   });
   root.querySelectorAll<HTMLElement>('[data-amount]').forEach((element) => {
     const { amount, amountTo, dash, unit = '' } = element.dataset;
-    element.textContent = formatStepAmount(
+    const text = formatStepAmount(
       {
         amount: Number(amount),
         amountTo: amountTo === undefined ? undefined : Number(amountTo),
@@ -98,6 +99,9 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
       },
       state.factor,
     );
+    // A cell of the Stückliste keeps its digits in place (two fixed-width parts).
+    if (element.classList.contains('parts-list__amount')) writeAmountCell(element, text);
+    else element.textContent = text;
   });
   // Hydration and shares are computed from the grams of the active amount.
   root.querySelectorAll<HTMLElement>('[data-bakers-values]').forEach((element) => {

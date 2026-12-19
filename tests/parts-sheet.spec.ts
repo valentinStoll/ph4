@@ -176,7 +176,8 @@ test.describe('mobile bar and sheet', () => {
       .locator(`${SHEET} .parts-list__table:not([hidden]) .parts-list__amount`)
       .evaluateAll((cells) =>
         cells.map((cell) => ({
-          shown: cell.textContent,
+          // While the counter rolls, the cell stands for its new value.
+          shown: (cell.querySelector('.counter__value') ?? cell).textContent,
           base: Number((cell as HTMLElement).dataset.amount),
           unit: (cell as HTMLElement).dataset.unit,
         })),

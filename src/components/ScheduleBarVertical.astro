@@ -8,8 +8,6 @@
  */
 import { VERTICAL_BAR_PX, type ScheduleView } from '../lib/schedule';
 import ScheduleChip from './ScheduleChip.astro';
-import { IDEAS_ENABLED } from '../lib/ideas';
-import FromNowMarks from '../ideas/i08-time-band/FromNowMarks.astro';
 
 interface Props {
   view: ScheduleView;
@@ -64,7 +62,6 @@ const { view } = Astro.props;
     </div>
   </div>
   <div class="schedule__end sv__end">genießen</div>
-  {IDEAS_ENABLED && <FromNowMarks vertical />}
 </div>
 
 <style>

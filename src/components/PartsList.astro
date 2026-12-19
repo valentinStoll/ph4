@@ -26,6 +26,12 @@ import {
 } from '../lib/scaling';
 import { IDEAS_ENABLED } from '../lib/ideas';
 import BakersFields from './BakersFields.astro';
+import {
+  AMOUNT_REST_CLASS,
+  AMOUNT_WHOLE_CLASS,
+  amountWidths,
+  splitAmount,
+} from '../lib/amountCell';
 import FeedRange from '../ideas/i14-jar-scale/FeedRange.astro';
 
 interface FeedRow {
@@ -87,11 +93,14 @@ const position = (index: number) => String(index + 1).padStart(2, '0');
 const STARTER_CODE = 'ST-00';
 const starterHref = withBase('/starter/');
 const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
+/** Characters reserved for the two parts of an amount (src/lib/amountCell.ts). */
+const widths = amountWidths(variants);
 ---
 
 <section
   class:list={['parts-list', 'mm-paper', feed && 'parts-list--feed', extraClass]}
   aria-labelledby={titleId}
+  style={feed ? undefined : `--amount-whole: ${widths.whole}; --amount-rest: ${widths.rest}`}
 >
   {feed ? (
     <>
@@ -184,7 +193,16 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
                   data-amount={ingredient.fixed ? undefined : ingredient.amount}
                   data-unit={ingredient.fixed ? undefined : ingredient.unit}
                 >
-                  {formatAmount(ingredient.amount, ingredient.unit)}
+                  {ingredient.fixed ? (
+                    formatAmount(ingredient.amount, ingredient.unit)
+                  ) : (
+                    <Fragment
+                      set:html={(({ whole, rest }) =>
+                        `<span class="${AMOUNT_WHOLE_CLASS}">${whole}</span><span class="${AMOUNT_REST_CLASS}">${rest}</span>`)(
+                        splitAmount(formatAmount(ingredient.amount, ingredient.unit)),
+                      )}
+                    />
+                  )}
                 </td>
                 <td class="parts-list__name">
                   {/* "S-Fit" stays one word, as in the PDF (P-14, design round M-15). */}
@@ -310,6 +328,72 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
     font-size: 13px;
     text-align: right;
     white-space: nowrap;
+  }
+
+  /* An amount keeps its digits in place (src/lib/amountCell.ts): whole number
+   * and rest are two fixed-width parts, as wide as the longest value over
+   * every flour and amount of the recipe. Mono: 1ch is one character. The
+   * parts are also written by the page script, hence :global. */
+  .parts-list :global(.parts-list__amount-whole),
+  .parts-list :global(.parts-list__amount-rest) {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  .parts-list :global(.parts-list__amount-whole) {
+    width: calc(var(--amount-whole) * 1ch);
+    text-align: right;
+  }
+
+  .parts-list :global(.parts-list__amount-rest) {
+    width: calc(var(--amount-rest) * 1ch);
+    text-align: left;
+  }
+
+  /* Counter (src/lib/amountCounter.ts): the new value keeps its place
+   * (transparent), the movement lies over it on the same grid of characters. */
+  .parts-list :global(.counter) {
+    position: relative;
+    display: inline-block;
+  }
+
+  .parts-list :global(.counter__value) {
+    color: transparent;
+  }
+
+  .parts-list :global(.counter__reel) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    white-space: pre;
+  }
+
+  .parts-list :global(.counter__slot) {
+    flex: none;
+    height: 1lh;
+    overflow: hidden;
+  }
+
+  .parts-list :global(.counter__pair),
+  .parts-list :global(.counter__pair > span) {
+    display: block;
+  }
+
+  .parts-list :global(.counter__pair > span) {
+    height: 1lh;
+  }
+
+  /* The old character leaves upwards, the new one comes from below. */
+  .parts-list :global(.counter__pair) {
+    animation: counter-roll var(--dur-half) var(--ease)
+      calc(var(--counter-order, 0) * var(--dur-fast) / 4) both;
+  }
+
+  @keyframes counter-roll {
+    to {
+      transform: translateY(-50%);
+    }
   }
 
   .parts-list__name {

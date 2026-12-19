@@ -7,6 +7,7 @@ import { builtRecipeIds } from '../scripts/recipe-sources.mjs';
 import YAML from 'yaml';
 import { BASKET_HINTS, LOAF_YIELDS } from '../src/lib/scaling';
 import { glueHyphens } from '../src/lib/typography';
+import { settleAnimations } from './helpers';
 
 // Recipe page (task 3.2): BR-01 in detail, smoke checks for every recipe.
 const RECIPES_DIR = 'src/content/recipes';
@@ -58,8 +59,13 @@ function expectedAmount({ amount, unit }: Ingredient, factor: number): string {
 const partsRows = (page: Page) =>
   page.locator('.recipe-aside .parts-list__table:not([hidden]) tbody tr');
 
+/** The amounts the cells stand for (while the counter rolls: the new value). */
 async function visibleAmounts(page: Page): Promise<string[]> {
-  return partsRows(page).locator('.parts-list__amount').allTextContents();
+  return partsRows(page)
+    .locator('.parts-list__amount')
+    .evaluateAll((cells) =>
+      cells.map((cell) => (cell.querySelector('.counter__value') ?? cell).textContent ?? ''),
+    );
 }
 
 async function openPage(page: Page, id: string) {
@@ -482,5 +488,213 @@ test.describe('hydration and flour shares', () => {
       }).length;
     });
     expect(overflow).toBe(0);
+  });
+});
+
+// Counter in the Stückliste (I-11 b): only the characters that change roll,
+// and every digit keeps its place (src/lib/amountCell.ts, amountCounter.ts).
+test.describe('amounts keep their place', () => {
+  const ASIDE = '.recipe-aside .parts-list';
+  const SHEET = '.parts-sheet .parts-list';
+  const AMOUNTS = '.parts-list__table:not([hidden]) .parts-list__amount';
+  const isMobile = (project: string) => project.startsWith('mobile');
+  const isReduced = (project: string) => project.endsWith('-reduced');
+  type List = ReturnType<Page['locator']>;
+
+  /** Opens a recipe; phones open the sheet. Returns the parts list in use. */
+  async function openList(page: Page, id: string, query: string, mobile: boolean) {
+    await page.goto(`${recipePath(id)}${query}`);
+    await page.evaluate(() => document.fonts.ready);
+    if (mobile) {
+      await page.locator('[data-parts-bar]').click();
+      await settleAnimations(page);
+    }
+    return page.locator(mobile ? SHEET : ASIDE);
+  }
+  const amountTexts = (list: List) => list.locator(AMOUNTS).allTextContents();
+  const chooseFactor = (list: List, factor: string) =>
+    list.locator(`[data-recipe-option="factor"][data-value="${factor}"]`).click();
+  /** Where everything stands: columns, and per row the right edge of the whole number. */
+  const places = (list: List) =>
+    list.locator('.parts-list__table:not([hidden]) tbody tr').evaluateAll((rows) =>
+      rows.map((row) => {
+        const round = (value: number) => Math.round(value * 100) / 100;
+        const amount = row.querySelector('.parts-list__amount')!;
+        const whole = amount.querySelector('.parts-list__amount-whole');
+        const rest = amount.querySelector('.parts-list__amount-rest');
+        return {
+          pos: round(row.querySelector('.parts-list__pos')!.getBoundingClientRect().left),
+          amountLeft: round(amount.getBoundingClientRect().left),
+          amountWidth: round(amount.getBoundingClientRect().width),
+          name: round(row.querySelector('.parts-list__name')!.getBoundingClientRect().left),
+          // The comma or the unit starts here: the digits before it never move.
+          wholeEnd: whole ? round(whole.getBoundingClientRect().right) : null,
+          restWidth: rest ? round(rest.getBoundingClientRect().width) : null,
+          height: round(row.getBoundingClientRect().height),
+        };
+      }),
+    );
+  /** Per amount cell: the value it stands for and the characters that move. */
+  const movement = (list: List) =>
+    list.locator(AMOUNTS).evaluateAll((cells) =>
+      cells.map((cell) => ({
+        value: cell.querySelector('.counter__value')?.textContent ?? cell.textContent,
+        hidden: cell.querySelector('.counter__reel')?.getAttribute('aria-hidden') ?? null,
+        pairs: [...cell.querySelectorAll<HTMLElement>('.counter__pair')].map((pair) => ({
+          change: `${pair.children[0].textContent}→${pair.children[1].textContent}`,
+          timing: pair.getAnimations().map((animation) => {
+            const timing = animation.effect!.getComputedTiming();
+            return `${timing.delay}+${timing.duration} ${getComputedStyle(pair).animationTimingFunction}`;
+          })[0],
+        })),
+      })),
+    );
+
+  test('11 g → 16,5 g shifts nothing: the same places at every amount and flour', async ({
+    page,
+  }, testInfo) => {
+    const mobile = isMobile(testInfo.project.name);
+    const list = await openList(page, BR01, '?menge=2', mobile);
+    const factors = await list
+      .locator('[data-recipe-option="factor"]')
+      .evaluateAll((buttons) => buttons.map((button) => (button as HTMLElement).dataset.value!));
+    expect(factors).toContain('1.5');
+    const seen: Record<string, Awaited<ReturnType<typeof places>>> = {};
+    for (const factor of [...factors, '1']) {
+      await chooseFactor(list, factor);
+      await settleAnimations(page);
+      seen[factor] = await places(list);
+    }
+    // Salt: 11 g at 1×, 16,5 g at 1,5×.
+    await chooseFactor(list, '1.5');
+    await settleAnimations(page);
+    expect((await amountTexts(list)).at(-1)).toBe('16,5 g');
+    for (const factor of factors) expect(seen[factor], `at ${factor}×`).toEqual(seen['1']);
+    // All rows share one axis: the whole numbers end at the same place.
+    expect(new Set(seen['1'].map((row) => row.wholeEnd)).size).toBe(1);
+    expect(new Set(seen['1'].map((row) => row.restWidth)).size).toBe(1);
+
+    // Another flour (other amounts, other number of rows): the columns stay.
+    if (!mobile) {
+      const before = await places(list);
+      await page.locator('[data-recipe-option="variant"][data-value="mild"]').click();
+      await settleAnimations(page);
+      const after = await places(list);
+      for (const key of ['pos', 'amountLeft', 'amountWidth', 'name', 'wholeEnd'] as const) {
+        expect(new Set([...before, ...after].map((row) => row[key])).size, key).toBe(1);
+      }
+    }
+  });
+
+  test('tabular: every character of an amount is one mono cell wide', async ({
+    page,
+  }, testInfo) => {
+    const list = await openList(page, BR01, '?menge=1.5', isMobile(testInfo.project.name));
+    const widths = await list.locator(AMOUNTS).evaluateAll((cells) =>
+      cells.map((cell) => {
+        const range = document.createRange();
+        const text = [...cell.querySelectorAll('span')].map((part) => part.firstChild!);
+        return text.flatMap((node) =>
+          [...node.textContent!].map((_, index) => {
+            range.setStart(node, index);
+            range.setEnd(node, index + 1);
+            return Math.round(range.getBoundingClientRect().width * 100) / 100;
+          }),
+        );
+      }),
+    );
+    // One width, up to the rounding of the layout (1/64 px steps).
+    const all = widths.flat();
+    expect(Math.max(...all) - Math.min(...all)).toBeLessThan(0.05);
+  });
+
+  test('reduced motion: the amounts change at once', async ({ page }, testInfo) => {
+    test.skip(!isReduced(testInfo.project.name), 'reduced motion only');
+    const list = await openList(page, BR01, '?menge=1.5', isMobile(testInfo.project.name));
+    await chooseFactor(list, '2');
+    await expect(list.locator('.counter')).toHaveCount(0);
+    expect(await amountTexts(list)).toEqual(['580 g', '570 g', '750 g', '240 g', '22 g']);
+  });
+
+  test.describe('with movement', () => {
+    test.beforeEach(({}, testInfo) =>
+      test.skip(isReduced(testInfo.project.name), 'no movement under reduced motion'),
+    );
+
+    test('only the digits that change roll, from the right, and the cell keeps its box', async ({
+      page,
+    }, testInfo) => {
+      const list = await openList(page, BR01, '', isMobile(testInfo.project.name));
+      await list.locator('[data-scale-toggle]').click();
+      const before = await places(list);
+      await chooseFactor(list, '2');
+      const moving = await movement(list);
+      // The cell stands for the new value at once; the rolls are hidden from screen readers.
+      expect(moving.map((cell) => cell.value)).toEqual([
+        '580 g',
+        '570 g',
+        '750 g',
+        '240 g',
+        '22 g',
+      ]);
+      expect(moving.every((cell) => cell.hidden === 'true')).toBe(true);
+      // 290 → 580: the 0 stands still; 9→8 first, then 2→5, 0.05 s later.
+      expect(moving[0].pairs).toEqual([
+        { change: '2→5', timing: '50+350 cubic-bezier(0.2, 0.8, 0.2, 1)' },
+        { change: '9→8', timing: '0+350 cubic-bezier(0.2, 0.8, 0.2, 1)' },
+      ]);
+      // 11 → 22: both digits, in their places.
+      expect(moving[4].pairs.map((pair) => pair.change)).toEqual(['1→2', '1→2']);
+      // Nothing moved but the digits: every box as before, while rolling and after.
+      const during = await list.locator(AMOUNTS).evaluateAll((cells) =>
+        cells.map((cell) => {
+          const box = cell.getBoundingClientRect();
+          const reel = cell.querySelector('.counter__reel')!.getBoundingClientRect();
+          const value = cell.querySelector('.counter__value')!.getBoundingClientRect();
+          return [
+            Math.round(box.left * 100) / 100,
+            Math.round(box.width * 100) / 100,
+            Math.abs(reel.left - value.left) < 0.1 && Math.abs(reel.width - value.width) < 0.1,
+          ];
+        }),
+      );
+      expect(during).toEqual(before.map((row) => [row.amountLeft, row.amountWidth, true]));
+      await settleAnimations(page);
+      await expect(list.locator('.counter')).toHaveCount(0);
+      expect(await amountTexts(list)).toEqual(['580 g', '570 g', '750 g', '240 g', '22 g']);
+      expect(await places(list)).toEqual(before);
+    });
+
+    test('a comma comes in beside the digits, which stay where they are', async ({
+      page,
+    }, testInfo) => {
+      const list = await openList(page, BR01, '', isMobile(testInfo.project.name));
+      await list.locator('[data-scale-toggle]').click();
+      await chooseFactor(list, '1.5');
+      const moving = await movement(list);
+      // 11 → 16,5 g: the first 1 stands, 1→6, then ",5 g" takes the place of " g".
+      expect(moving[4].value).toBe('16,5 g');
+      expect(moving[4].pairs.map((pair) => pair.change)).toEqual(['1→6', ' →,', 'g→5', ' →g']);
+      await settleAnimations(page);
+      expect(await amountTexts(list)).toEqual(['435 g', '428 g', '563 g', '180 g', '16,5 g']);
+    });
+
+    test('a flour change leaves starter and salt still', async ({ page }, testInfo) => {
+      const mobile = isMobile(testInfo.project.name);
+      test.skip(mobile, 'the Mehl toggle is not reachable while the sheet is open');
+      const list = await openList(page, BR01, '', mobile);
+      // Landbrot → Weißbrot: 290 → 575 g flour, 375 → 370 g water, starter and salt as before.
+      await page.locator('[data-recipe-option="variant"][data-value="mild"]').click();
+      const moving = await movement(list);
+      expect(moving.map((cell) => cell.value)).toEqual(['575 g', '370 g', '120 g', '11 g']);
+      expect(moving.map((cell) => cell.pairs.map((pair) => pair.change))).toEqual([
+        ['2→5', '9→7', '0→5'],
+        ['5→0'],
+        [],
+        [],
+      ]);
+      await settleAnimations(page);
+      expect(await amountTexts(list)).toEqual(['575 g', '370 g', '120 g', '11 g']);
+    });
   });
 });

@@ -43,9 +43,6 @@ import { TODO_MARKER } from '../../lib/draftText';
 const VARIANT_NOTE_TODO = 'TODO(valentin): hinweis zu dieser variante';
 import { withBase } from '../../lib/url';
 import { IDEAS_ENABLED } from '../../lib/ideas';
-import TimeBand from '../../ideas/i08-time-band/TimeBand.astro';
-import FromNow from '../../ideas/i08-time-band/FromNow.astro';
-import Counter from '../../ideas/i11-counter/Counter.astro';
 import PartsFollow from '../../ideas/i12-parts-follow/PartsFollow.astro';
 import DrawingPatterns from '../../components/DrawingPatterns.astro';
 
@@ -203,7 +200,6 @@ const pdfLinkData = {
       </figure>
     </PageHero>
 
-    {IDEAS_ENABLED && <TimeBand plans={recipe.plans} activePlan={defaultPlan.id} />}
     <RecipeToggles
       variants={recipe.variants}
       variantAxes={recipe.variantAxes}
@@ -306,7 +302,6 @@ const pdfLinkData = {
     <section class="recipe-schedule" aria-labelledby="zeitplan">
       <div class="recipe-schedule__head">
         <SectionHeading id="zeitplan">Beispiel-Zeitplan</SectionHeading>
-        {IDEAS_ENABLED && <FromNow plans={recipe.plans} />}
       </div>
       <div class="recipe-schedule__bars">
         {recipe.plans.map((plan) => (
@@ -365,7 +360,6 @@ const pdfLinkData = {
         scaledYields={recipe.loaf.scaledYields}
       />
     )}
-    {IDEAS_ENABLED && <Counter />}
     {IDEAS_ENABLED && <PartsFollow recipe={recipe} />}
     {IDEAS_ENABLED && <DrawingPatterns />}
   </div>
@@ -376,9 +370,10 @@ const pdfLinkData = {
   import { initRecipeControls } from '../../lib/recipeControls';
   import { initPartsSheet } from '../../lib/partsSheet';
   import { initScheduleDraws } from '../../lib/scheduleDraws';
+  import { initAmountCounter } from '../../lib/amountCounter';
 
   onEachPageLoad('[data-recipe]', (root) => {
-    const cleanups = [initRecipeControls(root), initPartsSheet(root)];
+    const cleanups = [initRecipeControls(root), initPartsSheet(root), initAmountCounter(root)];
     return () => cleanups.forEach((cleanup) => cleanup?.());
   });
   onEachPageLoad('.recipe-schedule__bars', initScheduleDraws);
