@@ -8,6 +8,17 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - **No push to GitHub until the site is finished.** Until Valentin says the site is done, nothing is pushed (no branch, no `main`).
 - **Disk rule (round 12):** after every round keep only the current and the previous round's screenshots in `.shots/`; delete older ones (and `test-results/`).
 
+## Work-step drawings and flour pantry variants (2026-12-19, branch design/ideen) — IN PROGRESS
+
+- Check page `/test/grafiken` (b00526e) globs `src/components/step-graphics/NN-*.astro`. Done: 05 (b4b9656), 06 (7f1da77), 07 (743657d). Running: 01, 02 (agent A), 03, 04 (agent B). Nothing built into the work plan or the starter page until Valentin's feedback.
+- Queued: agent E, two calmer variants of "Was kann ich mit meinem Mehl backen?" on `/test/mehl` (live version stays); then agent F, Valentin's answers below. At most 2 to 3 agents at once (CLAUDE.md).
+- Valentin's answers on the open points of part 2 (verbatim):
+  > 1. Starter in der Mehl-Auswahl: Der Starter hat dort nichts zu suchen. Er zählt nicht als Mehl, das fehlen kann, und gehört nicht in die Leiste.
+  > 2. Vorauswahl: Das helle Mehl (T55/T65/550 S-Fit) ist beim Laden angehakt.
+  > 3. Ciabatta: Die Zahl der Stücke richtet sich nach der Menge. Bei 0,5× und 0,75× wird der Teig nicht geteilt (1 Stück), bei 1× in 2 Stücke, bei 1,5× in 3, bei 2× in 4. Text ("In 4 Streifen teilen" ist veraltet), Mengen-Beschriftung und Zeichnung passen sich daran an.
+  > 4. Notiz am Handy in Schwarz: passt so.
+  > 5. "WEIZENVOLLKORN" im Mehl-Umschalter beim Toast am Handy: beheben, sodass der Name ganz lesbar ist. Screenshot vorher/nachher.
+
 ## Aesthetics round, first start (2026-12-19) — STOPPED by Valentin
 
 Started in parallel with build-in part 2, stopped on Valentin's request before any result: more work-step drawings come first, then the round starts again from scratch on the then current site, only after his explicit go.
