@@ -64,6 +64,8 @@ const bands = plans.map((plan) => {
       ))}
     </span>
   ))}
+  {/* I-08 b: the "jetzt" stroke at the start, while the schedule shows "ab jetzt". */}
+  <span class="time-band__now"></span>
 </a>
 
 <style is:global>
@@ -104,6 +106,20 @@ const bands = plans.map((plan) => {
   .time-band__segment {
     top: 0;
     height: 100%;
+  }
+
+  .time-band__now {
+    display: none;
+  }
+
+  html[data-idee-8='b'] [data-clock='now'] .time-band__now {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    height: 200%;
+    background: var(--ink);
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {

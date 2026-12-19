@@ -44,6 +44,7 @@ const VARIANT_NOTE_TODO = 'TODO(valentin): hinweis zu dieser variante';
 import { withBase } from '../../lib/url';
 import { IDEAS_ENABLED } from '../../lib/ideas';
 import TimeBand from '../../ideas/i08-time-band/TimeBand.astro';
+import FromNow from '../../ideas/i08-time-band/FromNow.astro';
 import Counter from '../../ideas/i11-counter/Counter.astro';
 
 export const getStaticPaths = (async () => {
@@ -302,6 +303,7 @@ const pdfLinkData = {
     <section class="recipe-schedule" aria-labelledby="zeitplan">
       <div class="recipe-schedule__head">
         <SectionHeading id="zeitplan">Beispiel-Zeitplan</SectionHeading>
+        {IDEAS_ENABLED && <FromNow plans={recipe.plans} />}
       </div>
       <div class="recipe-schedule__bars">
         {recipe.plans.map((plan) => (

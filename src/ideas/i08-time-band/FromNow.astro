@@ -1,0 +1,121 @@
+---
+/**
+ * I-08 b "ab jetzt" (docs/ideen/17-auswahl.md): a small mono switch
+ * "beispiel / ab jetzt" in the heading row of the Beispiel-Zeitplan. Logic
+ * and rules: fromNow.ts; the marks inside the drawings: FromNowMarks.astro.
+ * Rendered `hidden` and revealed by the script, so without JS only the
+ * example plan shows. No blue: "genießen" is already blue at the schedule.
+ */
+import type { RecipePlan } from '../../lib/recipes';
+import { scheduleSpan } from '../../lib/schedule';
+import '../drawing.css';
+
+interface Props {
+  plans: RecipePlan[];
+}
+
+/** Length of every plan in hours (end of its last segment), for the script. */
+const spans = Object.fromEntries(
+  Astro.props.plans.map((plan) => {
+    const { start, end } = scheduleSpan(plan.schedule);
+    return [plan.id, end - start];
+  }),
+);
+---
+
+{/* TODO(valentin): every word here is a placeholder. */}
+<div class="from-now" data-clock-switch data-spans={JSON.stringify(spans)} hidden>
+  <div class="from-now__switch" role="group" aria-labelledby="zeitplan">
+    <button type="button" class="from-now__button" data-clock-mode="example" aria-pressed="true">
+      beispiel
+    </button>
+    <span class="from-now__slash" aria-hidden="true">
+      /
+    </span>
+    <button type="button" class="from-now__button" data-clock-mode="now" aria-pressed="false">
+      ab jetzt
+    </button>
+  </div>
+  <p class="drawing-note from-now__note">
+    platzhalter: beispiel, ab jetzt, jetzt, heute, morgen, übermorgen; ca.-zeit gerechnet
+  </p>
+  <p class="visually-hidden" role="status" data-clock-status></p>
+</div>
+
+<script>
+  import { onEachPageLoad } from '../../lib/pageInit';
+  import { initFromNow } from './fromNow';
+
+  onEachPageLoad('[data-clock-switch]', initFromNow);
+</script>
+
+<style is:global>
+  .from-now,
+  .from-now[hidden] {
+    display: none;
+  }
+
+  html[data-idee-8='b'] .from-now:not([hidden]) {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: right;
+    color: var(--ink);
+  }
+
+  .from-now__switch {
+    display: inline-flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .from-now__button {
+    font: inherit;
+    color: inherit;
+    text-transform: lowercase;
+    white-space: nowrap;
+  }
+
+  /* The chosen clock: a 2px ink line under the word. */
+  .from-now__button[aria-pressed='true'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  @media (hover: hover) {
+    .from-now__button[aria-pressed='false']:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .from-now__note {
+    margin: 2px 0 0;
+  }
+
+  /* "du" marks that fall into the night: dashed ("later"). */
+  html[data-idee-8='b'] .schedule .sh__tick[data-night] {
+    background: repeating-linear-gradient(to bottom, var(--ink) 0 6px, transparent 6px 10px);
+  }
+
+  html[data-idee-8='b'] .schedule .sv__tick[data-night] {
+    background: repeating-linear-gradient(to right, var(--ink) 0 6px, transparent 6px 10px);
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    html[data-idee-8='b'] .from-now:not([hidden]) {
+      margin-top: 6px;
+      font-size: 10px;
+      text-align: left;
+    }
+
+    /* Touch: 44px tall hit area without moving the layout. */
+    .from-now__button {
+      padding-block: 14px;
+      margin-block: -14px;
+    }
+  }
+</style>

@@ -1,0 +1,119 @@
+---
+/**
+ * I-08 b "ab jetzt": what the switch adds inside a schedule drawing. Shown
+ * only while the recipe root carries `data-clock="now"` (fromNow.ts):
+ * - the "jetzt" stroke, 2px ink, at the start of the bar (horizontal: a mast
+ *   from the top of the notes down to the first clock mark; vertical: a line
+ *   across the axis column, the start time moves below it);
+ * - the end time at "genießen", filled in by the script ("ca. …" and the day).
+ * The drawing around it is `aria-hidden`; the switch carries a status line.
+ */
+interface Props {
+  vertical?: boolean;
+}
+
+const { vertical = false } = Astro.props;
+const side = vertical ? 'vertical' : 'horizontal';
+---
+
+{/* TODO(valentin): "jetzt" is a placeholder. */}
+<span class:list={['from-now-mast', `from-now-mast--${side}`]}>
+  <span class="from-now-mast__word">jetzt</span>
+</span>
+<span class:list={['from-now-end', `from-now-end--${side}`]}>
+  <span data-clock-end-time></span>
+  <span data-clock-end-day></span>
+</span>
+
+<style is:global>
+  .from-now-mast,
+  .from-now-end {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  html[data-idee-8='b'] [data-clock='now'] :is(.schedule__horizontal, .schedule__vertical) {
+    position: relative;
+  }
+
+  html[data-idee-8='b'] [data-clock='now'] .from-now-mast {
+    display: block;
+    position: absolute;
+    background: var(--ink);
+  }
+
+  .from-now-mast__word {
+    position: absolute;
+    line-height: 1;
+  }
+
+  /* Horizontal: from the top of the notes to the end of the first clock tick
+   * (below it: 21px of the clock row and the 16px day row). */
+  .from-now-mast--horizontal {
+    top: 0;
+    bottom: 37px;
+    left: 0;
+    width: 2px;
+  }
+
+  .from-now-mast--horizontal .from-now-mast__word {
+    top: 0;
+    left: 6px;
+  }
+
+  /* End time under "genießen", on the lines of the clock times and the days.
+   * No size of its own: the bar keeps its length, the schedule its height. */
+  html[data-idee-8='b'] [data-clock='now'] .from-now-end--horizontal {
+    display: block;
+    grid-column: 2;
+    grid-row: 3 / 5;
+    width: 0;
+    height: 0;
+    margin: 15px 0 0 10px;
+  }
+
+  .from-now-end--horizontal span {
+    display: block;
+    height: 19px;
+  }
+
+  /* Vertical: a line across the axis column up to the first "du" mark; the
+   * word above it, the start time and the day below. */
+  .from-now-mast--vertical {
+    top: -1px;
+    left: 0;
+    width: 66px;
+    height: 2px;
+  }
+
+  .from-now-mast--vertical .from-now-mast__word {
+    right: 15px;
+    bottom: 5px;
+  }
+
+  html[data-idee-8='b'] [data-clock='now'] .schedule .sv__mark:first-child {
+    transform: translateY(3px);
+  }
+
+  html[data-idee-8='b'] [data-clock='now'] .schedule .sv__mark:first-child .sv__mark-tick {
+    visibility: hidden;
+  }
+
+  html[data-idee-8='b'] [data-clock='now'] .schedule .sv__day[data-clock-first] {
+    margin-top: 19px;
+  }
+
+  html[data-idee-8='b'] [data-clock='now'] .from-now-end--vertical {
+    display: inline-block;
+    margin-left: 8px;
+    vertical-align: bottom;
+  }
+
+  .from-now-end--vertical span {
+    display: block;
+  }
+</style>

@@ -143,6 +143,158 @@ ideasTest.describe('I-08 Zeit als Strecke', () => {
     await settleAnimations(page);
     await expect(page.locator('#zeitplan')).toBeInViewport();
   });
+
+  ideasTest.describe('b', () => {
+    ideasTest.beforeEach(() => ideasTest.skip(!isBuilt(8, 'b'), 'I-08 b is not built yet'));
+
+    /** The device clock of the tests: a Saturday, 14:20. */
+    const NOW = new Date('2026-12-19T14:20:00');
+    const control = (page: Page) => page.locator('[data-clock-switch]');
+    const modeButton = (page: Page, mode: 'example' | 'now') =>
+      control(page).locator(`[data-clock-mode="${mode}"]`);
+    /** What the visible drawing of the visible plan shows around its bar. */
+    const drawingState = (page: Page) =>
+      page.locator('.schedule:not([hidden])').evaluate((figure) => {
+        const drawing = [
+          ...figure.querySelectorAll<HTMLElement>('.schedule__horizontal, .schedule__vertical'),
+        ].find((element) => element.getClientRects().length > 0)!;
+        const texts = (selector: string) =>
+          [...drawing.querySelectorAll<HTMLElement>(selector)].map(
+            (element) =>
+              element.querySelector('.counter__value')?.textContent ?? element.textContent ?? '',
+          );
+        const box = (element: Element) => {
+          const rect = element.getBoundingClientRect();
+          return [rect.width, rect.height].map((value) => Math.round(value * 100) / 100);
+        };
+        const mast = drawing.querySelector<HTMLElement>('.from-now-mast')!;
+        return {
+          clocks: texts('.schedule__clock-label'),
+          days: texts('.schedule__day-label'),
+          nightTicks: drawing.querySelectorAll('[data-night]').length,
+          dashed: [...drawing.querySelectorAll<HTMLElement>('[data-night]')].every((tick) =>
+            getComputedStyle(tick).backgroundImage.includes('repeating-linear-gradient'),
+          ),
+          end: texts('.from-now-end span')
+            .map((text) => text.trim())
+            .filter(Boolean),
+          mast: getComputedStyle(mast).display === 'none' ? null : mast.textContent!.trim(),
+          mastColour: getComputedStyle(mast).backgroundColor,
+          bar: box(drawing.querySelector('.schedule__bar')!),
+          segments: [...drawing.querySelectorAll('.schedule__segment')].map(box),
+          figure: box(figure),
+        };
+      });
+
+    async function openSchedule(page: Page, query: string) {
+      await page.clock.setFixedTime(NOW);
+      await openPage(page, recipeUrl(WHEAT, query));
+      await page.locator('#zeitplan').scrollIntoViewIfNeeded();
+      await settleAnimations(page);
+    }
+
+    ideasTest('b: without the idea there is no switch', async ({ page }) => {
+      await openSchedule(page, '?idee=8a');
+      await expect(control(page)).toBeHidden();
+    });
+
+    ideasTest('b: "ab jetzt" moves the times, not the bar', async ({ page }, testInfo) => {
+      await openSchedule(page, '?idee=8b');
+      await expect(control(page)).toBeVisible();
+      await expect(modeButton(page, 'example')).toHaveAttribute('aria-pressed', 'true');
+      await expect(control(page).locator('.drawing-note')).toContainText(
+        'platzhalter: beispiel, ab jetzt, jetzt, heute, morgen, übermorgen; ca.-zeit gerechnet',
+      );
+      const example = await drawingState(page);
+      expect(example.clocks[0]).toBe('21:00');
+      expect(example.days).toEqual(['vorabend', 'tag 1', 'tag 2']);
+      expect(example.mast).toBeNull();
+      expect(example.end).toEqual([]);
+
+      await modeButton(page, 'now').click();
+      await settleAnimations(page);
+      await expect(modeButton(page, 'now')).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('[data-recipe]')).toHaveAttribute('data-clock', 'now');
+      const now = await drawingState(page);
+      // Every time moves by the same 17 h 20 min (21:00 → 14:20); the marks keep their places.
+      const shifted = (clock: string) => {
+        const [hours, minutes] = clock.split(':').map(Number);
+        const total = (hours * 60 + minutes + 17 * 60 + 20) % 1440;
+        return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+      };
+      expect(now.clocks).toEqual(example.clocks.map(shifted));
+      expect(now.clocks[0]).toBe('14:20');
+      expect(now.days).toEqual(['heute', 'morgen', 'übermorgen']);
+      // 14:20 + 38.42 h = 04:45 two days later, on the quarter hour and with "ca.".
+      expect(now.end).toEqual(['ca. 04:45', 'übermorgen']);
+      // The "jetzt" stroke is ink; three "du" marks fall into the night and are dashed.
+      expect(now.mast).toBe('jetzt');
+      expect(now.mastColour).toBe('rgb(17, 17, 17)');
+      expect(now.nightTicks).toBe(3);
+      expect(now.dashed).toBe(true);
+      // The bar and the size of the schedule stay.
+      expect(now.bar).toEqual(example.bar);
+      expect(now.segments).toEqual(example.segments);
+      expect(now.figure).toEqual(example.figure);
+      await expect(control(page).locator('[data-clock-status]')).toHaveText(
+        'ab jetzt: jetzt 14:20, genießen ca. übermorgen 04:45',
+      );
+      // The head band carries the same stroke at its start.
+      const stroke = page.locator('.time-band__now');
+      await expect(stroke).toBeVisible();
+      const strokeBox = (await stroke.boundingBox())!;
+      const bandBox = (await page.locator('[data-time-band]').boundingBox())!;
+      expect(strokeBox.x).toBe(bandBox.x);
+      expect(strokeBox.width).toBe(2);
+      expect(strokeBox.height).toBe(isMobile(testInfo.project.name) ? 16 : 20);
+
+      // Back: the example stands as before.
+      await modeButton(page, 'example').click();
+      await settleAnimations(page);
+      expect(await drawingState(page)).toEqual(example);
+      await expect(stroke).toBeHidden();
+    });
+
+    ideasTest('b: the switch works with the keyboard and follows the plan', async ({ page }) => {
+      await openSchedule(page, '?idee=8b');
+      await modeButton(page, 'now').focus();
+      await page.keyboard.press('Enter');
+      await settleAnimations(page);
+      expect((await drawingState(page)).clocks[0]).toBe('14:20');
+      // "An einem Tag": 14:20 + 13.92 h = 04:15 the next day.
+      await page.locator('[data-recipe-option="plan"][data-value="tag"]').click();
+      await page.locator('#zeitplan').scrollIntoViewIfNeeded();
+      const day = await drawingState(page);
+      expect(day.clocks[0]).toBe('14:20');
+      expect(day.end).toEqual(['ca. 04:15', 'morgen']);
+      await expect(control(page).locator('[data-clock-status]')).toHaveText(
+        'ab jetzt: jetzt 14:20, genießen ca. morgen 04:15',
+      );
+    });
+
+    ideasTest('b: with I-11 b the clock digits roll, from the left', async ({ page }, testInfo) => {
+      ideasTest.skip(!isBuilt(11, 'b') || isReduced(testInfo.project.name));
+      await openSchedule(page, '?idee=8b,11b');
+      await modeButton(page, 'now').click();
+      const first = page
+        .locator(
+          '.schedule:not([hidden]) :is(.schedule__horizontal, .schedule__vertical) .schedule__clock-label',
+        )
+        .filter({ visible: true })
+        .first();
+      // 21:00 → 14:20: 2→1, 1→4, 0→2 roll, the colon and the last 0 stand still.
+      const pairs = await first.evaluate((label) =>
+        [...label.querySelectorAll<HTMLElement>('.counter__pair')].map(
+          (pair) =>
+            `${pair.children[0].textContent}→${pair.children[1].textContent} ${pair.style.getPropertyValue('--counter-order')}`,
+        ),
+      );
+      expect(pairs).toEqual(['2→1 0', '1→4 1', '0→2 2']);
+      await settleAnimations(page);
+      await expect(first).toHaveText('14:20');
+      expect(await first.evaluate((label) => label.children.length)).toBe(0);
+    });
+  });
 });
 
 ideasTest.describe('I-10 Bäckerprozent-Maßstab', () => {
