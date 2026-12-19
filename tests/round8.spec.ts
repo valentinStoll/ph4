@@ -137,6 +137,19 @@ test.describe('51. plan notes', () => {
       );
       const visibleNote = page.locator('[data-plan-note]:visible');
       await expect(visibleNote).toHaveCount(0);
+      // Valentin (2026-12-19): nothing moves when a note appears, by hover, tap or toggle.
+      const places = () =>
+        page.evaluate(() =>
+          [
+            '.plan-toggle',
+            '.plan-toggle__segments',
+            '.recipe-work__head ~ *',
+            '.recipe-work__head h2',
+          ]
+            .map((selector) => document.querySelector(selector)!.getBoundingClientRect())
+            .map((box) => [box.left + scrollX, box.top + scrollY, box.width].map(Math.round)),
+        );
+      const atRest = await places();
       for (const [plan, lines] of Object.entries(notes)) {
         const button = plans.and(page.locator(`[data-value="${plan}"]`));
         if (isMobile(testInfo.project.name)) await button.tap();
@@ -178,6 +191,7 @@ test.describe('51. plan notes', () => {
             .map((element) => element.className);
         });
         expect(hits, `${plan} note overlaps`).toEqual([]);
+        expect(await places(), `${plan} note moves the page`).toEqual(atRest);
       }
       if (!isMobile(testInfo.project.name)) {
         await page.mouse.move(0, 0);

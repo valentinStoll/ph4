@@ -17,6 +17,12 @@
  * left of the toggle, in the free part of the heading row, when that has
  * room, else on its own line under the toggle (always on phones): it never
  * covers anything, and the buttons never move.
+ *
+ * Nothing moves when a note appears (Valentin, 2026-12-19): beside the toggle
+ * the notes lie over the free part of the row; under the toggle their line is
+ * always there, as tall as the tallest note, whether a note shows or not. All
+ * notes share that one place. Which of the two it is depends on the width of
+ * the row only, never on hover.
  */
 interface Plan {
   id: string;
@@ -70,14 +76,18 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
         </button>
       ))}
     </div>
-    {notes.map((note) => (
-      <p class="plan-toggle__note" id={note.domId} data-plan-note={note.id} hidden>
-        <span class="plan-toggle__note-body">
-          {note.lead && <span class="plan-toggle__note-lead">{note.lead}</span>}
-          <span>{note.text}</span>
-        </span>
-      </p>
-    ))}
+    {notes.length > 0 && (
+      <div class="plan-toggle__notes">
+        {notes.map((note) => (
+          <p class="plan-toggle__note" id={note.domId} data-plan-note={note.id} hidden>
+            <span class="plan-toggle__note-body">
+              {note.lead && <span class="plan-toggle__note-lead">{note.lead}</span>}
+              <span>{note.text}</span>
+            </span>
+          </p>
+        ))}
+      </div>
+    )}
   </div>
 )}
 
@@ -140,19 +150,23 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
     color: var(--paper);
   }
 
-  /* Handwritten note. Beside: left of the toggle (absolute, right-aligned to
-   * it, centred on its height). Below: its own line under the buttons,
-   * right-aligned (`--below`); only the text block is rotated. */
-  .plan-toggle__note {
+  /* Handwritten notes, all in one place (a one-cell grid), so the place is as
+   * tall as the tallest and never changes. Beside: left of the toggle
+   * (absolute, right-aligned to it, centred on its height). Below
+   * (`--notes-below`): their own line under the buttons, right-aligned and
+   * always reserved; only the text block is rotated. */
+  .plan-toggle__notes {
     position: absolute;
     top: 50%;
     right: calc(100% + 20px);
     z-index: 1;
+    display: grid;
+    /* The one column never grows past the place itself, however long a note is. */
+    grid-template-columns: minmax(0, 1fr);
     width: max-content;
-    /* Narrow beside the toggle, so it fits the free part of the heading row
-     * more often (three short lines stay within the heading's height). */
-    max-width: 22ch;
-    margin: 0;
+    /* Narrow beside the toggle, and never wider than the free part of the
+     * heading row (`--note-room`, set by the script). */
+    max-width: min(22ch, var(--note-room, 22ch));
     color: var(--pencil);
     font-family: var(--font-hand);
     font-size: 13px;
@@ -163,8 +177,23 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
     pointer-events: none;
   }
 
+  .plan-toggle__note {
+    grid-area: 1 / 1;
+    align-self: center;
+    margin: 0;
+  }
+
+  /* A note is there or not, at once: no transition on the way (under reduced
+   * motion the short one of base.css would show the frame before its text). */
+  .plan-toggle__note,
+  .plan-toggle__note * {
+    transition: none;
+  }
+
+  /* Out of sight, but it keeps its box: the place of the notes stays. */
   .plan-toggle__note[hidden] {
-    display: none;
+    display: block;
+    visibility: hidden;
   }
 
   .plan-toggle__note-lead {
@@ -176,9 +205,9 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
     display: block;
   }
 
-  /* contain: its text never widens the toggle (that would wrap the toggle
+  /* contain: the text never widens the toggle (that would wrap the toggle
    * under the heading and move the buttons). */
-  .plan-toggle__note--below {
+  .plan-toggle--notes-below .plan-toggle__notes {
     position: static;
     contain: inline-size;
     flex-basis: 100%;
@@ -188,7 +217,11 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
     transform: none;
   }
 
-  .plan-toggle__note--below .plan-toggle__note-body {
+  .plan-toggle--notes-below .plan-toggle__note {
+    align-self: start;
+  }
+
+  .plan-toggle--notes-below .plan-toggle__note-body {
     width: max-content;
     max-width: min(34ch, 100%);
     margin-left: auto;
@@ -219,13 +252,27 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
       font-size: 17px;
     }
 
-    .plan-toggle__note--below {
+    /* Always under the buttons, without the script. */
+    .plan-toggle .plan-toggle__notes {
+      position: static;
+      contain: inline-size;
+      width: auto;
+      min-width: 0;
+      max-width: none;
       margin: 6px 0 10px;
       text-align: left;
+      transform: none;
     }
 
-    .plan-toggle__note--below .plan-toggle__note-body {
+    .plan-toggle .plan-toggle__note {
+      align-self: start;
+    }
+
+    .plan-toggle .plan-toggle__note-body {
+      width: max-content;
+      max-width: min(34ch, 100%);
       margin-left: 0;
+      transform: rotate(-1deg);
     }
   }
 </style>
@@ -238,37 +285,47 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
   const phone = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)');
   /** Space between the note and the heading text or the toggle. */
   const NOTE_GAP = 20;
+  /** Narrower than this the notes do not stand beside the toggle. */
+  const MIN_ROOM = 140;
+  const BELOW = 'plan-toggle--notes-below';
 
   onEachPageLoad('[data-plan-notes]', (toggle) => {
     const notes = [...toggle.querySelectorAll<HTMLElement>('[data-plan-note]')];
     const buttons = [...toggle.querySelectorAll<HTMLButtonElement>('[data-recipe-option="plan"]')];
     const heading = toggle.parentElement?.querySelector<HTMLElement>('h2');
+    const box = toggle.querySelector<HTMLElement>('.plan-toggle__notes');
 
     const hide = () => notes.forEach((note) => (note.hidden = true));
-    /** Beside the toggle when the heading row leaves room on its left, else below. */
-    const place = (note: HTMLElement) => {
-      note.classList.remove('plan-toggle__note--below');
-      if (phone.matches || !heading) {
-        note.classList.add('plan-toggle__note--below');
-        return;
-      }
+    /**
+     * Beside the toggle when the heading row leaves room on its left, else
+     * below. Decided from the row alone (on load and when it changes its
+     * width), with all notes measured, shown or not: showing a note moves nothing.
+     */
+    const place = () => {
+      toggle.classList.remove(BELOW);
+      if (phone.matches || !heading || !box) return;
       const headingText = document.createRange();
       headingText.selectNodeContents(heading);
       const room =
-        toggle.getBoundingClientRect().left - headingText.getBoundingClientRect().right - NOTE_GAP;
-      if (note.getBoundingClientRect().width + NOTE_GAP > room) {
-        note.classList.add('plan-toggle__note--below');
-      }
+        toggle.getBoundingClientRect().left -
+        headingText.getBoundingClientRect().right -
+        2 * NOTE_GAP;
+      box.style.setProperty('--note-room', `${Math.max(0, Math.floor(room))}px`);
+      const row = toggle.parentElement!.getBoundingClientRect();
+      const fits =
+        room >= MIN_ROOM && box.getBoundingClientRect().height <= row.height + 2 * NOTE_GAP;
+      if (!fits) toggle.classList.add(BELOW);
     };
     const show = (planId: string | undefined) => {
       hide();
       const note = notes.find((candidate) => candidate.dataset.planNote === planId);
-      if (!note) return;
-      note.hidden = false;
-      place(note);
-      // The hand font may load only now: place it again with its real width.
-      document.fonts.ready.then(() => !note.hidden && place(note));
+      if (note) note.hidden = false;
     };
+    place();
+    // The hand font may load only now: place the notes again with their real size.
+    void document.fonts.ready.then(place);
+    const rowWidth = new ResizeObserver(place);
+    if (toggle.parentElement) rowWidth.observe(toggle.parentElement);
 
     const listeners = new AbortController();
     const { signal } = listeners;
@@ -289,6 +346,7 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
     );
     return () => {
       listeners.abort();
+      rowWidth.disconnect();
       hide();
     };
   });
