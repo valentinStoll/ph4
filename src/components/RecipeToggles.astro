@@ -61,6 +61,23 @@ const variantGroups: Group[] = variantAxes
   : [{ option: 'variant' as const, key: 'variant', label: 'mehl', options: variants }];
 
 const groups: Group[] = variantGroups.filter((group) => group.options.length > 1);
+
+/**
+ * Phone (Valentin, 2026-12-19: "WEIZENVOLLKORN" was cut off in the toast's
+ * toggle at 390): the names never wrap, so a group whose names do not fit a
+ * 390px phone with the usual padding is set tighter there (see the styles).
+ * Rough widths of the display face at the phone's 17px: 0.4615em per sign.
+ */
+const NAME_SIGN_EM = 0.4615;
+const PHONE_SEGMENTS_WIDTH = 390 - 2 * 18 - 2 * 2;
+function nameSigns(group: Group): number {
+  return group.options.reduce((sum, option) => sum + option.label.length, 0);
+}
+function isTightOnPhone(group: Group): boolean {
+  const count = group.options.length;
+  const names = nameSigns(group) * NAME_SIGN_EM * 17;
+  return names + count * 20 + (count - 1) * 2 > PHONE_SEGMENTS_WIDTH;
+}
 ---
 
 {groups.length > 0 && (
@@ -75,7 +92,15 @@ const groups: Group[] = variantGroups.filter((group) => group.options.length > 1
           {group.label}
         </span>
         <div
-          class="recipe-toggles__segments"
+          class:list={[
+            'recipe-toggles__segments',
+            isTightOnPhone(group) && 'recipe-toggles__segments--tight',
+          ]}
+          style={
+            isTightOnPhone(group)
+              ? `--name-signs:${nameSigns(group)};--options:${group.options.length}`
+              : undefined
+          }
           role="group"
           aria-labelledby={`toggle-${group.key}-label`}
         >
@@ -239,6 +264,23 @@ const groups: Group[] = variantGroups.filter((group) => group.options.length > 1
       height: auto;
       min-height: 52px;
       padding: 6px 10px;
+    }
+
+    /* Long names (toast: "Weizenvollkorn"): less padding, and on phones
+     * narrower than 390px the names get as small as the width needs, so
+     * every name stays whole. Width left for the names: the page without its
+     * 18px margins, the frame, the rules between and the paddings; a name
+     * sign is about 0.4615em wide. */
+    .recipe-toggles__segments--tight .recipe-toggles__button {
+      padding-right: 6px;
+      padding-left: 6px;
+      font-size: min(
+        17px,
+        calc(
+          (100vw - 40px - (var(--options) - 1) * 2px - var(--options) * 12px) /
+            (var(--name-signs) * 0.4615)
+        )
+      );
     }
   }
 </style>
