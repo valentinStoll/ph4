@@ -203,14 +203,17 @@ test.describe('the Stückliste reads along', () => {
           line: [line.width, line.backgroundColor],
           posColour: getComputedStyle(pos).color,
           posGround: getComputedStyle(pos, '::before').backgroundColor,
-          posLine: getComputedStyle(pos).boxShadow,
+          posLine: [
+            getComputedStyle(pos, '::after').width,
+            getComputedStyle(pos, '::after').backgroundColor,
+          ],
         };
       });
       // 2px ink at the row, the number in paper on ink. No blue.
       expect(look.numberGround).toBe('rgb(17, 17, 17)');
       expect(look.line).toEqual(['2px', 'rgb(17, 17, 17)']);
       expect(look.posGround).toBe('rgb(17, 17, 17)');
-      expect(look.posLine).toBe('rgb(17, 17, 17) 2px 0px 0px 0px inset');
+      expect(look.posLine).toEqual(['2px', 'rgb(17, 17, 17)']);
       expect(look.numberColour).toBe(look.posColour);
       expect(look.numberColour).not.toBe('rgb(17, 17, 17)');
 

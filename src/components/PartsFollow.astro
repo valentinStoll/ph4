@@ -73,16 +73,12 @@ const uses = resolveStepUses(Astro.props.recipe);
   [data-recipe][data-follow-marks] .work-plan__number,
   [data-recipe][data-follow-marks] .parts-list__pos {
     position: relative;
-    transition:
-      color var(--dur-fast) var(--ease),
-      box-shadow var(--dur-fast) var(--ease);
+    transition: color var(--dur-fast) var(--ease);
   }
 
-  [data-recipe][data-follow-marks] .parts-list__pos {
-    box-shadow: inset 2px 0 0 transparent;
-  }
-
-  [data-recipe][data-follow-marks] .work-plan__number::after {
+  /* The 2px line at the row: left of the step number, at the left edge of the list row. */
+  [data-recipe][data-follow-marks] .work-plan__number::after,
+  [data-recipe][data-follow-marks] .parts-list__pos::after {
     content: '';
     position: absolute;
     top: 0;
@@ -91,6 +87,10 @@ const uses = resolveStepUses(Astro.props.recipe);
     width: 2px;
     background: transparent;
     transition: background-color var(--dur-fast) var(--ease);
+  }
+
+  [data-recipe][data-follow-marks] .parts-list__pos::after {
+    left: 0;
   }
 
   [data-recipe][data-follow-marks] .work-plan__number::before,
@@ -117,12 +117,9 @@ const uses = resolveStepUses(Astro.props.recipe);
     color: var(--paper);
   }
 
-  [data-recipe][data-follow-marks] [data-follow-mark] > .parts-list__pos {
-    box-shadow: inset 2px 0 0 var(--ink);
-  }
-
   [data-recipe][data-follow-marks] [data-follow-mark] > .work-plan__number::after,
   [data-recipe][data-follow-marks] [data-follow-mark] > .work-plan__number::before,
+  [data-recipe][data-follow-marks] [data-follow-mark] > .parts-list__pos::after,
   [data-recipe][data-follow-marks] [data-follow-mark] > .parts-list__pos::before {
     background: var(--ink);
   }
@@ -130,7 +127,7 @@ const uses = resolveStepUses(Astro.props.recipe);
   @media (prefers-reduced-motion: reduce) {
     [data-recipe] :is(.work-plan__number, .parts-list__pos),
     [data-recipe] :is(.work-plan__number, .parts-list__pos)::before,
-    [data-recipe] .work-plan__number::after {
+    [data-recipe] :is(.work-plan__number, .parts-list__pos)::after {
       transition: none;
     }
   }
