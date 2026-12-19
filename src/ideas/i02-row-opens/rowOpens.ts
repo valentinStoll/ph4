@@ -19,7 +19,8 @@ const READY_TIMEOUT_MS = 800;
 const FAILSAFE_MS = 6000;
 /** Same class as the wipe's own hold (transition.css): reveal sweeps wait under the cover. */
 const HOLD_CLASS = 'wipe-hold';
-/** sessionStorage: the row one left through, `{ row, recipe }` as pathnames (version b, way back). */
+/** sessionStorage: `{ row, active }` as pathnames: the row one left through and, on phones, the
+ * row that showed its photo then (version b, way back). */
 const LEFT_KEY = 'ph4-idee2-row';
 /** On <html> while a view transition of version b runs: `open` or `close` (RowOpens.astro). */
 const RUN_ATTRIBUTE = 'data-idea2';
@@ -224,9 +225,44 @@ function mark(row: HTMLElement) {
   row.classList.add('idea2-chosen');
 }
 
-let pendingClose: { row: string } | undefined;
+let pendingClose: { active?: string } | undefined;
+
+const pathOf = (row: HTMLElement) => new URL(row.getAttribute('href')!, location.href).pathname;
+
+/**
+ * Phones: the row at the middle of the screen shows its photo, picked by the
+ * observer of RecipeList from the rows' places on screen. While the list is
+ * open the rows are moved, so the observer would pick another row and the
+ * list would jump under the animation. For the run the photo is held on one
+ * row by a class (RowOpens.astro) and `data-active` has no effect.
+ * `activePath` names that row (way back); without it, it is the row that
+ * shows its photo now. Returns the held row.
+ */
+function freezeActiveRow(row: HTMLElement, activePath?: string): HTMLElement | undefined {
+  const list = row.closest<HTMLElement>('[data-recipe-list]');
+  if (!list || !window.matchMedia(MOBILE_QUERY).matches) return undefined;
+  const rows = [...list.querySelectorAll<HTMLElement>(ROW)];
+  const active = activePath
+    ? rows.find((candidate) => pathOf(candidate) === activePath)
+    : rows.find((candidate) => candidate.hasAttribute('data-active'));
+  list.classList.add('idea2-still');
+  rows.forEach((candidate) => candidate.classList.toggle('idea2-active', candidate === active));
+  return active;
+}
+
+/** Hands the photo back to RecipeList, on the row that held it. */
+function releaseActiveRow(row: HTMLElement) {
+  const list = row.closest<HTMLElement>('[data-recipe-list]');
+  if (!list?.classList.contains('idea2-still')) return;
+  list.querySelectorAll<HTMLElement>(ROW).forEach((candidate) => {
+    candidate.toggleAttribute('data-active', candidate.classList.contains('idea2-active'));
+    candidate.classList.remove('idea2-active');
+  });
+  list.classList.remove('idea2-still');
+}
 
 function openRow(event: TransitionBeforePreparationEvent, row: HTMLElement) {
+  const active = freezeActiveRow(row);
   const cut = cutAt(row);
   if (!cut) return;
   mark(row);
@@ -238,7 +274,7 @@ function openRow(event: TransitionBeforePreparationEvent, row: HTMLElement) {
   try {
     sessionStorage.setItem(
       LEFT_KEY,
-      JSON.stringify({ row: new URL(row.getAttribute('href')!, location.href).pathname }),
+      JSON.stringify({ row: pathOf(row), active: active && pathOf(active) }),
     );
   } catch {
     // Storage blocked: the way back uses the wipe.
@@ -265,20 +301,21 @@ function openRow(event: TransitionBeforePreparationEvent, row: HTMLElement) {
 
 let run: Run | undefined;
 
-function closeRow(event: TransitionBeforePreparationEvent, rowPath: string) {
+function closeRow(event: TransitionBeforePreparationEvent, left: Left) {
+  const rowPath = left.row;
   const load = event.loader;
   event.loader = async () => {
     await load();
     const incoming = event.newDocument;
     const row = [...incoming.querySelectorAll<HTMLAnchorElement>(ROW)].find(
-      (link) => new URL(link.getAttribute('href')!, location.href).pathname === rowPath,
+      (link) => pathOf(link) === rowPath,
     );
     if (!row) return;
     mark(row);
     incoming.documentElement.setAttribute(RUN_ATTRIBUTE, 'close');
     root.setAttribute(RUN_ATTRIBUTE, 'close');
     run = 'close';
-    pendingClose = { row: rowPath };
+    pendingClose = { active: left.active };
   };
 }
 
@@ -287,8 +324,11 @@ function closeRow(event: TransitionBeforePreparationEvent, rowPath: string) {
 document.addEventListener('astro:after-swap', () => {
   if (run !== 'close' || !pendingClose) return;
   const row = document.querySelector<HTMLElement>(`${ROW}.idea2-chosen`);
+  const { active } = pendingClose;
   pendingClose = undefined;
-  if (row && window.matchMedia(MOBILE_QUERY).matches) showCentreRowPhoto(row);
+  // The list stands as it stood when one left: same scroll position (the
+  // router has restored it), same row with its photo.
+  if (row) freezeActiveRow(row, active);
   const cut = row && cutAt(row);
   if (!row || !cut) return;
   const { up, down } = travel(cut);
@@ -298,22 +338,6 @@ document.addEventListener('astro:after-swap', () => {
   open([cut.lower, ...cut.after], down);
   closing = { row, cut, up, down };
 });
-
-/**
- * Phones: the row at the middle of the screen shows its photo (RecipeList
- * marks it a moment later, from its observer). Mark it now and without the
- * unfolding, so the list is measured as it will stand.
- */
-function showCentreRowPhoto(row: HTMLElement) {
-  const list = row.closest<HTMLElement>('[data-recipe-list]');
-  if (!list) return;
-  list.classList.add('idea2-still');
-  const centre = window.innerHeight / 2;
-  list.querySelectorAll<HTMLElement>(ROW).forEach((candidate) => {
-    const { top, bottom } = candidate.getBoundingClientRect();
-    candidate.toggleAttribute('data-active', top <= centre && bottom >= centre);
-  });
-}
 
 let closing: { row: HTMLElement; cut: Cut; up: number; down: number } | undefined;
 
@@ -340,7 +364,7 @@ document.addEventListener('astro:page-load', () => {
       together.forEach((animation) => animation.cancel());
       cut.restore();
       row.classList.remove('idea2-chosen');
-      row.closest('[data-recipe-list]')?.classList.remove('idea2-still');
+      releaseActiveRow(row);
       row
         .querySelectorAll<HTMLElement>('.recipe-row__name, .recipe-row__code')
         .forEach((element) => (element.style.viewTransitionName = ''));
@@ -348,12 +372,19 @@ document.addEventListener('astro:page-load', () => {
   }
 });
 
-/** Row path stored on the way in, if this navigation is the way back from that recipe. */
-function rowToCloseAt(event: TransitionBeforePreparationEvent): string | undefined {
+interface Left {
+  row: string;
+  active?: string;
+}
+
+/** What was stored on the way in, if this navigation is the way back from that recipe. */
+function rowToCloseAt(event: TransitionBeforePreparationEvent): Left | undefined {
   if (event.direction !== 'back') return undefined;
   try {
-    const left = JSON.parse(sessionStorage.getItem(LEFT_KEY) ?? 'null') as { row?: string } | null;
-    return left?.row && left.row === event.from.pathname ? left.row : undefined;
+    const left = JSON.parse(sessionStorage.getItem(LEFT_KEY) ?? 'null') as Partial<Left> | null;
+    return left?.row && left.row === event.from.pathname
+      ? { row: left.row, active: left.active }
+      : undefined;
   } catch {
     return undefined;
   }
@@ -374,10 +405,10 @@ document.addEventListener(
       else openRow(event, row);
       return;
     }
-    const rowPath = chosen === 'b' && 'startViewTransition' in document && rowToCloseAt(event);
-    if (rowPath) {
+    const left = chosen === 'b' && 'startViewTransition' in document && rowToCloseAt(event);
+    if (left) {
       event.stopImmediatePropagation();
-      closeRow(event, rowPath);
+      closeRow(event, left);
     }
   },
   true,

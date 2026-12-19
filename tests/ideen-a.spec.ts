@@ -657,6 +657,62 @@ ideasTest.describe('I-02 Die Zeile geht auf', () => {
     expect(seen.runs).toEqual([]);
   });
 
+  ideasTest(
+    'b on phones: the list comes back as it was left, no row jumps on the way',
+    async ({ page }, testInfo) => {
+      ideasTest.skip(!isBuilt(2, 'b') || testInfo.project.name !== 'mobile');
+      await page.goto(`${HOME}?idee=2b`);
+      await page.evaluate(() => document.fonts.ready);
+      await page
+        .locator('[data-recipe-list]')
+        .evaluate((list) => list.scrollIntoView({ block: 'start', behavior: 'instant' }));
+      await expect(page.locator('[data-recipe-row][data-active]')).toHaveCount(1);
+      await settleAnimations(page);
+
+      /** Scroll position, place of every row, and the row that shows its photo. */
+      const listState = () =>
+        page.evaluate(() => ({
+          scroll: Math.round(window.scrollY),
+          tops: [...document.querySelectorAll('[data-recipe-row]')].map((row) =>
+            Math.round(row.getBoundingClientRect().top),
+          ),
+          photos: [...document.querySelectorAll<HTMLElement>('[data-recipe-row]')].map(
+            (row) => row.querySelector<HTMLElement>('.recipe-row__photo')!.offsetHeight > 0,
+          ),
+        }));
+      const left = await listState();
+      expect(left.photos.filter(Boolean)).toHaveLength(1);
+
+      await page.locator(ROW).tap();
+      await page.waitForURL(RECIPE);
+      await expectClean(page);
+      // Watch the list from the first frame of the way back: no second photo may open.
+      await page.evaluate(() => {
+        const seen = { mostPhotos: 0 };
+        (window as unknown as { __photos: typeof seen }).__photos = seen;
+        const watch = () => {
+          const open = [...document.querySelectorAll<HTMLElement>('.recipe-row__photo')].filter(
+            (photo) => photo.offsetHeight > 0,
+          ).length;
+          seen.mostPhotos = Math.max(seen.mostPhotos, open);
+          requestAnimationFrame(watch);
+        };
+        requestAnimationFrame(watch);
+      });
+      await page.goBack();
+      await page.waitForURL((url) => url.pathname === HOME);
+      await expect(page.locator('.idea2-rule')).toHaveCount(1 + 1);
+      await expect(page.locator('.idea2-rule')).toHaveCount(0);
+      await expect(page.locator('.idea2-still, .idea2-active, .idea2-chosen')).toHaveCount(0);
+      const mostPhotos = await page.evaluate(
+        () => (window as unknown as { __photos: { mostPhotos: number } }).__photos.mostPhotos,
+      );
+      expect(mostPhotos).toBe(1);
+      await expect.poll(listState).toEqual(left);
+      await expect(page.locator('[data-recipe-row][data-active]')).toHaveCount(1);
+    },
+  );
+
   for (const version of ['a', 'b']) {
     ideasTest(`${version}: reduced motion changes the page at once`, async ({ page }, testInfo) => {
       ideasTest.skip(!isBuilt(2, version) || !isReduced(testInfo.project.name));

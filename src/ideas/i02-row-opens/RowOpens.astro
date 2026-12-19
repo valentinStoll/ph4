@@ -52,9 +52,34 @@
     }
   }
 
-  /* Way back on phones: the row's photo stands at once while the list is measured. */
-  .recipe-list.idea2-still .recipe-row__photo {
-    transition: none;
+  /* Phones, while the list is open: the photo is held on one row
+     (.idea2-active) and stands at once; `data-active`, which RecipeList sets
+     from the moved rows, has no effect until the run is over. */
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    html[data-idee-2] .recipe-list.idea2-still .recipe-row .recipe-row__photo {
+      grid-template-rows: 0fr;
+      margin-top: 0;
+      opacity: 0;
+      transition: none;
+    }
+
+    html[data-idee-2] .recipe-list.idea2-still .recipe-row.idea2-active .recipe-row__photo {
+      grid-template-rows: 1fr;
+      margin-top: 10px;
+      opacity: 1;
+    }
+
+    html[data-idee-2] .recipe-list.idea2-still .recipe-row .recipe-row__name {
+      color: var(--ink);
+      transition: none;
+    }
+
+    html[data-idee-2]
+      .recipe-list.idea2-still
+      .recipe-row.idea2-active:not(.idea2-chosen)
+      .recipe-row__name {
+      color: var(--accent);
+    }
   }
 
   /* b: name and code of the recipe head are the partners of the row's name and code. */
