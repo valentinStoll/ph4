@@ -17,8 +17,12 @@ export const ideasTest = base.extend({
   },
 });
 
+// Build-in of Valentin's decisions (einbau): the kept ideas move into the
+// normal build one by one and their tests into the normal specs. What is left
+// here are the prototypes of a round that is over; they no longer run and
+// leave with the switch (einbau-10).
 ideasTest.beforeEach(() => {
-  ideasTest.skip(!ideasBuilt, 'dist-ideen/ is missing: run "npm run build:ideen" first');
+  ideasTest.skip(true, 'ideas round is over: prototypes are built in or removed (einbau)');
 });
 
 export { expect };

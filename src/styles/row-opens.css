@@ -1,0 +1,147 @@
+/*
+ * "Die Zeile geht auf": page change from a row of the recipe list to its
+ * recipe page and back (src/lib/rowOpens.ts, timeline there). Every other
+ * page change is the blue wipe (transition.css).
+ */
+
+/* The two rules of the chosen row, lifted off the list while they move. */
+.row-opens-rule {
+  position: fixed;
+  z-index: 60;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+/* While the row opens it is no longer "hovered": the name turns ink while the
+   rules part (the recipe head is ink), no corners, no preview photo beside the
+   name. Phones keep the photo they show. `html:root` lifts the rules over the
+   scoped ones of RecipeList. */
+html:root .recipe-list .recipe-row.row-opens-chosen .recipe-row__name {
+  color: var(--ink);
+  transition: color var(--dur-half) var(--ease-sweep);
+}
+
+html:root .recipe-list .recipe-row.row-opens-chosen .recipe-row__name::after {
+  opacity: 0;
+}
+
+@media (min-width: 768px) and (not (pointer: coarse)), (min-width: 768px) and (min-height: 501px) {
+  html:root .recipe-list .recipe-row.row-opens-chosen .recipe-row__photo {
+    opacity: 0;
+  }
+}
+
+/* Phones, while the list is open: the photo is held on one row
+   (.row-opens-active) and stands at once; `data-active`, which RecipeList sets
+   from the moved rows, has no effect until the run is over. */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+  html:root .recipe-list.row-opens-still .recipe-row .recipe-row__photo {
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    opacity: 0;
+    transition: none;
+  }
+
+  html:root .recipe-list.row-opens-still .recipe-row.row-opens-active .recipe-row__photo {
+    grid-template-rows: 1fr;
+    margin-top: 10px;
+    opacity: 1;
+  }
+
+  html:root .recipe-list.row-opens-still .recipe-row:not(.row-opens-chosen) .recipe-row__name {
+    color: var(--ink);
+    transition: none;
+  }
+
+  :root
+    .recipe-list.row-opens-still
+    .recipe-row.row-opens-active:not(.row-opens-chosen)
+    .recipe-row__name {
+    color: var(--accent);
+  }
+}
+
+/* One line of the recipe head's name or code, laid over its letters for the
+   length of the page change (font values are copied from the head by the script). */
+.row-opens-piece {
+  position: absolute;
+  z-index: 2;
+  white-space: pre;
+  pointer-events: none;
+}
+
+/* The name and the code themselves (row and head) stay out of the picture
+   while their pieces travel; they are back in the frame the transition ends. */
+::view-transition-old(row-opens-name),
+::view-transition-new(row-opens-name),
+::view-transition-old(row-opens-code),
+::view-transition-new(row-opens-code) {
+  animation: none;
+  opacity: 0;
+}
+
+/* The pieces: one picture each, no cross-fade, scaled from their own corner
+   (the script animates the group's transform and nothing else). */
+::view-transition-group(row-opens-piece-1),
+::view-transition-group(row-opens-piece-2),
+::view-transition-group(row-opens-piece-3),
+::view-transition-group(row-opens-piece-4),
+::view-transition-group(row-opens-piece-5),
+::view-transition-group(row-opens-piece-6),
+::view-transition-group(row-opens-piece-7),
+::view-transition-group(row-opens-piece-8) {
+  transform-origin: 0 0;
+  animation: none;
+}
+
+::view-transition-old(row-opens-piece-1),
+::view-transition-old(row-opens-piece-2),
+::view-transition-old(row-opens-piece-3),
+::view-transition-old(row-opens-piece-4),
+::view-transition-old(row-opens-piece-5),
+::view-transition-old(row-opens-piece-6),
+::view-transition-old(row-opens-piece-7),
+::view-transition-old(row-opens-piece-8),
+::view-transition-new(row-opens-piece-1),
+::view-transition-new(row-opens-piece-2),
+::view-transition-new(row-opens-piece-3),
+::view-transition-new(row-opens-piece-4),
+::view-transition-new(row-opens-piece-5),
+::view-transition-new(row-opens-piece-6),
+::view-transition-new(row-opens-piece-7),
+::view-transition-new(row-opens-piece-8) {
+  animation: none;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+
+/* Opening: the emptied list stays below, name and code travel, then the
+   rest of the recipe page sweeps in from the left. */
+html[data-row-opens='open']::view-transition-new(root) {
+  animation: row-opens-sweep-in var(--dur-half) var(--ease-sweep) var(--dur-half) both;
+}
+
+/* Closing: the recipe page sweeps out, then name and code travel back
+   into the row; the open list waits below. */
+html[data-row-opens='close']::view-transition-old(root) {
+  z-index: 1;
+  animation: row-opens-sweep-out var(--dur-half) var(--ease-sweep) both;
+}
+
+@keyframes row-opens-sweep-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes row-opens-sweep-out {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 100% 0 0);
+  }
+}

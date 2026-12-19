@@ -24,26 +24,6 @@ export const IDEAS_A: IdeaEntry[] = [
     ],
   },
   {
-    number: 2,
-    title: 'Die Zeile geht auf',
-    summary:
-      'Beim Klick auf ein Rezept fahren die zwei Linien der Zeile auseinander und im Spalt liegt die Rezeptseite: der Einschnitt, der im Ofen aufgeht, als Seitenwechsel.',
-    area: 'A',
-    tryPath: '/#rezepte',
-    versions: [
-      {
-        id: 'a',
-        label: 'Linien fahren 8 px auseinander, der blaue Wischer startet aus der Zeile',
-        built: true,
-      },
-      {
-        id: 'b',
-        label: 'ohne Blau: Linien fahren an die Ränder, der Name wandert in den Rezeptkopf',
-        built: true,
-      },
-    ],
-  },
-  {
     number: 3,
     title: 'Foto aus dem Raster',
     summary:
@@ -67,22 +47,6 @@ export const IDEAS_A: IdeaEntry[] = [
       {
         id: 'b',
         label: 'ca. 360 px, Punktraster, Führungslinien, Nummer und Frage zeigen aufeinander',
-        built: true,
-      },
-    ],
-  },
-  {
-    number: 5,
-    title: 'Equipment-Blatt',
-    summary:
-      'In der FAQ-Antwort zum Equipment stehen die Teile als Linienzeichnungen in einer Reihe, mit Maß nur dort, wo Valentin eines nennt, damit man beim Einkauf sieht, welche Größe gemeint ist.',
-    area: 'A',
-    tryPath: '/#gelernt',
-    versions: [
-      { id: 'a', label: 'je Zwischentitel eine kleine Linienzeichnung, ohne Maß', built: true },
-      {
-        id: 'b',
-        label: 'ein Papierblatt mit vier Zeichnungen auf einer Grundlinie, mit Maß',
         built: true,
       },
     ],
