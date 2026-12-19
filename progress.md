@@ -43,6 +43,14 @@ Next (in this order):
   > Backzeit-Hinweis, PDF und Hydration-Felder (I-10) laufen bei 0,75× mit.
 
   Notes: the labels map in order to 0,5× · 0,75× · 1× · 1,5× · 2×. A new factor adds PDFs (today 120), so the gate's PDF count changes: state the new count. The 0,75× bake-time hint needs wording; if none exists, use a TODO(valentin) placeholder like the other factors. URL `menge=` handles 0.75 (P-08).
+- [ ] 16 addition to 15 (Valentin, 2026-12-19, verbatim), built as its own commit after 15:
+  > - Toast: Statt des Gärkorb-Hinweises steht beim Toast die Form. 1× "kastenform 21,5 × 12 cm" (0,5×/0,75× "kleinere form", 1,5× "größere form", 2× "2 formen").
+  > - Maße der Brote: Die Laibmaße (ca. 25 × 20 cm, Höhe ca. 10 cm) gelten nicht nur auf der Startseite, sondern auch auf allen Rezeptseiten der Laib-Brote (Weizen, Vollkorn, Roggenmisch, Saaten).
+  > - Toast-Maße auf der Rezeptseite: die Form, 21,5 × 12 cm, Höhe 11 cm.
+  > - Focaccia und Ciabatta: Form und Maße TODO(valentin), reiche ich nach.
+  > - Equipment-Frage "Welches Equipment benutze ich?": Kastenform als weitere Zeichnung ergänzen: Städter Brotbackform mit Deckel, Edelstahl, 21,5 × 12 × 11 cm, 2,36 l.
+
+  Notes: replaces the TODO(valentin) placeholders of the hero dimension lines of BR-01 to BR-04 and BR-05 (tin) and the toast tin size; BR-06 and BR-07 keep TODO(valentin). The tin drawing follows the other equipment drawings, no logo, label without "·". PDF and parts sheet show the new values.
 - [ ] REPORT.md section, final full suite, `docs(einbau): report`.
 
 Open notes:
