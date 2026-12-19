@@ -5,7 +5,7 @@
 import { glueUnits } from './typography';
 
 /** Factors offered next to the parts list; 1 = Valentin's basket (standard). */
-export const SCALE_FACTORS = [0.5, 1, 1.5, 2] as const;
+export const SCALE_FACTORS = [0.5, 0.75, 1, 1.5, 2] as const;
 export type ScaleFactor = (typeof SCALE_FACTORS)[number];
 
 /** Units weighed on a kitchen scale. */
@@ -46,9 +46,14 @@ export function formatIngredientCount(count: number): string {
   return `${count} ${count === 1 ? 'zutat' : 'zutaten'}`;
 }
 
-/** Factor label for the buttons ("0,5×"). */
+const FACTOR_FORMAT = new Intl.NumberFormat('de-DE', {
+  maximumFractionDigits: 2,
+  useGrouping: false,
+});
+
+/** Factor label for the buttons ("0,5×", "0,75×"). */
 export function formatFactor(factor: number): string {
-  return `${formatNumber(factor)}×`;
+  return `${FACTOR_FORMAT.format(factor)}×`;
 }
 
 /** Yield label at the standard size (loaf.yieldLabel; default). */
@@ -57,9 +62,11 @@ export const DEFAULT_YIELD_LABEL = '1 laib';
 /**
  * Round 6, block 37 (Valentin's words, lowercase like the mono header): the
  * loaf breads (default yield "1 laib") name the size instead of the factor.
+ * Valentin, 2026-12-19: new step 0,75×, and 0,5× is the "mini" loaf.
  */
 export const LOAF_YIELDS: Record<number, string> = {
-  0.5: 'kleiner laib',
+  0.5: 'mini laib',
+  0.75: 'kleiner laib',
   1: '1 laib',
   1.5: 'großer laib',
   2: '2 laibe',
@@ -82,21 +89,35 @@ export function formatYield(
   return factor === 1 ? label : `${formatFactor(factor)} menge`;
 }
 
-/** Valentin round 7: the proofing-basket line per factor for loaf breads. */
+/**
+ * The proofing-basket line per factor for loaf breads (Valentin round 7; his
+ * words of 2026-12-19: the oval basket belongs to 0,75×, the round one to 1×).
+ */
 export const BASKET_HINTS: Record<number, string> = {
   0.5: 'kleinerer gärkorb',
+  0.75: 'gärkorb oval 25 × 15 cm',
   1.5: 'größerer gärkorb',
   2: '2 gärkörbe',
 };
 
+/** The tin line per factor for breads baked in a loaf tin (Valentin, 2026-12-19). */
+export const TIN_HINTS: Record<number, string> = {
+  0.5: 'kleinere form',
+  0.75: 'kleinere form',
+  1.5: 'größere form',
+  2: '2 formen',
+};
+
 /**
  * Basket/tin line. A proofing basket ("gärkorb …") names the basket to use at
- * the other factors (BASKET_HINTS); tins, trays and cloths are marked as the
- * 1× reference ("bei 1×: …"). Sizes are glued ("25 × 15 cm" stays on one line).
+ * the other factors (BASKET_HINTS), a loaf tin ("kastenform …") the tin
+ * (TIN_HINTS); trays and cloths are marked as the 1× reference ("bei 1×: …").
+ * Sizes are glued ("25 × 15 cm" stays on one line).
  */
 export function formatBasket(factor: number, basket: string): string {
   if (factor === 1) return glueUnits(basket);
-  if (basket.startsWith('gärkorb') && BASKET_HINTS[factor]) return BASKET_HINTS[factor];
+  if (basket.startsWith('gärkorb') && BASKET_HINTS[factor]) return glueUnits(BASKET_HINTS[factor]);
+  if (basket.startsWith('kastenform') && TIN_HINTS[factor]) return TIN_HINTS[factor];
   return glueUnits(`bei 1×: ${basket}`);
 }
 

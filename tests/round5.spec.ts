@@ -963,6 +963,7 @@ test.describe('36. every flour variant has a hint', () => {
 test.describe('37. amount labels', () => {
   test('loaf breads name the size, tin and tray bakes keep the factor', () => {
     expect(SCALE_FACTORS.map((factor) => formatYield(factor))).toEqual([
+      'mini laib',
       'kleiner laib',
       '1 laib',
       'großer laib',
@@ -970,6 +971,7 @@ test.describe('37. amount labels', () => {
     ]);
     expect(SCALE_FACTORS.map((factor) => formatYield(factor, '1 toastbrot'))).toEqual([
       '0,5× menge',
+      '0,75× menge',
       '1 toastbrot',
       '1,5× menge',
       '2× menge',

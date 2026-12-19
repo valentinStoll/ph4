@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-19. Gesamt: **1437 Texte**, davon **411 fertig**, **1004 Entwurf**, **22 TODO(valentin)**.
+Stand: 2026-12-19. Gesamt: **1442 Texte**, davon **415 fertig**, **1004 Entwurf**, **23 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -22,7 +22,7 @@ Weitere Hinweise:
 
 Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hier einmal und werden bei den einzelnen Seiten nicht wiederholt.
 
-73 Texte: 67 fertig, 2 Entwurf, 4 TODO(valentin).
+78 Texte: 71 fertig, 2 Entwurf, 5 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -59,11 +59,15 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezeptseite · Stückliste · Spaltenköpfe, vorgelesen · PartsList.astro | Pos. / Menge / Zutat | fertig |
 | Rezeptseite · Stückliste · Knopf · PartsList.astro | andere menge | fertig |
 | Rezeptseite · Stückliste · Mengen-Auswahl, vorgelesen · PartsList.astro | Menge | fertig |
-| Rezeptseite · Stückliste · Faktoren · scaling.ts | 0,5× / 1× / 1,5× / 2× | fertig |
-| Rezeptseite · Stückliste · Kopf je Faktor, Laib-Brote (0,5× / 1× / 1,5× / 2×) · scaling.ts › LOAF_YIELDS | kleiner laib / 1 laib / großer laib / 2 laibe | fertig |
+| Rezeptseite · Stückliste · Faktoren · scaling.ts | 0,5× / 0,75× / 1× / 1,5× / 2× | fertig |
+| Rezeptseite · Stückliste · Kopf je Faktor, Laib-Brote (0,5× / 0,75× / 1× / 1,5× / 2×) · scaling.ts › LOAF_YIELDS | mini laib / kleiner laib / 1 laib / großer laib / 2 laibe | fertig |
 | Rezeptseite · Stückliste · Kopf bei anderem Faktor, Form/Blech ohne eigene Wörter (zurzeit keins) · scaling.ts | ‹Faktor› menge (z. B. 2× menge) | fertig |
 | Rezeptseite · Stückliste · Fußzeile bei anderem Faktor, Form/Blech/Tuch · scaling.ts | bei 1×: ‹Form› | fertig |
+| Rezeptseite · Stückliste · Fußzeile Kastenform bei 0,5× und 0,75× · scaling.ts › TIN_HINTS | kleinere form | fertig |
+| Rezeptseite · Stückliste · Fußzeile Kastenform bei 1,5× · scaling.ts › TIN_HINTS | größere form | fertig |
+| Rezeptseite · Stückliste · Fußzeile Kastenform bei 2× · scaling.ts › TIN_HINTS | 2 formen | fertig |
 | Rezeptseite · Stückliste · Fußzeile Gärkorb bei 0,5× · scaling.ts › BASKET_HINTS | kleinerer gärkorb | fertig |
+| Rezeptseite · Stückliste · Fußzeile Gärkorb bei 0,75× · scaling.ts › BASKET_HINTS | gärkorb oval 25 × 15 cm | fertig |
 | Rezeptseite · Stückliste · Fußzeile Gärkorb bei 1,5× · scaling.ts › BASKET_HINTS | größerer gärkorb | fertig |
 | Rezeptseite · Stückliste · Fußzeile Gärkorb bei 2× · scaling.ts › BASKET_HINTS | 2 gärkörbe | fertig |
 | Rezeptseite · Stückliste · Standard-Ertrag, wenn das Rezept keinen eigenen nennt · scaling.ts | 1 laib | fertig |
@@ -79,6 +83,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezeptseite · Arbeitsplan · Tabellenbeschriftung, vorgelesen · WorkPlan.astro | Arbeitsplan „‹Plan›“ | fertig |
 | Rezeptseite · Arbeitsplan · Spaltenköpfe · WorkPlan.astro | phase / ag / arbeitsgang / dauer | fertig |
 | Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,5× · site.ts › BAKE_TIME_HINTS | TODO(valentin): backzeit grob 10–15 min kürzer · schätzung | TODO(valentin) |
+| Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,75× · site.ts › BAKE_TIME_HINTS | TODO(valentin): backzeit etwas kürzer · schätzung | TODO(valentin) |
 | Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 1,5× · site.ts › BAKE_TIME_HINTS | TODO(valentin): backzeit grob 10 min länger · schätzung | TODO(valentin) |
 | Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 2× · site.ts › BAKE_TIME_HINTS | TODO(valentin): backzeit grob 15–20 min länger · schätzung | TODO(valentin) |
 | Rezeptseite · Arbeitsplan · Schlusssatz · site.ts › SITE_NOTES.closing | Geh nach dem Teig, nicht nach der Uhr. | fertig (bestätigen) |
@@ -413,7 +418,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Stückliste „Landbrot“ · Pos. 03 (Menge / Zutat) · br-01-weizenbrot.md › variants[2].ingredients[2] | 375 g / Wasser | Entwurf |
 | Stückliste „Landbrot“ · Pos. 04 (Menge / Zutat) · br-01-weizenbrot.md › variants[2].ingredients[3] | 120 g / Starter | Entwurf |
 | Stückliste „Landbrot“ · Pos. 05 (Menge / Zutat) · br-01-weizenbrot.md › variants[2].ingredients[4] | 11 g / Salz | Entwurf |
-| Stückliste · Fußzeile (Gärkorb/Form) · br-01-weizenbrot.md › loaf.basket | gärkorb rund ø 22 cm oder oval 25 × 15 cm | Entwurf |
+| Stückliste · Fußzeile (Gärkorb/Form) · br-01-weizenbrot.md › loaf.basket | gärkorb rund ø 22 cm | Entwurf |
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-01-weizenbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-01-weizenbrot.md › plans.nacht.duration | ca. 24 h | Entwurf |
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-01-weizenbrot.md › plans.tag.label | An einem Tag | fertig |
@@ -573,7 +578,7 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Stückliste „Hell mit Weizen“ · Pos. 03 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[2] | 395 g / Wasser | Entwurf |
 | Stückliste „Hell mit Weizen“ · Pos. 04 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[3] | 120 g / Starter | Entwurf |
 | Stückliste „Hell mit Weizen“ · Pos. 05 (Menge / Zutat) · br-02-vollkornbrot.md › variants[3].ingredients[4] | 11 g / Salz | Entwurf |
-| Stückliste · Fußzeile (Gärkorb/Form) · br-02-vollkornbrot.md › loaf.basket | gärkorb rund ø 22 cm oder oval 25 × 15 cm | Entwurf |
+| Stückliste · Fußzeile (Gärkorb/Form) · br-02-vollkornbrot.md › loaf.basket | gärkorb rund ø 22 cm | Entwurf |
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-02-vollkornbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-02-vollkornbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-02-vollkornbrot.md › plans.tag.label | An einem Tag | fertig |
@@ -716,7 +721,7 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 | Stückliste „Bauernbrot“ · Pos. 03 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[2] | 400 g / Wasser | Entwurf |
 | Stückliste „Bauernbrot“ · Pos. 04 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[3] | 120 g / Starter | Entwurf |
 | Stückliste „Bauernbrot“ · Pos. 05 (Menge / Zutat) · br-03-roggenmischbrot.md › variants[1].ingredients[4] | 11 g / Salz | Entwurf |
-| Stückliste · Fußzeile (Gärkorb/Form) · br-03-roggenmischbrot.md › loaf.basket | gärkorb rund ø 22 cm oder oval 25 × 15 cm | Entwurf |
+| Stückliste · Fußzeile (Gärkorb/Form) · br-03-roggenmischbrot.md › loaf.basket | gärkorb rund ø 22 cm | Entwurf |
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-03-roggenmischbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-03-roggenmischbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-03-roggenmischbrot.md › plans.tag.label | An einem Tag | fertig |
@@ -852,7 +857,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 | Stückliste · Pos. 07 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[6] | 60 g / Wasser, kochend (Quellstück) | Entwurf |
 | Stückliste · Pos. 08 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[7] | 20 g / Hanfsamen | Entwurf |
 | Stückliste · Pos. 09 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[8] | 1 Handvoll / Leinsamen für die Kruste | Entwurf |
-| Stückliste · Fußzeile (Gärkorb/Form) · br-04-saatenbrot.md › loaf.basket | gärkorb rund ø 22 cm oder oval 25 × 15 cm | Entwurf |
+| Stückliste · Fußzeile (Gärkorb/Form) · br-04-saatenbrot.md › loaf.basket | gärkorb rund ø 22 cm | Entwurf |
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-04-saatenbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-04-saatenbrot.md › plans.nacht.duration | ca. 25 h | Entwurf |
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-04-saatenbrot.md › plans.tag.label | An einem Tag | fertig |
@@ -993,7 +998,7 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Umschalter plan · Option 2 · br-05-sauerteig-toast.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Notiz bei Hover/Antippen · br-05-sauerteig-toast.md › plans.nacht.choiceNote | für bessere verträglichkeit und eine sauerteig-note | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-05-sauerteig-toast.md › loaf.yieldLabel | 1 Toastbrot | Entwurf |
-| Stückliste · Kopf bei 0,5× / 1,5× / 2× · br-05-sauerteig-toast.md › loaf.scaledYields | kleinere Form / größere Form / 2 Toastbrote | Entwurf |
+| Stückliste · Kopf bei 0,5× / 0,75× / 1,5× / 2× · br-05-sauerteig-toast.md › loaf.scaledYields | mini Toast / kleiner Toast / großer Toast / 2 Toastbrote | Entwurf |
 | Stückliste „Buttertoast“ · Pos. 01 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[0] | 25 g / Weizenmehl T65/T55/550 S-Fit (Kochstück) | Entwurf |
 | Stückliste „Buttertoast“ · Pos. 02 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[1] | 125 g / Haferdrink (Kochstück) | Entwurf |
 | Stückliste „Buttertoast“ · Pos. 03 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[0].ingredients[2] | 415 g / Weizenmehl T65/T55/550 S-Fit | Entwurf |
@@ -1141,7 +1146,7 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Umschalter plan · Option 2 · br-06-focaccia.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Notiz bei Hover/Antippen · br-06-focaccia.md › plans.nacht.choiceNote | für ein stärkeres sauerteig-aroma | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-06-focaccia.md › loaf.yieldLabel | 1 Focaccia | Entwurf |
-| Stückliste · Kopf bei 0,5× / 1,5× / 2× · br-06-focaccia.md › loaf.scaledYields | kleines Focaccia / großes Focaccia / 2 Focaccias | Entwurf |
+| Stückliste · Kopf bei 0,5× / 0,75× / 1,5× / 2× · br-06-focaccia.md › loaf.scaledYields | mini Focaccia / kleines Focaccia / großes Focaccia / 2 Focaccias | Entwurf |
 | Stückliste · Pos. 01 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[0] | 500 g / Weizenmehl T55, mind. 12 % Eiweiß | Entwurf |
 | Stückliste · Pos. 02 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[1] | 390 g / Wasser | Entwurf |
 | Stückliste · Pos. 03 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[2] | 120 g / Starter | Entwurf |
@@ -1248,7 +1253,7 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Umschalter plan · Option 2 · br-07-ciabatta.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Notiz bei Hover/Antippen · br-07-ciabatta.md › plans.nacht.choiceNote | für ein stärkeres sauerteig-aroma | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-07-ciabatta.md › loaf.yieldLabel | 2 Ciabatta | Entwurf |
-| Stückliste · Kopf bei 0,5× / 1,5× / 2× · br-07-ciabatta.md › loaf.scaledYields | 1 Ciabatta / 3 Ciabatta / 4 Ciabatta | Entwurf |
+| Stückliste · Kopf bei 0,5× / 0,75× / 1,5× / 2× · br-07-ciabatta.md › loaf.scaledYields | 1 Ciabatta / 1 großes Ciabatta / 3 Ciabatta / 4 Ciabatta | Entwurf |
 | Stückliste · Pos. 01 (Menge / Zutat) · br-07-ciabatta.md › variants[0].ingredients[0] | 500 g / Weizenmehl T55, mind. 12 % Eiweiß | Entwurf |
 | Stückliste · Pos. 02 (Menge / Zutat) · br-07-ciabatta.md › variants[0].ingredients[1] | 370 g / Wasser | Entwurf |
 | Stückliste · Pos. 03 (Menge / Zutat) · br-07-ciabatta.md › variants[0].ingredients[2] | 30 g / Wasser (mit dem Salz) | Entwurf |
@@ -1351,7 +1356,7 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 
 ## PDF
 
-Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind kurze Fassungen der Arbeitsgänge (pro Arbeitsgang die eigene PDF-Zeile „pdf“ im Rezept, nie abgeschnitten; alle Zutaten, Temperaturen und Handgriffe bleiben drin), dazu die Dauer. Unten ein Tipp in einer Zeile. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.
+Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 0,75×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind kurze Fassungen der Arbeitsgänge (pro Arbeitsgang die eigene PDF-Zeile „pdf“ im Rezept, nie abgeschnitten; alle Zutaten, Temperaturen und Handgriffe bleiben drin), dazu die Dauer. Unten ein Tipp in einer Zeile. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.
 
 178 Texte: 21 fertig, 153 Entwurf, 4 TODO(valentin).
 
@@ -1370,7 +1375,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Wasser / 365 g | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Starter / 120 g | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Salz / 11 g | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-01-weizenbrot.md | Landbrot / 1 laib, gärkorb rund ø 22 cm oder oval 25 × 15 cm / über nacht, ca. 24 h | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-01-weizenbrot.md | Landbrot / 1 laib, gärkorb rund ø 22 cm / über nacht, ca. 24 h | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-01-weizenbrot.md | vorabend | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-01-weizenbrot.md | 5 minstarter raus, füttern | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-01-weizenbrot.md | morgens | Entwurf |
@@ -1396,7 +1401,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Wasser / 400 g | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Starter / 120 g | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 06 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Salz / 11 g | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-02-vollkornbrot.md | Dunkel mit Weizen + Dinkel / 1 laib, gärkorb rund ø 22 cm oder oval 25 × 15 cm / über nacht, ca. 23 h | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-02-vollkornbrot.md | Dunkel mit Weizen + Dinkel / 1 laib, gärkorb rund ø 22 cm / über nacht, ca. 23 h | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-02-vollkornbrot.md | vorabend | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 5 minstarter raus, füttern | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-02-vollkornbrot.md | morgens | Entwurf |
@@ -1421,7 +1426,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Wasser / 390 g | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Starter / 120 g | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Salz / 11 g | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Mischbrot / 1 laib, gärkorb rund ø 22 cm oder oval 25 × 15 cm / über nacht, ca. 23 h | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Mischbrot / 1 laib, gärkorb rund ø 22 cm / über nacht, ca. 23 h | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | vorabend | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 5 minstarter raus, füttern | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | morgens | Entwurf |
@@ -1450,7 +1455,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 07 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Wasser, kochend (Quellstück) / 60 g | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 08 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Hanfsamen / 20 g | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 09 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Leinsamen für die Kruste / 1 Handvoll | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-04-saatenbrot.md | 1 laib, gärkorb rund ø 22 cm oder oval 25 × 15 cm / über nacht, ca. 25 h | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-04-saatenbrot.md | 1 laib, gärkorb rund ø 22 cm / über nacht, ca. 25 h | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-04-saatenbrot.md | vorabend | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-04-saatenbrot.md | 5 minstarter raus, füttern | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-04-saatenbrot.md | 5 min30 g leinsamen mit 60 g kochendem wasser (quellstück), mind. 2 h, ganz abkühlen | Entwurf |

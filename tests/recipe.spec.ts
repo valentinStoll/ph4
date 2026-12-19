@@ -144,7 +144,7 @@ test.describe('BR-01', () => {
     await expect(partsRows(page)).toHaveCount(ingredients.length);
     expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, 1)));
     await expect(page.locator('.recipe-aside .parts-list__foot')).toContainText(
-      'gärkorb rund ø 22 cm oder oval 25 × 15 cm',
+      'gärkorb rund ø 22 cm',
     );
     await expect(page.locator('.title-block')).toContainText(/stand\s*\d{2}\/\d{4}/);
 
@@ -209,6 +209,7 @@ test.describe('BR-01', () => {
 
     for (const [label, factor] of [
       ['0,5×', 0.5],
+      ['0,75×', 0.75],
       ['1,5×', 1.5],
       ['2×', 2],
       ['1×', 1],
@@ -235,8 +236,7 @@ test.describe('BR-01', () => {
       const yieldText = LOAF_YIELDS[factor];
       await expect(page.locator('.recipe-aside .parts-list__yield')).toHaveText(yieldText);
       // Valentin round 7: the basket line names the basket per factor.
-      const basketText =
-        factor === 1 ? 'gärkorb rund ø 22 cm oder oval 25 × 15 cm' : BASKET_HINTS[factor];
+      const basketText = factor === 1 ? 'gärkorb rund ø 22 cm' : BASKET_HINTS[factor];
       await expect(page.locator('.recipe-aside .parts-list__foot span').first()).toHaveText(
         basketText,
       );

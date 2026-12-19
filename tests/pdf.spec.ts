@@ -71,7 +71,7 @@ test.describe('PDF files', () => {
       expect(plans[0]).toBe(defaultPlan);
       // Round 7 answers: the default variant may be another than the first (BR-01 Landbrot).
       expect(variants).toContain(defaultVariant);
-      expect(factors).toEqual([0.5, 1, 1.5, 2]);
+      expect(factors).toEqual([0.5, 0.75, 1, 1.5, 2]);
       const expected = variants.flatMap((variant) =>
         plans.flatMap((plan) =>
           factors.map((factor) =>

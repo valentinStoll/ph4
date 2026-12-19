@@ -204,10 +204,20 @@ test.describe('51. plan notes', () => {
 
 test.describe('52. yield words per factor', () => {
   const YIELDS: [string, string[]][] = [
-    ['br-05-sauerteig-toast', ['kleinere Form', '1 Toastbrot', 'größere Form', '2 Toastbrote']],
-    ['br-06-focaccia', ['kleines Focaccia', '1 Focaccia', 'großes Focaccia', '2 Focaccias']],
+    // Valentin, 2026-12-19: five steps (0,5× / 0,75× / 1× / 1,5× / 2×), his words.
+    [
+      'br-05-sauerteig-toast',
+      ['mini Toast', 'kleiner Toast', '1 Toastbrot', 'großer Toast', '2 Toastbrote'],
+    ],
+    [
+      'br-06-focaccia',
+      ['mini Focaccia', 'kleines Focaccia', '1 Focaccia', 'großes Focaccia', '2 Focaccias'],
+    ],
     // TODO(valentin): noch nicht final bestätigt.
-    ['br-07-ciabatta', ['1 Ciabatta', '2 Ciabatta', '3 Ciabatta', '4 Ciabatta']],
+    [
+      'br-07-ciabatta',
+      ['1 Ciabatta', '1 großes Ciabatta', '2 Ciabatta', '3 Ciabatta', '4 Ciabatta'],
+    ],
   ];
 
   for (const [slug, words] of YIELDS) {
@@ -215,9 +225,9 @@ test.describe('52. yield words per factor', () => {
       test.skip(isMobile(testInfo.project.name), 'the sheet shares the code (parts-sheet.spec)');
       await open(page, `rezepte/${slug}/`);
       const header = page.locator('.recipe-aside .parts-list__yield');
-      await expect(header).toHaveText(words[1]);
+      await expect(header).toHaveText(words[2]);
       await page.locator('.recipe-aside [data-scale-toggle]').click();
-      for (const [index, label] of ['0,5×', '1×', '1,5×', '2×'].entries()) {
+      for (const [index, label] of ['0,5×', '0,75×', '1×', '1,5×', '2×'].entries()) {
         await page.getByRole('button', { name: label, exact: true }).first().click();
         await expect(header).toHaveText(words[index]);
       }

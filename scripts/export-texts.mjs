@@ -147,10 +147,10 @@ row(
 );
 row('Rezeptseite · Stückliste · Knopf · PartsList.astro', 'andere menge', F);
 row('Rezeptseite · Stückliste · Mengen-Auswahl, vorgelesen · PartsList.astro', 'Menge', F);
-row('Rezeptseite · Stückliste · Faktoren · scaling.ts', '0,5× / 1× / 1,5× / 2×', F);
+row('Rezeptseite · Stückliste · Faktoren · scaling.ts', '0,5× / 0,75× / 1× / 1,5× / 2×', F);
 row(
-  'Rezeptseite · Stückliste · Kopf je Faktor, Laib-Brote (0,5× / 1× / 1,5× / 2×) · scaling.ts › LOAF_YIELDS',
-  'kleiner laib / 1 laib / großer laib / 2 laibe',
+  'Rezeptseite · Stückliste · Kopf je Faktor, Laib-Brote (0,5× / 0,75× / 1× / 1,5× / 2×) · scaling.ts › LOAF_YIELDS',
+  'mini laib / kleiner laib / 1 laib / großer laib / 2 laibe',
   F,
 );
 row(
@@ -163,9 +163,21 @@ row(
   'bei 1×: <Form>',
   F,
 );
+// Valentin, 2026-12-19: the tin line per factor (loaf tin, toast).
+for (const [factor, hint] of [
+  ['0,5× und 0,75×', 'kleinere form'],
+  ['1,5×', 'größere form'],
+  ['2×', '2 formen'],
+])
+  row(
+    `Rezeptseite · Stückliste · Fußzeile Kastenform bei ${factor} · scaling.ts › TIN_HINTS`,
+    hint,
+    F,
+  );
 // Valentin round 7: the proofing-basket line per factor.
 for (const [factor, hint] of [
   ['0,5×', 'kleinerer gärkorb'],
+  ['0,75×', 'gärkorb oval 25 × 15 cm'],
   ['1,5×', 'größerer gärkorb'],
   ['2×', '2 gärkörbe'],
 ])
@@ -213,6 +225,11 @@ row(
 row(
   'Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,5× · site.ts › BAKE_TIME_HINTS',
   'TODO(valentin): backzeit grob 10–15 min kürzer · schätzung',
+  T,
+);
+row(
+  'Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,75× · site.ts › BAKE_TIME_HINTS',
+  'TODO(valentin): backzeit etwas kürzer · schätzung',
   T,
 );
 row(
@@ -749,8 +766,8 @@ for (const { file, slug, data } of recipes) {
   );
   if (data.loaf.scaledYields)
     row(
-      `Stückliste · Kopf bei 0,5× / 1,5× / 2× · ${file} › loaf.scaledYields`,
-      ['0.5', '1.5', '2'].map((factor) => data.loaf.scaledYields[factor]).join(' / '),
+      `Stückliste · Kopf bei 0,5× / 0,75× / 1,5× / 2× · ${file} › loaf.scaledYields`,
+      ['0.5', '0.75', '1.5', '2'].map((factor) => data.loaf.scaledYields[factor]).join(' / '),
       st(Object.values(data.loaf.scaledYields).join(' ')),
     );
   data.variants.forEach((v, vi) =>
@@ -885,7 +902,7 @@ for (const { file, slug, data } of recipes) {
 // ---------- PDF ----------
 group(
   'PDF',
-  'Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind kurze Fassungen der Arbeitsgänge (pro Arbeitsgang die eigene PDF-Zeile „pdf“ im Rezept, nie abgeschnitten; alle Zutaten, Temperaturen und Handgriffe bleiben drin), dazu die Dauer. Unten ein Tipp in einer Zeile. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.',
+  'Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 0,75×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind kurze Fassungen der Arbeitsgänge (pro Arbeitsgang die eigene PDF-Zeile „pdf“ im Rezept, nie abgeschnitten; alle Zutaten, Temperaturen und Handgriffe bleiben drin), dazu die Dauer. Unten ein Tipp in einer Zeile. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.',
 );
 row('Allgemein · Dateititel · pdf/[sheet].astro', '<Rezeptname> (PDF) · pH4', F);
 row('Allgemein · Wortmarke links · pdf/[sheet].astro', 'pH4', F);

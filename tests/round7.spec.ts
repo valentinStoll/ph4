@@ -228,14 +228,17 @@ test.describe('41/44. flour overview as menu cards', () => {
 
 test.describe('Answer 4. basket line per factor', () => {
   test('formatBasket names the basket for loaf breads, tins keep "bei 1×"', () => {
-    expect(plain(formatBasket(1, 'gärkorb rund ø 22 cm oder oval 25 × 15 cm'))).toBe(
-      'gärkorb rund ø 22 cm oder oval 25 × 15 cm',
-    );
-    expect(formatBasket(0.5, 'gärkorb rund ø 22 cm oder oval 25 × 15 cm')).toBe(
-      'kleinerer gärkorb',
-    );
-    expect(formatBasket(1.5, 'gärkorb rund ø 22 cm oder oval 25 × 15 cm')).toBe('größerer gärkorb');
-    expect(formatBasket(2, 'gärkorb rund ø 22 cm oder oval 25 × 15 cm')).toBe('2 gärkörbe');
+    // Valentin, 2026-12-19: the round basket at 1×, the oval one at 0,75×.
+    expect(plain(formatBasket(1, 'gärkorb rund ø 22 cm'))).toBe('gärkorb rund ø 22 cm');
+    expect(formatBasket(0.5, 'gärkorb rund ø 22 cm')).toBe('kleinerer gärkorb');
+    expect(plain(formatBasket(0.75, 'gärkorb rund ø 22 cm'))).toBe('gärkorb oval 25 × 15 cm');
+    expect(formatBasket(1.5, 'gärkorb rund ø 22 cm')).toBe('größerer gärkorb');
+    expect(formatBasket(2, 'gärkorb rund ø 22 cm')).toBe('2 gärkörbe');
+    // A loaf tin names the tin per factor.
+    expect(formatBasket(0.5, 'kastenform mit deckel')).toBe('kleinere form');
+    expect(formatBasket(0.75, 'kastenform mit deckel')).toBe('kleinere form');
+    expect(formatBasket(1.5, 'kastenform mit deckel')).toBe('größere form');
+    expect(formatBasket(2, 'kastenform mit deckel')).toBe('2 formen');
     expect(plain(formatBasket(2, 'backform, ca. 30 × 20 cm'))).toBe(
       'bei 1×: backform, ca. 30 × 20 cm',
     );
@@ -246,7 +249,8 @@ test.describe('Answer 4. basket line per factor', () => {
     for (const path of ['rezepte/br-01-weizenbrot/', 'pdf/br-01-weizenbrot/']) {
       await open(page, path);
       expect(await page.content()).not.toContain('oval 30');
-      await expect(page.locator('body')).toContainText('gärkorb rund ø 22 cm oder oval 25 × 15 cm');
+      await expect(page.locator('body')).toContainText('gärkorb rund ø 22 cm');
+      await expect(page.locator('body')).not.toContainText('oder oval');
     }
   });
 });
@@ -590,8 +594,7 @@ test.describe('Answers round 7', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await open(page, 'rezepte/br-01-weizenbrot/');
     const basket = page.locator('.recipe-aside [data-basket]');
-    expect(plain(await basket.innerText())).toBe('gärkorb rund ø 22 cm oder oval 25 × 15 cm');
-    expect(await basket.innerText()).toContain('25 × 15 cm');
+    expect(plain(await basket.innerText())).toBe('gärkorb rund ø 22 cm');
     expect(await basket.innerText()).toContain('ø 22 cm');
   });
 });

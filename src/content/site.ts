@@ -80,6 +80,8 @@ export const ABOUT = {
 export const BAKE_TIME_HINTS: Partial<Record<ScaleFactor, string>> = {
   // TODO(valentin): confirm wording
   0.5: 'TODO(valentin): backzeit grob 10–15 min kürzer',
+  // New step (2026-12-19): no number is known for it yet, so none is made up.
+  0.75: 'TODO(valentin): backzeit etwas kürzer',
   1.5: 'TODO(valentin): backzeit grob 10 min länger',
   2: 'TODO(valentin): backzeit grob 15–20 min länger',
 };
