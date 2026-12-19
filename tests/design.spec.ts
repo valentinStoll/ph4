@@ -740,3 +740,48 @@ test.describe('M-10 FAQ tag above the question (phone)', () => {
     }
   });
 });
+
+// ---------- M-11: both sheets with the same head ----------
+
+test.describe('M-11 sheet heads', () => {
+  test('"Über pH4" has the size, leading and content gap of "Mehle"', async ({ page }) => {
+    await page.goto(HOME);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#mehle summary, .home-flour .home-fold summary').first().click();
+    const heads = await page.evaluate(() => {
+      const read = (heading: Element, content: Element) => {
+        const style = getComputedStyle(heading);
+        return {
+          size: style.fontSize,
+          leading:
+            Math.round((parseFloat(style.lineHeight) / parseFloat(style.fontSize)) * 100) / 100,
+          gap: Math.round(
+            content.getBoundingClientRect().top - heading.getBoundingClientRect().bottom,
+          ),
+        };
+      };
+      const fold = document.querySelector('.home-flour .home-fold')!;
+      const foldBody = fold.querySelector('.home-fold__body')!;
+      return {
+        flour: {
+          ...read(fold.querySelector('.home-fold__heading')!, foldBody),
+          // The fold's gap is the top padding of its body.
+          gap: parseFloat(getComputedStyle(foldBody).paddingTop),
+        },
+        about: read(
+          document.querySelector('.home-about__head h2')!,
+          document.querySelector('.home-about__text')!,
+        ),
+      };
+    });
+    const isMobile = page.viewportSize()!.width < 768;
+    if (isMobile) {
+      // Unchanged on the phone: both 34px; the photo follows the head.
+      expect(heads.about.size).toBe('34px');
+      expect(heads.flour.size).toBe('34px');
+      return;
+    }
+    expect(heads.about.size).toBe('72px');
+    expect(heads.about).toEqual(heads.flour);
+  });
+});

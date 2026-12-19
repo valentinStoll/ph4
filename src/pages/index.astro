@@ -373,6 +373,18 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     text-transform: uppercase;
   }
 
+  /* Design round M-11: "Über pH4" is the same sheet as "Mehle" (block 76),
+   * so its head has the same size, leading and gap to the content as
+   * .home-fold__heading (72px / 0.9 / 28px). Phones keep 34px (rules below). */
+  .home-about__head {
+    margin-bottom: var(--space-m);
+  }
+
+  .home-about__head :global(.home-recipes__heading) {
+    font-size: var(--fs-display-2xl);
+    line-height: 0.9;
+  }
+
   .home-recipes__count {
     white-space: nowrap;
   }
