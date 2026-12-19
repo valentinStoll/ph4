@@ -14,7 +14,7 @@ Started in parallel with build-in part 2, stopped on Valentin's request before a
 
 What exists:
 
-- Brief (Valentin, verbatim) and model assignment (agent 28 opus, all others fable): kept by the orchestrator; to be committed as docs/aesthetik/0-auftrag.md when the round restarts.
+- Brief (Valentin, verbatim) and model assignment (agent 28 opus, all others fable): docs/aesthetik/0-auftrag.md.
 - docs/koordination.md (2ab6576): rules for parallel agents, still valid.
 - Agent 21 (direction) was stopped while looking at the site: no document written, only screenshots in `.shots/aesthetik/21/` (git-ignored, state of b814071) and a snapshot build `.shots/aesthetik/stand-dist/`. Both are outdated for the restart.
 - No tag `sicherung-vor-aesthetik`, no branch `design/aesthetik` yet.
