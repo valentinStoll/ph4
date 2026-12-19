@@ -1,0 +1,182 @@
+---
+/**
+ * Work-step drawing 01 "Dehnen und Falten" (Valentin, 2026-12-19): one pull of
+ * a round in three frames. The bowl is cut (thin section, drawn black), the
+ * dough is the dot raster "Teig". In every frame the dough is ONE outline: the
+ * part that is pulled up grows out of the mass and is never a second piece.
+ * The quarter turn of the bowl is text under the frames, not a picture.
+ *
+ * Static inline SVG, no script. Frames have a fixed size (1px per unit), so
+ * lines stay 1px and 2px, the raster stays on its 6px grid and labels are
+ * 10px. They sit in a row and wrap; in a narrow column they stack.
+ * Line types: src/styles/drawing.css; the page renders <DrawingPatterns />.
+ *
+ * TODO(valentin): the words in the frames and the line under them are drafts.
+ */
+import '../../styles/drawing.css';
+import DraftTag from '../DraftTag.astro';
+
+const FRAME = { width: 160, height: 150 };
+/** The bowl is drawn with its foot on y = 119 and stands 8 lower, on the base line. */
+const BOWL_DROP = 8;
+/** Wall of the bowl in section: outer contour, back along the inner contour. */
+const BOWL_WALL =
+  'M19 64C21 98 40 119 58 119H102C120 119 139 98 141 64H137.5C135.5 96 118 115.5 102 115.5H58C42 115.5 24.5 96 22.5 64Z';
+/** Inside of the bowl, open to the top: the dough is clipped to it. */
+const BOWL_INSIDE = 'M22.5 -20V64C24.5 96 42 115.5 58 115.5H102C118 115.5 135.5 96 137.5 64V-20Z';
+
+/**
+ * A hand that pinches, fingers down, the grip at 0 0 (dough shows in the gap
+ * between thumb and fingers); the arm leaves upwards.
+ */
+const HAND =
+  'M-10 -150V-56C-10 -50 -15 -44 -15 -36C-15 -24 -12 -10 -9 0C-8 4 -3 4 -3 0C-3 -5 -3 -10 0 -14C2 -10 3 -5 3 -1C3 3 8 3 8 -1C9 -10 13 -18 13 -30C13 -40 10 -50 10 -56V-150';
+/** The finger behind the first one, and the ball of the thumb. */
+const HAND_DETAIL = 'M-11 -31C-10 -22 -8 -13 -6 -6M4 -17C6 -22 9 -25 12 -27';
+
+/** Small filled arrowhead with its tip at x y; direction in degrees (0 = right, 90 = down). */
+function arrowHead(x: number, y: number, direction: number) {
+  const angle = (direction * Math.PI) / 180;
+  const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+  const [backX, backY] = [x - 7 * cos, y - 7 * sin];
+  const corner = (side: number) =>
+    `${(backX - side * 2.5 * sin).toFixed(2)},${(backY + side * 2.5 * cos).toFixed(2)}`;
+  return `${x},${y} ${corner(1)} ${corner(-1)}`;
+}
+
+interface FrameDrawing {
+  /** Draft label under the frame. */
+  label: string;
+  /** Outline of the dough; everything outside the bowl is clipped away. */
+  dough: string;
+  /** Edge where the folded part lies on the dough. */
+  lap?: string;
+  /** Grip of the hand and its turn in degrees. */
+  hand: { x: number; y: number; turn: number };
+  arrow?: { line: string; head: string };
+}
+
+const FRAMES: FrameDrawing[] = [
+  {
+    label: 'rand greifen',
+    dough: 'M10 99C40 88 120 88 150 99V130H10Z',
+    hand: { x: 114, y: 98, turn: 14 },
+  },
+  {
+    label: 'hochziehen',
+    dough: 'M10 99C36 89 60 89 74 92C90 95 95 68 97 43H104C106 70 127 94 112 114V130H10Z',
+    hand: { x: 100.5, y: 42, turn: 25 },
+    arrow: { line: 'M74 80V52', head: arrowHead(74, 46, -90) },
+  },
+  {
+    label: 'über den teig legen',
+    dough:
+      'M10 101C22 97 31 97 37 95C39 87 47 83 58 82C80 80 104 81 118 87C128 91 131 101 123 112V130H10Z',
+    lap: 'M37 95C60 93 90 94 107 98C111 99 114 101 115 103',
+    hand: { x: 47, y: 84, turn: 40 },
+    arrow: { line: 'M127 76C125 58 110 51 94 54', head: arrowHead(88, 55.5, 166) },
+  },
+];
+
+const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
+---
+
+<figure class="step-graphic-01" data-step-graphic="01">
+  <div class="step-graphic-01__frames">
+    {frames.map((frame) => (
+      <svg
+        class="drawing step-graphic-01__frame"
+        width={FRAME.width}
+        height={FRAME.height}
+        viewBox={`0 0 ${FRAME.width} ${FRAME.height}`}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <clipPath id={`sg01-inside-${frame.number}`}>
+            <path d={BOWL_INSIDE} />
+          </clipPath>
+          <clipPath id={`sg01-frame-${frame.number}`}>
+            <rect x="0" y="0" width={FRAME.width} height={FRAME.height} />
+          </clipPath>
+        </defs>
+        <text class="drawing__label" x="0" y="9">
+          {frame.number}
+        </text>
+        <path class="drawing__thin" d={`M2 ${119.5 + BOWL_DROP}H158`} />
+        <g transform={`translate(0 ${BOWL_DROP})`}>
+          <g clip-path={`url(#sg01-inside-${frame.number})`}>
+            <path class="drawing__dots drawing__thin" stroke-linejoin="round" d={frame.dough} />
+            {frame.lap && <path class="drawing__thin" stroke-linecap="round" d={frame.lap} />}
+          </g>
+          <path class="step-graphic-01__section" d={BOWL_WALL} />
+          {frame.arrow && (
+            <>
+              <path class="drawing__thin" d={frame.arrow.line} />
+              <polygon class="step-graphic-01__arrowhead" points={frame.arrow.head} />
+            </>
+          )}
+        </g>
+        <g clip-path={`url(#sg01-frame-${frame.number})`}>
+          <g
+            transform={`translate(${frame.hand.x} ${frame.hand.y + BOWL_DROP}) rotate(${frame.hand.turn})`}
+          >
+            <path class="step-graphic-01__hand" stroke-linejoin="round" d={HAND} />
+            <path class="drawing__thin" stroke-linecap="round" d={HAND_DETAIL} />
+          </g>
+        </g>
+        <text class="drawing__label" x="0" y="145">
+          {frame.label}
+        </text>
+      </svg>
+    ))}
+  </div>
+  <p class="drawing-note step-graphic-01__note">
+    schüssel ¼ drehen, insgesamt 4×
+    <DraftTag />
+  </p>
+  <figcaption class="visually-hidden">
+    Dehnen und Falten in drei Bildern, die Schüssel im Schnitt: Den Teig am Rand greifen, hochziehen
+    und über den restlichen Teig legen. Danach die Schüssel um ein Viertel drehen, insgesamt
+    viermal.
+  </figcaption>
+</figure>
+
+<style>
+  /* In a work-plan phase cell the face is display: the drawing resets it. */
+  .step-graphic-01 {
+    margin: 0;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .step-graphic-01__frames {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* Fixed size, never fluid. */
+  .step-graphic-01__frame {
+    flex: none;
+    max-width: none;
+  }
+
+  /* Thin wall in section: drawn black. */
+  .step-graphic-01__section,
+  .step-graphic-01__arrowhead {
+    fill: var(--ink);
+    stroke: none;
+  }
+
+  /* The hand lies in front of the dough: paper, thin line. */
+  .step-graphic-01__hand {
+    fill: var(--paper);
+    stroke-width: 1px;
+  }
+
+  .step-graphic-01__note {
+    margin: 10px 0 0;
+  }
+</style>
