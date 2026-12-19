@@ -34,7 +34,7 @@ export const IDEAS_A: IdeaEntry[] = [
       {
         id: 'a',
         label: 'Linien fahren 8 px auseinander, der blaue Wischer startet aus der Zeile',
-        built: false,
+        built: true,
       },
       {
         id: 'b',

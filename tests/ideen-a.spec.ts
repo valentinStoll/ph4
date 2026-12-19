@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
-import { settleAnimations } from './helpers';
+import { settleAnimations, waitForScrollEnd } from './helpers';
 import { ideasTest } from './ideen-fixtures';
 import { PROJECT_ROOT, basePath } from '../scripts/serve-dist.mjs';
 import { IDEAS_A } from '../src/ideas/registry-a';
@@ -366,6 +366,7 @@ ideasTest.describe('I-01 pH-Skala als Horizont', () => {
     ideasTest(
       `${version}: 15 ticks, numbers 0, 7 and 14, one blue tick at 4, hidden from the accessibility tree`,
       async ({ page }) => {
+        ideasTest.skip(!isBuilt(1, version), 'not built yet');
         await openHome(page, version);
         const scale = page.locator('.ph-scale');
         await expect(scale).toBeVisible();
@@ -407,6 +408,7 @@ ideasTest.describe('I-01 pH-Skala als Horizont', () => {
   ideasTest(
     'b: the axis spans the column, wordmark and loaf stand on it, 4 is under the stem',
     async ({ page }, testInfo) => {
+      ideasTest.skip(!isBuilt(1, 'b'), 'not built yet');
       await openHome(page, 'b');
       const state = await geometry(page);
       expect(Math.abs(state.axis.left - state.row.left)).toBeLessThan(1);
@@ -438,6 +440,7 @@ ideasTest.describe('I-01 pH-Skala als Horizont', () => {
   ideasTest(
     'c: the loaf note moves under the lead, the scale draws itself once',
     async ({ page }, testInfo) => {
+      ideasTest.skip(!isBuilt(1, 'c'), 'not built yet');
       await page.goto(`${HOME}?idee=1c`);
       const scale = page.locator('.ph-scale');
       if (!isReduced(testInfo.project.name)) {
@@ -474,4 +477,189 @@ ideasTest.describe('I-01 pH-Skala als Horizont', () => {
       await expect(page.locator('.ph-scale')).toHaveCSS('opacity', '1');
     },
   );
+});
+
+ideasTest.describe('I-02 Die Zeile geht auf', () => {
+  const ROW = '.recipe-list__item:nth-child(3) .recipe-row';
+  const RECIPE = /\/rezepte\/br-03-roggenmischbrot\/$/;
+
+  interface Trace {
+    rules: number;
+    ruleShift: number[];
+    wipeSeen: boolean;
+    ownWipeSeen: boolean;
+    runs: string[];
+  }
+
+  /** Records, frame by frame, what the page change shows; survives the client-side swap. */
+  async function openListAndRecord(page: Page, query: string) {
+    await page.goto(`${HOME}${query}`);
+    await page.evaluate(() => document.fonts.ready);
+    await page
+      .locator(ROW)
+      .evaluate((row) => row.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await waitForScrollEnd(page);
+    await page.evaluate(() => {
+      const trace = { rules: 0, ruleShift: [0, 0], wipeSeen: false, ownWipeSeen: false, runs: [] };
+      const state = window as unknown as { __trace: Trace; __marker: number };
+      state.__trace = trace as Trace;
+      state.__marker = 1;
+      const tick = () => {
+        const rules = [...document.querySelectorAll('.idea2-rule')];
+        trace.rules = Math.max(trace.rules, rules.length);
+        rules.forEach((rule, index) => {
+          const y = new DOMMatrixReadOnly(getComputedStyle(rule).transform).f;
+          if (Math.abs(y) > Math.abs(trace.ruleShift[index])) trace.ruleShift[index] = y;
+        });
+        document.querySelectorAll('.page-wipe').forEach((panel) => {
+          if (getComputedStyle(panel).visibility !== 'visible') return;
+          if (panel.classList.contains('idea2-wipe')) trace.ownWipeSeen = true;
+          else trace.wipeSeen = true;
+        });
+        const run = document.documentElement.getAttribute('data-idea2');
+        if (run && !(trace.runs as string[]).includes(run)) (trace.runs as string[]).push(run);
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  const trace = (page: Page) =>
+    page.evaluate(() => (window as unknown as { __trace: Trace }).__trace);
+  const sameDocument = (page: Page) =>
+    page.evaluate(() => (window as unknown as { __marker?: number }).__marker === 1);
+  /** The page change is over: nothing of it is left on the page. */
+  async function expectClean(page: Page) {
+    await expect(page.locator('.idea2-rule')).toHaveCount(0);
+    await expect(page.locator('html')).not.toHaveAttribute('data-idea2');
+    await expect(page.locator('html')).not.toHaveClass(/wipe-hold/);
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            [...document.querySelectorAll('.page-wipe')].filter(
+              (panel) => getComputedStyle(panel).visibility === 'visible',
+            ).length,
+        ),
+      )
+      .toBe(0);
+  }
+
+  ideasTest(
+    'off by default: a row click is the blue wipe, no rule moves',
+    async ({ page }, testInfo) => {
+      ideasTest.skip(isReduced(testInfo.project.name));
+      await openListAndRecord(page, '');
+      await page.locator(ROW).click();
+      await page.waitForURL(RECIPE);
+      await expectClean(page);
+      const seen = await trace(page);
+      expect(seen.rules).toBe(0);
+      expect(seen.wipeSeen).toBe(true);
+      expect(seen.ownWipeSeen).toBe(false);
+    },
+  );
+
+  ideasTest(
+    'a: the two rules part by 8px, then the blue starts from the row',
+    async ({ page }, testInfo) => {
+      ideasTest.skip(!isBuilt(2, 'a') || isReduced(testInfo.project.name));
+      await openListAndRecord(page, '?idee=2a');
+      await page.locator(ROW).click();
+      await page.waitForURL(RECIPE);
+      await expectClean(page);
+      expect(await sameDocument(page)).toBe(true);
+      const seen = await trace(page);
+      expect(seen.rules).toBe(2);
+      expect(seen.ruleShift).toEqual([-8, 8]);
+      expect(seen.ownWipeSeen).toBe(true);
+      expect(seen.wipeSeen).toBe(false);
+      await expect(page.locator('h1')).toBeVisible();
+    },
+  );
+
+  ideasTest('a: every other page change keeps the blue wipe', async ({ page }, testInfo) => {
+    ideasTest.skip(!isBuilt(2, 'a') || isReduced(testInfo.project.name));
+    await openListAndRecord(page, '?idee=2a');
+    await page.locator('.home-starter__button').click();
+    await page.waitForURL(/\/starter\/$/);
+    await expectClean(page);
+    const seen = await trace(page);
+    expect(seen.rules).toBe(0);
+    expect(seen.wipeSeen).toBe(true);
+    expect(seen.ownWipeSeen).toBe(false);
+  });
+
+  ideasTest(
+    'b: the row opens without blue, the name travels, back closes on the same row',
+    async ({ page }, testInfo) => {
+      ideasTest.skip(!isBuilt(2, 'b') || isReduced(testInfo.project.name));
+      await openListAndRecord(page, '?idee=2b');
+      const scrollBefore = await page.evaluate(() => window.scrollY);
+      const viewport = page.viewportSize()!;
+      const rowBox = (await page.locator(ROW).locator('xpath=..').boundingBox())!;
+      await page.locator(ROW).click();
+      await page.waitForURL(RECIPE);
+      await expectClean(page);
+      expect(await sameDocument(page)).toBe(true);
+      let seen = await trace(page);
+      expect(seen.rules).toBe(2);
+      // The rules travel to the upper and the lower edge of the screen (phones:
+      // the row may have unfolded its photo since it was measured).
+      expect(seen.ruleShift[0]).toBeLessThanOrEqual(-rowBox.y);
+      const toLowerEdge = viewport.height - rowBox.y - rowBox.height - 4;
+      expect(seen.ruleShift[1]).toBeGreaterThanOrEqual(
+        isMobile(testInfo.project.name) ? 1 : toLowerEdge,
+      );
+      expect(seen.wipeSeen || seen.ownWipeSeen).toBe(false);
+      expect(seen.runs).toEqual(['open']);
+      // The title is the element that travelled: it does not sweep in again.
+      await expect(page.locator('.page-hero__name')).toHaveAttribute('data-reveal-done', '');
+      await expect(page.locator('.page-hero__name')).toBeVisible();
+
+      await page.goBack();
+      await page.waitForURL((url) => url.pathname === HOME);
+      await expect.poll(async () => (await trace(page)).runs).toEqual(['open', 'close']);
+      await expectClean(page);
+      seen = await trace(page);
+      expect(seen.wipeSeen || seen.ownWipeSeen).toBe(false);
+      // The list stands on the row one left, and nothing of the opening is left on it.
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(scrollBefore);
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () =>
+              document.querySelectorAll(
+                '[style*="translateY"], [style*="view-transition-name"], [style*="transparent"], .idea2-chosen, .idea2-still, .idea2-rule',
+              ).length,
+          ),
+        )
+        .toBe(0);
+    },
+  );
+
+  ideasTest('b: other page changes keep the blue wipe', async ({ page }, testInfo) => {
+    ideasTest.skip(!isBuilt(2, 'b') || isReduced(testInfo.project.name));
+    await openListAndRecord(page, '?idee=2b');
+    await page.locator('.home-starter__button').click();
+    await page.waitForURL(/\/starter\/$/);
+    await expectClean(page);
+    const seen = await trace(page);
+    expect(seen.rules).toBe(0);
+    expect(seen.wipeSeen).toBe(true);
+    expect(seen.runs).toEqual([]);
+  });
+
+  for (const version of ['a', 'b']) {
+    ideasTest(`${version}: reduced motion changes the page at once`, async ({ page }, testInfo) => {
+      ideasTest.skip(!isBuilt(2, version) || !isReduced(testInfo.project.name));
+      await openListAndRecord(page, `?idee=2${version}`);
+      await page.locator(ROW).click();
+      await page.waitForURL(RECIPE);
+      await expectClean(page);
+      const seen = await trace(page);
+      expect(seen).toMatchObject({ rules: 0, wipeSeen: false, ownWipeSeen: false, runs: [] });
+      await expect(page.locator('.page-hero__name')).toBeVisible();
+    });
+  }
 });

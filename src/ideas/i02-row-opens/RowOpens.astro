@@ -1,0 +1,120 @@
+---
+/**
+ * I-02 "Die Zeile geht auf" (docs/ideen/17-auswahl.md): on the way from the
+ * recipe list of the home page to a recipe page, the two rules of the chosen
+ * row move apart: the score that opens in the oven, as a page change. Every
+ * other page change keeps the blue wipe. Carrier without markup, rendered by
+ * BaseLayout (the CSS of the view transition is needed on the page one
+ * arrives on, too). Logic: ./rowOpens.ts.
+ *
+ * - a: the wipe stays. First the two rules of the row move 8px apart (0.2s,
+ *   `--ease`), then the blue grows out of the row (0.35s) and leaves as the
+ *   wipe always does (0.5s).
+ * - b: no blue. 0 to 0.35s the rules travel to the upper and lower edge and
+ *   everything above and below goes out with them; the name stays. 0.35 to
+ *   0.7s name and code travel to their place in the recipe head (shared
+ *   elements of the view transition; the names are given by CSS here, the
+ *   recipe page is not touched). 0.7 to 1.05s the rest of the recipe page
+ *   sweeps in. Back runs backwards and the list stands on the row one left.
+ *
+ * Browsers without the View Transitions API and reduced motion: as today.
+ */
+---
+
+<script>
+  import './rowOpens';
+</script>
+
+<style is:global>
+  /* The two rules of the chosen row, lifted off the list while they move. */
+  .idea2-rule {
+    position: fixed;
+    z-index: 60;
+    background: var(--ink);
+    pointer-events: none;
+  }
+
+  /* While the row opens it is no longer "hovered": ink, no corners, no blue,
+     no preview photo beside the name (b). Phones keep the photo they show. */
+  html[data-idee-2='b'] .recipe-list .recipe-row.idea2-chosen .recipe-row__name {
+    color: var(--ink);
+    transition: none;
+  }
+
+  html[data-idee-2='b'] .recipe-list .recipe-row.idea2-chosen .recipe-row__name::after {
+    opacity: 0;
+  }
+
+  @media (min-width: 768px) and (not (pointer: coarse)),
+    (min-width: 768px) and (min-height: 501px) {
+    html[data-idee-2='b'] .recipe-list .recipe-row.idea2-chosen .recipe-row__photo {
+      opacity: 0;
+    }
+  }
+
+  /* Way back on phones: the row's photo stands at once while the list is measured. */
+  .recipe-list.idea2-still .recipe-row__photo {
+    transition: none;
+  }
+
+  /* b: name and code of the recipe head are the partners of the row's name and code. */
+  html[data-idea2] .page-hero__name {
+    view-transition-name: idea2-name;
+  }
+
+  html[data-idea2] .page-hero__code {
+    view-transition-name: idea2-code;
+  }
+
+  html[data-idea2]::view-transition-group(idea2-name),
+  html[data-idea2]::view-transition-group(idea2-code) {
+    animation-duration: var(--dur-half);
+    animation-timing-function: var(--ease-sweep);
+  }
+
+  /* No zoom: both pictures of the name keep their own size and only cross-fade
+     while the group travels. */
+  html[data-idea2]::view-transition-old(idea2-name),
+  html[data-idea2]::view-transition-new(idea2-name),
+  html[data-idea2]::view-transition-old(idea2-code),
+  html[data-idea2]::view-transition-new(idea2-code) {
+    inline-size: auto;
+    block-size: auto;
+  }
+
+  /* Opening: the emptied list stays below, name and code travel, then the
+     rest of the recipe page sweeps in from the left. */
+  html[data-idea2='open']::view-transition-new(root) {
+    animation: idea2-sweep-in var(--dur-half) var(--ease-sweep) var(--dur-half) both;
+  }
+
+  /* Closing: the recipe page sweeps out, then name and code travel back
+     into the row; the open list waits below. */
+  html[data-idea2='close']::view-transition-old(root) {
+    z-index: 1;
+    animation: idea2-sweep-out var(--dur-half) var(--ease-sweep) both;
+  }
+
+  html[data-idea2='close']::view-transition-group(idea2-name),
+  html[data-idea2='close']::view-transition-group(idea2-code) {
+    animation-delay: var(--dur-half);
+  }
+
+  @keyframes idea2-sweep-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes idea2-sweep-out {
+    from {
+      clip-path: inset(0 0 0 0);
+    }
+    to {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+</style>

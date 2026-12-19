@@ -17,6 +17,7 @@ import Footer from '../components/Footer.astro';
 import MorphNav from '../components/MorphNav.astro';
 import IdeasPanel from '../ideas/IdeasPanel.astro';
 import IdeasRuntime from '../ideas/IdeasRuntime.astro';
+import RowOpens from '../ideas/i02-row-opens/RowOpens.astro';
 import { DEFAULT_OG_IMAGE, SITE_NAME, THEME_COLOR } from '../config';
 import { IDEAS_ENABLED } from '../lib/ideas';
 import { absoluteUrl, withBase } from '../lib/url';
@@ -128,6 +129,7 @@ const ogImageUrl = siteIsReal ? absoluteUrl(ogImage, Astro.site) : withBase(ogIm
     </main>
     <Footer />
     {IDEAS_ENABLED && <IdeasPanel />}
+    {IDEAS_ENABLED && <RowOpens />}
   </body>
 </html>
 

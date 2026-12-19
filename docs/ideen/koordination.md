@@ -81,3 +81,4 @@ Die Technik steht im Commit `feat(ideen-infra)`. Abweichungen von der Planung ob
 | `.gitignore`, `.prettierignore`, `tsconfig.json` | 18 | `dist-ideen/` ausgenommen | ideen-infra |
 | `src/layouts/BaseLayout.astro` | 18 | zwei Zeilen `{IDEAS_ENABLED && …}`: Laufzeit-Skript im Kopf, Bedienfeld am Ende | ideen-infra |
 | `src/ideas/registry-b.ts` | 18 | angelegt mit I-08 bis I-14, alle Fassungen offen; gehört ab jetzt Agent 19 | ideen-infra |
+| `src/layouts/BaseLayout.astro` | 18 | eine Zeile `{IDEAS_ENABLED && <RowOpens />}` nach dem Bedienfeld (I-02, der Seitenwechsel gilt für jede Seite) | ideen-I-02a |
