@@ -27,6 +27,7 @@ import { IDEAS_ENABLED } from '../lib/ideas';
 import BakersScale from '../ideas/i10-bakers-percent/BakersScale.astro';
 import BakersLine from '../ideas/i10-bakers-percent/BakersLine.astro';
 import BakersHead from '../ideas/i10-bakers-percent/BakersHead.astro';
+import FeedRange from '../ideas/i14-jar-scale/FeedRange.astro';
 
 interface FeedRow {
   /** Row name, e.g. "Verhältnis". */
@@ -111,6 +112,7 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
               {feed.columns.filter(Boolean).map((column) => (
                 <th scope="col">{column}</th>
               ))}
+              {IDEAS_ENABLED && <FeedRange part="head" rows={feed.rows} />}
             </tr>
           </thead>
         )}
@@ -126,10 +128,12 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
                   {row.extraTodo && <span class="parts-list__todo">{row.extraTodo}</span>}
                 </td>
               )}
+              {IDEAS_ENABLED && <FeedRange part="cell" rows={feed.rows} row={row} />}
             </tr>
           ))}
         </tbody>
       </table>
+      {IDEAS_ENABLED && <FeedRange part="block" rows={feed.rows} />}
       {feed.note && (
         <p class="parts-list__foot" data-feed-note>
           {feed.note}

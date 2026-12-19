@@ -1,0 +1,199 @@
+---
+/**
+ * I-14 "Glas am Maßstab", lower part (all versions): the Merkhilfe gets a
+ * column with one range bar per row on a shared axis from 0 to 16 h, hatch
+ * "starter". A window is a stretch with two ends: "10–16 h" is longer and
+ * lies further right than "3–6 h". The numbers stay beside the bars; the
+ * bars are decorative (aria-hidden).
+ *
+ * Three parts, placed by PartsList (feed mode): the column head with the
+ * axis, one cell per row, and a block under the table that carries the
+ * placeholder line and, on the phone (no room for a column), the bars.
+ * Only rows whose third value is a range of hours ("3–6 h") get a bar; a
+ * table without such rows (Fütterung) renders nothing.
+ */
+import '../drawing.css';
+
+interface Row {
+  value: string;
+  extra?: string;
+}
+
+interface Props {
+  part: 'head' | 'cell' | 'block';
+  rows: Row[];
+  /** The row of a cell. */
+  row?: Row;
+}
+
+const AXIS_HOURS = 16;
+const AXIS_TICKS = [0, 4, 8, 12, 16];
+const rangeOf = (row: Row | undefined) => {
+  const match = /^(\d+)–(\d+) h$/.exec(row?.extra ?? '');
+  return match ? { from: Number(match[1]), to: Number(match[2]) } : null;
+};
+const { part, rows, row } = Astro.props;
+const ranges = rows.map(rangeOf);
+const hasRanges = ranges.some(Boolean);
+if (ranges.some((range) => range && range.to > AXIS_HOURS)) {
+  throw new Error(`I-14: a window of the Merkhilfe ends after ${AXIS_HOURS} h`);
+}
+const range = rangeOf(row);
+const barStyle = (window: { from: number; to: number }) =>
+  `--from: ${window.from}; --to: ${window.to}; --axis-hours: ${AXIS_HOURS}`;
+---
+
+{hasRanges && part === 'head' && (
+  <th class="feed-range feed-range--head" aria-hidden="true">
+    <span class="feed-range__axis">
+      {AXIS_TICKS.map((hour) => (
+        <span class="feed-range__tick" style={`--at: ${hour}; --axis-hours: ${AXIS_HOURS}`}>
+          {hour === AXIS_HOURS ? `${hour} h` : hour}
+        </span>
+      ))}
+    </span>
+  </th>
+)}
+{hasRanges && part === 'cell' && (
+  <td class="feed-range" aria-hidden="true">
+    {range && <span class="feed-range__bar" data-feed-range style={barStyle(range)} />}
+  </td>
+)}
+{hasRanges && part === 'block' && (
+  <div class="feed-range-block" aria-hidden="true">
+    <div class="feed-range-block__rows">
+      <span class="feed-range__axis">
+        {AXIS_TICKS.map((hour) => (
+          <span class="feed-range__tick" style={`--at: ${hour}; --axis-hours: ${AXIS_HOURS}`}>
+            {hour === AXIS_HOURS ? `${hour} h` : hour}
+          </span>
+        ))}
+      </span>
+      {rows.map((entry, index) => {
+        const window = ranges[index];
+        return (
+          window && (
+            <span class="feed-range-block__row">
+              <span class="feed-range-block__label">{entry.value}</span>
+              <span class="feed-range__bar" data-feed-range style={barStyle(window)} />
+            </span>
+          )
+        );
+      })}
+    </div>
+    <span class="drawing-note">platzhalter: achse 0–16 h</span>
+  </div>
+)}
+
+<style is:global>
+  .feed-range,
+  .feed-range-block {
+    display: none;
+  }
+
+  html[data-idee-14] .starter-page .feed-range {
+    display: table-cell;
+    width: 34%;
+    padding-inline: 12px 22px;
+    vertical-align: middle;
+  }
+
+  /* The rules of the rows run on under the bars (the table's own cells are scoped). */
+  html[data-idee-14] .starter-page td.feed-range {
+    border-top: var(--rule-thin) solid rgba(17, 17, 17, 0.25);
+  }
+
+  html[data-idee-14] .starter-page .feed-range--head {
+    padding-block: 0 4px;
+    vertical-align: bottom;
+  }
+
+  /* The axis: a 1px line with five ticks; the numbers stand above their ticks. */
+  html[data-idee-14] .feed-range__axis {
+    position: relative;
+    display: block;
+    height: 16px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  html[data-idee-14] .feed-range__tick {
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--at) / var(--axis-hours) * 100%);
+    height: 16px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  html[data-idee-14] .feed-range__tick::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    height: 4px;
+    margin-left: -0.5px;
+    background: var(--ink);
+  }
+
+  /* A window: hatch "starter" between two bounds. */
+  html[data-idee-14] .feed-range__bar {
+    display: block;
+    width: calc((var(--to) - var(--from)) / var(--axis-hours) * 100%);
+    height: 12px;
+    margin-left: calc(var(--from) / var(--axis-hours) * 100%);
+    box-sizing: border-box;
+    border: 1px solid var(--ink);
+    background: repeating-linear-gradient(135deg, rgba(17, 17, 17, 0.55) 0 1px, #fff 1px 7px);
+  }
+
+  html[data-idee-14] .starter-page .feed-range-block {
+    display: block;
+    padding: 6px 12px 0;
+  }
+
+  html[data-idee-14] .feed-range-block__rows {
+    display: none;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    /* Phone: no room for a column. The bars stand under the table, each with
+     * the feeding of its row. */
+    html[data-idee-14] .starter-page .feed-range {
+      display: none;
+    }
+
+    html[data-idee-14] .starter-page .feed-range-block {
+      padding: 12px 8px 0;
+    }
+
+    html[data-idee-14] .feed-range-block__rows {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 8px 12px;
+      align-items: center;
+      margin: 0 14px 8px 0;
+    }
+
+    html[data-idee-14] .feed-range-block__rows > .feed-range__axis {
+      grid-column: 2;
+    }
+
+    html[data-idee-14] .feed-range-block__row {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+      align-items: center;
+    }
+
+    html[data-idee-14] .feed-range-block__label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1;
+    }
+  }
+</style>

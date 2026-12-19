@@ -1328,3 +1328,316 @@ ideasTest.describe('I-13 Schnitt und Pegel am Arbeitsplan', () => {
     });
   });
 });
+
+ideasTest.describe('I-14 Glas am Maßstab', () => {
+  ideasTest.beforeEach(() => ideasTest.skip(!isBuilt(14, 'a'), 'I-14 a is not built yet'));
+
+  const STARTER = `${HOME}starter/`;
+  const jar = (page: Page) => page.locator('.starter-page__jar');
+  /**
+   * Where the ink of the jar's two marks lies (page y), from the font itself:
+   * the row of the mark, the baseline of the line and the ink of "=".
+   */
+  const markCentres = (page: Page) =>
+    jar(page).evaluate((root) => {
+      const art = root.querySelector<HTMLElement>('[data-starter-jar-art]')!;
+      const style = getComputedStyle(art);
+      const size = parseFloat(style.fontSize);
+      const context = document.createElement('canvas').getContext('2d')!;
+      context.font = `100px ${style.fontFamily}`;
+      const sign = context.measureText('=');
+      const lineHeight = 1.1;
+      const ascent = sign.fontBoundingBoxAscent / 100;
+      const descent = sign.fontBoundingBoxDescent / 100;
+      const baseline = (lineHeight - (ascent + descent)) / 2 + ascent;
+      const ink = baseline - (sign.actualBoundingBoxAscent - sign.actualBoundingBoxDescent) / 200;
+      return [...root.querySelectorAll<HTMLElement>('.starter-jar__scale-mark')].map(
+        (mark) => mark.getBoundingClientRect().top + window.scrollY + ink * size,
+      );
+    });
+  const centreY = (page: Page, selector: string) =>
+    page.locator(selector).evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      return box.top + window.scrollY + box.height / 2;
+    });
+  /** The stage rows as they lie on the page. */
+  const stageBoxes = (page: Page) =>
+    jar(page)
+      .locator('.starter-jar__stage, .starter-jar__stage-note--side, .starter-jar__art')
+      .evaluateAll((elements) =>
+        elements.map((element) => {
+          const box = element.getBoundingClientRect();
+          return [box.left, box.top + window.scrollY, box.width, box.height].map(
+            (value) => Math.round(value * 100) / 100,
+          );
+        }),
+      );
+  /** The range bars of the Merkhilfe that are on screen, as shares of their axis. */
+  const rangeBars = (page: Page) =>
+    page.locator('.starter-work__guide').evaluate((guide) => {
+      const shown = <T extends Element>(elements: T[]) =>
+        elements.filter((element) => element.getClientRects().length > 0);
+      const axis = shown([...guide.querySelectorAll('.feed-range__axis')])[0];
+      const axisBox = axis.getBoundingClientRect();
+      return {
+        bars: shown([...guide.querySelectorAll<HTMLElement>('[data-feed-range]')]).map((bar) => {
+          const box = bar.getBoundingClientRect();
+          return {
+            from: Math.round(((box.left - axisBox.left) / axisBox.width) * 160) / 10,
+            to: Math.round(((box.right - axisBox.left) / axisBox.width) * 160) / 10,
+            border: getComputedStyle(bar).borderTopColor,
+            hatch: getComputedStyle(bar).backgroundImage.includes('repeating-linear-gradient'),
+          };
+        }),
+        ticks: shown([...axis.querySelectorAll('.feed-range__tick')]).map((tick) =>
+          (tick.textContent ?? '').replace(/\s+/g, ' ').trim(),
+        ),
+        peaks: [...guide.querySelectorAll('.parts-list__extra')].map((cell) =>
+          (cell.textContent ?? '').replace(/\s+/g, ' ').trim(),
+        ),
+        note: shown([...guide.querySelectorAll('.drawing-note')]).map((note) => note.textContent),
+        overflow: guide.scrollWidth - guide.clientWidth,
+      };
+    });
+
+  ideasTest('off by default: jar, rows and Merkhilfe as today', async ({ page }) => {
+    await openPage(page, STARTER);
+    await expect(page.locator('.jar-scale').first()).toBeHidden();
+    expect(
+      await jar(page)
+        .locator('.starter-jar__stage')
+        .nth(1)
+        .evaluate((row) => getComputedStyle(row, '::after').content),
+    ).toBe('none');
+    await expect(page.locator('.feed-range, .feed-range-block').first()).toBeHidden();
+    await expect(jar(page).locator('.starter-jar__label').first()).toBeVisible();
+  });
+
+  ideasTest(
+    'a: the marks run on as lines, the row gets its tolerance bar',
+    async ({ page }, testInfo) => {
+      const mobile = isMobile(testInfo.project.name);
+      await openPage(page, STARTER);
+      const plain = await stageBoxes(page);
+      await openPage(page, `${STARTER}?idee=14a`);
+      // Nothing of the page moves.
+      expect(await stageBoxes(page)).toEqual(plain);
+      // The lines lie on the ink of the marks "start" and "×2", to the pixel.
+      const [start, double] = await markCentres(page);
+      expect(
+        Math.abs((await centreY(page, '.starter-page__jar .jar-scale__line--start')) - start),
+      ).toBeLessThanOrEqual(0.5);
+      expect(
+        Math.abs((await centreY(page, '.starter-page__jar .jar-scale__line--double')) - double),
+      ).toBeLessThanOrEqual(0.5);
+      const line = jar(page).locator('.jar-scale__line--double');
+      expect((await line.boundingBox())!.height).toBe(1);
+      expect(await line.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe(
+        'rgb(17, 17, 17)',
+      );
+      if (!mobile) {
+        // They end just before the rows.
+        const rows = (await jar(page).locator('.starter-jar__stages').boundingBox())!;
+        const lineBox = (await line.boundingBox())!;
+        expect(rows.x - (lineBox.x + lineBox.width)).toBeCloseTo(16, 1);
+      }
+      await expect(jar(page).locator('[data-jar-sheet]')).toBeHidden();
+      // The tolerance bar of "3–6 h": from 3 to 6 on a length of 10px per hour, ink, inside its row.
+      const bar = await jar(page)
+        .locator('.starter-jar__stage')
+        .nth(1)
+        .evaluate((row) => {
+          const style = getComputedStyle(row, '::after');
+          return [style.left, style.width, style.bottom, style.borderLeftColor];
+        });
+      expect(bar).toEqual(['30px', '30px', '4px', 'rgb(17, 17, 17)']);
+      // The jar keeps running as it does (Q-04 is not touched).
+      if (!isReduced(testInfo.project.name))
+        await expect(jar(page)).toHaveAttribute('data-running', 'true');
+    },
+  );
+
+  ideasTest('a: the Merkhilfe shows its three windows on one axis', async ({ page }, testInfo) => {
+    await openPage(page, `${STARTER}?idee=14a`);
+    const guide = await rangeBars(page);
+    // Valentin's numbers stay beside the bars.
+    expect(guide.peaks).toEqual(['3–6 h', '8–12 h', '10–16 h']);
+    expect(guide.bars.map((bar) => [bar.from, bar.to])).toEqual([
+      [3, 6],
+      [8, 12],
+      [10, 16],
+    ]);
+    expect(guide.bars.every((bar) => bar.hatch && bar.border === 'rgb(17, 17, 17)')).toBe(true);
+    expect(guide.ticks).toEqual(['0', '4', '8', '12', '16 h']);
+    expect(guide.note).toEqual(['platzhalter: achse 0–16 h']);
+    expect(guide.overflow).toBeLessThanOrEqual(0);
+    // Laptop: a column of the table; phone: a block under it, each bar with its feeding.
+    const column = page.locator('.starter-work__guide td.feed-range').first();
+    const labels = page.locator('.starter-work__guide .feed-range-block__label');
+    if (isMobile(testInfo.project.name)) {
+      await expect(column).toBeHidden();
+      await expect(labels).toHaveText(['1:1:1', '1:3:3', '1:5:5']);
+    } else {
+      await expect(column).toBeVisible();
+      await expect(labels.first()).toBeHidden();
+    }
+    // The feeding list above has no windows and stays as it is.
+    await expect(page.locator('.starter-aside .feed-range')).toHaveCount(0);
+  });
+
+  ideasTest('a: the home page keeps its jar', async ({ page }) => {
+    await openPage(page, `${HOME}?idee=14a`);
+    await expect(page.locator('.jar-scale')).toHaveCount(0);
+  });
+
+  ideasTest.describe('b', () => {
+    ideasTest.beforeEach(() => ideasTest.skip(!isBuilt(14, 'b'), 'I-14 b is not built yet'));
+
+    const sheet = (page: Page) => jar(page).locator('[data-jar-sheet]');
+
+    ideasTest(
+      'b: the sheet takes the place of the rows, the lines meet',
+      async ({ page }, testInfo) => {
+        const mobile = isMobile(testInfo.project.name);
+        await openPage(page, STARTER);
+        const plainNote = await jar(page).locator('.starter-jar__stage-note--side').boundingBox();
+        await openPage(page, `${STARTER}?idee=14b`);
+        await expect(sheet(page)).toBeVisible();
+        const box = (await sheet(page).boundingBox())!;
+        const art = (await jar(page).locator('.starter-jar__art').boundingBox())!;
+        const startLevel = await centreY(page, '.starter-page__jar .jar-sheet__level--start');
+        const doubleLevel = await centreY(page, '.starter-page__jar .jar-sheet__level--double');
+        if (mobile) {
+          // Under the jar, as wide as the column, with its own two marks.
+          expect(box.y).toBeGreaterThanOrEqual(art.y + art.height);
+          expect(box.x + box.width).toBeLessThanOrEqual(390);
+          await expect(sheet(page).locator('.jar-sheet__mark')).toHaveText(['×2', 'start']);
+          await expect(sheet(page).locator('.jar-sheet__mark').first()).toBeVisible();
+          expect(startLevel - doubleLevel).toBe(120);
+        } else {
+          // About 420 × 330, right of the jar; it ends with the jar.
+          expect(box.width).toBe(420);
+          expect(box.height).toBeGreaterThan(300);
+          expect(box.height).toBeLessThan(335);
+          expect(Math.abs(box.y + box.height - (art.y + art.height))).toBeLessThanOrEqual(1);
+          // The moment of the idea: mark, line and paper line lie on one pixel row.
+          const [start, double] = await markCentres(page);
+          expect(Math.abs(startLevel - start)).toBeLessThanOrEqual(0.5);
+          expect(Math.abs(doubleLevel - double)).toBeLessThanOrEqual(0.5);
+          const lineY = await centreY(page, '.starter-page__jar .jar-scale__line--start');
+          // One layout unit (1/64 px) of rounding at most.
+          expect(Math.abs(lineY - startLevel)).toBeLessThanOrEqual(0.1);
+          const line = (await jar(page).locator('.jar-scale__line--start').boundingBox())!;
+          expect(Math.abs(line.x + line.width - box.x)).toBeLessThanOrEqual(0.5);
+          // The pencil note stays where it is.
+          expect(await jar(page).locator('.starter-jar__stage-note--side').boundingBox()).toEqual(
+            plainNote,
+          );
+        }
+        // The three texts and times stand in the sheet, word for word.
+        await expect(sheet(page).locator('.jar-sheet__text')).toHaveText([
+          /verdoppelt, jetzt backen\s*3–6\sh/,
+          /0\sh/,
+          'danach',
+          'gefüttert',
+          'fällt wieder zusammen',
+        ]);
+        await expect(sheet(page).locator('.drawing-note')).toHaveText('platzhalter: schema');
+        // One blue: the measure of the window, from 3 h to 6 h of an 8 h axis.
+        const look = await sheet(page).evaluate((element) => {
+          const plot = element.querySelector('.jar-sheet__plot')!.getBoundingClientRect();
+          const measure = element.querySelector<HTMLElement>('[data-jar-measure]')!;
+          const measureBox = measure.getBoundingClientRect();
+          const blue = [...element.querySelectorAll<HTMLElement>('*')].filter((part) => {
+            const style = getComputedStyle(part);
+            return [
+              style.color,
+              style.backgroundColor,
+              style.borderLeftColor,
+              style.stroke,
+            ].includes('rgb(26, 53, 196)');
+          });
+          return {
+            blue: blue.map((part) => part.className),
+            from: Math.round(((measureBox.left - plot.left) / plot.width) * 80) / 10,
+            to: Math.round(((measureBox.right - plot.left) / plot.width) * 80) / 10,
+            dashed: getComputedStyle(element.querySelector('.drawing__hidden')!).strokeDasharray,
+            strokeShown: getComputedStyle(element.querySelector('[data-jar-stroke]')!).display,
+          };
+        });
+        expect(look.blue).toEqual(['jar-sheet__measure']);
+        expect([look.from, look.to]).toEqual([3, 6]);
+        expect(look.dashed).not.toBe('none');
+        expect(look.strokeShown).toBe('none');
+        // The rows are not shown but still read out.
+        const label = jar(page).locator('.starter-jar__label').nth(1);
+        await expect(label).toHaveText('verdoppelt, jetzt backen');
+        expect(
+          await label.evaluate((element) => {
+            const style = getComputedStyle(element);
+            return style.opacity === '0' || style.clipPath !== 'none';
+          }),
+        ).toBe(true);
+        expect(await label.evaluate((element) => getComputedStyle(element).visibility)).toBe(
+          'visible',
+        );
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(overflow).toBeLessThanOrEqual(0);
+      },
+    );
+
+    ideasTest.describe('c', () => {
+      ideasTest.beforeEach(() => ideasTest.skip(!isBuilt(14, 'c'), 'I-14 c is not built yet'));
+
+      /** Hour of the axis at which the stroke stands. */
+      const strokeHour = (page: Page) =>
+        sheet(page).evaluate((element) => {
+          const plot = element.querySelector('.jar-sheet__plot')!.getBoundingClientRect();
+          const stroke = element.querySelector<HTMLElement>('[data-jar-stroke]')!;
+          const box = stroke.getBoundingClientRect();
+          return {
+            hour: ((box.left + box.width / 2 - plot.left) / plot.width) * 8,
+            width: box.width,
+            colour: getComputedStyle(stroke).backgroundColor,
+            tick: stroke.dataset.tick ?? null,
+          };
+        });
+
+      ideasTest('c: the stroke follows the loop of the jar', async ({ page }, testInfo) => {
+        await openPage(page, `${STARTER}?idee=14c`);
+        const first = await strokeHour(page);
+        expect(first.width).toBe(2);
+        expect(first.colour).toBe('rgb(17, 17, 17)');
+        if (isReduced(testInfo.project.name)) {
+          // No movement: jar and stroke stand, the stroke inside the window "3–6 h".
+          await afterFrames(page, 6);
+          const still = await strokeHour(page);
+          expect(still.tick).toBeNull();
+          expect(still.hour).toBeGreaterThan(3);
+          expect(still.hour).toBeLessThan(6);
+          expect(still.hour).toBeCloseTo((88 / 120) * 8, 1);
+          await expect(jar(page)).toHaveAttribute('data-running', 'false');
+          return;
+        }
+        // It moves on with the ticks of the jar and stands where the jar is in its loop.
+        await expect.poll(async () => (await strokeHour(page)).tick).not.toBeNull();
+        const before = await strokeHour(page);
+        await expect.poll(async () => (await strokeHour(page)).tick).not.toBe(before.tick);
+        const state = await page.evaluate(() => {
+          const root = document.querySelector<HTMLElement>('.starter-page__jar')!;
+          const stroke = root.querySelector<HTMLElement>('[data-jar-stroke]')!;
+          return {
+            tick: Number(stroke.dataset.tick),
+            left: stroke.style.left,
+            stage: root.dataset.stage,
+          };
+        });
+        expect(parseFloat(state.left)).toBeCloseTo((state.tick / 120) * 100, 3);
+        // Stage 2 ("fällt wieder zusammen") starts at three quarters of the loop: after the window.
+        expect(state.stage).toBe(state.tick >= 90 ? '2' : state.tick >= 18 ? '1' : '0');
+      });
+    });
+  });
+});

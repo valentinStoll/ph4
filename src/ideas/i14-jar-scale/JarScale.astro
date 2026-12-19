@@ -1,0 +1,490 @@
+---
+/**
+ * I-14 "Glas am Maßstab" (docs/ideen/17-auswahl.md), upper part: the marks
+ * "start" and "×2" of the ASCII jar run on as 1px lines, and (b, c) into a
+ * sheet of millimetre paper that takes the place of the three rows. The jar
+ * is the vertical axis, time the horizontal one.
+ *
+ * Placed by the starter page in the jar's default slot (a hook inside
+ * StarterJar.astro changed the order of the stylesheets in the normal build),
+ * so it lies over the whole jar section and works the size of one character
+ * of the jar out again: the jar's column is 5/12 of the section minus the
+ * 56px gap, and a character is min(11px, column / 46.4), as in StarterJar.
+ * A row of the jar is 1.1 characters high and the ink of "=" and "-" lies 0.6
+ * characters below the top of its row (Martian Mono: baseline at 0.95em, ink
+ * centre 0.35em above it). Both lengths are registered properties, so every
+ * part of the sheet inherits them as px and the lines meet the marks.
+ *
+ * a also draws the small tolerance bar at the row "3–6 h" (two bounds and the
+ * stretch between them, 10px per hour from 0 h) as a pseudo-element of that
+ * row; its two numbers come from the row's time (the second <style> below).
+ *
+ * Only numbers of the starter page are drawn: 0 h, 3–6 h, ×2, "danach". No
+ * invented curve: two straight lines from "gefüttert" to the earliest and the
+ * latest "×2", the area between them is the tolerance, after it a dashed
+ * line. The loop of the jar (Q-04) is not touched; c only listens to it.
+ *
+ * The page shows the idea on the starter page only (`.starter-page__jar`).
+ */
+import '../drawing.css';
+import {
+  JAR_BAND_COL_RIGHT,
+  JAR_BAND_ROW,
+  JAR_DOUBLE_ROW,
+  JAR_STATIC_TICK,
+  JAR_TICKS_PER_CYCLE,
+} from '../../lib/starterJar';
+
+interface Stage {
+  label: string;
+  time: string;
+}
+
+interface Props {
+  stages: Stage[];
+}
+
+const [fed, doubled, falling] = Astro.props.stages;
+/** "3–6 h" → [3, 6]: the window in which the starter has doubled. */
+const hours = (doubled.time.match(/\d+/g) ?? []).map(Number);
+if (hours.length !== 2 || !/^\d+–\d+ h$/.test(doubled.time)) {
+  throw new Error(
+    `I-14: the time of the second stage is not a range like "3–6 h": "${doubled.time}"`,
+  );
+}
+const [earliest, latest] = hours;
+/** The axis ends two hours after the window ("danach"). */
+const AXIS_HOURS = latest + 2;
+/** Where the stroke of c stands without movement: the jar's static frame. */
+const staticShare = JAR_STATIC_TICK / JAR_TICKS_PER_CYCLE;
+const glued = (text: string) => text.replace(/ /g, ' ');
+/** The tolerance bar of a: its bounds, for the row of the second stage. */
+const toleranceRule = `html[data-idee-14='a'] .starter-page__jar .starter-jar__stage:nth-child(2)::after{--from:${earliest};--to:${latest}}`;
+---
+
+<span
+  class="jar-scale"
+  aria-hidden="true"
+  data-jar-scale-idea
+  style={`--band-col: ${JAR_BAND_COL_RIGHT}; --start-row: ${JAR_BAND_ROW}; --double-row: ${JAR_DOUBLE_ROW}; --earliest: ${earliest}; --latest: ${latest}; --axis-hours: ${AXIS_HOURS}; --stroke-share: ${staticShare.toFixed(4)}`}
+>
+  <span class="jar-scale__frame">
+    <span class="jar-scale__line jar-scale__line--double"></span>
+    <span class="jar-scale__line jar-scale__line--start"></span>
+    <span class="jar-sheet mm-paper" data-jar-sheet>
+      <span class="jar-sheet__level jar-sheet__level--double"></span>
+      <span class="jar-sheet__level jar-sheet__level--start"></span>
+      <span class="jar-sheet__mark jar-sheet__mark--double">×2</span>
+      <span class="jar-sheet__mark jar-sheet__mark--start">start</span>
+      <span class="jar-sheet__plot">
+        <span class="jar-sheet__tolerance"></span>
+        <svg
+          class="drawing jar-sheet__lines"
+          viewBox={`0 0 ${AXIS_HOURS} 1`}
+          preserveAspectRatio="none"
+        >
+          <line class="drawing__thin" x1="0" y1="1" x2={earliest} y2="0"></line>
+          <line class="drawing__thin" x1="0" y1="1" x2={latest} y2="0"></line>
+          <line class="drawing__hidden" x1={latest} y1="0" x2={AXIS_HOURS} y2="1"></line>
+        </svg>
+        <span class="jar-sheet__point"></span>
+        <span class="jar-sheet__bound jar-sheet__bound--earliest"></span>
+        <span class="jar-sheet__bound jar-sheet__bound--latest"></span>
+        <span class="jar-sheet__measure" data-jar-measure></span>
+        <span class="jar-sheet__text jar-sheet__text--window">
+          <span>{doubled.label}</span>
+          <span data-jar-window>{glued(doubled.time)}</span>
+        </span>
+        <span class="jar-sheet__axis"></span>
+        <span class="jar-sheet__tick" style="--at: 0"></span>
+        <span class="jar-sheet__tick" style={`--at: ${earliest}`}></span>
+        <span class="jar-sheet__tick" style={`--at: ${latest}`}></span>
+        <span class="jar-sheet__text jar-sheet__text--zero">{glued(fed.time)}</span>
+        <span class="jar-sheet__text jar-sheet__text--after">{falling.time}</span>
+        <span class="jar-sheet__text jar-sheet__text--fed">{fed.label}</span>
+        <span class="jar-sheet__text jar-sheet__text--falling">{falling.label}</span>
+        <span class="jar-sheet__stroke" data-jar-stroke></span>
+      </span>
+      <span class="drawing-note jar-sheet__note">platzhalter: schema</span>
+    </span>
+  </span>
+</span>
+
+<style is:global set:html={toleranceRule}></style>
+
+<script>
+  import { onEachPageLoad } from '../../lib/pageInit';
+  import { initJarStroke } from './jarStroke';
+
+  onEachPageLoad('.starter-page__jar [data-jar-scale-idea]', initJarStroke);
+</script>
+
+<style is:global>
+  @property --jar-row {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 12px;
+  }
+
+  @property --jar-ink {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 6.5px;
+  }
+
+  .jar-scale {
+    display: none;
+  }
+
+  html[data-idee-14] .starter-page__jar {
+    position: relative;
+  }
+
+  /* Over the whole section; its width is the measure for the jar's character. */
+  html[data-idee-14] .starter-page__jar .jar-scale {
+    display: block;
+    position: absolute;
+    inset: 0;
+    container-type: inline-size;
+    pointer-events: none;
+  }
+
+  html[data-idee-14] .starter-page__jar .jar-scale__frame {
+    --figure-width: calc((100cqi - 56px) * 5 / 12);
+    --jar-em: min(11px, var(--figure-width) / 46.4);
+    --jar-row: calc(1.1 * var(--jar-em));
+    --jar-ink: calc(0.6 * var(--jar-em));
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  /* a: the tolerance bar of the row "3–6 h". */
+  html[data-idee-14='a'] .starter-page__jar .starter-jar__stage:nth-child(2) {
+    position: relative;
+  }
+
+  html[data-idee-14='a'] .starter-page__jar .starter-jar__stage:nth-child(2)::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: calc(var(--from) * 10px);
+    width: calc((var(--to) - var(--from)) * 10px);
+    height: 7px;
+    box-sizing: border-box;
+    border-inline: 1px solid var(--ink);
+    background: linear-gradient(var(--ink), var(--ink)) 0 3px / 100% 1px no-repeat;
+  }
+
+  /* Where the two marks lie, from the top of the jar. Declared on the sheet
+   * as well: the phone gives the sheet its own rows. */
+  html[data-idee-14] .starter-page__jar .jar-scale__frame,
+  html[data-idee-14] .starter-page__jar .jar-sheet {
+    --double-y: calc(var(--double-row) * var(--jar-row) + var(--jar-ink));
+    --start-y: calc(var(--start-row) * var(--jar-row) + var(--jar-ink));
+  }
+
+  /* The marks run on to the right: from behind the word to just before the rows. */
+  html[data-idee-14] .jar-scale__line {
+    position: absolute;
+    right: calc(100% - var(--figure-width) - 40px);
+    height: 1px;
+    margin-top: -0.5px;
+    background: var(--ink);
+  }
+
+  html[data-idee-14] .jar-scale__line--double {
+    top: var(--double-y);
+    left: calc((var(--band-col) + 4.6) * 0.7 * var(--jar-em));
+  }
+
+  html[data-idee-14] .jar-scale__line--start {
+    top: var(--start-y);
+    left: calc((var(--band-col) + 7.6) * 0.7 * var(--jar-em));
+  }
+
+  .jar-sheet {
+    display: none;
+  }
+
+  /* ---- b, c: the sheet. It starts 9 rows below the top of the jar and ends
+   * with it; the time axis is the line of the jar's base. ---- */
+  html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .jar-scale__line {
+    right: calc(100% - var(--figure-width) - 56px);
+  }
+
+  html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .jar-sheet {
+    --sheet-top: calc(9 * var(--jar-row));
+    --hour: calc(80% / var(--axis-hours));
+    display: block;
+    position: absolute;
+    top: var(--sheet-top);
+    left: calc(var(--figure-width) + 56px);
+    width: min(420px, 100% - var(--figure-width) - 56px);
+    height: calc(27 * var(--jar-row));
+    box-sizing: border-box;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+
+  html[data-idee-14] .jar-sheet__level {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 1px;
+    margin-top: -1.5px; /* the sheet's own border lies above */
+    background: var(--ink);
+  }
+
+  html[data-idee-14] .jar-sheet__level--double {
+    top: calc(var(--double-y) - var(--sheet-top));
+  }
+
+  html[data-idee-14] .jar-sheet__level--start {
+    top: calc(var(--start-y) - var(--sheet-top));
+  }
+
+  /* The plot: from 0 h to the end of the axis, from "×2" down to "start". */
+  html[data-idee-14] .jar-sheet__plot {
+    position: absolute;
+    top: calc(var(--double-y) - var(--sheet-top) - 1px);
+    left: 12%;
+    width: 80%;
+    height: calc(var(--start-y) - var(--double-y));
+  }
+
+  /* Tolerance: between the earliest and the latest way up, hatch "starter". */
+  html[data-idee-14] .jar-sheet__tolerance {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(135deg, rgba(17, 17, 17, 0.55) 0 1px, #fff 1px 7px);
+    clip-path: polygon(
+      0 100%,
+      calc(var(--earliest) / var(--axis-hours) * 100%) 0,
+      calc(var(--latest) / var(--axis-hours) * 100%) 0
+    );
+  }
+
+  html[data-idee-14] .jar-sheet__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  html[data-idee-14] .jar-sheet__point {
+    position: absolute;
+    bottom: -3.5px;
+    left: -3.5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  /* The one blue measure: the window, two rows above the "×2" line. */
+  html[data-idee-14] .jar-sheet__measure {
+    position: absolute;
+    top: calc(-2 * var(--jar-row));
+    left: calc(var(--earliest) / var(--axis-hours) * 100%);
+    width: calc((var(--latest) - var(--earliest)) / var(--axis-hours) * 100%);
+    height: 9px;
+    margin-top: -4px;
+    box-sizing: border-box;
+    border-inline: 1px solid var(--accent);
+    background: linear-gradient(var(--accent), var(--accent)) 0 4px / 100% 1px no-repeat;
+  }
+
+  html[data-idee-14] .jar-sheet__bound {
+    position: absolute;
+    top: calc(-2 * var(--jar-row) - 8px);
+    width: 1px;
+    height: calc(2 * var(--jar-row) + 8px);
+    margin-left: -0.5px;
+    background: rgba(17, 17, 17, 0.45);
+  }
+
+  html[data-idee-14] .jar-sheet__bound--earliest {
+    left: calc(var(--earliest) / var(--axis-hours) * 100%);
+  }
+
+  html[data-idee-14] .jar-sheet__bound--latest {
+    left: calc(var(--latest) / var(--axis-hours) * 100%);
+  }
+
+  html[data-idee-14] .jar-sheet__text,
+  html[data-idee-14] .jar-sheet__mark {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1;
+    white-space: nowrap;
+    text-transform: lowercase;
+  }
+
+  /* Label and time of "verdoppelt" stand over their window. */
+  html[data-idee-14] .jar-sheet__text--window {
+    bottom: calc(100% + 2 * var(--jar-row) + 9px);
+    left: calc((var(--earliest) + var(--latest)) / 2 / var(--axis-hours) * 100%);
+    display: grid;
+    gap: 7px;
+    justify-items: center;
+    transform: translateX(-50%);
+  }
+
+  /* The time axis lies on the row of the jar's base; its words stand above it. */
+  html[data-idee-14] .jar-sheet__axis,
+  html[data-idee-14] .jar-sheet__tick,
+  html[data-idee-14] .jar-sheet__text--zero,
+  html[data-idee-14] .jar-sheet__text--after {
+    --axis-y: calc(100% + (34 - var(--start-row)) * var(--jar-row));
+  }
+
+  html[data-idee-14] .jar-sheet__axis {
+    position: absolute;
+    top: var(--axis-y);
+    right: -4%;
+    left: 0;
+    height: 1px;
+    background: var(--ink);
+  }
+
+  html[data-idee-14] .jar-sheet__tick {
+    position: absolute;
+    top: calc(var(--axis-y) - 5px);
+    left: calc(var(--at) / var(--axis-hours) * 100%);
+    width: 1px;
+    height: 5px;
+    margin-left: -0.5px;
+    background: var(--ink);
+  }
+
+  html[data-idee-14] .jar-sheet__text--zero {
+    top: calc(var(--axis-y) - 18px);
+    left: 5px;
+  }
+
+  html[data-idee-14] .jar-sheet__text--after {
+    top: calc(var(--axis-y) - 18px);
+    left: calc((var(--latest) + 0.3) / var(--axis-hours) * 100%);
+  }
+
+  html[data-idee-14] .jar-sheet__text--fed {
+    top: calc(100% + 7px);
+    left: 8px;
+  }
+
+  html[data-idee-14] .jar-sheet__text--falling {
+    top: calc(100% + 7px);
+    right: -6%;
+  }
+
+  /* The placeholder line stands in the free field under "gefüttert". */
+  html[data-idee-14] .jar-sheet__note {
+    position: absolute;
+    top: calc(var(--start-y) - var(--sheet-top) + 3 * var(--jar-row));
+    left: 12%;
+    line-height: 1;
+  }
+
+  /* The jar's own marks stand beside the sheet; the phone repeats them. */
+  html[data-idee-14] .jar-sheet__mark {
+    display: none;
+    left: 1.5%;
+  }
+
+  html[data-idee-14] .jar-sheet__mark--double {
+    top: calc(var(--double-y) - var(--sheet-top) - 14px);
+  }
+
+  html[data-idee-14] .jar-sheet__mark--start {
+    top: calc(var(--start-y) - var(--sheet-top) - 14px);
+  }
+
+  /* c: where the jar stands in its loop; without movement at the window. */
+  html[data-idee-14] .jar-sheet__stroke {
+    display: none;
+  }
+
+  html[data-idee-14='c'] .jar-sheet__stroke {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: calc((var(--start-row) - 34) * var(--jar-row) - 6px);
+    left: calc(var(--stroke-share) * 100%);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--ink);
+  }
+
+  /* The sheet takes the place of the three rows: they stay for screen readers
+   * and keep their room, so the pencil note stays where it is. */
+  html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .starter-jar__time,
+  html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .starter-jar__label {
+    opacity: 0;
+  }
+
+  html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .starter-jar__stage,
+  html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .starter-jar__stages {
+    border-color: transparent;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    /* Phone: the lines end with the jar's column; the sheet stands under the
+     * jar on its own rows and repeats the two marks as its own scale. */
+    html[data-idee-14] .starter-page__jar .jar-scale__frame {
+      --figure-width: 100cqi;
+    }
+
+    html[data-idee-14] .starter-page__jar .jar-scale__line,
+    html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .jar-scale__line {
+      right: 0;
+    }
+
+    html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .jar-scale,
+    html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .jar-scale__frame {
+      position: static;
+    }
+
+    html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .jar-scale__line {
+      display: none;
+    }
+
+    html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .jar-sheet {
+      --jar-row: 12px;
+      --jar-ink: 6.5px;
+      position: relative;
+      top: auto;
+      left: auto;
+      width: 100%;
+    }
+
+    html[data-idee-14] .jar-sheet__mark {
+      display: block;
+    }
+
+    /* The rows give their room to the sheet; only the pencil note stays. */
+    html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .starter-jar__time,
+    html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .starter-jar__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .starter-jar__stage {
+      padding: 0;
+      border: 0;
+    }
+
+    html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .starter-jar__stages {
+      border: 0;
+    }
+
+    html[data-idee-14]:not([data-idee-14='a']) .starter-page__jar .starter-jar__stage-note--below {
+      margin: 0;
+    }
+  }
+</style>

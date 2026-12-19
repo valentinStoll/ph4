@@ -22,6 +22,8 @@ import { stripDraftMarker } from '../lib/draftText';
 import { getStarter } from '../lib/recipes';
 import { withBase } from '../lib/url';
 import { META_DESCRIPTIONS } from '../content/site';
+import { IDEAS_ENABLED } from '../lib/ideas';
+import JarScale from '../ideas/i14-jar-scale/JarScale.astro';
 
 const starter = (await getStarter()).data;
 
@@ -39,7 +41,9 @@ const recipesHref = withBase('/#rezepte');
 
     <!-- Valentin round 5: no intro text beside the jar; the stage rows sit
          vertically centred next to it. -->
-    <StarterJar stages={starter.jarStages} stageNotes class="starter-page__jar" />
+    <StarterJar stages={starter.jarStages} stageNotes class="starter-page__jar">
+      {IDEAS_ENABLED && <JarScale stages={starter.jarStages} />}
+    </StarterJar>
 
     <div class="starter-body">
       <aside class="starter-aside" aria-label="Fütterung, Foto und Schriftfeld">

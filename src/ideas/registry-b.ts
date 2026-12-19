@@ -93,7 +93,7 @@ export const IDEAS_B: IdeaEntry[] = [
       {
         id: 'a',
         label: 'Marken verlängert, Toleranzbalken, Balken in der Merkhilfe',
-        built: false,
+        built: true,
       },
       { id: 'b', label: 'ein Papierblatt ersetzt die drei Zeilen', built: false },
       {
