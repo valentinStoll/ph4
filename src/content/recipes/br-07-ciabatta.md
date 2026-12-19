@@ -9,7 +9,7 @@ loaf: { lengthCm: 30, widthCm: 12, sizePlaceholder: true, basket: "blech mit bac
 variants:
   - id: standard
     label: Standard
-    ingredients:  # Entwurf aus incoming/rezepte-sauerteig.md (80 % Hydration, kein Öl), TODO(valentin): prüfen
+    ingredients:  # Entwurf aus incoming/rezepte-sauerteig.md (82 % Hydration, gerechnet; kein Öl), TODO(valentin): prüfen
       - { amount: 500, unit: g, name: "Weizenmehl T55, mind. 12 % Eiweiß" }
       - { amount: 370, unit: g, name: Wasser }
       - { amount: 30, unit: g, name: "Wasser (mit dem Salz)" }

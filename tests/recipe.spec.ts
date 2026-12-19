@@ -377,7 +377,7 @@ test.describe('hydration and flour shares', () => {
       herzhaft: ['hydration 72 %', 'vollkorn ca. 28 %', 'davon roggen ca. 18 %'],
     },
     'br-04-saatenbrot': {
-      standard: ['hydration 80 %', 'vollkorn ca. 25 %', 'saaten ca. 8 %'],
+      standard: ['hydration 70 %', 'vollkorn ca. 25 %', 'saaten ca. 8 %'],
     },
     'br-05-sauerteig-toast': {
       standard: ['hydration 62 %'],

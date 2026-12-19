@@ -14,9 +14,13 @@
  * - shares only for breads that have whole grain, rye, spelt or seeds in the
  *   dough itself; the others show the hydration alone (no empty field, no 0 %).
  *
- * Assumptions (progress.md): the boiling water of the Quellstück and the
- * Haferdrink of the toast count as water; oil, butter and rows that are not
- * weighed in grams ("1 Handvoll") count nowhere.
+ * Valentin's refinement (2026-12-19, Einbau part 2):
+ * - the Haferdrink of the toast counts as water;
+ * - the water of the Quellstück (Saatenbrot) does not count, the seeds soak
+ *   it up;
+ * - the rest water that goes in with the salt (Ciabatta, Baguette) counts.
+ * Oil, butter and rows that are not weighed in grams ("1 Handvoll") count
+ * nowhere.
  *
  * Every ingredient name must stand in BAKERS_ROLES, otherwise the build stops
  * with an error (no guessing).
@@ -25,7 +29,16 @@ import type { Ingredient } from './recipes';
 import { SCALE_FACTORS, formatNumber, scaleAmount } from './scaling';
 
 export type BakersRole =
-  'flour' | 'whole-wheat' | 'whole-spelt' | 'whole-rye' | 'water' | 'starter' | 'seeds' | 'other';
+  | 'flour'
+  | 'whole-wheat'
+  | 'whole-spelt'
+  | 'whole-rye'
+  | 'water'
+  /** Water the seeds soak up (Quellstück): no part of the hydration. */
+  | 'soaker-water'
+  | 'starter'
+  | 'seeds'
+  | 'other';
 
 /** Ingredient name (as written in the recipes) → what it counts as. */
 export const BAKERS_ROLES: Record<string, BakersRole> = {
@@ -42,7 +55,7 @@ export const BAKERS_ROLES: Record<string, BakersRole> = {
   Roggenvollkornmehl: 'whole-rye',
   Wasser: 'water',
   'Wasser (mit dem Salz)': 'water',
-  'Wasser, kochend (Quellstück)': 'water',
+  'Wasser, kochend (Quellstück)': 'soaker-water',
   Haferdrink: 'water',
   'Haferdrink (Kochstück)': 'water',
   Starter: 'starter',
@@ -76,6 +89,7 @@ export function bakersFields(ingredients: Ingredient[], factor = 1): BakersField
     'whole-spelt': 0,
     'whole-rye': 0,
     water: 0,
+    'soaker-water': 0,
     starter: 0,
     seeds: 0,
     other: 0,

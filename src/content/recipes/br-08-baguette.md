@@ -8,7 +8,7 @@ loaf: { lengthCm: 35, widthCm: 8, sizePlaceholder: true, basket: "bemehltes gesc
 variants:
   - id: standard
     label: Standard
-    ingredients:  # Entwurf aus incoming/rezepte-sauerteig.md (ca. 72 % Hydration), TODO(valentin): prüfen
+    ingredients:  # Entwurf aus incoming/rezepte-sauerteig.md (71 % Hydration, gerechnet), TODO(valentin): prüfen
       - { amount: 500, unit: g, name: Weizenmehl T65 }
       - { amount: 320, unit: g, name: Wasser }
       - { amount: 20, unit: g, name: "Wasser (mit dem Salz)" }
