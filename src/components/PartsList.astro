@@ -25,6 +25,8 @@ import {
 } from '../lib/scaling';
 import { IDEAS_ENABLED } from '../lib/ideas';
 import BakersScale from '../ideas/i10-bakers-percent/BakersScale.astro';
+import BakersLine from '../ideas/i10-bakers-percent/BakersLine.astro';
+import BakersHead from '../ideas/i10-bakers-percent/BakersHead.astro';
 
 interface FeedRow {
   /** Row name, e.g. "Verhältnis". */
@@ -153,6 +155,7 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
           >
             {formatYield(1, yieldLabel)}
           </span>
+          {IDEAS_ENABLED && <BakersHead variants={variants} />}
         </div>
       )}
 
@@ -199,6 +202,7 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
                       </a>
                     </>
                   )}
+                  {IDEAS_ENABLED && <BakersLine ingredients={variant.ingredients} index={index} />}
                 </td>
               </tr>
             ))}

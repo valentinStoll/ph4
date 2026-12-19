@@ -265,4 +265,120 @@ ideasTest.describe('I-10 Bäckerprozent-Maßstab', () => {
     expect(found.map((mark) => mark.text)).toEqual(['05 2 %', '04 24 %', '02–03 80 %']);
     expect(found[2].text).toBe(`02–03 ${await expectedPercent(list, [2, 3], [1])}`);
   });
+
+  ideasTest.describe('b', () => {
+    ideasTest.beforeEach(() => ideasTest.skip(!isBuilt(10, 'b'), 'I-10 b is not built yet'));
+
+    /** Lines of the visible table: percent text and the bar on its track, in percent of the track. */
+    const lines = (list: ReturnType<Page['locator']>) =>
+      list.locator('.parts-list__table:not([hidden])').evaluate((table) =>
+        [...table.querySelectorAll<HTMLElement>('[data-bakers-line]')].map((line) => {
+          const track = line.querySelector('.bakers-line__track')!.getBoundingClientRect();
+          const bar = line.querySelector<HTMLElement>('.bakers-line__bar');
+          const box = bar?.getBoundingClientRect();
+          const row = line.closest('tr')!.getBoundingClientRect();
+          return {
+            role: line.dataset.role,
+            percent: line.querySelector('.bakers-line__percent')?.textContent?.replace(/\s+/g, ' '),
+            from: box ? ((box.left - track.left) / track.width) * 100 : null,
+            to: box ? ((box.right - track.left) / track.width) * 100 : null,
+            waterEnd: bar?.classList.contains('bakers-line__bar--water-end') ?? false,
+            colour: bar ? getComputedStyle(bar).backgroundColor : '',
+            insideRow: track.top > row.top && track.bottom < row.bottom,
+          };
+        }),
+      );
+
+    ideasTest(
+      'b: a line per row, flours one after another, water mark in ink',
+      async ({ page }, testInfo) => {
+        const mobile = isMobile(testInfo.project.name);
+        const list = await openPartsList(page, recipeUrl(WHEAT, '?idee=10b'), mobile);
+        const found = await lines(list);
+        expect(found.map((line) => `${line.role} ${line.percent}`)).toEqual([
+          'flour 50,4 %',
+          'flour 49,6 %',
+          'water 65,2 %',
+          'starter 20,9 %',
+          'salt 1,9 %',
+        ]);
+        // The two flours fill the stretch together: 0 → 50.4 → 100.
+        expect(found[0].from).toBeCloseTo(0, 0);
+        expect(found[0].to).toBeCloseTo((290 / 575) * 100, 0);
+        expect(found[1].from).toBeCloseTo((290 / 575) * 100, 0);
+        expect(found[1].to).toBeCloseTo(100, 0);
+        expect(found[2].to).toBeCloseTo((375 / 575) * 100, 0);
+        expect(found[3].to).toBeCloseTo((120 / 575) * 100, 0);
+        expect(found.map((line) => line.waterEnd)).toEqual([false, false, true, false, false]);
+        // Ink only, and every line lies inside its own row.
+        expect(new Set(found.map((line) => line.colour))).toEqual(new Set(['rgb(17, 17, 17)']));
+        expect(found.every((line) => line.insideRow)).toBe(true);
+        // The foot scale carries no marks and ends where the lines end.
+        const scale = list.locator('[data-bakers-scale]:not([hidden])');
+        await expect(scale.locator('.bakers-scale__marks')).toBeHidden();
+        const axis = (await scale.locator('.bakers-scale__axis').boundingBox())!;
+        const track = (await list
+          .locator('.parts-list__table:not([hidden]) .bakers-line__track')
+          .first()
+          .boundingBox())!;
+        expect(Math.abs(axis.x - track.x)).toBeLessThan(1);
+        expect(Math.abs(axis.width - track.width)).toBeLessThan(1);
+        await expect(scale.locator('.drawing-note')).toHaveText(
+          'platzhalter: gerechnet, mehl = 100 %',
+        );
+        // Laptop: "mehl = 100 %" in the black head, the yield stays.
+        if (!mobile) {
+          await expect(list.locator('.bakers-head')).toHaveText('mehl = 100 %');
+          await expect(list.locator('.parts-list__yield')).toHaveText('1 laib');
+        }
+        const overflow = await list.evaluate(
+          (element) => element.scrollWidth - element.clientWidth,
+        );
+        expect(overflow).toBeLessThanOrEqual(0);
+      },
+    );
+
+    ideasTest('b: the amount changes no line and no height', async ({ page }, testInfo) => {
+      const list = await openPartsList(
+        page,
+        recipeUrl(WHEAT, '?idee=10b&menge=2'),
+        isMobile(testInfo.project.name),
+      );
+      const before = await lines(list);
+      const height = (await list.boundingBox())!.height;
+      await list.locator('[data-recipe-option="factor"][data-value="0.5"]').click();
+      expect(await lines(list)).toEqual(before);
+      expect((await list.boundingBox())!.height).toBe(height);
+    });
+
+    ideasTest('b: two waters lie one after another (Ciabatta)', async ({ page }, testInfo) => {
+      const list = await openPartsList(
+        page,
+        recipeUrl('br-07-ciabatta', '?idee=10b'),
+        isMobile(testInfo.project.name),
+      );
+      const found = await lines(list);
+      expect(found.map((line) => line.percent)).toEqual(['100 %', '74 %', '6 %', '24 %', '2 %']);
+      expect(found[2].from).toBeCloseTo(74, 0);
+      expect(found[2].to).toBeCloseTo(80, 0);
+      expect(found.map((line) => line.waterEnd)).toEqual([false, false, true, false, false]);
+    });
+
+    ideasTest(
+      'b: more than seven rows fall back to the one scale (toast)',
+      async ({ page }, testInfo) => {
+        const list = await openPartsList(
+          page,
+          recipeUrl('br-05-sauerteig-toast', '?idee=10b'),
+          isMobile(testInfo.project.name),
+        );
+        await expect(list.locator('[data-bakers-line]')).toHaveCount(0);
+        await expect(list.locator('.bakers-head')).toHaveCount(0);
+        const found = await marks(list);
+        expect(found.every((mark) => mark.shown)).toBe(true);
+        // 25 + 415 g flour; no water row, so no water mark.
+        expect(found.map((mark) => mark.text)).toEqual(['07 2 %', '05 27,3 %']);
+      },
+    );
+  });
 });

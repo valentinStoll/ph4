@@ -1,0 +1,115 @@
+---
+/**
+ * I-10 b: the line of one row of the Stückliste. 2px ink on a dotted base
+ * line, as long as the row's share of the flour (flour = the full length),
+ * the percent right of it in mono. Flours lie one after another on the same
+ * stretch, and so do the waters; the last water line ends with a short
+ * vertical mark in ink. Rendered inside the name cell and laid across the row
+ * by CSS (its place in the cell gives the height, the table gives the width).
+ *
+ * Nothing renders in a parts list with more than seven rows (b falls back to
+ * the one scale, BakersScale.astro). A row that is not weighed in grams keeps
+ * the bare base line.
+ */
+import type { Ingredient } from '../../lib/recipes';
+import { BAKERS_MAX_LINE_ROWS, bakersRows, formatPercent } from '../data/bakersRoles';
+
+interface Props {
+  /** All rows of the variant, to compute the share. */
+  ingredients: Ingredient[];
+  /** Index of this row. */
+  index: number;
+}
+
+const { ingredients, index } = Astro.props;
+const row = ingredients.length > BAKERS_MAX_LINE_ROWS ? undefined : bakersRows(ingredients)[index];
+---
+
+{row && (
+  <span
+    class="bakers-line"
+    data-bakers-line
+    data-role={row.role}
+    style={`--bakers-start: ${row.start.toFixed(3)}; --bakers-share: ${(row.share ?? 0).toFixed(3)}`}
+  >
+    <span class="bakers-line__track" aria-hidden="true">
+      {row.share !== null && (
+        <span class:list={['bakers-line__bar', row.waterEnd && 'bakers-line__bar--water-end']} />
+      )}
+    </span>
+    {row.share !== null && <span class="bakers-line__percent">{formatPercent(row.share)}</span>}
+  </span>
+)}
+
+<style is:global>
+  .bakers-line {
+    display: none;
+  }
+
+  /* The table is the box of the lines; a line keeps the height where it
+   * stands in its cell (no top or bottom set). */
+  html[data-idee-10='b'] .parts-list__table {
+    position: relative;
+  }
+
+  html[data-idee-10='b'] .bakers-line {
+    --bakers-percent-width: 60px;
+    display: block;
+    position: absolute;
+    right: 12px;
+    left: 12px;
+    height: 12px;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 12px;
+    color: var(--ink);
+  }
+
+  /* Room for the line under the text of every cell of the row. */
+  html[data-idee-10='b'] .parts-list__table:has(.bakers-line) td {
+    padding-bottom: 26px;
+  }
+
+  .bakers-line__track {
+    position: absolute;
+    top: 5px;
+    right: var(--bakers-percent-width);
+    left: 0;
+    height: 2px;
+    /* 1px dots every 4px (hard stops, a flat dotted line). */
+    background: linear-gradient(to right, var(--ink) 1px, transparent 1px) 0 50% / 4px 1px repeat-x;
+  }
+
+  .bakers-line__bar {
+    position: absolute;
+    top: 0;
+    left: calc(var(--bakers-start) * 1%);
+    width: calc(var(--bakers-share) * 1%);
+    height: 2px;
+    background: var(--ink);
+  }
+
+  /* Water mark: a short vertical stroke in ink at the end of the water. */
+  .bakers-line__bar--water-end::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: 0;
+    width: 2px;
+    height: 10px;
+    background: var(--ink);
+  }
+
+  .bakers-line__percent {
+    position: absolute;
+    top: 0;
+    right: 0;
+    white-space: nowrap;
+  }
+
+  /* The foot scale ends where the lines end. */
+  html[data-idee-10='b'] .bakers-scale:not(.bakers-scale--only) .bakers-scale__axis {
+    margin-right: 60px;
+  }
+</style>
