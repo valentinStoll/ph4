@@ -1,0 +1,71 @@
+---
+// Internal check page: "Was kann ich mit meinem Mehl backen?" in three
+// versions, one under the other (Valentin, 2026-12-19: the current one is
+// too crowded, two calmer variants to compare). A is the version on the home
+// page, B and C are the calmer ones. Not linked, noindex, out of the sitemap
+// (like every page under /test/). Each version stands on its own sheet, as
+// on the home page ("Alles zum Mehl").
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomeSheet from '../../components/HomeSheet.astro';
+import FlourPantry from '../../components/FlourPantry.astro';
+import FlourPantryQuiet from '../../components/FlourPantryQuiet.astro';
+import FlourPantryMinimal from '../../components/FlourPantryMinimal.astro';
+import { getVisibleRecipes } from '../../lib/recipes';
+
+const recipes = await getVisibleRecipes();
+---
+
+<BaseLayout
+  title="Mehl-Vorrat: drei Fassungen"
+  description="Interne Prüfseite für die Fassungen von „Was kann ich mit meinem Mehl backen?“."
+  noindex
+>
+  <div class="page pantry-check">
+    <p class="t-mono">interne prüfseite · was kann ich mit meinem mehl backen? · drei fassungen</p>
+
+    <!-- TODO(valentin): the three labels are working labels of this check page. -->
+    <section class="pantry-check__item" data-pantry-version="a">
+      <p class="t-mono pantry-check__label">a · jetzige fassung</p>
+      <HomeSheet kicker="Alles zum Mehl">
+        <FlourPantry recipes={recipes} />
+      </HomeSheet>
+    </section>
+
+    <section class="pantry-check__item" data-pantry-version="b">
+      <p class="t-mono pantry-check__label">b · ruhiger</p>
+      <HomeSheet kicker="Alles zum Mehl">
+        <FlourPantryQuiet recipes={recipes} id="mehl-vorrat-b" />
+      </HomeSheet>
+    </section>
+
+    <section class="pantry-check__item" data-pantry-version="c">
+      <p class="t-mono pantry-check__label">c · am ruhigsten</p>
+      <HomeSheet kicker="Alles zum Mehl">
+        <FlourPantryMinimal recipes={recipes} id="mehl-vorrat-c" />
+      </HomeSheet>
+    </section>
+
+    <!-- On this page the three sections start open (on the home page they fold). -->
+    <script is:inline>
+      for (const fold of document.querySelectorAll('.pantry-check details')) fold.open = true;
+    </script>
+  </div>
+</BaseLayout>
+
+<style>
+  .pantry-check {
+    padding-block: var(--space-l) var(--page-end-gap);
+  }
+
+  .pantry-check__item {
+    margin-top: var(--section-gap);
+  }
+
+  .pantry-check__label {
+    margin: 0 0 var(--space-s);
+  }
+
+  .pantry-check :global(.home-fold) {
+    padding-bottom: 0;
+  }
+</style>
