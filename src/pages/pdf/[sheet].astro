@@ -387,6 +387,9 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
     /* One line (pickTip, MAX_TIP_CHARS); 18px (mockup 28px) for the uncut lines. */
     margin: 10px 0 0 34px;
     font-family: var(--font-hand);
+    /* Rock Salt has one weight; the inherited 500 of the Caveat body made the
+     * browser embolden it artificially (design round M-14). */
+    font-weight: 400;
     font-size: 12px;
     line-height: 1.7;
     color: var(--accent);

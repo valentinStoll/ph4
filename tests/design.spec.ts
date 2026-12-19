@@ -838,3 +838,24 @@ test.describe('M-13 mono minimum', () => {
     expect((await legend.boundingBox())!.height).toBeLessThanOrEqual(40);
   });
 });
+
+// ---------- M-14: PDF tip without synthetic bold ----------
+
+test.describe('M-14 PDF tip weight', () => {
+  for (const sheet of ['br-01-weizenbrot', 'br-04-saatenbrot-nacht-1-5x']) {
+    test(`/pdf/${sheet}/: the Rock Salt tip is set in its real weight`, async ({ page }) => {
+      await page.goto(`${basePath()}pdf/${sheet}/`);
+      await page.evaluate(() => document.fonts.ready);
+      const tip = await page.locator('.tip').evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          family: style.fontFamily.split(',')[0].replace(/"/g, ''),
+          weight: style.fontWeight,
+          size: style.fontSize,
+          lines: Math.round(element.getBoundingClientRect().height / parseFloat(style.lineHeight)),
+        };
+      });
+      expect(tip).toEqual({ family: 'Rock Salt', weight: '400', size: '12px', lines: 1 });
+    });
+  }
+});
