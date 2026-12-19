@@ -37,8 +37,13 @@ const { topics } = Astro.props;
 </section>
 
 <style>
+  /* The last question has no rule below it (see below), so the bottom
+   * padding of its summary row (FaqItem: 16px, 14px on phones) is empty space.
+   * --lessons-tail takes it off the gap, so the next section starts
+   * --section-gap below the last question itself (design round M-06). */
   .home-lessons {
-    padding-bottom: var(--section-gap);
+    --lessons-tail: 16px;
+    padding-bottom: calc(var(--section-gap) - var(--lessons-tail));
   }
 
   .home-lessons :global(.home-lessons__heading) {
@@ -79,10 +84,11 @@ const { topics } = Astro.props;
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    /* --section-gap above (the Mehl sheet ends flush) and none below: the
-     * next section ("Über pH4") brings its own (design round M-06). */
+    /* --section-gap above (the Mehl sheet ends flush) and below, less the
+     * empty tail of the last question (design round M-06). */
     .home-lessons {
-      padding: var(--section-gap) 0 0;
+      --lessons-tail: 14px;
+      padding: var(--section-gap) 0 calc(var(--section-gap) - var(--lessons-tail));
     }
 
     /* Clear gap before the first topic, so the 34px section heading and

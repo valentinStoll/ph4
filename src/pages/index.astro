@@ -469,11 +469,8 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
       padding-top: 18px;
     }
 
-    /* "Über pH4": heading, then Valentin's photo above the text. */
-    .home-about {
-      padding-top: var(--section-gap);
-    }
-
+    /* "Über pH4": heading, then Valentin's photo above the text. The gap
+     * above it belongs to the FAQ (HomeLessons), as on desktop. */
     .home-about :global(.home-about__sheet) {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas:

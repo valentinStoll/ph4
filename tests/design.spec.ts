@@ -458,9 +458,19 @@ test.describe('M-06 section rhythm', () => {
     expect(await gapBetween(page, '.home-flour .home-sheet', '.home-lessons__heading')).toBe(
       sectionGap,
     );
-    expect(
-      await gapBetween(page, '.home-lessons__topic:last-child', '.home-about .home-sheet'),
-    ).toBe(sectionGap);
+    // FAQ -> "Über pH4", ink to ink: the last question has no rule below it,
+    // so the gap counts from the question row without its bottom padding.
+    const faqToAbout = await page.evaluate(() => {
+      const summaries = document.querySelectorAll('.home-lessons .faq-item__summary');
+      const last = summaries[summaries.length - 1];
+      const inkBottom =
+        last.getBoundingClientRect().bottom - parseFloat(getComputedStyle(last).paddingBottom);
+      const sheetTop = document
+        .querySelector('.home-about .home-sheet')!
+        .getBoundingClientRect().top;
+      return Math.round(sheetTop - inkBottom);
+    });
+    expect(faqToAbout).toBe(sectionGap);
     expect(await gapBetween(page, '.home-about .home-sheet', 'footer')).toBe(pageEndGap);
   });
 
