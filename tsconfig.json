@@ -3,6 +3,7 @@
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": [
     "dist",
+    "dist-ideen",
     "node_modules",
     ".npm-cache",
     ".worktrees",

@@ -16,7 +16,68 @@ Gemeinsame Dateien werden nur nach einem Eintrag hier geändert. Wer eine gemein
 - A (Agent 18): Startseite, Navigation, Seitenwechsel, globale Elemente.
 - B (Agent 19): Rezeptseiten, Starter-Seite, PDF.
 
+## So ist die Technik gebaut (Agent 18)
+
+Die Technik steht im Commit `feat(ideen-infra)`. Abweichungen von der Planung oben:
+
+- Die Galerie liegt nicht in `src/pages/ideen.astro`, sondern in `src/ideas/gallery/IdeenPage.astro`. Die Route `/ideen/` wird von `scripts/ideas-integration.mjs` nur im Dev-Modus und im Ideen-Build angemeldet. Eine Datei in `src/pages/` würde auch im normalen Build eine Seite ergeben.
+- Die Tests liegen in `tests/ideen-a.spec.ts` (Bereich A) und `tests/ideen-b.spec.ts` (Bereich B, legt Agent 19 an), wie in `17-auswahl.md`.
+
+### Die Teile
+
+| Teil | Datei |
+|---|---|
+| Schalter zur Build-Zeit, Liste aller Ideen | `src/lib/ideas.ts` (`IDEAS_ENABLED`, `IDEAS`) |
+| Verzeichnisse | `src/ideas/registry-a.ts`, `src/ideas/registry-b.ts`, Typen in `src/ideas/types.ts` |
+| Laufzeit-Skript `?idee=` | `src/ideas/IdeasRuntime.astro` (im `<head>` von `BaseLayout`) |
+| Bedienfeld | `src/ideas/IdeasPanel.astro` (am Ende von `BaseLayout`) |
+| Linienarten der Familie „Zeichnung“ | `src/ideas/drawing.css`, Punktraster in `src/ideas/DrawingPatterns.astro` |
+| Galerie | `src/ideas/gallery/IdeenPage.astro` |
+| Ideen-Build, Videos, Abschalten im normalen Build | `scripts/ideas-integration.mjs` |
+| Tests gegen den Ideen-Build | `tests/ideen-fixtures.ts` (`ideasTest`) |
+
+### Warum der normale Build gleich bleibt
+
+- `IDEAS_ENABLED` ist im normalen Build `false`. `{IDEAS_ENABLED && <… />}` rendert dann nichts.
+- Zusätzlich ersetzt der normale Build **jede `.astro`-Datei unter `src/ideas/`** durch die leere `src/lib/IdeaOff.astro`. So kommen auch CSS und Skripte einer Idee nicht in `dist/`. Das gilt nur für `.astro`-Dateien.
+- Deshalb die Regel: **Vorhandene Komponenten importieren aus `src/ideas/` nur `.astro`-Komponenten.** CSS, TypeScript und Daten einer Idee werden nur von Dateien unter `src/ideas/` importiert. Ein `import '../ideas/x.css'` oder `import … from '../ideas/data/x'` in einer vorhandenen Komponente landet im normalen Build.
+- `tests/ideen-a.spec.ts` prüft das: gleiche Dateiliste, gleiche Prüfsummen aller HTML-, CSS- und JS-Dateien wie am Tag `sicherung-vor-ideen` (`tests/ideen-normal-build.json`), keine Spur von `data-idee` oder `/ideen/`.
+
+### Eine Idee anmelden (Agent 19: I-08 bis I-14)
+
+1. Ordner `src/ideas/i08-time-band/` anlegen, darin eine Komponente, z. B. `TimeBand.astro`. Zusatzdaten nach `src/ideas/data/`.
+2. An der Stelle der Idee in der vorhandenen Komponente genau zwei Zeilen: im Kopf `import { IDEAS_ENABLED } from '../lib/ideas';` und `import TimeBand from '../ideas/i08-time-band/TimeBand.astro';`, im Markup `{IDEAS_ENABLED && <TimeBand … />}`.
+3. In `src/ideas/registry-b.ts` bei der gebauten Fassung `built: true` setzen. Erst dann nimmt `?idee=8a` sie an, das Bedienfeld gibt sie frei und die Galerie zeigt den Link.
+4. Braucht eine Idee nur CSS oder ein Skript an vorhandenem Markup, ist die Komponente trotzdem der Träger: Sie rendert kein Markup, nur `<style is:global>` und `<script>`.
+
+### CSS und JS an die Fassung hängen
+
+- Das Laufzeit-Skript setzt am `<html>` pro gewählter Idee `data-idee-<nr>="<fassung>"`, z. B. `data-idee-8="a"`, dazu die Liste in `data-ideen="8a,10b"`.
+- CSS: jede Regel beginnt mit `html[data-idee-8]` (alle Fassungen) oder `html[data-idee-8='b']` (eine Fassung). Das Markup der Idee darf immer im HTML des Ideen-Builds stehen; ohne Attribut ist es mit `display: none` aus. Muster:
+  ```css
+  .time-band { display: none; }
+  html[data-idee-8] .time-band { display: block; }
+  ```
+  In einer `.astro`-Datei mit eigenem `<style>` steht das Attribut in `:global(...)`: `:global(html[data-idee-8]) .time-band { … }`. Für vorhandenes Markup anderer Komponenten `<style is:global>` nehmen.
+- JS: ein normales `<script>` in der Komponente, angemeldet mit `onEachPageLoad` aus `src/lib/pageInit.ts`. Die Fassung zur Laufzeit lesen: `document.documentElement.getAttribute('data-idee-8')` (ist `null`, wenn die Idee aus ist). Wird im Bedienfeld umgeschaltet, kommt am `document` das Ereignis `ph4:ideen`; die Seite lädt dabei nicht neu.
+- Beim Seitenwechsel ersetzt der Router die Attribute am `<html>`. Das Laufzeit-Skript setzt sie bei `astro:after-swap` wieder. Die Auswahl liegt in `sessionStorage` (`ph4-ideen`) und gilt für den Tab.
+- `?idee=` nennt immer die ganze Auswahl: `?idee=8a,10b` schaltet genau diese zwei ein, `?idee=` oder `?idee=aus` schaltet alles aus.
+- Zeichnungen: `import '../drawing.css'` in der Komponente der Idee, Klassen siehe Kopf der Datei. Für das Punktraster einmal pro Seite `<DrawingPatterns />` rendern.
+
+### Bauen, ansehen, testen
+
+- `npm run build` zuerst (normaler Build nach `dist/`), dann `npm run build:ideen` (nach `dist-ideen/`). Der Ideen-Build rendert keine PDFs, Vorschaubilder und Icons selbst, er kopiert sie aus `dist/`.
+- Ansehen ohne Server: `serveDist(context, { distDir: 'dist-ideen' })`.
+- Tests: `import { ideasTest, expect } from './ideen-fixtures';`. `ideasTest` liefert `dist-ideen/` aus und wird übersprungen, wenn der Ordner fehlt. Pro Idee mindestens: ohne `?idee=` unverändert, mit `?idee=` sichtbar, bei reduzierter Bewegung das Endbild (die Projekte `*-reduced` laufen automatisch mit).
+- Bedienfeld für Videos ausblenden: `?ideen-panel=aus` (bleibt für den Tab, `?ideen-panel=an` holt es zurück).
+- Videos für die Galerie: `.shots/ideen/20-check/videos/<nr><fassung>-<1512|390>.webm`, z. B. `8a-1512.webm`. Im Dev-Modus liefert sie der Server unter `/ideen-videos/` aus, der Ideen-Build kopiert sie nach `dist-ideen/ideen-videos/`. Nach neuen Videos also `npm run build:ideen` wiederholen. Fehlt ein Video, zeigt die Galerie ein leeres Feld.
+
 ## Einträge
 
 | Datei | Wer | Grund | Commit |
 |---|---|---|---|
+| `astro.config.mjs` | 18 | Ideen-Integration eingebunden, `outDir` `dist-ideen/` im Ideen-Build, `/ideen/` aus der Sitemap | ideen-infra |
+| `package.json` | 18 | Skript `build:ideen` | ideen-infra |
+| `.gitignore`, `.prettierignore`, `tsconfig.json` | 18 | `dist-ideen/` ausgenommen | ideen-infra |
+| `src/layouts/BaseLayout.astro` | 18 | zwei Zeilen `{IDEAS_ENABLED && …}`: Laufzeit-Skript im Kopf, Bedienfeld am Ende | ideen-infra |
+| `src/ideas/registry-b.ts` | 18 | angelegt mit I-08 bis I-14, alle Fassungen offen; gehört ab jetzt Agent 19 | ideen-infra |

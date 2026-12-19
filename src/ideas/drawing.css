@@ -1,0 +1,70 @@
+/*
+ * Line types of the family "Zeichnung" (ideas round, 17-auswahl.md): the one
+ * new kind of image is the line drawing with a real measure. Shared by the
+ * ideas of both areas; import it in the component of an idea
+ * (`import '../drawing.css'`), never in global.css.
+ *
+ * Use on inline SVG. Every line says what it is (13-aesthetik.md, principle 3):
+ *   .drawing            the <svg>: ink, no fill, strokes keep their px width
+ *   .drawing__edge      2px solid: visible edge
+ *   .drawing__thin      1px solid: subdivision, leader line, measure in ink
+ *   .drawing__measure   1px accent: the one blue measure of a drawing
+ *   .drawing__hidden    1px dashed: hidden or "later" (Strichlinie)
+ *   .drawing__axis      1px dash-dot: centre line (Strichpunktlinie)
+ *   .drawing__dots      fill with the dot raster "Teig" (needs
+ *                       <DrawingPatterns /> once on the page)
+ *   .drawing__paper     fill in the paper tone (covers lines behind a part)
+ *   .drawing__label     mono 10px text inside the drawing
+ */
+.drawing {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1px;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+.drawing :where(path, line, rect, circle, ellipse, polyline, polygon) {
+  vector-effect: non-scaling-stroke;
+}
+
+.drawing__edge {
+  stroke-width: 2px;
+}
+
+.drawing__thin {
+  stroke-width: 1px;
+}
+
+.drawing__measure {
+  stroke: var(--accent);
+  stroke-width: 1px;
+}
+
+.drawing__hidden {
+  stroke-width: 1px;
+  stroke-dasharray: 6 4;
+}
+
+.drawing__axis {
+  stroke-width: 1px;
+  stroke-dasharray: 12 3 2 3;
+}
+
+.drawing__dots {
+  fill: url('#ph4-drawing-dots');
+}
+
+.drawing__paper {
+  fill: var(--paper);
+}
+
+.drawing__label {
+  fill: var(--ink);
+  stroke: none;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: lowercase;
+}

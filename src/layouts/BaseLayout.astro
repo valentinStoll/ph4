@@ -15,7 +15,10 @@ import monoFont from '@fontsource/martian-mono/files/martian-mono-latin-400-norm
 import { ClientRouter } from 'astro:transitions';
 import Footer from '../components/Footer.astro';
 import MorphNav from '../components/MorphNav.astro';
+import IdeasPanel from '../ideas/IdeasPanel.astro';
+import IdeasRuntime from '../ideas/IdeasRuntime.astro';
 import { DEFAULT_OG_IMAGE, SITE_NAME, THEME_COLOR } from '../config';
+import { IDEAS_ENABLED } from '../lib/ideas';
 import { absoluteUrl, withBase } from '../lib/url';
 
 interface Props {
@@ -86,6 +89,7 @@ const ogImageUrl = siteIsReal ? absoluteUrl(ogImage, Astro.site) : withBase(ogIm
       <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
     ))}
     <ClientRouter />
+    {IDEAS_ENABLED && <IdeasRuntime />}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {/* Noindex pages (404, test pages) have no canonical URL of their own. */}
@@ -123,6 +127,7 @@ const ogImageUrl = siteIsReal ? absoluteUrl(ogImage, Astro.site) : withBase(ogIm
       <slot />
     </main>
     <Footer />
+    {IDEAS_ENABLED && <IdeasPanel />}
   </body>
 </html>
 

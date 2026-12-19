@@ -1,0 +1,26 @@
+---
+/**
+ * SVG patterns of the family "Zeichnung" (src/ideas/drawing.css): render once
+ * per page that uses `.drawing__dots`. The dot raster means "Teig", as in the
+ * legend of the schedule: 1.5px ink dots on a 6px grid, offset rows.
+ */
+import './drawing.css';
+---
+
+<svg class="drawing-patterns" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="ph4-drawing-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.75" fill="#111111"></circle>
+      <circle cx="4.5" cy="4.5" r="0.75" fill="#111111"></circle>
+    </pattern>
+  </defs>
+</svg>
+
+<style>
+  .drawing-patterns {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+</style>

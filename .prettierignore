@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-ideen/
 .astro/
 .shots/
 .npm-cache/
