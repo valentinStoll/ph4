@@ -137,7 +137,14 @@ test.describe('51. plan notes', () => {
         recommended,
       );
       const visibleNote = page.locator('[data-plan-note]:visible');
-      await expect(visibleNote).toHaveCount(0);
+      // Einbau 19 (Valentin): on phones the note of the chosen plan always
+      // stands, also before the first tap; with a mouse none shows at rest.
+      if (isMobile(testInfo.project.name)) {
+        await expect(visibleNote).toHaveCount(1);
+        await expect(visibleNote).toHaveAttribute('data-plan-note', recommended);
+      } else {
+        await expect(visibleNote).toHaveCount(0);
+      }
       // Valentin (2026-12-19): nothing moves when a note appears, by hover, tap or toggle.
       const places = () =>
         page.evaluate(() =>
@@ -197,6 +204,15 @@ test.describe('51. plan notes', () => {
       if (!isMobile(testInfo.project.name)) {
         await page.mouse.move(0, 0);
         await expect(visibleNote).toHaveCount(0);
+      } else {
+        // A tap elsewhere leaves the note of the chosen plan standing.
+        const chosen = await plans
+          .and(page.locator('[aria-pressed="true"]'))
+          .getAttribute('data-value');
+        await page.locator('.recipe-work__head h2').tap();
+        await expect(visibleNote).toHaveCount(1);
+        await expect(visibleNote).toHaveAttribute('data-plan-note', chosen!);
+        expect(await places(), 'the standing note moves the page').toEqual(atRest);
       }
     });
   }

@@ -23,6 +23,10 @@
  * always there, as tall as the tallest note, whether a note shows or not. All
  * notes share that one place. Which of the two it is depends on the width of
  * the row only, never on hover.
+ *
+ * Phones and touch (Valentin, 2026-12-19, Einbau 19): the note of the chosen
+ * plan always stands in its line, also before the first tap. With a mouse
+ * the notes stay a hover and focus matter, as before.
  */
 interface Plan {
   id: string;
@@ -321,7 +325,16 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
       const note = notes.find((candidate) => candidate.dataset.planNote === planId);
       if (note) note.hidden = false;
     };
+    /**
+     * The state without hover or focus: on phones and touch the note of the
+     * chosen plan stands, with a mouse on a wide page none.
+     */
+    const rest = () => {
+      if (!phone.matches && finePointer.matches) return hide();
+      show(buttons.find((button) => button.getAttribute('aria-pressed') === 'true')?.dataset.value);
+    };
     place();
+    rest();
     // The hand font may load only now: place the notes again with their real size.
     void document.fonts.ready.then(place);
     const rowWidth = new ResizeObserver(place);
@@ -332,21 +345,32 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
     for (const button of buttons) {
       const plan = button.dataset.value;
       button.addEventListener('mouseenter', () => finePointer.matches && show(plan), { signal });
-      button.addEventListener('mouseleave', () => finePointer.matches && hide(), { signal });
+      button.addEventListener('mouseleave', () => finePointer.matches && rest(), { signal });
       button.addEventListener('focus', () => button.matches(':focus-visible') && show(plan), {
         signal,
       });
-      button.addEventListener('blur', hide, { signal });
+      button.addEventListener('blur', rest, { signal });
       button.addEventListener('click', () => !finePointer.matches && show(plan), { signal });
     }
     document.addEventListener(
       'pointerdown',
-      (event) => !toggle.contains(event.target as Node) && hide(),
+      (event) => !toggle.contains(event.target as Node) && rest(),
       { signal },
     );
+    // The chosen plan changes (tap, address, back): its note follows.
+    const chosen = new MutationObserver(() => {
+      const focused = buttons.some((button) => button.matches(':focus-visible, :hover'));
+      if (!(finePointer.matches && focused)) rest();
+    });
+    for (const button of buttons) {
+      chosen.observe(button, { attributes: true, attributeFilter: ['aria-pressed'] });
+    }
+    phone.addEventListener('change', rest, { signal });
+    finePointer.addEventListener('change', rest, { signal });
     return () => {
       listeners.abort();
       rowWidth.disconnect();
+      chosen.disconnect();
       hide();
     };
   });
