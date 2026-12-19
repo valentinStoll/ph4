@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-19. Gesamt: **1446 Texte**, davon **415 fertig**, **1018 Entwurf**, **13 TODO(valentin)**.
+Stand: 2026-12-19. Gesamt: **1454 Texte**, davon **419 fertig**, **1022 Entwurf**, **13 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -107,7 +107,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-214 Texte: 122 fertig, 92 Entwurf, 0 TODO(valentin).
+222 Texte: 126 fertig, 96 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -185,6 +185,14 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Mehl-Übersicht · Foto-Overlay, Foto (vorgelesen) · crumbOverlay.ts | Anschnitt von ‹brot› | fertig |
 | Mehl-Übersicht · Foto-Overlay, X (vorgelesen) · FlourOverview.astro | Schließen | fertig |
 | Mehl-Übersicht · Foto-Overlay ohne Foto · PhotoPlaceholder.astro | foto folgt | fertig |
+| Mehl-Vorrat · Überschrift (ausklappbar, Arbeitstitel) · FlourPantry.astro | Was kann ich mit meinem Mehl backen? | Entwurf |
+| Mehl-Vorrat · Auswahl, Titel · FlourPantry.astro | ICH HABE ZU HAUSE | fertig |
+| Mehl-Vorrat · Auswahl, Mehle · flourMixes.ts | T55/T65/550 S-Fit / 1050 / Weizenvollkorn / Dinkelvollkorn / Roggenvollkorn | fertig |
+| Mehl-Vorrat · Legende, Anteil des Starters · FlourPantry.astro | starter | Entwurf |
+| Mehl-Vorrat · Zählzeile · flourPantry.ts | kann ich backen: ‹n› von ‹alle› | Entwurf |
+| Mehl-Vorrat · Variante geht · flourPantry.ts | kann ich backen | fertig |
+| Mehl-Vorrat · Variante geht nicht · flourPantry.ts | fehlt: ‹mehle› | fertig |
+| Mehl-Vorrat · Leiste, vorgelesen · FlourPantry.astro | Mehlmischung: ‹anteil› % ‹mehl›, …, ‹anteil› % Starter | Entwurf |
 | Alles zum Mehl · Kopfzeile des Blatts · index.astro | ALLES ZUM MEHL | fertig |
 | Mehle · Überschrift (ausklappbar) · FlourTable.astro | Mehle | fertig |
 | Mehle · flours.yaml › intro | Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g. | Entwurf |

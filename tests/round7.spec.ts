@@ -108,7 +108,12 @@ test.describe('41/44. flour overview as menu cards', () => {
       .locator('[data-home-section]')
       .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.homeSection));
     const flours = order.indexOf('flours');
-    expect(order.slice(flours, flours + 3)).toEqual(['flours', 'flour-overview', 'lessons']);
+    expect(order.slice(flours, flours + 4)).toEqual([
+      'flours',
+      'flour-overview',
+      'flour-pantry',
+      'lessons',
+    ]);
     for (const section of ['flours', 'flour-overview'])
       await expect(page.locator(`[data-home-section="${section}"] summary h2`)).toHaveCSS(
         'text-transform',

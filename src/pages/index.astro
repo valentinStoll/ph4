@@ -14,6 +14,7 @@ import HomeLessons from '../components/HomeLessons.astro';
 import StarterJar from '../components/StarterJar.astro';
 import RecipeList from '../components/RecipeList.astro';
 import FlourOverview from '../components/FlourOverview.astro';
+import FlourPantry from '../components/FlourPantry.astro';
 import FlourTable from '../components/FlourTable.astro';
 import MarginNote from '../components/MarginNote.astro';
 import { ABOUT, HOME_INTRO, META_DESCRIPTIONS } from '../content/site';
@@ -115,6 +116,7 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
       <HomeSheet kicker="Alles zum Mehl" class="home-flour__sheet">
         <FlourTable flours={await getFlours()} />
         <FlourOverview recipes={recipes} />
+        <FlourPantry recipes={recipes} />
       </HomeSheet>
     </div>
 

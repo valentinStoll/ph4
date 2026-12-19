@@ -9,6 +9,7 @@
  * opens it.
  */
 import Reveal from './Reveal.astro';
+import DraftTag from './DraftTag.astro';
 
 interface Props {
   /** Section id (link target). */
@@ -17,9 +18,11 @@ interface Props {
   /** data-home-section value (section order tests). */
   section: string;
   class?: string;
+  /** The title is a working title: it carries the "entwurf" mark. */
+  draft?: boolean;
 }
 
-const { id, title, section, class: extraClass } = Astro.props;
+const { id, title, section, class: extraClass, draft = false } = Astro.props;
 const titleId = `${id}-title`;
 ---
 
@@ -38,6 +41,7 @@ const titleId = `${id}-title`;
       <span class="home-fold__plus" aria-hidden="true">
         +
       </span>
+      {draft && <DraftTag class="home-fold__draft" />}
     </summary>
     <div class="home-fold__body">
       <slot />
@@ -80,8 +84,16 @@ const titleId = `${id}-title`;
     }
   }
 
+  /* The draft mark stands under the working title, left. */
+  .home-fold :global(.home-fold__draft) {
+    grid-column: 1;
+    justify-self: start;
+    margin: -8px 0 0;
+  }
+
   /* The FAQ "+" (FaqItem.astro). */
   .home-fold__plus {
+    grid-area: 1 / 2;
     justify-self: end;
     font-family: var(--font-display);
     font-weight: 900;

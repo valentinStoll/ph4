@@ -258,7 +258,8 @@ test.describe('76. Mehle and the overview on one sheet', () => {
     );
     const font = await kicker.evaluate((el) => getComputedStyle(el).fontFamily);
     expect(font.toLowerCase()).toContain('mono');
-    await expect(sheet.locator('section.home-fold')).toHaveCount(2);
+    await expect(sheet.locator('section.home-fold')).toHaveCount(3);
+    await expect(sheet.locator('#mehl-vorrat')).toBeVisible();
     await expect(sheet.locator('#mehle')).toBeVisible();
     await expect(sheet.locator('#mehl-uebersicht')).toBeVisible();
     const overview = sheet.locator('#mehl-uebersicht');

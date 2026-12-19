@@ -293,6 +293,7 @@ test.describe('9. home structure', () => {
       'recipes',
       'flours',
       'flour-overview',
+      'flour-pantry',
       'lessons',
       'about',
     ]);
@@ -791,9 +792,11 @@ test.describe('22. flours as own section', () => {
     const sections = await page
       .locator('[data-home-section]')
       .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.homeSection));
-    // Round 7, block 41: Mehle, then the overview, then the FAQ.
-    expect(sections.indexOf('flours')).toBe(sections.indexOf('lessons') - 2);
-    expect(sections.indexOf('flour-overview')).toBe(sections.indexOf('lessons') - 1);
+    // Round 7, block 41: Mehle, then the overview, then the FAQ. Einbau part 2:
+    // "Was kann ich mit meinem Mehl backen?" stands between overview and FAQ.
+    expect(sections.indexOf('flours')).toBe(sections.indexOf('lessons') - 3);
+    expect(sections.indexOf('flour-overview')).toBe(sections.indexOf('lessons') - 2);
+    expect(sections.indexOf('flour-pantry')).toBe(sections.indexOf('lessons') - 1);
     const flours = page.locator('[data-home-section="flours"]');
     await expect(flours.locator('h2')).toHaveText('Mehle');
     await expect(page.locator('.home-lessons .flour-sheet')).toHaveCount(0);
