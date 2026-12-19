@@ -79,7 +79,7 @@ export const IDEAS_A: IdeaEntry[] = [
     area: 'A',
     tryPath: '/#gelernt',
     versions: [
-      { id: 'a', label: 'je Zwischentitel eine kleine Linienzeichnung, ohne Maß', built: false },
+      { id: 'a', label: 'je Zwischentitel eine kleine Linienzeichnung, ohne Maß', built: true },
       {
         id: 'b',
         label: 'ein Papierblatt mit vier Zeichnungen auf einer Grundlinie, mit Maß',

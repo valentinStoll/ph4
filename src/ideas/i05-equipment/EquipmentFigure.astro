@@ -1,0 +1,86 @@
+---
+/**
+ * I-05: one piece of equipment as a line drawing (hand-built SVG, generic
+ * shapes, no brand). All four share the frame 120 wide with the base line at
+ * y = 88 and one scale for the two baskets (4 units per cm), so a row of them
+ * reads as a typology. Line types: src/ideas/drawing.css.
+ *
+ * `measure` adds the dimension line under the base line, built like
+ * DimensionLine (line, end ticks, centred mono label below), only where
+ * Valentin's parts lists name a measure: "ø 22 cm" (the one blue measure) and
+ * "25 × 15 cm" (thin, ink). The pot has no measure.
+ * TODO(valentin): the blade stands without its angle; "etwa 20°" is only in
+ * the unpublished baguette recipe (BR-08).
+ */
+import '../drawing.css';
+
+export type EquipmentKind = 'basket-round' | 'basket-oval' | 'pot' | 'blade';
+
+interface Props {
+  kind: EquipmentKind;
+  measure?: boolean;
+}
+
+const { kind, measure = false } = Astro.props;
+
+/** Measures from the parts lists of BR-01 to BR-04, with the drawn span. */
+const MEASURES: Partial<
+  Record<EquipmentKind, { label: string; from: number; to: number; accent: boolean }>
+> = {
+  'basket-round': { label: 'ø 22 cm', from: 16, to: 104, accent: true },
+  'basket-oval': { label: '25 × 15 cm', from: 10, to: 110, accent: false },
+};
+
+const dimension = measure ? MEASURES[kind] : undefined;
+const lineClass = dimension?.accent ? 'drawing__measure' : 'drawing__thin';
+---
+
+<span class:list={['equipment-figure', measure && 'equipment-figure--measured']}>
+  <svg
+    class="drawing"
+    viewBox={measure ? '0 0 120 108' : '0 0 120 92'}
+    aria-hidden="true"
+    focusable="false"
+  >
+    {kind === 'basket-round' && (
+      <>
+        <path class="drawing__edge" d="M16 44 H104 C101 74 90 88 76 88 H44 C30 88 19 74 16 44 Z" />
+        <path class="drawing__thin" d="M18 55 H102 M22 66 H98 M29 77 H91" />
+      </>
+    )}
+    {kind === 'basket-oval' && (
+      <>
+        <ellipse class="drawing__edge" cx="60" cy="58" rx="50" ry="30" />
+        <ellipse class="drawing__hidden" cx="60" cy="58" rx="41" ry="23" />
+        <ellipse class="drawing__hidden" cx="60" cy="58" rx="31" ry="16" />
+        <ellipse class="drawing__hidden" cx="60" cy="58" rx="20" ry="9" />
+      </>
+    )}
+    {kind === 'pot' && (
+      <>
+        <path
+          class="drawing__edge"
+          d="M22 46 V83 Q22 88 27 88 H93 Q98 88 98 83 V46 H92 V80 Q92 82 90 82 H30 Q28 82 28 80 V46 Z"
+        />
+        <path class="drawing__edge" d="M12 52 H22 V58 H12 Z M98 52 H108 V58 H98 Z" />
+        <path class="drawing__edge" d="M20 46 Q60 22 100 46 H94 Q60 29 26 46 Z" />
+        <path class="drawing__edge" d="M55 35 V27 H65 V35" />
+        <path class="drawing__hidden" d="M37 82 C37 54 83 54 83 82" />
+      </>
+    )}
+    {kind === 'blade' && (
+      <>
+        <path class="drawing__edge" d="M57 40 H63 V88 H57 Z" />
+        <path class="drawing__edge" d="M42 14 H78 V40 H42 Z" />
+        <path class="drawing__thin" d="M50 27 H70" />
+      </>
+    )}
+    {dimension && (
+      <>
+        <path class={lineClass} d={`M${dimension.from} 100 H${dimension.to}`} />
+        <path class={lineClass} d={`M${dimension.from} 94 V104 M${dimension.to} 94 V104`} />
+      </>
+    )}
+  </svg>
+  {dimension && <span class="equipment-figure__measure">{dimension.label}</span>}
+</span>

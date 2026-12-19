@@ -1046,3 +1046,116 @@ ideasTest.describe('I-07 Soll und Ist (404)', () => {
     await expect(page.locator('.home-lessons .faq-item[open]')).toHaveCount(0);
   });
 });
+
+ideasTest.describe('I-05 Equipment-Blatt', () => {
+  const ITEM = '.home-lessons .faq-item:has([data-equipment-sheet])';
+  const ACCENT = 'rgb(26, 53, 196)';
+  const INK = 'rgb(17, 17, 17)';
+
+  async function openAnswer(page: Page, query: string) {
+    await page.goto(`${HOME}${query}`);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator(`${ITEM} summary`).click();
+    await expect(page.locator(`${ITEM} .faq-item__answer`)).toBeVisible();
+  }
+
+  const strokes = (page: Page, scope: string) =>
+    page
+      .locator(`${scope} svg :is(path, ellipse)`)
+      .evaluateAll((all) => [...new Set(all.map((element) => getComputedStyle(element).stroke))]);
+
+  ideasTest('off by default: only this one answer carries the hooks, hidden', async ({ page }) => {
+    ideasTest.skip(!isBuilt(5, 'a'), 'not built yet');
+    await openAnswer(page, '');
+    await expect(page.locator('[data-equipment-sheet]')).toHaveCount(1);
+    await expect(page.locator(`${ITEM} .faq-item__question`)).toHaveText(
+      'Was brauche ich am Anfang?',
+    );
+    await expect(page.locator('[data-equipment-sheet]')).toBeHidden();
+    for (const drawing of await page.locator('[data-equipment-inline]').all()) {
+      await expect(drawing).toBeHidden();
+    }
+  });
+
+  ideasTest('a: small drawings under the subheadings, no measure, no blue', async ({ page }) => {
+    ideasTest.skip(!isBuilt(5, 'a'), 'not built yet');
+    await openAnswer(page, '?idee=5a');
+    await expect(page.locator('[data-equipment-sheet]')).toBeHidden();
+    const rows = page.locator(`${ITEM} [data-equipment-inline]`);
+    await expect(rows).toHaveCount(2);
+    // Each row follows its subheading directly.
+    const before = await rows.evaluateAll((all) =>
+      all.map((row) => row.previousElementSibling?.textContent?.trim()),
+    );
+    expect(before).toEqual(['Topf', 'Für den Anfang']);
+    await expect(rows.nth(0).locator('svg')).toHaveCount(1);
+    await expect(rows.nth(1).locator('svg')).toHaveCount(2);
+    for (const figure of await rows.locator('svg').all()) {
+      await expect(figure).toBeVisible();
+      expect(Math.round((await figure.boundingBox())!.height)).toBe(96);
+    }
+    await expect(rows.locator('.equipment-figure__measure')).toHaveCount(0);
+    expect(await strokes(page, `${ITEM} [data-equipment-inline]`)).toEqual([INK]);
+    // The text of the answer is all still there.
+    await expect(page.locator(`${ITEM} .faq-item__answer h4`)).toHaveText([
+      'Gläser',
+      'Topf',
+      'Rühren und Kneten',
+      'Für den Anfang',
+    ]);
+  });
+
+  ideasTest('b: a paper sheet with four drawings on one base line', async ({ page }, testInfo) => {
+    ideasTest.skip(!isBuilt(5, 'b'), 'not built yet');
+    await openAnswer(page, '?idee=5b');
+    for (const drawing of await page.locator('[data-equipment-inline]').all()) {
+      await expect(drawing).toBeHidden();
+    }
+    const sheet = page.locator(`${ITEM} [data-equipment-sheet]`);
+    await expect(sheet).toBeVisible();
+    await expect(sheet).toHaveCSS('background-color', 'rgb(236, 234, 228)');
+    await expect(sheet).toHaveCSS('box-shadow', 'none');
+    await expect(sheet.locator('.equipment-sheet__name')).toHaveText([
+      'Gärkorb rund',
+      'Gärkorb oval',
+      'Topf',
+      'Klinge',
+    ]);
+    // Measures only where the parts lists name one; the blade has no angle.
+    await expect(sheet.locator('.equipment-figure__measure')).toHaveText(['ø 22 cm', '25 × 15 cm']);
+    await expect(sheet.locator('.equipment-figure__measure').nth(1)).toHaveCSS('color', INK);
+    // Blue is the one measure line of the round basket, nothing else.
+    await expect(sheet.locator('.drawing__measure')).toHaveCount(2);
+    await expect(sheet.locator('li').first().locator('.drawing__measure')).toHaveCount(2);
+    expect((await strokes(page, `${ITEM} [data-equipment-sheet]`)).sort()).toEqual(
+      [INK, ACCENT].sort(),
+    );
+    const colours = await sheet
+      .locator('span')
+      .evaluateAll((all) => [...new Set(all.map((element) => getComputedStyle(element).color))]);
+    expect(colours).toEqual([INK]);
+    // The oval basket shows at most four dashed rings; the loaf in the pot is dashed.
+    await expect(sheet.locator('li').nth(1).locator('.drawing__hidden')).toHaveCount(3);
+    await expect(sheet.locator('li').nth(2).locator('.drawing__hidden')).toHaveCount(1);
+
+    const sheetBox = (await sheet.boundingBox())!;
+    const answerBox = (await page.locator(`${ITEM} .faq-item__answer`).boundingBox())!;
+    expect(Math.abs(sheetBox.width - answerBox.width)).toBeLessThanOrEqual(1);
+    const figures = await sheet
+      .locator('svg')
+      .evaluateAll((all) => all.map((svg) => svg.getBoundingClientRect().toJSON()));
+    if (isMobile(testInfo.project.name)) {
+      // One below the other, in the same rhythm.
+      const steps = figures.slice(1).map((box, index) => Math.round(box.y - figures[index].y));
+      expect(new Set(steps).size).toBe(1);
+    } else {
+      // One base line, equal spacing.
+      expect(new Set(figures.map((box) => Math.round(box.bottom))).size).toBe(1);
+      const steps = figures.slice(1).map((box, index) => Math.round(box.x - figures[index].x));
+      expect(Math.max(...steps) - Math.min(...steps)).toBeLessThanOrEqual(1);
+    }
+
+    const results = await new AxeBuilder({ page }).include(ITEM).withTags(AA_TAGS).analyze();
+    expect(results.violations).toEqual([]);
+  });
+});

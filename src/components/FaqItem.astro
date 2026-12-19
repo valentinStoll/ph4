@@ -21,6 +21,7 @@ import { glueUnits } from '../lib/typography';
 import Tag from './Tag.astro';
 import type { GeneralFaqEntry } from '../lib/recipes';
 import ExplodedLoaf from '../ideas/i04-exploded-loaf/ExplodedLoaf.astro';
+import EquipmentDrawings from '../ideas/i05-equipment/EquipmentDrawings.astro';
 import LoafPartNumber from '../ideas/i04-exploded-loaf/LoafPartNumber.astro';
 import { IDEAS_ENABLED } from '../lib/ideas';
 
@@ -80,12 +81,18 @@ const isLong = blocks.length >= 3;
     <div class="faq-item__answer">
       {blocks.map((block) =>
         block.kind === 'subheading' ? (
-          <h4 class="faq-item__subheading">{block.text}</h4>
+          <>
+            <h4 class="faq-item__subheading">{block.text}</h4>
+            {IDEAS_ENABLED && (
+              <EquipmentDrawings question={entry.question} subheading={block.text} />
+            )}
+          </>
         ) : (
           <p>{glueUnits(block.text)}</p>
         ),
       )}
     </div>
+    {IDEAS_ENABLED && <EquipmentDrawings question={entry.question} />}
     {answerLayout === 'aside' && (
       <p class="faq-item__aside">
         {entry.tag && <Tag label={entry.tag} />}

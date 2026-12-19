@@ -82,3 +82,10 @@ Die Technik steht im Commit `feat(ideen-infra)`. Abweichungen von der Planung ob
 | `src/layouts/BaseLayout.astro` | 18 | zwei Zeilen `{IDEAS_ENABLED && …}`: Laufzeit-Skript im Kopf, Bedienfeld am Ende | ideen-infra |
 | `src/ideas/registry-b.ts` | 18 | angelegt mit I-08 bis I-14, alle Fassungen offen; gehört ab jetzt Agent 19 | ideen-infra |
 | `src/layouts/BaseLayout.astro` | 18 | eine Zeile `{IDEAS_ENABLED && <RowOpens />}` nach dem Bedienfeld (I-02, der Seitenwechsel gilt für jede Seite) | ideen-I-02a |
+| `src/components/FaqItem.astro` | 18 | vier Zeilen `{IDEAS_ENABLED && …}`: Laib-Zeichnung vor der ersten Frage der Gruppe und Positionsnummer in der Frage (I-04), Equipment-Zeichnungen unter Zwischentitel und Antwort (I-05). Jede rendert nur bei ihrer einen Frage etwas | ideen-I-04a, ideen-I-05a |
+| `src/components/RecipeList.astro`, `HomeIntro.astro`, `FlourOverview.astro`, `src/pages/index.astro`, `src/pages/404.astro` | 18 | je eine oder zwei Zeilen `{IDEAS_ENABLED && …}` (I-03, I-01, I-06, I-07) | je Idee |
+
+Zwei Dinge, die beim Bauen aufgefallen sind (für Agent 19):
+
+- Eine vorhandene Komponente darf aus `src/ideas/` nur `.astro`-Dateien importieren. Ein Import einer `.ts`-Datei von dort (oder ein Haken in `HomeLessons.astro`) hat die Reihenfolge der Stylesheets im normalen Build verändert. Nach jedem neuen Haken `npm run build` und den Test „normal build is untouched“ laufen lassen.
+- Ein Haken mitten in Text (`<span>{…}{text}</span>`) verändert Leerzeichen im normalen Build, sobald Prettier umbricht. Den Haken als eigenes Kind daneben setzen und per CSS platzieren.
