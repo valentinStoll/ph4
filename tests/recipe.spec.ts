@@ -346,3 +346,141 @@ for (const id of RECIPE_IDS) {
     expect(results.violations.map((violation) => violation.id)).toEqual([]);
   });
 }
+
+// Hydration and flour shares under the rows of the Stückliste (I-10, form C;
+// rule in src/lib/bakersFields.ts). Expected numbers worked out by hand from
+// the grams: starter 1:1:1, its flour is whole wheat.
+test.describe('hydration and flour shares', () => {
+  /** Recipe → variant → field texts at 1×. */
+  const EXPECTED: Record<string, Record<string, string[]>> = {
+    'br-01-weizenbrot': {
+      malzig: ['hydration 67 %'],
+      mild: ['hydration 68 %'],
+      herzhaft: ['hydration 69 %'],
+    },
+    'br-02-vollkornbrot': {
+      standard: ['hydration 72 %', 'vollkorn ca. 55 %', 'davon dinkel ca. 20 %'],
+      'herzhaft-weizen': ['hydration 73 %', 'vollkorn ca. 55 %'],
+      'mild-weizen-dinkel': ['hydration 71 %', 'vollkorn ca. 55 %', 'davon dinkel ca. 20 %'],
+      'mild-weizen': ['hydration 72 %', 'vollkorn ca. 55 %'],
+    },
+    'br-03-roggenmischbrot': {
+      mild: ['hydration 71 %', 'vollkorn ca. 28 %', 'davon roggen ca. 18 %'],
+      herzhaft: ['hydration 72 %', 'vollkorn ca. 28 %', 'davon roggen ca. 18 %'],
+    },
+    'br-04-saatenbrot': {
+      standard: ['hydration 80 %', 'vollkorn ca. 25 %', 'saaten ca. 8 %'],
+    },
+    'br-05-sauerteig-toast': {
+      standard: ['hydration 62 %'],
+      dinkelvollkorn: ['hydration 65 %', 'vollkorn ca. 42 %', 'davon dinkel ca. 30 %'],
+      weizenvollkorn: ['hydration 65 %', 'vollkorn ca. 42 %'],
+    },
+    'br-06-focaccia': { standard: ['hydration 80 %'] },
+    'br-07-ciabatta': { standard: ['hydration 82 %'] },
+  };
+  const ASIDE = '.recipe-aside .parts-list';
+  const fieldsByVariant = (page: Page) =>
+    page
+      .locator(`${ASIDE} [data-bakers-fields]`)
+      .evaluateAll((rows) =>
+        Object.fromEntries(
+          rows.map((row) => [
+            (row as HTMLElement).dataset.variant,
+            [...row.querySelectorAll('.bakers-fields__field')].map((field) =>
+              [...field.children]
+                .map((part) => part.textContent!.replace(/\s+/g, ' ').trim())
+                .join(' '),
+            ),
+          ]),
+        ),
+      );
+
+  for (const [id, variants] of Object.entries(EXPECTED)) {
+    test(`${id}: fields of every variant, no empty field and no 0 %`, async ({ page }) => {
+      await openPage(page, id);
+      const fields = await fieldsByVariant(page);
+      expect(fields).toEqual(variants);
+      for (const texts of Object.values(fields) as string[][]) {
+        for (const text of texts) expect(text).not.toMatch(/(^| )0 %|^\S+$/);
+      }
+      // One row shows: the one of the chosen variant, between the rows and the footer.
+      await expect(page.locator(`${ASIDE} [data-bakers-fields]:not([hidden])`)).toHaveCount(1);
+      // The old bars are gone.
+      await expect(page.locator('[data-bakers-scale], .bakers-line')).toHaveCount(0);
+    });
+  }
+
+  test('the fields follow the variant and the amount', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name.startsWith('mobile'), 'aside list: laptop layout');
+    await openPage(page, 'br-02-vollkornbrot');
+    const shown = () =>
+      page
+        .locator(`${ASIDE} [data-bakers-fields]:not([hidden]) .bakers-fields__field`)
+        .evaluateAll((fields) =>
+          fields.map((field) =>
+            [...field.children]
+              .map((part) => part.textContent!.replace(/\s+/g, ' ').trim())
+              .join(' '),
+          ),
+        );
+    expect(await shown()).toEqual(EXPECTED['br-02-vollkornbrot'].standard);
+    await page.goto(`${recipePath('br-02-vollkornbrot')}?variante=herzhaft-weizen`);
+    expect(await shown()).toEqual(EXPECTED['br-02-vollkornbrot']['herzhaft-weizen']);
+
+    // Every amount: computed from the grams shown at that amount.
+    await page.goto(recipePath('br-02-vollkornbrot'));
+    await page.locator(`${ASIDE} [data-scale-toggle]`).click();
+    const factors = await page
+      .locator(`${ASIDE} [data-recipe-option="factor"]`)
+      .evaluateAll((buttons) => buttons.map((button) => (button as HTMLElement).dataset.value!));
+    for (const factor of factors) {
+      await page.locator(`${ASIDE} [data-recipe-option="factor"][data-value="${factor}"]`).click();
+      const grams = await partsRows(page).evaluateAll((rows) =>
+        Object.fromEntries(
+          rows.map((row) => [
+            row.querySelector('.parts-list__name')!.textContent!.trim().split(/\s+/)[0],
+            parseFloat(row.querySelector('.parts-list__amount')!.textContent!.replace(',', '.')),
+          ]),
+        ),
+      );
+      const flour =
+        grams.Weizenmehl + grams.Weizenvollkornmehl + grams.Dinkelvollkornmehl + grams.Starter / 2;
+      const round = (share: number) => Math.round(share * 100);
+      expect(await shown(), `at ${factor}×`).toEqual([
+        `hydration ${round((grams.Wasser + grams.Starter / 2) / flour)} %`,
+        `vollkorn ca. ${round((grams.Weizenvollkornmehl + grams.Dinkelvollkornmehl + grams.Starter / 2) / flour)} %`,
+        `davon dinkel ca. ${round(grams.Dinkelvollkornmehl / flour)} %`,
+      ]);
+    }
+  });
+
+  test('fields look like the Schriftfeld and fit the list', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name.startsWith('mobile'), 'aside list: laptop layout');
+    await openPage(page, 'br-02-vollkornbrot');
+    const row = page.locator(`${ASIDE} [data-bakers-fields]:not([hidden])`);
+    const titleLabel = page.locator('.title-block dt').first();
+    const style = (locator: ReturnType<Page['locator']>) =>
+      locator.evaluate((element) => {
+        const computed = getComputedStyle(element);
+        return [computed.fontFamily, computed.fontSize, computed.color];
+      });
+    // Label: the Schriftfeld's mono and muted colour, at the mono minimum of 10px (M-13).
+    const [labelFont, , labelColour] = await style(titleLabel);
+    expect(await style(row.locator('dt').first())).toEqual([labelFont, '10px', labelColour]);
+    expect(await style(row.locator('dd').first())).toEqual(
+      await style(page.locator('.title-block dd:not(.title-block__object)').first()),
+    );
+    // Nothing sticks out of the list, no value is cut.
+    const overflow = await row.evaluate((element) => {
+      const list = element.closest('.parts-list')!.getBoundingClientRect();
+      return [...element.querySelectorAll('dt, dd')].filter((part) => {
+        const box = part.getBoundingClientRect();
+        return (
+          box.left < list.left || box.right > list.right || part.scrollWidth > part.clientWidth
+        );
+      }).length;
+    });
+    expect(overflow).toBe(0);
+  });
+});

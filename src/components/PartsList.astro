@@ -2,7 +2,8 @@
 /**
  * Stückliste (SPEC §5 item 4, Final-Rezept aside): black header bar,
  * millimetre paper body, numbered rows pos · amount · ingredient, footer
- * with the basket and the "andere menge" control.
+ * with the basket and the "andere menge" control. Between rows and footer:
+ * hydration and flour shares as small fields (BakersFields).
  *
  * Every variant is rendered (`data-variant`, inactive ones `hidden`); the
  * recipe page script switches variants and scales `[data-amount]`. Several copies may live on one page (task
@@ -24,9 +25,7 @@ import {
   formatYield,
 } from '../lib/scaling';
 import { IDEAS_ENABLED } from '../lib/ideas';
-import BakersScale from '../ideas/i10-bakers-percent/BakersScale.astro';
-import BakersLine from '../ideas/i10-bakers-percent/BakersLine.astro';
-import BakersHead from '../ideas/i10-bakers-percent/BakersHead.astro';
+import BakersFields from './BakersFields.astro';
 import FeedRange from '../ideas/i14-jar-scale/FeedRange.astro';
 
 interface FeedRow {
@@ -159,7 +158,6 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
           >
             {formatYield(1, yieldLabel)}
           </span>
-          {IDEAS_ENABLED && <BakersHead variants={variants} />}
         </div>
       )}
 
@@ -206,7 +204,6 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
                       </a>
                     </>
                   )}
-                  {IDEAS_ENABLED && <BakersLine ingredients={variant.ingredients} index={index} />}
                 </td>
               </tr>
             ))}
@@ -214,7 +211,7 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
         </table>
       ))}
 
-      {IDEAS_ENABLED && <BakersScale variants={variants} activeVariant={activeVariant} />}
+      <BakersFields variants={variants} activeVariant={activeVariant} />
       <div class="parts-list__foot">
         <span data-basket={basket}>{formatBasket(1, basket)}</span>
         <button

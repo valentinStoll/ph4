@@ -1,0 +1,104 @@
+---
+/**
+ * Hydration and flour shares under the rows of the Stückliste (ideas round
+ * I-10, form C): small fields in the style of the Schriftfeld, mono label
+ * above mono value, thin ink rules between them. One row per flour variant
+ * (`data-variant`); the recipe page script (recipeControls) switches the
+ * variants and writes the values of the active amount (`data-bakers-values`).
+ * Rule and numbers: src/lib/bakersFields.ts.
+ */
+import type { RecipeVariant } from '../lib/recipes';
+import { bakersFields, bakersFieldsByFactor } from '../lib/bakersFields';
+
+interface Props {
+  variants: RecipeVariant[];
+  /** Id of the initially shown variant. */
+  activeVariant: string;
+}
+
+const { variants, activeVariant } = Astro.props;
+
+const rows = variants.map((variant) => {
+  const byFactor = bakersFieldsByFactor(variant.ingredients);
+  return {
+    id: variant.id,
+    fields: bakersFields(variant.ingredients).map((field, index) => ({
+      ...field,
+      values: Object.fromEntries(
+        Object.entries(byFactor).map(([factor, fields]) => [factor, fields[index].value]),
+      ),
+    })),
+  };
+});
+/** "ca." and its number, the number and its sign stay together. */
+const glue = (value: string) => value.replaceAll(' ', ' ');
+---
+
+{rows.map((row) => (
+  <dl
+    class="bakers-fields"
+    data-bakers-fields
+    data-variant={row.id}
+    hidden={row.id !== activeVariant}
+  >
+    {row.fields.map((field) => (
+      <div class="bakers-fields__field" data-bakers-field={field.id}>
+        <dt>{field.label}</dt>
+        <dd data-bakers-values={JSON.stringify(field.values)}>{glue(field.value)}</dd>
+      </div>
+    ))}
+  </dl>
+))}
+
+<style>
+  /* Fields like the Schriftfeld (TitleBlock): label 9px muted, value mono. */
+  .bakers-fields {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    border-top: var(--rule-thin) solid var(--ink);
+    /* A wrapped row gets its rule from the fields; the last rule is clipped. */
+    overflow: hidden;
+  }
+
+  .bakers-fields[hidden] {
+    display: none;
+  }
+
+  .bakers-fields__field {
+    flex: 1 1 auto;
+    padding: 8px 12px;
+    /* Rules on the left and above, pulled out of the box: only inner rules show. */
+    margin: -1px 0 0 -1px;
+    border-top: var(--rule-thin) solid var(--ink);
+    border-left: var(--rule-thin) solid var(--ink);
+  }
+
+  /* 10px: the mono minimum (design round M-13); the Schriftfeld's 9px labels are its one exception. */
+  dt {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .bakers-fields__field {
+      padding: 8px 10px;
+    }
+
+    dd {
+      font-size: 11px;
+    }
+  }
+</style>

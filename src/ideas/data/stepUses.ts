@@ -17,7 +17,9 @@
  * are gone, the ideas build stops with an error (no guessing).
  */
 import type { Recipe } from '../../lib/recipes';
-import { BAKERS_ROLES } from './bakersRoles';
+import { BAKERS_ROLES } from '../../lib/bakersFields';
+
+const FLOUR_ROLES = new Set(['flour', 'whole-wheat', 'whole-spelt', 'whole-rye']);
 
 /** "flour" = all flour rows of the variant; any other value is the exact ingredient name. */
 type StepUse = 'flour' | (string & {});
@@ -93,7 +95,7 @@ export function resolveStepUses(recipe: Recipe): ResolvedStepUses | null {
             const found = variant.ingredients.flatMap((ingredient, index) =>
               (
                 use === 'flour'
-                  ? BAKERS_ROLES[ingredient.name] === 'flour'
+                  ? FLOUR_ROLES.has(BAKERS_ROLES[ingredient.name])
                   : ingredient.name === use
               )
                 ? [index]
