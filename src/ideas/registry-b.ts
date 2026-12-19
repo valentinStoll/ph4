@@ -95,7 +95,7 @@ export const IDEAS_B: IdeaEntry[] = [
         label: 'Marken verlängert, Toleranzbalken, Balken in der Merkhilfe',
         built: true,
       },
-      { id: 'b', label: 'ein Papierblatt ersetzt die drei Zeilen', built: false },
+      { id: 'b', label: 'ein Papierblatt ersetzt die drei Zeilen', built: true },
       {
         id: 'c',
         label: 'dazu läuft ein Strich im Takt des Glases über die Zeitachse',
