@@ -1,14 +1,14 @@
 /**
- * I-06 "Mehlmatrix": which ingredient name is which kind of flour. Counted by
- * kind, not by mill. Only the ideas build reads this table; the recipes stay
- * as they are (src/content is not touched).
+ * Flour matrix (home, "Welches Mehl ergibt welches Brot?"): which ingredient
+ * name is which kind of flour. Counted by kind, not by mill. The recipes stay
+ * as they are; every number is computed from their grams.
  *
  * An ingredient counts as flour when its name contains "mehl". Every such
- * name must stand in FLOUR_NAMES, otherwise the ideas build stops with an
- * error (no guessing). A name with several kinds means "one of these"
- * (Valentin's light flour row "T65/T55/550 S-Fit").
+ * name must stand in FLOUR_NAMES, otherwise the build stops with an error
+ * (no guessing). A name with several kinds means "one of these" (Valentin's
+ * light flour row "T65/T55/550 S-Fit").
  */
-import type { Recipe } from '../../lib/recipes';
+import type { Recipe } from './recipes';
 
 export const FLOUR_KINDS = [
   { id: 't55', label: 'T55' },
@@ -51,7 +51,7 @@ const isFlour = (name: string) => /mehl/i.test(name);
 /**
  * Kinds of flour a recipe uses. Share = grams of the kind divided by the grams
  * of all flours of the variant; the largest value over all variants counts
- * (rule to be confirmed by Valentin, 17-auswahl.md I-06).
+ * (TODO(valentin): rule to be confirmed).
  */
 export function flourUses(code: string, recipe: Recipe): Map<FlourKindId, FlourUse> {
   const uses = new Map<FlourKindId, FlourUse>();
@@ -63,8 +63,8 @@ export function flourUses(code: string, recipe: Recipe): Map<FlourKindId, FlourU
       const kinds = FLOUR_NAMES[ingredient.name];
       if (!kinds) {
         throw new Error(
-          `I-06 flour matrix: unknown flour "${ingredient.name}" in ${code}. ` +
-            'Add it to src/ideas/data/flourKinds.ts.',
+          `Flour matrix: unknown flour "${ingredient.name}" in ${code}. ` +
+            'Add it to src/lib/flourKinds.ts.',
         );
       }
       for (const kind of kinds) {
@@ -84,4 +84,13 @@ export function flourUses(code: string, recipe: Recipe): Map<FlourKindId, FlourU
     }
   }
   return uses;
+}
+
+/** Dot sizes of the matrix: a few fixed steps instead of a continuous area. */
+export type FlourShareStep = 'small' | 'medium' | 'large';
+
+/** Under a third of the flour, up to two thirds, more. */
+export function flourShareStep(share: number): FlourShareStep {
+  if (share < 1 / 3) return 'small';
+  return share < 2 / 3 ? 'medium' : 'large';
 }

@@ -52,22 +52,6 @@ export const IDEAS_A: IdeaEntry[] = [
     ],
   },
   {
-    number: 6,
-    title: 'Mehlmatrix',
-    summary:
-      'Im Mehl-Blatt beantwortet eine Kreuztabelle Mehl × Brot die Überschrift „Welches Mehl ergibt welches Brot?“ mit Punkten, damit man beim Einkaufen sieht, mit welchen Mehlen man die meisten Brote backen kann.',
-    area: 'A',
-    tryPath: '/#mehl-uebersicht',
-    versions: [
-      { id: 'a', label: 'Punkt ja oder nein, alle gleich groß', built: true },
-      {
-        id: 'b',
-        label: 'Punktfläche zeigt den Anteil am Mehl, hohler Ring heißt „eins von diesen“',
-        built: true,
-      },
-    ],
-  },
-  {
     number: 7,
     title: 'Soll und Ist (404)',
     summary:

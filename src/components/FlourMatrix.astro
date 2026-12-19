@@ -1,0 +1,304 @@
+---
+/**
+ * Flour matrix (ideas round I-06 b, reworked for Valentin 2026-12-19): the
+ * first card of "Welches Mehl ergibt welches Brot?", a cross table flour ×
+ * bread in the language of the menu cards below it (src/styles/menu-card.css):
+ * same card, the bread codes in the style of a card title, each flour a menu
+ * line whose dotted leader runs through the columns, the dots sitting on it.
+ * A real <table>; every filled cell carries a hidden text. No JS.
+ *
+ * A dot has one of three fixed sizes for the share of this flour in the
+ * recipe (largest value over the variants, src/lib/flourKinds.ts); a ring
+ * means "one of these". Sizes are even pixel values, so every dot is round
+ * and centred on its leader.
+ */
+import DraftTag from './DraftTag.astro';
+import '../styles/menu-card.css';
+import { FLOUR_KINDS, flourShareStep, flourUses } from '../lib/flourKinds';
+import { withBase } from '../lib/url';
+import type { RecipeEntry } from '../lib/recipes';
+
+interface Props {
+  recipes: RecipeEntry[];
+}
+
+const breads = Astro.props.recipes.map((entry) => ({
+  code: entry.data.code,
+  title: entry.data.title,
+  href: withBase(`/rezepte/${entry.id}/`),
+  uses: flourUses(entry.data.code, entry.data),
+}));
+
+const rows = FLOUR_KINDS.map((kind) => ({
+  ...kind,
+  cells: breads.map((bread) => {
+    const use = bread.uses.get(kind.id);
+    return use && { oneOf: use.oneOf, step: flourShareStep(use.share) };
+  }),
+}));
+---
+
+<section class="menu-card flour-matrix" data-flour-matrix>
+  <table class="flour-matrix__table" aria-labelledby="mehl-uebersicht-title">
+    <thead>
+      <tr>
+        <th scope="col">
+          <span class="visually-hidden">Mehl</span>
+        </th>
+        {breads.map((bread) => (
+          <th scope="col">
+            <a class="flour-matrix__code" href={bread.href}>
+              <span class="flour-matrix__prefix">{bread.code.slice(0, 3)}</span>
+              {bread.code.slice(3)}
+              <span class="visually-hidden">{bread.title}</span>
+            </a>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <th scope="row">
+            <span class="flour-matrix__line">
+              <span class="menu-card__name">{row.label}</span>
+              <span class="flour-matrix__leader" aria-hidden="true" />
+            </span>
+          </th>
+          {row.cells.map((cell) => (
+            <td>
+              {cell && (
+                <span
+                  class:list={[
+                    'flour-matrix__dot',
+                    `flour-matrix__dot--${cell.step}`,
+                    cell.oneOf && 'flour-matrix__dot--one-of',
+                  ]}
+                >
+                  <span class="visually-hidden">
+                    {cell.oneOf ? 'eins von diesen' : 'enthalten'}
+                  </span>
+                </span>
+              )}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  {/* TODO(valentin): legend wording is a draft; the rule itself is to be confirmed. */}
+  <p class="flour-matrix__legend">
+    <span class="flour-matrix__key">
+      <span class="flour-matrix__dot flour-matrix__dot--small" aria-hidden="true" />
+      <span class="flour-matrix__dot flour-matrix__dot--medium" aria-hidden="true" />
+      <span class="flour-matrix__dot flour-matrix__dot--large" aria-hidden="true" />
+      <span class="flour-matrix__key-text">anteil am mehl</span>
+    </span>
+    <span class="flour-matrix__key">
+      <span
+        class="flour-matrix__dot flour-matrix__dot--medium flour-matrix__dot--one-of"
+        aria-hidden="true"
+      />
+      <span class="flour-matrix__key-text">eins von diesen</span>
+    </span>
+    <DraftTag />
+  </p>
+</section>
+
+<style>
+  .flour-matrix {
+    --matrix-column: 96px;
+    --matrix-row: 44px;
+  }
+
+  /* Inset like a card row (menu-card.css: 12px), full card width. */
+  .flour-matrix__table {
+    width: calc(100% - 24px);
+    margin: 0 12px;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .flour-matrix__table th,
+  .flour-matrix__table td {
+    position: relative;
+    height: var(--matrix-row);
+    padding: 0;
+    font-weight: 400;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .flour-matrix__table thead th {
+    height: 36px;
+  }
+
+  .flour-matrix__table thead th:not(:first-child),
+  .flour-matrix__table td {
+    width: var(--matrix-column);
+  }
+
+  .flour-matrix__table tbody th {
+    text-align: left;
+  }
+
+  /* Bread codes: the type of a card title. */
+  .flour-matrix__code {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    line-height: 36px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--accent);
+  }
+
+  @media (hover: hover) {
+    .flour-matrix__code:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  /* A menu line: the flour, then the dotted leader. It runs on through the
+   * columns (td::before), so each row is one line from name to last bread. */
+  .flour-matrix__line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .flour-matrix__leader {
+    flex: 1;
+    min-width: 8px;
+    border-bottom: 2px dotted var(--concrete);
+  }
+
+  .flour-matrix__table td::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - 1px);
+    right: 0;
+    left: 0;
+    border-bottom: 2px dotted var(--concrete);
+  }
+
+  /* Three fixed sizes, even numbers: round and centred on the leader. The
+   * outline in the card colour stops the leader short of the dot. */
+  .flour-matrix__dot {
+    position: relative;
+    box-sizing: border-box;
+    display: block;
+    width: var(--dot);
+    height: var(--dot);
+    margin: 0 auto;
+    border-radius: 50%;
+    background: var(--ink);
+    outline: 3px solid var(--sheet);
+  }
+
+  .flour-matrix__dot--small {
+    --dot: 8px;
+  }
+
+  .flour-matrix__dot--medium {
+    --dot: 14px;
+  }
+
+  .flour-matrix__dot--large {
+    --dot: 20px;
+  }
+
+  .flour-matrix__dot--one-of {
+    border: var(--rule) solid var(--ink);
+    background: var(--sheet);
+  }
+
+  .flour-matrix__legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    margin: 6px 12px 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.4;
+    text-transform: lowercase;
+  }
+
+  .flour-matrix__key {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .flour-matrix__key {
+    margin-right: 12px;
+    white-space: nowrap;
+  }
+
+  .flour-matrix__key-text {
+    margin-left: 4px;
+  }
+
+  .flour-matrix__key .flour-matrix__dot {
+    margin: 0;
+    outline: 0;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .flour-matrix {
+      --matrix-column: 28px;
+    }
+
+    .flour-matrix__table {
+      width: calc(100% - 16px);
+      margin: 0 8px;
+    }
+
+    .flour-matrix__code {
+      letter-spacing: 0;
+    }
+
+    .flour-matrix__prefix {
+      display: none;
+    }
+
+    /* Phones: like a card row there, the name on its own line and the
+     * leader with the dots under it, so no name runs into the columns. */
+    .flour-matrix {
+      --matrix-name: 20px;
+      --matrix-row: 52px;
+    }
+
+    .flour-matrix__table tbody th,
+    .flour-matrix__table td {
+      box-sizing: border-box;
+      padding-top: var(--matrix-name);
+    }
+
+    .flour-matrix__line {
+      position: absolute;
+      inset: 0;
+      display: block;
+      line-height: var(--matrix-name);
+      white-space: nowrap;
+    }
+
+    .flour-matrix__leader {
+      position: absolute;
+      top: calc(var(--matrix-name) + (var(--matrix-row) - var(--matrix-name)) / 2 - 1px);
+      right: 0;
+      left: 0;
+    }
+
+    .flour-matrix__table td::before {
+      top: calc(var(--matrix-name) + (100% - var(--matrix-name)) / 2 - 1px);
+    }
+
+    .flour-matrix__legend {
+      margin: 6px 8px 8px;
+    }
+  }
+</style>

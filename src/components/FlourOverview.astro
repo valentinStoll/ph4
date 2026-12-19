@@ -33,8 +33,7 @@ import { glueUnits } from '../lib/typography';
 import { resolvePhoto } from '../lib/photos';
 import { withBase } from '../lib/url';
 import type { RecipeEntry, RecipeVariant, Recipe } from '../lib/recipes';
-import FlourMatrix from '../ideas/i06-flour-matrix/FlourMatrix.astro';
-import { IDEAS_ENABLED } from '../lib/ideas';
+import FlourMatrix from './FlourMatrix.astro';
 
 interface Props {
   recipes: RecipeEntry[];
@@ -104,8 +103,8 @@ const cards = await Promise.all(
   section="flour-overview"
   class="flour-overview"
 >
-  {IDEAS_ENABLED && <FlourMatrix recipes={recipes} />}
   <div class="menu-cards">
+    <FlourMatrix recipes={recipes} />
     {cards.map((card) => (
       <section class="menu-card" aria-labelledby={`${card.id}-overview`} data-overview-card>
         <h3 class="menu-card__title" id={`${card.id}-overview`}>
