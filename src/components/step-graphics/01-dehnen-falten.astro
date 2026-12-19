@@ -26,13 +26,16 @@ const BOWL_WALL =
 const BOWL_INSIDE = 'M22.5 -20V64C24.5 96 42 115.5 58 115.5H102C118 115.5 135.5 96 137.5 64V-20Z';
 
 /**
- * A hand that pinches, fingers down, the grip at 0 0 (dough shows in the gap
- * between thumb and fingers); the arm leaves upwards.
+ * A hand that pinches, seen from the side, fingers down, the grip at 0 0
+ * (dough shows in the gap between thumb and forefinger). The middle finger
+ * lies behind the forefinger and ends a little higher; the wrist is narrower
+ * than the hand, and the arm leaves upwards.
  */
 const HAND =
-  'M-10 -150V-56C-10 -50 -15 -44 -15 -36C-15 -24 -12 -10 -9 0C-8 4 -3 4 -3 0C-3 -5 -3 -10 0 -14C2 -10 3 -5 3 -1C3 3 8 3 8 -1C9 -10 13 -18 13 -30C13 -40 10 -50 10 -56V-150';
-/** The finger behind the first one, and the ball of the thumb. */
-const HAND_DETAIL = 'M-11 -31C-10 -22 -8 -13 -6 -6M4 -17C6 -22 9 -25 12 -27';
+  'M-9 -150L-8 -66C-8 -60 -12 -54 -14 -46C-16 -40 -18 -36 -17.5 -30C-17 -22 -15.5 -13 -13 -7C-12 -4.5 -10 -4 -9 -5.5C-8 -3 -6.5 0 -5 1.5C-3.5 3 -1.5 2 -2 -0.5C-2.5 -4 -3 -9 -1 -14L0.5 -15.5C2 -11 2.5 -6 3 -2C3.5 2 8 2.5 8.5 -1.5C9.5 -9 13 -16 14 -25C15 -36 12 -48 9.5 -56C8.5 -60 8 -64 8 -68L9 -150';
+/** Forefinger against middle finger, the ring finger behind, the ball of the thumb. */
+const HAND_DETAIL =
+  'M-9 -5.5C-10.5 -14 -12 -22 -12.5 -31M-15.2 -13C-15.8 -19 -16 -24 -15.6 -28M0.5 -15.5C3 -22 6 -27 7.5 -37';
 
 /** Small filled arrowhead with its tip at x y; direction in degrees (0 = right, 90 = down). */
 function arrowHead(x: number, y: number, direction: number) {
