@@ -9,7 +9,9 @@
  * How it applies:
  * - Every link, button, summary, label-less focusable ([tabindex]) gets the
  *   corners on :focus-visible. The pseudo-element is only created while
- *   focused and scales in with a short keyframe animation.
+ *   focused and pulls into focus with a short keyframe animation: it starts
+ *   `--vf-travel` further out and closes in (design round M-02). The travel is
+ *   the same few pixels on every element, whatever its size; nothing scales.
  * - `.viewfinder` keeps the corners mounted and also shows them on :hover
  *   (buttons, SPEC §3), transitioning instead of animating.
  * - Elements that cannot host pseudo-elements (img, input, select, textarea,
@@ -17,9 +19,10 @@
  *   its own ::after) keep the accent outline from base.css.
  * - Hosts get `position: relative` at zero specificity so the corners anchor
  *   to them; components may override it with absolute/fixed/sticky.
- * - The corners extend `--vf-offset` beyond the element: avoid
- *   `overflow: hidden` on direct containers of focusable elements, or pad
- *   them by at least that offset.
+ * - The corners extend `--vf-offset` beyond the element (plus `--vf-travel`
+ *   while they come in): avoid `overflow: hidden` on direct containers of
+ *   focusable elements, or pad them by at least that much; a tighter clipping
+ *   container lowers `--vf-travel` to what its padding allows.
  */
 
 :root {
@@ -27,6 +30,7 @@
   --vf-offset: 8px; /* distance outside the element's border box */
   --vf-stroke: 2px;
   --vf-color: var(--accent);
+  --vf-travel: 8px; /* the corners start this much further out and close in */
   --vf-duration: var(--dur-half); /* half beat (M-01); opacity runs on --dur-fast */
   /* Larger corners for buttons (Motion2-Buttons: 14px arms, 10px outside). */
   --vf-size-button: 14px;
@@ -44,7 +48,8 @@
 .viewfinder::after {
   content: '';
   position: absolute;
-  inset: calc(-1 * var(--vf-offset));
+  /* --vf-shift: how far out the corners currently stand (0 = in focus). */
+  inset: calc(-1 * (var(--vf-offset) + var(--vf-shift, 0px)));
   z-index: 1;
   pointer-events: none;
   background:
@@ -59,7 +64,7 @@
   background-repeat: no-repeat;
 }
 
-/* Focus: corners replace the outline and scale in from slightly outside. */
+/* Focus: corners replace the outline and close in from --vf-travel outside. */
 :where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(
     .focus-outline
   ):focus-visible {
@@ -69,40 +74,50 @@
 :where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(
     .focus-outline
   ):focus-visible::after {
-  animation: viewfinder-in var(--vf-duration) var(--ease) both;
+  animation:
+    viewfinder-in var(--vf-duration) var(--ease) both,
+    viewfinder-fade var(--dur-fast) var(--ease) both;
 }
 
+/* inset is layout, but only of this absolutely positioned pseudo-element. */
 @keyframes viewfinder-in {
   from {
+    inset: calc(-1 * (var(--vf-offset) + var(--vf-travel)));
+  }
+  to {
+    inset: calc(-1 * var(--vf-offset));
+  }
+}
+
+@keyframes viewfinder-fade {
+  from {
     opacity: 0;
-    transform: scale(1.25);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
 /* Hover corners (buttons): always mounted, hidden until hover or focus. */
 .viewfinder::after {
+  --vf-shift: var(--vf-travel);
   opacity: 0;
-  transform: scale(1.25);
   transition:
     opacity var(--dur-fast) var(--ease),
-    transform var(--vf-duration) var(--ease);
+    inset var(--vf-duration) var(--ease);
 }
 
 .viewfinder:focus-visible::after {
+  --vf-shift: 0px;
   opacity: 1;
-  transform: none;
   animation: none;
 }
 
 /* Hover corners only where a real pointer can hover (no sticky tap state). */
 @media (hover: hover) {
   .viewfinder:hover::after {
+    --vf-shift: 0px;
     opacity: 1;
-    transform: none;
     animation: none;
   }
 }

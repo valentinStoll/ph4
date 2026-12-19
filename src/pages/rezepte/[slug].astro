@@ -683,9 +683,9 @@ const pdfLinkData = {
       text-align: center;
     }
 
-    /* Full-width button: the hidden (scaled up) corners must not widen the page. */
+    /* Full-width button: the hidden corners (--vf-travel further out) must not widen the page. */
     .recipe-pdf__action :global(.button.recipe-pdf__button::after) {
-      transform: none;
+      --vf-shift: 0px;
     }
   }
 </style>

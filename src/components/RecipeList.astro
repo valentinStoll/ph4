@@ -392,8 +392,8 @@ const { recipes } = Astro.props;
   /* Corners for keyboard focus and hover; the mobile centre row only turns
      accent (Final-Mobil-Start). */
   .recipe-row:focus-visible .recipe-row__name::after {
+    --vf-shift: 0px;
     opacity: 1;
-    transform: none;
   }
 
   .recipe-row:focus-visible .recipe-row__photo {
@@ -407,8 +407,8 @@ const { recipes } = Astro.props;
     }
 
     .recipe-row:hover .recipe-row__name::after {
+      --vf-shift: 0px;
       opacity: 1;
-      transform: none;
     }
 
     .recipe-row:hover .recipe-row__meta {

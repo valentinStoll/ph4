@@ -106,3 +106,119 @@ test.describe('M-01 motion tokens', () => {
     expect(await read('.home-fold__plus')).toBe(`0.35s | ${EASE}`);
   });
 });
+
+// ---------- M-02: viewfinder corners pull into focus ----------
+
+test.describe('M-02 viewfinder corners', () => {
+  const RECIPE = `${basePath()}rezepte/br-01-weizenbrot/`;
+
+  /** Distance of the ::after corners outside the element, and their transform. */
+  const readCorners = (page: import('@playwright/test').Page, selector: string) =>
+    page.evaluate((target) => {
+      const element = document.querySelector(target)!;
+      const corners = getComputedStyle(element, '::after');
+      return {
+        outside: -parseFloat(corners.top),
+        opacity: corners.opacity,
+        transform: corners.transform,
+        width: element.getBoundingClientRect().width,
+      };
+    }, selector);
+
+  test('hidden corners wait the same 8px further out on large and small elements', async ({
+    page,
+  }) => {
+    await page.goto(HOME);
+    const name = await readCorners(page, '.recipe-row__name.viewfinder');
+    await page.goto(RECIPE);
+    const button = await readCorners(page, '.recipe-pdf__button');
+    const isMobile = page.viewportSize()!.width < 768;
+
+    // Name: offset 10px (mobile 8px) + travel 8px. Nothing scales any more.
+    expect(name.outside).toBe(isMobile ? 16 : 18);
+    expect(name.transform).toBe('none');
+    expect(name.opacity).toBe('0');
+    // Button: offset 10px + travel 8px; the full-width mobile button keeps its
+    // corners at the final 10px so they cannot widen the page.
+    expect(button.outside).toBe(isMobile ? 10 : 18);
+    expect(button.transform).toBe('none');
+    if (!isMobile) expect(name.width).toBeGreaterThan(button.width * 2);
+  });
+
+  test('hover brings the corners to their offset', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name.startsWith('mobile'), 'no hover on touch');
+    await page.goto(RECIPE);
+    const button = page.locator('.recipe-pdf__button');
+    await button.scrollIntoViewIfNeeded();
+    await button.hover();
+    await expect
+      .poll(async () => (await readCorners(page, '.recipe-pdf__button')).outside)
+      .toBe(10);
+    expect((await readCorners(page, '.recipe-pdf__button')).opacity).toBe('1');
+  });
+
+  test('keyboard focus: corners end at their offset, inside the page', async ({ page }) => {
+    await page.goto(HOME);
+    const link = page.locator('footer a').last();
+    await link.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+    const read = () =>
+      link.evaluate((element) => {
+        const corners = getComputedStyle(element, '::after');
+        return `${corners.top} ${corners.opacity}`;
+      });
+    await expect.poll(read).toBe('-8px 1');
+    // The travelling corners never make the page scroll sideways.
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+  });
+
+  test('reduced motion: corners stand at once', async ({ page }, testInfo) => {
+    test.skip(!testInfo.project.name.endsWith('-reduced'), 'reduced-motion projects only');
+    await page.goto(HOME);
+    const link = page.locator('footer a').last();
+    await link.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    // The site-wide reset (base.css) cuts both corner animations to 0.01ms.
+    const durations = await link.evaluate((element) => {
+      const corners = getComputedStyle(element, '::after');
+      return corners.animationDuration;
+    });
+    expect(durations).toBe('1e-05s');
+    await expect
+      .poll(() =>
+        link.evaluate((element) => {
+          const corners = getComputedStyle(element, '::after');
+          return `${corners.top} ${corners.opacity}`;
+        }),
+      )
+      .toBe('-8px 1');
+  });
+
+  test('menu links: the corners stay inside the clipping panel while they travel', async ({
+    page,
+  }) => {
+    await page.goto(HOME);
+    await page.locator('.morph-nav__toggle').click();
+    const panel = page.locator('.morph-nav__panel');
+    await expect(panel).toBeVisible();
+    const room = await panel.evaluate((element) => {
+      const style = getComputedStyle(element);
+      const link = element.querySelector('.morph-nav__link')!;
+      const linkStyle = getComputedStyle(link);
+      const travel = parseFloat(linkStyle.getPropertyValue('--vf-travel'));
+      const offset = parseFloat(linkStyle.getPropertyValue('--vf-offset'));
+      return {
+        reach: offset + travel,
+        top: parseFloat(style.paddingTop),
+        side: parseFloat(style.paddingLeft),
+      };
+    });
+    expect(room.reach).toBeLessThanOrEqual(room.top);
+    expect(room.reach).toBeLessThanOrEqual(room.side);
+  });
+});

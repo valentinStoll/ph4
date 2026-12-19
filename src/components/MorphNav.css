@@ -102,7 +102,10 @@
   /* Stay inside the viewport; the list scrolls if it is longer. */
   max-height: calc(100dvh - 2 * var(--morph-top) - var(--morph-pill-height));
   overflow-y: auto;
-  /* 10px top keeps the focus corners of the first link unclipped. */
+  /* 10px top keeps the focus corners of the first link unclipped. The panel
+     clips (overflow-y), so the corners come in from the 2px that this padding
+     leaves beyond their 8px offset, not from the full --vf-travel (M-02). */
+  --vf-travel: 2px;
   padding: 10px 16px 16px;
 }
 

@@ -79,10 +79,10 @@ const { class: extraClass } = Astro.props;
       font-size: 22px;
     }
 
-    /* Full width on mobile: the hidden (scaled up) viewfinder corners must not
-     * widen the page (same as the PDF button). */
+    /* Full width on mobile: the hidden viewfinder corners (standing
+     * --vf-travel further out) must not widen the page (same as the PDF button). */
     .lessons-link.viewfinder::after {
-      transform: none;
+      --vf-shift: 0px;
     }
   }
 </style>
