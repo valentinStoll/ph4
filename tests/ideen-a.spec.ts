@@ -29,6 +29,12 @@ const TEXT_FILE = /\.(html|css|js|xml|txt)$/;
 /** Anything that only the ideas round puts into a page. */
 const IDEA_TRACES = /data-idee|data-ideen|ph4-ideen|ph4Ideas|ideas-panel|ideen-videos|\/ideen\//;
 
+/** True once the registry marks the version as built; tests of unbuilt versions are skipped. */
+const isBuilt = (number: number, version: string) =>
+  IDEAS.some(
+    (idea) =>
+      idea.number === number && idea.versions.some((entry) => entry.id === version && entry.built),
+  );
 const isDesktop = (projectName: string) => projectName === 'desktop';
 const isReduced = (projectName: string) => projectName.endsWith('-reduced');
 const isMobile = (projectName: string) => projectName.startsWith('mobile');
@@ -312,4 +318,160 @@ ideasTest.describe('I-03 Foto aus dem Raster', () => {
       },
     );
   }
+});
+
+ideasTest.describe('I-01 pH-Skala als Horizont', () => {
+  /** Stem of the "4" and end of the ink, in units of the wordmark's font size (PhScale.astro). */
+  const STEM_EM = 1.2894;
+  const INK_BOTTOM_EM = 0.024;
+  const LOAF_DROP = 0.044;
+
+  async function openHome(page: Page, version?: string) {
+    await page.goto(version ? `${HOME}?idee=1${version}` : HOME);
+    await page.evaluate(() => document.fonts.ready);
+    await settleAnimations(page);
+  }
+
+  const geometry = (page: Page) =>
+    page.evaluate(() => {
+      const box = (selector: string) => {
+        const rect = document.querySelector(selector)!.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+      };
+      const four = document.querySelector<SVGLineElement>('.ph-scale__four')!;
+      const fourBox = four.getBoundingClientRect();
+      return {
+        fontSize: parseFloat(getComputedStyle(document.querySelector('.home-wordmark')!).fontSize),
+        wordmark: box('.home-wordmark'),
+        row: box('.home-wordmark-row'),
+        scale: box('.ph-scale'),
+        axis: box('.ph-scale__axis'),
+        ticks: box('.ph-scale__ticks'),
+        fourCentre: (fourBox.left + fourBox.right) / 2,
+        fourStroke: getComputedStyle(four).stroke,
+        loaf: box('.home-intro .oven-spring-loaf'),
+        lead: box('.home-intro__lead'),
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+      };
+    });
+
+  ideasTest('off by default: no scale, the intro is where it was', async ({ page }) => {
+    await openHome(page);
+    await expect(page.locator('.ph-scale')).toBeHidden();
+    await expect(page.locator('.ph-scale-lead-note')).toBeHidden();
+    await expect(page.locator('.home-intro__loaf')).toHaveCSS('position', 'relative');
+  });
+
+  for (const version of ['a', 'b', 'c']) {
+    ideasTest(
+      `${version}: 15 ticks, numbers 0, 7 and 14, one blue tick at 4, hidden from the accessibility tree`,
+      async ({ page }) => {
+        await openHome(page, version);
+        const scale = page.locator('.ph-scale');
+        await expect(scale).toBeVisible();
+        await expect(scale.locator('line.drawing__thin')).toHaveCount(15);
+        await expect(scale.locator('text')).toHaveText(['0', '7', '14']);
+        await expect(scale.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+        await expect(scale.locator('.visually-hidden')).toContainText('von 0 bis 14');
+        const state = await geometry(page);
+        expect(state.fourStroke).toBe('rgb(26, 53, 196)');
+        // Tick 4 sits at 4/14 of the ticks' width.
+        const expected = state.ticks.left + ((state.ticks.right - state.ticks.left) * 4) / 14;
+        expect(Math.abs(state.fourCentre - expected)).toBeLessThan(1);
+        expect(state.overflow).toBeLessThanOrEqual(0);
+        // The scale never overlaps the lead.
+        expect(state.scale.bottom).toBeLessThanOrEqual(state.lead.top);
+        const { violations } = await new AxeBuilder({ page })
+          .include('.home-wordmark-row')
+          .include('.home-intro')
+          .withTags(AA_TAGS)
+          .analyze();
+        expect(violations).toEqual([]);
+      },
+    );
+  }
+
+  ideasTest('a: the scale is as wide as the wordmark and moves nothing', async ({ page }) => {
+    await openHome(page);
+    const before = await geometry(page);
+    await openHome(page, 'a');
+    const state = await geometry(page);
+    const width = state.scale.right - state.scale.left;
+    expect(Math.abs(width - 1.426 * state.fontSize)).toBeLessThan(2);
+    expect(state.scale.top).toBeGreaterThan(state.wordmark.bottom);
+    // The room is there already (desktop) or is the scale's own (phones: only what follows moves).
+    expect(state.wordmark).toEqual(before.wordmark);
+    expect(state.loaf.left).toBe(before.loaf.left);
+  });
+
+  ideasTest(
+    'b: the axis spans the column, wordmark and loaf stand on it, 4 is under the stem',
+    async ({ page }, testInfo) => {
+      await openHome(page, 'b');
+      const state = await geometry(page);
+      expect(Math.abs(state.axis.left - state.row.left)).toBeLessThan(1);
+      expect(Math.abs(state.axis.right - state.row.right)).toBeLessThan(1);
+      if (isMobile(testInfo.project.name)) {
+        // Phones: full width under the wordmark, no claim that 4 meets the stem.
+        expect(state.axis.top).toBeGreaterThan(state.wordmark.bottom);
+        return;
+      }
+      const inkBottom = state.wordmark.bottom - INK_BOTTOM_EM * state.fontSize;
+      expect(Math.abs(state.axis.top - inkBottom)).toBeLessThan(1.5);
+      const stem = state.wordmark.left + STEM_EM * state.fontSize;
+      expect(Math.abs(state.fourCentre - stem)).toBeLessThan(1.5);
+      expect(Math.abs(state.ticks.right - state.row.right)).toBeLessThan(1);
+      // The stippled body (the sprite frame less its empty bottom rows) touches the axis.
+      const loafHeight = state.loaf.bottom - state.loaf.top;
+      expect(Math.abs(state.loaf.bottom - LOAF_DROP * loafHeight - state.axis.top)).toBeLessThan(2);
+      // The lead is below the line and still on the first screen.
+      expect(state.lead.top).toBeGreaterThan(state.axis.bottom);
+      expect(state.lead.bottom).toBeLessThan(page.viewportSize()!.height);
+      // Two blues on the first screen: the tick and the loaf's dimension line.
+      await expect(page.locator('.home-intro .dimension-line')).toBeVisible();
+      // Both notes stay.
+      await expect(page.locator('.home-wordmark-note--wide')).toBeVisible();
+      await expect(page.locator('.home-intro__note')).toBeVisible();
+    },
+  );
+
+  ideasTest(
+    'c: the loaf note moves under the lead, the scale draws itself once',
+    async ({ page }, testInfo) => {
+      await page.goto(`${HOME}?idee=1c`);
+      const scale = page.locator('.ph-scale');
+      if (!isReduced(testInfo.project.name)) {
+        const animation = await scale.evaluate((element) => {
+          const running = element.getAnimations()[0] as CSSAnimation | undefined;
+          return running && [running.animationName, running.effect?.getComputedTiming().duration];
+        });
+        expect(animation).toEqual(['idea1-draw', 700]);
+      }
+      await settleAnimations(page);
+      await expect(page.locator('.home-intro__note')).toBeHidden();
+      await expect(page.locator('.ph-scale-lead-note')).toBeVisible();
+      await expect(page.locator('.ph-scale-lead-note')).toContainText('damit dein brot');
+      await expect(page.locator('.ph-scale__four')).toHaveCSS('opacity', '1');
+      const state = await geometry(page);
+      expect(state.lead.top).toBeGreaterThan(state.axis.bottom);
+      if (isMobile(testInfo.project.name)) expect(state.loaf.bottom).toBeLessThan(state.lead.top);
+    },
+  );
+
+  ideasTest(
+    'the lead is there from the start; scale and notes follow, at once under reduced motion',
+    async ({ page }, testInfo) => {
+      await page.goto(`${HOME}?idee=1a`);
+      await expect(page.locator('.home-intro__lead')).toHaveCSS('opacity', '1');
+      const delays = await page.evaluate(() =>
+        ['.ph-scale', '.home-intro .dimension-line', '.home-intro__note'].map(
+          (selector) =>
+            document.querySelector(selector)!.getAnimations()[0]?.effect?.getComputedTiming().delay,
+        ),
+      );
+      expect(delays).toEqual(isReduced(testInfo.project.name) ? [0, 0, 0] : [1000, 1000, 1400]);
+      await settleAnimations(page);
+      await expect(page.locator('.ph-scale')).toHaveCSS('opacity', '1');
+    },
+  );
 });

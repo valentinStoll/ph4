@@ -1,0 +1,214 @@
+---
+/**
+ * I-01 "pH-Skala als Horizont" (docs/ideen/17-auswahl.md): a thin scale from
+ * 0 to 14 in the first screen of the home page, the tick at 4 is blue. The
+ * name of the site is a measured value, so it is measured. Sits in the
+ * wordmark row of the home page, right after the wordmark. No JS.
+ *
+ * - a: the scale under the wordmark, as wide as the wordmark.
+ * - b: the axis runs across the whole column as the horizon; the wordmark
+ *   stands on it and the loaf lies on it (PhScaleLayout.astro moves the
+ *   loaf). The ticks are indented so that tick 4 stands under the stem of
+ *   the "4"; the wordmark is not scaled. Phones: full width under the
+ *   wordmark, tick 4 where it falls.
+ * - c: as b, the lead moves below the line (PhScaleLayout.astro) and the
+ *   scale draws itself once from left to right (0.7s, `--ease-sweep`), then
+ *   the tick at 4 turns blue (0.2s).
+ *
+ * The drawing is aria-hidden; one hidden sentence says the same in words.
+ * No words at the scale, numbers only at 0, 7 and 14.
+ */
+import '../drawing.css';
+
+const TICKS = Array.from({ length: 15 }, (_, value) => value);
+const NUMBERED = [0, 7, 14];
+/** x of a pH value on the scale, in percent of its width. */
+const position = (value: number) => `${((value / 14) * 100).toFixed(4)}%`;
+const anchor = (value: number) => (value === 0 ? 'start' : value === 14 ? 'end' : 'middle');
+---
+
+<div class="ph-scale" data-ph-scale>
+  <span class="ph-scale__axis" aria-hidden="true"></span>
+  <svg
+    class="ph-scale__ticks drawing"
+    width="100%"
+    height="26"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {TICKS.map((value) => (
+      <line
+        class="drawing__thin"
+        x1={position(value)}
+        x2={position(value)}
+        y1="0"
+        y2={NUMBERED.includes(value) ? 10 : 6}
+      />
+    ))}
+    <line class="ph-scale__four" x1={position(4)} x2={position(4)} y1="0" y2="14"></line>
+    {NUMBERED.map((value) => (
+      <text class="drawing__label" x={position(value)} y="24" text-anchor={anchor(value)}>
+        {value}
+      </text>
+    ))}
+  </svg>
+  <!-- TODO(valentin): placeholder wording for screen readers. -->
+  <span class="visually-hidden">
+    Skala des pH-Werts von 0 bis 14, markiert ist der Wert 4 (platzhalter).
+  </span>
+</div>
+
+<style is:global>
+  /*
+   * Geometry of the wordmark in units of its font size (measured on the built
+   * page, Big Shoulders Stencil Display 900 "PH4"): the ink starts
+   * --idea1-ink-left after the left edge of the heading box, is
+   * --idea1-ink-width wide (with the full stop), and the stem of the "4" is
+   * centred at --idea1-stem.
+   */
+  .ph-scale {
+    display: none;
+  }
+
+  html[data-idee-1] {
+    --idea1-size: clamp(240px, 45vh, 50vw);
+    --idea1-ink-left: calc(0.041 * var(--idea1-size) - 6px);
+    --idea1-ink-width: calc(1.426 * var(--idea1-size));
+    --idea1-stem: calc(1.29 * var(--idea1-size) - 6px);
+    /* Distance of the axis below the wordmark row (the ink ends a little above the row's end). */
+    --idea1-gap: 12px;
+    /* Empty rows at the bottom of the loaf sprite, in percent of its height. */
+    --idea1-loaf-drop: 4.4%;
+  }
+
+  /* b and c: the wordmark stands on the axis (its ink ends 0.024em above the row's end). */
+  html:is([data-idee-1='b'], [data-idee-1='c']) {
+    --idea1-gap: calc(-0.024 * var(--idea1-size));
+  }
+
+  html[data-idee-1] .home-wordmark-row {
+    position: relative;
+  }
+
+  html[data-idee-1] .ph-scale {
+    display: block;
+    position: absolute;
+    top: calc(100% + var(--idea1-gap));
+    left: var(--idea1-ink-left);
+    width: var(--idea1-ink-width);
+    height: 26px;
+    pointer-events: none;
+  }
+
+  /* The axis: 1px ink. In b and c it is longer than the ticks (the horizon). */
+  html[data-idee-1] .ph-scale__axis {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  html[data-idee-1] .ph-scale__ticks {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  /* The one blue of the idea: the tick at 4, 2px. */
+  html[data-idee-1] .ph-scale__four {
+    stroke: var(--accent);
+    stroke-width: 2px;
+  }
+
+  /* b and c: the axis is the horizon of the column, the ticks start indented
+   * so that 4 is under the stem of the "4" and 14 at the right edge:
+   * left = stem - (width - stem) * 4 / 10. */
+  html:is([data-idee-1='b'], [data-idee-1='c']) .ph-scale {
+    left: 0;
+    width: 100%;
+  }
+
+  html:is([data-idee-1='b'], [data-idee-1='c']) .ph-scale__ticks {
+    --idea1-indent: calc(1.4 * var(--idea1-stem) - 40%);
+    left: var(--idea1-indent);
+    width: calc(100% - var(--idea1-indent));
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    html[data-idee-1] {
+      --idea1-size: 43vw;
+      --idea1-ink-left: calc(0.041 * var(--idea1-size));
+    }
+
+    /* In the flow between the wordmark and its note: the room is the scale's own. */
+    html[data-idee-1] .ph-scale {
+      position: relative;
+      top: auto;
+      flex: 0 0 var(--idea1-ink-width);
+      margin: 10px 0 6px var(--idea1-ink-left);
+    }
+
+    html:is([data-idee-1='b'], [data-idee-1='c']) .ph-scale {
+      flex-basis: 100%;
+      margin-left: 0;
+    }
+
+    html:is([data-idee-1='b'], [data-idee-1='c']) .ph-scale__ticks {
+      left: 0;
+      width: 100%;
+    }
+  }
+
+  @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
+    html[data-idee-1] {
+      --idea1-size: min(43vw, 27vh);
+    }
+  }
+
+  /*
+   * Order of the entrance (15-03 a, delays only): the wordmark sweeps in as
+   * today (1s), then the scale and the loaf's dimension line appear, last the
+   * two pencil notes. The lead is there from the start. Reduced motion: the
+   * global rule ends every animation at once.
+   */
+  @keyframes idea1-appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes idea1-draw {
+    from {
+      clip-path: inset(-4px 100% -30px -4px);
+    }
+    to {
+      clip-path: inset(-4px -4px -30px -4px);
+    }
+  }
+
+  html[data-idee-1] .ph-scale,
+  html[data-idee-1] .home-intro .dimension-line {
+    animation: idea1-appear var(--dur-fast) var(--ease) var(--dur-sweep) both;
+  }
+
+  html[data-idee-1] .home-wordmark-note,
+  html[data-idee-1] .home-intro .margin-note {
+    animation: idea1-appear var(--dur-fast) var(--ease) calc(2 * var(--dur)) both;
+  }
+
+  /* c: the scale draws itself after the wordmark, then 4 turns blue. */
+  html[data-idee-1='c'] .ph-scale {
+    animation: idea1-draw var(--dur) var(--ease-sweep) var(--dur-sweep) both;
+  }
+
+  html[data-idee-1='c'] .ph-scale__four {
+    animation: idea1-appear var(--dur-fast) var(--ease) calc(var(--dur-sweep) + var(--dur)) both;
+  }
+
+  /* Covered by the page wipe: wait, like the reveal sweeps (transition.css). */
+  html[data-idee-1].wipe-hold :is(.ph-scale, .ph-scale__four, .dimension-line, .margin-note) {
+    animation-play-state: paused;
+  }
+</style>
