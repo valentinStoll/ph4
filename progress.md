@@ -8,6 +8,24 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - **No push to GitHub until the site is finished.** Until Valentin says the site is done, nothing is pushed (no branch, no `main`).
 - **Disk rule (round 12):** after every round keep only the current and the previous round's screenshots in `.shots/`; delete older ones (and `test-results/`).
 
+## Design round, phase C: implementation (2026-12-19, branch design/final)
+
+Plan `docs/design/10-plan.md`, one commit per measure. M-07 ("foto folgt" in mono) and M-12 (mill video pausable) are dropped by Valentin and not built; none of Q-01 … Q-07 is built.
+
+- M-01 `58d5097` motion tokens (`--dur-half`, `--dur-panel`, two curves) · M-02 `c4105f2` viewfinder corners close in from 8px · M-03 `9c05d8b` type scale tokens · M-04 `5c0e2ca` plan toggle 20px / 40px · M-05 `92fd926` one button size · M-06 `b865c3d` `--section-gap`, `--page-end-gap` · M-08 `6824a67` crumb preview and overlay fade in · M-09 `8624456` parts sheet closes in 0.35s · M-10 `82a3fc7` FAQ tag above the question (phone) · M-11 `d0fd3a5` "Über pH4" head 72px · M-13 `f5e0e6b` mono minimum 10px · M-14 `b27e085` PDF tip weight 400 · M-15 `c376f84` "S-Fit" glued in the web parts list · M-16 `4943110` Merkhilfe heads right-aligned.
+- Tests for the measures: `tests/design.spec.ts`.
+
+Assumptions (design round, phase C):
+
+- M-02: inside the menu panel (it clips, `overflow-y: auto`, 10px top padding) the corners travel 2px instead of 8px, so they never leave the panel. Full-width phone buttons ("PDF laden", "Noch Fragen?") keep their hidden corners at the final offset, as before.
+- M-03: the plan names "Handy-Menü-Links 18 → 20", but the menu links are 30px at every width; the only 18px in the phone menu is the stencil wordmark (stencil sizes are out of scope). Nothing changed there. The FAQ answer subheading on the phone stays 18px.
+- M-03: phone sizes that the plan does not name stay as they are (17, 22, 26, 28px display steps); phone rules use a token where the value is one. Card values (18px) use `--fs-step`. The home lead's leading went 1.4 → 1.45 with all running text (first screen still holds; baseline `home-mobile` renewed).
+- M-03: the 404 title is `clamp(40px, 6vw, 72px)` (the two ends are scale steps; the former `8vh` bound is gone, so 1280 × 800 and 1512 × 860 both show 72px).
+- M-05: on phone landscape the 404 lead has 12px instead of 20px below it, so the 62px button stays on the first screen (B-064).
+- M-06: on the recipe page only the page end changed (plan); the 34px between its sections on the phone stay.
+- M-08: the preview leaves without a fade (plan: no delay on leaving; two previews never overlap while sweeping across names). The 70ms are the token `--delay-intent`.
+- M-16: the rule lives in `PartsList.astro` (the Merkhilfe is its feed table), not in `starter.astro`.
+
 ## Review round with 6 agents (2026-12-18, branch review/agenten)
 
 - Backup tag `sicherung-2026-12-18` (9b3085a) on the end of round 12; build/overnight frozen since.
