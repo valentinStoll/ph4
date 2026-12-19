@@ -7,8 +7,9 @@
  * the near one; each flap lies on the one before, so the row reads as a
  * zigzag lacing.
  *
- * Line types from src/styles/drawing.css: 2px for the basket and the outline
- * of the loaf, 1px for the seam, the flaps and the cane ring. A flap hides
+ * Line types from src/styles/drawing.css: 2px for the basket, 1px for the
+ * loaf, the seam, the flaps and the one cane ring (dough is drawn thin in all
+ * step drawings, 2px is for vessels). A flap hides
  * what lies under it: the covered parts of the lines are cut out by geometry
  * (03-einrollen.geometry.ts), since the drawing sits on the concrete texture
  * and has no opaque fill. Dough is the dot raster "Teig" (<DrawingPatterns />
@@ -21,16 +22,15 @@ import '../../styles/drawing.css';
 import DraftTag from '../DraftTag.astro';
 import { arrowAlong, coveredBy, pathOf, smooth, type Point } from './03-einrollen.geometry';
 
-const FRAME = { width: 164, height: 212 };
-const NUMBER_AT: Point = [0, 10];
-const WORD_AT: Point = [0, 209];
+/** The frame shows y 10 to 200 of the drawing; number and word are a caption under it. */
+const FRAME = { top: 10, width: 164, height: 190 };
 
 /** The basket and the loaf share one centre. */
 const CENTRE_X = 82;
 const CENTRE_Y = 104;
 const BASKET = { radiusX: 72, radiusY: 90 };
-const RIM = { radiusX: 66.5, radiusY: 84.5 };
-const CANE_RING = { radiusX: 61, radiusY: 79 };
+/** The one ring of the cane that is drawn (Valentin: less detail in the basket). */
+const RIM = { radiusX: 64, radiusY: 82 };
 const LOAF = { radiusX: 51, radiusY: 71 };
 
 /** The flaps: 7 in a row from the far end, in turns from the left (even) and the right. */
@@ -91,13 +91,8 @@ function flap(index: number, flapsLaid: number) {
     at(-26, 10),
     rootBottom,
   ]);
-  // The pull shows as two fine creases from the root towards the tip.
-  const creases = [
-    smooth([at(-30, -1.5), at(-22, 0), at(-12, 3)]),
-    smooth([at(-29, 4), at(-20, 5.5), at(-8, 8.5)]),
-  ];
   const move = smooth([at(-33, 1), at(-18, 4), at(5, 10.5)]);
-  return { edge, creases, area: edge, move };
+  return { edge, area: edge, move };
 }
 
 /** Wavy seam along the middle of the loaf. */
@@ -115,11 +110,8 @@ function frameWith(flapsLaid: number, showMove: boolean) {
   const flaps = Array.from({ length: flapsLaid }, (_, index) => flap(index, flapsLaid));
   const areas = flaps.map(({ area }) => area);
   let lines = coveredBy(seam, areas).visible;
-  flaps.forEach(({ edge, creases }, index) => {
-    const above = areas.slice(index + 1);
-    lines += coveredBy(edge, above).visible;
-    const moving = showMove && index === flapsLaid - 1;
-    if (!moving) creases.forEach((crease) => (lines += coveredBy(crease, above).visible));
+  flaps.forEach(({ edge }, index) => {
+    lines += coveredBy(edge, areas.slice(index + 1)).visible;
   });
   const outline = pathOf(loafOutline(flapsLaid), true);
   return {
@@ -146,61 +138,54 @@ const seamLeader = `M${CENTRE_X + 1} ${CENTRE_Y + 44}L${SEAM_WORD_AT[0] - 8} ${S
 ---
 
 <figure class="step-graphic-04" data-step-graphic="04">
-  <div class="step-graphic-04__frames">
+  <ol class="step-graphic-04__frames">
     {FRAMES.map((frame, index) => (
-      <svg
-        class="drawing step-graphic-04__frame"
-        width={FRAME.width}
-        height={FRAME.height}
-        viewBox={`0 0 ${FRAME.width} ${FRAME.height}`}
-        aria-hidden="true"
-        focusable="false"
-        data-frame={index + 1}
-      >
-        <ellipse
-          class="drawing__edge"
-          cx={CENTRE_X}
-          cy={CENTRE_Y}
-          rx={BASKET.radiusX}
-          ry={BASKET.radiusY}
-        />
-        <ellipse
-          class="drawing__thin"
-          cx={CENTRE_X}
-          cy={CENTRE_Y}
-          rx={RIM.radiusX}
-          ry={RIM.radiusY}
-        />
-        <ellipse
-          class="drawing__thin"
-          cx={CENTRE_X}
-          cy={CENTRE_Y}
-          rx={CANE_RING.radiusX}
-          ry={CANE_RING.radiusY}
-        />
-        <path class="drawing__dots" stroke="none" d={frame.outline} />
-        <path class="drawing__edge" d={frame.outline} />
-        <path class="drawing__thin" d={frame.lines} />
-        {frame.move && <path class="drawing__thin" d={frame.move} />}
-        {index === 0 && (
-          <>
-            <path class="drawing__thin" d={seamLeader} />
-            <text class="drawing__label" x={SEAM_WORD_AT[0]} y={SEAM_WORD_AT[1]}>
-              {SEAM_WORD}
-            </text>
-          </>
-        )}
-        <text class="drawing__label" x={NUMBER_AT[0]} y={NUMBER_AT[1]}>
-          {index + 1}
-        </text>
-        <text class="drawing__label" x={WORD_AT[0]} y={WORD_AT[1]}>
-          {frame.word}
-        </text>
-      </svg>
+      <li class="step-graphic-04__frame" data-frame={index + 1}>
+        <svg
+          class="drawing"
+          width={FRAME.width}
+          height={FRAME.height}
+          viewBox={`0 ${FRAME.top} ${FRAME.width} ${FRAME.height}`}
+          aria-hidden="true"
+          focusable="false"
+        >
+          <ellipse
+            class="drawing__edge"
+            cx={CENTRE_X}
+            cy={CENTRE_Y}
+            rx={BASKET.radiusX}
+            ry={BASKET.radiusY}
+          />
+          <ellipse
+            class="drawing__thin"
+            cx={CENTRE_X}
+            cy={CENTRE_Y}
+            rx={RIM.radiusX}
+            ry={RIM.radiusY}
+          />
+          <path class="drawing__dots" stroke="none" d={frame.outline} />
+          <path class="drawing__thin" d={frame.outline} />
+          <path class="drawing__thin" d={frame.lines} />
+          {frame.move && <path class="step-graphic-04__arrow" d={frame.move} />}
+          {index === 0 && (
+            <>
+              <path class="drawing__thin" d={seamLeader} />
+              <text class="drawing__label" x={SEAM_WORD_AT[0]} y={SEAM_WORD_AT[1]}>
+                {SEAM_WORD}
+              </text>
+            </>
+          )}
+        </svg>
+        <p class="drawing-note step-graphic-04__caption">
+          <span class="step-graphic-04__number">{index + 1}</span>
+          <span>{frame.word}</span>
+        </p>
+      </li>
     ))}
-  </div>
+  </ol>
   <p class="drawing-note step-graphic-04__note">
-    beschriftung <DraftTag />
+    beschriftungen
+    <DraftTag />
   </p>
   <figcaption class="visually-hidden">{TEXT_ALTERNATIVE}</figcaption>
 </figure>
@@ -214,20 +199,55 @@ const seamLeader = `M${CENTRE_X + 1} ${CENTRE_Y + 44}L${SEAM_WORD_AT[0] - 8} ${S
     text-transform: none;
   }
 
+  /* Frames of a fixed width in a row, as in drawing 07: they wrap to two
+   * columns on a phone and stand one below the other in a narrow column. */
   .step-graphic-04__frames {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 24px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step-graphic-04__frame {
+    flex: none;
+    width: 164px;
   }
 
   /* Fixed size, never fluid: lines stay 1px and 2px, the dots keep their grid. */
-  .step-graphic-04__frame {
-    flex: none;
+  .step-graphic-04__frame .drawing {
     max-width: none;
   }
 
-  .step-graphic-04__note {
-    margin: 6px 0 0;
+  .step-graphic-04__caption {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0 0;
     text-transform: lowercase;
+  }
+
+  .step-graphic-04__number {
+    flex: none;
+    min-width: 1.5em;
+    padding-right: 6px;
+    border-right: var(--rule-thin) solid var(--ink);
+  }
+
+  .step-graphic-04__note {
+    margin: 16px 0 0;
+    text-transform: lowercase;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .step-graphic-04__frames {
+      gap: 24px 16px;
+    }
+  }
+
+  /* Arrow: thin line, solid head. */
+  .step-graphic-04__arrow {
+    fill: var(--ink);
+    stroke-linejoin: miter;
   }
 </style>
