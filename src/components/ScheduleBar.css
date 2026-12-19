@@ -18,6 +18,11 @@
   display: none;
 }
 
+/* A note of some amounts only (ScheduleBar.astro), with its stroke. */
+.schedule [data-note-factors][hidden] {
+  display: none;
+}
+
 .schedule-empty {
   color: var(--ink);
 }

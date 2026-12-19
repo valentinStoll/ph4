@@ -20,6 +20,11 @@
  * `<template data-factors="…">`; the recipe controls put in the one of the
  * chosen amount. Without the script the 1× text stands.
  *
+ * A margin note that belongs to some amounts only (`noteFactors`; the
+ * ciabatta's "nur teilen" where the dough is divided) sits in a
+ * `[data-note-factors]` wrapper that the recipe controls hide at the other
+ * amounts. Without the script the 1× state stands.
+ *
  * The bake step (`bake: true`) gets the bake-time hint for other amounts
  * below its margin note, outside the note target, so the note's arrow keeps
  * pointing at the step text (B-103). Recipes with `bakeTimeHint: false` get
@@ -32,7 +37,7 @@
  */
 import type { RecipePlan, RecipeStep } from '../lib/recipes';
 import { SITE_NOTES } from '../content/site';
-import { stepVersions } from '../lib/stepVersions';
+import { noteShowsAt, stepVersions } from '../lib/stepVersions';
 import MarginNote from './MarginNote.astro';
 import StepDrawings from './StepDrawings.astro';
 import WorkPlanStepText from './WorkPlanStepText.astro';
@@ -138,7 +143,7 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
                       step.note && step.extraNote && 'work-plan__notes--paired',
                     ]}
                   >
-                    {step.note && (
+                    {step.note && !step.noteFactors && (
                       <MarginNote
                         arrowDirection="up"
                         size={14}
@@ -148,6 +153,23 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
                       >
                         {step.note}
                       </MarginNote>
+                    )}
+                    {step.note && step.noteFactors && (
+                      <span
+                        class="work-plan__factor-note"
+                        data-note-factors={step.noteFactors.join(' ')}
+                        hidden={!noteShowsAt(step.noteFactors, 1)}
+                      >
+                        <MarginNote
+                          arrowDirection="up"
+                          size={14}
+                          {...noteLook(number, 0)}
+                          {...(step.extraNote ? { tipAt: '74%' } : {})}
+                          class="work-plan__note"
+                        >
+                          {step.note}
+                        </MarginNote>
+                      </span>
                     )}
                     {step.extraNote && (
                       <span
@@ -276,6 +298,12 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
   .work-plan__text :global(.work-plan__note) {
     contain: inline-size;
     margin-top: 2px;
+  }
+
+  /* A note of some amounts only: the wrapper is no box of its own, so the
+   * note sits exactly as without it. */
+  .work-plan__factor-note {
+    display: contents;
   }
 
   /* Two notes on one step (BR-06): side by side, each arrow at the middle

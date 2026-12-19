@@ -87,7 +87,7 @@ const sheetLines = toSheetLines(
         : line,
     ),
 );
-const tip = pickTip(plan.steps, []);
+const tip = pickTip(plan.steps, [], factor);
 const segments = splitRingedValues(sheetLines.map((line) => glueUnits(line.text)));
 // "MM/JJ" for the signature. The 1024 px sidebar texture lives in public/pdf/
 // (smaller than the web texture, keeps the PDFs small); being a public file it

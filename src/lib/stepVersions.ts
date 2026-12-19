@@ -45,3 +45,12 @@ export function stepVersions(step: StepWordings): StepVersion[] {
   }
   return versions;
 }
+
+/**
+ * Whether a note that belongs to some amounts only (`noteFactors` of a step,
+ * `factors` of a schedule note) shows at a factor. A note without the list
+ * shows at every amount.
+ */
+export function noteShowsAt(factors: number[] | undefined, factor: number): boolean {
+  return !factors || factors.includes(factor);
+}

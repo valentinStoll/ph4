@@ -8,7 +8,8 @@
  *   and `data-dash`) are rewritten for the factor;
  * - `[data-step-version]` (a step text whose wording follows the amount) gets
  *   the content of its sibling `<template data-factors="…">` of the factor,
- *   and `[data-drawing][data-factors]` drawings show for their factors only;
+ *   `[data-drawing][data-factors]` drawings and `[data-note-factors]` notes
+ *   (work plan, schedule) show for their factors only;
  * - `[data-factor-hint]` (below the bake step of the work plan, `bake: true`)
  *   shows the bake-time hint of the active factor and stays hidden at 1×;
  * - buttons `[data-recipe-option="variant|plan|factor"][data-value]` set the
@@ -93,8 +94,9 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
   });
   // A step whose wording follows the amount: put in the wording of this factor
   // (before the amounts below, so its grams are scaled like all others).
-  const factorOf = (element: HTMLElement) =>
-    (element.dataset.factors ?? '').split(' ').includes(String(state.factor));
+  const isOfFactor = (factors: string | undefined) =>
+    (factors ?? '').split(' ').includes(String(state.factor));
+  const factorOf = (element: HTMLElement) => isOfFactor(element.dataset.factors);
   root.querySelectorAll<HTMLElement>('[data-step-version]').forEach((version) => {
     const wording = [
       ...(version.parentElement?.querySelectorAll<HTMLTemplateElement>(
@@ -106,6 +108,11 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
   // Drawings that follow the amount (StepDrawings.astro, the ciabatta's pieces).
   root.querySelectorAll<HTMLElement>('[data-drawing][data-factors]').forEach((drawing) => {
     drawing.hidden = !factorOf(drawing);
+  });
+  // Notes of some amounts only (the ciabatta's "teilen" where it is divided).
+  // `toggleAttribute`: the stroke of a schedule note is an SVG element.
+  root.querySelectorAll<HTMLElement | SVGElement>('[data-note-factors]').forEach((note) => {
+    note.toggleAttribute('hidden', !isOfFactor(note.dataset.noteFactors));
   });
   root.querySelectorAll<HTMLElement>('[data-amount]').forEach((element) => {
     const { amount, amountTo, dash, unit = '' } = element.dataset;

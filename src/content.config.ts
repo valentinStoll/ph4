@@ -88,12 +88,29 @@ const stepWordingByFactorSchema = z
     message: `wording by factor: the keys must be factors other than 1 (${OTHER_FACTORS.join(', ')})`,
   });
 
+/**
+ * The amounts at which a note shows, where it does not fit every amount
+ * (Valentin, 2026-12-20: the ciabatta's "teilen" notes fall away where the
+ * dough is not divided). Without the field a note shows at every amount.
+ */
+const noteFactorsSchema = z
+  .array(z.number())
+  .min(1)
+  .refine(
+    (factors) => factors.every((factor) => ['1', ...OTHER_FACTORS].includes(String(factor))),
+    {
+      message: `note factors: only the factors of "andere menge" (1, ${OTHER_FACTORS.join(', ')})`,
+    },
+  );
+
 const stepSchema = z.object({
   phase: z.string().min(1),
   text: z.string().min(1),
   // Empty while a placeholder step has no duration yet.
   duration: z.union([z.literal(''), durationSchema]),
   note: z.string().optional(),
+  // The amounts at which `note` shows (src/lib/stepVersions.ts, noteShowsAt).
+  noteFactors: noteFactorsSchema.optional(),
   // Round 5, block 19: a second margin note on the same step, optionally only
   // for some flour variants (e.g. the Dinkel note on BR-02).
   extraNote: z
@@ -127,6 +144,8 @@ const scheduleNoteSchema = z.object({
   text: z.string().min(1),
   row: z.number().int().min(0).max(2),
   align: z.enum(['left', 'right']),
+  // The amounts at which the note shows (its tick stays).
+  factors: noteFactorsSchema.optional(),
 });
 
 const scheduleSchema = z

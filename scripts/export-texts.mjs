@@ -68,6 +68,9 @@ const recipes = recipeFiles
   .filter(({ data }) => data.published);
 const fmtNum = (n) => String(n).replace('.', ',');
 const pos = (i) => String(i + 1).padStart(2, '0');
+/** A note of some amounts only (noteFactors / factors): " (nur bei 1×, 1,5×, 2×)". */
+const shownAt = (factors) =>
+  factors ? ` (nur bei ${factors.map((factor) => `${fmtNum(factor)}×`).join(', ')})` : '';
 
 // ---------- Überall ----------
 group(
@@ -884,7 +887,12 @@ for (const { file, slug, data } of recipes) {
           st(text),
         );
       if (step.duration) row(`${base} · Dauer · ${src}.duration`, step.duration, E);
-      if (step.note) row(`${base} · Randnotiz · ${src}.note`, step.note, st(step.note));
+      if (step.note)
+        row(
+          `${base} · Randnotiz${shownAt(step.noteFactors)} · ${src}.note`,
+          step.note,
+          st(step.note),
+        );
     });
   });
   // Schedule
@@ -911,7 +919,11 @@ for (const { file, slug, data } of recipes) {
       ),
     );
     sched.notes.forEach((n, i) =>
-      row(`Zeitplan „${plan.label}“ · Handgriff ${i + 1} · ${src}.notes[${i}]`, n.text, st(n.text)),
+      row(
+        `Zeitplan „${plan.label}“ · Handgriff ${i + 1}${shownAt(n.factors)} · ${src}.notes[${i}]`,
+        n.text,
+        st(n.text),
+      ),
     );
   });
   row(

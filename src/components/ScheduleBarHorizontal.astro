@@ -10,6 +10,7 @@
  * bar width, or hides it where it does not fit (B-102).
  */
 import type { ScheduleView } from '../lib/schedule';
+import { noteShowsAt } from '../lib/stepVersions';
 import ScheduleChip from './ScheduleChip.astro';
 
 interface Props {
@@ -27,6 +28,8 @@ const TICK_CENTRE_PX = 1.5;
       <>
         <svg
           class="sh__stroke"
+          data-note-factors={note.factors?.join(' ')}
+          {...(noteShowsAt(note.factors, 1) ? {} : { hidden: true })}
           style={`left: calc(${note.offset} + ${TICK_CENTRE_PX}px)`}
           width={note.startX}
           height={note.startY}
@@ -37,6 +40,8 @@ const TICK_CENTRE_PX = 1.5;
         <p
           class="schedule__note sh__note"
           data-cluster={note.cluster}
+          data-note-factors={note.factors?.join(' ')}
+          hidden={!noteShowsAt(note.factors, 1)}
           style={`left: calc(${note.offset} + ${TICK_CENTRE_PX + note.startX}px); bottom: ${note.startY}px; --angle: -${note.angle}deg`}
         >
           {note.text}

@@ -11,9 +11,15 @@
  * `data-plan="<plan id>"`; switch plans by toggling the `hidden` attribute
  * (prop `hidden` sets the initial state). Example clock times are always
  * drawn below the bar, there is no clock toggle.
+ *
+ * A note that belongs to some amounts only (`factors`; the ciabatta's
+ * "teilen") carries `data-note-factors` in the drawings and in the list; the
+ * recipe controls hide it at the other amounts (its tick stays). Without the
+ * script the 1× state stands.
  */
 import type { RecipePlan } from '../lib/recipes';
 import { buildScheduleView, exampleTimeAt, scheduleSpan } from '../lib/schedule';
+import { noteShowsAt } from '../lib/stepVersions';
 import ScheduleBarHorizontal from './ScheduleBarHorizontal.astro';
 import ScheduleBarVertical from './ScheduleBarVertical.astro';
 import './ScheduleBar.css';
@@ -67,7 +73,10 @@ const captionId = `schedule-${plan.id}-caption`;
           <p>Handgriffe:</p>
           <ol>
             {view.notesInOrder.map((note) => (
-              <li>
+              <li
+                data-note-factors={note.factors?.join(' ')}
+                hidden={!noteShowsAt(note.factors, 1)}
+              >
                 {describeTime(note.at)}: {note.text}
               </li>
             ))}

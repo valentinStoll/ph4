@@ -1,6 +1,6 @@
 // Content preparation for the recipe PDF (SPEC §8, PDF3-4-Lebendig-Spalte).
 import { TODO_MARKER, stripDraftMarker } from './draftText';
-import { stepPdfAt, stepTextAt } from './stepVersions';
+import { noteShowsAt, stepPdfAt, stepTextAt } from './stepVersions';
 
 export interface PdfLine {
   /** Daypart label ("mittags") or, for steps outside the dayparts, the plan's phase ("tag 2"). */
@@ -67,6 +67,8 @@ interface PlanStepInput {
   text: string;
   duration: string;
   note?: string;
+  /** The amounts at which `note` shows (src/lib/stepVersions.ts). */
+  noteFactors?: number[];
   /** Valentin's own wording for the sheet (B-092); else the full step text. */
   pdf?: string;
   /** The baking step: its times are in the text, so no duration is added. */
@@ -125,13 +127,17 @@ export const TIP_PREFIX = 'tipp: ';
  * else the first given answer that is not a placeholder (round 5: recipes no
  * longer have their own FAQ, so the sheet passes none), that fits on one line
  * (MAX_TIP_CHARS); else the placeholder, so Valentin writes a short one.
+ * A note of some amounts only (`noteFactors`) counts on the sheets of those.
  */
 export function pickTip(
   steps: PlanStepInput[],
   faq: { answer: string }[],
+  factor = 1,
 ): { text: string; isPlaceholder: boolean } {
   const candidates = [
-    ...steps.flatMap((step) => (step.note ? [step.note] : [])),
+    ...steps.flatMap((step) =>
+      step.note && noteShowsAt(step.noteFactors, factor) ? [step.note] : [],
+    ),
     ...faq.filter((entry) => !entry.answer.includes(TODO_MARKER)).map((entry) => entry.answer),
   ];
   const fitting = candidates.find((text) => TIP_PREFIX.length + text.length <= MAX_TIP_CHARS);

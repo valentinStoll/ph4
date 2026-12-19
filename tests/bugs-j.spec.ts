@@ -191,6 +191,10 @@ test.describe('B-092: PDF lines are never cut, the tip is one line', () => {
       pickTip([{ phase: 'a', text: 't', duration: '', note: long }], [{ answer: short }]),
     ).toEqual({ text: short, isPlaceholder: false });
     expect(TIP_PREFIX.length + short.length).toBeLessThanOrEqual(MAX_TIP_CHARS);
+    // A note of some amounts only is a tip on the sheets of those amounts only.
+    const divided = [{ phase: 'a', text: 't', duration: '', note: short, noteFactors: [1, 2] }];
+    expect(pickTip(divided, [], 2)).toEqual({ text: short, isPlaceholder: false });
+    expect(pickTip(divided, [], 0.5).isPlaceholder).toBe(true);
   });
 });
 

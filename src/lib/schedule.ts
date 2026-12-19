@@ -55,7 +55,14 @@ export interface ScheduleInput {
   start: { day: ScheduleDay; clock: string };
   segments: { from: number; to: number; kind: SegmentKind; label: string; duration: string }[];
   ticks: number[];
-  notes: { at: number; text: string; row: number; align: 'left' | 'right' }[];
+  notes: {
+    at: number;
+    text: string;
+    row: number;
+    align: 'left' | 'right';
+    /** The amounts at which the note shows; without it at every amount. */
+    factors?: number[];
+  }[];
 }
 
 /** Day bands shorter than this stay unlabeled (SPEC §6: "~2.5h"). */
@@ -301,9 +308,9 @@ export interface ScheduleView {
   /** Vertical room in px the rotated horizontal notes need above the bar. */
   horizontalNotesHeight: number;
   /** Vertical notes in time order; `offset` is the centre in px on the vertical bar. */
-  verticalNotes: { text: string; offset: string }[];
+  verticalNotes: { text: string; offset: string; factors?: number[] }[];
   /** Notes in time order with their example time (screen-reader list). */
-  notesInOrder: { at: number; text: string }[];
+  notesInOrder: { at: number; text: string; factors?: number[] }[];
   /** Legend entries for the segment kinds that occur, in SEGMENT_KINDS order. */
   legend: { kind: SegmentKind; label: string }[];
 }
@@ -311,6 +318,8 @@ export interface ScheduleView {
 /** A diagonal note on the horizontal bar. */
 export interface HorizontalNote {
   text: string;
+  /** The amounts at which the note shows; without it at every amount. */
+  factors?: number[];
   /** Tick position on the axis (CSS percentage). */
   offset: string;
   /** Note start relative to the tick centre at the top of the tick, in px (y up). */
@@ -526,6 +535,7 @@ function layoutHorizontalNotes(schedule: ScheduleInput): {
     );
     return {
       text: note.text,
+      factors: note.factors,
       offset: toAxisPercent(schedule, note.at),
       startX: Math.round(dx * 10) / 10,
       startY: Math.round(dy * 10) / 10,
@@ -571,8 +581,8 @@ function estimateNoteLines(text: string): number {
  */
 function placeVerticalNotes(
   schedule: ScheduleInput,
-  notes: { at: number; text: string }[],
-): { text: string; offset: string }[] {
+  notes: { at: number; text: string; factors?: number[] }[],
+): { text: string; offset: string; factors?: number[] }[] {
   let previousEdge = -Infinity;
   return notes.map((note) => {
     const lines = estimateNoteLines(note.text);
@@ -580,7 +590,7 @@ function placeVerticalNotes(
     const own = (percentOnAxis(schedule, note.at) / 100) * VERTICAL_BAR_PX;
     const centre = Math.max(own, previousEdge + half);
     previousEdge = centre + half;
-    return { text: note.text, offset: `${centre.toFixed(1)}px` };
+    return { text: note.text, offset: `${centre.toFixed(1)}px`, factors: note.factors };
   });
 }
 

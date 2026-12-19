@@ -375,8 +375,27 @@ for (const [factor, pieces, says, head] of [
       expect(text).toBe(
         `Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. ${says} und leicht in die Länge ziehen. 30–40 min ruhen lassen.`,
       );
-      // The note keeps pointing at the step text.
-      await expect(step.locator('.work-plan__note')).toBeVisible();
+      // Valentin, 2026-12-20: the note "nur teilen" and the schedule note "teilen"
+      // show only where the dough is divided; the other notes stay.
+      const stepNote = step.locator('.work-plan__note');
+      const scheduleNotes = page.locator('[data-schedule]:not([hidden]) .schedule__note:visible');
+      const spokenNotes = page.locator('[data-schedule]:not([hidden]) ol li:not([hidden])');
+      if (pieces === 1) {
+        await expect(stepNote).toBeHidden();
+        await expect(scheduleNotes.filter({ hasText: 'teilen' })).toHaveCount(0);
+        await expect(spokenNotes.filter({ hasText: ': teilen' })).toHaveCount(0);
+      } else {
+        await expect(stepNote).toBeVisible();
+        await expect(stepNote).toHaveText(
+          'nicht mehr formen, nur teilen. die luft soll im teig bleiben.',
+        );
+        await expect(scheduleNotes.filter({ hasText: /^(← )?teilen$/ })).toHaveCount(1);
+        await expect(spokenNotes.filter({ hasText: ': teilen' })).toHaveCount(1);
+      }
+      await expect(scheduleNotes.filter({ hasText: 'ab in den ofen' })).toHaveCount(1);
+      await expect(scheduleNotes).toHaveCount(
+        plan === 'nacht' ? 8 - Number(pieces === 1) : 6 - Number(pieces === 1),
+      );
       await expect(page.locator('[data-yield]').first()).toHaveText(head);
 
       const divide = (await shownDrawings(page)).filter((drawing) => drawing.kind === 'divide');
@@ -435,6 +454,53 @@ test('ciabatta: the amount buttons change text and drawing in place', async ({ p
   await page.goto(recipeUrl('br-07-ciabatta', '?menge=0.5'));
   await expect(step).toContainText('Nicht teilen');
   await expect(step).not.toContainText('Streifen');
+});
+
+test('ciabatta: the "teilen" notes go and come back with the amount buttons', async ({
+  page,
+}, testInfo) => {
+  test.skip(
+    isMobile(testInfo.project.name),
+    'same script; the phone is covered by the address above',
+  );
+  await openPage(page, recipeUrl('br-07-ciabatta'));
+  const stepNote = page
+    .locator('.work-plan__table:not([hidden]) .work-plan__row')
+    .filter({ hasText: 'bemehlte Fläche' })
+    .locator('.work-plan__note');
+  const scheduleNote = page
+    .locator('[data-schedule]:not([hidden]) .schedule__note:visible')
+    .filter({ hasText: /^(← )?teilen$/ });
+  await expect(stepNote).toBeVisible();
+  await expect(scheduleNote).toHaveCount(1);
+  await page.locator('.recipe-aside [data-scale-toggle]').click();
+  await page.locator('.recipe-aside [data-recipe-option="factor"][data-value="0.75"]').click();
+  await expect(stepNote).toBeHidden();
+  await expect(scheduleNote).toHaveCount(0);
+  await page.locator('.recipe-aside [data-recipe-option="factor"][data-value="1.5"]').click();
+  await expect(stepNote).toBeVisible();
+  await expect(scheduleNote).toHaveCount(1);
+});
+
+test.describe('ciabatta without the script', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the 1× state stands, with both "teilen" notes', async ({ page }) => {
+    await page.goto(recipeUrl('br-07-ciabatta'));
+    const step = page
+      .locator('.work-plan__table:not([hidden]) .work-plan__row')
+      .filter({ hasText: 'bemehlte Fläche' });
+    await expect(step).toContainText('In 2 Streifen teilen');
+    await expect(step.locator('.work-plan__note')).toBeVisible();
+    await expect(
+      page
+        .locator('[data-schedule]:not([hidden]) .schedule__note:visible')
+        .filter({ hasText: /^(← )?teilen$/ }),
+    ).toHaveCount(1);
+    // Per plan: the step note, the spoken list, the stroke and the two drawn notes.
+    await expect(page.locator('[data-note-factors="1 1.5 2"]')).toHaveCount(10);
+    await expect(page.locator('[data-note-factors][hidden]')).toHaveCount(0);
+  });
 });
 
 test('the Roggenmischbrot shows only the cut', async ({ page }) => {

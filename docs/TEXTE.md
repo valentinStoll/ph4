@@ -1300,7 +1300,7 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang bei 0,75× · br-07-ciabatta.md › plans.tag.steps[5].textByFactor | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. Nicht teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang bei 1,5× · br-07-ciabatta.md › plans.tag.steps[5].textByFactor | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 3 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Dauer · br-07-ciabatta.md › plans.tag.steps[5].duration | 30–40 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Randnotiz · br-07-ciabatta.md › plans.tag.steps[5].note | nicht mehr formen, nur teilen. die luft soll im teig bleiben. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Randnotiz (nur bei 1×, 1,5×, 2×) · br-07-ciabatta.md › plans.tag.steps[5].note | nicht mehr formen, nur teilen. die luft soll im teig bleiben. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[6].text | Den Ofen mit Blech und einer Schale Wasser auf 240 °C vorheizen, am besten schon während der Ruhezeit. Die Ciabatta mit dem Backpapier aufs heiße Blech setzen und 10 min mit Dampf backen. Dann die Wasserschale herausnehmen und 10–15 min fertig backen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Dauer · br-07-ciabatta.md › plans.tag.steps[6].duration | 20–25 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 080 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[7].text | 30–40 min auskühlen lassen. | Entwurf |
@@ -1334,7 +1334,7 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang bei 0,75× · br-07-ciabatta.md › plans.nacht.steps[8].textByFactor | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. Nicht teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang bei 1,5× · br-07-ciabatta.md › plans.nacht.steps[8].textByFactor | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 3 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 090 · Dauer · br-07-ciabatta.md › plans.nacht.steps[8].duration | 30–40 min | Entwurf |
-| Arbeitsplan „Über Nacht“ · 090 · Randnotiz · br-07-ciabatta.md › plans.nacht.steps[8].note | nicht mehr formen, nur teilen. die luft soll im teig bleiben. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 090 · Randnotiz (nur bei 1×, 1,5×, 2×) · br-07-ciabatta.md › plans.nacht.steps[8].note | nicht mehr formen, nur teilen. die luft soll im teig bleiben. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 100 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[9].text | Den Ofen mit Blech und einer Schale Wasser auf 240 °C vorheizen, am besten schon während der Ruhezeit. Die Ciabatta mit dem Backpapier aufs heiße Blech setzen und 10 min mit Dampf backen. Dann die Wasserschale herausnehmen und 10–15 min fertig backen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 100 · Dauer · br-07-ciabatta.md › plans.nacht.steps[9].duration | 20–25 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · 110 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[10].text | 30–40 min auskühlen lassen. | Entwurf |
@@ -1350,7 +1350,7 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Zeitplan „An einem Tag“ · Handgriff 2 · br-07-ciabatta.md › plans.tag.schedule.notes[1] | mehl + wasser mischen | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 3 · br-07-ciabatta.md › plans.tag.schedule.notes[2] | starter + salz rein | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 4 · br-07-ciabatta.md › plans.tag.schedule.notes[3] | falten, nasse hände | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 5 · br-07-ciabatta.md › plans.tag.schedule.notes[4] | teilen | Entwurf |
+| Zeitplan „An einem Tag“ · Handgriff 5 (nur bei 1×, 1,5×, 2×) · br-07-ciabatta.md › plans.tag.schedule.notes[4] | teilen | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 6 · br-07-ciabatta.md › plans.tag.schedule.notes[5] | ab in den ofen | Entwurf |
 | Zeitplan „Über Nacht“ · Tagesnamen unter der Leiste (aus dem Start vorabend 18:00) · br-07-ciabatta.md › plans.nacht.schedule.start | vorabend / tag 1 / tag 2 | fertig |
 | Zeitplan „Über Nacht“ · Abschnitt 1 (Name / Dauer) · br-07-ciabatta.md › plans.nacht.schedule.segments[0] | starter / über nacht | Entwurf |
@@ -1368,7 +1368,7 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Zeitplan „Über Nacht“ · Handgriff 4 · br-07-ciabatta.md › plans.nacht.schedule.notes[3] | starter + salz rein | Entwurf |
 | Zeitplan „Über Nacht“ · Handgriff 5 · br-07-ciabatta.md › plans.nacht.schedule.notes[4] | falten, nasse hände | Entwurf |
 | Zeitplan „Über Nacht“ · Handgriff 6 · br-07-ciabatta.md › plans.nacht.schedule.notes[5] | in die dose, kühlschrank | Entwurf |
-| Zeitplan „Über Nacht“ · Handgriff 7 · br-07-ciabatta.md › plans.nacht.schedule.notes[6] | teilen | Entwurf |
+| Zeitplan „Über Nacht“ · Handgriff 7 (nur bei 1×, 1,5×, 2×) · br-07-ciabatta.md › plans.nacht.schedule.notes[6] | teilen | Entwurf |
 | Zeitplan „Über Nacht“ · Handgriff 8 · br-07-ciabatta.md › plans.nacht.schedule.notes[7] | ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Ciabatta | fertig |
 | Knopf zur FAQ der Startseite (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Noch Fragen? → | fertig |
