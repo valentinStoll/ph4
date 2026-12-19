@@ -39,7 +39,7 @@ export const IDEAS_A: IdeaEntry[] = [
       {
         id: 'b',
         label: 'ohne Blau: Linien fahren an die Ränder, der Name wandert in den Rezeptkopf',
-        built: false,
+        built: true,
       },
     ],
   },
