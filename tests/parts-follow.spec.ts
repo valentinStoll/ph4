@@ -99,7 +99,7 @@ test.describe('the Stückliste reads along', () => {
     page,
   }, testInfo) => {
     test.skip(!isMobile(testInfo.project.name), 'the bar is a phone element');
-    await openPage(page, recipeUrl('br-07-ciabatta'));
+    await openPage(page, recipeUrl('br-07-ciabatta', '?plan=nacht'));
     await readStep(page, '050');
     expect(await barLine(page)).toBe('03, 05 2 zutaten');
     await readStep(page, '030');

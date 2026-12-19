@@ -105,8 +105,9 @@ test.describe('51. plan notes', () => {
     tag: ["wenn's mal schnell gehen muss"],
   };
   const FOCACCIA = {
-    nacht: ['meine empfehlung', 'für ein stärkeres sauerteig-aroma'],
-    tag: ['mild und frisch, mit wenig säure'],
+    // Valentin, 2026-12-19: the one-day plan is the recommendation here.
+    tag: ['meine empfehlung', 'mild und frisch, mit wenig säure'],
+    nacht: ['für ein stärkeres sauerteig-aroma'],
   };
   const NOTES: [string, string, Record<string, string[]>][] = [
     ['br-01-weizenbrot', 'nacht', BREAD],
@@ -121,8 +122,8 @@ test.describe('51. plan notes', () => {
         nacht: ['für bessere verträglichkeit und eine sauerteig-note'],
       },
     ],
-    ['br-06-focaccia', 'nacht', FOCACCIA],
-    ['br-07-ciabatta', 'nacht', FOCACCIA],
+    ['br-06-focaccia', 'tag', FOCACCIA],
+    ['br-07-ciabatta', 'tag', FOCACCIA],
   ];
 
   for (const [slug, recommended, notes] of NOTES) {

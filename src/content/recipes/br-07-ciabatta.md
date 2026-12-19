@@ -15,9 +15,40 @@ variants:
       - { amount: 30, unit: g, name: "Wasser (mit dem Salz)" }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 10, unit: g, name: Salz }
-# Round 8, block 51: Valentin recommends the overnight plan (also the default).
-recommendedPlan: nacht
+# Valentin, 2026-12-19: the one-day plan is the recommendation and the default
+# (the first plan is the one a page opens with).
+recommendedPlan: tag
 plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): prüfen
+  - id: tag
+    label: An einem Tag
+    choiceNote: "mild und frisch, mit wenig säure"
+    duration: ca. 10 h
+    steps:
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
+      - { phase: Morgens, text: "Mehl mit 370 g Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "mehl + 370 g wasser mischen (autolyse)", duration: "45 min", note: "autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein." }
+      - { phase: Morgens, text: "Starter einarbeiten und 30 min ruhen lassen.", pdf: "starter einarbeiten, 30 min ruhen", duration: "30 min" }
+      - { phase: Morgens, text: "Salz mit den restlichen 30 g Wasser einarbeiten und 30 min ruhen lassen.", pdf: "salz + 30 g wasser einarbeiten, 30 min ruhen", duration: "30 min", note: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." }
+      - { phase: Mittags, text: "Stockgare mit 4 Runden Dehnen und Falten im Abstand von 30 min, mit nassen Händen. Dann weiter gehen lassen, bis der Teig etwa +70 % Volumen hat.", pdf: "stockgare, 4× falten alle 30 min, nasse hände, bis +70 %", duration: "ca. 3 h", note: "nasse hände, sonst klebt alles." }
+      - { phase: Nachmittags, text: "Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 4 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen.", pdf: "auf bemehlte fläche kippen, nicht entgasen, 4 streifen, auf backpapier, leicht lang ziehen, ruhen", duration: "30–40 min", note: "nicht mehr formen, nur teilen. die luft soll im teig bleiben." }
+      - { phase: Nachmittags, text: "Den Ofen mit Blech und einer Schale Wasser auf 240 °C vorheizen, am besten schon während der Ruhezeit. Die Ciabatta mit dem Backpapier aufs heiße Blech setzen und 10 min mit Dampf backen. Dann die Wasserschale herausnehmen und 10–15 min fertig backen.", pdf: "ofen mit blech + wasserschale auf 240 °C vorheizen · mit papier aufs heiße blech, 10 min mit dampf · wasser raus, 10–15 min fertig", duration: "20–25 min", bake: true }
+      - { phase: Nachmittags, text: "30–40 min auskühlen lassen.", pdf: "auskühlen", duration: "30–40 min" }
+    schedule:
+      start: { day: tag 1, clock: "06:30" }
+      segments:
+        - { from: 0, to: 3.5, kind: starter, label: starter, duration: "3–6 h" }
+        - { from: 3.5, to: 4.25, kind: dough, label: autolyse, duration: "45 min" }
+        - { from: 4.25, to: 8.5, kind: dough, label: stockgare, duration: "ca. 4 h" }
+        - { from: 8.5, to: 9.17, kind: dough, label: ruhen, duration: "30–40 min" }
+        - { from: 9.17, to: 9.55, kind: oven, label: ofen, duration: "20–25 min" }
+        - { from: 9.55, to: 10.17, kind: cool, label: auskühlen, duration: "30–40 min" }
+      ticks: [0, 3.5, 4.25, 4.75, 5.25, 5.75, 6.25, 6.75, 8.5, 9.17]
+      notes:
+        - { at: 0, text: "starter füttern", row: 0, align: left }
+        - { at: 3.5, text: "mehl + wasser mischen", row: 1, align: left }
+        - { at: 4.25, text: "starter + salz rein", row: 0, align: left }
+        - { at: 5.25, text: "falten, nasse hände", row: 2, align: left }
+        - { at: 8.5, text: "teilen", row: 1, align: left }
+        - { at: 9.17, text: "ab in den ofen", row: 0, align: right }
   - id: nacht
     label: Über Nacht
     choiceNote: "für ein stärkeres sauerteig-aroma"
@@ -57,36 +88,6 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
         - { at: 20, text: "in die dose, kühlschrank", row: 2, align: left }
         - { at: 37.5, text: "teilen", row: 1, align: left }
         - { at: 38.17, text: "ab in den ofen", row: 0, align: right }
-  - id: tag
-    label: An einem Tag
-    choiceNote: "mild und frisch, mit wenig säure"
-    duration: ca. 10 h
-    steps:
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
-      - { phase: Morgens, text: "Mehl mit 370 g Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "mehl + 370 g wasser mischen (autolyse)", duration: "45 min", note: "autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein." }
-      - { phase: Morgens, text: "Starter einarbeiten und 30 min ruhen lassen.", pdf: "starter einarbeiten, 30 min ruhen", duration: "30 min" }
-      - { phase: Morgens, text: "Salz mit den restlichen 30 g Wasser einarbeiten und 30 min ruhen lassen.", pdf: "salz + 30 g wasser einarbeiten, 30 min ruhen", duration: "30 min", note: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." }
-      - { phase: Mittags, text: "Stockgare mit 4 Runden Dehnen und Falten im Abstand von 30 min, mit nassen Händen. Dann weiter gehen lassen, bis der Teig etwa +70 % Volumen hat.", pdf: "stockgare, 4× falten alle 30 min, nasse hände, bis +70 %", duration: "ca. 3 h", note: "nasse hände, sonst klebt alles." }
-      - { phase: Nachmittags, text: "Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 4 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen.", pdf: "auf bemehlte fläche kippen, nicht entgasen, 4 streifen, auf backpapier, leicht lang ziehen, ruhen", duration: "30–40 min", note: "nicht mehr formen, nur teilen. die luft soll im teig bleiben." }
-      - { phase: Nachmittags, text: "Den Ofen mit Blech und einer Schale Wasser auf 240 °C vorheizen, am besten schon während der Ruhezeit. Die Ciabatta mit dem Backpapier aufs heiße Blech setzen und 10 min mit Dampf backen. Dann die Wasserschale herausnehmen und 10–15 min fertig backen.", pdf: "ofen mit blech + wasserschale auf 240 °C vorheizen · mit papier aufs heiße blech, 10 min mit dampf · wasser raus, 10–15 min fertig", duration: "20–25 min", bake: true }
-      - { phase: Nachmittags, text: "30–40 min auskühlen lassen.", pdf: "auskühlen", duration: "30–40 min" }
-    schedule:
-      start: { day: tag 1, clock: "06:30" }
-      segments:
-        - { from: 0, to: 3.5, kind: starter, label: starter, duration: "3–6 h" }
-        - { from: 3.5, to: 4.25, kind: dough, label: autolyse, duration: "45 min" }
-        - { from: 4.25, to: 8.5, kind: dough, label: stockgare, duration: "ca. 4 h" }
-        - { from: 8.5, to: 9.17, kind: dough, label: ruhen, duration: "30–40 min" }
-        - { from: 9.17, to: 9.55, kind: oven, label: ofen, duration: "20–25 min" }
-        - { from: 9.55, to: 10.17, kind: cool, label: auskühlen, duration: "30–40 min" }
-      ticks: [0, 3.5, 4.25, 4.75, 5.25, 5.75, 6.25, 6.75, 8.5, 9.17]
-      notes:
-        - { at: 0, text: "starter füttern", row: 0, align: left }
-        - { at: 3.5, text: "mehl + wasser mischen", row: 1, align: left }
-        - { at: 4.25, text: "starter + salz rein", row: 0, align: left }
-        - { at: 5.25, text: "falten, nasse hände", row: 2, align: left }
-        - { at: 8.5, text: "teilen", row: 1, align: left }
-        - { at: 9.17, text: "ab in den ofen", row: 0, align: right }
 bakeTimeHint: false  # loaf hint does not fit tin/tray bakes, TODO(valentin): eigene werte
 published: true
 ---

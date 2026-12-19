@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-19. Gesamt: **1444 Texte**, davon **411 fertig**, **1011 Entwurf**, **22 TODO(valentin)**.
+Stand: 2026-12-19. Gesamt: **1437 Texte**, davon **411 fertig**, **1004 Entwurf**, **22 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -1126,20 +1126,20 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | --- | --- | --- |
 | Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro | Focaccia · pH4 | fertig |
 | Suchmaschinen und Link-Vorschau · Beschreibung · br-06-focaccia.md › subtitle | Viel Wasser, gutes Olivenöl und Meersalz. Außen knusprig, innen luftig mit großen Poren. | Entwurf |
-| Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro | BR-06 / Focaccia / BR-06 · über nacht · ca. 24 h | fertig |
+| Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro | BR-06 / Focaccia / BR-06 · an einem tag · ca. 10 h | fertig |
 | Hero · Code · br-06-focaccia.md › code | BR-06 | fertig |
 | Hero · Titel (auch Navigation, Rezeptliste, Schriftfeld) · br-06-focaccia.md › title | Focaccia | fertig |
 | Hero · Untertitel · br-06-focaccia.md › subtitle | Viel Wasser, gutes Olivenöl und Meersalz. Außen knusprig, innen luftig mit großen Poren. | Entwurf |
-| Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-06-focaccia.md › plans.nacht.duration | ca. 24 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-06-focaccia.md › plans.tag.duration | ca. 10 h | Entwurf |
+| Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-06-focaccia.md › plans.nacht.duration | ca. 24 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · Maßlinie · br-06-focaccia.md › loaf.lengthCm, loaf.widthCm | 30 × 20 cm | Entwurf |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Focaccia etwa 30 cm lang und 20 cm breit | Entwurf |
 | Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-06-focaccia.md › variants[0].label | Standard | Entwurf |
-| Umschalter plan · Option 1 · br-06-focaccia.md › plans.nacht.label | Über Nacht | fertig |
-| Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, PlanToggle.astro) · br-06-focaccia.md › plans.nacht.choiceNote | meine empfehlung / für ein stärkeres sauerteig-aroma | fertig |
-| Umschalter plan · Option 2 · br-06-focaccia.md › plans.tag.label | An einem Tag | fertig |
-| Umschalter plan · Notiz bei Hover/Antippen · br-06-focaccia.md › plans.tag.choiceNote | mild und frisch, mit wenig säure | fertig |
+| Umschalter plan · Option 1 · br-06-focaccia.md › plans.tag.label | An einem Tag | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, PlanToggle.astro) · br-06-focaccia.md › plans.tag.choiceNote | meine empfehlung / mild und frisch, mit wenig säure | fertig |
+| Umschalter plan · Option 2 · br-06-focaccia.md › plans.nacht.label | Über Nacht | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen · br-06-focaccia.md › plans.nacht.choiceNote | für ein stärkeres sauerteig-aroma | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-06-focaccia.md › loaf.yieldLabel | 1 Focaccia | Entwurf |
 | Stückliste · Kopf bei 0,5× / 1,5× / 2× · br-06-focaccia.md › loaf.scaledYields | kleines Focaccia / großes Focaccia / 2 Focaccias | Entwurf |
 | Stückliste · Pos. 01 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[0] | 500 g / Weizenmehl T55, mind. 12 % Eiweiß | Entwurf |
@@ -1148,13 +1148,30 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Stückliste · Pos. 04 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[3] | 15 ml / Olivenöl (im Teig) | Entwurf |
 | Stückliste · Pos. 05 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[4] | 10 g / Salz | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-06-focaccia.md › loaf.basket | backform, ca. 30 × 20 cm | Entwurf |
-| Schriftfeld · plan, nur Desktop („Über Nacht“) · br-06-focaccia.md › plans.nacht.label | Über Nacht | fertig |
-| Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-06-focaccia.md › plans.nacht.duration | ca. 24 h | Entwurf |
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-06-focaccia.md › plans.tag.label | An einem Tag | fertig |
 | Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-06-focaccia.md › plans.tag.duration | ca. 10 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („Über Nacht“) · br-06-focaccia.md › plans.nacht.label | Über Nacht | fertig |
+| Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-06-focaccia.md › plans.nacht.duration | ca. 24 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume von der focaccia | fertig |
+| Arbeitsplan „An einem Tag“ · Phase ab 010 · br-06-focaccia.md › plans.tag.steps[0].phase | Morgens | Entwurf |
+| Arbeitsplan „An einem Tag“ · 010 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[0].text | Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 010 · Dauer · br-06-focaccia.md › plans.tag.steps[0].duration | 3–6 h | Entwurf |
+| Arbeitsplan „An einem Tag“ · Phase ab 020 · br-06-focaccia.md › plans.tag.steps[1].phase | Mittags | Entwurf |
+| Arbeitsplan „An einem Tag“ · 020 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[1].text | Mehl, Wasser und Starter mischen. Dann Salz und 15 ml Olivenöl einarbeiten. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 020 · Randnotiz · br-06-focaccia.md › plans.tag.steps[1].note | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
+| Arbeitsplan „An einem Tag“ · Phase ab 030 · br-06-focaccia.md › plans.tag.steps[2].phase | Nachmittags | Entwurf |
+| Arbeitsplan „An einem Tag“ · 030 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[2].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten. Ab dem Starter gerechnet dauert die Stockgare etwa 5 h. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 030 · Dauer · br-06-focaccia.md › plans.tag.steps[2].duration | ca. 5 h | Entwurf |
+| Arbeitsplan „An einem Tag“ · Phase ab 040 · br-06-focaccia.md › plans.tag.steps[3].phase | Abends | Entwurf |
+| Arbeitsplan „An einem Tag“ · 040 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[3].text | Die Form mit Backpapier auslegen und reichlich Olivenöl hineingeben. Den Teig hineingeben, mit geölten Fingern in die Ecken schieben und 45 min ruhen lassen. Nicht mehr falten. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 040 · Dauer · br-06-focaccia.md › plans.tag.steps[3].duration | 45 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 040 · Randnotiz · br-06-focaccia.md › plans.tag.steps[3].note | mit geölten fingern in die ecken schieben und kleine kuhlen in den teig drücken. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[4].text | Den Ofen auf 220 °C vorheizen. Mit geölten Fingern Dellen in den Teig drücken, Olivenöl und grobes Meersalz darauf geben, dazu Belag nach Wahl. Auf der untersten Schiene 22–25 min bei 220 °C backen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 050 · Dauer · br-06-focaccia.md › plans.tag.steps[4].duration | 22–25 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[5].text | Sofort aus der Form nehmen und 15–20 min auskühlen lassen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Dauer · br-06-focaccia.md › plans.tag.steps[5].duration | 15–20 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 010 · br-06-focaccia.md › plans.nacht.steps[0].phase | Vorabend | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Arbeitsgang · br-06-focaccia.md › plans.nacht.steps[0].text | Starter aus dem Kühlschrank nehmen und füttern. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Dauer · br-06-focaccia.md › plans.nacht.steps[0].duration | 5 min | Entwurf |
@@ -1177,23 +1194,17 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Arbeitsplan „Über Nacht“ · 070 · Dauer · br-06-focaccia.md › plans.nacht.steps[6].duration | 22–25 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · 080 · Arbeitsgang · br-06-focaccia.md › plans.nacht.steps[7].text | Sofort aus der Form nehmen und 15–20 min auskühlen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 080 · Dauer · br-06-focaccia.md › plans.nacht.steps[7].duration | 15–20 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · Phase ab 010 · br-06-focaccia.md › plans.tag.steps[0].phase | Morgens | Entwurf |
-| Arbeitsplan „An einem Tag“ · 010 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[0].text | Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 010 · Dauer · br-06-focaccia.md › plans.tag.steps[0].duration | 3–6 h | Entwurf |
-| Arbeitsplan „An einem Tag“ · Phase ab 020 · br-06-focaccia.md › plans.tag.steps[1].phase | Mittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 020 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[1].text | Mehl, Wasser und Starter mischen. Dann Salz und 15 ml Olivenöl einarbeiten. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 020 · Randnotiz · br-06-focaccia.md › plans.tag.steps[1].note | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
-| Arbeitsplan „An einem Tag“ · Phase ab 030 · br-06-focaccia.md › plans.tag.steps[2].phase | Nachmittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 030 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[2].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten. Ab dem Starter gerechnet dauert die Stockgare etwa 5 h. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 030 · Dauer · br-06-focaccia.md › plans.tag.steps[2].duration | ca. 5 h | Entwurf |
-| Arbeitsplan „An einem Tag“ · Phase ab 040 · br-06-focaccia.md › plans.tag.steps[3].phase | Abends | Entwurf |
-| Arbeitsplan „An einem Tag“ · 040 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[3].text | Die Form mit Backpapier auslegen und reichlich Olivenöl hineingeben. Den Teig hineingeben, mit geölten Fingern in die Ecken schieben und 45 min ruhen lassen. Nicht mehr falten. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 040 · Dauer · br-06-focaccia.md › plans.tag.steps[3].duration | 45 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 040 · Randnotiz · br-06-focaccia.md › plans.tag.steps[3].note | mit geölten fingern in die ecken schieben und kleine kuhlen in den teig drücken. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[4].text | Den Ofen auf 220 °C vorheizen. Mit geölten Fingern Dellen in den Teig drücken, Olivenöl und grobes Meersalz darauf geben, dazu Belag nach Wahl. Auf der untersten Schiene 22–25 min bei 220 °C backen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Dauer · br-06-focaccia.md › plans.tag.steps[4].duration | 22–25 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[5].text | Sofort aus der Form nehmen und 15–20 min auskühlen lassen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Dauer · br-06-focaccia.md › plans.tag.steps[5].duration | 15–20 min | Entwurf |
+| Zeitplan „An einem Tag“ · Tagesnamen unter der Leiste (aus dem Start tag 1 09:30) · br-06-focaccia.md › plans.tag.schedule.start | tag 1 | fertig |
+| Zeitplan „An einem Tag“ · Abschnitt 1 (Name / Dauer) · br-06-focaccia.md › plans.tag.schedule.segments[0] | starter / 3–6 h | Entwurf |
+| Zeitplan „An einem Tag“ · Abschnitt 2 (Name / Dauer) · br-06-focaccia.md › plans.tag.schedule.segments[1] | stockgare / ca. 5 h | Entwurf |
+| Zeitplan „An einem Tag“ · Abschnitt 3 (Name / Dauer) · br-06-focaccia.md › plans.tag.schedule.segments[2] | in der form / 45 min | Entwurf |
+| Zeitplan „An einem Tag“ · Abschnitt 4 (Name / Dauer) · br-06-focaccia.md › plans.tag.schedule.segments[3] | ofen / 22–25 min | Entwurf |
+| Zeitplan „An einem Tag“ · Abschnitt 5 (Name / Dauer) · br-06-focaccia.md › plans.tag.schedule.segments[4] | auskühlen / 15–20 min | Entwurf |
+| Zeitplan „An einem Tag“ · Handgriff 1 · br-06-focaccia.md › plans.tag.schedule.notes[0] | starter füttern | Entwurf |
+| Zeitplan „An einem Tag“ · Handgriff 2 · br-06-focaccia.md › plans.tag.schedule.notes[1] | mischen, salz + öl rein | Entwurf |
+| Zeitplan „An einem Tag“ · Handgriff 3 · br-06-focaccia.md › plans.tag.schedule.notes[2] | dehnen & falten | Entwurf |
+| Zeitplan „An einem Tag“ · Handgriff 4 · br-06-focaccia.md › plans.tag.schedule.notes[3] | in die form | Entwurf |
+| Zeitplan „An einem Tag“ · Handgriff 5 · br-06-focaccia.md › plans.tag.schedule.notes[4] | dellen, ab in den ofen | Entwurf |
 | Zeitplan „Über Nacht“ · Tagesnamen unter der Leiste (aus dem Start vorabend 21:00) · br-06-focaccia.md › plans.nacht.schedule.start | vorabend / tag 1 / tag 2 | fertig |
 | Zeitplan „Über Nacht“ · Abschnitt 1 (Name / Dauer) · br-06-focaccia.md › plans.nacht.schedule.segments[0] | starter / über nacht | Entwurf |
 | Zeitplan „Über Nacht“ · Abschnitt 2 (Name / Dauer) · br-06-focaccia.md › plans.nacht.schedule.segments[1] | starter / 3–6 h | Entwurf |
@@ -1209,17 +1220,6 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Zeitplan „Über Nacht“ · Handgriff 5 · br-06-focaccia.md › plans.nacht.schedule.notes[4] | in die form, kühlschrank | Entwurf |
 | Zeitplan „Über Nacht“ · Handgriff 6 · br-06-focaccia.md › plans.nacht.schedule.notes[5] | raus aus dem kühlschrank | Entwurf |
 | Zeitplan „Über Nacht“ · Handgriff 7 · br-06-focaccia.md › plans.nacht.schedule.notes[6] | dellen, ab in den ofen | Entwurf |
-| Zeitplan „An einem Tag“ · Tagesnamen unter der Leiste (aus dem Start tag 1 09:30) · br-06-focaccia.md › plans.tag.schedule.start | tag 1 | fertig |
-| Zeitplan „An einem Tag“ · Abschnitt 1 (Name / Dauer) · br-06-focaccia.md › plans.tag.schedule.segments[0] | starter / 3–6 h | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 2 (Name / Dauer) · br-06-focaccia.md › plans.tag.schedule.segments[1] | stockgare / ca. 5 h | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 3 (Name / Dauer) · br-06-focaccia.md › plans.tag.schedule.segments[2] | in der form / 45 min | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 4 (Name / Dauer) · br-06-focaccia.md › plans.tag.schedule.segments[3] | ofen / 22–25 min | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 5 (Name / Dauer) · br-06-focaccia.md › plans.tag.schedule.segments[4] | auskühlen / 15–20 min | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 1 · br-06-focaccia.md › plans.tag.schedule.notes[0] | starter füttern | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 2 · br-06-focaccia.md › plans.tag.schedule.notes[1] | mischen, salz + öl rein | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 3 · br-06-focaccia.md › plans.tag.schedule.notes[2] | dehnen & falten | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 4 · br-06-focaccia.md › plans.tag.schedule.notes[3] | in die form | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 5 · br-06-focaccia.md › plans.tag.schedule.notes[4] | dellen, ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Focaccia | fertig |
 | Knopf zur FAQ der Startseite (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Noch Fragen? → | fertig |
 
@@ -1233,20 +1233,20 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | --- | --- | --- |
 | Browser-Tab und Link-Vorschau · Titel · BaseLayout.astro | Ciabatta · pH4 | fertig |
 | Suchmaschinen und Link-Vorschau · Beschreibung · br-07-ciabatta.md › subtitle | Dünne, splittrige Kruste und eine offene, glänzende Krume. Zum Belegen oder einfach mit Olivenöl. | Entwurf |
-| Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro | BR-07 / Ciabatta / BR-07 · über nacht · ca. 27 h | fertig |
+| Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro | BR-07 / Ciabatta / BR-07 · an einem tag · ca. 10 h | fertig |
 | Hero · Code · br-07-ciabatta.md › code | BR-07 | fertig |
 | Hero · Titel (auch Navigation, Rezeptliste, Schriftfeld) · br-07-ciabatta.md › title | Ciabatta | fertig |
 | Hero · Untertitel · br-07-ciabatta.md › subtitle | Dünne, splittrige Kruste und eine offene, glänzende Krume. Zum Belegen oder einfach mit Olivenöl. | Entwurf |
-| Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-07-ciabatta.md › plans.nacht.duration | ca. 27 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-07-ciabatta.md › plans.tag.duration | ca. 10 h | Entwurf |
+| Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-07-ciabatta.md › plans.nacht.duration | ca. 27 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · Maßlinie · br-07-ciabatta.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Ciabatta, TODO(valentin): maße | TODO(valentin) |
 | Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-07-ciabatta.md › variants[0].label | Standard | Entwurf |
-| Umschalter plan · Option 1 · br-07-ciabatta.md › plans.nacht.label | Über Nacht | fertig |
-| Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, PlanToggle.astro) · br-07-ciabatta.md › plans.nacht.choiceNote | meine empfehlung / für ein stärkeres sauerteig-aroma | fertig |
-| Umschalter plan · Option 2 · br-07-ciabatta.md › plans.tag.label | An einem Tag | fertig |
-| Umschalter plan · Notiz bei Hover/Antippen · br-07-ciabatta.md › plans.tag.choiceNote | mild und frisch, mit wenig säure | fertig |
+| Umschalter plan · Option 1 · br-07-ciabatta.md › plans.tag.label | An einem Tag | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, PlanToggle.astro) · br-07-ciabatta.md › plans.tag.choiceNote | meine empfehlung / mild und frisch, mit wenig säure | fertig |
+| Umschalter plan · Option 2 · br-07-ciabatta.md › plans.nacht.label | Über Nacht | fertig |
+| Umschalter plan · Notiz bei Hover/Antippen · br-07-ciabatta.md › plans.nacht.choiceNote | für ein stärkeres sauerteig-aroma | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-07-ciabatta.md › loaf.yieldLabel | 2 Ciabatta | Entwurf |
 | Stückliste · Kopf bei 0,5× / 1,5× / 2× · br-07-ciabatta.md › loaf.scaledYields | 1 Ciabatta / 3 Ciabatta / 4 Ciabatta | Entwurf |
 | Stückliste · Pos. 01 (Menge / Zutat) · br-07-ciabatta.md › variants[0].ingredients[0] | 500 g / Weizenmehl T55, mind. 12 % Eiweiß | Entwurf |
@@ -1255,13 +1255,36 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Stückliste · Pos. 04 (Menge / Zutat) · br-07-ciabatta.md › variants[0].ingredients[3] | 120 g / Starter | Entwurf |
 | Stückliste · Pos. 05 (Menge / Zutat) · br-07-ciabatta.md › variants[0].ingredients[4] | 10 g / Salz | Entwurf |
 | Stückliste · Fußzeile (Gärkorb/Form) · br-07-ciabatta.md › loaf.basket | blech mit backpapier | Entwurf |
-| Schriftfeld · plan, nur Desktop („Über Nacht“) · br-07-ciabatta.md › plans.nacht.label | Über Nacht | fertig |
-| Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-07-ciabatta.md › plans.nacht.duration | ca. 27 h | Entwurf |
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-07-ciabatta.md › plans.tag.label | An einem Tag | fertig |
 | Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-07-ciabatta.md › plans.tag.duration | ca. 10 h | Entwurf |
+| Schriftfeld · plan, nur Desktop („Über Nacht“) · br-07-ciabatta.md › plans.nacht.label | Über Nacht | fertig |
+| Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-07-ciabatta.md › plans.nacht.duration | ca. 27 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Krume · Bildunterschrift rechts · rezepte/[slug].astro | krume von der ciabatta | fertig |
+| Arbeitsplan „An einem Tag“ · Phase ab 010 · br-07-ciabatta.md › plans.tag.steps[0].phase | Morgens | Entwurf |
+| Arbeitsplan „An einem Tag“ · 010 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[0].text | Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 010 · Dauer · br-07-ciabatta.md › plans.tag.steps[0].duration | 3–6 h | Entwurf |
+| Arbeitsplan „An einem Tag“ · 020 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[1].text | Mehl mit 370 g Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 020 · Dauer · br-07-ciabatta.md › plans.tag.steps[1].duration | 45 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 020 · Randnotiz · br-07-ciabatta.md › plans.tag.steps[1].note | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 030 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[2].text | Starter einarbeiten und 30 min ruhen lassen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 030 · Dauer · br-07-ciabatta.md › plans.tag.steps[2].duration | 30 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 040 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[3].text | Salz mit den restlichen 30 g Wasser einarbeiten und 30 min ruhen lassen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 040 · Dauer · br-07-ciabatta.md › plans.tag.steps[3].duration | 30 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 040 · Randnotiz · br-07-ciabatta.md › plans.tag.steps[3].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
+| Arbeitsplan „An einem Tag“ · Phase ab 050 · br-07-ciabatta.md › plans.tag.steps[4].phase | Mittags | Entwurf |
+| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[4].text | Stockgare mit 4 Runden Dehnen und Falten im Abstand von 30 min, mit nassen Händen. Dann weiter gehen lassen, bis der Teig etwa +70 % Volumen hat. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 050 · Dauer · br-07-ciabatta.md › plans.tag.steps[4].duration | ca. 3 h | Entwurf |
+| Arbeitsplan „An einem Tag“ · 050 · Randnotiz · br-07-ciabatta.md › plans.tag.steps[4].note | nasse hände, sonst klebt alles. | Entwurf |
+| Arbeitsplan „An einem Tag“ · Phase ab 060 · br-07-ciabatta.md › plans.tag.steps[5].phase | Nachmittags | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[5].text | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 4 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Dauer · br-07-ciabatta.md › plans.tag.steps[5].duration | 30–40 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Randnotiz · br-07-ciabatta.md › plans.tag.steps[5].note | nicht mehr formen, nur teilen. die luft soll im teig bleiben. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[6].text | Den Ofen mit Blech und einer Schale Wasser auf 240 °C vorheizen, am besten schon während der Ruhezeit. Die Ciabatta mit dem Backpapier aufs heiße Blech setzen und 10 min mit Dampf backen. Dann die Wasserschale herausnehmen und 10–15 min fertig backen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 070 · Dauer · br-07-ciabatta.md › plans.tag.steps[6].duration | 20–25 min | Entwurf |
+| Arbeitsplan „An einem Tag“ · 080 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[7].text | 30–40 min auskühlen lassen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 080 · Dauer · br-07-ciabatta.md › plans.tag.steps[7].duration | 30–40 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 010 · br-07-ciabatta.md › plans.nacht.steps[0].phase | Vorabend | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[0].text | Starter aus dem Kühlschrank nehmen und füttern. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 010 · Dauer · br-07-ciabatta.md › plans.nacht.steps[0].duration | 5 min | Entwurf |
@@ -1292,29 +1315,19 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Arbeitsplan „Über Nacht“ · 100 · Dauer · br-07-ciabatta.md › plans.nacht.steps[9].duration | 20–25 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · 110 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[10].text | 30–40 min auskühlen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 110 · Dauer · br-07-ciabatta.md › plans.nacht.steps[10].duration | 30–40 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · Phase ab 010 · br-07-ciabatta.md › plans.tag.steps[0].phase | Morgens | Entwurf |
-| Arbeitsplan „An einem Tag“ · 010 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[0].text | Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 010 · Dauer · br-07-ciabatta.md › plans.tag.steps[0].duration | 3–6 h | Entwurf |
-| Arbeitsplan „An einem Tag“ · 020 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[1].text | Mehl mit 370 g Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 020 · Dauer · br-07-ciabatta.md › plans.tag.steps[1].duration | 45 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 020 · Randnotiz · br-07-ciabatta.md › plans.tag.steps[1].note | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 030 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[2].text | Starter einarbeiten und 30 min ruhen lassen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 030 · Dauer · br-07-ciabatta.md › plans.tag.steps[2].duration | 30 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 040 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[3].text | Salz mit den restlichen 30 g Wasser einarbeiten und 30 min ruhen lassen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 040 · Dauer · br-07-ciabatta.md › plans.tag.steps[3].duration | 30 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 040 · Randnotiz · br-07-ciabatta.md › plans.tag.steps[3].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
-| Arbeitsplan „An einem Tag“ · Phase ab 050 · br-07-ciabatta.md › plans.tag.steps[4].phase | Mittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[4].text | Stockgare mit 4 Runden Dehnen und Falten im Abstand von 30 min, mit nassen Händen. Dann weiter gehen lassen, bis der Teig etwa +70 % Volumen hat. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Dauer · br-07-ciabatta.md › plans.tag.steps[4].duration | ca. 3 h | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Randnotiz · br-07-ciabatta.md › plans.tag.steps[4].note | nasse hände, sonst klebt alles. | Entwurf |
-| Arbeitsplan „An einem Tag“ · Phase ab 060 · br-07-ciabatta.md › plans.tag.steps[5].phase | Nachmittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[5].text | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 4 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Dauer · br-07-ciabatta.md › plans.tag.steps[5].duration | 30–40 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Randnotiz · br-07-ciabatta.md › plans.tag.steps[5].note | nicht mehr formen, nur teilen. die luft soll im teig bleiben. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[6].text | Den Ofen mit Blech und einer Schale Wasser auf 240 °C vorheizen, am besten schon während der Ruhezeit. Die Ciabatta mit dem Backpapier aufs heiße Blech setzen und 10 min mit Dampf backen. Dann die Wasserschale herausnehmen und 10–15 min fertig backen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 070 · Dauer · br-07-ciabatta.md › plans.tag.steps[6].duration | 20–25 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 080 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[7].text | 30–40 min auskühlen lassen. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 080 · Dauer · br-07-ciabatta.md › plans.tag.steps[7].duration | 30–40 min | Entwurf |
+| Zeitplan „An einem Tag“ · Tagesnamen unter der Leiste (aus dem Start tag 1 06:30) · br-07-ciabatta.md › plans.tag.schedule.start | tag 1 | fertig |
+| Zeitplan „An einem Tag“ · Abschnitt 1 (Name / Dauer) · br-07-ciabatta.md › plans.tag.schedule.segments[0] | starter / 3–6 h | Entwurf |
+| Zeitplan „An einem Tag“ · Abschnitt 2 (Name / Dauer) · br-07-ciabatta.md › plans.tag.schedule.segments[1] | autolyse / 45 min | Entwurf |
+| Zeitplan „An einem Tag“ · Abschnitt 3 (Name / Dauer) · br-07-ciabatta.md › plans.tag.schedule.segments[2] | stockgare / ca. 4 h | Entwurf |
+| Zeitplan „An einem Tag“ · Abschnitt 4 (Name / Dauer) · br-07-ciabatta.md › plans.tag.schedule.segments[3] | ruhen / 30–40 min | Entwurf |
+| Zeitplan „An einem Tag“ · Abschnitt 5 (Name / Dauer) · br-07-ciabatta.md › plans.tag.schedule.segments[4] | ofen / 20–25 min | Entwurf |
+| Zeitplan „An einem Tag“ · Abschnitt 6 (Name / Dauer) · br-07-ciabatta.md › plans.tag.schedule.segments[5] | auskühlen / 30–40 min | Entwurf |
+| Zeitplan „An einem Tag“ · Handgriff 1 · br-07-ciabatta.md › plans.tag.schedule.notes[0] | starter füttern | Entwurf |
+| Zeitplan „An einem Tag“ · Handgriff 2 · br-07-ciabatta.md › plans.tag.schedule.notes[1] | mehl + wasser mischen | Entwurf |
+| Zeitplan „An einem Tag“ · Handgriff 3 · br-07-ciabatta.md › plans.tag.schedule.notes[2] | starter + salz rein | Entwurf |
+| Zeitplan „An einem Tag“ · Handgriff 4 · br-07-ciabatta.md › plans.tag.schedule.notes[3] | falten, nasse hände | Entwurf |
+| Zeitplan „An einem Tag“ · Handgriff 5 · br-07-ciabatta.md › plans.tag.schedule.notes[4] | teilen | Entwurf |
+| Zeitplan „An einem Tag“ · Handgriff 6 · br-07-ciabatta.md › plans.tag.schedule.notes[5] | ab in den ofen | Entwurf |
 | Zeitplan „Über Nacht“ · Tagesnamen unter der Leiste (aus dem Start vorabend 18:00) · br-07-ciabatta.md › plans.nacht.schedule.start | vorabend / tag 1 / tag 2 | fertig |
 | Zeitplan „Über Nacht“ · Abschnitt 1 (Name / Dauer) · br-07-ciabatta.md › plans.nacht.schedule.segments[0] | starter / über nacht | Entwurf |
 | Zeitplan „Über Nacht“ · Abschnitt 2 (Name / Dauer) · br-07-ciabatta.md › plans.nacht.schedule.segments[1] | starter / 3–6 h | Entwurf |
@@ -1333,19 +1346,6 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Zeitplan „Über Nacht“ · Handgriff 6 · br-07-ciabatta.md › plans.nacht.schedule.notes[5] | in die dose, kühlschrank | Entwurf |
 | Zeitplan „Über Nacht“ · Handgriff 7 · br-07-ciabatta.md › plans.nacht.schedule.notes[6] | teilen | Entwurf |
 | Zeitplan „Über Nacht“ · Handgriff 8 · br-07-ciabatta.md › plans.nacht.schedule.notes[7] | ab in den ofen | Entwurf |
-| Zeitplan „An einem Tag“ · Tagesnamen unter der Leiste (aus dem Start tag 1 06:30) · br-07-ciabatta.md › plans.tag.schedule.start | tag 1 | fertig |
-| Zeitplan „An einem Tag“ · Abschnitt 1 (Name / Dauer) · br-07-ciabatta.md › plans.tag.schedule.segments[0] | starter / 3–6 h | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 2 (Name / Dauer) · br-07-ciabatta.md › plans.tag.schedule.segments[1] | autolyse / 45 min | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 3 (Name / Dauer) · br-07-ciabatta.md › plans.tag.schedule.segments[2] | stockgare / ca. 4 h | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 4 (Name / Dauer) · br-07-ciabatta.md › plans.tag.schedule.segments[3] | ruhen / 30–40 min | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 5 (Name / Dauer) · br-07-ciabatta.md › plans.tag.schedule.segments[4] | ofen / 20–25 min | Entwurf |
-| Zeitplan „An einem Tag“ · Abschnitt 6 (Name / Dauer) · br-07-ciabatta.md › plans.tag.schedule.segments[5] | auskühlen / 30–40 min | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 1 · br-07-ciabatta.md › plans.tag.schedule.notes[0] | starter füttern | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 2 · br-07-ciabatta.md › plans.tag.schedule.notes[1] | mehl + wasser mischen | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 3 · br-07-ciabatta.md › plans.tag.schedule.notes[2] | starter + salz rein | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 4 · br-07-ciabatta.md › plans.tag.schedule.notes[3] | falten, nasse hände | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 5 · br-07-ciabatta.md › plans.tag.schedule.notes[4] | teilen | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 6 · br-07-ciabatta.md › plans.tag.schedule.notes[5] | ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Ciabatta | fertig |
 | Knopf zur FAQ der Startseite (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Noch Fragen? → | fertig |
 
@@ -1353,7 +1353,7 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 
 Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind kurze Fassungen der Arbeitsgänge (pro Arbeitsgang die eigene PDF-Zeile „pdf“ im Rezept, nie abgeschnitten; alle Zutaten, Temperaturen und Handgriffe bleiben drin), dazu die Dauer. Unten ein Tipp in einer Zeile. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.
 
-185 Texte: 21 fertig, 160 Entwurf, 4 TODO(valentin).
+178 Texte: 21 fertig, 153 Entwurf, 4 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1496,52 +1496,45 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | sofort stürzen, 2 h auskühlen | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tipp · pdf/[sheet].astro aus br-05-sauerteig-toast.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Unterschrift · pdf/[sheet].astro aus br-05-sauerteig-toast.md | – Valentin, 12/26 | fertig |
-| BR-06 Focaccia („Über Nacht“, 1×) · Code / Titel · pdf/[sheet].astro aus br-06-focaccia.md | BR-06 / Focaccia | fertig |
-| BR-06 Focaccia („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Weizenmehl T55, mind. 12 % Eiweiß / 500 g | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Wasser / 390 g | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Starter / 120 g | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Olivenöl (im Teig) / 15 ml | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Salz / 10 g | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-06-focaccia.md | 1 Focaccia, backform, ca. 30 × 20 cm / über nacht, ca. 24 h | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-06-focaccia.md | vorabend | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-06-focaccia.md | 5 minstarter raus, füttern | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-06-focaccia.md | morgens | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-06-focaccia.md | 3–6 hstarter füttern, etwas mehr ansetzen, bis verdoppelt | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Tageszeit ab Zeile 3 · pdf/[sheet].astro aus br-06-focaccia.md | mittags | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-06-focaccia.md | mehl, wasser + starter mischen, salz + 15 ml olivenöl rein | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-06-focaccia.md | 3–4 hstockgare, 3–4× falten alle 30 min, nie kneten | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Tageszeit ab Zeile 5 · pdf/[sheet].astro aus br-06-focaccia.md | nachmittags | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-06-focaccia.md | 12–16 hform mit backpapier + viel öl, teig rein, abgedeckt in den kühlschrank | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-06-focaccia.md | tag 2 | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-06-focaccia.md | 1,5–2 hbei raumtemperatur bis weich + blasig, mit geölten fingern in die ecken | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-06-focaccia.md | ofen auf 220 °C vorheizen / dellen, öl, grobes meersalz, belag / unten 22–25 min bei 220 °C | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-06-focaccia.md | 15–20 minsofort aus der form, auskühlen | Entwurf |
-| BR-06 Focaccia („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-06-focaccia.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
-| BR-06 Focaccia („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-06-focaccia.md | – Valentin, 12/26 | fertig |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Code / Titel · pdf/[sheet].astro aus br-07-ciabatta.md | BR-07 / Ciabatta | fertig |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Weizenmehl T55, mind. 12 % Eiweiß / 500 g | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Wasser / 370 g | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Wasser (mit dem Salz) / 30 g | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Starter / 120 g | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Salz / 10 g | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-07-ciabatta.md | 2 Ciabatta, blech mit backpapier / über nacht, ca. 27 h | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-07-ciabatta.md | vorabend | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-07-ciabatta.md | 5 minstarter raus, füttern | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-07-ciabatta.md | morgens | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-07-ciabatta.md | 3–6 hstarter füttern, etwas mehr ansetzen, bis verdoppelt | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-07-ciabatta.md | 45 minmehl + 370 g wasser mischen (autolyse) | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-07-ciabatta.md | starter einarbeiten, 30 min ruhen | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-07-ciabatta.md | salz + 30 g wasser einarbeiten, 30 min ruhen | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-07-ciabatta.md | mittags | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-07-ciabatta.md | ca. 2 hstockgare, 4× falten alle 30 min, nasse hände, nur bis +40 % | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-07-ciabatta.md | 12–16 hin geölter dose in den kühlschrank | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-07-ciabatta.md | tag 2 | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-07-ciabatta.md | 1–2 hbei raumtemperatur akklimatisieren | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-07-ciabatta.md | 30–40 minauf bemehlte fläche kippen, nicht entgasen, 4 streifen, auf backpapier, leicht lang ziehen, ruhen | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-07-ciabatta.md | ofen mit blech + wasserschale auf 240 °C vorheizen / mit papier aufs heiße blech, 10 min mit dampf / wasser raus, 10–15 min fertig | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Zeile 11 (aus Arbeitsgang 110) · pdf/[sheet].astro aus br-07-ciabatta.md | 30–40 minauskühlen | Entwurf |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-07-ciabatta.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
-| BR-07 Ciabatta („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-07-ciabatta.md | – Valentin, 12/26 | fertig |
+| BR-06 Focaccia („An einem Tag“, 1×) · Code / Titel · pdf/[sheet].astro aus br-06-focaccia.md | BR-06 / Focaccia | fertig |
+| BR-06 Focaccia („An einem Tag“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Weizenmehl T55, mind. 12 % Eiweiß / 500 g | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Wasser / 390 g | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Starter / 120 g | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Olivenöl (im Teig) / 15 ml | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Salz / 10 g | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-06-focaccia.md | 1 Focaccia, backform, ca. 30 × 20 cm / an einem tag, ca. 10 h | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-06-focaccia.md | morgens | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-06-focaccia.md | 3–6 hstarter füttern, etwas mehr ansetzen, bis verdoppelt | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-06-focaccia.md | mittags | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-06-focaccia.md | mehl, wasser + starter mischen, salz + 15 ml olivenöl rein | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Tageszeit ab Zeile 3 · pdf/[sheet].astro aus br-06-focaccia.md | nachmittags | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-06-focaccia.md | stockgare, 3–4× falten alle 30 min, nie kneten (ca. 5 h ab starter) | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Tageszeit ab Zeile 4 · pdf/[sheet].astro aus br-06-focaccia.md | abends | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-06-focaccia.md | form mit backpapier + viel öl, teig rein, in die ecken schieben, 45 min ruhen | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-06-focaccia.md | ofen auf 220 °C vorheizen / dellen, öl, grobes meersalz, belag / unten 22–25 min bei 220 °C | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-06-focaccia.md | 15–20 minsofort aus der form, auskühlen | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Tipp · pdf/[sheet].astro aus br-06-focaccia.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
+| BR-06 Focaccia („An einem Tag“, 1×) · Unterschrift · pdf/[sheet].astro aus br-06-focaccia.md | – Valentin, 12/26 | fertig |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Code / Titel · pdf/[sheet].astro aus br-07-ciabatta.md | BR-07 / Ciabatta | fertig |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Weizenmehl T55, mind. 12 % Eiweiß / 500 g | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Wasser / 370 g | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Wasser (mit dem Salz) / 30 g | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Starter / 120 g | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Salz / 10 g | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-07-ciabatta.md | 2 Ciabatta, blech mit backpapier / an einem tag, ca. 10 h | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-07-ciabatta.md | morgens | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-07-ciabatta.md | 3–6 hstarter füttern, etwas mehr ansetzen, bis verdoppelt | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-07-ciabatta.md | 45 minmehl + 370 g wasser mischen (autolyse) | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-07-ciabatta.md | starter einarbeiten, 30 min ruhen | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-07-ciabatta.md | salz + 30 g wasser einarbeiten, 30 min ruhen | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Tageszeit ab Zeile 5 · pdf/[sheet].astro aus br-07-ciabatta.md | mittags | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-07-ciabatta.md | ca. 3 hstockgare, 4× falten alle 30 min, nasse hände, bis +70 % | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-07-ciabatta.md | nachmittags | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-07-ciabatta.md | 30–40 minauf bemehlte fläche kippen, nicht entgasen, 4 streifen, auf backpapier, leicht lang ziehen, ruhen | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-07-ciabatta.md | ofen mit blech + wasserschale auf 240 °C vorheizen / mit papier aufs heiße blech, 10 min mit dampf / wasser raus, 10–15 min fertig | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-07-ciabatta.md | 30–40 minauskühlen | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Tipp · pdf/[sheet].astro aus br-07-ciabatta.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Unterschrift · pdf/[sheet].astro aus br-07-ciabatta.md | – Valentin, 12/26 | fertig |
 
 ## 404
 

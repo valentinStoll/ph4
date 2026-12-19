@@ -118,11 +118,12 @@ test('a goal with a range shows both ends (BR-02), another plan its own goal (BR
   expect(range.goalHeight! / range.startHeight!).toBeCloseTo(Math.cbrt(1.4), 2);
   expect(range.insideCell).toBe(true);
 
-  await openPage(page, recipeUrl('br-07-ciabatta'));
+  await openPage(page, recipeUrl('br-07-ciabatta', '?plan=nacht'));
   expect((await shownDrawings(page)).map((drawing) => drawing.labels)).toEqual([
     ['start', '+40 %'],
   ]);
-  await openPage(page, recipeUrl('br-07-ciabatta', '?plan=tag'));
+  // The one-day plan is the one the page opens with.
+  await openPage(page, recipeUrl('br-07-ciabatta'));
   const [day] = await shownDrawings(page);
   expect(day.labels).toEqual(['start', '+70 %']);
   expect(day.insideCell).toBe(true);

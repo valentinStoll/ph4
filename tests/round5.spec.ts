@@ -834,9 +834,9 @@ test.describe('33. times: no times on the home rows, rough totals, recommended p
     'br-03-roggenmischbrot': 'Über Nacht',
     'br-04-saatenbrot': 'Über Nacht',
     'br-05-sauerteig-toast': 'An einem Tag',
-    // Round 8, block 51: Focaccia and Ciabatta recommend the overnight plan too.
-    'br-06-focaccia': 'Über Nacht',
-    'br-07-ciabatta': 'Über Nacht',
+    // Valentin, 2026-12-19: Focaccia and Ciabatta recommend the one-day plan.
+    'br-06-focaccia': 'An einem Tag',
+    'br-07-ciabatta': 'An einem Tag',
   };
 
   test('home recipe rows show no plan and no time', async ({ page }) => {

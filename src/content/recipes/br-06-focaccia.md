@@ -14,9 +14,36 @@ variants:
       - { amount: 120, unit: g, name: Starter }
       - { amount: 15, unit: ml, name: "Olivenöl (im Teig)" }
       - { amount: 10, unit: g, name: Salz }
-# Round 8, block 51: Valentin recommends the overnight plan (also the default).
-recommendedPlan: nacht
+# Valentin, 2026-12-19: the one-day plan is the recommendation and the default
+# (the first plan is the one a page opens with).
+recommendedPlan: tag
 plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): prüfen
+  - id: tag
+    label: An einem Tag
+    choiceNote: "mild und frisch, mit wenig säure"
+    duration: ca. 10 h
+    steps:
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
+      - { phase: Mittags, text: "Mehl, Wasser und Starter mischen. Dann Salz und 15 ml Olivenöl einarbeiten.", pdf: "mehl, wasser + starter mischen, salz + 15 ml olivenöl rein", duration: "", note: "autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein.", extraNote: { text: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." } }
+      - { phase: Nachmittags, text: "Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten. Ab dem Starter gerechnet dauert die Stockgare etwa 5 h.", pdf: "stockgare, 3–4× falten alle 30 min, nie kneten (ca. 5 h ab starter)", duration: "ca. 5 h" }
+      - { phase: Abends, text: "Die Form mit Backpapier auslegen und reichlich Olivenöl hineingeben. Den Teig hineingeben, mit geölten Fingern in die Ecken schieben und 45 min ruhen lassen. Nicht mehr falten.", pdf: "form mit backpapier + viel öl, teig rein, in die ecken schieben, 45 min ruhen", duration: "45 min", note: "mit geölten fingern in die ecken schieben und kleine kuhlen in den teig drücken." }
+      - { phase: Abends, text: "Den Ofen auf 220 °C vorheizen. Mit geölten Fingern Dellen in den Teig drücken, Olivenöl und grobes Meersalz darauf geben, dazu Belag nach Wahl. Auf der untersten Schiene 22–25 min bei 220 °C backen.", pdf: "ofen auf 220 °C vorheizen · dellen, öl, grobes meersalz, belag · unten 22–25 min bei 220 °C", duration: "22–25 min", bake: true }
+      - { phase: Abends, text: "Sofort aus der Form nehmen und 15–20 min auskühlen lassen.", pdf: "sofort aus der form, auskühlen", duration: "15–20 min" }
+    schedule:
+      start: { day: tag 1, clock: "09:30" }
+      segments:
+        - { from: 0, to: 3.5, kind: starter, label: starter, duration: "3–6 h" }
+        - { from: 3.5, to: 8.5, kind: dough, label: stockgare, duration: "ca. 5 h" }
+        - { from: 8.5, to: 9.25, kind: dough, label: "in der form", duration: "45 min" }
+        - { from: 9.25, to: 9.67, kind: oven, label: ofen, duration: "22–25 min" }
+        - { from: 9.67, to: 10, kind: cool, label: auskühlen, duration: "15–20 min" }
+      ticks: [0, 3.5, 4, 4.5, 5, 5.5, 8.5, 9.25]
+      notes:
+        - { at: 0, text: "starter füttern", row: 0, align: left }
+        - { at: 3.5, text: "mischen, salz + öl rein", row: 1, align: left }
+        - { at: 4.5, text: "dehnen & falten", row: 2, align: left }
+        - { at: 8.5, text: "in die form", row: 1, align: left }
+        - { at: 9.25, text: "dellen, ab in den ofen", row: 0, align: right }
   - id: nacht
     label: Über Nacht
     choiceNote: "für ein stärkeres sauerteig-aroma"
@@ -50,32 +77,6 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
         - { at: 20, text: "in die form, kühlschrank", row: 1, align: left }
         - { at: 34, text: "raus aus dem kühlschrank", row: 2, align: left }
         - { at: 35.75, text: "dellen, ab in den ofen", row: 0, align: right }
-  - id: tag
-    label: An einem Tag
-    choiceNote: "mild und frisch, mit wenig säure"
-    duration: ca. 10 h
-    steps:
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
-      - { phase: Mittags, text: "Mehl, Wasser und Starter mischen. Dann Salz und 15 ml Olivenöl einarbeiten.", pdf: "mehl, wasser + starter mischen, salz + 15 ml olivenöl rein", duration: "", note: "autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein.", extraNote: { text: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." } }
-      - { phase: Nachmittags, text: "Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten. Ab dem Starter gerechnet dauert die Stockgare etwa 5 h.", pdf: "stockgare, 3–4× falten alle 30 min, nie kneten (ca. 5 h ab starter)", duration: "ca. 5 h" }
-      - { phase: Abends, text: "Die Form mit Backpapier auslegen und reichlich Olivenöl hineingeben. Den Teig hineingeben, mit geölten Fingern in die Ecken schieben und 45 min ruhen lassen. Nicht mehr falten.", pdf: "form mit backpapier + viel öl, teig rein, in die ecken schieben, 45 min ruhen", duration: "45 min", note: "mit geölten fingern in die ecken schieben und kleine kuhlen in den teig drücken." }
-      - { phase: Abends, text: "Den Ofen auf 220 °C vorheizen. Mit geölten Fingern Dellen in den Teig drücken, Olivenöl und grobes Meersalz darauf geben, dazu Belag nach Wahl. Auf der untersten Schiene 22–25 min bei 220 °C backen.", pdf: "ofen auf 220 °C vorheizen · dellen, öl, grobes meersalz, belag · unten 22–25 min bei 220 °C", duration: "22–25 min", bake: true }
-      - { phase: Abends, text: "Sofort aus der Form nehmen und 15–20 min auskühlen lassen.", pdf: "sofort aus der form, auskühlen", duration: "15–20 min" }
-    schedule:
-      start: { day: tag 1, clock: "09:30" }
-      segments:
-        - { from: 0, to: 3.5, kind: starter, label: starter, duration: "3–6 h" }
-        - { from: 3.5, to: 8.5, kind: dough, label: stockgare, duration: "ca. 5 h" }
-        - { from: 8.5, to: 9.25, kind: dough, label: "in der form", duration: "45 min" }
-        - { from: 9.25, to: 9.67, kind: oven, label: ofen, duration: "22–25 min" }
-        - { from: 9.67, to: 10, kind: cool, label: auskühlen, duration: "15–20 min" }
-      ticks: [0, 3.5, 4, 4.5, 5, 5.5, 8.5, 9.25]
-      notes:
-        - { at: 0, text: "starter füttern", row: 0, align: left }
-        - { at: 3.5, text: "mischen, salz + öl rein", row: 1, align: left }
-        - { at: 4.5, text: "dehnen & falten", row: 2, align: left }
-        - { at: 8.5, text: "in die form", row: 1, align: left }
-        - { at: 9.25, text: "dellen, ab in den ofen", row: 0, align: right }
 bakeTimeHint: false  # loaf hint does not fit tin/tray bakes, TODO(valentin): eigene werte
 published: true
 ---
