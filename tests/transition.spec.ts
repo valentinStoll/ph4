@@ -369,6 +369,14 @@ test.describe('the row opens', () => {
     homeY: number;
     text: string;
     fontSize: number;
+    /** `name`, `code` or `hyphen` (the hyphen the head sets at a broken word). */
+    part: string;
+    opacity: number;
+  }
+  interface Letter {
+    left: number;
+    right: number;
+    top: number;
   }
   interface Trace {
     rules: number;
@@ -379,6 +387,8 @@ test.describe('the row opens', () => {
     headFontSizes: number[];
     /** Top edge of the recipe head's name, frame by frame. */
     headTops: number[];
+    /** The letters of the chosen row's name, as they stood in the last frame of the list. */
+    rowLetters: Letter[];
   }
 
   /** Records, frame by frame, what the page change shows; survives the client-side swap. */
@@ -398,6 +408,7 @@ test.describe('the row opens', () => {
         pieces: [],
         headFontSizes: [],
         headTops: [],
+        rowLetters: [],
       };
       const state = window as unknown as { __trace: Trace; __marker: number };
       state.__trace = trace;
@@ -422,7 +433,12 @@ test.describe('the row opens', () => {
           ).transform;
           if (!group || group === 'none') return;
           const matrix = new DOMMatrixReadOnly(group);
+          const opacity = Number(
+            getComputedStyle(document.documentElement, `::view-transition-group(${name})`).opacity,
+          );
           trace.pieces.push({
+            part: piece.dataset.rowOpensPiece ?? '',
+            opacity,
             name,
             scaleX: matrix.a,
             scaleY: matrix.d,
@@ -434,6 +450,23 @@ test.describe('the row opens', () => {
             fontSize: parseFloat(getComputedStyle(piece).fontSize),
           });
         });
+        const rowName = document.querySelector('.row-opens-chosen .recipe-row__name');
+        if (rowName) {
+          const letters: Letter[] = [];
+          const walker = document.createTreeWalker(rowName, NodeFilter.SHOW_TEXT);
+          const range = document.createRange();
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const text = node.textContent ?? '';
+            for (let offset = 0; offset < text.length; offset += 1) {
+              if (!text[offset].trim()) continue;
+              range.setStart(node, offset);
+              range.setEnd(node, offset + 1);
+              const box = [...range.getClientRects()].filter((rect) => rect.width > 0).at(-1);
+              if (box) letters.push({ left: box.left, right: box.right, top: box.top });
+            }
+          }
+          trace.rowLetters = letters;
+        }
         const head = document.querySelector('.page-hero__name');
         if (head) trace.headFontSizes.push(parseFloat(getComputedStyle(head).fontSize));
         if (head) trace.headTops.push(head.getBoundingClientRect().top);
@@ -522,28 +555,84 @@ test.describe('the row opens', () => {
       // The recipe head never changes its own font size.
       expect(new Set(seen.headFontSizes)).toEqual(new Set([headFontSize]));
       const names = [...new Set(seen.pieces.map((piece) => piece.name))];
-      // Code and one piece per line of the name (a broken word carries its hyphen).
       const lines = Math.round(
         await page.locator('.page-hero__name').evaluate((name) => {
           const style = getComputedStyle(name);
           return name.getBoundingClientRect().height / parseFloat(style.lineHeight);
         }),
       );
-      expect(names).toHaveLength(1 + lines);
-      // Valentin (2026-12-19, second round): the name travels with the line
-      // breaks of the recipe head from the first frame to the last.
-      const nameTexts = [
-        ...new Set(
-          seen.pieces.filter((piece) => piece.fontSize === headFontSize).map((piece) => piece.text),
-        ),
-      ];
-      expect(nameTexts).toHaveLength(lines);
-      expect(
-        nameTexts
-          .join('')
-          .replace(/[\u2010-]/g, '')
-          .toLowerCase(),
-      ).toBe((await page.locator('.page-hero__name').innerText()).replace(/\s/g, '').toLowerCase());
+      const partOf = (name: string) => seen.pieces.find((piece) => piece.name === name)!.part;
+      const lineNames = names.filter((name) => partOf(name) === 'name');
+      const hyphenNames = names.filter((name) => partOf(name) === 'hyphen');
+      // The code, one piece per line of the name, and the hyphen of every broken word.
+      expect(names.filter((name) => partOf(name) === 'code')).toHaveLength(1);
+      expect(lineNames).toHaveLength(lines);
+      const nameTexts = lineNames.map(
+        (name) => seen.pieces.find((piece) => piece.name === name)!.text,
+      );
+      const headText = (await page.locator('.page-hero__name').innerText()).replace(/\s/g, '');
+      expect(nameTexts.join('').replace(/\s/g, '').toLowerCase()).toBe(headText.toLowerCase());
+      // Valentin (2026-12-19, Einbau 22): a name the head breaks breaks on the
+      // way, at the pace of the whole movement. Every line starts on its own
+      // letters in the row (the first frame is one frame into the travel) ...
+      const letterAt = (line: number) =>
+        nameTexts.slice(0, line).join('').replace(/\s/g, '').length;
+      expect(seen.rowLetters.length).toBe(headText.length);
+      const samplesOf = (name: string) => seen.pieces.filter((piece) => piece.name === name);
+      /** How far below the first line a line stands in the head. */
+      const finalDrop = (name: string) =>
+        samplesOf(name).at(-1)!.y - samplesOf(lineNames[0]).at(-1)!.y;
+      lineNames.forEach((name, line) => {
+        const first = samplesOf(name)[0];
+        const letter = seen.rowLetters[letterAt(line)];
+        expect(Math.abs(first.x - letter.left), `line ${line} starts on its letter`).toBeLessThan(
+          12,
+        );
+        expect(Math.abs(first.y - letter.top), `line ${line} starts on its letter`).toBeLessThan(
+          12 + 0.4 * Math.abs(finalDrop(name)),
+        );
+      });
+      // ... and the break takes the whole travel: the line below drops and
+      // comes in to the margin steadily (a carriage return), never in one step,
+      // and it is under the line above before it runs into its letters.
+      for (const name of lineNames.slice(1)) {
+        const above = samplesOf(lineNames[lineNames.indexOf(name) - 1]);
+        const line = samplesOf(name);
+        expect(line.length).toBe(above.length);
+        const drops = line.map((sample, frame) => (sample.y - above[frame].y) / sample.scaleY);
+        const insets = line.map((sample, frame) => (sample.x - above[frame].x) / sample.scaleX);
+        const fullDrop = drops.at(-1)! - drops[0];
+        expect(fullDrop).toBeGreaterThan(20);
+        for (let frame = 1; frame < line.length; frame += 1) {
+          expect(drops[frame] - drops[frame - 1]).toBeGreaterThanOrEqual(-0.01);
+          expect(drops[frame] - drops[frame - 1], 'no abrupt break').toBeLessThan(0.5 * fullDrop);
+          if (insets[0] > insets.at(-1)! + 1) {
+            expect(insets[frame] - insets[frame - 1]).toBeLessThanOrEqual(0.01);
+            // Still beside the line above (less than a tenth of the way in),
+            // or already most of a line below it.
+            const comeIn = (insets[0] - insets[frame]) / (insets[0] - insets.at(-1)!);
+            if (comeIn > 0.1) expect(drops[frame] / fullDrop).toBeGreaterThan(0.75);
+          }
+        }
+      }
+      // A hyphen is not in the row: it starts invisible behind the last letter
+      // of its line and comes in over the whole travel.
+      const rawHead = (await page.locator('.page-hero__name').innerText()).toLowerCase();
+      const brokenWords = nameTexts.filter((text, line) => {
+        const next = nameTexts[line + 1];
+        const joined = `${text.trim()}${next?.trim() ?? ''}`.toLowerCase();
+        return next !== undefined && !text.trim().endsWith('-') && rawHead.includes(joined);
+      });
+      expect(hyphenNames).toHaveLength(brokenWords.length);
+      for (const name of hyphenNames) {
+        const samples = seen.pieces.filter((piece) => piece.name === name);
+        expect(samples[0].opacity).toBeLessThan(0.2);
+        expect(samples.at(-1)!.opacity).toBeGreaterThan(0.95);
+        for (let frame = 1; frame < samples.length; frame += 1) {
+          expect(samples[frame].opacity - samples[frame - 1].opacity).toBeGreaterThanOrEqual(-1e-6);
+          expect(samples[frame].opacity - samples[frame - 1].opacity).toBeLessThan(0.3);
+        }
+      }
       // ... and the head stands still from the frame it appears in: nothing
       // moves a second time once the name has arrived.
       const headTop = await page
@@ -566,7 +655,9 @@ test.describe('the row opens', () => {
         expect(scales.at(-1)!).toBeCloseTo(1, 1);
         // One movement to the place in the head: every step goes the same way
         // (no overshoot) and the last frame stands on the head.
-        for (const axis of ['x', 'y'] as const) {
+        // (A line below the first makes its carriage return inside the block: see above.)
+        const inBlock = !lineNames.slice(1).includes(name) && !hyphenNames.slice(1).includes(name);
+        for (const axis of inBlock ? (['x', 'y'] as const) : []) {
           const way = samples.map((sample) => sample[axis]);
           const direction = Math.sign(way.at(-1)! - way[0]);
           for (let index = 1; index < way.length; index += 1) {
