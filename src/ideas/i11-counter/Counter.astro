@@ -1,0 +1,145 @@
+---
+/**
+ * I-11 "Zählwerk in der Stückliste" (docs/ideen/17-auswahl.md): when the
+ * amount or the flour changes, only the digits that change move in the
+ * amount column of the Stückliste, like on a scale. No blue (Q-05 stays
+ * open): the counter is a prototype that can be switched off.
+ *
+ * Carrier component: a marker inside the recipe root, the styles and the
+ * script. The recipe page script (src/lib/recipeControls.ts) stays as it is;
+ * this script watches the amount cells and lays the movement over the new
+ * value (counter.ts). Old value: the cell's last text, or after a flour
+ * change the row of the same ingredient (else the same position) in the list
+ * shown before, so starter and salt stand still.
+ */
+---
+
+<span data-idea-counter hidden></span>
+
+<script>
+  import { onEachPageLoad } from '../../lib/pageInit';
+  import { counterVersion, showChange, shownText } from './counter';
+
+  interface AmountRow {
+    cell: HTMLElement;
+    /** Ingredient name of the row. */
+    name: string;
+    text: string;
+  }
+
+  const visibleTable = (list: HTMLElement) =>
+    list.querySelector<HTMLElement>('.parts-list__table[data-variant]:not([hidden])');
+
+  const amountRows = (table: HTMLElement | null): AmountRow[] =>
+    [...(table?.querySelectorAll<HTMLElement>('.parts-list__amount[data-amount]') ?? [])].map(
+      (cell) => ({
+        cell,
+        name: cell.nextElementSibling?.firstChild?.textContent?.trim() ?? '',
+        text: shownText(cell),
+      }),
+    );
+
+  onEachPageLoad('[data-idea-counter]', (marker) => {
+    const root = marker.closest<HTMLElement>('[data-recipe]');
+    if (!root) return;
+    const lists = [...root.querySelectorAll<HTMLElement>('.parts-list')].map((list) => ({
+      list,
+      table: null as HTMLElement | null,
+      rows: [] as AmountRow[],
+    }));
+
+    // Only a change that answers a click moves (a button of the page, by
+    // mouse, finger or keyboard); the amounts set from the address at page
+    // load do not.
+    let answersClick = false;
+    const onClick = () => {
+      answersClick = true;
+    };
+
+    const observer = new MutationObserver(() => {
+      const version = answersClick ? counterVersion() : null;
+      answersClick = false;
+      for (const entry of lists) {
+        const table = visibleTable(entry.list);
+        const rows = amountRows(table);
+        const sameTable = table === entry.table;
+        // A list that is not on screen (closed sheet, hidden aside) only keeps its values.
+        if (version && entry.list.getClientRects().length > 0) {
+          rows.forEach((row, index) => {
+            const before = sameTable
+              ? entry.rows[index]
+              : (entry.rows.find((old) => old.name === row.name) ?? entry.rows[index]);
+            if (before && before.text !== row.text) {
+              showChange(row.cell, before.text, row.text, version);
+            }
+          });
+        }
+        entry.table = table;
+        entry.rows = rows;
+      }
+    });
+
+    for (const entry of lists) {
+      entry.table = visibleTable(entry.list);
+      entry.rows = amountRows(entry.table);
+      observer.observe(entry.list, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ['hidden'],
+      });
+    }
+    root.addEventListener('click', onClick, true);
+
+    return () => {
+      root.removeEventListener('click', onClick, true);
+      observer.disconnect();
+    };
+  });
+</script>
+
+<style is:global>
+  /* The new value keeps its place (transparent), the movement lies over it. */
+  .counter {
+    position: relative;
+    display: inline-block;
+  }
+
+  .counter__value {
+    color: transparent;
+  }
+
+  .counter__reel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    white-space: pre;
+  }
+
+  .counter__slot {
+    flex: none;
+    height: 1lh;
+    overflow: hidden;
+  }
+
+  .counter__pair,
+  .counter__pair > span {
+    display: block;
+  }
+
+  .counter__pair > span {
+    height: 1lh;
+  }
+
+  /* b: the old character leaves upwards, the new one comes from below. */
+  .counter__pair {
+    animation: counter-roll var(--dur-half) var(--ease) calc(var(--counter-order, 0) * 0.05s) both;
+  }
+
+  @keyframes counter-roll {
+    to {
+      transform: translateY(-50%);
+    }
+  }
+</style>

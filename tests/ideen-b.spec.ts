@@ -18,6 +18,7 @@ const isBuilt = (number: number, version: string) =>
     (idea) =>
       idea.number === number && idea.versions.some((entry) => entry.id === version && entry.built),
   );
+const isReduced = (projectName: string) => projectName.endsWith('-reduced');
 const isMobile = (projectName: string) => projectName.startsWith('mobile');
 
 async function openPage(page: Page, url: string) {
@@ -380,5 +381,166 @@ ideasTest.describe('I-10 Bäckerprozent-Maßstab', () => {
         expect(found.map((mark) => mark.text)).toEqual(['07 2 %', '05 27,3 %']);
       },
     );
+  });
+});
+
+ideasTest.describe('I-11 Zählwerk in der Stückliste', () => {
+  ideasTest.beforeEach(() => ideasTest.skip(!isBuilt(11, 'a'), 'I-11 a is not built yet'));
+
+  const ASIDE = '.recipe-aside .parts-list';
+  const SHEET = '.parts-sheet .parts-list';
+  const AMOUNTS = '.parts-list__table:not([hidden]) .parts-list__amount';
+
+  /** Opens BR-01 with the amount panel open (`menge=1.5`); phones open the sheet. */
+  async function openList(page: Page, query: string, mobile: boolean) {
+    await openPage(page, recipeUrl(WHEAT, query));
+    if (mobile) {
+      await page.locator('[data-parts-bar]').click();
+      await settleAnimations(page);
+    }
+    return page.locator(mobile ? SHEET : ASIDE);
+  }
+  const amountTexts = (list: ReturnType<Page['locator']>) =>
+    list.locator(AMOUNTS).evaluateAll((cells) => cells.map((cell) => cell.innerHTML));
+  const chooseFactor = (list: ReturnType<Page['locator']>, factor: string) =>
+    list.locator(`[data-recipe-option="factor"][data-value="${factor}"]`).click();
+  /** Per amount cell: the value it stands for and the characters that move. */
+  const movement = (list: ReturnType<Page['locator']>) =>
+    list.locator(AMOUNTS).evaluateAll((cells) =>
+      cells.map((cell) => ({
+        value: cell.querySelector('.counter__value')?.textContent ?? cell.textContent,
+        hidden: cell.querySelector('.counter__reel')?.getAttribute('aria-hidden') ?? null,
+        pairs: [...cell.querySelectorAll<HTMLElement>('.counter__pair')].map((pair) => ({
+          change: `${pair.children[0].textContent}→${pair.children[1].textContent}`,
+          timing: pair.getAnimations().map((animation) => {
+            const timing = animation.effect!.getComputedTiming();
+            return `${timing.delay}+${timing.duration} ${getComputedStyle(pair).animationTimingFunction}`;
+          })[0],
+        })),
+      })),
+    );
+
+  ideasTest('off by default: amounts change at once, as plain text', async ({ page }, testInfo) => {
+    const list = await openList(page, '?menge=1.5', isMobile(testInfo.project.name));
+    await chooseFactor(list, '2');
+    expect(await amountTexts(list)).toEqual(['580 g', '570 g', '750 g', '240 g', '22 g']);
+  });
+
+  ideasTest('a: the number jumps over three values to the new one', async ({ page }, testInfo) => {
+    ideasTest.skip(isReduced(testInfo.project.name), 'no movement under reduced motion');
+    const list = await openList(page, '?idee=11a&menge=1.5', isMobile(testInfo.project.name));
+    // Records what the first amount cell shows and what it stands for, change by change.
+    await list
+      .locator(AMOUNTS)
+      .first()
+      .evaluate((cell) => {
+        const seen: string[] = [];
+        (window as unknown as { __seen: string[] }).__seen = seen;
+        new MutationObserver(() => {
+          const shown = cell.querySelector('.counter__reel')?.textContent ?? cell.textContent;
+          const value = cell.querySelector('.counter__value')?.textContent ?? cell.textContent;
+          const entry = `${shown} (${value})`;
+          if (seen.at(-1) !== entry) seen.push(entry);
+        }).observe(cell, { subtree: true, childList: true, characterData: true });
+      });
+    await chooseFactor(list, '2');
+    await expect(list.locator(AMOUNTS).first().locator('.counter')).toHaveCount(0);
+    // 1,5× → 2×: 435 → 580 g in four steps of 36,25 g, then the plain new value.
+    // The cell stands for the new value from the first step on.
+    const seen = await page.evaluate(() => (window as unknown as { __seen: string[] }).__seen);
+    expect(seen).toEqual([
+      '435 g (580 g)',
+      '471 g (580 g)',
+      '508 g (580 g)',
+      '544 g (580 g)',
+      '580 g (580 g)',
+    ]);
+    expect(await amountTexts(list)).toEqual(['580 g', '570 g', '750 g', '240 g', '22 g']);
+  });
+
+  ideasTest('reduced motion: the amounts change at once', async ({ page }, testInfo) => {
+    ideasTest.skip(!isReduced(testInfo.project.name), 'reduced motion only');
+    for (const version of ['a', 'b'].filter((id) => isBuilt(11, id))) {
+      const list = await openList(
+        page,
+        `?idee=11${version}&menge=1.5`,
+        isMobile(testInfo.project.name),
+      );
+      await chooseFactor(list, '2');
+      expect(await amountTexts(list)).toEqual(['580 g', '570 g', '750 g', '240 g', '22 g']);
+    }
+  });
+
+  ideasTest.describe('b', () => {
+    ideasTest.beforeEach(({}, testInfo) => {
+      ideasTest.skip(!isBuilt(11, 'b'), 'I-11 b is not built yet');
+      ideasTest.skip(isReduced(testInfo.project.name), 'no movement under reduced motion');
+    });
+
+    ideasTest('b: only the digits that change roll, from the right', async ({ page }, testInfo) => {
+      const list = await openList(page, '?idee=11b', isMobile(testInfo.project.name));
+      await list.locator('[data-scale-toggle]').click();
+      const size = () =>
+        list
+          .locator(AMOUNTS)
+          .first()
+          .evaluate((cell) => {
+            const box = cell.getBoundingClientRect();
+            return [box.left, box.width, box.height];
+          });
+      const box = await size();
+      await chooseFactor(list, '2');
+      const moving = await movement(list);
+      // The cell stands for the new value at once; the rolls are hidden from screen readers.
+      expect(moving.map((cell) => cell.value)).toEqual([
+        '580 g',
+        '570 g',
+        '750 g',
+        '240 g',
+        '22 g',
+      ]);
+      expect(moving.every((cell) => cell.hidden === 'true')).toBe(true);
+      // 290 → 580: the 0 stands still; 9→8 first, then 2→5, 0.05 s later.
+      expect(moving[0].pairs).toEqual([
+        { change: '2→5', timing: '50+350 cubic-bezier(0.2, 0.8, 0.2, 1)' },
+        { change: '9→8', timing: '0+350 cubic-bezier(0.2, 0.8, 0.2, 1)' },
+      ]);
+      // 11 → 22: both digits.
+      expect(moving[4].pairs.map((pair) => pair.change)).toEqual(['1→2', '1→2']);
+      // Mono: the cell keeps its box while the digits move.
+      expect(await size()).toEqual(box);
+      await settleAnimations(page);
+      expect(await amountTexts(list)).toEqual(['580 g', '570 g', '750 g', '240 g', '22 g']);
+      expect(await size()).toEqual(box);
+    });
+
+    ideasTest('b: a new place and a comma roll in cleanly', async ({ page }, testInfo) => {
+      const list = await openList(page, '?idee=11b&menge=2', isMobile(testInfo.project.name));
+      await chooseFactor(list, '0.5');
+      const moving = await movement(list);
+      // 240 → 60 g: the hundreds leave to a blank; 22 → 5,5 g: one place more.
+      expect(moving[3].pairs.map((pair) => pair.change)).toEqual(['2→ ', '4→6']);
+      expect(moving[4].pairs.map((pair) => pair.change)).toEqual([' →5', '2→,', '2→5']);
+      await settleAnimations(page);
+      expect(await amountTexts(list)).toEqual(['145 g', '143 g', '188 g', '60 g', '5,5 g']);
+    });
+
+    ideasTest('b: a flour change leaves starter and salt still', async ({ page }, testInfo) => {
+      const mobile = isMobile(testInfo.project.name);
+      ideasTest.skip(mobile, 'the Mehl toggle is not reachable while the sheet is open');
+      const list = await openList(page, '?idee=11b', mobile);
+      // Landbrot → Weißbrot: 290 → 575 g flour, 375 → 370 g water, starter and salt as before.
+      await page.locator('[data-recipe-option="variant"][data-value="mild"]').click();
+      const moving = await movement(list);
+      expect(moving.map((cell) => cell.value)).toEqual(['575 g', '370 g', '120 g', '11 g']);
+      expect(moving.map((cell) => cell.pairs.map((pair) => pair.change))).toEqual([
+        ['2→5', '9→7', '0→5'],
+        ['5→0'],
+        [],
+        [],
+      ]);
+      await settleAnimations(page);
+      expect(await amountTexts(list)).toEqual(['575 g', '370 g', '120 g', '11 g']);
+    });
   });
 });

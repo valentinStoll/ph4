@@ -54,7 +54,7 @@ export const IDEAS_B: IdeaEntry[] = [
     area: 'B',
     tryPath: RECIPE_PATH,
     versions: [
-      { id: 'a', label: 'die Zahl springt in vier Schritten auf den neuen Wert', built: false },
+      { id: 'a', label: 'die Zahl springt in vier Schritten auf den neuen Wert', built: true },
       { id: 'b', label: 'Rollen je Ziffer, von rechts nach links versetzt', built: false },
     ],
   },

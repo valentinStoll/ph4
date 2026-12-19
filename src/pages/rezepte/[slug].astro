@@ -44,6 +44,7 @@ const VARIANT_NOTE_TODO = 'TODO(valentin): hinweis zu dieser variante';
 import { withBase } from '../../lib/url';
 import { IDEAS_ENABLED } from '../../lib/ideas';
 import TimeBand from '../../ideas/i08-time-band/TimeBand.astro';
+import Counter from '../../ideas/i11-counter/Counter.astro';
 
 export const getStaticPaths = (async () => {
   const recipes = await getVisibleRecipes();
@@ -359,6 +360,7 @@ const pdfLinkData = {
         scaledYields={recipe.loaf.scaledYields}
       />
     )}
+    {IDEAS_ENABLED && <Counter />}
   </div>
 </BaseLayout>
 
