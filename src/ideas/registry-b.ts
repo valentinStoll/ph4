@@ -18,7 +18,7 @@ export const IDEAS_B: IdeaEntry[] = [
     area: 'B',
     tryPath: RECIPE_PATH,
     versions: [
-      { id: 'a', label: 'nur das Band im Kopf, ohne Zahl und Wort', built: false },
+      { id: 'a', label: 'nur das Band im Kopf, ohne Zahl und Wort', built: true },
       { id: 'b', label: 'dazu am Zeitplan der Umschalter „beispiel / ab jetzt“', built: false },
     ],
   },
