@@ -8,30 +8,34 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - **No push to GitHub until the site is finished.** Until Valentin says the site is done, nothing is pushed (no branch, no `main`).
 - **Disk rule (round 12):** after every round keep only the current and the previous round's screenshots in `.shots/`; delete older ones (and `test-results/`).
 
-## Build-in of the idea decisions (Einbau, 2026-12-19, branch design/ideen) — PAUSED after point 02
+## Build-in of the idea decisions (Einbau, 2026-12-19, branch design/ideen) — DONE, points 01 to 16
 
-Brief: Valentin's decisions after the ideas round (docs/ideen/17-auswahl.md), built into the normal build without a switch, one commit per point. Start tag `sicherung-nach-ideen`. Paused on Valentin's request; nothing pushed. The REPORT.md section ("15. Einbau der Ideen") is not written yet.
+Brief: Valentin's decisions after the ideas round (docs/ideen/17-auswahl.md), built into the normal build without a switch, one commit per point. Start tag `sicherung-nach-ideen`. Nothing pushed. Report: REPORT.md, section "15. Einbau der Ideen" (per point: change, commit, screenshots under `.shots/einbau/`, drafts, I-10 numbers, layout-shift findings, open questions).
+
+Commits: 01 `8c34b71` · 02 `ee4689e` · 03 `dab4241` · 04 `cb576e7` · 05 `39bef3c` · 06 `171f05d` · 07 `3a40b7d` (+ `6a9902d`) · 08 `f5c67ac` · 09 `cb1d616` · 10 `edc847d` · 11 `887742c` · 11b `de15ba7` · 12 `d22593f` · 13 `30862f5` · 14 no commit (nothing to change, see below) · 15 `1935398` · 16 `4522b8c`.
+
+Final gates: build clean with 150 PDFs (was 120, new step 0,75×), check 0/0/0, prettier clean, content test and text export fine, full Playwright suite 3503 passed, 1021 skipped, 0 failed (seven projects, two runs: 1841 and 1662).
 
 Done:
 
 - [x] 01 `8c34b71` I-02 b for good: the row opens, the name walks into the recipe head as pieces of the head itself (uniform scale, no cross-fade of two sizes). Code `src/lib/rowOpens.ts`, `src/styles/row-opens.css`; tests in `tests/transition.spec.ts`. Full suite after 01: 3565 passed, 0 failed outside the retired prototype specs.
 - [x] 02 `ee4689e` I-05 b for good: equipment drawings after Valentin's set (`src/components/EquipmentFigure.astro`, `EquipmentSheet.astro`), one drawing beside each section of "Was brauche ich am Anfang?", new section "Gärkorb" (draft), new question "Welches Equipment benutze ich?" (draft) with his measures. Tests in `tests/faq-accordion.spec.ts`. Gates: build 120 PDFs clean, check 0/0/0, prettier, test:content, texte, 2195 tests of the affected specs passed.
 
-Next (in this order):
+Built after the pause (all done):
 
-- [ ] 03 I-06 b: flour matrix as a menu card above the overview, dot sizes in a few fixed steps; before/after shots. Planned: first card inside `.menu-cards`, flour name + dotted leader per row, bread codes as column heads, three even dot sizes, legend marked as draft.
-- [ ] 04 I-09 b: schedule draws itself in about 3 s, compositor-only, labels staggered, hand notes typed letter by letter when the pen reaches them (planned: one stepped clip-path per note, no DOM changes while it runs).
-- [ ] 05 I-10 form C: fields like the title block under the parts list (HYDRATION, then "ca." shares). Rule from Valentin: starter is fed 1:1:1, so half whole-wheat flour, half water; shares only for breads with whole grain, rye, spelt or seeds in the dough itself. Compare hydration with incoming/rezept-varianten.md and list mismatches.
-- [ ] 06 I-11 b (digits keep their place, width reserved) · [ ] 07 I-12 (a on phones, b on desktop) · [ ] 08 I-13 b (gauge shows the dough rising, no jar)
-- [ ] 09 BR-04: light flours as one entry "T65/T55/550 S-Fit"; note for BR-06/BR-07 Pizzamehl (waiting for Valentin's flour data)
-- [ ] 10 remove the switch and every discarded idea (`?idee=`, panel, runtime, gallery, `build:ideen`, registries, `src/lib/ideas.ts`, `src/ideas/`, `tests/ideen-*`)
-- [ ] 11 I-02 b follow-up (Valentin): the name travels with the final line breaks of the recipe head from the first to the last frame, at every width. Today it starts on one line and parts into its lines on the way; planned change in `src/lib/rowOpens.ts`: all pieces share one transform (the head's block, scaled), frame shots at start, middle, end.
+- [x] 03 I-06 b: flour matrix as a menu card above the overview, dot sizes in a few fixed steps; before/after shots. Planned: first card inside `.menu-cards`, flour name + dotted leader per row, bread codes as column heads, three even dot sizes, legend marked as draft.
+- [x] 04 I-09 b: schedule draws itself in about 3 s, compositor-only, labels staggered, hand notes typed letter by letter when the pen reaches them (planned: one stepped clip-path per note, no DOM changes while it runs).
+- [x] 05 I-10 form C: fields like the title block under the parts list (HYDRATION, then "ca." shares). Rule from Valentin: starter is fed 1:1:1, so half whole-wheat flour, half water; shares only for breads with whole grain, rye, spelt or seeds in the dough itself. Compare hydration with incoming/rezept-varianten.md and list mismatches.
+- [x] 06 I-11 b (digits keep their place, width reserved) · [x] 07 I-12 (a on phones, b on desktop) · [x] 08 I-13 b (gauge shows the dough rising, no jar)
+- [x] 09 BR-04: light flours as one entry "T65/T55/550 S-Fit"; note for BR-06/BR-07 Pizzamehl (waiting for Valentin's flour data)
+- [x] 10 remove the switch and every discarded idea (`?idee=`, panel, runtime, gallery, `build:ideen`, registries, `src/lib/ideas.ts`, `src/ideas/`, `tests/ideen-*`)
+- [x] 11 I-02 b follow-up (Valentin): the name travels with the final line breaks of the recipe head from the first to the last frame, at every width. Today it starts on one line and parts into its lines on the way; planned change in `src/lib/rowOpens.ts`: all pieces share one transform (the head's block, scaled), frame shots at start, middle, end.
   - Valentin's feedback on 01 (2026-12-19), part of 11: the name now lands too high first and then slides down to its final place. It must arrive at its final position in ONE continuous movement, with the final line breaks from the first frame. No overshoot, no second movement. Check at every width; frame shots at start, middle, end plus a video.
-- [ ] 11b I-05 b labels (Valentin's feedback on 02): replace the "·" in the equipment labels (e.g. "gusseisen · 3 l") with a comma or a line break; the middle dot is used only very sparingly.
-- [ ] 12 plan toggle: the handwritten note ("meine empfehlung …") must not push the work plan down on hover; measure layout shift on hover, tap and toggle on every page type at 1512 and 390, fix clear bugs, list findings in REPORT.md.
-- [ ] 13 BR-06 and BR-07: "an einem tag" is the recommendation and preselected on load; "meine empfehlung" moves to that option, texts word for word.
-- [ ] 14 crumb photo Landbrot: use `src/assets/photos/weizenbrot-krume-quadrat.jpg` on the recipe page and in the flour overview; crop only into a NEW file if a frame needs it, motif centred; before/after shots.
-- [ ] 15 amounts (Valentin, 2026-12-19, verbatim; his item "12", renumbered to avoid a clash):
+- [x] 11b I-05 b labels (Valentin's feedback on 02): replace the "·" in the equipment labels (e.g. "gusseisen · 3 l") with a comma or a line break; the middle dot is used only very sparingly.
+- [x] 12 plan toggle: the handwritten note ("meine empfehlung …") must not push the work plan down on hover; measure layout shift on hover, tap and toggle on every page type at 1512 and 390, fix clear bugs, list findings in REPORT.md.
+- [x] 13 BR-06 and BR-07: "an einem tag" is the recommendation and preselected on load; "meine empfehlung" moves to that option, texts word for word.
+- [x] 14 crumb photo Landbrot: use `src/assets/photos/weizenbrot-krume-quadrat.jpg` on the recipe page and in the flour overview; crop only into a NEW file if a frame needs it, motif centred; before/after shots.
+- [x] 15 amounts (Valentin, 2026-12-19, verbatim; his item "12", renumbered to avoid a clash):
   > Mengen: neue Stufe 0,75×. Beschriftungen im Kopf der Stückliste:
   >
   > - Laib-Brote: 0,5× "mini Laib" · 0,75× "kleiner Laib" · 1× "1 Laib" · 1,5× "großer Laib" · 2× "2 Laibe"
@@ -43,7 +47,7 @@ Next (in this order):
   > Backzeit-Hinweis, PDF und Hydration-Felder (I-10) laufen bei 0,75× mit.
 
   Notes: the labels map in order to 0,5× · 0,75× · 1× · 1,5× · 2×. A new factor adds PDFs (today 120), so the gate's PDF count changes: state the new count. The 0,75× bake-time hint needs wording; if none exists, use a TODO(valentin) placeholder like the other factors. URL `menge=` handles 0.75 (P-08).
-- [ ] 16 addition to 15 (Valentin, 2026-12-19, verbatim), built as its own commit after 15:
+- [x] 16 addition to 15 (Valentin, 2026-12-19, verbatim), built as its own commit after 15:
   > - Toast: Statt des Gärkorb-Hinweises steht beim Toast die Form. 1× "kastenform 21,5 × 12 cm" (0,5×/0,75× "kleinere form", 1,5× "größere form", 2× "2 formen").
   > - Maße der Brote: Die Laibmaße (ca. 25 × 20 cm, Höhe ca. 10 cm) gelten nicht nur auf der Startseite, sondern auch auf allen Rezeptseiten der Laib-Brote (Weizen, Vollkorn, Roggenmisch, Saaten).
   > - Toast-Maße auf der Rezeptseite: die Form, 21,5 × 12 cm, Höhe 11 cm.
@@ -51,13 +55,24 @@ Next (in this order):
   > - Equipment-Frage "Welches Equipment benutze ich?": Kastenform als weitere Zeichnung ergänzen: Städter Brotbackform mit Deckel, Edelstahl, 21,5 × 12 × 11 cm, 2,36 l.
 
   Notes: replaces the TODO(valentin) placeholders of the hero dimension lines of BR-01 to BR-04 and BR-05 (tin) and the toast tin size; BR-06 and BR-07 keep TODO(valentin). The tin drawing follows the other equipment drawings, no logo, label without "·". PDF and parts sheet show the new values.
-- [ ] REPORT.md section, final full suite, `docs(einbau): report`.
+- [x] REPORT.md section, final full suite, `docs(einbau): report`.
+
+Notes on single points:
+
+- 11: two causes of the second movement: the hero photo had no height before it loaded (an author `aspect-ratio: auto` on the img switched off the ratio from its width/height attributes), so the head stood 57px too high at the swap; and the letter after an automatic hyphen was measured on the line above. Both fixed; pieces share one block transform.
+- 12: the notes share one reserved place (`.plan-toggle__notes`); beside the toggle when the heading row has room (decided on load and on resize, never on hover), else on a line of their own that is always there. Layout-shift measurements in REPORT.md.
+- 13: the one-day plan is the first plan of BR-06 and BR-07 (the first plan is the default everywhere: page, URL, short PDF name), so its button is first, as on the toast.
+- 14: both places already show `weizenbrot-krume-quadrat.jpg` whole (square frame, no crop, measured from 900 to 1920px); no new file, no crop. Open question to Valentin where he sees a wrong crop.
+- 15: `SCALE_FACTORS` 0.5/0.75/1/1.5/2; `TIN_HINTS` beside `BASKET_HINTS`; basket at 1× is "gärkorb rund ø 22 cm" everywhere; bake-time hint at 0,75× is a placeholder without a number.
+- 16: `loaf.heightCm`, `loaf.sizeApprox`, `loaf.sizeOf` in the schema; BR-01 to BR-04 "ca. 25 × 20 cm, höhe ca. 10 cm", BR-05 "form 21,5 × 12 cm, höhe 11 cm" and tin line "kastenform 21,5 × 12 cm"; BR-06 hero measure is a placeholder now; equipment kind `loaf-tin`.
+- Pizzamehl (BR-06, BR-07): it can replace T55; not built, waiting for Valentin's flour data.
+- Honest note: after commit 07 two tests were red until `cb1d616` (review P-12 selector) and `6a9902d` (flat CSS rule); regression baselines of the work plan were renewed in 08 and 12 after looking at the diffs.
 
 Open notes:
 
-- The prototype tests (`tests/ideen-a.spec.ts`, `tests/ideen-b.spec.ts`) are skipped by `tests/ideen-fixtures.ts` since 01; they are the reference for moving tests of 03 to 08 and leave with point 10. `dist-ideen/` is stale and no longer used.
+- The prototype tests (`tests/ideen-a.spec.ts`, `tests/ideen-b.spec.ts`, `tests/ideen-fixtures.ts`) left with point 10. `dist-ideen/` is stale and no longer used.
 - The I-10 mockup "Variante C" is not in the repo; point 05 follows Valentin's description (fields in the style of the Schriftfeld).
-- Screenshots so far: `.shots/einbau/01/`, `.shots/einbau/02/`, videos `.shots/einbau/videos/01-zeile-geht-auf-*.webm` (01 shots show the state before point 11).
+- Screenshots: `.shots/einbau/01/` to `.shots/einbau/16/` and `.shots/einbau/videos/` (list per point in REPORT.md; the 01 shots show the state before point 11).
 
 Assumptions (Einbau):
 
@@ -67,6 +82,18 @@ Assumptions (Einbau):
 - 02: only the round basket's ø 22 cm is blue (as in version b), every other dimension line is ink.
 - 02: "Gusseisen, 3 l" and "Gusseisen, 4,7 l" and "8 cm hoch" stand as a mono line under the name, because a dimension line cannot show them. The kneading machine sentence is the answer text, not a caption.
 - 02: the text column of the answer with drawings is the left half (wider than the usual 60ch at 1512); phones stack text, then drawing.
+
+- 03: legend wording is a draft; on phones the flour name stands on its own line above the leader.
+- 04: timings chosen by me (pen 2.1 s, notes done at about 3 s).
+- 05: Quellstück water and Haferdrink count as water; whole percent, computed per factor from the shown grams; no fields in the PDF.
+- 06: decimal alignment (whole number right-aligned in a fixed slot).
+- 07: step-to-ingredient table only for BR-01 and BR-07.
+- 08: the dough ball grows uniformly with the cube root of the volume; notes "schnitt" / "stockgare" are drafts.
+- 11: on phones the two-line name lies over the row's photo in the first frame of the travel.
+- 12: on phones the line under the plan toggle stays empty while no note shows.
+- 13: button order of BR-06/BR-07 is "An einem Tag", "Über Nacht" (first plan = default).
+- 15: loaf yields stay lowercase in the header ("mini laib"); 0,75× bake-time hint without a number.
+- 16: the height stands on the one dimension line under the photo; the tin is drawn from its long side, its 12 cm width stands in the mono line; the home page keeps "Länge × Breite" (not ordered).
 
 Drafts written for Valentin in 02 (marked "entwurf" on the page, `TODO(valentin)` in `src/content/faq/general.md`):
 

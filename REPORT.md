@@ -903,3 +903,133 @@ Ausprobieren: `npm run dev`, dann `/test/transitions/` öffnen, eine Variante w�
 - Technik-Anleitungen (Einschneiden, Dehnen und Falten, Formen) mit deinen Fotos/Videos.
 - Kurzer Abschnitt zu den Mehlen, die du nutzt, und ihren Unterschieden (Inhalt noch zu besprechen).
 - Aus der Qualitätsschleife zurückgestellt: Swipe-nach-unten zum Schließen des Sheets (B-023); `NOTE_SHOTS`-Debug-Overlay in `tests/margin-notes.spec.ts` zeichnet den Zielpunkt mobil um ca. 25 px daneben (nur Debug).
+
+## 15. Einbau der Ideen
+
+Stand 2026-12-19, Zweig `design/ideen`, Start-Tag `sicherung-nach-ideen`. Deine Entscheidungen aus der Ideen-Runde sind fest eingebaut, ohne Schalter und ohne `?idee=`. Ein Commit pro Punkt, nichts gepusht. Bilder liegen unter `.shots/einbau/` (nicht im Repo).
+
+### Die Punkte
+
+| Punkt | Was sich geändert hat | Commit | Bilder |
+| --- | --- | --- | --- |
+| 01 | Die Zeile geht auf, der Name wandert in den Rezeptkopf (I-02 b) | `8c34b71` | `01/`, `videos/01-zeile-geht-auf-*.webm` (Stand vor Punkt 11) |
+| 02 | Equipment als Zeichnungen, neue Frage „Welches Equipment benutze ich?“, Abschnitt „Gärkorb“ (I-05 b) | `ee4689e` | `02/anfang-*.png`, `02/equipment-*.png` |
+| 03 | Mehl-Matrix als erste Karte über der Übersicht, drei ruhige Punktgrößen, Ring für „eins von diesen“ (I-06 b) | `dab4241` | `03/vorher-{1512,390}.png`, `03/nachher-{1512,1280,390}.png` |
+| 04 | Der Zeitplan zeichnet sich in etwa 3 s, Notizen Buchstabe für Buchstabe (I-09 b) | `cb576e7` | `04/zeitplan-{1512,390}-t*.png` |
+| 05 | Hydration und Mehl-Anteile als Felder unter der Stückliste, die alten Balken sind weg (I-10 C) | `39bef3c` | `05/mit-anteilen-{1512,390}.png`, `05/ohne-anteile-1512.png` |
+| 06 | Zählwerk in der Stückliste, jede Ziffer behält ihren Platz (I-11 b) | `171f05d` | `06/menge-1x-1512.png`, `06/menge-1-5x-1512.png`, `06/vergleich.png` |
+| 07 | Die Stückliste liest mit, Zeile im Balken am Handy, Marken am Laptop (I-12) | `3a40b7d`, Nachbesserung `6a9902d` | `07/liest-mit-{390,1512}.png` |
+| 08 | Schnitt und Aufgehen am Arbeitsplan, Teigkugel vorher und nachher statt Gefäß (I-13 b) | `f5c67ac` | `08/aufgehen-br01-{1512,390}.png`, `08/aufgehen-br02-1512.png` |
+| 09 | Saatenbrot nennt die hellen Mehle als einen Eintrag | `cb1d616` | `09/stueckliste-br04-1512.png` |
+| 10 | Schalter und alle verworfenen Ideen entfernt | `edc847d` | keine |
+| 11 | Der Name wandert mit den Zeilenumbrüchen des Kopfes und kommt in einer Bewegung an | `887742c` | `11/vorher-1512-*.png`, `11/nachher-{1512,1280,1024,390}-*.png`, `videos/11-name-wandert-{1512,1280,390}.webm` |
+| 11b | Equipment-Zeilen mit Komma statt „·“ | `de15ba7` | `16/equipment-{1512,390}.png` |
+| 12 | Die Plan-Notiz hat einen festen Platz, nichts verschiebt sich | `d22593f` | `12/vorher-*.png`, `12/nachher-*.png` |
+| 13 | Focaccia und Ciabatta empfehlen „an einem tag“ und starten damit | `30862f5` | `13/empfehlung-br06-*.png`, `13/empfehlung-br07-*.png` |
+| 14 | Krumenfoto Landbrot geprüft, keine Änderung nötig (siehe unten) | kein Commit | `14/stand-rezeptseite-{1512,1280}.png`, `14/stand-mehl-uebersicht-{1512,1280,390}.png` |
+| 15 | Neue Stufe 0,75× mit deinen Beschriftungen, 150 PDFs statt 120 | `1935398` | `15/menge-0-75-br01-{1512,390}.png`, `15/menge-0-75-br05-1512.png`, `15/pdf-0-75-br01-1512.png` |
+| 16 | Maße der Laibe und der Toast-Form, Kastenform als Zeichnung | `4522b8c` | `16/masse-br-01-{1512,390}.png`, `16/masse-br-05-{1512,390}.png`, `16/masse-br-06-{1512,390}.png`, `16/equipment-{1512,390}.png`, `16/pdf-br05-1512.png` |
+
+### Punkt 11, der Name wandert
+
+Es gab zwei Fehler. Das Foto im Rezeptkopf hatte vor dem Laden keine Höhe, deshalb stand der Kopf zuerst 57 px zu hoch und rutschte dann nach. Und der Buchstabe nach dem Trennstrich wurde in der falschen Zeile gemessen („Vollkornb- / rot“ statt „Vollkorn- / brot“). Beides ist behoben. Der Name hat jetzt vom ersten Bild an die Umbrüche des Kopfes, alle Zeilen bewegen sich als ein Block, und das letzte Bild der Bewegung steht genau auf dem Kopf. Geprüft bei 1512, 1280, 1024, 800 und 390. Ein Test misst jetzt, dass jeder Schritt in dieselbe Richtung geht und der Kopf danach nicht mehr wandert.
+
+### Punkt 12, Verschiebungen bei Hover, Tippen und Umschalten
+
+Gemessen wurde jede Schaltfläche und jeder Link auf Startseite (mit FAQ), allen sieben Rezepten, Starter, Datenschutz und 404, bei 1512 und 390. Verglichen wird die Lage aller anderen Elemente vorher und nachher.
+
+- Plan-Notiz vorher: Hover schob den Arbeitsplan bei 1512 und 1280 um 37,7 px (empfohlener Plan) und 18,9 px (anderer Plan) nach unten, bei 1024 um 43,6 px. Am Handy schob das Antippen um 59,7 px und 40,9 px.
+- Plan-Notiz jetzt: 0 px überall. Am Laptop steht die Notiz im freien Teil der Überschriftenzeile. Am Handy und in schmalen Zeilen ist ihre Zeile immer reserviert.
+- Hover sonst: 0 px auf allen Seiten.
+- Umschalter Mehl und Plan: Der Umschalter selbst und alles darüber bleibt stehen. Darunter ändert sich nur die Länge des Inhalts, weil ein anderer Plan andere Schritte hat (zum Beispiel BR-05 Plan 183 px, BR-07 Plan 151 px bei 1512).
+- „andere menge“: klappt die Auswahl auf, die Stückliste wird 25 px höher.
+- FAQ und die Klappabschnitte der Startseite: klappen auf und schieben den Rest nach unten, das ist gewollt.
+- Grenze der Messung: Elemente in zugeklappten Bereichen (Mengen-Knöpfe, Augen-Knopf in der Mehl-Übersicht) wurden nicht einzeln gemessen.
+
+### Punkt 14, Krumenfoto Landbrot
+
+Beide Stellen zeigen schon `weizenbrot-krume-quadrat.jpg`, ganz und ohne Beschnitt. Auf der Rezeptseite steht es quadratisch in voller Spaltenbreite (404 × 404 px bei 1512, 377 × 377 px bei 1280, geprüft von 900 bis 1920 px Breite). In der Mehl-Übersicht ist die Vorschau 164 × 164 px, am Handy 342 × 342 px. Kein Rahmen schneidet etwas ab. Deshalb gibt es keine neue Datei und keinen Zuschnitt. Im Foto selbst liegt das Motiv waagrecht bei 6 bis 84 Prozent und senkrecht bei 10 bis 89 Prozent, also leicht links von der Mitte.
+
+### I-10, Hydration und Anteile bei 1×
+
+Der Starter zählt halb als Weizenvollkorn und halb als Wasser. Anteile stehen nur bei Broten mit Vollkorn, Roggen, Dinkel oder Saaten im Teig.
+
+| Rezept | Variante | Hydration | Anteile |
+| --- | --- | --- | --- |
+| BR-01 | Pain de Campagne | 67 % | |
+| BR-01 | Weißbrot | 68 % | |
+| BR-01 | Landbrot | 69 % | |
+| BR-02 | Dunkel mit Weizen + Dinkel | 72 % | vollkorn ca. 55 %, davon dinkel ca. 20 % |
+| BR-02 | Dunkel mit Weizen | 73 % | vollkorn ca. 55 % |
+| BR-02 | Hell mit Weizen + Dinkel | 71 % | vollkorn ca. 55 %, davon dinkel ca. 20 % |
+| BR-02 | Hell mit Weizen | 72 % | vollkorn ca. 55 % |
+| BR-03 | Mischbrot | 71 % | vollkorn ca. 28 %, davon roggen ca. 18 % |
+| BR-03 | Bauernbrot | 72 % | vollkorn ca. 28 %, davon roggen ca. 18 % |
+| BR-04 | Saatenbrot | 80 % | vollkorn ca. 25 %, saaten ca. 8 % |
+| BR-05 | Buttertoast | 62 % | |
+| BR-05 | Dinkelvollkorn | 65 % | vollkorn ca. 42 %, davon dinkel ca. 30 % |
+| BR-05 | Weizenvollkorn | 65 % | vollkorn ca. 42 % |
+| BR-06 | Focaccia | 80 % | |
+| BR-07 | Ciabatta | 82 % | |
+
+Abweichungen zu deinen Angaben:
+
+- Landbrot: gerechnet 69 % (435 g Wasser auf 635 g Mehl sind 68,5 %), in `incoming/rezept-varianten.md` steht 68 %.
+- Ciabatta: gerechnet 82 %, in der Rezeptdatei steht als Notiz „80 % Hydration“.
+- Baguette (nicht veröffentlicht): gerechnet 71 %, in der Notiz steht „ca. 72 %“.
+- Alle anderen Werte stimmen mit deiner Datei überein.
+
+BR-04 vorher und nachher: aus `475 g Weizenmehl T65` wurde `475 g Weizenmehl T65/T55/550 S-Fit`. Menge und Wasser sind unverändert.
+
+### Textentwürfe
+
+Alle Entwürfe tragen auf der Seite die kleine Marke „entwurf“ und im Quelltext `TODO(valentin)`.
+
+- Abschnitt „Gärkorb“ in „Was brauche ich am Anfang?“: „Einen Gärkorb würde ich mir von Anfang an besorgen, weil er für die Gare wirklich wichtig ist. Im Notfall geht am Anfang aber auch eine Schüssel. Was du dabei beachten solltest, steht weiter oben bei der Frage zum zu kleinen Gärkorb.“
+- Frage „Welches Equipment benutze ich?“ mit der Antwort: „Das sind die Sachen, mit denen ich backe. Die Knetmaschine hilft und macht es entspannter, vor allem beim Toast, den man länger kneten muss.“
+- Zeilen am Equipment: „Gärkorb rund“, „Gärkorb oval“ mit „8 cm hoch“, „Ikea VARDAGEN Topf“ mit „gusseisen, 3 l“, „Le Creuset ovaler Bräter“ mit „gusseisen, 4,7 l“, „Städter Brotbackform mit Deckel“ mit „edelstahl, 12 cm breit, 2,36 l“, „Starterglas“, „Klinge“, „Knetmaschine“.
+- Legende der Mehl-Matrix: „anteil am mehl“ und „eins von diesen“.
+- Feldnamen unter der Stückliste: „hydration“, „vollkorn“, „davon dinkel“, „davon roggen“, „saaten“.
+- Zeichnungen am Arbeitsplan: „schnitt“, „stockgare“, „start“.
+- Backzeit-Hinweis bei 0,75×: „TODO(valentin): backzeit etwas kürzer“, ohne Zahl, weil keine bekannt ist.
+
+### Punkt 15 und 16 in Kürze
+
+- Stufen: 0,5× / 0,75× / 1× / 1,5× / 2×. Laib-Brote: mini laib, kleiner laib, 1 laib, großer laib, 2 laibe. Gärkorb: kleinerer gärkorb, gärkorb oval 25 × 15 cm, gärkorb rund ø 22 cm, größerer gärkorb, 2 gärkörbe.
+- Toast: mini Toast, kleiner Toast, 1 Toastbrot, großer Toast, 2 Toastbrote. Form: kleinere form, kleinere form, kastenform 21,5 × 12 cm, größere form, 2 formen.
+- Focaccia: mini Focaccia, kleines Focaccia, 1 Focaccia, großes Focaccia, 2 Focaccias. Ciabatta: 1 Ciabatta, 1 großes Ciabatta, 2 Ciabatta, 3 Ciabatta, 4 Ciabatta.
+- PDFs: 150 statt 120, alle passen auf ein Blatt. Die Adresse kennt `?menge=0.75`.
+- Maße unter dem Foto: Laib-Brote „ca. 25 × 20 cm, höhe ca. 10 cm“, Toast „form 21,5 × 12 cm, höhe 11 cm“, Focaccia und Ciabatta „TODO(valentin): maße“.
+
+### Prüfungen
+
+- Jeder Commit: Build ohne Warnung, `npm run check` 0/0/0, Prettier sauber, Inhaltstest und Text-Export ohne Fehler, dazu die betroffenen Playwright-Tests.
+- Ausnahme, ehrlich gesagt: Nach Commit 07 waren zwei Tests rot (ein Selektor in `review.spec`, die Regel „kein box-shadow“ in `smoke.spec`). Der erste ist in Commit 09 behoben, der zweite in `6a9902d`. Die Vergleichsbilder des Arbeitsplans sind in Commit 08 und in Commit 12 erneuert, jeweils nach Ansicht der Unterschiede.
+- Volle Suite am Ende: 3503 bestanden, 1021 übersprungen, 0 fehlgeschlagen (alle sieben Projekte, in zwei Läufen: 1841 und 1662).
+
+### Annahmen
+
+- 03: Die Legende ist ein Entwurf. Am Handy steht der Mehlname in einer eigenen Zeile über der Punktlinie.
+- 04: Zeiten und Versatz der Zeichnung sind von mir gewählt (Stift 2,1 s, Notizen bis etwa 3 s).
+- 05: Wasser im Quellstück und Haferdrink zählen als Wasser. Werte sind auf ganze Prozent gerundet und folgen der gewählten Menge. Im PDF stehen die Felder nicht.
+- 06: Die Zahlen sind am Komma ausgerichtet.
+- 07: Die Zuordnung Schritt zu Zutat gibt es nur für BR-01 und BR-07.
+- 08: Die Teigkugel wächst gleichmäßig mit der dritten Wurzel des Volumens.
+- 11: Am Handy liegt der zweizeilige Name im ersten Bild kurz über dem Foto der Zeile.
+- 12: Am Handy bleibt unter dem Plan-Umschalter eine leere Zeile, solange keine Notiz zu sehen ist.
+- 13: Der Ein-Tages-Plan steht jetzt als erster Knopf, wie beim Toast. So folgen Seite, Adresse und der kurze PDF-Name der Empfehlung.
+- 15: Die Kopfzeile der Laib-Brote bleibt klein geschrieben wie bisher („mini laib“).
+- 16: Die Höhe steht mit an der einen Maßlinie unter dem Foto. Die Kastenform ist von der langen Seite gezeichnet, die 12 cm Breite stehen in der Zeile darunter. Bei der Focaccia zeigt die Maßlinie jetzt den Platzhalter statt „30 × 20 cm“, die Zeile „backform, ca. 30 × 20 cm“ in der Stückliste ist geblieben.
+
+### Offen für Valentin
+
+- Krumenfoto Landbrot: Ich finde im aktuellen Stand keinen falschen Zuschnitt. An welcher Stelle und bei welcher Breite siehst du ihn?
+- Startseite: Unter dem Laib steht weiter „Länge × Breite“ ohne Zahlen. Soll dort auch „ca. 25 × 20 cm“ stehen?
+- Landbrot 69 % oder 68 %, Ciabatta 82 % oder 80 %.
+- Zählen Quellstück-Wasser und Haferdrink zur Hydration?
+- Texte zum Freigeben: Legende der Matrix, Feldnamen, „schnitt“ und „stockgare“, Gärkorb-Abschnitt, Equipment-Frage.
+- Backzeit-Hinweis bei 0,75× und die drei anderen Schätzungen.
+- Zuordnung Schritt zu Zutat für BR-02 bis BR-06.
+- Pizzamehl bei Focaccia und Ciabatta: kann T55 ersetzen, die Mehldaten fehlen noch.
+- Focaccia und Ciabatta: Form und Maße.
+- Handy: Soll das Foto der Zeile ausblenden, während der Name wandert? Soll die Notiz des gewählten Plans dauerhaft stehen statt einer leeren Zeile?
