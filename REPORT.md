@@ -1212,3 +1212,11 @@ Am Handy haben die drei Felder des Toasts jetzt 6 px Rand links und rechts statt
 - 3: Im Zeitplan steht bei jeder Menge die Notiz „teilen“. Der Zeitplan folgt der Menge nicht.
 - 5: Beim Weizenbrot ist der Umschalter auf Handys mit 360 px Breite 1 px zu breit („Landbrot“ bleibt lesbar). Das war schon vorher so und ist nicht angefasst.
 
+### Nachtrag 2026-12-20
+
+Die drei offenen Punkte oben sind erledigt. Bilder liegen unter `.shots/fixes/`, jeweils als `…-vorher.png` und `…-nachher.png`.
+
+- Ciabatta (`e9302bc`): Bei 0,5× und 0,75× stehen die Randnotiz „nicht mehr formen, nur teilen. die luft soll im teig bleiben.“ und die Zeitplan-Notiz „teilen“ nicht mehr da. Bei 1×, 1,5× und 2× stehen beide Wort für Wort wie bisher. Das gilt für beide Pläne, am Laptop und am Handy. Der Strich „du“ im Zeitplan bleibt an der Stelle, weil der Teig dort weiter auf die Fläche gekippt wird. Ohne JavaScript steht der Stand von 1×. Auf den PDFs stand die Notiz bei keiner Menge. Bilder: `br07-{1512,390}-{0-5x,0-75x,1x,2x}-tag-{schritt,zeitplan}-…`, `br07-{1512,390}-0-5x-nacht-{schritt,zeitplan}-…`. Bei 1× und 2× sind die Bilder vorher und nachher gleich.
+- Weizenbrot (`1842335`): Der Mehl-Umschalter passt bei 360 px in seinen Rahmen. Wie beim Toast haben die Felder dort 6 px Rand links und rechts statt 10 px. Die Schrift bleibt bei 17 px, der Text ist unverändert. Enger gesetzt wird erst unter 375 px. Bei 375, 390, 1280 und 1512 sind die Bilder vorher und nachher Pixel für Pixel gleich, ebenso die Umschalter der anderen Rezepte. Der Test prüft das Weizenbrot bei 360 px jetzt mit. Bilder: `br01-{360,375,390,1280,1512}-umschalter-…`.
+- Prüfungen: je Commit Build ohne Warnung mit 150 PDFs, `npm run check` 0/0/0, Prettier sauber, Inhaltstest und Text-Export ohne Fehler, dazu die betroffenen Playwright-Tests. Volle Suite am Ende (Stand `1842335`): 3614 bestanden, 1126 übersprungen, 0 fehlgeschlagen (alle sieben Projekte, ein Lauf, 8,7 min). Vergleichsbilder: keine erneuert.
+- Annahme: Der Strich im Zeitplan bleibt bei 0,5× und 0,75× stehen, nur die Notiz fällt weg.

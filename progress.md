@@ -29,6 +29,12 @@ Drafts (marked "entwurf" or `TODO(valentin)`): "Nicht teilen" (step text at 0,5�
 
 Open for Valentin: his margin note "nicht mehr formen, nur teilen. …" also stands at 0,5× and 0,75×; the schedule note "teilen" does not follow the amount; BR-01's toggle is 1px too wide at 360px (older, untouched).
 
+Follow-up fixes (2026-12-20, Valentin's answers to the three open points above; REPORT.md section 17 "Nachtrag", shots `.shots/fixes/`):
+
+- [x] BR-07 `e9302bc`: at 0,5× and 0,75× the margin note "nicht mehr formen, nur teilen. …" and the schedule note "teilen" are not shown; at 1×, 1,5×, 2× unchanged. New optional fields `noteFactors` (step) and `factors` (schedule note) in `src/content.config.ts`; `noteShowsAt` in `src/lib/stepVersions.ts`; the notes carry `data-note-factors` (work plan, both schedule drawings with the stroke, the spoken list) and `recipeControls.ts` hides them at other amounts. Without JS the 1× state stands. `pickTip` takes the sheet's factor (no sheet showed the note before or after). Assumption: the schedule tick at that time stays, only the note goes.
+- [x] BR-01 `1842335`: flour toggle fits 360px. `RecipeToggles.astro` judges per group at which phone width the names stop fitting (390 / 375 / 360) and sets it tighter only below that (`--tight`, `--tight-below-390`, `--tight-below-375`); BR-01 gets 6px side padding below 375px, names stay 17px. The fit is judged with 0.48em per sign (BR-01's names are wider than the 0.4615em average). The test skip for BR-01 at 360px is gone.
+- Final gates: build clean with 150 PDFs, check 0/0/0, prettier clean, content test and text export fine, full Playwright suite 3614 passed, 1126 skipped, 0 failed (seven projects, one run, 8.7 min). No regression baseline renewed.
+
 ## Flour finder new design and small fixes (2026-12-20, branch design/ideen) — IN PROGRESS
 
 Valentin (verbatim):
