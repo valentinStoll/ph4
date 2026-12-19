@@ -286,68 +286,67 @@ test.describe('what can I bake with my flour', () => {
       [
         'Pain de Campagne',
         '/rezepte/br-01-weizenbrot/?variante=malzig',
-        'Mehlmischung: 91 % T55/T65/550 S-Fit, 9 % Starter',
+        'Mehlmischung: 100 % T55/T65/550 S-Fit',
       ],
       [
         'Weißbrot',
         '/rezepte/br-01-weizenbrot/?variante=mild',
-        'Mehlmischung: 91 % T55/T65/550 S-Fit, 9 % Starter',
+        'Mehlmischung: 100 % T55/T65/550 S-Fit',
       ],
       // The default variant: no `?variante=` (P-08).
-      [
-        'Landbrot',
-        '/rezepte/br-01-weizenbrot/',
-        'Mehlmischung: 46 % T55/T65/550 S-Fit, 45 % 1050, 9 % Starter',
-      ],
+      ['Landbrot', '/rezepte/br-01-weizenbrot/', 'Mehlmischung: 50 % T55/T65/550 S-Fit, 50 % 1050'],
       [
         'Hell mit Weizen',
         '/rezepte/br-02-vollkornbrot/?variante=mild-weizen',
-        'Mehlmischung: 45 % T55/T65/550 S-Fit, 46 % Weizenvollkorn, 9 % Starter',
+        'Mehlmischung: 50 % T55/T65/550 S-Fit, 50 % Weizenvollkorn',
       ],
       [
         'Hell mit Weizen + Dinkel',
         '/rezepte/br-02-vollkornbrot/?variante=mild-weizen-dinkel',
-        'Mehlmischung: 45 % T55/T65/550 S-Fit, 25 % Weizenvollkorn, 21 % Dinkelvollkorn, 9 % Starter',
+        'Mehlmischung: 49 % T55/T65/550 S-Fit, 28 % Weizenvollkorn, 23 % Dinkelvollkorn',
       ],
       [
         'Dunkel mit Weizen',
         '/rezepte/br-02-vollkornbrot/?variante=herzhaft-weizen',
-        'Mehlmischung: 45 % 1050, 46 % Weizenvollkorn, 9 % Starter',
+        'Mehlmischung: 50 % 1050, 50 % Weizenvollkorn',
       ],
       [
         'Dunkel mit Weizen + Dinkel',
         '/rezepte/br-02-vollkornbrot/',
-        'Mehlmischung: 45 % 1050, 25 % Weizenvollkorn, 21 % Dinkelvollkorn, 9 % Starter',
+        'Mehlmischung: 49 % 1050, 28 % Weizenvollkorn, 23 % Dinkelvollkorn',
       ],
       [
         'Mischbrot',
         '/rezepte/br-03-roggenmischbrot/',
-        'Mehlmischung: 72 % T55/T65/550 S-Fit, 18 % Roggenvollkorn, 10 % Starter',
+        'Mehlmischung: 80 % T55/T65/550 S-Fit, 20 % Roggenvollkorn',
       ],
       [
         'Bauernbrot',
         '/rezepte/br-03-roggenmischbrot/?variante=herzhaft',
-        'Mehlmischung: 72 % 1050, 18 % Roggenvollkorn, 10 % Starter',
+        'Mehlmischung: 80 % 1050, 20 % Roggenvollkorn',
       ],
-      [
-        'Buttertoast',
-        '/rezepte/br-05-sauerteig-toast/',
-        'Mehlmischung: 88 % T55/T65/550 S-Fit, 12 % Starter',
-      ],
+      ['Buttertoast', '/rezepte/br-05-sauerteig-toast/', 'Mehlmischung: 100 % T55/T65/550 S-Fit'],
       [
         'Dinkelvollkorn',
         '/rezepte/br-05-sauerteig-toast/?variante=dinkelvollkorn',
-        'Mehlmischung: 58 % T55/T65/550 S-Fit, 30 % Dinkelvollkorn, 12 % Starter',
+        'Mehlmischung: 66 % T55/T65/550 S-Fit, 34 % Dinkelvollkorn',
       ],
       [
         'Weizenvollkorn',
         '/rezepte/br-05-sauerteig-toast/?variante=weizenvollkorn',
-        'Mehlmischung: 58 % T55/T65/550 S-Fit, 30 % Weizenvollkorn, 12 % Starter',
+        'Mehlmischung: 66 % T55/T65/550 S-Fit, 34 % Weizenvollkorn',
       ],
-      ['Saatenbrot', '/rezepte/br-04-saatenbrot/', expect.stringMatching(/^Mehlmischung: /)],
-      ['Focaccia', '/rezepte/br-06-focaccia/', expect.stringMatching(/^Mehlmischung: /)],
-      ['Ciabatta', '/rezepte/br-07-ciabatta/', expect.stringMatching(/^Mehlmischung: /)],
+      [
+        'Saatenbrot',
+        '/rezepte/br-04-saatenbrot/',
+        'Mehlmischung: 83 % T55/T65/550 S-Fit, 17 % Weizenvollkorn',
+      ],
+      ['Focaccia', '/rezepte/br-06-focaccia/', 'Mehlmischung: 100 % T55/T65/550 S-Fit'],
+      ['Ciabatta', '/rezepte/br-07-ciabatta/', 'Mehlmischung: 100 % T55/T65/550 S-Fit'],
     ]);
+    // The starter is no flour of the mix (Valentin, 2026-12-19): no part, no word.
+    await expect(page.locator(`${SECTION} [data-part="starter"]`)).toHaveCount(0);
+    expect(all.some((row) => /starter/i.test(row.spoken))).toBe(false);
     for (const row of all) {
       // Whole percent that add up to 100; the bar shows what the text says.
       const shares = [...row.spoken.matchAll(/(\d+) %/g)].map((match) => Number(match[1]));
@@ -403,22 +402,22 @@ test.describe('what can I bake with my flour', () => {
     const flours = root.getByRole('checkbox');
     await expect(flours).toHaveCount(5);
     await expect(root.getByRole('group', { name: 'ich habe zu hause' })).toBeVisible();
-    for (const name of [
-      'T55/T65/550 S-Fit',
-      '1050',
-      'Weizenvollkorn',
-      'Dinkelvollkorn',
-      'Roggenvollkorn',
-    ])
+    // The light flour is ticked when the page loads (Valentin, 2026-12-19), the others are not.
+    const light = root.getByRole('checkbox', { name: 'T55/T65/550 S-Fit', exact: true });
+    await expect(light).toBeChecked();
+    for (const name of ['1050', 'Weizenvollkorn', 'Dinkelvollkorn', 'Roggenvollkorn'])
       await expect(root.getByRole('checkbox', { name, exact: true })).not.toBeChecked();
-    // Nothing chosen: no status, nothing stepped back.
+    const chosen = await root.locator('[data-pantry-card]').first().boundingBox();
+    // A tap on the name unticks the box (a real label). Nothing chosen: no status, nothing stepped back.
+    await root.locator('label', { hasText: 'T55/T65/550 S-Fit' }).click();
+    await expect(light).not.toBeChecked();
     expect((await rows(page)).every((row) => row.state === 'open' && row.status === '')).toBe(true);
     await expect(root.locator('[data-pantry-summary]')).toHaveText('');
 
     const before = await root.locator('[data-pantry-card]').first().boundingBox();
-    // A tap on the name ticks the box (a real label).
+    expect(before).toEqual(chosen);
     await root.locator('label', { hasText: 'T55/T65/550 S-Fit' }).click();
-    await expect(root.getByRole('checkbox', { name: 'T55/T65/550 S-Fit' })).toBeChecked();
+    await expect(light).toBeChecked();
     let now = await rows(page);
     const statusOf = (name: string) => now.find((row) => row.name === name)!;
     expect(statusOf('Weißbrot')).toMatchObject({ state: 'works', status: 'kann ich backen' });
@@ -483,8 +482,9 @@ test.describe('what can I bake with my flour', () => {
         return `${style.backgroundImage} ${style.backgroundColor}`;
       }),
     );
-    expect(fills).toHaveLength(6);
-    expect(new Set(fills).size).toBe(6);
+    // Five flours, no starter (Valentin, 2026-12-19).
+    expect(fills).toHaveLength(5);
+    expect(new Set(fills).size).toBe(5);
     expect(fills[1]).toContain('dither-light.png');
     expect(fills[2]).toContain('dither-mid.png');
     // A part of a bar carries the fill of its flour in the key.
@@ -493,16 +493,11 @@ test.describe('what can I bake with my flour', () => {
       .first()
       .evaluate((row) => {
         const fillOf = (element: Element) => getComputedStyle(element).backgroundImage;
-        const key = document.querySelector(
-          '#mehl-vorrat .flour-pantry__swatch.flour-fill--starter',
-        )!;
-        return fillOf(row.querySelector('[data-part="starter"]')!) === fillOf(key);
+        const key = document.querySelector('#mehl-vorrat .flour-pantry__swatch.flour-fill--hell')!;
+        return fillOf(row.querySelector('[data-part="hell"]')!) === fillOf(key);
       });
     expect(sameFill).toBe(true);
-    await expect(page.locator(`${SECTION} .flour-pantry__flour--key`)).toContainText('starter');
-    await expect(page.locator(`${SECTION} .flour-pantry__flour--key .draft-tag`)).toHaveText(
-      'entwurf',
-    );
+    await expect(page.locator(`${SECTION} .flour-pantry__flours`)).not.toContainText(/starter/i);
   });
 });
 
@@ -527,7 +522,12 @@ test.describe('what can I bake with my flour, without JavaScript', () => {
       'Weizenvollkorn',
       'Dinkelvollkorn',
       'Roggenvollkorn',
-      'starter',
     ]);
+    // The preselection needs the script: without it no flour looks chosen and no row steps back.
+    await expect(root.locator('.flour-pantry__flour').first()).toHaveCSS(
+      'background-color',
+      'rgba(0, 0, 0, 0)',
+    );
+    await expect(root.locator('[data-pantry-bar]').nth(2)).toHaveCSS('opacity', '1');
   });
 });

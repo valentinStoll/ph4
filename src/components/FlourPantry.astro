@@ -7,26 +7,26 @@
  *
  * On top the flours to have at home; each one shows its fill, so the row is
  * also the key of the bars. Below every variant, grouped by bread, with its
- * flour mix as a bar: shares of all flour in whole percent, computed from
- * the recipes (src/lib/flourMixes.ts), fills in the picture language of the
+ * flour mix as a bar: shares of the dough's own flour in whole percent (the
+ * starter is no flour of the mix; Valentin, 2026-12-19), computed from the
+ * recipes (src/lib/flourPantryRows.ts), fills in the picture language of the
  * schedule legend. The variant names lead to the recipe with that variant
  * (`?variante=…`, left out for the default one; review P-08).
  *
  * Without JavaScript everything stands there and the flours are a plain key.
  * With it (src/lib/flourPantry.ts) they are checkboxes: variants that work
  * with the selection say "kann ich backen", the others step back and say
- * "fehlt: …".
+ * "fehlt: …". The light flour is ticked when the page loads.
  *
- * TODO(valentin): the title is a working title; "starter" in the key, the
- * hidden bar text ("Mehlmischung: …") and the count line are drafts.
+ * TODO(valentin): the title is a working title; the hidden bar text
+ * ("Mehlmischung: …") and the count line are drafts.
  */
 import DraftTag from './DraftTag.astro';
 import HomeFoldSection from './HomeFoldSection.astro';
 import '../styles/menu-card.css';
-import { PANTRY_FLOURS, flourMix, type MixPartId } from '../lib/flourMixes';
-import { getDefaultVariant } from '../lib/recipes';
-import { withBase } from '../lib/url';
-import type { Recipe, RecipeEntry, RecipeVariant } from '../lib/recipes';
+import { PANTRY_FLOURS } from '../lib/flourMixes';
+import { pantryGroups } from '../lib/flourPantryRows';
+import type { RecipeEntry } from '../lib/recipes';
 
 interface Props {
   recipes: RecipeEntry[];
@@ -34,59 +34,11 @@ interface Props {
 
 const { recipes } = Astro.props;
 
-const PART_LABELS: Record<MixPartId, string> = {
-  ...(Object.fromEntries(PANTRY_FLOURS.map((flour) => [flour.id, flour.label])) as Record<
-    (typeof PANTRY_FLOURS)[number]['id'],
-    string
-  >),
-  starter: 'Starter',
-};
-
-/** Variants in the overview order (`overviewOrder`), else in file order. */
-function inOverviewOrder(recipe: Recipe): RecipeVariant[] {
-  const order = recipe.overviewOrder;
-  if (!order) return recipe.variants;
-  return [...recipe.variants].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-}
-
-function rowOf(entry: RecipeEntry, variant: RecipeVariant, name: string) {
-  const isDefault = variant.id === getDefaultVariant(entry.data).id;
-  const query = isDefault ? '' : `?variante=${encodeURIComponent(variant.id)}`;
-  const mix = flourMix(entry.data.code, variant.ingredients);
-  return {
-    id: `${entry.id}-${variant.id}`,
-    name,
-    href: withBase(`/rezepte/${entry.id}/${query}`),
-    mix,
-    needs: mix.filter((part) => part.id !== 'starter').map((part) => part.id),
-    spoken: `Mehlmischung: ${mix
-      .map((part) => `${part.percent} % ${PART_LABELS[part.id]}`)
-      .join(', ')}`,
-  };
-}
-
 // One card per bread with several variants; the breads with one recipe share
 // the last card (as in Valentin's sketch: "Focaccia, Ciabatta").
-const withVariants = recipes.filter((entry) => entry.data.variants.length > 1);
-const single = recipes.filter((entry) => entry.data.variants.length === 1);
-const groups = [
-  ...withVariants.map((entry) => ({
-    id: entry.id,
-    title: entry.data.overviewTitle ?? entry.data.title,
-    href: withBase(`/rezepte/${entry.id}/`) as string | undefined,
-    rows: inOverviewOrder(entry.data).map((variant) => rowOf(entry, variant, variant.label)),
-  })),
-  ...(single.length > 0
-    ? [
-        {
-          id: 'einzelne',
-          title: single.map((entry) => entry.data.title).join(', '),
-          href: undefined as string | undefined,
-          rows: single.map((entry) => rowOf(entry, entry.data.variants[0], entry.data.title)),
-        },
-      ]
-    : []),
-];
+const groups = pantryGroups(recipes);
+/** Ticked when the page loads (Valentin, 2026-12-19); only with the script, see the styles. */
+const PRESELECTED_FLOUR = 'hell';
 ---
 
 <HomeFoldSection
@@ -110,6 +62,7 @@ const groups = [
                 value={flour.id}
                 data-label={flour.label}
                 data-pantry-flour
+                checked={flour.id === PRESELECTED_FLOUR}
                 disabled
               />
               <span
@@ -120,11 +73,6 @@ const groups = [
             </label>
           </li>
         ))}
-        <li class="flour-pantry__flour flour-pantry__flour--key">
-          <span class="flour-pantry__swatch flour-fill--starter" aria-hidden="true"></span>
-          <span class="flour-pantry__flour-name">starter</span>
-          <DraftTag />
-        </li>
       </ul>
       <p class="flour-pantry__summary">
         <span role="status" data-pantry-summary></span>
@@ -190,7 +138,7 @@ const groups = [
 <style>
   /* ---------- Fills: the picture language of the schedule legend ---------- */
   /* Lightest to darkest: paper white, light dither, mid dither, upright
-   * hatch, ink. The starter keeps its diagonal hatch from the schedule. */
+   * hatch, ink. */
   .flour-fill--hell {
     background: #fff;
   }
@@ -206,16 +154,12 @@ const groups = [
   }
 
   .flour-fill--dinkelvollkorn {
-    /* A hatch of flat lines, drawn like the starter's. */
+    /* A hatch of upright lines, drawn like the hatches of the schedule. */
     background: repeating-linear-gradient(90deg, rgba(17, 17, 17, 0.7) 0 1px, #fff 1px 4px);
   }
 
   .flour-fill--roggenvollkorn {
     background: var(--ink);
-  }
-
-  .flour-fill--starter {
-    background: repeating-linear-gradient(135deg, rgba(17, 17, 17, 0.55) 0 1px, #fff 1px 7px);
   }
 
   /* ---------- "ich habe zu hause" ---------- */
@@ -266,20 +210,11 @@ const groups = [
       color var(--dur-fast) var(--ease);
   }
 
-  /* The starter is no choice, only a part of the key. */
-  .flour-pantry__flour--key,
+  /* Without the script a flour is no choice, only a part of the key. */
   [data-flour-pantry]:not([data-enhanced]) .flour-pantry__flour {
     padding-left: 0;
     border-color: transparent;
     cursor: auto;
-  }
-
-  .flour-pantry__flour--key {
-    margin-left: 8px;
-  }
-
-  .flour-pantry__flour--key :global(.draft-tag) {
-    margin-left: 0;
   }
 
   /* The real checkbox, drawn as a small square; ticked = filled. */
@@ -314,25 +249,22 @@ const groups = [
     outline-offset: 4px;
   }
 
-  .flour-pantry__flour:has(.flour-pantry__check:checked) {
+  .flour-pantry__flour:has(.flour-pantry__check:checked:enabled) {
     background: var(--ink);
     color: var(--sheet);
   }
 
-  .flour-pantry__flour:has(.flour-pantry__check:checked) .flour-pantry__check {
+  .flour-pantry__flour:has(.flour-pantry__check:checked:enabled) .flour-pantry__check {
     border-color: var(--sheet);
     background: var(--sheet) content-box;
   }
 
-  .flour-pantry__flour:has(.flour-pantry__check:checked) .flour-pantry__swatch {
+  .flour-pantry__flour:has(.flour-pantry__check:checked:enabled) .flour-pantry__swatch {
     border-color: var(--sheet);
   }
 
   @media (hover: hover) {
-    [data-enhanced]
-      .flour-pantry__flour:not(.flour-pantry__flour--key):not(
-        :has(.flour-pantry__check:checked)
-      ):hover {
+    [data-enhanced] .flour-pantry__flour:not(:has(.flour-pantry__check:checked:enabled)):hover {
       background: color-mix(in srgb, var(--ink) 8%, transparent);
     }
   }
@@ -462,11 +394,6 @@ const groups = [
     white-space: nowrap;
   }
 
-  /* The last share stands right, so a narrow starter part keeps its number inside the bar. */
-  .flour-pantry__mark:last-child:not(:first-child) {
-    justify-content: flex-end;
-  }
-
   /* Variants that do not work step back; their texts stay readable (AA). */
   [data-state='missing'] .flour-pantry__bar {
     opacity: 0.3;
@@ -489,13 +416,8 @@ const groups = [
       min-height: 44px;
     }
 
-    .flour-pantry__flour--key,
     [data-flour-pantry]:not([data-enhanced]) .flour-pantry__flour {
       min-height: 28px;
-    }
-
-    .flour-pantry__flour--key {
-      margin-left: 0;
     }
 
     .flour-pantry__row {

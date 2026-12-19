@@ -470,13 +470,12 @@ row(
   'T55/T65/550 S-Fit / 1050 / Weizenvollkorn / Dinkelvollkorn / Roggenvollkorn',
   F,
 );
-row('Mehl-Vorrat · Legende, Anteil des Starters · FlourPantry.astro', 'starter', E);
 row('Mehl-Vorrat · Zählzeile · flourPantry.ts', 'kann ich backen: <n> von <alle>', E);
 row('Mehl-Vorrat · Variante geht · flourPantry.ts', 'kann ich backen', F);
 row('Mehl-Vorrat · Variante geht nicht · flourPantry.ts', 'fehlt: <mehle>', F);
 row(
-  'Mehl-Vorrat · Leiste, vorgelesen · FlourPantry.astro',
-  'Mehlmischung: <anteil> % <mehl>, …, <anteil> % Starter',
+  'Mehl-Vorrat · Leiste, vorgelesen · flourPantryRows.ts',
+  'Mehlmischung: <anteil> % <mehl>, …',
   E,
 );
 // Round 12, block 76: the sheet with both Mehl sections.
