@@ -19,9 +19,6 @@ import MarginNote from '../components/MarginNote.astro';
 import { ABOUT, HOME_INTRO, META_DESCRIPTIONS } from '../content/site';
 import DetailPhoto from '../components/DetailPhoto.astro';
 import HomeSheet from '../components/HomeSheet.astro';
-import PhScale from '../ideas/i01-ph-scale/PhScale.astro';
-import OpenQuestion from '../ideas/i07-target-actual/OpenQuestion.astro';
-import { IDEAS_ENABLED } from '../lib/ideas';
 import { findPhoto } from '../lib/photos';
 import {
   getFlours,
@@ -48,7 +45,6 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
       <Reveal as="h1" trigger="load" class="home-wordmark" data-home-section="wordmark">
         pH4
       </Reveal>
-      {IDEAS_ENABLED && <PhScale />}
       <!-- Valentin round 5: what the name means, arrow at the wordmark. -->
       <MarginNote
         arrowDirection="left"
@@ -123,7 +119,6 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     </div>
 
     <HomeLessons topics={getLessonTopics(await getGeneralFaq())} />
-    {IDEAS_ENABLED && <OpenQuestion />}
 
     <!-- Round 11, block 67: Valentin's text, verbatim, with his photo beside
          the whole section (desktop right, phone between heading and text).

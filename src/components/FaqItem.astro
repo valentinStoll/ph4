@@ -29,9 +29,6 @@ import EquipmentFigure from './EquipmentFigure.astro';
 import EquipmentSheet from './EquipmentSheet.astro';
 import Tag from './Tag.astro';
 import type { GeneralFaqEntry } from '../lib/recipes';
-import ExplodedLoaf from '../ideas/i04-exploded-loaf/ExplodedLoaf.astro';
-import LoafPartNumber from '../ideas/i04-exploded-loaf/LoafPartNumber.astro';
-import { IDEAS_ENABLED } from '../lib/ideas';
 
 interface Props {
   entry: GeneralFaqEntry;
@@ -74,7 +71,6 @@ if (unknownSection) {
 }
 ---
 
-{IDEAS_ENABLED && <ExplodedLoaf question={entry.question} />}
 <details
   class:list={[
     'faq-item',
@@ -87,7 +83,6 @@ if (unknownSection) {
 >
   <summary class="faq-item__summary">
     {showTag && <span class="faq-item__tag">{entry.tag && <Tag label={entry.tag} />}</span>}
-    {IDEAS_ENABLED && <LoafPartNumber question={entry.question} />}
     <span class="faq-item__question">
       {glueUnits(entry.question)}
       {entry.draft && <DraftTag />}
