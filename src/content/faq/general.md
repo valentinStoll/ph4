@@ -168,8 +168,8 @@ entries:
     equipment:
       - { kind: basket-round, name: "Gärkorb rund", width: "ø 22 cm", height: "9,5 cm" }
       - { kind: basket-oval, name: "Gärkorb oval", width: "25 cm", height: "15 cm", detail: "8 cm hoch" }
-      - { kind: pot, name: "Ikea VARDAGEN Topf", width: "ø 22 cm", height: "11 cm", detail: "gusseisen · 3 l" }
-      - { kind: roaster, name: "Le Creuset ovaler Bräter", width: "29 cm", detail: "gusseisen · 4,7 l" }
+      - { kind: pot, name: "Ikea VARDAGEN Topf", width: "ø 22 cm", height: "11 cm", detail: "gusseisen, 3 l" }
+      - { kind: roaster, name: "Le Creuset ovaler Bräter", width: "29 cm", detail: "gusseisen, 4,7 l" }
       - { kind: starter-jar, name: "Starterglas" }
       - { kind: blade, name: "Klinge" }
       - { kind: mixer, name: "Knetmaschine" }

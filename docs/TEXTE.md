@@ -309,10 +309,10 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 3 · Name · general.md › entries[23].equipment[2].name | Ikea VARDAGEN Topf | Entwurf |
 | Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 3 · Maß (Breite) · general.md › entries[23].equipment[2].width | ø 22 cm | Entwurf |
 | Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 3 · Maß (Höhe) · general.md › entries[23].equipment[2].height | 11 cm | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 3 · Zusatzzeile · general.md › entries[23].equipment[2].detail | gusseisen · 3 l | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 3 · Zusatzzeile · general.md › entries[23].equipment[2].detail | gusseisen, 3 l | Entwurf |
 | Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 4 · Name · general.md › entries[23].equipment[3].name | Le Creuset ovaler Bräter | Entwurf |
 | Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 4 · Maß (Breite) · general.md › entries[23].equipment[3].width | 29 cm | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 4 · Zusatzzeile · general.md › entries[23].equipment[3].detail | gusseisen · 4,7 l | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 4 · Zusatzzeile · general.md › entries[23].equipment[3].detail | gusseisen, 4,7 l | Entwurf |
 | Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 5 · Name · general.md › entries[23].equipment[4].name | Starterglas | Entwurf |
 | Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 6 · Name · general.md › entries[23].equipment[5].name | Klinge | Entwurf |
 | Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 7 · Name · general.md › entries[23].equipment[6].name | Knetmaschine | Entwurf |

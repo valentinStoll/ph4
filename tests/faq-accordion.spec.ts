@@ -296,8 +296,8 @@ test.describe('equipment drawings', () => {
     await expect(sheet.locator('.equipment-sheet__detail')).toHaveText([
       '',
       '8 cm hoch',
-      'gusseisen · 3 l',
-      'gusseisen · 4,7 l',
+      'gusseisen, 3 l',
+      'gusseisen, 4,7 l',
       '',
       '',
       '',
