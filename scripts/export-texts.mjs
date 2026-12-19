@@ -387,7 +387,7 @@ row(
   'damit dein brot / genauso aufgeht',
   F,
 );
-row('Einleitung · Maßlinie unter dem Laib · HomeIntro.astro', 'Länge × Breite', F);
+row('Einleitung · Maßlinie unter dem Laib · HomeIntro.astro', 'ca. 25 × 20 cm', F);
 row('Starter · Bereich, vorgelesen · index.astro', 'Starter', F);
 row('Starter · Code · st-00-starter.md › code', 'ST-00', F);
 row('Starter · Überschrift · index.astro', 'Erst der Starter', F);

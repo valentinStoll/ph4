@@ -131,7 +131,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Starter · Satz unter „Erst der Starter“ (aktiven kursiv) · site.ts › HOME_INTRO.starterLead | Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen aktiven Starter. | fertig |
 | Einleitung · Laib-Grafik, vorgelesen · OvenSpringLoaf.astro | Gestippelte Grafik meines Laibs, der im Ofen aufgeht | fertig |
 | Einleitung · Randnotiz am Laib (zwei Zeilen) · site.ts › SITE_NOTES.loafNote | damit dein brot / genauso aufgeht | fertig |
-| Einleitung · Maßlinie unter dem Laib · HomeIntro.astro | Länge × Breite | fertig |
+| Einleitung · Maßlinie unter dem Laib · HomeIntro.astro | ca. 25 × 20 cm | fertig |
 | Starter · Bereich, vorgelesen · index.astro | Starter | fertig |
 | Starter · Code · st-00-starter.md › code | ST-00 | fertig |
 | Starter · Überschrift · index.astro | Erst der Starter | fertig |

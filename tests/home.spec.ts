@@ -155,6 +155,14 @@ test('desktop: the hover photo never covers any recipe name or its own row meta'
   }
 });
 
+// Einbau 18 (Valentin): the home loaf carries the measure of the recipe pages.
+test('the dimension line under the loaf reads "ca. 25 × 20 cm"', async ({ page }) => {
+  await page.goto('/');
+  const line = page.locator('[data-home-section="intro"] [data-dimension-line]');
+  await expect(line.locator('[data-dimension-label]')).toHaveText('ca. 25 × 20 cm');
+  await expect(line.locator('.visually-hidden')).toHaveText('Laib etwa 25 cm lang und 20 cm breit');
+});
+
 test('desktop: the loaf column starts at the horizontal centre or right of it', async ({
   page,
 }, testInfo) => {
