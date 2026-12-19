@@ -3,9 +3,10 @@
  * Work-step drawing 05, "Vom Gärkorb in den Topf" (Valentin, 2026-12-19):
  * four frames of one sequence, all in section and on one scale.
  *   1 the loaf in the banneton, seam up; the arrow announces the turn
- *   2 the basket turned over above the hot pot, the loaf drops out, seam down
+ *   2 the basket turned over above the hot pot, the loaf drops out
  *   3 the loaf lies seam down in the pot and is cut at a slant
  *   4 lid on
+ * The seam is drawn in frame 1 only (Valentin, 2026-12-20).
  *
  * Shapes and scale follow the equipment drawings (EquipmentFigure): the pot
  * is Valentin's cast-iron pot (ø 22 cm, 11 cm high), the basket his round
@@ -47,7 +48,6 @@ function loafInPot(top: number) {
   const shoulder = round(top + (base - top) * 0.17);
   return {
     outline: `M38 ${base}C31 ${base} 29.5 89 30.5 84C33 ${shoulder} 50 ${top} 70 ${top}C90 ${top} 107 ${shoulder} 109.5 84C110.5 89 109 ${base} 102 ${base}Z`,
-    seam: `M66.5 ${base}C69 92.5 70 90.5 70 87.5M73.5 ${base}C71 92.5 70 90.5 70 87.5`,
   };
 }
 
@@ -200,7 +200,6 @@ const arrowDown = (x: number, from: number, to: number) =>
       </text>
       <path class="drawing__dots" stroke="none" d={turned.loaf.outline} />
       <path class="drawing__thin" d={turned.loaf.outline} />
-      <path class="drawing__thin" d={turned.loaf.seam} />
       {turned.basket.rings.map((ring) => (
         <circle class="drawing__thin" cx={ring.cx} cy={ring.cy} r={CANE} />
       ))}
@@ -226,7 +225,6 @@ const arrowDown = (x: number, from: number, to: number) =>
       </text>
       <path class="drawing__dots" stroke="none" d={rested.outline} />
       <path class="drawing__thin" d={rested.outline} />
-      <path class="drawing__thin" d={rested.seam} />
       <path class="drawing__edge" d={cutLine} />
       {/* The blade of the equipment sheet, small, its edge in the cut. */}
       <g
@@ -259,7 +257,6 @@ const arrowDown = (x: number, from: number, to: number) =>
       <path class="drawing__thin" d={arrowDown(70, 14, 40)} />
       <path class="drawing__dots" stroke="none" d={rested.outline} />
       <path class="drawing__thin" d={rested.outline} />
-      <path class="drawing__thin" d={rested.seam} />
       <path class="drawing__edge" d={cutLine} />
       <path class="step-graphic-05__iron" d={POT.wall} />
       <path class="drawing__edge" d={POT.handles} />
