@@ -19,7 +19,7 @@ export const IDEAS_A: IdeaEntry[] = [
       {
         id: 'c',
         label: 'nur Logo, Skala und Laib im ersten Bildschirm, die Skala zeichnet sich',
-        built: false,
+        built: true,
       },
     ],
   },
