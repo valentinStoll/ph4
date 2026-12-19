@@ -28,6 +28,10 @@ Keep this guideline at the top of every design document (it also opens `docs/DES
 - **Git:** one commit per task, message `feat(task-X.Y): …`. Never force-push. Work on branch `build/overnight`.
 - **Safety:** do not publish, deploy, or push to `main`. Do not delete files outside the repo. Do not add paid services or trackers.
 
+## Agents
+- At most 2 to 3 agents at the same time (Valentin, 2026-12-19). For very token-intensive tasks at most 2. If single tasks take clearly longer, 3 are allowed.
+- Parallel only where it is safe: tasks that touch only their own new files may run at the same time; changes to the same components or pages run one after another. Coordination in `docs/koordination.md`; every agent commits only its own files.
+
 ## Photos
 - At the start of every session, check `incoming/fotos/`: if it holds photos without an edited version in `src/assets/photos/` (same name, `.jpg`, not older than the source), tell Valentin to run `npm run fotos`.
 - Never edit photos yourself (no crop, no resize, no colour look, no conversion); `npm run fotos` is Valentin's step.
