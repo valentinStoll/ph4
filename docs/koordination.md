@@ -13,12 +13,16 @@ Rule from Valentin (2026-12-19): work in parallel where it is safe. Tasks that o
 
 ## Bau-Schlüssel
 
-Holder: none.
+Holder: none. The drawing agents A to D build only in their own copies under $TMPDIR/grafik-<a-d>/ (git archive + cloned node_modules), never in the repo. The orchestrator owns docs/koordination.md and src/pages/test/grafiken.astro during this phase; agents report to the orchestrator instead of editing this file.
 
 ## Aktiv
 
 | Agent | Task | Files |
 |---|---|---|
+| Grafik A | 01 Dehnen und Falten, 02 Coil Fold | src/components/step-graphics/01-*.astro, 02-*.astro (new), .shots/grafiken/a/ |
+| Grafik B | 03 Einrollen beim Formen, 04 Vernähen | src/components/step-graphics/03-*.astro, 04-*.astro (new), .shots/grafiken/b/ |
+| Grafik C | 05 Vom Gärkorb in den Topf, 06 Backen | src/components/step-graphics/05-*.astro, 06-*.astro (new), .shots/grafiken/c/ |
+| Grafik D | 07 Starter füttern | src/components/step-graphics/07-*.astro (new), .shots/grafiken/d/ |
 
 ## Anfragen
 
