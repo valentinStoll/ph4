@@ -1136,3 +1136,79 @@ Alle sind sichtbar mit „entwurf“ markiert oder im Quelltext mit `TODO(valent
 - 17: Landbrot 69 % gerechnet, deine Notiz sagt 68 %. Ciabatta 82 % gerechnet, deine Notiz sagt 80 %. Die Seite zeigt die gerechneten Werte.
 - Schon vorher da, nicht angefasst: Am Handy wirkt „WEIZENVOLLKORN“ im Mehl-Umschalter des Toasts abgeschnitten.
 - Die Entwürfe oben.
+
+## 17. Antworten zu Teil 2
+
+Stand 2026-12-19, Zweig `design/ideen`. Deine Antworten 1, 2, 3 und 5 sind eingebaut, nichts gepusht. Antwort 4 (Notiz am Handy in Schwarz) bleibt, wie sie ist. Bilder liegen unter `.shots/antworten/` (nicht im Repo), jeweils als `…-vorher.png` und `…-nachher.png`.
+
+### Die Punkte
+
+| Punkt | Was sich geändert hat | Commit | Bilder |
+| --- | --- | --- | --- |
+| 1 + 2 | „Was kann ich mit meinem Mehl backen?“: Der Starter steht nicht mehr in den Leisten und nicht mehr in der Legende. Das helle Mehl ist beim Laden angehakt. | `810aa84` | `1-2-mehl-{1512,390}-laden-{vorher,nachher}.png`, `1-2-mehl-{1512,390}-helles-mehl-{vorher,nachher}.png` |
+| 3 | Ciabatta: Die Zahl der Stücke richtet sich nach der Menge, im Text, in der Zeichnung und im PDF. | `d1cb7aa` | `3-ciabatta-{1512,390}-{0-5x,1x,2x}-schritt-{vorher,nachher}.png`, `3-ciabatta-{1512,390}-{0-5x,1x,2x}-kopf-{vorher,nachher}.png`, `3-ciabatta-pdf-tag-{0-5x,1x,2x}-nachher.png`, `3-ciabatta-pdf-tag-{0-5x,2x}-vorher.png` |
+| 5 | Toast am Handy: „WEIZENVOLLKORN“ steht ganz im Umschalter. | `2ec822d` | `5-toast-{390,1280,1512}-seite-{vorher,nachher}.png` |
+
+### 1 + 2: Mehl-Auswahl
+
+- Rechenregel: Die Anteile sind Anteile am Mehl, das in den Teig eingewogen wird. Der Starter und das Mehl darin zählen nicht mit. Ganze Prozent, die Summe ist immer 100. Das Weißbrot zeigt also 100 % helles Mehl, das Landbrot 50 % hell und 50 % 1050.
+- Das ist eine andere Rechnung als bei der Hydration im Schriftfeld. Dort zählt das Mehl im Starter weiter mit.
+- Die Seite und die beiden ruhigeren Fassungen auf `/test/mehl` rechnen mit demselben Code und zeigen dieselben Werte.
+- Beim Laden ist das helle Mehl angehakt, die Liste zeigt sofort „kann ich backen“ oder „fehlt: …“. Ohne JavaScript ist nichts angehakt und alle Varianten stehen da wie bisher.
+- Der Entwurf „starter“ in der Legende ist weg.
+
+### 3: Ciabatta
+
+| Menge | Stücke | Kopf der Stückliste | Zeichnung |
+| --- | --- | --- | --- |
+| 0,5× | 1 | 1 Ciabatta | Teig ganz, ohne Teigkarte, ein Stück auf dem Blech |
+| 0,75× | 1 | 1 großes Ciabatta | wie 0,5× |
+| 1× | 2 | 2 Ciabatta | ein Schnitt, zwei Stücke |
+| 1,5× | 3 | 3 Ciabatta | drei Streifen, drei Stücke |
+| 2× | 4 | 4 Ciabatta | vier Streifen, vier Stücke |
+
+Deine Beschriftungen im Kopf passen zu dieser Regel, dort war nichts zu ändern.
+
+Der Text des Schritts, in beiden Plänen gleich (An einem Tag 060, Über Nacht 090):
+
+- Vorher, bei jeder Menge: „Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 4 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen.“
+- Jetzt bei 1×: „Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 2 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen.“
+- Jetzt bei 1,5×: „… In 3 Streifen teilen, …“
+- Jetzt bei 2×: „… In 4 Streifen teilen, …“
+- Jetzt bei 0,5× und 0,75×: „Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. Nicht teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen.“
+
+Die Zeile im PDF:
+
+- Vorher: „auf bemehlte fläche kippen, nicht entgasen, 4 streifen, auf backpapier, leicht lang ziehen, ruhen“
+- Jetzt: „… 2 streifen …“ bei 1×, „… 3 streifen …“ bei 1,5×, „… 4 streifen …“ bei 2×, „… nicht teilen …“ bei 0,5× und 0,75×.
+
+Ohne JavaScript steht der Text und die Zeichnung für 1×. Der Bau bricht ab, wenn der Text einer Menge die Stückzahl der Zeichnung nicht nennt.
+
+### 5: Toast-Umschalter
+
+Am Handy haben die drei Felder des Toasts jetzt 6 px Rand links und rechts statt 10 px. Bei 390 px bleibt die Schrift bei 17 px. Auf schmaleren Handys wird sie so weit kleiner, wie die Breite es braucht (375 px: 16,4 px, 360 px: 15,6 px). Der Text ist unverändert. Bei 1280 und 1512 sind die Bilder vorher und nachher Pixel für Pixel gleich. Die Umschalter der anderen Rezepte sind nicht angefasst.
+
+### Entwürfe zum Freigeben
+
+- 3: „Nicht teilen“ im Schritt und „nicht teilen“ im PDF bei 0,5× und 0,75×
+- 3: „nicht teilen“ unter der Zeichnung bei 0,5× und 0,75× (mit „entwurf“ markiert)
+
+### Prüfungen
+
+- Jeder Commit: Build ohne Warnung mit 150 PDFs, `npm run check` 0/0/0, Prettier sauber, Inhaltstest und Text-Export ohne Fehler, dazu die betroffenen Playwright-Tests.
+- Vergleichsbilder: keine erneuert.
+- Volle Suite am Ende (Stand `2ec822d`): 3604 bestanden, 1124 übersprungen, 0 fehlgeschlagen (alle sieben Projekte, ein Lauf, 8,6 min).
+
+### Annahmen
+
+- 1: Das Mehl im Kochstück des Toasts zählt als Mehl im Teig.
+- 2: Die Vorauswahl wird nicht gespeichert. Nach jedem Laden ist wieder nur das helle Mehl angehakt.
+- 3: Bei 3 und 4 Stücken sind die Stücke in der Zeichnung etwas schmaler, damit das Blech in die Spalte passt.
+- 5: Enger gesetzt wird nur ein Umschalter, dessen Namen bei 390 px sonst nicht passen. Das ist zurzeit nur der Toast.
+
+### Offen für Valentin
+
+- 3: Deine Randnotiz am Schritt sagt „nicht mehr formen, nur teilen. die luft soll im teig bleiben.“ Sie steht auch bei 0,5× und 0,75×, wo nicht geteilt wird. Ich habe sie nicht angefasst.
+- 3: Im Zeitplan steht bei jeder Menge die Notiz „teilen“. Der Zeitplan folgt der Menge nicht.
+- 5: Beim Weizenbrot ist der Umschalter auf Handys mit 360 px Breite 1 px zu breit („Landbrot“ bleibt lesbar). Das war schon vorher so und ist nicht angefasst.
+

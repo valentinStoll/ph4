@@ -8,6 +8,27 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - **No push to GitHub until the site is finished.** Until Valentin says the site is done, nothing is pushed (no branch, no `main`).
 - **Disk rule (round 12):** after every round keep only the current and the previous round's screenshots in `.shots/`; delete older ones (and `test-results/`).
 
+## Valentin's answers on part 2 (Antworten, 2026-12-19, branch design/ideen) — DONE
+
+Report: REPORT.md, section "17. Antworten zu Teil 2". Shots: `.shots/antworten/` (before/after). Commits: 1+2 `810aa84` · 3 `d1cb7aa` · 5 `2ec822d`. Answer 4 needs no change.
+
+Final gates: build clean with 150 PDFs, check 0/0/0, prettier clean, content test and text export fine, full Playwright suite 3604 passed, 1124 skipped, 0 failed (seven projects, one run, 8.6 min). No regression baseline renewed.
+
+- [x] 1+2 Flour pantry: no starter in the bars or the key; shares are whole percent of the dough's own flour (flours weighed into the dough, starter left out). The live `FlourPantry.astro` takes its rows from agent E's `src/lib/flourPantryRows.ts` (`pantryGroups`, `doughFlourMix`), so the page and both variants on `/test/mehl` show the same values. `flourMix`, `MixPart`, `MixPartId` removed from `src/lib/flourMixes.ts` (no caller left). Light flour ticked on load through the `checked` attribute, styled only when the script enabled the boxes.
+- [x] 3 Ciabatta pieces follow the amount (1, 1, 2, 3, 4). New optional step fields `textByFactor` / `pdfByFactor` (`src/content.config.ts`, `src/lib/stepVersions.ts`); the work plan carries each wording as `<template data-factors>` and `recipeControls.ts` puts in the one of the factor (`WorkPlanStepText.astro` renders a step text); the PDF sheet prints the line of its factor; the divide drawing has one version per number of pieces (`data-factors`, `data-pieces`), and `stepDrawingsOf` checks the text of every factor.
+- [x] 5 Toast flour toggle on phones: `recipe-toggles__segments--tight` (set at build time when the names do not fit 390px with the usual padding) gets 6px side padding and a width-driven font size below 390px.
+
+Assumptions (Antworten):
+
+- 1: the flour of the toast's Kochstück counts as flour of the dough.
+- 2: the preselection is not stored; every load starts with the light flour only.
+- 3: `text` / `pdf` stay the 1× wording, the other factors are written out in full in the recipe (no templating of Valentin's sentences); at 3 and 4 pieces the pieces in the drawing are narrower so the tray fits the phase column; the note under the one-piece drawing is "nicht teilen" (draft).
+- 5: only a group that would not fit is set tighter (today the toast); other toggles are untouched.
+
+Drafts (marked "entwurf" or `TODO(valentin)`): "Nicht teilen" (step text at 0,5× and 0,75×), "nicht teilen" (PDF line and drawing note). The draft "starter" in the key is gone.
+
+Open for Valentin: his margin note "nicht mehr formen, nur teilen. …" also stands at 0,5× and 0,75×; the schedule note "teilen" does not follow the amount; BR-01's toggle is 1px too wide at 360px (older, untouched).
+
 ## Work-step drawings and flour pantry variants (2026-12-19, branch design/ideen) — IN PROGRESS
 
 - Check page `/test/grafiken` (b00526e) globs `src/components/step-graphics/NN-*.astro`. Done: 05 (b4b9656), 06 (7f1da77), 07 (743657d). Running: 01, 02 (agent A), 03, 04 (agent B). Nothing built into the work plan or the starter page until Valentin's feedback.
