@@ -169,6 +169,17 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
       opacity: 1;
     }
 
+    /* Design round M-09: opening may arrive (--dur-panel, --ease); closing
+       makes room faster (--dur-half, --ease-sweep), sheet and dimming alike.
+       Closing mid-open still reverses from the current position. */
+    .parts-sheet[data-state='closing'] {
+      transition: transform var(--dur-half) var(--ease-sweep);
+    }
+
+    .parts-sheet[data-state='closing']::backdrop {
+      transition: opacity var(--dur-half) var(--ease-sweep);
+    }
+
     .parts-sheet__close {
       display: flex;
       flex: none;
@@ -195,7 +206,8 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
   /* SPEC §7: the global reduced-motion rule in base.css does not reach
      ::backdrop, so the dimming behind the sheet stands at once (review P-09). */
   @media (prefers-reduced-motion: reduce) {
-    .parts-sheet::backdrop {
+    .parts-sheet::backdrop,
+    .parts-sheet[data-state='closing']::backdrop {
       transition: none;
     }
   }

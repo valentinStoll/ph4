@@ -9,7 +9,7 @@
 import { MOBILE_QUERY, REDUCED_MOTION_QUERY, type PageInitCleanup } from './pageInit';
 
 const SCROLL_LOCK_CLASS = 'parts-sheet-open';
-/** Fallback if `transitionend` never fires (slide is --dur-panel, 0.5s, at most). */
+/** Fallback if `transitionend` never fires (the closing slide is --dur-half, 0.35s). */
 const CLOSE_FALLBACK_MS = 600;
 
 export function initPartsSheet(root: HTMLElement): PageInitCleanup | void {

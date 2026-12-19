@@ -605,3 +605,76 @@ test.describe('M-08 crumb preview and overlay', () => {
     await expect(dialog).toBeHidden();
   });
 });
+
+// ---------- M-09: the parts sheet gets out of the way faster ----------
+
+test.describe('M-09 parts sheet timing', () => {
+  const SHEET = '#parts-sheet';
+  const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+  const EASE_SWEEP = 'cubic-bezier(0.65, 0, 0.35, 1)';
+
+  const readMotion = (page: import('@playwright/test').Page) =>
+    page.locator(SHEET).evaluate((dialog) => {
+      const own = getComputedStyle(dialog);
+      const backdrop = getComputedStyle(dialog, '::backdrop');
+      return {
+        sheet: `${own.transitionProperty} ${own.transitionDuration} ${own.transitionTimingFunction}`,
+        backdrop: `${backdrop.transitionProperty} ${backdrop.transitionDuration} ${backdrop.transitionTimingFunction}`,
+      };
+    });
+
+  test('opens in 0.5s with --ease, closes in 0.35s with --ease-sweep', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile', 'phone without reduced motion');
+    await page.goto(`${basePath()}rezepte/br-01-weizenbrot/`);
+    await page.locator('[data-parts-bar]').tap();
+    await expect(page.locator(SHEET)).toHaveAttribute('data-state', 'open');
+    expect(await readMotion(page)).toEqual({
+      sheet: `transform 0.5s ${EASE}`,
+      backdrop: `opacity 0.5s ${EASE}`,
+    });
+
+    // Freeze the state at "closing" to read the closing transition.
+    await page.locator(SHEET).evaluate((dialog) => {
+      (dialog as HTMLElement).dataset.state = 'closing';
+    });
+    expect(await readMotion(page)).toEqual({
+      sheet: `transform 0.35s ${EASE_SWEEP}`,
+      backdrop: `opacity 0.35s ${EASE_SWEEP}`,
+    });
+  });
+
+  test('Escape in the middle of opening turns around and closes', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile', 'phone without reduced motion');
+    await page.goto(`${basePath()}rezepte/br-01-weizenbrot/`);
+    await page.locator('[data-parts-bar]').tap();
+    await expect(page.locator(SHEET)).toHaveAttribute('data-state', 'open');
+    await page.waitForTimeout(150);
+    const offsetMidOpen = await page
+      .locator(SHEET)
+      .evaluate((dialog) => new DOMMatrix(getComputedStyle(dialog).transform).m42);
+    expect(offsetMidOpen).toBeGreaterThan(0);
+    await page.keyboard.press('Escape');
+    await expect(page.locator(SHEET)).toBeHidden();
+    await expect(page.locator('[data-parts-bar]')).toBeFocused();
+  });
+
+  test('reduced motion: neither sheet nor backdrop animates while closing', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile-reduced', 'phone with reduced motion only');
+    await page.goto(`${basePath()}rezepte/br-01-weizenbrot/`);
+    await page.locator('[data-parts-bar]').tap();
+    await expect(page.locator(SHEET)).toHaveAttribute('data-state', 'open');
+    await page.locator(SHEET).evaluate((dialog) => {
+      (dialog as HTMLElement).dataset.state = 'closing';
+    });
+    const durations = await page.locator(SHEET).evaluate((dialog) => ({
+      sheet: parseFloat(getComputedStyle(dialog).transitionDuration),
+      backdrop: getComputedStyle(dialog, '::backdrop').transitionDuration,
+    }));
+    expect(durations.sheet).toBeLessThan(0.001);
+    expect(durations.backdrop).toBe('0s');
+  });
+});
