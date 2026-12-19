@@ -99,7 +99,7 @@ export const IDEAS_A: IdeaEntry[] = [
       {
         id: 'b',
         label: 'Punktfläche zeigt den Anteil am Mehl, hohler Ring heißt „eins von diesen“',
-        built: false,
+        built: true,
       },
     ],
   },
