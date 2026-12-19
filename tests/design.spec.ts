@@ -498,3 +498,110 @@ test.describe('M-06 section rhythm', () => {
     expect(footer.y + footer.height).toBeLessThanOrEqual(bar.y + 1);
   });
 });
+
+// ---------- M-08: crumb preview and crumb overlay appear softly ----------
+
+test.describe('M-08 crumb preview and overlay', () => {
+  const isReduced = (name: string) => name.endsWith('-reduced');
+  const isMobileProject = (name: string) => name.startsWith('mobile');
+
+  const openOverview = async (page: import('@playwright/test').Page) => {
+    await page.goto(HOME);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#mehl-uebersicht summary').click();
+    return page.locator('#mehl-uebersicht');
+  };
+
+  test('desktop: the preview fades in after a short delay and leaves at once', async ({
+    page,
+  }, testInfo) => {
+    test.skip(isMobileProject(testInfo.project.name), 'no preview on touch');
+    const overview = await openOverview(page);
+    const bread = overview.locator('.overview-bread', { hasText: 'Landbrot' });
+    const photo = bread.locator('[data-overview-photo]');
+    const read = () =>
+      photo.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          visibility: style.visibility,
+          opacity: style.opacity,
+          property: style.transitionProperty,
+          duration: style.transitionDuration,
+          delay: style.transitionDelay,
+          transform: style.transform,
+        };
+      });
+
+    await expect(photo).toBeHidden();
+    expect((await read()).opacity).toBe('0');
+
+    await bread.locator('a').hover();
+    await expect(photo).toBeVisible();
+    await expect.poll(async () => (await read()).opacity).toBe('1');
+    const shown = await read();
+    // Opacity only: no offset, no rotation.
+    expect(shown.property).toBe('opacity');
+    expect(shown.transform).toBe('none');
+    if (isReduced(testInfo.project.name)) {
+      expect(shown.delay).toBe('0s');
+    } else {
+      expect(shown.duration).toBe('0.2s');
+      expect(shown.delay).toBe('0.07s');
+    }
+
+    await page.mouse.move(0, 0);
+    // No transition on the way out: hidden with the next style pass.
+    await expect.poll(async () => (await read()).visibility).toBe('hidden');
+    expect((await read()).opacity).toBe('0');
+  });
+
+  test('desktop: a preview photo loads only when it is first shown', async ({ page }, testInfo) => {
+    test.skip(isMobileProject(testInfo.project.name), 'no preview on touch');
+    const overview = await openOverview(page);
+    const loadedCount = () =>
+      overview
+        .locator('[data-overview-photo] img')
+        .evaluateAll(
+          (images) =>
+            (images as HTMLImageElement[]).filter((img) => img.complete && img.naturalWidth > 0)
+              .length,
+        );
+    await overview.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    expect(await loadedCount()).toBe(0);
+    const bread = overview.locator('.overview-bread', { hasText: 'Landbrot' });
+    await bread.locator('a').hover();
+    await expect.poll(loadedCount).toBe(1);
+  });
+
+  test('phone: overlay and backdrop fade in; reduced motion shows both at once', async ({
+    page,
+  }, testInfo) => {
+    test.skip(!isMobileProject(testInfo.project.name), 'touch devices only');
+    await openOverview(page);
+    await page.locator('[data-crumb-eye][data-bread="Landbrot"]').tap();
+    const dialog = page.locator('[data-crumb-overlay]');
+    await expect(dialog).toBeVisible();
+    const motion = await dialog.evaluate((element) => {
+      const own = getComputedStyle(element);
+      const backdrop = getComputedStyle(element, '::backdrop');
+      return {
+        dialog: `${own.animationName} ${own.animationDuration}`,
+        backdrop: `${backdrop.animationName} ${backdrop.animationDuration}`,
+      };
+    });
+    if (isReduced(testInfo.project.name)) {
+      expect(motion.dialog.startsWith('none')).toBe(true);
+      expect(motion.backdrop.startsWith('none')).toBe(true);
+    } else {
+      expect(motion.dialog).toMatch(/crumb-overlay-in\S* 0\.2s/);
+      expect(motion.backdrop).toMatch(/crumb-overlay-in\S* 0\.2s/);
+    }
+    await expect
+      .poll(() => dialog.evaluate((element) => getComputedStyle(element).opacity))
+      .toBe('1');
+    // Closing stays immediate.
+    await page.locator('[data-crumb-overlay-close]').tap();
+    await expect(dialog).toBeHidden();
+  });
+});

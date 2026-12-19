@@ -65,6 +65,7 @@
   --dur: 0.7s; /* base beat, kept as the reference */
   --dur-sweep: 1s; /* reveal sweep, SPEC: ~1s */
   --dur-light: 14s; /* concrete crossfade */
+  --delay-intent: 0.07s; /* a hover preview waits this long, so sweeping across names does not flicker */
 
   /* Rules and frames */
   --rule: 2px; /* section rules, button frames */

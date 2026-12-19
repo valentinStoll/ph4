@@ -205,7 +205,10 @@ const cards = await Promise.all(
   }
 
   /* Framed popup under the name, right-aligned (Stückliste frame: 2px ink).
-   * Only with a fine pointer; touch gets the link alone. */
+   * Only with a fine pointer; touch gets the link alone.
+   * Design round M-08: it fades in (opacity, after a short intent delay)
+   * instead of switching `display`, like the photo of a recipe row; it leaves
+   * at once. No offset, no rotation: it is a detail, not an accent. */
   .overview-bread__photo {
     position: absolute;
     top: calc(100% + 8px);
@@ -216,6 +219,12 @@ const cards = await Promise.all(
     padding: 4px;
     border: var(--rule) solid var(--ink);
     background: var(--paper);
+  }
+
+  /* While the popup is hidden its content stays out of the layout
+   * (`display: none`), so a lazy photo still loads only when it is shown. */
+  .overview-bread .overview-bread__photo > :global(*) {
+    display: none;
   }
 
   /* The photo in its own ratio; the "foto folgt" area 4:3. */
@@ -275,6 +284,31 @@ const cards = await Promise.all(
     background: rgba(17, 17, 17, 0.35);
   }
 
+  /* Design round M-08: overlay and dimming fade in like the parts sheet's
+   * backdrop; closing stays immediate. */
+  .crumb-overlay[open],
+  .crumb-overlay[open]::backdrop {
+    animation: crumb-overlay-in var(--dur-fast) var(--ease) both;
+  }
+
+  @keyframes crumb-overlay-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* SPEC §7: the global reduced-motion rule in base.css does not reach
+   * ::backdrop (review P-09), so both stand at once here. */
+  @media (prefers-reduced-motion: reduce) {
+    .crumb-overlay[open],
+    .crumb-overlay[open]::backdrop {
+      animation: none;
+    }
+  }
+
   .crumb-overlay__frame {
     position: relative;
     padding: 4px;
@@ -330,8 +364,25 @@ const cards = await Promise.all(
       text-underline-offset: 4px;
     }
 
+    .overview-bread__photo {
+      display: block;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .overview-bread:hover .overview-bread__photo,
     .overview-bread:has(.overview-bread__link:focus-visible) .overview-bread__photo {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      /* Only the way in is animated; the base rule has no transition, so
+       * the popup is gone at once. */
+      transition: opacity var(--dur-fast) var(--ease) var(--delay-intent);
+    }
+
+    .overview-bread:hover .overview-bread__photo > :global(*),
+    .overview-bread:has(.overview-bread__link:focus-visible) .overview-bread__photo > :global(*) {
       display: block;
     }
   }
