@@ -67,7 +67,7 @@ export const IDEAS_A: IdeaEntry[] = [
       {
         id: 'b',
         label: 'ca. 360 px, Punktraster, Führungslinien, Nummer und Frage zeigen aufeinander',
-        built: false,
+        built: true,
       },
     ],
   },
