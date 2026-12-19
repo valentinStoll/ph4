@@ -859,3 +859,45 @@ test.describe('M-14 PDF tip weight', () => {
     });
   }
 });
+
+// ---------- M-15: "S-Fit" never breaks on the web page ----------
+
+test.describe('M-15 hyphenated flour names stay whole', () => {
+  for (const slug of ['br-03-roggenmischbrot', 'br-05-sauerteig-toast']) {
+    test(`${slug}: "S-Fit" is on one line in the parts list`, async ({ page }) => {
+      await page.goto(`${basePath()}rezepte/${slug}/`);
+      await page.evaluate(() => document.fonts.ready);
+      const isMobile = page.viewportSize()!.width < 768;
+      if (isMobile) {
+        await page.locator('[data-parts-bar]').tap();
+        await expect(page.locator('#parts-sheet')).toHaveAttribute('data-state', 'open');
+      }
+      const names = await page.locator('.parts-list__name').evaluateAll((cells) =>
+        cells
+          .filter((cell) => cell.getBoundingClientRect().width > 0)
+          .flatMap((cell) => {
+            const node = [...cell.childNodes].find(
+              (child) => child.nodeType === Node.TEXT_NODE && child.textContent!.includes('S-'),
+            );
+            if (!node) return [];
+            const text = node.textContent!;
+            const start = text.indexOf('S-');
+            const end = text.indexOf('Fit', start) + 3;
+            const range = document.createRange();
+            range.setStart(node, start);
+            range.setEnd(node, end);
+            const tops = new Set(
+              [...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)),
+            );
+            return [{ text: text.trim(), lines: tops.size }];
+          }),
+      );
+      expect(names.length).toBeGreaterThan(0);
+      for (const name of names) {
+        expect(name.lines, name.text).toBe(1);
+        // Typographic only: without the word joiner the wording is unchanged.
+        expect(name.text.replace(/⁠/g, '')).toContain('S-Fit');
+      }
+    });
+  }
+});

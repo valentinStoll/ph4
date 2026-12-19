@@ -13,6 +13,7 @@
  * "andere menge" control stays hidden.
  */
 import type { RecipeVariant } from '../lib/recipes';
+import { glueHyphens } from '../lib/typography';
 import { withBase } from '../lib/url';
 import {
   DEFAULT_YIELD_LABEL,
@@ -179,7 +180,8 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
                   {formatAmount(ingredient.amount, ingredient.unit)}
                 </td>
                 <td class="parts-list__name">
-                  {ingredient.name}
+                  {/* "S-Fit" stays one word, as in the PDF (P-14, design round M-15). */}
+                  {glueHyphens(ingredient.name)}
                   {isStarter(ingredient.name) && (
                     <>
                       {' '}

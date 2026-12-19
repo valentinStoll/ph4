@@ -6,6 +6,7 @@ import { basePath } from '../scripts/serve-dist.mjs';
 import { builtRecipeIds } from '../scripts/recipe-sources.mjs';
 import YAML from 'yaml';
 import { BASKET_HINTS, LOAF_YIELDS } from '../src/lib/scaling';
+import { glueHyphens } from '../src/lib/typography';
 
 // Recipe page (task 3.2): BR-01 in detail, smoke checks for every recipe.
 const RECIPES_DIR = 'src/content/recipes';
@@ -295,7 +296,8 @@ test('BR-05: flour toggle swaps the parts list and keeps the scale factor', asyn
   expect(await visibleAmounts(page)).toEqual(wholegrain.map((i) => expectedAmount(i, 1.5)));
   // Round 5, block 13: the starter row also carries the "ST-00 →" tag.
   await expect(partsRows(page).locator('.parts-list__name')).toHaveText(
-    wholegrain.map((i) => (i.name === 'Starter' ? /^Starter\s*ST-00\s*→$/ : i.name)),
+    // Design round M-15: names carry a word joiner after a hyphen ("S-Fit" stays whole).
+    wholegrain.map((i) => (i.name === 'Starter' ? /^Starter\s*ST-00\s*→$/ : glueHyphens(i.name))),
   );
 
   await page.getByRole('button', { name: /^Buttertoast/ }).click();
