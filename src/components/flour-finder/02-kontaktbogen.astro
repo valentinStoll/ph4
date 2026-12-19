@@ -1,0 +1,584 @@
+---
+/**
+ * "Was kann ich mit meinem Mehl backen?", version 02 "Kontaktbogen"
+ * (Valentin, 2026-12-20: new design, no percentages, no shares, no bars, the
+ * starter plays no part). Photography first: every variant is one frame of a
+ * strict grid, like a photographer's contact sheet. A frame holds Valentin's
+ * photo of that variant as it is (never cut: the frame is 4:3 and the photo
+ * is fitted whole) or, where there is none yet, a quiet line drawing of the
+ * bread's form in the strokes of the equipment drawings. Under each frame
+ * only the bread and the name, in small mono.
+ *
+ * The flours are one line of words above the sheet, set like a caption. With
+ * the script they are toggle buttons: the variants that work with the chosen
+ * flours keep their picture and their ink frame, the others step back to an
+ * empty thin frame that names the flours still missing ("+ 1050"). So the
+ * state never hangs on colour alone. Only opacity moves; nothing changes its
+ * size or place (CLS 0), and reduced motion switches without a fade.
+ *
+ * Without JavaScript every frame shows its picture and links to its recipe;
+ * the flours are a plain line of words.
+ *
+ * Which variant needs which flours comes from the recipes
+ * (src/lib/flourPantryRows.ts: the dough's own flours, starter ignored; an
+ * unknown flour name stops the build). Each frame links to the recipe with
+ * its variant (`?variante=…`, left out for the default one).
+ *
+ * TODO(valentin): the title is a working title; the hidden words for screen
+ * readers ("fehlt", "… von … gehen") are drafts.
+ */
+import { Picture } from 'astro:assets';
+import HomeFoldSection from '../HomeFoldSection.astro';
+import '../../styles/drawing.css';
+import { PANTRY_FLOURS } from '../../lib/flourMixes';
+import { pantryGroups } from '../../lib/flourPantryRows';
+import { resolvePhoto } from '../../lib/photos';
+import type { RecipeEntry } from '../../lib/recipes';
+
+interface Props {
+  recipes: RecipeEntry[];
+}
+
+const { recipes } = Astro.props;
+
+/** Pressed when the page loads (Valentin, 2026-12-19); only with the script. */
+const PRESELECTED_FLOUR = 'hell';
+
+const FLOUR_LABELS = new Map<string, string>(PANTRY_FLOURS.map((flour) => [flour.id, flour.label]));
+
+/** The form a bread without a photo is drawn in. */
+type BreadForm = 'loaf' | 'tin' | 'flat' | 'slipper';
+
+/** Recipe id → drawn form; every other bread is a free-standing loaf. */
+const FORMS: Record<string, BreadForm> = {
+  'br-05-sauerteig-toast': 'tin',
+  'br-06-focaccia': 'flat',
+  'br-07-ciabatta': 'slipper',
+};
+
+/**
+ * The forms in elevation, one frame for all (x 14 to 126, y 50 to 98; the
+ * bread stands on y = 94.5, centred on x = 70), so the row reads as a
+ * typology. `outline` is filled with the dot raster "Teig"; `marks` are thin
+ * lines on it (the opened cut, the seams between the three pieces, the
+ * dimples).
+ */
+const DRAWINGS: Record<BreadForm, { outline: string; marks?: string }> = {
+  // The loaf after the oven: the cut has opened to an edge (as step graphic 06).
+  loaf: {
+    outline:
+      'M38 94.5C31 94.5 28.6 88 29.6 80C31 69.5 36 63.8 42 62.4C45.6 61.6 50 62.4 54 65C53.4 61.4 51.6 57.6 48.6 54.4C55 54.8 62 54.2 70 54.2C91 54.2 108.4 64.5 110.4 80C111.4 88 109 94.5 102 94.5Z',
+    marks: 'M42 62.4C41.4 63.6 41.6 64.8 42.6 65.8',
+  },
+  // The toast out of its tin: three pieces side by side, grown together.
+  tin: {
+    outline:
+      'M36 94.5V70C36 60.5 41 56 48 56C54.4 56 58.4 59.4 59.4 64.6C60.6 58.6 64.6 55 70 55C75.4 55 79.4 58.6 80.6 64.6C81.6 59.4 85.6 56 92 56C99 56 104 60.5 104 70V94.5Z',
+    marks: 'M59.4 64.6C58.6 74 59 85 59.6 94.5M80.6 64.6C81.4 74 81 85 80.4 94.5',
+  },
+  // The focaccia: a low slab, the top pressed in with the fingers.
+  flat: {
+    outline:
+      'M22 94.5C18.4 94.5 17 92.4 17 89.6C17 86 19 83.6 23 83.4C27 83.2 29 85 32 85C35 85 37 82.8 42 82.8C47 82.8 49 85 52 85C55 85 57 82.6 62 82.6C67 82.6 69 85 72 85C75 85 77 82.6 82 82.6C87 82.6 89 85 92 85C95 85 97 82.8 102 82.8C107 82.8 109 85 112 85C114 85 115 83.4 117.6 83.6C121.4 84 123 86.4 123 89.6C123 92.4 121.6 94.5 118 94.5Z',
+  },
+  // The ciabatta: long, low and uneven, not shaped, only cut.
+  slipper: {
+    outline:
+      'M27 94.5C21.4 94.5 19.4 91 20.4 86.4C21.6 80.6 27 77.6 35 76.6C44 75.4 52 77 61 75.6C71 74 80 72.8 91 74C102 75.2 113 77.4 117.6 83.4C120.6 87.4 119.6 94.5 112.6 94.5Z',
+  },
+};
+const DRAWING_FRAME = { left: 14, top: 50, width: 112, height: 48 };
+/** Rendered px per unit of the drawing (as EquipmentFigure): lines and dots stay crisp. */
+const DRAWING_SCALE = 1.25;
+
+const breads = new Map(recipes.map((entry) => [entry.id, entry]));
+
+// One frame per variant, in the order of the recipes (BR-01, BR-02, …). A
+// bread with several variants stands above the variant's name; a bread with
+// one recipe is its own name.
+const frames = pantryGroups(recipes)
+  .flatMap((group) =>
+    group.rows.map((row) => {
+      const entry =
+        breads.get(group.id) ?? recipes.find((candidate) => row.id.startsWith(`${candidate.id}-`));
+      if (!entry) throw new Error(`02-kontaktbogen: no recipe for the row ${row.id}`);
+      const variant = entry.data.variants.find(
+        (candidate) => `${entry.id}-${candidate.id}` === row.id,
+      );
+      const single = group.id !== entry.id;
+      return {
+        id: row.id,
+        href: row.href,
+        code: entry.data.code,
+        bread: single ? undefined : group.title,
+        name: row.name,
+        needs: row.needs,
+        // Only the variant's own photo: the recipe's photo shows another variant.
+        photo: variant?.photo ? resolvePhoto(variant.photo) : undefined,
+        drawing: DRAWINGS[FORMS[entry.id] ?? 'loaf'],
+      };
+    }),
+  )
+  .sort((a, b) => a.code.localeCompare(b.code));
+---
+
+<HomeFoldSection
+  id="mehl-vorrat-02"
+  title="Was kann ich mit meinem Mehl backen?"
+  section="flour-finder-02"
+  class="contact-sheet-section"
+  draft
+>
+  <div class="contact-sheet" data-contact-sheet>
+    {/* Own dot raster "Teig" (as DrawingPatterns), so the sheet needs nothing from the page. */}
+    <svg class="contact-sheet__patterns" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="contact-sheet-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="0.75" fill="#111111"></circle>
+          <circle cx="4.5" cy="4.5" r="0.75" fill="#111111"></circle>
+        </pattern>
+      </defs>
+    </svg>
+
+    <div class="contact-sheet__caption">
+      <ul class="contact-sheet__flours" aria-label="Mehl">
+        {PANTRY_FLOURS.map((flour) => (
+          <li>
+            <button
+              type="button"
+              class="contact-sheet__flour"
+              data-flour={flour.id}
+              data-preselected={flour.id === PRESELECTED_FLOUR ? '' : undefined}
+              aria-pressed="false"
+              disabled
+            >
+              <span class="contact-sheet__box" aria-hidden="true" />
+              {flour.label}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="contact-sheet__count" role="status" data-count></p>
+    </div>
+
+    <ul class="contact-sheet__grid">
+      {frames.map((frame) => (
+        <li class="contact-sheet__cell" data-frame data-needs={frame.needs.join(' ')}>
+          <a class="contact-sheet__link" href={frame.href}>
+            <span class="contact-sheet__frame">
+              <span class="contact-sheet__picture">
+                {frame.photo ? (
+                  <Picture
+                    src={frame.photo}
+                    formats={['avif', 'webp']}
+                    widths={[240, 480]}
+                    sizes="(max-width: 767px) calc(50vw - 42px), (pointer: coarse) and (max-height: 500px) calc(50vw - 42px), 220px"
+                    width={240}
+                    height={Math.round((240 * frame.photo.height) / frame.photo.width)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    class="contact-sheet__photo"
+                  />
+                ) : (
+                  <svg
+                    class="drawing contact-sheet__drawing"
+                    viewBox={`${DRAWING_FRAME.left} ${DRAWING_FRAME.top} ${DRAWING_FRAME.width} ${DRAWING_FRAME.height}`}
+                    width={DRAWING_FRAME.width * DRAWING_SCALE}
+                    height={DRAWING_FRAME.height * DRAWING_SCALE}
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path class="contact-sheet__dough" stroke="none" d={frame.drawing.outline} />
+                    <path class="drawing__thin" d={frame.drawing.outline} />
+                    {frame.drawing.marks && <path class="drawing__thin" d={frame.drawing.marks} />}
+                  </svg>
+                )}
+              </span>
+            </span>
+            <span class="contact-sheet__bread">
+              {frame.code}
+              {frame.bread && ` ${frame.bread}`}
+            </span>
+            <span class="contact-sheet__name">{frame.name}</span>
+            {/* The flours this variant needs; the script shows the ones still missing. */}
+            <span class="contact-sheet__missing" data-missing hidden>
+              <span class="visually-hidden">fehlt </span>
+              {frame.needs.map((flour) => (
+                <span class="contact-sheet__need" data-need={flour}>
+                  {FLOUR_LABELS.get(flour)}
+                </span>
+              ))}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</HomeFoldSection>
+
+<script>
+  import { onEachPageLoad } from '../../lib/pageInit';
+
+  onEachPageLoad('[data-contact-sheet]', (root) => {
+    const flours = [...root.querySelectorAll<HTMLButtonElement>('[data-flour]')];
+    const frames = [...root.querySelectorAll<HTMLElement>('[data-frame]')];
+    const count = root.querySelector<HTMLElement>('[data-count]');
+
+    const update = () => {
+      const have = new Set(
+        flours
+          .filter((flour) => flour.getAttribute('aria-pressed') === 'true')
+          .map((flour) => flour.dataset.flour),
+      );
+      let works = 0;
+      for (const frame of frames) {
+        let missing = 0;
+        for (const need of frame.querySelectorAll<HTMLElement>('[data-need]')) {
+          need.hidden = have.has(need.dataset.need);
+          if (!need.hidden) missing += 1;
+        }
+        frame.toggleAttribute('data-out', missing > 0);
+        frame.querySelector<HTMLElement>('[data-missing]')!.hidden = missing === 0;
+        if (missing === 0) works += 1;
+      }
+      // TODO(valentin): "… von … gehen" is a draft (read out, not shown).
+      if (count) {
+        count.innerHTML = `<span aria-hidden="true">${works}/${frames.length}</span><span class="visually-hidden">${works} von ${frames.length} gehen</span>`;
+      }
+    };
+
+    const onClick = (event: Event) => {
+      const flour = (event.target as Element).closest<HTMLElement>('[data-flour]');
+      if (!flour) return;
+      flour.setAttribute('aria-pressed', String(flour.getAttribute('aria-pressed') !== 'true'));
+      update();
+    };
+
+    for (const flour of flours) {
+      flour.disabled = false;
+      flour.setAttribute('aria-pressed', String(flour.hasAttribute('data-preselected')));
+    }
+    root.setAttribute('data-enhanced', '');
+    root.addEventListener('click', onClick);
+    update();
+    // The first state stands at once; only later choices fade.
+    const ready = requestAnimationFrame(() => root.setAttribute('data-ready', ''));
+
+    return () => {
+      cancelAnimationFrame(ready);
+      root.removeEventListener('click', onClick);
+      root.removeAttribute('data-enhanced');
+      root.removeAttribute('data-ready');
+      for (const flour of flours) {
+        flour.disabled = true;
+        flour.setAttribute('aria-pressed', 'false');
+      }
+      for (const frame of frames) {
+        frame.removeAttribute('data-out');
+        frame.querySelector<HTMLElement>('[data-missing]')!.hidden = true;
+      }
+      if (count) count.textContent = '';
+    };
+  });
+</script>
+
+<style>
+  .contact-sheet {
+    --contact-columns: 5;
+    --contact-gap-x: 28px;
+    --contact-gap-y: 36px;
+    --contact-fade: var(--dur-panel);
+  }
+
+  .contact-sheet__patterns {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  /* ---------- The caption line: the flours as words ---------- */
+  .contact-sheet__caption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 14px;
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  .contact-sheet__flours {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 36px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contact-sheet__flour {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  /* Without the script a flour is a word of the caption, nothing to choose. */
+  .contact-sheet__flour:disabled {
+    color: var(--ink);
+    cursor: auto;
+  }
+
+  .contact-sheet__flour:disabled .contact-sheet__box {
+    display: none;
+  }
+
+  /* Chosen or not is a filled or an empty square, not a colour alone. */
+  .contact-sheet__box {
+    flex: none;
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    border: var(--rule-thin) solid var(--ink);
+  }
+
+  .contact-sheet__flour[aria-pressed='true'] {
+    color: var(--ink);
+  }
+
+  .contact-sheet__flour[aria-pressed='true'] .contact-sheet__box {
+    background: var(--ink);
+  }
+
+  @media (hover: hover) {
+    .contact-sheet__flour:enabled:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .contact-sheet__count {
+    flex: none;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- The sheet: a strict grid of equal frames ---------- */
+  .contact-sheet__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--contact-columns), minmax(0, 1fr));
+    gap: var(--contact-gap-y) var(--contact-gap-x);
+    margin: 0;
+    padding: var(--contact-gap-y) 0 4px;
+    list-style: none;
+  }
+
+  .contact-sheet__link {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /*
+   * The frame, always 4:3. Its thin outline is always there; the ink frame
+   * lies on it and fades with the picture, so no border changes its width.
+   */
+  .contact-sheet__frame {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    box-shadow: inset 0 0 0 var(--rule-thin) var(--concrete);
+  }
+
+  .contact-sheet__frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--rule) solid var(--ink);
+    pointer-events: none;
+  }
+
+  .contact-sheet__picture {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* The photo whole, in its own ratio: fitted into the frame, never cut. */
+  .contact-sheet :global(.contact-sheet__photo) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .contact-sheet__drawing {
+    flex: none;
+  }
+
+  .contact-sheet__dough {
+    fill: url('#contact-sheet-dots');
+  }
+
+  /* ---------- Under the frame: the bread, then the name ---------- */
+  .contact-sheet__bread,
+  .contact-sheet__name {
+    display: block;
+    font-family: var(--font-mono);
+    line-height: 1.5;
+  }
+
+  .contact-sheet__bread {
+    margin-top: 10px;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: lowercase;
+  }
+
+  .contact-sheet__name {
+    font-size: 12px;
+  }
+
+  @media (hover: hover) {
+    .contact-sheet__link:hover .contact-sheet__name {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  /* ---------- A variant that does not work yet steps back ---------- */
+  /* What is missing stands in the emptied frame, bottom left. */
+  .contact-sheet__missing {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+    color: var(--ink);
+    pointer-events: none;
+  }
+
+  .contact-sheet__missing[hidden],
+  .contact-sheet__need[hidden] {
+    display: none;
+  }
+
+  .contact-sheet__need::before {
+    content: '+ ';
+  }
+
+  [data-out] .contact-sheet__picture,
+  [data-out] .contact-sheet__frame::after {
+    opacity: 0;
+  }
+
+  [data-out] .contact-sheet__name {
+    color: var(--muted);
+  }
+
+  /* Only opacity moves, and only after the first state stands. */
+  [data-ready] .contact-sheet__picture,
+  [data-ready] .contact-sheet__frame::after {
+    transition: opacity var(--contact-fade) var(--ease);
+  }
+
+  [data-ready] .contact-sheet__missing {
+    animation: contact-sheet-note var(--contact-fade) var(--ease) both;
+  }
+
+  @keyframes contact-sheet-note {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .contact-sheet {
+      --contact-columns: 2;
+      --contact-gap-x: 14px;
+      --contact-gap-y: 24px;
+    }
+
+    /* The flours in two columns; the count stands in the free last place. */
+    .contact-sheet__caption {
+      position: relative;
+      display: block;
+      padding-bottom: 8px;
+    }
+
+    .contact-sheet__flours {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: start;
+      gap: 0 16px;
+    }
+
+    .contact-sheet__flour {
+      gap: 8px;
+    }
+
+    /* Tap target at least 44px tall, as everywhere else. */
+    .contact-sheet__flour:enabled {
+      min-height: 44px;
+    }
+
+    .contact-sheet__count {
+      position: absolute;
+      right: 0;
+      bottom: 8px;
+      line-height: 44px;
+    }
+
+    .contact-sheet__bread {
+      margin-top: 8px;
+    }
+
+    .contact-sheet__missing {
+      padding: 8px 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-sheet__flour,
+    [data-ready] .contact-sheet__picture,
+    [data-ready] .contact-sheet__frame::after {
+      transition: none;
+    }
+
+    [data-ready] .contact-sheet__missing {
+      animation: none;
+    }
+  }
+</style>
