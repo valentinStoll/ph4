@@ -1,16 +1,16 @@
 /**
- * The Beispiel-Zeitplan draws itself (ideas round I-09 b, Valentin's
- * adaptations 2026-12-19): when the plan comes into view, a 2px blue pen line
- * travels once along the time axis (laptop: to the right, phone: downwards)
- * and uncovers the bar, and once more after every change of the plan.
+ * The Beispiel-Zeitplan draws itself (ideas round I-09 b; Valentin's order of
+ * 2026-12-19, Einbau 23): when the plan comes into view it is built in two
+ * parts, and once more after every change of the plan.
  *
- * - The pen takes 2.1 s (3 × 0.7), linear: time is a length, so the night
- *   takes long to draw as well.
- * - Clock times and day marks appear when the pen passes them, one after the
- *   other (never two in the same instant).
- * - A pencil note is written when the pen reaches its tick: letter by
- *   letter, fast. Notes that stand close together start one after the other.
- * - "genießen" comes last. The whole run takes about 3 s.
+ * 1. The time axis, fairly fast: a 2px blue pen line travels once along the
+ *    axis (laptop: to the right, phone: downwards) and uncovers the bar with
+ *    its fills and ticks. 1.4 s (2 × 0.7), linear: time is a length.
+ * 2. Then the texts, one after the other, 2 to 3 s. First the printed ones
+ *    along the axis in quick succession (clock times, day marks, the labels
+ *    on the bar), then the pencil notes along the axis, each written letter
+ *    by letter and each only when the one before is done. "genießen" comes
+ *    last.
  *
  * Only transform, opacity and clip-path are animated, so no frame needs a
  * layout. Everything is measured once before the run (the letters of the
@@ -26,16 +26,21 @@ import { REDUCED_MOTION_QUERY, type PageInitCleanup } from './pageInit';
 const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
 const print = window.matchMedia('print');
 
-/** Three base beats. */
-export const PEN_MS = 2100;
+/** Part 1, the time axis: two base beats. */
+export const PEN_MS = 1400;
+/** Part 2, the texts: between these two lengths, whatever the plan holds. */
+export const TEXTS_MIN_MS = 2000;
+export const TEXTS_MAX_MS = 3000;
 const MARK_MS = 200;
 const HALF_BEAT_MS = 350;
-/** One letter of a pencil note. */
+/** One letter of a pencil note, at most. */
 const LETTER_MS = 26;
-/** Two texts never start closer together than this. */
-const STAGGER_MS = 90;
-/** The last letter is written by then. */
-const NOTES_END_MS = 2950;
+/** The printed texts (clock times, day marks, labels on the bar) follow each other this fast, at most ... */
+const PRINTED_TEXT_MS = 40;
+/** ... and all of them together take no longer than this. */
+const PRINTED_TEXTS_MS = 600;
+/** Rest after the last letter of a note. */
+const NOTE_REST_MS = 60;
 /** The "du" marks reach this far beyond the bar on both sides. */
 const TICK_OVERHANG = '-6px';
 /** Room around a note for the overhang of the handwriting. */
@@ -134,16 +139,55 @@ function writtenShapes(letters: LetterBox[], width: number): string[] {
   });
 }
 
-/** Start times in order, each at least STAGGER_MS after the one before. */
-function staggered(starts: number[]): number[] {
-  const order = starts.map((_, index) => index).sort((a, b) => starts[a] - starts[b]);
-  const result = [...starts];
-  let previous = -Infinity;
+interface TextTurn {
+  /** Printed texts first, then the pencil notes, then "genießen". */
+  kind: 'printed' | 'note' | 'end';
+  /** Share of the plan (0 to 1) at which the text stands. */
+  share: number;
+  /** Printed texts at the same place: clock time and day first, then the label. */
+  rank: number;
+  /** Letters to write (pencil notes), 0 for a text that appears as a whole. */
+  letters: number;
+}
+
+const TURN_ORDER: TextTurn['kind'][] = ['printed', 'note', 'end'];
+
+/**
+ * When each text starts (after the axis) and how long one letter takes. The
+ * printed texts follow the axis in quick succession, then the notes follow
+ * the axis, each when the one before is written, then "genießen". Many
+ * letters are written faster so that everything fits into TEXTS_MAX_MS; a
+ * plan with few texts gets even rests between its notes and takes
+ * TEXTS_MIN_MS.
+ */
+function takeTurns(turns: TextTurn[]): { starts: number[]; letterMs: number } {
+  const order = turns
+    .map((_, index) => index)
+    .sort(
+      (a, b) =>
+        TURN_ORDER.indexOf(turns[a].kind) - TURN_ORDER.indexOf(turns[b].kind) ||
+        turns[a].share - turns[b].share ||
+        turns[a].rank - turns[b].rank ||
+        a - b,
+    );
+  const count = (kind: TextTurn['kind']) => turns.filter((turn) => turn.kind === kind).length;
+  const printed = count('printed');
+  const printedMs = printed ? Math.min(PRINTED_TEXT_MS, PRINTED_TEXTS_MS / printed) : 0;
+  const letters = turns.reduce((sum, turn) => sum + turn.letters, 0);
+  const fixed = printed * printedMs + count('note') * NOTE_REST_MS + count('end') * HALF_BEAT_MS;
+  const letterMs = letters ? Math.min(LETTER_MS, Math.max(0, TEXTS_MAX_MS - fixed) / letters) : 0;
+  const natural = fixed + letters * letterMs;
+  const rest = Math.max(0, TEXTS_MIN_MS - natural) / Math.max(1, count('note'));
+  const starts: number[] = [];
+  let clock = PEN_MS;
   for (const index of order) {
-    result[index] = Math.max(starts[index], previous + STAGGER_MS);
-    previous = result[index];
+    const turn = turns[index];
+    starts[index] = clock;
+    if (turn.kind === 'printed') clock += printedMs;
+    else if (turn.kind === 'note') clock += turn.letters * letterMs + NOTE_REST_MS + rest;
+    else clock += HALF_BEAT_MS;
   }
-  return result;
+  return { starts, letterMs };
 }
 
 function buildRun(figure: HTMLElement, onEnd: () => void): Run | null {
@@ -169,12 +213,41 @@ function buildRun(figure: HTMLElement, onEnd: () => void): Run | null {
     return percent ? Number(percent[1]) / 100 : parseFloat(place) / length || 0;
   };
   const marks = all('.sh__mark, .sh__day, .sv__mark, .sv__day');
-  const markStarts = staggered(marks.map((mark) => shareOf(mark) * PEN_MS));
+  // The labels on the bar: where their segment (laptop) or they themselves (phone) stand.
+  const chips = all('.schedule__chip').filter((chip) => chip.getClientRects().length > 0);
+  const chipShares = chips.map((chip) =>
+    shareOf(chip.closest<HTMLElement>('.sh__segment, .sv__chip-anchor') ?? chip),
+  );
   const notes = all('.sh__note, .sv__note');
   const noteSizes = notes.map((note) => [note.offsetWidth, note.offsetHeight]);
-  const noteStarts = staggered(notes.map((note) => shareOf(note) * PEN_MS));
   const letters = measureLetters(notes);
   const strokes = all('.sh__stroke');
+  const ends = all('.schedule__end');
+  // Part 2: every text takes its turn.
+  const printed = (share: number, rank: number): TextTurn => ({
+    kind: 'printed',
+    share,
+    rank,
+    letters: 0,
+  });
+  const { starts, letterMs } = takeTurns([
+    ...marks.map((mark) => printed(shareOf(mark), 0)),
+    ...chips.map((_, index) => printed(chipShares[index], 1)),
+    ...notes.map((note, index): TextTurn => ({
+      kind: 'note',
+      share: shareOf(note),
+      rank: 0,
+      letters: letters[index].length,
+    })),
+    ...ends.map((): TextTurn => ({ kind: 'end', share: 0, rank: 0, letters: 0 })),
+  ]);
+  const markStarts = starts.slice(0, marks.length);
+  const chipStarts = starts.slice(marks.length, marks.length + chips.length);
+  const noteStarts = starts.slice(
+    marks.length + chips.length,
+    marks.length + chips.length + notes.length,
+  );
+  const endStarts = starts.slice(marks.length + chips.length + notes.length);
 
   // Then write: the pen and the paused covers.
   const add = (
@@ -197,9 +270,9 @@ function buildRun(figure: HTMLElement, onEnd: () => void): Run | null {
     { clipPath: uncover(isHorizontal ? 'right' : 'bottom', TICK_OVERHANG) },
     { duration: PEN_MS, easing: 'linear' },
   );
-  // Phone: the chips stand beside the bar and come with the same edge.
-  all('.sv__chips').forEach((chips) =>
-    add(chips, { clipPath: uncover('bottom', '-200px') }, { duration: PEN_MS, easing: 'linear' }),
+  // The labels on the bar (phone: beside it) are texts: each comes at its turn.
+  chips.forEach((chip, index) =>
+    add(chip, { opacity: [0, 1] }, { delay: chipStarts[index], duration: MARK_MS, easing: ease }),
   );
 
   const pen = document.createElement('span');
@@ -225,7 +298,6 @@ function buildRun(figure: HTMLElement, onEnd: () => void): Run | null {
     const boxes = letters[index];
     const start = noteStarts[index];
     if (boxes.length === 0) return;
-    const letterMs = Math.min(LETTER_MS, Math.max(0, NOTES_END_MS - start) / boxes.length);
     const hidden = 'polygon(0 0, 0 0, 0 0, 0 0, 0 0, 0 0)';
     const [width, height] = noteSizes[index];
     const frames: Keyframe[] = [
@@ -237,17 +309,17 @@ function buildRun(figure: HTMLElement, onEnd: () => void): Run | null {
       })),
       { clipPath: wholeShape(width, height), offset: 1 },
     ];
-    add(note, frames, { delay: start, duration: letterMs * (boxes.length + 1) });
+    add(note, frames, { delay: start, duration: letterMs * boxes.length });
     // Laptop: the pencil stroke from the tick to the note comes with the first letter.
     const stroke = strokes[index];
     if (stroke) add(stroke, { opacity: [0, 1] }, { delay: start, duration: MARK_MS, easing: ease });
   });
 
-  all('.schedule__end').forEach((end) =>
+  ends.forEach((end, index) =>
     add(
       end,
       { clipPath: uncover('right', '0') },
-      { delay: PEN_MS, duration: HALF_BEAT_MS, easing: ease },
+      { delay: endStarts[index], duration: HALF_BEAT_MS, easing: ease },
     ),
   );
 

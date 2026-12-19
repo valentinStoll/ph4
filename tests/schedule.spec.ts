@@ -236,6 +236,7 @@ test.describe('the plan draws itself', () => {
         bar: list('.schedule__bar'),
         marks: list('.sh__mark, .sh__day, .sv__mark, .sv__day'),
         notes: list('.sh__note, .sv__note'),
+        chips: list('.schedule__chip'),
         strokes: list('.sh__stroke'),
         end: list('.schedule__end'),
         pen: pen && {
@@ -270,7 +271,9 @@ test.describe('the plan draws itself', () => {
       test.skip(isReduced(testInfo.project.name), 'no movement under reduced motion'),
     );
 
-    test('waits covered, then pen, marks one after the other, notes letter by letter, about 3 s', async ({
+    // Valentin (2026-12-19, Einbau 23): first the time axis, fairly fast (1 to
+    // 2 s), then the texts and notes one after the other (2 to 3 s).
+    test('waits covered; first the axis in 1.4 s, then the texts in turn, notes letter by letter', async ({
       page,
     }) => {
       await page.goto(RECIPE);
@@ -285,21 +288,45 @@ test.describe('the plan draws itself', () => {
           expect.arrayContaining(animation.properties),
         );
       }
-      // The pen: accent blue, 2.1 s, then it leaves.
+      // Part 1, the axis: the pen (accent blue) uncovers the bar in 1.4 s, then it leaves.
+      const AXIS = 1400;
       expect(waiting.bar).toHaveLength(1);
-      expect(waiting.bar[0]).toMatchObject({ delay: 0, duration: 2100 });
+      expect(waiting.bar[0]).toMatchObject({ delay: 0, duration: AXIS });
       expect(waiting.pen!.colour).toBe('rgb(26, 53, 196)');
-      expect(waiting.pen!.animations.map((animation) => animation.end)).toEqual([2100, 2300]);
+      expect(waiting.pen!.animations.map((animation) => animation.end)).toEqual([AXIS, AXIS + 200]);
 
-      // Texts come one after the other: no two marks and no two notes at once.
-      const apart = (delays: number[]) => {
-        const sorted = [...delays].sort((a, b) => a - b);
-        return sorted.slice(1).every((delay, index) => delay - sorted[index] >= 90);
-      };
+      // Part 2, the texts: none before the axis stands, and never two at once.
       expect(waiting.marks.length).toBeGreaterThan(3);
-      expect(apart(waiting.marks.map((mark) => mark.delay))).toBe(true);
+      expect(waiting.chips.length).toBeGreaterThan(2);
       expect(waiting.notes.length).toBeGreaterThan(3);
-      expect(apart(waiting.notes.map((note) => note.delay))).toBe(true);
+      expect(waiting.end).toHaveLength(1);
+      // First the printed texts in quick succession (never two in the same
+      // instant), all of them within 0.6 s ...
+      const printed = [...waiting.marks, ...waiting.chips]
+        .map((text) => text.delay)
+        .sort((a, b) => a - b);
+      expect(printed[0]).toBe(AXIS);
+      for (let index = 1; index < printed.length; index += 1) {
+        expect(printed[index] - printed[index - 1]).toBeGreaterThanOrEqual(15);
+        expect(printed[index] - printed[index - 1]).toBeLessThanOrEqual(41);
+      }
+      expect(printed.at(-1)! - AXIS).toBeLessThanOrEqual(600);
+      // ... then the notes, each only when the one before is written, then "genießen".
+      const turns = [
+        ...waiting.notes.map((note) => ({ start: note.delay, takes: note.duration })),
+        ...waiting.end.map((end) => ({ start: end.delay, takes: end.duration })),
+      ].sort((a, b) => a.start - b.start);
+      expect(turns[0].start).toBeGreaterThan(printed.at(-1)!);
+      for (let index = 1; index < turns.length; index += 1) {
+        // (Delays are rounded to whole ms in this list.)
+        expect(turns[index].start, `text ${index} waits for the one before`).toBeGreaterThanOrEqual(
+          turns[index - 1].start + turns[index - 1].takes - 1,
+        );
+      }
+      // The strokes to the notes come with their note.
+      expect(waiting.strokes.map((stroke) => stroke.delay).sort()).toEqual(
+        waiting.strokes.length ? waiting.notes.map((note) => note.delay).sort() : [],
+      );
 
       // A note is written letter by letter: one step per letter, fast.
       for (const note of waiting.notes) {
@@ -307,14 +334,16 @@ test.describe('the plan draws itself', () => {
         // A space at a line break has no box, every other sign is one step.
         expect(note.steps).toBeGreaterThanOrEqual(note.letters + 1);
         expect(note.steps).toBeLessThanOrEqual(note.signs + 1);
-        expect(note.duration / note.steps).toBeLessThanOrEqual(26);
-        expect(note.delay).toBeLessThanOrEqual(2100 + 90 * waiting.notes.length);
+        expect(note.duration / (note.steps - 1)).toBeLessThanOrEqual(26.01);
+        expect(note.duration / (note.steps - 1)).toBeGreaterThan(10);
       }
-      // "genießen" last; the whole run takes about 3 s.
-      expect(waiting.end[0]).toMatchObject({ delay: 2100, duration: 350 });
+      // "genießen" last; the texts take 2 to 3 s, the whole run 3.4 to 4.4 s.
+      const last = turns.at(-1)!;
+      expect(last.start).toBe(waiting.end[0].delay);
       const total = Math.max(...waiting.everything.map((animation) => animation.end));
-      expect(total).toBeGreaterThanOrEqual(2450);
-      expect(total).toBeLessThanOrEqual(3000);
+      expect(total).toBeCloseTo(last.start + last.takes, 0);
+      expect(total - AXIS).toBeGreaterThanOrEqual(2000 - 1);
+      expect(total - AXIS).toBeLessThanOrEqual(3000 + 1);
 
       // The run: no long task, no layout shift, the frames keep coming.
       await page.evaluate(() => {
@@ -344,7 +373,7 @@ test.describe('the plan draws itself', () => {
       await afterFrames(page);
       const startedAt = Date.now();
       await expect(page.locator(BARS)).not.toHaveAttribute('data-schedule-drawing');
-      expect(Date.now() - startedAt).toBeLessThan(3600);
+      expect(Date.now() - startedAt).toBeLessThan(5000);
       const record = await page.evaluate(() => {
         const result = (
           window as unknown as {
