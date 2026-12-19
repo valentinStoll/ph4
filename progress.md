@@ -19,6 +19,39 @@ What exists:
 - Agent 21 (direction) was stopped while looking at the site: no document written, only screenshots in `.shots/aesthetik/21/` (git-ignored, state of b814071) and a snapshot build `.shots/aesthetik/stand-dist/`. Both are outdated for the restart.
 - No tag `sicherung-vor-aesthetik`, no branch `design/aesthetik` yet.
 
+## Build-in, part 2 (Einbau Teil 2, 2026-12-19, branch design/ideen) — DONE, points 17 to 25
+
+Brief: Valentin's answers and points A to E, one commit per point, nothing pushed. Report: REPORT.md, section "16. Einbau, Teil 2" (per point: change, commit, screenshots under `.shots/einbau2/`, hydration table, crop box, drafts, open questions).
+
+Commits: 17 `26f3655` · 18 `3b47068` · 19 `56a4891` (+ `1513b01`) · 20 `71b5043` · 21 `651f13e` · 22 `a6a3fc7` · 23 `27b3462` · 24 `b814071` · 25 `3435b8d`.
+
+Final gates: build clean with 150 PDFs, check 0/0/0, content test and text export fine, prettier clean, full Playwright suite 3535 passed, 1019 skipped, 0 failed (seven projects, one run). No regression baseline renewed.
+
+Done:
+
+- [x] 17 Hydration computed everywhere: oat drink counts as water, Quellstück water does not, rest water with the salt does (`src/lib/bakersFields.ts`, role `soaker-water`). BR-04 80 % → 70 %.
+- [x] 18 Home loaf shows "ca. 25 × 20 cm" (`HomeIntro.astro`).
+- [x] 19 Phones and touch: the note of the chosen plan always stands (`PlanToggle.astro`, class `plan-toggle--note-stands`); its first line is ink there (AA).
+- [x] 20 Landbrot crumb photo re-cropped into the new file `src/assets/photos/weizenbrot-krume-mittig.jpg` (box left 0, top 68, 1428 × 1448 of `weizenbrot-krume-quadrat.jpg`); no existing photo touched.
+- [x] 21 (A) Hydration and shares are the second row of the Schriftfeld (`TitleBlock.astro` slot `second-row`, `BakersFields.astro`); box under the parts list removed; toast shows "butter ca. 10 %".
+- [x] 22 (B) A name the head breaks breaks on the way (`src/lib/rowOpens.ts`: pieces `line`/`hyphen`, 20-step keyframes, carriage-return path).
+- [x] 23 (C) Schedule: time axis first (1.4 s), then texts in turn (2 to 3 s) (`src/lib/scheduleDraws.ts`).
+- [x] 24 (D) Work-plan drawings for toast (rolls, tin rise), focaccia (dimples, dimple in section), ciabatta (divide); the cut drawing is gone there (`src/lib/stepDrawings.ts`, `StepDrawings.astro`).
+- [x] 25 (E) "Was kann ich mit meinem Mehl backen?" replaces the flour matrix: `FlourPantry.astro`, `src/lib/flourMixes.ts`, `src/lib/flourPantry.ts`; `HomeFoldSection` got a `draft` prop; `FlourMatrix.astro` and `flourKinds.ts` removed. Section id `mehl-vorrat`, home section `flour-pantry` (between `flour-overview` and `lessons`).
+
+Assumptions (Einbau part 2):
+
+- 18: only "ca. 25 × 20 cm" on the home page, no height.
+- 19: applies to phones and every touch device; with a mouse unchanged. Standing note's first line is ink instead of accent (accent 13px on concrete is 3.70:1).
+- 20: 84 px margin on all sides, limited by the photo's left edge; cut from the version with Valentin's look, JPEG q92. The recipe page shows no crumb at 390.
+- 21: fields sit under "objekt" (phones: under blatt/stand), labels 9px; not in the PDF. Label "butter" is a draft.
+- 22: carriage-return path with exponent 4; a hyphen fades in with p².
+- 23: 1.4 s axis plus 2 to 3 s texts (up to 4.4 s); printed texts first in quick succession, then the notes letter by letter.
+- 24: start level in the toast tin is free (half height), no measure; the ciabatta step text says "In 4 Streifen teilen" while the drawing shows two pieces (text untouched); some phases are taller than their text because of the drawing.
+- 25: the starter's flour is its own part of the bar ("starter", draft) and never counts as missing; nothing is preselected and the choice is not stored; shares are whole percent by largest remainder; breads with one variant share the last card; "fehlt:" names the light flours in full.
+
+Drafts (all marked "entwurf" or `TODO(valentin)`): "butter"; drawing notes "formen", "stückgare", "dellen", "delle im schnitt", "teilen"; drawing labels "naht unten", "start", "bis zum boden", "federt zurück", "teigkarte", "abstand"; title "Was kann ich mit meinem Mehl backen?"; key "starter"; count line "kann ich backen: n von 15"; hidden texts "Laib etwa 25 cm lang und 20 cm breit" and "Mehlmischung: …".
+
 ## Build-in of the idea decisions (Einbau, 2026-12-19, branch design/ideen) — DONE, points 01 to 16
 
 Brief: Valentin's decisions after the ideas round (docs/ideen/17-auswahl.md), built into the normal build without a switch, one commit per point. Start tag `sicherung-nach-ideen`. Nothing pushed. Report: REPORT.md, section "15. Einbau der Ideen" (per point: change, commit, screenshots under `.shots/einbau/`, drafts, I-10 numbers, layout-shift findings, open questions).

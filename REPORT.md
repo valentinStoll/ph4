@@ -1005,7 +1005,7 @@ Alle Entwürfe tragen auf der Seite die kleine Marke „entwurf“ und im Quellt
 
 - Jeder Commit: Build ohne Warnung, `npm run check` 0/0/0, Prettier sauber, Inhaltstest und Text-Export ohne Fehler, dazu die betroffenen Playwright-Tests.
 - Ausnahme, ehrlich gesagt: Nach Commit 07 waren zwei Tests rot (ein Selektor in `review.spec`, die Regel „kein box-shadow“ in `smoke.spec`). Der erste ist in Commit 09 behoben, der zweite in `6a9902d`. Die Vergleichsbilder des Arbeitsplans sind in Commit 08 und in Commit 12 erneuert, jeweils nach Ansicht der Unterschiede.
-- Volle Suite am Ende: 3503 bestanden, 1021 übersprungen, 0 fehlgeschlagen (alle sieben Projekte, in zwei Läufen: 1841 und 1662).
+- Volle Suite am Ende (Stand `3435b8d`): 3503 bestanden, 1021 übersprungen, 0 fehlgeschlagen (alle sieben Projekte, in zwei Läufen: 1841 und 1662).
 
 ### Annahmen
 
@@ -1033,3 +1033,106 @@ Alle Entwürfe tragen auf der Seite die kleine Marke „entwurf“ und im Quellt
 - Pizzamehl bei Focaccia und Ciabatta: kann T55 ersetzen, die Mehldaten fehlen noch.
 - Focaccia und Ciabatta: Form und Maße.
 - Handy: Soll das Foto der Zeile ausblenden, während der Name wandert? Soll die Notiz des gewählten Plans dauerhaft stehen statt einer leeren Zeile?
+
+## 16. Einbau, Teil 2
+
+Stand 2026-12-19, Zweig `design/ideen`. Deine Antworten und die Punkte A bis E sind eingebaut, ein Commit pro Punkt, nichts gepusht. Bilder liegen unter `.shots/einbau2/` (nicht im Repo).
+
+### Die Punkte
+
+| Punkt | Was sich geändert hat | Commit | Bilder |
+| --- | --- | --- | --- |
+| 17 | Hydration überall gerechnet. Haferdrink zählt als Wasser, das Wasser im Quellstück zählt nicht, das Restwasser mit dem Salz zählt. | `26f3655` | siehe `21/` |
+| 18 | Startseite: Unter dem Laib steht „ca. 25 × 20 cm“. | `3b47068` | `18/start-masslinie-{1512,390}.png` |
+| 19 | Handy: Die Notiz des gewählten Plans steht immer da, auch vor dem ersten Tippen. | `56a4891`, Nachbesserung `1513b01` | `19/plan-notiz-br01-390.png`, `19/plan-notiz-br06-390.png`, `19/plan-notiz-br01-390-anderer-plan.png`, `19/plan-notiz-br01-1512-ruhe.png` |
+| 20 | Krumenfoto Landbrot neu zugeschnitten, als neue Datei. | `71b5043` | `20/{vorher,nachher}-rezeptseite-{1512,1280}.png`, `20/{vorher,nachher}-mehl-uebersicht-{1512,390}.png` |
+| 21 (A) | Hydration und Anteile stehen als zweite Zeile im Schriftfeld. Der Kasten unter der Stückliste ist weg. Der Toast zeigt seinen Butteranteil. | `651f13e` | `21/schriftfeld-mit-anteilen-{1512,390}.png`, `21/schriftfeld-ohne-anteile-1512.png`, `21/schriftfeld-toast-butter-{1512,1280,390}.png` |
+| 22 (B) | Ein Name, der im Kopf umbricht, bricht unterwegs um, im Tempo der Wanderung. | `a6a3fc7` | `22/{vollkornbrot,roggenmischbrot,sauerteig-toast}-{1512,1280,390}-{0-zeile … 6-fertig}.png`, `videos/22-name-wandert-*.webm` |
+| 23 (C) | Der Zeitplan baut zuerst die Zeitachse (1,4 s), dann kommen die Texte nacheinander (2 bis 3 s). | `27b3462` | `23/zeitplan-{1512,390}-t{0000 … 4400}.png`, `videos/23-zeitplan-{1512,390}.webm` |
+| 24 (D) | Toast, Focaccia und Ciabatta haben eigene Zeichnungen am Arbeitsplan. Die Schnitt-Zeichnung steht dort nicht mehr. | `b814071` | `24/{toast,focaccia,ciabatta}-1512.png`, `24/toast-390-{formen,stueckgare}.png`, `24/{focaccia,ciabatta}-390.png`, `24/detail-*.png` |
+| 25 (E) | „Was kann ich mit meinem Mehl backen?“ ersetzt die Mehl-Matrix. | `3435b8d` | `25/mehl-vorrat-{1512,390}-{offen,auswahl}.png`, `25/mehl-blatt-zu-1512.png`, `25/mehl-uebersicht-ohne-matrix-1512.png` |
+
+### 17: Hydration je Rezept und Variante
+
+Gerechnet bei 1× aus den Gramm der Stückliste. Der Starter ist 1:1:1 gefüttert, also halb Mehl, halb Wasser. Geändert hat sich auf der Seite nur das Saatenbrot.
+
+| Rezept | Variante | vorher | jetzt gerechnet |
+| --- | --- | --- | --- |
+| BR-01 Weizenbrot | Pain de Campagne | 67 % | 67 % |
+| BR-01 Weizenbrot | Weißbrot | 68 % | 68 % |
+| BR-01 Weizenbrot | Landbrot | 69 % (deine Notiz: 68 %) | 69 % |
+| BR-02 Vollkornbrot | Hell mit Weizen | 72 % | 72 % |
+| BR-02 Vollkornbrot | Hell mit Weizen + Dinkel | 71 % | 71 % |
+| BR-02 Vollkornbrot | Dunkel mit Weizen | 73 % | 73 % |
+| BR-02 Vollkornbrot | Dunkel mit Weizen + Dinkel | 72 % | 72 % |
+| BR-03 Roggenmischbrot | Mischbrot | 71 % | 71 % |
+| BR-03 Roggenmischbrot | Bauernbrot | 72 % | 72 % |
+| BR-04 Saatenbrot | | 80 % (mit Quellstück-Wasser) | 70 % |
+| BR-05 Toast | Buttertoast | 62 % | 62 %, Butter ca. 10 % |
+| BR-05 Toast | Dinkelvollkorn | 65 % | 65 %, Butter ca. 10 % |
+| BR-05 Toast | Weizenvollkorn | 65 % | 65 %, Butter ca. 10 % |
+| BR-06 Focaccia | | 80 % | 80 % |
+| BR-07 Ciabatta | | 82 % (deine Notiz: 80 %) | 82 % |
+| BR-08 Baguette (Entwurf) | | deine Notiz: ca. 72 % | 71 % |
+
+Geänderte Stellen: `src/lib/bakersFields.ts` (Quellstück-Wasser zählt nicht mehr), der Test für BR-04 (80 % wird 70 %) und zwei Kommentare in den Rezeptdateien BR-07 und BR-08. Im sichtbaren Text der Seite steht nirgends sonst eine Hydration in Prozent, auch nicht im PDF.
+
+### 20: Zuschnitt
+
+Neue Datei `src/assets/photos/weizenbrot-krume-mittig.jpg`, 1428 × 1448 px. Ausgeschnitten aus `weizenbrot-krume-quadrat.jpg` (1600 × 1600 px): links 0, oben 68, Breite 1428, Höhe 1448. Laib und Scheibe haben jetzt auf allen vier Seiten 84 px Rand. Mehr geht nicht, weil das Foto links nicht weiter reicht. Kein vorhandenes Foto ist verändert. Am Handy zeigt die Rezeptseite keine Krume, darum gibt es den Vergleich bei 390 nur in der Mehl-Übersicht.
+
+### 24: Pegel je Brot
+
+Toast: Stockgare +50 % als Teigkugel, dann drei Stücke aufgerollt in der Form, dann die Stückgare in der Form bis 1,5 bis 2 cm unter den Rand. Focaccia: kein Pegel, dafür das Blech mit Dellen und eine Delle im Schnitt. Ciabatta: Stockgare +40 % (über Nacht) und +70 % (an einem Tag) als Teigkugel, dann das Teilen. Die Zahlen stehen so in deinen Schritten.
+
+### 25: Was kann ich mit meinem Mehl backen?
+
+- Eigener Punkt im Blatt „Alles zum Mehl“, unter der Übersicht. Die Matrix ist ganz entfernt, auch ihr Code und ihre Tests.
+- Oben die fünf Mehle als echte Kästchen. Jedes zeigt seine Füllung, die Reihe ist also zugleich die Legende der Leisten. Füllungen wie in der Zeitplan-Legende: weiß, helles Raster, mittleres Raster, senkrechte Schraffur, schwarz. Der Starter behält seine schräge Schraffur.
+- Darunter 15 Varianten, nach Brot gruppiert. Saatenbrot, Focaccia und Ciabatta teilen sich die letzte Karte, wie in deinem Mockup.
+- Die Anteile sind ganze Prozent vom gesamten Mehl, gerechnet aus den Rezepten, und ergeben immer 100. Die Zahlen stehen unter der Leiste, nicht auf dem Raster, damit sie lesbar bleiben.
+- Sobald ein Mehl gewählt ist, steht bei jeder Variante „kann ich backen“ oder „fehlt: …“. Was nicht geht, tritt zurück, der Text bleibt lesbar. Nichts verschiebt sich dabei.
+- Der Name führt zum Rezept mit der passenden Variante. Bei der Standard-Variante steht kein `?variante=` in der Adresse.
+- Ohne JavaScript stehen alle Varianten mit ihren Leisten da, die Mehle sind dann nur Legende.
+
+### Entwürfe zum Freigeben
+
+Alle sind sichtbar mit „entwurf“ markiert oder im Quelltext mit `TODO(valentin)`.
+
+- 18, nur vorgelesen: „Laib etwa 25 cm lang und 20 cm breit“
+- 21: Feldname „butter“
+- 24, Notizen unter den Zeichnungen: „formen“, „stückgare“, „dellen“, „delle im schnitt“, „teilen“
+- 24, Beschriftung in den Zeichnungen: „naht unten“, „start“, „bis zum boden“, „federt zurück“, „teigkarte“, „abstand“
+- 25: Überschrift „Was kann ich mit meinem Mehl backen?“ (dein Arbeitstitel)
+- 25: „starter“ in der Legende
+- 25: Zählzeile „kann ich backen: 8 von 15“
+- 25, nur vorgelesen: „Mehlmischung: 91 % T55/T65/550 S-Fit, 9 % Starter“
+
+### Prüfungen
+
+- Jeder Commit: Build ohne Warnung mit 150 PDFs, `npm run check` 0/0/0, Inhaltstest und Text-Export ohne Fehler, dazu die betroffenen Playwright-Tests.
+- Ausnahme, ehrlich gesagt: Commit 19 (`56a4891`) ging ohne den Kontrast-Test raus. Der zeigte danach am Handy 3,70:1 für „meine empfehlung“ in Blau auf Beton. In `1513b01` behoben: Die stehende Notiz ist am Handy schwarz.
+- Prettier: am Ende im ganzen Repo sauber. Zwischendurch meldete ein Lauf eine fremde Hilfsdatei der Ästhetik-Runde (`scripts/.tmp-aesthetik-21-walk.mjs`), die inzwischen weg ist.
+- Vergleichsbilder: keine erneuert.
+- Volle Suite am Ende (Stand `3435b8d`): 3535 bestanden, 1019 übersprungen, 0 fehlgeschlagen (alle sieben Projekte, ein Lauf, 8,7 min).
+
+### Annahmen
+
+- 18: Nur „ca. 25 × 20 cm“, ohne Höhe, wie du es geschrieben hast.
+- 19: Die Regel gilt am Handy und auf allen Touch-Geräten. Mit Maus bleibt es wie bisher (Notiz bei Hover und Fokus). Die erste Zeile der stehenden Notiz ist schwarz statt blau, wegen des Kontrasts.
+- 20: Zuschnitt aus der Fassung mit deinem Look, als JPEG mit Qualität 92 gespeichert.
+- 21: Die Felder stehen unter „objekt“, am Handy unter Blatt und Stand. Im PDF stehen sie nicht.
+- 22: Die zweite Zeile fällt wie ein Wagenrücklauf an ihren Platz. Ein Trennstrich blendet dabei ein.
+- 23: 1,4 s Achse, dann 2 bis 3 s Texte, zusammen bis 4,4 s. Erst die gedruckten Texte in schneller Folge, dann die Notizen Buchstabe für Buchstabe.
+- 24: Der Startpegel in der Toastform ist frei gewählt (halbe Höhe), ohne Maß. Einige Phasen sind durch die Zeichnung höher als ihr Text.
+- 25: Das Mehl im Starter ist ein eigener Teil der Leiste und zählt nie als fehlend. Wer backt, hat den Starter. Am Anfang ist kein Mehl gewählt, die Liste sieht dann aus wie ohne JavaScript. Die Auswahl wird nicht gespeichert. Bei „fehlt:“ steht der ganze Name „T55/T65/550 S-Fit“.
+
+### Offen für Valentin
+
+- 25: Soll das Mehl im Starter als Weizenvollkorn zählen? Dann stünde beim Weißbrot „fehlt: Weizenvollkorn“. Ich habe es als eigenen Teil „starter“ gezeichnet.
+- 25: Soll ein Mehl vorgewählt sein, wie „hell“ in deinem Mockup?
+- 24: Ciabatta: Im Schritt steht „In 4 Streifen teilen“, die Zeichnung zeigt zwei Stücke. Der Text ist unverändert. Was stimmt für 1×?
+- 19: Ist die schwarze erste Zeile der Notiz am Handy in Ordnung?
+- 17: Landbrot 69 % gerechnet, deine Notiz sagt 68 %. Ciabatta 82 % gerechnet, deine Notiz sagt 80 %. Die Seite zeigt die gerechneten Werte.
+- Schon vorher da, nicht angefasst: Am Handy wirkt „WEIZENVOLLKORN“ im Mehl-Umschalter des Toasts abgeschnitten.
+- Die Entwürfe oben.
