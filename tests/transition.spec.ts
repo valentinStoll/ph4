@@ -362,6 +362,12 @@ test.describe('the row opens', () => {
     /** Horizontal and vertical scale of the travelling piece. */
     scaleX: number;
     scaleY: number;
+    /** Where the view transition shows the piece, and where it stands in the head. */
+    x: number;
+    y: number;
+    homeX: number;
+    homeY: number;
+    text: string;
     fontSize: number;
   }
   interface Trace {
@@ -371,6 +377,8 @@ test.describe('the row opens', () => {
     runs: string[];
     pieces: PieceSample[];
     headFontSizes: number[];
+    /** Top edge of the recipe head's name, frame by frame. */
+    headTops: number[];
   }
 
   /** Records, frame by frame, what the page change shows; survives the client-side swap. */
@@ -389,6 +397,7 @@ test.describe('the row opens', () => {
         runs: [],
         pieces: [],
         headFontSizes: [],
+        headTops: [],
       };
       const state = window as unknown as { __trace: Trace; __marker: number };
       state.__trace = trace;
@@ -417,11 +426,17 @@ test.describe('the row opens', () => {
             name,
             scaleX: matrix.a,
             scaleY: matrix.d,
+            x: matrix.e,
+            y: matrix.f,
+            homeX: piece.getBoundingClientRect().left,
+            homeY: piece.getBoundingClientRect().top,
+            text: piece.textContent ?? '',
             fontSize: parseFloat(getComputedStyle(piece).fontSize),
           });
         });
         const head = document.querySelector('.page-hero__name');
         if (head) trace.headFontSizes.push(parseFloat(getComputedStyle(head).fontSize));
+        if (head) trace.headTops.push(head.getBoundingClientRect().top);
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
@@ -507,14 +522,34 @@ test.describe('the row opens', () => {
       // The recipe head never changes its own font size.
       expect(new Set(seen.headFontSizes)).toEqual(new Set([headFontSize]));
       const names = [...new Set(seen.pieces.map((piece) => piece.name))];
-      // Code, one piece per line of the name, and the hyphen of a broken word.
+      // Code and one piece per line of the name (a broken word carries its hyphen).
       const lines = Math.round(
         await page.locator('.page-hero__name').evaluate((name) => {
           const style = getComputedStyle(name);
           return name.getBoundingClientRect().height / parseFloat(style.lineHeight);
         }),
       );
-      expect(names).toHaveLength(1 + lines + (lines - 1));
+      expect(names).toHaveLength(1 + lines);
+      // Valentin (2026-12-19, second round): the name travels with the line
+      // breaks of the recipe head from the first frame to the last.
+      const nameTexts = [
+        ...new Set(
+          seen.pieces.filter((piece) => piece.fontSize === headFontSize).map((piece) => piece.text),
+        ),
+      ];
+      expect(nameTexts).toHaveLength(lines);
+      expect(
+        nameTexts
+          .join('')
+          .replace(/[\u2010-]/g, '')
+          .toLowerCase(),
+      ).toBe((await page.locator('.page-hero__name').innerText()).replace(/\s/g, '').toLowerCase());
+      // ... and the head stands still from the frame it appears in: nothing
+      // moves a second time once the name has arrived.
+      const headTop = await page
+        .locator('.page-hero__name')
+        .evaluate((name) => name.getBoundingClientRect().top);
+      for (const top of seen.headTops) expect(Math.abs(top - headTop)).toBeLessThan(0.5);
       for (const name of names) {
         const samples = seen.pieces.filter((piece) => piece.name === name);
         expect(samples.length).toBeGreaterThan(5);
@@ -529,6 +564,28 @@ test.describe('the row opens', () => {
           expect(Math.abs(step)).toBeLessThan(0.12);
         }
         expect(scales.at(-1)!).toBeCloseTo(1, 1);
+        // One movement to the place in the head: every step goes the same way
+        // (no overshoot) and the last frame stands on the head.
+        for (const axis of ['x', 'y'] as const) {
+          const way = samples.map((sample) => sample[axis]);
+          const direction = Math.sign(way.at(-1)! - way[0]);
+          for (let index = 1; index < way.length; index += 1) {
+            expect((way[index] - way[index - 1]) * direction).toBeGreaterThanOrEqual(-0.01);
+          }
+        }
+        const last = samples.at(-1)!;
+        expect(Math.abs(last.x - last.homeX)).toBeLessThan(2);
+        expect(Math.abs(last.y - last.homeY)).toBeLessThan(2);
+      }
+      // All lines of the name share one scale on every frame: the block travels as one.
+      const nameSamples = seen.pieces.filter((piece) => piece.fontSize === headFontSize);
+      const perName = names.map((name) => nameSamples.filter((sample) => sample.name === name));
+      const lineSets = perName.filter((samples) => samples.length > 0);
+      for (let frame = 0; frame < lineSets[0].length; frame += 1) {
+        for (const samples of lineSets) {
+          if (samples[frame])
+            expect(samples[frame].scaleX).toBeCloseTo(lineSets[0][frame].scaleX, 5);
+        }
       }
       // The name starts at the row's size: head size times the first scale.
       const nameLine = seen.pieces.find((piece) => piece.fontSize === headFontSize)!;

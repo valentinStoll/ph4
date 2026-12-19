@@ -10,12 +10,12 @@
  * leaves with them, the name stays. 0.35 to 0.7s name and code travel. 0.7 to
  * 1.05s the rest of the recipe page sweeps in.
  *
- * The name never changes its letters on the way: what travels are the lines
- * of the recipe head itself (one piece per line, plus the hyphen of a broken
- * word), scaled uniformly from the size of the row's name to their own. The
- * hyphen fades in while the lines part. Row name and head name are the same
- * face and weight, so the first frame equals the row and the last frame equals
- * the head; no font size or shape jumps in between.
+ * The name travels as the recipe head sets it: what moves are the lines of
+ * the head itself (one piece per line, with the hyphen of a broken word), with
+ * the head's line breaks from the first frame to the last. All pieces of the
+ * name share one movement: the block starts on the row's name at the row's
+ * font size and ends on the head, scaled uniformly, in one run without a
+ * second step. Row name and head name are the same face and weight.
  *
  * The listener runs in the capture phase, before the blue wipe, and keeps the
  * event from it on this one way only. Only `transform`, `clip-path` and
@@ -154,6 +154,7 @@ const MAX_PIECES = 8;
 const HEAD_NAME = '.page-hero__name';
 const HEAD_CODE = '.page-hero__code';
 const BREAK_WITHOUT_HYPHEN = /[\s\-\u2010-\u2014/]/;
+const HYPHENS = ['\u2010', '-'];
 
 /** One visible letter: where it stands on screen and how tall its font box is. */
 interface Glyph {
@@ -177,8 +178,12 @@ function glyphsOf(element: Element): Glyph[] {
     for (let offset = 0; offset < text.length; offset += 1, index += 1) {
       range.setStart(node, offset);
       range.setEnd(node, offset + 1);
-      const box = range.getBoundingClientRect();
-      if (box.width === 0 || box.height === 0) continue;
+      // The first letter after an automatic hyphen has two boxes (the hyphen at
+      // the end of the line above and the letter itself): the letter is the last.
+      const box = [...range.getClientRects()]
+        .filter((rect) => rect.width > 0 && rect.height > 0)
+        .at(-1);
+      if (!box) continue;
       glyphs.push({
         char: text[offset],
         index,
@@ -207,26 +212,27 @@ interface Piece {
   /** view-transition-name of the piece. */
   name: string;
   part: 'name' | 'code';
-  /** Which letter of the row the piece starts on, and the height of its own font box. */
-  rowIndex: number;
+  /** Where the piece stands in the head (viewport), and the height of its font box. */
+  left: number;
+  top: number;
   height: number;
-  /** The hyphen of a broken word: it is not in the row, so it fades. */
-  hyphen: boolean;
+  /** Where the first letter of its part (name or code) stands in the head. */
+  originLeft: number;
+  originTop: number;
 }
 
 /**
  * Lays one element per line of `head` (name or code of the recipe head) over
- * its letters and names it for the view transition. A word the head breaks
- * gets its hyphen as a piece of its own; in the row it stands where the next
- * line starts.
+ * its letters and names it for the view transition. A line that ends inside
+ * a word carries the hyphen the head shows there.
  */
 function piecesOf(head: HTMLElement, part: Piece['part'], firstNumber: number): Piece[] {
   const glyphs = glyphsOf(head);
   if (!glyphs.length) return [];
   const style = getComputedStyle(head);
   const pieces: Piece[] = [];
-  let seen = 0;
-  const lay = (text: string, left: number, top: number, height: number, hyphen: boolean) => {
+  const origin = glyphs[0];
+  const lay = (text: string, left: number, top: number, height: number) => {
     const element = document.createElement('span');
     const name = `row-opens-piece-${firstNumber + pieces.length}`;
     element.className = 'row-opens-piece';
@@ -245,19 +251,36 @@ function piecesOf(head: HTMLElement, part: Piece['part'], firstNumber: number): 
       viewTransitionName: name,
     });
     document.body.append(element);
-    pieces.push({ name, part, rowIndex: seen, height, hyphen });
+    pieces.push({
+      name,
+      part,
+      left,
+      top,
+      height,
+      originLeft: origin.left,
+      originTop: origin.top,
+    });
+    return element;
   };
   const lines = linesOf(glyphs);
   lines.forEach((line, lineIndex) => {
     const first = line[0];
     const last = line.at(-1)!;
     const text = line.map((glyph) => glyph.char).join('');
-    lay(text, first.left, first.top, first.height, false);
-    seen += line.length;
+    const element = lay(text, first.left, first.top, first.height);
     const next = lines[lineIndex + 1]?.[0];
     const brokenWord =
       next && next.index === last.index + 1 && !BREAK_WITHOUT_HYPHEN.test(last.char);
-    if (brokenWord) lay('-', last.right, first.top, first.height, true);
+    if (!brokenWord) return;
+    // The browser sets the hyphen of a broken word itself (U+2010 where the
+    // face has it, else the hyphen-minus); the box of the last letter includes
+    // it. The piece takes the one that gives the line its width.
+    const width = last.right - first.left;
+    const fit = HYPHENS.map((hyphen) => {
+      element.textContent = text + hyphen;
+      return { hyphen, off: Math.abs(element.getBoundingClientRect().width - width) };
+    }).sort((one, other) => one.off - other.off)[0];
+    element.textContent = text + fit.hyphen;
   });
   return pieces;
 }
@@ -294,12 +317,19 @@ const rowGlyphs = (row: HTMLElement): RowGlyphs => ({
   code: glyphsOf(row.querySelector('.recipe-row__code')!),
 });
 
-/** Group transform that puts a piece on its letters in the row, at the row's font size. */
+/**
+ * Group transform that puts a piece at the row: its part (name or code) keeps
+ * the head's line breaks, starts on the first letter of the row's part and has
+ * the row's font size. Every piece of a part gets the same scale and the same
+ * movement, so the block travels as one.
+ */
 function transformAtRow(piece: Piece, row: RowGlyphs): string | undefined {
-  const glyphs = row[piece.part];
-  const start = glyphs[Math.min(piece.rowIndex, glyphs.length - 1)];
+  const start = row[piece.part][0];
   if (!start) return undefined;
-  return `translate(${start.left}px, ${start.top}px) scale(${start.height / piece.height})`;
+  const scale = start.height / piece.height;
+  const left = start.left + scale * (piece.left - piece.originLeft);
+  const top = start.top + scale * (piece.top - piece.originTop);
+  return `translate(${left}px, ${top}px) scale(${scale})`;
 }
 
 /** Moves the pieces between the row and the head, once the view transition has its pictures. */
@@ -316,10 +346,9 @@ function travelPieces(
       for (const piece of pieces) {
         const transform = transformAtRow(piece, row);
         if (!transform) continue;
-        const faded = piece.hyphen ? 0 : 1;
-        const atRow = { transform, opacity: faded };
-        // The missing transform is the piece's own place in the head.
-        const atHead = { opacity: 1 };
+        const atRow = { transform };
+        // The piece's own place in the head, as the view transition holds it.
+        const atHead = { transform: `translate(${piece.left}px, ${piece.top}px)` };
         root.animate(direction === 'open' ? [atRow, atHead] : [atHead, atRow], {
           pseudoElement: `::view-transition-group(${piece.name})`,
           duration: HALF_MS,

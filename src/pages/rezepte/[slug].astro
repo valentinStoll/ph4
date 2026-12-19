@@ -401,11 +401,13 @@ const pdfLinkData = {
   .recipe-hero__photo :global(.recipe-hero__img) {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
   }
 
-  .recipe-hero__photo :global(img.recipe-hero__img) {
-    aspect-ratio: auto;
+  /* Only the placeholder gets a ratio here. A photo takes it from its width
+   * and height attributes, also before the file has loaded: the head stands
+   * where it stays (an `aspect-ratio` on the img would switch that off). */
+  .recipe-hero__photo :global(.recipe-hero__img:not(img)) {
+    aspect-ratio: 4 / 3;
   }
 
   .recipe-hero__photo :global(.recipe-hero__img[hidden]) {
