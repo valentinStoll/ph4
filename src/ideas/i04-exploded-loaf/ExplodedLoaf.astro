@@ -153,6 +153,9 @@ const percent = (value: number, of: number) => `${((value / of) * 100).toFixed(2
           <span class="exploded-loaf__label">{part.label}</span>
         </a>
       ))}
+      <p class="drawing-note exploded-loaf__note">
+        platzhalter: {LOAF_PARTS.map((part) => part.label).join(', ')}
+      </p>
     </div>
   </>
 )}
@@ -248,6 +251,15 @@ const percent = (value: number, of: number) => `${((value / of) * 100).toFixed(2
     line-height: 1;
     color: var(--ink);
     text-decoration: none;
+  }
+
+  /* New words are marked as placeholders, in the margin under the drawing
+   * (the numbers are placed in per cent of the drawing's box). */
+  .exploded-loaf__note {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    white-space: nowrap;
   }
 
   /* 44px target around the 18px number. */

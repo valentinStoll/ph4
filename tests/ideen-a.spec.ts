@@ -959,6 +959,13 @@ ideasTest.describe('I-04 Explosionszeichnung des Laibs', () => {
       await expect(links).toHaveCount(4);
       await expect(links.nth(2)).toHaveAttribute('href', '#laib-teil-3');
       await expect(links.nth(2)).toHaveText(/3\s*krume/);
+      // The four words are new: marked as placeholders at the drawing, clear of the questions.
+      const note = drawing.locator('.drawing-note');
+      await expect(note).toHaveText('platzhalter: ohr, kruste, krume, boden');
+      await expect(note).toHaveCSS('font-size', '10px');
+      const noteBox = (await note.boundingBox())!;
+      const firstItem = (await page.locator(`${TOPIC} .faq-item`).first().boundingBox())!;
+      expect(noteBox.y + noteBox.height).toBeLessThanOrEqual(firstItem.y + 1);
 
       for (const [number] of NUMBERED) expect(await frameOf(page, number)).toBe('none');
 
