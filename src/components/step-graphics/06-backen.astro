@@ -12,8 +12,8 @@
  * Without `recipe` the drawing shows BR-01 and says so in a mono line.
  *
  * Shape and scale of the pot follow the equipment drawings (EquipmentFigure
- * "pot": cast iron, ø 22 cm, 11 cm high, 4 units per cm, 1.25px per unit,
- * never fluid). Cast iron in section is a solid ink wall; dough is the dot
+ * "pot": cast iron, ø 22 cm, 11 cm high, 4 units per cm, here at 1.5px per
+ * unit, never fluid). Cast iron in section is a solid ink wall; dough is the dot
  * raster "Teig" (<DrawingPatterns /> once on the page). No brown, no blue.
  *
  * Static, no script. The SVGs are aria-hidden: temperature, time and lid are
@@ -62,10 +62,15 @@ const phases = [
   { lid: false, minutes: said[3], degrees: said[4], label: DRAFT_LABELS.lidOff },
 ];
 
-/** Rendered px per unit of the drawing (as EquipmentFigure). */
-const SCALE = 1.25;
-/** Both frames: x 10 to 130, y 42 to 100; the pots stand on y = 96. */
-const FRAME = { left: 10, top: 42, width: 120, height: 58 };
+/**
+ * Rendered px per unit of the drawing: the pot is 132px wide, the size of the
+ * vessels in drawings 01, 02 and 07 (EquipmentFigure draws at 1.25).
+ */
+const SCALE = 1.5;
+/** Both frames are 164px wide, as in drawing 07, and show y 42 to 100; the pots stand on y = 96. */
+const FRAME = { left: 70 - 82 / SCALE, top: 42, width: 164 / SCALE, height: 58 };
+/** Base line under the pots, on the pixel grid. */
+const BASE_LINE = `M${FRAME.left} 97.667H${FRAME.left + FRAME.width}`;
 
 /** The cast-iron pot in section (outline of EquipmentFigure "pot"), open at the top. */
 const POT = {
@@ -96,6 +101,15 @@ const LOAF_RISEN = {
 ---
 
 <figure class="step-graphic-06" data-step-graphic="06">
+  {/* The dot raster "Teig" at the scale of this drawing: 6px grid on screen, as on the page. */}
+  <svg class="step-graphic-06__patterns" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="ph4-step-06-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+        <circle cx="1" cy="1" r="0.5" fill="#111111"></circle>
+        <circle cx="3" cy="3" r="0.5" fill="#111111"></circle>
+      </pattern>
+    </defs>
+  </svg>
   <div class="step-graphic-06__phases">
     {phases.map((phase) => (
       <div class="step-graphic-06__phase" data-lid={phase.lid ? 'on' : 'off'}>
@@ -108,15 +122,16 @@ const LOAF_RISEN = {
           aria-hidden="true"
           focusable="false"
         >
+          <path class="drawing__thin" d={BASE_LINE} />
           {phase.lid ? (
             <>
-              <path class="drawing__dots" stroke="none" d={LOAF_IN.outline} />
+              <path class="step-graphic-06__dough" stroke="none" d={LOAF_IN.outline} />
               <path class="drawing__thin" d={LOAF_IN.outline} />
               <path class="drawing__edge" d={LOAF_IN.cut} />
             </>
           ) : (
             <>
-              <path class="drawing__dots" stroke="none" d={LOAF_RISEN.outline} />
+              <path class="step-graphic-06__dough" stroke="none" d={LOAF_RISEN.outline} />
               <path class="drawing__thin" d={LOAF_RISEN.outline} />
               <path class="drawing__thin" d={LOAF_RISEN.rim} />
               <path class="drawing__hidden" d={LOAF_IN.outline} />
@@ -138,7 +153,7 @@ const LOAF_RISEN = {
     ))}
   </div>
   <p class="drawing-note step-graphic-06__note">
-    {isDefault && `${DRAFT_LABELS.source} ${recipe.code}, `}beschriftung
+    {isDefault && `${DRAFT_LABELS.source} ${recipe.code}, `}beschriftungen
     <DraftTag />
   </p>
   <figcaption class="visually-hidden">{SPOKEN}</figcaption>
@@ -157,12 +172,12 @@ const LOAF_RISEN = {
   .step-graphic-06__phases {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 24px 32px;
   }
 
   .step-graphic-06__phase {
     flex: none;
-    width: 150px;
+    width: 164px;
   }
 
   /* Large, as Valentin asks: the display face, like the phase names. */
@@ -186,13 +201,30 @@ const LOAF_RISEN = {
   }
 
   .step-graphic-06__time {
-    margin: 6px 0 0;
+    margin: 8px 0 0;
     text-transform: lowercase;
     white-space: nowrap;
   }
 
   .step-graphic-06__note {
-    margin: 10px 0 0;
+    margin: 16px 0 0;
     text-transform: lowercase;
+  }
+
+  .step-graphic-06__patterns {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .step-graphic-06__dough {
+    fill: url('#ph4-step-06-dots');
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .step-graphic-06__phases {
+      gap: 24px 16px;
+    }
   }
 </style>
