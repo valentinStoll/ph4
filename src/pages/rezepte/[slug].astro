@@ -48,6 +48,7 @@ import FromNow from '../../ideas/i08-time-band/FromNow.astro';
 import Counter from '../../ideas/i11-counter/Counter.astro';
 import ScheduleDraws from '../../ideas/i09-schedule-draws/ScheduleDraws.astro';
 import PartsFollow from '../../ideas/i12-parts-follow/PartsFollow.astro';
+import DrawingPatterns from '../../ideas/DrawingPatterns.astro';
 
 export const getStaticPaths = (async () => {
   const recipes = await getVisibleRecipes();
@@ -296,6 +297,7 @@ const pdfLinkData = {
           activePlan={defaultPlan.id}
           activeVariant={defaultVariant.id}
           bakeTimeHint={recipe.bakeTimeHint}
+          recipeCode={recipe.code}
         />
         <!-- Mobile (no sidebar): right after the closing line. -->
         <LessonsLink class="recipe-work__lessons" />
@@ -367,6 +369,7 @@ const pdfLinkData = {
     )}
     {IDEAS_ENABLED && <Counter />}
     {IDEAS_ENABLED && <PartsFollow recipe={recipe} />}
+    {IDEAS_ENABLED && <DrawingPatterns />}
   </div>
 </BaseLayout>
 

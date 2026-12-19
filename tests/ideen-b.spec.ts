@@ -1141,3 +1141,190 @@ ideasTest.describe('I-12 Die Stückliste liest mit', () => {
     });
   });
 });
+
+ideasTest.describe('I-13 Schnitt und Pegel am Arbeitsplan', () => {
+  ideasTest.beforeEach(() => ideasTest.skip(!isBuilt(13, 'a'), 'I-13 a is not built yet'));
+
+  /** The drawings on screen in the visible plan, with what they show. */
+  const shownDrawings = (page: Page) =>
+    page.evaluate(() => {
+      // Spaces of any kind count as one space; the invisible joiners of the site's typography do not count.
+      const plain = (text: string | null | undefined) =>
+        (text ?? '')
+          .replace(/[\u2060\u200b\ufeff]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      const table = document.querySelector<HTMLElement>('.work-plan__table:not([hidden])')!;
+      const rows = [...table.querySelectorAll<HTMLElement>('.work-plan__row')];
+      return [...table.querySelectorAll<HTMLElement>('.step-drawing')]
+        .filter((drawing) => drawing.getClientRects().length > 0)
+        .map((drawing) => {
+          const svg = drawing.querySelector('svg')!;
+          const box = svg.getBoundingClientRect();
+          const row = rows.find(
+            (candidate) =>
+              candidate.querySelector('.work-plan__number')?.textContent === drawing.dataset.step,
+          )!;
+          const cell = drawing.closest<HTMLElement>('th, td')!;
+          const strokes = [...svg.querySelectorAll<SVGElement>('path, rect')].map(
+            (shape) => getComputedStyle(shape).stroke,
+          );
+          const dough = svg.querySelector<SVGElement>('.drawing__dots');
+          return {
+            kind: drawing.dataset.drawing,
+            step: drawing.dataset.step,
+            place: drawing.closest<HTMLElement>('[data-step-drawings]')!.dataset.stepDrawings,
+            width: Math.round(box.width),
+            height: Math.round(box.height),
+            labels: [...svg.querySelectorAll('text')].map((label) => plain(label.textContent)),
+            labelWeight: getComputedStyle(svg.querySelector('text')!).fontWeight,
+            measure: plain(svg.querySelector('[data-drawing-measure]')?.textContent),
+            saidInStep: plain(row.querySelector('.work-plan__step-text')?.textContent).includes(
+              plain(svg.querySelector('[data-drawing-measure]')?.textContent),
+            ),
+            blue: strokes.filter((stroke) => stroke === 'rgb(26, 53, 196)').length,
+            dots: dough ? getComputedStyle(dough).fill : null,
+            doughHeight: dough?.getAttribute('height') ?? null,
+            axis: svg.querySelectorAll('.drawing__axis').length,
+            hiddenLines: svg.querySelectorAll('.drawing__hidden').length,
+            goalLines: (svg.querySelector('.drawing__thin')?.getAttribute('d')?.match(/M/g) ?? [])
+              .length,
+            note: plain(drawing.querySelector('.drawing-note')?.textContent),
+            ariaHidden: svg.getAttribute('aria-hidden'),
+            insideCell: box.right <= cell.getBoundingClientRect().right + 0.5,
+            beforeDuration:
+              box.bottom <=
+              row.querySelector('.work-plan__duration')!.getBoundingClientRect().top + 0.5,
+          };
+        });
+    });
+  const rowHeights = (page: Page) =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('.work-plan__table:not([hidden]) .work-plan__row')].map(
+        (row) => Math.round(row.getBoundingClientRect().height * 100) / 100,
+      ),
+    );
+
+  ideasTest('off by default: no drawing in the work plan', async ({ page }) => {
+    await openPage(page, recipeUrl(WHEAT));
+    expect(await shownDrawings(page)).toEqual([]);
+  });
+
+  ideasTest(
+    'a: the cut drawing stands at the step with the measure',
+    async ({ page }, testInfo) => {
+      const mobile = isMobile(testInfo.project.name);
+      await openPage(page, recipeUrl(WHEAT));
+      const plain = await rowHeights(page);
+      await openPage(page, recipeUrl(WHEAT, '?idee=13a'));
+      const drawings = await shownDrawings(page);
+      // One drawing only: the gauge belongs to b.
+      expect(drawings).toHaveLength(1);
+      const [cut] = drawings;
+      expect(cut).toMatchObject({
+        kind: 'cut',
+        step: '090',
+        place: mobile ? 'step' : 'phase',
+        width: 120,
+        labels: ['1 cm'],
+        measure: '1 cm',
+        saidInStep: true,
+        // The one blue: the measure. No fill, no centre line, no note.
+        blue: 1,
+        dots: null,
+        axis: 0,
+        note: '',
+        ariaHidden: 'true',
+        insideCell: true,
+        labelWeight: '400',
+      });
+      if (mobile) expect(cut.beforeDuration).toBe(true);
+      // Laptop: no step grows.
+      else expect(await rowHeights(page)).toEqual(plain);
+    },
+  );
+
+  ideasTest('a: the toast shows its tin, the ciabatta nothing', async ({ page }) => {
+    await openPage(page, recipeUrl('br-05-sauerteig-toast', '?idee=13a'));
+    const [tin, ...rest] = await shownDrawings(page);
+    expect(rest).toEqual([]);
+    expect(tin).toMatchObject({
+      kind: 'cut',
+      labels: ['1,5–2 cm'],
+      saidInStep: true,
+      blue: 1,
+      // The lid is a dashed line.
+      hiddenLines: 1,
+      insideCell: true,
+    });
+    expect(tin.width).toBeLessThanOrEqual(120);
+    await openPage(page, recipeUrl('br-07-ciabatta', '?idee=13a'));
+    expect(await shownDrawings(page)).toEqual([]);
+  });
+
+  ideasTest.describe('b', () => {
+    ideasTest.beforeEach(() => ideasTest.skip(!isBuilt(13, 'b'), 'I-13 b is not built yet'));
+
+    ideasTest('b: cut with dough and centre line, gauge at the Stockgare', async ({ page }) => {
+      await openPage(page, recipeUrl(WHEAT, '?idee=13b'));
+      const [gauge, cut, ...rest] = await shownDrawings(page);
+      expect(rest).toEqual([]);
+      expect(cut).toMatchObject({
+        kind: 'cut',
+        step: '090',
+        width: 160,
+        labels: ['1 cm'],
+        saidInStep: true,
+        blue: 1,
+        axis: 1,
+        note: 'platzhalter: schnitt',
+        insideCell: true,
+      });
+      expect(cut.dots).toContain('ph4-drawing-dots');
+      // The gauge: about 72 × 110 without its labels, all ink, start and goal.
+      expect(gauge).toMatchObject({
+        kind: 'gauge',
+        step: '060',
+        height: 110,
+        labels: ['start', '+50 %'],
+        measure: '+50 %',
+        saidInStep: true,
+        blue: 0,
+        // Start is half the vessel (52px), the dough stands at start × 1.5.
+        doughHeight: '78',
+        goalLines: 2,
+        note: 'platzhalter: start',
+        ariaHidden: 'true',
+        insideCell: true,
+      });
+      await expect(page.locator('#ph4-drawing-dots')).toHaveCount(1);
+    });
+
+    ideasTest('b: every bread shows its own goal, or no gauge', async ({ page }) => {
+      const gaugeOf = async (slug: string, query: string) => {
+        await openPage(page, recipeUrl(slug, `?idee=13b${query}`));
+        return (await shownDrawings(page)).find((drawing) => drawing.kind === 'gauge');
+      };
+      // A range has two marks; the dough stands at the lower one.
+      expect(await gaugeOf('br-02-vollkornbrot', '')).toMatchObject({
+        labels: ['start', '+30–40 %'],
+        saidInStep: true,
+        doughHeight: '67.6',
+        goalLines: 3,
+        insideCell: true,
+      });
+      expect(await gaugeOf('br-07-ciabatta', '&plan=tag')).toMatchObject({
+        labels: ['start', '+70 %'],
+        saidInStep: true,
+        doughHeight: '88.4',
+        insideCell: true,
+      });
+      expect(await gaugeOf('br-07-ciabatta', '&plan=nacht')).toMatchObject({
+        labels: ['start', '+40 %'],
+        saidInStep: true,
+      });
+      // The Roggenmischbrot names no goal: the gap is right.
+      expect(await gaugeOf('br-03-roggenmischbrot', '')).toBeUndefined();
+    });
+  });
+});

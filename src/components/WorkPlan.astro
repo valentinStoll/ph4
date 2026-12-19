@@ -30,6 +30,8 @@ import { glueUnits } from '../lib/typography';
 import { stripDraftMarker } from '../lib/draftText';
 import { formatStepAmount, splitStepAmounts } from '../lib/scaling';
 import MarginNote from './MarginNote.astro';
+import { IDEAS_ENABLED } from '../lib/ideas';
+import StepDrawings from '../ideas/i13-cut-and-gauge/StepDrawings.astro';
 
 interface Props {
   plans: RecipePlan[];
@@ -38,9 +40,11 @@ interface Props {
   bakeTimeHint: boolean;
   /** Initially shown flour variant (variant-only margin notes, round 5). */
   activeVariant?: string;
+  /** Recipe code ("BR-01"); only the ideas build reads it (I-13). */
+  recipeCode?: string;
 }
 
-const { plans, activePlan, bakeTimeHint, activeVariant = '' } = Astro.props;
+const { plans, activePlan, bakeTimeHint, activeVariant = '', recipeCode = '' } = Astro.props;
 
 interface PhaseRun {
   phase: string;
@@ -94,6 +98,14 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
               {index === 0 && (
                 <th scope="rowgroup" rowspan={run.steps.length} class="work-plan__phase">
                   {run.phase}
+                  {IDEAS_ENABLED && (
+                    <StepDrawings
+                      recipeCode={recipeCode}
+                      plan={plan}
+                      steps={run.steps}
+                      place="phase"
+                    />
+                  )}
                 </th>
               )}
               <td class="work-plan__number">{number}</td>
@@ -160,6 +172,14 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
                 </div>
                 {step.bake && bakeTimeHint && (
                   <span class="work-plan__hint" data-factor-hint hidden />
+                )}
+                {IDEAS_ENABLED && (
+                  <StepDrawings
+                    recipeCode={recipeCode}
+                    plan={plan}
+                    steps={[{ step, number }]}
+                    place="step"
+                  />
                 )}
               </td>
               <td class="work-plan__duration">{step.duration}</td>
