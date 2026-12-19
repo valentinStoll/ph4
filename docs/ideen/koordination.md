@@ -89,3 +89,22 @@ Zwei Dinge, die beim Bauen aufgefallen sind (für Agent 19):
 
 - Eine vorhandene Komponente darf aus `src/ideas/` nur `.astro`-Dateien importieren. Ein Import einer `.ts`-Datei von dort (oder ein Haken in `HomeLessons.astro`) hat die Reihenfolge der Stylesheets im normalen Build verändert. Nach jedem neuen Haken `npm run build` und den Test „normal build is untouched“ laufen lassen.
 - Ein Haken mitten in Text (`<span>{…}{text}</span>`) verändert Leerzeichen im normalen Build, sobald Prettier umbricht. Den Haken als eigenes Kind daneben setzen und per CSS platzieren.
+
+## Bereich B (Agent 19)
+
+Keine gemeinsame Datei aus Bereich A geändert. Haken (`{IDEAS_ENABLED && …}`) stehen nur in Dateien von Bereich B:
+
+| Datei | Was | Commit |
+|---|---|---|
+| `src/pages/rezepte/[slug].astro` | Band im Kopf und Schalter „ab jetzt“ (I-08), Zeichnen des Zeitplans (I-09), Zählwerk (I-11), Stückliste liest mit (I-12), Punktraster-Muster und `recipeCode` an den Arbeitsplan (I-13) | je Idee |
+| `src/components/PartsList.astro` | Bäckerprozent: Maßstab, Zeilen-Linie, Kopf (I-10); Merkhilfe: Spaltenkopf, Zelle, Block unter der Tabelle (I-14) | ideen-I-10a, I-10b, I-14a |
+| `src/components/ScheduleBarHorizontal.astro`, `ScheduleBarVertical.astro` | Marken „ab jetzt“ (I-08 b) | ideen-I-08b |
+| `src/components/PartsSheet.astro` | Zeile in der schwarzen Leiste (I-12) | ideen-I-12a |
+| `src/components/WorkPlan.astro` | Zeichnung in der Phasen-Spalte und unter dem Schritt-Text, neue Eigenschaft `recipeCode` (I-13) | ideen-I-13a |
+| `src/pages/starter.astro` | Glas am Maßstab im Standard-Slot von `StarterJar` (I-14) | ideen-I-14a |
+
+Was beim Bauen aufgefallen ist:
+
+- Ein Haken in `StarterJar.astro` verändert die Reihenfolge der Stylesheets im normalen Build (Startseite, Starterseite, `/test/starter-jar/`), auch wenn er nur `.astro`-Dateien importiert. I-14 hängt deshalb an der Seite (`starter.astro`, Slot) und rechnet die Zeichengröße des Glases selbst nach.
+- Zusatzdaten stehen nur unter `src/ideas/data/` (`bakersRoles.ts`, `stepUses.ts`, `stepDrawings.ts`). Jede Tabelle bricht den Ideen-Build ab, wenn sie nicht mehr zum Rezepttext passt.
+- I-08 ist von Valentin verworfen (beide Fassungen). Der Code steht noch, I-09 b sperrt nur dessen Schalter, solange gezeichnet wird.
