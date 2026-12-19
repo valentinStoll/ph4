@@ -53,15 +53,20 @@ const showSheet = isEquipment && subheading === undefined;
   </span>
 )}
 {showSheet && (
-  <ul class="equipment-sheet" data-equipment-sheet>
-    {SHEET.map((piece) => (
-      <li class="equipment-sheet__piece">
-        <EquipmentFigure kind={piece.kind} measure />
-        <span class="equipment-sheet__name">{piece.name}</span>
-        <span class="equipment-sheet__view">{piece.view}</span>
-      </li>
-    ))}
-  </ul>
+  <div class="equipment-sheet" data-equipment-sheet>
+    <ul class="equipment-sheet__pieces">
+      {SHEET.map((piece) => (
+        <li class="equipment-sheet__piece">
+          <EquipmentFigure kind={piece.kind} measure />
+          <span class="equipment-sheet__name">{piece.name}</span>
+          <span class="equipment-sheet__view">{piece.view}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="drawing-note equipment-sheet__note">
+      platzhalter: {[...new Set(SHEET.map((piece) => piece.view))].join(', ')}
+    </p>
+  </div>
 )}
 
 <style is:global>
@@ -106,9 +111,7 @@ const showSheet = isEquipment && subheading === undefined;
 
   /* ---------- b: the sheet ---------- */
   html[data-idee-5='b'] .equipment-sheet {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: var(--space-m);
+    display: block;
     /* As wide as the answer (FaqItem: 60ch of the body size). */
     max-width: 60ch;
     margin: 0 0 var(--space-m);
@@ -116,7 +119,18 @@ const showSheet = isEquipment && subheading === undefined;
     border: var(--rule) solid var(--ink);
     background: var(--sheet);
     font-size: var(--fs-body);
+  }
+
+  .equipment-sheet__pieces {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--space-m);
     list-style: none;
+  }
+
+  /* The kinds of view are new words: marked as placeholders on the sheet. */
+  .equipment-sheet__note {
+    margin-top: var(--space-s);
   }
 
   /* Figure, measure, name, kind of view: four rows shared by all pieces, so
@@ -164,7 +178,7 @@ const showSheet = isEquipment && subheading === undefined;
       gap: var(--space-s);
     }
 
-    html[data-idee-5='b'] .equipment-sheet {
+    .equipment-sheet__pieces {
       grid-template-columns: minmax(0, 1fr);
       row-gap: 0;
     }

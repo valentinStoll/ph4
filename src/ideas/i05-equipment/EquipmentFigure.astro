@@ -70,9 +70,12 @@ const lineClass = dimension?.accent ? 'drawing__measure' : 'drawing__thin';
     )}
     {kind === 'blade' && (
       <>
-        <path class="drawing__edge" d="M57 40 H63 V88 H57 Z" />
-        <path class="drawing__edge" d="M42 14 H78 V40 H42 Z" />
-        <path class="drawing__thin" d="M50 27 H70" />
+        {/* A razor blade on a slim handle: notched corners, the long slot,
+            the handle's pin dashed behind the blade. */}
+        <path class="drawing__edge" d="M58 36 H62 V88 H58 Z" />
+        <path class="drawing__edge" d="M42 14 H78 V18 H82 V32 H78 V36 H42 V32 H38 V18 H42 Z" />
+        <rect class="drawing__thin" x="47" y="23" width="26" height="4" rx="2" />
+        <path class="drawing__hidden" d="M60 14 V23 M60 27 V36" />
       </>
     )}
     {dimension && (

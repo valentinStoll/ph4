@@ -1131,7 +1131,7 @@ ideasTest.describe('I-05 Equipment-Blatt', () => {
 
   const strokes = (page: Page, scope: string) =>
     page
-      .locator(`${scope} svg :is(path, ellipse)`)
+      .locator(`${scope} svg :is(path, ellipse, rect)`)
       .evaluateAll((all) => [...new Set(all.map((element) => getComputedStyle(element).stroke))]);
 
   ideasTest('off by default: only this one answer carries the hooks, hidden', async ({ page }) => {
@@ -1191,6 +1191,11 @@ ideasTest.describe('I-05 Equipment-Blatt', () => {
       'Topf',
       'Klinge',
     ]);
+    // The kinds of view are new words: marked as placeholders on the sheet.
+    await expect(sheet.locator('.drawing-note')).toHaveText(
+      'platzhalter: ansicht, draufsicht, schnitt',
+    );
+    await expect(sheet.locator('.drawing-note')).toHaveCSS('font-size', '10px');
     // Measures only where the parts lists name one; the blade has no angle.
     await expect(sheet.locator('.equipment-figure__measure')).toHaveText(['ø 22 cm', '25 × 15 cm']);
     await expect(sheet.locator('.equipment-figure__measure').nth(1)).toHaveCSS('color', INK);
@@ -1207,6 +1212,8 @@ ideasTest.describe('I-05 Equipment-Blatt', () => {
     // The oval basket shows at most four dashed rings; the loaf in the pot is dashed.
     await expect(sheet.locator('li').nth(1).locator('.drawing__hidden')).toHaveCount(3);
     await expect(sheet.locator('li').nth(2).locator('.drawing__hidden')).toHaveCount(1);
+    // The blade: a notched razor blade with its slot on a slim handle.
+    await expect(sheet.locator('li').nth(3).locator('rect.drawing__thin')).toHaveCount(1);
 
     const sheetBox = (await sheet.boundingBox())!;
     const answerBox = (await page.locator(`${ITEM} .faq-item__answer`).boundingBox())!;
