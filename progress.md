@@ -29,6 +29,16 @@ Drafts (marked "entwurf" or `TODO(valentin)`): "Nicht teilen" (step text at 0,5�
 
 Open for Valentin: his margin note "nicht mehr formen, nur teilen. …" also stands at 0,5× and 0,75×; the schedule note "teilen" does not follow the amount; BR-01's toggle is 1px too wide at 360px (older, untouched).
 
+## Flour finder new design and small fixes (2026-12-20, branch design/ideen) — IN PROGRESS
+
+Valentin (verbatim):
+> "Was kann ich mit meinem Mehl backen?" neu gestalten. Alle bisherigen Fassungen (auf der Seite und auf /test/mehl) sind verworfen. Frage: Ich habe Mehl zu Hause oder will welches kaufen. Was kann ich damit backen? Prinzip bleibt: Mehle auswählen, dann sehen, welche Varianten damit gehen. Keine Prozente, keine Anteile, keine Mehl-Leisten. Der Starter spielt hier keine Rolle. Ziel ist eine wirklich schöne Lösung, im Sinne der obersten Leitlinie und des Ästhetik-Leitbilds, kein Tabellen- oder Dashboard-Look. Wenig Text. Anstoß (keine Vorgabe): Mehle als Tüten im Strich der Equipment-Zeichnungen, die ausgewählten Brote erscheinen mit ihrem Foto bzw. ihrer Zeichnung. Bau 3 deutlich unterschiedliche, sorgfältig gestaltete Fassungen auf /test/mehl (1512 und 390), Videos der Interaktion dazu. Nichts auf der Seite ändern, ich wähle aus.
+> Ciabatta: Die Randnotiz "nicht mehr formen, nur teilen …" fällt bei 0,5× und 0,75× weg. Ebenso die Zeitplan-Notiz "teilen" bei 0,5× und 0,75×.
+> Weizenbrot: Umschalter bei 360 px Breite 1 px zu breit, beheben wie beim Toast.
+
+- 85c5799: /test/mehl reset; it globs src/components/flour-finder/NN-*.astro. Variants B and C removed (FlourPantryQuiet, FlourPantryMinimal, flour-mix-fills.css). The live FlourPantry stays until Valentin chooses.
+- Running: version 01 "tueten" (flour bags, Valentin's impulse), version 02 "kontaktbogen" (photo contact sheet). Queued: version 03 (typographic direction), then the two small fixes (Ciabatta notes, BR-01 toggle at 360 px). At most 2 agents at once (token-intensive).
+
 ## Work-step drawings and flour pantry variants (2026-12-19, branch design/ideen) — IN PROGRESS
 
 - Check page `/test/grafiken` (b00526e) globs `src/components/step-graphics/NN-*.astro`. Done: 05 (b4b9656), 06 (7f1da77), 07 (743657d). Running: 01, 02 (agent A), 03, 04 (agent B). Nothing built into the work plan or the starter page until Valentin's feedback.
