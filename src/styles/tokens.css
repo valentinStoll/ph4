@@ -83,7 +83,10 @@
   --space-m: 28px;
   --space-l: 48px;
   --space-xl: 96px;
-  --space-2xl: 120px; /* section bottom padding on the home page */
+  --space-2xl: 120px;
+  /* Page rhythm (design round M-06): one gap between sections, one before the footer. */
+  --section-gap: 120px; /* 30px on mobile (see below) */
+  --page-end-gap: 120px; /* 48px on mobile (see below) */
 
   /* Fluid page-top sizes (SPEC §4/§5 above-the-fold rule, laptop 1512x860) */
   --hero-title-size: clamp(72px, min(10vw, 14vh), 150px);
@@ -105,6 +108,8 @@
     --grid-gutter: 16px;
     --hero-title-size: 64px;
     --fs-display-xl: 34px; /* section headings on mobile */
+    --section-gap: 30px;
+    --page-end-gap: 48px;
     --section-heading-leading: 0.9;
   }
 }

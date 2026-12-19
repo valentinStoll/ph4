@@ -47,7 +47,7 @@ const titleId = `${id}-title`;
 
 <style>
   .home-fold {
-    padding-bottom: var(--space-xl);
+    padding-bottom: var(--section-gap);
     scroll-margin-top: var(--space-l);
   }
 
@@ -109,10 +109,6 @@ const titleId = `${id}-title`;
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .home-fold {
-      padding-bottom: var(--space-l);
-    }
-
     .home-fold :global(.home-fold__heading) {
       font-size: var(--fs-display-xl);
     }

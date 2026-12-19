@@ -274,7 +274,8 @@ test.describe('76. Mehle and the overview on one sheet', () => {
           box('.home-flour__sheet').bottom,
       };
     });
-    const expected = isMobile(testInfo.project.name) ? [30, 34] : [120, 120];
+    // Design round M-06: one --section-gap on the phone too (was 30 above, 34 below).
+    const expected = isMobile(testInfo.project.name) ? [30, 30] : [120, 120];
     expect(Math.round(gaps.above)).toBe(expected[0]);
     expect(Math.round(gaps.below)).toBe(expected[1]);
   });

@@ -429,3 +429,72 @@ test.describe('M-05 one frame button', () => {
     expect(readFileSync('src/components/Button.astro', 'utf8')).not.toContain('button--small');
   });
 });
+
+// ---------- M-06: one gap between sections, one before the footer ----------
+
+test.describe('M-06 section rhythm', () => {
+  /** Vertical distance from the bottom of the first element to the top of the second. */
+  const gapBetween = (page: import('@playwright/test').Page, above: string, below: string) =>
+    page.evaluate(
+      ([first, second]) => {
+        const upper = document.querySelector(first)!.getBoundingClientRect();
+        const lower = document.querySelector(second)!.getBoundingClientRect();
+        return Math.round(lower.top - upper.bottom);
+      },
+      [above, below] as const,
+    );
+  const isMobile = (page: import('@playwright/test').Page) => page.viewportSize()!.width < 768;
+
+  test('home: the same gap between all sections and a page-end gap before the footer', async ({
+    page,
+  }) => {
+    await page.goto(HOME);
+    await page.evaluate(() => document.fonts.ready);
+    const sectionGap = isMobile(page) ? 30 : 120;
+    const pageEndGap = isMobile(page) ? 48 : 120;
+    expect(await gapBetween(page, '.home-recipes .recipe-list', '.home-flour .home-sheet')).toBe(
+      sectionGap,
+    );
+    expect(await gapBetween(page, '.home-flour .home-sheet', '.home-lessons__heading')).toBe(
+      sectionGap,
+    );
+    expect(
+      await gapBetween(page, '.home-lessons__topic:last-child', '.home-about .home-sheet'),
+    ).toBe(sectionGap);
+    expect(await gapBetween(page, '.home-about .home-sheet', 'footer')).toBe(pageEndGap);
+  });
+
+  for (const [path, last] of [
+    ['starter/', '.starter-body > :last-child'],
+    ['datenschutz/', '.legal-page__sections > :last-child'],
+  ] as const) {
+    test(`/${path}: page-end gap before the footer`, async ({ page }) => {
+      await page.goto(`${basePath()}${path}`);
+      await page.evaluate(() => document.fonts.ready);
+      expect(await gapBetween(page, last, 'footer')).toBe(isMobile(page) ? 48 : 120);
+    });
+  }
+
+  test('recipe page: page-end gap; on the phone the fixed parts bar leaves the footer free', async ({
+    page,
+  }) => {
+    await page.goto(`${basePath()}rezepte/br-01-weizenbrot/`);
+    await page.evaluate(() => document.fonts.ready);
+    const end = await page.evaluate(() => {
+      const pdf = document.querySelector('.recipe-pdf')!;
+      return {
+        padding: getComputedStyle(pdf).paddingBottom,
+        gapToFooter: Math.round(
+          document.querySelector('footer')!.getBoundingClientRect().top -
+            pdf.getBoundingClientRect().bottom,
+        ),
+      };
+    });
+    expect(end).toEqual({ padding: isMobile(page) ? '48px' : '120px', gapToFooter: 0 });
+    if (!isMobile(page)) return;
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const footer = (await page.locator('footer').boundingBox())!;
+    const bar = (await page.locator('.parts-bar').boundingBox())!;
+    expect(footer.y + footer.height).toBeLessThanOrEqual(bar.y + 1);
+  });
+});

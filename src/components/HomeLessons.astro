@@ -38,7 +38,7 @@ const { topics } = Astro.props;
 
 <style>
   .home-lessons {
-    padding-bottom: var(--space-xl);
+    padding-bottom: var(--section-gap);
   }
 
   .home-lessons :global(.home-lessons__heading) {
@@ -79,8 +79,10 @@ const { topics } = Astro.props;
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    /* --section-gap above (the Mehl sheet ends flush) and none below: the
+     * next section ("Über pH4") brings its own (design round M-06). */
     .home-lessons {
-      padding: 34px 0 36px;
+      padding: var(--section-gap) 0 0;
     }
 
     /* Clear gap before the first topic, so the 34px section heading and

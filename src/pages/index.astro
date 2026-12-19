@@ -242,7 +242,7 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
 
   /* Starter (desktop). */
   .home-starter {
-    padding-bottom: var(--space-2xl);
+    padding-bottom: var(--section-gap);
   }
 
   .home-starter__code-row {
@@ -289,10 +289,10 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     margin-top: 28px;
   }
 
-  /* Round 12, block 76: the Mehl sheet, the usual 120px to the FAQ. Inside
+  /* Round 12, block 76: the Mehl sheet, the usual gap to the FAQ. Inside
    * it the two folding sections, split by a 2px ink rule. */
   .home-flour {
-    padding-bottom: var(--space-2xl);
+    padding-bottom: var(--section-gap);
   }
 
   .home-flour :global(.home-fold) {
@@ -310,7 +310,7 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
    * grid of the recipe page (8/12 + 4/12, gap 56px). Round 12, block 69: all
    * of it on its own sheet (HomeSheet). */
   .home-about {
-    padding-bottom: var(--space-2xl);
+    padding-bottom: var(--page-end-gap);
   }
 
   .home-about :global(.home-about__sheet) {
@@ -354,7 +354,7 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
 
   /* Section heads. */
   .home-recipes {
-    padding-bottom: var(--space-2xl);
+    padding-bottom: var(--section-gap);
   }
 
   .home-section-head {
@@ -398,7 +398,7 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     /* Starter: heading and sentence first, then jar, stage rows and the
      * button (the jar's text column dissolves into its grid). */
     .home-starter {
-      padding: 30px 0 0;
+      padding: var(--section-gap) 0 0;
     }
 
     .home-starter__full :global(.home-starter__jar) {
@@ -427,10 +427,10 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
       margin: 0;
     }
 
-    /* Round 12, block 71: 30px before "Mehle" too, the gap every other
-     * home section has on phones. */
+    /* Round 12, block 71: the same gap before "Mehle" too, the one every
+     * other home section has on phones (--section-gap, 30px). */
     .home-recipes {
-      padding: 30px 0;
+      padding: var(--section-gap) 0;
     }
 
     .home-section-head {
@@ -447,7 +447,7 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
       font-size: 10px;
     }
 
-    /* The FAQ brings its own 34px on top. */
+    /* The FAQ brings its own --section-gap on top. */
     .home-flour {
       padding-bottom: 0;
     }
@@ -459,7 +459,7 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
 
     /* "Über pH4": heading, then Valentin's photo above the text. */
     .home-about {
-      padding-top: 30px;
+      padding-top: var(--section-gap);
     }
 
     .home-about :global(.home-about__sheet) {
