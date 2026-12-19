@@ -894,3 +894,250 @@ ideasTest.describe('I-11 Zählwerk in der Stückliste', () => {
     });
   });
 });
+
+ideasTest.describe('I-12 Die Stückliste liest mit', () => {
+  ideasTest.beforeEach(() => ideasTest.skip(!isBuilt(12, 'a'), 'I-12 a is not built yet'));
+
+  const bar = (page: Page) => page.locator('[data-parts-bar]');
+  /** What the eye reads at the right of the bar (without the arrow). */
+  const barLine = (page: Page) =>
+    bar(page).evaluate((element) => {
+      const visible = (selector: string) =>
+        [...element.querySelectorAll<HTMLElement>(selector)]
+          .filter((part) => part.getBoundingClientRect().width > 1)
+          .map((part) => part.textContent ?? '');
+      const line = visible('.parts-follow__text:not(.parts-follow__text--leaving)');
+      const today = visible('[data-parts-factor], [data-parts-count]');
+      // Mono labels are shown in lower case (text-transform of the bar).
+      return [...today, ...line].join('  ').replace(/\s+/g, ' ').trim().toLowerCase();
+    });
+  /** Brings a step of the visible plan to the middle of the window. */
+  async function readStep(page: Page, number: string) {
+    await page.evaluate((wanted) => {
+      const row = [
+        ...document.querySelectorAll<HTMLElement>(
+          '.work-plan__table:not([hidden]) .work-plan__row',
+        ),
+      ].find((candidate) => candidate.querySelector('.work-plan__number')?.textContent === wanted)!;
+      const box = row.getBoundingClientRect();
+      window.scrollTo(0, window.scrollY + box.top + box.height / 2 - window.innerHeight / 2);
+    }, number);
+    await afterFrames(page, 4);
+    await settleAnimations(page);
+  }
+
+  ideasTest('off by default: the bar keeps its text', async ({ page }, testInfo) => {
+    ideasTest.skip(!isMobile(testInfo.project.name), 'the bar is a phone element');
+    await openPage(page, recipeUrl(WHEAT));
+    await readStep(page, '040');
+    await expect(bar(page)).not.toHaveAttribute('data-follow');
+    expect(await barLine(page)).toBe('5 zutaten');
+    await expect(page.locator('.parts-follow')).toBeHidden();
+  });
+
+  ideasTest(
+    'a: the bar names the ingredient of the step being read',
+    async ({ page }, testInfo) => {
+      ideasTest.skip(!isMobile(testInfo.project.name), 'the bar is a phone element');
+      await openPage(page, recipeUrl(WHEAT, '?idee=12a'));
+      const height = (await bar(page).boundingBox())!.height;
+      // At the top of the page no step is read: today's text.
+      expect(await barLine(page)).toBe('5 zutaten');
+      await readStep(page, '040');
+      expect(await barLine(page)).toBe('04 120 g starter');
+      await readStep(page, '030');
+      expect(await barLine(page)).toBe('01–03 3 zutaten');
+      await readStep(page, '050');
+      expect(await barLine(page)).toBe('05 11 g salz');
+      // A step that adds nothing: today's text again.
+      await readStep(page, '060');
+      expect(await barLine(page)).toBe('5 zutaten');
+      // The bar keeps its height, the line is no blue, and the button keeps its name.
+      await readStep(page, '040');
+      expect((await bar(page).boundingBox())!.height).toBe(height);
+      expect(
+        await bar(page)
+          .locator('.parts-follow__text')
+          .evaluate((element) => getComputedStyle(element).color),
+      ).not.toBe(ACCENT);
+      await expect(bar(page)).toHaveAccessibleName(/Stückliste\s+5 zutaten/);
+      await expect(bar(page).locator('[aria-live]')).toHaveCount(0);
+      // The sheet still opens from the bar.
+      await bar(page).click();
+      await expect(page.locator('[data-parts-sheet-dialog]')).toBeVisible();
+    },
+  );
+
+  ideasTest('a: the line carries the chosen amount and flour', async ({ page }, testInfo) => {
+    ideasTest.skip(!isMobile(testInfo.project.name), 'the bar is a phone element');
+    await openPage(page, recipeUrl(WHEAT, '?idee=12a&menge=2'));
+    expect(await barLine(page)).toBe('2× 5 zutaten');
+    await readStep(page, '040');
+    expect(await barLine(page)).toBe('04 240 g starter');
+    // Weißbrot has one flour: the rows move up by one.
+    await openPage(page, recipeUrl(WHEAT, '?idee=12a&variante=mild'));
+    await readStep(page, '030');
+    expect(await barLine(page)).toBe('01–02 2 zutaten');
+    await readStep(page, '040');
+    expect(await barLine(page)).toBe('03 120 g starter');
+    // "An einem Tag" numbers its steps differently.
+    await openPage(page, recipeUrl(WHEAT, '?idee=12a&plan=tag'));
+    await readStep(page, '030');
+    expect(await barLine(page)).toBe('04 120 g starter');
+  });
+
+  ideasTest(
+    'a: rows that do not follow each other are listed (Ciabatta)',
+    async ({ page }, testInfo) => {
+      ideasTest.skip(!isMobile(testInfo.project.name), 'the bar is a phone element');
+      await openPage(page, recipeUrl('br-07-ciabatta', '?idee=12a'));
+      await readStep(page, '050');
+      expect(await barLine(page)).toBe('03, 05 2 zutaten');
+      await readStep(page, '030');
+      expect(await barLine(page)).toBe('01–02 2 zutaten');
+    },
+  );
+
+  ideasTest('a: a recipe without an entry behaves as today', async ({ page }, testInfo) => {
+    ideasTest.skip(!isMobile(testInfo.project.name), 'the bar is a phone element');
+    await openPage(page, recipeUrl('br-02-vollkornbrot', '?idee=12a'));
+    await expect(page.locator('[data-parts-follow]')).toHaveCount(0);
+    await readStep(page, '040');
+    await expect(bar(page)).not.toHaveAttribute('data-follow');
+    await expect(bar(page).locator('[data-parts-count]')).toBeVisible();
+  });
+
+  ideasTest(
+    'a: the line changes in 0.35 s, at once under reduced motion',
+    async ({ page }, testInfo) => {
+      ideasTest.skip(!isMobile(testInfo.project.name), 'the bar is a phone element');
+      await openPage(page, recipeUrl(WHEAT, '?idee=12a'));
+      // Records every state of the line from now on.
+      await page.evaluate(() => {
+        const line = document.querySelector('[data-parts-follow-line]')!;
+        const seen: { texts: number; durations: number[] }[] = [];
+        (window as unknown as { followSeen: typeof seen }).followSeen = seen;
+        new MutationObserver(() =>
+          seen.push({
+            texts: line.querySelectorAll('.parts-follow__text').length,
+            durations: line
+              .getAnimations({ subtree: true })
+              .map((animation) => Number(animation.effect?.getTiming().duration)),
+          }),
+        ).observe(line, { childList: true });
+      });
+      await readStep(page, '040');
+      const seen = await page.evaluate(
+        () =>
+          (window as unknown as { followSeen: { texts: number; durations: number[] }[] })
+            .followSeen,
+      );
+      if (isReduced(testInfo.project.name)) {
+        expect(seen.every((state) => state.texts === 1 && state.durations.length === 0)).toBe(true);
+      } else {
+        // Old and new line together, both moving for 350 ms; then only the new one.
+        expect(seen.some((state) => state.texts === 2)).toBe(true);
+        expect(seen.flatMap((state) => state.durations).every((ms) => ms === 350)).toBe(true);
+        expect(seen.flatMap((state) => state.durations).length).toBeGreaterThan(0);
+      }
+      await expect(bar(page).locator('.parts-follow__text')).toHaveCount(1);
+      expect(await barLine(page)).toBe('04 120 g starter');
+    },
+  );
+
+  ideasTest.describe('b', () => {
+    ideasTest.beforeEach(() => ideasTest.skip(!isBuilt(12, 'b'), 'I-12 b is not built yet'));
+
+    const marks = (page: Page) =>
+      page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('[data-follow-mark]')]
+          .filter((row) => row.getClientRects().length > 0)
+          .map((row) =>
+            (row.querySelector('.work-plan__number, .parts-list__pos')?.textContent ?? '').trim(),
+          ),
+      );
+    const rowSizes = (page: Page) =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('.work-plan__row, .parts-list__table tr')].map((row) => {
+          const box = row.getBoundingClientRect();
+          return [Math.round(box.width * 100) / 100, Math.round(box.height * 100) / 100];
+        }),
+      );
+    const stepText = (page: Page, index: number) =>
+      page.locator('.work-plan__table:not([hidden]) .work-plan__row .work-plan__text').nth(index);
+    const partRow = (page: Page, index: number) =>
+      page
+        .locator(
+          '.parts-list:not(.parts-sheet .parts-list) .parts-list__table:not([hidden]) tbody tr',
+        )
+        .nth(index);
+
+    ideasTest(
+      'b: a step and its rows mark each other on the laptop',
+      async ({ page }, testInfo) => {
+        ideasTest.skip(isMobile(testInfo.project.name), 'laptop only');
+        await openPage(page, recipeUrl(WHEAT));
+        const plain = await rowSizes(page);
+        await openPage(page, recipeUrl(WHEAT, '?idee=12b'));
+        expect(await rowSizes(page)).toEqual(plain);
+        expect(await marks(page)).toEqual([]);
+
+        // Step 030 (flour and water): rows 01 to 03.
+        await stepText(page, 2).hover();
+        expect(await marks(page)).toEqual(['01', '02', '03', '030']);
+        await settleAnimations(page);
+        expect(await rowSizes(page)).toEqual(plain);
+        const look = await page.evaluate(() => {
+          const number = document.querySelector<HTMLElement>(
+            '.work-plan__table:not([hidden]) [data-follow-mark] .work-plan__number',
+          )!;
+          const pos = document.querySelector<HTMLElement>(
+            '.parts-list__table:not([hidden]) [data-follow-mark] .parts-list__pos',
+          )!;
+          const line = getComputedStyle(number, '::after');
+          return {
+            numberColour: getComputedStyle(number).color,
+            numberGround: getComputedStyle(number, '::before').backgroundColor,
+            line: [line.width, line.backgroundColor],
+            posColour: getComputedStyle(pos).color,
+            posGround: getComputedStyle(pos, '::before').backgroundColor,
+            posLine: getComputedStyle(pos).boxShadow,
+          };
+        });
+        // 2px ink at the row, the number in paper on ink. No blue.
+        expect(look.numberGround).toBe('rgb(17, 17, 17)');
+        expect(look.line).toEqual(['2px', 'rgb(17, 17, 17)']);
+        expect(look.posGround).toBe('rgb(17, 17, 17)');
+        expect(look.posLine).toBe('rgb(17, 17, 17) 2px 0px 0px 0px inset');
+        expect(look.numberColour).toBe(look.posColour);
+        expect(look.numberColour).not.toBe('rgb(17, 17, 17)');
+
+        // A step that adds nothing marks nothing.
+        await stepText(page, 0).hover();
+        expect(await marks(page)).toEqual([]);
+        // The other way round: the starter row marks step 040.
+        await partRow(page, 3).hover();
+        expect(await marks(page)).toEqual(['04', '040']);
+        // Leaving the recipe takes the marks away.
+        await page.mouse.move(2, 2);
+        expect(await marks(page)).toEqual([]);
+      },
+    );
+
+    ideasTest('b: version a alone marks nothing on the laptop', async ({ page }, testInfo) => {
+      ideasTest.skip(isMobile(testInfo.project.name), 'laptop only');
+      await openPage(page, recipeUrl(WHEAT, '?idee=12a'));
+      await stepText(page, 2).hover();
+      expect(await marks(page)).toEqual([]);
+      await expect(page.locator('[data-recipe]')).not.toHaveAttribute('data-follow-marks');
+    });
+
+    ideasTest('b: the phone keeps the bar line and gets no marks', async ({ page }, testInfo) => {
+      ideasTest.skip(!isMobile(testInfo.project.name), 'phone only');
+      await openPage(page, recipeUrl(WHEAT, '?idee=12b'));
+      await readStep(page, '040');
+      expect(await barLine(page)).toBe('04 120 g starter');
+      await expect(page.locator('[data-recipe]')).not.toHaveAttribute('data-follow-marks');
+    });
+  });
+});

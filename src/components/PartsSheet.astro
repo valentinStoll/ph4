@@ -13,6 +13,8 @@
 import { DEFAULT_YIELD_LABEL, formatIngredientCount, formatYield } from '../lib/scaling';
 import type { RecipeVariant } from '../lib/recipes';
 import PartsList from './PartsList.astro';
+import { IDEAS_ENABLED } from '../lib/ideas';
+import PartsFollowLine from '../ideas/i12-parts-follow/PartsFollowLine.astro';
 
 interface Props {
   variants: RecipeVariant[];
@@ -38,6 +40,7 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
   <span class="parts-bar__count">
     <span data-parts-factor hidden></span>
     <span data-parts-count>{formatIngredientCount(initialCount ?? 0)}</span>
+    {IDEAS_ENABLED && <PartsFollowLine />}
     <span aria-hidden="true"> ↑</span>
   </span>
 </button>

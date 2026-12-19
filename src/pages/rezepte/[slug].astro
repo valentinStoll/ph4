@@ -47,6 +47,7 @@ import TimeBand from '../../ideas/i08-time-band/TimeBand.astro';
 import FromNow from '../../ideas/i08-time-band/FromNow.astro';
 import Counter from '../../ideas/i11-counter/Counter.astro';
 import ScheduleDraws from '../../ideas/i09-schedule-draws/ScheduleDraws.astro';
+import PartsFollow from '../../ideas/i12-parts-follow/PartsFollow.astro';
 
 export const getStaticPaths = (async () => {
   const recipes = await getVisibleRecipes();
@@ -365,6 +366,7 @@ const pdfLinkData = {
       />
     )}
     {IDEAS_ENABLED && <Counter />}
+    {IDEAS_ENABLED && <PartsFollow recipe={recipe} />}
   </div>
 </BaseLayout>
 
