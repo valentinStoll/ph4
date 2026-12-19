@@ -111,7 +111,7 @@ export const IDEAS_A: IdeaEntry[] = [
     area: 'A',
     tryPath: '/404/',
     versions: [
-      { id: 'a', label: 'gestrichelter Umriss, dazu „soll“ und „ist“', built: false },
+      { id: 'a', label: 'gestrichelter Umriss, dazu „soll“ und „ist“', built: true },
       { id: 'b', label: 'dazu die Fragen mit dem Etikett „ging schief“ als Liste', built: false },
     ],
   },

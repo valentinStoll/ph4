@@ -10,6 +10,9 @@ import Button from '../components/Button.astro';
 import OvenSpringLoaf from '../components/OvenSpringLoaf.astro';
 import { SITE_NOTES } from '../content/site';
 import { withBase } from '../lib/url';
+import FailedQuestions from '../ideas/i07-target-actual/FailedQuestions.astro';
+import TargetLoaf from '../ideas/i07-target-actual/TargetLoaf.astro';
+import { IDEAS_ENABLED } from '../lib/ideas';
 ---
 
 <BaseLayout title="Seite nicht gefunden" description="Diese Seite gibt es nicht." noindex>
@@ -23,8 +26,10 @@ import { withBase } from '../lib/url';
       <Button href={withBase('/#rezepte')} touchTarget>
         {SITE_NOTES.notFound.button}
       </Button>
+      {IDEAS_ENABLED && <FailedQuestions />}
     </section>
     <OvenSpringLoaf decorative class="not-found__loaf" />
+    {IDEAS_ENABLED && <TargetLoaf />}
   </div>
 </BaseLayout>
 

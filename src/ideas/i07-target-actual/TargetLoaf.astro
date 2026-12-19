@@ -1,0 +1,115 @@
+---
+/**
+ * I-07 "Soll und Ist" (docs/ideen/17-auswahl.md): over the flat loaf of the
+ * 404 page the outline of the risen loaf stands dashed. Dashed means "later"
+ * (src/ideas/drawing.css). No blue, no note, no measure. No JS.
+ *
+ * The path is the silhouette of the last frame of the loaf sprite
+ * (OvenSpringLoaf: 900×581), traced once by hand from the columns of the
+ * image; the sprite itself is not touched. The overlay has the box of the
+ * unsquashed loaf and shares its base with the flat loaf (scaleY 0.45 from
+ * the bottom of the box), hence the shift of the path.
+ *
+ * Phones: the page pulls the squashed loaf up into the empty top of its box;
+ * with the outline that room is needed, so the pull is taken back (the button
+ * stays on the first screen). Phone landscape: no outline (no room).
+ */
+import '../drawing.css';
+
+/** Silhouette of the risen loaf in sprite pixels (frame 900×581). */
+const RISEN_LOAF =
+  'M32 363Q5 293 32 222Q59 150 77 134Q94 118 112 107Q130 95 148 86Q165 76 183 69Q201 62 219 57Q237 51 255 47Q272 43 290 41Q308 39 326 37Q343 34 361 33Q379 31 397 31Q414 31 432 31Q450 30 468 30Q486 30 504 31Q521 32 539 33Q557 34 575 36Q592 37 610 40Q628 43 646 48Q664 52 682 59Q699 66 717 73Q735 80 753 87Q770 93 788 105Q806 116 824 133Q841 149 868 222Q895 295 868 364Q841 433 824 449Q806 465 788 476Q770 487 753 496Q735 505 717 513Q699 520 682 525Q664 529 646 534Q628 538 610 541Q592 543 575 545Q557 547 539 549Q521 550 504 551Q486 551 468 551Q450 551 432 551Q414 551 397 550Q379 548 361 548Q343 547 326 546Q308 544 290 541Q272 537 255 534Q237 530 219 525Q201 520 183 513Q165 506 148 496Q130 485 112 476Q94 466 77 449Q59 432 32 363Z';
+/** The silhouette ends 30px above the frame bottom; the flat loaf keeps 45 % of that. */
+const BASE_SHIFT = 30 * (1 - 0.45);
+---
+
+<div class="target-loaf" aria-hidden="true" data-target-loaf>
+  <svg class="drawing" viewBox="0 0 900 581" focusable="false">
+    <path class="drawing__hidden" d={RISEN_LOAF} transform={`translate(0 ${BASE_SHIFT})`}></path>
+  </svg>
+  {/* TODO(valentin): both words are placeholders. */}
+  <span class="target-loaf__word target-loaf__word--target">soll</span>
+  <span class="target-loaf__word target-loaf__word--actual">ist</span>
+</div>
+
+<style is:global>
+  .target-loaf {
+    display: none;
+  }
+
+  /* Same box as the loaf of the page (src/pages/404.astro). */
+  html[data-idee-7] .target-loaf {
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: var(--space-l);
+    width: min(40%, 520px);
+    aspect-ratio: 900 / 581;
+    pointer-events: none;
+  }
+
+  .target-loaf .drawing {
+    width: 100%;
+    height: 100%;
+  }
+
+  .target-loaf__word {
+    position: absolute;
+    right: 100%;
+    margin-right: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1;
+    color: var(--ink);
+    transform: translateY(-50%);
+  }
+
+  /* At the height of each crown: the dashed one and the flat one. */
+  .target-loaf__word--target {
+    top: 8%;
+  }
+
+  .target-loaf__word--actual {
+    top: 59%;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    /* The loaf fills the text column there. */
+    html[data-idee-7] .target-loaf {
+      right: var(--page-margin);
+      left: var(--page-margin);
+      width: auto;
+    }
+
+    html[data-idee-7] .not-found .oven-spring-loaf.not-found__loaf {
+      margin-top: var(--space-m);
+    }
+
+    /* No room beside the full-width loaf: the words stand on its centre,
+     * each just above its crown. */
+    .target-loaf__word {
+      right: auto;
+      left: 50%;
+      margin: 0;
+      transform: translate(-50%, -50%);
+    }
+
+    .target-loaf__word--target {
+      top: 3%;
+    }
+
+    .target-loaf__word--actual {
+      top: 55%;
+    }
+  }
+
+  @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
+    html[data-idee-7] .target-loaf {
+      display: none;
+    }
+
+    html[data-idee-7] .not-found .oven-spring-loaf.not-found__loaf {
+      margin: 0;
+    }
+  }
+</style>

@@ -929,3 +929,120 @@ ideasTest.describe('I-04 Explosionszeichnung des Laibs', () => {
     },
   );
 });
+
+ideasTest.describe('I-07 Soll und Ist (404)', () => {
+  const NOT_FOUND = `${HOME}404.html`;
+  const OUTLINE = '.target-loaf';
+  const LOAF = '.not-found__loaf';
+
+  async function openNotFound(page: Page, query: string) {
+    await page.goto(`${NOT_FOUND}${query}`);
+    await page.evaluate(() => document.fonts.ready);
+  }
+
+  ideasTest('off by default: no outline, no list', async ({ page }) => {
+    ideasTest.skip(!isBuilt(7, 'a'), 'not built yet');
+    await openNotFound(page, '');
+    await expect(page.locator(OUTLINE)).toBeHidden();
+    await expect(page.locator('.failed-questions')).toBeHidden();
+  });
+
+  ideasTest('a: dashed outline of the risen loaf over the flat one', async ({ page }, testInfo) => {
+    ideasTest.skip(!isBuilt(7, 'a'), 'not built yet');
+    await openNotFound(page, '?idee=7a');
+    const outline = page.locator(OUTLINE);
+    await expect(outline).toBeVisible();
+    await expect(page.locator('.failed-questions')).toBeHidden();
+    await expect(outline).toHaveAttribute('aria-hidden', 'true');
+
+    // 1px ink, dashed, no fill, no blue.
+    const path = outline.locator('path');
+    await expect(path).toHaveCSS('stroke', 'rgb(17, 17, 17)');
+    await expect(path).toHaveCSS('stroke-width', '1px');
+    await expect(path).toHaveCSS('stroke-dasharray', '6px, 4px');
+    await expect(path).toHaveCSS('fill', 'none');
+    await expect(outline.locator('.target-loaf__word')).toHaveText(['soll', 'ist']);
+    await expect(outline.locator('.target-loaf__word').first()).toHaveCSS('font-size', '10px');
+
+    // As wide as the flat loaf, as high as the loaf of the home page (unsquashed
+    // frame 900:581), standing on the same base.
+    const box = (await outline.boundingBox())!;
+    const flat = (await page.locator(LOAF).boundingBox())!;
+    expect(Math.abs(box.width - flat.width)).toBeLessThanOrEqual(1);
+    expect(Math.abs(box.x - flat.x)).toBeLessThanOrEqual(1);
+    expect(box.height / box.width).toBeCloseTo(581 / 900, 2);
+    expect(Math.abs(box.y + box.height - (flat.y + flat.height))).toBeLessThanOrEqual(1);
+    expect(flat.height / box.height).toBeCloseTo(0.45, 1);
+
+    // The outline does not cover the text, and the button stays on the first screen.
+    const button = (await page.locator('.not-found__text a').first().boundingBox())!;
+    const viewport = page.viewportSize()!;
+    expect(button.y + button.height).toBeLessThanOrEqual(viewport.height);
+    if (isMobile(testInfo.project.name)) {
+      expect(box.y).toBeGreaterThanOrEqual(button.y + button.height);
+    } else {
+      // Right edge of the title's text (the heading box is wider than its lines).
+      const titleRight = await page.locator('.not-found__title').evaluate((title) => {
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        return range.getBoundingClientRect().right;
+      });
+      expect(box.x).toBeGreaterThan(titleRight);
+    }
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+  });
+
+  ideasTest('b: the "ging schief" questions lead home and open their answer', async ({ page }) => {
+    ideasTest.skip(!isBuilt(7, 'b'), 'not built yet');
+    await openNotFound(page, '?idee=7b');
+    await expect(page.locator(OUTLINE)).toBeVisible();
+    const list = page.locator('.failed-questions');
+    await expect(list).toBeVisible();
+    await expect(list.locator('.failed-questions__title')).toHaveText('ging schief');
+    const links = list.locator('a');
+    await expect(links).toHaveText([
+      'Da steht Flüssigkeit auf meinem Starter. Ist der kaputt?',
+      'Der Teig klebt am Gärkorb fest.',
+      'Welcher Fehler ist mir am häufigsten passiert?',
+      'Mein Brot geht im Ofen kaum auf.',
+      'Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht.',
+      'Der Schnitt saß zu weit an der Seite.',
+    ]);
+    const colours = await list
+      .locator('*')
+      .evaluateAll((all) => [...new Set(all.map((element) => getComputedStyle(element).color))]);
+    expect(colours).toEqual(['rgb(17, 17, 17)']);
+    // The list keeps clear of the loaf.
+    const listBox = (await list.boundingBox())!;
+    const loafBox = (await page.locator(OUTLINE).boundingBox())!;
+    const apart =
+      listBox.x + listBox.width <= loafBox.x || listBox.y + listBox.height <= loafBox.y + 1;
+    expect(apart).toBe(true);
+
+    const results = await new AxeBuilder({ page })
+      .include('.not-found')
+      .withTags(AA_TAGS)
+      .analyze();
+    expect(results.violations).toEqual([]);
+
+    await links.nth(1).click();
+    await page.waitForURL((url) => url.pathname === HOME && url.searchParams.has('frage'));
+    const opened = page.locator('.home-lessons .faq-item[open]');
+    await expect(opened).toHaveCount(1);
+    await expect(opened.locator('.faq-item__question')).toHaveText(
+      'Der Teig klebt am Gärkorb fest.',
+    );
+    await waitForScrollEnd(page);
+    await expect(opened.locator('.faq-item__summary')).toBeInViewport();
+  });
+
+  ideasTest('b: without the idea a ?frage= link opens nothing', async ({ page }) => {
+    ideasTest.skip(!isBuilt(7, 'b'), 'not built yet');
+    await page.goto(`${HOME}?frage=3`);
+    await expect(page.locator('.home-lessons')).toBeAttached();
+    await expect(page.locator('.home-lessons .faq-item[open]')).toHaveCount(0);
+  });
+});

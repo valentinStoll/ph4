@@ -1,0 +1,27 @@
+---
+/**
+ * I-07 b, home page side: a link from the 404 page carries `?frage=<n>`, the
+ * place of a question in "Was ich gelernt habe". The script opens that answer
+ * and brings it into view. Renders no markup.
+ */
+---
+
+<script>
+  import { onEachPageLoad } from '../../lib/pageInit';
+
+  onEachPageLoad('.home-lessons', (lessons) => {
+    if (!document.documentElement.hasAttribute('data-idee-7')) return;
+    const place = new URLSearchParams(location.search).get('frage');
+    if (place === null || !/^\d+$/.test(place)) return;
+    const item = lessons.querySelectorAll<HTMLDetailsElement>('.faq-item')[Number(place)];
+    if (!item) return;
+    item.open = true;
+    item.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
+</script>
+
+<style is:global>
+  html[data-idee-7] .home-lessons .faq-item {
+    scroll-margin-top: var(--space-xl);
+  }
+</style>
