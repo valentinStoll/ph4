@@ -785,3 +785,56 @@ test.describe('M-11 sheet heads', () => {
     expect(heads.about).toEqual(heads.flour);
   });
 });
+
+// ---------- M-13: smallest mono type 10px ----------
+
+test.describe('M-13 mono minimum', () => {
+  test('menu toggle and schedule legend are 10px', async ({ page }) => {
+    await page.goto(`${basePath()}rezepte/br-01-weizenbrot/`);
+    await page.evaluate(() => document.fonts.ready);
+    const sizeOf = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((element) => getComputedStyle(element).fontSize);
+    expect(await sizeOf('.morph-nav__toggle')).toBe('10px');
+    expect(await sizeOf('.schedule__legend')).toBe('10px');
+  });
+
+  test('no visible mono text below 10px except the title block labels (F-37)', async ({ page }) => {
+    await page.goto(`${basePath()}rezepte/br-01-weizenbrot/`);
+    await page.evaluate(() => document.fonts.ready);
+    const small = await page.evaluate(() => {
+      const found = new Set<string>();
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const element = walker.currentNode.parentElement!;
+        if (!walker.currentNode.textContent?.trim()) continue;
+        const style = getComputedStyle(element);
+        const box = element.getBoundingClientRect();
+        if (box.width === 0 || style.visibility === 'hidden') continue;
+        if (!style.fontFamily.includes('Martian Mono')) continue;
+        if (parseFloat(style.fontSize) >= 10) continue;
+        if (element.closest('.title-block')) continue;
+        found.add(`${element.tagName.toLowerCase()}.${element.classList[0] ?? ''}`);
+      }
+      return [...found];
+    });
+    expect(small).toEqual([]);
+  });
+
+  test('phone: the pill stays one line and inside the screen; the legend does not grow', async ({
+    page,
+  }, testInfo) => {
+    test.skip(!testInfo.project.name.startsWith('mobile'), 'phone only');
+    await page.goto(`${basePath()}rezepte/br-01-weizenbrot/`);
+    await page.evaluate(() => document.fonts.ready);
+    const pill = (await page.locator('.morph-nav__frame').boundingBox())!;
+    expect(pill.height).toBeLessThanOrEqual(40);
+    expect(pill.x).toBeGreaterThanOrEqual(0);
+    expect(pill.x + pill.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+    // The legend had two lines at 9px (36px high) and keeps two.
+    const legend = page.locator('.schedule__legend').filter({ visible: true }).first();
+    expect((await legend.boundingBox())!.height).toBeLessThanOrEqual(40);
+  });
+});

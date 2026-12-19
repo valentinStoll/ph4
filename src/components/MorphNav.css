@@ -147,8 +147,9 @@
     font-size: 18px;
   }
 
+  /* Mono minimum for controls: 10px, as on desktop (design round M-13). */
   .morph-nav__toggle {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .morph-nav__panel {
