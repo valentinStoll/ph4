@@ -268,6 +268,7 @@ test.describe('equipment drawings', () => {
       'Gärkorb oval',
       'Ikea VARDAGEN Topf',
       'Le Creuset ovaler Bräter',
+      'Städter Brotbackform mit Deckel',
       'Starterglas',
       'Klinge',
       'Knetmaschine',
@@ -276,7 +277,16 @@ test.describe('equipment drawings', () => {
       await sheet
         .locator('svg')
         .evaluateAll((all) => all.map((svg) => svg.getAttribute('data-equipment'))),
-    ).toEqual(['basket-round', 'basket-oval', 'pot', 'roaster', 'starter-jar', 'blade', 'mixer']);
+    ).toEqual([
+      'basket-round',
+      'basket-oval',
+      'pot',
+      'roaster',
+      'loaf-tin',
+      'starter-jar',
+      'blade',
+      'mixer',
+    ]);
     // Only Valentin's numbers stand at the dimension lines.
     expect(
       await sheet
@@ -289,6 +299,7 @@ test.describe('equipment drawings', () => {
       ['25 cm', '15 cm'],
       ['ø 22 cm', '11 cm'],
       ['29 cm'],
+      ['21,5 cm', '11 cm'],
       [],
       [],
       [],
@@ -298,6 +309,7 @@ test.describe('equipment drawings', () => {
       '8 cm hoch',
       'gusseisen, 3 l',
       'gusseisen, 4,7 l',
+      'edelstahl, 12 cm breit, 2,36 l',
       '',
       '',
       '',
@@ -352,7 +364,7 @@ test.describe('equipment drawings', () => {
     } else {
       // Rows of pieces standing on one base line each.
       const rows = new Set(baseLines.map((line) => line.base));
-      expect(rows.size).toBe(Math.ceil(7 / (page.viewportSize()!.width >= 1100 ? 4 : 3)));
+      expect(rows.size).toBe(Math.ceil(8 / (page.viewportSize()!.width >= 1100 ? 4 : 3)));
     }
 
     const results = await new AxeBuilder({ page })

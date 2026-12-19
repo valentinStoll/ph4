@@ -205,6 +205,12 @@ const recipeSchema = z
       // lengthCm/widthCm are placeholders (TODO in the frontmatter): the page
       // shows "TODO(valentin): maße" instead of the numbers (B-110).
       sizePlaceholder: z.boolean().default(false),
+      // Valentin, 2026-12-19: height beside length and width; `sizeApprox`
+      // puts "ca." before the measures (a loaf), `sizeOf` names what was
+      // measured when it is not the bread itself (the tin of the toast).
+      heightCm: z.number().positive().optional(),
+      sizeApprox: z.boolean().default(false),
+      sizeOf: z.string().min(1).optional(),
       basket: z.string().min(1),
       // Yield label at 1x for the parts list header and the PDF; default "1 laib".
       yieldLabel: z.string().min(1).optional(),

@@ -124,8 +124,10 @@ test.describe('BR-01', () => {
       'eager',
     );
     await expect(page.locator('.page-hero source[type="image/avif"]')).toHaveCount(1);
-    // B-110: BR-01's sizes are placeholders, shown as TODO and not as numbers.
-    await expect(page.locator('[data-dimension-label]')).toHaveText('TODO(valentin): maße');
+    // Valentin, 2026-12-19: the loaf measures stand on every loaf bread's page.
+    await expect(page.locator('[data-dimension-label]')).toHaveText(
+      'ca. 25 × 20 cm, höhe ca. 10 cm',
+    );
     await expect(
       page.locator('.recipe-aside__crumb[data-variant="herzhaft"] img.detail-photo__img'),
     ).toHaveAttribute('loading', 'lazy');

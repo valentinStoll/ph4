@@ -7,6 +7,7 @@ export const EQUIPMENT_KINDS = [
   'starter-jar',
   'pot',
   'roaster',
+  'loaf-tin',
   'basket-round',
   'basket-oval',
   'blade',

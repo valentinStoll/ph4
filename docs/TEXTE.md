@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-19. Gesamt: **1442 Texte**, davon **415 fertig**, **1004 Entwurf**, **23 TODO(valentin)**.
+Stand: 2026-12-19. Gesamt: **1446 Texte**, davon **415 fertig**, **1018 Entwurf**, **13 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -107,7 +107,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-210 Texte: 122 fertig, 88 Entwurf, 0 TODO(valentin).
+214 Texte: 122 fertig, 92 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -318,9 +318,13 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 4 · Name · general.md › entries[23].equipment[3].name | Le Creuset ovaler Bräter | Entwurf |
 | Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 4 · Maß (Breite) · general.md › entries[23].equipment[3].width | 29 cm | Entwurf |
 | Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 4 · Zusatzzeile · general.md › entries[23].equipment[3].detail | gusseisen, 4,7 l | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 5 · Name · general.md › entries[23].equipment[4].name | Starterglas | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 6 · Name · general.md › entries[23].equipment[5].name | Klinge | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 7 · Name · general.md › entries[23].equipment[6].name | Knetmaschine | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 5 · Name · general.md › entries[23].equipment[4].name | Städter Brotbackform mit Deckel | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 5 · Maß (Breite) · general.md › entries[23].equipment[4].width | 21,5 cm | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 5 · Maß (Höhe) · general.md › entries[23].equipment[4].height | 11 cm | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 5 · Zusatzzeile · general.md › entries[23].equipment[4].detail | edelstahl, 12 cm breit, 2,36 l | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 6 · Name · general.md › entries[23].equipment[5].name | Starterglas | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 7 · Name · general.md › entries[23].equipment[6].name | Klinge | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 8 · Name · general.md › entries[23].equipment[7].name | Knetmaschine | Entwurf |
 
 ## Starter
 
@@ -376,7 +380,7 @@ Seite /starter/.
 
 Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
-140 Texte: 25 fertig, 113 Entwurf, 2 TODO(valentin).
+140 Texte: 25 fertig, 115 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -391,8 +395,8 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Hero · „Pain de Campagne“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · „Weißbrot“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Weizenbrot, Landbrot | fertig |
-| Hero · Maßlinie · br-01-weizenbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
+| Hero · Maßlinie · br-01-weizenbrot.md › loaf.lengthCm, loaf.widthCm | 25 × 20 cm | Entwurf |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 25 cm lang und 20 cm breit | Entwurf |
 | Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[0].label, flours | Pain de Campagne / T65 + T55 | Entwurf |
 | Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[1].label, flours | Weißbrot / 550 S-Fit | Entwurf |
 | Umschalter mehl · Option 3 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[2].label, flours | Landbrot / 550 S-Fit + 1050 | Entwurf |
@@ -525,7 +529,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 
 Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
-153 Texte: 28 fertig, 123 Entwurf, 2 TODO(valentin).
+153 Texte: 28 fertig, 125 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -541,8 +545,8 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Hero · „Dunkel mit Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · „Hell mit Weizen + Dinkel“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · „Hell mit Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · Maßlinie · br-02-vollkornbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
+| Hero · Maßlinie · br-02-vollkornbrot.md › loaf.lengthCm, loaf.widthCm | 25 × 20 cm | Entwurf |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 25 cm lang und 20 cm breit | Entwurf |
 | Umschalter mehl „basis“ · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.basis.options[0] | Hell / T65/T55/550 S-Fit | Entwurf |
 | Umschalter mehl „basis“ · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.basis.options[1] | Dunkel / 1050 | Entwurf |
 | Umschalter mehl „vollkorn“ · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.vollkorn.options[0] | Weizen / Weizenvollkorn | Entwurf |
@@ -687,7 +691,7 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
 Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 
-131 Texte: 20 fertig, 109 Entwurf, 2 TODO(valentin).
+131 Texte: 20 fertig, 111 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -700,8 +704,8 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-03-roggenmischbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-03-roggenmischbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · Maßlinie · br-03-roggenmischbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
+| Hero · Maßlinie · br-03-roggenmischbrot.md › loaf.lengthCm, loaf.widthCm | 25 × 20 cm | Entwurf |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 25 cm lang und 20 cm breit | Entwurf |
 | Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-03-roggenmischbrot.md › variants[0].label, flours | Mischbrot / T65/T55/550 S-Fit + Roggenvollkorn | Entwurf |
 | Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-03-roggenmischbrot.md › variants[1].label, flours | Bauernbrot / 1050 + Roggenvollkorn | Entwurf |
 | Mehl-Variante „Mischbrot“ · Hinweis unter dem Umschalter · br-03-roggenmischbrot.md › variants[0].note | Der Roggen bringt eine feine Säure und hält das Brot länger frisch. | Entwurf |
@@ -827,7 +831,7 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 
 Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 
-134 Texte: 19 fertig, 113 Entwurf, 2 TODO(valentin).
+134 Texte: 19 fertig, 115 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -840,8 +844,8 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-04-saatenbrot.md › plans.nacht.duration | ca. 25 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-04-saatenbrot.md › plans.tag.duration | ca. 13 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · Maßlinie · br-04-saatenbrot.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib, TODO(valentin): maße | TODO(valentin) |
+| Hero · Maßlinie · br-04-saatenbrot.md › loaf.lengthCm, loaf.widthCm | 25 × 20 cm | Entwurf |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 25 cm lang und 20 cm breit | Entwurf |
 | Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-04-saatenbrot.md › variants[0].label | Standard | Entwurf |
 | Umschalter plan · Option 1 · br-04-saatenbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, PlanToggle.astro) · br-04-saatenbrot.md › plans.nacht.choiceNote | meine empfehlung / für mehr aroma und bessere verträglichkeit | fertig |
@@ -970,7 +974,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 
 Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
-146 Texte: 24 fertig, 119 Entwurf, 3 TODO(valentin).
+146 Texte: 24 fertig, 122 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -985,8 +989,8 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast, Buttertoast | fertig |
 | Hero · „Dinkelvollkorn“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · „Weizenvollkorn“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · Maßlinie · br-05-sauerteig-toast.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast, TODO(valentin): maße | TODO(valentin) |
+| Hero · Maßlinie · br-05-sauerteig-toast.md › loaf.lengthCm, loaf.widthCm | 21,5 × 12 cm | Entwurf |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast etwa 21,5 cm lang und 12 cm breit | Entwurf |
 | Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[0].label, flours | Buttertoast / T65/T55/550 S-Fit | Entwurf |
 | Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[1].label, flours | Dinkelvollkorn / T65/T55/550 S-Fit + Dinkelvollkorn | Entwurf |
 | Umschalter mehl · Option 3 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[2].label, flours | Weizenvollkorn / T65/T55/550 S-Fit + Weizenvollkorn | Entwurf |
@@ -1025,7 +1029,7 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Stückliste „Weizenvollkorn“ · Pos. 07 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[6] | 15 g / Zucker | Entwurf |
 | Stückliste „Weizenvollkorn“ · Pos. 08 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[7] | 9 g / Salz | Entwurf |
 | Stückliste „Weizenvollkorn“ · Pos. 09 (Menge / Zutat) · br-05-sauerteig-toast.md › variants[2].ingredients[8] | 50 g / Butter, weich | Entwurf |
-| Stückliste · Fußzeile (Gärkorb/Form) · br-05-sauerteig-toast.md › loaf.basket | kastenform mit deckel, TODO(valentin): größe | TODO(valentin) |
+| Stückliste · Fußzeile (Gärkorb/Form) · br-05-sauerteig-toast.md › loaf.basket | kastenform 21,5 × 12 cm | Entwurf |
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-05-sauerteig-toast.md › plans.tag.label | An einem Tag | fertig |
 | Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-05-sauerteig-toast.md › plans.tag.duration | ca. 12 h | Entwurf |
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-05-sauerteig-toast.md › plans.nacht.label | Über Nacht | fertig |
@@ -1125,7 +1129,7 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
 Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 
-98 Texte: 18 fertig, 80 Entwurf, 0 TODO(valentin).
+98 Texte: 18 fertig, 78 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1138,8 +1142,8 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-06-focaccia.md › plans.tag.duration | ca. 10 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-06-focaccia.md › plans.nacht.duration | ca. 24 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · Maßlinie · br-06-focaccia.md › loaf.lengthCm, loaf.widthCm | 30 × 20 cm | Entwurf |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Focaccia etwa 30 cm lang und 20 cm breit | Entwurf |
+| Hero · Maßlinie · br-06-focaccia.md › loaf.sizePlaceholder | TODO(valentin): maße | TODO(valentin) |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Focaccia, TODO(valentin): maße | TODO(valentin) |
 | Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-06-focaccia.md › variants[0].label | Standard | Entwurf |
 | Umschalter plan · Option 1 · br-06-focaccia.md › plans.tag.label | An einem Tag | fertig |
 | Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, PlanToggle.astro) · br-06-focaccia.md › plans.tag.choiceNote | meine empfehlung / mild und frisch, mit wenig säure | fertig |
@@ -1358,7 +1362,7 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 
 Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 0,75×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind kurze Fassungen der Arbeitsgänge (pro Arbeitsgang die eigene PDF-Zeile „pdf“ im Rezept, nie abgeschnitten; alle Zutaten, Temperaturen und Handgriffe bleiben drin), dazu die Dauer. Unten ein Tipp in einer Zeile. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.
 
-178 Texte: 21 fertig, 153 Entwurf, 4 TODO(valentin).
+178 Texte: 21 fertig, 154 Entwurf, 3 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1485,7 +1489,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 06 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Zucker / 15 g | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 07 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Salz / 9 g | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 08 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Butter, weich / 50 g | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Buttertoast / 1 Toastbrot, kastenform mit deckel, TODO(valentin): größe / an einem tag, ca. 12 h | TODO(valentin) |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Buttertoast / 1 Toastbrot, kastenform 21,5 × 12 cm / an einem tag, ca. 12 h | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | morgens | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 3–6 hstarter füttern, etwas mehr ansetzen, bis verdoppelt | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 1 hkochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend) | Entwurf |

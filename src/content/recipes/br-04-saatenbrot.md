@@ -3,7 +3,7 @@ code: BR-04
 title: Saatenbrot
 subtitle: "Hanf und Leinsamen. Nussiges Aroma, saftige Krume und knusprige Leinsamen auf der Kruste."
 order: 4
-loaf: { lengthCm: 30, widthCm: 20, sizePlaceholder: true, basket: "gärkorb rund ø 22 cm" }  # TODO(valentin): echte Maße
+loaf: { lengthCm: 25, widthCm: 20, heightCm: 10, sizeApprox: true, basket: "gärkorb rund ø 22 cm" }  # Valentin, 2026-12-19: ca. 25 × 20 cm, Höhe ca. 10 cm
 # photos: TODO(valentin): loaf + crumb photo in src/assets/photos, then set published: true
 variants:
   - id: standard

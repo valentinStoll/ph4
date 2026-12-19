@@ -83,10 +83,10 @@ test('dimension lines: home label and cm from content, no height', async ({ page
   await expect(page.locator('[data-check-loaf] [data-dimension-label]')).toHaveText(
     'Länge × Breite',
   );
-  await expect(page.locator('[data-check-photo] [data-dimension-label]')).toHaveText('30 × 20 cm');
+  await expect(page.locator('[data-check-photo] [data-dimension-label]')).toHaveText('25 × 20 cm');
   await expect(
     page.locator('[data-check-photo] [data-dimension-line] .visually-hidden'),
-  ).toHaveText('Laib etwa 30 cm lang und 20 cm breit');
+  ).toHaveText('Laib etwa 25 cm lang und 20 cm breit');
   // Horizontal only: the line is wider than tall and spans the photo.
   const photo = await page.locator('[data-check-photo] img').boundingBox();
   const line = await page.locator('[data-check-photo] [data-dimension-line]').boundingBox();

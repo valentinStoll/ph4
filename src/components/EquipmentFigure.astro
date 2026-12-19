@@ -37,6 +37,7 @@ const SPANS: Partial<Record<EquipmentKind, { x: [number, number]; y?: [number, n
   'basket-oval': { x: [20, 120], y: [36, 96] },
   pot: { x: [26, 114], y: [52, 96] },
   roaster: { x: [12, 128] },
+  'loaf-tin': { x: [27, 113], y: [52, 96] },
 };
 
 const span = SPANS[kind];
@@ -48,6 +49,7 @@ const BARE: Record<EquipmentKind, [number, number, number]> = {
   'starter-jar': [40, 100, 10],
   pot: [10, 130, 40],
   roaster: [0, 140, 40],
+  'loaf-tin': [20, 120, 46],
   'basket-round': [20, 120, 52],
   'basket-oval': [14, 126, 30],
   blade: [54, 86, 2],
@@ -117,6 +119,15 @@ const middle = ([from, to]: [number, number]) => (from + to) / 2;
       <path class="drawing__edge" d="M13 70 H5 V76 H14 M127 70 H135 V76 H126" />
       <path class="drawing__edge" d="M10 64 V60 H130 V64 M22 60 Q70 44 118 60" />
       <path class="drawing__edge" d="M65 52 V46 H75 V52 M61 46 H79" />
+    </>
+  )}
+  {kind === 'loaf-tin' && (
+    <>
+      {/* Loaf tin with a sliding lid, from its long side: folded rim, lid with a grip edge. */}
+      <path class="drawing__edge" d="M29 58 L31 93 Q31 96 34 96 H106 Q109 96 109 93 L111 58 Z" />
+      <path class="drawing__edge" d="M27 58 V54 H113 V58 Z" />
+      <path class="drawing__edge" d="M113 54 V52 H107" />
+      <path class="drawing__thin" d="M30.5 64 H109.5" />
     </>
   )}
   {kind === 'basket-round' && (

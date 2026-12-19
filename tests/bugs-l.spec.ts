@@ -303,7 +303,11 @@ test.describe('B-110: placeholder sizes are shown as TODO, with the right noun',
         expect(spoken, slug).toContain('TODO(valentin): maße');
         expect(spoken, slug).not.toMatch(/\d/);
       } else {
-        expect(label?.trim(), slug).toMatch(/^\d+ × \d+ cm$/);
+        // Valentin's measures (2026-12-19): "ca. 25 × 20 cm, höhe ca. 10 cm",
+        // the toast names its tin: "form 21,5 × 12 cm, höhe 11 cm".
+        expect(label?.trim().replace(/\u00A0/g, ' '), slug).toMatch(
+          /^(form )?(ca\. )?[\d,]+ × [\d,]+ cm(, höhe (ca\. )?[\d,]+ cm)?$/,
+        );
       }
       expect(spoken.includes('Laib'), slug).toBe(loaf);
     }

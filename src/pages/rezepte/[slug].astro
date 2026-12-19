@@ -100,13 +100,28 @@ const width = formatNumber(recipe.loaf.widthCm);
 // tray bakes (toast, focaccia, ciabatta, baguette) are named by their title.
 const isLoaf = recipe.loaf.yieldLabel === undefined;
 const shapeNoun = isLoaf ? 'Laib' : recipe.title;
-// Placeholder sizes are never shown as numbers (B-110).
+// Placeholder sizes are never shown as numbers (B-110). Valentin's measures
+// (2026-12-19): "ca. 25 × 20 cm, höhe ca. 10 cm" for a loaf, the tin of the
+// toast without "ca." ("form 21,5 × 12 cm, höhe 11 cm").
+const approx = recipe.loaf.sizeApprox ? 'ca. ' : '';
+const height = recipe.loaf.heightCm && formatNumber(recipe.loaf.heightCm);
+const measuredNoun = recipe.loaf.sizeOf;
 const dimensionLabel = recipe.loaf.sizePlaceholder
   ? `${TODO_MARKER}: maße`
-  : `${length} × ${width} cm`;
+  : [
+      `${measuredNoun ? `${measuredNoun} ` : ''}${approx}${length} × ${width} cm`,
+      height && `höhe ${approx}${height} cm`,
+    ]
+      .filter(Boolean)
+      .join(', ');
+const spokenNoun = measuredNoun
+  ? measuredNoun.charAt(0).toUpperCase() + measuredNoun.slice(1)
+  : shapeNoun;
 const dimensionSrLabel = recipe.loaf.sizePlaceholder
   ? `${shapeNoun}, ${TODO_MARKER}: maße`
-  : `${shapeNoun} etwa ${length} cm lang und ${width} cm breit`;
+  : `${spokenNoun} ${approx ? 'etwa ' : ''}${length} cm lang, ${width} cm breit${
+      height ? ` und ${approx ? 'etwa ' : ''}${height} cm hoch` : ''
+    }`;
 const partsSheetMode = PARTS_LIST_MOBILE_MODE === 'sheet';
 // Without JS the links point at the default sheet (default plan, 1×);
 // src/lib/recipeControls.ts swaps them for the active plan × factor.

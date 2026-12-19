@@ -3,7 +3,7 @@ code: BR-06
 title: Focaccia
 subtitle: "Viel Wasser, gutes Olivenöl und Meersalz. Außen knusprig, innen luftig mit großen Poren."
 order: 6
-loaf: { lengthCm: 30, widthCm: 20, basket: "backform, ca. 30 × 20 cm", yieldLabel: "1 Focaccia", scaledYields: { 0.5: "mini Focaccia", 0.75: "kleines Focaccia", 1.5: "großes Focaccia", 2: "2 Focaccias" } }  # Form aus incoming/rezepte-sauerteig.md, TODO(valentin): prüfen
+loaf: { lengthCm: 30, widthCm: 20, sizePlaceholder: true, basket: "backform, ca. 30 × 20 cm", yieldLabel: "1 Focaccia", scaledYields: { 0.5: "mini Focaccia", 0.75: "kleines Focaccia", 1.5: "großes Focaccia", 2: "2 Focaccias" } }  # TODO(valentin): Form und Maße (Valentin, 2026-12-19: reiche ich nach); 30 × 20 from incoming/rezepte-sauerteig.md is not shown as a measure
 # photos: TODO(valentin): loaf + crumb photo in src/assets/photos, then set published: true
 variants:
   - id: standard

@@ -3,7 +3,7 @@ code: BR-02
 title: Vollkornbrot
 subtitle: "Saftige Krume und volles Getreidearoma. Ein Brot, das lange satt hält und tagelang frisch bleibt."
 order: 2
-loaf: { lengthCm: 28, widthCm: 19, sizePlaceholder: true, basket: "gärkorb rund ø 22 cm" }  # TODO(valentin): echte Maße
+loaf: { lengthCm: 25, widthCm: 20, heightCm: 10, sizeApprox: true, basket: "gärkorb rund ø 22 cm" }  # Valentin, 2026-12-19: ca. 25 × 20 cm, Höhe ca. 10 cm
 photos: { loaf: /photos/oval.jpg, crumb: /photos/vollkornbrot-krume.jpg }
 # Round 5: four amount sets from incoming/rezept-varianten.md on a two-row
 # toggle (Basis × Vollkorn). Names are working titles (labels), easy to rename.

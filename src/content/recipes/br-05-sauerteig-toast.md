@@ -4,7 +4,7 @@ title: Sauerteig-Toast
 overviewTitle: Toast
 subtitle: "Duftet schon im Ofen nach Butter. Goldbraun, fluffig und so, wie Toast eigentlich schmecken sollte."
 order: 5
-loaf: { lengthCm: 25, widthCm: 11, sizePlaceholder: true, basket: "kastenform mit deckel, TODO(valentin): größe", yieldLabel: "1 Toastbrot", scaledYields: { 0.5: "mini Toast", 0.75: "kleiner Toast", 1.5: "großer Toast", 2: "2 Toastbrote" } }  # TODO(valentin): echte Maße der Form (lengthCm/widthCm sind Platzhalter)
+loaf: { lengthCm: 21.5, widthCm: 12, heightCm: 11, sizeOf: form, basket: "kastenform 21,5 × 12 cm", yieldLabel: "1 Toastbrot", scaledYields: { 0.5: "mini Toast", 0.75: "kleiner Toast", 1.5: "großer Toast", 2: "2 Toastbrote" } }  # Valentin, 2026-12-19: the tin, 21,5 × 12 cm, Höhe 11 cm
 photos: { loaf: /photos/toast.jpg, crumb: /photos/toastscheibe.jpg }
 # Round 5: Buttertoast (was "Hell") · Dinkelvollkorn · Weizenvollkorn
 # (incoming/rezepte-sauerteig.md).

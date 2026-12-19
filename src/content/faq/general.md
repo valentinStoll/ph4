@@ -170,6 +170,7 @@ entries:
       - { kind: basket-oval, name: "Gärkorb oval", width: "25 cm", height: "15 cm", detail: "8 cm hoch" }
       - { kind: pot, name: "Ikea VARDAGEN Topf", width: "ø 22 cm", height: "11 cm", detail: "gusseisen, 3 l" }
       - { kind: roaster, name: "Le Creuset ovaler Bräter", width: "29 cm", detail: "gusseisen, 4,7 l" }
+      - { kind: loaf-tin, name: "Städter Brotbackform mit Deckel", width: "21,5 cm", height: "11 cm", detail: "edelstahl, 12\u00A0cm breit, 2,36\u00A0l" }
       - { kind: starter-jar, name: "Starterglas" }
       - { kind: blade, name: "Klinge" }
       - { kind: mixer, name: "Knetmaschine" }
