@@ -64,19 +64,32 @@ const groups: Group[] = variantGroups.filter((group) => group.options.length > 1
 
 /**
  * Phone (Valentin, 2026-12-19: "WEIZENVOLLKORN" was cut off in the toast's
- * toggle at 390): the names never wrap, so a group whose names do not fit a
- * 390px phone with the usual padding is set tighter there (see the styles).
- * Rough widths of the display face at the phone's 17px: 0.4615em per sign.
+ * toggle at 390; 2026-12-20: the Weizenbrot's was 1px too wide at 360): the
+ * names never wrap, so a group whose names do not fit a phone with the usual
+ * padding is set tighter there (see the styles), and only from the width at
+ * which it no longer fits: on every phone (does not fit 390px), below 390px
+ * (does not fit 375px) or below 375px (does not fit 360px).
+ * Rough widths of the display face at the phone's 17px: 0.4615em per sign
+ * (the styles shrink the names by it); the fit is judged with the widest
+ * names in use (0.48em per sign), so a group on the edge counts as too wide.
  */
-const NAME_SIGN_EM = 0.4615;
-const PHONE_SEGMENTS_WIDTH = 390 - 2 * 18 - 2 * 2;
+const NAME_SIGN_FIT_EM = 0.48;
 function nameSigns(group: Group): number {
   return group.options.reduce((sum, option) => sum + option.label.length, 0);
 }
-function isTightOnPhone(group: Group): boolean {
+/** Whether the names fit a phone of this width at 17px with the usual padding. */
+function fitsPhone(group: Group, phoneWidth: number): boolean {
   const count = group.options.length;
-  const names = nameSigns(group) * NAME_SIGN_EM * 17;
-  return names + count * 20 + (count - 1) * 2 > PHONE_SEGMENTS_WIDTH;
+  const segmentsWidth = phoneWidth - 2 * 18 - 2 * 2;
+  const names = nameSigns(group) * NAME_SIGN_FIT_EM * 17;
+  return names + count * 20 + (count - 1) * 2 <= segmentsWidth;
+}
+/** The modifier of a group that is set tighter on phones, if any. */
+function tightClass(group: Group): string | undefined {
+  if (!fitsPhone(group, 390)) return 'recipe-toggles__segments--tight';
+  if (!fitsPhone(group, 375)) return 'recipe-toggles__segments--tight-below-390';
+  if (!fitsPhone(group, 360)) return 'recipe-toggles__segments--tight-below-375';
+  return undefined;
 }
 ---
 
@@ -92,12 +105,9 @@ function isTightOnPhone(group: Group): boolean {
           {group.label}
         </span>
         <div
-          class:list={[
-            'recipe-toggles__segments',
-            isTightOnPhone(group) && 'recipe-toggles__segments--tight',
-          ]}
+          class:list={['recipe-toggles__segments', tightClass(group)]}
           style={
-            isTightOnPhone(group)
+            tightClass(group)
               ? `--name-signs:${nameSigns(group)};--options:${group.options.length}`
               : undefined
           }
@@ -271,16 +281,39 @@ function isTightOnPhone(group: Group): boolean {
      * every name stays whole. Width left for the names: the page without its
      * 18px margins, the frame, the rules between and the paddings; a name
      * sign is about 0.4615em wide. */
-    .recipe-toggles__segments--tight .recipe-toggles__button {
-      padding-right: 6px;
-      padding-left: 6px;
-      font-size: min(
+    .recipe-toggles__segments {
+      --tight-padding: 6px;
+      --tight-font-size: min(
         17px,
         calc(
           (100vw - 40px - (var(--options) - 1) * 2px - var(--options) * 12px) /
             (var(--name-signs) * 0.4615)
         )
       );
+    }
+
+    .recipe-toggles__segments--tight .recipe-toggles__button {
+      padding-right: var(--tight-padding);
+      padding-left: var(--tight-padding);
+      font-size: var(--tight-font-size);
+    }
+  }
+
+  /* Names that fit a 390px phone but not a narrower one (Weizenbrot at
+   * 360px): set tighter only below the width at which they no longer fit. */
+  @media (max-width: 389px) {
+    .recipe-toggles__segments--tight-below-390 .recipe-toggles__button {
+      padding-right: var(--tight-padding);
+      padding-left: var(--tight-padding);
+      font-size: var(--tight-font-size);
+    }
+  }
+
+  @media (max-width: 374px) {
+    .recipe-toggles__segments--tight-below-375 .recipe-toggles__button {
+      padding-right: var(--tight-padding);
+      padding-left: var(--tight-padding);
+      font-size: var(--tight-font-size);
     }
   }
 </style>

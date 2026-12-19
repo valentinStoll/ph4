@@ -771,9 +771,34 @@ test.describe('flour toggle: every name stands whole inside its button', () => {
             }),
         );
         for (const name of names) {
-          // BR-01 at 360px is 1px short; known before this change, not part of it.
-          if (id === BR01 && width < 375) continue;
           expect(name).toMatchObject({ inButton: true, inFrame: true, oneLine: true });
+        }
+        // Valentin, 2026-12-20: the Weizenbrot's toggle was 1px too wide at 360px. The
+        // buttons end inside the frame, and only a group that would not fit is set tighter.
+        const groups = await page.locator('.recipe-toggles__segments').evaluateAll((all) =>
+          all
+            .filter((segments) => segments.getClientRects().length > 0)
+            .map((segments) => ({
+              overflow: segments.scrollWidth - segments.clientWidth,
+              padding: getComputedStyle(segments.querySelector('button')!).paddingLeft,
+              flours: segments.querySelector('.recipe-toggles__flours') !== null,
+            })),
+        );
+        for (const group of groups) expect(group.overflow).toBe(0);
+        const usual = (group: { flours: boolean }) => (group.flours ? '10px' : '12px');
+        const tight = id === BR05 || (id === BR01 && width < 375);
+        for (const group of groups) expect(group.padding).toBe(tight ? '6px' : usual(group));
+        if (id === BR01) {
+          expect(names.map((name) => name.name)).toEqual([
+            'Pain de Campagne',
+            'Weißbrot',
+            'Landbrot',
+          ]);
+          // The names keep the phone's size at every width.
+          await expect(page.locator('.recipe-toggles__name').first()).toHaveCSS(
+            'font-size',
+            '17px',
+          );
         }
         if (id === BR05) {
           expect(names.map((name) => name.name)).toEqual([
