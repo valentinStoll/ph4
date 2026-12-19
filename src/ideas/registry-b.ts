@@ -67,7 +67,7 @@ export const IDEAS_B: IdeaEntry[] = [
     tryPath: RECIPE_PATH,
     versions: [
       { id: 'a', label: 'am Handy zeigt die Leiste die Zutat des Schritts', built: true },
-      { id: 'b', label: 'dazu am Laptop: Arbeitsgang und Zeile markieren einander', built: false },
+      { id: 'b', label: 'dazu am Laptop: Arbeitsgang und Zeile markieren einander', built: true },
     ],
   },
   {
