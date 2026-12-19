@@ -1,0 +1,94 @@
+---
+/**
+ * I-01, versions b and c: what the horizon moves in the home intro. Sits in
+ * the text column of HomeIntro, after the lead.
+ *
+ * - b, c (desktop): the loaf leaves the grid and lies on the axis of the
+ *   scale, in a narrower column, so it stays clear of the wordmark note. The
+ *   sprite has empty rows at its bottom; the loaf is moved down by them so the
+ *   stippled body itself touches the line. Sprite and loop are untouched.
+ *   The lead stands below the line.
+ * - c: the first screen shows wordmark, scale and loaf. The lead moves
+ *   further down; the loaf note ("damit dein brot genauso aufgeht") moves
+ *   below the line too, as a note under the lead (the same text, rendered
+ *   here; the one at the loaf is hidden). Phones: the loaf comes before the
+ *   lead.
+ */
+import MarginNote from '../../components/MarginNote.astro';
+import { SITE_NOTES } from '../../content/site';
+---
+
+<div class="ph-scale-lead-note">
+  <MarginNote arrowDirection="up" arrowWidth={30} tipAt="30%" size={15} rotate={-2}>
+    {SITE_NOTES.loafNote.map((line, index) => (
+      <>
+        {index > 0 && <br />}
+        {line}
+      </>
+    ))}
+  </MarginNote>
+</div>
+
+<style is:global>
+  .ph-scale-lead-note {
+    display: none;
+  }
+
+  html[data-idee-1='c'] .ph-scale-lead-note {
+    display: block;
+    margin-top: var(--space-s);
+  }
+
+  html[data-idee-1='c'] .home-intro .home-intro__note {
+    display: none;
+  }
+
+  @media (min-width: 768px) and (not (pointer: coarse)),
+    (min-width: 768px) and (min-height: 501px) {
+    html:is([data-idee-1='b'], [data-idee-1='c']) .home-intro {
+      --loaf-lift: 0px;
+      position: relative;
+      grid-template-columns: minmax(0, 1fr);
+      /* Below the line: the numbers of the scale, then the lead. */
+      padding-top: 72px;
+    }
+
+    html:is([data-idee-1='b'], [data-idee-1='c']) .home-intro .home-intro__text {
+      align-self: start;
+    }
+
+    /* The frame's lower edge on the axis (--idea1-gap below the wordmark row);
+     * the dimension line keeps its distance to the figure's end, 54px below. */
+    html:is([data-idee-1='b'], [data-idee-1='c']) .home-intro .home-intro__loaf {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% - var(--idea1-gap) - 80px);
+      width: 33%;
+      padding: 0 0 80px;
+    }
+
+    html:is([data-idee-1='b'], [data-idee-1='c']) .home-intro .oven-spring-loaf {
+      transform: translateY(var(--idea1-loaf-drop));
+    }
+
+    html:is([data-idee-1='b'], [data-idee-1='c']) .home-intro .home-intro__loaf-art {
+      --ear-y: calc(22% + var(--idea1-loaf-drop));
+      --loaf-arrow-h: 120px;
+    }
+
+    html[data-idee-1='c'] .home-wordmark-row {
+      margin-top: clamp(24px, 10vh, 110px);
+    }
+
+    html[data-idee-1='c'] .home-intro {
+      padding-top: clamp(96px, 16vh, 160px);
+    }
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    html[data-idee-1='c'] .home-intro .home-intro__loaf {
+      order: -1;
+      padding-top: 8px;
+    }
+  }
+</style>

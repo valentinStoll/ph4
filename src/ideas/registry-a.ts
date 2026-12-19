@@ -15,7 +15,7 @@ export const IDEAS_A: IdeaEntry[] = [
     tryPath: '/',
     versions: [
       { id: 'a', label: 'Skala unter dem Logo, so breit wie das Logo', built: true },
-      { id: 'b', label: 'Skala über die ganze Spalte, Logo und Laib auf der Linie', built: false },
+      { id: 'b', label: 'Skala über die ganze Spalte, Logo und Laib auf der Linie', built: true },
       {
         id: 'c',
         label: 'nur Logo, Skala und Laib im ersten Bildschirm, die Skala zeichnet sich',

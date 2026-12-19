@@ -11,12 +11,15 @@
 import OvenSpringLoaf from './OvenSpringLoaf.astro';
 import DimensionLine from './DimensionLine.astro';
 import MarginNote from './MarginNote.astro';
+import PhScaleLayout from '../ideas/i01-ph-scale/PhScaleLayout.astro';
+import { IDEAS_ENABLED } from '../lib/ideas';
 import { HOME_INTRO, SITE_NOTES } from '../content/site';
 ---
 
 <section class="home-intro" aria-label="Einleitung" data-home-section="intro">
   <div class="home-intro__text">
     <p class="home-intro__lead">{HOME_INTRO.lead}</p>
+    {IDEAS_ENABLED && <PhScaleLayout />}
   </div>
   <figure class="home-intro__loaf">
     <div class="home-intro__loaf-art">
