@@ -30,7 +30,10 @@ export const ideasBuild = () => process.env.PH4_IDEEN === '1';
 
 /** File names of the videos that exist right now. */
 export function listVideos() {
-  const dir = join(ROOT, VIDEO_DIR);
+  // From the working directory (npm runs the builds in the repo root): the
+  // gallery page imports this file too, and bundled into the prerender chunk
+  // `import.meta.url` no longer points into scripts/.
+  const dir = join(process.cwd(), VIDEO_DIR);
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
     .filter((name) => VIDEO_NAME.test(name))
