@@ -99,6 +99,12 @@ test.describe('70. photos are never cut', () => {
         await expect(bread.locator('[data-overview-photo] img')).toBeVisible();
       }
     }
+    // Leave the last bread name first: otherwise its preview can close while
+    // photoFrames awaits the decode, and the frame measures 0 x 0 (NaN ratio).
+    await page.mouse.move(0, 0);
+    await expect(page.locator('[data-overview-photo] img').filter({ visible: true })).toHaveCount(
+      0,
+    );
     await page.locator('.home-about').scrollIntoViewIfNeeded();
     expectWhole(await photoFrames(page), 'home');
   });
