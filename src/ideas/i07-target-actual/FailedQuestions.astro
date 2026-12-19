@@ -85,6 +85,18 @@ const questions = getLessonTopics(await getGeneralFaq())
     }
   }
 
+  /* b on wide screens: the list makes the page longer, and the loaf hangs on
+   * its lower edge. Loaf and outline move up beside the text, so the whole
+   * drawing stays on the first screen. */
+  @media (min-width: 768px) and (not (pointer: coarse)),
+    (min-width: 768px) and (min-height: 501px) {
+    html[data-idee-7='b'] .not-found .oven-spring-loaf.not-found__loaf,
+    html[data-idee-7='b'] .target-loaf {
+      top: var(--space-m);
+      bottom: auto;
+    }
+  }
+
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     html[data-idee-7='b'] .failed-questions {
       max-width: none;

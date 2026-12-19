@@ -1072,49 +1072,62 @@ ideasTest.describe('I-07 Soll und Ist (404)', () => {
     expect(overflow).toBe(0);
   });
 
-  ideasTest('b: the "ging schief" questions lead home and open their answer', async ({ page }) => {
-    ideasTest.skip(!isBuilt(7, 'b'), 'not built yet');
-    await openNotFound(page, '?idee=7b');
-    await expect(page.locator(OUTLINE)).toBeVisible();
-    const list = page.locator('.failed-questions');
-    await expect(list).toBeVisible();
-    await expect(list.locator('.failed-questions__title')).toHaveText('ging schief');
-    const links = list.locator('a');
-    await expect(links).toHaveText([
-      'Da steht Flüssigkeit auf meinem Starter. Ist der kaputt?',
-      'Der Teig klebt am Gärkorb fest.',
-      'Welcher Fehler ist mir am häufigsten passiert?',
-      'Mein Brot geht im Ofen kaum auf.',
-      'Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht.',
-      'Der Schnitt saß zu weit an der Seite.',
-    ]);
-    const colours = await list
-      .locator('*')
-      .evaluateAll((all) => [...new Set(all.map((element) => getComputedStyle(element).color))]);
-    expect(colours).toEqual(['rgb(17, 17, 17)']);
-    // The list keeps clear of the loaf.
-    const listBox = (await list.boundingBox())!;
-    const loafBox = (await page.locator(OUTLINE).boundingBox())!;
-    const apart =
-      listBox.x + listBox.width <= loafBox.x || listBox.y + listBox.height <= loafBox.y + 1;
-    expect(apart).toBe(true);
+  ideasTest(
+    'b: the "ging schief" questions lead home and open their answer',
+    async ({ page }, testInfo) => {
+      ideasTest.skip(!isBuilt(7, 'b'), 'not built yet');
+      await openNotFound(page, '?idee=7b');
+      await expect(page.locator(OUTLINE)).toBeVisible();
+      const list = page.locator('.failed-questions');
+      await expect(list).toBeVisible();
+      await expect(list.locator('.failed-questions__title')).toHaveText('ging schief');
+      const links = list.locator('a');
+      await expect(links).toHaveText([
+        'Da steht Flüssigkeit auf meinem Starter. Ist der kaputt?',
+        'Der Teig klebt am Gärkorb fest.',
+        'Welcher Fehler ist mir am häufigsten passiert?',
+        'Mein Brot geht im Ofen kaum auf.',
+        'Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht.',
+        'Der Schnitt saß zu weit an der Seite.',
+      ]);
+      const colours = await list
+        .locator('*')
+        .evaluateAll((all) => [...new Set(all.map((element) => getComputedStyle(element).color))]);
+      expect(colours).toEqual(['rgb(17, 17, 17)']);
+      // Wide screens: the whole drawing, with its note, stays on the first screen.
+      const noteBox = (await page.locator(`${OUTLINE} .drawing-note`).boundingBox())!;
+      if (!isMobile(testInfo.project.name)) {
+        expect(noteBox.y + noteBox.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+      }
+      const flat = (await page.locator(LOAF).boundingBox())!;
+      const outlineBox = (await page.locator(OUTLINE).boundingBox())!;
+      expect(
+        Math.abs(outlineBox.y + outlineBox.height - (flat.y + flat.height)),
+      ).toBeLessThanOrEqual(1);
+      // The list keeps clear of the loaf.
+      const listBox = (await list.boundingBox())!;
+      const loafBox = (await page.locator(OUTLINE).boundingBox())!;
+      const apart =
+        listBox.x + listBox.width <= loafBox.x || listBox.y + listBox.height <= loafBox.y + 1;
+      expect(apart).toBe(true);
 
-    const results = await new AxeBuilder({ page })
-      .include('.not-found')
-      .withTags(AA_TAGS)
-      .analyze();
-    expect(results.violations).toEqual([]);
+      const results = await new AxeBuilder({ page })
+        .include('.not-found')
+        .withTags(AA_TAGS)
+        .analyze();
+      expect(results.violations).toEqual([]);
 
-    await links.nth(1).click();
-    await page.waitForURL((url) => url.pathname === HOME && url.searchParams.has('frage'));
-    const opened = page.locator('.home-lessons .faq-item[open]');
-    await expect(opened).toHaveCount(1);
-    await expect(opened.locator('.faq-item__question')).toHaveText(
-      'Der Teig klebt am Gärkorb fest.',
-    );
-    await waitForScrollEnd(page);
-    await expect(opened.locator('.faq-item__summary')).toBeInViewport();
-  });
+      await links.nth(1).click();
+      await page.waitForURL((url) => url.pathname === HOME && url.searchParams.has('frage'));
+      const opened = page.locator('.home-lessons .faq-item[open]');
+      await expect(opened).toHaveCount(1);
+      await expect(opened.locator('.faq-item__question')).toHaveText(
+        'Der Teig klebt am Gärkorb fest.',
+      );
+      await waitForScrollEnd(page);
+      await expect(opened.locator('.faq-item__summary')).toBeInViewport();
+    },
+  );
 
   ideasTest('b: without the idea a ?frage= link opens nothing', async ({ page }) => {
     ideasTest.skip(!isBuilt(7, 'b'), 'not built yet');
