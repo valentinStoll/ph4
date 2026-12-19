@@ -172,7 +172,7 @@ const rows = FLOUR_KINDS.map((kind) => ({
     display: block;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     html[data-idee-6] .flour-matrix {
       margin-bottom: var(--space-m);
       font-size: 10px;
