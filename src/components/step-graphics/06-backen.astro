@@ -132,13 +132,13 @@ const LOAF_RISEN = {
           )}
         </svg>
         <p class="drawing-note step-graphic-06__time">
-          {glued(phase.minutes, 'min')} · {phase.label}
+          {glued(phase.minutes, 'min')}, {phase.label}
         </p>
       </div>
     ))}
   </div>
   <p class="drawing-note step-graphic-06__note">
-    {isDefault && `${DRAFT_LABELS.source} ${recipe.code} · `}beschriftung
+    {isDefault && `${DRAFT_LABELS.source} ${recipe.code}, `}beschriftung
     <DraftTag />
   </p>
   <figcaption class="visually-hidden">{SPOKEN}</figcaption>
