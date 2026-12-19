@@ -1,24 +1,23 @@
 /**
- * I-12 "Die Stückliste liest mit" (see PartsFollow.astro).
+ * The Stückliste reads along (ideas round I-12, see PartsFollow.astro).
  *
- * Phone (a and b): an IntersectionObserver with a zero-height band at the
+ * Phone: an IntersectionObserver with a zero-height band at the
  * middle of the window tells which step of the work plan is being read; the
  * bar shows position, amount and name of its ingredient, taken from the parts
  * list (so the chosen amount and flour are in it). No scroll handler.
  *
- * Laptop (b): pointing at, tapping or focusing a step marks its rows in the
+ * Laptop: pointing at, tapping or focusing a step marks its rows in the
  * parts list, and a row marks its steps.
  */
-import { MOBILE_QUERY, REDUCED_MOTION_QUERY, type PageInitCleanup } from '../../lib/pageInit';
-import type { ResolvedStepUses } from '../data/stepUses';
+import { MOBILE_QUERY, REDUCED_MOTION_QUERY, type PageInitCleanup } from './pageInit';
+import type { ResolvedStepUses } from './stepUses';
 
 const SWAP_MS = 350;
 const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
 const mobile = window.matchMedia(MOBILE_QUERY);
 
-const followVersion = () => document.documentElement.getAttribute('data-idee-12');
 const position = (index: number) => String(index + 1).padStart(2, '0');
-/** Text of a cell; while the counter of I-11 runs, the value it runs to. */
+/** Text of a cell; while the counter runs (amountCounter.ts), the value it runs to. */
 const shownText = (cell: Element | null | undefined) =>
   (cell?.querySelector('.counter__value') ?? cell)?.textContent?.trim() ?? '';
 
@@ -73,7 +72,7 @@ export function initPartsFollow(marker: HTMLElement): PageInitCleanup | void {
 
   const showLine = (slide: boolean) => {
     if (!bar || !line) return;
-    const on = followVersion() !== null && mobile.matches;
+    const on = mobile.matches;
     bar.toggleAttribute('data-follow', on);
     const text = on ? lineText() : '';
     if (text === shown) return;
@@ -129,7 +128,7 @@ export function initPartsFollow(marker: HTMLElement): PageInitCleanup | void {
     if (element) follower.observe(element, { ...watch, attributeFilter: ['hidden'] });
   });
 
-  // ---- Laptop (b): step and rows mark each other ----
+  // ---- Laptop: step and rows mark each other ----
   const asideList = [...root.querySelectorAll<HTMLElement>('.parts-list')].find(
     (list) => list !== sheetList,
   );
@@ -140,7 +139,7 @@ export function initPartsFollow(marker: HTMLElement): PageInitCleanup | void {
   let marked: Element[] = [];
 
   const mark = (source: Element | null) => {
-    const on = followVersion() === 'b' && !mobile.matches;
+    const on = !mobile.matches;
     root.toggleAttribute('data-follow-marks', on);
     let next: Element[] = [];
     const stepRow = on ? source?.closest<HTMLElement>('.work-plan__row') : null;
@@ -171,12 +170,11 @@ export function initPartsFollow(marker: HTMLElement): PageInitCleanup | void {
   root.addEventListener('focusin', onPoint, { signal });
   root.addEventListener('focusout', onLeave, { signal });
 
-  // Switched in the ideas panel, or the window crosses the phone width.
+  // The window crosses the phone width.
   const sync = () => {
     showLine(false);
     mark(null);
   };
-  document.addEventListener('ph4:ideen', sync, { signal });
   mobile.addEventListener('change', sync, { signal });
   sync();
 

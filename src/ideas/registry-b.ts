@@ -11,18 +11,6 @@ const RECIPE_PATH = '/rezepte/br-01-weizenbrot/';
 
 export const IDEAS_B: IdeaEntry[] = [
   {
-    number: 12,
-    title: 'Die Stückliste liest mit',
-    summary:
-      'Die Stückliste antwortet auf den Arbeitsgang, bei dem man gerade ist, damit man mit Teig an den Händen das Blatt nicht aufziehen muss.',
-    area: 'B',
-    tryPath: RECIPE_PATH,
-    versions: [
-      { id: 'a', label: 'am Handy zeigt die Leiste die Zutat des Schritts', built: true },
-      { id: 'b', label: 'dazu am Laptop: Arbeitsgang und Zeile markieren einander', built: true },
-    ],
-  },
-  {
     number: 13,
     title: 'Schnitt und Pegel am Arbeitsplan',
     summary:

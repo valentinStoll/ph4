@@ -1,11 +1,11 @@
 /**
- * I-12 "Die Stückliste liest mit": which rows of the parts list go into the
- * dough at which step of the work plan. Only the ideas build reads this
- * table; the recipes stay as they are (src/content is not touched). No
+ * The Stückliste reads along (ideas round I-12, PartsFollow.astro): which
+ * rows of the parts list go into the dough at which step of the work plan.
+ * The recipes stay as they are (src/content is not touched). No
  * amount and no name is written on the page from here: the bar and the marks
  * take position, amount and name from the parts list itself.
  *
- * To be confirmed by Valentin (17-auswahl.md I-12). Rule of this draft:
+ * TODO(valentin): to be confirmed (docs/ideen/17-auswahl.md I-12). Rule of this draft:
  * - a step has an entry only when an ingredient of the parts list is added
  *   in its text; feeding the starter (before the dough) has none;
  * - the table follows the plan as written, not the pencil notes (Autolyse
@@ -14,10 +14,10 @@
  *
  * Recipes without an entry behave as today. Every entry names words that
  * must stand in the text of its step (`says`); if a recipe changes and they
- * are gone, the ideas build stops with an error (no guessing).
+ * are gone, the build stops with an error (no guessing).
  */
-import type { Recipe } from '../../lib/recipes';
-import { BAKERS_ROLES } from '../../lib/bakersFields';
+import type { Recipe } from './recipes';
+import { BAKERS_ROLES } from './bakersFields';
 
 const FLOUR_ROLES = new Set(['flour', 'whole-wheat', 'whole-spelt', 'whole-rye']);
 
@@ -77,7 +77,7 @@ export function resolveStepUses(recipe: Recipe): ResolvedStepUses | null {
   const plans = STEP_USES[recipe.code];
   if (!plans) return null;
   const fail = (message: string): never => {
-    throw new Error(`I-12 (src/ideas/data/stepUses.ts), ${recipe.code}: ${message}`);
+    throw new Error(`stepUses (src/lib/stepUses.ts), ${recipe.code}: ${message}`);
   };
   const steps: ResolvedStepUses['steps'] = {};
   for (const [planId, entries] of Object.entries(plans)) {

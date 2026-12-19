@@ -43,7 +43,7 @@ import { TODO_MARKER } from '../../lib/draftText';
 const VARIANT_NOTE_TODO = 'TODO(valentin): hinweis zu dieser variante';
 import { withBase } from '../../lib/url';
 import { IDEAS_ENABLED } from '../../lib/ideas';
-import PartsFollow from '../../ideas/i12-parts-follow/PartsFollow.astro';
+import PartsFollow from '../../components/PartsFollow.astro';
 import DrawingPatterns from '../../components/DrawingPatterns.astro';
 
 export const getStaticPaths = (async () => {
@@ -360,7 +360,7 @@ const pdfLinkData = {
         scaledYields={recipe.loaf.scaledYields}
       />
     )}
-    {IDEAS_ENABLED && <PartsFollow recipe={recipe} />}
+    <PartsFollow recipe={recipe} />
     {IDEAS_ENABLED && <DrawingPatterns />}
   </div>
 </BaseLayout>

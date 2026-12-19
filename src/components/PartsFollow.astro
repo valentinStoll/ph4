@@ -1,0 +1,137 @@
+---
+/**
+ * The Stückliste reads along (ideas round I-12, Valentin 2026-12-19: version
+ * a on phones, version b on the laptop). Carrier component: the table step →
+ * rows of the parts list for this recipe (src/lib/stepUses.ts), the styles
+ * and the script (src/lib/partsFollow.ts). A recipe without an entry renders
+ * nothing and behaves as before.
+ *
+ * - Phone: the black bar shows the ingredient of the step in the middle of
+ *   the screen ("04  120 g starter"); the line changes in 0.35 s. The line
+ *   itself is the `[data-parts-follow-line]` of PartsSheet.
+ * - Laptop: pointing at a step marks its rows in the parts list and the other
+ *   way round (2px ink at the row, number on ink, 0.2 s).
+ * No blue, no aria-live; the bar keeps its height. Both sides share the one
+ * phone media query (MOBILE_QUERY, tests/media-query-sync.spec.ts).
+ */
+import type { Recipe } from '../lib/recipes';
+import { resolveStepUses } from '../lib/stepUses';
+
+interface Props {
+  recipe: Recipe;
+}
+
+const uses = resolveStepUses(Astro.props.recipe);
+---
+
+{uses && <span data-parts-follow hidden data-uses={JSON.stringify(uses)} />}
+
+<script>
+  import { onEachPageLoad } from '../lib/pageInit';
+  import { initPartsFollow } from '../lib/partsFollow';
+
+  onEachPageLoad('[data-parts-follow]', initPartsFollow);
+</script>
+
+<style is:global>
+  .parts-follow {
+    display: none;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    /* The line stands in the place of factor and count; only its upper and
+     * lower edge cut (the old line leaves upwards, the new one comes from below). */
+    .parts-bar[data-follow] .parts-follow {
+      position: relative;
+      display: inline-block;
+      white-space: pre;
+      clip-path: inset(0 -100vw);
+    }
+
+    .parts-follow__text {
+      display: inline-block;
+    }
+
+    .parts-follow__text--leaving {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+
+    .parts-bar[data-follow] :is([data-parts-factor], [data-parts-count]) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* Laptop only (the script sets data-follow-marks there): the mark of a row. The line and the ground of the number are always
+   * there and only take colour, so no row changes its size. */
+  [data-recipe][data-follow-marks] .work-plan__number,
+  [data-recipe][data-follow-marks] .parts-list__pos {
+    position: relative;
+    transition:
+      color var(--dur-fast) var(--ease),
+      box-shadow var(--dur-fast) var(--ease);
+  }
+
+  [data-recipe][data-follow-marks] .parts-list__pos {
+    box-shadow: inset 2px 0 0 transparent;
+  }
+
+  [data-recipe][data-follow-marks] .work-plan__number::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -10px;
+    width: 2px;
+    background: transparent;
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+
+  [data-recipe][data-follow-marks] .work-plan__number::before,
+  [data-recipe][data-follow-marks] .parts-list__pos::before {
+    content: '';
+    display: inline-block;
+    width: calc(var(--follow-digits) * 1ch + 8px);
+    height: 14px;
+    margin: 0 calc(var(--follow-digits) * -1ch - 4px) 0 -4px;
+    vertical-align: -4px;
+    background: transparent;
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+
+  .work-plan__number {
+    --follow-digits: 3;
+  }
+
+  .parts-list__pos {
+    --follow-digits: 2;
+  }
+
+  [data-recipe][data-follow-marks] [data-follow-mark] > :is(.work-plan__number, .parts-list__pos) {
+    color: var(--paper);
+  }
+
+  [data-recipe][data-follow-marks] [data-follow-mark] > .parts-list__pos {
+    box-shadow: inset 2px 0 0 var(--ink);
+  }
+
+  [data-recipe][data-follow-marks] [data-follow-mark] > .work-plan__number::after,
+  [data-recipe][data-follow-marks] [data-follow-mark] > .work-plan__number::before,
+  [data-recipe][data-follow-marks] [data-follow-mark] > .parts-list__pos::before {
+    background: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-recipe] :is(.work-plan__number, .parts-list__pos),
+    [data-recipe] :is(.work-plan__number, .parts-list__pos)::before,
+    [data-recipe] .work-plan__number::after {
+      transition: none;
+    }
+  }
+</style>
