@@ -7,6 +7,7 @@ import { HOME_INTRO } from '../src/content/site';
 import { sheetLineText } from '../src/lib/pdfLines';
 import { builtRecipeIds } from '../scripts/recipe-sources.mjs';
 import { SCALE_FACTORS, formatYield } from '../src/lib/scaling';
+import { glueHyphens } from '../src/lib/typography';
 
 // Round 5 (Valentin's fixed list): one block per describe.
 
@@ -914,18 +915,20 @@ test.describe('35. light flours as one entry', () => {
     ).toContainText('T65/T55/550 S-Fit');
     await page.locator('.recipe-toggles [data-axis="basis"][data-value="mild"]').click();
     // Valentin's answer (round 7): amounts confirmed, no TODO marker.
-    await expect(lightRow(page)).toHaveText('Weizenmehl T65/T55/550 S-Fit');
+    // Design round M-15: parts list names carry a word joiner after the hyphen.
+    const lightFlour = glueHyphens('Weizenmehl T65/T55/550 S-Fit');
+    await expect(lightRow(page)).toHaveText(lightFlour);
     await page.locator('.recipe-toggles [data-axis="basis"][data-value="herzhaft"]').click();
     await expect(lightRow(page)).toHaveText('Weizenmehl 1050');
 
     await open(page, 'rezepte/br-03-roggenmischbrot/');
-    await expect(lightRow(page)).toContainText('Weizenmehl T65/T55/550 S-Fit');
+    await expect(lightRow(page)).toContainText(lightFlour);
 
     await open(page, 'rezepte/br-05-sauerteig-toast/');
     const names = await page
       .locator('.recipe-aside .parts-list__table:not([hidden]) .parts-list__name')
       .allTextContents();
-    expect(names.filter((name) => name.includes('T65/T55/550 S-Fit'))).toHaveLength(2);
+    expect(names.filter((name) => name.includes(glueHyphens('T65/T55/550 S-Fit')))).toHaveLength(2);
     expect(names.join(' ')).not.toMatch(/Weizenmehl T55\b/);
     await expect(page.locator('main')).not.toContainText('TODO(valentin): menge');
   });
