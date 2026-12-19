@@ -22,6 +22,7 @@ Holder: none. The drawing agents A to D build only in their own copies under $TM
 | Grafik A | 01 Dehnen und Falten, 02 Coil Fold | src/components/step-graphics/01-*.astro, 02-*.astro (new), .shots/grafiken/a/ |
 | Grafik B | 03 Einrollen beim Formen, 04 Vernähen | src/components/step-graphics/03-*.astro, 04-*.astro (new), .shots/grafiken/b/ |
 | Grafik C | 05 Vom Gärkorb in den Topf, 06 Backen | src/components/step-graphics/05-*.astro, 06-*.astro (new), .shots/grafiken/c/ |
+| Mehl E | two calmer variants of the flour pantry, check page /test/mehl | new components (FlourPantry variants), src/pages/test/mehl.astro (new), .shots/mehl/ |
 | Grafik D | 07 Starter füttern | src/components/step-graphics/07-*.astro (new), .shots/grafiken/d/ |
 
 ## Anfragen
