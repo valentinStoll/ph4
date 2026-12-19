@@ -7,8 +7,9 @@
  * The quarter turn of the bowl is text under the frames, not a picture.
  *
  * Static inline SVG, no script. Frames have a fixed size (1px per unit), so
- * lines stay 1px and 2px, the raster stays on its 6px grid and labels are
- * 10px. They sit in a row and wrap; in a narrow column they stack.
+ * lines stay 1px and 2px and the raster stays on its 6px grid. Number and
+ * word of a frame are an HTML caption under it, as in drawing 07. The frames
+ * sit in a row and wrap; in a narrow column they stack.
  * Line types: src/styles/drawing.css; the page renders <DrawingPatterns />.
  *
  * TODO(valentin): the words in the frames and the line under them are drafts.
@@ -16,7 +17,8 @@
 import '../../styles/drawing.css';
 import DraftTag from '../DraftTag.astro';
 
-const FRAME = { width: 160, height: 150 };
+/** The drawing spans x 0 to 160; the frame adds 2 on each side (164 wide, as in drawing 07). */
+const FRAME = { left: -2, width: 164, height: 134 };
 /** The bowl is drawn with its foot on y = 119 and stands 8 lower, on the base line. */
 const BOWL_DROP = 8;
 /** Wall of the bowl in section: outer contour, back along the inner contour. */
@@ -26,16 +28,13 @@ const BOWL_WALL =
 const BOWL_INSIDE = 'M22.5 -20V64C24.5 96 42 115.5 58 115.5H102C118 115.5 135.5 96 137.5 64V-20Z';
 
 /**
- * A hand that pinches, seen from the side, fingers down, the grip at 0 0
- * (dough shows in the gap between thumb and forefinger). The middle finger
- * lies behind the forefinger and ends a little higher; the wrist is narrower
- * than the hand, and the arm leaves upwards.
+ * The hand of drawing 02: seen on its back, fingers down, the fingertips at
+ * 0 0 (they hold the dough); the arm leaves upwards.
  */
 const HAND =
-  'M-9 -150L-8 -66C-8 -60 -12 -54 -14 -46C-16 -40 -18 -36 -17.5 -30C-17 -22 -15.5 -13 -13 -7C-12 -4.5 -10 -4 -9 -5.5C-8 -3 -6.5 0 -5 1.5C-3.5 3 -1.5 2 -2 -0.5C-2.5 -4 -3 -9 -1 -14L0.5 -15.5C2 -11 2.5 -6 3 -2C3.5 2 8 2.5 8.5 -1.5C9.5 -9 13 -16 14 -25C15 -36 12 -48 9.5 -56C8.5 -60 8 -64 8 -68L9 -150';
-/** Forefinger against middle finger, the ring finger behind, the ball of the thumb. */
-const HAND_DETAIL =
-  'M-9 -5.5C-10.5 -14 -12 -22 -12.5 -31M-15.2 -13C-15.8 -19 -16 -24 -15.6 -28M0.5 -15.5C3 -22 6 -27 7.5 -37';
+  'M-9 -170V-46C-9 -40 -12 -36 -12 -30V-3Q-12 1 -9 1Q-6 1 -6 -3Q-6 2 -3 2Q0 2 0 -3Q0 2 3 2Q6 2 6 -3Q6 1 9 1Q12 1 12 -3V-16C16 -12 21 -10 21 -15C21 -22 16 -30 12 -34C12 -38 9 -40 9 -46V-170';
+/** Gaps between the fingers. */
+const HAND_DETAIL = 'M-6 -3V-21M0 -3V-23M6 -3V-21';
 
 /** Small filled arrowhead with its tip at x y; direction in degrees (0 = right, 90 = down). */
 function arrowHead(x: number, y: number, direction: number) {
@@ -48,13 +47,13 @@ function arrowHead(x: number, y: number, direction: number) {
 }
 
 interface FrameDrawing {
-  /** Draft label under the frame. */
+  /** Draft word in the caption of the frame. */
   label: string;
   /** Outline of the dough; everything outside the bowl is clipped away. */
   dough: string;
   /** Edge where the folded part lies on the dough. */
   lap?: string;
-  /** Grip of the hand and its turn in degrees. */
+  /** Fingertips of the hand and its turn in degrees. */
   hand: { x: number; y: number; turn: number };
   arrow?: { line: string; head: string };
 }
@@ -63,12 +62,12 @@ const FRAMES: FrameDrawing[] = [
   {
     label: 'rand greifen',
     dough: 'M10 99C40 88 120 88 150 99V130H10Z',
-    hand: { x: 114, y: 98, turn: 14 },
+    hand: { x: 114, y: 104, turn: 12 },
   },
   {
     label: 'hochziehen',
-    dough: 'M10 99C36 89 60 89 74 92C90 95 95 68 97 43H104C106 70 127 94 112 114V130H10Z',
-    hand: { x: 100.5, y: 42, turn: 25 },
+    dough: 'M10 99C36 89 60 89 74 92C89 95 92 70 93 44H107C108 70 127 94 112 114V130H10Z',
+    hand: { x: 100, y: 55, turn: 20 },
     arrow: { line: 'M74 80V52', head: arrowHead(74, 46, -90) },
   },
   {
@@ -76,8 +75,8 @@ const FRAMES: FrameDrawing[] = [
     dough:
       'M10 101C22 97 31 97 37 95C39 87 47 83 58 82C80 80 104 81 118 87C128 91 131 101 123 112V130H10Z',
     lap: 'M37 95C60 93 90 94 107 98C111 99 114 101 115 103',
-    hand: { x: 47, y: 84, turn: 40 },
-    arrow: { line: 'M127 76C125 58 110 51 94 54', head: arrowHead(88, 55.5, 166) },
+    hand: { x: 50, y: 93, turn: 40 },
+    arrow: { line: 'M128 80C128 66 120 58 108 58', head: arrowHead(102, 58.5, 176) },
   },
 ];
 
@@ -85,57 +84,61 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
 ---
 
 <figure class="step-graphic-01" data-step-graphic="01">
-  <div class="step-graphic-01__frames">
+  <ol class="step-graphic-01__frames">
     {frames.map((frame) => (
-      <svg
-        class="drawing step-graphic-01__frame"
-        width={FRAME.width}
-        height={FRAME.height}
-        viewBox={`0 0 ${FRAME.width} ${FRAME.height}`}
-        aria-hidden="true"
-        focusable="false"
-      >
-        <defs>
-          <clipPath id={`sg01-inside-${frame.number}`}>
-            <path d={BOWL_INSIDE} />
-          </clipPath>
-          <clipPath id={`sg01-frame-${frame.number}`}>
-            <rect x="0" y="0" width={FRAME.width} height={FRAME.height} />
-          </clipPath>
-        </defs>
-        <text class="drawing__label" x="0" y="9">
-          {frame.number}
-        </text>
-        <path class="drawing__thin" d={`M2 ${119.5 + BOWL_DROP}H158`} />
-        <g transform={`translate(0 ${BOWL_DROP})`}>
-          <g clip-path={`url(#sg01-inside-${frame.number})`}>
-            <path class="drawing__dots drawing__thin" stroke-linejoin="round" d={frame.dough} />
-            {frame.lap && <path class="drawing__thin" stroke-linecap="round" d={frame.lap} />}
+      <li class="step-graphic-01__frame">
+        <svg
+          class="drawing"
+          width={FRAME.width}
+          height={FRAME.height}
+          viewBox={`${FRAME.left} 0 ${FRAME.width} ${FRAME.height}`}
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            <clipPath id={`sg01-inside-${frame.number}`}>
+              <path d={BOWL_INSIDE} />
+            </clipPath>
+            <clipPath id={`sg01-frame-${frame.number}`}>
+              <rect x={FRAME.left} y="0" width={FRAME.width} height={FRAME.height} />
+            </clipPath>
+          </defs>
+          <path
+            class="drawing__thin"
+            d={`M${FRAME.left} ${119.5 + BOWL_DROP}H${FRAME.left + FRAME.width}`}
+          />
+          <g transform={`translate(0 ${BOWL_DROP})`}>
+            <g clip-path={`url(#sg01-inside-${frame.number})`}>
+              <path class="drawing__dots drawing__thin" stroke-linejoin="round" d={frame.dough} />
+              {frame.lap && <path class="drawing__thin" stroke-linecap="round" d={frame.lap} />}
+            </g>
+            <path class="step-graphic-01__section" d={BOWL_WALL} />
+            {frame.arrow && (
+              <>
+                <path class="drawing__thin" d={frame.arrow.line} />
+                <polygon class="step-graphic-01__arrowhead" points={frame.arrow.head} />
+              </>
+            )}
           </g>
-          <path class="step-graphic-01__section" d={BOWL_WALL} />
-          {frame.arrow && (
-            <>
-              <path class="drawing__thin" d={frame.arrow.line} />
-              <polygon class="step-graphic-01__arrowhead" points={frame.arrow.head} />
-            </>
-          )}
-        </g>
-        <g clip-path={`url(#sg01-frame-${frame.number})`}>
-          <g
-            transform={`translate(${frame.hand.x} ${frame.hand.y + BOWL_DROP}) rotate(${frame.hand.turn})`}
-          >
-            <path class="step-graphic-01__hand" stroke-linejoin="round" d={HAND} />
-            <path class="drawing__thin" stroke-linecap="round" d={HAND_DETAIL} />
+          <g clip-path={`url(#sg01-frame-${frame.number})`}>
+            {/* Mirrored: the thumb lies over the dough, away from the wall. */}
+            <g
+              transform={`translate(${frame.hand.x} ${frame.hand.y + BOWL_DROP}) rotate(${frame.hand.turn}) scale(-1 1)`}
+            >
+              <path class="step-graphic-01__hand" stroke-linejoin="round" d={HAND} />
+              <path class="drawing__thin" d={HAND_DETAIL} />
+            </g>
           </g>
-        </g>
-        <text class="drawing__label" x="0" y="145">
-          {frame.label}
-        </text>
-      </svg>
+        </svg>
+        <p class="drawing-note step-graphic-01__caption">
+          <span class="step-graphic-01__number">{frame.number}</span>
+          <span>{frame.label}</span>
+        </p>
+      </li>
     ))}
-  </div>
+  </ol>
   <p class="drawing-note step-graphic-01__note">
-    schüssel ¼ drehen, insgesamt 4×
+    schüssel ¼ drehen, insgesamt 4×, beschriftungen
     <DraftTag />
   </p>
   <figcaption class="visually-hidden">
@@ -154,16 +157,50 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
     text-transform: none;
   }
 
+  /* Frames of a fixed width in a row, as in drawing 07: they wrap to two
+   * columns on a phone and stand one below the other in a narrow column. */
   .step-graphic-01__frames {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 24px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  /* Fixed size, never fluid. */
   .step-graphic-01__frame {
     flex: none;
+    width: 164px;
+  }
+
+  /* Fixed size, never fluid: lines stay 1px and 2px, the dots keep their grid. */
+  .step-graphic-01__frame .drawing {
     max-width: none;
+  }
+
+  .step-graphic-01__caption {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0 0;
+    text-transform: lowercase;
+  }
+
+  .step-graphic-01__number {
+    flex: none;
+    min-width: 1.5em;
+    padding-right: 6px;
+    border-right: var(--rule-thin) solid var(--ink);
+  }
+
+  .step-graphic-01__note {
+    margin: 16px 0 0;
+    text-transform: lowercase;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .step-graphic-01__frames {
+      gap: 24px 16px;
+    }
   }
 
   /* Thin wall in section: drawn black. */
@@ -177,9 +214,5 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
   .step-graphic-01__hand {
     fill: var(--paper);
     stroke-width: 1px;
-  }
-
-  .step-graphic-01__note {
-    margin: 10px 0 0;
   }
 </style>
