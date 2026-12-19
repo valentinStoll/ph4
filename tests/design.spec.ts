@@ -266,11 +266,7 @@ test.describe('M-03 type scale', () => {
       const type = await measureType(page);
 
       const offScaleDisplay = (type['Big Shoulders Display'] ?? []).filter(
-        ({ size, sample }) =>
-          !DISPLAY_SCALE.includes(size) &&
-          size < FLUID_FROM &&
-          // The small button (18px) goes with M-05.
-          sample !== 'a.button',
+        ({ size }) => !DISPLAY_SCALE.includes(size) && size < FLUID_FROM,
       );
       expect(offScaleDisplay).toEqual([]);
 
@@ -399,5 +395,37 @@ test.describe('M-04 plan toggle', () => {
     // Centred on the heading line.
     const offset = segments.y + segments.height / 2 - (heading.y + heading.height / 2);
     expect(Math.abs(offset)).toBeLessThanOrEqual(1);
+  });
+});
+
+// ---------- M-05: one frame button ----------
+
+test.describe('M-05 one frame button', () => {
+  for (const path of ['starter/', '404.html']) {
+    test(`/${path}: "Zu allen Rezepten" has the size of "PDF laden"`, async ({ page }) => {
+      await page.goto(`${basePath()}${path}`);
+      await page.evaluate(() => document.fonts.ready);
+      const button = page.getByRole('link', { name: 'Zu allen Rezepten' });
+      const style = await button.evaluate((element) => {
+        const computed = getComputedStyle(element);
+        return {
+          size: computed.fontSize,
+          padding: computed.padding,
+          height: element.getBoundingClientRect().height,
+          width: element.getBoundingClientRect().width,
+        };
+      });
+      expect(style.size).toBe('30px');
+      expect(style.padding).toBe('14px 20px');
+      expect(style.height).toBeGreaterThanOrEqual(62);
+      expect(style.height).toBeLessThanOrEqual(64);
+      // Fits the phone's content width (390 - 2 x 18px).
+      expect(style.width).toBeLessThanOrEqual(page.viewportSize()!.width - 36);
+      await expect(button).toHaveClass(/viewfinder/);
+    });
+  }
+
+  test('the small button size is gone from the source', () => {
+    expect(readFileSync('src/components/Button.astro', 'utf8')).not.toContain('button--small');
   });
 });

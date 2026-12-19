@@ -50,12 +50,7 @@ const options = [
     <ul class="check__list">
       {options.map((option) => (
         <li class="check__item">
-          <Button
-            variant="frame"
-            size="small"
-            data-transition-choice={option.name}
-            data-target={target}
-          >
+          <Button variant="frame" data-transition-choice={option.name} data-target={target}>
             {option.label}
           </Button>
           <p class="t-body">{option.note}</p>

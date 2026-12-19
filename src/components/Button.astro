@@ -3,14 +3,14 @@
  * Button or button-styled link (SPEC §3, §7). Hover and keyboard focus show
  * the viewfinder corners in accent (Motion2-Buttons variant b).
  * Renders <a> when `href` is given, otherwise <button>.
+ * One size only (design round M-05): 30px label, 14px / 20px padding, 62px
+ * high. The site has two buttons: this one and the StarterButton with its fill.
  */
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type' | 'href'> & {
   /** `frame`: 2px ink frame; `filled`: ink fill with paper text. */
   variant?: 'frame' | 'filled';
-  /** `large` (30px, Final-Start/Motion2) or `small` (18px, Klein-404). */
-  size?: 'large' | 'small';
   /** Site-internal links must already be base-aware (see withBase). */
   href?: string;
   type?: 'button' | 'submit' | 'reset';
@@ -20,7 +20,6 @@ type Props = Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type' | 'href
 
 const {
   variant = 'frame',
-  size = 'large',
   href,
   type = 'button',
   touchTarget = false,
@@ -31,7 +30,6 @@ const {
 const classList = [
   'button',
   `button--${variant}`,
-  `button--${size}`,
   'viewfinder',
   touchTarget && 'button--touch',
   extraClass,
@@ -61,16 +59,8 @@ const classList = [
     text-decoration: none;
     /* Never wraps (QA Q6, B-094). */
     white-space: nowrap;
-  }
-
-  .button--large {
     padding: 14px 20px;
     font-size: var(--fs-display-m);
-  }
-
-  .button--small {
-    padding: 8px 12px;
-    font-size: 18px;
   }
 
   .button--frame {
