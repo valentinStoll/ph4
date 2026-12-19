@@ -79,7 +79,7 @@ export const IDEAS_B: IdeaEntry[] = [
     tryPath: RECIPE_PATH,
     versions: [
       { id: 'a', label: 'nur die Schnittzeichnung, 120 px, ein Maß in Blau', built: true },
-      { id: 'b', label: 'Schnittzeichnung mit Punktraster, dazu der Pegel', built: false },
+      { id: 'b', label: 'Schnittzeichnung mit Punktraster, dazu der Pegel', built: true },
     ],
   },
   {
