@@ -799,3 +799,133 @@ ideasTest.describe('I-06 Mehlmatrix', () => {
     expect(ring.size).toBeCloseTo(22 * Math.sqrt(460 / 575), 1);
   });
 });
+
+ideasTest.describe('I-04 Explosionszeichnung des Laibs', () => {
+  const TOPIC = '.home-lessons__topic:has(.exploded-loaf)';
+  const NUMBERED = [
+    [1, 'Der Schnitt saß zu weit an der Seite.'],
+    [2, 'Wie viel soll das Brot im Ofen noch aufgehen?'],
+    [3, 'Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht.'],
+    [4, 'Woran erkenne ich, dass das Brot fertig ist?'],
+  ] as const;
+
+  async function openTopic(page: Page, query: string) {
+    await page.goto(`${HOME}${query}`);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator(`${TOPIC} h3`).scrollIntoViewIfNeeded();
+  }
+
+  /** Corner frame of a summary: "none" unless the idea (or focus) draws it. */
+  const frameOf = (page: Page, part: number) =>
+    page
+      .locator(`.faq-item__summary:has(#laib-teil-${part})`)
+      .evaluate((summary) => getComputedStyle(summary, '::after').content);
+
+  ideasTest('off by default: no drawing, no numbers', async ({ page }) => {
+    ideasTest.skip(!isBuilt(4, 'a'), 'not built yet');
+    await openTopic(page, '');
+    await expect(page.locator('.exploded-loaf')).toHaveCount(2);
+    for (const drawing of await page.locator('.exploded-loaf').all()) {
+      await expect(drawing).toBeHidden();
+    }
+    await expect(page.locator('.loaf-part-number')).toHaveCount(4);
+    await expect(page.locator('.loaf-part-number').first()).toBeHidden();
+    const topicDisplay = await page
+      .locator(TOPIC)
+      .evaluate((topic) => getComputedStyle(topic).display);
+    expect(topicDisplay).toBe('block');
+  });
+
+  ideasTest(
+    'a: line drawing with four numbers, the questions carry them',
+    async ({ page }, testInfo) => {
+      ideasTest.skip(!isBuilt(4, 'a'), 'not built yet');
+      await openTopic(page, '?idee=4a');
+      const drawing = page.locator('.exploded-loaf--a');
+      await expect(drawing).toBeVisible();
+      await expect(page.locator('.exploded-loaf--b')).toBeHidden();
+      expect((await drawing.boundingBox())!.width).toBe(220);
+      await expect(drawing.locator('.exploded-loaf__number')).toHaveCount(4);
+      await expect(drawing.locator('a')).toHaveCount(0);
+      // Four parts on one centre line, no dot fill, no blue.
+      await expect(drawing.locator('svg .drawing__edge')).toHaveCount(4);
+      await expect(drawing.locator('svg .drawing__axis')).toHaveCount(1);
+      await expect(drawing.locator('svg .drawing__dots')).toHaveCount(0);
+      const strokes = await drawing
+        .locator('svg *')
+        .evaluateAll((all) => [...new Set(all.map((element) => getComputedStyle(element).stroke))]);
+      expect(strokes.every((stroke) => stroke === 'none' || stroke === 'rgb(17, 17, 17)')).toBe(
+        true,
+      );
+
+      for (const [number, question] of NUMBERED) {
+        const summary = page.locator(`.faq-item__summary:has(#laib-teil-${number})`);
+        await expect(summary.locator('.loaf-part-number')).toHaveText(String(number));
+        await expect(summary.locator('.loaf-part-number')).toBeVisible();
+        await expect(summary.locator('.faq-item__question')).toHaveText(question);
+      }
+
+      // Wide: right of the group heading. Phones: between heading and first question.
+      const heading = (await page.locator(`${TOPIC} h3`).boundingBox())!;
+      const box = (await drawing.boundingBox())!;
+      const firstQuestion = (await page.locator(`${TOPIC} .faq-item`).first().boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual(firstQuestion.y);
+      if (isMobile(testInfo.project.name)) {
+        expect(box.y).toBeGreaterThanOrEqual(heading.y + heading.height);
+      } else {
+        expect(box.x).toBeGreaterThan(heading.x + heading.width);
+      }
+
+      const results = await new AxeBuilder({ page }).include(TOPIC).withTags(AA_TAGS).analyze();
+      expect(results.violations).toEqual([]);
+    },
+  );
+
+  ideasTest(
+    'b: dot fill, leaders, number and question find each other',
+    async ({ page }, testInfo) => {
+      ideasTest.skip(!isBuilt(4, 'b'), 'not built yet');
+      await openTopic(page, '?idee=4b');
+      const drawing = page.locator('.exploded-loaf--b');
+      await expect(drawing).toBeVisible();
+      await expect(page.locator('.exploded-loaf--a')).toBeHidden();
+      expect((await drawing.boundingBox())!.width).toBeLessThanOrEqual(360);
+      await expect(drawing.locator('svg .drawing__dots')).toHaveCount(2);
+      await expect(drawing.locator('svg line.drawing__thin')).toHaveCount(4);
+      const links = drawing.locator('a.exploded-loaf__link');
+      await expect(links).toHaveCount(4);
+      await expect(links.nth(2)).toHaveAttribute('href', '#laib-teil-3');
+      await expect(links.nth(2)).toHaveText(/3\s*krume/);
+
+      for (const [number] of NUMBERED) expect(await frameOf(page, number)).toBe('none');
+
+      if (!isMobile(testInfo.project.name)) {
+        // Pointing at a number frames its question, and only that one.
+        await links.nth(1).hover();
+        expect(await frameOf(page, 2)).toBe('""');
+        expect(await frameOf(page, 3)).toBe('none');
+        // Pointing at a question fills its number.
+        await page.locator('.faq-item__summary:has(#laib-teil-4)').hover();
+        await expect(links.nth(3)).toHaveCSS('background-color', 'rgb(17, 17, 17)');
+        await expect(links.nth(0)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        expect(await frameOf(page, 2)).toBe('none');
+      }
+
+      // The keyboard does the same, and Enter jumps to the question.
+      await links.nth(0).focus();
+      await page.keyboard.press('Tab');
+      await expect(links.nth(1)).toBeFocused();
+      expect(await frameOf(page, 2)).toBe('""');
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(/#laib-teil-2$/);
+      await waitForScrollEnd(page);
+      await expect(page.locator('#laib-teil-2')).toBeInViewport();
+      await page.mouse.move(0, 0);
+      expect(await frameOf(page, 2)).toBe('""');
+      expect(await frameOf(page, 1)).toBe('none');
+
+      const results = await new AxeBuilder({ page }).include(TOPIC).withTags(AA_TAGS).analyze();
+      expect(results.violations).toEqual([]);
+    },
+  );
+});

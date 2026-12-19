@@ -63,7 +63,7 @@ export const IDEAS_A: IdeaEntry[] = [
     area: 'A',
     tryPath: '/#gelernt',
     versions: [
-      { id: 'a', label: 'reine Linienzeichnung, 220 px, vier Teile, vier Nummern', built: false },
+      { id: 'a', label: 'reine Linienzeichnung, 220 px, vier Teile, vier Nummern', built: true },
       {
         id: 'b',
         label: 'ca. 360 px, Punktraster, Führungslinien, Nummer und Frage zeigen aufeinander',
