@@ -2,6 +2,15 @@
 
 pH4 is Valentin's personal sourdough recipe site: a reference book of his own tested recipes ("so mache ich das"), not a blog, not a tutorial. It is also a GitHub portfolio piece. The design is fully decided; your job is to build it faithfully.
 
+## Top guideline (Valentin, verbatim, 2026-12-19; overrides everything else on design)
+Keep this guideline at the top of every design document (it also opens `docs/DESIGN-BRIEF.md`).
+
+> Was pH4 ist:
+> - ein persönliches Notizbuch und eine Rezeptsammlung meiner eigenen, erprobten Sauerteig-Rezepte
+> - optisch, stilistisch und ästhetisch verbindet es den Stil technischer Zeichnungen und eine brutalistische, minimalistische, moderne Ästhetik mit der traditionellen Handwerkskunst des Sauerteigbackens
+>
+> Ästhetik ist das wichtigste Wort. Nicht nur im Stil technischer Zeichnungen bleiben (das auch), sondern immer die Ästhetik der Seite im Blick haben: Brutalismus, Minimalismus, Inspiration aus Architektur, Mode und Kunst. Und im Kontrast dazu das Thema, die traditionelle Backkunst des Sauerteigs, in diese neue Ästhetik und technische Bildsprache übersetzen.
+
 ## Read first
 1. `docs/SPEC.md`: binding design spec (tokens, pages, components, motion).
 2. `docs/PLAN.md`: task list with acceptance criteria. Work top to bottom.

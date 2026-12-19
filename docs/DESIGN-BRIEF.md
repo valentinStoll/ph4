@@ -2,6 +2,17 @@
 
 Grundlage für alle Design-Agenten. Wortlaut von Valentin (2026-12-18).
 
+## Oberste Leitlinie
+
+Wortlaut von Valentin (2026-12-19). Gilt vor allem anderen und wird in jedem Design-Dokument mitgeführt.
+
+Was pH4 ist:
+
+- ein persönliches Notizbuch und eine Rezeptsammlung meiner eigenen, erprobten Sauerteig-Rezepte
+- optisch, stilistisch und ästhetisch verbindet es den Stil technischer Zeichnungen und eine brutalistische, minimalistische, moderne Ästhetik mit der traditionellen Handwerkskunst des Sauerteigbackens
+
+Ästhetik ist das wichtigste Wort. Nicht nur im Stil technischer Zeichnungen bleiben (das auch), sondern immer die Ästhetik der Seite im Blick haben: Brutalismus, Minimalismus, Inspiration aus Architektur, Mode und Kunst. Und im Kontrast dazu das Thema, die traditionelle Backkunst des Sauerteigs, in diese neue Ästhetik und technische Bildsprache übersetzen.
+
 ## Die Idee
 
 Sauerteig wird meist romantisch inszeniert, mit Holz, Leinen, warmem Licht und Mehlstaub. pH4 dreht das um. Brot backen ist hier Handwerk mit Präzision: Gramm, Prozente, Zeiten, Abläufe. Erzählt wird das in der nüchternen Sprache eines technischen Bauplans, mit Stückliste, Arbeitsplan, Schriftfeld und Maßlinien. Darüber liegt eine persönliche Ebene: Bleistift-Notizen am Rand, wie von jemandem, der mit dem Plan arbeitet, ihn korrigiert und seine Erfahrungen dazuschreibt. Der Kern ist die Spannung zwischen kühler Präzision und warmer Handschrift. Ein Werkzeug zum Nachbacken, das trotzdem nach einer Person klingt: Valentins persönliches Sauerteig-Notizbuch.
