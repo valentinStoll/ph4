@@ -274,9 +274,9 @@ test.describe('flour matrix', () => {
 
     // The unpublished baguette (BR-08) has no column; the pattern follows the recipes.
     expect(await cells(page)).toEqual({
-      T55: ['medium', 'ring-medium', 'ring-large', '', 'ring-large', 'large', 'large'],
-      T65: ['medium', 'ring-medium', 'ring-large', 'large', 'ring-large', '', ''],
-      '550 S-Fit': ['large', 'ring-medium', 'ring-large', '', 'ring-large', '', ''],
+      T55: ['medium', 'ring-medium', 'ring-large', 'ring-large', 'ring-large', 'large', 'large'],
+      T65: ['medium', 'ring-medium', 'ring-large', 'ring-large', 'ring-large', '', ''],
+      '550 S-Fit': ['large', 'ring-medium', 'ring-large', 'ring-large', 'ring-large', '', ''],
       '1050': ['medium', 'medium', 'large', '', '', '', ''],
       Weizenvollkorn: ['', 'medium', '', 'small', 'medium', '', ''],
       Dinkelvollkorn: ['', 'small', '', '', 'medium', '', ''],

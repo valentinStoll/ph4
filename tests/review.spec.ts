@@ -156,7 +156,9 @@ test.describe('P-12: a space before the arrow in "schließen ↓"', () => {
     test.skip(!isMobile(testInfo.project.name), 'phone only');
     await openRecipe(page, BR02);
     const arrow = (selector: string) =>
-      page.locator(`${selector} .parts-bar__count > [aria-hidden="true"]`).textContent();
+      page
+        .locator(`${selector} .parts-bar__count > [aria-hidden="true"]:not(.parts-follow)`)
+        .textContent();
     expect(await arrow('[data-parts-bar]')).toBe(' ↑');
     expect(await arrow(`${SHEET} .parts-sheet__close`)).toBe(' ↓');
   });

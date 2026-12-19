@@ -9,7 +9,8 @@ variants:
   - id: standard
     label: Standard
     ingredients:  # Entwurf aus incoming/rezepte-sauerteig.md (normale Größe), TODO(valentin): prüfen
-      - { amount: 475, unit: g, name: Weizenmehl T65 }
+      # Einbau 09 (Valentin 2026-12-19): the light flours are one entry, as in BR-03; water unchanged
+      - { amount: 475, unit: g, name: "Weizenmehl T65/T55/550 S-Fit" }
       - { amount: 100, unit: g, name: Weizenvollkornmehl }
       - { amount: 385, unit: g, name: Wasser }
       - { amount: 120, unit: g, name: Starter }

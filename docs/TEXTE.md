@@ -843,7 +843,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 | Umschalter plan · Option 2 · br-04-saatenbrot.md › plans.tag.label | An einem Tag | fertig |
 | Umschalter plan · Notiz bei Hover/Antippen · br-04-saatenbrot.md › plans.tag.choiceNote | wenn's mal schnell gehen muss | fertig |
 | Stückliste · Kopf rechts (Ertrag) · br-04-saatenbrot.md › loaf.yieldLabel | 1 laib | fertig |
-| Stückliste · Pos. 01 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[0] | 475 g / Weizenmehl T65 | Entwurf |
+| Stückliste · Pos. 01 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[0] | 475 g / Weizenmehl T65/T55/550 S-Fit | Entwurf |
 | Stückliste · Pos. 02 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[1] | 100 g / Weizenvollkornmehl | Entwurf |
 | Stückliste · Pos. 03 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[2] | 385 g / Wasser | Entwurf |
 | Stückliste · Pos. 04 (Menge / Zutat) · br-04-saatenbrot.md › variants[0].ingredients[3] | 120 g / Starter | Entwurf |
@@ -1441,7 +1441,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-03-roggenmischbrot.md | tipp: gärkorb großzügig bemehlen | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-03-roggenmischbrot.md | – Valentin, 12/26 | fertig |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Code / Titel · pdf/[sheet].astro aus br-04-saatenbrot.md | BR-04 / Saatenbrot | fertig |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Weizenmehl T65 / 475 g | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Weizenmehl T65/T55/550 S-Fit / 475 g | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Weizenvollkornmehl / 100 g | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Wasser / 385 g | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Starter / 120 g | Entwurf |
