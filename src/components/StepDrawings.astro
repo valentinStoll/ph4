@@ -15,7 +15,9 @@
  * Toast, Focaccia and Ciabatta are not cut (Einbau 24); they show their
  * shaping in the same line types (src/lib/stepDrawings.ts names the kinds):
  * rolls and tin-rise (toast), dimples and dimple-section (focaccia), divide
- * (ciabatta). The words inside these drawings are drafts, as the mono line
+ * (ciabatta; one drawing per number of pieces, `data-factors` names the
+ * amounts it stands at, the recipe controls show the one of the chosen amount
+ * and without the script the 1× drawing stands). The words inside these drawings are drafts, as the mono line
  * below each drawing says ("entwurf").
  *
  * Scale: the loaf 8px per cm, 20 cm wide (loaf.widthCm of the round loaves);
@@ -289,48 +291,83 @@ function dimpleSection() {
   };
 }
 
-/** Ciabatta: the dough cut in two with the dough card, then both pieces upright on the tray. */
-function ciabattaDivide() {
-  // The dough from above, the card stands in the cut (seen on its edge).
+/**
+ * Ciabatta: the dough cut into `count` pieces with the dough card, then the
+ * pieces upright on the tray. One piece: the dough stays whole, no card, no cut.
+ */
+function ciabattaDivide(count: number) {
+  // The dough from above, the card stands in the last cut (seen on its edge).
   const doughTop = 9;
   const doughHeight = 38;
-  const half = 30;
   const cut = 4;
   const leftAt = 8;
   const corner = 9;
   const doughBottom = doughTop + doughHeight;
-  const cutAt = leftAt + half;
-  const halves = [
-    `M${cutAt} ${doughTop}H${leftAt + corner}A${corner} ${corner} 0 0 0 ${leftAt} ${doughTop + corner}V${doughBottom - corner}A${corner} ${corner} 0 0 0 ${leftAt + corner} ${doughBottom}H${cutAt}Z`,
-    `M${cutAt + cut} ${doughTop}H${cutAt + cut + half - corner}A${corner} ${corner} 0 0 1 ${cutAt + cut + half} ${doughTop + corner}V${doughBottom - corner}A${corner} ${corner} 0 0 1 ${cutAt + cut + half - corner} ${doughBottom}H${cutAt + cut}Z`,
-  ];
-  const card = { x: cutAt + 0.5, y: 1, width: cut - 1, height: doughHeight + 16 };
+  // Two pieces 30 wide each; more pieces get narrower, the dough a little longer.
+  const strip = count === 1 ? 64 : [30, 22, 18][count - 2];
+  const doughRight = leftAt + count * strip + (count - 1) * cut;
+  /** One strip of the dough: round corners only at the two ends of the dough. */
+  const stripPath = (index: number) => {
+    const from = leftAt + index * (strip + cut);
+    const to = from + strip;
+    const first = index === 0;
+    const last = index === count - 1;
+    const right = last
+      ? `H${to - corner}A${corner} ${corner} 0 0 1 ${to} ${doughTop + corner}V${doughBottom - corner}A${corner} ${corner} 0 0 1 ${to - corner} ${doughBottom}`
+      : `H${to}V${doughBottom}`;
+    const left = first
+      ? `H${from + corner}A${corner} ${corner} 0 0 1 ${from} ${doughBottom - corner}V${doughTop + corner}A${corner} ${corner} 0 0 1 ${from + corner} ${doughTop}`
+      : `H${from}V${doughTop}`;
+    return `M${first ? from + corner : from} ${doughTop}${right}${left}Z`;
+  };
+  const strips = Array.from({ length: count }, (_, index) => stripPath(index));
+  const cutAt = doughRight - strip - cut;
+  const card =
+    count > 1 ? { x: cutAt + 0.5, y: 1, width: cut - 1, height: doughHeight + 16 } : undefined;
   const shelfY = 4;
-  const labelX = cutAt + cut + half + 12;
-  // The tray from above with the two pieces upright, side by side.
-  const tray = { x: 1, y: doughBottom + 18, width: 112, height: 66, rx: 6 };
-  const piece = { width: 26, height: 50, rx: 6 };
-  const between = 22;
-  const firstX = round(tray.x + (tray.width - 2 * piece.width - between) / 2);
+  const labelX = doughRight + 12;
+  // The tray from above with the pieces upright, side by side.
+  const piece = { width: [26, 26, 24, 20][count - 1], height: 50, rx: 6 };
+  const between = [0, 22, 18, 16][count - 1];
+  const margin = 12;
+  const tray = {
+    x: 1,
+    y: doughBottom + 18,
+    width: Math.max(112, count * piece.width + (count - 1) * between + 2 * margin),
+    height: 66,
+    rx: 6,
+  };
+  const firstX = round(tray.x + (tray.width - count * piece.width - (count - 1) * between) / 2);
   const pieceY = tray.y + (tray.height - piece.height) / 2;
-  const pieces = [firstX, firstX + piece.width + between].map((x) => ({ x, y: pieceY, ...piece }));
+  const pieces = Array.from({ length: count }, (_, index) => ({
+    x: firstX + index * (piece.width + between),
+    y: pieceY,
+    ...piece,
+  }));
+  const trayBottom = tray.y + tray.height;
+  // The gap between the first two pieces: a thin line with two heads, and a leader to its word.
   const gapFrom = firstX + piece.width + 3;
   const gapTo = firstX + piece.width + between - 3;
   const gapY = round(pieceY + piece.height / 2);
   const gapCentre = (gapFrom + gapTo) / 2;
-  const trayBottom = tray.y + tray.height;
+  const head = between >= 20 ? 4 : 3;
   return {
-    width: Math.max(tray.x + tray.width + 1, labelX + labelWidth('teigkarte') + 6),
-    height: trayBottom + 17,
-    halves,
+    count,
+    width: Math.max(
+      tray.x + tray.width + 1,
+      card ? labelX + labelWidth('teigkarte') + 6 : doughRight + 1,
+    ),
+    height: trayBottom + (count > 1 ? 17 : 3),
+    strips,
     card,
-    cardLeader: `M${card.x + card.width} ${shelfY}H${labelX - 3}`,
+    cardLeader: card ? `M${card.x + card.width} ${shelfY}H${labelX - 3}` : '',
     cardLabelAt: [labelX, shelfY + 3.5],
     tray,
     pieces,
-    // The gap between the pieces: a thin line with two heads, and a leader to its word.
-    gap: `M${gapFrom} ${gapY}H${gapTo}M${gapFrom + 4} ${gapY - 3}L${gapFrom} ${gapY}L${gapFrom + 4} ${gapY + 3}M${gapTo - 4} ${gapY - 3}L${gapTo} ${gapY}L${gapTo - 4} ${gapY + 3}`,
-    gapLeader: `M${gapCentre} ${gapY + 4}V${trayBottom + 5}`,
+    gap:
+      count > 1
+        ? `M${gapFrom} ${gapY}H${gapTo}M${gapFrom + head} ${gapY - 3}L${gapFrom} ${gapY}L${gapFrom + head} ${gapY + 3}M${gapTo - head} ${gapY - 3}L${gapTo} ${gapY}L${gapTo - head} ${gapY + 3}M${gapCentre} ${gapY + 4}V${trayBottom + 5}`
+        : '',
     gapLabelAt: [gapCentre, trayBottom + 14],
   };
 }
@@ -389,6 +426,8 @@ const TIN_RISE_NOTE = 'stückgare';
 const DIMPLES_NOTE = 'dellen';
 const DIMPLE_SECTION_NOTE = 'delle im schnitt';
 const DIVIDE_NOTE = 'teilen';
+/* TODO(valentin): draft, the line below the ciabatta drawing when the dough stays in one piece. */
+const UNDIVIDED_NOTE = 'nicht teilen';
 const DRAFT_LABELS = {
   seamDown: 'naht unten',
   start: 'start',
@@ -653,51 +692,72 @@ const DRAFT_LABELS = {
           </span>
         );
       }
-      const divide = ciabattaDivide();
-      return (
-        <span class="step-drawing" data-drawing="divide" data-step={number}>
-          <svg
-            class="drawing"
-            width={divide.width}
-            height={divide.height}
-            viewBox={`0 0 ${divide.width} ${divide.height}`}
-            aria-hidden="true"
-            focusable="false"
+      // One drawing per number of pieces; each stands at the amounts that give that number.
+      const byPieces = new Map<number, string[]>();
+      for (const [factor, pieces] of Object.entries(drawing.piecesByFactor))
+        byPieces.set(pieces, [...(byPieces.get(pieces) ?? []), factor]);
+      return [...byPieces].map(([pieces, factors]) => {
+        const divide = ciabattaDivide(pieces);
+        return (
+          <span
+            class="step-drawing"
+            data-drawing="divide"
+            data-step={number}
+            data-pieces={pieces}
+            data-factors={factors.join(' ')}
+            hidden={!factors.includes('1')}
           >
-            {divide.halves.map((half) => (
-              <>
-                <path class="drawing__dots" stroke="none" d={half} />
-                <path class="drawing__edge" d={half} data-divide="half" />
-              </>
-            ))}
-            <rect class="drawing__paper drawing__thin" {...divide.card} data-divide="card" />
-            <path class="drawing__thin" d={divide.cardLeader} />
-            <text class="drawing__label" x={divide.cardLabelAt[0]} y={divide.cardLabelAt[1]}>
-              {DRAFT_LABELS.doughCard}
-            </text>
-            <rect class="drawing__edge" {...divide.tray} data-divide="tray" />
-            {divide.pieces.map((piece) => (
-              <>
-                <rect class="drawing__dots" stroke="none" {...piece} />
-                <rect class="drawing__edge" {...piece} data-divide="piece" />
-              </>
-            ))}
-            <path class="drawing__thin" d={divide.gap + divide.gapLeader} />
-            <text
-              class="drawing__label"
-              x={divide.gapLabelAt[0]}
-              y={divide.gapLabelAt[1]}
-              text-anchor="middle"
+            <svg
+              class="drawing"
+              width={divide.width}
+              height={divide.height}
+              viewBox={`0 0 ${divide.width} ${divide.height}`}
+              aria-hidden="true"
+              focusable="false"
             >
-              {DRAFT_LABELS.gap}
-            </text>
-          </svg>
-          <span class="drawing-note">
-            {DIVIDE_NOTE}
-            <DraftTag />
+              {divide.strips.map((strip) => (
+                <>
+                  <path class="drawing__dots" stroke="none" d={strip} />
+                  <path class="drawing__edge" d={strip} data-divide="strip" />
+                </>
+              ))}
+              {divide.card && (
+                <>
+                  <rect class="drawing__paper drawing__thin" {...divide.card} data-divide="card" />
+                  <path class="drawing__thin" d={divide.cardLeader} />
+                  <text class="drawing__label" x={divide.cardLabelAt[0]} y={divide.cardLabelAt[1]}>
+                    {DRAFT_LABELS.doughCard}
+                  </text>
+                </>
+              )}
+              <rect class="drawing__edge" {...divide.tray} data-divide="tray" />
+              {divide.pieces.map((piece) => (
+                <>
+                  <rect class="drawing__dots" stroke="none" {...piece} />
+                  <rect class="drawing__edge" {...piece} data-divide="piece" />
+                </>
+              ))}
+              {divide.gap && (
+                <>
+                  <path class="drawing__thin" d={divide.gap} data-divide="gap" />
+                  <text
+                    class="drawing__label"
+                    x={divide.gapLabelAt[0]}
+                    y={divide.gapLabelAt[1]}
+                    text-anchor="middle"
+                  >
+                    {DRAFT_LABELS.gap}
+                  </text>
+                </>
+              )}
+            </svg>
+            <span class="drawing-note">
+              {pieces === 1 ? UNDIVIDED_NOTE : DIVIDE_NOTE}
+              <DraftTag />
+            </span>
           </span>
-        </span>
-      );
+        );
+      });
     })}
   </span>
 )}
@@ -724,6 +784,19 @@ const DRAFT_LABELS = {
   }
 
   .step-drawing + .step-drawing {
+    margin-top: 12px;
+  }
+
+  /* The versions of one drawing per amount (ciabatta): one shows, none adds a gap of its own. */
+  .step-drawing[hidden] {
+    display: none;
+  }
+
+  .step-drawing[data-factors] + .step-drawing[data-factors] {
+    margin-top: 0;
+  }
+
+  .step-drawing:not([data-factors]) ~ .step-drawing[data-factors] {
     margin-top: 12px;
   }
 

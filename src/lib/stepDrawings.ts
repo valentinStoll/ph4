@@ -22,10 +22,15 @@
  * - dimples (BR-06): the tray from above with evenly spread dimples.
  * - dimple-section (BR-06): one dimple in section, the finger down to the
  *   bottom, the dough a little sprung back afterwards.
- * - divide (BR-07): the dough cut in two with the dough card, then both
- *   pieces upright side by side on the tray, with a gap.
+ * - divide (BR-07): the dough cut with the dough card, then the pieces
+ *   upright side by side on the tray, with a gap. The number of pieces
+ *   follows the amount (Valentin, 2026-12-19: 0,5× and 0,75× one piece, not
+ *   divided; 1× two; 1,5× three; 2× four); the step text of each factor must
+ *   say that number (src/lib/stepVersions.ts).
  */
 import type { RecipePlan } from './recipes';
+import { SCALE_FACTORS } from './scaling';
+import { stepTextAt } from './stepVersions';
 
 export type StepDrawing =
   | { kind: 'cut'; measure: string }
@@ -34,17 +39,21 @@ export type StepDrawing =
   | { kind: 'tin-rise'; measure: string }
   | { kind: 'dimples' }
   | { kind: 'dimple-section' }
-  | { kind: 'divide' };
+  | { kind: 'divide'; piecesByFactor: Record<string, number> };
 
 const LOAF_CUT: StepDrawing = { kind: 'cut', measure: '1 cm' };
 const rise = (goal: string): StepDrawing => ({ kind: 'rise', goal });
 const ROLLS: StepDrawing = { kind: 'rolls' };
 const TIN_RISE: StepDrawing = { kind: 'tin-rise', measure: '1,5–2 cm' };
 const DIMPLES: StepDrawing[] = [{ kind: 'dimples' }, { kind: 'dimple-section' }];
-const DIVIDE: StepDrawing = { kind: 'divide' };
+/** Ciabatta pieces per amount (Valentin, 2026-12-19). */
+const DIVIDE: StepDrawing = {
+  kind: 'divide',
+  piecesByFactor: { '0.5': 1, '0.75': 1, '1': 2, '1.5': 3, '2': 4 },
+};
 
-/** What the step text must say, word for word, for a drawing to stand at it. */
-function saidBy(drawing: StepDrawing): string[] {
+/** What the step text of a factor must say, word for word, for a drawing to stand at it. */
+function saidBy(drawing: StepDrawing, factor: number): string[] {
   switch (drawing.kind) {
     case 'cut':
     case 'tin-rise':
@@ -56,10 +65,10 @@ function saidBy(drawing: StepDrawing): string[] {
     case 'dimples':
     case 'dimple-section':
       return ['Dellen in den Teig drücken'];
-    case 'divide':
-      // TODO(valentin): the step text says "In 4 Streifen teilen", the drawing
-      // shows two pieces (his order of 2026-12-19); the text is not touched.
-      return ['teilen'];
+    case 'divide': {
+      const pieces = drawing.piecesByFactor[String(factor)];
+      return [pieces === 1 ? 'Nicht teilen' : `In ${pieces} Streifen teilen`];
+    }
   }
 }
 
@@ -113,11 +122,15 @@ export function stepDrawingsOf(
   for (const [number, atStep] of Object.entries(drawings)) {
     const step = plan.steps[Number(number) / 10 - 1];
     for (const drawing of atStep) {
-      const missing = step ? saidBy(drawing).find((said) => !plain(step.text).includes(said)) : '';
-      if (!step || missing !== undefined) {
-        throw new Error(
-          `stepDrawings (src/lib/stepDrawings.ts): ${recipeCode}, plan "${plan.id}", step ${number} does not say "${missing}"`,
-        );
+      for (const factor of SCALE_FACTORS) {
+        const missing = step
+          ? saidBy(drawing, factor).find((said) => !plain(stepTextAt(step, factor)).includes(said))
+          : '';
+        if (!step || missing !== undefined) {
+          throw new Error(
+            `stepDrawings (src/lib/stepDrawings.ts): ${recipeCode}, plan "${plan.id}", step ${number} at ${factor}× does not say "${missing}"`,
+          );
+        }
       }
       if (drawing.kind === 'rise' && !/^\+\d+(–\d+)? %$/.test(drawing.goal)) {
         throw new Error(

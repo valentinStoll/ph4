@@ -1,0 +1,39 @@
+---
+/**
+ * The text of one work-plan step (WorkPlan.astro). Weighed amounts ("30 g
+ * Leinsamen", ranges "10–15 g") are `[data-amount]` spans like the parts
+ * list, so "andere menge" scales them too (B-091, B-104).
+ */
+import { glueUnits } from '../lib/typography';
+import { stripDraftMarker } from '../lib/draftText';
+import { formatStepAmount, splitStepAmounts } from '../lib/scaling';
+
+interface Props {
+  text: string;
+}
+
+const parts = splitStepAmounts(stripDraftMarker(Astro.props.text));
+---
+
+{parts.map((part) =>
+  'text' in part ? (
+    glueUnits(part.text)
+  ) : (
+    <span
+      class="work-plan__amount"
+      data-amount={part.amount}
+      data-amount-to={part.amountTo}
+      data-dash={part.dash}
+      data-unit={part.unit}
+    >
+      {formatStepAmount(part, 1)}
+    </span>
+  ),
+)}
+
+<style>
+  /* Number and unit stay on one line, like glueUnits does for the other values. */
+  .work-plan__amount {
+    white-space: nowrap;
+  }
+</style>

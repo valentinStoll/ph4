@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-19. Gesamt: **1453 Texte**, davon **419 fertig**, **1021 Entwurf**, **13 TODO(valentin)**.
+Stand: 2026-12-19. Gesamt: **1461 Texte**, davon **419 fertig**, **1029 Entwurf**, **13 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -1243,7 +1243,7 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 
 Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 
-117 Texte: 18 fertig, 97 Entwurf, 2 TODO(valentin).
+125 Texte: 18 fertig, 105 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1294,7 +1294,11 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Arbeitsplan „An einem Tag“ · 050 · Dauer · br-07-ciabatta.md › plans.tag.steps[4].duration | ca. 3 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · 050 · Randnotiz · br-07-ciabatta.md › plans.tag.steps[4].note | nasse hände, sonst klebt alles. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 060 · br-07-ciabatta.md › plans.tag.steps[5].phase | Nachmittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[5].text | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 4 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[5].text | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 2 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang bei 2× · br-07-ciabatta.md › plans.tag.steps[5].textByFactor | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 4 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang bei 0,5× · br-07-ciabatta.md › plans.tag.steps[5].textByFactor | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. Nicht teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang bei 0,75× · br-07-ciabatta.md › plans.tag.steps[5].textByFactor | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. Nicht teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang bei 1,5× · br-07-ciabatta.md › plans.tag.steps[5].textByFactor | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 3 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Dauer · br-07-ciabatta.md › plans.tag.steps[5].duration | 30–40 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Randnotiz · br-07-ciabatta.md › plans.tag.steps[5].note | nicht mehr formen, nur teilen. die luft soll im teig bleiben. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[6].text | Den Ofen mit Blech und einer Schale Wasser auf 240 °C vorheizen, am besten schon während der Ruhezeit. Die Ciabatta mit dem Backpapier aufs heiße Blech setzen und 10 min mit Dampf backen. Dann die Wasserschale herausnehmen und 10–15 min fertig backen. | Entwurf |
@@ -1324,7 +1328,11 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Arbeitsplan „Über Nacht“ · Phase ab 080 · br-07-ciabatta.md › plans.nacht.steps[7].phase | Tag 2 | Entwurf |
 | Arbeitsplan „Über Nacht“ · 080 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[7].text | Den Teig 1–2 h bei Raumtemperatur akklimatisieren lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 080 · Dauer · br-07-ciabatta.md › plans.nacht.steps[7].duration | 1–2 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[8].text | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 4 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[8].text | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 2 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang bei 2× · br-07-ciabatta.md › plans.nacht.steps[8].textByFactor | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 4 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang bei 0,5× · br-07-ciabatta.md › plans.nacht.steps[8].textByFactor | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. Nicht teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang bei 0,75× · br-07-ciabatta.md › plans.nacht.steps[8].textByFactor | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. Nicht teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 090 · Arbeitsgang bei 1,5× · br-07-ciabatta.md › plans.nacht.steps[8].textByFactor | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 3 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. 30–40 min ruhen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 090 · Dauer · br-07-ciabatta.md › plans.nacht.steps[8].duration | 30–40 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · 090 · Randnotiz · br-07-ciabatta.md › plans.nacht.steps[8].note | nicht mehr formen, nur teilen. die luft soll im teig bleiben. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 100 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[9].text | Den Ofen mit Blech und einer Schale Wasser auf 240 °C vorheizen, am besten schon während der Ruhezeit. Die Ciabatta mit dem Backpapier aufs heiße Blech setzen und 10 min mit Dampf backen. Dann die Wasserschale herausnehmen und 10–15 min fertig backen. | Entwurf |
@@ -1546,7 +1554,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-07 Ciabatta („An einem Tag“, 1×) · Tageszeit ab Zeile 5 · pdf/[sheet].astro aus br-07-ciabatta.md | mittags | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-07-ciabatta.md | ca. 3 hstockgare, 4× falten alle 30 min, nasse hände, bis +70 % | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-07-ciabatta.md | nachmittags | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-07-ciabatta.md | 30–40 minauf bemehlte fläche kippen, nicht entgasen, 4 streifen, auf backpapier, leicht lang ziehen, ruhen | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-07-ciabatta.md | 30–40 minauf bemehlte fläche kippen, nicht entgasen, 2 streifen, auf backpapier, leicht lang ziehen, ruhen | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-07-ciabatta.md | ofen mit blech + wasserschale auf 240 °C vorheizen / mit papier aufs heiße blech, 10 min mit dampf / wasser raus, 10–15 min fertig | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-07-ciabatta.md | 30–40 minauskühlen | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Tipp · pdf/[sheet].astro aus br-07-ciabatta.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |

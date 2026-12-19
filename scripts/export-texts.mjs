@@ -876,6 +876,13 @@ for (const { file, slug, data } of recipes) {
         step.text,
         st(step.text),
       );
+      // A step whose wording follows the amount (the ciabatta's pieces).
+      for (const [factor, text] of Object.entries(step.textByFactor ?? {}))
+        row(
+          `${base} · Arbeitsgang bei ${String(factor).replace('.', ',')}× · ${src}.textByFactor`,
+          text,
+          st(text),
+        );
       if (step.duration) row(`${base} · Dauer · ${src}.duration`, step.duration, E);
       if (step.note) row(`${base} · Randnotiz · ${src}.note`, step.note, st(step.note));
     });

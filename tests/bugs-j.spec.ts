@@ -22,6 +22,7 @@ interface SourceStep {
   pdf?: string;
   duration: string;
   bake?: boolean;
+  pdfByFactor?: Record<string, string>;
 }
 
 /** Steps of every plan, read from the recipe frontmatter (default plan first). */
@@ -37,13 +38,21 @@ function recipePlans(slug: string): { id: string; steps: SourceStep[] }[] {
         ...block.matchAll(
           /\{ phase: ([^,]+), text: "([^"]*)"(?:, pdf: "([^"]*)")?, duration: "([^"]*)"(, bake: true)?/g,
         ),
-      ].map(([, phase, text, pdf, duration, bake]) => ({
-        phase,
-        text,
-        pdf,
-        duration,
-        bake: Boolean(bake),
-      })),
+      ].map((match) => {
+        const [, phase, text, pdf, duration, bake] = match;
+        // A step whose wording follows the amount (the ciabatta's pieces): its pdf lines per factor.
+        const line = block.slice(match.index).split('\n')[0];
+        const byFactor = line.match(/pdfByFactor: \{ ([^}]*) \}/)?.[1];
+        const pdfByFactor = byFactor
+          ? Object.fromEntries(
+              [...byFactor.matchAll(/"([\d.]+)": "([^"]*)"/g)].map(([, factor, wording]) => [
+                factor,
+                wording,
+              ]),
+            )
+          : undefined;
+        return { phase, text, pdf, duration, bake: Boolean(bake), pdfByFactor };
+      }),
     }));
 }
 
@@ -135,7 +144,7 @@ test.describe('B-092: PDF lines are never cut, the tip is one line', () => {
           expect(lines, sheet).toHaveLength(plan.steps.length);
           plan.steps.forEach((step, index) => {
             expect(step.pdf, `${slug} ${plan.id} step ${index + 1} has a pdf wording`).toBeTruthy();
-            const expected = scaleStepText(sheetLineText(step), factor);
+            const expected = scaleStepText(sheetLineText(step, factor), factor);
             // The bake step may carry the factor's bake-time hint after its text.
             if (step.bake) expect(lines[index].startsWith(expected), sheet).toBe(true);
             else expect(lines[index], sheet).toBe(expected);

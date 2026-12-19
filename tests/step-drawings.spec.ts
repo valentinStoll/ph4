@@ -317,7 +317,13 @@ test('ciabatta: cut in two with the dough card, both pieces upright on the tray 
     step: '060',
     place,
     labels: ['teigkarte', 'abstand'],
-    parts: { 'divide:half': 2, 'divide:card': 1, 'divide:tray': 1, 'divide:piece': 2 },
+    parts: {
+      'divide:strip': 2,
+      'divide:card': 1,
+      'divide:tray': 1,
+      'divide:piece': 2,
+      'divide:gap': 1,
+    },
     blue: 0,
     note: 'teilenentwurf',
     draftMark: 1,
@@ -340,6 +346,95 @@ test('ciabatta: cut in two with the dough card, both pieces upright on the tray 
   expect(pieces[0].y).toBe(pieces[1].y);
   expect(pieces[1].x - (pieces[0].x + pieces[0].width)).toBeGreaterThan(12);
   await expect(page.locator('[data-drawing="cut"]')).toHaveCount(0);
+});
+
+// Valentin, 2026-12-19: the pieces follow the amount. 0,5× and 0,75× one piece (not
+// divided), 1× two, 1,5× three, 2× four: step text, head of the parts list and drawing.
+for (const [factor, pieces, says, head] of [
+  ['0.5', 1, 'Nicht teilen, auf Backpapier heben', '1 Ciabatta'],
+  ['0.75', 1, 'Nicht teilen, auf Backpapier heben', '1 großes Ciabatta'],
+  ['1', 2, 'In 2 Streifen teilen, auf Backpapier heben', '2 Ciabatta'],
+  ['1.5', 3, 'In 3 Streifen teilen, auf Backpapier heben', '3 Ciabatta'],
+  ['2', 4, 'In 4 Streifen teilen, auf Backpapier heben', '4 Ciabatta'],
+] as const) {
+  test(`ciabatta at ${factor}×: ${pieces} piece(s) in the text, the head and the drawing`, async ({
+    page,
+  }, testInfo) => {
+    for (const plan of ['', 'nacht']) {
+      const query = [plan && `plan=${plan}`, factor !== '1' && `menge=${factor}`]
+        .filter(Boolean)
+        .join('&');
+      await openPage(page, recipeUrl('br-07-ciabatta', query ? `?${query}` : ''));
+      const step = page
+        .locator('.work-plan__table:not([hidden]) .work-plan__row')
+        .filter({ hasText: 'bemehlte Fläche' });
+      const text = (await step.locator('.work-plan__step-text').textContent())!
+        .replace(/[\u2060\u200B\uFEFF]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      expect(text).toBe(
+        `Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. ${says} und leicht in die Länge ziehen. 30–40 min ruhen lassen.`,
+      );
+      // The note keeps pointing at the step text.
+      await expect(step.locator('.work-plan__note')).toBeVisible();
+      await expect(page.locator('[data-yield]').first()).toHaveText(head);
+
+      const divide = (await shownDrawings(page)).filter((drawing) => drawing.kind === 'divide');
+      expect(divide).toHaveLength(1);
+      expect(divide[0]).toMatchObject({
+        place: isMobile(testInfo.project.name) ? 'step' : 'phase',
+        // One piece: no cut, no dough card, no gap.
+        labels: pieces === 1 ? [] : ['teigkarte', 'abstand'],
+        parts: {
+          'divide:strip': pieces,
+          'divide:tray': 1,
+          'divide:piece': pieces,
+          ...(pieces > 1 ? { 'divide:card': 1, 'divide:gap': 1 } : {}),
+        },
+        note: pieces === 1 ? 'nicht teilenentwurf' : 'teilenentwurf',
+        draftMark: 1,
+        insideCell: true,
+        labelsApart: true,
+      });
+      if (pieces === 1) expect(Object.keys(divide[0].parts)).not.toContain('divide:card');
+      const shown = page.locator('.work-plan__table:not([hidden]) [data-drawing="divide"]:visible');
+      await expect(shown).toHaveAttribute('data-pieces', String(pieces));
+      // The pieces stand inside the tray, upright, apart from each other.
+      const boxes = await shown.evaluate((drawing) => {
+        const box = (selector: string) =>
+          [...drawing.querySelectorAll<SVGGraphicsElement>(selector)].map((shape) => {
+            const { x, y, width, height } = shape.getBBox();
+            return { x, y, width, height };
+          });
+        return { tray: box('[data-divide="tray"]')[0], pieces: box('[data-divide="piece"]') };
+      });
+      boxes.pieces.forEach((piece, index) => {
+        expect(piece.height).toBeGreaterThan(piece.width * 1.5);
+        expect(piece.x).toBeGreaterThan(boxes.tray.x + 6);
+        expect(piece.x + piece.width).toBeLessThan(boxes.tray.x + boxes.tray.width - 6);
+        if (index > 0) {
+          const before = boxes.pieces[index - 1];
+          expect(piece.x - (before.x + before.width)).toBeGreaterThan(12);
+        }
+      });
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        ),
+      ).toBe(0);
+    }
+  });
+}
+
+test('ciabatta: the amount buttons change text and drawing in place', async ({ page }) => {
+  await openPage(page, recipeUrl('br-07-ciabatta', '?menge=2'));
+  const step = page
+    .locator('.work-plan__table:not([hidden]) .work-plan__row')
+    .filter({ hasText: 'bemehlte Fläche' });
+  await expect(step).toContainText('In 4 Streifen teilen');
+  await page.goto(recipeUrl('br-07-ciabatta', '?menge=0.5'));
+  await expect(step).toContainText('Nicht teilen');
+  await expect(step).not.toContainText('Streifen');
 });
 
 test('the Roggenmischbrot shows only the cut', async ({ page }) => {

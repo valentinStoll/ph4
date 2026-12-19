@@ -77,7 +77,7 @@ const bakeHint = recipe.bakeTimeHint
   ? BAKE_TIME_HINTS[factor]?.replace('backzeit ', '')
   : undefined;
 const sheetLines = toSheetLines(
-  deriveSheetLines(plan.steps)
+  deriveSheetLines(plan.steps, factor)
     // Weighed amounts in the steps follow the factor like the parts list (B-091).
     .map((line) => ({ ...line, text: scaleStepText(line.text, factor) }))
     .map((line, index) =>

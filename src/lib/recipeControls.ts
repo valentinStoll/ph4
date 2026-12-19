@@ -6,6 +6,9 @@
  *   (this includes ScheduleBar roots, which follow the same contract);
  * - `[data-amount]` cells (with `data-unit`; ranges also `data-amount-to`
  *   and `data-dash`) are rewritten for the factor;
+ * - `[data-step-version]` (a step text whose wording follows the amount) gets
+ *   the content of its sibling `<template data-factors="…">` of the factor,
+ *   and `[data-drawing][data-factors]` drawings show for their factors only;
  * - `[data-factor-hint]` (below the bake step of the work plan, `bake: true`)
  *   shows the bake-time hint of the active factor and stays hidden at 1×;
  * - buttons `[data-recipe-option="variant|plan|factor"][data-value]` set the
@@ -87,6 +90,22 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
     element.hidden = !hintText;
     // ", schätzung" stays on the line of the hint's end (B-103; round 12: comma).
     element.textContent = hintText ? `${hintText},\u00A0schätzung` : '';
+  });
+  // A step whose wording follows the amount: put in the wording of this factor
+  // (before the amounts below, so its grams are scaled like all others).
+  const factorOf = (element: HTMLElement) =>
+    (element.dataset.factors ?? '').split(' ').includes(String(state.factor));
+  root.querySelectorAll<HTMLElement>('[data-step-version]').forEach((version) => {
+    const wording = [
+      ...(version.parentElement?.querySelectorAll<HTMLTemplateElement>(
+        ':scope > template[data-factors]',
+      ) ?? []),
+    ].find(factorOf);
+    if (wording) version.replaceChildren(wording.content.cloneNode(true));
+  });
+  // Drawings that follow the amount (StepDrawings.astro, the ciabatta's pieces).
+  root.querySelectorAll<HTMLElement>('[data-drawing][data-factors]').forEach((drawing) => {
+    drawing.hidden = !factorOf(drawing);
   });
   root.querySelectorAll<HTMLElement>('[data-amount]').forEach((element) => {
     const { amount, amountTo, dash, unit = '' } = element.dataset;

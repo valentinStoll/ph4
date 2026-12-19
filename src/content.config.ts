@@ -80,6 +80,14 @@ const durationSchema = z
     'duration must look like "45 min", "3–4 h", "1–1,5 h" (quote values with a comma)',
   );
 
+/** Factors of "andere menge" other than 1× (src/lib/scaling.ts, SCALE_FACTORS). */
+const OTHER_FACTORS = ['0.5', '0.75', '1.5', '2'];
+const stepWordingByFactorSchema = z
+  .record(z.string(), z.string().min(1))
+  .refine((wordings) => Object.keys(wordings).every((factor) => OTHER_FACTORS.includes(factor)), {
+    message: `wording by factor: the keys must be factors other than 1 (${OTHER_FACTORS.join(', ')})`,
+  });
+
 const stepSchema = z.object({
   phase: z.string().min(1),
   text: z.string().min(1),
@@ -96,6 +104,12 @@ const stepSchema = z.object({
   pdf: z.string().min(1).optional(),
   // Bake step: the hint for other amounts ("andere menge") sits next to its time.
   bake: z.boolean().optional(),
+  // Wording at other amounts where the step itself changes, not only its grams
+  // (Valentin, 2026-12-19: the ciabatta is divided into as many pieces as the
+  // amount gives). `text` and `pdf` are the 1× wording; a factor without an
+  // entry keeps them (src/lib/stepVersions.ts).
+  textByFactor: stepWordingByFactorSchema.optional(),
+  pdfByFactor: stepWordingByFactorSchema.optional(),
 });
 
 const scheduleSegmentSchema = z

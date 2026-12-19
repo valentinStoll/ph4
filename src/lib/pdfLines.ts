@@ -1,5 +1,6 @@
 // Content preparation for the recipe PDF (SPEC §8, PDF3-4-Lebendig-Spalte).
 import { TODO_MARKER, stripDraftMarker } from './draftText';
+import { stepPdfAt, stepTextAt } from './stepVersions';
 
 export interface PdfLine {
   /** Daypart label ("mittags") or, for steps outside the dayparts, the plan's phase ("tag 2"). */
@@ -70,15 +71,21 @@ interface PlanStepInput {
   pdf?: string;
   /** The baking step: its times are in the text, so no duration is added. */
   bake?: boolean;
+  /** Wording at other amounts (src/lib/stepVersions.ts). */
+  textByFactor?: Record<string, string>;
+  pdfByFactor?: Record<string, string>;
 }
 
 /**
  * The sheet line of one work-plan step (B-092): the step's `pdf` wording, else
  * the full step text (only a leading "Entwurf:" marker and the closing full
- * stop dropped). Never cut automatically.
+ * stop dropped). Never cut automatically. A step whose wording follows the
+ * amount gives the line of that factor.
  */
-export function sheetLineText(step: PlanStepInput): string {
-  return step.pdf ?? stripDraftMarker(step.text).replace(/\.\s*$/, '');
+export function sheetLineText(step: PlanStepInput, factor = 1): string {
+  return (
+    stepPdfAt(step, factor) ?? stripDraftMarker(stepTextAt(step, factor)).replace(/\.\s*$/, '')
+  );
 }
 
 /**
@@ -86,8 +93,9 @@ export function sheetLineText(step: PlanStepInput): string {
  * (round 12, "·" list, 11): none for the bake step (its times are in the
  * text) or when the line already names it.
  */
-export function sheetLineDuration(step: PlanStepInput): string | undefined {
-  if (step.bake || !step.duration || sheetLineText(step).includes(step.duration)) return undefined;
+export function sheetLineDuration(step: PlanStepInput, factor = 1): string | undefined {
+  if (step.bake || !step.duration || sheetLineText(step, factor).includes(step.duration))
+    return undefined;
   return step.duration;
 }
 
@@ -96,11 +104,11 @@ export function sheetLineDuration(step: PlanStepInput): string | undefined {
 export const SHEET_PART_SEPARATOR = ' · ';
 
 /** Sheet lines of a plan: one line per step, grouped by the step's phase. */
-export function deriveSheetLines(steps: PlanStepInput[]): PdfLine[] {
+export function deriveSheetLines(steps: PlanStepInput[], factor = 1): PdfLine[] {
   return steps.map((step) => ({
     part: step.phase.toLowerCase(),
-    text: sheetLineText(step),
-    duration: sheetLineDuration(step),
+    text: sheetLineText(step, factor),
+    duration: sheetLineDuration(step, factor),
   }));
 }
 
