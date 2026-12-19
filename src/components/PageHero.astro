@@ -86,7 +86,7 @@ const hasVisual = Astro.slots.has('visual');
   .page-hero__subtitle {
     max-width: 34ch;
     margin-top: var(--hero-subtitle-gap);
-    font-size: 20px;
+    font-size: var(--fs-lead);
     line-height: 1.45;
   }
 
@@ -152,7 +152,7 @@ const hasVisual = Astro.slots.has('visual');
       grid-area: subtitle;
       min-height: 0;
       margin: 0 0 10px;
-      font-size: 16px;
+      font-size: var(--fs-body);
     }
 
     .page-hero--visual .page-hero__extra {
@@ -162,7 +162,7 @@ const hasVisual = Astro.slots.has('visual');
 
     .page-hero__subtitle {
       min-height: 0;
-      font-size: 16px;
+      font-size: var(--fs-body);
     }
   }
 </style>

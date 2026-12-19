@@ -23,9 +23,28 @@
   --font-hand: 'Rock Salt', cursive;
   --font-pdf-hand: 'Caveat', cursive;
 
-  /* Type scale */
-  --fs-body: 19px; /* desktop 17–21px; 16px on mobile (see below) */
-  --lh-body: 1.45;
+  /*
+   * Type scale (design round M-03). The same role has the same size
+   * everywhere; components take their size from here instead of a number.
+   * Display (Big Shoulders Display 900): eight steps. The fluid page titles
+   * (--hero-title-size, recipe list names, home starter heading) stay their own.
+   */
+  --fs-display-xs: 16px; /* labels in a cell: "detail", "genießen", amount factors */
+  --fs-display-s: 20px; /* toggle segments */
+  --fs-display-sub: 24px; /* subheading inside running text, title block object */
+  --fs-display-m: 30px; /* buttons, menu links, small sheet headings (Stückliste) */
+  --fs-display-phase: 34px; /* work plan phases (SPEC §5), starter stages */
+  --fs-display-l: 40px; /* FAQ questions and their "+", "Rezepte" */
+  --fs-display-xl: 56px; /* section headings; FAQ topics (34px on mobile, see below) */
+  --fs-display-2xl: 72px; /* home section headings (desktop) */
+  /* Text (Schibsted Grotesk): five sizes. */
+  --fs-lead: 20px; /* intro lead, page subtitle */
+  --fs-body: 19px; /* running text; desktop 17–21px, 16px on mobile (see below) */
+  --fs-step: 18px; /* work plan step (margin notes hang on its lines), card values */
+  --fs-table: 17px; /* parts list, flour sheet, card descriptions */
+  --fs-small: 15px; /* variant description, fine print */
+  --lh-body: 1.45; /* running text, everywhere */
+  --lh-table: 1.35; /* tables and cards */
   --lh-display: 0.86; /* SPEC: .82–.9 */
   --fs-mono: 12px; /* SPEC: 9–13px */
   --fs-hand: 15px; /* SPEC: 12–17px */
@@ -72,7 +91,6 @@
   --hero-pad-bottom: clamp(28px, 4.4vh, 60px);
   --hero-subtitle-gap: clamp(18px, 2.8vh, 30px);
   --hero-meta-gap: 14px;
-  --section-heading-size: 56px;
   --section-heading-leading: 1;
 
   /* Texture tile sizes (SPEC §1 surfaces) */
@@ -86,7 +104,7 @@
     --page-margin: 18px;
     --grid-gutter: 16px;
     --hero-title-size: 64px;
-    --section-heading-size: 34px;
+    --fs-display-xl: 34px; /* section headings on mobile */
     --section-heading-leading: 0.9;
   }
 }

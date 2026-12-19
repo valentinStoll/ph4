@@ -68,7 +68,7 @@ const titleId = `${id}-title`;
   .home-fold :global(.home-fold__heading) {
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: 72px;
+    font-size: var(--fs-display-2xl);
     line-height: 0.9;
     text-transform: uppercase;
     transition: color var(--dur-fast) var(--ease);
@@ -85,7 +85,7 @@ const titleId = `${id}-title`;
     justify-self: end;
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: 44px;
+    font-size: var(--fs-display-l);
     line-height: 1;
     transition: transform var(--dur-half) var(--ease);
   }
@@ -114,11 +114,11 @@ const titleId = `${id}-title`;
     }
 
     .home-fold :global(.home-fold__heading) {
-      font-size: 34px;
+      font-size: var(--fs-display-xl);
     }
 
     .home-fold__plus {
-      font-size: 34px;
+      font-size: var(--fs-display-xl);
     }
 
     /* Tap target at least 44px tall, as everywhere else (review P-10). */

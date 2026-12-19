@@ -102,8 +102,8 @@ const VIDEO_NOTE = 'hier wird das mehl noch ganz traditionell gemahlen';
   .flour-sheet__intro {
     max-width: 60ch;
     margin-bottom: 16px;
-    font-size: 17px;
-    line-height: 1.5;
+    font-size: var(--fs-table);
+    line-height: var(--lh-body);
   }
 
   /* Rows left, the mill video right of them (round 7, blocks 46/48). */
@@ -147,14 +147,14 @@ const VIDEO_NOTE = 'hier wird das mehl noch ganz traditionell gemahlen';
     max-width: 70ch;
     margin-top: 12px;
     color: var(--muted);
-    font-size: 13px;
-    line-height: 1.5;
+    font-size: var(--fs-small);
+    line-height: var(--lh-body);
   }
 
   /* 390: the video under the brand's rows. */
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .flour-sheet__intro {
-      font-size: 16px;
+      font-size: var(--fs-body);
     }
 
     .flour-sheet__card--video .flour-sheet__body {

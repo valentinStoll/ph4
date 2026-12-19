@@ -214,7 +214,7 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
     padding: 14px 16px 14px 0;
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: 34px;
+    font-size: var(--fs-display-phase);
     line-height: 0.9;
     text-align: left;
     text-transform: uppercase;
@@ -240,8 +240,8 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
 
   .work-plan__text {
     padding: 13px 16px 13px 0;
-    font-size: 18px;
-    line-height: 1.45;
+    font-size: var(--fs-step);
+    line-height: var(--lh-body);
   }
 
   .work-plan__step-text,
@@ -356,7 +356,7 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
 
     .work-plan__text {
       padding: 12px 0 0;
-      font-size: 16px;
+      font-size: var(--fs-body);
     }
 
     .work-plan__row > .work-plan__duration {

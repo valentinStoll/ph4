@@ -48,7 +48,7 @@ const { topics } = Astro.props;
     /* Clear gap before the first topic heading, so the two Display lines do
      * not read as one block. */
     margin-bottom: var(--space-l);
-    font-size: 72px;
+    font-size: var(--fs-display-2xl);
     line-height: 0.9;
   }
 
@@ -73,7 +73,7 @@ const { topics } = Astro.props;
     margin-bottom: 12px;
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: 56px;
+    font-size: var(--fs-display-xl);
     line-height: 0.9;
     text-transform: uppercase;
   }
@@ -87,7 +87,7 @@ const { topics } = Astro.props;
      * the 28px topic heading do not read as one heading (B-096). */
     .home-lessons :global(.home-lessons__heading) {
       margin-bottom: 40px;
-      font-size: 34px;
+      font-size: var(--fs-display-xl);
       line-height: 0.9;
     }
 

@@ -117,7 +117,7 @@
   display: block;
   padding: 6px 0;
   border-top: var(--rule-thin) solid var(--ink);
-  font-size: 30px;
+  font-size: var(--fs-display-m);
   line-height: 1;
   text-decoration: none;
   transition:

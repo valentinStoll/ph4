@@ -222,3 +222,134 @@ test.describe('M-02 viewfinder corners', () => {
     expect(room.reach).toBeLessThanOrEqual(room.side);
   });
 });
+
+// ---------- M-03: type scale ----------
+
+test.describe('M-03 type scale', () => {
+  const PAGES = ['', 'rezepte/br-01-weizenbrot/', 'rezepte/br-03-roggenmischbrot/', 'starter/'];
+  /** --fs-display-xs … --fs-display-2xl (tokens.css). */
+  const DISPLAY_SCALE = [16, 20, 24, 30, 34, 40, 56, 72];
+  /** --fs-lead, --fs-body, --fs-step, --fs-table, --fs-small. */
+  const TEXT_SCALE = [20, 19, 18, 17, 15];
+  /** Fluid titles keep their own tokens: page titles, recipe list names, home starter heading. */
+  const FLUID_FROM = 100;
+
+  /** Font sizes and line heights of all visible text, per family, with every fold open. */
+  const measureType = (page: import('@playwright/test').Page) =>
+    page.evaluate(() => {
+      for (const details of document.querySelectorAll('details')) details.open = true;
+      const sizes: Record<string, { size: number; leading: number; sample: string }[]> = {};
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const element = walker.currentNode.parentElement!;
+        if (!walker.currentNode.textContent?.trim()) continue;
+        if (element.closest('script, style, noscript, template, .visually-hidden')) continue;
+        const style = getComputedStyle(element);
+        const box = element.getBoundingClientRect();
+        if (style.visibility === 'hidden' || box.width === 0 || box.height === 0) continue;
+        const family = style.fontFamily.split(',')[0].replace(/"/g, '');
+        const size = parseFloat(style.fontSize);
+        const leading = Math.round((parseFloat(style.lineHeight) / size) * 100) / 100;
+        const sample = `${element.tagName.toLowerCase()}.${element.classList[0] ?? ''}`;
+        (sizes[family] ??= []).push({ size, leading, sample });
+      }
+      return sizes;
+    });
+
+  for (const path of PAGES) {
+    test(`/${path}: desktop display and text sizes come from the scale`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name.startsWith('mobile'), 'mobile has its own steps');
+      await page.goto(`${basePath()}${path}`);
+      await page.evaluate(() => document.fonts.ready);
+      const type = await measureType(page);
+
+      const offScaleDisplay = (type['Big Shoulders Display'] ?? []).filter(
+        ({ size, sample }) =>
+          !DISPLAY_SCALE.includes(size) &&
+          size < FLUID_FROM &&
+          // The small button (18px) goes with M-05.
+          sample !== 'a.button',
+      );
+      expect(offScaleDisplay).toEqual([]);
+
+      const offScaleText = (type['Schibsted Grotesk'] ?? []).filter(
+        ({ size }) => !TEXT_SCALE.includes(size),
+      );
+      expect(offScaleText).toEqual([]);
+    });
+
+    test(`/${path}: text leading is 1.45 (running text) or 1.35 (tables, cards)`, async ({
+      page,
+    }) => {
+      await page.goto(`${basePath()}${path}`);
+      await page.evaluate(() => document.fonts.ready);
+      const type = await measureType(page);
+      const offLeading = (type['Schibsted Grotesk'] ?? []).filter(
+        ({ leading, sample }) =>
+          ![1.45, 1.35].includes(leading) &&
+          // The variant description in the recipe head is left as it is (plan M-03).
+          !sample.includes('recipe-variant-info'),
+      );
+      expect(offLeading).toEqual([]);
+    });
+  }
+
+  test('merged steps: "+" matches the question, "genießen" and the title block object', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name.startsWith('mobile'), 'desktop sizes');
+    const sizeOf = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((element) => getComputedStyle(element).fontSize);
+    await page.goto(HOME);
+    expect(await sizeOf('.faq-item__plus')).toBe('40px');
+    expect(await sizeOf('.faq-item__question')).toBe('40px');
+    expect(await sizeOf('.home-fold__plus')).toBe('40px');
+    expect(await sizeOf('.flour-sheet__fine-print')).toBe('15px');
+    await page.goto(`${basePath()}rezepte/br-03-roggenmischbrot/`);
+    expect(await sizeOf('.sh__end')).toBe('16px');
+    expect(await sizeOf('.title-block__object')).toBe('24px');
+    // "Roggenmischbrot" stays on one line in the title block.
+    const lineCount = await page
+      .locator('.title-block__object')
+      .first()
+      .evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return range.getClientRects().length;
+      });
+    expect(lineCount).toBe(1);
+  });
+
+  test('"genießen" fits its box at 16px', async ({ page }) => {
+    await page.goto(`${basePath()}rezepte/br-01-weizenbrot/`);
+    const fits = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.schedule__end')]
+        .filter((element) => element.getBoundingClientRect().width > 0)
+        .map((element) => {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          const text = range.getBoundingClientRect();
+          const box = element.getBoundingClientRect();
+          return (
+            text.left >= box.left &&
+            text.right <= box.right &&
+            text.top >= box.top &&
+            text.bottom <= box.bottom
+          );
+        }),
+    );
+    expect(fits.length).toBeGreaterThan(0);
+    expect(fits.every(Boolean)).toBe(true);
+  });
+
+  test('the old section heading token is gone', () => {
+    for (const { file, css } of styleSources()) {
+      expect(css, file).not.toContain('--section-heading-size');
+    }
+  });
+});

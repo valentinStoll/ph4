@@ -126,7 +126,7 @@ const isLong = blocks.length >= 3;
   .faq-item__question {
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: 40px;
+    font-size: var(--fs-display-l);
     line-height: 0.95;
     text-transform: uppercase;
     transition: color var(--dur-fast) var(--ease);
@@ -142,7 +142,7 @@ const isLong = blocks.length >= 3;
     justify-self: end;
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: 44px;
+    font-size: var(--fs-display-l);
     line-height: 1;
     transition: transform var(--dur-half) var(--ease);
   }
@@ -154,8 +154,8 @@ const isLong = blocks.length >= 3;
   .faq-item__answer {
     max-width: 60ch;
     margin: 0 0 20px;
-    font-size: 19px;
-    line-height: 1.5;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
     animation: faq-item-open var(--dur-half) var(--ease) both;
   }
 
@@ -170,7 +170,7 @@ const isLong = blocks.length >= 3;
     margin: 1.3em 0 6px;
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: 24px;
+    font-size: var(--fs-display-sub);
     line-height: 1.1;
     text-transform: uppercase;
   }
@@ -287,7 +287,7 @@ const isLong = blocks.length >= 3;
 
     .faq-item__plus {
       grid-area: plus;
-      font-size: 24px;
+      font-size: var(--fs-display-sub);
     }
 
     .faq-item--answer-aside .faq-item__body {
@@ -309,7 +309,7 @@ const isLong = blocks.length >= 3;
     .faq-item--tagged .faq-item__answer,
     .faq-item--answer-large .faq-item__answer {
       margin: 0 0 14px;
-      font-size: 16px;
+      font-size: var(--fs-body);
     }
   }
 </style>
