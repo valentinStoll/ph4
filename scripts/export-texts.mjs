@@ -501,6 +501,15 @@ for (const topic of TOPICS) {
         ),
       );
     }
+    // Valentin's own equipment: names, measures and details of the drawn sheet.
+    (entry.equipment ?? []).forEach((piece, n) => {
+      const where = `${at} · Equipment-Blatt · Teil ${n + 1}`;
+      const path = `general.md › entries[${i}].equipment[${n}]`;
+      row(`${where} · Name · ${path}.name`, piece.name, E);
+      if (piece.width) row(`${where} · Maß (Breite) · ${path}.width`, piece.width, E);
+      if (piece.height) row(`${where} · Maß (Höhe) · ${path}.height`, piece.height, E);
+      if (piece.detail) row(`${where} · Zusatzzeile · ${path}.detail`, piece.detail, E);
+    });
   }
 }
 

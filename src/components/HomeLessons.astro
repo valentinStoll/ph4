@@ -8,6 +8,7 @@
  * so the questions line up. All start closed. The flour table is its own
  * section above (FlourTable, round 5 block 22).
  */
+import DrawingPatterns from './DrawingPatterns.astro';
 import FaqItem from './FaqItem.astro';
 import Reveal from './Reveal.astro';
 import type { LessonTopic } from '../lib/recipes';
@@ -20,6 +21,7 @@ const { topics } = Astro.props;
 ---
 
 <section class="home-lessons" aria-labelledby="gelernt" data-home-section="lessons">
+  <DrawingPatterns />
   <Reveal as="h2" id="gelernt" class="home-lessons__heading">
     Was ich gelernt habe
   </Reveal>

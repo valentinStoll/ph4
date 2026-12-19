@@ -126,6 +126,7 @@ entries:
     question: "Der Toast geht in der Form nicht bis zum Deckel auf."
     answer: "Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied."
   # Equipment
+  # TODO(valentin): the section "Gärkorb" in this answer is a draft ("Entwurf: ").
   - topic: Equipment
     question: "Was brauche ich am Anfang?"
     answer: |-
@@ -145,7 +146,31 @@ entries:
 
       Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm.
 
+      ### Gärkorb
+
+      Entwurf: Einen Gärkorb würde ich mir von Anfang an besorgen, weil er für die Gare wirklich wichtig ist. Im Notfall geht am Anfang aber auch eine Schüssel. Was du dabei beachten solltest, steht weiter oben bei der Frage zum zu kleinen Gärkorb.
+
       ### Für den Anfang
 
       Zusammengefasst tun es für den Anfang ein Gärkorb und ein Glas für den Starter. Einen Gusseisentopf kannst du dir besorgen, wenn du merkst, dass dir das Backen Spaß macht. Vorher reicht auch eine Schale Wasser im Ofen, so wie beim Ciabatta.
+    # One drawing beside each section (Valentin, 2026-12-19); "Für den Anfang" has none.
+    figures:
+      Gläser: [starter-jar]
+      Topf: [pot]
+      Rühren und Kneten: [spoon, dough-whisk]
+      Gärkorb: [basket-round]
+  # TODO(valentin): question, answer and labels are a draft (Arbeitstitel), the
+  # measures are yours. Remove `draft: true` once you have approved the texts.
+  - topic: Equipment
+    draft: true
+    question: "Welches Equipment benutze ich?"
+    answer: "Das sind die Sachen, mit denen ich backe. Die Knetmaschine hilft und macht es entspannter, vor allem beim Toast, den man länger kneten muss."
+    equipment:
+      - { kind: basket-round, name: "Gärkorb rund", width: "ø 22 cm", height: "9,5 cm" }
+      - { kind: basket-oval, name: "Gärkorb oval", width: "25 cm", height: "15 cm", detail: "8 cm hoch" }
+      - { kind: pot, name: "Ikea VARDAGEN Topf", width: "ø 22 cm", height: "11 cm", detail: "gusseisen · 3 l" }
+      - { kind: roaster, name: "Le Creuset ovaler Bräter", width: "29 cm", detail: "gusseisen · 4,7 l" }
+      - { kind: starter-jar, name: "Starterglas" }
+      - { kind: blade, name: "Klinge" }
+      - { kind: mixer, name: "Knetmaschine" }
 ---

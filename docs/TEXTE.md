@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-18. Gesamt: **1423 Texte**, davon **411 fertig**, **990 Entwurf**, **22 TODO(valentin)**.
+Stand: 2026-12-19. Gesamt: **1444 Texte**, davon **411 fertig**, **1011 Entwurf**, **22 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -102,7 +102,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-189 Texte: 122 fertig, 67 Entwurf, 0 TODO(valentin).
+210 Texte: 122 fertig, 88 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -293,8 +293,29 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 6 · general.md › entries[22].answer | Rühren und Kneten | Entwurf |
 | Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 7 · general.md › entries[22].answer | Den Danish Dough Whisk, also diesen Stab zum Umrühren, finde ich dagegen extrem unpraktisch und verwende ihn kaum. Ich rühre am Anfang lieber alles mit einem Löffel um und knete den Teig dann mit der Hand. | Entwurf |
 | Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 8 · general.md › entries[22].answer | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 9 · general.md › entries[22].answer | Für den Anfang | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 10 · general.md › entries[22].answer | Zusammengefasst tun es für den Anfang ein Gärkorb und ein Glas für den Starter. Einen Gusseisentopf kannst du dir besorgen, wenn du merkst, dass dir das Backen Spaß macht. Vorher reicht auch eine Schale Wasser im Ofen, so wie beim Ciabatta. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 9 · general.md › entries[22].answer | Gärkorb | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 10 · general.md › entries[22].answer | Entwurf: Einen Gärkorb würde ich mir von Anfang an besorgen, weil er für die Gare wirklich wichtig ist. Im Notfall geht am Anfang aber auch eine Schüssel. Was du dabei beachten solltest, steht weiter oben bei der Frage zum zu kleinen Gärkorb. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 11 · general.md › entries[22].answer | Für den Anfang | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 12 · general.md › entries[22].answer | Zusammengefasst tun es für den Anfang ein Gärkorb und ein Glas für den Starter. Einen Gusseisentopf kannst du dir besorgen, wenn du merkst, dass dir das Backen Spaß macht. Vorher reicht auch eine Schale Wasser im Ofen, so wie beim Ciabatta. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Frage · general.md › entries[23].question | Welches Equipment benutze ich? | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 1 · general.md › entries[23].answer | Das sind die Sachen, mit denen ich backe. Die Knetmaschine hilft und macht es entspannter, vor allem beim Toast, den man länger kneten muss. | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 1 · Name · general.md › entries[23].equipment[0].name | Gärkorb rund | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 1 · Maß (Breite) · general.md › entries[23].equipment[0].width | ø 22 cm | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 1 · Maß (Höhe) · general.md › entries[23].equipment[0].height | 9,5 cm | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 2 · Name · general.md › entries[23].equipment[1].name | Gärkorb oval | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 2 · Maß (Breite) · general.md › entries[23].equipment[1].width | 25 cm | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 2 · Maß (Höhe) · general.md › entries[23].equipment[1].height | 15 cm | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 2 · Zusatzzeile · general.md › entries[23].equipment[1].detail | 8 cm hoch | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 3 · Name · general.md › entries[23].equipment[2].name | Ikea VARDAGEN Topf | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 3 · Maß (Breite) · general.md › entries[23].equipment[2].width | ø 22 cm | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 3 · Maß (Höhe) · general.md › entries[23].equipment[2].height | 11 cm | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 3 · Zusatzzeile · general.md › entries[23].equipment[2].detail | gusseisen · 3 l | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 4 · Name · general.md › entries[23].equipment[3].name | Le Creuset ovaler Bräter | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 4 · Maß (Breite) · general.md › entries[23].equipment[3].width | 29 cm | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 4 · Zusatzzeile · general.md › entries[23].equipment[3].detail | gusseisen · 4,7 l | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 5 · Name · general.md › entries[23].equipment[4].name | Starterglas | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 6 · Name · general.md › entries[23].equipment[5].name | Klinge | Entwurf |
+| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 7 · Name · general.md › entries[23].equipment[6].name | Knetmaschine | Entwurf |
 
 ## Starter
 

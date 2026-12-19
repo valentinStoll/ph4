@@ -1,0 +1,115 @@
+---
+/**
+ * Valentin's own equipment as line drawings on one paper sheet (FAQ answer
+ * "Welches Equipment benutze ich?", ideas round I-05 b). Every piece stands
+ * on the base line of its row; below it the name in Display and, where there
+ * is one, a mono line with what the drawing cannot show. Measures are
+ * dimension lines of the drawing (EquipmentFigure). Blue is the one measure
+ * of the first measured piece, everything else is ink. Phones: one below the
+ * other in the same rhythm. No JS.
+ */
+import EquipmentFigure from './EquipmentFigure.astro';
+import type { GeneralFaqEntry } from '../lib/recipes';
+
+interface Props {
+  pieces: NonNullable<GeneralFaqEntry['equipment']>;
+}
+
+const { pieces } = Astro.props;
+const firstMeasured = pieces.findIndex((piece) => piece.width);
+const spoken = (piece: Props['pieces'][number]) =>
+  [piece.name, piece.width, piece.height].filter(Boolean).join(', ');
+---
+
+<div class="equipment-sheet" data-equipment-sheet>
+  <ul class="equipment-sheet__pieces">
+    {pieces.map((piece, index) => (
+      <li class="equipment-sheet__piece">
+        <EquipmentFigure
+          kind={piece.kind}
+          width={piece.width}
+          height={piece.height}
+          accent={index === firstMeasured}
+          label={spoken(piece)}
+        />
+        <span class="equipment-sheet__name" aria-hidden="true">
+          {piece.name}
+        </span>
+        <span class="equipment-sheet__detail">{piece.detail}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .equipment-sheet {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 var(--space-m);
+    padding: var(--space-s) var(--space-s) var(--space-xs);
+    border: var(--rule) solid var(--ink);
+    background: var(--sheet);
+  }
+
+  .equipment-sheet__pieces {
+    display: grid;
+    grid-template-columns: repeat(4, 200px);
+    column-gap: var(--space-m);
+    row-gap: var(--space-m);
+    list-style: none;
+  }
+
+  /* Figure, name, detail: three rows shared by the pieces of a row, so base
+   * lines and captions line up. */
+  .equipment-sheet__piece {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 0;
+    justify-items: start;
+    align-items: end;
+  }
+
+  /* A bare drawing (no measure) stands on the same base line as the measured
+   * ones: their frame is 24 units taller below the base line. */
+  .equipment-sheet__piece :global(.equipment-figure[data-bare]) {
+    margin-bottom: calc(24px * var(--equipment-scale));
+  }
+
+  .equipment-sheet__name {
+    align-self: start;
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-xs);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .equipment-sheet__detail {
+    align-self: start;
+    min-height: 15px;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.5;
+    text-transform: lowercase;
+  }
+
+  @media (max-width: 1099px) {
+    .equipment-sheet__pieces {
+      grid-template-columns: repeat(3, 200px);
+    }
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .equipment-sheet {
+      width: auto;
+    }
+
+    .equipment-sheet__pieces {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-s);
+    }
+  }
+</style>

@@ -15,13 +15,21 @@
  * Answers keep Valentin's wording and are split into paragraphs and small
  * Display subheadings (src/lib/answerBlocks.ts; same style as the starter page
  * subheadings, QA Q8/Q26).
+ *
+ * Equipment (Valentin, 2026-12-19): an entry with `figures` shows one line
+ * drawing to the right of each named section, the text stays in the left
+ * half (phones: drawing below the text); an entry with `equipment` ends with
+ * the sheet of Valentin's own things. Drafts carry the small "entwurf" mark:
+ * at the question (`draft: true`) or at the end of a draft paragraph.
  */
-import { answerBlocks } from '../lib/answerBlocks';
+import { answerBlocks, answerSections } from '../lib/answerBlocks';
 import { glueUnits } from '../lib/typography';
+import DraftTag from './DraftTag.astro';
+import EquipmentFigure from './EquipmentFigure.astro';
+import EquipmentSheet from './EquipmentSheet.astro';
 import Tag from './Tag.astro';
 import type { GeneralFaqEntry } from '../lib/recipes';
 import ExplodedLoaf from '../ideas/i04-exploded-loaf/ExplodedLoaf.astro';
-import EquipmentDrawings from '../ideas/i05-equipment/EquipmentDrawings.astro';
 import LoafPartNumber from '../ideas/i04-exploded-loaf/LoafPartNumber.astro';
 import { IDEAS_ENABLED } from '../lib/ideas';
 
@@ -56,6 +64,14 @@ const {
 const blocks = answerBlocks(entry.answer);
 // Two columns only pay off for answers with several paragraphs.
 const isLong = blocks.length >= 3;
+const { figures } = entry;
+const sections = figures ? answerSections(blocks) : [];
+const unknownSection = Object.keys(figures ?? {}).find(
+  (heading) => !sections.some((section) => section.heading === heading),
+);
+if (unknownSection) {
+  throw new Error(`FaqItem: "${entry.question}" has no section "${unknownSection}" for its figure`);
+}
 ---
 
 {IDEAS_ENABLED && <ExplodedLoaf question={entry.question} />}
@@ -72,27 +88,53 @@ const isLong = blocks.length >= 3;
   <summary class="faq-item__summary">
     {showTag && <span class="faq-item__tag">{entry.tag && <Tag label={entry.tag} />}</span>}
     {IDEAS_ENABLED && <LoafPartNumber question={entry.question} />}
-    <span class="faq-item__question">{glueUnits(entry.question)}</span>
+    <span class="faq-item__question">
+      {glueUnits(entry.question)}
+      {entry.draft && <DraftTag />}
+    </span>
     <span class="faq-item__plus" aria-hidden="true">
       +
     </span>
   </summary>
   <div class="faq-item__body">
-    <div class="faq-item__answer">
-      {blocks.map((block) =>
-        block.kind === 'subheading' ? (
-          <>
-            <h4 class="faq-item__subheading">{block.text}</h4>
-            {IDEAS_ENABLED && (
-              <EquipmentDrawings question={entry.question} subheading={block.text} />
+    {figures ? (
+      <div class="faq-item__answer faq-item__answer--figures">
+        {sections.map((section) => (
+          <div class="faq-item__section">
+            <div class="faq-item__section-text">
+              {section.heading && <h4 class="faq-item__subheading">{section.heading}</h4>}
+              {section.paragraphs.map((block) => (
+                <p>
+                  {glueUnits(block.text)}
+                  {block.draft && <DraftTag />}
+                </p>
+              ))}
+            </div>
+            {section.heading && figures[section.heading] && (
+              <div class="faq-item__figure" data-section-figure={section.heading}>
+                {figures[section.heading].map((kind) => (
+                  <EquipmentFigure kind={kind} />
+                ))}
+              </div>
             )}
-          </>
-        ) : (
-          <p>{glueUnits(block.text)}</p>
-        ),
-      )}
-    </div>
-    {IDEAS_ENABLED && <EquipmentDrawings question={entry.question} />}
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="faq-item__answer">
+        {blocks.map((block) =>
+          block.kind === 'subheading' ? (
+            <h4 class="faq-item__subheading">{block.text}</h4>
+          ) : (
+            <p>
+              {glueUnits(block.text)}
+              {block.draft && <DraftTag />}
+            </p>
+          ),
+        )}
+      </div>
+    )}
+    {entry.equipment && <EquipmentSheet pieces={entry.equipment} />}
     {answerLayout === 'aside' && (
       <p class="faq-item__aside">
         {entry.tag && <Tag label={entry.tag} />}
@@ -183,6 +225,37 @@ const isLong = blocks.length >= 3;
     font-size: var(--fs-display-sub);
     line-height: 1.1;
     text-transform: uppercase;
+  }
+
+  /* Answer with drawings: each section is a row of two halves, text left,
+   * its one drawing right, standing on the last line of the section. */
+  .faq-item__answer--figures {
+    max-width: none;
+  }
+
+  .faq-item__section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-l);
+    align-items: end;
+  }
+
+  .faq-item__section + .faq-item__section {
+    margin-top: 1.3em;
+  }
+
+  .faq-item__section .faq-item__subheading {
+    margin-top: 0;
+  }
+
+  .faq-item__section-text {
+    align-self: start;
+  }
+
+  .faq-item__figure {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-s);
   }
 
   /* Variant A (aside): readable measure, tag and topic in the right space. */
@@ -318,6 +391,12 @@ const isLong = blocks.length >= 3;
       flex-direction: row;
       align-items: center;
       margin: -4px 0 14px;
+    }
+
+    /* Drawing below the text of its section, on the left. */
+    .faq-item__section {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 10px;
     }
 
     /* Between the 22px question and the 16px answer text. */

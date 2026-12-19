@@ -1,8 +1,7 @@
 /*
- * Line types of the family "Zeichnung" (ideas round, 17-auswahl.md): the one
- * new kind of image is the line drawing with a real measure. Shared by the
- * ideas of both areas; import it in the component of an idea
- * (`import '../drawing.css'`), never in global.css.
+ * Line types of the family "Zeichnung": the line drawing with a real measure
+ * (equipment drawings, gauge at the work plan). Import it in the component
+ * that draws (`import '../styles/drawing.css'`), never in global.css.
  *
  * Use on inline SVG. Every line says what it is (13-aesthetik.md, principle 3):
  *   .drawing            the <svg>: ink, no fill, strokes keep their px width
@@ -15,8 +14,7 @@
  *                       <DrawingPatterns /> once on the page)
  *   .drawing__paper     fill in the paper tone (covers lines behind a part)
  *   .drawing__label     mono 10px text inside the drawing
- *   .drawing-note       HTML line at a drawing, mono 10px: marks new words as
- *                       placeholders ("platzhalter: …", 17-auswahl.md)
+ *   .drawing-note       HTML line at a drawing, mono 10px
  */
 .drawing {
   display: block;

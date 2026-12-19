@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 
@@ -147,4 +148,217 @@ test('home starter button: one line, at least 44px tall (round 5: the only one)'
   });
   expect(lineCount).toBe(1);
   expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
+// Equipment drawings (ideas round I-05 b, Valentin 2026-12-19): one line
+// drawing beside each section of "Was brauche ich am Anfang?", and the sheet
+// of Valentin's own equipment in "Welches Equipment benutze ich?".
+test.describe('equipment drawings', () => {
+  const ACCENT = 'rgb(26, 53, 196)';
+  const INK = 'rgb(17, 17, 17)';
+  const AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+  const isMobile = (projectName: string) => projectName.startsWith('mobile');
+  const itemOf = (page: Page, question: string) =>
+    page.locator('.home-lessons .faq-item', {
+      has: page.locator('.faq-item__question', { hasText: question }),
+    });
+
+  async function openAnswer(page: Page, question: string) {
+    await open(page, '/');
+    const item = itemOf(page, question);
+    await item.locator('summary').click();
+    await expect(item.locator('.faq-item__answer')).toBeVisible();
+    return item;
+  }
+
+  test('one drawing to the right of each section, the text in the left half', async ({
+    page,
+  }, testInfo) => {
+    const item = await openAnswer(page, 'Was brauche ich am Anfang?');
+    await expect(item.locator('.faq-item__answer h4')).toHaveText([
+      'Gläser',
+      'Topf',
+      'Rühren und Kneten',
+      'Gärkorb',
+      'Für den Anfang',
+    ]);
+    // Section → drawings; "Für den Anfang" stays the summary without one.
+    const figures = await item.locator('.faq-item__section').evaluateAll((sections) =>
+      sections.map((section) => ({
+        heading: section.querySelector('h4')?.textContent?.trim() ?? null,
+        kinds: [...section.querySelectorAll('svg[data-equipment]')].map((svg) =>
+          svg.getAttribute('data-equipment'),
+        ),
+      })),
+    );
+    expect(figures).toEqual([
+      { heading: null, kinds: [] },
+      { heading: 'Gläser', kinds: ['starter-jar'] },
+      { heading: 'Topf', kinds: ['pot'] },
+      { heading: 'Rühren und Kneten', kinds: ['spoon', 'dough-whisk'] },
+      { heading: 'Gärkorb', kinds: ['basket-round'] },
+      { heading: 'Für den Anfang', kinds: [] },
+    ]);
+    // Bare drawings: ink only, no measure, decorative.
+    const drawings = item.locator('.faq-item__figure svg');
+    await expect(drawings.locator('text')).toHaveCount(0);
+    expect(
+      await drawings
+        .locator(':is(path, ellipse, rect, circle):not([stroke="none"])')
+        .evaluateAll((all) => [...new Set(all.map((shape) => getComputedStyle(shape).stroke))]),
+    ).toEqual([INK]);
+    for (const drawing of await drawings.all()) {
+      await expect(drawing).toHaveAttribute('aria-hidden', 'true');
+      // Fixed size (1.25 px per unit), cropped to the piece: never taller than the frame.
+      const box = (await drawing.boundingBox())!;
+      expect(box.height).toBeGreaterThan(40);
+      expect(box.height).toBeLessThanOrEqual(125);
+    }
+
+    const answer = (await item.locator('.faq-item__answer').boundingBox())!;
+    for (const section of await item.locator('.faq-item__section:has(.faq-item__figure)').all()) {
+      const text = (await section.locator('.faq-item__section-text').boundingBox())!;
+      const figure = (await section.locator('.faq-item__figure').boundingBox())!;
+      expect(text.x).toBeCloseTo(answer.x, 0);
+      if (isMobile(testInfo.project.name)) {
+        // Phones: the drawing below the text, on the left.
+        expect(figure.y).toBeGreaterThanOrEqual(text.y + text.height);
+        expect(figure.x).toBeCloseTo(text.x, 0);
+      } else {
+        // Text up to half the width, the drawing right of it.
+        expect(text.x + text.width).toBeLessThanOrEqual(answer.x + answer.width / 2 + 1);
+        expect(figure.x).toBeGreaterThanOrEqual(answer.x + answer.width / 2);
+        expect(figure.y + figure.height).toBeLessThanOrEqual(text.y + text.height + 130);
+      }
+      expect(figure.x + figure.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+    }
+    // The new section is a draft and says so.
+    const basket = item.locator('.faq-item__section', {
+      has: page.locator('h4:text-is("Gärkorb")'),
+    });
+    await expect(basket.locator('.draft-tag')).toHaveText('entwurf');
+    await expect(item.locator('.draft-tag')).toHaveCount(1);
+    await expect(basket.locator('p')).not.toContainText('Entwurf:');
+
+    const results = await new AxeBuilder({ page })
+      .include('.home-lessons')
+      .withTags(AA_TAGS)
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+
+  test("the sheet of Valentin's own equipment: drawings with his measures", async ({
+    page,
+  }, testInfo) => {
+    const item = await openAnswer(page, 'Welches Equipment benutze ich?');
+    // The question follows "Was brauche ich am Anfang?" and is marked as a draft.
+    const questions = await page
+      .locator('.home-lessons__topic', { has: page.locator('h3:text-is("Equipment")') })
+      .locator('.faq-item__question')
+      .evaluateAll((all) => all.map((question) => question.firstChild?.textContent?.trim()));
+    expect(questions).toEqual(['Was brauche ich am Anfang?', 'Welches Equipment benutze ich?']);
+    await expect(item.locator('.faq-item__question .draft-tag')).toHaveText('entwurf');
+
+    const sheet = item.locator('[data-equipment-sheet]');
+    await expect(sheet).toBeVisible();
+    await expect(sheet).toHaveCSS('background-color', 'rgb(236, 234, 228)');
+    await expect(sheet).toHaveCSS('box-shadow', 'none');
+    await expect(sheet.locator('.equipment-sheet__name')).toHaveText([
+      'Gärkorb rund',
+      'Gärkorb oval',
+      'Ikea VARDAGEN Topf',
+      'Le Creuset ovaler Bräter',
+      'Starterglas',
+      'Klinge',
+      'Knetmaschine',
+    ]);
+    expect(
+      await sheet
+        .locator('svg')
+        .evaluateAll((all) => all.map((svg) => svg.getAttribute('data-equipment'))),
+    ).toEqual(['basket-round', 'basket-oval', 'pot', 'roaster', 'starter-jar', 'blade', 'mixer']);
+    // Only Valentin's numbers stand at the dimension lines.
+    expect(
+      await sheet
+        .locator('li')
+        .evaluateAll((all) =>
+          all.map((piece) => [...piece.querySelectorAll('svg text')].map((t) => t.textContent)),
+        ),
+    ).toEqual([
+      ['ø 22 cm', '9,5 cm'],
+      ['25 cm', '15 cm'],
+      ['ø 22 cm', '11 cm'],
+      ['29 cm'],
+      [],
+      [],
+      [],
+    ]);
+    await expect(sheet.locator('.equipment-sheet__detail')).toHaveText([
+      '',
+      '8 cm hoch',
+      'gusseisen · 3 l',
+      'gusseisen · 4,7 l',
+      '',
+      '',
+      '',
+    ]);
+    // Mono 10px on screen: 8 units at 1.25 px per unit.
+    for (const label of await sheet.locator('svg text').all()) {
+      await expect(label).toHaveCSS('font-size', '8px');
+    }
+    // Every drawing has a spoken name with its measures.
+    await expect(sheet.locator('svg').first()).toHaveAttribute(
+      'aria-label',
+      'Gärkorb rund, ø 22 cm, 9,5 cm',
+    );
+    // Blue is the one measure of the round basket, nothing else.
+    await expect(sheet.locator('.drawing__measure')).toHaveCount(2);
+    await expect(sheet.locator('li').first().locator('.drawing__measure')).toHaveCount(2);
+    expect(
+      (
+        await sheet
+          .locator('svg :is(path, ellipse, rect, circle):not([stroke="none"])')
+          .evaluateAll((all) => [...new Set(all.map((shape) => getComputedStyle(shape).stroke))])
+      ).sort(),
+    ).toEqual([INK, ACCENT].sort());
+    // The blade stands upright: taller than wide.
+    const blade = await sheet
+      .locator('svg[data-equipment="blade"] path.drawing__edge')
+      .evaluateAll((paths) => {
+        const boxes = paths.map((path) => (path as SVGGraphicsElement).getBBox());
+        const left = Math.min(...boxes.map((box) => box.x));
+        const right = Math.max(...boxes.map((box) => box.x + box.width));
+        const top = Math.min(...boxes.map((box) => box.y));
+        const bottom = Math.max(...boxes.map((box) => box.y + box.height));
+        return { width: right - left, height: bottom - top };
+      });
+    expect(blade.height).toBeGreaterThan(blade.width * 3);
+
+    const sheetBox = (await sheet.boundingBox())!;
+    expect(sheetBox.x + sheetBox.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+    // Base lines: y = 96 of every frame.
+    const baseLines = await sheet.locator('svg').evaluateAll((all) =>
+      all.map((svg) => {
+        const box = svg.getBoundingClientRect();
+        return {
+          x: Math.round(box.x),
+          base: Math.round(box.bottom - (svg.hasAttribute('data-bare') ? 4 : 28) * 1.25),
+        };
+      }),
+    );
+    if (isMobile(testInfo.project.name)) {
+      // One below the other, on one left edge.
+      expect(new Set(baseLines.map((line) => line.x)).size).toBe(1);
+    } else {
+      // Rows of pieces standing on one base line each.
+      const rows = new Set(baseLines.map((line) => line.base));
+      expect(rows.size).toBe(Math.ceil(7 / (page.viewportSize()!.width >= 1100 ? 4 : 3)));
+    }
+
+    const results = await new AxeBuilder({ page })
+      .include('.home-lessons')
+      .withTags(AA_TAGS)
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
 });

@@ -1,0 +1,226 @@
+---
+/**
+ * One piece of equipment as a line drawing (hand-built SVG after Valentin's
+ * own set, shapes only, no brand marks). All kinds share one frame: the piece
+ * stands on the base line y = 96, centred on x = 70, and pieces with a measure
+ * share one scale (4 units per cm), so a row of them reads as a typology.
+ * The SVG is rendered at a fixed scale (EQUIPMENT_SCALE px per unit), never
+ * fluid, so lines stay 1px and 2px and the mono labels are 10px.
+ * Line types: src/styles/drawing.css. The starter in the jar uses the dot
+ * raster "Teig": render <DrawingPatterns /> once on the page.
+ *
+ * `width` and `height` are Valentin's measures as text ("ø 22 cm"); each adds
+ * a dimension line (line, end ticks, label) along the drawn span. Without
+ * them the figure is the bare drawing. A measure never appears without a
+ * value (docs/ideen/13-aesthetik.md, principle 4).
+ */
+import '../styles/drawing.css';
+import type { EquipmentKind } from '../lib/equipment';
+
+interface Props {
+  kind: EquipmentKind;
+  /** Label of the horizontal dimension line under the piece. */
+  width?: string;
+  /** Label of the vertical dimension line beside the piece. */
+  height?: string;
+  /** The one blue measure of a sheet. */
+  accent?: boolean;
+  /** Accessible name; without it the drawing is decorative. */
+  label?: string;
+}
+
+const { kind, width, height, accent = false, label } = Astro.props;
+
+/** Drawn spans a dimension line can sit on: [from, to] in x (width) and y (height). */
+const SPANS: Partial<Record<EquipmentKind, { x: [number, number]; y?: [number, number] }>> = {
+  'basket-round': { x: [26, 114], y: [58, 96] },
+  'basket-oval': { x: [20, 120], y: [36, 96] },
+  pot: { x: [26, 114], y: [52, 96] },
+  roaster: { x: [12, 128] },
+};
+
+const span = SPANS[kind];
+if ((width && !span) || (height && !span?.y)) {
+  throw new Error(`EquipmentFigure: "${kind}" has no drawn span for the given measure`);
+}
+/** A bare drawing shows only the part of the frame its piece fills: x from, x to, y from. */
+const BARE: Record<EquipmentKind, [number, number, number]> = {
+  'starter-jar': [40, 100, 10],
+  pot: [10, 130, 40],
+  roaster: [0, 140, 40],
+  'basket-round': [20, 120, 52],
+  'basket-oval': [14, 126, 30],
+  blade: [54, 86, 2],
+  spoon: [54, 86, 4],
+  'dough-whisk': [44, 96, 6],
+  mixer: [20, 130, 16],
+};
+const BASE_LINE_Y = 96;
+const measured = Boolean(width || height);
+const [left, right, top] = measured ? [0, 160, 0] : BARE[kind];
+const frame = {
+  left,
+  top,
+  width: right - left,
+  // Measured: room for the dimension line and its label under the base line.
+  height: (measured ? 124 : BASE_LINE_Y + 4) - top,
+};
+/** Rendered px per unit of the drawing. */
+const EQUIPMENT_SCALE = 1.25;
+const lineClass = accent ? 'drawing__measure' : 'drawing__thin';
+const WIDTH_LINE_Y = 106;
+const HEIGHT_LINE_X = 140;
+const middle = ([from, to]: [number, number]) => (from + to) / 2;
+---
+
+<svg
+  class="drawing equipment-figure"
+  viewBox={`${frame.left} ${frame.top} ${frame.width} ${frame.height}`}
+  width={frame.width * EQUIPMENT_SCALE}
+  height={frame.height * EQUIPMENT_SCALE}
+  style={`--equipment-scale: ${EQUIPMENT_SCALE}`}
+  data-equipment={kind}
+  data-bare={measured ? undefined : ''}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  {kind === 'starter-jar' && (
+    <>
+      {/* Straight glass under a cloth cover, the rubber band at the level of the starter. */}
+      <path
+        class="drawing__dots"
+        stroke="none"
+        d="M51 76 V88 Q51 95 58 95 H82 Q89 95 89 88 V76 Z"
+      />
+      <path class="drawing__edge" d="M50 34 V88 Q50 96 58 96 H82 Q90 96 90 88 V34" />
+      <path class="drawing__edge" d="M46 34 C44 20 54 14 70 14 C86 14 96 20 94 34 Z" />
+      <path class="drawing__edge" d="M48 68 H92 V76 H48 Z" />
+      <path class="drawing__thin" d="M84 42 H89 M84 50 H89 M84 58 H89" />
+    </>
+  )}
+  {kind === 'pot' && (
+    <>
+      {/* Round cast-iron pot with lid; the loaf dashed inside. */}
+      <path class="drawing__edge" d="M26 66 V90 Q26 96 32 96 H108 Q114 96 114 90 V66 Z" />
+      <path class="drawing__edge" d="M26 72 H16 V78 H26 M114 72 H124 V78 H114" />
+      <path class="drawing__edge" d="M24 66 Q70 38 116 66 Z" />
+      <path class="drawing__edge" d="M64 52 V46 H76 V52" />
+      <path class="drawing__hidden" d="M44 96 C44 72 96 72 96 96" />
+    </>
+  )}
+  {kind === 'roaster' && (
+    <>
+      {/* Oval cast-iron roaster seen from its long side: tapered body, stepped lid, knob. */}
+      <path class="drawing__edge" d="M12 64 L16 92 Q17 96 22 96 H118 Q123 96 124 92 L128 64 Z" />
+      <path class="drawing__edge" d="M13 70 H5 V76 H14 M127 70 H135 V76 H126" />
+      <path class="drawing__edge" d="M10 64 V60 H130 V64 M22 60 Q70 44 118 60" />
+      <path class="drawing__edge" d="M65 52 V46 H75 V52 M61 46 H79" />
+    </>
+  )}
+  {kind === 'basket-round' && (
+    <>
+      <path class="drawing__edge" d="M26 58 H114 C112 80 102 96 90 96 H50 C38 96 28 80 26 58 Z" />
+      <path class="drawing__thin" d="M27.5 67 H112.5 M30 76 H110 M34.5 85 H105.5" />
+    </>
+  )}
+  {kind === 'basket-oval' && (
+    <>
+      {/* Seen from above: the rings of the cane. */}
+      <ellipse class="drawing__edge" cx="70" cy="66" rx="50" ry="30" />
+      <ellipse class="drawing__thin" cx="70" cy="66" rx="41" ry="23" />
+      <ellipse class="drawing__thin" cx="70" cy="66" rx="31" ry="16" />
+      <ellipse class="drawing__thin" cx="70" cy="66" rx="20" ry="9" />
+    </>
+  )}
+  {kind === 'blade' && (
+    <>
+      {/* Upright: a razor blade with its slot on a rod, in a turned wooden handle. */}
+      <path
+        class="drawing__edge"
+        d="M63 96 Q61 78 64 62 Q66 56 67 52 H73 Q74 56 76 62 Q79 78 77 96 Z"
+      />
+      <path class="drawing__thin" d="M63.5 66 H76.5" />
+      <path class="drawing__edge" d="M68 34 V52 M72 34 V52" />
+      <path class="drawing__edge" d="M62 6 H78 V10 H80 V30 H78 V34 H62 V30 H60 V10 H62 Z" />
+      <rect class="drawing__thin" x="68.5" y="11" width="3" height="18" rx="1.5" />
+    </>
+  )}
+  {kind === 'spoon' && (
+    <>
+      <ellipse class="drawing__edge" cx="70" cy="22" rx="10" ry="14" />
+      <path class="drawing__edge" d="M68 36 L67 94 Q67 96 70 96 Q73 96 73 94 L72 36" />
+    </>
+  )}
+  {kind === 'dough-whisk' && (
+    <>
+      {/* Danish dough whisk: three wire loops that meet at the handle. */}
+      <path
+        class="drawing__edge"
+        d="M66 56 Q64 76 66 94 Q66 96 70 96 Q74 96 74 94 Q76 76 74 56 Z"
+      />
+      <path class="drawing__edge" d="M67 50 H73 V56 H67 Z" />
+      <circle class="drawing__edge" cx="70" cy="30" r="20" />
+      <circle class="drawing__edge" cx="70" cy="38" r="12" />
+      <circle class="drawing__edge" cx="70" cy="44" r="6" />
+    </>
+  )}
+  {kind === 'mixer' && (
+    <>
+      {/* Stand mixer, no make: base, column, head, bowl; the hook dashed in the bowl. */}
+      <path class="drawing__edge" d="M26 96 H124 V90 Q124 88 122 88 H28 Q26 88 26 90 Z" />
+      <path class="drawing__edge" d="M32 88 V44 M52 44 V88" />
+      <path
+        class="drawing__edge"
+        d="M30 44 V30 Q30 20 40 20 H104 Q116 20 116 32 Q116 44 104 44 Z"
+      />
+      <path class="drawing__edge" d="M88 44 V52 M94 44 V52" />
+      <path class="drawing__edge" d="M68 52 H114 L108 84 Q107 88 103 88 H79 Q75 88 74 84 Z" />
+      <path class="drawing__hidden" d="M91 52 V68 Q91 78 83 78" />
+    </>
+  )}
+  {width && span && (
+    <>
+      <path class={lineClass} d={`M${span.x[0]} ${WIDTH_LINE_Y} H${span.x[1]}`} />
+      <path
+        class={lineClass}
+        d={`M${span.x[0]} ${WIDTH_LINE_Y - 5} V${WIDTH_LINE_Y + 5} M${span.x[1]} ${WIDTH_LINE_Y - 5} V${WIDTH_LINE_Y + 5}`}
+      />
+      <text class="drawing__label" x={middle(span.x)} y={WIDTH_LINE_Y + 14} text-anchor="middle">
+        {width}
+      </text>
+    </>
+  )}
+  {height && span?.y && (
+    <>
+      <path class="drawing__thin" d={`M${HEIGHT_LINE_X} ${span.y[0]} V${span.y[1]}`} />
+      <path
+        class="drawing__thin"
+        d={`M${HEIGHT_LINE_X - 5} ${span.y[0]} H${HEIGHT_LINE_X + 5} M${HEIGHT_LINE_X - 5} ${span.y[1]} H${HEIGHT_LINE_X + 5}`}
+      />
+      <text
+        class="drawing__label"
+        x={HEIGHT_LINE_X + 13}
+        y={middle(span.y)}
+        text-anchor="middle"
+        transform={`rotate(-90 ${HEIGHT_LINE_X + 13} ${middle(span.y)})`}
+      >
+        {height}
+      </text>
+    </>
+  )}
+</svg>
+
+<style is:global>
+  /* Fixed size, never fluid. */
+  .equipment-figure {
+    flex: none;
+    max-width: none;
+  }
+
+  /* 10px on screen, whatever the scale of the drawing. */
+  .equipment-figure .drawing__label {
+    font-size: calc(10px / var(--equipment-scale));
+  }
+</style>

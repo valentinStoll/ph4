@@ -7,6 +7,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { photoFileName } from './lib/photos';
+import { EQUIPMENT_KINDS } from './lib/equipment';
 import { GENERAL_FAQ_TOPICS } from './lib/faqTopics';
 import { SCHEDULE_DAYS, SEGMENT_KINDS } from './lib/schedule';
 
@@ -334,6 +335,27 @@ const generalFaqEntrySchema = z.object({
   tag: z.enum(FAQ_TAGS).optional(),
   question: z.string().min(1),
   answer: z.string().min(1),
+  // Question and labels are a draft Valentin has not approved yet: the question
+  // carries the small "entwurf" mark. (A single draft paragraph of an answer
+  // starts with "Entwurf: " instead, src/lib/answerBlocks.ts.)
+  draft: z.boolean().optional(),
+  // Line drawings beside sections of the answer: subheading → pieces
+  // (src/components/EquipmentFigure.astro). The text stays in the left half.
+  figures: z.record(z.string(), z.array(z.enum(EQUIPMENT_KINDS)).min(1)).optional(),
+  // Valentin's own equipment, drawn on a paper sheet below the answer. `width`
+  // and `height` are his measures; each becomes a dimension line of the drawing.
+  equipment: z
+    .array(
+      z.object({
+        kind: z.enum(EQUIPMENT_KINDS),
+        name: z.string().min(1),
+        width: z.string().min(1).optional(),
+        height: z.string().min(1).optional(),
+        detail: z.string().min(1).optional(),
+      }),
+    )
+    .min(1)
+    .optional(),
 });
 
 // General questions, shown once on the home page (SPEC §9); recipe files only
