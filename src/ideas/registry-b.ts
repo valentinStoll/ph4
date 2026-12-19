@@ -42,7 +42,7 @@ export const IDEAS_B: IdeaEntry[] = [
     area: 'B',
     tryPath: RECIPE_PATH,
     versions: [
-      { id: 'a', label: 'eine Maßstabsleiste unter der letzten Zeile', built: false },
+      { id: 'a', label: 'eine Maßstabsleiste unter der letzten Zeile', built: true },
       { id: 'b', label: 'ein Strich pro Zeile, Skala am Fuß', built: false },
     ],
   },

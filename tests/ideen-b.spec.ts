@@ -143,3 +143,126 @@ ideasTest.describe('I-08 Zeit als Strecke', () => {
     await expect(page.locator('#zeitplan')).toBeInViewport();
   });
 });
+
+ideasTest.describe('I-10 Bäckerprozent-Maßstab', () => {
+  ideasTest.beforeEach(() => ideasTest.skip(!isBuilt(10, 'a'), 'I-10 a is not built yet'));
+
+  /** The parts list in use: the aside on a laptop, the sheet copy on a phone (opened first). */
+  async function openPartsList(page: Page, url: string, mobile: boolean) {
+    await openPage(page, url);
+    if (!mobile) return page.locator('.recipe-aside .parts-list');
+    await page.locator('[data-parts-bar]').click();
+    await settleAnimations(page);
+    return page.locator('.parts-sheet .parts-list');
+  }
+
+  /** Marks of the visible scale: text, role and place on the scale in percent. */
+  const marks = (list: ReturnType<Page['locator']>) =>
+    list.locator('[data-bakers-scale]:not([hidden])').evaluate((scale) => {
+      const axis = scale.querySelector('.bakers-scale__axis')!.getBoundingClientRect();
+      return [...scale.querySelectorAll<HTMLElement>('.bakers-scale__mark')].map((mark) => ({
+        role: mark.dataset.role,
+        text: mark.textContent!.replace(/\s+/g, ' ').trim(),
+        at: ((mark.getBoundingClientRect().left - axis.left) / axis.width) * 100,
+        shown: getComputedStyle(mark.parentElement!).display !== 'none',
+      }));
+    });
+
+  /** Percent of the flour from the grams shown in the visible table, as the page should print it. */
+  const expectedPercent = (
+    list: ReturnType<Page['locator']>,
+    rows: number[],
+    flourRows: number[],
+  ) =>
+    list.locator('.parts-list__table:not([hidden])').evaluate(
+      (table, [rowNumbers, flourNumbers]) => {
+        const grams = [...table.querySelectorAll<HTMLElement>('tbody [data-amount]')].map((cell) =>
+          Number(cell.dataset.amount),
+        );
+        const sum = (numbers: number[]) =>
+          numbers.reduce((total, number) => total + grams[number - 1], 0);
+        const share = (sum(rowNumbers) / sum(flourNumbers)) * 100;
+        return `${(Math.round(share * 10) / 10).toString().replace('.', ',')} %`;
+      },
+      [rows, flourRows],
+    );
+
+  ideasTest('off by default: no scale in the parts list', async ({ page }, testInfo) => {
+    const list = await openPartsList(page, recipeUrl(WHEAT), isMobile(testInfo.project.name));
+    await expect(list).toBeVisible();
+    await expect(list.locator('[data-bakers-scale]').first()).toBeHidden();
+  });
+
+  ideasTest(
+    'a: one scale with water, starter and salt, computed from the grams',
+    async ({ page }, testInfo) => {
+      const list = await openPartsList(
+        page,
+        recipeUrl(WHEAT, '?idee=10a'),
+        isMobile(testInfo.project.name),
+      );
+      const scale = list.locator('[data-bakers-scale]:not([hidden])');
+      await expect(scale).toBeVisible();
+      // Landbrot: 290 + 285 g flour, 375 g water, 120 g starter, 11 g salt.
+      const found = await marks(list);
+      expect(found.map((mark) => `${mark.role} ${mark.text}`)).toEqual([
+        'salt 05 1,9 %',
+        'starter 04 20,9 %',
+        'water 03 65,2 %',
+      ]);
+      expect(found[2].text).toBe(`03 ${await expectedPercent(list, [3], [1, 2])}`);
+      expect(found[1].text).toBe(`04 ${await expectedPercent(list, [4], [1, 2])}`);
+      expect(found[0].text).toBe(`05 ${await expectedPercent(list, [5], [1, 2])}`);
+      // Each mark stands at its percent of the scale (flour = the full length).
+      expect(found[0].at).toBeCloseTo((11 / 575) * 100, 0);
+      expect(found[1].at).toBeCloseTo((120 / 575) * 100, 0);
+      expect(found[2].at).toBeCloseTo((375 / 575) * 100, 0);
+      // New words and computed numbers are marked as placeholders.
+      await expect(scale.locator('.drawing-note')).toHaveText(
+        'platzhalter: gerechnet, mehl = 100 %',
+      );
+      // No blue, and nothing runs out of the paper.
+      const colours = await scale.evaluate((element) =>
+        [element, ...element.querySelectorAll('*')].map(
+          (node) => getComputedStyle(node).color + getComputedStyle(node).borderLeftColor,
+        ),
+      );
+      expect(colours.join(' ')).not.toContain(ACCENT);
+      const overflow = await list.evaluate((element) => element.scrollWidth - element.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    },
+  );
+
+  ideasTest(
+    'a: the water mark moves with the flour, not with the amount',
+    async ({ page }, testInfo) => {
+      const mobile = isMobile(testInfo.project.name);
+      const list = await openPartsList(page, recipeUrl(WHEAT, '?idee=10a&menge=2'), mobile);
+      const before = await marks(list);
+      const height = (await list.boundingBox())!.height;
+      // 2× → 1,5×: the ratio stays, so no mark and no height changes.
+      await list.locator('[data-recipe-option="factor"][data-value="1.5"]').click();
+      expect(await marks(list)).toEqual(before);
+      expect((await list.boundingBox())!.height).toBe(height);
+      // Weißbrot (one flour, 575 g; 370 g water): the water mark moves to 64,3 %.
+      if (mobile) await page.locator('[data-parts-close]').click();
+      await settleAnimations(page);
+      await page.locator('[data-recipe-option="variant"][data-value="mild"]').click();
+      const mild = mobile ? await openPartsList(page, page.url(), true) : list;
+      const after = await marks(mild);
+      expect(after.map((mark) => mark.text)).toEqual(['04 1,9 %', '03 20,9 %', '02 64,3 %']);
+      expect(after[2].at).toBeLessThan(before[2].at);
+    },
+  );
+
+  ideasTest('a: two water rows add up to one mark (Ciabatta, 80 %)', async ({ page }, testInfo) => {
+    const list = await openPartsList(
+      page,
+      recipeUrl('br-07-ciabatta', '?idee=10a'),
+      isMobile(testInfo.project.name),
+    );
+    const found = await marks(list);
+    expect(found.map((mark) => mark.text)).toEqual(['05 2 %', '04 24 %', '02–03 80 %']);
+    expect(found[2].text).toBe(`02–03 ${await expectedPercent(list, [2, 3], [1])}`);
+  });
+});

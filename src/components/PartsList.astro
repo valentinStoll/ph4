@@ -23,6 +23,8 @@ import {
   formatFactor,
   formatYield,
 } from '../lib/scaling';
+import { IDEAS_ENABLED } from '../lib/ideas';
+import BakersScale from '../ideas/i10-bakers-percent/BakersScale.astro';
 
 interface FeedRow {
   /** Row name, e.g. "Verhältnis". */
@@ -204,6 +206,7 @@ const isStarter = (name: string) => name.trim().toLowerCase() === 'starter';
         </table>
       ))}
 
+      {IDEAS_ENABLED && <BakersScale variants={variants} activeVariant={activeVariant} />}
       <div class="parts-list__foot">
         <span data-basket={basket}>{formatBasket(1, basket)}</span>
         <button
