@@ -118,8 +118,8 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
     text-transform: uppercase;
     white-space: nowrap;
     transition:
-      background-color var(--dur-fast),
-      color var(--dur-fast);
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
   }
 
   .plan-toggle__button + .plan-toggle__button {

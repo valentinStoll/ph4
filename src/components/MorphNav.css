@@ -30,7 +30,7 @@
   /* Not shrink-to-fit against the 50% left offset: size to the frame. */
   width: max-content;
   transform: translateX(-50%);
-  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform var(--dur-half) var(--ease-sweep);
 }
 
 .morph-nav--hidden {
@@ -49,8 +49,8 @@
 .morph-nav__frame--morphing {
   overflow: hidden;
   transition:
-    width 0.5s var(--ease),
-    height 0.5s var(--ease);
+    width var(--dur-panel) var(--ease),
+    height var(--dur-panel) var(--ease);
 }
 
 .morph-nav__frame--open {
@@ -80,7 +80,7 @@
   font-size: 22px;
   line-height: 1;
   text-decoration: none;
-  transition: color var(--dur-fast);
+  transition: color var(--dur-fast) var(--ease);
 }
 
 /* Round 6, block 30: the same accent hover as the camera icon (OriginVideo). */
@@ -118,8 +118,8 @@
   line-height: 1;
   text-decoration: none;
   transition:
-    color var(--dur-fast),
-    padding-left 0.25s;
+    color var(--dur-fast) var(--ease),
+    padding-left var(--dur-half) var(--ease);
 }
 
 .morph-nav__link:focus-visible {

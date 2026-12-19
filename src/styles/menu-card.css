@@ -68,7 +68,7 @@
   --gap-y: var(--menu-card-padding-y);
   --own-radius: var(--radius-row);
   padding: 10px 12px;
-  transition: background-color var(--dur-fast);
+  transition: background-color var(--dur-fast) var(--ease);
 }
 
 .menu-card__row:hover {

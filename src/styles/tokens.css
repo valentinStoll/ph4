@@ -30,12 +30,21 @@
   --fs-mono: 12px; /* SPEC: 9–13px */
   --fs-hand: 15px; /* SPEC: 12–17px */
 
-  /* Motion (SPEC §7, tempo "mittel") */
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --dur: 0.7s;
-  --ease-sweep: cubic-bezier(0.65, 0, 0.35, 1); /* reveal sweep, Motion5 */
+  /*
+   * Motion (SPEC §7, tempo "mittel"; design round M-01). One beat: every
+   * duration and curve in the components comes from these tokens. Exceptions
+   * with their own clock: page wipe (pageWipe.ts), oven-spring loaf (8s),
+   * starter jar (120ms per tick).
+   */
+  /* Curves: exactly two. */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1); /* answer to a gesture: hover, focus, open */
+  --ease-sweep: cubic-bezier(0.65, 0, 0.35, 1); /* travels across or leaves the surface */
+  /* Duration steps, derived from the 0.7s base beat. */
+  --dur-fast: 0.2s; /* colour and opacity */
+  --dur-half: 0.35s; /* half beat: hover photo, fill, "+", FAQ answer, viewfinder corners, pill leaving */
+  --dur-panel: 0.5s; /* surfaces: menu morph, parts sheet opening */
+  --dur: 0.7s; /* base beat, kept as the reference */
   --dur-sweep: 1s; /* reveal sweep, SPEC: ~1s */
-  --dur-fast: 0.2s; /* small colour/opacity changes in the mockups */
   --dur-light: 14s; /* concrete crossfade */
 
   /* Rules and frames */

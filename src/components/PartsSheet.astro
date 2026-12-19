@@ -152,7 +152,7 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
       color: var(--ink);
       overflow: hidden;
       transform: translateY(100%);
-      transition: transform 0.45s var(--ease);
+      transition: transform var(--dur-panel) var(--ease);
     }
 
     .parts-sheet[open][data-state='open'] {
@@ -162,7 +162,7 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
     .parts-sheet::backdrop {
       background: rgba(17, 17, 17, 0.35);
       opacity: 0;
-      transition: opacity 0.45s var(--ease);
+      transition: opacity var(--dur-panel) var(--ease);
     }
 
     .parts-sheet[data-state='open']::backdrop {

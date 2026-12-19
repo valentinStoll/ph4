@@ -92,7 +92,7 @@ const { recipes } = Astro.props;
 
   /** Thin band around the vertical centre of the viewport. */
   const CENTRE_BAND = '-49% 0px -49% 0px';
-  /** Photo expand/collapse transition (0.35s) plus a margin. */
+  /** Photo expand/collapse transition (--dur-half, 0.35s) plus a margin. */
   const RESIZE_SETTLE_MS = 450;
 
   /**
@@ -314,7 +314,7 @@ const { recipes } = Astro.props;
     font-size: var(--name-size);
     line-height: 0.82;
     text-transform: uppercase;
-    transition: color var(--dur-fast);
+    transition: color var(--dur-fast) var(--ease);
   }
 
   .recipe-row__meta {
@@ -332,7 +332,7 @@ const { recipes } = Astro.props;
   @media (min-width: 768px) and (not (pointer: coarse)),
     (min-width: 768px) and (min-height: 501px) {
     .recipe-row__meta {
-      transition: opacity 0.25s;
+      transition: opacity var(--dur-fast) var(--ease);
     }
 
     .recipe-row:focus-visible .recipe-row__meta {
@@ -360,8 +360,8 @@ const { recipes } = Astro.props;
     opacity: 0;
     transform: translateY(8px) rotate(-2deg);
     transition:
-      opacity 0.25s,
-      transform 0.35s var(--ease);
+      opacity var(--dur-fast) var(--ease),
+      transform var(--dur-half) var(--ease);
   }
 
   .recipe-row__photo-frame {
@@ -470,9 +470,9 @@ const { recipes } = Astro.props;
       margin-top: 0;
       transform: none;
       transition:
-        grid-template-rows 0.35s var(--ease),
-        margin-top 0.35s var(--ease),
-        opacity 0.25s;
+        grid-template-rows var(--dur-half) var(--ease),
+        margin-top var(--dur-half) var(--ease),
+        opacity var(--dur-fast) var(--ease);
     }
 
     .recipe-row__photo-frame {

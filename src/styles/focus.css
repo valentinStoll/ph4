@@ -27,7 +27,7 @@
   --vf-offset: 8px; /* distance outside the element's border box */
   --vf-stroke: 2px;
   --vf-color: var(--accent);
-  --vf-duration: 0.3s; /* Motion2-Buttons: transform .3s, opacity .2s */
+  --vf-duration: var(--dur-half); /* half beat (M-01); opacity runs on --dur-fast */
   /* Larger corners for buttons (Motion2-Buttons: 14px arms, 10px outside). */
   --vf-size-button: 14px;
   --vf-offset-button: 10px;
@@ -88,7 +88,7 @@
   opacity: 0;
   transform: scale(1.25);
   transition:
-    opacity 0.2s,
+    opacity var(--dur-fast) var(--ease),
     transform var(--vf-duration) var(--ease);
 }
 
