@@ -1,0 +1,306 @@
+---
+/**
+ * Work-step drawing 02 "Coil Fold" (Valentin, 2026-12-19): four frames, the
+ * glass dish seen from the side. Both hands reach under the middle of the
+ * dough, lift until the ends come free, lower so that one end rolls under,
+ * and the dough lies coiled. Frame 3 is the step between lifting and lying.
+ *
+ * The dough is one band in every frame: a centre line with a thickness, from
+ * which the outline is computed (`bandOutline`). Rolled up, the band lies on
+ * itself, and its own outline draws the layers. Dough is the dot raster
+ * "Teig"; the hands are thin outlines on paper.
+ *
+ * Static inline SVG, no script. Frames have a fixed size (1px per unit), so
+ * lines stay 1px and 2px, the raster stays on its 6px grid and labels are
+ * 10px. They sit in a row and wrap; in a narrow column they stack.
+ * Line types: src/styles/drawing.css; the page renders <DrawingPatterns />.
+ *
+ * TODO(valentin): the words in the frames are drafts.
+ */
+import '../../styles/drawing.css';
+import DraftTag from '../DraftTag.astro';
+
+type Point = [number, number];
+
+const FRAME = { width: 160, height: 150 };
+const FRAME_RECT = `M0 0H${FRAME.width}V${FRAME.height}H0Z`;
+/** Glass dish from the side, open to the top; its floor line is y = 126, the inside floor 125. */
+const DISH = 'M13 76H16V120Q16 126 22 126H138Q144 126 144 120V76H147';
+const BASE_LINE = 'M2 127.5H158';
+
+const round = (value: number) => Math.round(value * 100) / 100;
+
+/**
+ * Outline of a band of dough: a smooth centre line through `points`
+ * (Catmull-Rom) with half the thickness given at each point, round ends.
+ */
+function bandOutline(points: Point[], halves: number[]) {
+  const SAMPLES = 16;
+  const clamp = (index: number) => Math.min(points.length - 1, Math.max(0, index));
+  const centre: { x: number; y: number; half: number }[] = [];
+  for (let segment = 0; segment < points.length - 1; segment++) {
+    const [p0, p1, p2, p3] = [segment - 1, segment, segment + 1, segment + 2].map(
+      (index) => points[clamp(index)],
+    );
+    for (let sample = 0; sample < SAMPLES; sample++) {
+      const t = sample / SAMPLES;
+      const spline = (axis: 0 | 1) =>
+        0.5 *
+        (2 * p1[axis] +
+          (p2[axis] - p0[axis]) * t +
+          (2 * p0[axis] - 5 * p1[axis] + 4 * p2[axis] - p3[axis]) * t * t +
+          (3 * p1[axis] - p0[axis] - 3 * p2[axis] + p3[axis]) * t * t * t);
+      centre.push({
+        x: spline(0),
+        y: spline(1),
+        half: halves[segment] + (halves[segment + 1] - halves[segment]) * t,
+      });
+    }
+  }
+  const last = points.length - 1;
+  centre.push({ x: points[last][0], y: points[last][1], half: halves[last] });
+
+  const tangentAt = (index: number) => {
+    const before = centre[Math.max(0, index - 1)];
+    const after = centre[Math.min(centre.length - 1, index + 1)];
+    const length = Math.hypot(after.x - before.x, after.y - before.y) || 1;
+    return [(after.x - before.x) / length, (after.y - before.y) / length];
+  };
+  const leftSide: Point[] = [];
+  const rightSide: Point[] = [];
+  centre.forEach(({ x, y, half }, index) => {
+    const [tx, ty] = tangentAt(index);
+    leftSide.push([x + ty * half, y - tx * half]);
+    rightSide.push([x - ty * half, y + tx * half]);
+  });
+  /** Half circle around an end of the band, from one side over the tip to the other. */
+  const cap = (index: number, forward: 1 | -1) => {
+    const { x, y, half } = centre[index];
+    const [tx, ty] = tangentAt(index);
+    const capPoints: Point[] = [];
+    for (let step = 1; step < 10; step++) {
+      const angle = (step / 10) * Math.PI;
+      const across = forward * Math.cos(angle) * half;
+      const along = forward * Math.sin(angle) * half;
+      capPoints.push([x + ty * across + tx * along, y - tx * across + ty * along]);
+    }
+    return capPoints;
+  };
+  const outline = [
+    ...leftSide,
+    ...cap(centre.length - 1, 1),
+    ...rightSide.reverse(),
+    ...cap(0, -1),
+  ];
+  return `M${outline.map(([x, y]) => `${round(x)} ${round(y)}`).join('L')}Z`;
+}
+
+/**
+ * A hand seen on its back, fingers down, the fingertips at 0 0 (they hook
+ * under the dough); the arm leaves upwards.
+ */
+const HAND =
+  'M-9 -170V-46C-9 -40 -12 -36 -12 -30V-3Q-12 1 -9 1Q-6 1 -6 -3Q-6 2 -3 2Q0 2 0 -3Q0 2 3 2Q6 2 6 -3Q6 1 9 1Q12 1 12 -3V-16C16 -12 21 -10 21 -15C21 -22 16 -30 12 -34C12 -38 9 -40 9 -46V-170';
+/** Gaps between the fingers. */
+const HAND_DETAIL = 'M-6 -3V-21M0 -3V-23M6 -3V-21';
+
+/** Small filled arrowhead with its tip at x y; direction in degrees (0 = right, 90 = down). */
+function arrowHead(x: number, y: number, direction: number) {
+  const angle = (direction * Math.PI) / 180;
+  const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+  const [backX, backY] = [x - 7 * cos, y - 7 * sin];
+  const corner = (side: number) =>
+    `${round(backX - side * 2.5 * sin)},${round(backY + side * 2.5 * cos)}`;
+  return `${x},${y} ${corner(1)} ${corner(-1)}`;
+}
+
+interface FrameDrawing {
+  /** Draft label under the frame. */
+  label: string;
+  /** Outline of the dough band. */
+  dough: string;
+  /** Fingertips of the near hand; the far hand sits a little behind it. No hands: the result. */
+  hands?: { x: number; y: number };
+  arrow?: { line: string; head: string };
+}
+
+/** Turn of both arms in degrees: they come from the upper right. */
+const ARM_TURN = 20;
+/** The far hand, seen behind the dough, relative to the near one. */
+const FAR_HAND_OFFSET = { x: -28, y: -1 };
+
+const FRAMES: FrameDrawing[] = [
+  {
+    label: 'unter die mitte',
+    dough: bandOutline(
+      [
+        [34, 115],
+        [80, 114.5],
+        [126, 115],
+      ],
+      [10, 10.5, 10],
+    ),
+    hands: { x: 95, y: 123 },
+  },
+  {
+    label: 'anheben',
+    dough: bandOutline(
+      [
+        [45, 104],
+        [42, 84],
+        [52, 62],
+        [80, 52],
+        [108, 62],
+        [118, 84],
+        [115, 104],
+      ],
+      [8.5, 7, 8, 12, 8, 7, 8.5],
+    ),
+    hands: { x: 95, y: 68 },
+    arrow: { line: 'M20 72V46', head: arrowHead(20, 40, -90) },
+  },
+  {
+    label: 'ablegen',
+    dough: bandOutline(
+      [
+        [78, 118.5],
+        [60, 118.5],
+        [47, 111],
+        [44, 96],
+        [52, 80],
+        [76, 72],
+        [100, 78],
+        [112, 94],
+        [112, 110],
+      ],
+      [6.5, 6.5, 7, 7, 8.5, 11, 9, 7.5, 7],
+    ),
+    hands: { x: 91, y: 87 },
+    arrow: { line: 'M30 36C30 48 28 56 25 62', head: arrowHead(22.5, 67.5, 114) },
+  },
+  {
+    label: 'eingerollt',
+    dough: bandOutline(
+      [
+        [90, 116.5],
+        [74, 116.5],
+        [60, 116.5],
+        [52.5, 112],
+        [52.5, 104],
+        [60, 99.5],
+        [80, 99],
+        [100, 99.5],
+        [112, 103],
+        [117, 110],
+        [113, 117.5],
+      ],
+      [8.5, 8.5, 8.5, 8.5, 8.5, 8.5, 8.5, 8.5, 8, 7.5, 7.5],
+    ),
+  },
+];
+
+const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
+---
+
+<figure class="step-graphic-02" data-step-graphic="02">
+  <div class="step-graphic-02__frames">
+    {frames.map((frame) => (
+      <svg
+        class="drawing step-graphic-02__frame"
+        width={FRAME.width}
+        height={FRAME.height}
+        viewBox={`0 0 ${FRAME.width} ${FRAME.height}`}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          {/* Everything in the frame that is not dough: the far hand shows only there. */}
+          <clipPath id={`sg02-behind-${frame.number}`}>
+            <path clip-rule="evenodd" d={`${FRAME_RECT}${frame.dough}`} />
+          </clipPath>
+          <clipPath id={`sg02-frame-${frame.number}`}>
+            <path d={FRAME_RECT} />
+          </clipPath>
+        </defs>
+        <text class="drawing__label" x="0" y="9">
+          {frame.number}
+        </text>
+        <path class="drawing__thin" d={BASE_LINE} />
+        {frame.hands && (
+          <g clip-path={`url(#sg02-behind-${frame.number})`}>
+            <g
+              transform={`translate(${frame.hands.x + FAR_HAND_OFFSET.x} ${frame.hands.y + FAR_HAND_OFFSET.y}) rotate(${ARM_TURN})`}
+            >
+              <path class="step-graphic-02__hand" stroke-linejoin="round" d={HAND} />
+            </g>
+          </g>
+        )}
+        <path class="drawing__dots drawing__thin" stroke-linejoin="round" d={frame.dough} />
+        <path class="drawing__edge" d={DISH} />
+        {frame.arrow && (
+          <>
+            <path class="drawing__thin" d={frame.arrow.line} />
+            <polygon class="step-graphic-02__arrowhead" points={frame.arrow.head} />
+          </>
+        )}
+        {frame.hands && (
+          <g clip-path={`url(#sg02-frame-${frame.number})`}>
+            <g transform={`translate(${frame.hands.x} ${frame.hands.y}) rotate(${ARM_TURN})`}>
+              <path class="step-graphic-02__hand" stroke-linejoin="round" d={HAND} />
+              <path class="drawing__thin" d={HAND_DETAIL} />
+            </g>
+          </g>
+        )}
+        <text class="drawing__label" x="0" y="145">
+          {frame.label}
+        </text>
+      </svg>
+    ))}
+  </div>
+  <p class="drawing-note step-graphic-02__note">
+    beschriftung
+    <DraftTag />
+  </p>
+  <figcaption class="visually-hidden">
+    Coil Fold in vier Bildern, das Gefäß von der Seite: Mit beiden Händen mittig unter den Teig
+    greifen, anheben, bis sich die Enden lösen, und so ablegen, dass sich ein Ende unter den Teig
+    rollt. Am Ende liegt der Teig eingerollt im Gefäß.
+  </figcaption>
+</figure>
+
+<style>
+  /* In a work-plan phase cell the face is display: the drawing resets it. */
+  .step-graphic-02 {
+    margin: 0;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .step-graphic-02__frames {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* Fixed size, never fluid. */
+  .step-graphic-02__frame {
+    flex: none;
+    max-width: none;
+  }
+
+  .step-graphic-02__arrowhead {
+    fill: var(--ink);
+    stroke: none;
+  }
+
+  /* The hands lie in front of the dough: paper, thin line. */
+  .step-graphic-02__hand {
+    fill: var(--paper);
+    stroke-width: 1px;
+  }
+
+  .step-graphic-02__note {
+    margin: 10px 0 0;
+  }
+</style>
