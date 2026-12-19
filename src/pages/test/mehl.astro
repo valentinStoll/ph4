@@ -15,8 +15,8 @@ import { getVisibleRecipes } from '../../lib/recipes';
 
 const recipes = await getVisibleRecipes();
 
-/** The three versions; the labels are working labels of this check page. */
-const VERSIONS = ['01', '02', '03'] as const;
+/** The versions Valentin picked (docs/mehl-vorschlaege.md): 01 Tüten (1), 02 Kontaktbogen (2), 03 Schnitt (4), 04 Linien (6), 05 Säcke (7), 06 Satz (8). */
+const VERSIONS = ['01', '02', '03', '04', '05', '06'] as const;
 
 const modules = import.meta.glob<{ default: (props: { recipes: typeof recipes }) => unknown }>(
   '../../components/flour-finder/*.astro',
