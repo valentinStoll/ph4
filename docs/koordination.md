@@ -20,7 +20,6 @@ Holder: Einbau Teil 2 (commits 17 to 26), until its final report.
 | Agent | Task | Files |
 |---|---|---|
 | Einbau Teil 2 | Valentin's answers and points A to E, REPORT.md section 16 | src/components, src/lib, src/pages, src/content, src/styles, tests, scripts/export-texts.mjs, REPORT.md, progress.md, docs/TEXTE.md |
-| Agent 21 | Ästhetik-Direktor, direction | docs/aesthetik/21-richtung.md (new), .shots/aesthetik/21/ |
 
 ## Anfragen
 
@@ -30,4 +29,5 @@ Holder: Einbau Teil 2 (commits 17 to 26), until its final report.
 
 | Agent | Task | Commits |
 |---|---|---|
+| Agent 21 | stopped by Valentin (aesthetics round restarts later), no document | none |
 | Einbau Teil 1 | points 01 to 16, REPORT.md section 15 | 8c34b71 … 76def6f |

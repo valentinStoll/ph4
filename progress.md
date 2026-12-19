@@ -8,6 +8,17 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - **No push to GitHub until the site is finished.** Until Valentin says the site is done, nothing is pushed (no branch, no `main`).
 - **Disk rule (round 12):** after every round keep only the current and the previous round's screenshots in `.shots/`; delete older ones (and `test-results/`).
 
+## Aesthetics round, first start (2026-12-19) — STOPPED by Valentin
+
+Started in parallel with build-in part 2, stopped on Valentin's request before any result: more work-step drawings come first, then the round starts again from scratch on the then current site, only after his explicit go.
+
+What exists:
+
+- Brief (Valentin, verbatim) and model assignment (agent 28 opus, all others fable): kept by the orchestrator; to be committed as docs/aesthetik/0-auftrag.md when the round restarts.
+- docs/koordination.md (2ab6576): rules for parallel agents, still valid.
+- Agent 21 (direction) was stopped while looking at the site: no document written, only screenshots in `.shots/aesthetik/21/` (git-ignored, state of b814071) and a snapshot build `.shots/aesthetik/stand-dist/`. Both are outdated for the restart.
+- No tag `sicherung-vor-aesthetik`, no branch `design/aesthetik` yet.
+
 ## Build-in of the idea decisions (Einbau, 2026-12-19, branch design/ideen) — DONE, points 01 to 16
 
 Brief: Valentin's decisions after the ideas round (docs/ideen/17-auswahl.md), built into the normal build without a switch, one commit per point. Start tag `sicherung-nach-ideen`. Nothing pushed. Report: REPORT.md, section "15. Einbau der Ideen" (per point: change, commit, screenshots under `.shots/einbau/`, drafts, I-10 numbers, layout-shift findings, open questions).
