@@ -209,6 +209,12 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
     display: block;
   }
 
+  /* A note that always stands is read like running text: its first line is
+   * ink, not accent (13px accent on the concrete is 3.7:1, AA needs 4.5:1). */
+  .plan-toggle--note-stands .plan-toggle__note-lead {
+    color: var(--ink);
+  }
+
   /* contain: the text never widens the toggle (that would wrap the toggle
    * under the heading and move the buttons). */
   .plan-toggle--notes-below .plan-toggle__notes {
@@ -292,6 +298,8 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
   /** Narrower than this the notes do not stand beside the toggle. */
   const MIN_ROOM = 140;
   const BELOW = 'plan-toggle--notes-below';
+  /** The note of the chosen plan always stands (phones, touch). */
+  const STANDS = 'plan-toggle--note-stands';
 
   onEachPageLoad('[data-plan-notes]', (toggle) => {
     const notes = [...toggle.querySelectorAll<HTMLElement>('[data-plan-note]')];
@@ -330,7 +338,9 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
      * chosen plan stands, with a mouse on a wide page none.
      */
     const rest = () => {
-      if (!phone.matches && finePointer.matches) return hide();
+      const stands = phone.matches || !finePointer.matches;
+      toggle.classList.toggle(STANDS, stands);
+      if (!stands) return hide();
       show(buttons.find((button) => button.getAttribute('aria-pressed') === 'true')?.dataset.value);
     };
     place();
@@ -371,6 +381,7 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
       listeners.abort();
       rowWidth.disconnect();
       chosen.disconnect();
+      toggle.classList.remove(STANDS);
       hide();
     };
   });
