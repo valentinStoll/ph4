@@ -13,13 +13,13 @@ Rule from Valentin (2026-12-19): work in parallel where it is safe. Tasks that o
 
 ## Bau-Schlüssel
 
-Holder: agent P (style analysis addendum, docs only; it does not build). The orchestrator ran the full suite after O and N: 3731 passed, 0 failed. The orchestrator owns docs/koordination.md, src/pages/test/mehl.astro and src/pages/test/grafiken.astro during this phase; agents report to the orchestrator instead of editing either.
+Holder: none. Night plan finished; nothing else runs until Valentin answers. The orchestrator ran the full suite after O and N: 3731 passed, 0 failed. The orchestrator owns docs/koordination.md, src/pages/test/mehl.astro and src/pages/test/grafiken.astro during this phase; agents report to the orchestrator instead of editing either.
 
 ## Aktiv
 
 | Agent | Task | Files |
 |---|---|---|
-| Stil P | addendum to docs/grafik-stil-analyse.md (Fable, Valentin's exception) | docs/grafik-stil-analyse.md only |
+(none)
 
 ## Anfragen
 
@@ -29,6 +29,7 @@ Holder: agent P (style analysis addendum, docs only; it does not build). The orc
 
 | Agent | Task | Commits |
 |---|---|---|
+| Stil P | style analysis addendum (Fable) | 30f83f3 |
 | Einbau O | flour finder 05 live on the home page, REPORT.md section 19 | 0ffbd0b, 483ddee, 8275156 |
 | Rezepte N | fold steps, toast, drawing titles, 02 placed | f3c5d35, b80eda7, 54506b0 |
 | Einbau L | work-step drawings built in, REPORT.md section 18 | 622b9dc, 3dbf7fa, 0f12c42, eb258ce, b9d4154, e3227ad, ee2c40c |

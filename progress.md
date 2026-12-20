@@ -128,6 +128,18 @@ Valentin (verbatim):
 - Running in parallel with L: agent O (Opus 5.5) builds version 05 into the home page in place of FlourPantry (own copy; full suite after L).
 - Queued after agent L: agent N (Opus 5.5) rewrites the fold steps, schedule, PDF lines and FAQ, then places drawing 02 at the folds.
 - Agent L (build-in) told: place 01 at the current fold steps, not 02, no text changes; the fold texts change after Valentin decides the round counts.
+- Night results (2026-12-20):
+  - Agent O: flour finder 05 live on the home page, /test/mehl and the old versions and proposals removed, photo rule in src/lib/variantPhotos.ts. REPORT.md section 19. Commits 0ffbd0b, 483ddee, 8275156.
+  - Agent N: fold steps, Ciabatta 4–5 rounds, toast (no window test, one round Dehnen after 30 min), drawing titles, 02 at every fold step, 01 only at the toast. Commits f3c5d35, b80eda7, 54506b0. The toast timeline is unchanged: the rest and the stretch sit inside the bulk.
+  - Orchestrator: full gates in the repo. Build 150 PDFs with no warning, check 0/0/0, prettier clean, 3731 passed and 0 failed. TEXTE.md regenerated (5341ea4).
+  - Agent P (Fable): addendum to docs/grafik-stil-analyse.md, section "Nachtrag (2026-12-20)", with seven questions in N.8 (30f83f3).
+  - Open for Valentin:
+    - Ciabatta overnight bulk 2–2,5 h?
+    - Toast bulk counted from the end of kneading?
+    - Should the salt note go at the toast kneading step?
+    - Should the variant names in the finder stay outside the type scale?
+    - Addendum N.8 questions 1–7.
+    - Plus the work-plan questions from before.
 
 ## Work-step drawings: build-in, and style analysis addendum (2026-12-20, branch design/ideen) — QUEUED
 
