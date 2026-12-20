@@ -105,6 +105,15 @@ Valentin (verbatim):
 > - Anzahl der Runden: Sag mir, was dazu jetzt in den Rezepten steht. Nichts daran ändern, ich entscheide.
 
 - Agent M done: 5d7facc (list A only, proposals/list.astro removed; unbakeable breads greyed: --muted at half opacity, a bread with variants only when none works), 57edce9 (lighter wheat ear, toast with upright sides and square base). Shots .shots/mehl-m/.
+- Valentin on the fold steps (verbatim):
+  > Falten in den Rezepten:
+  > - "Dehnen und Falten" bleibt der Begriff. Dehnen = den Teig hochziehen (Grafik 1), Falten = Coil Folds (Grafik 2).
+  > - Ablauf bei allen Broten außer Toast: Meistens ist die erste Runde nur Dehnen, ab dann Coil Folds, je nachdem wie weit der Teig schon ist. Kurz halten, die Grafiken erklären den Rest.
+  > - Rundenzahlen bleiben wie bisher, nur Ciabatta: 4–5 Runden.
+  > - Toast: nach dem Kneten 30 min Pause, dann einmal falten. Der Satz "Hier wird geknetet, nicht gefaltet." muss dazu passend geändert werden.
+  > - Toast: "bis der Teig den Fenstertest besteht" kommt raus, den mache ich nicht.
+  > - Zeitplan, PDF und FAQ entsprechend anpassen.
+- Queued after agent L: agent N (Opus 5.5) rewrites the fold steps, schedule, PDF lines and FAQ, then places drawing 02 at the folds.
 - Agent L (build-in) told: place 01 at the current fold steps, not 02, no text changes; the fold texts change after Valentin decides the round counts.
 
 ## Work-step drawings: build-in, and style analysis addendum (2026-12-20, branch design/ideen) — QUEUED
