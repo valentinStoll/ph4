@@ -6,11 +6,11 @@
  *
  * Round 4 (Valentin, 2026-12-20): more detail, in proportion to the other
  * drawings, and taller, so the risen loaf of drawing 06 stays below the rim.
- * The cut runs through the middle of the pot and of both handles. What is cut
- * is solid ink (cast iron: wall with its thickness, the thicker floor, the
- * bead of the rim, the bar of each handle, the shell of the lid with the lip
- * that sits inside the rim); what lies behind the cut is a 2px edge (the arms
- * of the handles, the knob).
+ * The cut runs through the middle of the pot. What is cut is solid ink (cast
+ * iron: wall with its thickness, the thicker floor, the bead of the rim, the
+ * shell of the lid with the lip that sits inside the rim); the handles and
+ * the knob are 2px edges. The handles are simple loops (Valentin, 2026-12-20,
+ * round 5).
  */
 
 /** Rendered px per unit. */
@@ -23,11 +23,9 @@ export const POT_INSIDE_FLOOR = 92.5;
 export const POT = {
   /** Wall, floor and the bead of the rim, cut: fill with ink. */
   body: 'M24.5 50H29V88.5Q29 92.5 33 92.5H107Q111 92.5 111 88.5V50H115.5V53.2H114V90Q114 96 108 96H32Q26 96 26 90V53.2H24.5Z',
-  /** The two arms of each loop handle, seen behind the cut: 2px edge. */
-  handleArms: 'M26 56.2H19.5M26 61.8H19.5M114 56.2H120.5M114 61.8H120.5',
-  /** The bar of each handle, cut: fill with ink. */
-  handleBars:
-    'M17 54.5H19Q20 54.5 20 55.5V62.5Q20 63.5 19 63.5H17Q16 63.5 16 62.5V55.5Q16 54.5 17 54.5ZM121 54.5H123Q124 54.5 124 55.5V62.5Q124 63.5 123 63.5H121Q120 63.5 120 62.5V55.5Q120 54.5 121 54.5Z',
+  /** Each handle: a simple loop on the wall, 2px edge (Valentin, 2026-12-20: not in section). */
+  handles:
+    'M26 55H19.5Q17 55 17 57.5V60.5Q17 63 19.5 63H26M114 55H120.5Q123 55 123 57.5V60.5Q123 63 120.5 63H114',
   /** The lid on the pot, cut: a domed shell with a lip inside the rim. Fill with ink. */
   lid: 'M23.5 50V47.6Q70 29.6 116.5 47.6V50H110.4V53.4H108.2V49.6Q70 35.2 31.8 49.6V53.4H29.6V50Z',
   /** The knob of the lid: 2px edge. */
