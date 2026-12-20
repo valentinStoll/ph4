@@ -2,23 +2,26 @@
 /**
  * Work-step drawing 08, shown as "03b · Rolle auf der Arbeitsfläche spannen"
  * (Valentin, 2026-12-20): the step between rolling up (drawing 03) and the
- * basket (drawing 04). The roll of drawing 03 lies on the bench; both hands,
- * cupped, sit behind it and pull it towards the body, turning it a little
- * with each pull. The underside grips the bench, so the surface tightens and
- * the roll becomes a taut, round form.
+ * basket (drawing 04). The roll of drawing 03 lies on the bench. Both hands
+ * cup it low at the bench and pull it across the bench towards the body; the
+ * lower edge grips the bench and is drawn under the dough, so the surface
+ * tightens. Then the dough is turned a little and pulled again, until it is
+ * a round ball with tension.
  *
- * Seen from above like drawing 03 (the body is at the lower edge of a frame),
- * with the same roll and the same frame; frame 3 shows the same pull from the
- * side, where the grip on the bench and the tightening surface can be seen.
- * The hands are the hands of drawings 01 and 02 (shared-hand.ts).
+ * Seen from above throughout, like drawing 03 (the body is at the lower edge
+ * of a frame), with the same roll and the same frame (round 5: no side view).
+ * The edge that was drawn under the dough is the dashed line inside its near
+ * edge (Strichlinie = hidden). The hands are the hands of drawings 01 and 02
+ * (shared-hand.ts).
  *
  * Line types from src/styles/drawing.css: 1px for the dough and the hands,
- * dashed for the place the dough was before the move. Dough is the dot raster
- * "Teig" (<DrawingPatterns /> once on the page). All ink, no accent. Fixed
- * size (1 unit = 1px); the frames wrap to the width of their container.
+ * dashed for what is hidden and for the place the dough was before the move.
+ * Dough is the dot raster "Teig" (<DrawingPatterns /> once on the page). All
+ * ink, no accent. Fixed size (1 unit = 1px); the frames wrap to the width of
+ * their container.
  *
- * TODO(valentin): the words under the frames, the word in frame 3 and the
- * text alternative are drafts.
+ * TODO(valentin): the words under the frames and the text alternative are
+ * drafts.
  */
 import '../../styles/drawing.css';
 import DraftTag from '../DraftTag.astro';
@@ -60,17 +63,24 @@ function rollOutline({ left, right, top, bottom }: Box): Point[] {
   );
 }
 
-/** Turns points around a centre, in degrees (the dot raster itself never turns). */
-function turned(points: readonly Point[], degrees: number, [centreX, centreY]: Point): Point[] {
-  const angle = (degrees * Math.PI) / 180;
-  const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
-  return points.map(([x, y]) => [
-    centreX + (x - centreX) * cos - (y - centreY) * sin,
-    centreY + (x - centreX) * sin + (y - centreY) * cos,
-  ]);
+/**
+ * The dough on its way from the roll to the ball: an oval that is blunt while
+ * it is still long (`blunt` above 2) and a circle at the end (`blunt` 2).
+ */
+function ovalOutline({ left, right, top, bottom }: Box, blunt: number, turn = 0): Point[] {
+  const [centreX, centreY] = [(left + right) / 2, (top + bottom) / 2];
+  const [radiusX, radiusY] = [(right - left) / 2, (bottom - top) / 2];
+  const angleOfTurn = (turn * Math.PI) / 180;
+  const [cos, sin] = [Math.cos(angleOfTurn), Math.sin(angleOfTurn)];
+  const shaped = (value: number) => Math.sign(value) * Math.abs(value) ** (2 / blunt);
+  return Array.from({ length: 180 }, (_, step): Point => {
+    const angle = (step / 180) * 2 * Math.PI;
+    const [x, y] = [radiusX * shaped(Math.cos(angle)), radiusY * shaped(Math.sin(angle))];
+    return [centreX + x * cos - y * sin, centreY + x * sin + y * cos];
+  });
 }
 
-/** Both hands from above: the arms come from the body, the fingers reach behind the roll. */
+/** Both hands from above: the arms come from the body, the fingers reach behind the dough. */
 interface Hands {
   /** Fingertips of the left and of the right hand. */
   left: Point;
@@ -79,10 +89,12 @@ interface Hands {
   lean: number;
 }
 const handTransforms = ({ left, right, lean }: Hands) => [
-  // Mirrored: both thumbs point inwards, over the roll.
+  // Mirrored: both thumbs point inwards, over the dough.
   `translate(${left[0]} ${left[1]}) rotate(${180 + lean}) scale(-1 1)`,
   `translate(${right[0]} ${right[1]}) rotate(${180 - lean})`,
 ];
+/** The fingertips sit this far behind the far edge of the dough (round 5: a little more behind). */
+const BEHIND = 4;
 
 /** Frame 1: the roll as drawing 03 leaves it, the seam along its far edge. */
 const ROLLED: Box = { left: 41, right: 123, top: 40, bottom: 82 };
@@ -112,15 +124,23 @@ const start = {
         [107, 77],
       ]),
     ),
-  hands: handTransforms({ left: [51, 41], right: [113, 41], lean: 30 }),
+  hands: handTransforms({
+    left: [51, ROLLED.top - BEHIND],
+    right: [113, ROLLED.top - BEHIND],
+    lean: 30,
+  }),
 };
 
-/** Frame 2: pulled towards the body; the seam has gone under, the roll is a little shorter. */
-const PULLED: Box = { left: 44, right: 120, top: 76, bottom: 122 };
+/** Frame 2: pulled across the bench towards the body; the dashed outline is where it lay. */
+const PULLED: Box = { left: 44, right: 120, top: 74, bottom: 120 };
 const pulled = {
-  roll: pathOf(rollOutline(PULLED), true),
+  dough: pathOf(ovalOutline(PULLED, 3.2), true),
   before: cutBy(rollOutline(ROLLED), ([, y]) => y < PULLED.top - 1, true).kept,
-  hands: handTransforms({ left: [53, 77], right: [111, 77], lean: 30 }),
+  hands: handTransforms({
+    left: [53, PULLED.top - BEHIND + 2],
+    right: [111, PULLED.top - BEHIND + 2],
+    lean: 30,
+  }),
   arrow: arrowAlong([
     [146, 40],
     [146, 70],
@@ -129,107 +149,58 @@ const pulled = {
 };
 
 /**
- * Frame 3: the same pull from the side, the body on the right, without the
- * hands. The dough is cut across; its underside lies flat on the bench and
- * grips it, so it stays behind while the surface is drawn over the top.
+ * Frame 3: the lower edge grips the bench and is drawn under the dough. It is
+ * the dashed line inside the near edge; the dough is shorter and higher now.
  */
-const BENCH = 138;
-const SIDE = {
-  before:
-    pathOf(
-      smooth([
-        [22, BENCH],
-        [16, 128],
-        [20, 114],
-        [36, 107],
-        [52, 113],
-        [57, 127],
-        [52, BENCH],
-      ]),
-    ) + `M22 ${BENCH}H52`,
-  dough: pathOf(
-    smooth(
-      [
-        [70, BENCH],
-        [61, BENCH - 3],
-        [57, 124],
-        [60, 108],
-        [72, 97],
-        [88, 94],
-        [103, 99],
-        [111, 112],
-        [111, 126],
-        [106, BENCH - 3],
-        [98, BENCH],
-        [84, BENCH + 0.4],
-      ],
-      true,
-    ),
-    true,
-  ),
-  /** The surface is drawn over the top, towards the body and under. */
-  tightens: arrowAlong(
+const TUCKED: Box = { left: 47, right: 117, top: 68, bottom: 120 };
+const tucked = {
+  dough: pathOf(ovalOutline(TUCKED, 2.8), true),
+  under: pathOf(
     smooth([
-      [72, 88],
-      [90, 84],
-      [108, 90],
-      [119, 104],
+      [57, 104],
+      [66, 109.5],
+      [82, 111.5],
+      [98, 109.5],
+      [107, 104],
     ]),
   ),
-  pull: arrowAlong([
-    [118, 146],
-    [134, 146],
-    [150, 146],
-  ]),
-  // TODO(valentin): draft word at the underside of the dough.
-  grips: { word: 'haftet', at: [8, 150] as Point, leader: `M53 150H70L82 ${BENCH + 1}` },
+  hands: handTransforms({
+    left: [55, TUCKED.top - BEHIND + 2],
+    right: [109, TUCKED.top - BEHIND + 2],
+    lean: 30,
+  }),
 };
 
-/** Frame 4: with each pull the hands turn the roll a little. */
-const TURN_CENTRE: Point = [80, 90];
-const TURN = -24;
-const TURNING: Box = { left: 44, right: 116, top: 66, bottom: 114 };
+/** Frame 4: turned a little, then pulled again. */
+const TURNING: Box = { left: 50, right: 114, top: 62, bottom: 118 };
 const turning = {
-  roll: pathOf(turned(rollOutline(TURNING), TURN, TURN_CENTRE), true),
-  hands: handTransforms({ left: [47, 87], right: [108, 60], lean: 30 }),
+  dough: pathOf(ovalOutline(TURNING, 2.4, -24), true),
+  hands: handTransforms({ left: [50, 78], right: [104, 56], lean: 30 }),
   arrow: arrowAlong(
     smooth([
-      [144, 84],
-      [146, 66],
-      [140, 50],
-      [128, 40],
+      [144, 86],
+      [146, 68],
+      [140, 52],
+      [128, 42],
     ]),
   ),
 };
 
-/** Frame 5: taut and round, shorter and higher than the roll; no seam on top. */
-const TAUT = { centreX: 82, centreY: 84, radiusX: 35, radiusY: 27.5 };
-const taut = {
-  // A blunt oval without a flat side: the skin is tight all round.
-  loaf: pathOf(
-    Array.from({ length: 180 }, (_, step): Point => {
-      const angle = (step / 180) * 2 * Math.PI;
-      const blunt = (value: number) => Math.sign(value) * Math.abs(value) ** (2 / 2.5);
-      return [
-        TAUT.centreX + TAUT.radiusX * blunt(Math.cos(angle)),
-        TAUT.centreY + TAUT.radiusY * blunt(Math.sin(angle)),
-      ];
-    }),
-    true,
-  ),
-};
+/** Frame 5: a round ball with tension. */
+const BALL: Box = { left: 52, right: 112, top: 54, bottom: 114 };
+const ball = { dough: pathOf(ovalOutline(BALL, 2), true) };
 
 // TODO(valentin): draft words, one per frame.
 const WORDS = [
-  'hände hinter die rolle',
-  'zu sich ziehen',
-  'von der seite: oben spannt',
-  'dabei drehen, wiederholen',
-  'straff und rund',
+  'teig mit beiden händen umfassen',
+  'über die fläche zu sich ziehen',
+  'unterkante haftet, zieht sich unter',
+  'etwas drehen, wiederholen',
+  'runde kugel mit spannung',
 ];
 // TODO(valentin): draft of the text alternative.
 const TEXT_ALTERNATIVE =
-  'Die Rolle auf der Arbeitsfläche spannen, in fünf Bildern. 1: Die aufgerollte Rolle liegt auf der Arbeitsfläche, beide Hände liegen hohl hinter ihr. 2: Die Rolle mit beiden Händen zum Körper ziehen. 3: Dasselbe von der Seite: Die Unterseite haftet leicht an der Fläche, die Oberfläche spannt sich. 4: Beim Ziehen die Rolle etwas drehen und den Zug wiederholen. 5: Der Teig ist eine straffe, runde Form.';
+  'Die Rolle auf der Arbeitsfläche spannen, in fünf Bildern, von oben gesehen. 1: Die aufgerollte Rolle liegt auf der Arbeitsfläche, beide Hände umfassen sie unten an der Fläche. 2: Den Teig über die Arbeitsfläche zum Körper ziehen. 3: Die Unterkante haftet an der Fläche und wird dabei unter den Teig gezogen, so spannt sich die Oberfläche. 4: Den Teig etwas drehen und den Zug wiederholen. 5: Am Ende ist der Teig eine runde Kugel mit Spannung.';
 
 const frameAttributes = {
   class: 'drawing',
@@ -239,6 +210,22 @@ const frameAttributes = {
   'aria-hidden': 'true' as const,
   focusable: 'false' as const,
 };
+
+/** The frames with hands, in order; frame 5 has none. */
+const frames = [
+  { dough: start.roll, lines: start.seam + start.ends, hands: start.hands },
+  { dough: pulled.dough, before: pulled.before, arrows: pulled.arrow, hands: pulled.hands },
+  { dough: tucked.dough, hidden: tucked.under, hands: tucked.hands },
+  { dough: turning.dough, arrows: turning.arrow, hands: turning.hands },
+  { dough: ball.dough },
+] as {
+  dough: string;
+  lines?: string;
+  before?: string;
+  hidden?: string;
+  arrows?: string;
+  hands?: string[];
+}[];
 ---
 
 <figure class="step-graphic-08" data-step-graphic="08">
@@ -250,93 +237,32 @@ const frameAttributes = {
     </defs>
   </svg>
   <ol class="step-graphic-08__frames">
-    <li class="step-graphic-08__frame" data-frame="1">
-      <svg {...frameAttributes}>
-        <path class="drawing__dots" stroke="none" d={start.roll}></path>
-        <path class="drawing__thin" d={start.roll}></path>
-        <path class="drawing__thin" d={start.seam}></path>
-        <path class="drawing__thin" d={start.ends}></path>
-        <g clip-path="url(#sg08-frame)">
-          {start.hands.map((transform) => (
-            <g transform={transform}>
-              <path class="step-graphic-08__hand" stroke-linejoin="round" d={HAND} />
-              <path class="drawing__thin" d={HAND_DETAIL} />
+    {frames.map((frame, index) => (
+      <li class="step-graphic-08__frame" data-frame={index + 1}>
+        <svg {...frameAttributes}>
+          <path class="drawing__dots" stroke="none" d={frame.dough} />
+          {frame.before && <path class="drawing__hidden" d={frame.before} />}
+          <path class="drawing__thin" d={frame.dough} />
+          {frame.lines && <path class="drawing__thin" d={frame.lines} />}
+          {frame.hidden && <path class="drawing__hidden" d={frame.hidden} />}
+          {frame.arrows && <path class="step-graphic-08__arrow" d={frame.arrows} />}
+          {frame.hands && (
+            <g clip-path="url(#sg08-frame)">
+              {frame.hands.map((transform) => (
+                <g transform={transform}>
+                  <path class="step-graphic-08__hand" stroke-linejoin="round" d={HAND} />
+                  <path class="drawing__thin" d={HAND_DETAIL} />
+                </g>
+              ))}
             </g>
-          ))}
-        </g>
-      </svg>
-      <p class="drawing-note step-graphic-08__caption">
-        <span class="step-graphic-08__number">1</span>
-        <span>{WORDS[0]}</span>
-      </p>
-    </li>
-    <li class="step-graphic-08__frame" data-frame="2">
-      <svg {...frameAttributes}>
-        <path class="drawing__dots" stroke="none" d={pulled.roll}></path>
-        <path class="drawing__hidden" d={pulled.before}></path>
-        <path class="drawing__thin" d={pulled.roll}></path>
-        <path class="step-graphic-08__arrow" d={pulled.arrow}></path>
-        <g clip-path="url(#sg08-frame)">
-          {pulled.hands.map((transform) => (
-            <g transform={transform}>
-              <path class="step-graphic-08__hand" stroke-linejoin="round" d={HAND} />
-              <path class="drawing__thin" d={HAND_DETAIL} />
-            </g>
-          ))}
-        </g>
-      </svg>
-      <p class="drawing-note step-graphic-08__caption">
-        <span class="step-graphic-08__number">2</span>
-        <span>{WORDS[1]}</span>
-      </p>
-    </li>
-    <li class="step-graphic-08__frame" data-frame="3">
-      <svg {...frameAttributes}>
-        <path class="drawing__thin" d={`M0 ${BENCH + 0.5}H${FRAME.width}`}></path>
-        <path class="drawing__hidden" d={SIDE.before}></path>
-        <path class="drawing__dots" stroke="none" d={SIDE.dough}></path>
-        <path class="drawing__thin" d={SIDE.dough}></path>
-        <path class="step-graphic-08__arrow" d={SIDE.tightens}></path>
-        <path class="step-graphic-08__arrow" d={SIDE.pull}></path>
-        <path class="drawing__thin" d={SIDE.grips.leader}></path>
-        <text class="drawing__label" x={SIDE.grips.at[0]} y={SIDE.grips.at[1] + 3.5}>
-          {SIDE.grips.word}
-        </text>
-      </svg>
-      <p class="drawing-note step-graphic-08__caption">
-        <span class="step-graphic-08__number">3</span>
-        <span>{WORDS[2]}</span>
-      </p>
-    </li>
-    <li class="step-graphic-08__frame" data-frame="4">
-      <svg {...frameAttributes}>
-        <path class="drawing__dots" stroke="none" d={turning.roll}></path>
-        <path class="drawing__thin" d={turning.roll}></path>
-        <path class="step-graphic-08__arrow" d={turning.arrow}></path>
-        <g clip-path="url(#sg08-frame)">
-          {turning.hands.map((transform) => (
-            <g transform={transform}>
-              <path class="step-graphic-08__hand" stroke-linejoin="round" d={HAND} />
-              <path class="drawing__thin" d={HAND_DETAIL} />
-            </g>
-          ))}
-        </g>
-      </svg>
-      <p class="drawing-note step-graphic-08__caption">
-        <span class="step-graphic-08__number">4</span>
-        <span>{WORDS[3]}</span>
-      </p>
-    </li>
-    <li class="step-graphic-08__frame" data-frame="5">
-      <svg {...frameAttributes}>
-        <path class="drawing__dots" stroke="none" d={taut.loaf}></path>
-        <path class="drawing__thin" d={taut.loaf}></path>
-      </svg>
-      <p class="drawing-note step-graphic-08__caption">
-        <span class="step-graphic-08__number">5</span>
-        <span>{WORDS[4]}</span>
-      </p>
-    </li>
+          )}
+        </svg>
+        <p class="drawing-note step-graphic-08__caption">
+          <span class="step-graphic-08__number">{index + 1}</span>
+          <span>{WORDS[index]}</span>
+        </p>
+      </li>
+    ))}
   </ol>
   <p class="drawing-note step-graphic-08__note">
     beschriftungen
