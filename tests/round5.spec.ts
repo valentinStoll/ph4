@@ -545,9 +545,10 @@ test.describe('14. Saatenbrot seed crust', () => {
     const front = YAML.parse(source.split('---')[1]);
     for (const plan of front.plans) {
       const texts: string[] = plan.steps.map((step: { text: string }) => step.text);
-      const seed = texts.indexOf(SEED_STEP);
+      // Since 2026-12-20 the seed step also says to stitch the seam (draft).
+      const seed = texts.findIndex((text) => text.startsWith(SEED_STEP));
       expect(seed, plan.id).toBeGreaterThan(0);
-      expect(texts[seed - 1], plan.id).toMatch(/straff formen/);
+      expect(texts[seed - 1], plan.id).toMatch(/bis die Oberfläche straff ist/);
     }
   });
 
@@ -712,11 +713,18 @@ test.describe('19. recipe margin notes', () => {
   const SALT =
     'das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon.';
   const BASKET = 'gärkorb großzügig bemehlen';
+  // Valentin, 2026-12-20: the fold sentence moved from the step text into a note.
+  const FOLD =
+    'meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist.';
+  // Valentin, 2026-12-20: the toast has no salt note; draft wording, TODO(valentin).
+  const KNEAD =
+    'salz, zucker und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet.';
   const EXPECTED: Record<string, string[]> = {
-    'br-01-weizenbrot': [AUTOLYSE, SALT, BASKET],
+    'br-01-weizenbrot': [AUTOLYSE, SALT, FOLD, BASKET],
     'br-02-vollkornbrot': [
       AUTOLYSE,
       SALT,
+      FOLD,
       'dinkel reißt schneller, beim dehnen und falten vorsichtiger sein.',
       BASKET,
     ],
@@ -724,27 +732,31 @@ test.describe('19. recipe margin notes', () => {
       AUTOLYSE,
       SALT,
       'mit nassen händen arbeiten, roggen macht den teig klebriger.',
+      FOLD,
       BASKET,
     ],
     'br-04-saatenbrot': [
       'leinsamen müssen vorher quellen, sonst ziehen sie dem teig das wasser.',
       AUTOLYSE,
       SALT,
+      FOLD,
       BASKET,
     ],
-    'br-05-sauerteig-toast': [AUTOLYSE, SALT],
+    'br-05-sauerteig-toast': [AUTOLYSE, KNEAD],
     'br-06-focaccia': [
       AUTOLYSE,
       SALT,
+      FOLD,
       'mit geölten fingern in die ecken schieben und kleine kuhlen in den teig drücken.',
     ],
     'br-07-ciabatta': [
       AUTOLYSE,
       SALT,
       'nasse hände, sonst klebt alles.',
+      FOLD,
       'nicht mehr formen, nur teilen. die luft soll im teig bleiben.',
     ],
-    'br-08-baguette': [AUTOLYSE, SALT, 'naht richtig fest verschließen.'],
+    'br-08-baguette': [AUTOLYSE, SALT, FOLD, 'naht richtig fest verschließen.'],
   };
 
   test('every plan carries exactly Valentin’s notes, in step order', ({}, testInfo) => {

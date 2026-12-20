@@ -2,7 +2,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
+import YAML from 'yaml';
 import { basePath } from '../scripts/serve-dist.mjs';
+import type { RecipePlan } from '../src/lib/recipes';
+import { stepGraphicsOf } from '../src/lib/stepDrawings';
 
 // Work-step drawings built into the site (Valentin, 2026-12-20; table
 // src/lib/stepDrawings.ts `stepGraphicsOf`, src/components/StepGraphics.astro,
@@ -37,21 +40,27 @@ const PLACES: Record<string, Record<string, Record<string, string[]>>> = {
     nacht: { '060': FOLDS, '070': SHAPING, '090': INTO_THE_POT },
     tag: { '050': FOLDS, '060': SHAPING, '090': INTO_THE_POT },
   },
-  // "Dann straff formen" names neither rolling up nor the pull on the bench: no shaping drawing.
+  // Since 2026-12-20 the Saatenbrot is shaped in the words of the other loaves.
   'br-04-saatenbrot': {
-    nacht: { '070': FOLDS, '110': INTO_THE_POT },
-    tag: { '060': FOLDS, '110': INTO_THE_POT },
+    nacht: { '070': FOLDS, '080': SHAPING, '110': INTO_THE_POT },
+    tag: { '060': FOLDS, '070': SHAPING, '110': INTO_THE_POT },
   },
   // The toast: one round of Dehnen in its Stockgare, no Coil Folds; it bakes in the tin.
+  // Its kneading machine (09) and the loaves' Vernähen (04) are registered for the
+  // work-plan rebuild and not shown yet (src/lib/stepDrawings.ts, PENDING_GRAPHIC_KINDS).
   'br-05-sauerteig-toast': { nacht: { '060': STRETCH_FOLD }, tag: { '050': STRETCH_FOLD } },
   'br-06-focaccia': { nacht: { '040': FOLDS }, tag: { '030': FOLDS } },
   'br-07-ciabatta': { nacht: { '060': FOLDS }, tag: { '050': FOLDS } },
 };
 
-/** What the text of a step says, word for word, where a drawing stands. */
+/**
+ * What a step says, word for word, where a drawing stands: in its text, or
+ * (lowercase) in one of its margin notes. Since 2026-12-20 the Coil Folds
+ * stand in a handwritten note of the fold step.
+ */
 const SAID: Record<string, string[]> = {
   '01': ['Dehnen'],
-  '02': ['Coil Folds'],
+  '02': ['coil folds'],
   '03': ['falten, aufrollen'],
   '08': ['auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist'],
   '05': ['stürzen', 'einschneiden', 'mit Deckel'],
@@ -74,6 +83,9 @@ const shownGraphics = (page: Page) =>
         step: row.dataset.step,
         stepNumber: plain(stepRow.querySelector('.work-plan__number')?.textContent),
         stepText: plain(stepRow.querySelector('.work-plan__step-text')?.textContent),
+        stepNotes: [...stepRow.querySelectorAll('.margin-note:not([hidden])')]
+          .map((note) => plain(note.textContent))
+          .join(' '),
         graphics: figures.map((figure) => figure.dataset.stepGraphic),
         // Right under its step, inside the table, each figure with a size.
         gapToStep: Math.round(rowBox.top - stepBox.bottom),
@@ -121,7 +133,10 @@ for (const [slug, plans] of Object.entries(PLACES)) {
         expect(row.stepNumber, 'the row above is its step').toBe(row.step);
         for (const graphic of row.graphics)
           for (const said of SAID[graphic!])
-            expect(row.stepText, `${row.step}: drawing ${graphic}`).toContain(said);
+            expect(
+              `${row.stepText} ${row.stepNotes.toLowerCase()}`,
+              `${row.step}: drawing ${graphic}`,
+            ).toContain(said);
         expect(row.gapToStep, 'right under its step').toBe(0);
         expect(row.insideTable).toBe(true);
         expect(row.figuresInside, 'no frame leaves the table').toBe(true);
@@ -138,9 +153,9 @@ for (const [slug, plans] of Object.entries(PLACES)) {
           expect(row.framesInFirstLine).toBe(expected);
         }
       }
-      // Every step that says "Dehnen und Falten" has drawings 01 and 02 (it also
-      // says "Coil Folds"); the page never shows 04 "Vernähen" (no step says it)
-      // or 07 (starter page).
+      // Every step that says "Dehnen und Falten" has drawings 01 and 02 (its
+      // note says "coil folds"); the page does not show 04 "Vernähen" yet (it
+      // waits for the work-plan rebuild) nor 07 (starter page).
       const steps = await page
         .locator('.work-plan__table:not([hidden]) .work-plan__row')
         .evaluateAll((stepRows) =>
@@ -176,6 +191,65 @@ test('"insgesamt 4×" stands at Dehnen und Falten only where the step says "pro 
         row.stepText.includes('pro Runde 4 Züge'),
       );
       expect(row.notes[0]).toContain('schüssel ¼ drehen');
+    }
+  }
+});
+
+test('registered for the work-plan rebuild: Vernähen, the kneading machine, "4–5× von allen Seiten"', ({}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
+  const plansOf = (slug: string): RecipePlan[] =>
+    YAML.parse(readFileSync(`src/content/recipes/${slug}.md`, 'utf8').split(/^---$/m)[1]).plans;
+  const kindsAt = (code: string, slug: string, withPending: boolean) =>
+    Object.fromEntries(
+      plansOf(slug).map((plan) => [
+        plan.id,
+        Object.fromEntries(
+          Object.entries(stepGraphicsOf(code, plan, { withPending })).map(([number, graphics]) => [
+            number,
+            graphics.map((graphic) => graphic.kind),
+          ]),
+        ),
+      ]),
+    );
+  // 04 after the two shaping drawings of the loaves; the Saatenbrot at its basket step.
+  for (const [code, slug] of [
+    ['BR-01', 'br-01-weizenbrot'],
+    ['BR-02', 'br-02-vollkornbrot'],
+    ['BR-03', 'br-03-roggenmischbrot'],
+  ]) {
+    const kinds = kindsAt(code, slug, true);
+    expect(kinds.nacht['070']).toEqual(['roll-up', 'bench-tension', 'stitch']);
+    expect(kinds.tag['060']).toEqual(['roll-up', 'bench-tension', 'stitch']);
+  }
+  const seeds = kindsAt('BR-04', 'br-04-saatenbrot', true);
+  expect([seeds.nacht['080'], seeds.nacht['090']]).toEqual([
+    ['roll-up', 'bench-tension'],
+    ['stitch'],
+  ]);
+  expect([seeds.tag['070'], seeds.tag['080']]).toEqual([['roll-up', 'bench-tension'], ['stitch']]);
+  // The toast: the kneading machine at its kneading step.
+  const toast = kindsAt('BR-05', 'br-05-sauerteig-toast', true);
+  expect(toast.tag['040']).toEqual(['kneader']);
+  expect(toast.nacht['050']).toEqual(['kneader']);
+  // Without `withPending` (what StepGraphics renders today) none of them, and no empty step.
+  expect(kindsAt('BR-05', 'br-05-sauerteig-toast', false).tag['040']).toBeUndefined();
+  expect(kindsAt('BR-01', 'br-01-weizenbrot', false).nacht['070']).toEqual([
+    'roll-up',
+    'bench-tension',
+  ]);
+  // Focaccia and Ciabatta: the line under 01 in Valentin's words.
+  for (const [code, slug] of [
+    ['BR-06', 'br-06-focaccia'],
+    ['BR-07', 'br-07-ciabatta'],
+  ]) {
+    for (const plan of plansOf(slug)) {
+      const stretch = Object.values(stepGraphicsOf(code, plan))
+        .flat()
+        .find((graphic) => graphic.kind === 'stretch-fold');
+      expect(stretch, `${code} ${plan.id}`).toEqual({
+        kind: 'stretch-fold',
+        total: '4–5× von allen Seiten',
+      });
     }
   }
 });

@@ -1326,3 +1326,55 @@ Unverändert als Entwurf markiert: der Titel „Was kann ich mit meinem Mehl bac
 
 - Die Variantennamen im Mehl-Finder (16 px, Zeilenabstand 1,3) liegen außerhalb der Schriftskala der Seite (17 px oder 15 px, Zeilenabstand 1,35 oder 1,45). So lassen oder an die Skala anpassen?
 - `docs/TEXTE.md` ist nicht neu erzeugt. Sie war schon vorher nicht mehr aktuell (Fotos der Varianten), und die Rezepttexte ändern sich gerade. Am besten einmal `npm run texte`, wenn die Rezepte fertig sind.
+
+## 21. Rezepte
+
+Auftrag Punkt 3 (Rezepte) und aus Punkt 4 die Frage nach den Temperaturen. Agent „Rezepte R“ (Opus), 2026-12-20.
+
+### Was geändert ist
+
+- **Falt-Satz als Randnotiz.** Der Satz „Meistens ist die erste Runde nur Dehnen, danach mache ich Coil Folds, je nachdem wie weit der Teig schon ist.“ steht nicht mehr im Schritttext. Er ist jetzt eine Handschrift-Notiz am Faltschritt, bei BR-01 bis BR-04 und BR-06 bis BR-08, in beiden Plänen. Wo schon eine Notiz stand (Roggenmischbrot, Ciabatta, Vollkornbrot mit Dinkel), stehen jetzt zwei Notizen nebeneinander. Sie passen bei 1512 und 390. Die PDF-Zeile „(dehnen, dann coil folds)“ bleibt.
+- **Grafik 02 (Coil Folds)** steht weiter an diesen Schritten. Der Build sucht das Wort jetzt auch in den Notizen des Schritts.
+- **„4–5× von allen Seiten“** ist für Focaccia und Ciabatta unter Grafik 01 eingetragen (in `src/lib/stepDrawings.ts`, Entwurf). Sichtbar wird es erst mit dem Umbau des Arbeitsplans, weil die Zeichnung und `StepGraphics.astro` in dieser Runde nicht angefasst werden durften.
+- **Ciabatta über Nacht:** Stockgare 2–3 h (vorher ca. 2 h). Der Zeitplan-Balken heißt jetzt „3–4 h“ (ab Starter, vorher „ca. 3 h“). Länge, Uhrzeiten und Gesamtdauer bleiben: Stockgare 10:45 bis 14:00 am Tag 1, Gesamtdauer ca. 27 h. Der Balken folgt wie bei den Laiben der unteren Grenze plus 15 min.
+- **Saatenbrot:** Der Formschritt hat jetzt die Sätze der anderen Laibe. Die Grafiken 03 und 03b stehen dort.
+- **Vernähen:** Ein neuer Satz (Entwurf) im Formschritt von BR-01 bis BR-03 und im Gärkorb-Schritt des Saatenbrots. Grafik 04 ist dort eingetragen und wird mit dem Umbau sichtbar.
+- **Toast:** Die Salz-Notiz ist weg. Neue Notiz (Entwurf) zu Salz, Zucker und Butter in 3 Häppchen. Die Stockgare sagt jetzt, dass sie ab dem Ende des Knetens zählt. Der Hinweis unter dem Umschalter ist relativiert. Die Knetmaschine aus der Ausstattung ist als Grafik 09 am Knetschritt eingetragen (neue Hülle `src/components/step-graphics/09-knetmaschine.astro`, nutzt `EquipmentFigure` unverändert) und wird mit dem Umbau sichtbar.
+- `scripts/export-texts.mjs` nimmt jetzt auch die zweite Randnotiz eines Schritts in `docs/TEXTE.md` auf.
+
+### Temperaturen (nur Bericht)
+
+| Brot | Vorheizen | Mit Deckel / Dampf | Ohne Deckel / fertig |
+| --- | --- | --- | --- |
+| BR-01 Weizenbrot | Topf 50 min, 250 °C | 20 min, 250 °C | 20–25 min, 220 °C |
+| BR-02 Vollkornbrot | Topf 50 min, 250 °C | 20 min, 250 °C | 25–30 min, 220 °C |
+| BR-03 Roggenmischbrot | Topf 50 min, 250 °C | 15–20 min, 250 °C | 25–30 min, 220 °C, die letzten 10 min ohne Topf auf dem Rost |
+| BR-04 Saatenbrot | Topf 50 min, 250 °C | 20 min, 250 °C | 25–30 min, 220 °C |
+| BR-05 Toast | Ofen 200 °C | 35–40 min mit Deckel, 200 °C | – |
+| BR-06 Focaccia | Ofen 220 °C | – | 22–25 min, 220 °C, unterste Schiene |
+| BR-07 Ciabatta | Ofen mit Blech und Wasserschale, 240 °C | 10 min mit Dampf | 10–15 min fertig (keine eigene Temperatur, also 240 °C) |
+| BR-08 Baguette | Ofen mit Blech und leerem Blech, 250 °C | 10 min mit Dampf | ca. 12 min, 230 °C |
+
+Beide Pläne eines Brots haben dieselben Werte. Die vier Laibe (BR-01 bis BR-04) backen alle mit 250 °C mit Deckel und 220 °C ohne Deckel. Nur die Zeiten unterscheiden sich: Das Weizenbrot ist ohne Deckel 5 min kürzer, das Roggenmischbrot mit Deckel 15–20 min und am Ende auf dem Rost.
+
+### Vorschlag Vorauswahl der Varianten (nicht geändert)
+
+- **Weizenbrot:** Landbrot bleibt vorausgewählt. Es hat Laib- und Krumenfoto, und sein Foto ist auch das Foto der Rezeptseite und der Übersicht. Weißbrot hat jetzt auch Fotos und wäre die Alternative. Pain de Campagne hat noch keine.
+- **Vollkornbrot:** „Dunkel mit Weizen + Dinkel“ bleibt. Nur diese Variante hat Fotos.
+- **Roggenmischbrot:** Mischbrot bleibt. Es hat die neuen Fotos, Bauernbrot nicht.
+- **Toast:** Buttertoast bleibt. Er ist „der Klassiker“ und sein Foto ist das Rezeptfoto. Dinkelvollkorn hat jetzt auch Fotos und wäre die Alternative.
+- Saatenbrot, Focaccia, Ciabatta, Baguette haben nur eine Variante.
+
+### Prüfungen (in der Kopie)
+
+- `npm run build`: 150 PDFs, keine Warnung, kein „does not fit“.
+- `npm run check`: 0 Fehler, 0 Warnungen, 0 Hinweise. `prettier --check .`: sauber.
+- `npm run test:content`: grün (die „PASS … exited 1“-Zeilen sind die erwarteten Negativtests).
+- Alle Playwright-Tests: 3728 bestanden, nur die zwei Bilder `recipe-br-01-work-plan` (laptop, mobile) wichen ab. Das Diff-Bild zeigt nur die neue Notiz, den Vernähen-Satz und die Zeilen darunter, die nachrutschen. Beide Bilder sind erneuert, danach war `regression.spec.ts` grün.
+
+### Offen für Valentin
+
+- Vernähen: Der Entwurfssatz steht auch beim runden Gärkorb (BR-01 bis BR-03). Grafik 04 zeigt den ovalen Korb. Passt das so?
+- Toast: Die neue Notiz sagt, dass Salz, Zucker und Butter beim Kneten dazukommen. Im Mischschritt steht aber „… Starter und Zucker mischen“. Soll der Zucker dort raus?
+- Ciabatta über Nacht: Soll der Zeitplan mit 2,5 h rechnen (der Mitte)? Dann rückt alles ab 14:00 um 30 min nach hinten und die Gesamtdauer wird ca. 27,5 h.
+- Welche Variante soll jeweils vorausgewählt sein? Vorschlag siehe oben.

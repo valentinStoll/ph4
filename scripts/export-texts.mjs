@@ -900,6 +900,13 @@ for (const { file, slug, data } of recipes) {
           step.note,
           st(step.note),
         );
+      // Round 5, block 19: a second note on the same step (some flours only).
+      if (step.extraNote)
+        row(
+          `${base} · zweite Randnotiz${step.extraNote.variants ? ` (nur bei ${step.extraNote.variants.join(', ')})` : ''} · ${src}.extraNote`,
+          step.extraNote.text,
+          st(step.extraNote.text),
+        );
     });
   });
   // Schedule

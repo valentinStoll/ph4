@@ -1,0 +1,49 @@
+---
+/**
+ * Work-step drawing 09 "Kneten" (Valentin, 2026-12-20, order point 3: the
+ * kneading machine of the equipment at the toast's kneading step). A thin
+ * wrapper: it reuses the stand mixer of the equipment sheet
+ * (EquipmentFigure, kind "mixer") as it is, without copying or restyling it,
+ * so the work plan can show it like the other step drawings
+ * (src/lib/stepDrawings.ts, kind "kneader"). One frame, 164px wide like the
+ * frames of 01 to 08; the drawing keeps its fixed equipment scale.
+ *
+ * TODO(valentin): the word under the drawing is a draft.
+ */
+import '../../styles/drawing.css';
+import DraftTag from '../DraftTag.astro';
+import EquipmentFigure from '../EquipmentFigure.astro';
+---
+
+<figure class="step-graphic step-graphic-09" data-step-graphic="09">
+  <div class="step-graphic-09__frame">
+    <EquipmentFigure kind="mixer" />
+  </div>
+  <p class="drawing-note step-graphic-09__caption">
+    <span>kneten</span>
+    <DraftTag />
+  </p>
+  <figcaption class="visually-hidden">
+    Die Knetmaschine mit Schüssel und Knethaken: Hier wird der Teig geknetet.
+  </figcaption>
+</figure>
+
+<style>
+  .step-graphic-09 {
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .step-graphic-09__frame {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 164px;
+  }
+
+  .step-graphic-09__caption {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0 0;
+  }
+</style>
