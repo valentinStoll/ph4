@@ -23,6 +23,15 @@ Waves (files do not overlap within a wave):
   - U (Fable): work plan rebuilt with one picture per step and dots, point 4. It runs after R and T.
 - Orchestrator: gates, full suite, the report with all changed texts word for word, screenshots at 1512 and 390.
 
+Results of the big order (2026-12-20):
+- Q, 6bea83b: flour finder jump fixed (cause: the hidden checkbox at the top of the bag took focus); smaller; photos only at the variant names; the variant names at 17 px; the flour sheet parts open as a black bar. REPORT section 20.
+- R, e8f398b: fold sentence moved to a margin note; Saatenbrot shaping; the Vernähen sentence (draft); toast notes; ciabatta overnight bulk 2–3 h. REPORT section 21.
+- S, 47f3a4d and 3c6b363: object card on one grid, with the loaf top right; starter card with drawing 07 frame 4; /test/objektkarte a and b. REPORT section 22.
+- T, 6a199c6 and 26d16cc: drawing style proposals 1–6, 8, 9, 11–15; 03b caption shortened; temperature in 06 at 34 px. REPORT section 23.
+- U, ed6cb16 and d9cc242: work plan with one picture per step, dots and auto-advance every 1.5 s; the phase column without drawings; oven pictures for toast, focaccia and ciabatta. REPORT section 24.
+- Orchestrator gates on HEAD 48fbc96: build 150 PDFs with no warning, check 0/0, prettier clean, test:content clean, 3859 passed and 0 failed. Shots in .shots/auftrag-gross/.
+- Open: the phone dots are only 22–44 px wide (rule: 44 px touch targets); Valentin decides between two rows and the current state.
+
 Object card decision (Valentin, 2026-12-20, verbatim):
 > Objektkarte: Wir nehmen Variante b, den hängenden Anhänger mit Schnur. Die handgezeichneten Pfeile der Randnotizen bleiben so.
 > Position auf den Rezeptseiten: Loch und Schnur links, das Etikett hängt nach rechts herunter. Die Karte wird dafür kleiner. Die Schnur wird nicht am Foto festgemacht, sondern irgendwo anders. Mach mir dazu Vorschläge, wo sie hängen könnte. Die Karte darf ins bzw. über das Foto ragen, aber nur so, dass sie den Laib im Foto nicht verdeckt. Bitte bei allen Rezepten und Varianten prüfen.
