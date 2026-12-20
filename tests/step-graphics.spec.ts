@@ -5,13 +5,15 @@ import { test, expect } from './fixtures';
 import YAML from 'yaml';
 import { basePath } from '../scripts/serve-dist.mjs';
 import type { RecipePlan } from '../src/lib/recipes';
-import { stepGraphicsOf } from '../src/lib/stepDrawings';
+import { stepPicturesOf } from '../src/lib/stepDrawings';
 
 // Work-step drawings built into the site (Valentin, 2026-12-20; table
-// src/lib/stepDrawings.ts `stepGraphicsOf`, src/components/StepGraphics.astro,
-// drawings in src/components/step-graphics/): which step of which recipe
-// shows which drawing, that the step text says it, that nothing moves on a
-// switch of plan, amount or flour, and that the PDFs stay without them.
+// src/lib/stepDrawings.ts `stepGraphicsOf`, drawings in
+// src/components/step-graphics/): which step of which recipe shows which
+// drawing, that the step text says it, that nothing moves on a switch of
+// plan, amount or flour, and that the PDFs stay without them. Since the
+// work-plan rebuild they stand in the step carousel of their step
+// (StepCarousel.astro; how it behaves: tests/step-carousel.spec.ts).
 const recipeUrl = (slug: string, query = '') => `${basePath()}rezepte/${slug}/${query}`;
 const isMobile = (projectName: string) => projectName.startsWith('mobile');
 
@@ -23,8 +25,11 @@ async function openPage(page: Page, url: string) {
 const STRETCH_FOLD = ['01'];
 /** Dehnen, then Falten (Coil Folds): the fold steps of every bread but the toast. */
 const FOLDS = ['01', '02'];
-const SHAPING = ['03', '08'];
+/** Einrollen, Spannen, then Vernähen in the basket. */
+const SHAPING = ['03', '08', '04'];
 const INTO_THE_POT = ['05', '06'];
+/** The bake outside the pot: drawing 06 with the bread's own temperature. */
+const OVEN = ['06'];
 
 /** Slug → plan → step number → drawings (file numbers, in the order shown). */
 const PLACES: Record<string, Record<string, Record<string, string[]>>> = {
@@ -40,17 +45,19 @@ const PLACES: Record<string, Record<string, Record<string, string[]>>> = {
     nacht: { '060': FOLDS, '070': SHAPING, '090': INTO_THE_POT },
     tag: { '050': FOLDS, '060': SHAPING, '090': INTO_THE_POT },
   },
-  // Since 2026-12-20 the Saatenbrot is shaped in the words of the other loaves.
+  // The Saatenbrot is shaped in the words of the other loaves and stitched at
+  // the next step, in the basket with its seeds.
   'br-04-saatenbrot': {
-    nacht: { '070': FOLDS, '080': SHAPING, '110': INTO_THE_POT },
-    tag: { '060': FOLDS, '070': SHAPING, '110': INTO_THE_POT },
+    nacht: { '070': FOLDS, '080': ['03', '08'], '090': ['04'], '110': INTO_THE_POT },
+    tag: { '060': FOLDS, '070': ['03', '08'], '080': ['04'], '110': INTO_THE_POT },
   },
-  // The toast: one round of Dehnen in its Stockgare, no Coil Folds; it bakes in the tin.
-  // Its kneading machine (09) and the loaves' Vernähen (04) are registered for the
-  // work-plan rebuild and not shown yet (src/lib/stepDrawings.ts, PENDING_GRAPHIC_KINDS).
-  'br-05-sauerteig-toast': { nacht: { '060': STRETCH_FOLD }, tag: { '050': STRETCH_FOLD } },
-  'br-06-focaccia': { nacht: { '040': FOLDS }, tag: { '030': FOLDS } },
-  'br-07-ciabatta': { nacht: { '060': FOLDS }, tag: { '050': FOLDS } },
+  // The toast: the kneading machine, one round of Dehnen (no Coil Folds), the tin in the oven.
+  'br-05-sauerteig-toast': {
+    nacht: { '050': ['09'], '060': STRETCH_FOLD, '100': OVEN },
+    tag: { '040': ['09'], '050': STRETCH_FOLD, '080': OVEN },
+  },
+  'br-06-focaccia': { nacht: { '040': FOLDS, '070': OVEN }, tag: { '030': FOLDS, '050': OVEN } },
+  'br-07-ciabatta': { nacht: { '060': FOLDS, '100': OVEN }, tag: { '050': FOLDS, '070': OVEN } },
 };
 
 /**
@@ -63,8 +70,11 @@ const SAID: Record<string, string[]> = {
   '02': ['coil folds'],
   '03': ['falten, aufrollen'],
   '08': ['auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist'],
+  '04': ['Naht vernähen'],
+  '09': ['kneten'],
   '05': ['stürzen', 'einschneiden', 'mit Deckel'],
-  '06': ['mit Deckel bei', 'ohne Deckel bei'],
+  // Every bake names its temperature; what else it says is checked per bread below.
+  '06': ['°C'],
 };
 
 /** The work-step drawings of the visible plan, step by step, with what the page shows of them. */
@@ -74,88 +84,88 @@ const shownGraphics = (page: Page) =>
       (text ?? '').replace(/[⁠​﻿]/g, '').replace(/\s+/g, ' ').trim();
     const table = document.querySelector<HTMLElement>('.work-plan__table:not([hidden])')!;
     const tableBox = table.getBoundingClientRect();
-    return [...table.querySelectorAll<HTMLElement>('.work-plan__graphics-row')].map((row) => {
-      const stepRow = row.previousElementSibling as HTMLElement;
-      const stepBox = stepRow.getBoundingClientRect();
-      const rowBox = row.getBoundingClientRect();
-      const figures = [...row.querySelectorAll<HTMLElement>('figure[data-step-graphic]')];
-      return {
-        step: row.dataset.step,
-        stepNumber: plain(stepRow.querySelector('.work-plan__number')?.textContent),
-        stepText: plain(stepRow.querySelector('.work-plan__step-text')?.textContent),
-        stepNotes: [...stepRow.querySelectorAll('.margin-note:not([hidden])')]
-          .map((note) => plain(note.textContent))
-          .join(' '),
-        graphics: figures.map((figure) => figure.dataset.stepGraphic),
-        // Right under its step, inside the table, each figure with a size.
-        gapToStep: Math.round(rowBox.top - stepBox.bottom),
-        insideTable: rowBox.left >= tableBox.left - 0.5 && rowBox.right <= tableBox.right + 0.5,
-        sizes: figures.map((figure) => {
-          const box = figure.getBoundingClientRect();
-          return [Math.round(box.width), Math.round(box.height)];
-        }),
-        figuresInside: figures.every((figure) =>
-          [...figure.querySelectorAll('svg.drawing')].every((svg) => {
-            const box = svg.getBoundingClientRect();
-            return box.left >= tableBox.left - 0.5 && box.right <= tableBox.right + 0.5;
-          }),
-        ),
-        // Frames side by side in the first line of the first figure.
-        framesInFirstLine: (() => {
-          const frames = [...figures[0].querySelectorAll<HTMLElement>('li, [data-lid]')];
-          return frames.filter(
-            (frame) => frame.getBoundingClientRect().top === frames[0].getBoundingClientRect().top,
-          ).length;
-        })(),
-        notes: figures.map((figure) => plain(figure.textContent)),
-        drafts: figures.every((figure) => plain(figure.textContent).includes('entwurf')),
-        spoken: figures.every(
-          (figure) =>
-            plain(figure.querySelector('figcaption')?.textContent).length > 0 &&
-            [...figure.querySelectorAll('svg')].every(
-              (svg) => svg.getAttribute('aria-hidden') === 'true',
+    return [...table.querySelectorAll<HTMLElement>('[data-step-carousel]')]
+      .map((carousel) => {
+        const stepRow = carousel.closest<HTMLElement>('.work-plan__row')!;
+        const cell = carousel.closest<HTMLElement>('td')!;
+        const box = carousel.getBoundingClientRect();
+        const figures = [...carousel.querySelectorAll<HTMLElement>('figure[data-step-graphic]')];
+        return {
+          step: carousel.dataset.step,
+          stepNumber: plain(stepRow.querySelector('.work-plan__number')?.textContent),
+          stepText: plain(stepRow.querySelector('.work-plan__step-text')?.textContent),
+          stepNotes: [...stepRow.querySelectorAll('.margin-note:not([hidden])')]
+            .map((note) => plain(note.textContent))
+            .join(' '),
+          graphics: figures.map((figure) => figure.dataset.stepGraphic),
+          // In the text cell of its step, inside the table.
+          inTextCell: cell.matches('.work-plan__text'),
+          insideTable: box.left >= tableBox.left - 0.5 && box.right <= tableBox.right + 0.5,
+          framesInside: figures.every((figure) =>
+            [...figure.querySelectorAll('svg.drawing')].every((svg) => {
+              const frame = svg.getBoundingClientRect();
+              return frame.left >= box.left - 0.5 && frame.right <= box.right + 0.5;
+            }),
+          ),
+          labels: figures.map((figure) =>
+            plain(
+              figure.closest('.step-carousel__picture')?.querySelector('.step-carousel__label')
+                ?.textContent,
             ),
-        ),
-        animations: figures.flatMap((figure) => figure.getAnimations({ subtree: true })).length,
-      };
-    });
+          ),
+          notes: figures.map((figure) => plain(figure.textContent)),
+          drafts: figures.every((figure) => plain(figure.textContent).includes('entwurf')),
+          spoken: figures.every(
+            (figure) =>
+              plain(figure.querySelector('figcaption')?.textContent).length > 0 &&
+              [...figure.querySelectorAll('svg')].every(
+                (svg) => svg.getAttribute('aria-hidden') === 'true',
+              ),
+          ),
+        };
+      })
+      .filter((row) => row.graphics.length > 0);
   });
+
+/** The title of every drawing: the label above its frames. */
+const LABELS: Record<string, string> = {
+  '01': 'Dehnen',
+  '02': 'Falten (Coil Folds)',
+  '03': 'Einrollen beim Formen',
+  '08': 'Auf der Arbeitsfläche spannen',
+  '04': 'Vernähen',
+  '05': 'Vom Gärkorb in den Topf',
+  '06': 'Backen',
+  '09': 'Kneten',
+};
 
 for (const [slug, plans] of Object.entries(PLACES)) {
   for (const [plan, places] of Object.entries(plans)) {
-    test(`${slug}, plan ${plan}: the work-step drawings stand under the steps that say them`, async ({
+    test(`${slug}, plan ${plan}: the work-step drawings stand at the steps that say them`, async ({
       page,
-    }, testInfo) => {
+    }) => {
       await openPage(page, recipeUrl(slug, `?plan=${plan}`));
       const rows = await shownGraphics(page);
       expect(Object.fromEntries(rows.map((row) => [row.step, row.graphics]))).toEqual(places);
       for (const row of rows) {
-        expect(row.stepNumber, 'the row above is its step').toBe(row.step);
+        expect(row.stepNumber, 'the carousel stands in the row of its step').toBe(row.step);
         for (const graphic of row.graphics)
           for (const said of SAID[graphic!])
             expect(
               `${row.stepText} ${row.stepNotes.toLowerCase()}`,
               `${row.step}: drawing ${graphic}`,
             ).toContain(said);
-        expect(row.gapToStep, 'right under its step').toBe(0);
+        expect(row.inTextCell, 'beside or under the step text, in its cell').toBe(true);
         expect(row.insideTable).toBe(true);
-        expect(row.figuresInside, 'no frame leaves the table').toBe(true);
-        for (const [width, height] of row.sizes) {
-          expect(width).toBeGreaterThan(160);
-          expect(height).toBeGreaterThan(100);
-        }
+        expect(row.framesInside, 'no frame leaves the carousel').toBe(true);
+        expect(row.labels, 'every drawing names its move').toEqual(
+          row.graphics.map((graphic) => LABELS[graphic!]),
+        );
         expect(row.drafts, 'every drawing marks its words as a draft').toBe(true);
         expect(row.spoken, 'text alternative, SVGs hidden from assistive technology').toBe(true);
-        expect(row.animations, 'static').toBe(0);
-        // 01 has three frames: all in one line on a laptop, two at 1280 and on a phone.
-        if (row.graphics[0] === '01') {
-          const expected = testInfo.project.name.startsWith('laptop') ? 3 : 2;
-          expect(row.framesInFirstLine).toBe(expected);
-        }
       }
       // Every step that says "Dehnen und Falten" has drawings 01 and 02 (its
-      // note says "coil folds"); the page does not show 04 "Vernähen" yet (it
-      // waits for the work-plan rebuild) nor 07 (starter page).
+      // note says "coil folds"); 07 stands on the starter page only.
       const steps = await page
         .locator('.work-plan__table:not([hidden]) .work-plan__row')
         .evaluateAll((stepRows) =>
@@ -166,8 +176,9 @@ for (const [slug, plans] of Object.entries(PLACES)) {
         );
       for (const step of steps.filter(({ text }) => text.includes('Dehnen und Falten')))
         expect(places[step.number], step.number).toEqual(FOLDS);
-      for (const absent of ['04', '07'])
-        await expect(page.locator(`[data-step-graphic="${absent}"]`)).toHaveCount(0);
+      await expect(page.locator('.work-plan [data-step-graphic="07"]')).toHaveCount(0);
+      // No row of drawings any more: one row per step.
+      await expect(page.locator('.work-plan__graphics-row')).toHaveCount(0);
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -177,11 +188,12 @@ for (const [slug, plans] of Object.entries(PLACES)) {
   }
 }
 
-test('"insgesamt 4×" stands at Dehnen und Falten only where the step says "pro Runde 4 Züge"', async ({
+test('"insgesamt 4×" stands at Dehnen only where the step says "pro Runde 4 Züge"; Focaccia and Ciabatta say "4–5× von allen Seiten"', async ({
   page,
 }) => {
   for (const slug of Object.keys(PLACES)) {
     await openPage(page, recipeUrl(slug));
+    const allSides = ['br-06-focaccia', 'br-07-ciabatta'].includes(slug);
     for (const row of await shownGraphics(page)) {
       if (row.graphics[0] !== '01') continue;
       expect(row.notes[0].includes('insgesamt 4×'), slug).toBe(
@@ -191,67 +203,60 @@ test('"insgesamt 4×" stands at Dehnen und Falten only where the step says "pro 
         row.stepText.includes('pro Runde 4 Züge'),
       );
       expect(row.notes[0]).toContain('schüssel ¼ drehen');
+      // Valentin's own words from the order (a draft), in place of "insgesamt 4×".
+      expect(row.notes[0].includes('4–5× von allen Seiten'), slug).toBe(allSides);
     }
   }
 });
 
-test('registered for the work-plan rebuild: Vernähen, the kneading machine, "4–5× von allen Seiten"', ({}, testInfo) => {
+test('the pictures of a step: drawings and work-step drawings in one row, in the order of the work', ({}, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
   const plansOf = (slug: string): RecipePlan[] =>
     YAML.parse(readFileSync(`src/content/recipes/${slug}.md`, 'utf8').split(/^---$/m)[1]).plans;
-  const kindsAt = (code: string, slug: string, withPending: boolean) =>
+  const picturesAt = (code: string, slug: string) =>
     Object.fromEntries(
       plansOf(slug).map((plan) => [
         plan.id,
         Object.fromEntries(
-          Object.entries(stepGraphicsOf(code, plan, { withPending })).map(([number, graphics]) => [
+          Object.entries(stepPicturesOf(code, plan)).map(([number, pictures]) => [
             number,
-            graphics.map((graphic) => graphic.kind),
+            pictures.map((picture) => `${picture.label} ${picture.frames}`),
           ]),
         ),
       ]),
     );
-  // 04 after the two shaping drawings of the loaves; the Saatenbrot at its basket step.
-  for (const [code, slug] of [
-    ['BR-01', 'br-01-weizenbrot'],
-    ['BR-02', 'br-02-vollkornbrot'],
-    ['BR-03', 'br-03-roggenmischbrot'],
-  ]) {
-    const kinds = kindsAt(code, slug, true);
-    expect(kinds.nacht['070']).toEqual(['roll-up', 'bench-tension', 'stitch']);
-    expect(kinds.tag['060']).toEqual(['roll-up', 'bench-tension', 'stitch']);
-  }
-  const seeds = kindsAt('BR-04', 'br-04-saatenbrot', true);
-  expect([seeds.nacht['080'], seeds.nacht['090']]).toEqual([
-    ['roll-up', 'bench-tension'],
-    ['stitch'],
+  expect(picturesAt('BR-01', 'br-01-weizenbrot').nacht).toEqual({
+    '060': ['Dehnen 3', 'Falten (Coil Folds) 4', 'Stockgare 1'],
+    '070': ['Einrollen beim Formen 5', 'Auf der Arbeitsfläche spannen 5', 'Vernähen 3'],
+    '090': ['Vom Gärkorb in den Topf 4', 'Schnitt 1', 'Backen 2'],
+  });
+  // The Roggenmischbrot names no goal of the Stockgare: no drawing of it.
+  expect(picturesAt('BR-03', 'br-03-roggenmischbrot').tag['050']).toEqual([
+    'Dehnen 3',
+    'Falten (Coil Folds) 4',
   ]);
-  expect([seeds.tag['070'], seeds.tag['080']]).toEqual([['roll-up', 'bench-tension'], ['stitch']]);
-  // The toast: the kneading machine at its kneading step.
-  const toast = kindsAt('BR-05', 'br-05-sauerteig-toast', true);
-  expect(toast.tag['040']).toEqual(['kneader']);
-  expect(toast.nacht['050']).toEqual(['kneader']);
-  // Without `withPending` (what StepGraphics renders today) none of them, and no empty step.
-  expect(kindsAt('BR-05', 'br-05-sauerteig-toast', false).tag['040']).toBeUndefined();
-  expect(kindsAt('BR-01', 'br-01-weizenbrot', false).nacht['070']).toEqual([
-    'roll-up',
-    'bench-tension',
-  ]);
-  // Focaccia and Ciabatta: the line under 01 in Valentin's words.
-  for (const [code, slug] of [
-    ['BR-06', 'br-06-focaccia'],
-    ['BR-07', 'br-07-ciabatta'],
-  ]) {
-    for (const plan of plansOf(slug)) {
-      const stretch = Object.values(stepGraphicsOf(code, plan))
-        .flat()
-        .find((graphic) => graphic.kind === 'stretch-fold');
-      expect(stretch, `${code} ${plan.id}`).toEqual({
-        kind: 'stretch-fold',
-        total: '4–5× von allen Seiten',
-      });
-    }
-  }
+  expect(picturesAt('BR-04', 'br-04-saatenbrot').nacht).toEqual({
+    '070': ['Dehnen 3', 'Falten (Coil Folds) 4', 'Stockgare 1'],
+    '080': ['Einrollen beim Formen 5', 'Auf der Arbeitsfläche spannen 5'],
+    '090': ['Vernähen 3'],
+    '110': ['Vom Gärkorb in den Topf 4', 'Schnitt 1', 'Backen 2'],
+  });
+  expect(picturesAt('BR-05', 'br-05-sauerteig-toast').tag).toEqual({
+    '040': ['Kneten 1'],
+    '050': ['Dehnen 3', 'Stockgare 1'],
+    '060': ['Formen 1'],
+    '070': ['Stückgare 1'],
+    '080': ['Backen 1'],
+  });
+  expect(picturesAt('BR-06', 'br-06-focaccia').tag).toEqual({
+    '030': ['Dehnen 3', 'Falten (Coil Folds) 4'],
+    '050': ['Dellen 1', 'Delle im Schnitt 1', 'Backen 1'],
+  });
+  expect(picturesAt('BR-07', 'br-07-ciabatta').tag).toEqual({
+    '050': ['Dehnen 3', 'Falten (Coil Folds) 4', 'Stockgare 1'],
+    '060': ['Teilen 1'],
+    '070': ['Backen 2'],
+  });
 });
 
 test('Backen shows the times and temperatures of its own step, in both plans', async ({ page }) => {
@@ -276,6 +281,60 @@ test('Backen shows the times and temperatures of its own step, in both plans', a
       expect(shown[1]).toContain(`${said[3]} min`);
       // The times are this recipe's own: no "zeiten aus BR-01".
       expect(bake.notes.join(' ')).not.toContain('zeiten aus');
+    }
+  }
+});
+
+// Valentin, 2026-12-20: temperature and times belong to the work plan and may
+// differ per bread; the drawing is the same. Toast, Focaccia and Ciabatta bake
+// outside the pot: the toast shows the loaf tin of the equipment sheet, the
+// two tray breads temperature and time alone (no drawing of the tray exists).
+test("Backen outside the pot: the bread's own temperature and time, as its step says them", async ({
+  page,
+}) => {
+  for (const [slug, vessel, phases] of [
+    ['br-05-sauerteig-toast', 'loaf-tin', [['200 °C', '35–40 min, mit deckel']]],
+    ['br-06-focaccia', 'none', [['220 °C', '22–25 min, unterste schiene']]],
+    [
+      'br-07-ciabatta',
+      'none',
+      [
+        ['240 °C', '10 min, mit dampf'],
+        ['240 °C', '10–15 min, fertig backen'],
+      ],
+    ],
+  ] as const) {
+    for (const plan of ['nacht', 'tag']) {
+      await openPage(page, recipeUrl(slug, `?plan=${plan}`));
+      const figure = page.locator('.work-plan__table:not([hidden]) [data-step-graphic="06"]');
+      await expect(figure).toHaveCount(1);
+      await expect(figure).toHaveAttribute('data-vessel', vessel);
+      const shown = await figure
+        .locator('.step-graphic__frame')
+        .evaluateAll((frames) =>
+          frames.map((frame) =>
+            [...frame.querySelectorAll('p')].map((line) =>
+              (line.textContent ?? '').replace(/\s+/g, ' ').trim(),
+            ),
+          ),
+        );
+      expect(shown, `${slug} ${plan}`).toEqual(phases);
+      // Every number shown stands in the bake step of this plan.
+      const stepText = (await figure
+        .locator('xpath=ancestor::tr')
+        .locator('.work-plan__step-text')
+        .textContent())!
+        .replace(/[\u2060\u200B\uFEFF]/g, '')
+        .replace(/\s+/g, ' ');
+      for (const [degrees, time] of phases) {
+        expect(stepText).toContain(degrees);
+        expect(stepText).toContain(time.split(' min')[0]);
+      }
+      // The pot is not drawn at a bread that is not baked in it.
+      await expect(figure.locator('[data-lid]')).toHaveCount(0);
+      await expect(figure.locator('[data-equipment="loaf-tin"]')).toHaveCount(
+        vessel === 'loaf-tin' ? 1 : 0,
+      );
     }
   }
 });
@@ -322,14 +381,14 @@ test('both plans render their drawings with ids of their own, and the visible on
   for (const raster of references.rasters) expect(raster.onPage, raster.id).toBe(true);
 });
 
-/** Size of every drawing row of the visible plan and where it starts in the table. */
+/** Size of every step carousel of the visible plan. */
 const graphicRowBoxes = (page: Page) =>
   page.evaluate(() => {
     const table = document.querySelector<HTMLElement>('.work-plan__table:not([hidden])')!;
-    return [...table.querySelectorAll<HTMLElement>('.work-plan__graphics-row')].map((row) => {
-      const box = row.getBoundingClientRect();
+    return [...table.querySelectorAll<HTMLElement>('[data-step-carousel]')].map((carousel) => {
+      const box = carousel.getBoundingClientRect();
       return {
-        step: row.dataset.step,
+        step: carousel.dataset.step,
         width: Math.round(box.width),
         height: Math.round(box.height),
       };
@@ -362,17 +421,25 @@ test('switching the plan and back: the drawings stand where they stood, nothing 
       const table = document.querySelector<HTMLElement>('.work-plan__table:not([hidden])')!;
       const top = table.getBoundingClientRect().top;
       return [...table.querySelectorAll<HTMLElement>('figure[data-step-graphic]')].map((figure) => {
-        const box = figure.getBoundingClientRect();
+        const box = figure.closest('[data-step-carousel]')!.getBoundingClientRect();
         return [figure.dataset.stepGraphic, Math.round(box.top - top), Math.round(box.height)];
       });
     });
   const before = await positions();
-  expect(before.map(([graphic]) => graphic)).toEqual(['01', '02', '03', '08', '05', '06']);
+  expect(before.map(([graphic]) => graphic)).toEqual(['01', '02', '03', '08', '04', '05', '06']);
   const other = page.locator('[data-recipe-option="plan"][data-value="tag"]').first();
   await other.click();
   await expect(page.locator('.work-plan__table[data-plan="tag"]')).toBeVisible();
   const inOtherPlan = await positions();
-  expect(inOtherPlan.map(([graphic]) => graphic)).toEqual(['01', '02', '03', '08', '05', '06']);
+  expect(inOtherPlan.map(([graphic]) => graphic)).toEqual([
+    '01',
+    '02',
+    '03',
+    '08',
+    '04',
+    '05',
+    '06',
+  ]);
   // Same drawings, same heights in both plans.
   expect(inOtherPlan.map(([, , height]) => height)).toEqual(before.map(([, , height]) => height));
   await page.locator('[data-recipe-option="plan"][data-value="nacht"]').first().click();
@@ -380,7 +447,7 @@ test('switching the plan and back: the drawings stand where they stood, nothing 
   expect(await positions()).toEqual(before);
 });
 
-test('the phase header spans its steps and their drawing rows', async ({ page }, testInfo) => {
+test('the phase header spans its steps', async ({ page }, testInfo) => {
   test.skip(isMobile(testInfo.project.name), 'the phone shows the phase as a heading line');
   await openPage(page, recipeUrl('br-01-weizenbrot'));
   const runs = await page
@@ -455,5 +522,6 @@ test('the PDFs stay without the work-step drawings', ({}, testInfo) => {
   for (const sheet of sheets) {
     const html = readFileSync(join('dist/pdf', sheet.name, 'index.html'), 'utf8');
     expect(html, sheet.name).not.toContain('data-step-graphic');
+    expect(html, sheet.name).not.toContain('data-step-carousel');
   }
 });

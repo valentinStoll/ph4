@@ -4,8 +4,10 @@
 // Each drawing is its own component in src/components/step-graphics/, named
 // `NN-<slug>.astro`; this page finds them by glob, so agents working in
 // parallel never edit this file. A missing number shows "folgt".
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DrawingPatterns from '../../components/DrawingPatterns.astro';
+import StepCarousel from '../../components/StepCarousel.astro';
 
 /**
  * The drawings in Valentin's order (titles from his brief). 08 is the extra
@@ -21,7 +23,28 @@ const STEP_GRAPHICS = [
   { number: '05', title: 'Vom Gärkorb in den Topf' },
   { number: '06', title: 'Backen' },
   { number: '07', title: 'Starter füttern' },
+  { number: '09', title: 'Kneten' },
 ] as { number: string; label?: string; title: string }[];
+
+/**
+ * The step carousel of the work plan (StepCarousel.astro, 2026-12-20): the
+ * pictures of a step, one frame at a time. Shown here with real steps.
+ */
+const CAROUSEL_STEPS = [
+  { code: 'BR-01', plan: 'nacht', number: '060', note: 'Weizenbrot, Stockgare' },
+  { code: 'BR-01', plan: 'nacht', number: '070', note: 'Weizenbrot, Formen' },
+  { code: 'BR-01', plan: 'nacht', number: '090', note: 'Weizenbrot, Backen' },
+  { code: 'BR-05', plan: 'tag', number: '080', note: 'Toast, Backen' },
+  { code: 'BR-07', plan: 'tag', number: '070', note: 'Ciabatta, Backen' },
+];
+const recipes = await getCollection('recipes');
+const carousels = CAROUSEL_STEPS.map((entry) => {
+  const plan = recipes
+    .find(({ data }) => data.code === entry.code)
+    ?.data.plans.find(({ id }) => id === entry.plan);
+  if (!plan) throw new Error(`grafiken: no plan "${entry.plan}" of ${entry.code}`);
+  return { ...entry, plan };
+});
 
 const modules = import.meta.glob<{ default: (props: object) => unknown }>(
   '../../components/step-graphics/*.astro',
@@ -43,7 +66,7 @@ const components = new Map(
 >
   <DrawingPatterns />
   <div class="page step-graphics-check">
-    <p class="t-mono">interne prüfseite · arbeitsschritt-grafiken, noch nicht eingebaut</p>
+    <p class="t-mono">interne prüfseite · arbeitsschritt-grafiken</p>
     {STEP_GRAPHICS.map(({ number, label, title }) => {
       const Graphic = components.get(number);
       return (
@@ -55,6 +78,21 @@ const components = new Map(
         </section>
       );
     })}
+    <section class="step-graphics-check__item" id="karussell">
+      <h2 class="step-graphics-check__title">
+        <span class="t-mono">neu</span> Bilder am Schritt
+      </h2>
+      <div class="step-graphics-check__carousels">
+        {carousels.map(({ code, plan, number, note }) => (
+          <div class="step-graphics-check__carousel">
+            <p class="t-mono">
+              {code} · {number} · {note}
+            </p>
+            <StepCarousel recipeCode={code} plan={plan} number={number} />
+          </div>
+        ))}
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
@@ -67,6 +105,16 @@ const components = new Map(
     margin-top: var(--section-gap);
     padding-top: var(--space-m);
     border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .step-graphics-check__carousels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 48px;
+  }
+
+  .step-graphics-check__carousel {
+    width: 192px;
   }
 
   .step-graphics-check__title {

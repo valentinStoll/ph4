@@ -30,16 +30,22 @@ import { getCollection } from 'astro:content';
 import '../../styles/drawing.css';
 import './step-frame.css';
 import DraftTag from '../DraftTag.astro';
+import EquipmentFigure from '../EquipmentFigure.astro';
 import { LOAF_IN_POT, POT, POT_SCALE } from './shared-pot';
 
 /** One state of the bake: what stands above and below its pot. */
 export interface BakePhase {
-  /** With the lid on the pot (the loaf as it went in) or without (the risen loaf). */
-  lid: boolean;
+  /**
+   * With the lid on the pot (the loaf as it went in) or without (the risen
+   * loaf). Only the pot reads it; another vessel says its state in `label`.
+   */
+  lid?: boolean;
   /** "250", without the unit. */
   degrees: string;
   /** "20" or "20–25", without the unit. */
   minutes: string;
+  /** The word after the time. Default: "mit deckel" or "ohne deckel", by `lid`. */
+  label?: string;
 }
 
 interface Props {
@@ -54,12 +60,28 @@ interface Props {
    * recipe is not read.
    */
   phases?: BakePhase[];
+  /**
+   * What the bread is baked in (work-plan rebuild, 2026-12-20). The drawing is
+   * not redrawn per bread: "pot" is this drawing; "loaf-tin" reuses the tin
+   * with its lid from the equipment sheet as it is; "none" where no drawing of
+   * the vessel exists (the tray): temperature and time stand alone. With
+   * another vessel than the pot, `phases` is required.
+   */
+  vessel?: 'pot' | 'loaf-tin' | 'none';
   /** Kept for the callers; the drawing has no ids of its own any more. */
   instance?: string;
 }
 
 const DEFAULT_RECIPE = 'BR-01';
-const { recipe: recipeCode = DEFAULT_RECIPE, plan: planId, phases: givenPhases } = Astro.props;
+const {
+  recipe: recipeCode = DEFAULT_RECIPE,
+  plan: planId,
+  phases: givenPhases,
+  vessel = 'pot',
+} = Astro.props;
+if (vessel !== 'pot' && !givenPhases) {
+  throw new Error(`06-backen: the vessel "${vessel}" needs its phases`);
+}
 const isDefault = Astro.props.recipe === undefined && !givenPhases;
 
 const BAKE_PHASES =
@@ -89,14 +111,17 @@ const glued = (value: string, unit: string) => `${value} ${unit}`;
 
 // TODO(valentin): the words at the drawing are drafts (the numbers are from the recipe).
 const DRAFT_LABELS = { lidOn: 'mit deckel', lidOff: 'ohne deckel', source: 'zeiten aus' };
-// TODO(valentin): text alternative of the drawing, a draft.
-const SPOKEN =
-  'Zwei Töpfe im Schnitt. Links mit Deckel: der eingeschnittene Laib. Rechts ohne Deckel: der Laib ist höher, der Schnitt ist aufgegangen.';
-
 const phases = (givenPhases ?? (await phasesOfRecipe())).map((phase) => ({
   ...phase,
-  label: phase.lid ? DRAFT_LABELS.lidOn : DRAFT_LABELS.lidOff,
+  label: phase.label ?? (phase.lid ? DRAFT_LABELS.lidOn : DRAFT_LABELS.lidOff),
 }));
+
+// TODO(valentin): text alternatives of the drawing, drafts.
+const SPOKEN = {
+  pot: 'Zwei Töpfe im Schnitt. Links mit Deckel: der eingeschnittene Laib. Rechts ohne Deckel: der Laib ist höher, der Schnitt ist aufgegangen.',
+  'loaf-tin': 'Die Toastform mit Deckel von der langen Seite.',
+  none: `Backen: ${phases.map((phase) => `${phase.minutes} min bei ${phase.degrees} °C, ${phase.label}`).join(', dann ')}.`,
+}[vessel];
 
 /**
  * Rendered px per unit of the drawing: the pot is 132px wide, the size of the
@@ -128,43 +153,49 @@ const LOAF_RISEN = {
 };
 ---
 
-<figure class="step-graphic step-graphic-06" data-step-graphic="06">
-  <div class="step-graphic-06__phases">
+<figure class="step-graphic step-graphic-06" data-step-graphic="06" data-vessel={vessel}>
+  <div class="step-graphic__frames step-graphic-06__phases">
     {phases.map((phase) => (
-      <div class="step-graphic-06__phase" data-lid={phase.lid ? 'on' : 'off'}>
+      <div
+        class="step-graphic__frame step-graphic-06__phase"
+        data-lid={vessel === 'pot' ? (phase.lid ? 'on' : 'off') : undefined}
+      >
         <p class="step-graphic-06__temperature">{glued(phase.degrees, '°C')}</p>
-        <svg
-          class="drawing drawing--scale-150"
-          viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.width} ${FRAME.height}`}
-          width={FRAME.width * SCALE}
-          height={FRAME.height * SCALE}
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path class="drawing__thin" d={BASE_LINE} />
-          {phase.lid ? (
-            <>
-              <path class="drawing__dots" stroke="none" d={LOAF_IN.outline} />
-              <path class="drawing__thin" d={LOAF_IN.outline} />
-              <path class="drawing__edge" d={LOAF_IN.cut} />
-            </>
-          ) : (
-            <>
-              <path class="drawing__dots" stroke="none" d={LOAF_RISEN.outline} />
-              <path class="drawing__thin" d={LOAF_RISEN.outline} />
-              <path class="drawing__thin" d={LOAF_RISEN.rim} />
-              <path class="drawing__hidden" d={LOAF_IN.outline} />
-            </>
-          )}
-          <path class="drawing__section" d={POT.body} />
-          <path class="drawing__edge" d={POT.handles} />
-          {phase.lid && (
-            <>
-              <path class="drawing__section" d={POT.lid} />
-              <path class="drawing__edge" d={POT.knob} />
-            </>
-          )}
-        </svg>
+        {vessel === 'loaf-tin' && <EquipmentFigure kind="loaf-tin" />}
+        {vessel === 'pot' && (
+          <svg
+            class="drawing drawing--scale-150"
+            viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.width} ${FRAME.height}`}
+            width={FRAME.width * SCALE}
+            height={FRAME.height * SCALE}
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path class="drawing__thin" d={BASE_LINE} />
+            {phase.lid ? (
+              <>
+                <path class="drawing__dots" stroke="none" d={LOAF_IN.outline} />
+                <path class="drawing__thin" d={LOAF_IN.outline} />
+                <path class="drawing__edge" d={LOAF_IN.cut} />
+              </>
+            ) : (
+              <>
+                <path class="drawing__dots" stroke="none" d={LOAF_RISEN.outline} />
+                <path class="drawing__thin" d={LOAF_RISEN.outline} />
+                <path class="drawing__thin" d={LOAF_RISEN.rim} />
+                <path class="drawing__hidden" d={LOAF_IN.outline} />
+              </>
+            )}
+            <path class="drawing__section" d={POT.body} />
+            <path class="drawing__edge" d={POT.handles} />
+            {phase.lid && (
+              <>
+                <path class="drawing__section" d={POT.lid} />
+                <path class="drawing__edge" d={POT.knob} />
+              </>
+            )}
+          </svg>
+        )}
         <p class="drawing-note step-graphic-06__time">
           {glued(phase.minutes, 'min')}, {phase.label}
         </p>
@@ -179,18 +210,6 @@ const LOAF_RISEN = {
 </figure>
 
 <style>
-  /* Two pots of a fixed size side by side; one below the other in a narrow column. */
-  .step-graphic-06__phases {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 32px;
-  }
-
-  .step-graphic-06__phase {
-    flex: none;
-    width: 164px;
-  }
-
   /* Large, in the display face and at the size of the phase names (type scale). */
   .step-graphic-06__temperature {
     margin: 0 0 8px;
@@ -201,19 +220,9 @@ const LOAF_RISEN = {
     text-transform: uppercase;
   }
 
-  .step-graphic-06__phase .drawing {
-    max-width: none;
-  }
-
   .step-graphic-06__time {
     margin: 8px 0 0;
     text-transform: lowercase;
     white-space: nowrap;
-  }
-
-  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .step-graphic-06__phases {
-      gap: 24px 16px;
-    }
   }
 </style>

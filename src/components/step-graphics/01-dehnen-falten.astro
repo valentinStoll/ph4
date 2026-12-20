@@ -75,9 +75,16 @@ interface Props {
    * the quarter turn only. Default "4" (check page).
    */
   pulls?: '4' | false;
+  /**
+   * The line under the frames where the step names no pulls of a round
+   * (Focaccia, Ciabatta: "4–5× von allen Seiten", Valentin, 2026-12-20). It
+   * stands in place of "insgesamt 4×". TODO(valentin): draft.
+   */
+  total?: string;
 }
 
-const { instance = '', pulls = '4' } = Astro.props;
+const { instance = '', total } = Astro.props;
+const pulls = total ? false : (Astro.props.pulls ?? '4');
 const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
 /** Id of a clip path of one frame, unique per instance. */
 const clipId = (part: string, frameNumber: number) => `sg01-${part}-${frameNumber}${instance}`;
@@ -135,12 +142,14 @@ const clipId = (part: string, frameNumber: number) => `sg01-${part}-${frameNumbe
     ))}
   </ol>
   <p class="drawing-note step-graphic__note">
-    schüssel ¼ drehen,{pulls && ` insgesamt ${pulls}×,`} beschriftungen
+    schüssel ¼ drehen,{pulls && ` insgesamt ${pulls}×,`}
+    {total && ` ${total},`} beschriftungen
     <DraftTag />
   </p>
   <figcaption class="visually-hidden">
     Dehnen in drei Bildern, die Schüssel im Schnitt: Den Teig am Rand greifen, hochziehen und über
     den restlichen Teig legen. Danach die Schüssel um ein Viertel drehen
-    {pulls && ', insgesamt viermal'}.
+    {pulls && ', insgesamt viermal'}
+    {total && `, ${total}`}.
   </figcaption>
 </figure>

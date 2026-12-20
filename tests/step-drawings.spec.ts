@@ -6,6 +6,9 @@ import { basePath } from '../scripts/serve-dist.mjs';
 // table src/lib/stepDrawings.ts): the cut with its one blue measure, at the
 // Stockgare the dough ball before and after (no vessel), and (Einbau 24) the
 // shaping of toast, focaccia and ciabatta, which are not cut.
+// Since the work-plan rebuild (2026-12-20) each is one picture of the step
+// carousel of its step (StepCarousel.astro, tests/step-carousel.spec.ts): its
+// name stands above it as the label, and the phase column holds no drawing.
 const recipeUrl = (slug: string, query = '') => `${basePath()}rezepte/${slug}/${query}`;
 const isMobile = (projectName: string) => projectName.startsWith('mobile');
 
@@ -22,83 +25,100 @@ const shownDrawings = (page: Page) =>
       (text ?? '').replace(/[⁠​﻿]/g, '').replace(/\s+/g, ' ').trim();
     const table = document.querySelector<HTMLElement>('.work-plan__table:not([hidden])')!;
     const rows = [...table.querySelectorAll<HTMLElement>('.work-plan__row')];
-    return [...table.querySelectorAll<HTMLElement>('.step-drawing')]
-      .filter((drawing) => drawing.getClientRects().length > 0)
-      .map((drawing) => {
-        const svg = drawing.querySelector('svg')!;
-        const box = svg.getBoundingClientRect();
-        const row = rows.find(
-          (candidate) =>
-            candidate.querySelector('.work-plan__number')?.textContent === drawing.dataset.step,
-        )!;
-        const cell = drawing.closest<HTMLElement>('th, td')!;
-        const strokes = [...svg.querySelectorAll<SVGElement>('path, rect, circle')].map(
-          (shape) => getComputedStyle(shape).stroke,
-        );
-        const heightOf = (part: string) =>
-          svg.querySelector<SVGGraphicsElement>(`[data-rise="${part}"]`)?.getBBox().height ?? null;
-        return {
-          kind: drawing.dataset.drawing,
-          step: drawing.dataset.step,
-          place: drawing.closest<HTMLElement>('[data-step-drawings]')!.dataset.stepDrawings,
-          labels: [...svg.querySelectorAll('text')].map((label) => plain(label.textContent)),
-          labelWeight: svg.querySelector('text')
-            ? getComputedStyle(svg.querySelector('text')!).fontWeight
-            : null,
-          saidInStep: plain(row.querySelector('.work-plan__step-text')?.textContent).includes(
-            plain(svg.querySelector('[data-drawing-measure]')?.textContent),
-          ),
-          parts: Object.fromEntries(
-            ['rolls', 'tin-rise', 'dimple', 'divide'].flatMap((family) =>
-              [...svg.querySelectorAll<SVGElement>(`[data-${family}]`)].map((part) => [
-                `${family}:${part.getAttribute(`data-${family}`)}`,
-                svg.querySelectorAll(`[data-${family}="${part.getAttribute(`data-${family}`)}"]`)
-                  .length,
-              ]),
+    return (
+      [...table.querySelectorAll<HTMLElement>('.step-drawing')]
+        // The versions of other amounts keep their place and are not shown (visibility).
+        .filter(
+          (drawing) =>
+            drawing.getClientRects().length > 0 &&
+            getComputedStyle(drawing).visibility !== 'hidden',
+        )
+        .map((drawing) => {
+          const svg = drawing.querySelector('svg')!;
+          const box = svg.getBoundingClientRect();
+          const row = rows.find(
+            (candidate) =>
+              candidate.querySelector('.work-plan__number')?.textContent === drawing.dataset.step,
+          )!;
+          const cell = drawing.closest<HTMLElement>('th, td')!;
+          const picture = drawing.closest<HTMLElement>('.step-carousel__picture')!;
+          const strokes = [...svg.querySelectorAll<SVGElement>('path, rect, circle')].map(
+            (shape) => getComputedStyle(shape).stroke,
+          );
+          const heightOf = (part: string) =>
+            svg.querySelector<SVGGraphicsElement>(`[data-rise="${part}"]`)?.getBBox().height ??
+            null;
+          return {
+            kind: drawing.dataset.drawing,
+            step: drawing.dataset.step,
+            // One place for pictures: the carousel in the text cell of its step.
+            place:
+              drawing.closest('[data-step-carousel]') && cell.matches('td.work-plan__text')
+                ? 'carousel'
+                : 'elsewhere',
+            labels: [...svg.querySelectorAll('text')].map((label) => plain(label.textContent)),
+            labelWeight: svg.querySelector('text')
+              ? getComputedStyle(svg.querySelector('text')!).fontWeight
+              : null,
+            saidInStep: plain(row.querySelector('.work-plan__step-text')?.textContent).includes(
+              plain(svg.querySelector('[data-drawing-measure]')?.textContent),
             ),
-          ),
-          dimples: Number(svg.getAttribute('data-dimples') ?? 0),
-          draftMark: drawing.querySelectorAll('.drawing-note .draft-tag').length,
-          labelsApart: (() => {
-            const boxes = [...svg.querySelectorAll('text')].map((label) =>
-              label.getBoundingClientRect(),
-            );
-            return boxes.every((box, index) =>
-              boxes
-                .slice(index + 1)
-                .every(
-                  (other) =>
-                    box.right <= other.left ||
-                    other.right <= box.left ||
-                    box.bottom <= other.top ||
-                    other.bottom <= box.top,
-                ),
-            );
-          })(),
-          blue: strokes.filter((stroke) => stroke === 'rgb(26, 53, 196)').length,
-          dots: svg.querySelectorAll('.drawing__dots').length,
-          hiddenLines: svg.querySelectorAll('.drawing__hidden').length,
-          startHeight: heightOf('start'),
-          goalHeight: heightOf('goal'),
-          betweenLines: svg.querySelectorAll('[data-rise="between"]').length,
-          note: plain(drawing.querySelector('.drawing-note')?.textContent),
-          ariaHidden: svg.getAttribute('aria-hidden'),
-          insideCell:
-            box.right <= cell.getBoundingClientRect().right + 0.5 &&
-            [...svg.querySelectorAll('text')].every(
-              (label) =>
-                label.getBoundingClientRect().left >= box.left - 0.5 &&
-                label.getBoundingClientRect().right <= cell.getBoundingClientRect().right + 0.5,
+            parts: Object.fromEntries(
+              ['rolls', 'tin-rise', 'dimple', 'divide'].flatMap((family) =>
+                [...svg.querySelectorAll<SVGElement>(`[data-${family}]`)].map((part) => [
+                  `${family}:${part.getAttribute(`data-${family}`)}`,
+                  svg.querySelectorAll(`[data-${family}="${part.getAttribute(`data-${family}`)}"]`)
+                    .length,
+                ]),
+              ),
             ),
-        };
-      });
+            dimples: Number(svg.getAttribute('data-dimples') ?? 0),
+            draftMark: picture.querySelectorAll('.step-graphic__note .draft-tag').length,
+            labelsApart: (() => {
+              const boxes = [...svg.querySelectorAll('text')].map((label) =>
+                label.getBoundingClientRect(),
+              );
+              return boxes.every((box, index) =>
+                boxes
+                  .slice(index + 1)
+                  .every(
+                    (other) =>
+                      box.right <= other.left ||
+                      other.right <= box.left ||
+                      box.bottom <= other.top ||
+                      other.bottom <= box.top,
+                  ),
+              );
+            })(),
+            blue: strokes.filter((stroke) => stroke === 'rgb(26, 53, 196)').length,
+            dots: svg.querySelectorAll('.drawing__dots').length,
+            hiddenLines: svg.querySelectorAll('.drawing__hidden').length,
+            startHeight: heightOf('start'),
+            goalHeight: heightOf('goal'),
+            betweenLines: svg.querySelectorAll('[data-rise="between"]').length,
+            // The label above the drawing (its name), and the draft mark under it.
+            note:
+              plain(picture.querySelector('.step-carousel__label')?.textContent).toLowerCase() +
+              plain(picture.querySelector('.step-graphic__note .draft-tag')?.textContent),
+            caption: plain(drawing.querySelector('.step-drawings__caption')?.textContent),
+            ariaHidden: svg.getAttribute('aria-hidden'),
+            insideCell:
+              box.right <= cell.getBoundingClientRect().right + 0.5 &&
+              [...svg.querySelectorAll('text')].every(
+                (label) =>
+                  label.getBoundingClientRect().left >= box.left - 0.5 &&
+                  label.getBoundingClientRect().right <= cell.getBoundingClientRect().right + 0.5,
+              ),
+          };
+        })
+    );
   });
 
 test('BR-01: the dough ball before and after at the Stockgare, the cut at the bake step', async ({
   page,
-}, testInfo) => {
+}) => {
   await openPage(page, recipeUrl('br-01-weizenbrot'));
-  const place = isMobile(testInfo.project.name) ? 'step' : 'phase';
+  const place = 'carousel';
   const [rise, cut, ...rest] = await shownDrawings(page);
   expect(rest).toEqual([]);
   expect(rise).toMatchObject({
@@ -172,8 +192,8 @@ test('a goal with a range shows both ends (BR-02), another plan its own goal (BR
 // Einbau 24 (Valentin): toast, focaccia and ciabatta are not cut; they show their shaping.
 test('toast: no cut; three pieces rolled into the tin, then the rise in the tin', async ({
   page,
-}, testInfo) => {
-  const place = isMobile(testInfo.project.name) ? 'step' : 'phase';
+}) => {
+  const place = 'carousel';
   for (const [query, steps] of [
     ['', ['050', '060', '070']],
     ['?plan=nacht', ['060', '070', '090']],
@@ -242,10 +262,8 @@ test('toast: no cut; three pieces rolled into the tin, then the rise in the tin'
   await expect(page.locator('[data-drawing="cut"]')).toHaveCount(0);
 });
 
-test('focaccia: the tray with its dimples and one dimple in section, no cut', async ({
-  page,
-}, testInfo) => {
-  const place = isMobile(testInfo.project.name) ? 'step' : 'phase';
+test('focaccia: the tray with its dimples and one dimple in section, no cut', async ({ page }) => {
+  const place = 'carousel';
   for (const [query, step] of [
     ['', '050'],
     ['?plan=nacht', '070'],
@@ -315,8 +333,8 @@ test('focaccia: the tray with its dimples and one dimple in section, no cut', as
 
 test('ciabatta: cut in two with the dough card, both pieces upright on the tray with a gap', async ({
   page,
-}, testInfo) => {
-  const place = isMobile(testInfo.project.name) ? 'step' : 'phase';
+}) => {
+  const place = 'carousel';
   await openPage(page, recipeUrl('br-07-ciabatta'));
   const [rise, divide, ...rest] = await shownDrawings(page);
   expect(rest).toEqual([]);
@@ -368,7 +386,7 @@ for (const [factor, pieces, says, head] of [
 ] as const) {
   test(`ciabatta at ${factor}×: ${pieces} piece(s) in the text, the head and the drawing`, async ({
     page,
-  }, testInfo) => {
+  }) => {
     for (const plan of ['', 'nacht']) {
       const query = [plan && `plan=${plan}`, factor !== '1' && `menge=${factor}`]
         .filter(Boolean)
@@ -407,10 +425,14 @@ for (const [factor, pieces, says, head] of [
       );
       await expect(page.locator('[data-yield]').first()).toHaveText(head);
 
+      // The amount buttons have put in the drawing of this amount.
+      await expect(
+        page.locator('.work-plan__table:not([hidden]) [data-drawing="divide"]:visible'),
+      ).toHaveAttribute('data-pieces', String(pieces));
       const divide = (await shownDrawings(page)).filter((drawing) => drawing.kind === 'divide');
       expect(divide).toHaveLength(1);
       expect(divide[0]).toMatchObject({
-        place: isMobile(testInfo.project.name) ? 'step' : 'phase',
+        place: 'carousel',
         // One piece: no cut, no dough card, no gap.
         labels: pieces === 1 ? [] : ['teigkarte', 'abstand'],
         parts: {
@@ -419,7 +441,9 @@ for (const [factor, pieces, says, head] of [
           'divide:piece': pieces,
           ...(pieces > 1 ? { 'divide:card': 1, 'divide:gap': 1 } : {}),
         },
-        note: pieces === 1 ? 'nicht teilenentwurf' : 'teilenentwurf',
+        // The label stays "Teilen"; the undivided dough says so under its drawing.
+        note: 'teilenentwurf',
+        caption: pieces === 1 ? 'nicht teilen' : '',
         draftMark: 1,
         insideCell: true,
         labelsApart: true,
@@ -517,21 +541,18 @@ test('the Roggenmischbrot shows only the cut', async ({ page }) => {
   expect((await shownDrawings(page)).map((drawing) => drawing.kind)).toEqual(['cut']);
 });
 
-test('laptop: a drawing makes no step taller than its text needs', async ({ page }, testInfo) => {
-  test.skip(isMobile(testInfo.project.name), 'laptop only: the drawing stands in the phase column');
-  await openPage(page, recipeUrl('br-01-weizenbrot'));
-  // The phase cell with its drawing is not taller than the steps of its phase.
-  const overhang = await page.evaluate(() =>
-    [
-      ...document.querySelectorAll<HTMLElement>(
-        '.work-plan__table:not([hidden]) .step-drawings--phase',
-      ),
-    ].map((drawings) => {
-      const run = drawings.closest('tbody')!;
-      const steps = [...run.querySelectorAll('.work-plan__text')];
-      const textBottom = Math.max(...steps.map((step) => step.getBoundingClientRect().bottom));
-      return Math.round(drawings.getBoundingClientRect().bottom - textBottom);
-    }),
-  );
-  for (const over of overhang) expect(over).toBeLessThanOrEqual(0);
+test('the phase column holds the phase name only: no drawing under the time of day', async ({
+  page,
+}) => {
+  for (const slug of ['br-01-weizenbrot', 'br-05-sauerteig-toast', 'br-06-focaccia']) {
+    await openPage(page, recipeUrl(slug));
+    await expect(page.locator('.work-plan__phase svg, .work-plan__phase figure')).toHaveCount(0);
+    // Every drawing of the plan stands in a step carousel.
+    expect(
+      await page
+        .locator('.work-plan svg.drawing')
+        .evaluateAll((drawings) => drawings.filter((svg) => !svg.closest('[data-step-carousel]')))
+        .then((outside) => outside.length),
+    ).toBe(0);
+  }
 });

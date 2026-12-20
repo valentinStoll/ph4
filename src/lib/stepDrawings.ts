@@ -149,8 +149,8 @@ export function goalPercents(goal: string): number[] {
 
 /**
  * Work-step drawings (src/components/step-graphics/, built in 2026-12-20,
- * StepGraphics.astro): the sequences of frames that show a move of the hands.
- * They stand under the text of their step, at every width.
+ * StepCarousel.astro): the sequences of frames that show a move of the hands.
+ * They stand beside the text of their step, one frame at a time.
  *
  * - stretch-fold (01, "Dehnen"): at the step that says "Dehnen" (the fold
  *   steps say "Dehnen und Falten", the toast "eine Runde Dehnen"). `pulls` is
@@ -159,8 +159,7 @@ export function goalPercents(goal: string): number[] {
  *   step names no pulls (Focaccia, Ciabatta; Valentin, 2026-12-20: "4–5× von
  *   allen Seiten"). It is his own wording from the order, not a word of the
  *   step, so the build does not look for it in the step text.
- *   TODO(valentin): draft; the work-plan rebuild renders it (StepGraphics
- *   does not yet).
+ *   TODO(valentin): draft.
  * - roll-up (03) and bench-tension (08, shown as 03b): at the shaping step
  *   that says "falten, aufrollen" and "auf der unbemehlten Fläche zu dir
  *   ziehen, bis die Oberfläche straff ist". The Saatenbrot says it too since
@@ -183,9 +182,17 @@ export function goalPercents(goal: string): number[] {
  * margin notes that shows at that amount (notes are lowercase, so they are
  * compared without case). 07 "Starter füttern" stands on the starter page.
  *
- * stitch (04) and kneader (09) are registered for the work-plan rebuild;
- * StepGraphics.astro does not render them yet, so `stepGraphicsOf` leaves
- * them out unless asked (`withPending`), and no step gets an empty row.
+ * Work-plan rebuild (Valentin, 2026-12-20, order point 4): drawings and
+ * work-step drawings of a step are ONE row of pictures (`stepPicturesOf`,
+ * StepCarousel.astro): one frame shows at a time beside the step text. The
+ * drawings themselves are the same for every bread; temperatures and times
+ * belong to the work plan and are given per bread (`bake` with `phases`).
+ *
+ * - bake at a bread that is not baked in the pot (toast, focaccia, ciabatta,
+ *   baguette): drawing 06 with the temperatures and times of that bread and
+ *   another vessel: the loaf tin of the equipment sheet (toast), or none
+ *   where no drawing of the vessel exists (the tray). Every number and word
+ *   of such a phase is checked against the step text (`said`).
  */
 export type StepGraphic =
   | { kind: 'stretch-fold'; pulls?: '4'; total?: string }
@@ -195,13 +202,25 @@ export type StepGraphic =
   | { kind: 'stitch' }
   | { kind: 'kneader' }
   | { kind: 'basket-to-pot' }
-  | { kind: 'bake' };
+  | { kind: 'bake'; oven?: OvenBake };
 
-/** Kinds the work-plan rebuild renders; StepGraphics.astro does not yet. */
-export const PENDING_GRAPHIC_KINDS: ReadonlySet<StepGraphic['kind']> = new Set([
-  'stitch',
-  'kneader',
-]);
+/** One state of a bake that is not in the pot: what stands above and below the vessel. */
+export interface OvenPhase {
+  /** "200", without the unit. */
+  degrees: string;
+  /** "35–40", without the unit. */
+  minutes: string;
+  /** The word after the time ("mit deckel"), as the step says it. */
+  label: string;
+}
+
+/** A bake outside the pot: the vessel drawn (if a drawing of it exists) and its phases. */
+export interface OvenBake {
+  vessel: 'loaf-tin' | 'none';
+  phases: OvenPhase[];
+  /** What the bake step must say, word for word, for these phases to stand. */
+  said: string[];
+}
 
 /** What the step text must say, word for word, for a work-step drawing to stand at it. */
 function saidByGraphic(graphic: StepGraphic): string[] {
@@ -221,7 +240,7 @@ function saidByGraphic(graphic: StepGraphic): string[] {
     case 'basket-to-pot':
       return ['stürzen', 'einschneiden', 'mit Deckel'];
     case 'bake':
-      return ['min mit Deckel bei', 'min ohne Deckel bei'];
+      return graphic.oven?.said ?? ['min mit Deckel bei', 'min ohne Deckel bei'];
   }
 }
 
@@ -242,6 +261,53 @@ const STITCH: StepGraphic = { kind: 'stitch' };
 /** Drawing 09, the stand mixer of the equipment (toast). */
 const KNEADER: StepGraphic = { kind: 'kneader' };
 const INTO_THE_POT: StepGraphic[] = [{ kind: 'basket-to-pot' }, { kind: 'bake' }];
+/**
+ * The bakes outside the pot. Numbers and words are those of the bake step
+ * (`said` is checked by the build). TODO(valentin): the words after the time
+ * are drafts, like every word at the drawings.
+ */
+const BAKE_TOAST: StepGraphic = {
+  kind: 'bake',
+  oven: {
+    vessel: 'loaf-tin',
+    phases: [{ degrees: '200', minutes: '35–40', label: 'mit deckel' }],
+    said: ['mit Deckel 35–40 min bei 200 °C backen'],
+  },
+};
+const BAKE_FOCACCIA: StepGraphic = {
+  kind: 'bake',
+  oven: {
+    vessel: 'none',
+    phases: [{ degrees: '220', minutes: '22–25', label: 'unterste schiene' }],
+    said: ['Auf der untersten Schiene 22–25 min bei 220 °C backen'],
+  },
+};
+const BAKE_CIABATTA: StepGraphic = {
+  kind: 'bake',
+  oven: {
+    vessel: 'none',
+    phases: [
+      { degrees: '240', minutes: '10', label: 'mit dampf' },
+      { degrees: '240', minutes: '10–15', label: 'fertig backen' },
+    ],
+    said: ['auf 240 °C vorheizen', '10 min mit Dampf backen', '10–15 min fertig backen'],
+  },
+};
+const BAKE_BAGUETTE: StepGraphic = {
+  kind: 'bake',
+  oven: {
+    vessel: 'none',
+    phases: [
+      { degrees: '250', minutes: '10', label: 'mit dampf' },
+      { degrees: '230', minutes: '12', label: 'fertig backen' },
+    ],
+    said: [
+      'auf 250 °C vorheizen',
+      '10 min mit Dampf backen',
+      'bei 230 °C etwa 12 min fertig backen',
+    ],
+  },
+};
 
 /** Recipe code → plan id → step number → work-step drawings (in the order shown). */
 const STEP_GRAPHICS: Record<string, Record<string, Record<string, StepGraphic[]>>> = {
@@ -286,20 +352,20 @@ const STEP_GRAPHICS: Record<string, Record<string, Record<string, StepGraphic[]>
   },
   // The toast: kneaded in the machine, then one round of Dehnen, no Coil Folds.
   'BR-05': {
-    nacht: { '050': [KNEADER], '060': [STRETCH_FOLD] },
-    tag: { '040': [KNEADER], '050': [STRETCH_FOLD] },
+    nacht: { '050': [KNEADER], '060': [STRETCH_FOLD], '100': [BAKE_TOAST] },
+    tag: { '040': [KNEADER], '050': [STRETCH_FOLD], '080': [BAKE_TOAST] },
   },
   'BR-06': {
-    nacht: { '040': [STRETCH_FOLD_ALL_SIDES, COIL_FOLD] },
-    tag: { '030': [STRETCH_FOLD_ALL_SIDES, COIL_FOLD] },
+    nacht: { '040': [STRETCH_FOLD_ALL_SIDES, COIL_FOLD], '070': [BAKE_FOCACCIA] },
+    tag: { '030': [STRETCH_FOLD_ALL_SIDES, COIL_FOLD], '050': [BAKE_FOCACCIA] },
   },
   'BR-07': {
-    nacht: { '060': [STRETCH_FOLD_ALL_SIDES, COIL_FOLD] },
-    tag: { '050': [STRETCH_FOLD_ALL_SIDES, COIL_FOLD] },
+    nacht: { '060': [STRETCH_FOLD_ALL_SIDES, COIL_FOLD], '100': [BAKE_CIABATTA] },
+    tag: { '050': [STRETCH_FOLD_ALL_SIDES, COIL_FOLD], '070': [BAKE_CIABATTA] },
   },
   'BR-08': {
-    nacht: { '060': [STRETCH_FOLD, COIL_FOLD] },
-    tag: { '050': [STRETCH_FOLD, COIL_FOLD] },
+    nacht: { '060': [STRETCH_FOLD, COIL_FOLD], '110': [BAKE_BAGUETTE] },
+    tag: { '050': [STRETCH_FOLD, COIL_FOLD], '090': [BAKE_BAGUETTE] },
   },
 };
 
@@ -319,13 +385,10 @@ function stepSays(step: PlanStep, factor: number, said: string): boolean {
  * Step number → work-step drawings for one plan of a recipe. Stops the build
  * when an entry names a step that does not exist or something its text does
  * not say (at any amount), or a bake drawing at a step that is not the bake.
- * The kinds StepGraphics.astro does not render yet (PENDING_GRAPHIC_KINDS)
- * are checked too, but returned only `withPending`.
  */
 export function stepGraphicsOf(
   recipeCode: string,
   plan: RecipePlan,
-  { withPending = false }: { withPending?: boolean } = {},
 ): Record<string, StepGraphic[]> {
   const graphics = STEP_GRAPHICS[recipeCode]?.[plan.id] ?? {};
   for (const [number, atStep] of Object.entries(graphics)) {
@@ -348,13 +411,80 @@ export function stepGraphicsOf(
       }
     }
   }
-  if (withPending) return graphics;
+  return graphics;
+}
+
+/**
+ * The pictures of a step (work-plan rebuild, Valentin, 2026-12-20): the small
+ * drawings and the work-step drawings of one step in one row, in the order of
+ * the work. StepCarousel.astro shows one frame at a time, with one dot per
+ * frame; `label` names the move of the hands above the frame.
+ */
+export type StepPicture = {
+  /** The move of the hands ("Dehnen"), shown above every frame of the picture. */
+  label: string;
+  /** Number of frames: one dot each. */
+  frames: number;
+} & ({ from: 'graphic'; graphic: StepGraphic } | { from: 'drawing'; drawing: StepDrawing });
+
+type PictureKind = StepGraphic['kind'] | StepDrawing['kind'];
+
+/**
+ * Label and number of frames of every kind, in the order of the work at one
+ * step. The labels of 01 to 09 are the titles Valentin gave the drawings
+ * (/test/grafiken); TODO(valentin): the labels of the small drawings (before:
+ * the mono line under each) and "Kneten" are drafts.
+ */
+const PICTURES: [PictureKind, { label: string; frames: number }][] = [
+  ['kneader', { label: 'Kneten', frames: 1 }],
+  ['stretch-fold', { label: 'Dehnen', frames: 3 }],
+  ['coil-fold', { label: 'Falten (Coil Folds)', frames: 4 }],
+  ['rise', { label: 'Stockgare', frames: 1 }],
+  ['roll-up', { label: 'Einrollen beim Formen', frames: 5 }],
+  ['bench-tension', { label: 'Auf der Arbeitsfläche spannen', frames: 5 }],
+  ['stitch', { label: 'Vernähen', frames: 3 }],
+  ['rolls', { label: 'Formen', frames: 1 }],
+  ['tin-rise', { label: 'Stückgare', frames: 1 }],
+  ['divide', { label: 'Teilen', frames: 1 }],
+  ['basket-to-pot', { label: 'Vom Gärkorb in den Topf', frames: 4 }],
+  ['cut', { label: 'Schnitt', frames: 1 }],
+  ['dimples', { label: 'Dellen', frames: 1 }],
+  ['dimple-section', { label: 'Delle im Schnitt', frames: 1 }],
+  ['bake', { label: 'Backen', frames: 2 }],
+];
+const PICTURE_ORDER = PICTURES.map(([kind]) => kind);
+const PICTURE_OF = new Map(PICTURES);
+
+/** Step number → pictures for one plan of a recipe, checked like their two sources. */
+export function stepPicturesOf(
+  recipeCode: string,
+  plan: RecipePlan,
+): Record<string, StepPicture[]> {
+  const drawings = stepDrawingsOf(recipeCode, plan);
+  const graphics = stepGraphicsOf(recipeCode, plan);
+  const numbers = [...new Set([...Object.keys(drawings), ...Object.keys(graphics)])].sort();
   return Object.fromEntries(
-    Object.entries(graphics)
-      .map(([number, atStep]) => [
-        number,
-        atStep.filter((graphic) => !PENDING_GRAPHIC_KINDS.has(graphic.kind)),
-      ])
-      .filter(([, atStep]) => atStep.length > 0),
+    numbers.map((number) => {
+      const pictures: (StepPicture & { kind: PictureKind })[] = [
+        ...(graphics[number] ?? []).map((graphic) => ({
+          ...PICTURE_OF.get(graphic.kind)!,
+          // The bake outside the pot has as many frames as its phases.
+          ...(graphic.kind === 'bake' && graphic.oven
+            ? { frames: graphic.oven.phases.length }
+            : {}),
+          kind: graphic.kind,
+          from: 'graphic' as const,
+          graphic,
+        })),
+        ...(drawings[number] ?? []).map((drawing) => ({
+          ...PICTURE_OF.get(drawing.kind)!,
+          kind: drawing.kind,
+          from: 'drawing' as const,
+          drawing,
+        })),
+      ];
+      pictures.sort((a, b) => PICTURE_ORDER.indexOf(a.kind) - PICTURE_ORDER.indexOf(b.kind));
+      return [number, pictures.map(({ kind: _kind, ...picture }) => picture)];
+    }),
   );
 }

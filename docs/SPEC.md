@@ -167,7 +167,7 @@ The site speaks five visual languages. The differences between them are wanted; 
 
 Rules of the line drawing:
 - **Lines:** 2px visible edge of a vessel or tool, 1px for everything else, dashed 6/4 for hidden / before / later (3/2 only for runs too short for 6/4), dash-dot for a centre line. Butt ends, mitred corners.
-- **Dough is always 1px**, loose or in a vessel, also in the small drawings of the phase column.
+- **Dough is always 1px**, loose or in a vessel, also in the small drawings of the work plan.
 - **Vessels:** a view is a 2px outline. A cut through thick material (cast iron, ceramic bowl) is solid ink in the thickness of the material. A cut through thin material (glass, sheet metal) is the 2px line. The cane basket in section is a chain of 1px rings.
 - **One pot:** the equipment pot is the pot of drawings 05/06 (`shared-pot.ts`), as a view, with the same loop handles and knob.
 - **Scale, two levels:** "Typologie" 5px per cm (equipment sheet) and "Arbeit" 6px per cm (work-step drawings and work plan; the loaf is 120px wide at the cut and in the pot). Drawing 07 (starter jar) is a detail at a free, larger scale. Fixed size, never fluid.
@@ -179,3 +179,14 @@ Rules of the line drawing:
 - **Type:** every text at a drawing comes from the type scale.
 - **Colour:** ink only; the one blue is a measure. No grey tones.
 - **Named exceptions (Valentin):** the crust halftone of the breads and the hatch in the stamp of the flour bag stay as they are; the grey of breads that cannot be baked with the chosen flour is the only exception from "no grey tones".
+
+### Pictures at a work-plan step (work-plan rebuild, Valentin 2026-12-20)
+Code: `src/components/StepCarousel.astro`, `src/lib/stepCarousel.ts`, table `src/lib/stepDrawings.ts` (`stepPicturesOf`).
+- **One place per step:** all drawings of a step stand in its step carousel, in the text cell. The phase column holds the phase name only; no step has a row of drawings.
+- **One frame at a time**, at the size it was drawn (no scaling: lines and scale stay as above). The place is as high as the tallest frame, so nothing moves when the frame changes.
+- **Label:** above the frame the move of the hands ("Dehnen", "Falten (Coil Folds)") in Display 16px; under the frame its caption, then one dot per frame (dots of one drawing in one group), then the note of the drawing.
+- **Place:** beside the step text in a 192px column while the table is at least 780px wide (1512); under the text in a narrower table (1280) and on the phone.
+- **Run:** the next frame about every 1.5s with a crossfade of half a beat (`--dur-half`, `--ease-sweep`), all carousels on one clock, only while the step is in view. It pauses under the pointer and while a dot has the focus; a click on a dot or an arrow key stops it until the step has left the view and comes back. `prefers-reduced-motion`: no run, no fade.
+- **Dots:** buttons in a group, one tab stop (arrow keys, Home, End), viewfinder focus. Laptop 16 × 24px; phone one row, 44px high, 22–44px wide.
+- **Without the script and in print:** all frames in rows (the carousel layout sits in `@media screen and (scripting: enabled)`).
+- **Drawings are the same for every bread;** temperature and times belong to the work plan. Drawing 06 takes them per bread; a bread not baked in the pot shows the loaf tin of the equipment sheet (toast) or temperature and time alone (tray breads, until a tray is drawn).

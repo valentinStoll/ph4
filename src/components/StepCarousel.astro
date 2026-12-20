@@ -1,0 +1,343 @@
+---
+/**
+ * The pictures of one work-plan step (Valentin, 2026-12-20, order point 4:
+ * "Pro Schritt ein größeres Bild neben dem Text, darunter Punkte zum
+ * Durchklicken durch alle Bilder des Schritts"). One place per step for
+ * pictures: the small drawings (StepDrawings.astro) and the work-step
+ * drawings (step-graphics/) of the step, in the order of the work
+ * (`stepPicturesOf`, src/lib/stepDrawings.ts).
+ *
+ * A "picture" is ONE FRAME of a drawing, at the size it was drawn (lines stay
+ * 1px and 2px, the scale stays 6px per cm): one frame shows at a time, the
+ * others lie under it in the same grid cell, so the place is as high as the
+ * tallest frame and nothing moves when the frame changes. Above the frame
+ * stands the move of the hands ("Dehnen"), under it one dot per frame, the
+ * dots of one drawing in one group.
+ *
+ * The frames change by themselves (about every 1.5 s, a crossfade of half a beat) while the
+ * step is in view. The run pauses under the pointer and while a dot has the
+ * focus; a click on a dot (or an arrow key) stops it for this step until the
+ * step has left the view and comes back. With `prefers-reduced-motion` there
+ * is no run and no fade; the dots work.
+ *
+ * Without the script (and in print) all frames stand in rows, as on the check
+ * page: the carousel layout sits in `@media screen and (scripting: enabled)`.
+ * The drawings are the components as they are; several plans and steps render
+ * the same drawing, `instance` keeps the ids of their clip paths apart.
+ *
+ * Inactive frames are only transparent, not removed: a screen reader reads
+ * all captions in order; every drawing brings its own text alternative.
+ */
+import type { RecipePlan } from '../lib/recipes';
+import { stepPicturesOf, type StepPicture } from '../lib/stepDrawings';
+import StepDrawings from './StepDrawings.astro';
+import StretchFold from './step-graphics/01-dehnen-falten.astro';
+import CoilFold from './step-graphics/02-coil-fold.astro';
+import RollUp from './step-graphics/03-einrollen.astro';
+import Stitch from './step-graphics/04-vernaehen.astro';
+import BasketToPot from './step-graphics/05-gaerkorb-topf.astro';
+import Bake from './step-graphics/06-backen.astro';
+import BenchTension from './step-graphics/08-rolle-spannen.astro';
+import Kneader from './step-graphics/09-knetmaschine.astro';
+
+interface Props {
+  recipeCode: string;
+  plan: RecipePlan;
+  /** AG number of the step ("060"). */
+  number: string;
+  /** Pictures given by the caller (check page); default: those of the step. */
+  pictures?: StepPicture[];
+}
+
+const { recipeCode, plan, number } = Astro.props;
+const pictures = Astro.props.pictures ?? stepPicturesOf(recipeCode, plan)[number] ?? [];
+const instance = `-${plan.id}-${number}`;
+const frameCount = pictures.reduce((sum, picture) => sum + picture.frames, 0);
+const kindOf = (picture: StepPicture) =>
+  picture.from === 'graphic' ? picture.graphic.kind : picture.drawing.kind;
+/** Index of the first frame of each picture among all frames of the step. */
+const firstFrame = pictures.map((_, index) =>
+  pictures.slice(0, index).reduce((sum, picture) => sum + picture.frames, 0),
+);
+---
+
+{pictures.length > 0 && (
+  <div class="step-carousel" data-step-carousel data-step={number} data-frames={frameCount}>
+    {pictures.map((picture, index) => (
+      <div
+        class:list={['step-carousel__picture', index === 0 && 'is-active']}
+        data-picture={kindOf(picture)}
+      >
+        <p class="step-carousel__label">{picture.label}</p>
+        {picture.from === 'drawing' && <StepDrawings drawing={picture.drawing} number={number} />}
+        {picture.from === 'graphic' && picture.graphic.kind === 'stretch-fold' && (
+          <StretchFold
+            instance={instance}
+            pulls={picture.graphic.pulls ?? false}
+            total={picture.graphic.total}
+          />
+        )}
+        {picture.from === 'graphic' && picture.graphic.kind === 'coil-fold' && (
+          <CoilFold instance={instance} />
+        )}
+        {picture.from === 'graphic' && picture.graphic.kind === 'roll-up' && <RollUp />}
+        {picture.from === 'graphic' && picture.graphic.kind === 'bench-tension' && (
+          <BenchTension instance={instance} />
+        )}
+        {picture.from === 'graphic' && picture.graphic.kind === 'stitch' && <Stitch />}
+        {picture.from === 'graphic' && picture.graphic.kind === 'kneader' && <Kneader />}
+        {picture.from === 'graphic' && picture.graphic.kind === 'basket-to-pot' && (
+          <BasketToPot instance={instance} />
+        )}
+        {picture.from === 'graphic' &&
+          picture.graphic.kind === 'bake' &&
+          (picture.graphic.oven ? (
+            <Bake vessel={picture.graphic.oven.vessel} phases={picture.graphic.oven.phases} />
+          ) : (
+            <Bake recipe={recipeCode} plan={plan.id} instance={instance} />
+          ))}
+      </div>
+    ))}
+    {frameCount > 1 && (
+      <div class="step-carousel__dots" role="group" aria-label={`Bilder zu Schritt ${number}`}>
+        {pictures.map((picture, index) => (
+          <span class="step-carousel__dot-group" style={`--dots: ${picture.frames}`}>
+            {Array.from({ length: picture.frames }, (_, frame) => (
+              <button
+                type="button"
+                class="step-carousel__dot"
+                data-frame-index={firstFrame[index] + frame}
+                aria-label={
+                  picture.frames > 1
+                    ? `${picture.label}, Bild ${frame + 1} von ${picture.frames}`
+                    : picture.label
+                }
+                aria-current={firstFrame[index] + frame === 0 ? 'true' : undefined}
+                tabindex={firstFrame[index] + frame === 0 ? undefined : -1}
+              />
+            ))}
+          </span>
+        ))}
+      </div>
+    )}
+  </div>
+)}
+
+<script>
+  import { initStepCarousels } from '../lib/stepCarousel';
+
+  document.addEventListener('astro:page-load', initStepCarousels);
+</script>
+
+<style is:global>
+  /* In a table cell or a display heading: the carousel sets its own face. */
+  .step-carousel {
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* The move of the hands above its frames: display face, smallest step of the scale. */
+  .step-carousel__label {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-xs);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  /* Without the script, and in print: every picture with all its frames, one under the other. */
+  .step-carousel__picture + .step-carousel__picture {
+    margin-top: 24px;
+  }
+
+  .step-carousel__dots {
+    display: none;
+  }
+
+  /* A small drawing is as wide as it is drawn, at least a frame. */
+  .step-carousel .step-drawings__frame {
+    width: auto;
+    min-width: 164px;
+  }
+
+  @media screen and (scripting: enabled) {
+    /*
+     * One column, four rows: label, frame, dots, note. Pictures and figures
+     * are no boxes of their own, so all labels share row 1, all frames row 2
+     * and all notes row 4; what is not shown is transparent.
+     */
+    .step-carousel {
+      display: grid;
+      grid-template-columns: 100%;
+      grid-template-rows: auto auto auto auto;
+      /* Dots: 16px wide, 24px high; on a phone up to 44px wide and 44px high. */
+      --dot-width: 16px;
+      --dot-height: 24px;
+      --dot-mark: 6px;
+    }
+
+    .step-carousel__picture,
+    .step-carousel__picture > .step-graphic {
+      display: contents;
+    }
+
+    /* Clip-path holders and the like: out of the grid. */
+    .step-carousel__picture
+      > .step-graphic
+      > :not(.step-graphic__frames, .step-graphic__note, figcaption) {
+      position: absolute;
+    }
+
+    .step-carousel__label,
+    .step-carousel .step-graphic__note,
+    .step-carousel__dots {
+      grid-column: 1;
+      /* As wide as the frame: they wrap, they never widen the column. */
+      width: 0;
+      min-width: 100%;
+    }
+
+    .step-carousel__label {
+      grid-row: 1;
+    }
+
+    .step-carousel .step-graphic__frames {
+      display: grid;
+      grid-row: 2;
+      grid-column: 1;
+      gap: 0;
+      align-items: start;
+      justify-items: start;
+    }
+
+    .step-carousel .step-graphic__frame {
+      grid-area: 1 / 1;
+    }
+
+    /*
+     * The versions of one drawing per amount (ciabatta) lie on each other and
+     * keep their place: the amount buttons change the drawing, not its height.
+     */
+    .step-carousel .step-drawings__frame {
+      display: grid;
+    }
+
+    .step-carousel .step-drawings__frame > .step-drawing {
+      grid-area: 1 / 1;
+    }
+
+    .step-carousel .step-drawings__frame > .step-drawing[hidden] {
+      display: block;
+      visibility: hidden;
+    }
+
+    .step-carousel__dots {
+      display: flex;
+      flex-wrap: wrap;
+      grid-row: 3;
+      gap: 0 8px;
+      margin-top: 4px;
+    }
+
+    .step-carousel .step-graphic__note {
+      grid-row: 4;
+      margin-top: 4px;
+    }
+
+    .step-carousel__label,
+    .step-carousel .step-graphic__note,
+    .step-carousel .step-graphic__frame {
+      opacity: 0;
+      pointer-events: none;
+      /* Half a beat, the curve of things that travel across the surface (motion tokens). */
+      transition: opacity var(--dur-half) var(--ease-sweep);
+    }
+
+    .step-carousel__picture.is-active > .step-carousel__label,
+    .step-carousel__picture.is-active .step-graphic__note,
+    .step-carousel .step-graphic__frame.is-active,
+    /* Before the script has run: the first frame of the first picture. */
+    .step-carousel:not([data-ready])
+      .step-carousel__picture:first-child
+      .step-graphic__frame:first-child {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .step-carousel__dot-group {
+      display: flex;
+    }
+
+    .step-carousel__dot {
+      flex: none;
+      width: var(--dot-width);
+      height: var(--dot-height);
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      cursor: pointer;
+      --vf-offset: 0px;
+      --vf-travel: 4px;
+      --vf-size: 6px;
+    }
+
+    /* The dot: a ring in ink, solid for the frame shown. No grey. */
+    .step-carousel__dot::before {
+      content: '';
+      display: block;
+      width: var(--dot-mark);
+      height: var(--dot-mark);
+      margin: auto;
+      border: var(--rule-thin) solid var(--ink);
+      border-radius: 50%;
+      box-sizing: border-box;
+    }
+
+    .step-carousel__dot[aria-current='true']::before {
+      background: var(--ink);
+    }
+
+    @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+      /* As wide as the text column: the dots share its whole width. */
+      .step-carousel {
+        --dot-height: 44px;
+        --dot-mark: 8px;
+      }
+
+      /* One row across the text column: up to 44px wide each, never under 22px. */
+      .step-carousel__dots {
+        flex-wrap: nowrap;
+        gap: 0 4px;
+      }
+
+      .step-carousel__dot-group {
+        flex: var(--dots, 1) 1 0;
+        min-width: 0;
+        max-width: calc(var(--dots, 1) * 44px);
+      }
+
+      .step-carousel__dot {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 22px;
+        max-width: 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .step-carousel__label,
+      .step-carousel .step-graphic__note,
+      .step-carousel .step-graphic__frame {
+        transition: none;
+      }
+    }
+  }
+
+  @media print {
+    .step-carousel__dots {
+      display: none;
+    }
+  }
+</style>

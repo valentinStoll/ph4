@@ -8,19 +8,23 @@
  * (src/lib/stepDrawings.ts, kind "kneader"). One frame, 164px wide like the
  * frames of 01 to 08; the drawing keeps its fixed equipment scale.
  *
- * TODO(valentin): the word under the drawing is a draft.
+ * The word "Kneten" stands above it where it is shown (the label of the step
+ * carousel, the title on the check page), not in the drawing.
  */
 import '../../styles/drawing.css';
+import './step-frame.css';
 import DraftTag from '../DraftTag.astro';
 import EquipmentFigure from '../EquipmentFigure.astro';
 ---
 
 <figure class="step-graphic step-graphic-09" data-step-graphic="09">
-  <div class="step-graphic-09__frame">
-    <EquipmentFigure kind="mixer" />
+  <div class="step-graphic__frames">
+    <div class="step-graphic__frame step-graphic-09__frame">
+      <EquipmentFigure kind="mixer" />
+    </div>
   </div>
-  <p class="drawing-note step-graphic-09__caption">
-    <span>kneten</span>
+  <p class="drawing-note step-graphic__note">
+    beschriftungen
     <DraftTag />
   </p>
   <figcaption class="visually-hidden">
@@ -29,21 +33,10 @@ import EquipmentFigure from '../EquipmentFigure.astro';
 </figure>
 
 <style>
-  .step-graphic-09 {
-    margin: 0;
-    font-weight: 400;
-  }
-
+  /* The mixer keeps its equipment size; it stands on the lower edge of the frame. */
   .step-graphic-09__frame {
     display: flex;
     align-items: flex-end;
-    justify-content: center;
-    width: 164px;
-  }
-
-  .step-graphic-09__caption {
-    display: flex;
-    gap: 8px;
-    margin: 8px 0 0;
+    justify-content: flex-start;
   }
 </style>

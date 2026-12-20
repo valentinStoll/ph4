@@ -1,9 +1,11 @@
 ---
 /**
- * Drawings at the work plan (ideas round I-13 b, Valentin 2026-12-19):
- * the drawings of the steps given, static SVG, no script. Rendered twice by
- * WorkPlan: in the phase column under the phase name (laptop, `place="phase"`)
- * and under the step text (phone, `place="step"`); CSS shows one of them.
+ * Drawings at the work plan (ideas round I-13 b, Valentin 2026-12-19): one
+ * small drawing of a step, static SVG, no script. Since the work-plan rebuild
+ * (2026-12-20) it is one picture of the step carousel (StepCarousel.astro),
+ * in the frame markup of the work-step drawings (step-frame.css); the phase
+ * column holds no drawing any more. Its name ("Stockgare") is the label the
+ * carousel shows above it (src/lib/stepDrawings.ts), not a line of its own.
  *
  * - cut: the loaf in cross-section, dough as the dot raster "Teig", centre
  *   line, the one measure in blue.
@@ -37,23 +39,18 @@
  */
 import '../styles/drawing.css';
 import DraftTag from './DraftTag.astro';
-import type { RecipePlan, RecipeStep } from '../lib/recipes';
-import { goalPercents, stepDrawingsOf } from '../lib/stepDrawings';
+import './step-graphics/step-frame.css';
+import { goalPercents, type StepDrawing } from '../lib/stepDrawings';
 import { straightArrow } from './step-graphics/shared-arrow';
 
 interface Props {
-  recipeCode: string;
-  plan: RecipePlan;
-  /** The steps whose drawings are shown here, with their AG numbers. */
-  steps: { step: RecipeStep; number: string }[];
-  place: 'phase' | 'step';
+  /** The drawing shown (src/lib/stepDrawings.ts). */
+  drawing: StepDrawing;
+  /** AG number of its step ("060"). */
+  number: string;
 }
 
-const { recipeCode, plan, steps, place } = Astro.props;
-const planDrawings = stepDrawingsOf(recipeCode, plan);
-const drawings = steps.flatMap(({ number }) =>
-  (planDrawings[number] ?? []).map((drawing) => ({ number, drawing })),
-);
+const { drawing, number } = Astro.props;
 
 /** Pixels per centimetre: the scale "Arbeit" of the work-step drawings. */
 const CM = 6;
@@ -428,17 +425,9 @@ function riseOf(goal: string) {
   };
 }
 
-/* TODO(valentin): the mono line below a drawing is a draft (shown with the "entwurf" mark). */
-const CUT_NOTE = 'schnitt';
-const RISE_NOTE = 'stockgare';
-/* TODO(valentin): drafts, Einbau 24: the lines below the new drawings and the words inside them. */
-const ROLLS_NOTE = 'formen';
-const TIN_RISE_NOTE = 'stückgare';
-const DIMPLES_NOTE = 'dellen';
-const DIMPLE_SECTION_NOTE = 'delle im schnitt';
-const DIVIDE_NOTE = 'teilen';
-/* TODO(valentin): draft, the line below the ciabatta drawing when the dough stays in one piece. */
+/* TODO(valentin): draft, the line under the ciabatta drawing when the dough stays in one piece. */
 const UNDIVIDED_NOTE = 'nicht teilen';
+/* TODO(valentin): drafts, Einbau 24: the words inside the drawings. */
 const DRAFT_LABELS = {
   seamDown: 'naht unten',
   start: 'start',
@@ -449,383 +438,334 @@ const DRAFT_LABELS = {
 };
 ---
 
-{drawings.length > 0 && (
-  <span class:list={['step-drawings', `step-drawings--${place}`]} data-step-drawings={place}>
-    {drawings.map(({ number, drawing }) => {
-      if (drawing.kind === 'rise') {
-        const rise = riseOf(drawing.goal);
-        return (
-          <span class="step-drawing" data-drawing="rise" data-step={number}>
-            <svg
-              class="drawing"
-              width={rise.width}
-              height={rise.height}
-              viewBox={`0 0 ${rise.width} ${rise.height}`}
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path class="drawing__dots" stroke="none" d={rise.start} />
-              <path class="drawing__thin" d={rise.start} data-rise="start" />
-              <path class="drawing__dots" stroke="none" d={rise.goal} />
-              <path class="drawing__thin" d={rise.goal} data-rise="goal" />
-              {rise.between && <path class="drawing__thin" d={rise.between} data-rise="between" />}
-              <path class="drawing__hidden" d={rise.level} data-rise="level" />
-              <text
-                class="drawing__label"
-                x={rise.startCentre}
-                y={rise.labelY}
-                text-anchor="middle"
+<figure class="step-graphic step-drawings" data-step-drawing={drawing.kind} data-step={number}>
+  <div class="step-graphic__frames">
+    <div class="step-graphic__frame step-drawings__frame">
+      {(() => {
+        if (drawing.kind === 'rise') {
+          const rise = riseOf(drawing.goal);
+          return (
+            <span class="step-drawing" data-drawing="rise" data-step={number}>
+              <svg
+                class="drawing"
+                width={rise.width}
+                height={rise.height}
+                viewBox={`0 0 ${rise.width} ${rise.height}`}
+                aria-hidden="true"
+                focusable="false"
               >
-                start
-              </text>
-              <text
-                class="drawing__label"
-                x={rise.goalCentre}
-                y={rise.labelY}
-                text-anchor="middle"
-                data-drawing-measure
-              >
-                {glued(drawing.goal)}
-              </text>
-            </svg>
-            <span class="drawing-note">
-              {RISE_NOTE}
-              <DraftTag />
+                <path class="drawing__dots" stroke="none" d={rise.start} />
+                <path class="drawing__thin" d={rise.start} data-rise="start" />
+                <path class="drawing__dots" stroke="none" d={rise.goal} />
+                <path class="drawing__thin" d={rise.goal} data-rise="goal" />
+                {rise.between && (
+                  <path class="drawing__thin" d={rise.between} data-rise="between" />
+                )}
+                <path class="drawing__hidden" d={rise.level} data-rise="level" />
+                <text
+                  class="drawing__label"
+                  x={rise.startCentre}
+                  y={rise.labelY}
+                  text-anchor="middle"
+                >
+                  start
+                </text>
+                <text
+                  class="drawing__label"
+                  x={rise.goalCentre}
+                  y={rise.labelY}
+                  text-anchor="middle"
+                  data-drawing-measure
+                >
+                  {glued(drawing.goal)}
+                </text>
+              </svg>
             </span>
-          </span>
-        );
-      }
-      if (drawing.kind === 'cut') {
-        const loaf = loafCut();
-        return (
-          <span class="step-drawing" data-drawing="cut" data-step={number}>
-            <svg
-              class="drawing"
-              width={loaf.width}
-              height={loaf.height}
-              viewBox={`0 0 ${loaf.width} ${loaf.height}`}
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path class="drawing__dots" stroke="none" d={loaf.outline} />
-              <path class="drawing__thin" d={loaf.outline} data-cut="loaf" />
-              <path class="drawing__axis" d={`M${loaf.centre} 12V${loaf.base + 3}`} />
-              <path class="drawing__edge" d={loaf.cut} />
-              <path class="drawing__thin" d={loaf.bounds + loaf.leader} />
-              <path class="drawing__measure" d={loaf.measure} />
-              <text
-                class="drawing__label"
-                x={loaf.labelAt[0]}
-                y={loaf.labelAt[1]}
-                data-drawing-measure
+          );
+        }
+        if (drawing.kind === 'cut') {
+          const loaf = loafCut();
+          return (
+            <span class="step-drawing" data-drawing="cut" data-step={number}>
+              <svg
+                class="drawing"
+                width={loaf.width}
+                height={loaf.height}
+                viewBox={`0 0 ${loaf.width} ${loaf.height}`}
+                aria-hidden="true"
+                focusable="false"
               >
-                {glued(drawing.measure)}
-              </text>
-            </svg>
-            <span class="drawing-note">
-              {CUT_NOTE}
-              <DraftTag />
+                <path class="drawing__dots" stroke="none" d={loaf.outline} />
+                <path class="drawing__thin" d={loaf.outline} data-cut="loaf" />
+                <path class="drawing__axis" d={`M${loaf.centre} 12V${loaf.base + 3}`} />
+                <path class="drawing__edge" d={loaf.cut} />
+                <path class="drawing__thin" d={loaf.bounds + loaf.leader} />
+                <path class="drawing__measure" d={loaf.measure} />
+                <text
+                  class="drawing__label"
+                  x={loaf.labelAt[0]}
+                  y={loaf.labelAt[1]}
+                  data-drawing-measure
+                >
+                  {glued(drawing.measure)}
+                </text>
+              </svg>
             </span>
-          </span>
-        );
-      }
-      if (drawing.kind === 'rolls') {
-        const rolls = toastRolls();
-        return (
-          <span class="step-drawing" data-drawing="rolls" data-step={number}>
-            <svg
-              class="drawing"
-              width={rolls.width}
-              height={rolls.height}
-              viewBox={`0 0 ${rolls.width} ${rolls.height}`}
-              aria-hidden="true"
-              focusable="false"
-            >
-              {rolls.pieces.map((piece) => (
-                <>
-                  <circle
-                    class="drawing__dots"
-                    stroke="none"
-                    cx={piece.x}
-                    cy={piece.y}
-                    r={piece.radius}
-                  />
-                  <circle
-                    class="drawing__thin"
-                    cx={piece.x}
-                    cy={piece.y}
-                    r={piece.radius}
-                    data-rolls="piece"
-                  />
-                </>
-              ))}
-              <path class="drawing__thin" d={rolls.arrows.lines} />
-              <path class="drawing__arrowhead" d={rolls.arrows.heads} />
-              <rect class="drawing__dots" stroke="none" {...rolls.strip} />
-              <rect class="drawing__thin" {...rolls.strip} data-rolls="strip" />
-              {[rolls.single, ...rolls.inTin].map((rolled, index) => (
-                <>
-                  <circle
-                    class="drawing__dots"
-                    stroke="none"
-                    cx={rolled.centreX}
-                    cy={rolled.centreY}
-                    r={rolled.radius}
-                  />
-                  <circle
-                    class="drawing__thin"
-                    cx={rolled.centreX}
-                    cy={rolled.centreY}
-                    r={rolled.radius}
-                    data-rolls={index === 0 ? 'roll' : 'roll-in-tin'}
-                  />
-                  <path class="drawing__thin" d={rolled.windings} />
-                </>
-              ))}
-              <path class="drawing__edge" d={rolls.tin} data-rolls="tin" />
-              <path class="drawing__thin" d={rolls.leader} />
-              <text
-                class="drawing__label"
-                x={rolls.labelAt[0]}
-                y={rolls.labelAt[1]}
-                text-anchor="middle"
+          );
+        }
+        if (drawing.kind === 'rolls') {
+          const rolls = toastRolls();
+          return (
+            <span class="step-drawing" data-drawing="rolls" data-step={number}>
+              <svg
+                class="drawing"
+                width={rolls.width}
+                height={rolls.height}
+                viewBox={`0 0 ${rolls.width} ${rolls.height}`}
+                aria-hidden="true"
+                focusable="false"
               >
-                {glued(DRAFT_LABELS.seamDown)}
-              </text>
-            </svg>
-            <span class="drawing-note">
-              {ROLLS_NOTE}
-              <DraftTag />
+                {rolls.pieces.map((piece) => (
+                  <>
+                    <circle
+                      class="drawing__dots"
+                      stroke="none"
+                      cx={piece.x}
+                      cy={piece.y}
+                      r={piece.radius}
+                    />
+                    <circle
+                      class="drawing__thin"
+                      cx={piece.x}
+                      cy={piece.y}
+                      r={piece.radius}
+                      data-rolls="piece"
+                    />
+                  </>
+                ))}
+                <path class="drawing__thin" d={rolls.arrows.lines} />
+                <path class="drawing__arrowhead" d={rolls.arrows.heads} />
+                <rect class="drawing__dots" stroke="none" {...rolls.strip} />
+                <rect class="drawing__thin" {...rolls.strip} data-rolls="strip" />
+                {[rolls.single, ...rolls.inTin].map((rolled, index) => (
+                  <>
+                    <circle
+                      class="drawing__dots"
+                      stroke="none"
+                      cx={rolled.centreX}
+                      cy={rolled.centreY}
+                      r={rolled.radius}
+                    />
+                    <circle
+                      class="drawing__thin"
+                      cx={rolled.centreX}
+                      cy={rolled.centreY}
+                      r={rolled.radius}
+                      data-rolls={index === 0 ? 'roll' : 'roll-in-tin'}
+                    />
+                    <path class="drawing__thin" d={rolled.windings} />
+                  </>
+                ))}
+                <path class="drawing__edge" d={rolls.tin} data-rolls="tin" />
+                <path class="drawing__thin" d={rolls.leader} />
+                <text
+                  class="drawing__label"
+                  x={rolls.labelAt[0]}
+                  y={rolls.labelAt[1]}
+                  text-anchor="middle"
+                >
+                  {glued(DRAFT_LABELS.seamDown)}
+                </text>
+              </svg>
             </span>
-          </span>
-        );
-      }
-      if (drawing.kind === 'tin-rise') {
-        const tin = tinRise(drawing.measure);
-        return (
-          <span class="step-drawing" data-drawing="tin-rise" data-step={number}>
-            <svg
-              class="drawing"
-              width={tin.width}
-              height={tin.height}
-              viewBox={`0 0 ${tin.width} ${tin.height}`}
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path class="drawing__dots" stroke="none" d={tin.dough} />
-              <path class="drawing__thin" d={tin.surface} data-tin-rise="goal" />
-              <path class="drawing__hidden" d={tin.start} data-tin-rise="start" />
-              <path class="drawing__edge" d={tin.tin} />
-              <path class="drawing__hidden" d={tin.lid} data-tin-rise="lid" />
-              <path class="drawing__thin" d={tin.bounds + tin.startLeader} />
-              <path class="drawing__measure" d={tin.measure} />
-              <text
-                class="drawing__label"
-                x={tin.labelAt[0]}
-                y={tin.labelAt[1]}
-                data-drawing-measure
+          );
+        }
+        if (drawing.kind === 'tin-rise') {
+          const tin = tinRise(drawing.measure);
+          return (
+            <span class="step-drawing" data-drawing="tin-rise" data-step={number}>
+              <svg
+                class="drawing"
+                width={tin.width}
+                height={tin.height}
+                viewBox={`0 0 ${tin.width} ${tin.height}`}
+                aria-hidden="true"
+                focusable="false"
               >
-                {glued(drawing.measure)}
-              </text>
-              <text class="drawing__label" x={tin.startLabelAt[0]} y={tin.startLabelAt[1]}>
-                {DRAFT_LABELS.start}
-              </text>
-            </svg>
-            <span class="drawing-note">
-              {TIN_RISE_NOTE}
-              <DraftTag />
+                <path class="drawing__dots" stroke="none" d={tin.dough} />
+                <path class="drawing__thin" d={tin.surface} data-tin-rise="goal" />
+                <path class="drawing__hidden" d={tin.start} data-tin-rise="start" />
+                <path class="drawing__edge" d={tin.tin} />
+                <path class="drawing__hidden" d={tin.lid} data-tin-rise="lid" />
+                <path class="drawing__thin" d={tin.bounds + tin.startLeader} />
+                <path class="drawing__measure" d={tin.measure} />
+                <text
+                  class="drawing__label"
+                  x={tin.labelAt[0]}
+                  y={tin.labelAt[1]}
+                  data-drawing-measure
+                >
+                  {glued(drawing.measure)}
+                </text>
+                <text class="drawing__label" x={tin.startLabelAt[0]} y={tin.startLabelAt[1]}>
+                  {DRAFT_LABELS.start}
+                </text>
+              </svg>
             </span>
-          </span>
-        );
-      }
-      if (drawing.kind === 'dimples') {
-        const tray = focacciaDimples();
-        return (
-          <span class="step-drawing" data-drawing="dimples" data-step={number}>
-            <svg
-              class="drawing"
-              width={tray.width}
-              height={tray.height}
-              viewBox={`0 0 ${tray.width} ${tray.height}`}
-              aria-hidden="true"
-              focusable="false"
-              data-dimples={tray.count}
-            >
-              <path class="drawing__dots" stroke="none" fill-rule="evenodd" d={tray.dough} />
-              <path class="drawing__thin" d={tray.doughEdge + tray.rims} />
-              <path class="drawing__thin" d={tray.walls} />
-              <rect class="drawing__edge" {...tray.tray} />
-            </svg>
-            <span class="drawing-note">
-              {DIMPLES_NOTE}
-              <DraftTag />
-            </span>
-          </span>
-        );
-      }
-      if (drawing.kind === 'dimple-section') {
-        const section = dimpleSection();
-        return (
-          <span class="step-drawing" data-drawing="dimple-section" data-step={number}>
-            <svg
-              class="drawing"
-              width={section.width}
-              height={section.height}
-              viewBox={`0 0 ${section.width} ${section.height}`}
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path class="drawing__dots" stroke="none" d={section.pressed} />
-              <path class="drawing__thin" d={section.pressed} data-dimple="pressed" />
-              <path class="drawing__dots" stroke="none" d={section.sprung} />
-              <path class="drawing__thin" d={section.sprung} data-dimple="sprung" />
-              <path class="drawing__hidden" d={section.before} data-dimple="before" />
-              <path class="drawing__edge" d={section.trays} />
-              <path class="drawing__thin" d={section.finger} data-dimple="finger" />
-              <text
-                class="drawing__label"
-                x={section.pressedLabelAt[0]}
-                y={section.pressedLabelAt[1]}
+          );
+        }
+        if (drawing.kind === 'dimples') {
+          const tray = focacciaDimples();
+          return (
+            <span class="step-drawing" data-drawing="dimples" data-step={number}>
+              <svg
+                class="drawing"
+                width={tray.width}
+                height={tray.height}
+                viewBox={`0 0 ${tray.width} ${tray.height}`}
+                aria-hidden="true"
+                focusable="false"
+                data-dimples={tray.count}
               >
-                {glued(DRAFT_LABELS.toTheBottom)}
-              </text>
-              <text
-                class="drawing__label"
-                x={section.sprungLabelAt[0]}
-                y={section.sprungLabelAt[1]}
-              >
-                {glued(DRAFT_LABELS.springsBack)}
-              </text>
-            </svg>
-            <span class="drawing-note">
-              {DIMPLE_SECTION_NOTE}
-              <DraftTag />
+                <path class="drawing__dots" stroke="none" fill-rule="evenodd" d={tray.dough} />
+                <path class="drawing__thin" d={tray.doughEdge + tray.rims} />
+                <path class="drawing__thin" d={tray.walls} />
+                <rect class="drawing__edge" {...tray.tray} />
+              </svg>
             </span>
-          </span>
-        );
-      }
-      // One drawing per number of pieces; each stands at the amounts that give that number.
-      const byPieces = new Map<number, string[]>();
-      for (const [factor, pieces] of Object.entries(drawing.piecesByFactor))
-        byPieces.set(pieces, [...(byPieces.get(pieces) ?? []), factor]);
-      return [...byPieces].map(([pieces, factors]) => {
-        const divide = ciabattaDivide(pieces);
-        return (
-          <span
-            class="step-drawing"
-            data-drawing="divide"
-            data-step={number}
-            data-pieces={pieces}
-            data-factors={factors.join(' ')}
-            hidden={!factors.includes('1')}
-          >
-            <svg
-              class="drawing"
-              width={divide.width}
-              height={divide.height}
-              viewBox={`0 0 ${divide.width} ${divide.height}`}
-              aria-hidden="true"
-              focusable="false"
+          );
+        }
+        if (drawing.kind === 'dimple-section') {
+          const section = dimpleSection();
+          return (
+            <span class="step-drawing" data-drawing="dimple-section" data-step={number}>
+              <svg
+                class="drawing"
+                width={section.width}
+                height={section.height}
+                viewBox={`0 0 ${section.width} ${section.height}`}
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path class="drawing__dots" stroke="none" d={section.pressed} />
+                <path class="drawing__thin" d={section.pressed} data-dimple="pressed" />
+                <path class="drawing__dots" stroke="none" d={section.sprung} />
+                <path class="drawing__thin" d={section.sprung} data-dimple="sprung" />
+                <path class="drawing__hidden" d={section.before} data-dimple="before" />
+                <path class="drawing__edge" d={section.trays} />
+                <path class="drawing__thin" d={section.finger} data-dimple="finger" />
+                <text
+                  class="drawing__label"
+                  x={section.pressedLabelAt[0]}
+                  y={section.pressedLabelAt[1]}
+                >
+                  {glued(DRAFT_LABELS.toTheBottom)}
+                </text>
+                <text
+                  class="drawing__label"
+                  x={section.sprungLabelAt[0]}
+                  y={section.sprungLabelAt[1]}
+                >
+                  {glued(DRAFT_LABELS.springsBack)}
+                </text>
+              </svg>
+            </span>
+          );
+        }
+        // One drawing per number of pieces; each stands at the amounts that give that number.
+        const byPieces = new Map<number, string[]>();
+        for (const [factor, pieces] of Object.entries(drawing.piecesByFactor))
+          byPieces.set(pieces, [...(byPieces.get(pieces) ?? []), factor]);
+        return [...byPieces].map(([pieces, factors]) => {
+          const divide = ciabattaDivide(pieces);
+          return (
+            <span
+              class="step-drawing"
+              data-drawing="divide"
+              data-step={number}
+              data-pieces={pieces}
+              data-factors={factors.join(' ')}
+              hidden={!factors.includes('1')}
             >
-              {divide.strips.map((strip) => (
-                <>
-                  <path class="drawing__dots" stroke="none" d={strip} />
-                  <path class="drawing__thin" d={strip} data-divide="strip" />
-                </>
-              ))}
-              {divide.card && (
-                <>
-                  <rect class="drawing__paper drawing__thin" {...divide.card} data-divide="card" />
-                  <path class="drawing__thin" d={divide.cardLeader} />
-                  <text class="drawing__label" x={divide.cardLabelAt[0]} y={divide.cardLabelAt[1]}>
-                    {DRAFT_LABELS.doughCard}
-                  </text>
-                </>
+              <svg
+                class="drawing"
+                width={divide.width}
+                height={divide.height}
+                viewBox={`0 0 ${divide.width} ${divide.height}`}
+                aria-hidden="true"
+                focusable="false"
+              >
+                {divide.strips.map((strip) => (
+                  <>
+                    <path class="drawing__dots" stroke="none" d={strip} />
+                    <path class="drawing__thin" d={strip} data-divide="strip" />
+                  </>
+                ))}
+                {divide.card && (
+                  <>
+                    <rect
+                      class="drawing__paper drawing__thin"
+                      {...divide.card}
+                      data-divide="card"
+                    />
+                    <path class="drawing__thin" d={divide.cardLeader} />
+                    <text
+                      class="drawing__label"
+                      x={divide.cardLabelAt[0]}
+                      y={divide.cardLabelAt[1]}
+                    >
+                      {DRAFT_LABELS.doughCard}
+                    </text>
+                  </>
+                )}
+                <rect class="drawing__edge" {...divide.tray} data-divide="tray" />
+                {divide.pieces.map((piece) => (
+                  <>
+                    <rect class="drawing__dots" stroke="none" {...piece} />
+                    <rect class="drawing__thin" {...piece} data-divide="piece" />
+                  </>
+                ))}
+                {divide.gap && (
+                  <>
+                    <path class="drawing__thin" d={divide.gap} data-divide="gap" />
+                    <text
+                      class="drawing__label"
+                      x={divide.gapLabelAt[0]}
+                      y={divide.gapLabelAt[1]}
+                      text-anchor="middle"
+                    >
+                      {DRAFT_LABELS.gap}
+                    </text>
+                  </>
+                )}
+              </svg>
+              {pieces === 1 && (
+                <span class="drawing-note step-drawings__caption">{UNDIVIDED_NOTE}</span>
               )}
-              <rect class="drawing__edge" {...divide.tray} data-divide="tray" />
-              {divide.pieces.map((piece) => (
-                <>
-                  <rect class="drawing__dots" stroke="none" {...piece} />
-                  <rect class="drawing__thin" {...piece} data-divide="piece" />
-                </>
-              ))}
-              {divide.gap && (
-                <>
-                  <path class="drawing__thin" d={divide.gap} data-divide="gap" />
-                  <text
-                    class="drawing__label"
-                    x={divide.gapLabelAt[0]}
-                    y={divide.gapLabelAt[1]}
-                    text-anchor="middle"
-                  >
-                    {DRAFT_LABELS.gap}
-                  </text>
-                </>
-              )}
-            </svg>
-            <span class="drawing-note">
-              {pieces === 1 ? UNDIVIDED_NOTE : DIVIDE_NOTE}
-              <DraftTag />
             </span>
-          </span>
-        );
-      });
-    })}
-  </span>
-)}
+          );
+        });
+      })()}
+    </div>
+  </div>
+  <p class="drawing-note step-graphic__note">
+    beschriftungen
+    <DraftTag />
+  </p>
+</figure>
 
 <style is:global>
-  /* The phase cell is set in the display face: labels and note are mono, regular. */
-  .step-drawings {
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  .step-drawings--phase {
-    display: block;
-    margin-top: 6px;
-  }
-
-  .step-drawings--step {
-    display: none;
-  }
-
   .step-drawing {
     display: block;
   }
 
-  .step-drawing + .step-drawing {
-    margin-top: 12px;
-  }
-
-  /* The versions of one drawing per amount (ciabatta): one shows, none adds a gap of its own. */
+  /* The versions of one drawing per amount (ciabatta): one shows. */
   .step-drawing[hidden] {
     display: none;
   }
 
-  .step-drawing[data-factors] + .step-drawing[data-factors] {
-    margin-top: 0;
-  }
-
-  .step-drawing:not([data-factors]) ~ .step-drawing[data-factors] {
-    margin-top: 12px;
-  }
-
-  .step-drawing .drawing-note {
+  .step-drawings__caption {
     display: block;
-    margin-top: 4px;
-    white-space: nowrap;
-  }
-
-  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .step-drawings--phase {
-      display: none;
-    }
-
-    .step-drawings--step {
-      display: block;
-      margin-top: 12px;
-    }
+    margin-top: 8px;
   }
 </style>
