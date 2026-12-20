@@ -22,12 +22,17 @@
  *   - `beside`: under the line before the last, next to a short last line.
  *     Pure CSS decides whether that holds at the current size (the title
  *     wraps and its last line ends left of the tag); else it is `under`;
- *   - `end`: right after the title's end, at the height of its caps (a hero
- *     without a visual, the starter page). The subtitle stands right of the
- *     tag, at the height of the title's caps, with its full 34ch: the row
- *     reads title, tag, subtitle, the head has no empty right half
- *     (Valentin, 2026-12-20: "Mir gefällt nicht, dass rechts so viel Platz
- *     ist.") and gets no taller (the jar below stays in the first screen).
+ *   - `line`: apart from the title, on a line of the page that the page
+ *     gives as `--hero-tag-line` (from the left edge of the text column; the
+ *     starter page: where the rhythm rows under the head begin). The nail is
+ *     at the height of the title's caps, the subtitle stays under the title
+ *     (Valentin, 2026-12-21: "Der Text (Untertitel) kommt wieder unter die
+ *     Überschrift, dafür hängt der Anhänger weiter rechts.").
+ *
+ * Slot `end` (a hero without a visual): one element at the far right of the
+ * head, its bottom on the bottom of the text (the starter page: the rise
+ * curve). It is laid over the text block's free right half and so never makes
+ * the head taller. From 1024px on; narrower windows and phones do not show it.
  */
 import Reveal from './Reveal.astro';
 import type { ObjectTagSpot } from '../lib/objectTagPlacements';
@@ -46,6 +51,7 @@ interface Props {
 const { code, title, subtitle, titleId = 'page-title', tagSpot, class: extraClass } = Astro.props;
 const hasVisual = Astro.slots.has('visual');
 const hasTag = Astro.slots.has('tag') && tagSpot !== undefined;
+const hasEnd = Astro.slots.has('end');
 /** Widths of the title's lines in em of its type, for the CSS below. */
 const tagStyle = hasTag
   ? [
@@ -83,6 +89,11 @@ const tagStyle = hasTag
     {hasTag && (
       <div class="page-hero__tag" data-tag-spot="heading">
         <slot name="tag" />
+      </div>
+    )}
+    {hasEnd && (
+      <div class="page-hero__end">
+        <slot name="end" />
       </div>
     )}
   </div>
@@ -220,43 +231,11 @@ const tagStyle = hasTag
       grid-row: 5;
     }
 
-    /* `end`: the tag right after the title's end, in the title's row, its
-     * nail at the height of the caps: the card starts 12px after the last
-     * letter (the tag's box 6px after it; the card stands 14px in and its
-     * tilt takes 9px back), the nail 40px after it. Subtitle, meta and
-     * extra stand right of the tag (its box is 246px wide with the tilt;
-     * 12px for the swing and the gap). */
-    .page-hero--tag-end .page-hero__text > * {
-      --tag-left: calc(var(--tag-ink) * var(--tag-title-size) + 6px);
-      --tag-text-left: calc(var(--tag-left) + 246px + 12px);
-    }
-
-    .page-hero--tag.page-hero--tag-end .page-hero__subtitle,
-    .page-hero--tag.page-hero--tag-end .page-hero__meta,
-    .page-hero--tag.page-hero--tag-end .page-hero__extra {
-      max-width: 34ch;
-      margin-left: var(--tag-text-left);
-    }
-
-    /* In the title's row; the caps of its first line level with the title's
-     * caps (the title starts 8px down, its caps 0.06em further; the first
-     * line's caps start 8px into its own line). */
-    .page-hero--tag.page-hero--tag-end .page-hero__subtitle {
-      grid-row: 2;
-      align-self: start;
-      margin-top: calc(0.06 * var(--tag-title-size));
-    }
-
-    .page-hero--tag.page-hero--tag-end .page-hero__meta {
-      grid-row: 3;
-    }
-
-    .page-hero--tag.page-hero--tag-end .page-hero__extra {
-      grid-row: 4;
-    }
-
-    .page-hero--tag.page-hero--tag-end :global(.page-hero__name) {
-      align-self: start;
+    /* `line`: the card's upper left corner on the page's line (the card
+     * stands 14px into the tag's box). Subtitle, meta and extra stay under
+     * the title and end 16px left of the tag, as at the other spots. */
+    .page-hero--tag-line .page-hero__text > * {
+      --tag-left: calc(var(--hero-tag-line) - 14px);
     }
 
     /* 16px under the card for its dropped corner and the swing; the spot may
@@ -273,10 +252,29 @@ const tagStyle = hasTag
       padding: 0 0 16px 14px;
     }
 
-    /* The title's row starts 8px above the title (its top margin). */
-    .page-hero--tag.page-hero--tag-end .page-hero__tag {
+    /* In the title's row, which starts 8px above the title (its top margin). */
+    .page-hero--tag.page-hero--tag-line .page-hero__tag {
       grid-row: 2 / 6;
       margin-top: 8px;
+    }
+  }
+
+  /* The element at the far right (slot `end`): over the free right half of
+   * the text block, its bottom on the bottom of the text. */
+  .page-hero__end {
+    display: none;
+  }
+
+  @media (min-width: 1024px) and (min-height: 501px) {
+    .page-hero__text:has(> .page-hero__end) {
+      position: relative;
+    }
+
+    .page-hero__end {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      display: block;
     }
   }
 

@@ -6,9 +6,13 @@
  * two-column body like the recipe page: aside "Fütterung", the framed detail
  * photo of the jar (DetailPhoto, Valentin round 4) next to the (still empty)
  * Arbeitsplan. The Schriftfeld is a hang tag (ObjectTag; Valentin,
- * 2026-12-20): on wide screens it hangs right after the heading, the subtitle
- * right of it (PageHero, slot `tag`), below that width its second copy hangs in the aside. Its
- * drawing stays the jar of drawing 07 (StarterCardDrawing). The content has no feeding steps, amounts
+ * 2026-12-20 and 2026-12-21): on wide screens it hangs in the head, right of
+ * heading and subtitle, on the line where the rhythm rows begin (PageHero,
+ * slot `tag`); below that width its second copy hangs in the aside. Its
+ * drawing stays the jar of drawing 07 (StarterCardDrawing). At the far right
+ * of the head stands the rise curve of the starter (StarterRiseCurve, slot
+ * `end`; a proposal, Valentin, 2026-12-21: "Was ganz rechts hinkommt, müssen
+ * wir noch schauen."), from 1024px on. The content has no feeding steps, amounts
  * or FAQ yet, so the plan is a TODO(valentin) placeholder and no FAQ renders.
  *
  * Work-step drawing 07 "Starter füttern" (Valentin, 2026-12-20: built in)
@@ -27,6 +31,7 @@ import TitleBlock from '../components/TitleBlock.astro';
 import ObjectTag from '../components/ObjectTag.astro';
 import { STARTER_TAG_SPOT } from '../lib/objectTagPlacements';
 import StarterCardDrawing from '../components/StarterCardDrawing.astro';
+import StarterRiseCurve from '../components/StarterRiseCurve.astro';
 import Button from '../components/Button.astro';
 import MarginNote from '../components/MarginNote.astro';
 import DrawingPatterns from '../components/DrawingPatterns.astro';
@@ -64,6 +69,7 @@ const cardFields = [
           <StarterCardDrawing slot="drawing" />
         </TitleBlock>
       </ObjectTag>
+      <StarterRiseCurve slot="end" stages={starter.jarStages} />
     </PageHero>
 
     <!-- Valentin round 5: no intro text beside the jar; the stage rows sit
@@ -190,6 +196,9 @@ const cardFields = [
     --hero-pad-bottom: clamp(16px, 2.5vh, 32px);
     --hero-subtitle-gap: clamp(10px, 2vh, 22px);
     --hero-meta-gap: 10px;
+    /* Where the rhythm rows of the jar begin (StarterJar: 5fr / 7fr, 56px
+     * gap), from the left edge of the head: the tag hangs on that line. */
+    --hero-tag-line: calc((100cqw - 56px) * 5 / 12 + 56px);
   }
 
   .starter-body {

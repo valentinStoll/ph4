@@ -9,15 +9,15 @@
 export interface ObjectTagSpot {
   /**
    * `under`: the nail under the last line of the title. `beside`: under the
-   * line before the last, the tag next to a short last line. `end`: right
-   * after the end of the title, the subtitle right of the tag (a hero
-   * without a photo).
+   * line before the last, the tag next to a short last line. `line`: apart
+   * from the title, on a line the page gives (`--hero-tag-line`), the
+   * subtitle under the title (a hero without a photo).
    */
-  at: 'under' | 'beside' | 'end';
+  at: 'under' | 'beside' | 'line';
   /**
    * Width of the title line the nail hangs under, in em of the title's type
    * (Big Shoulders Display 900, uppercase): the nail stays under its ink.
-   * `beside`: the line before the last. `end`: the line the tag follows.
+   * `beside`: the line before the last. `line`: the title's one line.
    */
   ink: number;
   /** `beside` only: width of the last line, in em. */
@@ -59,8 +59,11 @@ export function recipeTagSpot(code: string): ObjectTagSpot {
   return RECIPE_TAG_SPOTS[code] ?? UNDER_THE_TITLE;
 }
 
-/** Starter page: "Starter", the tag right after it, then the subtitle. */
-export const STARTER_TAG_SPOT: ObjectTagSpot = { at: 'end', ink: 3.1 };
+/**
+ * Starter page: "Starter", the subtitle under it; the tag hangs further right,
+ * on the line where the rhythm rows under the head begin (starter.astro).
+ */
+export const STARTER_TAG_SPOT: ObjectTagSpot = { at: 'line', ink: 3.1 };
 
 /**
  * What the tag covers on the real pages, as measured by

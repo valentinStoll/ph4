@@ -671,6 +671,7 @@ const measureTag = (page: Page, loafBoxOfPhoto: string | null) =>
       ['anschnitt', '.recipe-aside__crumb, .starter-aside__photo', 'box'],
       ['arbeitsplan', '.recipe-work__heading, .plan-toggle__segments, .work-plan', 'box'],
       ['fragen-link', '.lessons-link', 'box'],
+      ['starter-verlauf', '.page-hero__end', 'box'],
       ['starter-glas', '.starter-page__jar', 'box'],
       ['starter-text', '.starter-work', 'box'],
     ];
@@ -736,23 +737,12 @@ type Measured = Awaited<ReturnType<typeof measureTag>>;
 
 /**
  * At the heading: the nail sits right under the ink of a title line (`under`:
- * the last line; `beside`: the line before it), or right after the end of the
- * title at the height of its caps (`end`).
+ * the last line; `beside`: the line before it). The starter page's spot
+ * (`line`, apart from the title) is measured in its own test.
  */
-function expectNailAtHeading(measured: Measured, at: 'under' | 'beside' | 'end', where: string) {
+function expectNailAtHeading(measured: Measured, at: 'under' | 'beside' | 'line', where: string) {
   const { nail, titleLines } = measured;
-  if (at === 'end') {
-    const line = titleLines.at(-1)!;
-    // Close after the last letter (Valentin, 2026-12-20: "Mir gefällt nicht,
-    // dass rechts so viel Platz ist."): the card clears the letters, no more.
-    expect(nail.x - line.right, `${where}: nail right after the title`).toBeGreaterThan(0);
-    expect(nail.x - line.right, `${where}: nail right after the title`).toBeLessThanOrEqual(48);
-    expect(nail.y, `${where}: nail at the height of the title`).toBeLessThan(line.bottom);
-    expect(nail.y, `${where}: nail at the height of the title`).toBeGreaterThan(
-      line.bottom - 0.9 * measured.titleSize,
-    );
-    return;
-  }
+  expect(at, `${where}: a recipe's tag hangs at its title`).not.toBe('line');
   const line = at === 'beside' ? titleLines.at(-2) : titleLines.at(-1);
   expect(line, `${where}: the title has the lines of its spot`).toBeTruthy();
   // Under the ink, at least 8px inside its end, and close under the line.
@@ -862,7 +852,7 @@ test.describe('where the tag hangs, measured on the real pages', () => {
     expect(conflicts).toEqual(known);
   });
 
-  test('starter: the tag hangs at the end of the heading and covers nothing', async ({
+  test('starter: the tag hangs apart from the heading, on the line of the rows, and covers nothing', async ({
     page,
   }, testInfo) => {
     const project = testInfo.project.name;
@@ -876,18 +866,32 @@ test.describe('where the tag hangs, measured on the real pages', () => {
     expect(measured.pageOverflow).toBeLessThanOrEqual(0);
     expect(measured.running).toBe(isReduced(project) ? 0 : 2);
     if (!isMobile(project)) {
-      expectNailAtHeading(measured, STARTER_TAG_SPOT.at, 'starter');
-      // The subtitle stands right of the tag, in the title's row, and takes
-      // the room that was empty: title, tag, subtitle.
-      const subtitle = (await page.locator('.page-hero__subtitle').boundingBox())!;
+      // Apart from the title (Valentin, 2026-12-21: "Der Text (Untertitel)
+      // kommt wieder unter die Überschrift, dafür hängt der Anhänger weiter
+      // rechts."): the card's upper left corner on the line where the rhythm
+      // rows under the head begin, the nail 20px right of it, at the height
+      // of the title.
+      expect(STARTER_TAG_SPOT.at).toBe('line');
       const line = measured.titleLines.at(-1)!;
-      const gap = subtitle.x - measured.tag[2];
-      expect(gap, 'starter: subtitle right of the tag').toBeGreaterThanOrEqual(8);
-      expect(gap, 'starter: subtitle right of the tag').toBeLessThanOrEqual(24);
-      expect(subtitle.y, 'starter: subtitle in the title row').toBeLessThan(line.bottom);
-      // Its caps level with the title's caps: its line box starts a few px higher.
-      expect(subtitle.y, 'starter: subtitle in the title row').toBeGreaterThan(
-        line.bottom - 0.9 * measured.titleSize - 8,
+      const rows = (await page.locator('.starter-jar__stages').boundingBox())!;
+      expect(measured.nail.x - rows.x, 'starter: nail on the line of the rows').toBeGreaterThan(14);
+      expect(measured.nail.x - rows.x, 'starter: nail on the line of the rows').toBeLessThan(26);
+      expect(measured.nail.y, 'starter: nail at the height of the title').toBeLessThan(line.bottom);
+      expect(measured.nail.y, 'starter: nail at the height of the title').toBeGreaterThan(
+        line.bottom - 0.9 * measured.titleSize,
+      );
+      // The subtitle stands under the title again, left of the tag.
+      const subtitle = (await page.locator('.page-hero__subtitle').boundingBox())!;
+      expect(subtitle.y, 'starter: subtitle under the title').toBeGreaterThanOrEqual(line.bottom);
+      expect(subtitle.x, 'starter: subtitle under the title').toBeCloseTo(line.left, 0);
+      expect(
+        measured.tag[0] - (subtitle.x + subtitle.width),
+        'starter: subtitle left of the tag',
+      ).toBeGreaterThanOrEqual(16);
+      // The rise curve at the far right of the head stands right of the tag.
+      const curve = (await page.locator('.page-hero__end').boundingBox())!;
+      expect(curve.x - measured.tag[2], 'starter: curve right of the tag').toBeGreaterThanOrEqual(
+        16,
       );
     }
     expect(measured.content).toEqual(KNOWN_CONFLICTS[viewportOf(project)].starter ?? []);
