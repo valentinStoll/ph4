@@ -89,7 +89,7 @@ Valentin (verbatim):
 - 85c5799: /test/mehl reset; it globs src/components/flour-finder/NN-*.astro. Variants B and C removed (FlourPantryQuiet, FlourPantryMinimal, flour-mix-fills.css). The live FlourPantry stays until Valentin chooses.
 - Running: version 01 "tueten" (flour bags, Valentin's impulse), version 02 "kontaktbogen" (photo contact sheet). Queued: version 03 (typographic direction), then the two small fixes (Ciabatta notes, BR-01 toggle at 360 px). At most 2 agents at once (token-intensive).
 
-## Work-step drawings, round 5 (2026-12-20, branch design/ideen) — RUNNING (agent I)
+## Work-step drawings, round 5 (2026-12-20, branch design/ideen) — DONE, waiting for Valentin
 
 Valentin (verbatim):
 > Feedback zu Runde 4 (weiter nur auf /test/grafiken):
@@ -100,7 +100,7 @@ Valentin (verbatim):
 > 5 und 6 Topf: Griffe als einfache Öse statt im Schnitt.
 > Die anderen Grafiken passen.
 
-- Starts when agent J (style analysis) or K (flour finder) is done (very token-intensive work: at most 2 agents at once).
+- Done: 2e696cc (08/03b top view only, five frames, round ball at the end), 917b347 (pot handles as simple loops in shared-pot.ts). Shots .shots/grafiken/runde-5/.
 
 ## Work-step drawings, round 4 (2026-12-20, branch design/ideen) — DONE (agent I), waiting for Valentin
 
