@@ -113,6 +113,13 @@ Valentin (verbatim):
   > - Toast: nach dem Kneten 30 min Pause, dann einmal falten. Der Satz "Hier wird geknetet, nicht gefaltet." muss dazu passend geändert werden.
   > - Toast: "bis der Teig den Fenstertest besteht" kommt raus, den mache ich nicht.
   > - Zeitplan, PDF und FAQ entsprechend anpassen.
+- Valentin (verbatim, final wording of the decision and corrections):
+  > Mehl-Finder: Fassung 05 passt (Grauton und Toast-Ecken so lassen). Bitte jetzt auf der fertigen Seite einbauen, anstelle der bisherigen Fassung.
+  > Titel der Grafiken: Grafik 1 "Dehnen", Grafik 2 "Falten (Coil Folds)".
+  > Toast: nach dem Kneten 30 min Pause, dann eine Runde Dehnen (nicht falten). Die Notiz entsprechend, nicht "nur einmal gefaltet".
+  > Rezepttexte ohne Doppelpunkt- oder Gedankenstrich-Strukturen, ganze Sätze.
+- Check page titles renamed (01 "Dehnen", 02 "Falten (Coil Folds)").
+- Running in parallel with L: agent O (Opus 5.5) builds version 05 into the home page in place of FlourPantry (own copy; full suite after L).
 - Queued after agent L: agent N (Opus 5.5) rewrites the fold steps, schedule, PDF lines and FAQ, then places drawing 02 at the folds.
 - Agent L (build-in) told: place 01 at the current fold steps, not 02, no text changes; the fold texts change after Valentin decides the round counts.
 
