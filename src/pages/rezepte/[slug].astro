@@ -76,6 +76,23 @@ const photosPending = !photosPerVariant && recipe.photos !== undefined;
  * caption names the variant shown (round 12, block 75); else one for the
  * recipe (`variant` null).
  */
+/**
+ * Valentin, 2026-12-20: nothing may jump on a variant switch. The recipe's
+ * crumb photos share one ratio (cut so, bread always whole), and a variant
+ * without its crumb photo shows "foto folgt" in that ratio too. The loaf
+ * photos are 4:3 like the hero placeholder.
+ */
+const crumbRatios = [
+  ...new Set(
+    [recipe.photos?.crumb, ...recipe.variants.map((variant) => variant.crumbPhoto)]
+      .filter((path): path is string => Boolean(path))
+      .map((path) => {
+        const photo = resolvePhoto(path);
+        return `${photo.width} / ${photo.height}`;
+      }),
+  ),
+];
+const crumbPlaceholderRatio = crumbRatios.length === 1 ? crumbRatios[0] : undefined;
 const crumbFrames = (
   recipe.variants.length > 1
     ? recipe.variants.map((variant) => ({
@@ -286,6 +303,7 @@ const pdfLinkData = {
             <DetailPhoto
               src={frame.src}
               pending={photosPending}
+              ratio={crumbPlaceholderRatio}
               alt={`Anschnitt von ${recipe.title}`}
               caption={frame.caption}
               class="recipe-aside__crumb-photo"

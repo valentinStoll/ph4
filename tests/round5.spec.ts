@@ -122,18 +122,18 @@ test.describe('3. recipes and flour variants', () => {
 
   test('a variant without own photo shows its note and the "foto folgt" area', async ({ page }) => {
     await open(page, 'rezepte/br-01-weizenbrot/');
-    // Round 6, block 34: Weißbrot is baked (no tag), it has its note but no own photo.
-    await variantButtons(page).filter({ hasText: 'Weißbrot' }).click();
-    const info = page.locator('.recipe-variant-info [data-variant="mild"]');
+    // Pain de Campagne is baked (no tag), it has its note but no own photo
+    // (Weißbrot has its photos since 2026-12-20).
+    await variantButtons(page).filter({ hasText: 'Pain de Campagne' }).click();
+    const info = page.locator('.recipe-variant-info [data-variant="malzig"]');
     await expect(info).toBeVisible();
     await expect(info).not.toContainText('noch nicht gebacken');
-    // Round 7, block 47: the BR-01 photos belong to Landbrot; Weißbrot shows the placeholder.
     await expect(page.locator('.recipe-hero__photo .photo-placeholder:visible')).toHaveText(
       'foto folgt',
     );
     await expect(page.locator('[data-pdf-link]').first()).toHaveAttribute(
       'href',
-      new RegExp('br-01-weizenbrot-mild\\.pdf$'),
+      new RegExp('br-01-weizenbrot-malzig\\.pdf$'),
     );
   });
 

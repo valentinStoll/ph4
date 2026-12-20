@@ -123,7 +123,8 @@ test.describe('BR-01', () => {
       'loading',
       'eager',
     );
-    await expect(page.locator('.page-hero source[type="image/avif"]')).toHaveCount(1);
+    // Landbrot and (2026-12-20) Weißbrot have a hero photo, one AVIF source each.
+    await expect(page.locator('.page-hero source[type="image/avif"]')).toHaveCount(2);
     // Valentin, 2026-12-19: the loaf measures stand on every loaf bread's page.
     await expect(page.locator('[data-dimension-label]')).toHaveText(
       'ca. 25 × 20 cm, höhe ca. 10 cm',

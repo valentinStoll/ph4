@@ -5,7 +5,7 @@ overviewTitle: Toast
 subtitle: "Duftet schon im Ofen nach Butter. Goldbraun, fluffig und so, wie Toast eigentlich schmecken sollte."
 order: 5
 loaf: { lengthCm: 21.5, widthCm: 12, heightCm: 11, sizeOf: form, basket: "kastenform 21,5 × 12 cm", yieldLabel: "1 Toastbrot", scaledYields: { 0.5: "mini Toast", 0.75: "kleiner Toast", 1.5: "großer Toast", 2: "2 Toastbrote" } }  # Valentin, 2026-12-19: the tin, 21,5 × 12 cm, Höhe 11 cm
-photos: { loaf: /photos/toast.jpg, crumb: /photos/toastscheibe.jpg }
+photos: { loaf: /photos/toast.jpg, crumb: /photos/toastscheibe-quadrat.jpg }
 # Round 5: Buttertoast (was "Hell") · Dinkelvollkorn · Weizenvollkorn
 # (incoming/rezepte-sauerteig.md).
 variants:
@@ -15,7 +15,7 @@ variants:
     # Round 12 (Valentin): the toast photos show Buttertoast; the other
     # variants show "foto folgt" (as block 47).
     photo: /photos/toast.jpg
-    crumbPhoto: /photos/toastscheibe.jpg
+    crumbPhoto: /photos/toastscheibe-quadrat.jpg
     note: "Hier wird geknetet, nicht gefaltet. Die Butter erst einkneten, wenn der Teig schon glatt ist."
     flours: "T65/T55/550 S-Fit"
     taste: "Der Klassiker. Weich, fluffig und goldbraun aus der Form."
@@ -30,6 +30,11 @@ variants:
       - { amount: 50, unit: g, name: "Butter, weich" }
   - id: dinkelvollkorn
     label: Dinkelvollkorn
+    # Valentin, 2026-12-20: new photos of this variant; the loaf cut to 4:3 like
+    # Buttertoast's, and Buttertoast's slice cut square like this crumb (bread
+    # whole in both), so the page does not jump on a variant switch.
+    photo: /photos/dinkeltoast-4zu3.jpg
+    crumbPhoto: /photos/dinkeltoast-krume.jpg
     taste: "Etwas kerniger als der Klassiker, mit nussiger Dinkelnote."
     flours: "T65/T55/550 S-Fit + Dinkelvollkorn"
     note: "Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt. Kürzer kneten als beim hellen, der Dinkel verträgt nicht so viel."

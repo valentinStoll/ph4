@@ -31,7 +31,7 @@ test.describe('62. photos shown whole in their own ratio', () => {
   const CRUMBS: [string, string][] = [
     ['br-01-weizenbrot', 'src/assets/photos/weizenbrot-krume-mittig.jpg'],
     ['br-02-vollkornbrot', 'src/assets/photos/vollkornbrot-krume.jpg'],
-    ['br-05-sauerteig-toast', 'src/assets/photos/toastscheibe.jpg'],
+    ['br-05-sauerteig-toast', 'src/assets/photos/toastscheibe-quadrat.jpg'],
   ];
 
   for (const [slug, file] of CRUMBS) {
@@ -81,7 +81,8 @@ test.describe('62. photos shown whole in their own ratio', () => {
     const CRUMB = 'src/assets/photos/weizenbrot-krume-mittig.jpg';
     const { default: sharp } = await import('sharp');
     const { data, info } = await sharp(CRUMB).raw().toBuffer({ resolveWithObject: true });
-    expect([info.width, info.height]).toEqual([1428, 1448]);
+    // 2026-12-20: square like the Weißbrot crumb, so nothing jumps on a switch.
+    expect([info.width, info.height]).toEqual([1425, 1425]);
     // Bread = clearly brown pixels; the table and its shadow are grey.
     const bounds = { left: info.width, right: 0, top: info.height, bottom: 0 };
     for (let y = 0; y < info.height; y++) {
@@ -104,8 +105,9 @@ test.describe('62. photos shown whole in their own ratio', () => {
       bounds.top,
       info.height - 1 - bounds.bottom,
     ];
-    // The same margin on all four sides (a few px of JPEG noise allowed).
-    expect(Math.max(...margins) - Math.min(...margins), margins.join('/')).toBeLessThanOrEqual(8);
+    // The same margin on all four sides (the bread is 18px taller than wide, so
+    // a square leaves 9px more at the sides; plus a few px of JPEG noise).
+    expect(Math.max(...margins) - Math.min(...margins), margins.join('/')).toBeLessThanOrEqual(12);
     // The square photo it was cut from stays as delivered.
     expect(jpegRatio('src/assets/photos/weizenbrot-krume-quadrat.jpg')).toBe(1);
 

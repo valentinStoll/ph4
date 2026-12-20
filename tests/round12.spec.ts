@@ -396,14 +396,15 @@ test.describe('72. touch: eye next to each bread name opens the crumb photo', ()
       .not.toBe('hidden');
 
     // No photo: "foto folgt"; closes on Escape.
-    const weissbrot = page.locator('[data-crumb-eye][data-bread="Weißbrot"]');
-    await weissbrot.tap();
+    // Pain de Campagne has no photo yet (Weißbrot has one since 2026-12-20).
+    const painDeCampagne = page.locator('[data-crumb-eye][data-bread="Pain de Campagne"]');
+    await painDeCampagne.tap();
     await expect(dialog.locator('[data-crumb-overlay-placeholder]')).toBeVisible();
     await expect(dialog).toContainText('foto folgt');
     await expect(img).toBeHidden();
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
-    await expect(weissbrot).toBeFocused();
+    await expect(painDeCampagne).toBeFocused();
 
     // A tap outside the photo closes it.
     await landbrot.tap();

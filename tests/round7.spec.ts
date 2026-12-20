@@ -323,7 +323,9 @@ test.describe('47. photos per variant', () => {
   const heroImage = (page: Page) => page.locator('.recipe-hero__photo img:visible');
   const crumb = (page: Page) => page.locator('.recipe-aside__crumb:visible');
 
-  test('BR-01: Landbrot has the photos, the others "foto folgt"', async ({ page }, testInfo) => {
+  test('BR-01: Landbrot and Weißbrot have the photos, Pain de Campagne "foto folgt"', async ({
+    page,
+  }, testInfo) => {
     const desktop = !testInfo.project.name.startsWith('mobile');
     await open(page, 'rezepte/br-01-weizenbrot/');
     // Round 7 answers: Landbrot (the variant with photos) is preselected.
@@ -336,12 +338,15 @@ test.describe('47. photos per variant', () => {
       await expect(crumb(page).locator('img')).toHaveCount(1);
       await expect(crumb(page).locator('.photo-pending-tag')).toHaveCount(0);
     }
+    // Valentin, 2026-12-20: Weißbrot has its own photos.
     await buttons.filter({ hasText: 'Weißbrot' }).click();
+    await expect(heroImage(page)).toHaveAttribute('alt', 'Weizenbrot, Weißbrot');
+    await expect(heroPlaceholder(page)).toHaveCount(0);
+    if (desktop) await expect(crumb(page).locator('img')).toHaveCount(1);
+    await buttons.filter({ hasText: 'Pain de Campagne' }).click();
     await expect(heroPlaceholder(page)).toHaveText('foto folgt');
     await expect(heroImage(page)).toHaveCount(0);
     if (desktop) await expect(crumb(page).locator('.photo-placeholder')).toHaveCount(1);
-    await buttons.filter({ hasText: 'Pain de Campagne' }).click();
-    await expect(heroPlaceholder(page)).toHaveText('foto folgt');
   });
 
   test('BR-02: only Dunkel mit Weizen + Dinkel has the photos', async ({ page }) => {
@@ -357,7 +362,9 @@ test.describe('47. photos per variant', () => {
   // Round 12 (Valentin's answer): the toast photos show Buttertoast only; the
   // other variants show "foto folgt" (as BR-01/BR-02), and no caption ever
   // labels another variant's photo.
-  test('toast: Buttertoast has the photos, the others "foto folgt"', async ({ page }, testInfo) => {
+  test('toast: Buttertoast and Dinkelvollkorn have the photos, Weizenvollkorn "foto folgt"', async ({
+    page,
+  }, testInfo) => {
     const desktop = !testInfo.project.name.startsWith('mobile');
     await open(page, 'rezepte/br-05-sauerteig-toast/');
     const buttons = page.locator('.recipe-toggles [data-recipe-option="variant"]');
@@ -375,7 +382,16 @@ test.describe('47. photos per variant', () => {
         /krume vom buttertoast$/,
       );
     }
-    for (const name of ['Dinkelvollkorn', 'Weizenvollkorn']) {
+    // Valentin, 2026-12-20: Dinkelvollkorn has its own photos.
+    await buttons.filter({ hasText: 'Dinkelvollkorn' }).click();
+    await expect(heroImage(page)).toHaveAttribute('alt', 'Sauerteig-Toast, Dinkelvollkorn');
+    if (desktop) {
+      await expect(crumb(page).locator('img')).toHaveCount(1);
+      await expect(crumb(page).locator('.detail-photo__caption')).toHaveText(
+        /krume vom dinkelvollkorn$/,
+      );
+    }
+    for (const name of ['Weizenvollkorn']) {
       await buttons.filter({ hasText: name }).click();
       await expect(heroPlaceholder(page)).toHaveText('foto folgt');
       await expect(heroImage(page)).toHaveCount(0);
@@ -389,8 +405,9 @@ test.describe('47. photos per variant', () => {
     }
   });
 
-  test('placeholder: calm area in 4:3 with handwriting', async ({ page }) => {
-    await open(page, 'rezepte/br-03-roggenmischbrot/');
+  test('placeholder: calm area in 4:3 with handwriting', async ({ page }, testInfo) => {
+    // 2026-12-20: Mischbrot has its photos; Bauernbrot shows the placeholder.
+    await open(page, 'rezepte/br-03-roggenmischbrot/?variante=herzhaft');
     const placeholder = heroPlaceholder(page);
     const box = (await placeholder.boundingBox())!;
     expect(Math.abs(box.width / box.height - 4 / 3)).toBeLessThan(0.02);
@@ -399,6 +416,12 @@ test.describe('47. photos per variant', () => {
         .locator('.photo-placeholder__label')
         .evaluate((el) => getComputedStyle(el).fontFamily),
     ).toContain('Rock Salt');
+    // The crumb placeholder takes the ratio of the recipe's crumb photos
+    // (square here), so nothing jumps on a variant switch (Valentin, 2026-12-20).
+    if (!testInfo.project.name.startsWith('mobile')) {
+      const crumbBox = (await crumb(page).locator('.photo-placeholder').boundingBox())!;
+      expect(Math.abs(crumbBox.width / crumbBox.height - 1)).toBeLessThan(0.02);
+    }
   });
   // Round 8, block 55: the camera icons are gone (tests/round8.spec.ts).
 });

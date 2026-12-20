@@ -4,12 +4,17 @@ title: Roggenmischbrot
 subtitle: "20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch."
 order: 3
 loaf: { lengthCm: 25, widthCm: 20, heightCm: 10, sizeApprox: true, basket: "gärkorb rund ø 22 cm" }  # Valentin, 2026-12-19: ca. 25 × 20 cm, Höhe ca. 10 cm
-# photos: TODO(valentin): loaf + crumb photo in src/assets/photos, then set published: true
+# Photos: Valentin, 2026-12-20 (Mischbrot; loaf cut to 4:3, bread whole);
+# Bauernbrot shows "foto folgt" in the same formats.
+photos: { loaf: /photos/mischbrot-4zu3.jpg, crumb: /photos/mischbrot-krume.jpg }
 # Round 5: Mischbrot (550 S-Fit) and Bauernbrot (1050) from incoming/rezept-varianten.md
 # (Varianten 7 and 8); the 10 % rye variant is gone. Names are working titles.
 variants:
   - id: mild
     label: Mischbrot
+    # Valentin, 2026-12-20: new photos of this variant.
+    photo: /photos/mischbrot-4zu3.jpg
+    crumbPhoto: /photos/mischbrot-krume.jpg
     taste: "Feine Roggensäure, helle Kruste und lange frisch."
     flours: "T65/T55/550 S-Fit + Roggenvollkorn"
     note: "Der Roggen bringt eine feine Säure und hält das Brot länger frisch."

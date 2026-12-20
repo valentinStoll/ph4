@@ -472,9 +472,10 @@ test.describe('55. bread names link to their variant', () => {
       await page.mouse.move(0, 0);
       await expect(photo).toBeHidden();
     }
-    // Landbrot, Dunkel mit Weizen + Dinkel and (round 12) Buttertoast have
-    // crumb photos; one popup width for all.
-    expect(withPhoto).toBe(3);
+    // Landbrot, Dunkel mit Weizen + Dinkel, (round 12) Buttertoast and
+    // (2026-12-20) Weißbrot, Mischbrot, Dinkeltoast have crumb photos; one
+    // popup width for all.
+    expect(withPhoto).toBe(6);
     expect(sizes.size).toBe(1);
   });
 });
@@ -499,6 +500,6 @@ test.describe('56. Weizenbrot crumb photo', () => {
       (el: HTMLImageElement) =>
         el.getBoundingClientRect().width / el.getBoundingClientRect().height,
     );
-    expect(Math.abs(ratio - 1428 / 1448)).toBeLessThan(0.01);
+    expect(Math.abs(ratio - 1)).toBeLessThan(0.01);
   });
 });

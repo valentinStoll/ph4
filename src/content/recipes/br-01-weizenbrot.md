@@ -26,6 +26,10 @@ variants:
       - { amount: 11, unit: g, name: Salz }
   - id: mild
     label: Weißbrot
+    # Valentin, 2026-12-20: new photos of this variant; the loaf cut to 4:3 like
+    # Landbrot's (bread whole), so the page does not jump on a variant switch.
+    photo: /photos/weissbrot-4zu3.jpg
+    crumbPhoto: /photos/weissbrot-krume.jpg
     taste: "Hellere Kruste und ein milder, runder Geschmack."
     flours: 550 S-Fit
     note: "Das 550 S-Fit nimmt etwas mehr Wasser auf, deshalb kommt hier ein bisschen mehr rein."
