@@ -194,20 +194,21 @@ function saidByGraphic(graphic: StepGraphic): string[] {
 const STRETCH_FOLD_4: StepGraphic = { kind: 'stretch-fold', pulls: '4' };
 /** The step names the rounds only, not the pulls of a round. */
 const STRETCH_FOLD: StepGraphic = { kind: 'stretch-fold' };
+const SHAPING: StepGraphic[] = [{ kind: 'roll-up' }, { kind: 'bench-tension' }];
 
 /** Recipe code → plan id → step number → work-step drawings (in the order shown). */
 const STEP_GRAPHICS: Record<string, Record<string, Record<string, StepGraphic[]>>> = {
   'BR-01': {
-    nacht: { '060': [STRETCH_FOLD_4] },
-    tag: { '050': [STRETCH_FOLD_4] },
+    nacht: { '060': [STRETCH_FOLD_4], '070': SHAPING },
+    tag: { '050': [STRETCH_FOLD_4], '060': SHAPING },
   },
   'BR-02': {
-    nacht: { '060': [STRETCH_FOLD_4] },
-    tag: { '050': [STRETCH_FOLD_4] },
+    nacht: { '060': [STRETCH_FOLD_4], '070': SHAPING },
+    tag: { '050': [STRETCH_FOLD_4], '060': SHAPING },
   },
   'BR-03': {
-    nacht: { '060': [STRETCH_FOLD_4] },
-    tag: { '050': [STRETCH_FOLD_4] },
+    nacht: { '060': [STRETCH_FOLD_4], '070': SHAPING },
+    tag: { '050': [STRETCH_FOLD_4], '060': SHAPING },
   },
   'BR-04': {
     nacht: { '070': [STRETCH_FOLD_4] },
