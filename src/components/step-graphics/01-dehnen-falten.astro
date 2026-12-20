@@ -1,7 +1,8 @@
 ---
 /**
  * Work-step drawing 01 "Dehnen und Falten" (Valentin, 2026-12-19): one pull of
- * a round in three frames. The bowl is cut (thin section, drawn black), the
+ * a round in three frames. The bowl is cut (thin section, drawn black; its
+ * geometry is shared with drawing 02, shared-bowl.ts), the
  * dough is the dot raster "Teig". In every frame the dough is ONE outline: the
  * part that is pulled up grows out of the mass and is never a second piece.
  * The quarter turn of the bowl is text under the frames, not a picture.
@@ -16,35 +17,15 @@
  */
 import '../../styles/drawing.css';
 import DraftTag from '../DraftTag.astro';
-
-/** The drawing spans x 0 to 160; the frame adds 2 on each side (164 wide, as in drawing 07). */
-const FRAME = { left: -2, width: 164, height: 134 };
-/** The bowl is drawn with its foot on y = 119 and stands 8 lower, on the base line. */
-const BOWL_DROP = 8;
-/** Wall of the bowl in section: outer contour, back along the inner contour. */
-const BOWL_WALL =
-  'M19 64C21 98 40 119 58 119H102C120 119 139 98 141 64H137.5C135.5 96 118 115.5 102 115.5H58C42 115.5 24.5 96 22.5 64Z';
-/** Inside of the bowl, open to the top: the dough is clipped to it. */
-const BOWL_INSIDE = 'M22.5 -20V64C24.5 96 42 115.5 58 115.5H102C118 115.5 135.5 96 137.5 64V-20Z';
-
-/**
- * The hand of drawing 02: seen on its back, fingers down, the fingertips at
- * 0 0 (they hold the dough); the arm leaves upwards.
- */
-const HAND =
-  'M-9 -170V-46C-9 -40 -12 -36 -12 -30V-3Q-12 1 -9 1Q-6 1 -6 -3Q-6 2 -3 2Q0 2 0 -3Q0 2 3 2Q6 2 6 -3Q6 1 9 1Q12 1 12 -3V-16C16 -12 21 -10 21 -15C21 -22 16 -30 12 -34C12 -38 9 -40 9 -46V-170';
-/** Gaps between the fingers. */
-const HAND_DETAIL = 'M-6 -3V-21M0 -3V-23M6 -3V-21';
-
-/** Small filled arrowhead with its tip at x y; direction in degrees (0 = right, 90 = down). */
-function arrowHead(x: number, y: number, direction: number) {
-  const angle = (direction * Math.PI) / 180;
-  const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
-  const [backX, backY] = [x - 7 * cos, y - 7 * sin];
-  const corner = (side: number) =>
-    `${(backX - side * 2.5 * sin).toFixed(2)},${(backY + side * 2.5 * cos).toFixed(2)}`;
-  return `${x},${y} ${corner(1)} ${corner(-1)}`;
-}
+import {
+  BOWL_BASE_LINE,
+  BOWL_DOUGH_AT_REST,
+  BOWL_DROP,
+  BOWL_FRAME as FRAME,
+  BOWL_INSIDE,
+  BOWL_WALL,
+} from './shared-bowl';
+import { HAND, HAND_DETAIL, arrowHead } from './shared-hand';
 
 interface FrameDrawing {
   /** Draft word in the caption of the frame. */
@@ -61,7 +42,7 @@ interface FrameDrawing {
 const FRAMES: FrameDrawing[] = [
   {
     label: 'rand greifen',
-    dough: 'M10 99C40 88 120 88 150 99V130H10Z',
+    dough: BOWL_DOUGH_AT_REST,
     hand: { x: 114, y: 104, turn: 12 },
   },
   {
@@ -103,10 +84,7 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
               <rect x={FRAME.left} y="0" width={FRAME.width} height={FRAME.height} />
             </clipPath>
           </defs>
-          <path
-            class="drawing__thin"
-            d={`M${FRAME.left} ${119.5 + BOWL_DROP}H${FRAME.left + FRAME.width}`}
-          />
+          <path class="drawing__thin" d={BOWL_BASE_LINE} />
           <g transform={`translate(0 ${BOWL_DROP})`}>
             <g clip-path={`url(#sg01-inside-${frame.number})`}>
               <path class="drawing__dots drawing__thin" stroke-linejoin="round" d={frame.dough} />
