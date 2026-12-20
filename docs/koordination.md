@@ -20,7 +20,7 @@ Holder: none. Agent K builds only in its own copy under $TMPDIR/mehl-k/; agent J
 | Agent | Task | Files |
 |---|---|---|
 | Mehl K | Valentin's choices in 05, list-display proposals | src/components/flour-finder/05-tueten-neu.astro, proposals/list*.astro|ts, proposals/bags*, proposals/breads* (may change them) |
-| Stil J | style analysis of all drawings, report only | docs/grafik-stil-analyse.md |
+| Grafik I | drawings round 5 (08 redo, pot handles) | src/components/step-graphics/08-*, shared-pot.ts, 05-*, 06-* |
 
 ## Anfragen
 
@@ -30,6 +30,7 @@ Holder: none. Agent K builds only in its own copy under $TMPDIR/mehl-k/; agent J
 
 | Agent | Task | Commits |
 |---|---|---|
+| Stil J | style analysis report | fbfbffa |
 | Grafik I | drawings round 4 | 4bff3a0, 665b0ef, 1060dc1, 2f65980, 5d99398, 741a5d7 |
 | Mehl H | bread drawings, name lists, version 05 (points 2–4) | 2166371, 23ee241 |
 | Mehl G | flour bag proposals (point 1) | 672328d |
