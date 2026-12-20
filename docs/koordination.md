@@ -19,7 +19,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Files |
 |---|---|---|
-(none)
+| Starter AI (Fable) | starter head: subtitle under the heading, tag further right, a fitting element at the far right | src/pages/starter.astro (head only), PageHero.astro (end rules), src/lib/objectTagPlacements.ts, new head component if needed, tests objektkarte/starter/regression starter baselines |
 
 ## Anfragen
 
