@@ -17,9 +17,12 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 ## Aktiv
 
+Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
+
 | Agent | Task | Files |
 |---|---|---|
-(none)
+| 20 Basis (Opus) | switch infrastructure (?stil=, ?thema=, panel, build:aesthetik, /aesthetik gallery skeleton, normal build untouched) and the pixel baseline | astro.config.mjs, package.json (script only), src/lib/aesthetik*.ts, src/aesthetik/ (new), scripts/aesthetik-*, src/pages/aesthetik* or injected route, tests/aesthetik-infra.spec.ts, docs/aesthetik/20-basis.md, .gitignore, .prettierignore |
+| 21 Richtung (Fable) | moodboard and direction | docs/aesthetik/21-moodboard.md, docs/aesthetik/21-richtung.md, .shots/aesthetik/21/ |
 
 ## Anfragen
 

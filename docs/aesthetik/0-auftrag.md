@@ -1,6 +1,6 @@
 # Ästhetik-Runde, Auftrag von Valentin (2026-12-19, wörtlich)
 
-Status: gestoppt. Neustart von vorn auf dem dann aktuellen Stand, erst nach Valentins ausdrücklichem Go.
+Status: gestartet am 2026-12-21 nach Valentins Go, Branch design/aesthetik vom Tag sicherung-vor-aesthetik.
 
 ```text
 ÄSTHETIK-RUNDE (Valentin, 2026-12-19, verbatim; start only after the build-in of the idea decisions is finished and reported)
