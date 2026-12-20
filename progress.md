@@ -35,7 +35,32 @@ Follow-up fixes (2026-12-20, Valentin's answers to the three open points above; 
 - [x] BR-01 `1842335`: flour toggle fits 360px. `RecipeToggles.astro` judges per group at which phone width the names stop fitting (390 / 375 / 360) and sets it tighter only below that (`--tight`, `--tight-below-390`, `--tight-below-375`); BR-01 gets 6px side padding below 375px, names stay 17px. The fit is judged with 0.48em per sign (BR-01's names are wider than the 0.4615em average). The test skip for BR-01 at 360px is gone.
 - Final gates: build clean with 150 PDFs, check 0/0/0, prettier clean, content test and text export fine, full Playwright suite 3614 passed, 1126 skipped, 0 failed (seven projects, one run, 8.7 min). No regression baseline renewed.
 
-## Flour finder new design and small fixes (2026-12-20, branch design/ideen) — IN PROGRESS
+## Flour finder: version 01 "Tüten" chosen, proposals for the details (2026-12-20, branch design/ideen) — IN PROGRESS
+
+Valentin (verbatim):
+> Entscheidung zu /test/mehl: Wir nehmen Fassung 01 mit den Tüten. Dazu folgende Anpassungen, bitte jeweils als Vorschläge auf /test/mehl, nichts auf der Seite ändern:
+> 1. Mehltüten: schöner machen und überarbeiten. Sie sollen sich etwas voneinander unterscheiden. Mach mir dafür verschiedene Vorschläge. Meine Idee: verschiedene Getreidekörner auf der Packung, und die Körnung besser darstellen (Vollkorn gröber als weißes Mehl usw.).
+> 2. Unten keine Fotos, sondern nur Grafiken der Brote. Entwickle dafür Varianten, die alle zusammenpassen. Nimm dir gern Inspiration an den echten Fotos. Leitlinie:
+> - Weizenbrot, Vollkornbrot, Roggenmischbrot und Saatenbrot sind jeweils ein länglicher Laib. Sie sehen sich ziemlich ähnlich, mit kleinen Unterschieden.
+> - Weizenbrot geht am meisten auf, weil es die meiste Spannung hat. Also am höchsten und mit dem sichtbarsten Ohr.
+> - Vollkornbrot geht etwas weniger auf und hat eine grobe Struktur.
+> - Roggenbrot geht noch etwas weniger auf und ist von der Textur her am dunkelsten.
+> - Saatenbrot geht ähnlich auf wie Vollkorn, hat aber Samen oben drauf.
+> - Toast sieht aus wie der Toast mit den 3 Wölbungen.
+> - Focaccia passt eigentlich.
+> - Ciabatta passt eigentlich auch, vielleicht noch etwas verbessern. Ciabatta hat eine hohe Hydration, ist am fluffigsten und hat die meiste Oberflächenspannung (nicht verwechseln mit der Spannung, durch die das Ohr entsteht).
+> 3. Die Linie unter den Brot-Grafiken fällt weg.
+> 4. Die Aufzählung mit den Brotnamen darunter:
+> - Desktop: Beim Hover wird jeweils das passende Bild angezeigt.
+> - Mobile: wieder das Augen-Symbol, das Bild geht auf, mit dem X in der Ecke.
+> - Mobile und Desktop: Klick auf den Namen führt zum Rezept.
+> - Die Aufzählung schöner darstellen und wenn möglich nicht ganz so klein, solange es gut aussieht.
+> Ästhetik-Runde bleibt gestoppt bis zu meinem Go.
+
+- /test/mehl now shows 01 as it is, then the proposals: bags (`src/components/flour-finder/proposals/bags.astro`), breads and name list (`proposals/breads.astro`), and 01 with all points as a whole (`05-tueten-neu.astro`). 03 and 04 are off the page (files kept until Valentin says otherwise). The live FlourPantry stays.
+- Agents: G (bags, point 1) and H (bread drawings and name list, points 2 to 4) in parallel, own files only, building in their own copies.
+
+## Flour finder new design and small fixes (2026-12-20, branch design/ideen) — DONE (superseded by the section above)
 
 Valentin (verbatim):
 > "Was kann ich mit meinem Mehl backen?" neu gestalten. Alle bisherigen Fassungen (auf der Seite und auf /test/mehl) sind verworfen. Frage: Ich habe Mehl zu Hause oder will welches kaufen. Was kann ich damit backen? Prinzip bleibt: Mehle auswählen, dann sehen, welche Varianten damit gehen. Keine Prozente, keine Anteile, keine Mehl-Leisten. Der Starter spielt hier keine Rolle. Ziel ist eine wirklich schöne Lösung, im Sinne der obersten Leitlinie und des Ästhetik-Leitbilds, kein Tabellen- oder Dashboard-Look. Wenig Text. Anstoß (keine Vorgabe): Mehle als Tüten im Strich der Equipment-Zeichnungen, die ausgewählten Brote erscheinen mit ihrem Foto bzw. ihrer Zeichnung. Bau 3 deutlich unterschiedliche, sorgfältig gestaltete Fassungen auf /test/mehl (1512 und 390), Videos der Interaktion dazu. Nichts auf der Seite ändern, ich wähle aus.

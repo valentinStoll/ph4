@@ -1,8 +1,11 @@
 ---
-// Internal check page: "Was kann ich mit meinem Mehl backen?", new design in
-// three versions (Valentin, 2026-12-20: every earlier version is discarded;
-// no percentages, no shares, no bars, the starter plays no part). The live
-// home page keeps its current version until Valentin chooses.
+// Internal check page: "Was kann ich mit meinem Mehl backen?". Valentin chose
+// version 01 "Tüten" (2026-12-20) and asked for proposals on its details: the
+// bags, bread drawings instead of photos, no line under the breads, a nicer
+// name list with the picture on hover (desktop) or behind an eye (phone).
+// The page shows 01 as it is, then the proposals (src/components/flour-finder/
+// proposals/*.astro, each with the prop `recipes`), then 01 with the points
+// built in (05-tueten-neu.astro). The live home page is unchanged.
 // Each version is its own component in src/components/flour-finder/, named
 // `NN-<slug>.astro` and taking the prop `recipes`; this page finds them by
 // glob, so agents working in parallel never edit this file. Not linked,
@@ -15,8 +18,25 @@ import { getVisibleRecipes } from '../../lib/recipes';
 
 const recipes = await getVisibleRecipes();
 
-/** The versions still in the running (Valentin, 2026-12-20; docs/mehl-vorschlaege.md): 01 Tüten (proposal 1, his favourite so far), 03 Schnitt (4), 04 Linien (6). */
-const VERSIONS = ['01', '03', '04'] as const;
+/** Version 01 as chosen, and 01 with Valentin's points built in (2026-12-20). */
+const VERSIONS = ['01', '05'] as const;
+
+/** Proposals on the details of 01, in Valentin's order: the bags (point 1), the breads and the name list (points 2 to 4). */
+const PROPOSALS = [
+  { slug: 'bags', label: 'vorschläge · mehltüten' },
+  { slug: 'breads', label: 'vorschläge · brote und namen' },
+] as const;
+
+const proposalModules = import.meta.glob<{
+  default: (props: { recipes: typeof recipes }) => unknown;
+}>('../../components/flour-finder/proposals/*.astro', { eager: true });
+
+const proposals = new Map(
+  Object.entries(proposalModules).map(([path, module]) => [
+    /\/([^/]+)\.astro$/.exec(path)?.[1] ?? '',
+    module.default,
+  ]),
+);
 
 const modules = import.meta.glob<{ default: (props: { recipes: typeof recipes }) => unknown }>(
   '../../components/flour-finder/*.astro',
@@ -32,14 +52,43 @@ const components = new Map(
 ---
 
 <BaseLayout
-  title="Mehl: drei Fassungen"
+  title="Mehl: Fassung 01 und Vorschläge"
   description="Interne Prüfseite für die Fassungen von „Was kann ich mit meinem Mehl backen?“."
   noindex
 >
   <DrawingPatterns />
   <div class="page pantry-check">
-    <p class="t-mono">interne prüfseite · was kann ich mit meinem mehl backen? · drei fassungen</p>
-    {VERSIONS.map((number) => {
+    <p class="t-mono">
+      interne prüfseite · was kann ich mit meinem mehl backen? · fassung 01 und vorschläge
+    </p>
+    {VERSIONS.slice(0, 1).map((number) => {
+      const entry = components.get(number);
+      return (
+        <section class="pantry-check__item" id={`fassung-${number}`}>
+          <p class="t-mono pantry-check__label">
+            {number}
+            {entry && ` · ${entry.slug.replaceAll('-', ' ')}`}
+          </p>
+          {entry ? (
+            <HomeSheet kicker="Alles zum Mehl">
+              <entry.Version recipes={recipes} />
+            </HomeSheet>
+          ) : (
+            <p class="t-mono">folgt</p>
+          )}
+        </section>
+      );
+    })}
+    {PROPOSALS.map(({ slug, label }) => {
+      const Proposal = proposals.get(slug);
+      return (
+        <section class="pantry-check__item" id={`vorschlaege-${slug}`}>
+          <p class="t-mono pantry-check__label">{label}</p>
+          {Proposal ? <Proposal recipes={recipes} /> : <p class="t-mono">folgt</p>}
+        </section>
+      );
+    })}
+    {VERSIONS.slice(1).map((number) => {
       const entry = components.get(number);
       return (
         <section class="pantry-check__item" id={`fassung-${number}`}>

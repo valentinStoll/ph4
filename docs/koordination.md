@@ -13,12 +13,14 @@ Rule from Valentin (2026-12-19): work in parallel where it is safe. Tasks that o
 
 ## Bau-Schlüssel
 
-Holder: none. The drawing agents A to D build only in their own copies under $TMPDIR/grafik-<a-d>/ (git archive + cloned node_modules), never in the repo. The orchestrator owns docs/koordination.md and src/pages/test/grafiken.astro during this phase; agents report to the orchestrator instead of editing this file.
+Holder: none. Agents G and H build only in their own copies under $TMPDIR/mehl-<g|h>/ (git archive + cloned node_modules), never in the repo. The orchestrator owns docs/koordination.md and src/pages/test/mehl.astro during this phase; agents report to the orchestrator instead of editing either.
 
 ## Aktiv
 
 | Agent | Task | Files |
 |---|---|---|
+| Mehl G | flour bag proposals (point 1) | src/components/flour-finder/proposals/bags.astro (+ own helper files under proposals/bags-*) |
+| Mehl H | bread drawings, no line, name list (points 2–4), then 01 as a whole | src/components/flour-finder/proposals/breads.astro (+ proposals/breads-*), src/components/flour-finder/05-tueten-neu.astro |
 
 ## Anfragen
 
@@ -28,6 +30,9 @@ Holder: none. The drawing agents A to D build only in their own copies under $TM
 
 | Agent | Task | Commits |
 |---|---|---|
+| Mehl 01/03/04 | flour finder versions on /test/mehl | b6bfc04, d2eb2a4, c226c51 |
+| Grafiken Runde 2/3 | work-step drawings rework | da90e73 … d681720 |
+| Fixes | Ciabatta notes, BR-01 toggle | e9302bc, 1842335, c7b9d1c |
 | Grafik A–D | work-step drawings 01–07 on /test/grafiken | 482d033, 56edd43, 9ce7207, ebbbcda, b4b9656, 7f1da77, 743657d |
 | Mehl E | flour pantry variants B, C on /test/mehl | 9eaccc5 |
 | Antworten F | Valentin's answers 1, 2, 3, 5 on part 2 | 810aa84, d1cb7aa, 2ec822d, 4685a2e |
