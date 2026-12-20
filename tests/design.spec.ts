@@ -250,7 +250,9 @@ test.describe('M-03 type scale', () => {
         const family = style.fontFamily.split(',')[0].replace(/"/g, '');
         const size = parseFloat(style.fontSize);
         const leading = Math.round((parseFloat(style.lineHeight) / size) * 100) / 100;
-        const sample = `${element.tagName.toLowerCase()}.${element.classList[0] ?? ''}`;
+        // Texts of the flour finder are marked: its names keep the type of version 05.
+        const where = element.closest('[data-flour-finder]') ? 'flour-finder ' : '';
+        const sample = `${where}${element.tagName.toLowerCase()}.${element.classList[0] ?? ''}`;
         (sizes[family] ??= []).push({ size, leading, sample });
       }
       return sizes;
@@ -276,7 +278,11 @@ test.describe('M-03 type scale', () => {
       expect(offScaleDisplay).toEqual([]);
 
       const offScaleText = (type['Schibsted Grotesk'] ?? []).filter(
-        ({ size }) => !TEXT_SCALE.includes(size),
+        ({ size, sample }) =>
+          !TEXT_SCALE.includes(size) &&
+          // The variant names of the flour finder (16px), version 05 as Valentin
+          // approved it and asked to build it in unchanged (2026-12-20).
+          !sample.startsWith('flour-finder '),
       );
       expect(offScaleText).toEqual([]);
     });
@@ -291,7 +297,9 @@ test.describe('M-03 type scale', () => {
         ({ leading, sample }) =>
           ![1.45, 1.35].includes(leading) &&
           // The variant description in the recipe head is left as it is (plan M-03).
-          !sample.includes('recipe-variant-info'),
+          !sample.includes('recipe-variant-info') &&
+          // The variant names of the flour finder (leading 1.3), version 05 unchanged.
+          !sample.startsWith('flour-finder '),
       );
       expect(offLeading).toEqual([]);
     });
