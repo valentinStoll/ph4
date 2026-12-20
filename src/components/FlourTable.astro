@@ -37,7 +37,15 @@ const { flours, idPrefix = 'mehle' } = Astro.props;
 const VIDEO_NOTE = 'hier wird das mehl noch ganz traditionell gemahlen';
 ---
 
-<HomeFoldSection id={idPrefix} title="Mehle" section="flours" class="flour-sheet-wrap">
+{/* "Meine Mehle" is Valentin's title (2026-12-20). TODO(valentin): the half sentence is a draft. */}
+<HomeFoldSection
+  id={idPrefix}
+  title="Meine Mehle"
+  sub="die Mehle, die ich gerade benutze, mit Mühle und Eiweiß"
+  section="flours"
+  class="flour-sheet-wrap"
+  draft
+>
   <p class="flour-sheet__intro">{glueUnits(flours.intro)}</p>
   <div class="menu-cards flour-sheet" data-flour-cards>
     {flours.groups.map((group, groupIndex) => (

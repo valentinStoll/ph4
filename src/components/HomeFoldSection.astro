@@ -15,6 +15,13 @@
  * to the sheet's frame (`--fold-bleed`, the sheet's side padding, set by the
  * host), and the body ends with a gap before the next rule. Paint only: the
  * row has the same height in both states.
+ *
+ * The half sentence (Valentin, 2026-12-20: "Der Halbsatz soll auch
+ * zugeklappt sichtbar sein."): `sub` says in plain words what the part is. It
+ * stands under the heading inside the row, so it shows closed and open alike
+ * (ink on the sheet, sheet tone on the bar) and nothing moves when the part
+ * opens. A working title or a working half sentence carries one "entwurf"
+ * mark, at the end of the half sentence (under the title without one).
  */
 import Reveal from './Reveal.astro';
 import DraftTag from './DraftTag.astro';
@@ -26,11 +33,13 @@ interface Props {
   /** data-home-section value (section order tests). */
   section: string;
   class?: string;
-  /** The title is a working title: it carries the "entwurf" mark. */
+  /** Half sentence under the heading: what the part is. Shown closed and open. */
+  sub?: string;
+  /** The title or the half sentence is a working text: the row carries the "entwurf" mark. */
   draft?: boolean;
 }
 
-const { id, title, section, class: extraClass, draft = false } = Astro.props;
+const { id, title, section, class: extraClass, sub, draft = false } = Astro.props;
 const titleId = `${id}-title`;
 ---
 
@@ -49,7 +58,14 @@ const titleId = `${id}-title`;
       <span class="home-fold__plus" aria-hidden="true">
         +
       </span>
-      {draft && <DraftTag class="home-fold__draft" />}
+      {sub ? (
+        <span class="home-fold__sub" data-fold-sub>
+          {sub}
+          {draft && <DraftTag class="home-fold__draft home-fold__draft--inline" />}
+        </span>
+      ) : (
+        draft && <DraftTag class="home-fold__draft" />
+      )}
     </summary>
     <div class="home-fold__body">
       <slot />
@@ -69,7 +85,7 @@ const titleId = `${id}-title`;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 40px;
     align-items: center;
-    gap: 16px;
+    gap: 12px 16px;
     margin-inline: calc(-1 * var(--fold-bleed, 0px));
     padding: var(--fold-pad, 0px) var(--fold-bleed, 0px);
     list-style: none;
@@ -105,11 +121,30 @@ const titleId = `${id}-title`;
     }
   }
 
+  /* The half sentence under the heading: body type in the size of a page
+   * subtitle. It takes the row's colour, so it turns with the bar. */
+  .home-fold__sub {
+    grid-column: 1;
+    display: block;
+    max-width: 80ch;
+    font-family: var(--font-body);
+    font-size: var(--fs-lead);
+    font-weight: 400;
+    line-height: var(--lh-body);
+    text-wrap: balance;
+  }
+
   /* The draft mark stands under the working title, left. */
   .home-fold :global(.home-fold__draft) {
     grid-column: 1;
     justify-self: start;
-    margin: -8px 0 0;
+    margin: -4px 0 0;
+  }
+
+  /* With a half sentence: at its end, in the line. */
+  .home-fold :global(.home-fold__draft--inline) {
+    margin: 0 0 0 10px;
+    vertical-align: 0.15em;
   }
 
   .home-fold__details[open] :global(.home-fold__draft) {
@@ -153,6 +188,14 @@ const titleId = `${id}-title`;
 
     .home-fold__plus {
       font-size: var(--fs-display-xl);
+    }
+
+    .home-fold__summary {
+      row-gap: 8px;
+    }
+
+    .home-fold__sub {
+      font-size: var(--fs-body);
     }
 
     /* Tap target at least 44px tall, as everywhere else (review P-10). */

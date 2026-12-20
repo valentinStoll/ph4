@@ -96,11 +96,14 @@ const cards = await Promise.all(
 );
 ---
 
+{/* TODO(valentin): the title is open (new proposals in REPORT.md, section 27); the half sentence is a draft. */}
 <HomeFoldSection
   id="mehl-uebersicht"
   title="Welches Mehl ergibt welches Brot?"
+  sub="jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt"
   section="flour-overview"
   class="flour-overview"
+  draft
 >
   <div class="menu-cards">
     {cards.map((card) => (

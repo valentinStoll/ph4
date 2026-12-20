@@ -1760,3 +1760,95 @@ Alles in der eigenen Kopie (`$TMPDIR/arbeitsplan-u`), Stand HEAD `7aa4daf` plus 
 - Die Titel über den Bildern sind die Titel der Prüfseite. „Auf der Arbeitsfläche spannen“ und „Einrollen beim Formen“ sind lang. Sollen sie kürzer werden (zum Beispiel „Spannen“, „Einrollen“)?
 - Reihenfolge am Backschritt: Soll der Schnitt vor „Vom Gärkorb in den Topf“ stehen statt danach?
 - Handy: Bei 13 Bildern sind die Punkte 22 px breit (44 px hoch). Reicht das, oder lieber zwei Reihen?
+
+## 27. Mehl
+
+Stand 2026-12-20, Zweig `design/ideen`, nichts gepusht. Punkt 5 deines Auftrags.
+
+Bilder unter `.shots/mehl-y/` (nicht im Repo), `vorher-…` und `nachher-…`, je bei 1512 und 390 (das Blatt auch bei 1280):
+
+- `…-zu.png`: das Blatt „Alles zum Mehl“ zugeklappt.
+- `…-offen-mehle.png`, `…-offen-mehl-uebersicht.png`, `…-offen-mehl-vorrat.png`: je ein Teil offen.
+- `…-1512-finder-hover-focaccia.png`: die Maus steht auf der Überschrift „Focaccia“.
+- `…-390-finder-auge.png` (die ganze Brotliste am Handy), `…-390-finder-auge-titel.png` (Ausschnitt mit Saatenbrot, Focaccia und Ciabatta) und `nachher-390-finder-auge-offen.png` (das Auge an „Focaccia“ angetippt).
+
+### 1. Saatenbrot, Focaccia, Ciabatta
+
+- Die drei Brote haben keine Fotozeile. Fährt man mit der Maus über die Überschrift, erscheint darunter das gerahmte Vorschaubild, dasselbe wie an den Variantennamen. Mit der Tastatur erscheint es ebenso, sobald die Überschrift den Fokus hat.
+- Die Überschrift bleibt der Link zur Rezeptseite.
+- Am Handy steht das Auge rechts neben der Überschrift, in derselben Spalte wie die Augen der Varianten, 44 px groß zum Antippen. Ein Tipp öffnet das Bild über der Seite, mit dem X in der Ecke.
+- Alle drei Brote haben noch kein Foto. Darum zeigen Vorschaubild und Auge im Moment „foto folgt“. Sobald ein Rezept ein Foto hat, erscheint es dort von selbst (dieselbe Regel wie auf der Rezeptseite).
+- Die Überschriften der anderen Brote (Weizenbrot, Vollkornbrot, Roggenmischbrot, Toast) sind unverändert und zeigen kein Foto.
+- Die Tüten am Handy sind unverändert.
+
+Dabei aufgefallen und behoben: Auf einem Tablet (Touch, breite Liste) standen alle Augen eines Brotes übereinander in der oberen rechten Ecke des Brotes. Jetzt steht jedes Auge an seinem Namen, und jede Zeile ist dort 44 px hoch.
+
+### 2. Überschrift von Teil 1
+
+Teil 1 heißt jetzt „Meine Mehle“ (vorher „Mehle“).
+
+### 3. Halbsatz, auch zugeklappt
+
+- Unter jeder der drei Überschriften steht ein Halbsatz, der sagt, was der Teil ist. Er steht in der Zeile selbst und ist darum zugeklappt und aufgeklappt zu sehen.
+- Zugeklappt steht er schwarz auf dem Blatt. Aufgeklappt wird die ganze Zeile der schwarze Balken, Überschrift und Halbsatz stehen hell darin, aus dem Plus wird das Kreuz. Der Unterschied zwischen zu und offen ist so deutlich wie vorher.
+- Beim Auf- und Zuklappen verschiebt sich in der Zeile nichts. Geprüft bei 1512, 1280 und 390.
+- Schrift: Fließtextschrift, 20 px am Laptop, 16 px am Handy (beide aus der Skala).
+- Alle drei Halbsätze sind Entwürfe von mir und tragen am Ende die Marke „entwurf“. Pro Zeile steht nur eine Marke. Bei Teil 3 stand sie vorher unter dem Arbeitstitel, jetzt steht sie am Ende des Halbsatzes.
+
+Die Halbsätze auf der Seite:
+
+- „Meine Mehle“: „die Mehle, die ich gerade benutze, mit Mühle und Eiweiß“
+- „Welches Mehl ergibt welches Brot?“: „jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt“
+- „Was kann ich mit meinem Mehl backen?“: „auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen“
+
+### 4. Neue Vorschläge für die Überschriften von Teil 2 und 3
+
+Nicht eingebaut. Auf der Seite stehen weiter die bisherigen Überschriften. Jeweils Überschrift und Halbsatz, alles Entwürfe von mir.
+
+Teil 2, bisher „Welches Mehl ergibt welches Brot?“:
+
+- a) „Welches Mehl für welches Brot?“, welche Mehle in welches Brot kommen und wie es dann schmeckt
+- b) „Jedes Brot und sein Mehl“, alle Brote mit ihrer Mehlmischung und ihrem Geschmack
+- c) „Anderes Mehl, anderes Brot“, dasselbe Rezept mit anderem Mehl und was dabei herauskommt
+- d) „So schmeckt welches Mehl“, was jedes Mehl im Brot ausmacht, mit Foto der Krume
+
+Teil 3, bisher „Was kann ich mit meinem Mehl backen?“ (Arbeitstitel):
+
+- a) „Was kann ich heute backen?“, auswählen, welches Mehl da ist, und sehen, welche Brote damit gehen
+- b) „Passendes Brot finden“, Mehle auswählen, die zu Hause stehen, und die Brote dazu sehen
+- c) „Brote für mein Mehl“, die Brote, die mit dem Mehl gehen, das ich zu Hause habe
+- d) „Welches Brot passt zu meinem Mehl?“, Mehl auswählen und sehen, welches Brot damit geht
+
+### Geänderte sichtbare Texte
+
+- Überschrift Teil 1: „Mehle“ → „Meine Mehle“.
+- Neu unter „Meine Mehle“: „die Mehle, die ich gerade benutze, mit Mühle und Eiweiß“ mit der Marke „entwurf“.
+- Neu unter „Welches Mehl ergibt welches Brot?“: „jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt“ mit der Marke „entwurf“.
+- Neu unter „Was kann ich mit meinem Mehl backen?“: „auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen“. Die Marke „entwurf“ steht jetzt am Ende dieses Halbsatzes statt unter der Überschrift.
+- Nur für Screenreader, neu: „Foto von Saatenbrot ansehen“, „Foto von Focaccia ansehen“, „Foto von Ciabatta ansehen“ (Auge) und „Foto: Saatenbrot“, „Foto: Focaccia“, „Foto: Ciabatta“ (Bild über der Seite). Das ist dasselbe Muster wie bei den Varianten.
+
+### Annahmen
+
+- Das Vorschaubild hängt unter der Überschrift, wie bei den Varianten unter den Namen. Focaccia und Ciabatta stehen in der letzten Reihe. Dort ragt das Bild am Laptop unten über den Rand des Blatts hinaus (siehe `nachher-1512-finder-hover-focaccia.png`).
+- Eine Zeile trägt höchstens eine Marke „entwurf“, auch wenn Überschrift und Halbsatz beide Entwürfe sind.
+- `docs/TEXTE.md` ist nicht neu erzeugt. Dort steht Teil 1 noch als „Mehle“, und die Halbsätze fehlen.
+
+### Prüfungen
+
+Alles in der eigenen Kopie (`$TMPDIR/mehl-y`), Stand HEAD `286ca30` plus diese Änderungen.
+
+- `npm run build`: läuft durch, 150 PDFs, keine Warnung.
+- `npm run check`: 0 Fehler, 0 Warnungen, 0 Hinweise im Quelltext.
+- `npx prettier --check .`: sauber.
+- `npm run test:content`: die vier erwarteten Negativtests bestehen.
+- Playwright, ganze Suite: 4018 bestanden, 1188 übersprungen, 8 fehlgeschlagen. Keiner der acht gehört zum Mehl. Sieben stehen in `tests/round5.spec.ts`: Meine Kopie hatte dort schon die noch nicht eingecheckten Prüfungen der Rezept-Arbeit (Vorauswahl, Zucker beim Toast), aber nicht deren Quelltext. Mit dem eingecheckten Stand plus meinen zwei Zeilen besteht `round5` ganz (338 bestanden). Der achte ist die Zeitmessung des Zeitplans (`tests/schedule.spec.ts`, laptop), sie besteht beim zweiten Lauf.
+- Neu in `tests/home.spec.ts`: Vorschaubild an der Überschrift von Saatenbrot, Focaccia und Ciabatta (Maus und Tastatur, Link bleibt, „foto folgt“, das Bild hängt unter der Überschrift), das Auge an der Überschrift am Handy (44 px, in der Spalte der anderen Augen, öffnet und schließt, Fokus kehrt zurück), der Halbsatz zugeklappt und aufgeklappt bei 1512, 1280 und 390 (Farben, Schriftgröße, nichts verschiebt sich, Kontrast), die Augen am Tablet.
+- Angepasst: `tests/home.spec.ts` (15 statt 12 Fotos und Augen), `tests/round5.spec.ts` und `tests/faq-accordion.spec.ts` (Überschrift „Meine Mehle“).
+- Vergleichsbilder: keines erneuert, keines hat sich geändert.
+
+### Offen für Valentin
+
+- Welche Überschriften sollen Teil 2 und Teil 3 bekommen (siehe Vorschläge)?
+- Passen die drei Halbsätze, oder willst du sie selbst schreiben?
+- Der Halbsatz unter „Meine Mehle“ sagt fast dasselbe wie der erste Satz im aufgeklappten Teil („Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g.“). Soll einer der beiden anders lauten oder wegfallen?
+- Vorschaubild bei Focaccia und Ciabatta: Darf es unten über das Blatt hinausragen, oder soll es in der letzten Reihe über der Überschrift erscheinen?

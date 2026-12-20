@@ -65,7 +65,7 @@ test.describe('home lessons', () => {
     await expect(item.locator('details')).not.toHaveAttribute('open', '');
     await expect(item.locator('[data-flour-cards]')).toBeHidden();
     await item.locator('summary').click();
-    await expect(item.locator('h2')).toHaveText('Mehle');
+    await expect(item.locator('h2')).toHaveText('Meine Mehle');
     await expect(item.locator('.flour-sheet__intro')).toContainText('pro 100 g');
     // Round 8, block 54: one line of small print instead of three rules.
     await expect(item.locator('.flour-sheet__fine-print')).toHaveCount(1);

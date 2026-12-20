@@ -29,7 +29,7 @@
  * bags are a plain drawing (their checkboxes are disabled and mark nothing).
  * Motion is colour, opacity and transform only; nothing changes size (CLS 0).
  *
- * TODO(valentin): drafts are the working title, the legend "ich habe zu
+ * TODO(valentin): drafts are the working title, its half sentence, the legend "ich habe zu
  * hause" and the hidden texts for screen readers ("fehlt: …", "kann ich
  * backen: … von …"); further drafts are listed in BreadList.astro.
  */
@@ -54,6 +54,7 @@ const PRESELECTED_FLOUR: PantryFlourId = 'hell';
 <HomeFoldSection
   id={SECTION_ID}
   title="Was kann ich mit meinem Mehl backen?"
+  sub="auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen"
   section="flour-pantry"
   draft
 >

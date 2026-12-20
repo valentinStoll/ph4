@@ -331,11 +331,21 @@ test.describe('what can I bake with my flour', () => {
     // List A: a square before every variant, none at a bread with one recipe.
     await expect(page.locator(`${SECTION} .bread__variant .bread__sign`)).toHaveCount(12);
     await expect(page.locator(`${SECTION} .bread__single .bread__sign`)).toHaveCount(0);
-    // The photo stands at the variant names only: no title has one, no title has an eye.
-    await expect(page.locator(`${SECTION} .bread__popup`)).toHaveCount(12);
-    await expect(page.locator(`${SECTION} .bread__title .bread__popup`)).toHaveCount(0);
-    await expect(page.locator(`${SECTION} [data-photo-eye]`)).toHaveCount(12);
-    await expect(page.locator(`${SECTION} .bread__head [data-photo-eye]`)).toHaveCount(0);
+    // The photo stands at the variant names; a bread with one recipe (Saatenbrot,
+    // Focaccia, Ciabatta) has it at its title instead, and no row for it.
+    await expect(page.locator(`${SECTION} .bread__popup`)).toHaveCount(15);
+    await expect(page.locator(`${SECTION} [data-photo-eye]`)).toHaveCount(15);
+    const photoTitles = (selector: string) =>
+      page
+        .locator(`${SECTION} [data-bread]`, { has: page.locator(selector) })
+        .locator('.bread__code')
+        .allTextContents();
+    expect(await photoTitles('.bread__title .bread__popup')).toEqual(['BR-04', 'BR-06', 'BR-07']);
+    expect(await photoTitles('.bread__head [data-photo-eye]')).toEqual(['BR-04', 'BR-06', 'BR-07']);
+    for (const code of ['BR-04', 'BR-06', 'BR-07'])
+      await expect(
+        page.locator(`${SECTION} [data-bread]`, { hasText: code }).locator('.bread__variants'),
+      ).toHaveCount(0);
     // Titles and names in sizes of the type scale (display 24px; text 17px, 16px on the phone).
     await expect(page.locator(`${SECTION} .bread__title`).first()).toHaveCSS('font-size', '24px');
     await expect(page.locator(`${SECTION} .bread__variant`).first()).toHaveCSS(
@@ -486,6 +496,49 @@ test.describe('what can I bake with my flour', () => {
     );
     await expect(page.locator(`${SECTION} .bread__eye`).first()).toBeHidden();
 
+    // A bread with one recipe: the photo appears at its title (Valentin,
+    // 2026-12-20), which stays the plain link to the recipe. None of the three
+    // has a photo yet: "foto folgt".
+    for (const [code, title] of [
+      ['BR-04', 'Saatenbrot'],
+      ['BR-06', 'Focaccia'],
+      ['BR-07', 'Ciabatta'],
+    ]) {
+      const bread = page.locator(`${SECTION} [data-bread]`, { hasText: code });
+      const titleLink = bread.locator('.bread__title a');
+      const titlePopup = bread.locator('.bread__title .bread__popup');
+      await expect(titleLink).toHaveText(title);
+      expect((await titleLink.getAttribute('href'))!.replace(PAGE, '/')).toMatch(
+        /^\/rezepte\/br-0\d-[a-z-]+\/$/,
+      );
+      await expect(titlePopup).toBeHidden();
+      await titleLink.hover();
+      await expect(titlePopup).toHaveCSS('opacity', '1');
+      await expect(titlePopup).toBeVisible();
+      await expect(titlePopup).toContainText('foto folgt');
+      await expect(titlePopup.locator('img')).toHaveCount(0);
+      // The frame hangs under the title and covers neither it nor the drawing.
+      const frame = (await titlePopup.boundingBox())!;
+      const link = (await titleLink.boundingBox())!;
+      expect(frame.y).toBeGreaterThanOrEqual(link.y + link.height);
+      expect(frame.width).toBe(232);
+      await page.mouse.move(0, 0);
+      await expect(titlePopup).toBeHidden();
+    }
+    // The title of a bread with variants shows nothing.
+    await page.locator(`${SECTION} .bread__title a`, { hasText: 'Weizenbrot' }).hover();
+    await expect(page.locator(`${SECTION} .bread__popup:visible`)).toHaveCount(0);
+    // By keyboard the title shows its photo too.
+    const focacciaLink = page.locator(`${SECTION} .bread__title a`, { hasText: 'Focaccia' });
+    await page.mouse.move(0, 0);
+    await focacciaLink.focus();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Shift+Tab');
+    await expect(focacciaLink).toBeFocused();
+    await expect(
+      page.locator(`${SECTION} [data-bread]`, { hasText: 'BR-06' }).locator('.bread__popup'),
+    ).toHaveCSS('opacity', '1');
+
     // By keyboard: the name shows its photo and the focus corners.
     await page.mouse.move(0, 0);
     const landLink = variant(page, 'Landbrot').getByRole('link');
@@ -527,15 +580,49 @@ test.describe('what can I bake with my flour', () => {
     await expect(dialog).toBeHidden();
     await expect(eye).toBeFocused();
 
-    // Without a photo: "foto folgt"; a bread with one recipe has no eye (no variant name).
+    // Without a photo: "foto folgt".
     await variant(page, 'Pain de Campagne').locator('.bread__eye').click();
     await expect(dialog.locator('[data-photo-overlay-img]')).toBeHidden();
     await expect(dialog.locator('[data-photo-overlay-placeholder]')).toContainText('foto folgt');
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
-    await expect(
-      page.locator(`${SECTION} [data-bread]`, { hasText: 'BR-06' }).locator('.bread__eye'),
-    ).toHaveCount(0);
+
+    // A bread with one recipe has its eye at the title (Valentin, 2026-12-20):
+    // 44px to tap, in the column of the other eyes, clear of the title link.
+    const eyeColumn = box.x;
+    for (const [code, title] of [
+      ['BR-04', 'Saatenbrot'],
+      ['BR-06', 'Focaccia'],
+      ['BR-07', 'Ciabatta'],
+    ]) {
+      const bread = page.locator(`${SECTION} [data-bread]`, { hasText: code });
+      const titleEye = bread.locator('.bread__head .bread__eye');
+      await expect(titleEye).toHaveCount(1);
+      await expect(titleEye).toBeVisible();
+      await expect(titleEye).toHaveAccessibleName(`Foto von ${title} ansehen`);
+      const eyeBox = (await titleEye.boundingBox())!;
+      expect(eyeBox.width).toBeGreaterThanOrEqual(44);
+      expect(eyeBox.height).toBeGreaterThanOrEqual(44);
+      expect(eyeBox.x).toBeCloseTo(eyeColumn, 0);
+      const link = (await bread.locator('.bread__title a').boundingBox())!;
+      expect(link.x + link.width).toBeLessThanOrEqual(eyeBox.x);
+      // Centred on the title's line.
+      expect(eyeBox.y + eyeBox.height / 2).toBeCloseTo(link.y + link.height / 2, 0);
+      await titleEye.click();
+      await expect(dialog).toBeVisible();
+      await expect(dialog).toHaveAttribute('aria-label', `Foto: ${title}`);
+      await expect(dialog.locator('[data-photo-overlay-img]')).toBeHidden();
+      await expect(dialog.locator('[data-photo-overlay-placeholder]')).toContainText('foto folgt');
+      await dialog.getByRole('button', { name: 'Schließen' }).click();
+      await expect(dialog).toBeHidden();
+      await expect(titleEye).toBeFocused();
+    }
+    // The title is still the link to the recipe.
+    await page
+      .locator(`${SECTION} [data-bread]`, { hasText: 'BR-06' })
+      .locator('.bread__title a')
+      .click();
+    await page.waitForURL((url) => url.pathname.endsWith('/rezepte/br-06-focaccia/'));
     expect(errors).toEqual([]);
   });
 
@@ -600,6 +687,159 @@ test.describe('what can I bake with my flour', () => {
       expect(errors).toEqual([]);
     });
   }
+});
+
+// Valentin, 2026-12-20: "Teil 1 heißt 'Meine Mehle'. […] Der Halbsatz soll
+// auch zugeklappt sichtbar sein."
+test.describe('"Alles zum Mehl": headings and half sentences', () => {
+  const PARTS = [
+    ['#mehle', 'Meine Mehle', 'die Mehle, die ich gerade benutze, mit Mühle und Eiweiß'],
+    [
+      '#mehl-uebersicht',
+      'Welches Mehl ergibt welches Brot?',
+      'jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt',
+    ],
+    [
+      '#mehl-vorrat',
+      'Was kann ich mit meinem Mehl backen?',
+      'auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen',
+    ],
+  ] as const;
+
+  for (const width of [1512, 1280, 390]) {
+    test(`the half sentence shows closed and open, nothing moves (${width} wide)`, async ({
+      page,
+    }, testInfo) => {
+      const phone = testInfo.project.name.startsWith('mobile');
+      test.skip(phone !== width < 768, 'each width in its own project');
+      await page.setViewportSize({ width, height: phone ? 844 : 900 });
+      await page.goto(PAGE);
+      await page.evaluate(() => document.fonts.ready);
+      const colors = await page.evaluate(() => {
+        // Inside the sheet: `--sheet` is set there. One probe per colour.
+        const read = (value: string) => {
+          const probe = document.createElement('span');
+          probe.style.cssText = `color: ${value}; transition: none`;
+          document.querySelector('.home-flour .home-fold')!.append(probe);
+          const color = getComputedStyle(probe).color;
+          probe.remove();
+          return color;
+        };
+        return { ink: read('var(--ink)'), sheet: read('var(--sheet)') };
+      });
+      /** Page coordinates of everything in a row. */
+      const rowBoxes = (part: string) =>
+        page
+          .locator(
+            `${part} summary, ${part} summary h2, ${part} [data-fold-sub], ${part} .home-fold__plus`,
+          )
+          .evaluateAll((all) =>
+            all.map((element) => {
+              const { left, top, width, height } = element.getBoundingClientRect();
+              // The "+" turns by 45° when open: its centre stays, its box grows.
+              const turns = element.classList.contains('home-fold__plus');
+              const box = turns
+                ? [left + width / 2 + window.scrollX, top + height / 2 + window.scrollY]
+                : [left + window.scrollX, top + window.scrollY, width, height];
+              return box.map((value) => Math.round(value * 10) / 10);
+            }),
+          );
+
+      for (const [part, title, sub] of PARTS) {
+        const summary = page.locator(`${part} summary`);
+        const line = summary.locator('[data-fold-sub]');
+        await expect(summary.locator('h2')).toHaveText(title);
+        // Closed: the half sentence stands under the heading, ink on the sheet.
+        await expect(page.locator(`${part} .home-fold__body`)).toBeHidden();
+        await expect(line).toBeVisible();
+        await expect(line).toContainText(sub);
+        // A working text: one "entwurf" mark per row, at the end of the half sentence.
+        await expect(summary.locator('.draft-tag')).toHaveCount(1);
+        await expect(line.locator('.draft-tag')).toHaveText('entwurf');
+        await expect(line).toHaveCSS('color', colors.ink);
+        await expect(line).toHaveCSS('font-size', phone ? '16px' : '20px');
+        await expect(summary).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        const heading = (await summary.locator('h2').boundingBox())!;
+        const lineBox = (await line.boundingBox())!;
+        expect(lineBox.y).toBeGreaterThanOrEqual(heading.y + heading.height);
+        expect(lineBox.x).toBeCloseTo(heading.x, 0);
+        const plus = (await summary.locator('.home-fold__plus').boundingBox())!;
+        expect(lineBox.x + lineBox.width).toBeLessThanOrEqual(plus.x);
+        const closed = await rowBoxes(part);
+
+        // Open: the same row as a bar of ink, the half sentence in the sheet's tone.
+        await summary.click();
+        await expect(page.locator(`${part} .home-fold__body`)).toBeVisible();
+        await expect(line).toBeVisible();
+        await expect(summary).toHaveCSS('background-color', colors.ink);
+        await expect(line).toHaveCSS('color', colors.sheet);
+        await settleAnimations(page);
+        expect(await rowBoxes(part)).toEqual(closed);
+
+        // Closed again: as before.
+        await summary.click();
+        await expect(page.locator(`${part} .home-fold__body`)).toBeHidden();
+        await expect(summary).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        await expect(line).toHaveCSS('color', colors.ink);
+        await settleAnimations(page);
+        expect(await rowBoxes(part)).toEqual(closed);
+      }
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        ),
+      ).toBe(0);
+      // The half sentences stay AA, closed and with every part open.
+      for (const [part] of PARTS) await page.locator(`${part} summary`).click();
+      const results = await new AxeBuilder({ page }).include('.home-flour').analyze();
+      expect(results.violations).toEqual([]);
+    });
+  }
+});
+
+// A touch device with the wide list: the eyes were stacked in the corner of
+// their bread (the phone layout alone placed them at their names).
+test.describe('what can I bake with my flour, on a touch tablet', () => {
+  test.use({ viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true });
+
+  test('every eye stands at its own name, 44px to tap, none over another', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'one project is enough');
+    await page.goto(PAGE);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#mehl-vorrat summary').click();
+    const eyes = page.locator('#mehl-vorrat .bread__eye');
+    await expect(eyes).toHaveCount(15);
+    const places = await eyes.evaluateAll((all) =>
+      all.map((eye) => {
+        const name = eye.closest('.bread__variant, .bread__head')!.querySelector('a')!;
+        const box = eye.getBoundingClientRect();
+        const link = name.getBoundingClientRect();
+        return {
+          box: [box.left, box.top, box.width, box.height],
+          // Centre of the eye against the centre of its name (the title line of a head).
+          offCentre: Math.abs(box.top + box.height / 2 - (link.top + link.height / 2)),
+        };
+      }),
+    );
+    for (const { box, offCentre } of places) {
+      expect(box[2]).toBeGreaterThanOrEqual(44);
+      expect(box[3]).toBeGreaterThanOrEqual(44);
+      expect(offCentre).toBeLessThanOrEqual(1);
+    }
+    for (const [index, { box: a }] of places.entries())
+      for (const { box: b } of places.slice(index + 1)) {
+        const apart =
+          a[0] + a[2] <= b[0] || b[0] + b[2] <= a[0] || a[1] + a[3] <= b[1] || b[1] + b[3] <= a[1];
+        expect(apart).toBe(true);
+      }
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      ),
+    ).toBe(0);
+  });
 });
 
 test.describe('what can I bake with my flour, without JavaScript', () => {

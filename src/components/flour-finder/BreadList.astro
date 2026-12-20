@@ -18,9 +18,15 @@
  * Die Brottitel ('Weizenbrot', 'Vollkornbrot' …) sind einfach ein Link zur
  * normalen Rezeptseite. Ein Klick auf einen Variantennamen führt zur
  * Rezeptseite mit genau dieser Variante ausgewählt."): the title of a bread
- * is the plain link to its recipe, without a photo and without an eye, also
- * for a bread with one recipe. A variant name always carries its variant in
- * the link (`?variante=…`, src/lib/flourFinderRows.ts).
+ * with variants is the plain link to its recipe, without a photo and without
+ * an eye. A variant name always carries its variant in the link
+ * (`?variante=…`, src/lib/flourFinderRows.ts).
+ *
+ * A bread with one recipe (Valentin, 2026-12-20: "Saatenbrot, Focaccia,
+ * Ciabatta: keine Fotozeile, sondern das Vorschaubild beim Hover über die
+ * Überschrift."): it has no variant names and gets no row for a photo. Its
+ * title, still the plain link to the recipe, shows the same framed photo on
+ * hover and on keyboard focus; on a touch device the eye stands at the title.
  *
  * Sizes (same word: "Insgesamt etwas kleiner darstellen. Auf dem Handy darf
  * alles kleiner wirken. […] Schriftgrößen außerhalb der Skala
@@ -195,11 +201,13 @@ const breads = await Promise.all(
                 >
                   <a href={bread.href}>{bread.title}</a>
                   <span class="visually-hidden" data-status />
+                  {popup(bread.single.photo)}
                 </span>
               ) : (
                 <a href={bread.href}>{bread.title}</a>
               )}
             </h3>
+            {bread.single && eye(bread.single.photo, bread.title)}
           </div>
           {!bread.single && (
             <ul class="bread__variants">
@@ -499,6 +507,19 @@ const breads = await Promise.all(
   }
 
   @media (hover: none) and (pointer: coarse) {
+    /* Each eye belongs to its own name: the variant, or the head of a bread
+     * with one recipe. */
+    .bread__variant,
+    .bread__head {
+      position: relative;
+    }
+
+    /* At a title: centred on the title's line, which ends the head. */
+    .bread__head > .bread__eye:not([hidden]) {
+      top: auto;
+      bottom: calc((var(--title-size) - 44px) / 2);
+    }
+
     .bread__eye:not([hidden]) {
       position: absolute;
       top: 0;
@@ -512,6 +533,20 @@ const breads = await Promise.all(
       background: none;
       color: var(--ink);
       cursor: pointer;
+    }
+  }
+
+  /* A touch device with the wide list (tablet): every name is a row 44px
+   * tall, its eye centred on it, so no two eyes share a place to tap. */
+  @media (hover: none) and (pointer: coarse) and (min-width: 768px) and (min-height: 501px) {
+    .bread__variant {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .bread__variant > .bread__eye:not([hidden]) {
+      top: calc(50% - 22px);
     }
   }
 

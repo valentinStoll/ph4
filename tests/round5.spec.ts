@@ -817,7 +817,7 @@ test.describe('22. flours as own section', () => {
     expect(sections.indexOf('flour-overview')).toBe(sections.indexOf('lessons') - 2);
     expect(sections.indexOf('flour-pantry')).toBe(sections.indexOf('lessons') - 1);
     const flours = page.locator('[data-home-section="flours"]');
-    await expect(flours.locator('h2')).toHaveText('Mehle');
+    await expect(flours.locator('h2')).toHaveText('Meine Mehle');
     await expect(page.locator('.home-lessons .flour-sheet')).toHaveCount(0);
     await expect(
       page.locator('.home-lessons__item', { hasText: 'Welche Mehle verwende ich?' }),
@@ -892,7 +892,7 @@ test.describe('34. flour overview and flours as folding sections', () => {
     await open(page, '');
     for (const [section, title] of [
       ['flour-overview', 'Welches Mehl ergibt welches Brot?'],
-      ['flours', 'Mehle'],
+      ['flours', 'Meine Mehle'],
     ]) {
       const root = page.locator(`[data-home-section="${section}"]`);
       await expect(root.locator('summary h2')).toHaveText(title);
