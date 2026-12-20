@@ -25,6 +25,10 @@ Waves (files do not overlap within a wave):
 
 Note for the aesthetics round (Valentin, 2026-12-20): the stipple loaf and the ASCII jar stay untouched for now. In the aesthetics round Valentin wants proposals for how they could look nicer.
 
+Note for the aesthetics round (Valentin, 2026-12-20): incoming/aesthetik-inspiration.md is an inspiration document for the aesthetics round. It is inspiration, not a requirement. Nothing is done with it now.
+
+The moodboard approach is ours, in the aesthetics round itself: first collect ideas and aesthetics, then build on them.
+
 ## Valentin's answers on part 2 (Antworten, 2026-12-19, branch design/ideen) — DONE
 
 Report: REPORT.md, section "17. Antworten zu Teil 2". Shots: `.shots/antworten/` (before/after). Commits: 1+2 `810aa84` · 3 `d1cb7aa` · 5 `2ec822d`. Answer 4 needs no change.
