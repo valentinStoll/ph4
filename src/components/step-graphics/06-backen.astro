@@ -12,8 +12,9 @@
  * Without `recipe` the drawing shows BR-01 and says so in a mono line.
  *
  * Shape and scale of the pot follow the equipment drawings (EquipmentFigure
- * "pot": cast iron, ø 22 cm, 11 cm high, 4 units per cm, here at 1.5px per
- * unit, never fluid). Cast iron in section is a solid ink wall; dough is the dot
+ * "pot": cast iron, ø 22 cm, 4 units per cm, here at 1.5px per unit, never
+ * fluid); its section is shared with drawing 05 (shared-pot.ts). Cast iron in
+ * section is solid ink; dough is the dot
  * raster "Teig" (<DrawingPatterns /> once on the page). No brown, no blue.
  *
  * Static, no script. The SVGs are aria-hidden: temperature, time and lid are
@@ -22,6 +23,7 @@
 import { getCollection } from 'astro:content';
 import '../../styles/drawing.css';
 import DraftTag from '../DraftTag.astro';
+import { LOAF_IN_POT, POT, POT_SCALE } from './shared-pot';
 
 interface Props {
   /** Recipe code, e.g. "BR-02". Default: BR-01. */
@@ -66,35 +68,27 @@ const phases = [
  * Rendered px per unit of the drawing: the pot is 132px wide, the size of the
  * vessels in drawings 01, 02 and 07 (EquipmentFigure draws at 1.25).
  */
-const SCALE = 1.5;
-/** Both frames are 164px wide, as in drawing 07, and show y 42 to 100; the pots stand on y = 96. */
-const FRAME = { left: 70 - 82 / SCALE, top: 42, width: 164 / SCALE, height: 58 };
+const SCALE = POT_SCALE;
+/** Both frames are 164px wide, as in drawing 07, and show y 26 to 100; the pots stand on y = 96. */
+const FRAME = { left: 70 - 82 / SCALE, top: 26, width: 164 / SCALE, height: 74 };
 /** Base line under the pots, on the pixel grid. */
 const BASE_LINE = `M${FRAME.left} 97.667H${FRAME.left + FRAME.width}`;
 
-/** The cast-iron pot in section (outline of EquipmentFigure "pot"), open at the top. */
-const POT = {
-  wall: 'M26 66V90Q26 96 32 96H108Q114 96 114 90V66',
-  handles: 'M26 72H16V78H26M114 72H124V78H114',
-  lid: 'M24 66Q70 38 116 66Z',
-  knob: 'M64 52V46H76V52',
-};
-
-/** The loaf as it goes in: 20 cm wide, seam down, the slanted cut 1 cm deep. */
+/** The loaf as it goes in: 20 cm wide, seam down, the slanted cut 1 cm deep (shared-pot.ts). */
 const LOAF_IN = {
-  outline:
-    'M38 94.5C31 94.5 29.5 89 30.5 84C33 73.3 50 69 70 69C90 69 107 73.3 109.5 84C110.5 89 109 94.5 102 94.5Z',
-  cut: 'M53.1 70.3L55.9 73.1',
+  outline: LOAF_IN_POT.outline,
+  cut: `M${LOAF_IN_POT.cut.from[0]} ${LOAF_IN_POT.cut.from[1]}L${LOAF_IN_POT.cut.to[0]} ${LOAF_IN_POT.cut.to[1]}`,
 };
 
 /**
- * The loaf after the oven spring: higher (10 cm), and the cut has opened.
+ * The loaf after the oven spring: higher (10 cm), and the cut has opened. It
+ * stays below the rim of the pot (Valentin, 2026-12-20).
  * The flap above the cut has lifted to an edge (the ear), the dough from
  * under it has come out to its left.
  */
 const LOAF_RISEN = {
   outline:
-    'M38 94.5C31 94.5 28.6 88 29.6 80C31 69.5 36 63.8 42 62.4C45.6 61.6 50 62.4 54 65C53.4 61.4 51.6 57.6 48.6 54.4C55 54.8 62 54.2 70 54.2C91 54.2 108.4 64.5 110.4 80C111.4 88 109 94.5 102 94.5Z',
+    'M38 92.5C31 92.5 28.6 87 29.6 80C31 69.5 36 63.8 42 62.4C45.6 61.6 50 62.4 54 65C53.4 61.4 51.6 57.6 48.6 54.4C55 54.8 62 54.2 70 54.2C91 54.2 108.4 64.5 110.4 80C111.4 87 109 92.5 102 92.5Z',
   // Where the old surface ends on the left of the opened cut.
   rim: 'M42 62.4C41.4 63.6 41.6 64.8 42.6 65.8',
 };
@@ -137,8 +131,9 @@ const LOAF_RISEN = {
               <path class="drawing__hidden" d={LOAF_IN.outline} />
             </>
           )}
-          <path class="step-graphic-06__iron" d={POT.wall} />
-          <path class="drawing__edge" d={POT.handles} />
+          <path class="step-graphic-06__iron" d={POT.body} />
+          <path class="drawing__edge" d={POT.handleArms} />
+          <path class="step-graphic-06__iron" d={POT.handleBars} />
           {phase.lid && (
             <>
               <path class="step-graphic-06__iron" d={POT.lid} />
@@ -194,10 +189,10 @@ const LOAF_RISEN = {
     max-width: none;
   }
 
-  /* Cast iron in section: a solid ink wall (own line type of this drawing). */
+  /* Cast iron in section: solid ink (own line type of drawings 05 and 06). */
   .step-graphic-06__iron {
-    stroke-width: 3px;
-    stroke-linejoin: round;
+    fill: var(--ink);
+    stroke: none;
   }
 
   .step-graphic-06__time {
