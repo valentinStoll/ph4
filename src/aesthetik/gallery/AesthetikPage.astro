@@ -1,0 +1,385 @@
+---
+/**
+ * Aesthetics gallery /aesthetik/ (aesthetics round). The route exists only in
+ * `astro dev` and in the aesthetics build (injected by
+ * scripts/aesthetik-integration.mjs), never in the normal build. On top the
+ * direction in three sentences (src/aesthetik/direction.ts), then the three
+ * colour themes, then every registered proposal: title, one sentence, per
+ * version the videos of the check (laptop 1512 and phone 390) and a link that
+ * switches the version on.
+ *
+ * Videos: `.shots/aesthetik/28-check/videos/`, named
+ * `<number><version>-<1512|390>.webm` (e.g. `22a-1512.webm`) for a proposal
+ * and `thema-<n>-<1512|390>.webm` for a theme, served under
+ * /aesthetik-videos/. A missing video leaves an empty slot. Texts on this
+ * page are working texts of the round, not Valentin's.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { COLOUR_THEMES, STYLE_PROPOSALS } from '../../lib/aesthetik';
+import { withBase } from '../../lib/url';
+import { VIDEO_ROUTE, listVideos } from '../../../scripts/aesthetik-integration.mjs';
+import { DIRECTION } from '../direction';
+
+const WIDTHS = [1512, 390] as const;
+
+const videos = new Set(listVideos());
+const videoUrl = (name: string) => withBase(`/${VIDEO_ROUTE}/${name}`);
+
+/** Site link with one switch: `/#rezepte` and `stil=22b` become `/?stil=22b#rezepte`. */
+function tryHref(path: string, query: string) {
+  const [pathname, hash] = path.split('#');
+  return `${withBase(pathname)}?${query}${hash ? `#${hash}` : ''}`;
+}
+
+/** Video slots of one entry, one per width. */
+const slots = (stem: string, label: string) =>
+  WIDTHS.map((width) => {
+    const name = `${stem}-${width}.webm`;
+    return {
+      width,
+      name,
+      url: videos.has(name) ? videoUrl(name) : null,
+      label: `${label}, ${width} px`,
+    };
+  });
+---
+
+<BaseLayout title="Ästhetik" description="Varianten der Ästhetik-Runde, nur zur Ansicht." noindex>
+  <div class="page aesthetik-gallery">
+    <header class="aesthetik-gallery__head">
+      <p class="t-mono aesthetik-gallery__kicker">ästhetik-runde, varianten</p>
+      <h1 class="aesthetik-gallery__title">Ästhetik</h1>
+      <div class="aesthetik-gallery__direction">
+        {DIRECTION.map((sentence) => (
+          <p>{sentence}</p>
+        ))}
+      </div>
+    </header>
+
+    <section class="aesthetik-gallery__section" aria-labelledby="aesthetik-themen">
+      <h2 class="aesthetik-gallery__section-title" id="aesthetik-themen">
+        Farbthemen
+      </h2>
+      <ol class="aesthetik-gallery__list">
+        {COLOUR_THEMES.map((theme) => (
+          <li class="aesthetik-gallery__entry" data-theme={theme.id}>
+            <div class="aesthetik-gallery__entry-head">
+              <span class="aesthetik-gallery__code">?thema={theme.id}</span>
+              <h3 class="aesthetik-gallery__entry-title">{theme.title}</h3>
+              <p class="aesthetik-gallery__summary">{theme.summary}</p>
+            </div>
+            <div class="aesthetik-gallery__version" data-version={`thema-${theme.id}`}>
+              <div class="aesthetik-gallery__videos">
+                {slots(`thema-${theme.id}`, theme.title).map((slot) => (
+                  <figure
+                    class:list={[
+                      'aesthetik-gallery__video',
+                      `aesthetik-gallery__video--${slot.width}`,
+                      !slot.url && 'aesthetik-gallery__video--empty',
+                    ]}
+                  >
+                    {slot.url ? (
+                      <video
+                        src={slot.url}
+                        controls
+                        muted
+                        loop
+                        playsinline
+                        preload="metadata"
+                        aria-label={slot.label}
+                      />
+                    ) : (
+                      <span class="aesthetik-gallery__video-slot">video folgt</span>
+                    )}
+                    <figcaption class="t-mono">{slot.width} px</figcaption>
+                  </figure>
+                ))}
+              </div>
+              {theme.built ? (
+                <a
+                  class="aesthetik-gallery__try"
+                  href={tryHref('/', `thema=${theme.id}`)}
+                  data-astro-reload
+                >
+                  ausprobieren: ?thema={theme.id}
+                </a>
+              ) : (
+                <span class="aesthetik-gallery__try aesthetik-gallery__try--open">
+                  noch nicht gebaut
+                </span>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="aesthetik-gallery__section" aria-labelledby="aesthetik-vorschlaege">
+      <h2 class="aesthetik-gallery__section-title" id="aesthetik-vorschlaege">
+        Vorschläge
+      </h2>
+      {STYLE_PROPOSALS.length === 0 && (
+        <p class="aesthetik-gallery__empty t-mono">noch keine vorschläge angemeldet</p>
+      )}
+      <ol class="aesthetik-gallery__list">
+        {STYLE_PROPOSALS.map((proposal) => (
+          <li
+            class="aesthetik-gallery__entry"
+            id={`stil-${proposal.number}`}
+            data-proposal={proposal.number}
+          >
+            <div class="aesthetik-gallery__entry-head">
+              <span class="aesthetik-gallery__code">{proposal.number}</span>
+              <h3 class="aesthetik-gallery__entry-title">{proposal.title}</h3>
+              <p class="aesthetik-gallery__summary">{proposal.summary}</p>
+            </div>
+            <ul class="aesthetik-gallery__versions">
+              {proposal.versions.map((version) => (
+                <li
+                  class="aesthetik-gallery__version"
+                  data-version={`${proposal.number}${version.id}`}
+                >
+                  <p class="aesthetik-gallery__version-head">
+                    <span class="aesthetik-gallery__version-id">{version.id}</span>
+                    <span class="aesthetik-gallery__version-label">{version.label}</span>
+                  </p>
+                  <div class="aesthetik-gallery__videos">
+                    {slots(
+                      `${proposal.number}${version.id}`,
+                      `${proposal.number} Fassung ${version.id}`,
+                    ).map((slot) => (
+                      <figure
+                        class:list={[
+                          'aesthetik-gallery__video',
+                          `aesthetik-gallery__video--${slot.width}`,
+                          !slot.url && 'aesthetik-gallery__video--empty',
+                        ]}
+                      >
+                        {slot.url ? (
+                          <video
+                            src={slot.url}
+                            controls
+                            muted
+                            loop
+                            playsinline
+                            preload="metadata"
+                            aria-label={slot.label}
+                          />
+                        ) : (
+                          <span class="aesthetik-gallery__video-slot">video folgt</span>
+                        )}
+                        <figcaption class="t-mono">{slot.width} px</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                  {version.built ? (
+                    <a
+                      class="aesthetik-gallery__try"
+                      href={tryHref(proposal.tryPath, `stil=${proposal.number}${version.id}`)}
+                      data-astro-reload
+                    >
+                      ausprobieren: ?stil={proposal.number}
+                      {version.id}
+                    </a>
+                  ) : (
+                    <span class="aesthetik-gallery__try aesthetik-gallery__try--open">
+                      noch nicht gebaut
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .aesthetik-gallery {
+    padding-block: var(--space-m) var(--page-end-gap);
+  }
+
+  .aesthetik-gallery__kicker {
+    text-transform: lowercase;
+  }
+
+  .aesthetik-gallery__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--hero-title-size);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .aesthetik-gallery__direction {
+    max-width: 60ch;
+    margin-top: var(--space-m);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-body);
+  }
+
+  .aesthetik-gallery__direction p + p {
+    margin-top: 0.7em;
+  }
+
+  .aesthetik-gallery__section {
+    margin-top: var(--space-xl);
+  }
+
+  .aesthetik-gallery__section-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-xl);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .aesthetik-gallery__empty {
+    margin-top: var(--space-s);
+    text-transform: lowercase;
+  }
+
+  .aesthetik-gallery__list {
+    margin-top: var(--space-m);
+    list-style: none;
+  }
+
+  .aesthetik-gallery__entry {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--grid-gutter);
+    padding: var(--space-m) 0 var(--space-l);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .aesthetik-gallery__code {
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+  }
+
+  .aesthetik-gallery__entry-title {
+    margin-top: var(--space-2xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-l);
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .aesthetik-gallery__summary {
+    max-width: 44ch;
+    margin-top: var(--space-xs);
+    line-height: var(--lh-body);
+  }
+
+  .aesthetik-gallery__versions {
+    list-style: none;
+  }
+
+  .aesthetik-gallery__version {
+    padding-bottom: var(--space-m);
+  }
+
+  .aesthetik-gallery__version + .aesthetik-gallery__version {
+    padding-top: var(--space-s);
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .aesthetik-gallery__version-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+  }
+
+  .aesthetik-gallery__version-id {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-m);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .aesthetik-gallery__version-label {
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  .aesthetik-gallery__videos {
+    display: grid;
+    grid-template-columns: minmax(0, 1512fr) minmax(0, 390fr);
+    align-items: start;
+    gap: var(--space-s);
+    margin-top: var(--space-xs);
+  }
+
+  .aesthetik-gallery__video video,
+  .aesthetik-gallery__video-slot {
+    display: block;
+    width: 100%;
+    border: var(--rule) solid var(--ink);
+  }
+
+  .aesthetik-gallery__video--1512 video,
+  .aesthetik-gallery__video--1512 .aesthetik-gallery__video-slot {
+    aspect-ratio: 1512 / 860;
+  }
+
+  .aesthetik-gallery__video--390 video,
+  .aesthetik-gallery__video--390 .aesthetik-gallery__video-slot {
+    aspect-ratio: 390 / 844;
+  }
+
+  /* Empty slot: dashed means "later". */
+  .aesthetik-gallery__video-slot {
+    display: grid;
+    place-items: center;
+    border-style: dashed;
+    border-width: var(--rule-thin);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: lowercase;
+  }
+
+  .aesthetik-gallery__video figcaption {
+    margin-top: var(--space-2xs);
+    font-size: 10px;
+  }
+
+  .aesthetik-gallery__try {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-2xs);
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    color: var(--ink);
+  }
+
+  .aesthetik-gallery__try--open {
+    color: var(--muted);
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .aesthetik-gallery__section {
+      margin-top: var(--space-l);
+    }
+
+    .aesthetik-gallery__section-title {
+      font-size: var(--fs-display-l);
+    }
+
+    .aesthetik-gallery__entry {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-s);
+    }
+
+    .aesthetik-gallery__entry-title {
+      font-size: var(--fs-display-m);
+    }
+  }
+</style>

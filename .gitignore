@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-ideen/
+dist-aesthetik/
 .shots/
 .astro/
 content/rohmaterial-aus-chat.md

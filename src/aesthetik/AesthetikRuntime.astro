@@ -1,0 +1,155 @@
+---
+/**
+ * Variant switch at run time (aesthetics round; rendered by BaseLayout only
+ * when AESTHETIK_ENABLED). Inline in <head>, before first paint:
+ *
+ * - `?stil=22a,23b` chooses the proposals for this tab (the parameter always
+ *   names the whole set; `?stil=` or `?stil=aus` switches all off). Each
+ *   chosen proposal becomes `data-stil-<number>="<version>"` on <html>; the
+ *   list is also in `data-stil="22a,23b"`. Unknown numbers and versions that
+ *   are not built are ignored.
+ * - `?thema=1` to `?thema=3` sets `data-thema="1"` on <html>; `?thema=` or
+ *   `?thema=aus` removes it.
+ * - Both are kept in sessionStorage, so they survive page changes and
+ *   reloads. The page swap of the client router replaces the attributes of
+ *   <html>, so they are set again on `astro:after-swap` (before the new page
+ *   is painted).
+ * - `?aesthetik-panel=aus` hides the switch panel (for videos) with
+ *   `data-aesthetik-panel-hidden` on <html>, `=an` shows it again.
+ * - `window.ph4Aesthetik` (`styles()`, `theme()`, `setStyle(number, version |
+ *   null)`, `setTheme(id | null)`, `clear()`) is the API of the panel; every
+ *   change fires `ph4:aesthetik` on document.
+ */
+import { THEME_IDS, builtStyleVersions } from '../lib/aesthetik';
+
+const known = builtStyleVersions();
+const themes = THEME_IDS.map(String);
+---
+
+<script is:inline define:vars={{ known, themes }}>
+  (function () {
+    var STYLE_KEY = 'ph4-stil';
+    var THEME_KEY = 'ph4-thema';
+    var PANEL_KEY = 'ph4-aesthetik-panel';
+    var root = document.documentElement;
+    var memory = {};
+
+    function load(key) {
+      try {
+        return sessionStorage.getItem(key) || '';
+      } catch (error) {
+        return memory[key] || '';
+      }
+    }
+
+    function save(key, value) {
+      memory[key] = value;
+      try {
+        sessionStorage.setItem(key, value);
+      } catch (error) {
+        // Storage blocked: the choice lives until the next full page load.
+      }
+    }
+
+    function parseStyles(text) {
+      var chosen = {};
+      String(text || '')
+        .split(',')
+        .forEach(function (part) {
+          var match = /^0*(\d+)([a-d])$/.exec(part.trim().toLowerCase());
+          if (match && known[match[1]] && known[match[1]].indexOf(match[2]) !== -1) {
+            chosen[match[1]] = match[2];
+          }
+        });
+      return chosen;
+    }
+
+    function serialiseStyles(chosen) {
+      return Object.keys(chosen)
+        .sort(function (first, second) {
+          return first - second;
+        })
+        .map(function (number) {
+          return number + chosen[number];
+        })
+        .join(',');
+    }
+
+    function parseTheme(text) {
+      var value = String(text || '').trim();
+      return themes.indexOf(value) !== -1 ? value : '';
+    }
+
+    function apply() {
+      var chosen = parseStyles(load(STYLE_KEY));
+      Object.keys(known).forEach(function (number) {
+        if (chosen[number]) root.setAttribute('data-stil-' + number, chosen[number]);
+        else root.removeAttribute('data-stil-' + number);
+      });
+      var list = serialiseStyles(chosen);
+      if (list) root.setAttribute('data-stil', list);
+      else root.removeAttribute('data-stil');
+      var theme = parseTheme(load(THEME_KEY));
+      if (theme) root.setAttribute('data-thema', theme);
+      else root.removeAttribute('data-thema');
+      if (load(PANEL_KEY) === 'aus') root.setAttribute('data-aesthetik-panel-hidden', '');
+      else root.removeAttribute('data-aesthetik-panel-hidden');
+    }
+
+    /** Reads the URL parameters of the current page, then sets the attributes. */
+    function sync() {
+      var params = new URLSearchParams(location.search);
+      if (params.has('stil')) save(STYLE_KEY, serialiseStyles(parseStyles(params.get('stil'))));
+      if (params.has('thema')) save(THEME_KEY, parseTheme(params.get('thema')));
+      if (params.has('aesthetik-panel'))
+        save(PANEL_KEY, params.get('aesthetik-panel') === 'aus' ? 'aus' : '');
+      apply();
+    }
+
+    function announce() {
+      apply();
+      // The address names the current choice, so a reload or a copied link shows the same.
+      var url = new URL(location.href);
+      var list = load(STYLE_KEY);
+      var theme = load(THEME_KEY);
+      if (list) url.searchParams.set('stil', list);
+      else if (url.searchParams.has('stil')) url.searchParams.set('stil', '');
+      if (theme) url.searchParams.set('thema', theme);
+      else if (url.searchParams.has('thema')) url.searchParams.set('thema', '');
+      history.replaceState(history.state, '', url);
+      document.dispatchEvent(
+        new CustomEvent('ph4:aesthetik', {
+          detail: { styles: parseStyles(list), theme: theme || null },
+        }),
+      );
+    }
+
+    sync();
+    if (window.ph4Aesthetik) return;
+    window.ph4Aesthetik = {
+      styles: function () {
+        return parseStyles(load(STYLE_KEY));
+      },
+      theme: function () {
+        return parseTheme(load(THEME_KEY)) || null;
+      },
+      setStyle: function (number, version) {
+        var chosen = parseStyles(load(STYLE_KEY));
+        delete chosen[String(number)];
+        var next = parseStyles(serialiseStyles(chosen) + ',' + number + (version || ''));
+        save(STYLE_KEY, serialiseStyles(next));
+        announce();
+      },
+      setTheme: function (id) {
+        save(THEME_KEY, parseTheme(id == null ? '' : String(id)));
+        announce();
+      },
+      clear: function () {
+        save(STYLE_KEY, '');
+        save(THEME_KEY, '');
+        announce();
+      },
+    };
+    document.addEventListener('astro:after-swap', sync);
+  })();
+</script>

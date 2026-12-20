@@ -4,6 +4,7 @@
   "exclude": [
     "dist",
     "dist-ideen",
+    "dist-aesthetik",
     "node_modules",
     ".npm-cache",
     ".worktrees",

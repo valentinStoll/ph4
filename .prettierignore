@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-ideen/
+dist-aesthetik/
 .astro/
 .shots/
 .npm-cache/

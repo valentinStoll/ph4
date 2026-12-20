@@ -15,7 +15,11 @@ import monoFont from '@fontsource/martian-mono/files/martian-mono-latin-400-norm
 import { ClientRouter } from 'astro:transitions';
 import Footer from '../components/Footer.astro';
 import MorphNav from '../components/MorphNav.astro';
+import AesthetikPanel from '../aesthetik/AesthetikPanel.astro';
+import AesthetikRuntime from '../aesthetik/AesthetikRuntime.astro';
+import AesthetikThemes from '../aesthetik/AesthetikThemes.astro';
 import { DEFAULT_OG_IMAGE, SITE_NAME, THEME_COLOR } from '../config';
+import { AESTHETIK_ENABLED } from '../lib/aesthetik';
 import { absoluteUrl, withBase } from '../lib/url';
 
 interface Props {
@@ -86,6 +90,8 @@ const ogImageUrl = siteIsReal ? absoluteUrl(ogImage, Astro.site) : withBase(ogIm
       <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
     ))}
     <ClientRouter />
+    {AESTHETIK_ENABLED && <AesthetikRuntime />}
+    {AESTHETIK_ENABLED && <AesthetikThemes />}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {/* Noindex pages (404, test pages) have no canonical URL of their own. */}
@@ -123,6 +129,7 @@ const ogImageUrl = siteIsReal ? absoluteUrl(ogImage, Astro.site) : withBase(ogIm
       <slot />
     </main>
     <Footer />
+    {AESTHETIK_ENABLED && <AesthetikPanel />}
   </body>
 </html>
 

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node scripts/build-pdfs.mjs && PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node scripts/build-icons.mjs",
+    "build:aesthetik": "ASTRO_TELEMETRY_DISABLED=1 PH4_AESTHETIK=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
     "format": "prettier --write .",

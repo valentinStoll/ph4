@@ -1,0 +1,13 @@
+/*
+ * Colour theme 1 of the aesthetics round (?thema=1). Loaded only in dev and
+ * in the aesthetics build (src/aesthetik/AesthetikThemes.astro).
+ * Rule: override only CSS custom properties (the tokens of
+ * src/styles/tokens.css), nothing else, and only under this selector:
+ *
+ *   html[data-thema='1'] {
+ *     --paper: …;
+ *     --ink: …;
+ *   }
+ *
+ * Empty until the palette is built; then set `built: true` in ../themes.ts.
+ */

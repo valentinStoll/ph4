@@ -1,0 +1,280 @@
+---
+/**
+ * Variant switch panel (aesthetics round; rendered by BaseLayout only when
+ * AESTHETIK_ENABLED): a small folding list of every registered proposal with
+ * its versions, the switch probe and the three colour themes, bottom left. A
+ * tool for Valentin and the reviewers, not part of the design:
+ * `?aesthetik-panel=aus` hides it for videos. Versions and themes that are
+ * not built yet are disabled. The state comes from `window.ph4Aesthetik`
+ * (AesthetikRuntime.astro). No transitions: it opens and closes at once,
+ * with or without reduced motion.
+ */
+import { COLOUR_THEMES, SWITCHABLE_STYLES } from '../lib/aesthetik';
+import { withBase } from '../lib/url';
+---
+
+<aside class="aesthetik-panel" aria-label="Ästhetik-Schalter" data-aesthetik-panel>
+  <details class="aesthetik-panel__fold">
+    <summary class="aesthetik-panel__summary focus-outline">
+      ästhetik
+      <span class="aesthetik-panel__count" data-aesthetik-count></span>
+    </summary>
+    <div class="aesthetik-panel__body">
+      <fieldset class="aesthetik-panel__group" data-aesthetik-themes>
+        <legend class="aesthetik-panel__title">farbthema</legend>
+        <label class="aesthetik-panel__choice">
+          <input type="radio" name="thema" value="" checked />
+          <span>aus</span>
+        </label>
+        {COLOUR_THEMES.map((theme) => (
+          <label class="aesthetik-panel__choice" title={theme.title}>
+            <input type="radio" name="thema" value={String(theme.id)} disabled={!theme.built} />
+            <span>{theme.id}</span>
+          </label>
+        ))}
+      </fieldset>
+      {SWITCHABLE_STYLES.map((proposal) => (
+        <fieldset class="aesthetik-panel__group" data-aesthetik-style={proposal.number}>
+          <legend class="aesthetik-panel__title">
+            {proposal.number} {proposal.title}
+          </legend>
+          <label class="aesthetik-panel__choice">
+            <input type="radio" name={`stil-${proposal.number}`} value="" checked />
+            <span>aus</span>
+          </label>
+          {proposal.versions.map((version) => (
+            <label class="aesthetik-panel__choice" title={version.label}>
+              <input
+                type="radio"
+                name={`stil-${proposal.number}`}
+                value={version.id}
+                disabled={!version.built}
+              />
+              <span>{version.id}</span>
+            </label>
+          ))}
+        </fieldset>
+      ))}
+      <p class="aesthetik-panel__foot">
+        <a class="focus-outline" href={withBase('/aesthetik/')}>
+          galerie
+        </a>
+        <button type="button" class="focus-outline" data-aesthetik-clear>
+          alle aus
+        </button>
+      </p>
+    </div>
+  </details>
+</aside>
+
+<script>
+  import { onEachPageLoad } from '../lib/pageInit';
+
+  interface AesthetikApi {
+    styles(): Record<string, string>;
+    theme(): string | null;
+    setStyle(number: number | string, version: string | null): void;
+    setTheme(id: number | string | null): void;
+    clear(): void;
+  }
+
+  const OPEN_KEY = 'ph4-aesthetik-panel-open';
+
+  function initPanel(panel: HTMLElement) {
+    const api = (window as unknown as { ph4Aesthetik?: AesthetikApi }).ph4Aesthetik;
+    const fold = panel.querySelector<HTMLDetailsElement>('details');
+    if (!api || !fold) return;
+    const listeners = new AbortController();
+    const { signal } = listeners;
+
+    const show = () => {
+      const styles = api.styles();
+      const theme = api.theme() ?? '';
+      panel.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((input) => {
+        input.checked =
+          input.name === 'thema'
+            ? theme === input.value
+            : (styles[input.name.replace('stil-', '')] ?? '') === input.value;
+      });
+      const count = Object.keys(styles).length + (theme ? 1 : 0);
+      const badge = panel.querySelector('[data-aesthetik-count]');
+      if (badge) badge.textContent = count > 0 ? String(count) : '';
+    };
+
+    try {
+      fold.open = sessionStorage.getItem(OPEN_KEY) === '1';
+    } catch {
+      // Storage blocked: the panel starts closed.
+    }
+    fold.addEventListener(
+      'toggle',
+      () => {
+        try {
+          sessionStorage.setItem(OPEN_KEY, fold.open ? '1' : '');
+        } catch {
+          // Storage blocked: nothing to remember.
+        }
+      },
+      { signal },
+    );
+    panel.addEventListener(
+      'change',
+      (event) => {
+        const input = event.target as HTMLInputElement;
+        if (input.type !== 'radio') return;
+        if (input.name === 'thema') api.setTheme(input.value || null);
+        else api.setStyle(input.name.replace('stil-', ''), input.value || null);
+      },
+      { signal },
+    );
+    panel
+      .querySelector('[data-aesthetik-clear]')
+      ?.addEventListener('click', () => api.clear(), { signal });
+    document.addEventListener('ph4:aesthetik', show, { signal });
+    show();
+    return () => listeners.abort();
+  }
+
+  onEachPageLoad('[data-aesthetik-panel]', initPanel);
+</script>
+
+<style>
+  .aesthetik-panel {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 900;
+    max-width: calc(100vw - 24px);
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.5;
+    text-transform: lowercase;
+  }
+
+  :global(html[data-aesthetik-panel-hidden]) .aesthetik-panel {
+    display: none;
+  }
+
+  .aesthetik-panel__summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .aesthetik-panel__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .aesthetik-panel__count:not(:empty) {
+    margin-left: 6px;
+    padding: 0 4px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .aesthetik-panel__body {
+    width: 300px;
+    max-width: 100%;
+    max-height: min(70vh, 520px);
+    overflow-y: auto;
+    padding: 0 8px 8px;
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .aesthetik-panel__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  .aesthetik-panel__title {
+    width: 100%;
+    padding: 0;
+  }
+
+  .aesthetik-panel__choice {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .aesthetik-panel__choice input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .aesthetik-panel__choice span {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 32px;
+    padding: 0 6px;
+    border: var(--rule-thin) solid var(--ink);
+  }
+
+  .aesthetik-panel__choice input:checked + span {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .aesthetik-panel__choice input:disabled + span {
+    border-style: dashed;
+    color: var(--muted);
+    cursor: default;
+  }
+
+  .aesthetik-panel__choice input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .aesthetik-panel__foot {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 8px;
+  }
+
+  .aesthetik-panel__foot a,
+  .aesthetik-panel__foot button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-transform: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* Phones: above the fixed parts bar of the recipe pages; touch targets 44 px. */
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .aesthetik-panel {
+      bottom: 72px;
+    }
+
+    .aesthetik-panel__choice span {
+      min-height: 44px;
+    }
+  }
+
+  @media print {
+    .aesthetik-panel {
+      display: none;
+    }
+  }
+</style>
