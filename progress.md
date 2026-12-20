@@ -43,6 +43,14 @@ Valentin's answers, short form; the full text is in the agent briefs:
     - Decision: the pot body (without the lid knob) is 11 cm in every drawing, matching Valentin's measure and the equipment label.
 - **Afterwards:** a report with screenshots at 1512 and 390.
 
+Addendum, work plan box (Valentin, verbatim):
+> Nachtrag zum Kasten im Arbeitsplan, der gefällt mir noch nicht ganz. So stelle ich ihn mir vor:
+> - Das Bild ist quadratisch, mit hellem Hintergrund.
+> - Darunter ein dunkler Teil, in dem die Beschriftung klein steht. Sie erklärt nur jeweils den Schritt.
+> - Was wegkommt: Zeilen wie "schüssel ¼ drehen, insgesamt 4×" und "beschriftungen entwurf".
+> - Die Pfeile stehen außerhalb des Kastens, darunter.
+- Runs after agent AE (graphics) as agent AF (Fable), because both touch the work plan.
+
 ## Big order "Großer Auftrag" (2026-12-20, branch design/ideen) — IN PROGRESS
 
 Valentin's order with points 1–7 (flour finder, "Alles zum Mehl" section, recipes, work plan, drawing style, object card, .shots/ideen). The full text is in the session transcript; the agents get it word for word in their briefs. Model rule as in CLAUDE.md. The aesthetics round stays stopped.
