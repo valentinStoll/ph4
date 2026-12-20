@@ -101,7 +101,7 @@ Valentin (verbatim):
 > Stilanalyse: Sobald der Mehl-Umbau und der Einbau der Grafiken fertig sind, einen kurzen Nachtrag zu docs/grafik-stil-analyse.md schreiben. Darin alles, was sich seit dem Bericht an den Grafiken geändert hat, z. B. 03b in Draufsicht, Topfgriffe als Ösen, Brot-Grafiken und Tüten im Mehl-Finder, eingebaute Grafiken, und auch alles Weitere, was sich bis dahin ändert. Keine komplett neue Analyse, nichts ändern.
 
 - fff66c6: frame 3 caption now "unten fassen und nach innen ziehen, so formt sich die kugel" (draft), title "Auf der Arbeitsfläche spannen".
-- Next: agent L builds the drawings into the work plan and the starter page; then the addendum to the style analysis (after L, flour finder K is done).
+- 50d48d9: new photos in, one format per bread. Running: agent L builds the drawings into the work plan and the starter page; then the addendum to the style analysis (after L, flour finder K is done).
 
 ## Work-step drawings, round 5 (2026-12-20, branch design/ideen) — DONE, waiting for Valentin
 
