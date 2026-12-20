@@ -20,8 +20,14 @@
  * and without the script the 1× drawing stands). The words inside these drawings are drafts, as the mono line
  * below each drawing says ("entwurf").
  *
- * Scale: the loaf 8px per cm, 20 cm wide (loaf.widthCm of the round loaves);
- * the toast tin 5px per cm in its long section (21,5 × 11 cm); no size is
+ * Style round 2026-12-20 (docs/SPEC.md §12): dough is drawn with the 1px line
+ * here too, the 2px edge is for tin and tray; arrows are the one shared arrow
+ * with the solid head (step-graphics/shared-arrow.ts).
+ *
+ * Scale "Arbeit", 6px per cm, as in the work-step drawings beside them: the
+ * loaf 20 cm wide (loaf.widthCm of the round loaves), as wide as the loaf in
+ * the pot of drawings 05 and 06;
+ * the toast tin in its long section (21,5 × 11 cm); no size is
  * written anywhere, only the measure from the step text is. The start level
  * in the tin is free, like the ball at the start. The dough ball at the start has a free size
  * and no measure; the goal is the same ball with (1 + goal) times the volume,
@@ -33,6 +39,7 @@ import '../styles/drawing.css';
 import DraftTag from './DraftTag.astro';
 import type { RecipePlan, RecipeStep } from '../lib/recipes';
 import { goalPercents, stepDrawingsOf } from '../lib/stepDrawings';
+import { straightArrow } from './step-graphics/shared-arrow';
 
 interface Props {
   recipeCode: string;
@@ -48,8 +55,8 @@ const drawings = steps.flatMap(({ number }) =>
   (planDrawings[number] ?? []).map((drawing) => ({ number, drawing })),
 );
 
-/** Pixels per centimetre. */
-const CM = 8;
+/** Pixels per centimetre: the scale "Arbeit" of the work-step drawings. */
+const CM = 6;
 const round = (value: number) => Math.round(value * 100) / 100;
 /** "1 cm" with the glued space of the site. */
 const glued = (text: string) => text.replace(/ /g, '\u00A0');
@@ -99,9 +106,13 @@ function loafCut() {
   };
 }
 
-/** A thin arrow to the right, from x to x. */
-const arrowRight = (from: number, to: number, y: number) =>
-  `M${from} ${y}H${to}M${to - 4} ${y - 3}L${to} ${y}L${to - 4} ${y + 3}`;
+/** An arrow to the right, from x to x: thin line and solid head. */
+const arrowRight = (from: number, to: number, y: number) => straightArrow([from, y], [to, y]);
+/** Line and head of several arrows as two paths. */
+const joined = (arrows: { line: string; head: string }[]) => ({
+  lines: arrows.map(({ line }) => line).join(''),
+  heads: arrows.map(({ head }) => head).join(''),
+});
 
 /** A row of light domes between two walls: crests at `crest`, valleys at `valley`. */
 function domes(left: number, right: number, crest: number, valley: number, count: number) {
@@ -116,8 +127,8 @@ function domes(left: number, right: number, crest: number, valley: number, count
   return path;
 }
 
-/** The toast tin in its long section (21,5 × 11 cm), 5px per cm. */
-const TIN = { cm: 5, left: 2, width: 107.5, height: 55 };
+/** The toast tin in its long section (21,5 × 11 cm), 6px per cm. */
+const TIN = { cm: CM, left: 2, width: 21.5 * CM, height: 11 * CM };
 
 /** A rolled-up piece from its end: the roll and its windings, the seam at the bottom. */
 function roll(centreX: number, centreY: number, radius: number) {
@@ -143,7 +154,7 @@ function toastRolls() {
   const rim = 42;
   const base = rim + TIN.height;
   const right = TIN.left + TIN.width;
-  const radius = 16;
+  const radius = 19;
   const inTin = [1, 3, 5].map((sixth) =>
     roll(round(TIN.left + (TIN.width * sixth) / 6), base - radius - 1, radius),
   );
@@ -154,7 +165,7 @@ function toastRolls() {
     pieces,
     strip,
     single,
-    arrows: arrowRight(66, 78, rowY) + arrowRight(101, 112, rowY),
+    arrows: joined([arrowRight(65, 79, rowY), arrowRight(100, 113, rowY)]),
     tin: `M${TIN.left} ${rim}V${base}H${right}V${rim}`,
     inTin,
     // From the seam of the middle roll down to its word.
@@ -350,7 +361,6 @@ function ciabattaDivide(count: number) {
   const gapTo = firstX + piece.width + between - 3;
   const gapY = round(pieceY + piece.height / 2);
   const gapCentre = (gapFrom + gapTo) / 2;
-  const head = between >= 20 ? 4 : 3;
   return {
     count,
     width: Math.max(
@@ -364,9 +374,10 @@ function ciabattaDivide(count: number) {
     cardLabelAt: [labelX, shelfY + 3.5],
     tray,
     pieces,
+    // A measure in ink: a thin line with end ticks, as on the equipment sheet.
     gap:
       count > 1
-        ? `M${gapFrom} ${gapY}H${gapTo}M${gapFrom + head} ${gapY - 3}L${gapFrom} ${gapY}L${gapFrom + head} ${gapY + 3}M${gapTo - head} ${gapY - 3}L${gapTo} ${gapY}L${gapTo - head} ${gapY + 3}M${gapCentre} ${gapY + 4}V${trayBottom + 5}`
+        ? `M${gapFrom} ${gapY}H${gapTo}M${gapFrom} ${gapY - 4}V${gapY + 4}M${gapTo} ${gapY - 4}V${gapY + 4}M${gapCentre} ${gapY}V${trayBottom + 5}`
         : '',
     gapLabelAt: [gapCentre, trayBottom + 14],
   };
@@ -454,9 +465,9 @@ const DRAFT_LABELS = {
               focusable="false"
             >
               <path class="drawing__dots" stroke="none" d={rise.start} />
-              <path class="drawing__edge" d={rise.start} data-rise="start" />
+              <path class="drawing__thin" d={rise.start} data-rise="start" />
               <path class="drawing__dots" stroke="none" d={rise.goal} />
-              <path class="drawing__edge" d={rise.goal} data-rise="goal" />
+              <path class="drawing__thin" d={rise.goal} data-rise="goal" />
               {rise.between && <path class="drawing__thin" d={rise.between} data-rise="between" />}
               <path class="drawing__hidden" d={rise.level} data-rise="level" />
               <text
@@ -497,7 +508,7 @@ const DRAFT_LABELS = {
               focusable="false"
             >
               <path class="drawing__dots" stroke="none" d={loaf.outline} />
-              <path class="drawing__edge" d={loaf.outline} />
+              <path class="drawing__thin" d={loaf.outline} data-cut="loaf" />
               <path class="drawing__axis" d={`M${loaf.centre} 12V${loaf.base + 3}`} />
               <path class="drawing__edge" d={loaf.cut} />
               <path class="drawing__thin" d={loaf.bounds + loaf.leader} />
@@ -540,7 +551,7 @@ const DRAFT_LABELS = {
                     r={piece.radius}
                   />
                   <circle
-                    class="drawing__edge"
+                    class="drawing__thin"
                     cx={piece.x}
                     cy={piece.y}
                     r={piece.radius}
@@ -548,9 +559,10 @@ const DRAFT_LABELS = {
                   />
                 </>
               ))}
-              <path class="drawing__thin" d={rolls.arrows} />
+              <path class="drawing__thin" d={rolls.arrows.lines} />
+              <path class="drawing__arrowhead" d={rolls.arrows.heads} />
               <rect class="drawing__dots" stroke="none" {...rolls.strip} />
-              <rect class="drawing__edge" {...rolls.strip} data-rolls="strip" />
+              <rect class="drawing__thin" {...rolls.strip} data-rolls="strip" />
               {[rolls.single, ...rolls.inTin].map((rolled, index) => (
                 <>
                   <circle
@@ -561,7 +573,7 @@ const DRAFT_LABELS = {
                     r={rolled.radius}
                   />
                   <circle
-                    class="drawing__edge"
+                    class="drawing__thin"
                     cx={rolled.centreX}
                     cy={rolled.centreY}
                     r={rolled.radius}
@@ -718,7 +730,7 @@ const DRAFT_LABELS = {
               {divide.strips.map((strip) => (
                 <>
                   <path class="drawing__dots" stroke="none" d={strip} />
-                  <path class="drawing__edge" d={strip} data-divide="strip" />
+                  <path class="drawing__thin" d={strip} data-divide="strip" />
                 </>
               ))}
               {divide.card && (
@@ -734,7 +746,7 @@ const DRAFT_LABELS = {
               {divide.pieces.map((piece) => (
                 <>
                   <rect class="drawing__dots" stroke="none" {...piece} />
-                  <rect class="drawing__edge" {...piece} data-divide="piece" />
+                  <rect class="drawing__thin" {...piece} data-divide="piece" />
                 </>
               ))}
               {divide.gap && (

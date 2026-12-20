@@ -132,19 +132,3 @@ export function coveredBy(
   );
   return { visible: kept, hidden: cut };
 }
-
-/**
- * An arrow along a polyline, as one path: the line (run there and back, so it
- * encloses no area) and a small closed head at its end. Drawn with a 1px
- * stroke and an ink fill, the head is solid, as in the other step drawings.
- */
-export function arrowAlong(points: readonly Point[], head = 6, halfWidth = 2): string {
-  const [tipX, tipY] = points[points.length - 1];
-  const [backX, backY] = points[Math.max(0, points.length - 4)];
-  const angle = Math.atan2(tipY - backY, tipX - backX);
-  const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
-  const corner = (side: number) =>
-    `${round(tipX - head * cos - side * halfWidth * sin)} ${round(tipY - head * sin + side * halfWidth * cos)}`;
-  const back = [...points].reverse();
-  return `${pathOf(points)}L${back.map(([x, y]) => `${round(x)} ${round(y)}`).join('L')}ZM${round(tipX)} ${round(tipY)}L${corner(1)}L${corner(-1)}Z`;
-}

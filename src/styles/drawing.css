@@ -1,20 +1,48 @@
 /*
  * Line types of the family "Zeichnung": the line drawing with a real measure
- * (equipment drawings, gauge at the work plan). Import it in the component
- * that draws (`import '../styles/drawing.css'`), never in global.css.
+ * (equipment drawings, work-step drawings, the small drawings at the work
+ * plan). Import it in the component that draws
+ * (`import '../styles/drawing.css'`), never in global.css.
  *
  * Use on inline SVG. Every line says what it is (13-aesthetik.md, principle 3):
- *   .drawing            the <svg>: ink, no fill, strokes keep their px width
- *   .drawing__edge      2px solid: visible edge
- *   .drawing__thin      1px solid: subdivision, leader line, measure in ink
- *   .drawing__measure   1px accent: the one blue measure of a drawing
- *   .drawing__hidden    1px dashed: hidden or "later" (Strichlinie)
- *   .drawing__axis      1px dash-dot: centre line (Strichpunktlinie)
- *   .drawing__dots      fill with the dot raster "Teig" (needs
- *                       <DrawingPatterns /> once on the page)
- *   .drawing__paper     fill in the paper tone (covers lines behind a part)
- *   .drawing__label     mono 10px text inside the drawing
- *   .drawing-note       HTML line at a drawing, mono 10px
+ *   .drawing              the <svg>: ink, no fill, strokes keep their px width
+ *   .drawing__edge        2px solid: visible edge of a vessel or a tool
+ *   .drawing__thin        1px solid: dough, hands, subdivision, leader line
+ *   .drawing__measure     1px accent: the one blue measure of a drawing
+ *   .drawing__hidden      1px dashed 6/4: hidden, "before" or "later"
+ *   .drawing__hidden--fine  the same, dashed 3/2: only for runs too short
+ *                         for two dashes of 6/4 (a spoon sunk in the starter)
+ *   .drawing__axis        1px dash-dot: centre line (Strichpunktlinie)
+ *   .drawing__section     solid ink: thick material that is cut
+ *   .drawing__dots        fill with the dot raster "Teig"
+ *   .drawing__flour       fill with the finer raster "Mehl"
+ *   .drawing__paper       fill in the paper tone (covers lines behind a part)
+ *   .drawing__arrow       an arrow as one path: 1px line, solid head
+ *   .drawing__arrowhead   the solid head of an arrow drawn in two parts
+ *   .drawing__label       mono 10px text inside the drawing
+ *   .drawing-note         HTML line at a drawing, mono 10px
+ * The rasters need <DrawingPatterns /> once on the page.
+ *
+ * Rules of the family (style round 2026-12-20, docs/SPEC.md §12):
+ * - Dough is always drawn with the 1px line, loose or in a vessel, in every
+ *   drawing. The 2px edge belongs to vessels and tools.
+ * - Vessels: a view is a 2px outline. A cut through thick material (cast
+ *   iron, the ceramic bowl) is solid ink in the thickness of the material.
+ *   A cut through thin material (glass, sheet metal) is the 2px line.
+ * - Scale, two levels: "Typologie" 5px per cm (the equipment, 1.25px per
+ *   unit) and "Arbeit" 6px per cm (work-step drawings, work plan). 07 is a
+ *   detail at a free, larger scale.
+ * - The rasters keep their grid on screen at every scale: a drawing that is
+ *   not 1px per unit says so with `drawing--scale-125` or
+ *   `drawing--scale-150`, which picks the raster and the 10px label for it.
+ *   No raster is finer than 4px, or it turns into a grey tone.
+ * - One arrow: 1px line, solid head of 7 by 5px
+ *   (src/components/step-graphics/shared-arrow.ts).
+ * - Hands only where the grip is what the frame says; tools without a hand.
+ * - Words inside a drawing: a word that means one point hangs on a leader
+ *   line; a bracket with ticks is for a stretch (a measure, layers); a word
+ *   that names a whole state may stand free beside it.
+ * - Ink only. The one blue is a measure. No grey tones.
  */
 .drawing {
   display: block;
@@ -48,17 +76,38 @@
   stroke-dasharray: 6 4;
 }
 
+.drawing__hidden--fine {
+  stroke-dasharray: 3 2;
+}
+
 .drawing__axis {
   stroke-width: 1px;
   stroke-dasharray: 12 3 2 3;
+}
+
+.drawing__section,
+.drawing__arrowhead {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.drawing__arrow {
+  fill: var(--ink);
+  stroke-width: 1px;
+  stroke-linejoin: miter;
 }
 
 .drawing__dots {
   fill: url('#ph4-drawing-dots');
 }
 
+.drawing__flour {
+  fill: url('#ph4-drawing-flour');
+}
+
+/* A sheet or card with another ground sets --drawing-paper to its own tone. */
 .drawing__paper {
-  fill: var(--paper);
+  fill: var(--drawing-paper, var(--paper));
 }
 
 .drawing__label {
@@ -67,6 +116,23 @@
   font-family: var(--font-mono);
   font-size: 10px;
   text-transform: lowercase;
+}
+
+/* Drawings at another scale than 1px per unit: raster and label as on screen. */
+.drawing--scale-125 .drawing__dots {
+  fill: url('#ph4-drawing-dots-125');
+}
+
+.drawing--scale-125 .drawing__label {
+  font-size: 8px;
+}
+
+.drawing--scale-150 .drawing__dots {
+  fill: url('#ph4-drawing-dots-150');
+}
+
+.drawing--scale-150 .drawing__label {
+  font-size: 6.667px;
 }
 
 .drawing-note {

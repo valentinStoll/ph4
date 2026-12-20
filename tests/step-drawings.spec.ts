@@ -120,10 +120,19 @@ test('BR-01: the dough ball before and after at the Stockgare, the cut at the ba
   });
   // +50 % volume: every length grows by the cube root of 1,5.
   expect(rise.goalHeight! / rise.startHeight!).toBeCloseTo(Math.cbrt(1.5), 2);
-  // No vessel: nothing but the two balls has an outline.
-  await expect(
-    page.locator('.work-plan__table:not([hidden]) [data-drawing="rise"]:visible .drawing__edge'),
-  ).toHaveCount(2);
+  // No vessel, so no 2px edge: dough is drawn with the 1px line (style round, proposal 1).
+  const riseDrawing = page.locator('.work-plan__table:not([hidden]) [data-drawing="rise"]:visible');
+  await expect(riseDrawing.locator('.drawing__edge')).toHaveCount(0);
+  expect(
+    await riseDrawing
+      .locator('[data-rise="start"], [data-rise="goal"]')
+      .evaluateAll((balls) => balls.map((ball) => getComputedStyle(ball).strokeWidth)),
+  ).toEqual(['1px', '1px']);
+  // Scale "Arbeit": the loaf at the cut is 20 cm at 6px per cm, as wide as the loaf in the pot.
+  const loafWidth = await page
+    .locator('.work-plan__table:not([hidden]) [data-drawing="cut"]:visible [data-cut="loaf"]')
+    .evaluate((loaf) => (loaf as SVGGraphicsElement).getBBox().width);
+  expect(loafWidth).toBe(120);
   expect(cut).toMatchObject({
     kind: 'cut',
     step: '090',

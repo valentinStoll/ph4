@@ -266,12 +266,8 @@ test.describe('M-03 type scale', () => {
       const type = await measureType(page);
 
       const offScaleDisplay = (type['Big Shoulders Display'] ?? []).filter(
-        ({ size, sample }) =>
-          !DISPLAY_SCALE.includes(size) &&
-          size < FLUID_FROM &&
-          // The temperature above the pots is part of the work-step drawing 06,
-          // built in as Valentin approved it (2026-12-20), 48px.
-          !sample.includes('step-graphic-06__temperature'),
+        // No exemption: the temperature of work-step drawing 06 is on the scale too.
+        ({ size }) => !DISPLAY_SCALE.includes(size) && size < FLUID_FROM,
       );
       expect(offScaleDisplay).toEqual([]);
 

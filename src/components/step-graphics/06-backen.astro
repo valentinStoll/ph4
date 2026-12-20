@@ -6,24 +6,41 @@
  * loaf on the right is higher and its cut has opened; the dashed line in it
  * is the loaf as it went in (Strichlinie = before).
  *
- * Temperatures and times are read from the bake step of the recipe, word for
- * word ("20 min mit Deckel bei 250 °C, dann 20–25 min ohne Deckel bei
- * 220 °C"); a recipe whose bake step does not say that stops the build.
- * Without `recipe` the drawing shows BR-01 and says so in a mono line.
+ * The drawing is the same for every bread; temperatures and times belong to
+ * the work plan and come in from outside: either as `phases`, or read from
+ * the bake step of `recipe`, word for word ("20 min mit Deckel bei 250 °C,
+ * dann 20–25 min ohne Deckel bei 220 °C"; a recipe whose bake step does not
+ * say that stops the build). Without both the drawing shows BR-01 and says
+ * so in a mono line.
+ *
+ * 06 is the one step drawing without numbered frames: two states side by
+ * side, not a sequence (step-frame.css).
  *
  * Shape and scale of the pot follow the equipment drawings (EquipmentFigure
  * "pot": cast iron, ø 22 cm, 4 units per cm, here at 1.5px per unit, never
  * fluid); its section is shared with drawing 05 (shared-pot.ts). Cast iron in
- * section is solid ink; dough is the dot
- * raster "Teig" (<DrawingPatterns /> once on the page). No brown, no blue.
+ * section is solid ink; dough is the dot raster "Teig" at the scale of this
+ * drawing (`drawing--scale-150`, <DrawingPatterns /> once on the page). No
+ * brown, no blue.
  *
  * Static, no script. The SVGs are aria-hidden: temperature, time and lid are
  * HTML text, the figcaption adds what only the drawing shows.
  */
 import { getCollection } from 'astro:content';
 import '../../styles/drawing.css';
+import './step-frame.css';
 import DraftTag from '../DraftTag.astro';
 import { LOAF_IN_POT, POT, POT_SCALE } from './shared-pot';
+
+/** One state of the bake: what stands above and below its pot. */
+export interface BakePhase {
+  /** With the lid on the pot (the loaf as it went in) or without (the risen loaf). */
+  lid: boolean;
+  /** "250", without the unit. */
+  degrees: string;
+  /** "20" or "20–25", without the unit. */
+  minutes: string;
+}
 
 interface Props {
   /** Recipe code, e.g. "BR-02". Default: BR-01. */
@@ -31,31 +48,41 @@ interface Props {
   /** Plan id of that recipe ("nacht", "tag"). Default: the recommended plan. */
   plan?: string;
   /**
-   * Set where the drawing stands more than once on a page (the work plan
-   * renders every plan): makes the ids of its definitions unique.
+   * Temperatures and times given by the caller, one entry per pot. They belong
+   * to the work plan and may differ per bread; the drawing itself is the same
+   * for every bread (Valentin, 2026-12-20). With `phases` the bake step of the
+   * recipe is not read.
    */
+  phases?: BakePhase[];
+  /** Kept for the callers; the drawing has no ids of its own any more. */
   instance?: string;
 }
 
 const DEFAULT_RECIPE = 'BR-01';
-const { recipe: recipeCode = DEFAULT_RECIPE, plan: planId, instance = '' } = Astro.props;
-/** Id of the dot raster of this drawing. */
-const dotsId = `ph4-step-06-dots${instance}`;
-const isDefault = Astro.props.recipe === undefined;
+const { recipe: recipeCode = DEFAULT_RECIPE, plan: planId, phases: givenPhases } = Astro.props;
+const isDefault = Astro.props.recipe === undefined && !givenPhases;
 
-const recipes = await getCollection('recipes');
-const recipe = recipes.find(({ data }) => data.code === recipeCode)?.data;
-if (!recipe) throw new Error(`06-backen: no recipe with the code "${recipeCode}"`);
-const plan =
-  recipe.plans.find(({ id }) => id === (planId ?? recipe.recommendedPlan)) ?? recipe.plans[0];
-const bakeStep = plan.steps.find((step) => step.bake);
 const BAKE_PHASES =
   /(\d+(?:–\d+)?)\smin mit Deckel bei (\d+)\s°C, dann (\d+(?:–\d+)?)\smin ohne Deckel bei (\d+)\s°C/;
-const said = bakeStep ? BAKE_PHASES.exec(bakeStep.text) : null;
-if (!said) {
-  throw new Error(
-    `06-backen: the bake step of ${recipeCode} (${plan.id}) does not name "min mit Deckel bei … °C, dann … min ohne Deckel bei … °C"`,
-  );
+
+/** The two phases as the bake step of the recipe says them, word for word. */
+async function phasesOfRecipe(): Promise<BakePhase[]> {
+  const recipes = await getCollection('recipes');
+  const recipe = recipes.find(({ data }) => data.code === recipeCode)?.data;
+  if (!recipe) throw new Error(`06-backen: no recipe with the code "${recipeCode}"`);
+  const plan =
+    recipe.plans.find(({ id }) => id === (planId ?? recipe.recommendedPlan)) ?? recipe.plans[0];
+  const bakeStep = plan.steps.find((step) => step.bake);
+  const said = bakeStep ? BAKE_PHASES.exec(bakeStep.text) : null;
+  if (!said) {
+    throw new Error(
+      `06-backen: the bake step of ${recipeCode} (${plan.id}) does not name "min mit Deckel bei … °C, dann … min ohne Deckel bei … °C"`,
+    );
+  }
+  return [
+    { lid: true, minutes: said[1], degrees: said[2] },
+    { lid: false, minutes: said[3], degrees: said[4] },
+  ];
 }
 /** "20 min" and "250 °C" with the glued space of the site. */
 const glued = (value: string, unit: string) => `${value} ${unit}`;
@@ -66,10 +93,10 @@ const DRAFT_LABELS = { lidOn: 'mit deckel', lidOff: 'ohne deckel', source: 'zeit
 const SPOKEN =
   'Zwei Töpfe im Schnitt. Links mit Deckel: der eingeschnittene Laib. Rechts ohne Deckel: der Laib ist höher, der Schnitt ist aufgegangen.';
 
-const phases = [
-  { lid: true, minutes: said[1], degrees: said[2], label: DRAFT_LABELS.lidOn },
-  { lid: false, minutes: said[3], degrees: said[4], label: DRAFT_LABELS.lidOff },
-];
+const phases = (givenPhases ?? (await phasesOfRecipe())).map((phase) => ({
+  ...phase,
+  label: phase.lid ? DRAFT_LABELS.lidOn : DRAFT_LABELS.lidOff,
+}));
 
 /**
  * Rendered px per unit of the drawing: the pot is 132px wide, the size of the
@@ -101,26 +128,13 @@ const LOAF_RISEN = {
 };
 ---
 
-<figure
-  class="step-graphic-06"
-  data-step-graphic="06"
-  style={`--step-graphic-06-dots: url(#${dotsId})`}
->
-  {/* The dot raster "Teig" at the scale of this drawing: 6px grid on screen, as on the page. */}
-  <svg class="step-graphic-06__patterns" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <pattern id={dotsId} width="4" height="4" patternUnits="userSpaceOnUse">
-        <circle cx="1" cy="1" r="0.5" fill="#111111"></circle>
-        <circle cx="3" cy="3" r="0.5" fill="#111111"></circle>
-      </pattern>
-    </defs>
-  </svg>
+<figure class="step-graphic step-graphic-06" data-step-graphic="06">
   <div class="step-graphic-06__phases">
     {phases.map((phase) => (
       <div class="step-graphic-06__phase" data-lid={phase.lid ? 'on' : 'off'}>
         <p class="step-graphic-06__temperature">{glued(phase.degrees, '°C')}</p>
         <svg
-          class="drawing step-graphic-06__frame"
+          class="drawing drawing--scale-150"
           viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.width} ${FRAME.height}`}
           width={FRAME.width * SCALE}
           height={FRAME.height * SCALE}
@@ -130,23 +144,23 @@ const LOAF_RISEN = {
           <path class="drawing__thin" d={BASE_LINE} />
           {phase.lid ? (
             <>
-              <path class="step-graphic-06__dough" stroke="none" d={LOAF_IN.outline} />
+              <path class="drawing__dots" stroke="none" d={LOAF_IN.outline} />
               <path class="drawing__thin" d={LOAF_IN.outline} />
               <path class="drawing__edge" d={LOAF_IN.cut} />
             </>
           ) : (
             <>
-              <path class="step-graphic-06__dough" stroke="none" d={LOAF_RISEN.outline} />
+              <path class="drawing__dots" stroke="none" d={LOAF_RISEN.outline} />
               <path class="drawing__thin" d={LOAF_RISEN.outline} />
               <path class="drawing__thin" d={LOAF_RISEN.rim} />
               <path class="drawing__hidden" d={LOAF_IN.outline} />
             </>
           )}
-          <path class="step-graphic-06__iron" d={POT.body} />
+          <path class="drawing__section" d={POT.body} />
           <path class="drawing__edge" d={POT.handles} />
           {phase.lid && (
             <>
-              <path class="step-graphic-06__iron" d={POT.lid} />
+              <path class="drawing__section" d={POT.lid} />
               <path class="drawing__edge" d={POT.knob} />
             </>
           )}
@@ -157,22 +171,14 @@ const LOAF_RISEN = {
       </div>
     ))}
   </div>
-  <p class="drawing-note step-graphic-06__note">
-    {isDefault && `${DRAFT_LABELS.source} ${recipe.code}, `}beschriftungen
+  <p class="drawing-note step-graphic__note">
+    {isDefault && `${DRAFT_LABELS.source} ${recipeCode}, `}beschriftungen
     <DraftTag />
   </p>
   <figcaption class="visually-hidden">{SPOKEN}</figcaption>
 </figure>
 
 <style>
-  /* In a work-plan phase cell the face is display: the drawing resets it. */
-  .step-graphic-06 {
-    margin: 0;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
   /* Two pots of a fixed size side by side; one below the other in a narrow column. */
   .step-graphic-06__phases {
     display: flex;
@@ -185,46 +191,24 @@ const LOAF_RISEN = {
     width: 164px;
   }
 
-  /* Large, as Valentin asks: the display face, like the phase names. */
+  /* Large, in the display face and at the size of the phase names (type scale). */
   .step-graphic-06__temperature {
     margin: 0 0 8px;
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: 48px;
+    font-size: var(--fs-display-phase);
     line-height: var(--lh-display);
     text-transform: uppercase;
   }
 
-  .step-graphic-06__frame {
+  .step-graphic-06__phase .drawing {
     max-width: none;
-  }
-
-  /* Cast iron in section: solid ink (own line type of drawings 05 and 06). */
-  .step-graphic-06__iron {
-    fill: var(--ink);
-    stroke: none;
   }
 
   .step-graphic-06__time {
     margin: 8px 0 0;
     text-transform: lowercase;
     white-space: nowrap;
-  }
-
-  .step-graphic-06__note {
-    margin: 16px 0 0;
-    text-transform: lowercase;
-  }
-
-  .step-graphic-06__patterns {
-    position: absolute;
-    width: 0;
-    height: 0;
-    overflow: hidden;
-  }
-
-  .step-graphic-06__dough {
-    fill: var(--step-graphic-06-dots);
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {

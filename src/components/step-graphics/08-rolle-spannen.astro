@@ -14,6 +14,7 @@
  * edge (Strichlinie = hidden). The hands are the hands of drawings 01 and 02
  * (shared-hand.ts).
  *
+ * The hands are here because the grip is what the frames say (proposal 9).
  * Line types from src/styles/drawing.css: 1px for the dough and the hands,
  * dashed for what is hidden and for the place the dough was before the move.
  * Dough is the dot raster "Teig" (<DrawingPatterns /> once on the page). All
@@ -24,8 +25,10 @@
  * drafts.
  */
 import '../../styles/drawing.css';
+import './step-frame.css';
 import DraftTag from '../DraftTag.astro';
-import { arrowAlong, cutBy, pathOf, smooth, type Point } from './03-einrollen.geometry';
+import { cutBy, pathOf, smooth, type Point } from './03-einrollen.geometry';
+import { arrowAlong } from './shared-arrow';
 import { HAND, HAND_DETAIL } from './shared-hand';
 
 interface Props {
@@ -40,8 +43,12 @@ const { instance = '' } = Astro.props;
 /** Id of the clip path that cuts the hands at the frame. */
 const clipId = `sg08-frame${instance}`;
 
-/** The frame of drawing 03: it shows y 12 to 152; number and word are a caption under it. */
-const FRAME = { top: 12, width: 164, height: 140 };
+/**
+ * As wide as the frame of drawing 03, but lower: it shows y 26 to 130 and ends
+ * close under the dough, so the arms stay short and do not fill half the frame
+ * (style round 2026-12-20, proposal 9). Number and word are a caption under it.
+ */
+const FRAME = { top: 26, width: 164, height: 104 };
 const FRAME_RECT = `M0 ${FRAME.top}H${FRAME.width}V${FRAME.top + FRAME.height}H0Z`;
 
 interface Box {
@@ -109,31 +116,31 @@ const handTransforms = ({ left, right, lean }: Hands) => [
 const BEHIND = 4;
 
 /** Frame 1: the roll as drawing 03 leaves it, the seam along its far edge. */
-const ROLLED: Box = { left: 41, right: 123, top: 40, bottom: 82 };
+const ROLLED: Box = { left: 41, right: 123, top: 50, bottom: 92 };
 const start = {
   roll: pathOf(rollOutline(ROLLED), true),
   seam: pathOf(
     smooth([
-      [53, 54],
-      [66, 50],
-      [82, 49],
-      [98, 50],
-      [111, 54],
+      [53, 64],
+      [66, 60],
+      [82, 59],
+      [98, 60],
+      [111, 64],
     ]),
   ),
   ends:
     pathOf(
       smooth([
-        [56.5, 55],
-        [52, 62],
-        [57, 77],
+        [56.5, 65],
+        [52, 72],
+        [57, 87],
       ]),
     ) +
     pathOf(
       smooth([
-        [107.5, 55],
-        [112, 62],
-        [107, 77],
+        [107.5, 65],
+        [112, 72],
+        [107, 87],
       ]),
     ),
   hands: handTransforms({
@@ -154,9 +161,9 @@ const pulled = {
     lean: 30,
   }),
   arrow: arrowAlong([
-    [146, 40],
-    [146, 70],
-    [146, 92],
+    [146, 50],
+    [146, 76],
+    [146, 98],
   ]),
 };
 
@@ -206,8 +213,9 @@ const ball = { dough: pathOf(ovalOutline(BALL, 2), true) };
 const WORDS = [
   'teig mit beiden händen umfassen',
   'über die fläche zu sich ziehen',
-  // Valentin, 2026-12-20: the old wording was unclear; still a draft.
-  'unten fassen und nach innen ziehen, so formt sich die kugel',
+  // Valentin, 2026-12-20: the old wording was unclear; shortened to two lines
+  // like the other captions (the text alternative keeps the long form). Still a draft.
+  'unten fassen, nach innen ziehen',
   'etwas drehen, wiederholen',
   'runde kugel mit spannung',
 ];
@@ -241,7 +249,7 @@ const frames = [
 }[];
 ---
 
-<figure class="step-graphic-08" data-step-graphic="08">
+<figure class="step-graphic step-graphic-08" data-step-graphic="08">
   <svg class="step-graphic-08__clips" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <clipPath id={clipId}>
@@ -249,35 +257,35 @@ const frames = [
       </clipPath>
     </defs>
   </svg>
-  <ol class="step-graphic-08__frames">
+  <ol class="step-graphic__frames">
     {frames.map((frame, index) => (
-      <li class="step-graphic-08__frame" data-frame={index + 1}>
+      <li class="step-graphic__frame" data-frame={index + 1}>
         <svg {...frameAttributes}>
           <path class="drawing__dots" stroke="none" d={frame.dough} />
           {frame.before && <path class="drawing__hidden" d={frame.before} />}
           <path class="drawing__thin" d={frame.dough} />
           {frame.lines && <path class="drawing__thin" d={frame.lines} />}
           {frame.hidden && <path class="drawing__hidden" d={frame.hidden} />}
-          {frame.arrows && <path class="step-graphic-08__arrow" d={frame.arrows} />}
+          {frame.arrows && <path class="drawing__arrow" d={frame.arrows} />}
           {frame.hands && (
             <g clip-path={`url(#${clipId})`}>
               {frame.hands.map((transform) => (
                 <g transform={transform}>
-                  <path class="step-graphic-08__hand" stroke-linejoin="round" d={HAND} />
+                  <path class="drawing__paper drawing__thin" stroke-linejoin="round" d={HAND} />
                   <path class="drawing__thin" d={HAND_DETAIL} />
                 </g>
               ))}
             </g>
           )}
         </svg>
-        <p class="drawing-note step-graphic-08__caption">
-          <span class="step-graphic-08__number">{index + 1}</span>
+        <p class="drawing-note step-graphic__caption">
+          <span class="step-graphic__number">{index + 1}</span>
           <span>{WORDS[index]}</span>
         </p>
       </li>
     ))}
   </ol>
-  <p class="drawing-note step-graphic-08__note">
+  <p class="drawing-note step-graphic__note">
     beschriftungen
     <DraftTag />
   </p>
@@ -285,72 +293,6 @@ const frames = [
 </figure>
 
 <style>
-  /* In a work-plan phase cell the face is display: the drawing resets it. */
-  .step-graphic-08 {
-    margin: 0;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  /* Frames of a fixed width in a row, as in drawing 07: they wrap to two
-   * columns on a phone and stand one below the other in a narrow column. */
-  .step-graphic-08__frames {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 32px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .step-graphic-08__frame {
-    flex: none;
-    width: 164px;
-  }
-
-  /* Fixed size, never fluid: lines stay 1px and 2px, the dots keep their grid. */
-  .step-graphic-08__frame .drawing {
-    max-width: none;
-  }
-
-  .step-graphic-08__caption {
-    display: flex;
-    gap: 8px;
-    margin: 8px 0 0;
-    text-transform: lowercase;
-  }
-
-  .step-graphic-08__number {
-    flex: none;
-    min-width: 1.5em;
-    padding-right: 6px;
-    border-right: var(--rule-thin) solid var(--ink);
-  }
-
-  .step-graphic-08__note {
-    margin: 16px 0 0;
-    text-transform: lowercase;
-  }
-
-  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .step-graphic-08__frames {
-      gap: 24px 16px;
-    }
-  }
-
-  /* The hands lie on the dough: paper, thin line. */
-  .step-graphic-08__hand {
-    fill: var(--paper);
-    stroke-width: 1px;
-  }
-
-  /* Arrow: thin line, solid head. */
-  .step-graphic-08__arrow {
-    fill: var(--ink);
-    stroke-linejoin: miter;
-  }
-
   .step-graphic-08__clips {
     position: absolute;
     width: 0;

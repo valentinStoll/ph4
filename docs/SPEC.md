@@ -38,7 +38,7 @@ Live design canvas (all mockups, for humans): https://claude.ai/artifact/5i2X5rM
     linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)),
     url(/assets/paper-fine.jpg) 0 0/512px 512px #ECEAE4;
   ```
-- **Dither fills** for the schedule bar: `dither-light.png` (dough working), `dither-mid.png` (fridge), both at 8px, `image-rendering: pixelated`.
+- **Schedule bar fills:** dough is the dot raster "Teig" of the drawings (1.5px ink dots on a 6px grid, offset rows), the fridge the same dots on a 4px grid, both on white (Valentin, 2026-12-20; §12). The old `dither-light.png` / `dither-mid.png` are no longer used on the site.
 - **Stippled loaf with oven spring:** `stipple-sprite.png`, 12 frames stacked vertically (each 900×581). CSS: `aspect-ratio: 900/581; background-size: 100% 1200%; mix-blend-mode: multiply;` keyframes over 8s: hidden → frame 0 at 4% → `steps(11, end)` to frame 11 at 50% → hold → fade at 100%. Reduced motion: show last frame.
 
 ## 2. Photos
@@ -85,7 +85,7 @@ Order (see `reference/mockups/Final-Rezept.dc.html`):
 ## 6. Schedule bar ("Beispiel-Zeitplan")
 Reference: `reference/mockups/Zeit-Runde5.dc.html` (desktop), `Zeit-Mobil2.dc.html` (mobile).
 - One horizontal bar, 46px high, roughly true proportions (in the overnight plan the fridge is clearly the biggest part; the same-day plan only chills the banneton briefly), starting at the plan's own start time (overnight plan: the **evening before**, starter out of the fridge + feed, then morning feed, mix, etc.; same-day plan: morning feed)
-- Segment fills: starter = light diagonal hatch, dough at room temp = `dither-light`, fridge = `dither-mid`, oven = ink. 1px ink borders. Labels in white chips (mono 10px, two lines: name / duration), right-aligned inside the segment.
+- Segment fills: starter = light diagonal hatch, dough at room temp = dot raster "Teig" (6px grid), fridge = the same dots on a 4px grid, oven = ink. 1px ink borders. Labels in white chips (mono 10px, two lines: name / duration), right-aligned inside the segment.
 - Hand steps = 3px ink ticks crossing the bar; above them **handwritten notes** (Rock Salt 11px, pencil, rotated −1.5°) on up to three levels so nothing overlaps; the last note right-aligned.
 - Below the bar, always: example clock times, the start time first (left end under the bar), then every full third hour of the day (mono 10px), each centred under its own small tick (vertical: right-aligned against a tick, left of the bar); a third-hour label closer than ~7% of the span to the start time is dropped; then the day labels (vorabend / tag 1 / tag 2; days shorter than ~2.5h stay unlabeled). No clock toggle and no daypart labels. The start time comes from the recipe data (e.g. 21:00 the evening before; the same-day plan 07:00).
 - Ends with a small accent box "genießen", same height as the bar.
@@ -154,3 +154,28 @@ Starter page `/starter` (ST-00) uses the same layout family with its own fields 
 - Mobile: dimension line on mobile not yet correct. (Answered round 3: bar label stays "Stückliste"; hover photo size, pill/tap sizes, top close control stay; no toggles in the sheet; domain/site config unchanged until launch; paper focus corners on dark surfaces ok; dimension label ink with blue line ok.)
 - Toast OG image.
 - Domain (e.g. ph4-sauerteig.de) decided at the end; build with a configurable `site` URL.
+
+## 12. Drawings and the five visual languages (style round, Valentin 2026-12-20)
+Source: `docs/grafik-stil-analyse.md` with Valentin's choices. Code: `src/styles/drawing.css`, `src/components/DrawingPatterns.astro`, `src/components/step-graphics/shared-*.ts`.
+
+The site speaks five visual languages. The differences between them are wanted; only inside one language is everything unified.
+- **Line drawing ("Zeichnung"):** tools, hand moves, measures. Equipment sheet, work-step drawings, the small drawings at the work plan, flour bags and breads of the flour finder.
+- **Stippled loaf:** the bread as a picture (home, OG image, 404). Untouched by the rules below.
+- **ASCII jar:** the living starter. Untouched by the rules below.
+- **Schedule fills:** time. Hatch = starter, dot raster = dough (the same raster as in the drawings), ink = oven, white = cooling.
+- **Pencil:** Valentin's voice (margin notes with their hand-drawn arrows, schedule notes).
+
+Rules of the line drawing:
+- **Lines:** 2px visible edge of a vessel or tool, 1px for everything else, dashed 6/4 for hidden / before / later (3/2 only for runs too short for 6/4), dash-dot for a centre line. Butt ends, mitred corners.
+- **Dough is always 1px**, loose or in a vessel, also in the small drawings of the phase column.
+- **Vessels:** a view is a 2px outline. A cut through thick material (cast iron, ceramic bowl) is solid ink in the thickness of the material. A cut through thin material (glass, sheet metal) is the 2px line. The cane basket in section is a chain of 1px rings.
+- **One pot:** the equipment pot is the pot of drawings 05/06 (`shared-pot.ts`), as a view, with the same loop handles and knob.
+- **Scale, two levels:** "Typologie" 5px per cm (equipment sheet) and "Arbeit" 6px per cm (work-step drawings and work plan; the loaf is 120px wide at the cut and in the pot). Drawing 07 (starter jar) is a detail at a free, larger scale. Fixed size, never fluid.
+- **Rasters, one family, defined once:** "Teig" = 1.5px dots on a 6px grid, offset rows (dough and starter); "Mehl" = finer loose dots on a 5px tile. The grid is 6px on screen at every drawing scale. No raster finer than 4px.
+- **One arrow:** 1px line, solid head 7 × 5px (`shared-arrow.ts`), also in the work plan.
+- **Hands** only where the grip is what the frame says (01, 02, 03b); tools are drawn without a hand.
+- **The oval banneton** is 25 × 15 cm; drawing 04 draws it in that proportion and writes no measure.
+- **Words in a drawing:** mono 10px lowercase. A word that means a point hangs on a leader line; a bracket with ticks is for a stretch; a word for a whole state may stand free. Captions "number | word" under each frame; drawing 06 is the exception (two states, temperature in Display at 34px, time in mono).
+- **Type:** every text at a drawing comes from the type scale.
+- **Colour:** ink only; the one blue is a measure. No grey tones.
+- **Named exceptions (Valentin):** the crust halftone of the breads and the hatch in the stamp of the flour bag stay as they are; the grey of breads that cannot be baked with the chosen flour is the only exception from "no grey tones".

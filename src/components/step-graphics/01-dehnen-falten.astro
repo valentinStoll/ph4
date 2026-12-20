@@ -16,6 +16,7 @@
  * TODO(valentin): the words in the frames and the line under them are drafts.
  */
 import '../../styles/drawing.css';
+import './step-frame.css';
 import DraftTag from '../DraftTag.astro';
 import {
   BOWL_BASE_LINE,
@@ -25,7 +26,8 @@ import {
   BOWL_INSIDE,
   BOWL_WALL,
 } from './shared-bowl';
-import { HAND, HAND_DETAIL, arrowHead } from './shared-hand';
+import { arrowHead } from './shared-arrow';
+import { HAND, HAND_DETAIL } from './shared-hand';
 
 interface FrameDrawing {
   /** Draft word in the caption of the frame. */
@@ -81,10 +83,10 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
 const clipId = (part: string, frameNumber: number) => `sg01-${part}-${frameNumber}${instance}`;
 ---
 
-<figure class="step-graphic-01" data-step-graphic="01">
-  <ol class="step-graphic-01__frames">
+<figure class="step-graphic step-graphic-01" data-step-graphic="01">
+  <ol class="step-graphic__frames">
     {frames.map((frame) => (
-      <li class="step-graphic-01__frame">
+      <li class="step-graphic__frame">
         <svg
           class="drawing"
           width={FRAME.width}
@@ -107,11 +109,11 @@ const clipId = (part: string, frameNumber: number) => `sg01-${part}-${frameNumbe
               <path class="drawing__dots drawing__thin" stroke-linejoin="round" d={frame.dough} />
               {frame.lap && <path class="drawing__thin" stroke-linecap="round" d={frame.lap} />}
             </g>
-            <path class="step-graphic-01__section" d={BOWL_WALL} />
+            <path class="drawing__section" d={BOWL_WALL} />
             {frame.arrow && (
               <>
                 <path class="drawing__thin" d={frame.arrow.line} />
-                <polygon class="step-graphic-01__arrowhead" points={frame.arrow.head} />
+                <polygon class="drawing__arrowhead" points={frame.arrow.head} />
               </>
             )}
           </g>
@@ -120,19 +122,19 @@ const clipId = (part: string, frameNumber: number) => `sg01-${part}-${frameNumbe
             <g
               transform={`translate(${frame.hand.x} ${frame.hand.y + BOWL_DROP}) rotate(${frame.hand.turn}) scale(-1 1)`}
             >
-              <path class="step-graphic-01__hand" stroke-linejoin="round" d={HAND} />
+              <path class="drawing__paper drawing__thin" stroke-linejoin="round" d={HAND} />
               <path class="drawing__thin" d={HAND_DETAIL} />
             </g>
           </g>
         </svg>
-        <p class="drawing-note step-graphic-01__caption">
-          <span class="step-graphic-01__number">{frame.number}</span>
+        <p class="drawing-note step-graphic__caption">
+          <span class="step-graphic__number">{frame.number}</span>
           <span>{frame.label}</span>
         </p>
       </li>
     ))}
   </ol>
-  <p class="drawing-note step-graphic-01__note">
+  <p class="drawing-note step-graphic__note">
     schüssel ¼ drehen,{pulls && ` insgesamt ${pulls}×,`} beschriftungen
     <DraftTag />
   </p>
@@ -142,72 +144,3 @@ const clipId = (part: string, frameNumber: number) => `sg01-${part}-${frameNumbe
     {pulls && ', insgesamt viermal'}.
   </figcaption>
 </figure>
-
-<style>
-  /* In a work-plan phase cell the face is display: the drawing resets it. */
-  .step-graphic-01 {
-    margin: 0;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  /* Frames of a fixed width in a row, as in drawing 07: they wrap to two
-   * columns on a phone and stand one below the other in a narrow column. */
-  .step-graphic-01__frames {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 32px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .step-graphic-01__frame {
-    flex: none;
-    width: 164px;
-  }
-
-  /* Fixed size, never fluid: lines stay 1px and 2px, the dots keep their grid. */
-  .step-graphic-01__frame .drawing {
-    max-width: none;
-  }
-
-  .step-graphic-01__caption {
-    display: flex;
-    gap: 8px;
-    margin: 8px 0 0;
-    text-transform: lowercase;
-  }
-
-  .step-graphic-01__number {
-    flex: none;
-    min-width: 1.5em;
-    padding-right: 6px;
-    border-right: var(--rule-thin) solid var(--ink);
-  }
-
-  .step-graphic-01__note {
-    margin: 16px 0 0;
-    text-transform: lowercase;
-  }
-
-  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .step-graphic-01__frames {
-      gap: 24px 16px;
-    }
-  }
-
-  /* Thin wall in section: drawn black. */
-  .step-graphic-01__section,
-  .step-graphic-01__arrowhead {
-    fill: var(--ink);
-    stroke: none;
-  }
-
-  /* The hand lies in front of the dough: paper, thin line. */
-  .step-graphic-01__hand {
-    fill: var(--paper);
-    stroke-width: 1px;
-  }
-</style>

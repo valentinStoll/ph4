@@ -17,16 +17,10 @@
  * are drafts.
  */
 import '../../styles/drawing.css';
+import './step-frame.css';
 import DraftTag from '../DraftTag.astro';
-import {
-  arrowAlong,
-  coveredBy,
-  cutBy,
-  isInside,
-  pathOf,
-  smooth,
-  type Point,
-} from './03-einrollen.geometry';
+import { coveredBy, cutBy, isInside, pathOf, smooth, type Point } from './03-einrollen.geometry';
+import { arrowAlong } from './shared-arrow';
 
 /** The frame shows y 12 to 152 of the drawing; number and word are a caption under it. */
 const FRAME = { top: 12, width: 164, height: 140 };
@@ -297,34 +291,34 @@ const frameAttributes = {
 };
 ---
 
-<figure class="step-graphic-03" data-step-graphic="03">
-  <ol class="step-graphic-03__frames">
-    <li class="step-graphic-03__frame" data-frame="1">
+<figure class="step-graphic step-graphic-03" data-step-graphic="03">
+  <ol class="step-graphic__frames">
+    <li class="step-graphic__frame" data-frame="1">
       <svg {...frameAttributes}>
         <path class="drawing__dots" stroke="none" d={pathOf(flatDough, true)}></path>
         <path class="drawing__hidden" d={ballBefore}></path>
         <path class="drawing__thin" d={pathOf(flatDough, true)}></path>
-        <path class="step-graphic-03__arrow" d={pullArrows}></path>
+        <path class="drawing__arrow" d={pullArrows}></path>
       </svg>
-      <p class="drawing-note step-graphic-03__caption">
-        <span class="step-graphic-03__number">1</span>
+      <p class="drawing-note step-graphic__caption">
+        <span class="step-graphic__number">1</span>
         <span>{WORDS[0]}</span>
       </p>
     </li>
-    <li class="step-graphic-03__frame" data-frame="2">
+    <li class="step-graphic__frame" data-frame="2">
       <svg {...frameAttributes}>
         <path class="drawing__dots" stroke="none" d={pathOf(afterLeftFold, true)}></path>
         <path class="drawing__hidden" d={leftSideBefore}></path>
         <path class="drawing__thin" d={pathOf(afterLeftFold, true)}></path>
         <path class="drawing__thin" d={pathOf(leftLayerEdge)}></path>
-        <path class="step-graphic-03__arrow" d={foldArrowLeft}></path>
+        <path class="drawing__arrow" d={foldArrowLeft}></path>
       </svg>
-      <p class="drawing-note step-graphic-03__caption">
-        <span class="step-graphic-03__number">2</span>
+      <p class="drawing-note step-graphic__caption">
+        <span class="step-graphic__number">2</span>
         <span>{WORDS[1]}</span>
       </p>
     </li>
-    <li class="step-graphic-03__frame" data-frame="3">
+    <li class="step-graphic__frame" data-frame="3">
       <svg {...frameAttributes}>
         <path class="drawing__dots" stroke="none" d={pathOf(foldedPackage, true)}></path>
         <path class="drawing__hidden" d={rightSideBefore}></path>
@@ -332,14 +326,14 @@ const frameAttributes = {
         <path class="drawing__thin" d={leftUnderRight.visible}></path>
         <path class="drawing__hidden" d={leftUnderRight.hidden}></path>
         <path class="drawing__thin" d={pathOf(rightLayerEdge)}></path>
-        <path class="step-graphic-03__arrow" d={foldArrowRight}></path>
+        <path class="drawing__arrow" d={foldArrowRight}></path>
       </svg>
-      <p class="drawing-note step-graphic-03__caption">
-        <span class="step-graphic-03__number">3</span>
+      <p class="drawing-note step-graphic__caption">
+        <span class="step-graphic__number">3</span>
         <span>{WORDS[2]}</span>
       </p>
     </li>
-    <li class="step-graphic-03__frame" data-frame="4">
+    <li class="step-graphic__frame" data-frame="4">
       <svg {...frameAttributes}>
         <path class="drawing__dots" stroke="none" d={rolling.flatFill}></path>
         <path class="drawing__dots" stroke="none" d={rolling.roll}></path>
@@ -351,14 +345,14 @@ const frameAttributes = {
         <path class="drawing__thin" d={rolling.roll}></path>
         <path class="drawing__thin" d={rolling.wrap}></path>
         <path class="drawing__thin" d={rolling.ends}></path>
-        <path class="step-graphic-03__arrow" d={rolling.arrow}></path>
+        <path class="drawing__arrow" d={rolling.arrow}></path>
       </svg>
-      <p class="drawing-note step-graphic-03__caption">
-        <span class="step-graphic-03__number">4</span>
+      <p class="drawing-note step-graphic__caption">
+        <span class="step-graphic__number">4</span>
         <span>{WORDS[3]}</span>
       </p>
     </li>
-    <li class="step-graphic-03__frame" data-frame="5">
+    <li class="step-graphic__frame" data-frame="5">
       <svg {...frameAttributes}>
         <path class="drawing__dots" stroke="none" d={rolled.roll}></path>
         <path class="drawing__hidden" d={rolled.before}></path>
@@ -367,77 +361,15 @@ const frameAttributes = {
         <path class="drawing__thin" d={rolled.wrap}></path>
         <path class="drawing__thin" d={rolled.ends}></path>
       </svg>
-      <p class="drawing-note step-graphic-03__caption">
-        <span class="step-graphic-03__number">5</span>
+      <p class="drawing-note step-graphic__caption">
+        <span class="step-graphic__number">5</span>
         <span>{WORDS[4]}</span>
       </p>
     </li>
   </ol>
-  <p class="drawing-note step-graphic-03__note">
+  <p class="drawing-note step-graphic__note">
     beschriftungen
     <DraftTag />
   </p>
   <figcaption class="visually-hidden">{TEXT_ALTERNATIVE}</figcaption>
 </figure>
-
-<style>
-  /* In a work-plan phase cell the face is display: the drawing resets it. */
-  .step-graphic-03 {
-    margin: 0;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  /* Frames of a fixed width in a row, as in drawing 07: they wrap to two
-   * columns on a phone and stand one below the other in a narrow column. */
-  .step-graphic-03__frames {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 32px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .step-graphic-03__frame {
-    flex: none;
-    width: 164px;
-  }
-
-  /* Fixed size, never fluid: lines stay 1px and 2px, the dots keep their grid. */
-  .step-graphic-03__frame .drawing {
-    max-width: none;
-  }
-
-  .step-graphic-03__caption {
-    display: flex;
-    gap: 8px;
-    margin: 8px 0 0;
-    text-transform: lowercase;
-  }
-
-  .step-graphic-03__number {
-    flex: none;
-    min-width: 1.5em;
-    padding-right: 6px;
-    border-right: var(--rule-thin) solid var(--ink);
-  }
-
-  .step-graphic-03__note {
-    margin: 16px 0 0;
-    text-transform: lowercase;
-  }
-
-  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .step-graphic-03__frames {
-      gap: 24px 16px;
-    }
-  }
-
-  /* Arrow: thin line, solid head. */
-  .step-graphic-03__arrow {
-    fill: var(--ink);
-    stroke-linejoin: miter;
-  }
-</style>

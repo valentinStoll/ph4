@@ -14,27 +14,23 @@
  * round banneton (ø 22 cm), 4 units per cm, rendered at 1.5px per unit, never
  * fluid. Both are cut open here, so the dough inside is visible: the cane of
  * the basket is a stack of small rings, the cast iron a solid ink wall (heat
- * is black on this site, never a colour). Dough is the dot raster "Teig"
- * (<DrawingPatterns /> once on the page). No blue in this drawing.
+ * is black on this site, never a colour). Dough is the dot raster "Teig" at
+ * the scale of this drawing (`drawing--scale-150`, <DrawingPatterns /> once on
+ * the page). The blade is a tool and is drawn without a hand. No blue here.
  *
  * Static SVG, no script. The SVGs are aria-hidden; the figcaption says the
  * steps for screen readers.
  */
 import '../../styles/drawing.css';
+import './step-frame.css';
 import DraftTag from '../DraftTag.astro';
+import { arrowHeadPath, straightArrow } from './shared-arrow';
 import { LOAF_IN_POT, POT, POT_SCALE } from './shared-pot';
 
 interface Props {
-  /**
-   * Set where the drawing stands more than once on a page (the work plan
-   * renders every plan): makes the ids of its definitions unique.
-   */
+  /** Kept for the callers; the drawing has no ids of its own any more. */
   instance?: string;
 }
-
-const { instance = '' } = Astro.props;
-/** Id of the dot raster of this drawing. */
-const dotsId = `ph4-step-05-dots${instance}`;
 
 /**
  * Rendered px per unit of the drawing: the pot is 132px wide, the size of the
@@ -159,40 +155,22 @@ const rested = LOAF_IN_POT;
 const CUT = LOAF_IN_POT.cut;
 const cutLine = `M${CUT.from[0]} ${CUT.from[1]}L${CUT.to[0]} ${CUT.to[1]}`;
 
-/** Arrowhead of 7 by 5px, as in the other step drawings, in units. */
-const HEAD = { length: 7 / SCALE, half: 2.5 / SCALE };
-/** A thin arrow straight down, from y to y: the line and its solid head. */
-const arrowDown = (x: number, from: number, to: number) => ({
-  line: `M${x} ${from}V${round(to - HEAD.length)}`,
-  head: `M${x} ${to}L${round(x - HEAD.half)} ${round(to - HEAD.length)}H${round(x + HEAD.half)}Z`,
-});
+/** A thin arrow straight down, from y to y: the line and its solid head (shared-arrow.ts). */
+const arrowDown = (x: number, from: number, to: number) => straightArrow([x, from], [x, to], SCALE);
 const drop = arrowDown(70, 38, 86);
 const lidDown = arrowDown(70, -18, 25);
 /** The turn that follows frame 1: half a turn, bottom up. */
 const turn = {
-  line: `M50 28A20 20 0 0 1 90 ${round(29 - HEAD.length)}`,
-  head: `M90 29L${round(90 - HEAD.half)} ${round(29 - HEAD.length)}H${round(90 + HEAD.half)}Z`,
+  line: `M50 28A20 20 0 0 1 90 ${round(29 - 7 / SCALE)}`,
+  head: arrowHeadPath(90, 29, 90, SCALE),
 };
 ---
 
-<figure
-  class="step-graphic-05"
-  data-step-graphic="05"
-  style={`--step-graphic-05-dots: url(#${dotsId})`}
->
-  {/* The dot raster "Teig" at the scale of this drawing: 6px grid on screen, as on the page. */}
-  <svg class="step-graphic-05__patterns" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <pattern id={dotsId} width="4" height="4" patternUnits="userSpaceOnUse">
-        <circle cx="1" cy="1" r="0.5" fill="#111111"></circle>
-        <circle cx="3" cy="3" r="0.5" fill="#111111"></circle>
-      </pattern>
-    </defs>
-  </svg>
-  <ol class="step-graphic-05__frames">
-    <li class="step-graphic-05__frame" data-frame="1">
+<figure class="step-graphic step-graphic-05" data-step-graphic="05">
+  <ol class="step-graphic__frames">
+    <li class="step-graphic__frame" data-frame="1">
       <svg
-        class="drawing"
+        class="drawing drawing--scale-150"
         viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.width} ${FRAME.height}`}
         width={FRAME.width * SCALE}
         height={FRAME.height * SCALE}
@@ -201,8 +179,8 @@ const turn = {
       >
         <path class="drawing__thin" d={BASE_LINE} />
         <path class="drawing__thin" d={turn.line} />
-        <path class="step-graphic-05__arrowhead" d={turn.head} />
-        <path class="step-graphic-05__dough" stroke="none" d={standing.loaf.outline} />
+        <path class="drawing__arrowhead" d={turn.head} />
+        <path class="drawing__dots" stroke="none" d={standing.loaf.outline} />
         <path class="drawing__thin" d={standing.loaf.outline} />
         <path class="drawing__thin" d={standing.loaf.seam} />
         {standing.basket.rings.map((ring) => (
@@ -216,15 +194,15 @@ const turn = {
           {DRAFT_LABELS.seamUp}
         </text>
       </svg>
-      <p class="drawing-note step-graphic-05__caption">
-        <span class="step-graphic-05__number">1</span>
+      <p class="drawing-note step-graphic__caption">
+        <span class="step-graphic__number">1</span>
         <span>{DRAFT_CAPTIONS[0]}</span>
       </p>
     </li>
 
-    <li class="step-graphic-05__frame" data-frame="2">
+    <li class="step-graphic__frame" data-frame="2">
       <svg
-        class="drawing"
+        class="drawing drawing--scale-150"
         viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.width} ${FRAME.height}`}
         width={FRAME.width * SCALE}
         height={FRAME.height * SCALE}
@@ -232,28 +210,28 @@ const turn = {
         focusable="false"
       >
         <path class="drawing__thin" d={BASE_LINE} />
-        <path class="step-graphic-05__dough" stroke="none" d={turned.loaf.outline} />
+        <path class="drawing__dots" stroke="none" d={turned.loaf.outline} />
         <path class="drawing__thin" d={turned.loaf.outline} />
         {turned.basket.rings.map((ring) => (
           <circle class="drawing__thin" cx={ring.cx} cy={ring.cy} r={CANE} />
         ))}
         <path class="drawing__thin" d={drop.line} />
-        <path class="step-graphic-05__arrowhead" d={drop.head} />
-        <path class="step-graphic-05__iron" d={POT.body} />
+        <path class="drawing__arrowhead" d={drop.head} />
+        <path class="drawing__section" d={POT.body} />
         <path class="drawing__edge" d={POT.handles} />
         <text class="drawing__label" x="34" y="88.5">
           {DRAFT_LABELS.hot}
         </text>
       </svg>
-      <p class="drawing-note step-graphic-05__caption">
-        <span class="step-graphic-05__number">2</span>
+      <p class="drawing-note step-graphic__caption">
+        <span class="step-graphic__number">2</span>
         <span>{DRAFT_CAPTIONS[1]}</span>
       </p>
     </li>
 
-    <li class="step-graphic-05__frame" data-frame="3">
+    <li class="step-graphic__frame" data-frame="3">
       <svg
-        class="drawing"
+        class="drawing drawing--scale-150"
         viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.width} ${FRAME.height}`}
         width={FRAME.width * SCALE}
         height={FRAME.height * SCALE}
@@ -261,7 +239,7 @@ const turn = {
         focusable="false"
       >
         <path class="drawing__thin" d={BASE_LINE} />
-        <path class="step-graphic-05__dough" stroke="none" d={rested.outline} />
+        <path class="drawing__dots" stroke="none" d={rested.outline} />
         <path class="drawing__thin" d={rested.outline} />
         <path class="drawing__edge" d={cutLine} />
         {/* The blade of the equipment sheet, small, its edge in the cut. */}
@@ -276,18 +254,18 @@ const turn = {
           <path class="drawing__thin" d="M62 6H78V10H80V30H78V34H62V30H60V10H62Z" />
           <path class="drawing__thin" d="M70 12V28" />
         </g>
-        <path class="step-graphic-05__iron" d={POT.body} />
+        <path class="drawing__section" d={POT.body} />
         <path class="drawing__edge" d={POT.handles} />
       </svg>
-      <p class="drawing-note step-graphic-05__caption">
-        <span class="step-graphic-05__number">3</span>
+      <p class="drawing-note step-graphic__caption">
+        <span class="step-graphic__number">3</span>
         <span>{DRAFT_CAPTIONS[2]}</span>
       </p>
     </li>
 
-    <li class="step-graphic-05__frame" data-frame="4">
+    <li class="step-graphic__frame" data-frame="4">
       <svg
-        class="drawing"
+        class="drawing drawing--scale-150"
         viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.width} ${FRAME.height}`}
         width={FRAME.width * SCALE}
         height={FRAME.height * SCALE}
@@ -296,107 +274,24 @@ const turn = {
       >
         <path class="drawing__thin" d={BASE_LINE} />
         <path class="drawing__thin" d={lidDown.line} />
-        <path class="step-graphic-05__arrowhead" d={lidDown.head} />
-        <path class="step-graphic-05__dough" stroke="none" d={rested.outline} />
+        <path class="drawing__arrowhead" d={lidDown.head} />
+        <path class="drawing__dots" stroke="none" d={rested.outline} />
         <path class="drawing__thin" d={rested.outline} />
         <path class="drawing__edge" d={cutLine} />
-        <path class="step-graphic-05__iron" d={POT.body} />
+        <path class="drawing__section" d={POT.body} />
         <path class="drawing__edge" d={POT.handles} />
-        <path class="step-graphic-05__iron" d={POT.lid} />
+        <path class="drawing__section" d={POT.lid} />
         <path class="drawing__edge" d={POT.knob} />
       </svg>
-      <p class="drawing-note step-graphic-05__caption">
-        <span class="step-graphic-05__number">4</span>
+      <p class="drawing-note step-graphic__caption">
+        <span class="step-graphic__number">4</span>
         <span>{DRAFT_CAPTIONS[3]}</span>
       </p>
     </li>
   </ol>
-  <p class="drawing-note step-graphic-05__note">
+  <p class="drawing-note step-graphic__note">
     beschriftungen
     <DraftTag />
   </p>
   <figcaption class="visually-hidden">{SPOKEN}</figcaption>
 </figure>
-
-<style>
-  /* In a work-plan phase cell the face is display: the drawing resets it. */
-  .step-graphic-05 {
-    margin: 0;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  /* Frames of a fixed width in a row, as in drawing 07: they wrap to two
-   * columns on a phone and stand one below the other in a narrow column. */
-  .step-graphic-05__frames {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 32px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .step-graphic-05__frame {
-    flex: none;
-    width: 164px;
-  }
-
-  /* Fixed size, never fluid: lines stay 1px and 2px, the dots keep their grid. */
-  .step-graphic-05__frame .drawing {
-    max-width: none;
-  }
-
-  .step-graphic-05__caption {
-    display: flex;
-    gap: 8px;
-    margin: 8px 0 0;
-    text-transform: lowercase;
-  }
-
-  .step-graphic-05__number {
-    flex: none;
-    min-width: 1.5em;
-    padding-right: 6px;
-    border-right: var(--rule-thin) solid var(--ink);
-  }
-
-  .step-graphic-05__note {
-    margin: 16px 0 0;
-    text-transform: lowercase;
-  }
-
-  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .step-graphic-05__frames {
-      gap: 24px 16px;
-    }
-  }
-
-  .step-graphic-05__patterns {
-    position: absolute;
-    width: 0;
-    height: 0;
-    overflow: hidden;
-  }
-
-  .step-graphic-05__dough {
-    fill: var(--step-graphic-05-dots);
-  }
-
-  .step-graphic-05__arrowhead {
-    fill: var(--ink);
-    stroke: none;
-  }
-
-  /* 10px on screen at 1.5px per unit. */
-  .step-graphic-05 .drawing__label {
-    font-size: 6.667px;
-  }
-
-  /* Cast iron in section: solid ink (own line type of drawings 05 and 06). */
-  .step-graphic-05__iron {
-    fill: var(--ink);
-    stroke: none;
-  }
-</style>

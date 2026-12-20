@@ -5,9 +5,11 @@
  * stands on the base line y = 96, centred on x = 70, and pieces with a measure
  * share one scale (4 units per cm), so a row of them reads as a typology.
  * The SVG is rendered at a fixed scale (EQUIPMENT_SCALE px per unit), never
- * fluid, so lines stay 1px and 2px and the mono labels are 10px.
+ * fluid, so lines stay 1px and 2px and the mono labels are 10px: 5px per cm,
+ * the scale "Typologie" (the work-step drawings are "Arbeit", 6px per cm).
  * Line types: src/styles/drawing.css. The starter in the jar uses the dot
- * raster "Teig": render <DrawingPatterns /> once on the page.
+ * raster "Teig" at this scale (`drawing--scale-125`, 6px grid on screen):
+ * render <DrawingPatterns /> once on the page.
  *
  * `width` and `height` are Valentin's measures as text ("ø 22 cm"); each adds
  * a dimension line (line, end ticks, label) along the drawn span. Without
@@ -16,6 +18,7 @@
  */
 import '../styles/drawing.css';
 import type { EquipmentKind } from '../lib/equipment';
+import { LOAF_IN_POT, POT_VIEW } from './step-graphics/shared-pot';
 
 interface Props {
   kind: EquipmentKind;
@@ -35,7 +38,7 @@ const { kind, width, height, accent = false, label } = Astro.props;
 const SPANS: Partial<Record<EquipmentKind, { x: [number, number]; y?: [number, number] }>> = {
   'basket-round': { x: [26, 114], y: [58, 96] },
   'basket-oval': { x: [20, 120], y: [36, 96] },
-  pot: { x: [26, 114], y: [52, 96] },
+  pot: { x: [26, 114], y: [50, 96] },
   roaster: { x: [12, 128] },
   'loaf-tin': { x: [27, 113], y: [52, 96] },
 };
@@ -47,7 +50,7 @@ if ((width && !span) || (height && !span?.y)) {
 /** A bare drawing shows only the part of the frame its piece fills: x from, x to, y from. */
 const BARE: Record<EquipmentKind, [number, number, number]> = {
   'starter-jar': [40, 100, 10],
-  pot: [10, 130, 40],
+  pot: [10, 130, 26],
   roaster: [0, 140, 40],
   'loaf-tin': [20, 120, 46],
   'basket-round': [20, 120, 52],
@@ -76,7 +79,7 @@ const middle = ([from, to]: [number, number]) => (from + to) / 2;
 ---
 
 <svg
-  class="drawing equipment-figure"
+  class="drawing drawing--scale-125 equipment-figure"
   viewBox={`${frame.left} ${frame.top} ${frame.width} ${frame.height}`}
   width={frame.width * EQUIPMENT_SCALE}
   height={frame.height * EQUIPMENT_SCALE}
@@ -104,12 +107,12 @@ const middle = ([from, to]: [number, number]) => (from + to) / 2;
   )}
   {kind === 'pot' && (
     <>
-      {/* Round cast-iron pot with lid; the loaf dashed inside. */}
-      <path class="drawing__edge" d="M26 66 V90 Q26 96 32 96 H108 Q114 96 114 90 V66 Z" />
-      <path class="drawing__edge" d="M26 72 H16 V78 H26 M114 72 H124 V78 H114" />
-      <path class="drawing__edge" d="M24 66 Q70 38 116 66 Z" />
-      <path class="drawing__edge" d="M64 52 V46 H76 V52" />
-      <path class="drawing__hidden" d="M44 96 C44 72 96 72 96 96" />
+      {/* The cast-iron pot of drawings 05 and 06 (shared-pot.ts), as a view; the loaf dashed inside. */}
+      <path class="drawing__edge" d={POT_VIEW.body} />
+      <path class="drawing__edge" d={POT_VIEW.handles} />
+      <path class="drawing__edge" d={POT_VIEW.lid} />
+      <path class="drawing__edge" d={POT_VIEW.knob} />
+      <path class="drawing__hidden" d={LOAF_IN_POT.outline} />
     </>
   )}
   {kind === 'roaster' && (
@@ -228,10 +231,5 @@ const middle = ([from, to]: [number, number]) => (from + to) / 2;
   .equipment-figure {
     flex: none;
     max-width: none;
-  }
-
-  /* 10px on screen, whatever the scale of the drawing. */
-  .equipment-figure .drawing__label {
-    font-size: calc(10px / var(--equipment-scale));
   }
 </style>

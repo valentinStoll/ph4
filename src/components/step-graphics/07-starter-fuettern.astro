@@ -13,15 +13,17 @@
  *
  * One part is PART px high in every frame, so the heights can be compared
  * across the row: rest 1, fed 3, doubled 6. Starter is the dot raster "Teig"
- * (needs <DrawingPatterns /> once on the page); flour is a finer stipple that
- * only this drawing uses (pattern below, scoped by its id). Static SVG, fixed
- * size, no script.
+ * and flour the finer raster "Mehl" (both from <DrawingPatterns />, once on
+ * the page). The jar is a detail at a free scale, larger than the "Arbeit"
+ * level of the other step drawings. Static SVG, fixed size, no script.
  *
  * The SVGs are aria-hidden; the caption of each frame says what it shows.
  */
 import '../../styles/drawing.css';
+import './step-frame.css';
 import DraftTag from '../DraftTag.astro';
 import { getStarter } from '../../lib/recipes';
+import { arrowHead } from './shared-arrow';
 
 const starter = (await getStarter()).data;
 /** "1:1:1" from the starter content, set with thin spaces around the colons. */
@@ -87,23 +89,13 @@ const scale = (levels: number[]) =>
   `M${SCALE_X} ${Math.min(...levels)}V${Math.max(...levels)}` +
   levels.map((y) => `M${SCALE_X - 4} ${y}H${SCALE_X + 4}`).join('');
 const LABEL_X = SCALE_X + 9;
+/** The turn of the spoon ends in the shared arrowhead (shared-arrow.ts). */
+const STIR_ARROW_HEAD = arrowHead(64.6, 28.2, -16);
 ---
 
 <figure class="step-graphic step-graphic-07" data-step-graphic="07">
-  <svg class="step-graphic-07__patterns" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <pattern id="ph4-step-07-flour" width="5" height="5" patternUnits="userSpaceOnUse">
-        <circle cx="0.8" cy="1" r="0.4" fill="#111111"></circle>
-        <circle cx="3.2" cy="0.6" r="0.4" fill="#111111"></circle>
-        <circle cx="2" cy="2.8" r="0.4" fill="#111111"></circle>
-        <circle cx="4.4" cy="3.4" r="0.4" fill="#111111"></circle>
-        <circle cx="0.6" cy="4.2" r="0.4" fill="#111111"></circle>
-      </pattern>
-    </defs>
-  </svg>
-
-  <ol class="step-graphic-07__frames">
-    <li class="step-graphic-07__frame" data-frame="rest">
+  <ol class="step-graphic__frames">
+    <li class="step-graphic__frame" data-frame="rest">
       <svg
         class="drawing"
         width={FRAME.width}
@@ -117,13 +109,13 @@ const LABEL_X = SCALE_X + 9;
         <path class="drawing__thin" d={REST_SURFACE}></path>
         <path class="drawing__edge" d={GLASS}></path>
       </svg>
-      <p class="drawing-note step-graphic-07__caption">
-        <span class="step-graphic-07__number">1</span>
+      <p class="drawing-note step-graphic__caption">
+        <span class="step-graphic__number">1</span>
         {DRAFT_CAPTIONS[0]}
       </p>
     </li>
 
-    <li class="step-graphic-07__frame" data-frame="parts">
+    <li class="step-graphic__frame" data-frame="parts">
       <svg
         class="drawing"
         width={FRAME.width}
@@ -134,7 +126,7 @@ const LABEL_X = SCALE_X + 9;
       >
         <path class="drawing__thin" d={BASE_LINE}></path>
         <path class="drawing__dots" stroke="none" d={filled(level(1))}></path>
-        <path class="step-graphic-07__flour" stroke="none" d={layer(level(2), level(1))}></path>
+        <path class="drawing__flour" stroke="none" d={layer(level(2), level(1))}></path>
         <path
           class="drawing__thin"
           d={`M10 ${level(1)}H86M10 ${level(2)}H86M10 ${level(3)}H86`}
@@ -156,15 +148,15 @@ const LABEL_X = SCALE_X + 9;
           {DRAFT_LABELS.starter}
         </text>
       </svg>
-      <p class="drawing-note step-graphic-07__caption">
-        <span class="step-graphic-07__number">2</span>
+      <p class="drawing-note step-graphic__caption">
+        <span class="step-graphic__number">2</span>
         <span>
           {DRAFT_CAPTIONS[1]} <span class="step-graphic-07__ratio">{ratio}</span>
         </span>
       </p>
     </li>
 
-    <li class="step-graphic-07__frame" data-frame="stir">
+    <li class="step-graphic__frame" data-frame="stir">
       <svg
         class="drawing"
         width={FRAME.width}
@@ -179,13 +171,13 @@ const LABEL_X = SCALE_X + 9;
         {/* The spoon leans in the glass; what is sunk in the starter is dashed. */}
         <g transform="rotate(17.35 40 150)">
           <ellipse
-            class="drawing__paper step-graphic-07__sunk"
+            class="drawing__paper drawing__hidden drawing__hidden--fine"
             cx="40"
             cy="150"
             rx="8"
             ry="13"
           ></ellipse>
-          <path class="step-graphic-07__sunk" d="M38 137V122M42 137V122"></path>
+          <path class="drawing__hidden drawing__hidden--fine" d="M38 137V122M42 137V122"></path>
           <path
             class="drawing__paper drawing__edge"
             d="M38 122L37 18Q37 15 40 15Q43 15 43 18L42 122"
@@ -194,15 +186,15 @@ const LABEL_X = SCALE_X + 9;
         <path class="drawing__edge" d={GLASS}></path>
         {/* The turn of the spoon: an open ring around the handle. */}
         <path class="drawing__thin" d="M86 27.9A20 7 0 1 1 63.1 28.6"></path>
-        <path class="step-graphic-07__arrowhead" d="M64.1 28.3L58.6 32.6L57.2 27.6Z"></path>
+        <polygon class="drawing__arrowhead" points={STIR_ARROW_HEAD}></polygon>
       </svg>
-      <p class="drawing-note step-graphic-07__caption">
-        <span class="step-graphic-07__number">3</span>
+      <p class="drawing-note step-graphic__caption">
+        <span class="step-graphic__number">3</span>
         {DRAFT_CAPTIONS[2]}
       </p>
     </li>
 
-    <li class="step-graphic-07__frame" data-frame="mark">
+    <li class="step-graphic__frame" data-frame="mark">
       <svg
         class="drawing"
         width={FRAME.width}
@@ -241,86 +233,21 @@ const LABEL_X = SCALE_X + 9;
           {DRAFT_LABELS.doubled}
         </text>
       </svg>
-      <p class="drawing-note step-graphic-07__caption">
-        <span class="step-graphic-07__number">4</span>
+      <p class="drawing-note step-graphic__caption">
+        <span class="step-graphic__number">4</span>
         {DRAFT_CAPTIONS[3]}
       </p>
     </li>
   </ol>
 
-  <figcaption class="drawing-note step-graphic-07__note">
+  <figcaption class="drawing-note step-graphic__note">
     beschriftungen
     <DraftTag />
   </figcaption>
 </figure>
 
 <style>
-  .step-graphic-07 {
-    margin: 0;
-  }
-
-  .step-graphic-07__patterns {
-    position: absolute;
-    width: 0;
-    height: 0;
-    overflow: hidden;
-  }
-
-  /* Fixed frame width, never fluid: lines stay 1px and 2px, labels 10px. */
-  .step-graphic-07__frames {
-    display: grid;
-    grid-template-columns: repeat(4, 164px);
-    gap: 24px 32px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .step-graphic-07__frame .drawing {
-    flex: none;
-    max-width: none;
-  }
-
-  .step-graphic-07__caption {
-    display: flex;
-    gap: 8px;
-    margin: 8px 0 0;
-  }
-
-  .step-graphic-07__number {
-    flex: none;
-    min-width: 1.5em;
-    padding-right: 6px;
-    border-right: var(--rule-thin) solid var(--ink);
-  }
-
   .step-graphic-07__ratio {
     white-space: nowrap;
-  }
-
-  .step-graphic-07__note {
-    margin-top: 16px;
-  }
-
-  .step-graphic-07__flour {
-    fill: url('#ph4-step-07-flour');
-  }
-
-  .step-graphic-07__sunk {
-    stroke-width: 1px;
-    stroke-dasharray: 3 2;
-  }
-
-  .step-graphic-07__arrowhead {
-    fill: var(--ink);
-    stroke: none;
-  }
-
-  /* Phone: two frames per row. */
-  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .step-graphic-07__frames {
-      grid-template-columns: repeat(2, 164px);
-      gap: 24px 16px;
-    }
   }
 </style>

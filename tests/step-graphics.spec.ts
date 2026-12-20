@@ -296,16 +296,30 @@ test('both plans render their drawings with ids of their own, and the visible on
     const clipped = [...table.querySelectorAll('[data-step-graphic] [clip-path]')].map((element) =>
       idOf(element.getAttribute('clip-path')!),
     );
+    // The rasters are defined once on the page (DrawingPatterns), outside the plans.
     const filled = [
-      ...table.querySelectorAll<SVGElement>('.step-graphic-05__dough, .step-graphic-06__dough'),
+      ...table.querySelectorAll<SVGElement>('[data-step-graphic] .drawing__dots'),
     ].map((element) => idOf(getComputedStyle(element).fill));
-    return [...clipped, ...filled].map((id) => ({
-      id,
-      inVisiblePlan: !!id && table.contains(document.getElementById(id)),
-    }));
+    return {
+      clipped: clipped.map((id) => ({
+        id,
+        inVisiblePlan: !!id && table.contains(document.getElementById(id)),
+      })),
+      rasters: [...new Set(filled)].map((id) => ({
+        id,
+        onPage: document.getElementById(id)?.tagName.toLowerCase() === 'pattern',
+      })),
+    };
   });
-  expect(references.length).toBeGreaterThan(10);
-  for (const reference of references) expect(reference.inVisiblePlan, reference.id).toBe(true);
+  expect(references.clipped.length).toBeGreaterThan(10);
+  for (const reference of references.clipped)
+    expect(reference.inVisiblePlan, reference.id).toBe(true);
+  // Dough at 1px per unit and at 1.5px per unit (drawings 05 and 06): one raster each.
+  expect(references.rasters.map(({ id }) => id).sort()).toEqual([
+    'ph4-drawing-dots',
+    'ph4-drawing-dots-150',
+  ]);
+  for (const raster of references.rasters) expect(raster.onPage, raster.id).toBe(true);
 });
 
 /** Size of every drawing row of the visible plan and where it starts in the table. */

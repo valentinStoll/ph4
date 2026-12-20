@@ -49,6 +49,8 @@ const spoken = (piece: Props['pieces'][number]) =>
     padding: var(--space-s) var(--space-s) var(--space-xs);
     border: var(--rule) solid var(--ink);
     background: var(--sheet);
+    /* Paper-filled parts of a drawing take the tone of this sheet. */
+    --drawing-paper: var(--sheet);
   }
 
   .equipment-sheet__pieces {

@@ -1,17 +1,50 @@
 ---
 /**
  * SVG patterns of the family "Zeichnung" (src/styles/drawing.css): render once
- * per page that uses `.drawing__dots`. The dot raster means "Teig", as in the
- * legend of the schedule: 1.5px ink dots on a 6px grid, offset rows.
+ * per page that uses a raster. The rasters are one small family, defined only
+ * here (style round 2026-12-20, proposals 3 and 4):
+ *
+ * - "Teig" (`.drawing__dots`): 1.5px ink dots on a 6px grid, offset rows.
+ *   Dough and starter in every drawing, and the dough in the schedule bar
+ *   (ScheduleBar.css draws the same raster in CSS).
+ * - "Mehl" (`.drawing__flour`): 0.8px dots, five on a 5px tile, loose. Dry
+ *   flour (drawing 07).
+ *
+ * A pattern scales with the drawing that uses it, so "Teig" exists once per
+ * scale in use (1, 1.25 and 1.5px per unit): on screen the grid is 6px
+ * everywhere. No raster is finer than 4px.
  */
 import '../styles/drawing.css';
+
+/** Rendered px per unit → id suffix. */
+const DOUGH_SCALES = [
+  { scale: 1, id: 'ph4-drawing-dots' },
+  { scale: 1.25, id: 'ph4-drawing-dots-125' },
+  { scale: 1.5, id: 'ph4-drawing-dots-150' },
+];
+const GRID = 6;
+const DOT_RADIUS = 0.75;
 ---
 
 <svg class="drawing-patterns" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
-    <pattern id="ph4-drawing-dots" width="6" height="6" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="0.75" fill="#111111"></circle>
-      <circle cx="4.5" cy="4.5" r="0.75" fill="#111111"></circle>
+    {DOUGH_SCALES.map(({ scale, id }) => (
+      <pattern id={id} width={GRID / scale} height={GRID / scale} patternUnits="userSpaceOnUse">
+        <circle cx={GRID / 4 / scale} cy={GRID / 4 / scale} r={DOT_RADIUS / scale} fill="#111111" />
+        <circle
+          cx={(GRID * 3) / 4 / scale}
+          cy={(GRID * 3) / 4 / scale}
+          r={DOT_RADIUS / scale}
+          fill="#111111"
+        />
+      </pattern>
+    ))}
+    <pattern id="ph4-drawing-flour" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="0.8" cy="1" r="0.4" fill="#111111"></circle>
+      <circle cx="3.2" cy="0.6" r="0.4" fill="#111111"></circle>
+      <circle cx="2" cy="2.8" r="0.4" fill="#111111"></circle>
+      <circle cx="4.4" cy="3.4" r="0.4" fill="#111111"></circle>
+      <circle cx="0.6" cy="4.2" r="0.4" fill="#111111"></circle>
     </pattern>
   </defs>
 </svg>

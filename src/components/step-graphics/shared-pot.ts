@@ -1,8 +1,9 @@
 /**
  * Valentin's cast-iron pot in section, for the work-step drawings 05 (Vom
  * Gärkorb in den Topf) and 06 (Backen): ø 22 cm, 11.5 cm high without the
- * lid, 4 units per cm, rendered at 1.5px per unit, the size of the vessels
- * in the other step drawings.
+ * lid, 4 units per cm, rendered at 1.5px per unit: 6px per cm, the scale
+ * "Arbeit" of the step drawings (the equipment sheet shows the same pot as
+ * a view at 5px per cm, `POT_VIEW`).
  *
  * Round 4 (Valentin, 2026-12-20): more detail, in proportion to the other
  * drawings, and taller, so the risen loaf of drawing 06 stays below the rim.
@@ -30,6 +31,21 @@ export const POT = {
   lid: 'M23.5 50V47.6Q70 29.6 116.5 47.6V50H110.4V53.4H108.2V49.6Q70 35.2 31.8 49.6V53.4H29.6V50Z',
   /** The knob of the lid: 2px edge. */
   knob: 'M67 39V35.4H63Q61.6 35.4 61.6 34V32.2Q61.6 30.8 63 30.8H77Q78.4 30.8 78.4 32.2V34Q78.4 35.4 77 35.4H73V39',
+};
+
+/**
+ * The same pot as a view from the side, for the equipment sheet
+ * (EquipmentFigure "pot"; style round 2026-12-20, proposal 2): the outer
+ * contours of the section above, all 2px edges, with the same handles and
+ * the same knob. A view is an outline, a cut through cast iron is solid ink.
+ */
+export const POT_VIEW = {
+  /** Body with the bead of the rim. */
+  body: 'M24.5 50H115.5V53.2H114V90Q114 96 108 96H32Q26 96 26 90V53.2H24.5Z',
+  /** The domed lid on the rim. */
+  lid: 'M23.5 50V47.6Q70 29.6 116.5 47.6V50Z',
+  handles: POT.handles,
+  knob: POT.knob,
 };
 
 const round = (value: number) => Math.round(value * 100) / 100;

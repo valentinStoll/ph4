@@ -7,6 +7,9 @@
  * the near one; each flap lies on the one before, so the row reads as a
  * zigzag lacing.
  *
+ * The flaps are pulled by hand, but no hand is drawn: seven flaps in a basket
+ * 90px wide leave no room for one, and the arrow says the pull (proposal 9).
+ *
  * Line types from src/styles/drawing.css: 2px for the basket, 1px for the
  * loaf, the seam, the flaps and the one cane ring (dough is drawn thin in all
  * step drawings, 2px is for vessels). A flap hides
@@ -19,26 +22,37 @@
  * TODO(valentin): the words in the frames and the text alternative are drafts.
  */
 import '../../styles/drawing.css';
+import './step-frame.css';
 import DraftTag from '../DraftTag.astro';
-import { arrowAlong, coveredBy, pathOf, smooth, type Point } from './03-einrollen.geometry';
+import { coveredBy, pathOf, smooth, type Point } from './03-einrollen.geometry';
+import { arrowAlong } from './shared-arrow';
 
-/** The frame shows y 10 to 200 of the drawing; number and word are a caption under it. */
-const FRAME = { top: 10, width: 164, height: 190 };
+/** The frame shows y 24 to 190 of the drawing; number and word are a caption under it. */
+const FRAME = { top: 24, width: 164, height: 166 };
 
+/**
+ * Scale "Arbeit", 6px per cm. The basket is Valentin's oval banneton,
+ * 25 × 15 cm (the measure of the equipment sheet; style round 2026-12-20,
+ * proposal 13): 150 by 90px, its long axis away from the body. No measure is
+ * written in this drawing.
+ */
+const CM = 6;
 /** The basket and the loaf share one centre. */
 const CENTRE_X = 82;
 const CENTRE_Y = 104;
-const BASKET = { radiusX: 72, radiusY: 90 };
+const BASKET = { radiusX: (15 * CM) / 2, radiusY: (25 * CM) / 2 };
 /** The one ring of the cane that is drawn (Valentin: less detail in the basket). */
-const RIM = { radiusX: 64, radiusY: 82 };
-const LOAF = { radiusX: 51, radiusY: 71 };
+const RIM = { radiusX: BASKET.radiusX - 6, radiusY: BASKET.radiusY - 6 };
+const LOAF = { radiusX: 31, radiusY: 61 };
+/** The flaps are drawn for a loaf 51 wide at each side; a narrower loaf has shorter flaps. */
+const REACH = LOAF.radiusX / 51;
 
 /** The flaps: 7 in a row from the far end, in turns from the left (even) and the right. */
 const FLAP_COUNT = 7;
-const FIRST_FLAP_Y = 57;
-const FLAP_STEP = 14.5;
+const FIRST_FLAP_Y = 60;
+const FLAP_STEP = 12.6;
 /** How far inside the edge of the loaf a flap starts. */
-const ROOT_INSET = 9;
+const ROOT_INSET = 6;
 const flapY = (index: number) => FIRST_FLAP_Y + index * FLAP_STEP;
 /** -1: pulled from the left edge, 1: from the right edge. */
 const flapSide = (index: number) => (index % 2 === 0 ? -1 : 1);
@@ -72,37 +86,41 @@ function flap(index: number, flapsLaid: number) {
   const side = flapSide(index);
   const y = flapY(index);
   // `reach` runs from the edge the flap comes from (negative) across the seam (positive).
-  const at = (reach: number, dy: number): Point => [CENTRE_X - side * reach, y + dy];
+  const at = (reach: number, dy: number): Point => [CENTRE_X - side * reach * REACH, y + dy];
   // The root sits a little inside the edge of the loaf (the dough is pinched
   // there and pulled), the tip a short way beyond the seam (Valentin,
   // 2026-12-20: the flaps a little shorter).
-  const rootTop = at(-loafHalfWidth(y - 7, side, flapsLaid) + ROOT_INSET, -7);
-  const rootBottom = at(-loafHalfWidth(y + 7.5, side, flapsLaid) + ROOT_INSET, 7.5);
+  const rootAt = (dy: number): Point => [
+    CENTRE_X + side * (loafHalfWidth(y + dy, side, flapsLaid) - ROOT_INSET),
+    y + dy,
+  ];
+  const rootTop = rootAt(-6);
+  const rootBottom = rootAt(6.5);
   // It runs at a slant towards the near end, so the row reads as a zigzag.
   const edge = smooth([
     rootTop,
-    at(-27, -7),
-    at(-15, -3.5),
-    at(-3, 1.5),
-    at(6, 6.5),
-    at(9.5, 11.5),
-    at(6.5, 15.5),
-    at(-2, 14.8),
-    at(-14, 11.5),
-    at(-26, 10),
+    at(-27, -6),
+    at(-15, -3),
+    at(-3, 1.3),
+    at(6, 5.6),
+    at(9.5, 10),
+    at(6.5, 13.5),
+    at(-2, 12.9),
+    at(-14, 10),
+    at(-26, 8.7),
     rootBottom,
   ]);
-  const move = smooth([at(-33, 1), at(-19, 3.5), at(0, 9)]);
+  const move = smooth([at(-36, 1), at(-19, 3), at(4, 8)]);
   return { edge, area: edge, move };
 }
 
 /** Wavy seam along the middle of the loaf. */
 const seam = smooth([
   [CENTRE_X, CENTRE_Y - LOAF.radiusY + 7],
-  [CENTRE_X + 1.2, CENTRE_Y - 40],
-  [CENTRE_X - 1, CENTRE_Y - 14],
-  [CENTRE_X + 0.8, CENTRE_Y + 12],
-  [CENTRE_X - 1.2, CENTRE_Y + 38],
+  [CENTRE_X + 1.2, CENTRE_Y - 34],
+  [CENTRE_X - 1, CENTRE_Y - 12],
+  [CENTRE_X + 0.8, CENTRE_Y + 10],
+  [CENTRE_X - 1.2, CENTRE_Y + 33],
   [CENTRE_X, CENTRE_Y + LOAF.radiusY - 7],
 ]);
 
@@ -134,14 +152,14 @@ const TEXT_ALTERNATIVE =
   'Vernähen in drei Bildern, der Laib im Gärkorb von oben, Naht oben. 1: Am hinteren Ende eine kleine Teiglasche vom linken Rand über die Naht ziehen. 2: Die nächste Lasche vom rechten Rand darüberlegen. 3: Im Wechsel weiter bis zum vorderen Ende, die Laschen überlappen sich im Zickzack.';
 
 /** Leader from the seam to its word outside the basket, at the near right corner of frame 1. */
-const SEAM_WORD_AT: Point = [134, 196];
-const seamLeader = `M${CENTRE_X + 1} ${CENTRE_Y + 44}L${SEAM_WORD_AT[0] - 8} ${SEAM_WORD_AT[1] - 3.5}H${SEAM_WORD_AT[0] - 2}`;
+const SEAM_WORD_AT: Point = [136, 186];
+const seamLeader = `M${CENTRE_X + 1} ${CENTRE_Y + 40}L${SEAM_WORD_AT[0] - 8} ${SEAM_WORD_AT[1] - 3.5}H${SEAM_WORD_AT[0] - 2}`;
 ---
 
-<figure class="step-graphic-04" data-step-graphic="04">
-  <ol class="step-graphic-04__frames">
+<figure class="step-graphic step-graphic-04" data-step-graphic="04">
+  <ol class="step-graphic__frames">
     {FRAMES.map((frame, index) => (
-      <li class="step-graphic-04__frame" data-frame={index + 1}>
+      <li class="step-graphic__frame" data-frame={index + 1}>
         <svg
           class="drawing"
           width={FRAME.width}
@@ -167,7 +185,7 @@ const seamLeader = `M${CENTRE_X + 1} ${CENTRE_Y + 44}L${SEAM_WORD_AT[0] - 8} ${S
           <path class="drawing__dots" stroke="none" d={frame.outline} />
           <path class="drawing__thin" d={frame.outline} />
           <path class="drawing__thin" d={frame.lines} />
-          {frame.move && <path class="step-graphic-04__arrow" d={frame.move} />}
+          {frame.move && <path class="drawing__arrow" d={frame.move} />}
           {index === 0 && (
             <>
               <path class="drawing__thin" d={seamLeader} />
@@ -177,78 +195,16 @@ const seamLeader = `M${CENTRE_X + 1} ${CENTRE_Y + 44}L${SEAM_WORD_AT[0] - 8} ${S
             </>
           )}
         </svg>
-        <p class="drawing-note step-graphic-04__caption">
-          <span class="step-graphic-04__number">{index + 1}</span>
+        <p class="drawing-note step-graphic__caption">
+          <span class="step-graphic__number">{index + 1}</span>
           <span>{frame.word}</span>
         </p>
       </li>
     ))}
   </ol>
-  <p class="drawing-note step-graphic-04__note">
+  <p class="drawing-note step-graphic__note">
     beschriftungen
     <DraftTag />
   </p>
   <figcaption class="visually-hidden">{TEXT_ALTERNATIVE}</figcaption>
 </figure>
-
-<style>
-  /* In a work-plan phase cell the face is display: the drawing resets it. */
-  .step-graphic-04 {
-    margin: 0;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  /* Frames of a fixed width in a row, as in drawing 07: they wrap to two
-   * columns on a phone and stand one below the other in a narrow column. */
-  .step-graphic-04__frames {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 32px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .step-graphic-04__frame {
-    flex: none;
-    width: 164px;
-  }
-
-  /* Fixed size, never fluid: lines stay 1px and 2px, the dots keep their grid. */
-  .step-graphic-04__frame .drawing {
-    max-width: none;
-  }
-
-  .step-graphic-04__caption {
-    display: flex;
-    gap: 8px;
-    margin: 8px 0 0;
-    text-transform: lowercase;
-  }
-
-  .step-graphic-04__number {
-    flex: none;
-    min-width: 1.5em;
-    padding-right: 6px;
-    border-right: var(--rule-thin) solid var(--ink);
-  }
-
-  .step-graphic-04__note {
-    margin: 16px 0 0;
-    text-transform: lowercase;
-  }
-
-  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .step-graphic-04__frames {
-      gap: 24px 16px;
-    }
-  }
-
-  /* Arrow: thin line, solid head. */
-  .step-graphic-04__arrow {
-    fill: var(--ink);
-    stroke-linejoin: miter;
-  }
-</style>

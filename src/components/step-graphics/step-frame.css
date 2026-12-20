@@ -1,0 +1,67 @@
+/*
+ * Frame, caption and note shared by the work-step drawings 01 to 08 (style
+ * round 2026-12-20, proposal 11): one set of rules instead of a copy per
+ * drawing. Import it in the drawing (`import './step-frame.css'`).
+ *
+ *   .step-graphic            the <figure>
+ *   .step-graphic__frames    the row of frames: fixed 164px wide, they wrap
+ *   .step-graphic__frame     one frame with its caption
+ *   .step-graphic__caption   "number | word" under a frame
+ *   .step-graphic__number    the number, with the thin rule after it
+ *   .step-graphic__note      the mono line under the row
+ *
+ * Drawing 06 is the one exception by design: two states side by side, not a
+ * sequence, so its frames carry temperature and time and no numbers.
+ */
+
+/* In a work-plan phase cell the face is display: the drawing resets it. */
+.step-graphic {
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.step-graphic__frames {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-graphic__frame {
+  flex: none;
+  width: 164px;
+}
+
+/* Fixed size, never fluid: lines stay 1px and 2px, the dots keep their grid. */
+.step-graphic__frame .drawing {
+  max-width: none;
+}
+
+.step-graphic__caption {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 0;
+  text-transform: lowercase;
+}
+
+.step-graphic__number {
+  flex: none;
+  min-width: 1.5em;
+  padding-right: 6px;
+  border-right: var(--rule-thin) solid var(--ink);
+}
+
+.step-graphic__note {
+  margin: 16px 0 0;
+  text-transform: lowercase;
+}
+
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+  .step-graphic__frames {
+    gap: 24px 16px;
+  }
+}
