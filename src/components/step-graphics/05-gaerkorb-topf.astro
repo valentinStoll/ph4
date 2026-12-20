@@ -9,8 +9,9 @@
  * The seam is drawn in frame 1 only (Valentin, 2026-12-20).
  *
  * Shapes and scale follow the equipment drawings (EquipmentFigure): the pot
- * is Valentin's cast-iron pot (ø 22 cm, 11 cm high), the basket his round
- * banneton (ø 22 cm), 4 units per cm, rendered at 1.5px per unit, never
+ * is Valentin's cast-iron pot (ø 22 cm; its section with wall thickness, rim,
+ * handles and lid is shared with drawing 06, shared-pot.ts), the basket his
+ * round banneton (ø 22 cm), 4 units per cm, rendered at 1.5px per unit, never
  * fluid. Both are cut open here, so the dough inside is visible: the cane of
  * the basket is a stack of small rings, the cast iron a solid ink wall (heat
  * is black on this site, never a colour). Dough is the dot raster "Teig"
@@ -21,14 +22,15 @@
  */
 import '../../styles/drawing.css';
 import DraftTag from '../DraftTag.astro';
+import { LOAF_IN_POT, POT, POT_SCALE } from './shared-pot';
 
 /**
  * Rendered px per unit of the drawing: the pot is 132px wide, the size of the
  * vessels in drawings 01, 02 and 07 (EquipmentFigure draws at 1.25).
  */
-const SCALE = 1.5;
-/** Every frame is 164px wide, as in drawing 07, and shows y -8 to 100; the pieces stand on y = 96. */
-const FRAME = { left: 70 - 82 / SCALE, top: -8, width: 164 / SCALE, height: 108 };
+const SCALE = POT_SCALE;
+/** Every frame is 164px wide, as in drawing 07, and shows y -24 to 100; the pieces stand on y = 96. */
+const FRAME = { left: 70 - 82 / SCALE, top: -24, width: 164 / SCALE, height: 124 };
 /** Base line under the pieces, on the pixel grid. */
 const BASE_LINE = `M${FRAME.left} 97.667H${FRAME.left + FRAME.width}`;
 const round = (value: number) => Math.round(value * 100) / 100;
@@ -45,23 +47,6 @@ const DRAFT_CAPTIONS = [
 // TODO(valentin): text alternative of the drawing, a draft.
 const SPOKEN =
   'Vier Bilder: Der Laib liegt mit der Naht nach oben im Gärkorb. Der Korb wird über dem heißen Topf umgedreht, der Laib fällt heraus. Der Laib liegt mit der Naht nach unten im Topf und wird schräg eingeschnitten. Der Deckel kommt drauf.';
-
-/** The cast-iron pot in section (outline of EquipmentFigure "pot"), open at the top. */
-const POT = {
-  wall: 'M26 66V90Q26 96 32 96H108Q114 96 114 90V66',
-  handles: 'M26 72H16V78H26M114 72H124V78H114',
-  lid: 'M24 66Q70 38 116 66Z',
-  knob: 'M64 52V46H76V52',
-};
-
-/** The loaf at rest in the pot, 20 cm wide, seam down, with its top at `top`. */
-function loafInPot(top: number) {
-  const base = 94.5;
-  const shoulder = round(top + (base - top) * 0.17);
-  return {
-    outline: `M38 ${base}C31 ${base} 29.5 89 30.5 84C33 ${shoulder} 50 ${top} 70 ${top}C90 ${top} 107 ${shoulder} 109.5 84C110.5 89 109 ${base} 102 ${base}Z`,
-  };
-}
 
 /** Radius of one cane ring of the basket wall. */
 const CANE = 2.1;
@@ -155,11 +140,11 @@ function loafFromBasket(rim: number, flipped: boolean, slip = 0) {
 }
 
 const standing = { basket: basket(57.7, false), loaf: loafFromBasket(57.7, false) };
-const turned = { basket: basket(33, true), loaf: loafFromBasket(33, true, 9) };
-const rested = loafInPot(69);
+const turned = { basket: basket(17, true), loaf: loafFromBasket(17, true, 9) };
+const rested = LOAF_IN_POT;
 
-/** The slanted cut, 1 cm deep (4 units), left of the top of the loaf. */
-const CUT = { from: [53.1, 70.3], to: [55.9, 73.1] };
+/** The slanted cut of the loaf (shared-pot.ts). */
+const CUT = LOAF_IN_POT.cut;
 const cutLine = `M${CUT.from[0]} ${CUT.from[1]}L${CUT.to[0]} ${CUT.to[1]}`;
 
 /** Arrowhead of 7 by 5px, as in the other step drawings, in units. */
@@ -169,8 +154,8 @@ const arrowDown = (x: number, from: number, to: number) => ({
   line: `M${x} ${from}V${round(to - HEAD.length)}`,
   head: `M${x} ${to}L${round(x - HEAD.half)} ${round(to - HEAD.length)}H${round(x + HEAD.half)}Z`,
 });
-const drop = arrowDown(70, 54, 88);
-const lidDown = arrowDown(70, 14, 40);
+const drop = arrowDown(70, 38, 86);
+const lidDown = arrowDown(70, -18, 25);
 /** The turn that follows frame 1: half a turn, bottom up. */
 const turn = {
   line: `M50 28A20 20 0 0 1 90 ${round(29 - HEAD.length)}`,
@@ -238,9 +223,10 @@ const turn = {
         ))}
         <path class="drawing__thin" d={drop.line} />
         <path class="step-graphic-05__arrowhead" d={drop.head} />
-        <path class="step-graphic-05__iron" d={POT.wall} />
-        <path class="drawing__edge" d={POT.handles} />
-        <text class="drawing__label" x="33" y="90">
+        <path class="step-graphic-05__iron" d={POT.body} />
+        <path class="drawing__edge" d={POT.handleArms} />
+        <path class="step-graphic-05__iron" d={POT.handleBars} />
+        <text class="drawing__label" x="34" y="88.5">
           {DRAFT_LABELS.hot}
         </text>
       </svg>
@@ -275,8 +261,9 @@ const turn = {
           <path class="drawing__thin" d="M62 6H78V10H80V30H78V34H62V30H60V10H62Z" />
           <path class="drawing__thin" d="M70 12V28" />
         </g>
-        <path class="step-graphic-05__iron" d={POT.wall} />
-        <path class="drawing__edge" d={POT.handles} />
+        <path class="step-graphic-05__iron" d={POT.body} />
+        <path class="drawing__edge" d={POT.handleArms} />
+        <path class="step-graphic-05__iron" d={POT.handleBars} />
       </svg>
       <p class="drawing-note step-graphic-05__caption">
         <span class="step-graphic-05__number">3</span>
@@ -299,8 +286,9 @@ const turn = {
         <path class="step-graphic-05__dough" stroke="none" d={rested.outline} />
         <path class="drawing__thin" d={rested.outline} />
         <path class="drawing__edge" d={cutLine} />
-        <path class="step-graphic-05__iron" d={POT.wall} />
-        <path class="drawing__edge" d={POT.handles} />
+        <path class="step-graphic-05__iron" d={POT.body} />
+        <path class="drawing__edge" d={POT.handleArms} />
+        <path class="step-graphic-05__iron" d={POT.handleBars} />
         <path class="step-graphic-05__iron" d={POT.lid} />
         <path class="drawing__edge" d={POT.knob} />
       </svg>
@@ -393,9 +381,9 @@ const turn = {
     font-size: 6.667px;
   }
 
-  /* Cast iron in section: a solid ink wall (own line type of this drawing). */
+  /* Cast iron in section: solid ink (own line type of drawings 05 and 06). */
   .step-graphic-05__iron {
-    stroke-width: 3px;
-    stroke-linejoin: round;
+    fill: var(--ink);
+    stroke: none;
   }
 </style>
