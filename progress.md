@@ -43,6 +43,19 @@ Valentin's answers, short form; the full text is in the agent briefs:
     - Decision: the pot body (without the lid knob) is 11 cm in every drawing, matching Valentin's measure and the equipment label.
 - **Afterwards:** a report with screenshots at 1512 and 390.
 
+Results of the go (2026-12-20/21):
+- V closed: full suite 4015 passed.
+- Commits, one line each:
+  - W, 4756da7 and 267b255: hang tag at the heading, recipe and starter pages; REPORT section 25.
+  - X, f30e813: Vernähen sentence, toast note without sugar, ciabatta 2.5 h, "4×" labels, first variant preselected; REPORT section 26.
+  - Y, e91b7f8: preview at single-recipe titles, "Meine Mehle", half sentence shown when closed; REPORT section 27.
+  - Z, 7e1cb8a and 2e65164: box at the right, arrows, resume after 5 s, short titles, starter series; REPORT section 28.
+  - AE, 4dfdcb6: Stockgare, tin and tray, the cut as frame 4 of 05, pot 11 cm, docs/grafik-uebersicht.md; REPORT section 29.
+  - AF, 04bb2db: 192 px square, dark caption strip, arrows below, note lines removed; REPORT section 30.
+  - Orchestrator: BR-01 baselines f3b12e9, overview to 192 px 1954c4e.
+- Final gates on 1954c4e: build 150 PDFs with no warning, check 0/0/0, prettier clean, test:content clean, texte unchanged, 3945 passed and 0 failed.
+- Shots in .shots/go-endstand/ and .shots/fragen-19-20/.
+
 Addendum, work plan box (Valentin, verbatim):
 > Nachtrag zum Kasten im Arbeitsplan, der gefällt mir noch nicht ganz. So stelle ich ihn mir vor:
 > - Das Bild ist quadratisch, mit hellem Hintergrund.
