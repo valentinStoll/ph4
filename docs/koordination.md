@@ -19,7 +19,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Files |
 |---|---|---|
-| Arbeitsplan Z (Fable) | work plan box at the right with arrows, resume after a pause, short titles, starter 07 as a series (point 2) | src/components/WorkPlan.astro, WorkPlanStepText.astro, StepCarousel.astro, src/lib/stepCarousel.ts, src/lib/stepDrawings.ts (titles), StepDrawings.astro (layout only), the work-plan parts of [slug].astro and starter.astro (only after W has committed), src/pages/test/grafiken.astro, tests step-carousel/step-graphics/step-drawings |
+| Grafik AE (Fable) | missing and wrong drawings (point 3): Stockgare style, tray drawings for Focaccia and Ciabatta, scoring drawing place and style, audit overview | src/components/step-graphics/*, StepDrawings.astro, src/lib/stepDrawings.ts, WorkPlan.astro (WIDE_PICTURES only), src/pages/test/grafiken.astro, docs/grafik-uebersicht.md (new), their tests |
 
 ## Anfragen
 
@@ -29,6 +29,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Commits |
 |---|---|---|
+| Arbeitsplan Z | work plan box with arrows, REPORT section 28 | 7e1cb8a, 2e65164 |
 | Anhänger W | hang tag at the heading, recipe and starter pages, REPORT section 25 | 4756da7, 267b255 (BR-01 baselines renewed by the orchestrator: f3b12e9) |
 | Mehl Y | flour point 5, REPORT section 27 | e91b7f8 |
 | Rezepte X | recipes point 4, REPORT section 26 | f30e813 |
