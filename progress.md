@@ -23,6 +23,12 @@ Waves (files do not overlap within a wave):
   - U (Fable): work plan rebuilt with one picture per step and dots, point 4. It runs after R and T.
 - Orchestrator: gates, full suite, the report with all changed texts word for word, screenshots at 1512 and 390.
 
+Object card decision (Valentin, 2026-12-20, verbatim):
+> Objektkarte: Wir nehmen Variante b, den hängenden Anhänger mit Schnur. Die handgezeichneten Pfeile der Randnotizen bleiben so.
+> Position auf den Rezeptseiten: Loch und Schnur links, das Etikett hängt nach rechts herunter. Die Karte wird dafür kleiner. Die Schnur wird nicht am Foto festgemacht, sondern irgendwo anders. Mach mir dazu Vorschläge, wo sie hängen könnte. Die Karte darf ins bzw. über das Foto ragen, aber nur so, dass sie den Laib im Foto nicht verdeckt. Bitte bei allen Rezepten und Varianten prüfen.
+> Bau die Vorschläge auf /test/objektkarte, ich entscheide dann.
+- Agent V (Fable) builds the placement proposals on /test/objektkarte. Nothing changes on the site.
+
 Note for the aesthetics round (Valentin, 2026-12-20): the stipple loaf and the ASCII jar stay untouched for now. In the aesthetics round Valentin wants proposals for how they could look nicer.
 
 Note for the aesthetics round (Valentin, 2026-12-20): incoming/aesthetik-inspiration.md is an inspiration document for the aesthetics round. It is inspiration, not a requirement. Nothing is done with it now.

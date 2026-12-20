@@ -20,6 +20,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 | Agent | Task | Files |
 |---|---|---|
 | Arbeitsplan U (Fable) | work plan rebuilt with one picture per step, dots, auto-advance, labels; every bread gets its matching drawings; drawing reuse (point 4) | src/components/WorkPlan.astro, WorkPlanStepText.astro, StepGraphics.astro, StepDrawings.astro, src/lib/stepDrawings.ts, src/components/step-graphics/*, src/pages/test/grafiken.astro, work plan parts of [slug].astro and starter.astro (only after S has committed), their tests |
+| Karte V (Fable) | hang-tag placement proposals on /test/objektkarte only | src/components/ObjectTag.astro, src/pages/test/objektkarte.astro, tests/objektkarte.spec.ts, new test-only components; reads but does not edit [slug].astro, PageHero, TitleBlock |
 
 ## Anfragen
 
