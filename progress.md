@@ -19,7 +19,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - If an agent has to stop early, stop at a clean point and record the state here.
 - Steps:
   - [ ] 20 Basis (Opus): switch infra (?stil=, ?thema=, panel, build:aesthetik, /aesthetik gallery), pixel baseline
-  - [ ] 21 Richtung (Fable): moodboard (21-moodboard.md) and direction (21-richtung.md)
+  - [x] 21 Richtung (Fable): moodboard (21-moodboard.md) and direction (21-richtung.md), 745af14. Recommended direction: "Rohbau mit Protokoll".
   - [ ] 22 Bildsprache, 23 Bewegung, 24 Farbe und Typografie (Fable, parallel)
   - [ ] 25 Kurator (Fable): 25-auswahl.md, two areas
   - [ ] 26 and 27 Umsetzer (Fable): variants, one commit per proposal and version
