@@ -89,6 +89,20 @@ Valentin (verbatim):
 - 85c5799: /test/mehl reset; it globs src/components/flour-finder/NN-*.astro. Variants B and C removed (FlourPantryQuiet, FlourPantryMinimal, flour-mix-fills.css). The live FlourPantry stays until Valentin chooses.
 - Running: version 01 "tueten" (flour bags, Valentin's impulse), version 02 "kontaktbogen" (photo contact sheet). Queued: version 03 (typographic direction), then the two small fixes (Ciabatta notes, BR-01 toggle at 360 px). At most 2 agents at once (token-intensive).
 
+## Work-step drawings: build-in, and style analysis addendum (2026-12-20, branch design/ideen) — QUEUED
+
+Valentin (verbatim):
+> Runde 5, 03b: Die Grafik passt so. Bild 3 mit der Strichlinie passt auch.
+> - Beschriftung Bild 3 "unterkante haftet, zieht sich unter" ist unverständlich. Gemeint ist: Man fasst den Teig unten an und zieht ihn in sich hinein, sodass sich die Kugel formt. Bitte verständlicher formulieren (bleibt als Entwurf markiert).
+> - Titel: "Auf der Arbeitsfläche spannen".
+> - Dass 03b rund endet und in 04 ein länglicher Laib liegt, ist egal, so lassen.
+> Die Arbeitsschritt-Grafiken jetzt an den passenden Stellen einbauen.
+
+> Stilanalyse: Sobald der Mehl-Umbau und der Einbau der Grafiken fertig sind, einen kurzen Nachtrag zu docs/grafik-stil-analyse.md schreiben. Darin alles, was sich seit dem Bericht an den Grafiken geändert hat, z. B. 03b in Draufsicht, Topfgriffe als Ösen, Brot-Grafiken und Tüten im Mehl-Finder, eingebaute Grafiken, und auch alles Weitere, was sich bis dahin ändert. Keine komplett neue Analyse, nichts ändern.
+
+- fff66c6: frame 3 caption now "unten fassen und nach innen ziehen, so formt sich die kugel" (draft), title "Auf der Arbeitsfläche spannen".
+- Next: agent L builds the drawings into the work plan and the starter page; then the addendum to the style analysis (after L, flour finder K is done).
+
 ## Work-step drawings, round 5 (2026-12-20, branch design/ideen) — DONE, waiting for Valentin
 
 Valentin (verbatim):
