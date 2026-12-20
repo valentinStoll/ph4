@@ -66,7 +66,18 @@ Correction to point 4 (Valentin, verbatim; replaces the wording above, forwarded
 
 - /test/mehl now shows 01 as it is, then the proposals: bags (`src/components/flour-finder/proposals/bags.astro`), breads and name list (`proposals/breads.astro`), and 01 with all points as a whole (`05-tueten-neu.astro`). 03 and 04 are off the page (files kept until Valentin says otherwise). The live FlourPantry stays.
 - Agents: G (bags, point 1) and H (bread drawings and name list, points 2 to 4) in parallel, own files only, building in their own copies.
-- Done: G `672328d` (bags A kernel in section + window, B ear + lupe, C sack + stamp + heap; shots .shots/mehl-g/). H `2166371` (bread sets A Ansicht, B Halbschnitt, C Schrägsicht; lists 1 photo at the name, 2 photo in the field), `23ee241` (05 = 01 with set A and list 2, bags as in 01; switch via BREAD_SET / NAME_LIST); shots and videos .shots/mehl-h/. Breads without a photo get no eye and no hover picture. Waiting for Valentin's choice.
+- Done: G `672328d` (bags A kernel in section + window, B ear + lupe, C sack + stamp + heap; shots .shots/mehl-g/). H `2166371` (bread sets A Ansicht, B Halbschnitt, C Schrägsicht; lists 1 photo at the name, 2 photo in the field), `23ee241` (05 = 01 with set A and list 2, bags as in 01; switch via BREAD_SET / NAME_LIST); shots and videos .shots/mehl-h/. Breads without a photo get no eye and no hover picture. Valentin's choice (verbatim):
+  > Entscheidungen zu /test/mehl (weiter nur auf der Testseite):
+  > 1. Mehltüten: die Tüte von Vorschlag B, aber das, was auf der Tüte ist, von Vorschlag C, auch mit dem Mehlhaufen davor.
+  > 2. Brote: Satz A, mit Anpassungen. Vom Prinzip her passen alle.
+  > - Weizen, Vollkorn und Roggenmisch: Die zwei Linien unten am Brot stören mich etwas, sie sind zu groß. Diese Grafiken insgesamt noch etwas schöner darstellen.
+  > - Weizenbrot: Das Ohr als schwarze Klinge ist etwas zu kräftig, geht aber in die richtige Richtung.
+  > - Toast, Focaccia und Ciabatta: Im Vergleich zu den Laiben noch zu simpel. Im Stil anpassen, damit sie etwas detaillierter wirken.
+  > - Toast: die Wölbungen nicht ganz so tief.
+  > 3. Foto am Namen: Liste 1 (Foto erscheint am Namen). Dabei jeweils das richtige Foto, also das, das auch auf der Rezeptseite kommt. Beim Weizenbrot gibt es z. B. drei Varianten mit drei verschiedenen Fotos. Brote ohne Foto zeigen "foto folgt", wie sonst überall auf der Website. Der Rezept-Code (BR-01 …) über dem Namen bleibt.
+  > 4. Darstellung der Liste: Mit "Liste" meinte ich eigentlich, wie die Liste unten geschrieben und dargestellt ist. Zum Beispiel, dass die Schriften so klein sind und komisch umbrechen, und wie angezeigt wird, dass man ein Brot backen kann usw. Dazu bitte nochmal Vorschläge.
+  > Danach meine Wahl zu einer Fassung zusammenbauen, mit den Vorschlägen zur Liste daneben zum Vergleich. Die Ästhetik-Runde bleibt gestoppt.
+- Agent K builds this: 05 with his choices, list-display proposals in proposals/list.astro (the check page shows 01, 05, then the list proposals, then the first-round proposals).
 
 ## Flour finder new design and small fixes (2026-12-20, branch design/ideen) — DONE (superseded by the section above)
 

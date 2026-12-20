@@ -18,11 +18,15 @@ import { getVisibleRecipes } from '../../lib/recipes';
 
 const recipes = await getVisibleRecipes();
 
-/** Version 01 as chosen, and 01 with Valentin's points built in (2026-12-20). */
+/** Version 01 as chosen, and 05: 01 with Valentin's choices built in (2026-12-20). */
 const VERSIONS = ['01', '05'] as const;
 
-/** Proposals on the details of 01, in Valentin's order: the bags (point 1), the breads and the name list (points 2 to 4). */
+/**
+ * Proposals on the details of 01: how the name list is written and shown (his second
+ * round, next to 05 for comparison), then the first round's bags and breads.
+ */
 const PROPOSALS = [
+  { slug: 'list', label: 'vorschläge · darstellung der liste (zum vergleich mit 05)' },
   { slug: 'bags', label: 'vorschläge · mehltüten' },
   { slug: 'breads', label: 'vorschläge · brote und namen' },
 ] as const;
@@ -61,7 +65,7 @@ const components = new Map(
     <p class="t-mono">
       interne prüfseite · was kann ich mit meinem mehl backen? · fassung 01 und vorschläge
     </p>
-    {VERSIONS.slice(0, 1).map((number) => {
+    {VERSIONS.map((number) => {
       const entry = components.get(number);
       return (
         <section class="pantry-check__item" id={`fassung-${number}`}>
@@ -85,24 +89,6 @@ const components = new Map(
         <section class="pantry-check__item" id={`vorschlaege-${slug}`}>
           <p class="t-mono pantry-check__label">{label}</p>
           {Proposal ? <Proposal recipes={recipes} /> : <p class="t-mono">folgt</p>}
-        </section>
-      );
-    })}
-    {VERSIONS.slice(1).map((number) => {
-      const entry = components.get(number);
-      return (
-        <section class="pantry-check__item" id={`fassung-${number}`}>
-          <p class="t-mono pantry-check__label">
-            {number}
-            {entry && ` · ${entry.slug.replaceAll('-', ' ')}`}
-          </p>
-          {entry ? (
-            <HomeSheet kicker="Alles zum Mehl">
-              <entry.Version recipes={recipes} />
-            </HomeSheet>
-          ) : (
-            <p class="t-mono">folgt</p>
-          )}
         </section>
       );
     })}

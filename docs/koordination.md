@@ -19,6 +19,7 @@ Holder: none. Agents H and I build only in their own copies under $TMPDIR/mehl-h
 
 | Agent | Task | Files |
 |---|---|---|
+| Mehl K | Valentin's choices in 05, list-display proposals | src/components/flour-finder/05-tueten-neu.astro, proposals/list*.astro|ts, proposals/bags*, proposals/breads* (may change them) |
 | Grafik I | work-step drawings round 4 (01, 02, 04, 05, 06, new 08 shown as 03b) | src/components/step-graphics/01-*, 02-*, 04-*, 05-*, 06-*, 08-*.astro (+ own helpers) |
 
 ## Anfragen
