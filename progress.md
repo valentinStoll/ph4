@@ -8,6 +8,41 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - **No push to GitHub until the site is finished.** Until Valentin says the site is done, nothing is pushed (no branch, no `main`).
 - **Disk rule (round 12):** after every round keep only the current and the previous round's screenshots in `.shots/`; delete older ones (and `test-results/`).
 
+## Go after the pause (2026-12-20, branch design/ideen) — IN PROGRESS
+
+Valentin's answers, short form; the full text is in the agent briefs:
+- **Order of work:** finish Karte V first, including the full suite, then everything else.
+- **Hang tag:** It refers to the large loaf photo at the top. It hangs at the heading, as close as possible, with the position chosen per heading. It may be a tick smaller, may reach over the photo, but never covers the loaf. The 3° tilt is right. Variant a goes from the test page. On the starter page the jar stays as it is.
+- **Work plan:**
+  - The picture series runs in a box at the far right of the work plan, and the text runs normally again.
+  - Arrows left and right instead of dots everywhere, never two rows of dots.
+  - Picture size is fine, a tick smaller is allowed.
+  - The 1.5 s rate is right. After a click the series resumes by itself after a few seconds.
+  - The short titles "Spannen" and "Einrollen" are wanted.
+  - The order at the bake step, the toast tin and the 34 px temperature stay. Drawings 03 and 03b stay as they are.
+  - Starter drawing 07 also becomes a series with arrows.
+- **Drawings:**
+  - Bring the Stockgare drawing into the new style.
+  - Focaccia bake drawing with a tray. Ciabatta bake drawings with steam and without, on a tray.
+  - The scoring drawing for the loaves is in the wrong place and not yet in the style.
+  - Then a systematic overview for Valentin: per recipe and step, what is there, what is missing and what does not fit the style.
+- **Recipes:**
+  - The Vernähen sentence applies to the round basket too. Without "die Naht vernähen", with "den Teig" instead of "kleine Teiglaschen", and without "vom hinteren bis zum vorderen Ende".
+  - Toast sugar stays in the mixing step.
+  - The Ciabatta overnight schedule uses 2.5 h.
+  - Folding is "4×" everywhere, also for Focaccia and Baguette. Only Ciabatta keeps "4–5×".
+  - Preselection: a normal visit shows the first variant of the button bar. A variant link selects its own variant.
+- **Flour:**
+  - Saatenbrot, Focaccia and Ciabatta show a preview photo on hover over their heading, with no photo row.
+  - Phone bags stay as they are.
+  - Part 1 is called "Meine Mehle". Parts 2 and 3 need new heading proposals that everyone understands; "Mehl-Finder" fits the content but is too technical.
+  - The half sentence is visible when closed too.
+- **Questions:**
+  - Q19 (loaf tin in the phase column) and Q20 (fridge in the schedule): marked screenshots.
+  - Q17: the pot's 11 cm come from Valentin's own list (docs/ideen/entscheidungen-valentin.md, I-05: "Ikea VARDAGEN Topf, Gusseisen, 3 l, ø 22 cm, 11 cm hoch"). The orchestrator decides the height.
+    - Decision: the pot body (without the lid knob) is 11 cm in every drawing, matching Valentin's measure and the equipment label.
+- **Afterwards:** a report with screenshots at 1512 and 390.
+
 ## Big order "Großer Auftrag" (2026-12-20, branch design/ideen) — IN PROGRESS
 
 Valentin's order with points 1–7 (flour finder, "Alles zum Mehl" section, recipes, work plan, drawing style, object card, .shots/ideen). The full text is in the session transcript; the agents get it word for word in their briefs. Model rule as in CLAUDE.md. The aesthetics round stays stopped.
