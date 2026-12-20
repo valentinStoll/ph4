@@ -13,14 +13,13 @@ Rule from Valentin (2026-12-19): work in parallel where it is safe. Tasks that o
 
 ## Bau-Schlüssel
 
-Holder: agent O. Agent N builds in its own copy and gets the key after O. The orchestrator owns docs/koordination.md, src/pages/test/mehl.astro and src/pages/test/grafiken.astro during this phase; agents report to the orchestrator instead of editing either.
+Holder: agent P (style analysis addendum, docs only; it does not build). The orchestrator ran the full suite after O and N: 3731 passed, 0 failed. The orchestrator owns docs/koordination.md, src/pages/test/mehl.astro and src/pages/test/grafiken.astro during this phase; agents report to the orchestrator instead of editing either.
 
 ## Aktiv
 
 | Agent | Task | Files |
 |---|---|---|
-| Einbau O | flour finder 05 into the home page (Opus 5.5) | src/pages/index.astro, home section components, src/components/FlourPantry*, src/components/flour-finder/, src/lib/flourPantryRows.ts, a new src/lib photo helper, src/pages/rezepte/[slug].astro (photo helper only), src/pages/test/mehl.astro, tests of these; builds in $TMPDIR/einbau-o until L releases the key |
-| Rezepte N | fold steps rewritten, schedule, PDF lines, FAQ, drawing 02 placed (Opus 5.5) | src/content/recipes/*.md, src/content/faq/*, src/lib/stepDrawings.ts, src/components/step-graphics/01-*.astro and 02-*.astro (text alternatives only), tests of these; builds in $TMPDIR/rezepte-n until it gets the key |
+| Stil P | addendum to docs/grafik-stil-analyse.md (Fable, Valentin's exception) | docs/grafik-stil-analyse.md only |
 
 ## Anfragen
 
@@ -30,6 +29,8 @@ Holder: agent O. Agent N builds in its own copy and gets the key after O. The or
 
 | Agent | Task | Commits |
 |---|---|---|
+| Einbau O | flour finder 05 live on the home page, REPORT.md section 19 | 0ffbd0b, 483ddee, 8275156 |
+| Rezepte N | fold steps, toast, drawing titles, 02 placed | f3c5d35, b80eda7, 54506b0 |
 | Einbau L | work-step drawings built in, REPORT.md section 18 | 622b9dc, 3dbf7fa, 0f12c42, eb258ce, b9d4154, e3227ad, ee2c40c |
 | Mehl M | 05 finishing touches | 5d7facc, 57edce9 |
 | Mehl K | 05 with Valentin's choices, list proposals | f019aac, a1d531d, ab3b5a4 |
