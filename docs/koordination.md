@@ -19,7 +19,8 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Files |
 |---|---|---|
-(none)
+| Grafik AG (Fable) | small drawings in the style: Formen, Stückgare, Dellen, Delle im Schnitt, Teilen; shorter caption proposals | src/components/StepDrawings.astro, src/components/step-graphics/* (only if shared parts need it), src/lib/stepDrawings.ts, src/pages/test/grafiken.astro, docs/grafik-uebersicht.md, tests step-drawings/step-graphics/step-carousel |
+| Anhänger AH (Fable) | starter tag position, flour headings parts 2 and 3 | src/pages/starter.astro (head and tag only), src/lib/objectTagPlacements.ts, ObjectTag*.astro, PageHero.astro (only if needed), FlourOverview.astro, FlourFinder.astro, scripts/export-texts.mjs, docs/TEXTE.md, tests home/round5/round9/review/faq-accordion/objektkarte/starter (heading and tag parts) |
 
 ## Anfragen
 

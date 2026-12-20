@@ -43,6 +43,19 @@ Valentin's answers, short form; the full text is in the agent briefs:
     - Decision: the pot body (without the lid knob) is 11 cm in every drawing, matching Valentin's measure and the equipment label.
 - **Afterwards:** a report with screenshots at 1512 and 390.
 
+Valentin's answers on the go report (2026-12-21, short form):
+- **Flour headings:** part 2 is "Anderes Mehl, anderes Brot", part 3 is "Was kann ich heute backen?". These are Valentin's own words, not drafts.
+- **Approved:** the home recipe-list photos stay; the handgriff in the dark strip; the longer toast plan; "naht unten" in the toast drawing; the Ciabatta drawings; the tag at Focaccia and Ciabatta.
+- **Two-line captions:** propose shorter words, report only.
+- **Small drawings:** Formen, Stückgare, Dellen, Delle im Schnitt and Teilen are brought into the style, all uniform.
+- **Scoring and Stockgare rise:** the orchestrator decides. Decision: both stay as built (the cut as an enlarged detail without the pot, the honestly computed rise).
+- **Starter tag:** reposition it; too much space on the right.
+- **Next:** a short report once this is done and checked.
+- **Then, in any case, the aesthetics round with Fable:**
+  - Use incoming/aesthetik-inspiration.md and the notes here (stipple loaf, ASCII jar, inspiration list) as inspiration, not as requirements.
+  - Everything as switchable variants with a gallery. Nothing changes on the site.
+  - If an agent has to stop early, stop at a clean point and record the state here.
+
 Results of the go (2026-12-20/21):
 - V closed: full suite 4015 passed.
 - Commits, one line each:
