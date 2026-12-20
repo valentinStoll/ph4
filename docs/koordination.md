@@ -13,13 +13,13 @@ Rule from Valentin (2026-12-19): work in parallel where it is safe. Tasks that o
 
 ## Bau-Schlüssel
 
-Holder: none. Agents G and H build only in their own copies under $TMPDIR/mehl-<g|h>/ (git archive + cloned node_modules), never in the repo. The orchestrator owns docs/koordination.md and src/pages/test/mehl.astro during this phase; agents report to the orchestrator instead of editing either.
+Holder: none. Agents H and I build only in their own copies under $TMPDIR/mehl-h/ and $TMPDIR/grafik-i/ (git archive + cloned node_modules), never in the repo. The orchestrator owns docs/koordination.md, src/pages/test/mehl.astro and src/pages/test/grafiken.astro during this phase; agents report to the orchestrator instead of editing either.
 
 ## Aktiv
 
 | Agent | Task | Files |
 |---|---|---|
-| Mehl G | flour bag proposals (point 1) | src/components/flour-finder/proposals/bags.astro (+ own helper files under proposals/bags-*) |
+| Grafik I | work-step drawings round 4 (01, 02, 04, 05, 06, new 08 shown as 03b) | src/components/step-graphics/01-*, 02-*, 04-*, 05-*, 06-*, 08-*.astro (+ own helpers) |
 | Mehl H | bread drawings, no line, name list (points 2–4), then 01 as a whole | src/components/flour-finder/proposals/breads.astro (+ proposals/breads-*), src/components/flour-finder/05-tueten-neu.astro |
 
 ## Anfragen
@@ -30,6 +30,7 @@ Holder: none. Agents G and H build only in their own copies under $TMPDIR/mehl-<
 
 | Agent | Task | Commits |
 |---|---|---|
+| Mehl G | flour bag proposals (point 1) | 672328d |
 | Mehl 01/03/04 | flour finder versions on /test/mehl | b6bfc04, d2eb2a4, c226c51 |
 | Grafiken Runde 2/3 | work-step drawings rework | da90e73 … d681720 |
 | Fixes | Ciabatta notes, BR-01 toggle | e9302bc, 1842335, c7b9d1c |

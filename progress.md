@@ -77,7 +77,7 @@ Valentin (verbatim):
 - 85c5799: /test/mehl reset; it globs src/components/flour-finder/NN-*.astro. Variants B and C removed (FlourPantryQuiet, FlourPantryMinimal, flour-mix-fills.css). The live FlourPantry stays until Valentin chooses.
 - Running: version 01 "tueten" (flour bags, Valentin's impulse), version 02 "kontaktbogen" (photo contact sheet). Queued: version 03 (typographic direction), then the two small fixes (Ciabatta notes, BR-01 toggle at 360 px). At most 2 agents at once (token-intensive).
 
-## Work-step drawings, round 4 (2026-12-20, branch design/ideen) — QUEUED
+## Work-step drawings, round 4 (2026-12-20, branch design/ideen) — RUNNING (agent I)
 
 Valentin (verbatim):
 > Feedback zu den Grafiken auf /test/grafiken (weiter nur auf der Testseite):
