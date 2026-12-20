@@ -6,9 +6,9 @@
  * A frame is a box (Valentin, 2026-12-20): a square picture on the light
  * sheet tone, the drawing centred in it at the size it was drawn, and under
  * it a dark strip with the words of this frame (StepCaption.astro). The
- * square is as big as the biggest drawing (the toast tin with its measure is
- * 191px wide, drawing 05 is 186px high), so no drawing is scaled and the
- * scales (6px and 5px per cm) stay true.
+ * square is as big as the biggest drawing (drawing 05 is 186px high, the
+ * focaccia tin from above 184px), so no drawing is scaled and the scales
+ * (6px and 5px per cm) stay true.
  *
  *   .step-graphic            the <figure>
  *   .step-graphic__frames    the row of frames: they wrap

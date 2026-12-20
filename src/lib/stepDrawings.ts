@@ -22,14 +22,18 @@
  * - rolls (BR-05): three pieces, each a strip, rolled up tight, seam down in the tin.
  * - tin-rise (BR-05): the dough rising in the tin in section, from the start
  *   to 1,5–2 cm below the rim, with the three light domes of the three rolls.
- * - dimples (BR-06): the tray from above with evenly spread dimples.
- * - dimple-section (BR-06): one dimple in section, the finger down to the
- *   bottom, the dough a little sprung back afterwards.
- * - divide (BR-07): the dough cut with the dough card, then the pieces
- *   upright side by side on the tray, with a gap. The number of pieces
- *   follows the amount (Valentin, 2026-12-19: 0,5× and 0,75× one piece, not
- *   divided; 1× two; 1,5× three; 2× four); the step text of each factor must
- *   say that number (src/lib/stepVersions.ts).
+ * - dimples (BR-06): the tin from above with evenly spread dimples.
+ * - dimple-section (BR-06): one dimple in section, in two frames: the finger
+ *   down to the bottom, then the dough a little sprung back.
+ * - divide (BR-07): two frames: the dough cut with the dough card, then the
+ *   pieces upright side by side on the baking paper, with a gap. The number
+ *   of pieces follows the amount (Valentin, 2026-12-19: 0,5× and 0,75× one
+ *   piece, not divided; 1× two; 1,5× three; 2× four); the step text of each
+ *   factor must say that number (src/lib/stepVersions.ts).
+ *
+ * Since 2026-12-20 each of the five has its words in the dark strip under its
+ * frame (StepDrawings.astro, `DRAFT_CAPTIONS`); `saidBy` names the words of
+ * the step they follow.
  */
 import type { RecipePlan } from './recipes';
 import { SCALE_FACTORS } from './scaling';
@@ -62,18 +66,25 @@ function saidBy(drawing: StepDrawing, factor: number): string[] {
       // The measure, and the words of its caption ("1 cm tief, schräg").
       return [drawing.measure, 'tief', 'schräg'];
     case 'tin-rise':
-      return [drawing.measure];
+      // The measure, and the word of its caption ("1,5–2 cm unter dem rand").
+      return [drawing.measure, 'Rand'];
     case 'rise':
       // The goal, and the words of its caption ("bis +50 % volumen").
       return [drawing.goal, 'bis', 'Volumen'];
     case 'rolls':
       return ['in 3 gleich schwere Stücke teilen', 'eng aufrollen', 'mit der Naht nach unten'];
     case 'dimples':
+      // With the words of its caption ("mit geölten fingern").
+      return ['Mit geölten Fingern Dellen in den Teig drücken'];
     case 'dimple-section':
       return ['Dellen in den Teig drücken'];
     case 'divide': {
+      // The captions of its two frames: "in 2 streifen", "auf backpapier heben".
       const pieces = drawing.piecesByFactor[String(factor)];
-      return [pieces === 1 ? 'Nicht teilen' : `In ${pieces} Streifen teilen`];
+      return [
+        pieces === 1 ? 'Nicht teilen' : `In ${pieces} Streifen teilen`,
+        'auf Backpapier heben',
+      ];
     }
   }
 }
@@ -480,10 +491,10 @@ const PICTURES: [PictureKind, { label: string; frames: number }][] = [
   ['stitch', { label: 'Vernähen', frames: 3 }],
   ['rolls', { label: 'Formen', frames: 1 }],
   ['tin-rise', { label: 'Stückgare', frames: 1 }],
-  ['divide', { label: 'Teilen', frames: 1 }],
+  ['divide', { label: 'Teilen', frames: 2 }],
   ['basket-to-pot', { label: 'Vom Gärkorb in den Topf', frames: 4 }],
   ['dimples', { label: 'Dellen', frames: 1 }],
-  ['dimple-section', { label: 'Delle im Schnitt', frames: 1 }],
+  ['dimple-section', { label: 'Delle im Schnitt', frames: 2 }],
   ['bake', { label: 'Backen', frames: 2 }],
 ];
 const PICTURE_ORDER = PICTURES.map(([kind]) => kind);

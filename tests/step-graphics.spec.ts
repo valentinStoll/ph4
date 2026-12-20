@@ -269,11 +269,13 @@ test('the pictures of a step: drawings and work-step drawings in one row, in the
   });
   expect(picturesAt('BR-06', 'br-06-focaccia').tag).toEqual({
     '030': ['Dehnen 3', 'Falten (Coil Folds) 4'],
-    '050': ['Dellen 1', 'Delle im Schnitt 1', 'Backen 1'],
+    // The dimple in section has two frames: pressed, then sprung back.
+    '050': ['Dellen 1', 'Delle im Schnitt 2', 'Backen 1'],
   });
   expect(picturesAt('BR-07', 'br-07-ciabatta').tag).toEqual({
     '050': ['Dehnen 3', 'Falten (Coil Folds) 4', 'Stockgare 1'],
-    '060': ['Teilen 1'],
+    // Two frames: the cut with the dough card, then the pieces on the baking paper.
+    '060': ['Teilen 2'],
     '070': ['Backen 2'],
   });
 });

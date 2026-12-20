@@ -7,6 +7,10 @@ import { basePath } from '../scripts/serve-dist.mjs';
 // of drawings 01 and 02 (redrawn 2026-12-20), and (Einbau 24) the shaping of
 // toast, focaccia and ciabatta, which are not cut. How the cut is set is a
 // frame of drawing 05 since 2026-12-20 (tests/step-graphics.spec.ts).
+// The five of toast, focaccia and ciabatta follow the style of the work-step
+// drawings since 2026-12-20 (Valentin: "alles einheitlich"): the 164px frame,
+// a base line under a section, one line of words in the dark strip, and two
+// frames where the picture shows two states (Delle im Schnitt, Teilen).
 // Since the work-plan rebuild (2026-12-20) each is one picture of the step
 // carousel of its step (StepCarousel.astro, tests/step-carousel.spec.ts): its
 // name stands above it as the label, and the phase column holds no drawing.
@@ -52,6 +56,8 @@ const shownDrawings = (page: Page) =>
           );
           return {
             kind: drawing.dataset.drawing,
+            // Which state of a drawing with two frames ("pressed", "sprung").
+            state: drawing.dataset.frame ?? '',
             step: drawing.dataset.step,
             // One place for pictures: the carousel in the text cell of its step.
             place:
@@ -99,6 +105,35 @@ const shownDrawings = (page: Page) =>
             // How far the dough has risen in the bowl, in px.
             riseLift: Number(svg.getAttribute('data-rise-lift') ?? 0),
             frame: [box.width, box.height],
+            // Line widths by part: `data-…-part` names tin and dough of the focaccia from above.
+            widths: Object.fromEntries(
+              [...svg.querySelectorAll<SVGElement>('[data-dimples-part], [data-divide]')].map(
+                (part) => [
+                  part.getAttribute('data-dimples-part') ?? part.getAttribute('data-divide'),
+                  getComputedStyle(part).strokeWidth,
+                ],
+              ),
+            ),
+            // The base line of a section: how far under the top of the square it lies.
+            baseLine: (() => {
+              const line = svg.querySelector<SVGGraphicsElement>(
+                '[data-rolls="base-line"], [data-tin-rise="base-line"], [data-dimple="base-line"], path.drawing__thin[d^="M-2 127.5"]',
+              );
+              if (!line) return null;
+              const frame = drawing.closest('.step-graphic__frame')!.getBoundingClientRect();
+              const at = line.getBoundingClientRect();
+              return {
+                y: Math.round(((at.top + at.bottom) / 2 - frame.top) * 2) / 2,
+                width: Math.round(at.width),
+              };
+            })(),
+            // The words in the strip stand in one line (mono 10px, line height 1.5).
+            wordsHeight: Math.round(
+              drawing
+                .closest('.step-graphic__frame')!
+                .querySelector<HTMLElement>('.step-graphic__words')
+                ?.getBoundingClientRect().height ?? 0,
+            ),
             // The words in the dark strip under the drawing: "bis +50 % volumen".
             numbered: [
               ...drawing
@@ -247,7 +282,7 @@ test('a goal with a range is drawn at its middle (BR-02), another plan has its o
 
   await openPage(page, recipeUrl('br-07-ciabatta', '?plan=nacht'));
   const night = await shownDrawings(page);
-  expect(night.map((drawing) => drawing.labels)).toEqual([['+40 %'], ['teigkarte', 'abstand']]);
+  expect(night.map((drawing) => drawing.labels)).toEqual([['+40 %'], ['teigkarte'], ['abstand']]);
   // The one-day plan is the one the page opens with.
   await openPage(page, recipeUrl('br-07-ciabatta'));
   const [day] = await shownDrawings(page);
@@ -283,8 +318,13 @@ test('toast: no cut; three pieces rolled into the tin, then the rise in the tin'
         'rolls:roll': 1,
         'rolls:roll-in-tin': 3,
         'rolls:tin': 1,
+        'rolls:base-line': 1,
       },
+      // Valentin, 2026-12-20: "naht unten" stays inside the drawing.
       labels: ['naht unten'],
+      numbered: '3 stücke eng aufrollen',
+      wordsHeight: 15,
+      frame: [164, 164],
       blue: 0,
       note: 'formen',
       draftMark: 0,
@@ -294,17 +334,44 @@ test('toast: no cut; three pieces rolled into the tin, then the rise in the tin'
     });
     expect(tinRise).toMatchObject({
       place,
-      labels: ['1,5–2 cm', 'start'],
+      // No word "start": the dashed line is "before", as at the Stockgare.
+      labels: ['1,5–2 cm'],
+      numbered: '1,5–2 cm unter dem rand',
+      wordsHeight: 15,
+      frame: [164, 164],
       saidInStep: true,
       // The one blue: the measure below the rim. Dashed: the lid and the start.
       blue: 1,
       hiddenLines: 2,
-      parts: { 'tin-rise:goal': 1, 'tin-rise:start': 1, 'tin-rise:lid': 1 },
+      parts: {
+        'tin-rise:goal': 1,
+        'tin-rise:start': 1,
+        'tin-rise:lid': 1,
+        'tin-rise:tin': 1,
+        'tin-rise:base-line': 1,
+      },
       note: 'stückgare',
       draftMark: 0,
       insideCell: true,
       labelsApart: true,
     });
+    // One base line for the plan: the tin stands in its square where the bowl of the
+    // Stockgare stands, and at the same place in "Formen" and "Stückgare".
+    const [rise] = toast;
+    expect(rise.baseLine).toEqual({ y: 156.5, width: 164 });
+    expect(rolls.baseLine).toEqual(rise.baseLine);
+    expect(tinRise.baseLine).toEqual(rise.baseLine);
+    // The tin, 21,5 × 11 cm at 6px per cm, at the same place in both drawings.
+    const tins = await page
+      .locator('.work-plan__table:not([hidden])')
+      .locator('[data-rolls="tin"], [data-tin-rise="tin"]')
+      .evaluateAll((paths) =>
+        paths.map((path) => {
+          const { x, y, width, height } = (path as SVGGraphicsElement).getBBox();
+          return { x, y, width, height, stroke: getComputedStyle(path).strokeWidth };
+        }),
+      );
+    expect(tins).toEqual(Array(2).fill({ x: 18, y: 74, width: 129, height: 66, stroke: '2px' }));
   }
   // The dough has three light domes: the surface rises and falls three times.
   const crests = await page
@@ -330,114 +397,183 @@ test('toast: no cut; three pieces rolled into the tin, then the rise in the tin'
   await expect(page.locator('[data-drawing="cut"]')).toHaveCount(0);
 });
 
-test('focaccia: the tray with its dimples and one dimple in section, no cut', async ({ page }) => {
+test('focaccia: the tin from above with its dimples and one dimple in section in two frames, no cut', async ({
+  page,
+}) => {
   const place = 'carousel';
   for (const [query, step] of [
     ['', '050'],
     ['?plan=nacht', '070'],
   ] as const) {
     await openPage(page, recipeUrl('br-06-focaccia', query));
-    const [tray, section, ...rest] = await shownDrawings(page);
+    const [tin, pressed, sprung, ...rest] = await shownDrawings(page);
     expect(rest).toEqual([]);
-    expect(tray).toMatchObject({
+    expect(tin).toMatchObject({
       kind: 'dimples',
       step,
       place,
-      // Offset rows of 6 and 5: evenly spread, more than a row of dots.
-      dimples: 28,
+      // Offset rows of 4 and 3: evenly spread, more than a row of dots.
+      dimples: 25,
+      labels: [],
+      numbered: 'mit geölten fingern',
+      wordsHeight: 15,
+      // 20 × 30 cm at 6px per cm, upright, in the 164px frame: no base line under a view from above.
+      frame: [164, 184],
+      baseLine: null,
+      // Sheet metal 2px, dough 1px.
+      widths: { tin: '2px', dough: '1px' },
       blue: 0,
       note: 'dellen',
       draftMark: 0,
       ariaHidden: 'true',
       insideCell: true,
     });
-    expect(section).toMatchObject({
+    const common = {
       kind: 'dimple-section',
       step,
       place,
-      labels: ['bis zum boden', 'federt zurück'],
-      parts: { 'dimple:pressed': 1, 'dimple:sprung': 1, 'dimple:before': 1, 'dimple:finger': 1 },
-      hiddenLines: 1,
+      // The words stand in the strip, not inside the drawing.
+      labels: [],
+      wordsHeight: 15,
+      frame: [164, 98],
+      // Both frames on one base line, as wide as the frame.
+      baseLine: { y: 142.5, width: 164 },
+      blue: 0,
       note: 'delle im schnitt',
       draftMark: 0,
+      ariaHidden: 'true',
       insideCell: true,
-      labelsApart: true,
+    };
+    expect(pressed).toMatchObject({
+      ...common,
+      state: 'pressed',
+      numbered: 'bis zum boden',
+      parts: { 'dimple:pressed': 1, 'dimple:finger': 1, 'dimple:tin': 1, 'dimple:base-line': 1 },
+      hiddenLines: 0,
     });
+    expect(sprung).toMatchObject({
+      ...common,
+      state: 'sprung',
+      numbered: 'federt zurück',
+      // Dashed: the pressed dimple, where the finger was.
+      parts: { 'dimple:sprung': 1, 'dimple:before': 1, 'dimple:tin': 1, 'dimple:base-line': 1 },
+      hiddenLines: 1,
+    });
+    expect(Object.keys(sprung.parts)).not.toContain('dimple:finger');
   }
+  // The tin from above is 20 × 30 cm at 6px per cm; a row of four dimples stands where
+  // the section of the bake (drawing 06, the next picture) cuts its four.
+  const plan = page.locator('.work-plan__table:not([hidden])');
+  const fromAbove = await plan.locator('[data-drawing="dimples"] svg').evaluate((svg) => {
+    const tin = svg.querySelector<SVGGraphicsElement>('[data-dimples-part="tin"]')!.getBBox();
+    return { x: tin.x, width: tin.width, height: tin.height };
+  });
+  expect(fromAbove).toEqual({ x: 22, width: 120, height: 180 });
   // The finger goes down to the bottom; afterwards the dimple is shallower.
-  const depths = await page
-    .locator('.work-plan__table:not([hidden]) [data-drawing="dimple-section"]:visible svg')
-    .evaluate((svg: SVGSVGElement) => {
-      const part = (name: string) =>
+  const depths = await plan
+    .locator('[data-drawing="dimple-section"] svg')
+    .evaluateAll((drawings) => {
+      const [pressed, sprung] = drawings as SVGSVGElement[];
+      const box = (svg: SVGSVGElement, name: string) =>
         svg.querySelector<SVGGraphicsElement>(`[data-dimple="${name}"]`)!.getBBox();
-      // The two states stand one above the other: each is measured in its own slab.
-      const lowest = (name: string) => {
-        const slab = part(name);
-        const path = svg.querySelector<SVGPathElement>(`[data-dimple="${name}"]`)!;
-        const length = path.getTotalLength();
-        const middle = part(name).x + part(name).width / 2;
-        let low = 0;
-        for (let step = 0; step <= 400; step += 1) {
-          const point = path.getPointAtLength((length * step) / 400);
-          if (Math.abs(point.x - middle) < 1.5 && point.y < slab.y + slab.height - 0.2)
-            low = Math.max(low, point.y);
-        }
-        return (low - slab.y) / slab.height;
+      // How deep the surface dips, as a share of the dough (surface to the floor of the tin).
+      const depth = (svg: SVGSVGElement, name: string) => {
+        const surface = box(svg, name);
+        // The floor of the tin is a 2px line: the dough ends 1px above its middle.
+        const floor = box(svg, 'tin').y - 1;
+        return { share: surface.height / (floor - surface.y), top: surface.y, floor };
       };
-      const finger = part('finger');
-      const slab = part('pressed');
+      const finger = box(pressed, 'finger');
+      const press = depth(pressed, 'pressed');
+      const dough = box(pressed, 'pressed');
       return {
-        pressed: lowest('pressed'),
-        sprung: lowest('sprung'),
-        fingerReach: (finger.y + finger.height - slab.y) / slab.height,
+        pressed: press.share,
+        sprung: depth(sprung, 'sprung').share,
+        fingerReach: (finger.y + finger.height - press.top) / (press.floor - press.top),
+        // 2,5 cm of dough at 12px per cm (a detail at twice the scale).
+        thickness: press.floor - press.top,
+        fingerWidth: finger.width,
+        doughWidth: dough.width,
+        // The dough stands still between the two frames.
+        sameDough:
+          JSON.stringify(box(pressed, 'tin')) === JSON.stringify(box(sprung, 'tin')) &&
+          box(pressed, 'pressed').y === box(sprung, 'sprung').y,
+        tinStroke: getComputedStyle(pressed.querySelector('[data-dimple="tin"]')!).strokeWidth,
+        doughStroke: getComputedStyle(pressed.querySelector('[data-dimple="pressed"]')!)
+          .strokeWidth,
       };
     });
   expect(depths.pressed).toBeGreaterThan(0.9);
   expect(depths.fingerReach).toBeGreaterThan(0.85);
   expect(depths.sprung).toBeGreaterThan(0.35);
   expect(depths.sprung).toBeLessThan(0.7);
+  expect(depths).toMatchObject({
+    thickness: 30,
+    fingerWidth: 19,
+    doughWidth: 132,
+    sameDough: true,
+    tinStroke: '2px',
+    doughStroke: '1px',
+  });
   await expect(page.locator('[data-drawing="cut"]')).toHaveCount(0);
 });
 
-test('ciabatta: cut in two with the dough card, both pieces upright on the tray with a gap', async ({
+test('ciabatta: cut in two with the dough card, then both pieces upright on the baking paper with a gap', async ({
   page,
 }) => {
   const place = 'carousel';
   await openPage(page, recipeUrl('br-07-ciabatta'));
-  const [rise, divide, ...rest] = await shownDrawings(page);
+  const [rise, divide, apart, ...rest] = await shownDrawings(page);
   expect(rest).toEqual([]);
   expect(rise).toMatchObject({ kind: 'rise', step: '050' });
-  expect(divide).toMatchObject({
-    kind: 'divide',
+  const common = {
     step: '060',
     place,
-    labels: ['teigkarte', 'abstand'],
-    parts: {
-      'divide:strip': 2,
-      'divide:card': 1,
-      'divide:tray': 1,
-      'divide:piece': 2,
-      'divide:gap': 1,
-    },
+    wordsHeight: 15,
+    // Views from above: no base line.
+    baseLine: null,
     blue: 0,
     note: 'teilen',
     draftMark: 0,
     ariaHidden: 'true',
     insideCell: true,
     labelsApart: true,
+  };
+  expect(divide).toMatchObject({
+    ...common,
+    kind: 'divide',
+    labels: ['teigkarte'],
+    numbered: 'in 2 streifen',
+    frame: [164, 112],
+    parts: { 'divide:strip': 2, 'divide:card': 1 },
+    // Dough 1px, the dough card is a tool: 2px.
+    widths: { strip: '1px', card: '2px' },
   });
-  const pieces = await page
-    .locator(
-      '.work-plan__table:not([hidden]) [data-drawing="divide"]:visible [data-divide="piece"]',
-    )
-    .evaluateAll((rects) =>
-      rects.map((rect) => {
-        const { x, y, width, height } = (rect as SVGGraphicsElement).getBBox();
+  expect(apart).toMatchObject({
+    ...common,
+    kind: 'divide-apart',
+    labels: ['abstand'],
+    numbered: 'auf backpapier heben',
+    frame: [164, 132],
+    parts: { 'divide:sheet': 1, 'divide:piece': 2, 'divide:gap': 1 },
+    // Baking paper is a thin sheet: 1px.
+    widths: { sheet: '1px', piece: '1px', gap: '1px' },
+  });
+  const boxes = (selector: string) =>
+    page.locator(`.work-plan__table:not([hidden]) ${selector}`).evaluateAll((shapes) =>
+      shapes.map((shape) => {
+        const { x, y, width, height } = (shape as SVGGraphicsElement).getBBox();
         return { x, y, width, height };
       }),
     );
+  // An overview at 3px per cm: a strip of 10 × 22 cm, the card 12 cm, a piece of 9 × 25 cm.
+  const cut = '[data-drawing="divide"]:not([hidden])';
+  for (const strip of await boxes(`${cut} [data-divide="strip"]`))
+    expect(strip).toMatchObject({ width: 30, height: 66 });
+  expect((await boxes(`${cut} [data-divide="card"]`))[0].height).toBe(36);
+  const pieces = await boxes('[data-drawing="divide-apart"]:not([hidden]) [data-divide="piece"]');
   // Upright (taller than wide), side by side at one height, with a gap between.
-  for (const piece of pieces) expect(piece.height).toBeGreaterThan(piece.width * 1.5);
+  for (const piece of pieces) expect(piece).toMatchObject({ width: 27, height: 75 });
   expect(pieces[0].y).toBe(pieces[1].y);
   expect(pieces[1].x - (pieces[0].x + pieces[0].width)).toBeGreaterThan(12);
   await expect(page.locator('[data-drawing="cut"]')).toHaveCount(0);
@@ -495,46 +631,76 @@ for (const [factor, pieces, says, head] of [
 
       // The amount buttons have put in the drawing of this amount.
       await expect(
-        page.locator('.work-plan__table:not([hidden]) [data-drawing="divide"]:visible'),
+        page.locator('.work-plan__table:not([hidden]) [data-drawing="divide"]:not([hidden])'),
       ).toHaveAttribute('data-pieces', String(pieces));
-      const divide = (await shownDrawings(page)).filter((drawing) => drawing.kind === 'divide');
+      const drawings = await shownDrawings(page);
+      const divide = drawings.filter((drawing) => drawing.kind === 'divide');
+      const apart = drawings.filter((drawing) => drawing.kind === 'divide-apart');
       expect(divide).toHaveLength(1);
+      expect(apart).toHaveLength(1);
+      // The words of the first frame, in the words of the step.
+      const words = pieces === 1 ? 'nicht teilen' : `in ${pieces} streifen`;
       expect(divide[0]).toMatchObject({
         place: 'carousel',
-        // One piece: no cut, no dough card, no gap.
-        labels: pieces === 1 ? [] : ['teigkarte', 'abstand'],
-        parts: {
-          'divide:strip': pieces,
-          'divide:tray': 1,
-          'divide:piece': pieces,
-          ...(pieces > 1 ? { 'divide:card': 1, 'divide:gap': 1 } : {}),
-        },
+        // One piece: no cut, no dough card.
+        labels: pieces === 1 ? [] : ['teigkarte'],
+        parts: { 'divide:strip': pieces, ...(pieces > 1 ? { 'divide:card': 1 } : {}) },
         // The label stays "Teilen"; the undivided dough says so under its drawing.
         note: 'teilen',
-        caption: pieces === 1 ? 'nicht teilen' : '',
+        numbered: words,
+        caption: words,
+        wordsHeight: 15,
+        frame: [164, 112],
         draftMark: 0,
         insideCell: true,
         labelsApart: true,
       });
       if (pieces === 1) expect(Object.keys(divide[0].parts)).not.toContain('divide:card');
-      const shown = page.locator('.work-plan__table:not([hidden]) [data-drawing="divide"]:visible');
+      expect(apart[0]).toMatchObject({
+        place: 'carousel',
+        // One piece: no gap.
+        labels: pieces === 1 ? [] : ['abstand'],
+        parts: {
+          'divide:sheet': 1,
+          'divide:piece': pieces,
+          ...(pieces > 1 ? { 'divide:gap': 1 } : {}),
+        },
+        note: 'teilen',
+        numbered: 'auf backpapier heben',
+        wordsHeight: 15,
+        frame: [164, 132],
+        draftMark: 0,
+        insideCell: true,
+        labelsApart: true,
+      });
+      if (pieces === 1) expect(Object.keys(apart[0].parts)).not.toContain('divide:gap');
+      const shown = page.locator(
+        '.work-plan__table:not([hidden]) [data-drawing="divide-apart"]:not([hidden])',
+      );
       await expect(shown).toHaveAttribute('data-pieces', String(pieces));
-      // The pieces stand inside the tray, upright, apart from each other.
+      // The pieces stand on the baking paper, upright, apart from each other.
       const boxes = await shown.evaluate((drawing) => {
         const box = (selector: string) =>
           [...drawing.querySelectorAll<SVGGraphicsElement>(selector)].map((shape) => {
             const { x, y, width, height } = shape.getBBox();
             return { x, y, width, height };
           });
-        return { tray: box('[data-divide="tray"]')[0], pieces: box('[data-divide="piece"]') };
+        return { sheet: box('[data-divide="sheet"]')[0], pieces: box('[data-divide="piece"]') };
       });
+      // The paper, 46 × 37 cm at 3px per cm.
+      expect(boxes.sheet).toMatchObject({ width: 139, height: 112 });
       boxes.pieces.forEach((piece, index) => {
-        expect(piece.height).toBeGreaterThan(piece.width * 1.5);
-        expect(piece.x).toBeGreaterThan(boxes.tray.x + 6);
-        expect(piece.x + piece.width).toBeLessThan(boxes.tray.x + boxes.tray.width - 6);
+        // A piece is half the dough of the 1× amount (9 × 25 cm); the one piece of
+        // the 0,75× amount is one and a half times that.
+        expect(piece).toMatchObject(
+          factor === '0.75' ? { width: 33, height: 92 } : { width: 27, height: 75 },
+        );
+        expect(piece.x).toBeGreaterThan(boxes.sheet.x + 3);
+        expect(piece.x + piece.width).toBeLessThan(boxes.sheet.x + boxes.sheet.width - 3);
         if (index > 0) {
           const before = boxes.pieces[index - 1];
-          expect(piece.x - (before.x + before.width)).toBeGreaterThan(12);
+          // Four pieces stand closer on the one sheet.
+          expect(piece.x - (before.x + before.width)).toBe(pieces === 4 ? 7 : 16);
         }
       });
       expect(
