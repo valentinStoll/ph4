@@ -14,7 +14,7 @@ Stand 2026-12-20, Agent „Grafik AE“. Auftrag Punkt 3: jede Grafik prüfen, p
 - **AG** ist die Nummer des Schritts im Arbeitsplan.
 - **Bilder** nennt die Zeichnungen am Schritt in der Reihenfolge der Bildfolge. Die Zahl in Klammern ist die Zahl der Einzelbilder.
 - **Fehlt** nennt, was an diesem Schritt fehlt. Ein „Vorschlag“ ist kein Fehler, sondern eine Idee.
-- **Passt nicht zum Stil** nennt Abweichungen von den Regeln aus `docs/SPEC.md` §12. Dazu zählt jetzt auch dein Wunsch nach einem quadratischen Bild: Ein Bild der Familie ist 164 px breit, also passt alles bis 164 × 164 px.
+- **Passt nicht zum Stil** nennt Abweichungen von den Regeln aus `docs/SPEC.md` §12. Dazu zählt jetzt auch dein Wunsch nach einem quadratischen Bild: Seit dem Kasten-Umbau (Abschnitt 30 in REPORT.md) ist das Quadrat 192 × 192 px groß, und alle Zeichnungen passen in ihrer gezeichneten Größe hinein.
 - Die Tabellen sind aus den Rezeptdaten und der Zuordnung `src/lib/stepDrawings.ts` erzeugt. Die Bildgrößen sind im Browser gemessen.
 
 ## In dieser Runde behoben
@@ -27,7 +27,7 @@ Stand 2026-12-20, Agent „Grafik AE“. Auftrag Punkt 3: jede Grafik prüfen, p
 
 ## Offene Punkte, mit Vorschlag
 
-Zum quadratischen Bild (164 × 164 px):
+Zum quadratischen Bild. Nachtrag: Das Quadrat ist jetzt 192 × 192 px groß, alle Bilder passen hinein. Die Punkte 1 bis 8 unten beschreiben den Stand vor dem Umbau, mit 164 px als Maß. Die Stückgare beim Toast ist jetzt 178 px breit.
 
 1. **Vom Gärkorb in den Topf (05):** Die Bilder sind 186 px hoch. Grund ist der umgedrehte Korb über dem Topf in Bild 2. Vorschlag: den Korb in Bild 2 tiefer setzen und den Pfeil in Bild 5 kürzen, dann reichen 164 px.
 2. **Starter füttern (07):** Die Bilder sind 184 px hoch. Vorschlag: das Glas um 20 px kürzen oder den Deckel in Bild 4 weglassen.
@@ -59,7 +59,7 @@ Was fehlt:
 
 | Ort | Bilder | Fehlt | Passt nicht zum Stil |
 | --- | --- | --- | --- |
-| „So füttere ich ihn“ | Starter füttern (4) | – | Bilder 164 × 184 px, zu hoch für ein Quadrat. Sonst im Stil: Glas 2 px, Starter 1 px mit Raster, ein blaues Maß. |
+| „So füttere ich ihn“ | Starter füttern (4) | – | Im Stil: Glas 2 px, Starter 1 px mit Raster, ein blaues Maß. |
 | Objektkarte | das Glas aus Bild 4, eigene Kopie | – | Bleibt, wie es ist (deine Vorgabe). |
 
 ## Prüfseite
@@ -79,9 +79,9 @@ Was fehlt:
 | 040 | Mittags: Starter einarbeiten und 30 min ruhen lassen | kein Bild | – | – |
 | 050 | Mittags: Salz einarbeiten und 30 min ruhen lassen | kein Bild | – | – |
 | 060 | Nachmittags: Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, … | Dehnen (3), Falten (Coil Folds) (4), Stockgare (1) | – | – |
-| 070 | Abends: Vorformen und 20 min offen ruhen lassen | Einrollen (5), Spannen (5), Vernähen (3) | – | Einrollen: Kleiner als 6 px pro cm (so freigegeben). Spannen: Kleiner als 6 px pro cm (so freigegeben). Vernähen: Bilder 164 × 166 px, 2 px zu hoch für ein Quadrat. |
+| 070 | Abends: Vorformen und 20 min offen ruhen lassen | Einrollen (5), Spannen (5), Vernähen (3) | – | Einrollen: Kleiner als 6 px pro cm (so freigegeben). Spannen: Kleiner als 6 px pro cm (so freigegeben). |
 | 080 | Abends: Abgedeckt in den Kühlschrank | kein Bild | – | – |
-| 090 | Tag 2: Topf 50 min bei 250 °C vorheizen | Vom Gärkorb in den Topf (5), Backen (2) | – | Vom Gärkorb in den Topf: Bilder 164 × 186 px, zu hoch für ein Quadrat. |
+| 090 | Tag 2: Topf 50 min bei 250 °C vorheizen | Vom Gärkorb in den Topf (5), Backen (2) | – | |
 | 100 | Tag 2: Mindestens 2 h auf dem Gitter auskühlen lassen | kein Bild | – | – |
 
 ### An einem Tag
@@ -93,10 +93,10 @@ Was fehlt:
 | 030 | Mittags: Starter einarbeiten und 30 min ruhen lassen | kein Bild | – | – |
 | 040 | Mittags: Salz einarbeiten und 30 min ruhen lassen | kein Bild | – | – |
 | 050 | Nachmittags: Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, … | Dehnen (3), Falten (Coil Folds) (4), Stockgare (1) | – | – |
-| 060 | Abends: Vorformen und 20 min offen ruhen lassen | Einrollen (5), Spannen (5), Vernähen (3) | – | Einrollen: Kleiner als 6 px pro cm (so freigegeben). Spannen: Kleiner als 6 px pro cm (so freigegeben). Vernähen: Bilder 164 × 166 px, 2 px zu hoch für ein Quadrat. |
+| 060 | Abends: Vorformen und 20 min offen ruhen lassen | Einrollen (5), Spannen (5), Vernähen (3) | – | Einrollen: Kleiner als 6 px pro cm (so freigegeben). Spannen: Kleiner als 6 px pro cm (so freigegeben). |
 | 070 | Abends: Stückgare im Gärkorb, bis eine Delle bei der Fingerprobe langsam … | kein Bild | Vorschlag: ein Bild zur Fingerprobe. | – |
 | 080 | Abends: Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare) | kein Bild | – | – |
-| 090 | Abends: Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg … | Vom Gärkorb in den Topf (5), Backen (2) | – | Vom Gärkorb in den Topf: Bilder 164 × 186 px, zu hoch für ein Quadrat. |
+| 090 | Abends: Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg … | Vom Gärkorb in den Topf (5), Backen (2) | – | |
 | 100 | Abends: Mindestens 2 h auf dem Gitter auskühlen lassen | kein Bild | – | – |
 
 ## BR-02 Vollkornbrot
@@ -112,9 +112,9 @@ Was fehlt:
 | 040 | Mittags: Starter einarbeiten und 30 min ruhen lassen | kein Bild | – | – |
 | 050 | Mittags: Salz einarbeiten und 30 min ruhen lassen | kein Bild | – | – |
 | 060 | Nachmittags: Stockgare mit 3 sanften Runden Dehnen und Falten im Abstand von 30 … | Dehnen (3), Falten (Coil Folds) (4), Stockgare (1) | – | – |
-| 070 | Abends: Vorformen und 20 min offen ruhen lassen | Einrollen (5), Spannen (5), Vernähen (3) | – | Einrollen: Kleiner als 6 px pro cm (so freigegeben). Spannen: Kleiner als 6 px pro cm (so freigegeben). Vernähen: Bilder 164 × 166 px, 2 px zu hoch für ein Quadrat. |
+| 070 | Abends: Vorformen und 20 min offen ruhen lassen | Einrollen (5), Spannen (5), Vernähen (3) | – | Einrollen: Kleiner als 6 px pro cm (so freigegeben). Spannen: Kleiner als 6 px pro cm (so freigegeben). |
 | 080 | Abends: Abgedeckt in den Kühlschrank | kein Bild | – | – |
-| 090 | Tag 2: Topf 50 min bei 250 °C vorheizen | Vom Gärkorb in den Topf (5), Backen (2) | – | Vom Gärkorb in den Topf: Bilder 164 × 186 px, zu hoch für ein Quadrat. |
+| 090 | Tag 2: Topf 50 min bei 250 °C vorheizen | Vom Gärkorb in den Topf (5), Backen (2) | – | |
 | 100 | Tag 2: Mindestens 2 h auf dem Gitter auskühlen lassen | kein Bild | – | – |
 
 ### An einem Tag
@@ -126,10 +126,10 @@ Was fehlt:
 | 030 | Mittags: Starter einarbeiten und 30 min ruhen lassen | kein Bild | – | – |
 | 040 | Mittags: Salz einarbeiten und 30 min ruhen lassen | kein Bild | – | – |
 | 050 | Nachmittags: Stockgare mit 3 sanften Runden Dehnen und Falten im Abstand von 30 … | Dehnen (3), Falten (Coil Folds) (4), Stockgare (1) | – | – |
-| 060 | Abends: Vorformen und 20 min offen ruhen lassen | Einrollen (5), Spannen (5), Vernähen (3) | – | Einrollen: Kleiner als 6 px pro cm (so freigegeben). Spannen: Kleiner als 6 px pro cm (so freigegeben). Vernähen: Bilder 164 × 166 px, 2 px zu hoch für ein Quadrat. |
+| 060 | Abends: Vorformen und 20 min offen ruhen lassen | Einrollen (5), Spannen (5), Vernähen (3) | – | Einrollen: Kleiner als 6 px pro cm (so freigegeben). Spannen: Kleiner als 6 px pro cm (so freigegeben). |
 | 070 | Abends: Stückgare im Gärkorb bei Raumtemperatur | kein Bild | – | – |
 | 080 | Abends: Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare) | kein Bild | – | – |
-| 090 | Abends: Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg … | Vom Gärkorb in den Topf (5), Backen (2) | – | Vom Gärkorb in den Topf: Bilder 164 × 186 px, zu hoch für ein Quadrat. |
+| 090 | Abends: Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg … | Vom Gärkorb in den Topf (5), Backen (2) | – | |
 | 100 | Abends: Mindestens 2 h auf dem Gitter auskühlen lassen | kein Bild | – | – |
 
 ## BR-03 Roggenmischbrot
@@ -145,9 +145,9 @@ Was fehlt:
 | 040 | Mittags: Starter einarbeiten und 30 min ruhen lassen | kein Bild | – | – |
 | 050 | Mittags: Salz einarbeiten und 30 min ruhen lassen | kein Bild | – | – |
 | 060 | Nachmittags: Stockgare mit 3–4 sanften Runden Dehnen und Falten im Abstand von … | Dehnen (3), Falten (Coil Folds) (4) | Keine Stockgare-Zeichnung, weil der Schritt kein Ziel in Prozent nennt. Das ist richtig so. | – |
-| 070 | Abends: Vorformen und 20 min offen ruhen lassen | Einrollen (5), Spannen (5), Vernähen (3) | – | Einrollen: Kleiner als 6 px pro cm (so freigegeben). Spannen: Kleiner als 6 px pro cm (so freigegeben). Vernähen: Bilder 164 × 166 px, 2 px zu hoch für ein Quadrat. |
+| 070 | Abends: Vorformen und 20 min offen ruhen lassen | Einrollen (5), Spannen (5), Vernähen (3) | – | Einrollen: Kleiner als 6 px pro cm (so freigegeben). Spannen: Kleiner als 6 px pro cm (so freigegeben). |
 | 080 | Abends: Abgedeckt in den Kühlschrank | kein Bild | – | – |
-| 090 | Tag 2: Topf 50 min bei 250 °C vorheizen | Vom Gärkorb in den Topf (5), Backen (2) | – | Vom Gärkorb in den Topf: Bilder 164 × 186 px, zu hoch für ein Quadrat. |
+| 090 | Tag 2: Topf 50 min bei 250 °C vorheizen | Vom Gärkorb in den Topf (5), Backen (2) | – | |
 | 100 | Tag 2: Mindestens 2 h auf dem Gitter auskühlen lassen | kein Bild | – | – |
 
 ### An einem Tag
@@ -159,10 +159,10 @@ Was fehlt:
 | 030 | Mittags: Starter einarbeiten und 30 min ruhen lassen | kein Bild | – | – |
 | 040 | Mittags: Salz einarbeiten und 30 min ruhen lassen | kein Bild | – | – |
 | 050 | Nachmittags: Stockgare mit 3–4 sanften Runden Dehnen und Falten im Abstand von … | Dehnen (3), Falten (Coil Folds) (4) | Keine Stockgare-Zeichnung, weil der Schritt kein Ziel in Prozent nennt. Das ist richtig so. | – |
-| 060 | Abends: Vorformen und 20 min offen ruhen lassen | Einrollen (5), Spannen (5), Vernähen (3) | – | Einrollen: Kleiner als 6 px pro cm (so freigegeben). Spannen: Kleiner als 6 px pro cm (so freigegeben). Vernähen: Bilder 164 × 166 px, 2 px zu hoch für ein Quadrat. |
+| 060 | Abends: Vorformen und 20 min offen ruhen lassen | Einrollen (5), Spannen (5), Vernähen (3) | – | Einrollen: Kleiner als 6 px pro cm (so freigegeben). Spannen: Kleiner als 6 px pro cm (so freigegeben). |
 | 070 | Abends: Stückgare im Gärkorb bei Raumtemperatur | kein Bild | – | – |
 | 080 | Abends: Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare) | kein Bild | – | – |
-| 090 | Abends: Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg … | Vom Gärkorb in den Topf (5), Backen (2) | – | Vom Gärkorb in den Topf: Bilder 164 × 186 px, zu hoch für ein Quadrat. |
+| 090 | Abends: Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg … | Vom Gärkorb in den Topf (5), Backen (2) | – | |
 | 100 | Abends: Mindestens 2 h auf dem Gitter auskühlen lassen | kein Bild | – | – |
 
 ## BR-04 Saatenbrot
@@ -180,9 +180,9 @@ Was fehlt:
 | 060 | Mittags: Salz, das abgekühlte Quellstück und 20 g Hanfsamen einarbeiten und … | kein Bild | – | – |
 | 070 | Nachmittags: Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, … | Dehnen (3), Falten (Coil Folds) (4), Stockgare (1) | – | – |
 | 080 | Abends: Vorformen und 20 min offen ruhen lassen | Einrollen (5), Spannen (5) | – | Einrollen: Kleiner als 6 px pro cm (so freigegeben). Spannen: Kleiner als 6 px pro cm (so freigegeben). |
-| 090 | Abends: Den geformten Teigling oben kurz anfeuchten, in eine Schüssel mit … | Vernähen (3) | Das Wälzen in Leinsamen hat kein Bild. | Vernähen: Bilder 164 × 166 px, 2 px zu hoch für ein Quadrat. |
+| 090 | Abends: Den geformten Teigling oben kurz anfeuchten, in eine Schüssel mit … | Vernähen (3) | Das Wälzen in Leinsamen hat kein Bild. | |
 | 100 | Abends: Abgedeckt in den Kühlschrank | kein Bild | – | – |
-| 110 | Tag 2: Topf 50 min bei 250 °C vorheizen | Vom Gärkorb in den Topf (5), Backen (2) | – | Vom Gärkorb in den Topf: Bilder 164 × 186 px, zu hoch für ein Quadrat. |
+| 110 | Tag 2: Topf 50 min bei 250 °C vorheizen | Vom Gärkorb in den Topf (5), Backen (2) | – | |
 | 120 | Tag 2: Mindestens 2 h auf dem Gitter auskühlen lassen | kein Bild | – | – |
 
 ### An einem Tag
@@ -196,10 +196,10 @@ Was fehlt:
 | 050 | Mittags: Salz, das abgekühlte Quellstück und 20 g Hanfsamen einarbeiten und … | kein Bild | – | – |
 | 060 | Nachmittags: Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, … | Dehnen (3), Falten (Coil Folds) (4), Stockgare (1) | – | – |
 | 070 | Abends: Vorformen und 20 min offen ruhen lassen | Einrollen (5), Spannen (5) | – | Einrollen: Kleiner als 6 px pro cm (so freigegeben). Spannen: Kleiner als 6 px pro cm (so freigegeben). |
-| 080 | Abends: Den geformten Teigling oben kurz anfeuchten, in eine Schüssel mit … | Vernähen (3) | Das Wälzen in Leinsamen hat kein Bild. | Vernähen: Bilder 164 × 166 px, 2 px zu hoch für ein Quadrat. |
+| 080 | Abends: Den geformten Teigling oben kurz anfeuchten, in eine Schüssel mit … | Vernähen (3) | Das Wälzen in Leinsamen hat kein Bild. | |
 | 090 | Abends: Stückgare im Gärkorb bei Raumtemperatur | kein Bild | – | – |
 | 100 | Abends: Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare) | kein Bild | – | – |
-| 110 | Abends: Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg … | Vom Gärkorb in den Topf (5), Backen (2) | – | Vom Gärkorb in den Topf: Bilder 164 × 186 px, zu hoch für ein Quadrat. |
+| 110 | Abends: Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg … | Vom Gärkorb in den Topf (5), Backen (2) | – | |
 | 120 | Abends: Mindestens 2 h auf dem Gitter auskühlen lassen | kein Bild | – | – |
 
 ## BR-05 Sauerteig-Toast

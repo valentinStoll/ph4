@@ -19,7 +19,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Files |
 |---|---|---|
-| Kasten AF (Fable) | work plan box redesign: square light picture, dark caption strip, arrows below, note lines removed | src/components/WorkPlan.astro, StepCarousel.astro, src/lib/stepCarousel.ts, StepDrawings.astro, src/components/step-graphics/* (captions and notes only), step-frame.css, src/lib/stepDrawings.ts, StarterCardDrawing.astro (only to keep the jar), the work-plan parts of starter.astro, src/pages/test/grafiken.astro, tests step-* and design, docs/SPEC.md §12 |
+(none)
 
 ## Anfragen
 
@@ -29,6 +29,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Commits |
 |---|---|---|
+| Kasten AF | square light picture, dark caption strip, arrows below, REPORT section 30 | 04bb2db |
 | Grafik AE | Stockgare, tin and tray, cut in 05, pot 11 cm, docs/grafik-uebersicht.md, REPORT section 29 | 4dfdcb6 |
 | Arbeitsplan Z | work plan box with arrows, REPORT section 28 | 7e1cb8a, 2e65164 |
 | Anhänger W | hang tag at the heading, recipe and starter pages, REPORT section 25 | 4756da7, 267b255 (BR-01 baselines renewed by the orchestrator: f3b12e9) |
