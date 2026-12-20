@@ -8,6 +8,23 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - **No push to GitHub until the site is finished.** Until Valentin says the site is done, nothing is pushed (no branch, no `main`).
 - **Disk rule (round 12):** after every round keep only the current and the previous round's screenshots in `.shots/`; delete older ones (and `test-results/`).
 
+## Big order "Großer Auftrag" (2026-12-20, branch design/ideen) — IN PROGRESS
+
+Valentin's order with points 1–7 (flour finder, "Alles zum Mehl" section, recipes, work plan, drawing style, object card, .shots/ideen). The full text is in the session transcript; the agents get it word for word in their briefs. Model rule as in CLAUDE.md. The aesthetics round stays stopped.
+
+Waves (files do not overlap within a wave):
+- Wave 1:
+  - Q (Fable): flour finder fixes and the whole "Alles zum Mehl" section, points 1 and 2.
+  - R (Opus): recipe texts, point 3. It also checks the oven temperatures and proposes the preselected variants.
+  - S (Fable): object card in place, plus the /test/objektkarte variants a) and b), point 6.
+- Wave 2:
+  - T (Fable): drawing style, point 5.
+- Wave 3:
+  - U (Fable): work plan rebuilt with one picture per step and dots, point 4. It runs after R and T.
+- Orchestrator: gates, full suite, the report with all changed texts word for word, screenshots at 1512 and 390.
+
+Note for the aesthetics round (Valentin, 2026-12-20): the stipple loaf and the ASCII jar stay untouched for now. In the aesthetics round Valentin wants proposals for how they could look nicer.
+
 ## Valentin's answers on part 2 (Antworten, 2026-12-19, branch design/ideen) — DONE
 
 Report: REPORT.md, section "17. Antworten zu Teil 2". Shots: `.shots/antworten/` (before/after). Commits: 1+2 `810aa84` · 3 `d1cb7aa` · 5 `2ec822d`. Answer 4 needs no change.

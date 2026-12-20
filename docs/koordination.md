@@ -13,13 +13,15 @@ Rule from Valentin (2026-12-19): work in parallel where it is safe. Tasks that o
 
 ## Bau-Schlüssel
 
-Holder: none. Night plan finished; nothing else runs until Valentin answers. The orchestrator ran the full suite after O and N: 3731 passed, 0 failed. The orchestrator owns docs/koordination.md, src/pages/test/mehl.astro and src/pages/test/grafiken.astro during this phase; agents report to the orchestrator instead of editing either.
+Holder: orchestrator. Agents build only in their own copies; the orchestrator runs the full suite in the repo after each wave. Big order of 2026-12-20, see progress.md. The orchestrator ran the full suite after O and N: 3731 passed, 0 failed. The orchestrator owns docs/koordination.md, src/pages/test/mehl.astro and src/pages/test/grafiken.astro during this phase; agents report to the orchestrator instead of editing either.
 
 ## Aktiv
 
 | Agent | Task | Files |
 |---|---|---|
-(none)
+| Mehl Q (Fable) | flour finder fixes, whole "Alles zum Mehl" section (points 1, 2) | src/components/FlourFinder.astro, src/components/flour-finder/*, FlourTable.astro, FlourOverview.astro, FlourOverviewNote.astro, HomeFoldSection.astro (only if needed), src/styles/menu-card.css, src/lib/flourFinderRows.ts, src/lib/breadDrawings.ts, src/lib/flourBagGeometry.ts, the flour part of src/pages/index.astro, tests/home.spec.ts and flour tests |
+| Rezepte R (Opus) | recipe texts (point 3), temperature check, variant preselection proposal | src/content/recipes/*.md, src/content/faq/*, src/lib/stepDrawings.ts, src/content/site.ts (only if needed), MarginNote.astro (only if needed), recipe text tests |
+| Karte S (Fable) | object card in place, /test/objektkarte variants a and b (point 6) | src/components/TitleBlock.astro, TitleBlock props in src/pages/rezepte/[slug].astro, new src/pages/test/objektkarte.astro, new card components, tests of these; reads but does not edit flour-finder/BreadDrawing.astro |
 
 ## Anfragen
 
