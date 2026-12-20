@@ -1761,6 +1761,132 @@ Alles in der eigenen Kopie (`$TMPDIR/arbeitsplan-u`), Stand HEAD `7aa4daf` plus 
 - Reihenfolge am Backschritt: Soll der Schnitt vor „Vom Gärkorb in den Topf“ stehen statt danach?
 - Handy: Bei 13 Bildern sind die Punkte 22 px breit (44 px hoch). Reicht das, oder lieber zwei Reihen?
 
+## 25. Anhänger
+
+Auftrag vom 2026-12-20, Punkt 1. Der Anhänger ist jetzt auf den echten Seiten eingebaut, nicht mehr nur auf der Testseite.
+
+### Was sich geändert hat
+
+Der Anhänger selbst:
+
+- Er ist 232 px breit statt 256 px. Die Zeilen sind 37 px hoch statt 44 px, der Laib oben rechts ist 60 px breit statt 72 px, die Schnur ist 10 px kürzer.
+- Kein Feld fehlt und kein Wert ist gekürzt. Name 20 px, Werte 11 px, Feldnamen 9 px, wie auf der Testseite vorher.
+- Neigung 3°, Loch und Schnur links, Schwingen wie vorher. Bei „Bewegung reduzieren“ hängt er still.
+- Je nach Zahl der Mehlanteile ist er 218 px oder 255 px hoch, mit Schnur, Nagel und Schwingen gemessen. Auf der Starterseite sind es 205 px.
+
+Rezeptseiten ab 1260 px Breite (also bei 1280 und 1512):
+
+- Der Anhänger hängt an der Überschrift, rechts neben Untertitel und Dauer. Das Schriftfeld in der Seitenspalte gibt es nicht mehr.
+- Der Nagel sitzt direkt unter der Schrift der Überschrift, höchstens 12 px darunter und mindestens 8 px vor dem Ende der Zeile.
+- Wo genau, hängt von der Überschrift ab:
+  - Weizenbrot, Saatenbrot: unter der einen Zeile, nahe am Zeilenende.
+  - Roggenmischbrot: unter der zweiten Zeile („mischbrot“), weil sie die lange ist.
+  - Vollkornbrot, Sauerteig-Toast: unter der ersten Zeile. Der Anhänger hängt neben der kurzen zweiten Zeile („brot“, „Toast“).
+  - Focaccia, Ciabatta: Die Überschrift ist kurz. Der Anhänger rückt nach links, bis der Nagel unter der Schrift sitzt.
+- Der Anhänger ragt nicht ins Foto. Er endet 11 px vor dem Foto, bei Focaccia und Ciabatta 52 bis 83 px davor. Damit kann er auch keinen Laib verdecken, egal welches Foto später kommt.
+- Der Untertitel endet 16 px links vom Anhänger. Dadurch bricht er an manchen Stellen ein Wort früher um. Bei 1512 sind es zwei bis drei Zeilen, bei 1280 zwei bis vier.
+- Die Seite ist nicht länger geworden. Der Kopf ist bei jedem Rezept so hoch wie vorher, Stückliste und Arbeitsplan beginnen an derselben Stelle. Der Textblock im Kopf steht dafür etwas höher, weil der Anhänger zu ihm gehört und mit ihm zusammen mittig steht.
+- Die Position ist reines CSS, kein Skript. Der Anhänger steht im Raster des Kopfs, deshalb kann er nicht auf Titel, Untertitel oder Dauer liegen. Das gilt bei jeder Fenstergröße, nicht nur bei den gemessenen.
+
+Rezeptseiten unter 1260 px Breite:
+
+- Am Handy hängt der Anhänger im Lauf der Seite, wo vorher das Schriftfeld stand, zwischen Mehl-Hinweis und Arbeitsplan. Das ist die Stelle aus der letzten Runde.
+- An die Überschrift passt er am Handy nicht. Er würde das Foto um 220 bis 255 px nach unten schieben oder auf dem Laib liegen.
+- Zwischen 768 und 1259 px hängt er in der Seitenspalte am unteren Rahmen der Stückliste. Dort ist die Textspalte neben dem Foto zu schmal für Untertitel und Anhänger nebeneinander.
+- Am Handy fehlen objekt, plan und dauer wie bisher, weil sie direkt darüber stehen.
+
+Starterseite:
+
+- Derselbe Anhänger mit objekt und blatt. Das Glas ist unverändert das vierte Bild der Grafik 07, in derselben Größe wie vorher (60 %, am Handy 52 %).
+- Ab 1260 px hängt er rechts neben der Überschrift, der Nagel auf Höhe der Großbuchstaben. Das Schriftfeld in der Seitenspalte gibt es nicht mehr.
+- Der Nagel sitzt rund 91 px (bei 1512) und rund 118 px (bei 1280) rechts vom letzten Buchstaben. Näher geht es nicht, ohne den Untertitel schmaler zu machen. Dann bräuchte er eine Zeile mehr, und das Glas darunter stünde bei 1280 nicht mehr ganz im ersten Bildschirm.
+- Unter 1260 px hängt er in der Seitenspalte unter dem Foto, wo vorher das Schriftfeld stand.
+
+Werte:
+
+- Die Werte wechseln weiter mit Plan, Variante und Menge.
+- Im PDF kommt die Objektkarte nicht vor. Die 150 PDFs werden gebaut wie vorher.
+
+### Testseite `/test/objektkarte/`
+
+- Variante a ist entfernt.
+- Die drei Vorschläge aus der letzten Runde sind entfernt, mit ihren 21 Unterseiten. Die Stelle ist entschieden.
+- Die Seite zeigt jetzt den Anhänger allein (BR-01, BR-05, BR-07), sagt, wo er hängt, und zeigt die Tabelle der Messung. Jede Zeile verlinkt auf die echte Seite mit dieser Variante.
+
+### Messung
+
+Gemessen wird auf den echten Seiten, nicht auf einem Nachbau.
+
+- Der Kasten des Anhängers enthält Karte, Schnur und Nagel an beiden Enden des Schwingens.
+- Geprüft gegen den Kasten des Laibs im großen Foto, gegen Blattnummer, Titel, Untertitel, Dauer, Maßlinie, Mehl-Schalter, Variantentext, Stückliste, Anschnitt-Foto, Arbeitsplan und Navigation.
+- Hat eine Variante kein Foto, zählt die ganze „foto folgt“-Fläche als Laib.
+- Für alle 7 Rezepte, alle 15 Varianten und beide Pläne, bei 1512, 1280 und 390, jeweils mit und ohne Bewegung.
+- Jede Seite einmal so, wie ein normaler Besuch sie zeigt, und jede Variante über `?variante=`. Seit der Vorauswahl aus Abschnitt 26 öffnen Weizenbrot und Vollkornbrot mit „foto folgt“. Beide Zustände sind gemessen.
+- Ergebnis: überall „frei“. Der Anhänger verdeckt nichts.
+
+| Rezept | Abstand zum Foto 1512 / 1280 | Abstand zum Untertitel 1512 / 1280 | Abstand zum Ende des Kopfs 1512 / 1280 |
+|---|---|---|---|
+| BR-01 Weizenbrot | 11 / 11 px | 51 / 49 px | 88 / 76 px |
+| BR-02 Vollkornbrot | 11 / 11 px | 49 / 29 px | 112 / 94 px |
+| BR-03 Roggenmischbrot | 11 / 11 px | 45 / 86 px | 16 / 7 px |
+| BR-04 Saatenbrot | 11 / 11 px | 22 / 18 px | 70 / 57 px |
+| BR-05 Sauerteig-Toast | 11 / 11 px | 103 / 64 px | 112 / 94 px |
+| BR-06 Focaccia | 61 / 52 px | 24 / 46 px | 88 / 76 px |
+| BR-07 Ciabatta | 83 / 73 px | 39 / 28 px | 88 / 76 px |
+| ST-00 Starter | kein Foto | 21 / 21 px | 57 / 47 px |
+
+Die Abstände gelten für die Variante, mit der die Seite öffnet. Der Abstand zum Untertitel ist der zur längsten Zeile.
+
+Zusätzlich prüft ein Test elf andere Fenstergrößen von 1024 × 768 bis 2560 × 1300, darunter kurze und hohe Fenster und beide Seiten der Grenze bei 1260 px. Auch dort verdeckt der Anhänger nichts.
+
+### Geänderte sichtbare Texte
+
+Keine. Kein Feldname und kein Wert ist umformuliert, gekürzt oder weggefallen. Neu sind nur die internen Hinweise auf der Testseite, sie sind als Entwurf markiert.
+
+### Annahmen
+
+- Der Anhänger ragt nicht ins Foto, obwohl er dürfte. Neben dem Untertitel ist genug Platz, und so bleibt jedes künftige Foto frei.
+- 232 px ist der „Tick kleiner“. Schmaler passt „Roggenmischbrot“ nicht mehr neben den Laib in eine Zeile.
+- Die Grenze von 1260 px ist neu. Darunter ist die Textspalte neben dem Foto zu schmal.
+- Die Breiten der Titelzeilen stehen je Rezept in `src/lib/objectTagPlacements.ts`. Aus ihnen rechnet das CSS die Stelle des Nagels. Heißt ein Rezept später anders, schlägt der Test fehl, bis die Breite nachgetragen ist. Ein Rezept ohne Eintrag bekommt den Anhänger unter dem Titel am Spaltenende.
+- Bei Roggenmischbrot füllt der Anhänger den Platz unter dem Titel fast ganz. Er endet 16 px (1512) und 7 px (1280) über dem Strich unter dem Kopf.
+- Die Seite enthält den Anhänger zweimal, einmal für breite und einmal für schmale Fenster. Sichtbar ist immer nur einer, der andere ist auch für Vorleseprogramme ausgeblendet.
+
+### Screenshots
+
+Alle in `.shots/anhaenger-w/`, vorher in `before/`, nachher in `after/`.
+
+- Kopf der Seite bei 1512 und 390: `br-01-1512-kopf.png`, `br-01-390-kopf.png`, ebenso `br-02`, `br-05`, `br-06`, `br-07` und `starter`.
+- Stelle der Karte bei 1512 und 390: `br-01-1512-karte.png`, `br-01-390-karte.png`, ebenso für die anderen. Bei 1512 zeigt das Nachher-Bild die Seitenspalte ohne Schriftfeld.
+- Weizenbrot und Vollkornbrot mit Foto: `after/br-01-landbrot-1512-kopf.png`, `after/br-02-dunkel-1512-kopf.png`, beide auch mit `390`.
+- Bei 1280: `after/br-01-1280-kopf.png`, `br-02-1280-kopf.png`, `br-03-1280-kopf.png`, `br-07-1280-kopf.png`, `starter-1280-kopf.png`.
+- Roggenmischbrot, der engste Fall: `after/br-03-1512-kopf.png`.
+- Schmale Fenster: `after/br-01-1024-seitenspalte.png`.
+- Schwingen in vier Bildern über eine ganze Schwingung (0, 1,3, 2,6 und 3,9 s): `after/schwingen-1512-1-0ms.png` bis `schwingen-1512-4-3900ms.png`, ebenso mit `390`.
+- Testseite ganz: `after/testseite-1512.png`, `after/testseite-390.png`.
+
+Die Vorher-Bilder von Weizenbrot und Vollkornbrot zeigen noch die alte Vorauswahl mit Foto.
+
+### Prüfungen
+
+Geprüft in einer Kopie auf dem Stand nach den Rezepten (Abschnitt 26) und dem Mehl (Abschnitt 27), mit diesen Änderungen:
+
+- `npm run build`: läuft durch, 150 PDFs, keine Warnung.
+- `npm run check`: 0 Fehler, 0 Warnungen, 0 Hinweise.
+- `prettier --check .`: sauber.
+- `npm run test:content`: läuft durch (Exit 0, die vier erwarteten Gegenproben schlagen wie gewollt an).
+- Ganze Playwright-Suite: 3901 bestanden, 1195 übersprungen, 4 fehlgeschlagen. Die vier sind Vergleichsbilder von BR-01, die gemeinsam erneuert werden: `recipe-br-01-laptop` und `recipe-br-01-mobile` (neue Vorauswahl und Anhänger) sowie `pdf-br-01-laptop` und `pdf-br-01-mobile` (nur Rezepte, Abschnitt 26; der Anhänger kommt im PDF nicht vor).
+- `tests/objektkarte.spec.ts` misst jetzt die echten Seiten. Neu sind die Prüfung, dass der Nagel unter der Schrift sitzt, die elf weiteren Fenstergrößen und die Prüfung, dass beide Kopien des Anhängers Plan, Variante und Menge folgen.
+- Angepasst, weil das Schriftfeld jetzt der schräge Anhänger ist und zweimal im Dokument steht: `tests/recipe.spec.ts`, `tests/round5.spec.ts`, `tests/bugs-b5.spec.ts`, `tests/design.spec.ts` (der Name auf der Karte ist 20 px statt 24 px).
+- Vergleichsbild erneuert: `starter-laptop`. Der einzige Unterschied ist der neue Anhänger neben der Überschrift, alles andere liegt deckungsgleich.
+- Nicht erneuert: `recipe-br-01-laptop` und `recipe-br-01-mobile`. Sie ändern sich auch durch die neue Vorauswahl und werden gemeinsam erneuert.
+
+### Offen für Valentin
+
+- Starterseite: Der Nagel sitzt 91 bis 118 px rechts vom Titel. Soll er näher heran, müsste der Untertitel schmaler werden und der Kopf würde 29 px höher. Dann rutscht das Glas bei 1280 × 800 unten aus dem ersten Bildschirm. Was ist dir wichtiger?
+- Focaccia und Ciabatta: Der Untertitel ist dort schmaler als bei den anderen (bei 1280 vier Zeilen bei Ciabatta), weil der Anhänger unter die kurze Überschrift rückt. Passt das, oder soll der Anhänger dort rechts vom Titelende hängen wie beim Starter?
+- Fenster zwischen 768 und 1259 px: Passt die Stelle am Rahmen der Stückliste?
+
 ## 26. Rezepte
 
 Stand 2026-12-20, Zweig `design/ideen`, nichts gepusht. Punkt 4 deines Auftrags. Agent „Rezepte X“ (Opus).
