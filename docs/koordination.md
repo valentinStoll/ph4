@@ -19,6 +19,7 @@ Holder: agent L (the only agent running; it may build and run the full suite in 
 
 | Agent | Task | Files |
 |---|---|---|
+| Einbau O | flour finder 05 into the home page (Opus 5.5) | src/pages/index.astro, home section components, src/components/FlourPantry*, src/components/flour-finder/, src/lib/flourPantryRows.ts, a new src/lib photo helper, src/pages/rezepte/[slug].astro (photo helper only), src/pages/test/mehl.astro, tests of these; builds in $TMPDIR/einbau-o until L releases the key |
 | Einbau L | work-step drawings into the work plan and the starter page | src/components/WorkPlan.astro, StepDrawings.astro, src/lib/stepDrawings.ts, src/pages/starter.astro, src/components/step-graphics/*, tests for these |
 
 ## Anfragen
