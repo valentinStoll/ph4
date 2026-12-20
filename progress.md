@@ -89,6 +89,19 @@ Valentin (verbatim):
 - 85c5799: /test/mehl reset; it globs src/components/flour-finder/NN-*.astro. Variants B and C removed (FlourPantryQuiet, FlourPantryMinimal, flour-mix-fills.css). The live FlourPantry stays until Valentin chooses.
 - Running: version 01 "tueten" (flour bags, Valentin's impulse), version 02 "kontaktbogen" (photo contact sheet). Queued: version 03 (typographic direction), then the two small fixes (Ciabatta notes, BR-01 toggle at 360 px). At most 2 agents at once (token-intensive).
 
+## Work-step drawings, round 5 (2026-12-20, branch design/ideen) — QUEUED
+
+Valentin (verbatim):
+> Feedback zu Runde 4 (weiter nur auf /test/grafiken):
+> 03b Rolle auf der Arbeitsfläche spannen: Noch zu verwirrend. Die Seitenansicht (Bild 3) fällt weg, die Folge bleibt in der Draufsicht. Der Ablauf richtig: Die Hände umfassen den Teig unten an der Seite, die zum Körper zeigt, und ziehen ihn über die Arbeitsfläche zu sich. Die Unterkante haftet an der Fläche und wird dabei unter den Teig gezogen, so spannt sich die Oberfläche. Dann den Teig etwas drehen und wiederholen, bis eine runde Kugel mit richtiger Spannung entsteht. Bilder und Beschriftungen danach ausrichten. Recherchiere den Handgriff vorher selbst (z. B. "tension pull" / "bench shaping boule").
+> - Hände: minimal mehr hinter dem Teig, wirklich nur ganz wenig.
+> - Endform: rund, nicht länglich.
+> 2 Coil Fold: passt jetzt so.
+> 5 und 6 Topf: Griffe als einfache Öse statt im Schnitt.
+> Die anderen Grafiken passen.
+
+- Starts when agent J (style analysis) or K (flour finder) is done (very token-intensive work: at most 2 agents at once).
+
 ## Work-step drawings, round 4 (2026-12-20, branch design/ideen) — DONE (agent I), waiting for Valentin
 
 Valentin (verbatim):
