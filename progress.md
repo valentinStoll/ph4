@@ -8,6 +8,25 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - **No push to GitHub until the site is finished.** Until Valentin says the site is done, nothing is pushed (no branch, no `main`).
 - **Disk rule (round 12):** after every round keep only the current and the previous round's screenshots in `.shots/`; delete older ones (and `test-results/`).
 
+## Aesthetics round, restart (2026-12-21, branch design/aesthetik) — IN PROGRESS
+
+- Started after Valentin's go, from tag `sicherung-vor-aesthetik` (d61a449) on the new branch `design/aesthetik`.
+- Brief: docs/aesthetik/0-auftrag.md.
+- Inspiration, not requirements: incoming/aesthetik-inspiration.md and the notes here (stipple loaf, ASCII jar, inspiration list). Moodboard first.
+- Models:
+  - Fable: 21–27.
+  - Opus: 20 (infrastructure and pixel baseline) and 28 (checker).
+- If an agent has to stop early, stop at a clean point and record the state here.
+- Steps:
+  - [ ] 20 Basis (Opus): switch infra (?stil=, ?thema=, panel, build:aesthetik, /aesthetik gallery), pixel baseline
+  - [ ] 21 Richtung (Fable): moodboard (21-moodboard.md) and direction (21-richtung.md)
+  - [ ] 22 Bildsprache, 23 Bewegung, 24 Farbe und Typografie (Fable, parallel)
+  - [ ] 25 Kurator (Fable): 25-auswahl.md, two areas
+  - [ ] 26 and 27 Umsetzer (Fable): variants, one commit per proposal and version
+  - [ ] 28 Prüfer (Opus): pixel identity without switches, tests, videos at 1512 and 390, at most 2 fixes
+  - [ ] Gallery /aesthetik and docs/aesthetik/ergebnis.md, then stop; Valentin chooses.
+- Build copies: $TMPDIR/ae-<nr>. Valentin runs the delete command at the end of the round.
+
 ## Go after the pause (2026-12-20, branch design/ideen) — IN PROGRESS
 
 Valentin's answers, short form; the full text is in the agent briefs:
