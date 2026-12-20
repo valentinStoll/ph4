@@ -104,7 +104,7 @@ Valentin (verbatim):
 > - Toast: Der Teig ist schon so fest, dort nur eine Runde Dehnen und Falten.
 > - Anzahl der Runden: Sag mir, was dazu jetzt in den Rezepten steht. Nichts daran ändern, ich entscheide.
 
-- Agent M: 05 finishing touches (own copy, flour-finder files only).
+- Agent M done: 5d7facc (list A only, proposals/list.astro removed; unbakeable breads greyed: --muted at half opacity, a bread with variants only when none works), 57edce9 (lighter wheat ear, toast with upright sides and square base). Shots .shots/mehl-m/.
 - Agent L (build-in) told: place 01 at the current fold steps, not 02, no text changes; the fold texts change after Valentin decides the round counts.
 
 ## Work-step drawings: build-in, and style analysis addendum (2026-12-20, branch design/ideen) — QUEUED
