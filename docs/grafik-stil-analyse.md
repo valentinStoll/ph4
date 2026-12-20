@@ -305,3 +305,97 @@ Erst entscheiden: 1, 2, 5, 8 (jeweils A oder B). Dann in einem Zug umsetzen: 1, 
 7. Der ovale Gärkorb: welches Maß stimmt, 25 × 15 cm (Equipment) oder das gedrungenere Oval aus 04?
 8. Brote im Mehl-Finder und Laib im Arbeitsplan zeigen dasselbe Weizenbrot in sehr verschiedenem Detailgrad. Soll der Arbeitsplan-Laib die Merkmale aus Satz A übernehmen (Ohr, Bodenlinie), oder bleibt er die schlichte Kuppel, weil er dort ein Maß erklärt und kein Brot zeigt?
 9. Stipple-Laib und ASCII-Glas bleiben als eigene Bildsprachen unangetastet. Stimmt das so?
+
+## Nachtrag (2026-12-20)
+
+Stand 2026-12-20, Agent "Stil P". Dieser Nachtrag hält nur fest, was sich seit dem Bericht an den Grafiken geändert hat. Er ist keine neue Analyse, und an der Seite wurde nichts geändert. Der Text oben bleibt, wie er war. Wo eine Zeile des Inventars oder ein Befund nicht mehr stimmt, steht es hier.
+
+Grundlage ist ein Build von Commit `ea0dcb3` in einer eigenen Kopie, gerendert mit Playwright bei 1512 und 390 px Breite. Die SVGs wurden wieder im Browser vermessen. Angesehen wurden `/test/grafiken`, der Mehl-Finder auf der Startseite, der Arbeitsplan von BR-01 und BR-05 und die Starter-Seite.
+
+Die Bögen liegen unter `.shots/stil-p/`.
+
+- `grafiken-1512.png` und `grafiken-390.png` zeigen die Prüfseite, `grafik-08-1512.png` zeigt 03b allein.
+- `plan-br-01-060-1512.png`, `plan-br-01-070-1512.png`, `plan-br-01-090-1512.png` und `plan-br-05-050-1512.png` zeigen die Grafiken im Arbeitsplan, dieselben Namen mit `-390` das Handy.
+- `starter-grafik-1512.png` und `starter-grafik-390.png` zeigen Grafik 07 auf der Starter-Seite.
+- `mehl-1512-hell.png`, `mehl-1512-alle.png`, `mehl-390-hell.png`, `mehl-390-alle.png` und `mehl-tueten-1512.png` zeigen den Mehl-Finder.
+- Die Messwerte stehen in `measure.json`.
+
+### N.1 Kurzfazit des Nachtrags
+
+Die Arbeitsschritt-Grafiken sind in sich ruhiger geworden. Runde 5 hat den einzigen Wechsel der Ansicht in 03b beseitigt und die Topfgriffe vereinfacht, beides so, wie der Bericht es erwartet hat. Der Mehl-Finder ist aufgeräumt, die dicksten und die dünnsten Sonderstriche und die perspektivische Darstellung sind mit den alten Vorschlägen verschwunden. Keiner der Vorschläge 1 bis 15 ist als Regel umgesetzt. Neu ist vor allem, dass die Bereiche jetzt nebeneinander stehen. Im Arbeitsplan steht die Zeichnung mit 2-px-Teigkontur direkt neben der Folge mit 1-px-Teigkontur, und der Laib mit 8 px pro Zentimeter steht neben dem Laib mit 6 px pro Zentimeter. Der Bericht hat das in Vorschlag 5 unter Option C angekündigt, es ist jetzt eingetreten. Der Mehl-Finder bringt außerdem drei Dinge in die Familie, die es dort vorher nicht gab, nämlich einen Grauton, eine Schraffur und ein eigenes Krusten-Raster.
+
+### N.2 Grafik 03b, Auf der Arbeitsfläche spannen
+
+Die Grafik ist jetzt in allen fünf Bildern eine Draufsicht (`2e696cc`). Die Seitenansicht in Bild 3 ist weg. Damit entfällt der Bruch aus Abschnitt 3.9, und die Inventarzeile zu 03b stimmt in der Spalte Ansicht nicht mehr. 03 und 03b teilen sich jetzt Rahmen, Rolle und Blickrichtung und lesen sich als eine Folge.
+
+Bild 3 zeigt die untergezogene Kante als Strichlinie innerhalb der vorderen Teigkante. Sie nutzt die Klasse `.drawing__hidden` mit 6/4 und bleibt damit im System. In Bild 2 bedeutet dieselbe Strichlinie die Stelle, an der der Teig vorher lag. In einer Grafik trägt die Strichlinie also zwei Bedeutungen, verdeckt und vorher. `drawing.css` erlaubt beides, und 03 macht es genauso. Das ist kein Bruch, aber in Bild 2 und Bild 3 direkt nebeneinander muss man es wissen.
+
+Die neue Unterschrift von Bild 3 lautet "unten fassen und nach innen ziehen, so formt sich die kugel" (`fff66c6`). Sie ist ein Entwurf und läuft bei 164 px Bildbreite über vier Zeilen. Alle anderen Unterschriften der Seite haben eine oder zwei Zeilen. Der Titel heißt jetzt "Auf der Arbeitsfläche spannen".
+
+Zu Vorschlag 9 hat sich nichts getan. Die Arme kommen weiter von unten, füllen in Bild 1 bis 4 etwa die untere Bildhälfte und enden am unteren Bildrand ohne Linie als helle Fläche mit harter Kante. Die Pfeile von 03b kommen alle aus `arrowAlong`, die Hand kommt weiter aus `shared-hand.ts`.
+
+### N.3 Topfgriffe in 05 und 06
+
+Die Griffe sind jetzt einfache Ösen mit 2-px-Kante (`917b347`, `shared-pot.ts`). Der geschnittene Bügel mit Arm und Steg ist weg. Das folgt dem Hinweis in Abschnitt 3.5 und passt zur vorgeschlagenen Regel aus Vorschlag 2, nach der nur geschnittenes dickes Material eine Tintenfläche ist und alles andere eine 2-px-Kontur. Der Abstand zum Equipment-Topf ist kleiner geworden. Gleich sind die beiden nicht, denn im Equipment sind die Griffe Rechtecke und hier Ösen mit runden Ecken. Vorschlag 2 Option B und die offene Frage 2 bleiben damit bestehen, sind aber leichter zu entscheiden.
+
+### N.4 Titel von 01 und 02
+
+Grafik 01 heißt jetzt "Dehnen", Grafik 02 "Falten (Coil Folds)" (`a2be7fd`, `54506b0`). Geändert sind die Titel auf der Prüfseite und die Textalternativen, an den Zeichnungen selbst ist nichts geändert. Im Arbeitsplan sieht man die Titel nicht, weil die Grafiken dort ohne Titelzeile stehen. Die Dateien heißen weiter `01-dehnen-falten.astro` und `02-coil-fold.astro`. Der Schritttext der Laibe sagt weiter "Dehnen und Falten".
+
+### N.5 Die Grafiken im Arbeitsplan und auf der Starter-Seite
+
+Die Grafiken stehen jetzt in den Rezepten unter ihrem Schritt und auf der Starter-Seite (`StepGraphics.astro`, `WorkPlan.astro`, REPORT.md §18). An jedem Falt-Schritt stehen 01 und danach 02. Beim Toast steht nur 01, dort ohne den Zusatz "insgesamt 4×". 03 und 03b stehen am Formschritt, 05 und 06 am Backschritt, 07 steht auf der Starter-Seite.
+
+Größe und Strich sind gleich geblieben. Jedes Bild ist 164 px breit, die Striche sind 1 und 2 px, das Raster hat 6 px, und bei 390 px ist alles pixelgleich. Das entspricht dem Befund aus dem Kurzfazit des Berichts. Bei 1512 px stehen drei Bilder in einer Reihe, bei 390 px zwei. Neben dem Schritttext mit 18 px und den Unterschriften mit 10 px wirken die Bilder passend groß. Bei 1512 px beginnen sie auf der Kante des Schritttexts und stehen 15 px darunter. Steht eine Randnotiz am Schritt, wie bei 070 im Weizenbrot, sind es 69 px, und die Notiz liegt zwischen Text und Bild. Bei 390 px beginnen die Bilder am linken Rand der Zeile bei 18 px, der Schritttext bei 60 px. Dort stehen die kleine Zeichnung der Phase und die Dauer zwischen Text und Grafik. Die Fotos stehen am Laptop in der linken Spalte und berühren die Grafiken nicht.
+
+Aus dem Einbau folgen fünf Punkte, die der Bericht so noch nicht sehen konnte.
+
+1. Die Teigkontur aus Abschnitt 3.1 und Vorschlag 1 ist jetzt auf derselben Seite sichtbar. Am Falt-Schritt steht in der Phasenspalte die Stockgare mit 2-px-Kontur, rechts daneben liegt der Teig in der Schüssel mit 1-px-Kontur. Am Backschritt steht der Einschnitt mit 2-px-Kontur neben dem Laib im Topf mit 1-px-Kontur. Das war der wichtigste Vorschlag des Berichts, und er ist jetzt dringender.
+2. Der Maßstab aus Abschnitt 3.2 und Vorschlag 5 trifft ebenfalls aufeinander. Der Laib beim Einschnitt ist 160 px breit, derselbe Laib im Topf rund 120 px. Die beiden stehen bei 1512 px im selben Schritt nebeneinander. Option C aus Vorschlag 5, so lassen und nur dokumentieren, ist damit kaum noch zu halten.
+3. Die Pfeile aus Abschnitt 3.6 stehen nebeneinander. Beim Toast folgt auf die gefüllten Spitzen von 01 im nächsten Schritt der offene Winkel der Formzeichnung. Die offene Frage 6 ist damit sichtbar geworden.
+4. Zwei Folgen an einem Schritt zählen beide ab 1 und haben keinen Titel. Zwischen 01 und 02, zwischen 03 und 03b und zwischen 05 und 06 trennt nur die Zeile "beschriftungen entwurf". Das berührt Vorschlag 11. Bei drei Bildern je Reihe steht außerdem das vierte Bild von 02 und von 05 allein in einer zweiten Reihe.
+5. Der Arbeitsplan des Weizenbrots ist bei 1512 px jetzt etwa 3550 px hoch und bei 390 px etwa 5050 px. REPORT.md §18 nennt noch 3100 px, das war vor dem Einbau von 02.
+
+Die Papierfüllung der Hände ist nicht neu, fällt im Arbeitsplan aber mehr auf. Auf dem strukturierten Seitengrund sind die Arme deutlich heller als ihre Umgebung. Das gehört zu Vorschlag 14, der bisher nur Karten meinte.
+
+Die Temperatur in Grafik 06 steht mit 48 px in Display-Schrift jetzt auf den Rezeptseiten. Abschnitt 3.7 nennt sie schon. Neu ist, dass sie in `tests/design.spec.ts` unter M-03 ausdrücklich ausgenommen ist, weil die Schriftskala der Seite 40 und 56 px kennt und 48 px nicht. Im Arbeitsplan ist sie damit größer als die Phasennamen. Vorschlag 11 hat 06 als mögliche bewusste Ausnahme benannt, entschieden ist das nicht.
+
+Auf der Starter-Seite steht 07 ohne Trennlinie unter der Überschrift, in derselben Größe wie auf der Prüfseite. Auf dieser Seite sieht man das Glas jetzt in drei Bildsprachen, als ASCII-Glas, als Foto und als Linienzeichnung mit blauem Maß. Das passt zu Vorschlag 15, der die Sprachen benennen will, und es spricht dafür, das bald zu tun. Die Strichlinie 3/2 am Löffel aus Vorschlag 12 ist unverändert.
+
+### N.6 Mehl-Finder auf der Startseite
+
+Fassung 05 steht jetzt als "Was kann ich mit meinem Mehl backen?" auf der Startseite (`0ffbd0b`, REPORT.md §19). Die Fassungen 01, 03 und 04, die Tüten-Vorschläge A bis C, die Brot-Sätze B und C und die Seite `/test/mehl` sind entfernt, ebenso `FlourPantry.astro`. Die fünf Inventarzeilen zum Mehl-Finder und die Zeile "Mehl-Vorrat (live)" gelten nicht mehr. An ihre Stelle treten die Tüte (`flour-finder/FlourBag.astro`, `src/lib/flourBagGeometry.ts`) und die Brot-Zeichnung (`flour-finder/BreadDrawing.astro`, `src/lib/breadDrawings.ts`), beide in `FlourFinder.astro` und `BreadList.astro` eingebaut.
+
+Mit den alten Vorschlägen sind mehrere Ausreißer des Berichts verschwunden. Die Schnittlinie von Satz B mit bis zu 5,8 px gibt es nicht mehr, die Schrägsicht von Satz C auch nicht. Alle Brote und Tüten sind jetzt Ansichten. Die vier Einzelraster dicht, weich, luftig und grob aus Abschnitt 3.3 sind ebenfalls weg.
+
+Gemessen an den Kriterien des Berichts gehört der Mehl-Finder zur Familie, hält aber mehrere ihrer Regeln nicht ein.
+
+**Strich.** Kontur und Linien halten das System. Die Brote haben eine 2-px-Kontur und 1-px-Details, die Tüte hat 1 px und gewählt 2 px, und diese Striche skalieren nicht mit. Die Doppelbedeutung von 2 px aus Abschnitt 3.1 bleibt also. Das gefüllte Etikett kommt wie in Vorschlag 7 gewünscht dazu, ersetzt die 2 px aber nicht. Die 2-px-Kontur der Brote bleibt bei Vorschlag 1 auf der Seite von Option B. Das Viereck für eine fehlende Variante ist eine Strichlinie mit 2,5/2,5. Das ist ein dritter Sonderfall neben 3/2 und 6/4 und gehört zu Vorschlag 12.
+
+**Maßstab.** Die Zeichnungen sind weiter fließend. Die Tüte steht bei 1512 px im Maßstab 1 und bei 390 px bei 0,70. Das Brot steht bei 1512 px bei 1,25 und ist 200 px breit, bei 390 px bei 0,65 und 104 px breit. Der Unterschied zwischen Laptop und Handy ist damit größer als zum Stand des Berichts. Weil die Kontur fest 2 px bleibt, wirken die kleinen Brote auf dem Handy deutlich schwerer als am Laptop. Vorschlag 7 ist in diesem Punkt nicht umgesetzt.
+
+**Raster.** Die Kruste der Brote ist kein Muster mehr, sondern ein Halbton aus einzelnen Punkten, oben größer und zum Boden hin feiner. Die Punkte skalieren mit der Zeichnung. Bei 1512 px sind sie 0,75 bis 3,75 px groß und stehen im Abstand von 4,4 bis 7,5 px, bei 390 px sind sie 0,4 bis 1,95 px groß und stehen im Abstand von 2,3 bis 3,9 px. Die Untergrenze von 4 px aus Vorschlag 4 wird auf dem Handy bei jedem Brot unterschritten, das Roggenmischbrot wirkt dort eher als Grauton denn als Raster. Das 6-px-Raster "Teig" kommt im Mehl-Finder nicht mehr vor. Das lässt sich begründen, weil hier gebackenes Brot und kein Teig gezeichnet ist, es steht aber nirgends als Regel. Vorschlag 3 ist für den Mehl-Finder damit gegenstandslos geworden, Vorschlag 4 gilt weiter und hat mit dem Halbton ein neues Mitglied. Der Mehlhaufen vor der Tüte ist eine freie Streuung mit Punkten von 0,8 bis 2,2 px, auf dem Handy 0,56 bis 1,5 px. Das "Mehl" in Grafik 07 ist weiter ein regelmäßiges 5-px-Raster. Dieselbe Sache hat also weiter zwei Darstellungen.
+
+**Schraffur.** Der Stempel auf der Tüte zeigt das Korn und schraffiert es unter 45° je nach Ausmahlung gar nicht, zur Hälfte oder ganz. Eine Linienschraffur gab es in der Familie "Zeichnung" bisher nicht. Im Zeitplan bedeutet eine Schraffur Starter. Die Bedeutung hier ist eine andere, und sie ist nirgends erklärt. Das ist ein neuer Punkt für Vorschlag 8 und Vorschlag 15.
+
+**Farbe.** Brote, die mit dem gewählten Mehl nicht gehen, sind in `--muted` mit halber Deckkraft gezeichnet. Abschnitt 3.10 hält fest, dass es in den Zeichnungen keine Grautöne gibt. Das stimmt jetzt nicht mehr. Valentin hat den Grauton so freigegeben, er ist also eine gewollte Ausnahme, sollte aber als solche benannt werden. Blau ist im Mehl-Finder das gefüllte Viereck einer Variante, die geht. Das ist kein Maß. Die Regel "ein blaues Maß je Zeichnung" gilt in den Zeichnungen weiter, das Blau der Liste hat eine zweite Bedeutung daneben.
+
+**Beschriftung.** Die Zeile "ich habe zu hause" ist Mono 10 px in Kleinbuchstaben und passt. Die Etiketten der Tüten sind weiter 11 px in gemischter Schreibung, unter 1100 px Breite 10 px und auf dem Handy 9 px. Die Abweichung aus Abschnitt 3.7 besteht also fort. Die Blattnummern der Brote sind Mono 11 px. Die Variantennamen stehen in der Textschrift mit Zeilenabstand 1,3. Ihre Größe ist fließend zwischen 16 und 18 px, gemessen 18 px bei 1512 px und 17 px bei 390 px, 16 px sind es nur um 1280 px Breite. In M-03 sind sie über das Merkmal `data-flour-finder` ausgenommen. Die Ausnahme greift für jeden Text im Mehl-Finder, nicht nur für die Variantennamen.
+
+**Detailgrad.** Satz A ist verfeinert. Die zwei Linien am Boden der Laibe sind jetzt zwei Reihen feinerer Punkte, das Ohr des Weizenbrots ist eine dünne Tintenkante, der Toast hat senkrechte Seiten und einen eckigen Boden. Toast, Focaccia und Ciabatta haben aufgeholt. Das Gefälle aus Abschnitt 3.8 ist kleiner, das Saatenbrot bleibt mit 38 Formen gegenüber 6 bis 10 bei den anderen das dichteste. Die offene Frage 8 besteht weiter und ist größer geworden, denn der Laib im Arbeitsplan ist eine Kuppel mit Teig-Raster, und derselbe Laib im Mehl-Finder hat Ohr, Halbton und Mehlringe.
+
+**Grundlinie und Füllung.** Die Tüten stehen auf einer 2-px-Linie, die Brote haben keine Grundlinie. Tüte und Brot sind mit `--sheet` gefüllt und nicht mit `--paper`. Das ist auf diesem Blatt richtig und zeigt den Weg, den Vorschlag 14 für die Hände vorschlägt.
+
+### N.7 Was das für die Vorschläge heißt
+
+Die empfohlene Reihenfolge aus Abschnitt 4 bleibt richtig. Die Vorschläge 1 und 5 sind durch den Einbau dringender geworden, weil die Unterschiede jetzt auf einer Seite stehen. Vorschlag 2 ist durch die Ösen leichter geworden. Vorschlag 3 betrifft nur noch das Equipment und die eigenen Muster in 05 und 06. Die Vorschläge 4 und 7 waren bis zum Abschluss von Mehl K zurückgestellt und können jetzt angegangen werden. Sie sollten dabei den Halbton, die Schraffur des Stempels und den Grauton mit aufnehmen. Die Dateilisten der Vorschläge 1, 3, 4, 7 und 12 nennen Dateien unter `flour-finder/proposals/` und die Fassungen 01 und 05, die es nicht mehr gibt. Gemeint sind jetzt `FlourBag.astro`, `BreadDrawing.astro`, `BreadList.astro`, `src/lib/breadDrawings.ts` und `src/lib/flourBagGeometry.ts`.
+
+### N.8 Neue offene Fragen an Valentin
+
+1. Sollen im Arbeitsplan die kleinen Zeichnungen der Phasenspalte und die Arbeitsschritt-Grafiken dieselbe Teigkontur und denselben Maßstab bekommen, jetzt wo sie nebeneinander stehen?
+2. Sollen zwei Folgen an einem Schritt eine kleine Titelzeile bekommen, zum Beispiel "Dehnen" und "Falten (Coil Folds)", oder durchgehend nummeriert werden?
+3. Darf der Mehl-Finder auf dem Handy kleiner und dichter aussehen als am Laptop, oder soll er wie die anderen Zeichnungen eine feste Größe bekommen?
+4. Ist der Halbton der Kruste eine eigene, benannte Füllung neben dem Teig-Raster, und ist die Schraffur im Stempel als Zeichen für die Ausmahlung so gewollt?
+5. Bleibt der Grauton für nicht backbare Brote die einzige Ausnahme von der Regel ohne Grautöne?
+6. Sollen die Temperatur in 06 mit 48 px und die Variantennamen im Mehl-Finder Ausnahmen bleiben oder an die Schriftskala angepasst werden?
+7. Bleibt die Unterschrift von Bild 3 in 03b so lang, oder soll sie auf zwei Zeilen gekürzt werden?
