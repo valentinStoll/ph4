@@ -2314,6 +2314,104 @@ Alles in der eigenen Kopie (`$TMPDIR/kasten-af`), Stand HEAD `0c49355` plus dies
 - Bei „Spannen“ und am Ende von „Starter füttern“ ist die Beschriftung zweizeilig, der Kasten ist dort 15 px höher. Soll ich dir kürzere Wörter vorschlagen?
 - `docs/grafik-uebersicht.md` nennt noch Bilder als „zu hoch für ein Quadrat“. Mit 192 px passen jetzt alle. Die Übersicht gehört nicht zu meinen Dateien, sie müsste nachgezogen werden.
 
+## 31. Kleine Zeichnungen im Stil
+
+Stand 2026-12-20, Zweig `design/ideen`, nichts gepusht, Agent „Grafik AG“. Dein Auftrag: „Ja, alle kleinen Zeichnungen (Formen, Stückgare, Dellen, Delle im Schnitt, Teilen) an den Stil angleichen, alles einheitlich.“ An Rezepttexten, Mengen, Zeiten und Temperaturen ist nichts geändert. Die Übersicht steht in `docs/grafik-uebersicht.md`.
+
+### Was jetzt für alle fünf gilt
+
+- Jede Zeichnung steht im Rahmen der Familie (164 px breit) und passt in ihrer gezeichneten Größe ins Quadrat von 192 px.
+- Ein Schnitt steht auf einer Grundlinie. Eine Ansicht von oben hat keine, so wie „Einrollen“ und „Vernähen“.
+- Jedes Bild hat eine Zeile Beschriftung im dunklen Streifen. Keine ist zweizeilig.
+- Teig 1 px mit Raster, Form und Teigkarte 2 px, Backpapier 1 px, der gemeinsame Pfeil.
+- Ein Wort bleibt nur im Bild, wenn es an einer Hinweislinie einen Punkt oder ein Werkzeug benennt („naht unten“, „teigkarte“, „abstand“, das Maß „1,5–2 cm“).
+
+### Was sich je Zeichnung geändert hat
+
+- **Formen (Toast).** Die Form steht auf einer Grundlinie. „naht unten“ bleibt im Bild, wie von dir freigegeben. Die Form ist mit 6 px pro cm gezeichnet. Die Reihe darüber (drei Stücke, Streifen, Rolle) ist ein Schema ohne Maßstab und steht jetzt mittig über der Form.
+- **Stückgare (Toast).** Dieselbe Form an derselben Stelle auf derselben Grundlinie. Das Wort „start“ ist weg, die Strichlinie heißt „vorher“ wie bei der Stockgare. Das blaue Maß „1,5–2 cm“ hängt weiter auf seiner Ablage.
+- **Eine Grundlinie im Toast-Plan.** Die Grundlinie der Form liegt im Quadrat auf derselben Höhe wie die Grundlinie der Schüssel bei „Dehnen“ und „Stockgare“.
+- **Dellen (Focaccia).** Die Form ist mit 6 statt 5 px pro cm gezeichnet und steht hochkant (20 × 30 cm, 120 × 180 px). So ist sie genau so breit wie die Form im Schnitt beim Backen danach. Eine Reihe mit vier Dellen steht dort, wo der Schnitt seine vier Dellen zeigt. Es sind 25 Dellen statt 28.
+- **Delle im Schnitt (Focaccia).** Zwei Bilder statt einem, so wie in der Übersicht vorgeschlagen. Es ist eine Einzelheit im doppelten Maßstab (12 px pro cm), wie der Schnitt bei den Laiben. Der Teig ist 2,5 cm dick und links und rechts mit einer Bruchlinie abgebrochen. Bild 1 zeigt den Finger bis zum Boden, mit einem Pfeil. Bild 2 zeigt die Delle danach, die gedrückte Delle ist gestrichelt. Die zwei Wörter stehen jetzt im Streifen.
+- **Teilen (Ciabatta).** Zwei Bilder statt einem, beide von oben. Bild 1 zeigt den Teig mit der Teigkarte im letzten Schnitt. Bild 2 zeigt die Stücke mit Abstand auf dem Backpapier. Vorher stand beides ohne Maßstab übereinander. Der Kasten hat dadurch jetzt Pfeile und „1 / 2“.
+- **Teilen folgt weiter der Menge.** Bei 0,5× und 0,75× bleibt der Teig ganz, bei 0,75× ist das eine Stück größer. Bei 1,5× sind es drei Streifen, bei 2× vier. Bei 2× stehen die vier Stücke enger, damit sie auf ein Backpapier passen.
+- **Prüfseite `/test/grafiken`:** neu die fünf Zeichnungen mit allen Bildern in einer Reihe, dazu der Schritt „Ciabatta, Teilen“ als Bildfolge.
+
+### Geänderte sichtbare Texte
+
+Neue Wörter sind Entwürfe (`TODO(valentin)`).
+
+| Wo | Alt | Neu |
+| --- | --- | --- |
+| Toast, Formen, Streifen | (nichts) | „3 stücke eng aufrollen“ |
+| Toast, Stückgare, im Bild | „1,5–2 cm“ und „start“ | „1,5–2 cm“ |
+| Toast, Stückgare, Streifen | (nichts) | „1,5–2 cm unter dem rand“ |
+| Focaccia, Dellen, Streifen | (nichts) | „mit geölten fingern“ |
+| Focaccia, Delle im Schnitt, Bild 1 | „bis zum boden“ im Bild | „bis zum boden“ im Streifen |
+| Focaccia, Delle im Schnitt, Bild 2 | „federt zurück“ im Bild | „federt zurück“ im Streifen |
+| Focaccia, Backschritt, Zähler | „1 / 3“ | „1 / 4“ |
+| Ciabatta, Teilen, Bild 1, Streifen | (nichts), bei 0,5× und 0,75× „nicht teilen“ | „in 2 streifen“, bei 1,5× „in 3 streifen“, bei 2× „in 4 streifen“. „nicht teilen“ bleibt. |
+| Ciabatta, Teilen, Bild 2, Streifen | (nichts) | „auf backpapier heben“ |
+| Ciabatta, Teilen, unter dem Kasten | (nichts) | Pfeile und „1 / 2“ |
+| Prüfseite | (nichts) | „neu Formen (Toast)“, „neu Stückgare (Toast)“, „neu Dellen (Focaccia)“, „neu Delle im Schnitt (Focaccia)“, „neu Teilen (Ciabatta)“, „BR-07 · 060 · Ciabatta, Teilen“ |
+
+Unverändert im Bild: „naht unten“, „teigkarte“, „abstand“.
+
+### Annahmen
+
+- **Zwei Bilder bei „Teilen“.** Im Maßstab passen Schnitt und Stücke nicht zusammen in ein Quadrat. Deshalb zwei Bilder.
+- **Maßstab 3 px pro cm bei „Teilen“.** Das ist eine neue, dritte Stufe: die halbe Arbeitsstufe. Mit 6 px pro cm wäre der Teig der doppelten Menge breiter als das Quadrat.
+- **Backpapier statt Blech.** Das Rechteck in Bild 2 war als Blech gezeichnet (2 px, runde Ecken). Der Schritt sagt aber „auf Backpapier heben“. Es ist jetzt ein Bogen Backpapier (1 px, eckig).
+- **Maße ohne Vorgabe:** Ciabatta-Streifen 10 × 22 cm, Stück nach dem Ziehen 9 × 25 cm, Teigkarte 12 cm, Backpapier 46 × 37 cm. Focaccia-Form 20 × 30 cm, Teig 2,5 cm, Finger 1,6 cm. Nirgends steht ein Maß im Bild.
+- **Keine Grundlinie unter Ansichten von oben** (Dellen, Teilen). So halten es auch „Einrollen“ und „Vernähen“.
+- Der Bau prüft jetzt zusätzlich, dass der Schritt „Rand“, „Mit geölten Fingern“ und „auf Backpapier heben“ sagt.
+- `docs/SPEC.md` §12 ist nachgezogen (Maßstäbe, größte Zeichnungen, die fünf Zeichnungen). Die Datei stand nicht in meiner Liste, die Änderung war aber nötig, damit die Regeln stimmen.
+
+### Kürzere Beschriftungen, nur Vorschläge
+
+Auf der Seite ist davon nichts geändert. In eine Zeile passen 24 Zeichen.
+
+| Bild | Jetzt | Vorschlag A | Vorschlag B |
+| --- | --- | --- | --- |
+| Spannen, Bild 1 | „teig mit beiden händen umfassen“ | „mit beiden händen fassen“ | „teig umfassen“ |
+| Spannen, Bild 2 | „über die fläche zu sich ziehen“ | „zu sich ziehen“ | „über die fläche ziehen“ |
+| Spannen, Bild 3 | „unten fassen, nach innen ziehen“ | „unten nach innen ziehen“ | „nach innen ziehen“ |
+| Spannen, Bild 4 | „etwas drehen, wiederholen“ | „drehen, wiederholen“ | „drehen und nochmal“ |
+| Starter füttern, Bild 4 | „gummiband an den stand, warten bis ×2“ | „gummiband, warten bis ×2“ | „warten bis ×2“ |
+| Focaccia, Backen | „22–25 min, unterste schiene“ | „22–25 min, ganz unten“ | „22–25 min, unten“ |
+
+Die neuen Beschriftungen aus dieser Runde sind alle einzeilig.
+
+### Screenshots
+
+Alle in `.shots/grafik-ag/`, bei 1512 und 390, vorher und nachher. Das Muster ist `<name>-<breite>-vorher.png` und `<name>-<breite>-nachher.png`. Mit `-zeile` am Ende ist es die ganze Zeile im Arbeitsplan.
+
+- `toast-formen`, `toast-stueckgare`, `focaccia-dellen`.
+- `focaccia-delle-schnitt`: nachher `-bild-1` und `-bild-2`.
+- `ciabatta-teilen`: nachher `-bild-1` und `-bild-2`. Dazu `ciabatta-teilen-0.5`, `-1.5` und `-2` für die anderen Mengen, und `ciabatta-teilen-0.75-1512-nachher-zeile.png`.
+- `pruefseite-1512-nachher.png`, `pruefseite-390-nachher.png`: die Prüfseite.
+
+### Prüfungen
+
+Alles in der eigenen Kopie (`$TMPDIR/grafik-ag`), Stand HEAD `355d930` plus diese Änderungen. Die Arbeit von Agent AH lief gleichzeitig und ist darin nicht enthalten.
+
+- `npm run build`: läuft durch, 150 PDFs, keine Warnung.
+- `npm run check`: 0 Fehler, 0 Warnungen, 3 Hinweise.
+- `npx prettier --check .`: sauber.
+- `npm run test:content`: die vier erwarteten Negativtests bestehen.
+- Playwright, ganze Suite: 3945 bestanden, 1203 übersprungen, 0 fehlgeschlagen.
+- Keine Baseline erneuert. Die Bild-Baselines zeigen BR-01 und die Starter-Seite, dort steht keine der fünf Zeichnungen.
+- Angepasst: `tests/step-drawings.spec.ts` (Grundlinie auf der Höhe der Schüssel, Form an derselben Stelle, Maßstäbe, Strichstärken, einzeilige Beschriftung, zwei Bilder bei Delle im Schnitt und Teilen, Stücke je Menge), `tests/step-graphics.spec.ts` (Zahl der Bilder), `tests/step-carousel.spec.ts` (Prüfseite).
+
+### Fragen an dich
+
+- Passen die neuen Beschriftungen: „3 stücke eng aufrollen“, „1,5–2 cm unter dem rand“, „mit geölten fingern“, „in 2 streifen“, „auf backpapier heben“?
+- Teilen: Sind zwei Bilder in Ordnung, und ist Backpapier statt Blech richtig?
+- Teilen bei 0,5× und 0,75×: Bild 1 zeigt nur den ganzen Teig mit „nicht teilen“. Soll das Bild dort bleiben?
+- Dellen: Die Form steht hochkant und füllt das Quadrat fast ganz (oben und unten 4 px). Passt das, oder lieber quer?
+- Formen: Die Reihe über der Form ist ein Schema ohne Maßstab. Soll sie bleiben?
+- Welche der kürzeren Beschriftungen möchtest du?
+
 ## 32. Anhänger am Starter, Überschriften im Mehl-Teil
 
 Stand 2026-12-20, Zweig `design/ideen`, nichts gepusht. Zwei Punkte aus deinen Antworten auf den letzten Bericht.
