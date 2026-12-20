@@ -152,7 +152,8 @@ export function goalPercents(goal: string): number[] {
  * StepGraphics.astro): the sequences of frames that show a move of the hands.
  * They stand under the text of their step, at every width.
  *
- * - stretch-fold (01): at the step that says "Dehnen und Falten". `pulls` is
+ * - stretch-fold (01, "Dehnen"): at the step that says "Dehnen" (the fold
+ *   steps say "Dehnen und Falten", the toast "eine Runde Dehnen"). `pulls` is
  *   the number the drawing may name ("insgesamt 4×"): only where the step
  *   says "pro Runde 4 Züge".
  * - roll-up (03) and bench-tension (08, shown as 03b): at the shaping step
@@ -162,12 +163,11 @@ export function goalPercents(goal: string): number[] {
  *   cuts it and bakes it in the pot with and without the lid. 06 reads its
  *   times from that step itself and stops the build if they are not there.
  *
- * - coil-fold (02): ready, but at no step yet, because no step says "Coil
- *   Fold" (Valentin, 2026-12-20: the fold steps get rewritten, then it comes
- *   in). To place it, add `COIL_FOLD` to the list of that step below, e.g.
- *   `'060': [STRETCH_FOLD_4, COIL_FOLD]`.
+ * - coil-fold (02, "Falten (Coil Folds)"): after 01 at every fold step that
+ *   says "Coil Folds" (Valentin, 2026-12-20: the first round is mostly only
+ *   Dehnen, then Coil Folds). Not at the toast, which is only stretched once.
  *
- * Not placed, because no step says it: 02 "Coil Fold" and 04 "Vernähen";
+ * Not placed, because no step says it: 04 "Vernähen";
  * the Saatenbrot ("Dann straff formen") names neither rolling up nor the
  * pull on the bench, so its shaping step has no drawing. 07 "Starter
  * füttern" stands on the starter page.
@@ -184,9 +184,9 @@ export type StepGraphic =
 function saidByGraphic(graphic: StepGraphic): string[] {
   switch (graphic.kind) {
     case 'stretch-fold':
-      return ['Dehnen und Falten', ...(graphic.pulls ? [`pro Runde ${graphic.pulls} Züge`] : [])];
+      return ['Dehnen', ...(graphic.pulls ? [`pro Runde ${graphic.pulls} Züge`] : [])];
     case 'coil-fold':
-      return ['Coil Fold'];
+      return ['Coil Folds'];
     case 'roll-up':
       return ['falten, aufrollen'];
     case 'bench-tension':
@@ -202,40 +202,45 @@ function saidByGraphic(graphic: StepGraphic): string[] {
 const STRETCH_FOLD_4: StepGraphic = { kind: 'stretch-fold', pulls: '4' };
 /** The step names the rounds only, not the pulls of a round. */
 const STRETCH_FOLD: StepGraphic = { kind: 'stretch-fold' };
-/** Not used yet: no step says "Coil Fold" (see above). */
-export const COIL_FOLD: StepGraphic = { kind: 'coil-fold' };
+/** Drawing 02, after 01 at the fold steps that say "Coil Folds". */
+const COIL_FOLD: StepGraphic = { kind: 'coil-fold' };
 const SHAPING: StepGraphic[] = [{ kind: 'roll-up' }, { kind: 'bench-tension' }];
 const INTO_THE_POT: StepGraphic[] = [{ kind: 'basket-to-pot' }, { kind: 'bake' }];
 
 /** Recipe code → plan id → step number → work-step drawings (in the order shown). */
 const STEP_GRAPHICS: Record<string, Record<string, Record<string, StepGraphic[]>>> = {
   'BR-01': {
-    nacht: { '060': [STRETCH_FOLD_4], '070': SHAPING, '090': INTO_THE_POT },
-    tag: { '050': [STRETCH_FOLD_4], '060': SHAPING, '090': INTO_THE_POT },
+    nacht: { '060': [STRETCH_FOLD_4, COIL_FOLD], '070': SHAPING, '090': INTO_THE_POT },
+    tag: { '050': [STRETCH_FOLD_4, COIL_FOLD], '060': SHAPING, '090': INTO_THE_POT },
   },
   'BR-02': {
-    nacht: { '060': [STRETCH_FOLD_4], '070': SHAPING, '090': INTO_THE_POT },
-    tag: { '050': [STRETCH_FOLD_4], '060': SHAPING, '090': INTO_THE_POT },
+    nacht: { '060': [STRETCH_FOLD_4, COIL_FOLD], '070': SHAPING, '090': INTO_THE_POT },
+    tag: { '050': [STRETCH_FOLD_4, COIL_FOLD], '060': SHAPING, '090': INTO_THE_POT },
   },
   'BR-03': {
-    nacht: { '060': [STRETCH_FOLD_4], '070': SHAPING, '090': INTO_THE_POT },
-    tag: { '050': [STRETCH_FOLD_4], '060': SHAPING, '090': INTO_THE_POT },
+    nacht: { '060': [STRETCH_FOLD_4, COIL_FOLD], '070': SHAPING, '090': INTO_THE_POT },
+    tag: { '050': [STRETCH_FOLD_4, COIL_FOLD], '060': SHAPING, '090': INTO_THE_POT },
   },
   'BR-04': {
-    nacht: { '070': [STRETCH_FOLD_4], '110': INTO_THE_POT },
-    tag: { '060': [STRETCH_FOLD_4], '110': INTO_THE_POT },
+    nacht: { '070': [STRETCH_FOLD_4, COIL_FOLD], '110': INTO_THE_POT },
+    tag: { '060': [STRETCH_FOLD_4, COIL_FOLD], '110': INTO_THE_POT },
+  },
+  // The toast: one round of Dehnen in its Stockgare, no Coil Folds.
+  'BR-05': {
+    nacht: { '060': [STRETCH_FOLD] },
+    tag: { '050': [STRETCH_FOLD] },
   },
   'BR-06': {
-    nacht: { '040': [STRETCH_FOLD] },
-    tag: { '030': [STRETCH_FOLD] },
+    nacht: { '040': [STRETCH_FOLD, COIL_FOLD] },
+    tag: { '030': [STRETCH_FOLD, COIL_FOLD] },
   },
   'BR-07': {
-    nacht: { '060': [STRETCH_FOLD] },
-    tag: { '050': [STRETCH_FOLD] },
+    nacht: { '060': [STRETCH_FOLD, COIL_FOLD] },
+    tag: { '050': [STRETCH_FOLD, COIL_FOLD] },
   },
   'BR-08': {
-    nacht: { '060': [STRETCH_FOLD] },
-    tag: { '050': [STRETCH_FOLD] },
+    nacht: { '060': [STRETCH_FOLD, COIL_FOLD] },
+    tag: { '050': [STRETCH_FOLD, COIL_FOLD] },
   },
 };
 

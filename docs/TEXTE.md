@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-19. Gesamt: **1461 Texte**, davon **419 fertig**, **1029 Entwurf**, **13 TODO(valentin)**.
+Stand: 2026-12-20. Gesamt: **1465 Texte**, davon **421 fertig**, **1031 Entwurf**, **13 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -400,7 +400,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-01-weizenbrot.md › plans.nacht.duration | ca. 24 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-01-weizenbrot.md › plans.tag.duration | ca. 12 h | Entwurf |
 | Hero · „Pain de Campagne“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · „Weißbrot“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Hero · Foto, vorgelesen · rezepte/[slug].astro | Weizenbrot, Weißbrot | fertig |
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Weizenbrot, Landbrot | fertig |
 | Hero · Maßlinie · br-01-weizenbrot.md › loaf.lengthCm, loaf.widthCm | 25 × 20 cm | Entwurf |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 25 cm lang und 20 cm breit | Entwurf |
@@ -436,7 +436,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-01-weizenbrot.md › plans.tag.duration | ca. 12 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · „Pain de Campagne“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Krume · „Weißbrot“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Krume · „Weißbrot“ · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Weizenbrot | fertig |
 | Krume · „Landbrot“ · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Weizenbrot | fertig |
 | Krume · „Pain de Campagne“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom pain de campagne | fertig |
 | Krume · „Weißbrot“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom weißbrot | fertig |
@@ -457,7 +457,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Arbeitsplan „Über Nacht“ · 050 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[4].duration | 30 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · 050 · Randnotiz · br-01-weizenbrot.md › plans.nacht.steps[4].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 060 · br-01-weizenbrot.md › plans.nacht.steps[5].phase | Nachmittags | Entwurf |
-| Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[5].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +50 % Volumen, der Teig ist gewölbt und hat Blasen am Rand. Ab dem Starter gerechnet sind das etwa 5–6 h. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[5].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Meistens ist die erste Runde nur Dehnen, danach mache ich Coil Folds, je nachdem wie weit der Teig schon ist. Dann weiter gehen lassen bis etwa +50 % Volumen, der Teig ist gewölbt und hat Blasen am Rand. Ab dem Starter gerechnet sind das etwa 5–6 h. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[5].duration | 4–5 h | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 070 · br-01-weizenbrot.md › plans.nacht.steps[6].phase | Abends | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[6].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. | Entwurf |
@@ -483,7 +483,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Arbeitsplan „An einem Tag“ · 040 · Dauer · br-01-weizenbrot.md › plans.tag.steps[3].duration | 30 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 040 · Randnotiz · br-01-weizenbrot.md › plans.tag.steps[3].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 050 · br-01-weizenbrot.md › plans.tag.steps[4].phase | Nachmittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[4].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +50 % Volumen, der Teig ist gewölbt und hat Blasen am Rand. Ab dem Starter gerechnet sind das etwa 5–6 h. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[4].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Meistens ist die erste Runde nur Dehnen, danach mache ich Coil Folds, je nachdem wie weit der Teig schon ist. Dann weiter gehen lassen bis etwa +50 % Volumen, der Teig ist gewölbt und hat Blasen am Rand. Ab dem Starter gerechnet sind das etwa 5–6 h. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 050 · Dauer · br-01-weizenbrot.md › plans.tag.steps[4].duration | 4–5 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 060 · br-01-weizenbrot.md › plans.tag.steps[5].phase | Abends | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[5].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. | Entwurf |
@@ -619,7 +619,7 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Arbeitsplan „Über Nacht“ · 050 · Dauer · br-02-vollkornbrot.md › plans.nacht.steps[4].duration | 30 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · 050 · Randnotiz · br-02-vollkornbrot.md › plans.nacht.steps[4].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 060 · br-02-vollkornbrot.md › plans.nacht.steps[5].phase | Nachmittags | Entwurf |
-| Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-02-vollkornbrot.md › plans.nacht.steps[5].text | Stockgare mit 3 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +30–40 % Volumen. Ab dem Starter gerechnet sind das etwa 4–5 h. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-02-vollkornbrot.md › plans.nacht.steps[5].text | Stockgare mit 3 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Meistens ist die erste Runde nur Dehnen, danach mache ich Coil Folds, je nachdem wie weit der Teig schon ist. Dann weiter gehen lassen bis etwa +30–40 % Volumen. Ab dem Starter gerechnet sind das etwa 4–5 h. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Dauer · br-02-vollkornbrot.md › plans.nacht.steps[5].duration | 3–4 h | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 070 · br-02-vollkornbrot.md › plans.nacht.steps[6].phase | Abends | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-02-vollkornbrot.md › plans.nacht.steps[6].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. | Entwurf |
@@ -645,7 +645,7 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Arbeitsplan „An einem Tag“ · 040 · Dauer · br-02-vollkornbrot.md › plans.tag.steps[3].duration | 30 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 040 · Randnotiz · br-02-vollkornbrot.md › plans.tag.steps[3].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 050 · br-02-vollkornbrot.md › plans.tag.steps[4].phase | Nachmittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-02-vollkornbrot.md › plans.tag.steps[4].text | Stockgare mit 3 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +30–40 % Volumen. Ab dem Starter gerechnet sind das etwa 4–5 h. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-02-vollkornbrot.md › plans.tag.steps[4].text | Stockgare mit 3 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Meistens ist die erste Runde nur Dehnen, danach mache ich Coil Folds, je nachdem wie weit der Teig schon ist. Dann weiter gehen lassen bis etwa +30–40 % Volumen. Ab dem Starter gerechnet sind das etwa 4–5 h. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 050 · Dauer · br-02-vollkornbrot.md › plans.tag.steps[4].duration | 3–4 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 060 · br-02-vollkornbrot.md › plans.tag.steps[5].phase | Abends | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-02-vollkornbrot.md › plans.tag.steps[5].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. | Entwurf |
@@ -698,7 +698,7 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 
 Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 
-131 Texte: 20 fertig, 111 Entwurf, 0 TODO(valentin).
+133 Texte: 22 fertig, 111 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -710,7 +710,8 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 | Hero · Untertitel · br-03-roggenmischbrot.md › subtitle | 20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch. | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-03-roggenmischbrot.md › plans.nacht.duration | ca. 23 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-03-roggenmischbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
-| Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Hero · Foto, vorgelesen · rezepte/[slug].astro | Roggenmischbrot, Mischbrot | fertig |
+| Hero · „Bauernbrot“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · Maßlinie · br-03-roggenmischbrot.md › loaf.lengthCm, loaf.widthCm | 25 × 20 cm | Entwurf |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 25 cm lang und 20 cm breit | Entwurf |
 | Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-03-roggenmischbrot.md › variants[0].label, flours | Mischbrot / T65/T55/550 S-Fit + Roggenvollkorn | Entwurf |
@@ -738,7 +739,8 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-03-roggenmischbrot.md › plans.tag.label | An einem Tag | fertig |
 | Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-03-roggenmischbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
-| Krume · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Krume · „Mischbrot“ · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Roggenmischbrot | fertig |
+| Krume · „Bauernbrot“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Krume · „Mischbrot“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom mischbrot | fertig |
 | Krume · „Bauernbrot“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom bauernbrot | fertig |
 | Arbeitsplan „Über Nacht“ · Phase ab 010 · br-03-roggenmischbrot.md › plans.nacht.steps[0].phase | Vorabend | Entwurf |
@@ -757,7 +759,7 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 | Arbeitsplan „Über Nacht“ · 050 · Dauer · br-03-roggenmischbrot.md › plans.nacht.steps[4].duration | 30 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · 050 · Randnotiz · br-03-roggenmischbrot.md › plans.nacht.steps[4].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 060 · br-03-roggenmischbrot.md › plans.nacht.steps[5].phase | Nachmittags | Entwurf |
-| Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-03-roggenmischbrot.md › plans.nacht.steps[5].text | Stockgare mit 3–4 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Ab dem Starter gerechnet dauert sie etwa 4,5–5 h, also 30–60 min kürzer als beim Weizenbrot. Der Teig riecht säuerlicher, das ist normal. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-03-roggenmischbrot.md › plans.nacht.steps[5].text | Stockgare mit 3–4 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Meistens ist die erste Runde nur Dehnen, danach mache ich Coil Folds, je nachdem wie weit der Teig schon ist. Ab dem Starter gerechnet dauert sie etwa 4,5–5 h, also 30–60 min kürzer als beim Weizenbrot. Der Teig riecht säuerlicher, das ist normal. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Dauer · br-03-roggenmischbrot.md › plans.nacht.steps[5].duration | 3,5–4 h | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Randnotiz · br-03-roggenmischbrot.md › plans.nacht.steps[5].note | mit nassen händen arbeiten, roggen macht den teig klebriger. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 070 · br-03-roggenmischbrot.md › plans.nacht.steps[6].phase | Abends | Entwurf |
@@ -784,7 +786,7 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 | Arbeitsplan „An einem Tag“ · 040 · Dauer · br-03-roggenmischbrot.md › plans.tag.steps[3].duration | 30 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 040 · Randnotiz · br-03-roggenmischbrot.md › plans.tag.steps[3].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 050 · br-03-roggenmischbrot.md › plans.tag.steps[4].phase | Nachmittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-03-roggenmischbrot.md › plans.tag.steps[4].text | Stockgare mit 3–4 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Ab dem Starter gerechnet dauert sie etwa 4,5–5 h, also 30–60 min kürzer als beim Weizenbrot. Der Teig riecht säuerlicher, das ist normal. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-03-roggenmischbrot.md › plans.tag.steps[4].text | Stockgare mit 3–4 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Meistens ist die erste Runde nur Dehnen, danach mache ich Coil Folds, je nachdem wie weit der Teig schon ist. Ab dem Starter gerechnet dauert sie etwa 4,5–5 h, also 30–60 min kürzer als beim Weizenbrot. Der Teig riecht säuerlicher, das ist normal. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 050 · Dauer · br-03-roggenmischbrot.md › plans.tag.steps[4].duration | 3,5–4 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · 050 · Randnotiz · br-03-roggenmischbrot.md › plans.tag.steps[4].note | mit nassen händen arbeiten, roggen macht den teig klebriger. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 060 · br-03-roggenmischbrot.md › plans.tag.steps[5].phase | Abends | Entwurf |
@@ -895,7 +897,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 | Arbeitsplan „Über Nacht“ · 060 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[5].duration | 30 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Randnotiz · br-04-saatenbrot.md › plans.nacht.steps[5].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 070 · br-04-saatenbrot.md › plans.nacht.steps[6].phase | Nachmittags | Entwurf |
-| Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-04-saatenbrot.md › plans.nacht.steps[6].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +30–40 % Volumen. Ab dem Starter gerechnet sind das etwa 5–6 h. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-04-saatenbrot.md › plans.nacht.steps[6].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Meistens ist die erste Runde nur Dehnen, danach mache ich Coil Folds, je nachdem wie weit der Teig schon ist. Dann weiter gehen lassen bis etwa +30–40 % Volumen. Ab dem Starter gerechnet sind das etwa 5–6 h. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[6].duration | 4–5 h | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 080 · br-04-saatenbrot.md › plans.nacht.steps[7].phase | Abends | Entwurf |
 | Arbeitsplan „Über Nacht“ · 080 · Arbeitsgang · br-04-saatenbrot.md › plans.nacht.steps[7].text | Vorformen und 20 min offen ruhen lassen. Dann straff formen. Statt Gärkorb geht auch eine Schüssel mit Tuch, sie sollte aber höchstens zu zwei Dritteln voll sein. | Entwurf |
@@ -926,7 +928,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 | Arbeitsplan „An einem Tag“ · 050 · Dauer · br-04-saatenbrot.md › plans.tag.steps[4].duration | 30 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 050 · Randnotiz · br-04-saatenbrot.md › plans.tag.steps[4].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 060 · br-04-saatenbrot.md › plans.tag.steps[5].phase | Nachmittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[5].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +30–40 % Volumen. Ab dem Starter gerechnet sind das etwa 5–6 h. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[5].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Meistens ist die erste Runde nur Dehnen, danach mache ich Coil Folds, je nachdem wie weit der Teig schon ist. Dann weiter gehen lassen bis etwa +30–40 % Volumen. Ab dem Starter gerechnet sind das etwa 5–6 h. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Dauer · br-04-saatenbrot.md › plans.tag.steps[5].duration | 4–5 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 070 · br-04-saatenbrot.md › plans.tag.steps[6].phase | Abends | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[6].text | Vorformen und 20 min offen ruhen lassen. Dann straff formen. Statt Gärkorb geht auch eine Schüssel mit Tuch, sie sollte aber höchstens zu zwei Dritteln voll sein. | Entwurf |
@@ -981,7 +983,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 
 Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
-146 Texte: 24 fertig, 122 Entwurf, 0 TODO(valentin).
+148 Texte: 24 fertig, 124 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -994,14 +996,14 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-05-sauerteig-toast.md › plans.tag.duration | ca. 12 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-05-sauerteig-toast.md › plans.nacht.duration | ca. 28 h | Entwurf |
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast, Buttertoast | fertig |
-| Hero · „Dinkelvollkorn“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Hero · Foto, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast, Dinkelvollkorn | fertig |
 | Hero · „Weizenvollkorn“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · Maßlinie · br-05-sauerteig-toast.md › loaf.lengthCm, loaf.widthCm | 21,5 × 12 cm | Entwurf |
 | Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast etwa 21,5 cm lang und 12 cm breit | Entwurf |
 | Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[0].label, flours | Buttertoast / T65/T55/550 S-Fit | Entwurf |
 | Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[1].label, flours | Dinkelvollkorn / T65/T55/550 S-Fit + Dinkelvollkorn | Entwurf |
 | Umschalter mehl · Option 3 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[2].label, flours | Weizenvollkorn / T65/T55/550 S-Fit + Weizenvollkorn | Entwurf |
-| Mehl-Variante „Buttertoast“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[0].note | Hier wird geknetet, nicht gefaltet. Die Butter erst einkneten, wenn der Teig schon glatt ist. | Entwurf |
+| Mehl-Variante „Buttertoast“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[0].note | Hier wird geknetet und danach nur einmal gedehnt. Die Butter erst einkneten, wenn der Teig schon glatt ist. | Entwurf |
 | Mehl-Variante „Dinkelvollkorn“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[1].note | Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt. Kürzer kneten als beim hellen, der Dinkel verträgt nicht so viel. | Entwurf |
 | Mehl-Variante „Weizenvollkorn“ · Hinweis unter dem Umschalter · br-05-sauerteig-toast.md › variants[2].note | Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt. | Entwurf |
 | Umschalter plan · Option 1 · br-05-sauerteig-toast.md › plans.tag.label | An einem Tag | fertig |
@@ -1043,7 +1045,7 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Schriftfeld · dauer, nur Desktop („Über Nacht“) · br-05-sauerteig-toast.md › plans.nacht.duration | ca. 28 h | Entwurf |
 | Schriftfeld · stand (Datum der letzten Änderung, automatisch aus Git) · recipeStand.ts | 12/2026 | fertig |
 | Krume · „Buttertoast“ · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Sauerteig-Toast | fertig |
-| Krume · „Dinkelvollkorn“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
+| Krume · „Dinkelvollkorn“ · Foto, vorgelesen · rezepte/[slug].astro | Anschnitt von Sauerteig-Toast | fertig |
 | Krume · „Weizenvollkorn“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Krume · „Buttertoast“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom buttertoast | fertig |
 | Krume · „Dinkelvollkorn“ · Bildunterschrift rechts · rezepte/[slug].astro | krume vom dinkelvollkorn | fertig |
@@ -1056,10 +1058,10 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Arbeitsplan „An einem Tag“ · 030 · Arbeitsgang · br-05-sauerteig-toast.md › plans.tag.steps[2].text | Das Kochstück mit Mehl, Haferdrink, Starter und Zucker mischen und 30 min ruhen lassen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 030 · Dauer · br-05-sauerteig-toast.md › plans.tag.steps[2].duration | 30 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 030 · Randnotiz · br-05-sauerteig-toast.md › plans.tag.steps[2].note | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 040 · Arbeitsgang · br-05-sauerteig-toast.md › plans.tag.steps[3].text | Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten, bis der Teig den Fenstertest besteht. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 040 · Arbeitsgang · br-05-sauerteig-toast.md › plans.tag.steps[3].text | Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 040 · Randnotiz · br-05-sauerteig-toast.md › plans.tag.steps[3].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 050 · br-05-sauerteig-toast.md › plans.tag.steps[4].phase | Mittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-05-sauerteig-toast.md › plans.tag.steps[4].text | Stockgare warm, bis der Teig etwa +50 % Volumen hat. Mit Dinkelvollkorn geht es schneller, dann sind es eher 2,5–3,5 h. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-05-sauerteig-toast.md › plans.tag.steps[4].text | Stockgare warm, bis der Teig etwa +50 % Volumen hat. Nach den ersten 30 min mache ich eine Runde Dehnen. Mit Dinkelvollkorn geht es schneller, dann sind es eher 2,5–3,5 h. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 050 · Dauer · br-05-sauerteig-toast.md › plans.tag.steps[4].duration | 3–4 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 060 · br-05-sauerteig-toast.md › plans.tag.steps[5].phase | Nachmittags | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-05-sauerteig-toast.md › plans.tag.steps[5].text | Den Teig in 3 gleich schwere Stücke teilen, rund formen und 15 min ruhen lassen. Dann flach drücken, die Luft herausdrücken, eng aufrollen und mit der Naht nach unten in die gefettete Form legen. | Entwurf |
@@ -1082,10 +1084,10 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Arbeitsplan „Über Nacht“ · 040 · Arbeitsgang · br-05-sauerteig-toast.md › plans.nacht.steps[3].text | Das Kochstück mit Mehl, Haferdrink, Starter und Zucker mischen und 30 min ruhen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 040 · Dauer · br-05-sauerteig-toast.md › plans.nacht.steps[3].duration | 30 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · 040 · Randnotiz · br-05-sauerteig-toast.md › plans.nacht.steps[3].note | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 050 · Arbeitsgang · br-05-sauerteig-toast.md › plans.nacht.steps[4].text | Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten, bis der Teig den Fenstertest besteht. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 050 · Arbeitsgang · br-05-sauerteig-toast.md › plans.nacht.steps[4].text | Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 050 · Randnotiz · br-05-sauerteig-toast.md › plans.nacht.steps[4].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 060 · br-05-sauerteig-toast.md › plans.nacht.steps[5].phase | Mittags | Entwurf |
-| Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-05-sauerteig-toast.md › plans.nacht.steps[5].text | Stockgare warm, bis der Teig etwa +50 % Volumen hat. Mit Dinkelvollkorn geht es schneller, dann sind es eher 2,5–3,5 h. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-05-sauerteig-toast.md › plans.nacht.steps[5].text | Stockgare warm, bis der Teig etwa +50 % Volumen hat. Nach den ersten 30 min mache ich eine Runde Dehnen. Mit Dinkelvollkorn geht es schneller, dann sind es eher 2,5–3,5 h. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Dauer · br-05-sauerteig-toast.md › plans.nacht.steps[5].duration | 3–4 h | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 070 · br-05-sauerteig-toast.md › plans.nacht.steps[6].phase | Nachmittags | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-05-sauerteig-toast.md › plans.nacht.steps[6].text | Den Teig in 3 gleich schwere Stücke teilen, rund formen und 15 min ruhen lassen. Dann flach drücken, die Luft herausdrücken, eng aufrollen und mit der Naht nach unten in die gefettete Form legen. | Entwurf |
@@ -1110,8 +1112,9 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Zeitplan „An einem Tag“ · Handgriff 1 · br-05-sauerteig-toast.md › plans.tag.schedule.notes[0] | starter füttern | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 2 · br-05-sauerteig-toast.md › plans.tag.schedule.notes[1] | kochstück kochen | Entwurf |
 | Zeitplan „An einem Tag“ · Handgriff 3 · br-05-sauerteig-toast.md › plans.tag.schedule.notes[2] | kneten, butter rein | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 4 · br-05-sauerteig-toast.md › plans.tag.schedule.notes[3] | formen | Entwurf |
-| Zeitplan „An einem Tag“ · Handgriff 5 · br-05-sauerteig-toast.md › plans.tag.schedule.notes[4] | deckel drauf, ab in den ofen | Entwurf |
+| Zeitplan „An einem Tag“ · Handgriff 4 · br-05-sauerteig-toast.md › plans.tag.schedule.notes[3] | einmal dehnen | Entwurf |
+| Zeitplan „An einem Tag“ · Handgriff 5 · br-05-sauerteig-toast.md › plans.tag.schedule.notes[4] | formen | Entwurf |
+| Zeitplan „An einem Tag“ · Handgriff 6 · br-05-sauerteig-toast.md › plans.tag.schedule.notes[5] | deckel drauf, ab in den ofen | Entwurf |
 | Zeitplan „Über Nacht“ · Tagesnamen unter der Leiste (aus dem Start vorabend 18:00) · br-05-sauerteig-toast.md › plans.nacht.schedule.start | vorabend / tag 1 / tag 2 | fertig |
 | Zeitplan „Über Nacht“ · Abschnitt 1 (Name / Dauer) · br-05-sauerteig-toast.md › plans.nacht.schedule.segments[0] | starter / über nacht | Entwurf |
 | Zeitplan „Über Nacht“ · Abschnitt 2 (Name / Dauer) · br-05-sauerteig-toast.md › plans.nacht.schedule.segments[1] | starter / 3–6 h | Entwurf |
@@ -1126,9 +1129,10 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Zeitplan „Über Nacht“ · Handgriff 2 · br-05-sauerteig-toast.md › plans.nacht.schedule.notes[1] | nochmal füttern | Entwurf |
 | Zeitplan „Über Nacht“ · Handgriff 3 · br-05-sauerteig-toast.md › plans.nacht.schedule.notes[2] | kochstück kochen | Entwurf |
 | Zeitplan „Über Nacht“ · Handgriff 4 · br-05-sauerteig-toast.md › plans.nacht.schedule.notes[3] | kneten, butter rein | Entwurf |
-| Zeitplan „Über Nacht“ · Handgriff 5 · br-05-sauerteig-toast.md › plans.nacht.schedule.notes[4] | formen, kühlschrank | Entwurf |
-| Zeitplan „Über Nacht“ · Handgriff 6 · br-05-sauerteig-toast.md › plans.nacht.schedule.notes[5] | raus aus dem kühlschrank | Entwurf |
-| Zeitplan „Über Nacht“ · Handgriff 7 · br-05-sauerteig-toast.md › plans.nacht.schedule.notes[6] | deckel drauf, ab in den ofen | Entwurf |
+| Zeitplan „Über Nacht“ · Handgriff 5 · br-05-sauerteig-toast.md › plans.nacht.schedule.notes[4] | einmal dehnen | Entwurf |
+| Zeitplan „Über Nacht“ · Handgriff 6 · br-05-sauerteig-toast.md › plans.nacht.schedule.notes[5] | formen, kühlschrank | Entwurf |
+| Zeitplan „Über Nacht“ · Handgriff 7 · br-05-sauerteig-toast.md › plans.nacht.schedule.notes[6] | raus aus dem kühlschrank | Entwurf |
+| Zeitplan „Über Nacht“ · Handgriff 8 · br-05-sauerteig-toast.md › plans.nacht.schedule.notes[7] | deckel drauf, ab in den ofen | Entwurf |
 | PDF-Bereich · Vorschaubild, vorgelesen · rezepte/[slug].astro | Vorschau: erste Seite des Rezept-PDFs Sauerteig-Toast | fertig |
 | Knopf zur FAQ der Startseite (Seitenleiste, mobil nach dem Arbeitsplan) · LessonsLink.astro | ? / Noch Fragen? → | fertig |
 
@@ -1178,7 +1182,7 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Arbeitsplan „An einem Tag“ · 020 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[1].text | Mehl, Wasser und Starter mischen. Dann Salz und 15 ml Olivenöl einarbeiten. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 020 · Randnotiz · br-06-focaccia.md › plans.tag.steps[1].note | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 030 · br-06-focaccia.md › plans.tag.steps[2].phase | Nachmittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 030 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[2].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten. Ab dem Starter gerechnet dauert die Stockgare etwa 5 h. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 030 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[2].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Meistens ist die erste Runde nur Dehnen, danach mache ich Coil Folds, je nachdem wie weit der Teig schon ist. Nur falten, nie kneten. Ab dem Starter gerechnet dauert die Stockgare etwa 5 h. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 030 · Dauer · br-06-focaccia.md › plans.tag.steps[2].duration | ca. 5 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 040 · br-06-focaccia.md › plans.tag.steps[3].phase | Abends | Entwurf |
 | Arbeitsplan „An einem Tag“ · 040 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[3].text | Die Form mit Backpapier auslegen und reichlich Olivenöl hineingeben. Den Teig hineingeben, mit geölten Fingern in die Ecken schieben und 45 min ruhen lassen. Nicht mehr falten. | Entwurf |
@@ -1197,7 +1201,7 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Arbeitsplan „Über Nacht“ · Phase ab 030 · br-06-focaccia.md › plans.nacht.steps[2].phase | Mittags | Entwurf |
 | Arbeitsplan „Über Nacht“ · 030 · Arbeitsgang · br-06-focaccia.md › plans.nacht.steps[2].text | Mehl, Wasser und Starter mischen. Dann Salz und 15 ml Olivenöl einarbeiten. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 030 · Randnotiz · br-06-focaccia.md › plans.nacht.steps[2].note | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 040 · Arbeitsgang · br-06-focaccia.md › plans.nacht.steps[3].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 040 · Arbeitsgang · br-06-focaccia.md › plans.nacht.steps[3].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Meistens ist die erste Runde nur Dehnen, danach mache ich Coil Folds, je nachdem wie weit der Teig schon ist. Nur falten, nie kneten. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 040 · Dauer · br-06-focaccia.md › plans.nacht.steps[3].duration | 3–4 h | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 050 · br-06-focaccia.md › plans.nacht.steps[4].phase | Nachmittags | Entwurf |
 | Arbeitsplan „Über Nacht“ · 050 · Arbeitsgang · br-06-focaccia.md › plans.nacht.steps[4].text | Die Form mit Backpapier auslegen und reichlich Olivenöl hineingeben. Den Teig in die Form geben, abdecken und in den Kühlschrank stellen. | Entwurf |
@@ -1290,7 +1294,7 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Arbeitsplan „An einem Tag“ · 040 · Dauer · br-07-ciabatta.md › plans.tag.steps[3].duration | 30 min | Entwurf |
 | Arbeitsplan „An einem Tag“ · 040 · Randnotiz · br-07-ciabatta.md › plans.tag.steps[3].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 050 · br-07-ciabatta.md › plans.tag.steps[4].phase | Mittags | Entwurf |
-| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[4].text | Stockgare mit 4 Runden Dehnen und Falten im Abstand von 30 min, mit nassen Händen. Dann weiter gehen lassen, bis der Teig etwa +70 % Volumen hat. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[4].text | Stockgare mit 4–5 Runden Dehnen und Falten im Abstand von 30 min, mit nassen Händen. Meistens ist die erste Runde nur Dehnen, danach mache ich Coil Folds, je nachdem wie weit der Teig schon ist. Dann weiter gehen lassen, bis der Teig etwa +70 % Volumen hat. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 050 · Dauer · br-07-ciabatta.md › plans.tag.steps[4].duration | ca. 3 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · 050 · Randnotiz · br-07-ciabatta.md › plans.tag.steps[4].note | nasse hände, sonst klebt alles. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 060 · br-07-ciabatta.md › plans.tag.steps[5].phase | Nachmittags | Entwurf |
@@ -1320,7 +1324,7 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Arbeitsplan „Über Nacht“ · 050 · Dauer · br-07-ciabatta.md › plans.nacht.steps[4].duration | 30 min | Entwurf |
 | Arbeitsplan „Über Nacht“ · 050 · Randnotiz · br-07-ciabatta.md › plans.nacht.steps[4].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 060 · br-07-ciabatta.md › plans.nacht.steps[5].phase | Mittags | Entwurf |
-| Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[5].text | 4 Runden Dehnen und Falten im Abstand von 30 min, mit nassen Händen. Die Stockgare läuft hier nur bis etwa +40 % Volumen. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[5].text | 4–5 Runden Dehnen und Falten im Abstand von 30 min, mit nassen Händen. Meistens ist die erste Runde nur Dehnen, danach mache ich Coil Folds, je nachdem wie weit der Teig schon ist. Die Stockgare läuft hier nur bis etwa +40 % Volumen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Dauer · br-07-ciabatta.md › plans.nacht.steps[5].duration | ca. 2 h | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Randnotiz · br-07-ciabatta.md › plans.nacht.steps[5].note | nasse hände, sonst klebt alles. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[6].text | Den Teig in eine geölte Dose geben und in den Kühlschrank stellen. | Entwurf |
@@ -1404,7 +1408,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-01-weizenbrot.md | starter einarbeiten, 30 min ruhen | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-01-weizenbrot.md | salz einarbeiten, 30 min ruhen | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-01-weizenbrot.md | nachmittags | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-01-weizenbrot.md | 4–5 hstockgare, 3–4× falten alle 30 min, bis +50 % (5–6 h ab starter) | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-01-weizenbrot.md | 4–5 hstockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), bis +50 % (5–6 h ab starter) | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-01-weizenbrot.md | abends | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-01-weizenbrot.md | 40 minvorformen, 20 min ruhen, straff formen, naht oben in den gärkorb | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-01-weizenbrot.md | 12–14 habgedeckt in den kühlschrank | Entwurf |
@@ -1430,7 +1434,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-02-vollkornbrot.md | starter einarbeiten, 30 min ruhen | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-02-vollkornbrot.md | salz einarbeiten, 30 min ruhen, teig sehr fest? 10–15 g wasser dazu | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-02-vollkornbrot.md | nachmittags | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 3–4 hstockgare, 3× sanft falten alle 30 min, bis +30–40 % (4–5 h ab starter) | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 3–4 hstockgare, 3× sanft falten alle 30 min (dehnen, dann coil folds), bis +30–40 % (4–5 h ab starter) | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-02-vollkornbrot.md | abends | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 40 minvorformen, 20 min ruhen, straff formen, naht oben in den gärkorb | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 12–14 habgedeckt in den kühlschrank | Entwurf |
@@ -1455,7 +1459,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | starter einarbeiten, 30 min ruhen | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | salz einarbeiten, 30 min ruhen | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | nachmittags | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 3,5–4 hstockgare, 3–4× sanft falten alle 30 min (4,5–5 h ab starter) | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 3,5–4 hstockgare, 3–4× sanft falten alle 30 min (dehnen, dann coil folds, 4,5–5 h ab starter) | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | abends | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 40 minvorformen, 20 min ruhen, straff formen, naht oben in den gärkorb | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 12–14 habgedeckt in den kühlschrank | Entwurf |
@@ -1485,7 +1489,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-04-saatenbrot.md | starter einarbeiten, 30 min ruhen | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-04-saatenbrot.md | salz, quellstück + 20 g hanfsamen einarbeiten, 30 min ruhen | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-04-saatenbrot.md | nachmittags | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-04-saatenbrot.md | 4–5 hstockgare, 3–4× falten alle 30 min, bis +30–40 % (5–6 h ab starter) | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-04-saatenbrot.md | 4–5 hstockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), bis +30–40 % (5–6 h ab starter) | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-04-saatenbrot.md | abends | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-04-saatenbrot.md | 35 minvorformen, 20 min ruhen, straff formen | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-04-saatenbrot.md | 5 minoben anfeuchten, in leinsamen, saatenseite unten in gärkorb | Entwurf |
@@ -1509,9 +1513,9 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 3–6 hstarter füttern, etwas mehr ansetzen, bis verdoppelt | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 1 hkochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend) | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | kochstück, mehl, haferdrink, starter + zucker mischen, 30 min ruhen | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein bis zum fenstertest | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tageszeit ab Zeile 5 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | mittags | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 3–4 hstockgare warm bis +50 % (dinkel 2,5–3,5 h) | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 3–4 hstockgare warm bis +50 %, nach 30 min einmal dehnen (dinkel 2,5–3,5 h) | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | nachmittags | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 30 min3 gleiche stücke, rund formen, 15 min ruhen, flach drücken, eng aufrollen, naht unten in die gefettete form | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 3–4 hstückgare bis 1,5–2 cm unter den rand, deckel drauf | Entwurf |
@@ -1532,7 +1536,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-06 Focaccia („An einem Tag“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-06-focaccia.md | mittags | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-06-focaccia.md | mehl, wasser + starter mischen, salz + 15 ml olivenöl rein | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Tageszeit ab Zeile 3 · pdf/[sheet].astro aus br-06-focaccia.md | nachmittags | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-06-focaccia.md | stockgare, 3–4× falten alle 30 min, nie kneten (ca. 5 h ab starter) | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-06-focaccia.md | stockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), nie kneten (ca. 5 h ab starter) | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Tageszeit ab Zeile 4 · pdf/[sheet].astro aus br-06-focaccia.md | abends | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-06-focaccia.md | form mit backpapier + viel öl, teig rein, in die ecken schieben, 45 min ruhen | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-06-focaccia.md | ofen auf 220 °C vorheizen / dellen, öl, grobes meersalz, belag / unten 22–25 min bei 220 °C | Entwurf |
@@ -1552,7 +1556,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-07-ciabatta.md | starter einarbeiten, 30 min ruhen | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-07-ciabatta.md | salz + 30 g wasser einarbeiten, 30 min ruhen | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Tageszeit ab Zeile 5 · pdf/[sheet].astro aus br-07-ciabatta.md | mittags | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-07-ciabatta.md | ca. 3 hstockgare, 4× falten alle 30 min, nasse hände, bis +70 % | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-07-ciabatta.md | ca. 3 hstockgare, 4–5× falten alle 30 min (dehnen, dann coil folds), nasse hände, bis +70 % | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-07-ciabatta.md | nachmittags | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-07-ciabatta.md | 30–40 minauf bemehlte fläche kippen, nicht entgasen, 2 streifen, auf backpapier, leicht lang ziehen, ruhen | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-07-ciabatta.md | ofen mit blech + wasserschale auf 240 °C vorheizen / mit papier aufs heiße blech, 10 min mit dampf / wasser raus, 10–15 min fertig | Entwurf |

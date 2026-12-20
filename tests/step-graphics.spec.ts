@@ -18,37 +18,40 @@ async function openPage(page: Page, url: string) {
 }
 
 const STRETCH_FOLD = ['01'];
+/** Dehnen, then Falten (Coil Folds): the fold steps of every bread but the toast. */
+const FOLDS = ['01', '02'];
 const SHAPING = ['03', '08'];
 const INTO_THE_POT = ['05', '06'];
 
 /** Slug → plan → step number → drawings (file numbers, in the order shown). */
 const PLACES: Record<string, Record<string, Record<string, string[]>>> = {
   'br-01-weizenbrot': {
-    nacht: { '060': STRETCH_FOLD, '070': SHAPING, '090': INTO_THE_POT },
-    tag: { '050': STRETCH_FOLD, '060': SHAPING, '090': INTO_THE_POT },
+    nacht: { '060': FOLDS, '070': SHAPING, '090': INTO_THE_POT },
+    tag: { '050': FOLDS, '060': SHAPING, '090': INTO_THE_POT },
   },
   'br-02-vollkornbrot': {
-    nacht: { '060': STRETCH_FOLD, '070': SHAPING, '090': INTO_THE_POT },
-    tag: { '050': STRETCH_FOLD, '060': SHAPING, '090': INTO_THE_POT },
+    nacht: { '060': FOLDS, '070': SHAPING, '090': INTO_THE_POT },
+    tag: { '050': FOLDS, '060': SHAPING, '090': INTO_THE_POT },
   },
   'br-03-roggenmischbrot': {
-    nacht: { '060': STRETCH_FOLD, '070': SHAPING, '090': INTO_THE_POT },
-    tag: { '050': STRETCH_FOLD, '060': SHAPING, '090': INTO_THE_POT },
+    nacht: { '060': FOLDS, '070': SHAPING, '090': INTO_THE_POT },
+    tag: { '050': FOLDS, '060': SHAPING, '090': INTO_THE_POT },
   },
   // "Dann straff formen" names neither rolling up nor the pull on the bench: no shaping drawing.
   'br-04-saatenbrot': {
-    nacht: { '070': STRETCH_FOLD, '110': INTO_THE_POT },
-    tag: { '060': STRETCH_FOLD, '110': INTO_THE_POT },
+    nacht: { '070': FOLDS, '110': INTO_THE_POT },
+    tag: { '060': FOLDS, '110': INTO_THE_POT },
   },
-  // The toast has no step that says "Dehnen und Falten" and bakes in the tin.
-  'br-05-sauerteig-toast': { nacht: {}, tag: {} },
-  'br-06-focaccia': { nacht: { '040': STRETCH_FOLD }, tag: { '030': STRETCH_FOLD } },
-  'br-07-ciabatta': { nacht: { '060': STRETCH_FOLD }, tag: { '050': STRETCH_FOLD } },
+  // The toast: one round of Dehnen in its Stockgare, no Coil Folds; it bakes in the tin.
+  'br-05-sauerteig-toast': { nacht: { '060': STRETCH_FOLD }, tag: { '050': STRETCH_FOLD } },
+  'br-06-focaccia': { nacht: { '040': FOLDS }, tag: { '030': FOLDS } },
+  'br-07-ciabatta': { nacht: { '060': FOLDS }, tag: { '050': FOLDS } },
 };
 
 /** What the text of a step says, word for word, where a drawing stands. */
 const SAID: Record<string, string[]> = {
-  '01': ['Dehnen und Falten'],
+  '01': ['Dehnen'],
+  '02': ['Coil Folds'],
   '03': ['falten, aufrollen'],
   '08': ['auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist'],
   '05': ['stürzen', 'einschneiden', 'mit Deckel'],
@@ -135,8 +138,9 @@ for (const [slug, plans] of Object.entries(PLACES)) {
           expect(row.framesInFirstLine).toBe(expected);
         }
       }
-      // Every step that says "Dehnen und Falten" has drawing 01; the page never
-      // shows 02 "Coil Fold", 04 "Vernähen" (no step says them) or 07 (starter page).
+      // Every step that says "Dehnen und Falten" has drawings 01 and 02 (it also
+      // says "Coil Folds"); the page never shows 04 "Vernähen" (no step says it)
+      // or 07 (starter page).
       const steps = await page
         .locator('.work-plan__table:not([hidden]) .work-plan__row')
         .evaluateAll((stepRows) =>
@@ -146,8 +150,8 @@ for (const [slug, plans] of Object.entries(PLACES)) {
           })),
         );
       for (const step of steps.filter(({ text }) => text.includes('Dehnen und Falten')))
-        expect(places[step.number], step.number).toEqual(STRETCH_FOLD);
-      for (const absent of ['02', '04', '07'])
+        expect(places[step.number], step.number).toEqual(FOLDS);
+      for (const absent of ['04', '07'])
         await expect(page.locator(`[data-step-graphic="${absent}"]`)).toHaveCount(0);
       expect(
         await page.evaluate(
@@ -275,12 +279,12 @@ test('switching the plan and back: the drawings stand where they stood, nothing 
       });
     });
   const before = await positions();
-  expect(before.map(([graphic]) => graphic)).toEqual(['01', '03', '08', '05', '06']);
+  expect(before.map(([graphic]) => graphic)).toEqual(['01', '02', '03', '08', '05', '06']);
   const other = page.locator('[data-recipe-option="plan"][data-value="tag"]').first();
   await other.click();
   await expect(page.locator('.work-plan__table[data-plan="tag"]')).toBeVisible();
   const inOtherPlan = await positions();
-  expect(inOtherPlan.map(([graphic]) => graphic)).toEqual(['01', '03', '08', '05', '06']);
+  expect(inOtherPlan.map(([graphic]) => graphic)).toEqual(['01', '02', '03', '08', '05', '06']);
   // Same drawings, same heights in both plans.
   expect(inOtherPlan.map(([, , height]) => height)).toEqual(before.map(([, , height]) => height));
   await page.locator('[data-recipe-option="plan"][data-value="nacht"]').first().click();
