@@ -78,7 +78,7 @@ Valentin (verbatim):
 - 85c5799: /test/mehl reset; it globs src/components/flour-finder/NN-*.astro. Variants B and C removed (FlourPantryQuiet, FlourPantryMinimal, flour-mix-fills.css). The live FlourPantry stays until Valentin chooses.
 - Running: version 01 "tueten" (flour bags, Valentin's impulse), version 02 "kontaktbogen" (photo contact sheet). Queued: version 03 (typographic direction), then the two small fixes (Ciabatta notes, BR-01 toggle at 360 px). At most 2 agents at once (token-intensive).
 
-## Work-step drawings, round 4 (2026-12-20, branch design/ideen) — RUNNING (agent I)
+## Work-step drawings, round 4 (2026-12-20, branch design/ideen) — PAUSED (agent I hit the fable limit, resets 2026-12-23 20:00)
 
 Valentin (verbatim):
 > Feedback zu den Grafiken auf /test/grafiken (weiter nur auf der Testseite):
@@ -89,6 +89,7 @@ Valentin (verbatim):
 > 5. und 6. Topf: Er wirkt im Verhältnis zu den anderen Bestandteilen und Grafiken noch zu simpel. Bitte überarbeiten und gern etwas höher machen, sodass der Teig in Grafik 6 nicht mehr über den Topf hinausragt.
 
 - /test/grafiken lists the new drawing as `08-*.astro`, shown as "03b" after 03.
+- Agent I stopped mid-work (paused). Uncommitted in the tree, untouched by others: changes to step-graphics 01, 02, 04, 05, 06 and new shared-bowl.ts, shared-hand.ts, shared-pot.ts. Its last note: 02 done (dough hangs in thin sheets, still stuck to the bowl floor); next were 04 (shorter fingers) and the pot (05/06); 08 not started. Resume the same agent later (or another model if Valentin says so).
 - Starts when one of the flour agents G/H is done (very token-intensive work: at most 2 agents at once, CLAUDE.md).
 
 ## Work-step drawings and flour pantry variants (2026-12-19, branch design/ideen) — IN PROGRESS
