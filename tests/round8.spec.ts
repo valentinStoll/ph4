@@ -61,7 +61,7 @@ test.describe('50. variant hints', () => {
       [
         [
           ['Buttertoast'],
-          'Hier wird geknetet, nicht gefaltet. Die Butter erst einkneten, wenn der Teig schon glatt ist.',
+          'Hier wird geknetet und danach nur einmal gedehnt. Die Butter erst einkneten, wenn der Teig schon glatt ist.',
         ],
         [
           ['Dinkelvollkorn'],

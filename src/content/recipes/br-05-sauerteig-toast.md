@@ -16,7 +16,7 @@ variants:
     # variants show "foto folgt" (as block 47).
     photo: /photos/toast.jpg
     crumbPhoto: /photos/toastscheibe-quadrat.jpg
-    note: "Hier wird geknetet, nicht gefaltet. Die Butter erst einkneten, wenn der Teig schon glatt ist."
+    note: "Hier wird geknetet und danach nur einmal gedehnt. Die Butter erst einkneten, wenn der Teig schon glatt ist."
     flours: "T65/T55/550 S-Fit"
     taste: "Der Klassiker. Weich, fluffig und goldbraun aus der Form."
     ingredients:  # Kochstück-Version
@@ -74,8 +74,8 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
       - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
       - { phase: Morgens, text: "25 g Mehl und 125 g Haferdrink unter Rühren erhitzen, bis eine dicke Paste entsteht (Kochstück). Abkühlen lassen. Das geht auch schon am Vorabend.", pdf: "kochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend)", duration: "1 h" }
       - { phase: Morgens, text: "Das Kochstück mit Mehl, Haferdrink, Starter und Zucker mischen und 30 min ruhen lassen.", pdf: "kochstück, mehl, haferdrink, starter + zucker mischen, 30 min ruhen", duration: "30 min", note: "autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein." }
-      - { phase: Morgens, text: "Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten, bis der Teig den Fenstertest besteht.", pdf: "salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein bis zum fenstertest", duration: "", note: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." }
-      - { phase: Mittags, text: "Stockgare warm, bis der Teig etwa +50 % Volumen hat. Mit Dinkelvollkorn geht es schneller, dann sind es eher 2,5–3,5 h.", pdf: "stockgare warm bis +50 % (dinkel 2,5–3,5 h)", duration: "3–4 h" }
+      - { phase: Morgens, text: "Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten.", pdf: "salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein", duration: "", note: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." }
+      - { phase: Mittags, text: "Stockgare warm, bis der Teig etwa +50 % Volumen hat. Nach den ersten 30 min mache ich eine Runde Dehnen. Mit Dinkelvollkorn geht es schneller, dann sind es eher 2,5–3,5 h.", pdf: "stockgare warm bis +50 %, nach 30 min einmal dehnen (dinkel 2,5–3,5 h)", duration: "3–4 h" }
       - { phase: Nachmittags, text: "Den Teig in 3 gleich schwere Stücke teilen, rund formen und 15 min ruhen lassen. Dann flach drücken, die Luft herausdrücken, eng aufrollen und mit der Naht nach unten in die gefettete Form legen.", pdf: "3 gleiche stücke, rund formen, 15 min ruhen, flach drücken, eng aufrollen, naht unten in die gefettete form", duration: "30 min" }
       - { phase: Nachmittags, text: "Stückgare in der Form. Wenn zum Rand nur noch 1,5–2 cm fehlen, kommt der Deckel drauf.", pdf: "stückgare bis 1,5–2 cm unter den rand, deckel drauf", duration: "3–4 h" }
       - { phase: Abends, text: "Den Ofen auf 200 °C vorheizen. Den Toast mit Deckel 35–40 min bei 200 °C backen.", pdf: "ofen auf 200 °C vorheizen · 35–40 min mit deckel 200 °C", duration: "35–40 min", bake: true }
@@ -90,11 +90,12 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
         - { from: 8, to: 11, kind: dough, label: stückgare, duration: "3–4 h" }
         - { from: 11, to: 11.67, kind: oven, label: ofen, duration: "35–40 min" }
         - { from: 11.67, to: 13.67, kind: cool, label: auskühlen, duration: "2 h" }
-      ticks: [0, 2.5, 3.5, 4, 7.5, 11]
+      ticks: [0, 2.5, 3.5, 4, 4.5, 7.5, 11]
       notes:
         - { at: 0, text: "starter füttern", row: 0, align: left }
         - { at: 2.5, text: "kochstück kochen", row: 1, align: left }
         - { at: 4, text: "kneten, butter rein", row: 2, align: left }
+        - { at: 4.5, text: "einmal dehnen", row: 0, align: left }
         - { at: 7.5, text: "formen", row: 0, align: left }
         - { at: 11, text: "deckel drauf, ab in den ofen", row: 1, align: right }
   - id: nacht
@@ -106,8 +107,8 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
       - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
       - { phase: Morgens, text: "25 g Mehl und 125 g Haferdrink unter Rühren erhitzen, bis eine dicke Paste entsteht (Kochstück). Abkühlen lassen. Das geht auch schon am Vorabend.", pdf: "kochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend)", duration: "1 h" }
       - { phase: Morgens, text: "Das Kochstück mit Mehl, Haferdrink, Starter und Zucker mischen und 30 min ruhen lassen.", pdf: "kochstück, mehl, haferdrink, starter + zucker mischen, 30 min ruhen", duration: "30 min", note: "autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein." }
-      - { phase: Morgens, text: "Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten, bis der Teig den Fenstertest besteht.", pdf: "salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein bis zum fenstertest", duration: "", note: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." }
-      - { phase: Mittags, text: "Stockgare warm, bis der Teig etwa +50 % Volumen hat. Mit Dinkelvollkorn geht es schneller, dann sind es eher 2,5–3,5 h.", pdf: "stockgare warm bis +50 % (dinkel 2,5–3,5 h)", duration: "3–4 h" }
+      - { phase: Morgens, text: "Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten.", pdf: "salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein", duration: "", note: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." }
+      - { phase: Mittags, text: "Stockgare warm, bis der Teig etwa +50 % Volumen hat. Nach den ersten 30 min mache ich eine Runde Dehnen. Mit Dinkelvollkorn geht es schneller, dann sind es eher 2,5–3,5 h.", pdf: "stockgare warm bis +50 %, nach 30 min einmal dehnen (dinkel 2,5–3,5 h)", duration: "3–4 h" }
       - { phase: Nachmittags, text: "Den Teig in 3 gleich schwere Stücke teilen, rund formen und 15 min ruhen lassen. Dann flach drücken, die Luft herausdrücken, eng aufrollen und mit der Naht nach unten in die gefettete Form legen.", pdf: "3 gleiche stücke, rund formen, 15 min ruhen, flach drücken, eng aufrollen, naht unten in die gefettete form", duration: "30 min" }
       - { phase: Nachmittags, text: "Die Form abdecken und direkt in den Kühlschrank stellen. Über Nacht wird der Toast etwas säuerlicher.", pdf: "abgedeckt direkt in den kühlschrank", duration: "über nacht" }
       - { phase: Tag 2, text: "Morgens 1–2 h bei Raumtemperatur stehen lassen. Wenn zum Rand nur noch 1,5–2 cm fehlen, kommt der Deckel drauf.", pdf: "bei raumtemperatur bis 1,5–2 cm unter den rand, deckel drauf", duration: "1–2 h" }
@@ -126,12 +127,13 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
         - { from: 37.5, to: 39, kind: dough, label: stückgare, duration: "1–2 h" }
         - { from: 39, to: 39.67, kind: oven, label: ofen, duration: "35–40 min" }
         - { from: 39.67, to: 41.67, kind: cool, label: auskühlen, duration: "2 h" }
-      ticks: [0, 12, 15, 16, 16.5, 20.5, 21, 37.5, 39]
+      ticks: [0, 12, 15, 16, 16.5, 17, 20.5, 21, 37.5, 39]
       notes:
         - { at: 0, text: "starter raus, füttern", row: 0, align: left }
         - { at: 12, text: "nochmal füttern", row: 1, align: left }
         - { at: 15, text: "kochstück kochen", row: 2, align: left }
         - { at: 16.5, text: "kneten, butter rein", row: 0, align: left }
+        - { at: 17, text: "einmal dehnen", row: 1, align: left }
         - { at: 20.5, text: "formen, kühlschrank", row: 1, align: left }
         - { at: 37.5, text: "raus aus dem kühlschrank", row: 2, align: left }
         - { at: 39, text: "deckel drauf, ab in den ofen", row: 0, align: right }
