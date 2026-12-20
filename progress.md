@@ -57,6 +57,13 @@ Valentin (verbatim):
 > - Die Aufzählung schöner darstellen und wenn möglich nicht ganz so klein, solange es gut aussieht.
 > Ästhetik-Runde bleibt gestoppt bis zu meinem Go.
 
+Correction to point 4 (Valentin, verbatim; replaces the wording above, forwarded to agent H):
+> 4. Die Aufzählung mit den Brotnamen darunter:
+> - Desktop: Beim Hover wird jeweils das echte Foto des Brots angezeigt.
+> - Mobile: wieder das Augen-Symbol, das Foto geht auf, mit dem X in der Ecke.
+> - Mobile und Desktop: Klick auf den Namen führt zum Rezept.
+> - Die Aufzählung schöner darstellen und wenn möglich nicht ganz so klein, solange es gut aussieht.
+
 - /test/mehl now shows 01 as it is, then the proposals: bags (`src/components/flour-finder/proposals/bags.astro`), breads and name list (`proposals/breads.astro`), and 01 with all points as a whole (`05-tueten-neu.astro`). 03 and 04 are off the page (files kept until Valentin says otherwise). The live FlourPantry stays.
 - Agents: G (bags, point 1) and H (bread drawings and name list, points 2 to 4) in parallel, own files only, building in their own copies.
 
