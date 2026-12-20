@@ -19,7 +19,9 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Files |
 |---|---|---|
-(none, paused by Valentin)
+| Anhänger W (Fable) | hang tag at the recipe heading, built into the recipe pages and the starter page; test page without variant a | src/components/ObjectTag*.astro, TitleBlock.astro, BakersFields.astro, src/lib/loafBox.ts, src/lib/objectTagPlacements.ts, the hero/title-block parts of src/pages/rezepte/[slug].astro and src/pages/starter.astro, PageHero.astro (only if needed), src/pages/test/objektkarte*, tests/objektkarte.spec.ts, tests/recipe.spec.ts (card parts) |
+| Rezepte X (Opus) | recipe texts and preselection (point 4) | src/content/recipes/*.md, src/lib/recipes.ts, src/content.config.ts, src/lib/recipeControls* (preselection only), src/lib/stepDrawings.ts (only the `total` labels and the stitch check), schedule data, recipe text tests; not [slug].astro or starter.astro |
+| Mehl Y (Fable) | flour part 5: preview on heading hover, headings, half sentence when closed | src/components/FlourFinder.astro, src/components/flour-finder/*, FlourTable.astro, FlourOverview.astro, HomeFoldSection.astro, src/styles/menu-card.css, src/lib/flourFinderRows.ts, src/lib/variantPhotos.ts (read only unless needed), the flour part of src/pages/index.astro, tests/home.spec.ts |
 
 ## Anfragen
 
