@@ -70,6 +70,19 @@ Valentin (verbatim):
 - 85c5799: /test/mehl reset; it globs src/components/flour-finder/NN-*.astro. Variants B and C removed (FlourPantryQuiet, FlourPantryMinimal, flour-mix-fills.css). The live FlourPantry stays until Valentin chooses.
 - Running: version 01 "tueten" (flour bags, Valentin's impulse), version 02 "kontaktbogen" (photo contact sheet). Queued: version 03 (typographic direction), then the two small fixes (Ciabatta notes, BR-01 toggle at 360 px). At most 2 agents at once (token-intensive).
 
+## Work-step drawings, round 4 (2026-12-20, branch design/ideen) — QUEUED
+
+Valentin (verbatim):
+> Feedback zu den Grafiken auf /test/grafiken (weiter nur auf der Testseite):
+> 1. und 2.: In beiden dieselbe Schüssel verwenden wie in Grafik 1.
+> 2. Coil Fold: Der Teig wirkt noch etwas zu gleichmäßig gebogen. In der Realität klebt er beim Hochheben fast noch in der Schüssel und ist flüssiger als dargestellt. Geh von einem Teig mit hoher Hydration aus, der richtig wabbelig ist.
+> 3. Einrollen: Danach eine zusätzliche Grafik, bevor der Teig in den Gärkorb kommt: Die aufgerollte Rolle wird auf der Arbeitsfläche mit beiden Händen zum Körper gezogen und dabei gedreht. Der Teig haftet leicht an der Fläche, so spannt sich die Oberfläche und die Rolle wird zu einer straffen runden Form.
+> 4. Vernähen: Die Teigfinger ein kleines Stück kürzer.
+> 5. und 6. Topf: Er wirkt im Verhältnis zu den anderen Bestandteilen und Grafiken noch zu simpel. Bitte überarbeiten und gern etwas höher machen, sodass der Teig in Grafik 6 nicht mehr über den Topf hinausragt.
+
+- /test/grafiken lists the new drawing as `08-*.astro`, shown as "03b" after 03.
+- Starts when one of the flour agents G/H is done (very token-intensive work: at most 2 agents at once, CLAUDE.md).
+
 ## Work-step drawings and flour pantry variants (2026-12-19, branch design/ideen) — IN PROGRESS
 
 - Check page `/test/grafiken` (b00526e) globs `src/components/step-graphics/NN-*.astro`. Done: 05 (b4b9656), 06 (7f1da77), 07 (743657d). Running: 01, 02 (agent A), 03, 04 (agent B). Nothing built into the work plan or the starter page until Valentin's feedback.

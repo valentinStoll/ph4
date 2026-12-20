@@ -7,16 +7,21 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DrawingPatterns from '../../components/DrawingPatterns.astro';
 
-/** The seven drawings in Valentin's order (titles from his brief). */
+/**
+ * The drawings in Valentin's order (titles from his brief). 08 is the extra
+ * drawing he asked for after 03 (2026-12-20): the roll is pulled towards the
+ * body on the bench and tightens; the page shows it as "03b" in its place.
+ */
 const STEP_GRAPHICS = [
   { number: '01', title: 'Dehnen und Falten' },
   { number: '02', title: 'Coil Fold' },
   { number: '03', title: 'Einrollen beim Formen' },
+  { number: '08', label: '03b', title: 'Rolle auf der Arbeitsfläche spannen' },
   { number: '04', title: 'Vernähen' },
   { number: '05', title: 'Vom Gärkorb in den Topf' },
   { number: '06', title: 'Backen' },
   { number: '07', title: 'Starter füttern' },
-] as const;
+] as { number: string; label?: string; title: string }[];
 
 const modules = import.meta.glob<{ default: (props: object) => unknown }>(
   '../../components/step-graphics/*.astro',
@@ -39,12 +44,12 @@ const components = new Map(
   <DrawingPatterns />
   <div class="page step-graphics-check">
     <p class="t-mono">interne prüfseite · arbeitsschritt-grafiken, noch nicht eingebaut</p>
-    {STEP_GRAPHICS.map(({ number, title }) => {
+    {STEP_GRAPHICS.map(({ number, label, title }) => {
       const Graphic = components.get(number);
       return (
         <section class="step-graphics-check__item" id={`grafik-${number}`}>
           <h2 class="step-graphics-check__title">
-            <span class="t-mono">{number}</span> {title}
+            <span class="t-mono">{label ?? number}</span> {title}
           </h2>
           {Graphic ? <Graphic /> : <p class="t-mono">folgt</p>}
         </section>
