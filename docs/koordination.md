@@ -19,7 +19,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Files |
 |---|---|---|
-| Karte V (Fable) | hang-tag placement proposals on /test/objektkarte only | src/components/ObjectTag.astro, src/pages/test/objektkarte.astro, tests/objektkarte.spec.ts, new test-only components; reads but does not edit [slug].astro, PageHero, TitleBlock |
+(none, paused by Valentin)
 
 ## Anfragen
 
@@ -29,6 +29,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Commits |
 |---|---|---|
+| Karte V | hang tag left, three placement proposals on /test/objektkarte (paused at a clean point) | ca985f7 |
 | Arbeitsplan U | work plan with one picture per step, dots, auto-advance, REPORT section 24 | ed6cb16, d9cc242 |
 | Karte S | object card on one grid, starter card, /test/objektkarte a and b, REPORT section 22 | 47f3a4d, 3c6b363 |
 | Stil T | drawing style point 5, REPORT section 23 | 6a199c6, 26d16cc |
