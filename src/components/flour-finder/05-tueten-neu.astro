@@ -1,0 +1,400 @@
+---
+/**
+ * "Was kann ich mit meinem Mehl backen?", version 05 "Tüten neu": version 01
+ * "Tüten" (Valentin's choice, 2026-12-20) with his points 2 to 4 built in.
+ * 01-tueten.astro stays untouched as the reference. The bags are those of 01
+ * for now (point 1, the bag proposals, is separate).
+ *
+ * On the shelf the five flours to have at home, each a paper bag on the ink
+ * line; choosing a bag, it steps forward over the edge of the shelf, its
+ * lines get the weight of a visible edge and its label fills with ink.
+ *
+ * Below, the breads (proposals/breads-table.astro):
+ *   2  "Unten keine Fotos, sondern nur Grafiken der Brote.": every bread is a
+ *      line drawing of one family (proposals/breads-drawings.ts, set a
+ *      "Ansicht": the side view, the crust as a raster, the cut and its
+ *      ear). A bread that does not work is drawn as its dashed outline.
+ *   3  "Die Linie unter den Brot-Grafiken fällt weg.": no line.
+ *   4  the names: larger; each leads to its recipe; with a mouse (or the
+ *      keyboard) the real photo of the bread appears in the field of the
+ *      drawing, on a touch device an eye opens it over the page, with the X
+ *      in the corner (list proposal 2). A bread without a photo has no eye.
+ *
+ * Which variant needs which flours comes from the recipes
+ * (src/lib/flourPantryRows.ts: the dough's own flours, no starter; an
+ * unknown flour name stops the build). The light flour is chosen when the
+ * page loads.
+ *
+ * Without JavaScript every bread stands there, every name is a link and the
+ * bags are a plain drawing (their checkboxes are disabled and mark nothing).
+ * Motion is opacity and transform only; nothing changes size (CLS 0).
+ *
+ * TODO(valentin): drafts are the working title, the legend "ich habe zu
+ * hause" and the hidden texts for screen readers ("fehlt: …", "kann ich
+ * backen: … von …"; in breads-table.astro "Foto von … ansehen", "Schließen").
+ */
+import HomeFoldSection from '../HomeFoldSection.astro';
+import BreadPatterns from './proposals/breads-patterns.astro';
+import BreadTable from './proposals/breads-table.astro';
+import '../../styles/drawing.css';
+import { PANTRY_FLOURS, type PantryFlourId } from '../../lib/flourMixes';
+import type { RecipeEntry } from '../../lib/recipes';
+
+interface Props {
+  recipes: RecipeEntry[];
+  /** Section id (link target); the check page shows several versions at once. */
+  id?: string;
+}
+
+const { recipes, id = 'mehl-vorrat-05' } = Astro.props;
+
+/** Chosen when the page loads (Valentin, 2026-12-19): the light wheat flour. */
+const PRESELECTED_FLOUR: PantryFlourId = 'hell';
+
+/** Grid of the flour in the window of each bag, px: lightest flour widest, darkest closest. */
+const WINDOW_GRID: Record<PantryFlourId, number> = {
+  hell: 9,
+  '1050': 7.5,
+  weizenvollkorn: 6,
+  dinkelvollkorn: 5.25,
+  roggenvollkorn: 4.5,
+};
+
+/** Where a flour name may break on the narrow label: after a slash, before "vollkorn". */
+const labelLines = (label: string) =>
+  label.replaceAll('/', '/​').replace(/(?<=[a-zäöü])vollkorn$/, '­vollkorn');
+
+/** Bread drawings: set a "Ansicht" (proposals/breads-drawings.ts). */
+const BREAD_SET = 'a';
+/** Name list: proposal 2, the photo in the field of the drawing (proposals/breads-table.astro). */
+const NAME_LIST = 2;
+---
+
+<HomeFoldSection
+  id={id}
+  title="Was kann ich mit meinem Mehl backen?"
+  section="flour-pantry"
+  class="tueten"
+  draft
+>
+  <div class="tueten__body" style={`--tueten-columns: ${recipes.length}`} data-flour-bags>
+    <svg class="tueten__patterns" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        {PANTRY_FLOURS.map((flour) => {
+          const grid = WINDOW_GRID[flour.id];
+          return (
+            <pattern
+              id={`${id}-flour-${flour.id}`}
+              width={grid}
+              height={grid}
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx={grid / 4} cy={grid / 4} r="0.75" fill="#111111" />
+              <circle cx={(grid * 3) / 4} cy={(grid * 3) / 4} r="0.75" fill="#111111" />
+            </pattern>
+          );
+        })}
+      </defs>
+    </svg>
+
+    <BreadPatterns prefix={`${id}-brot`} />
+
+    <fieldset class="tueten__shelf">
+      <legend class="tueten__legend">ich habe zu hause</legend>
+      <ul class="tueten__bags">
+        {PANTRY_FLOURS.map((flour) => (
+          <li class="tueten__place">
+            <label class="bag">
+              <input
+                type="checkbox"
+                class="bag__check visually-hidden"
+                name={`${id}-mehl`}
+                value={flour.id}
+                data-label={flour.label}
+                data-bag
+                checked={flour.id === PRESELECTED_FLOUR}
+                disabled
+              />
+              <svg
+                class="drawing bag__drawing"
+                viewBox="0 0 132 188"
+                aria-hidden="true"
+                focusable="false"
+              >
+                {/* Paper bag from the front: body, top folded over twice, block bottom. */}
+                <path class="bag__paper bag__edge" d="M6 186 V18 L11 8 H121 L126 18 V186 Z" />
+                <path class="drawing__thin" d="M6 18 H126 M6 30 H126" />
+                <path class="drawing__thin" d="M6 30 L18 52 M126 30 L114 52" />
+                <path class="drawing__thin" d="M6 170 H126 M6 170 L19 186 M126 170 L113 186" />
+                {/* The window: the flour itself. */}
+                <rect
+                  x="20"
+                  y="126"
+                  width="92"
+                  height="28"
+                  stroke="none"
+                  fill={`url(#${id}-flour-${flour.id})`}
+                />
+                <rect class="drawing__thin" x="20" y="126" width="92" height="28" />
+                <rect class="bag__field bag__edge" x="20" y="62" width="92" height="50" />
+              </svg>
+              <span class="bag__name">{labelLines(flour.label)}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </fieldset>
+
+    <div class="tueten__table">
+      <BreadTable
+        recipes={recipes}
+        uid={id}
+        patterns={`${id}-brot`}
+        set={BREAD_SET}
+        list={NAME_LIST}
+      />
+    </div>
+    <p class="visually-hidden" role="status" data-count></p>
+  </div>
+</HomeFoldSection>
+
+<script>
+  import { onEachPageLoad } from '../../lib/pageInit';
+
+  onEachPageLoad('[data-flour-bags]', (root) => {
+    const bags = [...root.querySelectorAll<HTMLInputElement>('[data-bag]')];
+    const variants = [...root.querySelectorAll<HTMLElement>('[data-needs]')];
+    const breads = [...root.querySelectorAll<HTMLElement>('[data-bread]')];
+    const count = root.querySelector<HTMLElement>('[data-count]');
+
+    const update = () => {
+      const chosen = new Map(
+        bags.filter((bag) => bag.checked).map((bag) => [bag.value, bag.dataset.label]),
+      );
+      const labels = new Map(bags.map((bag) => [bag.value, bag.dataset.label]));
+      let works = 0;
+      for (const variant of variants) {
+        const missing = (variant.dataset.needs ?? '').split(' ').filter((id) => !chosen.has(id));
+        variant.dataset.state = missing.length ? 'missing' : 'works';
+        if (!missing.length) works += 1;
+        const status = variant.querySelector('[data-status]');
+        // TODO(valentin): "fehlt: …" is a draft (screen readers only).
+        if (status) {
+          status.textContent = missing.length
+            ? ` fehlt: ${missing.map((id) => labels.get(id)).join(', ')}`
+            : '';
+        }
+      }
+      for (const bread of breads) {
+        bread.dataset.state = bread.querySelector('[data-state="works"]') ? 'works' : 'missing';
+      }
+      // TODO(valentin): the count is a draft (screen readers only).
+      if (count) count.textContent = `kann ich backen: ${works} von ${variants.length}`;
+    };
+
+    for (const bag of bags) bag.disabled = false;
+    root.setAttribute('data-enhanced', '');
+    root.addEventListener('change', update);
+    update();
+    return () => {
+      root.removeEventListener('change', update);
+      root.removeAttribute('data-enhanced');
+      for (const bag of bags) bag.disabled = true;
+    };
+  });
+</script>
+
+<style>
+  .tueten__body {
+    --tueten-gutter: 24px;
+    --tueten-forward: 12px;
+    position: relative;
+  }
+
+  .tueten__patterns {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  /* ---------- The shelf: five bags on one ink line ---------- */
+  .tueten__shelf {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .tueten__legend {
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.5;
+    text-transform: lowercase;
+  }
+
+  /* Without the script there is nothing to choose. */
+  [data-flour-bags]:not([data-enhanced]) .tueten__legend {
+    visibility: hidden;
+  }
+
+  .tueten__bags {
+    display: grid;
+    grid-template-columns: repeat(var(--tueten-columns), minmax(0, 1fr));
+    margin: 0;
+    /* Room for the bags that stand forward of the line. */
+    padding: 20px 0 var(--tueten-forward);
+    list-style: none;
+  }
+
+  /* The shelf line runs under every place and on to the end of the row. */
+  .tueten__place,
+  .tueten__bags::after {
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .tueten__bags::after {
+    content: '';
+    grid-column: 6 / -1;
+  }
+
+  .tueten__place {
+    padding-right: var(--tueten-gutter);
+  }
+
+  .bag {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 132px;
+    transition: transform var(--dur-half) var(--ease);
+  }
+
+  [data-enhanced] .bag {
+    cursor: pointer;
+  }
+
+  .bag__drawing {
+    width: 100%;
+    height: auto;
+  }
+
+  /* The bag is paper: it covers the shelf line when it stands in front of it. */
+  .bag__paper {
+    fill: var(--sheet);
+  }
+
+  .bag__field {
+    fill: var(--sheet);
+    transition: fill var(--dur-fast) var(--ease);
+  }
+
+  /* At the back a bag is drawn in the thin line; chosen, in the line of a visible edge. */
+  .bag__edge {
+    stroke-width: 1px;
+  }
+
+  /* The flour name on the label field (x 20–112, y 62–112 of 132 × 188). */
+  .bag__name {
+    position: absolute;
+    left: 15.15%;
+    top: 32.98%;
+    width: 69.7%;
+    height: 26.6%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.35;
+    text-align: center;
+    hyphens: manual;
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  /* Chosen: forward over the edge of the shelf, edge lines, label in ink. */
+  .bag:has(.bag__check:checked:enabled) {
+    transform: translateY(var(--tueten-forward));
+  }
+
+  .bag:has(.bag__check:checked:enabled) .bag__edge {
+    stroke-width: 2px;
+  }
+
+  .bag:has(.bag__check:checked:enabled) .bag__field {
+    fill: var(--ink);
+  }
+
+  .bag:has(.bag__check:checked:enabled) .bag__name {
+    color: var(--sheet);
+  }
+
+  @media (hover: hover) {
+    [data-enhanced] .bag:not(:has(.bag__check:checked)):hover {
+      transform: translateY(4px);
+    }
+  }
+
+  /* Keyboard focus: the viewfinder corners of the site (src/styles/focus.css), around the bag. */
+  .bag:has(.bag__check:focus-visible)::after {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--vf-offset));
+    pointer-events: none;
+    background:
+      linear-gradient(var(--vf-color), var(--vf-color)) left top / var(--vf-size) var(--vf-stroke),
+      linear-gradient(var(--vf-color), var(--vf-color)) left top / var(--vf-stroke) var(--vf-size),
+      linear-gradient(var(--vf-color), var(--vf-color)) right top / var(--vf-size) var(--vf-stroke),
+      linear-gradient(var(--vf-color), var(--vf-color)) right top / var(--vf-stroke) var(--vf-size),
+      linear-gradient(var(--vf-color), var(--vf-color)) left bottom / var(--vf-size)
+        var(--vf-stroke),
+      linear-gradient(var(--vf-color), var(--vf-color)) left bottom / var(--vf-stroke)
+        var(--vf-size),
+      linear-gradient(var(--vf-color), var(--vf-color)) right bottom / var(--vf-size)
+        var(--vf-stroke),
+      linear-gradient(var(--vf-color), var(--vf-color)) right bottom / var(--vf-stroke)
+        var(--vf-size);
+    background-repeat: no-repeat;
+  }
+
+  /* ---------- The table: the bread drawings and their names (proposals/breads-table.astro) ---------- */
+  .tueten__table {
+    margin-top: 44px;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .tueten__body {
+      --tueten-gutter: 14px;
+      --tueten-forward: 10px;
+    }
+
+    /* Three bags and two, each row on its own line. */
+    .tueten__bags {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 26px;
+    }
+
+    .tueten__bags::after {
+      grid-column: 3 / -1;
+    }
+
+    .bag__name {
+      font-size: 9px;
+      padding: 0 1px;
+    }
+
+    .tueten__table {
+      margin-top: 34px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bag,
+    .bag__field,
+    .bag__name {
+      transition: none;
+    }
+  }
+</style>
