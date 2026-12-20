@@ -74,24 +74,25 @@ function flap(index: number, flapsLaid: number) {
   // `reach` runs from the edge the flap comes from (negative) across the seam (positive).
   const at = (reach: number, dy: number): Point => [CENTRE_X - side * reach, y + dy];
   // The root sits a little inside the edge of the loaf (the dough is pinched
-  // there and pulled), the tip beyond the seam.
+  // there and pulled), the tip a short way beyond the seam (Valentin,
+  // 2026-12-20: the flaps a little shorter).
   const rootTop = at(-loafHalfWidth(y - 7, side, flapsLaid) + ROOT_INSET, -7);
   const rootBottom = at(-loafHalfWidth(y + 7.5, side, flapsLaid) + ROOT_INSET, 7.5);
   // It runs at a slant towards the near end, so the row reads as a zigzag.
   const edge = smooth([
     rootTop,
     at(-27, -7),
-    at(-14, -3.5),
-    at(2, 2),
-    at(12.5, 7.5),
-    at(16, 13),
-    at(12.5, 17.5),
-    at(3, 16.5),
-    at(-12, 12.5),
+    at(-15, -3.5),
+    at(-3, 1.5),
+    at(6, 6.5),
+    at(9.5, 11.5),
+    at(6.5, 15.5),
+    at(-2, 14.8),
+    at(-14, 11.5),
     at(-26, 10),
     rootBottom,
   ]);
-  const move = smooth([at(-33, 1), at(-18, 4), at(5, 10.5)]);
+  const move = smooth([at(-33, 1), at(-19, 3.5), at(0, 9)]);
   return { edge, area: edge, move };
 }
 
