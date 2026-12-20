@@ -1220,3 +1220,75 @@ Die drei offenen Punkte oben sind erledigt. Bilder liegen unter `.shots/fixes/`,
 - Weizenbrot (`1842335`): Der Mehl-Umschalter passt bei 360 px in seinen Rahmen. Wie beim Toast haben die Felder dort 6 px Rand links und rechts statt 10 px. Die Schrift bleibt bei 17 px, der Text ist unverändert. Enger gesetzt wird erst unter 375 px. Bei 375, 390, 1280 und 1512 sind die Bilder vorher und nachher Pixel für Pixel gleich, ebenso die Umschalter der anderen Rezepte. Der Test prüft das Weizenbrot bei 360 px jetzt mit. Bilder: `br01-{360,375,390,1280,1512}-umschalter-…`.
 - Prüfungen: je Commit Build ohne Warnung mit 150 PDFs, `npm run check` 0/0/0, Prettier sauber, Inhaltstest und Text-Export ohne Fehler, dazu die betroffenen Playwright-Tests. Volle Suite am Ende (Stand `1842335`): 3614 bestanden, 1126 übersprungen, 0 fehlgeschlagen (alle sieben Projekte, ein Lauf, 8,7 min). Vergleichsbilder: keine erneuert.
 - Annahme: Der Strich im Zeitplan bleibt bei 0,5× und 0,75× stehen, nur die Notiz fällt weg.
+
+## 18. Einbau der Arbeitsschritt-Grafiken
+
+Stand 2026-12-20, Zweig `design/ideen`, nichts gepusht. Die Grafiken stehen jetzt im Arbeitsplan der Rezepte und auf der Starter-Seite, so wie du sie auf `/test/grafiken` freigegeben hast. An den Rezepttexten ist nichts geändert. Alle Beschriftungen der Grafiken bleiben als „entwurf“ markiert.
+
+Bilder liegen unter `.shots/einbau-grafiken/` (nicht im Repo): `vorher/` und `nachher/`, darin je `1512/`, `1280/` und `390/`. Jede Datei ist ein Bildschirm, von oben nach unten durch den Arbeitsplan: `br-01-nacht-01.png`, `br-01-nacht-02.png` …, für jedes Rezept und beide Pläne, dazu `starter-01.png` ….
+
+### Wo welche Grafik steht
+
+| Grafik | Rezept | Über Nacht | An einem Tag | Commit |
+| --- | --- | --- | --- | --- |
+| 01 Dehnen und Falten | Weizenbrot, Vollkornbrot, Roggenmischbrot | 060 | 050 | `622b9dc` |
+| 01 Dehnen und Falten | Saatenbrot | 070 | 060 | `622b9dc` |
+| 01 Dehnen und Falten | Focaccia | 040 | 030 | `622b9dc` |
+| 01 Dehnen und Falten | Ciabatta | 060 | 050 | `622b9dc` |
+| 01 Dehnen und Falten | Baguette (noch nicht veröffentlicht) | 060 | 050 | `622b9dc` |
+| 03 Einrollen, danach 03b Auf der Arbeitsfläche spannen | Weizenbrot, Vollkornbrot, Roggenmischbrot | 070 | 060 | `3dbf7fa` |
+| 05 Vom Gärkorb in den Topf, danach 06 Backen | Weizenbrot, Vollkornbrot, Roggenmischbrot | 090 | 090 | `0f12c42` |
+| 05 Vom Gärkorb in den Topf, danach 06 Backen | Saatenbrot | 110 | 110 | `0f12c42` |
+| 07 Starter füttern | Starter-Seite, als Erstes unter „So füttere ich ihn“ | | | `eb258ce` |
+
+Grafik 06 zeigt bei jedem Rezept und Plan die Zeiten und Temperaturen aus dem eigenen Backschritt. Der Hinweis „zeiten aus BR-01“ steht nur noch auf der Prüfseite.
+
+### Nicht eingebaut
+
+- 02 Coil Fold: In keinem Schritt steht „Coil Fold“. Die Grafik ist vorbereitet. Sobald ein Schritt das Wort nennt, kommt sie mit einer Zeile in `src/lib/stepDrawings.ts` dazu.
+- 04 Vernähen: Kein Schritt nennt das Vernähen.
+- 03 und 03b beim Saatenbrot: Der Schritt sagt nur „Dann straff formen“, weder aufrollen noch über die Fläche ziehen.
+- Toast: Er hat keinen Schritt mit „Dehnen und Falten“ und backt in der Form, nicht im Topf. Seine eigenen Zeichnungen (formen, Stückgare) bleiben.
+- Baguette: Das Formen ist ein anderer Handgriff, dafür gibt es keine Grafik.
+- 07 bei den Rezeptschritten „Starter füttern“: nur auf der Starter-Seite.
+- PDFs: Die Grafiken stehen auf keinem PDF.
+
+### So stehen sie im Arbeitsplan
+
+- Jede Grafik steht direkt unter ihrem Schritt in einer eigenen Zeile ohne Trennlinie. Am Laptop beginnt sie am Schritttext und läuft bis zum rechten Rand der Tabelle. Am Handy steht sie nach der Dauer über die ganze Breite.
+- Bilder nebeneinander: drei bei 1512, zwei bei 1280 und bei 390. Die Bilder sind so groß wie auf der Prüfseite.
+- Die kleinen Zeichnungen in der Phasenspalte (Stockgare, Schnitt, Toast, Focaccia, Ciabatta) stehen unverändert.
+- Der Arbeitsplan wird dadurch deutlich länger. Beim Weizenbrot „Über Nacht“ bei 1512 sind es etwa 3100 px statt 1240 px.
+- Beim Wechsel von Plan, Menge oder Mehl springt nichts. Die Grafiken sind fest im HTML, ohne Skript und ohne Bewegung.
+- Für Screenreader bringt jede Grafik ihren eigenen Beschreibungstext mit, wie auf der Prüfseite.
+
+### Entwürfe zum Freigeben
+
+- Alle Beschriftungen in und unter den Grafiken, wie auf `/test/grafiken`.
+- 01: Wo der Schritt keine Zahl der Züge nennt (Focaccia, Ciabatta, Baguette), steht unter der Grafik nur „schüssel ¼ drehen“ ohne „insgesamt 4×“.
+
+### Prüfungen
+
+- Build ohne Warnung mit 150 PDFs, `npm run check` 0/0/0, Inhaltstest ohne Fehler. Prettier ist für meine Dateien sauber.
+- Neue Tests in `tests/step-graphics.spec.ts`: welche Grafik an welchem Schritt steht, dass der Schritttext sie nennt, die Zeiten in Grafik 06, gleiche Größe bei jeder Menge und jedem Mehl, Planwechsel hin und zurück, Starter-Seite, keine Grafik in den PDFs.
+- Der Bau bricht ab, wenn eine Grafik an einem Schritt steht, dessen Text sie nicht nennt.
+- Vergleichsbilder erneuert: `recipe-br-01-work-plan-laptop-darwin.png` und `recipe-br-01-work-plan-mobile-darwin.png`. Der Unterschied sind nur die neuen Grafik-Zeilen, ich habe das Bild vorher angesehen.
+- Drei bestehende Tests angepasst: Die Temperatur in Grafik 06 (48 px) ist von der Schriftgrößen-Prüfung ausgenommen. Beschriftungen in skalierten Grafiken zählen mit ihrer Größe am Bildschirm (10 px). Das Wort „gummiband“ darf auf der Starter-Seite in Grafik 07 stehen, sonst weiter nirgends.
+- Volle Suite am Ende: 3737 bestanden, 1135 übersprungen, 0 fehlgeschlagen (alle sieben Projekte, ein Lauf, 9,7 min).
+
+### Annahmen
+
+- Die Grafiken stehen bei jeder Breite unter dem Schritt, nicht in der schmalen Phasenspalte.
+- Reihenfolge an einem Schritt: 03 vor 03b, 05 vor 06.
+- Die Grafiken haben im Arbeitsplan keinen eigenen Titel. Es steht nur die Zeile „beschriftungen entwurf“ darunter.
+- Starter-Seite: Die Grafik steht ohne Trennlinie über dem ersten Abschnitt, weil unter der Überschrift keine Linie stehen soll.
+- Beim Roggenmischbrot zeigt Grafik 06 die zwei Phasen mit und ohne Deckel. Die letzten 10 min ohne Topf auf dem Rost stehen nur im Text.
+
+### Offen für Valentin
+
+- Saatenbrot: Soll der Formschritt wie bei den anderen Laiben lauten, damit 03 und 03b dort auch stehen?
+- 04 Vernähen: Soll das Vernähen in den Formschritt, damit die Grafik einen Platz bekommt?
+- Sollen die Grafiken an einem Schritt mit zwei Folgen (03 und 03b, 05 und 06) je eine kleine Titelzeile bekommen? Beide Folgen zählen ihre Bilder ab 1.
+- Grafik 05 endet mit „deckel drauf“, Grafik 06 beginnt mit demselben Topf mit Deckel. Passt die Dopplung?
+- Die Temperatur in Grafik 06 ist 48 px groß. Die Schriftskala der Seite kennt 40 und 56 px.
+- Länge des Arbeitsplans: so lassen oder die Grafiken einklappbar machen?
