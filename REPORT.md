@@ -2313,3 +2313,71 @@ Alles in der eigenen Kopie (`$TMPDIR/kasten-af`), Stand HEAD `0c49355` plus dies
 - „naht unten“ steht als Wort in der Zeichnung „Formen“ vom Toast, mit einer kleinen Hinweislinie. Ich habe es dort gelassen. Soll es weg, oder als Beschriftung in den Streifen?
 - Bei „Spannen“ und am Ende von „Starter füttern“ ist die Beschriftung zweizeilig, der Kasten ist dort 15 px höher. Soll ich dir kürzere Wörter vorschlagen?
 - `docs/grafik-uebersicht.md` nennt noch Bilder als „zu hoch für ein Quadrat“. Mit 192 px passen jetzt alle. Die Übersicht gehört nicht zu meinen Dateien, sie müsste nachgezogen werden.
+
+## 32. Anhänger am Starter, Überschriften im Mehl-Teil
+
+Stand 2026-12-20, Zweig `design/ideen`, nichts gepusht. Zwei Punkte aus deinen Antworten auf den letzten Bericht.
+
+### 1. Anhänger auf der Starterseite
+
+Du hast geschrieben: „Die Position muss nochmal angepasst werden. Mir gefällt nicht, dass rechts so viel Platz ist.“
+
+Was jetzt anders ist, bei 1280 und 1512 (ab 1260 px Breite):
+
+- Der Kopf ist eine Zeile: Überschrift, Anhänger, Untertitel.
+- Der Anhänger hängt direkt hinter „Starter“. Der Nagel sitzt 39 px hinter dem letzten Buchstaben, vorher 91 px (1512) und 118 px (1280). Näher geht es nicht, sonst liegt die geneigte Karte auf dem R.
+- Der Untertitel steht rechts vom Anhänger, auf Höhe der Großbuchstaben der Überschrift. Er ist so breit wie vorher und hat weiter vier Zeilen.
+- Rechts im Kopf bleiben 227 px frei (1512) und 173 px (1280). Vorher waren es rechts vom Anhänger 602 px und 522 px.
+- Der Kopf ist rund 50 px (1512) und 40 px (1280) niedriger. Das Glas rückt entsprechend nach oben und steht bei 1280 × 800 mit 56 px Luft im ersten Bildschirm (vorher 16 px).
+
+Warum so: Unter der Überschrift, wie bei Focaccia und Ciabatta, wäre der Kopf rund 90 px höher geworden, und das Glas hätte bei 1280 × 800 nicht mehr in den ersten Bildschirm gepasst. Neben der Überschrift war der Untertitel im Weg. Deshalb steht er jetzt rechts vom Anhänger und füllt den Platz, der leer war.
+
+Unverändert:
+
+- Die Zeichnung im Anhänger (das Glas aus Grafik 07), Größe, Neigung und Schwingen.
+- Unter 1260 px Breite (also 1024 und Handy): Überschrift, darunter der Untertitel, der Anhänger hängt in der Seitenspalte unter dem Foto.
+- Die Rezeptseiten. Die neue Regel gilt nur für einen Kopf ohne Foto, das ist allein die Starterseite.
+
+Messung: Der Anhänger verdeckt nichts, weder Überschrift noch Untertitel, Glas oder Text. Geprüft bei 1512, 1280 und 390, mit und ohne Bewegung, dazu in elf weiteren Fenstergrößen von 1024 × 768 bis 2560 × 1300.
+
+### 2. Überschriften in „Alles zum Mehl“
+
+Geänderte sichtbare Texte, alt → neu:
+
+- Teil 2: „Welches Mehl ergibt welches Brot?“ → „Anderes Mehl, anderes Brot“
+- Teil 3: „Was kann ich mit meinem Mehl backen?“ → „Was kann ich heute backen?“
+
+Dazu:
+
+- Beide Überschriften stehen bei 1512 und 1280 in einer Zeile. Teil 3 brach dort vorher in zwei Zeilen um. Am Handy sind es zwei Zeilen statt drei.
+- Die Überschrift von Teil 3 gilt nicht mehr als Entwurf (in `docs/TEXTE.md` jetzt „fertig“, vorher „Entwurf“ mit dem Zusatz „Arbeitstitel“). Die drei Halbsätze unter den Überschriften bleiben Entwürfe und tragen weiter die Marke „entwurf“.
+- Die Sprungziele `#mehl-uebersicht` und `#mehl-vorrat` sind gleich geblieben, alle Links funktionieren weiter.
+- Im Menü und in anderen Sprungtexten kamen die alten Überschriften nicht vor.
+
+Nicht geändert, aber es zitiert die alte Überschrift von Teil 2 sinngemäß:
+
+- Die Handschrift-Notiz auf den Rezeptseiten unter der Variantenbeschreibung: „welches mehl was ergibt? hier lang“ (`src/lib/overviewNote.ts`). Sie ist dein Text und führt weiter zu Teil 2. Sie passt inhaltlich noch, klingt aber nicht mehr wie die Überschrift, zu der sie führt.
+
+### Bilder
+
+In `.shots/anhaenger-ah/`, jeweils `-vorher` und `-nachher`:
+
+- `starter-kopf-1512`, `starter-kopf-1280`, `starter-kopf-1024`, `starter-kopf-390`: der Kopf der Starterseite. 1024 und 390 sind vorher und nachher gleich.
+- `mehl-blatt-zu-1512`, `mehl-blatt-zu-1280`, `mehl-blatt-zu-390`: das Mehl-Blatt zugeklappt.
+
+### Prüfungen
+
+Alles in der eigenen Kopie (`$TMPDIR/anhaenger-ah`), Stand HEAD `355d930` plus diese Änderungen.
+
+- `npm run build`: läuft durch, 150 PDFs, keine Warnung.
+- `npm run check`: 0 Fehler, 0 Warnungen, 0 Hinweise.
+- `npx prettier --check .`: sauber.
+- `npm run test:content`: die vier erwarteten Negativtests bestehen.
+- Playwright, ganze Suite: 3944 bestanden, 1203 übersprungen, 1 fehlgeschlagen. Der eine war die Baseline des ersten Bildschirms der Starterseite bei 1512 (`tests/regression.spec.ts`), also genau die Änderung. Nach Blick auf das Unterschiedsbild erneuert: `starter-laptop-darwin.png`. Danach bestehen `regression`, `objektkarte` und `starter` ganz (137 bestanden). Die Handy-Baseline ist unverändert.
+- Angepasst: `tests/objektkarte.spec.ts` (Nagel höchstens 48 px hinter der Überschrift statt 130 px; neu: der Untertitel steht rechts vom Anhänger in der Zeile der Überschrift), `tests/home.spec.ts`, `tests/round5.spec.ts` (neue Überschriften), `tests/round9.spec.ts` und `tests/review.spec.ts` (nur Testnamen). `tests/starter.spec.ts` und `tests/faq-accordion.spec.ts` brauchten keine Änderung.
+- `docs/TEXTE.md` neu erzeugt: 420 fertig, 1050 Entwurf, 13 TODO.
+
+### Frage an dich
+
+- Starterseite: Passt die Reihenfolge Überschrift, Anhänger, Untertitel? Der Untertitel steht damit nicht mehr direkt unter der Überschrift.
+- Soll die Notiz „welches mehl was ergibt? hier lang“ an die neue Überschrift angepasst werden? Wenn ja, brauche ich deinen Wortlaut.
