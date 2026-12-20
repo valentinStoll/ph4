@@ -19,7 +19,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Files |
 |---|---|---|
-| Starter AI (Fable) | starter head: subtitle under the heading, tag further right, a fitting element at the far right | src/pages/starter.astro (head only), PageHero.astro (end rules), src/lib/objectTagPlacements.ts, new head component if needed, tests objektkarte/starter/regression starter baselines |
+(none)
 
 ## Anfragen
 
@@ -29,6 +29,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Commits |
 |---|---|---|
+| Starter AI | starter head: subtitle under the heading, tag on the line, rise curve at the right, REPORT section 33 | 59ea586, decedf8 |
 | Grafik AG | five small drawings in the style, caption proposals, REPORT section 31 | 2c10ac6, 7bdb57a |
 | Anhänger AH | starter tag next to the heading, flour headings parts 2 and 3, REPORT section 32 | 8417472, 4235163, 629068e |
 | Kasten AF | square light picture, dark caption strip, arrows below, REPORT section 30 | 04bb2db |

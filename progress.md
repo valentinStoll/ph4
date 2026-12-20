@@ -43,6 +43,15 @@ Valentin's answers, short form; the full text is in the agent briefs:
     - Decision: the pot body (without the lid knob) is 11 cm in every drawing, matching Valentin's measure and the equipment label.
 - **Afterwards:** a report with screenshots at 1512 and 390.
 
+Results (2026-12-21):
+- AG, 2c10ac6 and 7bdb57a: five small drawings in the style; caption proposals in REPORT section 31.
+- AH, 8417472, 4235163 and 629068e: flour headings "Anderes Mehl, anderes Brot" and "Was kann ich heute backen?"; REPORT section 32.
+- AI, 59ea586 and decedf8: starter head with the subtitle under the heading, the tag further right, and a rise curve drawing at the far right (a proposal); REPORT section 33.
+- Gates:
+  - Combined state of AG and AH: 3945 passed and 0 failed.
+  - Final state after AI, run by AI on exactly that HEAD: 3951 passed and 0 failed; build 150 PDFs, check 0/0/0, prettier clean.
+- Build copies still to delete (Valentin runs the command at the end of the round): $TMPDIR/grafik-ag, anhaenger-ah, starter-ai, orch-gate.
+
 Starter head feedback (Valentin, 2026-12-21, verbatim):
 > Feedback Starterseite: passt noch nicht. Der Text (Untertitel) kommt wieder unter die Überschrift, dafür hängt der Anhänger weiter rechts. Was ganz rechts hinkommt, müssen wir noch schauen. Schlag eine stilvolle und sinnvolle Variante vor und setz sie direkt um, morgen korrigieren wir gegebenenfalls. Das vor der Ästhetik-Runde erledigen.
 - Agent AI (Fable) does it before the aesthetics round.
