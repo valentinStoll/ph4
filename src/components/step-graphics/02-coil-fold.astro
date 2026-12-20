@@ -1,15 +1,17 @@
 ---
 /**
  * Work-step drawing 02 "Coil Fold" (Valentin, 2026-12-19): four frames, the
- * glass dish seen from the side. Both hands reach under the middle of the
- * dough, lift until the ends come free, lower so that one end rolls under,
- * and the dough lies coiled. Frame 3 is the step between lifting and lying.
+ * bowl of drawing 01 cut open (shared-bowl.ts; Valentin, 2026-12-20: both
+ * drawings use the same bowl). Both hands reach under the middle of the
+ * dough, lift it, lower it so that the free end rolls under, and the dough
+ * lies coiled. Frame 3 is the step between lifting and lying.
  *
- * Lifted, the dough is one band: a centre line with a changing thickness, from
- * which the outline is computed (`bandOutline`). It is thick in the middle,
- * over the hands, and thins towards both hanging ends, as slack dough does.
- * Rolled up, the band lies on itself, and its own outline draws the layers. Dough is the dot raster
- * "Teig"; the hands are thin outlines on paper.
+ * The dough is wet and slack (high hydration), but only a little of that is
+ * shown (Valentin, 2026-12-20): lifted, it stays one coherent piece, thick
+ * over the hands, and hangs down on both sides; the ends are heavy, not thin,
+ * and one of them still sticks a little to the bowl. In every frame the dough
+ * is one outline, drawn by hand through key points (`smooth`).
+ * Dough is the dot raster "Teig"; the hands are thin outlines on paper.
  *
  * Static inline SVG, no script. Frames have a fixed size (1px per unit), so
  * lines stay 1px and 2px and the raster stays on its 6px grid. Number and
@@ -21,107 +23,30 @@
  */
 import '../../styles/drawing.css';
 import DraftTag from '../DraftTag.astro';
+import { pathOf, smooth, type Point } from './03-einrollen.geometry';
+import {
+  BOWL_BASE_LINE,
+  BOWL_DOUGH_AT_REST,
+  BOWL_DROP,
+  BOWL_FRAME as FRAME,
+  BOWL_INSIDE,
+  BOWL_WALL,
+} from './shared-bowl';
+import { HAND, HAND_DETAIL, arrowHead } from './shared-hand';
 
-type Point = [number, number];
+/** The frame in the coordinates of the bowl (which stands BOWL_DROP lower). */
+const FRAME_RECT = `M${FRAME.left} ${-BOWL_DROP}H${FRAME.left + FRAME.width}V${FRAME.height - BOWL_DROP}H${FRAME.left}Z`;
 
-/** The drawing spans x 0 to 160; the frame adds 2 on each side (164 wide, as in drawing 07). */
-const FRAME = { left: -2, width: 164, height: 134 };
-const FRAME_RECT = `M${FRAME.left} 0H${FRAME.left + FRAME.width}V${FRAME.height}H${FRAME.left}Z`;
-/** Glass dish from the side, open to the top; its floor line is y = 126, the inside floor 125. */
-const DISH = 'M13 76H16V120Q16 126 22 126H138Q144 126 144 120V76H147';
-const BASE_LINE = `M${FRAME.left} 127.5H${FRAME.left + FRAME.width}`;
-
-const round = (value: number) => Math.round(value * 100) / 100;
-
-/**
- * Outline of a band of dough: a smooth centre line through `points`
- * (Catmull-Rom) with half the thickness given at each point, round ends.
- */
-function bandOutline(points: Point[], halves: number[]) {
-  const SAMPLES = 16;
-  const clamp = (index: number) => Math.min(points.length - 1, Math.max(0, index));
-  const centre: { x: number; y: number; half: number }[] = [];
-  for (let segment = 0; segment < points.length - 1; segment++) {
-    const [p0, p1, p2, p3] = [segment - 1, segment, segment + 1, segment + 2].map(
-      (index) => points[clamp(index)],
-    );
-    for (let sample = 0; sample < SAMPLES; sample++) {
-      const t = sample / SAMPLES;
-      const spline = (axis: 0 | 1) =>
-        0.5 *
-        (2 * p1[axis] +
-          (p2[axis] - p0[axis]) * t +
-          (2 * p0[axis] - 5 * p1[axis] + 4 * p2[axis] - p3[axis]) * t * t +
-          (3 * p1[axis] - p0[axis] - 3 * p2[axis] + p3[axis]) * t * t * t);
-      centre.push({
-        x: spline(0),
-        y: spline(1),
-        half: halves[segment] + (halves[segment + 1] - halves[segment]) * t,
-      });
-    }
-  }
-  const last = points.length - 1;
-  centre.push({ x: points[last][0], y: points[last][1], half: halves[last] });
-
-  const tangentAt = (index: number) => {
-    const before = centre[Math.max(0, index - 1)];
-    const after = centre[Math.min(centre.length - 1, index + 1)];
-    const length = Math.hypot(after.x - before.x, after.y - before.y) || 1;
-    return [(after.x - before.x) / length, (after.y - before.y) / length];
-  };
-  const leftSide: Point[] = [];
-  const rightSide: Point[] = [];
-  centre.forEach(({ x, y, half }, index) => {
-    const [tx, ty] = tangentAt(index);
-    leftSide.push([x + ty * half, y - tx * half]);
-    rightSide.push([x - ty * half, y + tx * half]);
-  });
-  /** Half circle around an end of the band, from one side over the tip to the other. */
-  const cap = (index: number, forward: 1 | -1) => {
-    const { x, y, half } = centre[index];
-    const [tx, ty] = tangentAt(index);
-    const capPoints: Point[] = [];
-    for (let step = 1; step < 10; step++) {
-      const angle = (step / 10) * Math.PI;
-      const across = forward * Math.cos(angle) * half;
-      const along = forward * Math.sin(angle) * half;
-      capPoints.push([x + ty * across + tx * along, y - tx * across + ty * along]);
-    }
-    return capPoints;
-  };
-  const outline = [
-    ...leftSide,
-    ...cap(centre.length - 1, 1),
-    ...rightSide.reverse(),
-    ...cap(0, -1),
-  ];
-  return `M${outline.map(([x, y]) => `${round(x)} ${round(y)}`).join('L')}Z`;
-}
-
-/**
- * A hand seen on its back, fingers down, the fingertips at 0 0 (they hook
- * under the dough); the arm leaves upwards.
- */
-const HAND =
-  'M-9 -170V-46C-9 -40 -12 -36 -12 -30V-3Q-12 1 -9 1Q-6 1 -6 -3Q-6 2 -3 2Q0 2 0 -3Q0 2 3 2Q6 2 6 -3Q6 1 9 1Q12 1 12 -3V-16C16 -12 21 -10 21 -15C21 -22 16 -30 12 -34C12 -38 9 -40 9 -46V-170';
-/** Gaps between the fingers. */
-const HAND_DETAIL = 'M-6 -3V-21M0 -3V-23M6 -3V-21';
-
-/** Small filled arrowhead with its tip at x y; direction in degrees (0 = right, 90 = down). */
-function arrowHead(x: number, y: number, direction: number) {
-  const angle = (direction * Math.PI) / 180;
-  const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
-  const [backX, backY] = [x - 7 * cos, y - 7 * sin];
-  const corner = (side: number) =>
-    `${round(backX - side * 2.5 * sin)},${round(backY + side * 2.5 * cos)}`;
-  return `${x},${y} ${corner(1)} ${corner(-1)}`;
-}
+/** A closed soft outline through key points. */
+const ring = (keys: Point[]) => pathOf(smooth(keys, true), true);
 
 interface FrameDrawing {
   /** Draft word in the caption of the frame. */
   label: string;
-  /** Outline of the dough band. */
+  /** Outline of the dough in the coordinates of the bowl; the bowl clips it. */
   dough: string;
+  /** Edge where one layer of the dough lies on another. */
+  lap?: string;
   /** Fingertips of the near hand; the far hand sits a little behind it. No hands: the result. */
   hands?: { x: number; y: number };
   arrow?: { line: string; head: string };
@@ -135,66 +60,78 @@ const FAR_HAND_OFFSET = { x: -28, y: -1 };
 const FRAMES: FrameDrawing[] = [
   {
     label: 'unter die mitte',
-    // At rest the dough is a slack mound, hand-drawn: wide foot, round top.
-    dough:
-      'M45 125C36 125 34 116 38 108C44 95 61 89.5 80 89.5C99 89.5 116 95 122 108C126 116 124 125 115 125Z',
-    hands: { x: 95, y: 123 },
+    dough: BOWL_DOUGH_AT_REST,
+    hands: { x: 95, y: 113 },
   },
   {
     label: 'anheben',
-    // Slack dough over the hands: thick in the middle, thin at the hanging ends.
-    dough: bandOutline(
-      [
-        [42, 106],
-        [42, 90],
-        [54, 73],
-        [80, 64],
-        [106, 73],
-        [117, 89],
-        [118, 103],
-      ],
-      [4.5, 6.5, 11, 15.5, 11, 6.5, 4.5],
-    ),
-    hands: { x: 94, y: 82 },
-    arrow: { line: 'M20 72V46', head: arrowHead(20, 40, -90) },
+    // One piece, thick over the hands; both ends hang, the right one still sticks a little.
+    dough: ring([
+      [60, 38],
+      [79, 34],
+      [98, 37],
+      [110, 46],
+      [115, 59],
+      [116, 74],
+      [117, 90],
+      [122, 103],
+      [129, 118],
+      [100, 118],
+      [95, 106],
+      [91, 95],
+      [84, 87],
+      [75, 86],
+      [67, 91],
+      [64, 100],
+      [60, 107],
+      [53, 108],
+      [47, 102],
+      [44, 90],
+      [44, 76],
+      [45, 62],
+      [48, 49],
+    ]),
+    hands: { x: 96, y: 72 },
+    arrow: { line: 'M30 60V36', head: arrowHead(30, 30, -90) },
   },
   {
     label: 'ablegen',
-    dough: bandOutline(
-      [
-        [74, 120.5],
-        [60, 120],
-        [48, 111],
-        [46, 95],
-        [56, 81],
-        [80, 73],
-        [104, 81],
-        [114, 96],
-        [115, 109],
-      ],
-      [4.5, 5.5, 7, 9.5, 12.5, 15.5, 11.5, 7, 4.5],
-    ),
-    hands: { x: 94, y: 91 },
-    arrow: { line: 'M26 36C26 48 24 56 21 62', head: arrowHead(18.5, 67.5, 114) },
+    // Lowered: the free left end touches down first and rolls under.
+    dough: ring([
+      [60, 57],
+      [79, 53],
+      [98, 56],
+      [111, 65],
+      [117, 78],
+      [119, 92],
+      [122, 105],
+      [124, 118],
+      [99, 118],
+      [95, 109],
+      [90, 101],
+      [82, 97],
+      [74, 98],
+      [69, 103],
+      [72, 108],
+      [78, 111],
+      [79, 115],
+      [72, 117.5],
+      [58, 116.5],
+      [49, 110],
+      [45, 99],
+      [44, 86],
+      [46, 73],
+      [51, 63],
+    ]),
+    hands: { x: 96, y: 86 },
+    arrow: { line: 'M34 36C34 50 32 60 29 68', head: arrowHead(26.5, 73.5, 114) },
   },
   {
     label: 'eingerollt',
-    // The thick middle lies on the thin end that rolled under.
-    dough: bandOutline(
-      [
-        [92, 118.5],
-        [76, 118.5],
-        [62, 117.5],
-        [52, 111],
-        [51, 100],
-        [60, 94],
-        [80, 96.5],
-        [98, 99],
-        [108, 107],
-        [109, 119],
-      ],
-      [5.5, 6.5, 7.5, 9, 11, 13, 14.5, 12, 8, 6],
-    ),
+    // Coiled, the dough stands higher and narrower than at rest, on a slack foot.
+    dough:
+      'M48 130C36 124 33 108 40 95C48 80 64 73 82 73C100 73 114 80 121 94C128 108 124 124 112 130Z',
+    lap: 'M38 101C52 93 76 92 95 97C104 99.5 108 104 104 108',
   },
 ];
 
@@ -214,6 +151,9 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
           focusable="false"
         >
           <defs>
+            <clipPath id={`sg02-inside-${frame.number}`}>
+              <path d={BOWL_INSIDE} />
+            </clipPath>
             {/* Everything in the frame that is not dough: the far hand shows only there. */}
             <clipPath id={`sg02-behind-${frame.number}`}>
               <path clip-rule="evenodd" d={`${FRAME_RECT}${frame.dough}`} />
@@ -222,32 +162,37 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
               <path d={FRAME_RECT} />
             </clipPath>
           </defs>
-          <path class="drawing__thin" d={BASE_LINE} />
-          {frame.hands && (
-            <g clip-path={`url(#sg02-behind-${frame.number})`}>
-              <g
-                transform={`translate(${frame.hands.x + FAR_HAND_OFFSET.x} ${frame.hands.y + FAR_HAND_OFFSET.y}) rotate(${ARM_TURN})`}
-              >
-                <path class="step-graphic-02__hand" stroke-linejoin="round" d={HAND} />
+          <path class="drawing__thin" d={BOWL_BASE_LINE} />
+          <g transform={`translate(0 ${BOWL_DROP})`}>
+            {frame.hands && (
+              <g clip-path={`url(#sg02-behind-${frame.number})`}>
+                <g
+                  transform={`translate(${frame.hands.x + FAR_HAND_OFFSET.x} ${frame.hands.y + FAR_HAND_OFFSET.y}) rotate(${ARM_TURN})`}
+                >
+                  <path class="step-graphic-02__hand" stroke-linejoin="round" d={HAND} />
+                </g>
               </g>
+            )}
+            <g clip-path={`url(#sg02-inside-${frame.number})`}>
+              <path class="drawing__dots drawing__thin" stroke-linejoin="round" d={frame.dough} />
+              {frame.lap && <path class="drawing__thin" stroke-linecap="round" d={frame.lap} />}
             </g>
-          )}
-          <path class="drawing__dots drawing__thin" stroke-linejoin="round" d={frame.dough} />
-          <path class="drawing__edge" d={DISH} />
-          {frame.arrow && (
-            <>
-              <path class="drawing__thin" d={frame.arrow.line} />
-              <polygon class="step-graphic-02__arrowhead" points={frame.arrow.head} />
-            </>
-          )}
-          {frame.hands && (
-            <g clip-path={`url(#sg02-frame-${frame.number})`}>
-              <g transform={`translate(${frame.hands.x} ${frame.hands.y}) rotate(${ARM_TURN})`}>
-                <path class="step-graphic-02__hand" stroke-linejoin="round" d={HAND} />
-                <path class="drawing__thin" d={HAND_DETAIL} />
+            <path class="step-graphic-02__section" d={BOWL_WALL} />
+            {frame.arrow && (
+              <>
+                <path class="drawing__thin" d={frame.arrow.line} />
+                <polygon class="step-graphic-02__arrowhead" points={frame.arrow.head} />
+              </>
+            )}
+            {frame.hands && (
+              <g clip-path={`url(#sg02-frame-${frame.number})`}>
+                <g transform={`translate(${frame.hands.x} ${frame.hands.y}) rotate(${ARM_TURN})`}>
+                  <path class="step-graphic-02__hand" stroke-linejoin="round" d={HAND} />
+                  <path class="drawing__thin" d={HAND_DETAIL} />
+                </g>
               </g>
-            </g>
-          )}
+            )}
+          </g>
         </svg>
         <p class="drawing-note step-graphic-02__caption">
           <span class="step-graphic-02__number">{frame.number}</span>
@@ -322,6 +267,8 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
     }
   }
 
+  /* Thin wall in section: drawn black. */
+  .step-graphic-02__section,
   .step-graphic-02__arrowhead {
     fill: var(--ink);
     stroke: none;
