@@ -1,7 +1,7 @@
 ---
 /**
  * The breads of "Was kann ich mit meinem Mehl backen?": every bread as its
- * drawing (bread-drawing.astro; no photos, no line under them), with its
+ * drawing (BreadDrawing.astro; no photos, no line under them), with its
  * recipe code, its name and the names of its variants.
  *
  * The photo at the name (Valentin, 2026-12-20: "Liste 1 (Foto erscheint am
@@ -11,9 +11,9 @@
  * bleibt."): every name is the link to the recipe with that variant. With a
  * mouse, hovering a name (or reaching it with the keyboard) shows, framed at
  * the name, the photo the recipe page shows for that variant
- * (variant-photo.ts), or the "foto folgt" area. On a touch device an eye at
+ * (src/lib/variantPhotos.ts), or the "foto folgt" area. On a touch device an eye at
  * the name opens the same over the page, with the X in the corner
- * (photo-overlay.ts). The name of a bread with several variants leads to the
+ * (src/lib/breadPhotoOverlay.ts). The name of a bread with several variants leads to the
  * recipe as it opens, so it shows the photo of the preselected variant.
  *
  * How the list is written and shown (Valentin, 2026-12-20: "Liste: A."): the
@@ -23,7 +23,7 @@
  * missing.
  *
  * States (`data-state` on a name and on the bread, set by the host's script,
- * finder.astro): works or missing. A variant says it with its square and its
+ * FlourFinder.astro): works or missing. A variant says it with its square and its
  * tone, never with colour alone. A bread that cannot be baked (Valentin:
  * "Die Brot-Grafik wird trotzdem ganz normal gezeigt, nur ausgegraut. Ein
  * Laib mit mehreren Varianten wird nur ausgegraut, wenn keine seiner
@@ -39,14 +39,14 @@
  * "Schließen" and the alternative text of the photo ("Foto: …").
  */
 import { Picture, getImage } from 'astro:assets';
-import BreadDrawing from './bread-drawing.astro';
-import { BREAD_KINDS } from './bread-drawings';
-import { variantLoafPhoto, type VariantPhoto } from './variant-photo';
-import PhotoPlaceholder from '../../PhotoPlaceholder.astro';
-import { pantryGroups, type PantryRow } from '../../../lib/flourPantryRows';
-import { getDefaultVariant } from '../../../lib/recipes';
-import { withBase } from '../../../lib/url';
-import type { RecipeEntry, RecipeVariant } from '../../../lib/recipes';
+import BreadDrawing from './BreadDrawing.astro';
+import { BREAD_KINDS } from '../../lib/breadDrawings';
+import { variantLoafPhoto, type VariantPhoto } from '../../lib/variantPhotos';
+import PhotoPlaceholder from '../PhotoPlaceholder.astro';
+import { flourFinderRows } from '../../lib/flourFinderRows';
+import { getDefaultVariant } from '../../lib/recipes';
+import { withBase } from '../../lib/url';
+import type { RecipeEntry, RecipeVariant } from '../../lib/recipes';
 
 interface Props {
   recipes: RecipeEntry[];
@@ -93,16 +93,13 @@ async function namePhoto(entry: RecipeEntry, variant: RecipeVariant): Promise<Na
 
 const breads = await Promise.all(
   recipes.map(async (entry) => {
-    // One group per bread: its variants in the order of the overview.
-    const rows = pantryGroups([entry])[0].rows;
-    const variantOf = (row: PantryRow) =>
-      entry.data.variants.find((variant) => row.id === `${entry.id}-${variant.id}`)!;
+    // Its variants in the order of the overview.
     const title = entry.data.overviewTitle ?? entry.data.title;
     const names = await Promise.all(
-      rows.map(async (row) => ({
+      flourFinderRows(entry).map(async (row) => ({
         row,
-        name: row.name,
-        photo: await namePhoto(entry, variantOf(row)),
+        name: row.variant.label,
+        photo: await namePhoto(entry, row.variant),
       })),
     );
     return {
@@ -158,7 +155,7 @@ const breads = await Promise.all(
           aria-expanded="false"
           hidden
           data-photo-eye
-          data-bread={name}
+          data-photo-name={name}
           data-photo-src={photo.overlay?.src}
           data-photo-width={photo.overlay?.width}
           data-photo-height={photo.overlay?.height}
@@ -252,8 +249,8 @@ const breads = await Promise.all(
 </div>
 
 <script>
-  import { onEachPageLoad } from '../../../lib/pageInit';
-  import { initPhotoOverlay } from './photo-overlay';
+  import { onEachPageLoad } from '../../lib/pageInit';
+  import { initPhotoOverlay } from '../../lib/breadPhotoOverlay';
 
   onEachPageLoad('[data-bread-list]', initPhotoOverlay);
 </script>

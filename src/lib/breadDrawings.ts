@@ -1,6 +1,6 @@
 /**
  * The bread drawings of "Was kann ich mit meinem Mehl backen?": Valentin's
- * choice, set a "Ansicht" (proposals/breads-drawings.ts), with his
+ * choice, set a "Ansicht" of the first-round proposals, with his
  * adjustments of 2026-12-20:
  *
  *   "Weizen, Vollkorn und Roggenmisch: Die zwei Linien unten am Brot stören
@@ -50,7 +50,7 @@ import {
   splitCubic,
   type Cubic,
   type Point,
-} from './drawing-geometry';
+} from './drawingGeometry';
 
 export type BreadKind =
   'weizen' | 'vollkorn' | 'roggen' | 'saaten' | 'toast' | 'focaccia' | 'ciabatta' | 'baguette';

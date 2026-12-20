@@ -1,7 +1,6 @@
 /**
- * Plain geometry for the drawings of the flour finder (bread drawings, old
- * sets in proposals/breads-drawings.ts and the chosen set in
- * parts/bread-drawings.ts): cubic curves, a closed outline with its polygon,
+ * Plain geometry for the bread drawings of the flour finder
+ * (src/lib/breadDrawings.ts): cubic curves, a closed outline with its polygon,
  * a seeded generator and a scatter of blobs inside a polygon. Everything is
  * computed at build time and deterministic.
  */

@@ -1,5 +1,5 @@
 /**
- * The eye buttons of the bread list (bread-list.astro): on touch devices an
+ * The eye buttons of the bread list (src/components/flour-finder/BreadList.astro): on touch devices an
  * eye opens the photo of that bread (of that variant) in a native modal
  * `<dialog>` over the page, with the X in the corner; a bread without a
  * photo shows the "foto folgt" area there, as everywhere on the site. The
@@ -8,7 +8,7 @@
  * page and Esc; this adds the photo swap, closing by the X and by a tap
  * outside the frame, the scroll lock and the focus return to the eye.
  */
-import type { PageInitCleanup } from '../../../lib/pageInit';
+import type { PageInitCleanup } from './pageInit';
 
 const SCROLL_LOCK_CLASS = 'bread-photo-open';
 
@@ -27,9 +27,9 @@ export function initPhotoOverlay(root: HTMLElement): PageInitCleanup | void {
 
   const open = (button: HTMLButtonElement) => {
     opener = button;
-    const { photoSrc, photoWidth, photoHeight, photoPending, bread } = button.dataset;
+    const { photoSrc, photoWidth, photoHeight, photoPending, photoName } = button.dataset;
     // TODO(valentin): "Foto: …" is a draft (screen readers only).
-    const label = `Foto: ${bread ?? ''}`;
+    const label = `Foto: ${photoName ?? ''}`;
     dialog.setAttribute('aria-label', label);
     image.hidden = !photoSrc;
     placeholder.hidden = Boolean(photoSrc);

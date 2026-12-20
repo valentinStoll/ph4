@@ -233,236 +233,213 @@ test('no horizontal overflow', async ({ page }) => {
   expect(overflow).toBe(0);
 });
 
-// "Was kann ich mit meinem Mehl backen?" (Einbau part 2, point E): its own
-// fold under the overview; replaces the flour matrix of ideas round I-06.
+// "Was kann ich mit meinem Mehl backen?": version 05 of the check page, built
+// in on Valentin's word of 2026-12-20 (FlourFinder.astro, replaces the flour
+// bars of FlourPantry). Its own fold under the overview, section #mehl-vorrat.
 test.describe('what can I bake with my flour', () => {
   const SECTION = '#mehl-vorrat';
   const AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
   const isPhone = (projectName: string) => projectName.startsWith('mobile');
 
+  /** Opens the section; returns the JS errors of the page, collected from before the load. */
   const openSection = async (page: Page) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(String(error)));
     await page.goto(PAGE);
     await page.evaluate(() => document.fonts.ready);
     await page.locator(`${SECTION} summary`).click();
-    await expect(page.locator(`${SECTION} [data-pantry-row]`).first()).toBeVisible();
+    await expect(page.locator(`${SECTION} [data-bread]`).first()).toBeVisible();
+    return errors;
   };
 
-  /** Name → state, status text and what the bar says, per variant row. */
-  const rows = (page: Page) =>
-    page.locator(`${SECTION} [data-pantry-row]`).evaluateAll((all) =>
-      all.map((row) => ({
-        name: row.querySelector('[data-pantry-link]')!.textContent!.trim(),
-        href: row.querySelector('[data-pantry-link]')!.getAttribute('href'),
-        state: (row as HTMLElement).dataset.state,
-        status: row.querySelector('[data-pantry-status]')!.textContent!.trim(),
-        spoken: row.querySelector('.visually-hidden')!.textContent!.trim(),
-        marks: [...row.querySelectorAll('[data-mark]')].map((mark) =>
-          mark.textContent!.replace(/\s+/g, ' ').trim(),
-        ),
+  /** Per bread: code, title, state and its variants (name, link, state, hidden status). */
+  const breads = (page: Page) =>
+    page.locator(`${SECTION} [data-bread]`).evaluateAll((all) =>
+      all.map((bread) => ({
+        code: bread.querySelector('.bread__code')!.textContent!.trim(),
+        title: bread.querySelector('.bread__title a')!.textContent!.trim(),
+        state: (bread as HTMLElement).dataset.state,
+        variants: [...bread.querySelectorAll<HTMLElement>('.bread__variant')].map((variant) => ({
+          name: variant.querySelector('a')!.textContent!.replace(/\s+/g, ' ').trim(),
+          state: variant.dataset.state,
+          status: variant.querySelector('[data-status]')!.textContent!.trim(),
+        })),
       })),
     );
 
-  test('every variant with its mix from the recipes, grouped by bread, names lead to the variant', async ({
+  const variant = (page: Page, name: string) =>
+    page
+      .locator(`${SECTION} .bread__variant`)
+      .filter({ has: page.getByRole('link', { name, exact: true }) });
+
+  test('every bread as its drawing, list A, every name leads to the recipe variant', async ({
     page,
   }) => {
-    await openSection(page);
+    const errors = await openSection(page);
     await expect(page.locator(`${SECTION} summary h2`)).toHaveText(
       'Was kann ich mit meinem Mehl backen?',
     );
     await expect(page.locator(`${SECTION} summary .draft-tag`)).toHaveText('entwurf');
-    // The matrix is gone.
-    await expect(page.locator('.flour-matrix, [data-flour-matrix]')).toHaveCount(0);
+    // The flour bars of FlourPantry are gone.
+    await expect(page.locator('[data-flour-pantry], [data-pantry-row]')).toHaveCount(0);
 
-    await expect(page.locator(`${SECTION} [data-pantry-card] .menu-card__title`)).toHaveText([
-      'Weizenbrot',
-      'Vollkornbrot',
-      'Roggenmischbrot',
-      'Toast',
-      'Saatenbrot, Focaccia, Ciabatta',
+    // Every bread with its drawing; the unpublished baguette has none.
+    const all = page.locator(`${SECTION} [data-bread]`);
+    await expect(all.locator('.bread__code')).toHaveText([
+      'BR-01',
+      'BR-02',
+      'BR-03',
+      'BR-04',
+      'BR-05',
+      'BR-06',
+      'BR-07',
     ]);
-    const all = await rows(page);
-    // The unpublished baguette has no row.
-    expect(all.map((row) => [row.name, row.href!.replace(PAGE, '/'), row.spoken])).toEqual([
-      [
-        'Pain de Campagne',
-        '/rezepte/br-01-weizenbrot/?variante=malzig',
-        'Mehlmischung: 100 % T55/T65/550 S-Fit',
-      ],
-      [
-        'Weißbrot',
-        '/rezepte/br-01-weizenbrot/?variante=mild',
-        'Mehlmischung: 100 % T55/T65/550 S-Fit',
-      ],
-      // The default variant: no `?variante=` (P-08).
-      ['Landbrot', '/rezepte/br-01-weizenbrot/', 'Mehlmischung: 50 % T55/T65/550 S-Fit, 50 % 1050'],
-      [
-        'Hell mit Weizen',
-        '/rezepte/br-02-vollkornbrot/?variante=mild-weizen',
-        'Mehlmischung: 50 % T55/T65/550 S-Fit, 50 % Weizenvollkorn',
-      ],
-      [
-        'Hell mit Weizen + Dinkel',
-        '/rezepte/br-02-vollkornbrot/?variante=mild-weizen-dinkel',
-        'Mehlmischung: 49 % T55/T65/550 S-Fit, 28 % Weizenvollkorn, 23 % Dinkelvollkorn',
-      ],
-      [
-        'Dunkel mit Weizen',
-        '/rezepte/br-02-vollkornbrot/?variante=herzhaft-weizen',
-        'Mehlmischung: 50 % 1050, 50 % Weizenvollkorn',
-      ],
-      [
-        'Dunkel mit Weizen + Dinkel',
-        '/rezepte/br-02-vollkornbrot/',
-        'Mehlmischung: 49 % 1050, 28 % Weizenvollkorn, 23 % Dinkelvollkorn',
-      ],
-      [
-        'Mischbrot',
-        '/rezepte/br-03-roggenmischbrot/',
-        'Mehlmischung: 80 % T55/T65/550 S-Fit, 20 % Roggenvollkorn',
-      ],
-      [
-        'Bauernbrot',
-        '/rezepte/br-03-roggenmischbrot/?variante=herzhaft',
-        'Mehlmischung: 80 % 1050, 20 % Roggenvollkorn',
-      ],
-      ['Buttertoast', '/rezepte/br-05-sauerteig-toast/', 'Mehlmischung: 100 % T55/T65/550 S-Fit'],
-      [
-        'Dinkelvollkorn',
-        '/rezepte/br-05-sauerteig-toast/?variante=dinkelvollkorn',
-        'Mehlmischung: 66 % T55/T65/550 S-Fit, 34 % Dinkelvollkorn',
-      ],
-      [
-        'Weizenvollkorn',
-        '/rezepte/br-05-sauerteig-toast/?variante=weizenvollkorn',
-        'Mehlmischung: 66 % T55/T65/550 S-Fit, 34 % Weizenvollkorn',
-      ],
-      [
-        'Saatenbrot',
-        '/rezepte/br-04-saatenbrot/',
-        'Mehlmischung: 83 % T55/T65/550 S-Fit, 17 % Weizenvollkorn',
-      ],
-      ['Focaccia', '/rezepte/br-06-focaccia/', 'Mehlmischung: 100 % T55/T65/550 S-Fit'],
-      ['Ciabatta', '/rezepte/br-07-ciabatta/', 'Mehlmischung: 100 % T55/T65/550 S-Fit'],
-    ]);
-    // The starter is no flour of the mix (Valentin, 2026-12-19): no part, no word.
-    await expect(page.locator(`${SECTION} [data-part="starter"]`)).toHaveCount(0);
-    expect(all.some((row) => /starter/i.test(row.spoken))).toBe(false);
-    for (const row of all) {
-      // Whole percent that add up to 100; the bar shows what the text says.
-      const shares = [...row.spoken.matchAll(/(\d+) %/g)].map((match) => Number(match[1]));
-      expect(shares.reduce((sum, share) => sum + share, 0)).toBe(100);
-      expect(row.marks).toEqual(shares.map((share) => `${share} %`));
-    }
+    await expect(all.locator('.bread__stage svg.bread-drawing')).toHaveCount(7);
+    await expect(all.locator('.bread__stage img, .bread__stage picture')).toHaveCount(0);
 
-    // The parts of a bar are as wide as their shares; every number fits its bar.
-    const bars = await page.locator(`${SECTION} [data-pantry-row]`).evaluateAll((all) =>
-      all.map((row) => {
-        const bar = row.querySelector('[data-pantry-bar]')!.getBoundingClientRect();
-        const parts = [...row.querySelectorAll('[data-part]')].map(
-          (part) => part.getBoundingClientRect().width / bar.width,
-        );
-        const numbers = [...row.querySelectorAll('.flour-pantry__percent')].map((number) =>
-          number.getBoundingClientRect(),
-        );
-        return {
-          parts,
-          inside: numbers.every(
-            (number) => number.left >= bar.left - 0.5 && number.right <= bar.right + 0.5,
-          ),
-          apart: numbers.every(
-            (number, index) => index === 0 || number.left >= numbers[index - 1].right + 2,
-          ),
-        };
-      }),
-    );
-    bars.forEach((bar, index) => {
-      const shares = [...all[index].spoken.matchAll(/(\d+) %/g)].map((match) => Number(match[1]));
-      bar.parts.forEach((part, at) =>
-        expect(Math.abs(part - shares[at] / 100)).toBeLessThan(0.012),
+    // Every name is a link to the recipe with that variant (the default one without `?variante=`).
+    const links = await page
+      .locator(`${SECTION} .bread__title a, ${SECTION} .bread__variant a`)
+      .evaluateAll((all) =>
+        all.map((link) => [
+          link.textContent!.replace(/\s+/g, ' ').trim(),
+          link.getAttribute('href'),
+        ]),
       );
-      expect(bar.inside).toBe(true);
-      expect(bar.apart).toBe(true);
-    });
+    expect(links.map(([name, href]) => [name, href!.replace(PAGE, '/')])).toEqual([
+      ['Weizenbrot', '/rezepte/br-01-weizenbrot/'],
+      ['Pain de Campagne', '/rezepte/br-01-weizenbrot/?variante=malzig'],
+      ['Weißbrot', '/rezepte/br-01-weizenbrot/?variante=mild'],
+      ['Landbrot', '/rezepte/br-01-weizenbrot/'],
+      ['Vollkornbrot', '/rezepte/br-02-vollkornbrot/'],
+      ['Hell mit Weizen', '/rezepte/br-02-vollkornbrot/?variante=mild-weizen'],
+      ['Hell mit Weizen + Dinkel', '/rezepte/br-02-vollkornbrot/?variante=mild-weizen-dinkel'],
+      ['Dunkel mit Weizen', '/rezepte/br-02-vollkornbrot/?variante=herzhaft-weizen'],
+      ['Dunkel mit Weizen + Dinkel', '/rezepte/br-02-vollkornbrot/'],
+      ['Roggenmischbrot', '/rezepte/br-03-roggenmischbrot/'],
+      ['Mischbrot', '/rezepte/br-03-roggenmischbrot/'],
+      ['Bauernbrot', '/rezepte/br-03-roggenmischbrot/?variante=herzhaft'],
+      ['Saatenbrot', '/rezepte/br-04-saatenbrot/'],
+      ['Toast', '/rezepte/br-05-sauerteig-toast/'],
+      ['Buttertoast', '/rezepte/br-05-sauerteig-toast/'],
+      ['Dinkelvollkorn', '/rezepte/br-05-sauerteig-toast/?variante=dinkelvollkorn'],
+      ['Weizenvollkorn', '/rezepte/br-05-sauerteig-toast/?variante=weizenvollkorn'],
+      ['Focaccia', '/rezepte/br-06-focaccia/'],
+      ['Ciabatta', '/rezepte/br-07-ciabatta/'],
+    ]);
+    // List A: a square before every variant, none at a bread with one recipe.
+    await expect(page.locator(`${SECTION} .bread__variant .bread__sign`)).toHaveCount(12);
+    await expect(page.locator(`${SECTION} .bread__single .bread__sign`)).toHaveCount(0);
 
-    await page.locator(`${SECTION} [data-pantry-link]`).nth(1).click();
+    await variant(page, 'Weißbrot').getByRole('link').click();
     await page.waitForURL((url) => url.search === '?variante=mild');
     // The parts list of that variant is the chosen one (on the phone it lies in the sheet).
     await expect(page.locator('.parts-list__table[data-variant="mild"]').first()).toHaveJSProperty(
       'hidden',
       false,
     );
+    expect(errors).toEqual([]);
   });
 
-  test('choosing flours: what works says so, the rest steps back and names what is missing', async ({
+  test('choosing bags: squares, greyed breads, hidden texts; nothing moves', async ({
     page,
   }, testInfo) => {
-    await openSection(page);
-    const root = page.locator(`${SECTION} [data-flour-pantry]`);
+    const errors = await openSection(page);
+    const root = page.locator(`${SECTION} [data-flour-finder]`);
     await expect(root).toHaveAttribute('data-enhanced', '');
-    const flours = root.getByRole('checkbox');
-    await expect(flours).toHaveCount(5);
     await expect(root.getByRole('group', { name: 'ich habe zu hause' })).toBeVisible();
-    // The light flour is ticked when the page loads (Valentin, 2026-12-19), the others are not.
+    await expect(root.getByRole('checkbox')).toHaveCount(5);
+    // The light flour is chosen when the page loads (Valentin, 2026-12-19), the others are not.
     const light = root.getByRole('checkbox', { name: 'T55/T65/550 S-Fit', exact: true });
     await expect(light).toBeChecked();
     for (const name of ['1050', 'Weizenvollkorn', 'Dinkelvollkorn', 'Roggenvollkorn'])
       await expect(root.getByRole('checkbox', { name, exact: true })).not.toBeChecked();
-    const chosen = await root.locator('[data-pantry-card]').first().boundingBox();
-    // A tap on the name unticks the box (a real label). Nothing chosen: no status, nothing stepped back.
-    await root.locator('label', { hasText: 'T55/T65/550 S-Fit' }).click();
-    await expect(light).not.toBeChecked();
-    expect((await rows(page)).every((row) => row.state === 'open' && row.status === '')).toBe(true);
-    await expect(root.locator('[data-pantry-summary]')).toHaveText('');
 
-    const before = await root.locator('[data-pantry-card]').first().boundingBox();
-    expect(before).toEqual(chosen);
-    await root.locator('label', { hasText: 'T55/T65/550 S-Fit' }).click();
-    await expect(light).toBeChecked();
-    let now = await rows(page);
-    const statusOf = (name: string) => now.find((row) => row.name === name)!;
-    expect(statusOf('Weißbrot')).toMatchObject({ state: 'works', status: 'kann ich backen' });
-    expect(statusOf('Landbrot')).toMatchObject({ state: 'missing', status: 'fehlt: 1050' });
-    expect(statusOf('Dunkel mit Weizen + Dinkel').status).toBe(
+    // Layout shifts from here on (the fold is open), and every box before a choice.
+    await page.evaluate(() => {
+      const shifts: number[] = [];
+      (window as unknown as { shifts: number[] }).shifts = shifts;
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries())
+          shifts.push((entry as unknown as { value: number }).value);
+      }).observe({ type: 'layout-shift' });
+    });
+    const boxes = () =>
+      root.locator('[data-bread], [data-needs], .bread__stage, .finder__shelf').evaluateAll((all) =>
+        all.map((element) => {
+          // Page coordinates: a click may scroll the page.
+          const { left, top, width, height } = element.getBoundingClientRect();
+          return [left + window.scrollX, top + window.scrollY, width, height];
+        }),
+      );
+    const before = await boxes();
+
+    let now = await breads(page);
+    const bread = (code: string) => now.find((entry) => entry.code === code)!;
+    const name = (code: string, label: string) =>
+      bread(code).variants.find((entry) => entry.name === label)!;
+    // A bread with variants is greyed only when none of them works.
+    expect(bread('BR-01').state).toBe('works');
+    expect(name('BR-01', 'Weißbrot')).toMatchObject({ state: 'works', status: '' });
+    expect(name('BR-01', 'Landbrot')).toMatchObject({ state: 'missing', status: 'fehlt: 1050' });
+    expect(bread('BR-02').state).toBe('missing');
+    expect(name('BR-02', 'Dunkel mit Weizen + Dinkel').status).toBe(
       'fehlt: 1050, Weizenvollkorn, Dinkelvollkorn',
     );
-    expect(statusOf('Focaccia').state).toBe('works');
-    const works = now.filter((row) => row.state === 'works').length;
-    await expect(root.locator('[role="status"]')).toHaveText(`kann ich backen: ${works} von 15`);
-    // Nothing moved: the lines had their place from the start.
-    expect(await root.locator('[data-pantry-card]').first().boundingBox()).toEqual(before);
+    expect(bread('BR-04').state).toBe('missing');
+    expect(bread('BR-06').state).toBe('works');
+    await expect(root.locator('[data-count]')).toHaveText('kann ich backen: 5 von 15');
 
-    // By keyboard: the box takes the focus, the frame goes around the flour.
+    // Greyed: the same drawing, muted; the square is filled or dashed (not colour alone).
+    const drawing = (code: string) =>
+      root.locator('[data-bread]', { hasText: code }).locator('.bread__stage svg');
+    await expect(drawing('BR-02')).toHaveCSS('opacity', '0.5');
+    await expect(drawing('BR-01')).toHaveCSS('opacity', '1');
+    await expect(drawing('BR-06')).toHaveCSS('opacity', '1');
+    const square = (label: string) => variant(page, label).locator('.bread__sign-square');
+    await expect(square('Weißbrot')).toHaveCSS('stroke-dasharray', 'none');
+    await expect(square('Landbrot')).toHaveCSS('stroke-dasharray', '2.5px, 2.5px');
+
+    // Nothing chosen: every bread greyed, the focaccia (one recipe) too.
+    await root.locator('label', { hasText: 'T55/T65/550 S-Fit' }).click();
+    await expect(light).not.toBeChecked();
+    now = await breads(page);
+    expect(now.every((entry) => entry.state === 'missing')).toBe(true);
+    await expect(drawing('BR-06')).toHaveCSS('opacity', '0.5');
+    await expect(root.locator('[data-count]')).toHaveText('kann ich backen: 0 von 15');
+
+    // By keyboard: the bag takes the focus, the viewfinder corners stand around it.
     const second = root.getByRole('checkbox', { name: '1050' });
     await second.focus();
     await page.keyboard.press('Tab');
     await page.keyboard.press('Shift+Tab');
+    await expect(second).toBeFocused();
+    expect(
+      await second.evaluate(
+        (input) => getComputedStyle(input.closest('label')!, '::after').content,
+      ),
+    ).not.toBe('none');
     await page.keyboard.press('Space');
     await expect(second).toBeChecked();
-    if (!isPhone(testInfo.project.name)) {
-      const outline = await second.evaluate(
-        (input) => getComputedStyle(input.closest('label')!).outlineStyle,
-      );
-      expect(outline).toBe('solid');
-    }
-    now = await rows(page);
-    expect(statusOf('Landbrot')).toMatchObject({ state: 'works', status: 'kann ich backen' });
+    await root.locator('label', { hasText: 'Weizenvollkorn' }).click();
+    now = await breads(page);
+    expect(name('BR-02', 'Dunkel mit Weizen').state).toBe('works');
+    expect(bread('BR-02').state).toBe('works');
+    await expect(drawing('BR-02')).toHaveCSS('opacity', '1');
 
-    // Not colour alone: text says it, and the texts of a row that stepped back stay AA.
+    // CLS 0: no layout shift, every bread, name and bag where it was.
+    expect(await boxes()).toEqual(before);
+    expect(
+      await page.evaluate(() =>
+        (window as unknown as { shifts: number[] }).shifts.reduce((sum, value) => sum + value, 0),
+      ),
+    ).toBe(0);
+
+    // The muted texts stay AA.
     const results = await new AxeBuilder({ page }).include(SECTION).withTags(AA_TAGS).analyze();
     expect(results.violations).toEqual([]);
-    const muted = root.locator('[data-state="missing"]').first();
-    await expect(muted.locator('[data-pantry-bar]')).toHaveCSS('opacity', '0.3');
-    await expect(muted.locator('[data-pantry-link]')).toHaveCSS('opacity', '1');
-    await expect(muted.locator('[data-pantry-link]')).toHaveCSS('color', 'rgb(74, 72, 69)');
-
-    // Unticking everything brings the calm list back.
-    await root.locator('label', { hasText: 'T55/T65/550 S-Fit' }).click();
-    await second.uncheck();
-    expect((await rows(page)).every((row) => row.state === 'open' && row.status === '')).toBe(true);
-
-    // Tap targets on the phone.
     if (isPhone(testInfo.project.name)) {
-      for (const label of await root.locator('label').all())
+      for (const label of await root.locator('label.bag').all())
         expect((await label.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     }
     expect(
@@ -470,64 +447,117 @@ test.describe('what can I bake with my flour', () => {
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       ),
     ).toBe(0);
+    expect(errors).toEqual([]);
   });
 
-  test('the flours are the key of the bars: each fill differs, in the language of the schedule', async ({
+  test('desktop: the photo the recipe shows appears at the name, on hover and on focus', async ({
     page,
-  }) => {
-    await openSection(page);
-    const fills = await page.locator(`${SECTION} .flour-pantry__swatch`).evaluateAll((all) =>
-      all.map((swatch) => {
-        const style = getComputedStyle(swatch);
-        return `${style.backgroundImage} ${style.backgroundColor}`;
-      }),
+  }, testInfo) => {
+    test.skip(isPhone(testInfo.project.name), 'hover photo: fine pointer only');
+    const errors = await openSection(page);
+    // A variant with its own photo: the one its recipe page shows.
+    const white = variant(page, 'Weißbrot');
+    await white.getByRole('link').hover();
+    const popup = white.locator('.bread__popup');
+    await expect(popup).toHaveCSS('opacity', '1');
+    await expect(popup.locator('img')).toHaveAttribute('src', /weissbrot-4zu3/);
+    // A variant without one: "foto folgt", as everywhere on the site.
+    const campagne = variant(page, 'Pain de Campagne');
+    await campagne.getByRole('link').hover();
+    await expect(campagne.locator('.bread__popup')).toHaveCSS('opacity', '1');
+    await expect(campagne.locator('.bread__popup')).toContainText('foto folgt');
+    await expect(campagne.locator('.bread__popup img')).toHaveCount(0);
+    // Every variant has its own photo: the toast's Dinkelvollkorn shows the Dinkel toast.
+    await expect(variant(page, 'Dinkelvollkorn').locator('.bread__popup img')).toHaveAttribute(
+      'src',
+      /dinkeltoast-4zu3/,
     );
-    // Five flours, no starter (Valentin, 2026-12-19).
-    expect(fills).toHaveLength(5);
-    expect(new Set(fills).size).toBe(5);
-    expect(fills[1]).toContain('dither-light.png');
-    expect(fills[2]).toContain('dither-mid.png');
-    // A part of a bar carries the fill of its flour in the key.
-    const sameFill = await page
-      .locator(`${SECTION} [data-pantry-row]`)
-      .first()
-      .evaluate((row) => {
-        const fillOf = (element: Element) => getComputedStyle(element).backgroundImage;
-        const key = document.querySelector('#mehl-vorrat .flour-pantry__swatch.flour-fill--hell')!;
-        return fillOf(row.querySelector('[data-part="hell"]')!) === fillOf(key);
-      });
-    expect(sameFill).toBe(true);
-    await expect(page.locator(`${SECTION} .flour-pantry__flours`)).not.toContainText(/starter/i);
+    await expect(page.locator(`${SECTION} .bread__eye`).first()).toBeHidden();
+
+    // By keyboard: the name shows its photo and the focus corners.
+    await page.mouse.move(0, 0);
+    const landLink = variant(page, 'Landbrot').getByRole('link');
+    await landLink.focus();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Shift+Tab');
+    await expect(landLink).toBeFocused();
+    await expect(variant(page, 'Landbrot').locator('.bread__popup')).toHaveCSS('opacity', '1');
+    await expect(variant(page, 'Landbrot').locator('.bread__popup img')).toHaveAttribute(
+      'src',
+      /weizenbrot\./,
+    );
+    expect(await landLink.evaluate((link) => getComputedStyle(link, '::after').content)).not.toBe(
+      'none',
+    );
+    expect(errors).toEqual([]);
+  });
+
+  test('phone: the eye opens the photo over the page, the X closes it', async ({
+    page,
+  }, testInfo) => {
+    test.skip(!isPhone(testInfo.project.name), 'eye: touch only');
+    const errors = await openSection(page);
+    const dialog = page.locator(`${SECTION} [data-photo-overlay]`);
+    const eye = variant(page, 'Weißbrot').locator('.bread__eye');
+    await expect(eye).toBeVisible();
+    const box = (await eye.boundingBox())!;
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    await eye.click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute('aria-label', 'Foto: Weizenbrot, Weißbrot');
+    await expect(dialog.locator('[data-photo-overlay-img]')).toBeVisible();
+    await expect(dialog.locator('[data-photo-overlay-img]')).toHaveAttribute(
+      'src',
+      /weissbrot-4zu3/,
+    );
+    await dialog.getByRole('button', { name: 'Schließen' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(eye).toBeFocused();
+
+    // Without a photo: "foto folgt"; a bread with one recipe has its eye at the title.
+    await variant(page, 'Pain de Campagne').locator('.bread__eye').click();
+    await expect(dialog.locator('[data-photo-overlay-img]')).toBeHidden();
+    await expect(dialog.locator('[data-photo-overlay-placeholder]')).toContainText('foto folgt');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(
+      page.locator(`${SECTION} [data-bread]`, { hasText: 'BR-06' }).locator('.bread__eye'),
+    ).toBeVisible();
+    expect(errors).toEqual([]);
   });
 });
 
 test.describe('what can I bake with my flour, without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('every variant and its mix stand there; the flours are a plain key', async ({ page }) => {
+  test('every bread and name stands there as a link; the bags are a plain drawing', async ({
+    page,
+  }) => {
     await page.goto(PAGE);
     await page.locator('#mehl-vorrat summary').click();
-    const root = page.locator('#mehl-vorrat [data-flour-pantry]');
-    await expect(root.locator('[data-pantry-row]')).toHaveCount(15);
-    for (const row of await root.locator('[data-pantry-row]').all()) {
-      await expect(row.locator('[data-pantry-link]')).toBeVisible();
-      await expect(row.locator('[data-pantry-bar]')).toBeVisible();
-    }
-    // No box to tick and no "ich habe zu hause" where nothing answers.
-    await expect(root.locator('input:visible')).toHaveCount(0);
+    const root = page.locator('#mehl-vorrat [data-flour-finder]');
+    await expect(root.locator('[data-bread]')).toHaveCount(7);
+    await expect(root.locator('[data-needs] a')).toHaveCount(15);
+    for (const link of await root.locator('[data-needs] a').all()) await expect(link).toBeVisible();
+    // Nothing to choose and no "ich habe zu hause" where nothing answers; no dead eye.
+    await expect(root.locator('input:enabled')).toHaveCount(0);
     await expect(root.locator('legend')).toBeHidden();
-    await expect(root.locator('.flour-pantry__flour-name')).toHaveText([
+    await expect(root.locator('.bread__eye:visible')).toHaveCount(0);
+    // The labels carry soft breaks (zero-width space, soft hyphen) for the narrow field.
+    const labels = await root
+      .locator('.bag__name')
+      .evaluateAll((all) => all.map((label) => label.textContent!.replace(/[\u200b\u00ad]/g, '')));
+    expect(labels).toEqual([
       'T55/T65/550 S-Fit',
       '1050',
       'Weizenvollkorn',
       'Dinkelvollkorn',
       'Roggenvollkorn',
     ]);
-    // The preselection needs the script: without it no flour looks chosen and no row steps back.
-    await expect(root.locator('.flour-pantry__flour').first()).toHaveCSS(
-      'background-color',
-      'rgba(0, 0, 0, 0)',
-    );
-    await expect(root.locator('[data-pantry-bar]').nth(2)).toHaveCSS('opacity', '1');
+    // No state without the script: no bread greyed, no bag chosen.
+    await expect(root.locator('[data-state]')).toHaveCount(0);
+    for (const drawing of await root.locator('.bread__stage svg').all())
+      await expect(drawing).toHaveCSS('opacity', '1');
   });
 });

@@ -3,7 +3,7 @@
  * Valentin's point E, 2026-12-19; replaces the flour matrix of ideas round
  * I-06): the flours one can have at home and the ingredient names that
  * belong to each. The mix of a variant is computed from them in
- * src/lib/flourPantryRows.ts (`doughFlourMix`): shares of the dough's own
+ * src/lib/flourFinderRows.ts (`doughFlourMix`): shares of the dough's own
  * flour, without the starter (Valentin, 2026-12-19).
  *
  * The flours one can have at home are counted by kind, not by mill; the

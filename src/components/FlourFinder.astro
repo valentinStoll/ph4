@@ -1,13 +1,23 @@
 ---
 /**
- * "Was kann ich mit meinem Mehl backen?": the shelf with the five flours to
- * have at home (flour-bag.astro) and below it the breads (bread-list.astro).
- * Choosing bags marks which variants work: the script sets `data-state`
- * (`works` / `missing`) on every name and on every bread (a bread works
- * when one of its variants does) and the text for screen readers.
+ * Home section "Was kann ich mit meinem Mehl backen?" in the sheet "Alles
+ * zum Mehl": "I have flour at home or want to buy some: what can I bake with
+ * it?" Version 05 "Tüten neu" of the check page, built in on Valentin's word
+ * of 2026-12-20 ("Fassung 05 passt (Grauton und Toast-Ecken so lassen). Bitte
+ * jetzt auf der fertigen Seite einbauen, anstelle der bisherigen Fassung.");
+ * it replaces the flour bars of FlourPantry (point E, 2026-12-19).
+ *
+ * On top the shelf with the five flours to have at home, each a bag
+ * (flour-finder/FlourBag.astro: "die Tüte von Vorschlag B, aber das, was auf
+ * der Tüte ist, von Vorschlag C, auch mit dem Mehlhaufen davor"); below it
+ * the breads as drawings with their variants (flour-finder/BreadList.astro:
+ * "Liste: A.", the photo at the name, greyed breads). Choosing bags marks
+ * which variants work: the script sets `data-state` (`works` / `missing`) on
+ * every name and on every bread (a bread works when one of its variants
+ * does) and the text for screen readers.
  *
  * Which variant needs which flours comes from the recipes
- * (src/lib/flourPantryRows.ts: the dough's own flours, no starter; an
+ * (src/lib/flourFinderRows.ts: the dough's own flours, no starter; an
  * unknown flour name stops the build). The light flour is chosen when the
  * page loads.
  *
@@ -15,46 +25,59 @@
  * bags are a plain drawing (their checkboxes are disabled and mark nothing).
  * Motion is colour, opacity and transform only; nothing changes size (CLS 0).
  *
- * TODO(valentin): drafts are the legend "ich habe zu hause" and the hidden
- * texts for screen readers ("fehlt: …", "kann ich backen: … von …").
+ * TODO(valentin): drafts are the working title, the legend "ich habe zu
+ * hause" and the hidden texts for screen readers ("fehlt: …", "kann ich
+ * backen: … von …"); further drafts are listed in BreadList.astro.
  */
-import FlourBag from './flour-bag.astro';
-import BreadList from './bread-list.astro';
-import { PANTRY_FLOURS, type PantryFlourId } from '../../../lib/flourMixes';
-import type { RecipeEntry } from '../../../lib/recipes';
+import HomeFoldSection from './HomeFoldSection.astro';
+import FlourBag from './flour-finder/FlourBag.astro';
+import BreadList from './flour-finder/BreadList.astro';
+import { PANTRY_FLOURS, type PantryFlourId } from '../lib/flourMixes';
+import type { RecipeEntry } from '../lib/recipes';
 
 interface Props {
   recipes: RecipeEntry[];
-  /** Unique on the page: prefix of the ids and of the checkbox group. */
-  uid: string;
 }
 
-const { recipes, uid } = Astro.props;
+const { recipes } = Astro.props;
 
+/** Section id: the link target, and the prefix of the ids and of the checkbox group. */
+const SECTION_ID = 'mehl-vorrat';
 /** Chosen when the page loads (Valentin, 2026-12-19): the light wheat flour. */
 const PRESELECTED_FLOUR: PantryFlourId = 'hell';
 ---
 
-<div class="finder" data-flour-finder>
-  <fieldset class="finder__shelf">
-    <legend class="finder__legend">ich habe zu hause</legend>
-    <ul class="finder__bags">
-      {PANTRY_FLOURS.map((flour) => (
-        <li class="finder__place">
-          <FlourBag flour={flour} name={`${uid}-mehl`} checked={flour.id === PRESELECTED_FLOUR} />
-        </li>
-      ))}
-    </ul>
-  </fieldset>
+<HomeFoldSection
+  id={SECTION_ID}
+  title="Was kann ich mit meinem Mehl backen?"
+  section="flour-pantry"
+  draft
+>
+  <div class="finder" data-flour-finder>
+    <fieldset class="finder__shelf">
+      <legend class="finder__legend">ich habe zu hause</legend>
+      <ul class="finder__bags">
+        {PANTRY_FLOURS.map((flour) => (
+          <li class="finder__place">
+            <FlourBag
+              flour={flour}
+              name={`${SECTION_ID}-mehl`}
+              checked={flour.id === PRESELECTED_FLOUR}
+            />
+          </li>
+        ))}
+      </ul>
+    </fieldset>
 
-  <div class="finder__breads">
-    <BreadList recipes={recipes} uid={uid} />
+    <div class="finder__breads">
+      <BreadList recipes={recipes} uid={SECTION_ID} />
+    </div>
+    <p class="visually-hidden" role="status" data-count></p>
   </div>
-  <p class="visually-hidden" role="status" data-count></p>
-</div>
+</HomeFoldSection>
 
 <script>
-  import { onEachPageLoad } from '../../../lib/pageInit';
+  import { onEachPageLoad } from '../lib/pageInit';
 
   onEachPageLoad('[data-flour-finder]', (root) => {
     const bags = [...root.querySelectorAll<HTMLInputElement>('[data-bag]')];

@@ -461,26 +461,33 @@ row(
 );
 row('Mehl-Übersicht · Foto-Overlay, X (vorgelesen) · FlourOverview.astro', 'Schließen', F);
 row('Mehl-Übersicht · Foto-Overlay ohne Foto · PhotoPlaceholder.astro', 'foto folgt', F);
-// Einbau part 2, point E: "Was kann ich mit meinem Mehl backen?" (FlourPantry.astro).
+// "Was kann ich mit meinem Mehl backen?": version 05 built in (FlourFinder.astro,
+// src/components/flour-finder/), replacing FlourPantry.astro (2026-12-20).
 row(
-  'Mehl-Vorrat · Überschrift (ausklappbar, Arbeitstitel) · FlourPantry.astro',
+  'Mehl-Vorrat · Überschrift (ausklappbar, Arbeitstitel) · FlourFinder.astro',
   'Was kann ich mit meinem Mehl backen?',
   E,
 );
-row('Mehl-Vorrat · Auswahl, Titel · FlourPantry.astro', 'ICH HABE ZU HAUSE', F);
+row('Mehl-Vorrat · Über den Tüten · FlourFinder.astro', 'ich habe zu hause', E);
 row(
-  'Mehl-Vorrat · Auswahl, Mehle · flourMixes.ts',
+  'Mehl-Vorrat · Tüten, Etiketten · flourMixes.ts',
   'T55/T65/550 S-Fit / 1050 / Weizenvollkorn / Dinkelvollkorn / Roggenvollkorn',
   F,
 );
-row('Mehl-Vorrat · Zählzeile · flourPantry.ts', 'kann ich backen: <n> von <alle>', E);
-row('Mehl-Vorrat · Variante geht · flourPantry.ts', 'kann ich backen', F);
-row('Mehl-Vorrat · Variante geht nicht · flourPantry.ts', 'fehlt: <mehle>', F);
 row(
-  'Mehl-Vorrat · Leiste, vorgelesen · flourPantryRows.ts',
-  'Mehlmischung: <anteil> % <mehl>, …',
+  'Mehl-Vorrat · Zählzeile (vorgelesen) · FlourFinder.astro',
+  'kann ich backen: <n> von <alle>',
   E,
 );
+row('Mehl-Vorrat · Variante geht nicht (vorgelesen) · FlourFinder.astro', 'fehlt: <mehle>', E);
+row(
+  'Mehl-Vorrat · Augen-Symbol (Touch), vorgelesen · BreadList.astro',
+  'Foto von <brot> ansehen',
+  E,
+);
+row('Mehl-Vorrat · Foto-Overlay, Foto (vorgelesen) · breadPhotoOverlay.ts', 'Foto: <brot>', E);
+row('Mehl-Vorrat · Foto-Overlay, X (vorgelesen) · BreadList.astro', 'Schließen', E);
+row('Mehl-Vorrat · Foto am Namen ohne Foto · PhotoPlaceholder.astro', 'foto folgt', F);
 // Round 12, block 76: the sheet with both Mehl sections.
 row('Alles zum Mehl · Kopfzeile des Blatts · index.astro', 'ALLES ZUM MEHL', F);
 // Home section "Mehle" (FlourTable.astro), directly above the FAQ (round 5, block 22).

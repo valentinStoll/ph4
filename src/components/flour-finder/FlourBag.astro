@@ -3,7 +3,8 @@
  * One flour bag on the shelf of "Was kann ich mit meinem Mehl backen?":
  * Valentin's choice of 2026-12-20, "die Tüte von Vorschlag B, aber das, was
  * auf der Tüte ist, von Vorschlag C, auch mit dem Mehlhaufen davor"
- * (proposals/bags.astro, geometry in proposals/bags-geometry.ts).
+ * (the first-round proposals, removed when 05 went live; geometry in
+ * src/lib/flourBagGeometry.ts).
  *
  *   the bag     the gable bag of B: the front narrows to a crimped seam
  *   on the bag  the stamp of C: the kernel seen from its ventral side,
@@ -20,9 +21,9 @@
  * prefers-reduced-motion. The host enables the checkbox once its script
  * runs; without JavaScript the bag is a plain drawing.
  */
-import '../../../styles/drawing.css';
-import type { PantryFlourId } from '../../../lib/flourMixes';
-import { FLOUR_EXTRACTION, FLOUR_GRAIN, flourHeap, stampKernel } from '../proposals/bags-geometry';
+import '../../styles/drawing.css';
+import type { PantryFlourId } from '../../lib/flourMixes';
+import { FLOUR_EXTRACTION, FLOUR_GRAIN, flourHeap, stampKernel } from '../../lib/flourBagGeometry';
 
 interface Props {
   flour: { id: PantryFlourId; label: string };

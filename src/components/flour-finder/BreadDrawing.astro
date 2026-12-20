@@ -1,14 +1,14 @@
 ---
 /**
- * One bread as a line drawing (geometry: bread-drawings.ts), in the field
+ * One bread as a line drawing (geometry: src/lib/breadDrawings.ts), in the field
  * 160 × 120 with the bread standing on the lower edge. Black ink on paper:
  * the 2px edge, the thin line, the halftone of the crust.
  *
  * The ink is the svg's `color`: the host greys a bread out by setting it
- * (bread-list.astro).
+ * (BreadList.astro).
  */
-import '../../../styles/drawing.css';
-import { breadDrawing, type BreadKind } from './bread-drawings';
+import '../../styles/drawing.css';
+import { breadDrawing, type BreadKind } from '../../lib/breadDrawings';
 
 interface Props {
   kind: BreadKind;

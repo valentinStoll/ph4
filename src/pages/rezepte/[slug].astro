@@ -36,6 +36,7 @@ import PhotoPlaceholder from '../../components/PhotoPlaceholder.astro';
 import { pdfPreviewName, pdfSheetName } from '../../lib/pdfAssets';
 import { getDefaultVariant, getVisibleRecipes, type RecipeEntry } from '../../lib/recipes';
 import { resolvePhoto } from '../../lib/photos';
+import { hasPendingPhotos, hasPhotosPerVariant } from '../../lib/variantPhotos';
 import { formatRevisionStamp, recipeRevisionDate } from '../../lib/recipeStand';
 import { formatNumber } from '../../lib/scaling';
 import { TODO_MARKER } from '../../lib/draftText';
@@ -69,8 +70,9 @@ function heroHeight(path: string): number {
   const photo = resolvePhoto(path);
   return Math.round((960 * photo.height) / photo.width);
 }
-const photosPerVariant = recipe.variants.some((variant) => variant.photo || variant.crumbPhoto);
-const photosPending = !photosPerVariant && recipe.photos !== undefined;
+// The rule is shared with the flour finder's photo at a name (src/lib/variantPhotos.ts).
+const photosPerVariant = hasPhotosPerVariant(recipe);
+const photosPending = hasPendingPhotos(recipe);
 /**
  * Crumb frames: one per variant whenever there is more than one, so the
  * caption names the variant shown (round 12, block 75); else one for the
