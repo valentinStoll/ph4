@@ -19,7 +19,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Files |
 |---|---|---|
-| Grafik AE (Fable) | missing and wrong drawings (point 3): Stockgare style, tray drawings for Focaccia and Ciabatta, scoring drawing place and style, audit overview | src/components/step-graphics/*, StepDrawings.astro, src/lib/stepDrawings.ts, WorkPlan.astro (WIDE_PICTURES only), src/pages/test/grafiken.astro, docs/grafik-uebersicht.md (new), their tests |
+| Kasten AF (Fable) | work plan box redesign: square light picture, dark caption strip, arrows below, note lines removed | src/components/WorkPlan.astro, StepCarousel.astro, src/lib/stepCarousel.ts, StepDrawings.astro, src/components/step-graphics/* (captions and notes only), step-frame.css, src/lib/stepDrawings.ts, StarterCardDrawing.astro (only to keep the jar), the work-plan parts of starter.astro, src/pages/test/grafiken.astro, tests step-* and design, docs/SPEC.md §12 |
 
 ## Anfragen
 
@@ -29,6 +29,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Commits |
 |---|---|---|
+| Grafik AE | Stockgare, tin and tray, cut in 05, pot 11 cm, docs/grafik-uebersicht.md, REPORT section 29 | 4dfdcb6 |
 | Arbeitsplan Z | work plan box with arrows, REPORT section 28 | 7e1cb8a, 2e65164 |
 | Anhänger W | hang tag at the heading, recipe and starter pages, REPORT section 25 | 4756da7, 267b255 (BR-01 baselines renewed by the orchestrator: f3b12e9) |
 | Mehl Y | flour point 5, REPORT section 27 | e91b7f8 |
