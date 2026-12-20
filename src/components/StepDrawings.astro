@@ -7,12 +7,16 @@
  * column holds no drawing any more. Its name ("Stockgare") is the label the
  * carousel shows above it (src/lib/stepDrawings.ts), not a line of its own.
  *
- * - cut: the loaf in cross-section, dough as the dot raster "Teig", centre
- *   line, the one measure in blue.
- * - rise (at the Stockgare): no vessel. The dough ball before ("start") and
- *   after (the goal of this bread, "+50 %") side by side on one base line,
- *   all in ink; a dashed line carries the height at the start over to the
- *   ball at the goal. A goal with a range shows both ends.
+ * - rise (at the Stockgare; redrawn 2026-12-20, Valentin: "noch nicht an den
+ *   neuen Stil angeglichen"): the bowl of drawings 01 and 02 in section
+ *   (shared-bowl.ts), in their frame and on their base line, so it stands
+ *   exactly where the bowl of "Dehnen" and "Falten" stood. The dough has
+ *   risen to the goal of this bread; the dashed line is the dough at the
+ *   start (Strichlinie = before, as in drawing 06). The goal ("+50 %") hangs
+ *   on the one blue measure between the two levels, outside the bowl. The
+ *   caption is "1 | bis +50 % volumen", in the words of the step.
+ * - cut: no drawing of its own any more. How the cut is set is a frame of
+ *   drawing 05, before the lid goes on (05-gaerkorb-topf.astro).
  *
  * Toast, Focaccia and Ciabatta are not cut (Einbau 24); they show their
  * shaping in the same line types (src/lib/stepDrawings.ts names the kinds):
@@ -26,14 +30,13 @@
  * here too, the 2px edge is for tin and tray; arrows are the one shared arrow
  * with the solid head (step-graphics/shared-arrow.ts).
  *
- * Scale "Arbeit", 6px per cm, as in the work-step drawings beside them: the
- * loaf 20 cm wide (loaf.widthCm of the round loaves), as wide as the loaf in
- * the pot of drawings 05 and 06;
+ * Scale "Arbeit", 6px per cm, as in the work-step drawings beside them:
  * the toast tin in its long section (21,5 × 11 cm); no size is
  * written anywhere, only the measure from the step text is. The start level
- * in the tin is free, like the ball at the start. The dough ball at the start has a free size
- * and no measure; the goal is the same ball with (1 + goal) times the volume,
- * so every length grows by the cube root of that.
+ * in the tin is free. The dough at the start of the Stockgare is the dough at
+ * rest of drawing 01; the goal is the level at which the bowl (a solid of
+ * revolution) holds (1 + goal) times that volume. A goal with a range is
+ * drawn at its middle: the two ends would lie about 1px apart.
  *
  * The step text says the same as the drawing, so every drawing is aria-hidden.
  */
@@ -42,15 +45,27 @@ import DraftTag from './DraftTag.astro';
 import './step-graphics/step-frame.css';
 import { goalPercents, type StepDrawing } from '../lib/stepDrawings';
 import { straightArrow } from './step-graphics/shared-arrow';
+import {
+  BOWL_BASE_LINE,
+  BOWL_DROP,
+  BOWL_FRAME,
+  BOWL_INSIDE,
+  BOWL_WALL,
+} from './step-graphics/shared-bowl';
 
 interface Props {
-  /** The drawing shown (src/lib/stepDrawings.ts). */
-  drawing: StepDrawing;
+  /** The drawing shown (src/lib/stepDrawings.ts). The cut is a frame of drawing 05, not shown here. */
+  drawing: Exclude<StepDrawing, { kind: 'cut' }>;
   /** AG number of its step ("060"). */
   number: string;
+  /**
+   * Set where the drawing stands more than once on a page (the work plan
+   * renders every plan): makes the id of its clip path unique.
+   */
+  instance?: string;
 }
 
-const { drawing, number } = Astro.props;
+const { drawing, number, instance = '' } = Astro.props;
 
 /** Pixels per centimetre: the scale "Arbeit" of the work-step drawings. */
 const CM = 6;
@@ -59,49 +74,6 @@ const round = (value: number) => Math.round(value * 100) / 100;
 const glued = (text: string) => text.replace(/ /g, '\u00A0');
 /** Width of a mono label at 10px (0.6em per character). */
 const labelWidth = (text: string) => text.length * 6;
-
-/** Loaf in cross-section with the slanted cut and its depth. */
-function loafCut() {
-  const cm = CM;
-  const width = 20 * cm;
-  const height = 9.5 * cm;
-  const top = 18;
-  const base = top + height;
-  // Dome: two cubic curves from the base up to the top and down again.
-  const left = [
-    [0, base],
-    [0, base - 0.75 * height],
-    [0.2 * width, top],
-    [width / 2, top],
-  ];
-  const outline = `M0 ${base}C0 ${round(base - 0.75 * height)} ${round(0.2 * width)} ${top} ${width / 2} ${top}C${round(0.8 * width)} ${top} ${width} ${round(base - 0.75 * height)} ${width} ${base}Z`;
-  // The cut starts on the surface a little left of the top and goes 1 cm deep.
-  const at = 0.8;
-  const point = (axis: 0 | 1) =>
-    (1 - at) ** 3 * left[0][axis] +
-    3 * (1 - at) ** 2 * at * left[1][axis] +
-    3 * (1 - at) * at ** 2 * left[2][axis] +
-    at ** 3 * left[3][axis];
-  const start = [round(point(0)), round(point(1))];
-  const end = [round(start[0] + cm), round(start[1] + cm)];
-  const measureX = round(end[0] + 6);
-  const shelfY = 9;
-  const shelfX = measureX + 12;
-  return {
-    width,
-    height: round(base + 3),
-    cm,
-    outline,
-    centre: width / 2,
-    base,
-    cut: `M${start[0]} ${start[1]}L${end[0]} ${end[1]}`,
-    // Thin lines from both ends of the cut to the measure.
-    bounds: `M${start[0]} ${start[1]}H${measureX + 3}M${end[0]} ${end[1]}H${measureX + 3}`,
-    measure: `M${measureX} ${start[1]}V${end[1]}M${measureX - 3} ${start[1]}h6M${measureX - 3} ${end[1]}h6`,
-    leader: `M${measureX} ${round(start[1] - 1)}L${shelfX} ${shelfY}H${shelfX + 34}`,
-    labelAt: [shelfX + 2, shelfY - 3],
-  };
-}
 
 /** An arrow to the right, from x to x: thin line and solid head. */
 const arrowRight = (from: number, to: number, y: number) => straightArrow([from, y], [to, y]);
@@ -380,54 +352,107 @@ function ciabattaDivide(count: number) {
   };
 }
 
-/** A dough ball in section: a dome on the base line, as wide and high as given. */
-function dome(centre: number, base: number, width: number, height: number) {
-  const left = centre - width / 2;
-  const right = centre + width / 2;
-  const top = base - height;
-  const shoulder = round(base - 0.75 * height);
-  return `M${round(left)} ${base}C${round(left)} ${shoulder} ${round(centre - 0.3 * width)} ${round(top)} ${centre} ${round(top)}C${round(centre + 0.3 * width)} ${round(top)} ${round(right)} ${shoulder} ${round(right)} ${base}Z`;
+/** A point of a cubic at t. */
+const cubicAt = (points: number[][], t: number, axis: 0 | 1) =>
+  (1 - t) ** 3 * points[0][axis] +
+  3 * (1 - t) ** 2 * t * points[1][axis] +
+  3 * (1 - t) * t ** 2 * points[2][axis] +
+  t ** 3 * points[3][axis];
+
+/**
+ * The bowl of drawings 01 and 02 as a solid of revolution about x = 80
+ * (shared-bowl.ts: the inner contour of BOWL_WALL) and the dough at rest of
+ * drawing 01 (BOWL_DOUGH_AT_REST: a light dome). `lift` raises the dough.
+ */
+const BOWL_AXIS = 80;
+const BOWL_INNER = [
+  [22.5, 64],
+  [24.5, 96],
+  [42, 115.5],
+  [58, 115.5],
+];
+const DOUGH_AT_REST = [
+  [10, 99],
+  [40, 88],
+  [120, 88],
+  [150, 99],
+];
+const SAMPLES = 400;
+/** Floor of the bowl at a radius. */
+function bowlFloorAt(radius: number) {
+  if (radius <= BOWL_AXIS - BOWL_INNER[3][0]) return BOWL_INNER[3][1];
+  for (let step = SAMPLES; step >= 0; step -= 1) {
+    const t = step / SAMPLES;
+    if (BOWL_AXIS - cubicAt(BOWL_INNER, t, 0) >= radius) return cubicAt(BOWL_INNER, t, 1);
+  }
+  return BOWL_INNER[0][1];
+}
+/** Surface of the dough at rest at a radius (right half of its dome). */
+function doughSurfaceAt(radius: number) {
+  for (let step = SAMPLES / 2; step <= SAMPLES; step += 1) {
+    const t = step / SAMPLES;
+    if (cubicAt(DOUGH_AT_REST, t, 0) - BOWL_AXIS >= radius) return cubicAt(DOUGH_AT_REST, t, 1);
+  }
+  return DOUGH_AT_REST[3][1];
+}
+/** Volume of the dough lifted by `lift`, and the y where its surface meets the wall. */
+function doughInBowl(lift: number) {
+  let volume = 0;
+  let contact = doughSurfaceAt(0) - lift;
+  const width = 0.25;
+  for (let radius = width / 2; radius < 60; radius += width) {
+    const surface = doughSurfaceAt(radius) - lift;
+    const depth = bowlFloorAt(radius) - surface;
+    if (depth <= 0) break;
+    volume += 2 * Math.PI * radius * depth * width;
+    contact = surface;
+  }
+  return { volume, contact };
 }
 
-/** The dough rising: the ball at the start on the left, the ball at the goal on the right. */
+/** The dough risen in the bowl: lifted until it has (1 + goal) times its volume. */
 function riseOf(goal: string) {
-  const startWidth = 60;
-  const startHeight = 36;
-  const gap = 12;
-  // Volume grows by the goal, so every length grows by its cube root.
-  const factors = goalPercents(goal).map((percent) => Math.cbrt(1 + percent / 100));
-  const largest = Math.max(...factors);
-  const goalWidth = startWidth * largest;
-  const labelRoom = 14;
-  const base = round(labelRoom + startHeight * largest);
-  const startCentre = startWidth / 2;
-  // The goal label may be wider than its ball: both stay inside the drawing.
-  const goalCentre = round(startWidth + gap + Math.max(goalWidth, labelWidth(goal)) / 2);
-  const startTop = base - startHeight;
-  const goalTop = round(base - startHeight * largest);
-  const right = round(goalCentre + Math.max(goalWidth, labelWidth(goal)) / 2);
+  const percents = goalPercents(goal);
+  const share = percents.reduce((sum, percent) => sum + percent, 0) / percents.length / 100;
+  const atStart = doughInBowl(0);
+  let [low, high] = [0, 30];
+  for (let step = 0; step < 30; step += 1) {
+    const lift = (low + high) / 2;
+    if (doughInBowl(lift).volume < atStart.volume * (1 + share)) low = lift;
+    else high = lift;
+  }
+  // On the pixel grid, so both levels are sharp lines.
+  const lift = Math.round(low);
+  const atGoal = doughInBowl(lift);
+  const dough = (by: number) =>
+    `M10 ${99 - by}C40 ${88 - by} 120 ${88 - by} 150 ${99 - by}V130H10Z`;
+  const surface = (by: number) => `M10 ${99 - by}C40 ${88 - by} 120 ${88 - by} 150 ${99 - by}`;
+  // The measure outside the bowl, right: bounds from the wall, the blue line, the word above.
+  const startY = Math.round(atStart.contact) + 0.5;
+  const goalY = startY - lift;
+  const measureX = 152.5;
+  const shelfY = 52.5;
+  const shelfLeft = round(measureX + 7 - labelWidth(goal));
   return {
-    width: right + 1,
-    height: base + 3,
-    base,
-    startCentre,
-    goalCentre,
-    start: dome(startCentre, base, startWidth, startHeight),
-    goal: dome(goalCentre, base, goalWidth, startHeight * largest),
-    // The lower end of a range ("+30–40 %"): a thin outline inside the goal.
-    between: factors
-      .filter((factor) => factor < largest)
-      .map((factor) => dome(goalCentre, base, startWidth * factor, startHeight * factor))
-      .join(''),
-    // The height at the start, carried over to the goal: what lies above it has risen.
-    level: `M${startCentre} ${startTop}H${round(goalCentre + goalWidth / 2)}`,
-    labelY: round(goalTop - 5),
+    lift,
+    goal: dough(lift),
+    goalSurface: surface(lift),
+    start: surface(0),
+    bounds: `M143 ${startY}H${measureX + 3}M143 ${goalY}H${measureX + 3}`,
+    measure: `M${measureX} ${goalY}V${startY}`,
+    leader: `M${measureX} ${goalY}V${shelfY}H${shelfLeft}`,
+    labelAt: [shelfLeft, shelfY - 3.5],
+    startY,
+    goalY,
+    contact: atGoal.contact,
   };
 }
 
 /* TODO(valentin): draft, the line under the ciabatta drawing when the dough stays in one piece. */
 const UNDIVIDED_NOTE = 'nicht teilen';
 /* TODO(valentin): drafts, Einbau 24: the words inside the drawings. */
+/* TODO(valentin): draft, the caption of the Stockgare: "bis +50 % volumen" (the step says "bis etwa +50 % Volumen"). */
+const DRAFT_RISE_CAPTION = { before: 'bis', after: 'volumen' };
 const DRAFT_LABELS = {
   seamDown: 'naht unten',
   start: 'start',
@@ -444,72 +469,49 @@ const DRAFT_LABELS = {
       {(() => {
         if (drawing.kind === 'rise') {
           const rise = riseOf(drawing.goal);
+          const clipId = `step-rise-${instance}`;
           return (
             <span class="step-drawing" data-drawing="rise" data-step={number}>
               <svg
                 class="drawing"
-                width={rise.width}
-                height={rise.height}
-                viewBox={`0 0 ${rise.width} ${rise.height}`}
+                width={BOWL_FRAME.width}
+                height={BOWL_FRAME.height}
+                viewBox={`${BOWL_FRAME.left} 0 ${BOWL_FRAME.width} ${BOWL_FRAME.height}`}
                 aria-hidden="true"
                 focusable="false"
+                data-rise-lift={rise.lift}
               >
-                <path class="drawing__dots" stroke="none" d={rise.start} />
-                <path class="drawing__thin" d={rise.start} data-rise="start" />
-                <path class="drawing__dots" stroke="none" d={rise.goal} />
-                <path class="drawing__thin" d={rise.goal} data-rise="goal" />
-                {rise.between && (
-                  <path class="drawing__thin" d={rise.between} data-rise="between" />
-                )}
-                <path class="drawing__hidden" d={rise.level} data-rise="level" />
-                <text
-                  class="drawing__label"
-                  x={rise.startCentre}
-                  y={rise.labelY}
-                  text-anchor="middle"
-                >
-                  start
-                </text>
-                <text
-                  class="drawing__label"
-                  x={rise.goalCentre}
-                  y={rise.labelY}
-                  text-anchor="middle"
-                  data-drawing-measure
-                >
-                  {glued(drawing.goal)}
-                </text>
+                <defs>
+                  <clipPath id={clipId}>
+                    <path d={BOWL_INSIDE} />
+                  </clipPath>
+                </defs>
+                <path class="drawing__thin" d={BOWL_BASE_LINE} />
+                <g transform={`translate(0 ${BOWL_DROP})`}>
+                  <g clip-path={`url(#${clipId})`}>
+                    <path class="drawing__dots" stroke="none" d={rise.goal} />
+                    <path class="drawing__thin" d={rise.goalSurface} data-rise="goal" />
+                    <path class="drawing__hidden" d={rise.start} data-rise="start" />
+                  </g>
+                  <path class="drawing__section" d={BOWL_WALL} data-rise="bowl" />
+                  <path class="drawing__thin" d={rise.bounds + rise.leader} />
+                  <path class="drawing__measure" d={rise.measure} data-rise="measure" />
+                  <text
+                    class="drawing__label"
+                    x={rise.labelAt[0]}
+                    y={rise.labelAt[1]}
+                    data-drawing-measure
+                  >
+                    {glued(drawing.goal)}
+                  </text>
+                </g>
               </svg>
-            </span>
-          );
-        }
-        if (drawing.kind === 'cut') {
-          const loaf = loafCut();
-          return (
-            <span class="step-drawing" data-drawing="cut" data-step={number}>
-              <svg
-                class="drawing"
-                width={loaf.width}
-                height={loaf.height}
-                viewBox={`0 0 ${loaf.width} ${loaf.height}`}
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path class="drawing__dots" stroke="none" d={loaf.outline} />
-                <path class="drawing__thin" d={loaf.outline} data-cut="loaf" />
-                <path class="drawing__axis" d={`M${loaf.centre} 12V${loaf.base + 3}`} />
-                <path class="drawing__edge" d={loaf.cut} />
-                <path class="drawing__thin" d={loaf.bounds + loaf.leader} />
-                <path class="drawing__measure" d={loaf.measure} />
-                <text
-                  class="drawing__label"
-                  x={loaf.labelAt[0]}
-                  y={loaf.labelAt[1]}
-                  data-drawing-measure
-                >
-                  {glued(drawing.measure)}
-                </text>
-              </svg>
+              <span class="drawing-note step-graphic__caption">
+                <span class="step-graphic__number">1</span>
+                <span>
+                  {DRAFT_RISE_CAPTION.before} {glued(drawing.goal)} {DRAFT_RISE_CAPTION.after}
+                </span>
+              </span>
             </span>
           );
         }

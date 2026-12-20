@@ -3,9 +3,10 @@ import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 
 // Drawings at the work plan (ideas round I-13 b; src/components/StepDrawings.astro,
-// table src/lib/stepDrawings.ts): the cut with its one blue measure, at the
-// Stockgare the dough ball before and after (no vessel), and (Einbau 24) the
-// shaping of toast, focaccia and ciabatta, which are not cut.
+// table src/lib/stepDrawings.ts): at the Stockgare the dough risen in the bowl
+// of drawings 01 and 02 (redrawn 2026-12-20), and (Einbau 24) the shaping of
+// toast, focaccia and ciabatta, which are not cut. How the cut is set is a
+// frame of drawing 05 since 2026-12-20 (tests/step-graphics.spec.ts).
 // Since the work-plan rebuild (2026-12-20) each is one picture of the step
 // carousel of its step (StepCarousel.astro, tests/step-carousel.spec.ts): its
 // name stands above it as the label, and the phase column holds no drawing.
@@ -49,9 +50,6 @@ const shownDrawings = (page: Page) =>
           const strokes = [...svg.querySelectorAll<SVGElement>('path, rect, circle')].map(
             (shape) => getComputedStyle(shape).stroke,
           );
-          const heightOf = (part: string) =>
-            svg.querySelector<SVGGraphicsElement>(`[data-rise="${part}"]`)?.getBBox().height ??
-            null;
           return {
             kind: drawing.dataset.drawing,
             step: drawing.dataset.step,
@@ -97,9 +95,13 @@ const shownDrawings = (page: Page) =>
             blue: strokes.filter((stroke) => stroke === 'rgb(26, 53, 196)').length,
             dots: svg.querySelectorAll('.drawing__dots').length,
             hiddenLines: svg.querySelectorAll('.drawing__hidden').length,
-            startHeight: heightOf('start'),
-            goalHeight: heightOf('goal'),
-            betweenLines: svg.querySelectorAll('[data-rise="between"]').length,
+            // How far the dough has risen in the bowl, in px.
+            riseLift: Number(svg.getAttribute('data-rise-lift') ?? 0),
+            frame: [box.width, box.height],
+            // The caption under the drawing: "1 | bis +50 % volumen".
+            numbered: [...drawing.querySelectorAll('.step-graphic__caption > span')]
+              .map((part) => plain(part.textContent))
+              .join(' '),
             // The label above the drawing (its name), and the draft mark under it.
             note:
               plain(picture.querySelector('.step-carousel__label')?.textContent).toLowerCase() +
@@ -121,79 +123,126 @@ const shownDrawings = (page: Page) =>
     );
   });
 
-test('BR-01: the dough ball before and after at the Stockgare, the cut at the bake step', async ({
+/** Volume of the dough in the bowl of drawing 01, lifted by `lift` px (as StepDrawings.astro computes it). */
+function doughVolume(lift: number) {
+  const cubic = (points: number[][], t: number, axis: 0 | 1) =>
+    (1 - t) ** 3 * points[0][axis] +
+    3 * (1 - t) ** 2 * t * points[1][axis] +
+    3 * (1 - t) * t ** 2 * points[2][axis] +
+    t ** 3 * points[3][axis];
+  const inner = [
+    [22.5, 64],
+    [24.5, 96],
+    [42, 115.5],
+    [58, 115.5],
+  ];
+  const rest = [
+    [10, 99],
+    [40, 88],
+    [120, 88],
+    [150, 99],
+  ];
+  const floorAt = (radius: number) => {
+    if (radius <= 22) return 115.5;
+    for (let step = 400; step >= 0; step -= 1)
+      if (80 - cubic(inner, step / 400, 0) >= radius) return cubic(inner, step / 400, 1);
+    return 64;
+  };
+  const surfaceAt = (radius: number) => {
+    for (let step = 200; step <= 400; step += 1)
+      if (cubic(rest, step / 400, 0) - 80 >= radius) return cubic(rest, step / 400, 1);
+    return 99;
+  };
+  let volume = 0;
+  for (let radius = 0.125; radius < 60; radius += 0.25) {
+    const depth = floorAt(radius) - (surfaceAt(radius) - lift);
+    if (depth <= 0) break;
+    volume += 2 * Math.PI * radius * depth * 0.25;
+  }
+  return volume;
+}
+
+test('BR-01: the dough risen in the bowl at the Stockgare, in the style of the work-step drawings', async ({
   page,
 }) => {
   await openPage(page, recipeUrl('br-01-weizenbrot'));
   const place = 'carousel';
-  const [rise, cut, ...rest] = await shownDrawings(page);
+  const [rise, ...rest] = await shownDrawings(page);
   expect(rest).toEqual([]);
   expect(rise).toMatchObject({
     kind: 'rise',
     step: '060',
     place,
-    labels: ['start', '+50 %'],
+    labels: ['+50 %'],
     saidInStep: true,
-    // All ink; two balls of dough, one dashed line carries the start height over.
-    blue: 0,
-    dots: 2,
+    // The one blue: the measure between the level at the start and at the goal.
+    blue: 1,
+    dots: 1,
+    // Dashed: the dough at the start (Strichlinie = before).
     hiddenLines: 1,
-    betweenLines: 0,
-    // The mono line is a draft and says so.
+    numbered: '1 bis +50 % volumen',
+    // The label above is a draft and says so.
     note: 'stockgareentwurf',
     ariaHidden: 'true',
     insideCell: true,
     labelWeight: '400',
+    // The frame of drawings 01 and 02: nothing moves when "Falten" gives way to "Stockgare".
+    frame: [164, 134],
   });
-  // +50 % volume: every length grows by the cube root of 1,5.
-  expect(rise.goalHeight! / rise.startHeight!).toBeCloseTo(Math.cbrt(1.5), 2);
-  // No vessel, so no 2px edge: dough is drawn with the 1px line (style round, proposal 1).
+  // +50 % volume in this bowl: the lift is the one that gives 1,5 times the volume (to the pixel).
+  const grown = doughVolume(rise.riseLift) / doughVolume(0);
+  expect(rise.riseLift).toBeGreaterThanOrEqual(4);
+  expect(Math.abs(grown - 1.5)).toBeLessThan(0.07);
   const riseDrawing = page.locator('.work-plan__table:not([hidden]) [data-drawing="rise"]:visible');
-  await expect(riseDrawing.locator('.drawing__edge')).toHaveCount(0);
+  // Dough and the dashed start are 1px lines; the bowl is cut: solid ink, the bowl of drawing 01.
   expect(
     await riseDrawing
       .locator('[data-rise="start"], [data-rise="goal"]')
-      .evaluateAll((balls) => balls.map((ball) => getComputedStyle(ball).strokeWidth)),
+      .evaluateAll((lines) => lines.map((line) => getComputedStyle(line).strokeWidth)),
   ).toEqual(['1px', '1px']);
-  // Scale "Arbeit": the loaf at the cut is 20 cm at 6px per cm, as wide as the loaf in the pot.
-  const loafWidth = await page
-    .locator('.work-plan__table:not([hidden]) [data-drawing="cut"]:visible [data-cut="loaf"]')
-    .evaluate((loaf) => (loaf as SVGGraphicsElement).getBBox().width);
-  expect(loafWidth).toBe(120);
-  expect(cut).toMatchObject({
-    kind: 'cut',
-    step: '090',
-    place,
-    labels: ['1 cm'],
-    saidInStep: true,
-    // The one blue: the measure.
-    blue: 1,
-    dots: 1,
-    note: 'schnittentwurf',
-    ariaHidden: 'true',
-    insideCell: true,
+  const bowls = await page.evaluate(() => {
+    const table = document.querySelector('.work-plan__table:not([hidden])')!;
+    const rise = table.querySelector<SVGPathElement>('[data-rise="bowl"]')!;
+    const fold = table.querySelector<SVGPathElement>('[data-step-graphic="01"] .drawing__section')!;
+    return {
+      same: rise.getAttribute('d') === fold.getAttribute('d'),
+      fill: getComputedStyle(rise).fill,
+    };
   });
+  expect(bowls).toEqual({ same: true, fill: 'rgb(17, 17, 17)' });
+  // The measure stands between the two levels and is as high as the lift.
+  const measure = await riseDrawing
+    .locator('[data-rise="measure"]')
+    .evaluate((line) => (line as SVGGraphicsElement).getBBox().height);
+  expect(measure).toBe(rise.riseLift);
+  // No drawing "Schnitt" of its own: the cut is a frame of drawing 05.
+  await expect(page.locator('[data-drawing="cut"]')).toHaveCount(0);
 });
 
-test('a goal with a range shows both ends (BR-02), another plan its own goal (BR-07)', async ({
+test('a goal with a range is drawn at its middle (BR-02), another plan has its own goal (BR-07)', async ({
   page,
 }) => {
   await openPage(page, recipeUrl('br-02-vollkornbrot'));
   const [range] = await shownDrawings(page);
-  expect(range).toMatchObject({ kind: 'rise', labels: ['start', '+30–40 %'], betweenLines: 1 });
-  expect(range.goalHeight! / range.startHeight!).toBeCloseTo(Math.cbrt(1.4), 2);
+  expect(range).toMatchObject({
+    kind: 'rise',
+    labels: ['+30–40 %'],
+    numbered: '1 bis +30–40 % volumen',
+    blue: 1,
+  });
+  expect(Math.abs(doughVolume(range.riseLift) / doughVolume(0) - 1.35)).toBeLessThan(0.07);
   expect(range.insideCell).toBe(true);
 
   await openPage(page, recipeUrl('br-07-ciabatta', '?plan=nacht'));
-  expect((await shownDrawings(page)).map((drawing) => drawing.labels)).toEqual([
-    ['start', '+40 %'],
-    ['teigkarte', 'abstand'],
-  ]);
+  const night = await shownDrawings(page);
+  expect(night.map((drawing) => drawing.labels)).toEqual([['+40 %'], ['teigkarte', 'abstand']]);
   // The one-day plan is the one the page opens with.
   await openPage(page, recipeUrl('br-07-ciabatta'));
   const [day] = await shownDrawings(page);
-  expect(day.labels).toEqual(['start', '+70 %']);
+  expect(day.labels).toEqual(['+70 %']);
   expect(day.insideCell).toBe(true);
+  // A higher goal rises higher.
+  expect(day.riseLift).toBeGreaterThan(night[0].riseLift);
 });
 
 // Einbau 24 (Valentin): toast, focaccia and ciabatta are not cut; they show their shaping.
@@ -543,9 +592,14 @@ test.describe('ciabatta without the script', () => {
   });
 });
 
-test('the Roggenmischbrot shows only the cut', async ({ page }) => {
+test('the Roggenmischbrot names no goal of the Stockgare: no small drawing, the cut stands in drawing 05', async ({
+  page,
+}) => {
   await openPage(page, recipeUrl('br-03-roggenmischbrot'));
-  expect((await shownDrawings(page)).map((drawing) => drawing.kind)).toEqual(['cut']);
+  expect((await shownDrawings(page)).map((drawing) => drawing.kind)).toEqual([]);
+  await expect(
+    page.locator('.work-plan__table:not([hidden]) [data-step-graphic="05"] [data-frame="cut"]'),
+  ).toHaveCount(1);
 });
 
 test('the phase column holds the phase name only: no drawing under the time of day', async ({

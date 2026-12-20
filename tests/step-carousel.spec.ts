@@ -670,13 +670,22 @@ test('check page: 09 Kneten and the carousel stand on /test/grafiken', async ({ 
   await expect(page.locator('#grafik-09 [data-step-graphic="09"]')).toBeVisible();
   await expect(page.locator('#grafik-09 [data-equipment="mixer"]')).toBeVisible();
   const carousels = page.locator('#karussell [data-step-carousel]');
-  // Five steps of the recipes and drawing 07 of the starter page.
-  await expect(carousels).toHaveCount(6);
+  // Six steps of the recipes and drawing 07 of the starter page.
+  await expect(carousels).toHaveCount(7);
   await stepTo(carousels.nth(0), 3);
   await expectFrame(carousels.nth(0), 3);
   // The check page keeps the long names of the drawings 03 and 03b.
   await expect(page.locator('#grafik-03 h2')).toContainText('Einrollen beim Formen');
   await expect(page.locator('#grafik-08 h2')).toContainText('Auf der Arbeitsfläche spannen');
+  // The drawings added on 2026-12-20: the Stockgare in the bowl, the tin and the tray.
+  await expect(page.locator('#stockgare [data-drawing="rise"]')).toHaveCount(3);
+  await expect(page.locator('#backen-form [data-vessel="focaccia-tin"] svg.drawing')).toHaveCount(
+    1,
+  );
+  await expect(page.locator('#backen-blech [data-vessel="tray"] svg.drawing')).toHaveCount(2);
+  // Drawing 05 shows how the cut is set as its fourth frame.
+  await expect(page.locator('#grafik-05 .step-graphic__frame')).toHaveCount(5);
+  await expect(page.locator('#grafik-05 [data-frame="cut"]')).toBeVisible();
 });
 
 test.describe('without the script', () => {

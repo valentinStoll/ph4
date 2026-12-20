@@ -97,7 +97,9 @@ const DRAFT_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as c
         data-picture={kindOf(picture)}
       >
         <p class="step-carousel__label">{picture.label}</p>
-        {picture.from === 'drawing' && <StepDrawings drawing={picture.drawing} number={number} />}
+        {picture.from === 'drawing' && (
+          <StepDrawings drawing={picture.drawing} number={number} instance={instance} />
+        )}
         {picture.from === 'graphic' && picture.graphic.kind === 'stretch-fold' && (
           <StretchFold
             instance={instance}
@@ -115,7 +117,7 @@ const DRAFT_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as c
         {picture.from === 'graphic' && picture.graphic.kind === 'stitch' && <Stitch />}
         {picture.from === 'graphic' && picture.graphic.kind === 'kneader' && <Kneader />}
         {picture.from === 'graphic' && picture.graphic.kind === 'basket-to-pot' && (
-          <BasketToPot instance={instance} />
+          <BasketToPot instance={instance} cutMeasure={picture.graphic.cutMeasure ?? false} />
         )}
         {picture.from === 'graphic' &&
           picture.graphic.kind === 'bake' &&

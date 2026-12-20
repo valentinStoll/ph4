@@ -1,11 +1,18 @@
 ---
 /**
  * Work-step drawing 05, "Vom Gärkorb in den Topf" (Valentin, 2026-12-19):
- * four frames of one sequence, all in section and on one scale.
+ * four or five frames of one sequence, all in section and on one scale.
  *   1 the loaf in the banneton, seam up; the arrow announces the turn
  *   2 the basket turned over above the hot pot, the loaf drops out
  *   3 the loaf lies seam down in the pot and is cut at a slant
- *   4 lid on
+ *   4 how the cut is set: a detail of the loaf at twice the scale, without
+ *     pot and blade, the cut with its depth as the one blue measure (only
+ *     with `cutMeasure`)
+ *   5 lid on (4 without the cut frame)
+ * The cut frame was a drawing of its own after this sequence ("Schnitt",
+ * StepDrawings.astro). Valentin, 2026-12-20: it stood at the wrong place. The
+ * step says "stürzen, leicht bemehlen und … einschneiden", then the lid: so
+ * the cut stands where the loaf is cut, before the lid goes on.
  * The seam is drawn in frame 1 only (Valentin, 2026-12-20).
  *
  * Shapes and scale follow the equipment drawings (EquipmentFigure): the pot
@@ -16,7 +23,7 @@
  * the basket is a stack of small rings, the cast iron a solid ink wall (heat
  * is black on this site, never a colour). Dough is the dot raster "Teig" at
  * the scale of this drawing (`drawing--scale-150`, <DrawingPatterns /> once on
- * the page). The blade is a tool and is drawn without a hand. No blue here.
+ * the page). The blade is a tool and is drawn without a hand. The one blue is the measure of the cut.
  *
  * Static SVG, no script. The SVGs are aria-hidden; the figcaption says the
  * steps for screen readers.
@@ -25,12 +32,22 @@ import '../../styles/drawing.css';
 import './step-frame.css';
 import DraftTag from '../DraftTag.astro';
 import { arrowHeadPath, straightArrow } from './shared-arrow';
-import { LOAF_IN_POT, POT, POT_SCALE } from './shared-pot';
+import { LOAF_IN_POT, POT, POT_SCALE, loafCutDetail } from './shared-pot';
 
 interface Props {
   /** Kept for the callers; the drawing has no ids of its own any more. */
   instance?: string;
+  /**
+   * The depth of the cut as the step text says it ("1 cm",
+   * src/lib/stepDrawings.ts): with it the frame "how the cut is set" stands
+   * after frame 3. `false`: no such frame. Default "1 cm" (check page).
+   */
+  cutMeasure?: string | false;
 }
+
+const { cutMeasure = '1 cm' } = Astro.props;
+/** "1 cm" with the glued space of the site. */
+const glued = (text: string) => text.replace(/ /g, '\u00A0');
 
 /**
  * Rendered px per unit of the drawing: the pot is 132px wide, the size of the
@@ -52,9 +69,10 @@ const DRAFT_CAPTIONS = [
   'einschneiden',
   'deckel drauf',
 ];
+// TODO(valentin): draft, the caption of the cut frame; the measure before it is from the step.
+const DRAFT_CUT_CAPTION = 'tief, schräg';
 // TODO(valentin): text alternative of the drawing, a draft.
-const SPOKEN =
-  'Vier Bilder: Der Laib liegt mit der Naht nach oben im Gärkorb. Der Korb wird über dem heißen Topf umgedreht, der Laib fällt heraus. Der Laib liegt mit der Naht nach unten im Topf und wird schräg eingeschnitten. Der Deckel kommt drauf.';
+const SPOKEN = `${cutMeasure ? 'Fünf' : 'Vier'} Bilder: Der Laib liegt mit der Naht nach oben im Gärkorb. Der Korb wird über dem heißen Topf umgedreht, der Laib fällt heraus. Der Laib liegt mit der Naht nach unten im Topf und wird schräg eingeschnitten.${cutMeasure ? ` Der Schnitt sitzt links neben der Mitte und geht ${cutMeasure} tief.` : ''} Der Deckel kommt drauf.`;
 
 /** Radius of one cane ring of the basket wall. */
 const CANE = 2.1;
@@ -158,12 +176,34 @@ const cutLine = `M${CUT.from[0]} ${CUT.from[1]}L${CUT.to[0]} ${CUT.to[1]}`;
 /** A thin arrow straight down, from y to y: the line and its solid head (shared-arrow.ts). */
 const arrowDown = (x: number, from: number, to: number) => straightArrow([x, from], [x, to], SCALE);
 const drop = arrowDown(70, 38, 86);
-const lidDown = arrowDown(70, -18, 25);
+const lidDown = arrowDown(70, -18, 27);
+
 /** The turn that follows frame 1: half a turn, bottom up. */
 const turn = {
   line: `M50 28A20 20 0 0 1 90 ${round(29 - 7 / SCALE)}`,
   head: arrowHeadPath(90, 29, 90, SCALE),
 };
+
+/**
+ * The cut frame: a detail at twice the scale (shared-pot.ts, `loafCutDetail`),
+ * drawn at 1px per unit in the frame of the others (164 by 186px), the loaf on
+ * the base line. Bounds run from both ends of the cut to the left, the blue
+ * measure stands between them, a leader carries the word.
+ */
+const DETAIL_FRAME = { width: 164, height: FRAME.height * SCALE };
+const DETAIL_BASE = round((97.667 - FRAME.top) * SCALE);
+const detail = loafCutDetail(DETAIL_BASE - 0.5);
+const DETAIL_MEASURE_X = Math.round(detail.cut.from[0] - 14) + 0.5;
+const detailLines = {
+  baseLine: `M0 ${DETAIL_BASE}H${DETAIL_FRAME.width}`,
+  cut: `M${detail.cut.from[0]} ${detail.cut.from[1]}L${detail.cut.to[0]} ${detail.cut.to[1]}`,
+  bounds: `M${detail.cut.from[0] - 3} ${detail.cut.from[1]}H${DETAIL_MEASURE_X - 4}M${detail.cut.to[0] - 3} ${detail.cut.to[1]}H${DETAIL_MEASURE_X - 4}`,
+  measure: `M${DETAIL_MEASURE_X} ${detail.cut.from[1]}V${detail.cut.to[1]}`,
+  leader: `M${DETAIL_MEASURE_X} ${detail.cut.from[1]}L${DETAIL_MEASURE_X - 6} ${detail.top - 12}H${DETAIL_MEASURE_X - 34}`,
+  labelAt: [DETAIL_MEASURE_X - 33, detail.top - 15.5],
+  axis: `M${detail.centre} ${detail.top - 10}V${DETAIL_BASE + 3}`,
+};
+const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
 ---
 
 <figure class="step-graphic step-graphic-05" data-step-graphic="05">
@@ -263,6 +303,49 @@ const turn = {
       </p>
     </li>
 
+    {cutMeasure && (
+      <li class="step-graphic__frame" data-frame="cut">
+        <svg
+          class="drawing"
+          viewBox={`0 0 ${DETAIL_FRAME.width} ${DETAIL_FRAME.height}`}
+          width={DETAIL_FRAME.width}
+          height={DETAIL_FRAME.height}
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            <clipPath id={detailClipId}>
+              <path d={detail.shown} />
+            </clipPath>
+          </defs>
+          <path class="drawing__thin" d={detailLines.baseLine} />
+          <g clip-path={`url(#${detailClipId})`}>
+            <path class="drawing__dots" stroke="none" d={detail.outline} />
+            <path class="drawing__thin" d={detail.outline} data-cut="loaf" />
+          </g>
+          <path class="drawing__thin" d={detail.breakLine} data-cut="break" />
+          <path class="drawing__axis" d={detailLines.axis} />
+          <path class="drawing__edge" d={detailLines.cut} data-cut="cut" />
+          <path class="drawing__thin" d={detailLines.bounds + detailLines.leader} />
+          <path class="drawing__measure" d={detailLines.measure} data-cut="measure" />
+          <text
+            class="drawing__label"
+            x={detailLines.labelAt[0]}
+            y={detailLines.labelAt[1]}
+            data-drawing-measure
+          >
+            {glued(cutMeasure)}
+          </text>
+        </svg>
+        <p class="drawing-note step-graphic__caption">
+          <span class="step-graphic__number">4</span>
+          <span>
+            {glued(cutMeasure)} {DRAFT_CUT_CAPTION}
+          </span>
+        </p>
+      </li>
+    )}
+
     <li class="step-graphic__frame" data-frame="4">
       <svg
         class="drawing drawing--scale-150"
@@ -284,7 +367,7 @@ const turn = {
         <path class="drawing__edge" d={POT.knob} />
       </svg>
       <p class="drawing-note step-graphic__caption">
-        <span class="step-graphic__number">4</span>
+        <span class="step-graphic__number">{cutMeasure ? 5 : 4}</span>
         <span>{DRAFT_CAPTIONS[3]}</span>
       </p>
     </li>

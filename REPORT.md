@@ -2124,3 +2124,94 @@ Alle in `.shots/arbeitsplan-z/`, in `vorher/` und `nachher/`, darin `1512/` und 
 - Passt der Kasten unter der Dauer, oder soll er lieber unter dem Text stehen (Text in voller Breite, Plan länger)?
 - Passen 5 s Wartezeit nach einem Klick?
 - Soll über Grafik 07 auf der Starter-Seite „Starter füttern“ stehen, oder reicht die Überschrift „So füttere ich ihn“?
+
+## 29. Fehlende und falsche Grafiken
+
+Stand 2026-12-20, Zweig `design/ideen`, nichts gepusht, Agent „Grafik AE“. Auftrag Punkt 3 und die Topfhöhe (Frage 17). An Rezepttexten, Mengen, Zeiten und Temperaturen ist nichts geändert. Die Übersicht aller Grafiken steht in `docs/grafik-uebersicht.md`.
+
+### Was sich geändert hat
+
+- **Stockgare, neu gezeichnet.** Vorher standen zwei Teigkugeln ohne Gefäß oben links im Kasten. Jetzt steht die Schüssel aus „Dehnen“ und „Falten“ im Schnitt, im selben Rahmen und auf derselben Grundlinie. Beim Wechsel von „Falten“ zu „Stockgare“ bleibt die Schüssel also stehen, nur der Teig steigt.
+  - Der Teig ist bis zum Ziel des Brots gestiegen. Die Strichlinie zeigt den Teig am Anfang, wie in Grafik 06 (Strichlinie heißt „vorher“).
+  - Das Ziel („+50 %“) hängt an einem blauen Maß rechts neben der Schüssel.
+  - Die Höhe ist gerechnet: Die Schüssel fasst bis zur neuen Linie das 1,5-fache Volumen. In dieser Schüssel sind +50 % nur 6 px, das ist ehrlich und zeigt, warum man den Anstieg in einer weiten Schüssel schlecht sieht.
+  - Bei einer Spanne („+30–40 %“) ist die Mitte gezeichnet. Die beiden Enden lägen 1 px auseinander.
+  - Ein Pfeil kommt in der Zeichnung nicht vor. Das Wort „start“ ist entfallen.
+- **Schnitt, an der richtigen Stelle.** Vorher stand er als eigenes Bild „Schnitt“ nach „deckel drauf“. Der Schritttext sagt aber „stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden“, und erst danach kommt der Deckel. Der Schnitt ist deshalb jetzt Bild 4 von „Vom Gärkorb in den Topf“: 1 Laib im Gärkorb, 2 umdrehen, 3 einschneiden, **4 wie der Schnitt sitzt**, 5 Deckel drauf, dann „Backen“. Die Zahl der Bilder am Schritt bleibt 7.
+  - Er ist als Einzelheit im doppelten Maßstab gezeichnet (12 px pro cm). Im normalen Maßstab ist der Schnitt nur 6 px tief, das Maß war kaum zu lesen. Grafik 07 ist schon so eine Einzelheit in größerem Maßstab.
+  - Zu sehen ist die linke Hälfte des Laibs mit Bruchlinie, die Mittellinie, der Schnitt (2 px) und das blaue Maß „1 cm“.
+  - Das Maß kommt weiter aus dem Schritttext. Der Bau bricht ab, wenn der Schritt es nicht nennt.
+- **Focaccia, Backen.** Neu: die Form im Schnitt über die kurze Seite (20 cm), darin die Focaccia mit ihren Dellen. Form 2 px, Teig 1 px mit Raster. Die lange Seite (30 cm) wäre 180 px breit und passt nicht in das Bild.
+- **Ciabatta, Backen.** Neu, zwei Bilder. Bild 1: ein Stück von der Seite auf dem Blech, darunter die Wasserschale, drei dünne Pfeile für den Dampf. Bild 2: ohne Schale, das Stück ist höher, die Strichlinie zeigt es vor dem Backen. Es ist ein Stück von der langen Seite, die anderen liegen dahinter. So stimmt das Bild bei jeder Menge.
+- **Temperatur und Zeit** kommen bei beiden wie bisher aus dem Arbeitsplan. Der Bau prüft jetzt auch, dass der Schritt Blech, Wasserschale und das Herausnehmen nennt.
+- **Topf, 11 cm.** Der Topf ist in 05, 06 und im Equipment 11 cm hoch statt 11,5 cm. Die 11 cm stehen in deiner Liste (I-05, Ikea VARDAGEN). Der gebackene Laib in 06 ist dafür 9 cm statt 9,6 cm hoch und bleibt 1 cm unter dem Rand.
+- **Quadratisches Bild.** Alle neuen Bilder passen in 164 × 164 px und haben genau eine Unterschrift. An Kasten und Bildfolge selbst ist nichts geändert.
+- **Prüfseite `/test/grafiken`:** neu „Stockgare“ mit drei Zielen, „Backen in der Form (Focaccia)“, „Backen auf dem Blech (Ciabatta)“ und der Backschritt der Focaccia als Bildfolge.
+
+### Geänderte sichtbare Texte
+
+Neue Wörter sind Entwürfe (`TODO(valentin)`).
+
+| Wo | Alt | Neu |
+| --- | --- | --- |
+| Stockgare, im Bild | „start“ und „+50 %“ | „+50 %“ |
+| Stockgare, Unterschrift | (nichts) | „1 \| bis +50 % volumen“ (je Brot mit seinem Ziel) |
+| Laibe, Backschritt, Titel über dem Schnitt | „Schnitt“ | „Vom Gärkorb in den Topf“ |
+| Laibe, Backschritt, Unterschrift am Schnitt | (nichts) | „4 \| 1 cm tief, schräg“ |
+| Grafik 05, letztes Bild | „4 \| deckel drauf“ | „5 \| deckel drauf“ |
+| Grafik 05, für Screenreader | „Vier Bilder: … wird schräg eingeschnitten. Der Deckel kommt drauf.“ | „Fünf Bilder: … wird schräg eingeschnitten. Der Schnitt sitzt links neben der Mitte und geht 1 cm tief. Der Deckel kommt drauf.“ |
+| Focaccia, Backen, für Screenreader | „Backen: 22–25 min bei 220 °C, unterste schiene.“ | „Die Form im Schnitt von der Seite, darin die Focaccia mit ihren Dellen.“ |
+| Ciabatta, Backen, für Screenreader | „Backen: 10 min bei 240 °C, mit dampf, dann 10–15 min bei 240 °C, fertig backen.“ | „Das Blech im Schnitt von der Seite, darauf ein Stück Ciabatta. Im ersten Bild steht darunter die Wasserschale, Dampf steigt auf. Im zweiten Bild ist die Schale weg und das Stück ist höher.“ |
+| Prüfseite | (nichts) | „neu Stockgare“, „neu Backen in der Form (Focaccia)“, „neu Backen auf dem Blech (Ciabatta)“, „BR-06 · 050 · Focaccia, Backen“ |
+
+Temperatur und Zeit unter den neuen Blech-Bildern sind unverändert („220 °C“, „22–25 min, unterste schiene“, „240 °C“, „10 min, mit dampf“, „10–15 min, fertig backen“).
+
+### Annahmen
+
+- Der Schnitt ist ein Bild von Grafik 05 und kein eigenes Bild mehr. So bleibt die Folge am Stück und die Nummern laufen durch.
+- Die Einzelheit im doppelten Maßstab ist eine dritte Größe neben den zwei Maßstabsstufen. `docs/SPEC.md` §12 nennt sie jetzt als Einzelheit, wie Grafik 07.
+- Maße ohne Vorgabe: Ciabatta 25 cm lang und 3,5 cm hoch, gebacken 5 cm. Focaccia-Form 20 cm breit und 4 cm hoch, Teig 2,5 cm. Wasserschale 16 cm breit. Nirgends steht ein Maß im Bild.
+- Die Wasserschale steht unter dem Blech auf dem Ofenboden. Der Schritt nennt keinen Ort.
+- `docs/SPEC.md` §12 ist nachgezogen (Topfhöhe, Blech, Stockgare, Schnitt, quadratisches Bild).
+- Zwei kleine Änderungen außerhalb meiner Dateien, weil sie nötig waren: in `EquipmentFigure.astro` die Maßlinie des Topfs (eine Zahl), in `StepCarousel.astro` zwei Angaben an die Zeichnungen. Am Aussehen von Kasten und Bildfolge ist nichts geändert.
+
+### Offene Punkte aus der Übersicht
+
+Die ganze Liste steht in `docs/grafik-uebersicht.md`. Kurz:
+
+- **Passt nicht in ein Quadrat:** Grafik 05 (186 px hoch), Grafik 07 (184 px hoch), Vernähen (166 px hoch), Stückgare beim Toast (191 px breit), Delle im Schnitt (177 px breit). Die Zeile „22–25 min, unterste schiene“ ist breiter als 164 px.
+- **Noch nicht im Stil:** Formen, Stückgare, Dellen, Delle im Schnitt und Teilen haben keine Grundlinie und keine Unterschrift „Nummer | Wort“. Dellen ist mit 5 statt 6 px pro cm gezeichnet, Teilen ist nicht maßstäblich.
+- **Aus dem Equipment übernommen:** Knetmaschine und Toastform (5 px pro cm, Ansicht).
+- **Fehlt:** beim Baguette (nicht veröffentlicht) Formen, Schnitte und Blech. Kleine Vorschläge: Fingerprobe, Focaccia in der Form, Saatenbrot in den Leinsamen.
+
+### Screenshots
+
+Alle in `.shots/grafik-ae/`, in `vorher/` und `nachher/`, darin `1512/` und `390/`:
+
+- `stockgare-br-01.png`, `stockgare-br-02.png` (Spanne), nur nachher auch `stockgare-br-07.png`.
+- `focaccia-backen.png`, `focaccia-dellen.png`.
+- `ciabatta-backen-bild-1.png`, `ciabatta-backen-bild-2.png`.
+- `br-01-schnitt.png`: vorher das Bild „Schnitt“, nachher Bild 4 von Grafik 05.
+- `br-01-topf-05-bild-1.png` bis `-bild-4.png` (nachher bis `-bild-5.png`), `br-01-topf-06-bild-1.png`, `-bild-2.png`: der Topf.
+- `toast-backen.png`: unverändert, zum Vergleich.
+- `test-grafiken.png`: die Prüfseite.
+
+### Prüfungen
+
+Alles in der eigenen Kopie (`$TMPDIR/grafik-ae`), Stand HEAD `f6e2816` plus diese Änderungen.
+
+- `npm run build`: läuft durch, 150 PDFs, keine Warnung.
+- `npm run check`: 0 Fehler, 0 Warnungen, 1 Hinweis (der bekannte in `tests/objektkarte.spec.ts`).
+- `npx prettier --check .`: sauber.
+- `npm run test:content`: die vier erwarteten Negativtests bestehen.
+- Playwright, ganze Suite: 3937 bestanden, 1205 übersprungen, 0 fehlgeschlagen.
+- Keine Baseline erneuert. Die Bild-Baselines des Arbeitsplans zeigen das erste Bild jeder Folge, und das ist unverändert.
+- Angepasst: `tests/step-drawings.spec.ts` (Stockgare in der Schüssel, Volumen nachgerechnet, kein eigenes Bild „Schnitt“), `tests/step-graphics.spec.ts` (Schnitt als Bild 4 von 05 bei allen vier Laiben und beiden Plänen, Form und Blech mit Strichstärken und Dampf, Topf 11 cm, Laib unter dem Rand), `tests/step-carousel.spec.ts` (Prüfseite).
+
+### Fragen an dich
+
+- Passt der Schnitt als vergrößerte Einzelheit ohne Topf, oder soll er im Topf im normalen Maßstab stehen (dann ist das Maß nur 6 px hoch)?
+- Stockgare: Der Anstieg ist ehrlich gerechnet und deshalb klein (6 px bei +50 %). Soll er so bleiben oder deutlicher gezeichnet werden?
+- Ciabatta: Passt ein Stück von der langen Seite, oder möchtest du die Stücke im Querschnitt sehen? Dann ändert sich das Bild mit der Menge.
+- Wo steht deine Wasserschale im Ofen? Gezeichnet ist sie unter dem Blech auf dem Boden.
+- Sollen Formen, Stückgare, Dellen, Delle im Schnitt und Teilen als Nächstes genauso angeglichen werden wie die Stockgare?

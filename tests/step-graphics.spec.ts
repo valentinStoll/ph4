@@ -231,7 +231,7 @@ test('the pictures of a step: drawings and work-step drawings in one row, in the
   expect(picturesAt('BR-01', 'br-01-weizenbrot').nacht).toEqual({
     '060': ['Dehnen 3', 'Falten (Coil Folds) 4', 'Stockgare 1'],
     '070': ['Einrollen 5', 'Spannen 5', 'Vernähen 3'],
-    '090': ['Vom Gärkorb in den Topf 4', 'Schnitt 1', 'Backen 2'],
+    '090': ['Vom Gärkorb in den Topf 5', 'Backen 2'],
   });
   // The Roggenmischbrot names no goal of the Stockgare: no drawing of it.
   expect(picturesAt('BR-03', 'br-03-roggenmischbrot').tag['050']).toEqual([
@@ -242,7 +242,7 @@ test('the pictures of a step: drawings and work-step drawings in one row, in the
     '070': ['Dehnen 3', 'Falten (Coil Folds) 4', 'Stockgare 1'],
     '080': ['Einrollen 5', 'Spannen 5'],
     '090': ['Vernähen 3'],
-    '110': ['Vom Gärkorb in den Topf 4', 'Schnitt 1', 'Backen 2'],
+    '110': ['Vom Gärkorb in den Topf 5', 'Backen 2'],
   });
   expect(picturesAt('BR-05', 'br-05-sauerteig-toast').tag).toEqual({
     '040': ['Kneten 1'],
@@ -291,16 +291,17 @@ test('Backen shows the times and temperatures of its own step, in both plans', a
 // Valentin, 2026-12-20: temperature and times belong to the work plan and may
 // differ per bread; the drawing is the same. Toast, Focaccia and Ciabatta bake
 // outside the pot: the toast shows the loaf tin of the equipment sheet, the
-// two tray breads temperature and time alone (no drawing of the tray exists).
+// focaccia its tin and the ciabatta its tray in section (shared-tray.ts;
+// Valentin, 2026-12-20: "Blech-Zeichnung ja").
 test("Backen outside the pot: the bread's own temperature and time, as its step says them", async ({
   page,
 }) => {
   for (const [slug, vessel, phases] of [
     ['br-05-sauerteig-toast', 'loaf-tin', [['200 °C', '35–40 min, mit deckel']]],
-    ['br-06-focaccia', 'none', [['220 °C', '22–25 min, unterste schiene']]],
+    ['br-06-focaccia', 'focaccia-tin', [['220 °C', '22–25 min, unterste schiene']]],
     [
       'br-07-ciabatta',
-      'none',
+      'tray',
       [
         ['240 °C', '10 min, mit dampf'],
         ['240 °C', '10–15 min, fertig backen'],
@@ -338,8 +339,188 @@ test("Backen outside the pot: the bread's own temperature and time, as its step 
       await expect(figure.locator('[data-equipment="loaf-tin"]')).toHaveCount(
         vessel === 'loaf-tin' ? 1 : 0,
       );
+      // One drawing per phase, 164px wide like every frame, lower than wide (it fits a square).
+      const sizes = await figure
+        .locator('svg.drawing')
+        .evaluateAll((drawings) =>
+          drawings.map((svg) => [
+            svg.clientWidth || svg.getBoundingClientRect().width,
+            svg.getBoundingClientRect().height,
+          ]),
+        );
+      expect(sizes).toHaveLength(phases.length);
+      if (vessel !== 'loaf-tin') {
+        for (const [width, height] of sizes) {
+          expect(width).toBe(164);
+          expect(height).toBeLessThanOrEqual(164);
+        }
+      }
     }
   }
+});
+
+// Valentin, 2026-12-20: "Focaccia: Beim Backen fehlt die Grafik komplett.
+// Ciabatta: Beim Backen fehlen zwei Grafiken, einmal mit Dampf, einmal ohne."
+test('the tray drawings: tin and tray are 2px, dough 1px with the raster, steam as three arrows', async ({
+  page,
+}) => {
+  const partsOf = (slug: string) =>
+    page
+      .locator('.work-plan__table:not([hidden]) [data-step-graphic="06"] svg.drawing')
+      .evaluateAll((drawings) =>
+        drawings.map((svg) => {
+          const widths = (name: string) =>
+            [...svg.querySelectorAll(`[data-bake="${name}"]`)].map(
+              (part) => getComputedStyle(part).strokeWidth,
+            );
+          const box = (name: string) =>
+            svg.querySelector<SVGGraphicsElement>(`[data-bake="${name}"]`)?.getBBox();
+          return {
+            steam: svg.getAttribute('data-steam'),
+            tin: widths('tin'),
+            tray: widths('tray'),
+            dish: widths('dish'),
+            dough: widths('dough'),
+            before: svg.querySelectorAll('[data-bake="before"].drawing__hidden').length,
+            arrows: svg.querySelectorAll('[data-bake="steam"]').length,
+            heads: svg.querySelectorAll('.drawing__arrowhead').length,
+            dots: svg.querySelectorAll('.drawing__dots').length,
+            tinWidth: box('tin')?.width,
+            doughHeight: box('dough')?.height,
+            blue: [...svg.querySelectorAll('path')].filter(
+              (path) => getComputedStyle(path).stroke === 'rgb(26, 53, 196)',
+            ).length,
+            texts: svg.querySelectorAll('text').length,
+          };
+        }),
+      );
+  await openPage(page, recipeUrl('br-06-focaccia'));
+  const [focaccia, ...noMore] = await partsOf('br-06-focaccia');
+  expect(noMore).toEqual([]);
+  expect(focaccia).toMatchObject({
+    tin: ['2px'],
+    dough: ['1px'],
+    dots: 1,
+    arrows: 0,
+    blue: 0,
+    texts: 0,
+  });
+  // The tin across its short side: 20 cm at 6px per cm, and the lips of its rim.
+  expect(focaccia.tinWidth).toBe(126);
+
+  await openPage(page, recipeUrl('br-07-ciabatta'));
+  const [withSteam, without] = await partsOf('br-07-ciabatta');
+  expect(withSteam).toMatchObject({
+    steam: 'on',
+    tray: ['2px'],
+    dish: ['2px'],
+    dough: ['1px'],
+    arrows: 3,
+    heads: 3,
+    before: 0,
+    dots: 1,
+    blue: 0,
+    texts: 0,
+  });
+  // Without the dish: no steam; the piece is higher, the dashed line is the piece as it went in.
+  expect(without).toMatchObject({
+    steam: 'off',
+    tray: ['2px'],
+    dish: [],
+    dough: ['1px'],
+    arrows: 0,
+    heads: 0,
+    before: 1,
+    dots: 1,
+  });
+  expect(without.doughHeight!).toBeGreaterThan(withSteam.doughHeight! + 6);
+});
+
+// Valentin, 2026-12-20: the cut frame stood after "deckel drauf". The step
+// says "stürzen, leicht bemehlen und … einschneiden", then the lid: the frame
+// is the fourth of drawing 05, between "einschneiden" and "deckel drauf".
+test('how the cut is set: a frame of drawing 05, before the lid goes on', async ({ page }) => {
+  for (const slug of [
+    'br-01-weizenbrot',
+    'br-02-vollkornbrot',
+    'br-03-roggenmischbrot',
+    'br-04-saatenbrot',
+  ]) {
+    for (const plan of ['nacht', 'tag']) {
+      await openPage(page, recipeUrl(slug, `?plan=${plan}`));
+      const figure = page.locator('.work-plan__table:not([hidden]) [data-step-graphic="05"]');
+      const captions = await figure
+        .locator('.step-graphic__caption')
+        .evaluateAll((lines) =>
+          lines.map((line) =>
+            [...line.querySelectorAll(':scope > span')]
+              .map((part) => (part.textContent ?? '').replace(/\s+/g, ' ').trim())
+              .join(' '),
+          ),
+        );
+      expect(captions, `${slug} ${plan}`).toEqual([
+        '1 laib im gärkorb',
+        '2 über dem topf umdrehen',
+        '3 einschneiden',
+        '4 1 cm tief, schräg',
+        '5 deckel drauf',
+      ]);
+      const cut = figure.locator('[data-frame="cut"] svg');
+      const parts = await cut.evaluate((svg) => {
+        const stroke = (selector: string) =>
+          getComputedStyle(svg.querySelector(selector)!).strokeWidth;
+        const loaf = svg.querySelector<SVGGraphicsElement>('[data-cut="loaf"]')!.getBBox();
+        const measure = svg.querySelector<SVGGraphicsElement>('[data-cut="measure"]')!.getBBox();
+        return {
+          loaf: stroke('[data-cut="loaf"]'),
+          cut: stroke('[data-cut="cut"]'),
+          loafWidth: loaf.width,
+          measureHeight: measure.height,
+          blue: [...svg.querySelectorAll('path')].filter(
+            (path) => getComputedStyle(path).stroke === 'rgb(26, 53, 196)',
+          ).length,
+          label: (svg.querySelector('[data-drawing-measure]')?.textContent ?? '')
+            .replace(/\s+/g, ' ')
+            .trim(),
+          width: svg.getBoundingClientRect().width,
+        };
+      });
+      expect(parts).toMatchObject({ loaf: '1px', cut: '2px', blue: 1, label: '1 cm', width: 164 });
+      // A detail at twice the scale "Arbeit": the loaf 20 cm at 12px per cm, the cut 12px deep.
+      expect(Math.abs(parts.loafWidth - 240)).toBeLessThan(2);
+      expect(parts.measureHeight).toBeCloseTo(12, 1);
+      // The measure is the one the step says.
+      const stepText = (await figure
+        .locator('xpath=ancestor::tr')
+        .locator('.work-plan__step-text')
+        .textContent())!.replace(/\s+/g, ' ');
+      expect(stepText).toMatch(/1\scm tief schräg einschneiden/);
+    }
+  }
+  // No cut frame at a bread that is not cut, and no drawing "Schnitt" of its own anywhere.
+  await openPage(page, recipeUrl('br-05-sauerteig-toast'));
+  await expect(page.locator('[data-frame="cut"], [data-drawing="cut"]')).toHaveCount(0);
+});
+
+// Q17 (Valentin, 2026-12-20): the pot body is 11 cm high, as on the equipment sheet.
+test('the pot of 05 and 06 is 11 cm high, and the baked loaf stays below its rim', async ({
+  page,
+}) => {
+  await openPage(page, recipeUrl('br-01-weizenbrot'));
+  const pot = await page
+    .locator('.work-plan__table:not([hidden]) [data-step-graphic="06"] [data-lid="off"] svg')
+    .evaluate((svg) => {
+      const scale =
+        svg.getBoundingClientRect().height / (svg as SVGSVGElement).viewBox.baseVal.height;
+      const [body] = [...svg.querySelectorAll<SVGGraphicsElement>('.drawing__section')];
+      const loaf = svg.querySelector<SVGGraphicsElement>('.drawing__dots')!.getBBox();
+      const box = body.getBBox();
+      return { height: box.height * scale, clearance: (loaf.y - box.y) * scale };
+    });
+  // 11 cm at 6px per cm.
+  expect(pot.height).toBeCloseTo(66, 1);
+  // The top of the baked loaf lies at least 1 cm below the rim.
+  expect(pot.clearance).toBeGreaterThanOrEqual(6);
 });
 
 test('both plans render their drawings with ids of their own, and the visible one finds its rasters', async ({

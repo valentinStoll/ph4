@@ -31,7 +31,8 @@ import '../../styles/drawing.css';
 import './step-frame.css';
 import DraftTag from '../DraftTag.astro';
 import EquipmentFigure from '../EquipmentFigure.astro';
-import { LOAF_IN_POT, POT, POT_SCALE } from './shared-pot';
+import { LOAF_IN_POT, LOAF_RISEN_IN_POT, POT, POT_SCALE } from './shared-pot';
+import { CIABATTA_TRAY, FOCACCIA_TIN } from './shared-tray';
 
 /** One state of the bake: what stands above and below its pot. */
 export interface BakePhase {
@@ -40,6 +41,11 @@ export interface BakePhase {
    * loaf). Only the pot reads it; another vessel says its state in `label`.
    */
   lid?: boolean;
+  /**
+   * Only the tray reads it: with the dish of water and its steam (the piece
+   * as it went in) or without (the dish is gone, the piece is baked).
+   */
+  steam?: boolean;
   /** "250", without the unit. */
   degrees: string;
   /** "20" or "20–25", without the unit. */
@@ -63,11 +69,13 @@ interface Props {
   /**
    * What the bread is baked in (work-plan rebuild, 2026-12-20). The drawing is
    * not redrawn per bread: "pot" is this drawing; "loaf-tin" reuses the tin
-   * with its lid from the equipment sheet as it is; "none" where no drawing of
-   * the vessel exists (the tray): temperature and time stand alone. With
-   * another vessel than the pot, `phases` is required.
+   * with its lid from the equipment sheet as it is; "focaccia-tin" and "tray"
+   * are the side sections of shared-tray.ts (Valentin, 2026-12-20:
+   * "Blech-Zeichnung ja"); "none" where no drawing of the vessel exists (the
+   * baguette): temperature and time stand alone. With another vessel than the
+   * pot, `phases` is required.
    */
-  vessel?: 'pot' | 'loaf-tin' | 'none';
+  vessel?: 'pot' | 'loaf-tin' | 'focaccia-tin' | 'tray' | 'none';
   /** Kept for the callers; the drawing has no ids of its own any more. */
   instance?: string;
 }
@@ -120,6 +128,8 @@ const phases = (givenPhases ?? (await phasesOfRecipe())).map((phase) => ({
 const SPOKEN = {
   pot: 'Zwei Töpfe im Schnitt. Links mit Deckel: der eingeschnittene Laib. Rechts ohne Deckel: der Laib ist höher, der Schnitt ist aufgegangen.',
   'loaf-tin': 'Die Toastform mit Deckel von der langen Seite.',
+  'focaccia-tin': 'Die Form im Schnitt von der Seite, darin die Focaccia mit ihren Dellen.',
+  tray: 'Das Blech im Schnitt von der Seite, darauf ein Stück Ciabatta. Im ersten Bild steht darunter die Wasserschale, Dampf steigt auf. Im zweiten Bild ist die Schale weg und das Stück ist höher.',
   none: `Backen: ${phases.map((phase) => `${phase.minutes} min bei ${phase.degrees} °C, ${phase.label}`).join(', dann ')}.`,
 }[vessel];
 
@@ -139,18 +149,8 @@ const LOAF_IN = {
   cut: `M${LOAF_IN_POT.cut.from[0]} ${LOAF_IN_POT.cut.from[1]}L${LOAF_IN_POT.cut.to[0]} ${LOAF_IN_POT.cut.to[1]}`,
 };
 
-/**
- * The loaf after the oven spring: higher (10 cm), and the cut has opened. It
- * stays below the rim of the pot (Valentin, 2026-12-20).
- * The flap above the cut has lifted to an edge (the ear), the dough from
- * under it has come out to its left.
- */
-const LOAF_RISEN = {
-  outline:
-    'M38 92.5C31 92.5 28.6 87 29.6 80C31 69.5 36 63.8 42 62.4C45.6 61.6 50 62.4 54 65C53.4 61.4 51.6 57.6 48.6 54.4C55 54.8 62 54.2 70 54.2C91 54.2 108.4 64.5 110.4 80C111.4 87 109 92.5 102 92.5Z',
-  // Where the old surface ends on the left of the opened cut.
-  rim: 'M42 62.4C41.4 63.6 41.6 64.8 42.6 65.8',
-};
+/** The loaf after the oven spring, below the rim of the pot (shared-pot.ts). */
+const LOAF_RISEN = LOAF_RISEN_IN_POT;
 ---
 
 <figure class="step-graphic step-graphic-06" data-step-graphic="06" data-vessel={vessel}>
@@ -162,6 +162,55 @@ const LOAF_RISEN = {
       >
         <p class="step-graphic-06__temperature">{glued(phase.degrees, '°C')}</p>
         {vessel === 'loaf-tin' && <EquipmentFigure kind="loaf-tin" />}
+        {vessel === 'focaccia-tin' && (
+          <svg
+            class="drawing"
+            viewBox={`0 0 ${FOCACCIA_TIN.width} ${FOCACCIA_TIN.height}`}
+            width={FOCACCIA_TIN.width}
+            height={FOCACCIA_TIN.height}
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path class="drawing__thin" d={FOCACCIA_TIN.baseLine} />
+            <path class="drawing__dots" stroke="none" d={FOCACCIA_TIN.dough} />
+            <path class="drawing__thin" d={FOCACCIA_TIN.surface} data-bake="dough" />
+            <path class="drawing__edge" d={FOCACCIA_TIN.tin} data-bake="tin" />
+          </svg>
+        )}
+        {vessel === 'tray' && (
+          <svg
+            class="drawing"
+            viewBox={`0 0 ${CIABATTA_TRAY.width} ${CIABATTA_TRAY.height}`}
+            width={CIABATTA_TRAY.width}
+            height={CIABATTA_TRAY.height}
+            aria-hidden="true"
+            focusable="false"
+            data-steam={phase.steam ? 'on' : 'off'}
+          >
+            <path class="drawing__thin" d={CIABATTA_TRAY.baseLine} />
+            {phase.steam ? (
+              <>
+                <path class="drawing__dots" stroke="none" d={CIABATTA_TRAY.pieceIn} />
+                <path class="drawing__thin" d={CIABATTA_TRAY.pieceIn} data-bake="dough" />
+                <path class="drawing__thin" d={CIABATTA_TRAY.water} />
+                <path class="drawing__edge" d={CIABATTA_TRAY.dish} data-bake="dish" />
+                {CIABATTA_TRAY.steam.map((arrow) => (
+                  <>
+                    <path class="drawing__thin" d={arrow.line} data-bake="steam" />
+                    <path class="drawing__arrowhead" d={arrow.head} />
+                  </>
+                ))}
+              </>
+            ) : (
+              <>
+                <path class="drawing__dots" stroke="none" d={CIABATTA_TRAY.pieceRisen} />
+                <path class="drawing__thin" d={CIABATTA_TRAY.pieceRisen} data-bake="dough" />
+                <path class="drawing__hidden" d={CIABATTA_TRAY.pieceIn} data-bake="before" />
+              </>
+            )}
+            <path class="drawing__edge" d={CIABATTA_TRAY.tray} data-bake="tray" />
+          </svg>
+        )}
         {vessel === 'pot' && (
           <svg
             class="drawing drawing--scale-150"

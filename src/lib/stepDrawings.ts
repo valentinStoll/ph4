@@ -8,11 +8,14 @@
  * (`stepDrawingsOf`): if it is not in the step text word for word, the build
  * stops.
  *
- * - cut: the loaf in cross-section with the slanted cut, "1 cm", at the step
- *   that names it. Only the breads that are cut: BR-01 to BR-04.
- * - rise: at the Stockgare the dough ball before ("start") and after, with
- *   the goal of this bread ("+50 %"). A recipe that names no goal has no
- *   such drawing (Roggenmischbrot, Focaccia): the gap is right.
+ * - cut: how the cut is set, "1 cm", at the step that names it. Only the
+ *   breads that are cut: BR-01 to BR-04. Since 2026-12-20 it is no picture of
+ *   its own: it is the frame of drawing 05 after "einschneiden" and before
+ *   the lid goes on (`stepPicturesOf` hands the measure to 05), because the
+ *   step says "stürzen, leicht bemehlen und … einschneiden" and then the lid.
+ * - rise: at the Stockgare the dough in the bowl, risen to the goal of this
+ *   bread ("+50 %"), the dough at the start dashed. A recipe that names no
+ *   goal has no such drawing (Roggenmischbrot, Focaccia): the gap is right.
  *
  * Toast, Focaccia and Ciabatta are not cut (Valentin, 2026-12-19, Einbau 24);
  * they show how they are shaped:
@@ -56,10 +59,13 @@ const DIVIDE: StepDrawing = {
 function saidBy(drawing: StepDrawing, factor: number): string[] {
   switch (drawing.kind) {
     case 'cut':
+      // The measure, and the words of its caption ("1 cm tief, schräg").
+      return [drawing.measure, 'tief', 'schräg'];
     case 'tin-rise':
       return [drawing.measure];
     case 'rise':
-      return [drawing.goal];
+      // The goal, and the words of its caption ("bis +50 % volumen").
+      return [drawing.goal, 'bis', 'Volumen'];
     case 'rolls':
       return ['in 3 gleich schwere Stücke teilen', 'eng aufrollen', 'mit der Naht nach unten'];
     case 'dimples':
@@ -172,7 +178,8 @@ export function goalPercents(goal: string): number[] {
  * - kneader (09, the stand mixer of the equipment): at the toast's step that
  *   says "kneten".
  * - basket-to-pot (05) and bake (06): at the step that turns the loaf out,
- *   cuts it and bakes it in the pot with and without the lid. 06 reads its
+ *   cuts it and bakes it in the pot with and without the lid. 05 shows how
+ *   the cut is set as its fourth frame (see "cut" above). 06 reads its
  *   times from that step itself and stops the build if they are not there.
  *
  * - coil-fold (02, "Falten (Coil Folds)"): after 01 at every fold step whose
@@ -193,8 +200,10 @@ export function goalPercents(goal: string): number[] {
  *
  * - bake at a bread that is not baked in the pot (toast, focaccia, ciabatta,
  *   baguette): drawing 06 with the temperatures and times of that bread and
- *   another vessel: the loaf tin of the equipment sheet (toast), or none
- *   where no drawing of the vessel exists (the tray). Every number and word
+ *   another vessel: the loaf tin of the equipment sheet (toast), the tin of
+ *   the focaccia and the tray of the ciabatta in section (shared-tray.ts,
+ *   Valentin, 2026-12-20: "Blech-Zeichnung ja"), or none where no drawing of
+ *   the vessel exists (the baguette, not published). Every number and word
  *   of such a phase is checked against the step text (`said`).
  */
 export type StepGraphic =
@@ -204,7 +213,8 @@ export type StepGraphic =
   | { kind: 'bench-tension' }
   | { kind: 'stitch' }
   | { kind: 'kneader' }
-  | { kind: 'basket-to-pot' }
+  /** `cutMeasure`: the measure of the cut of this step, set by `stepPicturesOf`. */
+  | { kind: 'basket-to-pot'; cutMeasure?: string }
   | { kind: 'bake'; oven?: OvenBake };
 
 /** One state of a bake that is not in the pot: what stands above and below the vessel. */
@@ -215,11 +225,13 @@ export interface OvenPhase {
   minutes: string;
   /** The word after the time ("mit deckel"), as the step says it. */
   label: string;
+  /** The tray only: with the dish of water and its steam, or without. */
+  steam?: boolean;
 }
 
 /** A bake outside the pot: the vessel drawn (if a drawing of it exists) and its phases. */
 export interface OvenBake {
-  vessel: 'loaf-tin' | 'none';
+  vessel: 'loaf-tin' | 'focaccia-tin' | 'tray' | 'none';
   phases: OvenPhase[];
   /** What the bake step must say, word for word, for these phases to stand. */
   said: string[];
@@ -287,20 +299,29 @@ const BAKE_TOAST: StepGraphic = {
 const BAKE_FOCACCIA: StepGraphic = {
   kind: 'bake',
   oven: {
-    vessel: 'none',
+    vessel: 'focaccia-tin',
     phases: [{ degrees: '220', minutes: '22–25', label: 'unterste schiene' }],
+    // "Form": the vessel drawn is the tin the step before fills.
     said: ['Auf der untersten Schiene 22–25 min bei 220 °C backen'],
   },
 };
 const BAKE_CIABATTA: StepGraphic = {
   kind: 'bake',
   oven: {
-    vessel: 'none',
+    vessel: 'tray',
     phases: [
-      { degrees: '240', minutes: '10', label: 'mit dampf' },
-      { degrees: '240', minutes: '10–15', label: 'fertig backen' },
+      { degrees: '240', minutes: '10', label: 'mit dampf', steam: true },
+      { degrees: '240', minutes: '10–15', label: 'fertig backen', steam: false },
     ],
-    said: ['auf 240 °C vorheizen', '10 min mit Dampf backen', '10–15 min fertig backen'],
+    // What the drawing shows is said too: the tray, the dish of water, and that it goes out.
+    said: [
+      'auf 240 °C vorheizen',
+      'aufs heiße Blech setzen',
+      'einer Schale Wasser',
+      '10 min mit Dampf backen',
+      'die Wasserschale herausnehmen',
+      '10–15 min fertig backen',
+    ],
   },
 };
 const BAKE_BAGUETTE: StepGraphic = {
@@ -437,7 +458,7 @@ export type StepPicture = {
   frames: number;
 } & (
   | { from: 'graphic'; graphic: StepGraphic }
-  | { from: 'drawing'; drawing: StepDrawing }
+  | { from: 'drawing'; drawing: Exclude<StepDrawing, { kind: 'cut' }> }
   /** Drawing 07 "Starter füttern": no step of a recipe, the starter page shows it. */
   | { from: 'starter-feeding' }
 );
@@ -452,7 +473,10 @@ export const STARTER_FEEDING_PICTURE: StepPicture = {
   from: 'starter-feeding',
 };
 
-type PictureKind = StepGraphic['kind'] | StepDrawing['kind'];
+type CutDrawing = Extract<StepDrawing, { kind: 'cut' }>;
+/** The small drawings that are pictures of their own (the cut is a frame of 05). */
+type ShownDrawing = Exclude<StepDrawing, CutDrawing>;
+type PictureKind = StepGraphic['kind'] | ShownDrawing['kind'];
 
 /**
  * Label and number of frames of every kind, in the order of the work at one
@@ -474,7 +498,6 @@ const PICTURES: [PictureKind, { label: string; frames: number }][] = [
   ['tin-rise', { label: 'Stückgare', frames: 1 }],
   ['divide', { label: 'Teilen', frames: 1 }],
   ['basket-to-pot', { label: 'Vom Gärkorb in den Topf', frames: 4 }],
-  ['cut', { label: 'Schnitt', frames: 1 }],
   ['dimples', { label: 'Dellen', frames: 1 }],
   ['dimple-section', { label: 'Delle im Schnitt', frames: 1 }],
   ['bake', { label: 'Backen', frames: 2 }],
@@ -487,8 +510,25 @@ export function stepPicturesOf(
   recipeCode: string,
   plan: RecipePlan,
 ): Record<string, StepPicture[]> {
-  const drawings = stepDrawingsOf(recipeCode, plan);
-  const graphics = stepGraphicsOf(recipeCode, plan);
+  const checkedDrawings = stepDrawingsOf(recipeCode, plan);
+  const checkedGraphics = stepGraphicsOf(recipeCode, plan);
+  // The cut is a frame of drawing 05 at its step, not a picture of its own.
+  const drawings: Record<string, ShownDrawing[]> = {};
+  const graphics: Record<string, StepGraphic[]> = { ...checkedGraphics };
+  for (const [number, atStep] of Object.entries(checkedDrawings)) {
+    const cut = atStep.find((drawing): drawing is CutDrawing => drawing.kind === 'cut');
+    drawings[number] = atStep.filter((drawing): drawing is ShownDrawing => drawing.kind !== 'cut');
+    if (!cut) continue;
+    const cutMeasure = cut.measure;
+    if (!graphics[number]?.some((graphic) => graphic.kind === 'basket-to-pot')) {
+      throw new Error(
+        `stepPictures: ${recipeCode}, plan "${plan.id}", step ${number} has a cut but not drawing 05 to show it in`,
+      );
+    }
+    graphics[number] = graphics[number].map((graphic) =>
+      graphic.kind === 'basket-to-pot' ? { ...graphic, cutMeasure } : graphic,
+    );
+  }
   const numbers = [...new Set([...Object.keys(drawings), ...Object.keys(graphics)])].sort();
   return Object.fromEntries(
     numbers.map((number) => {
@@ -499,6 +539,8 @@ export function stepPicturesOf(
           ...(graphic.kind === 'bake' && graphic.oven
             ? { frames: graphic.oven.phases.length }
             : {}),
+          // Drawing 05 with the frame of the cut.
+          ...(graphic.kind === 'basket-to-pot' && graphic.cutMeasure ? { frames: 5 } : {}),
           kind: graphic.kind,
           from: 'graphic' as const,
           graphic,
