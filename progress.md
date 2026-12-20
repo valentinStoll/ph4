@@ -89,7 +89,7 @@ Valentin (verbatim):
 - 85c5799: /test/mehl reset; it globs src/components/flour-finder/NN-*.astro. Variants B and C removed (FlourPantryQuiet, FlourPantryMinimal, flour-mix-fills.css). The live FlourPantry stays until Valentin chooses.
 - Running: version 01 "tueten" (flour bags, Valentin's impulse), version 02 "kontaktbogen" (photo contact sheet). Queued: version 03 (typographic direction), then the two small fixes (Ciabatta notes, BR-01 toggle at 360 px). At most 2 agents at once (token-intensive).
 
-## Work-step drawings, round 4 (2026-12-20, branch design/ideen) — RUNNING (agent I, resumed)
+## Work-step drawings, round 4 (2026-12-20, branch design/ideen) — DONE (agent I), waiting for Valentin
 
 Valentin (verbatim):
 > Feedback zu den Grafiken auf /test/grafiken (weiter nur auf der Testseite):
@@ -105,7 +105,8 @@ Valentin (verbatim):
   > Mach mit Fable bei den Grafiken der Runde 4 weiter, wo der Agent stehengeblieben ist.
   > Grafik 2 Coil Fold: Die Idee ist verstanden, aber nur ein bisschen davon zeigen, nicht so stark wie ich es beschrieben habe. Der Teig soll zusammenhängen und an einem Stück herunterhängen, nicht in dünnen Bahnen.
   > Wenn Runde 4 fertig ist: Ein Agent geht über alle Grafiken der gesamten Seite (Arbeitsschritt-Grafiken, Equipment-Zeichnungen, Zeichnungen im Arbeitsplan, Mehl-Tüten, Brot-Grafiken usw.) und analysiert, ob und wo man etwas vereinheitlichen sollte, damit alle im gleichen Stil sind. Das Ergebnis als Bericht mit Vorschlägen an mich, noch nichts ändern.
-- Queued after round 4: agent J, style analysis of every drawing on the site, report only (docs/grafik-stil-analyse.md), no changes.
+- Done: 4bff3a0 (01 shared bowl and hand), 665b0ef (02 bowl from 01, dough in one piece), 1060dc1 (new 08 shown as 03b, five frames), 2f65980 (04 shorter flaps), 5d99398 (05 taller pot in section, shared-pot.ts), 741a5d7 (06 same pot, loaf under the rim). Shots .shots/grafiken/runde-4/.
+- Running after round 4: agent J, style analysis of every drawing on the site, report only (docs/grafik-stil-analyse.md), no changes.
 - Starts when one of the flour agents G/H is done (very token-intensive work: at most 2 agents at once, CLAUDE.md).
 
 ## Work-step drawings and flour pantry variants (2026-12-19, branch design/ideen) — IN PROGRESS
