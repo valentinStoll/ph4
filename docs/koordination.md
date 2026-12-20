@@ -19,7 +19,6 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Files |
 |---|---|---|
-| Mehl Q (Fable) | flour finder fixes, whole "Alles zum Mehl" section (points 1, 2) | src/components/FlourFinder.astro, src/components/flour-finder/*, FlourTable.astro, FlourOverview.astro, FlourOverviewNote.astro, HomeFoldSection.astro (only if needed), src/styles/menu-card.css, src/lib/flourFinderRows.ts, src/lib/breadDrawings.ts, src/lib/flourBagGeometry.ts, the flour part of src/pages/index.astro, tests/home.spec.ts and flour tests |
 | Stil T (Fable) | drawing style unification (point 5) and the 03b caption | src/components/step-graphics/* (drawings and shared-*.ts), StepDrawings.astro (phase column), EquipmentFigure.astro / EquipmentSheet.astro (pot), ScheduleBar*.astro/.css (dough stipple, arrows), DrawingPatterns.astro, MarginNote.astro (arrow only), src/pages/test/grafiken.astro, their tests; tests/design.spec.ts only after Q has committed |
 | Karte S (Fable) | object card in place, /test/objektkarte variants a and b (point 6) | src/components/TitleBlock.astro, TitleBlock props in src/pages/rezepte/[slug].astro, new src/pages/test/objektkarte.astro, new card components, tests of these; reads but does not edit flour-finder/BreadDrawing.astro |
 
@@ -31,6 +30,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Commits |
 |---|---|---|
+| Mehl Q | flour finder fixes, open bar for the flour sheet, REPORT section 20 | 6bea83b |
 | Rezepte R | recipe texts point 3 | e8f398b |
 | Stil P | style analysis addendum (Fable) | 30f83f3 |
 | Einbau O | flour finder 05 live on the home page, REPORT.md section 19 | 0ffbd0b, 483ddee, 8275156 |
