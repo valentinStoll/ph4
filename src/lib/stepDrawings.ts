@@ -427,22 +427,39 @@ export function stepGraphicsOf(
 /**
  * The pictures of a step (work-plan rebuild, Valentin, 2026-12-20): the small
  * drawings and the work-step drawings of one step in one row, in the order of
- * the work. StepCarousel.astro shows one frame at a time, with one dot per
- * frame; `label` names the move of the hands above the frame.
+ * the work. StepCarousel.astro shows one frame at a time, with two arrows to
+ * step through them; `label` names the move of the hands above the frame.
  */
 export type StepPicture = {
   /** The move of the hands ("Dehnen"), shown above every frame of the picture. */
   label: string;
-  /** Number of frames: one dot each. */
+  /** Number of frames. */
   frames: number;
-} & ({ from: 'graphic'; graphic: StepGraphic } | { from: 'drawing'; drawing: StepDrawing });
+} & (
+  | { from: 'graphic'; graphic: StepGraphic }
+  | { from: 'drawing'; drawing: StepDrawing }
+  /** Drawing 07 "Starter füttern": no step of a recipe, the starter page shows it. */
+  | { from: 'starter-feeding' }
+);
+
+/**
+ * Drawing 07 as a series (starter page; Valentin, 2026-12-20: "Grafik 07 auch
+ * als Bildfolge mit Pfeilen"). The label is the title Valentin gave the drawing.
+ */
+export const STARTER_FEEDING_PICTURE: StepPicture = {
+  label: 'Starter füttern',
+  frames: 4,
+  from: 'starter-feeding',
+};
 
 type PictureKind = StepGraphic['kind'] | StepDrawing['kind'];
 
 /**
  * Label and number of frames of every kind, in the order of the work at one
  * step. The labels of 01 to 09 are the titles Valentin gave the drawings
- * (/test/grafiken); TODO(valentin): the labels of the small drawings (before:
+ * (/test/grafiken); 03 and 03b stand here with his short titles "Einrollen"
+ * and "Spannen" (2026-12-20), the check page keeps the long names of the
+ * drawings. TODO(valentin): the labels of the small drawings (before:
  * the mono line under each) and "Kneten" are drafts.
  */
 const PICTURES: [PictureKind, { label: string; frames: number }][] = [
@@ -450,8 +467,8 @@ const PICTURES: [PictureKind, { label: string; frames: number }][] = [
   ['stretch-fold', { label: 'Dehnen', frames: 3 }],
   ['coil-fold', { label: 'Falten (Coil Folds)', frames: 4 }],
   ['rise', { label: 'Stockgare', frames: 1 }],
-  ['roll-up', { label: 'Einrollen beim Formen', frames: 5 }],
-  ['bench-tension', { label: 'Auf der Arbeitsfläche spannen', frames: 5 }],
+  ['roll-up', { label: 'Einrollen', frames: 5 }],
+  ['bench-tension', { label: 'Spannen', frames: 5 }],
   ['stitch', { label: 'Vernähen', frames: 3 }],
   ['rolls', { label: 'Formen', frames: 1 }],
   ['tin-rise', { label: 'Stückgare', frames: 1 }],

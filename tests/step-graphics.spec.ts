@@ -132,8 +132,8 @@ const shownGraphics = (page: Page) =>
 const LABELS: Record<string, string> = {
   '01': 'Dehnen',
   '02': 'Falten (Coil Folds)',
-  '03': 'Einrollen beim Formen',
-  '08': 'Auf der Arbeitsfläche spannen',
+  '03': 'Einrollen',
+  '08': 'Spannen',
   '04': 'Vernähen',
   '05': 'Vom Gärkorb in den Topf',
   '06': 'Backen',
@@ -230,7 +230,7 @@ test('the pictures of a step: drawings and work-step drawings in one row, in the
     );
   expect(picturesAt('BR-01', 'br-01-weizenbrot').nacht).toEqual({
     '060': ['Dehnen 3', 'Falten (Coil Folds) 4', 'Stockgare 1'],
-    '070': ['Einrollen beim Formen 5', 'Auf der Arbeitsfläche spannen 5', 'Vernähen 3'],
+    '070': ['Einrollen 5', 'Spannen 5', 'Vernähen 3'],
     '090': ['Vom Gärkorb in den Topf 4', 'Schnitt 1', 'Backen 2'],
   });
   // The Roggenmischbrot names no goal of the Stockgare: no drawing of it.
@@ -240,7 +240,7 @@ test('the pictures of a step: drawings and work-step drawings in one row, in the
   ]);
   expect(picturesAt('BR-04', 'br-04-saatenbrot').nacht).toEqual({
     '070': ['Dehnen 3', 'Falten (Coil Folds) 4', 'Stockgare 1'],
-    '080': ['Einrollen beim Formen 5', 'Auf der Arbeitsfläche spannen 5'],
+    '080': ['Einrollen 5', 'Spannen 5'],
     '090': ['Vernähen 3'],
     '110': ['Vom Gärkorb in den Topf 4', 'Schnitt 1', 'Backen 2'],
   });

@@ -13,8 +13,9 @@
  *
  * Work-step drawing 07 "Starter füttern" (Valentin, 2026-12-20: built in)
  * stands first under "So füttere ich ihn", above the text sections, without
- * a rule (B-095). Its ratio is the one of the content (`feeding.ratio`), its
- * words are drafts.
+ * a rule (B-095): a series in a box with two arrows, like the pictures of a
+ * work-plan step (StepCarousel.astro; Valentin, 2026-12-20). Its ratio is
+ * the one of the content (`feeding.ratio`), its words are drafts.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
@@ -29,7 +30,8 @@ import StarterCardDrawing from '../components/StarterCardDrawing.astro';
 import Button from '../components/Button.astro';
 import MarginNote from '../components/MarginNote.astro';
 import DrawingPatterns from '../components/DrawingPatterns.astro';
-import StarterFeeding from '../components/step-graphics/07-starter-fuettern.astro';
+import StepCarousel from '../components/StepCarousel.astro';
+import { STARTER_FEEDING_PICTURE } from '../lib/stepDrawings';
 import { resolvePhoto } from '../lib/photos';
 import { stripDraftMarker } from '../lib/draftText';
 import { getStarter } from '../lib/recipes';
@@ -107,7 +109,11 @@ const cardFields = [
         <SectionHeading id="fuettern">So füttere ich ihn</SectionHeading>
         <!-- TODO(valentin): add concrete feeding steps; the sections are drafts. -->
         <div class="starter-work__feeding" data-starter-feeding>
-          <StarterFeeding />
+          <StepCarousel
+            pictures={[STARTER_FEEDING_PICTURE]}
+            number="starter"
+            groupLabel="Bilder zu „Starter füttern“"
+          />
         </div>
         <div class="starter-work__sections">
           {starter.sections.map((section, index) => (
@@ -223,7 +229,8 @@ const cardFields = [
     margin-top: 18px;
   }
 
-  /* The feeding drawing under the heading. No rule between it and the first
+  /* The feeding drawing under the heading: drawing 07 as a series in a box,
+   * like the pictures of a work-plan step (StepCarousel.astro). No rule between it and the first
    * section: only rules between sections separate anything (B-095). */
   .starter-work__feeding {
     margin-top: 22px;

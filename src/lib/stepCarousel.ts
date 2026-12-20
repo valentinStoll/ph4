@@ -1,31 +1,37 @@
 /**
  * Client side of the step carousel (StepCarousel.astro): shows one frame at a
- * time, the dots pick a frame, and the frames change by themselves while the
- * step is in view.
+ * time, the two arrows step through the frames, and the frames change by
+ * themselves while the step is in view.
  *
  * - One clock for the whole page: all carousels in view change at the same
  *   moment, so the page moves in one beat instead of flickering.
- * - The run pauses under a mouse pointer and while a dot has the focus. A
- *   click on a dot or an arrow key stops it for that step; it starts again
- *   when the step has left the view and comes back.
+ * - The run pauses under a mouse pointer and while an arrow has the keyboard
+ *   focus. A click on an arrow (or an arrow key) holds the frame for
+ *   STEP_CAROUSEL_RESUME_MS; then the run goes on by itself (Valentin,
+ *   2026-12-20: "nach einem Klick nach ein paar Sekunden wieder von selbst
+ *   weiterlaufen"). The pointer still resting on the arrow after a click does
+ *   not keep the run paused: it pauses again when the pointer comes back.
  * - `prefers-reduced-motion`: no run (the fade is switched off in CSS).
  * - Browsers without `@media (scripting)` keep the stacked layout: the
  *   script does nothing there.
  */
 
-/** Time one frame stands (Valentin: "etwa alle 1 s"; a caption needs a little longer). */
+/** Time one frame stands (Valentin: "Takt 1,5 s passt"). */
 export const STEP_CAROUSEL_INTERVAL_MS = 1500;
+/** After a click the frame stands this long before the run goes on. */
+export const STEP_CAROUSEL_RESUME_MS = 5000;
 
 interface Carousel {
   root: HTMLElement;
   frames: HTMLElement[];
-  dots: HTMLButtonElement[];
+  position: HTMLElement | null;
+  status: HTMLElement | null;
   index: number;
   inView: boolean;
   hovered: boolean;
   focused: boolean;
-  /** The user picked a frame: no run until the step comes into view again. */
-  stopped: boolean;
+  /** The user picked a frame: no run before this time (ms, `Date.now()`). */
+  heldUntil: number;
 }
 
 const carousels = new Map<HTMLElement, Carousel>();
@@ -44,20 +50,12 @@ function show(carousel: Carousel, index: number) {
   const active = carousel.frames[carousel.index];
   for (const picture of carousel.root.querySelectorAll('.step-carousel__picture'))
     picture.classList.toggle('is-active', picture.contains(active));
-  carousel.dots.forEach((dot, at) => {
-    if (at === carousel.index) {
-      dot.setAttribute('aria-current', 'true');
-      dot.removeAttribute('tabindex');
-    } else {
-      dot.removeAttribute('aria-current');
-      dot.tabIndex = -1;
-    }
-  });
+  if (carousel.position) carousel.position.textContent = `${carousel.index + 1} / ${count}`;
   carousel.root.dataset.index = String(carousel.index);
 }
 
 const runs = (carousel: Carousel) =>
-  carousel.inView && !carousel.hovered && !carousel.focused && !carousel.stopped;
+  carousel.inView && !carousel.hovered && !carousel.focused && Date.now() >= carousel.heldUntil;
 
 function tick() {
   for (const [root, carousel] of carousels) {
@@ -77,41 +75,50 @@ function syncClock() {
   }
 }
 
-function pick(carousel: Carousel, index: number, focus: boolean) {
-  carousel.stopped = true;
+/** The user steps to a frame: it stands for a while, and a screen reader hears where it is. */
+function pick(carousel: Carousel, index: number) {
+  carousel.heldUntil = Date.now() + STEP_CAROUSEL_RESUME_MS;
   show(carousel, index);
-  if (focus) carousel.dots[carousel.index]?.focus();
+  if (carousel.status) {
+    const label = carousel.root
+      .querySelector('.step-carousel__picture.is-active > .step-carousel__label')
+      ?.textContent?.trim();
+    // TODO(valentin): draft wording, heard by screen readers only.
+    carousel.status.textContent =
+      `Bild ${carousel.index + 1} von ${carousel.frames.length}` + (label ? `: ${label}` : '');
+  }
 }
 
 function setUp(root: HTMLElement) {
   const frames = [...root.querySelectorAll<HTMLElement>('.step-graphic__frame')];
-  const dots = [...root.querySelectorAll<HTMLButtonElement>('.step-carousel__dot')];
+  const arrows = [...root.querySelectorAll<HTMLButtonElement>('[data-carousel-arrow]')];
   root.dataset.ready = '';
   if (frames.length === 0) return;
-  if (dots.length > 0 && dots.length !== frames.length) {
-    console.error(
-      `step carousel ${root.dataset.step}: ${dots.length} dots for ${frames.length} frames`,
-    );
-  }
   const carousel: Carousel = {
     root,
     frames,
-    dots,
+    position: root.querySelector<HTMLElement>('[data-carousel-position]'),
+    status: root.querySelector<HTMLElement>('[data-carousel-status]'),
     index: 0,
     inView: false,
     hovered: false,
     focused: false,
-    stopped: false,
+    heldUntil: 0,
   };
   show(carousel, 0);
   if (frames.length < 2) return;
   carousels.set(root, carousel);
 
-  dots.forEach((dot, at) => {
-    dot.addEventListener('click', () => pick(carousel, at, false));
-  });
+  for (const arrow of arrows) {
+    const by = arrow.dataset.carouselArrow === 'previous' ? -1 : 1;
+    arrow.addEventListener('click', () => {
+      // The pointer rests on the arrow: that is no wish to pause.
+      carousel.hovered = false;
+      pick(carousel, carousel.index + by);
+    });
+  }
   root.addEventListener('keydown', (event) => {
-    if (!(event.target instanceof HTMLElement) || !event.target.matches('.step-carousel__dot'))
+    if (!(event.target instanceof HTMLElement) || !event.target.matches('[data-carousel-arrow]'))
       return;
     const to = {
       ArrowRight: carousel.index + 1,
@@ -123,7 +130,7 @@ function setUp(root: HTMLElement) {
     }[event.key];
     if (to === undefined) return;
     event.preventDefault();
-    pick(carousel, to, true);
+    pick(carousel, to);
   });
   root.addEventListener('pointerenter', (event) => {
     if (event.pointerType === 'mouse') carousel.hovered = true;
@@ -131,8 +138,9 @@ function setUp(root: HTMLElement) {
   root.addEventListener('pointerleave', () => {
     carousel.hovered = false;
   });
-  root.addEventListener('focusin', () => {
-    carousel.focused = true;
+  // Keyboard focus pauses the run; the focus a mouse click leaves on an arrow does not.
+  root.addEventListener('focusin', (event) => {
+    carousel.focused = event.target instanceof Element && event.target.matches(':focus-visible');
   });
   root.addEventListener('focusout', () => {
     carousel.focused = false;
@@ -147,9 +155,7 @@ export function initStepCarousels() {
     (entries) => {
       for (const entry of entries) {
         const carousel = carousels.get(entry.target as HTMLElement);
-        if (!carousel) continue;
-        carousel.inView = entry.isIntersecting;
-        if (!entry.isIntersecting) carousel.stopped = false;
+        if (carousel) carousel.inView = entry.isIntersecting;
       }
     },
     { threshold: 0.5 },

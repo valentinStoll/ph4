@@ -42,6 +42,10 @@ const shownDrawings = (page: Page) =>
           )!;
           const cell = drawing.closest<HTMLElement>('th, td')!;
           const picture = drawing.closest<HTMLElement>('.step-carousel__picture')!;
+          const bounds = (
+            drawing.closest<HTMLElement>('[data-step-carousel]') ?? cell
+          ).getBoundingClientRect();
+          const tableRight = drawing.closest('table')!.getBoundingClientRect().right;
           const strokes = [...svg.querySelectorAll<SVGElement>('path, rect, circle')].map(
             (shape) => getComputedStyle(shape).stroke,
           );
@@ -102,12 +106,15 @@ const shownDrawings = (page: Page) =>
               plain(picture.querySelector('.step-graphic__note .draft-tag')?.textContent),
             caption: plain(drawing.querySelector('.step-drawings__caption')?.textContent),
             ariaHidden: svg.getAttribute('aria-hidden'),
+            // Inside its box (the carousel), which may reach over the duration
+            // column up to the right edge of the table (tests/step-carousel.spec.ts).
             insideCell:
-              box.right <= cell.getBoundingClientRect().right + 0.5 &&
+              box.right <= bounds.right + 0.5 &&
+              bounds.right <= tableRight + 0.5 &&
               [...svg.querySelectorAll('text')].every(
                 (label) =>
                   label.getBoundingClientRect().left >= box.left - 0.5 &&
-                  label.getBoundingClientRect().right <= cell.getBoundingClientRect().right + 0.5,
+                  label.getBoundingClientRect().right <= bounds.right + 0.5,
               ),
           };
         })

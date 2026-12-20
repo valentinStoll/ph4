@@ -8,9 +8,12 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DrawingPatterns from '../../components/DrawingPatterns.astro';
 import StepCarousel from '../../components/StepCarousel.astro';
+import { STARTER_FEEDING_PICTURE } from '../../lib/stepDrawings';
 
 /**
- * The drawings in Valentin's order (titles from his brief). 08 is the extra
+ * The drawings in Valentin's order (titles from his brief; these stay the
+ * names of the drawings, the work plan shows 03 and 03b with the short titles
+ * "Einrollen" and "Spannen"). 08 is the extra
  * drawing he asked for after 03 (2026-12-20): the roll is pulled towards the
  * body on the bench and tightens; the page shows it as "03b" in its place.
  */
@@ -91,6 +94,14 @@ const components = new Map(
             <StepCarousel recipeCode={code} plan={plan} number={number} />
           </div>
         ))}
+        <div class="step-graphics-check__carousel">
+          <p class="t-mono">Starter · Starter füttern</p>
+          <StepCarousel
+            pictures={[STARTER_FEEDING_PICTURE]}
+            number="starter"
+            groupLabel="Bilder zu „Starter füttern“"
+          />
+        </div>
       </div>
     </section>
   </div>
@@ -114,7 +125,8 @@ const components = new Map(
   }
 
   .step-graphics-check__carousel {
-    width: 192px;
+    width: 320px;
+    max-width: 100%;
   }
 
   .step-graphics-check__title {

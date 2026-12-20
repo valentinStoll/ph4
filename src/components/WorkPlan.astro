@@ -36,11 +36,15 @@
  * rotation vary a little per step (`noteLook`), so the notes look drawn by hand.
  *
  * Pictures (work-plan rebuild, Valentin, 2026-12-20): a step has ONE place
- * for pictures, the step carousel (StepCarousel.astro) with one frame at a
- * time. On a laptop it stands beside the step text, in the text cell (while
- * the table is wide enough for both: a container query; in a narrower table
- * under the text); on a phone under the text, before the duration. The phase
- * column holds the phase name only, and no step has a row of drawings.
+ * for pictures, the step carousel (StepCarousel.astro), a framed box with
+ * one frame at a time. On a laptop the box stands at the far right of the
+ * plan, under the duration of its step and flush with the right edge of the
+ * table: it reaches out of the text cell over the duration column, so the
+ * step text only gives way by the rest of the box and the durations stay in
+ * one column (while the table is wide enough for both: a container query; in
+ * a narrower table the box stands under the text). On a phone it stands
+ * under the text, before the duration. The phase column holds the phase name
+ * only, and no step has a row of drawings.
  */
 import type { RecipePlan, RecipeStep } from '../lib/recipes';
 import { SITE_NOTES } from '../content/site';
@@ -81,9 +85,22 @@ function noteLook(stepNumber: string, slot: number) {
   return NOTE_LOOKS[(Number(stepNumber) / 10 + slot * 2) % NOTE_LOOKS.length];
 }
 
-/** True when a step has pictures: its carousel stands beside (or under) the step text. */
+/** True when a step has pictures: its box stands at the right of (or under) the step text. */
 const hasPictures = (plan: RecipePlan, number: string) =>
   (stepPicturesOf(recipeCode, plan)[number] ?? []).length > 0;
+
+/**
+ * The two small drawings that are wider than a frame of 164px (StepDrawings.astro:
+ * the tin with its measure, the dimple in section). A plan that shows one of
+ * them gives all its boxes that width, so the boxes of one plan have one left edge.
+ */
+const WIDE_PICTURES: Record<string, number> = { 'tin-rise': 191, 'dimple-section': 177 };
+function frameWidthOf(plan: RecipePlan): number {
+  const kinds = Object.values(stepPicturesOf(recipeCode, plan))
+    .flat()
+    .map((picture) => (picture.from === 'drawing' ? picture.drawing.kind : ''));
+  return Math.max(164, ...kinds.map((kind) => WIDE_PICTURES[kind] ?? 0));
+}
 
 /** Groups consecutive steps of the same phase (one <tbody> each). */
 function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
@@ -100,7 +117,12 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
 
 <div class="work-plan">
   {plans.map((plan) => (
-    <table class="work-plan__table" data-plan={plan.id} hidden={plan.id !== activePlan}>
+    <table
+      class="work-plan__table"
+      data-plan={plan.id}
+      hidden={plan.id !== activePlan}
+      style={`--carousel-frame-width: ${frameWidthOf(plan)}px`}
+    >
       <caption class="visually-hidden">Arbeitsplan „{plan.label}“</caption>
       <thead>
         <tr>
@@ -281,13 +303,13 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
   }
 
   .work-plan__duration {
-    width: 84px;
+    width: var(--duration-width);
     text-align: right;
     white-space: nowrap;
   }
 
   .work-plan__text {
-    padding: 13px 16px 13px 0;
+    padding: 13px var(--text-gap) 13px 0;
     font-size: var(--fs-step);
     line-height: var(--lh-body);
   }
@@ -298,33 +320,53 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
   }
 
   /*
-   * A step with pictures: the carousel under the words. Where the table is
-   * wide enough for both (a laptop at 1512), it stands beside them instead.
+   * A step with pictures: the box under the words. Where the table is wide
+   * enough for both (a laptop at 1512), the box stands at the far right
+   * instead, under the duration.
    */
   .work-plan {
     container: work-plan / inline-size;
+    /* Width of the duration column and the gap between the text cell and it. */
+    --duration-width: 84px;
+    --text-gap: 16px;
+    /*
+     * A box at the right reaches over the duration column up to the right
+     * edge of the table and starts under the line of the duration (16px + one
+     * line of 18px, then 12px of air).
+     */
+    --box-overhang: calc(var(--duration-width) + var(--text-gap));
+    --box-drop: 33px;
+    /* Gap between the words and a box under them. */
+    --box-gap: 16px;
   }
 
   .work-plan__step--pictured :global(.step-carousel) {
-    margin-top: 16px;
+    margin-top: var(--box-gap);
   }
 
-  @container work-plan (min-width: 780px) {
-    .work-plan__step--pictured {
-      display: grid;
-      /* 192px: the widest drawing (the toast tin with its measure); one left edge for all. */
-      grid-template-columns: minmax(0, 1fr) 192px;
-      column-gap: 24px;
-      align-items: start;
-    }
+  /* Without the script all frames stand in rows: the box stays under the words. */
+  @media (scripting: enabled) {
+    @container work-plan (min-width: 780px) {
+      .work-plan__step--pictured {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 24px;
+        align-items: start;
+      }
 
-    .work-plan__step--pictured :global(.step-carousel) {
-      margin-top: 3px;
-    }
+      .work-plan__step--pictured :global(.step-carousel) {
+        position: relative;
+        z-index: 1;
+        /* As wide as its frame: the negative margin must not squeeze it. */
+        width: max-content;
+        max-width: none;
+        margin: var(--box-drop) calc(-1 * var(--box-overhang)) 0 0;
+      }
 
-    /* The note ends where the words end: the picture stands to its right. */
-    .work-plan__text .work-plan__step--pictured :global(.work-plan__note) {
-      --text-overhang: 0px;
+      /* The note ends where the words end: the box stands to its right. */
+      .work-plan__text .work-plan__step--pictured :global(.work-plan__note) {
+        --text-overhang: 0px;
+      }
     }
   }
 
@@ -401,6 +443,17 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
 
   /* Mobile: phase as a heading line, AG number left, duration below the text. */
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    /*
+     * The duration stands under the text here. A phone on its side is wide
+     * enough for the box beside the text: it stays in the text cell, level
+     * with the first line.
+     */
+    .work-plan {
+      --box-overhang: 0px;
+      --box-drop: 3px;
+      --box-gap: 12px;
+    }
+
     .work-plan__table,
     .work-plan__phase-run,
     .work-plan__table caption {
@@ -442,10 +495,6 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
     .work-plan__text {
       padding: 12px 0 0;
       font-size: var(--fs-body);
-    }
-
-    .work-plan__step--pictured :global(.step-carousel) {
-      margin-top: 12px;
     }
 
     .work-plan__row > .work-plan__duration {
