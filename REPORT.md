@@ -1292,3 +1292,37 @@ Grafik 06 zeigt bei jedem Rezept und Plan die Zeiten und Temperaturen aus dem ei
 - Grafik 05 endet mit „deckel drauf“, Grafik 06 beginnt mit demselben Topf mit Deckel. Passt die Dopplung?
 - Die Temperatur in Grafik 06 ist 48 px groß. Die Schriftskala der Seite kennt 40 und 56 px.
 - Länge des Arbeitsplans: so lassen oder die Grafiken einklappbar machen?
+
+## 19. Einbau des Mehl-Finders (Fassung 05)
+
+Stand 2026-12-20, Zweig `design/ideen`, nichts gepusht. „Was kann ich mit meinem Mehl backen?“ auf der Startseite ist jetzt Fassung 05 („Tüten neu“), genau so, wie sie auf `/test/mehl` stand: Tüten, Brot-Grafiken, Liste A, Foto am Namen, ausgegraute Brote, Grauton und Toast-Ecken unverändert. Die bisherige Fassung mit den Mehl-Balken ist weg. Der Abschnitt hat seinen Platz und seinen Anker behalten (`#mehl-vorrat`, im Blatt „Alles zum Mehl“ unter „Welches Mehl ergibt welches Brot?“).
+
+Bilder unter `.shots/einbau-mehl/` (nicht im Repo), Abschnitt aufgeklappt: `vorher-1512.png`, `vorher-1280.png`, `vorher-390.png` (alte Fassung) und `nachher-…` (Fassung 05). Zum Vergleich `referenz-testseite-05-1512.png` und `-390.png`: Fassung 05 auf der alten Prüfseite, aus einem älteren Bau, darum dort noch das kräftigere Weizen-Ohr und der Toast als Trapez.
+
+### Was sich geändert hat
+
+- Fassung 05 ist jetzt eine feste Komponente der Startseite: `src/components/FlourFinder.astro`, die Teile in `src/components/flour-finder/` (Tüte, Brotliste, Brot-Grafik) und die Rechnungen in `src/lib/`.
+- Entfernt: die alte Fassung (`FlourPantry.astro` mit ihrem Skript), die Fassungen 01, 03 und 04, die Vorschläge der ersten Runde (Tüten, Brote, Namenslisten) und die Prüfseite `/test/mehl`. Die Seite hatte keinen Zweck mehr, die Startseite zeigt jetzt dasselbe. Was du dort angesehen hast, steht weiter in der Git-Geschichte.
+- Welches Foto zu welcher Variante gehört, steht jetzt an einer einzigen Stelle (`src/lib/variantPhotos.ts`). Die Rezeptseite und das Foto am Namen im Mehl-Finder lesen beide von dort. Es zeigt sich nichts anders als vorher.
+- Die Textliste (`npm run texte`) führt die Texte des neuen Abschnitts. Die Zeilen der Mehl-Balken sind raus.
+
+### Entwürfe zum Freigeben
+
+Unverändert als Entwurf markiert: der Titel „Was kann ich mit meinem Mehl backen?“, „ich habe zu hause“ über den Tüten, und die Texte nur für Screenreader („fehlt: …“, „kann ich backen: … von …“, „Foto von … ansehen“, „Foto: …“, „Schließen“).
+
+### Prüfungen
+
+- Die Tests der alten Fassung sind ersetzt durch Tests für Fassung 05 (`tests/home.spec.ts`): Tüten an- und abwählen, helles Mehl vorausgewählt, Quadrate der Liste A (gefüllt oder gestrichelt), ein Brot mit Varianten nur grau, wenn keine geht (Focaccia und Ciabatta genauso), Foto am Namen beim Darüberfahren und mit der Tastatur (Laptop), Auge und X mit dem richtigen Foto oder „foto folgt“ (Handy), jeder Name führt zur Variante im Rezept, nichts verschiebt sich beim Wählen (CLS 0), sichtbarer Tastaturfokus, keine Skriptfehler, ohne JavaScript alles lesbar und verlinkt.
+- Eine bestehende Prüfung angepasst (`tests/design.spec.ts`, Schriftskala): Die Variantennamen im Mehl-Finder sind 16 px mit Zeilenabstand 1,3. Das liegt außerhalb der Schriftskala der Seite, so stand es aber in Fassung 05. Sie sind jetzt ausdrücklich ausgenommen, wie die Temperatur in Grafik 06.
+- Vergleichsbilder: keines erneuert. Die Bilder der Startseite zeigen den Abschnitt zugeklappt, sie haben sich nicht geändert.
+- In einer eigenen Kopie (Stand `1d1ad04` mit den Rezept-Commits von Agent N, dazu meine Änderungen): Build ohne Warnung mit 150 PDFs, `npm run check` 0/0/0, Prettier sauber, Inhaltstest ohne Fehler, volle Suite 3729 bestanden, 1143 übersprungen, 0 fehlgeschlagen.
+
+### Annahmen
+
+- Der Abschnitt heißt in den Reihenfolge-Tests weiter `flour-pantry`, damit die Reihenfolge der Startseite unverändert geprüft bleibt.
+- Die Augen-Knöpfe am Handy trugen dasselbe Merkmal wie die Brote, darum bekam auch ein Auge den Zustand „fehlt“. Man sah davon nichts. Das Merkmal heißt jetzt anders, sonst ist nichts geändert.
+
+### Offen für Valentin
+
+- Die Variantennamen im Mehl-Finder (16 px, Zeilenabstand 1,3) liegen außerhalb der Schriftskala der Seite (17 px oder 15 px, Zeilenabstand 1,35 oder 1,45). So lassen oder an die Skala anpassen?
+- `docs/TEXTE.md` ist nicht neu erzeugt. Sie war schon vorher nicht mehr aktuell (Fotos der Varianten), und die Rezepttexte ändern sich gerade. Am besten einmal `npm run texte`, wenn die Rezepte fertig sind.
