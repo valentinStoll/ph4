@@ -1445,6 +1445,80 @@ Beide Pläne eines Brots haben dieselben Werte. Die vier Laibe (BR-01 bis BR-04)
 - Ciabatta über Nacht: Soll der Zeitplan mit 2,5 h rechnen (der Mitte)? Dann rückt alles ab 14:00 um 30 min nach hinten und die Gesamtdauer wird ca. 27,5 h.
 - Welche Variante soll jeweils vorausgewählt sein? Vorschlag siehe oben.
 
+## 22. Objektkarte
+
+Auftrag vom 2026-12-20, Punkt 6, mit den zwei Nachträgen zur Starterseite.
+
+### Was sich geändert hat
+
+Rezeptseiten (alle sieben Brote, beide Pläne, alle Varianten):
+
+- Die Karte hat jetzt ein Raster: zwei gleich breite Spalten, eine dünne Linie, eine Zeilenhöhe (57 px, am Handy 50 px), eine Schrift für Namen und Werte. Jede Zelle ist eine Spalte breit oder geht über beide.
+- Hydration und Mehlanteile stehen im selben Raster wie blatt, plan, dauer und stand. Vorher teilten sie sich ihre Zeile frei auf, darum lagen die senkrechten Linien versetzt.
+  - Ein Wert: ganze Breite.
+  - Zwei Werte: nebeneinander.
+  - Drei Werte: hydration über die ganze Breite, die zwei Anteile darunter nebeneinander.
+  - Vier Werte (Toast mit Vollkorn): zwei mal zwei.
+- Oben rechts steht der Laib des Brots aus dem Mehl-Finder, 128 px breit. Er steht auf der Linie unter dem Namen. Die Zuordnung ist dieselbe wie im Mehl-Finder (nach Blattnummer, ein Laib je Brot, nicht je Variante).
+- Am Handy fehlt der Name wie bisher (er steht direkt darüber als Überschrift). Dort stehen blatt und stand links untereinander, der Laib rechts daneben über beide Zeilen, darunter Hydration und Anteile.
+- Die Werte wechseln weiter mit Plan, Variante und Menge.
+
+Starterseite:
+
+- Dasselbe Raster. Oben rechts steht das Glas aus der Arbeitsschritt-Grafik 07 „Starter füttern“, und zwar das vierte Bild (Tuch, Gummiband, Starter auf das Doppelte gestiegen). Dieses Bild liest sich klein am besten, weil es das Glas so zeigt, wie man den Starter kennt. Die anderen drei Bilder sind ohne Bildtext nicht zu verstehen.
+- Die Grafik ist unverändert eingebunden. Die Karte zeigt nur den Ausschnitt mit dem Glas, auf 60 % verkleinert (am Handy 52 %). Maßlinie, „start“, „×2“ und die Bildtexte bleiben in der Karte weg, sie wären zu klein.
+- Das ASCII-Glas steht nicht in der Karte.
+
+Im PDF kommt die Objektkarte nicht vor, dort hat sich nichts geändert.
+
+### Nur zum Anschauen: `/test/objektkarte/`
+
+Nicht verlinkt, nicht in der Sitemap, nicht auf der Seite. Gezeigt für BR-01, BR-05 und BR-07.
+
+- a) Anhänger: oben ein Streifen mit dem Loch rechts, darunter die Karte. Die oberen Ecken sind abgeschnitten. Das Loch ist ein echtes Loch, der Hintergrund scheint durch. Die Karte hängt 2,5° schräg, die linke Seite tiefer, weil das Loch rechts sitzt.
+- b) Wie a), an einer Schnur an einem Nagel. Die Schnur ist eine Schlaufe: ein Faden läuft vor der Karte ins Loch, einer dahinter. Die Schnur pendelt um den Nagel (0,7° nach jeder Seite), die Karte dreht sich um das Loch (1° nach jeder Seite) und folgt der Schnur leicht verzögert. Eine halbe Schwingung dauert 2,6 s. Nur CSS, kein Skript. Bei „Bewegung reduzieren“ hängt die Karte still wie in a).
+
+### Geänderte sichtbare Texte
+
+Keine. Kein Feldname und kein Wert ist umformuliert, gekürzt oder weggefallen.
+
+### Annahmen
+
+- Bei drei oder vier Werten ist die Karte eine Zeile höher als vorher. Wechselt man zwischen einer Variante mit zwei und einer mit drei Werten (Vollkornbrot), ändert sich die Höhe der Karte um eine Zeile. Die Alternative wären Drittel- und Viertelspalten gewesen, also wieder versetzte Linien.
+- Die Zeile mit Name und Laib ist zwei Zeilen hoch, damit der Laib Platz hat.
+- Am Handy ist die Karte höher als vorher (drei bis vier Zeilen statt zwei), weil der Laib dazukommt.
+- Auf der Starterseite ist das Feld blatt am Handy zwei Zeilen hoch, so hoch wie das Glas daneben.
+- Die Pendelbewegung nutzt die vorhandene Kurve `--ease-sweep`. Die Dauer steht in der Komponente, nicht in den Tokens. Kommt b) auf die Seite, gehört sie in die Tokens.
+
+### Screenshots
+
+Alle in `.shots/karte-s/`, jeweils bei 1512 und 390.
+
+- Karte vorher und nachher: `vorher-br-01-…`, `nachher-br-01-…`, ebenso `br-05`, `br-07` und `starter`.
+- Testseite ganz: `nachher-test-1512.png`, `nachher-test-390.png`.
+- Bewegung von b), vier Bilder über eine halbe Schwingung: `nachher-test-b-bild1-…` bis `nachher-test-b-bild4-…`.
+- Alle sieben Brote bei 1280 zur Kontrolle: `pruef-br-01-1280.png` bis `pruef-br-07-1280.png`.
+
+### Prüfungen
+
+Geprüft in einer Kopie auf dem Stand nach dem Stil der Grafiken (Abschnitt 23), mit diesen Änderungen:
+
+- `npm run build`: läuft durch, 150 PDFs, keine Warnung.
+- `npm run check`: 0 Fehler, 0 Warnungen.
+- `prettier --check .`: sauber.
+- `npm run test:content`: läuft durch.
+- Ganze Playwright-Suite: 3778 bestanden, 0 fehlgeschlagen, 1154 übersprungen.
+- Neu: `tests/objektkarte.spec.ts`. Es prüft das Raster auf allen Rezeptseiten und Varianten, den Laib oben rechts, die Starterkarte, die Testseite ohne Konsolenfehler, den Drehpunkt am Loch und den Stillstand bei „Bewegung reduzieren“.
+- Angepasst: `tests/recipe.spec.ts` (drei und vier Werte stehen jetzt in zwei Zeilen statt in einer) und `tests/step-graphics.spec.ts` (die Grafik 07 wird auf der Starterseite in der Arbeitsspalte gezählt, weil ihr Glas nun auch in der Karte steht).
+- Keine Vergleichsbilder erneuert.
+
+### Offen für Valentin
+
+- Anhänger a) oder b), oder die Karte so lassen wie jetzt?
+- Falls b): Wo soll der Nagel sitzen? Mein Vorschlag ist oben in der Seitenspalte, über der Stückliste.
+- Ist die Höhe der Karte bei drei und vier Werten in Ordnung, oder sollen die Anteile lieber wieder in einer Zeile stehen (dann mit schmaleren Spalten)?
+- Starterkarte: Passt das vierte Bild der Grafik 07, oder lieber das erste (Glas mit dem Rest)?
+
 ## 23. Stil der Grafiken
 
 Stand 2026-12-20, Agent "Stil T". Grundlage ist `docs/grafik-stil-analyse.md` mit Valentins Entscheidungen. Die Regeln stehen jetzt in `docs/SPEC.md` §12 und im Kopf von `src/styles/drawing.css`.
