@@ -23,6 +23,10 @@ variants:
 recommendedPlan: tag
 # 2026-12-20 (order point 3): the fold sentence is a margin note now (Valentin's words);
 # overnight Stockgare 2–3 h (Valentin), its schedule segment 3–4 h from the starter.
+# 2026-12-20 (order point 4): the schedule counts the overnight Stockgare with 2,5 h
+# (Valentin), so everything after it starts 30 min later (bar lower bound + 15 min
+# as at the loaves: 1 h starter and salt + 2,5 h + 15 min). The total stays "ca. 27 h"
+# (morning feed to out of the oven, rounded to whole hours as on every recipe: 27,05 h).
 plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): prüfen
   - id: tag
     label: An einem Tag
@@ -77,22 +81,22 @@ plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): 
         - { from: 0, to: 12, kind: starter, label: starter, duration: "über nacht" }
         - { from: 12, to: 16, kind: starter, label: starter, duration: "3–6 h" }
         - { from: 16, to: 16.75, kind: dough, label: autolyse, duration: "45 min" }
-        - { from: 16.75, to: 20, kind: dough, label: stockgare, duration: "3–4 h" }
-        - { from: 20, to: 36, kind: fridge, label: kühlschrank, duration: "12–16 h" }
-        - { from: 36, to: 37.5, kind: dough, label: akklimatisieren, duration: "1–2 h" }
-        - { from: 37.5, to: 38.17, kind: dough, label: ruhen, duration: "30–40 min" }
-        - { from: 38.17, to: 38.55, kind: oven, label: ofen, duration: "20–25 min" }
-        - { from: 38.55, to: 39.17, kind: cool, label: auskühlen, duration: "30–40 min" }
-      ticks: [0, 12, 16, 16.75, 17.25, 17.75, 18.25, 18.75, 19.25, 20, 36, 37.5, 38.17]
+        - { from: 16.75, to: 20.5, kind: dough, label: stockgare, duration: "3–4 h" }
+        - { from: 20.5, to: 36.5, kind: fridge, label: kühlschrank, duration: "12–16 h" }
+        - { from: 36.5, to: 38, kind: dough, label: akklimatisieren, duration: "1–2 h" }
+        - { from: 38, to: 38.67, kind: dough, label: ruhen, duration: "30–40 min" }
+        - { from: 38.67, to: 39.05, kind: oven, label: ofen, duration: "20–25 min" }
+        - { from: 39.05, to: 39.67, kind: cool, label: auskühlen, duration: "30–40 min" }
+      ticks: [0, 12, 16, 16.75, 17.25, 17.75, 18.25, 18.75, 19.25, 20.5, 36.5, 38, 38.67]
       notes:
         - { at: 0, text: "starter raus, füttern", row: 0, align: left }
         - { at: 12, text: "nochmal füttern", row: 1, align: left }
         - { at: 16, text: "mehl + wasser mischen", row: 2, align: left }
         - { at: 16.75, text: "starter + salz rein", row: 0, align: left }
         - { at: 17.75, text: "falten, nasse hände", row: 1, align: left }
-        - { at: 20, text: "in die dose, kühlschrank", row: 2, align: left }
-        - { at: 37.5, text: "teilen", row: 1, align: left, factors: [1, 1.5, 2] }
-        - { at: 38.17, text: "ab in den ofen", row: 0, align: right }
+        - { at: 20.5, text: "in die dose, kühlschrank", row: 2, align: left }
+        - { at: 38, text: "teilen", row: 1, align: left, factors: [1, 1.5, 2] }
+        - { at: 38.67, text: "ab in den ofen", row: 0, align: right }
 bakeTimeHint: false  # loaf hint does not fit tin/tray bakes, TODO(valentin): eigene werte
 published: true
 ---

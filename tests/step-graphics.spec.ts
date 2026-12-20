@@ -70,7 +70,8 @@ const SAID: Record<string, string[]> = {
   '02': ['coil folds'],
   '03': ['falten, aufrollen'],
   '08': ['auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist'],
-  '04': ['Naht vernähen'],
+  // Valentin, 2026-12-20: the step does not say "die Naht vernähen" (draft sentence).
+  '04': ['im Wechsel von links und von rechts über die Naht ziehen'],
   '09': ['kneten'],
   '05': ['stürzen', 'einschneiden', 'mit Deckel'],
   // Every bake names its temperature; what else it says is checked per bread below.
@@ -188,16 +189,18 @@ for (const [slug, plans] of Object.entries(PLACES)) {
   }
 }
 
-test('"insgesamt 4×" stands at Dehnen only where the step says "pro Runde 4 Züge"; Focaccia and Ciabatta say "4–5× von allen Seiten"', async ({
+test('"insgesamt 4×" stands at Dehnen where the step says "pro Runde 4 Züge" and at Focaccia and Baguette; only Ciabatta says "4–5× von allen Seiten"', async ({
   page,
 }) => {
   for (const slug of Object.keys(PLACES)) {
     await openPage(page, recipeUrl(slug));
-    const allSides = ['br-06-focaccia', 'br-07-ciabatta'].includes(slug);
+    const allSides = slug === 'br-07-ciabatta';
+    // Valentin, 2026-12-20: "Falten überall einheitlich '4×', auch bei Focaccia und Baguette."
+    const fourTimes = ['br-06-focaccia', 'br-08-baguette'].includes(slug);
     for (const row of await shownGraphics(page)) {
       if (row.graphics[0] !== '01') continue;
       expect(row.notes[0].includes('insgesamt 4×'), slug).toBe(
-        row.stepText.includes('pro Runde 4 Züge'),
+        row.stepText.includes('pro Runde 4 Züge') || fourTimes,
       );
       expect(row.notes[0].includes('insgesamt viermal'), slug).toBe(
         row.stepText.includes('pro Runde 4 Züge'),

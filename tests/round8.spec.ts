@@ -431,7 +431,8 @@ test.describe('55. bread names link to their variant', () => {
 
   test('an unknown variant in the URL keeps the default one', async ({ page }) => {
     await open(page, 'rezepte/br-01-weizenbrot/?variante=gibt-es-nicht');
-    await expect(page.locator('[data-recipe]')).toHaveAttribute('data-active-variant', 'herzhaft');
+    // Valentin, 2026-12-20: the default is the first variant (Pain de Campagne).
+    await expect(page.locator('[data-recipe]')).toHaveAttribute('data-active-variant', 'malzig');
   });
 
   test('hover shows the crumb photo or "foto folgt"; touch only the link', async ({
@@ -488,7 +489,8 @@ test.describe('56. Weizenbrot crumb photo', () => {
     const meta = await sharp('src/assets/photos/weizenbrot-krume-quadrat.jpg').metadata();
     expect([meta.width, meta.height]).toEqual([1600, 1600]);
     test.skip(isMobile(testInfo.project.name), 'the crumb frame is desktop only');
-    await open(page, 'rezepte/br-01-weizenbrot/');
+    // The Landbrot's crumb, by its link (the page opens on Pain de Campagne since 2026-12-20).
+    await open(page, 'rezepte/br-01-weizenbrot/?variante=herzhaft');
     const img = page.locator('.recipe-aside__crumb:not([hidden]) img');
     await img.scrollIntoViewIfNeeded();
     await expect

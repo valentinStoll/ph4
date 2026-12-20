@@ -47,7 +47,7 @@ function expectWhole(frames: Awaited<ReturnType<typeof photoFrames>>, where: str
 test.describe('70. photos are never cut', () => {
   for (const path of [
     'rezepte/br-01-weizenbrot/?variante=herzhaft',
-    'rezepte/br-02-vollkornbrot/',
+    'rezepte/br-02-vollkornbrot/?variante=standard',
     'rezepte/br-05-sauerteig-toast/',
     'starter/',
   ]) {

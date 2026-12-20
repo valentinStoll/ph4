@@ -254,18 +254,17 @@ const recipeSchema = z
     // Optional while a recipe has no photos yet (placeholder frames are shown);
     // a published recipe needs them (see refine below).
     photos: z.object({ loaf: photoPathSchema, crumb: photoPathSchema }).optional(),
-    // First plan is the default; the first variant too, unless `defaultVariant`
-    // names another one.
+    // First plan is the default. The preselected variant is the first one of
+    // the toggle bar (Valentin, 2026-12-20; getDefaultVariant in
+    // src/lib/recipes.ts): the first variant, or with `variantAxes` the one of
+    // the first option of every axis. Only a variant link (?variante=…) opens
+    // another one.
     variants: z
       .array(variantSchema)
       .min(1)
       .refine(hasUniqueIds, { message: 'variant ids must be unique' }),
     // Two-row variant toggle (BR-02): every variant names one option per axis.
     variantAxes: z.array(variantAxisSchema).optional(),
-    // Round 7 answers: while photos are missing, the variant that has photos is
-    // preselected (BR-01 Landbrot, BR-02 Dunkel mit Weizen + Dinkel). The toggle
-    // order stays as listed. Remove once every variant has its photos.
-    defaultVariant: z.string().min(1).optional(),
     plans: z.array(planSchema).min(1).refine(hasUniqueIds, { message: 'plan ids must be unique' }),
     // Round 6, block 33: the plan the recipe recommends; its toggle button
     // said "empfohlen"; round 8, block 51: its hover/tap note starts with
@@ -289,12 +288,6 @@ const recipeSchema = z
   )
   .refine(
     (recipe) =>
-      !recipe.defaultVariant ||
-      recipe.variants.some((variant) => variant.id === recipe.defaultVariant),
-    { path: ['defaultVariant'], message: 'defaultVariant must name one of the variants' },
-  )
-  .refine(
-    (recipe) =>
       !recipe.variantAxes ||
       recipe.variants.every((variant) =>
         recipe.variantAxes!.every((axis) =>
@@ -302,6 +295,17 @@ const recipeSchema = z
         ),
       ),
     { path: ['variants'], message: 'with variantAxes every variant needs one option per axis' },
+  )
+  .refine(
+    (recipe) =>
+      !recipe.variantAxes ||
+      recipe.variants.some((variant) =>
+        recipe.variantAxes!.every((axis) => variant.axes?.[axis.id] === axis.options[0]?.id),
+      ),
+    {
+      path: ['variants'],
+      message: 'with variantAxes a variant must have the first option of every axis (the default)',
+    },
   );
 
 const starterSchema = z.object({

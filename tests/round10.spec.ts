@@ -28,10 +28,13 @@ function jpegRatio(path: string): number {
 }
 
 test.describe('62. photos shown whole in their own ratio', () => {
+  // Since 2026-12-20 the pages open on the first variant (BR-01 Pain de
+  // Campagne, BR-02 Hell mit Weizen, no photos yet): the variant link opens the
+  // one with the photo.
   const CRUMBS: [string, string][] = [
-    ['br-01-weizenbrot', 'src/assets/photos/weizenbrot-krume-mittig.jpg'],
-    ['br-02-vollkornbrot', 'src/assets/photos/vollkornbrot-krume.jpg'],
-    ['br-05-sauerteig-toast', 'src/assets/photos/toastscheibe-quadrat.jpg'],
+    ['br-01-weizenbrot/?variante=herzhaft', 'src/assets/photos/weizenbrot-krume-mittig.jpg'],
+    ['br-02-vollkornbrot/?variante=standard', 'src/assets/photos/vollkornbrot-krume.jpg'],
+    ['br-05-sauerteig-toast/', 'src/assets/photos/toastscheibe-quadrat.jpg'],
   ];
 
   for (const [slug, file] of CRUMBS) {
@@ -45,7 +48,7 @@ test.describe('62. photos shown whole in their own ratio', () => {
         { width: 1512, height: 982 },
       ]) {
         await page.setViewportSize(viewport);
-        await open(page, `rezepte/${slug}/`);
+        await open(page, `rezepte/${slug}`);
         const frame = page.locator('.recipe-aside__crumb:visible .detail-photo');
         await frame.scrollIntoViewIfNeeded();
         const geometry = await frame.evaluate((figure) => {
@@ -112,7 +115,7 @@ test.describe('62. photos shown whole in their own ratio', () => {
     expect(jpegRatio('src/assets/photos/weizenbrot-krume-quadrat.jpg')).toBe(1);
 
     test.skip(isMobile(testInfo.project.name), 'the crumb frame is desktop only');
-    await open(page, 'rezepte/br-01-weizenbrot/');
+    await open(page, 'rezepte/br-01-weizenbrot/?variante=herzhaft');
     const img = page.locator('.recipe-aside__crumb:visible img');
     await img.scrollIntoViewIfNeeded();
     const box = (await img.boundingBox())!;
@@ -120,7 +123,7 @@ test.describe('62. photos shown whole in their own ratio', () => {
   });
 
   test('hero photos in their own ratio', async ({ page }) => {
-    await open(page, 'rezepte/br-01-weizenbrot/');
+    await open(page, 'rezepte/br-01-weizenbrot/?variante=herzhaft');
     const ratio = jpegRatio('src/assets/photos/weizenbrot.jpg');
     const img = page.locator('.recipe-hero__photo img.recipe-hero__img:visible');
     const box = (await img.boundingBox())!;

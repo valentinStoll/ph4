@@ -156,16 +156,19 @@ export function goalPercents(goal: string): number[] {
  *   steps say "Dehnen und Falten", the toast "eine Runde Dehnen"). `pulls` is
  *   the number the drawing may name ("insgesamt 4×"): only where the step
  *   says "pro Runde 4 Züge". `total` is the line under the drawing where the
- *   step names no pulls (Focaccia, Ciabatta; Valentin, 2026-12-20: "4–5× von
- *   allen Seiten"). It is his own wording from the order, not a word of the
- *   step, so the build does not look for it in the step text.
- *   TODO(valentin): draft.
+ *   step names no pulls: "insgesamt 4×" like the loaves at Focaccia and
+ *   Baguette, "4–5× von allen Seiten" only at Ciabatta (Valentin, 2026-12-20:
+ *   "Falten überall einheitlich '4×' … Nur Ciabatta bleibt bei '4–5×'"). It
+ *   is his own wording from the order, not a word of the step, so the build
+ *   does not look for it in the step text. TODO(valentin): draft.
  * - roll-up (03) and bench-tension (08, shown as 03b): at the shaping step
  *   that says "falten, aufrollen" and "auf der unbemehlten Fläche zu dir
  *   ziehen, bis die Oberfläche straff ist". The Saatenbrot says it too since
  *   2026-12-20.
- * - stitch (04, "Vernähen"): at the step that says "Naht vernähen" (the
- *   shaping step of the loaves, the basket step of the Saatenbrot).
+ * - stitch (04, "Vernähen"): at the step that says "im Wechsel von links und
+ *   von rechts über die Naht ziehen" (the shaping step of the loaves, the
+ *   basket step of the Saatenbrot; Valentin, 2026-12-20: the sentence does
+ *   not say "die Naht vernähen", so the build looks for the move itself).
  * - kneader (09, the stand mixer of the equipment): at the toast's step that
  *   says "kneten".
  * - basket-to-pot (05) and bake (06): at the step that turns the loaf out,
@@ -234,7 +237,8 @@ function saidByGraphic(graphic: StepGraphic): string[] {
     case 'bench-tension':
       return ['auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist'];
     case 'stitch':
-      return ['Naht vernähen'];
+      // The draft sentence (TODO(valentin)), not the word "vernähen".
+      return ['im Wechsel von links und von rechts über die Naht ziehen'];
     case 'kneader':
       return ['kneten'];
     case 'basket-to-pot':
@@ -248,7 +252,13 @@ function saidByGraphic(graphic: StepGraphic): string[] {
 const STRETCH_FOLD_4: StepGraphic = { kind: 'stretch-fold', pulls: '4' };
 /** The step names the rounds only, not the pulls of a round. */
 const STRETCH_FOLD: StepGraphic = { kind: 'stretch-fold' };
-/** Focaccia and Ciabatta: the line under 01 in Valentin's words (TODO(valentin): draft). */
+/**
+ * Focaccia and Baguette: the same line under 01 as at the loaves (Valentin,
+ * 2026-12-20: "Falten überall einheitlich '4×'"). Their steps name no pulls of
+ * a round, so the line comes as `total`, not checked against the step.
+ */
+const STRETCH_FOLD_TOTAL_4: StepGraphic = { kind: 'stretch-fold', total: 'insgesamt 4×' };
+/** Ciabatta only: the line under 01 in Valentin's words (TODO(valentin): draft). */
 const STRETCH_FOLD_ALL_SIDES: StepGraphic = {
   kind: 'stretch-fold',
   total: '4–5× von allen Seiten',
@@ -356,16 +366,16 @@ const STEP_GRAPHICS: Record<string, Record<string, Record<string, StepGraphic[]>
     tag: { '040': [KNEADER], '050': [STRETCH_FOLD], '080': [BAKE_TOAST] },
   },
   'BR-06': {
-    nacht: { '040': [STRETCH_FOLD_ALL_SIDES, COIL_FOLD], '070': [BAKE_FOCACCIA] },
-    tag: { '030': [STRETCH_FOLD_ALL_SIDES, COIL_FOLD], '050': [BAKE_FOCACCIA] },
+    nacht: { '040': [STRETCH_FOLD_TOTAL_4, COIL_FOLD], '070': [BAKE_FOCACCIA] },
+    tag: { '030': [STRETCH_FOLD_TOTAL_4, COIL_FOLD], '050': [BAKE_FOCACCIA] },
   },
   'BR-07': {
     nacht: { '060': [STRETCH_FOLD_ALL_SIDES, COIL_FOLD], '100': [BAKE_CIABATTA] },
     tag: { '050': [STRETCH_FOLD_ALL_SIDES, COIL_FOLD], '070': [BAKE_CIABATTA] },
   },
   'BR-08': {
-    nacht: { '060': [STRETCH_FOLD, COIL_FOLD], '110': [BAKE_BAGUETTE] },
-    tag: { '050': [STRETCH_FOLD, COIL_FOLD], '090': [BAKE_BAGUETTE] },
+    nacht: { '060': [STRETCH_FOLD_TOTAL_4, COIL_FOLD], '110': [BAKE_BAGUETTE] },
+    tag: { '050': [STRETCH_FOLD_TOTAL_4, COIL_FOLD], '090': [BAKE_BAGUETTE] },
   },
 };
 

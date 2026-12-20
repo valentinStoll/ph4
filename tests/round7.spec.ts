@@ -327,8 +327,9 @@ test.describe('47. photos per variant', () => {
     page,
   }, testInfo) => {
     const desktop = !testInfo.project.name.startsWith('mobile');
-    await open(page, 'rezepte/br-01-weizenbrot/');
-    // Round 7 answers: Landbrot (the variant with photos) is preselected.
+    // Valentin, 2026-12-20: a normal visit opens the first variant (Pain de
+    // Campagne); the variant link opens the Landbrot.
+    await open(page, 'rezepte/br-01-weizenbrot/?variante=herzhaft');
     const buttons = page.locator('.recipe-toggles [data-recipe-option="variant"]');
     await expect(buttons.filter({ hasText: 'Landbrot' })).toHaveAttribute('aria-pressed', 'true');
     await expect(heroImage(page)).toHaveCount(1);
@@ -350,7 +351,7 @@ test.describe('47. photos per variant', () => {
   });
 
   test('BR-02: only Dunkel mit Weizen + Dinkel has the photos', async ({ page }) => {
-    await open(page, 'rezepte/br-02-vollkornbrot/');
+    await open(page, 'rezepte/br-02-vollkornbrot/?variante=standard');
     await expect(heroImage(page)).toHaveAttribute(
       'alt',
       'Vollkornbrot, Dunkel mit Weizen + Dinkel',
@@ -584,7 +585,9 @@ test.describe('43. Vollkorn variant boxes', () => {
 });
 
 test.describe('Answers round 7', () => {
-  test('the variant with photos is preselected (BR-01 Landbrot, BR-02 Dunkel mit Weizen + Dinkel)', async ({
+  // Valentin, 2026-12-20 (replaces the round 7 answer "the variant with
+  // photos"): a normal visit opens the first variant of the toggle bar.
+  test('the first variant of the toggle bar is preselected (BR-01 Pain de Campagne, BR-02 Hell mit Weizen)', async ({
     page,
   }) => {
     await open(page, 'rezepte/br-01-weizenbrot/');
@@ -595,7 +598,10 @@ test.describe('Answers round 7', () => {
         .locator('.recipe-toggles__name')
         .evaluateAll((names) => names.map((name) => name.textContent?.trim())),
     ).toEqual(['Pain de Campagne', 'Weißbrot', 'Landbrot']);
-    await expect(variants.filter({ hasText: 'Landbrot' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(variants.filter({ hasText: 'Pain de Campagne' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
     await expect(page.locator('a', { hasText: 'PDF laden' })).toHaveAttribute(
       'href',
       /pdf\/br-01-weizenbrot\.pdf$/,
@@ -603,10 +609,10 @@ test.describe('Answers round 7', () => {
     await open(page, 'rezepte/br-02-vollkornbrot/');
     await expect(
       page.locator('[data-axis="basis"][aria-pressed="true"] .recipe-toggles__name'),
-    ).toHaveText('Dunkel');
-    await expect(page.locator('[data-axis="vollkorn"][aria-pressed="true"]')).toContainText(
-      'Weizen + Dinkel',
-    );
+    ).toHaveText('Hell');
+    await expect(
+      page.locator('[data-axis="vollkorn"][aria-pressed="true"] .recipe-toggles__name'),
+    ).toHaveText('Weizen');
   });
 
   // Valentin, round 9: the crumb keeps its full size; the aside no longer

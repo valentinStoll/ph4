@@ -131,9 +131,10 @@ test.describe('3. recipes and flour variants', () => {
     await expect(page.locator('.recipe-hero__photo .photo-placeholder:visible')).toHaveText(
       'foto folgt',
     );
+    // Valentin, 2026-12-20: Pain de Campagne is the default, so its PDF is the plain one.
     await expect(page.locator('[data-pdf-link]').first()).toHaveAttribute(
       'href',
-      new RegExp('br-01-weizenbrot-malzig\\.pdf$'),
+      new RegExp('/br-01-weizenbrot\\.pdf$'),
     );
   });
 
@@ -717,8 +718,9 @@ test.describe('19. recipe margin notes', () => {
   const FOLD =
     'meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist.';
   // Valentin, 2026-12-20: the toast has no salt note; draft wording, TODO(valentin).
+  // The sugar stays in the mixing step (order point 4), so the note names salt and butter.
   const KNEAD =
-    'salz, zucker und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet.';
+    'salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet.';
   const EXPECTED: Record<string, string[]> = {
     'br-01-weizenbrot': [AUTOLYSE, SALT, FOLD, BASKET],
     'br-02-vollkornbrot': [
@@ -779,7 +781,8 @@ test.describe('19. recipe margin notes', () => {
 
   test('BR-02: the Dinkel note shows only for the Dinkel variants', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name.startsWith('mobile'), 'toggles tested on desktop');
-    await open(page, 'rezepte/br-02-vollkornbrot/');
+    // Since 2026-12-20 the page opens on Hell mit Weizen (no Dinkel); the link opens a Dinkel one.
+    await open(page, 'rezepte/br-02-vollkornbrot/?variante=standard');
     const note = page.locator('.work-plan__table:not([hidden]) .margin-note', {
       hasText: 'dinkel reißt schneller',
     });

@@ -1761,6 +1761,72 @@ Alles in der eigenen Kopie (`$TMPDIR/arbeitsplan-u`), Stand HEAD `7aa4daf` plus 
 - Reihenfolge am Backschritt: Soll der Schnitt vor „Vom Gärkorb in den Topf“ stehen statt danach?
 - Handy: Bei 13 Bildern sind die Punkte 22 px breit (44 px hoch). Reicht das, oder lieber zwei Reihen?
 
+## 26. Rezepte
+
+Stand 2026-12-20, Zweig `design/ideen`, nichts gepusht. Punkt 4 deines Auftrags. Agent „Rezepte X“ (Opus).
+
+### Was geändert ist
+
+- **Vernähen.** Der Satz steht weiter im Formschritt von Weizenbrot, Vollkornbrot und Roggenmischbrot (also auch beim runden Gärkorb) und im Gärkorb-Schritt des Saatenbrots, in beiden Plänen. Er bleibt ein Entwurf.
+  - Vorher: „Dann die Naht vernähen, also kleine Teiglaschen im Wechsel von links und von rechts über die Naht ziehen, vom hinteren bis zum vorderen Ende.“
+  - Jetzt: „Dann den Teig im Wechsel von links und von rechts über die Naht ziehen.“
+  - Grafik 04 steht weiter dort. Der Bau prüft jetzt die Worte „im Wechsel von links und von rechts über die Naht ziehen“ statt „Naht vernähen“.
+  - Das PDF behält sein Kurzwort „…, vernähen“ (zum Beispiel „vorformen, 20 min ruhen, straff formen, naht oben in den gärkorb, vernähen“). Es ist die Abkürzung des Handgriffs auf dem Zettel, wie der Titel „Vernähen“ über Grafik 04, nicht der Satz im Schritt.
+- **Toast, Zucker.** Der Zucker bleibt im Mischschritt („Das Kochstück mit Mehl, Haferdrink, Starter und Zucker mischen …“). Damit sich die Randnotiz am Knetschritt nicht widerspricht, nennt sie den Zucker nicht mehr. Sie bleibt ein Entwurf, in beiden Plänen.
+  - Vorher: „salz, zucker und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet.“
+  - Jetzt: „salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet.“
+- **Ciabatta über Nacht.** Der Zeitplan rechnet die Stockgare mit 2,5 h statt 2 h. Der Schritt sagt weiter „2–3 h“, der Balken heißt weiter „3–4 h“ (ab dem Starter). Alles ab dem Ende der Stockgare rückt um 30 min nach hinten:
+  - Stockgare-Ende und „in die dose, kühlschrank“: Tag 1 14:00 → 14:30
+  - Kühlschrank bis: Tag 2 06:00 → 06:30
+  - „teilen“ (Ende Akklimatisieren): 07:30 → 08:00
+  - „ab in den ofen“: 08:10 → 08:40
+  - aus dem Ofen: 08:33 → 09:03
+  - Auskühlen bis: 09:10 → 09:40
+  - Die Gesamtdauer bleibt „ca. 27 h“. Die Seite rechnet sie überall vom Füttern am Morgen bis der Laib aus dem Ofen kommt und rundet auf ganze Stunden: vorher 26,55 h, jetzt 27,05 h. Die „ca. 27,5 h“ aus Abschnitt 21 waren zu grob geschätzt.
+- **Falten „4×“.** Unter Grafik 01 steht bei der Focaccia jetzt „schüssel ¼ drehen, insgesamt 4×, beschriftungen“ wie bei den Laiben (vorher „… 4–5× von allen Seiten, …“). Beim Baguette ebenso (vorher stand dort keine Zahl). Das Baguette ist noch nicht veröffentlicht, man sieht es also erst später. Nur das Ciabatta behält „4–5× von allen Seiten“.
+  - Die Schritte nennen Runden, nicht Züge: Focaccia „3–4 Runden Dehnen und Falten“, Baguette „3 Runden“, PDF „3–4× falten“ und „3× falten“. „insgesamt 4×“ unter der Grafik zählt die Viertel-Drehungen einer Runde, also kein Widerspruch. Ich habe nur die Zeile unter der Grafik geändert.
+- **Vorauswahl der Varianten.** Wer normal auf ein Rezept kommt, sieht die erste Variante der Knopfleiste. Nur ein Variantenlink (`?variante=…`) wählt eine andere. Die Reihenfolge der Knöpfe ist unverändert. Das gilt für den Ausgangszustand der Seite, das große Foto, das Krumenfoto, die Stückliste, das Schriftfeld, das Standard-PDF und den Hinweis unter den Knöpfen. `defaultVariant` ist aus den Daten und dem Schema entfernt. Beim Vollkornbrot (zwei Knopfreihen) ist die erste Variante die mit dem ersten Knopf jeder Reihe, „Hell“ und „Weizen“.
+
+| Brot | öffnet jetzt mit | vorher | Foto |
+| --- | --- | --- | --- |
+| BR-01 Weizenbrot | Pain de Campagne | Landbrot | „foto folgt“ (Foto und Krume) |
+| BR-02 Vollkornbrot | Hell mit Weizen | Dunkel mit Weizen + Dinkel | „foto folgt“ (Foto und Krume) |
+| BR-03 Roggenmischbrot | Mischbrot | Mischbrot | Foto |
+| BR-04 Saatenbrot | (eine Variante) | gleich | „foto folgt“ |
+| BR-05 Toast | Buttertoast | Buttertoast | Foto |
+| BR-06 Focaccia | (eine Variante) | gleich | „foto folgt“ |
+| BR-07 Ciabatta | (eine Variante) | gleich | „foto folgt“ |
+
+- Der Mehl-Finder und „Welches Mehl ergibt welches Brot?“ verlinken weiter jede Variante ausdrücklich, auch die erste (zum Beispiel `/rezepte/br-01-weizenbrot/?variante=herzhaft` für das Landbrot). Die Rezeptliste und das Menü verlinken ohne Variante und öffnen damit die erste.
+- Die Standard-PDFs heißen weiter `br-01-weizenbrot.pdf` usw., zeigen jetzt aber die erste Variante. Das Landbrot-PDF heißt jetzt `br-01-weizenbrot-herzhaft.pdf`, das Vollkornbrot „Dunkel mit Weizen + Dinkel“ `br-02-vollkornbrot-standard.pdf`.
+
+### Bilder
+
+`.shots/rezepte-x/` (nicht im Repo), je `-1512-` und `-390-`, `vorher` und `nachher`:
+
+- `br-01-hero-…`, `br-02-hero-…`, `br-03-hero-…`, `br-05-hero-…`: der erste Bildschirm ohne Variantenlink.
+- `br-01-vernaehen-…`, `br-04-vernaehen-…`: der Schritt mit dem neuen Satz.
+- `br-05-kneten-…`: der Knetschritt mit der Notiz.
+- `br-06-dehnen-…`, `br-07-dehnen-…`: die Zeile unter Grafik 01.
+- `br-07-nacht-zeitplan-…`: der Zeitplan über Nacht.
+
+### Prüfungen
+
+In der eigenen Kopie (`$TMPDIR/rezepte-x`), Stand HEAD `286ca30` plus diese Änderungen.
+
+- `npm run build`: 150 PDFs, keine Warnung, kein „does not fit“.
+- `npm run check`: 0 Fehler, 0 Warnungen, 0 Hinweise. `npx prettier --check .`: sauber.
+- `npm run test:content`: die vier erwarteten Negativtests bestehen.
+- Playwright: Die erste volle Runde (noch mit den alten Tests) zeigte 171 Fehler in 9 Dateien, alle wegen der neuen Vorauswahl, des neuen Satzes, der Toast-Notiz, „insgesamt 4×“ und der BR-01-Bilder. Die Tests sind angepasst: Wo ein Test das Landbrot oder „Dunkel mit Weizen + Dinkel“ meint (Fotos, Mengen, Dinkel-Notiz), öffnet er es jetzt über den Variantenlink. Die Tests der Vorauswahl prüfen jetzt Pain de Campagne und Hell mit Weizen.
+- Vergleichsbilder (nach Ansicht der Diff-Bilder): `recipe-br-01-work-plan` (laptop, mobile: der kürzere Satz, die Zeilen darunter rücken hoch) ist erneuert und eingecheckt. `recipe-br-01` (laptop, mobile: „foto folgt“, Pain de Campagne gewählt) und `pdf-br-01` (laptop, mobile: Stückliste des Pain de Campagne) ändern sich auch durch den Anhänger (Agent W). Sie sind in meiner Kopie erneuert, aber nicht eingecheckt; der Orchestrator erneuert sie, wenn beide Änderungen drin sind. In der Kopie war `regression.spec.ts` danach dreimal hintereinander grün.
+- Volle Suite in der Kopie nach den Anpassungen: 4013 bestanden, 1177 übersprungen, 0 fehlgeschlagen.
+
+### Offen für Valentin
+
+- Die Startseite (Rezeptliste) zeigt beim Weizenbrot weiter das Landbrot-Foto und beim Vollkornbrot das Foto von „Dunkel mit Weizen + Dinkel“. Die Seite selbst öffnet jetzt mit „foto folgt“. Soll das so bleiben?
+- Weizenbrot: Der Pfeil der Notiz „welches mehl was ergibt? hier lang“ steht für den längsten Hinweis (alle Hinweise teilen sich eine Fläche, damit nichts springt). Beim kurzen Hinweis des Pain de Campagne zeigt er jetzt beim Öffnen knapp hinter das Textende. Soll er dem gezeigten Hinweis folgen? Das betrifft die Rezeptseite, die ein anderer Agent gerade umbaut.
+- Toast: Das Dehnen dort ist eine Runde, unter Grafik 01 steht keine Zahl. Soll dort auch „insgesamt 4×“ stehen?
+
 ## 27. Mehl
 
 Stand 2026-12-20, Zweig `design/ideen`, nichts gepusht. Punkt 5 deines Auftrags.

@@ -18,10 +18,20 @@ export type FlourList = CollectionEntry<'flours'>['data'];
 export type StarterEntry = CollectionEntry<'starter'>;
 export type Starter = StarterEntry['data'];
 
-/** The preselected variant: `defaultVariant` if set, else the first one. */
+/**
+ * The preselected variant (Valentin, 2026-12-20): the first one of the toggle
+ * bar. With one row that is the first variant; with the two-row toggle
+ * (`variantAxes`, BR-02) the variant of the first option of every axis (the
+ * schema makes sure it exists). Only a variant link (`?variante=…`) opens
+ * another one.
+ */
 export function getDefaultVariant(recipe: Recipe): RecipeVariant {
+  const axes = recipe.variantAxes;
+  if (!axes) return recipe.variants[0];
   return (
-    recipe.variants.find((variant) => variant.id === recipe.defaultVariant) ?? recipe.variants[0]
+    recipe.variants.find((variant) =>
+      axes.every((axis) => variant.axes?.[axis.id] === axis.options[0]?.id),
+    ) ?? recipe.variants[0]
   );
 }
 

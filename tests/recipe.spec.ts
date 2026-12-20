@@ -35,11 +35,20 @@ function ingredientsByVariant(id: string): Map<string, Ingredient[]> {
   );
 }
 
-/** Ingredients of the preselected variant (`defaultVariant`, else the first). */
+/**
+ * Ingredients of the preselected variant (Valentin, 2026-12-20): the first of
+ * the toggle bar, with two rows (BR-02) the one of the first option per axis.
+ */
 function defaultIngredients(id: string): Ingredient[] {
   const data = YAML.parse(readFileSync(`${RECIPES_DIR}/${id}.md`, 'utf8').split(/^---$/m)[1]);
+  type Axis = { id: string; options: { id: string }[] };
+  type Variant = { axes?: Record<string, string>; ingredients: Ingredient[] };
+  const axes: Axis[] | undefined = data.variantAxes;
   const variant =
-    data.variants.find((candidate: { id: string }) => candidate.id === data.defaultVariant) ??
+    (axes &&
+      data.variants.find((candidate: Variant) =>
+        axes.every((axis) => candidate.axes?.[axis.id] === axis.options[0].id),
+      )) ??
     data.variants[0];
   return variant.ingredients;
 }
@@ -117,11 +126,12 @@ test.describe('BR-01', () => {
       'href',
       `${basePath()}pdf/${BR01}.pdf`,
     );
-    // Round 7 answers: Landbrot, the variant with photos, is preselected.
-    await expect(page.locator('.recipe-hero__photo .photo-placeholder:visible')).toHaveCount(0);
+    // Valentin, 2026-12-20: the first variant of the toggle bar is preselected,
+    // Pain de Campagne, which has no photo yet ("foto folgt").
+    await expect(page.locator('.recipe-hero__photo .photo-placeholder:visible')).toHaveCount(1);
     await expect(page.locator('img.recipe-hero__img[data-variant="herzhaft"]')).toHaveAttribute(
       'loading',
-      'eager',
+      'lazy',
     );
     // Landbrot and (2026-12-20) Weißbrot have a hero photo, one AVIF source each.
     await expect(page.locator('.page-hero source[type="image/avif"]')).toHaveCount(2);
@@ -245,6 +255,7 @@ test.describe('BR-01', () => {
       );
     }
     // Spot checks of the half-up rounding (Landbrot): 375 × 0.5 = 187.5 → 188, 285 × 1.5 = 427.5 → 428.
+    await page.locator('[data-recipe-option="variant"]', { hasText: 'Landbrot' }).click();
     await page.getByRole('button', { name: '0,5×', exact: true }).click();
     expect(await visibleAmounts(page)).toContain('188 g');
     // Small amounts keep half grams: salt 11 g × 0.5 = 5.5 g.
@@ -443,12 +454,13 @@ test.describe('hydration and flour shares', () => {
               .join(' '),
           ),
         );
-    expect(await shown()).toEqual(EXPECTED['br-02-vollkornbrot'].standard);
+    // Valentin, 2026-12-20: BR-02 opens on the first button of each row, Hell + Weizen.
+    expect(await shown()).toEqual(EXPECTED['br-02-vollkornbrot']['mild-weizen']);
     await page.goto(`${recipePath('br-02-vollkornbrot')}?variante=herzhaft-weizen`);
     expect(await shown()).toEqual(EXPECTED['br-02-vollkornbrot']['herzhaft-weizen']);
 
-    // Every amount: computed from the grams shown at that amount.
-    await page.goto(recipePath('br-02-vollkornbrot'));
+    // Every amount: computed from the grams shown at that amount (the variant with Dinkel).
+    await page.goto(`${recipePath('br-02-vollkornbrot')}?variante=standard`);
     await page.locator(`${LIST} [data-scale-toggle]`).click();
     const factors = await page
       .locator(`${LIST} [data-recipe-option="factor"]`)
@@ -479,8 +491,9 @@ test.describe('hydration and flour shares', () => {
   }, testInfo) => {
     const mobile = testInfo.project.name.startsWith('mobile');
     for (const id of ['br-02-vollkornbrot', 'br-05-sauerteig-toast']) {
+      // Variants with three fields (BR-02 opens on Hell mit Weizen, two fields, since 2026-12-20).
       await page.goto(
-        `${recipePath(id)}${id.startsWith('br-05') ? '?variante=dinkelvollkorn' : ''}`,
+        `${recipePath(id)}${id.startsWith('br-05') ? '?variante=dinkelvollkorn' : '?variante=standard'}`,
       );
       await page.evaluate(() => document.fonts.ready);
       const row = page.locator(`${ASIDE} [data-bakers-fields]:not([hidden])`);
@@ -550,9 +563,14 @@ test.describe('amounts keep their place', () => {
   const isReduced = (project: string) => project.endsWith('-reduced');
   type List = ReturnType<Page['locator']>;
 
-  /** Opens a recipe; phones open the sheet. Returns the parts list in use. */
+  /**
+   * Opens a recipe on the Landbrot (the amounts below are its own; since
+   * 2026-12-20 BR-01 opens on Pain de Campagne); phones open the sheet.
+   * Returns the parts list in use.
+   */
   async function openList(page: Page, id: string, query: string, mobile: boolean) {
-    await page.goto(`${recipePath(id)}${query}`);
+    const params = ['variante=herzhaft', query.replace(/^\?/, '')].filter(Boolean).join('&');
+    await page.goto(`${recipePath(id)}?${params}`);
     await page.evaluate(() => document.fonts.ready);
     if (mobile) {
       await page.locator('[data-parts-bar]').click();

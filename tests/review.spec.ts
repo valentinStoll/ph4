@@ -25,12 +25,15 @@ const sheetSettled = (page: Page) =>
   });
 
 test.describe('P-08: variant, plan and amount kept in the address', () => {
-  test('BR-02 Hell + Weizen, An einem Tag, 2×: "Zurück" from the starter page keeps the choice', async ({
+  test('BR-02 Dunkel + Weizen, An einem Tag, 2×: "Zurück" from the starter page keeps the choice', async ({
     page,
   }, testInfo) => {
     const mobile = isMobile(testInfo.project.name);
     await openRecipe(page, BR02);
-    await page.locator('[data-recipe-option="axis"][data-axis="basis"][data-value="mild"]').click();
+    // Valentin, 2026-12-20: Hell + Weizen is the default now, so the test picks Dunkel.
+    await page
+      .locator('[data-recipe-option="axis"][data-axis="basis"][data-value="herzhaft"]')
+      .click();
     await page
       .locator('[data-recipe-option="axis"][data-axis="vollkorn"][data-value="weizen"]')
       .click();
@@ -45,21 +48,21 @@ test.describe('P-08: variant, plan and amount kept in the address', () => {
     await page.locator(`${parts} [data-recipe-option="factor"][data-value="2"]`).click();
 
     const search = () => new URL(page.url()).searchParams;
-    await expect.poll(() => search().get('variante')).toBe('mild-weizen');
+    await expect.poll(() => search().get('variante')).toBe('herzhaft-weizen');
     expect(search().get('plan')).toBe('tag');
     expect(search().get('menge')).toBe('2');
 
     await page.locator(`${parts} .parts-list__starter-link:visible`).click();
     await page.waitForURL(/\/starter\/$/);
     await page.goBack();
-    await page.waitForURL(/variante=mild-weizen/);
+    await page.waitForURL(/variante=herzhaft-weizen/);
     await page.locator('[data-recipe][data-active-factor="2"]').waitFor({ state: 'attached' });
 
     const root = page.locator('[data-recipe]');
-    await expect(root).toHaveAttribute('data-active-variant', 'mild-weizen');
+    await expect(root).toHaveAttribute('data-active-variant', 'herzhaft-weizen');
     await expect(root).toHaveAttribute('data-active-plan', 'tag');
     await expect(
-      page.locator('[data-recipe-option="axis"][data-axis="basis"][data-value="mild"]'),
+      page.locator('[data-recipe-option="axis"][data-axis="basis"][data-value="herzhaft"]'),
     ).toHaveAttribute('aria-pressed', 'true');
     await expect(
       page.locator('[data-recipe-option="axis"][data-axis="vollkorn"][data-value="weizen"]'),
@@ -79,7 +82,7 @@ test.describe('P-08: variant, plan and amount kept in the address', () => {
     for (const link of await page.locator('[data-pdf-link]').all()) {
       await expect(link).toHaveAttribute(
         'href',
-        `${basePath()}pdf/br-02-vollkornbrot-mild-weizen-tag-2x.pdf`,
+        `${basePath()}pdf/br-02-vollkornbrot-herzhaft-weizen-tag-2x.pdf`,
       );
     }
   });
@@ -87,7 +90,8 @@ test.describe('P-08: variant, plan and amount kept in the address', () => {
   test('unknown values in the address fall back to the defaults', async ({ page }) => {
     await openRecipe(page, `${BR02}?variante=x&plan=y&menge=9`);
     const root = page.locator('[data-recipe]');
-    await expect(root).toHaveAttribute('data-active-variant', 'standard');
+    // Valentin, 2026-12-20: the default is the first button of each row (Hell + Weizen).
+    await expect(root).toHaveAttribute('data-active-variant', 'mild-weizen');
     await expect(root).toHaveAttribute('data-active-plan', 'nacht');
     await expect(root).toHaveAttribute('data-active-factor', '1');
     await expect(page.locator('.recipe-aside [data-yield]')).toHaveText('1 laib');
@@ -190,7 +194,12 @@ test.describe('P-14: "S-Fit" stays whole on the PDF sheets', () => {
     expect(glueHyphens('3-4 h')).toBe('3-4 h');
   });
 
-  for (const sheet of ['br-01-weizenbrot', 'br-01-weizenbrot-mild', 'br-05-sauerteig-toast']) {
+  // The BR-01 default sheet is Pain de Campagne since 2026-12-20 (no S-Fit): Landbrot by name.
+  for (const sheet of [
+    'br-01-weizenbrot-herzhaft',
+    'br-01-weizenbrot-mild',
+    'br-05-sauerteig-toast',
+  ]) {
     test(`${sheet}: no line break inside "S-Fit"`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== 'desktop', 'print page, one project is enough');
       await page.setViewportSize({ width: 794, height: 1123 });
