@@ -19,7 +19,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Files |
 |---|---|---|
-| Stil T (Fable) | drawing style unification (point 5) and the 03b caption | src/components/step-graphics/* (drawings and shared-*.ts), StepDrawings.astro (phase column), EquipmentFigure.astro / EquipmentSheet.astro (pot), ScheduleBar*.astro/.css (dough stipple, arrows), DrawingPatterns.astro, MarginNote.astro (arrow only), src/pages/test/grafiken.astro, their tests; tests/design.spec.ts only after Q has committed |
+| Arbeitsplan U (Fable) | work plan rebuilt with one picture per step, dots, auto-advance, labels; every bread gets its matching drawings; drawing reuse (point 4) | src/components/WorkPlan.astro, WorkPlanStepText.astro, StepGraphics.astro, StepDrawings.astro, src/lib/stepDrawings.ts, src/components/step-graphics/*, src/pages/test/grafiken.astro, work plan parts of [slug].astro and starter.astro (only after S has committed), their tests |
 | Karte S (Fable) | object card in place, /test/objektkarte variants a and b (point 6) | src/components/TitleBlock.astro, TitleBlock props in src/pages/rezepte/[slug].astro, new src/pages/test/objektkarte.astro, new card components, tests of these; reads but does not edit flour-finder/BreadDrawing.astro |
 
 ## Anfragen
@@ -30,6 +30,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Commits |
 |---|---|---|
+| Stil T | drawing style point 5, REPORT section 23 | 6a199c6, 26d16cc |
 | Mehl Q | flour finder fixes, open bar for the flour sheet, REPORT section 20 | 6bea83b |
 | Rezepte R | recipe texts point 3 | e8f398b |
 | Stil P | style analysis addendum (Fable) | 30f83f3 |
