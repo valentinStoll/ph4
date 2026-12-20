@@ -19,6 +19,7 @@
 import type { RecipePlan } from '../lib/recipes';
 import { stepGraphicsOf } from '../lib/stepDrawings';
 import StretchFold from './step-graphics/01-dehnen-falten.astro';
+import CoilFold from './step-graphics/02-coil-fold.astro';
 import RollUp from './step-graphics/03-einrollen.astro';
 import BasketToPot from './step-graphics/05-gaerkorb-topf.astro';
 import Bake from './step-graphics/06-backen.astro';
@@ -43,6 +44,7 @@ const instance = `-${plan.id}-${number}`;
         {graphic.kind === 'stretch-fold' && (
           <StretchFold instance={instance} pulls={graphic.pulls ?? false} />
         )}
+        {graphic.kind === 'coil-fold' && <CoilFold instance={instance} />}
         {graphic.kind === 'roll-up' && <RollUp />}
         {graphic.kind === 'bench-tension' && <BenchTension instance={instance} />}
         {graphic.kind === 'basket-to-pot' && <BasketToPot instance={instance} />}

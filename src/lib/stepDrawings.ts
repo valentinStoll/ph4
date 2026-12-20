@@ -162,6 +162,11 @@ export function goalPercents(goal: string): number[] {
  *   cuts it and bakes it in the pot with and without the lid. 06 reads its
  *   times from that step itself and stops the build if they are not there.
  *
+ * - coil-fold (02): ready, but at no step yet, because no step says "Coil
+ *   Fold" (Valentin, 2026-12-20: the fold steps get rewritten, then it comes
+ *   in). To place it, add `COIL_FOLD` to the list of that step below, e.g.
+ *   `'060': [STRETCH_FOLD_4, COIL_FOLD]`.
+ *
  * Not placed, because no step says it: 02 "Coil Fold" and 04 "Vernähen";
  * the Saatenbrot ("Dann straff formen") names neither rolling up nor the
  * pull on the bench, so its shaping step has no drawing. 07 "Starter
@@ -169,6 +174,7 @@ export function goalPercents(goal: string): number[] {
  */
 export type StepGraphic =
   | { kind: 'stretch-fold'; pulls?: '4' }
+  | { kind: 'coil-fold' }
   | { kind: 'roll-up' }
   | { kind: 'bench-tension' }
   | { kind: 'basket-to-pot' }
@@ -179,6 +185,8 @@ function saidByGraphic(graphic: StepGraphic): string[] {
   switch (graphic.kind) {
     case 'stretch-fold':
       return ['Dehnen und Falten', ...(graphic.pulls ? [`pro Runde ${graphic.pulls} Züge`] : [])];
+    case 'coil-fold':
+      return ['Coil Fold'];
     case 'roll-up':
       return ['falten, aufrollen'];
     case 'bench-tension':
@@ -194,6 +202,8 @@ function saidByGraphic(graphic: StepGraphic): string[] {
 const STRETCH_FOLD_4: StepGraphic = { kind: 'stretch-fold', pulls: '4' };
 /** The step names the rounds only, not the pulls of a round. */
 const STRETCH_FOLD: StepGraphic = { kind: 'stretch-fold' };
+/** Not used yet: no step says "Coil Fold" (see above). */
+export const COIL_FOLD: StepGraphic = { kind: 'coil-fold' };
 const SHAPING: StepGraphic[] = [{ kind: 'roll-up' }, { kind: 'bench-tension' }];
 const INTO_THE_POT: StepGraphic[] = [{ kind: 'basket-to-pot' }, { kind: 'bake' }];
 

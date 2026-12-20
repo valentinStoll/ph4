@@ -135,7 +135,18 @@ const FRAMES: FrameDrawing[] = [
   },
 ];
 
+interface Props {
+  /**
+   * Set where the drawing stands more than once on a page (the work plan
+   * renders every plan): makes the ids of its clip paths unique.
+   */
+  instance?: string;
+}
+
+const { instance = '' } = Astro.props;
 const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
+/** Id of a clip path of one frame, unique per instance. */
+const clipId = (part: string, frameNumber: number) => `sg02-${part}-${frameNumber}${instance}`;
 ---
 
 <figure class="step-graphic-02" data-step-graphic="02">
@@ -151,21 +162,21 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
           focusable="false"
         >
           <defs>
-            <clipPath id={`sg02-inside-${frame.number}`}>
+            <clipPath id={clipId('inside', frame.number)}>
               <path d={BOWL_INSIDE} />
             </clipPath>
             {/* Everything in the frame that is not dough: the far hand shows only there. */}
-            <clipPath id={`sg02-behind-${frame.number}`}>
+            <clipPath id={clipId('behind', frame.number)}>
               <path clip-rule="evenodd" d={`${FRAME_RECT}${frame.dough}`} />
             </clipPath>
-            <clipPath id={`sg02-frame-${frame.number}`}>
+            <clipPath id={clipId('frame', frame.number)}>
               <path d={FRAME_RECT} />
             </clipPath>
           </defs>
           <path class="drawing__thin" d={BOWL_BASE_LINE} />
           <g transform={`translate(0 ${BOWL_DROP})`}>
             {frame.hands && (
-              <g clip-path={`url(#sg02-behind-${frame.number})`}>
+              <g clip-path={`url(#${clipId('behind', frame.number)})`}>
                 <g
                   transform={`translate(${frame.hands.x + FAR_HAND_OFFSET.x} ${frame.hands.y + FAR_HAND_OFFSET.y}) rotate(${ARM_TURN})`}
                 >
@@ -173,7 +184,7 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
                 </g>
               </g>
             )}
-            <g clip-path={`url(#sg02-inside-${frame.number})`}>
+            <g clip-path={`url(#${clipId('inside', frame.number)})`}>
               <path class="drawing__dots drawing__thin" stroke-linejoin="round" d={frame.dough} />
               {frame.lap && <path class="drawing__thin" stroke-linecap="round" d={frame.lap} />}
             </g>
@@ -185,7 +196,7 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
               </>
             )}
             {frame.hands && (
-              <g clip-path={`url(#sg02-frame-${frame.number})`}>
+              <g clip-path={`url(#${clipId('frame', frame.number)})`}>
                 <g transform={`translate(${frame.hands.x} ${frame.hands.y}) rotate(${ARM_TURN})`}>
                   <path class="step-graphic-02__hand" stroke-linejoin="round" d={HAND} />
                   <path class="drawing__thin" d={HAND_DETAIL} />
