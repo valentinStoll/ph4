@@ -3,8 +3,8 @@
  * "Was kann ich mit meinem Mehl backen?": the shelf with the five flours to
  * have at home (flour-bag.astro) and below it the breads (bread-list.astro).
  * Choosing bags marks which variants work: the script sets `data-state`
- * (`works` / `missing`) on every name and on every bread, the text for
- * screen readers and, where the list shows it, the flours that are missing.
+ * (`works` / `missing`) on every name and on every bread (a bread works
+ * when one of its variants does) and the text for screen readers.
  *
  * Which variant needs which flours comes from the recipes
  * (src/lib/flourPantryRows.ts: the dough's own flours, no starter; an
@@ -13,14 +13,13 @@
  *
  * Without JavaScript every bread stands there, every name is a link and the
  * bags are a plain drawing (their checkboxes are disabled and mark nothing).
- * Motion is opacity and transform only; nothing changes size (CLS 0).
+ * Motion is colour, opacity and transform only; nothing changes size (CLS 0).
  *
- * TODO(valentin): drafts are the legend "ich habe zu hause", the hidden
- * texts for screen readers ("fehlt: …", "kann ich backen: … von …") and the
- * line of the missing flours of the list display `register` ("+ 1050").
+ * TODO(valentin): drafts are the legend "ich habe zu hause" and the hidden
+ * texts for screen readers ("fehlt: …", "kann ich backen: … von …").
  */
 import FlourBag from './flour-bag.astro';
-import BreadList, { type ListDisplay } from './bread-list.astro';
+import BreadList from './bread-list.astro';
 import { PANTRY_FLOURS, type PantryFlourId } from '../../../lib/flourMixes';
 import type { RecipeEntry } from '../../../lib/recipes';
 
@@ -28,11 +27,9 @@ interface Props {
   recipes: RecipeEntry[];
   /** Unique on the page: prefix of the ids and of the checkbox group. */
   uid: string;
-  /** How the list of names is written and shown (bread-list.astro). */
-  display: ListDisplay;
 }
 
-const { recipes, uid, display } = Astro.props;
+const { recipes, uid } = Astro.props;
 
 /** Chosen when the page loads (Valentin, 2026-12-19): the light wheat flour. */
 const PRESELECTED_FLOUR: PantryFlourId = 'hell';
@@ -51,7 +48,7 @@ const PRESELECTED_FLOUR: PantryFlourId = 'hell';
   </fieldset>
 
   <div class="finder__breads">
-    <BreadList recipes={recipes} uid={uid} display={display} />
+    <BreadList recipes={recipes} uid={uid} />
   </div>
   <p class="visually-hidden" role="status" data-count></p>
 </div>
@@ -79,12 +76,6 @@ const PRESELECTED_FLOUR: PantryFlourId = 'hell';
         // TODO(valentin): "fehlt: …" is a draft (screen readers only).
         const status = name.querySelector('[data-status]');
         if (status) status.textContent = missing.length ? ` fehlt: ${missing.join(', ')}` : '';
-        // TODO(valentin): the line of the missing flours ("+ 1050") is a draft.
-        // A single bread carries it beside its name, a variant inside itself.
-        const line =
-          name.querySelector('[data-missing]') ??
-          name.closest('.bread__head')?.querySelector('[data-missing]');
-        if (line) line.textContent = missing.length ? `+ ${missing.join(', ')}` : '';
       }
       for (const bread of breads) {
         bread.dataset.state = bread.querySelector('[data-state="works"]') ? 'works' : 'missing';

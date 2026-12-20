@@ -4,9 +4,8 @@
  * 160 × 120 with the bread standing on the lower edge. Black ink on paper:
  * the 2px edge, the thin line, the halftone of the crust.
  *
- * Two layers: the bread as drawn, and its outline as a dashed line
- * (Strichlinie = "not there"); the host shows one of them
- * (`.bread-drawing__solid`, `.bread-drawing__ghost`).
+ * The ink is the svg's `color`: the host greys a bread out by setting it
+ * (bread-list.astro).
  */
 import '../../../styles/drawing.css';
 import { breadDrawing, type BreadKind } from './bread-drawings';
@@ -37,34 +36,31 @@ const clip = `url(#${uid}-shape)`;
       </clipPath>
     </defs>
   )}
-  <g class="bread-drawing__solid">
-    {/* The bread is paper: what stands behind it does not show through. */}
-    <path class="bread-drawing__paper" d={drawing.silhouette} stroke="none"></path>
-    {drawing.marks.map((mark) => {
-      const clipPath = mark.clip ? clip : undefined;
-      if (mark.type === 'dots') {
-        return <path class="bread-drawing__dots" d={mark.d} stroke-width={mark.size} />;
-      }
-      if (mark.type === 'area') {
-        return (
-          <path
-            class:list={[`bread-drawing__${mark.tone}`, mark.outline && 'drawing__thin']}
-            d={mark.d}
-            stroke={mark.outline ? undefined : 'none'}
-            clip-path={clipPath}
-          />
-        );
-      }
+  {/* The bread is paper: what stands behind it does not show through. */}
+  <path class="bread-drawing__paper" d={drawing.silhouette} stroke="none"></path>
+  {drawing.marks.map((mark) => {
+    const clipPath = mark.clip ? clip : undefined;
+    if (mark.type === 'dots') {
+      return <path class="bread-drawing__dots" d={mark.d} stroke-width={mark.size} />;
+    }
+    if (mark.type === 'area') {
       return (
         <path
-          class={mark.weight === 'edge' ? 'drawing__edge bread-drawing__edge' : 'drawing__thin'}
+          class:list={[`bread-drawing__${mark.tone}`, mark.outline && 'drawing__thin']}
           d={mark.d}
+          stroke={mark.outline ? undefined : 'none'}
           clip-path={clipPath}
         />
       );
-    })}
-  </g>
-  <path class="drawing__hidden bread-drawing__ghost" d={drawing.silhouette}></path>
+    }
+    return (
+      <path
+        class={mark.weight === 'edge' ? 'drawing__edge bread-drawing__edge' : 'drawing__thin'}
+        d={mark.d}
+        clip-path={clipPath}
+      />
+    );
+  })}
 </svg>
 
 <style>
@@ -72,6 +68,8 @@ const clip = `url(#${uid}-shape)`;
     --bread-paper: var(--sheet);
     width: 100%;
     height: auto;
+    color: var(--ink);
+    stroke: currentColor;
   }
 
   .bread-drawing__paper {
@@ -79,7 +77,7 @@ const clip = `url(#${uid}-shape)`;
   }
 
   .bread-drawing__ink {
-    fill: var(--ink);
+    fill: currentColor;
   }
 
   .bread-drawing__edge {
@@ -90,9 +88,5 @@ const clip = `url(#${uid}-shape)`;
   .bread-drawing .bread-drawing__dots {
     stroke-linecap: round;
     vector-effect: none;
-  }
-
-  .bread-drawing__ghost {
-    opacity: 0;
   }
 </style>

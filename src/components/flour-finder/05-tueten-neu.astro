@@ -11,8 +11,10 @@
  *   3  the photo at the name: "Liste 1 (Foto erscheint am Namen)", the photo
  *      the recipe page shows for that variant, else "foto folgt"; the recipe
  *      code stays over the name (parts/bread-list.astro, parts/variant-photo.ts)
- *   4  how the list is written and shown: one of the proposals of
- *      proposals/list.astro, see LIST_DISPLAY
+ *   4  how the list is written and shown: "Liste: A." (two rows, the
+ *      drawing above, the names below, a square before every variant)
+ *   5  a bread that cannot be baked keeps its drawing, greyed out
+ *      (parts/bread-list.astro)
  *
  * The shelf, the breads and the script that links them are parts/finder.astro.
  *
@@ -21,7 +23,6 @@
  */
 import HomeFoldSection from '../HomeFoldSection.astro';
 import Finder from './parts/finder.astro';
-import type { ListDisplay } from './parts/bread-list.astro';
 import type { RecipeEntry } from '../../lib/recipes';
 
 interface Props {
@@ -31,15 +32,8 @@ interface Props {
 }
 
 const { recipes, id = 'mehl-vorrat-05' } = Astro.props;
-
-/**
- * How the list of names is written and shown: 'grid', 'register' or 'beside'
- * (the proposals A, B, C of proposals/list.astro). Until Valentin chooses:
- * 'grid', the closest to the picture of version 01 (drawing above, names below).
- */
-const LIST_DISPLAY: ListDisplay = 'grid';
 ---
 
 <HomeFoldSection id={id} title="Was kann ich mit meinem Mehl backen?" section="flour-pantry" draft>
-  <Finder recipes={recipes} uid={id} display={LIST_DISPLAY} />
+  <Finder recipes={recipes} uid={id} />
 </HomeFoldSection>
