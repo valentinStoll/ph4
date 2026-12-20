@@ -22,7 +22,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | Agent | Task | Files |
 |---|---|---|
 | 20 Basis (Opus) | switch infrastructure (?stil=, ?thema=, panel, build:aesthetik, /aesthetik gallery skeleton, normal build untouched) and the pixel baseline | astro.config.mjs, package.json (script only), src/lib/aesthetik*.ts, src/aesthetik/ (new), scripts/aesthetik-*, src/pages/aesthetik* or injected route, tests/aesthetik-infra.spec.ts, docs/aesthetik/20-basis.md, .gitignore, .prettierignore |
-| 22 Bildsprache (Fable) | proposals: visual language and details | docs/aesthetik/22-bildsprache.md, .shots/aesthetik/22/ |
+| 23 Bewegung (Fable) | proposals: motion | docs/aesthetik/23-bewegung.md, .shots/aesthetik/23/ |
 | 24 Farbe und Typo (Fable) | proposals: 3 colour themes and type | docs/aesthetik/24-farbe-typo.md, .shots/aesthetik/24/ |
 
 ## Anfragen
@@ -33,6 +33,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| 22 Bildsprache | 12 proposals | 4c2d9ba |
 | 21 Richtung | moodboard and direction | 745af14 |
 | Starter AI | starter head: subtitle under the heading, tag on the line, rise curve at the right, REPORT section 33 | 59ea586, decedf8 |
 | Grafik AG | five small drawings in the style, caption proposals, REPORT section 31 | 2c10ac6, 7bdb57a |
