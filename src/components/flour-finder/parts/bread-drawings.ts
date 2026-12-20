@@ -11,6 +11,9 @@
  *   "Toast, Focaccia und Ciabatta: Im Vergleich zu den Laiben noch zu simpel.
  *    Im Stil anpassen, damit sie etwas detaillierter wirken."
  *   "Toast: die Wölbungen nicht ganz so tief."
+ * and, the same day, on version 05:
+ *   "Weizen-Ohr: noch leichter."
+ *   "Toast: unten wirklich eckig, kein Trapez."
  *
  * One family in the field 160 × 120, the breads stand on y = 118. One
  * vocabulary for all of them:
@@ -78,7 +81,7 @@ export type BreadMark = (
 };
 
 export interface BreadDrawing {
-  /** Outline of the whole bread: clip path, and the dashed bread that is "not there". */
+  /** Outline of the whole bread: its paper and the clip path. */
   silhouette: string;
   marks: BreadMark[];
 }
@@ -177,6 +180,11 @@ interface LoafSpec {
   height: number;
   /** How far the ear stands above the crust (0: the cut only tore open). */
   ear: number;
+  /**
+   * How deep the sliver of ink under the edge of the ear is at its tip;
+   * without a value it grows with the ear.
+   */
+  earEdge?: number;
   /** How deep the cut opened. */
   bloom: number;
   /** The crust as a halftone. */
@@ -193,9 +201,11 @@ interface LoafSpec {
 
 const LOAVES: Record<'weizen' | 'vollkorn' | 'roggen' | 'saaten', LoafSpec> = {
   // Light flour: an even raster, fine; darker only where the top baked.
+  // The highest ear of the four, but a light one: a fine edge of ink, no blade.
   weizen: {
     height: 70,
-    ear: 10.5,
+    ear: 8,
+    earEdge: 2,
     bloom: 8,
     crust: { seed: 11, pitch: 4.4, jitter: 0.03, radius: (top) => baked(top, 1.15, 0.85, 1.2) },
     rings: [2, 5],
@@ -238,7 +248,7 @@ type LoafKind = keyof typeof LOAVES;
 
 /** Side elevation of a loaf: the outline with its ear, the opened cut, the edge of the ear. */
 function loafElevation(kind: LoafKind) {
-  const { height: h, ear, bloom } = LOAVES[kind];
+  const { height: h, ear, earEdge, bloom } = LOAVES[kind];
   const top = GROUND - h;
   // The base stands flat and firm; the flank turns under it in a tight corner.
   const start: Point = [25, GROUND];
@@ -291,7 +301,7 @@ function loafElevation(kind: LoafKind) {
   let sliver: string | undefined;
   if (ear > 0) {
     const [, outer] = splitCubic(earCurve, 0.3);
-    const depth = 1.2 + ear * 0.26;
+    const depth = earEdge ?? 1.2 + ear * 0.26;
     const fall = depth / (b[1] - peak[1]);
     const steps = 10;
     const upper = Array.from({ length: steps + 1 }, (_, step) => cubicAt(outer, step / steps));
@@ -361,8 +371,8 @@ function loaf(kind: LoafKind): BreadDrawing {
 /* ------------------------------------------------------------------ */
 
 /**
- * The tin loaf from its long side: straight sides, a little wider at the
- * top (the tin), the crust swelling over the rim of the tin, three domes.
+ * The tin loaf from its long side: upright sides and square corners at the
+ * base (the tin), the crust swelling over the rim of the tin, three domes.
  * The valleys between the domes are shallow ("die Wölbungen nicht ganz so
  * tief"). Above the rim the crust is baked (the darker raster), the sides
  * out of the tin stay pale.
@@ -370,7 +380,6 @@ function loaf(kind: LoafKind): BreadDrawing {
 function toast(): BreadDrawing {
   const left = 26;
   const right = 134;
-  const taper = 2;
   const rim = GROUND - 39;
   const peak = GROUND - 57;
   const valley = peak + 7;
@@ -379,12 +388,7 @@ function toast(): BreadDrawing {
   const first = left - overhang;
   const dome = (right + overhang - first) / 3;
 
-  const outline = new Outline().moveTo([left + taper + 3, GROUND]);
-  outline.curveTo(
-    [left + taper + 1, GROUND],
-    [left + taper, GROUND - 1],
-    [left + taper, GROUND - 3],
-  );
+  const outline = new Outline().moveTo([left, GROUND]);
   outline.lineTo([left, rim + 1.5]);
   outline.curveTo([left - 0.2, rim - 0.5], [first, rim - 1.5], [first, shoulder]);
   for (let index = 0; index < 3; index += 1) {
@@ -398,12 +402,7 @@ function toast(): BreadDrawing {
     else outline.curveTo([centre + dome * 0.3, peak], [to - 1.4, valley - 3.4], [to, valley]);
   }
   outline.curveTo([right + overhang, rim - 1.5], [right + 0.2, rim - 0.5], [right, rim + 1.5]);
-  outline.lineTo([right - taper, GROUND - 3]);
-  outline.curveTo(
-    [right - taper, GROUND - 1],
-    [right - taper - 1, GROUND],
-    [right - taper - 3, GROUND],
-  );
+  outline.lineTo([right, GROUND]);
 
   // The seams where the three pieces of dough grew together: short, from the valleys down.
   const seams = [1, 2]
