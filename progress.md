@@ -20,7 +20,9 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
 - Steps:
   - [ ] 20 Basis (Opus): switch infra (?stil=, ?thema=, panel, build:aesthetik, /aesthetik gallery), pixel baseline
   - [x] 21 Richtung (Fable): moodboard (21-moodboard.md) and direction (21-richtung.md), 745af14. Recommended direction: "Rohbau mit Protokoll".
-  - [ ] 22 Bildsprache, 23 Bewegung, 24 Farbe und Typografie (Fable, parallel)
+  - [x] 22 Bildsprache (Fable): 12 proposals 22-1 … 22-12, 4c2d9ba
+  - [ ] 23 Bewegung (Fable): running
+  - [ ] 24 Farbe und Typografie (Fable): running
   - [ ] 25 Kurator (Fable): 25-auswahl.md, two areas
   - [ ] 26 and 27 Umsetzer (Fable): variants, one commit per proposal and version
   - [ ] 28 Prüfer (Opus): pixel identity without switches, tests, videos at 1512 and 390, at most 2 fixes
