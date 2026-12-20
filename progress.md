@@ -89,6 +89,24 @@ Valentin (verbatim):
 - 85c5799: /test/mehl reset; it globs src/components/flour-finder/NN-*.astro. Variants B and C removed (FlourPantryQuiet, FlourPantryMinimal, flour-mix-fills.css). The live FlourPantry stays until Valentin chooses.
 - Running: version 01 "tueten" (flour bags, Valentin's impulse), version 02 "kontaktbogen" (photo contact sheet). Queued: version 03 (typographic direction), then the two small fixes (Ciabatta notes, BR-01 toggle at 360 px). At most 2 agents at once (token-intensive).
 
+## Flour finder 05 finishing touches, recipes and fold steps (2026-12-20, branch design/ideen) — RUNNING
+
+Valentin (verbatim):
+> Mehl-Finder, Fassung 05 ("tueten neu") passt. Dazu:
+> - Liste: A.
+> - Brote, die man nicht backen kann: Die Brot-Grafik wird trotzdem ganz normal gezeigt, nur ausgegraut. Ein Laib mit mehreren Varianten wird nur ausgegraut, wenn keine seiner Varianten geht. Die einzelnen Varianten zeigen weiter ihre Quadrate aus Liste A. Focaccia und Ciabatta werden genauso ausgegraut.
+> - Weizen-Ohr: noch leichter.
+> - Toast: unten wirklich eckig, kein Trapez.
+> - Die anderen Brot-Grafiken passen alle.
+>
+> Rezepte und Handgriffe: Die Handgriffe sind jetzt mit den Grafiken deutlicher beschrieben, die Rezepte müssen daran angepasst werden, danach kommen die Grafiken dazu. Die Grafiken erklären schon viel, der Text dazu kann kurz bleiben. Der Arbeitsplan soll nicht ultra lang werden.
+> - Bei allen Broten außer Toast: erst Runden Dehnen und Falten (Grafik 1), dann Runden Coil Folds (Grafik 2). Das muss in den Rezepten ergänzt werden.
+> - Toast: Der Teig ist schon so fest, dort nur eine Runde Dehnen und Falten.
+> - Anzahl der Runden: Sag mir, was dazu jetzt in den Rezepten steht. Nichts daran ändern, ich entscheide.
+
+- Agent M: 05 finishing touches (own copy, flour-finder files only).
+- Agent L (build-in) told: place 01 at the current fold steps, not 02, no text changes; the fold texts change after Valentin decides the round counts.
+
 ## Work-step drawings: build-in, and style analysis addendum (2026-12-20, branch design/ideen) — QUEUED
 
 Valentin (verbatim):

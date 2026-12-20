@@ -19,6 +19,7 @@ Holder: agent L (the only agent running; it may build and run the full suite in 
 
 | Agent | Task | Files |
 |---|---|---|
+| Mehl M | 05 finishing touches | src/components/flour-finder/* (own copy $TMPDIR/mehl-m) |
 | Einbau L | work-step drawings into the work plan and the starter page | src/components/WorkPlan.astro, StepDrawings.astro, src/lib/stepDrawings.ts, src/pages/starter.astro, src/components/step-graphics/*, tests for these |
 
 ## Anfragen
