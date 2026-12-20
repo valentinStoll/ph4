@@ -743,9 +743,10 @@ function expectNailAtHeading(measured: Measured, at: 'under' | 'beside' | 'end',
   const { nail, titleLines } = measured;
   if (at === 'end') {
     const line = titleLines.at(-1)!;
+    // Close after the last letter (Valentin, 2026-12-20: "Mir gefällt nicht,
+    // dass rechts so viel Platz ist."): the card clears the letters, no more.
     expect(nail.x - line.right, `${where}: nail right after the title`).toBeGreaterThan(0);
-    // Right of the subtitle too, which is wider than the word "Starter" at 1280.
-    expect(nail.x - line.right, `${where}: nail right after the title`).toBeLessThanOrEqual(130);
+    expect(nail.x - line.right, `${where}: nail right after the title`).toBeLessThanOrEqual(48);
     expect(nail.y, `${where}: nail at the height of the title`).toBeLessThan(line.bottom);
     expect(nail.y, `${where}: nail at the height of the title`).toBeGreaterThan(
       line.bottom - 0.9 * measured.titleSize,
@@ -874,7 +875,21 @@ test.describe('where the tag hangs, measured on the real pages', () => {
     expect(measured.onPage).toBe(true);
     expect(measured.pageOverflow).toBeLessThanOrEqual(0);
     expect(measured.running).toBe(isReduced(project) ? 0 : 2);
-    if (!isMobile(project)) expectNailAtHeading(measured, STARTER_TAG_SPOT.at, 'starter');
+    if (!isMobile(project)) {
+      expectNailAtHeading(measured, STARTER_TAG_SPOT.at, 'starter');
+      // The subtitle stands right of the tag, in the title's row, and takes
+      // the room that was empty: title, tag, subtitle.
+      const subtitle = (await page.locator('.page-hero__subtitle').boundingBox())!;
+      const line = measured.titleLines.at(-1)!;
+      const gap = subtitle.x - measured.tag[2];
+      expect(gap, 'starter: subtitle right of the tag').toBeGreaterThanOrEqual(8);
+      expect(gap, 'starter: subtitle right of the tag').toBeLessThanOrEqual(24);
+      expect(subtitle.y, 'starter: subtitle in the title row').toBeLessThan(line.bottom);
+      // Its caps level with the title's caps: its line box starts a few px higher.
+      expect(subtitle.y, 'starter: subtitle in the title row').toBeGreaterThan(
+        line.bottom - 0.9 * measured.titleSize - 8,
+      );
+    }
     expect(measured.content).toEqual(KNOWN_CONFLICTS[viewportOf(project)].starter ?? []);
     expect(errors).toEqual([]);
     // No document id twice: the jar of drawing 07 is on the page three times.

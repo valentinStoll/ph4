@@ -10,7 +10,8 @@ export interface ObjectTagSpot {
   /**
    * `under`: the nail under the last line of the title. `beside`: under the
    * line before the last, the tag next to a short last line. `end`: right
-   * after the end of the title (a hero without a photo).
+   * after the end of the title, the subtitle right of the tag (a hero
+   * without a photo).
    */
   at: 'under' | 'beside' | 'end';
   /**
@@ -58,7 +59,7 @@ export function recipeTagSpot(code: string): ObjectTagSpot {
   return RECIPE_TAG_SPOTS[code] ?? UNDER_THE_TITLE;
 }
 
-/** Starter page: "Starter", the tag right after it. */
+/** Starter page: "Starter", the tag right after it, then the subtitle. */
 export const STARTER_TAG_SPOT: ObjectTagSpot = { at: 'end', ink: 3.1 };
 
 /**

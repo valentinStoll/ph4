@@ -22,10 +22,12 @@
  *   - `beside`: under the line before the last, next to a short last line.
  *     Pure CSS decides whether that holds at the current size (the title
  *     wraps and its last line ends left of the tag); else it is `under`;
- *   - `end`: right of the title's end, at the height of its caps (a hero
- *     without a visual, the starter page). There the subtitle keeps its
- *     full width, so the page does not get longer (the jar below has to
- *     stay in the first screen); the tag stands right of title and subtitle.
+ *   - `end`: right after the title's end, at the height of its caps (a hero
+ *     without a visual, the starter page). The subtitle stands right of the
+ *     tag, at the height of the title's caps, with its full 34ch: the row
+ *     reads title, tag, subtitle, the head has no empty right half
+ *     (Valentin, 2026-12-20: "Mir gefällt nicht, dass rechts so viel Platz
+ *     ist.") and gets no taller (the jar below stays in the first screen).
  */
 import Reveal from './Reveal.astro';
 import type { ObjectTagSpot } from '../lib/objectTagPlacements';
@@ -197,27 +199,6 @@ const tagStyle = hasTag
       );
     }
 
-    /* Right of the title's end, the nail at the height of its caps. The
-     * subtitle keeps its 34ch; the spot is set in the subtitle's type, so
-     * its own `ch` is the subtitle's. */
-    .page-hero--tag-end .page-hero__text > * {
-      --tag-raise: calc(0.9 * var(--tag-title-size));
-    }
-
-    .page-hero--tag.page-hero--tag-end .page-hero__tag {
-      --tag-left: max(var(--tag-ink) * var(--tag-title-size) + 20px, 34ch + 16px);
-      font-size: var(--fs-lead);
-    }
-
-    .page-hero--tag.page-hero--tag-end .page-hero__subtitle {
-      max-width: 34ch;
-    }
-
-    .page-hero--tag.page-hero--tag-end .page-hero__meta,
-    .page-hero--tag.page-hero--tag-end .page-hero__extra {
-      max-width: none;
-    }
-
     .page-hero--tag .page-hero__subtitle,
     .page-hero--tag .page-hero__meta,
     .page-hero--tag .page-hero__extra {
@@ -239,6 +220,45 @@ const tagStyle = hasTag
       grid-row: 5;
     }
 
+    /* `end`: the tag right after the title's end, in the title's row, its
+     * nail at the height of the caps: the card starts 12px after the last
+     * letter (the tag's box 6px after it; the card stands 14px in and its
+     * tilt takes 9px back), the nail 40px after it. Subtitle, meta and
+     * extra stand right of the tag (its box is 246px wide with the tilt;
+     * 12px for the swing and the gap). */
+    .page-hero--tag-end .page-hero__text > * {
+      --tag-left: calc(var(--tag-ink) * var(--tag-title-size) + 6px);
+      --tag-text-left: calc(var(--tag-left) + 246px + 12px);
+    }
+
+    .page-hero--tag.page-hero--tag-end .page-hero__subtitle,
+    .page-hero--tag.page-hero--tag-end .page-hero__meta,
+    .page-hero--tag.page-hero--tag-end .page-hero__extra {
+      max-width: 34ch;
+      margin-left: var(--tag-text-left);
+    }
+
+    /* In the title's row; the caps of its first line level with the title's
+     * caps (the title starts 8px down, its caps 0.06em further; the first
+     * line's caps start 8px into its own line). */
+    .page-hero--tag.page-hero--tag-end .page-hero__subtitle {
+      grid-row: 2;
+      align-self: start;
+      margin-top: calc(0.06 * var(--tag-title-size));
+    }
+
+    .page-hero--tag.page-hero--tag-end .page-hero__meta {
+      grid-row: 3;
+    }
+
+    .page-hero--tag.page-hero--tag-end .page-hero__extra {
+      grid-row: 4;
+    }
+
+    .page-hero--tag.page-hero--tag-end :global(.page-hero__name) {
+      align-self: start;
+    }
+
     /* 16px under the card for its dropped corner and the swing; the spot may
      * use the hero's bottom gap, so a tall tag under a two-line title does
      * not push the page down. */
@@ -251,6 +271,12 @@ const tagStyle = hasTag
       align-self: start;
       margin: calc(-1 * var(--tag-raise)) 0 calc(4px - var(--hero-pad-bottom)) var(--tag-left);
       padding: 0 0 16px 14px;
+    }
+
+    /* The title's row starts 8px above the title (its top margin). */
+    .page-hero--tag.page-hero--tag-end .page-hero__tag {
+      grid-row: 2 / 6;
+      margin-top: 8px;
     }
   }
 
