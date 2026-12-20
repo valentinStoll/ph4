@@ -19,7 +19,6 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Files |
 |---|---|---|
-| Anhänger W (Fable) | hang tag at the recipe heading, built into the recipe pages and the starter page; test page without variant a | src/components/ObjectTag*.astro, TitleBlock.astro, BakersFields.astro, src/lib/loafBox.ts, src/lib/objectTagPlacements.ts, the hero/title-block parts of src/pages/rezepte/[slug].astro and src/pages/starter.astro, PageHero.astro (only if needed), src/pages/test/objektkarte*, tests/objektkarte.spec.ts, tests/recipe.spec.ts (card parts) |
 | Arbeitsplan Z (Fable) | work plan box at the right with arrows, resume after a pause, short titles, starter 07 as a series (point 2) | src/components/WorkPlan.astro, WorkPlanStepText.astro, StepCarousel.astro, src/lib/stepCarousel.ts, src/lib/stepDrawings.ts (titles), StepDrawings.astro (layout only), the work-plan parts of [slug].astro and starter.astro (only after W has committed), src/pages/test/grafiken.astro, tests step-carousel/step-graphics/step-drawings |
 
 ## Anfragen
@@ -30,6 +29,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Commits |
 |---|---|---|
+| Anhänger W | hang tag at the heading, recipe and starter pages, REPORT section 25 | 4756da7, 267b255 (BR-01 baselines renewed by the orchestrator: f3b12e9) |
 | Mehl Y | flour point 5, REPORT section 27 | e91b7f8 |
 | Rezepte X | recipes point 4, REPORT section 26 | f30e813 |
 | Karte V | hang tag left, three placement proposals on /test/objektkarte (paused at a clean point) | ca985f7 |
