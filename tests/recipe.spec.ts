@@ -23,6 +23,9 @@ interface Ingredient {
   name: string;
 }
 
+/** The Schriftfeld is the hang tag (tests/objektkarte.spec.ts): the copy of it that shows. */
+const SHOWN_CARD = '.object-tag:visible .title-block';
+
 /** Ingredients per variant id, read from the recipe frontmatter (flow-map lines). */
 function ingredientsByVariant(id: string): Map<string, Ingredient[]> {
   const source = readFileSync(`${RECIPES_DIR}/${id}.md`, 'utf8');
@@ -159,7 +162,7 @@ test.describe('BR-01', () => {
     await expect(page.locator('.recipe-aside .parts-list__foot')).toContainText(
       'gärkorb rund ø 22 cm',
     );
-    await expect(page.locator('.title-block')).toContainText(/stand\s*\d{2}\/\d{4}/);
+    await expect(page.locator(SHOWN_CARD)).toContainText(/stand\s*\d{2}\/\d{4}/);
 
     const workPlan = page.locator('.work-plan__table:not([hidden])');
     await expect(workPlan.locator('.work-plan__number').first()).toHaveText('010');
@@ -196,7 +199,7 @@ test.describe('BR-01', () => {
     await expect(page.locator('.work-plan__table[data-plan="nacht"]')).toBeHidden();
     await expect(page.locator('[data-schedule][data-plan="tag"]')).toBeVisible();
     await expect(page.locator('[data-schedule][data-plan="nacht"]')).toBeHidden();
-    await expect(page.locator('.title-block')).toContainText('ca. 12 h');
+    await expect(page.locator(SHOWN_CARD)).toContainText('ca. 12 h');
     // Amounts do not depend on the plan.
     const ingredients = defaultIngredients(BR01);
     expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, 1)));
@@ -405,8 +408,9 @@ test.describe('hydration and flour shares', () => {
     'br-06-focaccia': { standard: ['hydration 80 %'] },
     'br-07-ciabatta': { standard: ['hydration 82 %'] },
   };
-  // Einbau 21 (Valentin): the fields are the second row of the Schriftfeld.
-  const ASIDE = '.recipe-aside .title-block';
+  // Einbau 21 (Valentin): the fields are the second row of the Schriftfeld,
+  // which is the hang tag since 2026-12-20: the copy of the tag that shows.
+  const ASIDE = SHOWN_CARD;
   const LIST = '.recipe-aside .parts-list';
   const fieldsByVariant = (page: Page) =>
     page
@@ -435,7 +439,10 @@ test.describe('hydration and flour shares', () => {
       // One row shows: the one of the chosen variant, in the Schriftfeld only.
       await expect(page.locator(`${ASIDE} [data-bakers-fields]:not([hidden])`)).toHaveCount(1);
       await expect(page.locator('.parts-list [data-bakers-fields]')).toHaveCount(0);
-      await expect(page.locator('[data-bakers-fields]')).toHaveCount(Object.keys(variants).length);
+      // The page holds the tag twice (at the heading, and its copy for narrow screens).
+      await expect(page.locator('[data-bakers-fields]')).toHaveCount(
+        2 * Object.keys(variants).length,
+      );
       // The old bars are gone.
       await expect(page.locator('[data-bakers-scale], .bakers-line')).toHaveCount(0);
     });
@@ -496,6 +503,11 @@ test.describe('hydration and flour shares', () => {
         `${recipePath(id)}${id.startsWith('br-05') ? '?variante=dinkelvollkorn' : '?variante=standard'}`,
       );
       await page.evaluate(() => document.fonts.ready);
+      // The tag hangs 3° askew and sways: laid flat, its cells are plain boxes.
+      await page.addStyleTag({
+        content:
+          '.object-tag__card, .object-tag__pendulum { rotate: none !important; animation: none !important; transition: none !important; }',
+      });
       const row = page.locator(`${ASIDE} [data-bakers-fields]:not([hidden])`);
       const style = (locator: ReturnType<Page['locator']>) =>
         locator.evaluate((element) => {
@@ -503,7 +515,9 @@ test.describe('hydration and flour shares', () => {
           return [computed.fontFamily, computed.fontSize, computed.color];
         });
       // Label and value as the other fields of the Schriftfeld.
-      const gridField = page.locator('.title-block__grid .title-block__field:visible').first();
+      const gridField = page
+        .locator(`${ASIDE} .title-block__grid .title-block__field:visible`)
+        .first();
       expect(await style(row.locator('dt').first())).toEqual(await style(gridField.locator('dt')));
       expect(await style(row.locator('dd').first())).toEqual(
         await style(gridField.locator('dd:visible')),
@@ -539,7 +553,8 @@ test.describe('hydration and flour shares', () => {
       // Two columns as the rest of the Schriftfeld (Valentin, 2026-12-20; the
       // grid itself: tests/objektkarte.spec.ts): three or four fields take two lines.
       expect(geometry.lines, id).toBe(2);
-      expect(Math.abs(geometry.row.width - (geometry.block.width - 4)), id).toBeLessThanOrEqual(1);
+      // On the tag the card has no frame of its own; its sheet is 1px wider than the face.
+      expect(Math.abs(geometry.row.width - (geometry.block.width + 1)), id).toBeLessThanOrEqual(1);
       if (mobile) {
         // Phones leave the object name out: the row stands under blatt and stand.
         expect(geometry.head, id).toBeNull();

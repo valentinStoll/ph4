@@ -2,45 +2,60 @@
 // Internal check page for the Schriftfeld as a hang tag (Valentin, 2026-12-20).
 // Not linked, noindex, out of the sitemap (like every page under /test/).
 //
-// He chose variant b, the tag on a string, with hole and string on the left
-// and a smaller card, and asked for proposals where the string could hang
-// ("Bau die Vorschläge auf /test/objektkarte, ich entscheide dann."). This
-// page shows the tag (a without, b with the string; a stays for comparison)
-// and lists the proposals; each proposal is a mock of the recipe page top,
-// one page per recipe (objektkarte/[placement]/[slug].astro). The table says
-// what the tag covers there, as measured by tests/objektkarte.spec.ts
-// (src/lib/objectTagPlacements.ts).
+// The tag is built into the recipe pages and the starter page; it hangs at
+// the heading ("Der Anhänger soll an der Überschrift hängen, so nah wie
+// möglich."). This page shows the tag alone, says where it hangs per recipe
+// and lists what it covers there, as measured by tests/objektkarte.spec.ts on
+// the real pages (src/lib/objectTagPlacements.ts, KNOWN_CONFLICTS). Each row
+// carries the box of the bread in its loaf photo (`data-loaf-box`,
+// src/lib/loafBox.ts): the test reads it from here, so the recipe pages need
+// no test data. Variant a (the tag without string) and the three placement
+// proposals of the earlier round are gone, as ordered.
 // TODO(valentin): the notes on this page are internal draft wording, not site text.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DrawingPatterns from '../../components/DrawingPatterns.astro';
 import ObjectTagCard from '../../components/ObjectTagCard.astro';
 import { getVisibleRecipes } from '../../lib/recipes';
-import { KNOWN_CONFLICTS, OBJECT_TAG_PLACEMENTS } from '../../lib/objectTagPlacements';
+import { hasPhotosPerVariant } from '../../lib/variantPhotos';
+import { formatLoafBox, loafBox } from '../../lib/loafBox';
+import { KNOWN_CONFLICTS, TAG_AT_HEADING, recipeTagSpot } from '../../lib/objectTagPlacements';
 import { withBase } from '../../lib/url';
 
 const SHOWN_CODES = ['BR-01', 'BR-05', 'BR-07'];
-const TAG_VARIANTS = [
-  { id: 'a', label: 'a · anhänger' },
-  { id: 'b', label: 'b · anhänger an der schnur (gewählt)' },
-];
 /** Viewports of the measurement, as the Playwright projects name them. */
 const VIEWPORTS = [
   { id: 'laptop', label: '1512' },
   { id: 'desktop', label: '1280' },
   { id: 'mobile', label: '390' },
-];
+] as const;
+const SPOT_LABELS = {
+  under: 'unter der letzten zeile',
+  beside: 'neben der letzten zeile',
+  end: 'am ende der überschrift',
+};
 
 const allRecipes = await getVisibleRecipes();
 const recipes = allRecipes.filter((entry) => SHOWN_CODES.includes(entry.data.code));
-const rows = allRecipes.flatMap((entry) =>
-  entry.data.variants.map((variant) => ({
-    key: `${entry.id} ${variant.id}`,
-    code: entry.data.code,
-    variant: variant.label,
-  })),
+const rows = await Promise.all(
+  allRecipes.flatMap((entry) => {
+    const recipe = entry.data;
+    const perVariant = hasPhotosPerVariant(recipe);
+    return recipe.variants.map(async (variant) => {
+      const photo = perVariant ? variant.photo : recipe.photos?.loaf;
+      // Without a photo the "foto folgt" area counts as the bread, all of it.
+      const box = photo ? formatLoafBox(await loafBox(photo)) : '0.0000 0.0000 1.0000 1.0000';
+      return {
+        key: `${entry.id} ${variant.id}`,
+        href: withBase(`/rezepte/${entry.id}/?variante=${variant.id}`),
+        code: recipe.code,
+        variant: variant.label,
+        spot: SPOT_LABELS[recipeTagSpot(recipe.code).at],
+        photo: photo ? photo.replace(/^\/photos\//, '') : 'foto folgt',
+        box,
+      };
+    });
+  }),
 );
-const placementHref = (placementId: string, recipeId: string) =>
-  withBase(`/test/objektkarte/${placementId}/${recipeId}/`);
 ---
 
 <BaseLayout
@@ -50,27 +65,20 @@ const placementHref = (placementId: string, recipeId: string) =>
 >
   <DrawingPatterns />
   <div class="page tag-check">
-    <p class="t-mono">interne prüfseite · objektkarte als anhänger, noch nicht eingebaut</p>
+    <p class="t-mono">interne prüfseite · objektkarte als anhänger an der überschrift</p>
 
-    <section class="tag-check__section" aria-labelledby="tag-check-proposals">
-      <h2 id="tag-check-proposals" class="t-mono tag-check__code">
-        wo der anhänger hängen könnte
+    <section class="tag-check__section" aria-labelledby="tag-check-where">
+      <h2 id="tag-check-where" class="t-mono tag-check__code">
+        wo der anhänger hängt
       </h2>
-      <ol class="tag-check__proposals">
-        {OBJECT_TAG_PLACEMENTS.map((placement) => (
-          <li data-placement={placement.id}>
-            <p class="t-mono tag-check__label">{placement.label}</p>
-            <p class="tag-check__note">{placement.note}</p>
-            <p class="t-mono tag-check__links">
-              {allRecipes.map((entry) => (
-                <a href={placementHref(placement.id, entry.id)} data-placement-link>
-                  {entry.data.code}
-                </a>
-              ))}
-            </p>
-          </li>
-        ))}
-      </ol>
+      <p class="tag-check__note">
+        Ab {TAG_AT_HEADING.minWidth} px Breite hängt der Anhänger an der Überschrift. Der Nagel
+        sitzt direkt unter der Schrift, am Ende der letzten Zeile. Ist die letzte Zeile kurz
+        („Brot“, „Toast“), sitzt er unter der Zeile davor und der Anhänger hängt neben der letzten
+        Zeile. Der Untertitel endet 16 px links vom Anhänger. Der Anhänger bleibt links vom Foto und
+        berührt es nicht. Darunter hängt er an der Stückliste, am Handy im Lauf der Seite, wo vorher
+        das Schriftfeld stand.
+      </p>
     </section>
 
     <section class="tag-check__section" aria-labelledby="tag-check-results">
@@ -79,51 +87,72 @@ const placementHref = (placementId: string, recipeId: string) =>
       </h2>
       <p class="tag-check__note">
         Gemessen wird der Kasten des Anhängers mit Schnur und Nagel an beiden Enden der Bewegung
-        gegen den Kasten des Brots in jedem Foto und gegen Text und Schalter der Seite. „laib“ ist
-        das Brot im großen Foto, „anschnitt“ das Brot im Foto vom Anschnitt.
+        gegen den Kasten des Brots im großen Foto und gegen Titel, Untertitel, Maßlinie, Schalter
+        und Stückliste, für beide Pläne. „laib im foto“ ist der Kasten des Brots in Prozent der
+        Fotobreite und Fotohöhe (links, oben, rechts, unten).
       </p>
       <div class="tag-check__table-wrap">
         <table class="tag-check__table t-mono">
           <thead>
             <tr>
-              <th scope="col" rowspan="2">
-                rezept
-              </th>
-              <th scope="col" rowspan="2">
-                variante
-              </th>
-              {OBJECT_TAG_PLACEMENTS.map((placement) => (
-                <th scope="colgroup" colspan={VIEWPORTS.length}>
-                  {placement.label}
-                </th>
+              <th scope="col">rezept</th>
+              <th scope="col">variante</th>
+              <th scope="col">nagel</th>
+              <th scope="col">foto</th>
+              <th scope="col">laib im foto</th>
+              {VIEWPORTS.map((viewport) => (
+                <th scope="col">{viewport.label}</th>
               ))}
-            </tr>
-            <tr>
-              {OBJECT_TAG_PLACEMENTS.flatMap(() =>
-                VIEWPORTS.map((viewport) => <th scope="col">{viewport.label}</th>),
-              )}
             </tr>
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr>
-                <th scope="row">{row.code}</th>
+              <tr data-loaf-row={row.key} data-loaf-box={row.box}>
+                <th scope="row">
+                  <a href={row.href}>{row.code}</a>
+                </th>
                 <td>{row.variant}</td>
-                {OBJECT_TAG_PLACEMENTS.flatMap((placement) =>
-                  VIEWPORTS.map((viewport) => {
-                    const covered = KNOWN_CONFLICTS[placement.id][viewport.id][row.key];
-                    return (
-                      <td
-                        class:list={{ 'tag-check__covered': covered }}
-                        data-result={`${placement.id} ${viewport.id} ${row.key}`}
-                      >
-                        {covered ? covered.join(', ') : 'frei'}
-                      </td>
-                    );
-                  }),
-                )}
+                <td>{row.spot}</td>
+                <td>{row.photo}</td>
+                <td>
+                  {row.box
+                    .split(' ')
+                    .map((edge) => Math.round(Number(edge) * 100))
+                    .join(' · ')}
+                </td>
+                {VIEWPORTS.map((viewport) => {
+                  const covered = KNOWN_CONFLICTS[viewport.id][row.key];
+                  return (
+                    <td
+                      class:list={{ 'tag-check__covered': covered }}
+                      data-result={`${viewport.id} ${row.key}`}
+                    >
+                      {covered ? covered.join(', ') : 'frei'}
+                    </td>
+                  );
+                })}
               </tr>
             ))}
+            <tr>
+              <th scope="row">
+                <a href={withBase('/starter/')}>ST-00</a>
+              </th>
+              <td>starter</td>
+              <td>{SPOT_LABELS.end}</td>
+              <td>kein foto</td>
+              <td>–</td>
+              {VIEWPORTS.map((viewport) => {
+                const covered = KNOWN_CONFLICTS[viewport.id].starter;
+                return (
+                  <td
+                    class:list={{ 'tag-check__covered': covered }}
+                    data-result={`${viewport.id} starter`}
+                  >
+                    {covered ? covered.join(', ') : 'frei'}
+                  </td>
+                );
+              })}
+            </tr>
           </tbody>
         </table>
       </div>
@@ -134,18 +163,7 @@ const placementHref = (placementId: string, recipeId: string) =>
       return (
         <section class="tag-check__recipe" data-tag-check={recipe.code}>
           <h2 class="t-mono tag-check__code">{recipe.code}</h2>
-          <div class="tag-check__variants">
-            {TAG_VARIANTS.map((tagVariant) => (
-              <div class="tag-check__variant" data-tag-variant={tagVariant.id}>
-                <p class="t-mono tag-check__label">{tagVariant.label}</p>
-                <ObjectTagCard
-                  entry={entry}
-                  hanging={tagVariant.id === 'b'}
-                  uid={`tag-${recipe.code}-${tagVariant.id}`}
-                />
-              </div>
-            ))}
-          </div>
+          <ObjectTagCard entry={entry} uid={`tag-${recipe.code}`} />
         </section>
       );
     })}
@@ -167,36 +185,11 @@ const placementHref = (placementId: string, recipeId: string) =>
     margin: 0 0 16px;
   }
 
-  .tag-check__proposals {
-    display: grid;
-    gap: 24px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .tag-check__proposals .tag-check__label {
-    margin-bottom: 4px;
-  }
-
   .tag-check__note {
     max-width: 70ch;
     margin: 0;
     font-size: var(--fs-small);
     line-height: 1.5;
-  }
-
-  .tag-check__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 20px;
-    margin: 0;
-  }
-
-  .tag-check__links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
   }
 
   .tag-check__table-wrap {
@@ -229,18 +222,17 @@ const placementHref = (placementId: string, recipeId: string) =>
     color: var(--paper);
   }
 
-  /* The tags side by side, each in a column as wide as the sidebar at 1512. */
-  .tag-check__variants {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 408px));
-    gap: 72px;
-    align-items: start;
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    /* Row links: 44px high touch targets. */
+    .tag-check__table th a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
   }
 
-  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .tag-check__variants {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 40px;
-    }
+  /* Room left of the tag for its tilt. */
+  .tag-check__recipe {
+    padding-left: 12px;
   }
 </style>

@@ -3,26 +3,39 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { formatLoafBox, loafBox } from '../src/lib/loafBox';
-import { OBJECT_TAG_PLACEMENTS, knownConflicts } from '../src/lib/objectTagPlacements';
+import {
+  KNOWN_CONFLICTS,
+  STARTER_TAG_SPOT,
+  TAG_AT_HEADING,
+  recipeTagSpot,
+} from '../src/lib/objectTagPlacements';
 
-// Objektkarte (Schriftfeld), Valentin's order of 2026-12-20, point 6: one grid
-// on the recipe pages, the bread of the flour finder top right, and the hang
-// tag on the check pages under /test/objektkarte/: the tag itself (hole and
-// string left, smaller card) and the proposals where it could hang on a recipe
-// page, each measured against the bread in every photo.
+// Objektkarte (Schriftfeld), Valentin's orders of 2026-12-20: one grid, the
+// bread of the flour finder top right, and the card as a hang tag (hole and
+// string left, 3° tilt, a tick smaller) that hangs at the page heading on the
+// recipe pages and the starter page. Measured here on the real pages: the tag
+// covers neither the bread in the loaf photo nor title, subtitle, dimension
+// line, toggles or Stückliste. /test/objektkarte/ shows the tag alone and the
+// table of this measurement.
 const BASE = basePath();
 const TAG_PAGE = `${BASE}test/objektkarte/`;
-const RECIPES = [
-  'br-01-weizenbrot',
-  'br-02-vollkornbrot',
-  'br-03-roggenmischbrot',
-  'br-04-saatenbrot',
-  'br-05-sauerteig-toast',
-  'br-06-focaccia',
-  'br-07-ciabatta',
-];
+const RECIPES: Record<string, string> = {
+  'br-01-weizenbrot': 'BR-01',
+  'br-02-vollkornbrot': 'BR-02',
+  'br-03-roggenmischbrot': 'BR-03',
+  'br-04-saatenbrot': 'BR-04',
+  'br-05-sauerteig-toast': 'BR-05',
+  'br-06-focaccia': 'BR-06',
+  'br-07-ciabatta': 'BR-07',
+};
+const RECIPE_IDS = Object.keys(RECIPES);
 const isMobile = (project: string) => project.startsWith('mobile');
 const isReduced = (project: string) => project.endsWith('-reduced');
+/** "laptop-reduced" → "laptop": the key of KNOWN_CONFLICTS. */
+const viewportOf = (project: string) =>
+  project.replace(/-reduced$/, '') as keyof typeof KNOWN_CONFLICTS;
+/** The tag of the page that shows: at the heading, or its copy further down. */
+const SHOWN_TAG = '.object-tag:visible';
 
 /** Console errors and page errors while the page is open. */
 function collectErrors(page: Page): string[] {
@@ -31,12 +44,23 @@ function collectErrors(page: Page): string[] {
     if (message.type() === 'error') errors.push(message.text());
   });
   page.on('pageerror', (error) => errors.push(String(error)));
+  // The console error of a missing file does not name it.
+  page.on('response', (response) => {
+    if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
+  });
   return errors;
 }
 
-/** The visible cells of the card and its frame, rounded to half pixels. */
+/** Lays every tag flat and still, so its cells can be measured as boxes. */
+const layTagsFlat = (page: Page) =>
+  page.addStyleTag({
+    content:
+      '.object-tag__card, .object-tag__pendulum { rotate: none !important; animation: none !important; transition: none !important; }',
+  });
+
+/** The visible cells of the shown card and its face, rounded to half pixels. */
 const cardGeometry = (page: Page) =>
-  page.locator('.recipe-aside .title-block').evaluate((block) => {
+  page.locator(`${SHOWN_TAG} .title-block`).evaluate((block) => {
     const half = (value: number) => Math.round(value * 2) / 2;
     const frame = block.getBoundingClientRect();
     const cells = [
@@ -80,27 +104,52 @@ const cardGeometry = (page: Page) =>
   });
 
 test.describe('Objektkarte on the recipe pages', () => {
-  test('one grid: two columns, one rule, one row height, one type', async ({ page }, testInfo) => {
+  test('one tag shows: at the heading on wide screens, in the flow on phones', async ({
+    page,
+  }, testInfo) => {
     const mobile = isMobile(testInfo.project.name);
-    for (const id of RECIPES) {
+    for (const id of RECIPE_IDS) {
+      await page.goto(`${BASE}rezepte/${id}/`);
+      await expect(page.locator(SHOWN_TAG), id).toHaveCount(1);
+      await expect(page.locator(`${SHOWN_TAG}.object-tag--hanging`), id).toHaveCount(1);
+      const spot = await page
+        .locator(SHOWN_TAG)
+        .evaluate((tag) => tag.closest<HTMLElement>('[data-tag-spot]')!.dataset.tagSpot);
+      expect(spot, id).toBe(mobile ? 'flow' : 'heading');
+      // The framed Schriftfeld of the sidebar is gone: the card only lives on the tag.
+      await expect(page.locator('.title-block:not(.object-tag__block)'), id).toHaveCount(0);
+      // The viewport is on the side of the breakpoint the layout assumes.
+      const { width, height } = page.viewportSize()!;
+      expect(width >= TAG_AT_HEADING.minWidth && height >= TAG_AT_HEADING.minHeight, id).toBe(
+        !mobile,
+      );
+    }
+  });
+
+  test('one grid: two columns, one rule, one row height, one type', async ({ page }, testInfo) => {
+    test.setTimeout(120_000);
+    const mobile = isMobile(testInfo.project.name);
+    for (const id of RECIPE_IDS) {
       await page.goto(`${BASE}rezepte/${id}/`);
       await page.evaluate(() => document.fonts.ready);
       const variants = await page
-        .locator('.recipe-aside [data-bakers-fields]')
+        .locator(`${SHOWN_TAG} [data-bakers-fields]`)
         .evaluateAll((rows) => rows.map((row) => (row as HTMLElement).dataset.variant!));
+      expect(variants.length, id).toBeGreaterThan(0);
       for (const variant of variants) {
         await page.goto(`${BASE}rezepte/${id}/?variante=${variant}`);
         await page.evaluate(() => document.fonts.ready);
+        await layTagsFlat(page);
         const where = `${id} ${variant}`;
         const card = await cardGeometry(page);
-        // Inside the 2px frame: the columns are the halves, the sheet 1px wider.
-        const inner = card.width - 4;
-        const middle = (inner + 1) / 2 + 2;
+        // The card has no frame of its own on the tag: the columns are the
+        // halves of the sheet, which is 1px wider than the face.
+        const middle = (card.width + 1) / 2;
         for (const cell of card.cells) {
-          expect([2, middle], `${where}: cell starts on a column`).toContainEqual(
+          expect([0, middle], `${where}: cell starts on a column`).toContainEqual(
             expect.closeTo(cell.left, 0),
           );
-          expect([middle, card.width - 1], `${where}: cell ends on a column`).toContainEqual(
+          expect([middle, card.width + 1], `${where}: cell ends on a column`).toContainEqual(
             expect.closeTo(cell.right, 0),
           );
         }
@@ -112,13 +161,13 @@ test.describe('Objektkarte on the recipe pages', () => {
           new Set(card.cells.map((cell) => cell.type.join('|'))).size,
           `${where}: label and value type`,
         ).toBe(1);
-        // The bread: top right, inside the frame.
+        // The bread: top right, on the face.
         expect(card.drawing, `${where}: bread drawing`).toBeTruthy();
         const drawing = card.drawing!;
-        expect(drawing.width, where).toBeGreaterThanOrEqual(100);
-        expect(drawing.right, where).toBeLessThanOrEqual(card.width - 2);
+        expect(drawing.width, where).toBeGreaterThanOrEqual(56);
+        expect(drawing.right, where).toBeLessThanOrEqual(card.width);
         expect(drawing.left, where).toBeGreaterThanOrEqual(card.width / 2);
-        expect(drawing.top, where).toBeGreaterThanOrEqual(2);
+        expect(drawing.top, where).toBeGreaterThanOrEqual(0);
         if (!mobile) {
           // It stands on the rule under the object name and keeps clear of the name.
           expect(Math.abs(drawing.bottom - (card.topBottom - 1)), where).toBeLessThanOrEqual(1);
@@ -135,10 +184,127 @@ test.describe('Objektkarte on the recipe pages', () => {
         .locator(selector)
         .first()
         .evaluate((svg) => svg.querySelector('.bread-drawing__paper')!.getAttribute('d'));
-    const onCard = await shape('.recipe-aside .title-block__drawing svg');
+    const onCard = await shape(`${SHOWN_TAG} .title-block__drawing svg`);
     await page.goto(TAG_PAGE);
     expect(await shape('[data-tag-check="BR-05"] .title-block__drawing svg')).toBe(onCard);
     expect(await shape('[data-tag-check="BR-01"] .title-block__drawing svg')).not.toBe(onCard);
+  });
+
+  test('smaller card: every text of the Schriftfeld is there, in sizes of the type scale', async ({
+    page,
+  }, testInfo) => {
+    const mobile = isMobile(testInfo.project.name);
+    for (const id of RECIPE_IDS) {
+      await page.goto(`${BASE}rezepte/${id}/`);
+      await page.evaluate(() => document.fonts.ready);
+      await layTagsFlat(page);
+      const card = await page.locator(`${SHOWN_TAG} .title-block`).evaluate((block) => {
+        const shown = [...block.querySelectorAll<HTMLElement>('dt, dd')].filter(
+          (cell) => cell.getClientRects().length > 0,
+        );
+        const name = block.querySelector('.title-block__object');
+        return {
+          labels: shown
+            .filter((cell) => cell.matches('dt'))
+            .map((cell) => cell.textContent!.trim()),
+          empty: shown.filter((cell) => cell.textContent!.trim() === '').length,
+          sizes: [...new Set(shown.map((cell) => getComputedStyle(cell).fontSize))].sort(),
+          // No value is cut off or pushed out of its cell.
+          clipped: shown
+            .filter((cell) => cell.scrollWidth > cell.clientWidth + 1)
+            .map((cell) => cell.textContent!.trim()),
+          name: name && name.getClientRects().length > 0 ? name.textContent!.trim() : null,
+          nameLines: (() => {
+            if (!name || name.getClientRects().length === 0) return 1;
+            const range = document.createRange();
+            range.selectNodeContents(name);
+            return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
+          })(),
+          width: (block.closest('.object-tag') as HTMLElement).offsetWidth,
+        };
+      });
+      // Phones leave out objekt, plan and dauer (the heading, the plan toggle
+      // and the hero meta right above say them), as the Schriftfeld did.
+      const fixed = mobile ? ['blatt', 'stand'] : ['objekt', 'blatt', 'plan', 'dauer', 'stand'];
+      for (const label of [...fixed, 'hydration']) expect(card.labels, id).toContain(label);
+      expect(card.labels.length, id).toBeGreaterThanOrEqual(fixed.length + 1);
+      expect(card.empty, id).toBe(0);
+      expect(card.clipped, id).toEqual([]);
+      expect(card.nameLines, id).toBe(1);
+      if (!mobile) {
+        const title = await page.locator('#recipe-title').innerText();
+        expect(card.name!.toLowerCase(), id).toBe(title.trim().toLowerCase());
+      }
+      // Label 9px, value 11px, object name 20px (hidden on phones).
+      expect(card.sizes, id).toEqual(mobile ? ['11px', '9px'] : ['11px', '20px', '9px']);
+      // A tick smaller than the 256px of the proposals.
+      expect(card.width, id).toBe(232);
+    }
+  });
+
+  test('the values follow plan, variant and amount on both copies of the tag', async ({ page }) => {
+    await page.goto(`${BASE}rezepte/br-01-weizenbrot/`);
+    await expect(page.locator('.recipe-toggles[data-recipe-controls]')).toBeVisible();
+    const state = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('.object-tag')].map((tag) => ({
+          variants: [
+            ...tag.querySelectorAll<HTMLElement>('[data-bakers-fields]:not([hidden])'),
+          ].map((row) => row.dataset.variant),
+          plans: [...tag.querySelectorAll<HTMLElement>('dd[data-plan]:not([hidden])')].map(
+            (value) => value.dataset.plan,
+          ),
+          values: [
+            ...tag.querySelectorAll<HTMLElement>('[data-bakers-fields]:not([hidden]) dd'),
+          ].map((value) => value.textContent),
+        })),
+      );
+    const root = page.locator('[data-recipe]');
+    const options = await page.evaluate(() => {
+      const values = (option: string) => [
+        ...new Set(
+          [
+            ...document.querySelectorAll<HTMLElement>(
+              `[data-recipe-option="${option}"][data-value]`,
+            ),
+          ].map((button) => button.dataset.value!),
+        ),
+      ];
+      return { variants: values('variant'), plans: values('plan') };
+    });
+    expect(options.variants.length).toBeGreaterThan(1);
+    expect(options.plans.length).toBeGreaterThan(1);
+    const seen = new Set<string>();
+    for (const variant of options.variants) {
+      for (const plan of options.plans) {
+        await page.goto(`${BASE}rezepte/br-01-weizenbrot/?variante=${variant}&plan=${plan}`);
+        await expect(root).toHaveAttribute('data-active-variant', variant);
+        await expect(root).toHaveAttribute('data-active-plan', plan);
+        const tags = await state();
+        expect(tags).toHaveLength(2);
+        for (const tag of tags) {
+          expect(tag.variants).toEqual([variant]);
+          // plan and dauer.
+          expect(tag.plans).toEqual([plan, plan]);
+        }
+        expect(tags[0].values).toEqual(tags[1].values);
+        seen.add(tags[0].values.join('|'));
+      }
+    }
+    // The flour variants differ in hydration or shares.
+    expect(seen.size).toBeGreaterThan(1);
+    // The amount: every value comes from its own list per factor.
+    await page.goto(`${BASE}rezepte/br-01-weizenbrot/?menge=2`);
+    const written = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.object-tag [data-bakers-values]')].map(
+        (value) => [JSON.parse(value.dataset.bakersValues!)['2'], value.textContent],
+      ),
+    );
+    expect(written.length).toBeGreaterThan(0);
+    // "ca." and its number are glued with a no-break space on the page.
+    for (const [expected, shown] of written) {
+      expect(shown!.replaceAll('\u00A0', ' ')).toBe(expected.replaceAll('\u00A0', ' '));
+    }
   });
 });
 
@@ -148,7 +314,10 @@ test.describe('Objektkarte on the starter page', () => {
   }, testInfo) => {
     await page.goto(`${BASE}starter/`);
     await page.evaluate(() => document.fonts.ready);
-    const card = await page.locator('.starter-aside .title-block').evaluate((block) => {
+    await expect(page.locator(SHOWN_TAG)).toHaveCount(1);
+    await expect(page.locator('.title-block:not(.object-tag__block)')).toHaveCount(0);
+    await layTagsFlat(page);
+    const card = await page.locator(`${SHOWN_TAG} .title-block`).evaluate((block) => {
       const frame = block.getBoundingClientRect();
       const holder = block.querySelector('.starter-card-drawing')!;
       const shown = [...holder.querySelectorAll<SVGElement>('svg.drawing')].filter(
@@ -158,6 +327,7 @@ test.describe('Objektkarte on the starter page', () => {
       const field = block.querySelector('.title-block__grid .title-block__field')!;
       const top = block.querySelector('.title-block__top')!.getBoundingClientRect();
       return {
+        spot: block.closest<HTMLElement>('[data-tag-spot]')!.dataset.tagSpot,
         width: frame.width,
         height: frame.height,
         shownFrames: shown.map((svg) => svg.closest('[data-frame]')?.getAttribute('data-frame')),
@@ -169,9 +339,12 @@ test.describe('Objektkarte on the starter page', () => {
           right: jar.right - frame.left,
           top: jar.top - frame.top,
           bottom: jar.bottom - frame.top,
+          width: jar.width,
+          height: jar.height,
         },
         fieldHeight: field.getBoundingClientRect().height,
         fieldRight: field.getBoundingClientRect().right - frame.left,
+        drawingCell: block.querySelector('.title-block__drawing')!.getBoundingClientRect().height,
         topBottom: top.bottom - frame.top,
         ascii: block.querySelectorAll('[data-starter-jar]').length,
       };
@@ -181,35 +354,48 @@ test.describe('Objektkarte on the starter page', () => {
     expect(card.hidden).toBe('true');
     expect(card.ascii).toBe(0);
     expect(card.jar.left).toBeGreaterThanOrEqual(card.width / 2);
-    expect(card.jar.right).toBeLessThanOrEqual(card.width - 2);
-    expect(card.jar.top).toBeGreaterThanOrEqual(2);
+    expect(card.jar.right).toBeLessThanOrEqual(card.width);
+    expect(card.jar.top).toBeGreaterThanOrEqual(0);
     if (isMobile(testInfo.project.name)) {
-      // blatt left, the jar right, both two rows high, as on the recipe pages.
-      expect(card.fieldHeight).toBe(100);
+      expect(card.spot).toBe('flow');
+      // blatt left, the jar right, both as high as the jar's cell.
+      expect(card.fieldHeight).toBeCloseTo(card.drawingCell, 1);
       expect(Math.abs(card.fieldRight - card.width / 2)).toBeLessThanOrEqual(1.5);
-      expect(card.jar.bottom).toBeLessThanOrEqual(card.height - 2);
+      expect(card.jar.bottom).toBeLessThanOrEqual(card.height);
+      // The jar as before: drawing 07 at 0.52 of its size (96 × 177).
+      expect(card.jar.width).toBeCloseTo(96 * 0.52, 1);
+      expect(card.jar.height).toBeCloseTo(177 * 0.52, 1);
     } else {
-      // The jar stands on the rule under the object name; blatt has the common row height.
+      expect(card.spot).toBe('heading');
+      // The jar stands on the rule under the object name; blatt has the tag's row height.
       expect(Math.abs(card.jar.bottom - (card.topBottom - 1))).toBeLessThanOrEqual(1);
-      expect(card.fieldHeight).toBe(57);
+      expect(card.fieldHeight).toBeCloseTo(37, 0);
+      // The jar as before: drawing 07 at 0.6 of its size.
+      expect(card.jar.width).toBeCloseTo(96 * 0.6, 1);
+      expect(card.jar.height).toBeCloseTo(177 * 0.6, 1);
     }
   });
 });
 
 test.describe('/test/objektkarte/: the card as a hang tag', () => {
-  test('renders a and b for three recipes without console errors', async ({ page }) => {
+  test('renders the tag for three recipes without console errors; variant a and the proposals are gone', async ({
+    page,
+  }) => {
     const errors = collectErrors(page);
     await page.goto(TAG_PAGE);
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator('[data-tag-check]')).toHaveCount(3);
     for (const code of ['BR-01', 'BR-05', 'BR-07']) {
       const section = page.locator(`[data-tag-check="${code}"]`);
-      await expect(section.locator('.object-tag')).toHaveCount(2);
+      await expect(section.locator('.object-tag')).toHaveCount(1);
       await expect(section.locator('.object-tag--hanging')).toHaveCount(1);
       await expect(section.locator('.object-tag .title-block').first()).toContainText(code);
       await expect(section.locator('.object-tag__string')).toHaveCount(2);
       await expect(section.locator('.object-tag__nail')).toHaveCount(1);
     }
+    await expect(
+      page.locator('[data-tag-variant], [data-placement], [data-placement-link]'),
+    ).toHaveCount(0);
     expect(errors).toEqual([]);
     // No document id twice (one clip path per drawing).
     const duplicateIds = await page.evaluate(() => {
@@ -217,10 +403,42 @@ test.describe('/test/objektkarte/: the card as a hang tag', () => {
       return ids.filter((id, index) => ids.indexOf(id) !== index);
     });
     expect(duplicateIds).toEqual([]);
-    // Every proposal and recipe is linked from the overview.
-    await expect(page.locator('[data-placement-link]')).toHaveCount(
-      OBJECT_TAG_PLACEMENTS.length * RECIPES.length,
+    // The proposal pages are gone.
+    const gone = await page.goto(`${BASE}test/objektkarte/kopf/br-01-weizenbrot/`);
+    expect(gone?.status()).toBe(404);
+  });
+
+  test('the table lists every recipe and variant with its bread box and the measured result', async ({
+    page,
+  }) => {
+    await page.goto(TAG_PAGE);
+    const rows = await page
+      .locator('[data-loaf-row]')
+      .evaluateAll((found) =>
+        found.map((row) => [(row as HTMLElement).dataset.loafRow!, row.textContent!] as const),
+      );
+    expect(new Set(rows.map(([key]) => key.split(' ')[0]))).toEqual(new Set(RECIPE_IDS));
+    for (const viewport of ['laptop', 'desktop', 'mobile'] as const) {
+      for (const [key] of rows) {
+        const covered = KNOWN_CONFLICTS[viewport][key];
+        await expect(page.locator(`[data-result="${viewport} ${key}"]`)).toHaveText(
+          covered ? covered.join(', ') : 'frei',
+        );
+      }
+      await expect(page.locator(`[data-result="${viewport} starter"]`)).toHaveText(
+        KNOWN_CONFLICTS[viewport].starter?.join(', ') ?? 'frei',
+      );
+    }
+    // The bread box on the page is the one measured in the photo file.
+    const box = await loafBox('/photos/weizenbrot.jpg');
+    await expect(page.locator('[data-loaf-row="br-01-weizenbrot herzhaft"]')).toHaveAttribute(
+      'data-loaf-box',
+      formatLoafBox(box),
     );
+    // The Landbrot leaves a fifth of the photo free above it and less than a tenth left.
+    expect(box.top).toBeGreaterThan(0.2);
+    expect(box.left).toBeLessThan(0.1);
+    expect(box.right).toBeGreaterThan(0.85);
   });
 
   test('the hole is top left, outside the bread, and the tag hangs down to the right', async ({
@@ -228,9 +446,11 @@ test.describe('/test/objektkarte/: the card as a hang tag', () => {
   }) => {
     await page.goto(TAG_PAGE);
     await page.evaluate(() => document.fonts.ready);
-    const tag = page.locator('[data-tag-check="BR-05"] [data-tag-variant="a"] .object-tag');
+    const tag = page.locator('[data-tag-check="BR-05"] .object-tag');
     const geometry = await tag.evaluate((element) => {
       const card = element.querySelector<HTMLElement>('.object-tag__card')!;
+      // At rest.
+      element.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
       const centre = (found: Element) => {
         const box = found.getBoundingClientRect();
         return { x: box.left + box.width / 2, y: box.top + box.height / 2, box };
@@ -248,62 +468,19 @@ test.describe('/test/objektkarte/: the card as a hang tag', () => {
         cardWidth: cardBox.width,
         layoutWidth: card.offsetWidth,
         clearOfBread: eyelet.box.bottom <= bread.top,
-        animations: card.getAnimations().length,
       };
     });
-    // Clockwise about the hole: the right side drops.
+    // Clockwise about the hole: the right side drops ("Neigung 3° passt").
     expect(geometry.rotate).toBe('3deg');
     expect(geometry.mask).toContain('radial-gradient');
     expect(geometry.fromLeft).toBeLessThan(geometry.cardWidth / 4);
     expect(geometry.fromTop).toBeLessThan(40);
     expect(geometry.clearOfBread).toBe(true);
-    // Smaller than the Schriftfeld of the recipe page (381 to 408px wide on desktop).
-    expect(geometry.layoutWidth).toBeLessThanOrEqual(256);
-    // a) hangs still.
-    expect(geometry.animations).toBe(0);
+    // A tick smaller than the 256px of the proposals.
+    expect(geometry.layoutWidth).toBe(232);
   });
 
-  test('smaller card: every text of the Schriftfeld is there, in sizes of the type scale', async ({
-    page,
-  }, testInfo) => {
-    const mobile = isMobile(testInfo.project.name);
-    const cardTexts = (selector: string) =>
-      page.locator(selector).evaluate((block) => {
-        const shown = [...block.querySelectorAll<HTMLElement>('dt, dd')].filter(
-          (cell) => cell.getClientRects().length > 0,
-        );
-        return {
-          texts: shown.map((cell) => cell.textContent!.trim()),
-          sizes: [...new Set(shown.map((cell) => getComputedStyle(cell).fontSize))].sort(),
-          // No value is cut off or pushed out of its cell.
-          clipped: shown
-            .filter((cell) => cell.scrollWidth > cell.clientWidth + 1)
-            .map((cell) => cell.textContent!.trim()),
-          nameLines: (() => {
-            const name = block.querySelector('.title-block__object');
-            if (!name || name.getClientRects().length === 0) return 1;
-            const range = document.createRange();
-            range.selectNodeContents(name);
-            return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
-          })(),
-        };
-      });
-    for (const id of RECIPES) {
-      await page.goto(`${BASE}rezepte/${id}/`);
-      await page.evaluate(() => document.fonts.ready);
-      const onPage = await cardTexts('.recipe-aside .title-block');
-      await page.goto(`${BASE}test/objektkarte/stueckliste/${id}/`);
-      await page.evaluate(() => document.fonts.ready);
-      const onTag = await cardTexts('.tag-spot--aside .title-block');
-      expect(onTag.texts, id).toEqual(onPage.texts);
-      expect(onTag.clipped, id).toEqual([]);
-      expect(onTag.nameLines, id).toBe(1);
-      // Label 9px, value 11px, object name 20px (hidden on phones, as on the page).
-      expect(onTag.sizes, id).toEqual(mobile ? ['11px', '9px'] : ['11px', '20px', '9px']);
-    }
-  });
-
-  test('b sways about the hole; reduced motion stops it', async ({ page }, testInfo) => {
+  test('the tag sways about the hole; reduced motion stops it', async ({ page }, testInfo) => {
     await page.goto(TAG_PAGE);
     const tag = page.locator('[data-tag-check="BR-01"] .object-tag--hanging');
     const state = await tag.evaluate((element) => {
@@ -343,7 +520,6 @@ test.describe('/test/objektkarte/: the card as a hang tag', () => {
     if (isReduced(testInfo.project.name)) {
       expect(state.running).toBe(0);
       expect(state.names).toEqual(['none', 'none']);
-      // At rest: the angle of variant a.
       expect(state.rotate).toBe('3deg');
     } else {
       expect(state.running).toBe(2);
@@ -370,16 +546,18 @@ test.describe('/test/objektkarte/: the card as a hang tag', () => {
 });
 
 /**
- * What the hang tag of a proposal page covers. The tag is its card, both
- * strands of the string and the nail, taken at both ends of the swing (the
- * union of the four extreme positions) or at rest under reduced motion.
- *   - `loaf`: the box of the bread (data-loaf-box) of every shown photo that
- *     the tag's box overlaps, loaf photo of the head and crumb photo;
+ * What the shown hang tag of a page covers. The tag is its card, both strands
+ * of the string and the nail, taken at both ends of the swing (the union of
+ * the four extreme positions) or at rest under reduced motion.
+ *   - `loaf`: the bread in the loaf photo (`loafBox`: its edges as fractions
+ *     of the photo; the whole "foto folgt" area where a variant has no photo)
+ *     when the tag's box overlaps it;
  *   - `content`: text and controls of the page under the tag's box;
- *   - `photoReach`: how far the tag reaches into a photo, in px.
+ *   - `photoReach`: how far the tag reaches into the photo, in px;
+ *   - `nail`: where the nail sits against the lines of the title.
  */
-const measureTag = (page: Page) =>
-  page.evaluate(() => {
+const measureTag = (page: Page, loafBoxOfPhoto: string | null) =>
+  page.evaluate((loafBoxText) => {
     type Box = { left: number; top: number; right: number; bottom: number };
     const boxOf = (element: Element): Box => {
       const { left, top, right, bottom } = element.getBoundingClientRect();
@@ -395,20 +573,23 @@ const measureTag = (page: Page) =>
       right: Math.max(...boxes.map((box) => box.right)),
       bottom: Math.max(...boxes.map((box) => box.bottom)),
     });
-    /** Overlap of two boxes: width and height of the shared area, 0 when apart. */
+    /** Overlap of two boxes: width and height of the shared area, null when apart. */
     const overlap = (a: Box, b: Box) => {
       const width = Math.min(a.right, b.right) - Math.max(a.left, b.left);
       const height = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
       return width > 0 && height > 0 ? { width, height } : null;
     };
-    const tag = [...document.querySelectorAll<HTMLElement>('.tag-spot .object-tag')].find(shown)!;
+    const tags = [...document.querySelectorAll<HTMLElement>('.object-tag')].filter(shown);
+    const tag = tags[0];
     const pendulum = tag.querySelector<HTMLElement>('.object-tag__pendulum')!;
     const card = tag.querySelector<HTMLElement>('.object-tag__card')!;
-    const parts = (selector: string) => union([card, ...tag.querySelectorAll(selector)].map(boxOf));
+    const nailElement = tag.querySelector<HTMLElement>('.object-tag__nail')!;
     const swing = pendulum.getAnimations()[0];
     const turn = card.getAnimations()[0];
     // With the nail (against the bread) and without (against the page: the
-    // nail sits in what the tag hangs from, the frame of the Stückliste).
+    // nail sits in what the tag hangs from, the concrete right under the
+    // title or the frame of the Stückliste).
+    const parts = (selector: string) => union([card, ...tag.querySelectorAll(selector)].map(boxOf));
     const tagBoxes: Box[] = [];
     const hangingBoxes: Box[] = [];
     const record = () => {
@@ -434,14 +615,15 @@ const measureTag = (page: Page) =>
     const tagBox = union(tagBoxes);
     const hangingBox = union(hangingBoxes);
 
-    // The bread in every shown photo.
+    // The bread in the shown loaf photo (or the "foto folgt" area).
     const loaf: string[] = [];
     const photoReach: string[] = [];
-    for (const holder of document.querySelectorAll<HTMLElement>('[data-loaf-box]')) {
-      const img = holder.matches('img') ? holder : holder.querySelector('img')!;
-      if (!shown(img)) continue;
-      const photo = boxOf(img);
-      const [left, top, right, bottom] = holder.dataset.loafBox!.split(' ').map(Number);
+    const media = [...document.querySelectorAll('.recipe-hero__photo .recipe-hero__img')].filter(
+      shown,
+    );
+    if (loafBoxText !== null) {
+      const photo = boxOf(media[0]);
+      const [left, top, right, bottom] = loafBoxText.split(' ').map(Number);
       const width = photo.right - photo.left;
       const height = photo.bottom - photo.top;
       const bread: Box = {
@@ -450,35 +632,47 @@ const measureTag = (page: Page) =>
         right: photo.left + right * width,
         bottom: photo.top + bottom * height,
       };
-      const kind = holder.matches('img') ? 'laib' : 'anschnitt';
       const into = overlap(tagBox, photo);
-      if (into) photoReach.push(`${kind} ${Math.round(into.width)}×${Math.round(into.height)}`);
+      if (into) photoReach.push(`laib ${Math.round(into.width)}×${Math.round(into.height)}`);
       const over = overlap(tagBox, bread);
-      if (over) loaf.push(`${kind} ${Math.round(over.width)}×${Math.round(over.height)}`);
+      if (over) loaf.push(`laib ${Math.round(over.width)}×${Math.round(over.height)}`);
     }
 
     // Text and controls of the page (text by its lines, so a short last line counts as short).
     const lines = (element: Element): Box[] => {
-      const range = document.createRange();
-      range.selectNodeContents(element);
-      return [...range.getClientRects()].map(({ left, top, right, bottom }) => ({
-        left,
-        top,
-        right,
-        bottom,
-      }));
+      const boxes: Box[] = [];
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const parent = walker.currentNode.parentElement!;
+        // The ghost copy of the title's reveal is not text on the page.
+        if (!shown(parent) || parent.closest('[aria-hidden="true"]')) continue;
+        const range = document.createRange();
+        range.selectNodeContents(walker.currentNode);
+        for (const { left, top, right, bottom } of range.getClientRects()) {
+          boxes.push({ left, top, right, bottom });
+        }
+      }
+      return boxes;
     };
     const obstacles: [string, string, 'lines' | 'box'][] = [
       ['navigation', '.morph-nav__frame--closed', 'box'],
-      ['titel', '.page-hero__code, .page-hero__name', 'lines'],
+      ['titel', '.page-hero__code', 'lines'],
       ['untertitel', '.page-hero__subtitle, .page-hero__meta', 'lines'],
+      [
+        'foto-folgt',
+        '.recipe-hero__photo .photo-pending-tag, .recipe-hero__photo .photo-placeholder',
+        'box',
+      ],
       ['maßlinie', '.recipe-hero__photo .dimension-line', 'box'],
       ['mehl-schalter', '.recipe-toggles__segments', 'box'],
       ['variantentext', '.recipe-variant-info p, .recipe-variant-info a', 'lines'],
       // What stands inside its 2px frame.
-      ['stückliste', '.recipe-aside__parts > *', 'box'],
+      ['stückliste', '.recipe-aside__parts > *, .parts-bar, .starter-aside .parts-list', 'box'],
+      ['anschnitt', '.recipe-aside__crumb, .starter-aside__photo', 'box'],
       ['arbeitsplan', '.recipe-work__heading, .plan-toggle__segments, .work-plan', 'box'],
       ['fragen-link', '.lessons-link', 'box'],
+      ['starter-glas', '.starter-page__jar', 'box'],
+      ['starter-text', '.starter-work', 'box'],
     ];
     const content: string[] = [];
     for (const [name, selector, mode] of obstacles) {
@@ -488,103 +682,255 @@ const measureTag = (page: Page) =>
         .some((box) => overlap(hangingBox, box));
       if (hit) content.push(name);
     }
+
+    // The title by its lines: the ink left to right, and top to bottom the
+    // line itself, 0.9 of the type size high (the inline box of a line is
+    // 1.2 high and reaches into the lines above and below).
+    const title = document.querySelector<HTMLElement>('.page-hero__name')!;
+    const titleBox = boxOf(title);
+    const size = parseFloat(getComputedStyle(title).fontSize);
+    const titleLines: { left: number; right: number; bottom: number }[] = [];
+    for (const box of lines(title)) {
+      const middle = (box.top + box.bottom) / 2;
+      const row = Math.round((middle - titleBox.top - 0.45 * size) / (0.9 * size));
+      const line = (titleLines[row] ??= {
+        left: box.left,
+        right: box.right,
+        bottom: titleBox.top + (row + 1) * 0.9 * size,
+      });
+      line.left = Math.min(line.left, box.left);
+      line.right = Math.max(line.right, box.right);
+    }
+    if (
+      titleLines.some((line) => overlap(hangingBox, { ...line, top: line.bottom - 0.9 * size }))
+    ) {
+      content.push('titel');
+    }
+    // The nail's centre at rest.
+    swing?.pause();
+    turn?.pause();
+    if (swing) swing.currentTime = Number(swing.effect!.getComputedTiming().duration) / 2;
+    const nailBox = boxOf(nailElement);
+    swing?.play();
+    turn?.play();
     return {
       loaf,
       content,
       photoReach,
+      shownTags: tags.length,
+      shownPhotos: media.length,
       tag: [tagBox.left, tagBox.top, tagBox.right, tagBox.bottom].map(Math.round),
       // The tag stays on the page (no horizontal scroll, nothing cut off left).
       onPage: tagBox.left >= 0 && tagBox.right <= document.documentElement.clientWidth,
+      pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       running: [...pendulum.getAnimations(), ...card.getAnimations()].filter(
         (animation) => animation.playState === 'running',
       ).length,
+      nail: { x: (nailBox.left + nailBox.right) / 2, y: (nailBox.top + nailBox.bottom) / 2 },
+      titleLines,
+      titleSize: size,
     };
-  });
+  }, loafBoxOfPhoto);
 
-test.describe('/test/objektkarte/<vorschlag>/<rezept>/: where the tag hangs', () => {
-  test('the bread box on the page is the one measured in the photo file', async ({ page }) => {
-    await page.goto(`${BASE}test/objektkarte/stueckliste/br-01-weizenbrot/?variante=herzhaft`);
-    const onPage = await page
-      .locator('.recipe-hero__img[data-loaf-box]:visible')
-      .getAttribute('data-loaf-box');
-    const box = await loafBox('/photos/weizenbrot.jpg');
-    expect(onPage).toBe(formatLoafBox(box));
-    // The Landbrot leaves a fifth of the photo free above it and less than a tenth left.
-    expect(box.top).toBeGreaterThan(0.2);
-    expect(box.left).toBeLessThan(0.1);
-    expect(box.right).toBeGreaterThan(0.85);
-  });
+type Measured = Awaited<ReturnType<typeof measureTag>>;
 
-  for (const placement of OBJECT_TAG_PLACEMENTS) {
-    test(`${placement.id}: renders for every recipe, variant and plan; the tag against bread and page`, async ({
-      page,
-    }, testInfo) => {
-      test.setTimeout(180_000);
-      const project = testInfo.project.name;
-      const errors = collectErrors(page);
-      const found: Record<string, { loaf: string[]; content: string[]; photoReach: string[] }> = {};
-      for (const id of RECIPES) {
-        const path = `${BASE}test/objektkarte/${placement.id}/${id}/`;
-        await page.goto(path);
-        const options = await page.evaluate(() => ({
-          variants: [
-            ...new Set(
-              [...document.querySelectorAll<HTMLElement>('[data-bakers-fields]')].map(
-                (row) => row.dataset.variant!,
-              ),
+/**
+ * At the heading: the nail sits right under the ink of a title line (`under`:
+ * the last line; `beside`: the line before it), or right after the end of the
+ * title at the height of its caps (`end`).
+ */
+function expectNailAtHeading(measured: Measured, at: 'under' | 'beside' | 'end', where: string) {
+  const { nail, titleLines } = measured;
+  if (at === 'end') {
+    const line = titleLines.at(-1)!;
+    expect(nail.x - line.right, `${where}: nail right after the title`).toBeGreaterThan(0);
+    // Right of the subtitle too, which is wider than the word "Starter" at 1280.
+    expect(nail.x - line.right, `${where}: nail right after the title`).toBeLessThanOrEqual(130);
+    expect(nail.y, `${where}: nail at the height of the title`).toBeLessThan(line.bottom);
+    expect(nail.y, `${where}: nail at the height of the title`).toBeGreaterThan(
+      line.bottom - 0.9 * measured.titleSize,
+    );
+    return;
+  }
+  const line = at === 'beside' ? titleLines.at(-2) : titleLines.at(-1);
+  expect(line, `${where}: the title has the lines of its spot`).toBeTruthy();
+  // Under the ink, at least 8px inside its end, and close under the line.
+  expect(nail.x, `${where}: nail under the title's ink`).toBeGreaterThanOrEqual(line!.left);
+  expect(nail.x, `${where}: nail under the title's ink`).toBeLessThanOrEqual(line!.right - 8);
+  expect(nail.y - line!.bottom, `${where}: nail right under the line`).toBeGreaterThanOrEqual(0);
+  expect(nail.y - line!.bottom, `${where}: nail right under the line`).toBeLessThanOrEqual(12);
+}
+
+/** Bread boxes per "<recipe> <variant>", read from the table of the check page. */
+async function readLoafBoxes(page: Page): Promise<Record<string, string>> {
+  await page.goto(TAG_PAGE);
+  const rows = await page.locator('[data-loaf-row]').evaluateAll((found) =>
+    found.map((row) => {
+      const { loafRow, loafBox: box } = (row as HTMLElement).dataset;
+      return [loafRow!, box!] as const;
+    }),
+  );
+  expect(rows.length).toBeGreaterThan(RECIPE_IDS.length);
+  return Object.fromEntries(rows);
+}
+
+test.describe('where the tag hangs, measured on the real pages', () => {
+  test('recipes: every variant (as visited and by ?variante=) and plan; the tag against bread and page', async ({
+    page,
+  }, testInfo) => {
+    test.setTimeout(240_000);
+    const project = testInfo.project.name;
+    const errors = collectErrors(page);
+    const loafBoxes = await readLoafBoxes(page);
+    const found: Record<string, { loaf: string[]; content: string[]; photoReach: string[] }> = {};
+    const conflicts: Record<string, string[]> = {};
+    for (const id of RECIPE_IDS) {
+      const path = `${BASE}rezepte/${id}/`;
+      await page.goto(path);
+      const options = await page.evaluate(() => ({
+        variants: [
+          ...new Set(
+            [...document.querySelectorAll<HTMLElement>('[data-bakers-fields]')].map(
+              (row) => row.dataset.variant!,
             ),
-          ],
-          plans: [
-            ...document.querySelectorAll<HTMLElement>('.plan-toggle__button[data-value]'),
-          ].map((button) => button.dataset.value!),
-        }));
-        expect(options.variants.length, id).toBeGreaterThan(0);
-        expect(options.plans.length, id).toBeGreaterThan(0);
-        for (const variant of options.variants) {
-          for (const plan of options.plans) {
-            const where = `${id} ${variant} ${plan}`;
-            await page.goto(`${path}?variante=${variant}&plan=${plan}`);
-            await page.evaluate(() => document.fonts.ready);
-            // The page follows the URL: this variant's fields and photo show.
-            await expect(
-              page.locator(`.tag-spot [data-bakers-fields][data-variant="${variant}"]:visible`),
-              where,
-            ).toHaveCount(1);
-            // One tag shows, with string and nail.
-            await expect(page.locator('.tag-spot .object-tag--hanging:visible'), where).toHaveCount(
-              1,
-            );
-            await page.locator('.tag-spot .object-tag:visible').scrollIntoViewIfNeeded();
-            const measured = await measureTag(page);
-            expect(measured.onPage, where).toBe(true);
-            expect(measured.running, where).toBe(isReduced(project) ? 0 : 2);
-            if (measured.loaf.length || measured.content.length || measured.photoReach.length) {
-              found[where] = {
-                loaf: measured.loaf,
-                content: measured.content,
-                photoReach: measured.photoReach,
-              };
-            }
-          }
+          ),
+        ],
+        plans: [
+          ...new Set(
+            [...document.querySelectorAll<HTMLElement>('.plan-toggle__button[data-value]')].map(
+              (button) => button.dataset.value!,
+            ),
+          ),
+        ],
+      }));
+      expect(options.variants.length, id).toBeGreaterThan(0);
+      expect(options.plans.length, id).toBeGreaterThan(0);
+      // `null`: the page as a normal visit shows it (no query).
+      const visits: [string | null, string | null][] = [[null, null]];
+      for (const variant of options.variants) {
+        for (const plan of options.plans) visits.push([variant, plan]);
+      }
+      for (const [variant, plan] of visits) {
+        await page.goto(variant ? `${path}?variante=${variant}&plan=${plan}` : path);
+        await page.evaluate(() => document.fonts.ready);
+        const shownVariant = await page
+          .locator('[data-recipe]')
+          .getAttribute('data-active-variant');
+        if (variant) expect(shownVariant, id).toBe(variant);
+        const where = `${id} ${shownVariant} ${plan ?? '(besuch)'}`;
+        // The tag shows this variant's fields.
+        await expect(
+          page.locator(`${SHOWN_TAG} [data-bakers-fields][data-variant="${shownVariant}"]:visible`),
+          where,
+        ).toHaveCount(1);
+        await page.locator(SHOWN_TAG).scrollIntoViewIfNeeded();
+        const key = `${id} ${shownVariant}`;
+        expect(loafBoxes[key], `${where}: bread box on the check page`).toBeTruthy();
+        const measured = await measureTag(page, loafBoxes[key]);
+        expect(measured.shownTags, where).toBe(1);
+        expect(measured.shownPhotos, where).toBe(1);
+        expect(measured.onPage, where).toBe(true);
+        expect(measured.pageOverflow, where).toBeLessThanOrEqual(0);
+        expect(measured.running, where).toBe(isReduced(project) ? 0 : 2);
+        if (!isMobile(project)) {
+          expectNailAtHeading(measured, recipeTagSpot(RECIPES[id]).at, where);
+        }
+        if (measured.loaf.length || measured.content.length || measured.photoReach.length) {
+          found[where] = {
+            loaf: measured.loaf,
+            content: measured.content,
+            photoReach: measured.photoReach,
+          };
+        }
+        const covered = [...measured.loaf.map((entry) => entry.split(' ')[0]), ...measured.content];
+        if (covered.length > 0) {
+          conflicts[key] = [...new Set([...(conflicts[key] ?? []), ...covered])].sort();
         }
       }
-      expect(errors).toEqual([]);
-      // For the report: what was measured, per recipe, variant and plan.
-      mkdirSync('test-results/objektkarte', { recursive: true });
-      writeFileSync(
-        `test-results/objektkarte/${placement.id}-${project}.json`,
-        JSON.stringify(found, null, 2),
-      );
-      // Covered bread and covered page content, by recipe and variant (any plan).
-      const conflicts: Record<string, string[]> = {};
-      for (const [where, result] of Object.entries(found)) {
-        const [id, variant] = where.split(' ');
-        const covered = [...result.loaf.map((entry) => entry.split(' ')[0]), ...result.content];
-        if (covered.length === 0) continue;
-        const key = `${id} ${variant}`;
-        conflicts[key] = [...new Set([...(conflicts[key] ?? []), ...covered])].sort();
-      }
-      expect(conflicts).toEqual(knownConflicts(placement.id, project));
+    }
+    expect(errors).toEqual([]);
+    // For the report: what was measured, per recipe, variant and plan.
+    mkdirSync('test-results/objektkarte', { recursive: true });
+    writeFileSync(
+      `test-results/objektkarte/rezepte-${project}.json`,
+      JSON.stringify(found, null, 2),
+    );
+    const known = Object.fromEntries(
+      Object.entries(KNOWN_CONFLICTS[viewportOf(project)]).filter(([key]) => key !== 'starter'),
+    );
+    expect(conflicts).toEqual(known);
+  });
+
+  test('starter: the tag hangs at the end of the heading and covers nothing', async ({
+    page,
+  }, testInfo) => {
+    const project = testInfo.project.name;
+    const errors = collectErrors(page);
+    await page.goto(`${BASE}starter/`);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator(SHOWN_TAG).scrollIntoViewIfNeeded();
+    const measured = await measureTag(page, null);
+    expect(measured.shownTags).toBe(1);
+    expect(measured.onPage).toBe(true);
+    expect(measured.pageOverflow).toBeLessThanOrEqual(0);
+    expect(measured.running).toBe(isReduced(project) ? 0 : 2);
+    if (!isMobile(project)) expectNailAtHeading(measured, STARTER_TAG_SPOT.at, 'starter');
+    expect(measured.content).toEqual(KNOWN_CONFLICTS[viewportOf(project)].starter ?? []);
+    expect(errors).toEqual([]);
+    // No document id twice: the jar of drawing 07 is on the page three times.
+    const duplicateIds = await page.evaluate(() => {
+      const ids = [...document.querySelectorAll('[id]')].map((element) => element.id);
+      return ids.filter((id, index) => ids.indexOf(id) !== index);
     });
-  }
+    expect(duplicateIds).toEqual([]);
+  });
+
+  // The layout is CSS only and has to hold at any window, not just the three
+  // of the projects: short, tall and wide ones, and both sides of the
+  // breakpoint. One project is enough (the window is set here).
+  const WINDOWS = [
+    [1024, 768],
+    [1259, 800],
+    [1260, 800],
+    [1280, 1000],
+    [1366, 768],
+    [1440, 900],
+    [1512, 700],
+    [1512, 1100],
+    [1728, 1000],
+    [1920, 1080],
+    [2560, 1300],
+  ];
+  test('other windows: the tag covers nothing at any of them', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'sets its own windows');
+    test.setTimeout(240_000);
+    const loafBoxes = await readLoafBoxes(page);
+    for (const [width, height] of WINDOWS) {
+      await page.setViewportSize({ width, height });
+      const atHeading = width >= TAG_AT_HEADING.minWidth && height >= TAG_AT_HEADING.minHeight;
+      for (const id of RECIPE_IDS) {
+        await page.goto(`${BASE}rezepte/${id}/`);
+        await page.evaluate(() => document.fonts.ready);
+        const where = `${id} at ${width}×${height}`;
+        const variant = await page.locator('[data-recipe]').getAttribute('data-active-variant');
+        const spot = await page
+          .locator(SHOWN_TAG)
+          .evaluate((tag) => tag.closest<HTMLElement>('[data-tag-spot]')!.dataset.tagSpot);
+        expect(spot, where).toBe(atHeading ? 'heading' : 'flow');
+        await page.locator(SHOWN_TAG).scrollIntoViewIfNeeded();
+        const measured = await measureTag(page, loafBoxes[`${id} ${variant}`]);
+        expect(measured.shownTags, where).toBe(1);
+        expect(measured.onPage, where).toBe(true);
+        expect(measured.pageOverflow, where).toBeLessThanOrEqual(0);
+        expect(measured.loaf, where).toEqual([]);
+        expect(measured.content, where).toEqual([]);
+      }
+      await page.goto(`${BASE}starter/`);
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator(SHOWN_TAG).scrollIntoViewIfNeeded();
+      const starter = await measureTag(page, null);
+      expect(starter.shownTags, `starter at ${width}×${height}`).toBe(1);
+      expect(starter.content, `starter at ${width}×${height}`).toEqual([]);
+    }
+  });
 });

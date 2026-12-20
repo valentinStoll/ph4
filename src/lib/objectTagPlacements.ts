@@ -1,103 +1,77 @@
 /**
- * Where the hang tag (Objektkarte, variant b) could hang on a recipe page:
- * the proposals of the check page /test/objektkarte (Valentin, 2026-12-20:
- * "Die Schnur wird nicht am Foto festgemacht, sondern irgendwo anders. Mach
- * mir dazu Vorschläge, wo sie hängen könnte."). Test pages only; nothing here
- * is built into the recipe pages until he decides.
+ * Where the hang tag (Objektkarte) hangs at the page heading (Valentin,
+ * 2026-12-20: "Der Anhänger soll an der Überschrift hängen, so nah wie
+ * möglich. Die genaue Position bestimmst du je nach Überschrift selbst.").
+ * PageHero lays the tag out from these numbers in CSS alone; the rules are
+ * described there. tests/objektkarte.spec.ts measures every title against
+ * them, so a renamed recipe fails there until its line widths are entered.
  */
-export interface ObjectTagPlacement {
-  id: 'stueckliste' | 'anschnitt' | 'kopf';
-  /** Short name on the check page. */
-  label: string;
-  /** Where the tag sits on desktop: in the sidebar or in the page head. */
-  spot: 'aside' | 'hero';
-  /** Internal note on the check page. TODO(valentin): draft wording, internal page only. */
-  note: string;
+export interface ObjectTagSpot {
+  /**
+   * `under`: the nail under the last line of the title. `beside`: under the
+   * line before the last, the tag next to a short last line. `end`: right
+   * after the end of the title (a hero without a photo).
+   */
+  at: 'under' | 'beside' | 'end';
+  /**
+   * Width of the title line the nail hangs under, in em of the title's type
+   * (Big Shoulders Display 900, uppercase): the nail stays under its ink.
+   * `beside`: the line before the last. `end`: the line the tag follows.
+   */
+  ink: number;
+  /** `beside` only: width of the last line, in em. */
+  last?: number;
+  /** `beside` only: width of the whole title on one line, in em. */
+  whole?: number;
 }
 
-export const OBJECT_TAG_PLACEMENTS: ObjectTagPlacement[] = [
-  {
-    id: 'stueckliste',
-    label: '1 · an der stückliste',
-    spot: 'aside',
-    note: 'Der Nagel steckt im unteren Rahmen der Stückliste. Der Anhänger hängt darunter, wo heute das Schriftfeld steht, und berührt kein Foto.',
-  },
-  {
-    id: 'anschnitt',
-    label: '2 · an der stückliste, über dem anschnitt',
-    spot: 'aside',
-    note: 'Derselbe Nagel, weiter rechts. Die untere Ecke des Anhängers ragt 14 px in das Foto vom Anschnitt.',
-  },
-  {
-    id: 'kopf',
-    label: '3 · im beton neben dem titel',
-    spot: 'hero',
-    note: 'Der Nagel steckt im Beton rechts neben dem Untertitel. Der Anhänger hängt im Seitenkopf und ragt 15 px über den linken Rand des Laib-Fotos. Der Kopf hat dafür zu wenig Platz, siehe Tabelle.',
-  },
-];
-
 /**
- * What a proposal covers, as measured by tests/objektkarte.spec.ts: per
- * "<recipe> <variant>" the covered things ("laib" and "anschnitt": the bread
- * in the loaf or crumb photo; else text or controls of the page). Empty: the
- * tag covers nothing. Keyed by viewport: `desktop` 1280 × 800, `laptop`
- * 1512 × 860, `mobile` 390 × 844. The test fails when the page and this list
- * disagree, so the overview table (built from it) stays true.
+ * From this viewport on the tag hangs at the heading; below it the page shows
+ * its own copy further down (phones: where the Schriftfeld stood). Under
+ * 1260px the text column next to the photo is too narrow for subtitle and tag
+ * side by side. The same numbers stand in the media queries of PageHero and
+ * of the pages (CSS cannot read them from here).
  */
-type Conflicts = Record<string, string[]>;
+export const TAG_AT_HEADING = { minWidth: 1260, minHeight: 501 };
 
-/** The same covered things for several variants of a recipe. */
-const forVariants = (recipe: string, variants: string[], covered: string[]): Conflicts =>
-  Object.fromEntries(variants.map((variant) => [`${recipe} ${variant}`, covered]));
+/** Fallback of a recipe that is not listed: under the title, at the column's end. */
+const UNDER_THE_TITLE: ObjectTagSpot = { at: 'under', ink: 99 };
 
-/** 2: the Buttertoast slice fills its photo up to the top edge. */
-const ANSCHNITT_WIDE: Conflicts = forVariants('br-05-sauerteig-toast', ['standard'], ['anschnitt']);
-
-/**
- * 3: the head has no room. From BR-01 to BR-05 the tag reaches up into the last
- * line of the title; everywhere its foot crosses the start of the dimension
- * line. The bread itself stays free (the tag only reaches 15px into the photo).
- */
-const KOPF_WIDE: Conflicts = {
-  ...forVariants('br-01-weizenbrot', ['malzig', 'mild', 'herzhaft'], ['maßlinie', 'titel']),
-  ...forVariants(
-    'br-02-vollkornbrot',
-    ['standard', 'herzhaft-weizen', 'mild-weizen-dinkel', 'mild-weizen'],
-    ['maßlinie', 'titel'],
-  ),
-  ...forVariants('br-03-roggenmischbrot', ['mild', 'herzhaft'], ['maßlinie', 'titel']),
-  ...forVariants('br-04-saatenbrot', ['standard'], ['maßlinie', 'titel']),
-  ...forVariants(
-    'br-05-sauerteig-toast',
-    ['standard', 'dinkelvollkorn', 'weizenvollkorn'],
-    ['maßlinie', 'titel'],
-  ),
-  ...forVariants('br-06-focaccia', ['standard'], ['maßlinie']),
-  ...forVariants('br-07-ciabatta', ['standard'], ['maßlinie']),
+/** Per recipe code. Line widths measured at 1512 × 860 (title type 120.4px). */
+const RECIPE_TAG_SPOTS: Record<string, ObjectTagSpot> = {
+  // "Weizenbrot", one line.
+  'BR-01': { at: 'under', ink: 4.66 },
+  // "Vollkorn-" / "brot": next to "brot".
+  'BR-02': { at: 'beside', ink: 4.22, last: 1.85, whole: 5.98 },
+  // "Roggen-" / "mischbrot": the last line is the long one.
+  'BR-03': { at: 'under', ink: 4.28 },
+  // "Saatenbrot", one line.
+  'BR-04': { at: 'under', ink: 4.61 },
+  // "Sauerteig-" / "Toast": next to "Toast".
+  'BR-05': { at: 'beside', ink: 4.32, last: 2.27, whole: 6.5 },
+  // "Focaccia" and "Ciabatta" are short: the tag moves left under them.
+  'BR-06': { at: 'under', ink: 3.54 },
+  'BR-07': { at: 'under', ink: 3.36 },
 };
 
-/**
- * 3 at 1280: the head is narrower, two BR-02 variants also touch the subtitle
- * at the left end of the swing (not at rest, so not under reduced motion).
- */
-const KOPF_DESKTOP: Conflicts = {
-  ...KOPF_WIDE,
-  ...forVariants(
-    'br-02-vollkornbrot',
-    ['standard', 'mild-weizen-dinkel'],
-    ['maßlinie', 'titel', 'untertitel'],
-  ),
-};
-
-/** Phones: every proposal hangs in the flow and covers nothing. */
-export const KNOWN_CONFLICTS: Record<ObjectTagPlacement['id'], Record<string, Conflicts>> = {
-  stueckliste: { desktop: {}, laptop: {}, mobile: {} },
-  anschnitt: { desktop: ANSCHNITT_WIDE, laptop: ANSCHNITT_WIDE, mobile: {} },
-  kopf: { desktop: KOPF_DESKTOP, laptop: KOPF_WIDE, mobile: {} },
-};
-
-/** What the proposal covers in a Playwright project ("laptop", "desktop-reduced", …). */
-export function knownConflicts(placement: ObjectTagPlacement['id'], project: string): Conflicts {
-  if (placement === 'kopf' && project === 'desktop-reduced') return KOPF_WIDE;
-  return KNOWN_CONFLICTS[placement][project.replace(/-reduced$/, '')];
+export function recipeTagSpot(code: string): ObjectTagSpot {
+  return RECIPE_TAG_SPOTS[code] ?? UNDER_THE_TITLE;
 }
+
+/** Starter page: "Starter", the tag right after it. */
+export const STARTER_TAG_SPOT: ObjectTagSpot = { at: 'end', ink: 3.1 };
+
+/**
+ * What the tag covers on the real pages, as measured by
+ * tests/objektkarte.spec.ts: per "<recipe> <variant>" (or "starter") the
+ * covered things ("laib": the bread in the loaf photo; else text or controls
+ * of the page). Empty: the tag covers nothing anywhere. Keyed by viewport:
+ * `laptop` 1512 × 860, `desktop` 1280 × 800, `mobile` 390 × 844. The test
+ * fails when a page and this list disagree, so the table on
+ * /test/objektkarte (built from it) stays true.
+ */
+export const KNOWN_CONFLICTS: Record<'laptop' | 'desktop' | 'mobile', Record<string, string[]>> = {
+  laptop: {},
+  desktop: {},
+  mobile: {},
+};

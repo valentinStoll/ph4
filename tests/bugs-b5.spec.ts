@@ -169,6 +169,12 @@ test('B-052: Schriftfeld values stay inside their cells', async ({ page }) => {
             .first()
             .click();
         }
+        // The Schriftfeld is a hang tag, 3° askew and swaying (2026-12-20):
+        // laid flat, its cells are plain boxes.
+        await page.addStyleTag({
+          content:
+            '.object-tag__card, .object-tag__pendulum { rotate: none !important; animation: none !important; transition: none !important; }',
+        });
         const problems = await page.evaluate(() => {
           const out: string[] = [];
           const cells = [...document.querySelectorAll<HTMLElement>('.title-block__field')].filter(

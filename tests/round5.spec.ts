@@ -1022,10 +1022,18 @@ test.describe('39. starter page', () => {
     );
     if (testInfo.project.name.startsWith('mobile')) return;
     // The lone "blatt" field spans the block: no column rule into an empty cell.
-    const block = (await page.locator('.title-block').boundingBox())!;
-    const field = page.locator('.title-block__field').last();
+    // The Schriftfeld is a hang tag, 3° askew and swaying (2026-12-20): laid
+    // flat, its cells are plain boxes; the card has no frame of its own
+    // there and its sheet is 1px wider than the face.
+    await page.addStyleTag({
+      content:
+        '.object-tag__card, .object-tag__pendulum { rotate: none !important; animation: none !important; transition: none !important; }',
+    });
+    const shownCard = page.locator('.object-tag:visible .title-block');
+    const block = (await shownCard.boundingBox())!;
+    const field = shownCard.locator('.title-block__field').last();
     const box = (await field.boundingBox())!;
-    expect(Math.abs(box.width - (block.width - 4))).toBeLessThanOrEqual(1);
+    expect(Math.abs(box.width - (block.width + 1))).toBeLessThanOrEqual(1);
     await expect(field).toHaveCSS('border-right-width', '0px');
   });
 });

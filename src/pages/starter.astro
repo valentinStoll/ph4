@@ -4,8 +4,11 @@
  * no dedicated mockup). Order: hero (code, name, subtitle),
  * animated StarterJar with the rhythm rows instead of a photo, then a
  * two-column body like the recipe page: aside "Fütterung", the framed detail
- * photo of the jar (DetailPhoto, Valentin round 4) and the Schriftfeld next
- * to the (still empty) Arbeitsplan. The content has no feeding steps, amounts
+ * photo of the jar (DetailPhoto, Valentin round 4) next to the (still empty)
+ * Arbeitsplan. The Schriftfeld is a hang tag (ObjectTag; Valentin,
+ * 2026-12-20): on wide screens it hangs at the end of the heading (PageHero,
+ * slot `tag`), below that width its second copy hangs in the aside. Its
+ * drawing stays the jar of drawing 07 (StarterCardDrawing). The content has no feeding steps, amounts
  * or FAQ yet, so the plan is a TODO(valentin) placeholder and no FAQ renders.
  *
  * Work-step drawing 07 "Starter füttern" (Valentin, 2026-12-20: built in)
@@ -20,6 +23,8 @@ import StarterJar from '../components/StarterJar.astro';
 import DetailPhoto from '../components/DetailPhoto.astro';
 import PartsList from '../components/PartsList.astro';
 import TitleBlock from '../components/TitleBlock.astro';
+import ObjectTag from '../components/ObjectTag.astro';
+import { STARTER_TAG_SPOT } from '../lib/objectTagPlacements';
 import StarterCardDrawing from '../components/StarterCardDrawing.astro';
 import Button from '../components/Button.astro';
 import MarginNote from '../components/MarginNote.astro';
@@ -34,6 +39,11 @@ import { META_DESCRIPTIONS } from '../content/site';
 const starter = (await getStarter()).data;
 
 const recipesHref = withBase('/#rezepte');
+/** The Schriftfeld of the starter: objekt and blatt, the jar top right. */
+const cardFields = [
+  { label: 'objekt', value: starter.title, object: true, hideOnMobile: true },
+  { label: 'blatt', value: starter.code },
+];
 ---
 
 <BaseLayout title={starter.title} description={META_DESCRIPTIONS.starter} ogImage="/og/starter.png">
@@ -44,7 +54,15 @@ const recipesHref = withBase('/#rezepte');
       title={starter.title}
       subtitle={starter.subtitle}
       titleId="starter-title"
-    />
+      tagSpot={STARTER_TAG_SPOT}
+    >
+      <ObjectTag slot="tag" hanging>
+        <TitleBlock fields={cardFields} class="object-tag__block">
+          {/* Top right, where the recipes show their bread: the jar of drawing 07. */}
+          <StarterCardDrawing slot="drawing" />
+        </TitleBlock>
+      </ObjectTag>
+    </PageHero>
 
     <!-- Valentin round 5: no intro text beside the jar; the stage rows sit
          vertically centred next to it. -->
@@ -75,15 +93,14 @@ const recipesHref = withBase('/#rezepte');
             class="starter-aside__photo"
           />
         )}
-        <TitleBlock
-          fields={[
-            { label: 'objekt', value: starter.title, object: true, hideOnMobile: true },
-            { label: 'blatt', value: starter.code },
-          ]}
-        >
-          {/* Top right, where the recipes show their bread: the jar of drawing 07. */}
-          <StarterCardDrawing slot="drawing" />
-        </TitleBlock>
+        {/* Below the width of the tag at the heading: the same tag here. */}
+        <div class="starter-aside__tag" data-tag-spot="flow">
+          <ObjectTag hanging>
+            <TitleBlock fields={cardFields} class="object-tag__block">
+              <StarterCardDrawing slot="drawing" />
+            </TitleBlock>
+          </ObjectTag>
+        </div>
       </aside>
 
       <section class="starter-work" aria-labelledby="fuettern">
@@ -182,6 +199,22 @@ const recipesHref = withBase('/#rezepte');
     display: flex;
     flex-direction: column;
     gap: 20px;
+  }
+
+  /* The tag's copy below the width of the tag at the heading
+   * (TAG_AT_HEADING): it hangs from a nail in the concrete under the photo;
+   * 12px left of the card for its tilt. */
+  .starter-aside__tag {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    padding-left: 12px;
+  }
+
+  @media (min-width: 1260px) and (min-height: 501px) {
+    .starter-aside__tag {
+      display: none;
+    }
   }
 
   /* No rule under the heading and none after the last section: only rules

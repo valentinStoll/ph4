@@ -8,8 +8,27 @@
  *
  * Mobile: with a visual the text becomes a grid with code and meta on one
  * line (Final-Mobil-Rezept-Ganz).
+ *
+ * Slot `tag` (Valentin, 2026-12-20: "Der Anhänger soll an der Überschrift
+ * hängen, so nah wie möglich. Die genaue Position bestimmst du je nach
+ * Überschrift selbst."): the hang tag (ObjectTag) of the page, on wide
+ * screens only (`TAG_AT_HEADING` below); narrower ones show the page's own
+ * copy of the tag further down. The tag is part of the text block's layout,
+ * so it can never lie on the title, the subtitle or the meta line: it stands
+ * in the rows from the subtitle down, right of them, and they end 16px left
+ * of it. Its nail sits right under the title's ink. `tagSpot` says where
+ * (src/lib/objectTagPlacements.ts):
+ *   - `under`: under the last line of the title, near its end;
+ *   - `beside`: under the line before the last, next to a short last line.
+ *     Pure CSS decides whether that holds at the current size (the title
+ *     wraps and its last line ends left of the tag); else it is `under`;
+ *   - `end`: right of the title's end, at the height of its caps (a hero
+ *     without a visual, the starter page). There the subtitle keeps its
+ *     full width, so the page does not get longer (the jar below has to
+ *     stay in the first screen); the tag stands right of title and subtitle.
  */
 import Reveal from './Reveal.astro';
+import type { ObjectTagSpot } from '../lib/objectTagPlacements';
 
 interface Props {
   code: string;
@@ -17,15 +36,34 @@ interface Props {
   /** Omitted where it would only restate the title (legal pages, B-093). */
   subtitle?: string;
   titleId?: string;
+  /** Where the hang tag of slot `tag` hangs at the title. */
+  tagSpot?: ObjectTagSpot;
   class?: string;
 }
 
-const { code, title, subtitle, titleId = 'page-title', class: extraClass } = Astro.props;
+const { code, title, subtitle, titleId = 'page-title', tagSpot, class: extraClass } = Astro.props;
 const hasVisual = Astro.slots.has('visual');
+const hasTag = Astro.slots.has('tag') && tagSpot !== undefined;
+/** Widths of the title's lines in em of its type, for the CSS below. */
+const tagStyle = hasTag
+  ? [
+      `--tag-ink: ${tagSpot.ink}`,
+      tagSpot.last !== undefined && `--tag-last: ${tagSpot.last}`,
+      tagSpot.whole !== undefined && `--tag-whole: ${tagSpot.whole}`,
+    ]
+      .filter(Boolean)
+      .join('; ')
+  : undefined;
 ---
 
 <section
-  class:list={['page-hero', { 'page-hero--visual': hasVisual }, extraClass]}
+  class:list={[
+    'page-hero',
+    { 'page-hero--visual': hasVisual, 'page-hero--tag': hasTag },
+    hasTag && `page-hero--tag-${tagSpot.at}`,
+    extraClass,
+  ]}
+  style={tagStyle}
   aria-labelledby={titleId}
 >
   <div class="page-hero__text">
@@ -40,6 +78,11 @@ const hasVisual = Astro.slots.has('visual');
     <div class="page-hero__extra">
       <slot />
     </div>
+    {hasTag && (
+      <div class="page-hero__tag" data-tag-spot="heading">
+        <slot name="tag" />
+      </div>
+    )}
   </div>
   {hasVisual && <slot name="visual" />}
 </section>
@@ -107,6 +150,108 @@ const hasVisual = Astro.slots.has('visual');
   .page-hero__meta:empty,
   .page-hero__extra:empty {
     display: none;
+  }
+
+  /* The hang tag at the title: wide screens only (TAG_AT_HEADING). */
+  .page-hero__tag {
+    display: none;
+  }
+
+  @media (min-width: 1260px) and (min-height: 501px) {
+    /* Its children measure against the text column (cqw). */
+    .page-hero--tag .page-hero__text {
+      container-type: inline-size;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: repeat(4, auto) 1fr;
+    }
+
+    .page-hero--tag .page-hero__code {
+      grid-area: 1 / 1;
+    }
+
+    .page-hero--tag :global(.page-hero__name) {
+      grid-area: 2 / 1;
+    }
+
+    /* Left edge of the tag's spot from the column's left edge. Its card
+     * starts 14px in (room for the tilt), the nail 34px in. At most so far
+     * right that the tag ends 12px before the photo column (the card is
+     * 232px wide, the gutter 48px); and the nail 16px inside the end of the
+     * title line above it. */
+    .page-hero--tag .page-hero__text > * {
+      --tag-title-size: var(--hero-title-size);
+      --tag-left: min(100cqw - 210px, var(--tag-ink) * var(--tag-title-size) - 50px);
+      --tag-raise: 0px;
+    }
+
+    /* Raised by one title line (its line-height is 0.9) when the title does
+     * not fit on one line and its last line ends 12px left of the tag's
+     * spot. Each test is 0px or far more than a line, so the smallest of the
+     * three is 0px or the line. */
+    .page-hero--tag-beside .page-hero__text > * {
+      --tag-raise: min(
+        0.9 * var(--tag-title-size),
+        max(0px, (var(--tag-whole) * var(--tag-title-size) - 100cqw - 6px) * 1000),
+        max(0px, (var(--tag-left) - 12px - var(--tag-last) * var(--tag-title-size)) * 1000)
+      );
+    }
+
+    /* Right of the title's end, the nail at the height of its caps. The
+     * subtitle keeps its 34ch; the spot is set in the subtitle's type, so
+     * its own `ch` is the subtitle's. */
+    .page-hero--tag-end .page-hero__text > * {
+      --tag-raise: calc(0.9 * var(--tag-title-size));
+    }
+
+    .page-hero--tag.page-hero--tag-end .page-hero__tag {
+      --tag-left: max(var(--tag-ink) * var(--tag-title-size) + 20px, 34ch + 16px);
+      font-size: var(--fs-lead);
+    }
+
+    .page-hero--tag.page-hero--tag-end .page-hero__subtitle {
+      max-width: 34ch;
+    }
+
+    .page-hero--tag.page-hero--tag-end .page-hero__meta,
+    .page-hero--tag.page-hero--tag-end .page-hero__extra {
+      max-width: none;
+    }
+
+    .page-hero--tag .page-hero__subtitle,
+    .page-hero--tag .page-hero__meta,
+    .page-hero--tag .page-hero__extra {
+      grid-column: 1;
+      justify-self: start;
+      max-width: calc(var(--tag-left) - 16px);
+    }
+
+    .page-hero--tag .page-hero__subtitle {
+      grid-row: 3;
+      max-width: min(34ch, var(--tag-left) - 16px);
+    }
+
+    .page-hero--tag .page-hero__meta {
+      grid-row: 4;
+    }
+
+    .page-hero--tag .page-hero__extra {
+      grid-row: 5;
+    }
+
+    /* 16px under the card for its dropped corner and the swing; the spot may
+     * use the hero's bottom gap, so a tall tag under a two-line title does
+     * not push the page down. */
+    .page-hero__tag {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      grid-area: 3 / 1 / 6 / 2;
+      justify-self: start;
+      align-self: start;
+      margin: calc(-1 * var(--tag-raise)) 0 calc(4px - var(--hero-pad-bottom)) var(--tag-left);
+      padding: 0 0 16px 14px;
+    }
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {

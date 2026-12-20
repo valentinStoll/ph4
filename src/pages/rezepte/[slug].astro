@@ -1,8 +1,13 @@
 ---
 /**
  * Recipe page (SPEC §5; Final-Rezept desktop, Final-Mobil-Rezept-Ganz
- * mobile). Order: hero, Mehl/Plan toggles, parts list + title block + crumb
- * (sticky aside) next to the work plan, Beispiel-Zeitplan, FAQ.
+ * mobile). Order: hero, Mehl/Plan toggles, parts list + crumb (sticky aside)
+ * next to the work plan, Beispiel-Zeitplan, FAQ.
+ *
+ * The Schriftfeld is a hang tag (ObjectTagCard; Valentin, 2026-12-20). On
+ * wide screens it hangs at the heading (PageHero, slot `tag`); below that
+ * width its second copy hangs in the aside, from the Stückliste's frame, on
+ * phones in the flow where the Schriftfeld stood. One of the two shows.
  *
  * All variants and plans are server-rendered; inactive ones are `hidden`
  * and src/lib/recipeControls.ts swaps them without reload. Mobile shows the
@@ -25,10 +30,8 @@ import PlanToggle from '../../components/PlanToggle.astro';
 import DetailPhoto from '../../components/DetailPhoto.astro';
 import PartsList from '../../components/PartsList.astro';
 import PartsSheet from '../../components/PartsSheet.astro';
-import TitleBlock from '../../components/TitleBlock.astro';
-import BakersFields from '../../components/BakersFields.astro';
-import BreadDrawing from '../../components/flour-finder/BreadDrawing.astro';
-import { BREAD_KINDS } from '../../lib/breadDrawings';
+import ObjectTagCard from '../../components/ObjectTagCard.astro';
+import { recipeTagSpot } from '../../lib/objectTagPlacements';
 import WorkPlan from '../../components/WorkPlan.astro';
 import ScheduleBar from '../../components/ScheduleBar.astro';
 import LessonsLink from '../../components/LessonsLink.astro';
@@ -39,7 +42,6 @@ import { pdfPreviewName, pdfSheetName } from '../../lib/pdfAssets';
 import { getDefaultVariant, getVisibleRecipes, type RecipeEntry } from '../../lib/recipes';
 import { resolvePhoto } from '../../lib/photos';
 import { hasPendingPhotos, hasPhotosPerVariant } from '../../lib/variantPhotos';
-import { formatRevisionStamp, recipeRevisionDate } from '../../lib/recipeStand';
 import { formatNumber } from '../../lib/scaling';
 import { TODO_MARKER } from '../../lib/draftText';
 
@@ -115,9 +117,6 @@ const crumbFrames = (
 const slug = entry.id;
 const defaultVariant = getDefaultVariant(recipe);
 const defaultPlan = recipe.plans[0];
-const stand = formatRevisionStamp(recipeRevisionDate(entry));
-/** The bread of the flour finder, top right in the Schriftfeld (by recipe code, as there). */
-const breadKind = BREAD_KINDS[recipe.code];
 const length = formatNumber(recipe.loaf.lengthCm);
 const width = formatNumber(recipe.loaf.widthCm);
 // A recipe without its own yield label bakes one loaf ("1 laib"); tin and
@@ -179,7 +178,9 @@ const pdfLinkData = {
       title={recipe.title}
       subtitle={recipe.subtitle}
       titleId="recipe-title"
+      tagSpot={recipeTagSpot(recipe.code)}
     >
+      <ObjectTagCard slot="tag" entry={entry} uid="heading-tag-bread" />
       <Fragment slot="meta">
         {recipe.plans.map((plan) => (
           <span data-plan={plan.id} hidden={plan.id !== defaultPlan.id} class="recipe-hero__plan">
@@ -273,34 +274,10 @@ const pdfLinkData = {
           scaledYields={recipe.loaf.scaledYields}
           class="recipe-aside__parts"
         />
-        <TitleBlock
-          fields={[
-            { label: 'objekt', value: recipe.title, object: true, hideOnMobile: true },
-            { label: 'blatt', value: recipe.code },
-            // Mobile: plan and dauer sit right above in the plan toggle and the
-            // hero meta, so they are left out like objekt (QA Q2, B-100).
-            {
-              label: 'plan',
-              perPlan: Object.fromEntries(recipe.plans.map((plan) => [plan.id, plan.label])),
-              hideOnMobile: true,
-            },
-            {
-              label: 'dauer',
-              perPlan: Object.fromEntries(recipe.plans.map((plan) => [plan.id, plan.duration])),
-              hideOnMobile: true,
-            },
-            { label: 'stand', value: stand },
-          ]}
-          activePlan={defaultPlan.id}
-          class="recipe-aside__title-block"
-        >
-          <BakersFields
-            slot="second-row"
-            variants={recipe.variants}
-            activeVariant={defaultVariant.id}
-          />
-          {breadKind && <BreadDrawing slot="drawing" kind={breadKind} uid="title-block-bread" />}
-        </TitleBlock>
+        {/* Below the width of the tag at the heading: the same tag here. */}
+        <div class="recipe-aside__tag" data-tag-spot="flow">
+          <ObjectTagCard entry={entry} uid="flow-tag-bread" />
+        </div>
         {crumbFrames.map((frame) => (
           <div
             class="recipe-aside__crumb"
@@ -539,6 +516,24 @@ const pdfLinkData = {
     margin-top: 8px;
   }
 
+  /* The tag's copy below the width of the tag at the heading
+   * (TAG_AT_HEADING): its nail sits in the bottom frame of the Stückliste
+   * (the aside's gap is 20px, the nail's centre 5px under the spot's top
+   * edge); 12px left of the card for its tilt. */
+  .recipe-aside__tag {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    margin-top: -26px;
+    padding-left: 12px;
+  }
+
+  @media (min-width: 1260px) and (min-height: 501px) {
+    .recipe-aside__tag {
+      display: none;
+    }
+  }
+
   .recipe-pdf__img {
     display: block;
   }
@@ -661,18 +656,15 @@ const pdfLinkData = {
       gap: 0;
     }
 
-    .recipe-aside :global(.recipe-aside__title-block) {
-      border-top: 0;
+    /* Phones: the tag hangs in the flow where the Schriftfeld stood, from a
+     * nail in the concrete (the Stückliste is in the bottom sheet). */
+    .recipe-aside__tag {
+      margin: 0 0 4px;
     }
 
-    /* Sheet mode: the list lives in the bottom sheet; the Schriftfeld stays
-     * stacked and takes over the top rule. */
+    /* Sheet mode: the list lives in the bottom sheet. */
     .recipe[data-parts-sheet='on'] :global(.recipe-aside__parts) {
       display: none;
-    }
-
-    .recipe[data-parts-sheet='on'] .recipe-aside :global(.recipe-aside__title-block) {
-      border-top: var(--rule) solid var(--ink);
     }
 
     /* Not in the mobile mockup. */

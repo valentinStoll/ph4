@@ -309,7 +309,8 @@ test.describe('M-03 type scale', () => {
     expect(await sizeOf('.flour-sheet__fine-print')).toBe('15px');
     await page.goto(`${basePath()}rezepte/br-03-roggenmischbrot/`);
     expect(await sizeOf('.sh__end')).toBe('16px');
-    expect(await sizeOf('.title-block__object')).toBe('24px');
+    // The Schriftfeld is the smaller hang tag since 2026-12-20: its name is 20px.
+    expect(await sizeOf('.title-block__object')).toBe('20px');
     // "Roggenmischbrot" stays on one line in the title block.
     const lineCount = await page
       .locator('.title-block__object')

@@ -1,10 +1,10 @@
 ---
 /**
- * The Schriftfeld as a hang tag (Valentin, 2026-12-20; on the check pages
- * under /test/objektkarte only, not on the site until he decides where it
- * hangs). He chose variant b, the tag on a string, and for the recipe pages:
- *   "Loch und Schnur links, das Etikett hängt nach rechts herunter."
- *   "Die Karte wird dafür kleiner."
+ * The Schriftfeld as a hang tag (Valentin, 2026-12-20): variant b, the tag on
+ * a string, "Loch und Schnur links, das Etikett hängt nach rechts herunter",
+ * the card smaller ("Die Karte darf noch einen Tick kleiner werden, damit sie
+ * möglichst wenig überdeckt"), "Neigung 3° passt". It hangs at the page
+ * heading (PageHero, slot `tag`) on the recipe pages and the starter page.
  *
  * The tag is the card (default slot: a TitleBlock, given the class
  * `object-tag__block`) under a strip that holds the eyelet, with cut top
@@ -70,21 +70,21 @@ const { hanging = false, class: extraClass } = Astro.props;
   .object-tag {
     /* Hole: centre from the tag's left and top edge, radius. */
     --tag-hole-x: 20px;
-    --tag-hole-y: 16px;
+    --tag-hole-y: 15px;
     --tag-hole-r: 4px;
-    --tag-strip: 32px;
+    --tag-strip: 30px;
     --tag-corner: 12px;
     --tag-rest: 3deg;
     --tag-string: 0px;
     /* Nail: its centre under the top edge of the tag's box. */
     --tag-nail-y: 5px;
-    width: var(--object-tag-width, 256px);
+    width: var(--object-tag-width, 232px);
     max-width: 100%;
   }
 
   .object-tag--hanging {
     /* Nail to the tag's top edge. */
-    --tag-string: 28px;
+    --tag-string: 18px;
   }
 
   .object-tag__pendulum {
@@ -170,11 +170,21 @@ const { hanging = false, class: extraClass } = Astro.props;
   /* The card inside is the tag's face: no frame and no paper of its own, and
    * the smaller cells (also on phones, where the TitleBlock sets its own). */
   .object-tag :global(.object-tag__block) {
-    --title-block-row: 44px;
+    --title-block-row: 37px;
     --title-block-pad-x: 8px;
-    --title-block-pad-y: 6px;
+    --title-block-pad-y: 4px;
     border: 0;
     background: none;
+  }
+
+  /* Label and value closer together, so two lines fit the lower row. */
+  .object-tag :global(.object-tag__block dt),
+  .object-tag :global(.object-tag__block dd) {
+    line-height: 1.4;
+  }
+
+  .object-tag :global(.object-tag__block .title-block__object) {
+    line-height: 1.15;
   }
 
   .object-tag :global(.object-tag__block .title-block__top) {
@@ -189,8 +199,14 @@ const { hanging = false, class: extraClass } = Astro.props;
     font-size: var(--fs-display-s);
   }
 
+  /* The longest object name (Roggenmischbrot) and the bread share a line:
+   * the bread 60px wide, no padding between the two. */
   .object-tag :global(.object-tag__block .title-block__drawing > svg) {
-    width: 72px;
+    width: 60px;
+  }
+
+  .object-tag :global(.object-tag__block .title-block__field--object) {
+    padding-right: 0;
   }
 
   /* From the nail down into the hole. */
