@@ -19,7 +19,6 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Files |
 |---|---|---|
-| Arbeitsplan U (Fable) | work plan rebuilt with one picture per step, dots, auto-advance, labels; every bread gets its matching drawings; drawing reuse (point 4) | src/components/WorkPlan.astro, WorkPlanStepText.astro, StepGraphics.astro, StepDrawings.astro, src/lib/stepDrawings.ts, src/components/step-graphics/*, src/pages/test/grafiken.astro, work plan parts of [slug].astro and starter.astro (only after S has committed), their tests |
 | Karte V (Fable) | hang-tag placement proposals on /test/objektkarte only | src/components/ObjectTag.astro, src/pages/test/objektkarte.astro, tests/objektkarte.spec.ts, new test-only components; reads but does not edit [slug].astro, PageHero, TitleBlock |
 
 ## Anfragen
@@ -30,6 +29,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Commits |
 |---|---|---|
+| Arbeitsplan U | work plan with one picture per step, dots, auto-advance, REPORT section 24 | ed6cb16, d9cc242 |
 | Karte S | object card on one grid, starter card, /test/objektkarte a and b, REPORT section 22 | 47f3a4d, 3c6b363 |
 | Stil T | drawing style point 5, REPORT section 23 | 6a199c6, 26d16cc |
 | Mehl Q | flour finder fixes, open bar for the flour sheet, REPORT section 20 | 6bea83b |
