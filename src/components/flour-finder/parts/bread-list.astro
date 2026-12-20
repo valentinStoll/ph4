@@ -1,0 +1,893 @@
+---
+/**
+ * The breads of "Was kann ich mit meinem Mehl backen?": every bread as its
+ * drawing (bread-drawing.astro; no photos, no line under them), with its
+ * recipe code, its name and the names of its variants.
+ *
+ * The photo at the name (Valentin, 2026-12-20: "Liste 1 (Foto erscheint am
+ * Namen). Dabei jeweils das richtige Foto, also das, das auch auf der
+ * Rezeptseite kommt. […] Brote ohne Foto zeigen 'foto folgt', wie sonst
+ * überall auf der Website. Der Rezept-Code (BR-01 …) über dem Namen
+ * bleibt."): every name is the link to the recipe with that variant. With a
+ * mouse, hovering a name (or reaching it with the keyboard) shows, framed at
+ * the name, the photo the recipe page shows for that variant
+ * (variant-photo.ts), or the "foto folgt" area. On a touch device an eye at
+ * the name opens the same over the page, with the X in the corner
+ * (photo-overlay.ts). The name of a bread with several variants leads to the
+ * recipe as it opens, so it shows the photo of the preselected variant.
+ *
+ * How the list is written and shown (Valentin: "dass die Schriften so klein
+ * sind und komisch umbrechen, und wie angezeigt wird, dass man ein Brot
+ * backen kann") is the prop `display`, three proposals (proposals/list.astro):
+ *   grid      the four loaves in one row, toast, focaccia and ciabatta in
+ *             the next; the drawing above, large names below, each on one
+ *             line; a filled square = works, a dashed square = a flour is
+ *             missing
+ *   register  one bread per line across the sheet, its variants side by
+ *             side; under a name that does not work, the flours that are
+ *             missing
+ *   beside    two columns, the drawing beside its names; the sign is the
+ *             line of the drawings: full line = works, dashed = missing
+ *
+ * States (`data-state` on a name and on the bread, set by the host's script,
+ * finder.astro): works or missing, always shape and tone, never colour
+ * alone. A bread that does not work at all is drawn as its dashed outline
+ * (Strichlinie = "not there").
+ *
+ * Without JavaScript every name is a link and the hover photo works (CSS);
+ * the eyes are not there. What appears is opacity only; nothing moves or
+ * changes size (CLS 0).
+ *
+ * TODO(valentin): drafts are the label of the eye ("Foto von … ansehen"),
+ * "Schließen", the alternative text of the photo ("Foto: …") and, in the
+ * display `register`, the line of the missing flours ("+ 1050").
+ */
+import { Picture, getImage } from 'astro:assets';
+import BreadDrawing from './bread-drawing.astro';
+import { BREAD_KINDS } from './bread-drawings';
+import { variantLoafPhoto, type VariantPhoto } from './variant-photo';
+import PhotoPlaceholder from '../../PhotoPlaceholder.astro';
+import { pantryGroups, type PantryRow } from '../../../lib/flourPantryRows';
+import { getDefaultVariant } from '../../../lib/recipes';
+import { withBase } from '../../../lib/url';
+import type { RecipeEntry, RecipeVariant } from '../../../lib/recipes';
+
+export type ListDisplay = 'grid' | 'register' | 'beside';
+
+interface Props {
+  recipes: RecipeEntry[];
+  /** Unique on the page: prefix of the ids in the drawings. */
+  uid: string;
+  display: ListDisplay;
+}
+
+const { recipes, uid, display } = Astro.props;
+
+const NBSP = ' ';
+/**
+ * Where a name may break. A short name never breaks ("Pain de Campagne"); a
+ * long one only between its parts: never around a "+", never before a short
+ * word ("Dunkel mit | Weizen + Dinkel").
+ */
+const nameLines = (name: string) =>
+  name.length <= 18
+    ? name.replaceAll(' ', NBSP)
+    : name.replaceAll(' + ', `${NBSP}+${NBSP}`).replace(/ (\S{1,3}) /g, `${NBSP}$1 `);
+
+/** Width of the framed photo at a name, px. */
+const POPUP_WIDTH = 224;
+
+interface NamePhoto extends VariantPhoto {
+  /** The photo over the page (touch): up to 1200px wide, in its own ratio. */
+  overlay?: { src: string; width: number; height: number };
+}
+
+const overlays = new Map<string, NamePhoto['overlay']>();
+async function namePhoto(entry: RecipeEntry, variant: RecipeVariant): Promise<NamePhoto> {
+  const photo = variantLoafPhoto(entry.data, variant);
+  if (!photo.image) return photo;
+  const { image } = photo;
+  if (!overlays.has(image.src)) {
+    const width = Math.min(1200, image.width);
+    overlays.set(image.src, {
+      src: (await getImage({ src: image, width, format: 'webp' })).src,
+      width,
+      height: Math.round((width * image.height) / image.width),
+    });
+  }
+  return { ...photo, overlay: overlays.get(image.src) };
+}
+
+const breads = await Promise.all(
+  recipes.map(async (entry) => {
+    // One group per bread: its variants in the order of the overview.
+    const rows = pantryGroups([entry])[0].rows;
+    const variantOf = (row: PantryRow) =>
+      entry.data.variants.find((variant) => row.id === `${entry.id}-${variant.id}`)!;
+    const title = entry.data.overviewTitle ?? entry.data.title;
+    const names = await Promise.all(
+      rows.map(async (row) => ({
+        row,
+        name: row.name,
+        photo: await namePhoto(entry, variantOf(row)),
+      })),
+    );
+    return {
+      id: entry.id,
+      code: entry.data.code,
+      title,
+      href: withBase(`/rezepte/${entry.id}/`),
+      kind: BREAD_KINDS[entry.data.code],
+      /** The recipe opens with its preselected variant: that photo stands at the bread's name. */
+      photo: await namePhoto(entry, getDefaultVariant(entry.data)),
+      /** A bread with one recipe is its own single variant: the title is its link. */
+      single: names.length === 1 ? names[0] : undefined,
+      names,
+    };
+  }),
+);
+---
+
+<div class="bread-list" data-display={display} data-bread-list>
+  <ul class="bread-list__breads">
+    {breads.map((bread) => {
+      /** The framed photo at a name (hover, keyboard focus). */
+      const popup = (photo: NamePhoto) => (
+        <span class="bread__popup" aria-hidden="true">
+          {photo.image ? (
+            <Picture
+              src={photo.image}
+              formats={['avif', 'webp']}
+              widths={[POPUP_WIDTH, POPUP_WIDTH * 2]}
+              sizes={`${POPUP_WIDTH}px`}
+              width={POPUP_WIDTH}
+              height={Math.round((POPUP_WIDTH * photo.image.height) / photo.image.width)}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="bread__popup-photo"
+            />
+          ) : (
+            <PhotoPlaceholder class="bread__popup-photo" />
+          )}
+          {photo.image && photo.pending && (
+            <span class="photo-pending-tag bread__popup-pending">foto folgt</span>
+          )}
+        </span>
+      );
+      /** The eye (touch): opens the same photo over the page. */
+      const eye = (photo: NamePhoto, name: string) => (
+        <button
+          type="button"
+          class="bread__eye"
+          aria-label={`Foto von ${name} ansehen`}
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          hidden
+          data-photo-eye
+          data-bread={name}
+          data-photo-src={photo.overlay?.src}
+          data-photo-width={photo.overlay?.width}
+          data-photo-height={photo.overlay?.height}
+          data-photo-pending={photo.image && photo.pending ? '' : undefined}
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M2 12c2.6-4.3 6-6.5 10-6.5s7.4 2.2 10 6.5c-2.6 4.3-6 6.5-10 6.5S4.6 16.3 2 12z" />
+            <circle cx="12" cy="12" r="3.2" />
+          </svg>
+        </button>
+      );
+      return (
+        <li class="bread" data-bread>
+          <div class="bread__stage">
+            {bread.kind ? (
+              <BreadDrawing kind={bread.kind} uid={`${uid}-${bread.id}`} />
+            ) : (
+              <PhotoPlaceholder class="bread__placeholder" />
+            )}
+          </div>
+          <div class="bread__head">
+            <p class="bread__code">{bread.code}</p>
+            <h3 class="bread__title">
+              {bread.single ? (
+                <span
+                  class="bread__name bread__single"
+                  data-needs={bread.single.row.needs.join(' ')}
+                >
+                  <a href={bread.single.row.href}>{bread.title}</a>
+                  <span class="visually-hidden" data-status />
+                  {popup(bread.single.photo)}
+                </span>
+              ) : (
+                <span class="bread__name">
+                  <a href={bread.href}>{bread.title}</a>
+                  {popup(bread.photo)}
+                </span>
+              )}
+            </h3>
+            {bread.single && display === 'register' && (
+              <p class="bread__missing" aria-hidden="true" data-missing />
+            )}
+            {bread.single && eye(bread.single.photo, bread.title)}
+          </div>
+          {!bread.single && (
+            <ul class="bread__variants">
+              {bread.names.map(({ row, name, photo }) => (
+                <li class="bread__variant" data-needs={row.needs.join(' ')}>
+                  <span class="bread__name">
+                    <a href={row.href}>
+                      <svg
+                        class="bread__sign"
+                        viewBox="0 0 18 12"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <rect class="bread__sign-square" x="0.5" y="1.5" width="10" height="10" />
+                        <path class="bread__sign-line" d="M0 6.5H18" />
+                      </svg>
+                      {nameLines(name)}
+                    </a>
+                    <span class="visually-hidden" data-status />
+                    {popup(photo)}
+                  </span>
+                  {display === 'register' && (
+                    <span class="bread__missing" aria-hidden="true" data-missing />
+                  )}
+                  {eye(photo, `${bread.title}, ${name}`)}
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+  <dialog class="bread-photo" aria-label="Foto" data-photo-overlay>
+    <div class="bread-photo__frame">
+      <img class="bread-photo__img" alt="" decoding="async" hidden data-photo-overlay-img />
+      <span data-photo-overlay-placeholder>
+        <PhotoPlaceholder class="bread-photo__placeholder" />
+      </span>
+      <span class="photo-pending-tag bread-photo__pending" hidden data-photo-overlay-pending>
+        foto folgt
+      </span>
+      <button
+        type="button"
+        class="bread-photo__close"
+        aria-label="Schließen"
+        data-photo-overlay-close
+      >
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+          <path d="M3 3l10 10M13 3L3 13"></path>
+        </svg>
+      </button>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  import { onEachPageLoad } from '../../../lib/pageInit';
+  import { initPhotoOverlay } from './photo-overlay';
+
+  onEachPageLoad('[data-bread-list]', initPhotoOverlay);
+</script>
+
+<style>
+  .bread-list {
+    --bread-gutter: 32px;
+    --name-size: clamp(16px, 1.25vw, 18px);
+    --title-size: var(--fs-display-m);
+    /* The sign of a variant, and the room it takes before the name. */
+    --sign-room: 22px;
+    /* Height of a name's line: the sign and the eye are centred on it. */
+    --name-line: calc(var(--name-size) * 1.3);
+  }
+
+  .bread-list__breads,
+  .bread__variants {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bread {
+    position: relative;
+    min-width: 0;
+  }
+
+  /* ---------- The drawing ---------- */
+  /* The field of a drawing is 160 × 120 with the bread on its lower edge; the
+   * stage keeps the lower 88 of it, the highest ear reaches a little above. */
+  .bread__stage {
+    position: relative;
+    aspect-ratio: 160 / 88;
+    width: min(100%, var(--stage-width, 200px));
+  }
+
+  .bread__stage :global(.bread-drawing) {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+  }
+
+  .bread__stage :global(.bread__placeholder) {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .bread__stage :global(.bread-drawing__solid),
+  .bread__stage :global(.bread-drawing__ghost) {
+    transition: opacity var(--dur-half) var(--ease);
+  }
+
+  /* ---------- Code, name of the bread ---------- */
+  .bread__code {
+    margin: 0 0 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .bread__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--title-size);
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .bread__title .bread__name {
+    display: inline-block;
+  }
+
+  .bread__name a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .bread__name a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  /* ---------- The variants ---------- */
+  .bread__variant {
+    font-size: var(--name-size);
+    /* One weight in both states, so no line ever breaks differently. */
+    font-weight: 500;
+    line-height: 1.3;
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .bread__variant .bread__name {
+    display: block;
+  }
+
+  /* The link is as wide as the name: the focus corners stand around the name. */
+  .bread__variant a {
+    position: relative;
+    display: inline-block;
+    padding: 5px 0 5px var(--sign-room);
+    text-wrap: balance;
+  }
+
+  /* The sign stands before the first line of the name. Without a choice it is
+   * plain ink; with one: works = filled (or the full line), missing = dashed. */
+  .bread__sign {
+    position: absolute;
+    left: 0;
+    top: calc(5px + var(--name-line) / 2 - 6px);
+    width: 18px;
+    height: 12px;
+    overflow: visible;
+    fill: var(--ink);
+    stroke: var(--ink);
+    transition:
+      fill var(--dur-fast) var(--ease),
+      stroke var(--dur-fast) var(--ease);
+  }
+
+  .bread__sign-square {
+    stroke-width: 1px;
+  }
+
+  .bread__sign-line {
+    display: none;
+    stroke-width: 2px;
+  }
+
+  [data-state='works'] > .bread__name .bread__sign {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+
+  [data-state='missing'] > .bread__name .bread__sign {
+    fill: none;
+    stroke: var(--muted);
+  }
+
+  [data-state='missing'] > .bread__name .bread__sign-square {
+    /* Four sides of 10: every corner and the middle of every side carry a dash. */
+    stroke-dasharray: 2.5 2.5;
+    stroke-dashoffset: 1.25;
+  }
+
+  [data-state='missing'] > .bread__name .bread__sign-line {
+    stroke-width: 1px;
+    stroke-dasharray: 4 3;
+  }
+
+  .bread__variant[data-state='missing'],
+  .bread[data-state='missing'] .bread__title,
+  .bread[data-state='missing'] .bread__code {
+    color: var(--muted);
+  }
+
+  /* A bread that does not work: its dashed outline. */
+  .bread[data-state='missing'] .bread__stage :global(.bread-drawing__solid) {
+    opacity: 0;
+  }
+
+  .bread[data-state='missing'] .bread__stage :global(.bread-drawing__ghost) {
+    opacity: 1;
+  }
+
+  /* The flours that are missing (display `register`): one line, its room always kept. */
+  .bread__missing {
+    display: block;
+    min-height: 16px;
+    margin: 0;
+    padding-left: var(--sign-room);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 400;
+    line-height: 16px;
+    letter-spacing: 0;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ---------- The photo at a name ---------- */
+  /* Framed like the crumb photo in "Welches Mehl ergibt welches Brot?"
+   * (2px ink frame on paper); it fades in after a short intent delay and is
+   * gone at once. It never takes the pointer, so the next name stays in reach.
+   * It hangs under the names of its bread (the nearest positioned box, set
+   * per display), in the same place for every name of that bread: it never
+   * covers the names beside the one it belongs to. */
+  .bread__popup {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: var(--popup-left, 0px);
+    z-index: 5;
+    display: none;
+    width: 232px;
+    padding: 4px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    pointer-events: none;
+    /* The frame belongs to the photo, not to the text it hangs on. */
+    font-size: 0;
+    line-height: 0;
+    text-transform: none;
+    white-space: normal;
+  }
+
+  .bread__popup :global(.bread__popup-photo) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* "foto folgt" inside the frame: the frame draws the edge. */
+  .bread__popup :global(.photo-placeholder) {
+    border: 0;
+  }
+
+  .bread__popup-pending {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+  }
+
+  /* While the frame is hidden its content stays out of the layout
+   * (`display: none`), so a lazy photo loads only when it is shown. */
+  .bread__popup > :global(*) {
+    display: none;
+  }
+
+  .bread__name:has(a:focus-visible) .bread__popup,
+  .bread__name:has(a:focus-visible) .bread__popup > :global(*) {
+    display: block;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .bread__popup {
+      display: block;
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    .bread__name:has(a:hover) .bread__popup,
+    .bread__name:has(a:focus-visible) .bread__popup {
+      visibility: visible;
+      opacity: 1;
+      /* Only the way in is animated. */
+      transition: opacity var(--dur-fast) var(--ease) var(--delay-intent);
+    }
+
+    .bread__name:has(a:hover) .bread__popup > :global(*) {
+      display: block;
+    }
+  }
+
+  /* ---------- The eye (touch) and the photo over the page ---------- */
+  /* Only on touch devices, once the script has shown it (rendered `hidden`,
+   * so without JS there is no dead button); 44px to tap, 20px icon. */
+  .bread__eye {
+    display: none;
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .bread__eye:not([hidden]) {
+      position: absolute;
+      top: 0;
+      right: -12px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      cursor: pointer;
+    }
+  }
+
+  .bread__eye svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+
+  .bread-photo {
+    width: min(560px, calc(100vw - 36px));
+    max-width: none;
+    max-height: calc(100dvh - 36px);
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .bread-photo::backdrop {
+    background: rgba(17, 17, 17, 0.35);
+  }
+
+  .bread-photo[open],
+  .bread-photo[open]::backdrop {
+    animation: bread-photo-in var(--dur-fast) var(--ease) both;
+  }
+
+  @keyframes bread-photo-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .bread-photo__frame {
+    position: relative;
+    padding: 4px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .bread-photo__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 48px);
+    object-fit: contain;
+  }
+
+  .bread-photo__img[hidden],
+  .bread-photo__frame [hidden] {
+    display: none;
+  }
+
+  .bread-photo__frame :global(.bread-photo__placeholder) {
+    border: 0;
+  }
+
+  .bread-photo__pending {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+  }
+
+  /* 44px to tap, the 32px frame of the crumb overlay to look at. */
+  .bread-photo__close {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .bread-photo__close svg {
+    box-sizing: content-box;
+    padding: 7px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  :global(html.bread-photo-open) {
+    overflow: hidden;
+  }
+
+  /* ================= Display `grid` ================= */
+  /* The four loaves in one row, the three others in the next: columns a
+   * quarter of the sheet wide, so every name stands on one line. */
+  [data-display='grid'] .bread-list__breads {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(244px, 1fr));
+    row-gap: 56px;
+  }
+
+  /* The photo hangs under the whole bread, at the left edge of its names. */
+  [data-display='grid'] .bread {
+    align-self: start;
+    padding-right: var(--bread-gutter);
+  }
+
+  [data-display='grid'] .bread__head {
+    margin-top: 18px;
+  }
+
+  [data-display='grid'] .bread__variants {
+    margin-top: 10px;
+  }
+
+  /* ================= Display `register` ================= */
+  /* One bread per line, ruled like the lists of the site: drawing, code and
+   * name, then the variants side by side. */
+  [data-display='register'] .bread {
+    display: grid;
+    grid-template-columns: 148px minmax(200px, 250px) minmax(0, 1fr);
+    column-gap: var(--bread-gutter);
+    align-items: start;
+    padding: 20px 0 16px;
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  [data-display='register'] .bread:last-child {
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  [data-display='register'] .bread__stage {
+    --stage-width: 148px;
+    /* The bread stands on the base line of its name. */
+    margin-top: -14px;
+  }
+
+  [data-display='register'] .bread__head {
+    position: relative;
+    padding-top: 2px;
+  }
+
+  /* The photo hangs under its own name: the names beside it stay free. */
+  [data-display='register'] .bread__variant {
+    position: relative;
+    --popup-left: var(--sign-room);
+  }
+
+  [data-display='register'] .bread__missing[data-missing] {
+    padding-left: 0;
+    margin-top: 4px;
+  }
+
+  [data-display='register'] .bread__variants {
+    display: grid;
+    /* Two side by side: the four of the Vollkornbrot stand as two pairs. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--bread-gutter);
+    row-gap: 6px;
+    /* The first line of names stands on the line of the bread's name. */
+    padding-top: calc(2px + 16.5px + 6px + var(--title-size) - var(--name-line) - 5px);
+  }
+
+  [data-display='register'] .bread__variant a {
+    padding-bottom: 0;
+  }
+
+  /* ================= Display `beside` ================= */
+  /* Two columns: on the left the four loaves, on the right the others; the
+   * drawing stands beside its names. */
+  [data-display='beside'] {
+    --sign-room: 28px;
+    --stage-column: 176px;
+  }
+
+  [data-display='beside'] .bread-list__breads {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    column-gap: 56px;
+    row-gap: 40px;
+  }
+
+  [data-display='beside'] .bread {
+    display: grid;
+    grid-template-columns: var(--stage-column) minmax(0, 1fr);
+    grid-template-areas:
+      'stage head'
+      'stage list';
+    grid-template-rows: auto 1fr;
+    column-gap: var(--bread-gutter);
+    align-items: start;
+    /* Its own height, so the photo hangs right under its names. */
+    align-self: start;
+    --popup-left: calc(var(--stage-column) + var(--bread-gutter));
+  }
+
+  [data-display='beside'] .bread__stage {
+    grid-area: stage;
+    --stage-width: var(--stage-column);
+  }
+
+  [data-display='beside'] .bread__head {
+    grid-area: head;
+  }
+
+  [data-display='beside'] .bread__variants {
+    grid-area: list;
+    margin-top: 10px;
+  }
+
+  [data-display='beside'] .bread__sign-square {
+    display: none;
+  }
+
+  [data-display='beside'] .bread__sign-line {
+    display: inline;
+  }
+
+  /* ================= Phone ================= */
+  /* One bread after the other: the drawing beside code and name, the
+   * variants below across the sheet, each 44px to tap, the eye at its end. */
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .bread-list {
+      --bread-gutter: 16px;
+      --name-size: 17px;
+      --title-size: 26px;
+    }
+
+    .bread-list[data-display] .bread-list__breads {
+      display: block;
+    }
+
+    .bread-list[data-display] .bread {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      grid-template-areas:
+        'stage head'
+        'list list';
+      grid-template-rows: auto auto;
+      column-gap: var(--bread-gutter);
+      align-items: end;
+      padding: 0;
+      border: 0;
+    }
+
+    .bread-list[data-display] .bread + .bread {
+      margin-top: 30px;
+    }
+
+    .bread-list[data-display] .bread__stage {
+      grid-area: stage;
+      --stage-width: 104px;
+      margin-top: 0;
+    }
+
+    .bread-list[data-display] .bread__head {
+      position: relative;
+      grid-area: head;
+      margin: 0;
+      padding: 0 40px 0 0;
+    }
+
+    .bread-list[data-display] .bread {
+      --popup-left: 0px;
+    }
+
+    .bread__code {
+      margin-bottom: 4px;
+    }
+
+    .bread__title a {
+      display: inline-block;
+      padding: 9px 0;
+      margin: -9px 0;
+    }
+
+    /* The eye of a bread with one recipe: at the end of its name. */
+    .bread__head .bread__eye:not([hidden]) {
+      top: auto;
+      bottom: -9px;
+    }
+
+    .bread-list[data-display] .bread__variants {
+      grid-area: list;
+      display: block;
+      margin-top: 10px;
+      padding: 0;
+      border-top: var(--rule-thin) solid var(--concrete);
+    }
+
+    .bread-list[data-display] .bread__variant {
+      position: relative;
+      border-bottom: var(--rule-thin) solid var(--concrete);
+      --popup-left: 0px;
+    }
+
+    .bread__variant a {
+      display: block;
+      padding: 11px 44px 11px var(--sign-room);
+    }
+
+    .bread-list[data-display] .bread__variant a {
+      padding-bottom: 11px;
+    }
+
+    .bread__sign {
+      top: calc(11px + var(--name-line) / 2 - 6px);
+    }
+
+    [data-display='register'] .bread__missing {
+      margin-top: -9px;
+      padding-bottom: 6px;
+    }
+
+    [data-display='register'] .bread__head .bread__missing {
+      margin-top: 2px;
+      padding-bottom: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bread__stage :global(.bread-drawing__solid),
+    .bread__stage :global(.bread-drawing__ghost),
+    .bread__variant,
+    .bread__title,
+    .bread__code,
+    .bread__sign,
+    .bread__popup {
+      transition: none !important;
+    }
+
+    .bread-photo[open],
+    .bread-photo[open]::backdrop {
+      animation: none;
+    }
+  }
+</style>
