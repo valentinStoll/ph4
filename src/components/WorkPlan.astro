@@ -34,12 +34,21 @@
  * text; a note sits under the text and its `up` arrow points at the middle of
  * the step text (never its start or end). Tip position, arrow size and
  * rotation vary a little per step (`noteLook`), so the notes look drawn by hand.
+ *
+ * Work-step drawings (StepGraphics.astro, 2026-12-20): the sequences of
+ * frames of a step stand in a row of their own right under it
+ * (`work-plan__graphics-row`), without a rule between the two. On a laptop
+ * its one cell starts at the step text and runs to the right edge of the
+ * table, under the duration; on a phone it follows the duration at the full
+ * width of the row. The phase header spans these rows too.
  */
 import type { RecipePlan, RecipeStep } from '../lib/recipes';
 import { SITE_NOTES } from '../content/site';
+import { stepGraphicsOf } from '../lib/stepDrawings';
 import { noteShowsAt, stepVersions } from '../lib/stepVersions';
 import MarginNote from './MarginNote.astro';
 import StepDrawings from './StepDrawings.astro';
+import StepGraphics from './StepGraphics.astro';
 import WorkPlanStepText from './WorkPlanStepText.astro';
 
 interface Props {
@@ -73,6 +82,10 @@ function noteLook(stepNumber: string, slot: number) {
   return NOTE_LOOKS[(Number(stepNumber) / 10 + slot * 2) % NOTE_LOOKS.length];
 }
 
+/** True when a step has work-step drawings: they stand in a row of their own under it. */
+const hasGraphics = (plan: RecipePlan, number: string) =>
+  (stepGraphicsOf(recipeCode, plan)[number] ?? []).length > 0;
+
 /** Groups consecutive steps of the same phase (one <tbody> each). */
 function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
   const runs: PhaseRun[] = [];
@@ -103,63 +116,55 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
       {toPhaseRuns(plan.steps).map((run) => (
         <tbody class="work-plan__phase-run">
           {run.steps.map(({ step, number }, index) => (
-            <tr class="work-plan__row">
-              {index === 0 && (
-                <th scope="rowgroup" rowspan={run.steps.length} class="work-plan__phase">
-                  {run.phase}
-                  <StepDrawings
-                    recipeCode={recipeCode}
-                    plan={plan}
-                    steps={run.steps}
-                    place="phase"
-                  />
-                </th>
-              )}
-              <td class="work-plan__number">{number}</td>
-              <td class="work-plan__text">
-                <div class="work-plan__noted">
-                  <span
-                    class="work-plan__step-text"
-                    data-note-target={step.note || step.extraNote ? 'step-text' : undefined}
+            <>
+              <tr class="work-plan__row">
+                {index === 0 && (
+                  <th
+                    scope="rowgroup"
+                    rowspan={
+                      run.steps.length +
+                      run.steps.filter((entry) => hasGraphics(plan, entry.number)).length
+                    }
+                    class="work-plan__phase"
                   >
-                    {stepVersions(step).length === 1 ? (
-                      <WorkPlanStepText text={step.text} />
-                    ) : (
-                      <>
-                        <span data-step-version>
-                          <WorkPlanStepText text={step.text} />
-                        </span>
-                        {stepVersions(step).map((version) => (
-                          <template data-factors={version.factors.join(' ')}>
-                            <WorkPlanStepText text={version.text} />
-                          </template>
-                        ))}
-                      </>
-                    )}
-                  </span>
-                  <div
-                    class:list={[
-                      'work-plan__notes',
-                      step.note && step.extraNote && 'work-plan__notes--paired',
-                    ]}
-                  >
-                    {step.note && !step.noteFactors && (
-                      <MarginNote
-                        arrowDirection="up"
-                        size={14}
-                        {...noteLook(number, 0)}
-                        {...(step.extraNote ? { tipAt: '74%' } : {})}
-                        class="work-plan__note"
-                      >
-                        {step.note}
-                      </MarginNote>
-                    )}
-                    {step.note && step.noteFactors && (
-                      <span
-                        class="work-plan__factor-note"
-                        data-note-factors={step.noteFactors.join(' ')}
-                        hidden={!noteShowsAt(step.noteFactors, 1)}
-                      >
+                    {run.phase}
+                    <StepDrawings
+                      recipeCode={recipeCode}
+                      plan={plan}
+                      steps={run.steps}
+                      place="phase"
+                    />
+                  </th>
+                )}
+                <td class="work-plan__number">{number}</td>
+                <td class="work-plan__text">
+                  <div class="work-plan__noted">
+                    <span
+                      class="work-plan__step-text"
+                      data-note-target={step.note || step.extraNote ? 'step-text' : undefined}
+                    >
+                      {stepVersions(step).length === 1 ? (
+                        <WorkPlanStepText text={step.text} />
+                      ) : (
+                        <>
+                          <span data-step-version>
+                            <WorkPlanStepText text={step.text} />
+                          </span>
+                          {stepVersions(step).map((version) => (
+                            <template data-factors={version.factors.join(' ')}>
+                              <WorkPlanStepText text={version.text} />
+                            </template>
+                          ))}
+                        </>
+                      )}
+                    </span>
+                    <div
+                      class:list={[
+                        'work-plan__notes',
+                        step.note && step.extraNote && 'work-plan__notes--paired',
+                      ]}
+                    >
+                      {step.note && !step.noteFactors && (
                         <MarginNote
                           arrowDirection="up"
                           size={14}
@@ -169,42 +174,66 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
                         >
                           {step.note}
                         </MarginNote>
-                      </span>
-                    )}
-                    {step.extraNote && (
-                      <span
-                        class="work-plan__extra-note"
-                        data-note-variants={step.extraNote.variants?.join(' ')}
-                        hidden={
-                          step.extraNote.variants &&
-                          !step.extraNote.variants.includes(activeVariant)
-                        }
-                      >
-                        <MarginNote
-                          arrowDirection="up"
-                          size={14}
-                          {...noteLook(number, 1)}
-                          {...(step.note ? { tipAt: '26%' } : {})}
-                          class="work-plan__note"
+                      )}
+                      {step.note && step.noteFactors && (
+                        <span
+                          class="work-plan__factor-note"
+                          data-note-factors={step.noteFactors.join(' ')}
+                          hidden={!noteShowsAt(step.noteFactors, 1)}
                         >
-                          {step.extraNote.text}
-                        </MarginNote>
-                      </span>
-                    )}
+                          <MarginNote
+                            arrowDirection="up"
+                            size={14}
+                            {...noteLook(number, 0)}
+                            {...(step.extraNote ? { tipAt: '74%' } : {})}
+                            class="work-plan__note"
+                          >
+                            {step.note}
+                          </MarginNote>
+                        </span>
+                      )}
+                      {step.extraNote && (
+                        <span
+                          class="work-plan__extra-note"
+                          data-note-variants={step.extraNote.variants?.join(' ')}
+                          hidden={
+                            step.extraNote.variants &&
+                            !step.extraNote.variants.includes(activeVariant)
+                          }
+                        >
+                          <MarginNote
+                            arrowDirection="up"
+                            size={14}
+                            {...noteLook(number, 1)}
+                            {...(step.note ? { tipAt: '26%' } : {})}
+                            class="work-plan__note"
+                          >
+                            {step.extraNote.text}
+                          </MarginNote>
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
-                {step.bake && bakeTimeHint && (
-                  <span class="work-plan__hint" data-factor-hint hidden />
-                )}
-                <StepDrawings
-                  recipeCode={recipeCode}
-                  plan={plan}
-                  steps={[{ step, number }]}
-                  place="step"
-                />
-              </td>
-              <td class="work-plan__duration">{step.duration}</td>
-            </tr>
+                  {step.bake && bakeTimeHint && (
+                    <span class="work-plan__hint" data-factor-hint hidden />
+                  )}
+                  <StepDrawings
+                    recipeCode={recipeCode}
+                    plan={plan}
+                    steps={[{ step, number }]}
+                    place="step"
+                  />
+                </td>
+                <td class="work-plan__duration">{step.duration}</td>
+              </tr>
+              {hasGraphics(plan, number) && (
+                <tr class="work-plan__graphics-row" data-step={number}>
+                  <td class="work-plan__graphics" colspan="3">
+                    <StepGraphics recipeCode={recipeCode} plan={plan} number={number} />
+                  </td>
+                </tr>
+              )}
+            </>
           ))}
         </tbody>
       ))}
@@ -266,6 +295,11 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
 
   .work-plan__number {
     width: 52px;
+  }
+
+  /* Work-step drawings under their step: no rule, indented to the step text (52px AG column). */
+  .work-plan__graphics {
+    padding: 2px 0 20px 52px;
   }
 
   .work-plan__duration {
@@ -399,6 +433,15 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
     .work-plan__text {
       padding: 12px 0 0;
       font-size: var(--fs-body);
+    }
+
+    .work-plan__graphics-row,
+    .work-plan__graphics {
+      display: block;
+    }
+
+    .work-plan__graphics {
+      padding: 4px 0 16px;
     }
 
     .work-plan__row > .work-plan__duration {

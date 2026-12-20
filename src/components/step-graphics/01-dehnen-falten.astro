@@ -61,7 +61,24 @@ const FRAMES: FrameDrawing[] = [
   },
 ];
 
+interface Props {
+  /**
+   * Set where the drawing stands more than once on a page (the work plan
+   * renders every plan): makes the ids of its clip paths unique.
+   */
+  instance?: string;
+  /**
+   * The pulls of one round as the step text names them ("4" from "pro Runde
+   * 4 Züge"). `false` where the step names no number: the note then says
+   * the quarter turn only. Default "4" (check page).
+   */
+  pulls?: '4' | false;
+}
+
+const { instance = '', pulls = '4' } = Astro.props;
 const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
+/** Id of a clip path of one frame, unique per instance. */
+const clipId = (part: string, frameNumber: number) => `sg01-${part}-${frameNumber}${instance}`;
 ---
 
 <figure class="step-graphic-01" data-step-graphic="01">
@@ -77,16 +94,16 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
           focusable="false"
         >
           <defs>
-            <clipPath id={`sg01-inside-${frame.number}`}>
+            <clipPath id={clipId('inside', frame.number)}>
               <path d={BOWL_INSIDE} />
             </clipPath>
-            <clipPath id={`sg01-frame-${frame.number}`}>
+            <clipPath id={clipId('frame', frame.number)}>
               <rect x={FRAME.left} y="0" width={FRAME.width} height={FRAME.height} />
             </clipPath>
           </defs>
           <path class="drawing__thin" d={BOWL_BASE_LINE} />
           <g transform={`translate(0 ${BOWL_DROP})`}>
-            <g clip-path={`url(#sg01-inside-${frame.number})`}>
+            <g clip-path={`url(#${clipId('inside', frame.number)})`}>
               <path class="drawing__dots drawing__thin" stroke-linejoin="round" d={frame.dough} />
               {frame.lap && <path class="drawing__thin" stroke-linecap="round" d={frame.lap} />}
             </g>
@@ -98,7 +115,7 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
               </>
             )}
           </g>
-          <g clip-path={`url(#sg01-frame-${frame.number})`}>
+          <g clip-path={`url(#${clipId('frame', frame.number)})`}>
             {/* Mirrored: the thumb lies over the dough, away from the wall. */}
             <g
               transform={`translate(${frame.hand.x} ${frame.hand.y + BOWL_DROP}) rotate(${frame.hand.turn}) scale(-1 1)`}
@@ -116,13 +133,13 @@ const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
     ))}
   </ol>
   <p class="drawing-note step-graphic-01__note">
-    schüssel ¼ drehen, insgesamt 4×, beschriftungen
+    schüssel ¼ drehen,{pulls && ` insgesamt ${pulls}×,`} beschriftungen
     <DraftTag />
   </p>
   <figcaption class="visually-hidden">
     Dehnen und Falten in drei Bildern, die Schüssel im Schnitt: Den Teig am Rand greifen, hochziehen
-    und über den restlichen Teig legen. Danach die Schüssel um ein Viertel drehen, insgesamt
-    viermal.
+    und über den restlichen Teig legen. Danach die Schüssel um ein Viertel drehen
+    {pulls && ', insgesamt viermal'}.
   </figcaption>
 </figure>
 

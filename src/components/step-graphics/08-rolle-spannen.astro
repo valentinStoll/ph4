@@ -28,6 +28,18 @@ import DraftTag from '../DraftTag.astro';
 import { arrowAlong, cutBy, pathOf, smooth, type Point } from './03-einrollen.geometry';
 import { HAND, HAND_DETAIL } from './shared-hand';
 
+interface Props {
+  /**
+   * Set where the drawing stands more than once on a page (the work plan
+   * renders every plan): makes the ids of its definitions unique.
+   */
+  instance?: string;
+}
+
+const { instance = '' } = Astro.props;
+/** Id of the clip path that cuts the hands at the frame. */
+const clipId = `sg08-frame${instance}`;
+
 /** The frame of drawing 03: it shows y 12 to 152; number and word are a caption under it. */
 const FRAME = { top: 12, width: 164, height: 140 };
 const FRAME_RECT = `M0 ${FRAME.top}H${FRAME.width}V${FRAME.top + FRAME.height}H0Z`;
@@ -232,7 +244,7 @@ const frames = [
 <figure class="step-graphic-08" data-step-graphic="08">
   <svg class="step-graphic-08__clips" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
-      <clipPath id="sg08-frame">
+      <clipPath id={clipId}>
         <path d={FRAME_RECT}></path>
       </clipPath>
     </defs>
@@ -248,7 +260,7 @@ const frames = [
           {frame.hidden && <path class="drawing__hidden" d={frame.hidden} />}
           {frame.arrows && <path class="step-graphic-08__arrow" d={frame.arrows} />}
           {frame.hands && (
-            <g clip-path="url(#sg08-frame)">
+            <g clip-path={`url(#${clipId})`}>
               {frame.hands.map((transform) => (
                 <g transform={transform}>
                   <path class="step-graphic-08__hand" stroke-linejoin="round" d={HAND} />

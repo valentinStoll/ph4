@@ -1,0 +1,65 @@
+---
+/**
+ * Work-step drawings at the work plan (Valentin, 2026-12-20: "Die
+ * Arbeitsschritt-Grafiken jetzt an den passenden Stellen einbauen"): the
+ * sequences of frames of src/components/step-graphics/ under the text of
+ * their step. Which step gets which drawing: src/lib/stepDrawings.ts
+ * (`stepGraphicsOf`, checked against the step text by the build).
+ *
+ * Unlike the small drawings of StepDrawings.astro (phase column on a laptop)
+ * these are rows of frames 164px wide, so they stand under their step at
+ * every width and wrap there (WorkPlan gives them a row of their own): three
+ * frames side by side at 1512, two at 1280 and at 390, as on /test/grafiken.
+ *
+ * Static, no script; every plan renders its own (`instance` keeps the ids of
+ * the clip paths and rasters apart). The drawings bring their own text
+ * alternative (a visually hidden figcaption; their SVGs are aria-hidden),
+ * as on the check page. Their words are drafts and say so ("entwurf").
+ */
+import type { RecipePlan } from '../lib/recipes';
+import { stepGraphicsOf } from '../lib/stepDrawings';
+import StretchFold from './step-graphics/01-dehnen-falten.astro';
+import RollUp from './step-graphics/03-einrollen.astro';
+import BasketToPot from './step-graphics/05-gaerkorb-topf.astro';
+import Bake from './step-graphics/06-backen.astro';
+import BenchTension from './step-graphics/08-rolle-spannen.astro';
+
+interface Props {
+  recipeCode: string;
+  plan: RecipePlan;
+  /** AG number of the step ("060"). */
+  number: string;
+}
+
+const { recipeCode, plan, number } = Astro.props;
+const graphics = stepGraphicsOf(recipeCode, plan)[number] ?? [];
+const instance = `-${plan.id}-${number}`;
+---
+
+{graphics.length > 0 && (
+  <div class="step-graphics" data-step-graphics data-step={number}>
+    {graphics.map((graphic) => (
+      <div class="step-graphics__item" data-graphic={graphic.kind}>
+        {graphic.kind === 'stretch-fold' && (
+          <StretchFold instance={instance} pulls={graphic.pulls ?? false} />
+        )}
+        {graphic.kind === 'roll-up' && <RollUp />}
+        {graphic.kind === 'bench-tension' && <BenchTension instance={instance} />}
+        {graphic.kind === 'basket-to-pot' && <BasketToPot instance={instance} />}
+        {graphic.kind === 'bake' && <Bake recipe={recipeCode} plan={plan.id} instance={instance} />}
+      </div>
+    ))}
+  </div>
+)}
+
+<style>
+  .step-graphics__item + .step-graphics__item {
+    margin-top: 28px;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .step-graphics__item + .step-graphics__item {
+      margin-top: 24px;
+    }
+  }
+</style>

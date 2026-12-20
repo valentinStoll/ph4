@@ -146,3 +146,116 @@ export function stepDrawingsOf(
 export function goalPercents(goal: string): number[] {
   return (goal.match(/\d+/g) ?? []).map(Number);
 }
+
+/**
+ * Work-step drawings (src/components/step-graphics/, built in 2026-12-20,
+ * StepGraphics.astro): the sequences of frames that show a move of the hands.
+ * They stand under the text of their step, at every width.
+ *
+ * - stretch-fold (01): at the step that says "Dehnen und Falten". `pulls` is
+ *   the number the drawing may name ("insgesamt 4×"): only where the step
+ *   says "pro Runde 4 Züge".
+ * - roll-up (03) and bench-tension (08, shown as 03b): at the shaping step
+ *   that says "falten, aufrollen" and "auf der unbemehlten Fläche zu dir
+ *   ziehen, bis die Oberfläche straff ist".
+ * - basket-to-pot (05) and bake (06): at the step that turns the loaf out,
+ *   cuts it and bakes it in the pot with and without the lid. 06 reads its
+ *   times from that step itself and stops the build if they are not there.
+ *
+ * Not placed, because no step says it: 02 "Coil Fold" and 04 "Vernähen";
+ * the Saatenbrot ("Dann straff formen") names neither rolling up nor the
+ * pull on the bench, so its shaping step has no drawing. 07 "Starter
+ * füttern" stands on the starter page.
+ */
+export type StepGraphic =
+  | { kind: 'stretch-fold'; pulls?: '4' }
+  | { kind: 'roll-up' }
+  | { kind: 'bench-tension' }
+  | { kind: 'basket-to-pot' }
+  | { kind: 'bake' };
+
+/** What the step text must say, word for word, for a work-step drawing to stand at it. */
+function saidByGraphic(graphic: StepGraphic): string[] {
+  switch (graphic.kind) {
+    case 'stretch-fold':
+      return ['Dehnen und Falten', ...(graphic.pulls ? [`pro Runde ${graphic.pulls} Züge`] : [])];
+    case 'roll-up':
+      return ['falten, aufrollen'];
+    case 'bench-tension':
+      return ['auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist'];
+    case 'basket-to-pot':
+      return ['stürzen', 'einschneiden', 'mit Deckel'];
+    case 'bake':
+      return ['min mit Deckel bei', 'min ohne Deckel bei'];
+  }
+}
+
+/** One round of four pulls, as the loaf recipes say it ("pro Runde 4 Züge"). */
+const STRETCH_FOLD_4: StepGraphic = { kind: 'stretch-fold', pulls: '4' };
+/** The step names the rounds only, not the pulls of a round. */
+const STRETCH_FOLD: StepGraphic = { kind: 'stretch-fold' };
+
+/** Recipe code → plan id → step number → work-step drawings (in the order shown). */
+const STEP_GRAPHICS: Record<string, Record<string, Record<string, StepGraphic[]>>> = {
+  'BR-01': {
+    nacht: { '060': [STRETCH_FOLD_4] },
+    tag: { '050': [STRETCH_FOLD_4] },
+  },
+  'BR-02': {
+    nacht: { '060': [STRETCH_FOLD_4] },
+    tag: { '050': [STRETCH_FOLD_4] },
+  },
+  'BR-03': {
+    nacht: { '060': [STRETCH_FOLD_4] },
+    tag: { '050': [STRETCH_FOLD_4] },
+  },
+  'BR-04': {
+    nacht: { '070': [STRETCH_FOLD_4] },
+    tag: { '060': [STRETCH_FOLD_4] },
+  },
+  'BR-06': {
+    nacht: { '040': [STRETCH_FOLD] },
+    tag: { '030': [STRETCH_FOLD] },
+  },
+  'BR-07': {
+    nacht: { '060': [STRETCH_FOLD] },
+    tag: { '050': [STRETCH_FOLD] },
+  },
+  'BR-08': {
+    nacht: { '060': [STRETCH_FOLD] },
+    tag: { '050': [STRETCH_FOLD] },
+  },
+};
+
+/**
+ * Step number → work-step drawings for one plan of a recipe. Stops the build
+ * when an entry names a step that does not exist or something its text does
+ * not say (at any amount), or a bake drawing at a step that is not the bake.
+ */
+export function stepGraphicsOf(
+  recipeCode: string,
+  plan: RecipePlan,
+): Record<string, StepGraphic[]> {
+  const graphics = STEP_GRAPHICS[recipeCode]?.[plan.id] ?? {};
+  for (const [number, atStep] of Object.entries(graphics)) {
+    const step = plan.steps[Number(number) / 10 - 1];
+    for (const graphic of atStep) {
+      for (const factor of SCALE_FACTORS) {
+        const missing = step
+          ? saidByGraphic(graphic).find((said) => !plain(stepTextAt(step, factor)).includes(said))
+          : '';
+        if (!step || missing !== undefined) {
+          throw new Error(
+            `stepGraphics (src/lib/stepDrawings.ts): ${recipeCode}, plan "${plan.id}", step ${number} at ${factor}× does not say "${missing}"`,
+          );
+        }
+      }
+      if (graphic.kind === 'bake' && !step.bake) {
+        throw new Error(
+          `stepGraphics: ${recipeCode}, plan "${plan.id}", step ${number} is not the bake step`,
+        );
+      }
+    }
+  }
+  return graphics;
+}

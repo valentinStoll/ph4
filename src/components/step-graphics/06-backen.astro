@@ -30,10 +30,17 @@ interface Props {
   recipe?: string;
   /** Plan id of that recipe ("nacht", "tag"). Default: the recommended plan. */
   plan?: string;
+  /**
+   * Set where the drawing stands more than once on a page (the work plan
+   * renders every plan): makes the ids of its definitions unique.
+   */
+  instance?: string;
 }
 
 const DEFAULT_RECIPE = 'BR-01';
-const { recipe: recipeCode = DEFAULT_RECIPE, plan: planId } = Astro.props;
+const { recipe: recipeCode = DEFAULT_RECIPE, plan: planId, instance = '' } = Astro.props;
+/** Id of the dot raster of this drawing. */
+const dotsId = `ph4-step-06-dots${instance}`;
 const isDefault = Astro.props.recipe === undefined;
 
 const recipes = await getCollection('recipes');
@@ -94,11 +101,15 @@ const LOAF_RISEN = {
 };
 ---
 
-<figure class="step-graphic-06" data-step-graphic="06">
+<figure
+  class="step-graphic-06"
+  data-step-graphic="06"
+  style={`--step-graphic-06-dots: url(#${dotsId})`}
+>
   {/* The dot raster "Teig" at the scale of this drawing: 6px grid on screen, as on the page. */}
   <svg class="step-graphic-06__patterns" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
-      <pattern id="ph4-step-06-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <pattern id={dotsId} width="4" height="4" patternUnits="userSpaceOnUse">
         <circle cx="1" cy="1" r="0.5" fill="#111111"></circle>
         <circle cx="3" cy="3" r="0.5" fill="#111111"></circle>
       </pattern>
@@ -213,7 +224,7 @@ const LOAF_RISEN = {
   }
 
   .step-graphic-06__dough {
-    fill: url('#ph4-step-06-dots');
+    fill: var(--step-graphic-06-dots);
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {

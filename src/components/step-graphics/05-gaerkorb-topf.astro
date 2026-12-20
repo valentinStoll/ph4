@@ -24,6 +24,18 @@ import '../../styles/drawing.css';
 import DraftTag from '../DraftTag.astro';
 import { LOAF_IN_POT, POT, POT_SCALE } from './shared-pot';
 
+interface Props {
+  /**
+   * Set where the drawing stands more than once on a page (the work plan
+   * renders every plan): makes the ids of its definitions unique.
+   */
+  instance?: string;
+}
+
+const { instance = '' } = Astro.props;
+/** Id of the dot raster of this drawing. */
+const dotsId = `ph4-step-05-dots${instance}`;
+
 /**
  * Rendered px per unit of the drawing: the pot is 132px wide, the size of the
  * vessels in drawings 01, 02 and 07 (EquipmentFigure draws at 1.25).
@@ -163,11 +175,15 @@ const turn = {
 };
 ---
 
-<figure class="step-graphic-05" data-step-graphic="05">
+<figure
+  class="step-graphic-05"
+  data-step-graphic="05"
+  style={`--step-graphic-05-dots: url(#${dotsId})`}
+>
   {/* The dot raster "Teig" at the scale of this drawing: 6px grid on screen, as on the page. */}
   <svg class="step-graphic-05__patterns" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
-      <pattern id="ph4-step-05-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <pattern id={dotsId} width="4" height="4" patternUnits="userSpaceOnUse">
         <circle cx="1" cy="1" r="0.5" fill="#111111"></circle>
         <circle cx="3" cy="3" r="0.5" fill="#111111"></circle>
       </pattern>
@@ -365,7 +381,7 @@ const turn = {
   }
 
   .step-graphic-05__dough {
-    fill: url('#ph4-step-05-dots');
+    fill: var(--step-graphic-05-dots);
   }
 
   .step-graphic-05__arrowhead {
