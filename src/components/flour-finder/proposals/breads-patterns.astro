@@ -1,0 +1,49 @@
+---
+/**
+ * Rasters of the bread drawings (breads-drawing.astro): the dot raster "Teig"
+ * of the site in five densities, from the airiest crumb to the darkest crust.
+ * Render once per section, with the `prefix` the drawings are given.
+ */
+interface Props {
+  /** Prefix of the pattern ids, unique on the page. */
+  prefix: string;
+}
+
+const { prefix } = Astro.props;
+
+/** Offset rows of dots: grid in units of the drawing, radius of the dots. */
+const DOT_RASTERS = [
+  { name: 'airy', grid: 9, radius: 0.7 },
+  { name: 'soft', grid: 7.5, radius: 0.7 },
+  { name: 'dough', grid: 6, radius: 0.75 },
+  { name: 'dense', grid: 3.4, radius: 0.72 },
+];
+---
+
+<svg class="bread-patterns" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    {DOT_RASTERS.map(({ name, grid, radius }) => (
+      <pattern id={`${prefix}-${name}`} width={grid} height={grid} patternUnits="userSpaceOnUse">
+        <circle cx={grid / 4} cy={grid / 4} r={radius} fill="#111111" />
+        <circle cx={(grid * 3) / 4} cy={(grid * 3) / 4} r={radius} fill="#111111" />
+      </pattern>
+    ))}
+    {/* Wholemeal: a coarse grain, large and small dots mixed. */}
+    <pattern id={`${prefix}-coarse`} width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2.2" r="1.35" fill="#111111"></circle>
+      <circle cx="7.2" cy="6.8" r="1.35" fill="#111111"></circle>
+      <circle cx="6.6" cy="1.6" r="0.6" fill="#111111"></circle>
+      <circle cx="2.2" cy="7.2" r="0.6" fill="#111111"></circle>
+      <circle cx="4.6" cy="4.6" r="0.45" fill="#111111"></circle>
+    </pattern>
+  </defs>
+</svg>
+
+<style>
+  .bread-patterns {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+</style>
