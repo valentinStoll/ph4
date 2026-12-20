@@ -2044,3 +2044,83 @@ Alles in der eigenen Kopie (`$TMPDIR/mehl-y`), Stand HEAD `286ca30` plus diese �
 - Passen die drei Halbsätze, oder willst du sie selbst schreiben?
 - Der Halbsatz unter „Meine Mehle“ sagt fast dasselbe wie der erste Satz im aufgeklappten Teil („Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g.“). Soll einer der beiden anders lauten oder wegfallen?
 - Vorschaubild bei Focaccia und Ciabatta: Darf es unten über das Blatt hinausragen, oder soll es in der letzten Reihe über der Überschrift erscheinen?
+
+## 28. Arbeitsplan mit Kasten
+
+Stand 2026-12-20, Zweig `design/ideen`, nichts gepusht. Auftrag Punkt 2: Die Bildfolge steht in einem Kasten ganz rechts, statt Punkten gibt es Pfeile, nach einem Klick läuft die Folge von selbst weiter. An den Rezepttexten, Mengen, Zeiten, Temperaturen und an den Zeichnungen selbst ist nichts geändert.
+
+### Was sich geändert hat
+
+- **Kasten.** Jede Bildfolge steht in einem Kasten. Er ist gebaut wie das Equipment-Blatt: 2 px Rahmen in Tinte, Papierton als Grund, eckig. Innen 10 px Rand, am Handy 8 px.
+- **Ort am Laptop (1512).** Der Kasten steht ganz rechts im Arbeitsplan, bündig mit der rechten Kante der Tabelle, direkt unter der Dauer seines Schritts. Er ragt aus der Textspalte über die Dauerspalte. So bleiben alle Dauern in einer Spalte rechts oben in der Zeile lesbar, und der Text muss nur dem Rest des Kastens ausweichen.
+- **Der Text läuft wieder breiter.** Neben einem Kasten ist die Textspalte jetzt 359 px breit, vorher waren es 255 px. Schritte ohne Bild sind unverändert breit (471 px). Die volle Breite neben dem Kasten geht nicht: Die Tabelle ist 816 px breit, Phase, Nummer und Dauer brauchen ihren Platz. Die Alternative wäre der Kasten unter dem Text, dann wird der Plan deutlich länger.
+- **Ort bei 1280.** Dort ist die Tabelle zu schmal. Der Kasten steht unter dem Text, der Text hat die ganze Spalte.
+- **Ort am Handy.** Der Kasten steht unter dem Text und vor der Dauer, so breit wie die Textspalte. Die Pfeile stehen links und rechts vom Bild, die Position steht oben rechts neben dem Titel. So braucht der Kasten keine eigene Zeile für die Bedienung und ist die kompakteste Fassung.
+- **Handy quer (844 × 390).** Dort ist Platz neben dem Text. Der Kasten steht rechts neben dem Text in seiner Zelle, oben bündig mit der ersten Zeile, mit den Pfeilen links und rechts vom Bild.
+- **Pfeile statt Punkte.** Es gibt keine Punkte mehr, also auch nie zwei Reihen. Zwei Knöpfe „zurück“ und „weiter“ mit dem Pfeil der Zeichnungen (1 px Linie, gefüllte Spitze 7 × 5 px). Nach dem letzten Bild kommt das erste.
+- **Position.** „2 / 8“ in Mono 10 px zählt über alle Bilder des Schritts. Der Titel über dem Bild sagt weiter, welcher Handgriff es ist.
+- **Fuß des Kastens am Laptop.** Drei Felder mit dünnen Linien, wie ein Schriftfeld: Pfeil, Position, Pfeil. 28 px hoch. Beim Überfahren wird das Feld schwarz.
+- **Größe am Handy.** Jeder Pfeil ist 44 px breit und so hoch wie das Bild (mindestens 44 px).
+- **Takt.** Weiter 1,5 s mit weicher Überblendung. Nach einem Klick bleibt das Bild **5 s** stehen, dann läuft die Folge von selbst weiter. Weil alle Folgen im selben Takt wechseln, sind es 5 bis 6,5 s.
+- **Pause.** Wie bisher pausiert die Folge, solange die Maus über dem Kasten ist oder ein Pfeil den Tastaturfokus hat. Eine Ausnahme: Nach einem Klick läuft sie nach den 5 s weiter, auch wenn die Maus noch auf dem Pfeil liegt. Sonst würde am Laptop nach einem Klick nie etwas weiterlaufen. Sie pausiert wieder, sobald die Maus den Kasten verlässt und zurückkommt.
+- **Tastatur.** Beide Pfeile sind Tab-Stopps. Pfeiltasten blättern, Pos1 und Ende springen. Fokus mit den Sucher-Ecken, im Feld.
+- **Screenreader.** Die Knöpfe heißen „Vorheriges Bild“ und „Nächstes Bild“, die Gruppe „Bilder zu Schritt 060“. Nach einem Schritt von Hand wird „Bild 2 von 8: Dehnen“ angesagt. Beim Lauf von selbst wird nichts angesagt.
+- **Weniger Bewegung gewünscht:** kein Lauf, keine Überblendung, die Pfeile gehen.
+- **Nichts springt.** Der Kasten ist so hoch wie das höchste Bild des Schritts. Das Feld der Position ist so breit wie sein längster Stand („13 / 13“), damit die Pfeile nie wandern. Ein Test misst das.
+- **Eine Breite pro Plan.** Ein Kasten ist 188 px breit (Bild 164 px). Hat ein Plan eine breitere Zeichnung, sind alle Kästen dieses Plans so breit: Toast 215 px (Form mit Maß), Focaccia 201 px (Delle im Schnitt).
+- **Bildgröße.** Unverändert, so groß wie gezeichnet. Kleiner hätte die Linien und den Maßstab verändert.
+- **Kürzere Titel.** „Einrollen“ und „Spannen“ über den Bildern. Die Prüfseite `/test/grafiken` behält die langen Namen als Namen der Zeichnungen.
+- **Starter-Seite.** Grafik 07 ist jetzt dieselbe Bildfolge im Kasten mit Pfeilen, unter „So füttere ich ihn“. Das Glas in der Objektkarte ist eine eigene Kopie von Bild 4 und sieht aus wie vorher. Ein Test prüft Bild, Ausschnitt und Größe.
+- **Ohne Skript und im Druck:** alle Bilder stehen in Reihen im Kasten, ohne Pfeile. Der Kasten steht dann unter dem Text.
+- **Unverändert:** Reihenfolge am Backschritt, Toastform am Backschritt, Temperatur mit 34 px, Grafiken 03 und 03b.
+
+### Länge des Arbeitsplans
+
+Höhe der Tabelle des gezeigten Plans, im Browser gemessen. „Vorher“ ist der Stand nach den Rezeptänderungen aus Abschnitt 26.
+
+| Brot | 1512 vorher | 1512 nachher | 390 vorher | 390 nachher |
+| --- | --- | --- | --- | --- |
+| Weizenbrot, Über Nacht | 1851 px | 1826 px | 2942 px | 2870 px |
+| Toast, An einem Tag | 1622 px | 1773 px | 2588 px | 2675 px |
+| Ciabatta, An einem Tag | 1570 px | 1500 px | 2332 px | 2308 px |
+
+Der Toast ist länger geworden. Er hat fünf Schritte mit kurzem Text und Bild. Dort bestimmt der Kasten die Zeilenhöhe, und der Kasten beginnt jetzt unter der Dauer und hat einen Rahmen.
+
+### Geänderte sichtbare Texte
+
+Neue Wörter sind Entwürfe (`TODO(valentin)`).
+
+| Wo | Alt | Neu |
+| --- | --- | --- |
+| über den Bildern von 03 im Arbeitsplan | „Einrollen beim Formen“ | „Einrollen“ |
+| über den Bildern von 03b im Arbeitsplan | „Auf der Arbeitsfläche spannen“ | „Spannen“ |
+| unter dem Bild | Punkte, ein Punkt pro Bild | zwei Pfeile und die Position, zum Beispiel „1 / 8“ |
+| Starter-Seite, über Grafik 07 | (nichts) | „Starter füttern“ und „1 / 4“ |
+| Knöpfe, für Screenreader | „Dehnen, Bild 1 von 3“ … (ein Name pro Punkt) | „Vorheriges Bild“, „Nächstes Bild“ |
+| Ansage nach einem Klick, für Screenreader | (nichts) | „Bild 2 von 8: Dehnen“ (Zahl und Titel je nach Bild) |
+| Starter-Seite, Gruppe für Screenreader | (nichts) | „Bilder zu „Starter füttern““ |
+| Prüfseite, „Bilder am Schritt“ | (nichts) | „Starter · Starter füttern“ |
+
+### Annahmen
+
+- Ort des Kastens unter der Dauer statt links oder rechts von ihr. Stünde die Dauer links vom Kasten, spränge sie in Zeilen mit Bild nach links.
+- 5 s Wartezeit nach einem Klick.
+- Der Klick hebt die Maus-Pause auf (siehe oben).
+- Position zählt über alle Bilder des Schritts („1 / 13“ beim Formen der Laibe), nicht pro Zeichnung.
+- Am Handy stehen einzelne Bilder (ohne Pfeile) in der Mitte des Kastens, damit sie so stehen wie die Bilder mit Pfeilen.
+- `docs/SPEC.md`, Abschnitt „Pictures at a work-plan step“, ist an den Kasten und die Pfeile angepasst.
+
+### Screenshots
+
+Alle in `.shots/arbeitsplan-z/`, in `vorher/` und `nachher/`, darin `1512/` und `390/`:
+
+- `br-01-arbeitsplan.png` (Über Nacht), `br-05-arbeitsplan.png`, `br-07-arbeitsplan.png`: der ganze Arbeitsplan.
+- `starter.png`: die Starter-Seite.
+- `br-01-schritt-060-bild-1.png` und `br-01-schritt-060-bild-5.png`: ein Schritt mit seinem Kasten in zwei Zuständen.
+- Nur in `nachher/`: `1512/br-01-schritt-060-fokus-und-hover.png` (Maus auf dem linken Pfeil, Tastaturfokus auf dem rechten), `br-01-schritt-060-bei-1280.png` und `br-01-schritt-060-handy-quer-844.png`.
+
+### Fragen an dich
+
+- Passt der Kasten unter der Dauer, oder soll er lieber unter dem Text stehen (Text in voller Breite, Plan länger)?
+- Passen 5 s Wartezeit nach einem Klick?
+- Soll über Grafik 07 auf der Starter-Seite „Starter füttern“ stehen, oder reicht die Überschrift „So füttere ich ihn“?
