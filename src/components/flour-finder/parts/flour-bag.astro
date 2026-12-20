@@ -1,0 +1,259 @@
+---
+/**
+ * One flour bag on the shelf of "Was kann ich mit meinem Mehl backen?":
+ * Valentin's choice of 2026-12-20, "die Tüte von Vorschlag B, aber das, was
+ * auf der Tüte ist, von Vorschlag C, auch mit dem Mehlhaufen davor"
+ * (proposals/bags.astro, geometry in proposals/bags-geometry.ts).
+ *
+ *   the bag     the gable bag of B: the front narrows to a crimped seam
+ *   on the bag  the stamp of C: the kernel seen from its ventral side,
+ *               hatched by how much of it is milled (nothing: light flour,
+ *               the lower half: type 1050, all: wholegrain); wheat plump,
+ *               spelt in its husk, rye slim; below it the label
+ *   in front    the heap of C: the flour itself as a seeded scatter, its
+ *               rim rougher the coarser the flour
+ *
+ * The bag is a checkbox, as in version 01: chosen, it steps forward over the
+ * edge of the shelf, its outline and label get the weight of a visible edge
+ * and the label fills with ink (shape and weight, not colour alone). CSS
+ * only, transform and paint only (CLS 0), no motion with
+ * prefers-reduced-motion. The host enables the checkbox once its script
+ * runs; without JavaScript the bag is a plain drawing.
+ */
+import '../../../styles/drawing.css';
+import type { PantryFlourId } from '../../../lib/flourMixes';
+import { FLOUR_EXTRACTION, FLOUR_GRAIN, flourHeap, stampKernel } from '../proposals/bags-geometry';
+
+interface Props {
+  flour: { id: PantryFlourId; label: string };
+  /** Name of the checkbox group. */
+  name: string;
+  checked?: boolean;
+}
+
+const { flour, name, checked = false } = Astro.props;
+
+/** The drawing: 132 wide as every bag of the finder; the bag stands on y = 194. */
+const WIDTH = 132;
+const HEIGHT = 196;
+const GROUND = 194;
+/** The label field: x, y, width, height. */
+const FIELD = { x: 20, y: 102, width: 92, height: 34 };
+/** The stamp: its circle, and the scale of the kernel in it. */
+const STAMP = { cx: 66, cy: 68, r: 24, scale: 1.25 };
+/** The heap: from the middle of the bag to a little beyond its right edge. */
+const HEAP = { from: 48, to: 131, height: 27 };
+
+const SEAM =
+  'M18 14H114' + Array.from({ length: 15 }, (_, tick) => `M${24 + tick * 6} 6V14`).join('');
+
+const extraction = FLOUR_EXTRACTION[flour.id];
+const stamp = stampKernel(FLOUR_GRAIN[flour.id]);
+// The heap stands on the ground line of the bag, just above the bag's own bottom edge.
+const heap = flourHeap(flour.id, HEAP.from, HEAP.to, GROUND - 1, HEAP.height);
+
+/** Where a flour name may break on the narrow label: after a slash, before "vollkorn". */
+const labelLines = (label: string) =>
+  label.replaceAll('/', '/​').replace(/(?<=[a-zäöü])vollkorn$/, '­vollkorn');
+
+const percent = (value: number, of: number) => `${Math.round((value / of) * 10000) / 100}%`;
+---
+
+<label
+  class="bag"
+  style={[
+    `--field-left: ${percent(FIELD.x, WIDTH)}`,
+    `--field-top: ${percent(FIELD.y, HEIGHT)}`,
+    `--field-width: ${percent(FIELD.width, WIDTH)}`,
+    `--field-height: ${percent(FIELD.height, HEIGHT)}`,
+  ].join(';')}
+>
+  <input
+    type="checkbox"
+    class="bag__check visually-hidden"
+    name={name}
+    value={flour.id}
+    data-label={flour.label}
+    data-bag
+    checked={checked}
+    disabled
+  />
+  <svg
+    class="drawing bag__drawing"
+    viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+    aria-hidden="true"
+    focusable="false"
+  >
+    {/* Gable bag: the front narrows to a crimped seam. */}
+    <path
+      class="bag__paper bag__edge"
+      d={`M6 ${GROUND}V36L18 14V6H114V14L126 36V${GROUND}Z`}
+    ></path>
+    <path class="drawing__thin" d={SEAM}></path>
+    {/* The stamp: the kernel, hatched by how much of it is milled. */}
+    <circle class="drawing__thin" cx={STAMP.cx} cy={STAMP.cy} r={STAMP.r}></circle>
+    <g transform={`translate(${STAMP.cx} ${STAMP.cy}) scale(${STAMP.scale})`}>
+      {extraction > 0 && (
+        <path class="drawing__thin" d={extraction === 1 ? stamp.hatchFull : stamp.hatchHalf} />
+      )}
+      <path class="drawing__thin" d={stamp.outline}></path>
+      <path class="drawing__thin" d={stamp.crease}></path>
+      <path class="drawing__thin" d={stamp.detail}></path>
+    </g>
+    <rect
+      class="bag__field bag__edge"
+      x={FIELD.x}
+      y={FIELD.y}
+      width={FIELD.width}
+      height={FIELD.height}
+    ></rect>
+    {/* The heap in front of the bag: paper over the bag's edge, then the flour. */}
+    <path class="bag__paper" d={heap.outline} stroke="none"></path>
+    <path class="drawing__thin" d={heap.contour}></path>
+    <path
+      class="bag__dots"
+      style={`stroke-width: ${heap.marks.fineWidth}px`}
+      d={heap.marks.fine}
+    ></path>
+    {heap.marks.coarse && (
+      <path
+        class="bag__dots"
+        style={`stroke-width: ${heap.marks.coarseWidth}px`}
+        d={heap.marks.coarse}
+      />
+    )}
+    {heap.marks.flakes && <path class="bag__ink" d={heap.marks.flakes} />}
+  </svg>
+  <span class="bag__name">{labelLines(flour.label)}</span>
+</label>
+
+<style>
+  .bag {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 132px;
+    transition: transform var(--dur-half) var(--ease);
+  }
+
+  .bag:has(.bag__check:enabled) {
+    cursor: pointer;
+  }
+
+  .bag__drawing {
+    width: 100%;
+    height: auto;
+  }
+
+  /* The bag is paper: it covers the shelf line when it stands in front of it. */
+  .bag__paper {
+    fill: var(--sheet);
+  }
+
+  .bag__field {
+    fill: var(--sheet);
+    transition: fill var(--dur-fast) var(--ease);
+  }
+
+  /* At the back a bag is drawn in the thin line; chosen, in the line of a visible edge. */
+  .bag__edge {
+    stroke-width: 1px;
+  }
+
+  /* Bran flakes in the flour. */
+  .bag__ink {
+    fill: var(--ink);
+    stroke: none;
+  }
+
+  /* Flour particles: zero-length strokes with a round cap; they grow with the drawing. */
+  .bag__drawing .bag__dots {
+    stroke-linecap: round;
+    vector-effect: none;
+  }
+
+  /* The flour name on the label field. */
+  .bag__name {
+    position: absolute;
+    left: var(--field-left);
+    top: var(--field-top);
+    width: var(--field-width);
+    height: var(--field-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.35;
+    text-align: center;
+    hyphens: manual;
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  /* Chosen: forward over the edge of the shelf, edge lines, label in ink. */
+  .bag:has(.bag__check:checked:enabled) {
+    transform: translateY(var(--bag-forward, 12px));
+  }
+
+  .bag:has(.bag__check:checked:enabled) .bag__edge {
+    stroke-width: 2px;
+  }
+
+  .bag:has(.bag__check:checked:enabled) .bag__field {
+    fill: var(--ink);
+  }
+
+  .bag:has(.bag__check:checked:enabled) .bag__name {
+    color: var(--sheet);
+  }
+
+  @media (hover: hover) {
+    .bag:has(.bag__check:enabled):not(:has(.bag__check:checked)):hover {
+      transform: translateY(4px);
+    }
+  }
+
+  /* Keyboard focus: the viewfinder corners of the site (src/styles/focus.css), around the bag. */
+  .bag:has(.bag__check:focus-visible)::after {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--vf-offset));
+    pointer-events: none;
+    background:
+      linear-gradient(var(--vf-color), var(--vf-color)) left top / var(--vf-size) var(--vf-stroke),
+      linear-gradient(var(--vf-color), var(--vf-color)) left top / var(--vf-stroke) var(--vf-size),
+      linear-gradient(var(--vf-color), var(--vf-color)) right top / var(--vf-size) var(--vf-stroke),
+      linear-gradient(var(--vf-color), var(--vf-color)) right top / var(--vf-stroke) var(--vf-size),
+      linear-gradient(var(--vf-color), var(--vf-color)) left bottom / var(--vf-size)
+        var(--vf-stroke),
+      linear-gradient(var(--vf-color), var(--vf-color)) left bottom / var(--vf-stroke)
+        var(--vf-size),
+      linear-gradient(var(--vf-color), var(--vf-color)) right bottom / var(--vf-size)
+        var(--vf-stroke),
+      linear-gradient(var(--vf-color), var(--vf-color)) right bottom / var(--vf-stroke)
+        var(--vf-size);
+    background-repeat: no-repeat;
+  }
+
+  @media (max-width: 1099px) {
+    .bag__name {
+      font-size: 10px;
+    }
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .bag__name {
+      font-size: 9px;
+      padding: 0 1px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bag,
+    .bag__field,
+    .bag__name {
+      transition: none;
+    }
+  }
+</style>
