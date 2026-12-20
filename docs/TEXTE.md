@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-20. Gesamt: **1483 Texte**, davon **419 fertig**, **1051 Entwurf**, **13 TODO(valentin)**.
+Stand: 2026-12-20. Gesamt: **1483 Texte**, davon **420 fertig**, **1050 Entwurf**, **13 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -107,7 +107,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-223 Texte: 124 fertig, 99 Entwurf, 0 TODO(valentin).
+223 Texte: 125 fertig, 98 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -151,7 +151,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezepte · Zeile BR-05 (Code / Name) · br-05-sauerteig-toast.md › code, title | BR-05 / Sauerteig-Toast | fertig |
 | Rezepte · Zeile BR-06 (Code / Name) · br-06-focaccia.md › code, title | BR-06 / Focaccia | fertig |
 | Rezepte · Zeile BR-07 (Code / Name) · br-07-ciabatta.md › code, title | BR-07 / Ciabatta | fertig |
-| Mehl-Übersicht · Überschrift (ausklappbar) · FlourOverview.astro | Welches Mehl ergibt welches Brot? | fertig |
+| Mehl-Übersicht · Überschrift (ausklappbar) · FlourOverview.astro | Anderes Mehl, anderes Brot | fertig |
 | Mehl-Übersicht · Karte BR-01 · Überschrift · br-01-weizenbrot.md › title | WEIZENBROT | fertig |
 | Mehl-Übersicht · BR-01 „Pain de Campagne“ · Mehl · br-01-weizenbrot.md › variants[0].flours | T65 + T55 | fertig |
 | Mehl-Übersicht · BR-01 „Pain de Campagne“ · Beschreibung · br-01-weizenbrot.md › variants[0].taste | Krachende Kruste, offene Krume und eine feine Säure. | fertig |
@@ -185,7 +185,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Mehl-Übersicht · Foto-Overlay, Foto (vorgelesen) · crumbOverlay.ts | Anschnitt von ‹brot› | fertig |
 | Mehl-Übersicht · Foto-Overlay, X (vorgelesen) · FlourOverview.astro | Schließen | fertig |
 | Mehl-Übersicht · Foto-Overlay ohne Foto · PhotoPlaceholder.astro | foto folgt | fertig |
-| Mehl-Vorrat · Überschrift (ausklappbar, Arbeitstitel) · FlourFinder.astro | Was kann ich mit meinem Mehl backen? | Entwurf |
+| Mehl-Vorrat · Überschrift (ausklappbar) · FlourFinder.astro | Was kann ich heute backen? | fertig |
 | Mehl-Vorrat · Über den Tüten · FlourFinder.astro | ich habe zu hause | Entwurf |
 | Mehl-Vorrat · Tüten, Etiketten · flourMixes.ts | T55/T65/550 S-Fit / 1050 / Weizenvollkorn / Dinkelvollkorn / Roggenvollkorn | fertig |
 | Mehl-Vorrat · Zählzeile (vorgelesen) · FlourFinder.astro | kann ich backen: ‹n› von ‹alle› | Entwurf |

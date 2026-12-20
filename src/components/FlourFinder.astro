@@ -1,6 +1,6 @@
 ---
 /**
- * Home section "Was kann ich mit meinem Mehl backen?" in the sheet "Alles
+ * Home section "Was kann ich heute backen?" in the sheet "Alles
  * zum Mehl": "I have flour at home or want to buy some: what can I bake with
  * it?" Version 05 "Tüten neu" of the check page, built in on Valentin's word
  * of 2026-12-20 ("Fassung 05 passt (Grauton und Toast-Ecken so lassen). Bitte
@@ -29,8 +29,8 @@
  * bags are a plain drawing (their checkboxes are disabled and mark nothing).
  * Motion is colour, opacity and transform only; nothing changes size (CLS 0).
  *
- * TODO(valentin): drafts are the working title, its half sentence, the legend "ich habe zu
- * hause" and the hidden texts for screen readers ("fehlt: …", "kann ich
+ * The title is Valentin's (2026-12-20). TODO(valentin): drafts are its half
+ * sentence, the legend "ich habe zu hause" and the hidden texts for screen readers ("fehlt: …", "kann ich
  * backen: … von …"); further drafts are listed in BreadList.astro.
  */
 import HomeFoldSection from './HomeFoldSection.astro';
@@ -53,7 +53,7 @@ const PRESELECTED_FLOUR: PantryFlourId = 'hell';
 
 <HomeFoldSection
   id={SECTION_ID}
-  title="Was kann ich mit meinem Mehl backen?"
+  title="Was kann ich heute backen?"
   sub="auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen"
   section="flour-pantry"
   draft

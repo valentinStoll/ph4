@@ -189,7 +189,7 @@ test.describe('4. flour overview on home', () => {
       .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.homeSection));
     expect(sections.indexOf('flour-overview')).toBe(sections.indexOf('flours') + 1);
     const overview = page.locator('#mehl-uebersicht');
-    await expect(overview.locator('h2')).toHaveText('Welches Mehl ergibt welches Brot?');
+    await expect(overview.locator('h2')).toHaveText('Anderes Mehl, anderes Brot');
     await expect(overview.locator('[data-overview-card]')).toHaveCount(4);
     await expect(overview.locator('[data-overview-row]')).toHaveCount(12);
     await overview.locator('summary').click();
@@ -815,7 +815,7 @@ test.describe('22. flours as own section', () => {
       .locator('[data-home-section]')
       .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.homeSection));
     // Round 7, block 41: Mehle, then the overview, then the FAQ. Einbau part 2:
-    // "Was kann ich mit meinem Mehl backen?" stands between overview and FAQ.
+    // "Was kann ich heute backen?" stands between overview and FAQ.
     expect(sections.indexOf('flours')).toBe(sections.indexOf('lessons') - 3);
     expect(sections.indexOf('flour-overview')).toBe(sections.indexOf('lessons') - 2);
     expect(sections.indexOf('flour-pantry')).toBe(sections.indexOf('lessons') - 1);
@@ -894,7 +894,7 @@ test.describe('34. flour overview and flours as folding sections', () => {
   test('both sections fold like the FAQ, overview without "basis"', async ({ page }) => {
     await open(page, '');
     for (const [section, title] of [
-      ['flour-overview', 'Welches Mehl ergibt welches Brot?'],
+      ['flour-overview', 'Anderes Mehl, anderes Brot'],
       ['flours', 'Meine Mehle'],
     ]) {
       const root = page.locator(`[data-home-section="${section}"]`);

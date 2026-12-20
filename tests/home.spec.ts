@@ -233,7 +233,7 @@ test('no horizontal overflow', async ({ page }) => {
   expect(overflow).toBe(0);
 });
 
-// "Was kann ich mit meinem Mehl backen?": version 05 of the check page, built
+// "Was kann ich heute backen?": version 05 of the check page, built
 // in on Valentin's word of 2026-12-20 (FlourFinder.astro, replaces the flour
 // bars of FlourPantry). Its own fold under the overview, section #mehl-vorrat.
 test.describe('what can I bake with my flour', () => {
@@ -276,9 +276,7 @@ test.describe('what can I bake with my flour', () => {
     page,
   }) => {
     const errors = await openSection(page);
-    await expect(page.locator(`${SECTION} summary h2`)).toHaveText(
-      'Was kann ich mit meinem Mehl backen?',
-    );
+    await expect(page.locator(`${SECTION} summary h2`)).toHaveText('Was kann ich heute backen?');
     await expect(page.locator(`${SECTION} summary .draft-tag`)).toHaveText('entwurf');
     // The flour bars of FlourPantry are gone.
     await expect(page.locator('[data-flour-pantry], [data-pantry-row]')).toHaveCount(0);
@@ -696,12 +694,12 @@ test.describe('"Alles zum Mehl": headings and half sentences', () => {
     ['#mehle', 'Meine Mehle', 'die Mehle, die ich gerade benutze, mit Mühle und Eiweiß'],
     [
       '#mehl-uebersicht',
-      'Welches Mehl ergibt welches Brot?',
+      'Anderes Mehl, anderes Brot',
       'jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt',
     ],
     [
       '#mehl-vorrat',
-      'Was kann ich mit meinem Mehl backen?',
+      'Was kann ich heute backen?',
       'auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen',
     ],
   ] as const;

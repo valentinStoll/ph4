@@ -15,7 +15,7 @@ async function open(page: Page, path: string) {
 
 // 60: replaced by round 10, block 64 (tests/round10.spec.ts).
 
-test.describe('61. fonts in "Mehle" and "Welches Mehl ergibt welches Brot?"', () => {
+test.describe('61. fonts in "Mehle" and "Anderes Mehl, anderes Brot"', () => {
   test('only the site families, the right one per role, no system fallback', async ({ page }) => {
     await open(page, '');
     for (const id of ['#mehl-uebersicht', '[data-home-section="flours"]']) {

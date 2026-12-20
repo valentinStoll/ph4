@@ -126,7 +126,7 @@ test.describe('P-09: reduced motion, the sheet backdrop has no fade', () => {
 });
 
 test.describe('P-10: home fold rows at least 44px tall on the phone', () => {
-  test('"Mehle" and "Welches Mehl ergibt welches Brot?" summaries', async ({ page }, testInfo) => {
+  test('"Mehle" and "Anderes Mehl, anderes Brot" summaries', async ({ page }, testInfo) => {
     test.skip(!isMobile(testInfo.project.name), 'phone only');
     await page.goto(basePath());
     await page.evaluate(() => document.fonts.ready);

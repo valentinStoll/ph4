@@ -422,7 +422,7 @@ for (const { file, data } of recipes) {
 }
 row(
   'Mehl-Übersicht · Überschrift (ausklappbar) · FlourOverview.astro',
-  'Welches Mehl ergibt welches Brot?',
+  'Anderes Mehl, anderes Brot',
   F,
 );
 // Round 7, block 41: one menu card per recipe (heading, then flour → bread
@@ -461,13 +461,9 @@ row(
 );
 row('Mehl-Übersicht · Foto-Overlay, X (vorgelesen) · FlourOverview.astro', 'Schließen', F);
 row('Mehl-Übersicht · Foto-Overlay ohne Foto · PhotoPlaceholder.astro', 'foto folgt', F);
-// "Was kann ich mit meinem Mehl backen?": version 05 built in (FlourFinder.astro,
+// "Was kann ich heute backen?": version 05 built in (FlourFinder.astro,
 // src/components/flour-finder/), replacing FlourPantry.astro (2026-12-20).
-row(
-  'Mehl-Vorrat · Überschrift (ausklappbar, Arbeitstitel) · FlourFinder.astro',
-  'Was kann ich mit meinem Mehl backen?',
-  E,
-);
+row('Mehl-Vorrat · Überschrift (ausklappbar) · FlourFinder.astro', 'Was kann ich heute backen?', F);
 row('Mehl-Vorrat · Über den Tüten · FlourFinder.astro', 'ich habe zu hause', E);
 row(
   'Mehl-Vorrat · Tüten, Etiketten · flourMixes.ts',
