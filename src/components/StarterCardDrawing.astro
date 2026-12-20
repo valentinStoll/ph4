@@ -1,0 +1,59 @@
+---
+/**
+ * The drawing top right in the Schriftfeld of the starter page (Valentin,
+ * 2026-12-20: "lieber eine Grafik aus dem Starter-Arbeitsplan nehmen"), where
+ * the recipes show their bread: the jar of work-step drawing 07 "Starter
+ * füttern", its fourth frame (cloth cover, rubber band, the starter risen to
+ * twice the start), the one that reads as "the starter" at a glance.
+ *
+ * The drawing is imported as it is. This component only chooses what shows:
+ * the one frame, cut to the jar (the measure and the labels right of it and
+ * the captions stay out, they are too small here), at 0.6 of its size, so
+ * the jar is about as high as the breads. Decorative, hidden from screen
+ * readers; the page shows the whole drawing with its captions further down.
+ */
+import StarterFeeding from './step-graphics/07-starter-fuettern.astro';
+---
+
+<div class="starter-card-drawing" aria-hidden="true">
+  <StarterFeeding />
+</div>
+
+<style>
+  /* Frame of drawing 07: 164 × 184; the jar takes x 0–96, the table line is at y 177.5. */
+  .starter-card-drawing {
+    --card-drawing-scale: 0.6;
+    width: calc(96px * var(--card-drawing-scale));
+    height: calc(177px * var(--card-drawing-scale));
+    overflow: hidden;
+  }
+
+  /* Phones: not higher than the two rows of the recipe cards. */
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .starter-card-drawing {
+      --card-drawing-scale: 0.52;
+    }
+  }
+
+  /* By element and data attribute, not by the drawing's class names. */
+  .starter-card-drawing :global(ol) {
+    display: block;
+  }
+
+  .starter-card-drawing :global(li[data-frame]) {
+    width: auto;
+  }
+
+  .starter-card-drawing :global(li[data-frame]:not([data-frame='mark'])),
+  .starter-card-drawing :global(p),
+  .starter-card-drawing :global(figcaption),
+  .starter-card-drawing :global(svg.drawing text) {
+    display: none;
+  }
+
+  .starter-card-drawing :global(li[data-frame] svg.drawing) {
+    display: block;
+    width: calc(164px * var(--card-drawing-scale));
+    height: calc(184px * var(--card-drawing-scale));
+  }
+</style>

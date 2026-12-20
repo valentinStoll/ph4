@@ -2,8 +2,8 @@
 /**
  * Hydration and flour shares (ideas round I-10, form C) as the second row of
  * the Schriftfeld (TitleBlock, slot `second-row`; Valentin, 2026-12-19,
- * Einbau 21): fields like its own, mono label above mono value, thin ink
- * rules between them. One row per flour variant
+ * Einbau 21): fields like its own, mono label above mono value, in the same
+ * two-column grid (Valentin, 2026-12-20). One list per flour variant
  * (`data-variant`); the recipe page script (recipeControls) switches the
  * variants and writes the values of the active amount (`data-bakers-values`).
  * Rule and numbers: src/lib/bakersFields.ts.
@@ -42,8 +42,14 @@ const glue = (value: string) => value.replaceAll(' ', ' ');
     data-variant={row.id}
     hidden={row.id !== activeVariant}
   >
-    {row.fields.map((field) => (
-      <div class="bakers-fields__field" data-bakers-field={field.id}>
+    {row.fields.map((field, index) => (
+      <div
+        class:list={[
+          'bakers-fields__field',
+          { 'bakers-fields__field--wide': index === 0 && row.fields.length % 2 === 1 },
+        ]}
+        data-bakers-field={field.id}
+      >
         <dt>{field.label}</dt>
         <dd data-bakers-values={JSON.stringify(field.values)}>{glue(field.value)}</dd>
       </div>
@@ -52,14 +58,13 @@ const glue = (value: string) => value.replaceAll(' ', ' ');
 ))}
 
 <style>
-  /* Fields of the Schriftfeld (TitleBlock): label 9px muted, value mono 13px.
-   * They share the row evenly; a row too narrow for all wraps, its rules come
-   * from the fields (pulled out of the box, so only inner rules show). */
+  /* Cells of the Schriftfeld (TitleBlock) in its grid: two equal columns, the
+   * same row height, padding and rules (its custom properties). An odd number
+   * of fields gives the first one, the hydration, the full width. */
   .bakers-fields {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     margin: 0;
-    overflow: hidden;
   }
 
   .bakers-fields[hidden] {
@@ -67,11 +72,16 @@ const glue = (value: string) => value.replaceAll(' ', ' ');
   }
 
   .bakers-fields__field {
-    flex: 1 1 auto;
-    padding: 10px 12px;
-    margin: -1px 0 0 -1px;
-    border-top: var(--rule-thin) solid var(--ink);
-    border-left: var(--rule-thin) solid var(--ink);
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: var(--title-block-row);
+    padding: var(--title-block-pad-y) var(--title-block-pad-x);
+    border-right: var(--rule-thin) solid var(--ink);
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  .bakers-fields__field--wide {
+    grid-column: span 2;
   }
 
   dt {
@@ -92,19 +102,8 @@ const glue = (value: string) => value.replaceAll(' ', ' ');
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .bakers-fields__field {
-      padding: 8px 10px;
-    }
-
     dd {
       font-size: 11px;
-    }
-  }
-
-  /* Four fields (toast with whole grain and butter) on a narrow phone. */
-  @media (max-width: 399px) {
-    .bakers-fields__field {
-      padding-inline: 6px;
     }
   }
 </style>

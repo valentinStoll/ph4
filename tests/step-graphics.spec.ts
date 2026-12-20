@@ -406,7 +406,9 @@ test('starter page: "Starter füttern" stands first under "So füttere ich ihn"'
   const figure = page.locator('.starter-work [data-step-graphic="07"]');
   await expect(figure).toHaveCount(1);
   await expect(figure).toBeVisible();
-  await expect(page.locator('[data-step-graphic]')).toHaveCount(1);
+  // In the work column once; the Schriftfeld shows its jar a second time
+  // (StarterCardDrawing, tests/objektkarte.spec.ts).
+  await expect(page.locator('.starter-work [data-step-graphic]')).toHaveCount(1);
   const layout = await page.evaluate(() => {
     const drawing = document.querySelector<HTMLElement>('[data-starter-feeding]')!;
     const heading = document.querySelector<HTMLElement>('#fuettern')!;

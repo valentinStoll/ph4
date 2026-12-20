@@ -27,6 +27,8 @@ import PartsList from '../../components/PartsList.astro';
 import PartsSheet from '../../components/PartsSheet.astro';
 import TitleBlock from '../../components/TitleBlock.astro';
 import BakersFields from '../../components/BakersFields.astro';
+import BreadDrawing from '../../components/flour-finder/BreadDrawing.astro';
+import { BREAD_KINDS } from '../../lib/breadDrawings';
 import WorkPlan from '../../components/WorkPlan.astro';
 import ScheduleBar from '../../components/ScheduleBar.astro';
 import LessonsLink from '../../components/LessonsLink.astro';
@@ -114,6 +116,8 @@ const slug = entry.id;
 const defaultVariant = getDefaultVariant(recipe);
 const defaultPlan = recipe.plans[0];
 const stand = formatRevisionStamp(recipeRevisionDate(entry));
+/** The bread of the flour finder, top right in the Schriftfeld (by recipe code, as there). */
+const breadKind = BREAD_KINDS[recipe.code];
 const length = formatNumber(recipe.loaf.lengthCm);
 const width = formatNumber(recipe.loaf.widthCm);
 // A recipe without its own yield label bakes one loaf ("1 laib"); tin and
@@ -295,6 +299,7 @@ const pdfLinkData = {
             variants={recipe.variants}
             activeVariant={defaultVariant.id}
           />
+          {breadKind && <BreadDrawing slot="drawing" kind={breadKind} uid="title-block-bread" />}
         </TitleBlock>
         {crumbFrames.map((frame) => (
           <div

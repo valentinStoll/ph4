@@ -1,0 +1,123 @@
+---
+// Internal check page for the Schriftfeld as a hang tag (Valentin, 2026-12-20,
+// order point 6: "zwei Varianten nur zum Anschauen (auf einer Testseite
+// /test/objektkarte, nicht auf der Seite)"). Not linked, noindex, out of the
+// sitemap (like every page under /test/). a) the tag, b) the tag on a string.
+// The card inside is the one of the recipe page (TitleBlock, BakersFields,
+// the bread of the flour finder), put together as in rezepte/[slug].astro.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DrawingPatterns from '../../components/DrawingPatterns.astro';
+import TitleBlock from '../../components/TitleBlock.astro';
+import BakersFields from '../../components/BakersFields.astro';
+import ObjectTag from '../../components/ObjectTag.astro';
+import BreadDrawing from '../../components/flour-finder/BreadDrawing.astro';
+import { BREAD_KINDS } from '../../lib/breadDrawings';
+import { getDefaultVariant, getVisibleRecipes } from '../../lib/recipes';
+import { formatRevisionStamp, recipeRevisionDate } from '../../lib/recipeStand';
+
+const SHOWN_CODES = ['BR-01', 'BR-05', 'BR-07'];
+const TAG_VARIANTS = [
+  { id: 'a', label: 'a · anhänger', hanging: false },
+  { id: 'b', label: 'b · anhänger an der schnur', hanging: true },
+];
+
+const recipes = (await getVisibleRecipes()).filter((entry) =>
+  SHOWN_CODES.includes(entry.data.code),
+);
+---
+
+<BaseLayout
+  title="Objektkarte"
+  description="Interne Prüfseite für die Objektkarte als Anhänger."
+  noindex
+>
+  <DrawingPatterns />
+  <div class="page tag-check">
+    <p class="t-mono">interne prüfseite · objektkarte als anhänger, noch nicht eingebaut</p>
+    {recipes.map((entry) => {
+      const recipe = entry.data;
+      const defaultVariant = getDefaultVariant(recipe);
+      const breadKind = BREAD_KINDS[recipe.code];
+      return (
+        <section class="tag-check__recipe" data-tag-check={recipe.code}>
+          <h2 class="t-mono tag-check__code">{recipe.code}</h2>
+          <div class="tag-check__variants">
+            {TAG_VARIANTS.map((tagVariant) => (
+              <div class="tag-check__variant" data-tag-variant={tagVariant.id}>
+                <p class="t-mono tag-check__label">{tagVariant.label}</p>
+                <ObjectTag hanging={tagVariant.hanging}>
+                  <TitleBlock
+                    fields={[
+                      { label: 'objekt', value: recipe.title, object: true, hideOnMobile: true },
+                      { label: 'blatt', value: recipe.code },
+                      {
+                        label: 'plan',
+                        perPlan: Object.fromEntries(
+                          recipe.plans.map((plan) => [plan.id, plan.label]),
+                        ),
+                        hideOnMobile: true,
+                      },
+                      {
+                        label: 'dauer',
+                        perPlan: Object.fromEntries(
+                          recipe.plans.map((plan) => [plan.id, plan.duration]),
+                        ),
+                        hideOnMobile: true,
+                      },
+                      { label: 'stand', value: formatRevisionStamp(recipeRevisionDate(entry)) },
+                    ]}
+                    activePlan={recipe.plans[0].id}
+                    class="object-tag__block"
+                  >
+                    <BakersFields
+                      slot="second-row"
+                      variants={recipe.variants}
+                      activeVariant={defaultVariant.id}
+                    />
+                    {breadKind && (
+                      <BreadDrawing
+                        slot="drawing"
+                        kind={breadKind}
+                        uid={`tag-${recipe.code}-${tagVariant.id}`}
+                      />
+                    )}
+                  </TitleBlock>
+                </ObjectTag>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  .tag-check {
+    padding-block: 32px 96px;
+  }
+
+  .tag-check__recipe {
+    margin-top: 48px;
+  }
+
+  .tag-check__code,
+  .tag-check__label {
+    margin: 0 0 16px;
+  }
+
+  /* Each tag as wide as the sidebar of the recipe page at 1512 (408px). */
+  .tag-check__variants {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 408px));
+    gap: 72px;
+    align-items: start;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .tag-check__variants {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+  }
+</style>

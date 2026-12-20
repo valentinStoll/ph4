@@ -523,8 +523,9 @@ test.describe('hydration and flour shares', () => {
         };
       });
       expect(geometry.cut, id).toBe(0);
-      // All fields on one line, as wide as the Schriftfeld.
-      expect(geometry.lines, id).toBe(1);
+      // Two columns as the rest of the Schriftfeld (Valentin, 2026-12-20; the
+      // grid itself: tests/objektkarte.spec.ts): three or four fields take two lines.
+      expect(geometry.lines, id).toBe(2);
       expect(Math.abs(geometry.row.width - (geometry.block.width - 4)), id).toBeLessThanOrEqual(1);
       if (mobile) {
         // Phones leave the object name out: the row stands under blatt and stand.

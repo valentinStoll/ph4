@@ -10,8 +10,22 @@
  *
  * Slot `second-row` (Valentin, 2026-12-19, Einbau 21): a full-width row
  * right under the object name, on the recipe pages hydration and flour
- * shares (BakersFields). On phones, where the object name is left out, it is
- * the second row under blatt and stand.
+ * shares (BakersFields). On phones, where the object name is left out, it
+ * stands under blatt and stand.
+ *
+ * Slot `drawing` (Valentin, 2026-12-20, "Oben rechts die Laib-Grafik des
+ * Brots aus dem Mehl-Finder"): the bread of the sheet, top right, standing on
+ * the rule under the object name. On phones it takes the right half next to
+ * blatt and stand. The starter page puts the jar of work-step drawing 07
+ * there (StarterCardDrawing).
+ *
+ * One grid for the whole block (Valentin, 2026-12-20: "das Tabellen-Raster
+ * ist uneinheitlich"): two equal columns, one thin rule, one row height
+ * (`--title-block-row`), one label and value style. A cell is one column wide
+ * or spans both; the cells of the second row (BakersFields) follow the same
+ * rule. Every cell draws its right and bottom rule; the sheet is pulled 1px
+ * out of the frame on those sides, so the outermost rules are cut off and
+ * only inner rules show.
  */
 export interface TitleBlockField {
   label: string;
@@ -35,63 +49,89 @@ const { fields, activePlan, class: extraClass } = Astro.props;
 /** The object name stands alone on top; the other fields fill the two-column grid. */
 const headFields = fields.filter((field) => field.object);
 const gridFields = fields.filter((field) => !field.object);
+const mobileGridFields = gridFields.filter((field) => !field.hideOnMobile);
+const hasDrawing = Astro.slots.has('drawing');
+/** A field left alone in the last row spans both columns. */
+const isLoneLast = (field: TitleBlockField, shown: TitleBlockField[]) =>
+  shown.length % 2 === 1 && shown.at(-1) === field;
 
 /** Number+unit and "ca." + number stay together ("12 h", "ca. 13 h"); words wrap inside the cell (B-052). */
 const keepTogether = (value: string) =>
   value.replace(/(\d) (?=\p{L})/gu, '$1\u00A0').replace(/\bca\. (?=\d)/g, 'ca.\u00A0');
 ---
 
-<div class:list={['title-block', 'mm-paper', extraClass]} role="group" aria-label="Schriftfeld">
-  {headFields.length > 0 && (
-    <dl
-      class:list={[
-        'title-block__head',
-        { 'title-block__head--hide-mobile': headFields.every((field) => field.hideOnMobile) },
-      ]}
-    >
-      {headFields.map((field) => (
-        <div class="title-block__field title-block__field--object">
+<div
+  class:list={['title-block', 'mm-paper', { 'title-block--drawing': hasDrawing }, extraClass]}
+  role="group"
+  aria-label="Schriftfeld"
+>
+  <div class="title-block__sheet">
+    {(headFields.length > 0 || hasDrawing) && (
+      <div class="title-block__top">
+        {headFields.length > 0 && (
+          <dl
+            class:list={[
+              'title-block__head',
+              { 'title-block__head--hide-mobile': headFields.every((field) => field.hideOnMobile) },
+            ]}
+          >
+            {headFields.map((field) => (
+              <div class="title-block__field title-block__field--object">
+                <dt>{field.label}</dt>
+                <dd class="title-block__object">{field.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {hasDrawing && (
+          <div class="title-block__drawing">
+            <slot name="drawing" />
+          </div>
+        )}
+      </div>
+    )}
+    {Astro.slots.has('second-row') && (
+      <div class="title-block__second-row">
+        <slot name="second-row" />
+      </div>
+    )}
+    <dl class="title-block__grid">
+      {gridFields.map((field) => (
+        <div
+          class:list={[
+            'title-block__field',
+            {
+              'title-block__field--hide-mobile': field.hideOnMobile,
+              'title-block__field--wide': isLoneLast(field, gridFields),
+              'title-block__field--wide-mobile': isLoneLast(field, mobileGridFields),
+            },
+          ]}
+        >
           <dt>{field.label}</dt>
-          <dd class="title-block__object">{field.value}</dd>
+          {field.perPlan ? (
+            Object.entries(field.perPlan).map(([planId, value]) => (
+              <dd class="title-block__lower" data-plan={planId} hidden={planId !== activePlan}>
+                {keepTogether(value)}
+              </dd>
+            ))
+          ) : (
+            <dd class:list={{ 'title-block__lower': field.lower }}>
+              {keepTogether(field.value ?? '')}
+            </dd>
+          )}
         </div>
       ))}
     </dl>
-  )}
-  {Astro.slots.has('second-row') && (
-    <div class="title-block__second-row">
-      <slot name="second-row" />
-    </div>
-  )}
-  <dl class="title-block__grid">
-    {gridFields.map((field) => (
-      <div
-        class:list={[
-          'title-block__field',
-          { 'title-block__field--hide-mobile': field.hideOnMobile },
-        ]}
-      >
-        <dt>{field.label}</dt>
-        {field.perPlan ? (
-          Object.entries(field.perPlan).map(([planId, value]) => (
-            <dd class="title-block__lower" data-plan={planId} hidden={planId !== activePlan}>
-              {keepTogether(value)}
-            </dd>
-          ))
-        ) : (
-          <dd class:list={{ 'title-block__lower': field.lower }}>
-            {keepTogether(field.value ?? '')}
-          </dd>
-        )}
-      </div>
-    ))}
-  </dl>
+  </div>
 </div>
 
 <style>
   .title-block {
-    display: flex;
-    flex-direction: column;
+    --title-block-row: 57px;
+    --title-block-pad-x: 12px;
+    --title-block-pad-y: 10px;
     border: var(--rule) solid var(--ink);
+    overflow: hidden;
   }
 
   .title-block [hidden] {
@@ -102,9 +142,43 @@ const keepTogether = (value: string) =>
     margin: 0;
   }
 
-  .title-block__head,
-  .title-block__second-row {
+  /* 1px wider and taller than the frame's inside: the right rule of the
+   * right column and the bottom rule of the last row fall outside. */
+  .title-block__sheet {
+    display: flex;
+    flex-direction: column;
+    margin: 0 calc(-1 * var(--rule-thin)) calc(-1 * var(--rule-thin)) 0;
+  }
+
+  /* Object name and drawing: two rows high. The drawing stands on the rule;
+   * in a block too narrow for both it goes under the name, still right. */
+  .title-block__top {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    min-height: calc(2 * var(--title-block-row));
     border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  .title-block__head {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .title-block__drawing {
+    flex: 0 0 auto;
+    align-self: flex-end;
+    display: flex;
+    margin-left: auto;
+    /* The sheet is 1px wider than the frame's inside. */
+    padding-right: calc(var(--title-block-pad-x) + var(--rule-thin));
+  }
+
+  /* The bread (its svg is the slot's root); a composed drawing (the jar of
+   * the starter page, StarterCardDrawing) brings its own size. */
+  .title-block__drawing > :global(svg) {
+    width: 128px;
   }
 
   .title-block__grid {
@@ -112,31 +186,27 @@ const keepTogether = (value: string) =>
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Inner rules: right border on the left column, bottom on the first rows. */
   .title-block__field {
+    box-sizing: border-box;
     min-width: 0;
-    padding: 10px 12px;
-  }
-
-  .title-block__grid .title-block__field {
+    min-height: var(--title-block-row);
+    padding: var(--title-block-pad-y) var(--title-block-pad-x);
+    border-right: var(--rule-thin) solid var(--ink);
     border-bottom: var(--rule-thin) solid var(--ink);
   }
 
-  .title-block__grid .title-block__field:nth-child(odd) {
-    border-right: var(--rule-thin) solid var(--ink);
-  }
-
-  .title-block__grid .title-block__field:nth-last-child(-n + 2):nth-child(odd),
-  .title-block__grid .title-block__field:last-child {
-    border-bottom: 0;
+  /* The object name has the rule of its row (title-block__top). */
+  .title-block__field--object {
+    min-height: 0;
+    border: 0;
   }
 
   /* Round 6, block 39: a field left alone in the last row (the starter page
-   * has only objekt + blatt) spans both columns, without the column rule
-   * that otherwise ran into an empty cell. */
-  .title-block__grid .title-block__field:nth-child(odd):last-child {
+   * has only objekt + blatt) spans both columns; it ends at the frame, so
+   * it has no column rule. */
+  .title-block__field--wide {
     grid-column: span 2;
-    border-right: 0;
+    border-right-width: 0;
   }
 
   dt {
@@ -168,44 +238,81 @@ const keepTogether = (value: string) =>
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .title-block__grid {
-      grid-auto-flow: column;
-      grid-template-columns: none;
-      grid-auto-columns: minmax(0, 1fr);
+    .title-block {
+      --title-block-row: 50px;
+      --title-block-pad-x: 10px;
+      --title-block-pad-y: 8px;
+    }
+
+    /* The same two columns: the fields on top, the second row under them.
+     * With a drawing the fields stack in the left column and the drawing
+     * takes the right one, as high as the fields. */
+    .title-block__sheet {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .title-block__top {
+      display: contents;
+    }
+
+    .title-block__head {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      border-bottom: var(--rule-thin) solid var(--ink);
     }
 
     .title-block__head--hide-mobile {
       display: none;
     }
 
-    /* Second row here too: under the one row of fields. */
+    .title-block__grid {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
     .title-block__second-row {
-      order: 1;
-      border-bottom: 0;
-      border-top: var(--rule-thin) solid var(--ink);
+      grid-column: 1 / -1;
+      grid-row: 3;
     }
 
-    .title-block__field {
-      padding: 8px 10px;
-    }
-
-    .title-block__grid .title-block__field,
-    .title-block__grid .title-block__field:nth-child(odd):last-child {
+    .title-block__field--wide {
       grid-column: auto;
-      border-bottom: 0;
+      border-right-width: var(--rule-thin);
+    }
+
+    .title-block__field--wide-mobile {
+      grid-column: span 2;
+      border-right-width: 0;
+    }
+
+    .title-block--drawing .title-block__grid {
+      grid-column: 1;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .title-block--drawing .title-block__field {
+      grid-column: auto;
+      border-right-width: var(--rule-thin);
+    }
+
+    .title-block__drawing {
+      grid-column: 2;
+      grid-row: 2;
+      box-sizing: border-box;
+      width: auto;
+      margin: 0;
+      min-height: calc(2 * var(--title-block-row));
+      padding: 0 var(--title-block-pad-x);
+      align-self: stretch;
+      align-items: flex-end;
+      justify-content: center;
       border-right: var(--rule-thin) solid var(--ink);
+      border-bottom: var(--rule-thin) solid var(--ink);
     }
 
-    .title-block__grid .title-block__field:last-child,
-    .title-block__grid .title-block__field:nth-child(odd):last-child {
-      border-right: 0;
-    }
-
-    /* At 360px four cells leave 59px; "ca. 24 h" needs about 62px (B-063). */
-    @media (max-width: 399px) {
-      .title-block__field {
-        padding-inline: 6px;
-      }
+    .title-block__drawing > :global(svg) {
+      width: 112px;
     }
 
     .title-block__field--hide-mobile {

@@ -20,6 +20,7 @@ import StarterJar from '../components/StarterJar.astro';
 import DetailPhoto from '../components/DetailPhoto.astro';
 import PartsList from '../components/PartsList.astro';
 import TitleBlock from '../components/TitleBlock.astro';
+import StarterCardDrawing from '../components/StarterCardDrawing.astro';
 import Button from '../components/Button.astro';
 import MarginNote from '../components/MarginNote.astro';
 import DrawingPatterns from '../components/DrawingPatterns.astro';
@@ -79,7 +80,10 @@ const recipesHref = withBase('/#rezepte');
             { label: 'objekt', value: starter.title, object: true, hideOnMobile: true },
             { label: 'blatt', value: starter.code },
           ]}
-        />
+        >
+          {/* Top right, where the recipes show their bread: the jar of drawing 07. */}
+          <StarterCardDrawing slot="drawing" />
+        </TitleBlock>
       </aside>
 
       <section class="starter-work" aria-labelledby="fuettern">
