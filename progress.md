@@ -66,6 +66,7 @@ Correction to point 4 (Valentin, verbatim; replaces the wording above, forwarded
 
 - /test/mehl now shows 01 as it is, then the proposals: bags (`src/components/flour-finder/proposals/bags.astro`), breads and name list (`proposals/breads.astro`), and 01 with all points as a whole (`05-tueten-neu.astro`). 03 and 04 are off the page (files kept until Valentin says otherwise). The live FlourPantry stays.
 - Agents: G (bags, point 1) and H (bread drawings and name list, points 2 to 4) in parallel, own files only, building in their own copies.
+- Done: G `672328d` (bags A kernel in section + window, B ear + lupe, C sack + stamp + heap; shots .shots/mehl-g/). H `2166371` (bread sets A Ansicht, B Halbschnitt, C Schrägsicht; lists 1 photo at the name, 2 photo in the field), `23ee241` (05 = 01 with set A and list 2, bags as in 01; switch via BREAD_SET / NAME_LIST); shots and videos .shots/mehl-h/. Breads without a photo get no eye and no hover picture. Waiting for Valentin's choice.
 
 ## Flour finder new design and small fixes (2026-12-20, branch design/ideen) — DONE (superseded by the section above)
 

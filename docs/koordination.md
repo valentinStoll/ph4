@@ -20,7 +20,6 @@ Holder: none. Agents H and I build only in their own copies under $TMPDIR/mehl-h
 | Agent | Task | Files |
 |---|---|---|
 | Grafik I | work-step drawings round 4 (01, 02, 04, 05, 06, new 08 shown as 03b) | src/components/step-graphics/01-*, 02-*, 04-*, 05-*, 06-*, 08-*.astro (+ own helpers) |
-| Mehl H | bread drawings, no line, name list (points 2–4), then 01 as a whole | src/components/flour-finder/proposals/breads.astro (+ proposals/breads-*), src/components/flour-finder/05-tueten-neu.astro |
 
 ## Anfragen
 
@@ -30,6 +29,7 @@ Holder: none. Agents H and I build only in their own copies under $TMPDIR/mehl-h
 
 | Agent | Task | Commits |
 |---|---|---|
+| Mehl H | bread drawings, name lists, version 05 (points 2–4) | 2166371, 23ee241 |
 | Mehl G | flour bag proposals (point 1) | 672328d |
 | Mehl 01/03/04 | flour finder versions on /test/mehl | b6bfc04, d2eb2a4, c226c51 |
 | Grafiken Runde 2/3 | work-step drawings rework | da90e73 … d681720 |
