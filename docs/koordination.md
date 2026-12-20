@@ -19,7 +19,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Files |
 |---|---|---|
-| Grafik AG (Fable) | small drawings in the style: Formen, Stückgare, Dellen, Delle im Schnitt, Teilen; shorter caption proposals | src/components/StepDrawings.astro, src/components/step-graphics/* (only if shared parts need it), src/lib/stepDrawings.ts, src/pages/test/grafiken.astro, docs/grafik-uebersicht.md, tests step-drawings/step-graphics/step-carousel |
+(none)
 
 ## Anfragen
 
@@ -29,6 +29,7 @@ Holder: orchestrator. Agents build only in their own copies; the orchestrator ru
 
 | Agent | Task | Commits |
 |---|---|---|
+| Grafik AG | five small drawings in the style, caption proposals, REPORT section 31 | 2c10ac6, 7bdb57a |
 | Anhänger AH | starter tag next to the heading, flour headings parts 2 and 3, REPORT section 32 | 8417472, 4235163, 629068e |
 | Kasten AF | square light picture, dark caption strip, arrows below, REPORT section 30 | 04bb2db |
 | Grafik AE | Stockgare, tin and tray, cut in 05, pot 11 cm, docs/grafik-uebersicht.md, REPORT section 29 | 4dfdcb6 |
