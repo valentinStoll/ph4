@@ -1444,3 +1444,82 @@ Beide Pläne eines Brots haben dieselben Werte. Die vier Laibe (BR-01 bis BR-04)
 - Toast: Die neue Notiz sagt, dass Salz, Zucker und Butter beim Kneten dazukommen. Im Mischschritt steht aber „… Starter und Zucker mischen“. Soll der Zucker dort raus?
 - Ciabatta über Nacht: Soll der Zeitplan mit 2,5 h rechnen (der Mitte)? Dann rückt alles ab 14:00 um 30 min nach hinten und die Gesamtdauer wird ca. 27,5 h.
 - Welche Variante soll jeweils vorausgewählt sein? Vorschlag siehe oben.
+
+## 23. Stil der Grafiken
+
+Stand 2026-12-20, Agent "Stil T". Grundlage ist `docs/grafik-stil-analyse.md` mit Valentins Entscheidungen. Die Regeln stehen jetzt in `docs/SPEC.md` §12 und im Kopf von `src/styles/drawing.css`.
+
+### Was je Vorschlag gemacht wurde
+
+**Vorschlag 1, Teigkontur 1 px (Option A).** Teig hat jetzt überall die 1-px-Linie, auch in den kleinen Zeichnungen der Phasenspalte (Stockgare, Schnitt, Toast-Stücke, Ciabatta-Streifen). 2 px bleibt Gefäßen und Werkzeug vorbehalten (Kastenform, Blech). Datei: `src/components/StepDrawings.astro`.
+
+**Vorschlag 2, ein Topf (Option B).** Der Topf im Equipment ist jetzt der Topf aus Grafik 05 und 06, als Ansicht gezeichnet: gleiche Proportion, gleicher Rand, gleiche Ösen, gleicher Knauf, der Laib gestrichelt darin. Die Ansicht wird aus derselben Geometrie abgeleitet (`POT_VIEW`). Dateien: `src/components/step-graphics/shared-pot.ts`, `src/components/EquipmentFigure.astro`.
+
+**Vorschlag 3, Teig-Raster überall 6 px.** Das Raster ist nur noch in `DrawingPatterns.astro` definiert, einmal je Maßstab (1, 1,25 und 1,5 px pro Einheit). Eine Zeichnung sagt ihren Maßstab mit `drawing--scale-125` oder `drawing--scale-150`. Das Starterglas im Equipment hat damit 6 px statt 7,5 px. Die eigenen Raster-Kopien in 05 und 06 sind weg. Dateien: `DrawingPatterns.astro`, `drawing.css`, `EquipmentFigure.astro`, `05-gaerkorb-topf.astro`, `06-backen.astro`.
+
+**Vorschlag 4, benannte Raster-Familie.** Es gibt zwei benannte Raster an einer Stelle: "Teig" (6 px) und "Mehl" (5 px, bisher nur in Grafik 07 versteckt). Als Regel steht fest, dass kein Raster enger als 4 px ist. Der Mehl-Finder ist nicht angefasst (siehe unten). Dateien: `DrawingPatterns.astro`, `drawing.css`, `07-starter-fuettern.astro`.
+
+**Vorschlag 5, Maßstab in zwei Stufen (Option B).** "Typologie" mit 5 px pro cm für das Equipment, "Arbeit" mit 6 px pro cm für Arbeitsschritt-Grafiken und Arbeitsplan. Der Laib beim Einschnitt ist jetzt 120 px breit statt 160 px, genau so breit wie der Laib im Topf. Die Kastenform im Arbeitsplan ist von 5 auf 6 px pro cm gewachsen (129 statt 107,5 px). Datei: `StepDrawings.astro`.
+
+**Vorschlag 6, ein gemeinsamer Pfeil.** Eine Definition in `src/components/step-graphics/shared-arrow.ts`: Linie 1 px, gefüllte Spitze 7 × 5 px. Alle Grafiken 01 bis 08 und die Zeichnungen im Arbeitsplan nutzen sie. Die vier alten Rechnungen sind entfernt. Im Arbeitsplan ist die Spitze jetzt gefüllt (Toast, Formen). Der Abstand zwischen den Ciabatta-Stücken ist kein Doppelpfeil mehr, sondern ein Maß mit Endstrichen wie im Equipment. Dateien: `shared-arrow.ts`, `shared-hand.ts`, `03-einrollen.geometry.ts`, alle Grafiken, `StepDrawings.astro`.
+
+**Vorschlag 8, Teig im Zeitplan (Option B).** Teig im Zeitplan ist jetzt das Punktraster der Zeichnungen (6 px). Der Kühlschrank hat dieselben Punkte im 4-px-Abstand. Starter bleibt Schraffur, Ofen bleibt Tinte, Auskühlen bleibt weiß. Balken und Legende ändern sich gemeinsam. Sonst ist am Zeitplan nichts geändert. Dateien: `src/components/ScheduleBar.css`, `docs/SPEC.md` §1 und §6.
+
+**Vorschlag 9, Hände (Option A).** Hände gibt es weiter nur in 01, 02 und 03b. Klinge, Löffel und Laschen bleiben ohne Hand. In 03b sind die Arme gekürzt: Das Bild ist 104 statt 140 px hoch und endet knapp unter dem Teig. Dateien: `08-rolle-spannen.astro`, `shared-hand.ts` (Regel im Kommentar).
+
+**Vorschlag 11, Bildunterschriften.** Das siebenfach kopierte CSS für "Nummer | Wort" steht jetzt einmal in `src/components/step-graphics/step-frame.css`. Grafik 06 ist als bewusste Ausnahme benannt (zwei Zustände, keine Folge). Die Regel für Wörter im Bild steht in `drawing.css` und SPEC §12.
+
+**Vorschlag 12, Strichlinien.** Die Strichlinie 3/2 am Löffel in 07 ist jetzt eine benannte Klasse `drawing__hidden--fine`, nur für sehr kurze Strecken. Dateien: `drawing.css`, `07-starter-fuettern.astro`.
+
+**Vorschlag 13, ovaler Gärkorb.** Grafik 04 zeichnet den Korb jetzt mit 25 × 15 cm bei 6 px pro cm, also 150 × 90 px statt 180 × 144 px. Laib und Laschen sind daran angepasst. In der Grafik steht kein Maß. Datei: `04-vernaehen.astro`.
+
+**Vorschlag 14, Papier-Füllung.** `drawing__paper` füllt über die Variable `--drawing-paper`. Das Equipment-Blatt setzt sie auf seinen eigenen Ton. Hände nutzen jetzt diese Klasse. Dateien: `drawing.css`, `EquipmentSheet.astro`, 01, 02, 08.
+
+**Vorschlag 15, Bildsprachen benennen.** Die fünf Bildsprachen und Valentins benannte Ausnahmen (Krusten-Halbton, Schraffur im Stempel, Grauton für nicht backbare Brote) stehen in `docs/SPEC.md` §12.
+
+**Schrift.** Die Temperatur in Grafik 06 ist jetzt 34 px (Größe der Phasennamen, `--fs-display-phase`) statt 48 px. Die Ausnahme in `tests/design.spec.ts` (M-03) ist gestrichen. Temperatur und Zeit kommen weiter von außen: neu über die Angabe `phases`, sonst wie bisher aus dem Backschritt des Rezepts. Die Zeichnung selbst ist für jedes Brot gleich.
+
+### Geänderte sichtbare Texte
+
+- Grafik 03b, Bild 3: "unten fassen und nach innen ziehen, so formt sich die kugel" → "unten fassen, nach innen ziehen". Bleibt Entwurf. Die Textalternative behält die lange Fassung.
+
+Sonst ist kein Text geändert.
+
+### Nicht angefasst, mit Grund
+
+- **Pfeile der Randnotizen.** Sie sind handgezeichnet und gehören zur Bildsprache "Bleistift". Der Bericht nennt sie bewusst eine andere Familie, und SPEC §1 schreibt sie so vor. Ich habe sie gelassen. Wenn Valentin auch dort die gefüllte Spitze will, ist das eine kleine Änderung in `MarginNote.astro`.
+- **Mehl-Finder** (Dateien von Agent Q): die 2-px-Kontur der Brote, die Strichlinie 2,5/2,5 des Platzhalters, die Etiketten mit 11, 10 und 9 px und der Mehlhaufen als zweite Darstellung von Mehl. Das betrifft die Vorschläge 1, 4, 7 und 12.
+- **Arbeitsplan** (Agent U): Titelzeilen über zwei Folgen an einem Schritt (Vorschlag 11) und die Temperatur je Brot.
+- **Maßstab von 03 und 03b.** Rolle und Kugel sind kleiner als 6 px pro cm gezeichnet, damit Hände und Pfeile ins Bild passen. Ein Umzeichnen wäre eine eigene Runde.
+- **Grafik 07** bleibt ein Detail in freiem, größerem Maßstab.
+- `dither-light.png` und `dither-mid.png` liegen noch in `public/assets/` und werden auf `/test/assets` gezeigt. Die Seite nutzt sie nicht mehr.
+- Stipple-Laib und ASCII-Glas sind unangetastet.
+
+### Annahmen
+
+- Temperatur in 06 mit 34 px und nicht 40 px, weil sie dann so groß ist wie die Phasennamen und nicht größer.
+- Kühlschrank im Zeitplan mit 4 px, der engsten erlaubten Stufe.
+- Der Topf aus 05 und 06 ist 11,5 cm hoch gezeichnet. Im Equipment steht daran weiter Valentins Maß "11 cm".
+
+### Screenshots
+
+Alle in `.shots/stil-t/`, vorher und nachher, bei 1512 und 390: `vorher-…` und `nachher-…` mit `grafiken`, `br-01-arbeitsplan`, `br-01-zeitplan`, `br-05-arbeitsplan`, `br-05-zeitplan`, `starter`, `equipment`, dazu `test-schedule` und `test-assets`. Ausschnitt von 03b und 04: `nachher-ausschnitt-03b-04.png`.
+
+### Prüfungen
+
+Alles in der eigenen Kopie (`$TMPDIR/stil-t`), Stand HEAD `d521dbe` plus diese Änderungen.
+
+- `npm run build`: läuft durch, 150 PDFs, keine Warnung.
+- `npm run check`: 0 Fehler, 0 Warnungen.
+- `npx prettier --check .`: sauber.
+- `npm run test:content`: die vier erwarteten Negativtests bestehen.
+- Playwright, ganze Suite: 3734 bestanden, 1154 übersprungen, 2 fehlgeschlagen. Die zwei waren die Bild-Baselines des Arbeitsplans von BR-01 (laptop und mobile). Ich habe die Differenzbilder angesehen: Sie zeigen genau die gewollten Änderungen (Teigkontur und kleinerer Laib in der Phasenspalte, niedrigeres Bild und kürzere Unterschrift in 03b, Temperatur in 06). Diese zwei Baselines sind erneuert, danach besteht `regression.spec.ts` ganz (24 bestanden).
+- Angepasste Tests: `tests/design.spec.ts` (M-03 ohne Ausnahme für die Temperatur), `tests/step-drawings.spec.ts` (Teig 1 px, Laib 120 px), `tests/step-graphics.spec.ts` (Raster einmal auf der Seite statt je Plan).
+
+### Offen für Valentin
+
+- Sollen auch die Pfeile der handschriftlichen Randnotizen die gefüllte Spitze bekommen, oder bleiben sie handgezeichnet?
+- Temperatur in Grafik 06: 34 px wie die Phasennamen, oder lieber 40 px?
+- Topf: Ist "11 cm" die Höhe mit oder ohne Deckel? Gezeichnet ist der Topf ohne Deckel 11,5 cm hoch.
+- Sollen 03 und 03b auf 6 px pro cm umgezeichnet werden (größerer Teig, engeres Bild)?
+- Die Kastenform im Arbeitsplan ist jetzt größer. Passt das in der Phasenspalte?
