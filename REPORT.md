@@ -1597,3 +1597,166 @@ Alles in der eigenen Kopie (`$TMPDIR/stil-t`), Stand HEAD `d521dbe` plus diese �
 - Topf: Ist "11 cm" die Höhe mit oder ohne Deckel? Gezeichnet ist der Topf ohne Deckel 11,5 cm hoch.
 - Sollen 03 und 03b auf 6 px pro cm umgezeichnet werden (größerer Teig, engeres Bild)?
 - Die Kastenform im Arbeitsplan ist jetzt größer. Passt das in der Phasenspalte?
+
+## 24. Arbeitsplan
+
+Stand 2026-12-20, Zweig `design/ideen`, nichts gepusht. Auftrag Punkt 4: Der Arbeitsplan ist neu gebaut. Jeder Schritt hat genau einen Ort für Bilder. An den Rezepttexten, Mengen, Zeiten und Temperaturen ist nichts geändert.
+
+### Was sich geändert hat
+
+- **Ein Bild pro Schritt, neben dem Text.** Am Laptop (1512) steht das Bild rechts neben dem Schritttext in einer festen Spalte von 192 px. Bei 1280 und am Handy steht es unter dem Text, vor der Dauer, weil der Text daneben zu schmal würde.
+- **Ein „Bild“ ist ein einzelnes Bild einer Folge**, nicht die ganze Folge. Grund: Die ganze Folge (3 bis 5 Bilder) passt nur verkleinert neben den Text. Ein Einzelbild bleibt so groß, wie es gezeichnet ist. Linien bleiben 1 px und 2 px, der Maßstab bleibt 6 px pro cm (Stil-Runde, Punkt 5).
+- **Punkte unter dem Bild.** Ein Punkt pro Bild, die Punkte einer Zeichnung stehen als Gruppe zusammen (zum Beispiel 3 Punkte Dehnen, 4 Punkte Falten, 1 Punkt Stockgare). Der Punkt des gezeigten Bilds ist gefüllt.
+- **Handgriff über dem Bild.** Über jedem Bild steht in Versalien, welcher Handgriff es ist: „Dehnen“, „Falten (Coil Folds)“, „Vernähen“ … Die Bildunterschrift („2 | hochziehen“) bleibt.
+- **Die Bilder laufen von selbst.** Alle 1,5 s kommt das nächste Bild, mit einer weichen Überblendung von 0,35 s (ein halber Takt der Seite). 1 s war zum Lesen der Unterschrift zu knapp. Alle Schritte im Bild wechseln im selben Takt, damit die Seite nicht flackert.
+- **Wann die Bilder stehen bleiben.** Solange die Maus über dem Bild ist oder ein Punkt den Tastaturfokus hat, pausiert der Lauf. Ein Klick auf einen Punkt (oder eine Pfeiltaste) hält den Schritt an. Er läuft erst wieder, wenn der Schritt aus dem Bild gescrollt war und zurückkommt. Außerhalb des sichtbaren Bereichs läuft nichts.
+- **Nichts springt.** Der Platz ist so hoch wie das höchste Bild des Schritts. Beim Wechsel bewegt sich nichts, auch nicht beim Laden.
+- **Keine Dopplung mehr.** Die kleinen Zeichnungen unter der Tageszeit („mittags“) sind aus der Phasenspalte weg. Stockgare, Schnitt, Toast-Formen, Stückgare, Dellen und Teilen sind jetzt Bilder in derselben Reihe wie die Arbeitsschritt-Grafiken. Die Phasenspalte zeigt nur noch den Namen der Phase.
+- **Tastatur und Screenreader.** Die Punkte sind echte Knöpfe in einer Gruppe („Bilder zu Schritt 060“), mit Namen wie „Dehnen, Bild 2 von 3“. Ein Tab-Stopp pro Schritt, Pfeiltasten wechseln, Pos1 und Ende springen. Fokus mit den Sucher-Ecken. Ein Screenreader liest alle Unterschriften der Reihe nach.
+- **Weniger Bewegung gewünscht** (`prefers-reduced-motion`): kein Lauf, keine Überblendung, die Punkte gehen.
+- **Ohne Skript und im Druck** stehen alle Bilder untereinander in Reihen, mit ihren Handgriff-Titeln, ohne Punkte.
+- **PDFs:** weiter ohne Zeichnungen.
+- **Starter-Seite:** Grafik 07 steht unverändert als Reihe von vier Bildern unter „So füttere ich ihn“. Dort ist Platz für die ganze Folge, und sie gehört zu keinem einzelnen Schritt.
+- **Prüfseite `/test/grafiken`:** neu „09 Kneten“ und unten „Bilder am Schritt“ mit fünf echten Schritten.
+
+### Länge des Arbeitsplans
+
+Höhe der Arbeitsplan-Tabelle des gezeigten Plans, gemessen im Browser.
+
+| Brot | 1512 vorher | 1512 nachher | 390 vorher | 390 nachher |
+| --- | --- | --- | --- | --- |
+| Weizenbrot, Über Nacht | 3486 px | 1930 px | 4943 px | 2965 px |
+| Saatenbrot, Über Nacht | 3884 px | 2379 px | 5458 px | 3753 px |
+| Toast, An einem Tag | 1439 px | 1622 px | 2411 px | 2588 px |
+| Focaccia, An einem Tag | 1597 px | 1225 px | 2445 px | 1882 px |
+| Ciabatta, An einem Tag | 1821 px | 1570 px | 2747 px | 2332 px |
+
+Der Toast ist etwas länger geworden, weil er zwei Bilder dazubekommen hat (Kneten und Backen) und der Text neben dem Bild schmaler läuft.
+
+### Welche Bilder an welchem Schritt stehen
+
+Schrittnummern als „Über Nacht / An einem Tag“. In Klammern die Zahl der Bilder.
+
+| Brot | Schritt | Bilder in dieser Reihenfolge |
+| --- | --- | --- |
+| Weizenbrot, Vollkornbrot | 060 / 050 | Dehnen (3), Falten (Coil Folds) (4), Stockgare (1) |
+| Roggenmischbrot | 060 / 050 | Dehnen (3), Falten (Coil Folds) (4). Keine Stockgare-Zeichnung, weil der Schritt kein Ziel in Prozent nennt. |
+| Weizenbrot, Vollkornbrot, Roggenmischbrot | 070 / 060 | Einrollen beim Formen (5), Auf der Arbeitsfläche spannen (5), Vernähen (3) |
+| Weizenbrot, Vollkornbrot, Roggenmischbrot | 090 / 090 | Vom Gärkorb in den Topf (4), Schnitt (1), Backen (2) |
+| Saatenbrot | 070 / 060 | Dehnen (3), Falten (Coil Folds) (4), Stockgare (1) |
+| Saatenbrot | 080 / 070 | Einrollen beim Formen (5), Auf der Arbeitsfläche spannen (5) |
+| Saatenbrot | 090 / 080 | Vernähen (3) |
+| Saatenbrot | 110 / 110 | Vom Gärkorb in den Topf (4), Schnitt (1), Backen (2) |
+| Toast | 050 / 040 | Kneten (1), die Knetmaschine aus dem Equipment |
+| Toast | 060 / 050 | Dehnen (3), Stockgare (1) |
+| Toast | 070 / 060 | Formen (1) |
+| Toast | 090 / 070 | Stückgare (1) |
+| Toast | 100 / 080 | Backen (1): 200 °C, die Toastform aus dem Equipment |
+| Focaccia | 040 / 030 | Dehnen (3), Falten (Coil Folds) (4) |
+| Focaccia | 070 / 050 | Dellen (1), Delle im Schnitt (1), Backen (1): 220 °C |
+| Ciabatta | 060 / 050 | Dehnen (3), Falten (Coil Folds) (4), Stockgare (1) |
+| Ciabatta | 090 / 060 | Teilen (1) |
+| Ciabatta | 100 / 070 | Backen (2): 240 °C mit Dampf, 240 °C fertig backen |
+| Baguette (nicht veröffentlicht) | 060 / 050 | Dehnen (3), Falten (Coil Folds) (4), Stockgare (1) |
+| Baguette (nicht veröffentlicht) | 110 / 090 | Backen (2): 250 °C mit Dampf, 230 °C fertig backen |
+
+Mehrfach verwendet: 01 Dehnen und 02 Falten stehen bei jedem Brot und in beiden Plänen, 06 Backen bei jedem Brot, die Knetmaschine und die Toastform kommen unverändert aus dem Equipment, das Starter-Glas aus 07 steht auch in der Objektkarte des Starters. Keine Kennung (id) kommt auf einer Seite doppelt vor, das prüft ein Test.
+
+### Temperaturen (geprüft gegen die Rezeptdaten)
+
+Alle vier Laibe backen bei derselben Temperatur: 250 °C mit Deckel, dann 220 °C ohne Deckel. Der Topf wird bei allen 50 min bei 250 °C vorgeheizt. Nur die Zeiten sind verschieden.
+
+| Brot | mit Deckel, 250 °C | ohne Deckel, 220 °C | sonst |
+| --- | --- | --- | --- |
+| Weizenbrot | 20 min | 20–25 min | |
+| Vollkornbrot | 20 min | 25–30 min | |
+| Roggenmischbrot | 15–20 min | 25–30 min | die letzten 10 min ohne Topf auf dem Rost (nur im Text) |
+| Saatenbrot | 20 min | 25–30 min | |
+
+Die anderen Brote: Toast 200 °C, 35–40 min, in der Form mit Deckel. Focaccia 220 °C, 22–25 min, unterste Schiene. Ciabatta 240 °C, 10 min mit Dampf, dann 10–15 min ohne Wasserschale. Baguette 250 °C, 10 min mit Dampf, dann 230 °C etwa 12 min. Beide Pläne eines Brots nennen dieselben Werte.
+
+### Ofen-Grafik bei Toast, Focaccia und Ciabatta
+
+Grafik 06 zeigt den Gusstopf mit einem runden Laib. Das passt nicht zu Form und Blech. Die Zeichnung wird nicht pro Brot umgezeichnet, deshalb:
+
+- **Toast:** Temperatur und Zeit aus dem Arbeitsplan, darunter die Toastform mit Deckel aus dem Equipment, unverändert (so wie die Knetmaschine bei „Kneten“).
+- **Focaccia und Ciabatta:** nur Temperatur und Zeit, groß wie bei den Laiben, ohne Gefäß. Ein Blech gibt es als Zeichnung noch nicht, und den Topf dort zu zeigen wäre falsch.
+- **Was eine Blech-Zeichnung bräuchte:** ein Backblech im Schnitt von der Seite im Maßstab 6 px pro cm, 2 px Linie. Darauf für die Focaccia der flache Teig in der Form, für die Ciabatta zwei Stücke nebeneinander. Für die Ciabatta zwei Zustände: mit Wasserschale (Dampf), dann ohne. Für das Baguette später dasselbe mit drei Stangen.
+
+### Geänderte sichtbare Texte
+
+Alle neuen Wörter sind Entwürfe (`TODO(valentin)`), auf der Seite steht „beschriftungen entwurf“ darunter.
+
+| Wo | Alt | Neu |
+| --- | --- | --- |
+| über jedem Bild von 01 | (nichts) | „Dehnen“ |
+| über jedem Bild von 02 | (nichts) | „Falten (Coil Folds)“ |
+| über jedem Bild von 03 | (nichts) | „Einrollen beim Formen“ |
+| über jedem Bild von 03b | (nichts) | „Auf der Arbeitsfläche spannen“ |
+| über jedem Bild von 04 | (nichts, war nicht auf der Seite) | „Vernähen“ |
+| über jedem Bild von 05 | (nichts) | „Vom Gärkorb in den Topf“ |
+| über jedem Bild von 06 | (nichts) | „Backen“ |
+| über der Knetmaschine | „kneten entwurf“ unter der Zeichnung (nur Prüfstand) | „Kneten“ darüber, „beschriftungen entwurf“ darunter |
+| Stockgare-Zeichnung | „stockgare entwurf“ darunter | „Stockgare“ darüber, „beschriftungen entwurf“ darunter |
+| Schnitt-Zeichnung | „schnitt entwurf“ | „Schnitt“ darüber, „beschriftungen entwurf“ darunter |
+| Toast, Formen | „formen entwurf“ | „Formen“ darüber, „beschriftungen entwurf“ darunter |
+| Toast, Stückgare | „stückgare entwurf“ | „Stückgare“ darüber, „beschriftungen entwurf“ darunter |
+| Focaccia, Dellen | „dellen entwurf“ | „Dellen“ darüber, „beschriftungen entwurf“ darunter |
+| Focaccia, Delle | „delle im schnitt entwurf“ | „Delle im Schnitt“ darüber, „beschriftungen entwurf“ darunter |
+| Ciabatta, Teilen | „teilen entwurf“ | „Teilen“ darüber, „beschriftungen entwurf“ darunter |
+| Ciabatta bei 0,5× und 0,75× | „nicht teilen entwurf“ | „Teilen“ darüber, „nicht teilen“ unter der Zeichnung, „beschriftungen entwurf“ |
+| 01 bei Focaccia und Ciabatta | „schüssel ¼ drehen, beschriftungen entwurf“ | „schüssel ¼ drehen, 4–5× von allen seiten, beschriftungen entwurf“ |
+| Toast, Backschritt | (keine Grafik) | „200 °C“, „35–40 min, mit deckel“ |
+| Focaccia, Backschritt | (keine Grafik) | „220 °C“, „22–25 min, unterste schiene“ |
+| Ciabatta, Backschritt | (keine Grafik) | „240 °C“, „10 min, mit dampf“ und „240 °C“, „10–15 min, fertig backen“ |
+| Punkte, für Screenreader | (nichts) | Gruppe „Bilder zu Schritt 060“, Punkte „Dehnen, Bild 1 von 3“ … |
+| 01 bei Focaccia und Ciabatta, für Screenreader | „… Danach die Schüssel um ein Viertel drehen.“ | „… Danach die Schüssel um ein Viertel drehen, 4–5× von allen Seiten.“ |
+| 06 beim Toast, für Screenreader | (nichts) | „Die Toastform mit Deckel von der langen Seite.“ |
+| 06 bei Focaccia, für Screenreader | (nichts) | „Backen: 22–25 min bei 220 °C, unterste schiene.“ |
+| 06 bei Ciabatta, für Screenreader | (nichts) | „Backen: 10 min bei 240 °C, mit dampf, dann 10–15 min bei 240 °C, fertig backen.“ |
+| Prüfseite, Kopfzeile | „interne prüfseite · arbeitsschritt-grafiken, noch nicht eingebaut“ | „interne prüfseite · arbeitsschritt-grafiken“ |
+| Prüfseite | (nichts) | „09 Kneten“, „neu Bilder am Schritt“ |
+
+### Annahmen
+
+- Bildgröße: so groß wie gezeichnet, nicht hochskaliert. Sonst gälten die 1 px für Teig und die zwei Maßstabsstufen aus der Stil-Runde nicht mehr.
+- Reihenfolge an einem Schritt nach dem Ablauf der Arbeit: Dehnen, Falten, dann die Stockgare. Am Backschritt 05, dann der Schnitt, dann 06. Der Schnitt steht damit nach „deckel drauf“ aus 05, weil 05 als Folge nicht geteilt wird.
+- Takt 1,5 s statt 1 s.
+- Punkte am Handy: eine Reihe, 44 px hoch, je nach Zahl der Bilder 22 bis 44 px breit. Bei 13 Bildern (Formschritt der Laibe) sind es 22 px Breite. Zwei oder drei Reihen mit vollen 44 px hätten mehr Platz gebraucht.
+- Punkte am Laptop: 16 × 24 px. Beim Formschritt mit 13 Bildern stehen sie in zwei Zeilen.
+- Die Toastform und die Knetmaschine stehen im Equipment-Maßstab (5 px pro cm) im Arbeitsplan, weil sie unverändert übernommen sind.
+- Beim Wechsel der Menge bleibt der Platz der Ciabatta-Zeichnung gleich hoch (so hoch wie die höchste Fassung).
+
+### Screenshots
+
+Alle in `.shots/arbeitsplan-u/`, in `vorher/` und `nachher/`, darin `1512/` und `390/`:
+
+- `br-01-arbeitsplan.png`, `br-04-arbeitsplan.png`, `br-05-arbeitsplan.png`, `br-06-arbeitsplan.png`, `br-07-arbeitsplan.png`: der ganze Arbeitsplan.
+- `br-06-backschritt.png`, `br-07-backschritt.png`: der Backschritt.
+- `starter.png`: die Starter-Seite.
+- Nur in `nachher/`: `br-01-schritt-060-bild-1.png` und `br-01-schritt-060-bild-5.png`, ein Schritt mit seinen Punkten in zwei Zuständen.
+
+### Prüfungen
+
+Alles in der eigenen Kopie (`$TMPDIR/arbeitsplan-u`), Stand HEAD `7aa4daf` plus diese Änderungen.
+
+- `npm run build`: läuft durch, 150 PDFs, keine Warnung.
+- `npm run check`: 0 Fehler, 0 Warnungen, 1 Hinweis. Der Hinweis steht in `tests/objektkarte.spec.ts` (`webkitMaskImage` ist veraltet) und gehört zur Objektkarte, nicht zu dieser Arbeit.
+- `npx prettier --check .`: sauber.
+- `npm run test:content`: die vier erwarteten Negativtests bestehen.
+- Playwright, ganze Suite: 3851 bestanden, 1175 übersprungen, 8 fehlgeschlagen. Sechs davon waren ein Test (M-01 in allen sechs Projekten): Die Überblendung hatte eine feste Dauer statt der Bewegungs-Tokens. Das ist behoben (`--dur-half`, `--ease-sweep`). Zwei waren die Bild-Baselines des Arbeitsplans von BR-01 (laptop und mobile). Ich habe die neuen Bilder angesehen: Sie zeigen genau den neuen Arbeitsplan. Diese zwei Baselines sind erneuert. Danach bestehen `design`, `regression`, `step-carousel`, `step-graphics` und `step-drawings` ganz. Die ganze Suite ist nach diesen zwei Korrekturen nicht noch einmal gelaufen.
+- Neu: `tests/step-carousel.spec.ts`. Es prüft Punkte und Titel, Klick, Tastatur und Fokus, den Takt mit gestellter Uhr, Pause bei Maus und Fokus, Stopp nach Klick und Weiterlauf nach dem Zurückscrollen, weniger Bewegung, dass nichts springt (auch beim Laden), die Lage neben oder unter dem Text, die Punkte am Handy, keine doppelten Kennungen (Rezepte, Starter, Prüfseite), ohne Skript und Druck.
+- Angepasst: `tests/step-graphics.spec.ts` (Orte je Brot mit 04, 09 und 06 bei Toast, Focaccia, Ciabatta; Temperaturen je Brot; „4–5× von allen Seiten“) und `tests/step-drawings.spec.ts` (Zeichnungen im Karussell statt in der Phasenspalte, Name als Titel).
+- Der Bau bricht weiter ab, wenn ein Bild an einem Schritt steht, dessen Text es nicht nennt. Das gilt jetzt auch für Temperatur und Zeit der Backschritte von Toast, Focaccia, Ciabatta und Baguette.
+
+### Offen für Valentin
+
+- Bildgröße: Die Bilder sind so groß wie auf der Prüfseite (164 px breit). Sollen sie größer werden? Das ginge nur mit einer dritten Maßstabsstufe oder dickeren Linien.
+- Takt: 1,5 s pro Bild. Passt das, oder lieber 1 s oder 2 s?
+- Nach einem Klick bleibt der Schritt stehen, bis er aus dem Bild gescrollt war. Passt das, oder soll er nach ein paar Sekunden von selbst weiterlaufen?
+- Focaccia und Ciabatta zeigen am Backschritt nur Temperatur und Zeit. Soll eine Blech-Zeichnung dazukommen (siehe oben)?
+- Toast: Passt die Toastform aus dem Equipment unter der Temperatur?
+- Starter-Seite: Grafik 07 bleibt als Reihe von vier Bildern. Oder soll sie auch ein Bild mit Punkten werden?
+- Die Titel über den Bildern sind die Titel der Prüfseite. „Auf der Arbeitsfläche spannen“ und „Einrollen beim Formen“ sind lang. Sollen sie kürzer werden (zum Beispiel „Spannen“, „Einrollen“)?
+- Reihenfolge am Backschritt: Soll der Schnitt vor „Vom Gärkorb in den Topf“ stehen statt danach?
+- Handy: Bei 13 Bildern sind die Punkte 22 px breit (44 px hoch). Reicht das, oder lieber zwei Reihen?
