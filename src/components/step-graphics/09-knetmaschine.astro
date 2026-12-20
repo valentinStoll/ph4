@@ -5,38 +5,33 @@
  * wrapper: it reuses the stand mixer of the equipment sheet
  * (EquipmentFigure, kind "mixer") as it is, without copying or restyling it,
  * so the work plan can show it like the other step drawings
- * (src/lib/stepDrawings.ts, kind "kneader"). One frame, 164px wide like the
+ * (src/lib/stepDrawings.ts, kind "kneader"). One frame, the square of the
  * frames of 01 to 08; the drawing keeps its fixed equipment scale.
  *
- * The word "Kneten" stands above it where it is shown (the label of the step
- * carousel, the title on the check page), not in the drawing.
+ * The word "Kneten" stands in the strip under it in the work plan (`title`,
+ * given by the step carousel) and as the title on the check page.
  */
 import '../../styles/drawing.css';
 import './step-frame.css';
-import DraftTag from '../DraftTag.astro';
+import StepCaption from './StepCaption.astro';
 import EquipmentFigure from '../EquipmentFigure.astro';
+
+interface Props {
+  /** The move of the hands in the strip of the frame ("Kneten"); the step carousel gives it. */
+  title?: string;
+}
+
+const { title } = Astro.props;
 ---
 
 <figure class="step-graphic step-graphic-09" data-step-graphic="09">
   <div class="step-graphic__frames">
     <div class="step-graphic__frame step-graphic-09__frame">
       <EquipmentFigure kind="mixer" />
+      <StepCaption title={title} />
     </div>
   </div>
-  <p class="drawing-note step-graphic__note">
-    beschriftungen
-    <DraftTag />
-  </p>
   <figcaption class="visually-hidden">
     Die Knetmaschine mit Schüssel und Knethaken: Hier wird der Teig geknetet.
   </figcaption>
 </figure>
-
-<style>
-  /* The mixer keeps its equipment size; it stands on the lower edge of the frame. */
-  .step-graphic-09__frame {
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
-  }
-</style>

@@ -8,18 +8,26 @@
  * the work (`stepPicturesOf`, src/lib/stepDrawings.ts). The starter page
  * shows drawing 07 the same way.
  *
- * The box is a sheet like the equipment sheet: 2px ink frame, the sheet tone
- * as ground. A "picture" is ONE FRAME of a drawing, at the size it was drawn
- * (lines stay 1px and 2px, the scale stays 6px per cm): one frame shows at a
- * time, the others lie under it in the same grid cell, so the box is as high
- * as the tallest frame and nothing moves when the frame changes. Above the
- * frame stands the move of the hands ("Dehnen").
+ * The box (Valentin's addendum, 2026-12-20): "Das Bild ist quadratisch, mit
+ * hellem Hintergrund. Darunter ein dunkler Teil, in dem die Beschriftung
+ * klein steht. Sie erklärt nur jeweils den Schritt. … Die Pfeile stehen
+ * außerhalb des Kastens, darunter."
  *
- * Two arrow buttons step through the frames, and "2 / 7" says where the
- * series stands; there are no dots. On a laptop the buttons and the position
- * are the foot of the box (three cells, like a title block); on a phone the
- * arrows stand left and right of the frame, 44px wide and as high as the
- * frame, and the position stands top right, so the box needs no extra row.
+ * - The box has a 2px ink frame. Its picture is a square on the sheet tone,
+ *   the same size everywhere (192px, step-frame.css): a "picture" is ONE
+ *   FRAME of a drawing, centred in the square at the size it was drawn (lines
+ *   stay 1px and 2px, the scales stay true). One frame shows at a time, the
+ *   others lie under it in the same grid cell, so nothing moves when the
+ *   frame changes.
+ * - Under the square is the dark strip (ink ground, light words): the move of
+ *   the hands ("Dehnen", display face) and under it the words of this frame
+ *   ("rand greifen", mono). The move stands in the strip, not above the box,
+ *   so the box is one closed object with nothing around it but the arrows,
+ *   and a picture without words of its own ("Kneten") still has its strip.
+ *   The frames carry no number: "2 / 8" under the box already says where the
+ *   series stands. No note lines, no "entwurf" tag.
+ * - Under the box, outside it: arrow, position "2 / 8", arrow. No dots. The
+ *   arrows are 44px wide; on a phone they are 44px high too.
  *
  * The frames change by themselves (every 1.5 s, a crossfade of half a beat)
  * while the step is in view. The run pauses under the pointer and while an
@@ -27,11 +35,11 @@
  * runs again. With `prefers-reduced-motion` there is no run and no fade; the
  * arrows work.
  *
- * Without the script (and in print) all frames stand in rows in the box, as
- * on the check page: the carousel layout sits in
- * `@media screen and (scripting: enabled)`. The drawings are the components
- * as they are; several plans and steps render the same drawing, `instance`
- * keeps the ids of their clip paths apart.
+ * Without the script (and in print) all frames stand in rows, each a box of
+ * its own with its dark strip, and there are no arrows: the carousel layout
+ * sits in `@media screen and (scripting: enabled)`. The drawings are the
+ * components as they are; several plans and steps render the same drawing,
+ * `instance` keeps the ids of their clip paths apart.
  *
  * Inactive frames are only transparent, not removed: a screen reader reads
  * all captions in order; every drawing brings its own text alternative.
@@ -91,44 +99,61 @@ const DRAFT_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as c
 
 {pictures.length > 0 && (
   <div class="step-carousel" data-step-carousel data-step={number} data-frames={frameCount}>
-    {pictures.map((picture, index) => (
-      <div
-        class:list={['step-carousel__picture', index === 0 && 'is-active']}
-        data-picture={kindOf(picture)}
-      >
-        <p class="step-carousel__label">{picture.label}</p>
-        {picture.from === 'drawing' && (
-          <StepDrawings drawing={picture.drawing} number={number} instance={instance} />
-        )}
-        {picture.from === 'graphic' && picture.graphic.kind === 'stretch-fold' && (
-          <StretchFold
-            instance={instance}
-            pulls={picture.graphic.pulls ?? false}
-            total={picture.graphic.total}
-          />
-        )}
-        {picture.from === 'graphic' && picture.graphic.kind === 'coil-fold' && (
-          <CoilFold instance={instance} />
-        )}
-        {picture.from === 'graphic' && picture.graphic.kind === 'roll-up' && <RollUp />}
-        {picture.from === 'graphic' && picture.graphic.kind === 'bench-tension' && (
-          <BenchTension instance={instance} />
-        )}
-        {picture.from === 'graphic' && picture.graphic.kind === 'stitch' && <Stitch />}
-        {picture.from === 'graphic' && picture.graphic.kind === 'kneader' && <Kneader />}
-        {picture.from === 'graphic' && picture.graphic.kind === 'basket-to-pot' && (
-          <BasketToPot instance={instance} cutMeasure={picture.graphic.cutMeasure ?? false} />
-        )}
-        {picture.from === 'graphic' &&
-          picture.graphic.kind === 'bake' &&
-          (picture.graphic.oven ? (
-            <Bake vessel={picture.graphic.oven.vessel} phases={picture.graphic.oven.phases} />
-          ) : (
-            <Bake recipe={recipeCode} plan={plan?.id} instance={instance} />
-          ))}
-        {picture.from === 'starter-feeding' && <StarterFeeding />}
-      </div>
-    ))}
+    <div class="step-carousel__box">
+      {pictures.map((picture, index) => (
+        <div
+          class:list={['step-carousel__picture', index === 0 && 'is-active']}
+          data-picture={kindOf(picture)}
+          data-label={picture.label}
+        >
+          {picture.from === 'drawing' && (
+            <StepDrawings
+              drawing={picture.drawing}
+              number={number}
+              instance={instance}
+              title={picture.label}
+            />
+          )}
+          {picture.from === 'graphic' && picture.graphic.kind === 'stretch-fold' && (
+            <StretchFold instance={instance} title={picture.label} />
+          )}
+          {picture.from === 'graphic' && picture.graphic.kind === 'coil-fold' && (
+            <CoilFold instance={instance} title={picture.label} />
+          )}
+          {picture.from === 'graphic' && picture.graphic.kind === 'roll-up' && (
+            <RollUp title={picture.label} />
+          )}
+          {picture.from === 'graphic' && picture.graphic.kind === 'bench-tension' && (
+            <BenchTension instance={instance} title={picture.label} />
+          )}
+          {picture.from === 'graphic' && picture.graphic.kind === 'stitch' && (
+            <Stitch title={picture.label} />
+          )}
+          {picture.from === 'graphic' && picture.graphic.kind === 'kneader' && (
+            <Kneader title={picture.label} />
+          )}
+          {picture.from === 'graphic' && picture.graphic.kind === 'basket-to-pot' && (
+            <BasketToPot
+              instance={instance}
+              cutMeasure={picture.graphic.cutMeasure ?? false}
+              title={picture.label}
+            />
+          )}
+          {picture.from === 'graphic' &&
+            picture.graphic.kind === 'bake' &&
+            (picture.graphic.oven ? (
+              <Bake
+                vessel={picture.graphic.oven.vessel}
+                phases={picture.graphic.oven.phases}
+                title={picture.label}
+              />
+            ) : (
+              <Bake recipe={recipeCode} plan={plan?.id} instance={instance} title={picture.label} />
+            ))}
+          {picture.from === 'starter-feeding' && <StarterFeeding title={picture.label} />}
+        </div>
+      ))}
+    </div>
     {frameCount > 1 && (
       <div class="step-carousel__controls" role="group" aria-label={groupLabel}>
         {(['previous', 'next'] as const).map((direction) => (
@@ -150,12 +175,7 @@ const DRAFT_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as c
             </svg>
           </button>
         ))}
-        <p
-          class="step-carousel__position"
-          data-carousel-position
-          aria-hidden="true"
-          style={`--position-chars: ${`${frameCount} / ${frameCount}`.length}`}
-        >
+        <p class="step-carousel__position" data-carousel-position aria-hidden="true">
           1 / {frameCount}
         </p>
         <p class="visually-hidden" data-carousel-status aria-live="polite" />
@@ -171,134 +191,88 @@ const DRAFT_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as c
 </script>
 
 <style is:global>
-  /*
-   * The box: a sheet like the equipment sheet (2px ink frame, sheet tone). In
-   * a table cell or a display heading it sets its own face.
-   */
+  /* In a table cell or a display heading the box sets its own face. */
   .step-carousel {
-    box-sizing: border-box;
-    width: fit-content;
     max-width: 100%;
-    padding: var(--carousel-pad);
-    border: var(--rule) solid var(--ink);
-    background: var(--sheet);
     font-weight: 400;
     letter-spacing: 0;
-    --carousel-pad: 10px;
-    /* Paper-filled parts of a drawing take the tone of the box. */
-    --drawing-paper: var(--sheet);
   }
 
-  /* The move of the hands above its frames: display face, smallest step of the scale. */
-  .step-carousel__label {
-    margin: 0 0 8px;
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: var(--fs-display-xs);
-    line-height: 1;
-    text-transform: uppercase;
+  /*
+   * Without the script, and in print: every frame is a box of its own (the
+   * square and its strip, step-frame.css), all in rows.
+   */
+  .step-carousel__box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
   }
 
-  /* Without the script, and in print: every picture with all its frames, one under the other. */
-  .step-carousel__picture + .step-carousel__picture {
-    margin-top: 24px;
+  .step-carousel__picture,
+  .step-carousel__picture > .step-graphic {
+    display: contents;
   }
 
   .step-carousel__controls {
     display: none;
   }
 
-  /* A small drawing is as wide as it is drawn, at least a frame. */
-  .step-carousel .step-drawings__frame {
-    width: auto;
-    min-width: 164px;
+  /* In a box every strip has room for the move and one line of words. */
+  .step-carousel .step-graphic__caption {
+    min-height: 51px;
   }
 
   @media screen and (scripting: enabled) {
     /*
-     * One column, four rows: label, frame, note, foot. Pictures and figures
-     * are no boxes of their own, so all labels share row 1, all frames row 2
-     * and all notes row 3; what is not shown is transparent. The frames give
-     * the box its width; labels and notes wrap inside it.
+     * ONE box: all frames lie on each other in its one grid cell; what is not
+     * shown is transparent. The light ground is the
+     * box's own, and under the strips lies an ink ground of the box
+     * (`::after`), so in a crossfade only the drawing and the words change:
+     * frame and strip stand still.
      */
     .step-carousel {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto auto auto auto;
+      width: fit-content;
     }
 
-    .step-carousel__picture,
-    .step-carousel__picture > .step-graphic {
-      display: contents;
+    .step-carousel__box {
+      display: grid;
+      width: fit-content;
+      border: var(--rule) solid var(--ink);
+      background: var(--sheet);
+      --step-square: 192px;
+    }
+
+    /* Everything under the square. */
+    .step-carousel__box::after {
+      content: '';
+      grid-area: 1 / 1;
+      margin-top: var(--step-square);
+      background: var(--ink);
     }
 
     /* Clip-path holders and the like: out of the grid. */
-    .step-carousel__picture
-      > .step-graphic
-      > :not(.step-graphic__frames, .step-graphic__note, figcaption) {
+    .step-carousel__picture > .step-graphic > :not(.step-graphic__frames) {
       position: absolute;
-    }
-
-    .step-carousel__label,
-    .step-carousel .step-graphic__note {
-      grid-column: 1 / -1;
-      /* As wide as the frame: they wrap, they never widen the box. */
-      width: 0;
-      min-width: 100%;
-    }
-
-    .step-carousel__label {
-      grid-row: 1;
     }
 
     .step-carousel .step-graphic__frames {
       display: grid;
-      grid-row: 2;
-      grid-column: 1 / -1;
+      grid-area: 1 / 1;
       gap: 0;
-      align-items: start;
-      justify-items: start;
-      /* The boxes of one work plan are as wide as its widest drawing (WorkPlan.astro). */
-      min-width: var(--carousel-frame-width, 0);
+      /* Above the ink ground of the strip. */
+      z-index: 1;
     }
 
     .step-carousel .step-graphic__frame {
       grid-area: 1 / 1;
-    }
-
-    /*
-     * The versions of one drawing per amount (ciabatta) lie on each other and
-     * keep their place: the amount buttons change the drawing, not its height.
-     */
-    .step-carousel .step-drawings__frame {
-      display: grid;
-    }
-
-    .step-carousel .step-drawings__frame > .step-drawing {
-      grid-area: 1 / 1;
-    }
-
-    .step-carousel .step-drawings__frame > .step-drawing[hidden] {
-      display: block;
-      visibility: hidden;
-    }
-
-    .step-carousel .step-graphic__note {
-      grid-row: 3;
-      margin-top: 8px;
-    }
-
-    .step-carousel__label,
-    .step-carousel .step-graphic__note,
-    .step-carousel .step-graphic__frame {
+      border: 0;
+      background: none;
       opacity: 0;
       pointer-events: none;
       /* Half a beat, the curve of things that travel across the surface (motion tokens). */
       transition: opacity var(--dur-half) var(--ease-sweep);
     }
 
-    .step-carousel__picture.is-active > .step-carousel__label,
-    .step-carousel__picture.is-active .step-graphic__note,
     .step-carousel .step-graphic__frame.is-active,
     /* Before the script has run: the first frame of the first picture. */
     .step-carousel:not([data-ready])
@@ -308,14 +282,12 @@ const DRAFT_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as c
       pointer-events: auto;
     }
 
-    /* The foot of the box: arrow, position, arrow; three cells with thin rules. */
+    /* Under the box, outside it: arrow, position, arrow. */
     .step-carousel__controls {
       display: grid;
-      grid-row: 4;
-      grid-column: 1 / -1;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      margin: var(--carousel-pad) calc(-1 * var(--carousel-pad)) calc(-1 * var(--carousel-pad));
-      border-top: var(--rule-thin) solid var(--ink);
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+      align-items: center;
+      margin-top: 6px;
     }
 
     .step-carousel__arrow {
@@ -331,7 +303,7 @@ const DRAFT_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as c
       transition:
         background-color var(--dur-fast) var(--ease),
         color var(--dur-fast) var(--ease);
-      /* The focus corners stand inside the cell. */
+      /* The focus corners stand inside the button. */
       --vf-offset: -4px;
       --vf-travel: 4px;
       --vf-size: 8px;
@@ -371,76 +343,27 @@ const DRAFT_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as c
     /* "2 / 7": mono, between the arrows. */
     .step-carousel__position {
       grid-area: 1 / 2;
-      align-self: stretch;
-      box-sizing: content-box;
-      /* As wide as its longest state ("13 / 13"): the arrows never move. */
-      width: calc(var(--position-chars, 5) * 1ch);
       margin: 0;
-      padding: 0 8px;
-      border-inline: var(--rule-thin) solid var(--ink);
       font-family: var(--font-mono);
       font-size: 10px;
-      line-height: 28px;
+      line-height: 1.5;
       text-align: center;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
 
     @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-      /*
-       * Phone: the box is as wide as the text column. The arrows stand left
-       * and right of the frame (44px wide, as high as the frame), the
-       * position top right; no row of its own for them.
-       */
-      .step-carousel {
-        width: 100%;
-        grid-template-columns: 44px minmax(0, 1fr) 44px;
-        grid-template-rows: auto auto auto;
-        --carousel-pad: 8px;
-      }
-
-      .step-carousel__label {
-        grid-column: 1 / 3;
-      }
-
-      .step-carousel .step-graphic__frames {
-        grid-column: 2;
-        justify-items: center;
-      }
-
+      /* Phone: the arrows are touch targets of 44px, directly under the box. */
       .step-carousel__controls {
-        display: contents;
+        margin-top: 0;
       }
 
       .step-carousel__arrow {
-        grid-row: 2;
-        align-self: stretch;
-        height: auto;
-        min-height: 44px;
-      }
-
-      .step-carousel__arrow--previous {
-        grid-column: 1;
-      }
-
-      .step-carousel__arrow--next {
-        grid-column: 3;
-      }
-
-      .step-carousel__position {
-        grid-area: 1 / 3;
-        align-self: start;
-        justify-self: end;
-        padding: 0;
-        text-align: right;
-        border: 0;
-        line-height: 16px;
+        height: 44px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .step-carousel__label,
-      .step-carousel .step-graphic__note,
       .step-carousel .step-graphic__frame,
       .step-carousel__arrow {
         transition: none;

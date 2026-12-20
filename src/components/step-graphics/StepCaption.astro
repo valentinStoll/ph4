@@ -1,0 +1,25 @@
+---
+/**
+ * The dark strip under the picture of a frame (Valentin, 2026-12-20: "Darunter
+ * ein dunkler Teil, in dem die Beschriftung klein steht. Sie erklärt nur
+ * jeweils den Schritt"). It holds the words of this frame (the slot) and,
+ * where the drawing is a picture of a work-plan step, the move of the hands
+ * above them (`title`, "Dehnen"). A frame with neither has no strip.
+ *
+ * Styles: step-frame.css.
+ */
+interface Props {
+  /** The move of the hands ("Dehnen"); the step carousel gives it. */
+  title?: string;
+}
+
+const { title } = Astro.props;
+const words = Astro.slots.has('default') ? (await Astro.slots.render('default')).trim() : '';
+---
+
+{(title || words) && (
+  <p class="step-graphic__caption">
+    {title && <span class="step-graphic__title">{title}</span>}
+    {words && <span class="step-graphic__words" set:html={words} />}
+  </p>
+)}

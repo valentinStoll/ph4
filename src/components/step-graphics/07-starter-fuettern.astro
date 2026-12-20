@@ -21,9 +21,16 @@
  */
 import '../../styles/drawing.css';
 import './step-frame.css';
-import DraftTag from '../DraftTag.astro';
+import StepCaption from './StepCaption.astro';
 import { getStarter } from '../../lib/recipes';
 import { arrowHead } from './shared-arrow';
+
+interface Props {
+  /** The move of the hands in the strip of every frame ("Dehnen"); the step carousel gives it. */
+  title?: string;
+}
+
+const { title } = Astro.props;
 
 const starter = (await getStarter()).data;
 /** "1:1:1" from the starter content, set with thin spaces around the colons. */
@@ -109,10 +116,7 @@ const STIR_ARROW_HEAD = arrowHead(64.6, 28.2, -16);
         <path class="drawing__thin" d={REST_SURFACE}></path>
         <path class="drawing__edge" d={GLASS}></path>
       </svg>
-      <p class="drawing-note step-graphic__caption">
-        <span class="step-graphic__number">1</span>
-        {DRAFT_CAPTIONS[0]}
-      </p>
+      <StepCaption title={title}>{DRAFT_CAPTIONS[0]}</StepCaption>
     </li>
 
     <li class="step-graphic__frame" data-frame="parts">
@@ -148,12 +152,10 @@ const STIR_ARROW_HEAD = arrowHead(64.6, 28.2, -16);
           {DRAFT_LABELS.starter}
         </text>
       </svg>
-      <p class="drawing-note step-graphic__caption">
-        <span class="step-graphic__number">2</span>
-        <span>
-          {DRAFT_CAPTIONS[1]} <span class="step-graphic-07__ratio">{ratio}</span>
-        </span>
-      </p>
+      <StepCaption title={title}>
+        {`${DRAFT_CAPTIONS[1]} `}
+        <span class="step-graphic-07__ratio">{ratio}</span>
+      </StepCaption>
     </li>
 
     <li class="step-graphic__frame" data-frame="stir">
@@ -188,10 +190,7 @@ const STIR_ARROW_HEAD = arrowHead(64.6, 28.2, -16);
         <path class="drawing__thin" d="M86 27.9A20 7 0 1 1 63.1 28.6"></path>
         <polygon class="drawing__arrowhead" points={STIR_ARROW_HEAD}></polygon>
       </svg>
-      <p class="drawing-note step-graphic__caption">
-        <span class="step-graphic__number">3</span>
-        {DRAFT_CAPTIONS[2]}
-      </p>
+      <StepCaption title={title}>{DRAFT_CAPTIONS[2]}</StepCaption>
     </li>
 
     <li class="step-graphic__frame" data-frame="mark">
@@ -233,17 +232,9 @@ const STIR_ARROW_HEAD = arrowHead(64.6, 28.2, -16);
           {DRAFT_LABELS.doubled}
         </text>
       </svg>
-      <p class="drawing-note step-graphic__caption">
-        <span class="step-graphic__number">4</span>
-        {DRAFT_CAPTIONS[3]}
-      </p>
+      <StepCaption title={title}>{DRAFT_CAPTIONS[3]}</StepCaption>
     </li>
   </ol>
-
-  <figcaption class="drawing-note step-graphic__note">
-    beschriftungen
-    <DraftTag />
-  </figcaption>
 </figure>
 
 <style>

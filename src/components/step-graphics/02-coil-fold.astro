@@ -15,8 +15,8 @@
  * Dough is the dot raster "Teig"; the hands are thin outlines on paper.
  *
  * Static inline SVG, no script. Frames have a fixed size (1px per unit), so
- * lines stay 1px and 2px and the raster stays on its 6px grid. Number and
- * word of a frame are an HTML caption under it, as in drawing 07. The frames
+ * lines stay 1px and 2px and the raster stays on its 6px grid. The word of a
+ * frame stands in the dark strip under it (StepCaption.astro). The frames
  * sit in a row and wrap; in a narrow column they stack.
  * Line types: src/styles/drawing.css; the page renders <DrawingPatterns />.
  *
@@ -24,7 +24,7 @@
  */
 import '../../styles/drawing.css';
 import './step-frame.css';
-import DraftTag from '../DraftTag.astro';
+import StepCaption from './StepCaption.astro';
 import { pathOf, smooth, type Point } from './03-einrollen.geometry';
 import {
   BOWL_BASE_LINE,
@@ -144,9 +144,11 @@ interface Props {
    * renders every plan): makes the ids of its clip paths unique.
    */
   instance?: string;
+  /** The move of the hands in the strip of every frame ("Dehnen"); the step carousel gives it. */
+  title?: string;
 }
 
-const { instance = '' } = Astro.props;
+const { instance = '', title } = Astro.props;
 const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
 /** Id of a clip path of one frame, unique per instance. */
 const clipId = (part: string, frameNumber: number) => `sg02-${part}-${frameNumber}${instance}`;
@@ -208,17 +210,10 @@ const clipId = (part: string, frameNumber: number) => `sg02-${part}-${frameNumbe
             )}
           </g>
         </svg>
-        <p class="drawing-note step-graphic__caption">
-          <span class="step-graphic__number">{frame.number}</span>
-          <span>{frame.label}</span>
-        </p>
+        <StepCaption title={title}>{frame.label}</StepCaption>
       </li>
     ))}
   </ol>
-  <p class="drawing-note step-graphic__note">
-    beschriftungen
-    <DraftTag />
-  </p>
   <figcaption class="visually-hidden">
     Falten (Coil Folds) in vier Bildern, das Gefäß von der Seite: Mit beiden Händen mittig unter den
     Teig greifen, anheben, bis sich die Enden lösen, und so ablegen, dass sich ein Ende unter den

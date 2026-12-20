@@ -80,9 +80,8 @@ function pick(carousel: Carousel, index: number) {
   carousel.heldUntil = Date.now() + STEP_CAROUSEL_RESUME_MS;
   show(carousel, index);
   if (carousel.status) {
-    const label = carousel.root
-      .querySelector('.step-carousel__picture.is-active > .step-carousel__label')
-      ?.textContent?.trim();
+    const label = carousel.root.querySelector<HTMLElement>('.step-carousel__picture.is-active')
+      ?.dataset.label;
     // TODO(valentin): draft wording, heard by screen readers only.
     carousel.status.textContent =
       `Bild ${carousel.index + 1} von ${carousel.frames.length}` + (label ? `: ${label}` : '');

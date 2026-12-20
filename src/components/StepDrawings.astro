@@ -3,9 +3,10 @@
  * Drawings at the work plan (ideas round I-13 b, Valentin 2026-12-19): one
  * small drawing of a step, static SVG, no script. Since the work-plan rebuild
  * (2026-12-20) it is one picture of the step carousel (StepCarousel.astro),
- * in the frame markup of the work-step drawings (step-frame.css); the phase
- * column holds no drawing any more. Its name ("Stockgare") is the label the
- * carousel shows above it (src/lib/stepDrawings.ts), not a line of its own.
+ * in the frame markup of the work-step drawings (step-frame.css: a square
+ * picture and a dark strip under it); the phase column holds no drawing any
+ * more. Its name ("Stockgare") stands in the strip (`title`, given by the
+ * carousel from src/lib/stepDrawings.ts).
  *
  * - rise (at the Stockgare; redrawn 2026-12-20, Valentin: "noch nicht an den
  *   neuen Stil angeglichen"): the bowl of drawings 01 and 02 in section
@@ -14,7 +15,7 @@
  *   risen to the goal of this bread; the dashed line is the dough at the
  *   start (Strichlinie = before, as in drawing 06). The goal ("+50 %") hangs
  *   on the one blue measure between the two levels, outside the bowl. The
- *   caption is "1 | bis +50 % volumen", in the words of the step.
+ *   words in the strip are "bis +50 % volumen", in the words of the step.
  * - cut: no drawing of its own any more. How the cut is set is a frame of
  *   drawing 05, before the lid goes on (05-gaerkorb-topf.astro).
  *
@@ -23,8 +24,9 @@
  * rolls and tin-rise (toast), dimples and dimple-section (focaccia), divide
  * (ciabatta; one drawing per number of pieces, `data-factors` names the
  * amounts it stands at, the recipe controls show the one of the chosen amount
- * and without the script the 1× drawing stands). The words inside these drawings are drafts, as the mono line
- * below each drawing says ("entwurf").
+ * and without the script the 1× drawing stands). The words inside these
+ * drawings are drafts (TODO(valentin) below); the page no longer says so
+ * (Valentin, 2026-12-20: the line "beschriftungen entwurf" goes).
  *
  * Style round 2026-12-20 (docs/SPEC.md §12): dough is drawn with the 1px line
  * here too, the 2px edge is for tin and tray; arrows are the one shared arrow
@@ -41,8 +43,8 @@
  * The step text says the same as the drawing, so every drawing is aria-hidden.
  */
 import '../styles/drawing.css';
-import DraftTag from './DraftTag.astro';
 import './step-graphics/step-frame.css';
+import StepCaption from './step-graphics/StepCaption.astro';
 import { goalPercents, type StepDrawing } from '../lib/stepDrawings';
 import { straightArrow } from './step-graphics/shared-arrow';
 import {
@@ -63,17 +65,19 @@ interface Props {
    * renders every plan): makes the id of its clip path unique.
    */
   instance?: string;
+  /** The name of the drawing in the strip of its frame ("Stockgare"); the step carousel gives it. */
+  title?: string;
 }
 
-const { drawing, number, instance = '' } = Astro.props;
+const { drawing, number, instance = '', title } = Astro.props;
 
 /** Pixels per centimetre: the scale "Arbeit" of the work-step drawings. */
 const CM = 6;
 const round = (value: number) => Math.round(value * 100) / 100;
 /** "1 cm" with the glued space of the site. */
 const glued = (text: string) => text.replace(/ /g, '\u00A0');
-/** Width of a mono label at 10px (0.6em per character). */
-const labelWidth = (text: string) => text.length * 6;
+/** Width of a mono label at 10px (the mono is 0.7em wide per character). */
+const labelWidth = (text: string) => text.length * 7;
 
 /** An arrow to the right, from x to x: thin line and solid head. */
 const arrowRight = (from: number, to: number, y: number) => straightArrow([from, y], [to, y]);
@@ -147,7 +151,8 @@ function toastRolls() {
 function tinRise(measure: string) {
   const { cm, left, width, height } = TIN;
   const right = left + width;
-  const rim = 10;
+  // Room above the tin for the lid line and the measure on its shelf.
+  const rim = 28;
   const base = rim + height;
   const [near, far] = (measure.match(/\d+(,\d+)?/g) ?? []).map(
     (value) => Number(value.replace(',', '.')) * cm,
@@ -161,8 +166,12 @@ function tinRise(measure: string) {
   const startValley = startCrest + 3;
   const measureX = right + 7;
   const labelX = measureX + 5;
+  // The measure hangs on the blue line, on a shelf above the lid (as "+50 %" at the Stockgare):
+  // beside the line it would not fit the square of the frame.
+  const shelfY = rim - 14;
+  const shelfLeft = round(measureX + 7 - labelWidth(measure));
   return {
-    width: labelX + labelWidth(measure),
+    width: Math.ceil(labelX + labelWidth('start')),
     height: base + 3,
     tin: `M${left} ${rim}V${base}H${right}V${rim}`,
     lid: `M${left - 2} ${rim - 5}H${right + 2}`,
@@ -171,7 +180,8 @@ function tinRise(measure: string) {
     start: `M${left} ${startValley}${domes(left, right, startCrest, startValley, 3)}`,
     bounds: `M${right} ${rim}H${measureX + 3}M${right} ${crest}H${measureX + 3}M${right} ${rim + far}H${measureX + 3}`,
     measure: `M${measureX} ${rim}V${rim + far}M${measureX - 3} ${rim}h6M${measureX - 3} ${crest}h6M${measureX - 3} ${rim + far}h6`,
-    labelAt: [labelX, round(rim + (near + far) / 2 + 3.5)],
+    leader: `M${measureX} ${rim}V${shelfY}H${shelfLeft}`,
+    labelAt: [shelfLeft, shelfY - 3.5],
     startLeader: `M${right} ${startValley}H${measureX + 3}`,
     startLabelAt: [labelX, startValley + 3.5],
   };
@@ -448,8 +458,15 @@ function riseOf(goal: string) {
   };
 }
 
-/* TODO(valentin): draft, the line under the ciabatta drawing when the dough stays in one piece. */
+/* TODO(valentin): draft, the words under the ciabatta drawing when the dough stays in one piece. */
 const UNDIVIDED_NOTE = 'nicht teilen';
+/** The amounts at which the ciabatta stays in one piece. */
+const undividedFactors =
+  drawing.kind === 'divide'
+    ? Object.entries(drawing.piecesByFactor)
+        .filter(([, pieces]) => pieces === 1)
+        .map(([factor]) => factor)
+    : [];
 /* TODO(valentin): drafts, Einbau 24: the words inside the drawings. */
 /* TODO(valentin): draft, the caption of the Stockgare: "bis +50 % volumen" (the step says "bis etwa +50 % Volumen"). */
 const DRAFT_RISE_CAPTION = { before: 'bis', after: 'volumen' };
@@ -506,12 +523,6 @@ const DRAFT_LABELS = {
                   </text>
                 </g>
               </svg>
-              <span class="drawing-note step-graphic__caption">
-                <span class="step-graphic__number">1</span>
-                <span>
-                  {DRAFT_RISE_CAPTION.before} {glued(drawing.goal)} {DRAFT_RISE_CAPTION.after}
-                </span>
-              </span>
             </span>
           );
         }
@@ -599,7 +610,7 @@ const DRAFT_LABELS = {
                 <path class="drawing__hidden" d={tin.start} data-tin-rise="start" />
                 <path class="drawing__edge" d={tin.tin} />
                 <path class="drawing__hidden" d={tin.lid} data-tin-rise="lid" />
-                <path class="drawing__thin" d={tin.bounds + tin.startLeader} />
+                <path class="drawing__thin" d={tin.bounds + tin.startLeader + tin.leader} />
                 <path class="drawing__measure" d={tin.measure} />
                 <text
                   class="drawing__label"
@@ -741,19 +752,30 @@ const DRAFT_LABELS = {
                   </>
                 )}
               </svg>
-              {pieces === 1 && (
-                <span class="drawing-note step-drawings__caption">{UNDIVIDED_NOTE}</span>
-              )}
             </span>
           );
         });
       })()}
+      {drawing.kind === 'rise' ? (
+        <StepCaption title={title}>
+          {`${DRAFT_RISE_CAPTION.before} ${glued(drawing.goal)} ${DRAFT_RISE_CAPTION.after}`}
+        </StepCaption>
+      ) : drawing.kind === 'divide' ? (
+        <StepCaption title={title}>
+          {/* The words of the amounts at which the dough stays whole (recipeControls.ts shows them). */}
+          <span
+            data-drawing="divide-words"
+            data-factors={undividedFactors.join(' ')}
+            hidden={!undividedFactors.includes('1')}
+          >
+            {UNDIVIDED_NOTE}
+          </span>
+        </StepCaption>
+      ) : (
+        <StepCaption title={title} />
+      )}
     </div>
   </div>
-  <p class="drawing-note step-graphic__note">
-    beschriftungen
-    <DraftTag />
-  </p>
 </figure>
 
 <style is:global>
@@ -764,10 +786,5 @@ const DRAFT_LABELS = {
   /* The versions of one drawing per amount (ciabatta): one shows. */
   .step-drawing[hidden] {
     display: none;
-  }
-
-  .step-drawings__caption {
-    display: block;
-    margin-top: 8px;
   }
 </style>

@@ -36,8 +36,9 @@
  * rotation vary a little per step (`noteLook`), so the notes look drawn by hand.
  *
  * Pictures (work-plan rebuild, Valentin, 2026-12-20): a step has ONE place
- * for pictures, the step carousel (StepCarousel.astro), a framed box with
- * one frame at a time. On a laptop the box stands at the far right of the
+ * for pictures, the step carousel (StepCarousel.astro): a framed box, the
+ * same size at every step (a square picture and a dark strip of words), with
+ * one frame at a time and two arrows under it. On a laptop the box stands at the far right of the
  * plan, under the duration of its step and flush with the right edge of the
  * table: it reaches out of the text cell over the duration column, so the
  * step text only gives way by the rest of the box and the durations stay in
@@ -89,19 +90,6 @@ function noteLook(stepNumber: string, slot: number) {
 const hasPictures = (plan: RecipePlan, number: string) =>
   (stepPicturesOf(recipeCode, plan)[number] ?? []).length > 0;
 
-/**
- * The two small drawings that are wider than a frame of 164px (StepDrawings.astro:
- * the tin with its measure, the dimple in section). A plan that shows one of
- * them gives all its boxes that width, so the boxes of one plan have one left edge.
- */
-const WIDE_PICTURES: Record<string, number> = { 'tin-rise': 191, 'dimple-section': 177 };
-function frameWidthOf(plan: RecipePlan): number {
-  const kinds = Object.values(stepPicturesOf(recipeCode, plan))
-    .flat()
-    .map((picture) => (picture.from === 'drawing' ? picture.drawing.kind : ''));
-  return Math.max(164, ...kinds.map((kind) => WIDE_PICTURES[kind] ?? 0));
-}
-
 /** Groups consecutive steps of the same phase (one <tbody> each). */
 function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
   const runs: PhaseRun[] = [];
@@ -117,12 +105,7 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
 
 <div class="work-plan">
   {plans.map((plan) => (
-    <table
-      class="work-plan__table"
-      data-plan={plan.id}
-      hidden={plan.id !== activePlan}
-      style={`--carousel-frame-width: ${frameWidthOf(plan)}px`}
-    >
+    <table class="work-plan__table" data-plan={plan.id} hidden={plan.id !== activePlan}>
       <caption class="visually-hidden">Arbeitsplan „{plan.label}“</caption>
       <thead>
         <tr>

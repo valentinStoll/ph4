@@ -30,7 +30,7 @@
  */
 import '../../styles/drawing.css';
 import './step-frame.css';
-import DraftTag from '../DraftTag.astro';
+import StepCaption from './StepCaption.astro';
 import { arrowHeadPath, straightArrow } from './shared-arrow';
 import { LOAF_IN_POT, POT, POT_SCALE, loafCutDetail } from './shared-pot';
 
@@ -43,9 +43,11 @@ interface Props {
    * after frame 3. `false`: no such frame. Default "1 cm" (check page).
    */
   cutMeasure?: string | false;
+  /** The move of the hands in the strip of every frame ("Dehnen"); the step carousel gives it. */
+  title?: string;
 }
 
-const { cutMeasure = '1 cm' } = Astro.props;
+const { cutMeasure = '1 cm', title } = Astro.props;
 /** "1 cm" with the glued space of the site. */
 const glued = (text: string) => text.replace(/ /g, '\u00A0');
 
@@ -234,10 +236,7 @@ const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
           {DRAFT_LABELS.seamUp}
         </text>
       </svg>
-      <p class="drawing-note step-graphic__caption">
-        <span class="step-graphic__number">1</span>
-        <span>{DRAFT_CAPTIONS[0]}</span>
-      </p>
+      <StepCaption title={title}>{DRAFT_CAPTIONS[0]}</StepCaption>
     </li>
 
     <li class="step-graphic__frame" data-frame="2">
@@ -263,10 +262,7 @@ const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
           {DRAFT_LABELS.hot}
         </text>
       </svg>
-      <p class="drawing-note step-graphic__caption">
-        <span class="step-graphic__number">2</span>
-        <span>{DRAFT_CAPTIONS[1]}</span>
-      </p>
+      <StepCaption title={title}>{DRAFT_CAPTIONS[1]}</StepCaption>
     </li>
 
     <li class="step-graphic__frame" data-frame="3">
@@ -297,10 +293,7 @@ const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
         <path class="drawing__section" d={POT.body} />
         <path class="drawing__edge" d={POT.handles} />
       </svg>
-      <p class="drawing-note step-graphic__caption">
-        <span class="step-graphic__number">3</span>
-        <span>{DRAFT_CAPTIONS[2]}</span>
-      </p>
+      <StepCaption title={title}>{DRAFT_CAPTIONS[2]}</StepCaption>
     </li>
 
     {cutMeasure && (
@@ -337,12 +330,7 @@ const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
             {glued(cutMeasure)}
           </text>
         </svg>
-        <p class="drawing-note step-graphic__caption">
-          <span class="step-graphic__number">4</span>
-          <span>
-            {glued(cutMeasure)} {DRAFT_CUT_CAPTION}
-          </span>
-        </p>
+        <StepCaption title={title}>{`${glued(cutMeasure)} ${DRAFT_CUT_CAPTION}`}</StepCaption>
       </li>
     )}
 
@@ -366,15 +354,8 @@ const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
         <path class="drawing__section" d={POT.lid} />
         <path class="drawing__edge" d={POT.knob} />
       </svg>
-      <p class="drawing-note step-graphic__caption">
-        <span class="step-graphic__number">{cutMeasure ? 5 : 4}</span>
-        <span>{DRAFT_CAPTIONS[3]}</span>
-      </p>
+      <StepCaption title={title}>{DRAFT_CAPTIONS[3]}</StepCaption>
     </li>
   </ol>
-  <p class="drawing-note step-graphic__note">
-    beschriftungen
-    <DraftTag />
-  </p>
   <figcaption class="visually-hidden">{SPOKEN}</figcaption>
 </figure>

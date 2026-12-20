@@ -5,19 +5,19 @@
  * geometry is shared with drawing 02, shared-bowl.ts), the
  * dough is the dot raster "Teig". In every frame the dough is ONE outline: the
  * part that is pulled up grows out of the mass and is never a second piece.
- * The quarter turn of the bowl is text under the frames, not a picture.
+ * The quarter turn of the bowl is no picture; the text alternative says it.
  *
  * Static inline SVG, no script. Frames have a fixed size (1px per unit), so
- * lines stay 1px and 2px and the raster stays on its 6px grid. Number and
- * word of a frame are an HTML caption under it, as in drawing 07. The frames
+ * lines stay 1px and 2px and the raster stays on its 6px grid. The word of a
+ * frame stands in the dark strip under it (StepCaption.astro). The frames
  * sit in a row and wrap; in a narrow column they stack.
  * Line types: src/styles/drawing.css; the page renders <DrawingPatterns />.
  *
- * TODO(valentin): the words in the frames and the line under them are drafts.
+ * TODO(valentin): the words under the frames are drafts.
  */
 import '../../styles/drawing.css';
 import './step-frame.css';
-import DraftTag from '../DraftTag.astro';
+import StepCaption from './StepCaption.astro';
 import {
   BOWL_BASE_LINE,
   BOWL_DOUGH_AT_REST,
@@ -69,22 +69,11 @@ interface Props {
    * renders every plan): makes the ids of its clip paths unique.
    */
   instance?: string;
-  /**
-   * The pulls of one round as the step text names them ("4" from "pro Runde
-   * 4 Züge"). `false` where the step names no number: the note then says
-   * the quarter turn only. Default "4" (check page).
-   */
-  pulls?: '4' | false;
-  /**
-   * The line under the frames where the step names no pulls of a round
-   * (Focaccia, Ciabatta: "4–5× von allen Seiten", Valentin, 2026-12-20). It
-   * stands in place of "insgesamt 4×". TODO(valentin): draft.
-   */
-  total?: string;
+  /** The move of the hands in the strip of every frame ("Dehnen"); the step carousel gives it. */
+  title?: string;
 }
 
-const { instance = '', total } = Astro.props;
-const pulls = total ? false : (Astro.props.pulls ?? '4');
+const { instance = '', title } = Astro.props;
 const frames = FRAMES.map((frame, index) => ({ ...frame, number: index + 1 }));
 /** Id of a clip path of one frame, unique per instance. */
 const clipId = (part: string, frameNumber: number) => `sg01-${part}-${frameNumber}${instance}`;
@@ -134,22 +123,12 @@ const clipId = (part: string, frameNumber: number) => `sg01-${part}-${frameNumbe
             </g>
           </g>
         </svg>
-        <p class="drawing-note step-graphic__caption">
-          <span class="step-graphic__number">{frame.number}</span>
-          <span>{frame.label}</span>
-        </p>
+        <StepCaption title={title}>{frame.label}</StepCaption>
       </li>
     ))}
   </ol>
-  <p class="drawing-note step-graphic__note">
-    schüssel ¼ drehen,{pulls && ` insgesamt ${pulls}×,`}
-    {total && ` ${total},`} beschriftungen
-    <DraftTag />
-  </p>
   <figcaption class="visually-hidden">
     Dehnen in drei Bildern, die Schüssel im Schnitt: Den Teig am Rand greifen, hochziehen und über
-    den restlichen Teig legen. Danach die Schüssel um ein Viertel drehen
-    {pulls && ', insgesamt viermal'}
-    {total && `, ${total}`}.
+    den restlichen Teig legen. Danach die Schüssel um ein Viertel drehen.
   </figcaption>
 </figure>

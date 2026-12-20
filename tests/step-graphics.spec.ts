@@ -108,14 +108,32 @@ const shownGraphics = (page: Page) =>
               return frame.left >= box.left - 0.5 && frame.right <= box.right + 0.5;
             }),
           ),
+          // The move of the hands in the dark strip of every frame of the drawing.
           labels: figures.map((figure) =>
-            plain(
-              figure.closest('.step-carousel__picture')?.querySelector('.step-carousel__label')
-                ?.textContent,
-            ),
+            [
+              ...new Set(
+                [...figure.querySelectorAll('.step-graphic__frame')].map((frame) =>
+                  plain(frame.querySelector('.step-graphic__title')?.textContent),
+                ),
+              ),
+            ].join(' | '),
           ),
           notes: figures.map((figure) => plain(figure.textContent)),
-          drafts: figures.every((figure) => plain(figure.textContent).includes('entwurf')),
+          // The words seen at the figure: its dark strips and the words inside its drawings
+          // (not the text alternative).
+          seen: figures.map((figure) =>
+            [...figure.querySelectorAll('.step-graphic__caption, svg text, p')]
+              .map((part) => plain(part.textContent))
+              .join(' '),
+          ),
+          // Gone (Valentin, 2026-12-20): note lines, frame numbers and the "entwurf" tag.
+          strays: figures.reduce(
+            (count, figure) =>
+              count +
+              figure.querySelectorAll('.step-graphic__note, .step-graphic__number, .draft-tag')
+                .length,
+            0,
+          ),
           spoken: figures.every(
             (figure) =>
               plain(figure.querySelector('figcaption')?.textContent).length > 0 &&
@@ -162,7 +180,8 @@ for (const [slug, plans] of Object.entries(PLACES)) {
         expect(row.labels, 'every drawing names its move').toEqual(
           row.graphics.map((graphic) => LABELS[graphic!]),
         );
-        expect(row.drafts, 'every drawing marks its words as a draft').toBe(true);
+        expect(row.strays, 'no note line, no frame number, no "entwurf" tag').toBe(0);
+        expect(row.seen.join(' ')).not.toMatch(/entwurf|beschriftungen/);
         expect(row.spoken, 'text alternative, SVGs hidden from assistive technology').toBe(true);
       }
       // Every step that says "Dehnen und Falten" has drawings 01 and 02 (its
@@ -189,25 +208,22 @@ for (const [slug, plans] of Object.entries(PLACES)) {
   }
 }
 
-test('"insgesamt 4×" stands at Dehnen where the step says "pro Runde 4 Züge" and at Focaccia and Baguette; only Ciabatta says "4–5× von allen Seiten"', async ({
+test('Dehnen shows no note line: no "schüssel ¼ drehen", no "insgesamt 4×", no "4–5× von allen Seiten"', async ({
   page,
 }) => {
+  // Valentin, 2026-12-20 (addendum on the box): "Was wegkommt: Zeilen wie 'schüssel ¼ drehen,
+  // insgesamt 4×' und 'beschriftungen entwurf'." The strip explains only the frame.
   for (const slug of Object.keys(PLACES)) {
     await openPage(page, recipeUrl(slug));
-    const allSides = slug === 'br-07-ciabatta';
-    // Valentin, 2026-12-20: "Falten überall einheitlich '4×', auch bei Focaccia und Baguette."
-    const fourTimes = ['br-06-focaccia', 'br-08-baguette'].includes(slug);
     for (const row of await shownGraphics(page)) {
       if (row.graphics[0] !== '01') continue;
-      expect(row.notes[0].includes('insgesamt 4×'), slug).toBe(
-        row.stepText.includes('pro Runde 4 Züge') || fourTimes,
-      );
-      expect(row.notes[0].includes('insgesamt viermal'), slug).toBe(
-        row.stepText.includes('pro Runde 4 Züge'),
-      );
-      expect(row.notes[0]).toContain('schüssel ¼ drehen');
-      // Valentin's own words from the order (a draft), in place of "insgesamt 4×".
-      expect(row.notes[0].includes('4–5× von allen Seiten'), slug).toBe(allSides);
+      expect(row.seen[0], slug).not.toMatch(/schüssel|insgesamt|4–5×|von allen seiten/i);
+      // The words of the three frames, each under its move.
+      for (const words of ['rand greifen', 'hochziehen', 'über den teig legen'])
+        expect(row.seen[0].toLowerCase(), slug).toContain(words);
+      // The text alternative still says the quarter turn, without a number of pulls.
+      expect(row.notes[0]).toContain('Schüssel um ein Viertel drehen.');
+      expect(row.notes[0]).not.toContain('viermal');
     }
   }
 });
@@ -313,15 +329,15 @@ test("Backen outside the pot: the bread's own temperature and time, as its step 
       const figure = page.locator('.work-plan__table:not([hidden]) [data-step-graphic="06"]');
       await expect(figure).toHaveCount(1);
       await expect(figure).toHaveAttribute('data-vessel', vessel);
-      const shown = await figure
-        .locator('.step-graphic__frame')
-        .evaluateAll((frames) =>
-          frames.map((frame) =>
-            [...frame.querySelectorAll('p')].map((line) =>
-              (line.textContent ?? '').replace(/\s+/g, ' ').trim(),
-            ),
-          ),
-        );
+      const shown = await figure.locator('.step-graphic__frame').evaluateAll((frames) =>
+        // The temperature in the picture, the time in the dark strip under it.
+        frames.map((frame) =>
+          [
+            frame.querySelector('.step-graphic-06__picture .step-graphic-06__temperature'),
+            frame.querySelector('.step-graphic__caption .step-graphic-06__time'),
+          ].map((line) => (line?.textContent ?? '').replace(/\s+/g, ' ').trim()),
+        ),
+      );
       expect(shown, `${slug} ${plan}`).toEqual(phases);
       // Every number shown stands in the bake step of this plan.
       const stepText = (await figure
@@ -339,7 +355,7 @@ test("Backen outside the pot: the bread's own temperature and time, as its step 
       await expect(figure.locator('[data-equipment="loaf-tin"]')).toHaveCount(
         vessel === 'loaf-tin' ? 1 : 0,
       );
-      // One drawing per phase, 164px wide like every frame, lower than wide (it fits a square).
+      // One drawing per phase, 164px wide, lower than wide (it fits the square with its temperature).
       const sizes = await figure
         .locator('svg.drawing')
         .evaluateAll((drawings) =>
@@ -364,7 +380,7 @@ test("Backen outside the pot: the bread's own temperature and time, as its step 
 test('the tray drawings: tin and tray are 2px, dough 1px with the raster, steam as three arrows', async ({
   page,
 }) => {
-  const partsOf = (slug: string) =>
+  const partsOf = (_slug: string) =>
     page
       .locator('.work-plan__table:not([hidden]) [data-step-graphic="06"] svg.drawing')
       .evaluateAll((drawings) =>
@@ -453,17 +469,17 @@ test('how the cut is set: a frame of drawing 05, before the lid goes on', async 
         .locator('.step-graphic__caption')
         .evaluateAll((lines) =>
           lines.map((line) =>
-            [...line.querySelectorAll(':scope > span')]
-              .map((part) => (part.textContent ?? '').replace(/\s+/g, ' ').trim())
-              .join(' '),
+            (line.querySelector('.step-graphic__words')?.textContent ?? '')
+              .replace(/\s+/g, ' ')
+              .trim(),
           ),
         );
       expect(captions, `${slug} ${plan}`).toEqual([
-        '1 laib im gärkorb',
-        '2 über dem topf umdrehen',
-        '3 einschneiden',
-        '4 1 cm tief, schräg',
-        '5 deckel drauf',
+        'laib im gärkorb',
+        'über dem topf umdrehen',
+        'einschneiden',
+        '1 cm tief, schräg',
+        'deckel drauf',
       ]);
       const cut = figure.locator('[data-frame="cut"] svg');
       const parts = await cut.evaluate((svg) => {
@@ -691,7 +707,8 @@ test('starter page: "Starter füttern" stands first under "So füttere ich ihn"'
   // The ratio in the drawing is the one of the content (Fütterung: 1:1:1).
   expect(layout.ratio).toBe(true);
   expect(layout.text.replace(/\s/g, '')).toContain('1:1:1');
-  expect(layout.text).toContain('entwurf');
+  // No "entwurf" tag at the drawing any more (Valentin, 2026-12-20).
+  expect(layout.text).not.toMatch(/entwurf|beschriftungen/);
   expect(layout.raster, 'the dot raster "Teig" is on the page').toBe(true);
   expect(layout.animations).toBe(0);
   expect(layout.overflow).toBe(0);

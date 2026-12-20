@@ -2215,3 +2215,101 @@ Alles in der eigenen Kopie (`$TMPDIR/grafik-ae`), Stand HEAD `f6e2816` plus dies
 - Ciabatta: Passt ein Stück von der langen Seite, oder möchtest du die Stücke im Querschnitt sehen? Dann ändert sich das Bild mit der Menge.
 - Wo steht deine Wasserschale im Ofen? Gezeichnet ist sie unter dem Blech auf dem Boden.
 - Sollen Formen, Stückgare, Dellen, Delle im Schnitt und Teilen als Nächstes genauso angeglichen werden wie die Stockgare?
+
+## 30. Kasten im Arbeitsplan
+
+Stand 2026-12-20, Zweig `design/ideen`, nichts gepusht. Auftrag: dein Nachtrag zum Kasten. An Rezepttexten, Mengen, Zeiten und Temperaturen ist nichts geändert.
+
+### Was sich geändert hat
+
+- **Quadratisches Bild auf hellem Grund.** Jedes Bild steht mittig in einem Quadrat von 192 px, auf dem Papierton der Blätter (`--sheet`). Das Quadrat ist auf der ganzen Seite gleich groß.
+- **Warum 192 px und nicht 164 px.** Fünf Zeichnungen sind größer als 164 px: Grafik 05 (186 px hoch), Grafik 07 (184 px hoch), Vernähen (166 px hoch), Stückgare vom Toast und Delle im Schnitt (breiter). Bei 192 px passen alle in ihrer gezeichneten Größe. Keine Zeichnung ist verkleinert, die Maßstäbe (6 px und 5 px pro cm) stimmen weiter.
+- **Dunkler Streifen darunter.** Grund in Tinte, Schrift im Papierton. Oben steht der Handgriff („Dehnen“, Display 16 px), darunter klein die Beschriftung des Bildes („rand greifen“, Mono 10 px).
+- **Warum der Handgriff im Streifen steht und nicht über dem Kasten.** So ist der Kasten ein geschlossenes Ding, um das nur noch die Pfeile stehen. Außerdem haben einige Bilder keine eigene Beschriftung (Kneten, Formen, Stückgare vom Toast, Teilen, Dellen, Delle im Schnitt). Ihr Streifen wäre sonst leer.
+- **Keine Bildnummer mehr.** „1 |“ vor der Beschriftung ist weg. Unter dem Kasten steht schon „2 / 8“, zwei Zählungen wären eine zu viel.
+- **Backen.** Die Temperatur steht weiter groß (34 px) im Bild über dem Gefäß. Die Zeitzeile („20 min, mit deckel“) ist die Beschriftung im Streifen.
+- **Was weg ist.** Alle Zusatzzeilen und überall die Zeile „beschriftungen entwurf“. Die Liste steht unten Wort für Wort. Die Entwürfe sind im Quelltext weiter mit `TODO(valentin)` markiert.
+- **Pfeile außerhalb, unter dem Kasten.** Eine Zeile so breit wie der Kasten: Pfeil links, „2 / 8“ in der Mitte, Pfeil rechts. Am Laptop sind die Knöpfe 44 × 28 px, am Handy 44 × 44 px und direkt unter dem Kasten. Ein Kasten mit nur einem Bild hat keine Pfeile.
+- **Größe des Kastens.** 196 px breit, überall. Hoch ist er 247 px, mit einer zweizeiligen Beschriftung 262 px. Vorher war er 188 px breit (Toast 215 px, Focaccia 201 px).
+- **Text am Laptop (1512).** Neben dem Kasten ist die Textspalte 351 px breit. Vorher waren es 359 px, beim Toast 332 px und bei der Focaccia 346 px.
+- **Ort.** Unverändert: bei 1512 ganz rechts unter der Dauer, bei 1280 und am Handy unter dem Text. Am Handy ist der Kasten jetzt 196 px breit und steht links bündig, vorher war er so breit wie die Textspalte.
+- **Starter-Seite.** Derselbe Kasten für Grafik 07. Das Glas im Anhänger ist Pixel für Pixel gleich geblieben (Vergleich der Bildschirmfotos bei 1512 und 390).
+- **Ohne Skript und im Druck.** Alle Bilder stehen in Reihen, jedes als eigener Kasten mit seinem dunklen Streifen, ohne Pfeile. Der Streifen bleibt auch auf Papier dunkel.
+- **Unverändert:** Takt 1,5 s, 5 s Pause nach einem Klick, Pause unter der Maus und bei Tastaturfokus, kein Lauf und keine Überblendung bei „weniger Bewegung“, Tastatur, Namen für Screenreader, Reihenfolge am Backschritt, Toastform, Grafiken 03 und 03b.
+- **Nichts springt.** Rahmen, heller Grund und dunkler Streifen gehören dem Kasten selbst. Bei der Überblendung wechseln nur Zeichnung und Wörter.
+
+### Eine Zeichnung habe ich angefasst
+
+- **Stückgare vom Toast.** Das Maß „1,5–2 cm“ stand rechts neben der Maßlinie und war schon vorher am Rand abgeschnitten („1,5–2 c“). Im Quadrat hätte es 7 px über den Rand geragt. Es hängt jetzt an der blauen Maßlinie auf einer kleinen Ablage über der Form, so wie „+50 %“ bei der Stockgare. Form, Teig und Maß selbst sind gleich.
+- **Stockgare und Ciabatta.** „+50 %“ und „teigkarte“ waren am rechten Rand 2 bis 5 px angeschnitten, weil die Breite der Schrift zu klein gerechnet war. Das stimmt jetzt. Ein Test prüft bei allen Rezepten und beiden Plänen, dass kein Wort abgeschnitten ist und keine Zeichnung aus dem Quadrat ragt.
+
+### Höhe des Arbeitsplans
+
+Gemessen am ganzen Arbeitsplan, in px.
+
+| Seite | 1512 vorher | 1512 nachher | 390 vorher | 390 nachher |
+| --- | --- | --- | --- | --- |
+| BR-01 über Nacht | 1880 | 1778 | 2913 | 3000 |
+| BR-05 Toast | 1826 | 2075 | 2718 | 3027 |
+| BR-06 Focaccia | 1319 | 1393 | 1881 | 2056 |
+| BR-07 Ciabatta | 1668 | 1635 | 2465 | 2583 |
+| Starter, „So füttere ich ihn“ | 1555 | 1509 | 1796 | 1808 |
+
+- BR-01 wird am Laptop 102 px kürzer und am Handy 87 px länger.
+- **Der Toast wird deutlich länger** (249 px am Laptop, 309 px am Handy). Er hat fünf Schritte mit Bild und vier davon mit nur einem kleinen Bild (Knetmaschine, Formen, Stückgare, Backen). Diese Kästen waren vorher 155 bis 204 px hoch und sind jetzt 247 px. Das ist der Preis für ein Quadrat, das überall gleich groß ist. Kleiner geht es nur, wenn alle Zeichnungen verkleinert werden.
+
+### Entfernte und geänderte sichtbare Texte
+
+Entfernt, überall:
+
+- „beschriftungen entwurf“ unter jeder Zeichnung (01 bis 09, Stockgare, Formen, Stückgare, Teilen, Dellen, Delle im Schnitt).
+- Die Bildnummern „1 |“, „2 |“ … vor jeder Beschriftung.
+
+Entfernt bei Dehnen (Grafik 01):
+
+- „schüssel ¼ drehen, insgesamt 4×, beschriftungen entwurf“ (Weizenbrot, Vollkornbrot, Roggenmischbrot, Saatenbrot, Focaccia, Baguette).
+- „schüssel ¼ drehen, 4–5× von allen seiten, beschriftungen entwurf“ (Ciabatta).
+- „schüssel ¼ drehen, beschriftungen entwurf“ (Toast).
+
+Entfernt bei Backen auf der Prüfseite:
+
+- „zeiten aus BR-01, beschriftungen entwurf“.
+
+Geändert:
+
+- Stockgare: „1 | bis +50 % volumen“ → „bis +50 % volumen“ (ebenso mit den anderen Zielen).
+- Der Handgriff („Dehnen“, „Falten (Coil Folds)“, „Einrollen“ …) steht nicht mehr einmal über dem Bild, sondern im dunklen Streifen jedes Bildes. Der Wortlaut ist gleich.
+- Nur für Screenreader, Grafik 01: „Danach die Schüssel um ein Viertel drehen, insgesamt viermal.“ → „Danach die Schüssel um ein Viertel drehen.“ (bei der Focaccia stand dort „…, insgesamt 4×.“, bei der Ciabatta „…, 4–5× von allen Seiten.“).
+
+Geblieben sind die Wörter in den Zeichnungen: „naht oben“, „heiß“, „1 cm“, „+50 %“, „start“, „1,5–2 cm“, „naht unten“, „bis zum boden“, „federt zurück“, „teigkarte“, „abstand“, „naht“, „wasser“, „mehl“, „starter“, „×2“. Geblieben ist auch „nicht teilen“ bei der Ciabatta in halber und dreiviertel Menge, jetzt als Beschriftung im Streifen.
+
+### Bildschirmfotos
+
+In `.shots/kasten-af/`, jeweils `vorher-…` und `nachher-…`, bei 1512 und 390:
+
+- `br01-1512.png`, `br01-390.png`: BR-01 über Nacht, ganzer Arbeitsplan.
+- `br01-box-1-1512.png`, `br01-box-5-1512.png` (und `-390`): ein Kasten in zwei Zuständen, Bild 1 „Dehnen“ und Bild 5 „Falten (Coil Folds)“.
+- `br05-…`, `br06-…`, `br07-…`: Toast, Focaccia, Ciabatta.
+- `starter-…`: die Starter-Seite ab „So füttere ich ihn“. `starter-jar-…`: das Glas im Anhänger.
+- Nur nachher: `nachher-pruefseite-1512.png` (`/test/grafiken`), `nachher-br01-ohne-js-1512.png` und `-390.png` (ohne Skript).
+
+### Prüfungen
+
+Alles in der eigenen Kopie (`$TMPDIR/kasten-af`), Stand HEAD `0c49355` plus diese Änderungen.
+
+- `npm run build`: läuft durch, 150 PDFs, keine Warnung.
+- `npm run check`: 0 Fehler, 0 Warnungen, 0 Hinweise.
+- `npx prettier --check .`: sauber.
+- `npm run test:content`: die vier erwarteten Negativtests bestehen.
+- Playwright, ganze Suite: 3944 bestanden, 1203 übersprungen, 1 fehlgeschlagen. Der eine ist `tests/round7.spec.ts` „43. Vollkorn variant boxes“ im Projekt `laptop-reduced`. Er hat mit dem Kasten nichts zu tun und besteht einzeln 18 von 18 Mal (wackelt unter Last).
+- Erneuerte Baselines, nach Blick auf die Unterschiedsbilder: `recipe-br-01-work-plan-laptop-darwin.png` und `recipe-br-01-work-plan-mobile-darwin.png`. Die Unterschiede liegen in den drei Kästen und im Text, der danach anders umbricht. Die Baselines der Starter-Seite sind unverändert und bestehen.
+- Angepasst: `tests/step-carousel.spec.ts` (Quadrat, Streifen, Pfeile unter dem Kasten, 44 px am Handy, ein neuer Test für alle Rezepte: nichts verkleinert, nichts abgeschnitten, nichts ragt heraus; ohne Skript; Druck), `tests/step-graphics.spec.ts` und `tests/step-drawings.spec.ts` (Beschriftung im Streifen, keine Zusatzzeilen, kein „entwurf“). `tests/design.spec.ts` brauchte keine Änderung: Die Schriftgrößen des Kastens (16 px und 10 px) stehen in der Skala, der Test besteht.
+- Die Prüfung im Build verlangt bei Dehnen nicht mehr „pro Runde 4 Züge“ im Schritttext, weil die Zeichnung die Zahl nicht mehr nennt.
+
+### Fragen an dich
+
+- Passt der Handgriff im dunklen Streifen, oder soll dort nur die kleine Beschriftung stehen und der Handgriff über den Kasten?
+- Der Toast-Plan wird durch das einheitliche Quadrat rund 250 px länger. Ist das in Ordnung?
+- „naht unten“ steht als Wort in der Zeichnung „Formen“ vom Toast, mit einer kleinen Hinweislinie. Ich habe es dort gelassen. Soll es weg, oder als Beschriftung in den Streifen?
+- Bei „Spannen“ und am Ende von „Starter füttern“ ist die Beschriftung zweizeilig, der Kasten ist dort 15 px höher. Soll ich dir kürzere Wörter vorschlagen?
+- `docs/grafik-uebersicht.md` nennt noch Bilder als „zu hoch für ein Quadrat“. Mit 192 px passen jetzt alle. Die Übersicht gehört nicht zu meinen Dateien, sie müsste nachgezogen werden.

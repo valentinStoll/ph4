@@ -40,8 +40,14 @@ import StarterFeeding from './step-graphics/07-starter-fuettern.astro';
     display: block;
   }
 
+  /* The frame is a box with a square and a strip (step-frame.css): here it is only the jar. */
   .starter-card-drawing :global(li[data-frame]) {
+    display: block;
     width: auto;
+    border: 0;
+    background: none;
+    /* Paper-filled parts keep the tone of the card. */
+    --drawing-paper: inherit;
   }
 
   .starter-card-drawing :global(li[data-frame]:not([data-frame='mark'])),
@@ -53,6 +59,8 @@ import StarterFeeding from './step-graphics/07-starter-fuettern.astro';
 
   .starter-card-drawing :global(li[data-frame] svg.drawing) {
     display: block;
+    /* Not centred as in the square of the frame: the jar starts at the left edge. */
+    place-self: auto;
     width: calc(164px * var(--card-drawing-scale));
     height: calc(184px * var(--card-drawing-scale));
   }

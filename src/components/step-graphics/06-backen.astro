@@ -2,7 +2,8 @@
 /**
  * Work-step drawing 06, "Backen" (Valentin, 2026-12-19): two pots side by
  * side, both in section. Left with the lid, right without; the temperature
- * of each phase stands large above its pot, the time in mono below it. The
+ * of each phase stands large above its pot in the picture, the time in the
+ * dark strip below it (StepCaption.astro). The
  * loaf on the right is higher and its cut has opened; the dashed line in it
  * is the loaf as it went in (Strichlinie = before).
  *
@@ -10,8 +11,7 @@
  * the work plan and come in from outside: either as `phases`, or read from
  * the bake step of `recipe`, word for word ("20 min mit Deckel bei 250 °C,
  * dann 20–25 min ohne Deckel bei 220 °C"; a recipe whose bake step does not
- * say that stops the build). Without both the drawing shows BR-01 and says
- * so in a mono line.
+ * say that stops the build). Without both the drawing shows BR-01.
  *
  * 06 is the one step drawing without numbered frames: two states side by
  * side, not a sequence (step-frame.css).
@@ -29,7 +29,7 @@
 import { getCollection } from 'astro:content';
 import '../../styles/drawing.css';
 import './step-frame.css';
-import DraftTag from '../DraftTag.astro';
+import StepCaption from './StepCaption.astro';
 import EquipmentFigure from '../EquipmentFigure.astro';
 import { LOAF_IN_POT, LOAF_RISEN_IN_POT, POT, POT_SCALE } from './shared-pot';
 import { CIABATTA_TRAY, FOCACCIA_TIN } from './shared-tray';
@@ -78,6 +78,8 @@ interface Props {
   vessel?: 'pot' | 'loaf-tin' | 'focaccia-tin' | 'tray' | 'none';
   /** Kept for the callers; the drawing has no ids of its own any more. */
   instance?: string;
+  /** The move of the hands in the strip of every frame ("Backen"); the step carousel gives it. */
+  title?: string;
 }
 
 const DEFAULT_RECIPE = 'BR-01';
@@ -86,11 +88,11 @@ const {
   plan: planId,
   phases: givenPhases,
   vessel = 'pot',
+  title,
 } = Astro.props;
 if (vessel !== 'pot' && !givenPhases) {
   throw new Error(`06-backen: the vessel "${vessel}" needs its phases`);
 }
-const isDefault = Astro.props.recipe === undefined && !givenPhases;
 
 const BAKE_PHASES =
   /(\d+(?:–\d+)?)\smin mit Deckel bei (\d+)\s°C, dann (\d+(?:–\d+)?)\smin ohne Deckel bei (\d+)\s°C/;
@@ -118,7 +120,7 @@ async function phasesOfRecipe(): Promise<BakePhase[]> {
 const glued = (value: string, unit: string) => `${value} ${unit}`;
 
 // TODO(valentin): the words at the drawing are drafts (the numbers are from the recipe).
-const DRAFT_LABELS = { lidOn: 'mit deckel', lidOff: 'ohne deckel', source: 'zeiten aus' };
+const DRAFT_LABELS = { lidOn: 'mit deckel', lidOff: 'ohne deckel' };
 const phases = (givenPhases ?? (await phasesOfRecipe())).map((phase) => ({
   ...phase,
   label: phase.label ?? (phase.lid ? DRAFT_LABELS.lidOn : DRAFT_LABELS.lidOff),
@@ -160,101 +162,101 @@ const LOAF_RISEN = LOAF_RISEN_IN_POT;
         class="step-graphic__frame step-graphic-06__phase"
         data-lid={vessel === 'pot' ? (phase.lid ? 'on' : 'off') : undefined}
       >
-        <p class="step-graphic-06__temperature">{glued(phase.degrees, '°C')}</p>
-        {vessel === 'loaf-tin' && <EquipmentFigure kind="loaf-tin" />}
-        {vessel === 'focaccia-tin' && (
-          <svg
-            class="drawing"
-            viewBox={`0 0 ${FOCACCIA_TIN.width} ${FOCACCIA_TIN.height}`}
-            width={FOCACCIA_TIN.width}
-            height={FOCACCIA_TIN.height}
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path class="drawing__thin" d={FOCACCIA_TIN.baseLine} />
-            <path class="drawing__dots" stroke="none" d={FOCACCIA_TIN.dough} />
-            <path class="drawing__thin" d={FOCACCIA_TIN.surface} data-bake="dough" />
-            <path class="drawing__edge" d={FOCACCIA_TIN.tin} data-bake="tin" />
-          </svg>
-        )}
-        {vessel === 'tray' && (
-          <svg
-            class="drawing"
-            viewBox={`0 0 ${CIABATTA_TRAY.width} ${CIABATTA_TRAY.height}`}
-            width={CIABATTA_TRAY.width}
-            height={CIABATTA_TRAY.height}
-            aria-hidden="true"
-            focusable="false"
-            data-steam={phase.steam ? 'on' : 'off'}
-          >
-            <path class="drawing__thin" d={CIABATTA_TRAY.baseLine} />
-            {phase.steam ? (
-              <>
-                <path class="drawing__dots" stroke="none" d={CIABATTA_TRAY.pieceIn} />
-                <path class="drawing__thin" d={CIABATTA_TRAY.pieceIn} data-bake="dough" />
-                <path class="drawing__thin" d={CIABATTA_TRAY.water} />
-                <path class="drawing__edge" d={CIABATTA_TRAY.dish} data-bake="dish" />
-                {CIABATTA_TRAY.steam.map((arrow) => (
-                  <>
-                    <path class="drawing__thin" d={arrow.line} data-bake="steam" />
-                    <path class="drawing__arrowhead" d={arrow.head} />
-                  </>
-                ))}
-              </>
-            ) : (
-              <>
-                <path class="drawing__dots" stroke="none" d={CIABATTA_TRAY.pieceRisen} />
-                <path class="drawing__thin" d={CIABATTA_TRAY.pieceRisen} data-bake="dough" />
-                <path class="drawing__hidden" d={CIABATTA_TRAY.pieceIn} data-bake="before" />
-              </>
-            )}
-            <path class="drawing__edge" d={CIABATTA_TRAY.tray} data-bake="tray" />
-          </svg>
-        )}
-        {vessel === 'pot' && (
-          <svg
-            class="drawing drawing--scale-150"
-            viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.width} ${FRAME.height}`}
-            width={FRAME.width * SCALE}
-            height={FRAME.height * SCALE}
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path class="drawing__thin" d={BASE_LINE} />
-            {phase.lid ? (
-              <>
-                <path class="drawing__dots" stroke="none" d={LOAF_IN.outline} />
-                <path class="drawing__thin" d={LOAF_IN.outline} />
-                <path class="drawing__edge" d={LOAF_IN.cut} />
-              </>
-            ) : (
-              <>
-                <path class="drawing__dots" stroke="none" d={LOAF_RISEN.outline} />
-                <path class="drawing__thin" d={LOAF_RISEN.outline} />
-                <path class="drawing__thin" d={LOAF_RISEN.rim} />
-                <path class="drawing__hidden" d={LOAF_IN.outline} />
-              </>
-            )}
-            <path class="drawing__section" d={POT.body} />
-            <path class="drawing__edge" d={POT.handles} />
-            {phase.lid && (
-              <>
-                <path class="drawing__section" d={POT.lid} />
-                <path class="drawing__edge" d={POT.knob} />
-              </>
-            )}
-          </svg>
-        )}
-        <p class="drawing-note step-graphic-06__time">
-          {glued(phase.minutes, 'min')}, {phase.label}
-        </p>
+        <div class="step-graphic-06__picture">
+          <p class="step-graphic-06__temperature">{glued(phase.degrees, '°C')}</p>
+          {vessel === 'loaf-tin' && <EquipmentFigure kind="loaf-tin" />}
+          {vessel === 'focaccia-tin' && (
+            <svg
+              class="drawing"
+              viewBox={`0 0 ${FOCACCIA_TIN.width} ${FOCACCIA_TIN.height}`}
+              width={FOCACCIA_TIN.width}
+              height={FOCACCIA_TIN.height}
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path class="drawing__thin" d={FOCACCIA_TIN.baseLine} />
+              <path class="drawing__dots" stroke="none" d={FOCACCIA_TIN.dough} />
+              <path class="drawing__thin" d={FOCACCIA_TIN.surface} data-bake="dough" />
+              <path class="drawing__edge" d={FOCACCIA_TIN.tin} data-bake="tin" />
+            </svg>
+          )}
+          {vessel === 'tray' && (
+            <svg
+              class="drawing"
+              viewBox={`0 0 ${CIABATTA_TRAY.width} ${CIABATTA_TRAY.height}`}
+              width={CIABATTA_TRAY.width}
+              height={CIABATTA_TRAY.height}
+              aria-hidden="true"
+              focusable="false"
+              data-steam={phase.steam ? 'on' : 'off'}
+            >
+              <path class="drawing__thin" d={CIABATTA_TRAY.baseLine} />
+              {phase.steam ? (
+                <>
+                  <path class="drawing__dots" stroke="none" d={CIABATTA_TRAY.pieceIn} />
+                  <path class="drawing__thin" d={CIABATTA_TRAY.pieceIn} data-bake="dough" />
+                  <path class="drawing__thin" d={CIABATTA_TRAY.water} />
+                  <path class="drawing__edge" d={CIABATTA_TRAY.dish} data-bake="dish" />
+                  {CIABATTA_TRAY.steam.map((arrow) => (
+                    <>
+                      <path class="drawing__thin" d={arrow.line} data-bake="steam" />
+                      <path class="drawing__arrowhead" d={arrow.head} />
+                    </>
+                  ))}
+                </>
+              ) : (
+                <>
+                  <path class="drawing__dots" stroke="none" d={CIABATTA_TRAY.pieceRisen} />
+                  <path class="drawing__thin" d={CIABATTA_TRAY.pieceRisen} data-bake="dough" />
+                  <path class="drawing__hidden" d={CIABATTA_TRAY.pieceIn} data-bake="before" />
+                </>
+              )}
+              <path class="drawing__edge" d={CIABATTA_TRAY.tray} data-bake="tray" />
+            </svg>
+          )}
+          {vessel === 'pot' && (
+            <svg
+              class="drawing drawing--scale-150"
+              viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.width} ${FRAME.height}`}
+              width={FRAME.width * SCALE}
+              height={FRAME.height * SCALE}
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path class="drawing__thin" d={BASE_LINE} />
+              {phase.lid ? (
+                <>
+                  <path class="drawing__dots" stroke="none" d={LOAF_IN.outline} />
+                  <path class="drawing__thin" d={LOAF_IN.outline} />
+                  <path class="drawing__edge" d={LOAF_IN.cut} />
+                </>
+              ) : (
+                <>
+                  <path class="drawing__dots" stroke="none" d={LOAF_RISEN.outline} />
+                  <path class="drawing__thin" d={LOAF_RISEN.outline} />
+                  <path class="drawing__thin" d={LOAF_RISEN.rim} />
+                  <path class="drawing__hidden" d={LOAF_IN.outline} />
+                </>
+              )}
+              <path class="drawing__section" d={POT.body} />
+              <path class="drawing__edge" d={POT.handles} />
+              {phase.lid && (
+                <>
+                  <path class="drawing__section" d={POT.lid} />
+                  <path class="drawing__edge" d={POT.knob} />
+                </>
+              )}
+            </svg>
+          )}
+        </div>
+        <StepCaption title={title}>
+          <span class="step-graphic-06__time">
+            {glued(phase.minutes, 'min')}, {phase.label}
+          </span>
+        </StepCaption>
       </div>
     ))}
   </div>
-  <p class="drawing-note step-graphic__note">
-    {isDefault && `${DRAFT_LABELS.source} ${recipeCode}, `}beschriftungen
-    <DraftTag />
-  </p>
   <figcaption class="visually-hidden">{SPOKEN}</figcaption>
 </figure>
 
@@ -267,11 +269,5 @@ const LOAF_RISEN = LOAF_RISEN_IN_POT;
     font-size: var(--fs-display-phase);
     line-height: var(--lh-display);
     text-transform: uppercase;
-  }
-
-  .step-graphic-06__time {
-    margin: 8px 0 0;
-    text-transform: lowercase;
-    white-space: nowrap;
   }
 </style>

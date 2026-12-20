@@ -75,7 +75,8 @@ const shownDrawings = (page: Page) =>
               ),
             ),
             dimples: Number(svg.getAttribute('data-dimples') ?? 0),
-            draftMark: picture.querySelectorAll('.step-graphic__note .draft-tag').length,
+            // Gone (Valentin, 2026-12-20): the line "beschriftungen entwurf" and every note line.
+            draftMark: picture.querySelectorAll('.step-graphic__note, .draft-tag').length,
             labelsApart: (() => {
               const boxes = [...svg.querySelectorAll('text')].map((label) =>
                 label.getBoundingClientRect(),
@@ -98,15 +99,26 @@ const shownDrawings = (page: Page) =>
             // How far the dough has risen in the bowl, in px.
             riseLift: Number(svg.getAttribute('data-rise-lift') ?? 0),
             frame: [box.width, box.height],
-            // The caption under the drawing: "1 | bis +50 % volumen".
-            numbered: [...drawing.querySelectorAll('.step-graphic__caption > span')]
-              .map((part) => plain(part.textContent))
+            // The words in the dark strip under the drawing: "bis +50 % volumen".
+            numbered: [
+              ...drawing
+                .closest('.step-graphic__frame')!
+                .querySelectorAll<HTMLElement>('.step-graphic__words'),
+            ]
+              .map((part) => plain(part.innerText))
               .join(' '),
-            // The label above the drawing (its name), and the draft mark under it.
-            note:
-              plain(picture.querySelector('.step-carousel__label')?.textContent).toLowerCase() +
-              plain(picture.querySelector('.step-graphic__note .draft-tag')?.textContent),
-            caption: plain(drawing.querySelector('.step-drawings__caption')?.textContent),
+            // The name of the drawing in the strip.
+            note: plain(
+              drawing.closest('.step-graphic__frame')!.querySelector('.step-graphic__title')
+                ?.textContent,
+            ).toLowerCase(),
+            // The words of the ciabatta that stays whole, where they show.
+            caption: plain(
+              drawing
+                .closest('.step-graphic__frame')!
+                .querySelector<HTMLElement>('[data-drawing="divide-words"]:not([hidden])')
+                ?.textContent,
+            ),
             ariaHidden: svg.getAttribute('aria-hidden'),
             // Inside its box (the carousel), which may reach over the duration
             // column up to the right edge of the table (tests/step-carousel.spec.ts).
@@ -180,9 +192,9 @@ test('BR-01: the dough risen in the bowl at the Stockgare, in the style of the w
     dots: 1,
     // Dashed: the dough at the start (Strichlinie = before).
     hiddenLines: 1,
-    numbered: '1 bis +50 % volumen',
-    // The label above is a draft and says so.
-    note: 'stockgareentwurf',
+    numbered: 'bis +50 % volumen',
+    // The name of the drawing stands in the strip; no "entwurf" tag.
+    note: 'stockgare',
     ariaHidden: 'true',
     insideCell: true,
     labelWeight: '400',
@@ -227,7 +239,7 @@ test('a goal with a range is drawn at its middle (BR-02), another plan has its o
   expect(range).toMatchObject({
     kind: 'rise',
     labels: ['+30–40 %'],
-    numbered: '1 bis +30–40 % volumen',
+    numbered: 'bis +30–40 % volumen',
     blue: 1,
   });
   expect(Math.abs(doughVolume(range.riseLift) / doughVolume(0) - 1.35)).toBeLessThan(0.07);
@@ -274,8 +286,8 @@ test('toast: no cut; three pieces rolled into the tin, then the rise in the tin'
       },
       labels: ['naht unten'],
       blue: 0,
-      note: 'formenentwurf',
-      draftMark: 1,
+      note: 'formen',
+      draftMark: 0,
       ariaHidden: 'true',
       insideCell: true,
       labelsApart: true,
@@ -288,8 +300,8 @@ test('toast: no cut; three pieces rolled into the tin, then the rise in the tin'
       blue: 1,
       hiddenLines: 2,
       parts: { 'tin-rise:goal': 1, 'tin-rise:start': 1, 'tin-rise:lid': 1 },
-      note: 'stückgareentwurf',
-      draftMark: 1,
+      note: 'stückgare',
+      draftMark: 0,
       insideCell: true,
       labelsApart: true,
     });
@@ -334,8 +346,8 @@ test('focaccia: the tray with its dimples and one dimple in section, no cut', as
       // Offset rows of 6 and 5: evenly spread, more than a row of dots.
       dimples: 28,
       blue: 0,
-      note: 'dellenentwurf',
-      draftMark: 1,
+      note: 'dellen',
+      draftMark: 0,
       ariaHidden: 'true',
       insideCell: true,
     });
@@ -346,8 +358,8 @@ test('focaccia: the tray with its dimples and one dimple in section, no cut', as
       labels: ['bis zum boden', 'federt zurück'],
       parts: { 'dimple:pressed': 1, 'dimple:sprung': 1, 'dimple:before': 1, 'dimple:finger': 1 },
       hiddenLines: 1,
-      note: 'delle im schnittentwurf',
-      draftMark: 1,
+      note: 'delle im schnitt',
+      draftMark: 0,
       insideCell: true,
       labelsApart: true,
     });
@@ -408,8 +420,8 @@ test('ciabatta: cut in two with the dough card, both pieces upright on the tray 
       'divide:gap': 1,
     },
     blue: 0,
-    note: 'teilenentwurf',
-    draftMark: 1,
+    note: 'teilen',
+    draftMark: 0,
     ariaHidden: 'true',
     insideCell: true,
     labelsApart: true,
@@ -498,9 +510,9 @@ for (const [factor, pieces, says, head] of [
           ...(pieces > 1 ? { 'divide:card': 1, 'divide:gap': 1 } : {}),
         },
         // The label stays "Teilen"; the undivided dough says so under its drawing.
-        note: 'teilenentwurf',
+        note: 'teilen',
         caption: pieces === 1 ? 'nicht teilen' : '',
-        draftMark: 1,
+        draftMark: 0,
         insideCell: true,
         labelsApart: true,
       });

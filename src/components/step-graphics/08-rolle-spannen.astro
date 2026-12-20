@@ -26,7 +26,7 @@
  */
 import '../../styles/drawing.css';
 import './step-frame.css';
-import DraftTag from '../DraftTag.astro';
+import StepCaption from './StepCaption.astro';
 import { cutBy, pathOf, smooth, type Point } from './03-einrollen.geometry';
 import { arrowAlong } from './shared-arrow';
 import { HAND, HAND_DETAIL } from './shared-hand';
@@ -37,16 +37,18 @@ interface Props {
    * renders every plan): makes the ids of its definitions unique.
    */
   instance?: string;
+  /** The move of the hands in the strip of every frame ("Dehnen"); the step carousel gives it. */
+  title?: string;
 }
 
-const { instance = '' } = Astro.props;
+const { instance = '', title } = Astro.props;
 /** Id of the clip path that cuts the hands at the frame. */
 const clipId = `sg08-frame${instance}`;
 
 /**
  * As wide as the frame of drawing 03, but lower: it shows y 26 to 130 and ends
  * close under the dough, so the arms stay short and do not fill half the frame
- * (style round 2026-12-20, proposal 9). Number and word are a caption under it.
+ * (style round 2026-12-20, proposal 9). The word of a frame stands in the strip under it.
  */
 const FRAME = { top: 26, width: 164, height: 104 };
 const FRAME_RECT = `M0 ${FRAME.top}H${FRAME.width}V${FRAME.top + FRAME.height}H0Z`;
@@ -278,17 +280,10 @@ const frames = [
             </g>
           )}
         </svg>
-        <p class="drawing-note step-graphic__caption">
-          <span class="step-graphic__number">{index + 1}</span>
-          <span>{WORDS[index]}</span>
-        </p>
+        <StepCaption title={title}>{WORDS[index]}</StepCaption>
       </li>
     ))}
   </ol>
-  <p class="drawing-note step-graphic__note">
-    beschriftungen
-    <DraftTag />
-  </p>
   <figcaption class="visually-hidden">{TEXT_ALTERNATIVE}</figcaption>
 </figure>
 

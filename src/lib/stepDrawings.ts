@@ -159,14 +159,10 @@ export function goalPercents(goal: string): number[] {
  * They stand beside the text of their step, one frame at a time.
  *
  * - stretch-fold (01, "Dehnen"): at the step that says "Dehnen" (the fold
- *   steps say "Dehnen und Falten", the toast "eine Runde Dehnen"). `pulls` is
- *   the number the drawing may name ("insgesamt 4×"): only where the step
- *   says "pro Runde 4 Züge". `total` is the line under the drawing where the
- *   step names no pulls: "insgesamt 4×" like the loaves at Focaccia and
- *   Baguette, "4–5× von allen Seiten" only at Ciabatta (Valentin, 2026-12-20:
- *   "Falten überall einheitlich '4×' … Nur Ciabatta bleibt bei '4–5×'"). It
- *   is his own wording from the order, not a word of the step, so the build
- *   does not look for it in the step text. TODO(valentin): draft.
+ *   steps say "Dehnen und Falten", the toast "eine Runde Dehnen"). The
+ *   drawing names no number of pulls any more (Valentin, 2026-12-20: lines
+ *   like "schüssel ¼ drehen, insgesamt 4×" go from the box), so the build
+ *   does not look for "pro Runde 4 Züge" in the step either.
  * - roll-up (03) and bench-tension (08, shown as 03b): at the shaping step
  *   that says "falten, aufrollen" and "auf der unbemehlten Fläche zu dir
  *   ziehen, bis die Oberfläche straff ist". The Saatenbrot says it too since
@@ -207,7 +203,7 @@ export function goalPercents(goal: string): number[] {
  *   of such a phase is checked against the step text (`said`).
  */
 export type StepGraphic =
-  | { kind: 'stretch-fold'; pulls?: '4'; total?: string }
+  | { kind: 'stretch-fold' }
   | { kind: 'coil-fold' }
   | { kind: 'roll-up' }
   | { kind: 'bench-tension' }
@@ -241,7 +237,7 @@ export interface OvenBake {
 function saidByGraphic(graphic: StepGraphic): string[] {
   switch (graphic.kind) {
     case 'stretch-fold':
-      return ['Dehnen', ...(graphic.pulls ? [`pro Runde ${graphic.pulls} Züge`] : [])];
+      return ['Dehnen'];
     case 'coil-fold':
       return ['Coil Folds'];
     case 'roll-up':
@@ -260,21 +256,8 @@ function saidByGraphic(graphic: StepGraphic): string[] {
   }
 }
 
-/** One round of four pulls, as the loaf recipes say it ("pro Runde 4 Züge"). */
-const STRETCH_FOLD_4: StepGraphic = { kind: 'stretch-fold', pulls: '4' };
-/** The step names the rounds only, not the pulls of a round. */
+/** Drawing 01, at every step that says "Dehnen". */
 const STRETCH_FOLD: StepGraphic = { kind: 'stretch-fold' };
-/**
- * Focaccia and Baguette: the same line under 01 as at the loaves (Valentin,
- * 2026-12-20: "Falten überall einheitlich '4×'"). Their steps name no pulls of
- * a round, so the line comes as `total`, not checked against the step.
- */
-const STRETCH_FOLD_TOTAL_4: StepGraphic = { kind: 'stretch-fold', total: 'insgesamt 4×' };
-/** Ciabatta only: the line under 01 in Valentin's words (TODO(valentin): draft). */
-const STRETCH_FOLD_ALL_SIDES: StepGraphic = {
-  kind: 'stretch-fold',
-  total: '4–5× von allen Seiten',
-};
 /** Drawing 02, after 01 at the fold steps that say "Coil Folds". */
 const COIL_FOLD: StepGraphic = { kind: 'coil-fold' };
 const SHAPING: StepGraphic[] = [{ kind: 'roll-up' }, { kind: 'bench-tension' }];
@@ -343,25 +326,25 @@ const BAKE_BAGUETTE: StepGraphic = {
 /** Recipe code → plan id → step number → work-step drawings (in the order shown). */
 const STEP_GRAPHICS: Record<string, Record<string, Record<string, StepGraphic[]>>> = {
   'BR-01': {
-    nacht: { '060': [STRETCH_FOLD_4, COIL_FOLD], '070': [...SHAPING, STITCH], '090': INTO_THE_POT },
+    nacht: { '060': [STRETCH_FOLD, COIL_FOLD], '070': [...SHAPING, STITCH], '090': INTO_THE_POT },
     tag: {
-      '050': [STRETCH_FOLD_4, COIL_FOLD],
+      '050': [STRETCH_FOLD, COIL_FOLD],
       '060': [...SHAPING, STITCH],
       '090': INTO_THE_POT,
     },
   },
   'BR-02': {
-    nacht: { '060': [STRETCH_FOLD_4, COIL_FOLD], '070': [...SHAPING, STITCH], '090': INTO_THE_POT },
+    nacht: { '060': [STRETCH_FOLD, COIL_FOLD], '070': [...SHAPING, STITCH], '090': INTO_THE_POT },
     tag: {
-      '050': [STRETCH_FOLD_4, COIL_FOLD],
+      '050': [STRETCH_FOLD, COIL_FOLD],
       '060': [...SHAPING, STITCH],
       '090': INTO_THE_POT,
     },
   },
   'BR-03': {
-    nacht: { '060': [STRETCH_FOLD_4, COIL_FOLD], '070': [...SHAPING, STITCH], '090': INTO_THE_POT },
+    nacht: { '060': [STRETCH_FOLD, COIL_FOLD], '070': [...SHAPING, STITCH], '090': INTO_THE_POT },
     tag: {
-      '050': [STRETCH_FOLD_4, COIL_FOLD],
+      '050': [STRETCH_FOLD, COIL_FOLD],
       '060': [...SHAPING, STITCH],
       '090': INTO_THE_POT,
     },
@@ -369,13 +352,13 @@ const STEP_GRAPHICS: Record<string, Record<string, Record<string, StepGraphic[]>
   // The Saatenbrot is stitched at the next step, in the basket with its seeds.
   'BR-04': {
     nacht: {
-      '070': [STRETCH_FOLD_4, COIL_FOLD],
+      '070': [STRETCH_FOLD, COIL_FOLD],
       '080': SHAPING,
       '090': [STITCH],
       '110': INTO_THE_POT,
     },
     tag: {
-      '060': [STRETCH_FOLD_4, COIL_FOLD],
+      '060': [STRETCH_FOLD, COIL_FOLD],
       '070': SHAPING,
       '080': [STITCH],
       '110': INTO_THE_POT,
@@ -387,16 +370,16 @@ const STEP_GRAPHICS: Record<string, Record<string, Record<string, StepGraphic[]>
     tag: { '040': [KNEADER], '050': [STRETCH_FOLD], '080': [BAKE_TOAST] },
   },
   'BR-06': {
-    nacht: { '040': [STRETCH_FOLD_TOTAL_4, COIL_FOLD], '070': [BAKE_FOCACCIA] },
-    tag: { '030': [STRETCH_FOLD_TOTAL_4, COIL_FOLD], '050': [BAKE_FOCACCIA] },
+    nacht: { '040': [STRETCH_FOLD, COIL_FOLD], '070': [BAKE_FOCACCIA] },
+    tag: { '030': [STRETCH_FOLD, COIL_FOLD], '050': [BAKE_FOCACCIA] },
   },
   'BR-07': {
-    nacht: { '060': [STRETCH_FOLD_ALL_SIDES, COIL_FOLD], '100': [BAKE_CIABATTA] },
-    tag: { '050': [STRETCH_FOLD_ALL_SIDES, COIL_FOLD], '070': [BAKE_CIABATTA] },
+    nacht: { '060': [STRETCH_FOLD, COIL_FOLD], '100': [BAKE_CIABATTA] },
+    tag: { '050': [STRETCH_FOLD, COIL_FOLD], '070': [BAKE_CIABATTA] },
   },
   'BR-08': {
-    nacht: { '060': [STRETCH_FOLD_TOTAL_4, COIL_FOLD], '110': [BAKE_BAGUETTE] },
-    tag: { '050': [STRETCH_FOLD_TOTAL_4, COIL_FOLD], '090': [BAKE_BAGUETTE] },
+    nacht: { '060': [STRETCH_FOLD, COIL_FOLD], '110': [BAKE_BAGUETTE] },
+    tag: { '050': [STRETCH_FOLD, COIL_FOLD], '090': [BAKE_BAGUETTE] },
   },
 };
 
@@ -449,10 +432,11 @@ export function stepGraphicsOf(
  * The pictures of a step (work-plan rebuild, Valentin, 2026-12-20): the small
  * drawings and the work-step drawings of one step in one row, in the order of
  * the work. StepCarousel.astro shows one frame at a time, with two arrows to
- * step through them; `label` names the move of the hands above the frame.
+ * step through them; `label` names the move of the hands in the dark strip
+ * under the frame.
  */
 export type StepPicture = {
-  /** The move of the hands ("Dehnen"), shown above every frame of the picture. */
+  /** The move of the hands ("Dehnen"), shown in the strip under every frame of the picture. */
   label: string;
   /** Number of frames. */
   frames: number;

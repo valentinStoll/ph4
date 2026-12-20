@@ -5,9 +5,11 @@ import { STEP_CAROUSEL_INTERVAL_MS, STEP_CAROUSEL_RESUME_MS } from '../src/lib/s
 
 // The step carousel of the work plan (Valentin, 2026-12-20;
 // src/components/StepCarousel.astro, src/lib/stepCarousel.ts): a box at the
-// far right of the plan with one frame at a time, two arrows and the position
-// ("2 / 8") instead of dots, the frames change by themselves while the step is
-// in view and go on about 5 s after a click. The starter page shows drawing 07
+// far right of the plan with one frame at a time: a square picture on a light
+// ground and a dark strip with the words of the frame under it. Two arrows
+// and the position ("2 / 8") stand under the box, outside it; no dots. The
+// frames change by themselves while the step is in view and go on about 5 s
+// after a click. The starter page shows drawing 07
 // the same way. Which drawing stands at which step:
 // tests/step-graphics.spec.ts and tests/step-drawings.spec.ts.
 const recipeUrl = (slug: string, query = '') => `${basePath()}rezepte/${slug}/${query}`;
@@ -37,7 +39,7 @@ async function stepTo(carousel: Locator, index: number) {
   for (let at = (await stateOf(carousel)).index; at < index; at += 1) await next.click();
 }
 
-/** What a carousel shows right now: the frames at full opacity, the label, the position. */
+/** What a carousel shows right now: the frames at full opacity, title and words of the strip, the position. */
 const stateOf = (carousel: Locator) =>
   carousel.evaluate((root) => {
     const plain = (text: string | null | undefined) => (text ?? '').replace(/\s+/g, ' ').trim();
@@ -46,17 +48,18 @@ const stateOf = (carousel: Locator) =>
     return {
       frames: frames.length,
       shownFrames: frames.flatMap((frame, index) => (shown(frame) ? [index] : [])),
-      caption: [
-        ...(frames
-          .find(shown)
-          ?.querySelectorAll('.step-graphic__caption > span, .step-graphic-06__time') ?? []),
-      ]
-        .map((part) => plain(part.textContent))
-        .join(' '),
-      labels: [...root.querySelectorAll('.step-carousel__label')]
+      caption: plain(frames.find(shown)?.querySelector('.step-graphic__words')?.textContent),
+      // The move of the hands in the strip of the frames that show.
+      labels: frames
         .filter(shown)
-        .map((label) => plain(label.textContent)),
-      notes: [...root.querySelectorAll('.step-graphic__note')].filter(shown).length,
+        .map((frame) => plain(frame.querySelector('.step-graphic__title')?.textContent)),
+      // Gone (Valentin, 2026-12-20): note lines, frame numbers, the "entwurf" tag, a label above the box.
+      notes: root.querySelectorAll(
+        '.step-graphic__note, .step-graphic__number, .draft-tag, .step-carousel__label',
+      ).length,
+      strayWords: /beschriftungen|entwurf|schüssel ¼|insgesamt|von allen seiten/i.test(
+        (root as HTMLElement).innerText,
+      ),
       position: plain(root.querySelector('[data-carousel-position]')?.textContent),
       dots: root.querySelectorAll('.step-carousel__dot, .step-carousel__dots').length,
       index: Number((root as HTMLElement).dataset.index),
@@ -68,7 +71,7 @@ async function expectFrame(carousel: Locator, index: number) {
   await expect.poll(async () => (await stateOf(carousel)).shownFrames).toEqual([index]);
 }
 
-test('one frame at a time in a box, the move of the hands above it, two arrows and the position, no dots', async ({
+test('one frame at a time in a box: a light square, a dark strip with the move and the words, the arrows under the box, no dots', async ({
   page,
 }) => {
   await openPage(page, BR01);
@@ -80,10 +83,11 @@ test('one frame at a time in a box, the move of the hands above it, two arrows a
   ] as const) {
     const carousel = carouselOf(page, step);
     const state = await stateOf(carousel);
-    // The first frame of the first drawing shows; one label, one note.
+    // The first frame of the first drawing shows, with its move in the strip; no note line.
     expect(state.shownFrames, step).toEqual([0]);
     expect(state.labels).toEqual([first]);
-    expect(state.notes).toBe(1);
+    expect(state.notes).toBe(0);
+    expect(state.strayWords).toBe(false);
     expect(state.position).toBe(`1 / ${state.frames}`);
     expect(state.dots, 'no dots').toBe(0);
     // Two arrows in a named group, each a real button with a name.
@@ -100,31 +104,154 @@ test('one frame at a time in a box, the move of the hands above it, two arrows a
       return { width: box.width, height: box.height, fill: getComputedStyle(path).fill };
     });
     expect(head).toEqual({ width: 7, height: 5, fill: 'rgb(17, 17, 17)' });
-    // The box: 2px ink frame on the sheet tone, like the equipment sheet.
+    // The box: a 2px ink frame, a square picture of 192px on the sheet tone, under it the dark
+    // strip with light words; the arrows and the position stand under the box, outside it.
     const box = await carousel.evaluate((root) => {
-      const style = getComputedStyle(root);
+      const frame = root.querySelector<HTMLElement>('.step-carousel__box')!;
+      const style = getComputedStyle(frame);
+      const rect = frame.getBoundingClientRect();
+      const underlay = getComputedStyle(frame, '::after');
+      const active = root.querySelector<HTMLElement>('.step-graphic__frame.is-active')!;
+      const strip = active.querySelector<HTMLElement>('.step-graphic__caption')!;
+      const stripRect = strip.getBoundingClientRect();
+      const title = strip.querySelector<HTMLElement>('.step-graphic__title')!;
+      const words = strip.querySelector<HTMLElement>('.step-graphic__words')!;
+      const drawing = active.querySelector('svg.drawing')!.getBoundingClientRect();
+      const controls = root.querySelector('.step-carousel__controls')!.getBoundingClientRect();
+      const arrows = [...root.querySelectorAll('[data-carousel-arrow]')].map((arrow) =>
+        arrow.getBoundingClientRect(),
+      );
+      const position = root.querySelector('[data-carousel-position]')!.getBoundingClientRect();
       return {
         border: `${style.borderTopWidth} ${style.borderTopStyle} ${style.borderTopColor}`,
-        ground: style.backgroundColor,
         radius: style.borderRadius,
+        width: rect.width,
+        square: [rect.width - 4, stripRect.top - rect.top - 2],
+        squareGround: style.backgroundColor,
+        stripGround: getComputedStyle(strip).backgroundColor,
+        // The ink ground of the box under the strips: nothing flickers in a crossfade.
+        underlay: [underlay.backgroundColor, parseFloat(underlay.height) === stripRect.height],
+        // The strip starts right under the square and ends at the lower edge of the box.
+        stripTop: Math.round(stripRect.top - rect.top),
+        stripToEdge: Math.round(rect.bottom - stripRect.bottom),
+        wordsColor: getComputedStyle(words).color,
+        wordsSize: getComputedStyle(words).fontSize,
+        wordsFace: getComputedStyle(words).fontFamily.includes('Mono'),
+        titleSize: getComputedStyle(title).fontSize,
+        titleColor: getComputedStyle(title).color,
+        // The drawing lies in the square, centred from left to right.
+        drawingInSquare:
+          drawing.top >= rect.top + 2 - 0.5 &&
+          drawing.bottom <= rect.top + 2 + 192 + 0.5 &&
+          Math.abs(drawing.left - rect.left - (rect.right - drawing.right)) < 1,
+        controlsUnderBox: controls.top >= rect.bottom,
+        arrowsUnderBox: arrows.every((arrow) => arrow.top >= rect.bottom),
+        arrowsAtTheEnds:
+          Math.abs(arrows[0].left - rect.left) < 1 && Math.abs(arrows[1].right - rect.right) < 1,
+        positionBetween: position.left >= arrows[0].right && position.right <= arrows[1].left,
+        oneRow: Math.abs(arrows[0].top - arrows[1].top) < 1,
       };
     });
     expect(box).toEqual({
       border: '2px solid rgb(17, 17, 17)',
-      ground: 'rgb(236, 234, 228)',
       radius: '0px',
+      width: 196,
+      square: [192, 192],
+      squareGround: 'rgb(236, 234, 228)',
+      stripGround: 'rgb(17, 17, 17)',
+      underlay: ['rgb(17, 17, 17)', true],
+      stripTop: 194,
+      stripToEdge: 2,
+      wordsColor: 'rgb(236, 234, 228)',
+      wordsSize: '10px',
+      wordsFace: true,
+      titleSize: '16px',
+      titleColor: 'rgb(236, 234, 228)',
+      drawingInSquare: true,
+      controlsUnderBox: true,
+      arrowsUnderBox: true,
+      arrowsAtTheEnds: true,
+      positionBetween: true,
+      oneRow: true,
     });
   }
   // The titles of the form step, in the order of the work.
   expect(
     await carouselOf(page, '070')
-      .locator('.step-carousel__label')
-      .evaluateAll((labels) => labels.map((label) => label.textContent)),
+      .locator('.step-carousel__picture')
+      .evaluateAll((pictures) => pictures.map((picture) => (picture as HTMLElement).dataset.label)),
   ).toEqual(['Einrollen', 'Spannen', 'Vernähen']);
-  // A step with one picture has a box and no arrows (the toast's kneading machine).
+  // A step with one picture has a box and no arrows (the toast's kneading machine); its strip
+  // holds the move only.
   await openPage(page, recipeUrl('br-05-sauerteig-toast'));
   await expect(carouselOf(page, '040').locator('button')).toHaveCount(0);
-  await expect(carouselOf(page, '040').locator('.step-carousel__label')).toHaveText('Kneten');
+  await expect(carouselOf(page, '040').locator('.step-graphic__caption')).toHaveText('Kneten');
+});
+
+test('one square for every picture of the site: no drawing is scaled, cut or hangs out of it', async ({
+  page,
+}) => {
+  for (const slug of [
+    'br-01-weizenbrot',
+    'br-02-vollkornbrot',
+    'br-03-roggenmischbrot',
+    'br-04-saatenbrot',
+    'br-05-sauerteig-toast',
+    'br-06-focaccia',
+    'br-07-ciabatta',
+  ]) {
+    await openPage(page, recipeUrl(slug));
+    const problems = await page.evaluate(() => {
+      const found: string[] = [];
+      // Both plans: the hidden one is laid out for the check.
+      for (const table of document.querySelectorAll<HTMLElement>('.work-plan__table'))
+        table.hidden = false;
+      for (const root of document.querySelectorAll<HTMLElement>('[data-step-carousel]')) {
+        const at = `${root.closest<HTMLElement>('table')?.dataset.plan} ${root.dataset.step}`;
+        const box = root.querySelector('.step-carousel__box')!.getBoundingClientRect();
+        if (box.width !== 196) found.push(`${at}: the box is ${box.width}px wide`);
+        for (const frame of root.querySelectorAll<HTMLElement>('.step-graphic__frame')) {
+          const square = frame.getBoundingClientRect();
+          const inSquare = (rect: DOMRect) =>
+            rect.left >= square.left - 0.5 &&
+            rect.right <= square.left + 192.5 &&
+            rect.top >= square.top - 0.5 &&
+            rect.bottom <= square.top + 192.5;
+          for (const svg of frame.querySelectorAll<SVGSVGElement>('svg.drawing')) {
+            if (svg.closest('[hidden]')) continue;
+            const rect = svg.getBoundingClientRect();
+            if (!inSquare(rect)) found.push(`${at}: a drawing leaves the square`);
+            // Drawn at its own size: one unit of the drawing is the px its scale says.
+            const view = svg.viewBox.baseVal;
+            const scale = svg.classList.contains('drawing--scale-150')
+              ? 1.5
+              : svg.classList.contains('drawing--scale-125')
+                ? 1.25
+                : 1;
+            if (Math.abs(rect.width - view.width * scale) > 0.6)
+              found.push(`${at}: a drawing is scaled (${rect.width} for ${view.width})`);
+            for (const text of svg.querySelectorAll('text')) {
+              const words = text.getBoundingClientRect();
+              if (
+                words.width > 0 &&
+                (words.right > rect.right + 0.5 || words.left < rect.left - 0.5)
+              )
+                found.push(`${at}: "${text.textContent?.trim()}" is cut by its drawing`);
+            }
+          }
+          const strip = frame.querySelector('.step-graphic__caption');
+          if (!strip) found.push(`${at}: a frame without its strip`);
+          else if (strip.getBoundingClientRect().right > box.right)
+            found.push(`${at}: the words leave the strip`);
+          for (const part of strip?.querySelectorAll<HTMLElement>('span') ?? [])
+            if (part.scrollWidth > part.clientWidth + 1 && part.clientWidth > 0)
+              found.push(`${at}: "${part.textContent}" is wider than the strip`);
+        }
+      }
+      return found;
+    });
+    expect(problems, slug).toEqual([]);
+  }
 });
 
 test('the arrows step through the frames: Dehnen, Falten (Coil Folds), the Stockgare, and round', async ({
@@ -137,7 +264,7 @@ test('the arrows step through the frames: Dehnen, Falten (Coil Folds), the Stock
   await expectFrame(carousel, 1);
   expect(await stateOf(carousel)).toMatchObject({
     labels: ['Dehnen'],
-    caption: '2 hochziehen',
+    caption: 'hochziehen',
     position: '2 / 8',
   });
   // A screen reader hears where the series stands after a step by hand.
@@ -146,9 +273,9 @@ test('the arrows step through the frames: Dehnen, Falten (Coil Folds), the Stock
   await expectFrame(carousel, 4);
   expect(await stateOf(carousel)).toMatchObject({
     labels: ['Falten (Coil Folds)'],
-    caption: '2 anheben',
+    caption: 'anheben',
     position: '5 / 8',
-    notes: 1,
+    notes: 0,
   });
   await stepTo(carousel, 7);
   await expectFrame(carousel, 7);
@@ -470,36 +597,35 @@ test('the box stands at the far right under the duration at 1512, under the text
       // Far right, flush with the table, under the duration, which stays in its column.
       expect(step.right).toBe(true);
       expect(step.underDuration).toBe(true);
-      // 164px frame + 2 × 10px + 2 × 2px; one width for the plan.
-      expect(step.width).toBe(188);
-      // The text is not squeezed: about 359px in the 816px table (before the box: 255px).
-      expect(step.words).toBeGreaterThanOrEqual(350);
+      // The square of 192px + 2 × 2px; one width for the whole site.
+      expect(step.width).toBe(196);
+      // The text is not squeezed: about 351px in the 816px table.
+      expect(step.words).toBeGreaterThanOrEqual(345);
     } else {
       expect(step.under).toBe(true);
       // The text keeps its whole column.
       expect(step.words).toBeGreaterThanOrEqual(step.cell - 17);
       if (isMobile(testInfo.project.name)) {
         expect(step.beforeDuration).toBe(true);
-        expect(step.width, 'as wide as the text column').toBe(step.cell);
+        expect(step.width, 'the same box as on the laptop').toBe(196);
       }
     }
   }
 });
 
-test('one plan, one box width: the toast boxes are as wide as its widest drawing', async ({
+test('one box width for every plan: the toast boxes are as wide as all others', async ({
   page,
-}, testInfo) => {
-  test.skip(isMobile(testInfo.project.name), 'on a phone every box is as wide as the text');
+}) => {
   await openPage(page, recipeUrl('br-05-sauerteig-toast'));
   const widths = await page
     .locator('.work-plan__table:not([hidden]) [data-step-carousel]')
     .evaluateAll((roots) => roots.map((root) => Math.round(root.getBoundingClientRect().width)));
   expect(widths.length).toBe(5);
-  // The tin with its measure is 191px wide.
-  expect(new Set(widths)).toEqual(new Set([215]));
+  // The tin with its measure fits the square since the measure hangs on a shelf above it.
+  expect(new Set(widths)).toEqual(new Set([196]));
 });
 
-test('phone: the arrows stand left and right of the frame, touch targets of 44px and more', async ({
+test('phone: the arrows stand under the box, touch targets of 44px and more', async ({
   page,
 }, testInfo) => {
   test.skip(!isMobile(testInfo.project.name), 'phone only');
@@ -509,17 +635,17 @@ test('phone: the arrows stand left and right of the frame, touch targets of 44px
       const rect = (selector: string) => root.querySelector(selector)!.getBoundingClientRect();
       const previous = rect('[data-carousel-arrow="previous"]');
       const next = rect('[data-carousel-arrow="next"]');
-      const frame = rect('.step-graphic__frame.is-active');
+      const box = rect('.step-carousel__box');
       const position = rect('[data-carousel-position]');
-      const label = rect('.step-carousel__picture.is-active > .step-carousel__label');
-      const box = root.getBoundingClientRect();
       return {
         sizes: [previous, next].map((arrow) => [arrow.width, arrow.height]),
-        sides: previous.right <= frame.left && next.left >= frame.right,
-        level: previous.top <= frame.top + 1 && next.top <= frame.top + 1,
-        inside: previous.left >= box.left && next.right <= box.right,
-        positionTopRight: position.bottom <= frame.top && position.right > frame.right,
-        positionBesideLabel: Math.abs(position.top - label.top) < 4,
+        under: previous.top >= box.bottom && next.top >= box.bottom,
+        // Directly under the box: no gap that makes the phone longer.
+        close: previous.top - box.bottom < 1,
+        oneRow: Math.abs(previous.top - next.top) < 1,
+        ends: Math.abs(previous.left - box.left) < 1 && Math.abs(next.right - box.right) < 1,
+        positionBetween: position.left >= previous.right && position.right <= next.left,
+        apart: next.left - previous.right,
       };
     });
     for (const [width, height] of layout.sizes) {
@@ -527,12 +653,13 @@ test('phone: the arrows stand left and right of the frame, touch targets of 44px
       expect(height, step).toBeGreaterThanOrEqual(44);
     }
     expect(layout).toMatchObject({
-      sides: true,
-      level: true,
-      inside: true,
-      positionTopRight: true,
-      positionBesideLabel: true,
+      under: true,
+      close: true,
+      oneRow: true,
+      ends: true,
+      positionBetween: true,
     });
+    expect(layout.apart).toBeGreaterThanOrEqual(8);
   }
 });
 
@@ -691,7 +818,7 @@ test('check page: 09 Kneten and the carousel stand on /test/grafiken', async ({ 
 test.describe('without the script', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('all frames stand in rows in the box, with their labels and without arrows', async ({
+  test('all frames stand in rows, each a box with its dark strip, without arrows', async ({
     page,
   }) => {
     await page.goto(BR01);
@@ -716,10 +843,23 @@ test.describe('without the script', () => {
                 other.bottom <= box.top,
             ),
         ),
-        labels: [...root.querySelectorAll<HTMLElement>('.step-carousel__label')].map((label) => ({
-          text: label.textContent,
-          shown: getComputedStyle(label).opacity === '1' && label.getClientRects().length > 0,
-        })),
+        // Every frame is a box of its own: 2px frame, light square, dark strip with the move.
+        boxes: frames.every((frame) => {
+          const style = getComputedStyle(frame);
+          const strip = frame.querySelector<HTMLElement>('.step-graphic__caption');
+          return (
+            style.borderTopWidth === '2px' &&
+            style.backgroundColor === 'rgb(236, 234, 228)' &&
+            frame.getBoundingClientRect().width === 196 &&
+            !!strip &&
+            getComputedStyle(strip).backgroundColor === 'rgb(17, 17, 17)' &&
+            getComputedStyle(strip).color === 'rgb(236, 234, 228)'
+          );
+        }),
+        labels: frames.map(
+          (frame) => frame.querySelector('.step-graphic__title')?.textContent ?? '',
+        ),
+        notes: root.querySelectorAll('.step-graphic__note, .draft-tag').length,
         controls: getComputedStyle(root.querySelector('.step-carousel__controls')!).display,
         inBox: boxes.every(
           (box) =>
@@ -732,11 +872,13 @@ test.describe('without the script', () => {
     expect(layout.frames).toBe(8);
     expect(layout.allShown).toBe(true);
     expect(layout.apart).toBe(true);
+    expect(layout.boxes).toBe(true);
     expect(layout.labels).toEqual([
-      { text: 'Dehnen', shown: true },
-      { text: 'Falten (Coil Folds)', shown: true },
-      { text: 'Stockgare', shown: true },
+      ...Array(3).fill('Dehnen'),
+      ...Array(4).fill('Falten (Coil Folds)'),
+      'Stockgare',
     ]);
+    expect(layout.notes).toBe(0);
     expect(layout.controls).toBe('none');
     expect(layout.inBox).toBe(true);
     expect(layout.overflow).toBe(0);
@@ -759,4 +901,14 @@ test('print: all frames, no arrows', async ({ page }) => {
       .locator('.step-carousel__controls')
       .evaluate((controls) => getComputedStyle(controls).display),
   ).toBe('none');
+  // Every frame keeps its dark strip on paper: light words on ink, printed as on screen.
+  const strips = await carousel.locator('.step-graphic__caption').evaluateAll((captions) =>
+    captions.map((caption) => {
+      const style = getComputedStyle(caption);
+      return [style.backgroundColor, style.color, style.getPropertyValue('print-color-adjust')];
+    }),
+  );
+  expect(strips.length).toBe(8);
+  for (const strip of strips)
+    expect(strip).toEqual(['rgb(17, 17, 17)', 'rgb(236, 234, 228)', 'exact']);
 });

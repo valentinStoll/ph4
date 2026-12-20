@@ -23,11 +23,18 @@
  */
 import '../../styles/drawing.css';
 import './step-frame.css';
-import DraftTag from '../DraftTag.astro';
+import StepCaption from './StepCaption.astro';
 import { coveredBy, pathOf, smooth, type Point } from './03-einrollen.geometry';
 import { arrowAlong } from './shared-arrow';
 
-/** The frame shows y 24 to 190 of the drawing; number and word are a caption under it. */
+interface Props {
+  /** The move of the hands in the strip of every frame ("Dehnen"); the step carousel gives it. */
+  title?: string;
+}
+
+const { title } = Astro.props;
+
+/** The frame shows y 24 to 190 of the drawing; the word of a frame stands in the strip under it. */
 const FRAME = { top: 24, width: 164, height: 166 };
 
 /**
@@ -195,16 +202,9 @@ const seamLeader = `M${CENTRE_X + 1} ${CENTRE_Y + 40}L${SEAM_WORD_AT[0] - 8} ${S
             </>
           )}
         </svg>
-        <p class="drawing-note step-graphic__caption">
-          <span class="step-graphic__number">{index + 1}</span>
-          <span>{frame.word}</span>
-        </p>
+        <StepCaption title={title}>{frame.word}</StepCaption>
       </li>
     ))}
   </ol>
-  <p class="drawing-note step-graphic__note">
-    beschriftungen
-    <DraftTag />
-  </p>
   <figcaption class="visually-hidden">{TEXT_ALTERNATIVE}</figcaption>
 </figure>
