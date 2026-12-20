@@ -30,6 +30,7 @@ Keep this guideline at the top of every design document (it also opens `docs/DES
 
 ## Agents
 - At most 2 to 3 agents at the same time (Valentin, 2026-12-19). For very token-intensive tasks at most 2. If single tasks take clearly longer, 3 are allowed.
+- Models (Valentin, 2026-12-20): Fable for tasks that draw or design (work-step drawings, bread drawings, flour bags, unifying the drawings after the style analysis) and for especially demanding tasks and idea finding (e.g. the aesthetics round). Opus 5.5 for everything else: recipe texts, build-in, tests, analyses, checkers, reports (e.g. the addendum to the style analysis).
 - Parallel only where it is safe: tasks that touch only their own new files may run at the same time; changes to the same components or pages run one after another. Coordination in `docs/koordination.md`; every agent commits only its own files.
 
 ## Photos
