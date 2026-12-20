@@ -7,6 +7,11 @@
  * photo of the jar (DetailPhoto, Valentin round 4) and the Schriftfeld next
  * to the (still empty) Arbeitsplan. The content has no feeding steps, amounts
  * or FAQ yet, so the plan is a TODO(valentin) placeholder and no FAQ renders.
+ *
+ * Work-step drawing 07 "Starter füttern" (Valentin, 2026-12-20: built in)
+ * stands first under "So füttere ich ihn", above the text sections; a thin
+ * rule separates it from them like the sections from each other. Its ratio
+ * is the one of the content (`feeding.ratio`), its words are drafts.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
@@ -17,6 +22,8 @@ import PartsList from '../components/PartsList.astro';
 import TitleBlock from '../components/TitleBlock.astro';
 import Button from '../components/Button.astro';
 import MarginNote from '../components/MarginNote.astro';
+import DrawingPatterns from '../components/DrawingPatterns.astro';
+import StarterFeeding from '../components/step-graphics/07-starter-fuettern.astro';
 import { resolvePhoto } from '../lib/photos';
 import { stripDraftMarker } from '../lib/draftText';
 import { getStarter } from '../lib/recipes';
@@ -29,6 +36,7 @@ const recipesHref = withBase('/#rezepte');
 ---
 
 <BaseLayout title={starter.title} description={META_DESCRIPTIONS.starter} ogImage="/og/starter.png">
+  <DrawingPatterns />
   <div class="page starter-page">
     <PageHero
       code={starter.code}
@@ -77,6 +85,9 @@ const recipesHref = withBase('/#rezepte');
       <section class="starter-work" aria-labelledby="fuettern">
         <SectionHeading id="fuettern">So füttere ich ihn</SectionHeading>
         <!-- TODO(valentin): add concrete feeding steps; the sections are drafts. -->
+        <div class="starter-work__feeding" data-starter-feeding>
+          <StarterFeeding />
+        </div>
         <div class="starter-work__sections">
           {starter.sections.map((section, index) => (
             <section
@@ -173,6 +184,17 @@ const recipesHref = withBase('/#rezepte');
    * between sections separate anything (QA Q5, B-095). */
   .starter-work__sections {
     margin-top: 18px;
+  }
+
+  /* The feeding drawing under the heading; a rule between it and the sections. */
+  .starter-work__feeding {
+    margin-top: 22px;
+    padding-bottom: 22px;
+  }
+
+  .starter-work__feeding + .starter-work__sections {
+    margin-top: 0;
+    border-top: var(--rule-thin) solid var(--ink);
   }
 
   .starter-work__section {
