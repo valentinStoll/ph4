@@ -1,0 +1,697 @@
+---
+/**
+ * Internal check pages for the hang tag (Objektkarte, variant b) on a recipe
+ * page: one page per proposal and recipe, /test/objektkarte/<proposal>/<recipe>/
+ * (Valentin, 2026-12-20: "Bau die Vorschläge auf /test/objektkarte, ich
+ * entscheide dann."). Not linked from the site, noindex, out of the sitemap.
+ *
+ * The page is the top of the real recipe page, built from the same components
+ * in the same order as rezepte/[slug].astro (hero with the loaf photo, Mehl
+ * toggles, Stückliste, crumb photo, the Arbeitsplan next to it) and driven by
+ * the same script, so the photo changes with the Mehl toggle as there. Its
+ * layout styles are copied from that page (styles there are scoped); when the
+ * recipe page changes, this mock has to follow. Left out: Beispiel-Zeitplan
+ * and the PDF section, further down the page.
+ *
+ * Only the Schriftfeld differs: it is the hang tag, placed per proposal
+ * (src/lib/objectTagPlacements.ts). Every photo carries the box of its bread
+ * (`data-loaf-box`, src/lib/loafBox.ts) for the overlap check in
+ * tests/objektkarte.spec.ts; the box can be shown with the switch in the
+ * note at the page's end.
+ */
+import type { GetStaticPaths } from 'astro';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import SectionHeading from '../../../../components/SectionHeading.astro';
+import DimensionLine from '../../../../components/DimensionLine.astro';
+import RecipeToggles from '../../../../components/RecipeToggles.astro';
+import FlourOverviewNote from '../../../../components/FlourOverviewNote.astro';
+import PlanToggle from '../../../../components/PlanToggle.astro';
+import DetailPhoto from '../../../../components/DetailPhoto.astro';
+import PartsList from '../../../../components/PartsList.astro';
+import PartsSheet from '../../../../components/PartsSheet.astro';
+import PartsFollow from '../../../../components/PartsFollow.astro';
+import WorkPlan from '../../../../components/WorkPlan.astro';
+import LessonsLink from '../../../../components/LessonsLink.astro';
+import DraftTag from '../../../../components/DraftTag.astro';
+import PhotoPlaceholder from '../../../../components/PhotoPlaceholder.astro';
+import DrawingPatterns from '../../../../components/DrawingPatterns.astro';
+import ObjectTagCard from '../../../../components/ObjectTagCard.astro';
+import { PARTS_LIST_MOBILE_MODE } from '../../../../config';
+import { OVERVIEW_NOTE } from '../../../../lib/overviewNote';
+import { crumbCaption } from '../../../../lib/crumbCaption';
+import { getDefaultVariant, getVisibleRecipes, type RecipeEntry } from '../../../../lib/recipes';
+import { resolvePhoto } from '../../../../lib/photos';
+import { hasPendingPhotos, hasPhotosPerVariant } from '../../../../lib/variantPhotos';
+import { formatNumber } from '../../../../lib/scaling';
+import { TODO_MARKER } from '../../../../lib/draftText';
+import { withBase } from '../../../../lib/url';
+import { formatLoafBox, loafBox } from '../../../../lib/loafBox';
+import {
+  OBJECT_TAG_PLACEMENTS,
+  type ObjectTagPlacement,
+} from '../../../../lib/objectTagPlacements';
+
+export const getStaticPaths = (async () => {
+  const recipes = await getVisibleRecipes();
+  return OBJECT_TAG_PLACEMENTS.flatMap((placement) =>
+    recipes.map((entry) => ({
+      params: { placement: placement.id, slug: entry.id },
+      props: { entry, placement, recipes },
+    })),
+  );
+}) satisfies GetStaticPaths;
+
+interface Props {
+  entry: RecipeEntry;
+  placement: ObjectTagPlacement;
+  recipes: RecipeEntry[];
+}
+
+const { entry, placement, recipes } = Astro.props;
+const recipe = entry.data;
+const VARIANT_NOTE_TODO = 'TODO(valentin): hinweis zu dieser variante';
+
+function heroHeight(path: string): number {
+  const photo = resolvePhoto(path);
+  return Math.round((960 * photo.height) / photo.width);
+}
+const photosPerVariant = hasPhotosPerVariant(recipe);
+const photosPending = hasPendingPhotos(recipe);
+const crumbRatios = [
+  ...new Set(
+    [recipe.photos?.crumb, ...recipe.variants.map((variant) => variant.crumbPhoto)]
+      .filter((path): path is string => Boolean(path))
+      .map((path) => {
+        const photo = resolvePhoto(path);
+        return `${photo.width} / ${photo.height}`;
+      }),
+  ),
+];
+const crumbPlaceholderRatio = crumbRatios.length === 1 ? crumbRatios[0] : undefined;
+const crumbFrames = await Promise.all(
+  (recipe.variants.length > 1
+    ? recipe.variants.map((variant) => ({
+        variant,
+        path: photosPerVariant ? variant.crumbPhoto : recipe.photos?.crumb,
+      }))
+    : [{ variant: null, path: recipe.photos?.crumb }]
+  ).map(async ({ variant, path }) => ({
+    variant: variant?.id ?? null,
+    caption: crumbCaption(recipe, variant),
+    src: path ? resolvePhoto(path) : undefined,
+    box: path ? formatLoafBox(await loafBox(path)) : undefined,
+  })),
+);
+/** Loaf photos of the hero with the box of the bread, per variant or one for the recipe. */
+const heroPhotos = await Promise.all(
+  (photosPerVariant
+    ? recipe.variants.map((variant) => ({ variant: variant.id, path: variant.photo }))
+    : [{ variant: null, path: recipe.photos?.loaf }]
+  ).map(async ({ variant, path }) => {
+    const box = path ? await loafBox(path) : undefined;
+    const photo = path ? resolvePhoto(path) : undefined;
+    return { variant, path, box, ratio: photo ? `${photo.width} / ${photo.height}` : undefined };
+  }),
+);
+const heroPhotoOf = (variantId: string | null) =>
+  heroPhotos.find((photo) => photo.variant === variantId);
+const slug = entry.id;
+const defaultVariant = getDefaultVariant(recipe);
+const defaultPlan = recipe.plans[0];
+const length = formatNumber(recipe.loaf.lengthCm);
+const width = formatNumber(recipe.loaf.widthCm);
+const isLoaf = recipe.loaf.yieldLabel === undefined;
+const shapeNoun = isLoaf ? 'Laib' : recipe.title;
+const approx = recipe.loaf.sizeApprox ? 'ca. ' : '';
+const height = recipe.loaf.heightCm && formatNumber(recipe.loaf.heightCm);
+const measuredNoun = recipe.loaf.sizeOf;
+const dimensionLabel = recipe.loaf.sizePlaceholder
+  ? `${TODO_MARKER}: maße`
+  : [
+      `${measuredNoun ? `${measuredNoun} ` : ''}${approx}${length} × ${width} cm`,
+      height && `höhe ${approx}${height} cm`,
+    ]
+      .filter(Boolean)
+      .join(', ');
+const spokenNoun = measuredNoun
+  ? measuredNoun.charAt(0).toUpperCase() + measuredNoun.slice(1)
+  : shapeNoun;
+const dimensionSrLabel = recipe.loaf.sizePlaceholder
+  ? `${shapeNoun}, ${TODO_MARKER}: maße`
+  : `${spokenNoun} ${approx ? 'etwa ' : ''}${length} cm lang, ${width} cm breit${
+      height ? ` und ${approx ? 'etwa ' : ''}${height} cm hoch` : ''
+    }`;
+const partsSheetMode = PARTS_LIST_MOBILE_MODE === 'sheet';
+const variantAxesData = recipe.variantAxes
+  ? JSON.stringify(Object.fromEntries(recipe.variants.map((v) => [v.id, v.axes ?? {}])))
+  : undefined;
+const overviewHref = withBase('/#mehl-uebersicht');
+const checkHref = (placementId: string, recipeId: string) =>
+  withBase(`/test/objektkarte/${placementId}/${recipeId}/`);
+const inHero = placement.spot === 'hero';
+---
+
+<BaseLayout
+  title={`Objektkarte, ${placement.label}`}
+  description="Interne Prüfseite für die Objektkarte als Anhänger."
+  noindex
+>
+  <div
+    class="page recipe"
+    data-recipe
+    data-tag-placement={placement.id}
+    data-active-variant={defaultVariant.id}
+    data-active-plan={defaultPlan.id}
+    data-variant-axes={variantAxesData}
+    data-parts-sheet={partsSheetMode ? 'on' : undefined}
+  >
+    <PageHero
+      code={recipe.code}
+      title={recipe.title}
+      subtitle={recipe.subtitle}
+      titleId="recipe-title"
+    >
+      <Fragment slot="meta">
+        {recipe.plans.map((plan) => (
+          <span data-plan={plan.id} hidden={plan.id !== defaultPlan.id} class="recipe-hero__plan">
+            {recipe.plans.length === 1 ? `${plan.label}, ${plan.duration}` : plan.duration}
+          </span>
+        ))}
+        {!recipe.published && <DraftTag class="recipe-hero__draft" />}
+      </Fragment>
+      <Fragment slot="visual">
+        <figure class="recipe-hero__photo">
+          {photosPerVariant ? (
+            recipe.variants.map((variant) =>
+              variant.photo ? (
+                <Picture
+                  src={resolvePhoto(variant.photo)}
+                  formats={['avif', 'webp']}
+                  widths={[480, 720, 960, 1440]}
+                  sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), min(56vw, 740px)"
+                  width={960}
+                  height={heroHeight(variant.photo)}
+                  alt={`${recipe.title}, ${variant.label}`}
+                  loading={variant.id === defaultVariant.id ? 'eager' : 'lazy'}
+                  fetchpriority={variant.id === defaultVariant.id ? 'high' : undefined}
+                  class="recipe-hero__img"
+                  data-variant={variant.id}
+                  data-loaf-box={formatLoafBox(heroPhotoOf(variant.id)!.box!)}
+                  hidden={variant.id !== defaultVariant.id}
+                />
+              ) : (
+                <span data-variant={variant.id} hidden={variant.id !== defaultVariant.id}>
+                  <PhotoPlaceholder class="recipe-hero__img" />
+                </span>
+              ),
+            )
+          ) : recipe.photos ? (
+            <Picture
+              src={resolvePhoto(recipe.photos.loaf)}
+              formats={['avif', 'webp']}
+              widths={[480, 720, 960, 1440]}
+              sizes="(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), min(56vw, 740px)"
+              width={960}
+              height={heroHeight(recipe.photos.loaf)}
+              alt={isLoaf ? `${recipe.title}, der ganze Laib` : recipe.title}
+              loading="eager"
+              fetchpriority="high"
+              class="recipe-hero__img"
+              data-loaf-box={formatLoafBox(heroPhotoOf(null)!.box!)}
+            />
+          ) : (
+            <PhotoPlaceholder class="recipe-hero__img" />
+          )}
+          {photosPending && <span class="photo-pending-tag recipe-hero__pending">foto folgt</span>}
+          {/* Check page only: the measured box of the bread, shown on demand. */}
+          {heroPhotos.map(
+            (photo) =>
+              photo.box && (
+                <span
+                  class="loaf-outline"
+                  style={`--photo-ratio: ${photo.ratio}`}
+                  data-variant={photo.variant ?? undefined}
+                  hidden={photo.variant !== null && photo.variant !== defaultVariant.id}
+                  aria-hidden="true"
+                >
+                  <span
+                    class="loaf-outline__box"
+                    style={`left: ${photo.box.left * 100}%; top: ${photo.box.top * 100}%; right: ${(1 - photo.box.right) * 100}%; bottom: ${(1 - photo.box.bottom) * 100}%`}
+                  />
+                </span>
+              ),
+          )}
+          <DimensionLine
+            label={dimensionLabel}
+            srLabel={dimensionSrLabel}
+            offsetBottom={22}
+            size="s"
+          />
+        </figure>
+        {inHero && (
+          <div class:list={['tag-spot', `tag-spot--${placement.id}`, 'tag-spot--desktop']}>
+            <ObjectTagCard entry={entry} uid="tag-hero-bread" />
+          </div>
+        )}
+      </Fragment>
+    </PageHero>
+
+    <RecipeToggles
+      variants={recipe.variants}
+      variantAxes={recipe.variantAxes}
+      defaultVariant={defaultVariant.id}
+    />
+    {recipe.variants.length > 1 && (
+      <div class="recipe-variant-info" data-recipe-controls hidden>
+        <div class="recipe-variant-info__texts">
+          {recipe.variants.map((variant) => (
+            <p data-variant={variant.id} hidden={variant.id !== defaultVariant.id}>
+              <span class="recipe-variant-info__note">{variant.note ?? VARIANT_NOTE_TODO}</span>
+            </p>
+          ))}
+        </div>
+        <FlourOverviewNote href={overviewHref} text={OVERVIEW_NOTE} />
+      </div>
+    )}
+
+    <div class="recipe-body">
+      <aside class="recipe-aside" aria-label="Stückliste und Schriftfeld">
+        <PartsList
+          variants={recipe.variants}
+          activeVariant={defaultVariant.id}
+          basket={recipe.loaf.basket}
+          yieldLabel={recipe.loaf.yieldLabel}
+          scaledYields={recipe.loaf.scaledYields}
+          class="recipe-aside__parts"
+        />
+        {/* The Schriftfeld of the recipe page, as the hang tag. A proposal in
+            the page head keeps this one for phones, where the head has no room. */}
+        <div
+          class:list={[
+            'tag-spot',
+            'tag-spot--aside',
+            inHero ? 'tag-spot--phone' : `tag-spot--${placement.id}`,
+          ]}
+        >
+          <ObjectTagCard entry={entry} uid="tag-aside-bread" />
+        </div>
+        {crumbFrames.map((frame) => (
+          <div
+            class="recipe-aside__crumb"
+            data-variant={frame.variant ?? undefined}
+            hidden={frame.variant !== null && frame.variant !== defaultVariant.id}
+          >
+            <DetailPhoto
+              src={frame.src}
+              pending={photosPending}
+              ratio={crumbPlaceholderRatio}
+              alt={`Anschnitt von ${recipe.title}`}
+              caption={frame.caption}
+              class="recipe-aside__crumb-photo"
+              data-loaf-box={frame.box}
+            />
+          </div>
+        ))}
+        <LessonsLink class="recipe-aside__lessons" />
+      </aside>
+
+      <section class="recipe-work" aria-labelledby="arbeitsplan">
+        <div class="recipe-work__head">
+          <SectionHeading id="arbeitsplan" class="recipe-work__heading">
+            Arbeitsplan
+          </SectionHeading>
+          <PlanToggle
+            plans={recipe.plans}
+            recommendedPlan={recipe.recommendedPlan}
+            class="recipe-work__plan-toggle"
+          />
+        </div>
+        <WorkPlan
+          plans={recipe.plans}
+          activePlan={defaultPlan.id}
+          activeVariant={defaultVariant.id}
+          bakeTimeHint={recipe.bakeTimeHint}
+          recipeCode={recipe.code}
+        />
+        <LessonsLink class="recipe-work__lessons" />
+      </section>
+    </div>
+
+    {/* Check page only. TODO(valentin): internal draft wording, not site text. */}
+    <section class="tag-check-note" aria-label="Prüfseite">
+      <p class="t-mono">
+        interne prüfseite · objektkarte als anhänger · vorschlag {placement.label} · {slug}
+      </p>
+      <p class="tag-check-note__text">{placement.note}</p>
+      <label class="tag-check-note__switch t-mono">
+        <input type="checkbox" data-show-loaf-box />
+        kasten um den laib im foto zeigen
+      </label>
+      <p class="t-mono tag-check-note__links">
+        <a href={withBase('/test/objektkarte/')}>übersicht</a>
+        {OBJECT_TAG_PLACEMENTS.map((other) => (
+          <a
+            href={checkHref(other.id, slug)}
+            aria-current={other.id === placement.id ? 'page' : undefined}
+          >
+            {other.label}
+          </a>
+        ))}
+      </p>
+      <p class="t-mono tag-check-note__links">
+        {recipes.map((other) => (
+          <a
+            href={checkHref(placement.id, other.id)}
+            aria-current={other.id === slug ? 'page' : undefined}
+          >
+            {other.data.code}
+          </a>
+        ))}
+      </p>
+    </section>
+
+    {partsSheetMode && (
+      <PartsSheet
+        variants={recipe.variants}
+        activeVariant={defaultVariant.id}
+        basket={recipe.loaf.basket}
+        yieldLabel={recipe.loaf.yieldLabel}
+        scaledYields={recipe.loaf.scaledYields}
+      />
+    )}
+    <PartsFollow recipe={recipe} />
+    <DrawingPatterns />
+  </div>
+</BaseLayout>
+
+<script>
+  import { onEachPageLoad } from '../../../../lib/pageInit';
+  import { initRecipeControls } from '../../../../lib/recipeControls';
+  import { initPartsSheet } from '../../../../lib/partsSheet';
+  import { initAmountCounter } from '../../../../lib/amountCounter';
+
+  onEachPageLoad('[data-recipe]', (root) => {
+    const cleanups = [initRecipeControls(root), initPartsSheet(root), initAmountCounter(root)];
+    return () => cleanups.forEach((cleanup) => cleanup?.());
+  });
+</script>
+
+<style>
+  /* ---- Copied from src/pages/rezepte/[slug].astro (its styles are scoped):
+   * the layout of the page top. Keep in step with that page. ---- */
+  .recipe {
+    --hero-pad-bottom: clamp(16px, 2.5vh, 32px);
+  }
+
+  .recipe [hidden] {
+    display: none !important;
+  }
+
+  .recipe-hero__photo {
+    position: relative;
+    padding-bottom: 56px;
+  }
+
+  .recipe-hero__photo :global(.recipe-hero__img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .recipe-hero__photo :global(.recipe-hero__img:not(img)) {
+    aspect-ratio: 4 / 3;
+  }
+
+  .recipe-hero__photo :global(.recipe-hero__img[hidden]) {
+    display: none;
+  }
+
+  .recipe-hero__pending {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+  }
+
+  .recipe-hero__photo [data-variant][hidden],
+  .recipe-aside .recipe-aside__crumb[hidden] {
+    display: none;
+  }
+
+  .recipe-variant-info {
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px 0 0;
+  }
+
+  .recipe-variant-info[hidden] {
+    display: none;
+  }
+
+  .recipe-variant-info__texts {
+    display: grid;
+  }
+
+  .recipe-variant-info__texts > p {
+    grid-area: 1 / 1;
+  }
+
+  .recipe .recipe-variant-info__texts > p[hidden] {
+    display: block !important;
+    visibility: hidden;
+  }
+
+  .recipe-variant-info p {
+    max-width: 80ch;
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+
+  .recipe-body {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 56px;
+    align-items: start;
+    margin-top: clamp(16px, 1.5vh, 56px);
+  }
+
+  .recipe-aside {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .recipe-work :global(.recipe-work__lessons) {
+    display: none;
+  }
+
+  .recipe-aside .recipe-aside__crumb {
+    margin-top: 8px;
+  }
+
+  .recipe-work__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 18px;
+  }
+
+  .recipe-work :global(.recipe-work__heading) {
+    margin: 0;
+  }
+
+  .recipe-work__head :global(.recipe-work__plan-toggle) {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-top: calc(
+      (var(--fs-display-xl) * var(--section-heading-leading) - 40px - 2 * var(--rule)) / 2
+    );
+    margin-left: auto;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .recipe-hero__photo {
+      padding-bottom: 48px;
+    }
+
+    @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
+      .recipe-hero__photo {
+        width: min(100%, calc(52vh * 4 / 3));
+      }
+    }
+
+    .recipe-variant-info {
+      padding-top: 8px;
+    }
+
+    .recipe-body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 34px;
+      margin-top: 8px;
+    }
+
+    .recipe-aside {
+      position: static;
+      gap: 0;
+    }
+
+    .recipe[data-parts-sheet='on'] :global(.recipe-aside__parts) {
+      display: none;
+    }
+
+    .recipe-aside :global(.recipe-aside__crumb) {
+      display: none;
+    }
+
+    .recipe-aside :global(.recipe-aside__lessons) {
+      display: none;
+    }
+
+    .recipe-work :global(.recipe-work__lessons) {
+      display: grid;
+      margin-top: 20px;
+    }
+
+    .recipe-work :global(.recipe-work__heading) {
+      margin-bottom: 0;
+    }
+
+    .recipe-work__head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin-bottom: 0;
+    }
+
+    .recipe-work__head :global(.recipe-work__plan-toggle) {
+      margin: 0;
+    }
+  }
+
+  /* ---- The proposals: where the hang tag sits. ---- */
+
+  /* The tag turns about its hole, so its lower left corner swings out to the
+   * left by about 12px: the spot keeps that clear of the column edge. */
+  .tag-spot {
+    --tag-swing-room: 12px;
+    display: flex;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 1 · An der Stückliste: the nail sits in the bottom frame of the list (the
+   * aside's gap is 20px, the nail's centre 5px under the spot's top edge). */
+  .tag-spot--aside {
+    margin-top: -26px;
+    padding-left: var(--tag-swing-room);
+  }
+
+  /* 2 · Über dem Anschnitt: the tag at the column's right edge, the crumb
+   * photo pulled up under its lower corner. */
+  .tag-spot--anschnitt {
+    justify-content: flex-end;
+    padding-left: 0;
+    margin-bottom: -30px;
+  }
+
+  /* 3 · Im Beton neben dem Titel: in the page head, right of the subtitle box
+   * (34ch), its right edge a little over the left edge of the loaf photo, its
+   * foot above the end of the head. */
+  .recipe :global(.page-hero) {
+    position: relative;
+  }
+
+  .tag-spot--kopf {
+    --object-tag-width: clamp(232px, 17vw, 256px);
+    position: absolute;
+    right: calc(var(--photo-column) - 14px);
+    bottom: 10px;
+  }
+
+  /* The tag of a head proposal on phones (see the aside). */
+  .tag-spot--phone {
+    display: none;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    /* Phones, every proposal: the tag hangs in the flow where the Schriftfeld
+     * stands today, from a nail in the concrete (the Stückliste is in the
+     * bottom sheet, the crumb photo is not shown). */
+    .tag-spot--desktop {
+      display: none;
+    }
+
+    .tag-spot--aside,
+    .tag-spot--anschnitt {
+      display: flex;
+      justify-content: flex-start;
+      margin: 0 0 4px;
+      padding-left: var(--tag-swing-room);
+    }
+  }
+
+  /* ---- Check page only. ---- */
+  .loaf-outline {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: var(--photo-ratio);
+    pointer-events: none;
+  }
+
+  .recipe:has([data-show-loaf-box]:checked) .loaf-outline:not([hidden]) {
+    display: block;
+  }
+
+  .loaf-outline__box {
+    position: absolute;
+    border: var(--rule) dashed var(--accent);
+  }
+
+  .tag-check-note {
+    display: grid;
+    gap: 10px;
+    margin-top: var(--space-2xl);
+    padding: 16px 0 var(--page-end-gap);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .tag-check-note__text {
+    max-width: 70ch;
+    margin: 0;
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+
+  .tag-check-note__switch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    width: fit-content;
+  }
+
+  .tag-check-note__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 0;
+  }
+
+  .tag-check-note__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .tag-check-note__links a[aria-current] {
+    text-decoration: none;
+    font-weight: 700;
+  }
+</style>

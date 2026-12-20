@@ -1,0 +1,53 @@
+---
+/**
+ * The hang tag of a recipe for the check pages under /test/objektkarte: the
+ * ObjectTag around the Schriftfeld of the recipe page (TitleBlock,
+ * BakersFields, the bread of the flour finder), put together as in
+ * rezepte/[slug].astro. Test pages only.
+ */
+import ObjectTag from './ObjectTag.astro';
+import TitleBlock from './TitleBlock.astro';
+import BakersFields from './BakersFields.astro';
+import BreadDrawing from './flour-finder/BreadDrawing.astro';
+import { BREAD_KINDS } from '../lib/breadDrawings';
+import { getDefaultVariant, type RecipeEntry } from '../lib/recipes';
+import { formatRevisionStamp, recipeRevisionDate } from '../lib/recipeStand';
+
+interface Props {
+  entry: RecipeEntry;
+  /** Unique on the page: the clip path id of the bread drawing. */
+  uid: string;
+  hanging?: boolean;
+  class?: string;
+}
+
+const { entry, uid, hanging = true, class: extraClass } = Astro.props;
+const recipe = entry.data;
+const defaultVariant = getDefaultVariant(recipe);
+const breadKind = BREAD_KINDS[recipe.code];
+---
+
+<ObjectTag hanging={hanging} class={extraClass}>
+  <TitleBlock
+    fields={[
+      { label: 'objekt', value: recipe.title, object: true, hideOnMobile: true },
+      { label: 'blatt', value: recipe.code },
+      {
+        label: 'plan',
+        perPlan: Object.fromEntries(recipe.plans.map((plan) => [plan.id, plan.label])),
+        hideOnMobile: true,
+      },
+      {
+        label: 'dauer',
+        perPlan: Object.fromEntries(recipe.plans.map((plan) => [plan.id, plan.duration])),
+        hideOnMobile: true,
+      },
+      { label: 'stand', value: formatRevisionStamp(recipeRevisionDate(entry)) },
+    ]}
+    activePlan={recipe.plans[0].id}
+    class="object-tag__block"
+  >
+    <BakersFields slot="second-row" variants={recipe.variants} activeVariant={defaultVariant.id} />
+    {breadKind && <BreadDrawing slot="drawing" kind={breadKind} uid={uid} />}
+  </TitleBlock>
+</ObjectTag>

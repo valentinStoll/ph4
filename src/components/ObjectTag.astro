@@ -1,22 +1,26 @@
 ---
 /**
- * The Schriftfeld as a hang tag (Valentin, 2026-12-20, order point 6; for
- * looking at on /test/objektkarte only, not on the site until he agrees):
- *   a) "Die Karte sieht aus wie ein Anhänger (Tag), mit einem Locherloch oben
- *      rechts (nicht in der Brot-Grafik), leicht schräg."
- *   b) "Wie a), aber […] mit einer Schnur durch die Öse aufgehängt, mit einer
- *      Animation, dass sie sich leicht bewegt."
+ * The Schriftfeld as a hang tag (Valentin, 2026-12-20; on the check pages
+ * under /test/objektkarte only, not on the site until he decides where it
+ * hangs). He chose variant b, the tag on a string, and for the recipe pages:
+ *   "Loch und Schnur links, das Etikett hängt nach rechts herunter."
+ *   "Die Karte wird dafür kleiner."
  *
  * The tag is the card (default slot: a TitleBlock, given the class
  * `object-tag__block`) under a strip that holds the eyelet, with cut top
  * corners. The hole is a real hole (mask): the page shows through. The tag
- * hangs from the hole, so its heavier left side drops: it rests 2.5° off the
+ * hangs from the hole top left, so its right side drops: it rests 3° off the
  * horizontal, turned about the hole.
+ *
+ * Smaller card: the cells of the TitleBlock keep their grid, with the small
+ * steps of the type scale (label 9px, value 11px, object name 20px) and a
+ * lower row; no text is left out. Width: `--object-tag-width`.
  *
  * `hanging` adds the nail, the string (a loop: one strand in front of the tag
  * into the hole, one behind it) and the motion, CSS only: the string swings
  * about the nail, the tag turns about the hole a little behind it, both with
- * the symmetric ease (--ease-sweep). `prefers-reduced-motion` leaves the tag at rest.
+ * the symmetric ease (--ease-sweep). `prefers-reduced-motion` leaves the tag
+ * at rest. String length: `--tag-string` (nail to the tag's top edge).
  */
 interface Props {
   hanging?: boolean;
@@ -31,10 +35,11 @@ const { hanging = false, class: extraClass } = Astro.props;
     {hanging && (
       <svg
         class="object-tag__string object-tag__string--back"
-        viewBox="0 0 24 84"
+        viewBox="0 0 24 100"
+        preserveAspectRatio="none"
         aria-hidden="true"
       >
-        <line x1="9.5" y1="5" x2="12" y2="79"></line>
+        <line x1="9.5" y1="0" x2="12" y2="100"></line>
       </svg>
     )}
     <div class="object-tag__card">
@@ -50,52 +55,57 @@ const { hanging = false, class: extraClass } = Astro.props;
     {hanging && (
       <svg
         class="object-tag__string object-tag__string--front"
-        viewBox="0 0 24 84"
+        viewBox="0 0 24 100"
+        preserveAspectRatio="none"
         aria-hidden="true"
       >
-        <line x1="14.5" y1="5" x2="12" y2="79"></line>
-        <circle class="object-tag__nail" cx="12" cy="5" r="4"></circle>
+        <line x1="14.5" y1="0" x2="12" y2="100"></line>
       </svg>
     )}
+    {hanging && <span class="object-tag__nail" />}
   </div>
 </div>
 
 <style>
   .object-tag {
-    /* Hole: centre from the tag's right and top edge, radius. */
-    --tag-hole-x: 24px;
-    --tag-hole-y: 20px;
-    --tag-hole-r: 5px;
-    --tag-strip: 40px;
-    --tag-corner: 14px;
-    --tag-rest: -2.5deg;
+    /* Hole: centre from the tag's left and top edge, radius. */
+    --tag-hole-x: 20px;
+    --tag-hole-y: 16px;
+    --tag-hole-r: 4px;
+    --tag-strip: 32px;
+    --tag-corner: 12px;
+    --tag-rest: 3deg;
     --tag-string: 0px;
+    /* Nail: its centre under the top edge of the tag's box. */
+    --tag-nail-y: 5px;
+    width: var(--object-tag-width, 256px);
+    max-width: 100%;
   }
 
   .object-tag--hanging {
     /* Nail to the tag's top edge. */
-    --tag-string: 60px;
+    --tag-string: 28px;
   }
 
   .object-tag__pendulum {
     position: relative;
     padding-top: var(--tag-string);
     /* The nail. */
-    transform-origin: calc(100% - var(--tag-hole-x)) 5px;
+    transform-origin: var(--tag-hole-x) var(--tag-nail-y);
   }
 
   .object-tag__card {
     position: relative;
     rotate: var(--tag-rest);
-    transform-origin: calc(100% - var(--tag-hole-x)) var(--tag-hole-y);
+    transform-origin: var(--tag-hole-x) var(--tag-hole-y);
     /* The punched hole: a hard-edged cut-out, not a colour gradient. */
     -webkit-mask: radial-gradient(
-      circle var(--tag-hole-r) at calc(100% - var(--tag-hole-x)) var(--tag-hole-y),
+      circle var(--tag-hole-r) at var(--tag-hole-x) var(--tag-hole-y),
       transparent 96%,
       #000 100%
     );
     mask: radial-gradient(
-      circle var(--tag-hole-r) at calc(100% - var(--tag-hole-x)) var(--tag-hole-y),
+      circle var(--tag-hole-r) at var(--tag-hole-x) var(--tag-hole-y),
       transparent 96%,
       #000 100%
     );
@@ -144,9 +154,9 @@ const { hanging = false, class: extraClass } = Astro.props;
   }
 
   .object-tag__eyelet {
-    --ring: calc(var(--tag-hole-r) + 6px);
+    --ring: calc(var(--tag-hole-r) + 5px);
     top: calc(var(--tag-hole-y) - var(--rule) - var(--ring));
-    right: calc(var(--tag-hole-x) - var(--rule) - var(--ring));
+    left: calc(var(--tag-hole-x) - var(--rule) - var(--ring));
     width: calc(2 * var(--ring));
     height: calc(2 * var(--ring));
     box-sizing: border-box;
@@ -154,21 +164,42 @@ const { hanging = false, class: extraClass } = Astro.props;
 
   .object-tag__eyelet::before {
     content: '';
-    inset: calc(6px - 2 * var(--rule-thin));
+    inset: calc(5px - 2 * var(--rule-thin));
   }
 
-  /* The card inside is the tag's face: no frame and no paper of its own. */
+  /* The card inside is the tag's face: no frame and no paper of its own, and
+   * the smaller cells (also on phones, where the TitleBlock sets its own). */
   .object-tag :global(.object-tag__block) {
+    --title-block-row: 44px;
+    --title-block-pad-x: 8px;
+    --title-block-pad-y: 6px;
     border: 0;
     background: none;
   }
 
+  .object-tag :global(.object-tag__block .title-block__top) {
+    min-height: 0;
+  }
+
+  .object-tag :global(.object-tag__block dd) {
+    font-size: 11px;
+  }
+
+  .object-tag :global(.object-tag__block .title-block__object) {
+    font-size: var(--fs-display-s);
+  }
+
+  .object-tag :global(.object-tag__block .title-block__drawing > svg) {
+    width: 72px;
+  }
+
+  /* From the nail down into the hole. */
   .object-tag__string {
     position: absolute;
-    top: 0;
-    right: calc(var(--tag-hole-x) - 12px);
+    top: var(--tag-nail-y);
+    left: calc(var(--tag-hole-x) - 12px);
     width: 24px;
-    height: 84px;
+    height: calc(var(--tag-string) + var(--tag-hole-y) - var(--tag-nail-y));
     overflow: visible;
     pointer-events: none;
     fill: none;
@@ -177,9 +208,18 @@ const { hanging = false, class: extraClass } = Astro.props;
     stroke-linecap: round;
   }
 
+  .object-tag__string line {
+    vector-effect: non-scaling-stroke;
+  }
+
   .object-tag__nail {
-    fill: var(--ink);
-    stroke: none;
+    position: absolute;
+    top: calc(var(--tag-nail-y) - 4px);
+    left: calc(var(--tag-hole-x) - 4px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ink);
   }
 
   /* A loop with its own clock (like the loaf): half a swing takes
