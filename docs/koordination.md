@@ -13,13 +13,13 @@ Rule from Valentin (2026-12-19): work in parallel where it is safe. Tasks that o
 
 ## Bau-Schlüssel
 
-Holder: none. Agent K builds only in its own copy under $TMPDIR/mehl-k/; agent J uses its own copy $TMPDIR/stil-j/ (git archive + cloned node_modules), never in the repo. The orchestrator owns docs/koordination.md, src/pages/test/mehl.astro and src/pages/test/grafiken.astro during this phase; agents report to the orchestrator instead of editing either.
+Holder: agent L (the only agent running; it may build and run the full suite in the repo). The orchestrator owns docs/koordination.md, src/pages/test/mehl.astro and src/pages/test/grafiken.astro during this phase; agents report to the orchestrator instead of editing either.
 
 ## Aktiv
 
 | Agent | Task | Files |
 |---|---|---|
-| Mehl K | Valentin's choices in 05, list-display proposals | src/components/flour-finder/05-tueten-neu.astro, proposals/list*.astro|ts, proposals/bags*, proposals/breads* (may change them) |
+| Einbau L | work-step drawings into the work plan and the starter page | src/components/WorkPlan.astro, StepDrawings.astro, src/lib/stepDrawings.ts, src/pages/starter.astro, src/components/step-graphics/*, tests for these |
 
 ## Anfragen
 
@@ -29,6 +29,7 @@ Holder: none. Agent K builds only in its own copy under $TMPDIR/mehl-k/; agent J
 
 | Agent | Task | Commits |
 |---|---|---|
+| Mehl K | 05 with Valentin's choices, list proposals | f019aac, a1d531d, ab3b5a4 |
 | Grafik I | drawings round 5 | 2e696cc, 917b347 |
 | Stil J | style analysis report | fbfbffa |
 | Grafik I | drawings round 4 | 4bff3a0, 665b0ef, 1060dc1, 2f65980, 5d99398, 741a5d7 |
