@@ -292,7 +292,7 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
   }
 
   /* Round 12, block 76: the Mehl sheet, the usual gap to the FAQ. Inside
-   * it the two folding sections, split by a 2px ink rule. */
+   * it the three folding sections, split by a 2px ink rule. */
   .home-flour {
     padding-bottom: var(--section-gap);
   }
@@ -301,10 +301,23 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     padding-bottom: 0;
   }
 
-  .home-flour :global(.home-fold ~ .home-fold) {
-    margin-top: var(--space-m);
-    padding-top: var(--space-m);
+  /* Closed against open (2026-12-20): every part is a row between the rules;
+   * open, the row is a bar of ink from frame to frame (HomeFoldSection). The
+   * row brings the gaps the rules had, so the sheet ends right under it. */
+  .home-flour :global(.home-flour__sheet) {
+    --fold-bleed: 48px;
+    --fold-pad: var(--space-m);
+    --fold-end: var(--space-l);
+    padding-bottom: 0;
+  }
+
+  .home-flour :global(.home-fold) {
     border-top: var(--rule) solid var(--ink);
+  }
+
+  /* The bar of an open part is its own edge: no rule stands out beside it. */
+  .home-flour :global(.home-fold:has(> details[open])) {
+    border-top-color: transparent;
   }
 
   /* "Über pH4" (round 11, block 67): text in the body measure, Valentin's
@@ -466,9 +479,10 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
       padding-bottom: 0;
     }
 
-    .home-flour :global(.home-fold ~ .home-fold) {
-      margin-top: 18px;
-      padding-top: 18px;
+    .home-flour :global(.home-flour__sheet) {
+      --fold-bleed: 16px;
+      --fold-pad: 18px;
+      --fold-end: var(--space-m);
     }
 
     /* "Über pH4": heading, then Valentin's photo above the text. The gap

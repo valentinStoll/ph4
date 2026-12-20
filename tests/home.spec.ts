@@ -272,7 +272,7 @@ test.describe('what can I bake with my flour', () => {
       .locator(`${SECTION} .bread__variant`)
       .filter({ has: page.getByRole('link', { name, exact: true }) });
 
-  test('every bread as its drawing, list A, every name leads to the recipe variant', async ({
+  test('every bread as its drawing, list A, titles lead to the recipe, names to their variant', async ({
     page,
   }) => {
     const errors = await openSection(page);
@@ -297,7 +297,8 @@ test.describe('what can I bake with my flour', () => {
     await expect(all.locator('.bread__stage svg.bread-drawing')).toHaveCount(7);
     await expect(all.locator('.bread__stage img, .bread__stage picture')).toHaveCount(0);
 
-    // Every name is a link to the recipe with that variant (the default one without `?variante=`).
+    // A title is the plain link to the recipe; a variant name always names its
+    // variant, the preselected one too (Valentin, 2026-12-20).
     const links = await page
       .locator(`${SECTION} .bread__title a, ${SECTION} .bread__variant a`)
       .evaluateAll((all) =>
@@ -310,18 +311,18 @@ test.describe('what can I bake with my flour', () => {
       ['Weizenbrot', '/rezepte/br-01-weizenbrot/'],
       ['Pain de Campagne', '/rezepte/br-01-weizenbrot/?variante=malzig'],
       ['Weißbrot', '/rezepte/br-01-weizenbrot/?variante=mild'],
-      ['Landbrot', '/rezepte/br-01-weizenbrot/'],
+      ['Landbrot', '/rezepte/br-01-weizenbrot/?variante=herzhaft'],
       ['Vollkornbrot', '/rezepte/br-02-vollkornbrot/'],
       ['Hell mit Weizen', '/rezepte/br-02-vollkornbrot/?variante=mild-weizen'],
       ['Hell mit Weizen + Dinkel', '/rezepte/br-02-vollkornbrot/?variante=mild-weizen-dinkel'],
       ['Dunkel mit Weizen', '/rezepte/br-02-vollkornbrot/?variante=herzhaft-weizen'],
-      ['Dunkel mit Weizen + Dinkel', '/rezepte/br-02-vollkornbrot/'],
+      ['Dunkel mit Weizen + Dinkel', '/rezepte/br-02-vollkornbrot/?variante=standard'],
       ['Roggenmischbrot', '/rezepte/br-03-roggenmischbrot/'],
-      ['Mischbrot', '/rezepte/br-03-roggenmischbrot/'],
+      ['Mischbrot', '/rezepte/br-03-roggenmischbrot/?variante=mild'],
       ['Bauernbrot', '/rezepte/br-03-roggenmischbrot/?variante=herzhaft'],
       ['Saatenbrot', '/rezepte/br-04-saatenbrot/'],
       ['Toast', '/rezepte/br-05-sauerteig-toast/'],
-      ['Buttertoast', '/rezepte/br-05-sauerteig-toast/'],
+      ['Buttertoast', '/rezepte/br-05-sauerteig-toast/?variante=standard'],
       ['Dinkelvollkorn', '/rezepte/br-05-sauerteig-toast/?variante=dinkelvollkorn'],
       ['Weizenvollkorn', '/rezepte/br-05-sauerteig-toast/?variante=weizenvollkorn'],
       ['Focaccia', '/rezepte/br-06-focaccia/'],
@@ -330,6 +331,17 @@ test.describe('what can I bake with my flour', () => {
     // List A: a square before every variant, none at a bread with one recipe.
     await expect(page.locator(`${SECTION} .bread__variant .bread__sign`)).toHaveCount(12);
     await expect(page.locator(`${SECTION} .bread__single .bread__sign`)).toHaveCount(0);
+    // The photo stands at the variant names only: no title has one, no title has an eye.
+    await expect(page.locator(`${SECTION} .bread__popup`)).toHaveCount(12);
+    await expect(page.locator(`${SECTION} .bread__title .bread__popup`)).toHaveCount(0);
+    await expect(page.locator(`${SECTION} [data-photo-eye]`)).toHaveCount(12);
+    await expect(page.locator(`${SECTION} .bread__head [data-photo-eye]`)).toHaveCount(0);
+    // Titles and names in sizes of the type scale (display 24px; text 17px, 16px on the phone).
+    await expect(page.locator(`${SECTION} .bread__title`).first()).toHaveCSS('font-size', '24px');
+    await expect(page.locator(`${SECTION} .bread__variant`).first()).toHaveCSS(
+      'font-size',
+      page.viewportSize()!.width < 768 ? '16px' : '17px',
+    );
 
     await variant(page, 'Weißbrot').getByRole('link').click();
     await page.waitForURL((url) => url.search === '?variante=mild');
@@ -515,7 +527,7 @@ test.describe('what can I bake with my flour', () => {
     await expect(dialog).toBeHidden();
     await expect(eye).toBeFocused();
 
-    // Without a photo: "foto folgt"; a bread with one recipe has its eye at the title.
+    // Without a photo: "foto folgt"; a bread with one recipe has no eye (no variant name).
     await variant(page, 'Pain de Campagne').locator('.bread__eye').click();
     await expect(dialog.locator('[data-photo-overlay-img]')).toBeHidden();
     await expect(dialog.locator('[data-photo-overlay-placeholder]')).toContainText('foto folgt');
@@ -523,9 +535,71 @@ test.describe('what can I bake with my flour', () => {
     await expect(dialog).toBeHidden();
     await expect(
       page.locator(`${SECTION} [data-bread]`, { hasText: 'BR-06' }).locator('.bread__eye'),
-    ).toBeVisible();
+    ).toHaveCount(0);
     expect(errors).toEqual([]);
   });
+
+  // Valentin, 2026-12-20: "Klickt man ein Mehl an, springt die Seite nach oben,
+  // sodass man nicht alles sehen kann." The hidden checkbox sat as a 1px box at
+  // the top of the bag; with that top above the window, the click focused it
+  // and the browser scrolled it into view.
+  for (const width of [1512, 390]) {
+    test(`choosing a bag never scrolls the page (${width} wide)`, async ({ page }, testInfo) => {
+      const phone = isPhone(testInfo.project.name);
+      test.skip(phone !== width < 768, 'each width in its own project');
+      await page.setViewportSize({ width, height: phone ? 844 : 900 });
+      const errors = await openSection(page);
+      const bags = page.locator(`${SECTION} label.bag`);
+      await expect(bags).toHaveCount(5);
+      for (let index = 0; index < 5; index += 1) {
+        const bag = bags.nth(index);
+        const input = bag.getByRole('checkbox');
+        // The bag whole in the window, then with its top above the window (the
+        // breads below in view), then only its top left at the lower edge.
+        for (const place of ['whole', 'top cut off', 'bottom cut off'] as const) {
+          const at = await bag.evaluate((element, where) => {
+            const box = element.getBoundingClientRect();
+            const top =
+              where === 'whole'
+                ? window.innerHeight / 2 - box.height / 2
+                : where === 'top cut off'
+                  ? -box.height * 0.45
+                  : window.innerHeight - box.height * 0.45;
+            window.scrollBy(0, box.top - top);
+            const now = element.getBoundingClientRect();
+            const visibleTop = Math.max(now.top, 0);
+            const visibleBottom = Math.min(now.bottom, window.innerHeight);
+            const x = now.left + now.width / 2;
+            // A quarter into the part in view, from the edge of the window.
+            const y =
+              where === 'bottom cut off'
+                ? visibleBottom - (visibleBottom - visibleTop) * 0.25
+                : visibleTop + (visibleBottom - visibleTop) * 0.75;
+            return { x, y, onBag: element.contains(document.elementFromPoint(x, y)) };
+          }, place);
+          // Nothing fixed (menu, bar) lies over the point: the click meets the bag.
+          expect(at.onBag, `bag ${index}, ${place}`).toBe(true);
+          const scrollBefore = await page.evaluate(() => window.scrollY);
+          const checkedBefore = await input.isChecked();
+          if (phone) await page.touchscreen.tap(at.x, at.y);
+          else await page.mouse.click(at.x, at.y);
+          await expect(input).toBeChecked({ checked: !checkedBefore });
+          // Longer than a smooth scroll into view would need to start.
+          await page.waitForTimeout(300);
+          expect(await page.evaluate(() => window.scrollY), `bag ${index}, ${place}`).toBe(
+            scrollBefore,
+          );
+          const box = await bag.evaluate((element) => {
+            const { top, bottom } = element.getBoundingClientRect();
+            return { top, bottom, height: window.innerHeight };
+          });
+          expect(box.bottom).toBeGreaterThan(0);
+          expect(box.top).toBeLessThan(box.height);
+        }
+      }
+      expect(errors).toEqual([]);
+    });
+  }
 });
 
 test.describe('what can I bake with my flour, without JavaScript', () => {

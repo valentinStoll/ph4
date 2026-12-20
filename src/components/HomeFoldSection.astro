@@ -7,6 +7,14 @@
  * Starts closed; works without JS. A link to the section's id (e.g. the
  * recipe page link "welches mehl ergibt welches brot?" → #mehl-uebersicht)
  * opens it.
+ *
+ * Closed against open (Valentin, 2026-12-20: "zugeklappt sieht es kaum
+ * anders aus als aufgeklappt"): closed, the heading stands in ink on the
+ * sheet; open, its row is a bar of ink with the heading in the sheet's tone,
+ * as the label of a chosen flour bag fills with ink. On a sheet the bar runs
+ * to the sheet's frame (`--fold-bleed`, the sheet's side padding, set by the
+ * host), and the body ends with a gap before the next rule. Paint only: the
+ * row has the same height in both states.
  */
 import Reveal from './Reveal.astro';
 import DraftTag from './DraftTag.astro';
@@ -55,17 +63,30 @@ const titleId = `${id}-title`;
     scroll-margin-top: var(--space-l);
   }
 
+  /* The row runs `--fold-bleed` beyond the text column on both sides (to the
+   * frame of its sheet); the heading keeps its place in the column. */
   .home-fold__summary {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 40px;
     align-items: center;
     gap: 16px;
+    margin-inline: calc(-1 * var(--fold-bleed, 0px));
+    padding: var(--fold-pad, 0px) var(--fold-bleed, 0px);
     list-style: none;
     cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
   }
 
   .home-fold__summary::-webkit-details-marker {
     display: none;
+  }
+
+  /* Open: the row is a bar of ink. */
+  .home-fold__details[open] > .home-fold__summary {
+    background: var(--ink);
+    color: var(--sheet);
   }
 
   /* Same as .home-lessons__heading (HomeLessons.astro). */
@@ -79,7 +100,7 @@ const titleId = `${id}-title`;
   }
 
   @media (hover: hover) {
-    .home-fold__summary:hover :global(.home-fold__heading) {
+    .home-fold__details:not([open]) > .home-fold__summary:hover :global(.home-fold__heading) {
       color: var(--accent);
     }
   }
@@ -89,6 +110,10 @@ const titleId = `${id}-title`;
     grid-column: 1;
     justify-self: start;
     margin: -8px 0 0;
+  }
+
+  .home-fold__details[open] :global(.home-fold__draft) {
+    border-color: currentColor;
   }
 
   /* The FAQ "+" (FaqItem.astro). */
@@ -108,6 +133,7 @@ const titleId = `${id}-title`;
 
   .home-fold__body {
     padding-top: var(--space-m);
+    padding-bottom: var(--fold-end, 0px);
     animation: home-fold-open var(--dur-half) var(--ease) both;
   }
 

@@ -8,13 +8,25 @@
  * Namen). Dabei jeweils das richtige Foto, also das, das auch auf der
  * Rezeptseite kommt. […] Brote ohne Foto zeigen 'foto folgt', wie sonst
  * überall auf der Website. Der Rezept-Code (BR-01 …) über dem Namen
- * bleibt."): every name is the link to the recipe with that variant. With a
- * mouse, hovering a name (or reaching it with the keyboard) shows, framed at
- * the name, the photo the recipe page shows for that variant
- * (src/lib/variantPhotos.ts), or the "foto folgt" area. On a touch device an eye at
- * the name opens the same over the page, with the X in the corner
- * (src/lib/breadPhotoOverlay.ts). The name of a bread with several variants leads to the
- * recipe as it opens, so it shows the photo of the preselected variant.
+ * bleibt."): with a mouse, hovering a variant name (or reaching it with the
+ * keyboard) shows, framed at the name, the photo the recipe page shows for
+ * that variant (src/lib/variantPhotos.ts), or the "foto folgt" area. On a
+ * touch device an eye at the name opens the same over the page, with the X in
+ * the corner (src/lib/breadPhotoOverlay.ts).
+ *
+ * Titles and names (Valentin, 2026-12-20: "Foto nur bei den Variantennamen.
+ * Die Brottitel ('Weizenbrot', 'Vollkornbrot' …) sind einfach ein Link zur
+ * normalen Rezeptseite. Ein Klick auf einen Variantennamen führt zur
+ * Rezeptseite mit genau dieser Variante ausgewählt."): the title of a bread
+ * is the plain link to its recipe, without a photo and without an eye, also
+ * for a bread with one recipe. A variant name always carries its variant in
+ * the link (`?variante=…`, src/lib/flourFinderRows.ts).
+ *
+ * Sizes (same word: "Insgesamt etwas kleiner darstellen. Auf dem Handy darf
+ * alles kleiner wirken. […] Schriftgrößen außerhalb der Skala
+ * (Variantennamen) anpassen"): titles and names take sizes of the type scale
+ * (--fs-display-sub, --fs-table with the leading of tables; --fs-body on the
+ * phone).
  *
  * How the list is written and shown (Valentin, 2026-12-20: "Liste: A."): the
  * four loaves in one row, toast, focaccia and ciabatta in the next; the
@@ -44,7 +56,6 @@ import { BREAD_KINDS } from '../../lib/breadDrawings';
 import { variantLoafPhoto, type VariantPhoto } from '../../lib/variantPhotos';
 import PhotoPlaceholder from '../PhotoPlaceholder.astro';
 import { flourFinderRows } from '../../lib/flourFinderRows';
-import { getDefaultVariant } from '../../lib/recipes';
 import { withBase } from '../../lib/url';
 import type { RecipeEntry, RecipeVariant } from '../../lib/recipes';
 
@@ -108,9 +119,7 @@ const breads = await Promise.all(
       title,
       href: withBase(`/rezepte/${entry.id}/`),
       kind: BREAD_KINDS[entry.data.code],
-      /** The recipe opens with its preselected variant: that photo stands at the bread's name. */
-      photo: await namePhoto(entry, getDefaultVariant(entry.data)),
-      /** A bread with one recipe is its own single variant: the title is its link. */
+      /** A bread with one recipe is its own single variant: its title carries the state. */
       single: names.length === 1 ? names[0] : undefined,
       names,
     };
@@ -184,18 +193,13 @@ const breads = await Promise.all(
                   class="bread__name bread__single"
                   data-needs={bread.single.row.needs.join(' ')}
                 >
-                  <a href={bread.single.row.href}>{bread.title}</a>
+                  <a href={bread.href}>{bread.title}</a>
                   <span class="visually-hidden" data-status />
-                  {popup(bread.single.photo)}
                 </span>
               ) : (
-                <span class="bread__name">
-                  <a href={bread.href}>{bread.title}</a>
-                  {popup(bread.photo)}
-                </span>
+                <a href={bread.href}>{bread.title}</a>
               )}
             </h3>
-            {bread.single && eye(bread.single.photo, bread.title)}
           </div>
           {!bread.single && (
             <ul class="bread__variants">
@@ -258,12 +262,12 @@ const breads = await Promise.all(
 <style>
   .bread-list {
     --bread-gutter: 32px;
-    --name-size: clamp(16px, 1.25vw, 18px);
-    --title-size: var(--fs-display-m);
+    --name-size: var(--fs-table);
+    --title-size: var(--fs-display-sub);
     /* The sign of a variant, and the room it takes before the name. */
     --sign-room: 22px;
     /* Height of a name's line: the sign and the eye are centred on it. */
-    --name-line: calc(var(--name-size) * 1.3);
+    --name-line: calc(var(--name-size) * 1.35);
     /* How far the drawing of a bread that cannot be baked steps back. */
     --greyed: 0.5;
   }
@@ -286,7 +290,7 @@ const breads = await Promise.all(
   .bread__stage {
     position: relative;
     aspect-ratio: 160 / 88;
-    width: min(100%, var(--stage-width, 200px));
+    width: min(100%, var(--stage-width, 160px));
   }
 
   .bread__stage :global(.bread-drawing) {
@@ -338,11 +342,13 @@ const breads = await Promise.all(
     display: inline-block;
   }
 
+  .bread__title a,
   .bread__name a {
     color: inherit;
     text-decoration: none;
   }
 
+  .bread__title a:hover,
   .bread__name a:hover {
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -354,7 +360,7 @@ const breads = await Promise.all(
     font-size: var(--name-size);
     /* One weight in both states, so no line ever breaks differently. */
     font-weight: 500;
-    line-height: 1.3;
+    line-height: 1.35;
     transition: color var(--dur-fast) var(--ease);
   }
 
@@ -366,7 +372,7 @@ const breads = await Promise.all(
   .bread__variant a {
     position: relative;
     display: inline-block;
-    padding: 5px 0 5px var(--sign-room);
+    padding: 4px 0 4px var(--sign-room);
     text-wrap: balance;
   }
 
@@ -375,7 +381,7 @@ const breads = await Promise.all(
   .bread__sign {
     position: absolute;
     left: 0;
-    top: calc(5px + var(--name-line) / 2 - 6px);
+    top: calc(4px + var(--name-line) / 2 - 6px);
     width: 18px;
     height: 12px;
     overflow: visible;
@@ -608,7 +614,7 @@ const breads = await Promise.all(
   .bread-list__breads {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(244px, 1fr));
-    row-gap: 56px;
+    row-gap: 40px;
   }
 
   /* The photo hangs under the whole bread, at the left edge of its names. */
@@ -618,11 +624,11 @@ const breads = await Promise.all(
   }
 
   .bread__head {
-    margin-top: 18px;
+    margin-top: 14px;
   }
 
   .bread__variants {
-    margin-top: 10px;
+    margin-top: 8px;
   }
 
   /* ---------- Phone ---------- */
@@ -631,8 +637,8 @@ const breads = await Promise.all(
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .bread-list {
       --bread-gutter: 16px;
-      --name-size: 17px;
-      --title-size: 26px;
+      --name-size: var(--fs-body);
+      --title-size: var(--fs-display-sub);
     }
 
     .bread-list .bread-list__breads {
@@ -641,7 +647,7 @@ const breads = await Promise.all(
 
     .bread-list .bread {
       display: grid;
-      grid-template-columns: 104px minmax(0, 1fr);
+      grid-template-columns: 88px minmax(0, 1fr);
       grid-template-areas:
         'stage head'
         'list list';
@@ -653,12 +659,12 @@ const breads = await Promise.all(
     }
 
     .bread-list .bread + .bread {
-      margin-top: 30px;
+      margin-top: 24px;
     }
 
     .bread-list .bread__stage {
       grid-area: stage;
-      --stage-width: 104px;
+      --stage-width: 88px;
       margin-top: 0;
     }
 
@@ -666,7 +672,7 @@ const breads = await Promise.all(
       position: relative;
       grid-area: head;
       margin: 0;
-      padding: 0 40px 0 0;
+      padding: 0;
     }
 
     .bread-list .bread {
@@ -683,16 +689,10 @@ const breads = await Promise.all(
       margin: -9px 0;
     }
 
-    /* The eye of a bread with one recipe: at the end of its name. */
-    .bread__head .bread__eye:not([hidden]) {
-      top: auto;
-      bottom: -9px;
-    }
-
     .bread-list .bread__variants {
       grid-area: list;
       display: block;
-      margin-top: 10px;
+      margin-top: 8px;
       padding: 0;
       border-top: var(--rule-thin) solid var(--concrete);
     }

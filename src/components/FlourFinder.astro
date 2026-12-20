@@ -21,6 +21,10 @@
  * unknown flour name stops the build). The light flour is chosen when the
  * page loads.
  *
+ * Shown a little smaller since 2026-12-20 (Valentin: "Insgesamt etwas
+ * kleiner darstellen. Auf dem Handy darf alles kleiner wirken."): bags 108px
+ * wide (88px on the phone), each place as wide as its bag and gutter.
+ *
  * Without JavaScript every bread stands there, every name is a link and the
  * bags are a plain drawing (their checkboxes are disabled and mark nothing).
  * Motion is colour, opacity and transform only; nothing changes size (CLS 0).
@@ -121,8 +125,9 @@ const PRESELECTED_FLOUR: PantryFlourId = 'hell';
 
 <style>
   .finder {
+    --bag-width: 108px;
     --bag-gutter: 24px;
-    --bag-forward: 12px;
+    --bag-forward: 10px;
     position: relative;
   }
 
@@ -149,11 +154,11 @@ const PRESELECTED_FLOUR: PantryFlourId = 'hell';
 
   .finder__bags {
     display: grid;
-    /* The bags stand in the first five of seven places, as in version 01. */
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    /* Five places as wide as a bag and its gutter; the line runs on to the end. */
+    grid-template-columns: repeat(5, calc(var(--bag-width) + var(--bag-gutter))) minmax(0, 1fr);
     margin: 0;
     /* Room for the bags that stand forward of the line. */
-    padding: 20px 0 var(--bag-forward);
+    padding: 14px 0 var(--bag-forward);
     list-style: none;
   }
 
@@ -173,7 +178,7 @@ const PRESELECTED_FLOUR: PantryFlourId = 'hell';
   }
 
   .finder__breads {
-    margin-top: 52px;
+    margin-top: 40px;
   }
 
   /* A narrower sheet: the five bags share its whole width. */
@@ -193,14 +198,21 @@ const PRESELECTED_FLOUR: PantryFlourId = 'hell';
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .finder {
-      --bag-gutter: 14px;
-      --bag-forward: 10px;
+      --bag-width: 88px;
+      --bag-gutter: 8px;
+      --bag-forward: 8px;
     }
 
     /* Three bags and two, each row on its own line. */
     .finder__bags {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      row-gap: 26px;
+      grid-template-columns: repeat(3, calc(var(--bag-width) + var(--bag-gutter))) minmax(0, 1fr);
+      row-gap: 20px;
+      padding-top: 10px;
+    }
+
+    /* The line of the first row runs on under the room beside its third bag. */
+    .finder__place:nth-child(3) {
+      grid-column: 3 / -1;
     }
 
     .finder__bags::after {
@@ -209,7 +221,7 @@ const PRESELECTED_FLOUR: PantryFlourId = 'hell';
     }
 
     .finder__breads {
-      margin-top: 36px;
+      margin-top: 28px;
     }
   }
 </style>

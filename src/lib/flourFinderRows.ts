@@ -13,7 +13,6 @@
  * exactly 100 (largest remainder), lightest flour first.
  */
 import { FLOUR_NAMES, PANTRY_FLOURS, type PantryFlourId } from './flourMixes';
-import { getDefaultVariant } from './recipes';
 import { withBase } from './url';
 import type { Ingredient, Recipe, RecipeEntry, RecipeVariant } from './recipes';
 
@@ -26,7 +25,7 @@ export interface DoughFlourPart {
 
 export interface FlourFinderRow {
   variant: RecipeVariant;
-  /** The recipe with this variant (`?variante=…`, left out for the default one). */
+  /** The recipe with this variant chosen (`?variante=…`, the preselected one too). */
   href: string;
   /** Flours to have at home for this variant, lightest first. */
   needs: PantryFlourId[];
@@ -80,13 +79,11 @@ function inOverviewOrder(recipe: Recipe): RecipeVariant[] {
 
 /** The variants of one bread in the overview order, with link and flours. */
 export function flourFinderRows(entry: RecipeEntry): FlourFinderRow[] {
-  const defaultId = getDefaultVariant(entry.data).id;
-  return inOverviewOrder(entry.data).map((variant) => {
-    const query = variant.id === defaultId ? '' : `?variante=${encodeURIComponent(variant.id)}`;
-    return {
-      variant,
-      href: withBase(`/rezepte/${entry.id}/${query}`),
-      needs: doughFlourMix(entry.data.code, variant.ingredients).map((part) => part.id),
-    };
-  });
+  return inOverviewOrder(entry.data).map((variant) => ({
+    variant,
+    // Always names its variant, the preselected one too: the name leads to
+    // exactly that variant, whatever the recipe opens with.
+    href: withBase(`/rezepte/${entry.id}/?variante=${encodeURIComponent(variant.id)}`),
+    needs: doughFlourMix(entry.data.code, variant.ingredients).map((part) => part.id),
+  }));
 }

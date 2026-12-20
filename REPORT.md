@@ -1327,6 +1327,72 @@ Unverändert als Entwurf markiert: der Titel „Was kann ich mit meinem Mehl bac
 - Die Variantennamen im Mehl-Finder (16 px, Zeilenabstand 1,3) liegen außerhalb der Schriftskala der Seite (17 px oder 15 px, Zeilenabstand 1,35 oder 1,45). So lassen oder an die Skala anpassen?
 - `docs/TEXTE.md` ist nicht neu erzeugt. Sie war schon vorher nicht mehr aktuell (Fotos der Varianten), und die Rezepttexte ändern sich gerade. Am besten einmal `npm run texte`, wenn die Rezepte fertig sind.
 
+## 20. Mehl-Finder und Alles zum Mehl
+
+Stand 2026-12-20, Zweig `design/ideen`, nichts gepusht. Punkte 1 und 2 des großen Auftrags.
+
+Bilder unter `.shots/mehl-q/` (nicht im Repo), je bei 1512 und 390, `vorher-…` und `nachher-…`: `…-zu.png` (Blatt zugeklappt), `…-offen-mehle.png`, `…-offen-mehl-uebersicht.png`, `…-offen-mehl-vorrat.png` (je ein Teil offen), `…-1512-finder-hoverfoto.png` (Foto am Variantennamen) und `…-390-finder-auge.png` (Auge am Handy).
+
+### 1. Mehl-Finder
+
+- **Springen behoben.** Ursache: Das unsichtbare Ankreuzfeld jeder Tüte lag als 1 px großes Kästchen ganz oben an der Tüte. Ein Klick auf die Tüte gab ihm den Fokus, und der Browser holte es ins Bild. Stand die Oberkante der Tüte über dem Fensterrand (also immer dann, wenn man nach unten zu den Broten gescrollt hatte), sprang die Seite um bis zu 570 px nach oben. Jetzt liegt das Ankreuzfeld unsichtbar über der ganzen Tüte. Der Klick trifft es direkt, es gibt nichts mehr ins Bild zu holen. Tastatur und Screenreader arbeiten wie vorher.
+- **Kleiner.** Laptop: Tüten 108 statt 132 px breit, Brot-Grafiken 160 statt 200 px, Brottitel 24 statt 30 px, Abstände enger. Handy: Tüten 88 statt 92 px (die Etiketten wären sonst nicht mehr lesbar), die zwei Reihen stehen enger, Brot-Grafiken 88 statt 104 px, Brottitel 24 statt 26 px, Variantennamen 16 statt 17 px. Die Zeilen der Varianten bleiben am Handy 44 px hoch zum Antippen.
+- **Foto nur am Variantennamen.** Die Brottitel („Weizenbrot“, „Vollkornbrot“ …) sind ein einfacher Link zur Rezeptseite, ohne Foto und ohne Auge. Ein Variantenname führt immer zu genau seiner Variante, auch bei der vorausgewählten (vorher stand dort die Adresse ohne Variante).
+- **Schriftgrößen in der Skala.** Variantennamen 17 px mit Zeilenabstand 1,35 (vorher 16 bis 18 px mit 1,3), Brottitel 24 px. Die Ausnahme für den Mehl-Finder in der Skala-Prüfung ist gestrichen.
+
+### 2. „Alles zum Mehl“: zugeklappt gegen aufgeklappt
+
+- Jeder der drei Teile ist eine Zeile zwischen zwei Linien. Zugeklappt steht der Titel schwarz auf dem Blatt. Aufgeklappt wird die Zeile ein schwarzer Balken von Blattrand zu Blattrand, der Titel steht hell darin, aus dem Plus wird das Kreuz. Das ist dieselbe Sprache wie beim Mehl-Finder, wo das Etikett einer gewählten Tüte schwarz wird.
+- Die Zeile ist in beiden Zuständen gleich hoch, es verschiebt sich nichts. Über dem ersten Teil steht jetzt auch eine Linie, damit alle drei Zeilen gleich aussehen. Unter einem offenen Teil steht ein Abstand bis zur nächsten Linie.
+- Alle Funktionen sind geblieben: Mehlkarten mit Mühlenfoto, Übersicht mit Krumenfoto, Mehl-Finder. Titelgrößen und Texte sind unverändert.
+
+### Vorschläge für die drei Überschriften (nicht eingebaut, du entscheidest)
+
+Jeweils Überschrift und Halbsatz. Alles Entwürfe von mir.
+
+Teil 1, bisher „Mehle“:
+
+- a) „Meine Mehle“, die Mehle, die ich gerade benutze, mit Mühle und Eiweiß
+- b) „Mehle im Schrank“, was bei mir steht und wie stark es ist
+- c) „Mehl-Steckbriefe“, jedes Mehl mit Mühle, Eiweiß und wofür ich es nehme
+
+Teil 2, bisher „Welches Mehl ergibt welches Brot?“:
+
+- a) „Vom Mehl zum Brot“, welche Mischung welches Brot ergibt, mit Foto der Krume
+- b) „Brote nach Mehl“, jede Variante mit ihrer Mischung und ihrem Geschmack
+- c) „Mehl macht das Brot“, wie sich ein Brot mit dem Mehl verändert
+
+Teil 3, bisher „Was kann ich mit meinem Mehl backen?“ (Arbeitstitel):
+
+- a) „Mehl-Finder“, Mehle wählen und sehen, welche Brote damit gehen
+- b) „Was geht mit meinem Mehl?“, antippen, was zu Hause steht, und die Brote dazu sehen
+- c) „Vorrat prüfen“, welche Brote ich mit dem Mehl im Schrank backen kann
+
+### Geänderte sichtbare Texte
+
+Keine. Geändert haben sich nur Adressen: Die Variantennamen „Landbrot“, „Dunkel mit Weizen + Dinkel“, „Mischbrot“ und „Buttertoast“ führen jetzt auf `…/?variante=herzhaft`, `…/?variante=standard`, `…/?variante=mild` und `…/?variante=standard` statt auf die Rezeptseite ohne Angabe.
+
+### Annahmen
+
+- Saatenbrot, Focaccia und Ciabatta haben nur ein Rezept und darum keinen Variantennamen. Nach deinem Satz „Foto nur bei den Variantennamen“ zeigen sie im Mehl-Finder jetzt kein Foto und kein Auge mehr.
+- Der schwarze Balken gilt nur für die drei Teile in diesem Blatt. Die FAQ und andere aufklappbare Stellen sind unverändert.
+- Am Handy bleiben die Tüten in zwei Reihen (drei und zwei). Fünf in einer Reihe wären so schmal, dass die Etiketten nicht mehr lesbar sind.
+- Die Schrift auf den Tüten ist am Laptop 10 statt 11 px (Mono, innerhalb 9 bis 13 px), passend zur kleineren Tüte.
+
+### Prüfungen
+
+- Neue Prüfung (`tests/home.spec.ts`): bei 1512 und 390 jede der fünf Tüten in drei Lagen anklicken (ganz im Fenster, Oberkante über dem Fensterrand, nur die Oberkante am unteren Rand). Die Seite scrollt dabei nicht, und die Tüte bleibt im Fenster. Mit dem alten Stand sprang die Seite in der zweiten Lage um 370 bis 570 px.
+- Angepasst (`tests/home.spec.ts`): Titel ohne Foto und ohne Auge, zwölf Fotos an zwölf Variantennamen, jeder Variantenname mit seiner Variante in der Adresse, Schriftgrößen aus der Skala.
+- Angepasst (`tests/design.spec.ts`, Schriftskala): Die Ausnahme für den Mehl-Finder ist gestrichen, Größe und Zeilenabstand.
+- Vergleichsbilder: keines erneuert, keines hat sich geändert.
+- In einer eigenen Kopie: Build ohne Warnung mit 150 PDFs, `npm run check` 0/0/0, Prettier sauber, Inhaltstest ohne Fehler. Volle Suite: 3733 bestanden, 1149 übersprungen, 2 fehlgeschlagen. Die zwei gehören zu den Rezepttexten (`tests/round5.spec.ts`, Saatenbrot-Formschritt und Falt-Notiz): Meine Kopie hatte noch den Stand vor dem Rezept-Commit `e8f398b`. Auf dem neuen Stand nachgeprüft (`round5`, `home`, `design`, Laptop und Handy): alles bestanden.
+
+### Offen für Valentin
+
+- Saatenbrot, Focaccia und Ciabatta: ohne Foto im Mehl-Finder lassen, oder soll dort unter dem Titel eine Zeile mit Foto stehen wie bei den Varianten?
+- Welche Überschriften sollen es werden (siehe Vorschläge), und soll der Halbsatz zugeklappt unter dem Titel stehen?
+- Der Arbeitstitel „Was kann ich mit meinem Mehl backen?“ bricht bei 72 px in zwei Zeilen und macht den Balken hoch. Mit einem kürzeren Titel wäre das erledigt.
+
 ## 21. Rezepte
 
 Auftrag Punkt 3 (Rezepte) und aus Punkt 4 die Frage nach den Temperaturen. Agent „Rezepte R“ (Opus), 2026-12-20.
