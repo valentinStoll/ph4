@@ -339,7 +339,14 @@ test.describe('9. home structure', () => {
       await open(page, path);
       const scale = page.locator('[data-jar-scale]').first();
       await expect(scale.locator('.starter-jar__scale-mark')).toHaveText(['start', '×2']);
-      await expect(page.locator('body')).not.toContainText('gummiband');
+      // Outside the work-step drawing "Starter füttern" (its draft caption names
+      // the rubber band, Valentin 2026-12-20) the word stands nowhere.
+      const textOutsideDrawings = await page.evaluate(() => {
+        const copy = document.body.cloneNode(true) as HTMLElement;
+        copy.querySelectorAll('[data-step-graphic]').forEach((drawing) => drawing.remove());
+        return copy.textContent ?? '';
+      });
+      expect(textOutsideDrawings).not.toContain('gummiband');
       const [start, double] = await scale
         .locator('.starter-jar__scale-mark')
         .evaluateAll((marks) => marks.map((mark) => mark.getBoundingClientRect().top));

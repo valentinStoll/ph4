@@ -9,9 +9,9 @@
  * or FAQ yet, so the plan is a TODO(valentin) placeholder and no FAQ renders.
  *
  * Work-step drawing 07 "Starter füttern" (Valentin, 2026-12-20: built in)
- * stands first under "So füttere ich ihn", above the text sections; a thin
- * rule separates it from them like the sections from each other. Its ratio
- * is the one of the content (`feeding.ratio`), its words are drafts.
+ * stands first under "So füttere ich ihn", above the text sections, without
+ * a rule (B-095). Its ratio is the one of the content (`feeding.ratio`), its
+ * words are drafts.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
@@ -186,15 +186,10 @@ const recipesHref = withBase('/#rezepte');
     margin-top: 18px;
   }
 
-  /* The feeding drawing under the heading; a rule between it and the sections. */
+  /* The feeding drawing under the heading. No rule between it and the first
+   * section: only rules between sections separate anything (B-095). */
   .starter-work__feeding {
     margin-top: 22px;
-    padding-bottom: 22px;
-  }
-
-  .starter-work__feeding + .starter-work__sections {
-    margin-top: 0;
-    border-top: var(--rule-thin) solid var(--ink);
   }
 
   .starter-work__section {

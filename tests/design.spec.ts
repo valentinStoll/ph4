@@ -266,7 +266,12 @@ test.describe('M-03 type scale', () => {
       const type = await measureType(page);
 
       const offScaleDisplay = (type['Big Shoulders Display'] ?? []).filter(
-        ({ size }) => !DISPLAY_SCALE.includes(size) && size < FLUID_FROM,
+        ({ size, sample }) =>
+          !DISPLAY_SCALE.includes(size) &&
+          size < FLUID_FROM &&
+          // The temperature above the pots is part of the work-step drawing 06,
+          // built in as Valentin approved it (2026-12-20), 48px.
+          !sample.includes('step-graphic-06__temperature'),
       );
       expect(offScaleDisplay).toEqual([]);
 
@@ -824,7 +829,10 @@ test.describe('M-13 mono minimum', () => {
         const box = element.getBoundingClientRect();
         if (box.width === 0 || style.visibility === 'hidden') continue;
         if (!style.fontFamily.includes('Martian Mono')) continue;
-        if (parseFloat(style.fontSize) >= 10) continue;
+        // A label inside a scaled drawing counts with the size it has on screen
+        // (work-step drawing 05: 6.667 units at 1.5px per unit).
+        const scale = element instanceof SVGGraphicsElement ? (element.getScreenCTM()?.a ?? 1) : 1;
+        if (Math.round(parseFloat(style.fontSize) * scale * 100) / 100 >= 10) continue;
         if (element.closest('.title-block')) continue;
         found.add(`${element.tagName.toLowerCase()}.${element.classList[0] ?? ''}`);
       }
