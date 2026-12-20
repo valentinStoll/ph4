@@ -120,6 +120,11 @@ Valentin (verbatim):
   > Rezepttexte ohne Doppelpunkt- oder Gedankenstrich-Strukturen, ganze Sätze.
 - Check page titles renamed (01 "Dehnen", 02 "Falten (Coil Folds)").
 - Agent L done (REPORT.md section 18): 01 at Dehnen und Falten (BR-01–04, 06, 07, 08), 03 + 03b at the shaping step (BR-01–03), 05 + 06 at the bake step (BR-01–04), 07 on the starter page; not placed: 02 (no step says it), 04 Vernähen (no step says it), BR-04 shaping ("straff formen" only); none in the PDFs. Work plan BR-01 overnight at 1512 now about 3100px tall (was 1240). Full suite 3737 passed.
+- Valentin (verbatim, night plan 2026-12-20):
+  > Ich gehe schlafen. Heute Nacht:
+  > - Die zwei laufenden Agenten (Mehl-Finder, Falt-Texte) machen fertig.
+  > - Danach den Nachtrag zur Stilanalyse schreiben, ausnahmsweise mit Fable statt Opus. Wie vereinbart: alles, was sich seit dem Bericht an den Grafiken geändert hat, keine komplett neue Analyse, nichts an der Seite ändern.
+  > - Danach nichts Weiteres starten. Deine Fragen zum Arbeitsplan (Länge, Saatenbrot, Vernähen, Titelzeilen, Deckel, "insgesamt 4×") beantworte ich morgen.
 - Running in parallel with L: agent O (Opus 5.5) builds version 05 into the home page in place of FlourPantry (own copy; full suite after L).
 - Queued after agent L: agent N (Opus 5.5) rewrites the fold steps, schedule, PDF lines and FAQ, then places drawing 02 at the folds.
 - Agent L (build-in) told: place 01 at the current fold steps, not 02, no text changes; the fold texts change after Valentin decides the round counts.
