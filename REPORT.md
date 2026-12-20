@@ -2479,3 +2479,92 @@ Alles in der eigenen Kopie (`$TMPDIR/anhaenger-ah`), Stand HEAD `355d930` plus d
 
 - Starterseite: Passt die Reihenfolge Überschrift, Anhänger, Untertitel? Der Untertitel steht damit nicht mehr direkt unter der Überschrift.
 - Soll die Notiz „welches mehl was ergibt? hier lang“ an die neue Überschrift angepasst werden? Wenn ja, brauche ich deinen Wortlaut.
+
+## 33. Starterkopf
+
+Stand 2026-12-21, Zweig `design/ideen`, nichts gepusht.
+
+Du hast geschrieben: „Feedback Starterseite: passt noch nicht. Der Text (Untertitel) kommt wieder unter die Überschrift, dafür hängt der Anhänger weiter rechts. Was ganz rechts hinkommt, müssen wir noch schauen. Schlag eine stilvolle und sinnvolle Variante vor und setz sie direkt um, morgen korrigieren wir gegebenenfalls.“
+
+### Was jetzt anders ist
+
+Der Kopf hat drei Teile, von links nach rechts.
+
+1. **Überschrift und Untertitel.** Der Untertitel steht wieder unter „Starter“, wie auf den Rezeptseiten. Er ist so breit wie vorher und hat weiter vier Zeilen.
+2. **Anhänger.** Er hängt nicht mehr an der Überschrift, sondern weiter rechts, auf einer Linie der Seite: Die linke obere Ecke der Karte steht genau über dem Anfang der drei Zeilen „gefüttert / verdoppelt / fällt wieder zusammen“ darunter. Der Nagel sitzt weiter auf Höhe der Großbuchstaben der Überschrift. Das gilt ab 1260 px Breite. Zeichnung, Größe, Neigung und Schwingen sind unverändert.
+3. **Ganz rechts: der Verlauf des Starters als Zeichnung** (neu, mein Vorschlag). Ab 1024 px Breite.
+
+### Der Vorschlag für ganz rechts
+
+Eine kleine technische Zeichnung, 372 × 200 px: der Stand des Starters im Glas über die Zeit nach dem Füttern.
+
+- Die dicke Linie links und unten ist Glaswand und Glasboden.
+- Die gepunktete Fläche ist der Starter (dasselbe Raster wie der Teig in allen Zeichnungen).
+- Die gestrichelte waagrechte Linie ist der Stand nach dem Füttern, also das Gummiband: „start“. Oben an der Wand steht „×2“.
+- Die Kurve steigt von „start“ auf „×2“, bleibt dort und fällt dann wieder. Das Fallen ist gestrichelt („später“).
+- Das eine Blau ist das Maß: das Zeitfenster, in dem der Starter verdoppelt ist.
+- Unter der Zeitachse stehen die drei Zeiten deiner drei Zeilen: „0 h“, „3–6 h“, „danach“.
+
+Warum diese Variante: Sie übersetzt das Handwerk in die Bildsprache der Seite, denn sie zeigt das Aufgehen als Messkurve und nicht noch einmal als Glas. Ein großes Glas oder ein großes Bild aus Grafik 07 hätte das Glas ein viertes Mal auf dieselbe Seite gebracht (Anhänger, ASCII-Glas, Bildfolge). Ein leerer Fotorahmen mit „foto folgt“ hätte nichts gesagt, und dein Starterfoto steht schon weiter unten.
+
+Was sie nicht behauptet: Die Kurve ist schematisch. Sie hat keine Stundenskala, nur die zwei Stände und das Zeitfenster. Alles, was sie zeigt, steht schon in deinen drei Zeilen darunter.
+
+Ohne Bewegung, ohne Skript. Für Vorleseprogramme hat sie einen Satz, der aus deinen drei Zeilen gebaut ist.
+
+### Sichtbare Texte
+
+Kein Text wurde geändert. Neu sichtbar, in der Zeichnung:
+
+- „start“ und „×2“: dieselben zwei Wörter wie am ASCII-Glas und in Grafik 07. Sie gelten dort schon als Entwurf, hier auch (`TODO(valentin)` im Quelltext).
+- „0 h“, „3–6 h“, „danach“: kommen aus dem Inhalt (die Zeiten der drei Zeilen). Änderst du sie dort, ändern sie sich hier mit.
+
+Nicht sichtbar, nur für Vorleseprogramme, Entwurf: „Stand des Starters nach dem Füttern: 0 h gefüttert; 3–6 h verdoppelt, jetzt backen; danach fällt wieder zusammen.“
+
+### Maße
+
+| | 1512 | 1280 |
+| --- | --- | --- |
+| Untertitel bis Karte | 142 px | 108 px |
+| Karte bis Zeichnung | 110 px | 63 px |
+| Zeichnung endet | am rechten Seitenrand | am rechten Seitenrand |
+| Kopf gegenüber gestern | 50 px höher | 40 px höher |
+| Luft unter dem Glas im ersten Bildschirm | 36 px (bei 860 Höhe) | 16 px (bei 800 Höhe) |
+
+Der Kopf ist wieder so hoch wie vor der Runde von gestern, weil der Untertitel wieder unter der Überschrift steht. Die Zeichnung macht ihn nicht höher: Sie steht im freien rechten Teil, ihre Unterkante auf der Unterkante des Untertitels. Das Glas bleibt bei 1280 × 800 ganz im ersten Bildschirm.
+
+### Andere Breiten
+
+- **1024 bis 1259 px:** Überschrift und Untertitel links, die Zeichnung rechts. Der Anhänger hängt wie bisher in der Seitenspalte unter dem Foto.
+- **768 bis 1023 px und Handy (390):** unverändert. Die Zeichnung ist dort ausgeblendet. Am Handy ist der Kopf knapp, und die drei Zeilen direkt darunter sagen dasselbe.
+
+### Messung
+
+- Der Anhänger verdeckt nichts: weder Überschrift, Untertitel, die neue Zeichnung, das Glas noch den Text. Geprüft bei 1512, 1280 und 390, mit und ohne Bewegung, dazu in elf weiteren Fenstergrößen von 1024 × 768 bis 2560 × 1300.
+- Die Zeichnung hält mindestens 16 px Abstand zu Überschrift, Untertitel und Anhänger und ragt nicht aus dem Kopf. Geprüft bei 1024, 1259, 1260, 1280, 1512 und 2560 px Breite.
+
+### Bilder
+
+In `.shots/starter-ai/`, jeweils `-vorher` und `-nachher`:
+
+- `starter-kopf-1512`, `starter-kopf-1280`, `starter-kopf-1024`, `starter-kopf-390`: der erste Bildschirm der Starterseite. 390 ist vorher und nachher gleich.
+- `regression-regression-starter-starter-first-screen-baseline-laptop-diff.png`: das Unterschiedsbild, nach dem ich die Baseline erneuert habe.
+
+### Prüfungen
+
+Alles in der eigenen Kopie (`$TMPDIR/starter-ai`), Stand HEAD `f1b0e36` plus diese Änderungen.
+
+- `npm run build`: läuft durch, 150 PDFs, keine Warnung.
+- `npm run check`: 0 Fehler, 0 Warnungen, 0 Hinweise.
+- `npx prettier --check .`: sauber.
+- `npm run test:content`: die vier erwarteten Negativtests bestehen.
+- Playwright, ganze Suite: 3951 bestanden, 1203 übersprungen, 0 fehlgeschlagen.
+- Erneuerte Baseline, nach Blick auf das Unterschiedsbild: `starter-laptop-darwin.png` (erster Bildschirm der Starterseite bei 1512). Der Unterschied ist genau die Änderung: Untertitel, Anhänger, neue Zeichnung, alles darunter 50 px tiefer. Die Handy-Baseline ist unverändert.
+- Angepasst: `tests/objektkarte.spec.ts` (der Anhänger hängt auf der Linie der drei Zeilen, der Untertitel steht unter der Überschrift, die neue Zeichnung zählt als etwas, das der Anhänger nicht verdecken darf) und `tests/starter.spec.ts` (neu: die Zeichnung zeigt die Zeiten aus dem Inhalt, hält Abstand, macht den Kopf nicht höher, fehlt am Handy).
+- Die Prüfseite `/test/objektkarte` nennt den Platz am Starter jetzt „rechts neben überschrift und untertitel“ (vorher „am ende der überschrift“). Das ist nur die interne Prüfseite.
+- `docs/TEXTE.md`: neu erzeugt, keine Änderung.
+
+### Fragen an dich
+
+- Passt die Zeichnung ganz rechts, oder soll dort etwas anderes hin?
+- Soll die Zeichnung am Handy auch zu sehen sein? Dann stünde sie unter dem Untertitel, über dem Glas.
+- Bei 1512 ist zwischen Karte und Zeichnung mehr Luft (110 px) als bei 1280 (63 px), weil die Karte an der Linie der drei Zeilen hängt und die Zeichnung am rechten Rand steht. Wenn dich das stört, kann die Zeichnung auf breiten Fenstern größer werden.
