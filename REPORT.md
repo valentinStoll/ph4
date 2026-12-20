@@ -1231,11 +1231,11 @@ Bilder liegen unter `.shots/einbau-grafiken/` (nicht im Repo): `vorher/` und `na
 
 | Grafik | Rezept | Über Nacht | An einem Tag | Commit |
 | --- | --- | --- | --- | --- |
-| 01 Dehnen und Falten | Weizenbrot, Vollkornbrot, Roggenmischbrot | 060 | 050 | `622b9dc` |
-| 01 Dehnen und Falten | Saatenbrot | 070 | 060 | `622b9dc` |
-| 01 Dehnen und Falten | Focaccia | 040 | 030 | `622b9dc` |
-| 01 Dehnen und Falten | Ciabatta | 060 | 050 | `622b9dc` |
-| 01 Dehnen und Falten | Baguette (noch nicht veröffentlicht) | 060 | 050 | `622b9dc` |
+| 01 Dehnen | Weizenbrot, Vollkornbrot, Roggenmischbrot | 060 | 050 | `622b9dc` |
+| 01 Dehnen | Saatenbrot | 070 | 060 | `622b9dc` |
+| 01 Dehnen | Focaccia | 040 | 030 | `622b9dc` |
+| 01 Dehnen | Ciabatta | 060 | 050 | `622b9dc` |
+| 01 Dehnen | Baguette (noch nicht veröffentlicht) | 060 | 050 | `622b9dc` |
 | 03 Einrollen, danach 03b Auf der Arbeitsfläche spannen | Weizenbrot, Vollkornbrot, Roggenmischbrot | 070 | 060 | `3dbf7fa` |
 | 05 Vom Gärkorb in den Topf, danach 06 Backen | Weizenbrot, Vollkornbrot, Roggenmischbrot | 090 | 090 | `0f12c42` |
 | 05 Vom Gärkorb in den Topf, danach 06 Backen | Saatenbrot | 110 | 110 | `0f12c42` |
@@ -1245,7 +1245,7 @@ Grafik 06 zeigt bei jedem Rezept und Plan die Zeiten und Temperaturen aus dem ei
 
 ### Nicht eingebaut
 
-- 02 Coil Fold: In keinem Schritt steht „Coil Fold“. Die Grafik ist vorbereitet. Sobald ein Schritt das Wort nennt, kommt sie mit einer Zeile in `src/lib/stepDrawings.ts` dazu.
+- 02 Falten (Coil Folds): In keinem Schritt steht „Coil Fold“. Die Grafik ist vorbereitet. Sobald ein Schritt das Wort nennt, kommt sie mit einer Zeile in `src/lib/stepDrawings.ts` dazu.
 - 04 Vernähen: Kein Schritt nennt das Vernähen.
 - 03 und 03b beim Saatenbrot: Der Schritt sagt nur „Dann straff formen“, weder aufrollen noch über die Fläche ziehen.
 - Toast: Er hat keinen Schritt mit „Dehnen und Falten“ und backt in der Form, nicht im Topf. Seine eigenen Zeichnungen (formen, Stückgare) bleiben.
