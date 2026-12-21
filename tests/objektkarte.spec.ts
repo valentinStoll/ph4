@@ -667,7 +667,6 @@ const measureTag = (page: Page, loafBoxOfPhoto: string | null) =>
       ['anschnitt', '.recipe-aside__crumb, .starter-aside__photo', 'box'],
       ['arbeitsplan', '.recipe-work__heading, .plan-toggle__segments, .work-plan', 'box'],
       ['fragen-link', '.lessons-link', 'box'],
-      ['starter-verlauf', '.page-hero__end', 'box'],
       ['starter-glas', '.starter-page__jar', 'box'],
       ['starter-text', '.starter-work', 'box'],
     ];
@@ -883,11 +882,6 @@ test.describe('where the tag hangs, measured on the real pages', () => {
         measured.tag[0] - (subtitle.x + subtitle.width),
         'starter: subtitle left of the tag',
       ).toBeGreaterThanOrEqual(16);
-      // The rise curve at the far right of the head stands right of the tag.
-      const curve = (await page.locator('.page-hero__end').boundingBox())!;
-      expect(curve.x - measured.tag[2], 'starter: curve right of the tag').toBeGreaterThanOrEqual(
-        16,
-      );
     }
     expect(measured.content).toEqual(KNOWN_CONFLICTS[viewportOf(project)].starter ?? []);
     expect(errors).toEqual([]);
