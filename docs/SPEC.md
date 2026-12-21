@@ -8,7 +8,7 @@
 >
 > Ästhetik ist das wichtigste Wort. Nicht nur im Stil technischer Zeichnungen bleiben (das auch), sondern immer die Ästhetik der Seite im Blick haben: Brutalismus, Minimalismus, Inspiration aus Architektur, Mode und Kunst. Und im Kontrast dazu das Thema, die traditionelle Backkunst des Sauerteigs, in diese neue Ästhetik und technische Bildsprache übersetzen.
 
-**Aesthetics takeover (2026-12-21).** Valentin took these versions of the aesthetics round onto the site (decision verbatim in `progress.md`, "Taking over aesthetics versions onto the real site"): colour theme 1 "Rohbau", 2203c, 2207a, 2211b, 2212a, 2306b, 2307b, 2309b, 2311b, 2312b, 2401a, 2402b, 2404a, 2405a, 2406a, 2407a, 2408a. The sections below describe what is built; the numbers in brackets name the version. 2202a (the loaf with a new rise-and-burst animation) is still to come. The gallery `/aesthetik/` (dev and aesthetics build only) is an archive of the round.
+**Aesthetics takeover (2026-12-21).** Valentin took these versions of the aesthetics round onto the site (decision verbatim in `progress.md`, "Taking over aesthetics versions onto the real site"): colour theme 1 "Rohbau", 2202a, 2203c, 2207a, 2211b, 2212a, 2306b, 2307b, 2309b, 2311b, 2312b, 2401a, 2402b, 2404a, 2405a, 2406a, 2407a, 2408a. The sections below describe what is built; the numbers in brackets name the version. 2202a came with a new rise-and-burst animation that replaces the sprite loop and proposal 2305. The gallery `/aesthetik/` (dev and aesthetics build only) is an archive of the round.
 
 Look: Swiss modernism with a touch of brutalism and the motif of a **technical plan**: strict grid, huge type, concrete background, parts list and title block on millimetre paper, pencil notes in the margin. One accent colour. Calm, but alive through small purposeful motion.
 
@@ -127,13 +127,13 @@ Reference: `reference/mockups/Zeit-Runde5.dc.html` (desktop), `Zeit-Mobil2.dc.ht
 ## 7. Motion (beat "gerade", 2312b)
 Reference: `reference/mockups/Motion*.dc.html`. Tokens in `src/styles/tokens.css`; components take every duration and curve from there.
 - **Curves:** `--ease: linear` (answer to a gesture: hover, focus, open; travels straight and stops hard), `--ease-sweep: cubic-bezier(.65, 0, .35, 1)` (travels across or leaves the surface). For hover and focus (2309b): `--ease-snap: steps(2, end)` (viewfinder corners, menu link), `--ease-rise: steps(4, end)` (a fill that rises).
-- **Durations:** `--dur-fast` 0s (colour and opacity: one step), `--dur-snap` 0.1s (the two positions), `--dur-half` 0.2s (half beat: hover photo, fill, "+", FAQ answer, pill leaving), `--dur-panel` 0.35s (menu morph, parts sheet), `--dur` 0.7s (base beat, reference), `--dur-sweep` 0.7s (reveal sweep), `--dur-light` 56s (concrete crossfade, linear). `--delay-place` 0.05s (the amount roll starts this much later per place), `--delay-intent` 0.07s (hover preview). Loops with their own clock: page wipe, oven-spring loaf (8s), starter jar.
+- **Durations:** `--dur-fast` 0s (colour and opacity: one step), `--dur-snap` 0.1s (the two positions), `--dur-half` 0.2s (half beat: hover photo, fill, "+", FAQ answer, pill leaving), `--dur-panel` 0.35s (menu morph, parts sheet), `--dur` 0.7s (base beat, reference), `--dur-sweep` 0.7s (reveal sweep), `--dur-light` 56s (concrete crossfade, linear). `--delay-place` 0.05s (the amount roll starts this much later per place), `--delay-intent` 0.07s (hover preview). Animations with their own clock: page wipe, oven-spring loaf (canvas, 7 s, once), starter jar.
 - **Fade & Sweep with dotted edge** for headings on enter (once per element, IntersectionObserver): a band with halftone-dot edges (`radial-gradient` dots masked by a linear gradient) travels across; behind it the text unmasks via a moving `mask-image` and sharpens from 8px blur. Used for the giant "pH4" on load and section headings (`--dur-sweep`).
 - **Buttons:** viewfinder corners (hover/focus) in two positions; starter: fill from bottom in four steps (§3).
 - **Photos at the cut, stamped marks** (§5), **hang tag swing** (§5), **starter jar** (§4).
 - **Page transition:** blue wipe (accent panel covers ~420ms, content swaps, uncovers by ~920ms). Use Astro View Transitions. Alternative kept in mind: millimetre sheet sliding over (do not build).
 - **MorphNav** as in §3.
-- **Oven spring** sprite and **starter jar** loops as in §1 and §4.
+- **Oven spring** (the loaf bakes once, 7 s) and the **starter jar** loop as in §1 and §4.
 - Everything off or instant under `prefers-reduced-motion`.
 
 ## 8. Recipe PDF (one per recipe)

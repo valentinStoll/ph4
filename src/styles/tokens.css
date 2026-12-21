@@ -84,8 +84,8 @@
   /*
    * Motion (SPEC §7, tempo "mittel"; design round M-01). One beat: every
    * duration and curve in the components comes from these tokens. Exceptions
-   * with their own clock: page wipe (pageWipe.ts), oven-spring loaf (8s),
-   * starter jar (120ms per tick).
+   * with their own clock: page wipe (pageWipe.ts), oven-spring loaf (canvas,
+   * 7 s, once; ovenSpringLoaf.ts), starter jar (120ms per tick).
    */
   /*
    * Beat "gerade" (aesthetics 2312b, Valentin 2026-12-21): answers to a
