@@ -1464,4 +1464,6 @@ Valentin (verbatim, 2026-12-21):
 
 - Fable is available again on 2026-12-23 20:00, not tonight. Order: U5 Laib first; when its report arrives, start MS2 (Fable). It may run in parallel with U6 if files do not overlap (cap 2–3).
 - Builds on the takeover state (U1–U4, U6): new palette, 2406a menu, 2311b photos.
-- [ ] MS2 Mehl-Seite Runde 2 (Fable): queued after U5
+- Valentin (verbatim, 2026-12-21 20:1x): "Modell: Struktur, Kürzen und Texte mit Opus, sofort. Nur die neuen Zeichnungen (Korn-Querschnitt, Tüten-Symbole) mit Fable, nachdem Fable wieder geht. / Ab jetzt Fable nur noch gezielt für die wichtigsten Gestaltungsaufgaben: neue Zeichnungen, Animationen und Gestaltungsentwürfe. Alles andere, auch Einbau, Struktur und Texte, mit Opus. Reihenfolge für Fable: 1. Laib mit Animation, 2. Echtheits-Testseite, 3. Synthese-Skizzen, 4. Zeichnungen der Mehl-Seite. Echtheits-Testseite und Synthese-Skizzen erst nach meinem Go." (Model rule added to CLAUDE.md.)
+- [ ] MS2 Mehl-Seite Runde 2, structure, shortening and texts (Opus): running
+- [ ] MS3 Mehl-Seite drawings: grain cross-section, bag symbols (Fable): 4th in the Fable queue

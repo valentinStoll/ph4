@@ -31,6 +31,7 @@ Keep this guideline at the top of every design document (it also opens `docs/DES
 ## Agents
 - At most 2 to 3 agents at the same time (Valentin, 2026-12-19). For very token-intensive tasks at most 2. If single tasks take clearly longer, 3 are allowed.
 - Models (Valentin, 2026-12-20): Fable for tasks that draw or design (work-step drawings, bread drawings, flour bags, unifying the drawings after the style analysis) and for especially demanding tasks and idea finding (e.g. the aesthetics round). Opus 5.5 for everything else: recipe texts, build-in, tests, analyses, checkers, reports (e.g. the addendum to the style analysis).
+- Models update (Valentin, 2026-12-21; overrides the line above): Use Fable only for the most important design tasks: new drawings, animations and design drafts. Everything else, including build-in, structure and texts, with Opus. Fable queue in this order: 1. loaf with animation, 2. authenticity test page, 3. synthesis sketches, 4. flour page drawings (grain cross-section, bag symbols). Items 2 and 3 only after Valentin's go.
 - Parallel only where it is safe: tasks that touch only their own new files may run at the same time; changes to the same components or pages run one after another. Coordination in `docs/koordination.md`; every agent commits only its own files.
 
 ## Photos
