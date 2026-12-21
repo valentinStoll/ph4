@@ -9,6 +9,16 @@
 
 Stand 2026-12-20, Agent „Grafik AE“. Auftrag Punkt 3: jede Grafik prüfen, pro Rezept, Plan und Schritt. Nachtrag am selben Tag von Agent „Grafik AG“: Die fünf kleinen Zeichnungen sind angeglichen, die Tabellen unten zeigen den neuen Stand.
 
+## Nachtrag 2026-12-22: Echtheit übernommen
+
+Deine Antworten zur Echtheits-Testseite (progress.md, „Valentin's answers and the second authenticity round“) gelten jetzt für alle Grafiken der Seite. Die Tabellen unten bleiben gültig; geändert hat sich nur, wie gezeichnet wird:
+
+- **Teig-Raster (E5a, „für alle Grafiken“):** Statt der 6-px-Kachel sind die Punkte einzeln gesetzt, gleiche Dichte, keine Reihen, leicht verschieden groß und nie ganz rund. Ein Punktefeld von 120 px mit festem Zufallskeim (`src/lib/doughDots.ts`) für jede Zeichnung, in jedem Maßstab, und für Teig und Kühlschrank im Zeitplan.
+- **Von Hand gezogen (E6a):** Teiglinien und Hände zittern leicht (unter 1 px), fest beim Bau, ohne Bewegung. An der Hand ein zweiter Zug, wo der Stift fester drückte, und ein Tintenpunkt am Ansatz jeder Fingerlinie. Die Grundlinie unter der Schüssel ist in zwei Zügen gezogen. Schüssel, Topf, Form, Werkzeug, Pfeile und Maße bleiben exakt.
+- **Blau neben der Tinte (E10):** Jedes blaue Maß sitzt einen halben Pixel rechts unten.
+- **Gärkörbe (E9a):** im Geräteblatt als ein gewickeltes Rohr, Maße unverändert. Der Gärkorb im Schnitt in Zeichnung 05 bleibt die Kette aus Ringen.
+- **Mehltüten (E9d):** mit Seitenfalten, Falz unter der Naht, Bodenfalz (nur die große Tüte) und einer Knitterfalte.
+
 ## So liest du die Übersicht
 
 - **AG** ist die Nummer des Schritts im Arbeitsplan.
