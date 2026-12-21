@@ -149,7 +149,7 @@ export const STYLES_B: StyleProposal[] = [
       {
         id: 'b',
         label: 'dazu Stempel: „entwurf“ und „foto folgt“ setzen 0,2 s nach ihrem Träger auf',
-        built: false,
+        built: true,
       },
     ],
   },
