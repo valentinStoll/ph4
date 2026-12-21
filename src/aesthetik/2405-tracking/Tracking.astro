@@ -1,0 +1,89 @@
+---
+/**
+ * Type proposal 5, tracking (`?stil=2405a|b`, builder 27): large type
+ * tighter, small type wider.
+ * a: names and headings from 72px on −0.01em, mono +0.03em, codes in the
+ *    stencil +0.04em (the three codes of the pages stand there already).
+ * b: names −0.02em, mono +0.06em, codes +0.12em.
+ * Names and headings reach 72px only on the wide layout, so the tighter
+ * tracking is bound to it. Left alone: the logo, the drawings (labels inside
+ * SVG, the jar of characters), the amounts of the parts list (their columns
+ * are counted in `ch`) and the three small titles that already carry a wide
+ * tracking of their own. Carrier: <style> only.
+ */
+---
+
+<style is:global>
+  html[data-stil-2405='a']:root {
+    --ae-track-name: -0.01em;
+    --ae-track-mono: 0.03em;
+    --ae-track-code: 0.04em;
+  }
+
+  html[data-stil-2405='b']:root {
+    --ae-track-name: -0.02em;
+    --ae-track-mono: 0.06em;
+    --ae-track-code: 0.12em;
+  }
+
+  @media (min-width: 768px) {
+    html[data-stil-2405]:root
+      :is(
+        .page-hero__name,
+        .recipe-row__name,
+        .home-starter__heading,
+        .home-fold__heading,
+        .home-lessons__heading
+      ) {
+      letter-spacing: var(--ae-track-name);
+    }
+  }
+
+  html[data-stil-2405]:root :is(.home-code, .page-hero__code, .recipe-row__code) {
+    letter-spacing: var(--ae-track-code);
+  }
+
+  html[data-stil-2405]:root
+    :is(
+      .t-mono,
+      .recipe-hero__plan,
+      .recipe-row__meta,
+      .dimension-line__label,
+      .draft-tag,
+      .tag,
+      .photo-pending-tag,
+      .title-block dt,
+      .title-block dd,
+      .bakers-fields dt,
+      .bakers-fields dd,
+      .detail-photo__text,
+      .equipment-sheet__detail,
+      .finder__legend,
+      .menu-card__name,
+      .menu-card__value,
+      .parts-bar__count,
+      .parts-list__foot,
+      .parts-list__pos,
+      .parts-list__yield,
+      .parts-list__starter-tag,
+      .parts-list__columns th,
+      .plan-toggle__label,
+      .recipe-toggles__label,
+      .recipe-toggles__flours,
+      .schedule__chip,
+      .schedule__clock-label,
+      .schedule__day-label,
+      .schedule__legend,
+      .morph-nav__toggle,
+      .starter-jar__time,
+      .step-carousel__position,
+      .work-plan thead th,
+      .work-plan__number,
+      .work-plan__duration,
+      .work-plan__hint,
+      .faq-item__from,
+      .skip-link
+    ) {
+    letter-spacing: var(--ae-track-mono);
+  }
+</style>

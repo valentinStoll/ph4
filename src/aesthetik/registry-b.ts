@@ -291,4 +291,23 @@ export const STYLES_B: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2405,
+    title: 'Laufweite',
+    summary: 'Große Schrift enger, kleine Schrift weiter.',
+    area: 'B',
+    tryPath: '/rezepte/br-01-weizenbrot/',
+    versions: [
+      {
+        id: 'a',
+        label: 'dezent: Namen ab 72 px −0,01 em, Mono +0,03 em, Codes +0,04 em',
+        built: true,
+      },
+      {
+        id: 'b',
+        label: 'mittel: Namen −0,02 em, Mono +0,06 em, Codes +0,12 em',
+        built: false,
+      },
+    ],
+  },
 ];
