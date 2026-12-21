@@ -1341,7 +1341,7 @@ Valentin (verbatim):
 
 - This is a deliberate change of the real site: the normal build changes. The aesthetics checksums (tests/aesthetik-normal-build.json) and the pixel baseline of agent 20 are renewed after the change.
 - Character list from the scan of 161 built pages (Rock Salt + Caveat): `%&'()+,-./0123456789:?BCDGHLMOPSTUVWabcdefghijklmnopqrstuvwyz°×ßäöü–←`
-- [ ] HS Handschrift (Opus): running
+- [x] HS Handschrift (Opus): 6015722, f0eb7b7. Font "Leonie Handschrift" Regular as src/assets/fonts/leonie-handschrift-400.woff2 (all 364 glyphs, liga 14, calt 3 variants by neighbour, not random). Rock Salt and Caveat removed. --hand-scale 1.6, PDF hand 23 px. Gates green, full suite 5543 passed (3 renewed baselines; aesthetik-2405 desktop-reduced flaky also before). Glyph bugs for Valentin to fix in Calligraphr: four.ss02 (every "24 °C"), five / one.ss01 / four.ss03 float, ß dot, ? too high, l too short. Aesthetics pixel-baseline re-record was stopped (round closed; my brief was wrong).
 
 ## New flour page (2026-12-21, queued after HS)
 
