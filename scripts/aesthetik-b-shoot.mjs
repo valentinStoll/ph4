@@ -150,7 +150,7 @@ for (const width of widths) {
     await page.waitForTimeout(900);
   }
   if (flag('parts') !== null) {
-    await page.locator('.parts-bar button').first().click();
+    await page.locator('.parts-bar').click();
     await page.waitForTimeout(900);
   }
   const script = flag('eval');

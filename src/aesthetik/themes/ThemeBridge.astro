@@ -49,11 +49,6 @@
   }
 
   /* ---------- Soft row rules (PartsList, WorkPlan) ---------- */
-  /* Softer on a sheet than on the wall. */
-  html[data-thema] .mm-paper {
-    --rule-soft: var(--blatt-rule-soft);
-  }
-
   html[data-thema]:root .parts-list__table td,
   html[data-thema] .parts-list__foot,
   html[data-thema]:root .work-plan__row > * {
@@ -69,13 +64,16 @@
   }
 
   html[data-thema]:root .recipe-toggles__button[aria-pressed='true'],
-  html[data-thema]:root .plan-toggle__button[aria-pressed='true'] {
-    background-color: var(--accent);
+  html[data-thema]:root .plan-toggle__button[aria-pressed='true'],
+  html[data-thema]:root .parts-list__factor[aria-pressed='true'],
+  html[data-thema] .schedule__end,
+  html[data-thema] .tag--failed {
+    background-color: var(--accent-fill);
     color: var(--on-accent);
   }
 
-  html[data-thema] .schedule__end {
-    color: var(--on-accent);
+  html[data-thema] .tag--failed {
+    border-color: var(--accent-fill);
   }
 
   /* ---------- Dimming behind sheet and overlays ---------- */
@@ -114,6 +112,135 @@
   html[data-thema]:root .parts-bar:focus-visible,
   html[data-thema]:root .parts-sheet__close:focus-visible {
     outline-color: var(--focus-on-eisen);
+  }
+
+  /* ---------- Wall and sheet (theme 3 needs it, 1 and 2 only for the soft rule) ---------- */
+  /*
+   * The root holds the values on the wall. Every paper surface sets the
+   * tokens back to the sheet values; custom properties inherit, so this holds
+   * for everything inside. An inherited `color` is a finished value and not a
+   * token, so the surface also sets `color` (theme 3 only: in 1 and 2 wall
+   * and sheet share their inks). `:where()` keeps the specificity low: a
+   * component that sets its own colour on the surface still wins.
+   */
+  html[data-thema]
+    :where(
+      .mm-paper,
+      .menu-card,
+      .morph-nav__frame,
+      .morph-nav-fallback,
+      .skip-link,
+      .home-sheet,
+      .equipment-sheet,
+      .photo-placeholder,
+      .photo-pending-tag,
+      .detail-photo,
+      .lessons-link,
+      .origin-video,
+      .overview-bread__photo,
+      .crumb-overlay__frame,
+      .crumb-overlay__close,
+      .bread__popup,
+      .bread-photo__frame,
+      .bread-photo__close,
+      .recipe-pdf__sheet,
+      .step-graphic__frame,
+      .schedule__segment,
+      .schedule__chip,
+      .schedule__legend-swatch,
+      .recipe-toggles__segments,
+      .plan-toggle__segments,
+      .button--frame
+    ) {
+    --ink: var(--blatt-ink);
+    --muted: var(--blatt-muted);
+    --pencil: var(--blatt-pencil);
+    --accent: var(--blatt-accent);
+    --accent-wash: var(--blatt-accent-wash);
+    --rule-soft: var(--blatt-rule-soft);
+    --focus: var(--blatt-focus);
+    --vf-color: var(--blatt-focus);
+    --drawing-paper: var(--blatt-drawing-paper);
+  }
+
+  html[data-thema='3']
+    :where(
+      .mm-paper,
+      .menu-card,
+      .morph-nav__frame,
+      .morph-nav-fallback,
+      .skip-link,
+      .home-sheet,
+      .equipment-sheet,
+      .photo-placeholder,
+      .photo-pending-tag,
+      .detail-photo,
+      .lessons-link,
+      .origin-video,
+      .overview-bread__photo,
+      .crumb-overlay__frame,
+      .crumb-overlay__close,
+      .bread__popup,
+      .bread-photo__frame,
+      .bread-photo__close,
+      .recipe-pdf__sheet,
+      .step-graphic__frame,
+      .schedule__segment,
+      .schedule__chip,
+      .schedule__legend-swatch,
+      .recipe-toggles__segments,
+      .plan-toggle__segments,
+      .button--frame
+    ) {
+    color: var(--ink);
+  }
+
+  /* Toggles and framed buttons stand on the wall today; on the dark wall they are sheets. */
+  html[data-thema='3'] .recipe-toggles__segments,
+  html[data-thema='3'] .plan-toggle__segments,
+  html[data-thema='3'] .button--frame {
+    background-color: var(--paper);
+  }
+
+  /* ---------- Theme 3: black surfaces on the wall keep their black ---------- */
+  /* `background: var(--ink)` would turn light there. The frame stays `--ink`: a light line. */
+  html[data-thema='3']:root .button--filled,
+  html[data-thema='3']:root .parts-bar,
+  html[data-thema='3']:root .parts-sheet__close,
+  html[data-thema='3']:root .home-fold__details[open] > .home-fold__summary {
+    background-color: var(--eisen);
+    color: var(--on-eisen);
+    --vf-color: var(--focus-on-eisen);
+  }
+
+  /* ---------- Theme 3: the stippled loaf and every ink image, turned over ---------- */
+  /* Drawn in dark ink and laid on with multiply: invisible on the dark wall. */
+  html[data-thema='3'] .oven-spring-loaf,
+  html[data-thema='3'] .ae-ink-image {
+    filter: invert(1);
+    mix-blend-mode: screen;
+  }
+
+  /* ---------- Theme 3: what black loses on the dark wall gets a light line ---------- */
+  /* Wall to black is 1.28:1 (agent 24): the oven in the schedule would vanish. */
+  html[data-thema='3'] .schedule__fill--oven {
+    border-color: var(--on-eisen-muted);
+  }
+
+  /* ---------- Theme 3: the recipe name stays light, only the corners take the colour ---------- */
+  html[data-thema='3']:root .recipe-list .recipe-row:focus-visible .recipe-row__name,
+  html[data-thema='3']:root .recipe-list .recipe-row[data-active] .recipe-row__name,
+  html[data-thema='3']:root:root:root
+    .recipe-list.row-opens-still
+    .recipe-row.row-opens-active:not(.row-opens-chosen)
+    .recipe-row__name {
+    color: var(--ink);
+  }
+
+  @media (hover: hover) {
+    html[data-thema='3']:root .recipe-list .recipe-row:hover .recipe-row__name {
+      color: var(--ink);
+    }
   }
 
   /* ---------- Themes 1 and 2: no small accent type on the wall ---------- */

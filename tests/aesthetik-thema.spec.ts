@@ -196,3 +196,165 @@ for (const theme of THEMES.filter((entry) => entry.built)) {
     }
   });
 }
+
+// ---------- Theme 3: wall and sheet are two grounds with two sets of ink ----------
+
+/**
+ * Runs in the page. Every visible text against its nearest solid ground (the
+ * wall counts with `--concrete`): returns the texts below 3:1, which is dark
+ * type on the dark wall or light type on paper. The limit is far below AA on
+ * purpose: this looks for the wrong ink on a ground, axe checks AA.
+ */
+function wrongInk(): string[] {
+  const parse = (text: string) => {
+    const parts = (/rgba?\(([^)]+)\)/.exec(text)?.[1] ?? '0,0,0,0').split(/[ ,/]+/).map(Number);
+    return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+  };
+  type Colour = ReturnType<typeof parse>;
+  const luminance = ({ r, g, b }: Colour) => {
+    const [red, green, blue] = [r, g, b].map((value) => {
+      const unit = value / 255;
+      return unit <= 0.03928 ? unit / 12.92 : ((unit + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+  };
+  const probe = document.createElement('i');
+  probe.style.color = 'var(--concrete)';
+  document.body.append(probe);
+  const wall = parse(getComputedStyle(probe).color);
+  probe.remove();
+  const ground = (element: Element): Colour => {
+    for (
+      let node: Element | null = element;
+      node && node !== document.documentElement;
+      node = node.parentElement
+    ) {
+      const colour = parse(getComputedStyle(node).backgroundColor);
+      if (colour.a > 0.9) return colour;
+    }
+    return wall;
+  };
+  const found = new Set<string>();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const element = walker.currentNode.parentElement;
+    const text = walker.currentNode.textContent?.trim();
+    if (!element || !text) continue;
+    // The flour bag draws its label field in the SVG behind the name.
+    if (element.closest('[data-aesthetik-panel], script, style, noscript, [hidden], .bag')) {
+      continue;
+    }
+    const style = getComputedStyle(element);
+    const box = element.getBoundingClientRect();
+    if (style.visibility === 'hidden' || box.width < 2 || box.height < 2) continue;
+    const colour = parse(style.color);
+    if (colour.a < 0.9) continue;
+    const [light, dark] = [luminance(colour), luminance(ground(element))].sort((a, b) => b - a);
+    if ((light + 0.05) / (dark + 0.05) < 3) {
+      found.add(`${element.tagName.toLowerCase()}.${element.className}: ${text.slice(0, 30)}`);
+    }
+  }
+  return [...found];
+}
+
+if (THEMES.find((theme) => theme.id === 3)?.built) {
+  aesthetikTest.describe('?thema=3: wall and sheet', () => {
+    for (const [name, path] of [
+      ['home', HOME],
+      ['starter', `${HOME}starter/`],
+      ['recipe', RECIPE],
+    ]) {
+      aesthetikTest(
+        `no dark type on the wall and no light type on paper: ${name}`,
+        async ({ page }) => {
+          await page.goto(`${path}?thema=3`);
+          expect(await page.evaluate(wrongInk)).toEqual([]);
+        },
+      );
+    }
+
+    aesthetikTest('the open menu is a sheet with dark type', async ({ page }) => {
+      await page.goto(`${HOME}?thema=3`);
+      await page.locator('.morph-nav__toggle').click();
+      await expect(page.locator('.morph-nav__frame--open')).toBeVisible();
+      expect(await page.evaluate(wrongInk)).toEqual([]);
+      const link = page.locator('.morph-nav__frame a[href*="rezepte"]').first();
+      const colour = await link.evaluate((element) => getComputedStyle(element).color);
+      expect(parseColour(colour)).toEqual(parseColour('#111111'));
+    });
+
+    aesthetikTest(
+      'the parts sheet on the phone reads on both grounds',
+      async ({ page }, testInfo) => {
+        aesthetikTest.skip(!testInfo.project.name.startsWith('mobile'), 'phone only');
+        await page.goto(`${RECIPE}?thema=3`);
+        await page.locator('.parts-bar').click();
+        await expect(page.locator('.parts-sheet[open]')).toBeVisible();
+        expect(await page.evaluate(wrongInk)).toEqual([]);
+      },
+    );
+
+    aesthetikTest(
+      'the accent is crust on the wall and malt on the sheet, never blue',
+      async ({ page }) => {
+        await page.goto(`${RECIPE}?thema=3`);
+        const colours = await page.evaluate(() => {
+          const of = (selector: string, property: 'color' | 'backgroundColor') => {
+            const element = document.querySelector(selector);
+            return element ? getComputedStyle(element)[property] : '';
+          };
+          const blue: string[] = [];
+          for (const element of document.querySelectorAll('body *')) {
+            if (element.closest('[data-aesthetik-panel]')) continue;
+            const style = getComputedStyle(element);
+            const used = [style.color, style.backgroundColor, style.borderTopColor];
+            if (used.some((value) => /rgba?\((26, 53, 196|21, 45, 176)/.test(value))) {
+              blue.push(String(element.className));
+            }
+          }
+          return {
+            line: of('.dimension-line', 'color'),
+            link: of('.parts-list__scale-toggle', 'color'),
+            pressed: of('.plan-toggle__button[aria-pressed="true"]', 'backgroundColor'),
+            blue,
+          };
+        });
+        expect(colours.blue).toEqual([]);
+        expect(parseColour(colours.link)).toEqual(parseColour('#8a4a10'));
+        expect(parseColour(colours.pressed)).toEqual(parseColour('#cc8a42'));
+      },
+    );
+
+    aesthetikTest('photos are untouched, the stippled loaf is turned over', async ({ page }) => {
+      await page.goto(`${HOME}?thema=3`);
+      const loaf = await page
+        .locator('.oven-spring-loaf')
+        .first()
+        .evaluate((element) => {
+          const style = getComputedStyle(element);
+          return { filter: style.filter, blend: style.mixBlendMode };
+        });
+      expect(loaf).toEqual({ filter: 'invert(1)', blend: 'screen' });
+      await page.goto(`${HOME}rezepte/br-04-saatenbrot/?thema=3`);
+      const filtered = await page.evaluate(() =>
+        [...document.querySelectorAll('main img')]
+          .filter((image) => getComputedStyle(image).filter !== 'none')
+          .map((image) => image.getAttribute('src')),
+      );
+      expect(filtered).toEqual([]);
+    });
+
+    aesthetikTest('a recipe name stays light under the pointer', async ({ page }, testInfo) => {
+      aesthetikTest.skip(testInfo.project.name.startsWith('mobile'), 'needs a pointer');
+      await page.goto(`${HOME}?thema=3`);
+      const row = page.locator('.recipe-row').first();
+      await row.scrollIntoViewIfNeeded();
+      await row.hover();
+      await page.waitForTimeout(400);
+      const colour = await row
+        .locator('.recipe-row__name')
+        .evaluate((element) => getComputedStyle(element).color);
+      expect(parseColour(colour)).toEqual(parseColour('#e6e3dc'));
+    });
+  });
+}

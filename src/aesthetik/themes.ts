@@ -22,5 +22,11 @@ export const THEMES: ColourTheme[] = [
       'Ton in Ton aus warmem Greige und Rauchschwarz: Die Wand wirkt wie Putz, Blau bleibt die einzige Farbe.',
     built: true,
   },
-  { id: 3, title: 'Thema 3', summary: 'Palette folgt.', built: false },
+  {
+    id: 3,
+    title: 'Gusseisen',
+    summary:
+      'Die Wand ist der Topf: fast schwarz, Papier ist das Licht, und der Akzent ist ein Krustenton statt Blau.',
+    built: true,
+  },
 ];

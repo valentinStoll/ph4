@@ -1,13 +1,51 @@
 /*
- * Colour theme 3 of the aesthetics round (?thema=3). Loaded only in dev and
- * in the aesthetics build (src/aesthetik/AesthetikThemes.astro).
- * Rule: override only CSS custom properties (the tokens of
- * src/styles/tokens.css), nothing else, and only under this selector:
+ * Colour theme 3 of the aesthetics round (?thema=3): Gusseisen. The wall is
+ * the pot: almost black, paper is the light, the accent is a crust tone
+ * instead of blue.
+ * Values and measurements: docs/aesthetik/24-farbe-typo.md. Loaded only in dev
+ * and in the aesthetics build (src/aesthetik/AesthetikThemes.astro).
+ * Rule: only CSS custom properties, only under this selector.
  *
- *   html[data-thema='3'] {
- *     --paper: …;
- *     --ink: …;
- *   }
- *
- * Empty until the palette is built; then set `built: true` in ../themes.ts.
+ * Two grounds, two sets of ink (docs/aesthetik/25-auswahl.md): the values at
+ * the root are the ones ON THE WALL (light type). The values on a sheet are
+ * kept under `--blatt-*`; ./ThemeBridge.astro sets `--ink` and the others
+ * back to them on every paper surface. `--theme-color` is the browser bar.
  */
+html[data-thema='3'] {
+  --concrete: #242526;
+  --concrete-tint: #333537;
+  --paper: #e6e3dc;
+  --sheet: #eceae4;
+  --mm-wash: rgba(255, 255, 255, 0.4);
+  --mm-grid-fine: rgba(255, 255, 255, 0.55);
+  --mm-grid-bold: rgba(255, 255, 255, 0.9);
+  --drawing-paper: #242526;
+  --ink: #e6e3dc;
+  --muted: #aeaba4;
+  --pencil: #c9c6bf;
+  --accent: #cc8a42;
+  --accent-fill: #cc8a42;
+  --on-accent: #111111;
+  --accent-wash: rgba(204, 138, 66, 0.16);
+  --eisen: #0b0b0c;
+  --on-eisen: #e6e3dc;
+  --on-eisen-muted: #aeaba4;
+  --rule-soft: rgba(230, 227, 220, 0.34);
+  --fill: #ffffff;
+  --fill-ink: #111111;
+  --hatch: rgba(17, 17, 17, 0.55);
+  --focus: #cc8a42;
+  --focus-on-eisen: #cc8a42;
+  --scrim: rgba(0, 0, 0, 0.55);
+  --emboss-light: rgba(255, 255, 255, 0.12);
+  --emboss-shade: rgba(0, 0, 0, 0.6);
+  --theme-color: #242526;
+  --blatt-ink: #111111;
+  --blatt-muted: #474542;
+  --blatt-pencil: #3a3a3a;
+  --blatt-accent: #8a4a10;
+  --blatt-accent-wash: rgba(204, 138, 66, 0.2);
+  --blatt-rule-soft: rgba(17, 17, 17, 0.25);
+  --blatt-focus: #8a4a10;
+  --blatt-drawing-paper: #e6e3dc;
+}

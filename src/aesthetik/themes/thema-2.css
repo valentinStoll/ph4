@@ -21,6 +21,7 @@ html[data-thema='2'] {
   --muted: #34302a;
   --pencil: #352f28;
   --accent: #1a35c4;
+  --accent-fill: #1a35c4;
   --on-accent: #f5f1e9;
   --accent-wash: rgba(26, 53, 196, 0.12);
   --eisen: #1b1815;
@@ -42,4 +43,6 @@ html[data-thema='2'] {
   --blatt-accent: #1a35c4;
   --blatt-rule-soft: rgba(27, 24, 21, 0.26);
   --blatt-focus: #1a35c4;
+  --blatt-accent-wash: rgba(26, 53, 196, 0.12);
+  --blatt-drawing-paper: #ede8de;
 }
