@@ -184,7 +184,7 @@ export const STYLES_B: StyleProposal[] = [
     tryPath: '/',
     versions: [
       { id: 'a', label: 'kürzer: drei Dauern kürzer, Betonlicht 28 s', built: true },
-      { id: 'b', label: 'gerade: Antworten fahren linear, Betonlicht 56 s', built: false },
+      { id: 'b', label: 'gerade: Antworten fahren linear, Betonlicht 56 s', built: true },
       {
         id: 'c',
         label: 'Rasten, als Versuch für sich: beide Kurven in Schritten, das Betonlicht steht',
