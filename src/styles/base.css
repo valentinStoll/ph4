@@ -95,6 +95,10 @@ button {
  * Concrete texture: layer A tiles on the canvas (html background), layer B is
  * a body-sized pseudo-element that crossfades over it by animating opacity
  * only (compositor-friendly, no repaint, no background-position animation).
+ * Two tile sizes (authenticity E2, Valentin 2026-12-22): layer B is 1.37
+ * times as large as A and shifted, and it never fully covers or leaves A
+ * (opacity 0.35 to 0.65, 0.5 at rest), so the two never repeat together
+ * within a screen and no spot shows up again beside itself.
  * Both scroll with the content as in the mockups. Paths are root-relative to
  * public/; Vite prefixes the configured base (PH4_BASE) at build time.
  * Both layers are tinted with --concrete-tint (multiply): the palette darkens
@@ -136,20 +140,21 @@ body::before {
     url('/assets/concrete-b.avif') type('image/avif'),
     url('/assets/concrete-b.jpg') type('image/jpeg')
   );
-  background-size: var(--tile-concrete) var(--tile-concrete);
+  background-size: calc(var(--tile-concrete) * 1.37) calc(var(--tile-concrete) * 1.37);
+  background-position: -339px -213px;
   background-repeat: repeat;
   background-color: var(--concrete-tint);
   background-blend-mode: multiply;
-  opacity: 0;
+  opacity: 0.5;
   animation: concrete-light var(--dur-light) linear infinite alternate;
 }
 
 @keyframes concrete-light {
   from {
-    opacity: 0;
+    opacity: 0.35;
   }
   to {
-    opacity: 1;
+    opacity: 0.65;
   }
 }
 
@@ -345,10 +350,10 @@ a:hover {
     scroll-behavior: auto !important;
   }
 
-  /* Static concrete only: no light crossfade. */
+  /* Static concrete only: no light crossfade; both tile sizes stay. */
   body::before {
     animation: none !important;
-    opacity: 0;
+    opacity: 0.5;
   }
 }
 
