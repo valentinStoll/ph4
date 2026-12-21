@@ -189,13 +189,15 @@ test.describe('flour page', () => {
     // Every word stays: all flours and all variants are there and visible.
     await expect(page.locator('#herkunft [data-flour-row]:visible')).toHaveCount(9);
     await expect(page.locator('#speisekarte [data-overview-row]:visible')).toHaveCount(12);
-    // The protein stays on the flour's line, on phones too.
+    // The protein stands on the flour's line; on phones, beside the bag, on
+    // the line under the name (variant 3 "Sieb").
     const row = page.locator('#herkunft [data-flour-row]').first();
     const [name, protein] = await Promise.all([
       row.locator('[data-flour-name]').boundingBox(),
       row.locator('[data-flour-protein]').boundingBox(),
     ]);
-    expect(Math.abs(name!.y - protein!.y)).toBeLessThan(6);
+    if (mobile) expect(protein!.y).toBeGreaterThanOrEqual(name!.y + name!.height - 1);
+    else expect(Math.abs(name!.y - protein!.y)).toBeLessThan(6);
   });
 
   test('drawings: every flour of 01 carries the bag of the finder it belongs to', async ({
@@ -208,12 +210,14 @@ test.describe('flour page', () => {
       elements.map((slot) => ({
         flour: slot.getAttribute('data-flour'),
         hidden: slot.getAttribute('aria-hidden'),
-        symbols: [...slot.querySelectorAll('svg[data-bag-symbol]')].map((symbol) => ({
-          bag: symbol.getAttribute('data-bag-symbol'),
-          hidden: symbol.getAttribute('aria-hidden'),
-          width: symbol.getBoundingClientRect().width,
-          height: symbol.getBoundingClientRect().height,
+        bags: [...slot.querySelectorAll('svg[data-small-bag]')].map((bag) => ({
+          bag: bag.getAttribute('data-small-bag'),
+          hidden: bag.getAttribute('aria-hidden'),
+          width: bag.getBoundingClientRect().width,
+          height: bag.getBoundingClientRect().height,
         })),
+        // The short shelf line under the bag.
+        shelf: getComputedStyle(slot, '::after').borderBottomWidth,
       })),
     );
     // T55, T65 and 550 S-Fit are one bag in the finder.
@@ -231,24 +235,34 @@ test.describe('flour page', () => {
     expect(bags.map((bag) => bag.flour)).toEqual(Object.keys(BAG_OF));
     for (const bag of bags) {
       expect(bag.hidden, bag.flour!).toBe('true');
-      expect(bag.symbols, bag.flour!).toHaveLength(1);
-      expect(bag.symbols[0].bag, bag.flour!).toBe(BAG_OF[bag.flour!]);
-      // Drawn at 1px per unit, never scaled: sharp lines.
-      expect(bag.symbols[0].width).toBe(14);
-      expect(bag.symbols[0].height).toBe(19);
+      expect(bag.bags, bag.flour!).toHaveLength(1);
+      expect(bag.bags[0].bag, bag.flour!).toBe(BAG_OF[bag.flour!]);
+      // Variant 3: the bag of 03 redrawn small, 56px wide, on a shelf line.
+      expect(bag.bags[0].width).toBe(56);
+      expect(bag.bags[0].height).toBe(83);
+      expect(bag.shelf, bag.flour!).toBe('1px');
     }
+    // Without the name field: the name stands beside the bag.
+    await expect(slots.first().locator('rect')).toHaveCount(0);
+    // The stamp: no ink for the light flour, its lower half for 1050, all of it for wholegrain.
+    const ink = async (id: string) =>
+      slots.locator(`svg[data-small-bag="${id}"]`).first().locator('.drawing__section').count();
+    expect(await ink('hell')).toBe(0);
+    expect(await ink('1050')).toBe(1);
+    expect(await ink('weizenvollkorn')).toBe(1);
     // Every bag of 01 is a bag of the finder.
     const finderBags = await page
       .locator('[data-flour-finder] [data-bag]')
       .evaluateAll((inputs) => inputs.map((input) => (input as HTMLInputElement).value));
-    for (const bag of bags) expect(finderBags).toContain(bag.symbols[0].bag);
+    for (const bag of bags) expect(finderBags).toContain(bag.bags[0].bag);
   });
 
-  test('drawings: the bag stands on the line of its flour and nothing overlaps', async ({
+  test('drawings: the bag stands left of its flour and nothing overlaps', async ({
     page,
   }, testInfo) => {
     // 2026-12-21, Valentin: "Fehler mit 'Weizenvollkorn' über der Punktlinie
-    // am Handy: ja, beheben." Phones are checked at 360, 390 and 430.
+    // am Handy: ja, beheben." Phones are checked at 360, 390 and 430: beside
+    // the bag the protein stands under the name, without the dots.
     const widths = isMobile(testInfo.project.name) ? [360, 390, 430] : [0];
     for (const width of widths) {
       if (width) await page.setViewportSize({ width, height: 844 });
@@ -262,51 +276,44 @@ test.describe('flour page', () => {
           const range = document.createRange();
           range.selectNodeContents(row.querySelector('[data-flour-name]')!);
           const text = range.getBoundingClientRect();
-          const line = row.querySelector('.menu-card__line')!.getBoundingClientRect();
+          const leader = row.querySelector('.menu-card__leader')!;
           return {
             name: row.querySelector('[data-flour-name]')!.textContent!.trim(),
-            bag: box('[data-bag-symbol]'),
+            bag: box('[data-small-bag]'),
             text: { left: text.left, right: text.right, top: text.top, bottom: text.bottom },
-            leader: box('.menu-card__leader'),
+            leader: { ...box('.menu-card__leader'), shown: getComputedStyle(leader).display },
             protein: box('[data-flour-protein]'),
-            line: { left: line.left, right: line.right, height: line.height },
-            cardLeft: row.closest('.menu-card')!.getBoundingClientRect().left,
+            description: box('.menu-card__description'),
+            line: box('.menu-card__line'),
+            card: (({ left, right }) => ({ left, right }))(
+              row.closest('.menu-card')!.getBoundingClientRect(),
+            ),
           };
         }),
       );
       expect(rows).toHaveLength(9);
       for (const row of rows) {
         const label = `${row.name} at ${width || 'desktop'}`;
-        // Bag left of the name; on the phone it hangs left of the line,
-        // inside the card.
-        expect(row.bag.left, label).toBeGreaterThanOrEqual(row.cardLeft + 4);
-        expect(row.text.left, label).toBeGreaterThanOrEqual(row.bag.right + 4);
-        // Name, leader and protein never overlap: leader and protein follow
-        // the name on its line, or (a long name on a narrow phone) stand
-        // together on the line under it, the leader from the left edge.
-        const below = row.protein.top >= row.text.bottom - 1;
-        if (below) {
-          expect(width, label).toBeGreaterThan(0);
-          expect(row.leader.top, label).toBeGreaterThanOrEqual(row.text.bottom - 1);
-          expect(row.leader.left, label).toBeLessThanOrEqual(row.text.left + 0.5);
+        // The bag in its own column, inside the card, left of all the text.
+        expect(row.bag.left, label).toBeGreaterThanOrEqual(row.card.left + 4);
+        expect(row.text.left, label).toBeGreaterThanOrEqual(row.bag.right + 12);
+        expect(row.description.left, label).toBeGreaterThanOrEqual(row.bag.right + 12);
+        // The bag's top near the name's line.
+        expect(Math.abs(row.bag.top - row.text.top), label).toBeLessThan(6);
+        expect(row.protein.right, label).toBeLessThanOrEqual(row.card.right);
+        if (width) {
+          // Name, then the protein under it; no dots.
+          expect(row.leader.shown, label).toBe('none');
+          expect(row.protein.top, label).toBeGreaterThanOrEqual(row.text.bottom - 1);
+          expect(row.protein.left, label).toBeCloseTo(row.text.left, 0);
+          expect(row.text.right, label).toBeLessThanOrEqual(row.card.right);
         } else {
+          // Name, dots and protein on one line, in this order, apart.
           expect(row.leader.left, label).toBeGreaterThanOrEqual(row.text.right + 4);
           expect(row.leader.right - row.leader.left, label).toBeGreaterThanOrEqual(16);
           expect(row.protein.left, label).toBeGreaterThanOrEqual(row.leader.right + 4);
-          // The line does not grow for the bag.
-          expect(row.line.height, label).toBeLessThan(19);
+          expect(row.protein.right, label).toBeLessThanOrEqual(row.line.right + 0.5);
         }
-        expect(row.protein.right, label).toBeLessThanOrEqual(row.line.right + 0.5);
-        // The bag is centred on the name.
-        const bagMiddle = (row.bag.top + row.bag.bottom) / 2;
-        const textMiddle = (row.text.top + row.text.bottom) / 2;
-        expect(Math.abs(bagMiddle - textMiddle), label).toBeLessThan(3);
-      }
-      // The case Valentin saw: at 360 and 390 the long Luna e Terra names
-      // carry their protein on the line under the name.
-      if (width === 360 || width === 390) {
-        const luna = rows.filter((row) => row.name === 'Weizenvollkorn').at(-1)!;
-        expect(luna.protein.top).toBeGreaterThanOrEqual(luna.text.bottom - 1);
       }
     }
   });
@@ -321,38 +328,62 @@ test.describe('flour page', () => {
     await expect(slots.first()).toBeHidden();
   });
 
-  test('drawings: the grain cross-section stands in the head on wide screens only', async ({
+  test('drawings: the sieve drawing stands in the head beside the text, never on phones', async ({
     page,
   }, testInfo) => {
+    // Variant 3 "Sieb" (Valentin, 2026-12-21): the grain, milled, sifted fine,
+    // coarse or not at all, into the three wheat bags of the finder.
     await page.goto(PAGE);
-    const figure = page.locator('[data-drawing-slot="grain-section"] [data-grain-section]');
+    const figure = page.locator('[data-drawing-slot="sieve-diagram"] [data-sieve-diagram]');
     await expect(figure).toHaveCount(1);
     // It carries meaning: one picture with a text for screen readers, a draft.
     await expect(figure).toHaveAttribute('role', 'img');
-    await expect(figure).toHaveAttribute('aria-label', /Weizenkorn im Längsschnitt/);
-    await expect(figure.locator('svg')).toHaveAttribute('aria-hidden', 'true');
-    await expect(page.locator('[data-drawing-slot="grain-section"]')).not.toHaveAttribute(
+    await expect(figure).toHaveAttribute('aria-label', /^Vom Korn in die Tüte/);
+    // Point 4: "Typenmehle ohne Keimling, 1050 mit mehr Schale, nur Vollkorn mit allem."
+    await expect(figure).toHaveAttribute('aria-label', /Grob gesiebt fällt ein Teil der Schale/);
+    await expect(figure).toHaveAttribute('aria-label', /Ungesiebt kommt das ganze Korn/);
+    for (const svg of await figure.locator('svg[data-sieve-layout]').all()) {
+      await expect(svg).toHaveAttribute('aria-hidden', 'true');
+    }
+    await expect(page.locator('[data-drawing-slot="sieve-diagram"]')).not.toHaveAttribute(
       'aria-hidden',
       /.*/,
     );
+    // One draft mark for the whole drawing (the three words of the kernel).
+    await expect(figure.locator('.draft-tag')).toHaveCount(1);
     await expect(figure.locator('.draft-tag')).toHaveText('entwurf');
-    // The three wheat bags of the finder, by their names there.
-    await expect(figure.locator('[data-grain-flour]')).toHaveText([
-      'T55/T65/550 S-Fit',
-      '1050',
-      'Weizenvollkorn',
-    ]);
-    await expect(figure.locator('[data-grain-part]')).toHaveText([
-      'mehlkörper',
-      'schale',
-      'keimling',
-    ]);
+    for (const layout of ['wide', 'narrow']) {
+      const svg = figure.locator(`svg[data-sieve-layout="${layout}"]`);
+      // The three wheat bags of the finder, by their names there.
+      await expect(svg.locator('[data-sieve-flour]')).toHaveText([
+        'T55/T65/550 S-Fit',
+        '1050',
+        'Weizenvollkorn',
+      ]);
+      await expect(svg.locator('svg[data-small-bag]')).toHaveCount(3);
+      await expect(svg.locator('[data-grain-part]')).toHaveText([
+        'schale',
+        'mehlkörper',
+        'keimling',
+      ]);
+      await expect(svg.locator('[data-sieve-word]')).toHaveText([
+        'gemahlen',
+        /^fein\s?gesiebt$/,
+        /^grob\s?gesiebt$/,
+        'ungesiebt',
+      ]);
+      // Fine and coarse have a sieve, the last column none; the germ stays
+      // on both sieves and falls only into the wholegrain bag.
+      await expect(svg.locator('[data-sieve-step] path[stroke-dasharray]')).toHaveCount(2);
+      await expect(svg.locator('[data-sieve-step="none"] path[stroke-dasharray]')).toHaveCount(0);
+    }
     if (isMobile(testInfo.project.name)) {
       await expect(figure).toBeHidden();
       return;
     }
     await expect(figure).toBeVisible();
-    for (const width of [1024, 1280, 1512]) {
+    const SIZES = { wide: 553, narrow: 276 };
+    for (const width of [1024, 1140, 1280, 1339, 1340, 1512, 1728]) {
       await page.setViewportSize({ width, height: 900 });
       // The layout of the new width is there after the next frames.
       await page.waitForFunction((expected) => window.innerWidth === expected, width);
@@ -360,11 +391,15 @@ test.describe('flour page', () => {
         () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
       );
       const layout = await page.evaluate(() => {
-        const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
-        const svg = box('[data-grain-section] svg');
-        const overlaps = (other: DOMRect) =>
-          other.left < svg.right &&
-          other.right > svg.left &&
+        const box = (element: Element) => element.getBoundingClientRect();
+        const shown = [...document.querySelectorAll('[data-sieve-layout]')].filter(
+          (svg) => box(svg).width > 0,
+        );
+        const svg = box(shown[0]);
+        const tag = box(document.querySelector('[data-sieve-diagram] .draft-tag')!);
+        const overlaps = (other: DOMRect, gap = 0) =>
+          other.left < svg.right + gap &&
+          other.right + gap > svg.left &&
           other.top < svg.bottom &&
           other.bottom > svg.top;
         const textOf = (selector: string) => {
@@ -372,26 +407,91 @@ test.describe('flour page', () => {
           range.selectNodeContents(document.querySelector(selector)!);
           return range.getBoundingClientRect();
         };
-        const lastLink = [...document.querySelectorAll('[data-chapter-link]')].at(-1)!;
+        const tagHits = [...document.querySelectorAll('[data-sieve-diagram] text')].filter(
+          (text) => {
+            const other = box(text);
+            return (
+              other.left < tag.right &&
+              other.right > tag.left &&
+              other.top < tag.bottom &&
+              other.bottom > tag.top
+            );
+          },
+        ).length;
         return {
+          shown: shown.map((element) => element.getAttribute('data-sieve-layout')),
           svg: svg.toJSON(),
-          hero: box('.page-hero__text').toJSON(),
+          hero: box(document.querySelector('.page-hero__text')!).toJSON(),
           onTitle: overlaps(textOf('h1')),
-          onIntro: overlaps(textOf('.flour-page__intro')),
-          onIndex: overlaps(lastLink.getBoundingClientRect()),
+          onIntro: overlaps(textOf('.flour-page__intro'), 24),
+          onIndex: [...document.querySelectorAll('[data-chapter-link]')].some((link) =>
+            overlaps(box(link), 24),
+          ),
+          tagHits,
           scrollWidth: document.documentElement.scrollWidth,
         };
       });
-      // A fixed size, inside the head, on none of its words.
-      expect(layout.svg.width, `${width}`).toBe(284);
+      const expected = width >= 1340 ? 'wide' : 'narrow';
+      // One fixed size per range, beside the text, inside the head, on none of its words.
+      expect(layout.shown, `${width}`).toEqual([expected]);
+      expect(layout.svg.width, `${width}`).toBe(SIZES[expected]);
       expect(layout.svg.top, `${width}`).toBeGreaterThanOrEqual(layout.hero.top - 0.5);
       expect(layout.svg.bottom, `${width}`).toBeLessThanOrEqual(layout.hero.bottom + 0.5);
       expect(layout.svg.right, `${width}`).toBeLessThanOrEqual(layout.hero.right + 0.5);
       expect(layout.onTitle, `${width}`).toBe(false);
       expect(layout.onIntro, `${width}`).toBe(false);
       expect(layout.onIndex, `${width}`).toBe(false);
+      expect(layout.tagHits, `${width}`).toBe(0);
       expect(layout.scrollWidth, `${width}`).toBe(width);
     }
+  });
+
+  test('the chapters in the head are three ink fields with light text', async ({
+    page,
+  }, testInfo) => {
+    await page.goto(PAGE);
+    const links = page.locator('.flour-page__index a');
+    await expect(links).toHaveCount(3);
+    const fields = await links.evaluateAll((all) =>
+      all.map((link) => ({
+        background: getComputedStyle(link).backgroundColor,
+        color: getComputedStyle(link).color,
+        top: Math.round(link.getBoundingClientRect().top),
+        left: Math.round(link.getBoundingClientRect().left),
+        height: link.getBoundingClientRect().height,
+        number: getComputedStyle(link.querySelector('.flour-page__index-number')!).fontSize,
+      })),
+    );
+    for (const field of fields) {
+      expect(field.background).toBe('rgb(10, 10, 10)');
+      expect(field.color).toBe('rgb(236, 234, 228)');
+    }
+    if (isMobile(testInfo.project.name)) {
+      // Three bars one under the other, 44px targets at least.
+      expect(new Set(fields.map((field) => field.left)).size).toBe(1);
+      for (const field of fields) expect(field.height).toBeGreaterThanOrEqual(44);
+      expect(fields[0].number).toBe('26px');
+    } else {
+      // Three fields side by side, the number in the stencil 36px.
+      expect(new Set(fields.map((field) => field.top)).size).toBe(1);
+      expect(fields[0].number).toBe('36px');
+    }
+    // Keyboard focus: the viewfinder corners inside the field, in paper
+    // (the accent has 2.1:1 on ink).
+    for (let step = 0; step < 30; step += 1) {
+      await page.keyboard.press('Tab');
+      if (await links.first().evaluate((link) => link === document.activeElement)) break;
+    }
+    const corners = await links.first().evaluate((link) => ({
+      focused: link.matches(':focus-visible'),
+      content: getComputedStyle(link, '::after').content,
+      color: getComputedStyle(link).getPropertyValue('--vf-color').trim(),
+      offset: getComputedStyle(link).getPropertyValue('--vf-offset').trim(),
+    }));
+    expect(corners.focused).toBe(true);
+    expect(corners.content).not.toBe('none');
+    expect(corners.color).toBe('#f0eee9');
+    expect(corners.offset).toBe('-6px');
   });
 
   test('drawings: nothing is wider than the page', async ({ page }) => {
@@ -401,7 +501,7 @@ test.describe('flour page', () => {
       clientWidth: document.documentElement.clientWidth,
     }));
     expect(scrollWidth).toBe(clientWidth);
-    const outside = await page.locator('[data-bag-symbol]:visible').evaluateAll(
+    const outside = await page.locator('[data-small-bag]:visible').evaluateAll(
       (symbols) =>
         symbols.filter((symbol) => {
           const box = symbol.getBoundingClientRect();
