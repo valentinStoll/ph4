@@ -96,4 +96,25 @@ export const STYLES_A: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2306,
+    title: 'Das Starterglas: Blasen steigen, der Pegel rastet',
+    summary:
+      'Die Zeichen im Glas stehen ruhig, der Pegel steigt Zeile für Zeile, und am Höchststand hält das Glas 4,2 s.',
+    area: 'A',
+    tryPath: '/starter/',
+    versions: [
+      {
+        id: 'a',
+        label: 'Ruhige Zeichen und Pause: jede Stelle behält ihr Zeichen, nur der Pegel rastet',
+        built: true,
+      },
+      {
+        id: 'b',
+        label:
+          'Blasen steigen als Lücken und platzen an der Oberfläche, die Pegelmarke rastet auf „×2“ (ohne 2203 im Glas von 2203b)',
+        built: false,
+      },
+    ],
+  },
 ];

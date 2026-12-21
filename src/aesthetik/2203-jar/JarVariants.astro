@@ -74,6 +74,8 @@ const tickRows = Array.from(
       <span class="ae-jar__scale" aria-hidden="true">
         <span class="ae-jar__mark ae-jar__mark--start">start</span>
         <span class="ae-jar__mark ae-jar__mark--double">×2</span>
+        <!-- 2306b: the blue level mark, set on "×2" when the starter reaches it. -->
+        <span class="ae-jar__level"></span>
       </span>
     )}
     <span class="ae-jar__glass" aria-hidden="true">
@@ -277,12 +279,14 @@ const tickRows = Array.from(
     display: none;
   }
 
-  html[data-stil-2203] .ae-jar {
+  html:is([data-stil-2203], [data-stil-2306]) .ae-jar {
     display: block;
   }
 
   /* The existing jar gives way; the variant carries the same text alternative. */
-  html[data-stil-2203] .starter-jar__art-wrap > :is(.starter-jar__art, .starter-jar__scale) {
+  html:is([data-stil-2203], [data-stil-2306])
+    .starter-jar__art-wrap
+    > :is(.starter-jar__art, .starter-jar__scale) {
     display: none;
   }
 
@@ -294,14 +298,14 @@ const tickRows = Array.from(
   }
 
   html[data-stil-2203='a'] .ae-jar__art--frame,
-  html[data-stil-2203='b'] .ae-jar__art--four,
+  html:is([data-stil-2203='b'], [data-stil-2306='b']:not([data-stil-2203])) .ae-jar__art--four,
   html[data-stil-2203='c'] .ae-jar__art--line {
     display: block;
   }
 
   /* One step larger than today's 11 px, in the character grid: 0.7em per
    * column (Martian Mono advance), 1.1em per row. */
-  html[data-stil-2203] .ae-jar__grid {
+  html:is([data-stil-2203], [data-stil-2306]) .ae-jar__grid {
     position: relative;
     width: fit-content;
     font-family: 'Martian Mono Jar', var(--font-mono);
@@ -319,27 +323,27 @@ const tickRows = Array.from(
   }
 
   /* "start" and "×2" sit at the ticks of the scale. */
-  html[data-stil-2203] .ae-jar__scale {
+  html:is([data-stil-2203], [data-stil-2306]) .ae-jar__scale {
     display: block;
   }
 
-  html[data-stil-2203] .ae-jar__mark {
+  html:is([data-stil-2203], [data-stil-2306]) .ae-jar__mark {
     position: absolute;
     left: calc((var(--ae-right) + 4) * 0.7em);
     line-height: 1.1;
     white-space: nowrap;
   }
 
-  html[data-stil-2203] .ae-jar__mark--start {
+  html:is([data-stil-2203], [data-stil-2306]) .ae-jar__mark--start {
     top: calc(var(--ae-band) * 1.1em);
   }
 
-  html[data-stil-2203] .ae-jar__mark--double {
+  html:is([data-stil-2203], [data-stil-2306]) .ae-jar__mark--double {
     top: calc(var(--ae-double) * 1.1em);
   }
 
   /* ───── b and c: the legend of the four characters (a draft) ───── */
-  html[data-stil-2203='b'] .ae-jar__legend,
+  html:is([data-stil-2203='b'], [data-stil-2306='b']:not([data-stil-2203])) .ae-jar__legend,
   html[data-stil-2203='c'] .ae-jar__legend {
     display: flex;
     flex-wrap: wrap;
@@ -352,13 +356,13 @@ const tickRows = Array.from(
     color: var(--ink);
   }
 
-  html[data-stil-2203] .ae-jar__legend-sign {
+  html:is([data-stil-2203], [data-stil-2306]) .ae-jar__legend-sign {
     margin-right: 6px;
     font-family: 'Martian Mono Jar', var(--font-mono);
     font-weight: 500;
   }
 
-  html[data-stil-2203] .ae-jar__legend .draft-tag {
+  html:is([data-stil-2203], [data-stil-2306]) .ae-jar__legend .draft-tag {
     margin-left: 0;
   }
 
@@ -432,12 +436,12 @@ const tickRows = Array.from(
   }
 
   /* ───── the small jar in the black box of the phone ───── */
-  html[data-stil-2203] .ae-jar--compact .ae-jar__grid {
+  html:is([data-stil-2203], [data-stil-2306]) .ae-jar--compact .ae-jar__grid {
     font-size: 11px;
     color: inherit;
   }
 
-  html[data-stil-2203] .ae-jar--compact .ae-jar__art {
+  html:is([data-stil-2203], [data-stil-2306]) .ae-jar--compact .ae-jar__art {
     line-height: 1.25;
   }
 
