@@ -1538,6 +1538,6 @@ Valentin (verbatim, 2026-12-21):
 - [ ] ST2 Starter (Fable): p3 type plate at the top (date = today, client-side, daily), tiny plaque on phones; p4 culture plate lower on the page. Shots .shots/starter-2/.
 - [ ] M4 Mehl-Seite direct orders (Opus): Luna e Terra Weizenmehl out, phone overflow, hand notes beside the headings, "backe", way back out. Shots .shots/mehl-4/.
 - [ ] MV Mehl-Seite variants (Fable, mockups only): bags from 03 in 01, a new way to show what goes into each flour at the grain, chapter markers. Doc docs/mehl-varianten.md, shots .shots/mehl-varianten/.
-- [ ] K1 (Opus): OG image with the new loaf; BR-05 caption rewritten as a draft.
+- [x] K1 (Opus): 81b3798 (OG card reads public/assets/loaf-baked.webp, follows L2 automatically; favicon stays), 9f37812 (BR-05 caption "1,5–2 cm unter dem rand" → "1,5–2 cm luft zum rand", draft via TODO(valentin) in DRAFT_CAPTIONS; no visible "entwurf" because words in drawings carry no draft mark, Valentin 2026-12-20). Shots .shots/k1/. Found recipe.spec:496 mobile BR-02 Schriftfeld cut 6, handed to N1.
 - [ ] After all: one integration pass with the full suite and baseline renewal.
 - [ ] E33 Echtheits-Testseite (Fable) running: /aesthetik/echtheit/, before/after pairs E1… plus the 5 (+1) sheets from 31.
