@@ -6,8 +6,10 @@
  * - The glass is a 2 px line of the drawing family (aesthetics round, 2203c):
  *   open rim, 1 px scale ticks at the right wall, "×2" as the one blue line.
  *   Line and characters share one grid, so they fit at every size.
- * - The starter inside is text of four characters (src/lib/starterJar.ts); it
- *   rises and falls in a 14.4 s loop. A legend names the four characters.
+ * - The starter inside is text of four characters (src/lib/starterJar.ts).
+ *   Motion (2306b): every place keeps its character, the level climbs one
+ *   row per beat with a hold at the peak (16.8 s loop), bubbles climb as
+ *   gaps and burst at the surface. A legend names the four characters.
  * - Scale labels right of the jar like on a measuring jug (Valentin round 5):
  *   "start" at the fed level, "×2" at the doubled level. The stage itself is
  *   named only by the rows beside the jar, not inside the glass (Valentin,
@@ -31,7 +33,7 @@ import {
   JAR_ROWS,
   JAR_STAGE_COUNT,
   JAR_START_ROW,
-  JAR_STATIC_TICK,
+  JAR_STILL_BEAT,
   JAR_TICK_ROWS,
   JAR_TOP,
   renderJarFrame,
@@ -58,7 +60,7 @@ if (stages.length !== JAR_STAGE_COUNT) {
   throw new Error(`StarterJar needs ${JAR_STAGE_COUNT} stages, got ${stages.length}`);
 }
 
-const frame = renderJarFrame(JAR_STATIC_TICK);
+const frame = renderJarFrame(JAR_STILL_BEAT, { bubbles: false });
 const gridVariables = [
   `--jar-cols: ${JAR_COLS}`,
   `--jar-rows: ${JAR_ROWS}`,
@@ -166,7 +168,7 @@ const LEGEND = [
 
 <script>
   import { REDUCED_MOTION_QUERY, onEachPageLoad } from '../lib/pageInit';
-  import { JAR_STATIC_TICK, JAR_TICK_MS, renderJarFrame } from '../lib/starterJar';
+  import { JAR_BEAT_MS, JAR_STILL_BEAT, renderJarFrame } from '../lib/starterJar';
 
   const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
 
@@ -178,13 +180,14 @@ const LEGEND = [
     const staticArt = art.textContent ?? '';
     const staticStage = root.dataset.stage ?? '';
     const staticLevel = root.dataset.level ?? '';
-    // Start from the server-rendered frame so the first draw does not jump.
-    let tick = JAR_STATIC_TICK;
+    // Start at the level of the server frame (the start of the hold at the
+    // peak), so the first draw only adds the bubbles.
+    let beat = JAR_STILL_BEAT;
     let timer: number | undefined;
     let onScreen = false;
 
     function draw() {
-      const frame = renderJarFrame(tick);
+      const frame = renderJarFrame(beat);
       if (art!.textContent !== frame.art) art!.textContent = frame.art;
       root.dataset.stage = String(frame.stage);
       root.dataset.level = frame.level.toFixed(2);
@@ -200,9 +203,9 @@ const LEGEND = [
       if (shouldRun && timer === undefined) {
         draw();
         timer = window.setInterval(() => {
-          tick += 1;
+          beat += 1;
           draw();
-        }, JAR_TICK_MS);
+        }, JAR_BEAT_MS);
       } else if (!shouldRun && timer !== undefined) {
         stop();
       }
@@ -336,9 +339,14 @@ const LEGEND = [
     width: 2em;
   }
 
-  /* "×2" is the one blue line. */
+  /* "×2" is the one blue line: the level mark snaps onto it in one step
+   * while the starter has doubled (2306b), and stands there in the still
+   * frame. */
   .starter-jar__tick--double {
     width: 2em;
+  }
+
+  .starter-jar[data-stage='1'] .starter-jar__tick--double {
     margin-top: -0.5px;
     border-top: 2px solid var(--accent);
   }
