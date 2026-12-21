@@ -1374,3 +1374,20 @@ Valentin (verbatim):
 
 - Runs AFTER HS (both touch FlourOverview, the normal-build checksums and the baselines). Model Opus (build-in and draft texts; Fable is not available until 2026-12-23 20:00).
 - [ ] MS Mehl-Seite (Opus): running (Valentin: "mehl seite kannst du schon starten"). No aesthetics pixel baseline (round closed, waits for Valentin's decision); only keep the suite green.
+
+## Valentin's feedback on the nine whole-page directions (30 and 32), 2026-12-21
+
+Verbatim:
+> - Monolith: sehr ästhetisch, aber insgesamt too much. Den oberen Bereich (Kopf) und die Plakatschrift finde ich sehr cool, auch auf der Rezeptseite. Weiter unten machen die vielen großen schwarzen Blöcke alles unruhig, und weil die Schriftstile alle gleich sind, heben sich die Bereiche (z. B. Starter und Rezepte) nicht voneinander ab. Auf der Mehl-Seite gefällt mir nur, wie das Mühlen-Video aussieht. Der Stil ist fundamental anders und schwer zu kombinieren. Vorstellbar: einzelne obere Sections etwas mehr in diesem Stil, muss aber geprüft werden.
+> - a1 Fachblatt: richtig cool, wäre eine gute alternative Designsprache. Ich mag die Wärme, die Aufgeräumtheit, die Übersichtlichkeit, dass es nicht überladen ist und mehr Abstände hat. Direkt übernehmen lässt sich wenig.
+> - a3 Kopierheft: Start- und Mehl-Seite eher nicht. Die Rezeptseite ist cool und greift den Notizbuch-Stil gut auf. Die Typografie ist etwas too much. Die einzelnen, relativ aufgeräumten, manchmal andersfarbigen Notizbuchseiten gefallen mir. Idee: vereinzelt mit herausgerissenen Seiten auch auf unserer Seite arbeiten.
+> - Bauplan: coole Idee, die technischen Elemente passen zu unserem Stil, aber die Seite wird zu schlicht, zu geordnet und teilweise unübersichtlich. Eher weniger relevant.
+> - Katalog: cool für eine Sauerteig-Seite, passt aber nicht zu unserer Ästhetik und Sprache.
+> - a2 Fahrplan: gefällt mir gar nicht.
+> - b1 Raster: ganz cool und schön aufgeräumt, aber dadurch, dass alles so perfekt aufgeräumt ist, etwas langweilig. Durch das Raster gibt es oft unnötig viel Freiraum, und der Rest ist dafür gequetscht.
+> - b2 Magazin: schön gemacht, geht in Richtung Katalog. Weder besonders gut noch besonders schlecht, eher keine Inspirationsquelle.
+> - b3 Tafel: eigentlich ganz cool, die einzelnen Tafeln sind übersichtlich, und es sind ein paar coole Ideen drin, z. B. das Diagramm bei der Stückliste (will ich aber eher nicht auf meiner Seite) und der Arbeitsplan als Karten. Die Ästhetik wäre teilweise mit unserer kombinierbar, konkret übernehmen möchte ich aber nichts.
+>
+> Nächster Schritt (erst nach meinem Go, mit Fable): Nimm mein Feedback zu den neun Gesamtrichtungen als Grundlage und mach mir neue Vorschläge, wie sich daraus etwas für meine Seite entwickeln lässt. Wie viele Richtungen, wie du kombinierst und was du daraus machst, entscheidest du selbst. Als Skizzen, auf der echten Seite nichts ändern.
+
+- [ ] 34 Weiterentwicklung der Richtungen (Fable): NOT STARTED, waits for Valentin's go. Base: the feedback above, docs 30 and 32, sketches in .shots/aesthetik/30/ and 32/ (sources in $TMPDIR/ae-30/scratch30 and $TMPDIR/ae-32). Sketches only, nothing on the real site. Note: the new flour page (MS) and the own hand font (HS) are the current state to sketch from.
