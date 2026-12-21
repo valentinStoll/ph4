@@ -4,8 +4,9 @@
  * home page and is a page of its own that tells one story, from the grain to
  * the bread. Order:
  *   head    code, title "Mehl", a short intro with why the protein is given,
- *           the list of chapters, and right the grain cross-section
- *           (flour-page/GrainSection.astro, from 1024px on);
+ *           the chapters as three ink fields, and right the way from the
+ *           grain to the bag (flour-page/SieveDiagram.astro, variant 3
+ *           "Sieb", from 1024px on);
  *   01      Woher meine Mehle kommen: mills, brands, one card per flour
  *           (FlourTable, with the mill video);
  *   02      Was ich daraus backe: the menu, flour mix → bread (FlourOverview);
@@ -29,7 +30,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import DraftTag from '../components/DraftTag.astro';
 import FlourChapter from '../components/flour-page/FlourChapter.astro';
-import GrainSection from '../components/flour-page/GrainSection.astro';
+import SieveDiagram from '../components/flour-page/SieveDiagram.astro';
 import FlourTable from '../components/FlourTable.astro';
 import FlourOverview from '../components/FlourOverview.astro';
 import FlourFinder from '../components/FlourFinder.astro';
@@ -49,22 +50,22 @@ const chapters = [origin, menu, finder];
         {FLOUR_PAGE.intro} {FLOUR_PAGE.protein}
         <DraftTag class="flour-page__draft" />
       </p>
-      <!-- The chapters as a short index, like the list of sheets of a drawing set. -->
+      <!-- The chapters as three ink fields (variant 3 "Sieb"). -->
       <nav class="flour-page__index" aria-label="Kapitel">
         <ol>
           {chapters.map((chapter) => (
             <li>
               <a href={`#${chapter.id}`} data-chapter-link={chapter.id}>
                 <span class="flour-page__index-number">{chapter.number}</span>
-                {chapter.title}
+                <span class="flour-page__index-title">{chapter.title}</span>
               </a>
             </li>
           ))}
         </ol>
       </nav>
-      <!-- The grain cross-section: far right of the head, from 1024px on. -->
-      <div slot="end" class="flour-page__grain" data-drawing-slot="grain-section">
-        <GrainSection />
+      <!-- From the grain to the bag: far right of the head, from 1024px on. -->
+      <div slot="end" class="flour-page__sieve" data-drawing-slot="sieve-diagram">
+        <SieveDiagram />
       </div>
     </PageHero>
 
@@ -95,67 +96,72 @@ const chapters = [origin, menu, finder];
     vertical-align: 0.15em;
   }
 
-  /* The index: mono, lower case, as the meta line of a page head. */
+  /* The index (variant 3 "Sieb", Valentin 2026-12-21): three ink fields,
+   * the number in the stencil, the title in mono below it. The whole field
+   * is the link; keyboard focus draws the viewfinder corners inside the
+   * field in paper (on ink the accent has 2.1:1, B-040). */
   .flour-page__index {
-    margin-top: var(--hero-meta-gap);
+    max-width: 640px;
+    margin-top: 36px;
   }
 
   .flour-page__index ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 28px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .flour-page__index a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    color: inherit;
-    font-family: var(--font-mono);
-    font-size: var(--fs-mono);
-    line-height: 1.6;
+    --vf-color: var(--focus-on-ink);
+    --vf-offset: -6px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    height: 100%;
+    min-height: 92px;
+    padding: 12px 14px;
+    background: var(--ink);
+    color: var(--sheet);
     text-decoration: none;
-    text-transform: lowercase;
   }
 
   .flour-page__index-number {
     font-family: var(--font-stencil);
     font-weight: 900;
-    font-size: 16px;
-    letter-spacing: 0.04em;
+    font-size: 36px;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+  }
+
+  .flour-page__index-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.45;
+    text-transform: lowercase;
   }
 
   @media (hover: hover) {
-    .flour-page__index a:hover {
-      color: var(--accent);
+    .flour-page__index a:hover .flour-page__index-title {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
   }
 
-  /* The grain cross-section's place: up to 420px wide at the right, as tall as
-   * the text. The drawing has a fixed size and stands at the right edge, its
-   * bottom on the bottom of the text. */
-  .flour-page__grain {
+  /* The drawing's place: right in the head, its bottom on the bottom of the
+   * text; it has its own fixed sizes (SieveDiagram). */
+  .flour-page__sieve {
     display: flex;
     align-items: flex-end;
     justify-content: flex-end;
-    width: clamp(220px, 28vw, 420px);
     height: 100%;
   }
 
-  .flour-page :global(.page-hero__end:has(.flour-page__grain)) {
+  .flour-page :global(.page-hero__end:has(.flour-page__sieve)) {
     top: 0;
-  }
-
-  /* A narrow window: the row of chapters reaches under the drawing, so the
-   * drawing ends above that row (44px and its gap). */
-  @media (max-width: 1139px) {
-    .flour-page__grain {
-      height: calc(100% - 44px - var(--hero-meta-gap));
-    }
   }
 
   /* The page ends with the finder's sheet. */
@@ -168,9 +174,26 @@ const chapters = [origin, menu, finder];
       font-size: var(--fs-body);
     }
 
+    /* Three ink bars one under the other. */
+    .flour-page__index {
+      margin-top: 24px;
+    }
+
     .flour-page__index ol {
-      flex-direction: column;
-      gap: 0;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .flour-page__index a {
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      min-height: 48px;
+      padding: 8px 12px;
+    }
+
+    .flour-page__index-number {
+      width: 34px;
+      font-size: 26px;
     }
   }
 </style>

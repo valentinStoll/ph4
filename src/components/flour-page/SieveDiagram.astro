@@ -1,0 +1,212 @@
+---
+/**
+ * The head drawing of the flour page, variant 3 "Sieb" (Valentin,
+ * 2026-12-21: "Variante 3 (Sieb) so nehmen."; mockup in
+ * docs/mehl-varianten.md): the way from the grain to the bag. The wheat
+ * kernel in section with its three parts as the baker sees them, then
+ * "gemahlen", then sifted fine, coarse or not at all; what falls through
+ * fills the bag. Under each column the bag of the finder (SmallFlourBag) on
+ * a shelf line and the flour's name as on its bag (PANTRY_FLOURS).
+ * Facts (point 4): "Typenmehle ohne Keimling, 1050 mit mehr Schale, nur
+ * Vollkorn mit allem." Geometry: src/lib/sieveDiagram.ts.
+ *
+ * A drawing of the family "Zeichnung" (src/styles/drawing.css, SPEC §12):
+ * the cut bran and the sieves 2px, everything else 1px, flour as dots, ink
+ * only, words in mono 10px lower case. Static SVG, no script, no motion.
+ *
+ * Two fixed sizes, never fluid (point 3: "Schmalere Fassung. Unter den Text
+ * rücken am Desktop fände ich blöd."): the wide drawing from 1340px on, the
+ * narrow one from 1024px to 1339px, both beside the head text. Phones do
+ * not show it (point 2: "Okay, wenn das Korn am Handy nicht abgebildet
+ * wird."); the slot `end` of PageHero is hidden there.
+ *
+ * TODO(valentin): drafts are the three words for the parts of the kernel
+ * ("mehlkörper", "schale", "keimling", as before) and the text for screen
+ * readers. "gemahlen", "fein gesiebt", "grob gesiebt" and "ungesiebt" are
+ * approved (point 6: "Die neuen Wörter passen."). The drawing is a schema,
+ * not a measure.
+ */
+import '../../styles/drawing.css';
+import DraftTag from '../DraftTag.astro';
+import SmallFlourBag from './SmallFlourBag.astro';
+import { PANTRY_FLOURS } from '../../lib/flourMixes';
+import { sieveDiagram, type SieveLayout } from '../../lib/sieveDiagram';
+
+interface Props {
+  class?: string;
+}
+
+const { class: extraClass } = Astro.props;
+
+// TODO(valentin): drafts, the words for the parts of the kernel.
+const DRAFT_PART_LABELS = { endosperm: 'mehlkörper', bran: 'schale', germ: 'keimling' } as const;
+// TODO(valentin): draft, read by screen readers only.
+const DRAFT_DESCRIPTION =
+  'Vom Korn in die Tüte: Das Weizenkorn hat drei Teile, Mehlkörper, Schale und Keimling. ' +
+  'Es wird gemahlen und dann gesiebt. Fein gesiebt bleiben Schale und Keimling im Sieb, ' +
+  'nur der Mehlkörper fällt durch: das helle Mehl, T55, T65 und 550 S-Fit. ' +
+  'Grob gesiebt fällt ein Teil der Schale mit durch, der Keimling bleibt im Sieb: 1050. ' +
+  'Ungesiebt kommt das ganze Korn in die Tüte, mit Schale und Keimling: Weizenvollkorn.';
+const MILLED = 'gemahlen';
+
+/** The flour's name as on its bag; the light flour breaks after its last slash. */
+const nameLines = (id: string) => {
+  const flour = PANTRY_FLOURS.find((entry) => entry.id === id);
+  if (!flour) throw new Error(`SieveDiagram: "${id}" is not a flour of the finder`);
+  const slash = flour.label.lastIndexOf('/');
+  return slash > 0
+    ? [flour.label.slice(0, slash + 1), flour.label.slice(slash + 1)]
+    : [flour.label];
+};
+
+const LAYOUTS: SieveLayout[] = ['wide', 'narrow'];
+const diagrams = LAYOUTS.map(sieveDiagram);
+---
+
+<figure
+  class:list={['sieve-diagram', extraClass]}
+  role="img"
+  aria-label={DRAFT_DESCRIPTION}
+  data-sieve-diagram
+>
+  {diagrams.map((diagram) => (
+    <div class={`sieve-diagram__frame sieve-diagram__frame--${diagram.layout}`}>
+      <svg
+        class="drawing"
+        width={diagram.width}
+        height={diagram.height}
+        viewBox={`0 0 ${diagram.width} ${diagram.height}`}
+        aria-hidden="true"
+        focusable="false"
+        data-sieve-layout={diagram.layout}
+      >
+        {/* The kernel: flour, the endosperm's outline, the germ, the cut bran, the brush. */}
+        <path class="sieve-diagram__dots" d={diagram.kernel.flour} />
+        <path class="drawing__thin" d={diagram.kernel.endosperm} />
+        <path class="drawing__thin" d={diagram.kernel.embryo} />
+        <path class="drawing__edge" d={diagram.kernel.wall} data-sieve-wall />
+        <path class="drawing__thin" d={diagram.kernel.brush} />
+
+        {/* Its three parts, on leader lines. */}
+        <path class="drawing__thin" d={diagram.leaders} />
+        <circle class="drawing__section" cx={diagram.dot.cx} cy={diagram.dot.cy} r="1.8" />
+        {diagram.parts.map((part) => (
+          <text
+            class="drawing__label"
+            x={part.x}
+            y={part.y}
+            text-anchor={part.anchor}
+            data-grain-part={part.part}
+          >
+            {DRAFT_PART_LABELS[part.part]}
+          </text>
+        ))}
+
+        {/* Milled, then on the rail to the three sieves. */}
+        <path class="drawing__thin" d={diagram.rail} />
+        <text
+          class="drawing__label"
+          x={diagram.milled.x}
+          y={diagram.milled.y}
+          text-anchor={diagram.milled.anchor}
+          data-sieve-word
+        >
+          {MILLED}
+        </text>
+        <path class="drawing__thin" d={diagram.arrowLines} />
+        <path class="drawing__arrowhead" d={diagram.arrowHeads} />
+
+        {diagram.columns.map((column) => (
+          <g data-sieve-step={column.step}>
+            <text class="drawing__label" text-anchor="middle" data-sieve-word>
+              {column.words.map((word) => (
+                <tspan x={word.x} y={word.y}>
+                  {word.text}
+                </tspan>
+              ))}
+            </text>
+            {column.walls && <path class="drawing__edge" d={column.walls} />}
+            {column.mesh && (
+              <path class="drawing__edge" stroke-dasharray={column.meshDash} d={column.mesh} />
+            )}
+            <path class="sieve-diagram__dots" d={column.falling} />
+            <path class="drawing__edge" d={column.bran} />
+            <path class="drawing__paper drawing__thin" d={column.germs} />
+            <text
+              class="drawing__label sieve-diagram__flour"
+              text-anchor="middle"
+              data-sieve-flour={column.flour}
+            >
+              {nameLines(column.flour).map((line, index) => (
+                <tspan x={column.names.x} y={column.names.y + index * 13}>
+                  {line}
+                </tspan>
+              ))}
+            </text>
+          </g>
+        ))}
+        <path class="drawing__thin" d={diagram.shelf} />
+        {diagram.columns.map((column) => (
+          <SmallFlourBag
+            flour={column.flour}
+            width={column.bag.width}
+            x={column.bag.x}
+            y={column.bag.y}
+          />
+        ))}
+      </svg>
+    </div>
+  ))}
+  <DraftTag class="sieve-diagram__draft" />
+</figure>
+
+<style>
+  .sieve-diagram {
+    position: relative;
+    flex: none;
+    margin: 0;
+    /* A loose germ is paper: the paper of the sheet. */
+    --drawing-paper: var(--sheet);
+  }
+
+  .sieve-diagram__frame--narrow {
+    display: none;
+  }
+
+  @media (max-width: 1339px) {
+    .sieve-diagram__frame--wide {
+      display: none;
+    }
+
+    .sieve-diagram__frame--narrow {
+      display: block;
+    }
+  }
+
+  /* Flour: zero-length strokes with a round cap, 1.2px on screen. */
+  .sieve-diagram__dots {
+    stroke-width: 1.2px;
+    stroke-linecap: round;
+  }
+
+  /* A flour is named as on its bag in the finder, capitals and all. */
+  .sieve-diagram__flour {
+    text-transform: none;
+  }
+
+  /* The mark stands in the free corner: wide bottom left under the words of
+   * the kernel, narrow top left beside the kernel. */
+  .sieve-diagram :global(.sieve-diagram__draft) {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    margin: 0;
+  }
+
+  @media (max-width: 1339px) {
+    .sieve-diagram :global(.sieve-diagram__draft) {
+      top: 0;
+      bottom: auto;
+    }
+  }
+</style>
