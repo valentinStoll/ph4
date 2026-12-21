@@ -25,6 +25,13 @@
  *   right (the note left of the mill video).
  * The arrow is aria-hidden; the text is read normally.
  *
+ * A hand never holds one angle (authenticity E1, Valentin 2026-12-22): the
+ * text of every note leans by its own small amount on top of the note's
+ * rotation, and every word sits a little off the line, is turned a little
+ * and is a hair bigger or smaller. All of it is a transform (no layout
+ * change) and fixed by a seed taken from the note's text, so a note looks
+ * the same on every build. The words stay plain text for screen readers.
+ *
  * Anchored mode (`anchored`): the note is absolutely positioned so that the
  * arrow tip lands exactly on a target point. The parent (position: relative)
  * sets `--anchor-x` / `--anchor-y` on the note class (any CSS length, also per
@@ -34,6 +41,8 @@
  * on it). Down arrows put the tip at the bottom (text at the top), up arrows
  * at the top (text at the bottom).
  */
+import { seedOf, seededRandom } from '../lib/handDrawn';
+
 type ArrowDirection = 'down-left' | 'up-left' | 'down-right' | 'up-right' | 'up' | 'left' | 'right';
 
 interface Props {
@@ -77,6 +86,25 @@ const {
   tone = 'pencil',
   class: extraClass,
 } = Astro.props;
+
+/** E1: the lean of the text and the offset of each word, seeded by the note's text. */
+const slotHtml = await Astro.slots.render('default');
+const handRandom = seededRandom(seedOf(slotHtml));
+const lean = -1.2 + handRandom() * 3.6;
+const signed = (spread: number) => (handRandom() * 2 - 1) * spread;
+/** Every word of the text parts (never inside a tag) in a span of its own. */
+const handWords = slotHtml
+  .split(/(<[^>]*>)/)
+  .map((part) =>
+    part.startsWith('<')
+      ? part
+      : part.replace(
+          /[^\s]+/g,
+          (word) =>
+            `<span class="margin-note__word" style="translate: 0 ${signed(1.2).toFixed(2)}px; rotate: ${signed(1.5).toFixed(2)}deg; scale: ${(1 + signed(0.045)).toFixed(3)}">${word}</span>`,
+        ),
+  )
+  .join('');
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const fontSize = clamp(size, 12, 17);
@@ -174,7 +202,7 @@ const anchoredStyle = anchored
     arrowDirection === 'right' && 'margin-note--arrow-right',
     extraClass,
   ]}
-  style={`--note-size: ${fontSize}px; --note-rotate: ${rotation}deg; ${anchoredStyle}${upStyle}`}
+  style={`--note-size: ${fontSize}px; --note-rotate: ${rotation}deg; --note-lean: ${lean.toFixed(2)}deg; ${anchoredStyle}${upStyle}`}
   data-margin-note
   data-direction={arrowDirection}
 >
@@ -190,9 +218,7 @@ const anchoredStyle = anchored
     <path d={arrow ? arrow.shaft : shaft} data-arrow-shaft />
     <path d={arrow ? arrow.head : head} />
   </svg>
-  <span class="margin-note__text">
-    <slot />
-  </span>
+  <span class="margin-note__text" set:html={handWords} />
 </Element>
 
 <style>
@@ -262,10 +288,23 @@ const anchoredStyle = anchored
   }
 
   .margin-note__text {
+    rotate: var(--note-lean);
+    transform-origin: 0 50%;
     text-wrap: balance;
     font-family: var(--font-hand);
     font-size: calc(var(--note-size) * var(--hand-scale));
     line-height: var(--lh-hand);
+  }
+
+  /* E1: each word a little off the line (inline style per word). */
+  .margin-note__text :global(.margin-note__word) {
+    display: inline-block;
+  }
+
+  /* The text leans about the end next to the arrow. */
+  .margin-note--arrow-end .margin-note__text,
+  .margin-note--arrow-right .margin-note__text {
+    transform-origin: 100% 50%;
   }
 
   /* `up`: arrow above the text, tip at --tip-at; rotation pivots at the tip. */
