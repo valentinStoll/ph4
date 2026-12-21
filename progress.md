@@ -1391,3 +1391,48 @@ Verbatim:
 > Nächster Schritt (erst nach meinem Go, mit Fable): Nimm mein Feedback zu den neun Gesamtrichtungen als Grundlage und mach mir neue Vorschläge, wie sich daraus etwas für meine Seite entwickeln lässt. Wie viele Richtungen, wie du kombinierst und was du daraus machst, entscheidest du selbst. Als Skizzen, auf der echten Seite nichts ändern.
 
 - [ ] 34 Weiterentwicklung der Richtungen (Fable): NOT STARTED, waits for Valentin's go. Base: the feedback above, docs 30 and 32, sketches in .shots/aesthetik/30/ and 32/ (sources in $TMPDIR/ae-30/scratch30 and $TMPDIR/ae-32). Sketches only, nothing on the real site. Note: the new flour page (MS) and the own hand font (HS) are the current state to sketch from.
+
+## Taking over aesthetics versions onto the real site (2026-12-21, tag sicherung-vor-uebernahme)
+
+Valentin (verbatim):
+> Entscheidungen aus der Ästhetik-Galerie. Diese Fassungen auf die echte Seite übernehmen, mit meinen Anmerkungen:
+>
+> - Farbthema 1 (Rohbau): gut. Thema 2 ist mir zu bräunlich, die Farben sind alle gleich. Thema 3 ist viel zu schwarz.
+> - 2202a Laib, Licht: gefällt mir. Ich will eine Animation. Wenn der Laib so realistisch aussieht, muss das Aufgehen und Aufreißen des Laibs auch realistisch umgesetzt werden. 2305 (Einschnitt geht auf) muss für den neuen Laib ohnehin neu gemacht werden.
+> - 2203c Glas gezeichnet: ja, aber ohne den doppelten Text im Glas selbst.
+> - 2207a "foto folgt" als Rahmen: ja.
+> - 2211b zwei Schwärzen: ja, weil der Kühlschrank nachts ist und Schwarz dort passt. Der Ofen muss dann aber wieder hell sein.
+> - 2212a Nummern an den Zeichnungen: ja. Den Topf so lassen.
+> - 2306b Glas, Blasen steigen: ja.
+> - 2307b Anhänger losgelassen: ja, das mit dem Antippen ist cool.
+> - 2309b Hover zwei Stellungen: ja.
+> - 2311b Fotos am Schnitt, mit Stempel: ja.
+> - 2312b Takt gerade: ja.
+> - 2401a Protokoll-Schrift Tinte: ja.
+> - 2402b Größensprung: ja. Über die FAQ-Section reden wir aber noch, optisch, inhaltlich und in der Struktur.
+> - 2404a Tabellenziffern: ja.
+> - 2405a Laufweite dezent: ja.
+> - 2406a Menü mit Code: ja.
+> - 2407a Ein Etikett: ja.
+> - 2408a Lesetext 500: ja.
+>
+> Alles andere nicht übernehmen (2201, 2204, 2205, 2206, 2208, 2209, 2210, 2301, 2302, 2303, 2304, 2305, 2308, 2310, 2403, 2409).
+>
+> Zur Info:
+> - 2201: Die Idee mit der Körnung ist gut, aber lieber eine echte Textur statt einer generierten. Über Texturen reden wir noch, auch ob man mehrere kombiniert.
+> - 2204: B gefällt mir eigentlich, aber der Kontrast ist zu groß und lenkt den Blick zu sehr auf den Backschritt und weg vom restlichen Rezept und den Grafiken.
+> - Generell: Die Animationen waren fast alle schlecht. Vieles hatte ich so schon entschieden, und es gab kaum Verbesserungen.
+>
+> Ablauf:
+> - Alles außer dem Laib jetzt übernehmen, mit Opus.
+> - Den Laib (2202a mit der neuen Animation) startest du automatisch, sobald Fable heute Abend wieder geht, mit Fable.
+> - Für die nächsten 2 Stunden ausnahmsweise: so viele Agenten gleichzeitig wie nötig, höchstens 5. Danach gilt wieder die normale Regel mit 2 bis 3.
+
+- Agent cap: up to 5 until 2026-12-21 22:00, then 2–3 again.
+- Split (Opus, parallel, separate files):
+  - [ ] U1 Farbe und Schrift: thema 1, 2312b, 2309b, 2401a, 2404a, 2405a, 2407a, 2408a, 2402b
+  - [ ] U2 Glas: 2203c (without the double text inside the jar), 2306b
+  - [ ] U3 Zeitplan und Zeichnungen: 2211b (fridge black, oven light again), 2212a (pot unchanged), 2207a
+  - [ ] U4 Anhänger, Fotos, Menü: 2307b, 2311b, 2406a
+  - [ ] U5 Laib (Fable): 2202a plus a new realistic rise-and-burst animation (replaces 2305); start when Fable works
+  - [ ] U6 Integration (Opus, after U1–U4): aesthetics registry/gallery marks "übernommen", variant tests, normal-build checksums, shared baselines after review, full gates, report with screenshots
