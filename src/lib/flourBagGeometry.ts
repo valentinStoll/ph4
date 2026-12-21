@@ -43,7 +43,7 @@ const toPath = (points: Point[], close = true) =>
   (close ? 'Z' : '');
 
 /** Small seeded generator (mulberry32): the same scatter on every build. */
-function seededRandom(seed: number) {
+export function seededRandom(seed: number) {
   let state = seed >>> 0;
   return () => {
     state = (state + 0x6d2b79f5) >>> 0;
@@ -54,7 +54,7 @@ function seededRandom(seed: number) {
   };
 }
 
-function pointInPolygon([x, y]: Point, polygon: Point[]) {
+export function pointInPolygon([x, y]: Point, polygon: Point[]) {
   let inside = false;
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
     const [xi, yi] = polygon[i];

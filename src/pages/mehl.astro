@@ -4,8 +4,8 @@
  * home page and is a page of its own that tells one story, from the grain to
  * the bread. Order:
  *   head    code, title "Mehl", a short intro with why the protein is given,
- *           the list of chapters, and right the slot for the grain
- *           cross-section (a Fable drawing, round 2; empty until then);
+ *           the list of chapters, and right the grain cross-section
+ *           (flour-page/GrainSection.astro, from 1024px on);
  *   ~       handwritten transition;
  *   01      Woher meine Mehle kommen: mills, brands, one card per flour
  *           (FlourTable, with the mill video);
@@ -29,6 +29,7 @@ import PageHero from '../components/PageHero.astro';
 import DraftTag from '../components/DraftTag.astro';
 import FlourChapter from '../components/flour-page/FlourChapter.astro';
 import FlourTransition from '../components/flour-page/FlourTransition.astro';
+import GrainSection from '../components/flour-page/GrainSection.astro';
 import FlourTable from '../components/FlourTable.astro';
 import FlourOverview from '../components/FlourOverview.astro';
 import FlourFinder from '../components/FlourFinder.astro';
@@ -62,14 +63,10 @@ const chapters = [origin, menu, finder];
           ))}
         </ol>
       </nav>
-      <!-- Slot for the grain cross-section (Fable, later): far right of the
-           head, from 1024px on; empty and invisible until the drawing comes. -->
-      <div
-        slot="end"
-        class="flour-page__grain"
-        aria-hidden="true"
-        data-drawing-slot="grain-section"
-      ></div>
+      <!-- The grain cross-section: far right of the head, from 1024px on. -->
+      <div slot="end" class="flour-page__grain" data-drawing-slot="grain-section">
+        <GrainSection />
+      </div>
     </PageHero>
 
     <FlourTransition text={FLOUR_PAGE.transitions.introToOrigin} draft first />
@@ -161,14 +158,26 @@ const chapters = [origin, menu, finder];
   }
 
   /* The grain cross-section's place: up to 420px wide at the right, as tall as
-   * the text. Fable's drawing goes inside; nothing shows until then. */
+   * the text. The drawing has a fixed size and stands at the right edge, its
+   * bottom on the bottom of the text. */
   .flour-page__grain {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
     width: clamp(220px, 28vw, 420px);
     height: 100%;
   }
 
   .flour-page :global(.page-hero__end:has(.flour-page__grain)) {
     top: 0;
+  }
+
+  /* A narrow window: the row of chapters reaches under the drawing, so the
+   * drawing ends above that row (44px and its gap). */
+  @media (max-width: 1139px) {
+    .flour-page__grain {
+      height: calc(100% - 44px - var(--hero-meta-gap));
+    }
   }
 
   /* The way on: as the index in the head, mono and lower case, after a thin

@@ -1,0 +1,168 @@
+---
+/**
+ * The grain cross-section in the head of the flour page (Valentin,
+ * 2026-12-21: "Querschnitt durchs Korn im Kopf rechts: ja, sehr gute Idee."):
+ * the page tells its story from the grain to the bread, and this is the
+ * grain. A wheat kernel cut lengthwise, a drawing of the family "Zeichnung"
+ * (src/styles/drawing.css, SPEC §12): the cut bran is the 2px line of thin
+ * material, everything else 1px, ink only, words in mono 10px lower case on
+ * a leader or over a bracket with ticks (the flour names as on their bags). Geometry and reference:
+ * src/lib/grainSection.ts.
+ *
+ * Right of the kernel a detail of its wall at a larger scale. Over it the
+ * two parts; under it one bracket per wheat flour of the finder, as far out
+ * as that flour is milled: the light flour is the endosperm alone, type 1050
+ * takes a part of the outer layers with it, wholegrain everything. The
+ * names under the brackets are the names on the bags of the finder
+ * (PANTRY_FLOURS), so the head already names the bags of chapter 03.
+ *
+ * A fixed size, never fluid; static SVG, no script, no motion. Shown from
+ * 1024px on (the slot `end` of PageHero); phones do not show it, the head
+ * stays short there.
+ *
+ * TODO(valentin): drafts are the three words in the drawing ("mehlkörper",
+ * "schale", "keimling") and the text for screen readers. How far the bracket
+ * of type 1050 reaches is a schema, not a measure.
+ */
+import '../../styles/drawing.css';
+import DraftTag from '../DraftTag.astro';
+import { FLOUR_EXTRACTION, FLOUR_GRAIN } from '../../lib/flourBagGeometry';
+import { PANTRY_FLOURS } from '../../lib/flourMixes';
+import { grainSection, type MillingDepth } from '../../lib/grainSection';
+
+interface Props {
+  class?: string;
+}
+
+const { class: extraClass } = Astro.props;
+
+// TODO(valentin): drafts, the words for the parts of the kernel.
+const DRAFT_PART_LABELS = { endosperm: 'mehlkörper', bran: 'schale', germ: 'keimling' } as const;
+// TODO(valentin): draft, read by screen readers only.
+const DRAFT_DESCRIPTION =
+  'Weizenkorn im Längsschnitt: außen die Schale, unten der Keimling, innen der Mehlkörper. ' +
+  'Helles Mehl ist nur der Mehlkörper, im 1050 ist ein Teil der Schale dabei, im Vollkorn das ganze Korn.';
+
+/** The wheat flour of the finder that is milled this far out. */
+const DEPTH_OF_EXTRACTION: Record<number, MillingDepth> = {
+  0: 'endosperm',
+  0.5: 'partOfBran',
+  1: 'whole',
+};
+const wheatFlours = PANTRY_FLOURS.filter((flour) => FLOUR_GRAIN[flour.id] === 'wheat');
+const flourOf = (depth: MillingDepth) => {
+  const flour = wheatFlours.find(
+    (entry) => DEPTH_OF_EXTRACTION[FLOUR_EXTRACTION[entry.id]] === depth,
+  );
+  if (!flour) throw new Error(`GrainSection: no wheat flour is milled to "${depth}"`);
+  return flour;
+};
+
+const section = grainSection();
+const { frame } = section.detail;
+const CLIP_ID = 'grain-section-detail';
+---
+
+<figure
+  class:list={['grain-section', extraClass]}
+  role="img"
+  aria-label={DRAFT_DESCRIPTION}
+  data-grain-section
+>
+  <svg
+    class="drawing"
+    width={section.width}
+    height={section.height}
+    viewBox={`0 0 ${section.width} ${section.height}`}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <clipPath id={CLIP_ID}>
+        <rect x={frame.x} y={frame.y} width={frame.width} height={frame.height}></rect>
+      </clipPath>
+    </defs>
+
+    {/* The kernel: the cheek behind the crease, the brush, the cut. */}
+    <path class="drawing__thin" d={section.cheek}></path>
+    <path class="drawing__thin" d={section.brush}></path>
+    <path class="grain-section__stipple" d={section.stipple}></path>
+    <path class="drawing__thin" d={section.endosperm}></path>
+    <path class="drawing__thin" d={section.embryo}></path>
+    <path class="drawing__edge" d={section.wall} data-grain-wall></path>
+
+    {/* The detail of the wall, from the inside out. */}
+    <path class="drawing__thin" d={section.detailMark}></path>
+    <g clip-path={`url(#${CLIP_ID})`}>
+      <path class="drawing__thin" d={section.detail.thin}></path>
+      <path class="grain-section__stipple" d={section.detail.grains}></path>
+      <path class="drawing__section" d={section.detail.solid}></path>
+      <path class="drawing__edge" d={section.detail.edge}></path>
+    </g>
+    <rect
+      class="drawing__thin"
+      x={frame.x}
+      y={frame.y}
+      width={frame.width}
+      height={frame.height}
+      data-grain-detail
+    ></rect>
+
+    {/* The parts, over the detail. */}
+    {section.parts.map(({ part, bracket, at }) => (
+      <>
+        <path class="drawing__thin" d={bracket} />
+        <text class="drawing__label" x={at[0]} y={at[1]} text-anchor="middle" data-grain-part>
+          {DRAFT_PART_LABELS[part]}
+        </text>
+      </>
+    ))}
+    <path class="drawing__thin" d={section.germ.leader}></path>
+    <text class="drawing__label" x={section.germ.at[0]} y={section.germ.at[1]} data-grain-part>
+      {DRAFT_PART_LABELS.germ}
+    </text>
+
+    {/* How far out each flour of the finder is milled. */}
+    {section.millings.map(({ depth, bracket, at }) => (
+      <>
+        <path class="drawing__thin" d={bracket} />
+        <text
+          class="drawing__label grain-section__flour"
+          x={at[0]}
+          y={at[1]}
+          data-grain-flour={flourOf(depth).id}
+        >
+          {flourOf(depth).label}
+        </text>
+      </>
+    ))}
+  </svg>
+  <DraftTag class="grain-section__draft" />
+</figure>
+
+<style>
+  .grain-section {
+    position: relative;
+    flex: none;
+    margin: 0;
+  }
+
+  /* Stipple: zero-length strokes with a round cap, 1.4px on screen. */
+  .grain-section__stipple {
+    stroke-width: 1.4px;
+    stroke-linecap: round;
+  }
+
+  /* A flour is named as on its bag in the finder, capitals and all. */
+  .grain-section__flour {
+    text-transform: none;
+  }
+
+  /* The mark stands in the free corner under the words, bottom right. */
+  .grain-section :global(.grain-section__draft) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+  }
+</style>

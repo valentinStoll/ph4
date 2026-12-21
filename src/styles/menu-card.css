@@ -19,8 +19,9 @@
  * left); narrower, the stacks lie one under the other with the cards' own
  * gap, so nothing changes there. `.menu-card__line--keep` keeps a short value
  * on the name's line on the phone too (the protein). `.menu-card__bag-slot`
- * is the empty place for a bag symbol before the name (Fable, later): it
- * takes no room while it is empty.
+ * is the place for a bag symbol before the name (the flours of chapter 01,
+ * flour-page/FlourBagSymbol.astro); it takes no room while it is empty (the
+ * blends of chapter 02 stay without a symbol).
  */
 
 .menu-columns {
@@ -111,10 +112,15 @@
   font-weight: 400;
 }
 
-/* The bag symbol's place before the name; nothing while it is empty. */
+/* The bag symbol's place before the name; nothing while it is empty. The
+ * symbol is 19px high; the negative margin keeps it from making the 13px
+ * line taller. */
 .menu-card__bag-slot {
+  display: inline-flex;
   flex: none;
+  gap: 3px;
   align-self: center;
+  margin-block: -1px;
 }
 
 .menu-card__bag-slot:empty {
@@ -201,6 +207,31 @@
 
   .menu-card__line--keep .menu-card__leader {
     display: block;
+  }
+
+  /* A long flour name and its protein fill the line already, so the bag
+   * symbol takes no room in it: it hangs left of the name in a column of
+   * its own. For that column the card's text moves 6px to the right (the
+   * line keeps its width: the same 6px less at the right). */
+  .menu-card:has(.menu-card__line--keep .menu-card__bag-slot:not(:empty)) .menu-card__title {
+    margin-left: 18px;
+  }
+
+  .menu-card__row:has(.menu-card__line--keep .menu-card__bag-slot:not(:empty)) {
+    padding-right: 6px;
+    padding-left: 18px;
+  }
+
+  .menu-card__line--keep {
+    position: relative;
+  }
+
+  .menu-card__line--keep .menu-card__bag-slot {
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    margin: 0 5px 0 0;
+    transform: translateY(-50%);
   }
 
   .menu-card__line--keep .menu-card__value {

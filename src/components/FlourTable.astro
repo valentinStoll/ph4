@@ -29,11 +29,15 @@
  *   - on the phone the protein stays on the flour's line (the leader too),
  *     and the video stands small at the right with its note left of it,
  *     the arrow pointing right, as on desktop.
- * Every flour row has an empty slot before its name for the bag symbol
- * (Fable, later): `[data-drawing-slot="flour-bag"]`, hidden while empty.
+ * Before every flour name stands its bag of the flour finder, very small
+ * (flour-page/FlourBagSymbol.astro, `[data-drawing-slot="flour-bag"]`;
+ * which bag: src/lib/flourBagSymbols.ts): T55, T65 and 550 S-Fit are the
+ * same bag there.
  */
 import MarginNote from './MarginNote.astro';
 import OriginVideo from './OriginVideo.astro';
+import FlourBagSymbol from './flour-page/FlourBagSymbol.astro';
+import { bagOfFlour } from '../lib/flourBagSymbols';
 import { glueUnits } from '../lib/typography';
 import type { FlourList } from '../lib/recipes';
 import '../styles/menu-card.css';
@@ -70,7 +74,9 @@ const VIDEO_NOTE = 'hier wird das mehl noch ganz traditionell gemahlen';
                       aria-hidden="true"
                       data-drawing-slot="flour-bag"
                       data-flour={`${group.heading} ${flour.name}`}
-                    />
+                    >
+                      <FlourBagSymbol flour={bagOfFlour(flour.name)} />
+                    </span>
                     <span class="menu-card__name" data-flour-name>
                       {glueUnits(flour.name)}
                     </span>
