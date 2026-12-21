@@ -31,6 +31,12 @@ export interface ObjectTagSpot {
    * block at its right end, over the top right corner of the photo (PageHero).
    */
   phone?: number;
+  /**
+   * Phones, a title with a hyphen of its own ("Sauerteig-Toast"): width of
+   * its last line in em. When the title wraps, the tag may hang beside that
+   * line instead.
+   */
+  phoneLast?: number;
 }
 
 /**
@@ -65,7 +71,7 @@ const RECIPE_TAG_SPOTS: Record<string, ObjectTagSpot> = {
   // "Saatenbrot", one line.
   'BR-04': { at: 'under', ink: 4.51, phone: 4.61 },
   // "Sauerteig-" / "Toast": next to "Toast".
-  'BR-05': { at: 'beside', ink: 4.22, last: 2.22, whole: 6.35, phone: 6.53 },
+  'BR-05': { at: 'beside', ink: 4.22, last: 2.22, whole: 6.35, phone: 6.53, phoneLast: 2.28 },
   // "Focaccia" and "Ciabatta" are short: the tag moves left under them.
   'BR-06': { at: 'under', ink: 3.46, phone: 3.54 },
   'BR-07': { at: 'under', ink: 3.28, phone: 3.37 },
@@ -96,12 +102,11 @@ export const KNOWN_CONFLICTS: Record<'laptop' | 'desktop' | 'mobile', Record<str
   // The small tag on phones hangs over the top right corner of the photo
   // (Valentin, 2026-12-21: "auch leicht über der rechten oberen Ecke des
   // Fotos"); where the loaf reaches into that corner, the tag's corner lies
-  // on the edge of the bread's box.
+  // on the edge of the bread's box (a few px of the crust or the corner of
+  // the box beside the round loaf).
   mobile: {
     'br-01-weizenbrot mild': ['laib'],
     'br-02-vollkornbrot standard': ['laib'],
     'br-03-roggenmischbrot mild': ['laib'],
-    'br-05-sauerteig-toast dinkelvollkorn': ['laib'],
-    'br-05-sauerteig-toast standard': ['laib'],
   },
 };

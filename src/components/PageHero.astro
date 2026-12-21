@@ -35,8 +35,9 @@
  * entweder neben oder über dem Titel, oder drunter, auch leicht über der
  * rechten oberen Ecke des Fotos"): the same tag, small (ObjectTag), at the
  * top. Beside the title where it stands on one line and leaves room for the
- * tag (`tagSpot.phone`, the title's width in the phone type), the nail at the
- * height of its caps; else under the text block at its right end, so it
+ * tag (`tagSpot.phone`, the title's width in the phone type), or beside its
+ * last line where it always breaks at its hyphen (`tagSpot.phoneLast`), the
+ * nail at the height of its caps; else under the text block at its right end, so it
  * hangs over the top right corner of the photo (the starter page: over the
  * free space above the jar). Pure CSS, like the spots above: one length that
  * is 0px or very large picks between the two places.
@@ -71,6 +72,7 @@ const tagStyle = hasTag
       tagSpot.last !== undefined && `--tag-last: ${tagSpot.last}`,
       tagSpot.whole !== undefined && `--tag-whole: ${tagSpot.whole}`,
       `--tag-phone-whole: ${tagSpot.phone ?? 99}`,
+      `--tag-phone-last: ${tagSpot.phoneLast ?? tagSpot.phone ?? 99}`,
     ]
       .filter(Boolean)
       .join('; ')
@@ -291,14 +293,22 @@ const tagStyle = hasTag
       --tag-phone-title: 8px;
       /* Under the text: the nail in the subtitle's 10px bottom margin. */
       --tag-phone-under: 8px;
-      /* Room beside the one-line title: card, 12px gap, 8px for the tilt. */
+      /* 0px while the title stands on one line, very large when it wraps. */
+      --tag-phone-wrap: max(0px, (var(--tag-phone-whole) * var(--hero-title-size) - 100cqw) * 1000);
+      /* The line the tag hangs beside: the whole title, or, when it wraps at
+       * a fixed hyphen (`phoneLast`), its last line, one line lower. */
+      --tag-phone-line: calc(
+        var(--tag-phone-whole) * var(--hero-title-size) -
+          min(
+            (var(--tag-phone-whole) - var(--tag-phone-last)) * var(--hero-title-size),
+            var(--tag-phone-wrap)
+          )
+      );
+      --tag-phone-drop: min(0.9 * var(--hero-title-size), var(--tag-phone-wrap));
+      /* Room beside that line: card, 12px gap, 8px for the tilt. */
       --tag-phone-beside: max(
         0px,
-        (
-            100cqw - var(--tag-phone-whole) * var(--hero-title-size) - var(--object-tag-width) -
-              20px
-          ) *
-          1000
+        (100cqw - var(--tag-phone-line) - var(--object-tag-width) - 20px) * 1000
       );
       position: absolute;
       z-index: 2;
@@ -310,18 +320,17 @@ const tagStyle = hasTag
       top: calc(
         100% - var(--tag-phone-under) -
           min(
-            max(0px, 100% - var(--tag-phone-under) - var(--tag-phone-title)),
+            max(
+              0px,
+              100% - var(--tag-phone-under) - var(--tag-phone-title) - var(--tag-phone-drop)
+            ),
             var(--tag-phone-beside)
           )
       );
       left: calc(
         100% - var(--object-tag-width) - 12px -
           min(
-            max(
-              0px,
-              100% - var(--object-tag-width) - 12px - var(--tag-phone-whole) *
-                var(--hero-title-size) - 12px
-            ),
+            max(0px, 100% - var(--object-tag-width) - 24px - var(--tag-phone-line)),
             var(--tag-phone-beside)
           )
       );

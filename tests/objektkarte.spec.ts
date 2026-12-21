@@ -226,6 +226,12 @@ test.describe('Objektkarte on the recipe pages', () => {
                 (0.9 * parseFloat(getComputedStyle(title).fontSize)),
             ),
             titleRight: Math.max(...lines.map((line) => line.right)),
+            lastLineTop: Math.max(...lines.map((line) => line.top)),
+            lastLineRight: Math.max(
+              ...lines
+                .filter((line) => line.top >= Math.max(...lines.map((other) => other.top)) - 2)
+                .map((line) => line.right),
+            ),
             titleTop: Math.min(...lines.map((line) => line.top)),
             titleBottom: Math.max(...lines.map((line) => line.bottom)),
             textBottom: text.bottom,
@@ -235,10 +241,16 @@ test.describe('Objektkarte on the recipe pages', () => {
           };
         });
         if (geometry.nail.y < geometry.titleBottom) {
-          // Beside the title: a one-line title, the tag right of its ink.
-          expect(geometry.rows, `${where}: beside a one-line title`).toBe(1);
-          expect(box.x - geometry.titleRight, where).toBeGreaterThanOrEqual(8);
-          expect(geometry.nail.y, where).toBeGreaterThanOrEqual(geometry.titleTop);
+          // Beside the title: a one-line title, or (BR-05, whose name always
+          // breaks at its own hyphen) beside the last line, right of its ink.
+          if (geometry.rows === 1) {
+            expect(box.x - geometry.titleRight, where).toBeGreaterThanOrEqual(8);
+            expect(geometry.nail.y, where).toBeGreaterThanOrEqual(geometry.titleTop);
+          } else {
+            expect(path, `${where}: beside the last line only for BR-05`).toContain('br-05');
+            expect(box.x - geometry.lastLineRight, where).toBeGreaterThanOrEqual(8);
+            expect(geometry.nail.y, where).toBeGreaterThanOrEqual(geometry.lastLineTop);
+          }
         } else {
           // Under the text block at its right end: over the photo's top right corner.
           expect(geometry.nail.y, where).toBeGreaterThanOrEqual(geometry.textBottom - 12);
