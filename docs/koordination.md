@@ -22,7 +22,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | Agent | Task | Files |
 |---|---|---|
 | UE Echtheit übernehmen (Opus) | E1, E2, E3b, E5a, E6a, E7a, E9a, E9d, E10 on the real site | drawings, ObjectTag look, concrete, margin notes, parts list, SPEC, baselines after I1 |
-| LG Livegang (Opus) | doc only | docs/livegang.md |
+| L3 Laib (Fable) | uneven line under the ear, variants V-A and V-B on /aesthetik/laib/ | loaf files, src/aesthetik/laib/*, aesthetics route, docs/laib-plan.md |
 | I1 Integration (Opus) | date mask, baselines, full gates | tests/regression.spec.ts and snapshots, tests/aesthetik-normal-build.json |
 
 ## Anfragen

@@ -1623,9 +1623,9 @@ Planned order (2–3 agents; read-only first, editing tasks one after another, t
 Night queue (2–3 agents; editing tasks one after another; Fable first for go-live work):
 - [ ] UE Echtheit takeover (Opus): E1, E2, E3b (without the ring around the hole, both shown), E5a in all drawings, E6a, E7a, E9a, E9d, E10. Not: E4 (goes to round 2 as a weakened version), E7b, E7c, E8, E9b, E9c.
 - [x] BP Bäcker-Prüfung (Fable): a9cd5cf, docs/baecker-pruefung.md. 31 findings (1 falsch: "Roggenmischbrot" with 20 % rye is a Weizenmischbrot by the Leitsätze; 21 missverständlich; 9 Geschmackssache). Top: kitchen temperature missing; day plan without the evening feeding; soakers and Kochstück too long warm; toast and ciabatta times tight; protein as strength only holds for light wheat. Questions for Valentin in the doc.
-- [ ] LG Livegang + Rechtliches + Repo (Opus, docs only) = night 5, 9, 10. Running since ~00:40.
+- [x] LG (Opus): ed16147, docs/livegang.md. Must-do: visible "TODO(valentin): maße" on Focaccia and Ciabatta heads (for GD/TS to fix technically: no TODO text visible); privacy page lacks the mail address and several mandatory points; 12 "entwurf" marks and many "foto folgt"; repo public with history or a fresh branch; uni email in all commits; .npmrc with a local cache path breaks npm ci on Linux; an Impressum page recommended (MStV §18); Pages source "GitHub Actions", main fast-forward. No secrets, the raw notes were never committed, no EXIF/GPS. Questions for Valentin in the doc.
 - [ ] S3 Starter and flour follow-ups (Opus, after UE): "sauerteigkultur weizen", culture field centred under the photo, the 4 instruction steps spread side by side, flour sieve middle size from ~1200 px.
-- [ ] L3 Laib variants (Fable): 2 more variants of drawing and animation (natural, irregular, slightly curved score, micro cracks); line under the ear more uneven.
+- [ ] L3 Laib variants (Fable, running): 2 more variants of drawing and animation (natural, irregular, slightly curved score, micro cracks); line under the ear more uneven.
 - [ ] FAQ (night 3): FQ1 Opus content, structure, tags; FQ2 Fable display.
 - [ ] ZK Zukunft (Opus, doc) = night 6.
 - [ ] E2R second authenticity round (Fable, test page): new directions plus the weakened E4, flour dust in the background, internet textures (licence-checked).
@@ -1634,4 +1634,4 @@ Night queue (2–3 agents; editing tasks one after another; Fable first for go-l
 - [ ] TX Text-Dokument (Opus collects, Fable proposals) = night 4, last.
 - [ ] I2 final integration with the full suite.
 - Agent cap (Valentin, 2026-12-22): up to 4 from 02:00 to 04:00, otherwise 2–3.
-- Running: I1 (integration), UE (Opus), LG (Opus).
+- Running: I1 (integration), UE (Opus), L3 (Fable).
