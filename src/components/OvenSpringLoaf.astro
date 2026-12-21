@@ -162,6 +162,10 @@ const role = decorative
         }
 
         function bake() {
+          // Paint the scored dough at once, so `baking` never shows the
+          // previous loaf until the first animation frame.
+          progress = 0;
+          painter?.paint(progress);
           root.dataset.loafState = 'baking';
           const start = performance.now();
           const tick = (now: number) => {
