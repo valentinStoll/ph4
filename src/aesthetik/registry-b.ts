@@ -91,6 +91,27 @@ export const STYLES_B: StyleProposal[] = [
     ],
   },
   {
+    number: 2308,
+    title: 'Schublade: Menü und Stückliste am Handy',
+    summary:
+      'Menü und Stückliste fahren flach und gerade aus und schlagen hart an, statt weich auszulaufen.',
+    area: 'B',
+    tryPath: '/rezepte/br-01-weizenbrot/',
+    versions: [
+      {
+        id: 'a',
+        label: 'gerade: Blatt und Menü in 0,2 s linear, die Abdunklung schaltet in einem Schritt',
+        built: true,
+      },
+      {
+        id: 'b',
+        label:
+          'Schublade: der schwarze Balken fährt als Front mit, die Liste des Menüs fährt gerade heraus, die Zeilen setzen nacheinander auf',
+        built: false,
+      },
+    ],
+  },
+  {
     number: 2401,
     title: 'Protokoll-Schrift',
     summary:

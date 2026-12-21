@@ -1,0 +1,187 @@
+---
+/**
+ * Proposal 23-8, drawer (`?stil=2308a|b`, builder 27): the menu and the parts
+ * sheet of the phone travel flat and straight and stop hard.
+ * a: the same build. The sheet opens and closes in 0.2s, linear; the dimming
+ *    switches in one step (on with the start of opening, off with the end of
+ *    closing). The menu changes its size in 0.2s, linear.
+ * b: the sheet as a, and its black bar is the front of the drawer: the sheet
+ *    starts with its bar on the fixed bar, so the bar travels with the upper
+ *    edge. Menu: the frame jumps to its width, the list slides straight out
+ *    from under the bar, its rows set down from top to bottom, 40ms each. On
+ *    closing the rows are gone at once and the list slides back.
+ * CSS only, on the classes and states the scripts set today
+ * (src/lib/morphNav.ts waits for the `height` transition of the frame,
+ * src/lib/partsSheet.ts for the `transform` transition of the dialog; both
+ * still end). With reduced motion nothing here applies: open and shut
+ * without travel, as today.
+ */
+---
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    /* ---------- a and b: the parts sheet ---------- */
+    html[data-stil-2308]:root .parts-sheet[open],
+    html[data-stil-2308]:root .parts-sheet[data-state='closing'] {
+      transition: transform 0.2s linear;
+    }
+
+    /* The dimming is on from the first frame of opening … */
+    html[data-stil-2308]:root .parts-sheet::backdrop {
+      transition: opacity 0.2s step-start;
+    }
+
+    /* … and off with the last frame of closing. */
+    html[data-stil-2308]:root .parts-sheet[data-state='closing']::backdrop {
+      transition: opacity 0.2s step-end;
+    }
+
+    /* ---------- a: the menu ---------- */
+    html[data-stil-2308='a']:root .morph-nav__frame--morphing {
+      transition:
+        width 0.2s linear,
+        height 0.2s linear;
+    }
+
+    /* ---------- b: the black bar is the front of the drawer ---------- */
+    html[data-stil-2308='b']:root .parts-sheet[open]:not([data-state='open']) {
+      transform: translateY(
+        calc(100% - var(--parts-bar-height) - var(--rule) - env(safe-area-inset-bottom))
+      );
+    }
+
+    /* ---------- b: the menu ---------- */
+    /* The frame jumps to its width; only the height travels (the list below the bar). */
+    html[data-stil-2308='b']:root .morph-nav__frame--morphing {
+      transition: height 0.2s linear;
+    }
+
+    /* Closing: the width goes back when the list is in. */
+    html[data-stil-2308='b']:root .morph-nav__frame--closing.morph-nav__frame--morphing {
+      transition:
+        height 0.2s linear,
+        width 0s linear 0.2s;
+    }
+
+    /* The list comes out from under the bar, never over it. */
+    html[data-stil-2308='b']:root .morph-nav__frame--morphing .morph-nav__bar {
+      position: relative;
+      z-index: 1;
+      background-color: var(--paper);
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__frame--opening .morph-nav__panel {
+      animation: ae-drawer-list-out 0.2s linear both;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__frame--closing .morph-nav__panel {
+      animation: ae-drawer-list-in 0.2s linear both;
+    }
+
+    /* The rows set down one after the other, each in one step. */
+    html[data-stil-2308='b']:root .morph-nav__list > li {
+      --ae-row: 0;
+      animation: ae-drawer-row 40ms step-end both;
+      animation-delay: calc(var(--ae-row) * 40ms);
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__frame--closing .morph-nav__list > li {
+      animation: none;
+      visibility: hidden;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(2) {
+      --ae-row: 1;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(3) {
+      --ae-row: 2;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(4) {
+      --ae-row: 3;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(5) {
+      --ae-row: 4;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(6) {
+      --ae-row: 5;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(7) {
+      --ae-row: 6;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(8) {
+      --ae-row: 7;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(9) {
+      --ae-row: 8;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(10) {
+      --ae-row: 9;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(11) {
+      --ae-row: 10;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(12) {
+      --ae-row: 11;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(13) {
+      --ae-row: 12;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(14) {
+      --ae-row: 13;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(15) {
+      --ae-row: 14;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(16) {
+      --ae-row: 15;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(17) {
+      --ae-row: 16;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(18) {
+      --ae-row: 17;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(19) {
+      --ae-row: 18;
+    }
+
+    html[data-stil-2308='b']:root .morph-nav__list > li:nth-child(20) {
+      --ae-row: 19;
+    }
+
+    @keyframes ae-drawer-list-out {
+      from {
+        transform: translateY(-100%);
+      }
+    }
+
+    @keyframes ae-drawer-list-in {
+      to {
+        transform: translateY(-100%);
+      }
+    }
+
+    @keyframes ae-drawer-row {
+      from {
+        visibility: hidden;
+      }
+    }
+  }
+</style>
