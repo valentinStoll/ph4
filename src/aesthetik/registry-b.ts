@@ -43,7 +43,7 @@ export const STYLES_B: StyleProposal[] = [
       {
         id: 'c',
         label: 'Klappe: harter Wechsel, 0,2 s Beton mit Kennung und Name der Zielseite',
-        built: false,
+        built: true,
       },
     ],
   },
