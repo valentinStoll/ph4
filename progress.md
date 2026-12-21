@@ -1575,4 +1575,4 @@ Planned order (2–3 agents; read-only first, editing tasks one after another, t
 > 5. Tüte ohne Namensfeld passt.
 > 6. Die neuen Wörter passen.
 
-- [ ] M5 (Opus) builds V3 Sieb: head graphic with a narrow version for 1024–1280 px, hidden on phones; 56 px bags on a shelf line in 01; black chapter-marker fields. Shots .shots/mehl-5/.
+- [x] M5 (Opus) V3 Sieb: 0ea6849, 4886669, 652183c, 9423912. SieveDiagram (wide from 1340 px, narrow 276 px for 1024–1339), hidden on phones; SmallFlourBag 56 px on a shelf line; chapter markers as ink fields (focus corners in paper colour). Phone row: name, then protein below without leader (as the mockup; replaces M4's leader unit). Dead MS3 code removed. Open: round10:152 expects no SVG in #speisekarte (M4's note arrow), test fix pending. Question for Valentin: a middle size from ~1200 px. Shots .shots/mehl-5/.
