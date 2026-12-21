@@ -144,23 +144,188 @@ test.describe('flour page', () => {
     expect(Math.abs(name!.y - protein!.y)).toBeLessThan(6);
   });
 
-  test('round 2: the drawing slots are there and show nothing yet', async ({ page }) => {
+  test('drawings: every flour of 01 carries the bag of the finder it belongs to', async ({
+    page,
+  }) => {
     await page.goto(PAGE);
-    await expect(page.locator('[data-drawing-slot="grain-section"]')).toHaveCount(1);
-    await expect(page.locator('[data-drawing-slot="flour-bag"]')).toHaveCount(10);
-    await expect(page.locator('[data-drawing-slot="mix-bag"]')).toHaveCount(12);
-    const visible = await page
-      .locator('[data-drawing-slot]')
-      .evaluateAll(
-        (slots) =>
-          slots.filter((slot) => slot.childElementCount > 0 || slot.textContent!.trim() !== '')
-            .length,
-      );
-    expect(visible).toBe(0);
-    for (const slot of await page.locator('[data-drawing-slot]').all()) {
-      await expect(slot).toHaveAttribute('aria-hidden', 'true');
+    const slots = page.locator('[data-drawing-slot="flour-bag"]');
+    await expect(slots).toHaveCount(10);
+    const bags = await slots.evaluateAll((elements) =>
+      elements.map((slot) => ({
+        flour: slot.getAttribute('data-flour'),
+        hidden: slot.getAttribute('aria-hidden'),
+        symbols: [...slot.querySelectorAll('svg[data-bag-symbol]')].map((symbol) => ({
+          bag: symbol.getAttribute('data-bag-symbol'),
+          hidden: symbol.getAttribute('aria-hidden'),
+          width: symbol.getBoundingClientRect().width,
+          height: symbol.getBoundingClientRect().height,
+        })),
+      })),
+    );
+    // T55, T65 and 550 S-Fit are one bag in the finder.
+    const BAG_OF: Record<string, string> = {
+      'Molen de Windotter T55': 'hell',
+      'Molen de Windotter T65': 'hell',
+      'Heimatsmühle 550 S-Fit': 'hell',
+      'Heimatsmühle 1050': '1050',
+      'Heimatsmühle Weizenvollkorn': 'weizenvollkorn',
+      'Heimatsmühle Dinkelvollkorn': 'dinkelvollkorn',
+      'Luna e Terra Weizenmehl': 'hell',
+      'Luna e Terra Weizenvollkorn': 'weizenvollkorn',
+      'Luna e Terra Dinkelvollkorn': 'dinkelvollkorn',
+      'Luna e Terra Roggenvollkorn': 'roggenvollkorn',
+    };
+    expect(bags.map((bag) => bag.flour)).toEqual(Object.keys(BAG_OF));
+    for (const bag of bags) {
+      expect(bag.hidden, bag.flour!).toBe('true');
+      expect(bag.symbols, bag.flour!).toHaveLength(1);
+      expect(bag.symbols[0].bag, bag.flour!).toBe(BAG_OF[bag.flour!]);
+      // Drawn at 1px per unit, never scaled: sharp lines.
+      expect(bag.symbols[0].width).toBe(14);
+      expect(bag.symbols[0].height).toBe(19);
     }
-    await expect(page.locator('[data-drawing-slot="flour-bag"]').first()).toBeHidden();
+    // Every bag of 01 is a bag of the finder.
+    const finderBags = await page
+      .locator('[data-flour-finder] [data-bag]')
+      .evaluateAll((inputs) => inputs.map((input) => (input as HTMLInputElement).value));
+    for (const bag of bags) expect(finderBags).toContain(bag.symbols[0].bag);
+  });
+
+  test('drawings: the bag stands on the line of its flour and nothing overlaps', async ({
+    page,
+  }) => {
+    await page.goto(PAGE);
+    const rows = await page.locator('[data-flour-row]').evaluateAll((elements) =>
+      elements.map((row) => {
+        const box = (selector: string) => row.querySelector(selector)!.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(row.querySelector('[data-flour-name]')!);
+        const text = range.getBoundingClientRect();
+        const line = box('.menu-card__line');
+        const card = row.closest('.menu-card')!.getBoundingClientRect();
+        return {
+          bag: box('[data-bag-symbol]').toJSON(),
+          text: { left: text.left, right: text.right, top: text.top, bottom: text.bottom },
+          protein: box('[data-flour-protein]').toJSON(),
+          line: { left: line.left, right: line.right, height: line.height },
+          cardLeft: card.left,
+        };
+      }),
+    );
+    expect(rows).toHaveLength(10);
+    for (const row of rows) {
+      // Bag, name, protein from left to right, none on another. On the
+      // phone the bag hangs left of the line, inside the card.
+      expect(row.bag.left).toBeGreaterThanOrEqual(row.cardLeft + 4);
+      expect(row.text.left).toBeGreaterThanOrEqual(row.bag.right + 4);
+      expect(row.protein.left).toBeGreaterThanOrEqual(row.text.right + 8);
+      expect(row.protein.right).toBeLessThanOrEqual(row.line.right + 0.5);
+      // The bag is centred on the name and does not make the line taller.
+      const bagMiddle = (row.bag.top + row.bag.bottom) / 2;
+      const textMiddle = (row.text.top + row.text.bottom) / 2;
+      expect(Math.abs(bagMiddle - textMiddle)).toBeLessThan(3);
+      expect(row.line.height).toBeLessThan(19);
+    }
+  });
+
+  test('drawings: the blends of 02 stay without a bag symbol', async ({ page }) => {
+    await page.goto(PAGE);
+    const slots = page.locator('[data-drawing-slot="mix-bag"]');
+    await expect(slots).toHaveCount(12);
+    expect(
+      await slots.evaluateAll((all) => all.filter((slot) => slot.hasChildNodes()).length),
+    ).toBe(0);
+    await expect(slots.first()).toBeHidden();
+  });
+
+  test('drawings: the grain cross-section stands in the head on wide screens only', async ({
+    page,
+  }, testInfo) => {
+    await page.goto(PAGE);
+    const figure = page.locator('[data-drawing-slot="grain-section"] [data-grain-section]');
+    await expect(figure).toHaveCount(1);
+    // It carries meaning: one picture with a text for screen readers, a draft.
+    await expect(figure).toHaveAttribute('role', 'img');
+    await expect(figure).toHaveAttribute('aria-label', /Weizenkorn im Längsschnitt/);
+    await expect(figure.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('[data-drawing-slot="grain-section"]')).not.toHaveAttribute(
+      'aria-hidden',
+      /.*/,
+    );
+    await expect(figure.locator('.draft-tag')).toHaveText('entwurf');
+    // The three wheat bags of the finder, by their names there.
+    await expect(figure.locator('[data-grain-flour]')).toHaveText([
+      'T55/T65/550 S-Fit',
+      '1050',
+      'Weizenvollkorn',
+    ]);
+    await expect(figure.locator('[data-grain-part]')).toHaveText([
+      'mehlkörper',
+      'schale',
+      'keimling',
+    ]);
+    if (isMobile(testInfo.project.name)) {
+      await expect(figure).toBeHidden();
+      return;
+    }
+    await expect(figure).toBeVisible();
+    for (const width of [1024, 1280, 1512]) {
+      await page.setViewportSize({ width, height: 900 });
+      // The layout of the new width is there after the next frames.
+      await page.waitForFunction((expected) => window.innerWidth === expected, width);
+      await page.evaluate(
+        () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+      );
+      const layout = await page.evaluate(() => {
+        const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+        const svg = box('[data-grain-section] svg');
+        const overlaps = (other: DOMRect) =>
+          other.left < svg.right &&
+          other.right > svg.left &&
+          other.top < svg.bottom &&
+          other.bottom > svg.top;
+        const textOf = (selector: string) => {
+          const range = document.createRange();
+          range.selectNodeContents(document.querySelector(selector)!);
+          return range.getBoundingClientRect();
+        };
+        const lastLink = [...document.querySelectorAll('[data-chapter-link]')].at(-1)!;
+        return {
+          svg: svg.toJSON(),
+          hero: box('.page-hero__text').toJSON(),
+          onTitle: overlaps(textOf('h1')),
+          onIntro: overlaps(textOf('.flour-page__intro')),
+          onIndex: overlaps(lastLink.getBoundingClientRect()),
+          scrollWidth: document.documentElement.scrollWidth,
+        };
+      });
+      // A fixed size, inside the head, on none of its words.
+      expect(layout.svg.width, `${width}`).toBe(284);
+      expect(layout.svg.top, `${width}`).toBeGreaterThanOrEqual(layout.hero.top - 0.5);
+      expect(layout.svg.bottom, `${width}`).toBeLessThanOrEqual(layout.hero.bottom + 0.5);
+      expect(layout.svg.right, `${width}`).toBeLessThanOrEqual(layout.hero.right + 0.5);
+      expect(layout.onTitle, `${width}`).toBe(false);
+      expect(layout.onIntro, `${width}`).toBe(false);
+      expect(layout.onIndex, `${width}`).toBe(false);
+      expect(layout.scrollWidth, `${width}`).toBe(width);
+    }
+  });
+
+  test('drawings: nothing is wider than the page', async ({ page }) => {
+    await page.goto(PAGE);
+    const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    expect(scrollWidth).toBe(clientWidth);
+    const outside = await page.locator('[data-bag-symbol]:visible').evaluateAll(
+      (symbols) =>
+        symbols.filter((symbol) => {
+          const box = symbol.getBoundingClientRect();
+          return box.left < 0 || box.right > document.documentElement.clientWidth;
+        }).length,
+    );
+    expect(outside).toBe(0);
   });
 
   test('an anchor scrolls its chapter into view below the menu pill', async ({ page }) => {
