@@ -1,0 +1,29 @@
+/*
+ * Type rules that reach across components (aesthetics round, taken over
+ * 2026-12-21). Each rule is one decision for many places, so it stands here
+ * once instead of a line in every component. `html:root` lifts a rule over
+ * the scoped component styles (as in row-opens.css).
+ */
+
+/* ---------- Tabular figures (2404a) ---------- */
+/*
+ * Figures that stand one above the other are equally wide: tables and
+ * columns only, so running text keeps its figures and no line breaks
+ * differently. Martian Mono is tabular by itself; Big Shoulders has no
+ * tabular figures and is left alone. The PDF is not touched.
+ */
+:is(
+  .parts-list__table,
+  .parts-list__foot,
+  .menu-card__line,
+  .bakers-fields,
+  .title-block,
+  .work-plan th,
+  .work-plan__number,
+  .work-plan__duration,
+  .starter-jar__stages,
+  .schedule,
+  .recipe-row__meta
+) {
+  font-variant-numeric: tabular-nums;
+}
