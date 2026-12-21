@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| 28 Prüfer (Opus) | check every variant, at most 2 fixes, videos 1512/390, gallery, docs/aesthetik/ergebnis.md, fix in tests/aesthetik-2311.spec.ts | any variant file for its fixes, tests/aesthetik-2311.spec.ts, src/aesthetik/gallery/, docs/aesthetik/ergebnis.md, docs/aesthetik/28-pruefung.md, .shots/aesthetik/28-check/ |
 
 ## Anfragen
 
@@ -31,6 +30,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| 28 Prüfer | check, 4 fixes, videos, gallery, ergebnis.md | b2e0afa, 4225f1c, 2efe184, 30f6e49, 67505c3, 781635f, 6976694, 3d69e02 |
 | 32 Gesamtrichtungen II | six more whole-page directions | fbd0816 |
 | 31 Echtheit | analysis: why the site looks computer-made | 1cad1cb |
 | 27b Umsetzer B Rest | last 6 versions of area B | 5ed9a69 … 4092435 |

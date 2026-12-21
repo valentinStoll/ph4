@@ -46,7 +46,8 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
       > - danach Prüfer 28 mit Opus auf allen 66 Fassungen, inklusive Ein-Zeilen-Fix im Test, Videos und Galerie, und ergebnis.md.
       > Bei Abbruch sauber anhalten und Stand in progress.md festhalten.
     - [x] 27b Umsetzer B Rest (Opus): 2407a 5ed9a69, 2406a ecdf153, 2406b 5fb10c3, 2408a 12f292b, 2409a 9f94b21, 2409b 4092435. All 66 versions and 3 themes built. Normal build byte-identical, check/prettier clean.
-    - [ ] 28 Prüfer (Opus): running
+    - [x] 28 Prüfer (Opus): 62 ok, 4 fixed (2209a 4225f1c, 2308b 2efe184, 2402c 67505c3, 2406b 30f6e49), 0 nicht gelungen; test fix b2e0afa; gallery 781635f; docs 6976694 (28-pruefung.md), 3d69e02 (ergebnis.md). Gates: build 150 PDFs, normal build 703/703 byte-identical, 620/620 pixel-identical without switches, check 0/0/0, prettier clean, test:content green, full suite 5547 passed 0 failed. 140 videos in .shots/aesthetik/28-check/videos/.
+  - ROUND DONE (2026-12-21): waiting for Valentin's choice. Open for his go: 33 Echtheit on /aesthetik/echtheit/ (Fable). Sketch sources of 30 and 32 live only in $TMPDIR/ae-30/scratch30 and $TMPDIR/ae-32; kept until Valentin decides on directions.
   - New order from Valentin (verbatim, 2026-12-21), drafts only, nothing on the site changes:
     > 1. WEITERE GESAMTRICHTUNGEN (wie Agent 30, als Skizzen)
     > - Die Gesamtrichtungen sind viel eher, was ich will, als die Einzelfassungen. Mach mir weitere, durchgespielt an Startseite, Rezeptseite und Mehl-Teil, bei 1512 und 390.
