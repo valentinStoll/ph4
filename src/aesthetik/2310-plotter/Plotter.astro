@@ -1,0 +1,253 @@
+---
+/**
+ * Proposal 23-10, at the plotter (`?stil=2310a`, builder 27).
+ * a: the blue dimension line draws itself once, at its first appearance,
+ *    from the middle to both stops (0.5s, linear); the stops set down when
+ *    the line reaches them, the number stands 0.1s later in one step.
+ *    In the schedule the order stays, but the texts take 1.4s at most
+ *    together, and the pencil notes come word by word instead of letter by
+ *    letter. The plan still draws itself again at every change of plan.
+ * From outside: no line in DimensionLine.astro or src/lib/scheduleDraws.ts.
+ * The schedule script builds its animations as today; this script retimes
+ * them right after (same animations, so the script's own end still comes).
+ * The hidden start state of the dimension line hangs on an attribute this
+ * script sets. Reduced motion: line and plan stand, as today.
+ * Carrier: <style>, <script>.
+ */
+---
+
+<style is:global>
+  html[data-stil-2310] [data-ae-dimension='wait'] {
+    clip-path: inset(-12px 50% -40px 50%);
+  }
+
+  html[data-stil-2310] [data-ae-dimension='wait'] .dimension-line__label,
+  html[data-stil-2310] [data-ae-dimension='draw'] .dimension-line__label {
+    visibility: hidden;
+  }
+</style>
+
+<script>
+  import { REDUCED_MOTION_QUERY } from '../../lib/pageInit';
+  import { PEN_MS } from '../../lib/scheduleDraws';
+
+  const LINE_MS = 500;
+  const NUMBER_AFTER_MS = 100;
+  /** All texts of the schedule together, after the pen. */
+  const TEXTS_MS = 1400;
+
+  const root = document.documentElement;
+  const on = () => root.hasAttribute('data-stil-2310');
+  const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
+  let observers: { disconnect(): void }[] = [];
+  let timers: number[] = [];
+
+  const later = (ms: number) =>
+    new Promise<void>((resolve) => {
+      timers.push(window.setTimeout(resolve, ms));
+    });
+
+  // ---------- the dimension line ----------
+  async function drawLine(line: HTMLElement) {
+    // A page change holds the new page (class of src/lib/pageWipe.ts): the line waits.
+    while (root.classList.contains('wipe-hold')) await later(50);
+    if (line.dataset.aeDimension !== 'wait') return;
+    const drawing = line.animate(
+      { clipPath: ['inset(-12px 50% -40px 50%)', 'inset(-12px 0 -40px 0)'] },
+      { duration: LINE_MS, easing: 'linear' },
+    );
+    line.dataset.aeDimension = 'draw';
+    await drawing.finished;
+    await later(NUMBER_AFTER_MS);
+    if (line.dataset.aeDimension === 'draw') line.dataset.aeDimension = 'done';
+  }
+
+  // ---------- the schedule ----------
+  /** Room around a note for the overhang of the handwriting (as in src/lib/scheduleDraws.ts). */
+  const NOTE_PAD = 8;
+
+  interface WrittenCharacter {
+    space: boolean;
+    right: number;
+    top: number;
+    bottom: number;
+  }
+
+  /** Every character of a note that has a box, in the note's own coordinates (measured on an unturned copy). */
+  function measureCharacters(note: HTMLElement): WrittenCharacter[] {
+    const copy = note.cloneNode(true) as HTMLElement;
+    copy.style.transform = 'none';
+    copy.style.visibility = 'hidden';
+    note.after(copy);
+    const origin = copy.getBoundingClientRect();
+    const range = document.createRange();
+    const characters: WrittenCharacter[] = [];
+    const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = node.textContent ?? '';
+      for (let index = 0; index < text.length; index += 1) {
+        range.setStart(node, index);
+        range.setEnd(node, index + 1);
+        const rect = range.getClientRects()[0];
+        if (!rect || rect.width === 0) continue;
+        characters.push({
+          space: /\s/.test(text[index]),
+          right: rect.right - origin.left,
+          top: rect.top - origin.top,
+          bottom: rect.bottom - origin.top,
+        });
+      }
+    }
+    copy.remove();
+    return characters;
+  }
+
+  /**
+   * A note is written word by word: the same growing shape as today (the
+   * lines above in full, the own line up to the pen), but the pen jumps to
+   * the end of a word when the word begins.
+   */
+  function writeByWord(animation: Animation, note: HTMLElement) {
+    const characters = measureCharacters(note);
+    if (characters.length === 0) return;
+    const width = note.offsetWidth;
+    const height = note.offsetHeight;
+    const left = -NOTE_PAD;
+    const right = width + NOTE_PAD;
+    const lines: { top: number; bottom: number }[] = [];
+    const lineOf = characters.map((character) => {
+      const line = lines[lines.length - 1];
+      if (!line || character.top > (line.top + line.bottom) / 2) {
+        lines.push({ top: character.top, bottom: character.bottom });
+      } else {
+        line.bottom = Math.max(line.bottom, character.bottom);
+      }
+      return lines.length - 1;
+    });
+    const startOf = (index: number) =>
+      index === 0 ? -NOTE_PAD : (lines[index - 1].bottom + lines[index].top) / 2;
+    const shapeUpTo = (index: number) => {
+      const line = lineOf[index];
+      const top = startOf(line);
+      const bottom = line === lines.length - 1 ? lines[line].bottom + NOTE_PAD : startOf(line + 1);
+      const pen = characters[index].right;
+      return `polygon(${left}px ${-NOTE_PAD}px, ${right}px ${-NOTE_PAD}px, ${right}px ${top}px, ${pen}px ${top}px, ${pen}px ${bottom}px, ${left}px ${bottom}px)`;
+    };
+    const frames: Keyframe[] = [
+      { clipPath: 'polygon(0 0, 0 0, 0 0, 0 0, 0 0, 0 0)', easing: 'step-end', offset: 0 },
+    ];
+    characters.forEach((character, index) => {
+      const startsWord = !character.space && (index === 0 || characters[index - 1].space);
+      if (!startsWord) return;
+      // The word ends at its last character on the same line.
+      let end = index;
+      while (
+        end + 1 < characters.length &&
+        !characters[end + 1].space &&
+        lineOf[end + 1] === lineOf[index]
+      ) {
+        end += 1;
+      }
+      frames.push({
+        clipPath: shapeUpTo(end),
+        easing: 'step-end',
+        offset: (index + 1) / (characters.length + 1),
+      });
+    });
+    frames.push({
+      clipPath: `polygon(${left}px ${-NOTE_PAD}px, ${right}px ${-NOTE_PAD}px, ${right}px ${-NOTE_PAD}px, ${right}px ${-NOTE_PAD}px, ${right}px ${height + NOTE_PAD}px, ${left}px ${height + NOTE_PAD}px)`,
+      offset: 1,
+    });
+    (animation.effect as KeyframeEffect).setKeyframes(frames);
+  }
+
+  function retimeSchedule(bars: HTMLElement) {
+    if (!on() || reducedMotion.matches) return;
+    const figure = bars.querySelector<HTMLElement>('.schedule:not([hidden])');
+    if (!figure) return;
+    const texts = figure
+      .getAnimations({ subtree: true })
+      .map((animation) => ({ animation, timing: animation.effect?.getComputedTiming() }))
+      .filter(({ timing }) => timing && Number(timing.delay) >= PEN_MS);
+    if (texts.length === 0) return;
+    const span =
+      Math.max(...texts.map(({ timing }) => Number(timing!.delay) + Number(timing!.duration))) -
+      PEN_MS;
+    const factor = Math.min(1, TEXTS_MS / span);
+    for (const { animation, timing } of texts) {
+      const target = (animation.effect as KeyframeEffect).target as HTMLElement | null;
+      if (target?.matches('.sh__note, .sv__note')) writeByWord(animation, target);
+      animation.effect?.updateTiming({
+        delay: PEN_MS + (Number(timing!.delay) - PEN_MS) * factor,
+        duration: Number(timing!.duration) * factor,
+      });
+    }
+    bars.setAttribute('data-ae-plotter', String(Math.round(span * factor)));
+  }
+
+  function disarm() {
+    for (const observer of observers) observer.disconnect();
+    observers = [];
+    for (const timer of timers) window.clearTimeout(timer);
+    timers = [];
+    for (const line of document.querySelectorAll<HTMLElement>('[data-ae-dimension]')) {
+      line.getAnimations().forEach((animation) => animation.cancel());
+      delete line.dataset.aeDimension;
+    }
+  }
+
+  function arm() {
+    disarm();
+    if (!on() || reducedMotion.matches || !('IntersectionObserver' in window)) return;
+
+    // The parent is watched: a line clipped to nothing counts as out of view.
+    const lineObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          lineObserver.unobserve(entry.target);
+          const line = entry.target.querySelector<HTMLElement>('[data-ae-dimension="wait"]');
+          if (line) void drawLine(line);
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+    observers.push(lineObserver);
+    for (const line of document.querySelectorAll<HTMLElement>('[data-dimension-line]')) {
+      if (!line.parentElement || line.getClientRects().length === 0) continue;
+      line.dataset.aeDimension = 'wait';
+      lineObserver.observe(line.parentElement);
+    }
+
+    // The schedule script marks the bars while a plan is covered and draws itself.
+    const planObserver = new MutationObserver((records) => {
+      for (const record of records) {
+        const bars = record.target as HTMLElement;
+        if (bars.hasAttribute('data-schedule-drawing')) retimeSchedule(bars);
+        else bars.removeAttribute('data-ae-plotter');
+      }
+    });
+    planObserver.observe(document.body, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['data-schedule-drawing'],
+    });
+    observers.push(planObserver);
+    // A plan that was covered before this script came.
+    for (const bars of document.querySelectorAll<HTMLElement>('[data-schedule-drawing]')) {
+      retimeSchedule(bars);
+    }
+  }
+
+  let armed = on();
+  document.addEventListener('astro:page-load', () => {
+    armed = on();
+    arm();
+  });
+  document.addEventListener('ph4:aesthetik', () => {
+    if (on() === armed) return;
+    armed = on();
+    arm();
+  });
+  reducedMotion.addEventListener('change', arm);
+</script>

@@ -171,6 +171,22 @@ export const STYLES_B: StyleProposal[] = [
     ],
   },
   {
+    number: 2310,
+    title: 'Am Plotter: Maßlinien und Zeitplan',
+    summary:
+      'Maßlinien ziehen sich einmal von der Mitte zu ihren Anschlägen, und der Zeitplan zeichnet sich kürzer.',
+    area: 'B',
+    tryPath: '/rezepte/br-01-weizenbrot/',
+    versions: [
+      {
+        id: 'a',
+        label:
+          'Maßlinie und kürzere Texte: die Linie zieht sich von der Mitte zu den Anschlägen, die Texte im Zeitplan brauchen höchstens 1,4 s, Notizen kommen Wort für Wort',
+        built: true,
+      },
+    ],
+  },
+  {
     number: 2311,
     title: 'Fotos am Schnitt, Marken gestempelt',
     summary:
