@@ -1541,3 +1541,27 @@ Valentin (verbatim, 2026-12-21):
 - [x] K1 (Opus): 81b3798 (OG card reads public/assets/loaf-baked.webp, follows L2 automatically; favicon stays), 9f37812 (BR-05 caption "1,5–2 cm unter dem rand" → "1,5–2 cm luft zum rand", draft via TODO(valentin) in DRAFT_CAPTIONS; no visible "entwurf" because words in drawings carry no draft mark, Valentin 2026-12-20). Shots .shots/k1/. Found recipe.spec:496 mobile BR-02 Schriftfeld cut 6, handed to N1.
 - [ ] After all: one integration pass with the full suite and baseline renewal.
 - [ ] E33 Echtheits-Testseite (Fable) running: /aesthetik/echtheit/, before/after pairs E1… plus the 5 (+1) sheets from 31.
+
+## Night order (2026-12-21, verbatim; start ONLY after Valentin's "GUTE NACHT GO")
+
+> Wir wollen in den nächsten 1–2 Tagen live gehen. Agenten: wieder die normale Regel mit 2 bis 3 gleichzeitig.
+>
+> 1. Gesamt-Durchsicht (Fable, direkt ändern): Alle Seiten nochmal von der Darstellung prüfen: ob noch irgendwas zu nah an was anderem ist, irgendwas falsch beschrieben ist, irgendwas noch nicht klar ist, irgendwas fehlt usw. Beispiel: Die Pfeile der Handnotizen sehen teilweise noch nicht gut aus, Pfeilspitze und der lange Pfeilstrich überlappen sich. Da die Pfeile überarbeiten. Genau solche Kleinigkeiten meine ich.
+> 2. Bäcker-Prüfung (Fable, nur vorschlagen und bewerten): Ein Bäckerprofi schaut sich alles an, ob das passt, was ich als Hobbybäcker empfehle, oder ob es irgendwo Nachbesserungsbedarf gibt. Er soll bewerten, ob etwas für mich und meine Seite relevant ist. Kleine Abweichungen vom Lehrbuch sind in Ordnung.
+> 3. FAQ überarbeiten (direkt ändern; Gestaltung mit Fable, Rest mit Opus): Prüfen, welche Fragen drin bleiben und welche nicht so relevant sind, wie wir die Fragen besser strukturieren können. Die Tags mit Abkürzung überarbeiten und vereinheitlichen, schauen ob wir noch andere brauchen und wie wir die Tags sortieren bzw. darstellen. Außerdem überlegen, ob die FAQ so unten auf der Startseite bleibt oder ganz anders dargestellt wird. Die Texte gehe ich danach eh nochmal selbst durch.
+> 4. Text-Dokument (Opus, nur die Textvorschläge mit Fable, falls das geht): Alle Texte der Seite sammeln und ein Dokument schreiben, in dem ich pro Text den aktuellen Text sehe, 1–2 Vorformulierungen von dir (nur dort, wo du Bedarf siehst) und selbst meine Änderungen eintragen kann. Das soll mir morgen das Durchschauen aller Texte deutlich erleichtern.
+> 5. Livegang (Opus): Prüfen, was alles noch gemacht werden muss, bevor die Seite live geht.
+> 6. Zukunft (Opus): Überlegen, wie wir die Seite darauf vorbereiten, dass man in Zukunft ganz leicht neue Mehle, neue Rezepte usw. einfügen kann, ohne viel neu generieren oder viele Schleifen mit dir drehen zu müssen. Ziel: Ein Rezept mit ein paar Bildern soll innerhalb von 1–2 h auf der Seite sein.
+> 7. Technischer Check (Opus): Ladezeit, Bildgrößen, Barrierefreiheit (Kontrast, Tastatur, Screenreader), kaputte Links, Favicon und Vorschaubilder aller Seiten.
+> 8. Safari (Opus): Seite in Safari am Mac und iPhone prüfen, vor allem Animationen und Schriften.
+> 9. Rechtliches (Opus): Datenschutzerklärung und ob ich als private, nicht-kommerzielle Seite ein Impressum brauche. Nur recherchieren und berichten.
+> 10. Repo (Opus): Prüfen, ob im Repo etwas liegt, das nicht öffentlich sein sollte (Rohnotizen, incoming/, .shots/ usw.), bevor es auf GitHub geht.
+>
+> Außerdem: Go für die Echtheits-Testseite, mit Fable. (E33 already running since ~22:50.)
+
+Planned order (2–3 agents; read-only first, editing tasks one after another, the text document last so it shows the final texts):
+- Wave A: 2 Bäcker (Fable, read-only), 10 Repo (Opus, read-only), 9 Rechtliches (Opus, research).
+- Wave B: 3 FAQ (Opus structure + Fable design), 5 Livegang, 6 Zukunft (both Opus, docs only).
+- Wave C: 1 Gesamt-Durchsicht (Fable, edits across all pages; alone among editors).
+- Wave D: 7 Technischer Check and 8 Safari (Opus; report plus clear technical fixes only). Safari: WebKit via Playwright here; a real iPhone check stays Valentin's.
+- Wave E: 4 Text-Dokument (Opus, proposals with Fable), then the final integration with the full suite.
