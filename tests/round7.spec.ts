@@ -277,7 +277,7 @@ test.describe('45. Weizenbrot crumb photo square', () => {
   // Valentin, round 9: crumb frames are 4:3 at full column width (tests/round9.spec.ts).
 });
 
-test.describe('46/48. mill video large beside Molen de Windotter', () => {
+test.describe('46/48. mill video beside Molen de Windotter', () => {
   test('mp4 only, muted loop inline with poster; right of the rows or below on mobile', async ({
     page,
   }, testInfo) => {
@@ -295,7 +295,11 @@ test.describe('46/48. mill video large beside Molen de Windotter', () => {
     expect(await page.content()).not.toContain('.webm');
 
     const box = (await figure.boundingBox())!;
-    expect(box.width).toBeGreaterThanOrEqual(240);
+    // Flour page round 2 (MS2): the video column is 220px wide from 1100px and
+    // 120px on the phone; the figure keeps the card's frame gap (4px, 12px).
+    const column = testInfo.project.name.startsWith('mobile') ? 120 : 220;
+    expect(box.width).toBeGreaterThanOrEqual(column - 12);
+    expect(box.width).toBeLessThanOrEqual(column);
     const card = flours.locator('[data-flour-brand]', { hasText: 'Molen de Windotter' });
     const brand = card.locator('[data-flour-row]').first();
     const brandBox = (await brand.boundingBox())!;
