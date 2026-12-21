@@ -191,9 +191,9 @@ if (unknownSection) {
     font-weight: 900;
     font-size: var(--fs-display-l);
     line-height: 1;
-    transition: transform var(--dur-half) var(--ease);
   }
 
+  /* The "+" does not turn, it changes; the answer stands in one step (2309b). */
   .faq-item[open] .faq-item__plus {
     transform: rotate(45deg);
   }
@@ -203,7 +203,6 @@ if (unknownSection) {
     margin: 0 0 20px;
     font-size: var(--fs-body);
     line-height: var(--lh-body);
-    animation: faq-item-open var(--dur-half) var(--ease) both;
   }
 
   .faq-item__answer :global(p + p) {
@@ -317,13 +316,6 @@ if (unknownSection) {
   /* Answer aligned under the question, past the tag column (130px + 16px gap). */
   .faq-item--tagged .faq-item__answer {
     margin-left: 146px;
-  }
-
-  @keyframes faq-item-open {
-    from {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {

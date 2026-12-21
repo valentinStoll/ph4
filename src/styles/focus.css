@@ -9,9 +9,10 @@
  * How it applies:
  * - Every link, button, summary, label-less focusable ([tabindex]) gets the
  *   corners on :focus-visible. The pseudo-element is only created while
- *   focused and pulls into focus with a short keyframe animation: it starts
- *   `--vf-travel` further out and closes in (design round M-02). The travel is
- *   the same few pixels on every element, whatever its size; nothing scales.
+ *   focused and pulls into focus in two positions (aesthetics 2309b): it is
+ *   fully visible from the first frame, starts `--vf-travel` further out and
+ *   jumps to its place (design round M-02). The travel is the same few pixels
+ *   on every element, whatever its size; nothing scales.
  * - `.viewfinder` keeps the corners mounted and also shows them on :hover
  *   (buttons, SPEC §3), transitioning instead of animating.
  * - Elements that cannot host pseudo-elements (img, input, select, textarea,
@@ -31,7 +32,7 @@
   --vf-stroke: 2px;
   --vf-color: var(--accent);
   --vf-travel: 8px; /* the corners start this much further out and close in */
-  --vf-duration: var(--dur-half); /* half beat (M-01); opacity runs on --dur-fast */
+  --vf-duration: var(--dur-snap); /* two positions (2309b), no fade */
   /* Larger corners for buttons (Motion2-Buttons: 14px arms, 10px outside). */
   --vf-size-button: 14px;
   --vf-offset-button: 10px;
@@ -74,9 +75,7 @@
 :where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(
     .focus-outline
   ):focus-visible::after {
-  animation:
-    viewfinder-in var(--vf-duration) var(--ease) both,
-    viewfinder-fade var(--dur-fast) var(--ease) both;
+  animation: viewfinder-in var(--vf-duration) var(--ease-snap) both;
 }
 
 /* inset is layout, but only of this absolutely positioned pseudo-element. */
@@ -89,22 +88,11 @@
   }
 }
 
-@keyframes viewfinder-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 /* Hover corners (buttons): always mounted, hidden until hover or focus. */
 .viewfinder::after {
   --vf-shift: var(--vf-travel);
   opacity: 0;
-  transition:
-    opacity var(--dur-fast) var(--ease),
-    inset var(--vf-duration) var(--ease);
+  transition: inset var(--vf-duration) var(--ease-snap);
 }
 
 .viewfinder:focus-visible::after {

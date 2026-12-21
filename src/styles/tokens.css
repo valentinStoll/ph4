@@ -90,13 +90,22 @@
   /* Curves: exactly two. */
   --ease: linear; /* answer to a gesture: hover, focus, open */
   --ease-sweep: cubic-bezier(0.65, 0, 0.35, 1); /* travels across or leaves the surface */
+  /*
+   * Hover and focus "zwei Stellungen" (aesthetics 2309b, Valentin 2026-12-21):
+   * colours switch in one step, so the colour and opacity step is 0s. What
+   * moves on a hover or focus jumps in a few detents instead of gliding.
+   */
+  --ease-snap: steps(2, end); /* viewfinder corners, menu link: two positions */
+  --ease-rise: steps(4, end); /* a fill that rises (starter button) */
   /* Duration steps. */
-  --dur-fast: 0.2s; /* colour and opacity */
+  --dur-fast: 0s; /* colour and opacity: one step */
+  --dur-snap: 0.1s; /* the two positions of the viewfinder corners and the menu link */
   --dur-half: 0.2s; /* half beat: hover photo, fill, "+", FAQ answer, viewfinder corners, pill leaving */
   --dur-panel: 0.35s; /* surfaces: menu morph, parts sheet opening */
   --dur: 0.7s; /* base beat, kept as the reference */
   --dur-sweep: 0.7s; /* reveal sweep */
   --dur-light: 56s; /* concrete crossfade, linear */
+  --delay-place: 0.05s; /* the amount roll starts this much later per place, from the right */
   --delay-intent: 0.07s; /* a hover preview waits this long, so sweeping across names does not flicker */
 
   /* Rules and frames */

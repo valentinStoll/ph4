@@ -94,8 +94,9 @@ const { variant = 'frame', href, code, onInk = false, class: extraClass } = Astr
     background-repeat: no-repeat;
     background-position: 0 100%;
     background-size: 100% 0;
+    /* The fill rises in four steps (2309b); the colour switches at once. */
     transition:
-      background-size var(--dur-half) var(--ease),
+      background-size var(--dur-panel) var(--ease-rise),
       color var(--dur-fast) var(--ease);
   }
 

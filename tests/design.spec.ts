@@ -76,7 +76,10 @@ test.describe('M-01 motion tokens', () => {
       'durations are reset under reduced motion',
     );
     await page.goto(HOME);
-    expect(await resolveMotionToken(page, '--dur-fast')).toBe('0.2s');
+    expect(await resolveMotionToken(page, '--dur-fast')).toBe('0s');
+    expect(await resolveMotionToken(page, '--dur-snap')).toBe('0.1s');
+    expect(await resolveMotionToken(page, '--ease-snap')).toBe('steps(2)');
+    expect(await resolveMotionToken(page, '--ease-rise')).toBe('steps(4)');
     expect(await resolveMotionToken(page, '--dur-half')).toBe('0.2s');
     expect(await resolveMotionToken(page, '--dur-panel')).toBe('0.35s');
     expect(await resolveMotionToken(page, '--dur')).toBe('0.7s');
@@ -101,8 +104,10 @@ test.describe('M-01 motion tokens', () => {
       );
     const EASE = 'linear';
     expect(await read('.morph-nav')).toBe('0.2s | cubic-bezier(0.65, 0, 0.35, 1)');
-    expect(await read('.faq-item__plus')).toBe(`0.2s | ${EASE}`);
-    expect(await read('.recipe-row__name')).toBe(`0.2s | ${EASE}`);
+    // 2309b: the "+" changes instead of turning, colours switch in one step.
+    expect(await read('.faq-item__plus')).toBe('0s | ease');
+    expect(await read('.recipe-row__name')).toBe(`0s | ${EASE}`);
+    expect(await read('.starter-button--frame')).toBe(`0.35s, 0s | steps(4), ${EASE}`);
   });
 });
 
@@ -557,7 +562,8 @@ test.describe('M-08 crumb preview and overlay', () => {
     if (isReduced(testInfo.project.name)) {
       expect(shown.delay).toBe('0s');
     } else {
-      expect(shown.duration).toBe('0.2s');
+      // Opacity switches in one step (2309b); the short wait stays.
+      expect(shown.duration).toBe('0s');
       expect(shown.delay).toBe('0.07s');
     }
 
@@ -606,8 +612,9 @@ test.describe('M-08 crumb preview and overlay', () => {
       expect(motion.dialog.startsWith('none')).toBe(true);
       expect(motion.backdrop.startsWith('none')).toBe(true);
     } else {
-      expect(motion.dialog).toMatch(/crumb-overlay-in\S* 0\.2s/);
-      expect(motion.backdrop).toMatch(/crumb-overlay-in\S* 0\.2s/);
+      // Opacity switches in one step (2309b).
+      expect(motion.dialog).toMatch(/crumb-overlay-in\S* 0s/);
+      expect(motion.backdrop).toMatch(/crumb-overlay-in\S* 0s/);
     }
     await expect
       .poll(() => dialog.evaluate((element) => getComputedStyle(element).opacity))

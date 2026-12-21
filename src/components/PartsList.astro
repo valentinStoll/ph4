@@ -380,7 +380,7 @@ const widths = amountWidths(variants);
   /* The old character leaves upwards, the new one comes from below. */
   .parts-list :global(.counter__pair) {
     animation: counter-roll var(--dur-half) var(--ease)
-      calc(var(--counter-order, 0) * var(--dur-fast) / 4) both;
+      calc(var(--counter-order, 0) * var(--delay-place)) both;
   }
 
   @keyframes counter-roll {

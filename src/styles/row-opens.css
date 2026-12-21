@@ -18,7 +18,6 @@
    scoped ones of RecipeList. */
 html:root .recipe-list .recipe-row.row-opens-chosen .recipe-row__name {
   color: var(--ink);
-  transition: color var(--dur-half) var(--ease-sweep);
 }
 
 html:root .recipe-list .recipe-row.row-opens-chosen .recipe-row__name::after {

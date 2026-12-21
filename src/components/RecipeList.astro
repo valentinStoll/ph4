@@ -359,9 +359,6 @@ const { recipes } = Astro.props;
     pointer-events: none;
     opacity: 0;
     transform: translateY(8px) rotate(-2deg);
-    transition:
-      opacity var(--dur-fast) var(--ease),
-      transform var(--dur-half) var(--ease);
   }
 
   .recipe-row__photo-frame {
@@ -469,10 +466,6 @@ const { recipes } = Astro.props;
       height: auto;
       margin-top: 0;
       transform: none;
-      transition:
-        grid-template-rows var(--dur-half) var(--ease),
-        margin-top var(--dur-half) var(--ease),
-        opacity var(--dur-fast) var(--ease);
     }
 
     .recipe-row__photo-frame {
