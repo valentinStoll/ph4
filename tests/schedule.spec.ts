@@ -191,7 +191,7 @@ test('fridge is the one black, the oven stays light, the frame is 2px', async ({
         colour: style.backgroundColor,
         image: style.backgroundImage,
         layer: layer.backgroundColor,
-        mask: layer.maskImage || layer.webkitMaskImage,
+        mask: layer.maskImage,
       };
     };
     const style = segments.map((segment) => getComputedStyle(segment));
