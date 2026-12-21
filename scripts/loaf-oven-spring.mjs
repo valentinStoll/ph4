@@ -323,11 +323,24 @@ function toneAt(point, shape, open, ear, brown) {
   if (point.kind === 'bloom') {
     const depth = point.across * bloomWidth(point.x, open);
     // The cut itself: a thin dark line under the upper edge; a fresh slit is dark all through.
-    const cut = 0.95 * (1 - smooth((depth - 0.07) / 0.1));
+    // Once the loaf is open, this line under the ear is uneven (Valentin,
+    // 2026-12-22): it swells and thins along the cut and breaks off into loose dots.
+    const uneven = smooth(open * 3);
+    const swell = 0.35 + 1.5 * noise1(point.x * 1.3, 70) * noise1(point.x * 3.1 + 2, 71);
+    const gap = Math.max(
+      smooth((0.34 - noise1(point.x * 0.9 + 4, 72)) / 0.14),
+      smooth((0.22 - noise1(point.x * 2.9, 73)) / 0.22),
+    );
+    const lineWidth = 1 + uneven * (swell * 1.4 * (1 - 0.85 * gap) - 1);
+    const lineTone = 1 - uneven * (0.6 * gap + 0.1 * (1 - gap) * noise1(point.x * 8.7, 74));
+    const cut = 0.95 * lineTone * (1 - smooth((depth - 0.07 * lineWidth) / (0.1 * lineWidth)));
     // The shade under the ear: wider as the ear lifts, deeper as it browns.
-    const crevice = 0.12 + 0.42 * ear * Math.sqrt(lens);
+    const crevice = (0.12 + 0.42 * ear * Math.sqrt(lens)) * lineWidth;
     const shade =
-      (0.5 + 0.45 * bandBrown) * ear * (1 - smooth((depth - 0.6 * crevice) / (0.8 * crevice)));
+      (0.5 + 0.45 * bandBrown) *
+      lineTone *
+      ear *
+      (1 - smooth((depth - 0.6 * crevice) / (0.8 * crevice)));
     // The torn surface: lighter than the crust, with a few strata along the cut.
     let torn = 0.03 + 0.38 * bodyShade(spot.normal, spot.z, spot.facing);
     for (let line = 0; line < STRATA; line++) {
