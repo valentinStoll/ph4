@@ -1,0 +1,43 @@
+---
+/**
+ * Proposal 22-1, concrete as a wall (`?stil=2201a|b`, builder 27):
+ * a: a fine grain tile over the concrete, so the wall has a second scale.
+ * b: also a coarser grain, and a joint where two sections meet.
+ * Carrier only: <style>, no markup. The tiles are drawn by
+ * scripts/aesthetik-b-grain.mjs (light flecks, few dark pores: the contrast
+ * of small type counts against the darkest per cent of the wall).
+ */
+---
+
+<style is:global>
+  /*
+   * The grain is its own layer above both concrete layers (base.css: html
+   * background and body::before), so the light change of the concrete goes on
+   * below it. Transparent tiles, no blend mode: body is an isolated group.
+   */
+  html[data-stil-2201] body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url('./grain-fine.png');
+    background-image: image-set(
+      url('./grain-fine.avif') type('image/avif'),
+      url('./grain-fine.png') type('image/png')
+    );
+    background-size: 256px 256px;
+    background-repeat: repeat;
+  }
+
+  /* On the dark wall of theme 3 light flecks stand out much more: taken back. */
+  html[data-stil-2201][data-thema='3'] body::after {
+    opacity: 0.3;
+  }
+
+  @media (forced-colors: active) {
+    html[data-stil-2201] body::after {
+      content: none;
+    }
+  }
+</style>
