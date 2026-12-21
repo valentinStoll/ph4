@@ -18,7 +18,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { COLOUR_THEMES, STYLE_PROPOSALS } from '../../lib/aesthetik';
 import { withBase } from '../../lib/url';
 import { VIDEO_ROUTE, listVideos } from '../../../scripts/aesthetik-integration.mjs';
-import { DIRECTION } from '../direction';
+import { DIRECTION, LEAD_COMBINATION } from '../direction';
 
 const WIDTHS = [1512, 390] as const;
 
@@ -114,6 +114,56 @@ const slots = (stem: string, label: string) =>
       </ol>
     </section>
 
+    <section class="aesthetik-gallery__section" aria-labelledby="aesthetik-leitkombination">
+      <h2 class="aesthetik-gallery__section-title" id="aesthetik-leitkombination">
+        Leitkombination
+      </h2>
+      <ol class="aesthetik-gallery__list">
+        <li class="aesthetik-gallery__entry" data-lead>
+          <div class="aesthetik-gallery__entry-head">
+            <span class="aesthetik-gallery__code">?thema=1&amp;stil=…</span>
+            <h3 class="aesthetik-gallery__entry-title">Gesamtbild</h3>
+            <p class="aesthetik-gallery__summary">{LEAD_COMBINATION.summary}</p>
+          </div>
+          <div class="aesthetik-gallery__version" data-version="leit">
+            <div class="aesthetik-gallery__videos">
+              {slots('leit', 'Leitkombination').map((slot) => (
+                <figure
+                  class:list={[
+                    'aesthetik-gallery__video',
+                    `aesthetik-gallery__video--${slot.width}`,
+                    !slot.url && 'aesthetik-gallery__video--empty',
+                  ]}
+                >
+                  {slot.url ? (
+                    <video
+                      src={slot.url}
+                      controls
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      aria-label={slot.label}
+                    />
+                  ) : (
+                    <span class="aesthetik-gallery__video-slot">video folgt</span>
+                  )}
+                  <figcaption class="t-mono">{slot.width} px</figcaption>
+                </figure>
+              ))}
+            </div>
+            <a
+              class="aesthetik-gallery__try"
+              href={tryHref('/', LEAD_COMBINATION.query)}
+              data-astro-reload
+            >
+              ausprobieren: Leitkombination
+            </a>
+          </div>
+        </li>
+      </ol>
+    </section>
+
     <section class="aesthetik-gallery__section" aria-labelledby="aesthetik-vorschlaege">
       <h2 class="aesthetik-gallery__section-title" id="aesthetik-vorschlaege">
         Vorschläge
@@ -143,6 +193,12 @@ const slots = (stem: string, label: string) =>
                     <span class="aesthetik-gallery__version-id">{version.id}</span>
                     <span class="aesthetik-gallery__version-label">{version.label}</span>
                   </p>
+                  {version.failed && (
+                    <p class="aesthetik-gallery__failed">
+                      <span class="aesthetik-gallery__failed-tag">nicht gelungen</span>
+                      <span class="aesthetik-gallery__failed-reason">{version.failed}</span>
+                    </p>
+                  )}
                   <div class="aesthetik-gallery__videos">
                     {slots(
                       `${proposal.number}${version.id}`,
@@ -307,6 +363,26 @@ const slots = (stem: string, label: string) =>
   .aesthetik-gallery__version-label {
     font-size: var(--fs-table);
     line-height: var(--lh-table);
+  }
+
+  .aesthetik-gallery__failed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-xs);
+    margin-top: var(--space-2xs);
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  /* The checker's verdict: a filled ink label, the one strong mark on the page. */
+  .aesthetik-gallery__failed-tag {
+    padding: 2px 6px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: lowercase;
   }
 
   .aesthetik-gallery__videos {

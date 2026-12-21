@@ -11,6 +11,12 @@ export interface StyleVersion {
   label: string;
   /** False until the version is implemented; unbuilt versions cannot be switched on. */
   built: boolean;
+  /**
+   * Set by the checker (agent 28) when the version still misses its
+   * acceptance line after two fixes: German, one line, why. The gallery
+   * marks it "nicht gelungen" and still shows it.
+   */
+  failed?: string;
 }
 
 export interface StyleProposal {
