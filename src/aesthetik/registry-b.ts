@@ -133,6 +133,27 @@ export const STYLES_B: StyleProposal[] = [
     ],
   },
   {
+    number: 2311,
+    title: 'Fotos am Schnitt, Marken gestempelt',
+    summary:
+      'Große Fotos öffnen sich einmal an einer Schnittlinie, und kleine Marken setzen in einem Schritt auf.',
+    area: 'B',
+    tryPath: '/rezepte/br-02-vollkornbrot/',
+    versions: [
+      {
+        id: 'a',
+        label:
+          'Schnitt, einmal: Tintenlinie auf halber Höhe, dann öffnet sich das Foto nach oben und unten, 0,7 s',
+        built: true,
+      },
+      {
+        id: 'b',
+        label: 'dazu Stempel: „entwurf“ und „foto folgt“ setzen 0,2 s nach ihrem Träger auf',
+        built: false,
+      },
+    ],
+  },
+  {
     number: 2401,
     title: 'Protokoll-Schrift',
     summary:
