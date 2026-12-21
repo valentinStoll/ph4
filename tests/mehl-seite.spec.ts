@@ -305,8 +305,9 @@ test.describe('home and menu lead to the flour page', () => {
     await page.goto(HOME);
     await page.locator('[data-morph-nav-toggle]').click();
     const links = page.locator('#morph-nav-panel .morph-nav__link');
-    await expect(links.nth(0)).toHaveText('Starter');
-    await expect(links.nth(1)).toHaveText('Mehl');
+    // The sheet code before each name is aria-hidden: the names are the links' names.
+    await expect(links.nth(0)).toHaveAccessibleName('Starter');
+    await expect(links.nth(1)).toHaveAccessibleName('Mehl');
     await expect(links.nth(1)).toHaveAttribute('href', `${HOME}mehl/`);
     await expect(links.nth(2)).toHaveAttribute('href', /\/rezepte\//);
   });

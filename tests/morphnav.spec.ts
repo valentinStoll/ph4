@@ -61,7 +61,7 @@ test('keyboard only: open, trap focus, Esc closes and returns focus', async ({ p
   expect(linkCount).toBeGreaterThanOrEqual(2);
   await expect(links.first()).toBeFocused();
   // Round 6, block 30: no "Start" link (the wordmark leads home), Starter first.
-  await expect(links.first()).toHaveText('Starter');
+  await expect(links.first()).toHaveAccessibleName('Starter');
   await expect(links.first()).toHaveAttribute('href', /\/starter\/$/);
   await expect(page.locator(PANEL_LINKS, { hasText: /^Start$/ })).toHaveCount(0);
   await expect(page.locator(WORDMARK)).toHaveAttribute('href', basePath());
@@ -274,4 +274,59 @@ test('re-opening mid-close ends fully open', async ({ page }, testInfo) => {
   expect(await frame.boundingBox()).toEqual(openBox);
   await toggle.click();
   await expect(frame).toHaveClass(CLOSED);
+});
+
+test('the menu as an index: the sheet code before each name, names aligned, rows 44px', async ({
+  page,
+}) => {
+  // Aesthetics 2406a (Valentin, 2026-12-21: "Menü mit Code: ja").
+  await page.locator(TOGGLE).click();
+  await expect(page.locator(FRAME)).toHaveClass(OPEN);
+  await expect(page.locator('.morph-nav__frame--morphing')).toHaveCount(0);
+  const rows = await page.locator(PANEL_LINKS).evaluateAll((links) =>
+    links.map((link) => {
+      const code = link.querySelector<HTMLElement>('.morph-nav__code')!;
+      const nameNode = [...link.childNodes].find(
+        (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+      )!;
+      const range = document.createRange();
+      range.selectNodeContents(nameNode);
+      const panel = link.closest<HTMLElement>('.morph-nav__panel')!;
+      const contentRight =
+        panel.getBoundingClientRect().right - parseFloat(getComputedStyle(panel).paddingRight);
+      const style = getComputedStyle(code);
+      return {
+        code: code.textContent!.trim(),
+        codeHidden: code.getAttribute('aria-hidden'),
+        codeFont: style.fontFamily,
+        codeSize: style.fontSize,
+        nameLeft: Math.round(range.getBoundingClientRect().left),
+        right: Math.max(
+          range.getBoundingClientRect().right,
+          ...[...link.querySelectorAll('*')].map((cell) => cell.getBoundingClientRect().right),
+        ),
+        contentRight,
+        height: link.getBoundingClientRect().height,
+      };
+    }),
+  );
+  // Starter, Mehl, then the recipes, each with the code of its sheet.
+  expect(rows.slice(0, 2).map((row) => row.code)).toEqual(['ST-00', 'MH-00']);
+  for (const row of rows.slice(2)) expect(row.code).toMatch(/^BR-\d\d$/);
+  for (const row of rows) {
+    expect(row.codeHidden).toBe('true');
+    expect(row.codeFont).toContain('Martian Mono');
+    expect(row.codeSize).toBe('10px');
+    expect(row.right).toBeLessThanOrEqual(row.contentRight + 1);
+    expect(row.height).toBeGreaterThanOrEqual(44);
+  }
+  expect(new Set(rows.map((row) => row.nameLeft)).size).toBe(1);
+  const names = await page
+    .locator(PANEL_LINKS)
+    .evaluateAll((links) =>
+      links.map((link) => link.querySelector('.morph-nav__code')?.nextSibling?.textContent?.trim()),
+    );
+  for (const [index, name] of names.entries()) {
+    await expect(page.locator(PANEL_LINKS).nth(index)).toHaveAccessibleName(name!);
+  }
 });

@@ -95,7 +95,9 @@ test('MorphNav makes the page behind inert while open and sets aria-current', as
       await page.evaluate(() => !!document.activeElement?.closest('main, footer, .skip-link')),
     ).toBe(false);
   }
-  await expect(page.locator('[role="dialog"] [aria-current="page"]')).toHaveText('Sauerteig-Toast');
+  await expect(page.locator('[role="dialog"] [aria-current="page"]')).toHaveAccessibleName(
+    'Sauerteig-Toast',
+  );
   await expect(page.locator('[role="dialog"] [aria-current="page"]')).toHaveCount(1);
   // Closed again: nothing inert.
   await page.keyboard.press('Escape');
@@ -108,7 +110,9 @@ test('MorphNav makes the page behind inert while open and sets aria-current', as
   await expect(page.locator('[role="dialog"]')).toHaveCount(0);
   expect(await inertCount()).toBe(0);
   await page.locator('[data-morph-nav-toggle]').click();
-  await expect(page.locator('[role="dialog"] [aria-current="page"]')).toHaveText('Weizenbrot');
+  await expect(page.locator('[role="dialog"] [aria-current="page"]')).toHaveAccessibleName(
+    'Weizenbrot',
+  );
 });
 
 test('mobile: sheet scale factors are 44px wide and nav panel links 44px tall (B-022, B-025)', async ({

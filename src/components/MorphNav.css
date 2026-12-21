@@ -113,9 +113,12 @@
   list-style: none;
 }
 
+/* 30px type + 2 x 7px = 44px tap height (plus the 1px rule). */
 .morph-nav__link {
-  display: block;
-  padding: 6px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0 12px;
+  padding: 7px 0;
   border-top: var(--rule-thin) solid var(--ink);
   font-size: var(--fs-display-m);
   line-height: 1;
@@ -123,6 +126,26 @@
   transition:
     color var(--dur-fast) var(--ease),
     padding-left var(--dur-half) var(--ease);
+}
+
+/* The sheet code in a fixed column before the name (aesthetics 2406a). */
+.morph-nav__code {
+  flex: none;
+  width: 48px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* The "entwurf" mark stays right after the name (above the scoped margin of DraftTag). */
+.morph-nav__list .morph-nav__link .draft-tag {
+  flex: none;
+  margin-left: 0;
+  align-self: center;
 }
 
 .morph-nav__link:focus-visible {
@@ -154,11 +177,6 @@
 
   .morph-nav__panel {
     padding: 10px 14px 14px;
-  }
-
-  /* 30px type + 2 x 7px = 44px tap height (plus the 1px rule). */
-  .morph-nav__link {
-    padding-block: 7px;
   }
 }
 
