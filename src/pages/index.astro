@@ -409,10 +409,11 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
       margin: 0;
     }
 
-    /* Round 12, block 71: the same gap before "Mehle" too, the one every
-     * other home section has on phones (--section-gap, 30px). */
+    /* Round 12, block 71: the gap every home section has on phones
+     * (--section-gap, 30px). 2026-12-21: the FAQ follows the recipes and
+     * brings its own gap on top, so none below. */
     .home-recipes {
-      padding: var(--section-gap) 0;
+      padding: var(--section-gap) 0 0;
     }
 
     .home-section-head {
