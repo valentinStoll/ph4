@@ -1,0 +1,115 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { test, expect } from './fixtures';
+import { aesthetikTest } from './aesthetik-fixtures';
+import { PROJECT_ROOT, basePath } from '../scripts/serve-dist.mjs';
+
+// Loaf variants on /aesthetik/laib/ (docs/laib-plan.md, "Varianten";
+// src/aesthetik/laib/): the loaf of the site beside V-A and V-B. The page
+// exists only in the aesthetics build (dist-aesthetik/).
+const PAGE = `${basePath()}aesthetik/laib/`;
+const VARIANTS = ['a', 'b'];
+const variantLoaf = (id: string) => `[data-laib="${id}"] [data-loaf-variant]`;
+
+test.describe('normal build does not know the loaf variants', () => {
+  test('no route and no file', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'file check, once is enough');
+    expect(existsSync(join(PROJECT_ROOT, 'dist', 'aesthetik'))).toBe(false);
+    const response = await page.goto(PAGE);
+    expect(response?.status()).toBe(404);
+  });
+});
+
+aesthetikTest.describe('loaf variants', () => {
+  aesthetikTest('the page shows the loaf of the site and both variants', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.getByRole('heading', { level: 1, name: 'Laib, Varianten' })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('[data-laib="heute"] [data-oven-spring-loaf]')).toHaveCount(1);
+    for (const id of VARIANTS) {
+      const loaf = page.locator(variantLoaf(id));
+      await expect(loaf).toHaveAttribute('role', 'img');
+      await expect(loaf).toHaveAttribute('aria-label', /Variante/);
+    }
+    await expect(page.locator('.laib__still-list img')).toHaveCount(3);
+  });
+
+  aesthetikTest('each variant is a 7 s bake with an uneven rise', async ({ page }) => {
+    await page.goto(PAGE);
+    for (const id of VARIANTS) {
+      const source = await page.locator(variantLoaf(id)).getAttribute('data-loaf-src');
+      const file = await page.evaluate(async (url) => {
+        const buffer = await (await fetch(url!)).arrayBuffer();
+        const ints = new Uint32Array(buffer, 0, 14);
+        const floats = new Float32Array(buffer, 14 * 4, 6);
+        // The last column is the rise lag of every dot but the board.
+        const rising = ints[2] - ints[3];
+        const lags = new Uint8Array(buffer, buffer.byteLength - Math.ceil(rising / 4) * 4, rising);
+        return {
+          version: ints[1],
+          durationMs: ints[6],
+          frame: [ints[7], ints[8]],
+          riseWarp: floats[5],
+          earliest: Math.min(...lags),
+          latest: Math.max(...lags),
+        };
+      }, source);
+      expect(file.version).toBe(3);
+      expect(file.durationMs).toBe(7000);
+      expect(file.frame).toEqual([900, 581]);
+      expect(file.riseWarp).toBeGreaterThan(0.1);
+      // One side is ahead: the dots do not share one clock.
+      expect(file.earliest).toBeLessThan(40);
+      expect(file.latest).toBeGreaterThan(200);
+    }
+  });
+
+  aesthetikTest('variants bake once in view, and again on a tap', async ({ page }, testInfo) => {
+    aesthetikTest.skip(
+      testInfo.project.name.endsWith('-reduced'),
+      'animation runs without reduced motion',
+    );
+    aesthetikTest.setTimeout(90_000);
+    await page.goto(PAGE);
+    for (const id of VARIANTS) {
+      const loaf = page.locator(variantLoaf(id));
+      await loaf.scrollIntoViewIfNeeded();
+      await expect(loaf).toHaveAttribute('data-loaf-state', 'baked', { timeout: 15_000 });
+      // It stays baked: no loop.
+      await page.waitForTimeout(400);
+      await expect(loaf).toHaveAttribute('data-loaf-state', 'baked');
+      await loaf.click({ position: { x: 20, y: 20 } });
+      await expect(loaf).toHaveAttribute('data-loaf-state', 'baking');
+      await expect(loaf).toHaveAttribute('data-loaf-state', 'baked', { timeout: 15_000 });
+    }
+    // The button bakes every baked loaf again.
+    await page.locator('[data-laib-again]').click();
+    for (const id of VARIANTS) {
+      await expect(page.locator(variantLoaf(id))).toHaveAttribute('data-loaf-state', 'baking');
+    }
+  });
+
+  aesthetikTest(
+    'reduced motion: only the final frames, nothing loaded or drawn',
+    async ({ page }, testInfo) => {
+      aesthetikTest.skip(
+        !testInfo.project.name.endsWith('-reduced'),
+        'reduced-motion projects only',
+      );
+      const dotRequests: string[] = [];
+      page.on('request', (request) => {
+        if (/loaf-[ab]\.[^/]*bin/.test(request.url())) dotRequests.push(request.url());
+      });
+      await page.goto(PAGE);
+      for (const id of VARIANTS) {
+        const loaf = page.locator(variantLoaf(id));
+        await loaf.scrollIntoViewIfNeeded();
+        await expect(loaf).toHaveCSS('background-image', new RegExp(`loaf-${id}\\.[^/]*webp`));
+        await expect(loaf.locator('canvas')).toBeHidden();
+        await expect(loaf).not.toHaveAttribute('data-loaf-state');
+      }
+      await page.waitForTimeout(600);
+      expect(dotRequests).toEqual([]);
+    },
+  );
+});

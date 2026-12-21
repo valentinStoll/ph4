@@ -125,7 +125,7 @@ Nur eine Änderung: Die schwarze Linie unter dem Ohr ist unruhig. Sie wird breit
 ### V-A: der heutige Laib, natürlicher
 
 - Form, Blickwinkel und Licht wie heute.
-- Risse: kurze Kerben an der Abrisskante, je ein gegabelter Riss an den Enden des Schnitts, zwei Haarrisse in der Seitenwand (wie rechts auf `weizenbrot.jpg`).
+- Risse: kurze Kerben an der Abrisskante, je ein gegabelter Riss an den Enden des Schnitts, ein Haarriss in der Seitenwand (wie rechts auf `weizenbrot.jpg`).
 - Die Linien auf der Rissfläche laufen unregelmäßig, gabeln sich und brechen ab.
 
 ### V-B: nach `mischbrot.jpg`, mutiger
@@ -139,3 +139,10 @@ Nur eine Änderung: Die schwarze Linie unter dem Ohr ist unruhig. Sie wird breit
 
 - Eigener Erzeuger `src/aesthetik/laib/make-variants.mjs` und eigene Zeichenroutine. Die Dateien des echten Laibs bleiben unberührt, der normale Build bleibt gleich.
 - Neu in der Punkte-Datei der Varianten: Jeder Punkt hat eine eigene Verzögerung beim Aufgehen.
+
+### Umsetzung (Stand nach dem Bau)
+
+- Testseite `/aesthetik/laib/`: der Laib von heute, V-A und V-B untereinander, dazu die drei Endbilder nebeneinander. Ein Knopf backt alle drei neu.
+- Ungleiches Aufgehen: Die rechte Seite ist voraus, die linke bis etwa eine halbe Sekunde dahinter. Der Fuß läuft auf der gemeinsamen Uhr, damit der Schatten passt.
+- Punkte-Dateien: V-A 322 kB, V-B 400 kB (heute 298 kB). Für die echte Seite müsste V-B kleiner werden.
+- Die Notiz „das ohr!“ ist für die Varianten nicht eingepasst. Wird eine Variante übernommen, muss die Ohrlinie wieder durch die beiden festen Punkte laufen.

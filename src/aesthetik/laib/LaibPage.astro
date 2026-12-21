@@ -1,0 +1,285 @@
+---
+/**
+ * Test page /aesthetik/laib/ (Valentin, 2026-12-22: "würde aber gerne noch 2
+ * weitere Varianten von Grafik und Animation sehen. Es soll wirklich so
+ * natürlich wie möglich sein"). Plan: docs/laib-plan.md, section "Varianten".
+ *
+ * The route exists only in `astro dev` and in the aesthetics build (injected
+ * by scripts/aesthetik-integration.mjs), never in the normal build. The first
+ * loaf is the real component of the site; V-A and V-B are drawn from the
+ * files of this folder. Texts are working texts, marked "entwurf".
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OvenSpringLoaf from '../../components/OvenSpringLoaf.astro';
+import { withBase } from '../../lib/url';
+import photoWheat from '../../assets/photos/weizenbrot.jpg';
+import photoMixed from '../../assets/photos/mischbrot.jpg';
+import LoafVariant from './LoafVariant.astro';
+import dotsA from './assets/loaf-a.bin?url';
+import dotsB from './assets/loaf-b.bin?url';
+import stillA from './assets/loaf-a.webp';
+import stillB from './assets/loaf-b.webp';
+
+const STILL_SITE = withBase('/assets/loaf-baked.webp');
+---
+
+<BaseLayout
+  title="Laib, Varianten"
+  description="Testseite: der Laib der Startseite und zwei weitere Varianten."
+  noindex
+>
+  <div class="page laib" data-laib-page>
+    <header class="laib__head">
+      <p class="t-mono laib__kicker">
+        <a href={withBase('/aesthetik/')}>ästhetik-runde</a>, testseite, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="laib__title">Laib, Varianten</h1>
+      <p class="laib__lead">
+        Oben der Laib, wie er heute auf der Startseite steht. Darunter zwei weitere Fassungen von
+        Zeichnung und Animation. Jeder Laib backt einmal, sobald er im Bild ist. Antippen backt ihn
+        neu.
+        <span class="draft-tag">entwurf</span>
+      </p>
+      <button type="button" class="laib__again t-mono" data-laib-again>
+        alle drei neu backen
+      </button>
+    </header>
+
+    <section class="laib__row" data-laib="heute" aria-labelledby="laib-heute">
+      <div class="laib__loaf">
+        <OvenSpringLoaf />
+      </div>
+      <div class="laib__text">
+        <p class="t-mono laib__id">heute</p>
+        <h2 class="laib__name" id="laib-heute">
+          Der Laib der Startseite
+        </h2>
+        <ul class="laib__list">
+          <li>Neu seit heute: Die schwarze Linie unter dem Ohr ist unruhig.</li>
+          <li>Der Schnitt sieht gerade aus, der Laib geht gleichmäßig auf.</li>
+          <li>Die Abrisskante ist eine gestrichelte Linie.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="laib__row" data-laib="a" aria-labelledby="laib-a">
+      <div class="laib__loaf">
+        <LoafVariant
+          dots={dotsA}
+          still={stillA.src}
+          label="Variante A: gestippelter Laib, der unregelmäßig aufgeht"
+        />
+      </div>
+      <div class="laib__text">
+        <p class="t-mono laib__id">v-a</p>
+        <h2 class="laib__name" id="laib-a">
+          Der heutige Laib, natürlicher
+        </h2>
+        <ul class="laib__list">
+          <li>Form, Blick und Licht wie heute.</li>
+          <li>Der Schnitt ist ein leichter Bogen mit einem kleinen Haken am Ansatz.</li>
+          <li>Die rechte Seite geht voraus, am Ende steht der Laib leicht schief.</li>
+          <li>Der Riss öffnet sich links der Mitte zuerst.</li>
+          <li>Die Abrisskante ist gerissen, mit kleinen Kerben, die beim Aufgehen entstehen.</li>
+          <li>Die Linien auf der Rissfläche wandern, gabeln sich und brechen ab.</li>
+          <li>Ein Haarriss in der Seitenwand, wie auf dem Foto.</li>
+        </ul>
+        <figure class="laib__photo">
+          <Image src={photoWheat} width={360} alt="Foto: mein Weizenbrot von vorn, mit Ohr." />
+          <figcaption class="t-mono">vorbild: weizenbrot</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="laib__row" data-laib="b" aria-labelledby="laib-b">
+      <div class="laib__loaf">
+        <LoafVariant
+          dots={dotsB}
+          still={stillB.src}
+          label="Variante B: gestippelter runder Laib mit bemehlter Kappe, der aufgeht"
+        />
+      </div>
+      <div class="laib__text">
+        <p class="t-mono laib__id">v-b</p>
+        <h2 class="laib__name" id="laib-b">
+          Nach dem Mischbrot, mutiger
+        </h2>
+        <ul class="laib__list">
+          <li>Runder, leicht gedreht, der Blick etwas steiler: Der Schnitt läuft schräg.</li>
+          <li>Die Kappe hinter dem Schnitt ist ganz bemehlt, also fast weiß.</li>
+          <li>Die Rissfläche ist das Dunkle im Bild: rau, fleckig, sie reißt beim Dehnen quer.</li>
+          <li>Das Mehl reißt auf, wenn sich die Haut dehnt: am Rand der Kappe und am Fuß.</li>
+          <li>Unter der Abrisskante bleibt ein weißer Mehlrand.</li>
+          <li>Schnitt, ungleiches Aufgehen und Ohr wie bei V-A.</li>
+        </ul>
+        <figure class="laib__photo">
+          <Image src={photoMixed} width={360} alt="Foto: mein Mischbrot schräg von oben." />
+          <figcaption class="t-mono">vorbild: mischbrot</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="laib__stills" aria-labelledby="laib-stills">
+      <h2 class="laib__name" id="laib-stills">
+        Die drei Endbilder
+      </h2>
+      <p class="laib__lead">
+        So steht der Laib am Ende. Das ist auch das Bild bei reduzierter Bewegung.
+        <span class="draft-tag">entwurf</span>
+      </p>
+      <ul class="laib__still-list">
+        <li>
+          <img src={STILL_SITE} width="900" height="581" alt="Endbild des Laibs von heute." />
+          <span class="t-mono">heute</span>
+        </li>
+        <li>
+          <img src={stillA.src} width="900" height="581" alt="Endbild der Variante A." />
+          <span class="t-mono">v-a</span>
+        </li>
+        <li>
+          <img src={stillB.src} width="900" height="581" alt="Endbild der Variante B." />
+          <span class="t-mono">v-b</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .laib {
+    padding-block: var(--space-m) var(--page-end-gap);
+  }
+
+  .laib__kicker a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .laib__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--hero-title-size);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .laib__lead {
+    max-width: 62ch;
+    margin-top: var(--space-s);
+  }
+
+  .laib__again {
+    min-height: 44px;
+    margin-top: var(--space-s);
+    padding: 0 var(--space-s);
+    border: var(--rule) solid var(--ink);
+    cursor: pointer;
+  }
+
+  .laib__again:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .laib__row {
+    display: grid;
+    gap: var(--space-m);
+    margin-top: var(--space-l);
+    padding-top: var(--space-m);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .laib__loaf {
+    cursor: pointer;
+  }
+
+  .laib__id {
+    text-transform: lowercase;
+  }
+
+  .laib__name {
+    margin-top: var(--space-2xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 32px;
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .laib__list {
+    max-width: 46ch;
+    margin-top: var(--space-s);
+    padding-left: 1.1em;
+    list-style: square;
+  }
+
+  .laib__list li + li {
+    margin-top: var(--space-2xs);
+  }
+
+  .laib__photo {
+    max-width: 240px;
+    margin-top: var(--space-m);
+  }
+
+  .laib__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .laib__photo figcaption {
+    margin-top: var(--space-2xs);
+  }
+
+  .laib__stills {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-m);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .laib__still-list {
+    display: grid;
+    gap: var(--space-m);
+    margin-top: var(--space-m);
+    list-style: none;
+  }
+
+  .laib__still-list img {
+    display: block;
+    width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
+  }
+
+  @media (min-width: 900px) {
+    .laib__row {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: start;
+    }
+
+    .laib__still-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../../lib/pageInit';
+
+  // One button bakes all three again: each loaf already bakes again on a click.
+  onEachPageLoad('[data-laib-again]', (button) => {
+    const again = () => {
+      document
+        .querySelectorAll<HTMLElement>(
+          '[data-laib-page] :is([data-oven-spring-loaf], [data-loaf-variant])',
+        )
+        .forEach((loaf) => loaf.click());
+    };
+    button.addEventListener('click', again);
+    return () => button.removeEventListener('click', again);
+  });
+</script>

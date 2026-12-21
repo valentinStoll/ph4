@@ -1,0 +1,176 @@
+---
+/**
+ * One loaf variant of the test page /aesthetik/laib/: the same behaviour as
+ * src/components/OvenSpringLoaf.astro (bakes once in 7 s when it comes into
+ * view, a tap on the baked loaf bakes it again, reduced motion shows the
+ * baked loaf as one image), with the dots of make-variants.mjs and the
+ * painter of ./loafVariant.ts.
+ */
+interface Props {
+  /** URL of the dots file (assets/loaf-a.bin or loaf-b.bin). */
+  dots: string;
+  /** URL of the baked loaf as an image. */
+  still: string;
+  /** German text alternative. */
+  label: string;
+}
+
+const { dots, still, label } = Astro.props;
+---
+
+<div
+  class="loaf-variant"
+  style={`--loaf-still: url(${still})`}
+  data-loaf-variant
+  data-loaf-src={dots}
+  role="img"
+  aria-label={label}
+>
+  <canvas class="loaf-variant__dots" aria-hidden="true"></canvas>
+</div>
+
+<style>
+  .loaf-variant {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 900 / 581;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    /* The dots take the ink of the page. */
+    color: var(--ink);
+    mix-blend-mode: multiply;
+  }
+
+  .loaf-variant__dots {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* The baked loaf as an image, where nothing is drawn. */
+  .loaf-variant[data-loaf-state='still'] {
+    background-image: var(--loaf-still);
+  }
+
+  @media (scripting: none) {
+    .loaf-variant {
+      background-image: var(--loaf-still);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loaf-variant {
+      background-image: var(--loaf-still);
+    }
+
+    .loaf-variant__dots {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { REDUCED_MOTION_QUERY, onEachPageLoad } from '../../lib/pageInit';
+  import { createLoafPainter, parseLoafDots } from './loafVariant';
+
+  /** The dough is seen for a moment before it starts to rise. */
+  const REST_BEFORE_BAKE_MS = 500;
+  /** How much of the loaf must be in view before it bakes. */
+  const IN_VIEW_SHARE = 0.5;
+  /** Widest canvas, in device pixels. */
+  const MAX_CANVAS_WIDTH = 1800;
+
+  const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
+
+  function inkOf(element: HTMLElement): [number, number, number] {
+    const parts = getComputedStyle(element).color.match(/[\d.]+/g) ?? [];
+    return [Number(parts[0] ?? 0), Number(parts[1] ?? 0), Number(parts[2] ?? 0)];
+  }
+
+  onEachPageLoad('[data-loaf-variant]', (root) => {
+    const canvas = root.querySelector('canvas');
+    const source = root.dataset.loafSrc;
+    // With reduced motion the stylesheet shows the baked loaf as an image.
+    if (!canvas || !source || reducedMotion.matches) return;
+
+    let stopped = false;
+    let frame = 0;
+    let timer: number | undefined;
+    let observer: IntersectionObserver | undefined;
+    let resizeObserver: ResizeObserver | undefined;
+    let onClick: (() => void) | undefined;
+
+    fetch(source)
+      .then((response) => {
+        if (!response.ok) throw new Error(`loaf dots: ${response.status}`);
+        return response.arrayBuffer();
+      })
+      .then((file) => {
+        if (stopped) return;
+        const dots = parseLoafDots(file);
+        let progress = 0;
+        let painter = null as ReturnType<typeof createLoafPainter>;
+
+        /** Fits the canvas to its box and draws the current moment. */
+        function fit() {
+          const width = Math.min(
+            MAX_CANVAS_WIDTH,
+            Math.round(root.clientWidth * window.devicePixelRatio),
+          );
+          if (!width || width === canvas!.width) return;
+          canvas!.width = width;
+          canvas!.height = Math.round((width * dots.frameHeight) / dots.frameWidth);
+          painter = createLoafPainter(dots, canvas!, inkOf(root));
+          painter?.paint(progress);
+        }
+
+        function bake() {
+          progress = 0;
+          painter?.paint(progress);
+          root.dataset.loafState = 'baking';
+          const start = performance.now();
+          const tick = (now: number) => {
+            progress = Math.min(1, Math.max(0, (now - start) / dots.durationMs));
+            painter?.paint(progress);
+            if (progress < 1) frame = requestAnimationFrame(tick);
+            else root.dataset.loafState = 'baked';
+          };
+          frame = requestAnimationFrame(tick);
+        }
+
+        fit();
+        if (!painter) throw new Error('loaf: no canvas');
+        root.dataset.loafState = 'raw';
+        resizeObserver = new ResizeObserver(fit);
+        resizeObserver.observe(root);
+
+        observer = new IntersectionObserver(
+          (entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            observer?.disconnect();
+            timer = window.setTimeout(bake, REST_BEFORE_BAKE_MS);
+          },
+          { threshold: IN_VIEW_SHARE },
+        );
+        observer.observe(root);
+
+        onClick = () => {
+          if (root.dataset.loafState === 'baked') bake();
+        };
+        root.addEventListener('click', onClick);
+      })
+      .catch(() => {
+        if (!stopped) root.dataset.loafState = 'still';
+      });
+
+    return () => {
+      stopped = true;
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      observer?.disconnect();
+      resizeObserver?.disconnect();
+      if (onClick) root.removeEventListener('click', onClick);
+    };
+  });
+</script>
