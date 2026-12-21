@@ -191,38 +191,68 @@ test.describe('flour page', () => {
 
   test('drawings: the bag stands on the line of its flour and nothing overlaps', async ({
     page,
-  }) => {
-    await page.goto(PAGE);
-    const rows = await page.locator('[data-flour-row]').evaluateAll((elements) =>
-      elements.map((row) => {
-        const box = (selector: string) => row.querySelector(selector)!.getBoundingClientRect();
-        const range = document.createRange();
-        range.selectNodeContents(row.querySelector('[data-flour-name]')!);
-        const text = range.getBoundingClientRect();
-        const line = box('.menu-card__line');
-        const card = row.closest('.menu-card')!.getBoundingClientRect();
-        return {
-          bag: box('[data-bag-symbol]').toJSON(),
-          text: { left: text.left, right: text.right, top: text.top, bottom: text.bottom },
-          protein: box('[data-flour-protein]').toJSON(),
-          line: { left: line.left, right: line.right, height: line.height },
-          cardLeft: card.left,
-        };
-      }),
-    );
-    expect(rows).toHaveLength(9);
-    for (const row of rows) {
-      // Bag, name, protein from left to right, none on another. On the
-      // phone the bag hangs left of the line, inside the card.
-      expect(row.bag.left).toBeGreaterThanOrEqual(row.cardLeft + 4);
-      expect(row.text.left).toBeGreaterThanOrEqual(row.bag.right + 4);
-      expect(row.protein.left).toBeGreaterThanOrEqual(row.text.right + 8);
-      expect(row.protein.right).toBeLessThanOrEqual(row.line.right + 0.5);
-      // The bag is centred on the name and does not make the line taller.
-      const bagMiddle = (row.bag.top + row.bag.bottom) / 2;
-      const textMiddle = (row.text.top + row.text.bottom) / 2;
-      expect(Math.abs(bagMiddle - textMiddle)).toBeLessThan(3);
-      expect(row.line.height).toBeLessThan(19);
+  }, testInfo) => {
+    // 2026-12-21, Valentin: "Fehler mit 'Weizenvollkorn' über der Punktlinie
+    // am Handy: ja, beheben." Phones are checked at 360, 390 and 430.
+    const widths = isMobile(testInfo.project.name) ? [360, 390, 430] : [0];
+    for (const width of widths) {
+      if (width) await page.setViewportSize({ width, height: 844 });
+      await page.goto(PAGE);
+      const rows = await page.locator('[data-flour-row]').evaluateAll((elements) =>
+        elements.map((row) => {
+          const box = (selector: string) => {
+            const rect = row.querySelector(selector)!.getBoundingClientRect();
+            return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+          };
+          const range = document.createRange();
+          range.selectNodeContents(row.querySelector('[data-flour-name]')!);
+          const text = range.getBoundingClientRect();
+          const line = row.querySelector('.menu-card__line')!.getBoundingClientRect();
+          return {
+            name: row.querySelector('[data-flour-name]')!.textContent!.trim(),
+            bag: box('[data-bag-symbol]'),
+            text: { left: text.left, right: text.right, top: text.top, bottom: text.bottom },
+            leader: box('.menu-card__leader'),
+            protein: box('[data-flour-protein]'),
+            line: { left: line.left, right: line.right, height: line.height },
+            cardLeft: row.closest('.menu-card')!.getBoundingClientRect().left,
+          };
+        }),
+      );
+      expect(rows).toHaveLength(9);
+      for (const row of rows) {
+        const label = `${row.name} at ${width || 'desktop'}`;
+        // Bag left of the name; on the phone it hangs left of the line,
+        // inside the card.
+        expect(row.bag.left, label).toBeGreaterThanOrEqual(row.cardLeft + 4);
+        expect(row.text.left, label).toBeGreaterThanOrEqual(row.bag.right + 4);
+        // Name, leader and protein never overlap: leader and protein follow
+        // the name on its line, or (a long name on a narrow phone) stand
+        // together on the line under it, the leader from the left edge.
+        const below = row.protein.top >= row.text.bottom - 1;
+        if (below) {
+          expect(width, label).toBeGreaterThan(0);
+          expect(row.leader.top, label).toBeGreaterThanOrEqual(row.text.bottom - 1);
+          expect(row.leader.left, label).toBeLessThanOrEqual(row.text.left + 0.5);
+        } else {
+          expect(row.leader.left, label).toBeGreaterThanOrEqual(row.text.right + 4);
+          expect(row.leader.right - row.leader.left, label).toBeGreaterThanOrEqual(16);
+          expect(row.protein.left, label).toBeGreaterThanOrEqual(row.leader.right + 4);
+          // The line does not grow for the bag.
+          expect(row.line.height, label).toBeLessThan(19);
+        }
+        expect(row.protein.right, label).toBeLessThanOrEqual(row.line.right + 0.5);
+        // The bag is centred on the name.
+        const bagMiddle = (row.bag.top + row.bag.bottom) / 2;
+        const textMiddle = (row.text.top + row.text.bottom) / 2;
+        expect(Math.abs(bagMiddle - textMiddle), label).toBeLessThan(3);
+      }
+      // The case Valentin saw: at 360 and 390 the long Luna e Terra names
+      // carry their protein on the line under the name.
+      if (width === 360 || width === 390) {
+        const luna = rows.filter((row) => row.name === 'Weizenvollkorn').at(-1)!;
+        expect(luna.protein.top).toBeGreaterThanOrEqual(luna.text.bottom - 1);
+      }
     }
   });
 

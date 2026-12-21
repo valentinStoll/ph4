@@ -29,6 +29,12 @@
  *   - on the phone the protein stays on the flour's line (the leader too),
  *     and the video stands small at the right with its note left of it,
  *     the arrow pointing right, as on desktop.
+ * Leader and protein are one unit (`.menu-card__spec`): on a narrow phone a
+ * long name ("Weizenvollkorn", 360/390px) leaves too little room, so the
+ * unit moves under the name as a whole, the dots leading from the left to
+ * the protein at the right; the name, the dots and the value never overlap
+ * (2026-12-21, Valentin: "Fehler mit 'Weizenvollkorn' über der Punktlinie
+ * am Handy: ja, beheben.").
  * Before every flour name stands its bag of the flour finder, very small
  * (flour-page/FlourBagSymbol.astro, `[data-drawing-slot="flour-bag"]`;
  * which bag: src/lib/flourBagSymbols.ts): T55, T65 and 550 S-Fit are the
@@ -80,9 +86,11 @@ const VIDEO_NOTE = 'hier wird das mehl noch ganz traditionell gemahlen';
                     <span class="menu-card__name" data-flour-name>
                       {glueUnits(flour.name)}
                     </span>
-                    <span class="menu-card__leader" aria-hidden="true" />
-                    <span class="menu-card__value menu-card__value--spec" data-flour-protein>
-                      {glueUnits(`${flour.protein} Eiweiß`)}
+                    <span class="menu-card__spec">
+                      <span class="menu-card__leader" aria-hidden="true" />
+                      <span class="menu-card__value menu-card__value--spec" data-flour-protein>
+                        {glueUnits(`${flour.protein} Eiweiß`)}
+                      </span>
                     </span>
                   </p>
                   <p class="menu-card__description">{glueUnits(flour.description)}</p>

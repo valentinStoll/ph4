@@ -21,7 +21,9 @@
  * on the name's line on the phone too (the protein). `.menu-card__bag-slot`
  * is the place for a bag symbol before the name (the flours of chapter 01,
  * flour-page/FlourBagSymbol.astro); it takes no room while it is empty (the
- * blends of chapter 02 stay without a symbol).
+ * blends of chapter 02 stay without a symbol). `.menu-card__spec` holds the
+ * leader and the protein of a flour (FlourTable) as one unit; it only acts
+ * on the phone, where it moves under a long name as a whole (2026-12-21).
  */
 
 .menu-columns {
@@ -127,6 +129,12 @@
   display: none;
 }
 
+/* Leader and value as one unit (FlourTable): no box of its own on wide
+ * screens; on the phone it can move under a long name as a whole. */
+.menu-card__spec {
+  display: contents;
+}
+
 /* Dotted leader between name and value. */
 .menu-card__leader {
   flex: 1;
@@ -198,15 +206,33 @@
     display: none;
   }
 
-  /* A short value (the protein) stays on the name's line, with its leader. */
+  /* A short value (the protein) stays on the name's line, with its leader.
+   * The name keeps its width: where name, leader (16px at least) and
+   * protein do not fit on one line (a long name on a narrow phone), the
+   * leader and the protein move under the name together (.menu-card__spec),
+   * the dots from the left edge to the protein at the right. */
   .menu-card__line--keep {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 10px;
+    gap: 0 8px;
+  }
+
+  .menu-card__line--keep .menu-card__name {
+    flex: none;
+    max-width: 100%;
+  }
+
+  .menu-card__line--keep .menu-card__spec {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: baseline;
+    gap: 8px;
   }
 
   .menu-card__line--keep .menu-card__leader {
     display: block;
+    min-width: 16px;
   }
 
   /* A long flour name and its protein fill the line already, so the bag
@@ -226,9 +252,11 @@
     position: relative;
   }
 
+  /* Centred on the first line (the 13px name at line-height 1.35), also
+   * when the protein moved under the name. */
   .menu-card__line--keep .menu-card__bag-slot {
     position: absolute;
-    top: 50%;
+    top: calc(13px * 1.35 / 2);
     right: 100%;
     margin: 0 5px 0 0;
     transform: translateY(-50%);
