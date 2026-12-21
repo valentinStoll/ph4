@@ -66,7 +66,7 @@ function saidBy(drawing: StepDrawing, factor: number): string[] {
       // The measure, and the words of its caption ("1 cm tief, schräg").
       return [drawing.measure, 'tief', 'schräg'];
     case 'tin-rise':
-      // The measure, and the word of its caption ("1,5–2 cm unter dem rand").
+      // The measure, and the word of its caption ("1,5–2 cm luft zum rand").
       return [drawing.measure, 'Rand'];
     case 'rise':
       // The goal, and the words of its caption ("bis +50 % volumen").

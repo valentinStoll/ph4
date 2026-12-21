@@ -336,7 +336,8 @@ test('toast: no cut; three pieces rolled into the tin, then the rise in the tin'
       place,
       // No word "start": the dashed line is "before", as at the Stockgare.
       labels: ['1,5–2 cm'],
-      numbered: '1,5–2 cm unter dem rand',
+      // Valentin, 2026-12-21: reworded (draft).
+      numbered: '1,5–2 cm luft zum rand',
       wordsHeight: 15,
       frame: [164, 164],
       saidInStep: true,
