@@ -172,7 +172,7 @@ test('screen readers get the schedule as a list', async ({ page }) => {
 });
 
 // Aesthetics 2211b as taken over (Valentin 2026-12-21): the night in the
-// fridge is black, the oven is light again; 2px frame and dividers, a legend in
+// fridge is black, the oven is light again with heat lines; 2px frame and dividers, a legend in
 // fixed steps.
 test('fridge is the one black, the oven stays light, the frame is 2px', async ({ page }) => {
   const root = page.locator('figure[data-schedule][data-plan="nacht"]');
@@ -183,7 +183,16 @@ test('fridge is the one black, the oven stays light, the frame is 2px', async ({
       const style = getComputedStyle(
         segments.find((entry) => entry.matches(`[data-kind="${kind}"]`))!,
       );
-      return { colour: style.backgroundColor, image: style.backgroundImage };
+      const layer = getComputedStyle(
+        segments.find((entry) => entry.matches(`[data-kind="${kind}"]`))!,
+        '::before',
+      );
+      return {
+        colour: style.backgroundColor,
+        image: style.backgroundImage,
+        layer: layer.backgroundColor,
+        mask: layer.maskImage || layer.webkitMaskImage,
+      };
     };
     const style = segments.map((segment) => getComputedStyle(segment));
     const horizontal = segments[0].classList.contains('sh__segment');
@@ -204,10 +213,13 @@ test('fridge is the one black, the oven stays light, the frame is 2px', async ({
   });
   expect(look.fridge.colour).toBe(look.ink);
   expect(look.fridge.image).toContain('radial-gradient');
-  // Light: no ground colour of its own, a fine vertical groove on white.
-  expect(look.oven.colour).not.toBe(look.ink);
-  expect(look.oven.image).toContain('repeating-linear-gradient(90deg');
-  expect(look.oven.image).not.toBe(look.cool.image);
+  // Light: white ground, heat lines along the bar in ink (N1, Valentin
+  // 2026-12-21: "Vertikale Linien passen hier nicht").
+  expect(look.oven.colour).toBe('rgb(255, 255, 255)');
+  expect(look.oven.image).not.toContain('90deg');
+  expect(look.oven.layer).toBe(look.ink);
+  expect(look.oven.mask).toContain('svg');
+  expect(look.cool.mask).toBe('none');
   expect(look.outer).toBe('2px');
   expect(look.divider).toBe(2);
   const steps = look.legendLefts;

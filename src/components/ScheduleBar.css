@@ -74,12 +74,34 @@
 
 /*
  * Oven: light again next to the black night (Valentin 2026-12-21: "Der Ofen
- * muss dann aber wieder hell sein"). The fine vertical groove of 2211b,
- * turned round: 1px ink lines every 6px on white, so it stays apart from the
- * diagonal starter hatch and the plain white of cooling.
+ * muss dann aber wieder hell sein"), and no vertical lines (N1, Valentin
+ * 2026-12-21: "Vertikale Linien passen hier nicht"). Heat lines: 1px ink
+ * waves running along the bar, one every 7px (12px wave length), on white.
+ * Apart from the straight starter hatch, the dough dots and plain cooling.
+ * The wave is a mask over an ink layer, so its colour stays the token.
  */
 .schedule__fill--oven {
-  background: repeating-linear-gradient(90deg, var(--ink) 0 1px, #fff 1px 6px);
+  background: #fff;
+}
+
+/* Segments are placed absolutely; the legend swatch holds the layer itself. */
+.schedule__legend-swatch.schedule__fill--oven {
+  position: relative;
+}
+
+.schedule__fill--oven::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  pointer-events: none;
+  -webkit-mask: var(--schedule-heat-lines);
+  mask: var(--schedule-heat-lines);
+}
+
+.schedule {
+  --schedule-heat-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M0 3.5 Q3 1.5 6 3.5 T12 3.5' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E")
+    0 0 / 12px 7px;
 }
 
 /* On the black night the label stands in paper on a plain black plate, so the dots stay out of the letters. */
