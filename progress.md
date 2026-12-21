@@ -1390,7 +1390,7 @@ Verbatim:
 >
 > Nächster Schritt (erst nach meinem Go, mit Fable): Nimm mein Feedback zu den neun Gesamtrichtungen als Grundlage und mach mir neue Vorschläge, wie sich daraus etwas für meine Seite entwickeln lässt. Wie viele Richtungen, wie du kombinierst und was du daraus machst, entscheidest du selbst. Als Skizzen, auf der echten Seite nichts ändern.
 
-- [ ] 34 Weiterentwicklung der Richtungen (Fable): NOT STARTED, waits for Valentin's go. Base: the feedback above, docs 30 and 32, sketches in .shots/aesthetik/30/ and 32/ (sources in $TMPDIR/ae-30/scratch30 and $TMPDIR/ae-32). Sketches only, nothing on the real site. Note: the new flour page (MS) and the own hand font (HS) are the current state to sketch from.
+- [ ] 34 Weiterentwicklung der Richtungen (Synthese-Skizzen): GO from Valentin 2026-12-21, with Opus instead of Fable (verbatim: "Go für die Synthese-Skizzen aus meinem Feedback zu den neun Gesamtrichtungen, ABER mit Opus statt Fable."). Running. Base: the feedback above, docs 30 and 32, sketches in .shots/aesthetik/30/ and 32/ (sources in $TMPDIR/ae-30/scratch30 and $TMPDIR/ae-32). Sketches only, nothing on the real site. Note: the new flour page (MS) and the own hand font (HS) are the current state to sketch from.
 
 ## Taking over aesthetics versions onto the real site (2026-12-21, tag sicherung-vor-uebernahme)
 
@@ -1466,4 +1466,4 @@ Valentin (verbatim, 2026-12-21):
 - Builds on the takeover state (U1–U4, U6): new palette, 2406a menu, 2311b photos.
 - Valentin (verbatim, 2026-12-21 20:1x): "Modell: Struktur, Kürzen und Texte mit Opus, sofort. Nur die neuen Zeichnungen (Korn-Querschnitt, Tüten-Symbole) mit Fable, nachdem Fable wieder geht. / Ab jetzt Fable nur noch gezielt für die wichtigsten Gestaltungsaufgaben: neue Zeichnungen, Animationen und Gestaltungsentwürfe. Alles andere, auch Einbau, Struktur und Texte, mit Opus. Reihenfolge für Fable: 1. Laib mit Animation, 2. Echtheits-Testseite, 3. Synthese-Skizzen, 4. Zeichnungen der Mehl-Seite. Echtheits-Testseite und Synthese-Skizzen erst nach meinem Go." (Model rule added to CLAUDE.md.)
 - [ ] MS2 Mehl-Seite Runde 2, structure, shortening and texts (Opus): running
-- [ ] MS3 Mehl-Seite drawings: grain cross-section, bag symbols (Fable): 4th in the Fable queue
+- [ ] MS3 Mehl-Seite drawings: grain cross-section, bag symbols (Fable). Valentin: "die mehl seite kommt noch vor der synthese skizzen"; synthesis now runs on Opus, so the Fable queue is: 1. loaf, 2. authenticity test page (after go), 3. flour page drawings.
