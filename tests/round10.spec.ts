@@ -134,8 +134,7 @@ test.describe('62. photos shown whole in their own ratio', () => {
     page,
   }, testInfo) => {
     test.skip(isMobile(testInfo.project.name), 'no photo popup on touch');
-    await open(page, '');
-    await page.locator('#mehl-uebersicht summary').click();
+    await open(page, 'mehl/');
     const bread = page.locator('.overview-bread', { hasText: 'Landbrot' });
     await bread.locator('a').hover();
     const img = bread.locator('[data-overview-photo] img');
@@ -153,9 +152,8 @@ test.describe('64. dotted bread names on the home page', () => {
   test('accent dotted underline, hover shows the photo; touch: plain link', async ({
     page,
   }, testInfo) => {
-    await open(page, '');
-    const overview = page.locator('#mehl-uebersicht');
-    await overview.locator('summary').click();
+    await open(page, 'mehl/');
+    const overview = page.locator('#speisekarte');
     // The photo symbol of block 60 is gone (round 12, block 72: only the touch
     // eye and its overlay carry svgs).
     await expect(

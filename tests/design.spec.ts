@@ -103,7 +103,6 @@ test.describe('M-01 motion tokens', () => {
     expect(await read('.morph-nav')).toBe('0.35s | cubic-bezier(0.65, 0, 0.35, 1)');
     expect(await read('.faq-item__plus')).toBe(`0.35s | ${EASE}`);
     expect(await read('.recipe-row__name')).toBe(`0.2s | ${EASE}`);
-    expect(await read('.home-fold__plus')).toBe(`0.35s | ${EASE}`);
   });
 });
 
@@ -305,7 +304,8 @@ test.describe('M-03 type scale', () => {
     await page.goto(HOME);
     expect(await sizeOf('.faq-item__plus')).toBe('40px');
     expect(await sizeOf('.faq-item__question')).toBe('40px');
-    expect(await sizeOf('.home-fold__plus')).toBe('40px');
+    // Since 2026-12-21 the flour sheet is chapter 01 of the flour page.
+    await page.goto(`${basePath()}mehl/`);
     expect(await sizeOf('.flour-sheet__fine-print')).toBe('15px');
     await page.goto(`${basePath()}rezepte/br-03-roggenmischbrot/`);
     expect(await sizeOf('.sh__end')).toBe('16px');
@@ -454,10 +454,11 @@ test.describe('M-06 section rhythm', () => {
     await page.evaluate(() => document.fonts.ready);
     const sectionGap = isMobile(page) ? 30 : 120;
     const pageEndGap = isMobile(page) ? 48 : 120;
-    expect(await gapBetween(page, '.home-recipes .recipe-list', '.home-flour .home-sheet')).toBe(
+    // 2026-12-21: starter, the flour block, the recipes, the FAQ.
+    expect(await gapBetween(page, '.home-flour-block .home-sheet', '.home-recipes__heading')).toBe(
       sectionGap,
     );
-    expect(await gapBetween(page, '.home-flour .home-sheet', '.home-lessons__heading')).toBe(
+    expect(await gapBetween(page, '.home-recipes .recipe-list', '.home-lessons__heading')).toBe(
       sectionGap,
     );
     // FAQ -> "Über pH4", ink to ink: the last question has no rule below it,
@@ -518,10 +519,9 @@ test.describe('M-08 crumb preview and overlay', () => {
   const isMobileProject = (name: string) => name.startsWith('mobile');
 
   const openOverview = async (page: import('@playwright/test').Page) => {
-    await page.goto(HOME);
+    await page.goto(`${HOME}mehl/`);
     await page.evaluate(() => document.fonts.ready);
-    await page.locator('#mehl-uebersicht summary').click();
-    return page.locator('#mehl-uebersicht');
+    return page.locator('#speisekarte');
   };
 
   test('desktop: the preview fades in after a short delay and leaves at once', async ({
@@ -756,45 +756,41 @@ test.describe('M-10 FAQ tag above the question (phone)', () => {
 // ---------- M-11: both sheets with the same head ----------
 
 test.describe('M-11 sheet heads', () => {
-  test('"Über pH4" has the size, leading and content gap of "Mehle"', async ({ page }) => {
+  // Since 2026-12-21 the flour parts are the chapters of the flour page; their
+  // heads keep the size and leading the folds had.
+  test('"Über pH4" has the size and leading of the flour chapter heads', async ({ page }) => {
+    const read = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((heading) => {
+          const style = getComputedStyle(heading);
+          return {
+            size: style.fontSize,
+            leading:
+              Math.round((parseFloat(style.lineHeight) / parseFloat(style.fontSize)) * 100) / 100,
+          };
+        });
     await page.goto(HOME);
     await page.evaluate(() => document.fonts.ready);
-    await page.locator('#mehle summary, .home-flour .home-fold summary').first().click();
-    const heads = await page.evaluate(() => {
-      const read = (heading: Element, content: Element) => {
-        const style = getComputedStyle(heading);
-        return {
-          size: style.fontSize,
-          leading:
-            Math.round((parseFloat(style.lineHeight) / parseFloat(style.fontSize)) * 100) / 100,
-          gap: Math.round(
-            content.getBoundingClientRect().top - heading.getBoundingClientRect().bottom,
-          ),
-        };
-      };
-      const fold = document.querySelector('.home-flour .home-fold')!;
-      const foldBody = fold.querySelector('.home-fold__body')!;
-      return {
-        flour: {
-          ...read(fold.querySelector('.home-fold__heading')!, foldBody),
-          // The fold's gap is the top padding of its body.
-          gap: parseFloat(getComputedStyle(foldBody).paddingTop),
-        },
-        about: read(
-          document.querySelector('.home-about__head h2')!,
-          document.querySelector('.home-about__text')!,
-        ),
-      };
-    });
+    const about = await read('.home-about__head h2');
+    const aboutGap = await page.evaluate(() =>
+      Math.round(
+        document.querySelector('.home-about__text')!.getBoundingClientRect().top -
+          document.querySelector('.home-about__head h2')!.getBoundingClientRect().bottom,
+      ),
+    );
+    await page.goto(`${HOME}mehl/`);
+    const flour = await read('.flour-chapter__title');
     const isMobile = page.viewportSize()!.width < 768;
     if (isMobile) {
-      // Unchanged on the phone: both 34px; the photo follows the head.
-      expect(heads.about.size).toBe('34px');
-      expect(heads.flour.size).toBe('34px');
+      expect(about.size).toBe('34px');
+      expect(flour.size).toBe('34px');
       return;
     }
-    expect(heads.about.size).toBe('72px');
-    expect(heads.about).toEqual(heads.flour);
+    expect(about.size).toBe('72px');
+    expect(about).toEqual(flour);
+    expect(aboutGap).toBe(28);
   });
 });
 

@@ -126,6 +126,8 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
   });
 
   test('flour cards: no unit label, protein named "Eiweiß"', async ({ page }) => {
+    // The flour cards are chapter 01 of the flour page since 2026-12-21.
+    await page.goto(`${basePath()}mehl/`);
     await expect(page.locator('.flour-sheet__unit')).toHaveCount(0);
     await expect(page.locator('.flour-sheet')).not.toContainText('werte pro 100 g');
     const values = await page.locator('[data-flour-protein]').allTextContents();

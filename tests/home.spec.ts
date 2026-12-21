@@ -11,17 +11,7 @@ const ROW = '[data-recipe-row]';
 /** Hover photo: gap to the row's own name; rotation adds up to ~7px to its bounding box (px). */
 const PHOTO_NAME_GAP_MIN_PX = 8;
 const PHOTO_ROW_OVERHANG_PX = 24 + 8;
-const SECTION_ORDER = [
-  'wordmark',
-  'intro',
-  'starter',
-  'recipes',
-  'flours',
-  'flour-overview',
-  'flour-pantry',
-  'lessons',
-  'about',
-];
+const SECTION_ORDER = ['wordmark', 'intro', 'starter', 'flour', 'recipes', 'lessons', 'about'];
 /** Collection ids = recipe file names of the published recipes (the production build). */
 const RECIPE_IDS = builtRecipeIds();
 /** Rows with a photo (recipes without photos show a placeholder frame, no <picture>). */
@@ -235,9 +225,9 @@ test('no horizontal overflow', async ({ page }) => {
 
 // "Was kann ich heute backen?": version 05 of the check page, built
 // in on Valentin's word of 2026-12-20 (FlourFinder.astro, replaces the flour
-// bars of FlourPantry). Its own fold under the overview, section #mehl-vorrat.
+// bars of FlourPantry). Since 2026-12-21 chapter 03 of the flour page, #finder.
 test.describe('what can I bake with my flour', () => {
-  const SECTION = '#mehl-vorrat';
+  const SECTION = '#finder';
   const AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
   const isPhone = (projectName: string) => projectName.startsWith('mobile');
 
@@ -245,9 +235,8 @@ test.describe('what can I bake with my flour', () => {
   const openSection = async (page: Page) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(String(error)));
-    await page.goto(PAGE);
+    await page.goto(`${PAGE}mehl/`);
     await page.evaluate(() => document.fonts.ready);
-    await page.locator(`${SECTION} summary`).click();
     await expect(page.locator(`${SECTION} [data-bread]`).first()).toBeVisible();
     return errors;
   };
@@ -276,8 +265,8 @@ test.describe('what can I bake with my flour', () => {
     page,
   }) => {
     const errors = await openSection(page);
-    await expect(page.locator(`${SECTION} summary h2`)).toHaveText('Was kann ich heute backen?');
-    await expect(page.locator(`${SECTION} summary .draft-tag`)).toHaveText('entwurf');
+    await expect(page.locator(`${SECTION} h2`)).toHaveText('Was kannst du heute backen?');
+    await expect(page.locator(`${SECTION} .flour-chapter__head .draft-tag`)).toHaveText('entwurf');
     // The flour bars of FlourPantry are gone.
     await expect(page.locator('[data-flour-pantry], [data-pantry-row]')).toHaveCount(0);
 
@@ -687,114 +676,6 @@ test.describe('what can I bake with my flour', () => {
   }
 });
 
-// Valentin, 2026-12-20: "Teil 1 heißt 'Meine Mehle'. […] Der Halbsatz soll
-// auch zugeklappt sichtbar sein."
-test.describe('"Alles zum Mehl": headings and half sentences', () => {
-  const PARTS = [
-    ['#mehle', 'Meine Mehle', 'die Mehle, die ich gerade benutze, mit Mühle und Eiweiß'],
-    [
-      '#mehl-uebersicht',
-      'Anderes Mehl, anderes Brot',
-      'jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt',
-    ],
-    [
-      '#mehl-vorrat',
-      'Was kann ich heute backen?',
-      'auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen',
-    ],
-  ] as const;
-
-  for (const width of [1512, 1280, 390]) {
-    test(`the half sentence shows closed and open, nothing moves (${width} wide)`, async ({
-      page,
-    }, testInfo) => {
-      const phone = testInfo.project.name.startsWith('mobile');
-      test.skip(phone !== width < 768, 'each width in its own project');
-      await page.setViewportSize({ width, height: phone ? 844 : 900 });
-      await page.goto(PAGE);
-      await page.evaluate(() => document.fonts.ready);
-      const colors = await page.evaluate(() => {
-        // Inside the sheet: `--sheet` is set there. One probe per colour.
-        const read = (value: string) => {
-          const probe = document.createElement('span');
-          probe.style.cssText = `color: ${value}; transition: none`;
-          document.querySelector('.home-flour .home-fold')!.append(probe);
-          const color = getComputedStyle(probe).color;
-          probe.remove();
-          return color;
-        };
-        return { ink: read('var(--ink)'), sheet: read('var(--sheet)') };
-      });
-      /** Page coordinates of everything in a row. */
-      const rowBoxes = (part: string) =>
-        page
-          .locator(
-            `${part} summary, ${part} summary h2, ${part} [data-fold-sub], ${part} .home-fold__plus`,
-          )
-          .evaluateAll((all) =>
-            all.map((element) => {
-              const { left, top, width, height } = element.getBoundingClientRect();
-              // The "+" turns by 45° when open: its centre stays, its box grows.
-              const turns = element.classList.contains('home-fold__plus');
-              const box = turns
-                ? [left + width / 2 + window.scrollX, top + height / 2 + window.scrollY]
-                : [left + window.scrollX, top + window.scrollY, width, height];
-              return box.map((value) => Math.round(value * 10) / 10);
-            }),
-          );
-
-      for (const [part, title, sub] of PARTS) {
-        const summary = page.locator(`${part} summary`);
-        const line = summary.locator('[data-fold-sub]');
-        await expect(summary.locator('h2')).toHaveText(title);
-        // Closed: the half sentence stands under the heading, ink on the sheet.
-        await expect(page.locator(`${part} .home-fold__body`)).toBeHidden();
-        await expect(line).toBeVisible();
-        await expect(line).toContainText(sub);
-        // A working text: one "entwurf" mark per row, at the end of the half sentence.
-        await expect(summary.locator('.draft-tag')).toHaveCount(1);
-        await expect(line.locator('.draft-tag')).toHaveText('entwurf');
-        await expect(line).toHaveCSS('color', colors.ink);
-        await expect(line).toHaveCSS('font-size', phone ? '16px' : '20px');
-        await expect(summary).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-        const heading = (await summary.locator('h2').boundingBox())!;
-        const lineBox = (await line.boundingBox())!;
-        expect(lineBox.y).toBeGreaterThanOrEqual(heading.y + heading.height);
-        expect(lineBox.x).toBeCloseTo(heading.x, 0);
-        const plus = (await summary.locator('.home-fold__plus').boundingBox())!;
-        expect(lineBox.x + lineBox.width).toBeLessThanOrEqual(plus.x);
-        const closed = await rowBoxes(part);
-
-        // Open: the same row as a bar of ink, the half sentence in the sheet's tone.
-        await summary.click();
-        await expect(page.locator(`${part} .home-fold__body`)).toBeVisible();
-        await expect(line).toBeVisible();
-        await expect(summary).toHaveCSS('background-color', colors.ink);
-        await expect(line).toHaveCSS('color', colors.sheet);
-        await settleAnimations(page);
-        expect(await rowBoxes(part)).toEqual(closed);
-
-        // Closed again: as before.
-        await summary.click();
-        await expect(page.locator(`${part} .home-fold__body`)).toBeHidden();
-        await expect(summary).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-        await expect(line).toHaveCSS('color', colors.ink);
-        await settleAnimations(page);
-        expect(await rowBoxes(part)).toEqual(closed);
-      }
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        ),
-      ).toBe(0);
-      // The half sentences stay AA, closed and with every part open.
-      for (const [part] of PARTS) await page.locator(`${part} summary`).click();
-      const results = await new AxeBuilder({ page }).include('.home-flour').analyze();
-      expect(results.violations).toEqual([]);
-    });
-  }
-});
-
 // A touch device with the wide list: the eyes were stacked in the corner of
 // their bread (the phone layout alone placed them at their names).
 test.describe('what can I bake with my flour, on a touch tablet', () => {
@@ -804,10 +685,9 @@ test.describe('what can I bake with my flour, on a touch tablet', () => {
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'one project is enough');
-    await page.goto(PAGE);
+    await page.goto(`${PAGE}mehl/`);
     await page.evaluate(() => document.fonts.ready);
-    await page.locator('#mehl-vorrat summary').click();
-    const eyes = page.locator('#mehl-vorrat .bread__eye');
+    const eyes = page.locator('#finder .bread__eye');
     await expect(eyes).toHaveCount(15);
     const places = await eyes.evaluateAll((all) =>
       all.map((eye) => {
@@ -846,9 +726,8 @@ test.describe('what can I bake with my flour, without JavaScript', () => {
   test('every bread and name stands there as a link; the bags are a plain drawing', async ({
     page,
   }) => {
-    await page.goto(PAGE);
-    await page.locator('#mehl-vorrat summary').click();
-    const root = page.locator('#mehl-vorrat [data-flour-finder]');
+    await page.goto(`${PAGE}mehl/`);
+    const root = page.locator('#finder [data-flour-finder]');
     await expect(root.locator('[data-bread]')).toHaveCount(7);
     await expect(root.locator('[data-needs] a')).toHaveCount(15);
     for (const link of await root.locator('[data-needs] a').all()) await expect(link).toBeVisible();

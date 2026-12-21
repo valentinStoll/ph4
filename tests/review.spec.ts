@@ -125,15 +125,16 @@ test.describe('P-09: reduced motion, the sheet backdrop has no fade', () => {
   });
 });
 
-test.describe('P-10: home fold rows at least 44px tall on the phone', () => {
-  test('"Mehle" and "Anderes Mehl, anderes Brot" summaries', async ({ page }, testInfo) => {
+test.describe('P-10: flour page targets at least 44px tall on the phone', () => {
+  // The home folds are gone (2026-12-21); the flour page's chapter index takes their place.
+  test('chapter index links', async ({ page }, testInfo) => {
     test.skip(!isMobile(testInfo.project.name), 'phone only');
-    await page.goto(basePath());
+    await page.goto(`${basePath()}mehl/`);
     await page.evaluate(() => document.fonts.ready);
-    const summaries = page.locator('[data-home-fold] .home-fold__summary');
-    expect(await summaries.count()).toBeGreaterThanOrEqual(2);
-    for (const summary of await summaries.all()) {
-      const box = await summary.boundingBox();
+    const links = page.locator('.flour-page__index a');
+    expect(await links.count()).toBe(3);
+    for (const link of await links.all()) {
+      const box = await link.boundingBox();
       expect(box!.height).toBeGreaterThanOrEqual(44);
     }
   });

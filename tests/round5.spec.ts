@@ -116,7 +116,7 @@ test.describe('3. recipes and flour variants', () => {
     // Round 12, block 68: the link is the Mehl note under the description.
     await expect(page.locator('[data-flour-overview-note]')).toHaveAttribute(
       'href',
-      `${basePath()}#mehl-uebersicht`,
+      `${basePath()}mehl/#speisekarte`,
     );
   });
 
@@ -183,16 +183,16 @@ test.describe('3. recipes and flour variants', () => {
 
 test.describe('4. flour overview on home', () => {
   test('sits right below "Mehle" with one row per flour variant', async ({ page }) => {
-    await open(page, '');
-    const sections = await page
-      .locator('[data-home-section]')
-      .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.homeSection));
-    expect(sections.indexOf('flour-overview')).toBe(sections.indexOf('flours') + 1);
-    const overview = page.locator('#mehl-uebersicht');
-    await expect(overview.locator('h2')).toHaveText('Anderes Mehl, anderes Brot');
+    // Since 2026-12-21: chapter 02 of the flour page, after chapter 01.
+    await open(page, 'mehl/');
+    const chapters = await page
+      .locator('[data-flour-chapter]')
+      .evaluateAll((nodes) => nodes.map((node) => node.id));
+    expect(chapters.indexOf('speisekarte')).toBe(chapters.indexOf('herkunft') + 1);
+    const overview = page.locator('#speisekarte');
+    await expect(overview.locator('h2')).toHaveText('Was ich daraus backe');
     await expect(overview.locator('[data-overview-card]')).toHaveCount(4);
     await expect(overview.locator('[data-overview-row]')).toHaveCount(12);
-    await overview.locator('summary').click();
     const descriptions = await overview.locator('.menu-card__description').allInnerTexts();
     for (const description of descriptions) expect(description).not.toContain(':');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -204,8 +204,8 @@ test.describe('4. flour overview on home', () => {
     await open(page, 'rezepte/br-03-roggenmischbrot/');
     // Round 12, block 68: the Mehl note under the description.
     await page.locator('[data-flour-overview-note]').click();
-    await expect(page).toHaveURL(/#mehl-uebersicht$/);
-    await expect(page.locator('#mehl-uebersicht')).toBeInViewport();
+    await expect(page).toHaveURL(/#speisekarte$/);
+    await expect(page.locator('#speisekarte')).toBeInViewport();
   });
 });
 
@@ -287,17 +287,7 @@ test.describe('9. home structure', () => {
     const order = await page
       .locator('[data-home-section]')
       .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.homeSection));
-    expect(order).toEqual([
-      'wordmark',
-      'intro',
-      'starter',
-      'recipes',
-      'flours',
-      'flour-overview',
-      'flour-pantry',
-      'lessons',
-      'about',
-    ]);
+    expect(order).toEqual(['wordmark', 'intro', 'starter', 'flour', 'recipes', 'lessons', 'about']);
     await expect(page.locator('.home-intro a, .home-intro button')).toHaveCount(0);
     const starterLinks = page.locator('main a[href$="/starter/"]:visible');
     await expect(starterLinks).toHaveCount(1);
@@ -632,8 +622,8 @@ test.describe('15. PDF sheets: short lines, nothing cut', () => {
 
 test.describe('16. variant names', () => {
   test('buttons, overview and PDF use the final names', async ({ page }) => {
-    await open(page, '');
-    const overview = page.locator('#mehl-uebersicht');
+    await open(page, 'mehl/');
+    const overview = page.locator('#speisekarte');
     for (const name of ['Pain de Campagne', 'Weißbrot', 'Landbrot', 'Mischbrot', 'Bauernbrot'])
       await expect(overview).toContainText(name);
     await expect(overview).not.toContainText(/\b(Malzig|Herzhaft)\b/);
@@ -810,23 +800,17 @@ test.describe('22. flours as own section', () => {
   test('flour section sits above the overview and the FAQ, grouped by brand, video once per brand', async ({
     page,
   }) => {
+    // Since 2026-12-21 the flours are chapter 01 of the flour page, then the
+    // overview, then the finder; the FAQ on the home page has no flour entry.
     await open(page, '');
-    const sections = await page
-      .locator('[data-home-section]')
-      .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.homeSection));
-    // Round 7, block 41: Mehle, then the overview, then the FAQ. Einbau part 2:
-    // "Was kann ich heute backen?" stands between overview and FAQ.
-    expect(sections.indexOf('flours')).toBe(sections.indexOf('lessons') - 3);
-    expect(sections.indexOf('flour-overview')).toBe(sections.indexOf('lessons') - 2);
-    expect(sections.indexOf('flour-pantry')).toBe(sections.indexOf('lessons') - 1);
-    const flours = page.locator('[data-home-section="flours"]');
-    await expect(flours.locator('h2')).toHaveText('Meine Mehle');
     await expect(page.locator('.home-lessons .flour-sheet')).toHaveCount(0);
     await expect(
       page.locator('.home-lessons__item', { hasText: 'Welche Mehle verwende ich?' }),
     ).toHaveCount(0);
     // One mill video, in the Windotter card (round 7, blocks 46/49);
     // flour rows carry no origin.
+    await open(page, 'mehl/');
+    const flours = page.locator('#herkunft');
     await expect(page.locator('[data-origin-video]')).toHaveCount(1);
     await expect(
       flours
@@ -890,21 +874,20 @@ test.describe('33. times: no times on the home rows, rough totals, recommended p
   }
 });
 
-test.describe('34. flour overview and flours as folding sections', () => {
-  test('both sections fold like the FAQ, overview without "basis"', async ({ page }) => {
-    await open(page, '');
-    for (const [section, title] of [
-      ['flour-overview', 'Anderes Mehl, anderes Brot'],
-      ['flours', 'Meine Mehle'],
+test.describe('34. flour overview and flours, open on the flour page', () => {
+  // The folds are gone since 2026-12-21: both are open chapters of /mehl/.
+  test('both chapters are open, overview without "basis"', async ({ page }) => {
+    await open(page, 'mehl/');
+    for (const [id, title] of [
+      ['speisekarte', 'Was ich daraus backe'],
+      ['herkunft', 'Woher meine Mehle kommen'],
     ]) {
-      const root = page.locator(`[data-home-section="${section}"]`);
-      await expect(root.locator('summary h2')).toHaveText(title);
-      await expect(root.locator('.home-fold__body')).toBeHidden();
-      await root.locator('summary').click();
-      await expect(root.locator('.home-fold__body')).toBeVisible();
-      await expect(root.locator('details')).toHaveAttribute('open', '');
+      const root = page.locator(`#${id}`);
+      await expect(root.locator('h2')).toHaveText(title);
+      await expect(root.locator('.home-sheet')).toBeVisible();
     }
-    const overview = page.locator('[data-home-section="flour-overview"]');
+    await expect(page.locator('details')).toHaveCount(0);
+    const overview = page.locator('#speisekarte');
     await expect(overview).not.toContainText(/basis/i);
     // Round 7, block 41: no "noch nicht gebacken" any more.
     await expect(page.locator('main')).not.toContainText('noch nicht gebacken');
@@ -916,13 +899,12 @@ test.describe('34. flour overview and flours as folding sections', () => {
     ).toHaveCount(0);
   });
 
-  test('the recipe link opens the folded overview', async ({ page }) => {
+  test('the recipe link leads to the overview chapter', async ({ page }) => {
     await open(page, 'rezepte/br-02-vollkornbrot/');
     // Round 12, block 68: the Mehl note under the description.
     await page.locator('[data-flour-overview-note]').click();
-    await expect(page).toHaveURL(/#mehl-uebersicht$/);
-    await expect(page.locator('#mehl-uebersicht details')).toHaveAttribute('open', '');
-    await expect(page.locator('#mehl-uebersicht [data-overview-card]').first()).toBeVisible();
+    await expect(page).toHaveURL(/\/mehl\/#speisekarte$/);
+    await expect(page.locator('#speisekarte [data-overview-card]').first()).toBeVisible();
   });
 });
 

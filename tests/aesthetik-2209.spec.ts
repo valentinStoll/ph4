@@ -26,7 +26,8 @@ const roundedBoxes = (page: Page) =>
   });
 
 aesthetikTest('without ?stil= the cards of the flour sheet are rounded', async ({ page }) => {
-  await page.goto(HOME);
+  // The flour sheet is the flour page since 2026-12-21.
+  await page.goto(`${HOME}mehl/`);
   const rounded = await roundedBoxes(page);
   expect(rounded).toContain('menu-card');
 });

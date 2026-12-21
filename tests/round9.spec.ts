@@ -17,10 +17,7 @@ async function open(page: Page, path: string) {
 
 test.describe('61. fonts in "Mehle" and "Anderes Mehl, anderes Brot"', () => {
   test('only the site families, the right one per role, no system fallback', async ({ page }) => {
-    await open(page, '');
-    for (const id of ['#mehl-uebersicht', '[data-home-section="flours"]']) {
-      await page.locator(`${id} summary`).click();
-    }
+    await open(page, 'mehl/');
     await page.evaluate(() => document.fonts.ready);
     const roles = await page.evaluate(() => {
       const first = (selector: string) => {
@@ -32,14 +29,14 @@ test.describe('61. fonts in "Mehle" and "Anderes Mehl, anderes Brot"', () => {
         };
       };
       return {
-        heading: first('#mehl-uebersicht summary h2'),
-        cardTitle: first('#mehl-uebersicht .menu-card__title'),
-        flourName: first('#mehl-uebersicht [data-overview-flours]'),
-        bread: first('#mehl-uebersicht [data-overview-bread]'),
-        overviewText: first('#mehl-uebersicht .menu-card__description'),
+        heading: first('#speisekarte h2'),
+        cardTitle: first('#speisekarte .menu-card__title'),
+        flourName: first('#speisekarte [data-overview-flours]'),
+        bread: first('#speisekarte [data-overview-bread]'),
+        overviewText: first('#speisekarte .menu-card__description'),
         flourRowName: first('[data-flour-name]'),
         protein: first('[data-flour-protein]'),
-        flourText: first('[data-home-section="flours"] .menu-card__description'),
+        flourText: first('#herkunft .menu-card__description'),
         finePrint: first('.flour-sheet__fine-print'),
       };
     });
@@ -60,7 +57,7 @@ test.describe('61. fonts in "Mehle" and "Anderes Mehl, anderes Brot"', () => {
     await cdp.send('CSS.enable');
     const { root } = await cdp.send('DOM.getDocument', { depth: -1 });
     const used = new Set<string>();
-    for (const selector of ['#mehl-uebersicht *', '[data-home-section="flours"] *']) {
+    for (const selector of ['#speisekarte *', '#herkunft *']) {
       const { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector });
       for (const nodeId of nodeIds) {
         const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });

@@ -274,9 +274,8 @@ test.describe('53. recipe button', () => {
 
 test.describe('54. Mehle section', () => {
   async function openFlours(page: Page) {
-    await open(page, '');
-    const section = page.locator('[data-home-section="flours"]');
-    await section.locator('summary').click();
+    await open(page, 'mehl/');
+    const section = page.locator('#herkunft');
     await expect(section.locator('[data-flour-cards]')).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     await section.locator('.flour-sheet__video').scrollIntoViewIfNeeded();
@@ -380,9 +379,8 @@ test.describe('54. Mehle section', () => {
 
 test.describe('55. bread names link to their variant', () => {
   async function openOverview(page: Page) {
-    await open(page, '');
-    const overview = page.locator('#mehl-uebersicht');
-    await overview.locator('summary').click();
+    await open(page, 'mehl/');
+    const overview = page.locator('#speisekarte');
     await expect(overview.locator('[data-overview-card]').first()).toBeVisible();
     return overview;
   }

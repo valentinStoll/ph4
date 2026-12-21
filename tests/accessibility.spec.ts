@@ -142,9 +142,17 @@ test('text contrast is at least AA on concrete and paper', async ({ page }) => {
         const size = parseFloat(style.fontSize);
         const bold = Number(style.fontWeight) >= 700;
         const large = size >= 24 || (bold && size >= 18.66);
+        // The flour bag's name stands on the label field drawn in its SVG
+        // (FlourBag.astro): the field's fill is the backdrop.
+        const field = element.classList.contains('bag__name')
+          ? element.closest('.bag')?.querySelector('.bag__field')
+          : null;
+        const fieldFill = field ? parse(getComputedStyle(field).fill) : null;
         const value = ratio(
           color.slice(0, 3),
-          backdrop(clippedFill ? element.parentElement! : element),
+          fieldFill
+            ? fieldFill.slice(0, 3)
+            : backdrop(clippedFill ? element.parentElement! : element),
         );
         if (value < (large ? 3 : 4.5)) {
           out.push(

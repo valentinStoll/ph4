@@ -89,7 +89,6 @@ test.describe('70. photos are never cut', () => {
         await row.evaluate((r) => r.removeAttribute('data-active'));
     }
     if (!isMobile(testInfo.project.name)) {
-      await page.locator('#mehl-uebersicht summary').click();
       for (const bread of await page
         .locator('.overview-bread')
         .filter({ has: page.locator('[data-overview-photo] img') })
@@ -123,7 +122,7 @@ test.describe('68. Mehl note under the description, short arrow at it', () => {
         await expect(page.locator('.recipe-toggles [data-margin-note]')).toHaveCount(0);
         const note = page.locator('[data-flour-overview-note]');
         await expect(note).toBeVisible();
-        await expect(note).toHaveAttribute('href', /#mehl-uebersicht$/);
+        await expect(note).toHaveAttribute('href', /#speisekarte$/);
         await expect(note.locator('.margin-note__text')).toHaveText(
           'welches mehl was ergibt? hier lang',
         );
@@ -235,56 +234,30 @@ test.describe('69. Über pH4 on its own sheet (variant B)', () => {
   });
 });
 
-test.describe('76. Mehle and the overview on one sheet', () => {
-  test('kicker, both folds split by a rule, section gaps as elsewhere', async ({
-    page,
-  }, testInfo) => {
+test.describe('76. the flour block on its sheet', () => {
+  // Since 2026-12-21 "Alles zum Mehl" is the page /mehl/; the home page keeps a
+  // flour block on a sheet between the starter and the recipes.
+  test('flour block on a sheet, section gaps as elsewhere', async ({ page }, testInfo) => {
     await open(page, '');
-    await expectSheet(page, '.home-flour .home-sheet');
-    const sheet = page.locator('.home-flour .home-sheet');
-    const kicker = sheet.locator('.home-sheet__kicker');
-    await expect(kicker).toHaveText('Alles zum Mehl');
-    await expect(kicker).toHaveCSS('text-transform', 'uppercase');
-    await expect(kicker).toHaveCSS(
-      'color',
-      await page.evaluate(() => {
-        const probe = document.createElement('span');
-        probe.style.color = 'var(--accent)';
-        document.body.append(probe);
-        const color = getComputedStyle(probe).color;
-        probe.remove();
-        return color;
-      }),
-    );
-    const font = await kicker.evaluate((el) => getComputedStyle(el).fontFamily);
-    expect(font.toLowerCase()).toContain('mono');
-    await expect(sheet.locator('section.home-fold')).toHaveCount(3);
-    await expect(sheet.locator('#mehl-vorrat')).toBeVisible();
-    await expect(sheet.locator('#mehle')).toBeVisible();
-    await expect(sheet.locator('#mehl-uebersicht')).toBeVisible();
-    const overview = sheet.locator('#mehl-uebersicht');
-    await expect(overview).toHaveCSS('border-top-width', '2px');
-    await expect(overview).toHaveCSS('border-top-style', 'solid');
-
+    await expectSheet(page, '.home-flour-block .home-sheet');
     const gaps = await page.evaluate(() => {
       const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
-      const recipesEnd = box('.home-recipes').bottom;
-      const recipesPadding = parseFloat(
-        getComputedStyle(document.querySelector('.home-recipes')!).paddingBottom,
-      );
-      const lessons = document.querySelector('.home-lessons')!;
+      const recipes = document.querySelector('.home-recipes')!;
       return {
-        above: box('.home-flour__sheet').top - (recipesEnd - recipesPadding),
         below:
-          box('.home-lessons').top +
-          parseFloat(getComputedStyle(lessons).paddingTop) -
-          box('.home-flour__sheet').bottom,
+          box('.home-recipes').top +
+          parseFloat(getComputedStyle(recipes).paddingTop) -
+          box('.home-flour-block__sheet').bottom,
       };
     });
-    // Design round M-06: one --section-gap on the phone too (was 30 above, 34 below).
-    const expected = isMobile(testInfo.project.name) ? [30, 30] : [120, 120];
-    expect(Math.round(gaps.above)).toBe(expected[0]);
-    expect(Math.round(gaps.below)).toBe(expected[1]);
+    const expected = isMobile(testInfo.project.name) ? 30 : 120;
+    expect(Math.round(gaps.below)).toBe(expected);
+  });
+
+  test('every chapter of the flour page lies on a sheet', async ({ page }) => {
+    await open(page, 'mehl/');
+    for (const id of ['herkunft', 'speisekarte', 'finder'])
+      await expectSheet(page, `#${id} .home-sheet`);
   });
 });
 
@@ -325,9 +298,9 @@ test.describe('75. variant names "mit" and crumb captions per variant', () => {
     const html = await page.content();
     expect(html).not.toContain('Dunkel · Weizen');
     expect(html).not.toContain('Hell · Weizen');
-    await open(page, '');
+    await open(page, 'mehl/');
     const links = await page
-      .locator('#mehl-uebersicht a[href*="br-02-vollkornbrot"]')
+      .locator('#speisekarte a[href*="br-02-vollkornbrot"]')
       .evaluateAll((anchors) => anchors.map((a) => (a.textContent ?? '').trim()));
     expect(links).toEqual(
       expect.arrayContaining([
@@ -343,8 +316,7 @@ test.describe('75. variant names "mit" and crumb captions per variant', () => {
 test.describe('72. touch: eye next to each bread name opens the crumb photo', () => {
   test('desktop keeps the hover popup and shows no eye', async ({ page }, testInfo) => {
     test.skip(isMobile(testInfo.project.name), 'desktop only');
-    await open(page, '');
-    await page.locator('#mehl-uebersicht summary').click();
+    await open(page, 'mehl/');
     await expect(page.locator('[data-crumb-eye]').first()).toBeHidden();
   });
 
@@ -352,10 +324,9 @@ test.describe('72. touch: eye next to each bread name opens the crumb photo', ()
     page,
   }, testInfo) => {
     test.skip(!isMobile(testInfo.project.name), 'touch devices only');
-    await open(page, '');
-    await page.locator('#mehl-uebersicht summary').click();
-    const eyes = page.locator('#mehl-uebersicht [data-crumb-eye]');
-    const rows = page.locator('#mehl-uebersicht [data-overview-row]');
+    await open(page, 'mehl/');
+    const eyes = page.locator('#speisekarte [data-crumb-eye]');
+    const rows = page.locator('#speisekarte [data-overview-row]');
     await expect(eyes).toHaveCount(await rows.count());
     await expect(eyes.first()).toBeVisible();
 

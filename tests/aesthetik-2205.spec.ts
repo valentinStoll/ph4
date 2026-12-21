@@ -28,13 +28,13 @@ async function flourSheet(page: import('@playwright/test').Page) {
       ),
       radius: style('.menu-card').borderTopLeftRadius,
       rowRadius: style('.menu-card__row').borderTopLeftRadius,
-      leader: style('#mehle .menu-card__leader').borderBottomStyle,
-      titleColour: style('#mehle .menu-card__title').color,
-      valueColour: style('#mehle .menu-card__value').color,
-      breadColour: style('#mehl-uebersicht .overview-bread__link').color,
-      breadLine: style('#mehl-uebersicht .overview-bread__link').textDecorationStyle,
-      titleBackground: style('#mehle .menu-card__title').backgroundColor,
-      valueFigures: style('#mehle .menu-card__value').fontVariantNumeric,
+      leader: style('#herkunft .menu-card__leader').borderBottomStyle,
+      titleColour: style('#herkunft .menu-card__title').color,
+      valueColour: style('#herkunft .menu-card__value').color,
+      breadColour: style('#speisekarte .overview-bread__link').color,
+      breadLine: style('#speisekarte .overview-bread__link').textDecorationStyle,
+      titleBackground: style('#herkunft .menu-card__title').backgroundColor,
+      valueFigures: style('#herkunft .menu-card__value').fontVariantNumeric,
     };
   });
 }
@@ -44,11 +44,11 @@ aesthetikTest.describe('2205: the flour sheet with lines', () => {
     aesthetikTest(
       `2205${version}: square, ink, no dots, every text as before`,
       async ({ page }, testInfo) => {
-        await page.goto(HOME);
+        await page.goto(`${HOME}mehl/`);
         const before = await flourSheet(page);
         expect(before.radius).not.toBe('0px');
         expect(before.valueColour).toBe(ACCENT);
-        await page.goto(`${HOME}?stil=2205${version}`);
+        await page.goto(`${HOME}mehl/?stil=2205${version}`);
         const sheet = await flourSheet(page);
         // No text, value or order changes.
         expect(sheet.texts).toEqual(before.texts);
@@ -63,13 +63,13 @@ aesthetikTest.describe('2205: the flour sheet with lines', () => {
           expect(sheet.titleBackground).toBe(INK);
           expect(sheet.valueFigures).toContain('tabular-nums');
           // "Eiweiß" stays in every row: no new column head.
-          const proteins = await page.locator('#mehle [data-flour-protein]').allInnerTexts();
+          const proteins = await page.locator('#herkunft [data-flour-protein]').allInnerTexts();
           expect(proteins.length).toBeGreaterThan(0);
           expect(proteins.every((text) => text.includes('Eiweiß'))).toBe(true);
         }
         // The preview photo still hangs on the bread name (fine pointer only).
         if (!testInfo.project.name.startsWith('mobile')) {
-          const bread = page.locator('#mehl-uebersicht .overview-bread').first();
+          const bread = page.locator('#speisekarte .overview-bread').first();
           await bread.scrollIntoViewIfNeeded();
           await bread.locator('.overview-bread__link').hover();
           await expect(bread.locator('.overview-bread__photo')).toBeVisible();
@@ -77,8 +77,8 @@ aesthetikTest.describe('2205: the flour sheet with lines', () => {
           await expect(bread.locator('.overview-bread__link')).toHaveCSS('color', ACCENT);
         }
         const { violations } = await new AxeBuilder({ page })
-          .include('#mehle')
-          .include('#mehl-uebersicht')
+          .include('#herkunft')
+          .include('#speisekarte')
           .withTags(AA_TAGS)
           .analyze();
         expect(violations).toEqual([]);

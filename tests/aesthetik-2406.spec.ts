@@ -5,8 +5,10 @@ import { RECIPE, builtVersions, expectAxeClean, sidewaysOverflow } from './aesth
 // Aesthetics round, builder 27b: type proposal 6, the menu as an index
 // (`?stil=2406a|b`, src/aesthetik/2406-menu-index/): the code of the sheet
 // before every name, in b also the duration of the first plan on the right.
+// The flour page joined the menu on 2026-12-21: Starter, Mehl, recipes.
 const NAMES = [
   'Starter',
+  'Mehl',
   'Weizenbrot',
   'Vollkornbrot',
   'Roggenmischbrot',
@@ -75,7 +77,8 @@ for (const version of builtVersions(2406)) {
       expect(rows.map((row) => row.name)).toEqual(NAMES);
       expect(rows.map((row) => row.code)).toEqual([
         'ST-00',
-        ...NAMES.slice(1).map((_, index) => `BR-0${index + 1}`),
+        'MH-00',
+        ...NAMES.slice(2).map((_, index) => `BR-0${index + 1}`),
       ]);
       expect(new Set(rows.map((row) => row.nameLeft)).size).toBe(1);
       for (const row of rows) expect(row.right).toBeLessThanOrEqual(row.contentRight + 1);
@@ -88,7 +91,8 @@ for (const version of builtVersions(2406)) {
         expect(rows[0].codeSize).toBe('14px');
         expect(rows[0].nameSize).toBe(phone ? '30px' : '40px');
         expect(rows[0].duration).toBeNull();
-        for (const row of rows.slice(1)) expect(row.duration).toMatch(/^ca\. \d+ h$/);
+        expect(rows[1].duration).toBeNull();
+        for (const row of rows.slice(2)) expect(row.duration).toMatch(/^ca\. \d+ h$/);
       }
       expect(await sidewaysOverflow(page)).toBe(0);
     });

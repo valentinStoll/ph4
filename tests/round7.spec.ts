@@ -11,9 +11,8 @@ async function open(page: Page, path: string) {
 }
 
 async function openOverview(page: Page) {
-  await open(page, '');
-  const overview = page.locator('#mehl-uebersicht');
-  await overview.locator('summary').click();
+  await open(page, 'mehl/');
+  const overview = page.locator('#speisekarte');
   await expect(overview.locator('[data-overview-card]').first()).toBeVisible();
   return overview;
 }
@@ -102,23 +101,15 @@ const plain = (text: string) =>
     .trim();
 
 test.describe('41/44. flour overview as menu cards', () => {
-  test('home order: Mehle, overview, FAQ', async ({ page }) => {
-    await open(page, '');
+  test('flour page order: Mehle, overview, finder', async ({ page }) => {
+    // Since 2026-12-21 the three flour parts are the chapters of /mehl/.
+    await open(page, 'mehl/');
     const order = await page
-      .locator('[data-home-section]')
-      .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.homeSection));
-    const flours = order.indexOf('flours');
-    expect(order.slice(flours, flours + 4)).toEqual([
-      'flours',
-      'flour-overview',
-      'flour-pantry',
-      'lessons',
-    ]);
-    for (const section of ['flours', 'flour-overview'])
-      await expect(page.locator(`[data-home-section="${section}"] summary h2`)).toHaveCSS(
-        'text-transform',
-        'uppercase',
-      );
+      .locator('[data-flour-chapter]')
+      .evaluateAll((nodes) => nodes.map((node) => node.id));
+    expect(order).toEqual(['herkunft', 'speisekarte', 'finder']);
+    for (const id of order)
+      await expect(page.locator(`#${id} h2`)).toHaveCSS('text-transform', 'uppercase');
   });
 
   test('cards and rows carry Valentin’s exact wording', async ({ page }) => {
@@ -173,7 +164,7 @@ test.describe('41/44. flour overview as menu cards', () => {
       expect(Math.abs(box.width - boxes[0].width)).toBeLessThanOrEqual(1);
     }
     for (let i = 1; i < boxes.length; i++) expect(boxes[i].y).toBeGreaterThan(boxes[i - 1].bottom);
-    const body = await overview.locator('.home-fold__body').boundingBox();
+    const body = await overview.locator('[data-flour-overview]').boundingBox();
     expect(Math.abs(boxes[0].width - body!.width)).toBeLessThanOrEqual(1);
     const card = await cards.first().evaluate((el) => {
       const style = getComputedStyle(el);
@@ -284,9 +275,8 @@ test.describe('46/48. mill video large beside Molen de Windotter', () => {
   test('mp4 only, muted loop inline with poster; right of the rows or below on mobile', async ({
     page,
   }, testInfo) => {
-    await open(page, '');
-    const flours = page.locator('[data-home-section="flours"]');
-    await flours.locator('summary').click();
+    await open(page, 'mehl/');
+    const flours = page.locator('#herkunft');
     const figure = flours.locator('[data-origin-video]');
     const video = figure.locator('video');
     await expect(video).toHaveJSProperty('muted', true);
@@ -481,9 +471,8 @@ test.describe('49. Mehle as menu cards', () => {
   test('one card per brand with Valentin’s lines, every flour with protein and leader', async ({
     page,
   }) => {
-    await open(page, '');
-    const section = page.locator('[data-home-section="flours"]');
-    await section.locator('summary').click();
+    await open(page, 'mehl/');
+    const section = page.locator('#herkunft');
     const cards = section.locator('[data-flour-brand]');
     await expect(cards).toHaveCount(BRANDS.length);
     for (const [index, [brand, rows]] of BRANDS.entries()) {
@@ -541,7 +530,7 @@ test.describe('42. concentric radii', () => {
   });
 
   test('cards and their nested boxes use the system', async ({ page }, testInfo) => {
-    await open(page, '');
+    await open(page, 'mehl/');
     await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
     const radius = (selector: string) =>
       page

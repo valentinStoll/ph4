@@ -60,12 +60,11 @@ test.describe('home lessons', () => {
   });
 
   test('flour section shows one menu card per brand (round 7, block 49)', async ({ page }) => {
-    const item = page.locator('[data-home-section="flours"]');
-    // Round 6, block 34: the section folds like the FAQ and starts closed.
-    await expect(item.locator('details')).not.toHaveAttribute('open', '');
-    await expect(item.locator('[data-flour-cards]')).toBeHidden();
-    await item.locator('summary').click();
-    await expect(item.locator('h2')).toHaveText('Meine Mehle');
+    // Since 2026-12-21 chapter 01 of the flour page, open.
+    await open(page, '/mehl/');
+    const item = page.locator('#herkunft');
+    await expect(item.locator('[data-flour-cards]')).toBeVisible();
+    await expect(item.locator('h2')).toHaveText('Woher meine Mehle kommen');
     await expect(item.locator('.flour-sheet__intro')).toContainText('pro 100 g');
     // Round 8, block 54: one line of small print instead of three rules.
     await expect(item.locator('.flour-sheet__fine-print')).toHaveCount(1);
