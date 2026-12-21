@@ -252,7 +252,7 @@ export const STYLES_A: StyleProposal[] = [
       {
         id: 'b',
         label: 'Schild: kleines Papierschild mit 2-px-Rand, Name, Blattnummer, Zutaten, Maße',
-        built: false,
+        built: true,
       },
     ],
   },
