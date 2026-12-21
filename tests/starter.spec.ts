@@ -72,11 +72,13 @@ test('hero and the whole jar art are in the first screen (laptop, desktop)', asy
   expect(jarBox.y + jarBox.height).toBeLessThanOrEqual(viewport.height);
 });
 
-// The far right of the head stays empty (Valentin, 2026-12-21: the rise curve
-// is gone; a new graphic is picked later).
-test('no graphic at the far right of the head', async ({ page }) => {
+// The far right of the head: the type plate (Valentin, 2026-12-21: "Oben
+// p3."; tests/starter-schild.spec.ts), no longer the rise curve.
+test('the type plate stands at the far right of the head, the rise curve is gone', async ({
+  page,
+}) => {
   await expect(page.locator('[data-starter-rise-curve]')).toHaveCount(0);
-  await expect(page.locator('.page-hero__end')).toHaveCount(0);
+  await expect(page.locator('.page-hero__end [data-type-plate]')).toHaveCount(1);
 });
 
 test('no horizontal overflow, no axe violations', async ({ page }) => {
