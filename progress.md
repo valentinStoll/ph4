@@ -1430,12 +1430,12 @@ Valentin (verbatim):
 
 - Agent cap: up to 5 until 2026-12-21 22:00, then 2–3 again. Changed by Valentin (verbatim): "Änderung: Bis 21:50 dürfen bis zu 7 Agenten gleichzeitig laufen. Danach gilt wieder die normale Regel mit 2 bis 3."
 - Split (Opus, parallel, separate files):
-  - [ ] U1 Farbe und Schrift: thema 1, 2312b, 2309b, 2401a, 2404a, 2405a, 2407a, 2408a, 2402b
+  - [x] U1 Farbe und Schrift: thema 1 6d2244e, 2312b b5ef6de, 2309b ebf8766, 2401a 2f5efcf, 2404a 091870a, 2405a 7a4570a (not on title-block fields and flour toggle: they wrapped), 2407a 678ba16, 2408a 6976542, 2402b 1317fcf. Contrast on the darkest 1 %: ink 6.78, grey 4.91, pencil 5.18. Leftovers for U6: MorphNav padding transition (2309b); redundant rules in DraftTag/DetailPhoto; round7.spec.ts:281 (mill video < 240 px) red, probably from MS2.
   - [x] U2 Glas: 2203c 53b69c1 (the stage word field inside the jar removed; the stage stays only in the rows beside it; jar text max 13 px), 2306b 4da8fb0 (14 bubbles, ×2 mark turns blue). For U6: switches 2203/2306 now without effect; aesthetik-2203/2306 specs will fail; folders can be cleaned.
   - [x] U3 Zeitplan und Zeichnungen: 2211b 16c8c86 (fridge black with light dots; oven light with 1px ink grooves on white, an assumption: SPEC had oven = ink), 2212a 43a3f07, 2207a 6bdde3a. For U6: aesthetics switches 2211/2212/2207 now double-apply, their default tests fail; PhotoPlaceholder still imports PhotoPendingFrame from src/aesthetik; move the figure rule into DetailPhoto; SPEC §1/§6 outdated. For U1: hard-coded colours left in ScheduleBar.css.
   - [x] U4 Anhänger, Fotos, Menü: 2307b bd1e354 (tag touches photo or parts-list edge briefly while swinging: question), 2311b b0a8cfd, 2406a 9c938c0 (rows 45 px). For U6: switches 2307/2311 double-apply, 2406 folder unused, aesthetik-2406 spec fails. Note: incoming/fotos has weissbrot.heic, weissbrot-krume.heic, valentin.heic without edited versions: Valentin should run npm run fotos.
   - [ ] U5 Laib (Fable): 2202a plus a new realistic rise-and-burst animation (replaces 2305). Tried 2026-12-21 20:05: Fable not available until 2026-12-23 20:00. A session-only reminder resumes it on 2026-12-23 20:04; if the session has ended, resume it by hand.
-  - [ ] U6 Integration (Opus, after U1–U4): aesthetics registry/gallery marks "übernommen", variant tests, normal-build checksums, shared baselines after review, full gates, report with screenshots
+  - [ ] U6 Integration (Opus): running. Scope:: aesthetics registry/gallery marks "übernommen", variant tests, normal-build checksums, shared baselines after review, full gates, report with screenshots
 
 ## Flour page, round 2 (queued: Fable, start automatically after U5 Laib)
 

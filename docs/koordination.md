@@ -21,11 +21,8 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| U1 Farbe und Schrift (Opus) | thema 1, 2312b, 2309b, 2401a, 2404a, 2405a, 2407a, 2408a, 2402b onto the real site | src/styles/tokens.css, base.css, global type/colour/hover CSS, HomeLessons |
-| U2 Glas (Opus) | 2203c, 2306b | StarterJar, jar areas of home and starter |
-| U3 Zeitplan und Zeichnungen (Opus) | 2211b, 2212a, 2207a | ScheduleBar*, ScheduleChip, schedule.ts, StepDrawings, DrawingPatterns, WorkPlan box drawings, PhotoPlaceholder |
-| U4 Anhänger, Fotos, Menü (Opus) | 2307b, 2311b, 2406a | ObjectTag*, recipe photo components, MorphNav |
 | U5 Laib (Fable) | 2202a plus a new realistic animation | OvenSpringLoaf, loaf area of home |
+| U6 Integration (Opus) | integrate the takeover: aesthetics cleanup, leftovers, SPEC, checksums, baselines, full gates | any file needed for integration |
 
 ## Anfragen
 
