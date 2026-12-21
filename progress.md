@@ -1537,7 +1537,7 @@ Valentin (verbatim, 2026-12-21):
 - [ ] L2 Laib, second version (Fable): plan docs/laib-plan.md from his loaf photos, then build. Shots .shots/laib-2/.
 - [ ] ST2 Starter (Fable): p3 type plate at the top (date = today, client-side, daily), tiny plaque on phones; p4 culture plate lower on the page. Shots .shots/starter-2/.
 - [ ] M4 Mehl-Seite direct orders (Opus): Luna e Terra Weizenmehl out, phone overflow, hand notes beside the headings, "backe", way back out. Shots .shots/mehl-4/.
-- [ ] MV Mehl-Seite variants (Fable, mockups only): bags from 03 in 01, a new way to show what goes into each flour at the grain, chapter markers. Doc docs/mehl-varianten.md, shots .shots/mehl-varianten/.
+- [x] MV Mehl-Seite variants (Fable): 3b45943, docs/mehl-varianten.md, shots .shots/mehl-varianten/ (V1 Reihe, V2 Stückliste, V3 Sieb). Recommends mixing: grain V3 Sieb, bags 48 px (V2) with the shelf line of V3, chapter markers as the V1 Schriftfeld. Waiting for Valentin's pick.
 - [x] K1 (Opus): 81b3798 (OG card reads public/assets/loaf-baked.webp, follows L2 automatically; favicon stays), 9f37812 (BR-05 caption "1,5–2 cm unter dem rand" → "1,5–2 cm luft zum rand", draft via TODO(valentin) in DRAFT_CAPTIONS; no visible "entwurf" because words in drawings carry no draft mark, Valentin 2026-12-20). Shots .shots/k1/. Found recipe.spec:496 mobile BR-02 Schriftfeld cut 6, handed to N1.
 - [ ] After all: one integration pass with the full suite and baseline renewal.
 - [ ] E33 Echtheits-Testseite (Fable) running: /aesthetik/echtheit/, before/after pairs E1… plus the 5 (+1) sheets from 31.
