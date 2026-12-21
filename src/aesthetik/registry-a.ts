@@ -66,7 +66,7 @@ export const STYLES_A: StyleProposal[] = [
       {
         id: 'b',
         label: 'Der ganze Schritt schwarz mit feiner Rille, Temperaturen groß',
-        built: false,
+        built: true,
       },
     ],
   },
