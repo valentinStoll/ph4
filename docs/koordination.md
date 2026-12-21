@@ -21,7 +21,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| U6 Integration (Opus) | integrate the takeover: aesthetics cleanup, leftovers, SPEC, checksums, baselines, full gates | any file needed for integration |
+| N1 Nacharbeiten (Opus) | oven pattern, jar legend, flour note, phone tag, BR-02 tag collision, remove StarterRiseCurve, DrawingPatterns ink | ScheduleBar, StarterJar, mehl page note, ObjectTag + objectTagPlacements, starter head, DrawingPatterns, SPEC, baselines |
 
 ## Anfragen
 
