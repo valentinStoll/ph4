@@ -8,7 +8,13 @@
 import type { ColourTheme } from './types';
 
 export const THEMES: ColourTheme[] = [
-  { id: 1, title: 'Thema 1', summary: 'Palette folgt.', built: false },
+  {
+    id: 1,
+    title: 'Rohbau',
+    summary:
+      'Dieselben Stoffe, weiter auseinander: dunklere Wand, helleres Blatt, tieferes Schwarz. Das Blatt liegt sichtbar auf der Wand.',
+    built: true,
+  },
   { id: 2, title: 'Thema 2', summary: 'Palette folgt.', built: false },
   { id: 3, title: 'Thema 3', summary: 'Palette folgt.', built: false },
 ];

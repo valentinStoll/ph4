@@ -18,6 +18,8 @@ import MorphNav from '../components/MorphNav.astro';
 import AesthetikPanel from '../aesthetik/AesthetikPanel.astro';
 import AesthetikRuntime from '../aesthetik/AesthetikRuntime.astro';
 import AesthetikThemes from '../aesthetik/AesthetikThemes.astro';
+import AreaBBody from '../aesthetik/b/AreaBBody.astro';
+import AreaBHead from '../aesthetik/b/AreaBHead.astro';
 import { DEFAULT_OG_IMAGE, SITE_NAME, THEME_COLOR } from '../config';
 import { AESTHETIK_ENABLED } from '../lib/aesthetik';
 import { absoluteUrl, withBase } from '../lib/url';
@@ -92,6 +94,7 @@ const ogImageUrl = siteIsReal ? absoluteUrl(ogImage, Astro.site) : withBase(ogIm
     <ClientRouter />
     {AESTHETIK_ENABLED && <AesthetikRuntime />}
     {AESTHETIK_ENABLED && <AesthetikThemes />}
+    {AESTHETIK_ENABLED && <AreaBHead />}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {/* Noindex pages (404, test pages) have no canonical URL of their own. */}
@@ -130,6 +133,7 @@ const ogImageUrl = siteIsReal ? absoluteUrl(ogImage, Astro.site) : withBase(ogIm
     </main>
     <Footer />
     {AESTHETIK_ENABLED && <AesthetikPanel />}
+    {AESTHETIK_ENABLED && <AreaBBody />}
   </body>
 </html>
 
