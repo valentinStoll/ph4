@@ -33,8 +33,7 @@ function shownTag(page: import('@playwright/test').Page) {
       top: Math.round(box.top - document.querySelector('h1')!.getBoundingClientRect().bottom),
       width: Math.round(box.width),
       rest: getComputedStyle(tag).getPropertyValue('--tag-rest').trim(),
-      eyelet: style('.object-tag__eyelet')?.borderTopWidth,
-      string: style('.object-tag__string--front')?.strokeWidth,
+      string: style('.object-tag__string')?.strokeWidth,
       headGround: style('.title-block__head')?.backgroundColor,
       numberColour: style('.title-block__grid > .title-block__field:first-child dd')?.color,
       drawingShown: drawing ? drawing.getClientRects().length > 0 : false,
@@ -49,9 +48,9 @@ aesthetikTest.describe('2206: the hang tag with a stronger line', () => {
       // Phones show the small tag since N1 (Valentin, 2026-12-21); the 2206
       // switch of the closed round was built for the large one.
       aesthetikTest.skip(mobile, 'the small tag on phones is not part of the round');
+      // The eyelet ring is gone since E3b (2026-12-22); the hole and the string stay.
       await page.goto(RECIPE);
       const before = await shownTag(page);
-      expect(before.eyelet).toBe('1px');
       await page.goto(`${RECIPE}?stil=2206${version}`);
       const tag = await shownTag(page);
       // No word and no value is lost, the tag hangs where it hung.
@@ -60,7 +59,6 @@ aesthetikTest.describe('2206: the hang tag with a stronger line', () => {
       expect(tag.top).toBe(before.top);
       expect(tag.width).toBe(before.width);
       expect(tag.rest).toBe('3deg');
-      expect(tag.eyelet).toBe('2px');
       if (!mobile) expect(tag.string).toBe('2px');
       if (version === 'a') expect(tag.drawingShown).toBe(before.drawingShown);
       if (version === 'b') {

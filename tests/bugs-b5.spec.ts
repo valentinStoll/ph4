@@ -58,7 +58,11 @@ test('B-043: legend swatches for teig and auskühlen differ', async ({ page }) =
   const fills = await page.evaluate(() => {
     const read = (kind: string) => {
       const el = document.querySelector(`.schedule__legend-swatch.schedule__fill--${kind}`);
-      return el ? getComputedStyle(el).backgroundImage : null;
+      if (!el) return null;
+      // The dough dots sit in a masked ::before layer since E5a (2026-12-22).
+      const style = getComputedStyle(el);
+      const layer = getComputedStyle(el, '::before');
+      return [style.backgroundColor, style.backgroundImage, layer.maskImage].join(' | ');
     };
     return { dough: read('dough'), cool: read('cool') };
   });
@@ -173,7 +177,7 @@ test('B-052: Schriftfeld values stay inside their cells', async ({ page }) => {
         // laid flat, its cells are plain boxes.
         await page.addStyleTag({
           content:
-            '.object-tag__card, .object-tag__pendulum { rotate: none !important; animation: none !important; transition: none !important; }',
+            '.object-tag__card, .object-tag__pendulum, .object-tag__outline { rotate: none !important; animation: none !important; transition: none !important; }',
         });
         const problems = await page.evaluate(() => {
           const out: string[] = [];

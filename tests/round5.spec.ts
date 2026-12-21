@@ -1004,7 +1004,7 @@ test.describe('39. starter page', () => {
     // there and its sheet is 1px wider than the face.
     await page.addStyleTag({
       content:
-        '.object-tag__card, .object-tag__pendulum { rotate: none !important; animation: none !important; transition: none !important; }',
+        '.object-tag__card, .object-tag__pendulum, .object-tag__outline { rotate: none !important; animation: none !important; transition: none !important; }',
     });
     const shownCard = page.locator('.object-tag:visible .title-block');
     const block = (await shownCard.boundingBox())!;

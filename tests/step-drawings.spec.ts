@@ -385,13 +385,26 @@ test('toast: no cut; three pieces rolled into the tin, then the rise in the tin'
         { length: 121 },
         (_, step) => path.getPointAtLength((length * step) / 120).y,
       );
-      return heights.filter(
-        (height, index) =>
-          index > 0 &&
-          index < heights.length - 1 &&
-          height < heights[index - 1] &&
-          height <= heights[index + 1],
-      ).length;
+      // A dome counts once the line climbs 1 unit from its low; the hand's unrest
+      // (E6a, 2026-12-22) adds dips far smaller than that.
+      let domes = 0;
+      let reference = heights[0];
+      let climbing = false;
+      for (const height of heights) {
+        if (!climbing) {
+          if (height > reference) reference = height;
+          else if (reference - height >= 1) {
+            climbing = true;
+            reference = height;
+            domes += 1;
+          }
+        } else if (height < reference) reference = height;
+        else if (height - reference >= 1) {
+          climbing = false;
+          reference = height;
+        }
+      }
+      return domes;
     });
   expect(crests).toBe(3);
   // No cut drawing anywhere on the toast.
@@ -495,10 +508,11 @@ test('focaccia: the tin from above with its dimples and one dimple in section in
         thickness: press.floor - press.top,
         fingerWidth: finger.width,
         doughWidth: dough.width,
-        // The dough stands still between the two frames.
+        // The dough stands still between the two frames; the hand's unrest (E6a,
+        // 2026-12-22) moves its surface by less than a unit.
         sameDough:
           JSON.stringify(box(pressed, 'tin')) === JSON.stringify(box(sprung, 'tin')) &&
-          box(pressed, 'pressed').y === box(sprung, 'sprung').y,
+          Math.abs(box(pressed, 'pressed').y - box(sprung, 'sprung').y) < 1,
         tinStroke: getComputedStyle(pressed.querySelector('[data-dimple="tin"]')!).strokeWidth,
         doughStroke: getComputedStyle(pressed.querySelector('[data-dimple="pressed"]')!)
           .strokeWidth,
@@ -508,8 +522,8 @@ test('focaccia: the tin from above with its dimples and one dimple in section in
   expect(depths.fingerReach).toBeGreaterThan(0.85);
   expect(depths.sprung).toBeGreaterThan(0.35);
   expect(depths.sprung).toBeLessThan(0.7);
+  expect(depths.thickness).toBeCloseTo(30, 0);
   expect(depths).toMatchObject({
-    thickness: 30,
     fingerWidth: 19,
     doughWidth: 132,
     sameDough: true,

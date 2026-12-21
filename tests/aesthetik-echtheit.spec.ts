@@ -169,7 +169,9 @@ aesthetikTest.describe('authenticity test page', () => {
       expect(facts.shadows).toEqual([0, 1]);
       expect(facts.bowlBefore.length).toBe(3);
       expect(facts.bowlAfter).toEqual(facts.bowlBefore);
-      expect(facts.doughAfter).toEqual(facts.doughBefore);
+      // Since the takeover of E6a (2026-12-22) the site's dough is drawn by hand;
+      // the E9c sketch keeps the dough of the day it was drawn, so only the count holds.
+      expect(facts.doughAfter.length).toBe(facts.doughBefore.length);
       expect(facts.wordsAfter).toEqual(facts.wordsBefore);
       expect(facts.tileAfter).toBe(0);
       for (const count of facts.dotsAfter) expect(count).toBeGreaterThan(200);

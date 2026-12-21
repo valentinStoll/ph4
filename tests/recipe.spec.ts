@@ -518,7 +518,7 @@ test.describe('hydration and flour shares', () => {
       // The tag hangs 3° askew and sways: laid flat, its cells are plain boxes.
       await page.addStyleTag({
         content:
-          '.object-tag__card, .object-tag__pendulum { rotate: none !important; animation: none !important; transition: none !important; }',
+          '.object-tag__card, .object-tag__pendulum, .object-tag__outline { rotate: none !important; animation: none !important; transition: none !important; }',
       });
       const row = page.locator(`${ASIDE} [data-bakers-fields]:not([hidden])`);
       const style = (locator: ReturnType<Page['locator']>) =>
