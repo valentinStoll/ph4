@@ -42,30 +42,125 @@ test.describe('flour page', () => {
     await expect(page.locator('[data-flour-finder]')).toBeVisible();
   });
 
-  test('a transition in the own hand stands between two chapters', async ({ page }) => {
+  test('a transition in the own hand leads into every chapter', async ({ page }) => {
     await page.goto(PAGE);
     const transitions = page.locator('[data-flour-transition]');
-    await expect(transitions).toHaveCount(2);
+    // Round 2: one between the intro and 01 too.
+    await expect(transitions).toHaveCount(3);
     const hand = await page.evaluate(() =>
       getComputedStyle(document.documentElement).getPropertyValue('--font-hand').trim(),
     );
     const firstFamily = hand.split(',')[0].replace(/["']/g, '').trim();
-    for (let index = 0; index < 2; index += 1) {
+    for (let index = 0; index < 3; index += 1) {
       const transition = transitions.nth(index);
       await expect(transition.locator('.draft-tag')).toHaveText('entwurf');
       const family = await transition
         .locator('.margin-note__text')
         .evaluate((element) => getComputedStyle(element).fontFamily);
       expect(family).toContain(firstFamily);
-      // Between chapter n and n + 1 in the document.
-      const between = await transition.evaluate((element) => {
+      // Right before chapter index + 1 in the document.
+      const before = await transition.evaluate((element) => {
         const chapters = [...document.querySelectorAll('[data-flour-chapter]')];
         const follows = (a: Element, b: Element) =>
           Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
         return chapters.findIndex((chapter) => follows(element, chapter));
       });
-      expect(between).toBe(index + 1);
+      expect(before).toBe(index);
+      // Round 2: the mark stands right behind the last word, on its line.
+      const gap = await transition.evaluate((element) => {
+        const text = element.querySelector('.margin-note__text')!;
+        const tag = element.querySelector('.draft-tag')!;
+        const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+        let last: Text | null = null;
+        while (walker.nextNode()) {
+          const node = walker.currentNode as Text;
+          if (node.data.trim() && !tag.contains(node)) last = node;
+        }
+        const range = document.createRange();
+        range.selectNodeContents(last!);
+        const word = [...range.getClientRects()].at(-1)!;
+        const mark = tag.getBoundingClientRect();
+        return { dx: mark.left - word.right, dy: Math.abs(mark.top - word.top) };
+      });
+      expect(gap.dx).toBeGreaterThanOrEqual(0);
+      expect(gap.dx).toBeLessThanOrEqual(14);
+      expect(gap.dy).toBeLessThanOrEqual(12);
     }
+  });
+
+  test('round 2: no old headings, the protein sentence on top, the way on at the end', async ({
+    page,
+  }) => {
+    await page.goto(PAGE);
+    const body = (await page.locator('main').innerText()).toLowerCase();
+    expect(body).not.toContain('anderes mehl, anderes brot');
+    expect(body).not.toContain('was kann ich heute backen');
+    await expect(page.locator('h2, h3', { hasText: /^Meine Mehle$/ })).toHaveCount(0);
+    const intro = page.locator('.flour-page__intro');
+    await expect(intro).toContainText('Eiweißgehalt');
+    await expect(intro.locator('.draft-tag')).toHaveCount(1);
+    const end = page.locator('[data-flour-end]');
+    await expect(end).toBeVisible();
+    const links = end.locator('a');
+    await expect(links).toHaveCount(2);
+    await expect(links.nth(0)).toHaveAttribute('href', `${HOME}#rezepte`);
+    await expect(links.nth(1)).toHaveAttribute('href', `${HOME}starter/`);
+    // The way on comes after the finder.
+    const after = await end.evaluate((element) =>
+      Boolean(
+        document.querySelector('#finder')!.compareDocumentPosition(element) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      ),
+    );
+    expect(after).toBe(true);
+  });
+
+  test('round 2: chapters 01 and 02 lie in two columns on wide screens, one on phones', async ({
+    page,
+  }, testInfo) => {
+    await page.goto(PAGE);
+    const lefts = async (selector: string) =>
+      page
+        .locator(selector)
+        .evaluateAll((cards) => [
+          ...new Set(cards.map((card) => Math.round(card.getBoundingClientRect().left))),
+        ]);
+    const mobile = isMobile(testInfo.project.name);
+    expect((await lefts('#herkunft [data-flour-brand]')).length).toBe(mobile ? 1 : 2);
+    expect((await lefts('#speisekarte [data-overview-card]')).length).toBe(mobile ? 1 : 2);
+    // The cards keep their order, the mill with the video first.
+    await expect(page.locator('#herkunft [data-flour-brand]').first()).toHaveClass(
+      /flour-sheet__card--video/,
+    );
+    // Every word stays: all flours and all variants are there and visible.
+    await expect(page.locator('#herkunft [data-flour-row]:visible')).toHaveCount(10);
+    await expect(page.locator('#speisekarte [data-overview-row]:visible')).toHaveCount(12);
+    // The protein stays on the flour's line, on phones too.
+    const row = page.locator('#herkunft [data-flour-row]').first();
+    const [name, protein] = await Promise.all([
+      row.locator('[data-flour-name]').boundingBox(),
+      row.locator('[data-flour-protein]').boundingBox(),
+    ]);
+    expect(Math.abs(name!.y - protein!.y)).toBeLessThan(6);
+  });
+
+  test('round 2: the drawing slots are there and show nothing yet', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('[data-drawing-slot="grain-section"]')).toHaveCount(1);
+    await expect(page.locator('[data-drawing-slot="flour-bag"]')).toHaveCount(10);
+    await expect(page.locator('[data-drawing-slot="mix-bag"]')).toHaveCount(12);
+    const visible = await page
+      .locator('[data-drawing-slot]')
+      .evaluateAll(
+        (slots) =>
+          slots.filter((slot) => slot.childElementCount > 0 || slot.textContent!.trim() !== '')
+            .length,
+      );
+    expect(visible).toBe(0);
+    for (const slot of await page.locator('[data-drawing-slot]').all()) {
+      await expect(slot).toHaveAttribute('aria-hidden', 'true');
+    }
+    await expect(page.locator('[data-drawing-slot="flour-bag"]').first()).toBeHidden();
   });
 
   test('an anchor scrolls its chapter into view below the menu pill', async ({ page }) => {
@@ -134,7 +229,7 @@ test.describe('flour page', () => {
   test('targets are 44px on phones and axe is clean', async ({ page }, testInfo) => {
     await page.goto(PAGE);
     if (isMobile(testInfo.project.name)) {
-      for (const link of await page.locator('.flour-page__index a').all()) {
+      for (const link of await page.locator('.flour-page__index a, [data-flour-end] a').all()) {
         expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       }
     }
@@ -199,10 +294,11 @@ test.describe('home and menu lead to the flour page', () => {
 
   test('the recipe page flour note leads to chapter 02', async ({ page }) => {
     await page.goto(`${HOME}rezepte/br-01-weizenbrot/`);
-    await expect(page.locator('[data-flour-overview-note]').first()).toHaveAttribute(
-      'href',
-      `${HOME}mehl/#speisekarte`,
-    );
+    const note = page.locator('[data-flour-overview-note]').first();
+    await expect(note).toHaveAttribute('href', `${HOME}mehl/#speisekarte`);
+    // Round 2: Valentin's own wording, no draft mark.
+    await expect(note).toHaveText('welches mehl für welches brot');
+    await expect(note.locator('.draft-tag')).toHaveCount(0);
   });
 
   test('the menu lists Starter, Mehl, then the recipes', async ({ page }) => {

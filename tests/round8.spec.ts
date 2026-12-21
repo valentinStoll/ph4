@@ -282,9 +282,7 @@ test.describe('54. Mehle section', () => {
     return section;
   }
 
-  test('handwritten note points at the mill video, beside it or under it', async ({
-    page,
-  }, testInfo) => {
+  test('handwritten note points at the mill video, beside it', async ({ page }) => {
     const section = await openFlours(page);
     const note = section.locator('.flour-sheet__video-note:visible');
     await expect(note).toHaveCount(1);
@@ -309,22 +307,14 @@ test.describe('54. Mehle section', () => {
         rows: [...document.querySelectorAll('.flour-sheet__card--video [data-flour-row]')].map(box),
       };
     });
-    if (isMobile(testInfo.project.name)) {
-      // Under the video: the tip just below it, in the middle 30 % of its width.
-      expect(tip.y).toBeGreaterThanOrEqual(video.bottom);
-      expect(tip.y).toBeLessThanOrEqual(video.bottom + 16);
-      const width = video.right - video.left;
-      expect(tip.x).toBeGreaterThanOrEqual(video.left + width * 0.35);
-      expect(tip.x).toBeLessThanOrEqual(video.left + width * 0.65);
-    } else {
-      // Beside the video: the tip just left of it, on its body (10–90 % height).
-      expect(tip.x).toBeGreaterThanOrEqual(video.left - 8);
-      expect(tip.x).toBeLessThanOrEqual(video.left + 1);
-      const height = video.bottom - video.top;
-      expect(tip.y).toBeGreaterThanOrEqual(video.top + height * 0.1);
-      expect(tip.y).toBeLessThanOrEqual(video.top + height * 0.9);
-      expect(text.right).toBeLessThan(video.left);
-    }
+    // Beside the video at every width (flour page round 2: on the phone too):
+    // the tip just left of it, on its body (10–90 % height).
+    expect(tip.x).toBeGreaterThanOrEqual(video.left - 8);
+    expect(tip.x).toBeLessThanOrEqual(video.left + 1);
+    const height = video.bottom - video.top;
+    expect(tip.y).toBeGreaterThanOrEqual(video.top + height * 0.1);
+    expect(tip.y).toBeLessThanOrEqual(video.top + height * 0.9);
+    expect(text.right).toBeLessThan(video.left);
     for (const row of rows) {
       const overlaps = !(
         row.right <= text.left ||

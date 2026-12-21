@@ -124,7 +124,7 @@ test.describe('68. Mehl note under the description, short arrow at it', () => {
         await expect(note).toBeVisible();
         await expect(note).toHaveAttribute('href', /#speisekarte$/);
         await expect(note.locator('.margin-note__text')).toHaveText(
-          'welches mehl was ergibt? hier lang',
+          'welches mehl für welches brot',
         );
         const geometry = await note.evaluate((link) => {
           const shaft = link.querySelector<SVGPathElement>('[data-arrow-shaft]')!;

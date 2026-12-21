@@ -151,21 +151,27 @@ test.describe('41/44. flour overview as menu cards', () => {
     }
   });
 
-  test('cards stacked in full width (no grid); hover radius concentric with the card', async ({
+  test('cards stacked, in two columns on wide screens (flour page round 2); hover radius concentric with the card', async ({
     page,
-  }) => {
+  }, testInfo) => {
     const overview = await openOverview(page);
     const cards = overview.locator('[data-overview-card]');
     const boxes = await cards.evaluateAll((nodes) =>
       nodes.map((node) => node.getBoundingClientRect().toJSON()),
     );
-    for (const box of boxes) {
-      expect(Math.abs(box.x - boxes[0].x)).toBeLessThanOrEqual(1);
-      expect(Math.abs(box.width - boxes[0].width)).toBeLessThanOrEqual(1);
+    const body = (await overview.locator('[data-flour-overview]').boundingBox())!;
+    const lefts = [...new Set(boxes.map((box) => Math.round(box.x)))];
+    const mobile = testInfo.project.name.startsWith('mobile');
+    // Phones: one stack in full width. From 1100px: two stacks side by side.
+    expect(lefts.length).toBe(mobile ? 1 : 2);
+    for (const box of boxes) expect(Math.abs(box.width - boxes[0].width)).toBeLessThanOrEqual(1);
+    if (mobile) expect(Math.abs(boxes[0].width - body.width)).toBeLessThanOrEqual(1);
+    // In each stack the cards follow each other without overlapping.
+    for (const left of lefts) {
+      const stack = boxes.filter((box) => Math.abs(box.x - left) <= 1);
+      for (let i = 1; i < stack.length; i++)
+        expect(stack[i].y).toBeGreaterThan(stack[i - 1].bottom);
     }
-    for (let i = 1; i < boxes.length; i++) expect(boxes[i].y).toBeGreaterThan(boxes[i - 1].bottom);
-    const body = await overview.locator('[data-flour-overview]').boundingBox();
-    expect(Math.abs(boxes[0].width - body!.width)).toBeLessThanOrEqual(1);
     const card = await cards.first().evaluate((el) => {
       const style = getComputedStyle(el);
       return {
