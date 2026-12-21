@@ -1373,7 +1373,7 @@ Valentin (verbatim):
 > Danach Bericht mit Screenshots bei 1512 und 390, alle Entwürfe wörtlich.
 
 - Runs AFTER HS (both touch FlourOverview, the normal-build checksums and the baselines). Model Opus (build-in and draft texts; Fable is not available until 2026-12-23 20:00).
-- [ ] MS Mehl-Seite (Opus): running (Valentin: "mehl seite kannst du schon starten"). No aesthetics pixel baseline (round closed, waits for Valentin's decision); only keep the suite green.
+- [x] MS Mehl-Seite (Opus): 8027ed7, a5e4c68, 52198e9, c024d44. /mehl/ with three open chapters (#herkunft, #speisekarte, #finder), two hand transitions, home flour block "Dann das Mehl", nav item. All new words drafts in src/content/site.ts FLOUR_PAGE. Gates green, full suite 5626 passed (1 flaky aesthetik-2404 passes on rerun), no renewed baselines. 8 proposals and 5 questions in the report. (Valentin: "mehl seite kannst du schon starten"). No aesthetics pixel baseline (round closed, waits for Valentin's decision); only keep the suite green.
 
 ## Valentin's feedback on the nine whole-page directions (30 and 32), 2026-12-21
 

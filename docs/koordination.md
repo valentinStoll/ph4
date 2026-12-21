@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| MS Mehl-Seite (Opus) | new flour page /mehl/, home flour block, nav item | src/pages/mehl*, src/pages/index.astro, MorphNav, FlourOverview and flour components, tests and baselines touched |
 
 ## Anfragen
 
@@ -31,6 +30,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| MS Mehl-Seite | flour page /mehl/, home block, nav | 8027ed7, a5e4c68, 52198e9, c024d44 |
 | HS Handschrift | own hand font replaces Rock Salt and Caveat | 6015722, f0eb7b7 |
 | 28 Prüfer | check, 4 fixes, videos, gallery, ergebnis.md | b2e0afa, 4225f1c, 2efe184, 30f6e49, 67505c3, 781635f, 6976694, 3d69e02 |
 | 32 Gesamtrichtungen II | six more whole-page directions | fbd0816 |
