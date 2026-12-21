@@ -360,4 +360,24 @@ export const STYLES_B: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2409,
+    title: 'Masse und Linie',
+    summary:
+      'Die Display-Schrift bekommt eine zweite, leichtere Stufe aus derselben Familie: kleine Zeilen atmen, Unterzeilen werden Linie.',
+    area: 'B',
+    tryPath: '/rezepte/br-01-weizenbrot/',
+    versions: [
+      {
+        id: 'a',
+        label: 'kleine Display-Zeilen von 16 bis 20 px in 800 statt 900',
+        built: true,
+      },
+      {
+        id: 'b',
+        label: 'Unterzeilen der Umschalter in Display 400, 14 px, statt Mono',
+        built: false,
+      },
+    ],
+  },
 ];

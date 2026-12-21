@@ -1,0 +1,120 @@
+---
+/**
+ * Type proposal 9, mass and line (`?stil=2409a|b`, builder 27b).
+ * The display face gets a second, lighter step from its own family. The
+ * static cuts 400, 800 and 900 of Big Shoulders Display stand as local files
+ * under their own family name (OFL 1.1, LICENSE-big-shoulders-display.txt,
+ * from @fontsource/big-shoulders-display 5.3.1); with a version on, that
+ * family leads --font-display, so every display line keeps its 900 and only
+ * the lines named below take another cut. Without the attribute no rule uses
+ * the family and no file loads.
+ * a: the small display lines of 16 to 20 px (toggle fields, "detail",
+ *    "genießen", the amount factors, the object name of the hang tag, the
+ *    names in the equipment sheet, the move under a step drawing) in 800
+ *    instead of 900: at that size the counters of 900 close up. With 2407a
+ *    on, "detail" is a mono label and stays so.
+ * b: the second line of the flour toggles ("550 S-Fit + 1050") in display
+ *    400 at 14 px instead of mono 10 px: mass above, line below, from one
+ *    family. The names above keep 900.
+ * Carrier: <style> only.
+ */
+---
+
+<style is:global>
+  @font-face {
+    font-family: 'Big Shoulders Display Masse';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('./big-shoulders-display-latin-400-normal.woff2') format('woff2');
+    unicode-range:
+      U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+      U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: 'Big Shoulders Display Masse';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('./big-shoulders-display-latin-ext-400-normal.woff2') format('woff2');
+    unicode-range:
+      U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+      U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+      U+A720-A7FF;
+  }
+
+  @font-face {
+    font-family: 'Big Shoulders Display Masse';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 800;
+    src: url('./big-shoulders-display-latin-800-normal.woff2') format('woff2');
+    unicode-range:
+      U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+      U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: 'Big Shoulders Display Masse';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 800;
+    src: url('./big-shoulders-display-latin-ext-800-normal.woff2') format('woff2');
+    unicode-range:
+      U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+      U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+      U+A720-A7FF;
+  }
+
+  @font-face {
+    font-family: 'Big Shoulders Display Masse';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 900;
+    src: url('./big-shoulders-display-latin-900-normal.woff2') format('woff2');
+    unicode-range:
+      U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+      U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: 'Big Shoulders Display Masse';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 900;
+    src: url('./big-shoulders-display-latin-ext-900-normal.woff2') format('woff2');
+    unicode-range:
+      U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+      U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+      U+A720-A7FF;
+  }
+
+  html[data-stil-2409]:root {
+    --font-display: 'Big Shoulders Display Masse', 'Big Shoulders Display', sans-serif;
+  }
+
+  /* ---------- a: small display lines in 800 ---------- */
+  html[data-stil-2409='a']:root
+    :is(
+      .recipe-toggles__button,
+      .plan-toggle__button,
+      .schedule__end,
+      .parts-list__factor,
+      .equipment-sheet__name,
+      .step-graphic__title,
+      .title-block__object
+    ),
+  html[data-stil-2409='a']:not([data-stil-2407]):root .detail-photo__label {
+    font-weight: 800;
+  }
+
+  /* ---------- b: the flour line in display 400 ---------- */
+  html[data-stil-2409='b']:root .recipe-toggles__flours {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+</style>
