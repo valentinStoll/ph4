@@ -1,0 +1,76 @@
+---
+/**
+ * Type proposal 1, protocol type (`?stil=2401a|b`, builder 27).
+ * a: the small mono labels that are grey today (field names of the title
+ *    block and the baker's percentages, the position numbers of the parts
+ *    list) stand in ink. Nothing moves.
+ * b: as a, and the mono type is set denser: Martian Mono in its variable
+ *    cut at width 87.5 and weight 500; the mono lines that stand at 12px
+ *    today go to 11px. Drawings (SVG) keep today's width and weight, so no
+ *    label of a drawing moves. The amounts of the parts list already stand
+ *    in fixed columns counted in `ch`; they follow the narrower type.
+ * The font files are local (OFL 1.1, LICENSE-martian-mono.txt, from
+ * @fontsource-variable/martian-mono 5.3.1) and load only when version b
+ * asks for the family. Carrier: <style> only.
+ */
+---
+
+<style is:global>
+  /* ---------- a and b: ink instead of grey ---------- */
+  html[data-stil-2401]:root .title-block dt,
+  html[data-stil-2401]:root .bakers-fields dt,
+  html[data-stil-2401]:root .parts-list__pos {
+    color: var(--ink);
+  }
+
+  /* ---------- b: denser ---------- */
+  @font-face {
+    font-family: 'Martian Mono Protokoll';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 800;
+    font-stretch: 75% 112.5%;
+    src: url('./martian-mono-latin-standard-normal.woff2') format('woff2-variations');
+    unicode-range:
+      U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+      U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: 'Martian Mono Protokoll';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 800;
+    font-stretch: 75% 112.5%;
+    src: url('./martian-mono-latin-ext-standard-normal.woff2') format('woff2-variations');
+    unicode-range:
+      U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+      U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+      U+A720-A7FF;
+  }
+
+  /*
+   * The variation settings inherit and only a variable font answers them, so
+   * they reach exactly the mono type; the other families are static.
+   */
+  html[data-stil-2401='b']:root {
+    --font-mono: 'Martian Mono Protokoll', 'Martian Mono', monospace;
+    font-variation-settings:
+      'wdth' 87.5,
+      'wght' 500;
+  }
+
+  /* Drawings keep the cut of today. */
+  html[data-stil-2401='b'] svg {
+    font-variation-settings:
+      'wdth' 100,
+      'wght' 400;
+  }
+
+  html[data-stil-2401='b']:root .t-mono,
+  html[data-stil-2401='b']:root .recipe-hero__plan,
+  html[data-stil-2401='b']:root .dimension-line__label,
+  html[data-stil-2401='b']:root .starter-jar__time {
+    font-size: 11px;
+  }
+</style>

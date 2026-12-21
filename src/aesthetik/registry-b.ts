@@ -90,4 +90,24 @@ export const STYLES_B: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2401,
+    title: 'Protokoll-Schrift',
+    summary:
+      'Kleine Angaben (Nummer, Dauer, Maß, Stand) sind Protokoll, kein Kleingedrucktes: in Tinte statt Grau, in Fassung b dichter gesetzt.',
+    area: 'B',
+    tryPath: '/rezepte/br-01-weizenbrot/',
+    versions: [
+      {
+        id: 'a',
+        label: 'Tinte: die grauen Mono-Angaben (Feldnamen, Positionsnummern) stehen in Tinte',
+        built: true,
+      },
+      {
+        id: 'b',
+        label: 'dicht: Martian Mono variabel, Breite 87,5, Gewicht 500, Zeilen von 12 px auf 11 px',
+        built: false,
+      },
+    ],
+  },
 ];
