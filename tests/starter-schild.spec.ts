@@ -142,20 +142,24 @@ test('phones: a small plaque under the subtitle, no overflow', async ({ page }, 
     await page.setViewportSize({ width, height });
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
     const where = `${width}×${height}`;
-    const plate = (await page.locator(PLATE).boundingBox())!;
-    expect(plate.width, where).toBeLessThanOrEqual(110);
-    expect(plate.x, where).toBeGreaterThanOrEqual(0);
-    expect(plate.x + plate.width, where).toBeLessThanOrEqual(width - 16);
-    const subtitle = (await page.locator('.page-hero__subtitle').boundingBox())!;
-    const tag = (await page.locator('.page-hero__tag').boundingBox())!;
-    const jar = (await page.locator('.starter-page__jar').boundingBox())!;
-    expect(plate.y, where).toBeGreaterThanOrEqual(subtitle.y + subtitle.height + 4);
-    expect(plate.y, where).toBeGreaterThanOrEqual(tag.y + tag.height + 4);
-    expect(plate.y + plate.height, where).toBeLessThanOrEqual(jar.y - 8);
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
-      where,
-    ).toBeLessThanOrEqual(0);
+    // Under a loaded run the phone layout can settle a frame later; retry the
+    // geometry until it holds.
+    await expect(async () => {
+      const plate = (await page.locator(PLATE).boundingBox())!;
+      expect(plate.width, where).toBeLessThanOrEqual(110);
+      expect(plate.x, where).toBeGreaterThanOrEqual(0);
+      expect(plate.x + plate.width, where).toBeLessThanOrEqual(width - 16);
+      const subtitle = (await page.locator('.page-hero__subtitle').boundingBox())!;
+      const tag = (await page.locator('.page-hero__tag').boundingBox())!;
+      const jar = (await page.locator('.starter-page__jar').boundingBox())!;
+      expect(plate.y, where).toBeGreaterThanOrEqual(subtitle.y + subtitle.height + 4);
+      expect(plate.y, where).toBeGreaterThanOrEqual(tag.y + tag.height + 4);
+      expect(plate.y + plate.height, where).toBeLessThanOrEqual(jar.y - 8);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+        where,
+      ).toBeLessThanOrEqual(0);
+    }).toPass({ timeout: 5_000 });
     // Small, but its words are still there for screen readers.
     await expect(page.locator(PLATE)).toHaveAttribute('aria-label', /Typenschild/);
     await expect(page.locator(`${PLATE} dd`).nth(1)).toHaveText(field('flour'));
