@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| 26 Umsetzer A (Fable) | area A "Dinge" per docs/aesthetik/25-auswahl.md | files listed for area A in 25-auswahl.md, src/aesthetik/registry-a.ts, src/aesthetik/a/ |
 | 27 Umsetzer B (Fable) | area B "Wand, Takt, Schrift" and themes 1–3 per docs/aesthetik/25-auswahl.md | files listed for area B in 25-auswahl.md, src/aesthetik/registry-b.ts, src/aesthetik/b/, src/aesthetik/themes/ |
 
 ## Anfragen
@@ -32,6 +31,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| 26 Umsetzer A | all 28 versions of area A | e4103a7 … f326761 |
 | 29 Gestrichen | list of the 35 dropped versions | 8a0b77d |
 | 30 Gesamtrichtungen | three whole-page directions, sketches | 35e5476 |
 | 20 Basis | switch infra, panel, build:aesthetik, gallery skeleton, pixel baseline; also touched src/layouts/BaseLayout.astro (3 lines), tsconfig.json (exclude dist-aesthetik), tests/aesthetik-fixtures.ts, tests/aesthetik-normal-build.json | 87012cc, 25bd953 |
