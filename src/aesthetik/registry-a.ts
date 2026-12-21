@@ -256,4 +256,24 @@ export const STYLES_A: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2212,
+    title: 'Nummern an den Zeichnungen, Schraffur für Eisen',
+    summary:
+      'Jeder Kasten im Arbeitsplan trägt die Nummer seines Schritts. In b ist das geschnittene Gusseisen des Topfs schraffiert statt vollschwarz.',
+    area: 'A',
+    tryPath: '/rezepte/br-01-weizenbrot/',
+    versions: [
+      {
+        id: 'a',
+        label: 'Nummer: kleines schwarzes Feld mit der Schrittnummer oben links am Kasten',
+        built: true,
+      },
+      {
+        id: 'b',
+        label: 'Eisen: wie a, dazu Topf und Deckel im Schnitt unter 45° schraffiert',
+        built: false,
+      },
+    ],
+  },
 ];

@@ -24,6 +24,8 @@ const DOUGH_SCALES = [
 ];
 const GRID = 6;
 const DOT_RADIUS = 0.75;
+const { default: DrawingMarks } =
+  await import('../aesthetik/2212-drawing-marks/DrawingMarks.astro');
 ---
 
 <svg class="drawing-patterns" width="0" height="0" aria-hidden="true" focusable="false">
@@ -48,6 +50,7 @@ const DOT_RADIUS = 0.75;
     </pattern>
   </defs>
 </svg>
+<DrawingMarks />
 
 <style>
   .drawing-patterns {

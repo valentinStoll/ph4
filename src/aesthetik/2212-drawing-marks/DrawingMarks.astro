@@ -1,0 +1,82 @@
+---
+/**
+ * Aesthetics round, proposal 2212 (docs/aesthetik/25-auswahl.md): two small
+ * additions to the work-step drawings in the box. Rendered once per page
+ * with DrawingPatterns.
+ *
+ * a: every box carries the number of its step (060, 090) in a small black
+ *    field top left, from the box's own `data-step`. The counter "1 / 8"
+ *    under the box stays. A series outside a work plan (the starter page) has
+ *    no step number and gets no field.
+ * b: like a, and cut cast iron (the pot and its lid in drawings 05 and 06)
+ *    is hatched under 45° (line 2 px, gap 4 px) with a 2 px outline instead
+ *    of solid black. Both drawings are drawn at 1.5 px per unit, so the
+ *    pattern is given in their units and stands at 2 and 4 px on screen.
+ */
+/** Rendered px per unit of drawings 05 and 06 (`drawing--scale-150`). */
+const SCALE = 1.5;
+const HATCH = { line: 2 / SCALE, period: 6 / SCALE };
+---
+
+<svg class="ae-drawing-marks" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern
+      id="ae-drawing-hatch-150"
+      width={HATCH.period}
+      height={HATCH.period}
+      patternUnits="userSpaceOnUse"
+      patternTransform="rotate(45)"
+    >
+      <rect class="ae-drawing-marks__line" width={HATCH.line} height={HATCH.period}></rect>
+    </pattern>
+  </defs>
+</svg>
+
+<style is:global>
+  .ae-drawing-marks {
+    display: none;
+  }
+
+  /* A pattern must be rendered to be used: out of sight, not `display: none`. */
+  html[data-stil-2212='b'] .ae-drawing-marks {
+    display: block;
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  html[data-stil-2212='b'] .ae-drawing-marks__line {
+    fill: var(--ink);
+  }
+
+  /* ───── a and b: the step number on the box ───── */
+  @media screen and (scripting: enabled) {
+    html[data-stil-2212] .step-carousel[data-step]:not([data-step='starter']) {
+      position: relative;
+    }
+
+    html[data-stil-2212] .step-carousel[data-step]:not([data-step='starter'])::before {
+      content: attr(data-step);
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      padding: 3px 6px 2px;
+      background: var(--eisen, var(--ink));
+      color: var(--on-eisen, var(--paper));
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  /* ───── b: cut cast iron is hatched ───── */
+  html[data-stil-2212='b'] :is(.step-graphic-05, .step-graphic-06) .drawing .drawing__section {
+    fill: url('#ae-drawing-hatch-150');
+    stroke: var(--ink);
+    stroke-width: 2px;
+    stroke-linejoin: miter;
+  }
+</style>
