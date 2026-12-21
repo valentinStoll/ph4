@@ -73,7 +73,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
     > Fragen von Agent 31: Für die Testseite ja zu allem: kleiner harter Schatten am Etikett, 6-px-Raster darf fallen, leichtes Zittern an Hand und Teig.
     >
     > Handschrift: Ich mache meine Handschrift mit Calligraphr als Schrift mit mehreren Varianten pro Buchstabe und lege die Datei in incoming/. Bis dahin auf der Testseite mit Platzhalter arbeiten.
-    - Scope: all proposals of 31 plus the 5 (+1 optional) before/after sheets from 31's Fable brief, on /test/echtheit only (test pages are not in the normal build). Model: Fable (drawing). Handwriting: placeholder until Valentin's Calligraphr font is in incoming/.
+    - Scope: all proposals of 31 plus the 5 (+1 optional) before/after sheets from 31's Fable brief, on a test page only. Note: src/pages/test/ pages ARE in the normal build (only out of the sitemap), so a new /test/echtheit would break the byte-identical normal build of this round; build it as /aesthetik/echtheit/ in the aesthetics build (injected route under src/aesthetik/), unless Valentin wants it in /test/. Model: Fable (drawing). Handwriting: placeholder until Valentin's Calligraphr font is in incoming/.
     - Next after 27: 28 checker (Opus), gallery, ergebnis.md, then stop for Valentin's choice. Directions from 30 are built only after Valentin has seen the doc.
   - [ ] 28 Prüfer (Opus): pixel identity without switches, tests, videos at 1512 and 390, at most 2 fixes
   - [ ] Gallery /aesthetik and docs/aesthetik/ergebnis.md, then stop; Valentin chooses.
