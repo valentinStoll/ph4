@@ -89,7 +89,7 @@ if (builtVersions(2311).includes('b')) {
     async ({ page }, testInfo) => {
       aesthetikTest.skip(isReduced(testInfo.project.name), 'no stamp with reduced motion');
       await page.goto(`${HOME}?stil=2311b&aesthetik-panel=aus`);
-      const mark = page.locator('main .draft-tag').first();
+      const mark = page.locator('main .draft-tag:not(.ae-loaf-sign *, .ae-jar__legend *)').first();
       await mark.scrollIntoViewIfNeeded();
       await expect(mark).toHaveAttribute('data-ae-stamp', 'set', { timeout: 4000 });
       await expect(mark).toBeVisible();
