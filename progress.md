@@ -1626,7 +1626,8 @@ Night queue (2–3 agents; editing tasks one after another; Fable first for go-l
 - [x] LG (Opus): ed16147, docs/livegang.md. Must-do: visible "TODO(valentin): maße" on Focaccia and Ciabatta heads (for GD/TS to fix technically: no TODO text visible); privacy page lacks the mail address and several mandatory points; 12 "entwurf" marks and many "foto folgt"; repo public with history or a fresh branch; uni email in all commits; .npmrc with a local cache path breaks npm ci on Linux; an Impressum page recommended (MStV §18); Pages source "GitHub Actions", main fast-forward. No secrets, the raw notes were never committed, no EXIF/GPS. Questions for Valentin in the doc.
 - [ ] S3 Starter and flour follow-ups (Opus, after UE): "sauerteigkultur weizen", culture field centred under the photo, the 4 instruction steps spread side by side, flour sieve middle size from ~1200 px.
 - [ ] L3 Laib variants (Fable, running): 2 more variants of drawing and animation (natural, irregular, slightly curved score, micro cracks); line under the ear more uneven.
-- [ ] FAQ (night 3): FQ1 Opus content, structure, tags (running); FQ2 Fable display after it.
+- [x] FQ1 (Opus): c4d2ff8, a6dfefa, docs/faq-ueberarbeitung.md. 21 of 24 questions (1 merged, 2 dropped: Lieblingsbrot, Discard; full text in the doc), 4 groups, tags "ging schief" / "abkürzung" / "faustregel" (new), page refs in data. Placement options A/B/C, recommends C. 9 questions for Valentin in the doc.
+- [ ] FQ2 (Fable) FAQ display and placement: running.
 - [ ] ZK Zukunft (Opus, doc) = night 6.
 - [ ] E2R second authenticity round (Fable, test page): new directions plus the weakened E4, flour dust in the background, internet textures (licence-checked).
 - [ ] GD Gesamt-Durchsicht (Fable, edits) = night 1, after all other edits.
@@ -1634,4 +1635,4 @@ Night queue (2–3 agents; editing tasks one after another; Fable first for go-l
 - [ ] TX Text-Dokument (Opus collects, Fable proposals) = night 4, last.
 - [ ] I2 final integration with the full suite.
 - Agent cap (Valentin, 2026-12-22): up to 4 from 02:00 to 04:00, otherwise 2–3.
-- Running: UE (Opus), L3 (Fable), FQ1 (Opus).
+- Running: UE (Opus), L3 (Fable), FQ2 (Fable).
