@@ -217,7 +217,7 @@ export const STYLES_A: StyleProposal[] = [
       {
         id: 'b',
         label: 'Gezeichnet: das erste Bild zeichnet sich einmal, Kanten, feine Linien, Maß, Wort',
-        built: false,
+        built: true,
       },
     ],
   },
