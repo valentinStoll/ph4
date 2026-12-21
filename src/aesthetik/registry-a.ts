@@ -18,7 +18,7 @@ export const STYLES_A: StyleProposal[] = [
       {
         id: 'b',
         label: 'Punktierstich: drei Punktgrößen, Ringe des Gärkorbs als Punktreihen',
-        built: false,
+        built: true,
       },
       {
         id: 'c',
