@@ -16,6 +16,7 @@
 import type { RecipeVariant } from '../lib/recipes';
 import { glueHyphens } from '../lib/typography';
 import { withBase } from '../lib/url';
+import { FLOUR_TRACE_BOX, flourTrace } from '../lib/flourTrace';
 import {
   DEFAULT_YIELD_LABEL,
   SCALE_FACTORS,
@@ -85,6 +86,8 @@ const {
 } = Astro.props;
 const titleId = `${idPrefix}-title`;
 const scalePanelId = `${idPrefix}-scale`;
+/** E7a: the flour trace on the head of the recipe list (the same on every list). */
+const flourLayers = flourTrace();
 const position = (index: number) => String(index + 1).padStart(2, '0');
 /** Round 5, block 13: the starter row links to the starter page (ST-00). */
 const STARTER_CODE = 'ST-00';
@@ -150,6 +153,18 @@ const widths = amountWidths(variants);
         </h2>
       ) : (
         <div class="parts-list__head">
+          <svg
+            class="parts-list__flour"
+            viewBox={`0 0 ${FLOUR_TRACE_BOX.width} ${FLOUR_TRACE_BOX.height}`}
+            width={FLOUR_TRACE_BOX.width}
+            height={FLOUR_TRACE_BOX.height}
+            aria-hidden="true"
+            focusable="false"
+          >
+            {flourLayers.map((layer) => (
+              <path d={layer.d} stroke-width={layer.size} />
+            ))}
+          </svg>
           <h2 id={titleId} class="parts-list__title">
             Stückliste
           </h2>
@@ -275,6 +290,24 @@ const widths = amountWidths(variants);
     padding: 12px;
     background: var(--ink);
     color: var(--paper);
+  }
+
+  /* E7a: flour where one grips the sheet with a floury thumb, top right on
+   * the black head (on the light paper it would hardly show). One trace per
+   * list, clipped by the head. */
+  .parts-list__head:has(.parts-list__flour) {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .parts-list__flour {
+    position: absolute;
+    top: -11px;
+    right: -18px;
+    pointer-events: none;
+    fill: none;
+    stroke: rgb(255 255 255 / 0.9);
+    stroke-linecap: round;
   }
 
   .parts-list__title {
