@@ -324,4 +324,25 @@ export const STYLES_B: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2406,
+    title: 'Das Menü als Verzeichnis',
+    summary:
+      'Vor jedem Namen im Menü steht der Code des Blatts; in der zweiten Fassung ist das Menü die Rezeptliste im Kleinen, mit der Dauer aus den Daten.',
+    area: 'B',
+    tryPath: '/',
+    versions: [
+      {
+        id: 'a',
+        label: 'Code davor: Code in Mono 10 px vor jedem Namen, die Namen in einer Flucht',
+        built: true,
+      },
+      {
+        id: 'b',
+        label:
+          'als Rezeptliste: Code in Schablone 14 px, Name in 40 px, rechts die Dauer (Handy: Name 30 px)',
+        built: false,
+      },
+    ],
+  },
 ];

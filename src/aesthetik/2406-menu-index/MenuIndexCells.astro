@@ -1,0 +1,120 @@
+---
+/**
+ * Type proposal 6, the menu as an index (`?stil=2406a|b`, builder 27b).
+ * Rendered inside every link of the menu list (src/components/MorphNav.astro),
+ * before the name: the code of the sheet and, for a recipe, the duration of
+ * its first plan, both from the content data. Both are aria-hidden, so the
+ * name of the link stays the name of the recipe. Without the attribute both
+ * cells are display: none and the link is a block as today.
+ * a: the code in mono 10 px stands in a fixed column before the name; the
+ *    names stand in one line (no duration).
+ * b: the code in stencil 14 px, the name in 40 px, on the right the duration
+ *    in mono 10 px. The open menu is wider on a wide screen; on the phone the
+ *    name keeps 30 px and the columns close up so every row fits.
+ * The "entwurf" mark of a preview build stays right after the name.
+ */
+import { getVisibleRecipes } from '../../lib/recipes';
+
+interface Props {
+  code: string;
+}
+
+const { code } = Astro.props;
+const recipe = (await getVisibleRecipes()).find(({ data }) => data.code === code);
+const duration = recipe?.data.plans[0]?.duration;
+---
+
+<span class="ae-menu-code" aria-hidden="true">
+  {code}
+</span>
+{duration && (
+  <span class="ae-menu-duration" aria-hidden="true">
+    {duration}
+  </span>
+)}
+
+<style is:global>
+  .ae-menu-code,
+  .ae-menu-duration {
+    display: none;
+  }
+
+  html[data-stil-2406]:root .morph-nav__link {
+    display: flex;
+    align-items: baseline;
+    gap: 0 12px;
+  }
+
+  html[data-stil-2406]:root .ae-menu-code {
+    display: block;
+    flex: none;
+    color: inherit;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* ---------- a: code in mono before the name ---------- */
+  html[data-stil-2406='a']:root .ae-menu-code {
+    width: 48px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* ---------- b: the recipe list in small ---------- */
+  html[data-stil-2406='b']:root .site-header {
+    --morph-open-width: min(520px, 100vw - 2 * var(--page-margin));
+  }
+
+  html[data-stil-2406='b']:root .morph-nav__link {
+    font-size: var(--fs-display-l);
+  }
+
+  html[data-stil-2406='b']:root .ae-menu-code {
+    width: 44px;
+    font-family: var(--font-stencil);
+    font-size: 14px;
+    font-weight: 900;
+  }
+
+  html[data-stil-2406='b']:root .ae-menu-duration {
+    display: block;
+    flex: none;
+    order: 1;
+    margin-left: auto;
+    color: inherit;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: lowercase;
+    white-space: nowrap;
+  }
+
+  /* The "entwurf" mark stays with the name, the duration goes to the end. */
+  html[data-stil-2406]:root .morph-nav__link .draft-tag {
+    flex: none;
+    margin-left: 0;
+    align-self: center;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    html[data-stil-2406='b']:root .morph-nav__link {
+      font-size: var(--fs-display-m);
+    }
+
+    /* Tighter columns; a name too long for the row pushes the duration to a
+       line of its own instead of out of the panel. */
+    html[data-stil-2406='b']:root .morph-nav__link {
+      flex-wrap: wrap;
+      gap: 2px 8px;
+    }
+
+    html[data-stil-2406='b']:root .ae-menu-code {
+      width: 36px;
+    }
+  }
+</style>

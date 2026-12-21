@@ -10,6 +10,8 @@
  * visually hidden until a link in it gets keyboard focus.
  */
 import DraftTag from './DraftTag.astro';
+import { AESTHETIK_ENABLED } from '../lib/aesthetik';
+import MenuIndexCells from '../aesthetik/2406-menu-index/MenuIndexCells.astro';
 import { getVisibleRecipes, getStarter } from '../lib/recipes';
 import { withBase } from '../lib/url';
 import './MorphNav.css';
@@ -64,6 +66,7 @@ const entries: NavEntry[] = [
             {entries.map((entry) => (
               <li>
                 <a class="morph-nav__link t-display" href={entry.href}>
+                  {AESTHETIK_ENABLED && <MenuIndexCells code={entry.code} />}
                   {entry.title}
                   {entry.unpublished && <DraftTag />}
                 </a>
