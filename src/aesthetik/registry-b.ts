@@ -176,6 +176,23 @@ export const STYLES_B: StyleProposal[] = [
     ],
   },
   {
+    number: 2312,
+    title: 'Der Takt: gerade Kurven, langsames Licht',
+    summary:
+      'Die zwei Kurven und die Dauern der ganzen Seite werden kürzer und gerader, und das wandernde Licht auf dem Beton wird so langsam, dass man es nicht mehr als Bewegung sieht.',
+    area: 'B',
+    tryPath: '/',
+    versions: [
+      { id: 'a', label: 'kürzer: drei Dauern kürzer, Betonlicht 28 s', built: true },
+      { id: 'b', label: 'gerade: Antworten fahren linear, Betonlicht 56 s', built: false },
+      {
+        id: 'c',
+        label: 'Rasten, als Versuch für sich: beide Kurven in Schritten, das Betonlicht steht',
+        built: false,
+      },
+    ],
+  },
+  {
     number: 2401,
     title: 'Protokoll-Schrift',
     summary:

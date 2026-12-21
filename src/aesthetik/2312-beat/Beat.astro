@@ -1,0 +1,43 @@
+---
+/**
+ * Proposal 23-12, the beat (`?stil=2312a|b|c`, builder 27): the motion tokens
+ * of the whole page, for everything the single proposals do not set.
+ * a: shorter. The curves stay; --dur-half 0.2s, --dur-panel 0.35s,
+ *    --dur-sweep 0.7s. The light on the concrete takes 28s per direction.
+ * b: straight. Durations as a; --ease is linear (answers to a gesture travel
+ *    straight and stop hard). The light takes 56s and runs linear.
+ * c: detents, meant as an experiment of its own. Durations as a; --ease is
+ *    steps(4, end), --ease-sweep is steps(6, end). The light stands: the
+ *    wall does not move.
+ * Scripts that read the curves from CSS (pageWipe, rowOpens, partsFollow)
+ * follow by themselves; their durations stand in the scripts. Reduced
+ * motion: as today. Carrier: <style> only.
+ */
+---
+
+<style is:global>
+  html[data-stil-2312]:root {
+    --dur-half: 0.2s;
+    --dur-panel: 0.35s;
+    --dur-sweep: 0.7s;
+    --dur-light: 28s;
+  }
+
+  html[data-stil-2312='b']:root {
+    --ease: linear;
+    --dur-light: 56s;
+  }
+
+  html[data-stil-2312='b'] body::before {
+    animation-timing-function: linear;
+  }
+
+  html[data-stil-2312='c']:root {
+    --ease: steps(4, end);
+    --ease-sweep: steps(6, end);
+  }
+
+  html[data-stil-2312='c'] body::before {
+    animation: none;
+  }
+</style>
