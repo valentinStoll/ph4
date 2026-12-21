@@ -18,7 +18,8 @@ import { basePath } from '../scripts/serve-dist.mjs';
 // maxDiffPixelRatio 0.01: tolerates sub-pixel anti-aliasing and font
 // hinting noise between runs (about 1 % of the pixels), but fails when a
 // block, a note or a heading disappears or moves. Dynamic parts (animated
-// jar, "stand" date, PDF size text, signature date) are masked.
+// jar, "stand" date, type plate date, PDF size text, signature date) are
+// masked.
 
 test.use({ reducedMotion: 'reduce' });
 test.beforeEach(({}, testInfo) => {
@@ -150,7 +151,13 @@ test.describe('starter /starter/', () => {
     await open(page, 'starter/');
     await expect(page).toHaveScreenshot('starter.png', {
       ...SHOT,
-      mask: [page.locator('.starter-jar__art-wrap'), page.locator('.title-block')],
+      // The type plate's date is written by an inline script on every visit
+      // (today's date), so only that one field is masked.
+      mask: [
+        page.locator('.starter-jar__art-wrap'),
+        page.locator('.title-block'),
+        page.locator('[data-type-plate-date]'),
+      ],
     });
   });
 
