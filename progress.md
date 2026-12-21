@@ -1485,3 +1485,13 @@ Valentin (verbatim, 2026-12-21):
 - Q5: the "Schriftfeld" is the fields of the hang tag (ObjectTag card). Screenshots .shots/schriftfeld/ (today vs with tracking: the loaf drawing wraps to its own row, the card grows ~30 px). Tracking stays off there unless Valentin says otherwise.
 - [ ] N1 (Opus, after U6): oven pattern (light, not vertical lines; show 2–3 options, build the best), remove the jar legend, move the flour note up close to the variant description, phone tag much smaller at the top where space allows, remove StarterRiseCurve at the starter head (leave the space clean for Fable).
 - Fable queue: 1. loaf, 2. authenticity test page (after go), 3. flour page drawings, 4. starter head graphic (proposals first).
+
+## Fable available again, queue started (2026-12-21, evening)
+
+> Fable geht wieder. Starte jetzt die Fable-Aufgaben in der Reihenfolge: 1. Laib mit Animation, 3. Zeichnungen der Mehl-Seite, 4. Vorschläge für die Starter-Grafik. Die geplante Erinnerung für den 23.12. ist damit hinfällig.
+
+- Reminder for 2026-12-23 cancelled.
+- [ ] U5 Laib (Fable) resumed: 2202a plus the new oven-spring animation.
+- [ ] MS3 Mehl-Zeichnungen (Fable) running: grain cross-section in the /mehl/ head slot, bag symbols in 01, in 02 only if not overloaded. Copy $TMPDIR/ms3, shots .shots/mehl-zeichnungen/.
+- [ ] ST Starter-Grafik proposals (Fable): waits for a free slot (cap 2–3; U6, U5 and MS3 run). Proposals only, doc docs/starter-grafik-vorschlaege.md.
+- [ ] N1 (Opus) still after U6.
