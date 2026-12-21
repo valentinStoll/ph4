@@ -78,10 +78,12 @@
       animation: ae-drawer-list-in 0.2s linear both;
     }
 
-    /* The rows set down one after the other, each in one step. */
+    /* The rows set down one after the other, each in one step. Hidden only
+       while the animation runs (fill backwards): with a forwards fill the
+       last rows could end a rounding error before their end and stay hidden. */
     html[data-stil-2308='b']:root .morph-nav__list > li {
       --ae-row: 0;
-      animation: ae-drawer-row 40ms step-end both;
+      animation: ae-drawer-row 40ms linear backwards;
       animation-delay: calc(var(--ae-row) * 40ms);
     }
 
@@ -179,7 +181,8 @@
     }
 
     @keyframes ae-drawer-row {
-      from {
+      from,
+      to {
         visibility: hidden;
       }
     }

@@ -89,6 +89,11 @@ for (const version of builtVersions(2308)) {
       const toggle = page.locator('[data-morph-nav-toggle]');
       await toggle.click();
       await expect(page.locator('.morph-nav__frame--open')).toBeVisible();
+      // Every row has set down, the last ones too.
+      const links = page.locator('.morph-nav__link');
+      for (let row = 0; row < (await links.count()); row += 1) {
+        await expect(links.nth(row)).toBeVisible();
+      }
       await page.keyboard.press('Escape');
       await expect(page.locator('.morph-nav__frame--closed')).toBeVisible();
       await expect(page.locator('.morph-nav__panel')).toHaveCount(0);
