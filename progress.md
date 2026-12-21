@@ -1493,5 +1493,5 @@ Valentin (verbatim, 2026-12-21):
 - Reminder for 2026-12-23 cancelled.
 - [x] U5 Laib (Fable): aac35b9 (2202a is the real loaf), 4e77272 (canvas oven-spring animation, 7 s, once; tap bakes again; reduced motion shows the baked loaf as one image). Shots .shots/uebernahme/u5/. Open for Valentin: canvas instead of SVG/CSS (3.7 kB script + 333 kB points vs. ~3 MB sprite), tempo 7 s, tap to rebake, light burst surface, OG image still old loaf. Notes for integration handed to U6.
 - [ ] MS3 Mehl-Zeichnungen (Fable) running: grain cross-section in the /mehl/ head slot, bag symbols in 01, in 02 only if not overloaded. Copy $TMPDIR/ms3, shots .shots/mehl-zeichnungen/.
-- [ ] ST Starter-Grafik proposals (Fable): running since U5 finished. Proposals only, doc docs/starter-grafik-vorschlaege.md.
+- [x] ST Starter-Grafik proposals (Fable): abd37a8, docs/starter-grafik-vorschlaege.md, six proposals (p1 ratio, p2 week, p3 type plate, p4 culture/microscope, p5 pH scale, p6 empty), images .shots/starter-grafik/. Recommendation p5, then p4, then p6. Waiting for Valentin's pick; nothing built. Proposals only, doc docs/starter-grafik-vorschlaege.md.
 - [ ] N1 (Opus) still after U6.
