@@ -55,6 +55,7 @@ if (stages.length !== JAR_STAGE_COUNT) {
 }
 
 const frame = (artOnly ? renderCompactJarFrame : renderJarFrame)(JAR_STATIC_TICK);
+const { default: JarVariants } = await import('../aesthetik/2203-jar/JarVariants.astro');
 ---
 
 <div
@@ -88,6 +89,7 @@ const frame = (artOnly ? renderCompactJarFrame : renderJarFrame)(JAR_STATIC_TICK
           </span>
         </span>
       )}
+      <JarVariants compact={artOnly} stages={stages} />
     </div>
   </figure>
 

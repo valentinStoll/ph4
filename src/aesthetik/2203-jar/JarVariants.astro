@@ -1,0 +1,453 @@
+---
+/**
+ * Aesthetics round, proposals 2203 and 2306 (docs/aesthetik/25-auswahl.md):
+ * the starter jar of the variants. It stands next to the existing jar inside
+ * StarterJar; while a version is on, the existing jar is not displayed and
+ * this one carries the same text alternative.
+ *
+ * One `pre` per style (see ./jar.ts), server-rendered as a still frame at the
+ * peak ("verdoppelt"), so without script and under reduced motion the final
+ * image stands. The script below moves the displayed one:
+ * - 2203 alone: in today's rhythm. The existing script stays the clock; this
+ *   one follows the level it writes to the jar.
+ * - 2306a and 2306b: with their own beat (../2306-jar-motion/timeline.ts).
+ *
+ * Phone (small jar in the black box): characters and line in the colour of
+ * the box text, no scale, no label field, no legend, no bubbles.
+ */
+import DraftTag from '../../components/DraftTag.astro';
+import JarMotion from '../2306-jar-motion/JarMotion.astro';
+import { STILL_STAGE, bandRow, doubleRow, geometryOf, stillJar, type JarStyle } from './jar';
+
+interface Props {
+  /** The small jar of the mobile home page (StarterJar `artOnly`). */
+  compact?: boolean;
+  /** The three stages of the jar; 2203c shows the current one as a word at the glass. */
+  stages: { label: string }[];
+}
+
+const { compact = false, stages } = Astro.props;
+const STYLES: JarStyle[] = ['today', 'frame', 'four', 'line'];
+const large = geometryOf('frame', compact);
+const today = geometryOf('today', compact);
+// TODO(valentin): the legend of the four characters is a draft.
+const LEGEND = [
+  { sign: ':', meaning: 'teig' },
+  { sign: 'o', meaning: 'kleine blase' },
+  { sign: 'O', meaning: 'große blase' },
+  { sign: '~', meaning: 'oberfläche' },
+];
+const gridVariables = [
+  `--ae-cols: ${large.cols}`,
+  `--ae-rows: ${large.rows}`,
+  `--ae-left: ${large.left}`,
+  `--ae-right: ${large.right}`,
+  `--ae-top: ${large.top}`,
+  `--ae-bottom: ${large.bottom}`,
+  `--ae-band: ${bandRow(large)}`,
+  `--ae-double: ${doubleRow(large)}`,
+  `--ae-today-band: ${bandRow(today)}`,
+  `--ae-today-double: ${doubleRow(today)}`,
+  `--ae-today-right: ${today.right}`,
+].join('; ');
+const tickRows = Array.from(
+  { length: large.bottom - large.top - 1 },
+  (_, index) => large.top + 1 + index,
+).filter((row) => (large.bottom - row) % 2 === 0 || row === bandRow(large));
+---
+
+<div
+  class:list={['ae-jar', compact && 'ae-jar--compact']}
+  style={gridVariables}
+  data-ae-jar
+  data-ae-jar-compact={compact ? 'true' : undefined}
+  data-ae-stage={STILL_STAGE}
+>
+  <div class="ae-jar__grid">
+    {STYLES.map((style) => <pre
+      class={`ae-jar__art ae-jar__art--${style}`}
+      role="img"
+      aria-label="ASCII-Glas mit Starter, der aufgeht und wieder fällt."
+      data-ae-jar-art={style}
+    >{stillJar(style, compact)}</pre>)}
+    {!compact && (
+      <span class="ae-jar__scale" aria-hidden="true">
+        <span class="ae-jar__mark ae-jar__mark--start">start</span>
+        <span class="ae-jar__mark ae-jar__mark--double">×2</span>
+      </span>
+    )}
+    <span class="ae-jar__glass" aria-hidden="true">
+      {!compact &&
+        tickRows.map((row) => (
+          <span
+            class:list={[
+              'ae-jar__tick',
+              row === bandRow(large) && 'ae-jar__tick--start',
+              row === doubleRow(large) && 'ae-jar__tick--double',
+            ]}
+            style={`--ae-row: ${row}`}
+          />
+        ))}
+      {!compact && (
+        <span class="ae-jar__plate" data-ae-jar-plate>
+          {stages.map((stage, index) => (
+            <span data-ae-plate-stage={index} hidden={index !== STILL_STAGE}>
+              {stage.label}
+            </span>
+          ))}
+        </span>
+      )}
+    </span>
+  </div>
+  {!compact && (
+    <p class="ae-jar__legend">
+      {LEGEND.map(({ sign, meaning }) => (
+        <span class="ae-jar__legend-entry">
+          <span class="ae-jar__legend-sign" aria-hidden="true">
+            {sign}
+          </span>
+          {meaning}
+        </span>
+      ))}
+      <DraftTag />
+    </p>
+  )}
+</div>
+<JarMotion />
+
+<script>
+  import { REDUCED_MOTION_QUERY, onEachPageLoad } from '../../lib/pageInit';
+  import {
+    FED_LEVEL,
+    PEAK_LEVEL,
+    STILL_STAGE,
+    geometryOf,
+    renderJar,
+    rowsForLevel,
+    stillJar,
+    type JarStyle,
+  } from './jar';
+  import { BEAT_MS, jarMoment } from '../2306-jar-motion/timeline';
+
+  const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
+  const STYLE_OF_VERSION: Record<string, JarStyle> = { a: 'frame', b: 'four', c: 'line' };
+
+  /** What the switches ask for right now, or null when neither 2203 nor 2306 is on. */
+  function currentMode() {
+    const root = document.documentElement;
+    const look = root.getAttribute('data-stil-2203');
+    const motion = root.getAttribute('data-stil-2306');
+    if (!look && !motion) return null;
+    const style: JarStyle = look ? STYLE_OF_VERSION[look] : motion === 'b' ? 'four' : 'today';
+    return { style, motion };
+  }
+
+  function moveJar(jar: HTMLElement) {
+    const host = jar.closest<HTMLElement>('[data-starter-jar]');
+    if (!host) return;
+    const compact = jar.dataset.aeJarCompact === 'true';
+    let beat = 0;
+    let timer: number | undefined;
+    let onScreen = false;
+    let shown: string | undefined;
+
+    function showStage(stage: number) {
+      jar.dataset.aeStage = String(stage);
+      host!.dataset.aeStage = String(stage);
+      jar.querySelectorAll<HTMLElement>('[data-ae-plate-stage]').forEach((word) => {
+        word.hidden = word.dataset.aePlateStage !== String(stage);
+      });
+    }
+
+    function draw(filledRows: number, stage: number) {
+      const mode = currentMode();
+      if (!mode) return;
+      const art = jar.querySelector<HTMLElement>(`[data-ae-jar-art="${mode.style}"]`);
+      if (!art) return;
+      const text = renderJar({
+        style: mode.style,
+        compact,
+        content:
+          mode.style === 'four' || mode.style === 'line' || mode.motion === 'b' ? 'four' : 'dense',
+        filledRows,
+        beat,
+        flicker: !mode.motion,
+        bubbles: mode.motion === 'b',
+      });
+      if (text !== shown) {
+        art.textContent = text;
+        shown = text;
+      }
+      showStage(stage);
+    }
+
+    /** The still frame of every style, as the server rendered it. */
+    function showStill() {
+      jar.querySelectorAll<HTMLElement>('[data-ae-jar-art]').forEach((art) => {
+        const text = stillJar(art.dataset.aeJarArt as JarStyle, compact);
+        if (art.textContent !== text) art.textContent = text;
+      });
+      shown = undefined;
+      showStage(STILL_STAGE);
+    }
+
+    /** 2306: one beat of the own loop. */
+    function step() {
+      const mode = currentMode();
+      if (!mode) return;
+      const geometry = geometryOf(mode.style, compact);
+      const moment = jarMoment(
+        beat,
+        rowsForLevel(geometry, FED_LEVEL),
+        rowsForLevel(geometry, 2 * FED_LEVEL),
+        rowsForLevel(geometry, PEAK_LEVEL),
+      );
+      draw(moment.filledRows, moment.stage);
+      beat += 1;
+    }
+
+    /** 2203 alone: the existing script is the clock, this jar follows its level and stage. */
+    const follower = new MutationObserver(() => {
+      const mode = currentMode();
+      if (!mode || mode.motion || reducedMotion.matches) return;
+      beat += 1;
+      draw(
+        rowsForLevel(geometryOf(mode.style, compact), Number(host.dataset.level ?? PEAK_LEVEL)),
+        Number(host.dataset.stage ?? STILL_STAGE),
+      );
+    });
+
+    function update() {
+      const mode = currentMode();
+      const ownBeat =
+        Boolean(mode?.motion) && onScreen && !document.hidden && !reducedMotion.matches;
+      if (ownBeat && timer === undefined) {
+        beat = 0;
+        step();
+        timer = window.setInterval(step, BEAT_MS);
+      } else if (!ownBeat && timer !== undefined) {
+        window.clearInterval(timer);
+        timer = undefined;
+      }
+      if (!mode || reducedMotion.matches) showStill();
+      jar.dataset.aeRunning = String(timer !== undefined);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      onScreen = entries.some((entry) => entry.isIntersecting);
+      update();
+    });
+    observer.observe(host);
+    follower.observe(host, { attributes: true, attributeFilter: ['data-level'] });
+    const listeners = new AbortController();
+    const onSwitch = () => {
+      // Another style or motion: start from its still frame.
+      window.clearInterval(timer);
+      timer = undefined;
+      showStill();
+      update();
+    };
+    document.addEventListener('ph4:aesthetik', onSwitch, { signal: listeners.signal });
+    document.addEventListener('visibilitychange', update, { signal: listeners.signal });
+    reducedMotion.addEventListener('change', update, { signal: listeners.signal });
+
+    return () => {
+      observer.disconnect();
+      follower.disconnect();
+      window.clearInterval(timer);
+      listeners.abort();
+    };
+  }
+
+  onEachPageLoad('[data-ae-jar]', moveJar);
+</script>
+
+<style is:global>
+  /* Martian Mono 500 for the jar of the variants: characters in ink instead of
+   * grey. A local file, loaded only when a rule below uses the family. */
+  @font-face {
+    font-family: 'Martian Mono Jar';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('./martian-mono-latin-500-normal.woff2') format('woff2');
+  }
+
+  .ae-jar {
+    display: none;
+  }
+
+  html[data-stil-2203] .ae-jar {
+    display: block;
+  }
+
+  /* The existing jar gives way; the variant carries the same text alternative. */
+  html[data-stil-2203] .starter-jar__art-wrap > :is(.starter-jar__art, .starter-jar__scale) {
+    display: none;
+  }
+
+  .ae-jar__art,
+  .ae-jar__scale,
+  .ae-jar__glass,
+  .ae-jar__legend {
+    display: none;
+  }
+
+  html[data-stil-2203='a'] .ae-jar__art--frame,
+  html[data-stil-2203='b'] .ae-jar__art--four,
+  html[data-stil-2203='c'] .ae-jar__art--line {
+    display: block;
+  }
+
+  /* One step larger than today's 11 px, in the character grid: 0.7em per
+   * column (Martian Mono advance), 1.1em per row. */
+  html[data-stil-2203] .ae-jar__grid {
+    position: relative;
+    width: fit-content;
+    font-family: 'Martian Mono Jar', var(--font-mono);
+    font-weight: 500;
+    font-size: min(13px, 100cqi / (var(--ae-cols) * 0.7));
+    color: var(--ink);
+  }
+
+  .ae-jar__art {
+    margin: 0;
+    font: inherit;
+    line-height: 1.1;
+    color: inherit;
+    white-space: pre;
+  }
+
+  /* "start" and "×2" sit at the ticks of the scale. */
+  html[data-stil-2203] .ae-jar__scale {
+    display: block;
+  }
+
+  html[data-stil-2203] .ae-jar__mark {
+    position: absolute;
+    left: calc((var(--ae-right) + 4) * 0.7em);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  html[data-stil-2203] .ae-jar__mark--start {
+    top: calc(var(--ae-band) * 1.1em);
+  }
+
+  html[data-stil-2203] .ae-jar__mark--double {
+    top: calc(var(--ae-double) * 1.1em);
+  }
+
+  /* ───── b and c: the legend of the four characters (a draft) ───── */
+  html[data-stil-2203='b'] .ae-jar__legend,
+  html[data-stil-2203='c'] .ae-jar__legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 18px;
+    margin: 14px 0 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  html[data-stil-2203] .ae-jar__legend-sign {
+    margin-right: 6px;
+    font-family: 'Martian Mono Jar', var(--font-mono);
+    font-weight: 500;
+  }
+
+  html[data-stil-2203] .ae-jar__legend .draft-tag {
+    margin-left: 0;
+  }
+
+  /* ───── c: the glass as a 2 px line of the drawing family ───── */
+  html[data-stil-2203='c'] .ae-jar__glass {
+    display: block;
+    position: absolute;
+    left: calc((var(--ae-left) + 0.5) * 0.7em - 1px);
+    top: calc(var(--ae-top) * 1.1em);
+    width: calc((var(--ae-right) - var(--ae-left)) * 0.7em + 2px);
+    height: calc((var(--ae-bottom) - var(--ae-top) + 0.5) * 1.1em);
+    box-sizing: border-box;
+    border: 2px solid currentColor;
+    border-top: 0;
+    border-radius: 0 0 0.9em 0.9em;
+  }
+
+  /* The open rim: two short lips turned outwards. */
+  html[data-stil-2203='c'] .ae-jar__glass::before,
+  html[data-stil-2203='c'] .ae-jar__glass::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 0.7em;
+    border-top: 2px solid currentColor;
+  }
+
+  html[data-stil-2203='c'] .ae-jar__glass::before {
+    right: 100%;
+  }
+
+  html[data-stil-2203='c'] .ae-jar__glass::after {
+    left: 100%;
+  }
+
+  /* The scale: 1 px ticks at the right wall, on the rows of the characters. */
+  html[data-stil-2203='c'] .ae-jar__tick {
+    position: absolute;
+    right: 0;
+    top: calc((var(--ae-row) - var(--ae-top) + 0.5) * 1.1em);
+    width: 0.9em;
+    border-top: 1px solid currentColor;
+  }
+
+  html[data-stil-2203='c'] .ae-jar__tick--start {
+    right: -1.6em;
+    width: 3.2em;
+  }
+
+  /* "×2" is the one blue line. */
+  html[data-stil-2203='c'] .ae-jar__tick--double {
+    right: -1.6em;
+    width: 3.2em;
+    margin-top: -0.5px;
+    border-top: 2px solid var(--accent);
+  }
+
+  /* The label field on paper, at the bottom where only dough stands. */
+  html[data-stil-2203='c'] .ae-jar__plate {
+    position: absolute;
+    left: 1.4em;
+    bottom: 1.5em;
+    padding: 5px 9px 4px;
+    border: var(--rule-thin) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 1.4;
+    text-transform: lowercase;
+    white-space: nowrap;
+  }
+
+  /* ───── the small jar in the black box of the phone ───── */
+  html[data-stil-2203] .ae-jar--compact .ae-jar__grid {
+    font-size: 11px;
+    color: inherit;
+  }
+
+  html[data-stil-2203] .ae-jar--compact .ae-jar__art {
+    line-height: 1.25;
+  }
+
+  html[data-stil-2203='c'] .ae-jar--compact .ae-jar__glass {
+    left: calc(3.5 * 0.7em - 1px);
+    top: 0.6em;
+    width: calc(8 * 0.7em + 2px);
+    height: calc(6.5 * 1.25em - 0.6em);
+    border-radius: 0 0 0.5em 0.5em;
+  }
+</style>

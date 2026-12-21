@@ -70,4 +70,30 @@ export const STYLES_A: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2203,
+    title: 'Das Starterglas: Zeichen mit Aufgabe',
+    summary:
+      'Das Glas bekommt Kontrast, eine Skala und einen Inhalt aus vier Zeichen, von denen jedes etwas bedeutet. Am Handy steht das kleine Glas ohne Skala, Schriftfeld und Legende.',
+    area: 'A',
+    tryPath: '/starter/',
+    versions: [
+      {
+        id: 'a',
+        label: 'Kontrast und Skala: Zeichen kräftiger und größer, Wand aus Rahmenzeichen',
+        built: true,
+      },
+      {
+        id: 'b',
+        label: 'Vier Zeichen: Teig, kleine Blase, große Blase, Oberfläche, mit Legende (Entwurf)',
+        built: false,
+      },
+      {
+        id: 'c',
+        label:
+          'Glas gezeichnet: 2-px-Linie, Skala, Schriftfeld mit der Stufe, „×2“ als blaue Linie',
+        built: false,
+      },
+    ],
+  },
 ];
