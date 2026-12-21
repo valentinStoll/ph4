@@ -7,9 +7,11 @@
  *
  * The dotted versions are two layers from scripts/aesthetik-a-loaf.mjs: the
  * body and, on top, the score zone as a sprite of 12 frames. 2202 stands
- * still on the last frame (the open score).
+ * still on the last frame (the open score). Version d is an inline SVG of
+ * about 30 profiles with the hidden lines removed, from the same script.
  */
 import zones from './loaf-zones.json';
+import stackSvg from './loaf-stack.svg?raw';
 
 const { frame, frames, zone } = zones;
 const percent = (part: number, whole: number) => `${((part / whole) * 100).toFixed(3)}%`;
@@ -25,6 +27,7 @@ const cutBox = [
 <div class="ae-loaf" aria-hidden="true">
   <div class="ae-loaf__body ae-ink-image"></div>
   <div class="ae-loaf__cut ae-ink-image" style={cutBox}></div>
+  <div class="ae-loaf__stack" set:html={stackSvg} />
 </div>
 
 <style is:global>
@@ -96,6 +99,40 @@ const cutBox = [
 
     html[data-stil-2202='c'] .ae-loaf__cut {
       background-image: url('./loaf-c-small-cut.webp');
+    }
+  }
+
+  /* d: the stack of profiles. Lines in ink, so the concrete shows through. */
+  .ae-loaf__stack {
+    display: none;
+  }
+
+  html[data-stil-2202='d'] .ae-loaf__stack {
+    display: block;
+    position: absolute;
+    inset: 0;
+    color: var(--ink);
+  }
+
+  html[data-stil-2202='d'] .ae-loaf__stack svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  html[data-stil-2202='d'] .loaf-stack__profiles {
+    stroke-width: 1.5px;
+  }
+
+  html[data-stil-2202='d'] .loaf-stack__stand {
+    stroke-width: var(--rule);
+    stroke-linecap: butt;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    html[data-stil-2202='d'] .loaf-stack__profiles {
+      stroke-width: 1px;
     }
   }
 </style>
