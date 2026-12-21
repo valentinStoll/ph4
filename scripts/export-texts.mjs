@@ -110,7 +110,7 @@ row('Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro', 'foto folgt
 row('Mehle · Mühlen-Video, Platzhalter ohne Datei · OriginVideo.astro', 'video folgt', F);
 row(
   'Rezept · Handschrift-Notiz unter der Variantenbeschreibung, kurzer Pfeil auf die Beschreibung, Link zur Übersicht · lib/overviewNote.ts',
-  'welches mehl was ergibt? hier lang',
+  'welches mehl für welches brot',
   F,
 );
 row(
@@ -609,10 +609,20 @@ row(
   'Vom Korn zum Brot. Woher meine Mehle kommen, was ich daraus backe und was du mit deinem Mehl heute backen kannst.',
   E,
 );
+row(
+  'Kopf · Satz zum Eiweiß, nach der Einleitung (eine Marke „entwurf“ für beide) · site.ts › FLOUR_PAGE.protein',
+  'Beim Mehl schaue ich vor allem auf den Eiweißgehalt, nicht auf die Type. Deshalb steht er bei jedem Mehl dabei.',
+  E,
+);
 row('Kopf · Kapitelliste, vorgelesen · mehl.astro', 'Kapitel', E);
 row(
   'Kopf · Kapitelliste (Nummer und Überschrift, je ein Link) · mehl.astro',
   '01 Woher meine Mehle kommen / 02 Was ich daraus backe / 03 Was kannst du heute backen?',
+  E,
+);
+row(
+  'Übergang Einleitung → 01 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.introToOrigin',
+  'zuerst das mehl selbst: wo ich es kaufe',
   E,
 );
 row(
@@ -656,7 +666,7 @@ const flours = YAML.parse(readFileSync('src/content/flours/flours.yaml', 'utf8')
 }
 row(
   'Übergang 01 → 02 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.originToMenu',
-  'aus diesen mehlen mische ich meine brote. anderes mehl, anderes brot',
+  'aus diesen mehlen mische ich meine brote',
   E,
 );
 row(
@@ -742,6 +752,12 @@ row(
 row('Mehl-Vorrat · Foto-Overlay, Foto (vorgelesen) · breadPhotoOverlay.ts', 'Foto: <brot>', E);
 row('Mehl-Vorrat · Foto-Overlay, X (vorgelesen) · BreadList.astro', 'Schließen', E);
 row('Mehl-Vorrat · Foto am Namen ohne Foto · PhotoPlaceholder.astro', 'foto folgt', F);
+row('Seitenende · Weg weiter, vorgelesen · site.ts › FLOUR_PAGE.end.label', 'Weiter', E);
+row(
+  'Seitenende · Weg weiter (zwei Links) · site.ts › FLOUR_PAGE.end.links',
+  'rezepte → / starter →',
+  F,
+);
 
 // ---------- Recipes ----------
 const recipeHtml = (slug) => readFileSync(join('dist/rezepte', slug, 'index.html'), 'utf8');

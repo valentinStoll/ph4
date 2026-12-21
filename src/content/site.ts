@@ -106,6 +106,10 @@ export const FLOUR_PAGE = {
   // TODO(valentin): draft.
   intro:
     'Vom Korn zum Brot. Woher meine Mehle kommen, was ich daraus backe und was du mit deinem Mehl heute backen kannst.',
+  // TODO(valentin): draft (round 2: "oben kurz sagen, dass ich auf den
+  // Eiweißgehalt achte, damit man weiß, warum ich ihn angebe").
+  protein:
+    'Beim Mehl schaue ich vor allem auf den Eiweißgehalt, nicht auf die Type. Deshalb steht er bei jedem Mehl dabei.',
   chapters: {
     // TODO(valentin): headings from the order, half sentences drafts.
     origin: {
@@ -127,10 +131,20 @@ export const FLOUR_PAGE = {
       sub: 'auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen',
     },
   },
-  // TODO(valentin): drafts, in the hand (the transitions between the chapters).
+  // TODO(valentin): drafts, in the hand (the transitions: intro → 01 → 02 → 03).
   transitions: {
-    originToMenu: 'aus diesen mehlen mische ich meine brote. anderes mehl, anderes brot',
+    introToOrigin: 'zuerst das mehl selbst: wo ich es kaufe',
+    originToMenu: 'aus diesen mehlen mische ich meine brote',
     menuToFinder: 'und was geht mit dem mehl, das bei dir im schrank steht?',
+  },
+  /** The way on at the end of the page (round 2): the site's own names. */
+  // TODO(valentin): draft, the list name for screen readers ("Weiter").
+  end: {
+    label: 'Weiter',
+    links: [
+      { title: 'Rezepte', href: '/#rezepte' },
+      { title: 'Starter', href: '/starter/' },
+    ],
   },
   /** The flour block on the home page, between the starter and the recipes. */
   homeBlock: {

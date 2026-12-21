@@ -13,7 +13,28 @@
  * serif came from the reference sketch and is gone.
  * Rows get a light background on hover; its corners are concentric with the
  * card's (round 7, block 42: src/styles/radii.css, class `concentric`).
+ *
+ * Flour page round 2 (2026-12-21): `.menu-columns` holds two stacks of cards
+ * side by side from 1100px (src/lib/menuColumns.ts decides which cards go
+ * left); narrower, the stacks lie one under the other with the cards' own
+ * gap, so nothing changes there. `.menu-card__line--keep` keeps a short value
+ * on the name's line on the phone too (the protein). `.menu-card__bag-slot`
+ * is the empty place for a bag symbol before the name (Fable, later): it
+ * takes no room while it is empty.
  */
+
+.menu-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .menu-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 .menu-cards {
   --menu-card-padding-x: 8px;
@@ -90,6 +111,16 @@
   font-weight: 400;
 }
 
+/* The bag symbol's place before the name; nothing while it is empty. */
+.menu-card__bag-slot {
+  flex: none;
+  align-self: center;
+}
+
+.menu-card__bag-slot:empty {
+  display: none;
+}
+
 /* Dotted leader between name and value. */
 .menu-card__leader {
   flex: 1;
@@ -159,6 +190,21 @@
 
   .menu-card__leader {
     display: none;
+  }
+
+  /* A short value (the protein) stays on the name's line, with its leader. */
+  .menu-card__line--keep {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .menu-card__line--keep .menu-card__leader {
+    display: block;
+  }
+
+  .menu-card__line--keep .menu-card__value {
+    white-space: nowrap;
   }
 
   /* Mono specs keep 13px. */

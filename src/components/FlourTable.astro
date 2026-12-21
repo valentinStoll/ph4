@@ -18,9 +18,19 @@
  * Round 8, block 54: a handwritten note on the video ("hier wird das mehl noch
  * ganz traditionell gemahlen", MarginNote, block 25 arrow rules): on desktop
  * left of the video in the free space under the rows, arrow pointing right
- * at the video; on the phone (no room beside it) under the video, arrow up
- * at its middle. One of the two copies is display: none at any width. The
- * three rule paragraphs became one line of small print under the cards.
+ * at the video; on the phone (since round 2) left of the small video too.
+ * The three rule paragraphs became one line of small print under the cards.
+ *
+ * Flour page round 2 (2026-12-21, "Die drei Abschnitte sind noch zu lang"):
+ * shorter by structure, every word stays:
+ *   - from 1100px the card with the mill video spans the sheet, its video
+ *     narrowed to 220px, and the other cards lie in two columns under it,
+ *     in their order;
+ *   - on the phone the protein stays on the flour's line (the leader too),
+ *     and the video stands small at the right with its note left of it,
+ *     the arrow pointing right, as on desktop.
+ * Every flour row has an empty slot before its name for the bag symbol
+ * (Fable, later): `[data-drawing-slot="flour-bag"]`, hidden while empty.
  */
 import MarginNote from './MarginNote.astro';
 import OriginVideo from './OriginVideo.astro';
@@ -54,7 +64,13 @@ const VIDEO_NOTE = 'hier wird das mehl noch ganz traditionell gemahlen';
             <ul class="menu-card__rows">
               {group.flours.map((flour) => (
                 <li class="menu-card__row concentric" data-flour-row>
-                  <p class="menu-card__line">
+                  <p class="menu-card__line menu-card__line--keep">
+                    <span
+                      class="menu-card__bag-slot"
+                      aria-hidden="true"
+                      data-drawing-slot="flour-bag"
+                      data-flour={`${group.heading} ${flour.name}`}
+                    />
                     <span class="menu-card__name" data-flour-name>
                       {glueUnits(flour.name)}
                     </span>
@@ -80,16 +96,6 @@ const VIDEO_NOTE = 'hier wird das mehl noch ganz traditionell gemahlen';
           </div>
           {group.video && (
             <OriginVideo name={group.heading} stem={group.video} class="flour-sheet__video" />
-          )}
-          {group.video && (
-            <MarginNote
-              arrowDirection="up"
-              size={14}
-              tipAt="50%"
-              class="flour-sheet__video-note flour-sheet__video-note--under"
-            >
-              {VIDEO_NOTE}
-            </MarginNote>
           )}
         </div>
       </section>
@@ -138,10 +144,6 @@ const VIDEO_NOTE = 'hier wird das mehl noch ganz traditionell gemahlen';
     margin: 28px -26px auto 0;
   }
 
-  .flour-sheet__body :global(.flour-sheet__video-note--under) {
-    display: none;
-  }
-
   /* Round 8, block 54: small print directly under the cards, no box. */
   .flour-sheet__fine-print {
     max-width: 70ch;
@@ -151,32 +153,64 @@ const VIDEO_NOTE = 'hier wird das mehl noch ganz traditionell gemahlen';
     line-height: var(--lh-body);
   }
 
-  /* 390: the video under the brand's rows. */
+  /* From 1100px: two columns of cards; the card with the video spans both,
+   * its video narrower. */
+  @media (min-width: 1100px) {
+    .flour-sheet {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .flour-sheet__card--video {
+      grid-column: 1 / -1;
+    }
+
+    .flour-sheet__card--video .flour-sheet__body {
+      grid-template-columns: minmax(0, 1fr) 220px;
+    }
+  }
+
+  /* 390: the rows over the whole card; under them the note left and the
+   * video small at the right, the note's arrow pointing at it. */
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .flour-sheet__intro {
       font-size: var(--fs-body);
     }
 
     .flour-sheet__card--video .flour-sheet__body {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 8px;
+      grid-template-columns: minmax(0, 1fr) 120px;
+      grid-template-areas:
+        'rows rows'
+        'note video';
+      gap: 8px 14px;
+      align-items: center;
+    }
+
+    .flour-sheet__rows-column {
+      display: contents;
+    }
+
+    .flour-sheet__body :global(.menu-card__rows) {
+      grid-area: rows;
+    }
+
+    .flour-sheet__body :global(.flour-sheet__video-note--side) {
+      grid-area: note;
+      align-self: center;
+      max-width: none;
+      margin: 0 -6px 0 12px;
+    }
+
+    /* A shorter arrow leaves the words room in the narrow column. */
+    .flour-sheet__body :global(.flour-sheet__video-note--side .margin-note__arrow) {
+      width: 30px;
+      height: auto;
     }
 
     /* 12px = --frame-gap on mobile in menu-card.css. */
     .flour-sheet__card--video :global(.flour-sheet__video) {
-      width: min(100% - 24px, 320px);
-      margin: 0 12px 12px;
-    }
-
-    .flour-sheet__body :global(.flour-sheet__video-note--side) {
-      display: none;
-    }
-
-    /* Under the video, as wide as it, the arrow up at its middle. */
-    .flour-sheet__body :global(.flour-sheet__video-note--under) {
-      display: flex;
-      width: min(100% - 24px, 320px);
-      margin: -14px 12px 16px;
+      grid-area: video;
+      margin: 0 12px 12px 0;
     }
   }
 </style>

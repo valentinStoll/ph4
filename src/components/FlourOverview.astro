@@ -23,6 +23,12 @@
  * bread name; it opens the crumb photo (or "foto folgt") as an overlay
  * (src/lib/crumbOverlay.ts). The bread name stays the recipe link.
  *
+ * Flour page round 2 (2026-12-21, "Die drei Abschnitte sind noch zu lang"):
+ * from 1100px the cards lie in two columns (src/lib/menuColumns.ts, order
+ * kept), which halves the chapter without cutting a word. Every row has an
+ * empty slot before the flour mix for its bag symbol (Fable, later):
+ * `[data-drawing-slot="mix-bag"]`, hidden while empty.
+ *
  * Layout and styles: src/styles/menu-card.css (shared with "Mehle").
  */
 import { getImage } from 'astro:assets';
@@ -31,6 +37,7 @@ import '../styles/menu-card.css';
 import { glueUnits } from '../lib/typography';
 import { resolvePhoto } from '../lib/photos';
 import { withBase } from '../lib/url';
+import { splitIntoColumns } from '../lib/menuColumns';
 import type { RecipeEntry, RecipeVariant, Recipe } from '../lib/recipes';
 import { AESTHETIK_ENABLED } from '../lib/aesthetik';
 import FlourSheetLines from '../aesthetik/2205-flour-sheet/FlourSheetLines.astro';
@@ -95,72 +102,84 @@ const cards = await Promise.all(
       ),
     })),
 );
+/** Rough height of a card in rows: its title and its variants. */
+const columns = splitIntoColumns(cards, (card) => 1 + card.rows.length);
 ---
 
 <div class="flour-overview" data-flour-overview>
-  <div class="menu-cards">
-    {cards.map((card) => (
-      <section class="menu-card" aria-labelledby={`${card.id}-overview`} data-overview-card>
-        <h3 class="menu-card__title" id={`${card.id}-overview`}>
-          <a href={card.href}>{card.title}</a>
-        </h3>
-        <ul class="menu-card__rows">
-          {card.rows.map((row) => (
-            <li class="menu-card__row concentric" data-overview-row>
-              <p class="menu-card__line">
-                <span class="menu-card__name" data-overview-flours>
-                  {glueUnits(row.flours)}
-                </span>
-                <span class="menu-card__leader" aria-hidden="true" />
-                <span class="menu-card__value overview-bread">
-                  <a class="overview-bread__link" href={row.href} data-overview-bread>
-                    {row.bread}
-                  </a>
-                  <button
-                    type="button"
-                    class="overview-bread__eye"
-                    aria-label={`Krume von ${row.bread} ansehen`}
-                    aria-haspopup="dialog"
-                    hidden
-                    data-crumb-eye
-                    data-bread={row.bread}
-                    data-photo-src={row.overlay?.src}
-                    data-photo-width={row.overlay?.width}
-                    data-photo-height={row.overlay?.height}
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="20"
-                      height="20"
+  <div class="menu-columns">
+    {columns.map((column) => (
+      <div class="menu-cards">
+        {column.map((card) => (
+          <section class="menu-card" aria-labelledby={`${card.id}-overview`} data-overview-card>
+            <h3 class="menu-card__title" id={`${card.id}-overview`}>
+              <a href={card.href}>{card.title}</a>
+            </h3>
+            <ul class="menu-card__rows">
+              {card.rows.map((row) => (
+                <li class="menu-card__row concentric" data-overview-row>
+                  <p class="menu-card__line">
+                    <span
+                      class="menu-card__bag-slot"
                       aria-hidden="true"
-                      focusable="false"
-                    >
-                      <path d="M2 12c2.6-4.3 6-6.5 10-6.5s7.4 2.2 10 6.5c-2.6 4.3-6 6.5-10 6.5S4.6 16.3 2 12z" />
-                      <circle cx="12" cy="12" r="3.2" />
-                    </svg>
-                  </button>
-                  <span class="overview-bread__photo" aria-hidden="true" data-overview-photo>
-                    {row.crumb ? (
-                      <img
-                        class="overview-bread__img"
-                        src={row.crumb.src}
-                        width="168"
-                        height={row.crumb.height}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <PhotoPlaceholder class="overview-bread__img overview-bread__placeholder" />
-                    )}
-                  </span>
-                </span>
-              </p>
-              <p class="menu-card__description">{glueUnits(row.description)}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+                      data-drawing-slot="mix-bag"
+                      data-mix={row.flours}
+                    />
+                    <span class="menu-card__name" data-overview-flours>
+                      {glueUnits(row.flours)}
+                    </span>
+                    <span class="menu-card__leader" aria-hidden="true" />
+                    <span class="menu-card__value overview-bread">
+                      <a class="overview-bread__link" href={row.href} data-overview-bread>
+                        {row.bread}
+                      </a>
+                      <button
+                        type="button"
+                        class="overview-bread__eye"
+                        aria-label={`Krume von ${row.bread} ansehen`}
+                        aria-haspopup="dialog"
+                        hidden
+                        data-crumb-eye
+                        data-bread={row.bread}
+                        data-photo-src={row.overlay?.src}
+                        data-photo-width={row.overlay?.width}
+                        data-photo-height={row.overlay?.height}
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path d="M2 12c2.6-4.3 6-6.5 10-6.5s7.4 2.2 10 6.5c-2.6 4.3-6 6.5-10 6.5S4.6 16.3 2 12z" />
+                          <circle cx="12" cy="12" r="3.2" />
+                        </svg>
+                      </button>
+                      <span class="overview-bread__photo" aria-hidden="true" data-overview-photo>
+                        {row.crumb ? (
+                          <img
+                            class="overview-bread__img"
+                            src={row.crumb.src}
+                            width="168"
+                            height={row.crumb.height}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        ) : (
+                          <PhotoPlaceholder class="overview-bread__img overview-bread__placeholder" />
+                        )}
+                      </span>
+                    </span>
+                  </p>
+                  <p class="menu-card__description">{glueUnits(row.description)}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     ))}
   </div>
   <dialog class="crumb-overlay" aria-label="Krume" data-crumb-overlay>

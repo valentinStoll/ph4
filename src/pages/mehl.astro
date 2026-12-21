@@ -3,19 +3,26 @@
  * The flour page /mehl/ (Valentin, 2026-12-21): "Alles zum Mehl" left the
  * home page and is a page of its own that tells one story, from the grain to
  * the bread. Order:
- *   head    code, title "Mehl", a short intro and the list of chapters;
+ *   head    code, title "Mehl", a short intro with why the protein is given,
+ *           the list of chapters, and right the slot for the grain
+ *           cross-section (a Fable drawing, round 2; empty until then);
+ *   ~       handwritten transition;
  *   01      Woher meine Mehle kommen: mills, brands, one card per flour
  *           (FlourTable, with the mill video);
  *   ~       handwritten transition;
  *   02      Was ich daraus backe: the menu, flour mix → bread (FlourOverview);
  *   ~       handwritten transition;
- *   03      Was kannst du heute backen?: the flour finder (FlourFinder).
+ *   03      Was kannst du heute backen?: the flour finder (FlourFinder);
+ *   end     the way on, to the recipes or the starter (round 2).
+ * Round 2 (2026-12-21, "Die drei Abschnitte sind noch zu lang"): 01 and 02
+ * lie in two columns on wide screens (FlourTable, FlourOverview), so the
+ * page got shorter by structure; none of Valentin's words is cut or folded.
  * Nothing folds; every chapter is open and has its own id (#herkunft,
  * #speisekarte, #finder). Client JS: only the finder and the touch photo
  * overlays of chapters 02 and 03, as before on the home page.
  *
- * TODO(valentin): intro, chapter headings, half sentences and transitions
- * are drafts (src/content/site.ts, FLOUR_PAGE).
+ * TODO(valentin): intro, protein sentence, chapter headings, half sentences
+ * and transitions are drafts (src/content/site.ts, FLOUR_PAGE).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
@@ -27,6 +34,7 @@ import FlourOverview from '../components/FlourOverview.astro';
 import FlourFinder from '../components/FlourFinder.astro';
 import { FLOUR_PAGE, META_DESCRIPTIONS } from '../content/site';
 import { getFlours, getVisibleRecipes } from '../lib/recipes';
+import { withBase } from '../lib/url';
 
 const recipes = await getVisibleRecipes();
 const flours = await getFlours();
@@ -38,7 +46,7 @@ const chapters = [origin, menu, finder];
   <div class="page flour-page">
     <PageHero code={FLOUR_PAGE.code} title={FLOUR_PAGE.title} titleId="mehl-titel">
       <p class="flour-page__intro">
-        {FLOUR_PAGE.intro}
+        {FLOUR_PAGE.intro} {FLOUR_PAGE.protein}
         <DraftTag class="flour-page__draft" />
       </p>
       <!-- The chapters as a short index, like the list of sheets of a drawing set. -->
@@ -54,7 +62,17 @@ const chapters = [origin, menu, finder];
           ))}
         </ol>
       </nav>
+      <!-- Slot for the grain cross-section (Fable, later): far right of the
+           head, from 1024px on; empty and invisible until the drawing comes. -->
+      <div
+        slot="end"
+        class="flour-page__grain"
+        aria-hidden="true"
+        data-drawing-slot="grain-section"
+      ></div>
     </PageHero>
+
+    <FlourTransition text={FLOUR_PAGE.transitions.introToOrigin} draft first />
 
     <FlourChapter {...origin} draft>
       <FlourTable flours={flours} />
@@ -68,16 +86,31 @@ const chapters = [origin, menu, finder];
 
     <FlourTransition text={FLOUR_PAGE.transitions.menuToFinder} draft />
 
-    <FlourChapter {...finder} draft class="flour-page__last">
+    <FlourChapter {...finder} draft>
       <FlourFinder recipes={recipes} />
     </FlourChapter>
+
+    <!-- The way on: the finder already leads to single breads; this leads
+         back to the recipes or to the starter. -->
+    <nav class="flour-page__end" aria-label={FLOUR_PAGE.end.label} data-flour-end>
+      <ul>
+        {FLOUR_PAGE.end.links.map((link) => (
+          <li>
+            <a href={withBase(link.href)}>
+              {link.title}
+              <span aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </div>
 </BaseLayout>
 
 <style>
   /* The intro in the type of a page subtitle (.page-hero__subtitle). */
   .flour-page__intro {
-    max-width: 40ch;
+    max-width: 50ch;
     margin-top: var(--hero-subtitle-gap);
     font-size: var(--fs-lead);
     line-height: 1.45;
@@ -127,8 +160,50 @@ const chapters = [origin, menu, finder];
     }
   }
 
-  .flour-page :global(.flour-page__last) {
+  /* The grain cross-section's place: up to 420px wide at the right, as tall as
+   * the text. Fable's drawing goes inside; nothing shows until then. */
+  .flour-page__grain {
+    width: clamp(220px, 28vw, 420px);
+    height: 100%;
+  }
+
+  .flour-page :global(.page-hero__end:has(.flour-page__grain)) {
+    top: 0;
+  }
+
+  /* The way on: as the index in the head, mono and lower case, after a thin
+   * rule under the last sheet. */
+  .flour-page__end {
+    margin-top: var(--space-l);
     padding-bottom: var(--page-end-gap);
+  }
+
+  .flour-page__end ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flour-page__end a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: inherit;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    line-height: 1.6;
+    text-decoration: none;
+    text-transform: lowercase;
+  }
+
+  @media (hover: hover) {
+    .flour-page__end a:hover {
+      color: var(--accent);
+    }
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
