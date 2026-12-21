@@ -7,6 +7,9 @@
  * whole note is one link to the overview, since 2026-12-21 chapter 02 of the
  * flour page (/mehl/#speisekarte).
  *
+ * N1 (Valentin, 2026-12-21): small and close, the tip about 2px under the
+ * description's lowest glyphs.
+ *
  * Block 25: the note sits in the description's box (as wide as its longest
  * line), so the tip (50%) lands just under the middle of the text. It
  * crosses no line and no text: nothing lies between description and note.
@@ -27,7 +30,7 @@ const { href, text } = Astro.props;
   <MarginNote
     arrowDirection="up"
     size={14}
-    arrowWidth={26}
+    arrowWidth={18}
     tipAt="50%"
     class="flour-overview-note__note"
   >
@@ -36,9 +39,13 @@ const { href, text } = Astro.props;
 </a>
 
 <style>
+  /* Close under the description (Valentin, 2026-12-21: "klein, aber noch
+   * weiter nach oben. Darf fast schon den Text der Variantenbeschreibungen
+   * berühren."): the tip about 2px under the lowest glyphs of the longest
+   * description, a short arrow. */
   .flour-overview-note {
     display: block;
-    margin-top: 2px;
+    margin-top: -3px;
     color: var(--pencil);
     text-decoration: none;
   }
