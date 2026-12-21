@@ -25,6 +25,12 @@ const OPEN_MS = 500;
 const AFTER_HEADING_MS = 350;
 const STAMP_AFTER_MS = 200;
 const STAMP_MS = 100;
+/**
+ * A photo clipped to nothing never counts as near the view, so the browser's
+ * own lazy loading would wait until the cut has opened it. The frame is not
+ * clipped: when it comes this near, its photo loads (Chrome's own distance).
+ */
+const PRELOAD_MARGIN = '1250px 0px';
 /** The site's symmetric ease (--ease-sweep in tokens.css). */
 const SWEEP = 'cubic-bezier(0.65, 0, 0.35, 1)';
 const CLOSED = 'inset(50% 0)';
@@ -73,6 +79,12 @@ async function openPhoto(photo: HTMLElement) {
   await pageIsFree();
   if (headingStillOpening()) await later(AFTER_HEADING_MS);
   if (!photo.isConnected || photo.dataset.photoCut !== 'wait') return;
+  // The cut opens on the photo, never on an empty frame.
+  if (photo instanceof HTMLImageElement && !photo.complete) {
+    photo.loading = 'eager';
+    await photo.decode().catch(() => undefined);
+    if (!photo.isConnected || photo.dataset.photoCut !== 'wait') return;
+  }
   const frame = photo.closest<HTMLElement>(FRAMES);
   const line = document.createElement('span');
   line.className = 'photo-cut-line';
@@ -204,6 +216,23 @@ function arm() {
     frames.add(frame);
   }
   for (const frame of frames) photoObserver.observe(frame);
+
+  const preloadObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        preloadObserver.unobserve(entry.target);
+        for (const img of entry.target.querySelectorAll<HTMLImageElement>(
+          'img[data-photo-cut="wait"][loading="lazy"]',
+        )) {
+          if (img.getClientRects().length > 0) img.loading = 'eager';
+        }
+      }
+    },
+    { rootMargin: PRELOAD_MARGIN },
+  );
+  observers.push(preloadObserver);
+  for (const frame of frames) preloadObserver.observe(frame);
 
   const markObserver = new IntersectionObserver(
     (entries) => {

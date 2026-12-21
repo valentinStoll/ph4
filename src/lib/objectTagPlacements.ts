@@ -38,21 +38,24 @@ export const TAG_AT_HEADING = { minWidth: 1260, minHeight: 501 };
 /** Fallback of a recipe that is not listed: under the title, at the column's end. */
 const UNDER_THE_TITLE: ObjectTagSpot = { at: 'under', ink: 99 };
 
-/** Per recipe code. Line widths measured at 1512 × 860 (title type 120.4px). */
+/**
+ * Per recipe code. Line widths measured at 1512 × 860 (title type 120.4px),
+ * with the tracking of the names (−0.01em, aesthetics 2405a, 2026-12-21).
+ */
 const RECIPE_TAG_SPOTS: Record<string, ObjectTagSpot> = {
   // "Weizenbrot", one line.
-  'BR-01': { at: 'under', ink: 4.66 },
+  'BR-01': { at: 'under', ink: 4.56 },
   // "Vollkorn-" / "brot": next to "brot".
-  'BR-02': { at: 'beside', ink: 4.22, last: 1.85, whole: 5.98 },
+  'BR-02': { at: 'beside', ink: 4.14, last: 1.82, whole: 5.87 },
   // "Roggen-" / "mischbrot": the last line is the long one.
-  'BR-03': { at: 'under', ink: 4.28 },
+  'BR-03': { at: 'under', ink: 4.19 },
   // "Saatenbrot", one line.
-  'BR-04': { at: 'under', ink: 4.61 },
+  'BR-04': { at: 'under', ink: 4.51 },
   // "Sauerteig-" / "Toast": next to "Toast".
-  'BR-05': { at: 'beside', ink: 4.32, last: 2.27, whole: 6.5 },
+  'BR-05': { at: 'beside', ink: 4.22, last: 2.22, whole: 6.35 },
   // "Focaccia" and "Ciabatta" are short: the tag moves left under them.
-  'BR-06': { at: 'under', ink: 3.54 },
-  'BR-07': { at: 'under', ink: 3.36 },
+  'BR-06': { at: 'under', ink: 3.46 },
+  'BR-07': { at: 'under', ink: 3.28 },
 };
 
 export function recipeTagSpot(code: string): ObjectTagSpot {

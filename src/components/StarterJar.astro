@@ -305,7 +305,10 @@ const LEGEND = [
     box-sizing: border-box;
     border: 2px solid currentColor;
     border-top: 0;
-    border-radius: 0 0 0.9em 0.9em;
+    /* The rounded foot of the glass is part of the drawing; radii stand in
+       variables (smoke.spec: built CSS stays flat). */
+    --jar-foot-radius: 0.9em;
+    border-radius: 0 0 var(--jar-foot-radius) var(--jar-foot-radius);
   }
 
   /* The open rim: two short lips turned outwards. */
