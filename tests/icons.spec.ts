@@ -51,6 +51,29 @@ test.describe('generated images', () => {
     expect(svg).toContain('data:font/woff2;base64,');
   });
 
+  // Valentin, 2026-12-21: link previews show the new baked loaf; the favicon keeps the sprite.
+  test('og card shows the baked loaf, the icon the stipple sprite', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'source page check, runs once');
+    for (const [path, selector, file] of [
+      ['og/default/', '.og__loaf', /\/assets\/loaf-baked\.webp/],
+      ['og/br-01-weizenbrot/', '.og__loaf', /\/assets\/loaf-baked\.webp/],
+      ['og/icon/', '.icon__loaf', /\/assets\/stipple-sprite\.png/],
+    ] as const) {
+      await page.goto(`${basePath()}${path}`);
+      const loaf = page.locator(selector);
+      await expect(loaf, path).toHaveCSS('background-image', file);
+      // The image loaded: it has its natural size.
+      const loaded = await loaf.evaluate(async (element) => {
+        const url = getComputedStyle(element).backgroundImage.slice(5, -2);
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        return [image.naturalWidth, image.naturalHeight];
+      });
+      expect(loaded[0], path).toBeGreaterThan(0);
+    }
+  });
+
   test('og source pages are noindex and out of the sitemap', ({}, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
     expect(readFileSync('dist/og/default/index.html', 'utf8')).toContain('name="robots"');
