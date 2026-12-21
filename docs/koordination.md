@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| L2 Laib (Fable) | realistic burst, second version | OvenSpringLoaf, scripts/loaf-oven-spring.mjs, loaf assets, tests/loaf.spec.ts, docs/laib-plan.md |
 | ST2 Starter (Fable) | p3 type plate, p4 culture plate | src/pages/starter.astro, src/components/starter/*, new tests |
 | E33 Echtheit (Fable) | test page /aesthetik/echtheit/, aesthetics build only | src/aesthetik/echtheit/*, gallery link, tests/aesthetik-echtheit.spec.ts |
 | M5 Mehl V3 (Opus) | build variant 3 Sieb | mehl.astro, flour-page/*, FlourTable, FlourOverview, menu-card.css, flour libs, mehl-seite.spec, SPEC §12 flour part, grafik-uebersicht |
