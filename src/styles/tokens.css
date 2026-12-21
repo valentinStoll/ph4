@@ -66,6 +66,9 @@
   --lh-table: 1.35; /* tables and cards */
   --lh-display: 0.86; /* SPEC: .82–.9 */
   --fs-mono: 12px; /* SPEC: 9–13px */
+  /* Tracking (2405a): large names a little tighter, small mono a little wider. */
+  --track-name: -0.01em;
+  --track-mono: 0.03em;
   /*
    * Hand sizes are written in the old Rock Salt scale (SPEC: 12–17px) and
    * multiplied by --hand-scale: Valentin's hand has a much smaller x-height

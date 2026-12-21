@@ -27,3 +27,62 @@
 ) {
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- Tracking (2405a) ---------- */
+/*
+ * Large type a little tighter, small type a little wider. Names and headings
+ * reach 72px only on the wide layout, so the tighter tracking is bound to it.
+ * The codes in the stencil stand at +0.04em already. Left alone: the logo,
+ * the drawings (labels inside SVG, the jar of characters), the amounts of
+ * the parts list (their columns are counted in `ch`), and the fields of the
+ * title block and the flour toggle: they are measured to their box, and the
+ * wider type wraps a value there or pushes a name out of its button.
+ */
+@media (min-width: 768px) {
+  html:root
+    :is(
+      .page-hero__name,
+      .recipe-row__name,
+      .home-starter__heading,
+      .home-fold__heading,
+      .home-lessons__heading
+    ) {
+    letter-spacing: var(--track-name);
+  }
+}
+
+html:root
+  :is(
+    .t-mono,
+    .recipe-hero__plan,
+    .recipe-row__meta,
+    .dimension-line__label,
+    .bakers-fields dt,
+    .bakers-fields dd,
+    .detail-photo__text,
+    .equipment-sheet__detail,
+    .finder__legend,
+    .menu-card__name,
+    .menu-card__value,
+    .parts-bar__count,
+    .parts-list__foot,
+    .parts-list__pos,
+    .parts-list__yield,
+    .parts-list__columns th,
+    .plan-toggle__label,
+    .schedule__chip,
+    .schedule__clock-label,
+    .schedule__day-label,
+    .schedule__legend,
+    .morph-nav__toggle,
+    .starter-jar__time,
+    .step-carousel__position,
+    .work-plan thead th,
+    .work-plan__number,
+    .work-plan__duration,
+    .work-plan__hint,
+    .faq-item__from,
+    .skip-link
+  ) {
+  letter-spacing: var(--track-mono);
+}
