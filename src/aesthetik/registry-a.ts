@@ -138,4 +138,24 @@ export const STYLES_A: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2207,
+    title: '„foto folgt“ als Linie',
+    summary:
+      'Der Fotoplatz ohne Foto wird ein gestrichelter Rahmen statt einer hellen Fläche. Gilt für Rezeptkopf und Detailfoto; die kleinen Vorschaubilder über Text behalten ihren Papiergrund.',
+    area: 'A',
+    tryPath: '/rezepte/br-01-weizenbrot/',
+    versions: [
+      {
+        id: 'a',
+        label: 'Rahmen: gestrichelt, 2 px, der Beton scheint durch, das Bleistiftwort bleibt',
+        built: true,
+      },
+      {
+        id: 'b',
+        label: 'Marke: 1-px-Rahmen mit gepunkteten Diagonalen, „foto folgt“ als Marke in der Ecke',
+        built: false,
+      },
+    ],
+  },
 ];

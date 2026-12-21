@@ -8,6 +8,9 @@
  * Inside a frame that already draws the edge (home row outline, detail photo
  * frame) the host drops the duplicate (see RecipeList, DetailPhoto).
  */
+import { AESTHETIK_ENABLED } from '../lib/aesthetik';
+import PhotoPendingFrame from '../aesthetik/2207-photo-pending/PhotoPendingFrame.astro';
+
 interface Props {
   class?: string;
 }
@@ -17,6 +20,7 @@ const { class: extraClass } = Astro.props;
 
 <span class:list={['photo-placeholder', extraClass]} role="presentation">
   <span class="photo-placeholder__label">foto folgt</span>
+  {AESTHETIK_ENABLED && <PhotoPendingFrame />}
 </span>
 
 <style>
