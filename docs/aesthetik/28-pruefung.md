@@ -2,6 +2,17 @@
 
 Stand: 2026-12-21. Geprüft wurden alle 66 Fassungen, die 3 Farbthemen und die Leitkombination aus `25-auswahl.md`, jeweils bei 1512 × 860 und 390 × 844 (Telefon). Maßstab ist pro Fassung die Zeile „Gelungen, wenn“ in `25-auswahl.md`, dazu: kein seitliches Überlaufen, keine Konsolenfehler, Fokus sichtbar, reduzierte Bewegung respektiert, AA-Kontrast für Fließtext, kein Text, keine Menge, keine Zeit und keine Temperatur von Valentin verändert.
 
+## Oberste Leitlinie
+
+Wortlaut von Valentin (2026-12-19). Gilt vor allem anderen.
+
+> Was pH4 ist:
+>
+> - ein persönliches Notizbuch und eine Rezeptsammlung meiner eigenen, erprobten Sauerteig-Rezepte
+> - optisch, stilistisch und ästhetisch verbindet es den Stil technischer Zeichnungen und eine brutalistische, minimalistische, moderne Ästhetik mit der traditionellen Handwerkskunst des Sauerteigbackens
+>
+> Ästhetik ist das wichtigste Wort. Nicht nur im Stil technischer Zeichnungen bleiben (das auch), sondern immer die Ästhetik der Seite im Blick haben: Brutalismus, Minimalismus, Inspiration aus Architektur, Mode und Kunst. Und im Kontrast dazu das Thema, die traditionelle Backkunst des Sauerteigs, in diese neue Ästhetik und technische Bildsprache übersetzen.
+
 ## Wie geprüft wurde
 
 - **Pro Fassung und Breite** eine kurze, gescriptete Tour auf der Seite, auf der die Fassung am besten zu sehen ist (scrollen zum Element, Umschalter, Menü, Stückliste, Pfeile, Zeigen). Dieselbe Tour einmal ohne und einmal mit Schalter. An festen Stellen je ein Bild, nebeneinander als „heute | Fassung“ (`.shots/aesthetik/28-check/shots/<fassung>/cmp-*.png`). Alle Bilder habe ich mir angesehen.
