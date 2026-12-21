@@ -1,33 +1,39 @@
 ---
 /**
- * Starter section body (SPEC §4 item 4, Final-Start): ASCII jar on the left,
- * rhythm rows on the right, highlighted in sync with the jar.
+ * Starter section body (SPEC §4 item 4, Final-Start): the drawn jar on the
+ * left, rhythm rows on the right, highlighted in sync with the jar.
  *
- * - The jar is ported from `JAR_JS` (src/lib/starterJar.ts): the starter
- *   rises and falls in a 14.4 s loop, `=` marks the rubber band.
+ * - The glass is a 2 px line of the drawing family (aesthetics round, 2203c):
+ *   open rim, 1 px scale ticks at the right wall, "×2" as the one blue line.
+ *   Line and characters share one grid, so they fit at every size.
+ * - The starter inside is text of four characters (src/lib/starterJar.ts); it
+ *   rises and falls in a 14.4 s loop. A legend names the four characters.
  * - Scale labels right of the jar like on a measuring jug (Valentin round 5):
- *   "start" at the rubber band, a tick and "×2" at the doubled level.
+ *   "start" at the fed level, "×2" at the doubled level. The stage itself is
+ *   named only by the rows beside the jar, not inside the glass (Valentin,
+ *   2026-12-21: "ohne den doppelten Text im Glas selbst").
  * - The server renders a static frame (doubled stage), so without JS and
  *   under reduced motion nothing moves and no timer starts.
  * - The inline script animates every `[data-starter-jar]` and pauses while
  *   it is offscreen or the tab is hidden.
  *
- * `artOnly` renders just a compact jar (12 x 7 characters, Final-Mobil-Start;
- * no note, stages or text) for the ink starter box of the mobile home page;
- * the colour then follows `currentColor`. It animates like the full jar.
- *
  * Slots: default (heading + text above the rows), `actions` (button below
  * the rows).
  */
+import DraftTag from './DraftTag.astro';
 import MarginNote from './MarginNote.astro';
 import {
-  JAR_BAND_COL_RIGHT,
-  JAR_BAND_ROW,
+  JAR_BOTTOM,
+  JAR_COLS,
   JAR_DOUBLE_ROW,
+  JAR_LEFT,
+  JAR_RIGHT,
   JAR_ROWS,
-  JAR_STATIC_TICK,
   JAR_STAGE_COUNT,
-  renderCompactJarFrame,
+  JAR_START_ROW,
+  JAR_STATIC_TICK,
+  JAR_TICK_ROWS,
+  JAR_TOP,
   renderJarFrame,
 } from '../lib/starterJar';
 
@@ -42,107 +48,125 @@ interface Stage {
 interface Props {
   /** Exactly three stages: fed, doubled, falling (starter `jarStages`). */
   stages: Stage[];
-  /** Jar only: no note, rhythm rows or slots. */
-  artOnly?: boolean;
   /** Show the stages' handwritten notes (starter page, Valentin round 5). */
   stageNotes?: boolean;
   class?: string;
 }
 
-const { stages, artOnly = false, stageNotes = false, class: extraClass } = Astro.props;
+const { stages, stageNotes = false, class: extraClass } = Astro.props;
 if (stages.length !== JAR_STAGE_COUNT) {
   throw new Error(`StarterJar needs ${JAR_STAGE_COUNT} stages, got ${stages.length}`);
 }
 
-const frame = (artOnly ? renderCompactJarFrame : renderJarFrame)(JAR_STATIC_TICK);
-const { default: JarVariants } = await import('../aesthetik/2203-jar/JarVariants.astro');
+const frame = renderJarFrame(JAR_STATIC_TICK);
+const gridVariables = [
+  `--jar-cols: ${JAR_COLS}`,
+  `--jar-rows: ${JAR_ROWS}`,
+  `--jar-left: ${JAR_LEFT}`,
+  `--jar-right: ${JAR_RIGHT}`,
+  `--jar-top: ${JAR_TOP}`,
+  `--jar-bottom: ${JAR_BOTTOM}`,
+].join('; ');
+// TODO(valentin): the legend of the four characters is a draft.
+const LEGEND = [
+  { sign: ':', meaning: 'teig' },
+  { sign: 'o', meaning: 'kleine blase' },
+  { sign: 'O', meaning: 'große blase' },
+  { sign: '~', meaning: 'oberfläche' },
+];
 ---
 
 <div
-  class:list={['starter-jar', artOnly && 'starter-jar--art-only', extraClass]}
+  class:list={['starter-jar', extraClass]}
   data-starter-jar
-  data-jar-compact={artOnly ? 'true' : undefined}
   data-stage={frame.stage}
   data-level={frame.level.toFixed(2)}
 >
   <figure class="starter-jar__figure">
-    <div
-      class="starter-jar__art-wrap"
-      style={`--band-col: ${JAR_BAND_COL_RIGHT}; --jar-rows: ${JAR_ROWS}`}
-    >
+    <div class="starter-jar__art-wrap" style={gridVariables}>
       <pre
         class="starter-jar__art"
         role="img"
         aria-label="ASCII-Glas mit Starter, der aufgeht und wieder fällt."
         data-starter-jar-art
       >{frame.art}</pre>
-      {!artOnly && (
-        <span class="starter-jar__scale" aria-hidden="true" data-jar-scale>
-          <span class="starter-jar__scale-mark" style={`--mark-row: ${JAR_BAND_ROW}`}>
-            start
-          </span>
+      <span class="starter-jar__glass" aria-hidden="true">
+        {JAR_TICK_ROWS.map((row) => (
           <span
-            class="starter-jar__scale-mark starter-jar__scale-mark--tick"
-            style={`--mark-row: ${JAR_DOUBLE_ROW}`}
-          >
-            ×2
-          </span>
+            class:list={[
+              'starter-jar__tick',
+              row === JAR_START_ROW && 'starter-jar__tick--start',
+              row === JAR_DOUBLE_ROW && 'starter-jar__tick--double',
+            ]}
+            style={`--tick-row: ${row}`}
+          />
+        ))}
+      </span>
+      <span class="starter-jar__scale" aria-hidden="true" data-jar-scale>
+        <span class="starter-jar__scale-mark" style={`--mark-row: ${JAR_START_ROW}`}>
+          start
         </span>
-      )}
-      <JarVariants compact={artOnly} stages={stages} />
+        <span class="starter-jar__scale-mark" style={`--mark-row: ${JAR_DOUBLE_ROW}`}>
+          ×2
+        </span>
+      </span>
     </div>
+    <p class="starter-jar__legend">
+      {LEGEND.map(({ sign, meaning }) => (
+        <span class="starter-jar__legend-entry">
+          <span class="starter-jar__legend-sign" aria-hidden="true">
+            {sign}
+          </span>
+          {meaning}
+        </span>
+      ))}
+      <DraftTag class="starter-jar__legend-draft" />
+    </p>
   </figure>
 
-  {!artOnly && (
-    <div class="starter-jar__text">
-      <slot />
-      <ol class="starter-jar__stages">
-        {stages.map((stage, index) => (
-          <li class="starter-jar__stage" data-stage-index={index}>
-            <span class="starter-jar__time">{stage.time}</span>
-            <span class="starter-jar__label">{stage.label}</span>
-            {/* Round 5, block 25: right of the stage label, arrow left at its
-                middle (desktop); under the label, arrow up at its middle
-                (mobile, no room beside it). One of the two is displayed. */}
-            {stageNotes && stage.note && (
-              <MarginNote
-                arrowDirection="left"
-                arrowWidth={36}
-                size={13}
-                rotate={-2.2}
-                class="starter-jar__stage-note starter-jar__stage-note--side"
-              >
-                {stage.note}
-              </MarginNote>
-            )}
-            {stageNotes && stage.note && (
-              <MarginNote
-                arrowDirection="up"
-                arrowWidth={26}
-                tipAt="48%"
-                size={13}
-                rotate={-1.8}
-                class="starter-jar__stage-note starter-jar__stage-note--below"
-              >
-                {stage.note}
-              </MarginNote>
-            )}
-          </li>
-        ))}
-      </ol>
-      <slot name="actions" />
-    </div>
-  )}
+  <div class="starter-jar__text">
+    <slot />
+    <ol class="starter-jar__stages">
+      {stages.map((stage, index) => (
+        <li class="starter-jar__stage" data-stage-index={index}>
+          <span class="starter-jar__time">{stage.time}</span>
+          <span class="starter-jar__label">{stage.label}</span>
+          {/* Round 5, block 25: right of the stage label, arrow left at its
+              middle (desktop); under the label, arrow up at its middle
+              (mobile, no room beside it). One of the two is displayed. */}
+          {stageNotes && stage.note && (
+            <MarginNote
+              arrowDirection="left"
+              arrowWidth={36}
+              size={13}
+              rotate={-2.2}
+              class="starter-jar__stage-note starter-jar__stage-note--side"
+            >
+              {stage.note}
+            </MarginNote>
+          )}
+          {stageNotes && stage.note && (
+            <MarginNote
+              arrowDirection="up"
+              arrowWidth={26}
+              tipAt="48%"
+              size={13}
+              rotate={-1.8}
+              class="starter-jar__stage-note starter-jar__stage-note--below"
+            >
+              {stage.note}
+            </MarginNote>
+          )}
+        </li>
+      ))}
+    </ol>
+    <slot name="actions" />
+  </div>
 </div>
 
 <script>
   import { REDUCED_MOTION_QUERY, onEachPageLoad } from '../lib/pageInit';
-  import {
-    JAR_STATIC_TICK,
-    JAR_TICK_MS,
-    renderCompactJarFrame,
-    renderJarFrame,
-  } from '../lib/starterJar';
+  import { JAR_STATIC_TICK, JAR_TICK_MS, renderJarFrame } from '../lib/starterJar';
 
   const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
 
@@ -150,7 +174,6 @@ const { default: JarVariants } = await import('../aesthetik/2203-jar/JarVariants
   function animateJar(root: HTMLElement) {
     const art = root.querySelector<HTMLElement>('[data-starter-jar-art]');
     if (!art) return;
-    const render = root.dataset.jarCompact ? renderCompactJarFrame : renderJarFrame;
     // The static server frame stays as long as the jar has not moved.
     const staticArt = art.textContent ?? '';
     const staticStage = root.dataset.stage ?? '';
@@ -161,7 +184,7 @@ const { default: JarVariants } = await import('../aesthetik/2203-jar/JarVariants
     let onScreen = false;
 
     function draw() {
-      const frame = render(tick);
+      const frame = renderJarFrame(tick);
       if (art!.textContent !== frame.art) art!.textContent = frame.art;
       root.dataset.stage = String(frame.stage);
       root.dataset.level = frame.level.toFixed(2);
@@ -217,6 +240,18 @@ const { default: JarVariants } = await import('../aesthetik/2203-jar/JarVariants
   onEachPageLoad('[data-starter-jar]', animateJar);
 </script>
 
+<style is:global>
+  /* Martian Mono 500 for the jar's characters: ink, not grey, one step
+   * heavier than the 400 of the text. Loaded only where the jar is. */
+  @font-face {
+    font-family: 'Martian Mono Jar';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('@fontsource/martian-mono/files/martian-mono-latin-500-normal.woff2') format('woff2');
+  }
+</style>
+
 <style>
   /* Final-Start: 5fr / 7fr, 56px gap, centred vertically. */
   .starter-jar {
@@ -231,62 +266,112 @@ const { default: JarVariants } = await import('../aesthetik/2203-jar/JarVariants
     container-type: inline-size;
   }
 
-  /* The wrapper carries the art's font size so em units address character
-   * cells: 0.7em per column (Martian Mono advance), 1.1em per row (see the pre below). */
+  /* The character grid: 0.7em per column (Martian Mono advance), 1.1em per
+   * row. 13 px, smaller only when the column is narrower than the art or the
+   * art would be taller than half the viewport (the whole jar stays in the
+   * first screen of the starter page at 1280 × 800). */
   .starter-jar__art-wrap {
-    --jar-font-size: min(11px, 100cqi / 46.4);
+    --jar-font-size: min(
+      13px,
+      100cqi / (var(--jar-cols) * 0.7),
+      calc(50vh / (var(--jar-rows) * 1.1))
+    );
     position: relative;
-    font-family: var(--font-mono);
+    width: fit-content;
+    font-family: 'Martian Mono Jar', var(--font-mono);
+    font-weight: 500;
     font-size: var(--jar-font-size);
-  }
-
-  /* Scale labels in the art's character grid: 0.7em per column, 1.1em per
-   * row. "start" sits right of the `=` band mark; "×2" gets its own tick
-   * just outside the wall (the column of the `=`) at the doubled level. */
-  .starter-jar__scale-mark {
-    position: absolute;
-    left: calc((var(--band-col) + 2) * 0.7em);
-    top: calc(var(--mark-row) * 1.1em);
-    font-family: var(--font-mono);
-    font-size: 1em;
-    line-height: 1.1;
     color: var(--ink);
-    white-space: nowrap;
   }
 
-  .starter-jar__scale-mark--tick::before {
-    content: '-';
-    position: absolute;
-    left: calc(-2 * 0.7em);
-  }
-
-  /* 58 columns; Martian Mono advances 0.7em; the jar shrinks below 11px
-     only when the column is narrower than that. */
   .starter-jar__art {
     margin: 0;
-    font-family: var(--font-mono);
-    font-size: inherit;
+    font: inherit;
     line-height: 1.1;
-    color: var(--ink);
+    color: inherit;
     white-space: pre;
   }
 
-  .starter-jar--art-only {
-    display: block;
+  /* The glass as a 2 px line around the starter's columns and rows. */
+  .starter-jar__glass {
+    position: absolute;
+    left: calc((var(--jar-left) + 0.5) * 0.7em - 1px);
+    top: calc(var(--jar-top) * 1.1em);
+    width: calc((var(--jar-right) - var(--jar-left)) * 0.7em + 2px);
+    height: calc((var(--jar-bottom) - var(--jar-top) + 0.5) * 1.1em);
+    box-sizing: border-box;
+    border: 2px solid currentColor;
+    border-top: 0;
+    border-radius: 0 0 0.9em 0.9em;
   }
 
-  /* Compact jar: fixed 11 px like the mockup, no room for a note. */
-  .starter-jar--art-only .starter-jar__art-wrap {
-    --jar-font-size: 11px;
-    margin-bottom: 0;
+  /* The open rim: two short lips turned outwards. */
+  .starter-jar__glass::before,
+  .starter-jar__glass::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 0.7em;
+    border-top: 2px solid currentColor;
   }
 
-  .starter-jar--art-only .starter-jar__art {
-    line-height: 1.25;
+  .starter-jar__glass::before {
+    right: 100%;
   }
 
-  .starter-jar--art-only .starter-jar__art {
-    color: inherit;
+  .starter-jar__glass::after {
+    left: 100%;
+  }
+
+  /* The scale: 1 px ticks outside the right wall, on the rows of the characters. */
+  .starter-jar__tick {
+    position: absolute;
+    left: 100%;
+    top: calc((var(--tick-row) - var(--jar-top) + 0.5) * 1.1em);
+    width: 0.8em;
+    border-top: 1px solid currentColor;
+  }
+
+  .starter-jar__tick--start {
+    width: 2em;
+  }
+
+  /* "×2" is the one blue line. */
+  .starter-jar__tick--double {
+    width: 2em;
+    margin-top: -0.5px;
+    border-top: 2px solid var(--accent);
+  }
+
+  /* "start" and "×2" at the ends of their ticks. */
+  .starter-jar__scale-mark {
+    position: absolute;
+    left: calc((var(--jar-right) + 4) * 0.7em);
+    top: calc(var(--mark-row) * 1.1em);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .starter-jar__legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 18px;
+    margin: 14px 0 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .starter-jar__legend-sign {
+    margin-right: 6px;
+    font-family: 'Martian Mono Jar', var(--font-mono);
+    font-weight: 500;
+  }
+
+  .starter-jar__legend :global(.starter-jar__legend-draft) {
+    margin-left: 0;
   }
 
   .starter-jar__stages {
@@ -373,15 +458,19 @@ const { default: JarVariants } = await import('../aesthetik/2203-jar/JarVariants
   }
 
   /* Phone landscape: jar and stages side by side, jar height capped by the
-     viewport (B-055); art-only (home compact) jars keep their fixed size. */
+     viewport (B-055). */
   @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
-    .starter-jar:not(.starter-jar--art-only) {
+    .starter-jar {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       gap: var(--space-m);
     }
 
-    .starter-jar:not(.starter-jar--art-only) .starter-jar__art-wrap {
-      --jar-font-size: min(11px, 100cqi / 46.4, calc(58vh / (var(--jar-rows) * 1.1)));
+    .starter-jar__art-wrap {
+      --jar-font-size: min(
+        13px,
+        100cqi / (var(--jar-cols) * 0.7),
+        calc(58vh / (var(--jar-rows) * 1.1))
+      );
     }
   }
 </style>

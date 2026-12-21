@@ -342,22 +342,14 @@ test.describe('9. home structure', () => {
         .locator('.starter-jar__scale-mark')
         .evaluateAll((marks) => marks.map((mark) => mark.getBoundingClientRect().top));
       expect(double).toBeLessThan(start);
-      // "start" sits on the line of the rubber band's "=" marks.
+      // "start" sits on the line of its long tick at the glass.
       const offset = await page
         .locator('[data-starter-jar]')
         .first()
         .evaluate((jar) => {
-          const art = jar.querySelector('[data-starter-jar-art]')!;
-          const text = art.firstChild as Text;
-          const lines = text.data.split('\n');
-          const row = lines.findIndex((line) => line.includes('='));
-          const at = lines.slice(0, row).reduce((sum, line) => sum + line.length + 1, 0);
-          const range = document.createRange();
-          range.setStart(text, at + lines[row].lastIndexOf('='));
-          range.setEnd(text, at + lines[row].lastIndexOf('=') + 1);
-          const glyph = range.getBoundingClientRect();
+          const tick = jar.querySelector('.starter-jar__tick--start')!.getBoundingClientRect();
           const mark = jar.querySelector('.starter-jar__scale-mark')!.getBoundingClientRect();
-          return Math.abs(glyph.top + glyph.height / 2 - (mark.top + mark.height / 2));
+          return Math.abs(tick.top - (mark.top + mark.height / 2));
         });
       expect(offset).toBeLessThanOrEqual(3);
     }

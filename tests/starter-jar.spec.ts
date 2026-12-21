@@ -38,7 +38,7 @@ async function readJar(page: Page): Promise<JarState> {
 
 /** Row (0 = top) of the highest starter character in the jar. */
 function surfaceRow(art: string): number {
-  return art.split('\n').findIndex((line) => /[~%#&@8Bo°]/.test(line.slice(7, 51)));
+  return art.split('\n').findIndex((line) => /[~:oO]/.test(line));
 }
 
 test('jar loops in ~14 s and the rows follow its level', async ({ page }, testInfo) => {
@@ -80,8 +80,8 @@ test('jar loops in ~14 s and the rows follow its level', async ({ page }, testIn
   expect(peak.level).toBeGreaterThan(0.8);
   // The surface at the peak is clearly higher (smaller row) than when fed.
   expect(surfaceRow(peak.art)).toBeLessThan(surfaceRow(trough.art) - 10);
-  // The rubber band "=" sits on both sides of the jar.
-  expect(start.art).toMatch(/^ {5}=\|.*\|= *$/m);
+  // The starter is made of the four characters of the legend only.
+  for (const sample of samples) expect(sample.art).toMatch(/^[\s:oO~]+$/);
 
   // Every stage occurs, in order 1 → 2 → 0 → 1 within one loop.
   const stages = samples.map((sample) => sample.stage);
@@ -147,7 +147,12 @@ test('jar fits its column and has a text alternative', async ({ page }) => {
   const art = page.locator('[data-starter-jar-art]');
   await expect(art).toHaveAttribute('role', 'img');
   await expect(art).toHaveAttribute('aria-label', /ASCII-Glas mit Starter/);
-  const fits = await art.evaluate((pre) => pre.scrollWidth <= pre.parentElement!.clientWidth + 1);
+  await expect(page.getByRole('img', { name: /ASCII-Glas mit Starter/ })).toHaveCount(1);
+  const fits = await page.locator('[data-starter-jar]').evaluate((jar) => {
+    const figure = jar.querySelector('figure')!.getBoundingClientRect();
+    const wrap = jar.querySelector('.starter-jar__art-wrap')!.getBoundingClientRect();
+    return wrap.left >= figure.left - 1 && wrap.right <= figure.right + 1;
+  });
   expect(fits).toBe(true);
   // Row labels come from the starter content.
   await expect(page.locator('[data-stage-index]')).toHaveText([
@@ -155,4 +160,34 @@ test('jar fits its column and has a text alternative', async ({ page }) => {
     /verdoppelt, jetzt backen/,
     /fällt wieder zusammen/,
   ]);
+});
+
+test('drawn glass: 2 px line, scale with one blue line, no stage word inside', async ({ page }) => {
+  await page.goto(PAGE);
+  const jar = page.locator('[data-starter-jar]');
+  await expect(jar.locator('.starter-jar__glass')).toHaveCSS('border-bottom-width', '2px');
+  await expect(jar.locator('.starter-jar__scale-mark')).toHaveText(['start', '×2']);
+  const accent = await page.evaluate(() => {
+    const probe = document.createElement('span');
+    probe.style.color = getComputedStyle(document.documentElement).getPropertyValue('--accent');
+    document.body.append(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  });
+  const blueTicks = await jar
+    .locator('.starter-jar__tick')
+    .evaluateAll(
+      (ticks, color) => ticks.filter((tick) => getComputedStyle(tick).borderTopColor === color),
+      accent,
+    );
+  expect(blueTicks).toHaveLength(1);
+  // The stage is named by the rows beside the jar only (Valentin, 2026-12-21).
+  const figureText = ((await jar.locator('figure').textContent()) ?? '').toLowerCase();
+  for (const label of await jar.locator('.starter-jar__label').allTextContents()) {
+    expect(figureText).not.toContain(label.trim().toLowerCase());
+  }
+  // The legend names the four characters and is marked as a draft.
+  await expect(jar.locator('.starter-jar__legend')).toContainText('kleine blase');
+  await expect(jar.locator('.starter-jar__legend .draft-tag')).toHaveText('entwurf');
 });
