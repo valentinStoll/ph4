@@ -47,6 +47,25 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
       > Bei Abbruch sauber anhalten und Stand in progress.md festhalten.
     - [x] 27b Umsetzer B Rest (Opus): 2407a 5ed9a69, 2406a ecdf153, 2406b 5fb10c3, 2408a 12f292b, 2409a 9f94b21, 2409b 4092435. All 66 versions and 3 themes built. Normal build byte-identical, check/prettier clean.
     - [ ] 28 Prüfer (Opus): running
+  - New order from Valentin (verbatim, 2026-12-21), drafts only, nothing on the site changes:
+    > 1. WEITERE GESAMTRICHTUNGEN (wie Agent 30, als Skizzen)
+    > - Die Gesamtrichtungen sind viel eher, was ich will, als die Einzelfassungen. Mach mir weitere, durchgespielt an Startseite, Rezeptseite und Mehl-Teil, bei 1512 und 390.
+    > - Zwei Arten:
+    >   a) Ein Teil zeigt mir etwas komplett anderes, mutig und deutlich verschieden.
+    >   b) Ein Teil nimmt die bestehende Seite und bringt sie deutlich in einen anderen Stil, als hätte ein anderer Designer daran gearbeitet. Daraus will ich mir Inspiration ziehen, wo meine Seite hinkönnte.
+    > - Inspiration: incoming/aesthetik-inspiration.md.
+    >
+    > 2. ANALYSE: WARUM WIRKT DIE SEITE NICHT ECHT?
+    > - Ich finde die Seite schon ganz gut, aber Formen, Grafiken, Texturen und Illustrationen wirken noch sehr vom Computer erstellt, wie KI-generiert, nicht real. Zum Beispiel das Etikett. Ich kann nicht genau sagen, woran es liegt, vielleicht an fehlenden kleinen Details.
+    > - Analysiere, woran das liegt, und mach konkrete Vorschläge, wie die Seite echter und handgemachter wirkt. Zeig sie als Vorher/Nachher an wenigen Beispielen (z. B. Etikett, eine Arbeitsschritt-Grafik, Laib, Textur).
+    > - Hypothesen als Anstoß, keine Vorgabe: alles gleich perfekt (gleiche Strichstärke, glatte Kurven), keine Schwankung wie bei echter Tinte; Punktraster als sich wiederholendes Kachelmuster statt unregelmäßiger Punktierung; Texturen gleichmäßig über allem statt Abnutzung mit Grund und Ort (Ecken, Knicke, Mehlspuren); Objekte aus dem Kopf gezeichnet statt nach echtem Vorbild, ohne Eigenheiten; Elemente ohne Materialität (Papierstärke, Lochverstärkung, Stempel, Schatten); überall dasselbe Detailniveau.
+    > - Sag mir auch, welche echten Vorlagen (Fotos von Texturen, Materialien, Objekten) ich liefern könnte, die am meisten bringen würden.
+    >
+    > Danach Bericht mit Bildern, ich entscheide.
+  - Fable is not available until 2026-12-23 20:00. Plan: 31 (Opus, analysis = Opus per CLAUDE.md) writes the analysis part of task 2 now (diagnosis with crops of today's site, ranked proposals, reference photos list). The drawn before/after examples of task 2 and the new directions of task 1 are design work: Fable afterwards, unless Valentin allows Opus.
+  - [ ] 31 Echtheit-Analyse (Opus): docs/aesthetik/31-echtheit.md
+  - [ ] 32 Weitere Gesamtrichtungen (Fable, after reset): docs/aesthetik/32-gesamtrichtungen.md
+  - [ ] 33 Vorher/Nachher (Fable, after reset): drawn examples for 31
     - Next after 27: 28 checker (Opus), gallery, ergebnis.md, then stop for Valentin's choice. Directions from 30 are built only after Valentin has seen the doc.
   - [ ] 28 Prüfer (Opus): pixel identity without switches, tests, videos at 1512 and 390, at most 2 fixes
   - [ ] Gallery /aesthetik and docs/aesthetik/ergebnis.md, then stop; Valentin chooses.
