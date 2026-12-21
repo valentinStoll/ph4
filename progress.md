@@ -1428,7 +1428,7 @@ Valentin (verbatim):
 > - Den Laib (2202a mit der neuen Animation) startest du automatisch, sobald Fable heute Abend wieder geht, mit Fable.
 > - Für die nächsten 2 Stunden ausnahmsweise: so viele Agenten gleichzeitig wie nötig, höchstens 5. Danach gilt wieder die normale Regel mit 2 bis 3.
 
-- Agent cap: up to 5 until 2026-12-21 22:00, then 2–3 again.
+- Agent cap: up to 5 until 2026-12-21 22:00, then 2–3 again. Changed by Valentin (verbatim): "Änderung: Bis 21:50 dürfen bis zu 7 Agenten gleichzeitig laufen. Danach gilt wieder die normale Regel mit 2 bis 3."
 - Split (Opus, parallel, separate files):
   - [ ] U1 Farbe und Schrift: thema 1, 2312b, 2309b, 2401a, 2404a, 2405a, 2407a, 2408a, 2402b
   - [ ] U2 Glas: 2203c (without the double text inside the jar), 2306b
