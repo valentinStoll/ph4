@@ -22,6 +22,9 @@
  * the symmetric ease (--ease-sweep). `prefers-reduced-motion` leaves the tag
  * at rest. String length: `--tag-string` (nail to the tag's top edge).
  */
+import { AESTHETIK_ENABLED } from '../lib/aesthetik';
+import TagVariants from '../aesthetik/2206-tag/TagVariants.astro';
+
 interface Props {
   hanging?: boolean;
   class?: string;
@@ -64,6 +67,7 @@ const { hanging = false, class: extraClass } = Astro.props;
     )}
     {hanging && <span class="object-tag__nail" />}
   </div>
+  {AESTHETIK_ENABLED && <TagVariants />}
 </div>
 
 <style>

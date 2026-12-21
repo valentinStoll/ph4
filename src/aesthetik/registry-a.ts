@@ -158,4 +158,46 @@ export const STYLES_A: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2206,
+    title: 'Der Anhänger als Chargenzettel',
+    summary:
+      'Der Anhänger an der Überschrift bekommt eine kräftigere Öse und Schnur und, in b, die Ordnung eines Chargenzettels. Position, Neigung und alle Angaben bleiben.',
+    area: 'A',
+    tryPath: '/rezepte/br-01-weizenbrot/',
+    versions: [
+      {
+        id: 'a',
+        label: 'Linie und Schnur: Öse mit 2-px-Rand, Schnur 2 px stark, Felder und Schrift bleiben',
+        built: true,
+      },
+      {
+        id: 'b',
+        label:
+          'Chargenzettel: schwarzer Kopf mit Name und Blattnummer, darunter eine Zeile je Angabe',
+        built: false,
+      },
+    ],
+  },
+  {
+    number: 2307,
+    title: 'Der Anhänger schwingt einmal aus',
+    summary:
+      'Der Anhänger pendelt nicht mehr ohne Ende. Er schwingt einmal aus und hängt dann still bei 3°. Gilt auch zusammen mit 2206.',
+    area: 'A',
+    tryPath: '/rezepte/br-01-weizenbrot/',
+    versions: [
+      {
+        id: 'a',
+        label: 'Klingt ab: drei Halbschwingungen mit fallender Weite, 7,8 s, dann Ruhe',
+        built: false,
+      },
+      {
+        id: 'b',
+        label:
+          'Losgelassen: beginnt 4° neben der Ruhelage, klingt in 5,25 s ab, Zeigen oder Tippen stößt ihn an',
+        built: false,
+      },
+    ],
+  },
 ];

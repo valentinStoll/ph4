@@ -1,0 +1,218 @@
+---
+/**
+ * Aesthetics round, proposal 2307 (docs/aesthetik/25-auswahl.md): the hang
+ * tag swings out once and then hangs still at its 3°. For today's tag and
+ * for both versions of 2206. Rendered through ../2206-tag/TagVariants.astro.
+ *
+ * a: three half swings of 2.6 s with a falling width (card 1°, 0.5°, 0.2°
+ *    about the rest, the string 0.7 times that), then rest. 7.8 s, once per
+ *    page view.
+ * b: let go 4° off the rest: half swings of 1.05 s (-4°, +2.5°, -1.5°,
+ *    +0.8°, -0.3°), then rest, 5.25 s. Pointing at the tag or tapping it
+ *    pushes it once more (1.5°, 3.15 s); while it swings no new push acts.
+ *
+ * Every half swing runs with --ease-sweep; nothing overshoots its width.
+ * Reduced motion: the tag rests, as today.
+ */
+---
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-stil-2307='a']:root .object-tag--hanging > .object-tag__pendulum {
+      animation: ae-tag-settle-string 7.8s var(--ease-sweep) -0.35s 1 both;
+    }
+
+    html[data-stil-2307='a']:root .object-tag--hanging .object-tag__pendulum > .object-tag__card {
+      animation: ae-tag-settle-card 7.8s var(--ease-sweep) 1 both;
+    }
+
+    html[data-stil-2307='b']:root .object-tag--hanging > .object-tag__pendulum {
+      animation: ae-tag-release-string 5.25s var(--ease-sweep) -0.14s 1 both;
+    }
+
+    html[data-stil-2307='b']:root .object-tag--hanging .object-tag__pendulum > .object-tag__card {
+      animation: ae-tag-release-card 5.25s var(--ease-sweep) 1 both;
+    }
+
+    html[data-stil-2307='b']:root
+      .object-tag--hanging.ae-tag-pushed
+      > .object-tag__pendulum.object-tag__pendulum {
+      animation: ae-tag-push-string 3.15s var(--ease-sweep) 1 both;
+    }
+
+    html[data-stil-2307='b']:root
+      .object-tag--hanging.ae-tag-pushed
+      .object-tag__pendulum
+      > .object-tag__card.object-tag__card {
+      animation: ae-tag-push-card 3.15s var(--ease-sweep) 1 both;
+    }
+  }
+
+  /* Each keyframe carries the curve of the half swing that starts there. */
+  @keyframes ae-tag-settle-card {
+    0% {
+      rotate: calc(var(--tag-rest) - 1deg);
+    }
+
+    33.333% {
+      rotate: calc(var(--tag-rest) + 0.5deg);
+    }
+
+    66.667% {
+      rotate: calc(var(--tag-rest) - 0.2deg);
+    }
+
+    100% {
+      rotate: var(--tag-rest);
+    }
+  }
+
+  @keyframes ae-tag-settle-string {
+    0% {
+      rotate: -0.7deg;
+    }
+
+    33.333% {
+      rotate: 0.35deg;
+    }
+
+    66.667% {
+      rotate: -0.14deg;
+    }
+
+    100% {
+      rotate: 0deg;
+    }
+  }
+
+  @keyframes ae-tag-release-card {
+    0% {
+      rotate: calc(var(--tag-rest) - 4deg);
+    }
+
+    20% {
+      rotate: calc(var(--tag-rest) + 2.5deg);
+    }
+
+    40% {
+      rotate: calc(var(--tag-rest) - 1.5deg);
+    }
+
+    60% {
+      rotate: calc(var(--tag-rest) + 0.8deg);
+    }
+
+    80% {
+      rotate: calc(var(--tag-rest) - 0.3deg);
+    }
+
+    100% {
+      rotate: var(--tag-rest);
+    }
+  }
+
+  @keyframes ae-tag-release-string {
+    0% {
+      rotate: -2.8deg;
+    }
+
+    20% {
+      rotate: 1.75deg;
+    }
+
+    40% {
+      rotate: -1.05deg;
+    }
+
+    60% {
+      rotate: 0.56deg;
+    }
+
+    80% {
+      rotate: -0.21deg;
+    }
+
+    100% {
+      rotate: 0deg;
+    }
+  }
+
+  /* The push: out of the rest and back in three half swings (a quarter out,
+   * two half swings, a quarter home). */
+  @keyframes ae-tag-push-card {
+    0% {
+      rotate: var(--tag-rest);
+    }
+
+    16.667% {
+      rotate: calc(var(--tag-rest) + 1.5deg);
+    }
+
+    50% {
+      rotate: calc(var(--tag-rest) - 0.8deg);
+    }
+
+    83.333% {
+      rotate: calc(var(--tag-rest) + 0.3deg);
+    }
+
+    100% {
+      rotate: var(--tag-rest);
+    }
+  }
+
+  @keyframes ae-tag-push-string {
+    0% {
+      rotate: 0deg;
+    }
+
+    16.667% {
+      rotate: 1.05deg;
+    }
+
+    50% {
+      rotate: -0.56deg;
+    }
+
+    83.333% {
+      rotate: 0.21deg;
+    }
+
+    100% {
+      rotate: 0deg;
+    }
+  }
+</style>
+
+<script>
+  import { REDUCED_MOTION_QUERY, onEachPageLoad } from '../../lib/pageInit';
+
+  /** 2307b: pointing at the tag or tapping it pushes it once more. */
+  function pushableTag(tag: HTMLElement) {
+    const root = document.documentElement;
+    const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
+    const card = tag.querySelector<HTMLElement>('.object-tag__card');
+    if (!card) return;
+    /** True while the release or a push runs. */
+    const swinging = () =>
+      card.getAnimations().some((animation) => animation.playState === 'running');
+    const push = () => {
+      if (root.dataset.stil2307 !== 'b' || reducedMotion.matches || swinging()) return;
+      tag.classList.add('ae-tag-pushed');
+    };
+    const rest = (event: AnimationEvent) => {
+      if (event.animationName === 'ae-tag-push-card') tag.classList.remove('ae-tag-pushed');
+    };
+    card.addEventListener('pointerenter', push);
+    card.addEventListener('pointerdown', push);
+    card.addEventListener('animationend', rest);
+    return () => {
+      card.removeEventListener('pointerenter', push);
+      card.removeEventListener('pointerdown', push);
+      card.removeEventListener('animationend', rest);
+      tag.classList.remove('ae-tag-pushed');
+    };
+  }
+
+  onEachPageLoad('.object-tag--hanging', pushableTag);
+</script>

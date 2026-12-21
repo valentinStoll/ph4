@@ -1,0 +1,198 @@
+---
+/**
+ * Aesthetics round, proposal 2206 (docs/aesthetik/25-auswahl.md): the hang
+ * tag with a stronger line. Rendered once inside every ObjectTag; it brings
+ * no markup of its own, only rules for the tag's existing parts. Position,
+ * the 3° tilt, every value and the script that switches plan, flour and
+ * amount (recipeControls) stay as they are.
+ *
+ * a: the eyelet is one ring with a 2 px edge around a larger hole, the string
+ *    is one strand, 2 px strong. Fields and type stay.
+ * b: like a, as a batch slip: a black head with the name and, right, the
+ *    sheet number; under it one row per field, label left, value right. The
+ *    small bread drawing is left out; the jar of the starter tag stays.
+ *
+ * The motion of the tag (2307) lives in ../2307-tag-motion/TagMotion.astro.
+ */
+import TagMotion from '../2307-tag-motion/TagMotion.astro';
+---
+
+<TagMotion />
+
+<style is:global>
+  /* ───── a and b: hole, eyelet, string ───── */
+  html[data-stil-2206] .object-tag {
+    --tag-hole-r: 5px;
+  }
+
+  html[data-stil-2206] .object-tag .object-tag__eyelet {
+    /* The ring's inner edge is the edge of the hole. */
+    --ring: calc(var(--tag-hole-r) + var(--rule));
+    border-width: var(--rule);
+  }
+
+  html[data-stil-2206] .object-tag .object-tag__eyelet::before {
+    display: none;
+  }
+
+  html[data-stil-2206] .object-tag .object-tag__string {
+    stroke-width: 2;
+  }
+
+  /* One strand: two of 2 px would run into one blot above the hole. */
+  html[data-stil-2206] .object-tag .object-tag__string--back {
+    display: none;
+  }
+
+  /* ───── b: the batch slip ───── */
+  html[data-stil-2206='b'] .object-tag .object-tag__block {
+    --slip-head: 34px;
+    --slip-pad-x: 8px;
+  }
+
+  html[data-stil-2206='b'] .object-tag .object-tag__block .title-block__sheet {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Name and drawing become children of the sheet: the name is the head,
+   * a drawing that stays (the jar) stands under it. */
+  html[data-stil-2206='b'] .object-tag .object-tag__block .title-block__top {
+    display: contents;
+  }
+
+  html[data-stil-2206='b'] .object-tag .object-tag__block .title-block__head {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    min-height: var(--slip-head);
+    /* Room for the sheet number at the right. */
+    padding: 0 68px 0 var(--slip-pad-x);
+    border: 0;
+    background: var(--eisen, var(--ink));
+    color: var(--on-eisen, var(--paper));
+  }
+
+  html[data-stil-2206='b'] .object-tag .object-tag__block .title-block__field--object {
+    padding: 0;
+  }
+
+  /* The labels of the head stay in the document, not on the slip. */
+  html[data-stil-2206='b'] .object-tag .object-tag__block .title-block__field--object dt,
+  html[data-stil-2206='b']
+    .object-tag
+    .object-tag__block
+    .title-block__grid
+    > .title-block__field:first-child
+    dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The sheet number: first field of the grid, set into the head. */
+  html[data-stil-2206='b']
+    .object-tag
+    .object-tag__block
+    .title-block__grid
+    > .title-block__field:first-child {
+    position: absolute;
+    top: 0;
+    right: var(--rule-thin);
+    display: flex;
+    align-items: center;
+    height: var(--slip-head);
+    min-height: 0;
+    padding: 0 var(--slip-pad-x);
+    border: 0;
+    color: var(--on-eisen, var(--paper));
+  }
+
+  /* The bread drawing is left out; a composed drawing (the jar) stays. */
+  html[data-stil-2206='b'] .object-tag .object-tag__block .title-block__drawing:has(> svg) {
+    display: none;
+  }
+
+  html[data-stil-2206='b'] .object-tag .object-tag__block .title-block__drawing {
+    align-self: center;
+    min-height: 0;
+    margin: 0;
+    padding: 6px var(--slip-pad-x) 0;
+    border: 0;
+  }
+
+  /* One row per field: label left, value right. */
+  html[data-stil-2206='b'] .object-tag .object-tag__block :is(.title-block__grid, .bakers-fields) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-stil-2206='b']
+    .object-tag
+    .object-tag__block
+    :is(.title-block__grid > .title-block__field:not(:first-child), .bakers-fields__field) {
+    grid-column: auto;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 0;
+    padding: 4px var(--slip-pad-x);
+    border-right-width: 0;
+  }
+
+  html[data-stil-2206='b']
+    .object-tag
+    .object-tag__block
+    :is(.title-block__grid > .title-block__field:not(:first-child), .bakers-fields__field)
+    dd {
+    text-align: right;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    /* The name is left out on phones (the heading stands right above): the
+     * head is the black bar with the sheet number, label left, value right. */
+    html[data-stil-2206='b'] .object-tag .object-tag__block .title-block__sheet {
+      border-top: var(--slip-head) solid var(--eisen, var(--ink));
+    }
+
+    html[data-stil-2206='b'] .object-tag .object-tag__block .title-block__head {
+      display: none;
+    }
+
+    html[data-stil-2206='b']
+      .object-tag
+      .object-tag__block
+      .title-block__grid
+      > .title-block__field:first-child {
+      top: calc(-1 * var(--slip-head));
+      left: 0;
+      justify-content: space-between;
+    }
+
+    html[data-stil-2206='b']
+      .object-tag
+      .object-tag__block
+      .title-block__grid
+      > .title-block__field:first-child
+      dt {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+      color: var(--on-eisen, var(--paper));
+    }
+
+    html[data-stil-2206='b']
+      .object-tag
+      .object-tag__block
+      .title-block__grid
+      > .title-block__field.title-block__field--hide-mobile {
+      display: none;
+    }
+  }
+</style>
