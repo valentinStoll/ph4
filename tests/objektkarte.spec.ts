@@ -530,10 +530,6 @@ test.describe('/test/objektkarte/: the card as a hang tag', () => {
       const card = element.querySelector<HTMLElement>('.object-tag__card')!;
       // At rest.
       element.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
-      const centre = (found: Element) => {
-        const box = found.getBoundingClientRect();
-        return { x: box.left + box.width / 2, y: box.top + box.height / 2, box };
-      };
       // The hole (E3b: no ring round it, only the punched hole of the mask).
       const holeX = parseFloat(getComputedStyle(card).getPropertyValue('--tag-hole-x'));
       const holeY = parseFloat(getComputedStyle(card).getPropertyValue('--tag-hole-y'));
