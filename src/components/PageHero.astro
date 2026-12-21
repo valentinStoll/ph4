@@ -21,7 +21,9 @@
  *   - `under`: under the last line of the title, near its end;
  *   - `beside`: under the line before the last, next to a short last line.
  *     Pure CSS decides whether that holds at the current size (the title
- *     wraps and its last line ends left of the tag); else it is `under`;
+ *     wraps, the line before the last fits the column, so the word breaks
+ *     where it was measured, and the last line ends left of the tag); else
+ *     it is `under`;
  *   - `line`: apart from the title, on a line of the page that the page
  *     gives as `--hero-tag-line` (from the left edge of the text column; the
  *     starter page: where the rhythm rows under the head begin). The nail is
@@ -199,13 +201,16 @@ const tagStyle = hasTag
     }
 
     /* Raised by one title line (its line-height is 0.9) when the title does
-     * not fit on one line and its last line ends 12px left of the tag's
-     * spot. Each test is 0px or far more than a line, so the smallest of the
-     * three is 0px or the line. */
+     * not fit on one line, its line before the last (`--tag-ink`, e.g.
+     * "Vollkorn-") fits the column, so the browser breaks the word there and
+     * not earlier ("Voll-" / "kornbrot", a long last line), and its last line
+     * ends 12px left of the tag's spot. Each test is 0px or far more than a
+     * line, so the smallest of the four is 0px or the line. */
     .page-hero--tag-beside .page-hero__text > * {
       --tag-raise: min(
         0.9 * var(--tag-title-size),
         max(0px, (var(--tag-whole) * var(--tag-title-size) - 100cqw - 6px) * 1000),
+        max(0px, (100cqw - var(--tag-ink) * var(--tag-title-size) - 4px) * 1000),
         max(0px, (var(--tag-left) - 12px - var(--tag-last) * var(--tag-title-size)) * 1000)
       );
     }
