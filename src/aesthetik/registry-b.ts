@@ -341,7 +341,7 @@ export const STYLES_B: StyleProposal[] = [
         id: 'b',
         label:
           'als Rezeptliste: Code in Schablone 14 px, Name in 40 px, rechts die Dauer (Handy: Name 30 px)',
-        built: false,
+        built: true,
       },
     ],
   },
