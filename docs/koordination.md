@@ -21,7 +21,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| N1 Nacharbeiten (Opus) | oven pattern, jar legend, flour note, phone tag, BR-02 tag collision, remove StarterRiseCurve, DrawingPatterns ink | ScheduleBar, StarterJar, mehl page note, ObjectTag + objectTagPlacements, starter head, DrawingPatterns, SPEC, baselines |
+| I1 Integration (Opus) | date mask, baselines, full gates | tests/regression.spec.ts and snapshots, tests/aesthetik-normal-build.json |
 
 ## Anfragen
 
