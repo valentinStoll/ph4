@@ -193,7 +193,7 @@ Starter page `/starter` (ST-00) uses the same layout family with its own fields 
 Source: `docs/grafik-stil-analyse.md` with Valentin's choices. Code: `src/styles/drawing.css`, `src/components/DrawingPatterns.astro`, `src/components/step-graphics/shared-*.ts`.
 
 The site speaks five visual languages. The differences between them are wanted; only inside one language is everything unified.
-- **Line drawing ("Zeichnung"):** tools, hand moves, measures. Equipment sheet, work-step drawings, the small drawings at the work plan, flour bags and breads of the flour finder.
+- **Line drawing ("Zeichnung"):** tools, hand moves, measures. Equipment sheet, work-step drawings, the small drawings at the work plan, flour bags and breads of the flour finder, and on the flour page the grain cross-section in the head (`GrainSection`) and the bag symbols at the flours of chapter 01 (`FlourBagSymbol`, Valentin 2026-12-21).
 - **Stippled loaf:** the bread as a picture (home, OG image, 404). Untouched by the rules below.
 - **Starter jar:** the living starter: a glass drawn as a 2px line (2203c) holding text characters. The glass follows the line rules below; the characters are untouched by them.
 - **Schedule fills:** time. Hatch = starter, dot raster = dough (the same raster as in the drawings), black with light dots = fridge (night), ink grooves on white = oven, white = cooling (2211b).
@@ -204,15 +204,15 @@ Rules of the line drawing:
 - **Dough is always 1px**, loose or in a vessel, also in the small drawings of the work plan.
 - **Vessels:** a view is a 2px outline. A cut through thick material (cast iron, ceramic bowl) is solid ink in the thickness of the material. A cut through thin material (glass, sheet metal) is the 2px line. The cane basket in section is a chain of 1px rings.
 - **One pot:** the equipment pot is the pot of drawings 05/06 (`shared-pot.ts`), as a view, with the same loop handles and knob. Its body is 11 cm high without the lid (Valentin's measure, decided 2026-12-20); the baked loaf of drawing 06 is 9 cm high and stays 1 cm below the rim.
-- **Scale, two levels:** "Typologie" 5px per cm (equipment sheet) and "Arbeit" 6px per cm (work-step drawings and work plan; the loaf is 120px wide in the pot). Details at a larger scale: drawing 07 (starter jar, free scale), the cut frame of drawing 05 and the dimple in section of the focaccia (twice the scale "Arbeit", 12px per cm, so the 1 cm cut carries its measure). An overview at half the scale, 3px per cm: the ciabatta from above ("Teilen"), because the dough of the double amount is wider than the square at 6px per cm. Fixed size, never fluid.
+- **Scale, two levels:** "Typologie" 5px per cm (equipment sheet) and "Arbeit" 6px per cm (work-step drawings and work plan; the loaf is 120px wide in the pot). Details at a larger scale: drawing 07 (starter jar, free scale), the cut frame of drawing 05 and the dimple in section of the focaccia (twice the scale "Arbeit", 12px per cm, so the 1 cm cut carries its measure). An overview at half the scale, 3px per cm: the ciabatta from above ("Teilen"), because the dough of the double amount is wider than the square at 6px per cm. The grain cross-section of the flour page has a free scale, with a detail of the kernel wall at a larger scale beside it. Fixed size, never fluid.
 - **Rasters, one family, defined once:** "Teig" = 1.5px dots on a 6px grid, offset rows (dough and starter); "Mehl" = finer loose dots on a 5px tile. The grid is 6px on screen at every drawing scale. No raster finer than 4px.
 - **One arrow:** 1px line, solid head 7 × 5px (`shared-arrow.ts`), also in the work plan.
 - **Hands** only where the grip is what the frame says (01, 02, 03b); tools are drawn without a hand.
 - **The oval banneton** is 25 × 15 cm; drawing 04 draws it in that proportion and writes no measure.
-- **Words in a drawing:** mono 10px lowercase. A word that means a point hangs on a leader line; a bracket with ticks is for a stretch; a word for a whole state may stand free. Captions "number | word" under each frame; drawing 06 is the exception (two states, temperature in Display at 34px, time in mono).
+- **Words in a drawing:** mono 10px lowercase; flour names keep the capitalisation they have on the bag. A word that means a point hangs on a leader line; a bracket with ticks is for a stretch; a word for a whole state may stand free. Captions "number | word" under each frame; drawing 06 is the exception (two states, temperature in Display at 34px, time in mono).
 - **Type:** every text at a drawing comes from the type scale.
 - **Colour:** ink only; the one blue is a measure. No grey tones.
-- **Named exceptions (Valentin):** the crust halftone of the breads and the hatch in the stamp of the flour bag stay as they are; the grey of breads that cannot be baked with the chosen flour is the only exception from "no grey tones".
+- **Named exceptions (Valentin):** the crust halftone of the breads and the hatch in the stamp of the flour bag stay as they are (in the small bag symbol of the flour page, 14 × 19px, ink fill replaces the hatch: empty kernel = light flour, lower half = type 1050, all = wholegrain); the grey of breads that cannot be baked with the chosen flour is the only exception from "no grey tones".
 
 ### Pictures at a work-plan step (work-plan rebuild, Valentin 2026-12-20)
 Code: `src/components/StepCarousel.astro`, `src/lib/stepCarousel.ts`, table `src/lib/stepDrawings.ts` (`stepPicturesOf`).

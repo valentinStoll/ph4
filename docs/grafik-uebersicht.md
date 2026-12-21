@@ -101,6 +101,17 @@ Neu aus dem Nachtrag:
 | „So füttere ich ihn“ | Starter füttern (4) | – | Im Stil: Glas 2 px, Starter 1 px mit Raster, ein blaues Maß. |
 | Objektkarte | das Glas aus Bild 4, eigene Kopie | – | Bleibt, wie es ist (deine Vorgabe). |
 
+## Mehl-Seite
+
+Nachtrag 2026-12-21 (Mehl-Zeichnungen). Beide Zeichnungen gehören zur Familie „Zeichnung“ (`docs/SPEC.md` §12).
+
+| Ort | Bilder | Fehlt | Passt nicht zum Stil |
+| --- | --- | --- | --- |
+| Kopf rechts (ab 1024 px) | Querschnitt durchs Weizenkorn (1), daneben die Wand als Einzelheit | – | Im Stil: freier Maßstab, die Wand im größeren Maßstab; geschnittene Schale 2 px, sonst 1 px. |
+| Kapitel 01, an jedem Mehl | Tüten-Symbol (1), 14 × 19 px | – | Benannte Ausnahme: Statt der Schraffur im Stempel steht Tusche (leeres Korn = helles Mehl, untere Hälfte = Type 1050, ganz = Vollkorn). |
+
+Mehlnamen in der Zeichnung behalten die Schreibweise, die sie auf der Tüte haben.
+
 ## Prüfseite
 
 `/test/grafiken` zeigt jetzt zusätzlich: die Stockgare mit drei Zielen, „Backen in der Form (Focaccia)“, „Backen auf dem Blech (Ciabatta)“ und den Backschritt der Focaccia als Bildfolge. Grafik 05 zeigt dort das neue Bild 4 mit dem Schnitt.
