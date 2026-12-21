@@ -40,6 +40,12 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
     - 26 DONE: all 28 versions of area A built (last f326761); normal build byte-identical, check/prettier clean; full suite 5196 passed, 4 failed (3 in B's 2311b test from hidden A draft marks, fix assigned to 27; 1 flaky bugs-k B-094). Copy ae-26.
     - 26 (area A, 28 versions), earlier state: 2202a e4103a7, 2202b 13886a0, 2202c 85e8406, 2202d 6006dd1, 2305a 69a0575, 2305b 35c6694 done (6/28). Next in 25's order: 2204 a/b, then the jar.
     - 27 STOPPED 2026-12-21 (paused until 2026-12-23 20:00 Berlin). Built: themes 1–3 and 32 of 38 versions (last b1e3583, 2405b). Left: 2407a (half done, UNCOMMITTED in the tree: src/aesthetik/2407-one-label/, tests/aesthetik-2407.spec.ts, hunks in AreaBHead.astro and registry-b.ts; leave untouched), 2406a, 2406b, 2408a, 2409a, 2409b. Also open: fix the locator in tests/aesthetik-2311.spec.ts:87 to visible draft marks only (3 failures in the full suite since area A's hidden marks). Resume 27 via SendMessage.
+    - Valentin's decision (verbatim, 2026-12-21), an exception to the model rule:
+      > Ja, den Rest mit Opus fertig machen, als Ausnahme von der Modellregel:
+      > - die 6 offenen Fassungen (2407a, 2406a, 2406b, 2408a, 2409a, 2409b) mit Opus bauen, dabei die halbe Arbeit an 2407a weiterführen;
+      > - danach Prüfer 28 mit Opus auf allen 66 Fassungen, inklusive Ein-Zeilen-Fix im Test, Videos und Galerie, und ergebnis.md.
+      > Bei Abbruch sauber anhalten und Stand in progress.md festhalten.
+    - [ ] 27b Umsetzer B Rest (Opus): the 6 open versions
     - Next after 27: 28 checker (Opus), gallery, ergebnis.md, then stop for Valentin's choice. Directions from 30 are built only after Valentin has seen the doc.
   - [ ] 28 Prüfer (Opus): pixel identity without switches, tests, videos at 1512 and 390, at most 2 fixes
   - [ ] Gallery /aesthetik and docs/aesthetik/ergebnis.md, then stop; Valentin chooses.

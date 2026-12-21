@@ -21,7 +21,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| 27 Umsetzer B (Fable) | area B "Wand, Takt, Schrift" and themes 1–3 per docs/aesthetik/25-auswahl.md | files listed for area B in 25-auswahl.md, src/aesthetik/registry-b.ts, src/aesthetik/b/, src/aesthetik/themes/ |
+| 27b Umsetzer B Rest (Opus) | the last 6 versions of area B (2407a from 27's uncommitted work, 2406a, 2406b, 2408a, 2409a, 2409b) | as area B in 25-auswahl.md |
 
 ## Anfragen
 
@@ -31,6 +31,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| 27 Umsetzer B | themes 1–3 and 32 of 38 versions, paused, rest in 27b | 9de41b5 … b1e3583 |
 | 26 Umsetzer A | all 28 versions of area A | e4103a7 … f326761 |
 | 29 Gestrichen | list of the 35 dropped versions | 8a0b77d |
 | 30 Gesamtrichtungen | three whole-page directions, sketches | 35e5476 |
