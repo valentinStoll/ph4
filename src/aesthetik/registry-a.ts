@@ -134,7 +134,7 @@ export const STYLES_A: StyleProposal[] = [
       {
         id: 'b',
         label: 'Wie die Stückliste: schwarzer Kopf, Zeilen mit Linien, Nummer, Wert rechtsbündig',
-        built: false,
+        built: true,
       },
     ],
   },
