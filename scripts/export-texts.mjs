@@ -752,12 +752,6 @@ row(
 row('Mehl-Vorrat · Foto-Overlay, Foto (vorgelesen) · breadPhotoOverlay.ts', 'Foto: <brot>', E);
 row('Mehl-Vorrat · Foto-Overlay, X (vorgelesen) · BreadList.astro', 'Schließen', E);
 row('Mehl-Vorrat · Foto am Namen ohne Foto · PhotoPlaceholder.astro', 'foto folgt', F);
-row('Seitenende · Weg weiter, vorgelesen · site.ts › FLOUR_PAGE.end.label', 'Weiter', E);
-row(
-  'Seitenende · Weg weiter (zwei Links) · site.ts › FLOUR_PAGE.end.links',
-  'rezepte → / starter →',
-  F,
-);
 
 // ---------- Recipes ----------
 const recipeHtml = (slug) => readFileSync(join('dist/rezepte', slug, 'index.html'), 'utf8');

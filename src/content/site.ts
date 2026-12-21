@@ -137,15 +137,6 @@ export const FLOUR_PAGE = {
     originToMenu: 'aus diesen mehlen backe ich meine brote',
     menuToFinder: 'und was geht mit dem mehl, das bei dir im schrank steht?',
   },
-  /** The way on at the end of the page (round 2): the site's own names. */
-  // TODO(valentin): draft, the list name for screen readers ("Weiter").
-  end: {
-    label: 'Weiter',
-    links: [
-      { title: 'Rezepte', href: '/#rezepte' },
-      { title: 'Starter', href: '/starter/' },
-    ],
-  },
   /** The flour block on the home page, between the starter and the recipes. */
   homeBlock: {
     // TODO(valentin): draft, in the pattern of "Erst der Starter".

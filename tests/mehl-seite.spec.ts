@@ -88,7 +88,7 @@ test.describe('flour page', () => {
     }
   });
 
-  test('round 2: no old headings, the protein sentence on top, the way on at the end', async ({
+  test('round 2: no old headings, the protein sentence on top, no way on at the end', async ({
     page,
   }) => {
     await page.goto(PAGE);
@@ -99,20 +99,19 @@ test.describe('flour page', () => {
     const intro = page.locator('.flour-page__intro');
     await expect(intro).toContainText('Eiweißgehalt');
     await expect(intro.locator('.draft-tag')).toHaveCount(1);
-    const end = page.locator('[data-flour-end]');
-    await expect(end).toBeVisible();
-    const links = end.locator('a');
-    await expect(links).toHaveCount(2);
-    await expect(links.nth(0)).toHaveAttribute('href', `${HOME}#rezepte`);
-    await expect(links.nth(1)).toHaveAttribute('href', `${HOME}starter/`);
-    // The way on comes after the finder.
-    const after = await end.evaluate((element) =>
-      Boolean(
-        document.querySelector('#finder')!.compareDocumentPosition(element) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-      ),
-    );
-    expect(after).toBe(true);
+    // Valentin, 2026-12-21: "Die Verlinkung zu Rezepte und Starter unten kommt
+    // doch raus." The page ends with the finder's sheet.
+    await expect(page.locator('[data-flour-end]')).toHaveCount(0);
+    const after = await page.evaluate(() => {
+      const finder = document.querySelector('#finder')!;
+      const main = document.querySelector('main')!;
+      return [...main.querySelectorAll('a')].filter(
+        (link) =>
+          !finder.contains(link) &&
+          finder.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).length;
+    });
+    expect(after).toBe(0);
   });
 
   test('round 2: chapters 01 and 02 lie in two columns on wide screens, one on phones', async ({
@@ -394,7 +393,7 @@ test.describe('flour page', () => {
   test('targets are 44px on phones and axe is clean', async ({ page }, testInfo) => {
     await page.goto(PAGE);
     if (isMobile(testInfo.project.name)) {
-      for (const link of await page.locator('.flour-page__index a, [data-flour-end] a').all()) {
+      for (const link of await page.locator('.flour-page__index a').all()) {
         expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       }
     }

@@ -12,8 +12,10 @@
  *   ~       handwritten transition;
  *   02      Was ich daraus backe: the menu, flour mix → bread (FlourOverview);
  *   ~       handwritten transition;
- *   03      Was kannst du heute backen?: the flour finder (FlourFinder);
- *   end     the way on, to the recipes or the starter (round 2).
+ *   03      Was kannst du heute backen?: the flour finder (FlourFinder).
+ * The way on at the end (to the recipes or the starter, round 2) is gone
+ * again (Valentin, 2026-12-21: "Die Verlinkung zu Rezepte und Starter unten
+ * kommt doch raus.").
  * Round 2 (2026-12-21, "Die drei Abschnitte sind noch zu lang"): 01 and 02
  * lie in two columns on wide screens (FlourTable, FlourOverview), so the
  * page got shorter by structure; none of Valentin's words is cut or folded.
@@ -35,7 +37,6 @@ import FlourOverview from '../components/FlourOverview.astro';
 import FlourFinder from '../components/FlourFinder.astro';
 import { FLOUR_PAGE, META_DESCRIPTIONS } from '../content/site';
 import { getFlours, getVisibleRecipes } from '../lib/recipes';
-import { withBase } from '../lib/url';
 
 const recipes = await getVisibleRecipes();
 const flours = await getFlours();
@@ -86,21 +87,6 @@ const chapters = [origin, menu, finder];
     <FlourChapter {...finder} draft>
       <FlourFinder recipes={recipes} />
     </FlourChapter>
-
-    <!-- The way on: the finder already leads to single breads; this leads
-         back to the recipes or to the starter. -->
-    <nav class="flour-page__end" aria-label={FLOUR_PAGE.end.label} data-flour-end>
-      <ul>
-        {FLOUR_PAGE.end.links.map((link) => (
-          <li>
-            <a href={withBase(link.href)}>
-              {link.title}
-              <span aria-hidden="true">→</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
   </div>
 </BaseLayout>
 
@@ -180,39 +166,9 @@ const chapters = [origin, menu, finder];
     }
   }
 
-  /* The way on: as the index in the head, mono and lower case, after a thin
-   * rule under the last sheet. */
-  .flour-page__end {
-    margin-top: var(--space-l);
+  /* The page ends with the finder's sheet. */
+  .flour-page {
     padding-bottom: var(--page-end-gap);
-  }
-
-  .flour-page__end ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 28px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .flour-page__end a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    color: inherit;
-    font-family: var(--font-mono);
-    font-size: var(--fs-mono);
-    line-height: 1.6;
-    text-decoration: none;
-    text-transform: lowercase;
-  }
-
-  @media (hover: hover) {
-    .flour-page__end a:hover {
-      color: var(--accent);
-    }
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {

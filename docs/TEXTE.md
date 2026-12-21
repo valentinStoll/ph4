@@ -413,8 +413,6 @@ Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
 | Mehl-Vorrat · Foto-Overlay, Foto (vorgelesen) · breadPhotoOverlay.ts | Foto: ‹brot› | Entwurf |
 | Mehl-Vorrat · Foto-Overlay, X (vorgelesen) · BreadList.astro | Schließen | Entwurf |
 | Mehl-Vorrat · Foto am Namen ohne Foto · PhotoPlaceholder.astro | foto folgt | fertig |
-| Seitenende · Weg weiter, vorgelesen · site.ts › FLOUR_PAGE.end.label | Weiter | Entwurf |
-| Seitenende · Weg weiter (zwei Links) · site.ts › FLOUR_PAGE.end.links | rezepte → / starter → | fertig |
 
 ## BR-01 Weizenbrot
 
