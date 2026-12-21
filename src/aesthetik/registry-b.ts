@@ -28,7 +28,7 @@ export const STYLES_B: StyleProposal[] = [
     summary:
       'Gebautes ist eckig, was aus Papier in die Hand genommen wird, hat die abgeschrägte Ecke, und rund ist nur das Glas.',
     area: 'B',
-    tryPath: '/#mehl',
+    tryPath: '/#mehle',
     versions: [
       {
         id: 'a',
