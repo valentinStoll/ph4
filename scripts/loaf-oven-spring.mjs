@@ -16,13 +16,16 @@
 // stippled with dots of one size; the density of the dots follows the light,
 // as in 2202a. Each dot is a point of the loaf's skin and moves with it:
 //   rise   the loaf grows, far more in height than in width or length;
-//   open   the score spreads along its line, from the middle to both ends; the
-//          skin below it slides down and the bloom (the torn, lighter surface)
-//          appears in between;
-//   ear    the edge of the cap above the score lifts, its cut face shows dark.
+//   open   the long score spreads in width, from the middle to both ends; the
+//          skin in front of it slides down, the cap gives way a little, and the
+//          burst (the torn, lighter surface) appears in between;
+//   ear    the edge of the cap above the burst folds up and shows its cut face;
+//   brown  the ear darkens: more dots at its edge, then on its face.
+// The order is the one of Valentin's loaves: rise and open in width first,
+// then the ear, then the browning (docs/laib-plan.md).
 // A dot's position is the baked position minus three stored offsets, weighted
 // by how far rise, open and ear still are from 1; when it is drawn follows
-// from the light of each moment (see `visibleSpan`).
+// from the light of each moment (see `visibleSpan`), and so does the browning.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -91,10 +94,12 @@ function noise1(x, seed) {
   return a + (b - a) * t * t * (3 - 2 * t);
 }
 
-// ───────── the three movements over time (t from 0 to 1) ─────────
-// Timing as in oven footage: the dough wakes slowly, rises fastest in the
-// first third and ever slower after; the score creeps open, then bursts while
-// the rise is still strong; the ear lifts last, and the loaf settles a little.
+// ───────── the four movements over time (t from 0 to 1) ─────────
+// Order as on Valentin's loaves (2026-12-21): the dough wakes and rises,
+// fastest in the first third; as soon as it rises the score spreads in WIDTH
+// to the full burst, its edges still flat; only then the ear folds up; then
+// the ear browns (the dots thicken, its edge first); the loaf settles a little.
+//   7 s: rise 0.4–4.8, open 0.7–4.0, ear 3.5–5.5, brown 4.4–6.6, settle 4.9–7.
 const CURVE_STEPS = 64;
 function riseAt(t) {
   const x = clamp((t - 0.05) / 0.63);
@@ -102,28 +107,35 @@ function riseAt(t) {
   return 1.02 * climb - 0.02 * smooth((t - 0.7) / 0.3);
 }
 function openAt(t) {
-  const x = clamp((t - 0.14) / 0.62);
-  return 0.1 * smooth(x / 0.35) + 0.8 * smooth((x - 0.27) / 0.43) + 0.1 * smooth((x - 0.62) / 0.38);
+  const x = clamp((t - 0.1) / 0.47);
+  return 0.06 * smooth(x / 0.25) + 0.94 * (1 - Math.pow(1 - smooth((x - 0.1) / 0.9), 1.3));
 }
 function earAt(t) {
-  const x = clamp((t - 0.36) / 0.56);
-  return 1 - Math.pow(1 - smooth(x), 1.5);
+  return smooth((t - 0.5) / 0.29);
+}
+function brownAt(t) {
+  return smooth((t - 0.63) / 0.31);
 }
 /** The score opens in the middle first; `lag` (0 middle … 1 ends) holds a place back. */
 const SPREAD = 0.55;
 const localProgress = (progress, lag) => clamp(progress * (1 + SPREAD) - SPREAD * lag);
 
-// ───────── the score: a slightly bent line across the top (cm of the baked loaf) ─────────
-const SCORE_FROM = -8.2;
-const SCORE_TO = 9.4;
+// ───────── the score: a long, slightly bent line across the top (cm of the baked loaf) ─────────
+// On the photos the cut runs over nearly the whole loaf and the burst takes
+// about a third of the top: a D, the ear's edge nearly straight above, a bow
+// below. The skin gives way to both sides: the cap retreats a little, the
+// skin in front slides down.
+const SCORE_FROM = -10.4;
+const SCORE_TO = 10.9;
 const SCORE_MID = (SCORE_FROM + SCORE_TO) / 2;
 const SCORE_HALF = (SCORE_TO - SCORE_FROM) / 2;
-const scoreY = (x) => -0.3 - 0.085 * x + 0.9 * Math.sin((x - SCORE_FROM) * 0.19);
 const SLIT_WIDTH = 0.13; // the fresh cut
-const BLOOM_WIDTH = 3.1; // the opening at its widest, across the loaf
-const EAR_HEIGHT = 0.85;
-const EAR_REACH = 2.4; // how far behind its edge the cap is lifted
-const BLOOM_BULGE = 0.25;
+const BLOOM_WIDTH = 5.3; // the burst at its widest, across the loaf
+const CAP_SHARE = 0.3; // share of the burst the cap gives way to; the rest slides down in front
+const SLIDE_POWER = 1.15; // how the slide fades away from the score
+const EAR_HEIGHT = 1.5;
+const EAR_REACH = 4; // how far behind its edge the cap is lifted
+const BLOOM_BULGE = 0.3;
 
 const alongScore = (x) => (x - SCORE_MID) / SCORE_HALF;
 const lensAt = (x) => Math.pow(Math.max(0, 1 - alongScore(x) ** 2), 0.6);
@@ -134,16 +146,25 @@ function bloomWidth(x, open) {
   const slit = SLIT_WIDTH * Math.sqrt(lens);
   return slit + Math.max(0, BLOOM_WIDTH * lens - slit) * open;
 }
+/** The ear's edge on the baked loaf: the margin note of the home page points at it (72 % and 80 % / 22 %). */
+const bakedEarY = (x) => -1.1 + 0.02 * x + 0.017 * (x - 0.25) ** 2;
+/** The cut in the dough: where both edges lie before the loaf opens. */
+const scoreY = (x) => bakedEarY(x) - CAP_SHARE * bloomWidth(x, 1);
+/** The upper edge of the opening: the ear's foot. */
+const earY = (x, open) => scoreY(x) + CAP_SHARE * bloomWidth(x, open);
 /** Height of the ear's edge: ragged along the cut. */
 function earHeight(x, ear) {
-  const ragged = 0.72 + 0.5 * noise1(x * 2.3, 3) + 0.16 * (noise1(x * 7.1, 4) - 0.5);
-  return EAR_HEIGHT * Math.pow(lensAt(x), 0.9) * ragged * ear;
+  const ragged = 0.8 + 0.34 * noise1(x * 2.3, 3) + 0.14 * (noise1(x * 7.1, 4) - 0.5);
+  return EAR_HEIGHT * lensAt(x) * ragged * ear;
 }
-/** The skin below the score slides down by the bloom's width; the slide fades towards the foot. */
-function slideReach(x) {
-  const rim = BAKED.width * Math.sqrt(Math.max(0, 1 - (x / BAKED.length) ** 2));
-  return 0.92 * (scoreY(x) + rim);
-}
+/** Half width of the loaf's plan at x. */
+const rimAt = (x) => BAKED.width * Math.sqrt(Math.max(0, 1 - (x / BAKED.length) ** 2));
+/** How far the slide of the skin reaches: in front of the score, and behind it. */
+const slideReach = (x) => 0.96 * (scoreY(x) + rimAt(x));
+const retreatReach = (x) => 0.92 * (rimAt(x) - scoreY(x));
+/** By how much the skin is pushed together across the score, `rest` 1 at the score … 0 where the slide ends. */
+const squeezeOf = (shift, rest, reach) =>
+  1 - (shift * SLIDE_POWER * Math.pow(rest, SLIDE_POWER - 1)) / reach;
 
 // ───────── a point of the drawing and where it is ─────────
 // kind 'skin'  { x, y, upper }  plan position on the baked, unopened loaf (cm)
@@ -161,7 +182,7 @@ function place(point, shape, open, ear) {
   let y;
   let lift = 0;
   let upper = true;
-  let squeeze = 1; // how much the dots lie closer together than on the baked loaf
+  let squeeze = 1; // how much closer the dots lie than on the baked loaf (above 1: further apart)
   if (point.kind === 'skin') {
     y = point.y;
     upper = point.upper;
@@ -170,22 +191,33 @@ function place(point, shape, open, ear) {
       if (below >= 0) {
         const reach = slideReach(x);
         if (below < reach) {
-          const width = bloomWidth(x, open);
           const rest = 1 - below / reach;
-          y -= width * Math.pow(rest, 1.5);
-          squeeze = 1 - (width * 1.5 * Math.sqrt(rest)) / reach;
+          const share = 1 - CAP_SHARE;
+          y -= share * bloomWidth(x, open) * Math.pow(rest, SLIDE_POWER);
+          squeeze =
+            squeezeOf(share * bloomWidth(x, open), rest, reach) /
+            squeezeOf(share * bloomWidth(x, 1), rest, reach);
         }
-      } else if (-below < EAR_REACH) {
-        lift = earHeight(x, ear) * Math.pow(1 - -below / EAR_REACH, 1.6);
+      } else {
+        const behind = -below;
+        const reach = retreatReach(x);
+        if (behind < reach) {
+          const rest = 1 - behind / reach;
+          y += CAP_SHARE * bloomWidth(x, open) * Math.pow(rest, SLIDE_POWER);
+          squeeze =
+            squeezeOf(CAP_SHARE * bloomWidth(x, open), rest, reach) /
+            squeezeOf(CAP_SHARE * bloomWidth(x, 1), rest, reach);
+        }
+        if (behind < EAR_REACH) lift = earHeight(x, ear) * Math.pow(1 - behind / EAR_REACH, 1.4);
       }
     }
   } else if (point.kind === 'bloom') {
     const width = bloomWidth(x, open);
-    y = scoreY(x) - point.across * width;
+    y = earY(x, open) - point.across * width;
     lift = BLOOM_BULGE * open * lensAt(x) * Math.pow(Math.sin(Math.PI * point.across), 0.7);
     squeeze = width / bloomWidth(x, 1);
   } else {
-    y = scoreY(x);
+    y = earY(x, open);
     lift = point.up * earHeight(x, ear);
     squeeze = ear;
   }
@@ -264,41 +296,62 @@ function boardShade(sx, sy, shape) {
   return shade < 0.3 ? 0 : shade;
 }
 
+/** Number of strata on the torn surface, and how thin they are (share of the burst's width). */
+const STRATA = 5;
+const STRATUM_WIDTH = 0.015;
 /**
  * How dark the drawing is at a point, already divided by how much closer the
  * dots lie there than on the baked loaf (so a dot's threshold can be compared
- * with it directly). 0 when the point is not seen.
+ * with it directly). 0 when the point is not seen. `brown` 0 … 1: how far the
+ * ear has browned; brown is more dots, nothing else.
  */
-function toneAt(point, shape, open, ear) {
+function toneAt(point, shape, open, ear, brown) {
   if (point.kind === 'board') return boardShade(point.sx, point.sy, shape);
   const spot = place(point, shape, open, ear);
   if (!spot || !spot.seen) return 0;
   const lens = lensAt(point.x);
-  if (point.kind === 'face') return 0.96 * spot.squeeze;
+  // The edge chars first, the band under it follows.
+  const edgeBrown = smooth(brown * 2.2);
+  const bandBrown = smooth(brown * 1.5 - 0.45);
+  if (point.kind === 'face') {
+    // The ear's cut face: torn and light when it folds up, then brown; fibres run up it.
+    const fibre = 0.78 + 0.3 * noise1(point.x * 9.3, 60) * noise1(point.x * 2.1 + point.up * 3, 61);
+    const band = 0.3 + (0.8 * fibre - 0.3) * bandBrown;
+    const edge = point.up > 0.74 ? 0.3 + 0.66 * edgeBrown : 0;
+    return Math.min(0.96, Math.max(band, edge)) * spot.squeeze;
+  }
   if (point.kind === 'bloom') {
-    // Dark under the ear, deeper as the ear lifts; a fresh slit is dark all through.
     const depth = point.across * bloomWidth(point.x, open);
-    const crevice = 0.12 + 0.3 * ear * Math.sqrt(lens);
-    const dark = 0.95 * (1 - smooth((depth - 0.6 * crevice) / (0.8 * crevice)));
+    // The cut itself: a thin dark line under the upper edge; a fresh slit is dark all through.
+    const cut = 0.95 * (1 - smooth((depth - 0.07) / 0.1));
+    // The shade under the ear: wider as the ear lifts, deeper as it browns.
+    const crevice = 0.12 + 0.42 * ear * Math.sqrt(lens);
+    const shade =
+      (0.5 + 0.45 * bandBrown) * ear * (1 - smooth((depth - 0.6 * crevice) / (0.8 * crevice)));
     // The torn surface: lighter than the crust, with a few strata along the cut.
     let torn = 0.03 + 0.38 * bodyShade(spot.normal, spot.z, spot.facing);
-    for (let line = 0; line < 4; line++) {
-      const at = 0.3 + 0.17 * line + 0.1 * (noise1(point.x * 0.9, 40 + line) - 0.5);
-      const broken = noise1(point.x * 1.7, 50 + line) > 0.3 ? 1 : 0;
-      const mark = Math.exp(-(((point.across - at) / 0.026) ** 2));
+    for (let line = 0; line < STRATA; line++) {
+      const at =
+        0.24 + (0.6 / (STRATA - 1)) * line + 0.08 * (noise1(point.x * 0.6, 40 + line) - 0.5);
+      const broken = noise1(point.x * 0.9, 50 + line) > 0.33 ? 1 : 0;
+      const mark = Math.exp(-(((point.across - at) / STRATUM_WIDTH) ** 2));
       torn += 0.4 * broken * mark * smooth(open * 2 - 0.8) * Math.sqrt(lens);
     }
-    return Math.max(dark, torn) * spot.squeeze;
+    return Math.max(cut, shade, torn) * spot.squeeze;
   }
   let shade = bodyShade(spot.normal, spot.z, spot.facing);
   if (point.upper) shade *= 1 - 0.6 * flourBand(point.x, point.y);
   if (point.upper && onScore(point.x)) {
     const below = scoreY(point.x) - point.y;
     if (below < 0) {
-      // The lifted edge catches the light; the cap behind it leans away from it.
+      // The lifted cap leans away from the light; its very edge chars.
       const behind = -below;
-      shade *= 1 - 0.9 * ear * Math.sqrt(lens) * (1 - smooth(behind / 0.4));
       shade += 0.12 * ear * lens * smooth(behind / 0.5) * (1 - smooth((behind - 0.5) / 1.9));
+      if (behind < 0.3) {
+        const ragged = 0.55 + 0.45 * noise1(point.x * 4.3, 6);
+        const charred = behind < 0.3 * ragged ? 0.94 : 0;
+        shade = Math.max(shade, charred * edgeBrown * Math.pow(lens, 0.3));
+      }
     } else if (below < 1.2) {
       // The torn lower edge of the skin: a firm, slightly broken line, and
       // under it the rolled lip in a little shade.
@@ -363,6 +416,7 @@ function stateAt(t, lag) {
     shape: shapeAt(riseAt(t)),
     open: localProgress(openAt(t), lag),
     ear: localProgress(earAt(t), lag),
+    brown: brownAt(t),
   };
 }
 const pointLag = (point) => (point.kind === 'board' ? 0 : lagAt(point.x));
@@ -370,9 +424,9 @@ const pointLag = (point) => (point.kind === 'board' ? 0 : lagAt(point.x));
 function darkestTone(point) {
   const lag = pointLag(point);
   let darkest = 0;
-  for (let index = 0; index < SAMPLE_TIMES.length; index += 8) {
-    const { shape, open, ear } = stateAt(SAMPLE_TIMES[index], lag);
-    darkest = Math.max(darkest, toneAt(point, shape, open, ear));
+  for (let index = 0; index < SAMPLE_TIMES.length; index += 6) {
+    const { shape, open, ear, brown } = stateAt(SAMPLE_TIMES[index], lag);
+    darkest = Math.max(darkest, toneAt(point, shape, open, ear, brown));
   }
   return darkest;
 }
@@ -441,8 +495,8 @@ const loafDots = throwDarts({
   grid: bakedGrid,
   sources: [
     { draw: randomSkinPoint, share: 1 },
-    { draw: randomBloomPoint, share: 0.12 },
-    { draw: randomFacePoint, share: 0.03 },
+    { draw: randomBloomPoint, share: 0.2 },
+    { draw: randomFacePoint, share: 0.05 },
   ],
   whereOf: bakedPosition,
 });
@@ -477,8 +531,8 @@ function visibleSpan(point, level) {
   let first = -1;
   let last = -1;
   for (let index = 0; index < SAMPLE_TIMES.length; index++) {
-    const { shape, open, ear } = stateAt(SAMPLE_TIMES[index], lag);
-    if (toneAt(point, shape, open, ear) < level) continue;
+    const { shape, open, ear, brown } = stateAt(SAMPLE_TIMES[index], lag);
+    if (toneAt(point, shape, open, ear, brown) < level) continue;
     if (first < 0) first = index;
     last = index;
   }
@@ -491,9 +545,8 @@ function visibleSpan(point, level) {
 }
 
 const RISE_UNIT = 0.65; // px per stored step
-const OPEN_UNIT = 1;
-const EAR_UNIT = 0.3;
-const POSITION_UNIT = 1 / 64;
+const OPEN_UNIT = 1.25;
+const EAR_UNIT = 0.5;
 const records = [];
 let dropped = 0;
 for (const { point, level } of [...loafDots, ...rimDots, ...boardDots]) {
@@ -531,7 +584,17 @@ for (const { point, level } of [...loafDots, ...rimDots, ...boardDots]) {
   record.rise = quantize(record.rise, RISE_UNIT);
   record.open = quantize(record.open, OPEN_UNIT);
   record.ear = quantize(record.ear, EAR_UNIT);
-  record.moves = record.open.some(Boolean) || record.ear.some(Boolean);
+  // 0 board (never moves), 1 skin the score does not move, 2 skin that only
+  // slides across the score, 3 everything at the ear and on the burst.
+  record.tier =
+    point.kind === 'board'
+      ? 0
+      : record.ear.some(Boolean) || record.open[0] !== 0
+        ? 3
+        : record.open[1] !== 0
+          ? 2
+          : 1;
+  record.moves = record.tier >= 2;
   record.from = span.from;
   record.to = span.to;
   record.lagStep = Math.round(record.lag * 255);
@@ -541,55 +604,104 @@ for (const { point, level } of [...loafDots, ...rimDots, ...boardDots]) {
   }
   records.push(record);
 }
-// The dots the score never moves come first; only the others carry open and ear offsets.
-records.sort((first, second) => Number(first.moves) - Number(second.moves) || first.y - second.y);
+// Sorted by tier: each tier stores only what its dots need. Within a tier the
+// dots that are drawn all through the bake come first; they store no span.
+for (const record of records) record.always = record.from === 0 && record.to === 255;
+records.sort(
+  (first, second) =>
+    first.tier - second.tier || Number(second.always) - Number(first.always) || first.y - second.y,
+);
 const total = records.length;
-const moving = records.filter((record) => record.moves).length;
-console.log(`records: ${total} (${moving} at the score), dropped ${dropped}`);
+const tierCounts = [0, 1, 2, 3].map(
+  (tier) => records.filter((record) => record.tier === tier).length,
+);
+const [boardCount, , slideCount, fullCount] = tierCounts;
+const alwaysCounts = [0, 1, 2, 3].map(
+  (tier) => records.filter((record) => record.tier === tier && record.always).length,
+);
+const spanned = records.filter((record) => !record.always);
+console.log(
+  `records: ${total} (board, still, sliding, ear and burst: ${tierCounts}), dropped ${dropped}`,
+);
 
 // ───────── the file ─────────
-// Header (little endian): 'LOAF', version, dots, dots at the score (the last
-// ones), duration ms, frame w, frame h, then float32: dot radius, position
-// unit, rise unit, open unit, ear unit, spread, and the three curves with
+// Header (little endian): 'LOAF', version 2, dots, dots on the board (the
+// first ones), dots that slide, dots at the ear and on the burst (the last
+// ones), duration ms, frame w, frame h, curve steps, and per tier (board,
+// rising only, sliding, ear) how many of its first dots are drawn all through
+// the bake; then float32: dot radius,
+// rise unit, open unit, ear unit, spread, and the three curves with
 // CURVE_STEPS + 1 values each (rise, open, ear). Then, each padded to 4 bytes:
-// uint16 x[], uint16 y[] (baked position), int8 rise x[], rise y[], uint8
-// from[], to[], and for the dots at the score int8 open x[], open y[], ear
-// x[], ear y[], uint8 lag[].
+//   all dots            3 bytes each: the baked position, x and y in 12 bits
+//                       (4096 steps over the frame), x in the low bits
+//   dots with a span    uint8 from[], to[] (tier by tier, in order)
+//   all but the board   int8 rise x[], rise y[]
+//   sliding and ear     int8 open y[], uint8 lag[]
+//   ear and burst       int8 open x[], ear x[], ear y[]
 const curves = [riseAt, openAt, earAt].flatMap((curve) =>
   Array.from({ length: CURVE_STEPS + 1 }, (_, index) => curve(index / CURVE_STEPS)),
 );
-const headerInts = [0x46414f4c, 1, total, moving, DURATION_MS, FRAME_W, FRAME_H, CURVE_STEPS];
-const headerFloats = [DOT_RADIUS, POSITION_UNIT, RISE_UNIT, OPEN_UNIT, EAR_UNIT, SPREAD, ...curves];
+const headerInts = [
+  0x46414f4c,
+  2,
+  total,
+  boardCount,
+  slideCount,
+  fullCount,
+  DURATION_MS,
+  FRAME_W,
+  FRAME_H,
+  CURVE_STEPS,
+  ...alwaysCounts,
+];
+const headerFloats = [DOT_RADIUS, RISE_UNIT, OPEN_UNIT, EAR_UNIT, SPREAD, ...curves];
 const padded = (bytes) => Math.ceil(bytes / 4) * 4;
+const risingCount = total - boardCount;
+const movingCount = slideCount + fullCount;
 const size =
   headerInts.length * 4 +
   headerFloats.length * 4 +
-  2 * padded(total * 2) +
-  4 * padded(total) +
-  5 * padded(moving);
+  padded(total * 3) +
+  2 * padded(spanned.length) +
+  2 * padded(risingCount) +
+  2 * padded(movingCount) +
+  3 * padded(fullCount);
 const file = new ArrayBuffer(size);
 let offset = 0;
 new Uint32Array(file, offset, headerInts.length).set(headerInts);
 offset += headerInts.length * 4;
 new Float32Array(file, offset, headerFloats.length).set(headerFloats);
 offset += headerFloats.length * 4;
+const POSITION_STEPS = 4096;
+const packed = new Uint8Array(file, offset, total * 3);
+records.forEach((record, index) => {
+  const px = Math.min(POSITION_STEPS - 1, Math.round((record.x / FRAME_W) * POSITION_STEPS));
+  const py = Math.min(POSITION_STEPS - 1, Math.round((record.y / FRAME_H) * POSITION_STEPS));
+  const value = px | (py << 12);
+  packed[index * 3] = value & 255;
+  packed[index * 3 + 1] = (value >> 8) & 255;
+  packed[index * 3 + 2] = value >> 16;
+  // Drawn where the page draws it.
+  record.x = (px * FRAME_W) / POSITION_STEPS;
+  record.y = (py * FRAME_H) / POSITION_STEPS;
+});
+offset += padded(total * 3);
 function writeColumn(ArrayType, count, valueOf, from = 0) {
   const column = new ArrayType(file, offset, count);
   for (let index = 0; index < count; index++) column[index] = valueOf(records[from + index]);
-  offset += padded(count * ArrayType.BYTES_PER_ELEMENT);
+  offset += padded(count);
 }
-writeColumn(Uint16Array, total, (record) => Math.round(record.x / POSITION_UNIT));
-writeColumn(Uint16Array, total, (record) => Math.round(record.y / POSITION_UNIT));
-writeColumn(Int8Array, total, (record) => record.rise[0]);
-writeColumn(Int8Array, total, (record) => record.rise[1]);
-writeColumn(Uint8Array, total, (record) => record.from);
-writeColumn(Uint8Array, total, (record) => record.to);
-const still = total - moving;
-writeColumn(Int8Array, moving, (record) => record.open[0], still);
-writeColumn(Int8Array, moving, (record) => record.open[1], still);
-writeColumn(Int8Array, moving, (record) => record.ear[0], still);
-writeColumn(Int8Array, moving, (record) => record.ear[1], still);
-writeColumn(Uint8Array, moving, (record) => record.lagStep, still);
+for (const key of ['from', 'to']) {
+  new Uint8Array(file, offset, spanned.length).set(spanned.map((record) => record[key]));
+  offset += padded(spanned.length);
+}
+writeColumn(Int8Array, risingCount, (record) => record.rise[0], boardCount);
+writeColumn(Int8Array, risingCount, (record) => record.rise[1], boardCount);
+writeColumn(Int8Array, movingCount, (record) => record.open[1], total - movingCount);
+writeColumn(Uint8Array, movingCount, (record) => record.lagStep, total - movingCount);
+writeColumn(Int8Array, fullCount, (record) => record.open[0], total - fullCount);
+writeColumn(Int8Array, fullCount, (record) => record.ear[0], total - fullCount);
+writeColumn(Int8Array, fullCount, (record) => record.ear[1], total - fullCount);
 writeFileSync(join(OUT, 'loaf-oven-spring.bin'), Buffer.from(file));
 console.log(`loaf-oven-spring.bin: ${size} bytes`);
 
@@ -655,7 +767,12 @@ function toRgba({ alpha, width, height }, background) {
   return rgba;
 }
 
+// The still keeps 32 steps of coverage at the dots' edges: a third smaller, no visible difference.
+const STILL_ALPHA_STEPS = 31;
 const bakedFrame = drawFrame(1);
+bakedFrame.alpha.forEach((value, index) => {
+  bakedFrame.alpha[index] = Math.round(value * STILL_ALPHA_STEPS) / STILL_ALPHA_STEPS;
+});
 await sharp(toRgba(bakedFrame), { raw: { width: FRAME_W, height: FRAME_H, channels: 4 } })
   .webp({ lossless: true, effort: 6 })
   .toFile(join(OUT, 'loaf-baked.webp'));

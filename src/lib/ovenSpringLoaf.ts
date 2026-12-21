@@ -3,30 +3,42 @@
  * scripts/loaf-oven-spring.mjs and draws the loaf at any moment of its bake.
  *
  * Every dot is a point of the loaf's skin. It has its place on the baked
- * loaf, three offsets (how far the rise, the opening score and the lifting
- * ear have carried it there) and the span of the bake it is drawn in. A frame
- * is one pass over the dots: no model, no layout, only additions.
+ * loaf, up to three offsets (how far the rise, the opening score and the
+ * lifting ear have carried it there) and the span of the bake it is drawn in:
+ * the ear browns because more of its dots are drawn, one by one. A frame is
+ * one pass over the dots: no model, no layout, only additions.
  * No DOM here apart from the canvas the caller hands in.
  */
 
 const MAGIC = 0x46414f4c; // 'LOAF'
-const HEADER_INTS = 8;
-const HEADER_FLOATS = 6;
+const VERSION = 2;
+const HEADER_INTS = 14;
+const HEADER_FLOATS = 5;
+/** Baked positions are stored in 12 bits per axis: this many steps over the frame. */
+const POSITION_STEPS = 4096;
 /** Spans are stored in steps of 1/254 of the bake; 255 as an end means "to the end". */
 const TIME_STEPS = 254;
 const SPAN_OPEN_END = 255;
 /** Each dot is stamped at one of this many sub-pixel positions per axis. */
 const SUB_PIXELS = 4;
 
+/**
+ * The dots are sorted into four tiers, and each tier stores only what it
+ * needs: the board (never moves), skin that only rises, skin that also slides
+ * across the score, and the dots at the ear and on the burst. Within a tier
+ * the dots drawn all through the bake come first; the file has no span for them.
+ */
 export interface LoafDots {
   count: number;
-  /** The last `scoreCount` dots also move with the score and the ear. */
-  scoreCount: number;
+  /** The first `boardCount` dots lie on the board. */
+  boardCount: number;
+  /** The last `slideCount + earCount` dots move with the score, the last `earCount` also with the ear. */
+  slideCount: number;
+  earCount: number;
   durationMs: number;
   frameWidth: number;
   frameHeight: number;
   dotRadius: number;
-  positionUnit: number;
   riseUnit: number;
   openUnit: number;
   earUnit: number;
@@ -36,24 +48,29 @@ export interface LoafDots {
   riseCurve: Float32Array;
   openCurve: Float32Array;
   earCurve: Float32Array;
-  x: Uint16Array;
-  y: Uint16Array;
-  riseX: Int8Array;
-  riseY: Int8Array;
+  /** Baked position in frame px. */
+  x: Float32Array;
+  y: Float32Array;
   from: Uint8Array;
   to: Uint8Array;
-  openX: Int8Array;
+  /** All but the board. */
+  riseX: Int8Array;
+  riseY: Int8Array;
+  /** Sliding and ear dots. */
   openY: Int8Array;
+  lag: Uint8Array;
+  /** Ear dots. */
+  openX: Int8Array;
   earX: Int8Array;
   earY: Int8Array;
-  lag: Uint8Array;
 }
 
-/** Reads the file; throws when it is not a loaf file of version 1. */
+/** Reads the file; throws when it is not a loaf file of this version. */
 export function parseLoafDots(file: ArrayBuffer): LoafDots {
   const ints = new Uint32Array(file, 0, HEADER_INTS);
-  if (ints[0] !== MAGIC || ints[1] !== 1) throw new Error('not a loaf file');
-  const [, , count, scoreCount, durationMs, frameWidth, frameHeight, curveSteps] = ints;
+  if (ints[0] !== MAGIC || ints[1] !== VERSION) throw new Error('not a loaf file');
+  const [, , count, boardCount, slideCount, earCount, durationMs, frameWidth, frameHeight] = ints;
+  const curveSteps = ints[9];
   let offset = HEADER_INTS * 4;
   const floats = new Float32Array(file, offset, HEADER_FLOATS);
   offset += HEADER_FLOATS * 4;
@@ -69,39 +86,68 @@ export function parseLoafDots(file: ArrayBuffer): LoafDots {
   const column = <T>(
     ArrayType: { new (buffer: ArrayBuffer, offset: number, length: number): T },
     length: number,
-    bytesPerValue: number,
   ) => {
     const values = new ArrayType(file, offset, length);
-    offset += Math.ceil((length * bytesPerValue) / 4) * 4;
+    offset += Math.ceil(length / 4) * 4;
     return values;
   };
+  // Three bytes per dot: x in the low 12 bits, y in the high 12.
+  const packed = column(Uint8Array, count * 3);
+  const x = new Float32Array(count);
+  const y = new Float32Array(count);
+  for (let index = 0; index < count; index++) {
+    const value = packed[index * 3] | (packed[index * 3 + 1] << 8) | (packed[index * 3 + 2] << 16);
+    x[index] = ((value & 4095) * frameWidth) / POSITION_STEPS;
+    y[index] = ((value >> 12) * frameHeight) / POSITION_STEPS;
+  }
+  const rising = count - boardCount;
+  const moving = slideCount + earCount;
+  // Spans: only the dots that come or go have one in the file.
+  const tierSizes = [boardCount, rising - moving, slideCount, earCount];
+  const alwaysCounts = [ints[10], ints[11], ints[12], ints[13]];
+  const spanned = count - alwaysCounts.reduce((sum, value) => sum + value, 0);
+  const storedFrom = column(Uint8Array, spanned);
+  const storedTo = column(Uint8Array, spanned);
+  const from = new Uint8Array(count);
+  const to = new Uint8Array(count).fill(SPAN_OPEN_END);
+  let dot = 0;
+  let stored = 0;
+  tierSizes.forEach((size, tier) => {
+    const withSpan = size - alwaysCounts[tier];
+    dot += alwaysCounts[tier];
+    from.set(storedFrom.subarray(stored, stored + withSpan), dot);
+    to.set(storedTo.subarray(stored, stored + withSpan), dot);
+    dot += withSpan;
+    stored += withSpan;
+  });
   return {
     count,
-    scoreCount,
+    boardCount,
+    slideCount,
+    earCount,
     durationMs,
     frameWidth,
     frameHeight,
     curveSteps,
     dotRadius: floats[0],
-    positionUnit: floats[1],
-    riseUnit: floats[2],
-    openUnit: floats[3],
-    earUnit: floats[4],
-    spread: floats[5],
+    riseUnit: floats[1],
+    openUnit: floats[2],
+    earUnit: floats[3],
+    spread: floats[4],
     riseCurve,
     openCurve,
     earCurve,
-    x: column(Uint16Array, count, 2),
-    y: column(Uint16Array, count, 2),
-    riseX: column(Int8Array, count, 1),
-    riseY: column(Int8Array, count, 1),
-    from: column(Uint8Array, count, 1),
-    to: column(Uint8Array, count, 1),
-    openX: column(Int8Array, scoreCount, 1),
-    openY: column(Int8Array, scoreCount, 1),
-    earX: column(Int8Array, scoreCount, 1),
-    earY: column(Int8Array, scoreCount, 1),
-    lag: column(Uint8Array, scoreCount, 1),
+    x,
+    y,
+    from,
+    to,
+    riseX: column(Int8Array, rising),
+    riseY: column(Int8Array, rising),
+    openY: column(Int8Array, moving),
+    lag: column(Uint8Array, moving),
+    openX: column(Int8Array, earCount),
+    earX: column(Int8Array, earCount),
+    earY: column(Int8Array, earCount),
   };
 }
 
@@ -156,8 +202,9 @@ export function createLoafPainter(
     }
   }
 
-  const still = dots.count - dots.scoreCount;
-  const positionScale = dots.positionUnit * scale;
+  const { boardCount } = dots;
+  const firstMoving = dots.count - dots.slideCount - dots.earCount;
+  const firstEar = dots.count - dots.earCount;
   const maxX = width - stampSize;
   const maxY = height - stampSize;
 
@@ -174,16 +221,24 @@ export function createLoafPainter(
     for (let index = 0; index < dots.count; index++) {
       const until = dots.to[index];
       if (step < dots.from[index] || (until !== SPAN_OPEN_END && step >= until)) continue;
-      let x = dots.x[index] * positionScale - dots.riseX[index] * riseScale;
-      let y = dots.y[index] * positionScale - dots.riseY[index] * riseScale;
-      if (index >= still) {
-        // The score opens from its middle: the ends follow later.
-        const at = index - still;
-        const held = (dots.spread * dots.lag[at]) / 255;
-        const openRest = 1 - Math.min(1, Math.max(0, open * lead - held));
-        const earRest = 1 - Math.min(1, Math.max(0, ear * lead - held));
-        x -= openRest * dots.openX[at] * openScale + earRest * dots.earX[at] * earScale;
-        y -= openRest * dots.openY[at] * openScale + earRest * dots.earY[at] * earScale;
+      let x = dots.x[index] * scale;
+      let y = dots.y[index] * scale;
+      if (index >= boardCount) {
+        x -= dots.riseX[index - boardCount] * riseScale;
+        y -= dots.riseY[index - boardCount] * riseScale;
+        if (index >= firstMoving) {
+          // The score opens from its middle: the ends follow later.
+          const at = index - firstMoving;
+          const held = (dots.spread * dots.lag[at]) / 255;
+          const openRest = 1 - Math.min(1, Math.max(0, open * lead - held));
+          y -= openRest * dots.openY[at] * openScale;
+          if (index >= firstEar) {
+            const earAt = index - firstEar;
+            const earRest = 1 - Math.min(1, Math.max(0, ear * lead - held));
+            x -= openRest * dots.openX[earAt] * openScale + earRest * dots.earX[earAt] * earScale;
+            y -= earRest * dots.earY[earAt] * earScale;
+          }
+        }
       }
       // Top left of the stamp; the dot's centre sits radius + 0.5 + sub-pixel inside it.
       const left = x - radius - 0.5;

@@ -67,7 +67,7 @@ Vor dem Start liegt der Teigling wie bisher 0,5 s still.
 ## Die Rissfläche: gleicher Charakter, richtige Größe
 
 - Sie bleibt heller als die Kruste und behält die feinen, unterbrochenen Linien längs des Schnitts.
-- Sie wird an der breitesten Stelle etwa 5,5–6 cm breit statt 3,1 cm, also etwa ein Drittel der Oberseite.
+- Sie wird an der breitesten Stelle gut 5 cm breit statt 3,1 cm, also etwa ein Drittel der Oberseite.
 - Der Abstand der Linien bleibt etwa gleich. Es werden deshalb mehr Linien, nicht dickere.
 - Die Form wird ein D: oben die fast gerade Ohrkante, unten ein Bogen mit der festen, leicht gebrochenen Abrisskante von heute.
 - Die Mehlringe bleiben auf der Haut. Sie brechen an der Rissfläche ab und laufen darunter verschoben weiter, wie auf den Fotos.
@@ -87,3 +87,14 @@ Vor dem Start liegt der Teigling wie bisher 0,5 s still.
 - Mehr Punkte heißen eine größere Datei. Die Grenze: nicht größer als heute (333 kB Punkte, 161 kB Bild) und 60 Bilder pro Sekunde.
 - Das Vorschaubild für Links (Agent K1) liest `public/assets/loaf-baked.webp`. Pfad und Rahmen (900 × 581) bleiben.
 - Die Bildvergleiche der Startseite (Laptop und Handy) ändern sich. Ich erneuere sie nicht, ich nenne sie.
+
+## Umsetzung (Stand nach dem Bau)
+
+- Schnitt: 21,3 von 25 cm, also 85 % der Länge (vorher 70 %).
+- Rissfläche: 5,3 cm an der breitesten Stelle (vorher 3,1 cm). Die Kappe weicht um 30 % davon zurück, die Haut vorn rutscht um 70 %.
+- Ohr: bis 1,5 cm hoch (vorher 0,85 cm), in der Mitte am höchsten, Kante ausgefranst.
+- Ablauf wie in der Tabelle oben. Das Ohr beginnt bei 3,5 s; da ist der Riss zu 97 % offen.
+- Die Linien der Rissfläche: fünf statt vier, gleich fein.
+- Dunkel werden: nur über den Zeitpunkt, ab dem ein Punkt gezeichnet wird. Die Kante ist bei etwa 5,4 s dunkel, das Band bei etwa 6,3 s.
+- Die Punkte-Datei ist neu gepackt (Fassung 2), damit sie trotz mehr Punkten kleiner bleibt: 302 kB statt 333 kB. Das fertige Bild: 128 kB statt 161 kB.
+- Die Notiz trifft das Ohr an beiden festen Punkten (72 % und 80 % / 22 %).
