@@ -18,7 +18,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
   - Opus: 20 (infrastructure and pixel baseline) and 28 (checker).
 - If an agent has to stop early, stop at a clean point and record the state here.
 - Steps:
-  - [ ] 20 Basis (Opus): switch infra (?stil=, ?thema=, panel, build:aesthetik, /aesthetik gallery), pixel baseline
+  - [x] 20 Basis (Opus): switch infra (?stil=, ?thema=, panel, build:aesthetik, /aesthetik gallery), pixel baseline, 87012cc, 25bd953. dist/ byte-identical except PDF dates; 3995 passed, 0 failed; baseline in .shots/aesthetik/20-basis/ (never record it next to another browser run)
   - [x] 21 Richtung (Fable): moodboard (21-moodboard.md) and direction (21-richtung.md), 745af14. Recommended direction: "Rohbau mit Protokoll".
   - [x] 22 Bildsprache (Fable): 12 proposals 22-1 … 22-12, 4c2d9ba
   - [x] 23 Bewegung (Fable): 12 proposals 23-1 … 23-12, ad1f789. Strongest block per 23: 23-1b, 23-2b, 23-11a (the cut as the one gesture).
