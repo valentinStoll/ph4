@@ -23,6 +23,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 |---|---|---|
 | 26 Umsetzer A (Fable) | area A "Dinge" per docs/aesthetik/25-auswahl.md | files listed for area A in 25-auswahl.md, src/aesthetik/registry-a.ts, src/aesthetik/a/ |
 | 27 Umsetzer B (Fable) | area B "Wand, Takt, Schrift" and themes 1–3 per docs/aesthetik/25-auswahl.md | files listed for area B in 25-auswahl.md, src/aesthetik/registry-b.ts, src/aesthetik/b/, src/aesthetik/themes/ |
+| 30 Gesamtrichtungen (Fable) | three whole-page directions as a sketch document, nothing built | docs/aesthetik/30-gesamtrichtungen.md, .shots/aesthetik/30/ |
 
 ## Anfragen
 

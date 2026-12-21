@@ -24,7 +24,19 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
   - [x] 23 Bewegung (Fable): 12 proposals 23-1 … 23-12, ad1f789. Strongest block per 23: 23-1b, 23-2b, 23-11a (the cut as the one gesture).
   - [x] 24 Farbe und Typografie (Fable): 3 themes (Rohbau, Rauch, Gusseisen) and 9 type proposals, d46911d. Note: today's contrast on dark concrete spots is below AA for small grey/blue text; focus corners on black 2.1:1.
   - [x] 25 Kurator (Fable): 25-auswahl.md, 73696b8. All 33 proposals, 66 of 101 versions plus 3 themes; area A "Dinge" (26, 28 versions), area B "Wand, Takt, Schrift" (27, 38 versions plus themes). 22 open questions for Valentin at the end of the doc.
-  - [ ] 26 and 27 Umsetzer (Fable): PAUSED 2026-12-21 (until 02:40 Berlin); resume both via SendMessage, not new agents.
+  - Valentin's adjusted plan (verbatim, 2026-12-21, after "Bisher hat mir noch nichts richtig gefallen"):
+    > 1. 27 macht Thema 3 fertig.
+    > 2. 26 und 27 bauen danach alle geplanten Fassungen weiter wie ursprünglich vorgesehen, auch die "braven". Die will ich mir alle ansehen.
+    > 3. Parallel, nur als Dokument, nichts bauen:
+    >    - 29: Liste der 35 vom Kurator gestrichenen Fassungen, mit kurzer Beschreibung, damit ich selbst entscheide, ob welche zurückkommen.
+    >    - 30: die drei Gesamtrichtungen (Bauplan, Monolith, Katalog) als Skizzen-Dokument.
+    > 4. Danach Prüfer 28 und Galerie wie geplant.
+    > Die Richtungen werden erst gebaut, wenn ich das Dokument gesehen habe.
+    > Start nach 2:40 Uhr. Bei Abbruch sauber anhalten und Stand in progress.md.
+  - Agent cap 3: 26, 27 and 30 run first; 29 (Opus, doc only) starts when one of them finishes.
+  - [ ] 29 gestrichene Fassungen (Opus): docs/aesthetik/29-gestrichen.md
+  - [ ] 30 Gesamtrichtungen (Fable): docs/aesthetik/30-gesamtrichtungen.md, sketches only, nothing built
+  - [ ] 26 and 27 Umsetzer (Fable): paused, resumed at 02:40 via SendMessage.
     - 26 (area A, 28 versions): 2202a e4103a7, 2202b 13886a0, 2202c 85e8406, 2202d 6006dd1, 2305a 69a0575, 2305b 35c6694 done (6/28). Next in 25's order: 2204 a/b, then the jar.
     - 27 (area B, 38 versions + 3 themes): theme 1 9de41b5 (with ThemeBridge and the area B carriers), theme 2 28351ff done. Theme 3 half done, UNCOMMITTED in the tree (themes.ts, ThemeBridge.astro, thema-1..3.css, tests/aesthetik-thema.spec.ts, scripts/aesthetik-b-shoot.mjs); leave untouched for 27.
   - [ ] 28 Prüfer (Opus): pixel identity without switches, tests, videos at 1512 and 390, at most 2 fixes
