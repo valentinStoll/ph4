@@ -42,6 +42,8 @@ const { class: extraClass } = Astro.props;
     justify-content: center;
     font-family: var(--font-hand);
     font-size: var(--fs-hand);
+    /* The hand has one weight: no faux bold from a 500/900 parent (M-14). */
+    font-weight: 400;
     transform: rotate(-2deg);
   }
 </style>

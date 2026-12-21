@@ -20,8 +20,9 @@
   --font-display: 'Big Shoulders Display', 'Big Shoulders Stencil Display', sans-serif;
   --font-body: 'Schibsted Grotesk', sans-serif;
   --font-mono: 'Martian Mono', monospace;
-  --font-hand: 'Rock Salt', cursive;
-  --font-pdf-hand: 'Caveat', cursive;
+  /* The own handwriting font (fonts.css), on the site and on the PDF sheets. */
+  --font-hand: 'Leonie Handschrift', cursive;
+  --font-pdf-hand: 'Leonie Handschrift', cursive;
 
   /*
    * Type scale (design round M-03). The same role has the same size
@@ -47,7 +48,16 @@
   --lh-table: 1.35; /* tables and cards */
   --lh-display: 0.86; /* SPEC: .82–.9 */
   --fs-mono: 12px; /* SPEC: 9–13px */
-  --fs-hand: 15px; /* SPEC: 12–17px */
+  /*
+   * Hand sizes are written in the old Rock Salt scale (SPEC: 12–17px) and
+   * multiplied by --hand-scale: Valentin's hand has a much smaller x-height
+   * (0.34 em against 0.73 em) and narrower letters, so the same number would
+   * read far too small. Chosen from browser measurements (2026-12-21).
+   */
+  --hand-scale: 1.6;
+  --fs-hand: calc(15px * var(--hand-scale));
+  /* Line height of the hand: the old line box (Rock Salt × 1.5), so no layout moves. */
+  --lh-hand: calc(1.5 / var(--hand-scale));
 
   /*
    * Motion (SPEC §7, tempo "mittel"; design round M-01). One beat: every

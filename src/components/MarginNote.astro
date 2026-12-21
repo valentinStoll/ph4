@@ -1,6 +1,6 @@
 ---
 /**
- * Handwritten margin note (SPEC §1 "Margin notes"): Rock Salt, pencil or
+ * Handwritten margin note (SPEC §1 "Margin notes"): the own hand, pencil or
  * accent, slightly rotated, with a hand-drawn arrow SVG ported from the
  * mockups.
  *
@@ -264,8 +264,8 @@ const anchoredStyle = anchored
   .margin-note__text {
     text-wrap: balance;
     font-family: var(--font-hand);
-    font-size: var(--note-size);
-    line-height: 1.5;
+    font-size: calc(var(--note-size) * var(--hand-scale));
+    line-height: var(--lh-hand);
   }
 
   /* `up`: arrow above the text, tip at --tip-at; rotation pivots at the tip. */

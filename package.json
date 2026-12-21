@@ -20,9 +20,7 @@
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource/big-shoulders-display": "^5.3.1",
     "@fontsource/big-shoulders-stencil-display": "^5.3.1",
-    "@fontsource/caveat": "^5.3.1",
     "@fontsource/martian-mono": "^5.3.1",
-    "@fontsource/rock-salt": "^5.3.1",
     "@fontsource/schibsted-grotesk": "^5.3.1",
     "astro": "^7.5.2"
   },

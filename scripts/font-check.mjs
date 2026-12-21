@@ -12,8 +12,8 @@ export const FONT_FACES = {
   display: { font: '900 44px "Big Shoulders Display"', family: 'Big Shoulders Display' },
   body: { font: '400 14px "Schibsted Grotesk"', family: 'Schibsted Grotesk' },
   mono: { font: '400 12px "Martian Mono"', family: 'Martian Mono' },
-  hand: { font: '12px "Rock Salt"', family: 'Rock Salt' },
-  pdfHand: { font: '500 29px Caveat', family: 'Caveat' },
+  hand: { font: '19px "Leonie Handschrift"', family: 'Leonie Handschrift' },
+  pdfHand: { font: '400 27px "Leonie Handschrift"', family: 'Leonie Handschrift' },
 };
 
 /**

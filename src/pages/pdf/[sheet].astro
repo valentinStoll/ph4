@@ -308,22 +308,23 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
     white-space: nowrap;
   }
 
-  /* Handwritten side (Caveat is the PDF body face). 27px / 1.1 (SPEC ~29px):
-   * the uncut step lines (B-092) of the longest plans must fit one page. */
+  /* Handwritten side (the own hand is the PDF body face). 23px / 1.1 (SPEC ~29px,
+   * Caveat had 27px): the hand's letters are wider than Caveat's, and the uncut
+   * step lines (B-092) of the longest plans (BR-04 overnight) must fit one page. */
   .notes {
     position: relative;
     /* Round 12: 40px on top like the sidebar (was 50px). */
     padding: 40px 40px 40px 36px;
     font-family: var(--font-pdf-hand);
-    font-weight: 500;
-    font-size: 27px;
+    font-weight: 400;
+    font-size: 23px;
     line-height: 1.1;
     color: #2e2e2e;
   }
 
   .notes__heading {
     margin: 0;
-    font-weight: 500;
+    font-weight: 400;
     font-size: 40px;
     line-height: 1.1;
     color: var(--ink);
@@ -333,10 +334,10 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
     margin-top: 2px;
   }
 
-  /* 124px: "nachmittags" (115px at 27px) plus a gap. */
+  /* 126px: "nachmittags" (117px at 23px) plus a gap. */
   .line {
     display: grid;
-    grid-template-columns: 124px minmax(0, 1fr);
+    grid-template-columns: 126px minmax(0, 1fr);
     /* Round 12: 2px (was 3px), room for the bake step's one-line parts. */
     margin-top: 2px;
   }
@@ -387,11 +388,11 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
     /* One line (pickTip, MAX_TIP_CHARS); 18px (mockup 28px) for the uncut lines. */
     margin: 10px 0 0 34px;
     font-family: var(--font-hand);
-    /* Rock Salt has one weight; the inherited 500 of the Caveat body made the
-     * browser embolden it artificially (design round M-14). */
+    /* The hand has one weight: never a faux bold (design round M-14). */
     font-weight: 400;
-    font-size: 12px;
-    line-height: 1.7;
+    font-size: calc(12px * var(--hand-scale));
+    /* 1.2 (Rock Salt had 1.7): the larger hand keeps the old line box. */
+    line-height: 1.2;
     color: var(--accent);
     transform: rotate(-2deg);
   }

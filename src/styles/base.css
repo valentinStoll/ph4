@@ -6,7 +6,7 @@
  *   .t-display   Big Shoulders Display 900, uppercase, leading .86 (names, headings, buttons)
  *   .t-body      Schibsted Grotesk 400, body size, line-height 1.45
  *   .t-mono      Martian Mono 400, 12px, lowercase labels
- *   .t-hand      Rock Salt, pencil colour, rotated -2deg (margin notes)
+ *   .t-hand      the own hand, pencil colour, rotated -2deg (margin notes)
  *   .mm-paper    millimetre paper surface (exact SPEC §1 background stack)
  *   .page        centred page column (max 1360px, side margins)
  *   .grid-12     12-column grid; children use .span-1 … .span-12 (desktop),
@@ -202,7 +202,7 @@ a:hover {
   font-family: var(--font-hand);
   font-size: var(--fs-hand);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: var(--lh-hand);
   color: var(--pencil);
   transform: rotate(-2deg);
 }

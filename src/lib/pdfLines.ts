@@ -115,8 +115,10 @@ export function deriveSheetLines(steps: PlanStepInput[], factor = 1): PdfLine[] 
 }
 
 /**
- * Longest tip (with its "tipp: " prefix) that stays on one line of the
- * 260px Rock Salt tip box (about 7.7px per character at 12px; B-092).
+ * Longest tip (with its "tipp: " prefix) that stays on one line (B-092).
+ * Rock Salt 12px had about 7.7px per character in a 260px box; the own hand
+ * at 19.2px has about 9px (measured in the built PDFs), so 32 characters take
+ * about 300px, still well inside the notes column (about 500px).
  */
 export const MAX_TIP_CHARS = 32;
 /** Prefix of the tip on the sheet. */

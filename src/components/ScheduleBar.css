@@ -67,7 +67,7 @@
 
 .schedule__note {
   font-family: var(--font-hand);
-  font-size: 11px;
+  font-size: calc(11px * var(--hand-scale));
   color: var(--pencil);
 }
 

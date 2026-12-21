@@ -348,9 +348,15 @@ const STROKE_MAX_DEG = 72;
 const STROKE_MIN_DEG = 22;
 /** The connector stops short of the text. */
 const STROKE_GAP_PX = 2;
-/** Approximate Rock Salt 11px metrics, measured in the browser. */
-const NOTE_CHAR_PX = 7.2;
-const NOTE_BOX_HEIGHT_PX = 14;
+/**
+ * Metrics of the own hand at 17.6px (11px × --hand-scale), measured in the
+ * browser over all visible notes of the seven recipes at 1512px: 7.6px per
+ * character on average, up to 8.9px for short notes (Rock Salt 11px had 7.1px);
+ * 8px keeps the last notes inside the narrowest bar (768px). 18px line box
+ * (the .sh__note line-height), room for ascenders and descenders.
+ */
+const NOTE_CHAR_PX = 8;
+const NOTE_BOX_HEIGHT_PX = 18;
 /** Ticks closer than this (at the nominal bar) form one cluster. */
 const NOTE_CLUSTER_GAP_PX = 4 * NOTE_BOX_HEIGHT_PX;
 /** Narrowest horizontal bar the layout is computed for (bar width at a 768px viewport is 602px). */
@@ -442,8 +448,10 @@ function clusterAngles(members: number[], tickXs: number[], widths: number[]): n
       (_, position) =>
         FAN_STEEPEST_DEG - ((FAN_STEEPEST_DEG - flattest) * position) / (members.length - 1),
     );
+  // Up to 5° short of the steepest (was 10° with Rock Salt): the own hand's
+  // longer notes need the steeper fan at the narrowest bar (768px).
   while (
-    flattest < FAN_STEEPEST_DEG - 10 &&
+    flattest < FAN_STEEPEST_DEG - 5 &&
     fan().some((angle, position) =>
       exceedsRight(tickXs[members[position]], widths[members[position]], angle),
     )
@@ -553,11 +561,17 @@ const NOTE_LINE_PX = 13.2;
 /** Room for the -2deg tilt of a note box. */
 const NOTE_TILT_PX = 5;
 /**
+ * Room above the bar's start for the first note (half a two-line note): a
+ * longer first note moves down instead of reaching into the heading.
+ */
+const NOTE_TOP_ROOM_PX = 16;
+/**
  * Characters (with the arrow) that fit on one line of the note column at the
  * narrowest supported phone (360px: about 114px). Wider phones wrap less, so
- * the nudge is only ever a little generous there (B-062).
+ * the nudge is only ever a little generous there (B-062). 12 for the own hand (15 for
+ * Rock Salt): its widths vary more from note to note.
  */
-const NOTE_LINE_CHARS = 15;
+const NOTE_LINE_CHARS = 12;
 
 /** Greedy word-wrap estimate of the lines a note (with its arrow) needs. */
 function estimateNoteLines(text: string): number {
@@ -583,7 +597,7 @@ function placeVerticalNotes(
   schedule: ScheduleInput,
   notes: { at: number; text: string; factors?: number[] }[],
 ): { text: string; offset: string; factors?: number[] }[] {
-  let previousEdge = -Infinity;
+  let previousEdge = -NOTE_TOP_ROOM_PX;
   return notes.map((note) => {
     const lines = estimateNoteLines(note.text);
     const half = (lines * NOTE_LINE_PX + NOTE_TILT_PX) / 2;

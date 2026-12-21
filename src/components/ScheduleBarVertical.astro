@@ -164,7 +164,8 @@ const { view } = Astro.props;
     left: 0;
     max-width: 140px;
     margin: 0;
-    line-height: 1.2;
+    /* The old line box (Rock Salt 11px × 1.2). */
+    line-height: calc(1.2 / var(--hand-scale));
     /* Centred on its own hour (Zeit-Mobil2 uses -40 % of a one-line note). */
     transform: translateY(-50%) rotate(-2deg);
   }

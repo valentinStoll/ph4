@@ -170,11 +170,17 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
     width: max-content;
     /* Narrow beside the toggle, and never wider than the free part of the
      * heading row (`--note-room`, set by the script). */
-    max-width: min(22ch, var(--note-room, 22ch));
+    /* 12em: the former 22ch of Rock Salt 13px (247px); the own hand's digits
+     * are half as wide, so 22ch would wrap the notes onto more lines. */
+    max-width: min(12em, var(--note-room, 12em));
     color: var(--pencil);
     font-family: var(--font-hand);
-    font-size: 13px;
-    line-height: 1.45;
+    /* 12px (Rock Salt had 13px): the own hand is a little wider per letter; the
+     * longest note keeps its four lines beside the toggle at 1280px, and
+     * "meine empfehlung" its one line in the narrowest room (154px). */
+    font-size: calc(12px * var(--hand-scale));
+    /* About the old line box (Rock Salt 13px × 1.45). */
+    line-height: calc(1.45 / var(--hand-scale));
     text-align: right;
     text-transform: lowercase;
     transform: translateY(-50%) rotate(-2deg);

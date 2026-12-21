@@ -429,8 +429,8 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
   .work-plan__closing {
     margin-top: 28px;
     font-family: var(--font-hand);
-    font-size: 17px;
-    line-height: 1.5;
+    font-size: calc(17px * var(--hand-scale));
+    line-height: var(--lh-hand);
     color: var(--pencil);
     transform: rotate(-1.5deg);
     transform-origin: left center;
@@ -506,12 +506,12 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
     }
 
     .work-plan__text :global(.work-plan__note .margin-note__text) {
-      font-size: 12px;
+      font-size: calc(12px * var(--hand-scale));
     }
 
     .work-plan__closing {
       margin-top: 22px;
-      font-size: 14px;
+      font-size: calc(14px * var(--hand-scale));
     }
   }
 </style>

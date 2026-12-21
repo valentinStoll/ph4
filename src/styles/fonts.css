@@ -20,11 +20,27 @@
 /* Numbers, durations, labels, meta lines */
 @import '@fontsource/martian-mono/latin-400';
 
-/* Margin notes (Rock Salt has no latin-ext subset) */
-@import '@fontsource/rock-salt/latin-400';
-
-/* PDF body only */
-@import '@fontsource/caveat/latin-500';
+/*
+ * Valentin's own handwriting (Calligraphr, Regular face of the collection in
+ * incoming/handschrift/, converted to woff2 with every glyph and feature kept:
+ * three variants per letter that `calt` picks by the neighbouring letter, 14
+ * ligatures in `liga`, `kern`). One file without subset or unicode-range: the
+ * variants would not survive a subset, and the font has no latin-ext glyphs.
+ * Margin notes, schedule notes, placeholders and the PDF sheets.
+ */
+@font-face {
+  font-family: 'Leonie Handschrift';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../assets/fonts/leonie-handschrift-400.woff2') format('woff2');
+  /* The file's own line metrics (0.999 / 0.508 em, gap 0.09) set the small
+   * letters far below the middle of a line; these put the x-height band in
+   * the middle of a 1.2 em line (normal) and keep explicit line-heights tight. */
+  ascent-override: 78%;
+  descent-override: 42%;
+  line-gap-override: 0%;
+}
 
 /* latin-ext: loaded only when a page uses one of these glyphs (no German text does). */
 @font-face {
@@ -93,17 +109,6 @@
   font-display: swap;
   font-weight: 400;
   src: url('@fontsource/martian-mono/files/martian-mono-latin-ext-400-normal.woff2') format('woff2');
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Caveat';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 500;
-  src: url('@fontsource/caveat/files/caveat-latin-ext-500-normal.woff2') format('woff2');
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
     U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
