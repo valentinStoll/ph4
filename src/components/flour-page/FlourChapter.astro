@@ -10,7 +10,17 @@
  * The chapter is a section with its own id, so it can be linked
  * (/mehl/#herkunft, #speisekarte, #finder). Heading and half sentence are
  * drafts; the row carries one "entwurf" mark, at the end of the half sentence.
+ *
+ * `note`: the handwritten lead-in into the chapter (FlourTransition.astro).
+ * Valentin, 2026-12-21: "Die Handnotiz ... kommt neben die 01-Überschrift.
+ * Gleiches gilt für die anderen Handnotizen über den Überschriften 02 und
+ * 03." From 1280px it stands right of the heading, centred on its line, the
+ * arrow pointing left at it; the heading keeps its column and wraps before
+ * it would run under the note. Narrower windows and phones (no room beside
+ * the 72px or 34px heading) keep it above the number, as before, the arrow
+ * turned down towards the heading.
  */
+import FlourTransition from './FlourTransition.astro';
 import Reveal from '../Reveal.astro';
 import DraftTag from '../DraftTag.astro';
 import HomeSheet from '../HomeSheet.astro';
@@ -22,20 +32,37 @@ interface Props {
   sub: string;
   /** Heading or half sentence is a working text. */
   draft?: boolean;
+  /** The handwritten lead-in beside the heading. */
+  note?: string;
+  /** The lead-in is a working text. */
+  noteDraft?: boolean;
+  /** The first chapter: right under the page head, no gap above. */
+  first?: boolean;
   class?: string;
 }
 
-const { id, number, title, sub, draft = false, class: extraClass } = Astro.props;
+const {
+  id,
+  number,
+  title,
+  sub,
+  draft = false,
+  note,
+  noteDraft = false,
+  first = false,
+  class: extraClass,
+} = Astro.props;
 const titleId = `${id}-titel`;
 ---
 
 <section
   id={id}
-  class:list={['flour-chapter', extraClass]}
+  class:list={['flour-chapter', first && 'flour-chapter--first', extraClass]}
   aria-labelledby={titleId}
   data-flour-chapter={number}
 >
   <header class="flour-chapter__head">
+    {note && <FlourTransition text={note} draft={noteDraft} class="flour-chapter__note" />}
     <span class="flour-chapter__number" data-chapter-number>
       {number}
     </span>
@@ -54,12 +81,85 @@ const titleId = `${id}-titel`;
 
 <style>
   .flour-chapter {
+    margin-top: var(--space-xl);
     /* The fixed menu pill stays clear of a linked chapter's number. */
     scroll-margin-top: var(--space-xl);
   }
 
+  .flour-chapter--first {
+    margin-top: 0;
+  }
+
+  /* Up to 1279px: the note above the number, set in from the left. */
   .flour-chapter__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'note'
+      'number'
+      'title'
+      'sub';
     margin-bottom: var(--space-m);
+  }
+
+  .flour-chapter :global(.flour-chapter__note) {
+    grid-area: note;
+    max-width: 40em;
+    margin: 0 0 var(--space-l) clamp(24px, 8vw, 120px);
+  }
+
+  /* The arrow points down at the number and heading under the note. */
+  .flour-chapter :global(.flour-chapter__note .margin-note) {
+    align-items: flex-end;
+  }
+
+  .flour-chapter :global(.flour-chapter__note .margin-note__arrow) {
+    transform: rotate(-50deg);
+  }
+
+  .flour-chapter__number {
+    grid-area: number;
+  }
+
+  .flour-chapter :global(.flour-chapter__title) {
+    grid-area: title;
+  }
+
+  .flour-chapter__sub {
+    grid-area: sub;
+  }
+
+  /* From 1280px: the note right of the heading, centred on its line. */
+  @media (min-width: 1280px) {
+    .flour-chapter__head {
+      grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+      grid-template-areas:
+        'number number'
+        'title note'
+        'sub sub';
+      column-gap: 32px;
+    }
+
+    .flour-chapter :global(.flour-chapter__note) {
+      align-self: center;
+      max-width: none;
+      /* 8px: the heading's own margin-top, so both centre on one line. */
+      margin: 8px 0 0;
+    }
+
+    .flour-chapter :global(.flour-chapter__note .margin-note) {
+      align-items: center;
+    }
+
+    .flour-chapter :global(.flour-chapter__note .margin-note__arrow) {
+      transform: none;
+    }
+
+    /* The note no longer stands between the page head and 01: keep 01 apart
+     * from the row of chapters (the note's 48px gap, as before). */
+    .flour-chapter--first {
+      margin-top: var(--space-l);
+    }
   }
 
   /* As .page-hero__code (PageHero.astro). */
@@ -98,8 +198,20 @@ const titleId = `${id}-titel`;
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .flour-chapter {
+      margin-top: var(--space-l);
+    }
+
+    .flour-chapter--first {
+      margin-top: 0;
+    }
+
     .flour-chapter__head {
       margin-bottom: var(--space-s);
+    }
+
+    .flour-chapter :global(.flour-chapter__note) {
+      margin: 0 0 var(--space-m) 20px;
     }
 
     .flour-chapter__number {

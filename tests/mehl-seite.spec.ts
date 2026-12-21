@@ -29,7 +29,7 @@ test.describe('flour page', () => {
       await expect(section).toHaveAttribute('id', chapter.id);
       await expect(section.locator('[data-chapter-number]')).toHaveText(chapter.number);
       await expect(section.locator('h2')).toHaveText(chapter.title);
-      await expect(section.locator('.draft-tag')).toHaveText('entwurf');
+      await expect(section.locator('.flour-chapter__sub .draft-tag')).toHaveText('entwurf');
       await expect(page.locator(`[data-chapter-link="${chapter.id}"]`)).toHaveAttribute(
         'href',
         `#${chapter.id}`,
@@ -58,14 +58,14 @@ test.describe('flour page', () => {
         .locator('.margin-note__text')
         .evaluate((element) => getComputedStyle(element).fontFamily);
       expect(family).toContain(firstFamily);
-      // Right before chapter index + 1 in the document.
-      const before = await transition.evaluate((element) => {
+      // 2026-12-21: in the head of chapter index + 1, beside its heading.
+      const inHead = await transition.evaluate((element) => {
         const chapters = [...document.querySelectorAll('[data-flour-chapter]')];
-        const follows = (a: Element, b: Element) =>
-          Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-        return chapters.findIndex((chapter) => follows(element, chapter));
+        return chapters.findIndex((chapter) =>
+          chapter.querySelector('.flour-chapter__head')!.contains(element),
+        );
       });
-      expect(before).toBe(index);
+      expect(inHead).toBe(index);
       // Round 2: the mark stands right behind the last word, on its line.
       const gap = await transition.evaluate((element) => {
         const text = element.querySelector('.margin-note__text')!;
@@ -85,6 +85,61 @@ test.describe('flour page', () => {
       expect(gap.dx).toBeGreaterThanOrEqual(0);
       expect(gap.dx).toBeLessThanOrEqual(14);
       expect(gap.dy).toBeLessThanOrEqual(12);
+    }
+  });
+
+  test('the hand notes stand beside the headings from 1280px, above them narrower', async ({
+    page,
+  }, testInfo) => {
+    // Valentin, 2026-12-21: "Die Handnotiz ... kommt neben die
+    // 01-Überschrift. Gleiches gilt für die anderen Handnotizen über den
+    // Überschriften 02 und 03."
+    const widths = isMobile(testInfo.project.name) ? [360, 390, 430] : [1024, 1280, 1512, 1728];
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(PAGE);
+      const heads = await page.locator('.flour-chapter__head').evaluateAll((elements) =>
+        elements.map((head) => {
+          const box = (element: Element) => {
+            const rect = element.getBoundingClientRect();
+            return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+          };
+          const title = head.querySelector('.flour-chapter__title')!;
+          const range = document.createRange();
+          range.selectNodeContents(title);
+          const lines = [...range.getClientRects()];
+          return {
+            note: box(head.querySelector('.margin-note')!),
+            number: box(head.querySelector('[data-chapter-number]')!),
+            titleInk: {
+              left: Math.min(...lines.map((line) => line.left)),
+              right: Math.max(...lines.map((line) => line.right)),
+              top: Math.min(...lines.map((line) => line.top)),
+              bottom: Math.max(...lines.map((line) => line.bottom)),
+            },
+            sub: box(head.querySelector('.flour-chapter__sub')!),
+            headRight: head.getBoundingClientRect().right,
+          };
+        }),
+      );
+      expect(heads).toHaveLength(3);
+      for (const [index, head] of heads.entries()) {
+        const label = `chapter ${index + 1} at ${width}`;
+        if (width >= 1280) {
+          // Right of the heading's words, centred on the heading's line(s).
+          expect(head.note.left, label).toBeGreaterThanOrEqual(head.titleInk.right + 16);
+          // The note leans by 2°, its box grows by a pixel or two.
+          expect(head.note.right, label).toBeLessThanOrEqual(head.headRight + 3);
+          const noteMiddle = (head.note.top + head.note.bottom) / 2;
+          expect(noteMiddle, label).toBeGreaterThan(head.titleInk.top);
+          expect(noteMiddle, label).toBeLessThan(head.titleInk.bottom);
+          expect(head.note.bottom, label).toBeLessThanOrEqual(head.sub.top);
+        } else {
+          // Above the number, near it, on nothing.
+          expect(head.note.bottom, label).toBeLessThanOrEqual(head.number.top);
+          expect(head.number.top - head.note.bottom, label).toBeLessThanOrEqual(56);
+        }
+      }
     }
   });
 

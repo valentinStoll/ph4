@@ -6,13 +6,12 @@
  *   head    code, title "Mehl", a short intro with why the protein is given,
  *           the list of chapters, and right the grain cross-section
  *           (flour-page/GrainSection.astro, from 1024px on);
- *   ~       handwritten transition;
  *   01      Woher meine Mehle kommen: mills, brands, one card per flour
  *           (FlourTable, with the mill video);
- *   ~       handwritten transition;
  *   02      Was ich daraus backe: the menu, flour mix → bread (FlourOverview);
- *   ~       handwritten transition;
  *   03      Was kannst du heute backen?: the flour finder (FlourFinder).
+ * Every chapter has its handwritten lead-in in its head, beside the heading
+ * (FlourChapter `note`, 2026-12-21).
  * The way on at the end (to the recipes or the starter, round 2) is gone
  * again (Valentin, 2026-12-21: "Die Verlinkung zu Rezepte und Starter unten
  * kommt doch raus.").
@@ -30,7 +29,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import DraftTag from '../components/DraftTag.astro';
 import FlourChapter from '../components/flour-page/FlourChapter.astro';
-import FlourTransition from '../components/flour-page/FlourTransition.astro';
 import GrainSection from '../components/flour-page/GrainSection.astro';
 import FlourTable from '../components/FlourTable.astro';
 import FlourOverview from '../components/FlourOverview.astro';
@@ -70,21 +68,15 @@ const chapters = [origin, menu, finder];
       </div>
     </PageHero>
 
-    <FlourTransition text={FLOUR_PAGE.transitions.introToOrigin} draft first />
-
-    <FlourChapter {...origin} draft>
+    <FlourChapter {...origin} draft note={FLOUR_PAGE.transitions.introToOrigin} noteDraft first>
       <FlourTable flours={flours} />
     </FlourChapter>
 
-    <FlourTransition text={FLOUR_PAGE.transitions.originToMenu} draft />
-
-    <FlourChapter {...menu} draft>
+    <FlourChapter {...menu} draft note={FLOUR_PAGE.transitions.originToMenu} noteDraft>
       <FlourOverview recipes={recipes} />
     </FlourChapter>
 
-    <FlourTransition text={FLOUR_PAGE.transitions.menuToFinder} draft />
-
-    <FlourChapter {...finder} draft>
+    <FlourChapter {...finder} draft note={FLOUR_PAGE.transitions.menuToFinder} noteDraft>
       <FlourFinder recipes={recipes} />
     </FlourChapter>
   </div>

@@ -1,13 +1,19 @@
 ---
 /**
- * The handwritten way from one chapter of the flour page to the next
- * (Valentin, 2026-12-21: "Zwischen den Kapiteln steht jeweils ein kurzer
- * Übergang in Handschrift, der zum nächsten Kapitel überleitet."): a margin
- * note in the own hand on the concrete between two sheets, its arrow pointing
- * down at the next chapter (block 25: at the body of the meant thing, never
- * across anything). The words are drafts and carry the "entwurf" mark,
- * directly behind the last word (round 2: "'entwurf' näher ans Wort"): the
- * last word and the mark never break apart.
+ * The handwritten lead-in of a chapter of the flour page (Valentin,
+ * 2026-12-21: "Zwischen den Kapiteln steht jeweils ein kurzer Übergang in
+ * Handschrift, der zum nächsten Kapitel überleitet."): a margin note in the
+ * own hand. The words are drafts and carry the "entwurf" mark, directly
+ * behind the last word (round 2: "'entwurf' näher ans Wort"): the last word
+ * and the mark never break apart.
+ *
+ * Since 2026-12-21 (Valentin: "Die Handnotiz ... kommt neben die
+ * 01-Überschrift. Gleiches gilt für die anderen Handnotizen") the note is
+ * part of the chapter's head (FlourChapter.astro places it): beside the
+ * heading on wide screens, its arrow pointing left at the heading's line;
+ * narrower, above the chapter number as before, the same arrow turned to
+ * point down at the heading (block 25: at the body of the meant thing, never
+ * across anything).
  */
 import MarginNote from '../MarginNote.astro';
 import DraftTag from '../DraftTag.astro';
@@ -16,19 +22,18 @@ interface Props {
   text: string;
   /** The text is a working text. */
   draft?: boolean;
-  /** Right under the page head (its own bottom padding is the gap above). */
-  first?: boolean;
+  class?: string;
 }
 
-const { text, draft = false, first = false } = Astro.props;
+const { text, draft = false, class: extraClass } = Astro.props;
 const lastSpace = text.lastIndexOf(' ');
 const lead = text.slice(0, lastSpace + 1);
 const lastWord = text.slice(lastSpace + 1);
 ---
 
-<div class:list={['flour-transition', first && 'flour-transition--first']} data-flour-transition>
+<div class:list={['flour-transition', extraClass]} data-flour-transition>
   <MarginNote
-    arrowDirection="down-left"
+    arrowDirection="left"
     size={17}
     rotate={-2}
     arrowWidth={46}
@@ -49,17 +54,6 @@ const lastWord = text.slice(lastSpace + 1);
 </div>
 
 <style>
-  /* Between two sheets, set in from the left, so the arrow points down at
-   * the next chapter's number and heading. */
-  .flour-transition {
-    max-width: 40em;
-    margin: var(--space-xl) 0 var(--space-l) clamp(24px, 8vw, 120px);
-  }
-
-  .flour-transition--first {
-    margin-top: 0;
-  }
-
   .flour-transition :global(.flour-transition__note) {
     width: fit-content;
     max-width: 30em;
@@ -73,15 +67,5 @@ const lastWord = text.slice(lastSpace + 1);
   .flour-transition :global(.flour-transition__draft) {
     margin-left: 8px;
     vertical-align: 0.2em;
-  }
-
-  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .flour-transition {
-      margin: var(--space-l) 0 var(--space-m) 20px;
-    }
-
-    .flour-transition--first {
-      margin-top: 0;
-    }
   }
 </style>
