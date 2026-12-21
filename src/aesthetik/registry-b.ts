@@ -310,4 +310,18 @@ export const STYLES_B: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2407,
+    title: 'Ein Etikett',
+    summary: 'Alle kleinen Schilder haben eine Bauart.',
+    area: 'B',
+    tryPath: '/',
+    versions: [
+      {
+        id: 'a',
+        label: 'Mono 10 px, Tinte, 1-px-Rahmen, Papiergrund; nur „ging schief“ gefüllt',
+        built: true,
+      },
+    ],
+  },
 ];
