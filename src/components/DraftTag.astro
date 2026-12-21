@@ -2,7 +2,8 @@
 /**
  * Small mono "entwurf" marker for unpublished recipes. Only rendered where
  * unpublished recipes are visible at all (astro dev, drafts build); the
- * production build never contains such a recipe.
+ * production build never contains such a recipe. In the page it is stamped
+ * 0.2 s after its carrier has arrived (src/lib/photoCut.ts).
  */
 interface Props {
   /** Marker text (default "entwurf"). */
@@ -14,6 +15,10 @@ const { label = 'entwurf', class: extraClass } = Astro.props;
 ---
 
 <span class:list={['draft-tag', extraClass]}>{label}</span>
+
+<script>
+  import '../lib/photoCut';
+</script>
 
 <style>
   .draft-tag {

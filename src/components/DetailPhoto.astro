@@ -5,6 +5,7 @@
  * label cell and a mono caption. Shared by the recipe aside (crumb) and the
  * starter page (starter jar), so the element looks the same everywhere
  * (QA Q8). Without a photo it shows the "foto folgt" placeholder.
+ * The photo opens once at a cut line when it comes into view (src/lib/photoCut.ts).
  */
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -78,6 +79,10 @@ const height = Math.round((width * ratioHeight) / ratioWidth);
     </figcaption>
   )}
 </figure>
+
+<script>
+  import '../lib/photoCut';
+</script>
 
 <style>
   /* Framed like the Stückliste/Schriftfeld: 2px ink frame, paper ground,
