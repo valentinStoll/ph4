@@ -1373,4 +1373,4 @@ Valentin (verbatim):
 > Danach Bericht mit Screenshots bei 1512 und 390, alle Entwürfe wörtlich.
 
 - Runs AFTER HS (both touch FlourOverview, the normal-build checksums and the baselines). Model Opus (build-in and draft texts; Fable is not available until 2026-12-23 20:00).
-- [ ] MS Mehl-Seite (Opus): queued
+- [ ] MS Mehl-Seite (Opus): running (Valentin: "mehl seite kannst du schon starten"). No aesthetics pixel baseline (round closed, waits for Valentin's decision); only keep the suite green.

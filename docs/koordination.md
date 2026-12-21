@@ -22,6 +22,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | Agent | Task | Files |
 |---|---|---|
 | HS Handschrift (Opus) | Valentin's own handwriting font replaces Rock Salt and Caveat everywhere (site, schedule, PDFs) | src/styles/fonts.css, src/styles/tokens.css, font files, components using the hand font, src/lib/pdfLines.ts, src/lib/schedule.ts, tests and baselines touched by the change, tests/aesthetik-normal-build.json |
+| MS Mehl-Seite (Opus) | new flour page /mehl/, home flour block, nav item | src/pages/mehl*, src/pages/index.astro, MorphNav, FlourOverview and flour components, tests and baselines touched |
 
 ## Anfragen
 
