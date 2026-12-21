@@ -1,0 +1,37 @@
+---
+/**
+ * Aesthetics round, proposal 2305 (docs/aesthetik/25-auswahl.md): how the loaf
+ * of the home page moves. Carrier only: styles under the attribute, no markup
+ * of its own. Included by the loaf variants of 2202.
+ *
+ * a: today's sprite without fades: 0.7 s on the first frame, 4.2 s rising in
+ *    12 frames, 6.3 s hold, then a hard jump back (11.2 s). Pure CSS on the
+ *    existing element. It moves today's loaf, so it rests while 2202 is on.
+ */
+---
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-stil-2305='a']:not([data-stil-2202]) .home-intro__loaf-art > .oven-spring-loaf {
+      animation: ae-oven-spring-hold 11.2s infinite;
+      opacity: 1;
+    }
+  }
+
+  /* Frame n of 12 sits at background-position-y n / 11 × 100 %. No opacity moves. */
+  @keyframes ae-oven-spring-hold {
+    0% {
+      background-position: 0 0;
+    }
+    6.25% {
+      background-position: 0 0;
+      animation-timing-function: steps(11, end);
+    }
+    43.75% {
+      background-position: 0 100%;
+    }
+    100% {
+      background-position: 0 100%;
+    }
+  }
+</style>

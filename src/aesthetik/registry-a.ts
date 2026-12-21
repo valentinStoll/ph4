@@ -28,4 +28,26 @@ export const STYLES_A: StyleProposal[] = [
       { id: 'd', label: 'Schnittstapel: etwa 30 Profile auf einer Standlinie', built: true },
     ],
   },
+  {
+    number: 2305,
+    title: 'Der Laib: der Einschnitt geht auf',
+    summary:
+      'Der Laib blendet nicht mehr ein und aus: Er steht, und was sich bewegt, ist der Einschnitt, langsam und mit langer Pause.',
+    area: 'A',
+    tryPath: '/',
+    versions: [
+      {
+        id: 'a',
+        label:
+          'Der heutige Laib ohne Blenden: geht auf, hält 6,3 s, springt hart zurück (ruht, solange 2202 an ist)',
+        built: true,
+      },
+      {
+        id: 'b',
+        label:
+          'Der Körper steht, der Schnitt wird gezogen und öffnet sich in zehn Schritten (auf 2202 a, b, c; ohne 2202 mit dem Laib von 2202b; nicht auf 2202d)',
+        built: false,
+      },
+    ],
+  },
 ];

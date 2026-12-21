@@ -12,6 +12,7 @@
  */
 import zones from './loaf-zones.json';
 import stackSvg from './loaf-stack.svg?raw';
+import LoafMotion from '../2305-loaf-motion/LoafMotion.astro';
 
 const { frame, frames, zone } = zones;
 const percent = (part: number, whole: number) => `${((part / whole) * 100).toFixed(3)}%`;
@@ -29,6 +30,7 @@ const cutBox = [
   <div class="ae-loaf__cut ae-ink-image" style={cutBox}></div>
   <div class="ae-loaf__stack" set:html={stackSvg} />
 </div>
+<LoafMotion />
 
 <style is:global>
   .ae-loaf {
