@@ -1,0 +1,24 @@
+---
+/**
+ * Proposal 22-9, one edge rule (`?stil=2209a`, builder 27).
+ * a: apply the rule. Sheets, boxes, bars, cards and photo frames have 0px.
+ *    The object tag keeps its cut corner and its round hole; round stays
+ *    only what is round in the thing itself (jar, pot, basket in the
+ *    drawings).
+ * The radii come from the variables of src/styles/radii.css; the switch sets
+ * them to 0. This takes back the rounded cards of round 7 for as long as the
+ * switch is on. Carrier: <style> only.
+ */
+---
+
+<style is:global>
+  html[data-stil-2209]:root {
+    --radius-card: 0px;
+    --radius-row: 0px;
+    --radius-frame: 0px;
+  }
+
+  html[data-stil-2209]:root .concentric {
+    border-radius: 0;
+  }
+</style>

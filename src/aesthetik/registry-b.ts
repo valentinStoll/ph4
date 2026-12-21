@@ -23,6 +23,22 @@ export const STYLES_B: StyleProposal[] = [
     ],
   },
   {
+    number: 2209,
+    title: 'Eine Kantenregel',
+    summary:
+      'Gebautes ist eckig, was aus Papier in die Hand genommen wird, hat die abgeschrägte Ecke, und rund ist nur das Glas.',
+    area: 'B',
+    tryPath: '/#mehl',
+    versions: [
+      {
+        id: 'a',
+        label:
+          'Regel anwenden: Blätter, Kästen, Karten und Fotorahmen haben 0 px, der Anhänger behält seine Ecke',
+        built: true,
+      },
+    ],
+  },
+  {
     number: 2211,
     title: 'Der Zeitplan: Nacht und Ofen als zwei Schwärzen',
     summary:
