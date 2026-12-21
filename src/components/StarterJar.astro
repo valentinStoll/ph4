@@ -9,7 +9,8 @@
  * - The starter inside is text of four characters (src/lib/starterJar.ts).
  *   Motion (2306b): every place keeps its character, the level climbs one
  *   row per beat with a hold at the peak (16.8 s loop), bubbles climb as
- *   gaps and burst at the surface. A legend names the four characters.
+ *   gaps and burst at the surface. No legend (Valentin, 2026-12-21: "Glas:
+ *   keine Legende. Die Blasen passen.").
  * - Scale labels right of the jar like on a measuring jug (Valentin round 5):
  *   "start" at the fed level, "×2" at the doubled level. The stage itself is
  *   named only by the rows beside the jar, not inside the glass (Valentin,
@@ -22,7 +23,6 @@
  * Slots: default (heading + text above the rows), `actions` (button below
  * the rows).
  */
-import DraftTag from './DraftTag.astro';
 import MarginNote from './MarginNote.astro';
 import {
   JAR_BOTTOM,
@@ -69,13 +69,6 @@ const gridVariables = [
   `--jar-top: ${JAR_TOP}`,
   `--jar-bottom: ${JAR_BOTTOM}`,
 ].join('; ');
-// TODO(valentin): the legend of the four characters is a draft.
-const LEGEND = [
-  { sign: ':', meaning: 'teig' },
-  { sign: 'o', meaning: 'kleine blase' },
-  { sign: 'O', meaning: 'große blase' },
-  { sign: '~', meaning: 'oberfläche' },
-];
 ---
 
 <div
@@ -113,17 +106,6 @@ const LEGEND = [
         </span>
       </span>
     </div>
-    <p class="starter-jar__legend">
-      {LEGEND.map(({ sign, meaning }) => (
-        <span class="starter-jar__legend-entry">
-          <span class="starter-jar__legend-sign" aria-hidden="true">
-            {sign}
-          </span>
-          {meaning}
-        </span>
-      ))}
-      <DraftTag class="starter-jar__legend-draft" />
-    </p>
   </figure>
 
   <div class="starter-jar__text">
@@ -361,28 +343,6 @@ const LEGEND = [
     top: calc(var(--mark-row) * 1.1em);
     line-height: 1.1;
     white-space: nowrap;
-  }
-
-  .starter-jar__legend {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 18px;
-    margin: 14px 0 0;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.6;
-    color: var(--ink);
-  }
-
-  .starter-jar__legend-sign {
-    margin-right: 6px;
-    font-family: 'Martian Mono Jar', var(--font-mono);
-    font-weight: 500;
-  }
-
-  .starter-jar__legend :global(.starter-jar__legend-draft) {
-    margin-left: 0;
   }
 
   .starter-jar__stages {

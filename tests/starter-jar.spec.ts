@@ -77,7 +77,7 @@ test('jar loops in 16.8 s, bubbles climb, the rows and the ×2 mark follow its l
     expect(sample.highlighted).toEqual([sample.stage]);
     // The blue level mark stands on "×2" exactly while the starter has doubled.
     expect(sample.markBlue).toBe(sample.stage === 1);
-    // The starter is made of the four characters of the legend only.
+    // The starter is made of the four characters only.
     expect(sample.art).toMatch(/^[\s:oO~]+$/);
   }
 
@@ -195,7 +195,7 @@ test('drawn glass: 2 px line, scale with one blue line, no stage word inside', a
   for (const label of await jar.locator('.starter-jar__label').allTextContents()) {
     expect(figureText).not.toContain(label.trim().toLowerCase());
   }
-  // The legend names the four characters and is marked as a draft.
-  await expect(jar.locator('.starter-jar__legend')).toContainText('kleine blase');
-  await expect(jar.locator('.starter-jar__legend .draft-tag')).toHaveText('entwurf');
+  // No legend under the glass (Valentin, 2026-12-21: "Glas: keine Legende").
+  await expect(jar.locator('.starter-jar__legend')).toHaveCount(0);
+  expect(figureText).not.toContain('kleine blase');
 });
