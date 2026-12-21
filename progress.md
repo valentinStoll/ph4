@@ -1434,5 +1434,5 @@ Valentin (verbatim):
   - [ ] U2 Glas: 2203c (without the double text inside the jar), 2306b
   - [ ] U3 Zeitplan und Zeichnungen: 2211b (fridge black, oven light again), 2212a (pot unchanged), 2207a
   - [ ] U4 Anhänger, Fotos, Menü: 2307b, 2311b, 2406a
-  - [ ] U5 Laib (Fable): 2202a plus a new realistic rise-and-burst animation (replaces 2305); start when Fable works
+  - [ ] U5 Laib (Fable): 2202a plus a new realistic rise-and-burst animation (replaces 2305). Tried 2026-12-21 20:05: Fable not available until 2026-12-23 20:00. A session-only reminder resumes it on 2026-12-23 20:04; if the session has ended, resume it by hand.
   - [ ] U6 Integration (Opus, after U1–U4): aesthetics registry/gallery marks "übernommen", variant tests, normal-build checksums, shared baselines after review, full gates, report with screenshots
