@@ -480,10 +480,15 @@ test.describe('/test/objektkarte/: the card as a hang tag', () => {
     expect(geometry.layoutWidth).toBe(232);
   });
 
-  test('the tag sways about the hole; reduced motion stops it', async ({ page }, testInfo) => {
+  test('the tag is let go 4° off its rest and settles; reduced motion leaves it still', async ({
+    page,
+  }, testInfo) => {
     await page.goto(TAG_PAGE);
     const tag = page.locator('[data-tag-check="BR-01"] .object-tag--hanging');
+    await tag.scrollIntoViewIfNeeded();
     const state = await tag.evaluate((element) => {
+      // Let go again from the start, wherever the swing is now.
+      element.removeAttribute('data-tag-swing');
       const pendulum = element.querySelector<HTMLElement>('.object-tag__pendulum')!;
       const card = element.querySelector<HTMLElement>('.object-tag__card')!;
       const eyelet = element.querySelector('.object-tag__eyelet')!;
@@ -498,11 +503,11 @@ test.describe('/test/objektkarte/: the card as a hang tag', () => {
       const [swingX, swingY] = getComputedStyle(pendulum)
         .transformOrigin.split(' ')
         .map(parseFloat);
-      const running = (target: HTMLElement) =>
-        target.getAnimations().filter((animation) => animation.playState === 'running').length;
+      const animations = [...pendulum.getAnimations(), ...card.getAnimations()] as CSSAnimation[];
       return {
-        running: running(pendulum) + running(card),
-        names: [getComputedStyle(pendulum).animationName, getComputedStyle(card).animationName],
+        names: animations.map((animation) => animation.animationName),
+        iterations: animations.map((animation) => animation.effect!.getComputedTiming().iterations),
+        ends: animations.map((animation) => animation.effect!.getComputedTiming().endTime),
         easing: getComputedStyle(card).animationTimingFunction,
         pivotOffset: Math.hypot(originX - eyeletX, originY - eyeletY),
         nailOffset: Math.hypot(
@@ -518,30 +523,28 @@ test.describe('/test/objektkarte/: the card as a hang tag', () => {
     expect(state.nailOffset).toBeLessThanOrEqual(1);
     expect(state.pivotLeft).toBe(true);
     if (isReduced(testInfo.project.name)) {
-      expect(state.running).toBe(0);
-      expect(state.names).toEqual(['none', 'none']);
+      expect(state.names).toEqual([]);
       expect(state.rotate).toBe('3deg');
-    } else {
-      expect(state.running).toBe(2);
-      expect(state.names).toEqual(['object-tag-swing', 'object-tag-turn']);
-      expect(state.easing).toContain('cubic-bezier');
-      // Subtle: never more than 1° either side of rest. The turn starts 950 ms
-      // in (negative delay), so the ends of the swing are at 1650 and 4250 ms.
-      const angles: number[] = [];
-      for (const time of [1650, 2950, 4250]) {
-        angles.push(
-          await tag.locator('.object-tag__card').evaluate((card, ms) => {
-            const [animation] = card.getAnimations();
-            animation.pause();
-            animation.currentTime = ms;
-            return parseFloat(getComputedStyle(card).rotate);
-          }, time),
-        );
-      }
-      expect(angles[1]).toBeCloseTo(3, 1);
-      expect(Math.min(...angles)).toBeCloseTo(2, 1);
-      expect(Math.max(...angles)).toBeCloseTo(4, 1);
+      return;
     }
+    expect(state.names).toEqual(['object-tag-release-string', 'object-tag-release-card']);
+    expect(state.iterations).toEqual([1, 1]);
+    // 5.25 s; the string starts 0.14 s ahead and ends with the card.
+    expect(state.ends).toEqual([5110, 5250]);
+    expect(state.easing).toContain('cubic-bezier');
+    // Let go at -4° beside the rest, then +2.5°, -1.5°, +0.8°, -0.3°, rest.
+    const angles: number[] = [];
+    for (const time of [0, 1050, 2100, 3150, 4200, 5250]) {
+      angles.push(
+        await tag.locator('.object-tag__card').evaluate((card, ms) => {
+          const [animation] = card.getAnimations();
+          animation.pause();
+          animation.currentTime = ms;
+          return parseFloat(getComputedStyle(card).rotate);
+        }, time),
+      );
+    }
+    expect(angles.map((angle) => Math.round(angle * 10) / 10)).toEqual([-1, 5.5, 1.5, 3.8, 2.7, 3]);
   });
 });
 
@@ -584,8 +587,8 @@ const measureTag = (page: Page, loafBoxOfPhoto: string | null) =>
     const pendulum = tag.querySelector<HTMLElement>('.object-tag__pendulum')!;
     const card = tag.querySelector<HTMLElement>('.object-tag__card')!;
     const nailElement = tag.querySelector<HTMLElement>('.object-tag__nail')!;
-    const swing = pendulum.getAnimations()[0];
-    const turn = card.getAnimations()[0];
+    const moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const swing = (tag.getAttribute('data-tag-swing') ?? 'release') as string;
     // With the nail (against the bread) and without (against the page: the
     // nail sits in what the tag hangs from, the concrete right under the
     // title or the frame of the Stückliste).
@@ -596,22 +599,15 @@ const measureTag = (page: Page, loafBoxOfPhoto: string | null) =>
       tagBoxes.push(parts('.object-tag__string, .object-tag__nail'));
       hangingBoxes.push(parts('.object-tag__string'));
     };
-    if (swing && turn) {
-      const half = Number(swing.effect!.getComputedTiming().duration);
-      for (const swingAt of [0, half]) {
-        for (const turnAt of [0, half]) {
-          swing.pause();
-          turn.pause();
-          swing.currentTime = swingAt;
-          turn.currentTime = turnAt;
-          record();
-        }
-      }
-      swing.play();
-      turn.play();
-    } else {
-      record();
-    }
+    // At rest (3°). The tag moves only for a moment: let go once at load
+    // (-4° to +2.5° about the rest) and nudged when pointed at or tapped
+    // (+1.5° to -0.8°), aesthetics 2307b. Its rule is that the swing covers no
+    // heading text that was free; that is measured in tests/tag-swing.spec.ts.
+    pendulum.style.setProperty('rotate', '0deg', 'important');
+    card.style.setProperty('rotate', '3deg', 'important');
+    record();
+    pendulum.style.removeProperty('rotate');
+    card.style.removeProperty('rotate');
     const tagBox = union(tagBoxes);
     const hangingBox = union(hangingBoxes);
 
@@ -708,12 +704,9 @@ const measureTag = (page: Page, loafBoxOfPhoto: string | null) =>
       content.push('titel');
     }
     // The nail's centre at rest.
-    swing?.pause();
-    turn?.pause();
-    if (swing) swing.currentTime = Number(swing.effect!.getComputedTiming().duration) / 2;
+    pendulum.style.setProperty('rotate', '0deg', 'important');
     const nailBox = boxOf(nailElement);
-    swing?.play();
-    turn?.play();
+    pendulum.style.removeProperty('rotate');
     return {
       loaf,
       content,
@@ -724,9 +717,9 @@ const measureTag = (page: Page, loafBoxOfPhoto: string | null) =>
       // The tag stays on the page (no horizontal scroll, nothing cut off left).
       onPage: tagBox.left >= 0 && tagBox.right <= document.documentElement.clientWidth,
       pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      running: [...pendulum.getAnimations(), ...card.getAnimations()].filter(
-        (animation) => animation.playState === 'running',
-      ).length,
+      // How the tag moves now: `release` (let go at load, or held until seen),
+      // `rest` after it, `nudge`; `still` with reduced motion.
+      motion: moving ? swing : 'still',
       nail: { x: (nailBox.left + nailBox.right) / 2, y: (nailBox.top + nailBox.bottom) / 2 },
       titleLines,
       titleSize: size,
@@ -822,7 +815,8 @@ test.describe('where the tag hangs, measured on the real pages', () => {
         expect(measured.shownPhotos, where).toBe(1);
         expect(measured.onPage, where).toBe(true);
         expect(measured.pageOverflow, where).toBeLessThanOrEqual(0);
-        expect(measured.running, where).toBe(isReduced(project) ? 0 : 2);
+        if (isReduced(project)) expect(measured.motion, where).toBe('still');
+        else expect(['release', 'rest'], where).toContain(measured.motion);
         if (!isMobile(project)) {
           expectNailAtHeading(measured, recipeTagSpot(RECIPES[id]).at, where);
         }
@@ -864,7 +858,8 @@ test.describe('where the tag hangs, measured on the real pages', () => {
     expect(measured.shownTags).toBe(1);
     expect(measured.onPage).toBe(true);
     expect(measured.pageOverflow).toBeLessThanOrEqual(0);
-    expect(measured.running).toBe(isReduced(project) ? 0 : 2);
+    if (isReduced(project)) expect(measured.motion).toBe('still');
+    else expect(['release', 'rest']).toContain(measured.motion);
     if (!isMobile(project)) {
       // Apart from the title (Valentin, 2026-12-21: "Der Text (Untertitel)
       // kommt wieder unter die Überschrift, dafür hängt der Anhänger weiter

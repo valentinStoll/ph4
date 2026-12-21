@@ -17,10 +17,18 @@
  * lower row; no text is left out. Width: `--object-tag-width`.
  *
  * `hanging` adds the nail, the string (a loop: one strand in front of the tag
- * into the hole, one behind it) and the motion, CSS only: the string swings
- * about the nail, the tag turns about the hole a little behind it, both with
- * the symmetric ease (--ease-sweep). `prefers-reduced-motion` leaves the tag
- * at rest. String length: `--tag-string` (nail to the tag's top edge).
+ * into the hole, one behind it) and the motion (aesthetics 2307b, Valentin
+ * 2026-12-21: "Anhänger losgelassen: ja, das mit dem Antippen ist cool"):
+ * the tag is let go 4° beside its rest and settles in five half swings of
+ * 1.05 s (-4°, +2.5°, -1.5°, +0.8°, -0.3°), 5.25 s, then hangs still at 3°.
+ * The string swings about the nail with 0.7 of the card's width, the card
+ * turns about the hole a little behind it, every half swing with the
+ * symmetric ease (--ease-sweep). Pointing at the tag or tapping it nudges it
+ * once more (1.5°, 3.15 s); while it swings no new nudge acts. A tag out of
+ * view at load waits with its release until it is seen (src/lib/tagSwing.ts).
+ * Without the script the release runs at load and the tag rests;
+ * `prefers-reduced-motion` leaves the tag at rest.
+ * String length: `--tag-string` (nail to the tag's top edge).
  */
 import { AESTHETIK_ENABLED } from '../lib/aesthetik';
 import TagVariants from '../aesthetik/2206-tag/TagVariants.astro';
@@ -69,6 +77,13 @@ const { hanging = false, class: extraClass } = Astro.props;
   </div>
   {AESTHETIK_ENABLED && <TagVariants />}
 </div>
+
+<script>
+  import { initTagSwing } from '../lib/tagSwing';
+  import { onEachPageLoad } from '../lib/pageInit';
+
+  onEachPageLoad('.object-tag.object-tag--hanging', initTagSwing);
+</script>
 
 <style>
   .object-tag {
@@ -242,49 +257,123 @@ const { hanging = false, class: extraClass } = Astro.props;
     background: var(--ink);
   }
 
-  /* A loop with its own clock (like the loaf): half a swing takes
-   * --tag-half-swing, the curve is the site's symmetric one. Both start
-   * mid-swing (negative delay), the tag a little behind the string. */
-  .object-tag--hanging {
-    --tag-half-swing: 2.6s;
-    --tag-swing-start: -1.3s;
-    --tag-turn-start: -0.95s;
-  }
-
-  .object-tag--hanging .object-tag__pendulum {
-    animation: object-tag-swing var(--tag-half-swing) var(--ease-sweep) var(--tag-swing-start)
-      infinite alternate;
-  }
-
-  .object-tag--hanging .object-tag__card {
-    animation: object-tag-turn var(--tag-half-swing) var(--ease-sweep) var(--tag-turn-start)
-      infinite alternate;
-  }
-
-  @keyframes object-tag-swing {
-    from {
-      rotate: -0.7deg;
+  /* The release runs once; `data-tag-swing` (src/lib/tagSwing.ts) marks the
+   * rest after it and a nudge. Each keyframe carries the curve of the half
+   * swing that starts there; nothing overshoots its width. The string starts
+   * a little ahead of the card (negative delay). */
+  @media (prefers-reduced-motion: no-preference) {
+    .object-tag--hanging:not([data-tag-swing]) .object-tag__pendulum {
+      animation: object-tag-release-string 5.25s var(--ease-sweep) -0.14s 1 both;
     }
 
-    to {
-      rotate: 0.7deg;
+    .object-tag--hanging:not([data-tag-swing]) .object-tag__card {
+      animation: object-tag-release-card 5.25s var(--ease-sweep) 1 both;
+    }
+
+    .object-tag--hanging[data-tag-swing='nudge'] .object-tag__pendulum {
+      animation: object-tag-nudge-string 3.15s var(--ease-sweep) 1 both;
+    }
+
+    .object-tag--hanging[data-tag-swing='nudge'] .object-tag__card {
+      animation: object-tag-nudge-card 3.15s var(--ease-sweep) 1 both;
     }
   }
 
-  @keyframes object-tag-turn {
-    from {
-      rotate: calc(var(--tag-rest) - 1deg);
+  @keyframes object-tag-release-card {
+    0% {
+      rotate: calc(var(--tag-rest) - 4deg);
     }
 
-    to {
-      rotate: calc(var(--tag-rest) + 1deg);
+    20% {
+      rotate: calc(var(--tag-rest) + 2.5deg);
+    }
+
+    40% {
+      rotate: calc(var(--tag-rest) - 1.5deg);
+    }
+
+    60% {
+      rotate: calc(var(--tag-rest) + 0.8deg);
+    }
+
+    80% {
+      rotate: calc(var(--tag-rest) - 0.3deg);
+    }
+
+    100% {
+      rotate: var(--tag-rest);
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .object-tag--hanging .object-tag__pendulum,
-    .object-tag--hanging .object-tag__card {
-      animation: none;
+  @keyframes object-tag-release-string {
+    0% {
+      rotate: -2.8deg;
+    }
+
+    20% {
+      rotate: 1.75deg;
+    }
+
+    40% {
+      rotate: -1.05deg;
+    }
+
+    60% {
+      rotate: 0.56deg;
+    }
+
+    80% {
+      rotate: -0.21deg;
+    }
+
+    100% {
+      rotate: 0deg;
+    }
+  }
+
+  /* The nudge: out of the rest and back in three half swings (a quarter out,
+   * two half swings, a quarter home). */
+  @keyframes object-tag-nudge-card {
+    0% {
+      rotate: var(--tag-rest);
+    }
+
+    16.667% {
+      rotate: calc(var(--tag-rest) + 1.5deg);
+    }
+
+    50% {
+      rotate: calc(var(--tag-rest) - 0.8deg);
+    }
+
+    83.333% {
+      rotate: calc(var(--tag-rest) + 0.3deg);
+    }
+
+    100% {
+      rotate: var(--tag-rest);
+    }
+  }
+
+  @keyframes object-tag-nudge-string {
+    0% {
+      rotate: 0deg;
+    }
+
+    16.667% {
+      rotate: 1.05deg;
+    }
+
+    50% {
+      rotate: -0.56deg;
+    }
+
+    83.333% {
+      rotate: 0.21deg;
+    }
+
+    100% {
+      rotate: 0deg;
     }
   }
 </style>
