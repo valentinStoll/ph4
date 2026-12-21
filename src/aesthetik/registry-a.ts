@@ -154,7 +154,7 @@ export const STYLES_A: StyleProposal[] = [
       {
         id: 'b',
         label: 'Marke: 1-px-Rahmen mit gepunkteten Diagonalen, „foto folgt“ als Marke in der Ecke',
-        built: false,
+        built: true,
       },
     ],
   },
