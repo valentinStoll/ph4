@@ -64,7 +64,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
     > Danach Bericht mit Bildern, ich entscheide.
   - Fable is not available until 2026-12-23 20:00. Plan: 31 (Opus, analysis = Opus per CLAUDE.md) writes the analysis part of task 2 now (diagnosis with crops of today's site, ranked proposals, reference photos list). The drawn before/after examples of task 2 and the new directions of task 1 are design work: Fable afterwards, unless Valentin allows Opus.
   - [ ] 31 Echtheit-Analyse (Opus): docs/aesthetik/31-echtheit.md
-  - [ ] 32 Weitere Gesamtrichtungen (Fable, after reset): docs/aesthetik/32-gesamtrichtungen.md
+  - [ ] 32 Weitere Gesamtrichtungen (Opus, Valentin 2026-12-21: "die gesamtrichtungen sollen mit opus entstehen"): docs/aesthetik/32-gesamtrichtungen.md, running
   - [ ] 33 Vorher/Nachher (Fable, after reset): drawn examples for 31
     - Next after 27: 28 checker (Opus), gallery, ergebnis.md, then stop for Valentin's choice. Directions from 30 are built only after Valentin has seen the doc.
   - [ ] 28 Prüfer (Opus): pixel identity without switches, tests, videos at 1512 and 390, at most 2 fixes
