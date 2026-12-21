@@ -34,8 +34,8 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
     > Die Richtungen werden erst gebaut, wenn ich das Dokument gesehen habe.
     > Start nach 2:40 Uhr. Bei Abbruch sauber anhalten und Stand in progress.md.
   - Agent cap 3: 26, 27 and 30 run first; 29 (Opus, doc only) starts when one of them finishes.
-  - [ ] 29 gestrichene Fassungen (Opus): docs/aesthetik/29-gestrichen.md
-  - [ ] 30 Gesamtrichtungen (Fable): docs/aesthetik/30-gesamtrichtungen.md, sketches only, nothing built
+  - [ ] 29 gestrichene Fassungen (Opus): docs/aesthetik/29-gestrichen.md, running
+  - [x] 30 Gesamtrichtungen (Fable): docs/aesthetik/30-gesamtrichtungen.md, 35e5476; 18 sketches in .shots/aesthetik/30/. Recommends Bauplan as frame plus Monolith's full-width recipe list and black baking block. 11 open questions. Not built until Valentin has seen it.
   - [ ] 26 and 27 Umsetzer (Fable): paused, resumed at 02:40 via SendMessage.
     - 26 (area A, 28 versions): 2202a e4103a7, 2202b 13886a0, 2202c 85e8406, 2202d 6006dd1, 2305a 69a0575, 2305b 35c6694 done (6/28). Next in 25's order: 2204 a/b, then the jar.
     - 27 (area B, 38 versions + 3 themes): theme 1 9de41b5 (with ThemeBridge and the area B carriers), theme 2 28351ff done. Theme 3 half done, UNCOMMITTED in the tree (themes.ts, ThemeBridge.astro, thema-1..3.css, tests/aesthetik-thema.spec.ts, scripts/aesthetik-b-shoot.mjs); leave untouched for 27.
