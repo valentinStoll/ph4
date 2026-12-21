@@ -1,0 +1,213 @@
+---
+/**
+ * Proposal 23-1, the heading as a cut (`?stil=2301a|b`, builder 27). Replaces
+ * the sweep of src/styles/reveal.css (soft mask, blurred ghost, blue halftone
+ * band) from outside, pure CSS on the markup of Reveal.astro:
+ * a: a hard edge from left to right with a 2px blue measuring head, 0.7 s.
+ * b: a 2px ink line at half height (0.2 s), then the type opens from it
+ *    upwards and downwards (0.5 s); the line splits and travels with the
+ *    edges. No blue. A heading of several lines opens as one block.
+ * Two traps (docs/aesthetik/23-bewegung.md): src/lib/reveal.ts waits for the
+ * end of an animation named `reveal-band`, so the band keeps it (listed
+ * first, the variant's own animation after it wins on the same properties);
+ * and `.wipe-hold` pauses every animation on these elements already.
+ * Reduced motion: nothing here applies, the heading stands at once.
+ * Carrier: <style> only.
+ */
+---
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    /* ---------- both: no soft mask, no ghost, no slide ---------- */
+    html[data-stil-2301].reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__window {
+      width: 100%;
+      mask-image: none;
+      transform: none;
+    }
+
+    html[data-stil-2301].reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__text {
+      width: 100%;
+      transform: none;
+      animation: none;
+    }
+
+    html[data-stil-2301].reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__sharp {
+      opacity: 1;
+      animation: none;
+    }
+
+    html[data-stil-2301].reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__text::before {
+      content: none;
+    }
+
+    html[data-stil-2301].reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__band::after {
+      content: none;
+    }
+
+    /* ---------- a: the edge ---------- */
+    /* Room around the cut-out for overhanging glyphs; the emboss of the
+       wordmark is a filter on the heading itself and follows the cut-out. */
+    html[data-stil-2301='a'].reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__window {
+      clip-path: inset(-0.3em 100% -0.3em -0.3em);
+    }
+
+    html[data-stil-2301='a'].reveal-armed [data-revealed]:not([data-reveal-done]) .reveal__window {
+      animation: ae-heading-edge var(--dur) var(--ease-sweep) both;
+    }
+
+    /* The measuring head: a 2px accent line on the edge. */
+    html[data-stil-2301='a'].reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__band {
+      top: -6%;
+      bottom: -6%;
+      left: 0;
+      width: 2px;
+      background: var(--accent);
+      mask-image: none;
+      transform: none;
+      opacity: 0;
+    }
+
+    html[data-stil-2301='a'].reveal-armed [data-revealed]:not([data-reveal-done]) .reveal__band {
+      animation:
+        reveal-band var(--dur) var(--ease-sweep) both,
+        ae-heading-head var(--dur) var(--ease-sweep) both;
+    }
+
+    /* ---------- b: the cut ---------- */
+    html[data-stil-2301='b'].reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__window {
+      clip-path: inset(50% -0.3em);
+    }
+
+    html[data-stil-2301='b'].reveal-armed [data-revealed]:not([data-reveal-done]) .reveal__window {
+      animation: ae-heading-open calc(var(--dur) - var(--dur-fast)) var(--ease-sweep)
+        var(--dur-fast) both;
+    }
+
+    /* The band is the frame of the two lines: as large as the heading. */
+    html[data-stil-2301='b'].reveal-armed [data-reveal]:not([data-reveal-done]) .reveal__band {
+      inset: 0;
+      width: auto;
+      background: none;
+      mask-image: none;
+      transform: none;
+      clip-path: inset(0 100% 0 0);
+    }
+
+    html[data-stil-2301='b'].reveal-armed
+      [data-reveal]:not([data-reveal-done])
+      .reveal__band::before,
+    html[data-stil-2301='b'].reveal-armed
+      [data-reveal]:not([data-reveal-done])
+      .reveal__band::after {
+      content: '';
+      position: absolute;
+      inset: auto 0;
+      top: calc(50% - 1px);
+      height: 2px;
+      background: var(--ink);
+    }
+
+    /* The line is drawn from left to right, then stands until the end. */
+    html[data-stil-2301='b'].reveal-armed [data-revealed]:not([data-reveal-done]) .reveal__band {
+      animation:
+        reveal-band var(--dur) linear both,
+        ae-heading-lines var(--dur) linear both,
+        ae-heading-draw var(--dur-fast) linear both;
+    }
+
+    html[data-stil-2301='b'].reveal-armed
+      [data-revealed]:not([data-reveal-done])
+      .reveal__band::before {
+      animation: ae-heading-line-up calc(var(--dur) - var(--dur-fast)) var(--ease-sweep)
+        var(--dur-fast) both;
+    }
+
+    html[data-stil-2301='b'].reveal-armed
+      [data-revealed]:not([data-reveal-done])
+      .reveal__band::after {
+      animation: ae-heading-line-down calc(var(--dur) - var(--dur-fast)) var(--ease-sweep)
+        var(--dur-fast) both;
+    }
+
+    /* While the new page is still covered, the lines wait as well (transition.css). */
+    html[data-stil-2301].wipe-hold .reveal__band::before,
+    html[data-stil-2301].wipe-hold .reveal__band::after {
+      animation-play-state: paused !important;
+    }
+  }
+
+  @keyframes ae-heading-edge {
+    from {
+      clip-path: inset(-0.3em 100% -0.3em -0.3em);
+    }
+    to {
+      clip-path: inset(-0.3em 0 -0.3em -0.3em);
+    }
+  }
+
+  /* Travels with the edge and is gone in one step at the end. Sets transform
+     and opacity, so the keyframes of reveal-band have no effect. */
+  @keyframes ae-heading-head {
+    from {
+      left: 0;
+      transform: none;
+      opacity: 1;
+    }
+    99.9% {
+      opacity: 1;
+    }
+    to {
+      left: 100%;
+      transform: none;
+      opacity: 0;
+    }
+  }
+
+  @keyframes ae-heading-open {
+    from {
+      clip-path: inset(50% -0.3em);
+    }
+    to {
+      clip-path: inset(0 -0.3em);
+    }
+  }
+
+  @keyframes ae-heading-lines {
+    from,
+    99.9% {
+      transform: none;
+      opacity: 1;
+    }
+    to {
+      transform: none;
+      opacity: 0;
+    }
+  }
+
+  @keyframes ae-heading-draw {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes ae-heading-line-up {
+    from {
+      top: calc(50% - 1px);
+    }
+    to {
+      top: 0;
+    }
+  }
+
+  @keyframes ae-heading-line-down {
+    from {
+      top: calc(50% - 1px);
+    }
+    to {
+      top: calc(100% - 2px);
+    }
+  }
+</style>

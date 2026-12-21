@@ -23,6 +23,27 @@ export const STYLES_B: StyleProposal[] = [
     ],
   },
   {
+    number: 2301,
+    title: 'Die Überschrift als Schnitt',
+    summary:
+      'Überschriften erscheinen mit einer harten Kante oder öffnen sich an einer Schnittlinie, ohne Unschärfe und ohne blaues Raster.',
+    area: 'B',
+    tryPath: '/',
+    versions: [
+      {
+        id: 'a',
+        label: 'Kante: harte Kante von links nach rechts mit blauem 2-px-Messkopf, 0,7 s',
+        built: true,
+      },
+      {
+        id: 'b',
+        label:
+          'Schnitt: Tintenlinie auf halber Höhe, dann öffnet sich die Schrift nach oben und unten',
+        built: false,
+      },
+    ],
+  },
+  {
     number: 2302,
     title: 'Seitenwechsel: Blatt, Schnitt oder Klappe',
     summary:
