@@ -9,6 +9,7 @@
  *                   particles and bran flakes, per flour
  *   stampKernel     the kernel from outside (ventral side, with its crease)
  *   flourHeap       a small heap of flour, its outline rougher the coarser
+ *   smallBag        the same bag redrawn for a small size (flour page)
  */
 import type { PantryFlourId } from './flourMixes';
 
@@ -241,6 +242,8 @@ export interface StampKernel {
   /** Section hatching at 45°, clipped to the outline: all of it, or the lower half only. */
   hatchFull: string;
   hatchHalf: string;
+  /** The lower half of the outline, closed: the ink of the small bag of type 1050. */
+  lowerHalf: string;
 }
 
 export function stampKernel(grain: GrainKind): StampKernel {
@@ -308,6 +311,8 @@ export function stampKernel(grain: GrainKind): StampKernel {
     detail,
     hatchFull: hatch(-100),
     hatchHalf: hatch(0),
+    // Steps 0 to steps / 2 run from the right edge round the base to the left edge (y >= 0).
+    lowerHalf: toPath(outlinePoints.slice(0, steps / 2 + 1)),
   };
 }
 
@@ -375,5 +380,83 @@ export function flourHeap(
     outline: toPath(top),
     contour: toPath(top, false),
     marks,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* The bag redrawn small                                               */
+/* ------------------------------------------------------------------ */
+
+/** The bag of the finder in its own units (FlourBag.astro): 132 wide, standing on y = 194. */
+export const BAG_UNITS = { width: 132, height: 196, ground: 194 } as const;
+export const BAG_OUTLINE = 'M6 194V36L18 14V6H114V14L126 36V194Z';
+
+export interface SmallBag {
+  /** Size on screen; the drawing keeps the bag's units in its viewBox. */
+  width: number;
+  height: number;
+  seam: string;
+  stamp: {
+    cx: number;
+    cy: number;
+    r: number;
+    scale: number;
+    /** Ink in the kernel: none (light flour), its lower half (1050), all of it (wholegrain). */
+    ink: string;
+    outline: string;
+    crease: string;
+    detail: string;
+  };
+  heap: { outline: string; contour: string; dots: string; flakes: string };
+}
+
+/**
+ * The bag of the finder redrawn for a small size (flour page, variant 3
+ * "Sieb", Valentin 2026-12-21: "Variante 3 (Sieb) so nehmen.", "Tüte ohne
+ * Namensfeld passt."): the same gable bag, seam, stamp and heap, with fewer
+ * marks, so that nothing turns into a grey tone.
+ *   - no label field; the stamp moves down into its place;
+ *   - the seam keeps ticks at least 4px apart on screen;
+ *   - in the stamp ink replaces the hatch (a hatch would be a grey tone):
+ *     an empty kernel is the light flour, its lower half type 1050, all of
+ *     it wholegrain; the crease goes where the ink covers the kernel, the
+ *     brush hairs below 60px;
+ *   - the heap keeps its outline and flakes, its dots thinned to the size.
+ * Lines keep their px width (drawing.css), so the bag is sharp at any size.
+ */
+export function smallBag(flour: PantryFlourId, width: number): SmallBag {
+  const scale = width / BAG_UNITS.width;
+  const extraction = FLOUR_EXTRACTION[flour];
+  const kernel = stampKernel(FLOUR_GRAIN[flour]);
+
+  const ticks = Math.max(3, Math.floor((96 * scale) / 4) - 1);
+  let seam = 'M18 14H114';
+  for (let tick = 1; tick <= ticks; tick += 1)
+    seam += `M${round(18 + (96 * tick) / (ticks + 1))} 6V14`;
+
+  const heap = flourHeap(flour, 48, 131, BAG_UNITS.ground - 1, 27);
+  const dots = `${heap.marks.fine}${heap.marks.coarse}`.match(/M[\d.]+ [\d.]+h0/g) ?? [];
+  const keep = Math.max(1, Math.round(1 / (scale * scale) / 1.6));
+
+  return {
+    width,
+    height: Math.round(BAG_UNITS.height * scale),
+    seam,
+    stamp: {
+      cx: 66,
+      cy: 84,
+      r: scale < 0.3 ? 26 : 24,
+      scale: scale < 0.3 ? 1.5 : 1.25,
+      ink: extraction === 0 ? '' : extraction === 1 ? kernel.outline : kernel.lowerHalf,
+      outline: kernel.outline,
+      crease: extraction === 1 || scale < 0.3 ? '' : kernel.crease,
+      detail: scale >= 0.45 ? kernel.detail : '',
+    },
+    heap: {
+      outline: heap.outline,
+      contour: heap.contour,
+      dots: dots.filter((_, index) => index % keep === 0).join(''),
+      flakes: heap.marks.flakes,
+    },
   };
 }

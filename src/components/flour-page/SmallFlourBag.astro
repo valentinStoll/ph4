@@ -1,0 +1,87 @@
+---
+/**
+ * The bag of the flour finder, redrawn small (flour page, variant 3 "Sieb";
+ * Valentin, 2026-12-21: "Variante 3 (Sieb) so nehmen.", "Tüte ohne
+ * Namensfeld passt."). Two places:
+ *   - chapter 01: 56px wide before every flour, on a short shelf line
+ *     (FlourTable), in place of the 14 × 19px symbols of MS3;
+ *   - the head drawing (SieveDiagram): the three wheat bags on their shelf.
+ * The same bag as flour-finder/FlourBag.astro (gable, crimped seam, stamp
+ * with the kernel, heap in front), with fewer marks; no label field, the
+ * name stands beside or under it. Geometry: smallBag() in
+ * src/lib/flourBagGeometry.ts. The stamp says how much of the kernel is in
+ * the flour: empty, the lower half, all of it; the kernel keeps its build
+ * (wheat plump, spelt pointed in its husk, rye slim).
+ *
+ * Decoration: the flour's name always stands beside or under it, so it is
+ * hidden from screen readers. With `x` and `y` it is placed inside another
+ * drawing (a nested svg).
+ */
+import '../../styles/drawing.css';
+import type { PantryFlourId } from '../../lib/flourMixes';
+import { BAG_OUTLINE, BAG_UNITS, smallBag } from '../../lib/flourBagGeometry';
+
+interface Props {
+  flour: PantryFlourId;
+  /** Width on screen in px. */
+  width: number;
+  /** Position inside a drawing. */
+  x?: number;
+  y?: number;
+  class?: string;
+}
+
+const { flour, width, x, y, class: extraClass } = Astro.props;
+const bag = smallBag(flour, width);
+const { stamp, heap } = bag;
+---
+
+<svg
+  class:list={['drawing', 'small-bag', extraClass]}
+  width={bag.width}
+  height={bag.height}
+  x={x}
+  y={y}
+  viewBox={`0 0 ${BAG_UNITS.width} ${BAG_UNITS.height}`}
+  aria-hidden="true"
+  focusable="false"
+  data-small-bag={flour}
+>
+  <path class="small-bag__paper" d={BAG_OUTLINE}></path>
+  <path class="drawing__thin" d={bag.seam}></path>
+  <circle class="drawing__thin" cx={stamp.cx} cy={stamp.cy} r={stamp.r}></circle>
+  <g transform={`translate(${stamp.cx} ${stamp.cy}) scale(${stamp.scale})`}>
+    {stamp.ink && <path class="drawing__section" d={stamp.ink} />}
+    <path class="drawing__thin" d={stamp.outline}></path>
+    {stamp.crease && <path class="drawing__thin" d={stamp.crease} />}
+    {stamp.detail && <path class="drawing__thin" d={stamp.detail} />}
+  </g>
+  {/* The heap in front of the bag: paper over the bag's edge, then the flour. */}
+  <path class="small-bag__paper" d={heap.outline} stroke="none"></path>
+  <path class="drawing__thin" d={heap.contour}></path>
+  <path class="small-bag__dots" d={heap.dots}></path>
+  {heap.flakes && <path class="small-bag__ink" d={heap.flakes} />}
+</svg>
+
+<style>
+  .small-bag {
+    flex: none;
+  }
+
+  /* The bag is paper, also over a tinted row or the concrete of the head. */
+  .small-bag__paper {
+    fill: var(--sheet);
+  }
+
+  /* Flour particles: zero-length strokes with a round cap, 1px on screen. */
+  .small-bag__dots {
+    stroke-width: 1px;
+    stroke-linecap: round;
+  }
+
+  /* Bran flakes in the heap. */
+  .small-bag__ink {
+    fill: var(--ink);
+    stroke: none;
+  }
+</style>

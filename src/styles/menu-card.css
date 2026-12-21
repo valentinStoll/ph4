@@ -17,13 +17,15 @@
  * Flour page round 2 (2026-12-21): `.menu-columns` holds two stacks of cards
  * side by side from 1100px (src/lib/menuColumns.ts decides which cards go
  * left); narrower, the stacks lie one under the other with the cards' own
- * gap, so nothing changes there. `.menu-card__line--keep` keeps a short value
- * on the name's line on the phone too (the protein). `.menu-card__bag-slot`
- * is the place for a bag symbol before the name (the flours of chapter 01,
- * flour-page/FlourBagSymbol.astro); it takes no room while it is empty (the
- * blends of chapter 02 stay without a symbol). `.menu-card__spec` holds the
- * leader and the protein of a flour (FlourTable) as one unit; it only acts
- * on the phone, where it moves under a long name as a whole (2026-12-21).
+ * gap, so nothing changes there. `.menu-card__bag-slot` is the place for a
+ * drawing before a blend of chapter 02; it stays empty and takes no room.
+ * `.menu-card__spec` holds the leader and the protein of a flour
+ * (FlourTable) as one unit.
+ *
+ * Variant 3 "Sieb" (Valentin, 2026-12-21: "Variante 3 (Sieb) so nehmen."):
+ * a flour of chapter 01 is a `.menu-card__row--bag`: its bag of the finder,
+ * 56px, on a short shelf line in a column of its own (`.menu-card__bag`),
+ * the text beside it (`.menu-card__row-text`).
  */
 
 .menu-columns {
@@ -114,23 +116,41 @@
   font-weight: 400;
 }
 
-/* The bag symbol's place before the name; nothing while it is empty. The
- * symbol is 19px high; the negative margin keeps it from making the 13px
- * line taller. */
-.menu-card__bag-slot {
-  display: inline-flex;
-  flex: none;
-  gap: 3px;
-  align-self: center;
-  margin-block: -1px;
-}
-
+/* The place for a drawing before a blend (FlourOverview): nothing while it is empty. */
 .menu-card__bag-slot:empty {
   display: none;
 }
 
-/* Leader and value as one unit (FlourTable): no box of its own on wide
- * screens; on the phone it can move under a long name as a whole. */
+/* A flour with its bag: the bag left on a short shelf line, the text beside it. */
+.menu-card__row--bag {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 12px;
+}
+
+.menu-card__bag {
+  position: relative;
+  flex: none;
+  line-height: 0;
+}
+
+/* The shelf: 6px wider than the bag on each side. */
+.menu-card__bag::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  bottom: 0;
+  left: -6px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.menu-card__row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Leader and value as one unit (FlourTable): no box of its own. */
 .menu-card__spec {
   display: contents;
 }
@@ -206,64 +226,16 @@
     display: none;
   }
 
-  /* A short value (the protein) stays on the name's line, with its leader.
-   * The name keeps its width: where name, leader (16px at least) and
-   * protein do not fit on one line (a long name on a narrow phone), the
-   * leader and the protein move under the name together (.menu-card__spec),
-   * the dots from the left edge to the protein at the right. */
-  .menu-card__line--keep {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 8px;
+  /* A flour with its bag: tighter, the name on its line and the protein
+   * under it, without the dots (the general rule above). */
+  .menu-card__row--bag {
+    gap: 14px;
+    padding-right: 8px;
+    padding-left: 8px;
   }
 
-  .menu-card__line--keep .menu-card__name {
-    flex: none;
-    max-width: 100%;
-  }
-
-  .menu-card__line--keep .menu-card__spec {
-    display: flex;
-    flex: 1 0 auto;
-    align-items: baseline;
-    gap: 8px;
-  }
-
-  .menu-card__line--keep .menu-card__leader {
-    display: block;
-    min-width: 16px;
-  }
-
-  /* A long flour name and its protein fill the line already, so the bag
-   * symbol takes no room in it: it hangs left of the name in a column of
-   * its own. For that column the card's text moves 6px to the right (the
-   * line keeps its width: the same 6px less at the right). */
-  .menu-card:has(.menu-card__line--keep .menu-card__bag-slot:not(:empty)) .menu-card__title {
-    margin-left: 18px;
-  }
-
-  .menu-card__row:has(.menu-card__line--keep .menu-card__bag-slot:not(:empty)) {
-    padding-right: 6px;
-    padding-left: 18px;
-  }
-
-  .menu-card__line--keep {
-    position: relative;
-  }
-
-  /* Centred on the first line (the 13px name at line-height 1.35), also
-   * when the protein moved under the name. */
-  .menu-card__line--keep .menu-card__bag-slot {
-    position: absolute;
-    top: calc(13px * 1.35 / 2);
-    right: 100%;
-    margin: 0 5px 0 0;
-    transform: translateY(-50%);
-  }
-
-  .menu-card__line--keep .menu-card__value {
-    white-space: nowrap;
+  .menu-card__row--bag .menu-card__description {
+    margin-top: 4px;
   }
 
   /* Mono specs keep 13px. */
