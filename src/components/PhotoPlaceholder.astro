@@ -14,9 +14,6 @@
  * previews that float over text (recipe list, flour sheet, overlays) keep
  * their calm area.
  */
-import { AESTHETIK_ENABLED } from '../lib/aesthetik';
-import PhotoPendingFrame from '../aesthetik/2207-photo-pending/PhotoPendingFrame.astro';
-
 interface Props {
   class?: string;
 }
@@ -26,7 +23,6 @@ const { class: extraClass } = Astro.props;
 
 <span class:list={['photo-placeholder', extraClass]} role="presentation">
   <span class="photo-placeholder__label">foto folgt</span>
-  {AESTHETIK_ENABLED && <PhotoPendingFrame />}
 </span>
 
 <style>
@@ -48,22 +44,7 @@ const { class: extraClass } = Astro.props;
     color: var(--ink);
   }
 
-  /*
-   * An empty detail photo loses its own frame and paper, so the dashed frame
-   * is the only edge. `figure` outweighs the frame rule of DetailPhoto, which
-   * has the same classes.
-   */
-  :global(figure.detail-photo:has(> .photo-placeholder)) {
-    border-color: transparent;
-    background: transparent;
-  }
-
-  /* Its caption bar keeps a frame and ground of its own, a little apart. */
-  :global(.detail-photo:has(> .photo-placeholder) .detail-photo__caption) {
-    margin-top: 8px;
-    border: var(--rule) solid var(--ink);
-    background: var(--paper);
-  }
+  /* The empty detail photo drops its own frame and paper (DetailPhoto). */
 
   .photo-placeholder__label {
     position: absolute;

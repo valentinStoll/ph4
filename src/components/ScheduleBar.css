@@ -30,18 +30,24 @@
 /* ---------- Fills (SPEC §1, §6) ---------- */
 .schedule__fill--starter {
   /* Light diagonal hatch (SPEC §6), drawn as in the mockups. */
-  background: repeating-linear-gradient(135deg, rgba(17, 17, 17, 0.55) 0 1px, #fff 1px 7px);
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ink) 55%, transparent) 0 1px,
+    #fff 1px 7px
+  );
 }
 
 /*
  * Dough: the dot raster "Teig" of the drawings (DrawingPatterns.astro): 1.5px
  * ink dots on a 6px grid, offset rows. A dot raster means dough on the whole
- * site (style round 2026-12-20, proposal 8). Drawn as an SVG tile, so it is
- * the same raster and stays sharp.
+ * site (style round 2026-12-20, proposal 8). Drawn like the fridge dots
+ * below, from the ink token. The white ground has no token (SPEC §6: white).
  */
 .schedule__fill--dough {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Ccircle cx='1.5' cy='1.5' r='.75' fill='%23111'/%3E%3Ccircle cx='4.5' cy='4.5' r='.75' fill='%23111'/%3E%3C/svg%3E")
-    0 0 / 6px 6px #fff;
+  background:
+    radial-gradient(circle at 1.5px 1.5px, var(--ink) 0.7px, transparent 0.95px) 0 0 / 6px 6px,
+    radial-gradient(circle at 4.5px 4.5px, var(--ink) 0.7px, transparent 0.95px) 0 0 / 6px 6px,
+    #fff;
 }
 
 /* Cooling: plain paper-white fill, so it differs from dough in bar and legend (B-043). */

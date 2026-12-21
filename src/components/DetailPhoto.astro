@@ -107,6 +107,22 @@ const height = Math.round((width * ratioHeight) / ratioWidth);
     border: 0;
   }
 
+  /*
+   * Without a photo the dashed frame of the placeholder is the only edge
+   * (aesthetics 2207a): the figure loses its own frame and paper, and its
+   * caption bar keeps a frame and ground of its own, a little apart.
+   */
+  .detail-photo:has(> :global(.photo-placeholder)) {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .detail-photo:has(> :global(.photo-placeholder)) .detail-photo__caption {
+    margin-top: 8px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
   .detail-photo__pending {
     position: absolute;
     top: 10px;
@@ -120,18 +136,7 @@ const height = Math.round((width * ratioHeight) / ratioWidth);
     border-top: var(--rule) solid var(--ink);
   }
 
-  .detail-photo__label {
-    padding: 8px 12px;
-    border-right: var(--rule) solid var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: var(--fs-display-xs);
-    line-height: 1;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
+  /* The label "detail" is the shared small label (src/styles/type.css, 2407a). */
 
   .detail-photo__text {
     align-self: center;

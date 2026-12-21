@@ -21,18 +21,10 @@ const { label = 'entwurf', class: extraClass } = Astro.props;
 </script>
 
 <style>
+  /* Frame, type and padding: the shared small label (src/styles/type.css, 2407a). */
   .draft-tag {
     display: inline-block;
-    padding: 2px 6px;
-    border: var(--rule-thin) dashed var(--ink);
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 400;
-    line-height: 1.4;
-    letter-spacing: 0;
-    text-transform: lowercase;
     margin-left: 8px;
     vertical-align: middle;
-    white-space: nowrap;
   }
 </style>

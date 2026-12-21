@@ -123,9 +123,11 @@
   font-size: var(--fs-display-m);
   line-height: 1;
   text-decoration: none;
+  /* Hover and focus in two positions (aesthetics 2309b): the colour switches
+     in one step, the 8px indent jumps in two. */
   transition:
     color var(--dur-fast) var(--ease),
-    padding-left var(--dur-half) var(--ease);
+    padding-left var(--dur-snap) var(--ease-snap);
 }
 
 /* The sheet code in a fixed column before the name (aesthetics 2406a). */
