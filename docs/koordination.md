@@ -21,6 +21,8 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| UE Echtheit übernehmen (Opus) | E1, E2, E3b, E5a, E6a, E7a, E9a, E9d, E10 on the real site | drawings, ObjectTag look, concrete, margin notes, parts list, SPEC, baselines after I1 |
+| BP Bäcker (Fable) | review doc | docs/baecker-pruefung.md |
 | I1 Integration (Opus) | date mask, baselines, full gates | tests/regression.spec.ts and snapshots, tests/aesthetik-normal-build.json |
 
 ## Anfragen

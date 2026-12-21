@@ -1633,3 +1633,5 @@ Night queue (2–3 agents; editing tasks one after another; Fable first for go-l
 - [ ] TS Technik + Safari (Opus) = night 7, 8.
 - [ ] TX Text-Dokument (Opus collects, Fable proposals) = night 4, last.
 - [ ] I2 final integration with the full suite.
+- Agent cap (Valentin, 2026-12-22): up to 4 from 02:00 to 04:00, otherwise 2–3.
+- Running: I1 (integration), UE (Opus), BP (Fable).
