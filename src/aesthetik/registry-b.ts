@@ -107,7 +107,7 @@ export const STYLES_B: StyleProposal[] = [
         id: 'b',
         label:
           'Umschalter springen: das gewählte Feld wechselt ohne Blende, die Mengen rasten Zeile für Zeile',
-        built: false,
+        built: true,
       },
     ],
   },
