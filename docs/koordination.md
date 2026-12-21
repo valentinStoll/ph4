@@ -26,7 +26,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | U3 Zeitplan und Zeichnungen (Opus) | 2211b, 2212a, 2207a | ScheduleBar*, ScheduleChip, schedule.ts, StepDrawings, DrawingPatterns, WorkPlan box drawings, PhotoPlaceholder |
 | U4 Anhänger, Fotos, Menü (Opus) | 2307b, 2311b, 2406a | ObjectTag*, recipe photo components, MorphNav |
 | U5 Laib (Fable) | 2202a plus a new realistic animation | OvenSpringLoaf, loaf area of home |
-| 34 Synthese-Skizzen (Opus) | new direction sketches from Valentin's feedback on the nine directions, doc only | docs/aesthetik/34-synthese.md, .shots/aesthetik/34/ |
 
 ## Anfragen
 
