@@ -1467,3 +1467,21 @@ Valentin (verbatim, 2026-12-21):
 - Valentin (verbatim, 2026-12-21 20:1x): "Modell: Struktur, Kürzen und Texte mit Opus, sofort. Nur die neuen Zeichnungen (Korn-Querschnitt, Tüten-Symbole) mit Fable, nachdem Fable wieder geht. / Ab jetzt Fable nur noch gezielt für die wichtigsten Gestaltungsaufgaben: neue Zeichnungen, Animationen und Gestaltungsentwürfe. Alles andere, auch Einbau, Struktur und Texte, mit Opus. Reihenfolge für Fable: 1. Laib mit Animation, 2. Echtheits-Testseite, 3. Synthese-Skizzen, 4. Zeichnungen der Mehl-Seite. Echtheits-Testseite und Synthese-Skizzen erst nach meinem Go." (Model rule added to CLAUDE.md.)
 - [x] MS2 Mehl-Seite Runde 2 (Opus): 14a0691, dbf82ba, c985727. Option A (two columns from 1100 px, no hidden text): 01 1461→1062 px, 02 1320→903 px at 1512; on phones 02 unchanged. Drawing slots reserved (grain-section in the head, flour-bag x10 in 01, mix-bag x12 in 02). Questions: lower-case "welches mehl für welches brot"; fold 02 on phones (option C)?; tighter finder?
 - [ ] MS3 Mehl-Seite drawings: grain cross-section, bag symbols (Fable). Valentin: "die mehl seite kommt noch vor der synthese skizzen"; synthesis now runs on Opus, so the Fable queue is: 1. loaf, 2. authenticity test page (after go), 3. flour page drawings.
+
+## Valentin's answers and new points after the takeover (2026-12-21, verbatim)
+
+> 1. Ofen: bleibt hell, braucht aber ein anderes Muster. Vertikale Linien passen hier nicht.
+> 2. Glas: keine Legende. Die Blasen passen.
+> 3. Anhänger: darf beim Schwingen kurz drüberhängen (hatte ich schon gesagt).
+> 4. Notiz "welches mehl für welches brot": klein, aber noch weiter nach oben. Darf fast schon den Text der Variantenbeschreibungen berühren.
+>    Kapitel 02 am Handy: nicht einklappen, passt so.
+> 5. Laufweite im Schriftfeld: Welches Schriftfeld meinst du? Zeig es mir mit einem Screenshot. Tendenziell ist Umbrechen nicht so gut.
+> 6. Synthese-Skizzen: schauen wir uns später an.
+>
+> Zwei neue Punkte:
+> - Anhänger am Handy überarbeiten: viel, viel kleiner machen. Er soll oben hängen, entweder neben oder über dem Titel, oder drunter, auch leicht über der rechten oberen Ecke des Fotos. Immer je nachdem, wo gerade genug Platz für den kleinen Anhänger ist.
+> - Starter, oben rechts: die Grafik mit der Aufgeh-Kurve (×2, 3–6 h) entfernen. Dort soll mit Fable etwas Passendes gefunden werden, gerne vorab Vorschläge.
+
+- Q5: the "Schriftfeld" is the fields of the hang tag (ObjectTag card). Screenshots .shots/schriftfeld/ (today vs with tracking: the loaf drawing wraps to its own row, the card grows ~30 px). Tracking stays off there unless Valentin says otherwise.
+- [ ] N1 (Opus, after U6): oven pattern (light, not vertical lines; show 2–3 options, build the best), remove the jar legend, move the flour note up close to the variant description, phone tag much smaller at the top where space allows, remove StarterRiseCurve at the starter head (leave the space clean for Fable).
+- Fable queue: 1. loaf, 2. authenticity test page (after go), 3. flour page drawings, 4. starter head graphic (proposals first).
