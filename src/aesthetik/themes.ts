@@ -15,6 +15,12 @@ export const THEMES: ColourTheme[] = [
       'Dieselben Stoffe, weiter auseinander: dunklere Wand, helleres Blatt, tieferes Schwarz. Das Blatt liegt sichtbar auf der Wand.',
     built: true,
   },
-  { id: 2, title: 'Thema 2', summary: 'Palette folgt.', built: false },
+  {
+    id: 2,
+    title: 'Rauch',
+    summary:
+      'Ton in Ton aus warmem Greige und Rauchschwarz: Die Wand wirkt wie Putz, Blau bleibt die einzige Farbe.',
+    built: true,
+  },
   { id: 3, title: 'Thema 3', summary: 'Palette folgt.', built: false },
 ];
