@@ -22,4 +22,29 @@ export const STYLES_B: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2302,
+    title: 'Seitenwechsel: Blatt, Schnitt oder Klappe',
+    summary:
+      'Beim Seitenwechsel wird der Bildschirm nicht mehr blau: Ein Blatt fährt durch, die neue Seite öffnet sich an einer Linie, oder es gibt einen harten Wechsel mit Kennung.',
+    area: 'B',
+    tryPath: '/',
+    versions: [
+      {
+        id: 'a',
+        label: 'Blatt: Papier mit Tintenkanten fährt durch, 0,7 s, kein Blau',
+        built: true,
+      },
+      {
+        id: 'b',
+        label: 'Schnitt: Tintenlinie auf Klickhöhe, die neue Seite öffnet sich nach oben und unten',
+        built: false,
+      },
+      {
+        id: 'c',
+        label: 'Klappe: harter Wechsel, 0,2 s Beton mit Kennung und Name der Zielseite',
+        built: false,
+      },
+    ],
+  },
 ];

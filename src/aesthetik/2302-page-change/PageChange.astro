@@ -1,0 +1,468 @@
+---
+/**
+ * Proposal 23-2, page change without the blue screen (`?stil=2302a|b|c`,
+ * builder 27). Takes the navigation over from src/lib/pageWipe.ts from
+ * outside: its listener runs in the capture phase and keeps the event from
+ * the blue wipe, only while the attribute is set.
+ * a: a sheet of paper with ink edges travels through (0.35 s + 0.35 s).
+ * b: an ink line at the height of the click, then the new page opens from it
+ *    upwards and downwards (View Transitions; without them version a runs).
+ * c: hard change; for 0.2 s only concrete with one mono line (code and name
+ *    of the target page, from the data) above a 2px rule.
+ * "Die Zeile geht auf" (src/lib/rowOpens.ts) keeps its own way in all three.
+ * Reduced motion: the change is instant, as today.
+ * Carrier: <meta> (labels of the pages for c), <style>, <script>.
+ */
+import { SITE_NAME } from '../../config';
+import { getStarter, getVisibleRecipes } from '../../lib/recipes';
+import { withBase } from '../../lib/url';
+
+const starter = (await getStarter()).data;
+const recipes = await getVisibleRecipes();
+// Code and name as they stand in the data; no new word.
+const pageLabels: Record<string, string> = {
+  [withBase('/')]: SITE_NAME,
+  [withBase('/starter/')]: `${starter.code} · ${starter.title.toLowerCase()}`,
+  ...Object.fromEntries(
+    recipes.map(({ id, data }) => [
+      withBase(`/rezepte/${id}/`),
+      `${data.code} · ${data.title.toLowerCase()}`,
+    ]),
+  ),
+};
+---
+
+<meta name="ph4-aesthetik-pages" content={JSON.stringify(pageLabels)} />
+
+<style is:global>
+  /* The parts live as children of <html>, created by the script on the first
+     change with the switch on; without the switch they do not exist. */
+
+  /* ---------- a: the sheet ---------- */
+  .ae-page-sheet {
+    position: fixed;
+    inset: 0 -2px;
+    z-index: 1000;
+    visibility: hidden;
+    pointer-events: none;
+    background: var(--paper);
+    border-inline: 2px solid var(--blatt-ink, var(--ink));
+  }
+
+  /* ---------- b: the cut ---------- */
+  .ae-page-cut {
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: 2px;
+    pointer-events: none;
+    background: var(--ink);
+  }
+
+  .ae-page-cut--upper {
+    view-transition-name: ae-cut-upper;
+  }
+
+  .ae-page-cut--lower {
+    view-transition-name: ae-cut-lower;
+  }
+
+  /* The old page stands still below, the new one opens from the line. */
+  html[data-stil-2302='b'][data-ae-cut='open']::view-transition-new(root) {
+    animation: ae-cut-open 0.5s var(--ease-sweep) both;
+  }
+
+  /* Way back: the old page closes onto the line, the new one stands below. */
+  html[data-stil-2302='b'][data-ae-cut='close']::view-transition-old(root) {
+    z-index: 1;
+    animation: ae-cut-open 0.5s var(--ease-sweep) both reverse;
+  }
+
+  html[data-stil-2302='b'][data-ae-cut]::view-transition-group(ae-cut-upper),
+  html[data-stil-2302='b'][data-ae-cut]::view-transition-group(ae-cut-lower) {
+    z-index: 2;
+  }
+
+  html[data-stil-2302='b'][data-ae-cut='open']::view-transition-group(ae-cut-upper) {
+    animation: ae-cut-upper 0.5s var(--ease-sweep) both;
+  }
+
+  html[data-stil-2302='b'][data-ae-cut='open']::view-transition-group(ae-cut-lower) {
+    animation: ae-cut-lower 0.5s var(--ease-sweep) both;
+  }
+
+  html[data-stil-2302='b'][data-ae-cut='close']::view-transition-group(ae-cut-upper) {
+    animation: ae-cut-upper 0.5s var(--ease-sweep) both reverse;
+  }
+
+  html[data-stil-2302='b'][data-ae-cut='close']::view-transition-group(ae-cut-lower) {
+    animation: ae-cut-lower 0.5s var(--ease-sweep) both reverse;
+  }
+
+  /* One picture of each line is enough; no cross-fade. */
+  html[data-stil-2302='b'][data-ae-cut]::view-transition-old(ae-cut-upper),
+  html[data-stil-2302='b'][data-ae-cut]::view-transition-old(ae-cut-lower) {
+    display: none;
+  }
+
+  html[data-stil-2302='b'][data-ae-cut]::view-transition-new(ae-cut-upper),
+  html[data-stil-2302='b'][data-ae-cut]::view-transition-new(ae-cut-lower) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  @keyframes ae-cut-open {
+    from {
+      clip-path: inset(var(--ae-cut-y) 0 calc(100% - var(--ae-cut-y)) 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  /* `translate` and not `transform`: the group keeps the place the browser gave it. */
+  @keyframes ae-cut-upper {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 calc(-1 * var(--ae-cut-y) - 2px);
+    }
+  }
+
+  @keyframes ae-cut-lower {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 calc(100vh - var(--ae-cut-y) + 2px);
+    }
+  }
+
+  /* ---------- c: the flap ---------- */
+  .ae-page-flap {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    place-content: center;
+    justify-items: center;
+    pointer-events: none;
+    /* Bare concrete: the wall of the page itself, tint of a theme included. */
+    background: inherit;
+    background-blend-mode: inherit;
+    color: var(--ink);
+  }
+
+  .ae-page-flap[data-shown] {
+    display: grid;
+  }
+
+  .ae-page-flap__label {
+    min-height: 1.6em;
+    padding: 0 2px 8px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+
+  .ae-page-flap__rule {
+    width: min(320px, 60vw);
+    height: 2px;
+    background: var(--ink);
+  }
+</style>
+
+<script>
+  import type { TransitionBeforePreparationEvent } from 'astro:transitions/client';
+  // Loaded first on purpose: its capture listener is registered before the one
+  // below, so the way from the recipe list to a recipe stays with rowOpens.
+  import '../../lib/rowOpens';
+  import { REDUCED_MOTION_QUERY } from '../../lib/pageInit';
+  import { getTransitionVariant } from '../../lib/pageWipe';
+
+  const COVER_MS = 350;
+  const LINE_MS = 200;
+  const FLAP_MS = 200;
+  const READY_TIMEOUT_MS = 800;
+  const FAILSAFE_MS = 6000;
+  /** Same class as the blue wipe: the reveals of the new page wait (transition.css). */
+  const HOLD_CLASS = 'wipe-hold';
+  const FALLBACK_EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
+
+  type Mode = 'sheet' | 'cut-open' | 'cut-close' | 'flap';
+
+  const root = document.documentElement;
+  const state: {
+    mode?: Mode;
+    run: number;
+    backward: boolean;
+    failsafe?: number;
+    sheet?: HTMLElement;
+    flap?: HTMLElement;
+    lines: HTMLElement[];
+    /** Height of the cut in px from the top of the window. */
+    cutY: number;
+    cutX: number;
+  } = { run: 0, backward: false, lines: [], cutY: 0, cutX: 0 };
+
+  /** Where the pointer clicked last (a click from the keyboard has detail 0). */
+  let lastPointer: { x: number; y: number; at: number } | undefined;
+  /** Height of the last cut, for the way back. */
+  let lastCutY: number | undefined;
+
+  const version = () => root.getAttribute('data-stil-2302');
+  const reducedMotion = () => window.matchMedia(REDUCED_MOTION_QUERY).matches;
+  const easing = () =>
+    getComputedStyle(root).getPropertyValue('--ease-sweep').trim() || FALLBACK_EASE;
+  const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+  const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+  const finished = (animations: Animation[]) =>
+    Promise.all(animations.map((animation) => animation.finished.catch(() => undefined)));
+
+  /** The swapped-in page is painted with its fonts and first-viewport images (as pageWipe.ts). */
+  async function pageReady() {
+    const images = Array.from(document.images).filter((image) => {
+      const box = image.getBoundingClientRect();
+      return box.bottom > 0 && box.top < window.innerHeight && !image.complete;
+    });
+    const settled = Promise.allSettled([
+      document.fonts.ready,
+      ...images.map((image) => image.decode()),
+    ]);
+    await nextFrame();
+    await Promise.race([settled, wait(READY_TIMEOUT_MS)]);
+    await nextFrame();
+  }
+
+  /** Ends once the animations of the view transition are over (as rowOpens.ts). */
+  async function viewTransitionOver() {
+    await nextFrame();
+    await nextFrame();
+    const running = document
+      .getAnimations()
+      .filter((animation) =>
+        (animation.effect as KeyframeEffect | null)?.pseudoElement?.startsWith('::view-transition'),
+      );
+    await Promise.race([finished(running), wait(1200)]);
+  }
+
+  function part(className: string): HTMLElement {
+    const element = document.createElement('div');
+    element.className = className;
+    element.setAttribute('aria-hidden', 'true');
+    root.append(element);
+    return element;
+  }
+
+  /** Takes everything away: after a change, before the next one, or as failsafe. */
+  function reset() {
+    window.clearTimeout(state.failsafe);
+    state.run++;
+    state.mode = undefined;
+    root.classList.remove(HOLD_CLASS);
+    root.removeAttribute('data-ae-cut');
+    root.style.removeProperty('--ae-cut-y');
+    state.lines.splice(0).forEach((line) => line.remove());
+    if (state.sheet) {
+      state.sheet.getAnimations().forEach((animation) => animation.cancel());
+      state.sheet.style.visibility = 'hidden';
+    }
+    state.flap?.removeAttribute('data-shown');
+  }
+
+  /* ---------- a: the sheet ---------- */
+
+  const offscreen = (side: -1 | 1) => `translateX(calc(${side * 100}% + ${side * 4}px))`;
+
+  function coverWithSheet(event: TransitionBeforePreparationEvent) {
+    state.mode = 'sheet';
+    state.backward = event.direction === 'back';
+    state.sheet = state.sheet?.isConnected ? state.sheet : part('ae-page-sheet');
+    const sheet = state.sheet;
+    sheet.style.visibility = 'visible';
+    const cover = sheet.animate(
+      [{ transform: offscreen(state.backward ? 1 : -1) }, { transform: 'translateX(0)' }],
+      { duration: COVER_MS, easing: easing(), fill: 'forwards' },
+    );
+    return finished([cover]);
+  }
+
+  async function uncoverSheet(run: number) {
+    await pageReady();
+    if (run !== state.run || !state.sheet) return;
+    root.classList.remove(HOLD_CLASS);
+    const leave = state.sheet.animate(
+      [{ transform: 'translateX(0)' }, { transform: offscreen(state.backward ? -1 : 1) }],
+      { duration: COVER_MS, easing: easing(), fill: 'forwards' },
+    );
+    await finished([leave]);
+    if (run === state.run) reset();
+  }
+
+  /* ---------- b: the cut ---------- */
+
+  function cutLines(y: number): HTMLElement[] {
+    return ['upper', 'lower'].map((side) => {
+      const line = part(`ae-page-cut ae-page-cut--${side}`);
+      line.style.top = `${y - 1}px`;
+      return line;
+    });
+  }
+
+  function drawCut(event: TransitionBeforePreparationEvent) {
+    state.mode = 'cut-open';
+    const source = event.sourceElement;
+    const box = source instanceof Element ? source.getBoundingClientRect() : undefined;
+    // The pointer if it clicked just now, else the focused link (keyboard).
+    const pointer = lastPointer && performance.now() - lastPointer.at < 1000 ? lastPointer : null;
+    const x = pointer?.x ?? (box ? box.left + box.width / 2 : window.innerWidth / 2);
+    const y = pointer?.y ?? (box ? box.top + box.height / 2 : window.innerHeight / 2);
+    state.cutX = x;
+    state.cutY = Math.min(window.innerHeight - 2, Math.max(2, Math.round(y)));
+    lastCutY = state.cutY;
+    state.lines = cutLines(state.cutY);
+    // From the place of the click to both sides.
+    const draws = state.lines.map((line) => {
+      line.style.transformOrigin = `${x}px 50%`;
+      return line.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
+        duration: LINE_MS,
+        easing: 'linear',
+        fill: 'forwards',
+      });
+    });
+    return finished(draws);
+  }
+
+  function closeCut() {
+    state.mode = 'cut-close';
+    state.cutY = lastCutY ?? Math.round(window.innerHeight / 2);
+    state.cutX = window.innerWidth / 2;
+  }
+
+  async function endCut(run: number) {
+    await viewTransitionOver();
+    if (run !== state.run) return;
+    root.classList.remove(HOLD_CLASS);
+    if (state.mode === 'cut-close') {
+      // The page has closed onto the line; the line draws back.
+      const retreat = state.lines.map((line) => {
+        line.style.transformOrigin = `${state.cutX}px 50%`;
+        return line.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], {
+          duration: LINE_MS,
+          easing: 'linear',
+          fill: 'forwards',
+        });
+      });
+      await finished(retreat);
+    }
+    if (run === state.run) reset();
+  }
+
+  /* ---------- c: the flap ---------- */
+
+  function pageLabel(pathname: string): string {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="ph4-aesthetik-pages"]');
+    try {
+      const labels = JSON.parse(meta?.content ?? '{}') as Record<string, string>;
+      return labels[pathname] ?? '';
+    } catch {
+      return '';
+    }
+  }
+
+  function showFlap(event: TransitionBeforePreparationEvent) {
+    state.mode = 'flap';
+    if (!state.flap?.isConnected) {
+      state.flap = part('ae-page-flap');
+      const label = document.createElement('span');
+      label.className = 'ae-page-flap__label';
+      const rule = document.createElement('span');
+      rule.className = 'ae-page-flap__rule';
+      state.flap.append(label, rule);
+    }
+    // Pages without a code show only their name; unknown pages only the rule.
+    state.flap.querySelector('.ae-page-flap__label')!.textContent = pageLabel(event.to.pathname);
+    state.flap.setAttribute('data-shown', '');
+    return wait(FLAP_MS);
+  }
+
+  async function liftFlap(run: number) {
+    await pageReady();
+    if (run === state.run) reset();
+  }
+
+  /* ---------- wiring ---------- */
+
+  document.addEventListener(
+    'click',
+    (event) => {
+      lastPointer =
+        event.detail > 0
+          ? { x: event.clientX, y: event.clientY, at: performance.now() }
+          : undefined;
+    },
+    true,
+  );
+
+  document.addEventListener(
+    'astro:before-preparation',
+    (event) => {
+      const chosen = version();
+      // Off, reduced motion or a test variant of task 5.3b: the page's own way.
+      if (!chosen || reducedMotion() || getTransitionVariant()) return;
+      // The blue wipe does not see this navigation.
+      event.stopImmediatePropagation();
+      reset();
+      const run = state.run;
+      state.failsafe = window.setTimeout(reset, FAILSAFE_MS);
+      const canCut = 'startViewTransition' in document;
+      let before: Promise<unknown>;
+      if (chosen === 'c') {
+        before = showFlap(event);
+      } else if (chosen === 'b' && canCut) {
+        if (event.direction === 'back') {
+          closeCut();
+          before = Promise.resolve();
+        } else {
+          before = drawCut(event);
+        }
+      } else {
+        before = coverWithSheet(event);
+      }
+      const load = event.loader;
+      event.loader = async () => {
+        try {
+          await Promise.all([load(), before]);
+        } catch (error) {
+          // A failed navigation must not leave a part over the page.
+          if (run === state.run) reset();
+          throw error;
+        }
+      };
+    },
+    true,
+  );
+
+  // The swap replaces the attributes of <html>: set them again before the new
+  // page is painted. Its reveals wait until the page is free.
+  document.addEventListener('astro:after-swap', () => {
+    if (!state.mode) return;
+    root.classList.add(HOLD_CLASS);
+    if (state.mode === 'cut-open' || state.mode === 'cut-close') {
+      root.style.setProperty('--ae-cut-y', `${state.cutY}px`);
+      root.setAttribute('data-ae-cut', state.mode === 'cut-open' ? 'open' : 'close');
+      // Way back: the lines stand where the old page closes onto.
+      if (state.mode === 'cut-close') state.lines = cutLines(state.cutY);
+    }
+  });
+
+  document.addEventListener('astro:page-load', () => {
+    const run = state.run;
+    if (state.mode === 'sheet') void uncoverSheet(run);
+    else if (state.mode === 'flap') void liftFlap(run);
+    else if (state.mode) void endCut(run);
+  });
+</script>
