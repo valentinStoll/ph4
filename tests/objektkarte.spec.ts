@@ -55,7 +55,8 @@ function collectErrors(page: Page): string[] {
 const layTagsFlat = (page: Page) =>
   page.addStyleTag({
     content:
-      '.object-tag__card, .object-tag__pendulum { rotate: none !important; animation: none !important; transition: none !important; }',
+      // The print's own turn of 0.35° against the cut (E3b) goes too: the grid is measured.
+      '.object-tag__card, .object-tag__pendulum, .object-tag__outline { rotate: none !important; animation: none !important; transition: none !important; }',
   });
 
 /** The visible cells of the shown card and its face, rounded to half pixels. */
@@ -467,7 +468,8 @@ test.describe('/test/objektkarte/: the card as a hang tag', () => {
       await expect(section.locator('.object-tag')).toHaveCount(1);
       await expect(section.locator('.object-tag--hanging')).toHaveCount(1);
       await expect(section.locator('.object-tag .title-block').first()).toContainText(code);
-      await expect(section.locator('.object-tag__string')).toHaveCount(2);
+      // One string (E3b: loop, two twisted strands, knot) and the nail.
+      await expect(section.locator('.object-tag__string')).toHaveCount(1);
       await expect(section.locator('.object-tag__nail')).toHaveCount(1);
     }
     await expect(
@@ -532,16 +534,28 @@ test.describe('/test/objektkarte/: the card as a hang tag', () => {
         const box = found.getBoundingClientRect();
         return { x: box.left + box.width / 2, y: box.top + box.height / 2, box };
       };
-      const eyelet = centre(element.querySelector('.object-tag__eyelet')!);
+      // The hole (E3b: no ring round it, only the punched hole of the mask).
+      const holeX = parseFloat(getComputedStyle(card).getPropertyValue('--tag-hole-x'));
+      const holeY = parseFloat(getComputedStyle(card).getPropertyValue('--tag-hole-y'));
+      const holeR = parseFloat(getComputedStyle(card).getPropertyValue('--tag-hole-r'));
       const bread = element.querySelector('.title-block__drawing svg')!.getBoundingClientRect();
       const cardBox = card.getBoundingClientRect();
+      const rotate = getComputedStyle(card).rotate;
+      card.style.rotate = 'none';
+      const flat = card.getBoundingClientRect();
+      const eyelet = {
+        x: flat.left + holeX,
+        y: flat.top + holeY,
+        box: { bottom: flat.top + holeY + holeR },
+      };
+      card.style.rotate = '';
       return {
-        rotate: getComputedStyle(card).rotate,
+        rotate,
         mask:
           getComputedStyle(card).getPropertyValue('mask-image') ||
           getComputedStyle(card).getPropertyValue('-webkit-mask-image'),
-        fromLeft: eyelet.x - cardBox.left,
-        fromTop: eyelet.y - cardBox.top,
+        fromLeft: eyelet.x - flat.left,
+        fromTop: eyelet.y - flat.top,
         cardWidth: cardBox.width,
         layoutWidth: card.offsetWidth,
         clearOfBread: eyelet.box.bottom <= bread.top,
@@ -568,13 +582,10 @@ test.describe('/test/objektkarte/: the card as a hang tag', () => {
       element.removeAttribute('data-tag-swing');
       const pendulum = element.querySelector<HTMLElement>('.object-tag__pendulum')!;
       const card = element.querySelector<HTMLElement>('.object-tag__card')!;
-      const eyelet = element.querySelector('.object-tag__eyelet')!;
-      // The pivot of the card in its own box, against the eyelet's centre (untransformed layout).
+      // The pivot of the card in its own box, against the centre of the hole (the mask's circle).
       const [originX, originY] = getComputedStyle(card).transformOrigin.split(' ').map(parseFloat);
-      const strip = eyelet.parentElement as HTMLElement;
-      const ring = eyelet as HTMLElement;
-      const eyeletX = strip.offsetLeft + ring.offsetLeft + ring.offsetWidth / 2;
-      const eyeletY = strip.offsetTop + ring.offsetTop + ring.offsetHeight / 2;
+      const eyeletX = parseFloat(getComputedStyle(card).getPropertyValue('--tag-hole-x'));
+      const eyeletY = parseFloat(getComputedStyle(card).getPropertyValue('--tag-hole-y'));
       // The pivot of the string: the nail.
       const nail = element.querySelector<HTMLElement>('.object-tag__nail')!;
       const [swingX, swingY] = getComputedStyle(pendulum)

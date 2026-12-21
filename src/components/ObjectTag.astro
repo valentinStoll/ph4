@@ -7,17 +7,29 @@
  * heading (PageHero, slot `tag`) on the recipe pages and the starter page.
  *
  * The tag is the card (default slot: a TitleBlock, given the class
- * `object-tag__block`) under a strip that holds the eyelet, with cut top
- * corners. The hole is a real hole (mask): the page shows through. The tag
- * hangs from the hole top left, so its right side drops: it rests 3° off the
- * horizontal, turned about the hole.
+ * `object-tag__block`) under a strip, with cut top corners. The hole is a
+ * real hole (mask): the page shows through. The tag hangs from the hole top
+ * left, so its right side drops: it rests 3° off the horizontal, turned
+ * about the hole.
+ *
+ * Printed paper (authenticity E3b, docs/aesthetik/31-echtheit.md proposal 3;
+ * Valentin 2026-12-22: "E3b: ja", the ring round the hole left out: "Geht das
+ * auch ohne?"):
+ * - the cut: two bevels that are not twins, edges that are not ruled, the
+ *   lower right corner worn round where the tag is gripped, with a crease;
+ * - the print sits inside the cut by a different margin on every side and is
+ *   turned 0.35° against it; its grid is printed (ink, faint) and does not
+ *   start at the edge;
+ * - the string has a thickness (src/lib/tagString.ts): a loop round the
+ *   nail, two twisted strands, a knot with two ends, one strand into the hole;
+ * - a small hard shadow on the wall (2px right, 3px down, no blur), the one
+ *   shadow besides the logo's emboss.
  *
  * Smaller card: the cells of the TitleBlock keep their grid, with the small
  * steps of the type scale (label 9px, value 11px, object name 20px) and a
  * lower row; no text is left out. Width: `--object-tag-width`.
  *
- * `hanging` adds the nail, the string (a loop: one strand in front of the tag
- * into the hole, one behind it) and the motion (aesthetics 2307b, Valentin
+ * `hanging` adds the nail, the string and the motion (aesthetics 2307b, Valentin
  * 2026-12-21: "Anhänger losgelassen: ja, das mit dem Antippen ist cool"):
  * the tag is let go 4° beside its rest and settles in five half swings of
  * 1.05 s (-4°, +2.5°, -1.5°, +0.8°, -0.3°), 5.25 s, then hangs still at 3°.
@@ -31,6 +43,7 @@
  * String length: `--tag-string` (nail to the tag's top edge).
  */
 import { AESTHETIK_ENABLED } from '../lib/aesthetik';
+import { tagString } from '../lib/tagString';
 import TagVariants from '../aesthetik/2206-tag/TagVariants.astro';
 
 interface Props {
@@ -39,38 +52,58 @@ interface Props {
 }
 
 const { hanging = false, class: extraClass } = Astro.props;
+
+/**
+ * The string in the pendulum's px, from the nail to the hole (the custom
+ * properties below): at full size nail 20 / 5, hole 20 / 33 (string 18 +
+ * hole 15); on the phone head nail 10 / 3, hole 10 / 15 (string 8 + hole 7).
+ * The svg's box runs from the nail's centre down to the hole and is only as
+ * wide as the string (from `left`, `top`), as the string's box was before;
+ * the loop round the nail draws over its top edge.
+ */
+const strings = [
+  { size: 'full', left: 14, top: 5, parts: tagString([20, 5], [20, 33]) },
+  { size: 'small', left: 7, top: 3, parts: tagString([10, 3], [10, 15], 0.5) },
+];
 ---
 
 <div class:list={['object-tag', { 'object-tag--hanging': hanging }, extraClass]}>
   <div class="object-tag__pendulum">
-    {hanging && (
-      <svg
-        class="object-tag__string object-tag__string--back"
-        viewBox="0 0 24 100"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <line x1="9.5" y1="0" x2="12" y2="100"></line>
-      </svg>
-    )}
     <div class="object-tag__card">
-      <div class="object-tag__outline">
-        <div class="object-tag__face mm-paper">
-          <div class="object-tag__strip">
-            <span class="object-tag__eyelet"></span>
+      <div class="object-tag__shadow object-tag__shape"></div>
+      <div class="object-tag__cut object-tag__shape">
+        <div class="object-tag__outline">
+          <div class="object-tag__face">
+            <div class="object-tag__strip"></div>
+            <slot />
           </div>
-          <slot />
         </div>
+        {/* The grip corner: a crease where the paper gave way. */}
+        <svg
+          class="object-tag__crease"
+          viewBox="0 0 16 16"
+          width="16"
+          height="16"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M3.5 15.2C6.5 11.8 10.4 7.9 15.4 4.6"></path>
+        </svg>
       </div>
     </div>
     {hanging && (
-      <svg
-        class="object-tag__string object-tag__string--front"
-        viewBox="0 0 24 100"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <line x1="14.5" y1="0" x2="12" y2="100"></line>
+      <svg class="object-tag__string" aria-hidden="true" focusable="false">
+        {strings.map(({ size, left, top, parts }) => (
+          <g class={`object-tag__string-${size}`} transform={`translate(${-left} ${-top})`}>
+            <path d={parts.loop} />
+            {parts.strands.map((d) => (
+              <path d={d} />
+            ))}
+            <path d={parts.through} />
+            <path class="object-tag__knot" d={parts.knot} />
+            <path d={parts.ends} />
+          </g>
+        ))}
       </svg>
     )}
     {hanging && <span class="object-tag__nail" />}
@@ -97,6 +130,10 @@ const { hanging = false, class: extraClass } = Astro.props;
     --tag-string: 0px;
     /* Nail: its centre under the top edge of the tag's box. */
     --tag-nail-y: 5px;
+    /* The print inside the cut: top, right, bottom, left (never the same twice). */
+    --tag-print-top: 3.5px;
+    --tag-print-bottom: 3px;
+    --tag-print-inset: var(--tag-print-top) 4.5px var(--tag-print-bottom) 3px;
     width: var(--object-tag-width, 232px);
     max-width: 100%;
   }
@@ -117,7 +154,9 @@ const { hanging = false, class: extraClass } = Astro.props;
     position: relative;
     rotate: var(--tag-rest);
     transform-origin: var(--tag-hole-x) var(--tag-hole-y);
-    /* The punched hole: a hard-edged cut-out, not a colour gradient. */
+    /* The punched hole: a hard-edged cut-out, not a colour gradient. It goes
+     * through the paper and its shadow; nothing rings it (Valentin,
+     * 2026-12-22: "Geht das auch ohne?"). */
     -webkit-mask: radial-gradient(
       circle var(--tag-hole-r) at var(--tag-hole-x) var(--tag-hole-y),
       transparent 96%,
@@ -130,24 +169,75 @@ const { hanging = false, class: extraClass } = Astro.props;
     );
   }
 
-  /* 2px ink edge that follows the cut corners: an ink shape with the paper
-   * shape inset by the rule. */
+  /* The cut: two bevels that are not twins, edges that are not ruled, and the
+   * lower right corner worn round where the tag is gripped. */
+  .object-tag__shape {
+    clip-path: polygon(
+      calc(var(--tag-corner) + 0.5px) 0.4px,
+      38% 0,
+      71% 0.5px,
+      calc(100% - var(--tag-corner) + 1.4px) 0.2px,
+      calc(100% - 0.3px) calc(var(--tag-corner) - 0.6px),
+      100% 37%,
+      calc(100% - 0.6px) 72%,
+      calc(100% - 0.4px) calc(100% - 8.5px),
+      calc(100% - 1.6px) calc(100% - 4.6px),
+      calc(100% - 4.2px) calc(100% - 1.8px),
+      calc(100% - 8.6px) calc(100% - 0.5px),
+      57% 100%,
+      24% calc(100% - 0.5px),
+      0.3px calc(100% - 0.2px),
+      0.6px 46%,
+      0 calc(var(--tag-corner) + 0.1px)
+    );
+  }
+
+  /* Small, hard, no blur (Valentin, 2026-12-22: "E3b: ja"): the tag hangs a
+   * few millimetres off the wall, the light comes from the upper left, as at
+   * the logo. One flat tone of the ink, no gradient. */
+  .object-tag__shadow {
+    position: absolute;
+    inset: 0;
+    translate: 2px 3px;
+    background: rgb(10 10 10 / 0.3);
+  }
+
+  .object-tag__cut {
+    position: relative;
+    padding: var(--tag-print-inset);
+    background:
+      linear-gradient(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.62)),
+      url('/assets/paper-fine.jpg') 37px 91px / var(--tile-paper) var(--tile-paper) var(--sheet);
+  }
+
+  /* The printed frame: ink, 2px, with the bevels of the print (they are the
+   * printer's, so they are exact), turned a hair against the cut. */
   .object-tag__outline {
+    --tag-print-corner: calc(var(--tag-corner) - 1.5px);
     padding: var(--rule);
     background: var(--ink);
+    rotate: 0.35deg;
     clip-path: polygon(
-      var(--tag-corner) 0,
-      calc(100% - var(--tag-corner)) 0,
-      100% var(--tag-corner),
+      var(--tag-print-corner) 0,
+      calc(100% - var(--tag-print-corner)) 0,
+      100% var(--tag-print-corner),
       100% 100%,
       0 100%,
-      0 var(--tag-corner)
+      0 var(--tag-print-corner)
     );
   }
 
   .object-tag__face {
     /* Inner cut: the outer one less the rule along the diagonal. */
-    --tag-corner-inner: calc(var(--tag-corner) - var(--rule) * 0.586);
+    --tag-corner-inner: calc(var(--tag-print-corner) - var(--rule) * 0.586);
+    /* Printed grid: ink, faint, and it does not begin at the edge. */
+    background:
+      linear-gradient(rgb(10 10 10 / 0.06) 1px, transparent 1px) 3px 5px / 8px 8px,
+      linear-gradient(90deg, rgb(10 10 10 / 0.06) 1px, transparent 1px) 3px 5px / 8px 8px,
+      linear-gradient(rgb(10 10 10 / 0.12) 1px, transparent 1px) 19px 29px / 40px 40px,
+      linear-gradient(90deg, rgb(10 10 10 / 0.12) 1px, transparent 1px) 19px 29px / 40px 40px,
+      linear-gradient(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.62)),
+      url('/assets/paper-fine.jpg') 37px 91px / var(--tile-paper) var(--tile-paper) var(--sheet);
     clip-path: polygon(
       var(--tag-corner-inner) 0,
       calc(100% - var(--tag-corner-inner)) 0,
@@ -158,32 +248,23 @@ const { hanging = false, class: extraClass } = Astro.props;
     );
   }
 
+  /* The strip that holds the hole: it gives up the margins of the print, so
+   * the tag is as tall as before the print moved inside the cut. */
   .object-tag__strip {
-    position: relative;
-    height: calc(var(--tag-strip) - var(--rule));
+    height: calc(
+      var(--tag-strip) - var(--rule) * 2 - var(--tag-print-top) - var(--tag-print-bottom)
+    );
     border-bottom: var(--rule-thin) solid var(--ink);
   }
 
-  /* Eyelet: the edge of the hole and the reinforcing ring around it. */
-  .object-tag__eyelet,
-  .object-tag__eyelet::before {
+  .object-tag__crease {
     position: absolute;
-    border: var(--rule-thin) solid var(--ink);
-    border-radius: 50%;
-  }
-
-  .object-tag__eyelet {
-    --ring: calc(var(--tag-hole-r) + 5px);
-    top: calc(var(--tag-hole-y) - var(--rule) - var(--ring));
-    left: calc(var(--tag-hole-x) - var(--rule) - var(--ring));
-    width: calc(2 * var(--ring));
-    height: calc(2 * var(--ring));
-    box-sizing: border-box;
-  }
-
-  .object-tag__eyelet::before {
-    content: '';
-    inset: calc(5px - 2 * var(--rule-thin));
+    right: 0;
+    bottom: 0;
+    fill: none;
+    stroke: rgb(10 10 10 / 0.3);
+    stroke-width: 0.7;
+    stroke-linecap: round;
   }
 
   /* The card inside is the tag's face: no frame and no paper of its own, and
@@ -228,38 +309,47 @@ const { hanging = false, class: extraClass } = Astro.props;
     padding-right: 0;
   }
 
-  /* From the nail down into the hole. */
+  /* The string, in the px of the pendulum (src/lib/tagString.ts): two
+   * drawings, the full one and the small one of the phone head. */
   .object-tag__string {
     position: absolute;
     top: var(--tag-nail-y);
-    left: calc(var(--tag-hole-x) - 12px);
-    width: 24px;
-    height: calc(var(--tag-string) + var(--tag-hole-y) - var(--tag-nail-y));
+    left: 14px;
+    width: 16px;
+    height: 29px;
     overflow: visible;
     pointer-events: none;
     fill: none;
     stroke: var(--ink);
-    stroke-width: 1;
+    stroke-width: 1.1;
     stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  .object-tag__string line {
-    vector-effect: non-scaling-stroke;
+  .object-tag__string-small {
+    display: none;
   }
 
+  .object-tag__knot {
+    fill: var(--ink);
+    stroke: none;
+  }
+
+  /* The nail: its head is no exact circle. */
   .object-tag__nail {
     position: absolute;
     top: calc(var(--tag-nail-y) - 4px);
     left: calc(var(--tag-hole-x) - 4px);
     width: 8px;
     height: 8px;
-    border-radius: 50%;
+    border-radius: 52% 46% 50% 48% / 47% 53% 49% 51%;
     background: var(--ink);
   }
 
   /* Phones: the tag at the heading (PageHero) is small (Valentin, 2026-12-21:
    * "viel, viel kleiner machen"), about a quarter of its area: a shorter
-   * string, a narrower strip with a small eyelet, and of the Schriftfeld only
+   * string (its small drawing), a narrower strip with a small hole, a print
+   * margin and a shadow at half size, and of the Schriftfeld only
    * the sheet number and the drawing, the rest of the phone fields left out
    * (the code stands at the title, the others in the page). Width from
    * PageHero (`--object-tag-width`). */
@@ -277,12 +367,29 @@ const { hanging = false, class: extraClass } = Astro.props;
       --tag-string: 8px;
     }
 
-    :global(.page-hero__tag) .object-tag__eyelet {
-      --ring: calc(var(--tag-hole-r) + 2.5px);
+    :global(.page-hero__tag) .object-tag {
+      --tag-print-top: 1.5px;
+      --tag-print-bottom: 1.5px;
+      --tag-print-inset: var(--tag-print-top) 2px var(--tag-print-bottom) 1.5px;
     }
 
-    :global(.page-hero__tag) .object-tag__eyelet::before {
+    :global(.page-hero__tag) .object-tag__string {
+      left: 7px;
+      width: 8px;
+      height: 13px;
+      stroke-width: 0.8;
+    }
+
+    :global(.page-hero__tag) .object-tag__string-full {
       display: none;
+    }
+
+    :global(.page-hero__tag) .object-tag__string-small {
+      display: inline;
+    }
+
+    :global(.page-hero__tag) .object-tag__shadow {
+      translate: 1px 2px;
     }
 
     :global(.page-hero__tag) .object-tag__nail {
