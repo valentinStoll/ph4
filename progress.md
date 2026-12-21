@@ -1342,3 +1342,35 @@ Valentin (verbatim):
 - This is a deliberate change of the real site: the normal build changes. The aesthetics checksums (tests/aesthetik-normal-build.json) and the pixel baseline of agent 20 are renewed after the change.
 - Character list from the scan of 161 built pages (Rock Salt + Caveat): `%&'()+,-./0123456789:?BCDGHLMOPSTUVWabcdefghijklmnopqrstuvwyz°×ßäöü–←`
 - [ ] HS Handschrift (Opus): running
+
+## New flour page (2026-12-21, queued after HS)
+
+Valentin (verbatim):
+> Neue Mehl-Seite. Bitte umsetzen, im heutigen Stil der Seite (die Gesamtrichtung der Ästhetik ist noch nicht entschieden).
+>
+> 1. NAVIGATION
+> - Die Navigation bleibt, wie sie ist, nur ein Punkt "Mehl" kommt dazu: Starter, Mehl, Rezepte.
+>
+> 2. STARTSEITE
+> - "Alles zum Mehl" wandert komplett auf die neue Mehl-Seite.
+> - Zwischen Starter und Rezepten kommt stattdessen ein Mehl-Block: links Überschrift, ein kurzer Satz und ein Link zur Mehl-Seite, rechts die Reihe der Mehltüten (wie im Mehl-Finder). Der Text ist ein Entwurf.
+>
+> 3. MEHL-SEITE
+> - Keine drei Aufklapp-Blöcke mehr. Die Seite soll eine flüssige Geschichte erzählen, vom Korn zum Brot:
+>   - kurze Einleitung
+>   - 01 Woher meine Mehle kommen: Mühlen, Marken, Steckbriefe
+>   - 02 Was ich daraus backe: die Speisekarte (Mischung, Brot)
+>   - 03 Was kannst du heute backen?: der Mehl-Finder
+> - Alles ist offen, man scrollt einfach durch. Die Kapitel sind nummeriert.
+> - Zwischen den Kapiteln steht jeweils ein kurzer Übergang in Handschrift, der zum nächsten Kapitel überleitet.
+> - Die drei bestehenden Elemente (Mühlen und Marken, Speisekarte, Finder) übernimmst du größtenteils, aber überarbeite sie so, dass sie zusammen eine stimmige Seite ergeben.
+> - Überarbeite auch die Story: Überschriften, Einleitung und Übergänge als Entwürfe vorschlagen, markiert als "entwurf". Meine Texte schreibe ich am Ende selbst.
+> - Mach die Seite gern noch besser, wo du Potenzial siehst.
+>
+> 4. VORSCHLÄGE
+> - Mach mir im Bericht zusätzlich Vorschläge, was man an der Mehl-Seite noch ändern oder ergänzen könnte, getrennt von dem, was du umgesetzt hast.
+>
+> Danach Bericht mit Screenshots bei 1512 und 390, alle Entwürfe wörtlich.
+
+- Runs AFTER HS (both touch FlourOverview, the normal-build checksums and the baselines). Model Opus (build-in and draft texts; Fable is not available until 2026-12-23 20:00).
+- [ ] MS Mehl-Seite (Opus): queued
