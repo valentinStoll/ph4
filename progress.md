@@ -1324,3 +1324,21 @@ BUGS.md B-065…B-075. Order: R0 restore work-plan margin notes (removed in 1abc
 - Batch L (B-110): the hero dimension line now says "TODO(valentin): maße" on BR-01, 02, 03, 04, 05, 07, 08 because their sizes are placeholders. Please give length × width of each loaf (and the toast tin, the ciabatta and baguette pieces). BR-06 shows 30 × 20 cm (the tin from your notes): right?
 - Batch L (B-102): on the desktop Beispiel-Zeitplan a chip that does not fit inside its segment without covering a hand-step tick is left out (e.g. "auskühlen 2 h" on every overnight bar, "stockgare" where the folds sit close together); the times are still in the work plan. OK, or would you rather have such labels outside the bar?
 - Batch L (B-106): the BR-03 FAQ answer ("Die Kruste am Ausbund wird fast schwarz.") is a reworded draft: "Mit Malz im T65 wird die Kruste schneller braun. Die offene Phase kürzen oder nach dem Deckel etwas kühler weiterbacken." Please replace it with your own words if you like.
+
+## Own handwriting font (2026-12-21, branch design/aesthetik, tag sicherung-vor-handschrift)
+
+Valentin (verbatim):
+> Meine eigene Handschrift-Schrift ist fertig (Calligraphr, mit Zufallsvarianten und Ligaturen). Die Dateien liegen in incoming/handschrift/ (Schriftdatei und ein Zip).
+>
+> Sie ersetzt ab jetzt jede Handschrift auf der Seite, überall: Rock Salt und Caveat, auf allen Seiten, in den Rezepten, im Zeitplan und in den PDFs.
+>
+> Bitte:
+> 1. Schau dir die Dateien an (Format, Zeichen, Varianten, Ligaturen) und wandle die Schrift in ein passendes Webformat um.
+> 2. Prüf, ob alle Zeichen da sind, die auf der Seite in Handschrift vorkommen (deine Liste von vorhin). Fehlt etwas, sag mir welche.
+> 3. Prüf, ob die Zufallsvarianten und Ligaturen im Browser und im PDF wirklich greifen.
+> 4. Ersetze Rock Salt und Caveat überall durch meine Schrift.
+> Mit Opus. Danach Bericht mit Screenshots bei 1512 und 390.
+
+- This is a deliberate change of the real site: the normal build changes. The aesthetics checksums (tests/aesthetik-normal-build.json) and the pixel baseline of agent 20 are renewed after the change.
+- Character list from the scan of 161 built pages (Rock Salt + Caveat): `%&'()+,-./0123456789:?BCDGHLMOPSTUVWabcdefghijklmnopqrstuvwyz°×ßäöü–←`
+- [ ] HS Handschrift (Opus): running
