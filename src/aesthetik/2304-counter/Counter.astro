@@ -1,0 +1,81 @@
+---
+/**
+ * Proposal 23-4, the counter snaps (`?stil=2304a|b`, builder 27).
+ * a: the amounts of the parts list roll as today, but in three hard steps:
+ *    0.2s, steps(3, end); the 0.05s offset per place stays. The line in the
+ *    black bar of the phone changes with the same curve (its 0.35s stand in
+ *    src/lib/partsFollow.ts; the script reads `--ease` at the line).
+ * b: as a. The chosen field of the toggles changes in one frame, without a
+ *    fade, and the amounts snap row by row from top to bottom, 40ms per row.
+ * CSS only: the roll is the CSS animation `counter-roll` of PartsList.astro,
+ * src/lib/amountCounter.ts waits for whatever animation runs. The new number
+ * stands in the cell for screen readers at once, as today. With reduced
+ * motion nothing here applies.
+ */
+---
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    /* ---------- a and b: the roll in three steps ---------- */
+    html[data-stil-2304]:root .parts-list .counter__pair {
+      animation: counter-roll 0.2s steps(3, end)
+        calc(var(--counter-order, 0) * 0.05s + var(--ae-counter-row, 0) * 40ms) both;
+    }
+
+    html[data-stil-2304]:root .parts-follow {
+      --ease: steps(3, end);
+    }
+
+    /* ---------- b: the toggles jump ---------- */
+    html[data-stil-2304='b']:root .recipe-toggles__button,
+    html[data-stil-2304='b']:root .plan-toggle__button,
+    html[data-stil-2304='b']:root .parts-list__factor {
+      transition: none;
+    }
+
+    /* ---------- b: row by row ---------- */
+    html[data-stil-2304='b']:root .parts-list__table tr:nth-child(2) {
+      --ae-counter-row: 1;
+    }
+
+    html[data-stil-2304='b']:root .parts-list__table tr:nth-child(3) {
+      --ae-counter-row: 2;
+    }
+
+    html[data-stil-2304='b']:root .parts-list__table tr:nth-child(4) {
+      --ae-counter-row: 3;
+    }
+
+    html[data-stil-2304='b']:root .parts-list__table tr:nth-child(5) {
+      --ae-counter-row: 4;
+    }
+
+    html[data-stil-2304='b']:root .parts-list__table tr:nth-child(6) {
+      --ae-counter-row: 5;
+    }
+
+    html[data-stil-2304='b']:root .parts-list__table tr:nth-child(7) {
+      --ae-counter-row: 6;
+    }
+
+    html[data-stil-2304='b']:root .parts-list__table tr:nth-child(8) {
+      --ae-counter-row: 7;
+    }
+
+    html[data-stil-2304='b']:root .parts-list__table tr:nth-child(9) {
+      --ae-counter-row: 8;
+    }
+
+    html[data-stil-2304='b']:root .parts-list__table tr:nth-child(10) {
+      --ae-counter-row: 9;
+    }
+
+    html[data-stil-2304='b']:root .parts-list__table tr:nth-child(11) {
+      --ae-counter-row: 10;
+    }
+
+    html[data-stil-2304='b']:root .parts-list__table tr:nth-child(12) {
+      --ae-counter-row: 11;
+    }
+  }
+</style>

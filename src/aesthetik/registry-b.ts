@@ -91,6 +91,27 @@ export const STYLES_B: StyleProposal[] = [
     ],
   },
   {
+    number: 2304,
+    title: 'Das Zählwerk rastet: Mengen und Umschalter',
+    summary:
+      'Mengen in der Stückliste rollen in harten Schritten statt weich, und die Umschalter springen statt zu blenden.',
+    area: 'B',
+    tryPath: '/rezepte/br-01-weizenbrot/',
+    versions: [
+      {
+        id: 'a',
+        label: 'Rolle in Schritten: Mengen rollen in drei harten Schritten, 0,2 s',
+        built: true,
+      },
+      {
+        id: 'b',
+        label:
+          'Umschalter springen: das gewählte Feld wechselt ohne Blende, die Mengen rasten Zeile für Zeile',
+        built: false,
+      },
+    ],
+  },
+  {
     number: 2308,
     title: 'Schublade: Menü und Stückliste am Handy',
     summary:
