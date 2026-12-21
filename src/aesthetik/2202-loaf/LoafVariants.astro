@@ -78,4 +78,24 @@ const cutBox = [
   html[data-stil-2202='b'] .ae-loaf__cut {
     background-image: url('./loaf-b-cut.webp');
   }
+
+  /* c: the raster "Teig" of the drawings. Drawn twice, so the grid is about
+   * 6 px on the desktop and on the phone. */
+  html[data-stil-2202='c'] .ae-loaf__body {
+    background-image: url('./loaf-c-body.webp');
+  }
+
+  html[data-stil-2202='c'] .ae-loaf__cut {
+    background-image: url('./loaf-c-cut.webp');
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    html[data-stil-2202='c'] .ae-loaf__body {
+      background-image: url('./loaf-c-small-body.webp');
+    }
+
+    html[data-stil-2202='c'] .ae-loaf__cut {
+      background-image: url('./loaf-c-small-cut.webp');
+    }
+  }
 </style>

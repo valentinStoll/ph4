@@ -23,7 +23,7 @@ export const STYLES_A: StyleProposal[] = [
       {
         id: 'c',
         label: 'Raster „Teig“ der Zeichnungen, die Punktgröße trägt das Licht',
-        built: false,
+        built: true,
       },
       { id: 'd', label: 'Schnittstapel: etwa 30 Profile auf einer Standlinie', built: false },
     ],
