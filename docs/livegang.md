@@ -1,0 +1,247 @@
+# Livegang, Rechtliches, Repo
+
+Stand: 2026-12-22, Agent LG (Opus). Geprüft auf `design/aesthetik` bei Commit ca75f57. Gebaut in einer eigenen Kopie (`$TMPDIR/lg`), am Repo wurde nichts geändert außer diesem Dokument.
+
+Ich bin kein Anwalt. Teil 2 ist eine Recherche, keine Rechtsberatung.
+
+## Zusammenfassung
+
+Die Seite ist technisch fast bereit. Der Build läuft sauber durch (150 PDFs, keine Warnungen). Workflow, 404, robots.txt, Sitemap, Favicons und OG-Bilder sind da.
+
+Es fehlen vor allem Inhalte von dir und ein paar Entscheidungen. Im Repo liegt nichts Geheimes. Die Rohnotizen waren nie in Git. Kein Foto hat GPS-Daten.
+
+Der wichtigste Punkt: GitHub Pages ist mit einem kostenlosen Konto nur für **öffentliche** Repos zu haben. Dann ist die ganze Git-Geschichte öffentlich, mit allen Agenten-Dokumenten und deiner Uni-Mailadresse in jedem Commit. Das musst du bewusst entscheiden (Teil 3).
+
+**Muss vor dem Livegang:**
+
+1. Die laufenden Nachtaufgaben abschließen und integrieren (Laib, Echtheit, Starter, FAQ, Text-Dokument, Gesamt-Durchsicht, Integration I2). Erst dann ist der Stand fertig.
+2. Sichtbare Platzhalter weg: `TODO(valentin): maße` steht sichtbar im Kopf von Focaccia und Ciabatta. Die Mailadresse auf der Datenschutzseite ist ein TODO.
+3. Die 12 „entwurf“-Marken (Startseite 3, Mehl 8, Starter 1) entweder freigeben oder die Texte ersetzen.
+4. Entscheiden: Repo öffentlich mit ganzer Geschichte, oder ein frischer Zweig ohne Geschichte (Teil 3).
+5. Commit-Mailadresse: entscheiden, ob deine Uni-Adresse öffentlich sein darf. Sonst vor dem Push umschreiben oder frischen Zweig nehmen.
+6. `.npmrc` mit deinem lokalen Pfad: bricht sehr wahrscheinlich `npm ci` im Workflow (Linux kennt `/Users/...` nicht).
+7. Rechtliches: Name und Anschrift auf die Seite (Empfehlung, siehe Teil 2). Datenschutzseite um die fehlenden Pflichtpunkte ergänzen.
+8. GitHub: Repo anlegen bzw. Sichtbarkeit klären, Pages-Quelle „GitHub Actions“, den Workflow einmal von `main` starten.
+
+---
+
+## Teil 1: Livegang-Checkliste
+
+### Was schon da ist
+
+- **Workflow** `.github/workflows/deploy.yml`: richtig für Astro. Nur von Hand (`workflow_dispatch`). Er setzt `PH4_SITE` und `PH4_BASE`. Ohne Angaben wird es `https://valentinstoll.github.io/ph4/`. Er baut mit Chromium (PDFs, Icons), prüft `npm run check` und `test:content` und wirft `/test/` aus dem Ergebnis.
+- **astro.config.mjs**: `site` und `base` kommen aus der Umgebung, Standard `https://example.org`. Lokal steht deshalb example.org in der Sitemap. Im Workflow wird es richtig gesetzt.
+- **404**: `dist/404.html` mit Laib, `noindex`. GitHub Pages zeigt sie von selbst.
+- **robots.txt**: erlaubt alles außer `/test/`. Die Sitemap-Zeile kommt nur, wenn `PH4_SITE` gesetzt ist. Gut so.
+- **Sitemap**: 11 Seiten (Start, Mehl, Starter, Datenschutz, 7 Rezepte). `/test/`, `/pdf/`, `/og/` und `/aesthetik/` sind draußen.
+- **OG und Favicon**: `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-512.png` und ein OG-Bild je Seite werden gebaut. `og:image` wird absolut, sobald `PH4_SITE` gesetzt ist.
+- **/aesthetik/** ist nicht im normalen Build. Sie geht nicht live.
+- **/test/** ist im normalen Build, aber der Workflow löscht `dist/test` vor dem Hochladen. Geht also nicht live.
+- **Keine fremden Server**: Die gebaute Seite lädt nichts von außen. Einziger externer Link: dein GitHub-Profil.
+- Größe des Ergebnisses: 80 MB (davon 33 MB PDFs). Grenze bei Pages: 1 GB.
+
+### Zählung aus dem Build (öffentliche Seiten)
+
+| Seite | entwurf | foto folgt | TODO sichtbar |
+|---|---|---|---|
+| Startseite | 3 | 3 | – |
+| /mehl/ | 8 | 18 | – |
+| /starter/ | 1 | – | – |
+| BR-01 Weizenbrot | – | 2 | – |
+| BR-02 Vollkornbrot | – | 6 | – |
+| BR-03 Roggenmischbrot | – | 2 | – |
+| BR-04 Saatenbrot | – | 2 | – |
+| BR-05 Toast | – | 2 | – |
+| BR-06 Focaccia | – | 2 | 2 („maße“ an der Maßlinie) |
+| BR-07 Ciabatta | – | 2 | 2 („maße“ an der Maßlinie) |
+| /datenschutz/ | – | – | 1 (Mailadresse) |
+
+„foto folgt“ zählt alle Stellen im HTML. Ein Teil davon wird erst nach dem Umschalten einer Mehl-Variante sichtbar. Die PDF-Druckseiten (`/pdf/…/`) haben je einen TODO nur als HTML-Kommentar. Den sieht man nur im Quelltext. BR-08 Baguette ist nicht veröffentlicht und wird nicht gebaut.
+
+### Muss vor dem Livegang
+
+| Punkt | Wer | Aufwand |
+|---|---|---|
+| Nachtaufgaben fertig und integriert (I2 mit voller Suite) | Agenten | läuft |
+| Maße für Focaccia und Ciabatta liefern (sichtbares TODO im Kopf) | Valentin, dann Agent | 10 min |
+| Mailadresse für Datenschutz (und Impressum) | Valentin | 2 min |
+| 12 „entwurf“-Texte freigeben oder ersetzen | Valentin (Text-Dokument TX hilft) | 30–60 min |
+| Repo öffentlich mit Geschichte oder frischer Zweig (Teil 3) | Valentin entscheidet, Agent bereitet vor | 10 min |
+| Commit-Mail: Uni-Adresse öffentlich ja/nein (Teil 3) | Valentin | 5 min |
+| `.npmrc` mit `cache=/Users/…`: aus dem Repo nehmen und ignorieren, oder im Workflow `npm_config_cache` setzen | Agent | 10 min |
+| Impressum-Angaben (Name, Anschrift) und Datenschutz vervollständigen (Teil 2) | Valentin liefert Angaben, Agent baut | 30 min |
+| `/test/`-Seiten: bleiben im Build, der Workflow löscht sie. Nur bestätigen | Valentin | 1 min |
+| Merge: `main` ist Vorfahr von `design/aesthetik` (708 Commits voraus). Ein Fast-Forward reicht, kein Merge-Commit nötig | Valentin führt aus | 5 min |
+| GitHub: Settings › Pages › Source „GitHub Actions“; Workflow von `main` starten (die Umgebung `github-pages` erlaubt standardmäßig nur den Standardzweig) | Valentin | 10 min |
+| Nach dem ersten Lauf: Seite durchklicken, PDFs, 404, Bilder unter `/ph4/` | Valentin oder Agent | 20 min |
+
+### Sollte
+
+| Punkt | Wer | Aufwand |
+|---|---|---|
+| Adresse festlegen: `valentinstoll.github.io/ph4/` oder eigene Domain. Bei eigener Domain `PH4_SITE` und `PH4_BASE=/` als Repo-Variablen setzen, CNAME in den Pages-Settings | Valentin | 15 min (Domain extra) |
+| README für das Portfolio neu: was pH4 ist, Bild, Link zur Seite, Stack, wie man baut. Heute ist es eine knappe Entwickler-Notiz | Agent schreibt, Valentin gibt frei | 1 h |
+| Lizenz festlegen. Heute gibt es keine. Ohne Lizenz gilt „alle Rechte vorbehalten“. Vorschlag: Code MIT, Texte, Fotos, Zeichnungen und Handschrift ausdrücklich ausgenommen | Valentin entscheidet | 15 min |
+| Repo-Beschreibung und Website-Feld auf GitHub, Themen (astro, sourdough) | Valentin | 5 min |
+| `.gitignore` ergänzen: `.DS_Store` (liegt heute unversioniert im Repo und in `docs/`) | Agent | 2 min |
+| Rock Salt (`src/aesthetik/echtheit/assets/rock-salt-400.woff2`) ohne Lizenzdatei. Apache 2.0 verlangt, die Lizenz mitzugeben. Lizenz daneben legen oder Datei vor dem Livegang entfernen | Agent | 5 min |
+| Datenschutz: `sessionStorage` erwähnen (Navigation merkt sich die zuletzt geöffnete Zeile). Kein Cookie, aber technisch eine Speicherung im Browser | Agent | 5 min |
+| Interne Dateien im Repo-Wurzelordner (REPORT.md 258 KB, BUGS.md, README-UEBERGABE.md, progress.md 277 KB) nach `docs/` verschieben oder bewusst so lassen | Valentin entscheidet | 10 min |
+
+### Kann später
+
+- Testcode für Übergangsvarianten (`src/lib/pageVariants.ts`, liest `localStorage`) aus der echten Seite entfernen.
+- Die alten Zweige lokal aufräumen; nur `main` pushen.
+- „foto folgt“ nach und nach durch Fotos ersetzen (dein Schritt mit `npm run fotos`).
+- Automatischer Deploy bei Push auf `main` statt nur von Hand.
+- Lighthouse auf der echten URL nachmessen.
+
+---
+
+## Teil 2: Rechtliches
+
+Ich bin kein Anwalt. Das ist eine Recherche mit Quellen. Bei Zweifel fragt man einen Anwalt oder die Verbraucherzentrale.
+
+### Impressum
+
+Zwei Gesetze sind wichtig.
+
+**§ 5 DDG** (früher § 5 TMG). Er gilt für „geschäftsmäßige, in der Regel gegen Entgelt angebotene digitale Dienste“. Eine Rezeptseite ohne Werbung, ohne Affiliate-Links, ohne Verkauf und ohne Aufträge ist sehr wahrscheinlich **nicht** geschäftsmäßig. Werbung oder ein einziger bezahlter Link würden das ändern. Verstoß: Ordnungswidrigkeit, bis 50.000 € (§ 33 DDG).
+
+**§ 18 Abs. 1 MStV**. Er gilt für alle Telemedien, die **nicht ausschließlich persönlichen oder familiären Zwecken** dienen. Dann müssen Name und Anschrift leicht erkennbar und ständig verfügbar sein. Geld spielt hier keine Rolle. Verstoß: Ordnungswidrigkeit, bis 50.000 € (§ 115 MStV).
+
+Meine Einschätzung:
+
+- pH4 ist öffentlich, richtet sich an alle Leser („was kannst du heute backen?“) und ist ausdrücklich ein Portfolio-Stück mit Link zu deinem Profil. Das ist eher nicht „ausschließlich persönlich oder familiär“. Typische Beispiele für diese Ausnahme sind Urlaubsfotos für die Familie oder ein Tagebuch.
+- Der Portfolio-Zweck (Bewerbung, berufliche Darstellung) spricht zusätzlich gegen die Ausnahme.
+- **§ 18 Abs. 2 MStV** (journalistisch-redaktionell, mit „Verantwortlicher“) passt eher nicht. Eine Rezeptsammlung ist keine Berichterstattung und keine Meinungsbildung. Das ist aber eine Grauzone.
+- Abmahnungen kommen meist von Wettbewerbern. Als Privatperson ohne Geschäft hast du kaum Wettbewerber. Das Risiko ist klein, aber nicht null (Behörde, Bußgeld).
+
+**Empfehlung:** Eine kleine Seite „Impressum“ mit Name, ladungsfähiger Anschrift und Mailadresse. Das kostet wenig und schließt das Risiko aus § 18 MStV. Eine Postfach-Adresse reicht nicht. Wer die Wohnadresse nicht zeigen will, nutzt eine ladungsfähige Ersatzadresse (z. B. Impressum-Service oder eine Adresse, an der du sicher Post bekommst). Ob ein solcher Dienst reicht, ist umstritten; das prüfst du am besten selbst nach.
+
+### Datenschutzerklärung
+
+**Ja, sie ist nötig.** Auch ohne Tracking verarbeitet die Seite personenbezogene Daten: GitHub speichert beim Aufruf die IP-Adresse („the visitor's IP address is logged and stored for security purposes“). Die Ausnahme für rein private Zwecke (Art. 2 Abs. 2 lit. c DSGVO) gilt laut EuGH nicht, wenn etwas für unbestimmt viele Menschen im Internet steht (Lindqvist, C-101/01).
+
+Was es heute gibt: `/datenschutz/` mit Verantwortlichem (Mail fehlt), Hosting über GitHub mit IP-Logs, keine Cookies, kein Tracking, Schriften lokal. Das ist ein guter Anfang.
+
+Was die Seite tatsächlich macht (geprüft im Build):
+
+- Keine Cookies, kein Tracking, keine Formulare, keine Kommentare.
+- Alle Schriften liegen auf der Seite selbst.
+- Das Mühlen-Video ist **selbst gehostet** (`/media/muehle-windotter.mp4`), kein YouTube.
+- Einziger externer Link: dein GitHub-Profil. Ein Link überträgt erst beim Klick Daten.
+- `sessionStorage`: die Navigation merkt sich für die Sitzung eine Zeile. Das ist technisch notwendig und kein Cookie, sollte aber erwähnt werden.
+
+**Struktur für eine vollständige, kurze Erklärung (ENTWURF, kein Rechtstext):**
+
+1. Verantwortlicher: Name, Anschrift, Mail.
+2. Hosting: GitHub Pages; Anbieter für Nutzer im EWR ist GitHub B.V. (Amsterdam); welche Daten (IP-Adresse, Zeit, aufgerufene Seite, Browser); Zweck Sicherheit und Auslieferung; Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse).
+3. Übermittlung in die USA: GitHub verarbeitet auch in den USA; GitHub nennt das EU-US Data Privacy Framework und Standardvertragsklauseln. Link auf GitHubs Datenschutzerklärung.
+4. Speicherdauer: Verweis auf GitHub (du selbst speicherst nichts).
+5. Keine Cookies, kein Tracking, Schriften und Video lokal; `sessionStorage` nur für die Navigation, wird beim Schließen gelöscht.
+6. Externe Links: Daten erst beim Klick, dann gilt die Erklärung des Ziels.
+7. Deine Rechte: Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch (Art. 15–21 DSGVO).
+8. Beschwerderecht bei einer Aufsichtsbehörde (Art. 77 DSGVO), z. B. dem Landesamt deines Bundeslandes.
+9. Stand-Datum.
+
+Punkte 2 bis 4 und 7 bis 8 fehlen heute.
+
+### Fotos
+
+- **valentin.jpg**: Du bist die einzige erkennbare Person. Wenn jemand anderes fotografiert hat, hat diese Person die Rechte am Bild (§ 72 UrhG). Ein kurzes Okay von ihr reicht. Im Hintergrund ist ein großes Wandbild in einem Innenraum. Die Panoramafreiheit (§ 59 UrhG) gilt nur für öffentliche Orte draußen. Als „unwesentliches Beiwerk“ (§ 57 UrhG) geht es nur durch, wenn das Bild nicht ins Gewicht fällt; hier nimmt es viel Fläche ein. Das Risiko ist klein. Wer sicher sein will, nimmt einen engeren Ausschnitt oder ein anderes Foto (dein Schritt).
+- **Mühlen-Video und Poster**: laut progress.md dein eigenes Video. Eigene Aufnahmen eines Gebäudes von außen sind unproblematisch. Wenn drinnen gefilmt wurde oder Personen erkennbar sind, kurz prüfen. Der Name „Molen de Windotter“ als Bezugsquelle ist unproblematisch.
+- **Brot- und Krumenfotos**: deine eigenen, keine Personen.
+- **Texturen** (`concrete-a/b.jpg`, `paper-fine.jpg`, Sprites): kommen aus dem Übergabepaket bzw. dem Design-Canvas. Die Herkunft ist nicht dokumentiert. Bitte bestätigen, dass sie selbst erstellt oder frei sind. Für neue Texturen aus dem Internet (Echtheits-Runde 2): nur CC0 oder eindeutige Lizenz.
+
+### Schriften
+
+- Big Shoulders Display, Big Shoulders Stencil, Martian Mono, Schibsted Grotesk, Caveat, Covered By Your Grace, Reenie Beanie: SIL Open Font License 1.1. Weitergabe und Einbetten erlaubt.
+- Rock Salt: Apache 2.0. Weitergabe erlaubt, Lizenztext muss dabei sein (fehlt heute, nur auf der Echtheits-Testseite).
+- Leonie Handschrift: mit Calligraphr erstellt. Calligraphr schreibt: „Your fonts are your sole property“, Nutzung „for any purpose, including using them commercially“. Webfont und Weitergabe im Repo sind damit in Ordnung. Wenn andere sie nicht nutzen sollen, das in der Lizenz ausnehmen.
+
+---
+
+## Teil 3: Repo-Prüfung
+
+Nur lesende Git-Befehle. Geprüft wurden alle Zweige (`git log --all`), 711 Commits, 673 Pfade, 202 Bild-Blobs.
+
+### Wichtig vorab
+
+- Es gibt schon ein Remote `origin` = `github.com/valentinStoll/ph4`. Dort liegen `main` und `build/overnight` mit dem ersten Commit („chore: add handoff package“). Ohne Anmeldung liefert GitHub 404. Das Repo ist also privat oder gelöscht.
+- GitHub Pages gibt es mit GitHub Free nur für öffentliche Repos. Mit GitHub Pro auch für private. Wenn das Repo öffentlich wird, ist alles in der gepushten Geschichte öffentlich.
+
+### Was gut ist
+
+- **content/rohmaterial-aus-chat.md**: nie committet (`git log --all` leer), in `.gitignore`. Kein Satz daraus steht wörtlich in einer versionierten Datei (Prüfung mit 10-Wort-Folgen).
+- **incoming/**: nur `incoming/fotos/.gitkeep` war je versioniert. HEIC, MOV, Referenzen und Handschrift-Rohdateien sind ignoriert.
+- **.shots/, dist/, dist-ideen/, dist-aesthetik/, test-results/**: nie versioniert, ignoriert.
+- **scripts/.tmp-***: gibt es nicht, nie versioniert.
+- **Geheimnisse**: keine Schlüssel, Tokens oder Passwörter gefunden. Keine Telefonnummer, keine Wohnadresse.
+- **EXIF und GPS**: Keines der 202 Bilder in der ganzen Geschichte hat EXIF-Daten, also auch keine GPS-Daten. Das Video enthält keine Ortsangabe (`©xyz`).
+- **Test-PDFs**: keine PDF-Datei war je versioniert. Die PDFs entstehen nur im Build.
+- **Größe**: `.git` 115 MB, größte Datei das Mühlen-Video (3,4 MB). Viele alte Regression-Screenshots (je bis 2,4 MB) in der Geschichte. Kein Problem für GitHub (Warnung erst ab 50 MB pro Datei).
+
+### Was öffentlich würde und bedacht werden sollte
+
+| Was | Wo | Bewertung |
+|---|---|---|
+| Deine Uni-Mailadresse | Autor und Committer aller 711 Commits | Persönliche Adresse. GitHub zeigt sie in jedem Commit an. Eine spätere Änderung der Git-Einstellung wirkt nur für neue Commits |
+| Agenten-Steuerung | `.claude/agents/*`, `.claude/settings.json`, `CLAUDE.md` | Nichts Geheimes. Zeigt, wie die Seite mit KI-Agenten gebaut wurde. Bewusst entscheiden |
+| Interne Protokolle mit deinen wörtlichen Anweisungen | `progress.md`, `REPORT.md`, `BUGS.md`, `docs/**` (63 Dateien), `README-UEBERGABE.md` | Nichts Geheimes, aber sehr persönlich und umfangreich (Arbeitsweise, Zitate, Zeiten in der Nacht) |
+| Lokaler Pfad mit Benutzernamen | `.npmrc`, `docs/grafik-stil-analyse.md`, `docs/aesthetik/20-basis.md`, einige `$TMPDIR`-Pfade | Harmlos. `.npmrc` stört aber den Workflow |
+| Link auf ein privates claude.ai-Artefakt | `reference/README.md` | Harmlos, für andere nicht erreichbar |
+| Ästhetik- und Ideen-Varianten | `src/aesthetik/`, früher `src/ideas/` | Viel Code, der nicht live geht. Für ein Portfolio eher Ballast |
+| Rock-Salt-Schrift ohne Lizenzdatei | `src/aesthetik/echtheit/assets/` | Siehe Teil 2 |
+| Alte Zweige | `build/overnight`, `design/final`, `design/ideen`, `review/agenten` | Nur lokal (bis auf `build/overnight` im alten Remote). Nicht pushen |
+
+### .gitignore
+
+Deckt ab: `node_modules/`, alle `dist*/`, `.shots/`, `.astro/`, Rohnotizen, `.npm-cache/`, `.worktrees/`, `.playwright-browsers/`, Testberichte, `.venv/`, `incoming/` (außer `.gitkeep`).
+
+Vorschläge (nicht umgesetzt, `.gitignore` ist nicht meine Datei):
+
+- `.DS_Store` ergänzen.
+- `.npmrc` ignorieren und aus dem Index nehmen, oder den Cache-Pfad relativ machen. Der Pfad ist heute ein absoluter Pfad im eigenen Home-Ordner.
+- Optional `.claude/settings.local.json` und `.claude/*.lock` (heute nicht versioniert, aber zur Sicherheit).
+
+### Wege, falls die Geschichte nicht öffentlich sein soll
+
+Nichts davon ist ausgeführt.
+
+1. **Frischer Zweig ohne Geschichte (einfachster Weg).** Einen neuen Zweig mit `git checkout --orphan` aus dem fertigen Stand erzeugen, unerwünschte Dateien weglassen, einen Commit mit der GitHub-noreply-Adresse machen und nur diesen als `main` in ein neues Repo pushen. Die lokale Geschichte bleibt erhalten. Nachteil: der Workflow holt das „Stand“-Datum der Rezepte aus `git log` (`fetch-depth: 0`). Mit einem Commit hätten alle Rezepte dasselbe Datum.
+2. **Ganze Geschichte, aber Mailadresse umschreiben** (`git filter-repo --mailmap`). Ändert alle Commit-IDs. Nur in einer Kopie machen, nie im Arbeitsrepo, solange Agenten laufen.
+3. **Ganze Geschichte so pushen.** Die Uni-Adresse bleibt dann in allen alten Commits sichtbar. Die GitHub-Einstellung „Mail privat halten“ ändert daran nichts.
+4. **Privates Repo mit GitHub Pro.** Pages läuft dann aus dem privaten Repo, nur die Seite ist öffentlich. Kostet Geld; das Portfolio zeigt dann aber keinen Code.
+
+Mein Vorschlag: Weg 1 mit einem kurzen, aufgeräumten Stand (ohne `.claude/`, Protokolle und Ästhetik-Varianten, oder bewusst mit), wenn du den Code als Portfolio zeigen willst und die Arbeitsgeschichte privat bleiben soll. Das „Stand“-Datum dafür fest im Inhalt setzen (Agent-Aufgabe).
+
+---
+
+## Offene Fragen an dich
+
+1. Repo öffentlich mit ganzer Geschichte oder frischer Zweig? Sollen `.claude/`, `CLAUDE.md` und die Protokolle mit rein?
+2. Darf die Uni-Mailadresse öffentlich sichtbar sein?
+3. Eigene Domain oder `valentinstoll.github.io/ph4/`?
+4. Welche Lizenz (Code ja, Inhalte nein)?
+5. Impressum: welche Anschrift?
+6. Wer hat `valentin.jpg` fotografiert, und ist das Wandbild im Hintergrund okay für dich?
+7. Woher kommen die Beton- und Papiertexturen?
+8. Gibt es das Repo `valentinStoll/ph4` auf GitHub noch (privat), oder wird es neu angelegt?
+
+## Quellen
+
+- § 5 DDG: https://www.gesetze-im-internet.de/ddg/__5.html (abgerufen 2026-12-22)
+- § 33 DDG (Bußgeld): https://www.gesetze-im-internet.de/ddg/__33.html (abgerufen 2026-12-22)
+- § 18 MStV: https://www.gesetze-bayern.de/Content/Document/MStV-18 (Fassung gilt ab 01.12.2025, abgerufen 2026-12-22)
+- § 115 MStV (Bußgeld): https://www.gesetze-bayern.de/Content/Document/MStV-115 (abgerufen 2026-12-22)
+- e-recht24, Impressum für die private Homepage (Stand 26.02.2025): https://www.e-recht24.de/impressum/13095-impressum-fuer-die-private-homepage.html
+- IT-Recht Kanzlei, 16 Fragen zur Impressumspflicht (Stand 11.01.2026): https://www.it-recht-kanzlei.de/16-fragen-impressumspflicht-antworten-klarheit.html
+- e-recht24, Datenschutzerklärung für die private Website: https://www.e-recht24.de/datenschutz/13237-datenschutzerklaerung-private-website.html
+- EuGH, Urteil vom 06.11.2003, C-101/01 (Lindqvist): https://curia.europa.eu/juris/liste.jsf?num=C-101/01
+- GitHub Docs, About GitHub Pages (IP-Logs der Besucher): https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages
+- GitHub General Privacy Statement (Stand 27.04.2026; GitHub B.V. für den EWR, DPF): https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+- GitHub Docs, Commit-Mailadresse: https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address
+- Calligraphr, Features („Your fonts are your sole property“): https://www.calligraphr.com/en/features/
+- SIL Open Font License 1.1: https://openfontlicense.org
+- Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
