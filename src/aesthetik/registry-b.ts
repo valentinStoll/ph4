@@ -39,7 +39,7 @@ export const STYLES_B: StyleProposal[] = [
         id: 'b',
         label:
           'Schnitt: Tintenlinie auf halber Höhe, dann öffnet sich die Schrift nach oben und unten',
-        built: false,
+        built: true,
       },
     ],
   },
