@@ -113,7 +113,7 @@ export const STYLES_A: StyleProposal[] = [
         id: 'b',
         label:
           'Blasen steigen als Lücken und platzen an der Oberfläche, die Pegelmarke rastet auf „×2“ (ohne 2203 im Glas von 2203b)',
-        built: false,
+        built: true,
       },
     ],
   },
