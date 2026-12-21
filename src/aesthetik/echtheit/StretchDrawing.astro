@@ -1,0 +1,271 @@
+---
+/**
+ * Drawing 01 "Dehnen" with the proposals of docs/aesthetik/31-echtheit.md,
+ * for the authenticity test page only. The frame, the bowl, the base line,
+ * the arrows and the strip are the ones of the site
+ * (src/components/step-graphics/01-dehnen-falten.astro); what changes is
+ * chosen per proposal:
+ *
+ * - `raster`: "tile" (the 6px raster of the site), "scattered" (set dots, the
+ *   same density) or "grounded" (denser at the bottom, bubbles).
+ * - `line`: "exact" (as on the site), "hand" (dough and hand drawn with a
+ *   slight tremble, a second stroke where the pen pressed, ink where it set
+ *   down, the base line in two pulls) or "boil" (the hand line in three
+ *   states that take turns; with reduced motion only the first shows).
+ * - `hand`: "site" or "drawn" (four finger lengths, wrist, knuckles, nails).
+ */
+import '../../styles/drawing.css';
+import '../../components/step-graphics/step-frame.css';
+import StepCaption from '../../components/step-graphics/StepCaption.astro';
+import {
+  BOWL_BASE_LINE,
+  BOWL_DROP,
+  BOWL_FRAME as FRAME,
+  BOWL_INSIDE,
+  BOWL_WALL,
+} from '../../components/step-graphics/shared-bowl';
+import { HAND, HAND_DETAIL } from '../../components/step-graphics/shared-hand';
+import { wobblePath } from './geometry';
+import {
+  DRAWN_HAND,
+  DRAWN_HAND_GAPS,
+  DRAWN_HAND_JOINTS,
+  DRAWN_HAND_NAILS,
+  STRETCH_FRAMES,
+  doughBubbles,
+  doughDots,
+} from './stretch';
+
+interface Props {
+  /** Unique on the page: prefix of the clip path ids. */
+  uid: string;
+  raster?: 'tile' | 'scattered' | 'grounded';
+  line?: 'exact' | 'hand' | 'boil';
+  hand?: 'site' | 'drawn';
+  /** Which frames to show (1 to 3); all by default. */
+  only?: number[];
+  title?: string;
+}
+
+const {
+  uid,
+  raster = 'tile',
+  line = 'exact',
+  hand = 'site',
+  only = [1, 2, 3],
+  title = 'Dehnen',
+} = Astro.props;
+
+const byHand = line !== 'exact';
+/** States of the hand line: one, or three that take turns ("boil"). */
+const STATES = line === 'boil' ? [0, 1, 2] : [0];
+const outline = hand === 'drawn' ? DRAWN_HAND : HAND;
+const gaps = hand === 'drawn' ? DRAWN_HAND_GAPS : HAND_DETAIL;
+/** Upper ends of the finger gaps: where the pen sets down. */
+const GAP_STARTS: [number, number][] =
+  hand === 'drawn'
+    ? [
+        [-6.9, -21.5],
+        [-0.6, -24.5],
+        [6.5, -22],
+      ]
+    : [
+        [-6, -21],
+        [0, -23],
+        [6, -21],
+      ];
+const baseY = 119.5 + BOWL_DROP;
+
+const frames = STRETCH_FRAMES.map((frame, index) => {
+  const number = index + 1;
+  const seed = 3100 + number * 17;
+  return {
+    ...frame,
+    number,
+    dots: raster === 'tile' ? [] : doughDots(frame, raster, seed),
+    bubbles: raster === 'grounded' ? doughBubbles(frame) : [],
+    states: STATES.map((state) => {
+      const stateSeed = seed + state * 101;
+      const drawn = (d: string, amount: number, wave?: number) =>
+        byHand ? wobblePath(d, { seed: stateSeed + d.length, amount, wave }) : d;
+      return {
+        state,
+        dough: drawn(frame.dough, 0.7, 34),
+        lap: frame.lap && drawn(frame.lap, 0.6, 30),
+        outline: drawn(outline, 0.45, 38),
+        gaps: drawn(gaps, 0.3, 14),
+      };
+    }),
+  };
+}).filter((frame) => only.includes(frame.number));
+const clipId = (part: string, frameNumber: number) => `${uid}-${part}-${frameNumber}`;
+---
+
+<figure
+  class:list={['step-graphic', 'echt-stretch', line === 'boil' && 'echt-stretch--boil']}
+  data-echt-raster={raster}
+  data-echt-line={line}
+  data-echt-hand={hand}
+>
+  <ol class="step-graphic__frames">
+    {frames.map((frame) => (
+      <li class="step-graphic__frame">
+        <svg
+          class="drawing"
+          width={FRAME.width}
+          height={FRAME.height}
+          viewBox={`${FRAME.left} 0 ${FRAME.width} ${FRAME.height}`}
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            <clipPath id={clipId('inside', frame.number)}>
+              <path d={BOWL_INSIDE} />
+            </clipPath>
+            <clipPath id={clipId('frame', frame.number)}>
+              <rect x={FRAME.left} y="0" width={FRAME.width} height={FRAME.height} />
+            </clipPath>
+          </defs>
+          {byHand ? (
+            <>
+              {/* Two pulls along the ruler that overlap for a moment. */}
+              <path class="drawing__thin" d={`M${FRAME.left + 1.5} ${baseY}H127`} />
+              <path
+                class="drawing__thin"
+                d={`M121 ${baseY + 0.35}L${FRAME.left + FRAME.width} ${baseY + 0.15}`}
+              />
+              <circle class="echt-stretch__ink" cx={FRAME.left + 1.5} cy={baseY} r="1" />
+            </>
+          ) : (
+            <path class="drawing__thin" d={BOWL_BASE_LINE} />
+          )}
+          <g transform={`translate(0 ${BOWL_DROP})`}>
+            <g clip-path={`url(#${clipId('inside', frame.number)})`}>
+              {raster !== 'tile' && (
+                <g class="echt-stretch__dots">
+                  {frame.dots.map((dot) => (
+                    <ellipse
+                      cx={dot.x}
+                      cy={dot.y}
+                      rx={dot.rx}
+                      ry={dot.ry}
+                      transform={`rotate(${dot.turn} ${dot.x} ${dot.y})`}
+                    />
+                  ))}
+                </g>
+              )}
+              {frame.bubbles.map((bubble) => (
+                <path class="drawing__thin" stroke-linecap="round" d={bubble} />
+              ))}
+              {frame.states.map(({ state, dough, lap }) => (
+                <g class="echt-stretch__state" data-echt-state={state}>
+                  <path
+                    class:list={['drawing__thin', raster === 'tile' && 'drawing__dots']}
+                    stroke-linejoin="round"
+                    d={dough}
+                  />
+                  {lap && <path class="drawing__thin" stroke-linecap="round" d={lap} />}
+                </g>
+              ))}
+            </g>
+            <path class="drawing__section" d={BOWL_WALL} />
+            {frame.arrow && (
+              <>
+                <path class="drawing__thin" d={frame.arrow.line} />
+                <polygon class="drawing__arrowhead" points={frame.arrow.head} />
+              </>
+            )}
+          </g>
+          <g clip-path={`url(#${clipId('frame', frame.number)})`}>
+            <g
+              transform={`translate(${frame.hand.x} ${frame.hand.y + BOWL_DROP}) rotate(${frame.hand.turn}) scale(-1 1)`}
+            >
+              {frame.states.map(({ state, outline: handOutline, gaps: handGaps }) => (
+                <g class="echt-stretch__state" data-echt-state={state}>
+                  <path
+                    class="drawing__paper drawing__thin"
+                    stroke-linejoin="round"
+                    d={handOutline}
+                  />
+                  <path
+                    class="drawing__thin"
+                    stroke-linecap={byHand ? 'round' : undefined}
+                    d={handGaps}
+                  />
+                  {byHand && (
+                    <path
+                      class="drawing__thin echt-stretch__press"
+                      transform="translate(0.45 0.3)"
+                      d={handOutline}
+                    />
+                  )}
+                </g>
+              ))}
+              {hand === 'drawn' && (
+                <>
+                  <path class="drawing__thin" stroke-linecap="round" d={DRAWN_HAND_JOINTS} />
+                  <path class="drawing__thin" stroke-linecap="round" d={DRAWN_HAND_NAILS} />
+                </>
+              )}
+              {byHand &&
+                GAP_STARTS.map(([x, y]) => (
+                  <circle class="echt-stretch__ink" cx={x} cy={y} r="0.75" />
+                ))}
+            </g>
+          </g>
+        </svg>
+        <StepCaption title={title}>{frame.label}</StepCaption>
+      </li>
+    ))}
+  </ol>
+  <figcaption class="visually-hidden">
+    Dehnen, die Schüssel im Schnitt: Den Teig am Rand greifen, hochziehen und über den restlichen
+    Teig legen.
+  </figcaption>
+</figure>
+
+<style>
+  .echt-stretch__dots ellipse,
+  .echt-stretch__ink {
+    fill: var(--ink);
+    stroke: none;
+  }
+
+  /* The second stroke: only in places, where the pen pressed. */
+  .echt-stretch__press {
+    fill: none;
+    stroke-dasharray: 13 21 7 34 19 11 5 27;
+    stroke-linecap: round;
+  }
+
+  /* "Boil": three drawings of the same line take turns, as in a drawn film.
+   * Without motion only the first one shows. */
+  .echt-stretch--boil .echt-stretch__state:not([data-echt-state='0']) {
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .echt-stretch--boil .echt-stretch__state {
+      animation: echt-boil 1.35s steps(1, end) infinite;
+    }
+
+    .echt-stretch--boil .echt-stretch__state[data-echt-state='1'] {
+      animation-delay: 0.45s;
+    }
+
+    .echt-stretch--boil .echt-stretch__state[data-echt-state='2'] {
+      animation-delay: 0.9s;
+    }
+  }
+
+  @keyframes echt-boil {
+    0% {
+      visibility: visible;
+    }
+
+    33.33%,
+    100% {
+      visibility: hidden;
+    }
+  }
+</style>

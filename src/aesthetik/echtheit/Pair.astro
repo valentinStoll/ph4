@@ -1,0 +1,205 @@
+---
+/**
+ * One before/after pair of the authenticity test page: "heute" (the site as
+ * it is) beside "nachher" (one proposal of docs/aesthetik/31-echtheit.md
+ * applied), with a stable id (E3, E5 …) Valentin can name. A pair may hold a
+ * second version of "nachher" (slot `after-b`); the versions are then E5a
+ * and E5b. The caption says what changed and why; it is a working text and
+ * marked "entwurf".
+ */
+interface Props {
+  /** Stable id, e.g. "E3". */
+  id: string;
+  title: string;
+  /** Number of the proposal in docs/aesthetik/31-echtheit.md. */
+  proposal: number;
+  /** Label of the left side when it is not the site of today (sheet B6). */
+  beforeLabel?: string;
+  /** Label of the first version; with two versions e.g. "a · gleiche dichte". */
+  afterLabel?: string;
+  afterBLabel?: string;
+  /** Sides one below the other on every width (wide content). */
+  stacked?: boolean;
+  /** A sheet of the drawing order in the analysis (B1 to B6) instead of a proposal. */
+  sheet?: boolean;
+  /** Label of the slot `reference` (what the drawing was made after). */
+  referenceLabel?: string;
+}
+
+const {
+  id,
+  title,
+  proposal,
+  beforeLabel = 'heute',
+  afterLabel,
+  afterBLabel,
+  stacked = false,
+  sheet = false,
+  referenceLabel = 'vorbild',
+} = Astro.props;
+const hasB = Astro.slots.has('after-b');
+const anchor = id.toLowerCase();
+---
+
+<section
+  class:list={['echt-pair', stacked && 'echt-pair--stacked']}
+  id={anchor}
+  data-echt-pair={sheet ? undefined : id}
+  data-echt-sheet={sheet ? id : undefined}
+  aria-labelledby={`${anchor}-title`}
+>
+  <header class="echt-pair__head">
+    <span class="echt-pair__id">{id}</span>
+    <h3 class="echt-pair__title" id={`${anchor}-title`}>
+      {title}
+    </h3>
+    <p class="echt-pair__source t-mono">
+      {sheet
+        ? `blatt ${proposal} aus dem zeichen-auftrag`
+        : `vorschlag ${proposal} aus der analyse`}
+    </p>
+  </header>
+  <div class="echt-pair__sides">
+    <figure class="echt-pair__side" data-echt-side="vorher">
+      <figcaption class="echt-pair__label">{beforeLabel}</figcaption>
+      <div class="echt-pair__stage">
+        <slot name="before" />
+      </div>
+    </figure>
+    <figure
+      class="echt-pair__side"
+      data-echt-side="nachher"
+      data-echt-version={hasB ? `${id}a` : id}
+    >
+      <figcaption class="echt-pair__label echt-pair__label--after">
+        {hasB ? `${id}a · ` : ''}
+        {afterLabel ?? 'nachher'}
+      </figcaption>
+      <div class="echt-pair__stage">
+        <slot name="after" />
+      </div>
+    </figure>
+    {hasB && (
+      <figure class="echt-pair__side" data-echt-side="nachher" data-echt-version={`${id}b`}>
+        <figcaption class="echt-pair__label echt-pair__label--after">
+          {id}b · {afterBLabel ?? 'nachher'}
+        </figcaption>
+        <div class="echt-pair__stage">
+          <slot name="after-b" />
+        </div>
+      </figure>
+    )}
+    {Astro.slots.has('reference') && (
+      <figure class="echt-pair__side" data-echt-side="vorbild">
+        <figcaption class="echt-pair__label">{referenceLabel}</figcaption>
+        <div class="echt-pair__stage">
+          <slot name="reference" />
+        </div>
+      </figure>
+    )}
+  </div>
+  <p class="echt-pair__caption">
+    <slot />
+    <span class="draft-tag">entwurf</span>
+  </p>
+</section>
+
+<style>
+  .echt-pair {
+    padding: var(--space-m) 0 var(--space-l);
+    border-top: var(--rule) solid var(--ink);
+    scroll-margin-top: var(--space-l);
+  }
+
+  .echt-pair__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-s);
+    row-gap: 4px;
+  }
+
+  .echt-pair__id {
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: var(--fs-display-l);
+    line-height: 1;
+  }
+
+  .echt-pair__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-m);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .echt-pair__source {
+    margin-left: auto;
+    text-transform: lowercase;
+  }
+
+  .echt-pair__sides {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-m) var(--space-l);
+    margin-top: var(--space-m);
+  }
+
+  .echt-pair--stacked .echt-pair__sides {
+    flex-direction: column;
+  }
+
+  .echt-pair__side {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .echt-pair--stacked .echt-pair__side {
+    width: 100%;
+  }
+
+  .echt-pair__label {
+    display: inline-block;
+    margin-bottom: var(--space-s);
+    padding: 3px 8px 2px;
+    border: var(--rule-thin) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    line-height: 1.4;
+    text-transform: lowercase;
+  }
+
+  .echt-pair__label--after {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .echt-pair__stage {
+    position: relative;
+    max-width: 100%;
+  }
+
+  .echt-pair__caption {
+    max-width: 68ch;
+    margin-top: var(--space-m);
+    font-size: var(--fs-table);
+    line-height: var(--lh-body);
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .echt-pair__source {
+      margin-left: 0;
+      width: 100%;
+    }
+
+    .echt-pair__sides {
+      flex-direction: column;
+    }
+  }
+</style>

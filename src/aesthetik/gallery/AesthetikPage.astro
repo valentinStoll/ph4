@@ -59,6 +59,16 @@ const slots = (stem: string, label: string) =>
           <p>{sentence}</p>
         ))}
       </div>
+      {/* The authenticity test page (docs/aesthetik/31-echtheit.md), in this build only. */}
+      <p class="aesthetik-gallery__more">
+        <a
+          class="aesthetik-gallery__see"
+          href={withBase('/aesthetik/echtheit/')}
+          data-echtheit-link
+        >
+          testseite echtheit: vorher und nachher
+        </a>
+      </p>
     </header>
 
     <section class="aesthetik-gallery__section" aria-labelledby="aesthetik-themen">
@@ -476,6 +486,10 @@ const slots = (stem: string, label: string) =>
   }
 
   .aesthetik-gallery__try,
+  .aesthetik-gallery__more {
+    margin-top: var(--space-s);
+  }
+
   .aesthetik-gallery__see {
     display: inline-flex;
     align-items: center;

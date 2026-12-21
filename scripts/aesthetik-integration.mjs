@@ -6,8 +6,8 @@
 // exist.
 //
 // `astro dev` and the aesthetics build (`npm run build:aesthetik`,
-// PH4_AESTHETIK=1, output dist-aesthetik/): the gallery /aesthetik/ is
-// injected and the check videos from .shots/aesthetik/28-check/videos/ are
+// PH4_AESTHETIK=1, output dist-aesthetik/): the gallery /aesthetik/ and the
+// authenticity test page /aesthetik/echtheit/ are injected and the check videos from .shots/aesthetik/28-check/videos/ are
 // served under /aesthetik-videos/ (dev: a middleware; aesthetics build:
 // copied into dist-aesthetik/). The aesthetics build renders no PDFs,
 // previews or icons of its own; it takes them from dist/.
@@ -120,6 +120,11 @@ export default function aesthetik() {
           injectRoute({
             pattern: '/aesthetik',
             entrypoint: './src/aesthetik/gallery/AesthetikPage.astro',
+          });
+          // Authenticity test page (docs/aesthetik/31-echtheit.md): before/after pairs, nothing on the site.
+          injectRoute({
+            pattern: '/aesthetik/echtheit',
+            entrypoint: './src/aesthetik/echtheit/EchtheitPage.astro',
           });
         } else {
           updateConfig({ vite: { plugins: [aesthetikOffPlugin()] } });

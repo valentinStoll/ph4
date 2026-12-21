@@ -1,0 +1,1175 @@
+---
+/**
+ * Authenticity test page /aesthetik/echtheit/ (Valentin, 2026-12-21: "Setz
+ * alle Vorschläge daraus um, auf einer eigenen Testseite, als Vorher/Nachher,
+ * nichts auf der echten Seite ändern"). Source: docs/aesthetik/31-echtheit.md.
+ *
+ * The route exists only in `astro dev` and in the aesthetics build (injected
+ * by scripts/aesthetik-integration.mjs), never in the normal build. Nothing
+ * here changes a component of the site: "heute" renders the real component,
+ * "nachher" the same component under a local class, or a drawing of this
+ * folder.
+ *
+ * - E1 to E10: one pair per proposal of the analysis, each on its own.
+ * - B1 to B6: the before/after sheets of the drawing order in the analysis,
+ *   where the proposals come together.
+ *
+ * Valentin's answers for this page: the tag may have a small hard shadow,
+ * the 6px raster may go, hand and dough may tremble. The handwriting is his
+ * own font (Leonie Handschrift), which the site uses since 6015722.
+ * Texts on this page are working texts, marked "entwurf".
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DrawingPatterns from '../../components/DrawingPatterns.astro';
+import EquipmentFigure from '../../components/EquipmentFigure.astro';
+import EquipmentSheet from '../../components/EquipmentSheet.astro';
+import FlourBag from '../../components/flour-finder/FlourBag.astro';
+import MarginNote from '../../components/MarginNote.astro';
+import ObjectTagCard from '../../components/ObjectTagCard.astro';
+import OvenSpringLoaf from '../../components/OvenSpringLoaf.astro';
+import PartsList from '../../components/PartsList.astro';
+import SiteStretch from '../../components/step-graphics/01-dehnen-falten.astro';
+import { PANTRY_FLOURS } from '../../lib/flourMixes';
+import { getDefaultVariant, getGeneralFaq, getStarter, getVisibleRecipes } from '../../lib/recipes';
+import { withBase } from '../../lib/url';
+import photoRound from '../../assets/photos/rund.jpg';
+import DrawnBaskets from './DrawnBaskets.astro';
+import Pair from './Pair.astro';
+import PrintedTag from './PrintedTag.astro';
+import StretchDrawing from './StretchDrawing.astro';
+import drawnLoaf from './assets/loaf-rund.webp';
+import { seededRandom } from './geometry';
+import { flourSmudge, foldLine, jarRing, stampWear } from './traces';
+
+const recipes = await getVisibleRecipes();
+const entry = recipes.find((recipe) => recipe.data.code === 'BR-01') ?? recipes[0];
+const recipe = entry.data;
+const variant = getDefaultVariant(recipe);
+const starter = (await getStarter()).data;
+const equipment = (await getGeneralFaq()).flatMap((faq) => faq.equipment ?? []);
+const baskets = equipment.filter((piece) => piece.kind.startsWith('basket'));
+const pot = equipment.find((piece) => piece.kind === 'pot');
+const flour = PANTRY_FLOURS.find((item) => item.id === '1050') ?? PANTRY_FLOURS[0];
+const pdfPreview = withBase(`/pdf/${entry.id}-preview.webp`);
+
+/** Notes of the schedule of this recipe: the word "füttern" stands in two of them. */
+const notes = recipe.plans[0].schedule.notes.slice(0, 3).map((note) => note.text);
+/**
+ * A hand does not hold one angle: every note leans by its own amount, every
+ * word sits a little off the line and is a little bigger or smaller. Fixed
+ * by a seed, so the page is the same on every build.
+ */
+const handRandom = seededRandom(3101);
+const NOTE_LEANS = [1.3, -0.9, 2.7];
+const handWords = (text: string) =>
+  text.split(' ').map((word) => ({
+    word,
+    style: `translate: 0 ${(handRandom() * 2.4 - 1.2).toFixed(2)}px; rotate: ${(handRandom() * 3 - 1.5).toFixed(2)}deg; font-size: ${(96 + handRandom() * 9).toFixed(1)}%`,
+  }));
+const handNotes = notes.map((text, index) => ({
+  text,
+  lean: NOTE_LEANS[index % NOTE_LEANS.length],
+  words: handWords(text),
+}));
+
+const partsProps = {
+  variants: recipe.variants,
+  activeVariant: variant.id,
+  basket: recipe.loaf.basket,
+  yieldLabel: recipe.loaf.yieldLabel,
+  scaledYields: recipe.loaf.scaledYields,
+};
+const feed = {
+  title: 'Fütterung',
+  rows: [
+    { label: 'Verhältnis', value: starter.feeding.ratio },
+    { label: 'Mehl', value: starter.flour },
+    { label: 'Rhythmus', value: starter.feeding.schedule },
+    ...(starter.feeding.storage ? [{ label: 'Lagerung', value: starter.feeding.storage }] : []),
+  ],
+};
+
+const SMUDGE = { width: 84, height: 34 };
+const smudge = flourSmudge(SMUDGE.width, SMUDGE.height);
+const ring = jarRing(36);
+const fold = foldLine(397);
+const wear = stampWear();
+
+// The real parts lists stand here as pictures of themselves (role="img" with
+// a text, the copy inert): eight sections named "Stückliste" would be eight
+// landmarks of one name, and their links lead away from the comparison.
+const PAIRS = [
+  ['E1', 'Handschrift'],
+  ['E2', 'Beton'],
+  ['E3', 'Etikett'],
+  ['E4', 'Papier-Gitter'],
+  ['E5', 'Teig-Raster'],
+  ['E6', 'Strich'],
+  ['E7a', 'Mehlspur'],
+  ['E7b', 'Knick'],
+  ['E7c', 'Glasring'],
+  ['E8', 'Stempel'],
+  ['E9a', 'Gärkörbe'],
+  ['E9b', 'Laib'],
+  ['E9c', 'Hand'],
+  ['E9d', 'Mehltüte'],
+  ['E10', 'Passer'],
+];
+const SHEETS = [
+  ['B1', 'Etikett'],
+  ['B2', 'Dehnen'],
+  ['B3', 'Laib'],
+  ['B4', 'Gärkorb'],
+  ['B5', 'Textur'],
+  ['B6', 'Randnotiz'],
+];
+---
+
+<BaseLayout
+  title="Echtheit"
+  description="Testseite: Vorschläge der Echtheits-Analyse als Vorher und Nachher."
+  noindex
+>
+  <DrawingPatterns />
+  <div class="page echtheit" data-echtheit>
+    <header class="echtheit__head">
+      <p class="t-mono echtheit__kicker">
+        <a href={withBase('/aesthetik/')}>ästhetik-runde</a>, testseite, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="echtheit__title">Echtheit</h1>
+      <p class="echtheit__lead">
+        Jeder Vorschlag der Analyse als Paar: links die Seite, wie sie heute ist, rechts derselbe
+        Teil mit dem Vorschlag. Jedes Paar steht für sich und hat eine Nummer. Darunter die sechs
+        Blätter, auf denen die Vorschläge zusammenkommen.
+        <span class="draft-tag">entwurf</span>
+      </p>
+      <nav class="echtheit__index" aria-label="Paare und Blätter">
+        <ul>
+          {PAIRS.map(([id, name]) => (
+            <li>
+              <a href={`#${id.toLowerCase()}`}>
+                <span class="echtheit__index-id">{id}</span> {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <ul>
+          {SHEETS.map(([id, name]) => (
+            <li>
+              <a href={`#${id.toLowerCase()}`}>
+                <span class="echtheit__index-id">{id}</span> {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <section class="echtheit__section" aria-labelledby="echtheit-paare">
+      <h2 class="echtheit__section-title" id="echtheit-paare">
+        Paare
+      </h2>
+
+      <Pair id="E1" title="Handschrift: kein Wort wie das andere" proposal={1}>
+        <div slot="before" class="echt-notes">
+          {notes.map((text) => (
+            <MarginNote arrowDirection="left" arrowWidth={34} size={14}>
+              {text}
+            </MarginNote>
+          ))}
+        </div>
+        <div slot="after" class="echt-notes">
+          {handNotes.map((note) => (
+            <MarginNote arrowDirection="left" arrowWidth={34} size={14}>
+              <span class="echt-hand" style={`rotate: ${note.lean}deg`}>
+                {note.words.map(({ word, style }) => (
+                  <>
+                    <span class="echt-hand__word" style={style}>
+                      {word}
+                    </span>{' '}
+                  </>
+                ))}
+              </span>
+            </MarginNote>
+          ))}
+        </div>
+        Die Schrift ist seit heute deine eigene; das war der größte Schritt. Was bleibt: Jede Notiz
+        steht im selben Winkel, und jedes Wort sitzt genau auf der Zeile. Nachher neigt sich jede
+        Notiz anders, die Wörter tanzen um gut einen Pixel und sind nicht ganz gleich groß.
+      </Pair>
+
+      <Pair id="E2" title="Beton aus zwei Kachelgrößen" proposal={2} stacked>
+        <div
+          slot="before"
+          class="echt-concrete"
+          role="img"
+          aria-label="Betongrund der Seite, verkleinert: dieselbe Kachel wiederholt sich nebeneinander."
+        ></div>
+        <div
+          slot="after"
+          class="echt-concrete echt-concrete--two"
+          role="img"
+          aria-label="Betongrund aus zwei Kacheln verschiedener Größe übereinander: keine Wiederholung zu sehen."
+        ></div>
+        Beide Flächen zeigen 3024 Pixel Seitenbreite, auf ein Drittel verkleinert. Heute wiederholt
+        sich eine Kachel von 1024 Pixeln; man findet denselben Fleck dreimal. Nachher liegt die
+        zweite Kachel der Seite größer und versetzt darüber, so fällt die Wiederholung nicht mehr
+        auf. Platzhalter: Für echten Beton, echtes Papier und einen echten Stempelabdruck fehlen
+        noch deine Fotos.
+      </Pair>
+
+      <Pair
+        id="E3"
+        title="Etikett als bedrucktes Papier"
+        proposal={3}
+        afterLabel="ohne schatten"
+        afterBLabel="mit kleinem hartem schatten"
+      >
+        <div slot="before" class="echt-tag-stage">
+          <ObjectTagCard entry={entry} uid="echt-e3-before" />
+        </div>
+        <div slot="after" class="echt-tag-stage">
+          <PrintedTag entry={entry} uid="echt-e3-a" />
+        </div>
+        <div slot="after-b" class="echt-tag-stage">
+          <PrintedTag entry={entry} uid="echt-e3-b" shadow />
+        </div>
+        Heute sitzt der schwarze Rand genau auf der Schnittkante, das Gitter ist weiß und beginnt am
+        Rand, Öse, Schnur und Nagel sind Linien und Kreise. Nachher ist das Etikett ein Stück
+        Papier: Der Druck sitzt ungleich innerhalb des Schnitts und ist um einen Hauch verdreht, das
+        Gitter ist gedruckt, die Öse ist ein eigener Ring neben dem Loch, die Schnur hat zwei Fäden,
+        eine Schlaufe und einen Knoten, und die Ecke unten rechts ist vom Greifen abgestoßen. Werte,
+        Schrift und Neigung bleiben. Das Etikett ruht hier; das Schwingen der Seite bliebe.
+      </Pair>
+
+      <Pair id="E4" title="Gitter gedruckt, nicht am Rand" proposal={4}>
+        <div slot="before" class="echt-parts">
+          <div
+            class="echt-picture"
+            role="img"
+            aria-label={`Stückliste von ${recipe.code}, wie sie heute ist: weißes Gitter, das am Rand beginnt.`}
+          >
+            <div inert>
+              <PartsList {...partsProps} idPrefix="echt-e4-before" />
+            </div>
+          </div>
+        </div>
+        <div slot="after" class="echt-parts echt-printed-grid">
+          <div
+            class="echt-picture"
+            role="img"
+            aria-label={`Stückliste von ${recipe.code} auf gedrucktem Gitter, das neben dem Rand beginnt.`}
+          >
+            <div inert>
+              <PartsList {...partsProps} idPrefix="echt-e4-after" />
+            </div>
+          </div>
+        </div>
+        Millimeterpapier mit weißen Linien gibt es nicht, und kein Bogen ist so geschnitten, dass
+        eine Linie genau auf der Kante liegt. Nachher sind die Linien gedruckt, also dunkler als das
+        Papier und schwach, und das Gitter beginnt ein Stück neben dem Rand.
+      </Pair>
+
+      <Pair
+        id="E5"
+        title="Teig aus gesetzten Punkten"
+        proposal={5}
+        afterLabel="gleiche dichte, keine reihen"
+        afterBLabel="mit grund: unten dichter, blasen"
+        stacked
+      >
+        <SiteStretch slot="before" instance="-echt-e5" title="Dehnen" />
+        <StretchDrawing slot="after" uid="echt-e5a" raster="scattered" />
+        <StretchDrawing slot="after-b" uid="echt-e5b" raster="grounded" />
+        Heute ist der Teig eine Kachel von 6 Pixeln: jede Reihe gleich, der Teig hat kein Oben und
+        kein Unten. In a sind es gleich viele Punkte, aber einzeln gesetzt, leicht verschieden groß
+        und nie ganz rund. In b hat das Raster einen Grund: Unten setzt sich der Teig, dort stehen
+        die Punkte dichter; unter der Haut und im hochgezogenen Stück ist er locker, und drei Blasen
+        bleiben frei.
+      </Pair>
+
+      <Pair
+        id="E6"
+        title="Strich mit Schwankung an Hand und Teig"
+        proposal={6}
+        afterLabel="von hand gezogen, steht still"
+        afterBLabel="dieselbe linie zittert"
+        stacked
+      >
+        <SiteStretch slot="before" instance="-echt-e6" title="Dehnen" />
+        <StretchDrawing slot="after" uid="echt-e6a" line="hand" />
+        <StretchDrawing slot="after-b" uid="echt-e6b" line="boil" />
+        Schüssel, Pfeile und Maße bleiben exakt, denn sie sind Werkzeug. Was lebt, ist von Hand
+        gezogen: Die Linie von Teig und Hand schwankt um gut einen halben Pixel, an der Hand liegt
+        stellenweise ein zweiter Zug, wo der Stift fester drückte, am Ansatz der Fingerlinien steht
+        ein Punkt Tinte, und die Grundlinie ist in zwei Zügen gezogen. In b wechseln drei Fassungen
+        derselben Linie, wie im Zeichentrick. Wer Bewegung abgeschaltet hat, sieht b stillstehen.
+      </Pair>
+
+      <Pair id="E7a" title="Mehl, wo man die Liste anfasst" proposal={7}>
+        <div slot="before" class="echt-parts">
+          <div
+            class="echt-picture"
+            role="img"
+            aria-label={`Stückliste von ${recipe.code}, wie sie heute ist.`}
+          >
+            <div inert>
+              <PartsList {...partsProps} idPrefix="echt-e7a-before" />
+            </div>
+          </div>
+        </div>
+        <div slot="after" class="echt-parts echt-trace">
+          <div
+            class="echt-picture"
+            role="img"
+            aria-label={`Stückliste von ${recipe.code} mit einer Mehlspur oben rechts.`}
+          >
+            <div inert>
+              <PartsList {...partsProps} idPrefix="echt-e7a-after" />
+            </div>
+          </div>
+          <svg
+            class="echt-trace__flour"
+            viewBox={`0 0 ${SMUDGE.width} ${SMUDGE.height}`}
+            width={SMUDGE.width}
+            height={SMUDGE.height}
+            aria-hidden="true"
+          >
+            {smudge.map((speck) => (
+              <circle cx={speck.x} cy={speck.y} r={speck.r} />
+            ))}
+          </svg>
+        </div>
+        Eine Spur, ein Ort, ein Grund: Oben rechts greift man das Blatt mit Mehl am Daumen. Die
+        Punkte sind um zwei Stellen gehäuft und werden nach außen weniger. Auf dem hellen Papier
+        sähe man sie kaum, deshalb sitzt die Spur am schwarzen Kopf. Mehr als eine solche Spur pro
+        Bildschirm wäre Kostüm.
+      </Pair>
+
+      <Pair id="E7b" title="Knick im PDF-Blatt" proposal={7}>
+        <div slot="before" class="echt-pdf">
+          <img
+            src={pdfPreview}
+            width="794"
+            height="1123"
+            loading="lazy"
+            alt={`PDF-Blatt ${recipe.code} ${recipe.title}, wie es heute ist.`}
+          />
+        </div>
+        <div slot="after" class="echt-pdf">
+          <img
+            src={pdfPreview}
+            width="794"
+            height="1123"
+            loading="lazy"
+            alt={`PDF-Blatt ${recipe.code} ${recipe.title} mit einem Knick auf halber Höhe.`}
+          />
+          <svg
+            class="echt-pdf__fold"
+            viewBox="0 0 397 5"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path class="echt-pdf__fold-dark" d={fold}></path>
+            <path class="echt-pdf__fold-light" transform="translate(0 1)" d={fold}></path>
+          </svg>
+        </div>
+        Das Blatt wird gefaltet, wenn man es in die Küche mitnimmt: einmal, auf halber Höhe. Der
+        Knick ist eine dunkle und darunter eine helle Linie, fast gerade. Er läge in der Vorschau
+        auf der Seite; ob er auch ins gedruckte PDF gehört, wäre deine Entscheidung.
+      </Pair>
+
+      <Pair id="E7c" title="Ein Ring vom Glas auf dem Starter-Blatt" proposal={7}>
+        <div slot="before" class="echt-parts">
+          <div
+            class="echt-picture"
+            role="img"
+            aria-label={`Blatt „Fütterung“ der Starter-Seite, wie es heute ist.`}
+          >
+            <div inert>
+              <PartsList feed={feed} idPrefix="echt-e7c-before" />
+            </div>
+          </div>
+        </div>
+        <div slot="after" class="echt-parts echt-trace">
+          <div
+            class="echt-picture"
+            role="img"
+            aria-label={`Blatt „Fütterung“ der Starter-Seite mit dem Ring eines Glases unten rechts.`}
+          >
+            <div inert>
+              <PartsList feed={feed} idPrefix="echt-e7c-after" />
+            </div>
+          </div>
+          <svg
+            class="echt-trace__ring"
+            viewBox="-40 -40 80 80"
+            width="80"
+            height="80"
+            aria-hidden="true"
+          >
+            <path d={ring.ring}></path>
+            <path class="echt-trace__ring-pool" d={ring.pool}></path>
+          </svg>
+        </div>
+        Das Glas stand einmal nass auf dem Blatt. Der Ring ist nicht geschlossen und an einer Seite
+        kräftiger, wo das Wasser länger stand. Er sitzt unten rechts und läuft über den Blattrand
+        hinaus.
+      </Pair>
+
+      <Pair id="E8" title="Wortmarke als Stempel" proposal={8}>
+        <div slot="before" class="echt-wordmark-stage">
+          <span class="echt-wordmark echt-wordmark--tile" aria-hidden="true">
+            pH4
+          </span>
+          <span class="visually-hidden">Wortmarke pH4 mit gleichmäßiger Abnutzung.</span>
+        </div>
+        <div slot="after" class="echt-wordmark-stage">
+          <span
+            class="echt-wordmark echt-wordmark--stamp"
+            style={`--echt-wear: ${wear}`}
+            aria-hidden="true"
+          >
+            pH4
+          </span>
+          <span class="visually-hidden">
+            Wortmarke pH4, links satt gedruckt, nach rechts und zum Fuß hin lichter.
+          </span>
+        </div>
+        Heute liegt eine Kachel mit hellen Sprenkeln gleichmäßig über allen Buchstaben. Ein Stempel
+        kommt nie gleichmäßig auf: Nachher ist er links satt, nach rechts und zum Fuß hin hebt er
+        ab, und die Lücken sind kurze Striche in der Richtung, in die die Hand zog. Ob es Abnutzung
+        gibt, ist entschieden; der Vorschlag ändert nur, wo sie sitzt. Die leichte Prägung bleibt.
+      </Pair>
+
+      <Pair id="E9a" title="Gärkörbe nach dem Ding gezeichnet" proposal={9} stacked>
+        <div slot="before" class="echt-equipment">
+          <EquipmentSheet pieces={baskets} />
+        </div>
+        <DrawnBaskets slot="after" />
+        Ein Gärkorb ist ein einziges Rohr, von der Mitte des Bodens bis zum Rand gewickelt. Heute
+        sind es drei gerade Linien und vier Ellipsen. Nachher steigt das Rohr beim runden Korb als
+        Wulst um Wulst, links einen halben Wulst höher als rechts; der ovale Korb ist eine Spirale
+        um ein gerades erstes Stück, das Rohr ist nicht überall gleich dick, und oben sieht man, wo
+        es endet. Maße, Maßlinien und Beschriftung sind unverändert.
+      </Pair>
+
+      <Pair id="E9b" title="Laib nach deinem Foto" proposal={9} referenceLabel="vorbild: dein foto">
+        <div slot="before" class="echt-loaf">
+          <OvenSpringLoaf still label="Gestippelter Laib der Startseite, gebacken." />
+        </div>
+        <div slot="after" class="echt-loaf">
+          <Image
+            src={drawnLoaf}
+            width={900}
+            alt="Gestippelter runder Laib nach dem Foto: schief, mit Mehlspirale, drei Blattschnitten und dunkler Kante am Ohr."
+          />
+        </div>
+        <div slot="reference" class="echt-loaf echt-loaf--photo">
+          <Image
+            src={photoRound}
+            width={520}
+            alt="Foto: mein rundes Brot mit Mehlspirale und Ohr."
+          />
+        </div>
+        Der Laib der Startseite ist ein Körper aus dem Kopf: ein glattes Oval mit einem Schnitt.
+        Nachher derselbe Punkte-Stil, aber nach deinem runden Brot: eine Seite höher, die Spirale
+        des Gärkorbs im Mehl, Risse, wo sich die Haut gedehnt hat, drei Blattschnitte, die
+        verbrannte Kante am Ohr als dunkelste Stelle, Licht von links oben und ein Schatten, auf dem
+        er steht. Die Punkte sind einzeln gesetzt, in zwei Größen. Ohne Animation; der Laib der
+        Startseite bleibt, wie er ist.
+      </Pair>
+
+      <Pair id="E9c" title="Hand mit Knöcheln und Nägeln" proposal={9} stacked>
+        <SiteStretch slot="before" instance="-echt-e9c" title="Dehnen" />
+        <StretchDrawing slot="after" uid="echt-e9c" hand="drawn" />
+        Die Hand von heute ist ein Umriss mit vier gleichen Fingern. Nachher dieselbe Hand am selben
+        Ort: vier Fingerlängen, ein Handgelenk, der Daumenballen, Knöchel und Nägel nur angedeutet.
+        Platzhalter: gezeichnet ohne Vorlage, ein Foto deiner Hand im Teig fehlt noch.
+      </Pair>
+
+      <Pair id="E9d" title="Mehltüte mit Falz und Falte" proposal={9}>
+        <div slot="before" class="echt-bag">
+          <FlourBag flour={flour} href={withBase('/mehl/')} />
+        </div>
+        <div slot="after" class="echt-bag">
+          <FlourBag flour={flour} href={withBase('/mehl/')} />
+          <svg class="drawing echt-bag__folds" viewBox="0 0 132 196" aria-hidden="true">
+            <path class="drawing__thin" d="M6 36L13.5 50.5L14 187.5"></path>
+            <path class="drawing__thin" d="M126 36L118.6 51L118.3 183"></path>
+            <path class="drawing__thin" d="M18 14L21.5 23.5L110.2 23L114 14"></path>
+            <path
+              class="drawing__thin"
+              stroke-linecap="round"
+              d="M14.5 62.5L24.5 49.5L37.6 41.8"
+            ></path>
+            <path class="drawing__thin" d="M6.5 187.5L14 187.5L20.5 193.4"></path>
+          </svg>
+        </div>
+        Die Tüte der Mehl-Auswahl ist heute ein glatter Umriss. Nachher kommen dazu: die
+        Seitenfalten, der Falz unter der Naht, der Bodenfalz und eine einzige Knitterfalte, wo die
+        Tüte schon einmal aufgerollt war. Die Tüten werden gerade an anderer Stelle überarbeitet;
+        dies zeigt nur das Prinzip.
+      </Pair>
+
+      <Pair id="E10" title="Blau einen Hauch neben der Tinte" proposal={10}>
+        <div slot="before" class="echt-register">
+          {pot && (
+            <EquipmentFigure
+              kind="pot"
+              width={pot.width}
+              height={pot.height}
+              accent
+              label={`${pot.name}, ${pot.width}, heute`}
+            />
+          )}
+          <div class="echt-register__loupe" aria-hidden="true">
+            {pot && <EquipmentFigure kind="pot" width={pot.width} height={pot.height} accent />}
+          </div>
+        </div>
+        <div slot="after" class="echt-register echt-register--off">
+          {pot && (
+            <EquipmentFigure
+              kind="pot"
+              width={pot.width}
+              height={pot.height}
+              accent
+              label={`${pot.name}, ${pot.width}, die blaue Maßlinie leicht versetzt`}
+            />
+          )}
+          <div class="echt-register__loupe" aria-hidden="true">
+            {pot && <EquipmentFigure kind="pot" width={pot.width} height={pot.height} accent />}
+          </div>
+        </div>
+        Blau ist die zweite Farbe, und ein zweiter Druckgang trifft nie genau. Nachher sitzt die
+        blaue Maßlinie einen halben Pixel nach rechts unten, für die ganze Seite gleich. Unten
+        dieselbe Stelle vierfach vergrößert. Man sieht es kaum; das ist ein letzter Schliff, kein
+        Hebel.
+      </Pair>
+    </section>
+
+    <section class="echtheit__section" aria-labelledby="echtheit-blaetter">
+      <h2 class="echtheit__section-title" id="echtheit-blaetter">
+        Blätter
+      </h2>
+
+      <Pair
+        id="B1"
+        title="Etikett"
+        proposal={1}
+        sheet
+        afterLabel="ohne schatten"
+        afterBLabel="mit schatten"
+      >
+        <div slot="before" class="echt-sheet-tag">
+          <div class="echt-tag-stage">
+            <ObjectTagCard entry={entry} uid="echt-b1-before" />
+          </div>
+          <div class="echt-loupe" aria-hidden="true">
+            <div class="echt-loupe__zoom">
+              <ObjectTagCard entry={entry} uid="echt-b1-before-zoom" />
+            </div>
+          </div>
+        </div>
+        <div slot="after" class="echt-sheet-tag">
+          <div class="echt-tag-stage">
+            <PrintedTag entry={entry} uid="echt-b1-a" />
+          </div>
+          <div class="echt-loupe" aria-hidden="true">
+            <div class="echt-loupe__zoom">
+              <PrintedTag entry={entry} uid="echt-b1-a-zoom" />
+            </div>
+          </div>
+        </div>
+        <div slot="after-b" class="echt-sheet-tag">
+          <div class="echt-tag-stage">
+            <PrintedTag entry={entry} uid="echt-b1-b" shadow />
+          </div>
+          <div class="echt-loupe" aria-hidden="true">
+            <div class="echt-loupe__zoom">
+              <PrintedTag entry={entry} uid="echt-b1-b-zoom" shadow />
+            </div>
+          </div>
+        </div>
+        Das Etikett in seiner Größe und darunter Öse, Schnur und Nagel dreifach vergrößert. Dort
+        sieht man, was bei normaler Größe nur als Unruhe ankommt: den Ring neben dem Loch, die
+        Fasern am Lochrand, die zwei Fäden, den Knoten, den Abstand zwischen Druck und Schnitt. Der
+        Schatten ist hart, ohne Verlauf, zwei Pixel nach rechts und drei nach unten.
+      </Pair>
+
+      <Pair id="B2" title="Arbeitsschritt 01 „Dehnen“" proposal={2} sheet stacked>
+        <div slot="before" class="echt-stretch-sheet">
+          <SiteStretch instance="-echt-b2" title="Dehnen" />
+          <div class="echt-stretch-loupe" aria-hidden="true">
+            <SiteStretch instance="-echt-b2-zoom" title="Dehnen" />
+          </div>
+        </div>
+        <div slot="after" class="echt-stretch-sheet">
+          <StretchDrawing uid="echt-b2" raster="grounded" line="hand" hand="drawn" />
+          <div class="echt-stretch-loupe" aria-hidden="true">
+            <StretchDrawing
+              uid="echt-b2-zoom"
+              raster="grounded"
+              line="hand"
+              hand="drawn"
+              only={[1]}
+            />
+          </div>
+        </div>
+        Alles zusammen in der Box mit Leiste, 192 Pixel Bild, daneben das erste Bild zweieinhalbfach
+        vergrößert: Schüssel, Pfeile und Maßstab exakt wie heute. Neu sind die Hand mit Knöcheln und
+        Nägeln, der Strich mit Druck, der Teig aus gesetzten Punkten, unten dichter und mit Blasen,
+        die Haut des Teigs mit leichtem Zittern und die Grundlinie in zwei Zügen.
+      </Pair>
+
+      <Pair id="B3" title="Laib" proposal={3} sheet referenceLabel="vorbild: dein foto">
+        <div slot="before" class="echt-loaf">
+          <OvenSpringLoaf still label="Gestippelter Laib der Startseite, gebacken." />
+        </div>
+        <div slot="after" class="echt-loaf">
+          <Image
+            src={drawnLoaf}
+            width={900}
+            alt="Gestippelter runder Laib nach dem Foto, mit Mehlspirale und dunkler Kante am Ohr."
+          />
+        </div>
+        <div slot="reference" class="echt-loaf echt-loaf--photo">
+          <Image
+            src={photoRound}
+            width={520}
+            alt="Foto: mein rundes Brot mit Mehlspirale und Ohr."
+          />
+        </div>
+        Das Blatt prüft nur eine Frage: Wirkt der Laib nach dem Foto echter als aus dem Kopf? Zuerst
+        der Laib der Seite, dann der Laib nach dem Foto, zuletzt das Foto. Gleiche Tinte, gleiche
+        Punkte, kein Grau.
+      </Pair>
+
+      <Pair id="B4" title="Gärkorb oval und rund im Geräteblatt" proposal={4} sheet stacked>
+        <div slot="before" class="echt-equipment">
+          <EquipmentSheet pieces={baskets} />
+        </div>
+        <DrawnBaskets slot="after" />
+        Spirale aus Rohr statt Ellipsen, Wülste statt drei Linien. Der Rand bleibt die sichtbare
+        Kante mit 2 Pixeln, das Rohr ist 1 Pixel, Maßlinien und Beschriftung stehen an derselben
+        Stelle.
+      </Pair>
+
+      <Pair id="B5" title="Textur" proposal={5} sheet>
+        <div slot="before" class="echt-texture">
+          <div
+            class="echt-concrete echt-concrete--sheet"
+            role="img"
+            aria-label="Betongrund der Seite, verkleinert, mit sichtbarer Wiederholung."
+          ></div>
+          <div class="echt-parts">
+            <div
+              class="echt-picture"
+              role="img"
+              aria-label={`Stückliste von ${recipe.code}, wie sie heute ist.`}
+            >
+              <div inert>
+                <PartsList {...partsProps} idPrefix="echt-b5-before" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div slot="after" class="echt-texture">
+          <div
+            class="echt-concrete echt-concrete--sheet echt-concrete--two"
+            role="img"
+            aria-label="Betongrund aus zwei Kachelgrößen, ohne sichtbare Wiederholung."
+          ></div>
+          <div class="echt-parts echt-printed-grid echt-trace">
+            <div
+              class="echt-picture"
+              role="img"
+              aria-label={`Stückliste von ${recipe.code} auf gedrucktem Gitter, mit einer Mehlspur oben rechts.`}
+            >
+              <div inert>
+                <PartsList {...partsProps} idPrefix="echt-b5-after" />
+              </div>
+            </div>
+            <svg
+              class="echt-trace__flour"
+              viewBox={`0 0 ${SMUDGE.width} ${SMUDGE.height}`}
+              width={SMUDGE.width}
+              height={SMUDGE.height}
+              aria-hidden="true"
+            >
+              {smudge.map((speck) => (
+                <circle cx={speck.x} cy={speck.y} r={speck.r} />
+              ))}
+            </svg>
+          </div>
+        </div>
+        Oben der Beton auf ein Drittel verkleinert, unten die Stückliste. Nachher: Beton aus zwei
+        Kachelgrößen, die Stückliste auf gedrucktem Millimeterpapier, dessen Gitter nicht am Rand
+        beginnt, und eine Mehlspur oben rechts, wo man das Blatt greift. Platzhalter: Beton und
+        Papier sind noch die Dateien der Seite, nicht deine Fotos.
+      </Pair>
+
+      <Pair
+        id="B6"
+        title="Randnotiz"
+        proposal={6}
+        sheet
+        beforeLabel="bis 21.12.: gekaufte schrift"
+        afterLabel="heute: deine hand"
+      >
+        <div slot="before" class="echt-notes echt-notes--bought">
+          {notes.map((text) => (
+            <MarginNote arrowDirection="left" arrowWidth={34} size={14}>
+              {text}
+            </MarginNote>
+          ))}
+        </div>
+        <div slot="after" class="echt-notes">
+          {notes.map((text) => (
+            <MarginNote arrowDirection="left" arrowWidth={34} size={14}>
+              {text}
+            </MarginNote>
+          ))}
+        </div>
+        Dieselben drei Notizen. Zuerst in der gekauften Schrift Rock Salt, wie die Seite bis zum
+        21.12. war: „füttern“ steht zweimal da, Buchstabe für Buchstabe gleich. Daneben deine eigene
+        Schrift, wie sie jetzt auf der Seite ist. Dieses Blatt ist schon entschieden; es zeigt nur
+        den Unterschied.
+      </Pair>
+    </section>
+
+    <section class="echtheit__section echtheit__open" aria-labelledby="echtheit-offen">
+      <h2 class="echtheit__section-title" id="echtheit-offen">
+        Offen
+      </h2>
+      <ul>
+        <li>
+          Vorschlag 2, echte Scans: Papier, Beton und Stempelabdruck brauchen deine Fotos. Bis dahin
+          zeigt E2 nur, was ohne sie geht.
+        </li>
+        <li>
+          Vorschlag 9, Knetmaschine und Klinge: Die eine Eigenheit, die nur dein Gerät hat, kenne
+          ich nicht. Dafür fehlt ein Foto.
+        </li>
+        <li>
+          Vorschlag 9, Hand: gezeichnet ohne Vorlage, bis es ein Foto deiner Hand im Teig gibt.
+        </li>
+      </ul>
+      <p>
+        <span class="draft-tag">entwurf</span>
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  @font-face {
+    font-family: 'Echtheit Rock Salt';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./assets/rock-salt-400.woff2') format('woff2');
+  }
+
+  .echtheit {
+    padding-block: var(--space-m) var(--page-end-gap);
+  }
+
+  .echtheit__kicker {
+    text-transform: lowercase;
+  }
+
+  .echtheit__kicker a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .echtheit__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--hero-title-size);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .echtheit__lead {
+    max-width: 60ch;
+    margin-top: var(--space-m);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-body);
+  }
+
+  .echtheit__index {
+    margin-top: var(--space-m);
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    text-transform: lowercase;
+  }
+
+  .echtheit__index ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .echtheit__index a {
+    display: inline-block;
+    padding-block: 6px;
+  }
+
+  .echtheit__index-id {
+    font-weight: 700;
+  }
+
+  .echtheit__section {
+    margin-top: var(--space-xl);
+  }
+
+  .echtheit__section-title {
+    margin-bottom: var(--space-m);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-xl);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .echtheit__open ul {
+    max-width: 68ch;
+    padding-left: 1.2em;
+    font-size: var(--fs-table);
+    line-height: var(--lh-body);
+  }
+
+  .echtheit__open li + li {
+    margin-top: 0.5em;
+  }
+
+  .echtheit__open p {
+    margin-top: var(--space-s);
+  }
+
+  /* ---------- E1, B6: notes ---------- */
+  .echt-notes {
+    display: grid;
+    gap: var(--space-m);
+    width: 300px;
+    max-width: 100%;
+    padding: var(--space-s) 0 var(--space-s) var(--space-xs);
+  }
+
+  .echt-hand {
+    display: inline-block;
+    transform-origin: 0 50%;
+  }
+
+  .echt-hand__word {
+    display: inline-block;
+  }
+
+  /* The bought font of before, at the size it had then (no hand scale). */
+  .echt-notes--bought :global(.margin-note__text) {
+    font-family: 'Echtheit Rock Salt', cursive;
+    font-size: var(--note-size);
+    line-height: 1.5;
+  }
+
+  /* ---------- E2, B5: concrete ---------- */
+  /* A third of the size: 1008px show 3024px of wall. The tile of the site is 1024px. */
+  .echt-concrete {
+    --echt-tile: calc(1024px / 3);
+    width: min(100%, 1008px);
+    height: 200px;
+    border: var(--rule-thin) solid var(--ink);
+    background-color: var(--concrete-tint);
+    background-image: url('/assets/concrete-a.jpg');
+    background-size: var(--echt-tile) var(--echt-tile);
+    background-blend-mode: multiply;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* The second tile of the site, 1.37 times as large and shifted, half
+   * covering: the two never repeat together within a screen. */
+  .echt-concrete--two::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--concrete-tint);
+    background-image: url('/assets/concrete-b.jpg');
+    background-size: calc(var(--echt-tile) * 1.37) calc(var(--echt-tile) * 1.37);
+    background-position: -113px -71px;
+    background-blend-mode: multiply;
+    opacity: 0.5;
+  }
+
+  .echt-concrete--sheet {
+    width: 100%;
+    height: 150px;
+    margin-bottom: var(--space-m);
+  }
+
+  .echt-texture {
+    width: 400px;
+    max-width: 100%;
+  }
+
+  /* ---------- E3, B1: the tag ---------- */
+  .echt-tag-stage {
+    width: 280px;
+    max-width: 100%;
+    padding: 4px 16px 28px 24px;
+  }
+
+  .echt-sheet-tag {
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  /* The eyelet, three times as large. */
+  .echt-loupe {
+    width: 280px;
+    max-width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border: var(--rule-thin) solid var(--ink);
+  }
+
+  .echt-loupe__zoom {
+    zoom: 3;
+    width: 232px;
+    padding: 3px 0 0 6px;
+  }
+
+  /* ---------- E4, E7, B5: the parts list ---------- */
+  .echt-parts {
+    position: relative;
+    width: 400px;
+    max-width: 100%;
+  }
+
+  /* Printed grid: ink at low strength, and the sheet is cut somewhere in the
+   * pattern, not on a line. */
+  .echt-printed-grid :global(.mm-paper) {
+    background:
+      linear-gradient(rgb(10 10 10 / 0.06) 1px, transparent 1px) 3px 5px / 8px 8px,
+      linear-gradient(90deg, rgb(10 10 10 / 0.06) 1px, transparent 1px) 3px 5px / 8px 8px,
+      linear-gradient(rgb(10 10 10 / 0.12) 1px, transparent 1px) 27px 21px / 40px 40px,
+      linear-gradient(90deg, rgb(10 10 10 / 0.12) 1px, transparent 1px) 27px 21px / 40px 40px,
+      linear-gradient(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.62)),
+      url('/assets/paper-fine.jpg') 0 0 / var(--tile-paper) var(--tile-paper) var(--sheet);
+  }
+
+  .echt-trace {
+    overflow: hidden;
+  }
+
+  .echt-trace__flour {
+    position: absolute;
+    top: -9px;
+    right: -16px;
+    pointer-events: none;
+    fill: rgb(255 255 255 / 0.9);
+  }
+
+  .echt-trace__ring {
+    position: absolute;
+    right: -22px;
+    bottom: -26px;
+    pointer-events: none;
+    fill: none;
+    stroke: rgb(10 10 10 / 0.16);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+  }
+
+  .echt-trace__ring-pool {
+    stroke-width: 2.2;
+    stroke: rgb(10 10 10 / 0.1);
+  }
+
+  /* ---------- E7b: the PDF sheet ---------- */
+  .echt-pdf {
+    position: relative;
+    width: 397px;
+    max-width: 100%;
+    border: var(--rule-thin) solid var(--ink);
+  }
+
+  .echt-pdf img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .echt-pdf__fold {
+    position: absolute;
+    top: calc(50% - 2px);
+    left: 0;
+    width: 100%;
+    height: 5px;
+    fill: none;
+  }
+
+  .echt-pdf__fold path {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1px;
+  }
+
+  .echt-pdf__fold-dark {
+    stroke: rgb(10 10 10 / 0.2);
+  }
+
+  .echt-pdf__fold-light {
+    stroke: rgb(255 255 255 / 0.85);
+  }
+
+  /* ---------- E8: the wordmark (styles of the home page, src/pages/index.astro) ---------- */
+  .echt-wordmark-stage {
+    padding: 0 var(--space-s) var(--space-xs) 0;
+  }
+
+  .echt-wordmark {
+    display: inline-block;
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: 240px;
+    line-height: 0.82;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    background-color: var(--ink);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(-1px -1px 0 rgb(255 255 255 / 0.5))
+      drop-shadow(1px 2px 1px rgb(10 10 10 / 0.34));
+  }
+
+  .echt-wordmark--tile {
+    background-image: url('/assets/wear-fine.png');
+    background-size: 256px 256px;
+    background-repeat: repeat;
+  }
+
+  .echt-wordmark--stamp {
+    background-image: var(--echt-wear);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+
+  @media (forced-colors: active) {
+    .echt-wordmark {
+      background: none;
+      color: CanvasText;
+      filter: none;
+    }
+  }
+
+  /* ---------- E9b, B3: the loaf ---------- */
+  .echt-loaf {
+    width: 400px;
+    max-width: 100%;
+  }
+
+  .echt-loaf :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .echt-loaf:not(.echt-loaf--photo) :global(img) {
+    mix-blend-mode: multiply;
+  }
+
+  .echt-loaf--photo {
+    width: 300px;
+  }
+
+  /* ---------- E9a, B4: the equipment sheet with two pieces ---------- */
+  .echt-equipment :global(.equipment-sheet__pieces) {
+    grid-template-columns: repeat(2, 200px);
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .echt-equipment :global(.equipment-sheet__pieces) {
+      grid-template-columns: 200px;
+    }
+  }
+
+  /* ---------- B2: the first frame, 2.5 times as large ---------- */
+  .echt-stretch-sheet {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-m);
+  }
+
+  .echt-stretch-loupe {
+    width: 320px;
+    max-width: 100%;
+    height: 300px;
+    overflow: hidden;
+    border: var(--rule-thin) solid var(--ink);
+    background: var(--sheet);
+  }
+
+  .echt-stretch-loupe > :global(*) {
+    zoom: 2.5;
+    margin: -78px 0 0 -62px;
+  }
+
+  /* ---------- E9d: the flour bag ---------- */
+  .echt-bag {
+    position: relative;
+    width: 132px;
+    padding-top: 12px;
+  }
+
+  .echt-bag__folds {
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 132px;
+    height: 196px;
+    pointer-events: none;
+  }
+
+  /* ---------- E10: register ---------- */
+  .echt-register {
+    display: grid;
+    gap: var(--space-s);
+    padding: var(--space-s);
+    border: var(--rule) solid var(--ink);
+    background: var(--sheet);
+    --drawing-paper: var(--sheet);
+  }
+
+  .echt-register--off :global(.drawing__measure) {
+    translate: 0.5px 0.5px;
+  }
+
+  /* The left end of the blue measure, four times as large. */
+  .echt-register__loupe {
+    width: 200px;
+    height: 120px;
+    overflow: hidden;
+    border: var(--rule-thin) solid var(--ink);
+  }
+
+  .echt-register__loupe :global(svg) {
+    zoom: 4;
+    margin: -112px 0 0 -14px;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .echt-wordmark {
+      font-size: 150px;
+    }
+  }
+</style>

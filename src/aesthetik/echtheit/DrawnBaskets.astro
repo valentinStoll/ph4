@@ -1,0 +1,160 @@
+---
+/**
+ * The two cane baskets of the equipment sheet, drawn after the thing
+ * (docs/aesthetik/31-echtheit.md, proposal 9, sheet 4), for the authenticity
+ * test page only. Frame, scale, dimension lines, labels and captions are
+ * those of EquipmentFigure and EquipmentSheet; only the basket is new.
+ */
+import '../../styles/drawing.css';
+import { ovalBasket, roundBasket } from './baskets';
+
+const oval = ovalBasket();
+const round = roundBasket();
+const SCALE = 1.25;
+const pieces = [
+  {
+    kind: 'basket-round',
+    name: 'Gärkorb rund',
+    width: 'ø 22 cm',
+    height: '9,5 cm',
+    detail: '',
+    span: { x: [26, 114], y: [58, 96] },
+    accent: true,
+  },
+  {
+    kind: 'basket-oval',
+    name: 'Gärkorb oval',
+    width: '25 cm',
+    height: '15 cm',
+    detail: '8 cm hoch',
+    span: { x: [20, 120], y: [36, 96] },
+    accent: false,
+  },
+];
+---
+
+<div class="echt-baskets" data-echt-baskets>
+  <ul class="echt-baskets__pieces">
+    {pieces.map((piece) => (
+      <li class="echt-baskets__piece">
+        <svg
+          class="drawing drawing--scale-125"
+          viewBox="0 0 160 124"
+          width={160 * SCALE}
+          height={124 * SCALE}
+          role="img"
+          aria-label={`${piece.name}, ${piece.width}, ${piece.height}`}
+          focusable="false"
+        >
+          {piece.kind === 'basket-round' ? (
+            <>
+              <path class="drawing__edge" stroke-linejoin="round" d={round.outline} />
+              <path class="drawing__thin" d={round.grooves} />
+            </>
+          ) : (
+            <>
+              <path class="drawing__thin" stroke-linecap="round" d={oval.coil} />
+              <path class="drawing__edge" d={oval.rim} />
+              <path class="drawing__thin" d={oval.end} />
+            </>
+          )}
+          <path
+            class={piece.accent ? 'drawing__measure' : 'drawing__thin'}
+            d={`M${piece.span.x[0]} 106H${piece.span.x[1]}M${piece.span.x[0]} 101V111M${piece.span.x[1]} 101V111`}
+          />
+          <text
+            class="drawing__label"
+            x={(piece.span.x[0] + piece.span.x[1]) / 2}
+            y="120"
+            text-anchor="middle"
+          >
+            {piece.width}
+          </text>
+          <path
+            class="drawing__thin"
+            d={`M140 ${piece.span.y[0]}V${piece.span.y[1]}M135 ${piece.span.y[0]}H145M135 ${piece.span.y[1]}H145`}
+          />
+          <text
+            class="drawing__label"
+            x="153"
+            y={(piece.span.y[0] + piece.span.y[1]) / 2}
+            text-anchor="middle"
+            transform={`rotate(-90 153 ${(piece.span.y[0] + piece.span.y[1]) / 2})`}
+          >
+            {piece.height}
+          </text>
+        </svg>
+        <span class="echt-baskets__name" aria-hidden="true">
+          {piece.name}
+        </span>
+        <span class="echt-baskets__detail">{piece.detail}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  /* The sheet of EquipmentSheet.astro, for two pieces. */
+  .echt-baskets {
+    width: fit-content;
+    max-width: 100%;
+    padding: var(--space-s) var(--space-s) var(--space-xs);
+    border: var(--rule) solid var(--ink);
+    background: var(--sheet);
+    --drawing-paper: var(--sheet);
+  }
+
+  .echt-baskets__pieces {
+    display: grid;
+    grid-template-columns: repeat(2, 200px);
+    column-gap: var(--space-m);
+    row-gap: var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .echt-baskets__piece {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 0;
+    justify-items: start;
+    align-items: end;
+  }
+
+  .echt-baskets__piece svg {
+    flex: none;
+    max-width: none;
+  }
+
+  .echt-baskets__name {
+    align-self: start;
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-xs);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .echt-baskets__detail {
+    align-self: start;
+    min-height: 15px;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.5;
+    text-transform: lowercase;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .echt-baskets {
+      width: auto;
+    }
+
+    .echt-baskets__pieces {
+      grid-template-columns: 200px;
+    }
+  }
+</style>

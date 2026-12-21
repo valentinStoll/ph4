@@ -1,0 +1,356 @@
+---
+/**
+ * The hang tag as a printed piece of paper (docs/aesthetik/31-echtheit.md,
+ * proposal 3), for the authenticity test page only. The Schriftfeld inside
+ * is the real one (TitleBlock, BakersFields, the bread of the flour finder,
+ * as in src/components/ObjectTagCard.astro): values, type and the 3° of the
+ * tag stay. What changes is the object around it:
+ *
+ * - the printed frame sits inside the cut edge, not on it, by a different
+ *   amount on every side, and is turned 0.35° against the cut;
+ * - the grid is printed (ink, faint), does not start at the edge and turns
+ *   with the print;
+ * - the eyelet is a ring of its own, darker paper, a little off the hole,
+ *   with fibres at the punched edge;
+ * - the string has a thickness: two strands twisted, a loop round the nail,
+ *   a knot above the tag;
+ * - one trace with a reason: the lower right corner, where the tag is
+ *   gripped, is worn round and creased;
+ * - `shadow`: a small hard shadow on the wall (Valentin's question; no blur).
+ *
+ * The tag rests; the swing of the site (2307b) is not rebuilt here.
+ */
+import TitleBlock from '../../components/TitleBlock.astro';
+import BakersFields from '../../components/BakersFields.astro';
+import BreadDrawing from '../../components/flour-finder/BreadDrawing.astro';
+import { BREAD_KINDS } from '../../lib/breadDrawings';
+import { getDefaultVariant, type RecipeEntry } from '../../lib/recipes';
+import { formatRevisionStamp, recipeRevisionDate } from '../../lib/recipeStand';
+import { seededRandom, smoothPath, type Point } from './geometry';
+
+interface Props {
+  entry: RecipeEntry;
+  /** Unique on the page: the clip path id of the bread drawing. */
+  uid: string;
+  shadow?: boolean;
+}
+
+const { entry, uid, shadow = false } = Astro.props;
+const recipe = entry.data;
+const defaultVariant = getDefaultVariant(recipe);
+const breadKind = BREAD_KINDS[recipe.code];
+
+/**
+ * The string, in the px of the tag's box: the nail at 20 / 5, the hole at
+ * 20.6 / 33 (the tag hangs a little off the plumb line: nothing made hangs
+ * exactly under its nail). Two strands turn round each other between the
+ * loop at the nail and the knot above the tag.
+ */
+const NAIL: Point = [20, 5];
+const KNOT: Point = [20.9, 21.5];
+const HOLE: Point = [20.6, 33];
+const random = seededRandom(3103);
+const strand = (phase: number): string => {
+  const points: Point[] = [];
+  const from: Point = [NAIL[0] + 0.3, NAIL[1] + 4.2];
+  const steps = 14;
+  for (let step = 0; step <= steps; step++) {
+    const t = step / steps;
+    // Loose at the nail, tight at the knot.
+    const swing = (1.5 - 0.7 * t) * Math.sin(t * 9.2 + phase) + (random() - 0.5) * 0.25;
+    points.push([from[0] + (KNOT[0] - from[0]) * t + swing, from[1] + (KNOT[1] - from[1]) * t]);
+  }
+  return smoothPath(points);
+};
+const strands = [strand(0.4), strand(0.4 + Math.PI)];
+/** Fibres at the punched edge of the hole: short strokes that leave the edge at their own angle. */
+const fibres = Array.from({ length: 7 }, (_, index) => {
+  const angle = (index / 7) * 6.283 + random() * 0.7;
+  const inner = 3.5 + random() * 0.5;
+  const outer = inner - 1 - random() * 0.9;
+  const lean = angle + (random() - 0.5) * 0.9;
+  return `M${(inner * Math.cos(angle)).toFixed(2)} ${(inner * Math.sin(angle)).toFixed(2)}L${(outer * Math.cos(lean)).toFixed(2)} ${(outer * Math.sin(lean)).toFixed(2)}`;
+}).join('');
+---
+
+<div class:list={['echt-tag', shadow && 'echt-tag--shadow']} data-echt-tag>
+  <div class="echt-tag__card">
+    {shadow && <div class="echt-tag__shadow echt-tag__shape" />}
+    <div class="echt-tag__cut echt-tag__shape">
+      <div class="echt-tag__print">
+        <div class="echt-tag__face">
+          <div class="echt-tag__strip"></div>
+          <TitleBlock
+            fields={[
+              { label: 'objekt', value: recipe.title, object: true, hideOnMobile: true },
+              { label: 'blatt', value: recipe.code },
+              {
+                label: 'plan',
+                perPlan: Object.fromEntries(recipe.plans.map((plan) => [plan.id, plan.label])),
+                hideOnMobile: true,
+              },
+              {
+                label: 'dauer',
+                perPlan: Object.fromEntries(recipe.plans.map((plan) => [plan.id, plan.duration])),
+                hideOnMobile: true,
+              },
+              { label: 'stand', value: formatRevisionStamp(recipeRevisionDate(entry)) },
+            ]}
+            activePlan={recipe.plans[0].id}
+            class="echt-tag__block"
+          >
+            <BakersFields
+              slot="second-row"
+              variants={recipe.variants}
+              activeVariant={defaultVariant.id}
+            />
+            {breadKind && <BreadDrawing slot="drawing" kind={breadKind} uid={uid} />}
+          </TitleBlock>
+        </div>
+      </div>
+      {/* The reinforcing ring: its own paper, glued on a little beside the hole. */}
+      <svg class="echt-tag__ring" viewBox="-11 -11 22 22" width="22" height="22" aria-hidden="true">
+        <path
+          class="echt-tag__ring-paper"
+          fill-rule="evenodd"
+          d="M-9.2 0.6A9.4 9.1 0 1 0 9.6 0.6A9.4 9.1 0 1 0 -9.2 0.6ZM-4.6 -0.4A4 4 0 1 0 3.4 -0.4A4 4 0 1 0 -4.6 -0.4Z"
+        ></path>
+        <path class="echt-tag__fibres" transform="translate(-0.6 -0.4)" d={fibres}></path>
+      </svg>
+      {/* The grip corner: a crease where the paper gave way. */}
+      <svg class="echt-tag__crease" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path d="M3.5 15.2C6.5 11.8 10.4 7.9 15.4 4.6"></path>
+      </svg>
+    </div>
+  </div>
+  <svg class="echt-tag__string" viewBox="0 0 44 40" width="44" height="40" aria-hidden="true">
+    {/* The loop round the nail. */}
+    <path
+      d={`M${NAIL[0] - 2.9} ${NAIL[1] + 1}C${NAIL[0] - 4.4} ${NAIL[1] - 4.6} ${NAIL[0] + 4.9} ${NAIL[1] - 4.4} ${NAIL[0] + 3.1} ${NAIL[1] + 1.3}C${NAIL[0] + 2.4} ${NAIL[1] + 3.2} ${NAIL[0] + 0.9} ${NAIL[1] + 3.6} ${NAIL[0] + 0.3} ${NAIL[1] + 4.2}C${NAIL[0] - 1} ${NAIL[1] + 3.4} ${NAIL[0] - 2.4} ${NAIL[1] + 2.9} ${NAIL[0] - 2.9} ${NAIL[1] + 1}`}
+    ></path>
+    {strands.map((d) => (
+      <path d={d} />
+    ))}
+    {/* Through the hole: one strand in front of the paper. */}
+    <path
+      d={`M${KNOT[0] - 0.4} ${KNOT[1] + 1}C${KNOT[0] - 1.2} ${KNOT[1] + 5} ${HOLE[0] + 0.9} ${HOLE[1] - 5} ${HOLE[0]} ${HOLE[1] + 0.6}`}
+    ></path>
+    {/* The knot and its two ends. */}
+    <path
+      class="echt-tag__knot"
+      d={`M${KNOT[0] - 2.1} ${KNOT[1] - 0.9}L${KNOT[0] - 0.4} ${KNOT[1] - 1.9}L${KNOT[0] + 1.9} ${KNOT[1] - 1.1}L${KNOT[0] + 2.3} ${KNOT[1] + 0.7}L${KNOT[0] + 0.5} ${KNOT[1] + 1.9}L${KNOT[0] - 1.7} ${KNOT[1] + 1.2}Z`}
+    ></path>
+    <path
+      d={`M${KNOT[0] + 1.8} ${KNOT[1] - 0.6}C${KNOT[0] + 4.2} ${KNOT[1] - 2.2} ${KNOT[0] + 5.3} ${KNOT[1] - 1} ${KNOT[0] + 6.7} ${KNOT[1] - 2.6}`}
+    ></path>
+    <path
+      d={`M${KNOT[0] + 2} ${KNOT[1] + 0.6}C${KNOT[0] + 3.6} ${KNOT[1] + 1.4} ${KNOT[0] + 4.4} ${KNOT[1] + 3.1} ${KNOT[0] + 4.1} ${KNOT[1] + 4.9}`}
+    ></path>
+    {/* The nail: its head is no exact circle. */}
+    <path
+      class="echt-tag__nail"
+      d={`M${NAIL[0] - 3.9} ${NAIL[1] + 0.3}C${NAIL[0] - 4.1} ${NAIL[1] - 2.6} ${NAIL[0] - 1.6} ${NAIL[1] - 4} ${NAIL[0] + 0.6} ${NAIL[1] - 3.8}C${NAIL[0] + 3} ${NAIL[1] - 3.5} ${NAIL[0] + 4.3} ${NAIL[1] - 1.5} ${NAIL[0] + 3.9} ${NAIL[1] + 0.9}C${NAIL[0] + 3.5} ${NAIL[1] + 3} ${NAIL[0] + 1.4} ${NAIL[1] + 4.1} ${NAIL[0] - 0.7} ${NAIL[1] + 3.8}C${NAIL[0] - 2.6} ${NAIL[1] + 3.4} ${NAIL[0] - 3.8} ${NAIL[1] + 2.2} ${NAIL[0] - 3.9} ${NAIL[1] + 0.3}Z`}
+    ></path>
+  </svg>
+</div>
+
+<style>
+  .echt-tag {
+    /* The hole, from the tag's left and top edge (as in ObjectTag). */
+    --tag-hole-x: 20px;
+    --tag-hole-y: 15px;
+    --tag-string: 18px;
+    /* Darker than the sheet: the paper of the reinforcing ring. */
+    --echt-ring-paper: #d8d2c4;
+    position: relative;
+    width: var(--object-tag-width, 232px);
+    max-width: 100%;
+    padding-top: var(--tag-string);
+  }
+
+  .echt-tag__card {
+    position: relative;
+    rotate: 3deg;
+    transform-origin: var(--tag-hole-x) var(--tag-hole-y);
+  }
+
+  /* The cut: two bevels that are not twins, edges that are not ruled, and
+   * the lower right corner worn round where the tag is gripped. */
+  .echt-tag__shape {
+    clip-path: polygon(
+      12.5px 0.4px,
+      38% 0,
+      71% 0.5px,
+      calc(100% - 10.6px) 0.2px,
+      calc(100% - 0.3px) 11.4px,
+      100% 37%,
+      calc(100% - 0.6px) 72%,
+      calc(100% - 0.4px) calc(100% - 8.5px),
+      calc(100% - 1.6px) calc(100% - 4.6px),
+      calc(100% - 4.2px) calc(100% - 1.8px),
+      calc(100% - 8.6px) calc(100% - 0.5px),
+      57% 100%,
+      24% calc(100% - 0.5px),
+      0.3px calc(100% - 0.2px),
+      0.6px 46%,
+      0 12.1px
+    );
+  }
+
+  .echt-tag__cut {
+    position: relative;
+    /* Print inside the cut: a different margin on every side. */
+    padding: 3.5px 4.5px 3px 3px;
+    background:
+      linear-gradient(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.62)),
+      url('/assets/paper-fine.jpg') 37px 91px / var(--tile-paper) var(--tile-paper) var(--sheet);
+    /* The punched hole (a hard-edged cut-out, as in ObjectTag). */
+    -webkit-mask: radial-gradient(
+      circle 3.6px at calc(var(--tag-hole-x) + 0.6px) var(--tag-hole-y),
+      transparent 96%,
+      #000 100%
+    );
+    mask: radial-gradient(
+      circle 3.6px at calc(var(--tag-hole-x) + 0.6px) var(--tag-hole-y),
+      transparent 96%,
+      #000 100%
+    );
+  }
+
+  /* Small, hard, no blur: the tag lies a few millimetres off the wall, the
+   * light comes from the upper left (as at the logo). */
+  .echt-tag__shadow {
+    position: absolute;
+    inset: 0;
+    translate: 2px 3px;
+    background: rgb(10 10 10 / 0.3);
+  }
+
+  /* The printed frame: ink, 2px, with the bevels of the print (they are the
+   * printer's, so they are exact), turned a hair against the cut. */
+  .echt-tag__print {
+    --echt-bevel: 10.5px;
+    padding: var(--rule);
+    background: var(--ink);
+    rotate: 0.35deg;
+    clip-path: polygon(
+      var(--echt-bevel) 0,
+      calc(100% - var(--echt-bevel)) 0,
+      100% var(--echt-bevel),
+      100% 100%,
+      0 100%,
+      0 var(--echt-bevel)
+    );
+  }
+
+  .echt-tag__face {
+    --echt-bevel-inner: calc(10.5px - var(--rule) * 0.586);
+    /* Printed grid: ink, faint, and it does not begin at the edge. */
+    background:
+      linear-gradient(rgb(10 10 10 / 0.06) 1px, transparent 1px) 3px 5px / 8px 8px,
+      linear-gradient(90deg, rgb(10 10 10 / 0.06) 1px, transparent 1px) 3px 5px / 8px 8px,
+      linear-gradient(rgb(10 10 10 / 0.12) 1px, transparent 1px) 19px 29px / 40px 40px,
+      linear-gradient(90deg, rgb(10 10 10 / 0.12) 1px, transparent 1px) 19px 29px / 40px 40px,
+      linear-gradient(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.62)),
+      url('/assets/paper-fine.jpg') 37px 91px / var(--tile-paper) var(--tile-paper) var(--sheet);
+    clip-path: polygon(
+      var(--echt-bevel-inner) 0,
+      calc(100% - var(--echt-bevel-inner)) 0,
+      100% var(--echt-bevel-inner),
+      100% 100%,
+      0 100%,
+      0 var(--echt-bevel-inner)
+    );
+  }
+
+  .echt-tag__strip {
+    height: 23px;
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  .echt-tag__ring {
+    position: absolute;
+    /* Glued on by hand: 0.8px right of the hole, 0.5px below it. */
+    top: calc(var(--tag-hole-y) - 11px + 0.5px);
+    left: calc(var(--tag-hole-x) - 11px + 0.8px);
+    overflow: visible;
+  }
+
+  .echt-tag__ring-paper {
+    fill: var(--echt-ring-paper);
+    stroke: rgb(10 10 10 / 0.34);
+    stroke-width: 0.6;
+  }
+
+  .echt-tag__fibres {
+    fill: none;
+    stroke: var(--echt-ring-paper);
+    stroke-width: 0.6;
+    stroke-linecap: round;
+  }
+
+  .echt-tag__crease {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    fill: none;
+    stroke: rgb(10 10 10 / 0.3);
+    stroke-width: 0.7;
+    stroke-linecap: round;
+  }
+
+  .echt-tag__string {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .echt-tag__knot,
+  .echt-tag__nail {
+    fill: var(--ink);
+    stroke: none;
+  }
+
+  /* The Schriftfeld inside, as in ObjectTag: no frame and no paper of its
+   * own, the small cells. */
+  .echt-tag :global(.echt-tag__block) {
+    --title-block-row: 37px;
+    --title-block-pad-x: 8px;
+    --title-block-pad-y: 4px;
+    border: 0;
+    background: none;
+  }
+
+  .echt-tag :global(.echt-tag__block dt),
+  .echt-tag :global(.echt-tag__block dd) {
+    line-height: 1.4;
+  }
+
+  .echt-tag :global(.echt-tag__block .title-block__object) {
+    font-size: var(--fs-display-s);
+    line-height: 1.15;
+  }
+
+  .echt-tag :global(.echt-tag__block .title-block__top) {
+    min-height: 0;
+  }
+
+  .echt-tag :global(.echt-tag__block dd) {
+    font-size: 11px;
+  }
+
+  .echt-tag :global(.echt-tag__block .title-block__drawing > svg) {
+    width: 60px;
+  }
+
+  .echt-tag :global(.echt-tag__block .title-block__field--object) {
+    padding-right: 0;
+  }
+</style>
