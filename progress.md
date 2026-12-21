@@ -1577,3 +1577,59 @@ Planned order (2–3 agents; read-only first, editing tasks one after another, t
 > 6. Die neuen Wörter passen.
 
 - [x] M5 (Opus) V3 Sieb: 0ea6849, 4886669, 652183c, 9423912. SieveDiagram (wide from 1340 px, narrow 276 px for 1024–1339), hidden on phones; SmallFlourBag 56 px on a shelf line; chapter markers as ink fields (focus corners in paper colour). Phone row: name, then protein below without leader (as the mockup; replaces M4's leader unit). Dead MS3 code removed. Open: round10:152 expects no SVG in #speisekarte (M4's note arrow), test fix pending. Question for Valentin: a middle size from ~1200 px. Shots .shots/mehl-5/.
+
+## Valentin's answers and the second authenticity round (2026-12-22, ~00:10, verbatim)
+
+> LAIB
+> - Ohrhöhe 1,5 cm: passt.
+> - Rissfläche: egal, passt schon.
+> - Linie unter dem Ohr: ja, unruhiger.
+> - Ich finde die Grafik echt schon gut, würde aber gerne noch 2 weitere Varianten von Grafik und Animation sehen. Es soll wirklich so natürlich wie möglich sein, wie das Brot aufgeht: bisschen unregelmäßig, der Schnitt am Anfang nicht ganz gerade, sondern mit leichter Rundung, kleine Mikrorisse beim Aufgehen usw.
+>
+> STARTER
+> - Fragen 1–5: passt alles soweit. Nur "kultur / weizensauer" wird zu "sauerteigkultur weizen".
+> - Das Mikrobiom-Bild nur noch zentrieren, unter dem anderen Bild.
+> - Oben bei der Anleitung die Grafik anders darstellen. Hier passt es glaube ich, das gar nicht als Bildreihe im Kasten zu machen, sondern die 4 Schritte ausgebreitet nebeneinander. Dann füllt es auch wieder die Seite aus.
+>
+> MEHL-SEITE
+> - Mittlere Größe ab etwa 1200 px: ja, von mir aus.
+>
+> ECHTHEIT, bitte umsetzen:
+> - E1, E2: passt.
+> - E3b: ja.
+> - E4: nicht, höchstens die Verschiebung des Gitters. Der Kontrast mit schwarzen Linien ist mir zu hoch. Vorstellen könnte ich mir eine sehr abgeschwächte Version, gerne nochmal zeigen und den Vergleich machen.
+> - E5a: dann für alle Grafiken anpassen.
+> - E6a: passt gut, dann wirkt die Grafik skizzenhafter.
+> - E7a: ja. E7b: nein. E7c: nein, checkt man nicht.
+> - E8: nein, ist zu extrem, und dass es ein Stempel ist, checkt man auch nicht.
+> - E9a: ja. E9b: nein, sieht nicht gut aus. E9c: nein, sieht nicht gut aus. E9d: ja.
+> - E10: ja, von mir aus, man sieht keinen Unterschied.
+> - Blätter: B1b mit Schatten, aber was macht der grau/braune Ring um das Loch? Geht das auch ohne? Für die restlichen B gilt, was ich bei E gesagt habe.
+> - Scans/Fotos: Es bleibt bei den gezeichneten Fassungen. Einzig Texturen können wir schauen, ob wir nochmal welche aus dem Internet finden.
+> - Den Mehlstaub könnte man vielleicht auch noch in den Hintergrund machen. Dazu gerne einen Vorschlag.
+> - Den Rest bitte direkt einbauen.
+>
+> Zweite Echtheits-Runde, mit Fable. Die erste Runde war schon gut, aber irgendwie hab ich mir mehr erhofft. Jetzt mehr Fokus auf das, was wir noch nicht hatten, zum Beispiel:
+> - Material und Texturen
+> - Drucktechnik
+> - Grafikstil neu denken
+> - Licht und Fotos
+> Das sind Richtungen, keine Vorgaben. Eigene Ideen sind ausdrücklich erwünscht.
+> Hol dir auch Inspiration aus dem, was wir bei der Designer-Runde hatten: incoming/aesthetik-inspiration.md (Le Labo, Aesop, Flamingo Estate, Berghain, 44 Label Group, Parts of Four, Vintage Armani, Public Domain Review, technical schematic, Makro, Chiaroscuro, Wabi-Sabi) und die Leitlinie von pH4.
+> Direkt als Testseite mit Vorher/Nachher wie in Runde 1. An der echten Seite nichts ändern.
+>
+> und btw. das GUTE NACHT GO gilt jetzt. du kannst damit anfangen
+
+Night queue (2–3 agents; editing tasks one after another; Fable first for go-live work):
+- [ ] UE Echtheit takeover (Opus): E1, E2, E3b (without the ring around the hole, both shown), E5a in all drawings, E6a, E7a, E9a, E9d, E10. Not: E4 (goes to round 2 as a weakened version), E7b, E7c, E8, E9b, E9c.
+- [ ] BP Bäcker-Prüfung (Fable, doc only) = night 2.
+- [ ] LG Livegang + Rechtliches + Repo (Opus, docs only) = night 5, 9, 10.
+- [ ] S3 Starter and flour follow-ups (Opus, after UE): "sauerteigkultur weizen", culture field centred under the photo, the 4 instruction steps spread side by side, flour sieve middle size from ~1200 px.
+- [ ] L3 Laib variants (Fable): 2 more variants of drawing and animation (natural, irregular, slightly curved score, micro cracks); line under the ear more uneven.
+- [ ] FAQ (night 3): FQ1 Opus content, structure, tags; FQ2 Fable display.
+- [ ] ZK Zukunft (Opus, doc) = night 6.
+- [ ] E2R second authenticity round (Fable, test page): new directions plus the weakened E4, flour dust in the background, internet textures (licence-checked).
+- [ ] GD Gesamt-Durchsicht (Fable, edits) = night 1, after all other edits.
+- [ ] TS Technik + Safari (Opus) = night 7, 8.
+- [ ] TX Text-Dokument (Opus collects, Fable proposals) = night 4, last.
+- [ ] I2 final integration with the full suite.
