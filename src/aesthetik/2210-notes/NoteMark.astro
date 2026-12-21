@@ -1,0 +1,146 @@
+---
+/**
+ * Aesthetics round, proposal 2210 (docs/aesthetik/25-auswahl.md): fewer open
+ * pencil notes in the work plan. Rendered in front of the notes of a step
+ * (WorkPlan.astro, `.work-plan__notes`).
+ *
+ * a: per phase the first step with a note keeps it open. Every later step of
+ *    the phase gets this small pencil mark instead (a short arrow and the
+ *    word "notiz"); the mark opens the note at its old place. `details` and
+ *    `summary`, no script. A closed note stays in the document, word for
+ *    word, and is read by screen readers.
+ *
+ * Which note stays open is a fixed rule (the first of the phase), not a
+ * choice by content. A mark whose notes do not show at the chosen amount or
+ * flour is not shown either.
+ */
+import DraftTag from '../../components/DraftTag.astro';
+import type { RecipePlan, RecipeStep } from '../../lib/recipes';
+
+interface Props {
+  plan: RecipePlan;
+  step: RecipeStep;
+}
+
+const { plan, step } = Astro.props;
+const hasNote = (candidate: RecipeStep) => Boolean(candidate.note || candidate.extraNote);
+
+/** Steps of the plan that get a mark: a note, and an earlier note in the same run of the phase. */
+const marked = plan.steps.filter((candidate, index) => {
+  if (!hasNote(candidate)) return false;
+  for (let before = index - 1; before >= 0; before -= 1) {
+    if (plan.steps[before].phase !== candidate.phase) return false;
+    if (hasNote(plan.steps[before])) return true;
+  }
+  return false;
+});
+const isMarked = marked.includes(step);
+/** The draft tag stands once per plan, at its first mark. */
+const isFirstMark = marked[0] === step;
+// TODO(valentin): the word "notiz" is a draft.
+const MARK_WORD = 'notiz';
+---
+
+{isMarked && (
+  <details class="ae-note-mark">
+    <summary class="ae-note-mark__summary">
+      <svg
+        class="ae-note-mark__arrow"
+        width="18"
+        height="12"
+        viewBox="0 0 18 12"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M1 7C5 9 10 8 16 4M16 4L11 4M16 4L13.5 8.5" />
+      </svg>
+      <span class="ae-note-mark__word">{MARK_WORD}</span>
+      {isFirstMark && <DraftTag class="ae-note-mark__draft" />}
+    </summary>
+  </details>
+)}
+
+<style is:global>
+  .ae-note-mark {
+    display: none;
+  }
+
+  html[data-stil-2210] .work-plan .ae-note-mark {
+    display: block;
+    width: fit-content;
+  }
+
+  /* No note of this step shows at the chosen amount or flour: no mark. */
+  html[data-stil-2210] .work-plan .ae-note-mark:not(:has(~ :not([hidden]))) {
+    display: none;
+  }
+
+  html[data-stil-2210] .work-plan .ae-note-mark__summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    /* A touch target of 44px that takes less room in the row. */
+    min-width: 44px;
+    min-height: 44px;
+    margin: -10px 0;
+    color: var(--pencil);
+    font-family: var(--font-hand);
+    font-size: 12px;
+    line-height: 1;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    --vf-offset: -2px;
+    --vf-travel: 4px;
+    --vf-size: 8px;
+  }
+
+  html[data-stil-2210] .work-plan .ae-note-mark__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  html[data-stil-2210] .work-plan .ae-note-mark__arrow {
+    flex: none;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Open: the arrow points down at the note. */
+  html[data-stil-2210] .work-plan .ae-note-mark[open] .ae-note-mark__arrow {
+    rotate: 70deg;
+  }
+
+  html[data-stil-2210] .work-plan .ae-note-mark__word {
+    rotate: -2deg;
+  }
+
+  html[data-stil-2210] .work-plan .ae-note-mark__draft {
+    margin-left: 2px;
+    color: var(--ink);
+  }
+
+  /* Closed: the note is out of sight, not out of the document. */
+  html[data-stil-2210] .work-plan .ae-note-mark:not([open]) ~ .work-plan__note,
+  html[data-stil-2210] .work-plan .ae-note-mark:not([open]) ~ * .work-plan__note {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Two notes on one step: the mark has a row of its own above them. */
+  html[data-stil-2210] .work-plan .work-plan__notes--paired:has(> .ae-note-mark) {
+    flex-wrap: wrap;
+  }
+
+  html[data-stil-2210] .work-plan .work-plan__notes--paired > .ae-note-mark {
+    flex: 0 0 100%;
+  }
+</style>

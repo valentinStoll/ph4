@@ -56,6 +56,7 @@ import StepCarousel from './StepCarousel.astro';
 import WorkPlanStepText from './WorkPlanStepText.astro';
 import { AESTHETIK_ENABLED } from '../lib/aesthetik';
 import BakeStepIron from '../aesthetik/2204-bake-step/BakeStepIron.astro';
+import NoteMark from '../aesthetik/2210-notes/NoteMark.astro';
 
 interface Props {
   plans: RecipePlan[];
@@ -170,6 +171,7 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
                           step.note && step.extraNote && 'work-plan__notes--paired',
                         ]}
                       >
+                        {AESTHETIK_ENABLED && <NoteMark plan={plan} step={step} />}
                         {step.note && !step.noteFactors && (
                           <MarginNote
                             arrowDirection="up"

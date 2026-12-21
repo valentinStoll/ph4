@@ -221,4 +221,19 @@ export const STYLES_A: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2210,
+    title: 'Notizen: weniger offen',
+    summary:
+      'Im Arbeitsplan bleibt je Phase die erste Bleistiftnotiz offen. Jede weitere wartet als kleine Bleistiftmarke und öffnet sich an ihrem alten Platz. Kein Notiztext ändert sich.',
+    area: 'A',
+    tryPath: '/rezepte/br-01-weizenbrot/',
+    versions: [
+      {
+        id: 'a',
+        label: 'Marke: erste Notiz je Phase offen, jede weitere als Marke „notiz“ (Entwurf)',
+        built: true,
+      },
+    ],
+  },
 ];
