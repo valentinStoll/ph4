@@ -366,7 +366,7 @@ Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
 | Mehle · flours.yaml › groups[2].flours[3].description | Viel Aroma, hält das Brot lange saftig. Zum Füttern vom Starter und für 10–20 % im Brot. | fertig |
 | Mehle · flours.yaml › finePrint (Kleingedrucktes unter den Karten) | Wie stark ein Mehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu. | Entwurf |
 | Mehle · Notiz neben dem Mühlen-Video · FlourTable.astro | hier wird das mehl noch ganz traditionell gemahlen | fertig |
-| Übergang 01 → 02 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.originToMenu | aus diesen mehlen mische ich meine brote | Entwurf |
+| Übergang 01 → 02 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.originToMenu | aus diesen mehlen backe ich meine brote | Entwurf |
 | Kapitel 02 · Überschrift · site.ts › FLOUR_PAGE.chapters.menu.title | Was ich daraus backe | Entwurf |
 | Kapitel 02 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.menu.sub | jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt | Entwurf |
 | Mehl-Übersicht · Karte BR-01 · Überschrift · br-01-weizenbrot.md › title | WEIZENBROT | fertig |

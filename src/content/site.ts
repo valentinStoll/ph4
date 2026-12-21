@@ -134,7 +134,7 @@ export const FLOUR_PAGE = {
   // TODO(valentin): drafts, in the hand (the transitions: intro → 01 → 02 → 03).
   transitions: {
     introToOrigin: 'zuerst das mehl selbst: wo ich es kaufe',
-    originToMenu: 'aus diesen mehlen mische ich meine brote',
+    originToMenu: 'aus diesen mehlen backe ich meine brote',
     menuToFinder: 'und was geht mit dem mehl, das bei dir im schrank steht?',
   },
   /** The way on at the end of the page (round 2): the site's own names. */
