@@ -1,0 +1,289 @@
+---
+/**
+ * The type plate of the starter (Valentin, 2026-12-21: "Oben p3."; proposal 3
+ * "Typenschild" of docs/starter-grafik-vorschlaege.md): the starter as a
+ * machine with its plate. A black plate with four rivets and an engraved
+ * frame that steps around them, the code in the stencil of the page codes,
+ * and four fields.
+ *
+ * Nothing on it is new: flour, feeding ratio and storage are the values of
+ * the list "Fütterung" (content of the starter). The date is today's
+ * (Valentin, 2026-12-21: "Beim Datum immer das heutige Datum nehmen, es soll
+ * sich jeden Tag aktualisieren."): the build writes its own day, the inline
+ * script below writes the visitor's day over it before the first paint and
+ * again at midnight. The field is right-aligned in a row of fixed height, so
+ * nothing moves when the date changes.
+ *
+ * A fixed size, 316 × 224px, never fluid. `--type-plate-scale` (default 1)
+ * shrinks the whole plate to a small plaque (phones; Valentin: "kann ganz
+ * klein noch irgendwo sein, als kleine Plakette. Ist nicht so relevant, dass
+ * man sie unbedingt gut lesen muss."); its words stay real text for screen
+ * readers at every size. Ink and paper only, no motion.
+ *
+ * TODO(valentin): drafts are the words on the plate ("kultur weizensauer",
+ * "angesetzt", "mehl", "fütterung", "lager") and the name for screen readers.
+ */
+import { formatPlateDate, plateDateTime } from './typePlateDate';
+
+interface Props {
+  /** Page code, e.g. "ST-00". */
+  code: string;
+  flour: string;
+  /** Feeding ratio, e.g. "1:1:1". */
+  ratio: string;
+  storage?: string;
+  class?: string;
+}
+
+const { code, flour, ratio, storage, class: extraClass } = Astro.props;
+
+const WIDTH = 316;
+const HEIGHT = 224;
+/** The engraved frame: this far in from the edge of the plate. */
+const INSET = 6;
+/** It steps around each rivet in a quarter circle of this radius. */
+const NOTCH = 12;
+/** Rivets: centre this far in from both edges, and their radius. */
+const RIVET_AT = 11;
+const RIVET_RADIUS = 3;
+
+const left = INSET;
+const top = INSET;
+const right = WIDTH - INSET;
+const bottom = HEIGHT - INSET;
+const frame = [
+  `M${left + NOTCH} ${top}`,
+  `H${right - NOTCH}`,
+  `A${NOTCH} ${NOTCH} 0 0 0 ${right} ${top + NOTCH}`,
+  `V${bottom - NOTCH}`,
+  `A${NOTCH} ${NOTCH} 0 0 0 ${right - NOTCH} ${bottom}`,
+  `H${left + NOTCH}`,
+  `A${NOTCH} ${NOTCH} 0 0 0 ${left} ${bottom - NOTCH}`,
+  `V${top + NOTCH}`,
+  `A${NOTCH} ${NOTCH} 0 0 0 ${left + NOTCH} ${top}`,
+  'Z',
+].join('');
+const rivets = [
+  [RIVET_AT, RIVET_AT],
+  [WIDTH - RIVET_AT, RIVET_AT],
+  [RIVET_AT, HEIGHT - RIVET_AT],
+  [WIDTH - RIVET_AT, HEIGHT - RIVET_AT],
+];
+
+// TODO(valentin): drafts, the words on the plate.
+const DRAFT_KIND = ['kultur', 'weizensauer'];
+const DRAFT_FIELD_LABELS = {
+  date: 'angesetzt',
+  flour: 'mehl',
+  feeding: 'fütterung',
+  storage: 'lager',
+} as const;
+// TODO(valentin): draft, read by screen readers only.
+const DRAFT_NAME = `Typenschild ${code}`;
+
+const buildDay = new Date();
+---
+
+<div
+  class:list={['type-plate', extraClass]}
+  role="group"
+  aria-label={DRAFT_NAME}
+  data-type-plate
+  style={`--type-plate-width: ${WIDTH}px; --type-plate-height: ${HEIGHT}px`}
+>
+  <div class="type-plate__face">
+    <svg
+      class="type-plate__metal"
+      width={WIDTH}
+      height={HEIGHT}
+      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path class="type-plate__frame" d={frame}></path>
+      {rivets.map(([x, y]) => (
+        <circle class="type-plate__rivet" cx={x} cy={y} r={RIVET_RADIUS} data-type-plate-rivet />
+      ))}
+    </svg>
+    <div class="type-plate__head">
+      <span class="type-plate__code">{code}</span>
+      <span class="type-plate__kind">
+        {DRAFT_KIND.map((word) => (
+          <span>{word}</span>
+        ))}
+      </span>
+    </div>
+    <dl class="type-plate__fields">
+      <div class="type-plate__field">
+        <dt>{DRAFT_FIELD_LABELS.date}</dt>
+        <dd>
+          <time datetime={plateDateTime(buildDay)} data-type-plate-date>
+            {formatPlateDate(buildDay)}
+          </time>
+        </dd>
+      </div>
+      <div class="type-plate__field">
+        <dt>{DRAFT_FIELD_LABELS.flour}</dt>
+        <dd data-type-plate-flour>{flour}</dd>
+      </div>
+      <div class="type-plate__field">
+        <dt>{DRAFT_FIELD_LABELS.feeding}</dt>
+        <dd data-type-plate-ratio>{ratio}</dd>
+      </div>
+      {storage && (
+        <div class="type-plate__field">
+          <dt>{DRAFT_FIELD_LABELS.storage}</dt>
+          <dd data-type-plate-storage>{storage}</dd>
+        </div>
+      )}
+    </dl>
+  </div>
+</div>
+
+<!-- Today's date on the plate, in the format of typePlateDate.ts. It runs
+     right behind the plate, so the build's day is never painted, on every
+     visit of the page (data-astro-rerun) and again after each midnight. -->
+<script is:inline data-astro-rerun>
+  (function () {
+    var twoDigits = function (value) {
+      return String(value).padStart(2, '0');
+    };
+    var write = function () {
+      var field = document.querySelector('[data-type-plate-date]');
+      if (!field) return;
+      var now = new Date();
+      var month = twoDigits(now.getMonth() + 1);
+      var day = twoDigits(now.getDate());
+      field.dateTime = now.getFullYear() + '-' + month + '-' + day;
+      field.textContent = day + '.' + month + '.' + now.getFullYear();
+      var midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      setTimeout(write, midnight.getTime() - now.getTime() + 1000);
+    };
+    write();
+  })();
+</script>
+
+<style>
+  /* The box is the plate at its scale; the face inside keeps its drawn size
+   * and is scaled as one piece. */
+  .type-plate {
+    --type-plate-scale: 1;
+    position: relative;
+    flex: none;
+    width: calc(var(--type-plate-width) * var(--type-plate-scale));
+    height: calc(var(--type-plate-height) * var(--type-plate-scale));
+  }
+
+  .type-plate__face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: var(--type-plate-width);
+    height: var(--type-plate-height);
+    padding: 24px 28px 18px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.5;
+    text-transform: lowercase;
+    transform: scale(var(--type-plate-scale));
+    transform-origin: 0 0;
+  }
+
+  .type-plate__metal {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .type-plate__rivet {
+    fill: var(--paper);
+    stroke: none;
+  }
+
+  .type-plate__frame {
+    fill: none;
+    stroke: var(--paper);
+    stroke-width: 1px;
+  }
+
+  .type-plate__head,
+  .type-plate__fields {
+    position: relative;
+  }
+
+  .type-plate__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 9px;
+    border-bottom: 2px solid var(--paper);
+  }
+
+  /* The code as at the top of the page: stencil, with its case. */
+  .type-plate__code {
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: 44px;
+    line-height: 0.8;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .type-plate__kind {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+  }
+
+  .type-plate__fields {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin: 0;
+  }
+
+  .type-plate__field {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--paper);
+  }
+
+  .type-plate__field:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .type-plate__field dt {
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+  }
+
+  /* The stamped value. Figures of one width, so a new date is as wide as
+   * the old one. */
+  .type-plate__field dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  @media print {
+    .type-plate__face {
+      print-color-adjust: exact;
+    }
+  }
+</style>

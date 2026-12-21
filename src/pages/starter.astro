@@ -9,9 +9,13 @@
  * 2026-12-20 and 2026-12-21): on wide screens it hangs in the head, right of
  * heading and subtitle, on the line where the rhythm rows begin (PageHero,
  * slot `tag`); below that width its second copy hangs in the aside. Its
- * drawing stays the jar of drawing 07 (StarterCardDrawing). The far right of
- * the head stays empty (Valentin, 2026-12-21: the rise curve is gone; a new
- * graphic comes later, docs/starter-grafik-vorschlaege.md). The content has no feeding steps, amounts
+ * drawing stays the jar of drawing 07 (StarterCardDrawing). At the far right
+ * of the head is the type plate of the starter (starter/TypePlate.astro;
+ * Valentin, 2026-12-21: "Oben p3."), from 1024px on, its top on the top of
+ * the tag's card; narrower windows show it as a small plaque, phones under
+ * the subtitle at the right ("kann ganz klein noch irgendwo sein, als kleine
+ * Plakette"). It does not explain the name pH4 (Valentin: "Die Starterseite
+ * soll den Namen nicht erklären."). The content has no feeding steps, amounts
  * or FAQ yet, so the plan is a TODO(valentin) placeholder and no FAQ renders.
  *
  * Work-step drawing 07 "Starter füttern" (Valentin, 2026-12-20: built in)
@@ -34,6 +38,7 @@ import Button from '../components/Button.astro';
 import MarginNote from '../components/MarginNote.astro';
 import DrawingPatterns from '../components/DrawingPatterns.astro';
 import StepCarousel from '../components/StepCarousel.astro';
+import TypePlate from '../components/starter/TypePlate.astro';
 import { STARTER_FEEDING_PICTURE } from '../lib/stepDrawings';
 import { resolvePhoto } from '../lib/photos';
 import { stripDraftMarker } from '../lib/draftText';
@@ -67,6 +72,15 @@ const cardFields = [
           <StarterCardDrawing slot="drawing" />
         </TitleBlock>
       </ObjectTag>
+      {/* Its fields are the values of the list "Fütterung" below. */}
+      <TypePlate
+        slot="end"
+        code={starter.code}
+        flour={starter.flour}
+        ratio={starter.feeding.ratio}
+        storage={starter.feeding.storage}
+        class="starter-page__plate"
+      />
     </PageHero>
 
     <!-- Valentin round 5: no intro text beside the jar; the stage rows sit
@@ -196,6 +210,51 @@ const cardFields = [
     /* Where the rhythm rows of the jar begin (StarterJar: 5fr / 7fr, 56px
      * gap), from the left edge of the head: the tag hangs on that line. */
     --hero-tag-line: calc((100cqw - 56px) * 5 / 12 + 56px);
+  }
+
+  /* The type plate at the far right of the head (PageHero, slot `end`). From
+   * 1024px on at its drawn size, its top on the top of the tag's card: the
+   * title's row starts 28px under the top of the text, the card hangs 47px
+   * under that. It may reach into the gap under the head, never onto the
+   * rows beside the jar. */
+  @media (min-width: 1024px) and (min-height: 501px) {
+    .starter-page :global(.page-hero__end) {
+      top: 75px;
+      bottom: auto;
+    }
+  }
+
+  /* Narrower windows: the same plate as a small plaque, as wide as the small
+   * tag of the phones. Between the phone layout and 1024px it stands at the
+   * right end of the head, its bottom on the bottom of the subtitle. */
+  @media (max-width: 1023px), (max-height: 500px) {
+    .starter-page :global(.page-hero__text) {
+      position: relative;
+    }
+
+    .starter-page :global(.page-hero__end) {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      display: block;
+    }
+
+    .starter-page :global(.starter-page__plate) {
+      --type-plate-scale: 0.33;
+    }
+  }
+
+  /* Phones: under the subtitle at its right end, over the free space above
+   * the jar's scale; the head makes room for it. */
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .starter-page :global(.page-hero) {
+      padding-bottom: calc(10px + 74px + 14px);
+    }
+
+    .starter-page :global(.page-hero__end) {
+      top: calc(100% + 10px);
+      bottom: auto;
+    }
   }
 
   .starter-body {
