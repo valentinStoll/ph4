@@ -1,0 +1,89 @@
+# Laib, zweite Fassung: Plan für einen echteren Riss
+
+Agent L2, Stand 2026-12-21. Erst der Plan, dann die Umsetzung.
+
+## Oberste Leitlinie
+
+Wortlaut von Valentin (2026-12-19). Gilt vor allem anderen.
+
+> Was pH4 ist:
+>
+> - ein persönliches Notizbuch und eine Rezeptsammlung meiner eigenen, erprobten Sauerteig-Rezepte
+> - optisch, stilistisch und ästhetisch verbindet es den Stil technischer Zeichnungen und eine brutalistische, minimalistische, moderne Ästhetik mit der traditionellen Handwerkskunst des Sauerteigbackens
+>
+> Ästhetik ist das wichtigste Wort. Nicht nur im Stil technischer Zeichnungen bleiben (das auch), sondern immer die Ästhetik der Seite im Blick haben: Brutalismus, Minimalismus, Inspiration aus Architektur, Mode und Kunst. Und im Kontrast dazu das Thema, die traditionelle Backkunst des Sauerteigs, in diese neue Ästhetik und technische Bildsprache übersetzen.
+
+## Auftrag
+
+Valentin, wörtlich (2026-12-21; ein umgangssprachliches Wort geglättet):
+
+> Rissfläche: wie sie aussieht ist gut, nur die Größe nicht.
+> Feedback: sieht sehr gut aus. Aber schau dir meine Laib-Bilder an, der reißt ganz anders auf. Erstmal ist der Schnitt ein bisschen länger. Sobald das Brot aufgeht, geht der Schnitt bzw. dann Riss erst mal in die Breite, erst dann klappt sich das Ohr hoch und wird "braun", also in dem Fall dunkel.
+> Überdenk das Ganze mit Fable nochmal, mach einen Plan, wie man das noch realistischer darstellen kann, aber im gleichen Punkte-Stil wie jetzt. Dann auch direkt umsetzen.
+
+Fest bleibt: Canvas, 7 Sekunden, einmal, Antippen backt neu, reduzierte Bewegung zeigt das fertige Bild.
+
+## Was die Fotos zeigen
+
+Angesehen, nicht bearbeitet und nicht kopiert: `src/assets/photos/`.
+
+| Foto | Schnittlänge | Breite der Rissfläche | Ohr | Dunkelste Stelle |
+| --- | --- | --- | --- | --- |
+| `weizenbrot.jpg` (von vorn, flach) | fast von Ende zu Ende, etwa 85–90 % der Laiblänge | sehr breit: vom Ohr bis zur bemehlten Kante etwa die halbe sichtbare Oberseite | steht 2–3 cm hoch, wie ein aufgeklappter Deckel; man sieht seine gerissene Unterseite | der schmale, ausgefranste Rand des Ohrs ist fast schwarz; die Unterseite ist mittelbraun |
+| `weissbrot.jpg` (schräg von oben) | etwa 85 % der Länge, leicht gebogen, läuft an beiden Enden bis an die Mehlringe | etwa ein Drittel der Oberseite, 6–7 cm; unten eine scharfe, gebogene Kante zur bemehlten Haut | flacher, 1 cm, liegt als dunkles Band über dem Riss | Band direkt unter der Ohrkante und die Kante selbst |
+| `mischbrot.jpg` (schräg von oben) | etwa 80 % der Länge, fast gerade | etwa ein Drittel bis 40 % der Oberseite | niedrig, 0,5–1 cm, klar abgesetzte Kante | schmales dunkles Band unter der Ohrkante |
+| `oval.jpg` (von vorn, flach) | fast die ganze Länge | breit, etwa ein Drittel der sichtbaren Höhe | bemehlter Deckel, dessen Kante übersteht | die Fuge unter der Kante, fast schwarz |
+| `rund.jpg` (von oben) | langer Bogenschnitt über etwa drei Viertel des Umfangs der Kappe, dazu drei kurze Zierschnitte | 5–6 cm | Kante steht hoch und ist verkohlt | die Ohrkante, ein schwarzes, unregelmäßiges Band |
+| `dinkeltoast.jpg` | kein Schnitt, kein Ohr (Kastenbrot) | – | – | – |
+
+Gemeinsam bei allen geschnittenen Laiben:
+
+- Der Schnitt läuft über fast die ganze Länge.
+- Die Rissfläche ist groß, etwa ein Drittel der Oberseite. Sie hat die Form eines D: oben die fast gerade Ohrkante, unten ein Bogen.
+- Auf der Rissfläche liegt kein Mehl. Die Mehlringe brechen an ihr ab und laufen darunter weiter.
+- Dunkel ist nicht die Rissfläche, sondern das Ohr: zuerst seine Kante, dann das Band darunter.
+
+## Was heute nicht stimmt
+
+- Der Schnitt ist zu kurz: 17,6 von 25 cm, also 70 %.
+- Die Rissfläche ist zu schmal: höchstens 3,1 cm, eine dünne Linse statt eines Drittels der Oberseite.
+- Die Reihenfolge stimmt nicht: Das Ohr hebt sich schon, während der Riss noch aufgeht (Riss 1,0–5,3 s, Ohr ab 2,5 s).
+- Das Ohr ist vom ersten Moment an schwarz. Es bräunt nicht.
+- Die Haut gibt nur nach unten nach. Auf den Fotos sitzt die Ohrkante hinter dem Scheitel, die Kappe weicht also auch zurück.
+
+## Neuer Ablauf über 7 Sekunden
+
+Vor dem Start liegt der Teigling wie bisher 0,5 s still.
+
+| Zeit | Was passiert |
+| --- | --- |
+| 0,0–0,4 s | a. Der Teigling mit dem längeren Schnitt: eine feine Linie über etwa 85 % der Länge, leicht gebogen. |
+| 0,4–4,8 s | Der Laib geht auf, am schnellsten bis etwa 2,5 s, viel mehr in die Höhe als in die Breite (wie bisher). |
+| 0,7–4,0 s | b. Der Schnitt geht in die Breite. Er öffnet sich in der Mitte zuerst, die Enden folgen. Die Haut unter dem Schnitt rutscht nach vorn, die Kappe weicht etwas zurück. Die Ränder bleiben dabei flach. Bei 3 s ist die Rissfläche fast in voller Größe da. |
+| 3,5–5,5 s | c. Erst jetzt klappt das Ohr hoch: Die Kante der Kappe hebt sich, darunter zeigt sich ihre Schnittfläche, noch hell wie die Rissfläche. |
+| 4,4–6,6 s | d. Das Ohr wird dunkel. Die Punkte verdichten sich zuerst an der Kante, dann auf dem Band darunter, zuletzt in der Fuge unter dem Ohr. |
+| 4,9–7,0 s | e. Der Laib setzt sich ganz leicht (etwa 2 % der Höhe) und steht. |
+
+## Die Rissfläche: gleicher Charakter, richtige Größe
+
+- Sie bleibt heller als die Kruste und behält die feinen, unterbrochenen Linien längs des Schnitts.
+- Sie wird an der breitesten Stelle etwa 5,5–6 cm breit statt 3,1 cm, also etwa ein Drittel der Oberseite.
+- Der Abstand der Linien bleibt etwa gleich. Es werden deshalb mehr Linien, nicht dickere.
+- Die Form wird ein D: oben die fast gerade Ohrkante, unten ein Bogen mit der festen, leicht gebrochenen Abrisskante von heute.
+- Die Mehlringe bleiben auf der Haut. Sie brechen an der Rissfläche ab und laufen darunter verschoben weiter, wie auf den Fotos.
+
+## Dunkel werden im Punkte-Stil
+
+- Es gibt nur Punkte einer Größe und einer Farbe. Dunkler heißt: mehr Punkte auf gleicher Fläche.
+- Jeder Punkt hat einen Zeitpunkt, ab dem er gezeichnet wird. Für das Ohr liegen diese Zeitpunkte in Schritt d, gestaffelt: Kante zuerst, Band danach.
+- So wächst die Dichte Punkt für Punkt. Es gibt keinen Verlauf, keine Transparenz und keinen Schein.
+- Am Datei-Format und am Zeichnen im Browser ändert sich dafür nichts.
+
+## Risiken
+
+- Die Notiz „das ohr!“ zielt auf einen festen Punkt (72 % / 22 %, am Handy 80 % / 22 %). Das Ohr muss am Ende dort liegen. Ich lege die Ohrlinie so, dass sie durch beide Punkte läuft, und prüfe es mit `tests/margin-notes.spec.ts`.
+- Eine doppelt so breite Rissfläche schiebt die Haut weiter. Die Punkte dort können im Teigling zu dünn oder im Laib zu dicht stehen. Ich verteile das Rutschen auf Kappe und Vorderseite und prüfe den Teigling im Filmstreifen.
+- Ein höheres Ohr darf oben nicht aus dem Rahmen ragen.
+- Mehr Punkte heißen eine größere Datei. Die Grenze: nicht größer als heute (333 kB Punkte, 161 kB Bild) und 60 Bilder pro Sekunde.
+- Das Vorschaubild für Links (Agent K1) liest `public/assets/loaf-baked.webp`. Pfad und Rahmen (900 × 581) bleiben.
+- Die Bildvergleiche der Startseite (Laptop und Handy) ändern sich. Ich erneuere sie nicht, ich nenne sie.
