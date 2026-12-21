@@ -25,7 +25,10 @@
  *   so the box is one closed object with nothing around it but the arrows,
  *   and a picture without words of its own ("Kneten") still has its strip.
  *   The frames carry no number: "2 / 8" under the box already says where the
- *   series stands. No note lines, no "entwurf" tag.
+ *   series stands. The box itself carries the number of its step ("060") in
+ *   a small black field top left (aesthetics 2212a, Valentin 2026-12-21);
+ *   a series outside a work plan (starter page) has none. No note lines, no
+ *   "entwurf" tag.
  * - Under the box, outside it: arrow, position "2 / 8", arrow. No dots. The
  *   arrows are 44px wide; on a phone they are 44px high too.
  *
@@ -101,6 +104,11 @@ const DRAFT_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as c
 
 {pictures.length > 0 && (
   <div class="step-carousel" data-step-carousel data-step={number} data-frames={frameCount}>
+    {plan && (
+      <span class="step-carousel__number" aria-hidden="true">
+        {number}
+      </span>
+    )}
     <div class="step-carousel__box">
       {pictures.map((picture, index) => (
         <div
@@ -216,7 +224,8 @@ const DRAFT_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as c
     display: contents;
   }
 
-  .step-carousel__controls {
+  .step-carousel__controls,
+  .step-carousel__number {
     display: none;
   }
 
@@ -234,7 +243,28 @@ const DRAFT_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as c
      * frame and strip stand still.
      */
     .step-carousel {
+      position: relative;
       width: fit-content;
+    }
+
+    /*
+     * The step number on the box (aesthetics 2212a): a small black field top
+     * left, on the frame. Only in a work plan; the counter "2 / 8" under the
+     * box stays. Screen readers have the step in the row already.
+     */
+    .step-carousel__number {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      display: block;
+      padding: 3px 6px 2px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
     }
 
     .step-carousel__box {

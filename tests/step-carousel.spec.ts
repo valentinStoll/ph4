@@ -697,6 +697,38 @@ test.describe('a phone on its side (844 × 390)', () => {
   });
 });
 
+// Aesthetics 2212a as taken over (Valentin 2026-12-21): the box carries the
+// number of its step in a small black field top left; the starter page has none.
+test('the box carries its step number in a black field top left; the starter series has none', async ({
+  page,
+}) => {
+  await openPage(page, BR01);
+  const carousel = carouselOf(page, '060');
+  const field = carousel.locator('.step-carousel__number');
+  await expect(field).toHaveText('060');
+  await expect(field).toHaveAttribute('aria-hidden', 'true');
+  const look = await carousel.evaluate((root) => {
+    const number = root.querySelector('.step-carousel__number')!;
+    const style = getComputedStyle(number);
+    const at = number.getBoundingClientRect();
+    const box = root.querySelector('.step-carousel__box')!.getBoundingClientRect();
+    return {
+      ground: style.backgroundColor,
+      ink: getComputedStyle(root.querySelector('.step-carousel__box')!).borderTopColor,
+      top: at.top - box.top,
+      left: at.left - box.left,
+    };
+  });
+  expect(look.ground).toBe(look.ink);
+  expect(look.top).toBe(0);
+  expect(look.left).toBe(0);
+  // The counter under the box stays.
+  await expect(carousel.locator('[data-carousel-position]')).toHaveText('1 / 8');
+
+  await openPage(page, `${basePath()}starter/`);
+  await expect(page.locator('[data-starter-feeding] .step-carousel__number')).toHaveCount(0);
+});
+
 test('starter page: drawing 07 is a series in a box with arrows; the jar of the card stays', async ({
   page,
 }, testInfo) => {
