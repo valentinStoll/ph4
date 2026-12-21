@@ -376,7 +376,7 @@ export const STYLES_B: StyleProposal[] = [
       {
         id: 'b',
         label: 'Unterzeilen der Umschalter in Display 400, 14 px, statt Mono',
-        built: false,
+        built: true,
       },
     ],
   },
