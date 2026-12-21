@@ -18,7 +18,7 @@ export const STYLES_B: StyleProposal[] = [
       {
         id: 'b',
         label: 'Korn und Fuge: gröberes zweites Korn, Fuge zwischen Abschnitten in voller Breite',
-        built: false,
+        built: true,
       },
     ],
   },

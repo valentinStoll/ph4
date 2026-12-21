@@ -40,4 +40,88 @@
       content: none;
     }
   }
+
+  /* ---------- b: a coarser second grain ---------- */
+  /* 384px beside 256px: both tiles line up again only every 768px. */
+  html[data-stil-2201='b'] body::after {
+    background-image: url('./grain-coarse.png'), url('./grain-fine.png');
+    background-image:
+      image-set(
+        url('./grain-coarse.avif') type('image/avif'),
+        url('./grain-coarse.png') type('image/png')
+      ),
+      image-set(
+        url('./grain-fine.avif') type('image/avif'),
+        url('./grain-fine.png') type('image/png')
+      );
+    background-size:
+      384px 384px,
+      256px 256px;
+  }
+
+  /* ---------- b: the joint, where two pours meet ---------- */
+  /*
+   * Only between two sections, never before the first one. 4px in a darker
+   * tone of the wall, 1px light edge below, across the whole window. The ink
+   * rules of sheets and lists stay; the two ink rules that only divided
+   * sections (above the home starter, above the footer) become the joint.
+   */
+  html[data-stil-2201='b'] body {
+    overflow-x: clip;
+  }
+
+  html[data-stil-2201='b']
+    :is(.home-starter, .home-recipes, .home-flour, .home-lessons, .home-about),
+  html[data-stil-2201='b'] :is(.recipe-schedule, .recipe-pdf, .site-footer) {
+    position: relative;
+  }
+
+  html[data-stil-2201='b']
+    :is(.home-starter, .home-recipes, .home-flour, .home-lessons, .home-about)::before,
+  html[data-stil-2201='b'] :is(.recipe-schedule, .recipe-pdf, .site-footer)::before {
+    content: '';
+    position: absolute;
+    top: calc(-1 * var(--joint-lift, 0px) - 2px);
+    left: 50%;
+    width: 100vw;
+    height: 4px;
+    box-sizing: content-box;
+    margin-left: -50vw;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--eisen, var(--ink)) 30%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--paper) 50%, transparent);
+  }
+
+  /* The joint lies in the middle of the gap between the two sections. */
+  html[data-stil-2201='b'] :is(.home-recipes, .home-flour, .home-lessons, .home-about) {
+    --joint-lift: calc(var(--section-gap) / 2);
+  }
+
+  html[data-stil-2201='b'] :is(.recipe-schedule, .recipe-pdf) {
+    --joint-lift: 60px;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    html[data-stil-2201='b'] :is(.recipe-schedule, .recipe-pdf) {
+      --joint-lift: 17px;
+    }
+  }
+
+  /* Where an ink rule divided two sections, the joint takes its place. */
+  html[data-stil-2201='b']:root .home-starter__code-row,
+  html[data-stil-2201='b']:root .site-footer {
+    border-top-color: transparent;
+  }
+
+  html[data-stil-2201='b'][data-thema='3'] :is(section, div, footer)::before {
+    border-bottom-color: color-mix(in srgb, var(--paper) 18%, transparent);
+  }
+
+  @media (forced-colors: active) {
+    html[data-stil-2201='b']
+      :is(.home-starter, .recipe-schedule, .recipe-pdf, .site-footer)::before {
+      background: CanvasText;
+      border-bottom: 0;
+    }
+  }
 </style>
