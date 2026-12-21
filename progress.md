@@ -1436,3 +1436,32 @@ Valentin (verbatim):
   - [ ] U4 Anhänger, Fotos, Menü: 2307b, 2311b, 2406a
   - [ ] U5 Laib (Fable): 2202a plus a new realistic rise-and-burst animation (replaces 2305). Tried 2026-12-21 20:05: Fable not available until 2026-12-23 20:00. A session-only reminder resumes it on 2026-12-23 20:04; if the session has ended, resume it by hand.
   - [ ] U6 Integration (Opus, after U1–U4): aesthetics registry/gallery marks "übernommen", variant tests, normal-build checksums, shared baselines after review, full gates, report with screenshots
+
+## Flour page, round 2 (queued: Fable, start automatically after U5 Laib)
+
+Valentin (verbatim, 2026-12-21):
+> Feedback zur Mehl-Seite:
+>
+> Fragen:
+> 1. MH-00 passt.
+> 2. Alte Überschriften weg.
+> 3. "Was kannst du heute backen?" passt so.
+> 4. Ja, auch zwischen Einleitung und Kapitel 01 einen Übergang (Entwurf).
+>
+> Deine Vorschläge:
+> 1. Tüten-Symbol an jedem Mehl in 01: ja, sehr gut.
+> 2. Tüten-Symbole in der Speisekarte: ja, wenn das optisch schön umsetzbar ist und nicht zu overloaded wirkt.
+> 3. Querschnitt durchs Korn im Kopf rechts: ja, sehr gute Idee.
+> 4. Links zum Hersteller: erstmal nicht.
+> 5. Notiz auf den Rezeptseiten: "Welches Mehl für welches Brot".
+> 6. Keine eigene Tafel "Eiweiß statt Type", das ist so in Ordnung. Aber oben kurz sagen, dass ich auf den Eiweißgehalt achte, damit man weiß, warum ich ihn angebe (Entwurf).
+> 7. Weg zurück zu Rezepten oder Starter am Seitenende: ja, wobei der Finder unten ja auch schon zu den Broten führt.
+> 8. "entwurf" näher ans Wort: ja.
+>
+> Generell: Die drei Abschnitte sind noch zu lang für das, was sie eigentlich sein müssten. Entweder bekommen wir sie kleiner und noch schöner strukturiert, oder wir müssen doch wieder mit Einklappen arbeiten. Mach mir dazu Vorschläge und setz den besten um.
+>
+> Modell: Fable. Automatisch starten, sobald Fable heute Abend wieder geht, nach dem Laib.
+
+- Fable is available again on 2026-12-23 20:00, not tonight. Order: U5 Laib first; when its report arrives, start MS2 (Fable). It may run in parallel with U6 if files do not overlap (cap 2–3).
+- Builds on the takeover state (U1–U4, U6): new palette, 2406a menu, 2311b photos.
+- [ ] MS2 Mehl-Seite Runde 2 (Fable): queued after U5
