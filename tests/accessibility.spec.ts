@@ -72,6 +72,9 @@ test('document: lang=de, unique non-empty titles, one h1, no skipped heading lev
  * surfaces are checked 8 % darker than their base colour.
  */
 test('text contrast is at least AA on concrete and paper', async ({ page }) => {
+  // Every route waits for its finite animations; the hang tag alone settles
+  // in 5.25s on each recipe and the starter page (2307b).
+  test.setTimeout(120_000);
   for (const route of ROUTES) {
     await openRoute(page, route);
     // Let reveal sweeps (started, not yet done) and CSS transitions settle.

@@ -45,10 +45,15 @@ const resolveMotionToken = (page: import('@playwright/test').Page, name: string)
 // ---------- M-01: one beat ----------
 
 test.describe('M-01 motion tokens', () => {
-  /** Loops with their own clock (plan M-01: loaf and light stay as they are). */
+  /** Loops and swings with their own clock (plan M-01: loaf and light stay as they are). */
   const OWN_CLOCK = [
-    'oven-spring 8s infinite',
     'concrete-light var(--dur-light) linear infinite alternate',
+    // The hang tag (2307b, ObjectTag.astro): five half swings of 1.05s and a
+    // nudge of three, counted on their own clock.
+    'object-tag-release-string 5.25s var(--ease-sweep) -0.14s 1 both',
+    'object-tag-release-card 5.25s var(--ease-sweep) 1 both',
+    'object-tag-nudge-string 3.15s var(--ease-sweep) 1 both',
+    'object-tag-nudge-card 3.15s var(--ease-sweep) 1 both',
   ];
 
   test('no duration or curve is written as a literal in components and styles', () => {
