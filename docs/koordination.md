@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| MS3 Mehl-Zeichnungen (Fable) | grain cross-section and bag symbols in MS2's slots | src/pages/mehl.astro (grain slot), FlourTable.astro, FlourOverview.astro, src/styles/menu-card.css, new drawing components, tests/mehl-seite.spec.ts |
 | U6 Integration (Opus) | integrate the takeover: aesthetics cleanup, leftovers, SPEC, checksums, baselines, full gates | any file needed for integration |
 
 ## Anfragen
