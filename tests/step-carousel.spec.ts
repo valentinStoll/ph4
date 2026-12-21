@@ -389,7 +389,8 @@ test.describe('the run', () => {
         return { property: style.transitionProperty, duration: style.transitionDuration };
       });
     expect(fade.property).toBe('opacity');
-    expect(parseFloat(fade.duration)).toBeGreaterThanOrEqual(0.3);
+    // The half beat of the straight beat (2312b): 0.2s.
+    expect(parseFloat(fade.duration)).toBeGreaterThanOrEqual(0.2);
     expect(parseFloat(fade.duration)).toBeLessThanOrEqual(0.6);
   });
 

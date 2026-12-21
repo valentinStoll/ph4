@@ -48,7 +48,7 @@ test.describe('M-01 motion tokens', () => {
   /** Loops with their own clock (plan M-01: loaf and light stay as they are). */
   const OWN_CLOCK = [
     'oven-spring 8s infinite',
-    'concrete-light var(--dur-light) ease-in-out infinite alternate',
+    'concrete-light var(--dur-light) linear infinite alternate',
   ];
 
   test('no duration or curve is written as a literal in components and styles', () => {
@@ -77,11 +77,11 @@ test.describe('M-01 motion tokens', () => {
     );
     await page.goto(HOME);
     expect(await resolveMotionToken(page, '--dur-fast')).toBe('0.2s');
-    expect(await resolveMotionToken(page, '--dur-half')).toBe('0.35s');
-    expect(await resolveMotionToken(page, '--dur-panel')).toBe('0.5s');
+    expect(await resolveMotionToken(page, '--dur-half')).toBe('0.2s');
+    expect(await resolveMotionToken(page, '--dur-panel')).toBe('0.35s');
     expect(await resolveMotionToken(page, '--dur')).toBe('0.7s');
-    expect(await resolveMotionToken(page, '--dur-sweep')).toBe('1s');
-    expect(await resolveMotionToken(page, '--ease')).toBe('cubic-bezier(0.2, 0.8, 0.2, 1)');
+    expect(await resolveMotionToken(page, '--dur-sweep')).toBe('0.7s');
+    expect(await resolveMotionToken(page, '--ease')).toBe('linear');
     expect(await resolveMotionToken(page, '--ease-sweep')).toBe('cubic-bezier(0.65, 0, 0.35, 1)');
   });
 
@@ -99,9 +99,9 @@ test.describe('M-01 motion tokens', () => {
         },
         [selector, pseudo] as const,
       );
-    const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
-    expect(await read('.morph-nav')).toBe('0.35s | cubic-bezier(0.65, 0, 0.35, 1)');
-    expect(await read('.faq-item__plus')).toBe(`0.35s | ${EASE}`);
+    const EASE = 'linear';
+    expect(await read('.morph-nav')).toBe('0.2s | cubic-bezier(0.65, 0, 0.35, 1)');
+    expect(await read('.faq-item__plus')).toBe(`0.2s | ${EASE}`);
     expect(await read('.recipe-row__name')).toBe(`0.2s | ${EASE}`);
   });
 });
@@ -622,7 +622,7 @@ test.describe('M-08 crumb preview and overlay', () => {
 
 test.describe('M-09 parts sheet timing', () => {
   const SHEET = '#parts-sheet';
-  const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+  const EASE = 'linear';
   const EASE_SWEEP = 'cubic-bezier(0.65, 0, 0.35, 1)';
 
   const readMotion = (page: import('@playwright/test').Page) =>
@@ -635,7 +635,7 @@ test.describe('M-09 parts sheet timing', () => {
       };
     });
 
-  test('opens in 0.5s with --ease, closes in 0.35s with --ease-sweep', async ({
+  test('opens in 0.35s with --ease, closes in 0.2s with --ease-sweep', async ({
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'mobile', 'phone without reduced motion');
@@ -643,8 +643,8 @@ test.describe('M-09 parts sheet timing', () => {
     await page.locator('[data-parts-bar]').tap();
     await expect(page.locator(SHEET)).toHaveAttribute('data-state', 'open');
     expect(await readMotion(page)).toEqual({
-      sheet: `transform 0.5s ${EASE}`,
-      backdrop: `opacity 0.5s ${EASE}`,
+      sheet: `transform 0.35s ${EASE}`,
+      backdrop: `opacity 0.35s ${EASE}`,
     });
 
     // Freeze the state at "closing" to read the closing transition.
@@ -652,8 +652,8 @@ test.describe('M-09 parts sheet timing', () => {
       (dialog as HTMLElement).dataset.state = 'closing';
     });
     expect(await readMotion(page)).toEqual({
-      sheet: `transform 0.35s ${EASE_SWEEP}`,
-      backdrop: `opacity 0.35s ${EASE_SWEEP}`,
+      sheet: `transform 0.2s ${EASE_SWEEP}`,
+      backdrop: `opacity 0.2s ${EASE_SWEEP}`,
     });
   });
 

@@ -141,7 +141,7 @@ body::before {
   background-color: var(--concrete-tint);
   background-blend-mode: multiply;
   opacity: 0;
-  animation: concrete-light var(--dur-light) ease-in-out infinite alternate;
+  animation: concrete-light var(--dur-light) linear infinite alternate;
 }
 
 @keyframes concrete-light {

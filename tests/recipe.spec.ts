@@ -722,8 +722,8 @@ test.describe('amounts keep their place', () => {
       expect(moving.every((cell) => cell.hidden === 'true')).toBe(true);
       // 290 → 580: the 0 stands still; 9→8 first, then 2→5, 0.05 s later.
       expect(moving[0].pairs).toEqual([
-        { change: '2→5', timing: '50+350 cubic-bezier(0.2, 0.8, 0.2, 1)' },
-        { change: '9→8', timing: '0+350 cubic-bezier(0.2, 0.8, 0.2, 1)' },
+        { change: '2→5', timing: '50+200 linear' },
+        { change: '9→8', timing: '0+200 linear' },
       ]);
       // 11 → 22: both digits, in their places.
       expect(moving[4].pairs.map((pair) => pair.change)).toEqual(['1→2', '1→2']);

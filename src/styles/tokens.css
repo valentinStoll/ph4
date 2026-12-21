@@ -83,16 +83,20 @@
    * with their own clock: page wipe (pageWipe.ts), oven-spring loaf (8s),
    * starter jar (120ms per tick).
    */
+  /*
+   * Beat "gerade" (aesthetics 2312b, Valentin 2026-12-21): answers to a
+   * gesture travel straight and stop hard; the steps are shorter.
+   */
   /* Curves: exactly two. */
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1); /* answer to a gesture: hover, focus, open */
+  --ease: linear; /* answer to a gesture: hover, focus, open */
   --ease-sweep: cubic-bezier(0.65, 0, 0.35, 1); /* travels across or leaves the surface */
-  /* Duration steps, derived from the 0.7s base beat. */
+  /* Duration steps. */
   --dur-fast: 0.2s; /* colour and opacity */
-  --dur-half: 0.35s; /* half beat: hover photo, fill, "+", FAQ answer, viewfinder corners, pill leaving */
-  --dur-panel: 0.5s; /* surfaces: menu morph, parts sheet opening */
+  --dur-half: 0.2s; /* half beat: hover photo, fill, "+", FAQ answer, viewfinder corners, pill leaving */
+  --dur-panel: 0.35s; /* surfaces: menu morph, parts sheet opening */
   --dur: 0.7s; /* base beat, kept as the reference */
-  --dur-sweep: 1s; /* reveal sweep, SPEC: ~1s */
-  --dur-light: 14s; /* concrete crossfade */
+  --dur-sweep: 0.7s; /* reveal sweep */
+  --dur-light: 56s; /* concrete crossfade, linear */
   --delay-intent: 0.07s; /* a hover preview waits this long, so sweeping across names does not flicker */
 
   /* Rules and frames */
