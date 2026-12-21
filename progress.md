@@ -21,7 +21,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
   - [ ] 20 Basis (Opus): switch infra (?stil=, ?thema=, panel, build:aesthetik, /aesthetik gallery), pixel baseline
   - [x] 21 Richtung (Fable): moodboard (21-moodboard.md) and direction (21-richtung.md), 745af14. Recommended direction: "Rohbau mit Protokoll".
   - [x] 22 Bildsprache (Fable): 12 proposals 22-1 … 22-12, 4c2d9ba
-  - [ ] 23 Bewegung (Fable): running
+  - [x] 23 Bewegung (Fable): 12 proposals 23-1 … 23-12, ad1f789. Strongest block per 23: 23-1b, 23-2b, 23-11a (the cut as the one gesture).
   - [x] 24 Farbe und Typografie (Fable): 3 themes (Rohbau, Rauch, Gusseisen) and 9 type proposals, d46911d. Note: today's contrast on dark concrete spots is below AA for small grey/blue text; focus corners on black 2.1:1.
   - [ ] 25 Kurator (Fable): 25-auswahl.md, two areas
   - [ ] 26 and 27 Umsetzer (Fable): variants, one commit per proposal and version
