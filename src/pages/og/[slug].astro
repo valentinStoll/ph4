@@ -9,7 +9,7 @@ import type { GetStaticPaths } from 'astro';
 import '../../styles/fonts.css';
 import '../../styles/tokens.css';
 import { SITE_NAME } from '../../config';
-import { SITE_NOTES } from '../../content/site';
+import { FLOUR_PAGE, SITE_NOTES } from '../../content/site';
 import { getVisibleRecipes, getStarter } from '../../lib/recipes';
 import { withBase } from '../../lib/url';
 
@@ -23,7 +23,7 @@ interface Card {
 export const getStaticPaths = (async () => {
   const recipes = await getVisibleRecipes();
   const starter = (await getStarter()).data;
-  const reserved = ['icon', 'default', 'starter'];
+  const reserved = ['icon', 'default', 'starter', 'mehl'];
   const clash = recipes.find(({ id }) => reserved.includes(id));
   if (clash) {
     throw new Error(
@@ -37,6 +37,12 @@ export const getStaticPaths = (async () => {
       code: starter.code,
       title: starter.title,
       meta: [starter.code, starter.feeding.ratio, starter.feeding.schedule],
+    },
+    // The flour page: its chapters, one per line. TODO(valentin): the words are drafts.
+    mehl: {
+      code: FLOUR_PAGE.code,
+      title: FLOUR_PAGE.title,
+      meta: [FLOUR_PAGE.code, 'mühlen und marken', 'mehl-finder'],
     },
   };
   for (const { id, data } of recipes) {

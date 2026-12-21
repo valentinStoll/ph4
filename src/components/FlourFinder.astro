@@ -1,8 +1,9 @@
 ---
 /**
- * Home section "Was kann ich heute backen?" in the sheet "Alles
- * zum Mehl": "I have flour at home or want to buy some: what can I bake with
- * it?" Version 05 "Tüten neu" of the check page, built in on Valentin's word
+ * The flour finder, "Was kann ich heute backen?"; since 2026-12-21 the content
+ * of chapter 03 of the flour page /mehl/ ("Was kannst du heute backen?"), the
+ * chapter brings the heading (FlourChapter.astro). "I have flour at home or
+ * want to buy some: what can I bake with it?" Version 05 "Tüten neu" of the check page, built in on Valentin's word
  * of 2026-12-20 ("Fassung 05 passt (Grauton und Toast-Ecken so lassen). Bitte
  * jetzt auf der fertigen Seite einbauen, anstelle der bisherigen Fassung.");
  * it replaces the flour bars of FlourPantry (point E, 2026-12-19).
@@ -19,7 +20,9 @@
  * Which variant needs which flours comes from the recipes
  * (src/lib/flourFinderRows.ts: the dough's own flours, no starter; an
  * unknown flour name stops the build). The light flour is chosen when the
- * page loads.
+ * page loads, unless the address names another one: the bags of the home
+ * flour block link here with `?mehl=<id>#finder` (FLOUR_PARAM), and the
+ * script then chooses that flour alone.
  *
  * Shown a little smaller since 2026-12-20 (Valentin: "Insgesamt etwas
  * kleiner darstellen. Auf dem Handy darf alles kleiner wirken."): bags 108px
@@ -29,11 +32,10 @@
  * bags are a plain drawing (their checkboxes are disabled and mark nothing).
  * Motion is colour, opacity and transform only; nothing changes size (CLS 0).
  *
- * The title is Valentin's (2026-12-20). TODO(valentin): drafts are its half
- * sentence, the legend "ich habe zu hause" and the hidden texts for screen readers ("fehlt: …", "kann ich
- * backen: … von …"); further drafts are listed in BreadList.astro.
+ * TODO(valentin): drafts are the legend "ich habe zu hause" and the hidden
+ * texts for screen readers ("fehlt: …", "kann ich backen: … von …"); further
+ * drafts are listed in BreadList.astro.
  */
-import HomeFoldSection from './HomeFoldSection.astro';
 import FlourBag from './flour-finder/FlourBag.astro';
 import BreadList from './flour-finder/BreadList.astro';
 import { PANTRY_FLOURS, type PantryFlourId } from '../lib/flourMixes';
@@ -45,47 +47,46 @@ interface Props {
 
 const { recipes } = Astro.props;
 
-/** Section id: the link target, and the prefix of the ids and of the checkbox group. */
-const SECTION_ID = 'mehl-vorrat';
+/** Prefix of the ids and of the checkbox group. */
+const SECTION_ID = 'mehl-finder';
 /** Chosen when the page loads (Valentin, 2026-12-19): the light wheat flour. */
 const PRESELECTED_FLOUR: PantryFlourId = 'hell';
 ---
 
-<HomeFoldSection
-  id={SECTION_ID}
-  title="Was kann ich heute backen?"
-  sub="auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen"
-  section="flour-pantry"
-  draft
->
-  <div class="finder" data-flour-finder>
-    <fieldset class="finder__shelf">
-      <legend class="finder__legend">ich habe zu hause</legend>
-      <ul class="finder__bags">
-        {PANTRY_FLOURS.map((flour) => (
-          <li class="finder__place">
-            <FlourBag
-              flour={flour}
-              name={`${SECTION_ID}-mehl`}
-              checked={flour.id === PRESELECTED_FLOUR}
-            />
-          </li>
-        ))}
-      </ul>
-    </fieldset>
+<div class="finder" data-flour-finder>
+  <fieldset class="finder__shelf">
+    <legend class="finder__legend">ich habe zu hause</legend>
+    <ul class="finder__bags">
+      {PANTRY_FLOURS.map((flour) => (
+        <li class="finder__place">
+          <FlourBag
+            flour={flour}
+            name={`${SECTION_ID}-mehl`}
+            checked={flour.id === PRESELECTED_FLOUR}
+          />
+        </li>
+      ))}
+    </ul>
+  </fieldset>
 
-    <div class="finder__breads">
-      <BreadList recipes={recipes} uid={SECTION_ID} />
-    </div>
-    <p class="visually-hidden" role="status" data-count></p>
+  <div class="finder__breads">
+    <BreadList recipes={recipes} uid={SECTION_ID} />
   </div>
-</HomeFoldSection>
+  <p class="visually-hidden" role="status" data-count></p>
+</div>
 
 <script>
   import { onEachPageLoad } from '../lib/pageInit';
 
+  /** Address parameter of the bags on the home page: the one flour to choose. */
+  const FLOUR_PARAM = 'mehl';
+
   onEachPageLoad('[data-flour-finder]', (root) => {
     const bags = [...root.querySelectorAll<HTMLInputElement>('[data-bag]')];
+    const asked = new URLSearchParams(location.search).get(FLOUR_PARAM);
+    if (asked && bags.some((bag) => bag.value === asked)) {
+      for (const bag of bags) bag.checked = bag.value === asked;
+    }
     const names = [...root.querySelectorAll<HTMLElement>('[data-needs]')];
     const breads = [...root.querySelectorAll<HTMLElement>('[data-bread]')];
     const count = root.querySelector<HTMLElement>('[data-count]');

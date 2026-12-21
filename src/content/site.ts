@@ -32,6 +32,8 @@ export const META_DESCRIPTIONS = {
   home: 'Mein persönliches Sauerteig-Notizbuch. Wie ich backe, was ich gelernt habe und was dabei schiefgelaufen ist.',
   starter:
     'Das Herz jedes Sauerteigs. So füttere und lagere ich meinen Starter und halte ihn ohne großen Aufwand fit.',
+  // TODO(valentin): draft (Mehl-Seite, 2026-12-21).
+  mehl: 'Woher meine Mehle kommen, welche Brote ich daraus backe und was du mit deinem Mehl heute backen kannst.',
 } as const;
 
 /**
@@ -85,3 +87,59 @@ export const BAKE_TIME_HINTS: Partial<Record<ScaleFactor, string>> = {
   1.5: 'TODO(valentin): backzeit grob 10 min länger',
   2: 'TODO(valentin): backzeit grob 15–20 min länger',
 };
+
+/**
+ * The flour page /mehl/ (Valentin, 2026-12-21: "Die Seite soll eine flüssige
+ * Geschichte erzählen, vom Korn zum Brot"): intro, three numbered chapters,
+ * a handwritten transition between two chapters, and the flour block on the
+ * home page that leads there.
+ *
+ * TODO(valentin): every text here is a draft by the build agent ("entwurf"
+ * on the page), except `title` (the menu item of the order) and
+ * `homeBlock.link` (the old sheet head "Alles zum Mehl"). The chapter
+ * headings are the words of the order.
+ */
+export const FLOUR_PAGE = {
+  /** Sheet code, in the scheme of ST-00 and BR-01 (assumption, see progress.md). */
+  code: 'MH-00',
+  title: 'Mehl',
+  // TODO(valentin): draft.
+  intro:
+    'Vom Korn zum Brot. Woher meine Mehle kommen, was ich daraus backe und was du mit deinem Mehl heute backen kannst.',
+  chapters: {
+    // TODO(valentin): headings from the order, half sentences drafts.
+    origin: {
+      id: 'herkunft',
+      number: '01',
+      title: 'Woher meine Mehle kommen',
+      sub: 'wo ich mein Mehl kaufe, jedes Mehl mit seinem Eiweiß und wofür ich es nehme',
+    },
+    menu: {
+      id: 'speisekarte',
+      number: '02',
+      title: 'Was ich daraus backe',
+      sub: 'jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt',
+    },
+    finder: {
+      id: 'finder',
+      number: '03',
+      title: 'Was kannst du heute backen?',
+      sub: 'auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen',
+    },
+  },
+  // TODO(valentin): drafts, in the hand (the transitions between the chapters).
+  transitions: {
+    originToMenu: 'aus diesen mehlen mische ich meine brote. anderes mehl, anderes brot',
+    menuToFinder: 'und was geht mit dem mehl, das bei dir im schrank steht?',
+  },
+  /** The flour block on the home page, between the starter and the recipes. */
+  homeBlock: {
+    // TODO(valentin): draft, in the pattern of "Erst der Starter".
+    heading: 'Dann das Mehl',
+    // TODO(valentin): draft.
+    sentence:
+      'Welche Mehle ich benutze, was ich daraus backe und welches Brot mit deinem Mehl geht.',
+    /** Valentin's old sheet head, now the way to the page. */
+    link: 'Alles zum Mehl',
+  },
+} as const;

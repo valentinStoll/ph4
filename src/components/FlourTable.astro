@@ -1,9 +1,10 @@
 ---
 /**
- * Home section "Mehle" (round 5, block 22; before: the answer of the FAQ entry
+ * "Meine Mehle" (round 5, block 22; before: the answer of the FAQ entry
  * "Welche Mehle verwende ich?"), rendered from src/content/flours/flours.yaml.
- * Round 6, block 34: the heading has the "Was ich gelernt habe" style and the
- * section folds like the FAQ (HomeFoldSection).
+ * Since 2026-12-21 the content of chapter 01 of the flour page /mehl/
+ * ("Woher meine Mehle kommen"); the chapter (FlourChapter.astro) brings the
+ * heading, so this is the sheet's content only (no fold any more).
  *
  * Round 7, block 49: menu cards like "Welches Mehl ergibt welches Brot?"
  * (src/styles/menu-card.css): one card per brand, one row per flour with the
@@ -21,7 +22,6 @@
  * at its middle. One of the two copies is display: none at any width. The
  * three rule paragraphs became one line of small print under the cards.
  */
-import HomeFoldSection from './HomeFoldSection.astro';
 import MarginNote from './MarginNote.astro';
 import OriginVideo from './OriginVideo.astro';
 import { glueUnits } from '../lib/typography';
@@ -33,19 +33,11 @@ interface Props {
   idPrefix?: string;
 }
 
-const { flours, idPrefix = 'mehle' } = Astro.props;
+const { flours, idPrefix = 'herkunft' } = Astro.props;
 const VIDEO_NOTE = 'hier wird das mehl noch ganz traditionell gemahlen';
 ---
 
-{/* "Meine Mehle" is Valentin's title (2026-12-20). TODO(valentin): the half sentence is a draft. */}
-<HomeFoldSection
-  id={idPrefix}
-  title="Meine Mehle"
-  sub="die Mehle, die ich gerade benutze, mit Mühle und Eiweiß"
-  section="flours"
-  class="flour-sheet-wrap"
-  draft
->
+<div class="flour-sheet-wrap" data-flour-origin>
   <p class="flour-sheet__intro">{glueUnits(flours.intro)}</p>
   <div class="menu-cards flour-sheet" data-flour-cards>
     {flours.groups.map((group, groupIndex) => (
@@ -104,7 +96,7 @@ const VIDEO_NOTE = 'hier wird das mehl noch ganz traditionell gemahlen';
     ))}
   </div>
   <p class="flour-sheet__fine-print">{glueUnits(flours.finePrint)}</p>
-</HomeFoldSection>
+</div>
 
 <style>
   .flour-sheet__intro {

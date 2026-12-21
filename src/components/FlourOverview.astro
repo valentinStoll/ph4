@@ -1,8 +1,8 @@
 ---
 /**
- * Home section "Anderes Mehl, anderes Brot" (round 5, block 4; round 6,
- * block 34: own foldable section, HomeFoldSection; round 7, block 41: menu
- * cards). One card per recipe with flour variants: a small accent heading
+ * "Anderes Mehl, anderes Brot" (round 5, block 4; round 7, block 41: menu
+ * cards); since 2026-12-21 the content of chapter 02 of the flour page /mehl/
+ * ("Was ich daraus backe"), the chapter brings the heading (FlourChapter). One card per recipe with flour variants: a small accent heading
  * (recipe title, or `overviewTitle`), then one row per variant. A row reads
  * like a menu line: the flour on the left (large, medium weight), a dotted
  * leader, the bread name in the accent colour. Below the line the variant's
@@ -27,7 +27,6 @@
  */
 import { getImage } from 'astro:assets';
 import PhotoPlaceholder from './PhotoPlaceholder.astro';
-import HomeFoldSection from './HomeFoldSection.astro';
 import '../styles/menu-card.css';
 import { glueUnits } from '../lib/typography';
 import { resolvePhoto } from '../lib/photos';
@@ -98,15 +97,7 @@ const cards = await Promise.all(
 );
 ---
 
-{/* The title is Valentin's (2026-12-20). TODO(valentin): the half sentence is a draft. */}
-<HomeFoldSection
-  id="mehl-uebersicht"
-  title="Anderes Mehl, anderes Brot"
-  sub="jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt"
-  section="flour-overview"
-  class="flour-overview"
-  draft
->
+<div class="flour-overview" data-flour-overview>
   <div class="menu-cards">
     {cards.map((card) => (
       <section class="menu-card" aria-labelledby={`${card.id}-overview`} data-overview-card>
@@ -191,13 +182,13 @@ const cards = await Promise.all(
     </div>
   </dialog>
   {AESTHETIK_ENABLED && <FlourSheetLines />}
-</HomeFoldSection>
+</div>
 
 <script>
   import { onEachPageLoad } from '../lib/pageInit';
   import { initCrumbOverlay } from '../lib/crumbOverlay';
 
-  onEachPageLoad('#mehl-uebersicht', initCrumbOverlay);
+  onEachPageLoad('[data-flour-overview]', initCrumbOverlay);
 </script>
 
 <style>

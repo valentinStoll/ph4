@@ -123,7 +123,7 @@ export const STYLES_A: StyleProposal[] = [
     summary:
       'Runde Karten, Punktlinien und blaues Kleingedrucktes im Mehl-Blatt weichen einer Tabelle, wie die Stückliste eine ist. Blau steht nur noch für die Auswahl.',
     area: 'A',
-    tryPath: '/#mehle',
+    tryPath: '/mehl/',
     versions: [
       {
         id: 'a',

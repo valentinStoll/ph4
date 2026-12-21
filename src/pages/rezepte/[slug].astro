@@ -154,7 +154,7 @@ const pdfPreviewSrc = withBase(`/pdf/${pdfPreviewName(slug)}`);
 const variantAxesData = recipe.variantAxes
   ? JSON.stringify(Object.fromEntries(recipe.variants.map((v) => [v.id, v.axes ?? {}])))
   : undefined;
-const overviewHref = withBase('/#mehl-uebersicht');
+const overviewHref = withBase('/mehl/#speisekarte');
 const pdfLinkData = {
   'data-pdf-link': true,
   'data-pdf-dir': withBase('/pdf/'),

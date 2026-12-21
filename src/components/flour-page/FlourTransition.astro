@@ -1,0 +1,61 @@
+---
+/**
+ * The handwritten way from one chapter of the flour page to the next
+ * (Valentin, 2026-12-21: "Zwischen den Kapiteln steht jeweils ein kurzer
+ * Übergang in Handschrift, der zum nächsten Kapitel überleitet."): a margin
+ * note in the own hand on the concrete between two sheets, its arrow pointing
+ * down at the next chapter (block 25: at the body of the meant thing, never
+ * across anything). The words are drafts and carry the "entwurf" mark.
+ */
+import MarginNote from '../MarginNote.astro';
+import DraftTag from '../DraftTag.astro';
+
+interface Props {
+  text: string;
+  /** The text is a working text. */
+  draft?: boolean;
+}
+
+const { text, draft = false } = Astro.props;
+---
+
+<div class="flour-transition" data-flour-transition>
+  <MarginNote
+    arrowDirection="down-left"
+    size={17}
+    rotate={-2}
+    arrowWidth={46}
+    class="flour-transition__note"
+  >
+    {text}
+  </MarginNote>
+  {draft && <DraftTag class="flour-transition__draft" />}
+</div>
+
+<style>
+  /* Between two sheets, set in from the left, so the arrow points down at
+   * the next chapter's number and heading. */
+  .flour-transition {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px 12px;
+    max-width: 40em;
+    margin: var(--space-xl) 0 var(--space-l) clamp(24px, 8vw, 120px);
+  }
+
+  .flour-transition :global(.flour-transition__note) {
+    flex: 0 1 auto;
+    max-width: 30em;
+  }
+
+  .flour-transition :global(.flour-transition__draft) {
+    margin: 0 0 4px;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .flour-transition {
+      flex-wrap: wrap;
+      margin: var(--space-l) 0 var(--space-m) 20px;
+    }
+  }
+</style>

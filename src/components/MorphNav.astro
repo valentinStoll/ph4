@@ -1,8 +1,8 @@
 ---
 /**
  * Site navigation (SPEC §3 MorphNav). Renders the closed pill (wordmark link
- * "pH4" + "rezepte +" button) and the link list of the starter and all
- * recipes as a <template> (round 6, block 30: no "Start" link, the wordmark
+ * "pH4" + "rezepte +" button) and the link list of the starter, the flour
+ * page (2026-12-21: "Starter, Mehl, Rezepte") and all recipes as a <template> (round 6, block 30: no "Start" link, the wordmark
  * leads home); src/lib/morphNav.ts (vanilla, no framework) clones
  * the list into the panel when the pill opens. A static spacer keeps the page
  * content below the fixed pill (Final-Start header: 20px + 44px + 20px).
@@ -14,6 +14,7 @@ import { AESTHETIK_ENABLED } from '../lib/aesthetik';
 import MenuIndexCells from '../aesthetik/2406-menu-index/MenuIndexCells.astro';
 import { getVisibleRecipes, getStarter } from '../lib/recipes';
 import { withBase } from '../lib/url';
+import { FLOUR_PAGE } from '../content/site';
 import './MorphNav.css';
 
 const starter = (await getStarter()).data;
@@ -29,6 +30,7 @@ interface NavEntry {
 const homeHref = withBase('/');
 const entries: NavEntry[] = [
   { code: starter.code, title: starter.title, href: withBase('/starter/') },
+  { code: FLOUR_PAGE.code, title: FLOUR_PAGE.title, href: withBase('/mehl/') },
   ...recipes.map(({ id, data }) => ({
     code: data.code,
     title: data.title,

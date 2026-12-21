@@ -1,0 +1,117 @@
+---
+/**
+ * One numbered chapter of the flour page /mehl/ (Valentin, 2026-12-21: "Alles
+ * ist offen, man scrollt einfach durch. Die Kapitel sind nummeriert."). The
+ * head stands on the concrete: the number in stencil, like the code above a
+ * page title (PageHero), the heading in the size of the old home flour parts
+ * (Display 72px, 34px on the phone), the half sentence under it. The content
+ * lies on a sheet (HomeSheet), as it did on the home page.
+ *
+ * The chapter is a section with its own id, so it can be linked
+ * (/mehl/#herkunft, #speisekarte, #finder). Heading and half sentence are
+ * drafts; the row carries one "entwurf" mark, at the end of the half sentence.
+ */
+import Reveal from '../Reveal.astro';
+import DraftTag from '../DraftTag.astro';
+import HomeSheet from '../HomeSheet.astro';
+
+interface Props {
+  id: string;
+  number: string;
+  title: string;
+  sub: string;
+  /** Heading or half sentence is a working text. */
+  draft?: boolean;
+  class?: string;
+}
+
+const { id, number, title, sub, draft = false, class: extraClass } = Astro.props;
+const titleId = `${id}-titel`;
+---
+
+<section
+  id={id}
+  class:list={['flour-chapter', extraClass]}
+  aria-labelledby={titleId}
+  data-flour-chapter={number}
+>
+  <header class="flour-chapter__head">
+    <span class="flour-chapter__number" data-chapter-number>
+      {number}
+    </span>
+    <Reveal as="h2" id={titleId} class="flour-chapter__title">
+      {title}
+    </Reveal>
+    <p class="flour-chapter__sub">
+      {sub}
+      {draft && <DraftTag class="flour-chapter__draft" />}
+    </p>
+  </header>
+  <HomeSheet class="flour-chapter__sheet">
+    <slot />
+  </HomeSheet>
+</section>
+
+<style>
+  .flour-chapter {
+    /* The fixed menu pill stays clear of a linked chapter's number. */
+    scroll-margin-top: var(--space-xl);
+  }
+
+  .flour-chapter__head {
+    margin-bottom: var(--space-m);
+  }
+
+  /* As .page-hero__code (PageHero.astro). */
+  .flour-chapter__number {
+    display: block;
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  /* As the old .home-fold__heading (72px / 0.9). */
+  .flour-chapter :global(.flour-chapter__title) {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-2xl);
+    line-height: 0.9;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  /* As the old half sentence (.home-fold__sub). */
+  .flour-chapter__sub {
+    max-width: 80ch;
+    margin-top: var(--space-xs);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-body);
+    text-wrap: balance;
+  }
+
+  .flour-chapter :global(.flour-chapter__draft) {
+    margin-left: 10px;
+    vertical-align: 0.15em;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .flour-chapter__head {
+      margin-bottom: var(--space-s);
+    }
+
+    .flour-chapter__number {
+      font-size: 18px;
+    }
+
+    .flour-chapter :global(.flour-chapter__title) {
+      font-size: var(--fs-display-xl);
+    }
+
+    .flour-chapter__sub {
+      font-size: var(--fs-body);
+    }
+  }
+</style>

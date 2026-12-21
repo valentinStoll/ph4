@@ -1,10 +1,11 @@
 ---
 /**
  * Home page (SPEC §4; Final-Start desktop, Final-Mobil-Start mobile).
- * Order (Valentin round 5, block 9): wordmark, intro (lead + loaf), starter
- * ("Erst der Starter", jar, the only starter button), recipe list, flour
- * overview (#mehl-uebersicht), lessons (FAQ), "Über pH4", footer
- * (MorphNav and footer come from BaseLayout).
+ * Order (Valentin round 5, block 9; 2026-12-21 the flour block): wordmark,
+ * intro (lead + loaf), starter ("Erst der Starter", jar, the only starter
+ * button), the flour block (the way to the flour page /mehl/, which took over
+ * "Alles zum Mehl"), recipe list, lessons (FAQ), "Über pH4", footer (MorphNav
+ * and footer come from BaseLayout).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Reveal from '../components/Reveal.astro';
@@ -13,21 +14,13 @@ import HomeIntro from '../components/HomeIntro.astro';
 import HomeLessons from '../components/HomeLessons.astro';
 import StarterJar from '../components/StarterJar.astro';
 import RecipeList from '../components/RecipeList.astro';
-import FlourOverview from '../components/FlourOverview.astro';
-import FlourFinder from '../components/FlourFinder.astro';
-import FlourTable from '../components/FlourTable.astro';
+import HomeFlourBlock from '../components/HomeFlourBlock.astro';
 import MarginNote from '../components/MarginNote.astro';
 import { ABOUT, HOME_INTRO, META_DESCRIPTIONS } from '../content/site';
 import DetailPhoto from '../components/DetailPhoto.astro';
 import HomeSheet from '../components/HomeSheet.astro';
 import { findPhoto } from '../lib/photos';
-import {
-  getFlours,
-  getGeneralFaq,
-  getLessonTopics,
-  getVisibleRecipes,
-  getStarter,
-} from '../lib/recipes';
+import { getGeneralFaq, getLessonTopics, getVisibleRecipes, getStarter } from '../lib/recipes';
 import { SITE_NAME } from '../config';
 import { withBase } from '../lib/url';
 
@@ -99,6 +92,8 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
       </div>
     </section>
 
+    <HomeFlourBlock />
+
     <section class="home-recipes" aria-labelledby="rezepte" data-home-section="recipes">
       <div class="home-section-head">
         <Reveal as="h2" id="rezepte" class="home-recipes__heading">
@@ -108,17 +103,6 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
       </div>
       <RecipeList recipes={recipes} />
     </section>
-
-    <!-- Round 7, block 41: "Mehle" (the flours Valentin uses) first, then
-         "Anderes Mehl, anderes Brot", then the FAQ. Round 12, block
-         76: both together on one sheet, "Alles zum Mehl", split by a rule. -->
-    <div class="home-flour">
-      <HomeSheet kicker="Alles zum Mehl" class="home-flour__sheet">
-        <FlourTable flours={await getFlours()} />
-        <FlourOverview recipes={recipes} />
-        <FlourFinder recipes={recipes} />
-      </HomeSheet>
-    </div>
 
     <HomeLessons topics={getLessonTopics(await getGeneralFaq())} />
 
@@ -291,35 +275,6 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     margin-top: 28px;
   }
 
-  /* Round 12, block 76: the Mehl sheet, the usual gap to the FAQ. Inside
-   * it the three folding sections, split by a 2px ink rule. */
-  .home-flour {
-    padding-bottom: var(--section-gap);
-  }
-
-  .home-flour :global(.home-fold) {
-    padding-bottom: 0;
-  }
-
-  /* Closed against open (2026-12-20): every part is a row between the rules;
-   * open, the row is a bar of ink from frame to frame (HomeFoldSection). The
-   * row brings the gaps the rules had, so the sheet ends right under it. */
-  .home-flour :global(.home-flour__sheet) {
-    --fold-bleed: 48px;
-    --fold-pad: var(--space-m);
-    --fold-end: var(--space-l);
-    padding-bottom: 0;
-  }
-
-  .home-flour :global(.home-fold) {
-    border-top: var(--rule) solid var(--ink);
-  }
-
-  /* The bar of an open part is its own edge: no rule stands out beside it. */
-  .home-flour :global(.home-fold:has(> details[open])) {
-    border-top-color: transparent;
-  }
-
   /* "Über pH4" (round 11, block 67): text in the body measure, Valentin's
    * photo beside the whole section (heading and text) on the right, in the
    * grid of the recipe page (8/12 + 4/12, gap 56px). Round 12, block 69: all
@@ -388,9 +343,9 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     text-transform: uppercase;
   }
 
-  /* Design round M-11: "Über pH4" is the same sheet as "Mehle" (block 76),
-   * so its head has the same size, leading and gap to the content as
-   * .home-fold__heading (72px / 0.9 / 28px). Phones keep 34px (rules below). */
+  /* Design round M-11: "Über pH4" is the same sheet as the old "Mehle" (block
+   * 76), so its head has the same size, leading and gap to the content as
+   * the chapter heads of the flour page (72px / 0.9 / 28px). Phones keep 34px (rules below). */
   .home-about__head {
     margin-bottom: var(--space-m);
   }
@@ -472,17 +427,6 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     /* Kicker size on mobile (SPEC §5 "Kicker lines"), same as hero and row meta. */
     .home-recipes__count {
       font-size: 10px;
-    }
-
-    /* The FAQ brings its own --section-gap on top. */
-    .home-flour {
-      padding-bottom: 0;
-    }
-
-    .home-flour :global(.home-flour__sheet) {
-      --fold-bleed: 16px;
-      --fold-pad: 18px;
-      --fold-end: var(--space-m);
     }
 
     /* "Über pH4": heading, then Valentin's photo above the text. The gap

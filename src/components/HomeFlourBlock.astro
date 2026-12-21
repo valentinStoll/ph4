@@ -1,0 +1,153 @@
+---
+/**
+ * The flour block on the home page, between the starter and the recipes
+ * (Valentin, 2026-12-21: "links Überschrift, ein kurzer Satz und ein Link zur
+ * Mehl-Seite, rechts die Reihe der Mehltüten (wie im Mehl-Finder)"). It
+ * replaces the sheet "Alles zum Mehl", which is now the flour page /mehl/.
+ *
+ * On its own sheet (HomeSheet), as the flour parts were. Left the heading in
+ * the size of "Rezepte", the sentence and the button to the page; right the
+ * five bags of the finder on their shelf line. Every bag is a link to the
+ * finder on the flour page with that flour chosen (`?mehl=<id>#finder`,
+ * FlourFinder.astro). The phone: text first, then the bags in rows of three
+ * and two, as in the finder. No client JS.
+ *
+ * TODO(valentin): heading and sentence are drafts (FLOUR_PAGE.homeBlock), and
+ * so is the list name for screen readers, "Mehle im Mehl-Finder".
+ */
+import Reveal from './Reveal.astro';
+import Button from './Button.astro';
+import DraftTag from './DraftTag.astro';
+import HomeSheet from './HomeSheet.astro';
+import FlourBag from './flour-finder/FlourBag.astro';
+import { PANTRY_FLOURS } from '../lib/flourMixes';
+import { FLOUR_PAGE } from '../content/site';
+import { withBase } from '../lib/url';
+
+const pageHref = withBase('/mehl/');
+const { heading, sentence, link } = FLOUR_PAGE.homeBlock;
+---
+
+<section class="home-flour-block" aria-labelledby="mehl" data-home-section="flour">
+  <HomeSheet class="home-flour-block__sheet">
+    <div class="home-flour-block__text">
+      <Reveal as="h2" id="mehl" class="home-flour-block__heading">
+        {heading}
+      </Reveal>
+      <p class="home-flour-block__sentence">
+        {sentence}
+        <DraftTag class="home-flour-block__draft" />
+      </p>
+      <Button href={pageHref} class="home-flour-block__button" data-flour-page-link>
+        {link}
+      </Button>
+    </div>
+    <ul class="home-flour-block__bags" aria-label="Mehle im Mehl-Finder">
+      {PANTRY_FLOURS.map((flour) => (
+        <li class="home-flour-block__place">
+          <FlourBag flour={flour} href={`${pageHref}?mehl=${flour.id}#finder`} />
+        </li>
+      ))}
+    </ul>
+  </HomeSheet>
+</section>
+
+<style>
+  .home-flour-block {
+    padding-bottom: var(--section-gap);
+  }
+
+  .home-flour-block :global(.home-flour-block__sheet) {
+    --bag-width: 108px;
+    --bag-gutter: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: 56px;
+    align-items: end;
+  }
+
+  .home-flour-block :global(.home-flour-block__heading) {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-l);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .home-flour-block__sentence {
+    max-width: 36ch;
+    margin: 14px 0 28px;
+  }
+
+  .home-flour-block :global(.home-flour-block__draft) {
+    vertical-align: 0.15em;
+  }
+
+  /* The shelf of the finder (FlourFinder.astro): five places, one ink line. */
+  .home-flour-block__bags {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 0;
+    padding: 14px 0 0;
+    list-style: none;
+  }
+
+  .home-flour-block__place {
+    padding-right: var(--bag-gutter);
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .home-flour-block__place:last-child {
+    padding-right: 0;
+  }
+
+  @media (max-width: 1099px) {
+    .home-flour-block :global(.home-flour-block__sheet) {
+      --bag-gutter: 16px;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-m);
+    }
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .home-flour-block {
+      padding: var(--section-gap) 0 0;
+    }
+
+    .home-flour-block :global(.home-flour-block__sheet) {
+      --bag-width: 88px;
+      --bag-gutter: 8px;
+      row-gap: var(--space-s);
+    }
+
+    .home-flour-block :global(.home-flour-block__heading) {
+      font-size: var(--fs-display-xl);
+      line-height: 0.9;
+    }
+
+    .home-flour-block__sentence {
+      margin: 12px 0 20px;
+    }
+
+    /* Three bags and two, as in the finder. */
+    .home-flour-block__bags {
+      grid-template-columns: repeat(3, calc(var(--bag-width) + var(--bag-gutter))) minmax(0, 1fr);
+      row-gap: 20px;
+      padding-top: 10px;
+    }
+
+    .home-flour-block__place:last-child {
+      padding-right: var(--bag-gutter);
+    }
+
+    .home-flour-block__place:nth-child(3) {
+      grid-column: 3 / -1;
+    }
+
+    .home-flour-block__bags::after {
+      content: '';
+      grid-column: 3 / -1;
+      border-bottom: var(--rule) solid var(--ink);
+    }
+  }
+</style>

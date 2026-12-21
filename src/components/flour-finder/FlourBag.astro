@@ -26,6 +26,11 @@
  * the bag it took the focus on every click, and the browser scrolled it into
  * view whenever the top of the bag stood above the window. Now the click
  * lands on the checkbox itself, which is where the pointer already is.
+ *
+ * With `href` (the flour block on the home page, 2026-12-21) the bag is a
+ * link instead of a checkbox: the same drawing, no checkbox; hovering steps it
+ * forward a little, as an unchosen bag of the finder does; keyboard focus
+ * shows the site's viewfinder corners (src/styles/focus.css).
  */
 import '../../styles/drawing.css';
 import type { PantryFlourId } from '../../lib/flourMixes';
@@ -33,12 +38,15 @@ import { FLOUR_EXTRACTION, FLOUR_GRAIN, flourHeap, stampKernel } from '../../lib
 
 interface Props {
   flour: { id: PantryFlourId; label: string };
-  /** Name of the checkbox group. */
-  name: string;
+  /** Name of the checkbox group (finder). */
+  name?: string;
   checked?: boolean;
+  /** A link instead of a checkbox (base-aware URL). */
+  href?: string;
 }
 
-const { flour, name, checked = false } = Astro.props;
+const { flour, name, checked = false, href } = Astro.props;
+const Element = href ? 'a' : 'label';
 
 /** The drawing: 132 wide as every bag of the finder; the bag stands on y = 194. */
 const WIDTH = 132;
@@ -66,8 +74,10 @@ const labelLines = (label: string) =>
 const percent = (value: number, of: number) => `${Math.round((value / of) * 10000) / 100}%`;
 ---
 
-<label
-  class="bag"
+<Element
+  class:list={['bag', href && 'bag--link']}
+  href={href}
+  data-bag-link={href ? flour.id : undefined}
   style={[
     `--field-left: ${percent(FIELD.x, WIDTH)}`,
     `--field-top: ${percent(FIELD.y, HEIGHT)}`,
@@ -75,16 +85,18 @@ const percent = (value: number, of: number) => `${Math.round((value / of) * 1000
     `--field-height: ${percent(FIELD.height, HEIGHT)}`,
   ].join(';')}
 >
-  <input
-    type="checkbox"
-    class="bag__check"
-    name={name}
-    value={flour.id}
-    data-label={flour.label}
-    data-bag
-    checked={checked}
-    disabled
-  />
+  {!href && (
+    <input
+      type="checkbox"
+      class="bag__check"
+      name={name}
+      value={flour.id}
+      data-label={flour.label}
+      data-bag
+      checked={checked}
+      disabled
+    />
+  )}
   <svg
     class="drawing bag__drawing"
     viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -132,7 +144,7 @@ const percent = (value: number, of: number) => `${Math.round((value / of) * 1000
     {heap.marks.flakes && <path class="bag__ink" d={heap.marks.flakes} />}
   </svg>
   <span class="bag__name">{labelLines(flour.label)}</span>
-</label>
+</Element>
 
 <style>
   .bag {
@@ -228,9 +240,15 @@ const percent = (value: number, of: number) => `${Math.round((value / of) * 1000
   }
 
   @media (hover: hover) {
-    .bag:has(.bag__check:enabled):not(:has(.bag__check:checked)):hover {
+    .bag:has(.bag__check:enabled):not(:has(.bag__check:checked)):hover,
+    .bag--link:hover {
       transform: translateY(4px);
     }
+  }
+
+  .bag--link {
+    color: inherit;
+    text-decoration: none;
   }
 
   /* Keyboard focus: the viewfinder corners of the site (src/styles/focus.css), around the bag. */

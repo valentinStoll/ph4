@@ -1,0 +1,144 @@
+---
+/**
+ * The flour page /mehl/ (Valentin, 2026-12-21): "Alles zum Mehl" left the
+ * home page and is a page of its own that tells one story, from the grain to
+ * the bread. Order:
+ *   head    code, title "Mehl", a short intro and the list of chapters;
+ *   01      Woher meine Mehle kommen: mills, brands, one card per flour
+ *           (FlourTable, with the mill video);
+ *   ~       handwritten transition;
+ *   02      Was ich daraus backe: the menu, flour mix → bread (FlourOverview);
+ *   ~       handwritten transition;
+ *   03      Was kannst du heute backen?: the flour finder (FlourFinder).
+ * Nothing folds; every chapter is open and has its own id (#herkunft,
+ * #speisekarte, #finder). Client JS: only the finder and the touch photo
+ * overlays of chapters 02 and 03, as before on the home page.
+ *
+ * TODO(valentin): intro, chapter headings, half sentences and transitions
+ * are drafts (src/content/site.ts, FLOUR_PAGE).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import DraftTag from '../components/DraftTag.astro';
+import FlourChapter from '../components/flour-page/FlourChapter.astro';
+import FlourTransition from '../components/flour-page/FlourTransition.astro';
+import FlourTable from '../components/FlourTable.astro';
+import FlourOverview from '../components/FlourOverview.astro';
+import FlourFinder from '../components/FlourFinder.astro';
+import { FLOUR_PAGE, META_DESCRIPTIONS } from '../content/site';
+import { getFlours, getVisibleRecipes } from '../lib/recipes';
+
+const recipes = await getVisibleRecipes();
+const flours = await getFlours();
+const { origin, menu, finder } = FLOUR_PAGE.chapters;
+const chapters = [origin, menu, finder];
+---
+
+<BaseLayout title={FLOUR_PAGE.title} description={META_DESCRIPTIONS.mehl} ogImage="/og/mehl.png">
+  <div class="page flour-page">
+    <PageHero code={FLOUR_PAGE.code} title={FLOUR_PAGE.title} titleId="mehl-titel">
+      <p class="flour-page__intro">
+        {FLOUR_PAGE.intro}
+        <DraftTag class="flour-page__draft" />
+      </p>
+      <!-- The chapters as a short index, like the list of sheets of a drawing set. -->
+      <nav class="flour-page__index" aria-label="Kapitel">
+        <ol>
+          {chapters.map((chapter) => (
+            <li>
+              <a href={`#${chapter.id}`} data-chapter-link={chapter.id}>
+                <span class="flour-page__index-number">{chapter.number}</span>
+                {chapter.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </PageHero>
+
+    <FlourChapter {...origin} draft>
+      <FlourTable flours={flours} />
+    </FlourChapter>
+
+    <FlourTransition text={FLOUR_PAGE.transitions.originToMenu} draft />
+
+    <FlourChapter {...menu} draft>
+      <FlourOverview recipes={recipes} />
+    </FlourChapter>
+
+    <FlourTransition text={FLOUR_PAGE.transitions.menuToFinder} draft />
+
+    <FlourChapter {...finder} draft class="flour-page__last">
+      <FlourFinder recipes={recipes} />
+    </FlourChapter>
+  </div>
+</BaseLayout>
+
+<style>
+  /* The intro in the type of a page subtitle (.page-hero__subtitle). */
+  .flour-page__intro {
+    max-width: 40ch;
+    margin-top: var(--hero-subtitle-gap);
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+  }
+
+  .flour-page :global(.flour-page__draft) {
+    vertical-align: 0.15em;
+  }
+
+  /* The index: mono, lower case, as the meta line of a page head. */
+  .flour-page__index {
+    margin-top: var(--hero-meta-gap);
+  }
+
+  .flour-page__index ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flour-page__index a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: inherit;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    line-height: 1.6;
+    text-decoration: none;
+    text-transform: lowercase;
+  }
+
+  .flour-page__index-number {
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+  }
+
+  @media (hover: hover) {
+    .flour-page__index a:hover {
+      color: var(--accent);
+    }
+  }
+
+  .flour-page :global(.flour-page__last) {
+    padding-bottom: var(--page-end-gap);
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .flour-page__intro {
+      font-size: var(--fs-body);
+    }
+
+    .flour-page__index ol {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+</style>
