@@ -14,18 +14,30 @@ export const STYLES_A: StyleProposal[] = [
     area: 'A',
     tryPath: '/',
     versions: [
-      { id: 'a', label: 'Licht von einer Seite, eine Punktgröße', built: true },
+      {
+        id: 'a',
+        label: 'Licht von einer Seite, eine Punktgröße',
+        built: true,
+        status: 'übernommen',
+      },
       {
         id: 'b',
         label: 'Punktierstich: drei Punktgrößen, Ringe des Gärkorbs als Punktreihen',
-        built: true,
+        built: false,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
       {
         id: 'c',
         label: 'Raster „Teig“ der Zeichnungen, die Punktgröße trägt das Licht',
-        built: true,
+        built: false,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
-      { id: 'd', label: 'Schnittstapel: etwa 30 Profile auf einer Standlinie', built: true },
+      {
+        id: 'd',
+        label: 'Schnittstapel: etwa 30 Profile auf einer Standlinie',
+        built: false,
+        status: 'nach Übernahme nicht mehr schaltbar',
+      },
     ],
   },
   {
@@ -40,13 +52,15 @@ export const STYLES_A: StyleProposal[] = [
         id: 'a',
         label:
           'Der heutige Laib ohne Blenden: geht auf, hält 6,3 s, springt hart zurück (ruht, solange 2202 an ist)',
-        built: true,
+        built: false,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
       {
         id: 'b',
         label:
           'Der Körper steht, der Schnitt wird gezogen und öffnet sich in zehn Schritten (auf 2202 a, b, c; ohne 2202 mit dem Laib von 2202b; nicht auf 2202d)',
-        built: true,
+        built: false,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
     ],
   },
