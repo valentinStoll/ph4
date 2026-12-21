@@ -1431,7 +1431,7 @@ Valentin (verbatim):
 - Agent cap: up to 5 until 2026-12-21 22:00, then 2–3 again. Changed by Valentin (verbatim): "Änderung: Bis 21:50 dürfen bis zu 7 Agenten gleichzeitig laufen. Danach gilt wieder die normale Regel mit 2 bis 3."
 - Split (Opus, parallel, separate files):
   - [ ] U1 Farbe und Schrift: thema 1, 2312b, 2309b, 2401a, 2404a, 2405a, 2407a, 2408a, 2402b
-  - [ ] U2 Glas: 2203c (without the double text inside the jar), 2306b
+  - [x] U2 Glas: 2203c 53b69c1 (the stage word field inside the jar removed; the stage stays only in the rows beside it; jar text max 13 px), 2306b 4da8fb0 (14 bubbles, ×2 mark turns blue). For U6: switches 2203/2306 now without effect; aesthetik-2203/2306 specs will fail; folders can be cleaned.
   - [x] U3 Zeitplan und Zeichnungen: 2211b 16c8c86 (fridge black with light dots; oven light with 1px ink grooves on white, an assumption: SPEC had oven = ink), 2212a 43a3f07, 2207a 6bdde3a. For U6: aesthetics switches 2211/2212/2207 now double-apply, their default tests fail; PhotoPlaceholder still imports PhotoPendingFrame from src/aesthetik; move the figure rule into DetailPhoto; SPEC §1/§6 outdated. For U1: hard-coded colours left in ScheduleBar.css.
   - [ ] U4 Anhänger, Fotos, Menü: 2307b, 2311b, 2406a
   - [ ] U5 Laib (Fable): 2202a plus a new realistic rise-and-burst animation (replaces 2305). Tried 2026-12-21 20:05: Fable not available until 2026-12-23 20:00. A session-only reminder resumes it on 2026-12-23 20:04; if the session has ended, resume it by hand.
