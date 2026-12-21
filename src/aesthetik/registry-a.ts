@@ -196,7 +196,7 @@ export const STYLES_A: StyleProposal[] = [
         id: 'b',
         label:
           'Losgelassen: beginnt 4° neben der Ruhelage, klingt in 5,25 s ab, Zeigen oder Tippen stößt ihn an',
-        built: false,
+        built: true,
       },
     ],
   },
