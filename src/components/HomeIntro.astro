@@ -14,6 +14,7 @@ import MarginNote from './MarginNote.astro';
 import { HOME_INTRO, SITE_NOTES } from '../content/site';
 import { AESTHETIK_ENABLED } from '../lib/aesthetik';
 import LoafVariants from '../aesthetik/2202-loaf/LoafVariants.astro';
+import LoafSign from '../aesthetik/2208-loaf-sign/LoafSign.astro';
 ---
 
 <section class="home-intro" aria-label="Einleitung" data-home-section="intro">
@@ -53,6 +54,7 @@ import LoafVariants from '../aesthetik/2202-loaf/LoafVariants.astro';
       srLabel="Laib etwa 25 cm lang und 20 cm breit"
       offsetBottom={26}
     />
+    {AESTHETIK_ENABLED && <LoafSign measure="ca. 25 × 20 cm" />}
   </figure>
 </section>
 

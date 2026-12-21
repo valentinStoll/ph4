@@ -1,0 +1,128 @@
+---
+/**
+ * Aesthetics round, proposal 2208 (docs/aesthetik/25-auswahl.md): a dry sign
+ * under the loaf of the home page, as in a museum: name, materials, measures.
+ * Rendered in the loaf figure of HomeIntro, under the dimension line.
+ *
+ * a: one mono line in ink under the measure: name and ingredients.
+ * b: a small paper sign with a 2 px edge, left under the loaf: the name in
+ *    the display face, under it the sheet number, the ingredients and the
+ *    measure. No year as long as Valentin names none.
+ *
+ * Every word comes from the data of one recipe (name, code, the ingredient
+ * names of its first flour variant); the measure is the one the page shows.
+ * TODO(valentin): which bread the loaf of the home page is, is your call;
+ * BR-01 is a draft. The sign carries the "entwurf" tag for that.
+ */
+import DraftTag from '../../components/DraftTag.astro';
+import { getDefaultVariant, getSortedRecipes } from '../../lib/recipes';
+
+interface Props {
+  /** The measure as the dimension line shows it. */
+  measure: string;
+}
+
+const { measure } = Astro.props;
+/** TODO(valentin): draft, the bread the loaf stands for. */
+const SIGN_RECIPE_CODE = 'BR-01';
+const recipe = (await getSortedRecipes()).find(({ data }) => data.code === SIGN_RECIPE_CODE)?.data;
+const ingredients = recipe
+  ? getDefaultVariant(recipe)
+      .ingredients.map((ingredient) => ingredient.name)
+      .join(', ')
+  : '';
+---
+
+{recipe && (
+  <div class="ae-loaf-sign">
+    <p class="ae-loaf-sign__line">
+      <span class="ae-loaf-sign__lower">{recipe.title}</span> ·{' '}
+      <span class="ae-loaf-sign__lower">{ingredients}</span>
+      <DraftTag />
+    </p>
+    <div class="ae-loaf-sign__plate">
+      <p class="ae-loaf-sign__name">
+        {recipe.title}
+        <DraftTag />
+      </p>
+      <p class="ae-loaf-sign__row">{recipe.code}</p>
+      <p class="ae-loaf-sign__row ae-loaf-sign__lower">{ingredients}</p>
+      <p class="ae-loaf-sign__row">{measure}</p>
+    </div>
+  </div>
+)}
+
+<style is:global>
+  .ae-loaf-sign {
+    display: none;
+  }
+
+  /* Under the figure, in the room the intro leaves below the loaf. */
+  html[data-stil-2208] .home-intro .ae-loaf-sign {
+    display: block;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  html[data-stil-2208] .home-intro .ae-loaf-sign p {
+    margin: 0;
+  }
+
+  html[data-stil-2208] .home-intro .ae-loaf-sign__lower {
+    text-transform: lowercase;
+  }
+
+  html[data-stil-2208] .home-intro :is(.ae-loaf-sign__line, .ae-loaf-sign__plate) {
+    display: none;
+  }
+
+  /* ───── a: one line under the measure ───── */
+  html[data-stil-2208='a'] .home-intro .ae-loaf-sign__line {
+    display: block;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* ───── b: the paper sign ───── */
+  html[data-stil-2208='b'] .home-intro .ae-loaf-sign__plate {
+    display: block;
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: min(100%, 340px);
+    margin-top: 8px;
+    padding: 8px 12px 10px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  html[data-stil-2208='b'] .home-intro .ae-loaf-sign__name {
+    margin-bottom: 4px;
+    font-family: var(--font-display);
+    font-size: var(--fs-display-s);
+    font-weight: 900;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  /* The sign is higher than the room under the loaf: the figure adds the rest. */
+  html[data-stil-2208='b'] .home-intro .home-intro__loaf {
+    margin-bottom: 32px;
+  }
+
+  /* On a phone the intro leaves no room under the loaf: the figure makes it. */
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    html[data-stil-2208='a'] .home-intro .home-intro__loaf {
+      margin-bottom: 64px;
+    }
+
+    html[data-stil-2208='b'] .home-intro .home-intro__loaf {
+      margin-bottom: 132px;
+    }
+  }
+</style>

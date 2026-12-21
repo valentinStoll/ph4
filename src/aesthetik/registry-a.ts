@@ -236,4 +236,24 @@ export const STYLES_A: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2208,
+    title: 'Die Schildzeile unter dem Laib',
+    summary:
+      'Unter dem Laib der Startseite steht ein trockenes Schild: Name, Zutaten, Maße. Alle Angaben kommen aus den Daten von BR-01. Die Zuordnung zum Brot ist Entwurf.',
+    area: 'A',
+    tryPath: '/',
+    versions: [
+      {
+        id: 'a',
+        label: 'Eine Zeile: Mono in Tinte unter der Maßangabe, Name und Zutaten',
+        built: true,
+      },
+      {
+        id: 'b',
+        label: 'Schild: kleines Papierschild mit 2-px-Rand, Name, Blattnummer, Zutaten, Maße',
+        built: false,
+      },
+    ],
+  },
 ];
