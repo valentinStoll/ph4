@@ -885,9 +885,12 @@ test.describe('34. flour overview and flours, open on the flour page', () => {
     await expect(page.locator('main')).not.toContainText('noch nicht gebacken');
     // Round 8, block 55: no camera icons; the bread names link to their variant.
     // Round 10, block 64: no icons at all (dotted names instead). Round 12,
-    // block 72: only the touch eye and its overlay carry svgs.
+    // block 72: only the touch eye and its overlay carry svgs. The hand
+    // note's arrow in the chapter head (2026-12-21) is no icon.
     await expect(
-      overview.locator('svg:not([data-crumb-eye] svg, [data-crumb-overlay] svg)'),
+      overview.locator(
+        'svg:not([data-crumb-eye] svg, [data-crumb-overlay] svg, [data-margin-note] svg)',
+      ),
     ).toHaveCount(0);
   });
 

@@ -266,7 +266,7 @@ test.describe('what can I bake with my flour', () => {
   }) => {
     const errors = await openSection(page);
     await expect(page.locator(`${SECTION} h2`)).toHaveText('Was kannst du heute backen?');
-    await expect(page.locator(`${SECTION} .flour-chapter__head .draft-tag`)).toHaveText('entwurf');
+    await expect(page.locator(`${SECTION} .flour-chapter__sub .draft-tag`)).toHaveText('entwurf');
     // The flour bars of FlourPantry are gone.
     await expect(page.locator('[data-flour-pantry], [data-pantry-row]')).toHaveCount(0);
 

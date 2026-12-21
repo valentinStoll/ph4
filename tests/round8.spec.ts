@@ -382,10 +382,11 @@ test.describe('55. bread names link to their variant', () => {
   test('no camera icons; every bread name is a variant link', async ({ page }) => {
     const overview = await openOverview(page);
     // Round 10, block 64: no icons (dotted names instead). Round 12, block 72:
-    // only the touch eye and its overlay carry buttons and svgs.
+    // only the touch eye and its overlay carry buttons and svgs. The hand
+    // note's arrow in the chapter head (2026-12-21) is no icon.
     await expect(
       overview.locator(
-        'button:not([data-crumb-eye], [data-crumb-overlay-close]), svg:not([data-crumb-eye] svg, [data-crumb-overlay] svg)',
+        'button:not([data-crumb-eye], [data-crumb-overlay-close]), svg:not([data-crumb-eye] svg, [data-crumb-overlay] svg, [data-margin-note] svg)',
       ),
     ).toHaveCount(0);
     const rows = overview.locator('[data-overview-row]');
