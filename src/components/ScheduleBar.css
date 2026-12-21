@@ -8,7 +8,7 @@
 
 .schedule {
   --bar-height: 46px;
-  --chip-bg: #fff;
+  --chip-bg: var(--paper);
   margin: 0;
   color: var(--ink);
 }
@@ -49,20 +49,52 @@
   background: #fff;
 }
 
-/* Fridge: the same dough, resting cold. The same dots on the closest grid of
- * the family, 4px (no raster is finer, or it turns into a grey tone). */
+/*
+ * Fridge: the night, black with a fine light dot raster (aesthetics 2211b,
+ * Valentin 2026-12-21: "weil der Kühlschrank nachts ist und Schwarz dort
+ * passt"). Light 1.5px dots on the 6px grid of the dough raster, offset
+ * rows: the same dough, resting in the dark. Flat single-colour dots from
+ * the tokens, not a colour gradient.
+ */
 .schedule__fill--fridge {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Ccircle cx='1' cy='1' r='.75' fill='%23111'/%3E%3Ccircle cx='3' cy='3' r='.75' fill='%23111'/%3E%3C/svg%3E")
-    0 0 / 4px 4px #fff;
+  --fridge-dot: var(--paper);
+  background:
+    radial-gradient(circle at 1.5px 1.5px, var(--fridge-dot) 0.7px, transparent 0.95px) 0 0 / 6px
+      6px,
+    radial-gradient(circle at 4.5px 4.5px, var(--fridge-dot) 0.7px, transparent 0.95px) 0 0 / 6px
+      6px,
+    var(--ink);
 }
 
+/*
+ * Oven: light again next to the black night (Valentin 2026-12-21: "Der Ofen
+ * muss dann aber wieder hell sein"). The fine vertical groove of 2211b,
+ * turned round: 1px ink lines every 6px on white, so it stays apart from the
+ * diagonal starter hatch and the plain white of cooling.
+ */
 .schedule__fill--oven {
+  background: repeating-linear-gradient(90deg, var(--ink) 0 1px, #fff 1px 6px);
+}
+
+/* On the black night the label stands in paper on a plain black plate, so the dots stay out of the letters. */
+.sh__segment.schedule__fill--fridge .schedule__chip {
+  border-color: transparent;
   background: var(--ink);
+  color: var(--paper);
 }
 
 .schedule__segment {
   position: absolute;
-  border: 1px solid var(--ink);
+  border: var(--rule) solid var(--ink);
+}
+
+/* One 2px line between two states: the next segment brings no edge of its own. */
+.sh__segment:not(:first-child) {
+  border-left-width: 0;
+}
+
+.sv__segment:not(:first-child) {
+  border-top-width: 0;
 }
 
 .schedule__note {
@@ -89,13 +121,15 @@
 
 /* ---------- Legend ---------- */
 .schedule__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
+  /* Fixed steps (aesthetics 2211): one line on a laptop, three columns on a phone. */
+  display: grid;
+  grid-template-columns: repeat(6, 124px);
+  gap: 8px 0;
   margin-top: 16px;
   list-style: none;
   font-family: var(--font-mono);
   font-size: 10px; /* mono minimum for legends and controls (design round M-13) */
+  white-space: nowrap;
 }
 
 .schedule__legend-tick {
@@ -109,16 +143,17 @@
 
 .schedule__legend-swatch {
   display: inline-block;
+  box-sizing: border-box;
   width: 22px;
-  height: 12px;
+  height: 14px;
   margin-right: 5px;
   vertical-align: middle;
-  border: 1px solid var(--ink);
+  border: var(--rule) solid var(--ink);
 }
 
 @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
   .schedule__legend {
-    gap: 8px 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

@@ -171,6 +171,79 @@ test('screen readers get the schedule as a list', async ({ page }) => {
   await expect(items.last()).toHaveText('danach: genießen');
 });
 
+// Aesthetics 2211b as taken over (Valentin 2026-12-21): the night in the
+// fridge is black, the oven is light again; 2px frame and dividers, a legend in
+// fixed steps.
+test('fridge is the one black, the oven stays light, the frame is 2px', async ({ page }) => {
+  const root = page.locator('figure[data-schedule][data-plan="nacht"]');
+  const look = await root.evaluate((figure) => {
+    const shown = (element: Element) => (element as HTMLElement).offsetParent !== null;
+    const segments = [...figure.querySelectorAll('.schedule__segment')].filter(shown);
+    const fill = (kind: string) => {
+      const style = getComputedStyle(
+        segments.find((entry) => entry.matches(`[data-kind="${kind}"]`))!,
+      );
+      return { colour: style.backgroundColor, image: style.backgroundImage };
+    };
+    const style = segments.map((segment) => getComputedStyle(segment));
+    const horizontal = segments[0].classList.contains('sh__segment');
+    const ink = getComputedStyle(figure).color;
+    const legend = [...figure.querySelectorAll('.schedule__legend > li')];
+    return {
+      ink,
+      fridge: fill('fridge'),
+      oven: fill('oven'),
+      cool: fill('cool'),
+      outer: style[0].borderTopWidth,
+      divider: horizontal
+        ? parseFloat(style[0].borderRightWidth) + parseFloat(style[1].borderLeftWidth)
+        : parseFloat(style[0].borderBottomWidth) + parseFloat(style[1].borderTopWidth),
+      legendLefts: legend.map((entry) => Math.round(entry.getBoundingClientRect().left)),
+      horizontal,
+    };
+  });
+  expect(look.fridge.colour).toBe(look.ink);
+  expect(look.fridge.image).toContain('radial-gradient');
+  // Light: no ground colour of its own, a fine vertical groove on white.
+  expect(look.oven.colour).not.toBe(look.ink);
+  expect(look.oven.image).toContain('repeating-linear-gradient(90deg');
+  expect(look.oven.image).not.toBe(look.cool.image);
+  expect(look.outer).toBe('2px');
+  expect(look.divider).toBe(2);
+  const steps = look.legendLefts;
+  if (look.horizontal) {
+    expect(steps.slice(1).map((left, index) => left - steps[index])).toEqual(
+      steps.slice(1).map(() => 124),
+    );
+  } else {
+    expect(steps.slice(3)).toEqual(steps.slice(0, steps.length - 3));
+  }
+});
+
+test('the fridge label stands in paper on black, the others in ink on paper', async ({ page }) => {
+  test.skip(
+    await isMobile(page),
+    'on the lying bar only; the standing bar has its labels beside it',
+  );
+  const root = page.locator('figure[data-schedule][data-plan="nacht"]');
+  const chips = await root.evaluate((figure) =>
+    [...figure.querySelectorAll('.sh__segment')]
+      .filter((segment) => segment.querySelector('.schedule__chip'))
+      .map((segment) => {
+        const chip = getComputedStyle(segment.querySelector('.schedule__chip')!);
+        return {
+          kind: segment.getAttribute('data-kind'),
+          colour: chip.color,
+          ground: chip.backgroundColor,
+        };
+      }),
+  );
+  const fridge = chips.find((chip) => chip.kind === 'fridge')!;
+  const other = chips.find((chip) => chip.kind !== 'fridge')!;
+  expect(fridge.colour).toBe(other.ground);
+  expect(fridge.ground).toBe(other.colour);
+});
+
 test('mobile notes are centred on their own hour (no drift below the tick)', async ({ page }) => {
   test.skip(!(await isMobile(page)), 'vertical drawing is mobile only');
   for (const planId of PLANS) {
