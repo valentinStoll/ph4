@@ -89,7 +89,7 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
     await open(page, '');
   });
 
-  test('topic headings sit clearly below the section heading', async ({ page }) => {
+  test('topic headings are larger than the section heading, clear of it', async ({ page }) => {
     const size = (selector: string) =>
       page
         .locator(selector)
@@ -97,7 +97,8 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
         .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
     const section = await size('#gelernt');
     const topic = await size('.home-lessons__topic-heading');
-    expect(topic).toBeLessThan(section);
+    // Size jump (2402b): the topic is the event, larger than the section heading.
+    expect(topic).toBeGreaterThan(section);
     const heading = (await page.locator('#gelernt').boundingBox())!;
     const firstTopic = (await page.locator('.home-lessons__topic-heading').first().boundingBox())!;
     expect(firstTopic.y - (heading.y + heading.height)).toBeGreaterThanOrEqual(

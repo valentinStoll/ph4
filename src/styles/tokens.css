@@ -45,7 +45,7 @@
   /*
    * Type scale (design round M-03). The same role has the same size
    * everywhere; components take their size from here instead of a number.
-   * Display (Big Shoulders Display 900): eight steps. The fluid page titles
+   * Display (Big Shoulders Display 900): nine steps. The fluid page titles
    * (--hero-title-size, recipe list names, home starter heading) stay their own.
    */
   --fs-display-xs: 16px; /* labels in a cell: "detail", "genießen", amount factors */
@@ -56,6 +56,7 @@
   --fs-display-l: 40px; /* FAQ questions and their "+", "Rezepte" */
   --fs-display-xl: 56px; /* section headings; FAQ topics (34px on mobile, see below) */
   --fs-display-2xl: 72px; /* home section headings (desktop) */
+  --fs-display-3xl: 96px; /* lesson topics on the home page (2402b, 48px on mobile) */
   /* Text (Schibsted Grotesk): five sizes. */
   --fs-lead: 20px; /* intro lead, page subtitle */
   --fs-body: 19px; /* running text; desktop 17–21px, 16px on mobile (see below) */

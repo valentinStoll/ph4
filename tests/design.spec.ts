@@ -231,8 +231,8 @@ test.describe('M-02 viewfinder corners', () => {
 
 test.describe('M-03 type scale', () => {
   const PAGES = ['', 'rezepte/br-01-weizenbrot/', 'rezepte/br-03-roggenmischbrot/', 'starter/'];
-  /** --fs-display-xs … --fs-display-2xl (tokens.css). */
-  const DISPLAY_SCALE = [16, 20, 24, 30, 34, 40, 56, 72];
+  /** --fs-display-xs … --fs-display-3xl (tokens.css). */
+  const DISPLAY_SCALE = [16, 20, 24, 30, 34, 40, 56, 72, 96];
   /** --fs-lead, --fs-body, --fs-step, --fs-table, --fs-small. */
   const TEXT_SCALE = [20, 19, 18, 17, 15];
   /** Fluid titles keep their own tokens: page titles, recipe list names, home starter heading. */
@@ -307,8 +307,9 @@ test.describe('M-03 type scale', () => {
         .first()
         .evaluate((element) => getComputedStyle(element).fontSize);
     await page.goto(HOME);
-    expect(await sizeOf('.faq-item__plus')).toBe('40px');
-    expect(await sizeOf('.faq-item__question')).toBe('40px');
+    // The lessons on the home page are a list under a large topic (2402b).
+    expect(await sizeOf('.faq-item__plus')).toBe('24px');
+    expect(await sizeOf('.faq-item__question')).toBe('24px');
     // Since 2026-12-21 the flour sheet is chapter 01 of the flour page.
     await page.goto(`${basePath()}mehl/`);
     expect(await sizeOf('.flour-sheet__fine-print')).toBe('15px');

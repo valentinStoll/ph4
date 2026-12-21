@@ -7,6 +7,8 @@
  * in a topic where any question has a tag the tag column is reserved for all,
  * so the questions line up. All start closed. The flour table is its own
  * section above (FlourTable, round 5 block 22).
+ * Size jump (aesthetics 2402b, Valentin 2026-12-21): the topic is the event
+ * (96px, larger than the section heading), the questions a list (24px).
  */
 import DrawingPatterns from './DrawingPatterns.astro';
 import FaqItem from './FaqItem.astro';
@@ -44,7 +46,7 @@ const { topics } = Astro.props;
    * --lessons-tail takes it off the gap, so the next section starts
    * --section-gap below the last question itself (design round M-06). */
   .home-lessons {
-    --lessons-tail: 16px;
+    --lessons-tail: 12px;
     padding-bottom: calc(var(--section-gap) - var(--lessons-tail));
   }
 
@@ -60,7 +62,7 @@ const { topics } = Astro.props;
   }
 
   .home-lessons__topic + .home-lessons__topic {
-    margin-top: var(--space-l);
+    margin-top: var(--space-xl);
   }
 
   /* Rules only between questions: none directly under a topic heading and
@@ -74,22 +76,36 @@ const { topics } = Astro.props;
     border-bottom: 0;
   }
 
-  /* Topic: Display, a step between the section heading (72px) and the
-   * questions (40px). */
+  /* Topic: Display, larger than the section heading (72px); the questions
+   * below it are small (2402b). */
   .home-lessons__topic-heading {
-    margin-bottom: 12px;
+    margin-bottom: 16px;
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: var(--fs-display-xl);
-    line-height: 0.9;
+    font-size: var(--fs-display-3xl);
+    line-height: 0.85;
     text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .home-lessons :global(.faq-item__summary) {
+    padding: 12px 0;
+  }
+
+  .home-lessons :global(.faq-item__question) {
+    font-size: var(--fs-display-sub);
+    line-height: 1;
+  }
+
+  .home-lessons :global(.faq-item__plus) {
+    font-size: var(--fs-display-sub);
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     /* --section-gap above (the Mehl sheet ends flush) and below, less the
      * empty tail of the last question (design round M-06). */
     .home-lessons {
-      --lessons-tail: 14px;
+      --lessons-tail: 12px;
       padding: var(--section-gap) 0 calc(var(--section-gap) - var(--lessons-tail));
     }
 
@@ -102,13 +118,18 @@ const { topics } = Astro.props;
     }
 
     .home-lessons__topic + .home-lessons__topic {
-      margin-top: var(--space-m);
+      margin-top: 56px;
     }
 
-    /* Between the section heading (34px) and the questions (22px). */
+    /* Larger than the section heading (34px), the questions at 20px (2402b). */
     .home-lessons__topic-heading {
-      margin: 0 0 6px;
-      font-size: 28px;
+      margin: 0 0 8px;
+      font-size: 48px;
+    }
+
+    .home-lessons :global(.faq-item__question),
+    .home-lessons :global(.faq-item__plus) {
+      font-size: var(--fs-display-s);
     }
   }
 </style>
