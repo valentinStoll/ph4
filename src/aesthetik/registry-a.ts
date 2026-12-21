@@ -86,7 +86,7 @@ export const STYLES_A: StyleProposal[] = [
       {
         id: 'b',
         label: 'Vier Zeichen: Teig, kleine Blase, große Blase, Oberfläche, mit Legende (Entwurf)',
-        built: false,
+        built: true,
       },
       {
         id: 'c',
