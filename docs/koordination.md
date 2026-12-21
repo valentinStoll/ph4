@@ -22,7 +22,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | Agent | Task | Files |
 |---|---|---|
 | UE Echtheit übernehmen (Opus) | E1, E2, E3b, E5a, E6a, E7a, E9a, E9d, E10 on the real site | drawings, ObjectTag look, concrete, margin notes, parts list, SPEC, baselines after I1 |
-| L3 Laib (Fable) | uneven line under the ear, variants V-A and V-B on /aesthetik/laib/ | loaf files, src/aesthetik/laib/*, aesthetics route, docs/laib-plan.md |
+| ZK Zukunft (Opus) | doc only | docs/zukunft.md |
 | FQ2 FAQ Gestaltung (Fable) | FAQ display and placement | HomeLessons, faq components and CSS, faq tests, SPEC FAQ, docs/faq-ueberarbeitung.md; minimal inserts in pages at commit time |
 
 ## Anfragen
