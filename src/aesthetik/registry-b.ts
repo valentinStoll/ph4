@@ -111,6 +111,26 @@ export const STYLES_B: StyleProposal[] = [
     ],
   },
   {
+    number: 2402,
+    title: 'Größensprung',
+    summary:
+      'Sehr groß gegen sehr klein, weniger Mitte: In „Was ich gelernt habe“ werden die Themen zum Ereignis und die Fragen zur Liste.',
+    area: 'B',
+    tryPath: '/#gelernt',
+    versions: [
+      {
+        id: 'b',
+        label: 'Thema als Ereignis: Themen 96 px (Handy 48), Fragen 24 px (Handy 20)',
+        built: true,
+      },
+      {
+        id: 'c',
+        label: 'Verzeichnis: Themen 136 px (Handy 64), Fragen als Text in Schibsted 500, 20 px',
+        built: false,
+      },
+    ],
+  },
+  {
     number: 2403,
     title: 'Eine Hand',
     summary:
