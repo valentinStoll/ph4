@@ -126,7 +126,7 @@ export const STYLES_B: StyleProposal[] = [
       {
         id: 'c',
         label: 'Verzeichnis: Themen 136 px (Handy 64), Fragen als Text in Schibsted 500, 20 px',
-        built: false,
+        built: true,
       },
     ],
   },
