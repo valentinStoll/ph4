@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 
@@ -5,9 +6,58 @@ import { basePath } from '../scripts/serve-dist.mjs';
 const PAGE = `${basePath()}test/loaf/`;
 const LOAF = '[data-check-loaf] [data-oven-spring-loaf]';
 
-test('the baked loaf is one image', async ({ page }) => {
+/** Topmost canvas row with ink, as a share of the canvas height (1 when empty). */
+async function topOfLoaf(page: Page): Promise<number> {
+  return page.locator(`${LOAF} canvas`).evaluate((canvas: HTMLCanvasElement) => {
+    const { data, width, height } = canvas
+      .getContext('2d')!
+      .getImageData(0, 0, canvas.width, canvas.height);
+    for (let row = 0; row < height; row++) {
+      for (let cell = 0; cell < width; cell++) {
+        if (data[(row * width + cell) * 4 + 3] > 128) return row / height;
+      }
+    }
+    return 1;
+  });
+}
+
+test('loaf bakes once when it is in view, and again on a tap', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.endsWith('-reduced'), 'animation runs without reduced motion');
   await page.goto(PAGE);
-  await expect(page.locator(LOAF)).toHaveCSS('background-image', /loaf-baked\.webp/);
+  const loaf = page.locator(LOAF);
+  // 0.5 s of dough, 7 s of bake.
+  await expect(loaf).toHaveAttribute('data-loaf-state', 'baked', { timeout: 15_000 });
+  const baked = await topOfLoaf(page);
+  expect(baked).toBeLessThan(0.06);
+  // It stays baked: no loop.
+  await page.waitForTimeout(600);
+  await expect(loaf).toHaveAttribute('data-loaf-state', 'baked');
+  expect(await topOfLoaf(page)).toBe(baked);
+
+  // A tap starts again from the scored dough, which is clearly flatter.
+  await loaf.click({ position: { x: 20, y: 20 } });
+  await expect(loaf).toHaveAttribute('data-loaf-state', 'baking');
+  const dough = await topOfLoaf(page);
+  expect(dough).toBeGreaterThan(baked + 0.05);
+  await expect(loaf).toHaveAttribute('data-loaf-state', 'baked', { timeout: 15_000 });
+  expect(await topOfLoaf(page)).toBe(baked);
+});
+
+test('reduced motion: the baked loaf is one image, nothing is loaded or drawn', async ({
+  page,
+}, testInfo) => {
+  test.skip(!testInfo.project.name.endsWith('-reduced'), 'reduced-motion projects only');
+  const dotRequests: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('loaf-oven-spring')) dotRequests.push(request.url());
+  });
+  await page.goto(PAGE);
+  const loaf = page.locator(LOAF);
+  await expect(loaf).toHaveCSS('background-image', /loaf-baked\.webp/);
+  await expect(loaf.locator('canvas')).toBeHidden();
+  await page.waitForTimeout(800);
+  await expect(loaf).not.toHaveAttribute('data-loaf-state');
+  expect(dotRequests).toEqual([]);
 });
 
 test('loaf has a German text alternative', async ({ page }) => {
