@@ -3,7 +3,7 @@
  * 404 (SPEC §9, Klein-404 variant b): stencil "404", heading, short text,
  * button to the recipes, a flattened faded loaf. Built as dist/404.html, which
  * GitHub Pages serves for unknown paths; all links and assets go through
- * withBase. The loaf is the last OvenSpringLoaf frame, static and squashed.
+ * withBase. The loaf is the baked OvenSpringLoaf as a still, squashed.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
@@ -24,7 +24,7 @@ import { withBase } from '../lib/url';
         {SITE_NOTES.notFound.button}
       </Button>
     </section>
-    <OvenSpringLoaf decorative class="not-found__loaf" />
+    <OvenSpringLoaf decorative still class="not-found__loaf" />
   </div>
 </BaseLayout>
 
@@ -64,8 +64,6 @@ import { withBase } from '../lib/url';
     right: 0;
     bottom: var(--space-l);
     width: min(40%, 520px);
-    animation: none;
-    background-position: 0 100%;
     opacity: 0.5;
     transform: scaleY(0.45);
     transform-origin: bottom;

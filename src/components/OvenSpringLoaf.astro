@@ -1,11 +1,8 @@
 ---
 /**
- * Stippled loaf with oven spring (SPEC §1, Final-Start): a CSS sprite of
- * 12 frames stacked vertically (each 900×581) in `stipple-sprite.png`.
- *
- * One 8 s loop: hidden → frame 0 at 4 % → steps(11) up to frame 11 at 50 %
- * → hold → fade out at 100 %. Under reduced motion the last frame is shown
- * statically (the global rule would otherwise end on the faded state).
+ * Stippled loaf (Valentin, 2026-12-21: the loaf of aesthetics proposal
+ * 2202a, light from one side). The baked loaf as one image, written by
+ * scripts/loaf-oven-spring.mjs.
  *
  * The element only fills the width of its container; dimension line and
  * margin note are positioned by the parent (see DimensionLine, MarginNote).
@@ -17,6 +14,8 @@ interface Props {
   label?: string;
   /** Hide from assistive tech when the graphic only repeats nearby text. */
   decorative?: boolean;
+  /** Kept for callers: the loaf stands still for now. */
+  still?: boolean;
   class?: string;
 }
 
@@ -26,76 +25,27 @@ const {
   class: extraClass,
 } = Astro.props;
 // Set inline: a root-absolute url() in the scoped style is not rewritten with the base.
-// Lossless WebP (~0.37 MB) with the PNG (1.3 MB) as fallback.
-const spriteStyle = `--loaf-sprite: image-set(url(${withBase('/assets/stipple-sprite.webp')}) type('image/webp'), url(${withBase('/assets/stipple-sprite.png')}) type('image/png')); --loaf-sprite-fallback: url(${withBase('/assets/stipple-sprite.png')})`;
+const stillStyle = `--loaf-still: url(${withBase('/assets/loaf-baked.webp')})`;
+const role = decorative
+  ? { 'aria-hidden': 'true' as const }
+  : { role: 'img' as const, 'aria-label': label };
 ---
 
-{decorative ? (
-  <div
-    class:list={['oven-spring-loaf', extraClass]}
-    style={spriteStyle}
-    aria-hidden="true"
-    data-oven-spring-loaf
-  />
-) : (
-  <div
-    class:list={['oven-spring-loaf', extraClass]}
-    role="img"
-    style={spriteStyle}
-    aria-label={label}
-    data-oven-spring-loaf
-  />
-)}
+<div
+  class:list={['oven-spring-loaf', extraClass]}
+  style={stillStyle}
+  data-oven-spring-loaf
+  {...role}
+></div>
 
 <style>
   .oven-spring-loaf {
+    position: relative;
     width: 100%;
     aspect-ratio: 900 / 581;
-    background-image: var(--loaf-sprite);
-    background-size: 100% 1200%;
+    background-size: 100% 100%;
     background-repeat: no-repeat;
-    background-position: 0 0;
+    background-image: var(--loaf-still);
     mix-blend-mode: multiply;
-    animation: oven-spring 8s infinite;
-  }
-
-  /* Browsers without image-set() type(): a var() holding it would compute to none, so use the PNG. */
-  @supports not (background-image: image-set(url('x.png') type('image/png'))) {
-    .oven-spring-loaf {
-      background-image: var(--loaf-sprite-fallback);
-    }
-  }
-
-  /* Frame n of 12 sits at background-position-y n / 11 × 100 %. */
-  @keyframes oven-spring {
-    0% {
-      background-position: 0 0;
-      opacity: 0;
-    }
-    4% {
-      background-position: 0 0;
-      opacity: 1;
-      animation-timing-function: steps(11, end);
-    }
-    50% {
-      background-position: 0 100%;
-      opacity: 1;
-    }
-    92% {
-      background-position: 0 100%;
-      opacity: 1;
-    }
-    100% {
-      background-position: 0 100%;
-      opacity: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .oven-spring-loaf {
-      animation: none;
-      background-position: 0 100%;
-      opacity: 1;
-    }
   }
 </style>
