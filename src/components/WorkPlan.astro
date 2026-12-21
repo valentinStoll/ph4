@@ -54,6 +54,8 @@ import { noteShowsAt, stepVersions } from '../lib/stepVersions';
 import MarginNote from './MarginNote.astro';
 import StepCarousel from './StepCarousel.astro';
 import WorkPlanStepText from './WorkPlanStepText.astro';
+import { AESTHETIK_ENABLED } from '../lib/aesthetik';
+import BakeStepIron from '../aesthetik/2204-bake-step/BakeStepIron.astro';
 
 interface Props {
   plans: RecipePlan[];
@@ -124,6 +126,13 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
               {index === 0 && (
                 <th scope="rowgroup" rowspan={run.steps.length} class="work-plan__phase">
                   {run.phase}
+                  {AESTHETIK_ENABLED && (
+                    <BakeStepIron
+                      place="phase"
+                      phase={run.phase}
+                      steps={run.steps.map((entry) => entry.step)}
+                    />
+                  )}
                 </th>
               )}
               <td class="work-plan__number">{number}</td>
@@ -211,6 +220,7 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
                         )}
                       </div>
                     </div>
+                    {AESTHETIK_ENABLED && <BakeStepIron place="step" steps={[step]} />}
                     {step.bake && bakeTimeHint && (
                       <span class="work-plan__hint" data-factor-hint hidden />
                     )}

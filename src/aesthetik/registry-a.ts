@@ -50,4 +50,24 @@ export const STYLES_A: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2204,
+    title: 'Der Backschritt als Eisen',
+    summary:
+      'Der Backschritt ist die eine schwarze Fläche im Arbeitsplan, mit der Backtemperatur als größter Zahl.',
+    area: 'A',
+    tryPath: '/rezepte/br-01-weizenbrot/#arbeitsplan',
+    versions: [
+      {
+        id: 'a',
+        label: 'Schwarzer Kopf: Phase und erste Backtemperatur im schwarzen Feld',
+        built: true,
+      },
+      {
+        id: 'b',
+        label: 'Der ganze Schritt schwarz mit feiner Rille, Temperaturen groß',
+        built: false,
+      },
+    ],
+  },
 ];

@@ -1,0 +1,198 @@
+---
+/**
+ * Aesthetics round, proposal 2204 (docs/aesthetik/25-auswahl.md): the bake
+ * step as the one black field of the work plan, with the baking temperature
+ * as its largest number.
+ *
+ * Rendered twice by WorkPlan: in the phase cell of every run (`place="phase"`)
+ * and in every step (`place="step"`). It only produces markup where a step
+ * has `bake: true`; the styles find the row through that markup (`:has()`).
+ *
+ * The numbers are read from the step's own text (every "… °C" in order,
+ * without repeats) and are aria-hidden, because the text names them. Where
+ * that gives no number or more than two, the field stands without a number.
+ * The small words next to a number are the part of the step's `pdf` field
+ * that ends with this temperature, word for word.
+ */
+import type { RecipeStep } from '../../lib/recipes';
+
+interface Props {
+  place: 'phase' | 'step';
+  /** The steps of the phase run, or the one step. */
+  steps: RecipeStep[];
+  /** Phase name, repeated inside the black head (`place="phase"`). */
+  phase?: string;
+}
+
+const { place, steps, phase = '' } = Astro.props;
+const bakeStep = steps.find((step) => step.bake);
+
+function temperaturesOf(step: RecipeStep): { value: string; detail: string }[] {
+  const values: string[] = [];
+  for (const match of step.text.matchAll(/(\d{2,3})\s°C/g)) {
+    if (!values.includes(match[1])) values.push(match[1]);
+  }
+  if (values.length === 0 || values.length > 2) return [];
+  const parts = (step.pdf ?? '').split(' · ');
+  return values.map((value) => {
+    const part = parts.find((entry) => entry.endsWith(` ${value} °C`) && /\bmin\b/.test(entry));
+    const detail = part ? part.slice(0, -` ${value} °C`.length).replace(/\sbei$/, '') : '';
+    return { value, detail };
+  });
+}
+
+const temperatures = bakeStep ? temperaturesOf(bakeStep) : [];
+---
+
+{bakeStep && place === 'phase' && (
+  <span class="ae-bake-head" aria-hidden="true">
+    <span class="ae-bake-head__phase">{phase}</span>
+    {temperatures.length > 0 && (
+      <span class="ae-bake-head__temperature">{temperatures[0].value}°</span>
+    )}
+  </span>
+)}
+{bakeStep && place === 'step' && (
+  <span class="ae-bake-step" aria-hidden="true">
+    {temperatures.map(({ value, detail }) => (
+      <span class="ae-bake-step__entry">
+        <span class="ae-bake-step__temperature">{value}°</span>
+        {detail && <span class="ae-bake-step__detail">{detail}</span>}
+      </span>
+    ))}
+  </span>
+)}
+
+<style is:global>
+  .ae-bake-head,
+  .ae-bake-step {
+    display: none;
+  }
+
+  /* ───── a: the phase cell of the bake step becomes a black head ───── */
+  html[data-stil-2204='a'] .work-plan__phase-run:has(.ae-bake-step) .work-plan__phase {
+    /* The phase name stays in the cell for assistive tech; the head shows it. */
+    font-size: 0;
+  }
+
+  html[data-stil-2204='a'] .ae-bake-head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 12px 12px 10px;
+    background: var(--eisen, var(--ink));
+    color: var(--on-eisen, var(--paper));
+    font-size: var(--fs-display-phase);
+    line-height: 0.9;
+  }
+
+  html[data-stil-2204='a'] .ae-bake-head__temperature {
+    font-size: 64px;
+    line-height: 0.8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ───── b: the whole step is black, with a fine vertical groove ───── */
+  html[data-stil-2204='b'] .work-plan__row:has(.ae-bake-step) > td {
+    --ae-groove: color-mix(in srgb, var(--on-eisen, var(--paper)) 13%, transparent);
+    background-color: var(--eisen, var(--ink));
+    background-image: repeating-linear-gradient(90deg, var(--ae-groove) 0 1px, transparent 1px 6px);
+    color: var(--on-eisen, var(--paper));
+    border-top-color: var(--eisen, var(--ink));
+  }
+
+  html[data-stil-2204='b'] .work-plan__row:has(.ae-bake-step) > .work-plan__number {
+    padding-left: 12px;
+  }
+
+  html[data-stil-2204='b'] .work-plan__row:has(.ae-bake-step) > .work-plan__duration {
+    padding-right: 12px;
+  }
+
+  html[data-stil-2204='b'] .work-plan__row:has(.ae-bake-step) > .work-plan__text {
+    padding-bottom: 18px;
+  }
+
+  /* The row after the band starts with a full line again. */
+  html[data-stil-2204='b'] .work-plan__row:has(.ae-bake-step) + .work-plan__row > * {
+    border-top-color: var(--ink);
+  }
+
+  html[data-stil-2204='b'] .ae-bake-step {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 36px;
+    margin-top: 18px;
+  }
+
+  html[data-stil-2204='b'] .ae-bake-step__entry {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  html[data-stil-2204='b'] .ae-bake-step__temperature {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 84px;
+    line-height: 0.8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  html[data-stil-2204='b'] .ae-bake-step__detail {
+    max-width: 9em;
+    padding-bottom: 2px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  /* The hint for other amounts is mono text of the step: it stays in the band, in paper. */
+  html[data-stil-2204='b'] .work-plan__row:has(.ae-bake-step) .work-plan__hint {
+    color: inherit;
+  }
+
+  /* No bake step has a pencil note today. Should one come, it stands in paper
+   * on the band until it gets a place under it. */
+  html[data-stil-2204='b'] .work-plan__row:has(.ae-bake-step) .work-plan__notes .margin-note {
+    color: var(--on-eisen, var(--paper));
+  }
+
+  /* The box with the drawings stands on black: it gets a paper edge. */
+  html[data-stil-2204='b'] .work-plan__row:has(.ae-bake-step) .step-carousel {
+    padding: 8px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    html[data-stil-2204='a'] .ae-bake-head {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 12px 8px;
+      font-size: 28px;
+    }
+
+    html[data-stil-2204='a'] .ae-bake-head__temperature {
+      font-size: 48px;
+    }
+
+    html[data-stil-2204='b'] .work-plan__row:has(.ae-bake-step) > .work-plan__text {
+      padding-right: 12px;
+      padding-bottom: 6px;
+    }
+
+    html[data-stil-2204='b'] .work-plan__row:has(.ae-bake-step) > .work-plan__duration {
+      padding-bottom: 14px;
+    }
+
+    html[data-stil-2204='b'] .ae-bake-step {
+      gap: 10px 24px;
+    }
+
+    html[data-stil-2204='b'] .ae-bake-step__temperature {
+      font-size: 64px;
+    }
+  }
+</style>
