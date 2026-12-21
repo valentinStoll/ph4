@@ -222,8 +222,27 @@ test.describe('B-099: one "foto folgt" placeholder style', () => {
       );
     }
     // Round 12, block 75: one crumb frame per variant, so several may exist.
-    for (const detail of await page.locator('.detail-photo .photo-placeholder').all())
-      await expect(detail).toHaveCSS('border-top-style', 'none');
+    // Aesthetics 2207a (taken over 2026-12-21): the dashed frame of the
+    // placeholder is the only edge; the figure's own frame steps back.
+    for (const detail of await page.locator('.detail-photo .photo-placeholder').all()) {
+      await expect(detail).toHaveCSS('border-top-style', 'dashed');
+      await expect(detail.locator('xpath=..')).toHaveCSS('border-top-color', 'rgba(0, 0, 0, 0)');
+    }
+  });
+
+  test('aesthetics 2207a: the large places are a dashed 2px frame without a light area', async ({
+    page,
+  }) => {
+    await open(page, 'rezepte/br-01-weizenbrot/');
+    const hero = page.locator('.recipe-hero__photo .photo-placeholder:visible').first();
+    await expect(hero).toHaveCSS('border-top-style', 'dashed');
+    await expect(hero).toHaveCSS('border-top-width', '2px');
+    await expect(hero).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(hero.locator('.photo-placeholder__label')).toHaveText('foto folgt');
+    // The small previews keep their calm area.
+    await open(page, '');
+    const preview = page.locator('.recipe-row__photo .photo-placeholder').first();
+    await expect(preview).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   });
 
   test('home row placeholder: centred label, no extra outline', async ({ page }) => {

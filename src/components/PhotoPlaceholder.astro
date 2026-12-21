@@ -5,8 +5,14 @@
  * handwriting, never a broken image. Takes the size classes of the real <img>. The label is
  * centred by its own absolutely positioned span, so it stays centred whatever
  * `display` the image class sets (one placeholder style everywhere, B-099).
- * Inside a frame that already draws the edge (home row outline, detail photo
- * frame) the host drops the duplicate (see RecipeList, DetailPhoto).
+ * Inside a frame that already draws the edge (home row outline) the host
+ * drops the duplicate (see RecipeList).
+ *
+ * On the large photo places (recipe head, detail photo) there is no light
+ * area: a dashed 2px frame in the photo's format, the concrete shows through,
+ * the pencil word stays (aesthetics 2207a, Valentin 2026-12-21). The small
+ * previews that float over text (recipe list, flour sheet, overlays) keep
+ * their calm area.
  */
 import { AESTHETIK_ENABLED } from '../lib/aesthetik';
 import PhotoPendingFrame from '../aesthetik/2207-photo-pending/PhotoPendingFrame.astro';
@@ -32,6 +38,31 @@ const { class: extraClass } = Astro.props;
     border: var(--rule-thin) solid var(--concrete);
     background: var(--sheet);
     color: var(--pencil);
+  }
+
+  /* The large places: a dashed 2px frame, no area. */
+  :global(.recipe-hero__photo) .photo-placeholder,
+  :global(.detail-photo:has(> .photo-placeholder)) > .photo-placeholder {
+    border: var(--rule) dashed var(--ink);
+    background: transparent;
+    color: var(--ink);
+  }
+
+  /*
+   * An empty detail photo loses its own frame and paper, so the dashed frame
+   * is the only edge. `figure` outweighs the frame rule of DetailPhoto, which
+   * has the same classes.
+   */
+  :global(figure.detail-photo:has(> .photo-placeholder)) {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  /* Its caption bar keeps a frame and ground of its own, a little apart. */
+  :global(.detail-photo:has(> .photo-placeholder) .detail-photo__caption) {
+    margin-top: 8px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
   }
 
   .photo-placeholder__label {
