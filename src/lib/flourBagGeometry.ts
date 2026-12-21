@@ -391,6 +391,24 @@ export function flourHeap(
 export const BAG_UNITS = { width: 132, height: 196, ground: 194 } as const;
 export const BAG_OUTLINE = 'M6 194V36L18 14V6H114V14L126 36V194Z';
 
+/**
+ * The folds of a real paper bag (authenticity E9d, docs/aesthetik/31-echtheit.md
+ * proposal 9; Valentin 2026-12-22: "E9d: ja"), in the units of BAG_OUTLINE:
+ * the side gussets, the fold under the crimped seam, the bottom fold and one
+ * single crease where the bag was rolled up once. Thin lines, drawn once for
+ * every bag.
+ */
+export const BAG_FOLDS = {
+  /** Side gussets: from the shoulder down, not quite parallel to the edge. */
+  sides: 'M6 36L13.5 50.5L14 187.5M126 36L118.6 51L118.3 183',
+  /** The fold under the seam. */
+  seam: 'M18 14L21.5 23.5L110.2 23L114 14',
+  /** The one crease. */
+  crease: 'M14.5 62.5L24.5 49.5L37.6 41.8',
+  /** The bottom fold at the left foot. */
+  foot: 'M6.5 187.5L14 187.5L20.5 193.4',
+} as const;
+
 export interface SmallBag {
   /** Size on screen; the drawing keeps the bag's units in its viewBox. */
   width: number;

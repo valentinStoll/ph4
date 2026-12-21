@@ -14,6 +14,9 @@
  *   in front    the heap of C: the flour itself as a seeded scatter, its
  *               rim rougher the coarser the flour
  *
+ * The paper has its folds (authenticity E9d, 2026-12-22): side gussets, the
+ * fold under the seam, the bottom fold and one crease (BAG_FOLDS).
+ *
  * The bag is a checkbox, as in version 01: chosen, it steps forward over the
  * edge of the shelf, its outline and label get the weight of a visible edge
  * and the label fills with ink (shape and weight, not colour alone). CSS
@@ -34,7 +37,13 @@
  */
 import '../../styles/drawing.css';
 import type { PantryFlourId } from '../../lib/flourMixes';
-import { FLOUR_EXTRACTION, FLOUR_GRAIN, flourHeap, stampKernel } from '../../lib/flourBagGeometry';
+import {
+  BAG_FOLDS,
+  FLOUR_EXTRACTION,
+  FLOUR_GRAIN,
+  flourHeap,
+  stampKernel,
+} from '../../lib/flourBagGeometry';
 
 interface Props {
   flour: { id: PantryFlourId; label: string };
@@ -109,6 +118,9 @@ const percent = (value: number, of: number) => `${Math.round((value / of) * 1000
       d={`M6 ${GROUND}V36L18 14V6H114V14L126 36V${GROUND}Z`}
     ></path>
     <path class="drawing__thin" d={SEAM}></path>
+    {/* E9d: the folds of the paper, and the one crease. */}
+    <path class="drawing__thin" d={`${BAG_FOLDS.sides}${BAG_FOLDS.seam}${BAG_FOLDS.foot}`}></path>
+    <path class="drawing__thin" stroke-linecap="round" d={BAG_FOLDS.crease}></path>
     {/* The stamp: the kernel, hatched by how much of it is milled. */}
     <circle class="drawing__thin" cx={STAMP.cx} cy={STAMP.cy} r={STAMP.r}></circle>
     <g transform={`translate(${STAMP.cx} ${STAMP.cy}) scale(${STAMP.scale})`}>

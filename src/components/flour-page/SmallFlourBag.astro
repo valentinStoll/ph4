@@ -8,7 +8,8 @@
  *   - the head drawing (SieveDiagram): the three wheat bags on their shelf.
  * The same bag as flour-finder/FlourBag.astro (gable, crimped seam, stamp
  * with the kernel, heap in front), with fewer marks; no label field, the
- * name stands beside or under it. Geometry: smallBag() in
+ * name stands beside or under it. The folds of the paper (E9d) as on the big
+ * bag, without the bottom fold, which would be a speck at this size. Geometry: smallBag() in
  * src/lib/flourBagGeometry.ts. The stamp says how much of the kernel is in
  * the flour: empty, the lower half, all of it; the kernel keeps its build
  * (wheat plump, spelt pointed in its husk, rye slim).
@@ -19,7 +20,7 @@
  */
 import '../../styles/drawing.css';
 import type { PantryFlourId } from '../../lib/flourMixes';
-import { BAG_OUTLINE, BAG_UNITS, smallBag } from '../../lib/flourBagGeometry';
+import { BAG_FOLDS, BAG_OUTLINE, BAG_UNITS, smallBag } from '../../lib/flourBagGeometry';
 
 interface Props {
   flour: PantryFlourId;
@@ -49,6 +50,9 @@ const { stamp, heap } = bag;
 >
   <path class="small-bag__paper" d={BAG_OUTLINE}></path>
   <path class="drawing__thin" d={bag.seam}></path>
+  {/* E9d: the folds of the paper and the one crease, as on the big bag. */}
+  <path class="drawing__thin" d={`${BAG_FOLDS.sides}${BAG_FOLDS.seam}`}></path>
+  <path class="drawing__thin" stroke-linecap="round" d={BAG_FOLDS.crease}></path>
   <circle class="drawing__thin" cx={stamp.cx} cy={stamp.cy} r={stamp.r}></circle>
   <g transform={`translate(${stamp.cx} ${stamp.cy}) scale(${stamp.scale})`}>
     {stamp.ink && <path class="drawing__section" d={stamp.ink} />}
