@@ -98,3 +98,44 @@ Vor dem Start liegt der Teigling wie bisher 0,5 s still.
 - Dunkel werden: nur über den Zeitpunkt, ab dem ein Punkt gezeichnet wird. Die Kante ist bei etwa 5,4 s dunkel, das Band bei etwa 6,3 s.
 - Die Punkte-Datei ist neu gepackt (Fassung 2), damit sie trotz mehr Punkten kleiner bleibt: 302 kB statt 333 kB. Das fertige Bild: 128 kB statt 161 kB.
 - Die Notiz trifft das Ohr an beiden festen Punkten (72 % und 80 % / 22 %).
+
+## Varianten
+
+Agent L3, Stand 2026-12-22. Zwei weitere Fassungen von Zeichnung und Animation, nur auf der Testseite `/aesthetik/laib/` (Ästhetik-Build). Die echte Seite bleibt beim Laib von oben.
+
+Valentin, wörtlich (2026-12-22):
+
+> Ohrhöhe 1,5 cm: passt. Rissfläche: egal, passt schon. Linie unter dem Ohr: ja, unruhiger.
+> Ich finde die Grafik echt schon gut, würde aber gerne noch 2 weitere Varianten von Grafik und Animation sehen. Es soll wirklich so natürlich wie möglich sein, wie das Brot aufgeht: bisschen unregelmäßig, der Schnitt am Anfang nicht ganz gerade, sondern mit leichter Rundung, kleine Mikrorisse beim Aufgehen usw.
+
+### Am echten Laib
+
+Nur eine Änderung: Die schwarze Linie unter dem Ohr ist unruhig. Sie wird breiter und schmaler und bricht stellenweise in lose Punkte ab. Der frische Schnitt im Teigling bleibt eine saubere Linie.
+
+### Beiden Varianten gemeinsam
+
+- Gleicher Punkte-Stil, 7 Sekunden, einmal, Antippen backt neu. Reduzierte Bewegung zeigt nur das fertige Bild.
+- Der Schnitt ist von Anfang an sichtbar gebogen, wie mit der Hand gezogen, mit einem kleinen Haken am Ansatz.
+- Der Laib geht ungleich auf: Eine Seite ist etwa eine halbe Sekunde voraus. Am Ende steht er leicht schief.
+- Der Riss öffnet sich nicht genau in der Mitte zuerst, und nicht gleichmäßig zu den Enden.
+- Die Abrisskante unten ist gerissen: wellig, mit kleinen Kerben, keine gestrichelte Linie.
+- Mikrorisse entstehen während des Aufgehens. Ein Riss ist eine dünne Reihe von Punkten, die Punkt für Punkt wächst.
+- Das Ohr bleibt wie jetzt: bis 1,5 cm, Kante ausgefranst, unruhige Linie darunter.
+
+### V-A: der heutige Laib, natürlicher
+
+- Form, Blickwinkel und Licht wie heute.
+- Risse: kurze Kerben an der Abrisskante, je ein gegabelter Riss an den Enden des Schnitts, zwei Haarrisse in der Seitenwand (wie rechts auf `weizenbrot.jpg`).
+- Die Linien auf der Rissfläche laufen unregelmäßig, gabeln sich und brechen ab.
+
+### V-B: nach `mischbrot.jpg`, mutiger
+
+- Form: runder (etwa 23 × 21 cm), leicht gedreht, damit der Schnitt schräg durchs Bild läuft wie auf `mischbrot.jpg` und `weissbrot.jpg`. Blick etwas steiler.
+- Die Kappe hinter dem Schnitt ist ganz bemehlt, also fast weiß. Die Rissfläche ist das Dunkle im Bild, rau, mit Blasen und Querrissen.
+- Das Mehl reißt auf, wenn sich die Haut dehnt: ein Netz feiner Risse (Craquelé) in den Mehlringen der Seitenwand und am Rand der Kappe, wie unten auf `oval.jpg` und `mischbrot.jpg`.
+- Am rechten Ende läuft der Riss als gegabelte Kerbe in den Mehlrand (`mischbrot.jpg`, rechts).
+
+### Technik
+
+- Eigener Erzeuger `src/aesthetik/laib/make-variants.mjs` und eigene Zeichenroutine. Die Dateien des echten Laibs bleiben unberührt, der normale Build bleibt gleich.
+- Neu in der Punkte-Datei der Varianten: Jeder Punkt hat eine eigene Verzögerung beim Aufgehen.
