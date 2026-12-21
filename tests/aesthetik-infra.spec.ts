@@ -47,6 +47,13 @@ const switchAttributes = (page: Page) =>
       .map((name) => `${name}=${document.documentElement.getAttribute(name)}`),
   );
 
+/** The starter type plate carries the build day; it must not change the hash. */
+const withoutBuildDay = (text: string) =>
+  text.replace(
+    /<time datetime="\d{4}-\d{2}-\d{2}"( data-type-plate-date[^>]*)>\d{2}\.\d{2}\.\d{4}/g,
+    '<time datetime="build-day"$1>build-day',
+  );
+
 function distFiles(): Record<string, string | null> {
   const files: Record<string, string | null> = {};
   const walk = (dir: string) => {
@@ -55,7 +62,9 @@ function distFiles(): Record<string, string | null> {
       if (entry.isDirectory()) walk(path);
       else if (entry.name !== '.DS_Store') {
         files[relative(DIST, path)] = TEXT_FILE.test(entry.name)
-          ? createHash('sha256').update(readFileSync(path)).digest('hex')
+          ? createHash('sha256')
+              .update(withoutBuildDay(readFileSync(path, 'utf8')))
+              .digest('hex')
           : null;
       }
     }
