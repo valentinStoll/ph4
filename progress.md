@@ -1565,3 +1565,14 @@ Planned order (2–3 agents; read-only first, editing tasks one after another, t
 - Wave C: 1 Gesamt-Durchsicht (Fable, edits across all pages; alone among editors).
 - Wave D: 7 Technischer Check and 8 Safari (Opus; report plus clear technical fixes only). Safari: WebKit via Playwright here; a real iPhone check stays Valentin's.
 - Wave E: 4 Text-Dokument (Opus, proposals with Fable), then the final integration with the full suite.
+
+## Flour variants decision (2026-12-21, verbatim)
+
+> 1. Variante 3 (Sieb) so nehmen.
+> 2. Okay, wenn das Korn am Handy nicht abgebildet wird.
+> 3. Schmalere Fassung. Unter den Text rücken am Desktop fände ich blöd.
+> 4. Fachlich passt das so: Typenmehle ohne Keimling, 1050 mit mehr Schale, nur Vollkorn mit allem.
+> 5. Tüte ohne Namensfeld passt.
+> 6. Die neuen Wörter passen.
+
+- [ ] M5 (Opus) builds V3 Sieb: head graphic with a narrow version for 1024–1280 px, hidden on phones; 56 px bags on a shelf line in 01; black chapter-marker fields. Shots .shots/mehl-5/.
