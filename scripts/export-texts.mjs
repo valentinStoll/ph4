@@ -666,7 +666,7 @@ const flours = YAML.parse(readFileSync('src/content/flours/flours.yaml', 'utf8')
 }
 row(
   'Übergang 01 → 02 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.originToMenu',
-  'aus diesen mehlen mische ich meine brote',
+  'aus diesen mehlen backe ich meine brote',
   E,
 );
 row(
