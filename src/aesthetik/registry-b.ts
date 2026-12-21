@@ -133,6 +133,28 @@ export const STYLES_B: StyleProposal[] = [
     ],
   },
   {
+    number: 2309,
+    title: 'Hover und Fokus: hart statt weich',
+    summary:
+      'Farben schalten statt zu blenden, die Sucher-Ecken haben zwei Stellungen, und in der stärksten Fassung wird die gezeigte Zeile schwarz statt blau.',
+    area: 'B',
+    tryPath: '/',
+    versions: [
+      {
+        id: 'b',
+        label:
+          'zwei Stellungen: Farben schalten in einem Schritt, die Sucher-Ecken springen, das „+“ wechselt',
+        built: true,
+      },
+      {
+        id: 'c',
+        label:
+          'Eisen: die gezeigte oder fokussierte Zeile wird schwarz mit Schrift in Papier, Blau antwortet nicht mehr auf den Zeiger',
+        built: false,
+      },
+    ],
+  },
+  {
     number: 2311,
     title: 'Fotos am Schnitt, Marken gestempelt',
     summary:

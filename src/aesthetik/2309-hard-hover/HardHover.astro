@@ -1,0 +1,131 @@
+---
+/**
+ * Proposal 23-9, hover and focus: hard instead of soft (`?stil=2309b|c`, builder 27).
+ * b: two positions. Every colour switches in one step (the token of the
+ *    colour fades is 0s). The viewfinder corners jump to their place in two
+ *    positions (steps(2, end), 0.1s) and are fully visible from the first
+ *    frame. The fill of the starter button rises in four steps (0.35s). The
+ *    "+" does not turn, it changes. Answers and the photo at a row of the
+ *    recipe list stand in one step.
+ * c: iron. As b, and the pointed-at or focused row of the recipe list and of
+ *    the menu turns black with type in paper. Blue no longer answers a
+ *    pointer: the questions and folds of the home page turn black the same
+ *    way, the wordmark and the unselected toggle fields too, the starter
+ *    button fills with black. Blue stays with selection and measure. The
+ *    viewfinder corners stand in ink (in paper on a black row).
+ * CSS only. Reduced motion: the same end states, at once (base.css).
+ */
+---
+
+<style is:global>
+  /* ---------- b and c: colours switch ---------- */
+  html[data-stil-2309]:root {
+    --dur-fast: 0s;
+  }
+
+  /* The roll of the amounts keeps its 0.05s offset per place (it is built on that token). */
+  html[data-stil-2309]:not([data-stil-2304]):root .parts-list .counter__pair {
+    animation-delay: calc(var(--counter-order, 0) * 0.05s);
+  }
+
+  html[data-stil-2309]:root .recipe-list .recipe-row.row-opens-chosen .recipe-row__name {
+    transition: none;
+  }
+
+  /* ---------- b and c: the corners have two positions ---------- */
+  html[data-stil-2309]
+    :where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(
+      .focus-outline,
+      .viewfinder
+    ):focus-visible::after {
+    animation: viewfinder-in 0.1s steps(2, end) both;
+  }
+
+  html[data-stil-2309]:root .viewfinder::after {
+    transition: inset 0.1s steps(2, end);
+  }
+
+  /* ---------- b and c: what rises, rises in steps; what turned, changes ---------- */
+  html[data-stil-2309]:root .starter-button--frame {
+    transition: background-size 0.35s steps(4, end);
+  }
+
+  html[data-stil-2309]:root .faq-item__plus,
+  html[data-stil-2309]:root .home-fold__plus {
+    transition: none;
+  }
+
+  html[data-stil-2309]:root .faq-item__answer,
+  html[data-stil-2309]:root .home-fold__body {
+    animation: none;
+  }
+
+  html[data-stil-2309]:root .recipe-row__photo {
+    transition: none;
+  }
+
+  html[data-stil-2309]:root .morph-nav__link {
+    transition: padding-left 0.1s steps(2, end);
+  }
+
+  /* ---------- c: iron ---------- */
+  html[data-stil-2309='c']:root {
+    --vf-color: var(--ink);
+  }
+
+  /* Focus: the row of the recipe list and of the menu. */
+  html[data-stil-2309='c']:root .recipe-row:focus-visible,
+  html[data-stil-2309='c']:root .morph-nav__link:focus-visible {
+    background-color: var(--eisen, var(--ink));
+    color: var(--on-eisen, var(--paper));
+  }
+
+  html[data-stil-2309='c']:root .recipe-row:focus-visible .recipe-row__name {
+    --vf-color: var(--on-eisen, var(--paper));
+    color: var(--on-eisen, var(--paper));
+  }
+
+  html[data-stil-2309='c']:root .recipe-row:focus-visible .draft-tag,
+  html[data-stil-2309='c']:root .morph-nav__link:focus-visible .draft-tag {
+    border-color: currentColor;
+  }
+
+  @media (hover: hover) {
+    html[data-stil-2309='c']:root .recipe-row:hover,
+    html[data-stil-2309='c']:root .morph-nav__link:hover,
+    html[data-stil-2309='c']:root .morph-nav__wordmark:hover,
+    html[data-stil-2309='c']:root .faq-item__summary:hover,
+    html[data-stil-2309='c']:root .home-fold__details:not([open]) > .home-fold__summary:hover,
+    html[data-stil-2309='c']:root .recipe-toggles__button:not([aria-pressed='true']):hover,
+    html[data-stil-2309='c']:root .plan-toggle__button:not([aria-pressed='true']):hover {
+      background-color: var(--eisen, var(--ink));
+      color: var(--on-eisen, var(--paper));
+    }
+
+    html[data-stil-2309='c']:root .recipe-row:hover .recipe-row__name {
+      --vf-color: var(--on-eisen, var(--paper));
+      color: var(--on-eisen, var(--paper));
+    }
+
+    html[data-stil-2309='c']:root .faq-item__summary:hover .faq-item__question,
+    html[data-stil-2309='c']:root
+      .home-fold__details:not([open])
+      > .home-fold__summary:hover
+      .home-fold__heading {
+      color: inherit;
+    }
+
+    html[data-stil-2309='c']:root .recipe-row:hover .draft-tag,
+    html[data-stil-2309='c']:root .morph-nav__link:hover .draft-tag,
+    html[data-stil-2309='c']:root .faq-item__summary:hover .tag:not(.tag--failed),
+    html[data-stil-2309='c']:root .home-fold__summary:hover .draft-tag {
+      border-color: currentColor;
+      color: inherit;
+    }
+  }
+
+  /* The starter button fills with black. */
+  html[data-stil-2309='c']:root .starter-button--frame:not(.starter-button--on-ink) {
+    background-image: linear-gradient(var(--eisen, var(--ink)), var(--eisen, var(--ink)));
+  }
+</style>
