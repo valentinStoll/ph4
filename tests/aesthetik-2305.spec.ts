@@ -86,4 +86,59 @@ aesthetikTest.describe('2305: the loaf moves', () => {
       expect(violations).toEqual([]);
     },
   );
+
+  for (const loaf of ['', 'a', 'b', 'c', 'd']) {
+    const title = loaf ? `on the loaf of 2202${loaf}` : 'without 2202, on the loaf of 2202b';
+    aesthetikTest(`2305b ${title}: only the score moves`, async ({ page }, testInfo) => {
+      aesthetikTest.skip(!isBuilt(2305, 'b'), '2305b is not built');
+      aesthetikTest.skip(Boolean(loaf) && !isBuilt(2202, loaf), `2202${loaf} is not built`);
+      await page.goto(`${HOME}?stil=2305b${loaf ? `,2202${loaf}` : ''}`);
+      await expect(page.locator('html')).toHaveAttribute('data-stil-2305', 'b');
+      await expect(page.locator('.ae-loaf')).toBeVisible();
+      await expect(page.locator(ORIGINAL)).toHaveCSS('opacity', '0');
+      const body = await page.evaluate(animationsOf, '.ae-loaf__body, .ae-loaf__stack');
+      const cut = await page.evaluate(animationsOf, '.ae-loaf__cut');
+      const line = await page.evaluate(animationsOf, '.ae-loaf__line');
+      // The body never moves.
+      expect(body).toEqual([]);
+      if (loaf === 'd' || testInfo.project.name.endsWith('-reduced')) {
+        // The stack of 2202d and reduced motion: the final image, the open score.
+        expect([...cut, ...line]).toEqual([]);
+        await expect(page.locator('.ae-loaf__line')).toBeHidden();
+        if (loaf !== 'd') {
+          expect(
+            await page
+              .locator('.ae-loaf__cut')
+              .evaluate((element) => getComputedStyle(element).backgroundPositionY),
+          ).toBe('100%');
+        }
+      } else {
+        expect(cut).toEqual([
+          {
+            name: 'ae-score-opens',
+            duration: 14000,
+            properties: ['backgroundPositionX', 'backgroundPositionY'],
+          },
+        ]);
+        expect(line).toEqual([
+          { name: 'ae-score-drawn', duration: 14000, properties: ['clipPath'] },
+        ]);
+        // Body and score come from the same drawing.
+        const images = await page.evaluate(() =>
+          ['.ae-loaf__body', '.ae-loaf__cut', '.ae-loaf__line'].map(
+            (selector) =>
+              /loaf-([a-c])/.exec(
+                getComputedStyle(document.querySelector(selector)!).backgroundImage,
+              )?.[1],
+          ),
+        );
+        expect(images).toEqual(Array(3).fill(loaf || 'b'));
+      }
+      const { violations } = await new AxeBuilder({ page })
+        .include('.home-intro')
+        .withTags(AA_TAGS)
+        .analyze();
+      expect(violations).toEqual([]);
+    });
+  }
 });

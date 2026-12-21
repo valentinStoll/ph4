@@ -7,6 +7,10 @@
  * a: today's sprite without fades: 0.7 s on the first frame, 4.2 s rising in
  *    12 frames, 6.3 s hold, then a hard jump back (11.2 s). Pure CSS on the
  *    existing element. It moves today's loaf, so it rests while 2202 is on.
+ * b: the body stands still. 14 s: 0.7 s the score is drawn as a line, 7 s it
+ *    opens in ten steps, 6.3 s hold, then hard back to the uncut loaf. Runs
+ *    on the dotted loaves of 2202 (a, b, c); without 2202 it brings the loaf
+ *    of 2202b; it leaves the stack of 2202d alone.
  */
 ---
 
@@ -32,6 +36,95 @@
     }
     100% {
       background-position: 0 100%;
+    }
+  }
+
+  /* b without 2202: the loaf of 2202b takes the place of today's. */
+  html[data-stil-2305='b']:not([data-stil-2202]) .ae-loaf {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  html[data-stil-2305='b']:not([data-stil-2202]) .home-intro__loaf-art > .oven-spring-loaf {
+    animation: none;
+    opacity: 0;
+  }
+
+  html[data-stil-2305='b']:not([data-stil-2202]) .ae-loaf__body {
+    background-image: url('../2202-loaf/loaf-b-body.webp');
+  }
+
+  html[data-stil-2305='b']:not([data-stil-2202]) .ae-loaf__cut,
+  html[data-stil-2305='b']:not([data-stil-2202]) .ae-loaf__line {
+    background-image: url('../2202-loaf/loaf-b-cut.webp');
+  }
+
+  html[data-stil-2305='b'][data-stil-2202='a'] .ae-loaf__line {
+    background-image: url('../2202-loaf/loaf-a-cut.webp');
+  }
+
+  html[data-stil-2305='b'][data-stil-2202='b'] .ae-loaf__line {
+    background-image: url('../2202-loaf/loaf-b-cut.webp');
+  }
+
+  html[data-stil-2305='b'][data-stil-2202='c'] .ae-loaf__line {
+    background-image: url('../2202-loaf/loaf-c-cut.webp');
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    html[data-stil-2305='b'][data-stil-2202='c'] .ae-loaf__line {
+      background-image: url('../2202-loaf/loaf-c-small-cut.webp');
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-stil-2305='b']:not([data-stil-2202='d']) .ae-loaf__cut {
+      animation: ae-score-opens 14s infinite;
+    }
+
+    /* The line is frame 1 of the sprite, uncovered from left to right over the uncut loaf. */
+    html[data-stil-2305='b']:not([data-stil-2202='d']) .ae-loaf__line {
+      display: block;
+      position: absolute;
+      background-repeat: no-repeat;
+      background-position: 0 9.0909%;
+      mix-blend-mode: multiply;
+      animation: ae-score-drawn 14s infinite;
+    }
+  }
+
+  /* Frame 0 uncut, frame 1 the line, frames 2 to 11 the ten steps of opening. */
+  @keyframes ae-score-opens {
+    0% {
+      background-position: 0 0;
+      animation-timing-function: step-end;
+    }
+    5% {
+      background-position: 0 9.0909%;
+      animation-timing-function: steps(10, end);
+    }
+    55% {
+      background-position: 0 100%;
+    }
+    100% {
+      background-position: 0 100%;
+    }
+  }
+
+  @keyframes ae-score-drawn {
+    0% {
+      clip-path: inset(0 100% 0 0);
+      animation-timing-function: linear;
+    }
+    4.99% {
+      clip-path: inset(0 0 0 0);
+      animation-timing-function: step-end;
+    }
+    5%,
+    100% {
+      clip-path: inset(0 0 0 100%);
     }
   }
 </style>

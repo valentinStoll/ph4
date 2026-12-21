@@ -46,7 +46,7 @@ export const STYLES_A: StyleProposal[] = [
         id: 'b',
         label:
           'Der Körper steht, der Schnitt wird gezogen und öffnet sich in zehn Schritten (auf 2202 a, b, c; ohne 2202 mit dem Laib von 2202b; nicht auf 2202d)',
-        built: false,
+        built: true,
       },
     ],
   },

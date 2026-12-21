@@ -28,6 +28,8 @@ const cutBox = [
 <div class="ae-loaf" aria-hidden="true">
   <div class="ae-loaf__body ae-ink-image"></div>
   <div class="ae-loaf__cut ae-ink-image" style={cutBox}></div>
+  <!-- 2305b draws the score as a line here before it opens. -->
+  <div class="ae-loaf__line ae-ink-image" style={cutBox}></div>
   <div class="ae-loaf__stack" set:html={stackSvg} />
 </div>
 <LoafMotion />
@@ -48,6 +50,10 @@ const cutBox = [
   html[data-stil-2202] .home-intro__loaf-art > .oven-spring-loaf {
     animation: none;
     opacity: 0;
+  }
+
+  .ae-loaf__line {
+    display: none;
   }
 
   .ae-loaf__body,
