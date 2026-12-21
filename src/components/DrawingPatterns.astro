@@ -4,19 +4,23 @@
  * per page that uses a raster. The rasters are one small family, defined only
  * here (style round 2026-12-20, proposals 3 and 4):
  *
- * - "Teig" (`.drawing__dots`): 1.5px ink dots on a 6px grid, offset rows.
- *   Dough and starter in every drawing, and the dough in the schedule bar
- *   (ScheduleBar.css draws the same raster in CSS).
+ * - "Teig" (`.drawing__dots`): ink dots set one by one, the density of the
+ *   old 6px grid (two dots per 36 px²) without its rows (authenticity E5a,
+ *   2026-12-22; the field: src/lib/doughDots.ts). Dough and starter in every
+ *   drawing, and the dough in the schedule bar (ScheduleBar.css masks with
+ *   the same field).
  * - "Mehl" (`.drawing__flour`): 0.8px dots, five on a 5px tile, loose. Dry
  *   flour (drawing 07).
  *
  * The dots are filled from the ink token (style below).
  *
  * A pattern scales with the drawing that uses it, so "Teig" exists once per
- * scale in use (1, 1.25 and 1.5px per unit): on screen the grid is 6px
+ * scale in use (1, 1.25 and 1.5px per unit): the scaled ones take the dots
+ * of the first (`href`) and shrink them, so on screen the dots are the same
  * everywhere. No raster is finer than 4px.
  */
 import '../styles/drawing.css';
+import { DOUGH_FIELD, doughDotLayers } from '../lib/doughDots';
 
 /** Rendered px per unit → id suffix. */
 const DOUGH_SCALES = [
@@ -24,20 +28,30 @@ const DOUGH_SCALES = [
   { scale: 1.25, id: 'ph4-drawing-dots-125' },
   { scale: 1.5, id: 'ph4-drawing-dots-150' },
 ];
-const GRID = 6;
-const DOT_RADIUS = 0.75;
+const doughLayers = doughDotLayers();
 const { default: DrawingMarks } =
   await import('../aesthetik/2212-drawing-marks/DrawingMarks.astro');
 ---
 
 <svg class="drawing-patterns" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
-    {DOUGH_SCALES.map(({ scale, id }) => (
-      <pattern id={id} width={GRID / scale} height={GRID / scale} patternUnits="userSpaceOnUse">
-        <circle cx={GRID / 4 / scale} cy={GRID / 4 / scale} r={DOT_RADIUS / scale} />
-        <circle cx={(GRID * 3) / 4 / scale} cy={(GRID * 3) / 4 / scale} r={DOT_RADIUS / scale} />
-      </pattern>
-    ))}
+    {DOUGH_SCALES.map(({ scale, id }, index) =>
+      index === 0 ? (
+        <pattern
+          id={id}
+          class="drawing-patterns__dough"
+          width={DOUGH_FIELD}
+          height={DOUGH_FIELD}
+          patternUnits="userSpaceOnUse"
+        >
+          {doughLayers.map((layer) => (
+            <path stroke-width={layer.width} d={layer.d} />
+          ))}
+        </pattern>
+      ) : (
+        <pattern id={id} href={`#${DOUGH_SCALES[0].id}`} patternTransform={`scale(${1 / scale})`} />
+      ),
+    )}
     <pattern id="ph4-drawing-flour" width="5" height="5" patternUnits="userSpaceOnUse">
       <circle cx="0.8" cy="1" r="0.4"></circle>
       <circle cx="3.2" cy="0.6" r="0.4"></circle>
@@ -60,5 +74,12 @@ const { default: DrawingMarks } =
   /* The dots are ink (the token), like every line of the drawings. */
   .drawing-patterns circle {
     fill: var(--ink);
+  }
+
+  /* A dough dot is a short stroke with round caps. */
+  .drawing-patterns__dough path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-linecap: round;
   }
 </style>

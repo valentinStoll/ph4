@@ -212,7 +212,9 @@ test('fridge is the one black, the oven stays light, the frame is 2px', async ({
     };
   });
   expect(look.fridge.colour).toBe(look.ink);
-  expect(look.fridge.image).toContain('radial-gradient');
+  // The dots of the night: the set dot field of the dough (E5a) as a mask over paper.
+  expect(look.fridge.mask).toContain('dough-dots.svg');
+  expect(look.fridge.layer).not.toBe(look.ink);
   // Light: white ground, heat lines along the bar in ink (N1, Valentin
   // 2026-12-21: "Vertikale Linien passen hier nicht").
   expect(look.oven.colour).toBe('rgb(255, 255, 255)');

@@ -38,16 +38,33 @@
 }
 
 /*
- * Dough: the dot raster "Teig" of the drawings (DrawingPatterns.astro): 1.5px
- * ink dots on a 6px grid, offset rows. A dot raster means dough on the whole
- * site (style round 2026-12-20, proposal 8). Drawn like the fridge dots
- * below, from the ink token. The white ground has no token (SPEC §6: white).
+ * Dough: the dot raster "Teig" of the drawings (DrawingPatterns.astro): ink
+ * dots set one by one, the density of the old 6px grid without its rows
+ * (authenticity E5a, 2026-12-22). A dot raster means dough on the whole site
+ * (style round 2026-12-20, proposal 8). The field is a mask
+ * (public/assets/dough-dots.svg, from src/lib/doughDots.ts) over a layer in
+ * the ink token, like the heat lines of the oven. The white ground has no
+ * token (SPEC §6: white).
  */
 .schedule__fill--dough {
-  background:
-    radial-gradient(circle at 1.5px 1.5px, var(--ink) 0.7px, transparent 0.95px) 0 0 / 6px 6px,
-    radial-gradient(circle at 4.5px 4.5px, var(--ink) 0.7px, transparent 0.95px) 0 0 / 6px 6px,
-    #fff;
+  background: #fff;
+}
+
+.schedule__fill--dough::before,
+.schedule__fill--fridge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  pointer-events: none;
+  -webkit-mask: url('/assets/dough-dots.svg') 0 0 / 120px 120px;
+  mask: url('/assets/dough-dots.svg') 0 0 / 120px 120px;
+}
+
+/* Segments are placed absolutely; the legend swatch holds the layer itself. */
+.schedule__legend-swatch.schedule__fill--dough,
+.schedule__legend-swatch.schedule__fill--fridge {
+  position: relative;
 }
 
 /* Cooling: plain paper-white fill, so it differs from dough in bar and legend (B-043). */
@@ -58,18 +75,15 @@
 /*
  * Fridge: the night, black with a fine light dot raster (aesthetics 2211b,
  * Valentin 2026-12-21: "weil der Kühlschrank nachts ist und Schwarz dort
- * passt"). Light 1.5px dots on the 6px grid of the dough raster, offset
- * rows: the same dough, resting in the dark. Flat single-colour dots from
- * the tokens, not a colour gradient.
+ * passt"). The dots of the dough in paper (E5a: set one by one): the same
+ * dough, resting in the dark. Flat single-colour dots from the tokens.
  */
 .schedule__fill--fridge {
-  --fridge-dot: var(--paper);
-  background:
-    radial-gradient(circle at 1.5px 1.5px, var(--fridge-dot) 0.7px, transparent 0.95px) 0 0 / 6px
-      6px,
-    radial-gradient(circle at 4.5px 4.5px, var(--fridge-dot) 0.7px, transparent 0.95px) 0 0 / 6px
-      6px,
-    var(--ink);
+  background: var(--ink);
+}
+
+.schedule__fill--fridge::before {
+  background: var(--paper);
 }
 
 /*
