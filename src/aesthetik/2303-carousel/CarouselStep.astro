@@ -1,0 +1,254 @@
+---
+/**
+ * Aesthetics round, proposal 2303 (docs/aesthetik/25-auswahl.md): the box of
+ * pictures in the work plan steps hard. Rendered with every StepCarousel; no
+ * markup of its own. The existing script (src/lib/stepCarousel.ts) stays the
+ * one that shows frames, moves the counter and serves the arrows; the arrows
+ * step at once, as today.
+ *
+ * a: no crossfade: picture, words and counter change in the same frame. The
+ *    last frame of a series stands twice as long. The beat stays the one of
+ *    the page clock (1.5 s, the last frame 3 s): the existing run can only be
+ *    held from outside, not retimed, so the script below holds it for one
+ *    beat on the last frame.
+ * b: like a, and the first picture of each box draws itself once when half
+ *    the box is in view: 0 to 0.7 s the outlines, 0.7 to 1.05 s the fine
+ *    lines (the fills set in one step), 1.05 to 1.4 s the measure in blue,
+ *    then the words in the dark strip in one step. A click on an arrow (or
+ *    an arrow key) ends the drawing at once.
+ *
+ * Reduced motion: no run and no drawing; the first picture stands, the
+ * arrows step.
+ */
+---
+
+<style is:global>
+  html[data-stil-2303] .step-carousel .step-graphic__frame {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* b: before the box is in view its first picture is not drawn yet. */
+    html[data-stil-2303='b'] .step-carousel .step-graphic__frame.ae-draw-wait > svg,
+    html[data-stil-2303='b']
+      .step-carousel
+      .step-graphic__frame:is(.ae-draw-wait, .ae-draw)
+      .step-graphic__caption
+      > * {
+      opacity: 0;
+    }
+  }
+
+  /* The steps of the drawing; the script sets length, time and delay per line. */
+  @keyframes ae-draw-line {
+    from {
+      stroke-dashoffset: var(--ae-draw-length);
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes ae-draw-stroke-on {
+    from {
+      stroke-opacity: 0;
+    }
+
+    to {
+      stroke-opacity: 1;
+    }
+  }
+
+  @keyframes ae-draw-fill-on {
+    from {
+      fill-opacity: 0;
+    }
+
+    to {
+      fill-opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  import { REDUCED_MOTION_QUERY, onEachPageLoad } from '../../lib/pageInit';
+  import { STEP_CAROUSEL_INTERVAL_MS } from '../../lib/stepCarousel';
+
+  /** The last frame is held over one beat of the page clock and let go half a beat later. */
+  const LAST_FRAME_HOLD_MS = STEP_CAROUSEL_INTERVAL_MS * 1.5;
+  /** 2303b: outlines, fine lines, measure (ms). The words follow at the end. */
+  const DRAW = { outlines: 700, fine: 350, measure: 350 };
+  const DRAW_MS = DRAW.outlines + DRAW.fine + DRAW.measure;
+  const DRAWN_PARTS = 'path, line, rect, circle, ellipse, polyline, polygon, text';
+
+  /**
+   * Holds the existing run of one carousel from outside: it pauses under a
+   * mouse pointer, so a pointer event of our own pauses it. The real pointer
+   * keeps its say: a hold ends only when the real pointer is not on the box.
+   */
+  function runHolder(root: HTMLElement) {
+    let held = false;
+    let pointerOnBox = false;
+    const pause = () =>
+      root.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+    const resume = () => root.dispatchEvent(new PointerEvent('pointerleave'));
+    const onEnter = (event: PointerEvent) => {
+      if (event.isTrusted && event.pointerType === 'mouse') pointerOnBox = true;
+    };
+    const onLeave = (event: PointerEvent) => {
+      if (!event.isTrusted) return;
+      pointerOnBox = false;
+      if (held) pause();
+    };
+    /** A click on an arrow lets the existing run forget the pointer. */
+    const onClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element) || !event.target.closest('[data-carousel-arrow]'))
+        return;
+      pointerOnBox = false;
+      if (held) pause();
+    };
+    root.addEventListener('pointerenter', onEnter);
+    root.addEventListener('pointerleave', onLeave);
+    root.addEventListener('click', onClick);
+    return {
+      hold() {
+        held = true;
+        pause();
+      },
+      release() {
+        if (!held) return;
+        held = false;
+        if (!pointerOnBox) resume();
+      },
+      remove() {
+        root.removeEventListener('pointerenter', onEnter);
+        root.removeEventListener('pointerleave', onLeave);
+        root.removeEventListener('click', onClick);
+      },
+    };
+  }
+
+  /** Gives every line and fill of the frame its place in the drawing; returns the undo. */
+  function prepareDrawing(frame: HTMLElement) {
+    const parts = [
+      ...frame.querySelectorAll<SVGElement>(`:scope > svg :is(${DRAWN_PARTS})`),
+    ].filter((part) => !part.closest('defs, clipPath, pattern, mask'));
+    const scale = frame.querySelector<SVGSVGElement>(':scope > svg')?.getScreenCTM()?.a ?? 1;
+    for (const part of parts) {
+      const style = getComputedStyle(part);
+      const animations: string[] = [];
+      const isMeasure = part.matches('.drawing__measure, .drawing__measure *');
+      const isBody = part.matches(
+        '.drawing__edge, .drawing__dots, .drawing__flour, .drawing__paper',
+      );
+      const delay = isMeasure ? DRAW.outlines + DRAW.fine : isBody ? 0 : DRAW.outlines;
+      const duration = isMeasure ? DRAW.measure : isBody ? DRAW.outlines : DRAW.fine;
+      if (style.stroke !== 'none' && parseFloat(style.strokeWidth) > 0) {
+        if (style.strokeDasharray === 'none' && part instanceof SVGGeometryElement) {
+          // Strokes keep their px width (non-scaling), so the dash is in screen px.
+          const length = Math.ceil(part.getTotalLength() * scale) + 2;
+          part.style.setProperty('--ae-draw-length', String(length));
+          part.style.strokeDasharray = String(length);
+          animations.push(`ae-draw-line ${duration}ms linear ${delay}ms both`);
+        } else if (delay > 0) {
+          // A dashed line cannot be drawn along its length: it sets in one step.
+          animations.push(`ae-draw-stroke-on ${delay}ms steps(1, end) both`);
+        }
+      }
+      if (style.fill !== 'none') {
+        // Fills of a body set when its outline stands; heads, words and measures with their lines.
+        const at = isBody ? DRAW.outlines : delay + duration;
+        animations.push(`ae-draw-fill-on ${at}ms steps(1, end) both`);
+      }
+      part.style.animation = animations.join(', ');
+    }
+    return () => {
+      for (const part of parts) {
+        part.style.removeProperty('--ae-draw-length');
+        part.style.removeProperty('stroke-dasharray');
+        part.style.removeProperty('animation');
+        if (part.getAttribute('style') === '') part.removeAttribute('style');
+      }
+    };
+  }
+
+  function carouselStep(root: HTMLElement) {
+    const frames = [...root.querySelectorAll<HTMLElement>('.step-graphic__frame')];
+    if (frames.length < 2) return;
+    const html = document.documentElement;
+    const version = () => html.getAttribute('data-stil-2303');
+    const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
+    const holder = runHolder(root);
+    const first = frames[0];
+    let drawing: 'none' | 'waiting' | 'running' | 'over' = 'none';
+    let undoDrawing: (() => void) | undefined;
+    let drawTimer: number | undefined;
+    let lastFrameTimer: number | undefined;
+
+    /** a and b: the last frame stands for two beats. */
+    const indexWatch = new MutationObserver(() => {
+      window.clearTimeout(lastFrameTimer);
+      if (drawing !== 'running') holder.release();
+      if (!version() || reducedMotion.matches) return;
+      if (Number(root.dataset.index) !== frames.length - 1) return;
+      holder.hold();
+      lastFrameTimer = window.setTimeout(() => holder.release(), LAST_FRAME_HOLD_MS);
+    });
+    indexWatch.observe(root, { attributes: true, attributeFilter: ['data-index'] });
+
+    /** b: the first picture is drawn once. */
+    const endDrawing = () => {
+      if (drawing === 'none' || drawing === 'over') return;
+      const wasRunning = drawing === 'running';
+      drawing = 'over';
+      window.clearTimeout(drawTimer);
+      undoDrawing?.();
+      first.classList.remove('ae-draw-wait', 'ae-draw');
+      if (wasRunning) holder.release();
+    };
+    const startDrawing = () => {
+      if (drawing !== 'waiting') return;
+      if (version() !== 'b' || reducedMotion.matches || Number(root.dataset.index ?? 0) !== 0) {
+        endDrawing();
+        return;
+      }
+      drawing = 'running';
+      holder.hold();
+      undoDrawing = prepareDrawing(first);
+      first.classList.replace('ae-draw-wait', 'ae-draw');
+      drawTimer = window.setTimeout(endDrawing, DRAW_MS);
+    };
+    const inView = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) startDrawing();
+      },
+      { threshold: 0.5 },
+    );
+    /** An arrow steps at once and ends a drawing. */
+    const onArrow = (event: Event) => {
+      if (event.target instanceof Element && event.target.closest('[data-carousel-arrow]'))
+        endDrawing();
+    };
+    root.addEventListener('click', onArrow, true);
+    root.addEventListener('keydown', onArrow, true);
+    if (version() === 'b' && !reducedMotion.matches) {
+      drawing = 'waiting';
+      first.classList.add('ae-draw-wait');
+      inView.observe(root);
+    }
+
+    return () => {
+      endDrawing();
+      window.clearTimeout(lastFrameTimer);
+      holder.release();
+      holder.remove();
+      indexWatch.disconnect();
+      inView.disconnect();
+      root.removeEventListener('click', onArrow, true);
+      root.removeEventListener('keydown', onArrow, true);
+    };
+  }
+
+  onEachPageLoad('[data-step-carousel]', carouselStep);
+</script>

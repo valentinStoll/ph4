@@ -57,6 +57,8 @@ import BenchTension from './step-graphics/08-rolle-spannen.astro';
 import StarterFeeding from './step-graphics/07-starter-fuettern.astro';
 import Kneader from './step-graphics/09-knetmaschine.astro';
 import { straightArrow } from './step-graphics/shared-arrow';
+import { AESTHETIK_ENABLED } from '../lib/aesthetik';
+import CarouselStep from '../aesthetik/2303-carousel/CarouselStep.astro';
 
 type Props = {
   /** AG number of the step ("060"), or a name for a series outside a work plan ("starter"). */
@@ -183,6 +185,7 @@ const DRAFT_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as c
     )}
   </div>
 )}
+{AESTHETIK_ENABLED && <CarouselStep />}
 
 <script>
   import { initStepCarousels } from '../lib/stepCarousel';

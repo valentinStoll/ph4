@@ -200,4 +200,25 @@ export const STYLES_A: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2303,
+    title: 'Der Kasten im Arbeitsplan: harter Schritt',
+    summary:
+      'Die Bilder im Kasten wechseln hart statt in einer Überblendung, das letzte Bild hält doppelt so lang. In b zeichnet sich das erste Bild einmal.',
+    area: 'A',
+    tryPath: '/rezepte/br-01-weizenbrot/',
+    versions: [
+      {
+        id: 'a',
+        label:
+          'Harter Schritt: Bild, Wort und Zähler wechseln zugleich, das letzte Bild hält doppelt',
+        built: true,
+      },
+      {
+        id: 'b',
+        label: 'Gezeichnet: das erste Bild zeichnet sich einmal, Kanten, feine Linien, Maß, Wort',
+        built: false,
+      },
+    ],
+  },
 ];
