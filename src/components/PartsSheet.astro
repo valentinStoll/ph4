@@ -135,7 +135,7 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
 
     .parts-bar:focus-visible,
     .parts-sheet__close:focus-visible {
-      outline-color: var(--paper);
+      outline-color: var(--focus-on-ink);
       outline-offset: -6px;
     }
 
@@ -151,7 +151,7 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
       margin: 0;
       padding: 0;
       border: 0;
-      background: var(--concrete, #b7b5b0);
+      background: var(--concrete);
       color: var(--ink);
       overflow: hidden;
       transform: translateY(100%);
@@ -163,7 +163,7 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
     }
 
     .parts-sheet::backdrop {
-      background: rgba(17, 17, 17, 0.35);
+      background: var(--scrim);
       opacity: 0;
       transition: opacity var(--dur-panel) var(--ease);
     }

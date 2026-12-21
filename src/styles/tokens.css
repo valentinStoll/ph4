@@ -5,15 +5,33 @@
  */
 
 :root {
-  /* Colours (SPEC §1) */
-  --ink: #111111;
-  --paper: #e9e7e2;
-  --muted: #4a4845;
-  --accent: #1a35c4;
-  --pencil: #3a3a3a;
-  --concrete: #b7b5b0;
+  /*
+   * Colours (SPEC §1), palette "Rohbau" (aesthetics round, theme 1, chosen by
+   * Valentin 2026-12-21; values and contrast: docs/aesthetik/24-farbe-typo.md).
+   * The same materials further apart: darker wall, lighter sheet, deeper black.
+   */
+  --ink: #0a0a0a;
+  --paper: #f0eee9;
+  --muted: #2b2a28;
+  --accent: #152db0;
+  --pencil: #262626;
+  --concrete: #9f9e9a;
+  /* Laid over the concrete texture with multiply: it tints the texture, it does not swap it. */
+  --concrete-tint: #e3e2e0;
   /* Base tone under the millimetre paper texture (SPEC §1 surfaces) */
   --sheet: #eceae4;
+  /* Accent wash under the pointer (toggles) */
+  --accent-wash: rgba(21, 45, 176, 0.12);
+  /* Soft row rules: on the wall, and inside a sheet (parts list) */
+  --rule-soft: rgba(10, 10, 10, 0.38);
+  --rule-soft-sheet: rgba(10, 10, 10, 0.28);
+  /* Dimming behind the parts sheet and the photo overlays */
+  --scrim: rgba(10, 10, 10, 0.4);
+  /*
+   * Focus corners and outlines on a black surface: the accent has only 2.1:1
+   * there, paper has 17:1 (agent 24, docs/aesthetik/24-farbe-typo.md).
+   */
+  --focus-on-ink: var(--paper);
 
   /* Font families per role (SPEC §1 type); generic family only as last resort */
   --font-stencil: 'Big Shoulders Stencil Display', 'Big Shoulders Display', sans-serif;

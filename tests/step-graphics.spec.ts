@@ -406,7 +406,7 @@ test('the tray drawings: tin and tray are 2px, dough 1px with the raster, steam 
             tinWidth: box('tin')?.width,
             doughHeight: box('dough')?.height,
             blue: [...svg.querySelectorAll('path')].filter(
-              (path) => getComputedStyle(path).stroke === 'rgb(26, 53, 196)',
+              (path) => getComputedStyle(path).stroke === 'rgb(21, 45, 176)',
             ).length,
             texts: svg.querySelectorAll('text').length,
           };
@@ -495,7 +495,7 @@ test('how the cut is set: a frame of drawing 05, before the lid goes on', async 
           loafWidth: loaf.width,
           measureHeight: measure.height,
           blue: [...svg.querySelectorAll('path')].filter(
-            (path) => getComputedStyle(path).stroke === 'rgb(26, 53, 196)',
+            (path) => getComputedStyle(path).stroke === 'rgb(21, 45, 176)',
           ).length,
           label: (svg.querySelector('[data-drawing-measure]')?.textContent ?? '')
             .replace(/\s+/g, ' ')

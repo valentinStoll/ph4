@@ -99,7 +99,7 @@ const shownDrawings = (page: Page) =>
                   ),
               );
             })(),
-            blue: strokes.filter((stroke) => stroke === 'rgb(26, 53, 196)').length,
+            blue: strokes.filter((stroke) => stroke === 'rgb(21, 45, 176)').length,
             dots: svg.querySelectorAll('.drawing__dots').length,
             hiddenLines: svg.querySelectorAll('.drawing__hidden').length,
             // How far the dough has risen in the bowl, in px.
@@ -256,7 +256,7 @@ test('BR-01: the dough risen in the bowl at the Stockgare, in the style of the w
       fill: getComputedStyle(rise).fill,
     };
   });
-  expect(bowls).toEqual({ same: true, fill: 'rgb(17, 17, 17)' });
+  expect(bowls).toEqual({ same: true, fill: 'rgb(10, 10, 10)' });
   // The measure stands between the two levels and is as high as the lift.
   const measure = await riseDrawing
     .locator('[data-rise="measure"]')

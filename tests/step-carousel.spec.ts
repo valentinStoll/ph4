@@ -103,7 +103,7 @@ test('one frame at a time in a box: a light square, a dark strip with the move a
       const box = (path as SVGGraphicsElement).getBBox();
       return { width: box.width, height: box.height, fill: getComputedStyle(path).fill };
     });
-    expect(head).toEqual({ width: 7, height: 5, fill: 'rgb(17, 17, 17)' });
+    expect(head).toEqual({ width: 7, height: 5, fill: 'rgb(10, 10, 10)' });
     // The box: a 2px ink frame, a square picture of 192px on the sheet tone, under it the dark
     // strip with light words; the arrows and the position stand under the box, outside it.
     const box = await carousel.evaluate((root) => {
@@ -153,13 +153,13 @@ test('one frame at a time in a box: a light square, a dark strip with the move a
       };
     });
     expect(box).toEqual({
-      border: '2px solid rgb(17, 17, 17)',
+      border: '2px solid rgb(10, 10, 10)',
       radius: '0px',
       width: 196,
       square: [192, 192],
       squareGround: 'rgb(236, 234, 228)',
-      stripGround: 'rgb(17, 17, 17)',
-      underlay: ['rgb(17, 17, 17)', true],
+      stripGround: 'rgb(10, 10, 10)',
+      underlay: ['rgb(10, 10, 10)', true],
       stripTop: 194,
       stripToEdge: 2,
       wordsColor: 'rgb(236, 234, 228)',
@@ -318,7 +318,7 @@ test('keyboard: both arrows are tab stops, arrow keys step, Home and End, visibl
     return { drawn: style.content !== 'none', color: style.backgroundImage };
   });
   expect(corners.drawn).toBe(true);
-  expect(corners.color).toContain('rgb(26, 53, 196)');
+  expect(corners.color).toContain('rgb(21, 45, 176)');
   // Tab leaves the box.
   await page.keyboard.press('Tab');
   expect(
@@ -864,7 +864,7 @@ test.describe('without the script', () => {
             style.backgroundColor === 'rgb(236, 234, 228)' &&
             frame.getBoundingClientRect().width === 196 &&
             !!strip &&
-            getComputedStyle(strip).backgroundColor === 'rgb(17, 17, 17)' &&
+            getComputedStyle(strip).backgroundColor === 'rgb(10, 10, 10)' &&
             getComputedStyle(strip).color === 'rgb(236, 234, 228)'
           );
         }),
@@ -922,5 +922,5 @@ test('print: all frames, no arrows', async ({ page }) => {
   );
   expect(strips.length).toBe(8);
   for (const strip of strips)
-    expect(strip).toEqual(['rgb(17, 17, 17)', 'rgb(236, 234, 228)', 'exact']);
+    expect(strip).toEqual(['rgb(10, 10, 10)', 'rgb(236, 234, 228)', 'exact']);
 });

@@ -217,7 +217,7 @@ async function expectSheet(page: Page, selector: string) {
   const sheet = page.locator(selector);
   await expect(sheet).toHaveCSS('border-top-width', '2px');
   await expect(sheet).toHaveCSS('border-top-style', 'solid');
-  await expect(sheet).toHaveCSS('border-top-color', 'rgb(17, 17, 17)');
+  await expect(sheet).toHaveCSS('border-top-color', 'rgb(10, 10, 10)');
   await expect(sheet).toHaveCSS('background-color', 'rgb(236, 234, 228)');
   await expect(sheet).toHaveCSS('border-top-left-radius', '0px');
 }

@@ -134,13 +134,13 @@ test.describe('41/44. flour overview as menu cards', () => {
     page,
   }, testInfo) => {
     const overview = await openOverview(page);
-    const accent = 'rgb(26, 53, 196)';
+    const accent = 'rgb(21, 45, 176)';
     await expect(overview.locator('.menu-card__title').first()).toHaveCSS('color', accent);
     await expect(overview.locator('[data-overview-bread]').first()).toHaveCSS('color', accent);
     // Round 9, block 61: flour names in Mono, descriptions upright in the
     // body font (tests/round9.spec.ts).
     const description = overview.locator('.menu-card__description').first();
-    await expect(description).toHaveCSS('color', 'rgb(74, 72, 69)');
+    await expect(description).toHaveCSS('color', 'rgb(43, 42, 40)');
     if (!testInfo.project.name.startsWith('mobile')) {
       const row = overview.locator('[data-overview-row]').first();
       const before = await row.evaluate((el) => getComputedStyle(el).backgroundColor);

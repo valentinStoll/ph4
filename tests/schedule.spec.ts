@@ -292,7 +292,7 @@ test.describe('the plan draws itself', () => {
       const AXIS = 1400;
       expect(waiting.bar).toHaveLength(1);
       expect(waiting.bar[0]).toMatchObject({ delay: 0, duration: AXIS });
-      expect(waiting.pen!.colour).toBe('rgb(26, 53, 196)');
+      expect(waiting.pen!.colour).toBe('rgb(21, 45, 176)');
       expect(waiting.pen!.animations.map((animation) => animation.end)).toEqual([AXIS, AXIS + 200]);
 
       // Part 2, the texts: none before the axis stands, and never two at once.

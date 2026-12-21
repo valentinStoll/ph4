@@ -80,7 +80,7 @@ test('B-067: starter Fütterung uses the recipe Stückliste styling', async ({ p
       amountFont: getComputedStyle(list.querySelector('.parts-list__amount')!).fontFamily,
     };
   });
-  expect(feed.bar).toBe('rgb(17, 17, 17)');
+  expect(feed.bar).toBe('rgb(10, 10, 10)');
   expect(feed.paper).toBe(true);
   // Round 5: Verhältnis, Mehl, Rhythmus, Lagerung.
   expect(feed.positions).toEqual(['01', '02', '03', '04']);

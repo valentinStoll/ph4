@@ -153,8 +153,8 @@ test('home starter button: one line, at least 44px tall (round 5: the only one)'
 // drawing beside each section of "Was brauche ich am Anfang?", and the sheet
 // of Valentin's own equipment in "Welches Equipment benutze ich?".
 test.describe('equipment drawings', () => {
-  const ACCENT = 'rgb(26, 53, 196)';
-  const INK = 'rgb(17, 17, 17)';
+  const ACCENT = 'rgb(21, 45, 176)';
+  const INK = 'rgb(10, 10, 10)';
   const AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
   const isMobile = (projectName: string) => projectName.startsWith('mobile');
   const itemOf = (page: Page, question: string) =>

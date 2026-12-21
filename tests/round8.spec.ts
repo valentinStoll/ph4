@@ -364,7 +364,7 @@ test.describe('54. Mehle section', () => {
       };
     });
     expect(style.size).toBeLessThan(intro);
-    expect(style.color).toBe('rgb(74, 72, 69)');
+    expect(style.color).toBe('rgb(43, 42, 40)');
     expect(style.border).toBe('0px');
     expect(style.background).toBe('rgba(0, 0, 0, 0)');
     const gap = await finePrint.evaluate(

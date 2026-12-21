@@ -4,7 +4,7 @@ import { settleAnimations } from './helpers';
 import { basePath } from '../scripts/serve-dist.mjs';
 
 const PAGE = `${basePath()}test/components/`;
-const ACCENT = 'rgb(26, 53, 196)';
+const ACCENT = 'rgb(21, 45, 176)';
 const INTERACTIVE =
   'a[href], button, summary, input, select, textarea, [tabindex]:not([tabindex="-1"])';
 

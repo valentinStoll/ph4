@@ -173,7 +173,7 @@ test.describe('64. dotted bread names on the home page', () => {
       expect(decoration.line).toBe('none');
       return;
     }
-    expect(decoration).toEqual({ line: 'underline', style: 'dotted', color: 'rgb(26, 53, 196)' });
+    expect(decoration).toEqual({ line: 'underline', style: 'dotted', color: 'rgb(21, 45, 176)' });
     const bread = overview.locator('.overview-bread', { hasText: 'Landbrot' });
     await bread.locator('a').hover();
     await expect(bread.locator('[data-overview-photo] img')).toBeVisible();

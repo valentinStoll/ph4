@@ -9,7 +9,7 @@ import { basePath } from '../scripts/serve-dist.mjs';
 // rows mark each other.
 const recipeUrl = (slug: string, query = '') => `${basePath()}rezepte/${slug}/${query}`;
 const WHEAT = 'br-01-weizenbrot';
-const ACCENT = 'rgb(26, 53, 196)';
+const ACCENT = 'rgb(21, 45, 176)';
 const isReduced = (projectName: string) => projectName.endsWith('-reduced');
 const isMobile = (projectName: string) => projectName.startsWith('mobile');
 
@@ -210,12 +210,12 @@ test.describe('the Stückliste reads along', () => {
         };
       });
       // 2px ink at the row, the number in paper on ink. No blue.
-      expect(look.numberGround).toBe('rgb(17, 17, 17)');
-      expect(look.line).toEqual(['2px', 'rgb(17, 17, 17)']);
-      expect(look.posGround).toBe('rgb(17, 17, 17)');
-      expect(look.posLine).toEqual(['2px', 'rgb(17, 17, 17)']);
+      expect(look.numberGround).toBe('rgb(10, 10, 10)');
+      expect(look.line).toEqual(['2px', 'rgb(10, 10, 10)']);
+      expect(look.posGround).toBe('rgb(10, 10, 10)');
+      expect(look.posLine).toEqual(['2px', 'rgb(10, 10, 10)']);
       expect(look.numberColour).toBe(look.posColour);
-      expect(look.numberColour).not.toBe('rgb(17, 17, 17)');
+      expect(look.numberColour).not.toBe('rgb(10, 10, 10)');
 
       // A step that adds nothing marks nothing.
       await stepText(page, 0).hover();

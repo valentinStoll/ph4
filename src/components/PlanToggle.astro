@@ -145,7 +145,7 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
   /* Final-Rezept `.seg button:hover`: faint accent tint. */
   @media (hover: hover) {
     .plan-toggle__button:hover {
-      background-color: rgba(26, 53, 196, 0.12);
+      background-color: var(--accent-wash);
     }
   }
 
@@ -206,9 +206,11 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
     visibility: hidden;
   }
 
+  /* Pencil, not accent: small accent type does not stand on the wall (palette
+   * "Rohbau", agent 24: the accent there is line, corner, surface or large type). */
   .plan-toggle__note-lead {
     display: block;
-    color: var(--accent);
+    color: var(--pencil);
   }
 
   .plan-toggle__note-body {
