@@ -175,7 +175,7 @@ export const STYLES_A: StyleProposal[] = [
         id: 'b',
         label:
           'Chargenzettel: schwarzer Kopf mit Name und Blattnummer, darunter eine Zeile je Angabe',
-        built: false,
+        built: true,
       },
     ],
   },
