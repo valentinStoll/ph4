@@ -9,10 +9,9 @@
  * 2026-12-20 and 2026-12-21): on wide screens it hangs in the head, right of
  * heading and subtitle, on the line where the rhythm rows begin (PageHero,
  * slot `tag`); below that width its second copy hangs in the aside. Its
- * drawing stays the jar of drawing 07 (StarterCardDrawing). At the far right
- * of the head stands the rise curve of the starter (StarterRiseCurve, slot
- * `end`; a proposal, Valentin, 2026-12-21: "Was ganz rechts hinkommt, müssen
- * wir noch schauen."), from 1024px on. The content has no feeding steps, amounts
+ * drawing stays the jar of drawing 07 (StarterCardDrawing). The far right of
+ * the head stays empty (Valentin, 2026-12-21: the rise curve is gone; a new
+ * graphic comes later, docs/starter-grafik-vorschlaege.md). The content has no feeding steps, amounts
  * or FAQ yet, so the plan is a TODO(valentin) placeholder and no FAQ renders.
  *
  * Work-step drawing 07 "Starter füttern" (Valentin, 2026-12-20: built in)
@@ -31,7 +30,6 @@ import TitleBlock from '../components/TitleBlock.astro';
 import ObjectTag from '../components/ObjectTag.astro';
 import { STARTER_TAG_SPOT } from '../lib/objectTagPlacements';
 import StarterCardDrawing from '../components/StarterCardDrawing.astro';
-import StarterRiseCurve from '../components/StarterRiseCurve.astro';
 import Button from '../components/Button.astro';
 import MarginNote from '../components/MarginNote.astro';
 import DrawingPatterns from '../components/DrawingPatterns.astro';
@@ -69,7 +67,6 @@ const cardFields = [
           <StarterCardDrawing slot="drawing" />
         </TitleBlock>
       </ObjectTag>
-      <StarterRiseCurve slot="end" stages={starter.jarStages} />
     </PageHero>
 
     <!-- Valentin round 5: no intro text beside the jar; the stage rows sit

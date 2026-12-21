@@ -72,50 +72,11 @@ test('hero and the whole jar art are in the first screen (laptop, desktop)', asy
   expect(jarBox.y + jarBox.height).toBeLessThanOrEqual(viewport.height);
 });
 
-// The rise curve at the far right of the head (Valentin, 2026-12-21: a
-// proposal for "was ganz rechts hinkommt"): its times are the ones of the
-// three rhythm rows, it stands clear of title and subtitle and does not make
-// the head taller. Phones do not show it.
-test('rise curve in the head: times from content, clear of the text', async ({
-  page,
-}, testInfo) => {
-  const curve = page.locator('[data-starter-rise-curve]');
-  await expect(curve).toHaveCount(1);
-  if (testInfo.project.name.startsWith('mobile')) {
-    await expect(curve).toBeHidden();
-    return;
-  }
-  const times = [...source.matchAll(/time: "?([^",}\n]+)"?/g)].map((m) => m[1].trim());
-  expect(times).toHaveLength(3);
-  expect(await curve.locator('text').allTextContents()).toEqual(
-    expect.arrayContaining(['start', '×2', ...times]),
-  );
-  await expect(curve).toHaveAttribute('aria-label', new RegExp(times.join('.*')));
-  for (const [width, height] of [
-    [1024, 768],
-    [1259, 800],
-    [1260, 800],
-    [1280, 800],
-    [1512, 860],
-    [2560, 1300],
-  ]) {
-    await page.setViewportSize({ width, height });
-    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
-    const where = `${width}×${height}`;
-    const box = (await curve.boundingBox())!;
-    const text = (await page.locator('.page-hero__text').boundingBox())!;
-    const subtitle = (await page.locator('.page-hero__subtitle').boundingBox())!;
-    const titleRight = await page.locator('.page-hero__name').evaluate((title) => {
-      const range = document.createRange();
-      range.selectNodeContents(title);
-      return Math.max(...[...range.getClientRects()].map((rect) => rect.right));
-    });
-    expect(box.x, where).toBeGreaterThanOrEqual(subtitle.x + subtitle.width + 16);
-    expect(box.x, where).toBeGreaterThanOrEqual(titleRight + 16);
-    expect(box.y, where).toBeGreaterThanOrEqual(text.y);
-    expect(box.y + box.height, where).toBeLessThanOrEqual(text.y + text.height + 0.5);
-    expect(box.x + box.width, where).toBeCloseTo(text.x + text.width, 0);
-  }
+// The far right of the head stays empty (Valentin, 2026-12-21: the rise curve
+// is gone; a new graphic is picked later).
+test('no graphic at the far right of the head', async ({ page }) => {
+  await expect(page.locator('[data-starter-rise-curve]')).toHaveCount(0);
+  await expect(page.locator('.page-hero__end')).toHaveCount(0);
 });
 
 test('no horizontal overflow, no axe violations', async ({ page }) => {
