@@ -306,7 +306,7 @@ export const STYLES_B: StyleProposal[] = [
       {
         id: 'b',
         label: 'mittel: Namen −0,02 em, Mono +0,06 em, Codes +0,12 em',
-        built: false,
+        built: true,
       },
     ],
   },
