@@ -8,7 +8,8 @@
  *   .drawing              the <svg>: ink, no fill, strokes keep their px width
  *   .drawing__edge        2px solid: visible edge of a vessel or a tool
  *   .drawing__thin        1px solid: dough, hands, subdivision, leader line
- *   .drawing__measure     1px accent: the one blue measure of a drawing
+ *   .drawing__measure     1px accent: the one blue measure of a drawing,
+ *                         half a pixel off the ink (register, E10)
  *   .drawing__hidden      1px dashed 6/4: hidden, "before" or "later"
  *   .drawing__hidden--fine  the same, dashed 3/2: only for runs too short
  *                         for two dashes of 6/4 (a spoon sunk in the starter)
@@ -69,6 +70,10 @@
 .drawing__measure {
   stroke: var(--accent);
   stroke-width: 1px;
+  /* Register (authenticity E10, Valentin 2026-12-22): blue is the second
+   * printing pass, and a second pass never hits exactly. Every blue measure
+   * sits half a pixel right of and below the ink, the same on every page. */
+  translate: 0.5px 0.5px;
 }
 
 .drawing__hidden {
