@@ -117,4 +117,25 @@ export const STYLES_A: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2205,
+    title: 'Das Mehl-Blatt als Blatt mit Linien',
+    summary:
+      'Runde Karten, Punktlinien und blaues Kleingedrucktes im Mehl-Blatt weichen einer Tabelle, wie die Stückliste eine ist. Blau steht nur noch für die Auswahl.',
+    area: 'A',
+    tryPath: '/#mehle',
+    versions: [
+      {
+        id: 'a',
+        label:
+          'Eckig und Tinte: 2-px-Linie je Mühle, durchgezogene Führungslinie, kein blauer Text',
+        built: true,
+      },
+      {
+        id: 'b',
+        label: 'Wie die Stückliste: schwarzer Kopf, Zeilen mit Linien, Nummer, Wert rechtsbündig',
+        built: false,
+      },
+    ],
+  },
 ];

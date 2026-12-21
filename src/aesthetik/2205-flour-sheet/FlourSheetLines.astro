@@ -1,0 +1,139 @@
+---
+/**
+ * Aesthetics round, proposal 2205 (docs/aesthetik/25-auswahl.md): the flour
+ * sheet as a sheet with lines. Carrier only: styles under the attribute for
+ * the menu cards of the home page ("Meine Mehle" and "Anderes Mehl, anderes
+ * Brot", src/styles/menu-card.css). No markup, no script; every text, value
+ * and the order stay as they are, and so do the preview photo, the eye
+ * button, the mill video and its note.
+ *
+ * a: square and ink. No card edge, no rounding, no dotted lines, no blue
+ *    text: every mill starts with a 2 px line and its name in mono. Blue is
+ *    left for hover and focus (the choice).
+ * b: like the parts list. Every mill is a sheet with a black head (name in
+ *    the display face) and rows with 1 px lines: running number, flour, value
+ *    right-aligned in tabular figures, the description on its own line. No
+ *    new column head: "Eiweiß" stays in every row.
+ */
+---
+
+<style is:global>
+  /* ───── both versions: square, ink, no dots ───── */
+  html[data-stil-2205] .menu-card {
+    border-radius: 0;
+  }
+
+  html[data-stil-2205] .menu-card__row,
+  html[data-stil-2205] .menu-card .origin-video,
+  html[data-stil-2205] .menu-card .origin-video * {
+    border-radius: 0;
+  }
+
+  html[data-stil-2205] .menu-card__title,
+  html[data-stil-2205] .menu-card__value {
+    color: var(--ink);
+  }
+
+  html[data-stil-2205] .menu-card__leader {
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  html[data-stil-2205] .menu-card__description {
+    color: var(--ink);
+  }
+
+  /* The bread name still shows that a photo hangs on it, with a plain line. */
+  @media (hover: hover) and (pointer: fine) {
+    html[data-stil-2205] .overview-bread__link {
+      text-decoration: underline solid var(--ink);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  /* Blue is the choice: the row under the pointer or with the focus. */
+  html[data-stil-2205] .menu-card__row:is(:hover, :focus-within) .menu-card__value,
+  html[data-stil-2205] .menu-card__row:is(:hover, :focus-within) .overview-bread__link {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  /* ───── a: a 2 px line and the name in mono ───── */
+  html[data-stil-2205='a'] .menu-card {
+    padding-top: 6px;
+    border: 0;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  /* ───── b: a sheet like the parts list ───── */
+  html[data-stil-2205='b'] .menu-cards {
+    gap: 20px;
+  }
+
+  html[data-stil-2205='b'] .menu-card {
+    padding: 0;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  html[data-stil-2205='b'] .menu-card__title {
+    margin: 0;
+    padding: 9px 14px 8px;
+    background: var(--eisen, var(--ink));
+    color: var(--on-eisen, var(--paper));
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-m);
+    letter-spacing: 0;
+    line-height: 1;
+  }
+
+  html[data-stil-2205='b'] .menu-card__rows {
+    counter-reset: ae-flour-row;
+  }
+
+  html[data-stil-2205='b'] .menu-card__row {
+    position: relative;
+    padding: 11px 14px 11px 52px;
+    border-top: var(--rule-thin) solid var(--ink);
+    counter-increment: ae-flour-row;
+  }
+
+  html[data-stil-2205='b'] .menu-card__row:first-child {
+    border-top: 0;
+  }
+
+  /* The running number, as in the parts list. */
+  html[data-stil-2205='b'] .menu-card__row::before {
+    content: counter(ae-flour-row, decimal-leading-zero);
+    position: absolute;
+    left: 14px;
+    top: 13px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  html[data-stil-2205='b'] .menu-card__leader {
+    border-bottom: 0;
+  }
+
+  html[data-stil-2205='b'] .menu-card__value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  html[data-stil-2205='b'] .menu-card__description {
+    margin-top: 3px;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    html[data-stil-2205='b'] .menu-card__row {
+      padding-left: 44px;
+    }
+
+    html[data-stil-2205='b'] .menu-card__value {
+      text-align: left;
+    }
+  }
+</style>

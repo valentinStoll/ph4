@@ -33,6 +33,8 @@ import { glueUnits } from '../lib/typography';
 import { resolvePhoto } from '../lib/photos';
 import { withBase } from '../lib/url';
 import type { RecipeEntry, RecipeVariant, Recipe } from '../lib/recipes';
+import { AESTHETIK_ENABLED } from '../lib/aesthetik';
+import FlourSheetLines from '../aesthetik/2205-flour-sheet/FlourSheetLines.astro';
 
 interface Props {
   recipes: RecipeEntry[];
@@ -188,6 +190,7 @@ const cards = await Promise.all(
       </button>
     </div>
   </dialog>
+  {AESTHETIK_ENABLED && <FlourSheetLines />}
 </HomeFoldSection>
 
 <script>

@@ -1,0 +1,88 @@
+import AxeBuilder from '@axe-core/playwright';
+import { aesthetikTest, expect } from './aesthetik-fixtures';
+import { basePath } from '../scripts/serve-dist.mjs';
+import { STYLES_A } from '../src/aesthetik/registry-a';
+
+// Aesthetics round, proposal 2205 (docs/aesthetik/25-auswahl.md): the flour
+// sheet as a sheet with lines. Runs against dist-aesthetik/.
+const HOME = basePath();
+const AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+const builtVersions = (STYLES_A.find((proposal) => proposal.number === 2205)?.versions ?? [])
+  .filter((version) => version.built)
+  .map((version) => version.id);
+const INK = 'rgb(17, 17, 17)';
+const ACCENT = 'rgb(26, 53, 196)';
+
+/** Texts and box facts of the flour sheet with both parts open. */
+async function flourSheet(page: import('@playwright/test').Page) {
+  await page.evaluate(() => {
+    document
+      .querySelectorAll<HTMLDetailsElement>('.home-fold__details')
+      .forEach((details) => (details.open = true));
+  });
+  return page.evaluate(() => {
+    const style = (selector: string) => getComputedStyle(document.querySelector(selector)!);
+    return {
+      texts: [...document.querySelectorAll('.menu-card')].map((card) =>
+        (card as HTMLElement).innerText.replace(/\s+/g, ' ').trim(),
+      ),
+      radius: style('.menu-card').borderTopLeftRadius,
+      rowRadius: style('.menu-card__row').borderTopLeftRadius,
+      leader: style('#mehle .menu-card__leader').borderBottomStyle,
+      titleColour: style('#mehle .menu-card__title').color,
+      valueColour: style('#mehle .menu-card__value').color,
+      breadColour: style('#mehl-uebersicht .overview-bread__link').color,
+      breadLine: style('#mehl-uebersicht .overview-bread__link').textDecorationStyle,
+      titleBackground: style('#mehle .menu-card__title').backgroundColor,
+      valueFigures: style('#mehle .menu-card__value').fontVariantNumeric,
+    };
+  });
+}
+
+aesthetikTest.describe('2205: the flour sheet with lines', () => {
+  for (const version of builtVersions) {
+    aesthetikTest(
+      `2205${version}: square, ink, no dots, every text as before`,
+      async ({ page }, testInfo) => {
+        await page.goto(HOME);
+        const before = await flourSheet(page);
+        expect(before.radius).not.toBe('0px');
+        expect(before.valueColour).toBe(ACCENT);
+        await page.goto(`${HOME}?stil=2205${version}`);
+        const sheet = await flourSheet(page);
+        // No text, value or order changes.
+        expect(sheet.texts).toEqual(before.texts);
+        expect(sheet.radius).toBe('0px');
+        expect(sheet.rowRadius).toBe('0px');
+        expect(sheet.leader).not.toBe('dotted');
+        expect(sheet.valueColour).toBe(INK);
+        expect(sheet.breadColour).toBe(INK);
+        if (!testInfo.project.name.startsWith('mobile')) expect(sheet.breadLine).toBe('solid');
+        if (version === 'a') expect(sheet.titleColour).toBe(INK);
+        if (version === 'b') {
+          expect(sheet.titleBackground).toBe(INK);
+          expect(sheet.valueFigures).toContain('tabular-nums');
+          // "Eiweiß" stays in every row: no new column head.
+          const proteins = await page.locator('#mehle [data-flour-protein]').allInnerTexts();
+          expect(proteins.length).toBeGreaterThan(0);
+          expect(proteins.every((text) => text.includes('Eiweiß'))).toBe(true);
+        }
+        // The preview photo still hangs on the bread name (fine pointer only).
+        if (!testInfo.project.name.startsWith('mobile')) {
+          const bread = page.locator('#mehl-uebersicht .overview-bread').first();
+          await bread.scrollIntoViewIfNeeded();
+          await bread.locator('.overview-bread__link').hover();
+          await expect(bread.locator('.overview-bread__photo')).toBeVisible();
+          // Blue is the choice.
+          await expect(bread.locator('.overview-bread__link')).toHaveCSS('color', ACCENT);
+        }
+        const { violations } = await new AxeBuilder({ page })
+          .include('#mehle')
+          .include('#mehl-uebersicht')
+          .withTags(AA_TAGS)
+          .analyze();
+        expect(violations).toEqual([]);
+      },
+    );
+  }
+});
