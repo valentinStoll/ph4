@@ -1496,3 +1496,47 @@ Valentin (verbatim, 2026-12-21):
 - [x] ST Starter-Grafik proposals (Fable): abd37a8, docs/starter-grafik-vorschlaege.md, six proposals (p1 ratio, p2 week, p3 type plate, p4 culture/microscope, p5 pH scale, p6 empty), images .shots/starter-grafik/. Recommendation p5, then p4, then p6. Waiting for Valentin's pick; nothing built. Proposals only, doc docs/starter-grafik-vorschlaege.md.
 - [x] U6 Integration (Opus): 35e97bd, 3f45265, 67cefca, 7467347, 7775860, 967b0c3, fb03b26, 875aecc, b21cac4, 6a31f1d. Full suite 5027 passed, 4 failed: 2 known flaky, 2 real ones (objektkarte.spec:918 BR-02 at 1728, the tag covers the title after the 2405a tracking, goes to N1; paraphrase.spec br-05 caption "1,5–2 cm unter dem rand" too close to the raw notes, a text question for Valentin). Fixed a real bug: lazy photos behind the closed cut never loaded (photoCut.ts). Theme switch removed; LoafVariants removed from home. Shots .shots/uebernahme/gesamt/.
 - [ ] N1 (Opus) running: the five points above plus the BR-02 tag collision and DrawingPatterns #111111 → ink.
+
+## Valentin's answers on loaf, starter, flour page, BR-05 (2026-12-21, 22:40, verbatim)
+
+> LAIB
+> - Canvas: passt, mir egal wie das umgesetzt ist.
+> - 7 Sekunden: ja, perfekt.
+> - Neubacken beim Antippen: ja.
+> - Rissfläche: wie sie aussieht ist gut, nur die Größe nicht (siehe unten).
+> - Vorschaubild für Links: ja, den neuen Laib.
+> - Feedback: sieht sehr gut aus. Aber schau dir meine Laib-Bilder an, der reißt ganz anders auf. Erstmal ist der Schnitt ein bisschen länger. Sobald das Brot aufgeht, geht der Schnitt bzw. dann Riss erst mal in die Breite, erst dann klappt sich das Ohr hoch und wird "braun", also in dem Fall dunkel.
+>   Überdenk das Ganze mit Fable nochmal, mach einen Plan, wie man das noch realistischer darstellen kann, aber im gleichen Punkte-Stil wie jetzt. Dann auch direkt umsetzen.
+>
+> STARTER
+> - Die Starterseite soll den Namen nicht erklären.
+> - Oben p3.
+> - Am Handy: p3 kann ganz klein noch irgendwo sein, als kleine Plakette. Ist nicht so relevant, dass man sie unbedingt gut lesen muss.
+> - p4 bitte unten noch irgendwo einbauen, das ist cool.
+>
+> MEHL-SEITE
+> - Luna e Terra "Weizenmehl" soll komplett raus.
+> - Fehler mit "Weizenvollkorn" über der Punktlinie am Handy: ja, beheben.
+> - Tüten in 01: okay, aber irgendwie ein bisschen zu spielerisch, so klein vor dem Text. Wie wäre es, wenn wir die Mehltüten aus 03 nehmen, ein bisschen verkleinern und dann etwas größer als die jetzigen dort zeigen? Nicht in der gleichen Größe wie der Text, sondern wirklich als kleine Grafik.
+> - Korn-Grafik oben: coole Idee, finde ich stark. Allerdings brauchen wir eine andere Art und Weise zu beschreiben, was jeweils in die Mehle kommt. Die 1050-Klammer und die Mehlnamen in der Zeichnung stellen wir eh anders dar, und das Tüten-Symbol wird eh ein anderes. Die Aleuronschicht müssen wir nicht so genau darstellen; falls doch, dann lieber mit der Bäcker-Brille.
+> - Die Handnotiz "zuerst das mehl selbst: wo ich es kaufe" kommt neben die 01-Überschrift. Gleiches gilt für die anderen Handnotizen über den Überschriften 02 und 03.
+> - "aus diesen mehlen mische ich meine brote": benutz das Wort "backe" statt "mische".
+> - Die 01 02 03 Kapitel-Hinweise oben anders darstellen, vielleicht auch etwas größer.
+> - Die Verlinkung zu Rezepte und Starter unten kommt doch raus.
+> - Gib mir für die Mehl-Seite zu diesen Kritikpunkten nochmal eine oder mehrere überarbeitete Varianten.
+>
+> BR-05
+> - Die Bildunterschrift "1,5–2 cm unter dem rand" umformulieren.
+>
+> p3: Beim Datum immer das heutige Datum nehmen, es soll sich jeden Tag aktualisieren.
+> BR-05: Formulier du die Bildunterschrift um, als Entwurf.
+> Die nächsten 2 Stunden dürfen wieder bis zu 7 Agenten gleichzeitig laufen. Danach gilt wieder die normale Regel mit 2 bis 3.
+
+- Agent cap: up to 7 until 00:40 on 2026-12-22, then 2–3 again.
+- N1: all tasks committed (89658e8, 3ae20f4, 2eb80a4, 1513192, 558bc92, 3448054, 438aea5, b26717a, 96dd650); full gates running.
+- [ ] L2 Laib, second version (Fable): plan docs/laib-plan.md from his loaf photos, then build. Shots .shots/laib-2/.
+- [ ] ST2 Starter (Fable): p3 type plate at the top (date = today, client-side, daily), tiny plaque on phones; p4 culture plate lower on the page. Shots .shots/starter-2/.
+- [ ] M4 Mehl-Seite direct orders (Opus): Luna e Terra Weizenmehl out, phone overflow, hand notes beside the headings, "backe", way back out. Shots .shots/mehl-4/.
+- [ ] MV Mehl-Seite variants (Fable, mockups only): bags from 03 in 01, a new way to show what goes into each flour at the grain, chapter markers. Doc docs/mehl-varianten.md, shots .shots/mehl-varianten/.
+- [ ] K1 (Opus): OG image with the new loaf; BR-05 caption rewritten as a draft.
+- [ ] After all: one integration pass with the full suite and baseline renewal.

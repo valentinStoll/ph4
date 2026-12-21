@@ -21,6 +21,11 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| L2 Laib (Fable) | realistic burst, second version | OvenSpringLoaf, scripts/loaf-oven-spring.mjs, loaf assets, tests/loaf.spec.ts, docs/laib-plan.md |
+| ST2 Starter (Fable) | p3 type plate, p4 culture plate | src/pages/starter.astro, src/components/starter/*, new tests |
+| M4 Mehl (Opus) | direct orders on the flour page | mehl.astro, flour-page/*, FlourTable, FlourOverview, menu-card.css, flour data, site.ts flour strings, mehl-seite.spec |
+| MV Mehl-Varianten (Fable) | mockups only | docs/mehl-varianten.md |
+| K1 (Opus) | OG image loaf, BR-05 caption | src/pages/og/*, StepDrawings (BR-05 caption) |
 | N1 Nacharbeiten (Opus) | oven pattern, jar legend, flour note, phone tag, BR-02 tag collision, remove StarterRiseCurve, DrawingPatterns ink | ScheduleBar, StarterJar, mehl page note, ObjectTag + objectTagPlacements, starter head, DrawingPatterns, SPEC, baselines |
 
 ## Anfragen
