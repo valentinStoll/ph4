@@ -26,6 +26,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | M4 Mehl (Opus) | direct orders on the flour page | mehl.astro, flour-page/*, FlourTable, FlourOverview, menu-card.css, flour data, site.ts flour strings, mehl-seite.spec |
 | MV Mehl-Varianten (Fable) | mockups only | docs/mehl-varianten.md |
 | K1 (Opus) | OG image loaf, BR-05 caption | src/pages/og/*, StepDrawings (BR-05 caption) |
+| E33 Echtheit (Fable) | test page /aesthetik/echtheit/, aesthetics build only | src/aesthetik/echtheit/*, gallery link, tests/aesthetik-echtheit.spec.ts |
 | N1 Nacharbeiten (Opus) | oven pattern, jar legend, flour note, phone tag, BR-02 tag collision, remove StarterRiseCurve, DrawingPatterns ink | ScheduleBar, StarterJar, mehl page note, ObjectTag + objectTagPlacements, starter head, DrawingPatterns, SPEC, baselines |
 
 ## Anfragen

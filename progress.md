@@ -66,7 +66,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
   - Fable is not available until 2026-12-23 20:00. Plan: 31 (Opus, analysis = Opus per CLAUDE.md) writes the analysis part of task 2 now (diagnosis with crops of today's site, ranked proposals, reference photos list). The drawn before/after examples of task 2 and the new directions of task 1 are design work: Fable afterwards, unless Valentin allows Opus.
   - [x] 31 Echtheit-Analyse (Opus): docs/aesthetik/31-echtheit.md, 1cad1cb; 4 sketches "Skizze, Opus" in .shots/aesthetik/31/; brief for 5+1 before/after sheets for Fable inside the doc.
   - [x] 32 Weitere Gesamtrichtungen (Opus, Valentin 2026-12-21: "die gesamtrichtungen sollen mit opus entstehen"): docs/aesthetik/32-gesamtrichtungen.md, fbd0816; 36 sketches in .shots/aesthetik/32/ (a1 Fachblatt, a2 Fahrplan, a3 Kopierheft; b1 Raster, b2 Magazin, b3 Tafel). Recommends b1 as frame plus a2 schedule line and a1 tables.
-  - [ ] 33 Echtheit umsetzen auf /test/echtheit (NOT STARTED; start only on Valentin's explicit Go, when Fable works again or he resets the limit). Valentin (verbatim, 2026-12-21):
+  - [ ] 33 Echtheit umsetzen (STARTED 2026-12-21 ~22:50 as E33, Fable, on /aesthetik/echtheit/ in the aesthetics build; Valentin: "Go für die Echtheits-Testseite, mit Fable."; uses his own font Leonie Handschrift; shots .shots/echtheit/). Original note: start only on Valentin's explicit Go, when Fable works again or he resets the limit). Valentin (verbatim, 2026-12-21):
     > WICHTIG: Noch nicht starten. Nur in progress.md vormerken. Gestartet wird erst, wenn ich ausdrücklich Go sage (wenn Fable wieder geht).
     >
     > Die Echtheits-Analyse (docs/aesthetik/31-echtheit.md) finde ich top. Setz alle Vorschläge daraus um, auf einer eigenen Testseite (z. B. /test/echtheit), als Vorher/Nachher, nichts auf der echten Seite ändern. Ich entscheide danach, was auf die echte Seite kommt. Dazu gehören auch die fünf (bzw. sechs) Vorher/Nachher-Blätter aus dem Fable-Auftrag im Dokument.
@@ -1540,3 +1540,4 @@ Valentin (verbatim, 2026-12-21):
 - [ ] MV Mehl-Seite variants (Fable, mockups only): bags from 03 in 01, a new way to show what goes into each flour at the grain, chapter markers. Doc docs/mehl-varianten.md, shots .shots/mehl-varianten/.
 - [ ] K1 (Opus): OG image with the new loaf; BR-05 caption rewritten as a draft.
 - [ ] After all: one integration pass with the full suite and baseline renewal.
+- [ ] E33 Echtheits-Testseite (Fable) running: /aesthetik/echtheit/, before/after pairs E1… plus the 5 (+1) sheets from 31.
