@@ -26,12 +26,25 @@
       animation: ae-tag-settle-card 7.8s var(--ease-sweep) 1 both;
     }
 
-    html[data-stil-2307='b']:root .object-tag--hanging > .object-tag__pendulum {
+    /* Once released, the tag rests (class from the script below): the end of
+     * a push must not start the release again. */
+    html[data-stil-2307='b']:root .object-tag--hanging:not(.ae-tag-rested) > .object-tag__pendulum {
       animation: ae-tag-release-string 5.25s var(--ease-sweep) -0.14s 1 both;
     }
 
-    html[data-stil-2307='b']:root .object-tag--hanging .object-tag__pendulum > .object-tag__card {
+    html[data-stil-2307='b']:root
+      .object-tag--hanging:not(.ae-tag-rested)
+      .object-tag__pendulum
+      > .object-tag__card {
       animation: ae-tag-release-card 5.25s var(--ease-sweep) 1 both;
+    }
+
+    html[data-stil-2307='b']:root .object-tag--hanging.ae-tag-rested > .object-tag__pendulum,
+    html[data-stil-2307='b']:root
+      .object-tag--hanging.ae-tag-rested
+      .object-tag__pendulum
+      > .object-tag__card {
+      animation: none;
     }
 
     html[data-stil-2307='b']:root
@@ -197,10 +210,12 @@
     const swinging = () =>
       card.getAnimations().some((animation) => animation.playState === 'running');
     const push = () => {
-      if (root.dataset.stil2307 !== 'b' || reducedMotion.matches || swinging()) return;
+      if (root.getAttribute('data-stil-2307') !== 'b' || reducedMotion.matches || swinging())
+        return;
       tag.classList.add('ae-tag-pushed');
     };
     const rest = (event: AnimationEvent) => {
+      if (event.animationName === 'ae-tag-release-card') tag.classList.add('ae-tag-rested');
       if (event.animationName === 'ae-tag-push-card') tag.classList.remove('ae-tag-pushed');
     };
     card.addEventListener('pointerenter', push);
@@ -210,7 +225,7 @@
       card.removeEventListener('pointerenter', push);
       card.removeEventListener('pointerdown', push);
       card.removeEventListener('animationend', rest);
-      tag.classList.remove('ae-tag-pushed');
+      tag.classList.remove('ae-tag-pushed', 'ae-tag-rested');
     };
   }
 

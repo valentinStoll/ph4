@@ -190,7 +190,7 @@ export const STYLES_A: StyleProposal[] = [
       {
         id: 'a',
         label: 'Klingt ab: drei Halbschwingungen mit fallender Weite, 7,8 s, dann Ruhe',
-        built: false,
+        built: true,
       },
       {
         id: 'b',
