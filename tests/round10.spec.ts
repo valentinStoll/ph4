@@ -155,9 +155,10 @@ test.describe('64. dotted bread names on the home page', () => {
     await open(page, 'mehl/');
     const overview = page.locator('#speisekarte');
     // The photo symbol of block 60 is gone (round 12, block 72: only the touch
-    // eye and its overlay carry svgs).
+    // eye and its overlay carry svgs; the hand-note arrow in the chapter head
+    // is a drawing of its own).
     await expect(
-      overview.locator('svg:not([data-crumb-eye] svg, [data-crumb-overlay] svg)'),
+      overview.locator('svg:not([data-crumb-eye] svg, [data-crumb-overlay] svg, .margin-note svg)'),
     ).toHaveCount(0);
     const links = overview.locator('a[data-overview-bread]');
     const first = links.first();
