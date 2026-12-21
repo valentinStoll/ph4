@@ -92,7 +92,7 @@ export const STYLES_A: StyleProposal[] = [
         id: 'c',
         label:
           'Glas gezeichnet: 2-px-Linie, Skala, Schriftfeld mit der Stufe, „×2“ als blaue Linie',
-        built: false,
+        built: true,
       },
     ],
   },

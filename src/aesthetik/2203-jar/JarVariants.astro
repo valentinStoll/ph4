@@ -394,24 +394,22 @@ const tickRows = Array.from(
     left: 100%;
   }
 
-  /* The scale: 1 px ticks at the right wall, on the rows of the characters. */
+  /* The scale: 1 px ticks outside the right wall, on the rows of the characters. */
   html[data-stil-2203='c'] .ae-jar__tick {
     position: absolute;
-    right: 0;
+    left: 100%;
     top: calc((var(--ae-row) - var(--ae-top) + 0.5) * 1.1em);
-    width: 0.9em;
+    width: 0.8em;
     border-top: 1px solid currentColor;
   }
 
   html[data-stil-2203='c'] .ae-jar__tick--start {
-    right: -1.6em;
-    width: 3.2em;
+    width: 2em;
   }
 
   /* "×2" is the one blue line. */
   html[data-stil-2203='c'] .ae-jar__tick--double {
-    right: -1.6em;
-    width: 3.2em;
+    width: 2em;
     margin-top: -0.5px;
     border-top: 2px solid var(--accent);
   }
