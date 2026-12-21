@@ -14,8 +14,11 @@
  * Valentin, 2026-12-21: "Oben p3."), from 1024px on, its top on the top of
  * the tag's card; narrower windows show it as a small plaque, phones under
  * the subtitle at the right ("kann ganz klein noch irgendwo sein, als kleine
- * Plakette"). It does not explain the name pH4 (Valentin: "Die Starterseite
- * soll den Namen nicht erklären."). The content has no feeding steps, amounts
+ * Plakette"). In the aside, under the photo of the starter from above, is the
+ * same starter one step closer: the culture under the microscope
+ * (starter/CultureField.astro; "p4 bitte unten noch irgendwo einbauen").
+ * Neither explains the name pH4 (Valentin: "Die Starterseite soll den Namen
+ * nicht erklären."). The content has no feeding steps, amounts
  * or FAQ yet, so the plan is a TODO(valentin) placeholder and no FAQ renders.
  *
  * Work-step drawing 07 "Starter füttern" (Valentin, 2026-12-20: built in)
@@ -39,6 +42,7 @@ import MarginNote from '../components/MarginNote.astro';
 import DrawingPatterns from '../components/DrawingPatterns.astro';
 import StepCarousel from '../components/StepCarousel.astro';
 import TypePlate from '../components/starter/TypePlate.astro';
+import CultureField from '../components/starter/CultureField.astro';
 import { STARTER_FEEDING_PICTURE } from '../lib/stepDrawings';
 import { resolvePhoto } from '../lib/photos';
 import { stripDraftMarker } from '../lib/draftText';
@@ -88,7 +92,7 @@ const cardFields = [
     <StarterJar stages={starter.jarStages} stageNotes class="starter-page__jar" />
 
     <div class="starter-body">
-      <aside class="starter-aside" aria-label="Fütterung, Foto und Schriftfeld">
+      <aside class="starter-aside" aria-label="Fütterung, Foto, Schriftfeld und Kultur">
         <PartsList
           feed={{
             title: 'Fütterung',
@@ -120,6 +124,7 @@ const cardFields = [
             </TitleBlock>
           </ObjectTag>
         </div>
+        <CultureField class="starter-aside__culture" />
       </aside>
 
       <section class="starter-work" aria-labelledby="fuettern">
@@ -280,6 +285,11 @@ const cardFields = [
     z-index: 1;
     display: flex;
     padding-left: 12px;
+  }
+
+  /* The culture under the photo: a little apart, it is a drawing of its own. */
+  .starter-aside :global(.starter-aside__culture) {
+    margin-top: 12px;
   }
 
   /* Wide screens and phones: the tag hangs at the heading (PageHero). */

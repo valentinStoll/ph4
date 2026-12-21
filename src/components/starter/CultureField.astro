@@ -1,0 +1,169 @@
+---
+/**
+ * The culture of the starter under the microscope (Valentin, 2026-12-21:
+ * "p4 bitte unten noch irgendwo einbauen, das ist cool."; proposal 4
+ * "Kultur" of docs/starter-grafik-vorschlaege.md). It shows what the
+ * subtitle of the page says: wild yeasts and lactic acid bacteria live in
+ * the starter. It does not explain the name pH4.
+ *
+ * A drawing of the family "Zeichnung" (src/styles/drawing.css, SPEC §12):
+ * the round field is a 2px edge on paper, a yeast cell a 1px oval with its
+ * vacuole (one with a bud), a bacterium a solid ink rod. Words in mono 10px
+ * lower case, each on a leader line; the one blue is the measure, a bar of
+ * 10 µm. Sizes, the count of 100 rods per yeast cell and their sources:
+ * cultureField.ts. Every cell is placed on its own, seeded.
+ *
+ * A fixed size, never fluid; static SVG, no script, no motion.
+ *
+ * TODO(valentin): drafts are the two words with their lines ("hefe / lässt
+ * das brot aufgehen", "milchsäurebakterien / machen es sauer", after the
+ * subtitle of the page) and the text for screen readers.
+ */
+import '../../styles/drawing.css';
+import DraftTag from '../DraftTag.astro';
+import {
+  cultureField,
+  PX_PER_MICROMETRE,
+  RODS_PER_YEAST,
+  SCALE_BAR_MICROMETRES,
+} from './cultureField';
+
+interface Props {
+  class?: string;
+}
+
+const { class: extraClass } = Astro.props;
+
+// TODO(valentin): drafts, the words in the drawing.
+const DRAFT_LABELS = {
+  yeast: ['hefe', 'lässt das brot aufgehen'],
+  bacteria: ['milchsäurebakterien', 'machen es sauer'],
+} as const;
+// TODO(valentin): draft, read by screen readers only.
+const DRAFT_DESCRIPTION =
+  'Der Starter unter dem Mikroskop, als Schema: wenige große, ovale Hefezellen zwischen vielen kleinen Stäbchen, den Milchsäurebakterien. ' +
+  'Hefe lässt das Brot aufgehen, Milchsäurebakterien machen es sauer. Maßstab: 10 µm.';
+
+const culture = cultureField();
+const { field } = culture;
+const CLIP_ID = 'culture-field-view';
+const rodPath = culture.rods.map((rod) => `M${rod.x1} ${rod.y1}L${rod.x2} ${rod.y2}`).join('');
+---
+
+<figure
+  class:list={['culture-field', extraClass]}
+  role="img"
+  aria-label={DRAFT_DESCRIPTION}
+  data-culture-field
+  data-yeast-count={culture.yeasts.length}
+  data-rod-count={culture.rods.length}
+  data-rods-per-yeast={RODS_PER_YEAST}
+  data-px-per-micrometre={PX_PER_MICROMETRE}
+>
+  <svg
+    class="drawing"
+    width={culture.width}
+    height={culture.height}
+    viewBox={`0 0 ${culture.width} ${culture.height}`}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <clipPath id={CLIP_ID}>
+        <circle cx={field.cx} cy={field.cy} r={field.r}></circle>
+      </clipPath>
+    </defs>
+
+    <circle
+      class="drawing__paper culture-field__ground"
+      cx={field.cx}
+      cy={field.cy}
+      r={field.r}
+    ></circle>
+    {/* The leaders start inside their cell; the cells are drawn over them. */}
+    <path class="drawing__thin" d={culture.labels.bacteria.leader}></path>
+    <path class="drawing__thin" d={culture.labels.yeast.leader}></path>
+    <g clip-path={`url(#${CLIP_ID})`}>
+      <path
+        class="culture-field__rods"
+        d={rodPath}
+        stroke-width={culture.rodWidth}
+        data-culture-rods
+      ></path>
+      {culture.yeasts.map((cell) => (
+        <g transform={`translate(${cell.x} ${cell.y}) rotate(${cell.rotation})`} data-culture-yeast>
+          {cell.bud && (
+            <ellipse
+              class="drawing__thin drawing__paper"
+              cx={cell.bud.x}
+              cy={cell.bud.y}
+              rx={cell.bud.rx}
+              ry={cell.bud.ry}
+            />
+          )}
+          <ellipse class="drawing__thin drawing__paper" rx={cell.rx} ry={cell.ry} />
+          <circle
+            class="drawing__thin"
+            cx={cell.vacuole.x}
+            cy={cell.vacuole.y}
+            r={cell.vacuole.r}
+          />
+        </g>
+      ))}
+    </g>
+    <circle
+      class="drawing__edge"
+      cx={field.cx}
+      cy={field.cy}
+      r={field.r}
+      data-culture-edge
+    ></circle>
+
+    {(['bacteria', 'yeast'] as const).map((kind) =>
+      DRAFT_LABELS[kind].map((line, index) => (
+        <text
+          class="drawing__label"
+          x={culture.labels[kind].at[0]}
+          y={culture.labels[kind].at[1] + index * culture.lineHeight}
+          data-culture-label={kind}
+        >
+          {line}
+        </text>
+      )),
+    )}
+
+    <path class="drawing__measure" d={culture.scaleBar.line} data-culture-scale></path>
+    <text class="drawing__label" x={culture.scaleBar.at[0]} y={culture.scaleBar.at[1]}>
+      {SCALE_BAR_MICROMETRES} µm
+    </text>
+  </svg>
+  <DraftTag class="culture-field__draft" />
+</figure>
+
+<style>
+  .culture-field {
+    position: relative;
+    flex: none;
+    align-self: flex-start;
+    margin: 0;
+  }
+
+  /* A bacterium: a solid ink rod with round ends, as wide as it is in µm. */
+  .culture-field__rods {
+    stroke: var(--ink);
+    stroke-linecap: round;
+  }
+
+  /* "µm" keeps its case. */
+  .culture-field :global(.drawing__label) {
+    text-transform: none;
+  }
+
+  /* The mark stands at the end of the measure's row, bottom right. */
+  .culture-field :global(.culture-field__draft) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+  }
+</style>
