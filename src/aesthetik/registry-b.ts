@@ -106,7 +106,7 @@ export const STYLES_B: StyleProposal[] = [
       {
         id: 'b',
         label: 'dicht: Martian Mono variabel, Breite 87,5, Gewicht 500, Zeilen von 12 px auf 11 px',
-        built: false,
+        built: true,
       },
     ],
   },
