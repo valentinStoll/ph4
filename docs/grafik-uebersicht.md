@@ -103,12 +103,12 @@ Neu aus dem Nachtrag:
 
 ## Mehl-Seite
 
-Nachtrag 2026-12-21 (Mehl-Zeichnungen). Beide Zeichnungen gehören zur Familie „Zeichnung“ (`docs/SPEC.md` §12).
+Nachtrag 2026-12-21 (Mehl-Zeichnungen, seit M5 Variante 3 „Sieb“). Beide Zeichnungen gehören zur Familie „Zeichnung“ (`docs/SPEC.md` §12).
 
 | Ort | Bilder | Fehlt | Passt nicht zum Stil |
 | --- | --- | --- | --- |
-| Kopf rechts (ab 1024 px) | Querschnitt durchs Weizenkorn (1), daneben die Wand als Einzelheit | – | Im Stil: freier Maßstab, die Wand im größeren Maßstab; geschnittene Schale 2 px, sonst 1 px. |
-| Kapitel 01, an jedem Mehl | Tüten-Symbol (1), 14 × 19 px | – | Benannte Ausnahme: Statt der Schraffur im Stempel steht Tusche (leeres Korn = helles Mehl, untere Hälfte = Type 1050, ganz = Vollkorn). |
+| Kopf rechts (ab 1024 px) | Vom Korn in die Tüte, Variante 3 „Sieb“ (1): Korn im Schnitt, gemahlen, fein/grob/ungesiebt, drei Weizentüten im Regal. Breit 553 px ab 1340 px, schmal 276 px von 1024 bis 1339 px. Am Handy keine. | – | Im Stil: freier Maßstab; geschnittene Schale und Siebe 2 px, sonst 1 px, Mehl als Punkte, Schalenstücke als kurze Bögen. |
+| Kapitel 01, an jedem Mehl | Die Tüte aus 03, klein neu gezeichnet (1), 56 px, auf kurzer Regallinie, ohne Namensfeld | – | Benannte Ausnahme: Statt der Schraffur im Stempel steht Tusche (leeres Korn = helles Mehl, untere Hälfte = Type 1050, ganz = Vollkorn). |
 
 Mehlnamen in der Zeichnung behalten die Schreibweise, die sie auf der Tüte haben.
 
