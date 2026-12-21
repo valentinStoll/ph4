@@ -75,7 +75,7 @@ test('margin note has an arrow and is rotated', async ({ page }) => {
     return (Math.atan2(b, a) * 180) / Math.PI;
   });
   expect(angle).toBeCloseTo(-3, 1);
-  await expect(note.locator('.margin-note__text')).toHaveCSS('font-family', /Rock Salt/);
+  await expect(note.locator('.margin-note__text')).toHaveCSS('font-family', /Leonie Handschrift/);
 });
 
 test('dimension lines: home label and cm from content, no height', async ({ page }) => {

@@ -169,7 +169,7 @@ test.describe('51. plan notes', () => {
             .map((line) => line.trim().toLowerCase())
             .filter(Boolean),
         ).toEqual(lines);
-        await expect(visibleNote).toHaveCSS('font-family', /Rock Salt/);
+        await expect(visibleNote).toHaveCSS('font-family', /Leonie Handschrift/);
         // Nothing else of the page under the note's box.
         // Two frames: under reduced motion every change still runs a 0.01ms
         // transition (base.css), so measure the settled layout.
@@ -290,7 +290,7 @@ test.describe('54. Mehle section', () => {
     const note = section.locator('.flour-sheet__video-note:visible');
     await expect(note).toHaveCount(1);
     await expect(note).toHaveText('hier wird das mehl noch ganz traditionell gemahlen');
-    await expect(note.locator('.margin-note__text')).toHaveCSS('font-family', /Rock Salt/);
+    await expect(note.locator('.margin-note__text')).toHaveCSS('font-family', /Leonie Handschrift/);
     const { tip, video, text, rows } = await note.evaluate((element) => {
       const svg = element.querySelector('svg')!;
       const shaft = element.querySelector<SVGPathElement>('[data-arrow-shaft]')!;

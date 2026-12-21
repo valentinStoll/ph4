@@ -858,7 +858,7 @@ test.describe('M-13 mono minimum', () => {
 
 test.describe('M-14 PDF tip weight', () => {
   for (const sheet of ['br-01-weizenbrot', 'br-04-saatenbrot-nacht-1-5x']) {
-    test(`/pdf/${sheet}/: the Rock Salt tip is set in its real weight`, async ({ page }) => {
+    test(`/pdf/${sheet}/: the handwritten tip is set in its real weight`, async ({ page }) => {
       await page.goto(`${basePath()}pdf/${sheet}/`);
       await page.evaluate(() => document.fonts.ready);
       const tip = await page.locator('.tip').evaluate((element) => {
@@ -870,7 +870,12 @@ test.describe('M-14 PDF tip weight', () => {
           lines: Math.round(element.getBoundingClientRect().height / parseFloat(style.lineHeight)),
         };
       });
-      expect(tip).toEqual({ family: 'Rock Salt', weight: '400', size: '12px', lines: 1 });
+      expect(tip).toEqual({
+        family: 'Leonie Handschrift',
+        weight: '400',
+        size: '19.2px',
+        lines: 1,
+      });
     });
   }
 });

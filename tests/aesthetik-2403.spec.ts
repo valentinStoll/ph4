@@ -157,12 +157,12 @@ async function settle(page: Page): Promise<void> {
   await page.evaluate(() => document.fonts.ready);
 }
 
-aesthetikTest('without ?stil= the notes are written in Rock Salt', async ({ page }) => {
+aesthetikTest('without ?stil= the notes are written in the own hand', async ({ page }) => {
   await page.goto(RECIPE);
   const family = await page.evaluate(
     () => getComputedStyle(document.querySelector('.margin-note__text')!).fontFamily,
   );
-  expect(family).toContain('Rock Salt');
+  expect(family).toContain('Leonie Handschrift');
 });
 
 for (const version of builtVersions(2403)) {

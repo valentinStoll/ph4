@@ -416,7 +416,7 @@ test.describe('47. photos per variant', () => {
       await placeholder
         .locator('.photo-placeholder__label')
         .evaluate((el) => getComputedStyle(el).fontFamily),
-    ).toContain('Rock Salt');
+    ).toContain('Leonie Handschrift');
     // The crumb placeholder takes the ratio of the recipe's crumb photos
     // (square here), so nothing jumps on a variant switch (Valentin, 2026-12-20).
     if (!testInfo.project.name.startsWith('mobile')) {
