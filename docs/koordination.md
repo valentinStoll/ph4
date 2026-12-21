@@ -22,7 +22,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | Agent | Task | Files |
 |---|---|---|
 | 20 Basis (Opus) | switch infrastructure (?stil=, ?thema=, panel, build:aesthetik, /aesthetik gallery skeleton, normal build untouched) and the pixel baseline | astro.config.mjs, package.json (script only), src/lib/aesthetik*.ts, src/aesthetik/ (new), scripts/aesthetik-*, src/pages/aesthetik* or injected route, tests/aesthetik-infra.spec.ts, docs/aesthetik/20-basis.md, .gitignore, .prettierignore |
-| 25 Kurator (Fable) | selection from 22/23/24, split into areas A and B | docs/aesthetik/25-auswahl.md |
 
 ## Anfragen
 
@@ -32,6 +31,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| 25 Kurator | selection, areas A and B | 73696b8 |
 | 23 Bewegung | 12 proposals | ad1f789 |
 | 24 Farbe und Typo | 3 themes, 9 type proposals | d46911d |
 | 22 Bildsprache | 12 proposals | 4c2d9ba |

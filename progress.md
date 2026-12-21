@@ -23,7 +23,7 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
   - [x] 22 Bildsprache (Fable): 12 proposals 22-1 … 22-12, 4c2d9ba
   - [x] 23 Bewegung (Fable): 12 proposals 23-1 … 23-12, ad1f789. Strongest block per 23: 23-1b, 23-2b, 23-11a (the cut as the one gesture).
   - [x] 24 Farbe und Typografie (Fable): 3 themes (Rohbau, Rauch, Gusseisen) and 9 type proposals, d46911d. Note: today's contrast on dark concrete spots is below AA for small grey/blue text; focus corners on black 2.1:1.
-  - [ ] 25 Kurator (Fable): 25-auswahl.md, two areas
+  - [x] 25 Kurator (Fable): 25-auswahl.md, 73696b8. All 33 proposals, 66 of 101 versions plus 3 themes; area A "Dinge" (26, 28 versions), area B "Wand, Takt, Schrift" (27, 38 versions plus themes). 22 open questions for Valentin at the end of the doc.
   - [ ] 26 and 27 Umsetzer (Fable): variants, one commit per proposal and version
   - [ ] 28 Prüfer (Opus): pixel identity without switches, tests, videos at 1512 and 390, at most 2 fixes
   - [ ] Gallery /aesthetik and docs/aesthetik/ergebnis.md, then stop; Valentin chooses.
