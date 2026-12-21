@@ -45,7 +45,8 @@ Status per task from docs/PLAN.md. `[x]` done (verifier PASS), `[~]` in progress
       > - die 6 offenen Fassungen (2407a, 2406a, 2406b, 2408a, 2409a, 2409b) mit Opus bauen, dabei die halbe Arbeit an 2407a weiterführen;
       > - danach Prüfer 28 mit Opus auf allen 66 Fassungen, inklusive Ein-Zeilen-Fix im Test, Videos und Galerie, und ergebnis.md.
       > Bei Abbruch sauber anhalten und Stand in progress.md festhalten.
-    - [ ] 27b Umsetzer B Rest (Opus): the 6 open versions
+    - [x] 27b Umsetzer B Rest (Opus): 2407a 5ed9a69, 2406a ecdf153, 2406b 5fb10c3, 2408a 12f292b, 2409a 9f94b21, 2409b 4092435. All 66 versions and 3 themes built. Normal build byte-identical, check/prettier clean.
+    - [ ] 28 Prüfer (Opus): running
     - Next after 27: 28 checker (Opus), gallery, ergebnis.md, then stop for Valentin's choice. Directions from 30 are built only after Valentin has seen the doc.
   - [ ] 28 Prüfer (Opus): pixel identity without switches, tests, videos at 1512 and 390, at most 2 fixes
   - [ ] Gallery /aesthetik and docs/aesthetik/ergebnis.md, then stop; Valentin chooses.

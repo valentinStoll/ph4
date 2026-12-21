@@ -21,7 +21,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| 27b Umsetzer B Rest (Opus) | the last 6 versions of area B (2407a from 27's uncommitted work, 2406a, 2406b, 2408a, 2409a, 2409b) | as area B in 25-auswahl.md |
+| 28 Prüfer (Opus) | check every variant, at most 2 fixes, videos 1512/390, gallery, docs/aesthetik/ergebnis.md, fix in tests/aesthetik-2311.spec.ts | any variant file for its fixes, tests/aesthetik-2311.spec.ts, src/aesthetik/gallery/, docs/aesthetik/ergebnis.md, docs/aesthetik/28-pruefung.md, .shots/aesthetik/28-check/ |
 
 ## Anfragen
 
@@ -31,6 +31,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| 27b Umsetzer B Rest | last 6 versions of area B | 5ed9a69 … 4092435 |
 | 27 Umsetzer B | themes 1–3 and 32 of 38 versions, paused, rest in 27b | 9de41b5 … b1e3583 |
 | 26 Umsetzer A | all 28 versions of area A | e4103a7 … f326761 |
 | 29 Gestrichen | list of the 35 dropped versions | 8a0b77d |
