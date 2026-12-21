@@ -107,7 +107,7 @@ export const STYLES_B: StyleProposal[] = [
         id: 'b',
         label:
           'Schublade: der schwarze Balken fährt als Front mit, die Liste des Menüs fährt gerade heraus, die Zeilen setzen nacheinander auf',
-        built: false,
+        built: true,
       },
     ],
   },
