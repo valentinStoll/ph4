@@ -1,0 +1,44 @@
+---
+/**
+ * The hand of the work-step drawings 01, 02 and 08 as a hand draws it
+ * (authenticity E6a, docs/aesthetik/31-echtheit.md proposal 6; Valentin
+ * 2026-12-22): the outline trembles a little (shared-hand.ts SKETCHED_HAND),
+ * a second, thin pull lies on it only in places, where the pencil pressed
+ * harder, and a dot of ink sits where the pen set down for each finger gap.
+ * Static, no motion. Place it inside the <g> that turns and moves the hand.
+ */
+import { SKETCHED_HAND } from './shared-hand';
+
+interface Props {
+  /** The finger gaps and their ink dots; the far hand of 02 shows only its outline. */
+  detail?: boolean;
+}
+
+const { detail = true } = Astro.props;
+---
+
+<path class="drawing__paper drawing__thin" stroke-linejoin="round" d={SKETCHED_HAND.outline} />
+{detail && <path class="drawing__thin" stroke-linecap="round" d={SKETCHED_HAND.gaps} />}
+<path
+  class="drawing__thin hand-strokes__press"
+  transform="translate(0.45 0.3)"
+  d={SKETCHED_HAND.press}
+/>
+{detail &&
+  SKETCHED_HAND.inkDots.map(([x, y]) => (
+    <circle class="hand-strokes__ink" cx={x} cy={y} r="0.75" />
+  ))}
+
+<style>
+  /* The second pull: only in places, where the pencil pressed. */
+  .hand-strokes__press {
+    fill: none;
+    stroke-dasharray: 13 21 7 34 19 11 5 27;
+    stroke-linecap: round;
+  }
+
+  .hand-strokes__ink {
+    fill: var(--ink);
+    stroke: none;
+  }
+</style>

@@ -35,7 +35,8 @@ import {
   BOWL_WALL,
 } from './shared-bowl';
 import { arrowHead } from './shared-arrow';
-import { HAND, HAND_DETAIL } from './shared-hand';
+import HandStrokes from './HandStrokes.astro';
+import { sketch } from '../../lib/handDrawn';
 
 /** The frame in the coordinates of the bowl (which stands BOWL_DROP lower). */
 const FRAME_RECT = `M${FRAME.left} ${-BOWL_DROP}H${FRAME.left + FRAME.width}V${FRAME.height - BOWL_DROP}H${FRAME.left}Z`;
@@ -185,13 +186,19 @@ const clipId = (part: string, frameNumber: number) => `sg02-${part}-${frameNumbe
                 <g
                   transform={`translate(${frame.hands.x + FAR_HAND_OFFSET.x} ${frame.hands.y + FAR_HAND_OFFSET.y}) rotate(${ARM_TURN})`}
                 >
-                  <path class="drawing__paper drawing__thin" stroke-linejoin="round" d={HAND} />
+                  <HandStrokes detail={false} />
                 </g>
               </g>
             )}
             <g clip-path={`url(#${clipId('inside', frame.number)})`}>
-              <path class="drawing__dots drawing__thin" stroke-linejoin="round" d={frame.dough} />
-              {frame.lap && <path class="drawing__thin" stroke-linecap="round" d={frame.lap} />}
+              <path
+                class="drawing__dots drawing__thin"
+                stroke-linejoin="round"
+                d={sketch(frame.dough)}
+              />
+              {frame.lap && (
+                <path class="drawing__thin" stroke-linecap="round" d={sketch(frame.lap)} />
+              )}
             </g>
             <path class="drawing__section" d={BOWL_WALL} />
             {frame.arrow && (
@@ -203,8 +210,7 @@ const clipId = (part: string, frameNumber: number) => `sg02-${part}-${frameNumbe
             {frame.hands && (
               <g clip-path={`url(#${clipId('frame', frame.number)})`}>
                 <g transform={`translate(${frame.hands.x} ${frame.hands.y}) rotate(${ARM_TURN})`}>
-                  <path class="drawing__paper drawing__thin" stroke-linejoin="round" d={HAND} />
-                  <path class="drawing__thin" d={HAND_DETAIL} />
+                  <HandStrokes />
                 </g>
               </g>
             )}

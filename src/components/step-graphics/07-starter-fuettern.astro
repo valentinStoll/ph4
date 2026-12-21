@@ -24,6 +24,7 @@ import './step-frame.css';
 import StepCaption from './StepCaption.astro';
 import { getStarter } from '../../lib/recipes';
 import { arrowHead } from './shared-arrow';
+import { sketch } from '../../lib/handDrawn';
 
 interface Props {
   /** The move of the hands in the strip of every frame ("Dehnen"); the step carousel gives it. */
@@ -113,7 +114,7 @@ const STIR_ARROW_HEAD = arrowHead(64.6, 28.2, -16);
       >
         <path class="drawing__thin" d={BASE_LINE}></path>
         <path class="drawing__dots" stroke="none" d={REST}></path>
-        <path class="drawing__thin" d={REST_SURFACE}></path>
+        <path class="drawing__thin" d={sketch(REST_SURFACE)}></path>
         <path class="drawing__edge" d={GLASS}></path>
       </svg>
       <StepCaption title={title}>{DRAFT_CAPTIONS[0]}</StepCaption>
@@ -169,7 +170,7 @@ const STIR_ARROW_HEAD = arrowHead(64.6, 28.2, -16);
       >
         <path class="drawing__thin" d={BASE_LINE}></path>
         <path class="drawing__dots" stroke="none" d={MIXED}></path>
-        <path class="drawing__thin" d={MIXED_SURFACE}></path>
+        <path class="drawing__thin" d={sketch(MIXED_SURFACE)}></path>
         {/* The spoon leans in the glass; what is sunk in the starter is dashed. */}
         <g transform="rotate(17.35 40 150)">
           <ellipse
@@ -204,7 +205,7 @@ const STIR_ARROW_HEAD = arrowHead(64.6, 28.2, -16);
       >
         <path class="drawing__thin" d={BASE_LINE}></path>
         <path class="drawing__dots" stroke="none" d={RISEN}></path>
-        <path class="drawing__thin" d={RISEN_SURFACE}></path>
+        <path class="drawing__thin" d={sketch(RISEN_SURFACE)}></path>
         {BUBBLES.map(([cx, cy, r]) => (
           <circle class="drawing__paper drawing__thin" cx={cx} cy={cy} r={r} />
         ))}

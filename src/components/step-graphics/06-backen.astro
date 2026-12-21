@@ -33,6 +33,7 @@ import StepCaption from './StepCaption.astro';
 import EquipmentFigure from '../EquipmentFigure.astro';
 import { LOAF_IN_POT, LOAF_RISEN_IN_POT, POT, POT_SCALE } from './shared-pot';
 import { CIABATTA_TRAY, FOCACCIA_TIN } from './shared-tray';
+import { sketch } from '../../lib/handDrawn';
 
 /** One state of the bake: what stands above and below its pot. */
 export interface BakePhase {
@@ -176,7 +177,7 @@ const LOAF_RISEN = LOAF_RISEN_IN_POT;
             >
               <path class="drawing__thin" d={FOCACCIA_TIN.baseLine} />
               <path class="drawing__dots" stroke="none" d={FOCACCIA_TIN.dough} />
-              <path class="drawing__thin" d={FOCACCIA_TIN.surface} data-bake="dough" />
+              <path class="drawing__thin" d={sketch(FOCACCIA_TIN.surface)} data-bake="dough" />
               <path class="drawing__edge" d={FOCACCIA_TIN.tin} data-bake="tin" />
             </svg>
           )}
@@ -194,7 +195,7 @@ const LOAF_RISEN = LOAF_RISEN_IN_POT;
               {phase.steam ? (
                 <>
                   <path class="drawing__dots" stroke="none" d={CIABATTA_TRAY.pieceIn} />
-                  <path class="drawing__thin" d={CIABATTA_TRAY.pieceIn} data-bake="dough" />
+                  <path class="drawing__thin" d={sketch(CIABATTA_TRAY.pieceIn)} data-bake="dough" />
                   <path class="drawing__thin" d={CIABATTA_TRAY.water} />
                   <path class="drawing__edge" d={CIABATTA_TRAY.dish} data-bake="dish" />
                   {CIABATTA_TRAY.steam.map((arrow) => (
@@ -207,7 +208,11 @@ const LOAF_RISEN = LOAF_RISEN_IN_POT;
               ) : (
                 <>
                   <path class="drawing__dots" stroke="none" d={CIABATTA_TRAY.pieceRisen} />
-                  <path class="drawing__thin" d={CIABATTA_TRAY.pieceRisen} data-bake="dough" />
+                  <path
+                    class="drawing__thin"
+                    d={sketch(CIABATTA_TRAY.pieceRisen)}
+                    data-bake="dough"
+                  />
                   <path class="drawing__hidden" d={CIABATTA_TRAY.pieceIn} data-bake="before" />
                 </>
               )}
@@ -227,13 +232,13 @@ const LOAF_RISEN = LOAF_RISEN_IN_POT;
               {phase.lid ? (
                 <>
                   <path class="drawing__dots" stroke="none" d={LOAF_IN.outline} />
-                  <path class="drawing__thin" d={LOAF_IN.outline} />
+                  <path class="drawing__thin" d={sketch(LOAF_IN.outline)} />
                   <path class="drawing__edge" d={LOAF_IN.cut} />
                 </>
               ) : (
                 <>
                   <path class="drawing__dots" stroke="none" d={LOAF_RISEN.outline} />
-                  <path class="drawing__thin" d={LOAF_RISEN.outline} />
+                  <path class="drawing__thin" d={sketch(LOAF_RISEN.outline)} />
                   <path class="drawing__thin" d={LOAF_RISEN.rim} />
                   <path class="drawing__hidden" d={LOAF_IN.outline} />
                 </>

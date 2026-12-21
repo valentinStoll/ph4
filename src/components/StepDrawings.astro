@@ -81,6 +81,7 @@ import {
   BOWL_INSIDE,
   BOWL_WALL,
 } from './step-graphics/shared-bowl';
+import { sketch } from '../lib/handDrawn';
 
 interface Props {
   /** The drawing shown (src/lib/stepDrawings.ts). The cut is a frame of drawing 05, not shown here. */
@@ -602,7 +603,7 @@ const divides = divideVersions.map((version) => ({
             <g transform={`translate(0 ${BOWL_DROP})`}>
               <g clip-path={`url(#${riseClipId})`}>
                 <path class="drawing__dots" stroke="none" d={rise.goal} />
-                <path class="drawing__thin" d={rise.goalSurface} data-rise="goal" />
+                <path class="drawing__thin" d={sketch(rise.goalSurface)} data-rise="goal" />
                 <path class="drawing__hidden" d={rise.start} data-rise="start" />
               </g>
               <path class="drawing__section" d={BOWL_WALL} data-rise="bowl" />
@@ -705,7 +706,7 @@ const divides = divideVersions.map((version) => ({
           >
             <path class="drawing__thin" d={TIN.baseLine} data-tin-rise="base-line" />
             <path class="drawing__dots" stroke="none" d={tinRising.dough} />
-            <path class="drawing__thin" d={tinRising.surface} data-tin-rise="goal" />
+            <path class="drawing__thin" d={sketch(tinRising.surface)} data-tin-rise="goal" />
             <path class="drawing__hidden" d={tinRising.start} data-tin-rise="start" />
             <path class="drawing__edge" d={TIN.outline} data-tin-rise="tin" />
             <path class="drawing__hidden" d={tinRising.lid} data-tin-rise="lid" />
@@ -741,7 +742,7 @@ const divides = divideVersions.map((version) => ({
             <path class="drawing__dots" stroke="none" fill-rule="evenodd" d={dimples.dough} />
             <path
               class="drawing__thin"
-              d={dimples.doughEdge + dimples.rims}
+              d={sketch(dimples.doughEdge + dimples.rims)}
               data-dimples-part="dough"
             />
             <path class="drawing__thin" d={dimples.walls} />
@@ -770,14 +771,14 @@ const divides = divideVersions.map((version) => ({
             >
               <path class="drawing__thin" d={section.baseLine} data-dimple="base-line" />
               <path class="drawing__dots" stroke="none" d={section[state].fill} />
-              <path class="drawing__thin" d={section[state].surface} data-dimple={state} />
+              <path class="drawing__thin" d={sketch(section[state].surface)} data-dimple={state} />
               <path class="drawing__thin" d={section.breaks} />
               <path class="drawing__edge" d={section.tin} data-dimple="tin" />
               {state === 'pressed' ? (
                 <>
                   <path
                     class="drawing__paper drawing__thin"
-                    d={section.finger}
+                    d={sketch(section.finger, { amount: 0.45, wave: 38 })}
                     data-dimple="finger"
                   />
                   <path class="drawing__thin" d={section.arrow.line} />
@@ -816,7 +817,7 @@ const divides = divideVersions.map((version) => ({
                 {divide.drawn.strips.map((strip) => (
                   <>
                     <path class="drawing__dots" stroke="none" d={strip} />
-                    <path class="drawing__thin" d={strip} data-divide="strip" />
+                    <path class="drawing__thin" d={sketch(strip)} data-divide="strip" />
                   </>
                 ))}
                 {divide.drawn.card && (

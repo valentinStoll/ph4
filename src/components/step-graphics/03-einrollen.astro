@@ -21,6 +21,7 @@ import './step-frame.css';
 import StepCaption from './StepCaption.astro';
 import { coveredBy, cutBy, isInside, pathOf, smooth, type Point } from './03-einrollen.geometry';
 import { arrowAlong } from './shared-arrow';
+import { sketch } from '../../lib/handDrawn';
 
 interface Props {
   /** The move of the hands in the strip of every frame ("Dehnen"); the step carousel gives it. */
@@ -304,7 +305,7 @@ const frameAttributes = {
       <svg {...frameAttributes}>
         <path class="drawing__dots" stroke="none" d={pathOf(flatDough, true)}></path>
         <path class="drawing__hidden" d={ballBefore}></path>
-        <path class="drawing__thin" d={pathOf(flatDough, true)}></path>
+        <path class="drawing__thin" d={sketch(pathOf(flatDough, true))}></path>
         <path class="drawing__arrow" d={pullArrows}></path>
       </svg>
       <StepCaption title={title}>{WORDS[0]}</StepCaption>
@@ -313,8 +314,8 @@ const frameAttributes = {
       <svg {...frameAttributes}>
         <path class="drawing__dots" stroke="none" d={pathOf(afterLeftFold, true)}></path>
         <path class="drawing__hidden" d={leftSideBefore}></path>
-        <path class="drawing__thin" d={pathOf(afterLeftFold, true)}></path>
-        <path class="drawing__thin" d={pathOf(leftLayerEdge)}></path>
+        <path class="drawing__thin" d={sketch(pathOf(afterLeftFold, true))}></path>
+        <path class="drawing__thin" d={sketch(pathOf(leftLayerEdge))}></path>
         <path class="drawing__arrow" d={foldArrowLeft}></path>
       </svg>
       <StepCaption title={title}>{WORDS[1]}</StepCaption>
@@ -323,10 +324,10 @@ const frameAttributes = {
       <svg {...frameAttributes}>
         <path class="drawing__dots" stroke="none" d={pathOf(foldedPackage, true)}></path>
         <path class="drawing__hidden" d={rightSideBefore}></path>
-        <path class="drawing__thin" d={pathOf(foldedPackage, true)}></path>
-        <path class="drawing__thin" d={leftUnderRight.visible}></path>
+        <path class="drawing__thin" d={sketch(pathOf(foldedPackage, true))}></path>
+        <path class="drawing__thin" d={sketch(leftUnderRight.visible)}></path>
         <path class="drawing__hidden" d={leftUnderRight.hidden}></path>
-        <path class="drawing__thin" d={pathOf(rightLayerEdge)}></path>
+        <path class="drawing__thin" d={sketch(pathOf(rightLayerEdge))}></path>
         <path class="drawing__arrow" d={foldArrowRight}></path>
       </svg>
       <StepCaption title={title}>{WORDS[2]}</StepCaption>
@@ -336,11 +337,11 @@ const frameAttributes = {
         <path class="drawing__dots" stroke="none" d={rolling.flatFill}></path>
         <path class="drawing__dots" stroke="none" d={rolling.roll}></path>
         <path class="drawing__hidden" d={rolling.before}></path>
-        <path class="drawing__thin" d={rolling.flatEdge}></path>
-        <path class="drawing__thin" d={rolling.leftVisible}></path>
+        <path class="drawing__thin" d={sketch(rolling.flatEdge)}></path>
+        <path class="drawing__thin" d={sketch(rolling.leftVisible)}></path>
         <path class="drawing__hidden" d={rolling.leftHidden}></path>
-        <path class="drawing__thin" d={rolling.rightEdge}></path>
-        <path class="drawing__thin" d={rolling.roll}></path>
+        <path class="drawing__thin" d={sketch(rolling.rightEdge)}></path>
+        <path class="drawing__thin" d={sketch(rolling.roll)}></path>
         <path class="drawing__thin" d={rolling.wrap}></path>
         <path class="drawing__thin" d={rolling.ends}></path>
         <path class="drawing__arrow" d={rolling.arrow}></path>
@@ -351,8 +352,8 @@ const frameAttributes = {
       <svg {...frameAttributes}>
         <path class="drawing__dots" stroke="none" d={rolled.roll}></path>
         <path class="drawing__hidden" d={rolled.before}></path>
-        <path class="drawing__thin" d={rolled.roll}></path>
-        <path class="drawing__thin" d={rolled.seam}></path>
+        <path class="drawing__thin" d={sketch(rolled.roll)}></path>
+        <path class="drawing__thin" d={sketch(rolled.seam)}></path>
         <path class="drawing__thin" d={rolled.wrap}></path>
         <path class="drawing__thin" d={rolled.ends}></path>
       </svg>

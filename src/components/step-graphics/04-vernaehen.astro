@@ -26,6 +26,7 @@ import './step-frame.css';
 import StepCaption from './StepCaption.astro';
 import { coveredBy, pathOf, smooth, type Point } from './03-einrollen.geometry';
 import { arrowAlong } from './shared-arrow';
+import { sketch } from '../../lib/handDrawn';
 
 interface Props {
   /** The move of the hands in the strip of every frame ("Dehnen"); the step carousel gives it. */
@@ -190,8 +191,8 @@ const seamLeader = `M${CENTRE_X + 1} ${CENTRE_Y + 40}L${SEAM_WORD_AT[0] - 8} ${S
             ry={RIM.radiusY}
           />
           <path class="drawing__dots" stroke="none" d={frame.outline} />
-          <path class="drawing__thin" d={frame.outline} />
-          <path class="drawing__thin" d={frame.lines} />
+          <path class="drawing__thin" d={sketch(frame.outline)} />
+          <path class="drawing__thin" d={sketch(frame.lines)} />
           {frame.move && <path class="drawing__arrow" d={frame.move} />}
           {index === 0 && (
             <>

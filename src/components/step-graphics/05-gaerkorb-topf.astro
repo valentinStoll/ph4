@@ -33,6 +33,7 @@ import './step-frame.css';
 import StepCaption from './StepCaption.astro';
 import { arrowHeadPath, straightArrow } from './shared-arrow';
 import { LOAF_IN_POT, POT, POT_SCALE, loafCutDetail } from './shared-pot';
+import { sketch } from '../../lib/handDrawn';
 
 interface Props {
   /** Kept for the callers; the drawing has no ids of its own any more. */
@@ -223,8 +224,8 @@ const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
         <path class="drawing__thin" d={turn.line} />
         <path class="drawing__arrowhead" d={turn.head} />
         <path class="drawing__dots" stroke="none" d={standing.loaf.outline} />
-        <path class="drawing__thin" d={standing.loaf.outline} />
-        <path class="drawing__thin" d={standing.loaf.seam} />
+        <path class="drawing__thin" d={sketch(standing.loaf.outline)} />
+        <path class="drawing__thin" d={sketch(standing.loaf.seam)} />
         {standing.basket.rings.map((ring) => (
           <circle class="drawing__thin" cx={ring.cx} cy={ring.cy} r={CANE} />
         ))}
@@ -250,7 +251,7 @@ const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
       >
         <path class="drawing__thin" d={BASE_LINE} />
         <path class="drawing__dots" stroke="none" d={turned.loaf.outline} />
-        <path class="drawing__thin" d={turned.loaf.outline} />
+        <path class="drawing__thin" d={sketch(turned.loaf.outline)} />
         {turned.basket.rings.map((ring) => (
           <circle class="drawing__thin" cx={ring.cx} cy={ring.cy} r={CANE} />
         ))}
@@ -276,7 +277,7 @@ const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
       >
         <path class="drawing__thin" d={BASE_LINE} />
         <path class="drawing__dots" stroke="none" d={rested.outline} />
-        <path class="drawing__thin" d={rested.outline} />
+        <path class="drawing__thin" d={sketch(rested.outline)} />
         <path class="drawing__edge" d={cutLine} />
         {/* The blade of the equipment sheet, small, its edge in the cut. */}
         <g
@@ -314,7 +315,7 @@ const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
           <path class="drawing__thin" d={detailLines.baseLine} />
           <g clip-path={`url(#${detailClipId})`}>
             <path class="drawing__dots" stroke="none" d={detail.outline} />
-            <path class="drawing__thin" d={detail.outline} data-cut="loaf" />
+            <path class="drawing__thin" d={sketch(detail.outline)} data-cut="loaf" />
           </g>
           <path class="drawing__thin" d={detail.breakLine} data-cut="break" />
           <path class="drawing__axis" d={detailLines.axis} />
@@ -347,7 +348,7 @@ const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
         <path class="drawing__thin" d={lidDown.line} />
         <path class="drawing__arrowhead" d={lidDown.head} />
         <path class="drawing__dots" stroke="none" d={rested.outline} />
-        <path class="drawing__thin" d={rested.outline} />
+        <path class="drawing__thin" d={sketch(rested.outline)} />
         <path class="drawing__edge" d={cutLine} />
         <path class="drawing__section" d={POT.body} />
         <path class="drawing__edge" d={POT.handles} />

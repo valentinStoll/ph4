@@ -29,7 +29,8 @@ import './step-frame.css';
 import StepCaption from './StepCaption.astro';
 import { cutBy, pathOf, smooth, type Point } from './03-einrollen.geometry';
 import { arrowAlong } from './shared-arrow';
-import { HAND, HAND_DETAIL } from './shared-hand';
+import HandStrokes from './HandStrokes.astro';
+import { sketch } from '../../lib/handDrawn';
 
 interface Props {
   /**
@@ -265,16 +266,15 @@ const frames = [
         <svg {...frameAttributes}>
           <path class="drawing__dots" stroke="none" d={frame.dough} />
           {frame.before && <path class="drawing__hidden" d={frame.before} />}
-          <path class="drawing__thin" d={frame.dough} />
-          {frame.lines && <path class="drawing__thin" d={frame.lines} />}
+          <path class="drawing__thin" d={sketch(frame.dough)} />
+          {frame.lines && <path class="drawing__thin" d={sketch(frame.lines)} />}
           {frame.hidden && <path class="drawing__hidden" d={frame.hidden} />}
           {frame.arrows && <path class="drawing__arrow" d={frame.arrows} />}
           {frame.hands && (
             <g clip-path={`url(#${clipId})`}>
               {frame.hands.map((transform) => (
                 <g transform={transform}>
-                  <path class="drawing__paper drawing__thin" stroke-linejoin="round" d={HAND} />
-                  <path class="drawing__thin" d={HAND_DETAIL} />
+                  <HandStrokes />
                 </g>
               ))}
             </g>
