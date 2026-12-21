@@ -1540,7 +1540,7 @@ Valentin (verbatim, 2026-12-21):
 - [x] MV Mehl-Seite variants (Fable): 3b45943, docs/mehl-varianten.md, shots .shots/mehl-varianten/ (V1 Reihe, V2 Stückliste, V3 Sieb). Recommends mixing: grain V3 Sieb, bags 48 px (V2) with the shelf line of V3, chapter markers as the V1 Schriftfeld. Waiting for Valentin's pick.
 - [x] K1 (Opus): 81b3798 (OG card reads public/assets/loaf-baked.webp, follows L2 automatically; favicon stays), 9f37812 (BR-05 caption "1,5–2 cm unter dem rand" → "1,5–2 cm luft zum rand", draft via TODO(valentin) in DRAFT_CAPTIONS; no visible "entwurf" because words in drawings carry no draft mark, Valentin 2026-12-20). Shots .shots/k1/. Found recipe.spec:496 mobile BR-02 Schriftfeld cut 6, handed to N1.
 - [ ] After all: one integration pass with the full suite and baseline renewal.
-- [ ] E33 Echtheits-Testseite (Fable) running: /aesthetik/echtheit/, before/after pairs E1… plus the 5 (+1) sheets from 31.
+- [x] E33 Echtheits-Testseite (Fable): 48b9a23, 8044387. /aesthetik/echtheit/ (aesthetics build only, linked from the gallery): 15 pairs E1–E10 (E3a/b, E5a/b, E6a/b, E7a–c, E9a–d) and sheets B1–B6. Strongest per E33: E3/B1 label, E5b/B2 dough points, E9a/B4 proofing baskets, E4 printed grid, E8 stamp. Weak: E1, E2 (needs scans), E10, E9d. Waiting for Valentin's pick. Normal-build manifest stale at HEAD (loaf, starter): final integration. Shots .shots/echtheit/.
 
 ## Night order (2026-12-21, verbatim; start ONLY after Valentin's "GUTE NACHT GO")
 
