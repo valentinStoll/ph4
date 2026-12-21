@@ -1,0 +1,84 @@
+---
+/**
+ * Proposal 22-11, the schedule (`?stil=2211a|b`, builder 27). From outside,
+ * on the markup of ScheduleBar*.astro; no line in those components.
+ * a: sharper: 2px frame and 2px dividers, chips in ink on paper, the legend
+ *    in one line with fixed steps (phone: three fixed columns).
+ * b: as a, and two blacks: the fridge is black with a fine light dot raster
+ *    (night), the oven black with a vertical groove; their chips stand in
+ *    paper directly on the black. The legend follows, the meaning of the
+ *    fills stays. Starter, dough, cooling and "genießen" are untouched.
+ * The dots and the groove are flat single-colour layers from the tokens, so
+ * they follow the colour themes. Carrier: <style> only.
+ */
+---
+
+<style is:global>
+  /* ---------- a and b: frame, dividers, chips, legend ---------- */
+  html[data-stil-2211]:root .schedule__segment {
+    border-width: 2px;
+  }
+
+  /* One 2px line between two states: the next segment brings no edge of its own. */
+  html[data-stil-2211]:root .sh__segment:not(:first-child) {
+    border-left-width: 0;
+  }
+
+  html[data-stil-2211]:root .sv__segment:not(:first-child) {
+    border-top-width: 0;
+  }
+
+  html[data-stil-2211]:root .schedule {
+    --chip-bg: var(--paper);
+  }
+
+  html[data-stil-2211]:root .schedule__chip {
+    color: var(--blatt-ink, var(--ink));
+  }
+
+  html[data-stil-2211] .schedule__legend {
+    display: grid;
+    grid-template-columns: repeat(6, 124px);
+    gap: 8px 0;
+    white-space: nowrap;
+  }
+
+  html[data-stil-2211] .schedule__legend-swatch {
+    box-sizing: border-box;
+    height: 14px;
+    border-width: 2px;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    html[data-stil-2211] .schedule__legend {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ---------- b: two blacks ---------- */
+  /* Night: light 1.5px dots on the 6px raster of the drawings, offset rows. */
+  html[data-stil-2211='b']:root .schedule__fill--fridge {
+    --ae-dot: var(--on-eisen, var(--paper));
+    background:
+      radial-gradient(circle at 1.5px 1.5px, var(--ae-dot) 0.7px, transparent 0.95px) 0 0 / 6px 6px,
+      radial-gradient(circle at 4.5px 4.5px, var(--ae-dot) 0.7px, transparent 0.95px) 0 0 / 6px 6px,
+      var(--eisen, var(--ink));
+  }
+
+  /* Oven: the fine vertical groove of the bake step (2204b). */
+  html[data-stil-2211='b']:root .schedule__fill--oven {
+    --ae-groove: color-mix(in srgb, var(--on-eisen, var(--paper)) 30%, transparent);
+    background:
+      repeating-linear-gradient(90deg, var(--ae-groove) 0 1px, transparent 1px 6px),
+      var(--eisen, var(--ink));
+  }
+
+  /* The label stands in paper directly on the black. */
+  html[data-stil-2211='b']:root
+    .sh__segment:is(.schedule__fill--fridge, .schedule__fill--oven)
+    .schedule__chip {
+    border-color: transparent;
+    background: none;
+    color: var(--on-eisen, var(--paper));
+  }
+</style>

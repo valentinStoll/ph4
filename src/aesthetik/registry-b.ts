@@ -23,6 +23,28 @@ export const STYLES_B: StyleProposal[] = [
     ],
   },
   {
+    number: 2211,
+    title: 'Der Zeitplan: Nacht und Ofen als zwei Schwärzen',
+    summary:
+      'Der Balken bekommt einen festen Rahmen; die lange Strecke im Kühlschrank wird schwarz mit Raster, der Ofen schwarz mit Rille. Beide unterscheiden sich durch Struktur, nicht durch Grau.',
+    area: 'B',
+    tryPath: '/rezepte/br-01-weizenbrot/#zeitplan',
+    versions: [
+      {
+        id: 'a',
+        label:
+          'schärfer: 2-px-Rahmen und Trennlinien, Etiketten in Tinte auf Papier, Legende in einer Zeile (Handy: drei feste Spalten)',
+        built: true,
+      },
+      {
+        id: 'b',
+        label:
+          'zwei Schwärzen: Kühlschrank schwarz mit hellem Punktraster, Ofen schwarz mit Rille, Etiketten in Papier darauf',
+        built: false,
+      },
+    ],
+  },
+  {
     number: 2301,
     title: 'Die Überschrift als Schnitt',
     summary:

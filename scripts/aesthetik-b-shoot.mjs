@@ -4,10 +4,10 @@
 //
 //   PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node scripts/aesthetik-b-shoot.mjs \
 //     <out-dir> <name> '<path?query>' [--w=1512,390] [--y=0,1] [--full] [--motion]
-//     [--menu] [--parts] [--wait=<ms>] [--eval='<js>'] [--contrast] [--dist=<dir>]
+//     [--menu] [--parts] [--wait=<ms>] [--eval='<js>'] [--keep] [--contrast] [--dist=<dir>]
 //
 // `--y` lists screens (multiples of the viewport height); `--full` takes the
-// whole page instead. `--contrast` prints every text whose contrast against
+// whole page instead, `--keep` one shot where `--eval` left the page. `--contrast` prints every text whose contrast against
 // its nearest solid background is below AA (the wall counts with its
 // `--concrete` tone; pass `--wall=#rrggbb` to count against a measured tone).
 import { mkdirSync } from 'node:fs';
@@ -156,7 +156,10 @@ for (const width of widths) {
   const script = flag('eval');
   if (script) await page.evaluate(script);
   await page.waitForTimeout(Number(flag('wait') ?? 400));
-  if (flag('full') !== null) {
+  if (flag('keep') !== null) {
+    // Where `--eval` scrolled to.
+    await page.screenshot({ path: join(outDir, `${name}-${width}-keep.png`) });
+  } else if (flag('full') !== null) {
     await page.screenshot({ path: join(outDir, `${name}-${width}-full.png`), fullPage: true });
   } else {
     for (const screen of screens) {
