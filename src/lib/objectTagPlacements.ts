@@ -24,38 +24,51 @@ export interface ObjectTagSpot {
   last?: number;
   /** `beside` only: width of the whole title on one line, in em. */
   whole?: number;
+  /**
+   * Phones: width of the whole title on one line in the phone type (64px, no
+   * tracking), in em. Where the title stands on one line and leaves room for
+   * the small tag, the tag hangs beside it; else it hangs under the text
+   * block at its right end, over the top right corner of the photo (PageHero).
+   */
+  phone?: number;
 }
 
 /**
- * From this viewport on the tag hangs at the heading; below it the page shows
- * its own copy further down (phones: where the Schriftfeld stood). Under
- * 1260px the text column next to the photo is too narrow for subtitle and tag
- * side by side. The same numbers stand in the media queries of PageHero and
- * of the pages (CSS cannot read them from here).
+ * From this viewport on the tag hangs at the heading; below it, down to the
+ * phone layout, the page shows its own copy further down. Under 1260px the
+ * text column next to the photo is too narrow for subtitle and tag side by
+ * side. Phones (the mobile layout, up to 767px or a phone on its side) show
+ * the heading copy again, much smaller, at the top (Valentin, 2026-12-21:
+ * "Anhänger am Handy überarbeiten: viel, viel kleiner machen. Er soll oben
+ * hängen ..."): beside a one-line title where it leaves room, else under the
+ * text block at its right end, over the top right corner of the photo
+ * (`phone` below). The same numbers stand in the media queries of PageHero
+ * and of the pages (CSS cannot read them from here).
  */
 export const TAG_AT_HEADING = { minWidth: 1260, minHeight: 501 };
 
 /** Fallback of a recipe that is not listed: under the title, at the column's end. */
-const UNDER_THE_TITLE: ObjectTagSpot = { at: 'under', ink: 99 };
+const UNDER_THE_TITLE: ObjectTagSpot = { at: 'under', ink: 99, phone: 99 };
 
 /**
  * Per recipe code. Line widths measured at 1512 × 860 (title type 120.4px),
- * with the tracking of the names (−0.01em, aesthetics 2405a, 2026-12-21).
+ * with the tracking of the names (−0.01em, aesthetics 2405a, 2026-12-21);
+ * `phone` at 390 × 844 (64px, no tracking).
  */
 const RECIPE_TAG_SPOTS: Record<string, ObjectTagSpot> = {
   // "Weizenbrot", one line.
-  'BR-01': { at: 'under', ink: 4.56 },
+  'BR-01': { at: 'under', ink: 4.56, phone: 4.67 },
   // "Vollkorn-" / "brot": next to "brot".
-  'BR-02': { at: 'beside', ink: 4.14, last: 1.82, whole: 5.87 },
+  'BR-02': { at: 'beside', ink: 4.14, last: 1.82, whole: 5.87, phone: 5.63 },
   // "Roggen-" / "mischbrot": the last line is the long one.
-  'BR-03': { at: 'under', ink: 4.19 },
+  'BR-03': { at: 'under', ink: 4.19, phone: 7.19 },
   // "Saatenbrot", one line.
-  'BR-04': { at: 'under', ink: 4.51 },
+  'BR-04': { at: 'under', ink: 4.51, phone: 4.61 },
   // "Sauerteig-" / "Toast": next to "Toast".
-  'BR-05': { at: 'beside', ink: 4.22, last: 2.22, whole: 6.35 },
+  'BR-05': { at: 'beside', ink: 4.22, last: 2.22, whole: 6.35, phone: 6.53 },
   // "Focaccia" and "Ciabatta" are short: the tag moves left under them.
-  'BR-06': { at: 'under', ink: 3.46 },
-  'BR-07': { at: 'under', ink: 3.28 },
+  'BR-06': { at: 'under', ink: 3.46, phone: 3.54 },
+  'BR-07': { at: 'under', ink: 3.28, phone: 3.37 },
 };
 
 export function recipeTagSpot(code: string): ObjectTagSpot {
@@ -66,7 +79,7 @@ export function recipeTagSpot(code: string): ObjectTagSpot {
  * Starter page: "Starter", the subtitle under it; the tag hangs further right,
  * on the line where the rhythm rows under the head begin (starter.astro).
  */
-export const STARTER_TAG_SPOT: ObjectTagSpot = { at: 'line', ink: 3.1 };
+export const STARTER_TAG_SPOT: ObjectTagSpot = { at: 'line', ink: 3.1, phone: 3.11 };
 
 /**
  * What the tag covers on the real pages, as measured by
@@ -80,5 +93,14 @@ export const STARTER_TAG_SPOT: ObjectTagSpot = { at: 'line', ink: 3.1 };
 export const KNOWN_CONFLICTS: Record<'laptop' | 'desktop' | 'mobile', Record<string, string[]>> = {
   laptop: {},
   desktop: {},
-  mobile: {},
+  // The small tag on phones hangs over the top right corner of the photo
+  // (Valentin, 2026-12-21: "auch leicht über der rechten oberen Ecke des
+  // Fotos"); where the loaf reaches into that corner, the tag's corner lies
+  // on the edge of the bread's box.
+  mobile: {
+    'br-01-weizenbrot mild': ['laib'],
+    'br-02-vollkornbrot standard': ['laib'],
+    'br-03-roggenmischbrot mild': ['laib'],
+    'br-05-sauerteig-toast dinkelvollkorn': ['laib'],
+  },
 };

@@ -106,6 +106,7 @@ const keepTogether = (value: string) =>
               'title-block__field--wide-mobile': isLoneLast(field, mobileGridFields),
             },
           ]}
+          data-title-field={field.label}
         >
           <dt>{field.label}</dt>
           {field.perPlan ? (

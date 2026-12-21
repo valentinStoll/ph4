@@ -154,7 +154,7 @@ test('tapping the tag on a phone nudges it (touch context)', async ({ browser },
       await tag.scrollIntoViewIfNeeded();
       await finishSwing(tag);
       await expect(tag).toHaveAttribute('data-tag-swing', 'rest');
-      await tag.locator('.object-tag__card').tap({ position: { x: 120, y: 12 } });
+      await tag.locator('.object-tag__card').tap({ position: { x: 60, y: 8 } });
       await expect(tag).toHaveAttribute('data-tag-swing', 'nudge');
       expect(await cardMotion(tag)).toEqual(['object-tag-nudge-card']);
       await finishSwing(tag);
@@ -166,9 +166,11 @@ test('tapping the tag on a phone nudges it (touch context)', async ({ browser },
 });
 
 test('a tag out of view at load holds its release until it is seen', async ({ page }, testInfo) => {
-  test.skip(!testInfo.project.name.startsWith('mobile'), 'on phones the tag hangs further down');
-  test.skip(isReduced(testInfo.project.name), 'no swing with reduced motion');
-  // The starter page: on a phone its tag hangs far below the first screen.
+  test.skip(testInfo.project.name !== 'desktop', 'sets its own window');
+  // The starter page in a window under the width of the tag at the heading
+  // (phones show it small at the top): its copy hangs far below the first
+  // screen, in the aside.
+  await page.setViewportSize({ width: 1024, height: 768 });
   await page.goto(PAGES[2]);
   const tag = page.locator(SHOWN_TAG).first();
   const state = () =>

@@ -31,6 +31,16 @@
  *     (Valentin, 2026-12-21: "Der Text (Untertitel) kommt wieder unter die
  *     Überschrift, dafür hängt der Anhänger weiter rechts.").
  *
+ * Phones (Valentin, 2026-12-21: "viel, viel kleiner ... Er soll oben hängen,
+ * entweder neben oder über dem Titel, oder drunter, auch leicht über der
+ * rechten oberen Ecke des Fotos"): the same tag, small (ObjectTag), at the
+ * top. Beside the title where it stands on one line and leaves room for the
+ * tag (`tagSpot.phone`, the title's width in the phone type), the nail at the
+ * height of its caps; else under the text block at its right end, so it
+ * hangs over the top right corner of the photo (the starter page: over the
+ * free space above the jar). Pure CSS, like the spots above: one length that
+ * is 0px or very large picks between the two places.
+ *
  * Slot `end` (a hero without a visual): one element at the far right of the
  * head, its bottom on the bottom of the text (the flour page: the grain
  * cross-section). It is laid over the text block's free right half and so never makes
@@ -60,6 +70,7 @@ const tagStyle = hasTag
       `--tag-ink: ${tagSpot.ink}`,
       tagSpot.last !== undefined && `--tag-last: ${tagSpot.last}`,
       tagSpot.whole !== undefined && `--tag-whole: ${tagSpot.whole}`,
+      `--tag-phone-whole: ${tagSpot.phone ?? 99}`,
     ]
       .filter(Boolean)
       .join('; ')
@@ -261,6 +272,67 @@ const tagStyle = hasTag
     .page-hero--tag.page-hero--tag-line .page-hero__tag {
       grid-row: 2 / 6;
       margin-top: 8px;
+    }
+  }
+
+  /* Phones: the small tag at the top (see above). Its box is placed in the
+   * rows from the title down (recipes: the text is a grid there; the starter
+   * page: the whole text block, so its nail drops by the code's line). */
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .page-hero--tag .page-hero__text {
+      position: relative;
+      container-type: inline-size;
+    }
+
+    .page-hero--tag .page-hero__tag {
+      --object-tag-width: 104px;
+      /* Top of the title's line in the tag's box: beside the title the tag's
+       * box starts there, so the nail sits at the top of the caps. */
+      --tag-phone-title: 8px;
+      /* Under the text: the nail in the subtitle's 10px bottom margin. */
+      --tag-phone-under: 8px;
+      /* Room beside the one-line title: card, 12px gap, 8px for the tilt. */
+      --tag-phone-beside: max(
+        0px,
+        (
+            100cqw - var(--tag-phone-whole) * var(--hero-title-size) - var(--object-tag-width) -
+              20px
+          ) *
+          1000
+      );
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      grid-row: 2 / -1;
+      grid-column: 1 / -1;
+      /* Under the text block, 12px from its right end: the card over the
+       * photo's top edge. */
+      top: calc(
+        100% - var(--tag-phone-under) -
+          min(
+            max(0px, 100% - var(--tag-phone-under) - var(--tag-phone-title)),
+            var(--tag-phone-beside)
+          )
+      );
+      left: calc(
+        100% - var(--object-tag-width) - 12px -
+          min(
+            max(
+              0px,
+              100% - var(--object-tag-width) - 12px - var(--tag-phone-whole) *
+                var(--hero-title-size) - 12px
+            ),
+            var(--tag-phone-beside)
+          )
+      );
+      margin: 0;
+      padding: 0;
+    }
+
+    .page-hero--tag:not(.page-hero--visual) .page-hero__tag {
+      --tag-phone-title: 28px;
+      /* No margin under the subtitle here: the nail 5px under the text. */
+      --tag-phone-under: -2px;
     }
   }
 

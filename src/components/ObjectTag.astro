@@ -257,6 +257,81 @@ const { hanging = false, class: extraClass } = Astro.props;
     background: var(--ink);
   }
 
+  /* Phones: the tag at the heading (PageHero) is small (Valentin, 2026-12-21:
+   * "viel, viel kleiner machen"), about a quarter of its area: a shorter
+   * string, a narrower strip with a small eyelet, and of the Schriftfeld only
+   * the sheet number and the drawing, the rest of the phone fields left out
+   * (the code stands at the title, the others in the page). Width from
+   * PageHero (`--object-tag-width`). */
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    :global(.page-hero__tag) .object-tag {
+      --tag-hole-x: 10px;
+      --tag-hole-y: 7px;
+      --tag-hole-r: 2.5px;
+      --tag-strip: 14px;
+      --tag-corner: 6px;
+      --tag-nail-y: 3px;
+    }
+
+    :global(.page-hero__tag) .object-tag--hanging {
+      --tag-string: 8px;
+    }
+
+    :global(.page-hero__tag) .object-tag__eyelet {
+      --ring: calc(var(--tag-hole-r) + 2.5px);
+    }
+
+    :global(.page-hero__tag) .object-tag__eyelet::before {
+      display: none;
+    }
+
+    :global(.page-hero__tag) .object-tag__nail {
+      top: calc(var(--tag-nail-y) - 3px);
+      left: calc(var(--tag-hole-x) - 3px);
+      width: 6px;
+      height: 6px;
+    }
+
+    :global(.page-hero__tag) .object-tag :global(.object-tag__block) {
+      --title-block-row: 17px;
+      --title-block-pad-x: 6px;
+      --title-block-pad-y: 2px;
+    }
+
+    :global(.page-hero__tag) .object-tag :global(.object-tag__block .title-block__second-row),
+    :global(.page-hero__tag)
+      .object-tag
+      :global(.object-tag__block .title-block__field:not([data-title-field='blatt'])) {
+      display: none;
+    }
+
+    /* The sheet number as wide as it is, the drawing beside it. */
+    :global(.page-hero__tag) .object-tag :global(.object-tag__block .title-block__sheet) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    :global(.page-hero__tag) .object-tag :global(.object-tag__block .title-block__field) {
+      border-bottom-width: 0;
+    }
+
+    :global(.page-hero__tag) .object-tag :global(.object-tag__block .title-block__field dd) {
+      white-space: nowrap;
+    }
+
+    :global(.page-hero__tag) .object-tag :global(.object-tag__block .title-block__drawing) {
+      padding: 2px 4px;
+      border-bottom-width: 0;
+    }
+
+    :global(.page-hero__tag) .object-tag :global(.object-tag__block .title-block__drawing > svg) {
+      width: 40px;
+    }
+
+    :global(.page-hero__tag) .object-tag :global(.starter-card-drawing) {
+      --card-drawing-scale: 0.17;
+    }
+  }
+
   /* The release runs once; `data-tag-swing` (src/lib/tagSwing.ts) marks the
    * rest after it and a nudge. Each keyframe carries the curve of the half
    * swing that starts there; nothing overshoots its width. The string starts

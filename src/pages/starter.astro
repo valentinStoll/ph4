@@ -223,7 +223,10 @@ const cardFields = [
     padding-left: 12px;
   }
 
-  @media (min-width: 1260px) and (min-height: 501px) {
+  /* Wide screens and phones: the tag hangs at the heading (PageHero). */
+  @media (min-width: 1260px) and (min-height: 501px),
+    (max-width: 767px),
+    (pointer: coarse) and (max-height: 500px) {
     .starter-aside__tag {
       display: none;
     }

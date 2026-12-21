@@ -104,7 +104,7 @@ const cardGeometry = (page: Page) =>
   });
 
 test.describe('Objektkarte on the recipe pages', () => {
-  test('one tag shows: at the heading on wide screens, in the flow on phones', async ({
+  test('one tag shows: at the heading on wide screens and (small) on phones', async ({
     page,
   }, testInfo) => {
     const mobile = isMobile(testInfo.project.name);
@@ -115,7 +115,7 @@ test.describe('Objektkarte on the recipe pages', () => {
       const spot = await page
         .locator(SHOWN_TAG)
         .evaluate((tag) => tag.closest<HTMLElement>('[data-tag-spot]')!.dataset.tagSpot);
-      expect(spot, id).toBe(mobile ? 'flow' : 'heading');
+      expect(spot, id).toBe('heading');
       // The framed Schriftfeld of the sidebar is gone: the card only lives on the tag.
       await expect(page.locator('.title-block:not(.object-tag__block)'), id).toHaveCount(0);
       // The viewport is on the side of the breakpoint the layout assumes.
@@ -128,7 +128,7 @@ test.describe('Objektkarte on the recipe pages', () => {
 
   test('one grid: two columns, one rule, one row height, one type', async ({ page }, testInfo) => {
     test.setTimeout(120_000);
-    const mobile = isMobile(testInfo.project.name);
+    test.skip(isMobile(testInfo.project.name), 'phones show the small tag (test below)');
     for (const id of RECIPE_IDS) {
       await page.goto(`${BASE}rezepte/${id}/`);
       await page.evaluate(() => document.fonts.ready);
@@ -168,11 +168,9 @@ test.describe('Objektkarte on the recipe pages', () => {
         expect(drawing.right, where).toBeLessThanOrEqual(card.width);
         expect(drawing.left, where).toBeGreaterThanOrEqual(card.width / 2);
         expect(drawing.top, where).toBeGreaterThanOrEqual(0);
-        if (!mobile) {
-          // It stands on the rule under the object name and keeps clear of the name.
-          expect(Math.abs(drawing.bottom - (card.topBottom - 1)), where).toBeLessThanOrEqual(1);
-          expect(card.headRight!, where).toBeLessThanOrEqual(drawing.left);
-        }
+        // It stands on the rule under the object name and keeps clear of the name.
+        expect(Math.abs(drawing.bottom - (card.topBottom - 1)), where).toBeLessThanOrEqual(1);
+        expect(card.headRight!, where).toBeLessThanOrEqual(drawing.left);
       }
     }
   });
@@ -188,6 +186,71 @@ test.describe('Objektkarte on the recipe pages', () => {
     await page.goto(TAG_PAGE);
     expect(await shape('[data-tag-check="BR-05"] .title-block__drawing svg')).toBe(onCard);
     expect(await shape('[data-tag-check="BR-01"] .title-block__drawing svg')).not.toBe(onCard);
+  });
+
+  // Valentin, 2026-12-21: "Anhänger am Handy überarbeiten: viel, viel kleiner
+  // machen. Er soll oben hängen, entweder neben oder über dem Titel, oder
+  // drunter, auch leicht über der rechten oberen Ecke des Fotos."
+  test('phones: the small tag hangs at the top, beside a one-line title where there is room, else over the photo corner', async ({
+    page,
+  }, testInfo) => {
+    test.skip(!isMobile(testInfo.project.name), 'phones');
+    test.setTimeout(120_000);
+    for (const width of [360, 390, 430]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const path of [...RECIPE_IDS.map((id) => `rezepte/${id}/`), 'starter/']) {
+        await page.goto(`${BASE}${path}`);
+        await page.evaluate(() => document.fonts.ready);
+        await layTagsFlat(page);
+        const where = `${path} at ${width}`;
+        const tag = page.locator(SHOWN_TAG);
+        await expect(tag, where).toHaveCount(1);
+        const box = (await tag.locator('.object-tag__card').boundingBox())!;
+        // Much smaller: 104px wide, not 232, at most 60px high.
+        expect(box.width, where).toBeLessThanOrEqual(106);
+        expect(box.height, where).toBeLessThanOrEqual(60);
+        const geometry = await page.evaluate(() => {
+          const title = document.querySelector('.page-hero__name')!;
+          const range = document.createRange();
+          range.selectNodeContents(title);
+          const lines = [...range.getClientRects()];
+          const text = document.querySelector('.page-hero__text')!.getBoundingClientRect();
+          const photo = document.querySelector('.recipe-hero__photo')?.getBoundingClientRect();
+          const nailBox = [...document.querySelectorAll('.object-tag__nail')]
+            .find((element) => element.getClientRects().length > 0)!
+            .getBoundingClientRect();
+          return {
+            // Lines of the title: its height in lines of 0.9 of its type.
+            rows: Math.round(
+              title.getBoundingClientRect().height /
+                (0.9 * parseFloat(getComputedStyle(title).fontSize)),
+            ),
+            titleRight: Math.max(...lines.map((line) => line.right)),
+            titleTop: Math.min(...lines.map((line) => line.top)),
+            titleBottom: Math.max(...lines.map((line) => line.bottom)),
+            textBottom: text.bottom,
+            textRight: text.right,
+            photoTop: photo?.top ?? null,
+            nail: { x: (nailBox.left + nailBox.right) / 2, y: (nailBox.top + nailBox.bottom) / 2 },
+          };
+        });
+        if (geometry.nail.y < geometry.titleBottom) {
+          // Beside the title: a one-line title, the tag right of its ink.
+          expect(geometry.rows, `${where}: beside a one-line title`).toBe(1);
+          expect(box.x - geometry.titleRight, where).toBeGreaterThanOrEqual(8);
+          expect(geometry.nail.y, where).toBeGreaterThanOrEqual(geometry.titleTop);
+        } else {
+          // Under the text block at its right end: over the photo's top right corner.
+          expect(geometry.nail.y, where).toBeGreaterThanOrEqual(geometry.textBottom - 12);
+          expect(geometry.nail.y, where).toBeLessThanOrEqual(geometry.textBottom + 8);
+          expect(geometry.textRight - (box.x + box.width), where).toBeLessThanOrEqual(16);
+          if (geometry.photoTop !== null) {
+            expect(box.y, where).toBeLessThanOrEqual(geometry.photoTop + 4);
+          }
+        }
+        expect(box.x + box.width, where).toBeLessThanOrEqual(width);
+      }
+    }
   });
 
   test('smaller card: every text of the Schriftfeld is there, in sizes of the type scale', async ({
@@ -223,11 +286,15 @@ test.describe('Objektkarte on the recipe pages', () => {
           width: (block.closest('.object-tag') as HTMLElement).offsetWidth,
         };
       });
-      // Phones leave out objekt, plan and dauer (the heading, the plan toggle
-      // and the hero meta right above say them), as the Schriftfeld did.
-      const fixed = mobile ? ['blatt', 'stand'] : ['objekt', 'blatt', 'plan', 'dauer', 'stand'];
-      for (const label of [...fixed, 'hydration']) expect(card.labels, id).toContain(label);
-      expect(card.labels.length, id).toBeGreaterThanOrEqual(fixed.length + 1);
+      // Phones show the small tag: the sheet number and the drawing only
+      // (Valentin, 2026-12-21: "viel, viel kleiner machen").
+      if (mobile) {
+        expect(card.labels, id).toEqual(['blatt']);
+      } else {
+        const fixed = ['objekt', 'blatt', 'plan', 'dauer', 'stand'];
+        for (const label of [...fixed, 'hydration']) expect(card.labels, id).toContain(label);
+        expect(card.labels.length, id).toBeGreaterThanOrEqual(fixed.length + 1);
+      }
       expect(card.empty, id).toBe(0);
       expect(card.clipped, id).toEqual([]);
       expect(card.nameLines, id).toBe(1);
@@ -237,8 +304,8 @@ test.describe('Objektkarte on the recipe pages', () => {
       }
       // Label 9px, value 11px, object name 20px (hidden on phones).
       expect(card.sizes, id).toEqual(mobile ? ['11px', '9px'] : ['11px', '20px', '9px']);
-      // A tick smaller than the 256px of the proposals.
-      expect(card.width, id).toBe(232);
+      // A tick smaller than the 256px of the proposals; on phones 104px.
+      expect(card.width, id).toBe(mobile ? 104 : 232);
     }
   });
 
@@ -357,14 +424,12 @@ test.describe('Objektkarte on the starter page', () => {
     expect(card.jar.right).toBeLessThanOrEqual(card.width);
     expect(card.jar.top).toBeGreaterThanOrEqual(0);
     if (isMobile(testInfo.project.name)) {
-      expect(card.spot).toBe('flow');
-      // blatt left, the jar right, both as high as the jar's cell.
-      expect(card.fieldHeight).toBeCloseTo(card.drawingCell, 1);
-      expect(Math.abs(card.fieldRight - card.width / 2)).toBeLessThanOrEqual(1.5);
+      // The small tag at the heading: blatt left, the jar right, small.
+      expect(card.spot).toBe('heading');
+      expect(card.fieldRight).toBeLessThanOrEqual(card.jar.left);
       expect(card.jar.bottom).toBeLessThanOrEqual(card.height);
-      // The jar as before: drawing 07 at 0.52 of its size (96 × 177).
-      expect(card.jar.width).toBeCloseTo(96 * 0.52, 1);
-      expect(card.jar.height).toBeCloseTo(177 * 0.52, 1);
+      expect(card.jar.width).toBeCloseTo(96 * 0.17, 1);
+      expect(card.jar.height).toBeCloseTo(177 * 0.17, 1);
     } else {
       expect(card.spot).toBe('heading');
       // The jar stands on the rule under the object name; blatt has the tag's row height.
@@ -617,7 +682,8 @@ const measureTag = (page: Page, loafBoxOfPhoto: string | null) =>
     const media = [...document.querySelectorAll('.recipe-hero__photo .recipe-hero__img')].filter(
       shown,
     );
-    if (loafBoxText !== null) {
+    // A pending photo ("foto folgt" frame) has no bread to cover.
+    if (loafBoxText !== null && !media[0].matches('.photo-placeholder')) {
       const photo = boxOf(media[0]);
       const [left, top, right, bottom] = loafBoxText.split(' ').map(Number);
       const width = photo.right - photo.left;
@@ -654,11 +720,10 @@ const measureTag = (page: Page, loafBoxOfPhoto: string | null) =>
       ['navigation', '.morph-nav__frame--closed', 'box'],
       ['titel', '.page-hero__code', 'lines'],
       ['untertitel', '.page-hero__subtitle, .page-hero__meta', 'lines'],
-      [
-        'foto-folgt',
-        '.recipe-hero__photo .photo-pending-tag, .recipe-hero__photo .photo-placeholder',
-        'box',
-      ],
+      // The word only: the frame of a pending photo is the photo, whose top
+      // right corner the small tag on phones may cover (Valentin,
+      // 2026-12-21); the bread in it is measured above.
+      ['foto-folgt', '.recipe-hero__photo .photo-pending-tag', 'box'],
       ['maßlinie', '.recipe-hero__photo .dimension-line', 'box'],
       ['mehl-schalter', '.recipe-toggles__segments', 'box'],
       ['variantentext', '.recipe-variant-info p, .recipe-variant-info a', 'lines'],
@@ -801,11 +866,12 @@ test.describe('where the tag hangs, measured on the real pages', () => {
           .getAttribute('data-active-variant');
         if (variant) expect(shownVariant, id).toBe(variant);
         const where = `${id} ${shownVariant} ${plan ?? '(besuch)'}`;
-        // The tag shows this variant's fields.
+        // The tag shows this variant's fields (phones: the small tag, the
+        // sheet number only).
         await expect(
           page.locator(`${SHOWN_TAG} [data-bakers-fields][data-variant="${shownVariant}"]:visible`),
           where,
-        ).toHaveCount(1);
+        ).toHaveCount(isMobile(project) ? 0 : 1);
         await page.locator(SHOWN_TAG).scrollIntoViewIfNeeded();
         const key = `${id} ${shownVariant}`;
         expect(loafBoxes[key], `${where}: bread box on the check page`).toBeTruthy();
