@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-20. Gesamt: **1483 Texte**, davon **420 fertig**, **1050 Entwurf**, **13 TODO(valentin)**.
+Stand: 2026-12-21. Gesamt: **1501 Texte**, davon **421 fertig**, **1067 Entwurf**, **13 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -35,7 +35,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Navigation · Knopf offen · morphNav.ts | schließen / × | fertig |
 | Navigation · offenes Menü, vorgelesen · morphNav.ts | Rezepte | fertig |
 | Navigation · erster Eintrag · MorphNav.astro | Start | fertig |
-| Navigation · weitere Einträge · MorphNav.astro | Titel von Starter und allen Rezepten (siehe dort) | fertig |
+| Navigation · weitere Einträge · MorphNav.astro | Titel von Starter, Mehl und allen Rezepten (siehe dort) | fertig |
 | Navigation · Marke bei unveröffentlichten Rezepten · DraftTag.astro | entwurf | fertig |
 | Navigation ohne JavaScript · Zusatz bei unveröffentlichten Rezepten · MorphNav.astro | (entwurf) | fertig |
 | Fußzeile · Wortmarke · Footer.astro | pH4 | fertig |
@@ -107,7 +107,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-223 Texte: 125 fertig, 98 Entwurf, 0 TODO(valentin).
+157 Texte: 64 fertig, 93 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -141,6 +141,11 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Starter · Glas-Stufe 3 (Zeit / Text) · st-00-starter.md › jarStages[2] | danach / fällt wieder zusammen | fertig |
 | Starter · Glas, Skala · StarterJar.astro | start / ×2 | fertig |
 | Starter · Knopf (der einzige auf der Startseite) · index.astro | So füttere ich ihn | fertig |
+| Mehl · Überschrift · site.ts › FLOUR_PAGE.homeBlock.heading | Dann das Mehl | Entwurf |
+| Mehl · Satz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.homeBlock.sentence | Welche Mehle ich benutze, was ich daraus backe und welches Brot mit deinem Mehl geht. | Entwurf |
+| Mehl · Knopf zur Mehl-Seite · site.ts › FLOUR_PAGE.homeBlock.link | Alles zum Mehl | fertig |
+| Mehl · Tüten, vorgelesen · HomeFlourBlock.astro | Mehle im Mehl-Finder | Entwurf |
+| Mehl · Tüten (je ein Link zum Mehl-Finder mit diesem Mehl) · flourMixes.ts | Etiketten wie im Mehl-Finder (siehe Mehl) | fertig |
 | Rezepte · Überschrift · index.astro | Rezepte | fertig |
 | Über pH4 · Überschrift · index.astro | Über pH4 | fertig |
 | Rezepte · Zähler · index.astro | 7 brote | fertig |
@@ -151,77 +156,6 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezepte · Zeile BR-05 (Code / Name) · br-05-sauerteig-toast.md › code, title | BR-05 / Sauerteig-Toast | fertig |
 | Rezepte · Zeile BR-06 (Code / Name) · br-06-focaccia.md › code, title | BR-06 / Focaccia | fertig |
 | Rezepte · Zeile BR-07 (Code / Name) · br-07-ciabatta.md › code, title | BR-07 / Ciabatta | fertig |
-| Mehl-Übersicht · Überschrift (ausklappbar) · FlourOverview.astro | Anderes Mehl, anderes Brot | fertig |
-| Mehl-Übersicht · Karte BR-01 · Überschrift · br-01-weizenbrot.md › title | WEIZENBROT | fertig |
-| Mehl-Übersicht · BR-01 „Pain de Campagne“ · Mehl · br-01-weizenbrot.md › variants[0].flours | T65 + T55 | fertig |
-| Mehl-Übersicht · BR-01 „Pain de Campagne“ · Beschreibung · br-01-weizenbrot.md › variants[0].taste | Krachende Kruste, offene Krume und eine feine Säure. | fertig |
-| Mehl-Übersicht · BR-01 „Weißbrot“ · Mehl · br-01-weizenbrot.md › variants[1].flours | 550 S-Fit | fertig |
-| Mehl-Übersicht · BR-01 „Weißbrot“ · Beschreibung · br-01-weizenbrot.md › variants[1].taste | Hellere Kruste und ein milder, runder Geschmack. | fertig |
-| Mehl-Übersicht · BR-01 „Landbrot“ · Mehl · br-01-weizenbrot.md › variants[2].flours | 550 S-Fit + 1050 | fertig |
-| Mehl-Übersicht · BR-01 „Landbrot“ · Beschreibung · br-01-weizenbrot.md › variants[2].taste | Kräftig gebräunte Kruste, cremefarbene Krume und deutlich mehr Aroma. | fertig |
-| Mehl-Übersicht · Karte BR-02 · Überschrift · br-02-vollkornbrot.md › title | VOLLKORNBROT | fertig |
-| Mehl-Übersicht · BR-02 „Dunkel mit Weizen + Dinkel“ · Mehl · br-02-vollkornbrot.md › variants[0].flours | 1050 + Weizen- und Dinkelvollkorn | fertig |
-| Mehl-Übersicht · BR-02 „Dunkel mit Weizen + Dinkel“ · Beschreibung · br-02-vollkornbrot.md › variants[0].taste | Volles Getreidearoma mit nussiger Dinkelnote. | fertig |
-| Mehl-Übersicht · BR-02 „Dunkel mit Weizen“ · Mehl · br-02-vollkornbrot.md › variants[1].flours | 1050 + Weizenvollkorn | fertig |
-| Mehl-Übersicht · BR-02 „Dunkel mit Weizen“ · Beschreibung · br-02-vollkornbrot.md › variants[1].taste | Dunkle Krume und ein kräftiger, weiziger Geschmack. | fertig |
-| Mehl-Übersicht · BR-02 „Hell mit Weizen + Dinkel“ · Mehl · br-02-vollkornbrot.md › variants[2].flours | T65/T55/550 S-Fit + Weizen- und Dinkelvollkorn | fertig |
-| Mehl-Übersicht · BR-02 „Hell mit Weizen + Dinkel“ · Beschreibung · br-02-vollkornbrot.md › variants[2].taste | Helle Krume, zartere Kruste und die nussige Note vom Dinkel. | fertig |
-| Mehl-Übersicht · BR-02 „Hell mit Weizen“ · Mehl · br-02-vollkornbrot.md › variants[3].flours | T65/T55/550 S-Fit + Weizenvollkorn | fertig |
-| Mehl-Übersicht · BR-02 „Hell mit Weizen“ · Beschreibung · br-02-vollkornbrot.md › variants[3].taste | Helle, lockere Krume. Mild und weizig. | fertig |
-| Mehl-Übersicht · Karte BR-03 · Überschrift · br-03-roggenmischbrot.md › title | ROGGENMISCHBROT | fertig |
-| Mehl-Übersicht · BR-03 „Mischbrot“ · Mehl · br-03-roggenmischbrot.md › variants[0].flours | T65/T55/550 S-Fit + Roggenvollkorn | fertig |
-| Mehl-Übersicht · BR-03 „Mischbrot“ · Beschreibung · br-03-roggenmischbrot.md › variants[0].taste | Feine Roggensäure, helle Kruste und lange frisch. | fertig |
-| Mehl-Übersicht · BR-03 „Bauernbrot“ · Mehl · br-03-roggenmischbrot.md › variants[1].flours | 1050 + Roggenvollkorn | fertig |
-| Mehl-Übersicht · BR-03 „Bauernbrot“ · Beschreibung · br-03-roggenmischbrot.md › variants[1].taste | Dunkle Krume, kräftige Kruste und herzhaft wie vom Bäcker. | fertig |
-| Mehl-Übersicht · Karte BR-05 · Überschrift · br-05-sauerteig-toast.md › overviewTitle | TOAST | fertig |
-| Mehl-Übersicht · BR-05 „Buttertoast“ · Mehl · br-05-sauerteig-toast.md › variants[0].flours | T65/T55/550 S-Fit | fertig |
-| Mehl-Übersicht · BR-05 „Buttertoast“ · Beschreibung · br-05-sauerteig-toast.md › variants[0].taste | Der Klassiker. Weich, fluffig und goldbraun aus der Form. | fertig |
-| Mehl-Übersicht · BR-05 „Dinkelvollkorn“ · Mehl · br-05-sauerteig-toast.md › variants[1].flours | T65/T55/550 S-Fit + Dinkelvollkorn | fertig |
-| Mehl-Übersicht · BR-05 „Dinkelvollkorn“ · Beschreibung · br-05-sauerteig-toast.md › variants[1].taste | Etwas kerniger als der Klassiker, mit nussiger Dinkelnote. | fertig |
-| Mehl-Übersicht · BR-05 „Weizenvollkorn“ · Mehl · br-05-sauerteig-toast.md › variants[2].flours | T65/T55/550 S-Fit + Weizenvollkorn | fertig |
-| Mehl-Übersicht · BR-05 „Weizenvollkorn“ · Beschreibung · br-05-sauerteig-toast.md › variants[2].taste | Herzhafter und kräftiger im Geschmack, mit vollem Getreidearoma. | fertig |
-| Mehl-Übersicht · Augen-Symbol (Touch), vorgelesen · FlourOverview.astro | Krume von ‹brot› ansehen | fertig |
-| Mehl-Übersicht · Foto-Overlay, Name (vorgelesen) · crumbOverlay.ts | Krume: ‹brot› | fertig |
-| Mehl-Übersicht · Foto-Overlay, Foto (vorgelesen) · crumbOverlay.ts | Anschnitt von ‹brot› | fertig |
-| Mehl-Übersicht · Foto-Overlay, X (vorgelesen) · FlourOverview.astro | Schließen | fertig |
-| Mehl-Übersicht · Foto-Overlay ohne Foto · PhotoPlaceholder.astro | foto folgt | fertig |
-| Mehl-Vorrat · Überschrift (ausklappbar) · FlourFinder.astro | Was kann ich heute backen? | fertig |
-| Mehl-Vorrat · Über den Tüten · FlourFinder.astro | ich habe zu hause | Entwurf |
-| Mehl-Vorrat · Tüten, Etiketten · flourMixes.ts | T55/T65/550 S-Fit / 1050 / Weizenvollkorn / Dinkelvollkorn / Roggenvollkorn | fertig |
-| Mehl-Vorrat · Zählzeile (vorgelesen) · FlourFinder.astro | kann ich backen: ‹n› von ‹alle› | Entwurf |
-| Mehl-Vorrat · Variante geht nicht (vorgelesen) · FlourFinder.astro | fehlt: ‹mehle› | Entwurf |
-| Mehl-Vorrat · Augen-Symbol (Touch), vorgelesen · BreadList.astro | Foto von ‹brot› ansehen | Entwurf |
-| Mehl-Vorrat · Foto-Overlay, Foto (vorgelesen) · breadPhotoOverlay.ts | Foto: ‹brot› | Entwurf |
-| Mehl-Vorrat · Foto-Overlay, X (vorgelesen) · BreadList.astro | Schließen | Entwurf |
-| Mehl-Vorrat · Foto am Namen ohne Foto · PhotoPlaceholder.astro | foto folgt | fertig |
-| Alles zum Mehl · Kopfzeile des Blatts · index.astro | ALLES ZUM MEHL | fertig |
-| Mehle · Überschrift (ausklappbar) · FlourTable.astro | Mehle | fertig |
-| Mehle · flours.yaml › intro | Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g. | Entwurf |
-| Mehle · flours.yaml › groups[0].heading (Karte, mit Mühlenvideo) | MOLEN DE WINDOTTER | fertig |
-| Mehle · flours.yaml › groups[0].flours[0] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | T55 / 14,1 g Eiweiß | fertig |
-| Mehle · flours.yaml › groups[0].flours[0].description | Mit Weizengluten aufgestärkt, mein stärkstes Mehl. Gut für Ciabatta, Focaccia und Toast. | fertig |
-| Mehle · flours.yaml › groups[0].flours[1] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | T65 / 11,1 g Eiweiß | fertig |
-| Mehle · flours.yaml › groups[0].flours[1].description | Mit Malz, bräunt gut und schmeckt kräftig. Gut für Baguette, Landbrot und Standardbrot. | fertig |
-| Mehle · flours.yaml › groups[1].heading (Karte) | HEIMATSMÜHLE | fertig |
-| Mehle · flours.yaml › groups[1].flours[0] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | 550 S-Fit / 12 g Eiweiß | fertig |
-| Mehle · flours.yaml › groups[1].flours[0].description | Für ein deutsches 550 sehr backstark. Gut für Weißbrot, gern 50/50 mit 1050. | fertig |
-| Mehle · flours.yaml › groups[1].flours[1] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | 1050 / 12 g Eiweiß | fertig |
-| Mehle · flours.yaml › groups[1].flours[1].description | Kein Vollkorn, aber kräftiger und dunkler. Gut für Landbrot und Mischungen. | fertig |
-| Mehle · flours.yaml › groups[1].flours[2] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenvollkorn / 11 g Eiweiß | fertig |
-| Mehle · flours.yaml › groups[1].flours[2].description | Bindet mehr Wasser und gärt schneller. | fertig |
-| Mehle · flours.yaml › groups[1].flours[3] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Dinkelvollkorn / 12 g Eiweiß | fertig |
-| Mehle · flours.yaml › groups[1].flours[3].description | Empfindliches Gluten, sanft falten. Bis ca. 30 % im Brot. | fertig |
-| Mehle · flours.yaml › groups[2].heading (Karte) | LUNA E TERRA | fertig |
-| Mehle · flours.yaml › groups[2].flours[0] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenmehl / 10,6 g Eiweiß | fertig |
-| Mehle · flours.yaml › groups[2].flours[0].description | Für helle Brote, gemischt mit stärkerem Mehl. | fertig |
-| Mehle · flours.yaml › groups[2].flours[1] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenvollkorn / 10,6 g Eiweiß | fertig |
-| Mehle · flours.yaml › groups[2].flours[1].description | Für den Vollkornanteil im Brot. | fertig |
-| Mehle · flours.yaml › groups[2].flours[2] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Dinkelvollkorn / 14,2 g Eiweiß | fertig |
-| Mehle · flours.yaml › groups[2].flours[2].description | Bis ca. 30 % im Brot. | fertig |
-| Mehle · flours.yaml › groups[2].flours[3] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Roggenvollkorn / 9,5 g Eiweiß | fertig |
-| Mehle · flours.yaml › groups[2].flours[3].description | Viel Aroma, hält das Brot lange saftig. Zum Füttern vom Starter und für 10–20 % im Brot. | fertig |
-| Mehle · flours.yaml › finePrint (Kleingedrucktes unter den Karten) | Wie stark ein Mehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu. | Entwurf |
-| Mehle · Notiz neben dem Mühlen-Video · FlourTable.astro | hier wird das mehl noch ganz traditionell gemahlen | fertig |
 | Was ich gelernt habe · Überschrift · HomeLessons.astro | Was ich gelernt habe | fertig |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Erste Schritte | fertig |
 | Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[0].question | Ich will anfangen. Was sollte ich wissen? | Entwurf |
@@ -384,6 +318,99 @@ Seite /starter/.
 | Merkhilfe · Zeile 03 · st-00-starter.md › feedGuide[2] | nächster Morgen / 1:5:5 / 10–16 h | fertig |
 | Merkhilfe · Zeile darunter · st-00-starter.md › feedGuideNote | im Sommer schneller, im Winter langsamer | fertig |
 | Knopf unten · starter.astro | Zu allen Rezepten | fertig |
+
+## Mehl
+
+Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
+
+84 Texte: 62 fertig, 22 Entwurf, 0 TODO(valentin).
+
+| Ort/Feld | Aktueller Text | Status |
+| --- | --- | --- |
+| Browser-Tab und Link-Vorschau · Titel · mehl.astro | Mehl · pH4 | fertig |
+| Suchmaschinen und Link-Vorschau · Beschreibung · site.ts › META_DESCRIPTIONS.mehl | Woher meine Mehle kommen, welche Brote ich daraus backe und was du mit deinem Mehl heute backen kannst. | Entwurf |
+| Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro | MH-00 / Mehl / MH-00 / mühlen und marken / mehl-finder | Entwurf |
+| Navigation · Eintrag · MorphNav.astro | Mehl | fertig |
+| Kopf · Code · site.ts › FLOUR_PAGE.code | MH-00 | Entwurf |
+| Kopf · Überschrift · site.ts › FLOUR_PAGE.title | Mehl | fertig |
+| Kopf · Einleitung (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.intro | Vom Korn zum Brot. Woher meine Mehle kommen, was ich daraus backe und was du mit deinem Mehl heute backen kannst. | Entwurf |
+| Kopf · Kapitelliste, vorgelesen · mehl.astro | Kapitel | Entwurf |
+| Kopf · Kapitelliste (Nummer und Überschrift, je ein Link) · mehl.astro | 01 Woher meine Mehle kommen / 02 Was ich daraus backe / 03 Was kannst du heute backen? | Entwurf |
+| Kapitel 01 · Überschrift · site.ts › FLOUR_PAGE.chapters.origin.title | Woher meine Mehle kommen | Entwurf |
+| Kapitel 01 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.origin.sub | wo ich mein Mehl kaufe, jedes Mehl mit seinem Eiweiß und wofür ich es nehme | Entwurf |
+| Mehle · flours.yaml › intro | Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g. | Entwurf |
+| Mehle · flours.yaml › groups[0].heading (Karte, mit Mühlenvideo) | MOLEN DE WINDOTTER | fertig |
+| Mehle · flours.yaml › groups[0].flours[0] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | T55 / 14,1 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[0].flours[0].description | Mit Weizengluten aufgestärkt, mein stärkstes Mehl. Gut für Ciabatta, Focaccia und Toast. | fertig |
+| Mehle · flours.yaml › groups[0].flours[1] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | T65 / 11,1 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[0].flours[1].description | Mit Malz, bräunt gut und schmeckt kräftig. Gut für Baguette, Landbrot und Standardbrot. | fertig |
+| Mehle · flours.yaml › groups[1].heading (Karte) | HEIMATSMÜHLE | fertig |
+| Mehle · flours.yaml › groups[1].flours[0] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | 550 S-Fit / 12 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[1].flours[0].description | Für ein deutsches 550 sehr backstark. Gut für Weißbrot, gern 50/50 mit 1050. | fertig |
+| Mehle · flours.yaml › groups[1].flours[1] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | 1050 / 12 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[1].flours[1].description | Kein Vollkorn, aber kräftiger und dunkler. Gut für Landbrot und Mischungen. | fertig |
+| Mehle · flours.yaml › groups[1].flours[2] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenvollkorn / 11 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[1].flours[2].description | Bindet mehr Wasser und gärt schneller. | fertig |
+| Mehle · flours.yaml › groups[1].flours[3] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Dinkelvollkorn / 12 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[1].flours[3].description | Empfindliches Gluten, sanft falten. Bis ca. 30 % im Brot. | fertig |
+| Mehle · flours.yaml › groups[2].heading (Karte) | LUNA E TERRA | fertig |
+| Mehle · flours.yaml › groups[2].flours[0] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenmehl / 10,6 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[2].flours[0].description | Für helle Brote, gemischt mit stärkerem Mehl. | fertig |
+| Mehle · flours.yaml › groups[2].flours[1] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenvollkorn / 10,6 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[2].flours[1].description | Für den Vollkornanteil im Brot. | fertig |
+| Mehle · flours.yaml › groups[2].flours[2] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Dinkelvollkorn / 14,2 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[2].flours[2].description | Bis ca. 30 % im Brot. | fertig |
+| Mehle · flours.yaml › groups[2].flours[3] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Roggenvollkorn / 9,5 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[2].flours[3].description | Viel Aroma, hält das Brot lange saftig. Zum Füttern vom Starter und für 10–20 % im Brot. | fertig |
+| Mehle · flours.yaml › finePrint (Kleingedrucktes unter den Karten) | Wie stark ein Mehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu. | Entwurf |
+| Mehle · Notiz neben dem Mühlen-Video · FlourTable.astro | hier wird das mehl noch ganz traditionell gemahlen | fertig |
+| Übergang 01 → 02 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.originToMenu | aus diesen mehlen mische ich meine brote. anderes mehl, anderes brot | Entwurf |
+| Kapitel 02 · Überschrift · site.ts › FLOUR_PAGE.chapters.menu.title | Was ich daraus backe | Entwurf |
+| Kapitel 02 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.menu.sub | jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt | Entwurf |
+| Mehl-Übersicht · Karte BR-01 · Überschrift · br-01-weizenbrot.md › title | WEIZENBROT | fertig |
+| Mehl-Übersicht · BR-01 „Pain de Campagne“ · Mehl · br-01-weizenbrot.md › variants[0].flours | T65 + T55 | fertig |
+| Mehl-Übersicht · BR-01 „Pain de Campagne“ · Beschreibung · br-01-weizenbrot.md › variants[0].taste | Krachende Kruste, offene Krume und eine feine Säure. | fertig |
+| Mehl-Übersicht · BR-01 „Weißbrot“ · Mehl · br-01-weizenbrot.md › variants[1].flours | 550 S-Fit | fertig |
+| Mehl-Übersicht · BR-01 „Weißbrot“ · Beschreibung · br-01-weizenbrot.md › variants[1].taste | Hellere Kruste und ein milder, runder Geschmack. | fertig |
+| Mehl-Übersicht · BR-01 „Landbrot“ · Mehl · br-01-weizenbrot.md › variants[2].flours | 550 S-Fit + 1050 | fertig |
+| Mehl-Übersicht · BR-01 „Landbrot“ · Beschreibung · br-01-weizenbrot.md › variants[2].taste | Kräftig gebräunte Kruste, cremefarbene Krume und deutlich mehr Aroma. | fertig |
+| Mehl-Übersicht · Karte BR-02 · Überschrift · br-02-vollkornbrot.md › title | VOLLKORNBROT | fertig |
+| Mehl-Übersicht · BR-02 „Dunkel mit Weizen + Dinkel“ · Mehl · br-02-vollkornbrot.md › variants[0].flours | 1050 + Weizen- und Dinkelvollkorn | fertig |
+| Mehl-Übersicht · BR-02 „Dunkel mit Weizen + Dinkel“ · Beschreibung · br-02-vollkornbrot.md › variants[0].taste | Volles Getreidearoma mit nussiger Dinkelnote. | fertig |
+| Mehl-Übersicht · BR-02 „Dunkel mit Weizen“ · Mehl · br-02-vollkornbrot.md › variants[1].flours | 1050 + Weizenvollkorn | fertig |
+| Mehl-Übersicht · BR-02 „Dunkel mit Weizen“ · Beschreibung · br-02-vollkornbrot.md › variants[1].taste | Dunkle Krume und ein kräftiger, weiziger Geschmack. | fertig |
+| Mehl-Übersicht · BR-02 „Hell mit Weizen + Dinkel“ · Mehl · br-02-vollkornbrot.md › variants[2].flours | T65/T55/550 S-Fit + Weizen- und Dinkelvollkorn | fertig |
+| Mehl-Übersicht · BR-02 „Hell mit Weizen + Dinkel“ · Beschreibung · br-02-vollkornbrot.md › variants[2].taste | Helle Krume, zartere Kruste und die nussige Note vom Dinkel. | fertig |
+| Mehl-Übersicht · BR-02 „Hell mit Weizen“ · Mehl · br-02-vollkornbrot.md › variants[3].flours | T65/T55/550 S-Fit + Weizenvollkorn | fertig |
+| Mehl-Übersicht · BR-02 „Hell mit Weizen“ · Beschreibung · br-02-vollkornbrot.md › variants[3].taste | Helle, lockere Krume. Mild und weizig. | fertig |
+| Mehl-Übersicht · Karte BR-03 · Überschrift · br-03-roggenmischbrot.md › title | ROGGENMISCHBROT | fertig |
+| Mehl-Übersicht · BR-03 „Mischbrot“ · Mehl · br-03-roggenmischbrot.md › variants[0].flours | T65/T55/550 S-Fit + Roggenvollkorn | fertig |
+| Mehl-Übersicht · BR-03 „Mischbrot“ · Beschreibung · br-03-roggenmischbrot.md › variants[0].taste | Feine Roggensäure, helle Kruste und lange frisch. | fertig |
+| Mehl-Übersicht · BR-03 „Bauernbrot“ · Mehl · br-03-roggenmischbrot.md › variants[1].flours | 1050 + Roggenvollkorn | fertig |
+| Mehl-Übersicht · BR-03 „Bauernbrot“ · Beschreibung · br-03-roggenmischbrot.md › variants[1].taste | Dunkle Krume, kräftige Kruste und herzhaft wie vom Bäcker. | fertig |
+| Mehl-Übersicht · Karte BR-05 · Überschrift · br-05-sauerteig-toast.md › overviewTitle | TOAST | fertig |
+| Mehl-Übersicht · BR-05 „Buttertoast“ · Mehl · br-05-sauerteig-toast.md › variants[0].flours | T65/T55/550 S-Fit | fertig |
+| Mehl-Übersicht · BR-05 „Buttertoast“ · Beschreibung · br-05-sauerteig-toast.md › variants[0].taste | Der Klassiker. Weich, fluffig und goldbraun aus der Form. | fertig |
+| Mehl-Übersicht · BR-05 „Dinkelvollkorn“ · Mehl · br-05-sauerteig-toast.md › variants[1].flours | T65/T55/550 S-Fit + Dinkelvollkorn | fertig |
+| Mehl-Übersicht · BR-05 „Dinkelvollkorn“ · Beschreibung · br-05-sauerteig-toast.md › variants[1].taste | Etwas kerniger als der Klassiker, mit nussiger Dinkelnote. | fertig |
+| Mehl-Übersicht · BR-05 „Weizenvollkorn“ · Mehl · br-05-sauerteig-toast.md › variants[2].flours | T65/T55/550 S-Fit + Weizenvollkorn | fertig |
+| Mehl-Übersicht · BR-05 „Weizenvollkorn“ · Beschreibung · br-05-sauerteig-toast.md › variants[2].taste | Herzhafter und kräftiger im Geschmack, mit vollem Getreidearoma. | fertig |
+| Mehl-Übersicht · Augen-Symbol (Touch), vorgelesen · FlourOverview.astro | Krume von ‹brot› ansehen | fertig |
+| Mehl-Übersicht · Foto-Overlay, Name (vorgelesen) · crumbOverlay.ts | Krume: ‹brot› | fertig |
+| Mehl-Übersicht · Foto-Overlay, Foto (vorgelesen) · crumbOverlay.ts | Anschnitt von ‹brot› | fertig |
+| Mehl-Übersicht · Foto-Overlay, X (vorgelesen) · FlourOverview.astro | Schließen | fertig |
+| Mehl-Übersicht · Foto-Overlay ohne Foto · PhotoPlaceholder.astro | foto folgt | fertig |
+| Übergang 02 → 03 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.menuToFinder | und was geht mit dem mehl, das bei dir im schrank steht? | Entwurf |
+| Kapitel 03 · Überschrift · site.ts › FLOUR_PAGE.chapters.finder.title | Was kannst du heute backen? | Entwurf |
+| Kapitel 03 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.finder.sub | auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen | Entwurf |
+| Mehl-Vorrat · Über den Tüten · FlourFinder.astro | ich habe zu hause | Entwurf |
+| Mehl-Vorrat · Tüten, Etiketten (auch im Mehl-Block der Startseite) · flourMixes.ts | T55/T65/550 S-Fit / 1050 / Weizenvollkorn / Dinkelvollkorn / Roggenvollkorn | fertig |
+| Mehl-Vorrat · Zählzeile (vorgelesen) · FlourFinder.astro | kann ich backen: ‹n› von ‹alle› | Entwurf |
+| Mehl-Vorrat · Variante geht nicht (vorgelesen) · FlourFinder.astro | fehlt: ‹mehle› | Entwurf |
+| Mehl-Vorrat · Augen-Symbol (Touch), vorgelesen · BreadList.astro | Foto von ‹brot› ansehen | Entwurf |
+| Mehl-Vorrat · Foto-Overlay, Foto (vorgelesen) · breadPhotoOverlay.ts | Foto: ‹brot› | Entwurf |
+| Mehl-Vorrat · Foto-Overlay, X (vorgelesen) · BreadList.astro | Schließen | Entwurf |
+| Mehl-Vorrat · Foto am Namen ohne Foto · PhotoPlaceholder.astro | foto folgt | fertig |
 
 ## BR-01 Weizenbrot
 
@@ -1416,7 +1443,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Wasser / 365 g | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Starter / 120 g | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Salz / 11 g | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-01-weizenbrot.md | Pain de Campagne / 1 laib, gärkorb rund ø 22 cm / über nacht, ca. 24 h | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-01-weizenbrot.md | Landbrot / 1 laib, gärkorb rund ø 22 cm / über nacht, ca. 24 h | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-01-weizenbrot.md | vorabend | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-01-weizenbrot.md | 5 minstarter raus, füttern | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-01-weizenbrot.md | morgens | Entwurf |
@@ -1428,7 +1455,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-01-weizenbrot.md | nachmittags | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-01-weizenbrot.md | 4–5 hstockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), bis +50 % (5–6 h ab starter) | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-01-weizenbrot.md | abends | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-01-weizenbrot.md | 40 minvorformen, 20 min ruhen, straff formen, naht oben in den gärkorb, vernähen | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-01-weizenbrot.md | 40 minvorformen, 20 min ruhen, straff formen, naht oben in den gärkorb | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-01-weizenbrot.md | 12–14 habgedeckt in den kühlschrank | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 9 · pdf/[sheet].astro aus br-01-weizenbrot.md | tag 2 | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-01-weizenbrot.md | topf 50 min auf 250 °C vorheizen / kalt stürzen, bemehlen, 1 cm einschneiden / 20 min mit deckel 250 °C / 20–25 min ohne deckel 220 °C | Entwurf |
@@ -1442,7 +1469,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Wasser / 400 g | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Starter / 120 g | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 06 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Salz / 11 g | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-02-vollkornbrot.md | Hell mit Weizen / 1 laib, gärkorb rund ø 22 cm / über nacht, ca. 23 h | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-02-vollkornbrot.md | Dunkel mit Weizen + Dinkel / 1 laib, gärkorb rund ø 22 cm / über nacht, ca. 23 h | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-02-vollkornbrot.md | vorabend | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 5 minstarter raus, füttern | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-02-vollkornbrot.md | morgens | Entwurf |
@@ -1454,7 +1481,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-02-vollkornbrot.md | nachmittags | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 3–4 hstockgare, 3× sanft falten alle 30 min (dehnen, dann coil folds), bis +30–40 % (4–5 h ab starter) | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-02-vollkornbrot.md | abends | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 40 minvorformen, 20 min ruhen, straff formen, naht oben in den gärkorb, vernähen | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 40 minvorformen, 20 min ruhen, straff formen, naht oben in den gärkorb | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 12–14 habgedeckt in den kühlschrank | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 9 · pdf/[sheet].astro aus br-02-vollkornbrot.md | tag 2 | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-02-vollkornbrot.md | topf 50 min auf 250 °C vorheizen / kalt stürzen, bemehlen, 1 cm einschneiden / 20 min mit deckel 250 °C / 25–30 min ohne deckel 220 °C | Entwurf |
@@ -1479,7 +1506,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | nachmittags | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 3,5–4 hstockgare, 3–4× sanft falten alle 30 min (dehnen, dann coil folds, 4,5–5 h ab starter) | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | abends | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 40 minvorformen, 20 min ruhen, straff formen, naht oben in den gärkorb, vernähen | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 40 minvorformen, 20 min ruhen, straff formen, naht oben in den gärkorb | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 12–14 habgedeckt in den kühlschrank | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 9 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | tag 2 | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | topf 50 min auf 250 °C vorheizen / kalt stürzen, bemehlen, 1 cm einschneiden / 15–20 min mit deckel 250 °C / 25–30 min ohne deckel 220 °C, letzte 10 min ohne topf aufs rost | Entwurf |
@@ -1510,7 +1537,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-04-saatenbrot.md | 4–5 hstockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), bis +30–40 % (5–6 h ab starter) | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-04-saatenbrot.md | abends | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-04-saatenbrot.md | 35 minvorformen, 20 min ruhen, straff formen | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-04-saatenbrot.md | 5 minoben anfeuchten, in leinsamen, saatenseite unten in gärkorb, vernähen | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-04-saatenbrot.md | 5 minoben anfeuchten, in leinsamen, saatenseite unten in gärkorb | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-04-saatenbrot.md | 12–14 habgedeckt in kühlschrank | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 11 · pdf/[sheet].astro aus br-04-saatenbrot.md | tag 2 | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 11 (aus Arbeitsgang 110) · pdf/[sheet].astro aus br-04-saatenbrot.md | topf 50 min auf 250 °C vorheizen / kalt stürzen, bemehlen, 1 cm einschneiden / 20 min mit deckel 250 °C / 25–30 min ohne deckel 220 °C | Entwurf |
@@ -1533,7 +1560,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | kochstück, mehl, haferdrink, starter + zucker mischen, 30 min ruhen | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tageszeit ab Zeile 5 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | mittags | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | stockgare warm bis +50 % (3–4 h ab kneten), nach 30 min einmal dehnen (dinkel 2,5–3,5 h) | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 3–4 hstockgare warm bis +50 %, nach 30 min einmal dehnen (dinkel 2,5–3,5 h) | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | nachmittags | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 30 min3 gleiche stücke, rund formen, 15 min ruhen, flach drücken, eng aufrollen, naht unten in die gefettete form | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 3–4 hstückgare bis 1,5–2 cm unter den rand, deckel drauf | Entwurf |

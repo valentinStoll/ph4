@@ -92,7 +92,7 @@ row('Navigation · offenes Menü, vorgelesen · morphNav.ts', 'Rezepte', F);
 row('Navigation · erster Eintrag · MorphNav.astro', 'Start', F);
 row(
   'Navigation · weitere Einträge · MorphNav.astro',
-  'Titel von Starter und allen Rezepten (siehe dort)',
+  'Titel von Starter, Mehl und allen Rezepten (siehe dort)',
   F,
 );
 row('Navigation · Marke bei unveröffentlichten Rezepten · DraftTag.astro', 'entwurf', F);
@@ -408,6 +408,19 @@ starter.jarStages.forEach((s, i) =>
 );
 row('Starter · Glas, Skala · StarterJar.astro', 'start / ×2', F);
 row('Starter · Knopf (der einzige auf der Startseite) · index.astro', 'So füttere ich ihn', F);
+row('Mehl · Überschrift · site.ts › FLOUR_PAGE.homeBlock.heading', 'Dann das Mehl', E);
+row(
+  'Mehl · Satz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.homeBlock.sentence',
+  'Welche Mehle ich benutze, was ich daraus backe und welches Brot mit deinem Mehl geht.',
+  E,
+);
+row('Mehl · Knopf zur Mehl-Seite · site.ts › FLOUR_PAGE.homeBlock.link', 'Alles zum Mehl', F);
+row('Mehl · Tüten, vorgelesen · HomeFlourBlock.astro', 'Mehle im Mehl-Finder', E);
+row(
+  'Mehl · Tüten (je ein Link zum Mehl-Finder mit diesem Mehl) · flourMixes.ts',
+  'Etiketten wie im Mehl-Finder (siehe Mehl)',
+  F,
+);
 row('Rezepte · Überschrift · index.astro', 'Rezepte', F);
 row('Über pH4 · Überschrift · index.astro', 'Über pH4', F);
 row('Rezepte · Zähler · index.astro', `${recipes.length} brote`, F);
@@ -419,102 +432,6 @@ for (const { file, data } of recipes) {
     F,
   );
   if (!data.published) row(`Rezepte · Zeile ${data.code} · Marke · DraftTag.astro`, 'entwurf', F);
-}
-row(
-  'Mehl-Übersicht · Überschrift (ausklappbar) · FlourOverview.astro',
-  'Anderes Mehl, anderes Brot',
-  F,
-);
-// Round 7, block 41: one menu card per recipe (heading, then flour → bread
-// name and Valentin's description per variant).
-for (const { file, data } of recipes) {
-  if (data.variants.length < 2) continue;
-  row(
-    `Mehl-Übersicht · Karte ${data.code} · Überschrift · ${file} › ${data.overviewTitle ? 'overviewTitle' : 'title'}`,
-    (data.overviewTitle ?? data.title).toUpperCase(),
-    F,
-  );
-  data.variants.forEach((v, i) => {
-    row(
-      `Mehl-Übersicht · ${data.code} „${v.label}“ · Mehl · ${file} › variants[${i}].flours`,
-      v.flours ?? 'aus variantAxes',
-      F,
-    );
-    row(
-      `Mehl-Übersicht · ${data.code} „${v.label}“ · Beschreibung · ${file} › variants[${i}].taste`,
-      v.taste ?? 'TODO(valentin): beschreibung',
-      v.taste ? auto(v.taste, F) : T,
-    );
-  });
-}
-// Round 12, block 72: touch eye and photo overlay (screen-reader texts).
-row(
-  'Mehl-Übersicht · Augen-Symbol (Touch), vorgelesen · FlourOverview.astro',
-  'Krume von <brot> ansehen',
-  F,
-);
-row('Mehl-Übersicht · Foto-Overlay, Name (vorgelesen) · crumbOverlay.ts', 'Krume: <brot>', F);
-row(
-  'Mehl-Übersicht · Foto-Overlay, Foto (vorgelesen) · crumbOverlay.ts',
-  'Anschnitt von <brot>',
-  F,
-);
-row('Mehl-Übersicht · Foto-Overlay, X (vorgelesen) · FlourOverview.astro', 'Schließen', F);
-row('Mehl-Übersicht · Foto-Overlay ohne Foto · PhotoPlaceholder.astro', 'foto folgt', F);
-// "Was kann ich heute backen?": version 05 built in (FlourFinder.astro,
-// src/components/flour-finder/), replacing FlourPantry.astro (2026-12-20).
-row('Mehl-Vorrat · Überschrift (ausklappbar) · FlourFinder.astro', 'Was kann ich heute backen?', F);
-row('Mehl-Vorrat · Über den Tüten · FlourFinder.astro', 'ich habe zu hause', E);
-row(
-  'Mehl-Vorrat · Tüten, Etiketten · flourMixes.ts',
-  'T55/T65/550 S-Fit / 1050 / Weizenvollkorn / Dinkelvollkorn / Roggenvollkorn',
-  F,
-);
-row(
-  'Mehl-Vorrat · Zählzeile (vorgelesen) · FlourFinder.astro',
-  'kann ich backen: <n> von <alle>',
-  E,
-);
-row('Mehl-Vorrat · Variante geht nicht (vorgelesen) · FlourFinder.astro', 'fehlt: <mehle>', E);
-row(
-  'Mehl-Vorrat · Augen-Symbol (Touch), vorgelesen · BreadList.astro',
-  'Foto von <brot> ansehen',
-  E,
-);
-row('Mehl-Vorrat · Foto-Overlay, Foto (vorgelesen) · breadPhotoOverlay.ts', 'Foto: <brot>', E);
-row('Mehl-Vorrat · Foto-Overlay, X (vorgelesen) · BreadList.astro', 'Schließen', E);
-row('Mehl-Vorrat · Foto am Namen ohne Foto · PhotoPlaceholder.astro', 'foto folgt', F);
-// Round 12, block 76: the sheet with both Mehl sections.
-row('Alles zum Mehl · Kopfzeile des Blatts · index.astro', 'ALLES ZUM MEHL', F);
-// Home section "Mehle" (FlourTable.astro), directly above the FAQ (round 5, block 22).
-const flours = YAML.parse(readFileSync('src/content/flours/flours.yaml', 'utf8'));
-{
-  const fl = 'Mehle · flours.yaml';
-  const st = flours.draft ? E : F;
-  row('Mehle · Überschrift (ausklappbar) · FlourTable.astro', 'Mehle', F);
-  row(`${fl} › intro`, flours.intro, st);
-  // Round 7, block 49: one card per brand, Valentin's lines verbatim.
-  flours.groups.forEach((group, g) => {
-    row(
-      `${fl} › groups[${g}].heading (Karte${group.video ? ', mit Mühlenvideo' : ''})`,
-      group.heading.toUpperCase(),
-      F,
-    );
-    group.flours.forEach((flour, f) => {
-      row(
-        `${fl} › groups[${g}].flours[${f}] (Name / Eiweiß; Ballaststoffe nicht angezeigt)`,
-        `${flour.name} / ${flour.protein} Eiweiß`,
-        F,
-      );
-      row(`${fl} › groups[${g}].flours[${f}].description`, flour.description, F);
-    });
-  });
-  row(`${fl} › finePrint (Kleingedrucktes unter den Karten)`, flours.finePrint, st);
-  row(
-    'Mehle · Notiz neben dem Mühlen-Video · FlourTable.astro',
-    'hier wird das mehl noch ganz traditionell gemahlen',
-    F,
-  );
 }
 row('Was ich gelernt habe · Überschrift · HomeLessons.astro', 'Was ich gelernt habe', F);
 // Topics in the order of src/lib/faqTopics.ts (read as text, no TS import).
@@ -669,6 +586,162 @@ if (starter.feedGuide) {
     row('Merkhilfe · Zeile darunter · st-00-starter.md › feedGuideNote', starter.feedGuideNote, F);
 }
 row('Knopf unten · starter.astro', 'Zu allen Rezepten', F);
+
+// ---------- Flour page ----------
+// Since 2026-12-21 "Alles zum Mehl" is the page /mehl/ (src/pages/mehl.astro).
+group('Mehl', 'Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.');
+row('Browser-Tab und Link-Vorschau · Titel · mehl.astro', 'Mehl · pH4', F);
+row(
+  'Suchmaschinen und Link-Vorschau · Beschreibung · site.ts › META_DESCRIPTIONS.mehl',
+  'Woher meine Mehle kommen, welche Brote ich daraus backe und was du mit deinem Mehl heute backen kannst.',
+  E,
+);
+row(
+  'Link-Vorschau-Bild · Code / Titel / Zeile · og/[slug].astro',
+  'MH-00 / Mehl / MH-00 / mühlen und marken / mehl-finder',
+  E,
+);
+row('Navigation · Eintrag · MorphNav.astro', 'Mehl', F);
+row('Kopf · Code · site.ts › FLOUR_PAGE.code', 'MH-00', E);
+row('Kopf · Überschrift · site.ts › FLOUR_PAGE.title', 'Mehl', F);
+row(
+  'Kopf · Einleitung (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.intro',
+  'Vom Korn zum Brot. Woher meine Mehle kommen, was ich daraus backe und was du mit deinem Mehl heute backen kannst.',
+  E,
+);
+row('Kopf · Kapitelliste, vorgelesen · mehl.astro', 'Kapitel', E);
+row(
+  'Kopf · Kapitelliste (Nummer und Überschrift, je ein Link) · mehl.astro',
+  '01 Woher meine Mehle kommen / 02 Was ich daraus backe / 03 Was kannst du heute backen?',
+  E,
+);
+row(
+  'Kapitel 01 · Überschrift · site.ts › FLOUR_PAGE.chapters.origin.title',
+  'Woher meine Mehle kommen',
+  E,
+);
+row(
+  'Kapitel 01 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.origin.sub',
+  'wo ich mein Mehl kaufe, jedes Mehl mit seinem Eiweiß und wofür ich es nehme',
+  E,
+);
+// Chapter 01 "Woher meine Mehle kommen" (FlourTable.astro).
+const flours = YAML.parse(readFileSync('src/content/flours/flours.yaml', 'utf8'));
+{
+  const fl = 'Mehle · flours.yaml';
+  const st = flours.draft ? E : F;
+  row(`${fl} › intro`, flours.intro, st);
+  // Round 7, block 49: one card per brand, Valentin's lines verbatim.
+  flours.groups.forEach((group, g) => {
+    row(
+      `${fl} › groups[${g}].heading (Karte${group.video ? ', mit Mühlenvideo' : ''})`,
+      group.heading.toUpperCase(),
+      F,
+    );
+    group.flours.forEach((flour, f) => {
+      row(
+        `${fl} › groups[${g}].flours[${f}] (Name / Eiweiß; Ballaststoffe nicht angezeigt)`,
+        `${flour.name} / ${flour.protein} Eiweiß`,
+        F,
+      );
+      row(`${fl} › groups[${g}].flours[${f}].description`, flour.description, F);
+    });
+  });
+  row(`${fl} › finePrint (Kleingedrucktes unter den Karten)`, flours.finePrint, st);
+  row(
+    'Mehle · Notiz neben dem Mühlen-Video · FlourTable.astro',
+    'hier wird das mehl noch ganz traditionell gemahlen',
+    F,
+  );
+}
+row(
+  'Übergang 01 → 02 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.originToMenu',
+  'aus diesen mehlen mische ich meine brote. anderes mehl, anderes brot',
+  E,
+);
+row(
+  'Kapitel 02 · Überschrift · site.ts › FLOUR_PAGE.chapters.menu.title',
+  'Was ich daraus backe',
+  E,
+);
+row(
+  'Kapitel 02 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.menu.sub',
+  'jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt',
+  E,
+);
+// Round 7, block 41: one menu card per recipe (heading, then flour → bread
+// name and Valentin's description per variant).
+for (const { file, data } of recipes) {
+  if (data.variants.length < 2) continue;
+  row(
+    `Mehl-Übersicht · Karte ${data.code} · Überschrift · ${file} › ${data.overviewTitle ? 'overviewTitle' : 'title'}`,
+    (data.overviewTitle ?? data.title).toUpperCase(),
+    F,
+  );
+  data.variants.forEach((v, i) => {
+    row(
+      `Mehl-Übersicht · ${data.code} „${v.label}“ · Mehl · ${file} › variants[${i}].flours`,
+      v.flours ?? 'aus variantAxes',
+      F,
+    );
+    row(
+      `Mehl-Übersicht · ${data.code} „${v.label}“ · Beschreibung · ${file} › variants[${i}].taste`,
+      v.taste ?? 'TODO(valentin): beschreibung',
+      v.taste ? auto(v.taste, F) : T,
+    );
+  });
+}
+// Round 12, block 72: touch eye and photo overlay (screen-reader texts).
+row(
+  'Mehl-Übersicht · Augen-Symbol (Touch), vorgelesen · FlourOverview.astro',
+  'Krume von <brot> ansehen',
+  F,
+);
+row('Mehl-Übersicht · Foto-Overlay, Name (vorgelesen) · crumbOverlay.ts', 'Krume: <brot>', F);
+row(
+  'Mehl-Übersicht · Foto-Overlay, Foto (vorgelesen) · crumbOverlay.ts',
+  'Anschnitt von <brot>',
+  F,
+);
+row('Mehl-Übersicht · Foto-Overlay, X (vorgelesen) · FlourOverview.astro', 'Schließen', F);
+row('Mehl-Übersicht · Foto-Overlay ohne Foto · PhotoPlaceholder.astro', 'foto folgt', F);
+row(
+  'Übergang 02 → 03 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.menuToFinder',
+  'und was geht mit dem mehl, das bei dir im schrank steht?',
+  E,
+);
+row(
+  'Kapitel 03 · Überschrift · site.ts › FLOUR_PAGE.chapters.finder.title',
+  'Was kannst du heute backen?',
+  E,
+);
+row(
+  'Kapitel 03 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.finder.sub',
+  'auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen',
+  E,
+);
+// "Was kann ich heute backen?": version 05 built in (FlourFinder.astro,
+// src/components/flour-finder/), replacing FlourPantry.astro (2026-12-20).
+row('Mehl-Vorrat · Über den Tüten · FlourFinder.astro', 'ich habe zu hause', E);
+row(
+  'Mehl-Vorrat · Tüten, Etiketten (auch im Mehl-Block der Startseite) · flourMixes.ts',
+  'T55/T65/550 S-Fit / 1050 / Weizenvollkorn / Dinkelvollkorn / Roggenvollkorn',
+  F,
+);
+row(
+  'Mehl-Vorrat · Zählzeile (vorgelesen) · FlourFinder.astro',
+  'kann ich backen: <n> von <alle>',
+  E,
+);
+row('Mehl-Vorrat · Variante geht nicht (vorgelesen) · FlourFinder.astro', 'fehlt: <mehle>', E);
+row(
+  'Mehl-Vorrat · Augen-Symbol (Touch), vorgelesen · BreadList.astro',
+  'Foto von <brot> ansehen',
+  E,
+);
+row('Mehl-Vorrat · Foto-Overlay, Foto (vorgelesen) · breadPhotoOverlay.ts', 'Foto: <brot>', E);
+row('Mehl-Vorrat · Foto-Overlay, X (vorgelesen) · BreadList.astro', 'Schließen', E);
+row('Mehl-Vorrat · Foto am Namen ohne Foto · PhotoPlaceholder.astro', 'foto folgt', F);
 
 // ---------- Recipes ----------
 const recipeHtml = (slug) => readFileSync(join('dist/rezepte', slug, 'index.html'), 'utf8');
