@@ -120,6 +120,7 @@ row(
 );
 row('Fragen · Markierung · Tag.astro (Inhalt aus den Fragen)', 'ging schief', F);
 row('Fragen · Markierung · Tag.astro (Inhalt aus den Fragen)', 'abkürzung', F);
+row('Fragen · Markierung · Tag.astro (Inhalt aus den Fragen)', 'faustregel', F);
 row('Fragen · Aufklapp-Zeichen · FaqItem.astro', '+', F);
 row('Rezeptseite · Hero · Marke bei unveröffentlichten Rezepten · DraftTag.astro', 'entwurf', F);
 row(

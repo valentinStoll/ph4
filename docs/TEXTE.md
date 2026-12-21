@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-21. Gesamt: **1501 Texte**, davon **419 fertig**, **1069 Entwurf**, **13 TODO(valentin)**.
+Stand: 2026-12-21. Gesamt: **1495 Texte**, davon **420 fertig**, **1062 Entwurf**, **13 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -22,7 +22,7 @@ Weitere Hinweise:
 
 Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hier einmal und werden bei den einzelnen Seiten nicht wiederholt.
 
-78 Texte: 71 fertig, 2 Entwurf, 5 TODO(valentin).
+79 Texte: 72 fertig, 2 Entwurf, 5 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -49,6 +49,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezept-Foto · Hinweis bei Mehl-Varianten ohne eigenes Foto · rezepte/[slug].astro | foto folgt | fertig |
 | Fragen · Markierung · Tag.astro (Inhalt aus den Fragen) | ging schief | fertig |
 | Fragen · Markierung · Tag.astro (Inhalt aus den Fragen) | abkürzung | fertig |
+| Fragen · Markierung · Tag.astro (Inhalt aus den Fragen) | faustregel | fertig |
 | Fragen · Aufklapp-Zeichen · FaqItem.astro | + | fertig |
 | Rezeptseite · Hero · Marke bei unveröffentlichten Rezepten · DraftTag.astro | entwurf | fertig |
 | Rezeptseite · Umschalter · Beschriftung Mehl (nur bei mehr als einer Mehl-Variante) · RecipeToggles.astro | mehl | fertig |
@@ -107,7 +108,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-157 Texte: 64 fertig, 93 Entwurf, 0 TODO(valentin).
+150 Texte: 64 fertig, 86 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -160,114 +161,107 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Erste Schritte | fertig |
 | Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[0].question | Ich will anfangen. Was sollte ich wissen? | Entwurf |
 | Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[0].answer | Probier es einfach aus. Es ist wirklich gar nicht so schwer, und du hast schnell Erfolge. Bei mir hat tatsächlich schon das allererste Brot richtig gut geklappt. Die ganzen Feinheiten lernst du im Prozess, und du entwickelst langsam ein Verständnis dafür, worauf es wirklich ankommt. | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[1].question | Woher bekomme ich einen Starter? | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[1].answer | Ich habe meinen Starter bei der KEEK Bakkerij in Utrecht gekauft. Der Starter ist bereits über 10 Jahre alt. Das ist der einfachste und schnellste Weg, um an eine schon richtig aktive Sauerteigkultur zu kommen. | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 2 · general.md › entries[1].answer | Ehrlich gesagt habe ich keine andere Möglichkeit getestet. Ich habe einfach einmal einen gekauft und pflege ihn seitdem. Ich würde dir also empfehlen, bei deiner Bäckerei vor Ort oder bei Freunden nachzufragen. | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[2].question | Wie oft backe ich, und passt das in den Alltag? | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[2].answer | Ich backe in der Regel 1 bis 2 Mal die Woche, meistens direkt 2 Brote auf einmal. Das lässt sich eigentlich gut in den Alltag integrieren, gerade wenn man mal einen Nachmittag in der Woche von zu Hause aus lernen oder arbeiten kann. | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 2 · general.md › entries[2].answer | Abends den Starter rausstellen, morgens füttern und am Nachmittag einmal kurz den Teig machen. Dann lerne ich meistens weiter und gehe alle 30 Minuten kurz in die Küche, um den Teig zu falten. | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 3 · general.md › entries[2].answer | Auf den ersten Blick wirkt das alles sehr aufwendig, aber die meiste Zeit wartest du einfach und lässt den Teig arbeiten. | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[3].question | Was ist dein Lieblingsbrot? | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[3].answer | Momentan ist mein Lieblingsbrot das Saatenbrot. Aber ein klassisches, reines Weizenbrot ist auch immer richtig gut. | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[1].question | Wie oft backe ich, und passt das in den Alltag? | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[1].answer | Ich backe in der Regel 1 bis 2 Mal die Woche, meistens direkt 2 Brote auf einmal. Das lässt sich eigentlich gut in den Alltag integrieren, gerade wenn man mal einen Nachmittag in der Woche von zu Hause aus lernen oder arbeiten kann. | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 2 · general.md › entries[1].answer | Abends den Starter rausstellen, morgens füttern und am Nachmittag einmal kurz den Teig machen. Dann lerne ich meistens weiter und gehe alle 30 Minuten kurz in die Küche, um den Teig zu falten. | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 3 · general.md › entries[1].answer | Auf den ersten Blick wirkt das alles sehr aufwendig, aber die meiste Zeit wartest du einfach und lässt den Teig arbeiten. | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[2].question | Was brauche ich am Anfang? | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[2].answer | Ich kann gar nicht genau sagen, was man am Anfang wirklich braucht. Als ich angefangen habe, habe ich direkt ein Sauerteig-Starter-Kit mit Gärkorb, Starterglas, Messer und Topf bekommen. Mehr braucht man definitiv nicht. | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 2 · general.md › entries[2].answer | Gläser | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 3 · general.md › entries[2].answer | Was die Arbeit angenehmer macht, sind 2 bis 3 alte Gläser für den Starter, da tun es auch Joghurtgläser. | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 4 · general.md › entries[2].answer | Topf | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 5 · general.md › entries[2].answer | Als Topf habe ich mir damals einfach einen Gusseisentopf von Ikea geholt. Der kostet unter 50 € und macht seinen Job wirklich gut. Ich habe ehrlich gesagt keinen Unterschied zu einem Topf von Le Creuset gemerkt, außer dass der deutlich cooler aussieht, haha. | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 6 · general.md › entries[2].answer | Rühren und Kneten | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 7 · general.md › entries[2].answer | Den Danish Dough Whisk, also diesen Stab zum Umrühren, finde ich dagegen extrem unpraktisch und verwende ihn kaum. Ich rühre am Anfang lieber alles mit einem Löffel um und knete den Teig dann mit der Hand. | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 8 · general.md › entries[2].answer | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 9 · general.md › entries[2].answer | Gärkorb | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 10 · general.md › entries[2].answer | Entwurf: Einen Gärkorb würde ich mir von Anfang an besorgen, weil er für die Gare wirklich wichtig ist. Im Notfall geht am Anfang aber auch eine Schüssel. Was du dabei beachten solltest, steht weiter unten bei der Frage zum zu kleinen Gärkorb. | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 11 · general.md › entries[2].answer | Für den Anfang | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 12 · general.md › entries[2].answer | Zusammengefasst tun es für den Anfang ein Gärkorb und ein Glas für den Starter. Einen Gusseisentopf kannst du dir besorgen, wenn du merkst, dass dir das Backen Spaß macht. Vorher reicht auch eine Schale Wasser im Ofen, so wie beim Ciabatta. | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[3].question | Welches Equipment benutze ich? | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[3].answer | Das sind die Sachen, mit denen ich backe. Die Knetmaschine hilft und macht es entspannter, vor allem beim Toast, den man länger kneten muss. | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Name · general.md › entries[3].equipment[0].name | Gärkorb rund | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Maß (Breite) · general.md › entries[3].equipment[0].width | ø 22 cm | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Maß (Höhe) · general.md › entries[3].equipment[0].height | 9,5 cm | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Name · general.md › entries[3].equipment[1].name | Gärkorb oval | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Maß (Breite) · general.md › entries[3].equipment[1].width | 25 cm | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Maß (Höhe) · general.md › entries[3].equipment[1].height | 15 cm | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Zusatzzeile · general.md › entries[3].equipment[1].detail | 8 cm hoch | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Name · general.md › entries[3].equipment[2].name | Ikea VARDAGEN Topf | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Maß (Breite) · general.md › entries[3].equipment[2].width | ø 22 cm | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Maß (Höhe) · general.md › entries[3].equipment[2].height | 11 cm | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Zusatzzeile · general.md › entries[3].equipment[2].detail | gusseisen, 3 l | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 4 · Name · general.md › entries[3].equipment[3].name | Le Creuset ovaler Bräter | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 4 · Maß (Breite) · general.md › entries[3].equipment[3].width | 29 cm | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 4 · Zusatzzeile · general.md › entries[3].equipment[3].detail | gusseisen, 4,7 l | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Name · general.md › entries[3].equipment[4].name | Städter Brotbackform mit Deckel | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Maß (Breite) · general.md › entries[3].equipment[4].width | 21,5 cm | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Maß (Höhe) · general.md › entries[3].equipment[4].height | 11 cm | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Zusatzzeile · general.md › entries[3].equipment[4].detail | edelstahl, 12 cm breit, 2,36 l | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 6 · Name · general.md › entries[3].equipment[5].name | Starterglas | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 7 · Name · general.md › entries[3].equipment[6].name | Klinge | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 8 · Name · general.md › entries[3].equipment[7].name | Knetmaschine | Entwurf |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Starter | fertig |
-| Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · general.md › entries[4].tag | ging schief | fertig |
-| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[4].question | Da steht Flüssigkeit auf meinem Starter. Ist der kaputt? | Entwurf |
-| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[4].answer | Das ist ganz normal. Der Starter wurde einfach länger nicht gefüttert. Ich schütte die Flüssigkeit weg und füttere ihn wie gewohnt. Es kann ein paar Fütterungen dauern, bis er wieder bei alter Stärke ist. | Entwurf |
-| Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · general.md › entries[5].tag | abkürzung | fertig |
-| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[5].question | Welcher Teil des Starters kommt zurück in den Kühlschrank? | Entwurf |
-| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[5].answer | Ich möchte immer einen möglichst aktiven und gesunden Starter behalten. Deshalb nehme ich direkt beim Teigmischen eine kleine Menge vom aktiven Starter und füttere sie nochmal im Verhältnis 1:1:1. Dann lasse ich sie noch 1 h bei Zimmertemperatur stehen, bevor sie in den Kühlschrank kommt. Dort lasse ich den Starter bis zu einer Woche, aber meistens brauche ich ihn eh schon vorher wieder. | Entwurf |
+| Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · general.md › entries[4].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[4].question | Woher bekomme ich einen Starter? | Entwurf |
+| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[4].answer | Ich habe meinen Starter bei der KEEK Bakkerij in Utrecht gekauft. Der Starter ist bereits über 10 Jahre alt. Das ist der einfachste und schnellste Weg, um an eine schon richtig aktive Sauerteigkultur zu kommen. | Entwurf |
+| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 2 · general.md › entries[4].answer | Ehrlich gesagt habe ich keine andere Möglichkeit getestet. Ich habe einfach einmal einen gekauft und pflege ihn seitdem. Ich würde dir also empfehlen, bei deiner Bäckerei vor Ort oder bei Freunden nachzufragen. | Entwurf |
+| Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · general.md › entries[5].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[5].question | Da steht Flüssigkeit auf meinem Starter. Ist der kaputt? | Entwurf |
+| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[5].answer | Das ist ganz normal. Der Starter wurde einfach länger nicht gefüttert. Ich schütte die Flüssigkeit weg und füttere ihn wie gewohnt. Es kann ein paar Fütterungen dauern, bis er wieder bei alter Stärke ist. | Entwurf |
 | Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · general.md › entries[6].tag | abkürzung | fertig |
 | Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[6].question | Mein Starter ist zu früh fertig. | Entwurf |
 | Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[6].answer | Wenn du nicht die Möglichkeit hast, den Starter später zu füttern, kannst du ihn auch einfach in einem höheren Verhältnis wie 1:5:5 füttern. Dadurch hat er mehr Futter und braucht entsprechend länger, bis er an seinem Peak ankommt. Bei so einem Verhältnis würde ich je nach Temperatur grob von 10–16 h ausgehen. Im Sommer schneller, im Winter langsamer. | Entwurf |
-| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[7].question | Was ist Discard, und muss ich den wegwerfen? | Entwurf |
-| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[7].answer | Discard ist der Teil, der jedes Mal beim Füttern des Starters übrig bleibt. Man muss ihn nicht wegschmeißen, man kann ihn auch sammeln und für andere Rezepte verwenden. Damit habe ich allerdings selbst noch keine Erfahrung gemacht. | Entwurf |
-| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 2 · general.md › entries[7].answer | Schau einfach mal auf TikTok oder in Instagram-Reels. Das ist immer eine gute Inspirationsquelle für neue und ausgefallene Sauerteig-Rezepte. | Entwurf |
+| Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · general.md › entries[7].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[7].question | Welcher Teil des Starters kommt zurück in den Kühlschrank? | Entwurf |
+| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[7].answer | Ich möchte immer einen möglichst aktiven und gesunden Starter behalten. Deshalb nehme ich direkt beim Teigmischen eine kleine Menge vom aktiven Starter und füttere sie nochmal im Verhältnis 1:1:1. Dann lasse ich sie noch 1 h bei Zimmertemperatur stehen, bevor sie in den Kühlschrank kommt. Dort lasse ich den Starter bis zu einer Woche, aber meistens brauche ich ihn eh schon vorher wieder. | Entwurf |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Teig & Gare | fertig |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[8].question | Woran erkenne ich, dass die Stockgare fertig ist? | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[8].answer | Vor allem am Volumen. Bei hellem Teig sind es etwa 50 % mehr, bei Vollkorn oder Saaten eher 30 bis 40 %. Am einfachsten markierst du dir den Anfangsstand mit einem Klebeband am Gefäß. Außerdem ist der Teig dann schön gewölbt und hat am Rand und an der Oberfläche Blasen. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[9].tag | abkürzung | fertig |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[9].question | Wie wird das Brot fluffiger? | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[9].answer | Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres Mehl gebracht. Welche Mehle ich benutze, findest du weiter oben. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[8].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[8].question | Geht es beim Toast auch ohne Kochstück? | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[8].answer | Das Kochstück kannst du auch weglassen. Dann gibst du die 25 g Mehl und die 125 g Haferdrink einfach direkt mit in den Teig. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[9].tag | faustregel | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[9].question | Woran erkenne ich, dass die Stockgare fertig ist? | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[9].answer | Vor allem am Volumen. Bei hellem Teig sind es etwa 50 % mehr, bei Vollkorn oder Saaten eher 30 bis 40 %. Am einfachsten markierst du dir den Anfangsstand mit einem Klebeband am Gefäß. Außerdem ist der Teig dann schön gewölbt und hat am Rand und an der Oberfläche Blasen. | Entwurf |
 | Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[10].tag | abkürzung | fertig |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[10].question | Mild oder sauer, woran liegt das? | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[10].answer | Es kommt immer darauf an. Als grobe Regel kann man sich aber merken, dass ein Teig, der warm und kurz geht, eher mild wird. Geht er lange und kalt, zum Beispiel über Nacht im Kühlschrank, wird das Brot saurer und aromatischer. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[11].tag | abkürzung | fertig |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[11].question | Mein Gärkorb ist eigentlich zu klein. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[11].answer | Wenn der Gärkorb schon von Beginn an mehr als zu zwei Dritteln gefüllt ist, wäre ich vorsichtig. Der Teig geht im Kühlschrank nochmal ein bisschen auf, und übergelaufener Teig im Kühlschrank macht keinen Spaß. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 2 · general.md › entries[11].answer | Du kannst dir aber auch einen Gärkorb aus einem Nudelsieb und einem gut bemehlten Küchentuch bauen. Das funktioniert genauso. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 3 · general.md › entries[11].answer | Zur Not kannst du den Teig auch einfach über Nacht in eine Schüssel geben, so habe ich auch angefangen. Allerdings kommt dann keine Luft an den Teig, und er bleibt klebrig und lässt sich schlecht stürzen und einschneiden. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[12].tag | ging schief | fertig |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[12].question | Der Teig klebt am Gärkorb fest. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[12].answer | Ich würde auf jeden Fall empfehlen, das Gärkörbchen richtig großzügig zu bemehlen, genauso wie den Topf. Hau lieber etwas zu viel Mehl drauf, es darf gerne überall eine richtige Schicht sein. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 2 · general.md › entries[12].answer | Durch die Feuchtigkeit im Kühlschrank ist die Gefahr groß, dass der Teig am Gärkorb hängen bleibt. Und nichts ist ärgerlicher, als wenn ein perfektes Brot im letzten Schritt beim Stürzen in den Topf aufreißt. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 3 · general.md › entries[12].answer | Hab keine Angst vor zu viel Mehl. Nach dem Backen kannst du es ganz einfach wieder abklopfen. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[13].tag | ging schief | fertig |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[13].question | Welcher Fehler ist mir am häufigsten passiert? | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[13].answer | Zu wenig Spannung beim Formen. Der Laib läuft dann im Topf in die Breite, statt nach oben zu gehen. Deshalb forme ich ihn erst vor, lasse ihn kurz ruhen und forme ihn dann richtig straff. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[14].tag | abkürzung | fertig |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[14].question | Geht es beim Toast auch ohne Kochstück? | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[14].answer | Das Kochstück kannst du auch weglassen. Dann gibst du die 25 g Mehl und die 125 g Haferdrink einfach direkt mit in den Teig. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[10].question | Mein Gärkorb ist eigentlich zu klein. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[10].answer | Wenn der Gärkorb schon von Beginn an mehr als zu zwei Dritteln gefüllt ist, wäre ich vorsichtig. Der Teig geht im Kühlschrank nochmal ein bisschen auf, und übergelaufener Teig im Kühlschrank macht keinen Spaß. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 2 · general.md › entries[10].answer | Du kannst dir aber auch einen Gärkorb aus einem Nudelsieb und einem gut bemehlten Küchentuch bauen. Das funktioniert genauso. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 3 · general.md › entries[10].answer | Zur Not kannst du den Teig auch einfach über Nacht in eine Schüssel geben, so habe ich auch angefangen. Allerdings kommt dann keine Luft an den Teig, und er bleibt klebrig und lässt sich schlecht stürzen und einschneiden. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[11].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[11].question | Der Teig klebt am Gärkorb fest. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[11].answer | Ich würde auf jeden Fall empfehlen, das Gärkörbchen richtig großzügig zu bemehlen, genauso wie den Topf. Hau lieber etwas zu viel Mehl drauf, es darf gerne überall eine richtige Schicht sein. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 2 · general.md › entries[11].answer | Durch die Feuchtigkeit im Kühlschrank ist die Gefahr groß, dass der Teig am Gärkorb hängen bleibt. Und nichts ist ärgerlicher, als wenn ein perfektes Brot im letzten Schritt beim Stürzen in den Topf aufreißt. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 3 · general.md › entries[11].answer | Hab keine Angst vor zu viel Mehl. Nach dem Backen kannst du es ganz einfach wieder abklopfen. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[12].tag | faustregel | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[12].question | Mild oder sauer, woran liegt das? | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[12].answer | Es kommt immer darauf an. Als grobe Regel kann man sich aber merken, dass ein Teig, der warm und kurz geht, eher mild wird. Geht er lange und kalt, zum Beispiel über Nacht im Kühlschrank, wird das Brot saurer und aromatischer. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[13].tag | faustregel | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[13].question | Wie wird das Brot fluffiger? | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[13].answer | Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres Mehl gebracht. Welche Mehle ich benutze, findest du weiter oben. | Entwurf |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Backen & Aufbewahren | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[14].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[14].question | Der Toast geht in der Form nicht bis zum Deckel auf. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[14].answer | Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied. | Entwurf |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[15].tag | ging schief | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[15].question | Mein Brot geht im Ofen kaum auf. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[15].answer | Wenn man danach googelt oder TikTok oder eine KI fragt, heißt es immer gleich Übergare oder ein zu inaktiver Starter. Das kann natürlich sein, war bei mir aber in den seltensten Fällen das Problem. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 2 · general.md › entries[15].answer | Bei mir lag es meistens daran, dass mein Teig nicht genug Spannung hatte und im Topf eher in die Breite ging, als schön nach oben aufzugehen. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 3 · general.md › entries[15].answer | Außerdem sollte man gerade bei Broten mit viel Vollkorn oder Saaten nicht zu viel erwarten. Die gehen in der Regel nicht so weit auf wie ein reines Weizenbrot. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[16].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[15].question | Der Schnitt saß zu weit an der Seite. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[15].answer | Das ist mir bei meinem ersten Vollkornbrot passiert. Der Laib ist dadurch etwas breit gelaufen. Seitdem schneide ich oben auf dem Laib ein und forme ihn straffer. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[16].tag | faustregel | fertig |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[16].question | Wie viel soll das Brot im Ofen noch aufgehen? | Entwurf |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[16].answer | Je nach Brotsorte etwa 20 bis 50 %. Ein helles Weizenbrot geht eher mehr auf, Brote mit Vollkorn oder Saaten eher weniger. Das meiste passiert direkt in den ersten 15 bis 20 Minuten. Sobald du den Deckel abnimmst, siehst du also direkt, ob es geklappt hat. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[17].tag | abkürzung | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[17].question | Woran erkenne ich, dass das Brot fertig ist? | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[17].answer | Ich drehe den Laib um und klopfe auf den Boden. Klingt er hohl, ist das Brot fertig. Die Farbe ist nur ein grober Hinweis, zu dunkel sollte es nicht werden. Sicher geht es mit einem Thermometer, vor allem bei großen Laiben. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[18].tag | ging schief | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[18].question | Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[18].answer | Das passiert mir, wenn ich es nicht mehr abwarten kann und das Brot zu früh anschneide. Das Auskühlen ist wirklich wichtig, dabei entweicht noch einiges an Feuchtigkeit aus dem Brot. Falls das nichts bringt, kannst du auch versuchen, den Deckel im Ofen ein paar Minuten früher abzunehmen. Denn solange der Deckel drauf ist, entweicht kaum Feuchtigkeit. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[19].tag | abkürzung | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[19].question | Wie halte ich mein Brot länger frisch? | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[19].answer | Wenn ich mein Brot nicht innerhalb der nächsten 2 bis 3 Tage aufbrauche, schneide ich es in Scheiben und friere sie ein. Dann einfach wieder auftauen, kurz in der Pfanne, im Toaster oder im Airfryer warm machen, und man hat wieder ein (fast) perfektes, frisches Brot. Ich muss allerdings sagen, dass es natürlich nicht 100 % das Gleiche ist wie ein frisch gebackenes Brot. Aber der Unterschied ist wirklich klein, und für den Alltag ist das einfach viel praktischer. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[20].tag | ging schief | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[20].question | Der Schnitt saß zu weit an der Seite. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[20].answer | Das ist mir bei meinem ersten Vollkornbrot passiert. Der Laib ist dadurch etwas breit gelaufen. Seitdem schneide ich oben auf dem Laib ein und forme ihn straffer. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[21].tag | abkürzung | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[21].question | Der Toast geht in der Form nicht bis zum Deckel auf. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[21].answer | Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied. | Entwurf |
-| Was ich gelernt habe · Thema · Überschrift · general.md › topic | Equipment | fertig |
-| Was ich gelernt habe · Thema „Equipment“ · Frage · general.md › entries[22].question | Was brauche ich am Anfang? | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 1 · general.md › entries[22].answer | Ich kann gar nicht genau sagen, was man am Anfang wirklich braucht. Als ich angefangen habe, habe ich direkt ein Sauerteig-Starter-Kit mit Gärkorb, Starterglas, Messer und Topf bekommen. Mehr braucht man definitiv nicht. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 2 · general.md › entries[22].answer | Gläser | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 3 · general.md › entries[22].answer | Was die Arbeit angenehmer macht, sind 2 bis 3 alte Gläser für den Starter, da tun es auch Joghurtgläser. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 4 · general.md › entries[22].answer | Topf | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 5 · general.md › entries[22].answer | Als Topf habe ich mir damals einfach einen Gusseisentopf von Ikea geholt. Der kostet unter 50 € und macht seinen Job wirklich gut. Ich habe ehrlich gesagt keinen Unterschied zu einem Topf von Le Creuset gemerkt, außer dass der deutlich cooler aussieht, haha. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 6 · general.md › entries[22].answer | Rühren und Kneten | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 7 · general.md › entries[22].answer | Den Danish Dough Whisk, also diesen Stab zum Umrühren, finde ich dagegen extrem unpraktisch und verwende ihn kaum. Ich rühre am Anfang lieber alles mit einem Löffel um und knete den Teig dann mit der Hand. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 8 · general.md › entries[22].answer | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 9 · general.md › entries[22].answer | Gärkorb | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 10 · general.md › entries[22].answer | Entwurf: Einen Gärkorb würde ich mir von Anfang an besorgen, weil er für die Gare wirklich wichtig ist. Im Notfall geht am Anfang aber auch eine Schüssel. Was du dabei beachten solltest, steht weiter oben bei der Frage zum zu kleinen Gärkorb. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Zwischenüberschrift 11 · general.md › entries[22].answer | Für den Anfang | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 12 · general.md › entries[22].answer | Zusammengefasst tun es für den Anfang ein Gärkorb und ein Glas für den Starter. Einen Gusseisentopf kannst du dir besorgen, wenn du merkst, dass dir das Backen Spaß macht. Vorher reicht auch eine Schale Wasser im Ofen, so wie beim Ciabatta. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Frage · general.md › entries[23].question | Welches Equipment benutze ich? | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Antwort Absatz 1 · general.md › entries[23].answer | Das sind die Sachen, mit denen ich backe. Die Knetmaschine hilft und macht es entspannter, vor allem beim Toast, den man länger kneten muss. | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 1 · Name · general.md › entries[23].equipment[0].name | Gärkorb rund | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 1 · Maß (Breite) · general.md › entries[23].equipment[0].width | ø 22 cm | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 1 · Maß (Höhe) · general.md › entries[23].equipment[0].height | 9,5 cm | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 2 · Name · general.md › entries[23].equipment[1].name | Gärkorb oval | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 2 · Maß (Breite) · general.md › entries[23].equipment[1].width | 25 cm | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 2 · Maß (Höhe) · general.md › entries[23].equipment[1].height | 15 cm | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 2 · Zusatzzeile · general.md › entries[23].equipment[1].detail | 8 cm hoch | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 3 · Name · general.md › entries[23].equipment[2].name | Ikea VARDAGEN Topf | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 3 · Maß (Breite) · general.md › entries[23].equipment[2].width | ø 22 cm | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 3 · Maß (Höhe) · general.md › entries[23].equipment[2].height | 11 cm | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 3 · Zusatzzeile · general.md › entries[23].equipment[2].detail | gusseisen, 3 l | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 4 · Name · general.md › entries[23].equipment[3].name | Le Creuset ovaler Bräter | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 4 · Maß (Breite) · general.md › entries[23].equipment[3].width | 29 cm | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 4 · Zusatzzeile · general.md › entries[23].equipment[3].detail | gusseisen, 4,7 l | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 5 · Name · general.md › entries[23].equipment[4].name | Städter Brotbackform mit Deckel | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 5 · Maß (Breite) · general.md › entries[23].equipment[4].width | 21,5 cm | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 5 · Maß (Höhe) · general.md › entries[23].equipment[4].height | 11 cm | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 5 · Zusatzzeile · general.md › entries[23].equipment[4].detail | edelstahl, 12 cm breit, 2,36 l | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 6 · Name · general.md › entries[23].equipment[5].name | Starterglas | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 7 · Name · general.md › entries[23].equipment[6].name | Klinge | Entwurf |
-| Was ich gelernt habe · Thema „Equipment“ · Equipment-Blatt · Teil 8 · Name · general.md › entries[23].equipment[7].name | Knetmaschine | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[17].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[17].question | Mein Brot geht im Ofen kaum auf. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[17].answer | Wenn man danach googelt oder TikTok oder eine KI fragt, heißt es immer gleich Übergare oder ein zu inaktiver Starter. Das kann natürlich sein, war bei mir aber in den seltensten Fällen das Problem. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 2 · general.md › entries[17].answer | Bei mir lag es meistens daran, dass mein Teig nicht genug Spannung hatte und im Topf eher in die Breite ging, als schön nach oben aufzugehen. Deshalb forme ich ihn erst vor, lasse ihn kurz ruhen und forme ihn dann richtig straff. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 3 · general.md › entries[17].answer | Außerdem sollte man gerade bei Broten mit viel Vollkorn oder Saaten nicht zu viel erwarten. Die gehen in der Regel nicht so weit auf wie ein reines Weizenbrot. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[18].tag | faustregel | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[18].question | Woran erkenne ich, dass das Brot fertig ist? | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[18].answer | Ich drehe den Laib um und klopfe auf den Boden. Klingt er hohl, ist das Brot fertig. Die Farbe ist nur ein grober Hinweis, zu dunkel sollte es nicht werden. Sicher geht es mit einem Thermometer, vor allem bei großen Laiben. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[19].tag | ging schief | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[19].question | Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[19].answer | Das passiert mir, wenn ich es nicht mehr abwarten kann und das Brot zu früh anschneide. Das Auskühlen ist wirklich wichtig, dabei entweicht noch einiges an Feuchtigkeit aus dem Brot. Falls das nichts bringt, kannst du auch versuchen, den Deckel im Ofen ein paar Minuten früher abzunehmen. Denn solange der Deckel drauf ist, entweicht kaum Feuchtigkeit. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[20].tag | abkürzung | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[20].question | Wie halte ich mein Brot länger frisch? | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[20].answer | Wenn ich mein Brot nicht innerhalb der nächsten 2 bis 3 Tage aufbrauche, schneide ich es in Scheiben und friere sie ein. Dann einfach wieder auftauen, kurz in der Pfanne, im Toaster oder im Airfryer warm machen, und man hat wieder ein (fast) perfektes, frisches Brot. Ich muss allerdings sagen, dass es natürlich nicht 100 % das Gleiche ist wie ein frisch gebackenes Brot. Aber der Unterschied ist wirklich klein, und für den Alltag ist das einfach viel praktischer. | Entwurf |
 
 ## Starter
 

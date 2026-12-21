@@ -1,19 +1,20 @@
 // Content collections (SPEC §9): recipes (BR-*), the starter (ST-00) and the general FAQ.
 // Frontmatter is validated at build time; any schema violation fails
 // `astro build` and `astro check`.
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { photoFileName } from './lib/photos';
 import { EQUIPMENT_KINDS } from './lib/equipment';
-import { GENERAL_FAQ_TOPICS } from './lib/faqTopics';
+import { FAQ_REF_PATTERN, GENERAL_FAQ_TOPICS, compareFaqRefs } from './lib/faqTopics';
 import { SCHEDULE_DAYS, SEGMENT_KINDS } from './lib/schedule';
 
-// PH4_CONTENT_DIR lets scripts/check-content-invalid.mjs point the recipe
-// loader at a temporary folder with broken frontmatter.
+// PH4_CONTENT_DIR and PH4_FAQ_DIR let scripts/check-content-invalid.mjs point
+// the recipe and FAQ loaders at a temporary folder with broken frontmatter.
 const RECIPES_DIR = process.env.PH4_CONTENT_DIR ?? 'src/content/recipes';
+const FAQ_DIR = process.env.PH4_FAQ_DIR ?? 'src/content/faq';
 const STARTER_DIR = 'src/content/starter';
 // Photos are referenced as "/photos/<file>" and resolved from src/assets/photos
 // for astro:assets (see resolvePhoto in src/lib/photos.ts).
@@ -212,8 +213,15 @@ const planSchema = z.object({
   schedule: scheduleSchema,
 });
 
-/** FAQ tags (SPEC §3); Tag.astro maps them to its visual modifiers. */
-export const FAQ_TAGS = ['ging schief', 'abkürzung'] as const;
+/**
+ * FAQ tags (SPEC §3): the kind of a question, in sort order. Tag.astro maps
+ * them to its visual modifiers. FAQ revision FQ1 (2026-12-22): "faustregel"
+ * added for questions answered by a rule of thumb or a sign to look for.
+ *   ging schief = something went wrong; the answer says why and what helps.
+ *   abkürzung   = it also works simpler, or without a step or a tool.
+ *   faustregel  = a rule of thumb, or how to tell that something is ready.
+ */
+export const FAQ_TAGS = ['ging schief', 'abkürzung', 'faustregel'] as const;
 
 const hasUniqueIds = (items: { id: string }[]) =>
   new Set(items.map((item) => item.id)).size === items.length;
@@ -372,10 +380,32 @@ const recipes = defineCollection({
 
 // Round 5, block 22: the flour table is its own home section, so every
 // entry has a text answer.
+// A page code a question points to: ST-00, MH-00 or the code of an existing
+// recipe file (br-05-… for BR-05).
+const RECIPE_FILE_PREFIXES = existsSync(RECIPES_DIR)
+  ? readdirSync(RECIPES_DIR).map((file) => file.slice(0, 6))
+  : [];
+const faqRefSchema = z
+  .string()
+  .regex(FAQ_REF_PATTERN, 'refs must be codes like "ST-00", "MH-00" or "BR-01"')
+  .refine(
+    (code) => !code.startsWith('BR-') || RECIPE_FILE_PREFIXES.includes(`${code.toLowerCase()}-`),
+    { message: 'refs: no recipe with this code' },
+  );
+
 const generalFaqEntrySchema = z.object({
   topic: z.enum(GENERAL_FAQ_TOPICS),
-  // Optional small tag (ging schief / abkürzung); entries without one show none.
+  // The kind of question (FAQ_TAGS). Every question outside "Erste Schritte"
+  // has one (checked below); the orientation questions there have none.
   tag: z.enum(FAQ_TAGS).optional(),
+  // Pages the question belongs to (FQ1), only where it belongs to one page,
+  // not to every recipe. Sorted with compareFaqRefs: ST-00, MH-00, BR-xx.
+  refs: z
+    .array(faqRefSchema)
+    .min(1)
+    .refine((codes) => new Set(codes).size === codes.length, 'refs: a code appears twice')
+    .transform((codes) => [...codes].sort(compareFaqRefs))
+    .optional(),
   question: z.string().min(1),
   answer: z.string().min(1),
   // Question and labels are a draft Valentin has not approved yet: the question
@@ -403,14 +433,30 @@ const generalFaqEntrySchema = z.object({
 
 // General questions, shown once on the home page (SPEC §9); recipe files only
 // carry recipe-specific entries.
+// Topic whose orientation questions carry no kind tag (FQ1).
+const UNTAGGED_FAQ_TOPIC: (typeof GENERAL_FAQ_TOPICS)[number] = 'Erste Schritte';
+
 const generalFaqSchema = z.object({
-  entries: z.array(generalFaqEntrySchema).min(1),
+  entries: z
+    .array(generalFaqEntrySchema)
+    .min(1)
+    .superRefine((entries, ctx) => {
+      entries.forEach((entry, index) => {
+        if ((entry.topic === UNTAGGED_FAQ_TOPIC) !== (entry.tag === undefined)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [index, 'tag'],
+            message: `tag: questions in "${UNTAGGED_FAQ_TOPIC}" have none, all others have one`,
+          });
+        }
+      });
+    }),
   // Texts are still a draft; remove once checked.
   draft: z.boolean(),
 });
 
 const generalFaq = defineCollection({
-  loader: glob({ pattern: '*.md', base: 'src/content/faq' }),
+  loader: glob({ pattern: '*.md', base: FAQ_DIR }),
   schema: generalFaqSchema,
 });
 

@@ -3,7 +3,8 @@
  * Home "Was ich gelernt habe" (SPEC §4 item 6): the general questions grouped
  * by topic (Valentin round 4, variant A), fed by getLessonTopics(). Each topic
  * is a Display heading with its FaqItem accordions below, full width, no rule
- * between topics. A question keeps its small tag (ging schief / abkürzung);
+ * between topics. A question keeps its small tag (ging schief / abkürzung /
+ * faustregel; FQ1: every question outside "Erste Schritte" has one);
  * in a topic where any question has a tag the tag column is reserved for all,
  * so the questions line up. All start closed. The flour table is its own
  * section above (FlourTable, round 5 block 22).
@@ -88,7 +89,10 @@ const { topics } = Astro.props;
     text-wrap: balance;
   }
 
-  .home-lessons :global(.faq-item__summary) {
+  /* 12px on every row. The topic class lifts this above FaqItem's own phone
+   * padding of tagged rows (14px), so tagged and untagged rows match and the
+   * tail above holds when a topic ends on a tagged question (FQ1). */
+  .home-lessons .home-lessons__topic :global(.faq-item__summary) {
     padding: 12px 0;
   }
 

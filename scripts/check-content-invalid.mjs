@@ -1,7 +1,8 @@
-// Proves that invalid recipe frontmatter fails the build (task 1.2).
-// For each case: copy the recipes into a temp folder, break one rule in br-01,
-// point the loader at it via PH4_CONTENT_DIR and expect `astro build` to fail
-// with a schema error. Build output goes to the temp folder; dist/ stays untouched.
+// Proves that invalid recipe and FAQ frontmatter fails the build (task 1.2;
+// FAQ since FQ1). For each case: copy the recipes (or the FAQ) into a temp
+// folder, break one rule in br-01 (or general.md), point the loader at it via
+// PH4_CONTENT_DIR (or PH4_FAQ_DIR) and expect `astro build` to fail with a
+// schema error. Build output goes to the temp folder; dist/ stays untouched.
 // Usage: node scripts/check-content-invalid.mjs
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,10 +11,14 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PROJECT_ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const SOURCE_DIR = join(PROJECT_ROOT, 'src/content/recipes');
-const BROKEN_FILE = 'br-01-weizenbrot.md';
+// Where each kind of case breaks its rule, and the variable that points the loader there.
+const TARGETS = {
+  recipe: { dir: 'src/content/recipes', file: 'br-01-weizenbrot.md', env: 'PH4_CONTENT_DIR' },
+  faq: { dir: 'src/content/faq', file: 'general.md', env: 'PH4_FAQ_DIR' },
+};
 
-// Each case breaks one rule in br-01 and names a fragment the error must contain.
+// Each case breaks one rule in its target (default: recipe) and names a
+// fragment the error must contain.
 const CASES = [
   { name: 'invalid code', find: /^code: BR-01$/m, replace: 'code: X1', expect: 'code' },
   {
@@ -35,22 +40,45 @@ const CASES = [
     replace: '',
     expect: 'published',
   },
+  // FQ1: the tag scheme of the FAQ (docs/faq-ueberarbeitung.md).
+  {
+    name: 'FAQ: unknown tag',
+    target: 'faq',
+    find: 'tag: faustregel',
+    replace: 'tag: tipp',
+    expect: 'tag',
+  },
+  {
+    name: 'FAQ: question outside "Erste Schritte" without a tag',
+    target: 'faq',
+    find: /^ {4}tag: ging schief\n/m,
+    replace: '',
+    expect: 'all others have one',
+  },
+  {
+    name: 'FAQ: ref to a recipe that does not exist',
+    target: 'faq',
+    find: 'refs: [BR-05]',
+    replace: 'refs: [BR-99]',
+    expect: 'no recipe with this code',
+  },
 ];
 
-function runCase({ name, find, replace, expect }) {
+function runCase({ name, target = 'recipe', find, replace, expect }) {
+  const { dir, file, env } = TARGETS[target];
   const tempRoot = mkdtempSync(join(tmpdir(), 'ph4-invalid-content-'));
-  const contentDir = join(tempRoot, 'recipes');
+  const contentDir = join(tempRoot, target);
   try {
-    cpSync(SOURCE_DIR, contentDir, { recursive: true });
-    const brokenPath = join(contentDir, BROKEN_FILE);
+    cpSync(join(PROJECT_ROOT, dir), contentDir, { recursive: true });
+    const brokenPath = join(contentDir, file);
     const original = readFileSync(brokenPath, 'utf8');
     const broken = original.replace(find, replace);
-    if (broken === original) throw new Error(`[${name}] pattern not found in ${BROKEN_FILE}`);
+    if (broken === original) throw new Error(`[${name}] pattern not found in ${file}`);
     writeFileSync(brokenPath, broken);
 
     const result = spawnSync('npx', ['astro', 'build', '--outDir', join(tempRoot, 'dist')], {
       cwd: PROJECT_ROOT,
-      env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', PH4_CONTENT_DIR: contentDir },
+      env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', [env]: contentDir },
       encoding: 'utf8',
     });
     const output = `${result.stdout}\n${result.stderr}`;

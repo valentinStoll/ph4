@@ -117,8 +117,8 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
         };
       }),
     );
-    // Review round (P-06): five topics since "Mehl" was removed with its only question.
-    expect(result.length).toBe(5);
+    // Review round (P-06): "Mehl" removed; FQ1: "Equipment" folded into "Erste Schritte".
+    expect(result.length).toBe(4);
     for (const topic of result) {
       expect(topic.first).toBe('none');
       expect(topic.last).toBe('none');

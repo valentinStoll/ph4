@@ -31,13 +31,13 @@ test.describe('home lessons', () => {
 
   test('questions grouped by topic, full width, closed accordions', async ({ page }) => {
     const topics = page.locator('.home-lessons__topic');
+    // Review round (P-06): topic "Mehl" removed with its only question.
+    // FQ1 (2026-12-22): "Equipment" folded into "Erste Schritte".
     await expect(page.locator('.home-lessons__topic-heading')).toHaveText([
       'Erste Schritte',
       'Starter',
       'Teig & Gare',
       'Backen & Aufbewahren',
-      // Review round (P-06): topic "Mehl" removed with its only question.
-      'Equipment',
     ]);
     const items = page.locator('.home-lessons__item');
     expect(await items.count()).toBeGreaterThanOrEqual(20);
@@ -116,6 +116,99 @@ test.describe('home lessons', () => {
     expect(await expanded()).toBe(false);
     await summary.click();
     expect(await expanded()).toBe(true);
+  });
+});
+
+// FAQ revision FQ1 (2026-12-22, docs/faq-ueberarbeitung.md): new order, one
+// tag scheme, two questions dropped and one merged.
+test.describe('FAQ revision FQ1', () => {
+  const ORDER = {
+    'Erste Schritte': [
+      'Ich will anfangen. Was sollte ich wissen?',
+      'Wie oft backe ich, und passt das in den Alltag?',
+      'Was brauche ich am Anfang?',
+      'Welches Equipment benutze ich?',
+    ],
+    Starter: [
+      'Woher bekomme ich einen Starter?',
+      'Da steht Flüssigkeit auf meinem Starter. Ist der kaputt?',
+      'Mein Starter ist zu früh fertig.',
+      'Welcher Teil des Starters kommt zurück in den Kühlschrank?',
+    ],
+    'Teig & Gare': [
+      'Geht es beim Toast auch ohne Kochstück?',
+      'Woran erkenne ich, dass die Stockgare fertig ist?',
+      'Mein Gärkorb ist eigentlich zu klein.',
+      'Der Teig klebt am Gärkorb fest.',
+      'Mild oder sauer, woran liegt das?',
+      'Wie wird das Brot fluffiger?',
+    ],
+    'Backen & Aufbewahren': [
+      'Der Toast geht in der Form nicht bis zum Deckel auf.',
+      'Der Schnitt saß zu weit an der Seite.',
+      'Wie viel soll das Brot im Ofen noch aufgehen?',
+      'Mein Brot geht im Ofen kaum auf.',
+      'Woran erkenne ich, dass das Brot fertig ist?',
+      'Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht.',
+      'Wie halte ich mein Brot länger frisch?',
+    ],
+  };
+  const TAGS = ['ging schief', 'abkürzung', 'faustregel'];
+
+  const topicsOnPage = (page: Page) =>
+    page.locator('.home-lessons__topic').evaluateAll((topics) =>
+      topics.map((topic) => ({
+        heading: topic.querySelector('h3')!.textContent!.trim(),
+        items: [...topic.querySelectorAll('.home-lessons__item')].map((item) => ({
+          question: item.querySelector('.faq-item__question')!.firstChild!.textContent!.trim(),
+          tag: item.querySelector('.tag')?.textContent?.trim() ?? null,
+        })),
+      })),
+    );
+
+  test('groups and order follow the bake', async ({ page }) => {
+    await open(page, '/');
+    const topics = await topicsOnPage(page);
+    expect(
+      Object.fromEntries(
+        topics.map(({ heading, items }) => [heading, items.map((i) => i.question)]),
+      ),
+    ).toEqual(ORDER);
+  });
+
+  test('one kind tag per question outside "Erste Schritte", none inside', async ({ page }) => {
+    await open(page, '/');
+    for (const { heading, items } of await topicsOnPage(page)) {
+      for (const { question, tag } of items) {
+        if (heading === 'Erste Schritte') expect(tag, question).toBeNull();
+        else expect(TAGS, question).toContain(tag);
+      }
+    }
+    // Only "ging schief" is filled; the other two are the outlined label.
+    await expect(page.locator('.home-lessons .tag--rule').first()).toHaveText('faustregel');
+    const rule = page.locator('.home-lessons .tag--rule').first();
+    const failed = page.locator('.home-lessons .tag--failed').first();
+    const ground = (tag: Locator) =>
+      tag.evaluate((element) => getComputedStyle(element).backgroundColor);
+    expect(await ground(rule)).not.toBe(await ground(failed));
+  });
+
+  test('dropped questions are gone, the merged one keeps its sentence', async ({ page }) => {
+    await open(page, '/');
+    const lessons = page.locator('.home-lessons');
+    for (const gone of [
+      'Was ist dein Lieblingsbrot?',
+      'Was ist Discard, und muss ich den wegwerfen?',
+      'Welcher Fehler ist mir am häufigsten passiert?',
+    ]) {
+      await expect(lessons.locator('.faq-item__question', { hasText: gone })).toHaveCount(0);
+    }
+    const oven = lessons.locator('.faq-item', {
+      has: page.locator('.faq-item__question', { hasText: 'Mein Brot geht im Ofen kaum auf.' }),
+    });
+    await expect(oven.locator('.faq-item__answer')).toContainText(
+      'Deshalb forme ich ihn erst vor, lasse ihn kurz ruhen und forme ihn dann richtig straff.',
+    );
   });
 });
 
@@ -251,11 +344,15 @@ test.describe('equipment drawings', () => {
   }, testInfo) => {
     const item = await openAnswer(page, 'Welches Equipment benutze ich?');
     // The question follows "Was brauche ich am Anfang?" and is marked as a draft.
+    // FQ1: both close "Erste Schritte".
     const questions = await page
-      .locator('.home-lessons__topic', { has: page.locator('h3:text-is("Equipment")') })
+      .locator('.home-lessons__topic', { has: page.locator('h3:text-is("Erste Schritte")') })
       .locator('.faq-item__question')
       .evaluateAll((all) => all.map((question) => question.firstChild?.textContent?.trim()));
-    expect(questions).toEqual(['Was brauche ich am Anfang?', 'Welches Equipment benutze ich?']);
+    expect(questions.slice(-2)).toEqual([
+      'Was brauche ich am Anfang?',
+      'Welches Equipment benutze ich?',
+    ]);
     await expect(item.locator('.faq-item__question .draft-tag')).toHaveText('entwurf');
 
     const sheet = item.locator('[data-equipment-sheet]');
