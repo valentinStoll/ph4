@@ -267,7 +267,8 @@ test.describe('B-100: mobile Schriftfeld and PDF button', () => {
           .map((field) => field.querySelector('dt')!.textContent!.trim()),
       );
     if (isMobile(page)) {
-      expect(visibleLabels).toEqual(['blatt', 'stand']);
+      // The small tag at the heading (N1, Valentin 2026-12-21): blatt only.
+      expect(visibleLabels).toEqual(['blatt']);
       const button = (await page.locator('.recipe-pdf__button').boundingBox())!;
       const text = (await page.locator('.recipe-pdf__action').boundingBox())!;
       expect(Math.abs(button.x - text.x)).toBeLessThanOrEqual(1);

@@ -195,7 +195,8 @@ test.describe('recipe /rezepte/br-01-weizenbrot/', () => {
             },
             { name: 'crumb caption', selector: '.recipe-aside__crumb .detail-photo__caption' },
           ]),
-      { name: 'Schriftfeld', selector: '.title-block__field', min: 2 },
+      // Phones: the small tag shows blatt only (N1, Valentin 2026-12-21).
+      { name: 'Schriftfeld', selector: '.title-block__field', min: mobile ? 1 : 2 },
       { name: 'work plan heading', selector: '.recipe-work .section-heading' },
       { name: 'work plan steps', selector: '.work-plan__row', min: 9 },
       { name: 'work plan step text', selector: '.work-plan__step-text', min: 9 },

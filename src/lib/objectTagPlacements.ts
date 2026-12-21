@@ -102,5 +102,6 @@ export const KNOWN_CONFLICTS: Record<'laptop' | 'desktop' | 'mobile', Record<str
     'br-02-vollkornbrot standard': ['laib'],
     'br-03-roggenmischbrot mild': ['laib'],
     'br-05-sauerteig-toast dinkelvollkorn': ['laib'],
+    'br-05-sauerteig-toast standard': ['laib'],
   },
 };

@@ -103,12 +103,12 @@ for (const path of RECIPE_PATHS) {
     await expectInFirstScreen(page, toggles, 'toggles');
     // Round 7 answers: BR-01 opens on Landbrot, whose note (Valentin's text) runs
     // to two lines at 1280; the layout allows one line, the rest is slack.
-    const noteOverflow = await page
-      .locator('.recipe-variant-info p:not([hidden])')
-      .evaluate((note) => {
-        const lineHeight = parseFloat(getComputedStyle(note).lineHeight);
-        return Math.max(0, note.getBoundingClientRect().height - lineHeight);
-      });
+    // The descriptions share one cell as high as the longest (block 77); a
+    // shorter one stands at its bottom (N1), so the cell is measured.
+    const noteOverflow = await page.locator('.recipe-variant-info__texts').evaluate((cell) => {
+      const lineHeight = parseFloat(getComputedStyle(cell.querySelector('p')!).lineHeight);
+      return Math.max(0, cell.getBoundingClientRect().height - lineHeight);
+    });
     await expectStartsInFirstScreen(
       page,
       page.locator('.recipe-aside .parts-list__head').first(),

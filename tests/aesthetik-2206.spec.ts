@@ -46,6 +46,9 @@ aesthetikTest.describe('2206: the hang tag with a stronger line', () => {
   for (const version of builtVersions) {
     aesthetikTest(`2206${version}: same place, tilt and values`, async ({ page }, testInfo) => {
       const mobile = testInfo.project.name.startsWith('mobile');
+      // Phones show the small tag since N1 (Valentin, 2026-12-21); the 2206
+      // switch of the closed round was built for the large one.
+      aesthetikTest.skip(mobile, 'the small tag on phones is not part of the round');
       await page.goto(RECIPE);
       const before = await shownTag(page);
       expect(before.eyelet).toBe('1px');

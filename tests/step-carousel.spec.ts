@@ -787,7 +787,8 @@ test('starter page: drawing 07 is a series in a box with arrows; the jar of the 
       }),
   );
   expect(cards.length).toBeGreaterThanOrEqual(1);
-  const scale = isMobile(testInfo.project.name) ? 0.52 : 0.6;
+  // Phones: the small tag at the heading (N1, Valentin 2026-12-21).
+  const scale = isMobile(testInfo.project.name) ? 0.17 : 0.6;
   for (const card of cards) {
     expect(card.frames).toEqual(['mark']);
     expect(card.opacity).toBe('1');

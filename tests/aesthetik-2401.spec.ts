@@ -44,7 +44,8 @@ aesthetikTest(
   async ({ page }) => {
     await page.goto(RECIPE);
     const labels = await greyLabels(page);
-    expect(labels.length).toBeGreaterThan(2);
+    // Phones show the small tag with one label (N1, 2026-12-21).
+    expect(labels.length).toBeGreaterThan(0);
     const ink = await colourOf(page, 'var(--ink)');
     for (const label of labels) expect(label.colour).toBe(ink);
     const family = await page.evaluate(

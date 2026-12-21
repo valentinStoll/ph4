@@ -497,6 +497,18 @@ test.describe('hydration and flour shares', () => {
     page,
   }, testInfo) => {
     const mobile = testInfo.project.name.startsWith('mobile');
+    if (mobile) {
+      // Phones show the small tag at the heading (N1, Valentin 2026-12-21:
+      // "viel, viel kleiner"): the sheet number and the drawing, no second row.
+      for (const id of ['br-02-vollkornbrot', 'br-05-sauerteig-toast']) {
+        await page.goto(recipePath(id));
+        await expect(page.locator(`${ASIDE} [data-bakers-fields]:visible`), id).toHaveCount(0);
+        await expect(page.locator(`${ASIDE} .title-block__field:visible dt`), id).toHaveText([
+          'blatt',
+        ]);
+      }
+      return;
+    }
     for (const id of ['br-02-vollkornbrot', 'br-05-sauerteig-toast']) {
       // Variants with three fields (BR-02 opens on Hell mit Weizen, two fields, since 2026-12-20).
       await page.goto(
@@ -555,15 +567,9 @@ test.describe('hydration and flour shares', () => {
       expect(geometry.lines, id).toBe(2);
       // On the tag the card has no frame of its own; its sheet is 1px wider than the face.
       expect(Math.abs(geometry.row.width - (geometry.block.width + 1)), id).toBeLessThanOrEqual(1);
-      if (mobile) {
-        // Phones leave the object name out: the row stands under blatt and stand.
-        expect(geometry.head, id).toBeNull();
-        expect(geometry.row.top, id).toBeGreaterThanOrEqual(geometry.grid.bottom - 0.5);
-      } else {
-        // Second row: under the object name, above blatt and plan.
-        expect(geometry.row.top, id).toBeGreaterThanOrEqual(geometry.head!.bottom - 0.5);
-        expect(geometry.row.bottom, id).toBeLessThanOrEqual(geometry.grid.top + 1.5);
-      }
+      // Second row: under the object name, above blatt and plan.
+      expect(geometry.row.top, id).toBeGreaterThanOrEqual(geometry.head!.bottom - 0.5);
+      expect(geometry.row.bottom, id).toBeLessThanOrEqual(geometry.grid.top + 1.5);
     }
   });
 });
