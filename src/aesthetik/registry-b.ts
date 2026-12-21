@@ -345,4 +345,19 @@ export const STYLES_B: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2408,
+    title: 'Lesetext',
+    summary:
+      'Der Schritttext wird mit Mehl an den Händen gelesen: auf dem Beton steht er kräftiger, auf Papier bleibt er, wie er ist.',
+    area: 'B',
+    tryPath: '/rezepte/br-01-weizenbrot/#arbeitsplan',
+    versions: [
+      {
+        id: 'a',
+        label: 'Schritttext auf dem Beton in Gewicht 500, Text auf Papier bleibt 400',
+        built: true,
+      },
+    ],
+  },
 ];
