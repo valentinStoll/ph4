@@ -314,6 +314,12 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
     display: block;
   }
 
+  /* Reading text on the concrete: weight 500 holds better on the texture
+   * (aesthetics 2408a); text on paper keeps 400. */
+  .work-plan__step-text {
+    font-weight: 500;
+  }
+
   /*
    * A step with pictures: the box under the words. Where the table is wide
    * enough for both (a laptop at 1512), the box stands at the far right
