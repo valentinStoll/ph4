@@ -1,0 +1,148 @@
+---
+/**
+ * Type proposal 3, one hand (`?stil=2403a|b|c`, builder 27): every note of
+ * the page in one handwriting instead of Rock Salt.
+ * a: Caveat 600 (the hand of the PDF), 23px where a note stands at 15px today.
+ * b: Reenie Beanie, 28px at 15px, pencil in full ink.
+ * c: Covered By Your Grace, 23px at 15px.
+ * The sizes scale with one factor (`--ae-hand`), and every line box keeps the
+ * height it has today (line height divided by the factor), so notes get no
+ * taller and the arrows keep pointing at their targets.
+ * Local font files with their licences beside this file: Caveat (OFL 1.1,
+ * @fontsource/caveat), Reenie Beanie (OFL 1.1, @fontsource/reenie-beanie
+ * 5.3.1), Covered By Your Grace (OFL 1.1, @fontsource/covered-by-your-grace
+ * 5.3.1). A file loads only when its version asks for the family.
+ * Carrier: <style> only.
+ */
+---
+
+<style is:global>
+  @font-face {
+    font-family: 'Caveat Notiz';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 600;
+    src: url('./caveat-latin-600-normal.woff2') format('woff2');
+    unicode-range:
+      U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+      U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: 'Caveat Notiz';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 600;
+    src: url('./caveat-latin-ext-600-normal.woff2') format('woff2');
+    unicode-range:
+      U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+      U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+      U+A720-A7FF;
+  }
+
+  @font-face {
+    font-family: 'Reenie Beanie Notiz';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('./reenie-beanie-latin-400-normal.woff2') format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Covered By Your Grace Notiz';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('./covered-by-your-grace-latin-400-normal.woff2') format('woff2');
+    unicode-range:
+      U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+      U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: 'Covered By Your Grace Notiz';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('./covered-by-your-grace-latin-ext-400-normal.woff2') format('woff2');
+    unicode-range:
+      U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+      U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+      U+A720-A7FF;
+  }
+
+  /* ---------- the hand and its factor (15px today → 23 / 28 / 23px) ---------- */
+  html[data-stil-2403='a']:root {
+    --font-hand: 'Caveat Notiz', cursive;
+    --ae-hand: 1.5334;
+    --ae-hand-weight: 600;
+  }
+
+  html[data-stil-2403='b']:root {
+    --font-hand: 'Reenie Beanie Notiz', cursive;
+    --ae-hand: 1.8667;
+    --ae-hand-weight: 400;
+  }
+
+  html[data-stil-2403='c']:root {
+    --font-hand: 'Covered By Your Grace Notiz', cursive;
+    --ae-hand: 1.5334;
+    --ae-hand-weight: 400;
+  }
+
+  html[data-stil-2403]:root {
+    --fs-hand: calc(15px * var(--ae-hand));
+  }
+
+  /* ---------- every place that writes by hand ---------- */
+  html[data-stil-2403]:root .margin-note__text {
+    font-size: calc(var(--note-size) * var(--ae-hand));
+    font-weight: var(--ae-hand-weight);
+    line-height: calc(1.5 / var(--ae-hand));
+  }
+
+  html[data-stil-2403]:root .t-hand {
+    font-weight: var(--ae-hand-weight);
+    line-height: calc(1.5 / var(--ae-hand));
+  }
+
+  html[data-stil-2403]:root .photo-placeholder__label,
+  html[data-stil-2403]:root .origin-video__pending {
+    font-weight: var(--ae-hand-weight);
+  }
+
+  /* The lying schedule keeps its fixed 14px line box, the layout counts on it. */
+  html[data-stil-2403]:root .schedule__note {
+    font-size: calc(11px * var(--ae-hand));
+    font-weight: var(--ae-hand-weight);
+  }
+
+  html[data-stil-2403]:root .sv__note {
+    line-height: calc(1.2 / var(--ae-hand));
+  }
+
+  html[data-stil-2403]:root .work-plan__closing {
+    font-size: calc(17px * var(--ae-hand));
+    font-weight: var(--ae-hand-weight);
+    line-height: calc(1.5 / var(--ae-hand));
+  }
+
+  html[data-stil-2403]:root .plan-toggle__notes {
+    font-size: calc(13px * var(--ae-hand));
+    font-weight: var(--ae-hand-weight);
+    line-height: calc(1.45 / var(--ae-hand));
+  }
+
+  /* ---------- b: the thin pen needs the full ink ---------- */
+  html[data-stil-2403='b']:root .margin-note--pencil,
+  html[data-stil-2403='b']:root .t-hand,
+  html[data-stil-2403='b']:root .schedule__note,
+  html[data-stil-2403='b']:root .sh__stroke,
+  html[data-stil-2403='b']:root .work-plan__closing,
+  html[data-stil-2403='b']:root .plan-toggle__notes,
+  html[data-stil-2403='b']:root .photo-placeholder,
+  html[data-stil-2403='b']:root .origin-video__pending,
+  html[data-stil-2403='b']:root .flour-overview-note {
+    color: var(--ink);
+  }
+</style>

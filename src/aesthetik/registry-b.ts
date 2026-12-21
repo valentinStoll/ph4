@@ -110,4 +110,17 @@ export const STYLES_B: StyleProposal[] = [
       },
     ],
   },
+  {
+    number: 2403,
+    title: 'Eine Hand',
+    summary:
+      'Alle Notizen der Seite stehen in einer Handschrift statt in Rock Salt. Die Zeilenkästen bleiben so hoch wie heute, die Pfeile zeigen weiter auf ihr Ziel.',
+    area: 'B',
+    tryPath: '/rezepte/br-01-weizenbrot/',
+    versions: [
+      { id: 'a', label: 'Caveat 600, die Hand des PDFs, 23 px', built: true },
+      { id: 'b', label: 'Reenie Beanie, 28 px, Bleistift in voller Tinte', built: false },
+      { id: 'c', label: 'Covered By Your Grace, 23 px', built: false },
+    ],
+  },
 ];
