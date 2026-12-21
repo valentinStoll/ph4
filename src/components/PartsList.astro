@@ -406,18 +406,10 @@ const widths = amountWidths(variants);
     vertical-align: 0.15em;
   }
 
+  /* Built like every small label, and it turns over under the pointer:
+   * src/styles/type.css (aesthetics 2407a). */
   .parts-list__starter-tag {
     display: inline-block;
-    padding: 1px 5px;
-    border: var(--rule-thin) solid var(--ink);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.4;
-  }
-
-  .parts-list__starter-link:hover .parts-list__starter-tag {
-    background: var(--ink);
-    color: var(--paper);
   }
 
   /* Touch: 44px tall hit area without moving the layout (like "andere menge"). */

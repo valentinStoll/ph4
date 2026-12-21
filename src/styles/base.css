@@ -352,14 +352,8 @@ a:hover {
   }
 }
 
-/* Round 7, block 47: a photo that will be replaced carries this tag. */
+/* Round 7, block 47: a photo that will be replaced carries this tag. It is
+   built like every small label (type.css, aesthetics 2407a). */
 .photo-pending-tag {
   z-index: 1;
-  padding: 3px 8px;
-  border: var(--rule) solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.4;
 }
