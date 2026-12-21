@@ -7,6 +7,7 @@ import {
   colourOf,
   expectAxeClean,
   lineCounts,
+  settleFonts,
   sidewaysOverflow,
 } from './aesthetik-b-helpers';
 
@@ -74,12 +75,10 @@ for (const version of builtVersions(2401)) {
     ]) {
       aesthetikTest(`no mono line breaks differently, ${name}`, async ({ page }) => {
         await page.goto(path);
-        await page.evaluate(() => document.fonts.ready);
+        await settleFonts(page);
         const before = await lineCounts(page, MONO_LINES);
         await page.goto(`${path}?stil=2401${version}`);
-        await page.evaluate(() => document.fonts.ready);
-        await page.waitForTimeout(150);
-        await page.evaluate(() => document.fonts.ready);
+        await settleFonts(page);
         expect(before.length).toBeGreaterThan(10);
         expect(await lineCounts(page, MONO_LINES)).toEqual(before);
         expect(await sidewaysOverflow(page)).toBe(0);

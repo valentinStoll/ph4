@@ -1,0 +1,28 @@
+---
+/**
+ * Type proposal 4, figures (`?stil=2404a`, builder 27).
+ * a: figures that stand one above the other are equally wide: tabular
+ *    figures in the tables and columns of the page: the rows of the flour
+ *    sheet, the baker's percentages, the title block, the parts list,
+ *    durations and clock times. Running text keeps its figures. The mono type is tabular by itself, the display type has no
+ *    tabular figures and is left alone. No new font. The PDF is not touched.
+ * Carrier: <style> only.
+ */
+---
+
+<style is:global>
+  /* Tables and columns only: running text keeps its figures, so no line breaks differently. */
+  html[data-stil-2404] .parts-list__table,
+  html[data-stil-2404] .parts-list__foot,
+  html[data-stil-2404] .menu-card__line,
+  html[data-stil-2404] .bakers-fields,
+  html[data-stil-2404] .title-block,
+  html[data-stil-2404] .work-plan th,
+  html[data-stil-2404] .work-plan__number,
+  html[data-stil-2404] .work-plan__duration,
+  html[data-stil-2404] .starter-jar__stages,
+  html[data-stil-2404] .schedule,
+  html[data-stil-2404] .recipe-row__meta {
+    font-variant-numeric: tabular-nums;
+  }
+</style>

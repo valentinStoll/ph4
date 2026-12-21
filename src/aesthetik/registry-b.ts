@@ -277,4 +277,18 @@ export const STYLES_B: StyleProposal[] = [
       { id: 'c', label: 'Covered By Your Grace, 23 px', built: true },
     ],
   },
+  {
+    number: 2404,
+    title: 'Ziffern',
+    summary: 'Zahlen untereinander stehen gleich breit.',
+    area: 'B',
+    tryPath: '/rezepte/br-01-weizenbrot/',
+    versions: [
+      {
+        id: 'a',
+        label: 'Tabellenziffern in der Textschrift: Mehl-Blatt, Bäckerprozente, Stückliste, Zeiten',
+        built: true,
+      },
+    ],
+  },
 ];

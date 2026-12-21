@@ -56,3 +56,10 @@ export const colourOf = (page: Page, value: string) =>
     probe.remove();
     return computed;
   }, value);
+
+/** Waits until the fonts stand, also those a page asks for late (the handwriting loads on demand). */
+export async function settleFonts(page: Page): Promise<void> {
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(300);
+  await page.evaluate(() => document.fonts.ready);
+}
