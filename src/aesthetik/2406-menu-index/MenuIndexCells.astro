@@ -110,11 +110,13 @@ const duration = recipe?.data.plans[0]?.duration;
        line of its own instead of out of the panel. */
     html[data-stil-2406='b']:root .morph-nav__link {
       flex-wrap: wrap;
-      gap: 2px 8px;
+      gap: 2px 6px;
     }
 
+    /* 34 + 6 + the longest name (Roggenmischbrot, 216px) + 6 + the duration
+       (56px) fit the 322px of the panel at 390px. */
     html[data-stil-2406='b']:root .ae-menu-code {
-      width: 36px;
+      width: 34px;
     }
   }
 </style>
