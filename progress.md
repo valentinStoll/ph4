@@ -1496,7 +1496,7 @@ Valentin (verbatim, 2026-12-21):
 - [x] ST Starter-Grafik proposals (Fable): abd37a8, docs/starter-grafik-vorschlaege.md, six proposals (p1 ratio, p2 week, p3 type plate, p4 culture/microscope, p5 pH scale, p6 empty), images .shots/starter-grafik/. Recommendation p5, then p4, then p6. Waiting for Valentin's pick; nothing built. Proposals only, doc docs/starter-grafik-vorschlaege.md.
 - [x] U6 Integration (Opus): 35e97bd, 3f45265, 67cefca, 7467347, 7775860, 967b0c3, fb03b26, 875aecc, b21cac4, 6a31f1d. Full suite 5027 passed, 4 failed: 2 known flaky, 2 real ones (objektkarte.spec:918 BR-02 at 1728, the tag covers the title after the 2405a tracking, goes to N1; paraphrase.spec br-05 caption "1,5–2 cm unter dem rand" too close to the raw notes, a text question for Valentin). Fixed a real bug: lazy photos behind the closed cut never loaded (photoCut.ts). Theme switch removed; LoafVariants removed from home. Shots .shots/uebernahme/gesamt/.
 - [x] N1 (Opus): 89658e8, 3ae20f4, 2eb80a4, 1513192, 558bc92, 3448054, 438aea5, b26717a, 96dd650, a03a5b7, 1bacace, 15f4071, c1c6d3b, 9a4ab92, 6c69a2e. Oven = option B heat waves (A stipple, C hatch rejected); jar legend gone; flour note up; phone tag 104×≤60 px (beside a one-line title, BR-05 beside "TOAST", else over the photo corner); BR-02 1728 fixed; rise curve removed; ink token. Fixed recipe.spec:496, above-the-fold:81, BR-05 phone conflict, round10:152. Full suite 5112 passed, 5 failed (flaky round7 #43; home and starter baselines from L2/ST2). Open for Valentin: phone tag shows only "blatt" + drawing; slight touches of the photo frame at br-01 mild, br-02 standard, br-03 mild; reserved description height (block 77). Shots .shots/n1/.
-- [ ] I1 integration (Opus, 23:51): starter date mask in the regression test, renew home/starter baselines after diff review, manifest, full suite.
+- [x] I1 integration (Opus): ffe643b (mask only [data-type-plate-date], home and starter baselines), 17149ed (real loaf bug: tap showed the baked loaf for a frame), 50839ce (manifest normalises the starter build day), d711226 (phone plaque test retries). Full suite 5115 passed, 2 flaky (pass alone).
 
 ## Valentin's answers on loaf, starter, flour page, BR-05 (2026-12-21, 22:40, verbatim)
 
@@ -1626,7 +1626,7 @@ Night queue (2–3 agents; editing tasks one after another; Fable first for go-l
 - [x] LG (Opus): ed16147, docs/livegang.md. Must-do: visible "TODO(valentin): maße" on Focaccia and Ciabatta heads (for GD/TS to fix technically: no TODO text visible); privacy page lacks the mail address and several mandatory points; 12 "entwurf" marks and many "foto folgt"; repo public with history or a fresh branch; uni email in all commits; .npmrc with a local cache path breaks npm ci on Linux; an Impressum page recommended (MStV §18); Pages source "GitHub Actions", main fast-forward. No secrets, the raw notes were never committed, no EXIF/GPS. Questions for Valentin in the doc.
 - [ ] S3 Starter and flour follow-ups (Opus, after UE): "sauerteigkultur weizen", culture field centred under the photo, the 4 instruction steps spread side by side, flour sieve middle size from ~1200 px.
 - [ ] L3 Laib variants (Fable, running): 2 more variants of drawing and animation (natural, irregular, slightly curved score, micro cracks); line under the ear more uneven.
-- [ ] FAQ (night 3): FQ1 Opus content, structure, tags; FQ2 Fable display.
+- [ ] FAQ (night 3): FQ1 Opus content, structure, tags (running); FQ2 Fable display after it.
 - [ ] ZK Zukunft (Opus, doc) = night 6.
 - [ ] E2R second authenticity round (Fable, test page): new directions plus the weakened E4, flour dust in the background, internet textures (licence-checked).
 - [ ] GD Gesamt-Durchsicht (Fable, edits) = night 1, after all other edits.
@@ -1634,4 +1634,4 @@ Night queue (2–3 agents; editing tasks one after another; Fable first for go-l
 - [ ] TX Text-Dokument (Opus collects, Fable proposals) = night 4, last.
 - [ ] I2 final integration with the full suite.
 - Agent cap (Valentin, 2026-12-22): up to 4 from 02:00 to 04:00, otherwise 2–3.
-- Running: I1 (integration), UE (Opus), L3 (Fable).
+- Running: UE (Opus), L3 (Fable), FQ1 (Opus).
