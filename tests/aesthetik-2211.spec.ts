@@ -130,10 +130,10 @@ if (built('b')) {
       expect(bar.fridge.image).toContain('radial-gradient');
       expect(bar.oven.image).toContain('repeating-linear-gradient');
       expect(bar.fridge.image).not.toBe(bar.oven.image);
-      // On the lying bar the fridge label stands in paper directly on the black.
+      // On the lying bar the fridge label stands in paper on a black plate.
       if (bar.horizontal && bar.fridge.chip) {
         expect(bar.fridge.chip).toBe(bar.paper);
-        expect(bar.fridge.chipBackground).toBe('rgba(0, 0, 0, 0)');
+        expect(bar.fridge.chipBackground).toBe(bar.ink);
       }
     },
   );

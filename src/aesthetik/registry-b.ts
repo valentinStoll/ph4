@@ -40,7 +40,7 @@ export const STYLES_B: StyleProposal[] = [
         id: 'b',
         label:
           'zwei Schwärzen: Kühlschrank schwarz mit hellem Punktraster, Ofen schwarz mit Rille, Etiketten in Papier darauf',
-        built: false,
+        built: true,
       },
     ],
   },

@@ -6,7 +6,7 @@
  *    in one line with fixed steps (phone: three fixed columns).
  * b: as a, and two blacks: the fridge is black with a fine light dot raster
  *    (night), the oven black with a vertical groove; their chips stand in
- *    paper directly on the black. The legend follows, the meaning of the
+ *    paper on a plain black plate. The legend follows, the meaning of the
  *    fills stays. Starter, dough, cooling and "genießen" are untouched.
  * The dots and the groove are flat single-colour layers from the tokens, so
  * they follow the colour themes. Carrier: <style> only.
@@ -73,12 +73,17 @@
       var(--eisen, var(--ink));
   }
 
-  /* The label stands in paper directly on the black. */
+  /* The label stands in paper on the black; a plain black plate keeps the dots out of the letters. */
   html[data-stil-2211='b']:root
     .sh__segment:is(.schedule__fill--fridge, .schedule__fill--oven)
     .schedule__chip {
     border-color: transparent;
-    background: none;
+    background: var(--eisen, var(--ink));
     color: var(--on-eisen, var(--paper));
+  }
+
+  /* On the dark wall of theme 3 the night gets the light edge the oven already has. */
+  html[data-stil-2211='b'][data-thema='3']:root .schedule__fill--fridge {
+    border-color: var(--on-eisen-muted);
   }
 </style>
