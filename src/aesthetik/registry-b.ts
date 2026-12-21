@@ -188,7 +188,7 @@ export const STYLES_B: StyleProposal[] = [
       {
         id: 'c',
         label: 'Rasten, als Versuch für sich: beide Kurven in Schritten, das Betonlicht steht',
-        built: false,
+        built: true,
       },
     ],
   },
