@@ -1,8 +1,9 @@
 ---
 /**
- * Proposal 23-9, hover and focus: hard instead of soft (`?stil=2309b|c`, builder 27).
- * b: two positions. Every colour switches in one step (the token of the
- *    colour fades is 0s). The viewfinder corners jump to their place in two
+ * Proposal 23-9, hover and focus: hard instead of soft (`?stil=2309c`, builder 27).
+ * b: two positions, taken over onto the real site (2026-12-21: tokens.css,
+ *    focus.css and the components; its rules are gone from here). Every
+ *    colour switches in one step (the token of the colour fades is 0s). The viewfinder corners jump to their place in two
  *    positions (steps(2, end), 0.1s) and are fully visible from the first
  *    frame. The fill of the starter button rises in four steps (0.35s). The
  *    "+" does not turn, it changes. Answers and the photo at a row of the
@@ -18,56 +19,6 @@
 ---
 
 <style is:global>
-  /* ---------- b and c: colours switch ---------- */
-  html[data-stil-2309]:root {
-    --dur-fast: 0s;
-  }
-
-  /* The roll of the amounts keeps its 0.05s offset per place (it is built on that token). */
-  html[data-stil-2309]:not([data-stil-2304]):root .parts-list .counter__pair {
-    animation-delay: calc(var(--counter-order, 0) * 0.05s);
-  }
-
-  html[data-stil-2309]:root .recipe-list .recipe-row.row-opens-chosen .recipe-row__name {
-    transition: none;
-  }
-
-  /* ---------- b and c: the corners have two positions ---------- */
-  html[data-stil-2309]
-    :where(a[href], button, summary, [tabindex]:not([tabindex='-1'])):not(
-      .focus-outline,
-      .viewfinder
-    ):focus-visible::after {
-    animation: viewfinder-in 0.1s steps(2, end) both;
-  }
-
-  html[data-stil-2309]:root .viewfinder::after {
-    transition: inset 0.1s steps(2, end);
-  }
-
-  /* ---------- b and c: what rises, rises in steps; what turned, changes ---------- */
-  html[data-stil-2309]:root .starter-button--frame {
-    transition: background-size 0.35s steps(4, end);
-  }
-
-  html[data-stil-2309]:root .faq-item__plus,
-  html[data-stil-2309]:root .home-fold__plus {
-    transition: none;
-  }
-
-  html[data-stil-2309]:root .faq-item__answer,
-  html[data-stil-2309]:root .home-fold__body {
-    animation: none;
-  }
-
-  html[data-stil-2309]:root .recipe-row__photo {
-    transition: none;
-  }
-
-  html[data-stil-2309]:root .morph-nav__link {
-    transition: padding-left 0.1s steps(2, end);
-  }
-
   /* ---------- c: iron ---------- */
   html[data-stil-2309='c']:root {
     --vf-color: var(--ink);

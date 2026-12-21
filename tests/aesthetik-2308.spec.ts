@@ -51,7 +51,8 @@ aesthetikTest('without ?stil= menu and sheet travel as today', async ({ page }, 
   aesthetikTest.skip(isReduced(testInfo.project.name), 'no travel with reduced motion');
   await page.goto(RECIPE);
   const menu = await menuTravel(page);
-  expect(menu.durations).toBe('0.5s, 0.5s');
+  // The panel step of the site is 0.35s since the takeover (2312b, 2026-12-21).
+  expect(menu.durations).toBe('0.35s, 0.35s');
   expect(menu.panelAnimation).toBe('none');
 });
 
@@ -76,7 +77,7 @@ for (const version of builtVersions(2308)) {
           expect(menu.rowAnimation).toBe('ae-drawer-row');
           expect(menu.rowDelays.slice(0, 3)).toEqual(['0s', '0.04s', '0.08s']);
         }
-        // Open, not only opening, well before today's 0.5s.
+        // Open, not only opening, well before today's 0.35s.
         await expect(page.locator('.morph-nav__frame--open')).toBeVisible({ timeout: 400 });
         // A link of the menu takes the tap right away.
         await page.locator('.morph-nav__link').first().click();

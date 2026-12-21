@@ -10,8 +10,9 @@ const AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-p
 const builtVersions = (STYLES_A.find((proposal) => proposal.number === 2205)?.versions ?? [])
   .filter((version) => version.built)
   .map((version) => version.id);
-const INK = 'rgb(17, 17, 17)';
-const ACCENT = 'rgb(26, 53, 196)';
+// Palette "Rohbau" (theme 1), the site's colours since the takeover (2026-12-21).
+const INK = 'rgb(10, 10, 10)';
+const ACCENT = 'rgb(21, 45, 176)';
 
 /** Texts and box facts of the flour sheet with both parts open. */
 async function flourSheet(page: import('@playwright/test').Page) {

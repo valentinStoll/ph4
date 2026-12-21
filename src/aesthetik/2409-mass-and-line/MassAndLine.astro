@@ -11,8 +11,8 @@
  * a: the small display lines of 16 to 20 px (toggle fields, "detail",
  *    "genießen", the amount factors, the object name of the hang tag, the
  *    names in the equipment sheet, the move under a step drawing) in 800
- *    instead of 900: at that size the counters of 900 close up. With 2407a
- *    on, "detail" is a mono label and stays so.
+ *    instead of 900: at that size the counters of 900 close up. "detail" is
+ *    a mono label since the takeover of 2407a (2026-12-21) and stays so.
  * b: the second line of the flour toggles ("550 S-Fit + 1050") in display
  *    400 at 14 px instead of mono 10 px: mass above, line below, from one
  *    family. The names above keep 900.
@@ -104,8 +104,7 @@
       .equipment-sheet__name,
       .step-graphic__title,
       .title-block__object
-    ),
-  html[data-stil-2409='a']:not([data-stil-2407]):root .detail-photo__label {
+    ) {
     font-weight: 800;
   }
 

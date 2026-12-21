@@ -3,7 +3,8 @@ import { aesthetikTest, expect } from './aesthetik-fixtures';
 import { HOME, RECIPE, builtVersions, expectAxeClean } from './aesthetik-b-helpers';
 
 // Aesthetics round, builder 27: proposal 23-12, the beat
-// (`?stil=2312a|b|c`, src/aesthetik/2312-beat/).
+// (`?stil=2312c`, src/aesthetik/2312-beat/). Version b is the site since the
+// takeover (2026-12-21); a no longer works on top of it.
 const isReduced = (name: string) => name.endsWith('-reduced');
 
 const beat = (page: Page) =>
@@ -29,17 +30,19 @@ const beat = (page: Page) =>
   });
 
 const BEATS: Record<string, Partial<Awaited<ReturnType<typeof beat>>>> = {
-  a: { ease: 'cubic-bezier(0.2,0.8,0.2,1)', lightDuration: '28s', lightCurve: 'ease-in-out' },
-  b: { ease: 'linear', lightDuration: '56s', lightCurve: 'linear' },
   c: { ease: 'steps(4,end)', easeSweep: 'steps(6,end)', light: 'none' },
 };
 
-aesthetikTest('without ?stil= the beat of today stands', async ({ page }, testInfo) => {
+aesthetikTest('without ?stil= the beat of 2312b stands (the site)', async ({ page }, testInfo) => {
   await page.goto(HOME);
   const today = await beat(page);
-  expect(today).toMatchObject({ half: '0.35s', panel: '0.5s', sweep: '1s' });
+  expect(today).toMatchObject({ half: '0.2s', panel: '0.35s', sweep: '0.7s', ease: 'linear' });
   if (!isReduced(testInfo.project.name)) {
-    expect(today).toMatchObject({ light: 'concrete-light', lightDuration: '14s' });
+    expect(today).toMatchObject({
+      light: 'concrete-light',
+      lightDuration: '56s',
+      lightCurve: 'linear',
+    });
   }
 });
 

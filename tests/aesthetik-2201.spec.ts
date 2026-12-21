@@ -75,17 +75,14 @@ for (const version of ['a', 'b'].filter(built)) {
       },
     );
 
-    // Small type on the wall is pencil (notes) today and --muted in the themes.
-    for (const [theme, token] of [
-      ['', '--pencil'],
-      ['1', '--muted'],
-      ['2', '--muted'],
-    ]) {
+    // Small type on the wall is pencil (notes) and --muted. The palette of
+    // theme 1 is the site since the takeover (2026-12-21); themes are gone.
+    for (const token of ['--pencil', '--muted']) {
       aesthetikTest(
-        `small type keeps 4.5:1 on the grained wall${theme && `, theme ${theme}`}`,
+        `small type keeps 4.5:1 on the grained wall, ${token}`,
         async ({ page }, testInfo) => {
           aesthetikTest.skip(testInfo.project.name !== 'desktop-reduced', 'pixel check, once');
-          await page.goto(`${RECIPE}?stil=2201${version}&thema=${theme}&aesthetik-panel=aus`);
+          await page.goto(`${RECIPE}?stil=2201${version}&aesthetik-panel=aus`);
           await page.waitForLoadState('networkidle');
           const wall = await darkestWall(page);
           const ink = luminance(await smallInk(page, token));

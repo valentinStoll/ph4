@@ -11,7 +11,8 @@ const AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-p
 const builtVersions = (STYLES_A.find((proposal) => proposal.number === 2206)?.versions ?? [])
   .filter((version) => version.built)
   .map((version) => version.id);
-const INK = 'rgb(17, 17, 17)';
+// Palette "Rohbau" (theme 1), the site's colours since the takeover (2026-12-21).
+const INK = 'rgb(10, 10, 10)';
 
 /** Facts of the tag that shows at this viewport (at the heading or further down). */
 function shownTag(page: import('@playwright/test').Page) {

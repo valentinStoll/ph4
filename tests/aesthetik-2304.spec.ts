@@ -47,13 +47,15 @@ const rollAfterFlourChange = (page: Page) =>
     };
   });
 
-aesthetikTest('without ?stil= the amounts roll softly in 0.35s', async ({ page }, testInfo) => {
+// Since the takeover (2026-12-21) the site's beat is 2312b: the half beat is
+// 0.2s, --ease is linear, colours switch in one step (2309b).
+aesthetikTest('without ?stil= the amounts roll in 0.2s, linear', async ({ page }, testInfo) => {
   aesthetikTest.skip(isPhone(testInfo.project.name) || isReduced(testInfo.project.name));
   await page.goto(RECIPE);
   const roll = await rollAfterFlourChange(page);
   expect(roll.pairs).toBeGreaterThan(0);
-  expect(roll.durations).toEqual(['0.35s']);
-  expect(roll.curves[0]).toContain('cubic-bezier');
+  expect(roll.durations).toEqual(['0.2s']);
+  expect(roll.curves).toEqual(['linear']);
 });
 
 for (const version of builtVersions(2304)) {
@@ -95,12 +97,12 @@ for (const version of builtVersions(2304)) {
             .getPropertyValue('--ease')
             .trim(),
         );
-        if (isReduced(testInfo.project.name)) expect(curve).toContain('cubic-bezier');
+        if (isReduced(testInfo.project.name)) expect(curve).toBe('linear');
         else expect(curve).toBe('steps(3, end)');
       },
     );
 
-    aesthetikTest('the toggles fade as today (a) or jump (b)', async ({ page }, testInfo) => {
+    aesthetikTest('the toggles switch as today (a) or jump (b)', async ({ page }, testInfo) => {
       aesthetikTest.skip(isReduced(testInfo.project.name), 'no fade with reduced motion');
       await page.goto(`${RECIPE}?stil=2304${version}`);
       const durations = await page.evaluate(() =>
@@ -109,7 +111,7 @@ for (const version of builtVersions(2304)) {
         ),
       );
       if (version === 'b') expect(durations).toEqual(['0s', '0s']);
-      else expect(durations).toEqual(['0.2s, 0.2s', '0.2s, 0.2s']);
+      else expect(durations).toEqual(['0s, 0s', '0s, 0s']);
     });
 
     aesthetikTest('axe finds nothing', async ({ page }) => {

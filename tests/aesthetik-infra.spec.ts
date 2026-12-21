@@ -10,11 +10,15 @@ import { STYLES_A } from '../src/aesthetik/registry-a';
 import { STYLES_B } from '../src/aesthetik/registry-b';
 import { STYLES_PROBE } from '../src/aesthetik/registry-probe';
 import { THEMES } from '../src/aesthetik/themes';
+import { isSwitchable } from '../src/aesthetik/types';
 
 // Aesthetics round, agent 20 (docs/aesthetik/koordination.md): the switch
 // infrastructure and the gallery. Two builds are involved:
 // - dist/ (normal build): must stay as it was before the round. `test` below.
 // - dist-aesthetik/ (`npm run build:aesthetik`): the variants. `aesthetikTest` below.
+// Since the takeover (2026-12-21) the round is an archive: taken-over versions
+// and theme 1 are the site, others no longer work on top (`status`); none of
+// them can be switched, and no theme can be switched at all.
 const HOME = basePath();
 const PROPOSALS = [...STYLES_A, ...STYLES_B];
 const SWITCHABLE = [...PROPOSALS, ...STYLES_PROBE];
@@ -103,7 +107,7 @@ test.describe('normal build is untouched by the aesthetics round', () => {
 aesthetikTest.describe('aesthetics build: switch, themes, panel and gallery', () => {
   const built = SWITCHABLE.flatMap((proposal) =>
     proposal.versions
-      .filter((version) => version.built)
+      .filter(isSwitchable)
       .map((version) => ({ number: proposal.number, version: version.id })),
   );
   // The switch probe 0a is always built (src/aesthetik/registry-probe.ts).
@@ -116,15 +120,23 @@ aesthetikTest.describe('aesthetics build: switch, themes, panel and gallery', ()
   });
 
   aesthetikTest(
-    '?stil= and ?thema= switch built versions on and ignore everything else',
+    '?stil= switches built versions on and ignores everything else; ?thema= does nothing any more',
     async ({ page }) => {
-      await page.goto(`${HOME}?stil=${probe.number}${probe.version},999a,0z,unsinn&thema=2`);
+      expect(THEMES.filter(isSwitchable)).toEqual([]);
+      const closed = PROPOSALS.flatMap((proposal) =>
+        proposal.versions
+          .filter((version) => version.status)
+          .map((version) => `${proposal.number}${version.id}`),
+      );
+      expect(closed.length).toBeGreaterThan(0);
+      await page.goto(
+        `${HOME}?stil=${probe.number}${probe.version},999a,0z,unsinn,${closed.join(',')}&thema=1`,
+      );
       expect(await switchAttributes(page)).toEqual([
         `data-stil=${probe.number}${probe.version}`,
         `data-stil-${probe.number}=${probe.version}`,
-        'data-thema=2',
       ]);
-      await page.goto(`${HOME}?thema=7`);
+      await page.goto(`${HOME}?thema=2`);
       expect(await switchAttributes(page)).toEqual([
         `data-stil=${probe.number}${probe.version}`,
         `data-stil-${probe.number}=${probe.version}`,
@@ -135,7 +147,7 @@ aesthetikTest.describe('aesthetics build: switch, themes, panel and gallery', ()
   aesthetikTest(
     'the choice survives a page swap and a reload, empty parameters clear it',
     async ({ page }) => {
-      await page.goto(`${HOME}?stil=${probe.number}${probe.version}&thema=3`);
+      await page.goto(`${HOME}?stil=${probe.number}${probe.version}`);
       await page.evaluate(() => ((window as unknown as { __marker: number }).__marker = 1));
       // Client-side navigation: the swap replaces the attributes of <html>.
       await page.locator('.home-starter__button').click();
@@ -144,7 +156,6 @@ aesthetikTest.describe('aesthetics build: switch, themes, panel and gallery', ()
         `data-stil-${probe.number}`,
         probe.version,
       );
-      await expect(page.locator('html')).toHaveAttribute('data-thema', '3');
       // Still the same document: the page was swapped, not loaded.
       expect(await page.evaluate(() => (window as unknown as { __marker?: number }).__marker)).toBe(
         1,
@@ -152,9 +163,11 @@ aesthetikTest.describe('aesthetics build: switch, themes, panel and gallery', ()
       // And back through the history.
       await page.goBack();
       await page.waitForURL((url) => url.pathname === HOME);
-      await expect(page.locator('html')).toHaveAttribute('data-thema', '3');
+      await expect(page.locator('html')).toHaveAttribute(
+        `data-stil-${probe.number}`,
+        probe.version,
+      );
       await page.reload();
-      await expect(page.locator('html')).toHaveAttribute('data-thema', '3');
       await expect(page.locator('html')).toHaveAttribute(
         `data-stil-${probe.number}`,
         probe.version,
@@ -177,9 +190,9 @@ aesthetikTest.describe('aesthetics build: switch, themes, panel and gallery', ()
       await panel.locator('summary').focus();
       await page.keyboard.press('Enter');
       await expect(panel.locator('details')).toHaveAttribute('open', '');
-      // Unbuilt versions and themes cannot be chosen.
+      // Unbuilt, taken-over and retired versions and themes cannot be chosen.
       for (const proposal of SWITCHABLE) {
-        for (const version of proposal.versions.filter((entry) => !entry.built)) {
+        for (const version of proposal.versions.filter((entry) => !isSwitchable(entry))) {
           await expect(
             panel.locator(`input[name="stil-${proposal.number}"][value="${version.id}"]`),
           ).toBeDisabled();
@@ -187,7 +200,7 @@ aesthetikTest.describe('aesthetics build: switch, themes, panel and gallery', ()
       }
       for (const theme of THEMES) {
         const radio = panel.locator(`input[name="thema"][value="${theme.id}"]`);
-        if (theme.built) await expect(radio).toBeEnabled();
+        if (isSwitchable(theme)) await expect(radio).toBeEnabled();
         else await expect(radio).toBeDisabled();
       }
       // Switch a built version on with the keyboard.
@@ -254,8 +267,11 @@ aesthetikTest.describe('aesthetics build: switch, themes, panel and gallery', ()
         const entry = page.locator(`[data-theme="${theme.id}"]`);
         await expect(entry.locator('h3')).toHaveText(theme.title);
         await expect(entry.locator('.aesthetik-gallery__video')).toHaveCount(2);
+        if (theme.status) {
+          await expect(entry.locator('.aesthetik-gallery__status-tag')).toHaveText(theme.status);
+        }
         const link = entry.locator('a.aesthetik-gallery__try');
-        if (theme.built) {
+        if (isSwitchable(theme)) {
           await expect(link).toHaveAttribute('href', new RegExp(`\\?thema=${theme.id}`));
         } else await expect(link).toHaveCount(0);
       }
@@ -269,8 +285,11 @@ aesthetikTest.describe('aesthetics build: switch, themes, panel and gallery', ()
         for (const version of proposal.versions) {
           const row = entry.locator(`[data-version="${proposal.number}${version.id}"]`);
           await expect(row.locator('.aesthetik-gallery__video')).toHaveCount(2);
+          if (version.status) {
+            await expect(row.locator('.aesthetik-gallery__status-tag')).toHaveText(version.status);
+          }
           const link = row.locator('a.aesthetik-gallery__try');
-          if (version.built) {
+          if (isSwitchable(version)) {
             await expect(link).toHaveAttribute(
               'href',
               new RegExp(`\\?stil=${proposal.number}${version.id}`),

@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import { expect } from './aesthetik-fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { STYLES_B } from '../src/aesthetik/registry-b';
+import { isSwitchable } from '../src/aesthetik/types';
 
 // Aesthetics round, builder 27: what the tests of area B share.
 export const HOME = basePath();
@@ -10,10 +11,14 @@ export const RECIPE = `${basePath()}rezepte/br-01-weizenbrot/`;
 export const STARTER = `${basePath()}starter/`;
 const AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
-/** The versions of a proposal of area B that are built, e.g. `builtVersions(2401)` → ['a', 'b']. */
+/**
+ * The versions of a proposal of area B that can be switched on, e.g.
+ * `builtVersions(2401)` → ['b']: built, and neither taken over onto the site
+ * nor retired since (`status`).
+ */
 export const builtVersions = (proposalNumber: number): string[] =>
   (STYLES_B.find((proposal) => proposal.number === proposalNumber)?.versions ?? [])
-    .filter((version) => version.built)
+    .filter(isSwitchable)
     .map((version) => version.id);
 
 export async function expectAxeClean(page: Page): Promise<void> {

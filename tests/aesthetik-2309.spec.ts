@@ -2,30 +2,27 @@ import { aesthetikTest, expect } from './aesthetik-fixtures';
 import { HOME, builtVersions, colourOf, expectAxeClean } from './aesthetik-b-helpers';
 
 // Aesthetics round, builder 27: proposal 23-9, hover and focus hard instead
-// of soft (`?stil=2309b|c`, src/aesthetik/2309-hard-hover/).
+// of soft (`?stil=2309c`, src/aesthetik/2309-hard-hover/). Version b is the
+// site since the takeover (2026-12-21), so the shared checks of b and c run
+// without a switch too.
 const isPhone = (name: string) => name.startsWith('mobile');
 const isReduced = (name: string) => name.endsWith('-reduced');
 
-aesthetikTest(
-  'without ?stil= colours fade in 0.2s and the corners travel 0.35s',
-  async ({ page }, testInfo) => {
-    aesthetikTest.skip(isReduced(testInfo.project.name), 'no fades with reduced motion');
-    await page.goto(HOME);
-    const today = await page.evaluate(() => ({
-      name: getComputedStyle(document.querySelector('.recipe-row__name')!).transitionDuration,
-      plus: getComputedStyle(document.querySelector('.faq-item__plus')!).transitionDuration,
-    }));
-    expect(today).toEqual({ name: '0.2s', plus: '0.35s' });
-  },
-);
+const CASES = [
+  { name: 'without ?stil= (2309b is the site)', query: '' },
+  ...builtVersions(2309).map((version) => ({
+    name: `?stil=2309${version}`,
+    query: `stil=2309${version}&`,
+  })),
+];
 
-for (const version of builtVersions(2309)) {
-  aesthetikTest.describe(`?stil=2309${version}`, () => {
+for (const { name, query } of CASES) {
+  aesthetikTest.describe(name, () => {
     aesthetikTest(
       'colours switch, the "+" changes, answers stand at once',
       async ({ page }, testInfo) => {
         aesthetikTest.skip(isReduced(testInfo.project.name), 'no fades with reduced motion');
-        await page.goto(`${HOME}?stil=2309${version}&aesthetik-panel=aus`);
+        await page.goto(`${HOME}?${query}aesthetik-panel=aus`);
         const now = await page.evaluate(() => {
           const style = (selector: string) => getComputedStyle(document.querySelector(selector)!);
           return {
@@ -34,7 +31,8 @@ for (const version of builtVersions(2309)) {
             plus: style('.faq-item__plus').transitionDuration,
             answer: style('.faq-item__answer').animationName,
             photo: style('.recipe-row__photo').transitionDuration,
-            starter: style('.starter-button--frame').transitionTimingFunction,
+            // The fill (first transition) rises in four steps.
+            starter: style('.starter-button--frame').transitionTimingFunction.split(',')[0],
           };
         });
         expect(now).toEqual({
@@ -52,7 +50,7 @@ for (const version of builtVersions(2309)) {
       'the focus corners jump in two positions and are there at once',
       async ({ page }, testInfo) => {
         aesthetikTest.skip(isReduced(testInfo.project.name), 'corners stand with reduced motion');
-        await page.goto(`${HOME}?stil=2309${version}&aesthetik-panel=aus`);
+        await page.goto(`${HOME}?${query}aesthetik-panel=aus`);
         const summary = page.locator('.home-lessons .faq-item__summary').first();
         await summary.focus();
         await page.keyboard.press('Shift+Tab');
@@ -78,7 +76,7 @@ for (const version of builtVersions(2309)) {
     );
 
     aesthetikTest('a fold still opens and closes', async ({ page }) => {
-      await page.goto(`${HOME}?stil=2309${version}&aesthetik-panel=aus`);
+      await page.goto(`${HOME}?${query}aesthetik-panel=aus`);
       const item = page.locator('.home-lessons .faq-item').first();
       await item.locator('summary').click();
       await expect(item).toHaveAttribute('open', '');
@@ -86,7 +84,7 @@ for (const version of builtVersions(2309)) {
     });
 
     aesthetikTest('axe finds nothing with a recipe row focused', async ({ page }) => {
-      await page.goto(`${HOME}?stil=2309${version}&aesthetik-panel=aus`);
+      await page.goto(`${HOME}?${query}aesthetik-panel=aus`);
       await page.locator('.recipe-row').first().focus();
       await expectAxeClean(page);
     });

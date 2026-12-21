@@ -1,9 +1,11 @@
 ---
 /**
- * Type proposal 2, size jump (`?stil=2402b|c`, builder 27), shown only at
+ * Type proposal 2, size jump (`?stil=2402c`, builder 27), shown only at
  * "Was ich gelernt habe" on the home page (the flour sheet belongs to area A).
  * b: the topic is the event: topics at 96px (phone 48), questions at 24px
- *    (phone 20). Still display type, still the same folds.
+ *    (phone 20). Still display type, still the same folds. Taken over onto
+ *    the real site (HomeLessons.astro, 2026-12-21), with the spacing both
+ *    versions shared; c now sets only what differs from it.
  * c: a register: topics as large as recipe names, 136px (phone 64); the
  *    questions are text (Schibsted 500, 20px), no longer display type.
  * From outside, on the markup of HomeLessons.astro and FaqItem.astro; no line
@@ -12,35 +14,6 @@
 ---
 
 <style is:global>
-  /* ---------- b and c: the topic stands alone ---------- */
-  html[data-stil-2402]:root .home-lessons__topic-heading {
-    margin-bottom: 16px;
-    line-height: 0.85;
-    text-wrap: balance;
-  }
-
-  html[data-stil-2402]:root .home-lessons__topic + .home-lessons__topic {
-    margin-top: 96px;
-  }
-
-  html[data-stil-2402]:root .home-lessons .faq-item__summary {
-    padding: 12px 0;
-  }
-
-  html[data-stil-2402]:root .home-lessons .faq-item__plus {
-    font-size: 24px;
-  }
-
-  /* ---------- b ---------- */
-  html[data-stil-2402='b']:root .home-lessons__topic-heading {
-    font-size: 96px;
-  }
-
-  html[data-stil-2402='b']:root .home-lessons .faq-item__question {
-    font-size: 24px;
-    line-height: 1;
-  }
-
   /* ---------- c ---------- */
   html[data-stil-2402='c']:root .home-lessons__topic-heading {
     font-size: 136px;
@@ -65,30 +38,6 @@
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    html[data-stil-2402]:root .home-lessons__topic-heading {
-      margin-bottom: 8px;
-    }
-
-    html[data-stil-2402]:root .home-lessons__topic + .home-lessons__topic {
-      margin-top: 56px;
-    }
-
-    html[data-stil-2402]:root .home-lessons .faq-item__summary {
-      padding: 12px 0;
-    }
-
-    html[data-stil-2402]:root .home-lessons .faq-item__plus {
-      font-size: 20px;
-    }
-
-    html[data-stil-2402='b']:root .home-lessons__topic-heading {
-      font-size: 48px;
-    }
-
-    html[data-stil-2402='b']:root .home-lessons .faq-item__question {
-      font-size: 20px;
-    }
-
     html[data-stil-2402='c']:root .home-lessons__topic-heading {
       font-size: 64px;
     }

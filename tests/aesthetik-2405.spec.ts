@@ -11,7 +11,8 @@ import {
 } from './aesthetik-b-helpers';
 
 // Aesthetics round, builder 27: type proposal 5, tracking
-// (`?stil=2405a|b`, src/aesthetik/2405-tracking/).
+// (`?stil=2405b`, src/aesthetik/2405-tracking/). Version a is the site since
+// the takeover (2026-12-21).
 const TRACKING: Record<string, { name: number; mono: number; code: number }> = {
   a: { name: -0.01, mono: 0.03, code: 0.04 },
   b: { name: -0.02, mono: 0.06, code: 0.12 },
@@ -32,12 +33,16 @@ const trackingOf = (page: Page, selector: string) =>
     return Math.round((spacing / parseFloat(style.fontSize)) * 1000) / 1000;
   }, selector);
 
-aesthetikTest('without ?stil= names and mono lines have no tracking', async ({ page }) => {
-  await page.goto(RECIPE);
-  expect(await trackingOf(page, '.page-hero__name')).toBe(0);
-  expect(await trackingOf(page, '.work-plan__duration')).toBe(0);
-  expect(await trackingOf(page, '.page-hero__code')).toBe(0.04);
-});
+aesthetikTest(
+  'without ?stil= names and mono lines carry the tracking of 2405a (the site)',
+  async ({ page }, testInfo) => {
+    await page.goto(RECIPE);
+    const wide = !testInfo.project.name.startsWith('mobile');
+    expect(await trackingOf(page, '.page-hero__name')).toBe(wide ? TRACKING.a.name : 0);
+    expect(await trackingOf(page, '.work-plan__duration')).toBe(TRACKING.a.mono);
+    expect(await trackingOf(page, '.page-hero__code')).toBe(TRACKING.a.code);
+  },
+);
 
 for (const version of builtVersions(2405)) {
   const tracking = TRACKING[version];

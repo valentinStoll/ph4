@@ -5,12 +5,16 @@
  * its versions, the switch probe and the three colour themes, bottom left. A
  * tool for Valentin and the reviewers, not part of the design:
  * `?aesthetik-panel=aus` hides it for videos. Versions and themes that are
- * not built yet are disabled. The state comes from `window.ph4Aesthetik`
+ * not built, taken over onto the site ("übernommen") or no longer working on
+ * top of it are disabled; their status stands in the tooltip. The state comes from `window.ph4Aesthetik`
  * (AesthetikRuntime.astro). No transitions: it opens and closes at once,
  * with or without reduced motion.
  */
 import { COLOUR_THEMES, SWITCHABLE_STYLES } from '../lib/aesthetik';
 import { withBase } from '../lib/url';
+import { isSwitchable } from './types';
+
+const tooltip = (title: string, status?: string) => (status ? `${title} (${status})` : title);
 ---
 
 <aside class="aesthetik-panel" aria-label="Ästhetik-Schalter" data-aesthetik-panel>
@@ -27,8 +31,17 @@ import { withBase } from '../lib/url';
           <span>aus</span>
         </label>
         {COLOUR_THEMES.map((theme) => (
-          <label class="aesthetik-panel__choice" title={theme.title}>
-            <input type="radio" name="thema" value={String(theme.id)} disabled={!theme.built} />
+          <label
+            class="aesthetik-panel__choice"
+            title={tooltip(theme.title, theme.status)}
+            data-status={theme.status}
+          >
+            <input
+              type="radio"
+              name="thema"
+              value={String(theme.id)}
+              disabled={!isSwitchable(theme)}
+            />
             <span>{theme.id}</span>
           </label>
         ))}
@@ -43,12 +56,16 @@ import { withBase } from '../lib/url';
             <span>aus</span>
           </label>
           {proposal.versions.map((version) => (
-            <label class="aesthetik-panel__choice" title={version.label}>
+            <label
+              class="aesthetik-panel__choice"
+              title={tooltip(version.label, version.status)}
+              data-status={version.status}
+            >
               <input
                 type="radio"
                 name={`stil-${proposal.number}`}
                 value={version.id}
-                disabled={!version.built}
+                disabled={!isSwitchable(version)}
               />
               <span>{version.id}</span>
             </label>
@@ -233,6 +250,14 @@ import { withBase } from '../lib/url';
     border-style: dashed;
     color: var(--muted);
     cursor: default;
+  }
+
+  /* Taken over: it is the site now, so it stands solid and underlined, still not choosable. */
+  .aesthetik-panel__choice[data-status='übernommen'] input:disabled + span {
+    border-style: solid;
+    color: var(--ink);
+    text-decoration: underline 2px;
+    text-underline-offset: 3px;
   }
 
   .aesthetik-panel__choice input:focus-visible + span {

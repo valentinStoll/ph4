@@ -5,7 +5,8 @@ import { RECIPE, builtVersions, expectAxeClean, sidewaysOverflow } from './aesth
 // Aesthetics round, builder 27b: type proposal 9, mass and line
 // (`?stil=2409a|b`, src/aesthetik/2409-mass-and-line/): a: small display
 // lines in 800; b: the flour line of the toggles in display 400.
-const SMALL_DISPLAY = '.recipe-toggles__button, .plan-toggle__button, .detail-photo__label';
+// "detail" is a mono label since the takeover of 2407a (2026-12-21).
+const SMALL_DISPLAY = '.recipe-toggles__button, .plan-toggle__button';
 const FAMILY = 'Big Shoulders Display Masse';
 
 /** The weights of every shown element that matches. */

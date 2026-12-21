@@ -6,7 +6,11 @@
  * direction in three sentences (src/aesthetik/direction.ts), then the three
  * colour themes, then every registered proposal: title, one sentence, per
  * version the videos of the check (laptop 1512 and phone 390) and a link that
- * switches the version on.
+ * switches the version on. Since the takeover (2026-12-21) the round is an
+ * archive: a version or theme that is now the site is marked "übernommen"
+ * and links to its page without a switch; one that no longer works on top
+ * of the site is marked "nach Übernahme nicht mehr schaltbar". Both keep
+ * their videos.
  *
  * Videos: `.shots/aesthetik/28-check/videos/`, named
  * `<number><version>-<1512|390>.webm` (e.g. `22a-1512.webm`) for a proposal
@@ -19,6 +23,7 @@ import { COLOUR_THEMES, STYLE_PROPOSALS } from '../../lib/aesthetik';
 import { withBase } from '../../lib/url';
 import { VIDEO_ROUTE, listVideos } from '../../../scripts/aesthetik-integration.mjs';
 import { DIRECTION, LEAD_COMBINATION } from '../direction';
+import { isSwitchable } from '../types';
 
 const WIDTHS = [1512, 390] as const;
 
@@ -95,7 +100,12 @@ const slots = (stem: string, label: string) =>
                   </figure>
                 ))}
               </div>
-              {theme.built ? (
+              {theme.status && (
+                <p class="aesthetik-gallery__status" data-status={theme.status}>
+                  <span class="aesthetik-gallery__status-tag">{theme.status}</span>
+                </p>
+              )}
+              {isSwitchable(theme) ? (
                 <a
                   class="aesthetik-gallery__try"
                   href={tryHref('/', `thema=${theme.id}`)}
@@ -103,10 +113,16 @@ const slots = (stem: string, label: string) =>
                 >
                   ausprobieren: ?thema={theme.id}
                 </a>
+              ) : theme.status === 'übernommen' ? (
+                <a class="aesthetik-gallery__see" href={withBase('/')}>
+                  auf der seite ansehen
+                </a>
               ) : (
-                <span class="aesthetik-gallery__try aesthetik-gallery__try--open">
-                  noch nicht gebaut
-                </span>
+                !theme.status && (
+                  <span class="aesthetik-gallery__try aesthetik-gallery__try--open">
+                    noch nicht gebaut
+                  </span>
+                )
               )}
             </div>
           </li>
@@ -193,6 +209,11 @@ const slots = (stem: string, label: string) =>
                     <span class="aesthetik-gallery__version-id">{version.id}</span>
                     <span class="aesthetik-gallery__version-label">{version.label}</span>
                   </p>
+                  {version.status && (
+                    <p class="aesthetik-gallery__status" data-status={version.status}>
+                      <span class="aesthetik-gallery__status-tag">{version.status}</span>
+                    </p>
+                  )}
                   {version.failed && (
                     <p class="aesthetik-gallery__failed">
                       <span class="aesthetik-gallery__failed-tag">nicht gelungen</span>
@@ -228,7 +249,7 @@ const slots = (stem: string, label: string) =>
                       </figure>
                     ))}
                   </div>
-                  {version.built ? (
+                  {isSwitchable(version) ? (
                     <a
                       class="aesthetik-gallery__try"
                       href={tryHref(proposal.tryPath, `stil=${proposal.number}${version.id}`)}
@@ -237,10 +258,16 @@ const slots = (stem: string, label: string) =>
                       ausprobieren: ?stil={proposal.number}
                       {version.id}
                     </a>
+                  ) : version.status === 'übernommen' ? (
+                    <a class="aesthetik-gallery__see" href={withBase(proposal.tryPath)}>
+                      auf der seite ansehen
+                    </a>
                   ) : (
-                    <span class="aesthetik-gallery__try aesthetik-gallery__try--open">
-                      noch nicht gebaut
-                    </span>
+                    !version.status && (
+                      <span class="aesthetik-gallery__try aesthetik-gallery__try--open">
+                        noch nicht gebaut
+                      </span>
+                    )
                   )}
                 </li>
               ))}
@@ -385,6 +412,28 @@ const slots = (stem: string, label: string) =>
     text-transform: lowercase;
   }
 
+  /* The status after the takeover: the label of the site, "übernommen" filled in ink. */
+  .aesthetik-gallery__status {
+    margin-top: var(--space-2xs);
+  }
+
+  .aesthetik-gallery__status-tag {
+    display: inline-block;
+    padding: 2px 6px;
+    border: var(--rule-thin) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.4;
+    text-transform: lowercase;
+  }
+
+  .aesthetik-gallery__status[data-status='übernommen'] .aesthetik-gallery__status-tag {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
   .aesthetik-gallery__videos {
     display: grid;
     grid-template-columns: minmax(0, 1512fr) minmax(0, 390fr);
@@ -426,7 +475,8 @@ const slots = (stem: string, label: string) =>
     font-size: 10px;
   }
 
-  .aesthetik-gallery__try {
+  .aesthetik-gallery__try,
+  .aesthetik-gallery__see {
     display: inline-flex;
     align-items: center;
     min-height: 44px;

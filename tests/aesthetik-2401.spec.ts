@@ -12,7 +12,8 @@ import {
 } from './aesthetik-b-helpers';
 
 // Aesthetics round, builder 27: type proposal 1, protocol type
-// (`?stil=2401a|b`, src/aesthetik/2401-protocol-type/).
+// (`?stil=2401b`, src/aesthetik/2401-protocol-type/). Version a (labels in
+// ink) is the site since the takeover (2026-12-21).
 const GREY_TODAY = '.title-block dt, .parts-list__pos';
 /** Mono lines of the pages that stand in one line today. */
 const MONO_LINES =
@@ -39,13 +40,13 @@ const greyLabels = (page: Page) =>
   );
 
 aesthetikTest(
-  'without ?stil= the field names stay grey and the mono family is static',
+  'without ?stil= the field names stand in ink (2401a) and the mono family is static',
   async ({ page }) => {
     await page.goto(RECIPE);
     const labels = await greyLabels(page);
     expect(labels.length).toBeGreaterThan(2);
-    const muted = await colourOf(page, 'var(--muted)');
-    for (const label of labels) expect(label.colour).toBe(muted);
+    const ink = await colourOf(page, 'var(--ink)');
+    for (const label of labels) expect(label.colour).toBe(ink);
     const family = await page.evaluate(
       () => getComputedStyle(document.querySelector('.work-plan__number')!).fontFamily,
     );
@@ -55,7 +56,7 @@ aesthetikTest(
 
 for (const version of builtVersions(2401)) {
   aesthetikTest.describe(`?stil=2401${version}`, () => {
-    aesthetikTest('the grey mono labels stand in ink', async ({ page }) => {
+    aesthetikTest('the mono labels stay in ink', async ({ page }) => {
       await page.goto(RECIPE);
       const before = await greyLabels(page);
       await page.goto(`${RECIPE}?stil=2401${version}`);
@@ -63,10 +64,6 @@ for (const version of builtVersions(2401)) {
       const ink = await colourOf(page, 'var(--ink)');
       expect(after).toHaveLength(before.length);
       for (const label of after) expect(label.colour).toBe(ink);
-      // Version a moves nothing.
-      if (version === 'a') {
-        expect(after.map((label) => label.box)).toEqual(before.map((label) => label.box));
-      }
     });
 
     for (const [name, path] of [

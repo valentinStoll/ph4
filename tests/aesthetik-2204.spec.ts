@@ -14,8 +14,9 @@ const WEIZENBROT = `${basePath()}rezepte/br-01-weizenbrot/`;
 const builtVersions = (STYLES_A.find((proposal) => proposal.number === 2204)?.versions ?? [])
   .filter((version) => version.built)
   .map((version) => version.id);
-const BLACK = 'rgb(17, 17, 17)';
-const PAPER = 'rgb(233, 231, 226)';
+// Palette "Rohbau" (theme 1), the site's colours since the takeover (2026-12-21).
+const BLACK = 'rgb(10, 10, 10)';
+const PAPER = 'rgb(240, 238, 233)';
 
 aesthetikTest.describe('2204: the bake step as iron', () => {
   aesthetikTest(

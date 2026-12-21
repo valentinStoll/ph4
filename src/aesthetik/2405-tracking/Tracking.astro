@@ -1,9 +1,10 @@
 ---
 /**
- * Type proposal 5, tracking (`?stil=2405a|b`, builder 27): large type
+ * Type proposal 5, tracking (`?stil=2405b`, builder 27): large type
  * tighter, small type wider.
  * a: names and headings from 72px on −0.01em, mono +0.03em, codes in the
  *    stencil +0.04em (the three codes of the pages stand there already).
+ *    Taken over onto the real site (type.css, 2026-12-21); only b stays here.
  * b: names −0.02em, mono +0.06em, codes +0.12em.
  * Names and headings reach 72px only on the wide layout, so the tighter
  * tracking is bound to it. Left alone: the logo, the drawings (labels inside
@@ -14,12 +15,6 @@
 ---
 
 <style is:global>
-  html[data-stil-2405='a']:root {
-    --ae-track-name: -0.01em;
-    --ae-track-mono: 0.03em;
-    --ae-track-code: 0.04em;
-  }
-
   html[data-stil-2405='b']:root {
     --ae-track-name: -0.02em;
     --ae-track-mono: 0.06em;

@@ -50,13 +50,15 @@ export const STYLES_B: StyleProposal[] = [
         id: 'a',
         label:
           'schärfer: 2-px-Rahmen und Trennlinien, Etiketten in Tinte auf Papier, Legende in einer Zeile (Handy: drei feste Spalten)',
-        built: true,
+        built: false,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
       {
         id: 'b',
         label:
           'zwei Schwärzen: Kühlschrank schwarz mit hellem Punktraster, Ofen schwarz mit Rille, Etiketten in Papier darauf',
         built: true,
+        status: 'übernommen',
       },
     ],
   },
@@ -161,6 +163,7 @@ export const STYLES_B: StyleProposal[] = [
         label:
           'zwei Stellungen: Farben schalten in einem Schritt, die Sucher-Ecken springen, das „+“ wechselt',
         built: true,
+        status: 'übernommen',
       },
       {
         id: 'c',
@@ -198,12 +201,14 @@ export const STYLES_B: StyleProposal[] = [
         id: 'a',
         label:
           'Schnitt, einmal: Tintenlinie auf halber Höhe, dann öffnet sich das Foto nach oben und unten, 0,7 s',
-        built: true,
+        built: false,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
       {
         id: 'b',
         label: 'dazu Stempel: „entwurf“ und „foto folgt“ setzen 0,2 s nach ihrem Träger auf',
         built: true,
+        status: 'übernommen',
       },
     ],
   },
@@ -215,8 +220,18 @@ export const STYLES_B: StyleProposal[] = [
     area: 'B',
     tryPath: '/',
     versions: [
-      { id: 'a', label: 'kürzer: drei Dauern kürzer, Betonlicht 28 s', built: true },
-      { id: 'b', label: 'gerade: Antworten fahren linear, Betonlicht 56 s', built: true },
+      {
+        id: 'a',
+        label: 'kürzer: drei Dauern kürzer, Betonlicht 28 s',
+        built: false,
+        status: 'nach Übernahme nicht mehr schaltbar',
+      },
+      {
+        id: 'b',
+        label: 'gerade: Antworten fahren linear, Betonlicht 56 s',
+        built: true,
+        status: 'übernommen',
+      },
       {
         id: 'c',
         label: 'Rasten, als Versuch für sich: beide Kurven in Schritten, das Betonlicht steht',
@@ -236,6 +251,7 @@ export const STYLES_B: StyleProposal[] = [
         id: 'a',
         label: 'Tinte: die grauen Mono-Angaben (Feldnamen, Positionsnummern) stehen in Tinte',
         built: true,
+        status: 'übernommen',
       },
       {
         id: 'b',
@@ -256,6 +272,7 @@ export const STYLES_B: StyleProposal[] = [
         id: 'b',
         label: 'Thema als Ereignis: Themen 96 px (Handy 48), Fragen 24 px (Handy 20)',
         built: true,
+        status: 'übernommen',
       },
       {
         id: 'c',
@@ -288,6 +305,7 @@ export const STYLES_B: StyleProposal[] = [
         id: 'a',
         label: 'Tabellenziffern in der Textschrift: Mehl-Blatt, Bäckerprozente, Stückliste, Zeiten',
         built: true,
+        status: 'übernommen',
       },
     ],
   },
@@ -302,6 +320,7 @@ export const STYLES_B: StyleProposal[] = [
         id: 'a',
         label: 'dezent: Namen ab 72 px −0,01 em, Mono +0,03 em, Codes +0,04 em',
         built: true,
+        status: 'übernommen',
       },
       {
         id: 'b',
@@ -321,6 +340,7 @@ export const STYLES_B: StyleProposal[] = [
         id: 'a',
         label: 'Mono 10 px, Tinte, 1-px-Rahmen, Papiergrund; nur „ging schief“ gefüllt',
         built: true,
+        status: 'übernommen',
       },
     ],
   },
@@ -336,12 +356,14 @@ export const STYLES_B: StyleProposal[] = [
         id: 'a',
         label: 'Code davor: Code in Mono 10 px vor jedem Namen, die Namen in einer Flucht',
         built: true,
+        status: 'übernommen',
       },
       {
         id: 'b',
         label:
           'als Rezeptliste: Code in Schablone 14 px, Name in 40 px, rechts die Dauer (Handy: Name 30 px)',
-        built: true,
+        built: false,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
     ],
   },
@@ -357,6 +379,7 @@ export const STYLES_B: StyleProposal[] = [
         id: 'a',
         label: 'Schritttext auf dem Beton in Gewicht 500, Text auf Papier bleibt 400',
         built: true,
+        status: 'übernommen',
       },
     ],
   },

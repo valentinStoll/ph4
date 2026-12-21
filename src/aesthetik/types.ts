@@ -5,6 +5,15 @@
  */
 export type StyleVersionId = 'a' | 'b' | 'c' | 'd';
 
+/**
+ * After the round (Valentin took versions over onto the real site,
+ * 2026-12-21): "übernommen" is the site now; "nach Übernahme nicht mehr
+ * schaltbar" was not taken over and no longer works on top of the new site.
+ * Either way the entry cannot be switched; the gallery keeps it with its
+ * videos and shows the status.
+ */
+export type EntryStatus = 'übernommen' | 'nach Übernahme nicht mehr schaltbar';
+
 export interface StyleVersion {
   id: StyleVersionId;
   /** German, one line: what this version does (from subtle to radical). */
@@ -17,6 +26,8 @@ export interface StyleVersion {
    * marks it "nicht gelungen" and still shows it.
    */
   failed?: string;
+  /** Set when the round closed (see EntryStatus): the version cannot be switched any more. */
+  status?: EntryStatus;
 }
 
 export interface StyleProposal {
@@ -44,7 +55,13 @@ export interface ColourTheme {
   summary: string;
   /** False until src/aesthetik/themes/thema-<id>.css holds the palette. */
   built: boolean;
+  /** Set when the round closed (see EntryStatus): the theme cannot be switched any more. */
+  status?: EntryStatus;
 }
+
+/** True for a version or theme that the switch accepts: built and not closed. */
+export const isSwitchable = (entry: { built: boolean; status?: EntryStatus }): boolean =>
+  entry.built && !entry.status;
 
 /** Version ids the runtime accepts, in order. */
 export const STYLE_VERSION_IDS: readonly StyleVersionId[] = ['a', 'b', 'c', 'd'];

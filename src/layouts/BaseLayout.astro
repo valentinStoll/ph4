@@ -17,7 +17,6 @@ import Footer from '../components/Footer.astro';
 import MorphNav from '../components/MorphNav.astro';
 import AesthetikPanel from '../aesthetik/AesthetikPanel.astro';
 import AesthetikRuntime from '../aesthetik/AesthetikRuntime.astro';
-import AesthetikThemes from '../aesthetik/AesthetikThemes.astro';
 import AreaBBody from '../aesthetik/b/AreaBBody.astro';
 import AreaBHead from '../aesthetik/b/AreaBHead.astro';
 import { DEFAULT_OG_IMAGE, SITE_NAME, THEME_COLOR } from '../config';
@@ -93,7 +92,6 @@ const ogImageUrl = siteIsReal ? absoluteUrl(ogImage, Astro.site) : withBase(ogIm
     ))}
     <ClientRouter />
     {AESTHETIK_ENABLED && <AesthetikRuntime />}
-    {AESTHETIK_ENABLED && <AesthetikThemes />}
     {AESTHETIK_ENABLED && <AreaBHead />}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

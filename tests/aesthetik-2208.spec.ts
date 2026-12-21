@@ -11,7 +11,8 @@ const AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-p
 const builtVersions = (STYLES_A.find((proposal) => proposal.number === 2208)?.versions ?? [])
   .filter((version) => version.built)
   .map((version) => version.id);
-const INK = 'rgb(17, 17, 17)';
+// Palette "Rohbau" (theme 1), the site's colours since the takeover (2026-12-21).
+const INK = 'rgb(10, 10, 10)';
 
 aesthetikTest.describe('2208: the sign under the loaf', () => {
   for (const version of builtVersions) {
@@ -33,6 +34,10 @@ aesthetikTest.describe('2208: the sign under the loaf', () => {
         await expect(
           page.locator(version === 'a' ? '.ae-loaf-sign__plate' : '.ae-loaf-sign__line'),
         ).toBeHidden();
+        // The "entwurf" mark is stamped 0.2s after it comes into view (2311b, the
+        // site); at 800px high the sign stands just below the fold.
+        await sign.locator('.draft-tag').scrollIntoViewIfNeeded();
+        await expect(sign.locator('.draft-tag')).toBeVisible();
         const text = (await sign.innerText()).toLowerCase();
         expect(text).toContain(title);
         for (const word of ['wasser', 'starter', 'salz']) expect(text).toContain(word);

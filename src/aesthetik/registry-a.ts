@@ -81,18 +81,21 @@ export const STYLES_A: StyleProposal[] = [
       {
         id: 'a',
         label: 'Kontrast und Skala: Zeichen kräftiger und größer, Wand aus Rahmenzeichen',
-        built: true,
+        built: false,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
       {
         id: 'b',
         label: 'Vier Zeichen: Teig, kleine Blase, große Blase, Oberfläche, mit Legende (Entwurf)',
-        built: true,
+        built: false,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
       {
         id: 'c',
         label:
           'Glas gezeichnet: 2-px-Linie, Skala, Schriftfeld mit der Stufe, „×2“ als blaue Linie',
         built: true,
+        status: 'übernommen',
       },
     ],
   },
@@ -107,13 +110,15 @@ export const STYLES_A: StyleProposal[] = [
       {
         id: 'a',
         label: 'Ruhige Zeichen und Pause: jede Stelle behält ihr Zeichen, nur der Pegel rastet',
-        built: true,
+        built: false,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
       {
         id: 'b',
         label:
           'Blasen steigen als Lücken und platzen an der Oberfläche, die Pegelmarke rastet auf „×2“ (ohne 2203 im Glas von 2203b)',
         built: true,
+        status: 'übernommen',
       },
     ],
   },
@@ -150,11 +155,13 @@ export const STYLES_A: StyleProposal[] = [
         id: 'a',
         label: 'Rahmen: gestrichelt, 2 px, der Beton scheint durch, das Bleistiftwort bleibt',
         built: true,
+        status: 'übernommen',
       },
       {
         id: 'b',
         label: 'Marke: 1-px-Rahmen mit gepunkteten Diagonalen, „foto folgt“ als Marke in der Ecke',
-        built: true,
+        built: false,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
     ],
   },
@@ -190,13 +197,15 @@ export const STYLES_A: StyleProposal[] = [
       {
         id: 'a',
         label: 'Klingt ab: drei Halbschwingungen mit fallender Weite, 7,8 s, dann Ruhe',
-        built: true,
+        built: false,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
       {
         id: 'b',
         label:
           'Losgelassen: beginnt 4° neben der Ruhelage, klingt in 5,25 s ab, Zeigen oder Tippen stößt ihn an',
         built: true,
+        status: 'übernommen',
       },
     ],
   },
@@ -268,6 +277,7 @@ export const STYLES_A: StyleProposal[] = [
         id: 'a',
         label: 'Nummer: kleines schwarzes Feld mit der Schrittnummer oben links am Kasten',
         built: true,
+        status: 'übernommen',
       },
       {
         id: 'b',

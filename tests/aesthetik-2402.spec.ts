@@ -3,7 +3,8 @@ import { aesthetikTest, expect } from './aesthetik-fixtures';
 import { HOME, builtVersions, expectAxeClean, sidewaysOverflow } from './aesthetik-b-helpers';
 
 // Aesthetics round, builder 27: type proposal 2, size jump
-// (`?stil=2402b|c`, src/aesthetik/2402-size-jump/), at "Was ich gelernt habe".
+// (`?stil=2402c`, src/aesthetik/2402-size-jump/), at "Was ich gelernt habe".
+// Version b is the site since the takeover (2026-12-21).
 const SIZES: Record<string, { topic: [number, number]; question: [number, number] }> = {
   // [desktop, phone]
   b: { topic: [96, 48], question: [24, 20] },
@@ -31,13 +32,14 @@ const lessons = (page: Page) =>
   });
 
 aesthetikTest(
-  'without ?stil= the three sizes of the section stand close together',
+  'without ?stil= the size jump of 2402b stands (the site)',
   async ({ page }, testInfo) => {
     await page.goto(HOME);
     const today = await lessons(page);
-    const phone = testInfo.project.name.startsWith('mobile');
-    expect(today.topic).toBe(phone ? 28 : 56);
-    expect(today.question).toBe(phone ? 22 : 40);
+    const phone = testInfo.project.name.startsWith('mobile') ? 1 : 0;
+    expect(today.topic).toBe(SIZES.b.topic[phone]);
+    expect(today.question).toBe(SIZES.b.question[phone]);
+    expect(today.questionFamily).toContain('Big Shoulders');
   },
 );
 

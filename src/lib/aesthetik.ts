@@ -17,7 +17,7 @@ import { STYLES_A } from '../aesthetik/registry-a';
 import { STYLES_B } from '../aesthetik/registry-b';
 import { STYLES_PROBE } from '../aesthetik/registry-probe';
 import { THEMES } from '../aesthetik/themes';
-import type { ColourTheme, StyleProposal } from '../aesthetik/types';
+import { isSwitchable, type ColourTheme, type StyleProposal } from '../aesthetik/types';
 
 export const AESTHETIK_ENABLED: boolean = import.meta.env.DEV || process.env.PH4_AESTHETIK === '1';
 
@@ -41,15 +41,18 @@ export const SWITCHABLE_STYLES: StyleProposal[] = [...STYLE_PROPOSALS, ...STYLES
 /** The three colour themes. */
 export const COLOUR_THEMES: ColourTheme[] = THEMES;
 
-/** `{ "22": ["a", "b"] }`: the versions that can be switched on, per proposal number. */
+/**
+ * `{ "22": ["a", "b"] }`: the versions that can be switched on, per proposal
+ * number: built, and neither taken over nor retired (`status`).
+ */
 export function builtStyleVersions(): Record<string, string[]> {
   return Object.fromEntries(
     SWITCHABLE_STYLES.map((proposal) => [
       String(proposal.number),
-      proposal.versions.filter((version) => version.built).map((version) => version.id),
+      proposal.versions.filter(isSwitchable).map((version) => version.id),
     ]),
   );
 }
 
-/** `[1, 2, 3]`: the theme ids `?thema=` accepts. */
-export const THEME_IDS: number[] = THEMES.map((theme) => theme.id);
+/** The theme ids `?thema=` accepts: built and without a status (none since the takeover). */
+export const THEME_IDS: number[] = THEMES.filter(isSwitchable).map((theme) => theme.id);
