@@ -150,7 +150,7 @@ export const STYLES_B: StyleProposal[] = [
         id: 'c',
         label:
           'Eisen: die gezeigte oder fokussierte Zeile wird schwarz mit Schrift in Papier, Blau antwortet nicht mehr auf den Zeiger',
-        built: false,
+        built: true,
       },
     ],
   },
