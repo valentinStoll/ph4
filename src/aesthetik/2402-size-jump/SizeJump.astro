@@ -54,6 +54,16 @@
     text-transform: none;
   }
 
+  /* At 20px the question is body text: blue type on the wall stays below
+     4.5:1, so on hover the text stays ink and the blue is a line under it. */
+  @media (hover: hover) {
+    html[data-stil-2402='c']:root .home-lessons .faq-item__summary:hover .faq-item__question {
+      color: var(--ink);
+      text-decoration: underline 2px var(--accent);
+      text-underline-offset: 4px;
+    }
+  }
+
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     html[data-stil-2402]:root .home-lessons__topic-heading {
       margin-bottom: 8px;
