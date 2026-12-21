@@ -272,7 +272,7 @@ export const STYLES_A: StyleProposal[] = [
       {
         id: 'b',
         label: 'Eisen: wie a, dazu Topf und Deckel im Schnitt unter 45° schraffiert',
-        built: false,
+        built: true,
       },
     ],
   },
