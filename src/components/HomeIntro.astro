@@ -12,6 +12,8 @@ import OvenSpringLoaf from './OvenSpringLoaf.astro';
 import DimensionLine from './DimensionLine.astro';
 import MarginNote from './MarginNote.astro';
 import { HOME_INTRO, SITE_NOTES } from '../content/site';
+import { AESTHETIK_ENABLED } from '../lib/aesthetik';
+import LoafVariants from '../aesthetik/2202-loaf/LoafVariants.astro';
 ---
 
 <section class="home-intro" aria-label="Einleitung" data-home-section="intro">
@@ -21,6 +23,7 @@ import { HOME_INTRO, SITE_NOTES } from '../content/site';
   <figure class="home-intro__loaf">
     <div class="home-intro__loaf-art">
       <OvenSpringLoaf />
+      {AESTHETIK_ENABLED && <LoafVariants />}
       <!-- Target of the note: the ear (raised lip along the cut) on the loaf's last frame. -->
       <span class="home-intro__ear" data-note-target="loaf-ear" aria-hidden="true"></span>
       <MarginNote
