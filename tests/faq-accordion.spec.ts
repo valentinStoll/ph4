@@ -70,7 +70,7 @@ test.describe('home lessons', () => {
     await expect(item.locator('.flour-sheet__fine-print')).toHaveCount(1);
     await expect(item).not.toContainText(/(^|[^\d,])13\sg/); // rye fibre value, hidden
     await expect(item).not.toContainText('keine Angabe');
-    await expect(item.locator('[data-flour-row]')).toHaveCount(10);
+    await expect(item.locator('[data-flour-row]')).toHaveCount(9);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );

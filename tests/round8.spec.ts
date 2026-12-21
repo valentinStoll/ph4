@@ -326,16 +326,20 @@ test.describe('54. Mehle section', () => {
     }
   });
 
-  test('Luna e Terra Weizenmehl line and the small print', async ({ page }) => {
+  test('no Luna e Terra Weizenmehl any more, and the small print', async ({ page }) => {
     const section = await openFlours(page);
-    const weizenmehl = section
+    // 2026-12-21, Valentin: the Luna e Terra "Weizenmehl" "soll komplett raus".
+    const lunaNames = await section
       .locator('[data-flour-brand]')
       .nth(2)
-      .locator('[data-flour-row]')
-      .first();
-    expect(plain(await weizenmehl.locator('.menu-card__description').innerText())).toBe(
-      'Für helle Brote, gemischt mit stärkerem Mehl.',
-    );
+      .locator('[data-flour-name]')
+      .allInnerTexts();
+    expect(lunaNames.map((name) => name.trim())).toEqual([
+      'Weizenvollkorn',
+      'Dinkelvollkorn',
+      'Roggenvollkorn',
+    ]);
+    await expect(section).not.toContainText('Für helle Brote, gemischt mit stärkerem Mehl.');
     const finePrint = section.locator('.flour-sheet__fine-print');
     expect(plain(await finePrint.innerText())).toBe(
       'Wie stark ein Mehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu.',

@@ -465,8 +465,7 @@ test.describe('49. Mehle as menu cards', () => {
     [
       'LUNA E TERRA',
       [
-        // Round 8, block 54: "Type unbekannt." removed.
-        ['Weizenmehl', '10,6 g', 'Für helle Brote, gemischt mit stärkerem Mehl.'],
+        // 2026-12-21: the "Weizenmehl" is gone (Valentin: "soll komplett raus").
         ['Weizenvollkorn', '10,6 g', 'Für den Vollkornanteil im Brot.'],
         ['Dinkelvollkorn', '14,2 g', 'Bis ca. 30 % im Brot.'],
         [

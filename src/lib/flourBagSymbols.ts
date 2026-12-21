@@ -11,10 +11,6 @@ const BAG_OF_FLOUR: Record<string, PantryFlourId> = {
   T55: 'hell',
   T65: 'hell',
   '550 S-Fit': 'hell',
-  // Assumption (progress.md): the light wheat flour of Luna e Terra ("Für
-  // helle Brote") counts as the light bag, though the bag's label names
-  // T55, T65 and 550 S-Fit only.
-  Weizenmehl: 'hell',
   '1050': '1050',
   Weizenvollkorn: 'weizenvollkorn',
   Dinkelvollkorn: 'dinkelvollkorn',

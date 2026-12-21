@@ -10,6 +10,7 @@ intro: "Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g."
 # Round 7, block 49: menu cards (name · dotted line · Eiweiß, one italic line
 # below), Valentin's wording verbatim; every flour has a protein value (Luna e
 # Terra values added by Valentin). Older long names, notes and uses replaced by his lines.
+# 2026-12-21: the Luna e Terra "Weizenmehl" is gone (Valentin: "soll komplett raus").
 groups:
   - heading: "Molen de Windotter"
     video: muehle-windotter
@@ -42,10 +43,6 @@ groups:
         description: "Empfindliches Gluten, sanft falten. Bis ca. 30 % im Brot."
   - heading: "Luna e Terra"
     flours:
-      - name: "Weizenmehl"
-        protein: "10,6 g"
-        fiber: "–"
-        description: "Für helle Brote, gemischt mit stärkerem Mehl."
       - name: "Weizenvollkorn"
         protein: "10,6 g"
         fiber: "–"

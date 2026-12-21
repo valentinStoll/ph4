@@ -132,7 +132,7 @@ test.describe('flour page', () => {
       /flour-sheet__card--video/,
     );
     // Every word stays: all flours and all variants are there and visible.
-    await expect(page.locator('#herkunft [data-flour-row]:visible')).toHaveCount(10);
+    await expect(page.locator('#herkunft [data-flour-row]:visible')).toHaveCount(9);
     await expect(page.locator('#speisekarte [data-overview-row]:visible')).toHaveCount(12);
     // The protein stays on the flour's line, on phones too.
     const row = page.locator('#herkunft [data-flour-row]').first();
@@ -148,7 +148,7 @@ test.describe('flour page', () => {
   }) => {
     await page.goto(PAGE);
     const slots = page.locator('[data-drawing-slot="flour-bag"]');
-    await expect(slots).toHaveCount(10);
+    await expect(slots).toHaveCount(9);
     const bags = await slots.evaluateAll((elements) =>
       elements.map((slot) => ({
         flour: slot.getAttribute('data-flour'),
@@ -169,7 +169,6 @@ test.describe('flour page', () => {
       'Heimatsmühle 1050': '1050',
       'Heimatsmühle Weizenvollkorn': 'weizenvollkorn',
       'Heimatsmühle Dinkelvollkorn': 'dinkelvollkorn',
-      'Luna e Terra Weizenmehl': 'hell',
       'Luna e Terra Weizenvollkorn': 'weizenvollkorn',
       'Luna e Terra Dinkelvollkorn': 'dinkelvollkorn',
       'Luna e Terra Roggenvollkorn': 'roggenvollkorn',
@@ -211,7 +210,7 @@ test.describe('flour page', () => {
         };
       }),
     );
-    expect(rows).toHaveLength(10);
+    expect(rows).toHaveLength(9);
     for (const row of rows) {
       // Bag, name, protein from left to right, none on another. On the
       // phone the bag hangs left of the line, inside the card.

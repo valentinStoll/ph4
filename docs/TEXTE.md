@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-21. Gesamt: **1505 Texte**, davon **422 fertig**, **1070 Entwurf**, **13 TODO(valentin)**.
+Stand: 2026-12-21. Gesamt: **1501 Texte**, davon **419 fertig**, **1069 Entwurf**, **13 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -323,7 +323,7 @@ Seite /starter/.
 
 Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
 
-88 Texte: 63 fertig, 25 Entwurf, 0 TODO(valentin).
+84 Texte: 60 fertig, 24 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -356,14 +356,12 @@ Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
 | Mehle · flours.yaml › groups[1].flours[3] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Dinkelvollkorn / 12 g Eiweiß | fertig |
 | Mehle · flours.yaml › groups[1].flours[3].description | Empfindliches Gluten, sanft falten. Bis ca. 30 % im Brot. | fertig |
 | Mehle · flours.yaml › groups[2].heading (Karte) | LUNA E TERRA | fertig |
-| Mehle · flours.yaml › groups[2].flours[0] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenmehl / 10,6 g Eiweiß | fertig |
-| Mehle · flours.yaml › groups[2].flours[0].description | Für helle Brote, gemischt mit stärkerem Mehl. | fertig |
-| Mehle · flours.yaml › groups[2].flours[1] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenvollkorn / 10,6 g Eiweiß | fertig |
-| Mehle · flours.yaml › groups[2].flours[1].description | Für den Vollkornanteil im Brot. | fertig |
-| Mehle · flours.yaml › groups[2].flours[2] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Dinkelvollkorn / 14,2 g Eiweiß | fertig |
-| Mehle · flours.yaml › groups[2].flours[2].description | Bis ca. 30 % im Brot. | fertig |
-| Mehle · flours.yaml › groups[2].flours[3] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Roggenvollkorn / 9,5 g Eiweiß | fertig |
-| Mehle · flours.yaml › groups[2].flours[3].description | Viel Aroma, hält das Brot lange saftig. Zum Füttern vom Starter und für 10–20 % im Brot. | fertig |
+| Mehle · flours.yaml › groups[2].flours[0] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Weizenvollkorn / 10,6 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[2].flours[0].description | Für den Vollkornanteil im Brot. | fertig |
+| Mehle · flours.yaml › groups[2].flours[1] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Dinkelvollkorn / 14,2 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[2].flours[1].description | Bis ca. 30 % im Brot. | fertig |
+| Mehle · flours.yaml › groups[2].flours[2] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Roggenvollkorn / 9,5 g Eiweiß | fertig |
+| Mehle · flours.yaml › groups[2].flours[2].description | Viel Aroma, hält das Brot lange saftig. Zum Füttern vom Starter und für 10–20 % im Brot. | fertig |
 | Mehle · flours.yaml › finePrint (Kleingedrucktes unter den Karten) | Wie stark ein Mehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu. | Entwurf |
 | Mehle · Notiz neben dem Mühlen-Video · FlourTable.astro | hier wird das mehl noch ganz traditionell gemahlen | fertig |
 | Übergang 01 → 02 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.originToMenu | aus diesen mehlen backe ich meine brote | Entwurf |
