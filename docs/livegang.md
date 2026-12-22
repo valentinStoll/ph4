@@ -15,11 +15,11 @@ Der wichtigste Punkt: GitHub Pages ist mit einem kostenlosen Konto nur für **ö
 **Muss vor dem Livegang:**
 
 1. Die laufenden Nachtaufgaben abschließen und integrieren (Laib, Echtheit, Starter, FAQ, Text-Dokument, Gesamt-Durchsicht, Integration I2). Erst dann ist der Stand fertig.
-2. Sichtbare Platzhalter weg: `TODO(valentin): maße` steht sichtbar im Kopf von Focaccia und Ciabatta. Die Mailadresse auf der Datenschutzseite ist ein TODO.
+2. Sichtbare Platzhalter weg: `TODO(valentin): maße` steht sichtbar im Kopf von Focaccia und Ciabatta. Die Mailadresse auf der Datenschutzseite ist ein TODO. **Technisch erledigt (TF, 2026-12-22):** Ohne Maße gibt es keine Maßlinie, ohne Mailadresse fehlt der Satz mit der Adresse. Es bleiben deine Angaben: Maße für Focaccia und Ciabatta (`loaf` im Rezept, `sizePlaceholder` raus) und die Mailadresse (`CONTACT_EMAIL` in `src/config.ts`).
 3. Die 12 „entwurf“-Marken (Startseite 3, Mehl 8, Starter 1) entweder freigeben oder die Texte ersetzen.
 4. Entscheiden: Repo öffentlich mit ganzer Geschichte, oder ein frischer Zweig ohne Geschichte (Teil 3).
 5. Commit-Mailadresse: entscheiden, ob deine Uni-Adresse öffentlich sein darf. Sonst vor dem Push umschreiben oder frischen Zweig nehmen.
-6. `.npmrc` mit deinem lokalen Pfad: bricht sehr wahrscheinlich `npm ci` im Workflow (Linux kennt `/Users/...` nicht).
+6. `.npmrc` mit deinem lokalen Pfad: bricht sehr wahrscheinlich `npm ci` im Workflow (Linux kennt `/Users/...` nicht). **Erledigt (TF):** `.npmrc` ist nicht mehr im Repo und steht in `.gitignore`, siehe „Lokaler npm-Cache“ unten.
 7. Rechtliches: Name und Anschrift auf die Seite (Empfehlung, siehe Teil 2). Datenschutzseite um die fehlenden Pflichtpunkte ergänzen.
 8. GitHub: Repo anlegen bzw. Sichtbarkeit klären, Pages-Quelle „GitHub Actions“, den Workflow einmal von `main` starten.
 
@@ -68,7 +68,7 @@ Der wichtigste Punkt: GitHub Pages ist mit einem kostenlosen Konto nur für **ö
 | 12 „entwurf“-Texte freigeben oder ersetzen | Valentin (Text-Dokument TX hilft) | 30–60 min |
 | Repo öffentlich mit Geschichte oder frischer Zweig (Teil 3) | Valentin entscheidet, Agent bereitet vor | 10 min |
 | Commit-Mail: Uni-Adresse öffentlich ja/nein (Teil 3) | Valentin | 5 min |
-| `.npmrc` mit `cache=/Users/…`: aus dem Repo nehmen und ignorieren, oder im Workflow `npm_config_cache` setzen | Agent | 10 min |
+| ~~`.npmrc` mit `cache=/Users/…`: aus dem Repo nehmen und ignorieren~~ erledigt (TF) | Agent | – |
 | Impressum-Angaben (Name, Anschrift) und Datenschutz vervollständigen (Teil 2) | Valentin liefert Angaben, Agent baut | 30 min |
 | `/test/`-Seiten: bleiben im Build, der Workflow löscht sie. Nur bestätigen | Valentin | 1 min |
 | Merge: `main` ist Vorfahr von `design/aesthetik` (708 Commits voraus). Ein Fast-Forward reicht, kein Merge-Commit nötig | Valentin führt aus | 5 min |
@@ -202,8 +202,24 @@ Deckt ab: `node_modules/`, alle `dist*/`, `.shots/`, `.astro/`, Rohnotizen, `.np
 Vorschläge (nicht umgesetzt, `.gitignore` ist nicht meine Datei):
 
 - `.DS_Store` ergänzen.
-- `.npmrc` ignorieren und aus dem Index nehmen, oder den Cache-Pfad relativ machen. Der Pfad ist heute ein absoluter Pfad im eigenen Home-Ordner.
+- ~~`.npmrc` ignorieren und aus dem Index nehmen~~ erledigt (TF). In alten Commits steht die Datei mit dem Pfad weiter (harmlos).
 - Optional `.claude/settings.local.json` und `.claude/*.lock` (heute nicht versioniert, aber zur Sicherheit).
+
+### Lokaler npm-Cache
+
+`.npmrc` ist seit TF nicht mehr versioniert und steht in `.gitignore`. Deine lokale Datei bleibt liegen und gilt weiter, nur für dich:
+
+```
+cache=<Pfad zum Projektordner>/.npm-cache
+```
+
+Die Agenten-Sandbox darf nur im Projekt schreiben. Deshalb braucht npm dort diesen Cache im Projektordner. Fehlt die Datei einmal (z. B. in einem frischen Klon), entweder sie so neu anlegen oder vor dem Befehl die Umgebungsvariable setzen:
+
+```
+export npm_config_cache="$PWD/.npm-cache"
+```
+
+`.npm-cache/` ist ebenfalls ignoriert. Auf GitHub Actions gibt es keine `.npmrc`; `npm ci` nutzt dort den normalen Cache, den `actions/setup-node` (`cache: npm`) zwischenspeichert. Der Workflow braucht dafür keine Änderung.
 
 ### Wege, falls die Geschichte nicht öffentlich sein soll
 

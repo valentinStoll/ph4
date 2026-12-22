@@ -6,6 +6,8 @@ dist-aesthetik/
 .astro/
 content/rohmaterial-aus-chat.md
 .npm-cache/
+# Local npm settings (cache path inside the project for the sandbox; docs/livegang.md).
+.npmrc
 .worktrees/
 .playwright-browsers/
 test-results/
