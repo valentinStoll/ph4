@@ -1848,3 +1848,8 @@ SONSTIGES
 - For I3: manifest (mehl, objectTagPlacements, starter css; HTML of starter, mehl, recipes, pdf). Regression baselines green in its copy.
 - Note: TEXTE.md does not cover type plate, microscope caption, sieve words (export-texts does not know those components).
 - Copies w3, w3-before, swc, w3-* files.
+
+### L Livegang-Vorbereitung done
+- Commits 1816567 (domain default ph4-sauerteig.de, base /; workflow still builds github.io/ph4/ until repo variables PH4_SITE/PH4_BASE are set; no CNAME file, Actions deploy ignores it), 72333c4 (Impressum /impressum/: Anbieter Valentin Stoll, contact line "Eine E-Mail-Adresse für den Kontakt folgt." as draft until CONTACT_EMAIL; noindex, no canonical, not in sitemap; IMPRINT_ADDRESS_IMAGE slot + `npm run impressum:anschrift -- "Zeile 1" "Zeile 2"` renders the PNG; alt "Postanschrift von Valentin Stoll, als Bild" + draft sentence offering the address by mail; footer "impressum · datenschutz · github"), c724052 (privacy drafts: GitHub B.V. hosting, Art. 6 (1) f, USA/DPF/SCC, local video, sessionStorage, links, rights, "Stand: Dezember 2026"), 1d5bcb9 (tests), e8c2176 (LICENSE MIT + CONTENT-LICENSE.md: texts, photos, video, drawings, handwriting font reserved; third-party font licences in licenses/, Rock Salt Apache text added), ec8b0c7 (docs/livegang*.md to the decisions, DNS steps).
+- Questions: origin of the real site's textures (concrete-a/b, paper-fine, wear-*, dither-*, stipple/grade sprites, pdf concrete) undocumented (CONTENT-LICENSE "not yet clarified"); test switch ?transition writes localStorage "ph4-transition" on the real site (remove before go-live?); video counted as protected content (ok?); privacy sentences are research, not legal advice.
+- Copy l. Started I3 integration (Opus).

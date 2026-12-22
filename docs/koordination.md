@@ -21,7 +21,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| L Livegang-Vorbereitung (Opus) | Impressum, footer link, domain default, licence, privacy additions, runbook | src/pages/impressum*, legal pages, footer, src/config.ts (CONTACT/imprint keys), astro.config.mjs, .github/workflows/deploy.yml, LICENSE*, README.md, docs/livegang*.md, legal tests |
+| I3 Integration (Opus) | gates, baselines (home loaf), manifest, text doc, full suite | tests/*, tests/aesthetik-normal-build.json, scripts/texte-durchsicht*.mjs, docs/texte-durchsicht.* |
 
 ## Anfragen
 
@@ -31,6 +31,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| L Livegang-Vorbereitung (Opus) | Impressum, footer, domain default, licence, privacy drafts, runbook | 1816567, 72333c4, c724052, 1d5bcb9, e8c2176, ec8b0c7 |
 | W3 Kleinkram (Opus) | autolyse note, tag shadow, starter lagerung + caption, sieve mark, PDF digits | d1eaf1a, 9497d29, 41cc3c6, 2f1f76c, 6f5b618, 749e2ea |
 | P Geschichte (Opus) | read-only privacy audit of history and protocols | (report only) |
 | W2 FAQ (Opus) | register, no questions on recipes, Lieblingsbrot + Discard back, feeding draft | b091e55, 813b3d2, a506b80, 1d92612, d294a18 (SPEC lines inside W1's 9d28216) |
