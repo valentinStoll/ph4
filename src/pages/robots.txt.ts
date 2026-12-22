@@ -1,10 +1,10 @@
 import type { APIRoute } from 'astro';
 import { withBase } from '../lib/url';
 
-// robots.txt (B-051): allow all except the internal /test/ pages (also stripped from the deploy artifact); point to the sitemap only when the real site is known
+// robots.txt (B-051): allow all (the internal /test/ pages are gone, Valentin 2026-12-22); point to the sitemap only when the real site is known
 // (PH4_SITE set), so local builds never advertise the astro.config.mjs fallback.
 export const GET: APIRoute = () => {
-  const lines = ['User-agent: *', 'Allow: /', `Disallow: ${withBase('/test/')}`];
+  const lines = ['User-agent: *', 'Allow: /'];
   if (process.env.PH4_SITE) {
     lines.push(
       '',

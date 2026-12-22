@@ -28,7 +28,7 @@ The workflow `.github/workflows/deploy.yml` runs only via `workflow_dispatch`; n
    Defaults: site `https://<owner>.github.io`, base `/<repo-name>/` (`/` when the repository is named `<owner>.github.io`). Site and base are validated (`https://host[:port]`, `/segment/`); invalid values fail the run.
 3. Actions, "Deploy to GitHub Pages", Run workflow (optionally override site/base as inputs; input beats variable beats default).
 
-The build installs Chromium via Playwright (needed for the PDFs and icons), runs `npm run check`, `npm run test:content` and `npm run build`, then removes `dist/test/` and `dist/assets/grade-sprite.jpg` (test-only) and uploads `dist/`. No `.nojekyll` is needed: `actions/deploy-pages` does not run Jekyll.
+The build installs Chromium via Playwright (needed for the PDFs and icons), runs `npm run check`, `npm run test:content` and `npm run build`, then removes `dist/assets/grade-sprite.jpg` (used only by the reference mockups) and uploads `dist/`. No `.nojekyll` is needed: `actions/deploy-pages` does not run Jekyll.
 
 ## Impressum address
 

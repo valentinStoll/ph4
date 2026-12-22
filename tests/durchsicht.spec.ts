@@ -6,7 +6,9 @@ import { basePath } from '../scripts/serve-dist.mjs';
 // FAQ filter and the names of the parts list.
 
 const BASE = basePath();
-const NOTE_PAGES = ['', 'starter/', 'mehl/', 'rezepte/br-01-weizenbrot/', 'test/loaf/'];
+// The check page test/loaf/ is gone (Valentin, 2026-12-22: "Testseiten unter /test/
+// vor dem Livegang ausbauen").
+const NOTE_PAGES = ['', 'starter/', 'mehl/', 'rezepte/br-01-weizenbrot/'];
 
 test.describe('hand-note arrows', () => {
   for (const path of NOTE_PAGES) {

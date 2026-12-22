@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { test, expect } from './fixtures';
 import { ORIGIN, basePath, discoverRoutes, fileForPathname } from '../scripts/serve-dist.mjs';
 
-const routes = discoverRoutes({ includeTest: true });
+const routes = discoverRoutes();
 const GOOGLE_FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 test('dist contains routes', () => {
@@ -40,17 +40,17 @@ for (const route of routes) {
 
 test('directory path without trailing slash redirects to the slashed path', async ({ page }) => {
   const base = basePath();
-  expect(fileForPathname(`${base}test/assets`)).toEqual({ redirect: `${base}test/assets/` });
+  expect(fileForPathname(`${base}starter`)).toEqual({ redirect: `${base}starter/` });
   const redirectResponse = page.waitForResponse((response) =>
-    response.url().endsWith(`${base}test/assets`),
+    response.url().endsWith(`${base}starter`),
   );
   // In the sandboxed single-process Chromium the redirected request bypasses
   // route interception and fails to resolve the fake origin, so the navigation
   // itself may reject; the 301 is what this test is about.
-  await page.goto(`${base}test/assets`).catch(() => null);
+  await page.goto(`${base}starter`).catch(() => null);
   const response = await redirectResponse;
   expect(response.status()).toBe(301);
-  expect(response.headers().location).toBe(`${ORIGIN}${base}test/assets/`);
+  expect(response.headers().location).toBe(`${ORIGIN}${base}starter/`);
 });
 
 // Anti-slop pass (task 5.1): flat design, no rounded cards, shadows or glows in the built CSS.
@@ -70,10 +70,9 @@ test.describe('built CSS stays flat', () => {
       .join('\n');
     expect(css).not.toMatch(/(box|text)-shadow\s*:\s*(?!none)/);
     // Round 7: the only drop-shadow is the logo emboss (Valentin's variant C)
-    // on the home wordmark, plus the variants on the /test/logo/ page.
+    // on the home wordmark (the /test/logo/ variants are gone, Valentin 2026-12-22).
     const shadowSelectors = [...css.matchAll(/([^{}]+)\{[^{}]*drop-shadow\(/g)].map((m) => m[1]);
-    for (const selector of shadowSelectors)
-      expect(selector).toMatch(/home-wordmark|lift--|place--/);
+    for (const selector of shadowSelectors) expect(selector).toMatch(/home-wordmark/);
   });
 
   test('border-radius only as 50 % (circle) or from CSS variables', () => {

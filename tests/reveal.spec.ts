@@ -5,18 +5,25 @@ import { afterFrames } from './helpers';
 import { basePath } from '../scripts/serve-dist.mjs';
 
 // Fade & Sweep reveal (task 2.5): src/lib/reveal.ts, src/styles/reveal.css.
-const PAGE = `${basePath()}test/reveal/`;
-const GIANT = '[data-check-giant]';
-const FIRST_HEADING = '[data-check-heading="0"]';
+// On the home page: the check page /test/reveal/ is gone (Valentin, 2026-12-22:
+// "Testseiten unter /test/ vor dem Livegang ausbauen"). The giant pH4 is the
+// wordmark, the first heading below the fold "Erst der Starter".
+const PAGE = basePath();
+const GIANT = '.home-wordmark[data-reveal="load"]';
+const FIRST_HEADING = '.home-starter__heading[data-reveal="enter"]';
 const SWEEP_MS = 1000;
 const FRAMES_DIR = '.shots/tests/reveal-frames';
 
 const isReduced = (projectName: string) => projectName.endsWith('-reduced');
 
-/** Number of running or pending animations inside `selector` (incl. ::before). */
+/**
+ * Number of running or pending reveal animations inside `selector` (incl.
+ * ::before). Only the reveal's own box: the home wordmark also carries the
+ * hole of the baking loaf.
+ */
 function animationCount(page: Page, selector: string): Promise<number> {
   return page
-    .locator(selector)
+    .locator(`${selector} .reveal__box`)
     .evaluate(
       (element) =>
         element
@@ -135,7 +142,7 @@ test('sweep has no long tasks and smooth frames (desktop)', async ({ page }, tes
     };
     requestAnimationFrame(tick);
     new MutationObserver((_, observer) => {
-      const giant = document.querySelector('[data-check-giant][data-revealed]');
+      const giant = document.querySelector('.home-wordmark[data-revealed]');
       if (!giant) return;
       perf.start = performance.now();
       observer.disconnect();

@@ -117,9 +117,9 @@ export async function serveDist(context, { distDir = 'dist', origin = ORIGIN } =
 
 /**
  * Lists routes (with base prefix and trailing slash) for every index.html in
- * dist. Routes under /test/ are skipped unless includeTest is set.
+ * dist.
  */
-export function discoverRoutes({ distDir = 'dist', includeTest = false } = {}) {
+export function discoverRoutes({ distDir = 'dist' } = {}) {
   const root = resolveDistDir(distDir);
   const routes = [];
   const walk = (dir, rel) => {
@@ -130,10 +130,7 @@ export function discoverRoutes({ distDir = 'dist', includeTest = false } = {}) {
   };
   if (existsSync(root)) walk(root, '/');
   const base = basePath();
-  return routes
-    .filter((route) => includeTest || !route.startsWith('/test/'))
-    .sort()
-    .map((route) => base + route.slice(1));
+  return routes.sort().map((route) => base + route.slice(1));
 }
 
 /** File-name slug for a route: "/" → "home", "/rezepte/br-01/" → "rezepte-br-01". */

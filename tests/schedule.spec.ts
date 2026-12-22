@@ -1,10 +1,12 @@
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
-import { afterFrames } from './helpers';
+import { afterFrames, settleAnimations } from './helpers';
 
-// Schedule bar (task 2.2) on the internal check page with every BR-01 plan.
-const PAGE = `${basePath()}test/schedule/`;
+// Schedule bar (task 2.2) on the BR-01 recipe page, one plan at a time (chosen
+// by `?plan=`): the check page /test/schedule/ is gone (Valentin, 2026-12-22:
+// "Testseiten unter /test/ vor dem Livegang ausbauen").
+const PAGE = `${basePath()}rezepte/br-01-weizenbrot/`;
 const PLANS = ['nacht', 'tag'];
 /** Sub-pixel rounding between adjacent percentage boxes. */
 const TOLERANCE = 0.5;
@@ -47,13 +49,22 @@ async function isMobile(page: Page) {
   return (page.viewportSize()?.width ?? 1280) < 768;
 }
 
-test.beforeEach(async ({ page }) => {
-  await page.goto(PAGE);
+/** BR-01 with the plan shown and its schedule drawn to the end. */
+async function openPlan(page: Page, planId = 'nacht') {
+  await page.goto(`${PAGE}?plan=${planId}`);
   await page.evaluate(() => document.fonts.ready);
+  await page.locator(`figure[data-schedule][data-plan="${planId}"]`).scrollIntoViewIfNeeded();
+  await afterFrames(page);
+  await settleAnimations(page);
+}
+
+test.beforeEach(async ({ page }) => {
+  await openPlan(page);
 });
 
 for (const planId of PLANS) {
   test(`plan ${planId}: notes, chips and labels do not overlap`, async ({ page }) => {
+    await openPlan(page, planId);
     const root = page.locator(`[data-schedule][data-plan="${planId}"]`);
     await expect(root).toHaveCount(1);
     if ((await root.evaluate((element) => element.tagName)) !== 'FIGURE') {
@@ -84,6 +95,7 @@ for (const planId of PLANS) {
   });
 
   test(`plan ${planId}: the start time leads and no label crowds it`, async ({ page }) => {
+    await openPlan(page, planId);
     const root = page.locator(`figure[data-schedule][data-plan="${planId}"]`);
     if ((await root.count()) === 0) return; // placeholder plan
     const mobile = await isMobile(page);
@@ -98,6 +110,7 @@ for (const planId of PLANS) {
   });
 
   test(`plan ${planId}: clock labels sit under their ticks, below the bar`, async ({ page }) => {
+    await openPlan(page, planId);
     const root = page.locator(`figure[data-schedule][data-plan="${planId}"]`);
     if ((await root.count()) === 0) return; // placeholder plan
     const mobile = await isMobile(page);
@@ -130,6 +143,7 @@ for (const planId of PLANS) {
   test(`plan ${planId}: genießen matches the bar, a long fridge phase is the largest segment`, async ({
     page,
   }) => {
+    await openPlan(page, planId);
     const root = page.locator(`figure[data-schedule][data-plan="${planId}"]`);
     if ((await root.count()) === 0) return; // placeholder plan
     const mobile = await isMobile(page);
@@ -261,6 +275,7 @@ test('the fridge label stands in paper on black, the others in ink on paper', as
 test('mobile notes are centred on their own hour (no drift below the tick)', async ({ page }) => {
   test.skip(!(await isMobile(page)), 'vertical drawing is mobile only');
   for (const planId of PLANS) {
+    await openPlan(page, planId);
     const root = page.locator(`figure[data-schedule][data-plan="${planId}"]`);
     if ((await root.count()) === 0) continue; // placeholder plan
     const bar = (await root.locator('.sv__bar').boundingBox())!;

@@ -3,8 +3,10 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 
-// MorphNav (task 2.1) on a page that uses BaseLayout.
-const PAGE = `${basePath()}test/components/`;
+// MorphNav (task 2.1) on a page that uses BaseLayout: the privacy page, since
+// the component test page /test/components/ is gone (Valentin, 2026-12-22:
+// "Testseiten unter /test/ vor dem Livegang ausbauen").
+const PAGE = `${basePath()}datenschutz/`;
 const TOGGLE = '[data-morph-nav-toggle]';
 const WORDMARK = '.morph-nav__wordmark';
 const FRAME = '.morph-nav__frame';

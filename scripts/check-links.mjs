@@ -1,7 +1,7 @@
 // Static link and head check of a built dist folder. No browser, no network.
 // - every internal href/src/srcset/poster/og:image and CSS url() resolves to a file in dist;
 // - every #anchor (same page or other page) matches an id on the target page;
-// - every page (except /pdf/, /og/, /test/) has favicon, apple-touch-icon,
+// - every page (except /pdf/, /og/) has favicon, apple-touch-icon,
 //   og:image and twitter:image; with --site set, the image URLs must be absolute
 //   on that origin; og images are 1200x630 as declared;
 // - external links are listed (not fetched).
@@ -107,7 +107,7 @@ function checkUrl(raw, fromFile, kind) {
   }
 }
 
-const isPublicPage = (path) => !/\/(pdf|og|test)\//.test(path);
+const isPublicPage = (path) => !/\/(pdf|og)\//.test(path);
 const headProblems = [];
 const ogImages = new Map();
 

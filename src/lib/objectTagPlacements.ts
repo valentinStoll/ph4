@@ -93,8 +93,7 @@ export const STARTER_TAG_SPOT: ObjectTagSpot = { at: 'line', ink: 3.1, phone: 3.
  * covered things ("laib": the bread in the loaf photo; else text or controls
  * of the page). Empty: the tag covers nothing anywhere. Keyed by viewport:
  * `laptop` 1512 × 860, `desktop` 1280 × 800, `mobile` 390 × 844. The test
- * fails when a page and this list disagree, so the table on
- * /test/objektkarte (built from it) stays true.
+ * fails when a page and this list disagree.
  */
 export const KNOWN_CONFLICTS: Record<'laptop' | 'desktop' | 'mobile', Record<string, string[]>> = {
   laptop: {},

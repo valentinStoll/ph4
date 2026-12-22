@@ -32,7 +32,6 @@ import type {
   TransitionBeforeSwapEvent,
 } from 'astro:transitions/client';
 import { MOBILE_QUERY, REDUCED_MOTION_QUERY } from './pageInit';
-import { getTransitionVariant } from './pageWipe';
 
 const ROW = '[data-recipe-row]';
 const HALF_MS = 350;
@@ -667,7 +666,7 @@ function rowToCloseAt(event: TransitionBeforePreparationEvent): Left | undefined
 document.addEventListener(
   'astro:before-preparation',
   (event) => {
-    if (reducedMotion() || !('startViewTransition' in document) || getTransitionVariant()) return;
+    if (reducedMotion() || !('startViewTransition' in document)) return;
     const source = event.sourceElement;
     const row = source instanceof Element ? source.closest<HTMLElement>(ROW) : null;
     if (row && event.navigationType !== 'traverse') {

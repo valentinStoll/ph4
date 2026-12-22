@@ -11,5 +11,5 @@ export function serveDist(
   context: BrowserContext,
   options?: { distDir?: string; origin?: string },
 ): Promise<void>;
-export function discoverRoutes(options?: { distDir?: string; includeTest?: boolean }): string[];
+export function discoverRoutes(options?: { distDir?: string }): string[];
 export function routeSlug(route: string): string;

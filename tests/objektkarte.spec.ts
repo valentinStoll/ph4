@@ -1,8 +1,9 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
+import YAML from 'yaml';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
-import { formatLoafBox, loafBox } from '../src/lib/loafBox';
+import { formatLoafBox, loafBox } from './loafBox';
 import {
   KNOWN_CONFLICTS,
   STARTER_TAG_SPOT,
@@ -15,10 +16,11 @@ import {
 // string left, 3° tilt, a tick smaller) that hangs at the page heading on the
 // recipe pages and the starter page. Measured here on the real pages: the tag
 // covers neither the bread in the loaf photo nor title, subtitle, dimension
-// line, toggles or Stückliste. /test/objektkarte/ shows the tag alone and the
-// table of this measurement.
+// line, toggles or Stückliste. The check page /test/objektkarte/ is gone
+// (Valentin, 2026-12-22: "Testseiten unter /test/ vor dem Livegang ausbauen"):
+// its checks of the tag run on the recipe pages, the bread boxes are measured
+// here from the photos.
 const BASE = basePath();
-const TAG_PAGE = `${BASE}test/objektkarte/`;
 const RECIPES: Record<string, string> = {
   'br-01-weizenbrot': 'BR-01',
   'br-02-vollkornbrot': 'BR-02',
@@ -184,9 +186,10 @@ test.describe('Objektkarte on the recipe pages', () => {
         .first()
         .evaluate((svg) => svg.querySelector('.bread-drawing__paper')!.getAttribute('d'));
     const onCard = await shape(`${SHOWN_TAG} .title-block__drawing svg`);
-    await page.goto(TAG_PAGE);
-    expect(await shape('[data-tag-check="BR-05"] .title-block__drawing svg')).toBe(onCard);
-    expect(await shape('[data-tag-check="BR-01"] .title-block__drawing svg')).not.toBe(onCard);
+    // The same shape on both copies of the BR-05 tag, another one on BR-01.
+    expect(await shape('.object-tag .title-block__drawing svg')).toBe(onCard);
+    await page.goto(`${BASE}rezepte/br-01-weizenbrot/`);
+    expect(await shape(`${SHOWN_TAG} .title-block__drawing svg`)).not.toBe(onCard);
   });
 
   // Valentin, 2026-12-21: "Anhänger am Handy überarbeiten: viel, viel kleiner
@@ -455,66 +458,16 @@ test.describe('Objektkarte on the starter page', () => {
   });
 });
 
-test.describe('/test/objektkarte/: the card as a hang tag', () => {
-  test('renders the tag for three recipes without console errors; variant a and the proposals are gone', async ({
-    page,
-  }) => {
-    const errors = collectErrors(page);
-    await page.goto(TAG_PAGE);
-    await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('[data-tag-check]')).toHaveCount(3);
-    for (const code of ['BR-01', 'BR-05', 'BR-07']) {
-      const section = page.locator(`[data-tag-check="${code}"]`);
-      await expect(section.locator('.object-tag')).toHaveCount(1);
-      await expect(section.locator('.object-tag--hanging')).toHaveCount(1);
-      await expect(section.locator('.object-tag .title-block').first()).toContainText(code);
-      // One string (E3b: loop, two twisted strands, knot) and the nail.
-      await expect(section.locator('.object-tag__string')).toHaveCount(1);
-      await expect(section.locator('.object-tag__nail')).toHaveCount(1);
-    }
-    await expect(
-      page.locator('[data-tag-variant], [data-placement], [data-placement-link]'),
-    ).toHaveCount(0);
-    expect(errors).toEqual([]);
-    // No document id twice (one clip path per drawing).
-    const duplicateIds = await page.evaluate(() => {
-      const ids = [...document.querySelectorAll('[id]')].map((element) => element.id);
-      return ids.filter((id, index) => ids.indexOf(id) !== index);
-    });
-    expect(duplicateIds).toEqual([]);
-    // The proposal pages are gone.
-    const gone = await page.goto(`${BASE}test/objektkarte/kopf/br-01-weizenbrot/`);
-    expect(gone?.status()).toBe(404);
-  });
-
-  test('the table lists every recipe and variant with its bread box and the measured result', async ({
-    page,
-  }) => {
-    await page.goto(TAG_PAGE);
-    const rows = await page
-      .locator('[data-loaf-row]')
-      .evaluateAll((found) =>
-        found.map((row) => [(row as HTMLElement).dataset.loafRow!, row.textContent!] as const),
-      );
-    expect(new Set(rows.map(([key]) => key.split(' ')[0]))).toEqual(new Set(RECIPE_IDS));
-    for (const viewport of ['laptop', 'desktop', 'mobile'] as const) {
-      for (const [key] of rows) {
-        const covered = KNOWN_CONFLICTS[viewport][key];
-        await expect(page.locator(`[data-result="${viewport} ${key}"]`)).toHaveText(
-          covered ? covered.join(', ') : 'frei',
-        );
-      }
-      await expect(page.locator(`[data-result="${viewport} starter"]`)).toHaveText(
-        KNOWN_CONFLICTS[viewport].starter?.join(', ') ?? 'frei',
-      );
-    }
-    // The bread box on the page is the one measured in the photo file.
-    const box = await loafBox('/photos/weizenbrot.jpg');
-    await expect(page.locator('[data-loaf-row="br-01-weizenbrot herzhaft"]')).toHaveAttribute(
-      'data-loaf-box',
-      formatLoafBox(box),
+test.describe('the card as a hang tag', () => {
+  test('the bread boxes: every recipe and variant, the Landbrot as measured', async ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
+    const boxes = await measuredLoafBoxes();
+    expect(new Set(Object.keys(boxes).map((key) => key.split(' ')[0]))).toEqual(
+      new Set(RECIPE_IDS),
     );
     // The Landbrot leaves a fifth of the photo free above it and less than a tenth left.
+    const box = await loafBox('/photos/weizenbrot.jpg');
+    expect(boxes['br-01-weizenbrot herzhaft']).toBe(formatLoafBox(box));
     expect(box.top).toBeGreaterThan(0.2);
     expect(box.left).toBeLessThan(0.1);
     expect(box.right).toBeGreaterThan(0.85);
@@ -522,10 +475,13 @@ test.describe('/test/objektkarte/: the card as a hang tag', () => {
 
   test('the hole is top left, outside the bread, and the tag hangs down to the right', async ({
     page,
-  }) => {
-    await page.goto(TAG_PAGE);
+  }, testInfo) => {
+    test.skip(isMobile(testInfo.project.name), 'the full-size tag at the heading');
+    await page.goto(`${BASE}rezepte/br-05-sauerteig-toast/`);
     await page.evaluate(() => document.fonts.ready);
-    const tag = page.locator('[data-tag-check="BR-05"] .object-tag');
+    const tag = page.locator(SHOWN_TAG);
+    await expect(tag.locator('.object-tag__string')).toHaveCount(1);
+    await expect(tag.locator('.object-tag__nail')).toHaveCount(1);
     const geometry = await tag.evaluate((element) => {
       const card = element.querySelector<HTMLElement>('.object-tag__card')!;
       // At rest.
@@ -577,8 +533,9 @@ test.describe('/test/objektkarte/: the card as a hang tag', () => {
   test('the tag is let go 4° off its rest and settles; reduced motion leaves it still', async ({
     page,
   }, testInfo) => {
-    await page.goto(TAG_PAGE);
-    const tag = page.locator('[data-tag-check="BR-01"] .object-tag--hanging');
+    test.skip(isMobile(testInfo.project.name), 'the full-size tag at the heading');
+    await page.goto(`${BASE}rezepte/br-01-weizenbrot/`);
+    const tag = page.locator(`${SHOWN_TAG}.object-tag--hanging`);
     await tag.scrollIntoViewIfNeeded();
     const state = await tag.evaluate((element) => {
       // Let go again from the start, wherever the swing is now.
@@ -844,17 +801,29 @@ function expectNailAtHeading(measured: Measured, at: 'under' | 'beside' | 'line'
   expect(nail.y - line!.bottom, `${where}: nail right under the line`).toBeLessThanOrEqual(12);
 }
 
-/** Bread boxes per "<recipe> <variant>", read from the table of the check page. */
-async function readLoafBoxes(page: Page): Promise<Record<string, string>> {
-  await page.goto(TAG_PAGE);
-  const rows = await page.locator('[data-loaf-row]').evaluateAll((found) =>
-    found.map((row) => {
-      const { loafRow, loafBox: box } = (row as HTMLElement).dataset;
-      return [loafRow!, box!] as const;
+/**
+ * Bread boxes per "<recipe> <variant>", measured in the loaf photo each variant
+ * shows (rule of src/lib/variantPhotos.ts); without a photo the "foto folgt"
+ * area counts as the bread, all of it.
+ */
+async function measuredLoafBoxes(): Promise<Record<string, string>> {
+  const entries = await Promise.all(
+    RECIPE_IDS.flatMap((id) => {
+      const recipe = YAML.parse(
+        readFileSync(`src/content/recipes/${id}.md`, 'utf8').split(/^---$/m)[1],
+      ) as {
+        photos?: { loaf?: string };
+        variants: { id: string; photo?: string; crumbPhoto?: string }[];
+      };
+      const perVariant = recipe.variants.some((variant) => variant.photo || variant.crumbPhoto);
+      return recipe.variants.map(async (variant) => {
+        const photo = perVariant ? variant.photo : recipe.photos?.loaf;
+        const box = photo ? formatLoafBox(await loafBox(photo)) : '0.0000 0.0000 1.0000 1.0000';
+        return [`${id} ${variant.id}`, box] as const;
+      });
     }),
   );
-  expect(rows.length).toBeGreaterThan(RECIPE_IDS.length);
-  return Object.fromEntries(rows);
+  return Object.fromEntries(entries);
 }
 
 test.describe('where the tag hangs, measured on the real pages', () => {
@@ -864,7 +833,7 @@ test.describe('where the tag hangs, measured on the real pages', () => {
     test.setTimeout(240_000);
     const project = testInfo.project.name;
     const errors = collectErrors(page);
-    const loafBoxes = await readLoafBoxes(page);
+    const loafBoxes = await measuredLoafBoxes();
     const found: Record<string, { loaf: string[]; content: string[]; photoReach: string[] }> = {};
     const conflicts: Record<string, string[]> = {};
     for (const id of RECIPE_IDS) {
@@ -909,7 +878,7 @@ test.describe('where the tag hangs, measured on the real pages', () => {
         ).toHaveCount(isMobile(project) ? 0 : 1);
         await page.locator(SHOWN_TAG).scrollIntoViewIfNeeded();
         const key = `${id} ${shownVariant}`;
-        expect(loafBoxes[key], `${where}: bread box on the check page`).toBeTruthy();
+        expect(loafBoxes[key], `${where}: bread box of the photo`).toBeTruthy();
         const measured = await measureTag(page, loafBoxes[key]);
         expect(measured.shownTags, where).toBe(1);
         expect(measured.shownPhotos, where).toBe(1);
@@ -1020,7 +989,7 @@ test.describe('where the tag hangs, measured on the real pages', () => {
   test('other windows: the tag covers nothing at any of them', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'sets its own windows');
     test.setTimeout(240_000);
-    const loafBoxes = await readLoafBoxes(page);
+    const loafBoxes = await measuredLoafBoxes();
     for (const [width, height] of WINDOWS) {
       await page.setViewportSize({ width, height });
       const atHeading = width >= TAG_AT_HEADING.minWidth && height >= TAG_AT_HEADING.minHeight;

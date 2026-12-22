@@ -1,6 +1,5 @@
 /**
- * Where the bread stands in a photo, for the check page /test/objektkarte and
- * tests/objektkarte.spec.ts only (Valentin, 2026-12-20: the hang tag "darf ins
+ * Where the bread stands in a photo, for tests/objektkarte.spec.ts only (Valentin, 2026-12-20: the hang tag "darf ins
  * bzw. über das Foto ragen, aber nur so, dass sie den Laib im Foto nicht
  * verdeckt"). Bread pixels as in tests/round10.spec.ts: clearly brown
  * (saturation > 0.28 and red > blue + 25). A row or column belongs to the

@@ -1,5 +1,5 @@
 // Full-page screenshots of every built route for desktop/laptop/mobile, normal and
-// reduced motion. Usage: node scripts/shoot.mjs <task-id> [--routes=/,/x/] [--include-test] [--open-nav] [--open-parts]
+// reduced motion. Usage: node scripts/shoot.mjs <task-id> [--routes=/,/x/] [--open-nav] [--open-parts]
 // Output: .shots/<task-id>/<viewport>[-reduced]/<route-slug>.png
 // --open-nav also saves a viewport shot with the MorphNav panel open
 // (<route-slug>-nav-open.png) on pages that have the nav.
@@ -20,7 +20,7 @@ const { CHROMIUM_ARGS, ORIGIN, basePath, serveDist, discoverRoutes, routeSlug } 
 const { VIEWPORTS } = await import('./viewports.mjs');
 
 const USAGE =
-  'Usage: node scripts/shoot.mjs <task-id> [--routes=/,/x/] [--include-test] [--open-nav] [--open-parts]';
+  'Usage: node scripts/shoot.mjs <task-id> [--routes=/,/x/] [--open-nav] [--open-parts]';
 const args = process.argv.slice(2);
 const taskId = args.find((arg) => !arg.startsWith('--'));
 if (!taskId) {
@@ -31,7 +31,6 @@ if (!/^[\w.-]+$/.test(taskId) || taskId.startsWith('..')) {
   console.error(`Invalid task id "${taskId}": use letters, digits, ".", "_" or "-".`);
   process.exit(1);
 }
-const includeTest = args.includes('--include-test');
 const openNav = args.includes('--open-nav');
 const openParts = args.includes('--open-parts');
 const routesArg = args.find((arg) => arg.startsWith('--routes='));
@@ -43,7 +42,7 @@ const routes = routesArg
       .split(',')
       .filter(Boolean)
       .map((route) => basePath() + route.replace(/^\/+/, ''))
-  : discoverRoutes({ includeTest });
+  : discoverRoutes();
 
 const SETTLE_MS = 1500;
 const SETTLE_REDUCED_MS = 300;

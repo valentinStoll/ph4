@@ -90,10 +90,9 @@ jobs:
 
       - run: npm run build
 
-      # The built /test/ pages are dev tooling (Playwright, shoot --include-test) and
-      # grade-sprite.jpg is used only by them: neither is published.
-      - name: Strip test pages from the artifact
-        run: rm -r dist/test dist/assets/grade-sprite.jpg
+      # grade-sprite.jpg is used only by the reference mockups (reference/mockups/): not published.
+      - name: Strip mockup-only assets from the artifact
+        run: rm dist/assets/grade-sprite.jpg
 
       - uses: actions/upload-pages-artifact@v3
         with:

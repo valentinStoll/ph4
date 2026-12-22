@@ -56,7 +56,7 @@ Quelle: GitHub Docs, „Managing a custom domain for your GitHub Pages site“, 
 
 Ergänzt nach Teil 2 (alles Entwurf, mit „entwurf“-Marke auf der Seite): Link zum Impressum, Anbieter GitHub B.V., Zweck und Rechtsgrundlage (Art. 6 Abs. 1 lit. f DSGVO), Übermittlung in die USA (Data Privacy Framework, Standardvertragsklauseln), Speicherdauer mit Link auf GitHubs Erklärung, Video lokal, `sessionStorage` der Navigation, externe Links, deine Rechte (Art. 15 bis 21), Beschwerderecht (Art. 77), Stand-Datum („Dezember 2026“). Die Mailadresse ist jetzt ein Link, sobald sie gesetzt ist.
 
-Nicht erwähnt: `localStorage` `ph4-transition`. Das setzt nur der Test-Schalter `?transition=…` (Übergangsvarianten aus Aufgabe 5.3b). Normale Besucher lösen das nie aus. Sauberer wäre, diesen Testcode vor dem Livegang aus der echten Seite zu nehmen (Teil 1, „Kann später“); dann stimmt die Erklärung ohne Einschränkung.
+Der Test-Schalter `?transition=…` mit `localStorage` `ph4-transition` (Übergangsvarianten aus Aufgabe 5.3b) ist ausgebaut (Anpassung A5, 2026-12-22). Die Seite speichert im Browser nur noch, was die Erklärung nennt.
 
 ## Zusammenfassung
 
@@ -83,14 +83,14 @@ Der wichtigste Punkt: GitHub Pages ist mit einem kostenlosen Konto nur für **ö
 
 ### Was schon da ist
 
-- **Workflow** `.github/workflows/deploy.yml`: richtig für Astro. Nur von Hand (`workflow_dispatch`). Er setzt `PH4_SITE` und `PH4_BASE`. Ohne Angaben wird es `https://valentinstoll.github.io/ph4/`. Er baut mit Chromium (PDFs, Icons), prüft `npm run check` und `test:content` und wirft `/test/` aus dem Ergebnis.
+- **Workflow** `.github/workflows/deploy.yml`: richtig für Astro. Nur von Hand (`workflow_dispatch`). Er setzt `PH4_SITE` und `PH4_BASE`. Ohne Angaben wird es `https://valentinstoll.github.io/ph4/`. Er baut mit Chromium (PDFs, Icons), prüft `npm run check` und `test:content` und wirft `grade-sprite.jpg` (nur für die Referenz-Mockups) aus dem Ergebnis.
 - **astro.config.mjs**: `site` und `base` kommen aus der Umgebung, Standard seit L `https://ph4-sauerteig.de` mit `/` (vorher `https://example.org`). Lokal steht deshalb die Domain in der Sitemap. Im Workflow wird es richtig gesetzt.
 - **404**: `dist/404.html` mit Laib, `noindex`. GitHub Pages zeigt sie von selbst.
-- **robots.txt**: erlaubt alles außer `/test/`. Die Sitemap-Zeile kommt nur, wenn `PH4_SITE` gesetzt ist. Gut so.
-- **Sitemap**: 11 Seiten (Start, Mehl, Starter, Datenschutz, 7 Rezepte). `/test/`, `/pdf/`, `/og/` und `/aesthetik/` sind draußen.
+- **robots.txt**: erlaubt alles. Die Sitemap-Zeile kommt nur, wenn `PH4_SITE` gesetzt ist. Gut so.
+- **Sitemap**: 11 Seiten (Start, Mehl, Starter, Datenschutz, 7 Rezepte). `/pdf/`, `/og/` und `/aesthetik/` sind draußen.
 - **OG und Favicon**: `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-512.png` und ein OG-Bild je Seite werden gebaut. `og:image` wird absolut, sobald `PH4_SITE` gesetzt ist.
 - **/aesthetik/** ist nicht im normalen Build. Sie geht nicht live.
-- **/test/** ist im normalen Build, aber der Workflow löscht `dist/test` vor dem Hochladen. Geht also nicht live.
+- **/test/** gibt es nicht mehr (Anpassung A5, 2026-12-22): Testseiten und Test-Schalter sind ausgebaut. `tests/anpassung-a5.spec.ts` prüft das am Build.
 - **Keine fremden Server**: Die gebaute Seite lädt nichts von außen. Einziger externer Link: dein GitHub-Profil.
 - Größe des Ergebnisses: 80 MB (davon 33 MB PDFs). Grenze bei Pages: 1 GB.
 
@@ -124,7 +124,7 @@ Der wichtigste Punkt: GitHub Pages ist mit einem kostenlosen Konto nur für **ö
 | Commit-Mail: Uni-Adresse öffentlich ja/nein (Teil 3) | Valentin | 5 min |
 | ~~`.npmrc` mit `cache=/Users/…`: aus dem Repo nehmen und ignorieren~~ erledigt (TF) | Agent | – |
 | Impressum und Datenschutz: gebaut bzw. ergänzt (L). Offen: Mailadresse, Entwürfe freigeben, Anschrift (vorerst keine) | Valentin | 15 min |
-| `/test/`-Seiten: bleiben im Build, der Workflow löscht sie. Nur bestätigen | Valentin | 1 min |
+| ~~`/test/`-Seiten und Test-Schalter ausbauen~~ erledigt (A5) | Agent | – |
 | Merge: `main` ist Vorfahr von `design/aesthetik` (708 Commits voraus). Ein Fast-Forward reicht, kein Merge-Commit nötig | Valentin führt aus | 5 min |
 | GitHub: Settings › Pages › Source „GitHub Actions“; Workflow von `main` starten (die Umgebung `github-pages` erlaubt standardmäßig nur den Standardzweig) | Valentin | 10 min |
 | Nach dem ersten Lauf: Seite durchklicken, PDFs, 404, Bilder unter `/ph4/` | Valentin oder Agent | 20 min |

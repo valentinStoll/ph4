@@ -181,7 +181,6 @@ const pageLabels: Record<string, string> = {
   // below, so the way from the recipe list to a recipe stays with rowOpens.
   import '../../lib/rowOpens';
   import { REDUCED_MOTION_QUERY } from '../../lib/pageInit';
-  import { getTransitionVariant } from '../../lib/pageWipe';
 
   const COVER_MS = 350;
   const LINE_MS = 200;
@@ -411,8 +410,8 @@ const pageLabels: Record<string, string> = {
     'astro:before-preparation',
     (event) => {
       const chosen = version();
-      // Off, reduced motion or a test variant of task 5.3b: the page's own way.
-      if (!chosen || reducedMotion() || getTransitionVariant()) return;
+      // Off or reduced motion: the page's own way.
+      if (!chosen || reducedMotion()) return;
       // The blue wipe does not see this navigation.
       event.stopImmediatePropagation();
       reset();

@@ -7,11 +7,11 @@ import { MIN_TAP_TARGET } from './helpers';
 const COLLAPSED_MAX_PX = 2;
 const EXPANDED_MIN_PX = 40;
 
-/** Every built HTML page, excluding the internal /test/ pages. */
+/** Every built HTML page. */
 function builtPages(dir = 'dist'): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) return entry.name === 'test' ? [] : builtPages(path);
+    if (entry.isDirectory()) return builtPages(path);
     return entry.name.endsWith('.html') ? [path] : [];
   });
 }
@@ -35,7 +35,9 @@ test.describe('built output (B-049, B-051)', () => {
   test('robots.txt allows all and names the sitemap only with a real site', () => {
     const robots = readFileSync('dist/robots.txt', 'utf8');
     expect(robots).toContain('User-agent: *');
-    expect(robots).toMatch(/^Disallow: .*\/test\/$/m);
+    // The /test/ pages are gone (Valentin, 2026-12-22: "Testseiten unter /test/ vor dem
+    // Livegang ausbauen"), so robots.txt names no Disallow.
+    expect(robots).not.toContain('Disallow');
     if (process.env.PH4_SITE) expect(robots).toMatch(/^Sitemap: https?:\/\/.+sitemap-index\.xml$/m);
     else expect(robots).not.toContain('example.org');
   });

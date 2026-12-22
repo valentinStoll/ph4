@@ -477,10 +477,9 @@ type PictureKind = StepGraphic['kind'] | ShownDrawing['kind'];
 
 /**
  * Label and number of frames of every kind, in the order of the work at one
- * step. The labels of 01 to 09 are the titles Valentin gave the drawings
- * (/test/grafiken); 03 and 03b stand here with his short titles "Einrollen"
- * and "Spannen" (2026-12-20), the check page keeps the long names of the
- * drawings. TODO(valentin): the labels of the small drawings (before:
+ * step. The labels of 01 to 09 are the titles Valentin gave the drawings;
+ * 03 and 03b stand here with his short titles "Einrollen" and "Spannen"
+ * (2026-12-20). TODO(valentin): the labels of the small drawings (before:
  * the mono line under each) and "Kneten" are drafts.
  */
 const PICTURES: [PictureKind, { label: string; frames: number }][] = [

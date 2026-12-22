@@ -3,7 +3,10 @@ import { test, expect } from './fixtures';
 import { settleAnimations } from './helpers';
 import { basePath } from '../scripts/serve-dist.mjs';
 
-const PAGE = `${basePath()}test/components/`;
+// On the privacy page and BR-01: the component test page /test/components/ is
+// gone (Valentin, 2026-12-22: "Testseiten unter /test/ vor dem Livegang ausbauen").
+const PAGE = `${basePath()}datenschutz/`;
+const RECIPE = `${basePath()}rezepte/br-01-weizenbrot/`;
 const ACCENT = 'rgb(21, 45, 176)';
 const INTERACTIVE =
   'a[href], button, summary, input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -79,7 +82,7 @@ test('skip link becomes visible on focus and targets main', async ({ page }) => 
 });
 
 test('focused button screenshot', async ({ page }, testInfo) => {
-  await page.goto(PAGE);
+  await page.goto(RECIPE);
   await page.evaluate(() => document.fonts.ready);
   const button = page.getByRole('button', { name: 'Über Nacht' });
   await button.focus();
@@ -104,7 +107,7 @@ test('focused button screenshot', async ({ page }, testInfo) => {
   });
 });
 
-test('component test page has no axe violations', async ({ page }) => {
+test('the page has no axe violations', async ({ page }) => {
   await page.goto(PAGE);
   await page.evaluate(() => document.fonts.ready);
   const results = await new AxeBuilder({ page }).analyze();

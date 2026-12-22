@@ -2,11 +2,13 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 
-// Starter jar on the internal check page. Since the night round the jar is
+// Starter jar on the home page (the check page /test/starter-jar/ is gone,
+// Valentin, 2026-12-22: "Testseiten unter /test/ vor dem Livegang ausbauen").
+// Since the night round the jar is
 // the stippled film N2-01b (Valentin, 2026-12-22: "N2-01b ist gut,
 // übernehmen"): it plays once in view, rises to double and falls back; the
 // rhythm rows follow it; a tap replays it; reduced motion shows the last frame.
-const PAGE = `${basePath()}test/starter-jar/`;
+const PAGE = basePath();
 const FILM_MS = 8500;
 
 /** data-stage-index of the rows drawn in the accent colour. */

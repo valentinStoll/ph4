@@ -153,13 +153,13 @@ test.describe('published recipes have both plans', () => {
 
 // Go-live (docs/livegang.md): no "TODO" text reaches a reader. Placeholders keep
 // their TODO(valentin) in the source only; HTML comments, scripts and styles do
-// not show. /test/ pages are dev tooling and are not published.
+// not show.
 test.describe('no TODO text is visible in the build', () => {
   test.skip(!existsSync(DIST), 'dist/ missing, run npm run build first');
 
   test('public HTML pages and PDF sheets show no TODO', () => {
     const hits = walk(DIST)
-      .filter((file) => file.endsWith('.html') && !relative(DIST, file).startsWith('test/'))
+      .filter((file) => file.endsWith('.html'))
       .flatMap((file) => {
         const shown = readFileSync(file, 'utf8')
           .replace(/<!--[\s\S]*?-->/g, '')

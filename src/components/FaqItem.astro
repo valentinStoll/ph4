@@ -42,7 +42,6 @@ import { TOOL_WALL } from '../content/tools';
 import { HALF_SECTION_KINDS } from '../lib/tools';
 import { withBase } from '../lib/url';
 import EquipmentFigure from './EquipmentFigure.astro';
-import Tag from './Tag.astro';
 import type { FaqRefPage } from '../lib/faqRefs';
 import type { GeneralFaqEntry } from '../lib/recipes';
 
@@ -66,15 +65,6 @@ interface Props {
   open?: boolean;
   class?: string;
   /**
-   * Answer width variants for Valentin to pick (round 4, /test/faq-layout/):
-   * default = as live (60ch); aside = ~70ch plus tag and "aus: ‹topic›" on the
-   * right; columns = two text columns on wide screens (long answers only);
-   * large = full width, 22px type.
-   */
-  answerLayout?: 'default' | 'aside' | 'columns' | 'large';
-  /** Topic name for the aside variant ("aus: ‹topic›"). */
-  topic?: string;
-  /**
    * Register (N4-06): outside phones the question stands in a column of the
    * register, its kind a small square before it instead of the word; the
    * words and codes stay for screen readers.
@@ -90,16 +80,12 @@ const {
   number,
   open = false,
   class: extraClass,
-  answerLayout = 'default',
-  topic,
   register = false,
 } = Astro.props;
 /** The square of a kind in the register: blue, open, ink (N4-06). */
 const KIND_MARK = { 'ging schief': 'failed', abkürzung: 'shortcut', faustregel: 'rule' } as const;
 const hasLabels = showTag || refPages !== undefined;
 const blocks = answerBlocks(entry.answer);
-// Two columns only pay off for answers with several paragraphs.
-const isLong = blocks.length >= 3;
 const { figures } = entry;
 const sections = figures ? answerSections(blocks) : [];
 const unknownSection = Object.keys(figures ?? {}).find(
@@ -116,8 +102,6 @@ if (unknownSection) {
     showTag && 'faq-item--tagged',
     refPages && 'faq-item--refs',
     number && 'faq-item--numbered',
-    answerLayout !== 'default' && `faq-item--answer-${answerLayout}`,
-    isLong && 'faq-item--long',
     register && 'faq-item--register',
     extraClass,
   ]}
@@ -229,12 +213,6 @@ if (unknownSection) {
             <span aria-hidden="true">→</span>
           </a>
         ))}
-      </p>
-    )}
-    {answerLayout === 'aside' && (
-      <p class="faq-item__aside">
-        {entry.tag && <Tag label={entry.tag} />}
-        {topic && <span class="faq-item__from">aus: {topic}</span>}
       </p>
     )}
   </div>
@@ -430,62 +408,6 @@ if (unknownSection) {
     gap: var(--space-s);
   }
 
-  /* Variant A (aside): readable measure, tag and topic in the right space. */
-  .faq-item--answer-aside .faq-item__body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-m);
-    align-items: start;
-  }
-
-  .faq-item--answer-aside .faq-item__answer {
-    max-width: 70ch;
-  }
-
-  .faq-item__aside {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-    margin: 4px 0 20px;
-  }
-
-  .faq-item__from {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    text-transform: lowercase;
-    white-space: nowrap;
-  }
-
-  /* Variant B (columns): long answers in two columns of ~60 characters. */
-  @media (min-width: 1100px) {
-    .faq-item--answer-columns.faq-item--long .faq-item__answer {
-      max-width: none;
-      column-count: 2;
-      column-gap: var(--space-l);
-    }
-  }
-
-  .faq-item--answer-columns .faq-item__answer :global(p),
-  .faq-item--answer-columns .faq-item__subheading {
-    break-inside: avoid;
-  }
-
-  .faq-item--answer-columns .faq-item__subheading {
-    break-after: avoid;
-  }
-
-  .faq-item--answer-columns .faq-item__answer > :first-child {
-    margin-top: 0;
-  }
-
-  /* Variant C (large): full content width, larger type. */
-  .faq-item--answer-large .faq-item__answer {
-    max-width: none;
-    font-size: 22px;
-    line-height: 1.5;
-  }
-
   /* Slot answers (flour table) use the full column width. */
   .faq-item__answer--wide {
     max-width: none;
@@ -604,16 +526,6 @@ if (unknownSection) {
       font-size: var(--fs-display-sub);
     }
 
-    .faq-item--answer-aside .faq-item__body {
-      display: block;
-    }
-
-    .faq-item__aside {
-      flex-direction: row;
-      align-items: center;
-      margin: -4px 0 14px;
-    }
-
     /* Drawing below the text of its section, on the left. */
     .faq-item__section {
       grid-template-columns: minmax(0, 1fr);
@@ -629,8 +541,7 @@ if (unknownSection) {
       margin: 0 0 14px;
     }
 
-    .faq-item__answer,
-    .faq-item--answer-large .faq-item__answer {
+    .faq-item__answer {
       margin: 0 0 14px;
       font-size: var(--fs-body);
     }

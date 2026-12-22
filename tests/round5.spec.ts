@@ -214,13 +214,11 @@ test.describe('4. flour overview on home', () => {
 
 test.describe('5. FAQ', () => {
   // Round 7, block 49: the brand headings are menu-card titles now (tests/round7.spec.ts).
-  test('FAQ stays grouped by topic with tags, answer-width variants stay on the test page', async ({
-    page,
-  }) => {
+  // The answer-width variants and their test page are gone (Valentin, 2026-12-22:
+  // "Testseiten unter /test/ vor dem Livegang ausbauen").
+  test('FAQ stays grouped by topic with tags', async ({ page }) => {
     await open(page, '');
     expect(await page.locator('.home-lessons .faq-item__tag').count()).toBeGreaterThan(0);
-    const response = await page.goto(`${basePath()}test/faq-layout/`);
-    expect(response?.status()).toBe(200);
   });
 });
 
@@ -244,9 +242,9 @@ test.describe('7. design', () => {
     expect(css.clip).toBe('text');
   });
 
-  test('blue buttons and the wipe stay flat; variants live on /test/texture/', async ({ page }) => {
-    await open(page, 'test/texture/');
-    await expect(page.locator('[data-texture-variant]')).toHaveCount(3);
+  // The /test/texture/ variants are gone (Valentin, 2026-12-22: "Testseiten unter /test/
+  // vor dem Livegang ausbauen").
+  test('blue buttons and the wipe stay flat', async ({ page }) => {
     await open(page, 'starter/');
     const wipe = await page.evaluate(() => {
       const probe = document.createElement('div');

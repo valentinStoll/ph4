@@ -270,7 +270,7 @@ test.describe('B-105: PDFs follow the flour variant', () => {
 test.describe('B-107: the draft marker is never rendered', () => {
   test('no "Entwurf:" in any built page or print sheet', ({}, testInfo) => {
     desktopOnly(testInfo);
-    const routes = discoverRoutes({ includeTest: true });
+    const routes = discoverRoutes();
     expect(routes.length).toBeGreaterThan(10);
     const found = routes.filter((route) => {
       const file = join('dist', route.slice(basePath().length), 'index.html');

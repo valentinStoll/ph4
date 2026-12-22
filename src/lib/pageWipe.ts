@@ -14,11 +14,6 @@
  * `wipe-hold` on <html> keeps the new page's reveal sweeps paused, so they
  * start together with the uncover instead of running unseen under the panel.
  * Reduced motion: nothing is shown, navigation is instant.
- *
- * Task 5.3b: when localStorage `ph4-transition` names one of three
- * alternatives (set by `?transition=<name>` or /test/transitions/), the
- * lazily imported src/lib/pageVariants.ts handles the navigation instead.
- * Unset (the default) = this wipe, and the variant code is never loaded.
  */
 import { REDUCED_MOTION_QUERY } from './pageInit';
 
@@ -36,42 +31,6 @@ const FAILSAFE_MS = 6000;
 const HOLD_CLASS = 'wipe-hold';
 
 export const WIPE_PANEL_CLASS = 'page-wipe';
-
-export const TRANSITION_STORAGE_KEY = 'ph4-transition';
-export const TRANSITION_VARIANTS = ['blatt', 'schriftfeld', 'schalung'] as const;
-export type TransitionVariant = (typeof TRANSITION_VARIANTS)[number];
-
-type VariantModule = typeof import('./pageVariants');
-let variantModule: VariantModule | undefined;
-
-/** The chosen variant, or undefined for the default blue wipe. */
-export function getTransitionVariant(): TransitionVariant | undefined {
-  try {
-    const value = localStorage.getItem(TRANSITION_STORAGE_KEY);
-    return TRANSITION_VARIANTS.find((name) => name === value);
-  } catch {
-    return undefined;
-  }
-}
-
-/** Stores the choice (undefined = default wipe) and preloads the variant code. */
-export async function setTransitionVariant(name?: TransitionVariant): Promise<void> {
-  try {
-    if (name) localStorage.setItem(TRANSITION_STORAGE_KEY, name);
-    else localStorage.removeItem(TRANSITION_STORAGE_KEY);
-  } catch {
-    // Storage blocked: the default wipe stays.
-  }
-  if (name) variantModule = await import('./pageVariants');
-}
-
-// `?transition=<name>` sets the key (`wipe` or `standard` clears it).
-const requested = new URLSearchParams(location.search).get('transition');
-if (requested) {
-  void setTransitionVariant(TRANSITION_VARIANTS.find((name) => name === requested));
-} else if (getTransitionVariant()) {
-  void setTransitionVariant(getTransitionVariant());
-}
 
 /** Module state of the single wipe panel. */
 const wipe: {
@@ -148,12 +107,6 @@ async function pageReady() {
 
 document.addEventListener('astro:before-preparation', (event) => {
   if (prefersReducedMotion()) return;
-  const variant = getTransitionVariant();
-  if (variant && variantModule) {
-    hide();
-    variantModule.coverWithVariant(variant, event);
-    return;
-  }
   const element = getPanel();
   // A navigation started mid-wipe continues from where the panel is now: it
   // finishes the cover (or slides back in if it was already leaving).
@@ -190,10 +143,6 @@ document.addEventListener('astro:after-swap', () => {
 });
 
 document.addEventListener('astro:page-load', async () => {
-  if (variantModule?.isVariantActive()) {
-    variantModule.uncoverVariant();
-    return;
-  }
   const element = wipe.panel;
   if (!wipe.covered || !element) return;
   const run = wipe.run;

@@ -1,5 +1,5 @@
 // Generates the worn-print textures (white specks on transparent) used on the
-// home wordmark and on the /test/texture/ variants. Deterministic (fixed seed).
+// home wordmark. Deterministic (fixed seed).
 // Run: node scripts/make-wear-texture.mjs
 import sharp from 'sharp';
 

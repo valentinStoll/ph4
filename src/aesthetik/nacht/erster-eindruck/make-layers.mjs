@@ -110,7 +110,7 @@ for (const job of jobs) {
       isMobile: width < 600,
       hasTouch: width < 600,
     });
-    await serveDist(context, { distDir: 'dist', includeTest: true });
+    await serveDist(context, { distDir: 'dist' });
     const page = await context.newPage();
     await page.goto(ORIGIN + job.path, { waitUntil: 'load' });
     const hidden = (job.hide ?? []).map((selector) => `${selector}{visibility:hidden!important}`);
