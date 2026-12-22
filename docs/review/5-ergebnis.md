@@ -8,7 +8,7 @@ Stand: 2026-12-18, Branch `review/agenten`, abgezweigt vom Tag `sicherung-2026-1
 |---|---|---|---|
 | 1 | 1 Gesamt-Review | fable | `docs/review/1-gesamt.md`: 27 Punkte (Muss 6, Sollte 10, Kann 11) |
 | 1 | 2 Bäcker | opus | `docs/review/2-baecker.md`: 28 Punkte, davon 5 fachlich falsch oder riskant |
-| 1 | 3 Usability (die Testperson, Handy und Laptop) | opus | `docs/review/3-usability.md`: 26 Punkte |
+| 1 | 3 Usability (eine Testperson, Handy und Laptop) | opus | `docs/review/3-usability.md`: 26 Punkte |
 | 2 | 4 Priorisierung | fable | `docs/review/4-plan.md`: 15 umsetzen, 39 dich fragen, 13 verworfen |
 | 3 | 5 Umsetzung | opus | 14 Commits (P-01 bis P-14), P-15 nicht umgesetzt |
 | 3 | 6 Prüfung | opus | `docs/review/6-vorher.md`, `docs/review/6-pruefung.md`: alle 14 bestanden, keine Nacharbeit |
