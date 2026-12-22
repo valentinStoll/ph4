@@ -568,7 +568,7 @@ test.describe('flour page', () => {
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Mehle/);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
-      /\/og\/mehl\.png$/,
+      /\/og\/mehl\.jpg$/,
     );
     const response = await page.goto(`${HOME}sitemap-0.xml`);
     const sitemap = (await response?.text()) ?? '';
