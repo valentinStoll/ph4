@@ -1748,3 +1748,9 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 - Blockers (Valentin): Impressum (none; footer link missing), CONTACT_EMAIL, privacy additions, 12 "entwurf" + bake-time hints to confirm, repo history/email decision. Questions: Impressum data; history or fresh branch; bake-time hints right?; github.io/ph4 or own domain; skip building test pages in deploy?
 - Copies g-probe (full clone), g-npm-cache, g-lh-prof-*, g-* (rm command in the doc).
 - Started TF2 (Opus): the 3 Vite warnings, CLS on BR-01 phone, td-has-header on the starter, without visual change.
+
+### V verification of the night pages done (~04:30)
+- All 10 pages + index ok at 1280/390/reduced: every frame loads, every button acts, films replay, reduced motion still, 9 sample PDFs download, copy fallback works without secure context. Builds clean. Tests: 1356 passed; n5-02c flaky under load; aesthetik-2405 "?stil=2405b no line breaks differently, recipe" now reproducibly red (old proposal, not night round; likely after GD's layout changes) — for the morning report.
+- Orchestrator fixed (commit after this entry's start): equipment "heute" link previews loaded /og/*.jpg that dev does not have → now assets of its folder; gesamtbild lead said 85 questions, sheet has 87.
+- Small, left as notes: pdf page "10." hangs left of the measure; handy N7-01 at 390 "AB JETZT" touches the WEITER bar; erster-eindruck N4-04 phone circle cut on the right (intended?); copied answer lines carry question id and proposal id; the fixed "ästhetik" panel button covers the left text edge while scrolling (old gallery button); in dev the real pages in frames lack PDF previews and favicons (build-only files).
+- Copies v-nacht, v-nacht2, v2shots, vcrop.
