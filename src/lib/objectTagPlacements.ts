@@ -82,8 +82,8 @@ export function recipeTagSpot(code: string): ObjectTagSpot {
 }
 
 /**
- * Starter page: "Starter", the subtitle under it; the tag hangs further right,
- * on the line where the rhythm rows under the head begin (starter.astro).
+ * Starter page: "Starter", the subtitle under it; the tag hangs right after
+ * the heading; the page gives the line (starter.astro).
  */
 export const STARTER_TAG_SPOT: ObjectTagSpot = { at: 'line', ink: 3.1, phone: 3.11 };
 
