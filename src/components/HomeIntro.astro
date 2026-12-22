@@ -98,11 +98,13 @@ import LoafSign from '../aesthetik/2208-loaf-sign/LoafSign.astro';
     position: relative;
   }
 
-  /* The ear sits at 72 % / 22 % of the loaf's last frame; the note's arrow
+  /* The ear sits at 72 % / 22 % of the loaf's last frame. The arrow tip stops
+   * on its upper edge (15 %, phones 18 %), on the light crust: in the dark burst the head
+   * could not be seen (full review). The note's arrow
    * tip is anchored to the same point. */
   .home-intro__loaf-art {
     --ear-x: 72%;
-    --ear-y: 22%;
+    --ear-y: 15%;
     /* Long enough that the note text clears the loaf's top edge. */
     --loaf-arrow-h: 150px;
   }
@@ -118,6 +120,19 @@ import LoafSign from '../aesthetik/2208-loaf-sign/LoafSign.astro';
   .home-intro__loaf-art :global(.home-intro__note) {
     --anchor-x: var(--ear-x);
     --anchor-y: var(--ear-y);
+  }
+
+  /* Tablets upright (768–1023px wide, tall; full review): the wordmark fills
+   * the row and the loaf is not lifted beside it, so the note above the loaf
+   * needs room of its own under the wordmark (it lay on the "4"). */
+  @media (min-width: 768px) and (max-width: 1023px) and (min-height: 650px) {
+    .home-intro__loaf {
+      padding-top: 104px;
+    }
+
+    .home-intro__loaf-art {
+      --loaf-arrow-h: 110px;
+    }
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
@@ -138,6 +153,7 @@ import LoafSign from '../aesthetik/2208-loaf-sign/LoafSign.astro';
 
     .home-intro__loaf-art {
       --ear-x: 80%;
+      --ear-y: 18%;
       --loaf-arrow-h: 110px;
     }
 

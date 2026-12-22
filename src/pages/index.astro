@@ -167,6 +167,24 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     display: none;
   }
 
+  /* Tablets upright (full review): the wordmark fills the row, the note
+   * beside it was six words high. It stands under the wordmark as on phones. */
+  @media (min-width: 768px) and (max-width: 1023px) and (min-height: 650px) {
+    .home-wordmark-row {
+      flex-wrap: wrap;
+    }
+
+    .home-wordmark-row :global(.home-wordmark-note--wide) {
+      display: none;
+    }
+
+    .home-wordmark-row :global(.home-wordmark-note--narrow) {
+      display: flex;
+      flex: 1 1 100%;
+      margin: 6px 0 0;
+    }
+  }
+
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .home-wordmark-row {
       flex-wrap: wrap;
