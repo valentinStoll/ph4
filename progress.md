@@ -2151,3 +2151,15 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - K Bäcker (Fable, report only): part 3 + toast overnight + ciabatta not warm.
 - T1 Rezepte (Opus): part 4 (7 recipes, plans, schedules, notes, tags), renames BR-02 Halbvollkornbrot / BR-03 Weizenroggenbrot everywhere (slugs too: site not live), part 2 words (Küchenmaschine, Gärkorb, Raumtemperatur), times rule, Toast-Dinkel hand note, 22 °C note.
 - Later when slots free: T2 other texts (part 5: home incl. FAQ by question text + equipment question vs. tool wall, starter, mehl incl. "weizig", 404, privacy in line with the zeros, aria), G graphics (Fable: seed crust, finger test, research first), T3 PDF part 6 onto sheet A + own tips for toast/focaccia/ciabatta (drafts), then consistency pass + line-break check (phones) + integration + report.
+
+## History rewrite go (Valentin, 2026-12-22, night, verbatim)
+
+> Hier die Ausgabe von git ls-remote origin:
+>
+> c4c0847faf5750c81f79701bc9a56a059aa89771	HEAD
+> c4c0847faf5750c81f79701bc9a56a059aa89771	refs/heads/build/overnight
+> c4c0847faf5750c81f79701bc9a56a059aa89771	refs/heads/main
+>
+> Dort liegt nur c4c0847. Du darfst die Geschichte umschreiben, sobald kein Agent mehr läuft. Mach vorher die Sicherung aus deiner Anleitung.
+
+- Plan: run A6's runbook ($TMPDIR/a6-runbook.md) after the text round, when no agent runs; bundle backup first; re-run the pattern scan on the then-current HEAD (new commits since A6).
