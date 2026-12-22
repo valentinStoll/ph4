@@ -60,7 +60,7 @@ export const DETAILS: DetailCard[] = [
     title: 'Das Teiggewicht unter der Stückliste',
     where: 'rezept, stückliste, letzte zeile',
     page: '/rezepte/br-01-weizenbrot/',
-    what: 'Unter der letzten Zutat steht eine Summenzeile: alle Zutaten zusammen in Gramm. Sie rechnet mit, wenn du das Mehl oder die Menge wechselst.',
+    what: 'Unter der letzten Zutat steht eine Summenzeile: alle Zutaten zusammen in Gramm. Sie rechnet mit, wenn du das Mehl oder die Menge wechselst. Am Handy liegt die Liste im Blatt unten: Tipp im Rahmen auf den schwarzen Balken.',
     why: 'Jede Stückliste endet mit dem Gesamtgewicht. Beim Backen ist das die Zahl, mit der du prüfst, ob der Teig in den Gärkorb und in den Topf passt.',
     cost: '1 bis 2 Stunden. Eine Zeile in der Stückliste, die Summe rechnet der Bau, das Umrechnen läuft über das vorhandene Skript. Das Wort „teig gesamt“ ist ein Entwurf.',
   },

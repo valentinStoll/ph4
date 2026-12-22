@@ -345,11 +345,11 @@ const titleOf = (id: string) => DETAILS.find((detail) => detail.id === id)?.titl
     margin-top: var(--space-xs);
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: clamp(56px, 9vw, 130px);
-    line-height: var(--lh-display);
+    /* The long word of the title stays whole on a phone. */
+    font-size: clamp(40px, 12vw, 130px);
+    /* Looser than the display leading: the dots of the "Ü" need room under the first line. */
+    line-height: 1.04;
     text-transform: uppercase;
-    overflow-wrap: anywhere;
-    hyphens: auto;
   }
 
   .n9__lead {

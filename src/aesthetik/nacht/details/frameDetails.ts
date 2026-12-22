@@ -167,7 +167,7 @@ const doughTotal: DetailBuilder = (framed) => {
   const rows: HTMLElement[] = [];
   for (const table of tables) {
     const body = table.querySelector('tbody');
-    const template = body.querySelector('tr');
+    const template = body?.querySelector('tr');
     if (!body || !template) continue;
     /* A copy of a row of the list, so the sum stands in its columns and its type. */
     const row = template.cloneNode(true) as HTMLElement;
@@ -204,7 +204,14 @@ const doughTotal: DetailBuilder = (framed) => {
     });
   }
   return {
-    target: rows.find(isShown) ?? rows[0] ?? null,
+    /* On a phone the list lies in a sheet: while it is shut, its bar at the bottom is the place. */
+    get target() {
+      return rows.find(isShown) ?? framed.querySelector('[data-parts-bar]') ?? rows[0] ?? null;
+    },
+    /* The bar fills the bottom of the window: its frame has to lie on its edge. */
+    get tight() {
+      return !rows.some(isShown);
+    },
     cleanup: () => undo.forEach((step) => step()),
   };
 };
@@ -449,7 +456,9 @@ export const TODAY_PLACES: Record<string, (framed: Document) => BuiltDetail> = {
   }),
   '03': (framed) => ({ target: framed.querySelector('.site-footer'), cleanup: () => {} }),
   '04': (framed) => ({
-    target: [...framed.querySelectorAll('.parts-list__foot')].find(isShown) ?? null,
+    target:
+      [...framed.querySelectorAll('.parts-list__foot')].find(isShown) ??
+      framed.querySelector('[data-parts-bar]'),
     cleanup: () => {},
   }),
   '05': (framed) => ({ target: framed.querySelector('.sheet-a4 .parts'), cleanup: () => {} }),
@@ -578,8 +587,10 @@ html[data-n9='08'] .sheet-a4 .notes { position: relative; }
   vector-effect: non-scaling-stroke;
   visibility: hidden;
 }
-svg.drawing:hover .n9-construction,
 svg.drawing[data-n9-lines] .n9-construction { visibility: visible; }
+@media (hover: hover) {
+  svg.drawing:hover .n9-construction { visibility: visible; }
+}
 html[data-n9='09'] svg.drawing:has(.n9-construction) { cursor: crosshair; }
 
 /* N9-10 */
