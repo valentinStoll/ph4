@@ -92,17 +92,24 @@ const slotHtml = await Astro.slots.render('default');
 const handRandom = seededRandom(seedOf(slotHtml));
 const lean = -1.2 + handRandom() * 3.6;
 const signed = (spread: number) => (handRandom() * 2 - 1) * spread;
+/** N9-10: one pull of the pencil under the word, a little uneven like the arrows. */
+const WINTER_STROKE =
+  '<svg class="margin-note__season-stroke" viewBox="0 0 60 6" preserveAspectRatio="none" aria-hidden="true"><path d="M1 3.6C14 2.2 27 4.4 40 2.9C47 2.2 54 2.6 59 3.3" /></svg>';
+let hasWinterWord = false;
 /** Every word of the text parts (never inside a tag) in a span of its own. */
 const handWords = slotHtml
   .split(/(<[^>]*>)/)
   .map((part) =>
     part.startsWith('<')
       ? part
-      : part.replace(
-          /[^\s]+/g,
-          (word) =>
-            `<span class="margin-note__word" style="translate: 0 ${signed(1.2).toFixed(2)}px; rotate: ${signed(1.5).toFixed(2)}deg; scale: ${(1 + signed(0.045)).toFixed(3)}">${word}</span>`,
-        ),
+      : part.replace(/[^\s]+/g, (word) => {
+          const style = `translate: 0 ${signed(1.2).toFixed(2)}px; rotate: ${signed(1.5).toFixed(2)}deg; scale: ${(1 + signed(0.045)).toFixed(3)}`;
+          if (word.toLowerCase() !== 'winter') {
+            return `<span class="margin-note__word" style="${style}">${word}</span>`;
+          }
+          hasWinterWord = true;
+          return `<span class="margin-note__word margin-note__word--winter" style="${style}">${word}${WINTER_STROKE}</span>`;
+        }),
   )
   .join('');
 
@@ -292,6 +299,14 @@ const anchoredStyle = anchored
   )}
   <span class="margin-note__text" set:html={handWords} />
 </Element>
+{hasWinterWord && <script is:inline>
+  // N9-10: December to February the stroke under "winter" shows.
+  if ([11, 0, 1].indexOf(new Date().getMonth()) >= 0) {
+    document.querySelectorAll('.margin-note__word--winter').forEach(function (word) {
+      word.classList.add('is-season');
+    });
+  }
+</script>}
 
 <style>
   .margin-note {
@@ -396,6 +411,33 @@ const anchoredStyle = anchored
     font-family: var(--font-hand);
     font-size: calc(var(--note-size) * var(--hand-scale));
     line-height: var(--lh-hand);
+  }
+
+  /* N9-10: the pencil stroke under "winter", only in its season. */
+  .margin-note__text :global(.margin-note__word--winter) {
+    position: relative;
+  }
+
+  .margin-note__text :global(.margin-note__season-stroke) {
+    display: none;
+    position: absolute;
+    left: -4%;
+    bottom: -0.32em;
+    width: 108%;
+    height: 0.4em;
+    overflow: visible;
+  }
+
+  .margin-note__text :global(.is-season .margin-note__season-stroke) {
+    display: block;
+  }
+
+  .margin-note__text :global(.margin-note__season-stroke path) {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
   }
 
   /* E1: each word a little off the line (inline style per word). */

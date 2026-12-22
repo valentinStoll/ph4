@@ -21,7 +21,10 @@ test.describe('hand-note arrows', () => {
         return [...document.querySelectorAll<HTMLElement>('[data-margin-note]')]
           .filter(visible)
           .map((note) => {
-            const paths = [...note.querySelectorAll<SVGPathElement>('svg path')];
+            // The arrow's paths only: N9-10 puts a pencil stroke under "winter".
+            const paths = [
+              ...note.querySelectorAll<SVGPathElement>('svg:not(.margin-note__season-stroke) path'),
+            ];
             const shaft = note.querySelector<SVGPathElement>('[data-arrow-shaft]')!;
             const head = paths.find((path) => path !== shaft)!;
             const onScreen = (path: SVGPathElement, at: number) =>
