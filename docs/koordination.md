@@ -23,6 +23,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 |---|---|---|
 | I2 Integration (Opus) | final gates, full suite, baselines, manifest, text doc generator | tests/*, scripts/texte-durchsicht*.mjs, docs/texte-durchsicht.*, tests/aesthetik-normal-build.json, fixes where gates fail (not src/aesthetik/nacht/) |
 | N8 Equipment (Fable) | night round: equipment redesign + audit of neglected parts | src/aesthetik/nacht/equipment/, tests/nacht-equipment.spec.ts, docs/aesthetik/nacht/equipment.md |
+| N6 PDF (Fable) | night round: PDF check + sheet variants | src/aesthetik/nacht/pdf/, tests/nacht-pdf.spec.ts, docs/aesthetik/nacht/pdf.md |
 | N7 Handy (Fable) | night round: the phone as its own experience | src/aesthetik/nacht/handy/, tests/nacht-handy.spec.ts, docs/aesthetik/nacht/handy.md |
 
 ## Anfragen
