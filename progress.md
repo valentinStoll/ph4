@@ -2084,3 +2084,34 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Open for Valentin: cast iron place ok; emboss only in parts lists; dust also drifts through the free-standing grain drawing on /mehl/.
 - For I5: manifest (new textures/SVGs/CSS), TEXTE.md stale (A4 lines). Shots .shots/anpassungen/ec/. Copies ec, ec-*, old-*.png, dbg.mjs, crop-tmp.mjs.
 - Started I5 integration.
+
+## Answers and corrections (Valentin, 2026-12-22, late evening, verbatim)
+
+> Antworten und Korrekturen:
+>
+> 1. Starter-Bild zentrieren: Ich meine das Foto. Du darfst es dafür auch zuschneiden.
+>
+> 2. Typenschild:
+>    - 1:1:1 soll zurück aufs Schild.
+>    - "vor dem backen, sonst alle 5–7 tage" ist für das Schild zu groß. Nimm nur "5–7 tage".
+>    - Das Schild ist jetzt zu weit links, und oben wirkt alles sehr eng.
+>
+> 3. Gusseisen (F4a): Und die anderen schwarzen Flächen? Auch kleinere, vielleicht sogar bei den großen Überschriften, falls das geht. Ich würde die Textur gerne öfter sehen. Mach dazu mal einen Plan.
+>
+> 4. Prägung in der Zutatenliste: passt.
+>
+> 5. Mehlstaub: So nicht. Der bewegt sich ja beim Scrollen mit. Das will ich nicht. Er soll fest auf dem Hintergrund bleiben.
+>
+> 6. Sieb: Größer wäre cooler, aber einen größeren Kopf will ich nicht. Passt so.
+>
+> 7. "Meine Empfehlung" dicker: passt.
+>
+> 8. Einschneiden neben der Überschrift "Beispiel-Zeitplan": passt.
+>
+> 9. Geschichte umschreiben: alles klar, machen wir, wenn kein Agent mehr läuft.
+
+### Plan (orchestrator)
+- B1 (Fable) starter: photo centred, cropping allowed (via CSS on the delivered file, the file stays; exception to the uncropped-photo rule for this photo), plate: 1:1:1 back, field "fütterung" = "5–7 tage" (draft), plate less far left, more air at the top.
+- B2 (Fable) cast-iron plan: all black surfaces incl. small ones and possibly the big headings; proposals with shots on a test page under /aesthetik/, no real-site change.
+- B3 (Fable) dust: the drifting layers stay fixed on the background (scroll with the wall); drift itself kept slow (to confirm with Valentin).
+- I5 keeps running; a short I6 renews what B1/B3 change. Then the history rewrite (A6 runbook) when no agent runs; needs `git ls-remote origin` from Valentin.
