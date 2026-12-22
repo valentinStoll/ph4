@@ -1681,3 +1681,8 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 - Commits d23af72, cd71ab2, 38b42b0, 4a3ace5. Page /aesthetik/nacht/bewegung/: diagnosis of round 1 on top ("eine Bewegung zeigt, was sich geändert hat, oder sie folgt der Hand"); N5-01 Nachwiegen (a today, b scale 0,4 s, c line = weight), N5-02 Zeitplan rechnet um (c: night closes, then day stretches, 1,3 s), N5-03 Schritt erledigt (new function; c bookmark bar), N5-04 Blatt am Finger (phone; b drag 1:1). Picks 01b, 02c, 03c, 04b; top 3: 02c, 03c, 01b. 6 questions.
 - Caveats: seen as stills only; N5-04 needs a real iPhone (Safari ≥16.4); N5-02 built on Weizenbrot only.
 - Copy n-bewegung. Started N3 zwanzig-prozent (Fable).
+
+### N2 Grafiken done (~02:55)
+- Commits ac2408a, 9967dac. Page /aesthetik/nacht/grafiken/: N2-01a starter rises to double (6,5 s), N2-01b rises and falls, leaving the high-water mark (8,5 s); N2-02 crumb in section (dough rises, pores open, ear, crust browns, 7 s); N2-03 drum sieve, flour falls into a mound, bran stays (7,5 s). Places: starter head (replaces the ASCII jar; home starter block uses the same StarterJar), crumb frame on recipes without photo, flour page head (phone). 60 fps in throttled Chromium; dot files 64–170 kB. Top 3: N2-02, N2-01b, N2-03. 7 questions; 4th motif (blade scoring) offered as a question.
+- Copy n-grafiken (+ dist-check).
+- Started N7 handy (Fable).

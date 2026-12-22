@@ -23,7 +23,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 |---|---|---|
 | GD Durchsicht (Fable) | review all pages, fix directly | whole real site except TF's spots until TF commits and src/aesthetik/; docs/durchsicht.md |
 | N4 Erster Eindruck (Fable) | night round: wow drafts for the first view of every page | src/aesthetik/nacht/erster-eindruck/, tests/nacht-erster-eindruck.spec.ts, docs/aesthetik/nacht/erster-eindruck.md |
-| N2 Grafiken (Fable) | night round: 3–4 animated stipple drawings | src/aesthetik/nacht/grafiken/, tests/nacht-grafiken.spec.ts, docs/aesthetik/nacht/grafiken.md |
+| N7 Handy (Fable) | night round: the phone as its own experience | src/aesthetik/nacht/handy/, tests/nacht-handy.spec.ts, docs/aesthetik/nacht/handy.md |
 | N3 20 % besser (Fable) | night round: systemic levers, before/after | src/aesthetik/nacht/zwanzig-prozent/, tests/nacht-zwanzig-prozent.spec.ts, docs/aesthetik/nacht/zwanzig-prozent.md |
 
 ## Anfragen
@@ -34,6 +34,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| N2 Grafiken (Fable) | night round: 3 animated stipple drawings | ac2408a, 9967dac |
 | N5 Bewegung (Fable) | night round: 4 movements × 3 variants | d23af72, cd71ab2, 38b42b0, 4a3ace5 |
 | N1 Texturen (Fable) | night round: 10 CC0 textures on the real pages, 4 combinations | 98de12e, 14a3cc3, 6a8652c |
 | TF Technik-Fixes (Opus) | OG jpeg, .npmrc, visible TODO, concrete fallback (+ orchestrator night infra e36b1bc) | 41af362, bd4475c, 2f884c8, 10d4a97 |
