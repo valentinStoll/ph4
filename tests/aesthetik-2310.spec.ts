@@ -1,9 +1,11 @@
 import { aesthetikTest, expect } from './aesthetik-fixtures';
 import { RECIPE, builtVersions, expectAxeClean } from './aesthetik-b-helpers';
+import { basePath } from '../scripts/serve-dist.mjs';
 
 // Aesthetics round, builder 27: proposal 23-10, at the plotter
 // (`?stil=2310a`, src/aesthetik/2310-plotter/).
 const isReduced = (name: string) => name.endsWith('-reduced');
+const TOAST = `${basePath()}rezepte/br-05-sauerteig-toast/`;
 
 aesthetikTest('without ?stil= the dimension line simply stands', async ({ page }) => {
   await page.goto(RECIPE);
@@ -24,7 +26,9 @@ for (const version of builtVersions(2310)) {
       'the dimension line draws itself once, then the number stands',
       async ({ page }, testInfo) => {
         aesthetikTest.skip(isReduced(testInfo.project.name), 'no drawing with reduced motion');
-        await page.goto(`${RECIPE}?stil=2310${version}&aesthetik-panel=aus`);
+        // BR-01 shows the dimension sheet instead of the photo with its line
+        // since N4-02 (Valentin 2026-12-22); the toast keeps the line.
+        await page.goto(`${TOAST}?stil=2310${version}&aesthetik-panel=aus`);
         const line = page.locator('[data-dimension-line]:visible').first();
         await line.scrollIntoViewIfNeeded();
         await expect(line).toHaveAttribute('data-ae-dimension', 'done', { timeout: 4000 });

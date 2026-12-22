@@ -26,6 +26,8 @@ const ONE_BAR_CSS = `
 }
 .morph-nav,
 .morph-nav.morph-nav--hidden {
+  /* The site's menu scrolls with the page on phones since N7-03b; the draft fixes it again. */
+  position: fixed;
   top: auto;
   right: 0;
   bottom: 0;

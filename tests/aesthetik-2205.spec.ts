@@ -2,13 +2,16 @@ import AxeBuilder from '@axe-core/playwright';
 import { aesthetikTest, expect } from './aesthetik-fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 import { STYLES_A } from '../src/aesthetik/registry-a';
+import { isSwitchable } from '../src/aesthetik/types';
 
 // Aesthetics round, proposal 2205 (docs/aesthetik/25-auswahl.md): the flour
 // sheet as a sheet with lines. Runs against dist-aesthetik/.
 const HOME = basePath();
 const AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const builtVersions = (STYLES_A.find((proposal) => proposal.number === 2205)?.versions ?? [])
-  .filter((version) => version.built)
+  // Switchable only: since the night build-in (2026-12-22) the versions no
+  // longer work over the site and are closed (registry `status`).
+  .filter(isSwitchable)
   .map((version) => version.id);
 // Palette "Rohbau" (theme 1), the site's colours since the takeover (2026-12-21).
 const INK = 'rgb(10, 10, 10)';

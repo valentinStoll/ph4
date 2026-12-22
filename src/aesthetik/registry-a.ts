@@ -149,11 +149,13 @@ export const STYLES_A: StyleProposal[] = [
         label:
           'Eckig und Tinte: 2-px-Linie je Mühle, durchgezogene Führungslinie, kein blauer Text',
         built: true,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
       {
         id: 'b',
         label: 'Wie die Stückliste: schwarzer Kopf, Zeilen mit Linien, Nummer, Wert rechtsbündig',
         built: true,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
     ],
   },
@@ -271,11 +273,13 @@ export const STYLES_A: StyleProposal[] = [
         id: 'a',
         label: 'Eine Zeile: Mono in Tinte unter der Maßangabe, Name und Zutaten',
         built: true,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
       {
         id: 'b',
         label: 'Schild: kleines Papierschild mit 2-px-Rand, Name, Blattnummer, Zutaten, Maße',
         built: true,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
     ],
   },

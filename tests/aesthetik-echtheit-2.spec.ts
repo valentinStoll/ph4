@@ -207,8 +207,12 @@ aesthetikTest.describe('second authenticity round', () => {
       expect(facts.rowsBefore.length).toBeGreaterThan(3);
       for (const rows of facts.rowsAfter) expect(rows).toEqual(facts.rowsBefore);
       expect(facts.roughPaper).toBe(true);
-      expect(facts.gridToday).toContain('paper-fine');
-      expect(facts.gridShifted).toBe(facts.gridToday);
+      // T-07 (Valentin 2026-12-22: "Übernehmen: T-07"): today's mm paper lies
+      // on the flour paper now; the drafts keep the paper they were drawn on.
+      expect(facts.gridToday).toContain('sheet-flour');
+      // The same four line layers as today; only the paper under them differs (T-07).
+      const lineLayers = (value: string) => value.split('), linear-gradient(').slice(0, 4);
+      expect(lineLayers(facts.gridShifted)).toEqual(lineLayers(facts.gridToday));
       expect(facts.gridFaint).toContain('paper-fine');
       // Far weaker than E4 of round 1 (0.06 and 0.12): at most 0.05 of ink.
       const inks = [...facts.gridFaint.matchAll(/rgba\(10, 10, 10, ([\d.]+)\)/g)].map((match) =>

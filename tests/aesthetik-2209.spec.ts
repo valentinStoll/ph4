@@ -12,6 +12,8 @@ const roundedBoxes = (page: Page) =>
     const found = new Set<string>();
     for (const element of document.querySelectorAll<HTMLElement>('body *')) {
       if (element instanceof SVGElement || element.closest('.aesthetik-panel')) continue;
+      // An input hidden for the eye (the tool wall's radios, N8-01b) shows no corner.
+      if (element.classList.contains('visually-hidden')) continue;
       const style = getComputedStyle(element);
       const radii = [
         style.borderTopLeftRadius,

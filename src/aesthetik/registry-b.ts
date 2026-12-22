@@ -278,6 +278,7 @@ export const STYLES_B: StyleProposal[] = [
         id: 'c',
         label: 'Verzeichnis: Themen 136 px (Handy 64), Fragen als Text in Schibsted 500, 20 px',
         built: true,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
     ],
   },
@@ -289,9 +290,24 @@ export const STYLES_B: StyleProposal[] = [
     area: 'B',
     tryPath: '/rezepte/br-01-weizenbrot/',
     versions: [
-      { id: 'a', label: 'Caveat 600, die Hand des PDFs, 23 px', built: true },
-      { id: 'b', label: 'Reenie Beanie, 28 px, Bleistift in voller Tinte', built: true },
-      { id: 'c', label: 'Covered By Your Grace, 23 px', built: true },
+      {
+        id: 'a',
+        label: 'Caveat 600, die Hand des PDFs, 23 px',
+        built: true,
+        status: 'nach Übernahme nicht mehr schaltbar',
+      },
+      {
+        id: 'b',
+        label: 'Reenie Beanie, 28 px, Bleistift in voller Tinte',
+        built: true,
+        status: 'nach Übernahme nicht mehr schaltbar',
+      },
+      {
+        id: 'c',
+        label: 'Covered By Your Grace, 23 px',
+        built: true,
+        status: 'nach Übernahme nicht mehr schaltbar',
+      },
     ],
   },
   {
@@ -326,6 +342,7 @@ export const STYLES_B: StyleProposal[] = [
         id: 'b',
         label: 'mittel: Namen −0,02 em, Mono +0,06 em, Codes +0,12 em',
         built: true,
+        status: 'nach Übernahme nicht mehr schaltbar',
       },
     ],
   },

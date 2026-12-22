@@ -14,7 +14,6 @@ const AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-p
 /** Stable ids Valentin refers to. */
 const LEVERS = ['Z-01', 'Z-02', 'Z-03', 'Z-04', 'Z-05', 'Z-06', 'Z-07', 'Z-08'];
 const INK = 'rgb(10, 10, 10)';
-const ACCENT = 'rgb(21, 45, 176)';
 
 const afterFrame = (page: Page) => page.frameLocator('[data-zp-iframe="after"]');
 const beforeFrame = (page: Page) => page.frameLocator('[data-zp-iframe="before"]');
@@ -121,9 +120,9 @@ aesthetikTest.describe('lever test page', () => {
     await chip(page, 'zp-lever', 'Z-04a').click();
     await expect(page.locator('input[name="zp-lever"][value="Z-04b"]')).not.toBeChecked();
     await expect.poll(() => flags(afterFrame(page))).toBe('z04a');
-    await expect
-      .poll(() => card.evaluate((el) => getComputedStyle(el).borderTopLeftRadius))
-      .not.toBe('0px');
+    // Z-04b is the site since the build-in (Valentin 2026-12-22: "Übernehmen:
+    // … Z-04b"; radii.css is 0), so Z-04a has no rounding left to keep.
+    expect(await card.evaluate((el) => getComputedStyle(el).borderTopLeftRadius)).toBe('0px');
   });
 
   aesthetikTest('Z-05 and Z-06: title block and neighbours at the foot', async ({ page }) => {
@@ -152,7 +151,9 @@ aesthetikTest.describe('lever test page', () => {
     await page.locator('[data-zp-set="none"]').click();
     await chip(page, 'zp-page', 'mehl').click();
     const title = afterFrame(page).locator('.menu-card__title').first();
-    await expect.poll(() => title.evaluate((el) => getComputedStyle(el).color)).toBe(ACCENT);
+    // Z-07 is the site since the build-in (Valentin 2026-12-22: "Übernehmen:
+    // … Z-07"): the flour page is ink already without the lever.
+    await expect.poll(() => title.evaluate((el) => getComputedStyle(el).color)).toBe(INK);
     await chip(page, 'zp-lever', 'Z-07').click();
     await expect.poll(() => title.evaluate((el) => getComputedStyle(el).color)).toBe(INK);
   });
@@ -187,9 +188,11 @@ aesthetikTest.describe('lever test page', () => {
       await expect(compare).toBeVisible();
       await compare.click();
       await expect(compare).toHaveAttribute('aria-pressed', 'true');
+      // Z-08 is the site since the build-in (Valentin 2026-12-22: "Übernehmen:
+      // … Z-08"), so today's title carries the bearing too.
       await expect
         .poll(() => title.evaluate((el) => parseFloat(getComputedStyle(el).marginLeft)))
-        .toBe(0);
+        .toBeLessThan(-1);
     },
   );
 
@@ -211,7 +214,8 @@ aesthetikTest.describe('lever test page', () => {
           .locator('html')
           .evaluate((root) => getComputedStyle(root).getPropertyValue('--section-gap').trim());
       await expect.poll(() => gap(afterFrame(page))).toBe('64px');
-      expect(await gap(beforeFrame(page))).toBe('30px');
+      // Z-02 is the site since the build-in (Valentin 2026-12-22): today has 64px too.
+      expect(await gap(beforeFrame(page))).toBe('64px');
     },
   );
 

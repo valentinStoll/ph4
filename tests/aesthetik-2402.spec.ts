@@ -37,7 +37,16 @@ aesthetikTest(
     await page.goto(HOME);
     const today = await lessons(page);
     const phone = testInfo.project.name.startsWith('mobile') ? 1 : 0;
-    expect(today.topic).toBe(SIZES.b.topic[phone]);
+    // Register entry view (N4-06, Valentin 2026-12-22: "N4-06 … umsetzen";
+    // SPEC §4.6): the topic's name is Display 30px (phones 28px) beside its
+    // stencil number, which now carries the jump (112px, phones 56px).
+    expect(today.topic).toBe([30, 28][phone]);
+    const number = await page
+      .locator('.home-lessons__topic-number')
+      .first()
+      .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+    expect(number).toBe([112, 56][phone]);
+    expect(number).toBeGreaterThan(today.heading);
     expect(today.question).toBe(SIZES.b.question[phone]);
     expect(today.questionFamily).toContain('Big Shoulders');
   },
