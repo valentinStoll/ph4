@@ -1633,7 +1633,8 @@ Night queue (2–3 agents; editing tasks one after another; Fable first for go-l
 - [ ] GD Gesamt-Durchsicht (Fable, edits) = night 1. Running since ~01:57 (doc docs/durchsicht.md).
 - [x] TS Technik + Safari analysis (Opus): ac6e595 (scripts/check-links.mjs, check-pages.mjs, check-safari.mjs), 3e13efa docs/technik-check.md. No broken links (29,398 internal + 74 anchors), axe 0 violations on 12 pages at 1280/390, keyboard ok. WebKit could not start in the sandbox: Safari only code-checked; Valentin must run `node scripts/check-safari.mjs webkit` and check on his iPhone (list in the doc). Should fix: OG PNGs ~760 KB; handwriting metric overrides unsupported in Safari (his font file: his decision); mill video 3.5 MB (his material). TS downloaded WebKit into $TMPDIR/ts-browsers; possible hanging WebKit process: Valentin can run `pkill -f ts-browsers/webkit`.
 - [ ] TF technical fixes (Opus, running): OG to JPEG, .npmrc cache line, visible TODO maße, concrete fallback, unlinked originals.
-- [ ] TX Text-Dokument: TX1 (Opus) collecting since ~02:00 (docs/texte-durchsicht.md + .tsv); TX2 (Fable) proposals after.
+- [x] TX1 (Opus): 2d0f973 (scripts/texte-durchsicht.mjs + hinweise, export-texts fixes), b581529 (docs/texte-durchsicht.md + .tsv, TEXTE.md regenerated). 1629 texts (168 Valentin, 1152 draft, 309 labels), 159 with hints, 27 visible drafts under 12 marks.
+- [ ] TX2 (Fable) wording proposals: running.
 - [ ] I2 final integration with the full suite.
 - Agent cap (Valentin, 2026-12-22): up to 4 from 02:00 to 04:00, otherwise 2–3.
-- Running: TF (Opus), GD (Fable), TX1 (Opus).
+- Running: TF (Opus), GD (Fable), TX2 (Fable).
