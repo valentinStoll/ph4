@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-21. Gesamt: **1495 Texte**, davon **420 fertig**, **1062 Entwurf**, **13 TODO(valentin)**.
+Stand: 2026-12-22. Gesamt: **1492 Texte**, davon **419 fertig**, **1060 Entwurf**, **13 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -22,7 +22,7 @@ Weitere Hinweise:
 
 Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hier einmal und werden bei den einzelnen Seiten nicht wiederholt.
 
-79 Texte: 72 fertig, 2 Entwurf, 5 TODO(valentin).
+77 Texte: 71 fertig, 1 Entwurf, 5 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -103,8 +103,6 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezeptseite · PDF-Bereich · Überschrift · rezepte/[slug].astro | Rezept zum Mitnehmen | fertig |
 | Rezeptseite · PDF-Bereich · Text · rezepte/[slug].astro | Stückliste und Ablauf auf einer Seite, zum Ausdrucken oder Aufhängen in der Küche. | Entwurf |
 | Rezeptseite · PDF-Bereich · Knopf · rezepte/[slug].astro | PDF laden | fertig |
-| Rezeptseite · Fragen · Überschrift · RecipeFaq.astro | Was ich gelernt habe | fertig |
-| Rezeptseite · Fragen · Hinweis unter der Liste (Link auf „Allgemeine Fragen“) · RecipeFaq.astro | Allgemeine Fragen zu Teig, Starter und Ofen stehen auf der Startseite. | Entwurf |
 
 ## Startseite
 
@@ -284,7 +282,7 @@ Seite /starter/.
 | Glas · Stufe 3 (Zeit / Text) · st-00-starter.md › jarStages[2] | danach / fällt wieder zusammen | fertig |
 | Glas · Stufe 2 · Randnotiz · st-00-starter.md › jarStages[1].note | im winter eher 4–6 h | fertig |
 | Glas · Skala · StarterJar.astro | start / ×2 | fertig |
-| Seitenspalte · vorgelesen · starter.astro | Fütterung, Foto und Schriftfeld | fertig |
+| Seitenspalte · vorgelesen · starter.astro | Fütterung, Foto, Schriftfeld und Kultur | fertig |
 | Fütterung · Überschrift · starter.astro | Fütterung | fertig |
 | Fütterung · Zeile 01 · starter.astro / st-00-starter.md › feeding.ratio | Verhältnis / 1:1:1 | fertig |
 | Fütterung · Zeile 02 · starter.astro / st-00-starter.md › flour | Mehl / Weizenvollkorn | fertig |
@@ -425,8 +423,8 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Hero · „Pain de Campagne“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Weizenbrot, Weißbrot | fertig |
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Weizenbrot, Landbrot | fertig |
-| Hero · Maßlinie · br-01-weizenbrot.md › loaf.lengthCm, loaf.widthCm | 25 × 20 cm | Entwurf |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 25 cm lang und 20 cm breit | Entwurf |
+| Hero · Maßlinie · br-01-weizenbrot.md › loaf.lengthCm, loaf.widthCm | ca. 25 × 20 cm, höhe ca. 10 cm | Entwurf |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 25 cm lang, 20 cm breit und etwa 10 cm hoch | Entwurf |
 | Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[0].label, flours | Pain de Campagne / T65 + T55 | Entwurf |
 | Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[1].label, flours | Weißbrot / 550 S-Fit | Entwurf |
 | Umschalter mehl · Option 3 (Name / Mehle, Name ist Arbeitstitel) · br-01-weizenbrot.md › variants[2].label, flours | Landbrot / 550 S-Fit + 1050 | Entwurf |
@@ -577,8 +575,8 @@ Seite /rezepte/br-02-vollkornbrot/. Quelle: br-02-vollkornbrot.md.
 | Hero · „Dunkel mit Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · „Hell mit Weizen + Dinkel“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Hero · „Hell mit Weizen“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · Maßlinie · br-02-vollkornbrot.md › loaf.lengthCm, loaf.widthCm | 25 × 20 cm | Entwurf |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 25 cm lang und 20 cm breit | Entwurf |
+| Hero · Maßlinie · br-02-vollkornbrot.md › loaf.lengthCm, loaf.widthCm | ca. 25 × 20 cm, höhe ca. 10 cm | Entwurf |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 25 cm lang, 20 cm breit und etwa 10 cm hoch | Entwurf |
 | Umschalter mehl „basis“ · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.basis.options[0] | Hell / T65/T55/550 S-Fit | Entwurf |
 | Umschalter mehl „basis“ · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.basis.options[1] | Dunkel / 1050 | Entwurf |
 | Umschalter mehl „vollkorn“ · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-02-vollkornbrot.md › variantAxes.vollkorn.options[0] | Weizen / Weizenvollkorn | Entwurf |
@@ -741,8 +739,8 @@ Seite /rezepte/br-03-roggenmischbrot/. Quelle: br-03-roggenmischbrot.md.
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-03-roggenmischbrot.md › plans.tag.duration | ca. 11 h | Entwurf |
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Roggenmischbrot, Mischbrot | fertig |
 | Hero · „Bauernbrot“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · Maßlinie · br-03-roggenmischbrot.md › loaf.lengthCm, loaf.widthCm | 25 × 20 cm | Entwurf |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 25 cm lang und 20 cm breit | Entwurf |
+| Hero · Maßlinie · br-03-roggenmischbrot.md › loaf.lengthCm, loaf.widthCm | ca. 25 × 20 cm, höhe ca. 10 cm | Entwurf |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 25 cm lang, 20 cm breit und etwa 10 cm hoch | Entwurf |
 | Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-03-roggenmischbrot.md › variants[0].label, flours | Mischbrot / T65/T55/550 S-Fit + Roggenvollkorn | Entwurf |
 | Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-03-roggenmischbrot.md › variants[1].label, flours | Bauernbrot / 1050 + Roggenvollkorn | Entwurf |
 | Mehl-Variante „Mischbrot“ · Hinweis unter dem Umschalter · br-03-roggenmischbrot.md › variants[0].note | Der Roggen bringt eine feine Säure und hält das Brot länger frisch. | Entwurf |
@@ -884,8 +882,8 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 | Hero · Zeile unter dem Untertitel, Plan „Über Nacht“ · br-04-saatenbrot.md › plans.nacht.duration | ca. 25 h | Entwurf |
 | Hero · Zeile unter dem Untertitel, Plan „An einem Tag“ · br-04-saatenbrot.md › plans.tag.duration | ca. 13 h | Entwurf |
 | Hero · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · Maßlinie · br-04-saatenbrot.md › loaf.lengthCm, loaf.widthCm | 25 × 20 cm | Entwurf |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 25 cm lang und 20 cm breit | Entwurf |
+| Hero · Maßlinie · br-04-saatenbrot.md › loaf.lengthCm, loaf.widthCm | ca. 25 × 20 cm, höhe ca. 10 cm | Entwurf |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Laib etwa 25 cm lang, 20 cm breit und etwa 10 cm hoch | Entwurf |
 | Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“) · br-04-saatenbrot.md › variants[0].label | Standard | Entwurf |
 | Umschalter plan · Option 1 · br-04-saatenbrot.md › plans.nacht.label | Über Nacht | fertig |
 | Umschalter plan · Notiz bei Hover/Antippen (empfohlen: erste Zeile „meine empfehlung“, PlanToggle.astro) · br-04-saatenbrot.md › plans.nacht.choiceNote | meine empfehlung / für mehr aroma und bessere verträglichkeit | fertig |
@@ -1031,8 +1029,8 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast, Buttertoast | fertig |
 | Hero · Foto, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast, Dinkelvollkorn | fertig |
 | Hero · „Weizenvollkorn“ · Foto fehlt noch (Platzhalter) · PhotoPlaceholder.astro | foto folgt | fertig |
-| Hero · Maßlinie · br-05-sauerteig-toast.md › loaf.lengthCm, loaf.widthCm | 21,5 × 12 cm | Entwurf |
-| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Sauerteig-Toast etwa 21,5 cm lang und 12 cm breit | Entwurf |
+| Hero · Maßlinie · br-05-sauerteig-toast.md › loaf.lengthCm, loaf.widthCm | form 21,5 × 12 cm, höhe 11 cm | Entwurf |
+| Hero · Maßlinie, vorgelesen · rezepte/[slug].astro | Form 21,5 cm lang, 12 cm breit und 11 cm hoch | Entwurf |
 | Umschalter mehl · Option 1 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[0].label, flours | Buttertoast / T65/T55/550 S-Fit | Entwurf |
 | Umschalter mehl · Option 2 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[1].label, flours | Dinkelvollkorn / T65/T55/550 S-Fit + Dinkelvollkorn | Entwurf |
 | Umschalter mehl · Option 3 (Name / Mehle, Name ist Arbeitstitel) · br-05-sauerteig-toast.md › variants[2].label, flours | Weizenvollkorn / T65/T55/550 S-Fit + Weizenvollkorn | Entwurf |
@@ -1420,7 +1418,7 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 
 Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 0,75×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind kurze Fassungen der Arbeitsgänge (pro Arbeitsgang die eigene PDF-Zeile „pdf“ im Rezept, nie abgeschnitten; alle Zutaten, Temperaturen und Handgriffe bleiben drin), dazu die Dauer. Unten ein Tipp in einer Zeile. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.
 
-178 Texte: 21 fertig, 154 Entwurf, 3 TODO(valentin).
+177 Texte: 21 fertig, 153 Entwurf, 3 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1457,12 +1455,11 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-01-weizenbrot.md | tipp: gärkorb großzügig bemehlen | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-01-weizenbrot.md | – Valentin, 12/26 | fertig |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Code / Titel · pdf/[sheet].astro aus br-02-vollkornbrot.md | BR-02 / Vollkornbrot | fertig |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Weizenmehl 1050 / 285 g | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Weizenvollkornmehl / 160 g | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Dinkelvollkornmehl / 130 g | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Wasser / 400 g | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Starter / 120 g | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 06 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Salz / 11 g | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Weizenmehl T65/T55/550 S-Fit / 285 g | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Weizenvollkornmehl / 290 g | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Wasser / 395 g | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Starter / 120 g | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Salz / 11 g | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-02-vollkornbrot.md | Hell mit Weizen / 1 laib, gärkorb rund ø 22 cm / über nacht, ca. 23 h | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-02-vollkornbrot.md | vorabend | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 5 minstarter raus, füttern | Entwurf |
