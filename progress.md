@@ -2228,3 +2228,40 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Deviations: 22 °C under the duration, not a margin note, "in der küche" dropped (narrow column); BR-04 one hand-grip only in the schedule; schedule clock times chosen (day plans start 21:00 the evening before, night 11 h / ciabatta 9.5 h, toast fridge drawn 12 h); BR-02 "10–15 g Wasser" gone as in the document (2 tests skipped with comment); new bulk drawings with targets (BR-03 +40 %, focaccia +40 %/+70 %); ciabatta one piece without "Nicht teilen"; focaccia drawing still shows a tin though the text says pot (TODO); toast rise "1–2 cm"; PDF lines only kept correct (part 6 for T3); soft hyphens "HALBVOLL-/KORNBROT", "WEIZEN-/ROGGENBROT"; photo file vollkornbrot-krume.jpg kept; BR-08 untouched; bake mode does not show the hand note under the duration.
 - Open: longer names → two-line title on desktop, tag below, left column taller than the photo: above-the-fold BR-03 1280×800 parts head 805 > 800; einbau-e1:21 BR-02 head jumps 10 px (1280) when switching to the photo variant → design task (U). Leftover old words: src/aesthetik/* (archive), tokens.css comment, docs/SPEC.md names. Questions for Valentin: Dinkel note wording, "weizig" replacement, focaccia drawing with pot, schedule clock times. Baselines: recipe-br-01*, pdf-br-01*, manifest. Copy t1.
 - Started T3 (PDF) and U (Fable: recipe head + line breaks). G told: T1 is in; focaccia pot drawing.
+
+## Answers (Valentin, 2026-12-23, ~00:30, verbatim)
+
+> Antworten auf die offenen Fragen:
+>
+> BÄCKER-PRÜFUNG
+> - Backzeit bei 2×: deinen Entwurf übernehmen ("backzeit pro laib wie bei 1×. der zweite laib wartet im kühlschrank.").
+> - Bei 1,5×: "10–15 min länger" passt.
+> - Focaccia im Topf: passt, mit dem Zeichen, woran man erkennt, dass sie fertig ist.
+> - Ciabatta bei 22 °C: 6 h passt auch.
+> - Starter im Ofen mit Licht bei 26–28 °C: "2–4 h" statt "2–3 h".
+> - Toast über Nacht: Mein Gedanke war, dass Toast nicht mehr so lange braucht, den will man ja in der Regel nicht so sauer. Ich mache den Teig über Nacht auch meistens erst abends. Pass den Zeitplan so an, dass er näher an die 8–12 h im Kühlschrank kommt, also Teig abends machen.
+> - BR-03: Der Variantenname "Mischbrot" bleibt.
+>
+> TEXTE
+> - Die Entwurfsmarken bei allen Texten aus meinem Dokument können weg.
+> - Starterseite, Bildunterschrift am Mikroskop-Bild: kürzen zu "der starter unter dem mikroskop".
+> - Ovaler Gärkorb: Den kann man genauso wie den runden nehmen. Er soll bei den Rezepten auftauchen wie der runde.
+>
+> STARTERSEITE
+> - Foto-Ausschnitt: passt.
+> - Abstand des Anhängers: passt.
+> - Typenschild: Bei "1:1:1 | 5–7 TAGE" checkt man nicht, dass man das alle 5–7 Tage macht. Es darf eine Zeile dazukommen: "fütterung: 1:1:1" und "rhythmus: alle 5–7 tage".
+>
+> MEHLSTAUB
+> - Ganz still, kein Treiben mehr.
+>
+> GUSSEISEN
+> - Ja: G-1, G-2, G-3, G-4, G-5, G-6.
+> - Nein: G-7, G-8.
+>
+> - Der Mehlstaub bleibt auch auf dem Eisen liegen.
+
+### Plan (orchestrator)
+- Orchestrator: dust still (`--flour-drift: paused`), SPEC + test.
+- T4 (Opus): baker changes (2× and 1.5× bake hints, focaccia doneness cue, ciabatta 6 h, starter "2–4 h", toast overnight plan: dough in the evening, fridge closer to 8–12 h), draft marks off for all texts from his document, microscope caption, oval basket listed like the round one on the tool wall.
+- EI (Fable): cast iron G-1–G-6 (dust stays on the iron) + type plate fifth row ("fütterung: 1:1:1", "rhythmus: alle 5–7 tage").
