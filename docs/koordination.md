@@ -21,7 +21,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| GD Durchsicht (Fable) | review all pages, fix directly | whole real site except TF's spots until TF commits and src/aesthetik/; docs/durchsicht.md |
+| I2 Integration (Opus) | final gates, full suite, baselines, manifest, text doc generator | tests/*, scripts/texte-durchsicht*.mjs, docs/texte-durchsicht.*, tests/aesthetik-normal-build.json, fixes where gates fail (not src/aesthetik/nacht/) |
 | N4 Erster Eindruck (Fable) | night round: wow drafts for the first view of every page | src/aesthetik/nacht/erster-eindruck/, tests/nacht-erster-eindruck.spec.ts, docs/aesthetik/nacht/erster-eindruck.md |
 | N7 Handy (Fable) | night round: the phone as its own experience | src/aesthetik/nacht/handy/, tests/nacht-handy.spec.ts, docs/aesthetik/nacht/handy.md |
 | N3 20 % besser (Fable) | night round: systemic levers, before/after | src/aesthetik/nacht/zwanzig-prozent/, tests/nacht-zwanzig-prozent.spec.ts, docs/aesthetik/nacht/zwanzig-prozent.md |
@@ -34,6 +34,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| GD Durchsicht (Fable) | full visual review, 18 findings fixed | 888f484, 23df9c2, 2200988, 976c83c, 913b199, 146b8fa, cb4edb1, 9fb7fce, 7d304cc, 55f6b01, e965c06, 8248bd1, 013c4f4 |
 | N2 Grafiken (Fable) | night round: 3 animated stipple drawings | ac2408a, 9967dac |
 | N5 Bewegung (Fable) | night round: 4 movements × 3 variants | d23af72, cd71ab2, 38b42b0, 4a3ace5 |
 | N1 Texturen (Fable) | night round: 10 CC0 textures on the real pages, 4 combinations | 98de12e, 14a3cc3, 6a8652c |

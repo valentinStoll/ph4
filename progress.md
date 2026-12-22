@@ -1686,3 +1686,11 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 - Commits ac2408a, 9967dac. Page /aesthetik/nacht/grafiken/: N2-01a starter rises to double (6,5 s), N2-01b rises and falls, leaving the high-water mark (8,5 s); N2-02 crumb in section (dough rises, pores open, ear, crust browns, 7 s); N2-03 drum sieve, flour falls into a mound, bran stays (7,5 s). Places: starter head (replaces the ASCII jar; home starter block uses the same StarterJar), crumb frame on recipes without photo, flour page head (phone). 60 fps in throttled Chromium; dot files 64–170 kB. Top 3: N2-02, N2-01b, N2-03. 7 questions; 4th motif (blade scoring) offered as a question.
 - Copy n-grafiken (+ dist-check).
 - Started N7 handy (Fable).
+
+### GD Gesamt-Durchsicht done (~03:00)
+- 18 findings fixed, list with shots in docs/durchsicht.md. Commits 888f484, 23df9c2, 2200988, 976c83c, 913b199, 146b8fa, cb4edb1, 9fb7fce, 7d304cc, 55f6b01, e965c06, 8248bd1, 013c4f4.
+- Main: hand-note arrows redrawn (MarginNote.astro: one arc, hook–tip–hook head of constant size, 1,8 px, per-note small irregularity); recipes and starter in one column 768–1023 px; home 768/360 collisions; schedule at 768; FAQ filter rule and one-line key; parts names spacing; privacy comma; sieve word.
+- Decisions Valentin may overturn: tablet one column; loaf arrow to the top of the ear; FAQ key without numbers under 380 px; 1,8 px arrow line.
+- Text/content findings for Valentin (untouched): BR-05 step 030 note vs. starter already mixed in; type plate "angesetzt" + today's date reads as started today; handwriting "?" too high and "240 °C" as "24 0" in the Ciabatta PDF (font file); BR-05 "Kneten" image second line empty; visible "entwurf" marks (7 flour, 2 home, 1 starter), "foto folgt" on all recipes but toast.
+- Open for I2: aesthetik-echtheit.spec.ts:49 timed out in all projects; no full run after the last two test commits.
+- Copies gd, gd2. Started I2 integration (Opus).
