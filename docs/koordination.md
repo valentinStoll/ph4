@@ -21,8 +21,9 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| T3 PDF (Opus) | part 6 PDF texts onto sheet A, own tips (drafts), column head | src/components/pdf/*, src/pages/pdf/*, src/lib/sheetModel.ts, pdf tests |
+| U Umbrüche (Fable) | recipe head with the longer names, line-break pass on all pages (phones first) | src/pages/rezepte/[slug].astro head, ObjectTag/PageHero styles, above-the-fold/einbau-e1 specs |
 | G Grafiken (Fable) | step drawings seed crust (BR-04) and finger test, research first | src/components/step-graphics/10-*, 11-*, src/lib/stepDrawings.ts (mapping) |
-| T1 Rezepte (Opus) | text pass part 4, renames BR-02/BR-03 incl. slugs, recipe-page globals | src/content/recipes/*, recipe libs, links to the renamed slugs |
 
 ## Anfragen
 
@@ -32,6 +33,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| T1 Rezepte (Opus) | text pass part 4, renames incl. slugs | 7bc65eb, 6365eb3, e891de9, 093a521 |
 | B1 (Fable) | starter photo centred on the starter, plate 1:1:1 + 5–7 tage, head recomposed | 463470e, a7d0700, 863f3e5 |
 | B2 (Fable) | cast-iron plan, test page /aesthetik/nacht/gusseisen/ | b4795ea |
 | T2 Seiten (Opus) | text pass part 5: home, FAQ, equipment question, mehl; starter word pending | 99da09c, ab20fee |
