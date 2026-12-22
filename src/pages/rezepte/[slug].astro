@@ -634,6 +634,44 @@ const pdfLinkData = {
     white-space: nowrap;
   }
 
+  /* Tablets (768–1023px; full review 2026-12-22): the 4/12 aside is too
+   * narrow for the Stückliste there (its rows ran over the frame and the
+   * work plan out of the page). One column: the aside lies across the page,
+   * the Stückliste left, tag, crumb photo and FAQ link right; the work plan
+   * below it in full width. Nothing is sticky. */
+  @media (min-width: 768px) and (max-width: 1023px) and (min-height: 501px) {
+    .recipe-body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    .recipe-aside {
+      position: static;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px 32px;
+      align-items: start;
+    }
+
+    .recipe-aside > * {
+      grid-column: 2;
+    }
+
+    .recipe-aside :global(.recipe-aside__parts) {
+      grid-column: 1;
+      grid-row: 1 / span 6;
+    }
+
+    /* The nail in the concrete, not in the frame of the Stückliste. */
+    .recipe-aside__tag {
+      margin-top: 0;
+    }
+
+    .recipe-aside .recipe-aside__crumb {
+      margin-top: 0;
+    }
+  }
+
   /* Mobile (Final-Mobil-Rezept-Ganz): one column, code + duration on top. */
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .recipe-hero__photo {

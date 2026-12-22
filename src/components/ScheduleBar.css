@@ -165,7 +165,8 @@
 .schedule__legend {
   /* Fixed steps (aesthetics 2211): one line on a laptop, three columns on a phone. */
   display: grid;
-  grid-template-columns: repeat(6, 124px);
+  /* The steps give way when the row is narrower than six of them (tablets). */
+  grid-template-columns: repeat(6, minmax(0, 124px));
   gap: 8px 0;
   margin-top: 16px;
   list-style: none;

@@ -20,6 +20,8 @@ interface Props {
 const { view } = Astro.props;
 /** Half the 3px tick: strokes start at the tick's centre. */
 const TICK_CENTRE_PX = 1.5;
+/** A day band shorter than this share of the bar cannot hold its label on a tablet. */
+const SHORT_DAY_PERCENT = 9;
 ---
 
 <div class="schedule__horizontal" aria-hidden="true">
@@ -78,7 +80,10 @@ const TICK_CENTRE_PX = 1.5;
   </div>
   <div class="sh__days">
     {view.dayBands.map((band) => (
-      <div class="sh__day" style={`left: ${band.offset}; width: ${band.length}`}>
+      <div
+        class:list={['sh__day', parseFloat(band.length) < SHORT_DAY_PERCENT && 'sh__day--short']}
+        style={`left: ${band.offset}; width: ${band.length}`}
+      >
         {band.label && <span class="schedule__day-label">{band.label}</span>}
       </div>
     ))}
@@ -222,5 +227,19 @@ const TICK_CENTRE_PX = 1.5;
     padding-left: 6px;
     font-size: 10px;
     line-height: 1.6;
+  }
+
+  /* Tablets (full review): a short first band ("vorabend", 3 h) is narrower
+   * than its word there, which ran into "tag 1". Its label stands one line
+   * lower, on its own longer line. */
+  @media (min-width: 768px) and (max-width: 1023px) and (min-height: 501px) {
+    .sh__days {
+      height: 32px;
+    }
+
+    .sh__day--short {
+      padding-top: 16px;
+      white-space: nowrap;
+    }
   }
 </style>

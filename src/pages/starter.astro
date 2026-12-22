@@ -421,6 +421,38 @@ const cardFields = [
     margin-top: 16px;
   }
 
+  /* Tablets (768–1023px; full review 2026-12-22): the 4/12 aside is too
+   * narrow there (the list "Fütterung" ran out of its frame, the text beside
+   * a note was three words wide). One column: list, tag and culture left,
+   * the photo right; the work below in full width. */
+  @media (min-width: 768px) and (max-width: 1023px) and (min-height: 501px) {
+    .starter-body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    .starter-aside {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px 32px;
+      align-items: start;
+    }
+
+    .starter-aside > * {
+      grid-column: 1;
+    }
+
+    .starter-aside :global(.starter-aside__photo) {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+    }
+
+    .starter-aside :global(.starter-aside__culture) {
+      justify-self: center;
+      margin-top: 0;
+    }
+  }
+
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .starter-work__section--note {
       display: block;
