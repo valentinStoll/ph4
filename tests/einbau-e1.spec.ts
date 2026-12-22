@@ -5,7 +5,7 @@ import { basePath } from '../scripts/serve-dist.mjs';
 /*
  * Night proposals on the recipe pages (Valentin's decisions, 2026-12-22):
  * N4-02 dimension sheet, N2-02 crumb film, N2-04 scoring film, K-4 blueprint
- * paper of the work-step drawings, N9-10 winter stroke, N9-11 water line.
+ * paper of the work-step drawings, N9-10 winter stroke (N9-11 water line: taken out again).
  */
 
 const recipe = (slug: string, query = '') => `${basePath()}rezepte/${slug}/${query}`;
@@ -139,17 +139,12 @@ test.describe('N9-10 and N9-11', () => {
     await expect(stroke.filter({ visible: true })).toHaveCount(0);
   });
 
-  test('the hydration field carries its water line as wide as its number', async ({
-    page,
-  }, testInfo) => {
+  // N9-11 was taken out again (Valentin, 2026-12-22 evening: "Der irritiert doch.").
+  test('the hydration field carries no water line', async ({ page }, testInfo) => {
     test.skip(isMobile(testInfo.project.name), 'the small tag of a phone has no hydration field');
     await open(page, recipe('br-01-weizenbrot'));
     const field = page.locator('[data-bakers-field="hydration"]:visible').first();
-    const percent = Number.parseFloat((await field.locator('dd').textContent())!);
-    const share = await field.evaluate((el) => {
-      const line = getComputedStyle(el, '::after');
-      return parseFloat(line.width) / (el as HTMLElement).offsetWidth;
-    });
-    expect(Math.abs(share - percent / 100)).toBeLessThan(0.02);
+    const line = await field.evaluate((el) => getComputedStyle(el, '::after').content);
+    expect(line === 'none' || line === 'normal').toBe(true);
   });
 });
