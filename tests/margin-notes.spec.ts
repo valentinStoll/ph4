@@ -112,7 +112,9 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
             block = document.querySelector('.home-wordmark')!;
             // N4-01 (Valentin, 2026-12-22: "übernehmen"): the loaf covers the
             // lower half of the "4", so the side note points at the upper half
-            // (15 to 50 % of the height); on phones the note stands under the
+            // (5 to 50 % of the height: since the larger loaf of 2026-12-22
+            // evening, "den Laib größer", the note stands at the top of the
+            // stem, clear of the loaf note); on phones the note stands under the
             // loaf and its arrow climbs to the foot of the "p" (first quarter
             // of the width, just below the letters).
             const word = pageRect(block.getBoundingClientRect());
@@ -124,7 +126,7 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
               const zone = {
                 x0: textRight,
                 x1: textRight + 80,
-                y0: word.y + word.height * 0.15,
+                y0: word.y + word.height * 0.05,
                 y1: word.y + word.height * 0.5,
               };
               target = {

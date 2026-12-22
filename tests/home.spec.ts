@@ -164,7 +164,7 @@ test('the dimension line under the loaf reads "ca. 25 × 20 cm"', async ({ page 
   await expect(line.locator('.visually-hidden')).toHaveText('Laib etwa 25 cm lang und 20 cm breit');
 });
 
-test('desktop: the loaf column starts at the horizontal centre or right of it', async ({
+test('desktop: the loaf stands in the right part of the first screen', async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name.startsWith('mobile'), 'desktop and laptop only');
@@ -172,11 +172,14 @@ test('desktop: the loaf column starts at the horizontal centre or right of it', 
     .locator('[data-home-section="intro"] [data-oven-spring-loaf]')
     .boundingBox())!;
   const viewport = page.viewportSize()!;
-  expect(loaf.x).toBeGreaterThanOrEqual(viewport.width / 2 - 1);
   // N4-01 (Valentin, 2026-12-22: "übernehmen"): the loaf stands in front of the
-  // larger wordmark, sized in em of it (src/lib/homeFront.ts), a little
-  // narrower than the old half column.
-  expect(loaf.width).toBeGreaterThan(viewport.width * 0.35);
+  // larger wordmark, sized in em of it (src/lib/homeFront.ts). Since his
+  // "Überschrift einen Tick kleiner und den Laib größer" (2026-12-22 evening)
+  // it is wider than the old half column and starts a little left of the
+  // horizontal centre, over the lower part of the "4".
+  expect(loaf.x).toBeGreaterThanOrEqual(viewport.width * 0.42);
+  expect(loaf.x).toBeLessThan(viewport.width / 2);
+  expect(loaf.width).toBeGreaterThan(viewport.width * 0.42);
 });
 
 test('mobile: the row at the viewport centre is active and shows its photo', async ({

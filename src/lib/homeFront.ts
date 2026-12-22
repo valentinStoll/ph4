@@ -8,9 +8,8 @@
  * Every measure of the composition is a multiple of the wordmark's font size
  * (`--wm`), so the loaf keeps its place on the letters at every width. Two
  * arrangements:
- * - `beside` (laptop, desktop, tablets lying, phones lying): the loaf right
- *   of the middle, its top on the lower half of the "4", the lead under
- *   "pH" on the left;
+ * - `beside` (laptop, desktop, tablets lying, phones lying): the loaf on the
+ *   right, over the lower half of the "4", the lead under "pH" on the left;
  * - `under` (phones and tablets upright): the wordmark fills the width, the
  *   loaf overlaps its lower edge, the lead follows below.
  *
@@ -45,8 +44,17 @@ interface Arrangement {
   loafWidth: number;
 }
 
+/*
+ * `beside` (Valentin, 2026-12-22 evening: "Überschrift einen Tick kleiner und
+ * den Laib größer"): the loaf is a third wider in em and stands higher, so
+ * the wordmark comes out a little smaller and the loaf clearly larger. From
+ * the dough on (it is smaller than the baked loaf) it covers the whole small
+ * block right of the "4" (1.40 to 1.45em, 0.46 to 0.59em), of which a corner
+ * used to peek out behind the loaf; the stem and the wing of the "4" stay in
+ * view above it.
+ */
 export const ARRANGEMENTS = {
-  beside: { loafX: 1.05, loafY: 0.45, loafWidth: 0.85 },
+  beside: { loafX: 0.94, loafY: 0.36, loafWidth: 1.12 },
   under: { loafX: 0.2, loafY: 0.45, loafWidth: 1.22 },
 } as const satisfies Record<string, Arrangement>;
 

@@ -196,7 +196,8 @@ import LoafSign from '../aesthetik/2208-loaf-sign/LoafSign.astro';
     .home-intro__text {
       position: absolute;
       z-index: 2;
-      top: calc(8px + 0.42 * var(--wm));
+      /* Under the three lines of the wordmark note, also with the smaller wordmark. */
+      top: calc(8px + 0.5 * var(--wm));
       left: calc((var(--loaf-x) + var(--loaf-w)) * var(--wm) + var(--grid-gutter));
       right: 0;
       max-width: none;

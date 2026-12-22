@@ -190,13 +190,15 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     display: block;
   }
 
-  /* Beside the "4.", at the top right; its arrow points at the 4. */
+  /* Right beside the "4", at its top; the arrow points at the stem. High
+   * enough that the loaf note under it keeps its room above the larger loaf
+   * (Valentin, 2026-12-22 evening: "den Laib größer"). */
   .home-wordmark-row :global(.home-wordmark-note--wide) {
     position: absolute;
     z-index: 2;
-    top: calc(8px + 0.16 * var(--wm));
-    right: 0;
-    width: min(15em, calc(100% - 1.47 * var(--wm) - 4px));
+    top: calc(8px + 0.04 * var(--wm));
+    left: calc(1.44 * var(--wm));
+    width: min(15em, calc(100% - 1.44 * var(--wm)));
   }
 
   .home-wordmark-row :global(.home-wordmark-note--narrow) {
