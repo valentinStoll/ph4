@@ -1,0 +1,308 @@
+---
+/**
+ * Work-step drawing 10, "Saatenkruste" (Valentin's text pass, 2026-12-22,
+ * order 5: "Den geformten Teig oben anfeuchten, in eine Schüssel mit
+ * Leinsamen drücken und mit den Saaten nach unten in den Gärkorb legen"):
+ * three frames in section, on the scale "Arbeit" (6px per cm).
+ *   1 the shaped loaf on the bench, seam down; a wet hand strokes its top
+ *   2 the loaf turned over and pressed, top down, into the bowl of linseed
+ *   3 the loaf in the banneton, seed side down, seam up (drawing 04 follows)
+ *
+ * How it is done (read before drawing; King Arthur Baking, "How to coat your
+ * bread with seeds, oats, and other crust treatments", 2023, and The Perfect
+ * Loaf, "Seeded Sourdough"): the top of the shaped loaf is made damp (a wet
+ * towel, a mist of water or a wet hand) so the seeds stick, then pressed or
+ * rocked in a bed of seeds; in a banneton the loaf lies seed side down, seam
+ * up. The step text says only "oben kurz anfeuchten", so the drawing shows
+ * the plainest way, a wet hand.
+ *
+ * The bowl is the mixing bowl of drawings 01 and 02 (shared-bowl.ts), the
+ * basket the banneton of drawing 05 (shared-basket.ts), the hand the hand of
+ * drawings 01, 02 and 08. Linseed is a small solid lens of ink, drawn a
+ * little bigger than it is (about 7 mm), so it stands apart from the dot
+ * raster "Teig"; on the loaf the seeds lie in a band cleared of the raster.
+ * All ink, no accent. Static SVG, fixed size, no script; the three frames
+ * share one base line.
+ *
+ * TODO(valentin): the words in and under the frames and the text alternative
+ * are drafts.
+ */
+import '../../styles/drawing.css';
+import './step-frame.css';
+import StepCaption from './StepCaption.astro';
+import {
+  BOWL_BASE_LINE,
+  BOWL_DROP,
+  BOWL_FRAME as FRAME,
+  BOWL_INSIDE,
+  BOWL_WALL,
+} from './shared-bowl';
+import { BASKET_CENTRE, CANE, basket, loafFromBasket } from './shared-basket';
+import { arrowAlong, straightArrow } from './shared-arrow';
+import { smooth } from './03-einrollen.geometry';
+import HandStrokes from './HandStrokes.astro';
+import { sketch } from '../../lib/handDrawn';
+
+interface Props {
+  /**
+   * Set where the drawing stands more than once on a page (the work plan
+   * renders every plan): makes the ids of its clip paths unique.
+   */
+  instance?: string;
+  /** The move of the hands in the strip of every frame ("Saatenkruste"); the step carousel gives it. */
+  title?: string;
+}
+
+const { instance = '', title } = Astro.props;
+const clipId = (part: string) => `sg10-${part}${instance}`;
+const round = (value: number) => Math.round(value * 100) / 100;
+
+// TODO(valentin): draft words, one per frame, and the word at the seam.
+const DRAFT_CAPTIONS = ['oben anfeuchten', 'in die leinsamen drücken', 'saatenseite nach unten'];
+const DRAFT_LABELS = { seamUp: 'naht oben', wet: 'nass' };
+// TODO(valentin): draft of the text alternative.
+const TEXT_ALTERNATIVE =
+  'Saatenkruste in drei Bildern, alles im Schnitt. 1: Der geformte Teigling liegt mit der Naht nach unten auf der Arbeitsfläche, eine nasse Hand streicht über seine Oberseite. 2: Der Teigling wird umgedreht und mit der feuchten Seite in eine Schüssel mit Leinsamen gedrückt. 3: Er liegt mit der Saatenseite nach unten und der Naht nach oben im Gärkorb.';
+
+/** Deterministic scatter: the same seeds at every build. */
+function scatter(seed: number) {
+  let state = seed;
+  return () => {
+    state = (state * 16807) % 2147483647;
+    return state / 2147483647;
+  };
+}
+
+/** One linseed: a lens with its long axis at `turn` degrees. `size` is its half length. */
+function linseed(x: number, y: number, turn: number, size: number) {
+  const angle = (turn * Math.PI) / 180;
+  const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+  const half = size * 0.52;
+  const at = (along: number, across: number) =>
+    `${round(x + along * cos - across * sin)} ${round(y + along * sin + across * cos)}`;
+  return `M${at(-size, 0)}Q${at(0, -half * 2)} ${at(size, 0)}Q${at(0, half * 2)} ${at(-size, 0)}Z`;
+}
+
+/**
+ * Frames 1 and 2, 1px per unit, in the frame of the bowl (164 by 134, base
+ * line on y = 127.5). The shaped loaf: about 15 cm wide and 7,5 cm high,
+ * round shoulders, flat where it lies.
+ */
+const BASE = 127;
+const LOAF_ON_BENCH = `M37 ${BASE}C30.5 ${BASE} 29.5 113 35 103C44 88 62 82 80 82C98 82 116 88 125 103C130.5 113 129.5 ${BASE} 123 ${BASE}Z`;
+/** The same loaf turned over in the bowl (bowl coordinates): its top 4px deep in the seeds. */
+const TURNED_TOP = 52;
+const LOAF_IN_SEEDS = LOAF_ON_BENCH.replace(
+  /(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g,
+  (_pair, x: string, y: string) => `${x} ${round(TURNED_TOP + (BASE - Number(y)))}`,
+);
+const SEAM_IN_BOWL = `M80 ${TURNED_TOP}C78.5 ${TURNED_TOP + 3} 81.5 ${TURNED_TOP + 5} 80 ${TURNED_TOP + 8}`;
+
+/** Frame 1: the hand lies on the top, right of the middle, and strokes to the left. */
+const HAND_AT = { x: 100, y: 86, turn: 22 };
+const stroke = arrowAlong(
+  smooth([
+    [78, 71],
+    [64, 72],
+    [52, 77],
+    [43, 86],
+  ]),
+);
+/** The word at the hand, top left, with its leader to the fingers. */
+const WET_AT = [4, 34];
+const wetLeader = `M${WET_AT[0] - 2} ${WET_AT[1] + 3.5}H${WET_AT[0] + 30}L88 62`;
+
+/** Half the length of a seed, in px. */
+const SEED = 2.1;
+
+/** Frame 2: the bed of linseed on the floor of the bowl, and the way down. */
+const SEED_BED = { top: 93, floor: 115.5 };
+const bedSeeds = (() => {
+  const random = scatter(71);
+  let d = '';
+  for (let y = SEED_BED.top + 1.5; y < SEED_BED.floor - 0.8; y += 4) {
+    for (let x = 24; x < 138; x += 5.8) {
+      d += linseed(x + (random() - 0.5) * 3, y + (random() - 0.5) * 1.8, random() * 180, SEED);
+    }
+  }
+  return d;
+})();
+const SEED_BED_AREA = `M0 ${SEED_BED.top}H160V130H0Z`;
+const press = straightArrow([80, 14], [80, 44]);
+
+/**
+ * Frame 3, the scale of drawing 05 (4 units per cm at 1.5px): the banneton on
+ * the same base line as the bowl. The seeds lie between the loaf and the
+ * cane, along the bottom and up the sides: two staggered rows inside the
+ * outline of the loaf.
+ */
+const SCALE = 1.5;
+const BASKET_FRAME = {
+  left: BASKET_CENTRE - 82 / SCALE,
+  top: round(97.667 - 127.5 / SCALE),
+  width: FRAME.width / SCALE,
+  height: FRAME.height / SCALE,
+};
+const BASKET_BASE_LINE = `M${BASKET_FRAME.left} 97.667H${BASKET_FRAME.left + BASKET_FRAME.width}`;
+const RIM = 57.7;
+const standing = { basket: basket(RIM, false), loaf: loafFromBasket(RIM, false) };
+/** The seeds reach up the sides to this far below the rim. */
+const SEEDS_FROM = 8;
+const crust = (() => {
+  const random = scatter(29);
+  const { inner, y } = standing.loaf;
+  let d = '';
+  // The band the seeds lie in: along the wall side of the loaf, cut to the loaf.
+  const band = inner
+    .filter(([, down]) => down >= SEEDS_FROM)
+    .map(([x, down], index) => `${index === 0 ? 'M' : 'L'}${round(x)} ${y(down)}`)
+    .join('');
+  let run = 0;
+  let next = 0;
+  let count = 0;
+  for (let index = 1; index < inner.length; index += 1) {
+    const [x, down] = inner[index];
+    const [beforeX, beforeDown] = inner[index - 1];
+    const length = Math.hypot(x - beforeX, down - beforeDown);
+    run += length;
+    // The top of the loaf was pressed into the seeds: not the last part below the rim.
+    if (run < next || down < SEEDS_FROM + 1.5) continue;
+    next = run + 3.4;
+    count += 1;
+    const [tangentX, tangentDown] = [(x - beforeX) / length, (down - beforeDown) / length];
+    // Inward: to the right of the way from the left rim over the bottom to the right rim.
+    const inset = count % 2 === 0 ? 1.2 : 2.6;
+    const turn = (Math.atan2(tangentDown, tangentX) * 180) / Math.PI + (random() - 0.5) * 70;
+    d += linseed(
+      x + tangentDown * inset + (random() - 0.5) * 0.6,
+      y(down - tangentX * inset + (random() - 0.5) * 0.6),
+      turn,
+      SEED / SCALE,
+    );
+  }
+  return { seeds: d, band };
+})();
+const lay = straightArrow([BASKET_CENTRE, 16], [BASKET_CENTRE, 44], SCALE);
+const seamLeader = `M${standing.loaf.seamAt[0] + 1} ${standing.loaf.seamAt[1] - 1.5}L80 47H124`;
+---
+
+<figure class="step-graphic step-graphic-10" data-step-graphic="10">
+  <ol class="step-graphic__frames">
+    <li class="step-graphic__frame" data-frame="1">
+      <svg
+        class="drawing"
+        width={FRAME.width}
+        height={FRAME.height}
+        viewBox={`${FRAME.left} 0 ${FRAME.width} ${FRAME.height}`}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <clipPath id={clipId('frame')}>
+            <rect x={FRAME.left} y="0" width={FRAME.width} height={FRAME.height}></rect>
+          </clipPath>
+        </defs>
+        <path class="drawing__thin" d={BOWL_BASE_LINE}></path>
+        <path class="drawing__dots" stroke="none" d={LOAF_ON_BENCH}></path>
+        <path class="drawing__thin" stroke-linejoin="round" d={sketch(LOAF_ON_BENCH)}></path>
+        <path class="drawing__arrow" d={stroke}></path>
+        <path class="drawing__thin" d={wetLeader}></path>
+        <text class="drawing__label" x={WET_AT[0]} y={WET_AT[1]} data-seed-crust="wet">
+          {DRAFT_LABELS.wet}
+        </text>
+        <g clip-path={`url(#${clipId('frame')})`}>
+          <g
+            transform={`translate(${HAND_AT.x} ${HAND_AT.y}) rotate(${HAND_AT.turn}) scale(-1 1)`}
+            data-seed-crust="hand"
+          >
+            <HandStrokes />
+          </g>
+        </g>
+      </svg>
+      <StepCaption title={title}>{DRAFT_CAPTIONS[0]}</StepCaption>
+    </li>
+
+    <li class="step-graphic__frame" data-frame="2">
+      <svg
+        class="drawing"
+        width={FRAME.width}
+        height={FRAME.height}
+        viewBox={`${FRAME.left} 0 ${FRAME.width} ${FRAME.height}`}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <clipPath id={clipId('inside')}>
+            <path d={BOWL_INSIDE}></path>
+          </clipPath>
+          <clipPath id={clipId('bed')}>
+            <path d={SEED_BED_AREA}></path>
+          </clipPath>
+        </defs>
+        <path class="drawing__thin" d={BOWL_BASE_LINE}></path>
+        <g transform={`translate(0 ${BOWL_DROP})`}>
+          <g clip-path={`url(#${clipId('inside')})`}>
+            <g clip-path={`url(#${clipId('bed')})`}>
+              <path class="drawing__section" d={bedSeeds} data-seed-crust="bed"></path>
+            </g>
+          </g>
+          {/* The loaf hides the seeds it is pressed into. */}
+          <path class="drawing__paper" stroke="none" d={LOAF_IN_SEEDS}></path>
+          <path class="drawing__dots" stroke="none" d={LOAF_IN_SEEDS}></path>
+          <path class="drawing__thin" stroke-linejoin="round" d={sketch(LOAF_IN_SEEDS)}></path>
+          <path class="drawing__thin" d={sketch(SEAM_IN_BOWL)}></path>
+          <path class="drawing__section" d={BOWL_WALL}></path>
+          <path class="drawing__thin" d={press.line}></path>
+          <path class="drawing__arrowhead" d={press.head}></path>
+        </g>
+      </svg>
+      <StepCaption title={title}>{DRAFT_CAPTIONS[1]}</StepCaption>
+    </li>
+
+    <li class="step-graphic__frame" data-frame="3">
+      <svg
+        class="drawing drawing--scale-150"
+        width={FRAME.width}
+        height={FRAME.height}
+        viewBox={`${BASKET_FRAME.left} ${BASKET_FRAME.top} ${BASKET_FRAME.width} ${BASKET_FRAME.height}`}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <clipPath id={clipId('loaf')}>
+            <path d={standing.loaf.outline}></path>
+          </clipPath>
+        </defs>
+        <path class="drawing__thin" d={BASKET_BASE_LINE}></path>
+        <path class="drawing__thin" d={lay.line}></path>
+        <path class="drawing__arrowhead" d={lay.head}></path>
+        <path class="drawing__dots" stroke="none" d={standing.loaf.outline}></path>
+        <g clip-path={`url(#${clipId('loaf')})`}>
+          <path class="step-graphic-10__band" d={crust.band}></path>
+        </g>
+        <path class="drawing__thin" d={sketch(standing.loaf.outline)}></path>
+        <path class="drawing__thin" d={sketch(standing.loaf.seam)}></path>
+        <path class="drawing__section" d={crust.seeds} data-seed-crust="crust"></path>
+        {standing.basket.rings.map((ring) => (
+          <circle class="drawing__thin" cx={ring.cx} cy={ring.cy} r={CANE} />
+        ))}
+        <path class="drawing__thin" d={seamLeader}></path>
+        <text class="drawing__label" x="82" y="44">
+          {DRAFT_LABELS.seamUp}
+        </text>
+      </svg>
+      <StepCaption title={title}>{DRAFT_CAPTIONS[2]}</StepCaption>
+    </li>
+  </ol>
+  <figcaption class="visually-hidden">{TEXT_ALTERNATIVE}</figcaption>
+</figure>
+
+<style>
+  /* The band of seeds on the loaf: the tone of the square, so the dot raster is cleared under it. */
+  .step-graphic-10__band {
+    fill: none;
+    stroke: var(--drawing-paper, var(--paper));
+    stroke-width: 9px;
+    stroke-linejoin: round;
+  }
+</style>

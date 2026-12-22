@@ -1,0 +1,226 @@
+---
+/**
+ * Work-step drawing 11, "Fingerprobe" (Valentin's text pass, 2026-12-22,
+ * order 6: "Neue Grafik für die Fingerprobe. Zur Stückgare im Gärkorb"):
+ * four frames.
+ *   1 the loaf in the banneton in section (drawing 05), a floured finger
+ *     pressed into its surface, beside the seam
+ *   2 to 4 what the dent does then, as a detail at three times the scale
+ *     (a detail at a larger scale is the device of the family: the cut frame
+ *     of drawing 05, the dimple of the focaccia): the finger is lifted, the
+ *     dashed line is the dent as it was pressed (Strichlinie = before), the
+ *     solid one the surface a moment later.
+ *     2 it is gone at once: too early
+ *     3 it comes back slowly and a shallow dent stays: just right (this is
+ *       what the step says: "bis eine Delle … langsam zurückfedert")
+ *     4 it stays as pressed: too late
+ *
+ * How it is done (read before drawing; The Perfect Loaf, "How to use the
+ * dough poke test"; America's Test Kitchen, "How to know your dough has
+ * properly proofed"; King Arthur Baking on proofing): dip a finger in flour
+ * so it does not stick, press it gently about 1 to 1,5 cm into the top of the
+ * dough and take it out. Springs back at once and fills in: underproofed.
+ * Springs back slowly and not all the way: ready. Does not spring back:
+ * overproofed. It is a test for the final proof at room temperature; a dough
+ * out of the fridge is firm and springs back fast whatever its proof, so the
+ * drawing stands only at the "Stückgare im Gärkorb" of the day plans. The
+ * step names no depth, so the drawing writes none (the dent is drawn 1 cm
+ * deep).
+ *
+ * Line types from src/styles/drawing.css; dough is the dot raster "Teig",
+ * the finger a thin outline on paper like the finger of the focaccia. All
+ * ink, no accent. Static SVG, fixed size, no script.
+ *
+ * TODO(valentin): the words in and under the frames and the text alternative
+ * are drafts. "Zu früh" and "zu spät" are not in the step text.
+ */
+import '../../styles/drawing.css';
+import './step-frame.css';
+import StepCaption from './StepCaption.astro';
+import { BASKET_CENTRE, CANE, basket, loafFromBasket } from './shared-basket';
+import { straightArrow } from './shared-arrow';
+import { sketch } from '../../lib/handDrawn';
+
+interface Props {
+  /** The move of the hands in the strip of every frame ("Fingerprobe"); the step carousel gives it. */
+  title?: string;
+}
+
+const { title } = Astro.props;
+const round = (value: number) => Math.round(value * 100) / 100;
+
+// TODO(valentin): draft words.
+const DRAFT_PRESS = { caption: 'finger sanft eindrücken', floured: 'bemehlt' };
+const DRAFT_STATES = [
+  { state: 'early', verdict: 'zu früh', caption: 'federt sofort zurück' },
+  { state: 'ready', verdict: 'genau richtig', caption: 'federt langsam zurück' },
+  { state: 'late', verdict: 'zu spät', caption: 'die delle bleibt' },
+] as const;
+// TODO(valentin): draft of the text alternative.
+const TEXT_ALTERNATIVE =
+  'Fingerprobe in vier Bildern. 1: Der Teigling liegt im Gärkorb, im Schnitt gezeichnet. Ein bemehlter Finger drückt neben der Naht etwa einen Zentimeter tief in die Oberfläche. 2: Die Delle federt sofort ganz zurück, es ist noch zu früh. 3: Die Delle federt langsam zurück und bleibt flach sichtbar, jetzt ist es genau richtig. 4: Die Delle bleibt, wie sie gedrückt wurde, es ist zu spät.';
+
+/** A dent in a surface: `depth` at its middle, flat at the bottom, round shoulders. */
+const dent = (distance: number, depth: number, halfWidth: number) =>
+  depth * Math.exp(-((distance / halfWidth) ** 4));
+
+/**
+ * Frame 1: the banneton of drawing 05 on its scale (4 units per cm at
+ * 1.5px), in a frame of 164 by 134 like the bowl of drawing 01.
+ */
+const SCALE = 1.5;
+const FRAME = { width: 164, height: 134 };
+const VIEW = {
+  left: BASKET_CENTRE - 82 / SCALE,
+  top: round(97.667 - 127.5 / SCALE),
+  width: FRAME.width / SCALE,
+  height: FRAME.height / SCALE,
+};
+const BASE_LINE = `M${VIEW.left} 97.667H${VIEW.left + VIEW.width}`;
+const RIM = 57.7;
+const standing = { basket: basket(RIM, false), loaf: loafFromBasket(RIM, false) };
+/** The finger: about 1,6 cm wide, pressed 1 cm (4 units) deep, left of the seam. */
+const FINGER = { x: 51, halfWidth: 3.2, depth: 4 };
+const pressedSurface = standing.loaf.surface.map(
+  ([x, down]) => [x, down + dent(x - FINGER.x, FINGER.depth, FINGER.halfWidth + 1.3)] as const,
+);
+const pressedLoaf = `M${standing.loaf.wall}L${pressedSurface
+  .map(([x, down]) => `${round(x)} ${standing.loaf.y(down)}`)
+  .join('L')}Z`;
+const surfaceAtFinger = standing.loaf.surface.reduce((nearest, point) =>
+  Math.abs(point[0] - FINGER.x) < Math.abs(nearest[0] - FINGER.x) ? point : nearest,
+);
+const fingerTip = standing.loaf.y(surfaceAtFinger[1] + FINGER.depth) - 0.5;
+const finger = `M${FINGER.x - FINGER.halfWidth} ${VIEW.top}V${round(fingerTip - FINGER.halfWidth)}A${FINGER.halfWidth} ${FINGER.halfWidth} 0 0 0 ${FINGER.x + FINGER.halfWidth} ${round(fingerTip - FINGER.halfWidth)}V${VIEW.top}`;
+const pressArrow = straightArrow([FINGER.x - 11, 22], [FINGER.x - 11, 46], SCALE);
+const flouredLeader = `M${FINGER.x + FINGER.halfWidth} 33L${FINGER.x + 11} 27H${FINGER.x + 46}`;
+const flouredAt = [FINGER.x + 13, 24];
+
+/**
+ * Frames 2 to 4: a piece of the surface at 18px per cm, 1px per unit, broken
+ * off on three sides with thin break lines. The lifted finger stands above
+ * the dent, the verdict under the piece. The frame is as high as frame 1, so
+ * the finger comes from the same height in all four.
+ */
+const DETAIL = { width: 164, height: 134, left: 15, right: 149, top: 54, bottom: 102, centre: 82 };
+/** The surface lies a little higher in the middle. */
+const surfaceY = (x: number) => DETAIL.top + 0.0009 * (x - DETAIL.centre) ** 2;
+/** Pressed 1 cm deep by a finger 1,6 cm wide. */
+const PRESSED = { depth: 18, halfWidth: 16.5 };
+/** How much of the dent is left a moment later, and how wide it lies. */
+const LEFT_OF_DENT = {
+  early: { depth: 1.2, halfWidth: 22 },
+  ready: { depth: 8, halfWidth: 19 },
+  late: PRESSED,
+};
+function surfaceLine(depth: number, halfWidth: number, from = DETAIL.left, to = DETAIL.right) {
+  let d = '';
+  for (let x = from; x <= to; x += 1) {
+    d += `${x === from ? 'M' : 'L'}${x} ${round(surfaceY(x) + dent(x - DETAIL.centre, depth, halfWidth))}`;
+  }
+  return d;
+}
+/** A light S where the dough is broken off, drawn from one height to another at x. */
+const breakSide = (x: number, from: number, to: number) => {
+  const at = (share: number) => round(from + (to - from) * share);
+  const swing = to > from ? 3 : -3;
+  return `C${x - swing} ${at(0.3)} ${x + swing} ${at(0.7)} ${x} ${to}`;
+};
+const breakBottom = `C${DETAIL.right - 40} ${DETAIL.bottom + 5} ${DETAIL.left + 40} ${DETAIL.bottom - 5} ${DETAIL.left} ${DETAIL.bottom}`;
+const [leftTop, rightTop] = [round(surfaceY(DETAIL.left)), round(surfaceY(DETAIL.right))];
+const details = DRAFT_STATES.map((draft) => {
+  const left = LEFT_OF_DENT[draft.state];
+  const surface = surfaceLine(left.depth, left.halfWidth);
+  return {
+    ...draft,
+    surface,
+    body: `${surface}${breakSide(DETAIL.right, rightTop, DETAIL.bottom)}${breakBottom}${breakSide(DETAIL.left, DETAIL.bottom, leftTop)}Z`,
+  };
+});
+const detailBreaks = `M${DETAIL.right} ${rightTop}${breakSide(DETAIL.right, rightTop, DETAIL.bottom)}${breakBottom}${breakSide(DETAIL.left, DETAIL.bottom, leftTop)}`;
+/** The dent as it was pressed, only where it lies under today's surface. */
+const pressedDent = surfaceLine(
+  PRESSED.depth,
+  PRESSED.halfWidth,
+  DETAIL.centre - 25,
+  DETAIL.centre + 25,
+);
+/** The finger, lifted: its tip stands above the surface. */
+const LIFTED = { halfWidth: 14.5, tip: DETAIL.top - 14 };
+const liftedFinger = `M${DETAIL.centre - LIFTED.halfWidth} 0V${LIFTED.tip - LIFTED.halfWidth}A${LIFTED.halfWidth} ${LIFTED.halfWidth} 0 0 0 ${DETAIL.centre + LIFTED.halfWidth} ${LIFTED.tip - LIFTED.halfWidth}V0`;
+const VERDICT_AT = [DETAIL.left, DETAIL.bottom + 20];
+---
+
+<figure class="step-graphic step-graphic-11" data-step-graphic="11">
+  <ol class="step-graphic__frames">
+    <li class="step-graphic__frame" data-frame="1">
+      <svg
+        class="drawing drawing--scale-150"
+        width={FRAME.width}
+        height={FRAME.height}
+        viewBox={`${VIEW.left} ${VIEW.top} ${VIEW.width} ${VIEW.height}`}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path class="drawing__thin" d={BASE_LINE}></path>
+        <path class="drawing__dots" stroke="none" d={pressedLoaf}></path>
+        <path class="drawing__thin" d={sketch(pressedLoaf)} data-poke-test="loaf"></path>
+        <path class="drawing__thin" d={sketch(standing.loaf.seam)}></path>
+        {standing.basket.rings.map((ring) => (
+          <circle class="drawing__thin" cx={ring.cx} cy={ring.cy} r={CANE} />
+        ))}
+        <path
+          class="drawing__paper drawing__thin"
+          d={sketch(finger, { amount: 0.45, wave: 38 })}
+          data-poke-test="finger"
+        ></path>
+        <path class="drawing__thin" d={pressArrow.line}></path>
+        <path class="drawing__arrowhead" d={pressArrow.head}></path>
+        <path class="drawing__thin" d={flouredLeader}></path>
+        <text class="drawing__label" x={flouredAt[0]} y={flouredAt[1]}>
+          {DRAFT_PRESS.floured}
+        </text>
+      </svg>
+      <StepCaption title={title}>{DRAFT_PRESS.caption}</StepCaption>
+    </li>
+
+    {details.map((detail) => (
+      <li class="step-graphic__frame" data-frame={detail.state}>
+        <svg
+          class="drawing"
+          width={DETAIL.width}
+          height={DETAIL.height}
+          viewBox={`0 0 ${DETAIL.width} ${DETAIL.height}`}
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path class="drawing__dots" stroke="none" d={detail.body} />
+          {/* A light ground under the dashed line, so it reads on the dot raster. */}
+          {detail.state !== 'late' && <path class="step-graphic-11__ground" d={pressedDent} />}
+          <path class="drawing__thin" d={sketch(detail.surface)} data-poke-test={detail.state} />
+          <path class="drawing__thin" d={detailBreaks} />
+          {detail.state !== 'late' && (
+            <path class="drawing__hidden" d={pressedDent} data-poke-test="pressed" />
+          )}
+          <path
+            class="drawing__paper drawing__thin"
+            d={sketch(liftedFinger, { amount: 0.45, wave: 38 })}
+          />
+          <text class="drawing__label" x={VERDICT_AT[0]} y={VERDICT_AT[1]} data-poke-test="verdict">
+            {detail.verdict}
+          </text>
+        </svg>
+        <StepCaption title={title}>{detail.caption}</StepCaption>
+      </li>
+    ))}
+  </ol>
+  <figcaption class="visually-hidden">{TEXT_ALTERNATIVE}</figcaption>
+</figure>
+
+<style>
+  .step-graphic-11__ground {
+    fill: none;
+    stroke: var(--drawing-paper, var(--paper));
+    stroke-width: 5px;
+  }
+</style>
