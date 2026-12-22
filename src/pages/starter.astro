@@ -6,18 +6,18 @@
  * two-column body like the recipe page: aside "Fütterung", the framed detail
  * photo of the jar (DetailPhoto, Valentin round 4) next to the (still empty)
  * Arbeitsplan. The Schriftfeld is a hang tag (ObjectTag; Valentin,
- * 2026-12-20 and 2026-12-21): on wide screens it hangs in the head, right
- * after the heading, the subtitle under the heading (PageHero, slot `tag`;
- * Valentin, 2026-12-22: "Den Tag lieber näher an die Überschrift, dafür die
- * Plakette ein bisschen weiter nach links, am besten über das "gefüttert,
- * verdoppelt, …""); below that width its second copy hangs in the aside. Its
- * drawing stays the jar of drawing 07 (StarterCardDrawing). Right of it is
- * the type plate of the starter (starter/TypePlate.astro; Valentin,
- * 2026-12-21: "Oben p3."), from 1024px on, its left edge on the labels of
- * the rhythm rows under it; narrower windows show it as a small plaque,
- * phones under the subtitle at the right ("kann ganz klein noch irgendwo
- * sein, als kleine Plakette"). In the aside, under the photo of the starter
- * from above, is the
+ * 2026-12-20 and 2026-12-21): on wide screens it hangs in the head, after
+ * the heading, the subtitle under the heading (PageHero, slot `tag`;
+ * Valentin, 2026-12-22: "Den Tag lieber näher an die Überschrift"); below
+ * that width its second copy hangs in the aside. Its drawing stays the jar
+ * of drawing 07 (StarterCardDrawing). At the right end of the head is the
+ * type plate of the starter (starter/TypePlate.astro; Valentin, 2026-12-21:
+ * "Oben p3."), from 1024px on, its right edge on the right end of the rhythm
+ * rows under it (Valentin, 2026-12-22, after it stood on their labels: "Das
+ * Schild ist jetzt zu weit links, und oben wirkt alles sehr eng."); narrower
+ * windows show it as a small plaque, phones under the subtitle at the right
+ * ("kann ganz klein noch irgendwo sein, als kleine Plakette"). In the aside,
+ * under the photo of the starter from above, is the
  * same starter one step closer: the culture under the microscope
  * (starter/CultureField.astro; "p4 bitte unten noch irgendwo einbauen").
  * Neither explains the name pH4 (Valentin: "Die Starterseite soll den Namen
@@ -249,52 +249,35 @@ const cardFields = [
     --hero-pad-bottom: clamp(16px, 2.5vh, 32px);
     --hero-subtitle-gap: clamp(10px, 2vh, 22px);
     --hero-meta-gap: 10px;
-    /* Where the labels of the rhythm rows begin, from the left edge of the
-     * head: the rows start in the second column of the jar (StarterJar:
-     * 5fr / 7fr, 56px gap), the labels after the time column (70px) and its
-     * gap (20px). */
-    --stage-labels-line: calc((100% - 56px) * 5 / 12 + 56px + 90px);
   }
 
-  /* The tag hangs right after the heading: its card starts 13px after the
-   * title's ink (`--tag-ink`, PageHero), the nail 20px further. The subtitle
-   * stays under the heading and ends left of the tag (PageHero), about as
-   * wide as the heading; under a small title it keeps 330px. */
+  /* The tag hangs after the heading: its card starts 24px after the title's
+   * ink (`--tag-ink`, PageHero), the nail 20px further. The subtitle stays
+   * under the heading and ends 30px left of the card (PageHero); the card
+   * starts at least 424px in, so the subtitle (394px) keeps its four lines
+   * and the head stays as low as without the tag. */
   .starter-page :global(.page-hero) {
-    --hero-tag-line: max(var(--tag-ink) * var(--hero-title-size) + 13px, 360px);
+    --hero-tag-line: max(var(--tag-ink) * var(--hero-title-size) + 24px, 424px);
   }
 
   /* The type plate (PageHero, slot `end`), from 1024px on at its drawn size:
-   * its left edge on the labels of the rhythm rows under it, its top on the
-   * top of the tag's card (the title's row starts 28px under the top of the
-   * text, the card hangs 47px under that). It may reach into the gap under
-   * the head, never onto the rows beside the jar. */
+   * at the right end of the head, its right edge on the right end of the
+   * rhythm rows under it, its top on the top of the tag's card (the title's
+   * row starts 28px under the top of the text, the card hangs 47px under
+   * that). It may reach into the gap under the head, never onto the rows
+   * beside the jar. */
   @media (min-width: 1024px) and (min-height: 501px) {
     .starter-page :global(.page-hero__end) {
       top: 75px;
-      right: auto;
       bottom: auto;
-      left: var(--stage-labels-line);
     }
   }
 
-  /* With the tag at the heading (TAG_AT_HEADING): the plate keeps 20px from
-   * the tag's card (232px wide), so under a large title it stands right of
-   * the labels' line. The narrower subtitle
-   * breaks in even lines and is mostly one line longer: the jar moves up by
-   * that line into the empty top of its film frame, so the first screen
-   * holds as much as before. */
+  /* With the tag at the heading (TAG_AT_HEADING): the narrower subtitle
+   * breaks in even lines. */
   @media (min-width: 1260px) and (min-height: 501px) {
-    .starter-page :global(.page-hero__end) {
-      left: max(var(--stage-labels-line), var(--hero-tag-line) + 232px + 20px);
-    }
-
     .starter-page :global(.page-hero__subtitle) {
       text-wrap: balance;
-    }
-
-    .starter-page :global(.starter-page__jar) {
-      margin-top: -28px;
     }
   }
 

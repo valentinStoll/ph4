@@ -4,14 +4,15 @@ import { basePath } from '../scripts/serve-dist.mjs';
 
 // The type plate in the head of the starter page (Valentin, 2026-12-21:
 // "Oben p3."; src/components/starter/TypePlate.astro): a black plate with
-// four rivets, the code and four fields. Flour and storage are the values of
-// the list "Fütterung"; its date is today's, written by a small inline script.
-// The field "fütterung" says when the starter is fed (Valentin, 2026-12-22:
-// "Typenschild, Feld "fütterung": ändern in "vor dem backen, sonst alle 5–7
-// tage", als Entwurf.").
-// Its place in the head (Valentin, 2026-12-22: "die Plakette ein bisschen
-// weiter nach links, am besten über das "gefüttert, verdoppelt, …""): its
-// left edge on the labels of the rhythm rows.
+// four rivets, the code and four fields. Flour, ratio and storage are the
+// values of the list "Fütterung"; its date is today's, written by a small
+// inline script. The field "fütterung" holds the ratio and how often the
+// starter is fed (Valentin, 2026-12-22: "1:1:1 soll zurück aufs Schild." and
+// "Nimm nur "5–7 tage"."; the second a draft).
+// Its place in the head (Valentin, 2026-12-22, after it stood on the labels
+// of the rhythm rows: "Das Schild ist jetzt zu weit links, und oben wirkt
+// alles sehr eng."): at the right end of the head, its right edge on the
+// right end of the rhythm rows.
 const PATH = `${basePath()}starter/`;
 const source = readFileSync('src/content/starter/st-00-starter.md', 'utf8');
 const field = (key: string) => source.match(new RegExp(`^ *${key}: "?([^"\\n]+)"?$`, 'm'))![1];
@@ -39,15 +40,30 @@ test('plate: code, rivets and the values of the list "Fütterung"', async ({ pag
   // Valentin, 2026-12-22: "lagerung" statt "lager"; the field names are approved.
   await expect(plate.locator('dt')).toHaveText(['angesetzt', 'mehl', 'fütterung', 'lagerung']);
   await expect(plate.locator('[data-type-plate-flour]')).toHaveText(field('flour'));
-  // Valentin, 2026-12-22: when it is fed, no longer the ratio (a draft).
-  await expect(plate.locator('[data-type-plate-feeding] > span')).toHaveText([
-    'vor dem backen,',
-    'sonst alle 5–7 tage',
-  ]);
+  // Valentin, 2026-12-22: the ratio is back, behind it "5–7 tage" (a draft),
+  // both on one line of the stamp of the other fields.
+  await expect(plate.locator('[data-type-plate-ratio]')).toHaveText(field('ratio'));
+  await expect(plate.locator('[data-type-plate-feeding]')).toHaveText('5–7 tage');
+  const stamps = await plate
+    .locator('[data-type-plate-flour], [data-type-plate-ratio], [data-type-plate-feeding]')
+    .evaluateAll((values) =>
+      values.map((value) => ({
+        size: getComputedStyle(value).fontSize,
+        bottom: Math.round(value.getBoundingClientRect().bottom * 10) / 10,
+      })),
+    );
+  expect(new Set(stamps.map((stamp) => stamp.size)).size).toBe(1);
+  expect(stamps[1].bottom).toBe(stamps[2].bottom);
+  // The row is as high as the rows of date and flour (no taller row).
+  const rows = await plate
+    .locator('.type-plate__field')
+    .evaluateAll((fields) => fields.map((row) => Math.round(row.getBoundingClientRect().height)));
+  expect(rows[2]).toBe(rows[0]);
+  expect(rows[2]).toBe(rows[1]);
   await expect(plate.locator('[data-type-plate-storage]')).toHaveText(field('storage'));
   // The same values stand in the list further down.
   const list = page.locator('.starter-aside .parts-list');
-  for (const key of ['flour', 'storage']) await expect(list).toContainText(field(key));
+  for (const key of ['flour', 'ratio', 'storage']) await expect(list).toContainText(field(key));
   // The starter page does not explain the name of the site.
   expect(await plate.innerText()).not.toMatch(/ph\s?4|ph-wert/i);
 });
@@ -121,10 +137,13 @@ test('wide windows: the plate at its drawn size, clear of title, subtitle and ta
         range.selectNodeContents(title);
         return Math.max(...[...range.getClientRects()].map((rect) => rect.right));
       });
-      // Valentin, 2026-12-22: over the rhythm rows, its left edge on their
-      // labels; under a large title the tag at the heading pushes it right.
-      const label = (await page.locator('.starter-jar__label').first().boundingBox())!;
-      expect(plate.x, where).toBeGreaterThanOrEqual(label.x - 0.5);
+      // Valentin, 2026-12-22 ("zu weit links"): at the right end of the head,
+      // its right edge on the right end of the rhythm rows under it.
+      const stages = (await page.locator('.starter-jar__stages').boundingBox())!;
+      expect(
+        Math.abs(plate.x + plate.width - (stages.x + stages.width)),
+        where,
+      ).toBeLessThanOrEqual(1);
       expect(plate.x + plate.width, where).toBeLessThanOrEqual(text.x + text.width + 0.5);
       expect(plate.x, where).toBeGreaterThanOrEqual(subtitle.x + subtitle.width + 16);
       expect(plate.x, where).toBeGreaterThanOrEqual(titleRight + 16);
