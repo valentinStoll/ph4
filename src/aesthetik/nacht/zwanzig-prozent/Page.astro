@@ -699,8 +699,16 @@ const TOP_PICKS = [
   }
 
   @media (min-width: 700px) {
+    /* Two columns, read downwards. */
     .zp__index ol {
-      grid-template-columns: repeat(2, max-content);
+      display: block;
+      max-width: 720px;
+      columns: 2;
+      column-gap: var(--space-l);
+    }
+
+    .zp__index li {
+      break-inside: avoid;
     }
 
     .zp-card__pair {
