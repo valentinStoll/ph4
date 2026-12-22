@@ -1766,3 +1766,42 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 - Final run on HEAD (copy final-0522): both builds clean (150 PDFs, 0 warnings), check 0/0/0, prettier, test:content; suite 5857 passed, 3 failed: tag-swing mobile and nacht-handy "ab jetzt" (both green alone), bugs-k starter back link (flaky, 1 in ~36): fixed in 80ad764 (both boxes measured in one pass after fonts.ready), 90/90 green.
 - Morning report: docs/morgenbericht-2026-12-22.md (where to look, what changed on the real site, go-live blockers, open questions, cleanup command).
 - Night round finished; no agent running.
+
+## Valentin's answers to last night's open questions (2026-12-22, morning, verbatim)
+LAIB
+- Ich nehme V-B, so wie er jetzt ist. Er ersetzt den echten Laib. Die anderen Laib-Fragen sind damit nicht mehr relevant.
+
+FAQ
+- Darstellung: Option 3 nehmen.
+- Filter: passt.
+- Fragen direkt auf den Seiten: Beim Starter finde ich es okay, bei den Broten nicht. Wenn da nur 1–2 Fragen stehen, sieht das komisch aus. Bei den Broten also bitte nicht.
+- "faustregel": ja, voll gut.
+- "Lieblingsbrot" und "Discard": Die habe ich beide selbst formuliert, die sollen drinbleiben.
+- Fütterung: Wenn man den Starter aus dem Kühlschrank nimmt, füttert man direkt. Wenn man dann am nächsten Tag backt, füttert man morgens ein paar Stunden vorher nochmal. Bitte die FAQ-Antwort daran angleichen, als Entwurf.
+
+REZEPTSEITE
+- Ofen mit Hitzewellen: ja, top.
+- Anhänger am Handy: passt schon, am Handy dürfen weniger Infos gezeigt werden. "blatt" ohne den Brotnamen finde ich etwas verwirrend, aber passt jetzt schon.
+- Anhänger berührt am Handy die Fotoecke: in Ordnung.
+- Mehl-Notiz: Abstand so lassen, das haben wir, damit nichts springt. Du könntest höchstens den Text, der weniger Zeilen braucht, mittiger ausrichten, damit der Abstand nicht ganz so groß aussieht. Aber nicht, dass der Text dann unschön springt. Probier es aus und entscheide, was besser aussieht.
+- Etikett, Schatten durch das Loch: ja.
+- Randnotizen brechen leicht anders um: in Ordnung.
+
+STARTER
+- "angesetzt" mit dem heutigen Datum: passt so.
+- Feldnamen: "lagerung" statt "lager", ansonsten passt es. Die Entwurfs-Marken dort können weg.
+- Mikroskop-Bild: vielleicht noch eine Bildunterschrift mit kurzer Erklärung, als Entwurf.
+- "STARTER FÜTTERN" nicht mehr in jedem Streifen: in Ordnung.
+
+SONSTIGES
+- Mühlen-Video: bleibt so.
+- Sieb-Grafik: Die Wörter hatte ich freigegeben, die "entwurf"-Marke kann weg.
+- "24 0 °C" im Ciabatta-PDF: bitte beheben.
+- Die Autolyse-Notiz "autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein." bei BR-05 und BR-06 streichen, dort ist der Starter schon im Schritt.
+
+### Plan (orchestrator)
+- "Option 3" = FQ2's Fassung 3 "Register" (docs/faq-ueberarbeitung.md: numbers 01–21 left, kind and code right as plain type without frame, "ging schief" in blue).
+- Three Opus agents in parallel on disjoint files, no baseline renewal inside them; then I3 integration renews baselines after review and runs the full suite:
+  - W1 Laib: V-B from /aesthetik/laib/ replaces OvenSpringLoaf on the real site (incl. still image and OG preview source loaf-baked.webp).
+  - W2 FAQ: Fassung 3 register; questions on recipe pages removed (starter keeps them); Lieblingsbrot and Discard back with Valentin's own wording; feeding answer aligned as draft.
+  - W3 Kleinkram: mehl note centring (try, decide), tag shadow through the hole, starter "lagerung" + drop draft marks there + microscope caption (draft), sieve "entwurf" mark off, "24 0 °C" in PDFs, autolyse note out of BR-05 and BR-06.
