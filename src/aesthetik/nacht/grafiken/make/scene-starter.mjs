@@ -42,7 +42,7 @@ const VERSIONS = {
     peakAt: 0.64,
     rise: (t) =>
       Math.pow(smooth((t - 0.05) / 0.56), 1.15) - 0.42 * Math.pow(smooth((t - 0.7) / 0.25), 0.9),
-    dome: (t) => 0.08 + 0.92 * smooth((t - 0.2) / 0.4) - 2.05 * smooth((t - 0.64) / 0.2),
+    dome: (t) => 0.08 + 0.92 * smooth((t - 0.2) / 0.4) - 1.6 * smooth((t - 0.64) / 0.2),
   },
 };
 
@@ -194,7 +194,7 @@ export function starterScene(version) {
     const fromTop = PEAK_HEIGHT - h;
     const streak = smooth((noise1(a * 11, 31) * noise1(a * 27 + 3, 32) - 0.16) / 0.3);
     // Streaks run down from the line and thin out; between them the glass is nearly clean.
-    let shade = 0.025 + 0.36 * streak * (1 - 0.75 * smooth(fromTop / 2.4));
+    let shade = 0.04 + 0.5 * streak * (1 - 0.7 * smooth(fromTop / 2.6));
     shade *= 0.75 + 0.5 * clamp((0.78 - lit) / 1.5);
     // The line itself: uneven, broken.
     const ragged = 0.07 + 0.09 * noise1(a * 6, 33);

@@ -217,14 +217,14 @@ function doughTone(point, t) {
 function boardTone(point, t) {
   const rise = riseAt(t);
   const half = mix(RAW.half, BAKED.half, rise) * PX;
-  const dx = point.sx - CX - 9;
+  const dx = point.sx - CX - 14;
   const dy = point.sy - BOARD;
   if (dy < -1) {
     // Under the lifted corners of the foot.
     const u = (point.sx - CX) / half;
     if (Math.abs(u) >= 1 || -dy > footAt(u, rise) * PX - 1) return 0;
   }
-  const distance = Math.hypot(dx / (half * 0.99), (dy - 1) / 7.5);
+  const distance = Math.hypot(dx / (half * 0.955), (dy - 1) / 6.5);
   if (distance >= 1) return 0;
   const shade = 0.95 * smooth((1 - distance) / 0.12);
   return shade < 0.3 ? 0 : shade;
