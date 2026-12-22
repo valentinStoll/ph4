@@ -23,6 +23,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 |---|---|---|
 | N8 Equipment (Fable) | night round: equipment redesign + audit of neglected parts | src/aesthetik/nacht/equipment/, tests/nacht-equipment.spec.ts, docs/aesthetik/nacht/equipment.md |
 | N6 PDF (Fable) | night round: PDF check + sheet variants | src/aesthetik/nacht/pdf/, tests/nacht-pdf.spec.ts, docs/aesthetik/nacht/pdf.md |
+| N9 Details (Fable) | night round: small surprises | src/aesthetik/nacht/details/, tests/nacht-details.spec.ts, docs/aesthetik/nacht/details.md |
 
 ## Anfragen
 
