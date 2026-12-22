@@ -1,0 +1,56 @@
+# Content licence and third-party notices
+
+**Kurz:** Der Code von pH4 steht unter der MIT-Lizenz (`LICENSE`). Texte, Fotos, Video, Zeichnungen und die Handschrift sind davon ausgenommen: alle Rechte vorbehalten.
+
+**In short:** the code of pH4 is MIT licensed (`LICENSE`). Texts, photos, video, drawings and the handwriting are excluded: all rights reserved.
+
+## Not covered by the MIT licence (all rights reserved)
+
+© 2026 Valentin Stoll. These parts may not be copied, republished or reused without permission, wherever they are stored in this repository, including where they are written as code:
+
+- **Texts**: all German texts of the site and the PDFs: recipes, notes, FAQ, flour and starter pages, captions, labels in drawings (for example `src/content/`, `src/lib/` and the page and component files that hold site text).
+- **Photos and video**: `src/assets/photos/`, `public/photos/`, `public/media/` and any image made from them (for example the link preview images).
+- **Drawings**: the bread, loaf, work-step, flour bag, grain, sieve, starter and other drawings and illustrations, including those written as SVG markup or drawing code in components (for example `src/components/StepDrawings.astro`, `src/components/OvenSpringLoaf.astro`, `src/components/StarterCardDrawing.astro`, `src/components/flour-page/`, `src/components/flour-finder/`) and their data files (for example `public/assets/loaf-*`).
+- **Handwriting**: the handwriting font `src/assets/fonts/leonie-handschrift-400.woff2` (made with Calligraphr from handwriting; Calligraphr leaves all rights with the creator) and every image of handwriting.
+
+The code that renders, animates or lays out these parts is MIT licensed; the parts themselves are not.
+
+## Not yet clarified
+
+- **Textures on the site** (`public/assets/concrete-a.*`, `concrete-b.*`, `paper-fine.jpg`, `wear-fine.png`, `wear-coarse.png`, `dither-*.png`, `stipple-sprite.*`, `grade-sprite.jpg`, `public/pdf/concrete-print.jpg`): origin not documented (they came with the design handoff). Not covered by the MIT licence until their source is confirmed. TODO(valentin)
+
+## Third-party material (own licences)
+
+### Fonts on the site
+
+Served from this site, installed via `@fontsource` (npm). Licence texts in `licenses/`.
+
+| Font | Licence | Text |
+| --- | --- | --- |
+| Big Shoulders Display | SIL Open Font License 1.1 | `licenses/font-big-shoulders-display-OFL-1.1.txt` |
+| Big Shoulders Stencil Display | SIL Open Font License 1.1 | `licenses/font-big-shoulders-stencil-display-OFL-1.1.txt` |
+| Martian Mono | SIL Open Font License 1.1 | `licenses/font-martian-mono-OFL-1.1.txt` |
+| Schibsted Grotesk | SIL Open Font License 1.1 | `licenses/font-schibsted-grotesk-OFL-1.1.txt` |
+
+### Fonts on the design test pages only (`src/aesthetik/`, not on the live site)
+
+Some are copied into `src/aesthetik/` as `.woff2` files.
+
+| Font | Licence | Text |
+| --- | --- | --- |
+| Big Shoulders Display, Martian Mono | SIL Open Font License 1.1 | see above |
+| Caveat | SIL Open Font License 1.1 | `licenses/font-caveat-OFL-1.1.txt` |
+| Covered By Your Grace | SIL Open Font License 1.1 | `licenses/font-covered-by-your-grace-OFL-1.1.txt` |
+| Reenie Beanie | SIL Open Font License 1.1 | `licenses/font-reenie-beanie-OFL-1.1.txt` |
+| Rock Salt | Apache License 2.0 | `licenses/font-rock-salt-Apache-2.0.txt` |
+
+### Textures on the design test pages only (`src/aesthetik/`, not on the live site)
+
+Creative Commons CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/), no attribution required. Converted to grey tiles; sources per file:
+
+- `src/aesthetik/nacht/texturen/assets/`: ambientCG (https://ambientcg.com) and Poly Haven (https://polyhaven.com), see `src/aesthetik/nacht/texturen/QUELLEN.md`.
+- `src/aesthetik/echtheit-2/assets/`: ambientCG, see `docs/aesthetik/echtheit-2.md`, section „Texturen: Quellen und Lizenzen“.
+
+### npm packages
+
+Build tools and libraries in `package.json` keep their own licences (see `node_modules/<package>/LICENSE` after `npm ci`).

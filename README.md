@@ -24,8 +24,16 @@ Once, before the first run: `python3 -m venv .venv && .venv/bin/pip install nump
 The workflow `.github/workflows/deploy.yml` runs only via `workflow_dispatch`; nothing deploys automatically.
 
 1. Repository Settings, Pages, Source: **GitHub Actions** (once).
-2. Optional, Settings, Secrets and variables, Actions, Variables: `PH4_SITE` (origin, e.g. `https://user.github.io` or a custom domain) and `PH4_BASE` (e.g. `/ph4/`, or `/` for a custom domain).
+2. Optional, Settings, Secrets and variables, Actions, Variables: `PH4_SITE` (origin, e.g. `https://user.github.io` or a custom domain) and `PH4_BASE` (e.g. `/ph4/`, or `/` for a custom domain). For the planned domain: `PH4_SITE=https://ph4-sauerteig.de`, `PH4_BASE=/`; DNS and Pages steps in `docs/livegang.md`, section "Domain".
    Defaults: site `https://<owner>.github.io`, base `/<repo-name>/` (`/` when the repository is named `<owner>.github.io`). Site and base are validated (`https://host[:port]`, `/segment/`); invalid values fail the run.
 3. Actions, "Deploy to GitHub Pages", Run workflow (optionally override site/base as inputs; input beats variable beats default).
 
 The build installs Chromium via Playwright (needed for the PDFs and icons), runs `npm run check`, `npm run test:content` and `npm run build`, then removes `dist/test/` and `dist/assets/grade-sprite.jpg` (test-only) and uploads `dist/`. No `.nojekyll` is needed: `actions/deploy-pages` does not run Jekyll.
+
+## Impressum address
+
+The Impressum shows the postal address as an image, never as text. `npm run impressum:anschrift -- "Line 1" "Line 2"` renders the lines in the site's body type into `src/assets/imprint/anschrift.png`; then set `IMPRINT_ADDRESS_IMAGE = 'anschrift.png'` in `src/config.ts`. The contact address is `CONTACT_EMAIL` in the same file.
+
+## Licence
+
+The code is MIT licensed, see `LICENSE`. Texts, photos, video, drawings and the handwriting are excluded (all rights reserved), see `CONTENT-LICENSE.md`, which also lists the third-party fonts and textures with their licences (texts in `licenses/`).
