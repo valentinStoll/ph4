@@ -5,19 +5,39 @@
  * screenshots each page into dist/og/<slug>.jpg and the icon files. Own minimal
  * layout without navigation or client JS; noindex and not in the sitemap.
  */
-import type { GetStaticPaths } from 'astro';
+import type { GetStaticPaths, ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import TypePlate from '../../components/starter/TypePlate.astro';
+import FlourBag from '../../components/flour-finder/FlourBag.astro';
+import { PANTRY_FLOURS } from '../../lib/flourMixes';
+import { hasPhotosPerVariant, variantLoafPhoto } from '../../lib/variantPhotos';
 import '../../styles/fonts.css';
 import '../../styles/tokens.css';
 import { SITE_NAME } from '../../config';
 import { FLOUR_PAGE, SITE_NOTES } from '../../content/site';
-import { getVisibleRecipes, getStarter } from '../../lib/recipes';
+import { getDefaultVariant, getVisibleRecipes, getStarter } from '../../lib/recipes';
 import { withBase } from '../../lib/url';
+
+/**
+ * N8-05 (Valentin, 2026-12-22: "N8-05 passt"; design /aesthetik/nacht/equipment/):
+ * every card shows the thing of its page on the right. The starter its type
+ * plate (with the day of the build), the flour page three bags of the
+ * pantry, a recipe with its own photo that photo uncropped; recipes whose
+ * photo is still a stand-in ("foto folgt") and the default card keep the
+ * baked loaf.
+ */
+type Thing =
+  | { kind: 'loaf' }
+  | { kind: 'plate'; code: string; flour: string; ratio: string; storage?: string }
+  | { kind: 'bags' }
+  | { kind: 'photo'; image: ImageMetadata };
 
 interface Card {
   code?: string;
   title: string;
   /** One part per line (round 12, "·" list, 8). */
   meta: readonly string[];
+  thing: Thing;
 }
 
 export const getStaticPaths = (async () => {
@@ -32,25 +52,38 @@ export const getStaticPaths = (async () => {
   }
   const cards: Record<string, Card> = {
     // Home and every page without own image (404, Datenschutz).
-    default: { ...SITE_NOTES.ogDefault },
+    default: { ...SITE_NOTES.ogDefault, thing: { kind: 'loaf' } },
     starter: {
       code: starter.code,
       title: starter.title,
       meta: [starter.code, starter.feeding.ratio, starter.feeding.schedule],
+      thing: {
+        kind: 'plate',
+        code: starter.code,
+        flour: starter.flour,
+        ratio: starter.feeding.ratio,
+        storage: starter.feeding.storage,
+      },
     },
     // The flour page: its chapters, one per line. TODO(valentin): the words are drafts.
     mehl: {
       code: FLOUR_PAGE.code,
       title: FLOUR_PAGE.title,
       meta: [FLOUR_PAGE.code, 'mühlen und marken', 'mehl-finder'],
+      thing: { kind: 'bags' },
     },
   };
   for (const { id, data } of recipes) {
     const [plan] = data.plans;
+    const photo = hasPhotosPerVariant(data)
+      ? variantLoafPhoto(data, getDefaultVariant(data))
+      : undefined;
     cards[id] = {
       code: data.code,
       title: data.title,
       meta: [data.code, plan.label.toLowerCase(), plan.duration],
+      thing:
+        photo?.image && !photo.pending ? { kind: 'photo', image: photo.image } : { kind: 'loaf' },
     };
   }
   return [
@@ -102,7 +135,37 @@ const stylesheetVars = {
             </>
           ))}
         </p>
-        <div class="loaf og__loaf" />
+        {card.thing.kind === 'loaf' && <div class="loaf og__loaf" />}
+        {card.thing.kind !== 'loaf' && (
+          <div class="og__thing" data-og-thing={card.thing.kind}>
+            {card.thing.kind === 'plate' && (
+              <TypePlate
+                code={card.thing.code}
+                flour={card.thing.flour}
+                ratio={card.thing.ratio}
+                storage={card.thing.storage}
+                class="og__plate"
+              />
+            )}
+            {card.thing.kind === 'bags' && (
+              <div class="og__bags">
+                {PANTRY_FLOURS.slice(0, 3).map((flour) => (
+                  <FlourBag flour={flour} name="og-card" />
+                ))}
+              </div>
+            )}
+            {card.thing.kind === 'photo' && (
+              <Image
+                src={card.thing.image}
+                alt=""
+                width={940}
+                loading="eager"
+                decoding="sync"
+                class="og__photo"
+              />
+            )}
+          </div>
+        )}
       </div>
     ) : (
       <div class="icon" data-og-icon>
@@ -172,6 +235,41 @@ const stylesheetVars = {
     right: 38px;
     bottom: 38px;
     width: 46%;
+  }
+
+  /* N8-05: the thing of the page, right, in the 520px the loaf had. */
+  .og__thing {
+    position: absolute;
+    top: 0;
+    right: 63px;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 520px;
+  }
+
+  .og__plate {
+    --type-plate-scale: 1.5;
+  }
+
+  .og__bags {
+    display: flex;
+    gap: 14px;
+    align-items: flex-end;
+    padding: 0 18px;
+    border-bottom: var(--rule) solid var(--ink);
+    zoom: 1.5;
+  }
+
+  /* The photo uncropped, in a 2px ink frame like on the recipe page. */
+  .og__photo {
+    display: block;
+    width: auto;
+    max-width: 470px;
+    height: auto;
+    max-height: 516px;
+    border: var(--rule) solid var(--ink);
   }
 
   /* Favicon artwork (variant i): stencil mark on concrete, loaf faded behind. */
