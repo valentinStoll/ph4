@@ -1222,13 +1222,8 @@ function proposalSummary() {
     },
     {
       id: 'BR-06.loaf.sizeplaceholder',
-      why: 'Maße von Focaccia und Ciabatta: Seit TF steht auf der Seite keine Maßzeile mehr, solange die Maße fehlen; das TODO steht nur noch in der Rezeptdatei. Deine Maße fehlen weiter. Ebenso fehlt der Tipp in drei PDFs (sie erscheinen bis dahin ohne Tipp):',
-      more: [
-        'BR-07.loaf.sizeplaceholder',
-        'PDF.br-05-sauerteig-toast-an.tipp',
-        'PDF.br-06-focaccia-an-einem.tipp',
-        'PDF.br-07-ciabatta-an-einem.tipp',
-      ],
+      why: 'Maße von Focaccia und Ciabatta: Seit TF steht auf der Seite keine Maßzeile mehr, solange die Maße fehlen; das TODO steht nur noch in der Rezeptdatei. Deine Maße fehlen weiter. (Die Tipp-Zeile der alten PDFs gibt es seit dem Zeichnungsblatt A, Valentin 2026-12-22, nicht mehr.)',
+      more: ['BR-07.loaf.sizeplaceholder'],
     },
   ];
   const link = (id) => `[\`${id}\`](#${anchor(id)})`;

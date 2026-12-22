@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-22. Gesamt: **1548 Texte**, davon **437 fertig**, **1100 Entwurf**, **11 TODO(valentin)**.
+Stand: 2026-12-22. Gesamt: **1623 Texte**, davon **440 fertig**, **1172 Entwurf**, **11 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -22,7 +22,7 @@ Weitere Hinweise:
 
 Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hier einmal und werden bei den einzelnen Seiten nicht wiederholt.
 
-78 Texte: 72 fertig, 1 Entwurf, 5 TODO(valentin).
+106 Texte: 76 fertig, 25 Entwurf, 5 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -44,6 +44,16 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Fußzeile · Link 1 · Footer.astro | impressum | fertig |
 | Fußzeile · Link 2 · Footer.astro | datenschutz | fertig |
 | Fußzeile · Link 3 · Footer.astro | github | fertig |
+| Fußzeile · Schriftfeld · Feldnamen (Blätter wie Starter, Mehl, Rezepte) · Footer.astro | blatt / titel / stand | Entwurf |
+| Fußzeile · Schriftfeld · Inhalt auf einem Blatt · Footer.astro (aus lib/sheets.ts) | ‹Code› / ‹Titel› / ‹Stand wie am Anhänger› | fertig |
+| Fußzeile · Schriftfeld · Startseite · Footer.astro | blatt: Start / blätter: ‹Anzahl› / stand: ‹Monat des Builds› | Entwurf |
+| Fußzeile · Schriftfeld · andere Seiten (Impressum, Datenschutz, 404) · Footer.astro | blatt: – / titel: ‹Seitenname› / stand: ‹Monat des Builds› | Entwurf |
+| Fußzeile · Liste aller Blätter · Überschrift · Footer.astro | alle blätter | Entwurf |
+| Fußzeile · Liste aller Blätter, vorgelesen · Footer.astro | Alle Blätter | Entwurf |
+| Fußzeile · Liste aller Blätter · Einträge · Footer.astro (aus lib/sheets.ts) | ‹Code› ‹Titel› je Blatt (Starter, Mehl, alle Rezepte) | fertig |
+| Quelltext und Konsole · Schriftfeld · Feldnamen · sourceTitleBlock.ts | blatt / stand / gebaut / code / werkzeug / quelltext | Entwurf |
+| Quelltext und Konsole · Schriftfeld · Zeile werkzeug · sourceTitleBlock.ts | astro, statisch, ohne tracker | Entwurf |
+| Quelltext und Konsole · Schriftfeld · code ohne Git · sourceTitleBlock.ts | ohne git gebaut | Entwurf |
 | Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Mehle · Mühlen-Video, Platzhalter ohne Datei · OriginVideo.astro | video folgt | fertig |
 | Rezept · Handschrift-Notiz unter der Variantenbeschreibung, kurzer Pfeil auf die Beschreibung, Link zur Übersicht · lib/overviewNote.ts | welches mehl für welches brot | fertig |
@@ -84,6 +94,24 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezeptseite · Arbeitsplan · Überschrift · rezepte/[slug].astro | Arbeitsplan | fertig |
 | Rezeptseite · Arbeitsplan · Tabellenbeschriftung, vorgelesen · WorkPlan.astro | Arbeitsplan „‹Plan›“ | fertig |
 | Rezeptseite · Arbeitsplan · Spaltenköpfe · WorkPlan.astro | phase / ag / arbeitsgang / dauer | fertig |
+| Rezeptseite · Maßblatt statt Laib-Foto (Laibe ohne Foto) · Ansichten · LoafSheet.astro | von vorn, von oben, / von der seite | Entwurf |
+| Rezeptseite · Maßblatt · vorgelesen · LoafSheet.astro | Maßblatt: ‹Brot› von vorn, von oben und von der Seite gezeichnet, ‹etwa› ‹L› cm lang, ‹B› cm breit und ‹H› cm hoch | Entwurf |
+| Rezeptseite · Maßblatt · Hinweis · LoafSheet.astro | foto folgt | fertig |
+| Rezeptseite · Krume ohne Foto · gezeichneter Film, vorgelesen · rezepte/[slug].astro | Gezeichneter Schnitt durch einen Laib: Beim Backen geht er auf, die Poren öffnen sich | Entwurf |
+| Rezeptseite · Arbeitsplan · Backschritt bei Laiben · Einschneide-Film, vorgelesen · WorkPlan.astro | Gezeichneter Teigling von oben: Eine Klinge zieht einen gebogenen Schnitt, der sich öffnet | Entwurf |
+| Rezeptseite · Arbeitsplan · Lesezeichen je Schritt, vorgelesen · workPlanBookmark.ts | lesezeichen: schritt ‹AG› / lesezeichen: schritt ‹AG›, erledigt | Entwurf |
+| Rezeptseite · Arbeitsplan · Hinweis auf den Backmodus (nur Handy mit Touch) · WorkPlan.astro | quer halten: backmodus | Entwurf |
+| Rezeptseite · Backmodus (Handy quer) · vorgelesen · BakeMode.astro | Backmodus: ‹Rezept› | Entwurf |
+| Rezeptseite · Backmodus · Schritte, vorgelesen · BakeMode.astro | Arbeitsschritte, einer je Bild | Entwurf |
+| Rezeptseite · Backmodus · Schritt, vorgelesen · bakeMode.ts | Schritt ‹n› von ‹m›, ‹Phase› / schritt ‹n› von ‹m› | Entwurf |
+| Rezeptseite · Backmodus · Mengen im Schritt · bakeMode.ts | kommt jetzt rein | Entwurf |
+| Rezeptseite · Backmodus · Dauer im Schritt · bakeMode.ts | dauer ‹Dauer› | Entwurf |
+| Rezeptseite · Backmodus · Leiste, vorgelesen · BakeMode.astro | Schritt wechseln | Entwurf |
+| Rezeptseite · Backmodus · Knopf zurück (vorgelesen) · BakeMode.astro | ← / Schritt zurück | Entwurf |
+| Rezeptseite · Backmodus · Knopf vor · BakeMode.astro | weiter → | Entwurf |
+| Rezeptseite · Backmodus · Bildschirm-Schalter (nur wo der Browser es kann) · bakeMode.ts | bildschirm an lassen / bildschirm bleibt an | Entwurf |
+| Rezeptseite · Backmodus · Schließen · BakeMode.astro | zur seite | Entwurf |
+| Rezeptseite · Backmodus · Marke · DraftTag.astro | entwurf | fertig |
 | Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,5× · site.ts › BAKE_TIME_HINTS | TODO(valentin): backzeit grob 10–15 min kürzer · schätzung | TODO(valentin) |
 | Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,75× · site.ts › BAKE_TIME_HINTS | TODO(valentin): backzeit etwas kürzer · schätzung | TODO(valentin) |
 | Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 1,5× · site.ts › BAKE_TIME_HINTS | TODO(valentin): backzeit grob 10 min länger · schätzung | TODO(valentin) |
@@ -107,7 +135,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-156 Texte: 64 fertig, 92 Entwurf, 0 TODO(valentin).
+196 Texte: 64 fertig, 132 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -132,6 +160,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Einleitung · Laib-Grafik, vorgelesen · OvenSpringLoaf.astro | Gestippelte Grafik meines Laibs, der im Ofen aufgeht | fertig |
 | Einleitung · Randnotiz am Laib (zwei Zeilen) · site.ts › SITE_NOTES.loafNote | damit dein brot / genauso aufgeht | fertig |
 | Einleitung · Maßlinie unter dem Laib · HomeIntro.astro | ca. 25 × 20 cm | fertig |
+| Einleitung · Maßlinie unter dem Laib, vorgelesen · HomeIntro.astro | Laib etwa 25 cm lang und 20 cm breit | Entwurf |
 | Starter · Bereich, vorgelesen · index.astro | Starter | fertig |
 | Starter · Code · st-00-starter.md › code | ST-00 | fertig |
 | Starter · Überschrift · index.astro | Erst der Starter | fertig |
@@ -156,7 +185,46 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezepte · Zeile BR-05 (Code / Name) · br-05-sauerteig-toast.md › code, title | BR-05 / Sauerteig-Toast | fertig |
 | Rezepte · Zeile BR-06 (Code / Name) · br-06-focaccia.md › code, title | BR-06 / Focaccia | fertig |
 | Rezepte · Zeile BR-07 (Code / Name) · br-07-ciabatta.md › code, title | BR-07 / Ciabatta | fertig |
+| Equipment · Überschrift (auch Link in den Fragen) · tools.ts › TOOL_WALL.heading | Equipment | Entwurf |
+| Equipment · Zeile neben der Überschrift · tools.ts › TOOL_WALL.kicker | ‹Anzahl› teile, ein maßstab | Entwurf |
+| Equipment · Auswahl der Teile, vorgelesen · tools.ts › TOOL_WALL.choose | Teil wählen | Entwurf |
+| Equipment · Datenblatt, vorgelesen · ToolWall.astro | Datenblatt ‹Teil› | Entwurf |
+| Equipment · Datenblatt · Feldnamen · tools.ts › TOOL_WALL.fields | teil / maße / stoff, inhalt / maßstab / ansicht | Entwurf |
+| Equipment · Datenblatt · Maßstab (Desktop / Handy) · tools.ts › TOOL_WALL.scale, scalePhone | 10 px pro cm / 5 px pro cm | Entwurf |
+| Equipment · Datenblatt · Ansicht beim Halbschnitt · tools.ts › TOOL_WALL.halfView | links ansicht, rechts schnitt | Entwurf |
+| Equipment · Datenblatt · Zeile über den Rezepten · tools.ts › TOOL_WALL.usedIn | gebraucht in | Entwurf |
+| Equipment · Datenblatt · Zusatz am Rezept (Topf bei der Focaccia) · tools.ts › TOOL_WALL.optional | wahlweise | Entwurf |
+| Equipment · Datenblatt · ohne Rezept · tools.ts › TOOL_WALL.noUse | in keinem rezept genannt | Entwurf |
+| Equipment · Datenblatt · ohne eigenen Satz · tools.ts › TOOL_WALL.noWords | notiz folgt | Entwurf |
+| Equipment · Link am Ende der Equipment-Antworten · FaqItem.astro + tools.ts › TOOL_WALL.faqLink | Alle Teile mit Maßen: Equipment ↑ | Entwurf |
+| Equipment · Datenblatt „Gärkorb rund“ · Schriftfeld · ToolWall.astro | teil EQ-01: Gärkorb rund / maße: ø 22 cm × 9,5 cm / maßstab: 10 px pro cm / 5 px pro cm / ansicht: links ansicht, rechts schnitt | Entwurf |
+| Equipment · Datenblatt „Gärkorb rund“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Einen Gärkorb würde ich mir von Anfang an besorgen, weil er für die Gare wirklich wichtig ist. Im Notfall geht am Anfang aber auch eine Schüssel. Was du dabei beachten solltest, steht weiter unten bei der Frage zum zu kleinen Gärkorb. | Entwurf |
+| Equipment · Datenblatt „Gärkorb rund“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 070 / BR-02 Vollkornbrot · schritt 070 / BR-03 Roggenmischbrot · schritt 070 / BR-04 Saatenbrot · schritt 080 090 | Entwurf |
+| Equipment · Datenblatt „Gärkorb oval“ · Schriftfeld · ToolWall.astro | teil EQ-02: Gärkorb oval / maße: 25 cm × 15 cm / stoff, inhalt: 8 cm hoch / maßstab: 10 px pro cm / 5 px pro cm | Entwurf |
+| Equipment · Datenblatt „Gärkorb oval“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | notiz folgt | Entwurf |
+| Equipment · Datenblatt „Gärkorb oval“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | in keinem rezept genannt | Entwurf |
+| Equipment · Datenblatt „Ikea VARDAGEN Topf“ · Schriftfeld · ToolWall.astro | teil EQ-03: Ikea VARDAGEN Topf / maße: ø 22 cm × 11 cm / stoff, inhalt: gusseisen, 3 l / maßstab: 10 px pro cm / 5 px pro cm / ansicht: links ansicht, rechts schnitt | Entwurf |
+| Equipment · Datenblatt „Ikea VARDAGEN Topf“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Als Topf habe ich mir damals einfach einen Gusseisentopf von Ikea geholt. Der kostet unter 50 € und macht seinen Job wirklich gut. Ich habe ehrlich gesagt keinen Unterschied zu einem Topf von Le Creuset gemerkt, außer dass der deutlich cooler aussieht, haha. | Entwurf |
+| Equipment · Datenblatt „Ikea VARDAGEN Topf“ · Text 2 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Für die Focaccia kannst du ihn auch nehmen, wenn du magst, sonst geht ein normales Backblech. | Entwurf |
+| Equipment · Datenblatt „Ikea VARDAGEN Topf“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 090 / BR-02 Vollkornbrot · schritt 090 / BR-03 Roggenmischbrot · schritt 090 / BR-04 Saatenbrot · schritt 110 / BR-06 Focaccia wahlweise | Entwurf |
+| Equipment · Datenblatt „Le Creuset ovaler Bräter“ · Schriftfeld · ToolWall.astro | teil EQ-04: Le Creuset ovaler Bräter / maße: 29 cm / stoff, inhalt: gusseisen, 4,7 l / maßstab: 10 px pro cm / 5 px pro cm / ansicht: links ansicht, rechts schnitt | Entwurf |
+| Equipment · Datenblatt „Le Creuset ovaler Bräter“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Für die Focaccia kannst du ihn auch nehmen, wenn du magst, sonst geht ein normales Backblech. | Entwurf |
+| Equipment · Datenblatt „Le Creuset ovaler Bräter“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 090 / BR-02 Vollkornbrot · schritt 090 / BR-03 Roggenmischbrot · schritt 090 / BR-04 Saatenbrot · schritt 110 / BR-06 Focaccia wahlweise | Entwurf |
+| Equipment · Datenblatt „Städter Brotbackform mit Deckel“ · Schriftfeld · ToolWall.astro | teil EQ-05: Städter Brotbackform mit Deckel / maße: 21,5 cm × 11 cm / stoff, inhalt: edelstahl, 12 cm breit, 2,36 l / maßstab: 10 px pro cm / 5 px pro cm / ansicht: links ansicht, rechts schnitt | Entwurf |
+| Equipment · Datenblatt „Städter Brotbackform mit Deckel“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | notiz folgt | Entwurf |
+| Equipment · Datenblatt „Städter Brotbackform mit Deckel“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-05 Toast · schritt 060 070 090 | Entwurf |
+| Equipment · Datenblatt „Starterglas“ · Schriftfeld · ToolWall.astro | teil EQ-06: Starterglas / maßstab: 10 px pro cm / 5 px pro cm | Entwurf |
+| Equipment · Datenblatt „Starterglas“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Was die Arbeit angenehmer macht, sind 2 bis 3 alte Gläser für den Starter, da tun es auch Joghurtgläser. | Entwurf |
+| Equipment · Datenblatt „Starterglas“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | ST-00 Starter | Entwurf |
+| Equipment · Datenblatt „Klinge“ · Schriftfeld · ToolWall.astro | teil EQ-07: Klinge / maßstab: 10 px pro cm / 5 px pro cm | Entwurf |
+| Equipment · Datenblatt „Klinge“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | notiz folgt | Entwurf |
+| Equipment · Datenblatt „Klinge“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 090 / BR-02 Vollkornbrot · schritt 090 / BR-03 Roggenmischbrot · schritt 090 / BR-04 Saatenbrot · schritt 110 | Entwurf |
+| Equipment · Datenblatt „Knetmaschine“ · Schriftfeld · ToolWall.astro | teil EQ-08: Knetmaschine / maßstab: 10 px pro cm / 5 px pro cm | Entwurf |
+| Equipment · Datenblatt „Knetmaschine“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | Entwurf |
+| Equipment · Datenblatt „Knetmaschine“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-05 Toast · schritt 040 | Entwurf |
 | Was ich gelernt habe · Überschrift · HomeLessons.astro | Was ich gelernt habe | fertig |
+| Was ich gelernt habe · Filter der Markierungen, vorgelesen · HomeLessons.astro | Fragen filtern | Entwurf |
+| Was ich gelernt habe · Zähler je Thema · HomeLessons.astro | ‹n› fragen / 1 frage | Entwurf |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Erste Schritte | fertig |
 | Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[0].question | Ich will anfangen. Was sollte ich wissen? | Entwurf |
 | Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[0].answer | Probier es einfach aus. Es ist wirklich gar nicht so schwer, und du hast schnell Erfolge. Bei mir hat tatsächlich schon das allererste Brot richtig gut geklappt. Die ganzen Feinheiten lernst du im Prozess, und du entwickelst langsam ein Verständnis dafür, worauf es wirklich ankommt. | Entwurf |
@@ -1641,7 +1709,7 @@ Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin,
 
 Seite für Adressen, die es nicht gibt.
 
-6 Texte: 6 fertig, 0 Entwurf, 0 TODO(valentin).
+8 Texte: 6 fertig, 2 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1651,12 +1719,14 @@ Seite für Adressen, die es nicht gibt.
 | Überschrift · site.ts › SITE_NOTES.notFound.title | Diese Seite ist nicht aufgegangen. | fertig (bestätigen) |
 | Text · site.ts › SITE_NOTES.notFound.lead | Passiert mir auch manchmal. Alle Rezepte, die funktionieren, findest du auf der Startseite. | fertig (bestätigen) |
 | Knopf · site.ts › SITE_NOTES.notFound.button | Zu allen Rezepten | fertig (bestätigen) |
+| Zeichnung · Maß links (gestrichelter Umriss) · 404.astro | soll | Entwurf |
+| Zeichnung · Maß rechts (der flache Laib) · 404.astro | ist | Entwurf |
 
 ## Impressum
 
-Seite /impressum/ (noindex). Ohne Mailadresse steht Absatz 2 statt Absatz 1.
+Seite /impressum/ (noindex). Seit N8-08 (Valentin, 2026-12-22) stehen die Angaben in einem Schriftfeld, ein Feld je Angabe. Das Feld „anschrift“ steht nur, wenn es das Anschrift-Bild gibt. Ohne Mailadresse steht im Feld „kontakt“ Absatz 2 statt Absatz 1.
 
-10 Texte: 6 fertig, 3 Entwurf, 1 TODO(valentin).
+12 Texte: 5 fertig, 6 Entwurf, 1 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1664,18 +1734,20 @@ Seite /impressum/ (noindex). Ohne Mailadresse steht Absatz 2 statt Absatz 1.
 | Beschreibung · impressum.astro | Wer hinter pH4 steht. | fertig |
 | Hero · Code · impressum.astro | MStV | fertig |
 | Hero · Titel · impressum.astro | Impressum | fertig |
-| Abschnitt „Anbieter“ · Überschrift · impressum.astro | Anbieter | fertig |
-| Abschnitt „Anbieter“ · Text · impressum.astro | Valentin Stoll | Entwurf |
-| Abschnitt „Kontakt“ · Überschrift · impressum.astro | Kontakt | fertig |
-| Abschnitt „Kontakt“ · Text · Absatz 1 · impressum.astro | Du erreichst mich per E-Mail unter TODO(valentin): E-Mail-Adresse. (nur mit Anschrift-Bild:) Die Anschrift steht oben als Bild; als Text schicke ich sie dir gern per E-Mail. | TODO(valentin) |
-| Abschnitt „Kontakt“ · Text · Absatz 2 · impressum.astro | Eine E-Mail-Adresse für den Kontakt folgt. | Entwurf |
+| Schriftfeld „verantwortlich“ · Feldname · impressum.astro | verantwortlich | Entwurf |
+| Schriftfeld „verantwortlich“ · Inhalt · impressum.astro | Valentin Stoll | Entwurf |
+| Schriftfeld „anschrift“ · Feldname · impressum.astro | anschrift | Entwurf |
+| Schriftfeld „anschrift“ · Inhalt · impressum.astro | (nur mit Anschrift-Bild:) Anschrift als Bild, Alternativtext siehe unten | fertig |
+| Schriftfeld „kontakt“ · Feldname · impressum.astro | kontakt | Entwurf |
+| Schriftfeld „kontakt“ · Inhalt · Absatz 1 · impressum.astro | Du erreichst mich per E-Mail unter TODO(valentin): E-Mail-Adresse. (nur mit Anschrift-Bild:) Die Anschrift steht oben als Bild; als Text schicke ich sie dir gern per E-Mail. | TODO(valentin) |
+| Schriftfeld „kontakt“ · Inhalt · Absatz 2 · impressum.astro | Eine E-Mail-Adresse für den Kontakt folgt. | Entwurf |
 | Anschrift als Bild · Alternativtext · config.ts › IMPRINT_ADDRESS_ALT | Postanschrift von Valentin Stoll, als Bild | Entwurf |
 
 ## Datenschutz
 
 Seite /datenschutz/.
 
-19 Texte: 9 fertig, 9 Entwurf, 1 TODO(valentin).
+22 Texte: 9 fertig, 12 Entwurf, 1 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1692,9 +1764,12 @@ Seite /datenschutz/.
 | Abschnitt „Hosting“ · Text · Absatz 3 · datenschutz.astro | GitHub verarbeitet Daten auch in den USA und stützt sich dafür auf das EU-US Data Privacy Framework und auf Standardvertragsklauseln. Ich selbst speichere nichts. Wie lange GitHub die Daten aufbewahrt, steht in der Datenschutzerklärung von GitHub. | Entwurf |
 | Abschnitt „Cookies, Tracking und Schriften“ · Überschrift · datenschutz.astro | Cookies, Tracking und Schriften | fertig |
 | Abschnitt „Cookies, Tracking und Schriften“ · Text · Absatz 1 · datenschutz.astro | pH4 setzt keine Cookies und nutzt kein Tracking. Die Schriften liegen auf dieser Seite selbst und werden nicht von fremden Servern geladen. | Entwurf |
-| Abschnitt „Cookies, Tracking und Schriften“ · Text · Absatz 2 · datenschutz.astro | Das gilt auch für das Video auf der Mehlseite. Im Speicher deines Browsers (sessionStorage) merkt sich die Seite nur, über welche Rezeptzeile du ein Rezept geöffnet hast, damit der Weg zurück dort ansetzt. Das verlässt deinen Browser nicht und ist weg, sobald du den Tab schließt. | Entwurf |
+| Abschnitt „Cookies, Tracking und Schriften“ · Text · Absatz 2 · datenschutz.astro | Das gilt auch für das Video auf der Mehlseite. Im Speicher deines Browsers (sessionStorage) merkt sich die Seite nur zwei Dinge: über welche Rezeptzeile du ein Rezept geöffnet hast, damit der Weg zurück dort ansetzt, und bei welchem Schritt im Arbeitsplan dein Lesezeichen steht. Das verlässt deinen Browser nicht und ist weg, sobald du den Tab schließt. | Entwurf |
 | Abschnitt „Links“ · Überschrift · datenschutz.astro | Links | fertig |
 | Abschnitt „Links“ · Text · datenschutz.astro | Links zu anderen Seiten, etwa zu GitHub, übertragen erst Daten, wenn du sie anklickst. Dann gilt die Datenschutzerklärung der Seite, auf der du landest. | Entwurf |
 | Abschnitt „Deine Rechte“ · Überschrift · datenschutz.astro | Deine Rechte | fertig |
 | Abschnitt „Deine Rechte“ · Text · Absatz 1 · datenschutz.astro | Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). | Entwurf |
 | Abschnitt „Deine Rechte“ · Text · Absatz 2 · datenschutz.astro | Stand: Dezember 2026 | Entwurf |
+| Dreimal null · 1 · datenschutz.astro › ZERO_FACTS | 0 / cookies | Entwurf |
+| Dreimal null · 2 · datenschutz.astro › ZERO_FACTS | 0 / tracking | Entwurf |
+| Dreimal null · 3 · datenschutz.astro › ZERO_FACTS | 0 / schriften von fremden servern | Entwurf |

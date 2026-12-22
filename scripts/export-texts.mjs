@@ -109,6 +109,56 @@ row('Fußzeile · Bereich, vorgelesen · Footer.astro', 'Rechtliches und Quellco
 row('Fußzeile · Link 1 · Footer.astro', 'impressum', F);
 row('Fußzeile · Link 2 · Footer.astro', 'datenschutz', F);
 row('Fußzeile · Link 3 · Footer.astro', 'github', F);
+// Z-05 (Valentin, 2026-12-22): the footer as the sheet's title block.
+row(
+  'Fußzeile · Schriftfeld · Feldnamen (Blätter wie Starter, Mehl, Rezepte) · Footer.astro',
+  'blatt / titel / stand',
+  E,
+);
+row(
+  'Fußzeile · Schriftfeld · Inhalt auf einem Blatt · Footer.astro (aus lib/sheets.ts)',
+  '‹Code› / ‹Titel› / ‹Stand wie am Anhänger›',
+  F,
+);
+row(
+  'Fußzeile · Schriftfeld · Startseite · Footer.astro',
+  'blatt: Start / blätter: ‹Anzahl› / stand: ‹Monat des Builds›',
+  E,
+);
+row(
+  'Fußzeile · Schriftfeld · andere Seiten (Impressum, Datenschutz, 404) · Footer.astro',
+  'blatt: – / titel: ‹Seitenname› / stand: ‹Monat des Builds›',
+  E,
+);
+row('Fußzeile · Liste aller Blätter · Überschrift · Footer.astro', 'alle blätter', E);
+row('Fußzeile · Liste aller Blätter, vorgelesen · Footer.astro', 'Alle Blätter', E);
+row(
+  'Fußzeile · Liste aller Blätter · Einträge · Footer.astro (aus lib/sheets.ts)',
+  '‹Code› ‹Titel› je Blatt (Starter, Mehl, alle Rezepte)',
+  F,
+);
+// N9-12: the ASCII title block in the page source and once in the console.
+{
+  const titleBlock = readFileSync('src/lib/sourceTitleBlock.ts', 'utf8');
+  const labels = [
+    ...titleBlock.slice(titleBlock.indexOf('const rows')).matchAll(/\['([a-zäöü]+)', /g),
+  ].map((m) => m[1]);
+  row(
+    'Quelltext und Konsole · Schriftfeld · Feldnamen · sourceTitleBlock.ts',
+    labels.join(' / '),
+    E,
+  );
+  row(
+    'Quelltext und Konsole · Schriftfeld · Zeile werkzeug · sourceTitleBlock.ts',
+    /\['werkzeug', '([^']+)'\]/.exec(titleBlock)?.[1] ?? '',
+    E,
+  );
+  row(
+    'Quelltext und Konsole · Schriftfeld · code ohne Git · sourceTitleBlock.ts',
+    /commitHash\(\) \|\| '([^']+)'/.exec(titleBlock)?.[1] ?? '',
+    E,
+  );
+}
 row('Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro', 'foto folgt', F);
 row('Mehle · Mühlen-Video, Platzhalter ohne Datei · OriginVideo.astro', 'video folgt', F);
 row(
@@ -229,6 +279,69 @@ row(
   'phase / ag / arbeitsgang / dauer',
   F,
 );
+// Night build-in (Valentin, 2026-12-22): pictures in the head and the work plan.
+row(
+  'Rezeptseite · Maßblatt statt Laib-Foto (Laibe ohne Foto) · Ansichten · LoafSheet.astro',
+  'von vorn, von oben, / von der seite',
+  E,
+);
+row(
+  'Rezeptseite · Maßblatt · vorgelesen · LoafSheet.astro',
+  'Maßblatt: ‹Brot› von vorn, von oben und von der Seite gezeichnet, ‹etwa› ‹L› cm lang, ‹B› cm breit und ‹H› cm hoch',
+  E,
+);
+row('Rezeptseite · Maßblatt · Hinweis · LoafSheet.astro', 'foto folgt', F);
+{
+  const recipePage = readFileSync('src/pages/rezepte/[slug].astro', 'utf8');
+  const workPlanSource = readFileSync('src/components/WorkPlan.astro', 'utf8');
+  row(
+    'Rezeptseite · Krume ohne Foto · gezeichneter Film, vorgelesen · rezepte/[slug].astro',
+    /draft text alternative of the crumb film\.\s*label:\s*'([^']+)'/.exec(recipePage)?.[1] ?? '',
+    E,
+  );
+  row(
+    'Rezeptseite · Arbeitsplan · Backschritt bei Laiben · Einschneide-Film, vorgelesen · WorkPlan.astro',
+    /SCORING_FILM_LABEL =\s*'([^']+)'/.exec(workPlanSource)?.[1] ?? '',
+    E,
+  );
+}
+row(
+  'Rezeptseite · Arbeitsplan · Lesezeichen je Schritt, vorgelesen · workPlanBookmark.ts',
+  'lesezeichen: schritt ‹AG› / lesezeichen: schritt ‹AG›, erledigt',
+  E,
+);
+row(
+  'Rezeptseite · Arbeitsplan · Hinweis auf den Backmodus (nur Handy mit Touch) · WorkPlan.astro',
+  'quer halten: backmodus',
+  E,
+);
+row('Rezeptseite · Backmodus (Handy quer) · vorgelesen · BakeMode.astro', 'Backmodus: ‹Rezept›', E);
+row(
+  'Rezeptseite · Backmodus · Schritte, vorgelesen · BakeMode.astro',
+  'Arbeitsschritte, einer je Bild',
+  E,
+);
+row(
+  'Rezeptseite · Backmodus · Schritt, vorgelesen · bakeMode.ts',
+  'Schritt ‹n› von ‹m›, ‹Phase› / schritt ‹n› von ‹m›',
+  E,
+);
+row('Rezeptseite · Backmodus · Mengen im Schritt · bakeMode.ts', 'kommt jetzt rein', E);
+row('Rezeptseite · Backmodus · Dauer im Schritt · bakeMode.ts', 'dauer ‹Dauer›', E);
+row('Rezeptseite · Backmodus · Leiste, vorgelesen · BakeMode.astro', 'Schritt wechseln', E);
+row(
+  'Rezeptseite · Backmodus · Knopf zurück (vorgelesen) · BakeMode.astro',
+  '← / Schritt zurück',
+  E,
+);
+row('Rezeptseite · Backmodus · Knopf vor · BakeMode.astro', 'weiter →', E);
+row(
+  'Rezeptseite · Backmodus · Bildschirm-Schalter (nur wo der Browser es kann) · bakeMode.ts',
+  'bildschirm an lassen / bildschirm bleibt an',
+  E,
+);
+row('Rezeptseite · Backmodus · Schließen · BakeMode.astro', 'zur seite', E);
+row('Rezeptseite · Backmodus · Marke · DraftTag.astro', 'entwurf', F);
 row(
   'Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,5× · site.ts › BAKE_TIME_HINTS',
   'TODO(valentin): backzeit grob 10–15 min kürzer · schätzung',
@@ -391,6 +504,11 @@ row(
   F,
 );
 row('Einleitung · Maßlinie unter dem Laib · HomeIntro.astro', 'ca. 25 × 20 cm', F);
+row(
+  'Einleitung · Maßlinie unter dem Laib, vorgelesen · HomeIntro.astro',
+  'Laib etwa 25 cm lang und 20 cm breit',
+  E,
+);
 row('Starter · Bereich, vorgelesen · index.astro', 'Starter', F);
 row('Starter · Code · st-00-starter.md › code', 'ST-00', F);
 row('Starter · Überschrift · index.astro', 'Erst der Starter', F);
@@ -434,7 +552,106 @@ for (const { file, data } of recipes) {
   );
   if (!data.published) row(`Rezepte · Zeile ${data.code} · Marke · DraftTag.astro`, 'entwurf', F);
 }
+// N8-01b + N8-02 (Valentin, 2026-12-22): the tool wall "Equipment" between
+// recipes and questions. Labels from src/content/tools.ts (drafts); the
+// sheets (Valentin's words, the pot rule, where a piece is used) from dist/.
+const toolsSource = readFileSync('src/content/tools.ts', 'utf8');
+const toolWallBlock = toolsSource.slice(toolsSource.indexOf('export const TOOL_WALL'));
+// Top-level keys are indented by two spaces, the field names by four.
+const toolWord = (key, indent = 2) =>
+  new RegExp(`^ {${indent}}${key}: '([^']+)'`, 'm').exec(toolWallBlock)?.[1] ?? '';
+row(
+  'Equipment · Überschrift (auch Link in den Fragen) · tools.ts › TOOL_WALL.heading',
+  toolWord('heading'),
+  E,
+);
+row(
+  'Equipment · Zeile neben der Überschrift · tools.ts › TOOL_WALL.kicker',
+  toolWord('kicker').replace('{count}', '‹Anzahl›'),
+  E,
+);
+row(
+  'Equipment · Auswahl der Teile, vorgelesen · tools.ts › TOOL_WALL.choose',
+  toolWord('choose'),
+  E,
+);
+row('Equipment · Datenblatt, vorgelesen · ToolWall.astro', 'Datenblatt ‹Teil›', E);
+row(
+  'Equipment · Datenblatt · Feldnamen · tools.ts › TOOL_WALL.fields',
+  ['piece', 'measures', 'detail', 'scale', 'view'].map((key) => toolWord(key, 4)).join(' / '),
+  E,
+);
+row(
+  'Equipment · Datenblatt · Maßstab (Desktop / Handy) · tools.ts › TOOL_WALL.scale, scalePhone',
+  `${toolWord('scale')} / ${toolWord('scalePhone')}`,
+  E,
+);
+row(
+  'Equipment · Datenblatt · Ansicht beim Halbschnitt · tools.ts › TOOL_WALL.halfView',
+  toolWord('halfView'),
+  E,
+);
+row(
+  'Equipment · Datenblatt · Zeile über den Rezepten · tools.ts › TOOL_WALL.usedIn',
+  toolWord('usedIn'),
+  E,
+);
+row(
+  'Equipment · Datenblatt · Zusatz am Rezept (Topf bei der Focaccia) · tools.ts › TOOL_WALL.optional',
+  toolWord('optional'),
+  E,
+);
+row('Equipment · Datenblatt · ohne Rezept · tools.ts › TOOL_WALL.noUse', toolWord('noUse'), E);
+row(
+  'Equipment · Datenblatt · ohne eigenen Satz · tools.ts › TOOL_WALL.noWords',
+  toolWord('noWords'),
+  E,
+);
+row(
+  'Equipment · Link am Ende der Equipment-Antworten · FaqItem.astro + tools.ts › TOOL_WALL.faqLink',
+  `${toolWord('faqLink')}: ${toolWord('heading')} ↑`,
+  E,
+);
+{
+  const homeHtml = readFileSync('dist/index.html', 'utf8').replace(/<svg[\s\S]*?<\/svg>/g, '');
+  for (const sheet of homeHtml.matchAll(
+    /<section class="tool-wall__sheet"[^>]*aria-label="Datenblatt ([^"]+)"[\s\S]*?<\/section>/g,
+  )) {
+    const name = decode(sheet[1]);
+    const at = `Equipment · Datenblatt „${name}“`;
+    const fields = [...sheet[0].matchAll(/<dt[^>]*>([\s\S]*?)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/g)]
+      .map((m) => `${strip(m[1])}: ${strip(m[2].replace(/<\/span>\s*<span/g, '</span> / <span'))}`)
+      .join(' / ');
+    row(`${at} · Schriftfeld · ToolWall.astro`, fields, E);
+    const text = sheet[0].slice(sheet[0].indexOf('tool-wall__text'));
+    const paragraphs = [...text.matchAll(/<p(?: [^>]*)?>([\s\S]*?)<\/p>/g)]
+      .map((m) => strip(m[1]).replace(/\s*entwurf$/, ''))
+      .filter((line) => line && line !== toolWord('usedIn') && line !== toolWord('noUse'));
+    paragraphs.forEach((line, n) =>
+      row(
+        `${at} · Text ${n + 1} · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES`,
+        line,
+        E,
+      ),
+    );
+    const uses = [...text.matchAll(/<a class="tool-wall__use"[^>]*>([\s\S]*?)<\/a>/g)].map((m) =>
+      strip(m[1].replace(/<\/span>/g, '</span> ')).replace(/\s+Schritt\s+/, ' · schritt '),
+    );
+    row(
+      `${at} · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts`,
+      uses.length > 0 ? uses.join(' / ') : toolWord('noUse'),
+      E,
+    );
+  }
+}
 row('Was ich gelernt habe · Überschrift · HomeLessons.astro', 'Was ich gelernt habe', F);
+// N4-06 (Valentin, 2026-12-22): the register's first view.
+row(
+  'Was ich gelernt habe · Filter der Markierungen, vorgelesen · HomeLessons.astro',
+  'Fragen filtern',
+  E,
+);
+row('Was ich gelernt habe · Zähler je Thema · HomeLessons.astro', '‹n› fragen / 1 frage', E);
 // Topics in the order of src/lib/faqTopics.ts (read as text, no TS import).
 const TOPICS = [...readFileSync('src/lib/faqTopics.ts', 'utf8').matchAll(/^\s+'([^']+)',$/gm)].map(
   (match) => match[1],
@@ -1172,6 +1389,9 @@ row(
   FB,
 );
 row('Knopf · site.ts › SITE_NOTES.notFound.button', 'Zu allen Rezepten', FB);
+// N4-09 (Valentin, 2026-12-22): "soll und ist", the loaf under the outline it should have had.
+row('Zeichnung · Maß links (gestrichelter Umriss) · 404.astro', 'soll', E);
+row('Zeichnung · Maß rechts (der flache Laib) · 404.astro', 'ist', E);
 
 // ---------- Legal ----------
 const legal = (file) => {
@@ -1206,8 +1426,57 @@ const legal = (file) => {
     });
   }
 };
-group('Impressum', 'Seite /impressum/ (noindex). Ohne Mailadresse steht Absatz 2 statt Absatz 1.');
-legal('impressum.astro');
+group(
+  'Impressum',
+  'Seite /impressum/ (noindex). Seit N8-08 (Valentin, 2026-12-22) stehen die Angaben in einem Schriftfeld, ein Feld je Angabe. Das Feld „anschrift“ steht nur, wenn es das Anschrift-Bild gibt. Ohne Mailadresse steht im Feld „kontakt“ Absatz 2 statt Absatz 1.',
+);
+{
+  const file = 'impressum.astro';
+  const src = readFileSync(`src/pages/${file}`, 'utf8');
+  const head = /title="([^"]+)"\s+description="([^"]+)"/.exec(src);
+  row(`Browser-Tab · ${file}`, `${head[1]} · pH4`, F);
+  row(`Beschreibung · ${file}`, head[2], F);
+  const hero = /code="([^"]+)"\s+title="([^"]+)"/.exec(src);
+  row(`Hero · Code · ${file}`, hero[1], F);
+  row(`Hero · Titel · ${file}`, hero[2], F);
+  const fields = [
+    ...src.matchAll(
+      /<div class="imprint-block__field">\s*<dt>([^<]+)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>\s*<\/div>/g,
+    ),
+  ];
+  for (const [, label, body] of fields) {
+    const name = label.trim();
+    row(`Schriftfeld „${name}“ · Feldname · ${file}`, name, E);
+    if (/<img/.test(body)) {
+      row(
+        `Schriftfeld „${name}“ · Inhalt · ${file}`,
+        '(nur mit Anschrift-Bild:) Anschrift als Bild, Alternativtext siehe unten',
+        F,
+      );
+      continue;
+    }
+    // The contact field: with CONTACT_EMAIL (src/config.ts) paragraph 1, without it paragraph 2.
+    const split =
+      /\{CONTACT_EMAIL \?\s*\(\s*<>([\s\S]*?)<\/>\s*\)\s*:\s*\(\s*<>([\s\S]*?)<\/>\s*\)\s*\}/.exec(
+        body,
+      );
+    const paragraphs = split ? [split[1], split[2]] : [body];
+    paragraphs.forEach((raw, index) => {
+      const text = strip(
+        raw
+          .replace(/<DraftTag \/>/g, '')
+          .replace(/\{' '\}/g, ' ')
+          .replace(
+            /\{\s*addressImage && \(\s*<>([\s\S]*?)<\/>\s*\)\s*\}/g,
+            '(nur mit Anschrift-Bild:) $1',
+          )
+          .replace(/\{CONTACT_EMAIL\}/g, 'TODO(valentin): E-Mail-Adresse'),
+      );
+      const where = paragraphs.length > 1 ? ` · Absatz ${index + 1}` : '';
+      row(`Schriftfeld „${name}“ · Inhalt${where} · ${file}`, text, auto(text));
+    });
+  }
+}
 row(
   'Anschrift als Bild · Alternativtext · config.ts › IMPRINT_ADDRESS_ALT',
   /IMPRINT_ADDRESS_ALT = '([^']+)'/.exec(readFileSync('src/config.ts', 'utf8'))[1],
@@ -1215,6 +1484,13 @@ row(
 );
 group('Datenschutz', 'Seite /datenschutz/.');
 legal('datenschutz.astro');
+// N4-08 (Valentin, 2026-12-22, checked true): three stencil zeros before the first section.
+for (const [index, fact] of [
+  ...(
+    /ZERO_FACTS = \[([^\]]+)\]/.exec(readFileSync('src/pages/datenschutz.astro', 'utf8'))?.[1] ?? ''
+  ).matchAll(/'([^']+)'/g),
+].entries())
+  row(`Dreimal null · ${index + 1} · datenschutz.astro › ZERO_FACTS`, `0 / ${fact[1]}`, E);
 
 // ---------- Output ----------
 // Only when run directly (`npm run texte`); scripts/texte-durchsicht.mjs imports `groups`.
