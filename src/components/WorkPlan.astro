@@ -52,6 +52,15 @@
  * es ist nur noch eine schöne Zusatzgrafik."): on a scored loaf
  * (`scoringFilm`) the bake step whose text scores the dough gets the small
  * stipple film of the blade under its words, in addition to its carousel.
+ *
+ * N5-03c (Valentin, 2026-12-22: "übernehmen"): a bookmark. The AG number is a
+ * button, a blue bar stands beside the step at hand and every step it has
+ * passed carries a pencil tick (src/lib/workPlanBookmark.ts; the buttons,
+ * ticks and bars are made by the script, so without it nothing is there).
+ *
+ * Above the plan, on phones held upright only, a quiet hint at the bake mode
+ * that opens when the phone is turned (BakeMode.astro); the script shows it
+ * where the bake mode can open.
  */
 import type { RecipePlan, RecipeStep } from '../lib/recipes';
 import { SITE_NOTES } from '../content/site';
@@ -131,6 +140,10 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
 ---
 
 <div class="work-plan">
+  {/* TODO(valentin): draft wording of the quiet hint at the bake mode. */}
+  <p class="work-plan__bake-hint" data-bake-hint hidden>
+    quer halten: backmodus
+  </p>
   {plans.map((plan) => (
     <table class="work-plan__table" data-plan={plan.id} hidden={plan.id !== activePlan}>
       <caption class="visually-hidden">Arbeitsplan „{plan.label}“</caption>
@@ -279,6 +292,67 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
 <style>
   .work-plan [hidden] {
     display: none !important;
+  }
+
+  /* N5-03c: the bars are placed against the plan. */
+  .work-plan {
+    position: relative;
+  }
+
+  .work-plan__number {
+    position: relative;
+  }
+
+  /* The AG number is the button: the whole number cell (on a phone a little
+   * into the margin, so it is 50px wide), the number stays where it is. */
+  .work-plan :global(.work-plan__mark) {
+    position: absolute;
+    inset: 0 0 0 -8px;
+    cursor: pointer;
+  }
+
+  /* The tick: pencil, drawn by hand. It sets down under the number and pulls
+   * up to its right, so the number stays readable. */
+  .work-plan :global(.work-plan__tick) {
+    position: absolute;
+    top: 8px;
+    left: 17px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--pencil);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    /* The round cap of an undrawn stroke would leave a dot. */
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .work-plan :global([data-done] > .work-plan__mark .work-plan__tick) {
+    stroke-dashoffset: 0;
+    visibility: visible;
+  }
+
+  /* The bookmark: one accent bar beside the step at hand (blue marks a selection). */
+  .work-plan :global(.work-plan__bookmark) {
+    position: absolute;
+    width: 4px;
+    background: var(--accent);
+    pointer-events: none;
+  }
+
+  .work-plan__bake-hint {
+    display: none;
+  }
+
+  @media print {
+    .work-plan :global(.work-plan__bookmark),
+    .work-plan :global(.work-plan__tick),
+    .work-plan__bake-hint {
+      display: none !important;
+    }
   }
 
   .work-plan__table {
@@ -559,5 +633,22 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
       margin-top: 22px;
       font-size: calc(14px * var(--hand-scale));
     }
+
+    /* Quiet: small mono, flush right above the plan. */
+    .work-plan__bake-hint {
+      display: block;
+      margin: 4px 0 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.6;
+      text-align: right;
+    }
   }
 </style>
+
+<script>
+  import { onEachPageLoad } from '../lib/pageInit';
+  import { initWorkPlanBookmarks } from '../lib/workPlanBookmark';
+
+  onEachPageLoad('.work-plan', initWorkPlanBookmarks);
+</script>
