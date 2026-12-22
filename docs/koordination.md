@@ -22,6 +22,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | Agent | Task | Files |
 |---|---|---|
 | V Prüfung Nachtseiten (Opus) | verify every night page works (read-only, report) | none (report only) |
+| G Livegang-Generalprobe (Opus) | build as the workflow does, Lighthouse, runbook | docs/livegang-probe.md |
 | N10 Gesamtbild (Fable) | night round: one coherent picture, 3-band plan, question sheet | src/aesthetik/nacht/gesamtbild/, tests/nacht-gesamtbild.spec.ts, docs/aesthetik/nacht/gesamtbild.md |
 
 ## Anfragen
