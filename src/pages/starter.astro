@@ -323,24 +323,6 @@ const cardFields = [
     padding-left: 12px;
   }
 
-  /* The photo of the jar from above (Valentin, 2026-12-22: "Starter-Bild
-   * richtig zentrieren (Detail-Shot)."). The file is centred on the rim of
-   * the glass; the camera stood a little beside its axis, so the starter
-   * lies 17px left of and 17px below the centre (of 1400px) and the jar
-   * reads as off centre. Shown 1.2 % larger from its lower left corner, the
-   * middle of the frame lies halfway between the two centres; 17px of steel
-   * at the top and at the right fall outside the frame. The file itself
-   * stays untouched. */
-  .starter-aside :global(.starter-aside__photo picture) {
-    display: block;
-    overflow: hidden;
-  }
-
-  .starter-aside :global(.starter-aside__photo .detail-photo__img) {
-    transform: scale(calc(1400 / 1383));
-    transform-origin: 0 100%;
-  }
-
   /* The culture under the photo: a little apart, it is a drawing of its own,
    * centred under the photo in the same column (Valentin, 2026-12-22: "Das
    * Mikrobiom-Bild nur noch zentrieren, unter dem anderen Bild."). */
