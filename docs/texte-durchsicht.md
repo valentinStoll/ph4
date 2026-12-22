@@ -2,9 +2,8 @@
 
 <!-- For agents adding wording proposals: write them as "- **Vorschlag 1:** …" and "- **Vorschlag 2:** …" lines right after the vorschlag marker of a block, only where needed. Do not change ids or the other lines; refresh with node scripts/texte-durchsicht.mjs after npm run build (it keeps proposals and "Deine Fassung" and syncs the .tsv). -->
 
-Stand: 2026-12-22, Build von `f80d595`. Alle Texte, die man auf pH4 liest oder hört, nach Seiten in Lesereihenfolge. Geändert wird nichts an der Seite; dieses Dokument ist nur zum Durchsehen und Eintragen.
+Stand: 2026-12-22, Build von `ce824a3`. Alle Texte, die man auf pH4 liest oder hört, nach Seiten in Lesereihenfolge. Geändert wird nichts an der Seite; dieses Dokument ist nur zum Durchsehen und Eintragen.
 
-<!-- tx2-summary:start -->
 ## Wo ich Vorschläge gemacht habe
 
 Vorschläge stehen bei **130 von 1629 Texten**. Viele Sätze stehen wortgleich in mehreren Rezepten, es sind deshalb nur 93 verschiedene Formulierungen. Alle anderen Texte haben keinen Vorschlag, weil ich dort keinen Bedarf sehe.
@@ -43,9 +42,7 @@ Die 10 wichtigsten:
 7. [`BR-05.plans.nacht.steps.09.text`](#t-br-05-plans-nacht-steps-09-text): Toast über Nacht: 1–2 h am Morgen sind wahrscheinlich knapp (Fund 16). Der Vorschlag stellt die Höhe als Ziel nach vorn und lässt deine Zeit stehen.
 8. [`BR-07.plans.tag.steps.05.text`](#t-br-07-plans-tag-steps-05-text): Ciabatta: +70 % in etwa 4 h passen nicht zu den anderen Rezepten (Fund 21). Vorschlag „Stockgare warm“ mit deiner Temperatur.
 9. [`START.faq.entries.06.answer`](#t-start-faq-entries-06-answer): Fragen: Es fehlt, wann ein Starter wirklich weg muss (Fund 25). Dazu die Kerntemperatur als Zahl (Fund 29): [`START.faq.entries.19.answer`](#t-start-faq-entries-19-answer)
-10. [`BR-06.loaf.sizeplaceholder`](#t-br-06-loaf-sizeplaceholder): Sichtbare TODOs: „maße folgen“ statt „TODO(valentin): maße“ bei Focaccia und Ciabatta, dazu ein Tipp für die drei PDFs ohne Tipp: [`BR-07.loaf.sizeplaceholder`](#t-br-07-loaf-sizeplaceholder), [`PDF.br-05-sauerteig-toast-an.tipp`](#t-pdf-br-05-sauerteig-toast-an-tipp), [`PDF.br-06-focaccia-an-einem.tipp`](#t-pdf-br-06-focaccia-an-einem-tipp), [`PDF.br-07-ciabatta-an-einem.tipp`](#t-pdf-br-07-ciabatta-an-einem-tipp)
-
-<!-- tx2-summary:end -->
+10. [`BR-06.loaf.sizeplaceholder`](#t-br-06-loaf-sizeplaceholder): Maße von Focaccia und Ciabatta: Seit TF steht auf der Seite keine Maßzeile mehr, solange die Maße fehlen; das TODO steht nur noch in der Rezeptdatei. Deine Maße fehlen weiter. Ebenso fehlt der Tipp in drei PDFs (sie erscheinen bis dahin ohne Tipp): [`BR-07.loaf.sizeplaceholder`](#t-br-07-loaf-sizeplaceholder), [`PDF.br-05-sauerteig-toast-an.tipp`](#t-pdf-br-05-sauerteig-toast-an-tipp), [`PDF.br-06-focaccia-an-einem.tipp`](#t-pdf-br-06-focaccia-an-einem-tipp), [`PDF.br-07-ciabatta-an-einem.tipp`](#t-pdf-br-07-ciabatta-an-einem-tipp)
 
 ## So gehst du vor
 
@@ -66,8 +63,8 @@ Die 10 wichtigsten:
 - Valentins Text: 168
 - Entwurf: **1152** (davon 13 Platzhalter mit TODO)
 - technisches Label: 309
-- Texte mit Hinweisen: **193** (davon 128 mit einem Fund der Bäcker-Prüfung)
-- heute sichtbare Entwürfe: **27**
+- Texte mit Hinweisen: **196** (davon 132 mit einem Fund der Bäcker-Prüfung oder der Gesamt-Durchsicht)
+- heute sichtbare Entwürfe: **22**
 
 Fund 23 der Bäcker-Prüfung (heißes Wasser aufs Blech) betrifft BR-08 Baguette. Das Rezept ist nicht veröffentlicht und steht deshalb nicht in diesem Dokument.
 
@@ -97,11 +94,6 @@ Texte, die heute mit der Marke „entwurf“ oder mit einem sichtbaren TODO auf 
 - [`MH-00.extra.fein-gesiebt`](#t-mh-00-extra-fein-gesiebt) · Mehl · fein gesiebt
 - [`MH-00.extra.grob-gesiebt`](#t-mh-00-extra-grob-gesiebt) · Mehl · grob gesiebt
 - [`MH-00.extra.ungesiebt`](#t-mh-00-extra-ungesiebt) · Mehl · ungesiebt
-- [`BR-06.loaf.sizeplaceholder`](#t-br-06-loaf-sizeplaceholder) · BR-06 Focaccia · TODO(valentin): maße
-- [`BR-06.hero.masslinie-vorgelesen`](#t-br-06-hero-masslinie-vorgelesen) · BR-06 Focaccia · Focaccia, TODO(valentin): maße
-- [`BR-07.loaf.sizeplaceholder`](#t-br-07-loaf-sizeplaceholder) · BR-07 Ciabatta · TODO(valentin): maße
-- [`BR-07.hero.masslinie-vorgelesen`](#t-br-07-hero-masslinie-vorgelesen) · BR-07 Ciabatta · Ciabatta, TODO(valentin): maße
-- [`DS.abschnitt-verantwortlich.text`](#t-ds-abschnitt-verantwortlich-text) · Datenschutz · Verantwortlich für diese Seite ist Valentin Stoll. Du erreichst mich per E-Mail unter TO …
 
 ## Überall (auf jeder Seite oder jeder Rezeptseite)
 
@@ -269,7 +261,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### Rezept-Foto
 
-**`ALL.rezept-foto.hinweis-bei-mehl-varianten-ohne`** · technisches Label · Rezept-Foto · Hinweis bei Mehl-Varianten ohne eigenes Foto · `src/pages/rezepte/[slug].astro:69` <a id="t-all-rezept-foto-hinweis-bei-mehl-varianten-ohne"></a>
+**`ALL.rezept-foto.hinweis-bei-mehl-varianten-ohne`** · technisches Label · Rezept-Foto · Hinweis bei Mehl-Varianten ohne eigenes Foto · `src/pages/rezepte/[slug].astro:68` <a id="t-all-rezept-foto-hinweis-bei-mehl-varianten-ohne"></a>
 
 - **Aktuell:** foto folgt
 <!-- vorschlag -->
@@ -1112,14 +1104,14 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Sauerteig-Rezepte
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): TODO(valentin): confirm wording Link preview card (og/default.png) for the home page and pages without own image. \*/ Round 12 ("·" list, 8): one meta part per line.
+- **Hinweise:** Notiz im Code (englisch): TODO(valentin): confirm wording Link preview card (og/default.jpg) for the home page and pages without own image. \*/ Round 12 ("·" list, 8): one meta part per line.
 - **Deine Fassung:**
 
 **`START.site.site_notes.ogdefault.meta`** · Entwurf: Aus dem freigegebenen Mockup übernommen, im Code aber noch „bitte bestätigen“. · Link-Vorschau-Bild · Zeile · `src/content/site.ts:17` <a id="t-start-site-site-notes-ogdefault-meta"></a>
 
 - **Aktuell:** stückliste / arbeitsplan / zeitplan (je eine Zeile)
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): TODO(valentin): confirm wording Link preview card (og/default.png) for the home page and pages without own image. \*/ Round 12 ("·" list, 8): one meta part per line.
+- **Hinweise:** Notiz im Code (englisch): TODO(valentin): confirm wording Link preview card (og/default.jpg) for the home page and pages without own image. \*/ Round 12 ("·" list, 8): one meta part per line.
 - **Deine Fassung:**
 
 **`START.link-vorschau-bild.wortmarke`** · technisches Label · Link-Vorschau-Bild · Wortmarke · `src/pages/og/[slug].astro:93` <a id="t-start-link-vorschau-bild-wortmarke"></a>
@@ -2625,7 +2617,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** angesetzt
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): TODO(valentin): drafts, the field names on the plate.
+- **Hinweise:** Durchsicht (docs/durchsicht.md, Gesamt-Durchsicht GD), Texte 2 (missverständlich): „angesetzt“ mit dem heutigen Datum liest sich, als sei der Starter heute angesetzt worden. Das Datum war dein Wunsch, das Wort ist noch ein Entwurf. · Notiz im Code (englisch): TODO(valentin): drafts, the field names on the plate.
 - **Deine Fassung:**
 
 **`ST-00.extra.lager`** · Entwurf: Im Code als Entwurf oder offen markiert. · sichtbar · bei „Typenschild ST-00“ · `src/components/starter/TypePlate.astro:82` <a id="t-st-00-extra-lager"></a>
@@ -3233,7 +3225,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** und was geht mit dem mehl, das bei dir im schrank steht?
 <!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): drafts, in the hand (the transitions: intro → 01 → 02 → 03).
+- **Hinweise:** Durchsicht (docs/durchsicht.md, Gesamt-Durchsicht GD), Texte 3 (Darstellung): In der Handschrift sitzt das „?“ zu hoch und zu weit links und ragt in die Zeile darüber. Das liegt an der Schriftdatei, nicht am Text. · Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): drafts, in the hand (the transitions: intro → 01 → 02 → 03).
 - **Deine Fassung:**
 
 ### Kapitel 03
@@ -3511,7 +3503,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`BR-01.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:146` <a id="t-br-01-hero-masslinie-vorgelesen"></a>
+**`BR-01.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:144` <a id="t-br-01-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Laib etwa 25 cm lang, 20 cm breit und etwa 10 cm hoch
 <!-- vorschlag -->
@@ -4578,7 +4570,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`BR-02.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:146` <a id="t-br-02-hero-masslinie-vorgelesen"></a>
+**`BR-02.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:144` <a id="t-br-02-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Laib etwa 25 cm lang, 20 cm breit und etwa 10 cm hoch
 <!-- vorschlag -->
@@ -5760,7 +5752,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`BR-03.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:146` <a id="t-br-03-hero-masslinie-vorgelesen"></a>
+**`BR-03.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:144` <a id="t-br-03-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Laib etwa 25 cm lang, 20 cm breit und etwa 10 cm hoch
 <!-- vorschlag -->
@@ -6791,7 +6783,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`BR-04.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:146` <a id="t-br-04-hero-masslinie-vorgelesen"></a>
+**`BR-04.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:144` <a id="t-br-04-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Laib etwa 25 cm lang, 20 cm breit und etwa 10 cm hoch
 <!-- vorschlag -->
@@ -7832,11 +7824,11 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`BR-05.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:129` <a id="t-br-05-hero-masslinie-vorgelesen"></a>
+**`BR-05.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:130` <a id="t-br-05-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Form 21,5 cm lang, 12 cm breit und 11 cm hoch
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): Placeholder sizes are never shown as numbers (B-110). Valentin's measures (2026-12-19): "ca. 25 × 20 cm, höhe ca. 10 cm" for a loaf, the tin of the
+- **Hinweise:** Notiz im Code (englisch): Placeholder sizes are never shown (B-110; go-live: no TODO text visible to readers): without measures the hero has no dimension line. The TODO(valentin) stays in the recipe file (\`sizePlaceholder: true\`). Valentin's measures (2026-12-19): "ca. 25 × 20 cm, höhe ca. 10 cm" for a loaf, the tin of the
 - **Deine Fassung:**
 
 ### Umschalter mehl
@@ -8275,7 +8267,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Aktuell:** autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein.
 <!-- vorschlag -->
 - **Vorschlag 1:** (Notiz hier streichen: in diesem Schritt ist der Starter schon drin)
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 5 (missverständlich): Die Autolyse-Notiz steht an Schritten, in denen der Starter schon drin ist. Vorschlag: bei BR-05 und BR-06 streichen.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 5 (missverständlich): Die Autolyse-Notiz steht an Schritten, in denen der Starter schon drin ist. Vorschlag: bei BR-05 und BR-06 streichen. · Durchsicht (docs/durchsicht.md, Gesamt-Durchsicht GD), Texte 1 (passt nicht): Die Notiz steht unter einem Schritt, in dem der Starter schon mit eingemischt wird. Sie passt zu den Broten mit Autolyse, beim Toast nicht.
 - **Deine Fassung:**
 
 **`BR-05.plans.tag.steps.04.text`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 040 · Arbeitsgang · `src/content/recipes/br-05-sauerteig-toast.md:83` <a id="t-br-05-plans-tag-steps-04-text"></a>
@@ -8467,7 +8459,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Aktuell:** autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein.
 <!-- vorschlag -->
 - **Vorschlag 1:** (Notiz hier streichen: in diesem Schritt ist der Starter schon drin)
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 5 (missverständlich): Die Autolyse-Notiz steht an Schritten, in denen der Starter schon drin ist. Vorschlag: bei BR-05 und BR-06 streichen.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 5 (missverständlich): Die Autolyse-Notiz steht an Schritten, in denen der Starter schon drin ist. Vorschlag: bei BR-05 und BR-06 streichen. · Durchsicht (docs/durchsicht.md, Gesamt-Durchsicht GD), Texte 1 (passt nicht): Die Notiz steht unter einem Schritt, in dem der Starter schon mit eingemischt wird. Sie passt zu den Broten mit Autolyse, beim Toast nicht.
 - **Deine Fassung:**
 
 **`BR-05.plans.nacht.steps.05.text`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 050 · Arbeitsgang · `src/content/recipes/br-05-sauerteig-toast.md:116` <a id="t-br-05-plans-nacht-steps-05-text"></a>
@@ -8867,7 +8859,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Kneten
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Hinweise:** Durchsicht (docs/durchsicht.md, Gesamt-Durchsicht GD), Texte 5 (fehlt): Der dunkle Streifen des Bildes „Kneten“ hat nur den Titel, die zweite Zeile ist leer. Bei den anderen Bildern steht dort ein Stichwort.
 - **Deine Fassung:**
 
 **`BR-05.extra.die-knetmaschine-mit-schuessel-und-knethaken`** · technisches Label · vorgelesen · bei „Arbeitsplan“ · `src/components/step-graphics/09-knetmaschine.astro:35` <a id="t-br-05-extra-die-knetmaschine-mit-schuessel-und-knethaken"></a>
@@ -9006,15 +8998,15 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Aktuell:** TODO(valentin): maße
 <!-- vorschlag -->
 - **Vorschlag 1:** maße folgen
-- **Hinweise:** Textvorschlag, Grund (Platzhalter): Ein Übergang im Muster von „foto folgt“, bis du die Maße nachreichst. · Livegang (docs/livegang.md): das TODO ist heute auf der Seite sichtbar. Vor dem Livegang ersetzen. · Notiz im Code (englisch): TODO(valentin): Form und Maße (Valentin, 2026-12-19: reiche ich nach); 30 × 20 from incoming/rezepte-sauerteig.md is not shown as a measure
+- **Hinweise:** Textvorschlag, Grund (Platzhalter): Ein Übergang im Muster von „foto folgt“, bis du die Maße nachreichst. · Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle. · Notiz im Code (englisch): TODO(valentin): Form und Maße (Valentin, 2026-12-19: reiche ich nach); 30 × 20 from incoming/rezepte-sauerteig.md is not shown as a measure
 - **Deine Fassung:**
 
-**`BR-06.hero.masslinie-vorgelesen`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:124` <a id="t-br-06-hero-masslinie-vorgelesen"></a>
+**`BR-06.hero.masslinie-vorgelesen`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:123` <a id="t-br-06-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Focaccia, TODO(valentin): maße
 <!-- vorschlag -->
 - **Vorschlag 1:** Focaccia, Maße folgen
-- **Hinweise:** Textvorschlag, Grund (Platzhalter): Ein Übergang im Muster von „foto folgt“, bis du die Maße nachreichst. · Livegang (docs/livegang.md): das TODO ist heute auf der Seite sichtbar. Vor dem Livegang ersetzen.
+- **Hinweise:** Textvorschlag, Grund (Platzhalter): Ein Übergang im Muster von „foto folgt“, bis du die Maße nachreichst. · Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle.
 - **Deine Fassung:**
 
 ### Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“)
@@ -9815,15 +9807,15 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Aktuell:** TODO(valentin): maße
 <!-- vorschlag -->
 - **Vorschlag 1:** maße folgen
-- **Hinweise:** Textvorschlag, Grund (Platzhalter): Ein Übergang im Muster von „foto folgt“, bis du die Maße nachreichst. · Livegang (docs/livegang.md): das TODO ist heute auf der Seite sichtbar. Vor dem Livegang ersetzen. · Notiz im Code (englisch): TODO(valentin): echte Maße
+- **Hinweise:** Textvorschlag, Grund (Platzhalter): Ein Übergang im Muster von „foto folgt“, bis du die Maße nachreichst. · Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle. · Notiz im Code (englisch): TODO(valentin): echte Maße
 - **Deine Fassung:**
 
-**`BR-07.hero.masslinie-vorgelesen`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:124` <a id="t-br-07-hero-masslinie-vorgelesen"></a>
+**`BR-07.hero.masslinie-vorgelesen`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:123` <a id="t-br-07-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Ciabatta, TODO(valentin): maße
 <!-- vorschlag -->
 - **Vorschlag 1:** Ciabatta, Maße folgen
-- **Hinweise:** Textvorschlag, Grund (Platzhalter): Ein Übergang im Muster von „foto folgt“, bis du die Maße nachreichst. · Livegang (docs/livegang.md): das TODO ist heute auf der Seite sichtbar. Vor dem Livegang ersetzen.
+- **Hinweise:** Textvorschlag, Grund (Platzhalter): Ein Übergang im Muster von „foto folgt“, bis du die Maße nachreichst. · Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle.
 - **Deine Fassung:**
 
 ### Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“)
@@ -10790,21 +10782,21 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.allgemein.wortmarke-links`** · technisches Label · Allgemein · Wortmarke links · `src/pages/pdf/[sheet].astro:97` <a id="t-pdf-allgemein-wortmarke-links"></a>
+**`PDF.allgemein.wortmarke-links`** · technisches Label · Allgemein · Wortmarke links · `src/pages/pdf/[sheet].astro:98` <a id="t-pdf-allgemein-wortmarke-links"></a>
 
 - **Aktuell:** pH4
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.allgemein.stueckliste.ueberschrift`** · technisches Label · Allgemein · Stückliste · Überschrift · `src/pages/pdf/[sheet].astro:124` <a id="t-pdf-allgemein-stueckliste-ueberschrift"></a>
+**`PDF.allgemein.stueckliste.ueberschrift`** · technisches Label · Allgemein · Stückliste · Überschrift · `src/pages/pdf/[sheet].astro:125` <a id="t-pdf-allgemein-stueckliste-ueberschrift"></a>
 
 - **Aktuell:** Stückliste
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.allgemein.notizseite.ueberschrift`** · Valentins Text · Allgemein · Notizseite · Überschrift · `src/pages/pdf/[sheet].astro:157` <a id="t-pdf-allgemein-notizseite-ueberschrift"></a>
+**`PDF.allgemein.notizseite.ueberschrift`** · Valentins Text · Allgemein · Notizseite · Überschrift · `src/pages/pdf/[sheet].astro:158` <a id="t-pdf-allgemein-notizseite-ueberschrift"></a>
 
 - **Aktuell:** So mach ich's:
 <!-- vorschlag -->
@@ -10826,7 +10818,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.allgemein.unterschrift`** · technisches Label · Allgemein · Unterschrift · `src/pages/pdf/[sheet].astro:185` <a id="t-pdf-allgemein-unterschrift"></a>
+**`PDF.allgemein.unterschrift`** · technisches Label · Allgemein · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-allgemein-unterschrift"></a>
 
 - **Aktuell:** – Valentin, ‹MM/JJ›
 <!-- vorschlag -->
@@ -11003,7 +10995,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.br-01-weizenbrot-ueber-nacht.unterschrift`** · technisches Label · BR-01 Weizenbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:185` <a id="t-pdf-br-01-weizenbrot-ueber-nacht-unterschrift"></a>
+**`PDF.br-01-weizenbrot-ueber-nacht.unterschrift`** · technisches Label · BR-01 Weizenbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-br-01-weizenbrot-ueber-nacht-unterschrift"></a>
 
 - **Aktuell:** – Valentin, 12/26
 <!-- vorschlag -->
@@ -11181,7 +11173,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.br-02-vollkornbrot-ueber-nacht.unterschrift`** · technisches Label · BR-02 Vollkornbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:185` <a id="t-pdf-br-02-vollkornbrot-ueber-nacht-unterschrift"></a>
+**`PDF.br-02-vollkornbrot-ueber-nacht.unterschrift`** · technisches Label · BR-02 Vollkornbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-br-02-vollkornbrot-ueber-nacht-unterschrift"></a>
 
 - **Aktuell:** – Valentin, 12/26
 <!-- vorschlag -->
@@ -11361,7 +11353,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.br-03-roggenmischbrot-ueber-nacht.unterschrift`** · technisches Label · BR-03 Roggenmischbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:185` <a id="t-pdf-br-03-roggenmischbrot-ueber-nacht-unterschrift"></a>
+**`PDF.br-03-roggenmischbrot-ueber-nacht.unterschrift`** · technisches Label · BR-03 Roggenmischbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-br-03-roggenmischbrot-ueber-nacht-unterschrift"></a>
 
 - **Aktuell:** – Valentin, 12/26
 <!-- vorschlag -->
@@ -11582,7 +11574,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.br-04-saatenbrot-ueber-nacht.unterschrift`** · technisches Label · BR-04 Saatenbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:185` <a id="t-pdf-br-04-saatenbrot-ueber-nacht-unterschrift"></a>
+**`PDF.br-04-saatenbrot-ueber-nacht.unterschrift`** · technisches Label · BR-04 Saatenbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-br-04-saatenbrot-ueber-nacht-unterschrift"></a>
 
 - **Aktuell:** – Valentin, 12/26
 <!-- vorschlag -->
@@ -11755,14 +11747,14 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 **`PDF.br-05-sauerteig-toast-an.tipp`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tipp · `src/content/recipes/br-05-sauerteig-toast.md:71` <a id="t-pdf-br-05-sauerteig-toast-an-tipp"></a>
 
-- **Aktuell:** TODO(valentin): ein kurzer Tipp
+- **Aktuell:** TODO(valentin): ein kurzer Tipp (bis dahin ohne Tipp)
 <!-- vorschlag -->
 - **Vorschlag 1:** tipp: salz und butter in je 3 häppchen dazugeben, während alles knetet
 - **Vorschlag 2:** tipp: die butter erst einkneten, wenn der teig schon glatt ist
-- **Hinweise:** Textvorschlag, Grund (Platzhalter): Die Vorschläge sind aus deinen eigenen Randnotizen und Schritten dieses Rezepts gebaut.
+- **Hinweise:** Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle.
 - **Deine Fassung:**
 
-**`PDF.br-05-sauerteig-toast-an.unterschrift`** · technisches Label · BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:185` <a id="t-pdf-br-05-sauerteig-toast-an-unterschrift"></a>
+**`PDF.br-05-sauerteig-toast-an.unterschrift`** · technisches Label · BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-br-05-sauerteig-toast-an-unterschrift"></a>
 
 - **Aktuell:** – Valentin, 12/26
 <!-- vorschlag -->
@@ -11892,14 +11884,14 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 **`PDF.br-06-focaccia-an-einem.tipp`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · BR-06 Focaccia („An einem Tag“, 1×) · Tipp · `src/content/recipes/br-06-focaccia.md:6` <a id="t-pdf-br-06-focaccia-an-einem-tipp"></a>
 
-- **Aktuell:** TODO(valentin): ein kurzer Tipp
+- **Aktuell:** TODO(valentin): ein kurzer Tipp (bis dahin ohne Tipp)
 <!-- vorschlag -->
 - **Vorschlag 1:** tipp: nur falten, nie kneten
 - **Vorschlag 2:** tipp: dellen mit geölten fingern bis zum boden drücken
-- **Hinweise:** Textvorschlag, Grund (Platzhalter): Die Vorschläge sind aus deinen eigenen Randnotizen und Schritten dieses Rezepts gebaut. · Notiz im Code (englisch): TODO(valentin): Form und Maße (Valentin, 2026-12-19: reiche ich nach); 30 × 20 from incoming/rezepte-sauerteig.md is not shown as a measure
+- **Hinweise:** Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle. · Notiz im Code (englisch): TODO(valentin): Form und Maße (Valentin, 2026-12-19: reiche ich nach); 30 × 20 from incoming/rezepte-sauerteig.md is not shown as a measure
 - **Deine Fassung:**
 
-**`PDF.br-06-focaccia-an-einem.unterschrift`** · technisches Label · BR-06 Focaccia („An einem Tag“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:185` <a id="t-pdf-br-06-focaccia-an-einem-unterschrift"></a>
+**`PDF.br-06-focaccia-an-einem.unterschrift`** · technisches Label · BR-06 Focaccia („An einem Tag“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-br-06-focaccia-an-einem-unterschrift"></a>
 
 - **Aktuell:** – Valentin, 12/26
 <!-- vorschlag -->
@@ -12024,7 +12016,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** ofen mit blech + wasserschale auf 240 °C vorheizen / mit papier aufs heiße blech, 10 min mit dampf / wasser raus, 10–15 min fertig
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Hinweise:** Durchsicht (docs/durchsicht.md, Gesamt-Durchsicht GD), Texte 4 (Darstellung): Im PDF der Ciabatta steht in der Handschrift „24 0 °C“ mit Lücke. Das liegt an der Schriftdatei (Abstand zwischen 4 und 0), nicht am Text.
 - **Deine Fassung:**
 
 **`PDF.br-07-ciabatta-an-einem.zeile-8-aus-arbeitsgang-080`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 8 (aus Arbeitsgang 080) · `src/content/recipes/br-07-ciabatta.md` <a id="t-pdf-br-07-ciabatta-an-einem-zeile-8-aus-arbeitsgang-080"></a>
@@ -12036,14 +12028,14 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 **`PDF.br-07-ciabatta-an-einem.tipp`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · BR-07 Ciabatta („An einem Tag“, 1×) · Tipp · `src/content/recipes/br-07-ciabatta.md:6` <a id="t-pdf-br-07-ciabatta-an-einem-tipp"></a>
 
-- **Aktuell:** TODO(valentin): ein kurzer Tipp
+- **Aktuell:** TODO(valentin): ein kurzer Tipp (bis dahin ohne Tipp)
 <!-- vorschlag -->
 - **Vorschlag 1:** tipp: nasse hände, sonst klebt alles
 - **Vorschlag 2:** tipp: nicht mehr formen, nur teilen. die luft soll im teig bleiben
-- **Hinweise:** Textvorschlag, Grund (Platzhalter): Die Vorschläge sind aus deinen eigenen Randnotizen und Schritten dieses Rezepts gebaut. · Notiz im Code (englisch): TODO(valentin): echte Maße
+- **Hinweise:** Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle. · Notiz im Code (englisch): TODO(valentin): echte Maße
 - **Deine Fassung:**
 
-**`PDF.br-07-ciabatta-an-einem.unterschrift`** · technisches Label · BR-07 Ciabatta („An einem Tag“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:185` <a id="t-pdf-br-07-ciabatta-an-einem-unterschrift"></a>
+**`PDF.br-07-ciabatta-an-einem.unterschrift`** · technisches Label · BR-07 Ciabatta („An einem Tag“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-br-07-ciabatta-an-einem-unterschrift"></a>
 
 - **Aktuell:** – Valentin, 12/26
 <!-- vorschlag -->
@@ -12123,7 +12115,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### Beschreibung
 
-**`DS.beschreibung`** · Valentins Text · Beschreibung · `src/pages/datenschutz.astro:13` <a id="t-ds-beschreibung"></a>
+**`DS.beschreibung`** · Valentins Text · Beschreibung · `src/pages/datenschutz.astro:15` <a id="t-ds-beschreibung"></a>
 
 - **Aktuell:** Wie pH4 mit deinen Daten umgeht.
 <!-- vorschlag -->
@@ -12132,7 +12124,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### Hero
 
-**`DS.hero.code`** · technisches Label · Hero · Code · `src/pages/datenschutz.astro:15` <a id="t-ds-hero-code"></a>
+**`DS.hero.code`** · technisches Label · Hero · Code · `src/pages/datenschutz.astro:17` <a id="t-ds-hero-code"></a>
 
 - **Aktuell:** DSGVO
 <!-- vorschlag -->
@@ -12148,18 +12140,18 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### Abschnitt „Verantwortlich“
 
-**`DS.abschnitt-verantwortlich.ueberschrift`** · technisches Label · Abschnitt „Verantwortlich“ · Überschrift · `src/pages/datenschutz.astro:17` <a id="t-ds-abschnitt-verantwortlich-ueberschrift"></a>
+**`DS.abschnitt-verantwortlich.ueberschrift`** · technisches Label · Abschnitt „Verantwortlich“ · Überschrift · `src/pages/datenschutz.astro:19` <a id="t-ds-abschnitt-verantwortlich-ueberschrift"></a>
 
 - **Aktuell:** Verantwortlich
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`DS.abschnitt-verantwortlich.text`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Abschnitt „Verantwortlich“ · Text · `src/pages/datenschutz.astro:19` <a id="t-ds-abschnitt-verantwortlich-text"></a>
+**`DS.abschnitt-verantwortlich.text`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Abschnitt „Verantwortlich“ · Text · `src/pages/datenschutz.astro:21` <a id="t-ds-abschnitt-verantwortlich-text"></a>
 
 - **Aktuell:** Verantwortlich für diese Seite ist Valentin Stoll. Du erreichst mich per E-Mail unter TODO(valentin): E-Mail-Adresse.
 <!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): das TODO ist heute auf der Seite sichtbar. Vor dem Livegang ersetzen.
+- **Hinweise:** Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle.
 - **Deine Fassung:**
 
 ### Abschnitt „Hosting“
@@ -12171,7 +12163,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`DS.abschnitt-hosting.text`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Hosting“ · Text · `src/pages/datenschutz.astro:25` <a id="t-ds-abschnitt-hosting-text"></a>
+**`DS.abschnitt-hosting.text`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Hosting“ · Text · `src/pages/datenschutz.astro:27` <a id="t-ds-abschnitt-hosting-text"></a>
 
 - **Aktuell:** Die Seite wird über GitHub Pages ausgeliefert, einen Dienst von GitHub. Wenn du sie aufrufst, speichert GitHub in seinen Server-Logs technische Daten, darunter deine IP-Adresse.
 <!-- vorschlag -->
@@ -12180,14 +12172,14 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### Abschnitt „Cookies, Tracking und Schriften“
 
-**`DS.abschnitt-cookies-tracking-und-schriften.ueberschrift`** · Valentins Text · Abschnitt „Cookies, Tracking und Schriften“ · Überschrift · `src/pages/datenschutz.astro:30` <a id="t-ds-abschnitt-cookies-tracking-und-schriften-ueberschrift"></a>
+**`DS.abschnitt-cookies-tracking-und-schriften.ueberschrift`** · Valentins Text · Abschnitt „Cookies, Tracking und Schriften“ · Überschrift · `src/pages/datenschutz.astro:32` <a id="t-ds-abschnitt-cookies-tracking-und-schriften-ueberschrift"></a>
 
 - **Aktuell:** Cookies, Tracking und Schriften
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`DS.abschnitt-cookies-tracking-und-schriften.text`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Cookies, Tracking und Schriften“ · Text · `src/pages/datenschutz.astro:32` <a id="t-ds-abschnitt-cookies-tracking-und-schriften-text"></a>
+**`DS.abschnitt-cookies-tracking-und-schriften.text`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Cookies, Tracking und Schriften“ · Text · `src/pages/datenschutz.astro:34` <a id="t-ds-abschnitt-cookies-tracking-und-schriften-text"></a>
 
 - **Aktuell:** pH4 setzt keine Cookies und nutzt kein Tracking. Die Schriften liegen auf dieser Seite selbst und werden nicht von fremden Servern geladen.
 <!-- vorschlag -->
