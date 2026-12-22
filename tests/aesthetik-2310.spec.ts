@@ -81,14 +81,11 @@ for (const version of builtVersions(2310)) {
           document.querySelector('.recipe-schedule')!.scrollIntoView({ block: 'start' }),
         );
         await expect(page.locator('[data-schedule-drawing]')).toHaveCount(0, { timeout: 6000 });
-        // Another plan: it draws itself again.
+        // Another plan: since N5-02b (Valentin, 2026-12-22: "N5-02b nehmen") it
+        // no longer draws itself again; its stretches travel to their new places.
         await page.locator('.plan-toggle__button[aria-pressed="false"]').first().click();
-        await expect(page.locator('[data-schedule-drawing]')).toHaveCount(1);
-        await expect(page.locator('[data-schedule-drawing]')).toHaveAttribute(
-          'data-ae-plotter',
-          /\d+/,
-        );
-        await expect(page.locator('[data-schedule-drawing]')).toHaveCount(0, { timeout: 6000 });
+        await expect(page.locator('[data-schedule-drawing]')).toHaveCount(0);
+        await expect(page.locator('[data-schedule-travelling]')).toHaveCount(0, { timeout: 3000 });
       },
     );
 

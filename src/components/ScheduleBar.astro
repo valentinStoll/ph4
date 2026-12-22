@@ -9,7 +9,9 @@
  *
  * Contract for the recipe page (plan toggle): root `[data-schedule]` with
  * `data-plan="<plan id>"`; switch plans by toggling the `hidden` attribute
- * (prop `hidden` sets the initial state). Example clock times are always
+ * (prop `hidden` sets the initial state). `data-hours-axis` gives the
+ * plan's hours on one clock for the travel between plans
+ * (src/lib/scheduleTravel.ts, N5-02b). Example clock times are always
  * drawn below the bar, there is no clock toggle.
  *
  * A note that belongs to some amounts only (`factors`; the ciabatta's
@@ -18,7 +20,14 @@
  * script the 1× state stands.
  */
 import type { RecipePlan } from '../lib/recipes';
-import { buildScheduleView, exampleTimeAt, scheduleSpan } from '../lib/schedule';
+import {
+  SCHEDULE_DAY_INDEX,
+  buildScheduleView,
+  clockToHours,
+  exampleTimeAt,
+  scheduleSpan,
+} from '../lib/schedule';
+import type { ScheduleAxis } from '../lib/scheduleTravel';
 import { noteShowsAt } from '../lib/stepVersions';
 import ScheduleBarHorizontal from './ScheduleBarHorizontal.astro';
 import ScheduleBarVertical from './ScheduleBarVertical.astro';
@@ -40,6 +49,20 @@ const describeTime = (hour: number) => {
   return `${time.day} ${time.clock}`;
 };
 const captionId = `schedule-${plan.id}-caption`;
+/** N5-02b: the plan's hours on one clock, so a switch can move each stretch to its new place. */
+const first = SCHEDULE_DAY_INDEX[schedule.start.day] * 24 + clockToHours(schedule.start.clock);
+const axis: ScheduleAxis = {
+  first,
+  hours: scheduleSpan(schedule).end - start,
+  segments: schedule.segments.map((segment) => ({
+    from: first + segment.from - start,
+    to: first + segment.to - start,
+    name: `${segment.label} ${segment.duration}`,
+    label: segment.label,
+    kind: segment.kind,
+  })),
+  ticks: schedule.ticks.map((tick) => first + tick - start),
+};
 ---
 
 {view.isEmpty ? (
@@ -53,6 +76,7 @@ const captionId = `schedule-${plan.id}-caption`;
     data-plan={plan.id}
     hidden={hidden}
     aria-labelledby={captionId}
+    data-hours-axis={JSON.stringify(axis)}
   >
     <figcaption id={captionId} class="visually-hidden">
       Beispiel-Zeitplan „{plan.label}“

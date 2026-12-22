@@ -493,7 +493,10 @@ test.describe('the plan draws itself', () => {
       expect((await covers(page)).everything).toEqual([]);
     });
 
-    test('another plan draws itself again', async ({ page }) => {
+    // N5-02b (Valentin, 2026-12-22: "N5-02b nehmen"): another plan no longer
+    // draws itself again; its stretches travel to their new places in 0.7 s.
+    // Full coverage in tests/einbau-e4.spec.ts.
+    test('another plan travels instead of drawing itself again', async ({ page }) => {
       await page.goto(`${RECIPE}#zeitplan`);
       await afterFrames(page);
       await page.evaluate(() => {
@@ -503,9 +506,9 @@ test.describe('the plan draws itself', () => {
         shown.hidden = true;
         other.hidden = false;
       });
-      await expect(page.locator(BARS)).toHaveAttribute('data-schedule-drawing', '');
-      expect((await covers(page)).bar[0].state).toBe('running');
+      await expect(page.locator(BARS)).toHaveAttribute('data-schedule-travelling', '');
       await expect(page.locator(BARS)).not.toHaveAttribute('data-schedule-drawing');
+      await expect(page.locator(BARS)).not.toHaveAttribute('data-schedule-travelling');
     });
 
     test('the drawing is hidden from screen readers, the plan is there as text', async ({

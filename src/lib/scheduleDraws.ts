@@ -1,7 +1,10 @@
 /**
  * The Beispiel-Zeitplan draws itself (ideas round I-09 b; Valentin's order of
  * 2026-12-19, Einbau 23): when the plan comes into view it is built in two
- * parts, and once more after every change of the plan.
+ * parts. A change of the plan after that no longer draws it again: the
+ * stretches travel to their new places in 0.7 s (N5-02b, Valentin
+ * 2026-12-22; src/lib/scheduleTravel.ts), now or when the plan comes into
+ * view. Reduced motion: the new plan stands at once.
  *
  * 1. The time axis, fairly fast: a 2px blue pen line travels once along the
  *    axis (laptop: to the right, phone: downwards) and uncovers the bar with
@@ -22,6 +25,8 @@
  * the plan stands finished.
  */
 import { REDUCED_MOTION_QUERY, type PageInitCleanup } from './pageInit';
+import { layoutScheduleChips } from './scheduleChips';
+import { buildScheduleTravel } from './scheduleTravel';
 
 const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
 const print = window.matchMedia('print');
@@ -347,8 +352,14 @@ export function initScheduleDraws(bars: HTMLElement): PageInitCleanup | void {
   let playing = false;
   let inView: boolean | undefined;
   let shown = visibleFigure();
+  /** The plan has stood in view once (drawn, or there at page load): switches travel. */
+  let drawn = false;
+  /** The plan whose places the reader last saw; a travel starts from there. */
+  let seen = shown;
 
   const setDrawing = (drawing: boolean) => bars.toggleAttribute('data-schedule-drawing', drawing);
+  const setTravelling = (travelling: boolean) =>
+    bars.toggleAttribute('data-schedule-travelling', travelling);
   const stop = () => {
     run?.finish();
     run = null;
@@ -357,6 +368,8 @@ export function initScheduleDraws(bars: HTMLElement): PageInitCleanup | void {
   const play = () => {
     if (!run || playing) return;
     playing = true;
+    drawn = true;
+    seen = visibleFigure();
     run.play();
   };
   /** Covers the visible plan; it draws itself now (in view) or when it comes into view. */
@@ -373,6 +386,30 @@ export function initScheduleDraws(bars: HTMLElement): PageInitCleanup | void {
     setDrawing(true);
     if (inView) play();
   };
+  /** N5-02b: the stretches travel from the plan last seen to the visible one. */
+  const travel = () => {
+    stop();
+    const figure = visibleFigure();
+    const from = seen;
+    if (!canDraw() || !figure || !from || from === figure) {
+      seen = figure;
+      return;
+    }
+    run = buildScheduleTravel(from, figure, () => {
+      run = null;
+      playing = false;
+      setTravelling(false);
+      // The labels on the bar find their place again in the bar as it stands now.
+      const bar = figure.querySelector<HTMLElement>('.sh__bar');
+      if (bar && bar.getClientRects().length > 0) layoutScheduleChips(bar);
+    });
+    if (!run) {
+      seen = figure;
+      return;
+    }
+    setTravelling(true);
+    if (inView) play();
+  };
 
   const viewObserver = new IntersectionObserver(
     ([entry]) => {
@@ -380,6 +417,7 @@ export function initScheduleDraws(bars: HTMLElement): PageInitCleanup | void {
       inView = entry.isIntersecting;
       // Page load: a plan that is already in view stays as it is.
       if (first && !inView) cover();
+      else if (first) drawn = true;
       else if (inView) play();
     },
     // In view: the top of the plan has passed the lower third of the window.
@@ -387,12 +425,18 @@ export function initScheduleDraws(bars: HTMLElement): PageInitCleanup | void {
   );
   viewObserver.observe(bars);
 
-  // Another plan is shown: it draws itself again.
+  // Another plan is shown: before its first appearance it waits to draw
+  // itself; after that its stretches travel there.
   const planObserver = new MutationObserver(() => {
     const figure = visibleFigure();
     if (figure === shown) return;
     shown = figure;
-    if (inView !== undefined) cover();
+    if (inView === undefined) {
+      seen = figure;
+      return;
+    }
+    if (drawn) travel();
+    else cover();
   });
   planObserver.observe(bars, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
 

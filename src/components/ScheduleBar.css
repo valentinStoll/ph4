@@ -223,3 +223,11 @@
   width: 52px;
   height: 2px;
 }
+
+/* ---------- The plan travels to the other plan (src/lib/scheduleTravel.ts) ---------- */
+/* A stretch that only the plan before had, while it closes (or the night
+ * keeping its black while it travels to the proof that replaces it). */
+.schedule__ghost {
+  z-index: 1;
+  pointer-events: none;
+}
