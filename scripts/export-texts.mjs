@@ -905,14 +905,11 @@ row(
   'mehlkörper / schale / keimling / gemahlen / fein gesiebt / grob gesiebt / ungesiebt',
   F,
 );
-// N2-03 (Valentin, 2026-12-22): the sieve film at the foot of chapter 01.
+// N2-03 (Valentin, 2026-12-22): the sieve film, since the evening in the
+// head at the sieving ("Am besten passt sie oben, dort wo das mit den
+// gesiebten Mehlen ist."), without the two words beside it.
 row(
-  'Kapitel 01 · Sieb-Film · Wörter · flour-page/SieveFilm.astro',
-  'bleibt im sieb / fällt durch',
-  E,
-);
-row(
-  'Kapitel 01 · Sieb-Film · vorgelesen · flour-page/SieveFilm.astro',
+  'Kopf · Sieb-Film · vorgelesen · flour-page/SieveFilm.astro',
   'Gezeichnetes Sieb: Mehl fällt durch und bildet unten einen Hügel, die Kleie bleibt im Sieb.',
   E,
 );

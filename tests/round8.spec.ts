@@ -361,11 +361,12 @@ test.describe('54. Mehle section', () => {
     expect(style.color).toBe('rgb(43, 42, 40)');
     expect(style.border).toBe('0px');
     expect(style.background).toBe('rgba(0, 0, 0, 0)');
-    // Since N2-03 (Valentin, 2026-12-22) the small print shares the foot
-    // with the sieve film; the foot starts right under the cards.
+    // The sieve film left the foot again (Valentin, 2026-12-22: "Am besten
+    // passt sie oben, dort wo das mit den gesiebten Mehlen ist."); the small
+    // print stands right under the cards, as before N2-03.
     const gap = await finePrint.evaluate(
       (el) =>
-        el.closest('.flour-sheet__foot')!.getBoundingClientRect().top -
+        el.getBoundingClientRect().top -
         document.querySelector('[data-flour-cards]')!.getBoundingClientRect().bottom,
     );
     expect(gap).toBeLessThanOrEqual(16);

@@ -1,21 +1,24 @@
 ---
 /**
  * The sieve as a stippled film (night round N2-03; Valentin, 2026-12-22:
- * "N2-03 ist eine coole Grafik für die Mehl-Seite. Die Mehl-/Korn-Grafik
- * bleibt oben. N2-03 woanders auf der Seite platzieren, wo es gut aussieht."):
- * whole-grain meal lies in a drum sieve, every shake lets a flush of flour
- * fall, grain by grain, into a soft hill; the bran stays on the mesh. It
- * stands at the foot of chapter 01, beside the sentence on protein and type
- * (FlourTable.astro): sieving is what makes the type.
+ * "N2-03 ist eine coole Grafik für die Mehl-Seite."): whole-grain meal lies
+ * in a drum sieve, every shake lets a flush of flour fall, grain by grain,
+ * into a soft hill; the bran stays on the mesh.
+ *
+ * It first stood at the foot of chapter 01 with two words beside it.
+ * Valentin, 2026-12-22 evening: "Die Sieb-Grafik unten bei 01 auf der
+ * Mehl-Seite steht da auch irgendwie so kontaktlos. Am besten passt sie
+ * oben, dort wo das mit den gesiebten Mehlen ist." Now it stands in the
+ * head of the flour page, at the sieving, and the page places it
+ * (src/pages/mehl.astro). The two words ("bleibt im sieb", "fällt durch")
+ * are gone: the diagram under it says "fein gesiebt".
  *
  * Dots: public/assets/films/sieb.bin, last frame sieb.webp (written by
  * src/aesthetik/nacht/grafiken/make/scene-sieb.mjs), runtime
  * src/components/StippleFilm.astro: plays once in view, a tap replays it,
  * reduced motion and no script show the last frame.
  *
- * TODO(valentin): the two words beside the drawing ("bleibt im sieb",
- * "fällt durch") are drafts from the night round; inside a drawing they
- * carry no visible mark.
+ * TODO(valentin): draft is the text for screen readers.
  */
 import StippleFilm from '../StippleFilm.astro';
 
@@ -35,49 +38,11 @@ const { class: extraClass } = Astro.props;
     label="Gezeichnetes Sieb: Mehl fällt durch und bildet unten einen Hügel, die Kleie bleibt im Sieb."
     class="sieve-film__film"
   />
-  <span class="sieve-film__word sieve-film__word--bran" aria-hidden="true">
-    bleibt im sieb
-  </span>
-  <span class="sieve-film__word sieve-film__word--flour" aria-hidden="true">
-    fällt durch
-  </span>
 </figure>
 
 <style>
-  /* The film and, right of it, the two words with a short leader each at the
-   * height of what they name: the sieve's bed and the hill. */
+  /* The page gives the width (mehl.astro). */
   .sieve-film {
-    position: relative;
-    /* Never wider than the column leaves beside the words (360 px phones). */
-    width: min(var(--sieve-film-width, 220px), 100% - var(--sieve-film-words, 148px));
-    margin: 0 var(--sieve-film-words, 148px) 0 0;
-  }
-
-  .sieve-film__word {
-    position: absolute;
-    left: 100%;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--font-mono);
-    font-size: var(--fs-mono);
-    line-height: 1;
-    white-space: nowrap;
-    transform: translateY(-50%);
-  }
-
-  .sieve-film__word::before {
-    content: '';
-    width: 14px;
-    border-top: var(--rule-thin) solid var(--ink);
-  }
-
-  /* 30 % and 84 % of the frame: the bed of the sieve and the hill. */
-  .sieve-film__word--bran {
-    top: 30%;
-  }
-
-  .sieve-film__word--flour {
-    top: 84%;
+    margin: 0;
   }
 </style>

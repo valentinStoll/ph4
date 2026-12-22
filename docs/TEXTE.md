@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-22. Gesamt: **1623 Texte**, davon **440 fertig**, **1172 Entwurf**, **11 TODO(valentin)**.
+Stand: 2026-12-22. Gesamt: **1622 Texte**, davon **440 fertig**, **1171 Entwurf**, **11 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -394,7 +394,7 @@ Seite /starter/.
 
 Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
 
-87 Texte: 61 fertig, 26 Entwurf, 0 TODO(valentin).
+86 Texte: 61 fertig, 25 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -436,8 +436,7 @@ Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
 | Mehle · flours.yaml › finePrint (Kleingedrucktes unter den Karten) | Wie stark ein Mehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu. | Entwurf |
 | Mehle · Notiz neben dem Mühlen-Video · FlourTable.astro | hier wird das mehl noch ganz traditionell gemahlen | fertig |
 | Sieb-Zeichnung · Wörter · SieveDiagram.astro › PART_LABELS / sieveDiagram.ts | mehlkörper / schale / keimling / gemahlen / fein gesiebt / grob gesiebt / ungesiebt | fertig |
-| Kapitel 01 · Sieb-Film · Wörter · flour-page/SieveFilm.astro | bleibt im sieb / fällt durch | Entwurf |
-| Kapitel 01 · Sieb-Film · vorgelesen · flour-page/SieveFilm.astro | Gezeichnetes Sieb: Mehl fällt durch und bildet unten einen Hügel, die Kleie bleibt im Sieb. | Entwurf |
+| Kopf · Sieb-Film · vorgelesen · flour-page/SieveFilm.astro | Gezeichnetes Sieb: Mehl fällt durch und bildet unten einen Hügel, die Kleie bleibt im Sieb. | Entwurf |
 | Übergang 01 → 02 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.originToMenu | aus diesen mehlen backe ich meine brote | Entwurf |
 | Kapitel 02 · Überschrift · site.ts › FLOUR_PAGE.chapters.menu.title | Was ich daraus backe | Entwurf |
 | Kapitel 02 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.menu.sub | jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt | Entwurf |

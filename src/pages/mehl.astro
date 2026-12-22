@@ -7,6 +7,9 @@
  *           the chapters as three ink fields, and right the way from the
  *           grain to the bag (flour-page/SieveDiagram.astro, variant 3
  *           "Sieb", from 1024px on);
+ *           over the diagram's column "fein gesiebt" the sieve as a film
+ *           (flour-page/SieveFilm.astro, N2-03), on windows under 1024px,
+ *           which have no diagram, the film alone beside the title;
  *   01      Woher meine Mehle kommen: mills, brands, one card per flour
  *           (FlourTable, with the mill video);
  *   02      Was ich daraus backe: the menu, flour mix → bread (FlourOverview);
@@ -31,6 +34,7 @@ import PageHero from '../components/PageHero.astro';
 import DraftTag from '../components/DraftTag.astro';
 import FlourChapter from '../components/flour-page/FlourChapter.astro';
 import SieveDiagram from '../components/flour-page/SieveDiagram.astro';
+import SieveFilm from '../components/flour-page/SieveFilm.astro';
 import FlourTable from '../components/FlourTable.astro';
 import FlourOverview from '../components/FlourOverview.astro';
 import FlourFinder from '../components/FlourFinder.astro';
@@ -63,6 +67,9 @@ const chapters = [origin, menu, finder];
           ))}
         </ol>
       </nav>
+      <!-- The sieve as a film: over the diagram's column "fein gesiebt",
+           below 1024px the head's drawing. -->
+      <SieveFilm class="flour-page__film" />
       <!-- From the grain to the bag: far right of the head, from 1024px on. -->
       <div slot="end" class="flour-page__sieve" data-drawing-slot="sieve-diagram">
         <SieveDiagram />
@@ -164,6 +171,67 @@ const chapters = [origin, menu, finder];
     top: 0;
   }
 
+  /* The sieve film (Valentin, 2026-12-22: "Am besten passt sie oben, dort wo
+   * das mit den gesiebten Mehlen ist."): it stands in the head, at the
+   * sieving. The drawing begins 6.3 % under the top of its frame and ends
+   * 3 % before its right and bottom edges; the frame is moved out by that.
+   *   from 1200px  over the column "fein gesiebt" of the diagram, as the
+   *                sieve of that column seen close: centred on the column,
+   *                the flour hill 16px over the column's words. The two
+   *                lengths are the diagram's (src/lib/sieveDiagram.ts): the
+   *                column's centre from the right edge and the top of its
+   *                words from the bottom edge, wide and medium layout.
+   *   1024–1199px  not shown (nor loaded: StippleFilm fetches its dots near
+   *                the view only): the narrow diagram stands upright, the
+   *                kernel over the columns, and leaves no place at a sieve.
+   *   below 1024px the head's drawing, where the diagram is not shown: at
+   *                the right edge of the head, the rim of the sieve on the
+   *                top of the code; the intro ends left of it. */
+  .flour-page :global(.page-hero__text) {
+    --head-film-width: 148px;
+    --head-film-height: calc(var(--head-film-width) * 572 / 480);
+    --fine-column-from-right: 259.5px;
+    --fine-words-from-bottom: 245px;
+    position: relative;
+  }
+
+  .flour-page :global(.flour-page__film) {
+    position: absolute;
+    right: calc(var(--fine-column-from-right) - var(--head-film-width) / 2);
+    bottom: calc(var(--fine-words-from-bottom) + 16px - 0.03 * var(--head-film-height));
+    width: var(--head-film-width);
+  }
+
+  @media (max-width: 1339px) {
+    .flour-page :global(.page-hero__text) {
+      --fine-column-from-right: 209.5px;
+      --fine-words-from-bottom: 233px;
+    }
+  }
+
+  @media (max-width: 1199px), (max-height: 500px) {
+    .flour-page :global(.flour-page__film) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .flour-page :global(.page-hero__text) {
+      --head-film-width: 190px;
+    }
+
+    .flour-page :global(.flour-page__film) {
+      top: calc(-0.063 * var(--head-film-height));
+      right: calc(-0.03 * var(--head-film-width));
+      bottom: auto;
+      display: block;
+    }
+
+    .flour-page__intro {
+      max-width: min(50ch, 100% - var(--head-film-width) - 32px);
+    }
+  }
+
   /* The page ends with the finder's sheet. */
   .flour-page {
     padding-bottom: var(--page-end-gap);
@@ -179,7 +247,19 @@ const chapters = [origin, menu, finder];
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    /* The film beside the title; the intro starts 12px under the flour
+     * hill (the drawing ends 91 % of the frame under the sieve's rim), full
+     * width. 28px: the code and the title's gap above the title line. */
+    .flour-page :global(.page-hero__text) {
+      --head-film-width: 96px;
+    }
+
     .flour-page__intro {
+      max-width: 50ch;
+      margin-top: max(
+        var(--hero-subtitle-gap),
+        0.91 * var(--head-film-height) + 12px - 28px - 0.9 * var(--hero-title-size)
+      );
       font-size: var(--fs-body);
     }
 
