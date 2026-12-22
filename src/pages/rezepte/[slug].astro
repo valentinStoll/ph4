@@ -34,6 +34,7 @@ import ObjectTagCard from '../../components/ObjectTagCard.astro';
 import { recipeTagSpot } from '../../lib/objectTagPlacements';
 import WorkPlan from '../../components/WorkPlan.astro';
 import ScheduleBar from '../../components/ScheduleBar.astro';
+import StippleFilm from '../../components/StippleFilm.astro';
 import LessonsLink from '../../components/LessonsLink.astro';
 import { PARTS_LIST_MOBILE_MODE, PDF_PREVIEW } from '../../config';
 import DraftTag from '../../components/DraftTag.astro';
@@ -126,6 +127,21 @@ const crumbFilm =
           'Gezeichneter Schnitt durch einen Laib: Beim Backen geht er auf, die Poren öffnen sich',
       }
     : undefined;
+/**
+ * N2-04, moved (Valentin, 2026-12-22 evening: under the bake step the film
+ * "steht so random rum"; his option a, beside the heading of the
+ * Beispiel-Zeitplan): the scoring film of a scored loaf stands at the right
+ * end of the schedule's heading row, above the end of the bar, where the
+ * handwritten note says "einschneiden, ab in den ofen".
+ */
+const showsScoringFilm =
+  recipe.loaf.yieldLabel === undefined &&
+  recipe.plans.some((plan) =>
+    plan.steps.some((step) => step.bake === true && /einschneiden/i.test(step.text)),
+  );
+// TODO(valentin): draft text alternative of the scoring film.
+const SCORING_FILM_LABEL =
+  'Gezeichneter Teigling von oben: Eine Klinge zieht einen gebogenen Schnitt, der sich öffnet';
 const crumbPlaceholderRatio = crumbRatios.length === 1 ? crumbRatios[0] : undefined;
 const crumbFrames = (
   recipe.variants.length > 1
@@ -375,7 +391,6 @@ const pdfLinkData = {
           activeVariant={defaultVariant.id}
           bakeTimeHint={recipe.bakeTimeHint}
           recipeCode={recipe.code}
-          scoringFilm={isLoaf}
         />
         <!-- Mobile (no sidebar): right after the closing line. -->
         <LessonsLink class="recipe-work__lessons" />
@@ -385,6 +400,16 @@ const pdfLinkData = {
     <section class="recipe-schedule" aria-labelledby="zeitplan">
       <div class="recipe-schedule__head">
         <SectionHeading id="zeitplan">Beispiel-Zeitplan</SectionHeading>
+        {showsScoringFilm && (
+          <StippleFilm
+            dots="/assets/films/schnitt.bin"
+            still="/assets/films/schnitt.webp"
+            width={760}
+            height={600}
+            label={SCORING_FILM_LABEL}
+            class="recipe-schedule__scoring"
+          />
+        )}
       </div>
       <div class="recipe-schedule__bars">
         {recipe.plans.map((plan) => (
@@ -654,6 +679,20 @@ const pdfLinkData = {
     margin-bottom: 6px;
   }
 
+  /* N2-04: the blade film at the right end of the heading row, standing on
+   * the heading's foot line, above the note "einschneiden" at the bar's end. */
+  .recipe-schedule__head:has(.recipe-schedule__scoring) {
+    align-items: flex-end;
+  }
+
+  /* It rises into the gap above the section, so the heading keeps its
+   * distance from the work plan. */
+  .recipe-schedule__head :global(.recipe-schedule__scoring) {
+    flex: none;
+    width: 220px;
+    margin-top: -64px;
+  }
+
   .recipe-schedule__bars {
     margin-top: 16px;
   }
@@ -829,6 +868,16 @@ const pdfLinkData = {
     .recipe-schedule__head {
       display: block;
       margin-bottom: 14px;
+    }
+
+    /* Phones: the film small, right of the two-line heading. */
+    .recipe-schedule__head:has(.recipe-schedule__scoring) {
+      display: flex;
+    }
+
+    .recipe-schedule__head :global(.recipe-schedule__scoring) {
+      width: 112px;
+      margin-top: 0;
     }
 
     .recipe-pdf {

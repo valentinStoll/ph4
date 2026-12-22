@@ -91,22 +91,17 @@ test.describe('N2-02 crumb film', () => {
 });
 
 test.describe('N2-04 scoring film', () => {
-  test('only the scoring step of a loaf has it, under the step text, small', async ({ page }) => {
+  // Valentin, 2026-12-22 evening: under the bake step the film "steht so
+  // random rum"; it moved to the heading of the Beispiel-Zeitplan (his option
+  // a). Place and behaviour there: tests/anpassung-a1.spec.ts.
+  test('the work plan has no film, the scoring step keeps its carousel', async ({ page }) => {
     await open(page, recipe('br-01-weizenbrot'));
-    const films = page.locator('.work-plan__table:not([hidden]) .work-plan__scoring');
-    await expect(films).toHaveCount(1);
+    await expect(page.locator('.work-plan [data-stipple-film]')).toHaveCount(0);
     const row = page.locator('.work-plan__table:not([hidden]) .work-plan__row', {
-      has: page.locator('.work-plan__scoring'),
+      has: page.locator('.work-plan__step-text', { hasText: 'einschneiden' }),
     });
-    await expect(row.locator('.work-plan__step-text')).toContainText('einschneiden');
-    const box = (await films.boundingBox())!;
-    expect(box.width).toBeLessThanOrEqual(200);
-    // The carousel of the step stays.
     await expect(row.locator('.step-carousel')).toHaveCount(1);
-    for (const slug of ['br-05-sauerteig-toast', 'br-06-focaccia', 'br-07-ciabatta']) {
-      await open(page, recipe(slug));
-      await expect(page.locator('.work-plan__scoring')).toHaveCount(0);
-    }
+    await expect(page.locator('.recipe-schedule__head [data-stipple-film]')).toHaveCount(1);
   });
 });
 
