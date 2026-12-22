@@ -12,7 +12,7 @@ import { serveDist, ORIGIN, CHROMIUM_ARGS } from '../../../../scripts/serve-dist
 const [outDir, ...onlyThese] = process.argv.slice(2);
 const DESKTOP = [1280, 800];
 const PHONE = [390, 844];
-const BR02 = '/rezepte/br-02-vollkornbrot/';
+const BR02 = '/rezepte/br-02-halbvollkornbrot/';
 const BR05 = '/rezepte/br-05-sauerteig-toast/';
 
 /**

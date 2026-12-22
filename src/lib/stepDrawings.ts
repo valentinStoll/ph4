@@ -15,13 +15,14 @@
  *   step says "stürzen, leicht bemehlen und … einschneiden" and then the lid.
  * - rise: at the Stockgare the dough in the bowl, risen to the goal of this
  *   bread ("+50 %"), the dough at the start dashed. A recipe that names no
- *   goal has no such drawing (Roggenmischbrot, Focaccia): the gap is right.
+ *   goal has no such drawing. Since Valentin's text pass (2026-12-22) every
+ *   recipe names one (Weizenroggenbrot +40 %, Focaccia +40 % / +70 %).
  *
  * Toast, Focaccia and Ciabatta are not cut (Valentin, 2026-12-19, Einbau 24);
  * they show how they are shaped:
  * - rolls (BR-05): three pieces, each a strip, rolled up tight, seam down in the tin.
  * - tin-rise (BR-05): the dough rising in the tin in section, from the start
- *   to 1,5–2 cm below the rim, with the three light domes of the three rolls.
+ *   to 1–2 cm below the rim, with the three light domes of the three rolls.
  * - dimples (BR-06): the tin from above with evenly spread dimples.
  * - dimple-section (BR-06): one dimple in section, in two frames: the finger
  *   down to the bottom, then the dough a little sprung back.
@@ -51,7 +52,7 @@ export type StepDrawing =
 const LOAF_CUT: StepDrawing = { kind: 'cut', measure: '1 cm' };
 const rise = (goal: string): StepDrawing => ({ kind: 'rise', goal });
 const ROLLS: StepDrawing = { kind: 'rolls' };
-const TIN_RISE: StepDrawing = { kind: 'tin-rise', measure: '1,5–2 cm' };
+const TIN_RISE: StepDrawing = { kind: 'tin-rise', measure: '1–2 cm' };
 const DIMPLES: StepDrawing[] = [{ kind: 'dimples' }, { kind: 'dimple-section' }];
 /** Ciabatta pieces per amount (Valentin, 2026-12-19). */
 const DIVIDE: StepDrawing = {
@@ -66,7 +67,7 @@ function saidBy(drawing: StepDrawing, factor: number): string[] {
       // The measure, and the words of its caption ("1 cm tief, schräg").
       return [drawing.measure, 'tief', 'schräg'];
     case 'tin-rise':
-      // The measure, and the word of its caption ("1,5–2 cm luft zum rand").
+      // The measure, and the word of its caption ("1–2 cm luft zum rand").
       return [drawing.measure, 'Rand'];
     case 'rise':
       // The goal, and the words of its caption ("bis +50 % volumen").
@@ -80,44 +81,46 @@ function saidBy(drawing: StepDrawing, factor: number): string[] {
       return ['Dellen in den Teig drücken'];
     case 'divide': {
       // The captions of its two frames: "in 2 streifen", "auf backpapier heben".
+      // One piece (Valentin's text pass, 2026-12-22): the step only lifts it.
       const pieces = drawing.piecesByFactor[String(factor)];
-      return [
-        pieces === 1 ? 'Nicht teilen' : `In ${pieces} Streifen teilen`,
-        'auf Backpapier heben',
-      ];
+      return pieces === 1
+        ? ['Auf Backpapier heben']
+        : [`In ${pieces} Streifen teilen`, 'auf Backpapier heben'];
     }
   }
 }
 
 /** Recipe code → plan id → step number → drawings (in the order shown). */
+// Step numbers after Valentin's text pass (2026-12-22): every plan starts
+// with the evening feed (010), the 30 min rests after starter and salt are gone.
 const STEP_DRAWINGS: Record<string, Record<string, Record<string, StepDrawing[]>>> = {
   'BR-01': {
     nacht: { '060': [rise('+50 %')], '090': [LOAF_CUT] },
-    tag: { '050': [rise('+50 %')], '090': [LOAF_CUT] },
+    tag: { '060': [rise('+50 %')], '100': [LOAF_CUT] },
   },
   'BR-02': {
     nacht: { '060': [rise('+30–40 %')], '090': [LOAF_CUT] },
-    tag: { '050': [rise('+30–40 %')], '090': [LOAF_CUT] },
+    tag: { '060': [rise('+30–40 %')], '100': [LOAF_CUT] },
   },
   'BR-03': {
-    nacht: { '090': [LOAF_CUT] },
-    tag: { '090': [LOAF_CUT] },
+    nacht: { '060': [rise('+40 %')], '090': [LOAF_CUT] },
+    tag: { '060': [rise('+40 %')], '100': [LOAF_CUT] },
   },
   'BR-04': {
     nacht: { '070': [rise('+30–40 %')], '110': [LOAF_CUT] },
-    tag: { '060': [rise('+30–40 %')], '110': [LOAF_CUT] },
+    tag: { '070': [rise('+30–40 %')], '120': [LOAF_CUT] },
   },
   'BR-05': {
-    nacht: { '060': [rise('+50 %')], '070': [ROLLS], '090': [TIN_RISE] },
-    tag: { '050': [rise('+50 %')], '060': [ROLLS], '070': [TIN_RISE] },
+    nacht: { '070': [rise('+50 %')], '080': [ROLLS], '100': [TIN_RISE] },
+    tag: { '070': [rise('+50 %')], '080': [ROLLS], '090': [TIN_RISE] },
   },
   'BR-06': {
-    nacht: { '070': DIMPLES },
-    tag: { '050': DIMPLES },
+    nacht: { '060': [rise('+40 %')], '090': DIMPLES },
+    tag: { '060': [rise('+70 %')], '080': DIMPLES },
   },
   'BR-07': {
     nacht: { '060': [rise('+40 %')], '090': [DIVIDE] },
-    tag: { '050': [rise('+70 %')], '060': [DIVIDE] },
+    tag: { '060': [rise('+70 %')], '070': [DIVIDE] },
   },
   'BR-08': {
     nacht: { '060': [rise('+40 %')] },
@@ -282,21 +285,25 @@ const INTO_THE_POT: StepGraphic[] = [{ kind: 'basket-to-pot' }, { kind: 'bake' }
  * (`said` is checked by the build). TODO(valentin): the words after the time
  * are drafts, like every word at the drawings.
  */
+// Valentin's text pass (2026-12-22): the bake time of the toast and the
+// focaccia stands in the duration column only; the build finds it there
+// (`minutesSaid`).
 const BAKE_TOAST: StepGraphic = {
   kind: 'bake',
   oven: {
     vessel: 'loaf-tin',
     phases: [{ degrees: '200', minutes: '35–40', label: 'mit deckel' }],
-    said: ['mit Deckel 35–40 min bei 200 °C backen'],
+    said: ['Den Toast mit Deckel bei 200 °C backen'],
   },
 };
 const BAKE_FOCACCIA: StepGraphic = {
   kind: 'bake',
   oven: {
+    // TODO(valentin): the focaccia is baked in the pot since the text pass;
+    // the drawing still shows the tin (a new drawing is not part of the texts).
     vessel: 'focaccia-tin',
-    phases: [{ degrees: '220', minutes: '22–25', label: 'unterste schiene' }],
-    // "Form": the vessel drawn is the tin the step before fills.
-    said: ['Auf der untersten Schiene 22–25 min bei 220 °C backen'],
+    phases: [{ degrees: '220', minutes: '25–30', label: 'unterste schiene' }],
+    said: ['Auf der untersten Schiene ohne Deckel bei 220 °C backen'],
   },
 };
 const BAKE_CIABATTA: StepGraphic = {
@@ -339,25 +346,25 @@ const STEP_GRAPHICS: Record<string, Record<string, Record<string, StepGraphic[]>
   'BR-01': {
     nacht: { '060': [STRETCH_FOLD, COIL_FOLD], '070': [...SHAPING, STITCH], '090': INTO_THE_POT },
     tag: {
-      '050': [STRETCH_FOLD, COIL_FOLD],
-      '060': [...SHAPING, STITCH],
-      '090': INTO_THE_POT,
+      '060': [STRETCH_FOLD, COIL_FOLD],
+      '070': [...SHAPING, STITCH],
+      '100': INTO_THE_POT,
     },
   },
   'BR-02': {
     nacht: { '060': [STRETCH_FOLD, COIL_FOLD], '070': [...SHAPING, STITCH], '090': INTO_THE_POT },
     tag: {
-      '050': [STRETCH_FOLD, COIL_FOLD],
-      '060': [...SHAPING, STITCH],
-      '090': INTO_THE_POT,
+      '060': [STRETCH_FOLD, COIL_FOLD],
+      '070': [...SHAPING, STITCH],
+      '100': INTO_THE_POT,
     },
   },
   'BR-03': {
     nacht: { '060': [STRETCH_FOLD, COIL_FOLD], '070': [...SHAPING, STITCH], '090': INTO_THE_POT },
     tag: {
-      '050': [STRETCH_FOLD, COIL_FOLD],
-      '060': [...SHAPING, STITCH],
-      '090': INTO_THE_POT,
+      '060': [STRETCH_FOLD, COIL_FOLD],
+      '070': [...SHAPING, STITCH],
+      '100': INTO_THE_POT,
     },
   },
   // The Saatenbrot is stitched at the next step, in the basket with its seeds.
@@ -369,24 +376,24 @@ const STEP_GRAPHICS: Record<string, Record<string, Record<string, StepGraphic[]>
       '110': INTO_THE_POT,
     },
     tag: {
-      '060': [STRETCH_FOLD, COIL_FOLD],
-      '070': SHAPING,
-      '080': [STITCH],
-      '110': INTO_THE_POT,
+      '070': [STRETCH_FOLD, COIL_FOLD],
+      '080': SHAPING,
+      '090': [STITCH],
+      '120': INTO_THE_POT,
     },
   },
   // The toast: kneaded in the machine, then one round of Dehnen, no Coil Folds.
   'BR-05': {
-    nacht: { '050': [KNEADER], '060': [STRETCH_FOLD], '100': [BAKE_TOAST] },
-    tag: { '040': [KNEADER], '050': [STRETCH_FOLD], '080': [BAKE_TOAST] },
+    nacht: { '060': [KNEADER], '070': [STRETCH_FOLD], '110': [BAKE_TOAST] },
+    tag: { '060': [KNEADER], '070': [STRETCH_FOLD], '100': [BAKE_TOAST] },
   },
   'BR-06': {
-    nacht: { '040': [STRETCH_FOLD, COIL_FOLD], '070': [BAKE_FOCACCIA] },
-    tag: { '030': [STRETCH_FOLD, COIL_FOLD], '050': [BAKE_FOCACCIA] },
+    nacht: { '060': [STRETCH_FOLD, COIL_FOLD], '090': [BAKE_FOCACCIA] },
+    tag: { '060': [STRETCH_FOLD, COIL_FOLD], '080': [BAKE_FOCACCIA] },
   },
   'BR-07': {
     nacht: { '060': [STRETCH_FOLD, COIL_FOLD], '100': [BAKE_CIABATTA] },
-    tag: { '050': [STRETCH_FOLD, COIL_FOLD], '070': [BAKE_CIABATTA] },
+    tag: { '060': [STRETCH_FOLD, COIL_FOLD], '080': [BAKE_CIABATTA] },
   },
   'BR-08': {
     nacht: { '060': [STRETCH_FOLD, COIL_FOLD], '110': [BAKE_BAGUETTE] },
@@ -428,6 +435,20 @@ export function stepGraphicsOf(
             `stepGraphics (src/lib/stepDrawings.ts): ${recipeCode}, plan "${plan.id}", step ${number} at ${factor}× does not say "${missing}"`,
           );
         }
+      }
+      // The minutes of every oven phase: in the step text or as its duration.
+      const unsaid =
+        graphic.kind === 'bake' && graphic.oven
+          ? graphic.oven.phases.find(
+              ({ minutes }) =>
+                step.duration !== `${minutes} min` &&
+                SCALE_FACTORS.some((factor) => !stepSays(step, factor, `${minutes} min`)),
+            )
+          : undefined;
+      if (unsaid) {
+        throw new Error(
+          `stepGraphics: ${recipeCode}, plan "${plan.id}", step ${number} says "${unsaid.minutes} min" neither in its text nor as its duration`,
+        );
       }
       if (graphic.kind === 'bake' && !step.bake) {
         throw new Error(

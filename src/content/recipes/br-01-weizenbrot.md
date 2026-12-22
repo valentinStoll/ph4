@@ -51,28 +51,29 @@ variants:
       - { amount: 375, unit: g, name: Wasser }
       - { amount: 120, unit: g, name: Starter }
       - { amount: 11, unit: g, name: Salz }
-# TODO(valentin): confirm the work-plan margin notes (salt note from the approved Final-Rezept mockup; Stockgare tape tip and doneness tip are drafts)
 # Round 6, block 33: Valentin recommends this plan (it is also the default).
 recommendedPlan: nacht
 # 2026-12-20 (order point 3): the fold sentence is a margin note now (Valentin's words).
 # TODO(valentin): draft, the Vernähen sentence ("Dann den Teig im Wechsel von links und von rechts
 # über die Naht ziehen.", Valentin 2026-12-20, also at the round basket) and its pdf word in the shaping step.
-plans:  # Grundablauf Laib from incoming/rezepte-sauerteig.md; preheat stays 50 min (round 4 rule), pdf lines: TODO(valentin): prüfen
+# Valentin's text pass (2026-12-22, incoming/ph4-texte-gesamtstand.md part 4): steps, times,
+# hand notes and schedules. Work plan and schedule show the same times; step texts only part-times.
+plans:
   - id: nacht
     label: Über Nacht
     choiceNote: "für mehr aroma und bessere verträglichkeit"
-    duration: ca. 24 h
+    duration: ca. 23 h
     steps:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter raus, füttern", duration: "5 min" }
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
-      - { phase: Mittags, text: "Mehl und Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "mehl + wasser mischen (autolyse), noch ohne starter + salz", duration: "45 min", note: "autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein." }
-      - { phase: Mittags, text: "Starter einarbeiten und 30 min ruhen lassen.", pdf: "starter einarbeiten, 30 min ruhen", duration: "30 min" }
-      - { phase: Mittags, text: "Salz einarbeiten und 30 min ruhen lassen.", pdf: "salz einarbeiten, 30 min ruhen", duration: "30 min", note: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." }
-      - { phase: Nachmittags, text: "Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +50 % Volumen, der Teig ist gewölbt und hat Blasen am Rand. Ab dem Starter gerechnet sind das etwa 5–6 h.", pdf: "stockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), bis +50 % (5–6 h ab starter)", duration: "4–5 h", note: "meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist." }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h", note: "ich setze immer deutlich mehr an. wenn ich 120 g brauche, mache ich etwa 200 g. im glas bleibt immer was hängen, und so reicht es noch für den nächsten starter." }
+      - { phase: Mittags, text: "Mehl und Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "mehl + wasser mischen (autolyse), noch ohne starter + salz", duration: "45 min", note: "autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein." }
+      - { phase: Mittags, text: "Starter einarbeiten.", pdf: "starter einarbeiten", duration: "" }
+      - { phase: Mittags, text: "Salz einarbeiten.", pdf: "salz einarbeiten", duration: "", note: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." }
+      - { phase: Nachmittags, text: "Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +50 % Volumen, der Teig ist gewölbt und hat Blasen am Rand. Die Zeit zählt ab dem Starter.", pdf: "stockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), bis +50 % (zeit ab starter)", duration: "5–6 h", note: "meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist.", durationNote: "bei etwa 22 °C" }
       - { phase: Abends, text: "Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. Dann den Teig im Wechsel von links und von rechts über die Naht ziehen.", pdf: "vorformen, 20 min ruhen, straff formen, naht oben in den gärkorb, vernähen", duration: "40 min", note: "gärkorb großzügig bemehlen" }
       - { phase: Abends, text: "Abgedeckt in den Kühlschrank.", pdf: "abgedeckt in den kühlschrank", duration: "12–14 h" }
-      - { phase: Tag 2, text: "Topf 50 min bei 250 °C vorheizen. Den Teig direkt aus dem Kühlschrank stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 20–25 min ohne Deckel bei 220 °C.", pdf: "topf 50 min auf 250 °C vorheizen · kalt stürzen, bemehlen, 1 cm einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C", duration: "1,5 h", bake: true }
-      - { phase: Tag 2, text: "Mindestens 2 h auf dem Gitter auskühlen lassen.", pdf: "mind. 2 h auf dem gitter auskühlen", duration: "2 h" }
+      - { phase: Tag 2, text: "Topf 45 min bei 250 °C vorheizen und dann bemehlen. Den Teig direkt aus dem Kühlschrank leicht bemehlen, aus dem Gärkorb in den heißen Topf stürzen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 20–25 min ohne Deckel bei 220 °C.", pdf: "topf 45 min auf 250 °C vorheizen, bemehlen · kalt bemehlen, stürzen, 1 cm einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C", duration: "1,5 h", bake: true }
+      - { phase: Tag 2, text: "Auf dem Gitter auskühlen lassen.", pdf: "auf dem gitter auskühlen", duration: "mind. 2 h" }
     schedule:
       start: { day: vorabend, clock: "21:00" }
       segments:
@@ -84,7 +85,7 @@ plans:  # Grundablauf Laib from incoming/rezepte-sauerteig.md; preheat stays 50 
         - { from: 22.67, to: 35.67, kind: fridge, label: kühlschrank, duration: "12–14 h" }
         - { from: 35.67, to: 36.42, kind: oven, label: ofen, duration: "40–45 min" }
         - { from: 36.42, to: 38.42, kind: cool, label: auskühlen, duration: "2 h" }
-      ticks: [0, 12.5, 16, 16.75, 17.25, 17.75, 18.25, 18.75, 19.25, 22, 22.67, 34.83, 35.67]
+      ticks: [0, 12.5, 16, 16.75, 17.25, 17.75, 18.25, 18.75, 22, 22.67, 34.92, 35.67]
       notes:
         - { at: 0, text: "starter raus, füttern", row: 0, align: left }
         - { at: 12.5, text: "nochmal füttern", row: 1, align: left }
@@ -92,41 +93,44 @@ plans:  # Grundablauf Laib from incoming/rezepte-sauerteig.md; preheat stays 50 
         - { at: 16.75, text: "starter + salz rein", row: 0, align: left }
         - { at: 17.75, text: "dehnen & falten", row: 1, align: left }
         - { at: 22, text: "formen", row: 2, align: left }
-        - { at: 34.83, text: "ofen vorheizen", row: 1, align: left }
+        - { at: 34.92, text: "ofen vorheizen", row: 1, align: left }
         - { at: 35.67, text: "einschneiden, ab in den ofen", row: 0, align: right }
   - id: tag
     label: An einem Tag
     choiceNote: "wenn's mal schnell gehen muss"
-    duration: ca. 12 h
+    duration: ca. 11 h
     steps:
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
-      - { phase: Mittags, text: "Mehl und Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "mehl + wasser mischen (autolyse), noch ohne starter + salz", duration: "45 min", note: "autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein." }
-      - { phase: Mittags, text: "Starter einarbeiten und 30 min ruhen lassen.", pdf: "starter einarbeiten, 30 min ruhen", duration: "30 min" }
-      - { phase: Mittags, text: "Salz einarbeiten und 30 min ruhen lassen.", pdf: "salz einarbeiten, 30 min ruhen", duration: "30 min", note: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." }
-      - { phase: Nachmittags, text: "Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +50 % Volumen, der Teig ist gewölbt und hat Blasen am Rand. Ab dem Starter gerechnet sind das etwa 5–6 h.", pdf: "stockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), bis +50 % (5–6 h ab starter)", duration: "4–5 h", note: "meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist." }
+      - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter raus, füttern", duration: "5 min" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h", note: "ich setze immer deutlich mehr an. wenn ich 120 g brauche, mache ich etwa 200 g. im glas bleibt immer was hängen, und so reicht es noch für den nächsten starter." }
+      - { phase: Mittags, text: "Mehl und Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "mehl + wasser mischen (autolyse), noch ohne starter + salz", duration: "45 min", note: "autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein." }
+      - { phase: Mittags, text: "Starter einarbeiten.", pdf: "starter einarbeiten", duration: "" }
+      - { phase: Mittags, text: "Salz einarbeiten.", pdf: "salz einarbeiten", duration: "", note: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." }
+      - { phase: Nachmittags, text: "Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +50 % Volumen, der Teig ist gewölbt und hat Blasen am Rand. Die Zeit zählt ab dem Starter.", pdf: "stockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), bis +50 % (zeit ab starter)", duration: "5–6 h", note: "meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist.", durationNote: "bei etwa 22 °C" }
       - { phase: Abends, text: "Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. Dann den Teig im Wechsel von links und von rechts über die Naht ziehen.", pdf: "vorformen, 20 min ruhen, straff formen, naht oben in den gärkorb, vernähen", duration: "40 min", note: "gärkorb großzügig bemehlen" }
-      - { phase: Abends, text: "Stückgare im Gärkorb, bis eine Delle bei der Fingerprobe langsam zurückfedert.", pdf: "stückgare im gärkorb, bis die delle langsam zurückfedert", duration: "1–1,5 h" }
-      - { phase: Abends, text: "Topf 50 min bei 250 °C vorheizen (Start noch während der Stückgare).", pdf: "topf 50 min auf 250 °C vorheizen (während der stückgare)", duration: "50 min" }
-      - { phase: Abends, text: "Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 20–25 min ohne Deckel bei 220 °C.", pdf: "stürzen, bemehlen, 1 cm einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C", duration: "40–45 min", bake: true }
-      - { phase: Abends, text: "Mindestens 2 h auf dem Gitter auskühlen lassen.", pdf: "mind. 2 h auf dem gitter auskühlen", duration: "2 h" }
+      - { phase: Abends, text: "Stückgare im Gärkorb bei Raumtemperatur, bis eine Delle bei der Fingerprobe langsam zurückfedert.", pdf: "stückgare im gärkorb, bis die delle langsam zurückfedert", duration: "1–2 h" }
+      - { phase: Abends, text: "Topf bei 250 °C vorheizen (Start noch während der Stückgare).", pdf: "topf auf 250 °C vorheizen (während der stückgare)", duration: "45 min" }
+      - { phase: Abends, text: "Den heißen Topf bemehlen. Den Teig leicht bemehlen, aus dem Gärkorb in den Topf stürzen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 20–25 min ohne Deckel bei 220 °C.", pdf: "heißen topf bemehlen · bemehlen, stürzen, 1 cm einschneiden · 20 min mit deckel 250 °C · 20–25 min ohne deckel 220 °C", duration: "40–45 min", bake: true }
+      - { phase: Abends, text: "Auf dem Gitter auskühlen lassen.", pdf: "auf dem gitter auskühlen", duration: "mind. 2 h" }
     schedule:
-      start: { day: tag 1, clock: "09:30" }
+      start: { day: vorabend, clock: "21:00" }
       segments:
-        - { from: 0, to: 3.5, kind: starter, label: starter, duration: "3–6 h" }
-        - { from: 3.5, to: 4.25, kind: dough, label: autolyse, duration: "45 min" }
-        - { from: 4.25, to: 9.5, kind: dough, label: stockgare, duration: "5–6 h" }
-        - { from: 9.5, to: 10.17, kind: dough, label: formen, duration: "40 min" }
-        - { from: 10.17, to: 11.17, kind: dough, label: stückgare, duration: "1–1,5 h" }
-        - { from: 11.17, to: 11.92, kind: oven, label: ofen, duration: "40–45 min" }
-        - { from: 11.92, to: 13.92, kind: cool, label: auskühlen, duration: "2 h" }
-      ticks: [0, 3.5, 4.25, 4.75, 5.25, 5.75, 6.25, 6.75, 9.5, 10.33, 11.17]
+        - { from: 0, to: 11, kind: starter, label: starter, duration: "über nacht" }
+        - { from: 11, to: 14.5, kind: starter, label: starter, duration: "3–6 h" }
+        - { from: 14.5, to: 15.25, kind: dough, label: autolyse, duration: "45 min" }
+        - { from: 15.25, to: 20.5, kind: dough, label: stockgare, duration: "5–6 h" }
+        - { from: 20.5, to: 21.17, kind: dough, label: formen, duration: "40 min" }
+        - { from: 21.17, to: 22.67, kind: dough, label: stückgare, duration: "1–2 h" }
+        - { from: 22.67, to: 23.42, kind: oven, label: ofen, duration: "40–45 min" }
+        - { from: 23.42, to: 25.42, kind: cool, label: auskühlen, duration: "2 h" }
+      ticks: [0, 11, 14.5, 15.25, 15.75, 16.25, 16.75, 17.25, 20.5, 21.17, 21.92, 22.67]
       notes:
-        - { at: 0, text: "starter füttern", row: 0, align: left }
-        - { at: 3.5, text: "mehl + wasser mischen", row: 1, align: left }
-        - { at: 4.25, text: "starter + salz rein", row: 0, align: left }
-        - { at: 5.25, text: "dehnen & falten", row: 2, align: left }
-        - { at: 9.5, text: "formen", row: 1, align: left }
-        - { at: 10.33, text: "ofen vorheizen", row: 2, align: left }
-        - { at: 11.17, text: "einschneiden, ab in den ofen", row: 0, align: right }
+        - { at: 0, text: "starter raus, füttern", row: 0, align: left }
+        - { at: 11, text: "nochmal füttern", row: 1, align: left }
+        - { at: 14.5, text: "mehl + wasser mischen", row: 2, align: left }
+        - { at: 15.25, text: "starter + salz rein", row: 0, align: left }
+        - { at: 16.25, text: "dehnen & falten", row: 1, align: left }
+        - { at: 20.5, text: "formen", row: 2, align: left }
+        - { at: 21.92, text: "ofen vorheizen", row: 1, align: left }
+        - { at: 22.67, text: "einschneiden, ab in den ofen", row: 0, align: right }
 published: true
 ---

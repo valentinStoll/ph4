@@ -39,9 +39,9 @@ const STEP_USES: Record<string, Record<string, Record<string, StepUseEntry>>> = 
       '050': { says: 'Salz einarbeiten', uses: ['Salz'] },
     },
     tag: {
-      '020': { says: 'Mehl und Wasser mischen', uses: ['flour', 'Wasser'] },
-      '030': { says: 'Starter einarbeiten', uses: ['Starter'] },
-      '040': { says: 'Salz einarbeiten', uses: ['Salz'] },
+      '030': { says: 'Mehl und Wasser mischen', uses: ['flour', 'Wasser'] },
+      '040': { says: 'Starter einarbeiten', uses: ['Starter'] },
+      '050': { says: 'Salz einarbeiten', uses: ['Salz'] },
     },
   },
   'BR-07': {
@@ -54,9 +54,9 @@ const STEP_USES: Record<string, Record<string, Record<string, StepUseEntry>>> = 
       },
     },
     tag: {
-      '020': { says: 'Mehl mit 370 g Wasser mischen', uses: ['flour', 'Wasser'] },
-      '030': { says: 'Starter einarbeiten', uses: ['Starter'] },
-      '040': {
+      '030': { says: 'Mehl mit 370 g Wasser mischen', uses: ['flour', 'Wasser'] },
+      '040': { says: 'Starter einarbeiten', uses: ['Starter'] },
+      '050': {
         says: 'Salz mit den restlichen 30 g Wasser',
         uses: ['Wasser (mit dem Salz)', 'Salz'],
       },

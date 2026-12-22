@@ -30,6 +30,7 @@ variants:
       - { amount: 50, unit: g, name: "Butter, weich" }
   - id: dinkelvollkorn
     label: Dinkelvollkorn
+    crumbName: dinkelvollkorn-toast
     # Valentin, 2026-12-20: new photos of this variant; the loaf cut to 4:3 like
     # Buttertoast's, and Buttertoast's slice cut square like this crumb (bread
     # whole in both), so the page does not jump on a variant switch.
@@ -37,7 +38,7 @@ variants:
     crumbPhoto: /photos/dinkeltoast-krume.jpg
     taste: "Etwas kerniger als der Klassiker, mit nussiger Dinkelnote."
     flours: "T65/T55/550 S-Fit + Dinkelvollkorn"
-    note: "Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt. Kürzer kneten als beim hellen, der Dinkel verträgt nicht so viel."
+    note: "Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt. Kürzer kneten als beim Buttertoast, der Dinkel verträgt nicht so viel."
     ingredients:  # 30 % Dinkelvollkorn
       - { amount: 25, unit: g, name: "Weizenmehl T65/T55/550 S-Fit (Kochstück)" }
       - { amount: 125, unit: g, name: "Haferdrink (Kochstück)" }
@@ -50,6 +51,7 @@ variants:
       - { amount: 50, unit: g, name: "Butter, weich" }
   - id: weizenvollkorn
     label: Weizenvollkorn
+    crumbName: weizenvollkorn-toast
     taste: "Herzhafter und kräftiger im Geschmack, mit vollem Getreidearoma."
     flours: "T65/T55/550 S-Fit + Weizenvollkorn"
     note: "Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt."
@@ -68,81 +70,85 @@ recommendedPlan: tag
 # 2026-12-20 (order point 3): the salt note is gone from the toast.
 # 2026-12-20 (order point 4): the sugar stays in the mixing step (Valentin), so
 # the kneading note names salt and butter only.
-# TODO(valentin): drafts, the kneading note (salt and butter in 3 portions),
-# the sentence and pdf words "ab dem Ende des Knetens" in the Stockgare, and the
-# relativized Buttertoast note.
-plans:  # Entwurf aus incoming/rezepte-sauerteig.md, pdf lines: TODO(valentin): prüfen
+# TODO(valentin): draft, the Dinkelvollkorn hand note at the Stockgare (answer 1 of the text pass).
+# Valentin's text pass (2026-12-22, incoming/ph4-texte-gesamtstand.md part 4): steps, times,
+# hand notes and schedules. Work plan and schedule show the same times; step texts only part-times.
+plans:
   - id: tag
     label: An einem Tag
     choiceNote: "für einen milden, leichten toast"
-    duration: ca. 12 h
+    duration: ca. 11 h
     steps:
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
-      - { phase: Morgens, text: "25 g Mehl und 125 g Haferdrink unter Rühren erhitzen, bis eine dicke Paste entsteht (Kochstück). Abkühlen lassen. Das geht auch schon am Vorabend.", pdf: "kochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend)", duration: "1 h" }
-      - { phase: Morgens, text: "Das Kochstück mit Mehl, Haferdrink, Starter und Zucker mischen und 30 min ruhen lassen.", pdf: "kochstück, mehl, haferdrink, starter + zucker mischen, 30 min ruhen", duration: "30 min" }
-      - { phase: Morgens, text: "Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten.", pdf: "salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein", duration: "", note: "salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet." }
-      - { phase: Mittags, text: "Stockgare warm, bis der Teig etwa +50 % Volumen hat. Ab dem Ende des Knetens gerechnet sind das etwa 3–4 h. Nach den ersten 30 min mache ich eine Runde Dehnen. Mit Dinkelvollkorn geht es schneller, dann sind es eher 2,5–3,5 h.", pdf: "stockgare warm bis +50 % (3–4 h ab kneten), nach 30 min einmal dehnen (dinkel 2,5–3,5 h)", duration: "3–4 h" }
-      - { phase: Nachmittags, text: "Den Teig in 3 gleich schwere Stücke teilen, rund formen und 15 min ruhen lassen. Dann flach drücken, die Luft herausdrücken, eng aufrollen und mit der Naht nach unten in die gefettete Form legen.", pdf: "3 gleiche stücke, rund formen, 15 min ruhen, flach drücken, eng aufrollen, naht unten in die gefettete form", duration: "30 min" }
-      - { phase: Nachmittags, text: "Stückgare in der Form. Wenn zum Rand nur noch 1,5–2 cm fehlen, kommt der Deckel drauf.", pdf: "stückgare bis 1,5–2 cm unter den rand, deckel drauf", duration: "3–4 h" }
-      - { phase: Abends, text: "Den Ofen auf 200 °C vorheizen. Den Toast mit Deckel 35–40 min bei 200 °C backen.", pdf: "ofen auf 200 °C vorheizen · 35–40 min mit deckel 200 °C", duration: "35–40 min", bake: true }
-      - { phase: Abends, text: "Sofort aus der Form stürzen und 2 h auskühlen lassen.", pdf: "sofort stürzen, 2 h auskühlen", duration: "2 h" }
+      - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter raus, füttern", duration: "5 min" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h", note: "ich setze immer deutlich mehr an. wenn ich 120 g brauche, mache ich etwa 200 g. im glas bleibt immer was hängen, und so reicht es noch für den nächsten starter." }
+      - { phase: Morgens, text: "25 g Mehl und 125 g Haferdrink unter Rühren erhitzen, bis eine dicke Paste entsteht (Kochstück). Abkühlen lassen. Das geht auch schon am Vorabend, dann abgedeckt in den Kühlschrank.", pdf: "kochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend, dann in den kühlschrank)", duration: "1 h" }
+      - { phase: Morgens, text: "Das Kochstück mit Mehl, Haferdrink und Zucker mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "kochstück, mehl, haferdrink + zucker mischen (autolyse), noch ohne starter + salz", duration: "45 min", note: "autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein." }
+      - { phase: Morgens, text: "Starter einarbeiten.", pdf: "starter einarbeiten", duration: "" }
+      - { phase: Morgens, text: "Salz zugeben und 10 min kneten, bis der Teig glatt ist. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten.", pdf: "salz rein, 10 min kneten bis glatt (dinkel 6–8 min), butter stückweise rein", duration: "", note: "salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet." }
+      - { phase: Mittags, text: "Stockgare warm, bis der Teig etwa +50 % Volumen hat. Nach den ersten 30 min mache ich eine Runde Dehnen. Mit Dinkelvollkorn geht es schneller.", pdf: "stockgare warm bis +50 %, nach 30 min einmal dehnen (dinkel schneller)", duration: "3–4 h", note: "warm heißt bei mir in einer warmen küche oder im ofen, nur mit licht. so 26–28 °C sind gut.", extraNote: { text: "mit dinkelvollkorn sind es eher 2,5–3,5 h.", variants: [dinkelvollkorn] } }
+      - { phase: Nachmittags, text: "Den Teig in 3 gleich schwere Stücke teilen, rund formen und 15 min ruhen lassen. Dann flach drücken, die Luft herausdrücken, eng aufrollen und mit der Naht nach unten in die gefettete Form legen.", pdf: "3 gleiche stücke, rund formen, 15 min ruhen, flach drücken, eng aufrollen, naht unten in die gefettete form", duration: "30 min", note: "die 15 min ruhe skippe ich sogar meistens." }
+      - { phase: Nachmittags, text: "Stückgare in der Form, der Deckel kommt direkt drauf. Wenn zum Rand nur noch 1–2 cm fehlen, ist der Toast bereit für den Ofen.", pdf: "stückgare mit deckel bis 1–2 cm unter den rand", duration: "3–4 h" }
+      - { phase: Abends, text: "Den Ofen auf 200 °C vorheizen, am besten schon, während der Teig noch geht. Den Toast mit Deckel bei 200 °C backen.", pdf: "ofen auf 200 °C vorheizen (während der teig geht) · mit deckel 200 °C", duration: "35–40 min", bake: true }
+      - { phase: Abends, text: "Sofort aus der Form stürzen und auf dem Gitter auskühlen lassen.", pdf: "sofort stürzen, auf dem gitter auskühlen", duration: "2 h" }
     schedule:
-      start: { day: tag 1, clock: "06:30" }
+      start: { day: vorabend, clock: "21:00" }
       segments:
-        - { from: 0, to: 3.5, kind: starter, label: starter, duration: "3–6 h" }
-        - { from: 3.5, to: 4, kind: dough, label: mischen, duration: "30 min" }
-        - { from: 4, to: 7.5, kind: dough, label: stockgare, duration: "3–4 h" }
-        - { from: 7.5, to: 8, kind: dough, label: formen, duration: "30 min" }
-        - { from: 8, to: 11, kind: dough, label: stückgare, duration: "3–4 h" }
-        - { from: 11, to: 11.67, kind: oven, label: ofen, duration: "35–40 min" }
-        - { from: 11.67, to: 13.67, kind: cool, label: auskühlen, duration: "2 h" }
-      ticks: [0, 2.5, 3.5, 4, 4.5, 7.5, 11]
+        - { from: 0, to: 11, kind: starter, label: starter, duration: "über nacht" }
+        - { from: 11, to: 14.5, kind: starter, label: starter, duration: "3–6 h" }
+        - { from: 14.5, to: 15.25, kind: dough, label: autolyse, duration: "45 min" }
+        - { from: 15.25, to: 18.75, kind: dough, label: stockgare, duration: "3–4 h" }
+        - { from: 18.75, to: 19.25, kind: dough, label: formen, duration: "30 min" }
+        - { from: 19.25, to: 22.75, kind: dough, label: stückgare, duration: "3–4 h" }
+        - { from: 22.75, to: 23.38, kind: oven, label: ofen, duration: "35–40 min" }
+        - { from: 23.38, to: 25.38, kind: cool, label: auskühlen, duration: "2 h" }
+      ticks: [0, 11, 13.5, 14.5, 15.25, 15.75, 18.75, 19.25, 22.75]
       notes:
-        - { at: 0, text: "starter füttern", row: 0, align: left }
-        - { at: 2.5, text: "kochstück kochen", row: 1, align: left }
-        - { at: 4, text: "kneten, butter rein", row: 2, align: left }
-        - { at: 4.5, text: "einmal dehnen", row: 0, align: left }
-        - { at: 7.5, text: "formen", row: 0, align: left }
-        - { at: 11, text: "deckel drauf, ab in den ofen", row: 1, align: right }
+        - { at: 0, text: "starter raus, füttern", row: 0, align: left }
+        - { at: 11, text: "nochmal füttern", row: 1, align: left }
+        - { at: 13.5, text: "kochstück kochen", row: 2, align: left }
+        - { at: 15.25, text: "kneten, butter rein", row: 0, align: left }
+        - { at: 15.75, text: "einmal dehnen", row: 1, align: left }
+        - { at: 18.75, text: "formen, deckel drauf", row: 2, align: left }
+        - { at: 22.75, text: "ab in den ofen", row: 0, align: right }
   - id: nacht
     label: Über Nacht
     choiceNote: "für bessere verträglichkeit und eine sauerteig-note"
-    duration: ca. 28 h
+    duration: ca. 21 h
     steps:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter raus, füttern", duration: "5 min" }
-      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h" }
-      - { phase: Morgens, text: "25 g Mehl und 125 g Haferdrink unter Rühren erhitzen, bis eine dicke Paste entsteht (Kochstück). Abkühlen lassen. Das geht auch schon am Vorabend.", pdf: "kochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend)", duration: "1 h" }
-      - { phase: Morgens, text: "Das Kochstück mit Mehl, Haferdrink, Starter und Zucker mischen und 30 min ruhen lassen.", pdf: "kochstück, mehl, haferdrink, starter + zucker mischen, 30 min ruhen", duration: "30 min" }
-      - { phase: Morgens, text: "Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten.", pdf: "salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein", duration: "", note: "salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet." }
-      - { phase: Mittags, text: "Stockgare warm, bis der Teig etwa +50 % Volumen hat. Ab dem Ende des Knetens gerechnet sind das etwa 3–4 h. Nach den ersten 30 min mache ich eine Runde Dehnen. Mit Dinkelvollkorn geht es schneller, dann sind es eher 2,5–3,5 h.", pdf: "stockgare warm bis +50 % (3–4 h ab kneten), nach 30 min einmal dehnen (dinkel 2,5–3,5 h)", duration: "3–4 h" }
-      - { phase: Nachmittags, text: "Den Teig in 3 gleich schwere Stücke teilen, rund formen und 15 min ruhen lassen. Dann flach drücken, die Luft herausdrücken, eng aufrollen und mit der Naht nach unten in die gefettete Form legen.", pdf: "3 gleiche stücke, rund formen, 15 min ruhen, flach drücken, eng aufrollen, naht unten in die gefettete form", duration: "30 min" }
-      - { phase: Nachmittags, text: "Die Form abdecken und direkt in den Kühlschrank stellen. Über Nacht wird der Toast etwas säuerlicher.", pdf: "abgedeckt direkt in den kühlschrank", duration: "über nacht" }
-      - { phase: Tag 2, text: "Morgens 1–2 h bei Raumtemperatur stehen lassen. Wenn zum Rand nur noch 1,5–2 cm fehlen, kommt der Deckel drauf.", pdf: "bei raumtemperatur bis 1,5–2 cm unter den rand, deckel drauf", duration: "1–2 h" }
-      - { phase: Tag 2, text: "Den Ofen auf 200 °C vorheizen. Den Toast mit Deckel 35–40 min bei 200 °C backen.", pdf: "ofen auf 200 °C vorheizen · 35–40 min mit deckel 200 °C", duration: "35–40 min", bake: true }
-      - { phase: Tag 2, text: "Sofort aus der Form stürzen und 2 h auskühlen lassen.", pdf: "sofort stürzen, 2 h auskühlen", duration: "2 h" }
+      - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h", note: "ich setze immer deutlich mehr an. wenn ich 120 g brauche, mache ich etwa 200 g. im glas bleibt immer was hängen, und so reicht es noch für den nächsten starter." }
+      - { phase: Morgens, text: "25 g Mehl und 125 g Haferdrink unter Rühren erhitzen, bis eine dicke Paste entsteht (Kochstück). Abkühlen lassen. Das geht auch schon am Vorabend, dann abgedeckt in den Kühlschrank.", pdf: "kochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend, dann in den kühlschrank)", duration: "1 h" }
+      - { phase: Morgens, text: "Das Kochstück mit Mehl, Haferdrink und Zucker mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "kochstück, mehl, haferdrink + zucker mischen (autolyse), noch ohne starter + salz", duration: "45 min", note: "autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein." }
+      - { phase: Morgens, text: "Starter einarbeiten.", pdf: "starter einarbeiten", duration: "" }
+      - { phase: Morgens, text: "Salz zugeben und 10 min kneten, bis der Teig glatt ist. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten.", pdf: "salz rein, 10 min kneten bis glatt (dinkel 6–8 min), butter stückweise rein", duration: "", note: "salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet." }
+      - { phase: Mittags, text: "Stockgare warm, bis der Teig etwa +50 % Volumen hat. Nach den ersten 30 min mache ich eine Runde Dehnen. Mit Dinkelvollkorn geht es schneller.", pdf: "stockgare warm bis +50 %, nach 30 min einmal dehnen (dinkel schneller)", duration: "3–4 h", note: "warm heißt bei mir in einer warmen küche oder im ofen, nur mit licht. so 26–28 °C sind gut.", extraNote: { text: "mit dinkelvollkorn sind es eher 2,5–3,5 h.", variants: [dinkelvollkorn] } }
+      - { phase: Nachmittags, text: "Den Teig in 3 gleich schwere Stücke teilen, rund formen und 15 min ruhen lassen. Dann flach drücken, die Luft herausdrücken, eng aufrollen und mit der Naht nach unten in die gefettete Form legen.", pdf: "3 gleiche stücke, rund formen, 15 min ruhen, flach drücken, eng aufrollen, naht unten in die gefettete form", duration: "30 min", note: "die 15 min ruhe skippe ich sogar meistens." }
+      - { phase: Nachmittags, text: "Den Deckel draufsetzen und die Form direkt in den Kühlschrank stellen. Über Nacht wird der Toast etwas säuerlicher.", pdf: "deckel drauf, direkt in den kühlschrank", duration: "8–12 h" }
+      - { phase: Tag 2, text: "Morgens bei Raumtemperatur stehen lassen, bis zum Rand nur noch 1–2 cm fehlen. Geh hier nach der Höhe, nicht nach der Uhr.", pdf: "bei raumtemperatur bis 1–2 cm unter den rand", duration: "2–4 h" }
+      - { phase: Tag 2, text: "Den Ofen auf 200 °C vorheizen, am besten schon, während der Teig noch geht. Den Toast mit Deckel bei 200 °C backen.", pdf: "ofen auf 200 °C vorheizen (während der teig geht) · mit deckel 200 °C", duration: "35–40 min", bake: true }
+      - { phase: Tag 2, text: "Sofort aus der Form stürzen und auf dem Gitter auskühlen lassen.", pdf: "sofort stürzen, auf dem gitter auskühlen", duration: "2 h" }
     schedule:
-      start: { day: vorabend, clock: "18:00" }
+      start: { day: vorabend, clock: "21:00" }
       segments:
-        # design-7.2: two starter segments as in BR-01 to BR-04 (evening feed over night, morning feed 3–6 h).
-        - { from: 0, to: 12, kind: starter, label: starter, duration: "über nacht" }
-        - { from: 12, to: 16, kind: starter, label: starter, duration: "3–6 h" }
-        - { from: 16, to: 16.5, kind: dough, label: mischen, duration: "30 min" }
-        - { from: 16.5, to: 20.5, kind: dough, label: stockgare, duration: "3–4 h" }
-        - { from: 20.5, to: 21, kind: dough, label: formen, duration: "30 min" }
-        - { from: 21, to: 37.5, kind: fridge, label: kühlschrank, duration: "über nacht" }
-        - { from: 37.5, to: 39, kind: dough, label: stückgare, duration: "1–2 h" }
-        - { from: 39, to: 39.67, kind: oven, label: ofen, duration: "35–40 min" }
-        - { from: 39.67, to: 41.67, kind: cool, label: auskühlen, duration: "2 h" }
-      ticks: [0, 12, 15, 16, 16.5, 17, 20.5, 21, 37.5, 39]
+        - { from: 0, to: 12.5, kind: starter, label: starter, duration: "über nacht" }
+        - { from: 12.5, to: 16, kind: starter, label: starter, duration: "3–6 h" }
+        - { from: 16, to: 16.75, kind: dough, label: autolyse, duration: "45 min" }
+        - { from: 16.75, to: 20.25, kind: dough, label: stockgare, duration: "3–4 h" }
+        - { from: 20.25, to: 20.75, kind: dough, label: formen, duration: "30 min" }
+        - { from: 20.75, to: 32.75, kind: fridge, label: kühlschrank, duration: "8–12 h" }
+        - { from: 32.75, to: 35.75, kind: dough, label: stückgare, duration: "2–4 h" }
+        - { from: 35.75, to: 36.38, kind: oven, label: ofen, duration: "35–40 min" }
+        - { from: 36.38, to: 38.38, kind: cool, label: auskühlen, duration: "2 h" }
+      ticks: [0, 12.5, 15, 16, 16.75, 17.25, 20.25, 20.75, 32.75, 35.75]
       notes:
         - { at: 0, text: "starter raus, füttern", row: 0, align: left }
-        - { at: 12, text: "nochmal füttern", row: 1, align: left }
+        - { at: 12.5, text: "nochmal füttern", row: 1, align: left }
         - { at: 15, text: "kochstück kochen", row: 2, align: left }
-        - { at: 16.5, text: "kneten, butter rein", row: 0, align: left }
-        - { at: 17, text: "einmal dehnen", row: 1, align: left }
-        - { at: 20.5, text: "formen, kühlschrank", row: 1, align: left }
-        - { at: 37.5, text: "raus aus dem kühlschrank", row: 2, align: left }
-        - { at: 39, text: "deckel drauf, ab in den ofen", row: 0, align: right }
+        - { at: 16.75, text: "kneten, butter rein", row: 0, align: left }
+        - { at: 17.25, text: "einmal dehnen", row: 1, align: left }
+        - { at: 20.25, text: "formen, deckel drauf, kühlschrank", row: 2, align: left }
+        - { at: 32.75, text: "raus aus dem kühlschrank", row: 1, align: left }
+        - { at: 35.75, text: "ab in den ofen", row: 0, align: right }
 bakeTimeHint: false  # loaf hint does not fit tin/tray bakes, TODO(valentin): eigene werte
 published: true
 ---

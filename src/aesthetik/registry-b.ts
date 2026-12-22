@@ -195,7 +195,7 @@ export const STYLES_B: StyleProposal[] = [
     summary:
       'Große Fotos öffnen sich einmal an einer Schnittlinie, und kleine Marken setzen in einem Schritt auf.',
     area: 'B',
-    tryPath: '/rezepte/br-02-vollkornbrot/',
+    tryPath: '/rezepte/br-02-halbvollkornbrot/',
     versions: [
       {
         id: 'a',
