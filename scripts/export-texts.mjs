@@ -770,13 +770,19 @@ row('Schriftfeld · objekt (nur Desktop) · starter.astro', `objekt / ${starter.
 row('Schriftfeld · blatt · starter.astro', `blatt / ${starter.code}`, F);
 // Type plate and culture field (agent I3, 2026-12-22): the plate's kind and
 // field names are Valentin's (2026-12-22: "sauerteigkultur weizen";
-// "lagerung" statt "lager", ansonsten passt es"); the values come from the
-// list "Fütterung" above, the date is today's.
+// "lagerung" statt "lager", ansonsten passt es"); flour and storage come from
+// the list "Fütterung" above, the date is today's.
 row('Typenschild · Art (zwei Zeilen) · TypePlate.astro › KIND', 'sauerteigkultur / weizen', F);
 row(
   'Typenschild · Feldnamen · TypePlate.astro › FIELD_LABELS',
   'angesetzt / mehl / fütterung / lagerung',
   F,
+);
+// Valentin, 2026-12-22: the field "fütterung" says when, as a draft.
+row(
+  'Typenschild · Feld "fütterung" (zwei Zeilen) · TypePlate.astro › FEEDING',
+  'vor dem backen, / sonst alle 5–7 tage',
+  E,
 );
 row('Typenschild · vorgelesen · TypePlate.astro › DRAFT_NAME', `Typenschild ${starter.code}`, E);
 row(

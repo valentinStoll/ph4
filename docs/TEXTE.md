@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-22. Gesamt: **1622 Texte**, davon **440 fertig**, **1171 Entwurf**, **11 TODO(valentin)**.
+Stand: 2026-12-22. Gesamt: **1623 Texte**, davon **440 fertig**, **1172 Entwurf**, **11 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -340,7 +340,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 Seite /starter/.
 
-45 Texte: 37 fertig, 8 Entwurf, 0 TODO(valentin).
+46 Texte: 37 fertig, 9 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -369,6 +369,7 @@ Seite /starter/.
 | Schriftfeld · blatt · starter.astro | blatt / ST-00 | fertig |
 | Typenschild · Art (zwei Zeilen) · TypePlate.astro › KIND | sauerteigkultur / weizen | fertig |
 | Typenschild · Feldnamen · TypePlate.astro › FIELD_LABELS | angesetzt / mehl / fütterung / lagerung | fertig |
+| Typenschild · Feld "fütterung" (zwei Zeilen) · TypePlate.astro › FEEDING | vor dem backen, / sonst alle 5–7 tage | Entwurf |
 | Typenschild · vorgelesen · TypePlate.astro › DRAFT_NAME | Typenschild ST-00 | Entwurf |
 | Kultur (Mikroskop-Bild) · Bildunterschrift · CultureField.astro › DRAFT_CAPTION | Weizensauerteig unter dem Mikroskop, als Schema: Hefezellen und Milchsäurebakterien, ungefähr im echten Größenverhältnis. | Entwurf |
 | Hauptteil · Überschrift · starter.astro | So füttere ich ihn | fertig |

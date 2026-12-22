@@ -37,12 +37,7 @@ const bar = SCALE_BAR_MICROMETRES * PX_PER_MICROMETRE;
   <p class="so__name t-display">{starter.title}</p>
   <p class="so__lead">{starter.subtitle}</p>
   <div class="so__plate">
-    <TypePlate
-      code={starter.code}
-      flour={starter.flour}
-      ratio={starter.feeding.ratio}
-      storage={starter.feeding.storage}
-    />
+    <TypePlate code={starter.code} flour={starter.flour} storage={starter.feeding.storage} />
   </div>
   {!phone && <Layer name="tag-st-00" x={262} y={400} width={274} height={235} />}
   <svg

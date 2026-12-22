@@ -81,12 +81,11 @@ const cardFields = [
           <StarterCardDrawing slot="drawing" />
         </TitleBlock>
       </ObjectTag>
-      {/* Its fields are the values of the list "Fütterung" below. */}
+      {/* Flour and storage are the values of the list "Fütterung" below. */}
       <TypePlate
         slot="end"
         code={starter.code}
         flour={starter.flour}
-        ratio={starter.feeding.ratio}
         storage={starter.feeding.storage}
         class="starter-page__plate"
       />
