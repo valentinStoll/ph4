@@ -47,12 +47,18 @@ const switchAttributes = (page: Page) =>
       .map((name) => `${name}=${document.documentElement.getAttribute(name)}`),
   );
 
-/** The starter type plate carries the build day; it must not change the hash. */
+/**
+ * The starter type plate carries the build day, and the ASCII title block
+ * after the doctype (N9-12, src/lib/sourceTitleBlock.ts) the build day and
+ * the commit; neither must change the hash.
+ */
 const withoutBuildDay = (text: string) =>
-  text.replace(
-    /<time datetime="\d{4}-\d{2}-\d{2}"( data-type-plate-date[^>]*)>\d{2}\.\d{2}\.\d{4}/g,
-    '<time datetime="build-day"$1>build-day',
-  );
+  text
+    .replace(
+      /<time datetime="\d{4}-\d{2}-\d{2}"( data-type-plate-date[^>]*)>\d{2}\.\d{2}\.\d{4}/g,
+      '<time datetime="build-day"$1>build-day',
+    )
+    .replace(/^(<!DOCTYPE html>)<!--\n\+-[\s\S]*?\n-->/, '$1<!--title-block-->');
 
 function distFiles(): Record<string, string | null> {
   const files: Record<string, string | null> = {};
