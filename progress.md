@@ -1638,3 +1638,35 @@ Night queue (2–3 agents; editing tasks one after another; Fable first for go-l
 - [ ] I2 final integration with the full suite.
 - Agent cap (Valentin, 2026-12-22): up to 4 from 02:00 to 04:00, otherwise 2–3.
 - Running: TF (Opus), GD (Fable). Next: I2 final integration after both.
+
+## TF technical fixes (2026-12-22, ~02:10)
+- Commits 41af362 (.npmrc out of the index, ignored; docs/livegang.md note), bd4475c (concrete JPEG fallback in @supports not), 2f884c8 (no visible TODO: dimension line hidden without sizes, contact sentence only with CONTACT_EMAIL, placeholder tip dropped on PDFs, TODO marker stripped from the bake-time hints), 10d4a97 (OG images as JPEG, about 110 KB each instead of 780 KB; manifest refreshed incl. S3).
+- Gates in its copy: build 150 PDFs clean, check 0/0/0, prettier, test:content, check-links 0, check-pages axe 0; 814 specs passed, 1 flaky (bugs-k starter back link ~16px, for I2).
+- Not changed: unlinked original JPEGs in dist/_astro (eager glob in src/lib/photos.ts; risk > benefit).
+- For Valentin to confirm: the privacy page now names no contact until CONTACT_EMAIL is set (a must before go-live); the bake-time hints for 0,5×–2× stay visible as "schätzung", only the TODO marker is gone.
+- Copies: tf, tf-extra, tf-verify, tf-dist-before.
+- Orchestrator: aesthetik-integration now copies og/*.jpg too (e36b1bc).
+
+## Extra order for the night (Valentin, 2026-12-22, ~02:10, verbatim)
+"Zusatzauftrag für die Nacht. Ich habe noch einiges an Zeit. Du hast mittlerweile so viel Kontext, du weißt, was am besten für die Seite ist und in welche Richtung ich will. Nutz das. Ich gebe nichts Spezifisches vor, du entscheidest selbst.
+
+Alles als Testseiten oder Entwürfe unter /aesthetik/, an der echten Seite ändert sich dadurch nichts. Beim Modell: Fable ruhig lockerer verteilen, ich hab jetzt echt genug. Heute Nacht kann ruhig viel mit Fable laufen.
+
+1. Textur-Suche: Such im Web nach frei nutzbaren Texturen, lade Kandidaten herunter, notiere Quelle und Lizenz und zeig sie mir auf einer Testseite direkt auf meiner Seite eingesetzt, auch kombiniert.
+2. Weitere Grafiken wie der Laib: 3–4 Stück, mit Animation. Die Motive suchst du aus.
+3. "20 % besser": Schau auf die ganze Seite und zeig mir die Änderungen, die die Seite insgesamt nochmal deutlich besser machen, als Skizzen mit Vorher/Nachher.
+4. Erster Eindruck: nicht nur der Kopf der Startseite, sondern überall. Stellen, bei denen man beim ersten Sehen denkt "wow, das ist stark": richtig durchdacht, richtig schön, richtig gut designed, richtig ästhetisch. Entwürfe dafür.
+5. Bewegung: Die Animationen der Ästhetik-Runde waren fast alle schlecht, der Laib ist jetzt gut. Entwirf wenige, dafür richtig gute Bewegungen für die Seite, jeweils mit Varianten zum Vergleichen.
+6. PDF-Rezepte: prüfen, ob sie zum neuen Stand passen, und Gestaltungsvarianten zeigen.
+7. Handy: die Seite am Handy als eigenes Erlebnis, Entwürfe.
+8. Equipment: Das wollte ich eh nochmal anpassen und überarbeiten. Generell: Vorschläge, alles nochmal zu verbessern, was ich jetzt ein bisschen vernachlässigt habe und was vom Stil vielleicht noch hinterherhängt.
+9. Kleine Überraschungen: Details, die man erst beim zweiten Hinsehen entdeckt.
+10. Denk dir selbst noch weitere sinnvolle Aufträge aus und mach sie, je nachdem, ob noch Zeit übrig ist.
+
+Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für alles: was fertig ist, wo ich es ansehe und welche Fragen offen sind."
+
+### Plan (orchestrator)
+- Infra e36b1bc: every test page is a folder src/aesthetik/nacht/<slug>/ with Page.astro + meta.ts; index /aesthetik/nacht/ (linked from /aesthetik/). Common brief: scratchpad nacht-common.md.
+- Cap: up to 4 agents until 04:00 (GD counts), then 2–3.
+- Wave 1 (Fable): N1 texturen, N2 grafiken (3–4 animated drawings), N5 bewegung.
+- Queue: I2 integration (Opus, after GD), N4 erster-eindruck (Fable), N3 zwanzig-prozent (Fable), N7 handy (Fable), N8 equipment + neglected areas (Fable), N6 pdf (check Opus-level, variants Fable; one Fable agent), N9 details (Fable), N10 own tasks (candidates: 404 and empty states, print styles of the recipe page, recipe index page, footer/colophon, OG previews as designed objects).
