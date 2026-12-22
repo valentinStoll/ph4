@@ -94,10 +94,7 @@ const { title } = Astro.props;
     /* The concrete of the page (layer A, base.css). */
     background-color: var(--concrete-tint);
     background-blend-mode: multiply;
-    background-image: image-set(
-      url('/assets/concrete-a.avif') type('image/avif'),
-      url('/assets/concrete-a.jpg') type('image/jpeg')
-    );
+    background-image: var(--concrete-a);
     background-size: var(--tile-concrete) var(--tile-concrete);
     color: var(--ink);
   }

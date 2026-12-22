@@ -105,6 +105,13 @@ button {
  * the texture instead of swapping it (theme "Rohbau").
  */
 html {
+  /* Layer A once more as a property, for surfaces that lay the page's
+     concrete over the page (the bake mode, BakeMode.astro): a url() in a
+     component's scoped style does not resolve under a base path. */
+  --concrete-a: image-set(
+    url('/assets/concrete-a.avif') type('image/avif'),
+    url('/assets/concrete-a.jpg') type('image/jpeg')
+  );
   background-color: var(--concrete-tint);
   background-blend-mode: multiply;
   background-image: image-set(
