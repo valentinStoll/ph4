@@ -169,6 +169,15 @@ const chapters = [origin, menu, finder];
     padding-bottom: var(--page-end-gap);
   }
 
+  /* Z-04b (Valentin, 2026-12-22: "Übernehmen: … Z-04b"): on the flour page
+   * the cards are square. The radii of the menu cards and their rows are 0
+   * here, so the concentric radii inside them (src/styles/radii.css) are 0
+   * too; the home page keeps its round cards. */
+  .flour-page {
+    --radius-card: 0px;
+    --radius-row: 0px;
+  }
+
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .flour-page__intro {
       font-size: var(--fs-body);

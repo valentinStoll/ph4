@@ -184,7 +184,10 @@ test.describe('41/44. flour overview as menu cards', () => {
       .locator('[data-overview-row]')
       .first()
       .evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
-    expect(row).toBeCloseTo(card.radius - card.padding - card.border, 1);
+    // Z-04b (Valentin, 2026-12-22: "Übernehmen: … Z-04b"): the cards of the
+    // flour page are square, and so is everything nested in them.
+    expect(card.radius).toBe(0);
+    expect(row).toBe(Math.max(0, card.radius - card.padding - card.border));
   });
 
   test('leader on desktop; stacked without leader on mobile', async ({ page }, testInfo) => {
@@ -321,6 +324,8 @@ test.describe('47. photos per variant', () => {
   const heroPlaceholder = (page: Page) =>
     page.locator('.recipe-hero__photo .photo-placeholder:visible');
   const heroImage = (page: Page) => page.locator('.recipe-hero__photo img:visible');
+  /** N4-02 (Valentin, 2026-12-22): a loaf without its photo shows its dimension sheet. */
+  const heroSheet = (page: Page) => page.locator('.recipe-hero__photo .loaf-sheet:visible');
   const crumb = (page: Page) => page.locator('.recipe-aside__crumb:visible');
 
   test('BR-01: Landbrot and Weißbrot have the photos, Pain de Campagne "foto folgt"', async ({
@@ -345,9 +350,14 @@ test.describe('47. photos per variant', () => {
     await expect(heroPlaceholder(page)).toHaveCount(0);
     if (desktop) await expect(crumb(page).locator('img')).toHaveCount(1);
     await buttons.filter({ hasText: 'Pain de Campagne' }).click();
-    await expect(heroPlaceholder(page)).toHaveText('foto folgt');
+    // N4-02 and N2-02 (Valentin, 2026-12-22): the dimension sheet in the head,
+    // the crumb film in the crumb frame, both with the "foto folgt" tag.
+    await expect(heroSheet(page).locator('.photo-pending-tag')).toHaveText('foto folgt');
     await expect(heroImage(page)).toHaveCount(0);
-    if (desktop) await expect(crumb(page).locator('.photo-placeholder')).toHaveCount(1);
+    if (desktop) {
+      await expect(crumb(page).locator('.stipple-film')).toHaveCount(1);
+      await expect(crumb(page).locator('.photo-pending-tag')).toHaveText('foto folgt');
+    }
   });
 
   test('BR-02: only Dunkel mit Weizen + Dinkel has the photos', async ({ page }) => {
@@ -357,7 +367,8 @@ test.describe('47. photos per variant', () => {
       'Vollkornbrot, Dunkel mit Weizen + Dinkel',
     );
     await page.locator('.recipe-toggles [data-axis="basis"][data-value="mild"]').click();
-    await expect(heroPlaceholder(page)).toHaveText('foto folgt');
+    // N4-02 (Valentin, 2026-12-22): "bei Rezept ohne Foto (BR-02) übernehmen".
+    await expect(heroSheet(page).locator('.photo-pending-tag')).toHaveText('foto folgt');
   });
 
   // Round 12 (Valentin's answer): the toast photos show Buttertoast only; the
@@ -407,8 +418,10 @@ test.describe('47. photos per variant', () => {
   });
 
   test('placeholder: calm area in 4:3 with handwriting', async ({ page }, testInfo) => {
-    // 2026-12-20: Mischbrot has its photos; Bauernbrot shows the placeholder.
-    await open(page, 'rezepte/br-03-roggenmischbrot/?variante=herzhaft');
+    // N4-02 and N2-02 (Valentin, 2026-12-22): a loaf without its photos shows the
+    // dimension sheet and the crumb film; the handwritten placeholder stays on
+    // tray bakes without photos and measures (Focaccia).
+    await open(page, 'rezepte/br-06-focaccia/');
     const placeholder = heroPlaceholder(page);
     const box = (await placeholder.boundingBox())!;
     expect(Math.abs(box.width / box.height - 4 / 3)).toBeLessThan(0.02);
@@ -417,10 +430,14 @@ test.describe('47. photos per variant', () => {
         .locator('.photo-placeholder__label')
         .evaluate((el) => getComputedStyle(el).fontFamily),
     ).toContain('Leonie Handschrift');
-    // The crumb placeholder takes the ratio of the recipe's crumb photos
-    // (square here), so nothing jumps on a variant switch (Valentin, 2026-12-20).
+    // 2026-12-20: Mischbrot has its photos; Bauernbrot shows the sheet in 4:3.
+    await open(page, 'rezepte/br-03-roggenmischbrot/?variante=herzhaft');
+    const sheetBox = (await heroSheet(page).boundingBox())!;
+    expect(Math.abs(sheetBox.width / sheetBox.height - 4 / 3)).toBeLessThan(0.02);
+    // The crumb film takes the ratio of the recipe's crumb photos (square
+    // here), so nothing jumps on a variant switch (Valentin, 2026-12-20).
     if (!testInfo.project.name.startsWith('mobile')) {
-      const crumbBox = (await crumb(page).locator('.photo-placeholder').boundingBox())!;
+      const crumbBox = (await crumb(page).locator('.detail-photo__film').boundingBox())!;
       expect(Math.abs(crumbBox.width / crumbBox.height - 1)).toBeLessThan(0.02);
     }
   });
@@ -538,7 +555,7 @@ test.describe('42. concentric radii', () => {
     ).toBe('15px 9px');
   });
 
-  test('cards and their nested boxes use the system', async ({ page }, testInfo) => {
+  test('cards and their nested boxes use the system', async ({ page }) => {
     await open(page, 'mehl/');
     await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
     const radius = (selector: string) =>
@@ -546,12 +563,13 @@ test.describe('42. concentric radii', () => {
         .locator(selector)
         .first()
         .evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
-    expect(await radius('.menu-card')).toBe('20px');
-    expect(await radius('[data-overview-row]')).toBe('11px');
-    expect(await radius('[data-flour-row]')).toBe('11px');
-    const mobile = testInfo.project.name.startsWith('mobile');
-    expect(await radius('.menu-card .origin-video')).toBe(mobile ? '0px' : '7px');
-    expect(await radius('.menu-card .origin-video__media')).toBe(mobile ? '0px' : '1px');
+    // Z-04b (Valentin, 2026-12-22: "Übernehmen: … Z-04b"): on the flour page
+    // the card radius is 0, so the system gives 0 to every nested box.
+    expect(await radius('.menu-card')).toBe('0px');
+    expect(await radius('[data-overview-row]')).toBe('0px');
+    expect(await radius('[data-flour-row]')).toBe('0px');
+    expect(await radius('.menu-card .origin-video')).toBe('0px');
+    expect(await radius('.menu-card .origin-video__media')).toBe('0px');
   });
 });
 
