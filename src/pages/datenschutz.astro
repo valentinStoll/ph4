@@ -1,15 +1,26 @@
 ---
 /**
- * Datenschutz (round 5, block 20): a few whole sentences, no Impressum.
+ * Datenschutz (round 5, block 20): a few whole sentences.
  * Hosting via GitHub Pages with IP addresses in GitHub's server logs, no
  * cookies, no tracking, fonts served from this site. Valentin's e-mail
  * address is still a TODO(valentin) (CONTACT_EMAIL in src/config.ts); until it
  * is set the sentence with the address is left out, so no TODO text shows.
+ *
+ * Go-live (agent L, 2026-12-22): the factual additions from docs/livegang.md,
+ * part 2 (provider GitHub B.V., legal basis, transfer to the USA, storage
+ * period, sessionStorage of the navigation, links, rights, complaint, date)
+ * and a link to the Impressum. TODO(valentin): entwurf. The new sentences are
+ * drafts, not his words, and carry the "entwurf" mark; no legal advice.
  */
 import { CONTACT_EMAIL } from '../config';
+import { withBase } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import LegalSection from '../components/LegalSection.astro';
+import DraftTag from '../components/DraftTag.astro';
+
+const GITHUB_PRIVACY_URL =
+  'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
 ---
 
 <BaseLayout title="Datenschutz" description="Wie pH4 mit deinen Daten umgeht.">
@@ -19,7 +30,16 @@ import LegalSection from '../components/LegalSection.astro';
       <LegalSection id="verantwortlich" title="Verantwortlich">
         <p>
           Verantwortlich für diese Seite ist Valentin Stoll.
-          {CONTACT_EMAIL && <>Du erreichst mich per E-Mail unter {CONTACT_EMAIL}.</>}
+          {CONTACT_EMAIL && (
+            <>
+              Du erreichst mich per E-Mail unter{' '}
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+            </>
+          )}
+        </p>
+        <p>
+          Die Angaben zu mir stehen im <a href={withBase('/impressum/')}>Impressum</a>.
+          <DraftTag />
         </p>
       </LegalSection>
       <LegalSection id="hosting" title="Hosting">
@@ -28,11 +48,51 @@ import LegalSection from '../components/LegalSection.astro';
           aufrufst, speichert GitHub in seinen Server-Logs technische Daten, darunter deine
           IP-Adresse.
         </p>
+        <p>
+          Anbieter ist für Nutzer in der EU die GitHub B.V. in Amsterdam. GitHub nutzt die Daten, um
+          die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1
+          lit. f DSGVO: Ich habe ein berechtigtes Interesse daran, dass die Seite sicher und
+          zuverlässig erreichbar ist.
+          <DraftTag />
+        </p>
+        <p>
+          GitHub verarbeitet Daten auch in den USA und stützt sich dafür auf das EU-US Data Privacy
+          Framework und auf Standardvertragsklauseln. Ich selbst speichere nichts. Wie lange GitHub
+          die Daten aufbewahrt, steht in der{' '}
+          <a href={GITHUB_PRIVACY_URL}>Datenschutzerklärung von GitHub</a>.
+          <DraftTag />
+        </p>
       </LegalSection>
       <LegalSection id="cookies" title="Cookies, Tracking und Schriften">
         <p>
           pH4 setzt keine Cookies und nutzt kein Tracking. Die Schriften liegen auf dieser Seite
           selbst und werden nicht von fremden Servern geladen.
+        </p>
+        <p>
+          Das gilt auch für das Video auf der Mehlseite. Im Speicher deines Browsers
+          (sessionStorage) merkt sich die Seite nur, über welche Rezeptzeile du ein Rezept geöffnet
+          hast, damit der Weg zurück dort ansetzt. Das verlässt deinen Browser nicht und ist weg,
+          sobald du den Tab schließt.
+          <DraftTag />
+        </p>
+      </LegalSection>
+      <LegalSection id="links" title="Links">
+        <p>
+          Links zu anderen Seiten, etwa zu GitHub, übertragen erst Daten, wenn du sie anklickst.
+          Dann gilt die Datenschutzerklärung der Seite, auf der du landest.
+          <DraftTag />
+        </p>
+      </LegalSection>
+      <LegalSection id="rechte" title="Deine Rechte">
+        <p>
+          Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
+          Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Außerdem kannst du dich bei
+          einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).
+          <DraftTag />
+        </p>
+        <p>
+          Stand: Dezember 2026
+          <DraftTag />
         </p>
       </LegalSection>
     </div>
