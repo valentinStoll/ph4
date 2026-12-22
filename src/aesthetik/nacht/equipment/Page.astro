@@ -43,6 +43,12 @@ import { PANTRY_FLOURS } from '../../../lib/flourMixes';
 import { resolvePhoto } from '../../../lib/photos';
 import { getStarter } from '../../../lib/recipes';
 import printToday from './assets/print-heute.jpg';
+// Today's link previews, copied from a normal build (dist/og/): the dev server has no /og/ files.
+const ogToday = import.meta.glob<string>('./assets/og-heute/*.jpg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
 import { getTools, toolsOf } from './tools';
 
 const tools = await getTools();
@@ -585,7 +591,7 @@ const QUESTIONS = [
             height={630}
             name={`Link-Vorschau ${card.title}`}
             picture={{
-              src: withBase(`/og/${card.slug}.jpg`),
+              src: ogToday[`./assets/og-heute/${card.slug}.jpg`],
               alt: `Heute: die Link-Vorschau von ${card.title}, mit dem Weizenlaib.`,
             }}
           />
