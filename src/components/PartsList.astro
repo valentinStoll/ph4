@@ -126,8 +126,18 @@ const widths = amountWidths(variants);
         <tbody>
           {feed.rows.map((row, index) => (
             <tr class="starter-feed__row">
-              <td class="parts-list__pos">{position(index)}</td>
-              <td class="parts-list__name">{row.label}</td>
+              {/* The label heads its row. Without column heads the number left
+                  of it names its row header explicitly (axe td-has-header
+                  only looks left for row headers). */}
+              <td
+                class="parts-list__pos"
+                headers={feed.columns ? undefined : `${idPrefix}-row-${index + 1}`}
+              >
+                {position(index)}
+              </td>
+              <th scope="row" id={`${idPrefix}-row-${index + 1}`} class="parts-list__name">
+                {row.label}
+              </th>
               <td class="parts-list__amount">{row.value}</td>
               {row.extra !== undefined && (
                 <td class="parts-list__amount parts-list__extra">
@@ -335,7 +345,8 @@ const widths = amountWidths(variants);
     border-collapse: collapse;
   }
 
-  .parts-list__table td {
+  .parts-list__table td,
+  .parts-list__table tbody th {
     padding: 10px 12px;
     border-top: var(--rule-thin) solid var(--rule-soft-sheet);
     vertical-align: baseline;
@@ -426,6 +437,12 @@ const widths = amountWidths(variants);
   .parts-list__name {
     font-size: var(--fs-table);
     line-height: var(--lh-table);
+  }
+
+  /* A row head (feed tables) sets like the data cells beside it. */
+  .parts-list__table tbody th {
+    font-weight: inherit;
+    text-align: inherit;
   }
 
   /* Starter row: small mono code tag after the name. It never breaks inside;
@@ -574,7 +591,8 @@ const widths = amountWidths(variants);
 
     /* Three-column feed tables (Merkhilfe) fit 390px: tighter cells. */
     .parts-list--feed .parts-list__columns th,
-    .parts-list--feed .parts-list__table td {
+    .parts-list--feed .parts-list__table td,
+    .parts-list--feed .parts-list__table tbody th {
       padding-inline: 8px;
     }
 
@@ -583,7 +601,8 @@ const widths = amountWidths(variants);
       font-size: 9px;
     }
 
-    .parts-list__table td {
+    .parts-list__table td,
+    .parts-list__table tbody th {
       padding: 9px 12px;
       border-top-color: var(--ink);
     }

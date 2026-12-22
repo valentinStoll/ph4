@@ -956,7 +956,8 @@ test.describe('M-16 Merkhilfe column heads', () => {
         };
       };
       const heads = [...table.querySelectorAll('.parts-list__columns th')];
-      const firstRow = [...table.querySelectorAll('tbody tr:first-child td')];
+      // The label of a row is its row head (th), the other cells are td.
+      const firstRow = [...table.querySelectorAll('tbody tr:first-child > *')];
       return [2, 3].map((index) => ({
         head: (heads[index].textContent ?? '').trim(),
         headBox: textBox(heads[index]),
