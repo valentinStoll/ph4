@@ -115,7 +115,7 @@
   /* Loose flour dust (flour-ground.css): its shortest sway, the others
      are multiples; back and forth like a sine, slow at the turn, never a jolt. */
   --dur-flour: 43s;
-  --flour-drift: running; /* `paused`: no speck drifts, all dust lies still on the wall */
+  --flour-drift: paused; /* Valentin 2026-12-23: "Ganz still, kein Treiben mehr." `running` would let a part drift again */
   --ease-sway: cubic-bezier(0.37, 0, 0.63, 1);
   --delay-place: 0.05s; /* the amount roll starts this much later per place, from the right */
   --delay-intent: 0.07s; /* a hover preview waits this long, so sweeping across names does not flicker */

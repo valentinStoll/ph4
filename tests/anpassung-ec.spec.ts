@@ -105,47 +105,15 @@ test.describe('F-Staub b: flour dust in the ground', () => {
     });
   }
 
-  test('a part of it drifts: visibly, but slowly; still with reduced motion', async ({
-    page,
-  }, testInfo) => {
+  // Valentin, 2026-12-23: "Mehlstaub: Ganz still, kein Treiben mehr." The
+  // loose layers stay (switch --flour-drift in tokens.css) but do not move.
+  test('all dust lies still: no speck drifts', async ({ page }) => {
     await page.goto('/mehl/');
     const start = await page.evaluate(driftPositions);
-    const startedAt = Date.now();
     await page.waitForTimeout(2000);
     const end = await page.evaluate(driftPositions);
-    const seconds = (Date.now() - startedAt) / 1000;
     expect(start).toHaveLength(2);
-    const speeds = end.map(
-      ([x, y], index) => Math.hypot(x - start[index][0], y - start[index][1]) / seconds,
-    );
-    if (testInfo.project.name.endsWith('-reduced')) {
-      expect(speeds).toEqual([0, 0]);
-      return;
-    }
-    // Seen within a second or two (well over 2 px a second right after the
-    // page opens), and never faster than a calm 10 px a second.
-    for (const speed of speeds) {
-      expect(speed).toBeGreaterThan(2);
-      expect(speed).toBeLessThan(10);
-    }
-    // Only the compositor works: nothing but `translate` is animated.
-    const animated = await page.evaluate(() =>
-      document
-        .getAnimations()
-        .filter((animation) =>
-          (animation.effect as KeyframeEffect).target?.closest('[data-flour-ground]'),
-        )
-        .flatMap((animation) =>
-          (animation.effect as KeyframeEffect)
-            .getKeyframes()
-            .flatMap((frame) =>
-              Object.keys(frame).filter(
-                (key) => !['offset', 'computedOffset', 'easing', 'composite'].includes(key),
-              ),
-            ),
-        ),
-    );
-    expect([...new Set(animated)]).toEqual(['translate']);
+    expect(end).toEqual(start);
   });
 });
 
