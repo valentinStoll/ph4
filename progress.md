@@ -1720,3 +1720,8 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 - REAL-SITE FINDING: /impressum/ leads to the 404 (no Impressum page yet; LG recommended one). For the morning report.
 - Copy n-equipment; scratchpad n8/.
 - N10 first own task: N2 resumed for the 4th motif (blade scoring), which it had offered.
+
+### N6 PDF done
+- Commits 5b2ad2c, aaf2848. Page /aesthetik/nacht/pdf/: check of the 150 PDFs (one template src/pages/pdf/[sheet].astro): fits colours/fonts, no TODO/entwurf, one page each. Mismatches N6-P01 "24 0 °C" on all 10 Ciabatta sheets (fix: font-feature-settings "calt" 0 on digits, one line), P02 old lighter concrete, P03 old parts list, P04 no drawing/hydration, P05 no schedule, P06 handwriting is the rule, P07 built for screen (14,5 % ink). Variants with real sample PDFs: N6-A drawing sheet (title block, schedule, notes field), N6-B kitchen sheet (tick boxes, big temperatures), N6-C pocket fold A6. Picks: A as new PDF, fix P01 now, B as second button. 10 questions.
+- Copies n-pdf, n-pdf-tools, n-pdf-out, n-pdf-npmcache. Big shots in .shots/nacht/pdf/ (45 + 22 MB).
+- Started N10 Gesamtbild (Fable): one coherent "nächste Fassung", plan in 3 bands (before go-live / soon / later), question sheet with copy-all-answers button.
