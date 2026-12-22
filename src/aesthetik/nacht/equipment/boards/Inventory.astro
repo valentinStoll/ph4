@@ -39,8 +39,8 @@ const openAfter = open ? tools.indexOf(open) - (tools.indexOf(open) % 2) + 1 : -
     </div>
     <ul class="inv__facts eqb-mono">
       <li>{tools.length} teile</li>
-      <li>ein maßstab, 5 px pro cm</li>
-      <li>gefäße: links ansicht, rechts schnitt</li>
+      <li>ein maßstab, {phone ? '3' : '5'} px pro cm</li>
+      {!phone && <li>gefäße: links ansicht, rechts schnitt</li>}
     </ul>
   </header>
 
