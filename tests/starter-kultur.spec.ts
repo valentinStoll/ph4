@@ -133,6 +133,10 @@ test('culture field: fits the page at every width, no overflow', async ({ page }
     const aside = (await page.locator('.starter-aside').boundingBox())!;
     expect(box.x, where).toBeGreaterThanOrEqual(aside.x);
     expect(box.x + box.width, where).toBeLessThanOrEqual(aside.x + aside.width + 0.5);
+    // Centred under the photo, in its column (Valentin, 2026-12-22).
+    const photo = (await page.locator('.starter-aside__photo').boundingBox())!;
+    const offCentre = box.x + box.width / 2 - (photo.x + photo.width / 2);
+    expect(Math.abs(offCentre), where).toBeLessThanOrEqual(1);
     // The words end inside the drawing.
     const wordsEnd = await figure.evaluate((element) =>
       Math.max(
