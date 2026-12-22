@@ -38,8 +38,9 @@ const { title, description, ogImage = DEFAULT_OG_IMAGE, canonical, noindex = fal
 const fullTitle = title === SITE_NAME ? SITE_NAME : `${title} · ${SITE_NAME}`;
 if (!Astro.site) throw new Error('BaseLayout: `site` is not configured in astro.config.mjs');
 // Astro.url.pathname already includes the base.
-// Without PH4_SITE the site is the placeholder example.org: no canonical/og:url
-// then, and og:image stays a site-relative path instead of a fake domain.
+// Without PH4_SITE the site is only the astro.config.mjs fallback (the planned
+// domain, not yet live): no canonical/og:url then, and og:image stays a
+// site-relative path instead of an address that may not answer.
 const siteIsReal = Boolean(process.env.PH4_SITE);
 const canonicalUrl = canonical
   ? absoluteUrl(canonical, Astro.site)

@@ -5,8 +5,12 @@ import devPdf from './scripts/dev-pdf.mjs';
 import aesthetik, { AESTHETIK_DIST, aesthetikBuild } from './scripts/aesthetik-integration.mjs';
 
 // Deployment target is configurable so the GitHub Pages workflow can set
-// the final origin and sub-path without code changes.
-const site = process.env.PH4_SITE ?? 'https://example.org';
+// the final origin and sub-path without code changes. The fallback is the
+// planned domain (Valentin, 2026-12-22: "eigene Domain, ph4-sauerteig.de"),
+// at the root. It only names the origin for the sitemap: canonical, og:url,
+// the robots.txt sitemap line and the PDF address still appear only when
+// PH4_SITE is set, as the workflow does (docs/livegang.md, "Domain").
+const site = process.env.PH4_SITE ?? 'https://ph4-sauerteig.de';
 const base = process.env.PH4_BASE ?? '/';
 
 export default defineConfig({

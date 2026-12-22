@@ -43,6 +43,11 @@ jobs:
       - uses: actions/configure-pages@v5
 
       # Priority: workflow input > repository variable > default derived from the repo.
+      # The default (https://<owner>.github.io/<repo>/) works before the domain exists.
+      # Custom domain ph4-sauerteig.de (Valentin, 2026-12-22): set the repository
+      # variables PH4_SITE=https://ph4-sauerteig.de and PH4_BASE=/ and add the domain
+      # under Settings > Pages; steps in docs/livegang.md, "Domain". No CNAME file:
+      # with an Actions deploy GitHub ignores it.
       - name: Resolve site and base
         env:
           INPUT_SITE: ${{ inputs.site }}
