@@ -54,12 +54,13 @@ test.describe('home lessons', () => {
       expect(Math.abs(box!.width - section!.width)).toBeLessThan(2);
     }
     // Tags stay on tagged questions; untagged topics show none.
-    await expect(topics.nth(0).locator('.tag')).toHaveCount(0);
+    // Register (Valentin 2026-12-22): the kind is plain type, no `.tag` label.
+    await expect(topics.nth(0).locator('.faq-item__kind')).toHaveCount(0);
     await expect(
       topics
         .nth(1)
         .locator('.home-lessons__item', { hasText: 'Flüssigkeit' })
-        .locator('.faq-item__tag .tag'),
+        .locator('.faq-item__tag .faq-item__kind'),
     ).toHaveText('ging schief');
   });
 
@@ -130,6 +131,8 @@ test.describe('FAQ revision FQ1', () => {
     'Erste Schritte': [
       'Ich will anfangen. Was sollte ich wissen?',
       'Wie oft backe ich, und passt das in den Alltag?',
+      // Back in (Valentin 2026-12-22: "Die habe ich beide selbst formuliert").
+      'Was ist dein Lieblingsbrot?',
       'Was brauche ich am Anfang?',
       'Welches Equipment benutze ich?',
     ],
@@ -137,6 +140,7 @@ test.describe('FAQ revision FQ1', () => {
       'Woher bekomme ich einen Starter?',
       'Da steht Flüssigkeit auf meinem Starter. Ist der kaputt?',
       'Mein Starter ist zu früh fertig.',
+      'Was ist Discard, und muss ich den wegwerfen?',
       'Welcher Teil des Starters kommt zurück in den Kühlschrank?',
     ],
     'Teig & Gare': [
@@ -165,7 +169,7 @@ test.describe('FAQ revision FQ1', () => {
         heading: topic.querySelector('h3')!.textContent!.trim(),
         items: [...topic.querySelectorAll('.home-lessons__item')].map((item) => ({
           question: item.querySelector('.faq-item__question')!.firstChild!.textContent!.trim(),
-          tag: item.querySelector('.faq-item__tag .tag')?.textContent?.trim() ?? null,
+          tag: item.querySelector('.faq-item__tag .faq-item__kind')?.textContent?.trim() ?? null,
         })),
       })),
     );
@@ -188,25 +192,38 @@ test.describe('FAQ revision FQ1', () => {
         else expect(TAGS, question).toContain(tag);
       }
     }
-    // Only "ging schief" is filled; the other two are the outlined label.
-    await expect(page.locator('.home-lessons .tag--rule').first()).toHaveText('faustregel');
-    const rule = page.locator('.home-lessons .tag--rule').first();
-    const failed = page.locator('.home-lessons .tag--failed').first();
-    const ground = (tag: Locator) =>
-      tag.evaluate((element) => getComputedStyle(element).backgroundColor);
-    expect(await ground(rule)).not.toBe(await ground(failed));
+    // Register (Valentin 2026-12-22): only "ging schief" carries the blue,
+    // as a bar before the word.
+    const bar = (kind: Locator) =>
+      kind.evaluate((element) => getComputedStyle(element).borderLeftColor);
+    const rule = page.locator('.home-lessons .faq-item__kind', { hasText: 'faustregel' }).first();
+    const failed = page.locator('.home-lessons .faq-item__kind--failed').first();
+    await expect(failed).toHaveText('ging schief');
+    expect(await bar(rule)).not.toBe(await bar(failed));
   });
 
-  test('dropped questions are gone, the merged one keeps its sentence', async ({ page }) => {
+  test("Lieblingsbrot and Discard keep Valentin's wording, the merged question stays merged", async ({
+    page,
+  }) => {
     await open(page, '/');
     const lessons = page.locator('.home-lessons');
-    for (const gone of [
-      'Was ist dein Lieblingsbrot?',
-      'Was ist Discard, und muss ich den wegwerfen?',
-      'Welcher Fehler ist mir am häufigsten passiert?',
-    ]) {
-      await expect(lessons.locator('.faq-item__question', { hasText: gone })).toHaveCount(0);
-    }
+    const answerOf = (question: string) =>
+      lessons
+        .locator('.faq-item', {
+          has: page.locator('.faq-item__question', { hasText: question }),
+        })
+        .locator('.faq-item__answer');
+    await expect(answerOf('Was ist dein Lieblingsbrot?')).toHaveText(
+      'Momentan ist mein Lieblingsbrot das Saatenbrot. Aber ein klassisches, reines Weizenbrot ist auch immer richtig gut.',
+    );
+    await expect(answerOf('Was ist Discard, und muss ich den wegwerfen?')).toContainText(
+      'Schau einfach mal auf TikTok oder in Instagram-Reels.',
+    );
+    await expect(
+      lessons.locator('.faq-item__question', {
+        hasText: 'Welcher Fehler ist mir am häufigsten passiert?',
+      }),
+    ).toHaveCount(0);
     const oven = lessons.locator('.faq-item', {
       has: page.locator('.faq-item__question', { hasText: 'Mein Brot geht im Ofen kaum auf.' }),
     });
@@ -224,6 +241,7 @@ test.describe('FAQ design FQ2', () => {
     'Woher bekomme ich einen Starter?': 'ST-00',
     'Da steht Flüssigkeit auf meinem Starter. Ist der kaputt?': 'ST-00',
     'Mein Starter ist zu früh fertig.': 'ST-00',
+    'Was ist Discard, und muss ich den wegwerfen?': 'ST-00',
     'Welcher Teil des Starters kommt zurück in den Kühlschrank?': 'ST-00',
     'Geht es beim Toast auch ohne Kochstück?': 'BR-05',
     'Wie wird das Brot fluffiger?': 'MH-00',
@@ -235,7 +253,9 @@ test.describe('FAQ design FQ2', () => {
   test.describe('desktop', () => {
     test.use({ viewport: { width: 1512, height: 900 } });
 
-    test('questions start at the left edge, labels stand in two columns before the "+"', async ({
+    // Register (Fassung 3, Valentin 2026-12-22): the number column on the
+    // left, the question after it (60px column + 16px gap).
+    test('numbers on the left edge, labels stand in two columns before the "+"', async ({
       page,
     }) => {
       await open(page, '/');
@@ -247,17 +267,21 @@ test.describe('FAQ design FQ2', () => {
           const right = (selector: string) =>
             summary.querySelector(selector)?.getBoundingClientRect().right ?? null;
           return {
+            number: left('.faq-item__number'),
             question: left('.faq-item__question'),
-            tag: left('.faq-item__tag .tag'),
-            code: left('.faq-item__codes .tag'),
-            codeRight: right('.faq-item__codes .tag'),
+            tag: left('.faq-item__tag .faq-item__kind'),
+            code: left('.faq-item__codes .faq-item__code'),
+            codeRight: right('.faq-item__codes .faq-item__code'),
             questionRight: right('.faq-item__question'),
             plus: left('.faq-item__plus'),
           };
         }),
       );
       expect(rows.length).toBeGreaterThanOrEqual(20);
-      for (const row of rows) expect(Math.abs(row.question! - section.x)).toBeLessThan(1);
+      for (const row of rows) {
+        expect(Math.abs(row.number! - section.x)).toBeLessThan(1);
+        expect(Math.abs(row.question! - section.x - 76)).toBeLessThan(1);
+      }
       const tagLefts = new Set(rows.filter((row) => row.tag !== null).map((row) => row.tag));
       const codeLefts = new Set(rows.filter((row) => row.code !== null).map((row) => row.code));
       expect(tagLefts.size).toBe(1);
@@ -279,7 +303,7 @@ test.describe('FAQ design FQ2', () => {
           items
             .map((item) => [
               item.querySelector('.faq-item__question')!.firstChild!.textContent!.trim(),
-              [...item.querySelectorAll('.faq-item__codes .tag')]
+              [...item.querySelectorAll('.faq-item__codes .faq-item__code')]
                 .map((code) => code.textContent!.trim())
                 .join(' '),
             ])
@@ -287,7 +311,7 @@ test.describe('FAQ design FQ2', () => {
         ),
       );
     expect(codes).toEqual(REFS);
-    await expect(page.locator('.home-lessons .faq-item__codes .tag').first()).toHaveCSS(
+    await expect(page.locator('.home-lessons .faq-item__codes .faq-item__code').first()).toHaveCSS(
       'text-transform',
       'none',
     );
@@ -346,7 +370,7 @@ test.describe('FAQ design FQ2', () => {
     await open(page, '/');
     const key = page.locator('.home-lessons__key');
     await expect(key.locator('.tag')).toHaveText(['ging schief', 'abkürzung', 'faustregel']);
-    await expect(key.locator('.home-lessons__kind-count')).toHaveText(['6', '6', '5']);
+    await expect(key.locator('.home-lessons__kind-count')).toHaveText(['6', '6', '6']);
     const visible = () =>
       page
         .locator('.home-lessons__item')
@@ -363,26 +387,26 @@ test.describe('FAQ design FQ2', () => {
             .filter((heading) => (heading as HTMLElement).offsetParent !== null)
             .map((heading) => heading.textContent!.trim()),
         );
-    expect((await visible()).length).toBe(21);
+    expect((await visible()).length).toBe(23);
 
     // Keyboard: the boxes are real checkboxes, Space ticks them.
     const rule = key.getByRole('checkbox', { name: /faustregel/ });
     await rule.focus();
     await page.keyboard.press('Space');
     await expect(rule).toBeChecked();
-    expect(await visible()).toEqual(Array(5).fill('faustregel'));
-    // "Starter" has no rule of thumb, "Erste Schritte" no kind at all.
-    expect(await headings()).toEqual(['Teig & Gare', 'Backen & Aufbewahren']);
+    expect(await visible()).toEqual(Array(6).fill('faustregel'));
+    // "Erste Schritte" has no kind at all (Discard is the starter's rule of thumb).
+    expect(await headings()).toEqual(['Starter', 'Teig & Gare', 'Backen & Aufbewahren']);
 
     // A second tick adds its questions.
     await key.getByRole('checkbox', { name: /ging schief/ }).check({ force: true });
-    expect((await visible()).length).toBe(11);
+    expect((await visible()).length).toBe(12);
     expect(await headings()).toEqual(['Starter', 'Teig & Gare', 'Backen & Aufbewahren']);
 
     // No tick: everything again.
     await rule.uncheck({ force: true });
     await key.getByRole('checkbox', { name: /ging schief/ }).uncheck({ force: true });
-    expect((await visible()).length).toBe(21);
+    expect((await visible()).length).toBe(23);
 
     // A question called by its anchor shows even when the filter would hide it.
     await rule.check({ force: true });
@@ -411,16 +435,21 @@ test.describe('FAQ design FQ2', () => {
   test.describe('phone', () => {
     test.use({ viewport: { width: 390, height: 844 } });
 
-    test('labels in one line above the question, no sideways scroll', async ({ page }) => {
+    test('number and labels in one line above the question, no sideways scroll', async ({
+      page,
+    }) => {
       await open(page, '/');
       const item = page.locator(TOAST);
-      const tag = (await item.locator('.faq-item__tag .tag').boundingBox())!;
-      const code = (await item.locator('.faq-item__codes .tag').boundingBox())!;
+      const number = (await item.locator('.faq-item__number').boundingBox())!;
+      const tag = (await item.locator('.faq-item__tag .faq-item__kind').boundingBox())!;
+      const code = (await item.locator('.faq-item__codes .faq-item__code').boundingBox())!;
       const question = (await item.locator('.faq-item__question').boundingBox())!;
       expect(Math.abs(tag.y - code.y)).toBeLessThan(2);
+      expect(Math.abs(number.y - tag.y)).toBeLessThan(2);
+      expect(tag.x).toBeGreaterThan(number.x + number.width);
       expect(code.x).toBeGreaterThan(tag.x + tag.width);
       expect(tag.y + tag.height).toBeLessThanOrEqual(question.y);
-      expect(Math.abs(tag.x - question.x)).toBeLessThan(1);
+      expect(Math.abs(number.x - question.x)).toBeLessThan(1);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
@@ -428,7 +457,7 @@ test.describe('FAQ design FQ2', () => {
     });
   });
 
-  test('the starter page shows its four questions and leads on to the topic', async ({ page }) => {
+  test('the starter page shows its questions and leads on to the topic', async ({ page }) => {
     await open(page, '/starter/');
     const block = page.locator('[data-page-questions="ST-00"]');
     await expect(block.getByRole('heading', { level: 2 })).toHaveText('Was ich gelernt habe');
@@ -436,8 +465,10 @@ test.describe('FAQ design FQ2', () => {
       Object.keys(REFS).filter((question) => REFS[question] === 'ST-00'),
     );
     // Its own code is not repeated, the kind stays.
-    await expect(block.locator('.tag--code')).toHaveCount(0);
-    await expect(block.locator('.faq-item__tag .tag')).toHaveCount(4);
+    await expect(block.locator('.faq-item__code')).toHaveCount(0);
+    await expect(block.locator('.faq-item__tag .faq-item__kind')).toHaveCount(5);
+    // The same numbers as in the full list on the home page.
+    await expect(block.locator('.faq-item__number')).toHaveText(['06', '07', '08', '09', '10']);
     const first = block.locator('.faq-item').first();
     expect(await isOpen(first)).toBe(false);
     await first.locator('summary').focus();
@@ -450,16 +481,42 @@ test.describe('FAQ design FQ2', () => {
     );
   });
 
-  test('a recipe shows its own questions, a recipe without any shows none', async ({ page }) => {
-    await open(page, '/rezepte/br-05-sauerteig-toast/');
-    const block = page.locator('[data-page-questions="BR-05"]');
-    await expect(block.locator('.faq-item__question')).toHaveText([
-      'Geht es beim Toast auch ohne Kochstück?',
-      'Der Toast geht in der Form nicht bis zum Deckel auf.',
-    ]);
-    await open(page, '/rezepte/br-01-weizenbrot/');
-    await expect(page.locator('[data-page-questions]')).toHaveCount(0);
-    await expect(page.locator('.faq-item')).toHaveCount(0);
+  // Valentin 2026-12-22: "Beim Starter finde ich es okay, bei den Broten
+  // nicht. [...] Bei den Broten also bitte nicht." Back to the state before
+  // FQ2: the recipe pages only lead to the full list.
+  test('recipe pages show no questions, only "Noch Fragen?"', async ({ page }) => {
+    for (const path of ['/rezepte/br-05-sauerteig-toast/', '/rezepte/br-02-vollkornbrot/']) {
+      await open(page, path);
+      await expect(page.locator('[data-page-questions]'), path).toHaveCount(0);
+      await expect(page.locator('.faq-item'), path).toHaveCount(0);
+      await expect(page.locator('.lessons-link').first(), path).toHaveAttribute(
+        'href',
+        `${basePath()}#gelernt`,
+      );
+    }
+  });
+
+  test('register: running numbers 01 to 23 down the list', async ({ page }) => {
+    await open(page, '/');
+    const numbers = await page.locator('.home-lessons .faq-item__number').allTextContents();
+    expect(numbers).toEqual(
+      Array.from({ length: 23 }, (_, index) => String(index + 1).padStart(2, '0')),
+    );
+    // The labels are plain type: no frame, no ground.
+    const kind = page.locator('.home-lessons .faq-item__kind').first();
+    await expect(kind).toHaveCSS('border-top-width', '0px');
+    await expect(kind).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  });
+
+  test('feeding answer: fed when taken out, fed again in the morning (draft)', async ({ page }) => {
+    await open(page, '/');
+    const item = page.locator('#frage-wie-oft-backe-ich-und-passt-das-in-den-alltag');
+    await item.locator('summary').click();
+    const paragraph = item.locator('.faq-item__answer p').nth(1);
+    await expect(paragraph).toContainText(
+      'Abends den Starter rausstellen und direkt füttern, morgens nochmal füttern und am Nachmittag einmal kurz den Teig machen.',
+    );
+    await expect(paragraph.locator('.draft-tag')).toHaveCount(1);
   });
 
   test('the page blocks pass axe', async ({ page }) => {
