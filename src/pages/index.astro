@@ -485,6 +485,18 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
       margin: 0;
     }
 
+    /* Phone pass (Valentin, 2026-12-22: "Startseite, Umbruch bei 'Starter'"):
+     * the heading is a section heading like the others, the poster size of
+     * Z-01 on one line; the break of the wide layout is off. */
+    .home-starter__full :global(.home-starter__heading) {
+      font-size: var(--fs-display-xl);
+      line-height: var(--section-heading-leading);
+    }
+
+    .home-starter__full :global(.home-starter__heading br) {
+      display: none;
+    }
+
     /* Round 12, block 71: the gap every home section has on phones
      * (--section-gap, 30px). 2026-12-21: the FAQ follows the recipes and
      * brings its own gap on top, so none below. */

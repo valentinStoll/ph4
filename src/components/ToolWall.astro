@@ -474,7 +474,18 @@ const measureOf = (tool: (typeof tools)[number]) =>
       padding: var(--section-gap) 0 0;
     }
 
+    /* Phone pass (2026-12-22): the wall is the size container of its
+     * phone layout (one row of pieces and a sheet in two columns on a wide
+     * phone layout, rows of three on a narrow one). */
+    .tool-wall {
+      container: tool-wall / inline-size;
+    }
+
+    /* At 360px heading and kicker do not fit one line: the kicker wraps
+     * under the heading instead of leaving the page. */
     .tool-wall__head {
+      flex-wrap: wrap;
+      gap: 4px var(--space-xs);
       margin-bottom: 12px;
     }
 
@@ -536,6 +547,44 @@ const measureOf = (tool: (typeof tools)[number]) =>
 
     .tool-wall__block-name dd {
       font-size: 26px;
+    }
+
+    /* The large drawing stands in the middle of its sheet. */
+    .tool-wall__large {
+      justify-content: center;
+    }
+
+    /* A narrow phone: three pieces a row and two in the last (not 3, 4 and
+     * one alone), each row spread over the plate. */
+    @container tool-wall (max-width: 560px) {
+      .tool-wall__pieces {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        justify-items: center;
+        align-items: end;
+        gap: 30px 0;
+      }
+
+      .tool-wall__item {
+        grid-column: span 2;
+      }
+
+      .tool-wall__item:nth-child(n + 7) {
+        grid-column: span 3;
+      }
+    }
+
+    /* A wide phone layout (phone on its side, 600–767px): drawing and title
+     * block side by side, the text under both. */
+    @container tool-wall (min-width: 600px) {
+      .tool-wall__sheet {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        align-items: center;
+      }
+
+      .tool-wall__block {
+        margin-top: 0;
+      }
     }
 
     .tool-wall__text {

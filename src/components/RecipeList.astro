@@ -39,7 +39,10 @@ const { recipes } = Astro.props;
     // Round 12, block 70: the preview takes the photo's own ratio, never cut.
     const loaf = data.photos ? resolvePhoto(data.photos.loaf) : undefined;
     const photoRatio = loaf ? `${loaf.width} / ${loaf.height}` : '4 / 3';
-    const longestWord = Math.max(...data.title.split(/[\s-]+/).map((word) => word.length));
+    // Phone pass (2026-12-22): a name with a hyphen of its own ("Sauerteig-Toast")
+    // counts as one word, so it stays on one line at 360px too and the two
+    // longest names share one size.
+    const longestWord = Math.max(...data.title.split(/\s+/).map((word) => word.length));
     const mobileNameSize =
       longestWord > 11 ? `min(52px, calc((100vw - 36px) / ${longestWord * 0.5}))` : undefined;
     return (

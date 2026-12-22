@@ -149,5 +149,25 @@ const { heading, sentence, link } = FLOUR_PAGE.homeBlock;
       grid-column: 3 / -1;
       border-bottom: var(--rule) solid var(--ink);
     }
+
+    /* Phone pass (2026-12-22): a wide phone layout (phone on its side,
+     * 600–767px) has room for the whole shelf: five bags on one line. */
+    .home-flour-block :global(.home-flour-block__sheet) {
+      container: flour-shelf / inline-size;
+    }
+
+    @container flour-shelf (min-width: 540px) {
+      .home-flour-block__bags {
+        grid-template-columns: repeat(5, calc(var(--bag-width) + var(--bag-gutter))) minmax(0, 1fr);
+      }
+
+      .home-flour-block__place:nth-child(3) {
+        grid-column: auto;
+      }
+
+      .home-flour-block__bags::after {
+        grid-column: 6 / -1;
+      }
+    }
   }
 </style>

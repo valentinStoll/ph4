@@ -222,6 +222,26 @@ const PRESELECTED_FLOUR: PantryFlourId = 'hell';
       grid-column: 3 / -1;
     }
 
+    /* Phone pass (2026-12-22): a wide phone layout (phone on its side,
+     * 600–767px) has room for the whole shelf: five bags on one line. */
+    .finder__shelf {
+      container: flour-shelf / inline-size;
+    }
+
+    @container flour-shelf (min-width: 540px) {
+      .finder__bags {
+        grid-template-columns: repeat(5, calc(var(--bag-width) + var(--bag-gutter))) minmax(0, 1fr);
+      }
+
+      .finder__place:nth-child(3) {
+        grid-column: auto;
+      }
+
+      .finder__bags::after {
+        grid-column: 6 / -1;
+      }
+    }
+
     .finder__breads {
       margin-top: 28px;
     }
