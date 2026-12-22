@@ -166,8 +166,10 @@ const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
   }
 
   .home-lessons__kind-input:checked + .home-lessons__kind-box {
-    background: var(--ink);
-    box-shadow: inset 0 0 0 2px var(--paper);
+    /* An ink square with a paper ring inside the frame; drawn with the
+     * padding box, the built CSS carries no box-shadow (smoke spec). */
+    padding: 2px;
+    background: var(--ink) content-box;
   }
 
   /* Keyboard focus: the accent outline of form controls (base.css), drawn
