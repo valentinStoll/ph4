@@ -2169,3 +2169,7 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Gates: build 150 PDFs 0 warnings, /ph4/ and domain builds 0 warnings, build:aesthetik, check 0/0/0, prettier, test:content, texte, check-links 0. Full suite 5772 passed, 1 failed (nacht-handy:152 desktop-reduced timeout under load, 6/6 alone), 1594 skipped.
 - After B1/B3: TEXTE.md, starter + dust baselines, manifest, full suite. Open: unused public/assets/dither-*.png. Copies i5, i5b, i5-*.log, i5b-*.log.
 - Started T2 (other page texts).
+
+### B3 done (Fable)
+- 5d37bb6: drifting layers were position: fixed (stayed while the wall scrolled); now page-long layers in the same container as the lying dust, scroll with the concrete; slow drift kept relative to the wall (3–8 px/s). Translate only, no JS, reduced motion still, no dust in print/forced colours. Proof: 300 px scroll → 0 changed pixels on /mehl/ at six widths, /starter/, recipe (shots .shots/anpassungen/b3/). Scroll frame time unchanged (median 16.7 ms). Switch prepared: tokens.css `--flour-drift: paused` stills it fully (assumption "fest" = scrolls with the wall, drift stays; ask Valentin). Manifest changes; no baselines. SPEC §7 updated by the orchestrator. Copies b3, b3-dist-before, b3-scripts.
+- Started G (Fable): seed-crust and finger-test drawings.
