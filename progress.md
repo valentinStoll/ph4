@@ -1729,3 +1729,8 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 ### N2 second pass done
 - Commit 72ad8ae: N2-04 Einschneiden (5,5 s): the floured dough of the home loaf from 52° above, blade draws one slightly curved cut with a small hook, the cut gapes behind it, flour tears in short cracks; ends where the home loaf starts. Place: the bake step of the work plan (today has a step drawing there: add or replace?). 16 900 dots, 77 kB. Questions now 8 on the page.
 - Started V (Opus, read-only): verifies every night page in the aesthetics build (1280/390, console errors, frames load, motion replays, reduced motion).
+
+### N9 Details done
+- Commits f6257a5, 4d74a49. Page /aesthetik/nacht/details/: 12 details on the real pages in frames, each with "heute / mit detail" and "zeig mir wo": N9-01 type plate counts days since a fixed start date (fixes GD's "angesetzt" finding; needs Valentin's date), N9-02 true scale under the loaf, N9-03 footer rule as pH scale with 4 marked, N9-04 total dough weight row, N9-05 punch mark on PDFs, N9-06 revision triangle, N9-07 selection colour of paper/ink, N9-08 real mm grid in PDFs, N9-09 construction lines on hover (bowl only), N9-10 "winter" underlined Dec–Feb, N9-11 water line in the hydration field, N9-12 title block in the console. Top 3: 01, 02, 03. 13 questions.
+- Caveats: pH 4 (3,5–4,3) for ripe sourdough from the agent's knowledge, not looked up; example date 01.03.2025 and step 060 are marked examples (TODO(valentin)).
+- Copy n-details.

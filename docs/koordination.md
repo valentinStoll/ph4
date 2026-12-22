@@ -23,7 +23,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 |---|---|---|
 | V Prüfung Nachtseiten (Opus) | verify every night page works (read-only, report) | none (report only) |
 | N10 Gesamtbild (Fable) | night round: one coherent picture, 3-band plan, question sheet | src/aesthetik/nacht/gesamtbild/, tests/nacht-gesamtbild.spec.ts, docs/aesthetik/nacht/gesamtbild.md |
-| N9 Details (Fable) | night round: small surprises | src/aesthetik/nacht/details/, tests/nacht-details.spec.ts, docs/aesthetik/nacht/details.md |
 
 ## Anfragen
 
@@ -33,6 +32,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| N9 Details (Fable) | night round: 12 small surprises | f6257a5, 4d74a49 |
 | N2 Grafiken (Fable) | night round: 4 animated stipple drawings | ac2408a, 9967dac, 72ad8ae |
 | N6 PDF (Fable) | night round: PDF check + 3 sheet variants | 5b2ad2c, aaf2848 |
 | N8 Equipment (Fable) | night round: equipment in 3 places, half sections, 5 neglected spots | 0bc7cc9, bb6998c |
