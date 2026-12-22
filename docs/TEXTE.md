@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-22. Gesamt: **1492 Texte**, davon **419 fertig**, **1060 Entwurf**, **13 TODO(valentin)**.
+Stand: 2026-12-22. Gesamt: **1488 Texte**, davon **419 fertig**, **1056 Entwurf**, **13 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -1014,7 +1014,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 
 Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
-148 Texte: 24 fertig, 124 Entwurf, 0 TODO(valentin).
+146 Texte: 24 fertig, 122 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1088,7 +1088,6 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Arbeitsplan „An einem Tag“ · 020 · Dauer · br-05-sauerteig-toast.md › plans.tag.steps[1].duration | 1 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · 030 · Arbeitsgang · br-05-sauerteig-toast.md › plans.tag.steps[2].text | Das Kochstück mit Mehl, Haferdrink, Starter und Zucker mischen und 30 min ruhen lassen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 030 · Dauer · br-05-sauerteig-toast.md › plans.tag.steps[2].duration | 30 min | Entwurf |
-| Arbeitsplan „An einem Tag“ · 030 · Randnotiz · br-05-sauerteig-toast.md › plans.tag.steps[2].note | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 040 · Arbeitsgang · br-05-sauerteig-toast.md › plans.tag.steps[3].text | Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 040 · Randnotiz · br-05-sauerteig-toast.md › plans.tag.steps[3].note | salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 050 · br-05-sauerteig-toast.md › plans.tag.steps[4].phase | Mittags | Entwurf |
@@ -1114,7 +1113,6 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 | Arbeitsplan „Über Nacht“ · 030 · Dauer · br-05-sauerteig-toast.md › plans.nacht.steps[2].duration | 1 h | Entwurf |
 | Arbeitsplan „Über Nacht“ · 040 · Arbeitsgang · br-05-sauerteig-toast.md › plans.nacht.steps[3].text | Das Kochstück mit Mehl, Haferdrink, Starter und Zucker mischen und 30 min ruhen lassen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 040 · Dauer · br-05-sauerteig-toast.md › plans.nacht.steps[3].duration | 30 min | Entwurf |
-| Arbeitsplan „Über Nacht“ · 040 · Randnotiz · br-05-sauerteig-toast.md › plans.nacht.steps[3].note | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 050 · Arbeitsgang · br-05-sauerteig-toast.md › plans.nacht.steps[4].text | Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 050 · Randnotiz · br-05-sauerteig-toast.md › plans.nacht.steps[4].note | salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 060 · br-05-sauerteig-toast.md › plans.nacht.steps[5].phase | Mittags | Entwurf |
@@ -1171,7 +1169,7 @@ Seite /rezepte/br-05-sauerteig-toast/. Quelle: br-05-sauerteig-toast.md.
 
 Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 
-102 Texte: 18 fertig, 82 Entwurf, 2 TODO(valentin).
+100 Texte: 18 fertig, 80 Entwurf, 2 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1211,7 +1209,6 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Arbeitsplan „An einem Tag“ · 010 · Dauer · br-06-focaccia.md › plans.tag.steps[0].duration | 3–6 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 020 · br-06-focaccia.md › plans.tag.steps[1].phase | Mittags | Entwurf |
 | Arbeitsplan „An einem Tag“ · 020 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[1].text | Mehl, Wasser und Starter mischen. Dann Salz und 15 ml Olivenöl einarbeiten. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 020 · Randnotiz · br-06-focaccia.md › plans.tag.steps[1].note | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 020 · zweite Randnotiz · br-06-focaccia.md › plans.tag.steps[1].extraNote | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 030 · br-06-focaccia.md › plans.tag.steps[2].phase | Nachmittags | Entwurf |
 | Arbeitsplan „An einem Tag“ · 030 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[2].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten. Ab dem Starter gerechnet dauert die Stockgare etwa 5 h. | Entwurf |
@@ -1233,7 +1230,6 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Arbeitsplan „Über Nacht“ · 020 · Dauer · br-06-focaccia.md › plans.nacht.steps[1].duration | 3–6 h | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 030 · br-06-focaccia.md › plans.nacht.steps[2].phase | Mittags | Entwurf |
 | Arbeitsplan „Über Nacht“ · 030 · Arbeitsgang · br-06-focaccia.md › plans.nacht.steps[2].text | Mehl, Wasser und Starter mischen. Dann Salz und 15 ml Olivenöl einarbeiten. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 030 · Randnotiz · br-06-focaccia.md › plans.nacht.steps[2].note | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 030 · zweite Randnotiz · br-06-focaccia.md › plans.nacht.steps[2].extraNote | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 040 · Arbeitsgang · br-06-focaccia.md › plans.nacht.steps[3].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 040 · Dauer · br-06-focaccia.md › plans.nacht.steps[3].duration | 3–4 h | Entwurf |

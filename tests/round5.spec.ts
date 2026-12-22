@@ -726,9 +726,10 @@ test.describe('19. recipe margin notes', () => {
       FOLD,
       BASKET,
     ],
-    'br-05-sauerteig-toast': [AUTOLYSE, KNEAD],
+    // Valentin, 2026-12-22: the autolyse note is removed from BR-05 and BR-06; there the
+    // starter is already in the mixing step.
+    'br-05-sauerteig-toast': [KNEAD],
     'br-06-focaccia': [
-      AUTOLYSE,
       SALT,
       FOLD,
       'mit geölten fingern in die ecken schieben und kleine kuhlen in den teig drücken.',
