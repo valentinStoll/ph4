@@ -1736,7 +1736,7 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 - Copy n-details.
 - Started G Livegang-Generalprobe (Opus): build as the workflow, Pages-like checks, Lighthouse (DoD ≥95), German runbook → docs/livegang-probe.md.
 
-### N10 Gesamtbild done (~04:30)
+### N10 Gesamtbild done (~04:10)
 - Commits 4742b3c, 53cffc4. Page /aesthetik/nacht/gesamtbild/: #fassung (heute / vor dem Livegang = band a / nächste Fassung, composed live from N1, N3, N9 modules, stills of N4/N2/N6), #widersprueche (12 conflicts decided: one new black = N4-04 dark field; Z-04a, round cards stay; printing via PDF N6-A; T-01 not T-02; N5-03c before N7-01; equipment first in the FAQ), #plan (band a ≈ 1 day before go-live: N6-P01 "24 0", N8-08 Impressum, Z-03, Z-01, Z-02, N7-07, N9-01, link-preview words, N9-07, N9-03; band b ≈ 10 days; band c later), #fragen: 87 questions deduplicated with recommendations, "antworten kopieren" (localStorage only).
 - Its 3 questions: build band a before go-live? only one new black? photos for recipes without image before go-live?
 - Copy n-gesamtbild; scratchpad n10/.
