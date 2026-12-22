@@ -550,6 +550,22 @@ if (starter.photo) {
 }
 row('Schriftfeld · objekt (nur Desktop) · starter.astro', `objekt / ${starter.title}`, F);
 row('Schriftfeld · blatt · starter.astro', `blatt / ${starter.code}`, F);
+// Type plate and culture field (agent I3, 2026-12-22): the plate's kind and
+// field names are Valentin's (2026-12-22: "sauerteigkultur weizen";
+// "lagerung" statt "lager", ansonsten passt es"); the values come from the
+// list "Fütterung" above, the date is today's.
+row('Typenschild · Art (zwei Zeilen) · TypePlate.astro › KIND', 'sauerteigkultur / weizen', F);
+row(
+  'Typenschild · Feldnamen · TypePlate.astro › FIELD_LABELS',
+  'angesetzt / mehl / fütterung / lagerung',
+  F,
+);
+row('Typenschild · vorgelesen · TypePlate.astro › DRAFT_NAME', `Typenschild ${starter.code}`, E);
+row(
+  'Kultur (Mikroskop-Bild) · Bildunterschrift · CultureField.astro › DRAFT_CAPTION',
+  'Weizensauerteig unter dem Mikroskop, als Schema: Hefezellen und Milchsäurebakterien, ungefähr im echten Größenverhältnis.',
+  E,
+);
 row('Hauptteil · Überschrift · starter.astro', 'So füttere ich ihn', F);
 starter.sections.forEach((section, i) => {
   row(
@@ -664,6 +680,13 @@ const flours = YAML.parse(readFileSync('src/content/flours/flours.yaml', 'utf8')
     F,
   );
 }
+// Sieve drawing (agent I3, 2026-12-22): all words approved (point 6 "Die
+// neuen Wörter passen."; 2026-12-22 "Die Wörter hatte ich freigegeben").
+row(
+  'Sieb-Zeichnung · Wörter · SieveDiagram.astro › PART_LABELS / sieveDiagram.ts',
+  'mehlkörper / schale / keimling / gemahlen / fein gesiebt / grob gesiebt / ungesiebt',
+  F,
+);
 row(
   'Übergang 01 → 02 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.originToMenu',
   'aus diesen mehlen backe ich meine brote',
