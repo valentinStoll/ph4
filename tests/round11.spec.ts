@@ -33,20 +33,38 @@ test.describe('67. Über pH4', () => {
     await open(page, '');
     const about = page.locator('[data-home-section="about"]');
     await expect(about.locator('h2')).toHaveText('Über pH4');
-    await expect(about.locator('.home-about__text p')).toHaveText(ABOUT_PARAGRAPHS);
+    // N8-07 (Valentin 2026-12-22: "N8-07 und N8-08 passen, übernehmen"): the
+    // same words in the same order, in two columns; the last two sentences
+    // stand on their own line in his hand.
+    const BY_HAND = "Es ist wirklich nicht so deep. Probier's einfach aus.";
+    const last = ABOUT_PARAGRAPHS.at(-1)!;
+    expect(last.endsWith(BY_HAND)).toBe(true);
+    await expect(about.locator('.home-about__text p')).toHaveText([
+      ...ABOUT_PARAGRAPHS.slice(0, -1),
+      last.slice(0, -BY_HAND.length).trim(),
+      BY_HAND,
+    ]);
+    await expect(about.locator('.home-about__hand')).toHaveText(BY_HAND);
     const subheading = about.locator('.home-about__text h3');
     await expect(subheading).toHaveText('Wie alles angefangen hat');
-    // Between paragraph 3 and 4.
+    // Between paragraph 3 and 4: the intro is the first column, the story the second.
     const order = await about
-      .locator('.home-about__text > *')
-      .evaluateAll((elements) => elements.map((element) => element.tagName));
-    expect(order).toEqual(['P', 'P', 'P', 'H3', 'P', 'P', 'P']);
+      .locator('.home-about__column')
+      .evaluateAll((columns) =>
+        columns.map((column) => [...column.children].map((element) => element.tagName)),
+      );
+    expect(order).toEqual([
+      ['P', 'P', 'P'],
+      ['H3', 'P', 'P', 'P', 'P'],
+    ]);
     // The site's in-text subheading style (starter page, FAQ answers).
     await expect(subheading).toHaveCSS('text-transform', 'uppercase');
     await expect(subheading).toHaveCSS('font-size', '24px');
   });
 
-  test('photo frame: right of the whole section on desktop, above the text on phones', async ({
+  // N8-07 (Valentin 2026-12-22: "übernehmen"): the photo stands in the head,
+  // right of the large heading, above the rule; the text follows below.
+  test('photo frame: right of the heading in the head, the text below it', async ({
     page,
   }, testInfo) => {
     await open(page, '');
@@ -60,12 +78,8 @@ test.describe('67. Über pH4', () => {
     expect(box.width / box.height).toBeCloseTo(1, 1);
     const head = (await about.locator('h2').boundingBox())!;
     const text = (await about.locator('.home-about__text').boundingBox())!;
-    if (isMobile(testInfo.project.name)) {
-      expect(box.y).toBeGreaterThanOrEqual(head.y + head.height);
-      expect(text.y).toBeGreaterThanOrEqual(box.y + box.height);
-    } else {
-      expect(box.x).toBeGreaterThanOrEqual(text.x + text.width);
-      expect(Math.abs(box.y - head.y)).toBeLessThan(4);
-    }
+    expect(box.x).toBeGreaterThanOrEqual(head.x + head.width);
+    expect(text.y).toBeGreaterThanOrEqual(box.y + box.height);
+    expect(box.width).toBe(isMobile(testInfo.project.name) ? 120 : 230);
   });
 });

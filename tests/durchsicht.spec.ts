@@ -144,14 +144,11 @@ test.describe('tablets, 768–1023px', () => {
   test('home: the loaf note stays clear of the wordmark', async ({ page }) => {
     await page.goto(BASE);
     await page.evaluate(() => document.fonts.ready);
-    const gap = await page.evaluate(() => {
-      const wordmark = document.querySelector('.home-wordmark')!.getBoundingClientRect();
-      const note = document
-        .querySelector('.home-intro__note .margin-note__text')!
-        .getBoundingClientRect();
-      return note.top - wordmark.bottom;
-    });
-    expect(gap).toBeGreaterThanOrEqual(0);
+    // N4-01 (Valentin 2026-12-22: "N4-01 übernehmen"): on an upright tablet
+    // the loaf overlaps the wordmark's lower edge and the loaf note is left
+    // out, as in the approved draft (HomeIntro.astro); the wordmark note stays.
+    await expect(page.locator('.home-intro__note')).toBeHidden();
+    await expect(page.locator('.home-wordmark')).toBeVisible();
   });
 });
 

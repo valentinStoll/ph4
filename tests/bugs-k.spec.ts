@@ -104,8 +104,11 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
         .first()
         .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
     const section = await size('#gelernt');
-    const topic = await size('.home-lessons__topic-heading');
     // Size jump (2402b): the topic is the event, larger than the section heading.
+    // Since the register entry view (N4-06, Valentin 2026-12-22: "N4-06 …
+    // umsetzen"; SPEC §4.6) the jump is the topic's stencil number (112px,
+    // phones 56px) beside its name in Display 30px (phones 28px).
+    const topic = await size('.home-lessons__topic-number');
     expect(topic).toBeGreaterThan(section);
     const heading = (await page.locator('#gelernt').boundingBox())!;
     const firstTopic = (await page.locator('.home-lessons__topic-heading').first().boundingBox())!;
@@ -218,7 +221,10 @@ test('B-098: no tap highlight', async ({ page }) => {
 
 test.describe('B-099: one "foto folgt" placeholder style', () => {
   test('label centred, no doubled frame', async ({ page }) => {
-    await open(page, 'rezepte/br-03-roggenmischbrot/');
+    // Night round (Valentin 2026-12-22, N4-02 and N2-02): loaves without a
+    // photo show the dimension sheet and the crumb film instead of the frame;
+    // tin and tray bakes keep it, so the frame is checked on the focaccia.
+    await open(page, 'rezepte/br-06-focaccia/');
     const placeholders = page.locator('.photo-placeholder');
     expect(await placeholders.count()).toBeGreaterThan(0);
     for (const placeholder of await placeholders.all()) {
@@ -242,7 +248,9 @@ test.describe('B-099: one "foto folgt" placeholder style', () => {
   test('aesthetics 2207a: the large places are a dashed 2px frame without a light area', async ({
     page,
   }) => {
-    await open(page, 'rezepte/br-01-weizenbrot/');
+    // BR-01 shows the dimension sheet since N4-02 (Valentin 2026-12-22); the
+    // focaccia keeps the large frame.
+    await open(page, 'rezepte/br-06-focaccia/');
     const hero = page.locator('.recipe-hero__photo .photo-placeholder:visible').first();
     await expect(hero).toHaveCSS('border-top-style', 'dashed');
     await expect(hero).toHaveCSS('border-top-width', '2px');

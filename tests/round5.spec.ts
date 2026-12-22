@@ -128,9 +128,12 @@ test.describe('3. recipes and flour variants', () => {
     const info = page.locator('.recipe-variant-info [data-variant="malzig"]');
     await expect(info).toBeVisible();
     await expect(info).not.toContainText('noch nicht gebacken');
-    await expect(page.locator('.recipe-hero__photo .photo-placeholder:visible')).toHaveText(
-      'foto folgt',
-    );
+    // N4-02 (Valentin 2026-12-22: "Das Maßblatt steht da, wo der Laib normalerweise
+    // steht"): a loaf without its photo shows the dimension sheet, "foto folgt"
+    // stays as a note on it (N2-02: '"foto folgt" soll noch als Hinweis stehen').
+    const sheet = page.locator('.recipe-hero__photo .loaf-sheet:visible');
+    await expect(sheet).toHaveCount(1);
+    await expect(sheet.locator('.loaf-sheet__pending')).toHaveText('foto folgt');
     // Valentin, 2026-12-20: Pain de Campagne is the default, so its PDF is the plain one.
     await expect(page.locator('[data-pdf-link]').first()).toHaveAttribute(
       'href',
