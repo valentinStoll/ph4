@@ -1,12 +1,19 @@
 ---
 /**
  * Home intro (SPEC §4 item 2, Final-Start; Valentin round 5, block 9): the
- * lead paragraph on the left, the oven-spring loaf with dimension line and
- * margin note on the right. No button: the starter section right below has
- * the only starter button. The loaf column spans from the viewport centre to
- * the right edge; wordmark, text and loaf stay above the fold at 1512×860.
- * The note's arrow tip is anchored on the loaf. Mobile portrait: text, then
- * the loaf.
+ * lead paragraph and the oven-spring loaf with dimension line and margin
+ * note. No button: the starter section right below has the only starter
+ * button. The note's arrow tip is anchored on the loaf's ear.
+ *
+ * N4-01 "Der Laib steht vor der Wand" (Valentin, 2026-12-22: "übernehmen"):
+ * the loaf stands in front of the wordmark and covers part of the "4". It is
+ * placed in em of the wordmark (`--wm`, `--loaf-x`, `--loaf-y`, `--loaf-w`
+ * from the home page's `.home-front`, src/lib/homeFront.ts), so it keeps its
+ * place on the letters at every width. Laptop and desktop: loaf right, lead
+ * under "pH" on the left. Phones and tablets upright: the loaf overlaps the
+ * wordmark's lower edge, the whole loaf on the first screen, the lead below;
+ * the loaf note has no room above the ear there and is left out, as in the
+ * approved draft (only the wordmark note stays).
  */
 import OvenSpringLoaf from './OvenSpringLoaf.astro';
 import DimensionLine from './DimensionLine.astro';
@@ -30,10 +37,10 @@ import LoafSign from '../aesthetik/2208-loaf-sign/LoafSign.astro';
         anchored
         arrowDirection="down-right"
         arrowPosition="end"
-        arrowSize={[56, 110]}
+        arrowSize={[44, 110]}
         arrowHeight="var(--loaf-arrow-h)"
         maxWidth="19em"
-        size={17}
+        size={15}
         rotate={-3}
         class="home-intro__note"
       >
@@ -57,41 +64,41 @@ import LoafSign from '../aesthetik/2208-loaf-sign/LoafSign.astro';
 </section>
 
 <style>
-  /* Intro: the loaf column is half the row, i.e. it starts at the horizontal
-   * centre of the viewport and is pinned right. The loaf is taller than the
-   * old 34vh cap, so the intro is pulled up by the extra height into the
-   * empty space right of the wordmark (the wordmark ends left of the centre);
-   * the CTA and the loaf's dimension line keep their place above the fold.
-   * Percent margins refer to the row width: loaf height = 50 % × 581/900. */
+  /* The loaf's place: em of the wordmark, from the top of the home front
+   * (its 8px top padding is the wordmark's margin). */
   .home-intro {
-    --loaf-column: 50%;
-    --loaf-lift: max(0px, calc(50% * 581 / 900 - 34vh));
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--loaf-column);
-    gap: var(--grid-gutter);
-    align-items: end;
-    margin-top: calc(-1 * var(--loaf-lift));
-    padding: clamp(16px, 2.8vh, 48px) 0 var(--space-2xl);
+    --loaf-top: calc(8px + var(--loaf-y) * var(--wm));
+    --loaf-height: calc(var(--loaf-w) * var(--wm) * 581 / 900);
+    /* Room under the loaf for the dimension line and its label. */
+    --loaf-foot: 64px;
+    /* From the top of the intro (the wordmark's bottom) to the end of the loaf. */
+    min-height: calc(
+      var(--loaf-top) + var(--loaf-height) + var(--loaf-foot) - 8px - 0.82 * var(--wm)
+    );
+    padding: 0 0 var(--space-2xl);
   }
 
-  /* Only the lead now (no button): it sits at the loaf's middle. */
+  /* Laptop and desktop: the lead under "pH", left of the loaf. */
   .home-intro__text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    align-self: center;
+    max-width: calc(var(--loaf-x) * var(--wm) - var(--grid-gutter));
+    padding-top: clamp(16px, 2.6vh, 32px);
   }
 
-  /* The lead in the larger intro size (Valentin round 5). */
   .home-intro__lead {
     max-width: 52ch;
     font-size: var(--fs-lead);
     line-height: var(--lh-body);
   }
 
+  /* In front of the wordmark (and its hole, homeFront.ts), behind the notes. */
   .home-intro__loaf {
-    position: relative;
-    padding: 36px 0 64px;
+    position: absolute;
+    z-index: 1;
+    left: calc(var(--loaf-x) * var(--wm));
+    top: var(--loaf-top);
+    width: calc(var(--loaf-w) * var(--wm));
+    margin: 0;
+    padding: 0 0 var(--loaf-foot);
   }
 
   .home-intro__loaf-art {
@@ -100,14 +107,15 @@ import LoafSign from '../aesthetik/2208-loaf-sign/LoafSign.astro';
 
   /* The arrow tip stops on the upper edge of the ear, on the light floured
    * cap just above the dark burst: in the burst the head could not be seen
-   * (full review). Re-aimed for V-B (Valentin, 2026-12-22): at 72 % across the
-   * ear's edge is at 16 % of the last frame (phones: 80 % / 18 %). The note's
-   * arrow tip is anchored to the same point. */
+   * (full review). Re-aimed for V-B (Valentin, 2026-12-22): at 80 % across the
+   * ear's edge is at 18 % of the last frame. N4-01: this far right, so the
+   * note's text clears the stem of the "4". The note's arrow tip is anchored
+   * to the same point. */
   .home-intro__loaf-art {
-    --ear-x: 72%;
-    --ear-y: 16%;
+    --ear-x: 80%;
+    --ear-y: 18%;
     /* Long enough that the note text clears the loaf's top edge. */
-    --loaf-arrow-h: 150px;
+    --loaf-arrow-h: 120px;
   }
 
   .home-intro__ear {
@@ -123,72 +131,80 @@ import LoafSign from '../aesthetik/2208-loaf-sign/LoafSign.astro';
     --anchor-y: var(--ear-y);
   }
 
-  /* Tablets upright (768–1023px wide, tall; full review): the wordmark fills
-   * the row and the loaf is not lifted beside it, so the note above the loaf
-   * needs room of its own under the wordmark (it lay on the "4"). */
-  @media (min-width: 768px) and (max-width: 1023px) and (min-height: 650px) {
-    .home-intro__loaf {
-      padding-top: 104px;
-    }
-
-    .home-intro__loaf-art {
-      --loaf-arrow-h: 110px;
+  /* Narrower laptops: a little less room between the "4" and the ear. */
+  @media (max-width: 1279px) {
+    .home-intro__loaf-art :global(.home-intro__note .margin-note__text) {
+      font-size: calc(14px * var(--hand-scale));
     }
   }
 
+  @media (max-width: 1099px) {
+    .home-intro__loaf-art :global(.home-intro__note .margin-note__text) {
+      font-size: calc(12px * var(--hand-scale));
+    }
+  }
+
+  /* Phones and tablets upright: the lead below the loaf, its measure and the
+   * wordmark note (index.astro, --front-note-end). */
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .home-intro {
-      --loaf-lift: 0px;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-m);
-      padding: 14px 0 0;
+      min-height: 0;
+      padding: 0;
+    }
+
+    .home-intro__text {
+      max-width: none;
+      padding-top: calc(var(--front-note-end) - 8px - 0.82 * var(--wm) + 24px);
     }
 
     .home-intro__lead {
       font-size: 18px;
     }
 
-    .home-intro__loaf {
-      padding-top: 72px;
-    }
-
-    .home-intro__loaf-art {
-      --ear-x: 80%;
-      --ear-y: 18%;
-      --loaf-arrow-h: 110px;
-    }
-
-    .home-intro__loaf-art :global(.home-intro__note .margin-note__text) {
-      font-size: calc(12px * var(--hand-scale));
+    .home-intro__loaf-art :global(.home-intro__note) {
+      display: none;
     }
   }
 
-  /* Phone landscape (short touch viewport): text left, loaf right, loaf sized
-   * by the viewport height (SPEC §4); the note arrow is lengthened by the ear
-   * height so the note text stays above the loaf (B-037). */
+  @media (min-width: 768px) and (max-width: 1023px) and (min-height: 650px) {
+    .home-intro {
+      min-height: 0;
+      padding-bottom: var(--space-xl);
+    }
+
+    .home-intro__text {
+      max-width: 60ch;
+      padding-top: calc(var(--front-note-end) - 8px - 0.82 * var(--wm) + 32px);
+    }
+
+    .home-intro__loaf-art :global(.home-intro__note) {
+      display: none;
+    }
+  }
+
+  /* Phones lying: the loaf beside the wordmark as on laptops; the lead in
+   * the column right of the loaf, under the wordmark note (index.astro); the
+   * loaf note has no room between the "4" and the ear and is left out. */
   @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
     .home-intro {
-      --loaf-w: calc(50vh * 900 / 581);
-      /* The intro rises beside the wordmark (its height: 0.8 line height + 10px margin),
-         so wordmark, intro text and the loaf's top share the first screen (B-053). */
-      --loaf-lift: calc(var(--wordmark-size, 27vh) * 0.8 + 46px);
-      grid-template-columns: minmax(0, 1fr) min(var(--loaf-w), 60%);
-      gap: var(--grid-gutter);
-      align-items: end;
+      min-height: calc(
+        var(--loaf-top) + var(--loaf-height) + var(--loaf-foot) - 8px - 0.82 * var(--wm)
+      );
+      padding-bottom: var(--space-l);
+    }
+
+    .home-intro__text {
+      position: absolute;
+      z-index: 2;
+      top: calc(8px + 0.42 * var(--wm));
+      left: calc((var(--loaf-x) + var(--loaf-w)) * var(--wm) + var(--grid-gutter));
+      right: 0;
+      max-width: none;
       padding-top: 0;
     }
 
     .home-intro__lead {
       font-size: var(--fs-body);
-    }
-
-    .home-intro__loaf {
-      padding-top: 72px;
-      padding-bottom: 56px;
-    }
-
-    .home-intro__loaf-art {
-      --loaf-arrow-h: calc(var(--loaf-w) * 581 / 900 * 0.22 + 64px);
     }
   }
 </style>

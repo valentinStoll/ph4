@@ -23,6 +23,7 @@ import { findPhoto } from '../lib/photos';
 import { getGeneralFaq, getLessonTopics, getVisibleRecipes, getStarter } from '../lib/recipes';
 import { SITE_NAME } from '../config';
 import { withBase } from '../lib/url';
+import { homeFrontCss } from '../lib/homeFront';
 
 const recipes = await getVisibleRecipes();
 const starter = (await getStarter()).data;
@@ -35,35 +36,43 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
 
 <BaseLayout title={SITE_NAME} description={META_DESCRIPTIONS.home}>
   <div class="page home">
-    <div class="home-wordmark-row">
-      <Reveal as="h1" trigger="load" class="home-wordmark" data-home-section="wordmark">
-        pH4
-      </Reveal>
-      <!-- Valentin round 5: what the name means, arrow at the wordmark. -->
-      <MarginNote
-        arrowDirection="left"
-        arrowWidth={48}
-        size={16}
-        rotate={-2.6}
-        class="home-wordmark-note home-wordmark-note--wide"
-      >
-        {HOME_INTRO.wordmarkNote}
-      </MarginNote>
-      <!-- Mobile: no room beside the wordmark, so the note sits under it,
-           arrow pointing up at it (only one of the two is displayed). -->
-      <MarginNote
-        arrowDirection="up"
-        arrowWidth={30}
-        tipAt="var(--wordmark-mid, 36%)"
-        size={13}
-        rotate={-2}
-        class="home-wordmark-note home-wordmark-note--narrow"
-      >
-        {HOME_INTRO.wordmarkNote}
-      </MarginNote>
-    </div>
+    <!-- N4-01 (Valentin, 2026-12-22: "übernehmen"): wordmark, notes and intro
+         are one composition, measured in em of the wordmark (homeFront.ts). -->
+    <div class="home-front">
+      <div class="home-wordmark-row">
+        <Reveal as="h1" trigger="load" class="home-wordmark" data-home-section="wordmark">
+          pH4
+        </Reveal>
+        <!-- Valentin round 5: what the name means, arrow at the wordmark. -->
+        <MarginNote
+          arrowDirection="left"
+          arrowWidth={40}
+          size={16}
+          rotate={-2.6}
+          class="home-wordmark-note home-wordmark-note--wide"
+        >
+          {HOME_INTRO.wordmarkNote}
+        </MarginNote>
+        <!-- Phones and tablets upright: the loaf stands on the wordmark's lower
+             edge, so the note sits under the loaf and its arrow climbs left of
+             the loaf to the "p" (only one of the two is displayed). -->
+        <MarginNote
+          anchored
+          arrowDirection="up-left"
+          arrowSize={[18, 160]}
+          arrowHeight="var(--front-note-arrow)"
+          maxWidth="16em"
+          size={13}
+          rotate={-2}
+          class="home-wordmark-note home-wordmark-note--narrow"
+        >
+          {HOME_INTRO.wordmarkNote}
+        </MarginNote>
+      </div>
 
-    <HomeIntro />
+      <HomeIntro />
+    </div>
+    <Fragment set:html={`<style>${homeFrontCss()}</style>`} />
 
     <section class="home-starter" aria-label="Starter" data-home-section="starter">
       <!-- Code row, animated jar, stage rows, the only starter button on the
@@ -137,57 +146,58 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
 </BaseLayout>
 
 <style>
-  /* Giant stencil wordmark (Final-Start: 50vw, line-height .82), bounded by
-   * the viewport height so wordmark, loaf and CTA fit above the fold
-   * (SPEC §4, laptop 1512×860). */
-  /* Wordmark with the handwritten name note beside it (Valentin round 5).
-   * Round 5, block 25: the note is centred on the wordmark's height (lifted a
-   * little, so it stays clear of the loaf note) and its left arrow points at
-   * the letters' middle; on mobile the note sits under the wordmark and its
-   * up arrow points at the middle of the letters (--wordmark-mid). */
-  .home-wordmark-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .home-wordmark-row :global(.home-wordmark-note) {
-    flex: 0 1 15em;
+  /* N4-01 "Der Laib steht vor der Wand" (Valentin, 2026-12-22: "übernehmen"):
+   * the wordmark almost twice as large, painted on the wall; the loaf
+   * (HomeIntro) stands in front of it and cuts its hole into the "4"
+   * (homeFront.ts, the CSS under the markup). `--wm` is the wordmark's font
+   * size: laptop and desktop as large as the first screen allows with the
+   * whole loaf and its measure in it (1512×860, SPEC §4) and the loaf inside
+   * the text column; phones and tablets upright: the wordmark fills the
+   * width. The front is the size container (cqw) and the place of the loaf
+   * and the notes. */
+  .home-front {
+    --wm: min(
+      calc((100svh - 168px) / (var(--loaf-y) + var(--loaf-w) * 581 / 900)),
+      calc(100cqw / (var(--loaf-x) + var(--loaf-w)))
+    );
+    /* The loaf's bottom edge, from the front's top. */
+    --front-loaf-end: calc(8px + (var(--loaf-y) + var(--loaf-w) * 581 / 900) * var(--wm));
     position: relative;
-    z-index: 1;
+    container-type: inline-size;
+    padding-top: 8px;
   }
 
+  .home-wordmark-row {
+    display: block;
+  }
+
+  /* Beside the "4.", at the top right; its arrow points at the 4. */
   .home-wordmark-row :global(.home-wordmark-note--wide) {
-    align-self: center;
-    top: -28px;
-    margin-left: 4px;
+    position: absolute;
+    z-index: 2;
+    top: calc(8px + 0.16 * var(--wm));
+    right: 0;
+    width: min(15em, calc(100% - 1.47 * var(--wm) - 4px));
   }
 
   .home-wordmark-row :global(.home-wordmark-note--narrow) {
     display: none;
   }
 
-  /* Tablets upright (full review): the wordmark fills the row, the note
-   * beside it was six words high. It stands under the wordmark as on phones. */
-  @media (min-width: 768px) and (max-width: 1023px) and (min-height: 650px) {
-    .home-wordmark-row {
-      flex-wrap: wrap;
-    }
-
-    .home-wordmark-row :global(.home-wordmark-note--wide) {
-      display: none;
-    }
-
-    .home-wordmark-row :global(.home-wordmark-note--narrow) {
-      display: flex;
-      flex: 1 1 100%;
-      margin: 6px 0 0;
-    }
+  /* Phones and tablets upright: the note under the loaf's measure, its arrow
+   * from there up to the stem of the "p" (0.1em in, its foot at 0.8em). */
+  .home-wordmark-row :global(.home-wordmark-note--narrow) {
+    --anchor-x: calc(0.1 * var(--wm));
+    --anchor-y: calc(8px + 0.8 * var(--wm));
+    z-index: 2;
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .home-wordmark-row {
-      flex-wrap: wrap;
+    .home-front {
+      --wm: calc(100cqw / 1.44);
+      /* The note's text under the measure's label (its bottom 112px under the loaf). */
+      --front-note-arrow: calc(var(--front-loaf-end) + 112px - 8px - 0.8 * var(--wm));
+      --front-note-end: calc(8px + 0.8 * var(--wm) + var(--front-note-arrow));
     }
 
     .home-wordmark-row :global(.home-wordmark-note--wide) {
@@ -196,19 +206,61 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
 
     .home-wordmark-row :global(.home-wordmark-note--narrow) {
       display: flex;
-      flex: 1 1 100%;
-      margin: 0;
+    }
+
+    /* Phones lying: the loaf beside the wordmark, sized by the height. */
+    @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
+      /* A column right of the loaf is kept for the lead (HomeIntro). */
+      .home-front {
+        --wm: min(
+          calc((100svh - 150px) / (var(--loaf-y) + var(--loaf-w) * 581 / 900)),
+          calc(100cqw / 2.9)
+        );
+      }
+
+      .home-wordmark-row :global(.home-wordmark-note--wide) {
+        top: calc(8px + 0.04 * var(--wm));
+        left: calc((var(--loaf-x) + var(--loaf-w)) * var(--wm) + var(--grid-gutter));
+        width: auto;
+      }
+
+      .home-wordmark-row :global(.home-wordmark-note--wide) {
+        display: flex;
+        max-width: 15em;
+      }
+
+      .home-wordmark-row :global(.home-wordmark-note--narrow) {
+        display: none;
+      }
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) and (min-height: 650px) {
+    .home-front {
+      --wm: calc(100cqw / 1.44);
+      --front-note-arrow: calc(var(--front-loaf-end) + 116px - 8px - 0.8 * var(--wm));
+      --front-note-end: calc(8px + 0.8 * var(--wm) + var(--front-note-arrow));
+    }
+
+    .home-wordmark-row :global(.home-wordmark-note--wide) {
+      display: none;
+    }
+
+    .home-wordmark-row :global(.home-wordmark-note--narrow) {
+      display: flex;
     }
   }
 
   .home :global(.home-wordmark) {
-    margin: 8px 0 0 -6px;
+    width: 1.47em;
+    margin: 0 0 0 -0.03em;
     font-family: var(--font-stencil);
     font-weight: 900;
-    font-size: clamp(240px, 45vh, 50vw);
+    font-size: var(--wm);
     line-height: 0.82;
     letter-spacing: -0.01em;
     text-transform: uppercase;
+    white-space: nowrap;
   }
 
   /* Worn print (Valentin round 5): a barely visible white speck texture on
@@ -378,23 +430,6 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .home :global(.home-wordmark) {
-      margin: 10px 0 0;
-      font-size: 43vw;
-      line-height: 0.8;
-    }
-
-    /* Phone landscape: wordmark sized by height, not width (B-038). */
-    @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
-      .home {
-        --wordmark-size: min(43vw, 27vh);
-      }
-
-      .home :global(.home-wordmark) {
-        font-size: var(--wordmark-size);
-      }
-    }
-
     /* Starter: heading and sentence first, then jar, stage rows and the
      * button (the jar's text column dissolves into its grid). */
     .home-starter {

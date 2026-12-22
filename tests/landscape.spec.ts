@@ -111,7 +111,7 @@ test('landscape: home loaf is capped by height and the note text clears the loaf
         left: note.left,
         right: note.right,
       },
-      cta: { right: cta.right },
+      cta: { left: cta.left },
       label: { top: label.top + scrollY },
     };
   });
@@ -122,7 +122,9 @@ test('landscape: home loaf is capped by height and the note text clears the loaf
     geometry.note.right > geometry.loaf.left &&
     geometry.note.left < geometry.loaf.right;
   expect(overlapsLoaf).toBe(false);
-  expect(geometry.cta.right).toBeLessThanOrEqual(geometry.loaf.left + 1);
+  // N4-01 (Valentin, 2026-12-22): the loaf stands in front of the wordmark,
+  // the lead in the column right of it.
+  expect(geometry.cta.left).toBeGreaterThanOrEqual(geometry.loaf.right - 1);
   expect(geometry.label.top).toBeGreaterThan(geometry.loaf.bottom);
 });
 

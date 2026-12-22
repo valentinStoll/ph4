@@ -163,7 +163,10 @@ test('desktop: the loaf column starts at the horizontal centre or right of it', 
     .boundingBox())!;
   const viewport = page.viewportSize()!;
   expect(loaf.x).toBeGreaterThanOrEqual(viewport.width / 2 - 1);
-  expect(loaf.width).toBeGreaterThan(viewport.width * 0.4);
+  // N4-01 (Valentin, 2026-12-22: "übernehmen"): the loaf stands in front of the
+  // larger wordmark, sized in em of it (src/lib/homeFront.ts), a little
+  // narrower than the old half column.
+  expect(loaf.width).toBeGreaterThan(viewport.width * 0.35);
 });
 
 test('mobile: the row at the viewport centre is active and shows its photo', async ({

@@ -110,6 +110,40 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
           } else if (note.closest('.home-wordmark-row')) {
             label = 'wordmark';
             block = document.querySelector('.home-wordmark')!;
+            // N4-01 (Valentin, 2026-12-22: "übernehmen"): the loaf covers the
+            // lower half of the "4", so the side note points at the upper half
+            // (15 to 50 % of the height); on phones the note stands under the
+            // loaf and its arrow climbs to the foot of the "p" (first quarter
+            // of the width, just below the letters).
+            const word = pageRect(block.getBoundingClientRect());
+            if (note.dataset.direction === 'left') {
+              const textRange = document.createRange();
+              textRange.selectNodeContents(block);
+              const textRight =
+                Math.max(...[...textRange.getClientRects()].map((r) => r.right)) + window.scrollX;
+              const zone = {
+                x0: textRight,
+                x1: textRight + 80,
+                y0: word.y + word.height * 0.15,
+                y1: word.y + word.height * 0.5,
+              };
+              target = {
+                x: Math.min(Math.max(tip.x, zone.x0), zone.x1),
+                y: Math.min(Math.max(tip.y, zone.y0), zone.y1),
+              };
+            } else {
+              const zone = {
+                x0: word.x,
+                x1: word.x + word.width * 0.25,
+                y0: word.y + word.height * 0.9,
+                y1: word.y + word.height + 16,
+              };
+              target = {
+                x: Math.min(Math.max(tip.x, zone.x0), zone.x1),
+                y: Math.min(Math.max(tip.y, zone.y0), zone.y1),
+              };
+            }
+            return { label: `${label}-${index}`, tip, target, box };
           } else {
             label = 'step';
             block = note
@@ -203,7 +237,10 @@ async function checkNotes(
 test('home: wordmark and loaf notes point at their targets', async ({ page }, testInfo) => {
   await page.goto(basePath());
   // Round 5: the jar has scale labels instead of a note (tests/round5.spec.ts).
-  await checkNotes(page, testInfo, ['wordmark', 'loaf'], 'home');
+  // N4-01: on phones the loaf overlaps the wordmark's lower edge and its note
+  // has no room above the ear, so only the wordmark note is shown there.
+  const labels = testInfo.project.name.startsWith('mobile') ? ['wordmark'] : ['wordmark', 'loaf'];
+  await checkNotes(page, testInfo, labels, 'home');
 });
 
 test('starter page: stage and section notes point at their targets', async ({ page }, testInfo) => {
@@ -294,7 +331,10 @@ for (const path of OVERLAP_PAGES) {
         for (const r of range.getClientRects())
           if (r.width > 0) lines.push(shrink(r, `"${node.textContent!.trim().slice(0, 30)}"`));
       }
-      const wordmark = document.querySelector('.home-wordmark');
+      // N4-01 (Valentin, 2026-12-22): the notes of the home front stand inside
+      // the giant wordmark's box, beside or under its letters; that they
+      // cover no letter is checked on the pixels in tests/home-front.spec.ts.
+      const wordmark = document.querySelector('.home-wordmark:not(.home-front *)');
       if (wordmark) lines.push(shrink(wordmark.getBoundingClientRect(), 'wordmark'));
       const found: string[] = [];
       noteBoxes.forEach((boxes, index) => {
