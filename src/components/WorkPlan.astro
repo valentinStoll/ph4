@@ -46,6 +46,12 @@
  * a narrower table the box stands under the text). On a phone it stands
  * under the text, before the duration. The phase column holds the phase name
  * only, and no step has a row of drawings.
+ *
+ * N2-04 (Valentin, 2026-12-22: "übernehmen, eventuell ein bisschen kleiner,
+ * damit der Arbeitsplan nicht allzu groß wird … Die Anleitung bleibt gleich,
+ * es ist nur noch eine schöne Zusatzgrafik."): on a scored loaf
+ * (`scoringFilm`) the bake step whose text scores the dough gets the small
+ * stipple film of the blade under its words, in addition to its carousel.
  */
 import type { RecipePlan, RecipeStep } from '../lib/recipes';
 import { SITE_NOTES } from '../content/site';
@@ -53,6 +59,7 @@ import { stepPicturesOf } from '../lib/stepDrawings';
 import { noteShowsAt, stepVersions } from '../lib/stepVersions';
 import MarginNote from './MarginNote.astro';
 import StepCarousel from './StepCarousel.astro';
+import StippleFilm from './StippleFilm.astro';
 import WorkPlanStepText from './WorkPlanStepText.astro';
 import { AESTHETIK_ENABLED } from '../lib/aesthetik';
 import BakeStepIron from '../aesthetik/2204-bake-step/BakeStepIron.astro';
@@ -67,9 +74,26 @@ interface Props {
   activeVariant?: string;
   /** Recipe code ("BR-01"): picks the step drawings (src/lib/stepDrawings.ts). */
   recipeCode?: string;
+  /** N2-04: the dough is a scored loaf; its scoring step shows the blade film. */
+  scoringFilm?: boolean;
 }
 
-const { plans, activePlan, bakeTimeHint, activeVariant = '', recipeCode = '' } = Astro.props;
+const {
+  plans,
+  activePlan,
+  bakeTimeHint,
+  activeVariant = '',
+  recipeCode = '',
+  scoringFilm = false,
+} = Astro.props;
+
+// TODO(valentin): draft text alternative of the scoring film.
+const SCORING_FILM_LABEL =
+  'Gezeichneter Teigling von oben: Eine Klinge zieht einen gebogenen Schnitt, der sich öffnet';
+
+/** The step where the blade goes in: the bake step that says "einschneiden". */
+const showsScoring = (step: RecipeStep) =>
+  scoringFilm && step.bake === true && /einschneiden/i.test(step.text);
 
 interface PhaseRun {
   phase: string;
@@ -226,6 +250,16 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
                     {step.bake && bakeTimeHint && (
                       <span class="work-plan__hint" data-factor-hint hidden />
                     )}
+                    {showsScoring(step) && (
+                      <StippleFilm
+                        dots="/assets/films/schnitt.bin"
+                        still="/assets/films/schnitt.webp"
+                        width={760}
+                        height={600}
+                        label={SCORING_FILM_LABEL}
+                        class="work-plan__scoring"
+                      />
+                    )}
                   </div>
                   {hasPictures(plan, number) && (
                     <StepCarousel recipeCode={recipeCode} plan={plan} number={number} />
@@ -369,6 +403,12 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
         --text-overhang: 0px;
       }
     }
+  }
+
+  /* N2-04: the blade film, small, under the words (an extra picture). */
+  .work-plan__words :global(.work-plan__scoring) {
+    width: 200px;
+    margin-top: 14px;
   }
 
   /* Step text and its notes: as wide as the step text, so a note's tip at
