@@ -21,11 +21,17 @@ test('culture field: present under the photo, named for screen readers, marked a
   await expect(figure).toHaveCount(1);
   await figure.scrollIntoViewIfNeeded();
   await expect(figure).toBeVisible();
-  await expect(figure).toHaveAttribute('role', 'img');
-  await expect(figure).toHaveAttribute('aria-label', /Hefe.*Milchsäurebakterien.*10 µm/);
+  // A real figure with a caption (Valentin, 2026-12-22: "Mikroskop-Bild: vielleicht
+  // noch eine Bildunterschrift mit kurzer Erklärung, als Entwurf."); the drawing
+  // is the picture with its text for screen readers.
+  const picture = figure.locator('svg');
+  await expect(picture).toHaveAttribute('role', 'img');
+  await expect(picture).toHaveAttribute('aria-label', /Hefe.*Milchsäurebakterien.*10 µm/);
   // It does not explain the name of the site.
-  expect(await figure.getAttribute('aria-label')).not.toMatch(/ph\s?4|ph-wert/i);
-  await expect(figure.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+  expect(await picture.getAttribute('aria-label')).not.toMatch(/ph\s?4|ph-wert/i);
+  const caption = figure.locator('figcaption[data-culture-caption]');
+  await expect(caption).toContainText(/Mikroskop.*Hefezellen.*Milchsäurebakterien/);
+  expect(await caption.innerText()).not.toMatch(/ph\s?4|ph-wert/i);
   await expect(figure.locator('[data-culture-label="yeast"]')).toHaveText([
     'hefe',
     'lässt das brot aufgehen',
@@ -34,7 +40,8 @@ test('culture field: present under the photo, named for screen readers, marked a
     'milchsäurebakterien',
     'machen es sauer',
   ]);
-  await expect(figure.locator('.draft-tag')).toHaveText('entwurf');
+  // The caption is a draft: the mark ends it.
+  await expect(caption.locator('.draft-tag')).toHaveText('entwurf');
   const photo = (await page.locator('.starter-aside__photo').boundingBox())!;
   const box = (await figure.boundingBox())!;
   expect(box.y).toBeGreaterThanOrEqual(photo.y + photo.height + 16);

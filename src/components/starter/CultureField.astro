@@ -15,9 +15,15 @@
  *
  * A fixed size, never fluid; static SVG, no script, no motion.
  *
+ * Under the drawing a short caption says what it shows (Valentin,
+ * 2026-12-22: "Mikroskop-Bild: vielleicht noch eine Bildunterschrift mit
+ * kurzer Erklärung, als Entwurf."), in the small mono of the photo caption
+ * above it; the mark "entwurf" ends it. The caption is as wide as the
+ * drawing and never widens the figure.
+ *
  * TODO(valentin): drafts are the two words with their lines ("hefe / lässt
  * das brot aufgehen", "milchsäurebakterien / machen es sauer", after the
- * subtitle of the page) and the text for screen readers.
+ * subtitle of the page), the caption and the text for screen readers.
  */
 import '../../styles/drawing.css';
 import DraftTag from '../DraftTag.astro';
@@ -39,6 +45,9 @@ const DRAFT_LABELS = {
   yeast: ['hefe', 'lässt das brot aufgehen'],
   bacteria: ['milchsäurebakterien', 'machen es sauer'],
 } as const;
+// TODO(valentin): draft, the caption under the drawing.
+const DRAFT_CAPTION =
+  'Weizensauerteig unter dem Mikroskop, als Schema: Hefezellen und Milchsäurebakterien, ungefähr im echten Größenverhältnis.';
 // TODO(valentin): draft, read by screen readers only.
 const DRAFT_DESCRIPTION =
   'Der Starter unter dem Mikroskop, als Schema: wenige große, ovale Hefezellen zwischen vielen kleinen Stäbchen, den Milchsäurebakterien. ' +
@@ -52,8 +61,6 @@ const rodPath = culture.rods.map((rod) => `M${rod.x1} ${rod.y1}L${rod.x2} ${rod.
 
 <figure
   class:list={['culture-field', extraClass]}
-  role="img"
-  aria-label={DRAFT_DESCRIPTION}
   data-culture-field
   data-yeast-count={culture.yeasts.length}
   data-rod-count={culture.rods.length}
@@ -65,7 +72,8 @@ const rodPath = culture.rods.map((rod) => `M${rod.x1} ${rod.y1}L${rod.x2} ${rod.
     width={culture.width}
     height={culture.height}
     viewBox={`0 0 ${culture.width} ${culture.height}`}
-    aria-hidden="true"
+    role="img"
+    aria-label={DRAFT_DESCRIPTION}
     focusable="false"
   >
     <defs>
@@ -137,7 +145,10 @@ const rodPath = culture.rods.map((rod) => `M${rod.x1} ${rod.y1}L${rod.x2} ${rod.
       {SCALE_BAR_MICROMETRES} µm
     </text>
   </svg>
-  <DraftTag class="culture-field__draft" />
+  <figcaption class="culture-field__caption" data-culture-caption>
+    {DRAFT_CAPTION}
+    <DraftTag class="culture-field__draft" />
+  </figcaption>
 </figure>
 
 <style>
@@ -159,11 +170,21 @@ const rodPath = culture.rods.map((rod) => `M${rod.x1} ${rod.y1}L${rod.x2} ${rod.
     text-transform: none;
   }
 
-  /* The mark stands at the end of the measure's row, bottom right. */
-  .culture-field :global(.culture-field__draft) {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    margin: 0;
+  /* As wide as the drawing (width 0, at least the figure's width), so it
+   * wraps instead of widening the figure. Type as the photo caption above. */
+  .culture-field__caption {
+    width: 0;
+    min-width: 100%;
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+    text-transform: lowercase;
+  }
+
+  /* The mark on its own line under the caption, flush with it. */
+  .culture-field__caption :global(.culture-field__draft) {
+    display: table;
+    margin: 6px 0 0;
   }
 </style>

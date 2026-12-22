@@ -30,7 +30,8 @@ test('plate: code, rivets and the values of the list "Fütterung"', async ({ pag
   await expect(plate.locator('[data-type-plate-rivet]')).toHaveCount(4);
   // Valentin's wording (2026-12-22): "sauerteigkultur weizen", on two lines.
   await expect(plate.locator('.type-plate__kind > span')).toHaveText(['sauerteigkultur', 'weizen']);
-  await expect(plate.locator('dt')).toHaveText(['angesetzt', 'mehl', 'fütterung', 'lager']);
+  // Valentin, 2026-12-22: "lagerung" statt "lager"; the field names are approved.
+  await expect(plate.locator('dt')).toHaveText(['angesetzt', 'mehl', 'fütterung', 'lagerung']);
   await expect(plate.locator('[data-type-plate-flour]')).toHaveText(field('flour'));
   await expect(plate.locator('[data-type-plate-ratio]')).toHaveText(field('ratio'));
   await expect(plate.locator('[data-type-plate-storage]')).toHaveText(field('storage'));

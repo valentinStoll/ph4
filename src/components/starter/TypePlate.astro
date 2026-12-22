@@ -22,8 +22,9 @@
  *
  * The kind of the starter is Valentin's wording (2026-12-22: "kultur /
  * weizensauer" wird zu "sauerteigkultur weizen").
- * TODO(valentin): drafts are the field names ("angesetzt", "mehl",
- * "fütterung", "lager") and the name for screen readers.
+ * The field names are approved (Valentin, 2026-12-22: "Feldnamen:
+ * "lagerung" statt "lager", ansonsten passt es. Die Entwurfs-Marken dort
+ * können weg."). TODO(valentin): draft is the name for screen readers.
  */
 import { formatPlateDate, plateDateTime } from './typePlateDate';
 
@@ -74,12 +75,12 @@ const rivets = [
 
 /** The kind of the starter, on two lines (Valentin, 2026-12-22). */
 const KIND = ['sauerteigkultur', 'weizen'];
-// TODO(valentin): drafts, the field names on the plate.
-const DRAFT_FIELD_LABELS = {
+/** The field names on the plate (approved, Valentin 2026-12-22). */
+const FIELD_LABELS = {
   date: 'angesetzt',
   flour: 'mehl',
   feeding: 'fütterung',
-  storage: 'lager',
+  storage: 'lagerung',
 } as const;
 // TODO(valentin): draft, read by screen readers only.
 const DRAFT_NAME = `Typenschild ${code}`;
@@ -118,7 +119,7 @@ const buildDay = new Date();
     </div>
     <dl class="type-plate__fields">
       <div class="type-plate__field">
-        <dt>{DRAFT_FIELD_LABELS.date}</dt>
+        <dt>{FIELD_LABELS.date}</dt>
         <dd>
           <time datetime={plateDateTime(buildDay)} data-type-plate-date>
             {formatPlateDate(buildDay)}
@@ -126,16 +127,16 @@ const buildDay = new Date();
         </dd>
       </div>
       <div class="type-plate__field">
-        <dt>{DRAFT_FIELD_LABELS.flour}</dt>
+        <dt>{FIELD_LABELS.flour}</dt>
         <dd data-type-plate-flour>{flour}</dd>
       </div>
       <div class="type-plate__field">
-        <dt>{DRAFT_FIELD_LABELS.feeding}</dt>
+        <dt>{FIELD_LABELS.feeding}</dt>
         <dd data-type-plate-ratio>{ratio}</dd>
       </div>
       {storage && (
         <div class="type-plate__field">
-          <dt>{DRAFT_FIELD_LABELS.storage}</dt>
+          <dt>{FIELD_LABELS.storage}</dt>
           <dd data-type-plate-storage>{storage}</dd>
         </div>
       )}
