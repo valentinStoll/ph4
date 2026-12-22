@@ -4,6 +4,7 @@
 import { createRequire } from 'node:module';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 const ROOT = process.cwd();
 const requireFromRoot = createRequire(join(ROOT, 'package.json'));
 const YAML = requireFromRoot('yaml');
@@ -33,7 +34,8 @@ const F = 'fertig',
   FB = 'fertig (bestätigen)';
 const auto = (text, fallback = E) => (String(text).includes(TODO) ? T : fallback);
 
-const groups = []; // { title, intro?, rows: [ort, text, status] }
+/** Every text, grouped by page: { title, intro?, rows: [ort, text, status] }. Also read by scripts/texte-durchsicht.mjs. */
+export const groups = [];
 let current;
 const group = (title, intro) => {
   current = { title, intro, rows: [] };
@@ -302,12 +304,8 @@ row(
   E,
 );
 row('Rezeptseite · PDF-Bereich · Knopf · rezepte/[slug].astro', 'PDF laden', F);
-row('Rezeptseite · Fragen · Überschrift · RecipeFaq.astro', 'Was ich gelernt habe', F);
-row(
-  'Rezeptseite · Fragen · Hinweis unter der Liste (Link auf „Allgemeine Fragen“) · RecipeFaq.astro',
-  'Allgemeine Fragen zu Teig, Starter und Ofen stehen auf der Startseite.',
-  E,
-);
+// The recipe pages have no question list of their own any more (RecipeFaq.astro is
+// gone); they link to the home page with "Noch Fragen? →" (see each recipe).
 
 // ---------- Startseite ----------
 group('Startseite');
@@ -513,7 +511,7 @@ starter.jarStages.forEach(
     row(`Glas · Stufe ${i + 1} · Randnotiz · st-00-starter.md › jarStages[${i}].note`, s.note, F),
 );
 row('Glas · Skala · StarterJar.astro', 'start / ×2', F);
-row('Seitenspalte · vorgelesen · starter.astro', 'Fütterung, Foto und Schriftfeld', F);
+row('Seitenspalte · vorgelesen · starter.astro', 'Fütterung, Foto, Schriftfeld und Kultur', F);
 row('Fütterung · Überschrift · starter.astro', 'Fütterung', F);
 row(
   'Fütterung · Zeile 01 · starter.astro / st-00-starter.md › feeding.ratio',
@@ -819,10 +817,21 @@ for (const { file, slug, data } of recipes) {
       T,
     );
   } else {
-    row(`Hero · Maßlinie · ${file} › loaf.lengthCm, loaf.widthCm`, `${L} × ${W} cm`, E);
+    // Same rule as rezepte/[slug].astro: "ca." and the height where given.
+    const approx = data.loaf.sizeApprox ? 'ca. ' : '';
+    const H = data.loaf.heightCm && fmtNum(data.loaf.heightCm);
+    const sizeOf = data.loaf.sizeOf;
+    const spoken = sizeOf ? sizeOf.charAt(0).toUpperCase() + sizeOf.slice(1) : shapeNoun;
+    row(
+      `Hero · Maßlinie · ${file} › loaf.lengthCm, loaf.widthCm`,
+      [`${sizeOf ? `${sizeOf} ` : ''}${approx}${L} × ${W} cm`, H && `höhe ${approx}${H} cm`]
+        .filter(Boolean)
+        .join(', '),
+      E,
+    );
     row(
       'Hero · Maßlinie, vorgelesen · rezepte/[slug].astro',
-      `${shapeNoun} etwa ${L} cm lang und ${W} cm breit`,
+      `${spoken} ${approx ? 'etwa ' : ''}${L} cm lang, ${W} cm breit${H ? ` und ${approx ? 'etwa ' : ''}${H} cm hoch` : ''}`,
       E,
     );
   }
@@ -1070,7 +1079,14 @@ for (const { file, slug, data } of recipes) {
   const P = `${data.code} ${data.title} („${plan.label}“, 1×)`;
   const S = ` · pdf/[sheet].astro aus ${file}`;
   row(`${P} · Code / Titel${S}`, `${data.code} / ${data.title}`, F);
-  data.variants[0].ingredients.forEach((ing, i) =>
+  // The default sheet shows the default variant (src/lib/recipes.ts getDefaultVariant).
+  const defaultVariant =
+    (data.variantAxes &&
+      data.variants.find((v) =>
+        data.variantAxes.every((axis) => v.axes?.[axis.id] === axis.options[0]?.id),
+      )) ||
+    data.variants[0];
+  defaultVariant.ingredients.forEach((ing, i) =>
     row(
       `${P} · Stückliste · Zeile ${pos(i)} (Zutat / Menge)${S}`,
       `${ing.name} / ${fmtNum(ing.amount)} ${ing.unit}`,
@@ -1125,70 +1141,75 @@ group('Datenschutz', 'Seite /datenschutz/.');
 legal('datenschutz.astro');
 
 // ---------- Output ----------
-const esc = (s) =>
-  s.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/</g, '‹').replace(/>/g, '›');
-const all = groups.flatMap((g) => g.rows);
-const count = (s) => all.filter((r) => r[2].startsWith(s)).length;
-const out = [];
-out.push('# Texte der Seite');
-out.push('');
-out.push(
-  'Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).',
-);
-out.push('');
-out.push(
-  `Stand: ${new Date().toISOString().slice(0, 10)}. Gesamt: **${all.length} Texte**, davon **${count('fertig')} fertig**, **${count('Entwurf')} Entwurf**, **${count('TODO')} TODO(valentin)**.`,
-);
-out.push('');
-out.push('## So ist die Liste zu lesen');
-out.push('');
-out.push(
-  '- **fertig**: abgestimmt, aus SPEC oder Mockup, oder eine neutrale Beschriftung (Knöpfe, Spaltenköpfe, vorgelesene Bezeichnungen). „fertig (bestätigen)“ heißt: aus dem Mockup übernommen, im Code aber noch als „bitte bestätigen“ markiert. Zählt als fertig.',
-);
-out.push(
-  '- **Entwurf**: Text steht, ist aber noch nicht von dir freigegeben. Dazu gehört alles aus Rezepten und Startertext, die als Entwurf markiert sind (alle acht Rezepte sind es zurzeit), Texte mit „Entwurf:“ davor und neutrale Sätze, die Claude ohne Vorlage geschrieben hat.',
-);
-out.push('- **TODO(valentin)**: Platzhalter, hier fehlt dein Text.');
-out.push('');
-out.push('Weitere Hinweise:');
-out.push('');
-out.push(
-  '- Steht in „Aktueller Text“ ein „ / “, sind das Teile, die getrennt angezeigt werden (z. B. Menge und Zutat in zwei Spalten, oder zwei Zeilen).',
-);
-out.push('- Spitze Klammern wie ‹Plan› sind Stellen, die automatisch gefüllt werden.');
-out.push('- „vorgelesen“ heißt: nur für Screenreader, nicht sichtbar.');
-out.push(
-  '- Groß- und Kleinschreibung wie in der Quelle. Manche Stellen zeigt die Seite per Gestaltung in Großbuchstaben oder klein (z. B. die Mono-Zeilen).',
-);
-out.push(
-  '- Rezepte, die noch nicht veröffentlicht sind, tragen auf der Seite die Marke „entwurf“ (siehe „Überall“).',
-);
-out.push('');
-for (const g of groups) {
-  const c = (s) => g.rows.filter((r) => r[2].startsWith(s)).length;
-  out.push(`## ${g.title}`);
+// Only when run directly (`npm run texte`); scripts/texte-durchsicht.mjs imports `groups`.
+if (process.argv[1] === fileURLToPath(import.meta.url)) writeTextsDoc();
+
+function writeTextsDoc() {
+  const esc = (s) =>
+    s.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/</g, '‹').replace(/>/g, '›');
+  const all = groups.flatMap((g) => g.rows);
+  const count = (s) => all.filter((r) => r[2].startsWith(s)).length;
+  const out = [];
+  out.push('# Texte der Seite');
   out.push('');
-  if (g.intro) {
-    out.push(g.intro);
-    out.push('');
-  }
   out.push(
-    `${g.rows.length} Texte: ${c('fertig')} fertig, ${c('Entwurf')} Entwurf, ${c('TODO')} TODO(valentin).`,
+    'Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).',
   );
   out.push('');
-  out.push('| Ort/Feld | Aktueller Text | Status |');
-  out.push('| --- | --- | --- |');
-  for (const [o, t, s] of g.rows) out.push(`| ${esc(o)} | ${esc(t)} | ${s} |`);
+  out.push(
+    `Stand: ${new Date().toISOString().slice(0, 10)}. Gesamt: **${all.length} Texte**, davon **${count('fertig')} fertig**, **${count('Entwurf')} Entwurf**, **${count('TODO')} TODO(valentin)**.`,
+  );
   out.push('');
+  out.push('## So ist die Liste zu lesen');
+  out.push('');
+  out.push(
+    '- **fertig**: abgestimmt, aus SPEC oder Mockup, oder eine neutrale Beschriftung (Knöpfe, Spaltenköpfe, vorgelesene Bezeichnungen). „fertig (bestätigen)“ heißt: aus dem Mockup übernommen, im Code aber noch als „bitte bestätigen“ markiert. Zählt als fertig.',
+  );
+  out.push(
+    '- **Entwurf**: Text steht, ist aber noch nicht von dir freigegeben. Dazu gehört alles aus Rezepten und Startertext, die als Entwurf markiert sind (alle acht Rezepte sind es zurzeit), Texte mit „Entwurf:“ davor und neutrale Sätze, die Claude ohne Vorlage geschrieben hat.',
+  );
+  out.push('- **TODO(valentin)**: Platzhalter, hier fehlt dein Text.');
+  out.push('');
+  out.push('Weitere Hinweise:');
+  out.push('');
+  out.push(
+    '- Steht in „Aktueller Text“ ein „ / “, sind das Teile, die getrennt angezeigt werden (z. B. Menge und Zutat in zwei Spalten, oder zwei Zeilen).',
+  );
+  out.push('- Spitze Klammern wie ‹Plan› sind Stellen, die automatisch gefüllt werden.');
+  out.push('- „vorgelesen“ heißt: nur für Screenreader, nicht sichtbar.');
+  out.push(
+    '- Groß- und Kleinschreibung wie in der Quelle. Manche Stellen zeigt die Seite per Gestaltung in Großbuchstaben oder klein (z. B. die Mono-Zeilen).',
+  );
+  out.push(
+    '- Rezepte, die noch nicht veröffentlicht sind, tragen auf der Seite die Marke „entwurf“ (siehe „Überall“).',
+  );
+  out.push('');
+  for (const g of groups) {
+    const c = (s) => g.rows.filter((r) => r[2].startsWith(s)).length;
+    out.push(`## ${g.title}`);
+    out.push('');
+    if (g.intro) {
+      out.push(g.intro);
+      out.push('');
+    }
+    out.push(
+      `${g.rows.length} Texte: ${c('fertig')} fertig, ${c('Entwurf')} Entwurf, ${c('TODO')} TODO(valentin).`,
+    );
+    out.push('');
+    out.push('| Ort/Feld | Aktueller Text | Status |');
+    out.push('| --- | --- | --- |');
+    for (const [o, t, s] of g.rows) out.push(`| ${esc(o)} | ${esc(t)} | ${s} |`);
+    out.push('');
+  }
+  writeFileSync('docs/TEXTE.md', out.join('\n'));
+  console.log(
+    'rows',
+    all.length,
+    'fertig',
+    count('fertig'),
+    'Entwurf',
+    count('Entwurf'),
+    'TODO',
+    count('TODO'),
+  );
 }
-writeFileSync('docs/TEXTE.md', out.join('\n'));
-console.log(
-  'rows',
-  all.length,
-  'fertig',
-  count('fertig'),
-  'Entwurf',
-  count('Entwurf'),
-  'TODO',
-  count('TODO'),
-);
