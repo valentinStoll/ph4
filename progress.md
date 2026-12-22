@@ -2276,3 +2276,13 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 
 - Sent to U (title break HALB-/VOLLKORNBROT) and T4 (both drafts confirmed: marks off; clock times untouched except the toast restructure).
 - Orchestrator: dust still (tokens.css --flour-drift: paused), test 'all dust lies still', SPEC; copy still: build clean, anpassung-ec 39/39. Started T4 (Opus) and EI (Fable).
+
+## Privacy page (Valentin, 2026-12-23, ~01:00, verbatim)
+
+> Datenschutzseite: Ich will dort nur das Allernötigste. Kürz sie auf die Pflichtangaben nach Art. 13 DSGVO, je Punkt ein kurzer Absatz in einfachen Sätzen: Verantwortlicher mit Mailadresse, was beim Aufruf verarbeitet wird und wozu (GitHub Pages, IP-Adresse), Rechtsgrundlage, Empfänger und USA, Speicherdauer, Rechte der Besucher mit Beschwerderecht. Dazu ein Satz, was die Seite im Browser ablegt. Die Sätze zu Schriften und Video können raus. Zeig mir danach den ganzen Text.
+>
+> Datenschutzseite: Der Text passt so, die Entwurfsmarken können weg. Die drei Nullen bleiben.
+>
+> Streich den Absatz "Links" und die Sätze zu Schriften und Video im Absatz "Cookies, Tracking und Schriften". Der Teil zum Browser-Speicher bleibt.
+
+- Read as: keep today's text (it already covers the Art. 13 points), remove all draft marks (also under the third zero), keep the three zeros, strike "Links" and the fonts and video sentences; heading "Cookies und Tracking". Done by the orchestrator (T4 told to keep off the file). Copy ds: build clean, check 0/0/0, legal-pages/e5/bugs-k/bugs-b5/design/accessibility 177 passed; 2 red not from this page (design M-03 '"+" matches the question… title block' line count 3 on desktop; e5 N7-07 tap target "A 20px" on home/mehl/recipe/starter at mobile, likely T2's FAQ link) → integration.
