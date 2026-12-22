@@ -454,13 +454,15 @@ export type StepPicture = {
 } & (
   | { from: 'graphic'; graphic: StepGraphic }
   | { from: 'drawing'; drawing: Exclude<StepDrawing, { kind: 'cut' }> }
-  /** Drawing 07 "Starter füttern": no step of a recipe, the starter page shows it. */
+  /** Drawing 07 "Starter füttern": no step of a recipe (the starter page, the check page). */
   | { from: 'starter-feeding' }
 );
 
 /**
- * Drawing 07 as a series (starter page; Valentin, 2026-12-20: "Grafik 07 auch
- * als Bildfolge mit Pfeilen"). The label is the title Valentin gave the drawing.
+ * Drawing 07 as a series (Valentin, 2026-12-20: "Grafik 07 auch als Bildfolge
+ * mit Pfeilen"), now on the check page only: the starter page spreads its four
+ * frames out side by side (2026-12-22). The label is the title Valentin gave
+ * the drawing.
  */
 export const STARTER_FEEDING_PICTURE: StepPicture = {
   label: 'Starter füttern',

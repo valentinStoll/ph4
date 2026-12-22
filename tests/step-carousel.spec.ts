@@ -699,7 +699,7 @@ test.describe('a phone on its side (844 × 390)', () => {
 
 // Aesthetics 2212a as taken over (Valentin 2026-12-21): the box carries the
 // number of its step in a small black field top left; the starter page has none.
-test('the box carries its step number in a black field top left; the starter series has none', async ({
+test('the box carries its step number in a black field top left; the starter page has no box', async ({
   page,
 }) => {
   await openPage(page, BR01);
@@ -725,42 +725,96 @@ test('the box carries its step number in a black field top left; the starter ser
   // The counter under the box stays.
   await expect(carousel.locator('[data-carousel-position]')).toHaveText('1 / 8');
 
-  await openPage(page, `${basePath()}starter/`);
-  await expect(page.locator('[data-starter-feeding] .step-carousel__number')).toHaveCount(0);
+  // The starter page has no carousel, so no box gets ready there.
+  await page.goto(`${basePath()}starter/`);
+  await expect(page.locator('[data-starter-feeding] [data-step-carousel]')).toHaveCount(0);
 });
 
-test('starter page: drawing 07 is a series in a box with arrows; the jar of the card stays', async ({
+// Valentin, 2026-12-22: "gar nicht als Bildreihe im Kasten …, sondern die 4
+// Schritte ausgebreitet nebeneinander. Dann füllt es auch wieder die Seite aus."
+test('starter page: the four frames of drawing 07 lie spread out, no carousel; the jar of the card stays', async ({
   page,
 }, testInfo) => {
-  await openPage(page, `${basePath()}starter/`);
-  const carousel = page.locator('[data-starter-feeding] [data-step-carousel]');
-  await expect(carousel).toHaveCount(1);
-  const state = await stateOf(carousel);
-  expect(state).toMatchObject({
-    frames: 4,
-    shownFrames: [0],
-    labels: ['Starter füttern'],
-    position: '1 / 4',
-    dots: 0,
-  });
-  await expect(carousel.locator('.step-carousel__controls')).toHaveAttribute(
-    'aria-label',
-    'Bilder zu „Starter füttern“',
-  );
-  await expect(carousel.locator('.step-graphic__frame.is-active')).toContainText('rest im glas');
-  await stepTo(carousel, 3);
-  await expectFrame(carousel, 3);
-  expect((await stateOf(carousel)).position).toBe('4 / 4');
-  await expect(carousel.locator('.step-graphic__frame.is-active')).toContainText('warten bis ×2');
-  // The box holds every frame.
-  const fits = await carousel.evaluate((root) => {
-    const box = root.getBoundingClientRect();
-    return [...root.querySelectorAll('.step-graphic__frame')].every((frame) => {
-      const inner = frame.getBoundingClientRect();
-      return inner.left >= box.left && inner.right <= box.right && inner.bottom <= box.bottom;
+  await page.goto(`${basePath()}starter/`);
+  await page.evaluate(() => document.fonts.ready);
+  const feeding = page.locator('[data-starter-feeding]');
+  await expect(feeding.locator('[data-step-carousel], [data-carousel-arrow]')).toHaveCount(0);
+  // One list of four frames, all shown, each with its words in the strip.
+  const frames = feeding.locator('ol.step-graphic__frames > li.step-graphic__frame');
+  await expect(frames).toHaveCount(4);
+  for (const frame of await frames.all()) await expect(frame).toBeVisible();
+  await expect(feeding.locator('.step-graphic__words')).toHaveText([
+    'rest im glas',
+    /^gleiche teile,\s+1\s*:\s*1\s*:\s*1$/,
+    'umrühren',
+    'gummiband an den stand, warten bis ×2',
+  ]);
+  // The heading names the move: no title repeated in the strips.
+  await expect(feeding.locator('.step-graphic__title')).toHaveCount(0);
+  const widths = testInfo.project.name.startsWith('mobile')
+    ? [
+        [360, 1],
+        [390, 2],
+      ]
+    : [
+        [1024, 2],
+        [1280, 4],
+        [1512, 4],
+        [1728, 4],
+      ];
+  for (const [width, columns] of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+    const layout = await feeding.evaluate((root) => {
+      const column = root.getBoundingClientRect();
+      const boxes = [...root.querySelectorAll<HTMLElement>('.step-graphic__frame')].map((frame) => {
+        const box = frame.getBoundingClientRect();
+        const square = frame.querySelector('svg.drawing')!.getBoundingClientRect();
+        return {
+          top: Math.round(box.top),
+          left: box.left,
+          right: box.right,
+          width: box.width,
+          drawing: [square.width, square.height],
+          drawingInside: square.left >= box.left && square.right <= box.right,
+        };
+      });
+      return {
+        column: { left: column.left, right: column.right },
+        boxes,
+        animations: root.getAnimations({ subtree: true }).length,
+        // The frames stay inside the window (the jar above has its own test).
+        overflow: Math.max(
+          0,
+          ...[...root.querySelectorAll('.step-graphic__frame')].map(
+            (frame) => frame.getBoundingClientRect().right - document.documentElement.clientWidth,
+          ),
+        ),
+      };
     });
-  });
-  expect(fits).toBe(true);
+    const where = `${width}`;
+    const rows = [...new Set(layout.boxes.map((box) => box.top))];
+    expect(rows.length, where).toBe(4 / columns);
+    // Reading order: left to right, then the next row.
+    const order = [...layout.boxes].sort((a, b) => a.top - b.top || a.left - b.left);
+    expect(order, where).toEqual(layout.boxes);
+    // The frames fill the column, from its left edge to its right edge.
+    expect(Math.min(...layout.boxes.map((box) => box.left)), where).toBeCloseTo(
+      layout.column.left,
+      0,
+    );
+    expect(Math.max(...layout.boxes.map((box) => box.right)), where).toBeCloseTo(
+      layout.column.right,
+      0,
+    );
+    for (const box of layout.boxes) {
+      // The drawing keeps its drawn size, inside its frame.
+      expect(box.drawing, where).toEqual([164, 184]);
+      expect(box.drawingInside, where).toBe(true);
+    }
+    expect(layout.animations, where).toBe(0);
+    expect(layout.overflow, where).toBe(0);
+  }
   // The card's drawing (StarterCardDrawing) is its own copy: frame 4, cut to the jar, unchanged.
   const cards = await page.locator('.starter-card-drawing').evaluateAll((elements) =>
     (elements as HTMLElement[])

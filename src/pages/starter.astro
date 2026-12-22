@@ -23,9 +23,13 @@
  *
  * Work-step drawing 07 "Starter füttern" (Valentin, 2026-12-20: built in)
  * stands first under "So füttere ich ihn", above the text sections, without
- * a rule (B-095): a series in a box with two arrows, like the pictures of a
- * work-plan step (StepCarousel.astro; Valentin, 2026-12-20). Its ratio is
- * the one of the content (`feeding.ratio`), its words are drafts.
+ * a rule (B-095). Its four frames lie spread out side by side across the
+ * column, each in its own frame of the family (step-frame.css), no carousel
+ * (Valentin, 2026-12-22: "gar nicht als Bildreihe im Kasten …, sondern die
+ * 4 Schritte ausgebreitet nebeneinander. Dann füllt es auch wieder die
+ * Seite aus."). The heading names the move, so the strips carry only the
+ * words of each frame. Its ratio is the one of the content
+ * (`feeding.ratio`), its words are drafts.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
@@ -41,10 +45,9 @@ import StarterCardDrawing from '../components/StarterCardDrawing.astro';
 import Button from '../components/Button.astro';
 import MarginNote from '../components/MarginNote.astro';
 import DrawingPatterns from '../components/DrawingPatterns.astro';
-import StepCarousel from '../components/StepCarousel.astro';
+import StarterFeeding from '../components/step-graphics/07-starter-fuettern.astro';
 import TypePlate from '../components/starter/TypePlate.astro';
 import CultureField from '../components/starter/CultureField.astro';
-import { STARTER_FEEDING_PICTURE } from '../lib/stepDrawings';
 import { resolvePhoto } from '../lib/photos';
 import { stripDraftMarker } from '../lib/draftText';
 import { faqTopicAnchor } from '../lib/faqTopics';
@@ -133,11 +136,7 @@ const cardFields = [
         <SectionHeading id="fuettern">So füttere ich ihn</SectionHeading>
         <!-- TODO(valentin): add concrete feeding steps; the sections are drafts. -->
         <div class="starter-work__feeding" data-starter-feeding>
-          <StepCarousel
-            pictures={[STARTER_FEEDING_PICTURE]}
-            number="starter"
-            groupLabel="Bilder zu „Starter füttern“"
-          />
+          <StarterFeeding />
         </div>
         <div class="starter-work__sections">
           {starter.sections.map((section, index) => (
@@ -317,11 +316,39 @@ const cardFields = [
     margin-top: 18px;
   }
 
-  /* The feeding drawing under the heading: drawing 07 as a series in a box,
-   * like the pictures of a work-plan step (StepCarousel.astro). No rule between it and the first
-   * section: only rules between sections separate anything (B-095). */
+  /* The feeding drawing under the heading: the four frames of drawing 07
+   * spread out side by side. No rule between it and the first section: only
+   * rules between sections separate anything (B-095).
+   * The frames share the width of the column; the drawing keeps its drawn
+   * size (164 × 184px), centred in its frame, the picture stays 192px high.
+   * Four in a row where each frame is at least 176px wide (laptop, 1280 and
+   * up), two by two where two of 168px fit (tablets, most phones), one under
+   * the other below that (narrow phones): never scaled, never cut. */
   .starter-work__feeding {
     margin-top: 22px;
+    container-type: inline-size;
+  }
+
+  .starter-work__feeding :global(.step-graphic__frames) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .starter-work__feeding :global(.step-graphic__frame) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @container (min-width: 348px) {
+    .starter-work__feeding :global(.step-graphic__frames) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (min-width: 740px) {
+    .starter-work__feeding :global(.step-graphic__frames) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
   .starter-work__section {
