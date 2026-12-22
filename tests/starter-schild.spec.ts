@@ -28,6 +28,8 @@ test('plate: code, rivets and the values of the list "Fütterung"', async ({ pag
   await expect(plate).toHaveAttribute('aria-label', `Typenschild ${field('code')}`);
   await expect(plate.locator('.type-plate__code')).toHaveText(field('code'));
   await expect(plate.locator('[data-type-plate-rivet]')).toHaveCount(4);
+  // Valentin's wording (2026-12-22): "sauerteigkultur weizen", on two lines.
+  await expect(plate.locator('.type-plate__kind > span')).toHaveText(['sauerteigkultur', 'weizen']);
   await expect(plate.locator('dt')).toHaveText(['angesetzt', 'mehl', 'fütterung', 'lager']);
   await expect(plate.locator('[data-type-plate-flour]')).toHaveText(field('flour'));
   await expect(plate.locator('[data-type-plate-ratio]')).toHaveText(field('ratio'));

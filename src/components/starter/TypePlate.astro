@@ -20,8 +20,10 @@
  * man sie unbedingt gut lesen muss."); its words stay real text for screen
  * readers at every size. Ink and paper only, no motion.
  *
- * TODO(valentin): drafts are the words on the plate ("kultur weizensauer",
- * "angesetzt", "mehl", "fütterung", "lager") and the name for screen readers.
+ * The kind of the starter is Valentin's wording (2026-12-22: "kultur /
+ * weizensauer" wird zu "sauerteigkultur weizen").
+ * TODO(valentin): drafts are the field names ("angesetzt", "mehl",
+ * "fütterung", "lager") and the name for screen readers.
  */
 import { formatPlateDate, plateDateTime } from './typePlateDate';
 
@@ -70,8 +72,9 @@ const rivets = [
   [WIDTH - RIVET_AT, HEIGHT - RIVET_AT],
 ];
 
-// TODO(valentin): drafts, the words on the plate.
-const DRAFT_KIND = ['kultur', 'weizensauer'];
+/** The kind of the starter, on two lines (Valentin, 2026-12-22). */
+const KIND = ['sauerteigkultur', 'weizen'];
+// TODO(valentin): drafts, the field names on the plate.
 const DRAFT_FIELD_LABELS = {
   date: 'angesetzt',
   flour: 'mehl',
@@ -108,7 +111,7 @@ const buildDay = new Date();
     <div class="type-plate__head">
       <span class="type-plate__code">{code}</span>
       <span class="type-plate__kind">
-        {DRAFT_KIND.map((word) => (
+        {KIND.map((word) => (
           <span>{word}</span>
         ))}
       </span>
