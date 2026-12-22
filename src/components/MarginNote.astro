@@ -4,7 +4,7 @@
  * accent, slightly rotated, with a hand-drawn arrow SVG ported from the
  * mockups.
  *
- * Arrow paths (viewBox 0 0 46 34):
+ * Arrow shapes (drawn in px for the rendered size, see ARROW_SHAPES):
  * - `down-left`: Final-Start home note and starter note, tip bottom left.
  * - `up-left`: Final-Rezept work plan note, tip top left.
  * - `down-right` / `up-right`: the same strokes mirrored.
@@ -14,11 +14,11 @@
  *
  * Round 5, block 25 (arrows point at the body of the meant text, never at its
  * start or end, and never cross anything):
- * - `up` (viewBox 0 0 30 34): the arrow sits above the text and points up at
+ * - `up` (box 30 × 34): the arrow sits above the text and points up at
  *   the text above the note. `tipAt` (CSS length or percentage of the note's
  *   width, default 50%) is where the tip lands horizontally, so a note under a
  *   paragraph points at its middle. The rotation pivots around the tip.
- * - `left` (viewBox 0 0 46 34): the arrow sits before the text, vertically
+ * - `left` (box 46 × 34): the arrow sits before the text, vertically
  *   centred, and points left. A note beside a block, centred on it, points at
  *   the block's middle height.
  * - `right` (round 8, block 54): `left` mirrored, after the text, pointing
@@ -35,9 +35,9 @@
  * Anchored mode (`anchored`): the note is absolutely positioned so that the
  * arrow tip lands exactly on a target point. The parent (position: relative)
  * sets `--anchor-x` / `--anchor-y` on the note class (any CSS length, also per
- * breakpoint); the arrow is drawn to `arrowSize` (viewBox w × h, CSS height
- * may stretch it via `arrowHeight`) so the tip sits at a known offset from the
- * note edge. The tip is the end of the `[data-arrow-shaft]` path (tests rely
+ * breakpoint); the arrow is drawn to `arrowSize` (w × h, CSS height may
+ * stretch the shaft via `arrowHeight`; the head is never stretched) so the
+ * tip sits at a known offset from the note edge. The tip is the end of the `[data-arrow-shaft]` path (tests rely
  * on it). Down arrows put the tip at the bottom (text at the top), up arrows
  * at the top (text at the bottom).
  */
@@ -110,80 +110,121 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 const fontSize = clamp(size, 12, 17);
 const rotation = clamp(rotate, -3, -1.5);
 
-const ARROW_PATHS: Record<'down-left' | 'up-left', [shaft: string, head: string]> = {
-  'down-left': ['M44 6 C 30 2, 16 8, 6 24', 'M6 24 L 6 13 M6 24 L 16 20'],
-  'up-left': ['M30 32 C 28 20, 22 12, 10 4', 'M10 4 L 21 5 M10 4 L 13 15'],
+/**
+ * The arrow drawing (full review, 2026-12-22: head and shaft overlapped).
+ * Every arrow is drawn in px for its rendered size, so the head keeps one
+ * size whatever the arrow's length:
+ * - the shaft is one bow (no S-wave): it leaves the text turned by `bend`
+ *   off the straight way and arrives turned the other way. The handle at the
+ *   tip is long, so the last stretch is nearly straight and the head sits
+ *   symmetrically on it;
+ * - the head is one stroke through the tip (barb, tip, barb), its barbs
+ *   about 28° off the shaft's end tangent, never longer than a third of the
+ *   shaft. One barb is a little shorter, as a hand draws it.
+ * The bow and the head vary a little per note (seeded by its text).
+ */
+type Vec = [x: number, y: number];
+interface ArrowShape {
+  box: Vec;
+  from: Vec;
+  tip: Vec;
+  /** Degrees; positive bows clockwise seen from the start. */
+  bend: number;
+}
+const ARROW_SHAPES: Record<'down-left' | 'up-left' | 'up' | 'left', ArrowShape> = {
+  'down-left': { box: [46, 34], from: [44, 6], tip: [6, 24], bend: 30 },
+  'up-left': { box: [46, 34], from: [30, 32], tip: [10, 4], bend: 22 },
+  // Round 5: `up` (tip top left, tail below it) and `left` (tip left, centred).
+  up: { box: [30, 34], tip: [8, 4], from: [24, 33], bend: 24 },
+  left: { box: [46, 34], tip: [5, 16], from: [44, 21], bend: 20 },
 };
-// Round 5: `up` (tip top left, tail below it) and `left` (tip left, centred).
-// Barbs are ±30° off the end tangent, like the anchored arrow.
-const SIMPLE_ARROWS: Record<
-  'up' | 'left',
-  { box: [number, number]; tip: [number, number]; paths: [string, string] }
-> = {
-  up: {
-    box: [30, 34],
-    tip: [8, 4],
-    paths: ['M24 33 C 25 22, 19 12, 8 4', 'M8 4 L 18 5 M8 4 L 12 13'],
-  },
-  left: {
-    box: [46, 34],
-    tip: [5, 16],
-    paths: ['M44 24 C 34 30, 20 10, 5 16', 'M5 16 L 15 17.4 M5 16 L 11.2 8.1'],
-  },
+const HEAD_SPREAD = 28;
+const HEAD_MAX = 10;
+const HEAD_MIN = 5.5;
+const turn = ([x, y]: Vec, degrees: number): Vec => {
+  const angle = (degrees * Math.PI) / 180;
+  return [x * Math.cos(angle) - y * Math.sin(angle), x * Math.sin(angle) + y * Math.cos(angle)];
 };
-const simple =
+const fixed = (value: number) => value.toFixed(1);
+/** The head: one stroke barb, tip, barb; `back` is the unit vector from the tip along the shaft. */
+function arrowHead(tip: Vec, back: Vec, length: number) {
+  const first = turn(back, HEAD_SPREAD + signed(3));
+  const second = turn(back, -HEAD_SPREAD + signed(3));
+  const shorter = length * (0.84 + handRandom() * 0.1);
+  return (
+    `M${fixed(tip[0] + first[0] * length)} ${fixed(tip[1] + first[1] * length)}` +
+    ` L${fixed(tip[0])} ${fixed(tip[1])}` +
+    ` L${fixed(tip[0] + second[0] * shorter)} ${fixed(tip[1] + second[1] * shorter)}`
+  );
+}
+function bowArrow(shape: ArrowShape, width: number) {
+  const scale = width / shape.box[0];
+  const from: Vec = [shape.from[0] * scale, shape.from[1] * scale];
+  const tip: Vec = [shape.tip[0] * scale, shape.tip[1] * scale];
+  const length = Math.hypot(tip[0] - from[0], tip[1] - from[1]);
+  const chord: Vec = [(tip[0] - from[0]) / length, (tip[1] - from[1]) / length];
+  const bend = shape.bend * (0.85 + handRandom() * 0.3);
+  const leave = turn(chord, bend);
+  const arrive = turn(chord, -bend * 0.8);
+  const c1: Vec = [from[0] + leave[0] * length * 0.32, from[1] + leave[1] * length * 0.32];
+  const c2: Vec = [tip[0] - arrive[0] * length * 0.5, tip[1] - arrive[1] * length * 0.5];
+  return {
+    shaft: `M${fixed(from[0])} ${fixed(from[1])} C${fixed(c1[0])} ${fixed(c1[1])}, ${fixed(c2[0])} ${fixed(c2[1])}, ${fixed(tip[0])} ${fixed(tip[1])}`,
+    head: arrowHead(
+      tip,
+      [-arrive[0], -arrive[1]],
+      Math.min(HEAD_MAX, Math.max(HEAD_MIN, length * 0.3)),
+    ),
+  };
+}
+const simpleDirection =
   arrowDirection === 'up' || arrowDirection === 'left'
-    ? SIMPLE_ARROWS[arrowDirection]
+    ? arrowDirection
     : arrowDirection === 'right'
-      ? SIMPLE_ARROWS.left
+      ? 'left'
       : null;
 const mirrored = arrowDirection.endsWith('-right') || arrowDirection === 'right';
-const [shaft, head] = simple
-  ? simple.paths
-  : ARROW_PATHS[arrowDirection.startsWith('up') ? 'up-left' : 'down-left'];
-const viewBox = simple ? simple.box : [46, 34];
-const fixedArrowHeight = Math.round((arrowWidth * viewBox[1]) / viewBox[0]);
+const shape =
+  ARROW_SHAPES[simpleDirection ?? (arrowDirection.startsWith('up') ? 'up-left' : 'down-left')];
+const fixedArrowHeight = Math.round((arrowWidth * shape.box[1]) / shape.box[0]);
 // `up`: the arrow's left margin puts the tip at `tipAt`.
-const tipOffset = simple ? (arrowWidth * simple.tip[0]) / simple.box[0] : 0;
-const tipTop = simple ? (fixedArrowHeight * simple.tip[1]) / simple.box[1] : 0;
+const tipOffset = (arrowWidth * shape.tip[0]) / shape.box[0];
+const tipTop = (arrowWidth * shape.tip[1]) / shape.box[0];
 const upStyle =
   arrowDirection === 'up'
     ? ` --tip-at: ${tipAt}; --tip-offset: ${tipOffset.toFixed(1)}px; --tip-top: ${tipTop.toFixed(1)}px;`
     : '';
 
-/** Distance of the tip from the nearest arrow edge, in px (anchored mode). */
+/** Distance of the tip from the arrow's side edge, in px (anchored mode). */
 const TIP_INSET = 5;
 const tipPointsDown = arrowDirection.startsWith('down');
 
 /**
- * Anchored arrow: a hand-drawn S-curve from the far corner to the tip with
- * two short barbs rotated ±30° off the end tangent. Tip: bottom-left for
- * down arrows, top-left for up arrows (mirrored by CSS for `-right`).
+ * Anchored arrow: its box is stretched to `arrowHeight` by CSS, so the shaft
+ * is drawn alone, a hook from the far corner that comes in straight up or
+ * down (a vertical end stays vertical however far the box is stretched) and
+ * ends exactly on the box edge. The head is a drawing of its own at the tip,
+ * never stretched. Tip: bottom-left for down arrows, top-left for up arrows
+ * (mirrored by CSS for `-right`).
  */
 function anchoredArrow(width: number, height: number) {
-  const tip = { x: TIP_INSET, y: tipPointsDown ? height - TIP_INSET : TIP_INSET };
-  const from = { x: width - 4, y: tipPointsDown ? 4 : height - 4 };
-  const c1 = { x: width * 0.55, y: tipPointsDown ? 2 : height - 2 };
-  const c2 = { x: tip.x + width * 0.18, y: tipPointsDown ? height * 0.3 : height * 0.7 };
-  const shaft = `M${from.x} ${from.y} C${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${tip.x} ${tip.y}`;
-  // Barbs point back along the tangent, spread ±30°.
-  const angle = Math.atan2(c2.y - tip.y, c2.x - tip.x);
-  const barb = (delta: number) => {
-    const a = angle + delta;
-    return `M${tip.x} ${tip.y} L${(tip.x + 11 * Math.cos(a)).toFixed(1)} ${(tip.y + 11 * Math.sin(a)).toFixed(1)}`;
-  };
-  const spread = (30 * Math.PI) / 180;
-  return { shaft, head: `${barb(spread)} ${barb(-spread)}` };
+  const tipY = tipPointsDown ? height : 0;
+  const along = tipPointsDown ? 1 : -1;
+  const fromY = tipPointsDown ? 4 : height - 4;
+  const shaft =
+    `M${width - 4} ${fromY} C${fixed(width * 0.42)} ${fromY - along * 3},` +
+    ` ${TIP_INSET} ${fixed(fromY + along * height * 0.3)}, ${TIP_INSET} ${tipY}`;
+  return { shaft, head: arrowHead([0, 0], [0, -along], HEAD_MAX + 1) };
 }
 
 const [drawW, drawH] = arrowSize;
-const arrow = anchored ? anchoredArrow(drawW, drawH) : null;
+const arrow = anchored ? anchoredArrow(drawW, drawH) : bowArrow(shape, arrowWidth);
 // Tip distance from the note edge on the arrow's side (left edge when the
 // arrow comes first, right edge when it comes last), after optional mirroring.
 const tipScreenX = mirrored ? drawW - TIP_INSET : TIP_INSET;
 const tipFromEdge = arrowPosition === 'start' ? tipScreenX : drawW - tipScreenX;
 const anchoredStyle = anchored
-  ? `--tip-x: ${tipFromEdge}px; --tip-y: ${TIP_INSET}px;` +
+  ? `--tip-x: ${tipFromEdge}px; --tip-y: 0px;` +
     (maxWidth ? ` --note-max: ${maxWidth};` : '') +
     (arrowHeight ? ` --arrow-h: ${arrowHeight};` : ` --arrow-h: ${drawH}px;`)
   : '';
@@ -206,18 +247,49 @@ const anchoredStyle = anchored
   data-margin-note
   data-direction={arrowDirection}
 >
-  <svg
-    class:list={['margin-note__arrow', mirrored && 'margin-note__arrow--mirrored']}
-    width={anchored ? drawW : arrowWidth}
-    height={anchored ? undefined : fixedArrowHeight}
-    viewBox={anchored ? `0 0 ${drawW} ${drawH}` : `0 0 ${viewBox[0]} ${viewBox[1]}`}
-    preserveAspectRatio={anchored ? 'none' : undefined}
-    fill="none"
-    aria-hidden="true"
-  >
-    <path d={arrow ? arrow.shaft : shaft} data-arrow-shaft />
-    <path d={arrow ? arrow.head : head} />
-  </svg>
+  {anchored ? (
+    <span
+      class:list={[
+        'margin-note__arrow',
+        'margin-note__arrow--split',
+        mirrored && 'margin-note__arrow--mirrored',
+      ]}
+      style={`width: ${drawW}px`}
+    >
+      <svg
+        class="margin-note__shaft"
+        viewBox={`0 0 ${drawW} ${drawH}`}
+        preserveAspectRatio="none"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d={arrow.shaft} data-arrow-shaft />
+      </svg>
+      <svg
+        class="margin-note__head"
+        style={`left: ${TIP_INSET}px`}
+        width="1"
+        height="1"
+        viewBox="0 0 1 1"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d={arrow.head} />
+      </svg>
+    </span>
+  ) : (
+    <svg
+      class:list={['margin-note__arrow', mirrored && 'margin-note__arrow--mirrored']}
+      width={arrowWidth}
+      height={fixedArrowHeight}
+      viewBox={`0 0 ${arrowWidth} ${fixedArrowHeight}`}
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d={arrow.shaft} data-arrow-shaft />
+      <path d={arrow.head} />
+    </svg>
+  )}
   <span class="margin-note__text" set:html={handWords} />
 </Element>
 
@@ -240,9 +312,11 @@ const anchoredStyle = anchored
 
   .margin-note__arrow {
     flex: none;
+    overflow: visible;
     stroke: currentColor;
-    stroke-width: 2;
+    stroke-width: 1.8;
     stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .margin-note__arrow--mirrored {
@@ -261,8 +335,35 @@ const anchoredStyle = anchored
     height: var(--arrow-h);
   }
 
-  .margin-note--anchored .margin-note__arrow path {
+  /* Shaft and head of an anchored arrow: the shaft fills the stretched box,
+   * the head is a point at the tip (its drawing overflows, unstretched). */
+  .margin-note__arrow--split {
+    position: relative;
+    display: block;
+  }
+
+  .margin-note__shaft {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .margin-note__shaft path {
     vector-effect: non-scaling-stroke;
+  }
+
+  .margin-note__head {
+    position: absolute;
+    overflow: visible;
+  }
+
+  .margin-note--tip-down .margin-note__head {
+    top: 100%;
+  }
+
+  .margin-note--tip-up .margin-note__head {
+    top: 0;
   }
 
   .margin-note--tip-left {
@@ -311,6 +412,9 @@ const anchoredStyle = anchored
   .margin-note--arrow-top {
     flex-direction: column;
     gap: 0;
+    /* As a flex or grid child it never grows past its place (its text's
+     * max-width is a percentage, which an automatic minimum ignores). */
+    min-width: 0;
     transform-origin: var(--tip-at) var(--tip-top);
   }
 
