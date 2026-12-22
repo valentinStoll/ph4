@@ -1985,3 +1985,55 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Gates on 8764094: build 150 PDFs clean, base path 0 warnings, build:aesthetik, check 0/0/0, prettier, test:content, texte stable, check-links 0 broken, full suite 5786 passed, 0 failed, 1527 skipped, no flaky.
 - Open: footer "stand" shows build month → manifest breaks in January (regenerate then); whether /test/ ships; docs/texte-durchsicht.md not regenerated (needs git).
 - Copies i4, i4b, i4base, i4-*, i4b-*.
+
+## Small adjustments and answers (Valentin, 2026-12-22, ~21:20, verbatim)
+
+> Kleine Anpassungen:
+>
+> 1. Einschneiden-Grafik (das detaillierte Bild bei Tag 2 in den Rezepten): gefällt mir da noch nicht, das steht so random rum. Ich finde die Grafik echt cool, weiß aber nicht, wo man sie einsetzen könnte. Möglichkeiten:
+>    a) unter den Arbeitsplan, wo noch ein bisschen Platz ist, neben der Überschrift vom Beispiel-Zeitplan;
+>    b) die Extra-Grafik weglassen, aber das Einschneiden mit dem Messer vorher in den Laib auf der Startseite integrieren. Das heißt dort eine neue Animation, basierend auf dem aufgehenden Laib, den wir gerade haben, aber davor eben noch mit Schnitt. Keine Ahnung, ob das so sinnvoll ist;
+>    c) einfach ganz weglassen, auch okay.
+>    Entscheide, was am besten aussieht.
+>
+> 2. Startseite: Überschrift einen Tick kleiner und den Laib größer. Gerade stört mich, dass man so eine kleine Ecke der 4 hinter dem Laib sieht, aber nicht checkt, dass das von der 4 kommt. Und ein größerer Laib schaut auch nochmal cool aus.
+>
+> 3. Die Sieb-Grafik unten bei 01 auf der Mehl-Seite steht da auch irgendwie so kontaktlos. Am besten passt sie oben, dort wo das mit den gesiebten Mehlen ist. Vielleicht auch einfach weglassen, wenn du keine Lösung findest, die dich wirklich überzeugt.
+>
+> 4. Den blauen Strich bei der Hydration am Etikett-Anhänger wegmachen. Der irritiert doch.
+>
+> Allgemeine kleine Verbesserungen:
+>
+> 5. Starter-Bild richtig zentrieren (Detail-Shot).
+>
+> 6. "Meine Empfehlung" beim Plan soll schon hervorgehoben werden, entweder dicker geschrieben oder wieder in Blau.
+>
+> 7. Starterseite: Der Tag hängt da irgendwie so kontaktlos in der Mitte. Den Tag lieber näher an die Überschrift, dafür die Plakette ein bisschen weiter nach links, am besten über das "gefüttert, verdoppelt, …", oder halt wie es gut ausschaut. Setz mir einfach was Schönes um.
+
+> Antworten auf die offenen Fragen:
+>
+> - Schriftname "Leonie Handschrift": passt so.
+> - Video bei den geschützten Inhalten: passt.
+> - Die kleinen Funde aus der Durchsicht der Geschichte: Dass das Repo auch für Bewerbungen gedacht ist, passt. Die anderen Sachen würde ich rausmachen, falls das geht. Wenn es nicht geht, ist das auch nicht schlimm, mir ist das nicht peinlich. In erster Linie ist das ein privates Projekt.
+> - Alle Test-Schalter (?transition usw.) und die Testseiten unter /test/ vor dem Livegang ausbauen. Ganz wichtig.
+> - Ausnahme für runde Karten in CLAUDE.md: streichen.
+> - "Erst der Starter" am Handy in einer Zeile: passt.
+> - Rezepttitel am Handy etwas kleiner: passt. Die Namen werden mit den Texten aber nochmal geändert, dann müssen wir alles nochmal auf Umbrüche usw. prüfen.
+> - Fragen-Register: Schriftgröße so lassen.
+>
+> Fütterung:
+> - Merkhilfe "nächster Morgen, 1:5:5, 10–16 h": stimmt so. Man kann auch nur am Tag vor dem Backen füttern, dann mit höherem Verhältnis.
+> - Typenschild, Feld "fütterung": ändern in "vor dem backen, sonst alle 5–7 tage", als Entwurf.
+> - Die FAQ-Antworten kommen eh nochmal gesondert mit den Texten.
+>
+> Focaccia: Ich backe sie tatsächlich im Topf. Man kann sie aber auch in einer Backform oder auf dem Blech machen. Nenn die Optionen, im Rezept und beim Equipment, als Entwurf.
+>
+> PDF-Titel:
+> - Toast: "Dinkelvollkorn Toast" oder so, also mit dem Wort Toast.
+> - Vollkornbrot: passt so.
+>
+> Modell und Agenten: Gerne wieder Fable verwenden, wo es besser ist als Opus, nicht geizen. Die nächste halbe Stunde bis zu 10 Agenten, danach bis zu 6.
+
+### Plan (orchestrator)
+- CLAUDE.md: rounded-card exception struck; new model/agent line. Later: re-check all line breaks when Valentin's new recipe names come with the texts.
+- Agents (round "A" = Anpassungen): A1 home loaf bigger + heading smaller + scoring decision a/b/c (Fable), A2 sieve on /mehl/ (Fable), A3 starter page: detail shot centred, tag near heading, plaque, type-plate field text (Fable), A4 recipe: hydration line removed, "Meine Empfehlung" highlighted, Focaccia options (recipe + equipment), Toast PDF title (Opus), A5 remove all test switches and /test/ pages (Opus), A6 history findings: clean in HEAD, plan a history rewrite (Opus). Then integration I5 and report.
