@@ -2115,3 +2115,39 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - B2 (Fable) cast-iron plan: all black surfaces incl. small ones and possibly the big headings; proposals with shots on a test page under /aesthetik/, no real-site change.
 - B3 (Fable) dust: the drifting layers stay fixed on the background (scroll with the wall); drift itself kept slow (to confirm with Valentin).
 - I5 keeps running; a short I6 renews what B1/B3 change. Then the history rewrite (A6 runbook) when no agent runs; needs `git ls-remote origin` from Valentin.
+
+## Text revision (Valentin, 2026-12-22, night, verbatim)
+
+> Text-Überarbeitung. Im Anhang ist ph4-texte-gesamtstand.md, das Ergebnis meines Text-Durchgangs. Bitte umsetzen: die Aufträge aus Teil 2 und die Texte aus Teil 4, 5 und 6. Die Regeln für die Texte stehen im Dokument.
+>
+> Wichtig: Das Dokument beruht auf dem Build ce824a3. Seitdem ist viel eingebaut worden. Deshalb:
+> - Was im Dokument als "(geändert)" markiert ist oder in Teil 4 steht, gilt.
+> - Bei allem anderen gewinnt der heutige Stand der Seite. Teil 7 ("nicht angeschaut") darf nichts zurückdrehen, was seit dem Build geändert wurde, z. B. "lagerung", die Mailadresse oder das Typenschild.
+> - FAQ: Die Seite hat inzwischen 23 Fragen, das Dokument 21. Ordne die Texte über den Fragetext zu, nicht über die Nummer. "Lieblingsbrot" und "Discard" bleiben.
+> - PDF: Teil 6 beschreibt noch das alte Blatt. Übertrag die Texte sinngemäß auf das Zeichnungsblatt A.
+> - Datenschutz: Die drei Nullen und die rechtlichen Ergänzungen von heute bleiben. Bring den Text aus dem Dokument damit in Einklang.
+> - Equipment: Das steht jetzt als Werkzeugwand auf der Startseite. Bring die Equipment-Frage aus dem Dokument damit in Einklang.
+> - Neue Namen (Halbvollkornbrot, Weizenroggenbrot): Sie sind länger als die alten. Danach alles nochmal auf Umbrüche prüfen, vor allem am Handy.
+>
+> Antworten auf die offenen Fragen aus Teil 1:
+> 1. Toast mit Dinkelvollkorn: Die kürzere Zeit kommt als Handnotiz dazu.
+> 2. Gesamtdauer: kein Zusatz "ab der Autolyse", das ist sonst zu viel Text.
+> 3. Raumtemperatur: 22 °C stimmt. Wo genau, entscheidest du, vielleicht auch als Handnotiz, falls das geht.
+> 4. Maße für Focaccia und Ciabatta: kommen noch.
+> 5. Tipps in den PDFs von Toast, Focaccia und Ciabatta: Schreib selbst etwas, ich überprüfe nur noch. Als Entwurf.
+> 6. Mailadresse: ist erledigt.
+> 7. "weizig" bei "Dunkel mit Weizen" auf der Mehl-Seite: auch raus, und eine Alternative finden. Als Entwurf.
+>
+> Bäcker-Agent: Bitte die Fragen aus Teil 3 prüfen lassen. Zusätzlich:
+> - Toast über Nacht: Ist es sinnvoller, den Toast direkt in den Kühlschrank zu stellen und morgens aufgehen zu lassen, oder ihn abends angehen zu lassen, dann in den Kühlschrank zu stellen und morgens zu backen? Ich habe das zweite schon gemacht, da ist der Teig etwas eingefallen, ich hatte ihn aber auch zu lange gehen lassen.
+> - Ciabatta: Ich stelle es zur Stockgare nicht warm.
+>
+> Neue Grafiken (Saatenkruste, Fingerprobe): Vorher nachlesen, wie man es wirklich macht, vor allem die Fingerprobe.
+>
+> Am Ende will ich einen Bericht: was eingebaut ist, wo du vom Dokument abgewichen bist und was der Bäcker-Agent sagt.
+
+- Document: incoming/ph4-texte-gesamtstand.md (git-ignored, 1795 lines; same as ~/Downloads copy). Never commit it.
+### Plan (orchestrator)
+- K Bäcker (Fable, report only): part 3 + toast overnight + ciabatta not warm.
+- T1 Rezepte (Opus): part 4 (7 recipes, plans, schedules, notes, tags), renames BR-02 Halbvollkornbrot / BR-03 Weizenroggenbrot everywhere (slugs too: site not live), part 2 words (Küchenmaschine, Gärkorb, Raumtemperatur), times rule, Toast-Dinkel hand note, 22 °C note.
+- Later when slots free: T2 other texts (part 5: home incl. FAQ by question text + equipment question vs. tool wall, starter, mehl incl. "weizig", 404, privacy in line with the zeros, aria), G graphics (Fable: seed crust, finger test, research first), T3 PDF part 6 onto sheet A + own tips for toast/focaccia/ciabatta (drafts), then consistency pass + line-break check (phones) + integration + report.
