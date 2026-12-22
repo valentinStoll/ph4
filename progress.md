@@ -1676,3 +1676,8 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 - Note: src/aesthetik/echtheit-2/make-textures.mjs measures on the colour original, not the grey tile (target values slightly off; untouched).
 - Copies: n-texturen, n-texturen-dl (~150 MB).
 - Started N4 erster-eindruck (Fable).
+
+### N5 Bewegung done (~02:50)
+- Commits d23af72, cd71ab2, 38b42b0, 4a3ace5. Page /aesthetik/nacht/bewegung/: diagnosis of round 1 on top ("eine Bewegung zeigt, was sich geändert hat, oder sie folgt der Hand"); N5-01 Nachwiegen (a today, b scale 0,4 s, c line = weight), N5-02 Zeitplan rechnet um (c: night closes, then day stretches, 1,3 s), N5-03 Schritt erledigt (new function; c bookmark bar), N5-04 Blatt am Finger (phone; b drag 1:1). Picks 01b, 02c, 03c, 04b; top 3: 02c, 03c, 01b. 6 questions.
+- Caveats: seen as stills only; N5-04 needs a real iPhone (Safari ≥16.4); N5-02 built on Weizenbrot only.
+- Copy n-bewegung. Started N3 zwanzig-prozent (Fable).
