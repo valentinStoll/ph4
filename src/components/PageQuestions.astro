@@ -1,0 +1,98 @@
+---
+/**
+ * The general questions that belong to this page (FAQ design FQ2,
+ * docs/faq-ueberarbeitung.md "Gestaltung", placement C): a question with the
+ * page's code in its `refs` (src/content/faq/general.md) shows here too, as
+ * the same accordion as in the full list on the home page (FaqItem), with
+ * its kind label and without the page code (the reader is on that page).
+ * The text lives once in the data. A page without questions renders nothing.
+ *
+ * `moreAnchor`: closes the list with the "Noch Fragen? →" box, leading to
+ * that anchor of the full list. Left out where the page has the box already
+ * (recipe pages).
+ */
+import FaqItem from './FaqItem.astro';
+import LessonsLink from './LessonsLink.astro';
+import SectionHeading from './SectionHeading.astro';
+import { getPageQuestions } from '../lib/faqRefs';
+
+interface Props {
+  /** Sheet code of the page: "ST-00", "BR-05". */
+  code: string;
+  moreAnchor?: string;
+  class?: string;
+}
+
+const { code, moreAnchor, class: extraClass } = Astro.props;
+const entries = await getPageQuestions(code);
+const headingId = 'fragen-zur-seite';
+---
+
+{entries.length > 0 && (
+  <section
+    class:list={['page-questions', extraClass]}
+    aria-labelledby={headingId}
+    data-page-questions={code}
+  >
+    <SectionHeading id={headingId}>Was ich gelernt habe</SectionHeading>
+    <div class="page-questions__list">
+      {entries.map((entry) => (
+        <FaqItem entry={entry} showTag class="page-questions__item" />
+      ))}
+    </div>
+    {moreAnchor && <LessonsLink anchor={moreAnchor} class="page-questions__more" />}
+  </section>
+)}
+
+<style>
+  .page-questions {
+    margin-top: var(--space-l);
+  }
+
+  .page-questions__list {
+    margin-top: 10px;
+  }
+
+  /* As in the full list: rules only between questions, questions as a list
+   * (24px) under the heading (2402b). */
+  .page-questions :global(.page-questions__item:first-of-type) {
+    border-top: 0;
+  }
+
+  .page-questions :global(.page-questions__item:last-of-type) {
+    border-bottom: 0;
+  }
+
+  .page-questions .page-questions__list :global(.faq-item__summary) {
+    padding: 12px 0;
+  }
+
+  .page-questions :global(.faq-item__question) {
+    font-size: var(--fs-display-sub);
+    line-height: 1;
+  }
+
+  .page-questions :global(.faq-item__plus) {
+    font-size: var(--fs-display-sub);
+  }
+
+  .page-questions :global(.page-questions__more) {
+    display: inline-grid;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .page-questions {
+      margin-top: 40px;
+    }
+
+    .page-questions :global(.faq-item__question),
+    .page-questions :global(.faq-item__plus) {
+      font-size: var(--fs-display-s);
+    }
+
+    .page-questions :global(.page-questions__more) {
+      display: grid;
+    }
+  }
+</style>

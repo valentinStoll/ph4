@@ -6,8 +6,13 @@
  * (Enter/Space) and touch come from the browser, the expanded state is
  * exposed to assistive tech.
  *
- * Summary = optional tag · question (Display 40px) · "+" that turns 45° when
- * open. The "+" is a child span: ::after on summary is reserved for the focus
+ * Summary = question (Display 40px) · the small labels (kind of question,
+ * codes of the pages it belongs to) · "+" that turns 45° when open. FAQ
+ * design FQ2 (2026-12-22): the question starts at the left edge in every
+ * list; the labels stand in two fixed columns on the right, before the "+",
+ * so they read as a margin column and do not push the questions in. Phones:
+ * the labels stand in one line above the question. An open answer ends with
+ * the link to each of its pages (code and name, as in the menu). The "+" is a child span: ::after on summary is reserved for the focus
  * corners (src/styles/focus.css). Mobile: question stays Display (smaller
  * step), answer in body type, so both read apart (Valentin round 3, B-080).
  * The answer fades in; there is no height animation, and the global
@@ -28,15 +33,24 @@ import DraftTag from './DraftTag.astro';
 import EquipmentFigure from './EquipmentFigure.astro';
 import EquipmentSheet from './EquipmentSheet.astro';
 import Tag from './Tag.astro';
+import type { FaqRefPage } from '../lib/faqRefs';
 import type { GeneralFaqEntry } from '../lib/recipes';
 
 interface Props {
   entry: GeneralFaqEntry;
+  /** Anchor of the question (the full list on the home page). */
+  id?: string;
   /**
-   * Reserve the tag column in the summary (recipe FAQ; home topics where any
-   * question has a tag). An entry without a tag leaves the column empty.
+   * Reserve the label column for the kind of question in the summary. An
+   * entry without a tag leaves it empty.
    */
   showTag?: boolean;
+  /**
+   * The pages of the question (code, name, address). Given, even when empty:
+   * the code column is reserved and an open answer ends with the page links.
+   * Left out (a list on the page itself): no code column, no links.
+   */
+  refPages?: FaqRefPage[];
   open?: boolean;
   class?: string;
   /**
@@ -52,12 +66,15 @@ interface Props {
 
 const {
   entry,
+  id,
   showTag = false,
+  refPages,
   open = false,
   class: extraClass,
   answerLayout = 'default',
   topic,
 } = Astro.props;
+const hasLabels = showTag || refPages !== undefined;
 const blocks = answerBlocks(entry.answer);
 // Two columns only pay off for answers with several paragraphs.
 const isLong = blocks.length >= 3;
@@ -75,18 +92,32 @@ if (unknownSection) {
   class:list={[
     'faq-item',
     showTag && 'faq-item--tagged',
+    refPages && 'faq-item--refs',
     answerLayout !== 'default' && `faq-item--answer-${answerLayout}`,
     isLong && 'faq-item--long',
     extraClass,
   ]}
+  id={id}
+  data-faq-kind={entry.tag}
   open={open}
 >
   <summary class="faq-item__summary">
-    {showTag && <span class="faq-item__tag">{entry.tag && <Tag label={entry.tag} />}</span>}
     <span class="faq-item__question">
       {glueUnits(entry.question)}
       {entry.draft && <DraftTag />}
     </span>
+    {hasLabels && (
+      <span class="faq-item__labels">
+        {showTag && <span class="faq-item__tag">{entry.tag && <Tag label={entry.tag} />}</span>}
+        {refPages && (
+          <span class="faq-item__codes">
+            {refPages.map((page) => (
+              <span class="tag tag--code">{page.code}</span>
+            ))}
+          </span>
+        )}
+      </span>
+    )}
     <span class="faq-item__plus" aria-hidden="true">
       +
     </span>
@@ -130,6 +161,17 @@ if (unknownSection) {
       </div>
     )}
     {entry.equipment && <EquipmentSheet pieces={entry.equipment} />}
+    {refPages && refPages.length > 0 && (
+      <p class="faq-item__pages">
+        {refPages.map((page) => (
+          <a class="faq-item__page" href={page.href}>
+            <span class="tag tag--code">{page.code}</span>
+            <span class="faq-item__page-name">{page.title}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </p>
+    )}
     {answerLayout === 'aside' && (
       <p class="faq-item__aside">
         {entry.tag && <Tag label={entry.tag} />}
@@ -158,16 +200,37 @@ if (unknownSection) {
     cursor: pointer;
   }
 
-  .faq-item--tagged .faq-item__summary {
-    grid-template-columns: 130px minmax(0, 1fr) 40px;
+  /* Labels: one fixed column per kind of label, so each kind stands in a
+   * line down the list. 88px holds "ging schief", 52px one code. */
+  .faq-item--tagged .faq-item__summary,
+  .faq-item--refs .faq-item__summary {
+    grid-template-columns: minmax(0, 1fr) auto 40px;
+  }
+
+  .faq-item__labels {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .faq-item__tag {
+    display: flex;
+    width: 88px;
+  }
+
+  .faq-item__codes {
+    display: flex;
+    gap: 6px;
+    min-width: 52px;
+  }
+
+  /* A code keeps its case, as in the menu and the parts list. */
+  .faq-item :global(.tag--code) {
+    text-transform: none;
   }
 
   .faq-item__summary::-webkit-details-marker {
     display: none;
-  }
-
-  .faq-item__tag {
-    justify-self: start;
   }
 
   .faq-item__question {
@@ -313,9 +376,32 @@ if (unknownSection) {
     max-width: none;
   }
 
-  /* Answer aligned under the question, past the tag column (130px + 16px gap). */
-  .faq-item--tagged .faq-item__answer {
-    margin-left: 146px;
+  /* Page links closing an open answer: code as the label, name in Display. */
+  .faq-item__pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin: 0 0 20px;
+  }
+
+  .faq-item__page {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-s);
+    line-height: 1;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  @media (hover: hover) {
+    .faq-item__page:hover {
+      color: var(--accent);
+    }
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
@@ -328,33 +414,42 @@ if (unknownSection) {
     }
 
     .faq-item__summary,
-    .faq-item--tagged .faq-item__summary {
+    .faq-item--tagged .faq-item__summary,
+    .faq-item--refs .faq-item__summary {
       grid-template-columns: minmax(0, 1fr) 20px;
       grid-template-areas: 'question plus';
       gap: 10px;
       padding: 14px 0;
     }
 
-    /* Design round M-10: the tag sits above the question, on the left, as it
-     * stands before the question on desktop. The question gets the full
-     * width in every list (same width for all, QA Q8, B-096) and breaks one
-     * line less. A question without a tag reserves no space. */
-    .faq-item--tagged .faq-item__summary {
+    /* Design round M-10: the labels sit above the question, on the left
+     * (FQ2: kind first, then the codes, in one line). The question gets the
+     * full width in every list (QA Q8, B-096). A question without a label
+     * reserves no space. */
+    .faq-item--tagged .faq-item__summary,
+    .faq-item--refs .faq-item__summary {
       grid-template-areas:
-        'tag tag'
+        'labels labels'
         'question plus';
       row-gap: 0;
     }
 
-    /* flex: the wrapper hugs the tag, so the 6px are measured from the tag. */
-    .faq-item__tag {
-      grid-area: tag;
-      display: flex;
+    .faq-item__labels {
+      grid-area: labels;
       justify-self: start;
+      gap: 6px;
       margin-bottom: 6px;
     }
 
-    .faq-item__tag:empty {
+    .faq-item__tag,
+    .faq-item__codes {
+      width: auto;
+      min-width: 0;
+    }
+
+    .faq-item__tag:empty,
+    .faq-item__codes:empty,
+    .faq-item__labels:not(:has(.tag)) {
       display: none;
     }
 
@@ -391,8 +486,11 @@ if (unknownSection) {
       font-size: 18px;
     }
 
+    .faq-item__pages {
+      margin: 0 0 14px;
+    }
+
     .faq-item__answer,
-    .faq-item--tagged .faq-item__answer,
     .faq-item--answer-large .faq-item__answer {
       margin: 0 0 14px;
       font-size: var(--fs-body);

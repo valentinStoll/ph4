@@ -25,3 +25,30 @@ export function compareFaqRefs(first: string, second: string): number {
   const rank = (code: string) => FAQ_REF_PREFIX_ORDER.indexOf(code.slice(0, 2));
   return rank(first) - rank(second) || first.localeCompare(second);
 }
+
+/** Lower-case ASCII slug of a German label ("Teig & Gare" → "teig-gare"). */
+function slugify(label: string): string {
+  return label
+    .toLowerCase()
+    .replace(/ä/g, 'ae')
+    .replace(/ö/g, 'oe')
+    .replace(/ü/g, 'ue')
+    .replace(/ß/g, 'ss')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/**
+ * Anchor of one question in the full list on the home page (FQ2): pages that
+ * show a question link to it, and the home page opens the question it is
+ * called with. Derived from the question, so links are built in the same
+ * build and can never point at a missing anchor.
+ */
+export function faqAnchor(question: string): string {
+  return `frage-${slugify(question)}`;
+}
+
+/** Anchor of a topic group in the full list on the home page (FQ2). */
+export function faqTopicAnchor(topic: (typeof GENERAL_FAQ_TOPICS)[number]): string {
+  return `fragen-${slugify(topic)}`;
+}

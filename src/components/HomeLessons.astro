@@ -10,17 +10,45 @@
  * section above (FlourTable, round 5 block 22).
  * Size jump (aesthetics 2402b, Valentin 2026-12-21): the topic is the event
  * (96px, larger than the section heading), the questions a list (24px).
+ *
+ * FAQ design FQ2 (2026-12-22, docs/faq-ueberarbeitung.md "Gestaltung"):
+ * - Every question starts at the left edge; the kind of question and the page
+ *   codes stand in two fixed columns on the right (FaqItem).
+ * - Under the heading the three kinds stand once as a key, each with its
+ *   count. The key is also the filter: a ticked kind shows only its
+ *   questions (several ticked: all of them), no tick shows everything. Plain
+ *   checkboxes and CSS `:has()`, no script; a browser without `:has()` shows
+ *   the whole list.
+ * - Every topic and question has a fixed anchor (faqTopicAnchor, faqAnchor).
+ *   Called with the anchor of a question the page opens it (script below;
+ *   without JS the page still scrolls to the closed question).
  */
 import DrawingPatterns from './DrawingPatterns.astro';
 import FaqItem from './FaqItem.astro';
 import Reveal from './Reveal.astro';
-import type { LessonTopic } from '../lib/recipes';
+import Tag from './Tag.astro';
+import { FAQ_TAGS } from '../content.config';
+import { getFaqRefPages, refPagesOf } from '../lib/faqRefs';
+import { faqAnchor, faqTopicAnchor } from '../lib/faqTopics';
+import type { FaqTag, LessonTopic } from '../lib/recipes';
 
 interface Props {
   topics: LessonTopic[];
 }
 
 const { topics } = Astro.props;
+const pages = await getFaqRefPages();
+const allEntries = topics.flatMap(({ entries }) => entries);
+
+const anchors = allEntries.map((entry) => faqAnchor(entry.question));
+const repeated = anchors.find((anchor, index) => anchors.indexOf(anchor) !== index);
+if (repeated) throw new Error(`HomeLessons: two questions share the anchor "${repeated}"`);
+
+/** Value of the filter checkbox and of `data-faq-kind` on the question. */
+const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
+  tag,
+  count: allEntries.filter((entry) => entry.tag === tag).length,
+})).filter(({ count }) => count > 0);
 ---
 
 <section class="home-lessons" aria-labelledby="gelernt" data-home-section="lessons">
@@ -28,18 +56,55 @@ const { topics } = Astro.props;
   <Reveal as="h2" id="gelernt" class="home-lessons__heading">
     Was ich gelernt habe
   </Reveal>
-  {topics.map(({ topic, entries }) => {
-    const showTag = entries.some((entry) => entry.tag !== undefined);
-    return (
-      <div class="home-lessons__topic">
-        <h3 class="home-lessons__topic-heading">{topic}</h3>
-        {entries.map((entry) => (
-          <FaqItem entry={entry} showTag={showTag} class="home-lessons__item" />
-        ))}
-      </div>
-    );
-  })}
+  {/* TODO(valentin): "Fragen filtern" is a draft label (screen readers only). */}
+  <fieldset class="home-lessons__key" data-faq-filter>
+    <legend class="visually-hidden">Fragen filtern</legend>
+    {kinds.map(({ tag, count }) => (
+      <label class="home-lessons__kind">
+        <input class="home-lessons__kind-input" type="checkbox" value={tag} />
+        <span class="home-lessons__kind-box" aria-hidden="true" />
+        <Tag label={tag} />
+        <span class="home-lessons__kind-count">{count}</span>
+      </label>
+    ))}
+  </fieldset>
+  {topics.map(({ topic, entries }) => (
+    <div class="home-lessons__topic" id={faqTopicAnchor(topic)}>
+      <h3 class="home-lessons__topic-heading">{topic}</h3>
+      {entries.map((entry) => (
+        <FaqItem
+          entry={entry}
+          id={faqAnchor(entry.question)}
+          showTag
+          refPages={refPagesOf(entry, pages)}
+          class="home-lessons__item"
+        />
+      ))}
+    </div>
+  ))}
 </section>
+
+<script>
+  import { onEachPageLoad } from '../lib/pageInit';
+
+  // Called with the anchor of a question (from a recipe or the starter page):
+  // open it. A filter would hide it, so the ticks are taken out first.
+  onEachPageLoad('[data-home-section="lessons"]', (section) => {
+    const openTarget = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      if (!(target instanceof HTMLDetailsElement) || !section.contains(target)) return;
+      section
+        .querySelectorAll<HTMLInputElement>('[data-faq-filter] input:checked')
+        .forEach((input) => (input.checked = false));
+      target.open = true;
+      target.scrollIntoView({ block: 'start' });
+    };
+    openTarget();
+    window.addEventListener('hashchange', openTarget);
+    return () => window.removeEventListener('hashchange', openTarget);
+  });
+</script>
 
 <style>
   /* The last question has no rule below it (see below), so the bottom
@@ -55,11 +120,67 @@ const { topics } = Astro.props;
     font-family: var(--font-display);
     font-weight: 900;
     text-transform: uppercase;
-    /* Clear gap before the first topic heading, so the two Display lines do
-     * not read as one block. */
-    margin-bottom: var(--space-l);
+    margin-bottom: 16px;
     font-size: var(--fs-display-2xl);
     line-height: 0.9;
+  }
+
+  /* The key: the three kinds once, each with a tick box and its count. Clear
+   * gap before the first topic heading, so the Display lines do not read as
+   * one block. */
+  .home-lessons__key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    margin: 0 0 var(--space-l);
+    padding: 0;
+    border: 0;
+  }
+
+  .home-lessons__kind {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  /* The real checkbox lies over the whole label, unseen: pointer, keyboard
+   * and screen reader use it; the drawn box shows its state. */
+  .home-lessons__kind-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .home-lessons__kind-box {
+    width: 12px;
+    height: 12px;
+    border: var(--rule-thin) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .home-lessons__kind-input:checked + .home-lessons__kind-box {
+    background: var(--ink);
+    box-shadow: inset 0 0 0 2px var(--paper);
+  }
+
+  /* Keyboard focus: the accent outline of form controls (base.css), drawn
+   * round the whole label. */
+  .home-lessons__kind:has(.home-lessons__kind-input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .home-lessons__kind-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
   }
 
   .home-lessons__topic + .home-lessons__topic {
@@ -113,12 +234,17 @@ const { topics } = Astro.props;
       padding: var(--section-gap) 0 calc(var(--section-gap) - var(--lessons-tail));
     }
 
-    /* Clear gap before the first topic, so the 34px section heading and
-     * the 28px topic heading do not read as one heading (B-096). */
     .home-lessons :global(.home-lessons__heading) {
-      margin-bottom: 40px;
+      margin-bottom: 8px;
       font-size: var(--fs-display-xl);
       line-height: 0.9;
+    }
+
+    /* Clear gap before the first topic, so the 34px section heading and
+     * the 48px topic heading do not read as one heading (B-096). */
+    .home-lessons__key {
+      gap: 0 20px;
+      margin-bottom: 28px;
     }
 
     .home-lessons__topic + .home-lessons__topic {
@@ -135,5 +261,30 @@ const { topics } = Astro.props;
     .home-lessons :global(.faq-item__plus) {
       font-size: var(--fs-display-s);
     }
+  }
+</style>
+
+<style is:global>
+  /* Filter (FQ2). With a tick set, a question shows only if its kind is
+   * ticked; a topic shows only if one of its questions does. Global, because
+   * the rules reach from the tick boxes into the FaqItem roots. */
+  .home-lessons:has(.home-lessons__kind-input:checked) .home-lessons__topic,
+  .home-lessons:has(.home-lessons__kind-input:checked) .home-lessons__item {
+    display: none;
+  }
+
+  .home-lessons:has(.home-lessons__kind-input[value='ging schief']:checked)
+    .home-lessons__topic:has(.home-lessons__item[data-faq-kind='ging schief']),
+  .home-lessons:has(.home-lessons__kind-input[value='abkürzung']:checked)
+    .home-lessons__topic:has(.home-lessons__item[data-faq-kind='abkürzung']),
+  .home-lessons:has(.home-lessons__kind-input[value='faustregel']:checked)
+    .home-lessons__topic:has(.home-lessons__item[data-faq-kind='faustregel']),
+  .home-lessons:has(.home-lessons__kind-input[value='ging schief']:checked)
+    .home-lessons__item[data-faq-kind='ging schief'],
+  .home-lessons:has(.home-lessons__kind-input[value='abkürzung']:checked)
+    .home-lessons__item[data-faq-kind='abkürzung'],
+  .home-lessons:has(.home-lessons__kind-input[value='faustregel']:checked)
+    .home-lessons__item[data-faq-kind='faustregel'] {
+    display: block;
   }
 </style>

@@ -230,3 +230,89 @@ Warum C: Die meisten Fragen kommen beim Backen, also auf der Rezeptseite. Die St
 - Tests: `tests/faq-accordion.spec.ts` prüft Gruppen, Reihenfolge, Tag-Regel, gestrichene und zusammengeführte Fragen.
 - Betroffene Bild-Baselines (nicht erneuert): die Startseite in `tests/regression.spec.ts` (`home-laptop-darwin.png`, `home-mobile-darwin.png`), weil die FAQ eine Gruppe weniger und 3 Fragen weniger hat.
 - Screenshots vorher und nachher: `.shots/faq-1/vorher-1512.png`, `vorher-390.png`, `nachher-1512.png`, `nachher-390.png`.
+
+## Gestaltung
+
+Stand: 2026-12-22. Agent FQ2 (Fable). Gebaut ist die Darstellung der Fragen, der Tags und der Seiten-Codes, dazu der Ort (Option C). Deine Texte sind unverändert.
+
+### Kurz
+
+- Jede Frage beginnt jetzt ganz links, in allen vier Gruppen. Die Tags stehen rechts vor dem „+“, in zwei festen Spalten: erst die Art, dann der Code der Seite.
+- Unter der Überschrift stehen die drei Arten einmal als Legende, mit Anzahl. Die Legende ist zugleich der Filter.
+- Der Code an der Frage (BR-05) ist nur ein Label. Der Link zur Seite steht in der offenen Antwort: „BR-05 Sauerteig-Toast →“.
+- Ort: Option C. Die volle Liste bleibt unten auf der Startseite. Die Starter-Seite und die Rezepte mit eigenen Fragen zeigen diese Fragen zusätzlich bei sich.
+- Jede Frage und jede Gruppe hat einen festen Anker.
+
+### Die drei Fassungen, die ich probiert habe
+
+Alle drei mit den echten Fragen, bei 1512 px, eine Frage offen.
+
+1. **Spalte links** (der Vorschlag von FQ1): Art links vor der Frage, Code rechts. Bild: `.shots/faq-2/option-1-spalte-links-1512.png`
+2. **Spalten rechts** (gebaut): Frage ganz links, Art und Code rechts vor dem „+“. Bild: `.shots/faq-2/option-2-spalten-rechts-1512.png`
+3. **Register**: laufende Nummer links (01 bis 21), Art und Code rechts als reine Schrift ohne Rahmen, „ging schief“ in Blau. Bild: `.shots/faq-2/option-3-register-1512.png`
+
+### Entscheidung: Fassung 2
+
+- **Eine linke Kante.** In Fassung 1 stehen die Fragen von „Erste Schritte“ ohne Tag-Spalte. Entweder springen sie nach links, oder sie haben 130 px Leere vor sich. In Fassung 2 stehen Überschrift und alle 21 Fragen auf einer Kante. Das ist die ruhigste und härteste Form.
+- **Die Frage zuerst.** Man liest die Frage, nicht das Tag. Links vor der Frage ist das Tag das Erste im Blick, und die blauen Felder bilden einen unruhigen Rand. Rechts sind sie eine Randspalte wie die Spalte „dauer“ im Arbeitsplan.
+- **Zwei Spalten statt Haufen.** Art und Code stehen je in einer eigenen Spalte. So stehen alle Codes untereinander und alle Arten untereinander.
+- **Ein Label-Bau.** Fassung 3 ist die leiseste. Sie bricht aber die Regel, dass jedes kleine Label einen Rahmen hat (2407a), und blaue Schrift ohne Feld ist auf dem Beton schwächer zu lesen. Die Nummern wären außerdem eine neue Angabe ohne Nutzen: Niemand zitiert „Frage 14“.
+- Am Handy bleibt es wie bisher: Tags über der Frage. Neu steht der Code in derselben Zeile rechts neben der Art.
+
+### Tags: Form und Reihenfolge
+
+- Art der Frage: klein geschrieben, im Label-Bau der Seite. Nur „ging schief“ ist gefüllt.
+- Code der Seite: groß geschrieben wie im Menü und in der Stückliste (ST-00, MH-00, BR-05). Gleicher Label-Bau.
+- Reihenfolge in der Zeile: immer erst die Art, dann der Code. Mehrere Codes stehen in Menü-Reihenfolge.
+- Reihenfolge in der Legende: ging schief, abkürzung, faustregel. Wie in den Daten.
+- Der Code in der Zeile ist kein Link. Ein Link in einer aufklappbaren Zeile ist für Tastatur und Screenreader falsch. Der Link steht in der offenen Antwort.
+
+### Legende und Filter
+
+- Unter „Was ich gelernt habe“ stehen die drei Arten mit Kästchen und Anzahl: ging schief 6, abkürzung 6, faustregel 5.
+- Kästchen an: nur diese Fragen. Mehrere an: alle angekreuzten. Keins an: alles. Gruppen ohne passende Frage verschwinden.
+- Ohne Script gebaut (Checkboxen und CSS). Tastatur: Tab und Leertaste.
+- Die Legende erklärt die Tags einmal. Deshalb brauchen die Zeilen keine Erklärung.
+
+### Ort: Option C
+
+- **Die volle Liste bleibt unten auf der Startseite.** Der Anker `#gelernt` bleibt. Eine eigene Seite /fragen/ habe ich nicht gebaut: Sie bräuchte einen neuen Code und einen elften Eintrag im Menü, und auf der Startseite würde ein Stück von dir fehlen. Die Liste ist mit 21 Zeilen nicht zu lang.
+- **Starter-Seite (ST-00):** Am Ende der Textspalte stehen die 4 Starter-Fragen zum Aufklappen, unter „Was ich gelernt habe“. Darunter „Noch Fragen? →“, das zur Gruppe „Starter“ auf der Startseite springt.
+- **Rezepte:** BR-05 zeigt seine 2 Toast-Fragen direkt nach dem Arbeitsplan, BR-02 seine eine. Rezepte ohne eigene Fragen zeigen nichts Neues. „Noch Fragen? →“ bleibt, wo es war.
+- **Zurück:** Auf der Startseite endet die offene Antwort mit dem Link zur Seite (Code und Name).
+- **Anker:** Gruppen heißen `#fragen-starter`, `#fragen-teig-gare` usw. Fragen heißen `#frage-…` nach ihrem Wortlaut. Ruft man die Startseite mit dem Anker einer Frage auf, klappt die Frage auf.
+- Auf der Seite selbst steht der eigene Code nicht am Tag. Man ist ja schon dort.
+- Der Text steht weiter nur einmal in den Daten.
+
+Die Überschrift „Was ich gelernt habe“ auf den Seiten ist kein neuer Text. So hieß der Abschnitt auf den Rezeptseiten bis Runde 5.
+
+### Bilder
+
+- Startseite fertig: `.shots/faq-2/final-1512-zu.png`, `final-1512-offen.png`, `final-390-zu.png`, `final-390-offen.png`
+- Filter an: `.shots/faq-2/final-1512-filter.png`
+- Starter-Seite: `.shots/faq-2/seite-st-00-1512.png`, `seite-st-00-390.png`
+- BR-05: `.shots/faq-2/seite-br-05-1512.png`, `seite-br-05-390.png`
+
+### Was du noch entscheiden musst
+
+1. Passt Fassung 2, oder gefällt dir das leise Register (Fassung 3) besser?
+2. Filter: behalten? Wenn er dir zu viel ist, bleibt die Zeile als reine Legende ohne Kästchen.
+3. „Fragen filtern“ ist ein neues Wort. Man sieht es nicht, nur Screenreader lesen es vor. Entwurf, TODO(valentin).
+4. Fragen auf den Seiten: Sollen sie dort aufklappbar stehen (so gebaut), oder nur als Links zur Startseite? In Runde 5 hattest du die Fragen von den Rezeptseiten genommen. Jetzt stehen dort nur die Fragen, die zu genau diesem Rezept gehören.
+5. Mehl-Seite: „Wie wird das Brot fluffiger?“ verweist auf MH-00. Auf der Mehl-Seite steht die Frage noch nicht. Die Antwort sagt „weiter oben“ (offene Frage 5 von FQ1), und an der Mehl-Seite wird gerade gearbeitet. Soll sie dort auch stehen?
+6. Eigene Seite /fragen/: nicht gebaut. Wenn du sie willst, sind die Anker schon da. Es fehlen dann ein Code und der Menü-Eintrag.
+7. Weitere Verweise: Nur 8 von 21 Fragen haben eine Seite. Wenn du beim Durchgehen der Texte merkst, dass eine Frage zu einem Rezept gehört, reicht `refs: [BR-03]` in den Daten. Dann steht sie von selbst auf der Seite.
+
+### Technik
+
+- `src/components/FaqItem.astro`: Zeile, Labels rechts, Seiten-Links in der Antwort.
+- `src/components/HomeLessons.astro`: Legende, Filter, Anker, Aufklappen per Anker.
+- `src/components/PageQuestions.astro` (neu): die Fragen einer Seite.
+- `src/components/LessonsLink.astro`: kann jetzt zu einer Gruppe springen.
+- `src/lib/faqRefs.ts` (neu), `src/lib/faqTopics.ts`: Seiten zu den Codes, Anker.
+- Eingefügt in `src/pages/starter.astro` und `src/pages/rezepte/[slug].astro` (je eine Zeile plus Import).
+- Tests: `tests/faq-accordion.spec.ts`, Block „FAQ design FQ2“.
+- Angepasst, weil sich das Layout geändert hat: je ein Test in `tests/design.spec.ts` (Tag steht am Desktop rechts) und zwei in `tests/bugs-k.spec.ts` (Tag-Spalte; „Zu allen Rezepten“ steht jetzt unter den Starter-Fragen).
+- Betroffene Bild-Baselines (nicht erneuert) in `tests/regression.spec.ts`: `home-laptop-darwin.png`, `home-mobile-darwin.png`, `starter-laptop-darwin.png`, `starter-mobile-darwin.png`. Die Rezept-Baselines zeigen BR-01, das keine eigenen Fragen hat.
+- Bekannt: Mit Filter steht über der ersten sichtbaren Frage einer Gruppe manchmal eine Linie.
+- „Fragen filtern“ steht noch nicht in `docs/TEXTE.md`. Die Liste hat sich sonst nicht geändert.

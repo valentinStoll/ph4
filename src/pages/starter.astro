@@ -29,6 +29,7 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import PageQuestions from '../components/PageQuestions.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import StarterJar from '../components/StarterJar.astro';
 import DetailPhoto from '../components/DetailPhoto.astro';
@@ -46,6 +47,7 @@ import CultureField from '../components/starter/CultureField.astro';
 import { STARTER_FEEDING_PICTURE } from '../lib/stepDrawings';
 import { resolvePhoto } from '../lib/photos';
 import { stripDraftMarker } from '../lib/draftText';
+import { faqTopicAnchor } from '../lib/faqTopics';
 import { getStarter } from '../lib/recipes';
 import { withBase } from '../lib/url';
 import { META_DESCRIPTIONS } from '../content/site';
@@ -195,6 +197,7 @@ const cardFields = [
             class="starter-work__guide"
           />
         )}
+        <PageQuestions code={starter.code} moreAnchor={faqTopicAnchor('Starter')} />
         <div class="starter-back">
           <Button href={recipesHref} variant="frame" touchTarget>
             Zu allen Rezepten

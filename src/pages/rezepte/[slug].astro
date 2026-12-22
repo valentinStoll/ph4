@@ -35,6 +35,7 @@ import { recipeTagSpot } from '../../lib/objectTagPlacements';
 import WorkPlan from '../../components/WorkPlan.astro';
 import ScheduleBar from '../../components/ScheduleBar.astro';
 import LessonsLink from '../../components/LessonsLink.astro';
+import PageQuestions from '../../components/PageQuestions.astro';
 import { PARTS_LIST_MOBILE_MODE, PDF_PREVIEW } from '../../config';
 import DraftTag from '../../components/DraftTag.astro';
 import PhotoPlaceholder from '../../components/PhotoPlaceholder.astro';
@@ -317,6 +318,7 @@ const pdfLinkData = {
           bakeTimeHint={recipe.bakeTimeHint}
           recipeCode={recipe.code}
         />
+        <PageQuestions code={recipe.code} />
         <!-- Mobile (no sidebar): right after the closing line. -->
         <LessonsLink class="recipe-work__lessons" />
       </section>

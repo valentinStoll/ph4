@@ -13,13 +13,18 @@
 import { withBase } from '../lib/url';
 
 interface Props {
+  /**
+   * Anchor on the home page: the FAQ heading, or a topic of it
+   * (faqTopicAnchor) where the page belongs to one (FQ2: the starter page).
+   */
+  anchor?: string;
   class?: string;
 }
 
-const { class: extraClass } = Astro.props;
+const { anchor = 'gelernt', class: extraClass } = Astro.props;
 ---
 
-<a href={`${withBase('/')}#gelernt`} class:list={['lessons-link', 'viewfinder', extraClass]}>
+<a href={`${withBase('/')}#${anchor}`} class:list={['lessons-link', 'viewfinder', extraClass]}>
   <span class="lessons-link__mark" aria-hidden="true">
     ?
   </span>
