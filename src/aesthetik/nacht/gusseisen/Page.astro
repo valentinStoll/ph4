@@ -1,0 +1,881 @@
+---
+/**
+ * Test page /aesthetik/nacht/gusseisen/ (Valentin, 2026-12-22: "Gusseisen
+ * (F4a): Und die anderen schwarzen Flächen? Auch kleinere, vielleicht sogar
+ * bei den großen Überschriften, falls das geht. Ich würde die Textur gerne
+ * öfter sehen. Mach dazu mal einen Plan.").
+ *
+ * The stage shows the real pages of the site in frames, at 1512 px and at
+ * 390 px. A script of this page adds a <style> element to the framed document
+ * (same origin) and so lays the cast iron on the chosen black surfaces. The
+ * site itself is untouched. Plan and questions: docs/aesthetik/nacht/gusseisen.md.
+ * All texts are working texts, marked "entwurf".
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { withBase } from '../../../lib/url';
+import { INVENTORY, NO_BLACK, PROPOSALS, RECOMMENDED, STAGE_PAGES } from './proposals';
+
+const pageUrls = Object.fromEntries(STAGE_PAGES.map((page) => [page.key, withBase(page.path)]));
+
+/** What the script of the stage needs, handed over as JSON. */
+const stageConfig = {
+  pages: pageUrls,
+  recommended: RECOMMENDED,
+  proposals: Object.fromEntries(
+    PROPOSALS.map((proposal) => [
+      proposal.id,
+      { name: proposal.name, page: proposal.page, target: proposal.target },
+    ]),
+  ),
+};
+
+const QUESTIONS = [
+  'G-1 Typenschild aus Eisen: ja oder nein?',
+  'G-2 pH4 auf der Startseite aus Eisen: ja oder nein?',
+  'G-3 Kacheln der Mehl-Seite aus Eisen: ja oder nein?',
+  'G-4 schwarze Köpfe und Etiketten aus Eisen: ja oder nein?',
+  'G-5 Bedienflächen: alle, nur Leiste und „weiter“, oder keine?',
+  'G-6 Seitentitel: ich rate ab. Trotzdem?',
+  'Mehlstaub: bleibt er auf dem Eisen liegen, wo er heute liegt (Köpfe, Etiketten, Schild), oder dort nur Eisen?',
+];
+---
+
+<BaseLayout
+  title="Gusseisen"
+  description="Testseite: Gusseisen auf den schwarzen Flächen, heute und Vorschlag."
+  noindex
+>
+  <div class="page iron iron--head">
+    <header>
+      <p class="t-mono iron__kicker">
+        <a href={withBase('/aesthetik/nacht/')}>nachtrunde</a>, testseite, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="iron__title">Gusseisen</h1>
+      <p class="iron__lead">
+        Heute liegt das Gusseisen nur auf der schwarzen Platte hinter dem Equipment. Hier ist der
+        Plan für alle anderen schwarzen Flächen, bis in die großen Überschriften. Jeder Vorschlag
+        liegt direkt auf deinen echten Seiten und lässt sich einzeln ein- und ausschalten.{' '}
+        <span class="draft-tag">entwurf</span>
+      </p>
+      <p class="iron__lead">
+        Die Regel, die ich vorschlage: Schwarz, das ein Gegenstand ist (Platte, Schild, Kachel,
+        Kopf, Leiste), ist Gusseisen. Schwarz, das Druck ist (Schrift, Striche, Marken, Diagramm),
+        bleibt Tinte. Einzige Ausnahme ist die Wortmarke pH4: Sie ist groß genug, um selbst ein
+        Gegenstand zu sein. Der Mehlstaub bleibt, wo er heute liegt, und liegt dann auf dem Eisen.{' '}
+        <span class="draft-tag">entwurf</span>
+      </p>
+    </header>
+    <nav class="iron__index" aria-label="Inhalt dieser Seite">
+      <ol class="t-mono">
+        <li>
+          <a href="#auf-der-seite">auf der seite ansehen</a>
+        </li>
+        <li>
+          <a href="#vorschlaege">vorschläge g-1 bis g-8, nach rang</a>
+        </li>
+        <li>
+          <a href="#bestand">bestand: alle schwarzen flächen</a>
+        </li>
+        <li>
+          <a href="#fragen">fragen an valentin</a>
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <section
+    class="iron-stage"
+    id="auf-der-seite"
+    aria-labelledby="iron-stage-title"
+    data-iron-stage
+    data-width="desktop"
+    data-config={JSON.stringify(stageConfig)}
+  >
+    <div class="page">
+      <h2 class="iron__heading" id="iron-stage-title">
+        Auf der Seite
+      </h2>
+      <div class="iron-stage__controls">
+        <fieldset class="iron-choice">
+          <legend class="t-mono">seite</legend>
+          <div class="iron-choice__row">
+            {STAGE_PAGES.map((page, index) => (
+              <label class="iron-chip">
+                <input
+                  class="visually-hidden"
+                  type="radio"
+                  name="iron-page"
+                  value={page.key}
+                  checked={index === 0}
+                />
+                <span class="t-mono">{page.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="iron-choice iron-choice--width">
+          <legend class="t-mono">breite</legend>
+          <div class="iron-choice__row">
+            <label class="iron-chip">
+              <input
+                class="visually-hidden"
+                type="radio"
+                name="iron-width"
+                value="desktop"
+                checked
+              />
+              <span class="t-mono">laptop 1512</span>
+            </label>
+            <label class="iron-chip">
+              <input class="visually-hidden" type="radio" name="iron-width" value="handy" />
+              <span class="t-mono">handy 390, heute daneben</span>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="iron-choice iron-choice--proposals">
+          <legend class="t-mono">vorschläge, einzeln an und aus</legend>
+          <div class="iron-choice__row">
+            {PROPOSALS.map((proposal) => (
+              <label class="iron-chip" title={proposal.name}>
+                <input
+                  class="visually-hidden"
+                  type="checkbox"
+                  name="iron-proposal"
+                  value={proposal.id}
+                />
+                <span class="t-mono">
+                  {proposal.id.toLowerCase()} {proposal.name.toLowerCase()}
+                </span>
+              </label>
+            ))}
+          </div>
+          <div class="iron-choice__row iron-choice__row--sets">
+            <button type="button" class="iron-button t-mono" data-iron-set="recommended">
+              meine empfehlung: g-1 bis g-4
+            </button>
+            <button type="button" class="iron-button t-mono" data-iron-set="all">
+              alle
+            </button>
+            <button type="button" class="iron-button t-mono" data-iron-set="none">
+              keiner: heute
+            </button>
+            <label class="iron-chip">
+              <input class="visually-hidden" type="checkbox" name="iron-dust" checked />
+              <span class="t-mono">mehlstaub bleibt auf dem eisen</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="iron-stage__status">
+        <p class="iron-stage__now" aria-live="polite" data-iron-now>
+          heute: die Seite, wie sie ist
+        </p>
+        <button
+          type="button"
+          class="iron-button t-mono"
+          aria-pressed="false"
+          disabled
+          data-iron-compare
+        >
+          kurz heute zeigen
+        </button>
+      </div>
+    </div>
+
+    <div class="iron-stage__frames" data-iron-frames>
+      <figure class="iron-frame iron-frame--before" data-iron-frame="before">
+        <figcaption class="t-mono">heute</figcaption>
+        <div class="iron-frame__fit">
+          <iframe
+            title="Die Seite, wie sie heute ist"
+            loading="lazy"
+            data-iron-iframe="before"
+          ></iframe>
+        </div>
+      </figure>
+      <figure class="iron-frame iron-frame--after" data-iron-frame="after">
+        <figcaption class="t-mono" data-iron-after-label>
+          heute
+        </figcaption>
+        <div class="iron-frame__fit">
+          <iframe
+            title="Die Seite mit den gewählten Vorschlägen"
+            src={pageUrls.start}
+            loading="lazy"
+            data-iron-iframe="after"
+          ></iframe>
+        </div>
+      </figure>
+    </div>
+    <div class="page">
+      <p class="t-mono iron-stage__hint">
+        die rahmen zeigen die echten seiten: du kannst darin scrollen und klicken, auch in den
+        backmodus. der laptop-rahmen ist 1512 px breit und wird auf dein fenster verkleinert. im
+        handy-vergleich scrollen beide rahmen zusammen.
+      </p>
+    </div>
+  </section>
+
+  <div class="page iron iron--body">
+    <section class="iron__group" id="vorschlaege" aria-labelledby="iron-proposals-title">
+      <h2 class="iron__heading" id="iron-proposals-title">
+        Vorschläge nach Rang
+      </h2>
+      <ol class="iron__cards">
+        {PROPOSALS.map((proposal) => (
+          <li class="iron-card" id={proposal.id.toLowerCase()}>
+            <p class="t-mono iron-card__id">
+              {proposal.id.toLowerCase()} ·{' '}
+              <span
+                class:list={['iron-card__verdict', { 'is-yes': proposal.verdict === 'empfohlen' }]}
+              >
+                {proposal.verdict}
+              </span>
+            </p>
+            <h3 class="iron-card__name">{proposal.name}</h3>
+            <p class="iron-card__text">
+              {proposal.what} <span class="draft-tag">entwurf</span>
+            </p>
+            <p class="iron-card__text">{proposal.judgement}</p>
+            <button type="button" class="iron-button t-mono" data-iron-show={proposal.id}>
+              auf der seite zeigen
+            </button>
+          </li>
+        ))}
+      </ol>
+      <p class="iron__note">
+        Aufwand für G-1 bis G-4: ein paar Zeilen in <code>src/styles/surfaces.css</code>, keine neue
+        Datei. Die Eisen-Kachel (88 kB) lädt heute nur auf der Startseite, danach auch auf Starter,
+        Mehl und den Rezepten, einmal, dann aus dem Zwischenspeicher. Im Druck, im PDF und bei
+        erzwungenen Farben bleibt alles schlichtes Schwarz.
+      </p>
+    </section>
+
+    <section class="iron__group" id="bestand" aria-labelledby="iron-inventory-title">
+      <h2 class="iron__heading" id="iron-inventory-title">
+        Bestand
+      </h2>
+      <p class="iron__note">
+        Alle schwarzen Flächen der Seite, gemessen bei 1512 × 860 und 390 × 844 px. Maße in px.
+      </p>
+      <div
+        class="iron__table-box"
+        tabindex="0"
+        role="group"
+        aria-label="Tabelle, seitlich verschiebbar"
+      >
+        <table class="iron__table">
+          <thead>
+            <tr class="t-mono">
+              <th scope="col">fläche</th>
+              <th scope="col">wo</th>
+              <th scope="col">laptop</th>
+              <th scope="col">handy</th>
+              <th scope="col">darauf</th>
+              <th scope="col">heute</th>
+              <th scope="col">plan</th>
+            </tr>
+          </thead>
+          <tbody>
+            {INVENTORY.map((row) => (
+              <tr>
+                <th scope="row">{row.surface}</th>
+                <td>{row.where}</td>
+                <td>{row.desktop}</td>
+                <td>{row.phone}</td>
+                <td>{row.carries}</td>
+                <td>{row.today}</td>
+                <td>
+                  {/^G-\d$/.test(row.plan) ? (
+                    <a href={`#${row.plan.toLowerCase()}`}>{row.plan}</a>
+                  ) : (
+                    row.plan
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="iron__note">{NO_BLACK}</p>
+    </section>
+
+    <section class="iron__group" id="fragen" aria-labelledby="iron-questions-title">
+      <h2 class="iron__heading" id="iron-questions-title">
+        Fragen an Valentin
+      </h2>
+      <ol class="iron__questions">
+        {QUESTIONS.map((question) => (
+          <li>{question}</li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .iron--head {
+    padding-top: var(--space-m);
+  }
+
+  .iron--body {
+    padding-bottom: var(--page-end-gap);
+  }
+
+  .iron :is(.iron__kicker, .iron__index, .iron__table) a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .iron__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--hero-title-size);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .iron__lead {
+    max-width: 62ch;
+    margin-top: var(--space-s);
+  }
+
+  .iron__index {
+    margin-top: var(--space-m);
+  }
+
+  .iron__index ol {
+    display: grid;
+    gap: var(--space-2xs);
+    list-style: none;
+  }
+
+  .iron__index a {
+    display: inline-block;
+    padding-block: 4px;
+  }
+
+  .iron__heading {
+    padding-top: var(--space-m);
+    border-top: var(--rule) solid var(--ink);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-xl);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .iron__group,
+  .iron-stage {
+    margin-top: var(--space-xl);
+    scroll-margin-top: var(--space-m);
+  }
+
+  /* ---------- Stage ---------- */
+  .iron-stage__controls {
+    display: grid;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+  }
+
+  .iron-choice {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .iron-choice legend {
+    margin-bottom: var(--space-2xs);
+  }
+
+  .iron-choice__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+  }
+
+  .iron-choice__row--sets {
+    margin-top: var(--space-xs);
+  }
+
+  .iron-chip {
+    display: block;
+    /* Holds its hidden input, so the input never widens the page. */
+    position: relative;
+    cursor: pointer;
+  }
+
+  .iron-chip span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: var(--space-xs);
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .iron-chip input:checked + span {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .iron-chip input:focus-visible + span {
+    outline: var(--rule) solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .iron-stage__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    margin-top: var(--space-s);
+  }
+
+  .iron-stage__now {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-sub);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .iron-button {
+    min-height: 44px;
+    padding: 0 var(--space-s);
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .iron-button:disabled {
+    border-style: dashed;
+    cursor: default;
+  }
+
+  .iron-button:not(:disabled):hover,
+  .iron-button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .iron-stage__frames {
+    margin-top: var(--space-s);
+  }
+
+  .iron-frame figcaption {
+    display: none;
+  }
+
+  /* Laptop: the frame is 1512 × 860 px and scaled down to the window (the script sets --iron-fit). */
+  .iron-frame__fit {
+    --iron-fit: 1;
+    height: calc(860px * var(--iron-fit));
+    overflow: hidden;
+    border-block: var(--rule) solid var(--ink);
+  }
+
+  .iron-frame iframe {
+    display: block;
+    width: 1512px;
+    height: 860px;
+    border: 0;
+    background: var(--concrete);
+    transform: scale(var(--iron-fit));
+    transform-origin: 0 0;
+  }
+
+  .iron-frame--before {
+    display: none;
+  }
+
+  /* Phone width: today and the proposal side by side, 390 px each. */
+  .iron-stage[data-width='handy'] .iron-stage__frames {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-l);
+    padding-inline: var(--page-margin);
+  }
+
+  .iron-stage[data-width='handy'] .iron-frame {
+    display: block;
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .iron-stage[data-width='handy'] .iron-frame figcaption {
+    display: block;
+    margin-bottom: var(--space-2xs);
+  }
+
+  .iron-stage[data-width='handy'] .iron-frame__fit {
+    width: 390px;
+    height: min(86vh, 844px);
+    border: var(--rule) solid var(--ink);
+  }
+
+  .iron-stage[data-width='handy'] .iron-frame iframe {
+    width: 390px;
+    height: 100%;
+    transform: none;
+  }
+
+  .iron-stage__hint {
+    max-width: 62ch;
+    margin-top: var(--space-xs);
+  }
+
+  /* Narrow screens: one frame at the width of the screen, today on the button. */
+  @media (max-width: 859px) {
+    .iron-choice--width,
+    .iron-stage[data-width] .iron-frame--before {
+      display: none;
+    }
+
+    .iron-stage[data-width] .iron-stage__frames {
+      display: block;
+      padding-inline: 0;
+    }
+
+    .iron-stage[data-width] .iron-frame figcaption {
+      display: none;
+    }
+
+    .iron-stage[data-width] .iron-frame__fit {
+      width: auto;
+      height: 78vh;
+      border: 0;
+      border-block: var(--rule) solid var(--ink);
+    }
+
+    .iron-stage[data-width] .iron-frame iframe {
+      width: 100%;
+      height: 100%;
+      transform: none;
+    }
+  }
+
+  /* ---------- Cards ---------- */
+  .iron__cards {
+    display: grid;
+    gap: var(--space-l) var(--space-m);
+    margin-top: var(--space-m);
+    list-style: none;
+  }
+
+  .iron-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: var(--space-xs);
+    border-top: var(--rule-thin) solid var(--ink);
+    scroll-margin-top: var(--space-m);
+  }
+
+  .iron-card__verdict.is-yes {
+    font-weight: 700;
+  }
+
+  .iron-card__name {
+    margin-top: var(--space-2xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-m);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .iron-card__text {
+    max-width: 52ch;
+    margin-top: var(--space-xs);
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  .iron-card .iron-button {
+    margin-top: var(--space-s);
+  }
+
+  .iron__note {
+    max-width: 62ch;
+    margin-top: var(--space-m);
+  }
+
+  .iron__note code {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- Inventory ---------- */
+  .iron__table-box {
+    margin-top: var(--space-m);
+    overflow-x: auto;
+  }
+
+  .iron__table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+    text-align: left;
+  }
+
+  .iron__table :is(th, td) {
+    padding: 8px 12px 8px 0;
+    border-top: var(--rule-thin) solid var(--ink);
+    vertical-align: top;
+  }
+
+  .iron__table thead th {
+    border-top: var(--rule) solid var(--ink);
+    font-weight: 400;
+  }
+
+  .iron__table tbody th {
+    max-width: 30ch;
+    font-weight: 700;
+  }
+
+  .iron__questions {
+    display: grid;
+    gap: var(--space-2xs);
+    max-width: 62ch;
+    margin-top: var(--space-m);
+    padding-left: 1.4em;
+    list-style: decimal;
+  }
+
+  @media (min-width: 700px) {
+    .iron__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .iron-stage__controls {
+      grid-template-columns: auto auto;
+      justify-content: start;
+      column-gap: var(--space-l);
+    }
+
+    .iron-choice--proposals {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .iron__cards {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../../../lib/pageInit';
+  import { ironStyleSheet, type StagePage } from './proposals';
+
+  interface StageConfig {
+    pages: Record<StagePage, string>;
+    recommended: string[];
+    proposals: Record<string, { name: string; page: StagePage; target: string }>;
+  }
+
+  /** Id of the <style> element this page adds to a framed document. */
+  const STYLE_ID = 'nacht-gusseisen';
+  /** Width and height of the laptop frame, in CSS px. */
+  const LAPTOP_WIDTH = 1512;
+
+  onEachPageLoad('[data-iron-stage]', (stage) => {
+    const config = JSON.parse(stage.dataset.config ?? '{}') as StageConfig;
+    const beforeFrame = stage.querySelector<HTMLIFrameElement>('[data-iron-iframe="before"]');
+    const afterFrame = stage.querySelector<HTMLIFrameElement>('[data-iron-iframe="after"]');
+    const frames = stage.querySelector<HTMLElement>('[data-iron-frames]');
+    const now = stage.querySelector<HTMLElement>('[data-iron-now]');
+    const afterLabel = stage.querySelector<HTMLElement>('[data-iron-after-label]');
+    const compare = stage.querySelector<HTMLButtonElement>('[data-iron-compare]');
+    const dustInput = stage.querySelector<HTMLInputElement>('input[name="iron-dust"]');
+    if (!beforeFrame || !afterFrame || !frames || !now || !afterLabel || !compare || !dustInput)
+      return;
+
+    const proposalInputs = [
+      ...stage.querySelectorAll<HTMLInputElement>('input[name="iron-proposal"]'),
+    ];
+    let pageKey: StagePage = 'start';
+    let showToday = false;
+    /** Element a frame still has to scroll to, once its page stands. */
+    const scrollTargets = new Map<HTMLIFrameElement, string>();
+    const wiredDocuments = new WeakSet<Document>();
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    const chosen = () =>
+      proposalInputs.filter((input) => input.checked).map((input) => input.value);
+
+    /** Writes the style sheet of the current choice into one framed page. */
+    const paint = (frame: HTMLIFrameElement) => {
+      const framed = frame.contentDocument;
+      if (!framed?.head) return;
+      let style = framed.getElementById(STYLE_ID);
+      if (!style) {
+        style = framed.createElement('style');
+        style.id = STYLE_ID;
+        framed.head.append(style);
+      }
+      const ids = frame === beforeFrame || showToday ? [] : chosen();
+      style.textContent = ironStyleSheet(ids, dustInput.checked);
+    };
+
+    /** Keeps the two phone frames at the same scroll position. */
+    const followScroll = (frame: HTMLIFrameElement) => {
+      const other = frame === beforeFrame ? afterFrame : beforeFrame;
+      const source = frame.contentWindow;
+      const target = other.contentWindow;
+      if (!source || !target || !other.getAttribute('src')) return;
+      if (Math.abs(target.scrollY - source.scrollY) > 1) target.scrollTo(0, source.scrollY);
+    };
+
+    /** Brings the surface a card asked for to the middle of a framed page, once. */
+    const scrollToTarget = (frame: HTMLIFrameElement) => {
+      const selector = scrollTargets.get(frame);
+      if (!selector) return;
+      scrollTargets.delete(frame);
+      const element = [
+        ...(frame.contentDocument?.querySelectorAll<HTMLElement>(selector) ?? []),
+      ].find((candidate) => candidate.getClientRects().length > 0);
+      element?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    };
+
+    /** A framed page loaded: paint it, and paint again after each of its own page changes. */
+    const wire = (frame: HTMLIFrameElement) => {
+      const framed = frame.contentDocument;
+      if (!framed) return;
+      if (!wiredDocuments.has(framed)) {
+        wiredDocuments.add(framed);
+        // The site swaps its pages without a reload; the swap drops foreign styles from the head.
+        framed.addEventListener('astro:after-swap', () => paint(frame));
+        frame.contentWindow?.addEventListener('scroll', () => followScroll(frame), {
+          passive: true,
+        });
+      }
+      paint(frame);
+      scrollToTarget(frame);
+    };
+
+    const isShown = (frame: HTMLIFrameElement) =>
+      getComputedStyle(frame.closest('[data-iron-frame]') ?? frame).display !== 'none';
+
+    /** Loads the chosen page into a frame; true when the frame had to load. */
+    const load = (frame: HTMLIFrameElement) => {
+      if (!isShown(frame)) return false;
+      if (frame.dataset.ironPage === pageKey && frame.getAttribute('src')) return false;
+      frame.dataset.ironPage = pageKey;
+      frame.setAttribute('src', config.pages[pageKey]);
+      return true;
+    };
+
+    /** The laptop frame is 1512 px wide; it is scaled to the width it has here. */
+    const fit = () => {
+      const scale = Math.min(1, frames.clientWidth / LAPTOP_WIDTH);
+      frames.style.setProperty('--iron-fit', scale.toFixed(4));
+    };
+
+    const render = () => {
+      const ids = chosen();
+      const label = ids.length ? ids.join(', ') : 'heute: die Seite, wie sie ist';
+      now.textContent = showToday && ids.length ? 'heute (kurz gezeigt)' : label;
+      afterLabel.textContent = ids.length ? ids.join(', ').toLowerCase() : 'heute';
+      compare.setAttribute('aria-pressed', String(showToday));
+      compare.disabled = ids.length === 0;
+      for (const frame of [afterFrame, beforeFrame]) {
+        // A frame that loads is painted and scrolled by its load event.
+        if (load(frame)) continue;
+        paint(frame);
+        scrollToTarget(frame);
+      }
+    };
+
+    const setProposals = (ids: string[]) => {
+      for (const input of proposalInputs) input.checked = ids.includes(input.value);
+      showToday = false;
+    };
+
+    const checkPage = (key: StagePage) => {
+      pageKey = key;
+      const input = stage.querySelector<HTMLInputElement>(
+        `input[name="iron-page"][value="${key}"]`,
+      );
+      if (input) input.checked = true;
+    };
+
+    for (const frame of [beforeFrame, afterFrame]) {
+      frame.addEventListener('load', () => wire(frame), { signal });
+    }
+    afterFrame.dataset.ironPage = pageKey;
+
+    stage.addEventListener(
+      'change',
+      (event) => {
+        const input = event.target as HTMLInputElement;
+        if (input.name === 'iron-proposal') showToday = false;
+        if (input.name === 'iron-page') pageKey = input.value as StagePage;
+        if (input.name === 'iron-width') stage.dataset.width = input.value;
+        render();
+      },
+      { signal },
+    );
+
+    compare.addEventListener(
+      'click',
+      () => {
+        showToday = !showToday;
+        render();
+      },
+      { signal },
+    );
+
+    document.addEventListener(
+      'click',
+      (event) => {
+        const button = (event.target as HTMLElement).closest<HTMLElement>(
+          '[data-iron-set], [data-iron-show]',
+        );
+        if (!button) return;
+        const set = button.dataset.ironSet;
+        const shown = button.dataset.ironShow;
+        if (set) {
+          const all = proposalInputs.map((input) => input.value);
+          setProposals(set === 'all' ? all : set === 'recommended' ? config.recommended : []);
+          render();
+        } else if (shown && config.proposals[shown]) {
+          // A card: this proposal alone, on the page that shows it best, at its surface.
+          setProposals([shown]);
+          checkPage(config.proposals[shown].page);
+          for (const frame of [beforeFrame, afterFrame]) {
+            scrollTargets.set(frame, config.proposals[shown].target);
+          }
+          render();
+          stage.scrollIntoView({ block: 'start' });
+        }
+      },
+      { signal },
+    );
+
+    const observer = new ResizeObserver(fit);
+    observer.observe(frames);
+    fit();
+    wire(afterFrame);
+    render();
+
+    return () => {
+      controller.abort();
+      observer.disconnect();
+    };
+  });
+</script>
