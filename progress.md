@@ -2037,3 +2037,15 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 ### Plan (orchestrator)
 - CLAUDE.md: rounded-card exception struck; new model/agent line. Later: re-check all line breaks when Valentin's new recipe names come with the texts.
 - Agents (round "A" = Anpassungen): A1 home loaf bigger + heading smaller + scoring decision a/b/c (Fable), A2 sieve on /mehl/ (Fable), A3 starter page: detail shot centred, tag near heading, plaque, type-plate field text (Fable), A4 recipe: hydration line removed, "Meine Empfehlung" highlighted, Focaccia options (recipe + equipment), Toast PDF title (Opus), A5 remove all test switches and /test/ pages (Opus), A6 history findings: clean in HEAD, plan a history rewrite (Opus). Then integration I5 and report.
+
+## Decisions on the second authenticity round (Valentin, 2026-12-22, ~21:28, verbatim)
+
+> Entscheidungen zur zweiten Echtheits-Runde, bitte einbauen:
+>
+> - F4a übernehmen.
+> - F5a übernehmen.
+> - F-E4b übernehmen.
+> - F-Staub b (ein Teil treibt langsam) nehmen. Auf jeden Fall auf der Mehl-Seite, aber auf Starter- und Rezeptseiten passt es auch gut. Ich sehe auf der Testseite zwar die Bewegung nicht, aber es hört sich ganz cool an. Prüf bitte, ob die Bewegung wirklich sichtbar ist.
+> - Nein, bleibt wie heute: F1, F2, F3, F6, F7, F8, F9, F10, F11, F12.
+
+- Plan: one Fable agent "EC" (build-in of F4a cast-iron black surface, F5a blind emboss of the mark, F-E4b weakened shifted grid, F-Staub b on /mehl/, /starter/, recipe pages with motion made truly visible), started as soon as a slot is free (cap 6 after 21:50); avoids A1–A4 files until they are done. CLAUDE.md: emboss now also allowed for F5a.
