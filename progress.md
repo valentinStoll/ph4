@@ -1708,3 +1708,9 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 - Commits 789430f, 3532642. Page /aesthetik/nacht/handy/: diagnosis (8 merely-shrunk spots at 390), then N7-01 bake mode (one step per screen, 24 px, swipe/thumb button, wake lock), N7-02 clock in the step (a times only, b with bar; no alarm), N7-03 bar at the thumb (a menu in bottom bar, b no menu), N7-04 starter clock (localStorage), N7-05 landscape bake mode, N7-06 "wann anfangen?" forward/backward schedule, N7-07 touch targets <44 px table (menu 36 px, 8 home links 20 px, 35 on /mehl/). Top 3: N7-01(+05), N7-06, N7-04. 9 questions.
 - Caveats: wake lock only with a stubbed API; bake mode draft only 1× and first flour variant.
 - Copy n-handy.
+
+### I2 final integration done (~03:40)
+- Commits 0ad5e55 (generator writes TX2's summary itself; GD's 5 text findings as hints; TF-hidden placeholders marked "steht heute nicht auf der seite"), ad827d0 (text doc regenerated: 22 visible drafts, "Deine Fassung:" empty), ef1bc41 (manifest after GD's CSS).
+- Gates: build 150 PDFs clean, build:aesthetik, check 0/0/0, prettier, test:content, texte unchanged. Full suite twice: 5481 passed; remaining fails media-query-sync (night pages) and tag-swing mobile (known flaky, 5/5 alone). No baseline renewed: all 12 regression baselines within tolerance. aesthetik-echtheit:49 passes with dist-aesthetik.
+- Orchestrator fixed media-query-sync: night pages texturen and erster-eindruck now use the full MOBILE_QUERY (commit after 0815004); test green.
+- Copy i2.

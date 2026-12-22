@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| I2 Integration (Opus) | final gates, full suite, baselines, manifest, text doc generator | tests/*, scripts/texte-durchsicht*.mjs, docs/texte-durchsicht.*, tests/aesthetik-normal-build.json, fixes where gates fail (not src/aesthetik/nacht/) |
 | N8 Equipment (Fable) | night round: equipment redesign + audit of neglected parts | src/aesthetik/nacht/equipment/, tests/nacht-equipment.spec.ts, docs/aesthetik/nacht/equipment.md |
 | N6 PDF (Fable) | night round: PDF check + sheet variants | src/aesthetik/nacht/pdf/, tests/nacht-pdf.spec.ts, docs/aesthetik/nacht/pdf.md |
 
@@ -33,6 +32,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| I2 Integration (Opus) | gates, 2 full suites, manifest, text doc generator | 0ad5e55, ad827d0, ef1bc41 |
 | N7 Handy (Fable) | night round: 7 phone drafts | 789430f, 3532642 |
 | N3 20 % besser (Fable) | night round: 8 systemic levers | fb33609, cfb04e8, 058bf24 |
 | N4 Erster Eindruck (Fable) | night round: 9 first-view drafts | 74b19af, 236b618, 0070461, 51ec9de |
