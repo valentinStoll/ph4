@@ -22,7 +22,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | Agent | Task | Files |
 |---|---|---|
 | S3 Starter/Mehl (Opus) | type plate label, culture centred, 4 steps side by side, sieve middle size, home topics assertion | starter.astro, components/starter/*, starter instruction graphic, SieveDiagram, sieveDiagram.ts, related tests, regression.spec (one assertion) |
-| TS Technik (Opus) | analysis only | docs/technik-check.md, scripts/check-*.mjs |
+| TF Technik-Fixes (Opus) | OG jpeg, .npmrc, visible TODO, concrete fallback | src/pages/og/*, scripts/build-icons.mjs, .npmrc, .gitignore, recipe head dimension line, base.css concrete, docs/livegang.md note |
 | E2R Echtheit 2 (Fable) | test page /aesthetik/echtheit-2/ | src/aesthetik/echtheit-2/*, aesthetics route, gallery links, tests/aesthetik-echtheit-2.spec.ts, docs/aesthetik/echtheit-2.md |
 
 ## Anfragen

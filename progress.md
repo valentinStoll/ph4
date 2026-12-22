@@ -1631,8 +1631,9 @@ Night queue (2–3 agents; editing tasks one after another; Fable first for go-l
 - [x] ZK Zukunft (Opus): f7a3878, docs/zukunft.md. Today a new recipe with 3 photos takes ~6–9 h plus 2–4 loops; target 1–2 h after 5 changes (~17–23 h of work): tests read the recipes, `npm run pruefen`, step drawings chosen by step text, a template plus `npm run neu:rezept`, safe defaults instead of hand-measured values. The dry run with a dummy BR-09: 23 tests red from fixed lists/rules; "foto folgt" despite photos; no slot for a third photo. Questions for Valentin in the doc.
 - [ ] E2R second authenticity round (Fable, test page, running since 01:16): new directions plus the weakened E4, flour dust in the background, internet textures (licence-checked).
 - [ ] GD Gesamt-Durchsicht (Fable, edits) = night 1, after all other edits.
-- [ ] TS Technik + Safari (Opus) = night 7, 8. Analysis pass running since ~01:25 (docs/technik-check.md); fixes in a later pass after GD.
+- [x] TS Technik + Safari analysis (Opus): ac6e595 (scripts/check-links.mjs, check-pages.mjs, check-safari.mjs), 3e13efa docs/technik-check.md. No broken links (29,398 internal + 74 anchors), axe 0 violations on 12 pages at 1280/390, keyboard ok. WebKit could not start in the sandbox: Safari only code-checked; Valentin must run `node scripts/check-safari.mjs webkit` and check on his iPhone (list in the doc). Should fix: OG PNGs ~760 KB; handwriting metric overrides unsupported in Safari (his font file: his decision); mill video 3.5 MB (his material). TS downloaded WebKit into $TMPDIR/ts-browsers; possible hanging WebKit process: Valentin can run `pkill -f ts-browsers/webkit`.
+- [ ] TF technical fixes (Opus, running): OG to JPEG, .npmrc cache line, visible TODO maße, concrete fallback, unlinked originals.
 - [ ] TX Text-Dokument (Opus collects, Fable proposals) = night 4, last.
 - [ ] I2 final integration with the full suite.
 - Agent cap (Valentin, 2026-12-22): up to 4 from 02:00 to 04:00, otherwise 2–3.
-- Running: E2R (Fable), TS (Opus, analysis), S3 (Opus).
+- Running: E2R (Fable), S3 (Opus), TF (Opus).
