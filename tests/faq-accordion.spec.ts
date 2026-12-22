@@ -594,7 +594,6 @@ test('home starter button: one line, at least 44px tall (round 5: the only one)'
 test.describe('equipment drawings', () => {
   const INK = 'rgb(10, 10, 10)';
   const AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
-  const isMobile = (projectName: string) => projectName.startsWith('mobile');
   const itemOf = (page: Page, question: string) =>
     page.locator('.home-lessons .faq-item', {
       has: page.locator('.faq-item__question', { hasText: question }),
