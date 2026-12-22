@@ -21,6 +21,8 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| K Bäcker (Fable) | baker review of part 3 + toast overnight + ciabatta | docs/baecker-pruefung-2.md |
+| T1 Rezepte (Opus) | text pass part 4, renames BR-02/BR-03 incl. slugs, recipe-page globals | src/content/recipes/*, recipe libs, links to the renamed slugs |
 | B1 (Fable) | starter photo centred (crop allowed), plate 1:1:1 back, "5–7 tage", plate position, air at top | starter.astro, starter/*, TypePlate callers, starter-schild/anpassung-a3/b1 specs |
 | B2 (Fable) | cast-iron plan, test page /aesthetik/nacht/gusseisen/ | src/aesthetik/nacht/gusseisen/*, docs/aesthetik/nacht/gusseisen.md |
 | B3 (Fable) | flour dust attached to the background | flour-ground.css, FlourGround.astro, flourGround.ts, anpassung-ec spec |
