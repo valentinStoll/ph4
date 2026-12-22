@@ -15,12 +15,19 @@
  *   in the HTML as text; the alt text stays generic (IMPRINT_ADDRESS_ALT).
  *
  * TODO(valentin): entwurf. The sentences here are drafts, not his words.
+ *
+ * N8-08 "Impressum als Schriftfeld" (Valentin, 2026-12-22: "N8-07 und N8-08
+ * passen, übernehmen. Falls sich N8-08 mit der neuen Impressum-Seite
+ * überschneidet, führ beides zusammen."): one page. The facts stand in a
+ * title block, one field per fact (design /aesthetik/nacht/equipment/,
+ * board IM-00), with this page's logic: the name; the address field only
+ * once the image exists; the contact sentence. The hero keeps the code
+ * "MStV" (no new sheet code). TODO(valentin): entwurf, the field labels.
  */
 import type { ImageMetadata } from 'astro';
 import { CONTACT_EMAIL, IMPRINT_ADDRESS_ALT, IMPRINT_ADDRESS_IMAGE } from '../config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import LegalSection from '../components/LegalSection.astro';
 import DraftTag from '../components/DraftTag.astro';
 
 const addressImages = import.meta.glob<{ default: ImageMetadata }>('../assets/imprint/*.png', {
@@ -43,54 +50,99 @@ if (IMPRINT_ADDRESS_IMAGE) {
 <BaseLayout title="Impressum" description="Wer hinter pH4 steht." noindex>
   <div class="page legal-page">
     <PageHero code="MStV" title="Impressum" titleId="impressum-title" />
-    <div class="legal-page__sections">
-      <LegalSection id="anbieter" title="Anbieter">
-        <p>Valentin Stoll</p>
-        {addressImage && (
-          <img
-            class="imprint-address"
-            src={addressImage.src}
-            width={Math.round(addressImage.width / 2)}
-            height={Math.round(addressImage.height / 2)}
-            alt={IMPRINT_ADDRESS_ALT}
-            style={`--imprint-address-width: ${Math.round(addressImage.width / 2)}px`}
-            decoding="async"
-          />
-        )}
-      </LegalSection>
-      <LegalSection id="kontakt" title="Kontakt">
-        {CONTACT_EMAIL ? (
-          <p>
-            Du erreichst mich per E-Mail unter{' '}
-            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-            {addressImage && (
-              <>
-                {' '}
-                Die Anschrift steht oben als Bild; als Text schicke ich sie dir gern per E-Mail.
-                <DraftTag />
-              </>
-            )}
-          </p>
-        ) : (
-          <p>
-            Eine E-Mail-Adresse für den Kontakt folgt.
-            <DraftTag />
-          </p>
-        )}
-      </LegalSection>
-    </div>
+    <dl class="imprint-block mm-paper">
+      <div class="imprint-block__field">
+        <dt>verantwortlich</dt>
+        <dd class="imprint-block__name">Valentin Stoll</dd>
+      </div>
+      {addressImage && (
+        <div class="imprint-block__field">
+          <dt>anschrift</dt>
+          <dd>
+            <img
+              class="imprint-address"
+              src={addressImage.src}
+              width={Math.round(addressImage.width / 2)}
+              height={Math.round(addressImage.height / 2)}
+              alt={IMPRINT_ADDRESS_ALT}
+              style={`--imprint-address-width: ${Math.round(addressImage.width / 2)}px`}
+              decoding="async"
+            />
+          </dd>
+        </div>
+      )}
+      <div class="imprint-block__field">
+        <dt>kontakt</dt>
+        <dd class="imprint-block__text">
+          {CONTACT_EMAIL ? (
+            <>
+              Du erreichst mich per E-Mail unter{' '}
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              {addressImage && (
+                <>
+                  {' '}
+                  Die Anschrift steht oben als Bild; als Text schicke ich sie dir gern per E-Mail.
+                  <DraftTag />
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              Eine E-Mail-Adresse für den Kontakt folgt.
+              <DraftTag />
+            </>
+          )}
+        </dd>
+      </div>
+    </dl>
   </div>
 </BaseLayout>
 
 <style>
-  .legal-page__sections {
+  /* N8-08: the facts as a title block, one field per fact. */
+  .imprint-block {
     display: grid;
-    gap: var(--space-l);
-    padding-bottom: var(--page-end-gap);
+    max-width: 640px;
+    margin: 0 0 var(--page-end-gap);
+    border: var(--rule) solid var(--ink);
   }
 
-  /* Rendered at the desktop body size (19px, 2x), right under the name like
-     a second line of it; on phones scaled to their body size (16px, tokens.css). */
+  .imprint-block__field {
+    padding: 10px 14px 14px;
+  }
+
+  .imprint-block__field + .imprint-block__field {
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .imprint-block dt {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: var(--track-mono);
+    text-transform: lowercase;
+  }
+
+  .imprint-block dd {
+    margin-top: 6px;
+  }
+
+  .imprint-block__name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-m);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .imprint-block__text {
+    max-width: 52ch;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+  }
+
+  /* Rendered at the desktop body size (19px, 2x), like a line of text; on
+     phones scaled to their body size (16px, tokens.css). */
   .imprint-address {
     display: block;
     max-width: 100%;
@@ -100,6 +152,10 @@ if (IMPRINT_ADDRESS_IMAGE) {
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .imprint-address {
       width: calc(var(--imprint-address-width) * 16 / 19);
+    }
+
+    .imprint-block__name {
+      font-size: var(--fs-display-sub);
     }
   }
 </style>

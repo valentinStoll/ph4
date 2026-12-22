@@ -39,13 +39,17 @@ test('404 shows heading, text and a button to the recipes, and is noindex', asyn
   await expect(page.locator('h1')).not.toHaveText('Diese Seite ist nicht aufgegangen.');
 });
 
-test('404 loaf is flattened, faded and static', async ({ page }) => {
+// N4-09 "Soll und Ist" (Valentin, 2026-12-22: "N4-09 umsetzen"): the still of
+// the baked loaf lies flat (45 %) under the dashed outline it should have had.
+test('404 loaf is flattened under its dashed outline, and static', async ({ page }) => {
   await page.goto(NOT_FOUND);
-  const loaf = page.locator('.not-found__loaf');
-  await expect(loaf).toHaveCSS('animation-name', 'none');
-  await expect(loaf).toHaveCSS('opacity', '0.5');
-  const transform = await loaf.evaluate((el) => getComputedStyle(el).transform);
-  expect(transform).toBe('matrix(1, 0, 0, 0.45, 0, 0)');
+  const drawing = page.locator('.not-found__drawing');
+  const transform = (await drawing.locator('image').getAttribute('transform')) ?? '';
+  expect(transform).toMatch(/scale\([\d.]+ [\d.]+\)/);
+  const [, x, y] = /scale\(([\d.]+) ([\d.]+)\)/.exec(transform)!;
+  expect(Number(y) / Number(x)).toBeCloseTo(0.45, 3);
+  await expect(drawing.locator('.drawing__hidden')).toHaveCount(1);
+  await expect(drawing.locator('animate, animateTransform')).toHaveCount(0);
 });
 
 test('unknown path is answered with the 404 page', async ({ page }) => {
@@ -59,9 +63,11 @@ for (const { path, title, h1, minSections, noindex } of LEGAL) {
     await page.goto(path);
     await expect(page).toHaveTitle(title);
     await expect(page.locator('h1')).toContainText(h1);
-    const sections = page.locator('.legal-section');
+    // N8-08 (Valentin, 2026-12-22): the Impressum is one title block, its
+    // fields are the sections.
+    const sections = page.locator('.legal-section, .imprint-block__field');
     expect(await sections.count()).toBeGreaterThanOrEqual(minSections);
-    const bodies = await sections.locator('.legal-section__body').allTextContents();
+    const bodies = await sections.locator('.legal-section__body, dd').allTextContents();
     for (const body of bodies) expect(body.trim().length).toBeGreaterThan(0);
     // Placeholders go away when Valentin fills the texts in; just report how many are left.
     const placeholders = bodies.filter((body) => body.includes('TODO(valentin)')).length;
@@ -128,7 +134,8 @@ test('go-live: footer names Impressum next to Datenschutz', async ({ page }) => 
 test('Impressum: name, mail hint or link, address only as an image', async ({ page }) => {
   const response = await page.goto(`${BASE}impressum/`);
   expect(response?.status()).toBe(200);
-  const sections = page.locator('.legal-page__sections');
+  // N8-08: the facts stand in a title block (.imprint-block).
+  const sections = page.locator('.imprint-block');
   const text = (await sections.textContent()) ?? '';
   expect(text).not.toContain('TODO');
   expect(text).toContain('Valentin Stoll');

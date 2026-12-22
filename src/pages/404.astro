@@ -1,15 +1,118 @@
 ---
 /**
  * 404 (SPEC §9, Klein-404 variant b): stencil "404", heading, short text,
- * button to the recipes, a flattened faded loaf. Built as dist/404.html, which
- * GitHub Pages serves for unknown paths; all links and assets go through
- * withBase. The loaf is the baked OvenSpringLoaf as a still, squashed.
+ * button to the recipes. Built as dist/404.html, which GitHub Pages serves
+ * for unknown paths; all links and assets go through withBase.
+ *
+ * N4-09 "Soll und Ist" (Valentin, 2026-12-22: "N4-06, N4-07, N4-09
+ * umsetzen"; design /aesthetik/nacht/erster-eindruck/): the page is a
+ * measured drawing of its own joke. The baked V-B loaf (the still
+ * public/assets/loaf-baked.webp, squashed to 45 % as before) lies under the
+ * dashed outline of the loaf it should have become; two measures say "soll"
+ * (ink) and "ist" (the one blue measure). Dashed means "expected" everywhere
+ * on the site. No numbers: a height in centimetres would be invented.
+ * TODO(valentin): "soll" and "ist" are drafts (words in a drawing carry no mark).
  */
+import '../styles/drawing.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
-import OvenSpringLoaf from '../components/OvenSpringLoaf.astro';
 import { SITE_NOTES } from '../content/site';
 import { withBase } from '../lib/url';
+
+/** The V-B loaf frame (loaf-baked.webp) and how flat it lies. */
+const FRAME = { width: 900, height: 581 };
+const FLAT = 0.45;
+/**
+ * The silhouette of the risen V-B loaf in its frame: top edge left to right,
+ * bottom edge right to left, traced from the alpha of loaf-baked.webp
+ * (2026-12-22) every 30px.
+ */
+const SILHOUETTE: [number, number][] = [
+  [78, 239],
+  [108, 177],
+  [138, 139],
+  [168, 110],
+  [198, 87],
+  [228, 68],
+  [258, 53],
+  [288, 40],
+  [318, 29],
+  [348, 21],
+  [378, 15],
+  [408, 11],
+  [438, 8],
+  [468, 7],
+  [498, 8],
+  [528, 10],
+  [558, 14],
+  [588, 20],
+  [618, 28],
+  [648, 40],
+  [678, 55],
+  [708, 73],
+  [738, 96],
+  [768, 128],
+  [798, 171],
+  [827, 284],
+  [798, 443],
+  [768, 477],
+  [738, 497],
+  [708, 515],
+  [678, 531],
+  [648, 543],
+  [618, 553],
+  [588, 562],
+  [558, 567],
+  [528, 571],
+  [498, 575],
+  [468, 575],
+  [438, 575],
+  [408, 574],
+  [378, 571],
+  [348, 567],
+  [318, 560],
+  [288, 552],
+  [258, 541],
+  [228, 526],
+  [198, 508],
+  [168, 490],
+  [138, 469],
+  [108, 437],
+  [78, 380],
+];
+
+/** A closed Catmull-Rom curve through the points, as cubic Béziers. */
+function smoothClosedPath(points: [number, number][]): string {
+  const n = points.length;
+  const at = (index: number) => points[(index + n) % n];
+  const round = (value: number) => Math.round(value * 10) / 10;
+  let path = `M${at(0)[0]} ${at(0)[1]}`;
+  for (let i = 0; i < n; i += 1) {
+    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    path += `C${round(c1[0])} ${round(c1[1])} ${round(c2[0])} ${round(c2[1])} ${p2[0]} ${p2[1]}`;
+  }
+  return `${path}Z`;
+}
+
+/** Drawing coordinates in px of the wide layout; the SVG scales as a whole. */
+const LOAF_WIDTH = 520;
+const PAD = 46;
+const TICK = 5;
+const scale = LOAF_WIDTH / FRAME.width;
+const full = Math.round(FRAME.height * scale);
+const top = Math.round(Math.min(...SILHOUETTE.map(([, y]) => y)) * scale);
+const bottom = Math.round(Math.max(...SILHOUETTE.map(([, y]) => y)) * scale);
+const flatTop = Math.round(bottom - (bottom - top) * FLAT);
+const viewWidth = LOAF_WIDTH + 2 * PAD;
+const viewHeight = full + 8;
+const base = 4 + bottom;
+const sollX = PAD - 22;
+const istX = PAD + LOAF_WIDTH + 22;
+const loafUrl = withBase('/assets/loaf-baked.webp');
+const outline = smoothClosedPath(SILHOUETTE);
+const pct = (value: number, of: number) => `${((value / of) * 100).toFixed(2)}%`;
 ---
 
 <BaseLayout title="Seite nicht gefunden" description="Diese Seite gibt es nicht." noindex>
@@ -24,7 +127,49 @@ import { withBase } from '../lib/url';
         {SITE_NOTES.notFound.button}
       </Button>
     </section>
-    <OvenSpringLoaf decorative still class="not-found__loaf" />
+    <div class="not-found__drawing" aria-hidden="true">
+      <svg
+        class="drawing not-found__svg"
+        viewBox={`0 0 ${viewWidth} ${viewHeight}`}
+        width={viewWidth}
+        height={viewHeight}
+      >
+        {/* The loaf as it came out: the baked still, squashed from its base. */}
+        <image
+          href={loafUrl}
+          width={FRAME.width}
+          height={FRAME.height}
+          transform={`translate(${PAD} ${base}) scale(${scale} ${scale * FLAT}) translate(0 ${-(bottom / scale)})`}
+        />
+        {/* The loaf it should have become: its outline, dashed. */}
+        <path
+          class="drawing__hidden"
+          d={outline}
+          transform={`translate(${PAD} 4) scale(${scale})`}
+        />
+        <path
+          class="drawing__thin"
+          d={`M${sollX} ${4 + top}V${base}M${sollX - TICK} ${4 + top}h${2 * TICK}M${sollX - TICK} ${base}h${2 * TICK}`}
+        />
+        <path
+          class="drawing__measure"
+          d={`M${istX} ${4 + flatTop}V${base}M${istX - TICK} ${4 + flatTop}h${2 * TICK}M${istX - TICK} ${base}h${2 * TICK}`}
+        />
+      </svg>
+      {/* Labels in HTML, so they keep 10px however small the drawing is. */}
+      <span
+        class="not-found__label"
+        style={`left: ${pct(sollX - 9, viewWidth)}; top: ${pct((4 + top + base) / 2, viewHeight)}`}
+      >
+        soll
+      </span>
+      <span
+        class="not-found__label"
+        style={`left: ${pct(istX + 10, viewWidth)}; top: ${pct((4 + flatTop + base) / 2, viewHeight)}`}
+      >
+        ist
+      </span>
+    </div>
   </div>
 </BaseLayout>
 
@@ -58,31 +203,43 @@ import { withBase } from '../lib/url';
     line-height: var(--lh-body);
   }
 
-  /* Flattened, faded loaf (Klein-404: scaleY .45, opacity .5), bottom right. */
-  .not-found :global(.oven-spring-loaf.not-found__loaf) {
+  /* N4-09: the drawing bottom right, as the squashed loaf stood before. */
+  .not-found__drawing {
     position: absolute;
     right: 0;
     bottom: var(--space-l);
-    width: min(40%, 520px);
-    opacity: 0.5;
-    transform: scaleY(0.45);
-    transform-origin: bottom;
+    width: min(48%, 612px);
     pointer-events: none;
   }
 
+  .not-found__svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .not-found__label {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: var(--track-mono);
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .not-found :global(.oven-spring-loaf.not-found__loaf) {
-      position: static;
+    .not-found__drawing {
+      position: relative;
+      right: auto;
+      bottom: auto;
       width: 100%;
-      /* Pull the squashed loaf up into the empty top of its layout box; a margin
-         percentage is relative to the container width (100vw would include the scrollbar). */
-      margin-top: calc(var(--space-s) - 35%);
+      max-width: 520px;
+      margin-top: var(--space-m);
     }
   }
 
-  /* Phone landscape: the loaf follows the viewport height, aligned right (B-055). */
+  /* Phone landscape: text left, drawing beside it, so the button stays on the
+     first screen (B-055, B-064). */
   @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
-    /* Text left, loaf beside it, so the button stays on the first screen (B-064). */
     .not-found {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -105,9 +262,11 @@ import { withBase } from '../lib/url';
       margin-bottom: var(--space-xs);
     }
 
-    .not-found :global(.oven-spring-loaf.not-found__loaf) {
-      --loaf-w: calc(46vh * 900 / 581);
-      width: var(--loaf-w);
+    .not-found__drawing {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      width: calc(46vh * 612 / 344);
       margin: 0;
     }
   }
