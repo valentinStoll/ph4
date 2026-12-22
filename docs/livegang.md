@@ -12,9 +12,9 @@ Deine Entscheidungen zum Livegang stehen wörtlich in `progress.md`, Abschnitt �
 | --- | --- | --- |
 | Repo | ganze Geschichte öffentlich, `valentinStoll/ph4` gibt es noch, gepusht ist nichts | Privatsphäre-Prüfung der Geschichte läuft getrennt (Agent P, nur Bericht). Teil 3 „Wege, falls die Geschichte nicht öffentlich sein soll“ ist damit erledigt |
 | Uni-Mail in den Commits | darf bleiben | nichts zu tun |
-| Domain | `ph4-sauerteig.de`, noch nicht gekauft | Standard in `astro.config.mjs` ist jetzt die Domain (nur für die Sitemap). Der Workflow baut weiter für `valentinstoll.github.io/ph4/`, bis du umschaltest. Schritte: Abschnitt „Domain“ unten |
+| Domain | `ph4-sauerteig.de`, gekauft bei INWX (22.12.) | Standard in `astro.config.mjs` ist jetzt die Domain (nur für die Sitemap). Der Workflow baut weiter für `valentinstoll.github.io/ph4/`, bis du umschaltest. Schritte: Abschnitt „Domain“ unten |
 | Lizenz | Code MIT, Texte, Fotos, Zeichnungen und Handschrift ausgenommen | `LICENSE` (MIT, mit Hinweis auf den Geltungsbereich), `CONTENT-LICENSE.md` (alle Rechte vorbehalten, fremde Schriften und Texturen), Lizenztexte in `licenses/`, README-Abschnitt „Licence“ |
-| Mailadresse | neue Adresse, kommt noch | `CONTACT_EMAIL` in `src/config.ts` bleibt leer. Datenschutz zeigt dann keinen Mail-Satz, das Impressum eine neutrale Zeile („Eine E-Mail-Adresse für den Kontakt folgt.“, entwurf). Sobald gesetzt: Mail-Link auf beiden Seiten |
+| Mailadresse | `kontakt@ph4-sauerteig.de` (22.12.), Weiterleitung über ein INWX-Mail-Paket | `CONTACT_EMAIL` in `src/config.ts` ist gesetzt: Mail-Link auf Datenschutz und Impressum. Die MX-Einträge der Domain müssen bleiben (siehe „Domain“) |
 | Impressum | „Ich gebe vorerst keine Anschrift an … die Seite mit noindex und die Adresse als Bild statt als Text.“ | `/impressum/` gebaut: Name, Kontakt-Hinweis, noindex, nicht in der Sitemap, Link im Footer. Platz für die Anschrift als Bild vorbereitet (siehe „Anschrift einfügen“) |
 | `valentin.jpg` | von dir bzw. deiner Freundin, passt | erledigt |
 | Maße Focaccia und Ciabatta | kommen noch | offen, nichts Sichtbares (ohne Maße keine Maßlinie) |
@@ -31,7 +31,7 @@ Bedenke: Das Bild liegt dann im öffentlichen Repo und auf der Seite. Es schütz
 
 ### Domain
 
-`ph4-sauerteig.de` ist noch nicht gekauft. Deshalb so, dass es heute auf github.io geht und später mit wenigen Schritten umschaltet:
+`ph4-sauerteig.de` ist seit dem 22.12. bei INWX gekauft. Die Seite ist trotzdem so gebaut, dass es heute auf github.io geht und später mit wenigen Schritten umschaltet:
 
 - **Heute:** Der Workflow baut ohne Eingaben für `https://valentinstoll.github.io/ph4/`. Das funktioniert, sobald das Repo öffentlich und Pages an ist.
 - **`astro.config.mjs`:** Der Standard ohne `PH4_SITE` ist jetzt `https://ph4-sauerteig.de` mit Basis `/` (vorher `https://example.org`). Er wirkt nur auf die Sitemap lokaler Builds. Canonical, `og:url`, die Sitemap-Zeile in `robots.txt` und die Adresse im PDF kommen weiter nur, wenn `PH4_SITE` gesetzt ist, also im Workflow. So wirbt kein lokaler Build für eine Adresse, die noch nicht antwortet.
@@ -40,7 +40,7 @@ Bedenke: Das Bild liegt dann im öffentlichen Repo und auf der Seite. Es schütz
 **Umschalten, wenn die Domain gekauft ist (Reihenfolge so):**
 
 1. Domain bestätigen (empfohlen, schützt vor Übernahme): GitHub › dein Profil › Settings › Pages › „Add a domain“, `ph4-sauerteig.de` eintragen, den angezeigten TXT-Eintrag (`_github-pages-challenge-valentinStoll.ph4-sauerteig.de`) beim Domain-Anbieter anlegen, dann „Verify“.
-2. DNS beim Anbieter:
+2. DNS beim Anbieter (INWX). **Wichtig: Die MX-Einträge (und ein vorhandener SPF-TXT-Eintrag) des INWX-Mail-Pakets bleiben unverändert stehen**, sonst kommt an `kontakt@ph4-sauerteig.de` keine Mail mehr an. Nur die A-/AAAA-Einträge des Apex und `www` ändern; vorhandene A-/AAAA-/CNAME-Einträge von INWX (z. B. Parkseite) für Apex und `www` ersetzen, alles andere lassen:
    - Apex `ph4-sauerteig.de`: vier A-Einträge `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` und vier AAAA-Einträge `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
    - `www`: CNAME auf `valentinstoll.github.io` (ohne `/ph4`).
    - Alte A-, AAAA- oder Weiterleitungs-Einträge des Anbieters für diese Namen löschen.
@@ -133,7 +133,7 @@ Der wichtigste Punkt: GitHub Pages ist mit einem kostenlosen Konto nur für **ö
 
 | Punkt | Wer | Aufwand |
 |---|---|---|
-| Domain `ph4-sauerteig.de` kaufen und umschalten (Schritte oben, „Domain“) | Valentin | 30 min (dazu DNS-Wartezeit) |
+| Domain `ph4-sauerteig.de` umschalten (gekauft; Schritte oben, „Domain“; MX bleiben) | Valentin | 30 min (dazu DNS-Wartezeit) |
 | README für das Portfolio neu: was pH4 ist, Bild, Link zur Seite, Stack, wie man baut. Heute ist es eine knappe Entwickler-Notiz | Agent schreibt, Valentin gibt frei | 1 h |
 | ~~Lizenz festlegen~~ erledigt (L): `LICENSE` MIT für den Code, `CONTENT-LICENSE.md` für die Ausnahmen und fremde Lizenzen | – | – |
 | Repo-Beschreibung und Website-Feld auf GitHub, Themen (astro, sourdough) | Valentin | 5 min |

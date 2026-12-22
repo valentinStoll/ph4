@@ -6,12 +6,12 @@ export const SITE_NAME = 'pH4';
 export const GITHUB_URL = 'https://github.com/valentinStoll';
 
 /**
- * Contact address on /datenschutz/ and /impressum/ (Valentin, 2026-12-22: "eine neue, die ich noch
- * erstellen muss"). TODO(valentin): E-Mail-Adresse. While it is undefined the privacy page leaves the
- * sentence with the address out and the Impressum shows a neutral draft line instead of the link
- * (no visible TODO). Once it is set, both pages show it as a mailto link.
+ * Contact address on /datenschutz/ and /impressum/ (Valentin, 2026-12-22: "Die Mailadresse ist
+ * kontakt@ph4-sauerteig.de"; a forward via the domain's INWX mail package). Both pages show it as a
+ * mailto link; undefined would leave the privacy sentence out and show a neutral draft line in the
+ * Impressum.
  */
-export const CONTACT_EMAIL: string | undefined = undefined;
+export const CONTACT_EMAIL: string | undefined = 'kontakt@ph4-sauerteig.de';
 
 /**
  * Postal address on /impressum/, as an image, not as text (Valentin, 2026-12-22: "die Adresse als
