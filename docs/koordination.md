@@ -23,6 +23,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 |---|---|---|
 | W2 FAQ (Opus) | Fassung 3 register, no questions on recipe pages, Lieblingsbrot + Discard back, feeding answer draft | FAQ data/components, page questions on recipe pages, home FAQ, FAQ tests, docs/faq-ueberarbeitung.md |
 | W3 Kleinkram (Opus) | flour note centring, tag shadow, starter lagerung + caption, sieve mark, PDF 24 0, autolyse note BR-05/06 | ObjectTag, flour note, TypePlate, culture field, SieveDiagram, src/pages/pdf/[sheet].astro, br-05/br-06 .md, their tests |
+| L Livegang-Vorbereitung (Opus) | Impressum, footer link, domain default, licence, privacy additions, runbook | src/pages/impressum*, legal pages, footer, src/config.ts (CONTACT/imprint keys), astro.config.mjs, .github/workflows/deploy.yml, LICENSE*, README.md, docs/livegang*.md, legal tests |
 
 ## Anfragen
 
