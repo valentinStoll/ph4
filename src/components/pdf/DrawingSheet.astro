@@ -18,6 +18,11 @@
  *   one solution with the holes.
  * - Notes field (N9-08, "ja, falls noch relevant"): real millimetre paper,
  *   2 mm and 1 cm, so it matches a ruler on the printed sheet.
+ * - Tip (Valentin's text pass, 2026-12-22, part 6: "tipp: ‹Text›"): one
+ *   hand line under the closing line, as on the old notes page (closing,
+ *   tip, signature); src/content/sheetTips.ts. A step note with the same
+ *   words is left out, so the sheet says it once.
+ * - Column head "nr." (as T1 renamed the recipe page's "ag").
  * - Fitting (src/pages/pdf/[sheet].astro): every hand note of the plan at
  *   this amount; the print page drops them from the bottom while the work
  *   plan does not fit (`data-sheet-note`), and sets `data-sheet-compact`
@@ -31,6 +36,7 @@ import HandDigits from '../HandDigits.astro';
 import MarginNote from '../MarginNote.astro';
 import SheetSchedule from './SheetSchedule.astro';
 import { ringedParts, type SheetModel } from '../../lib/sheetModel';
+import { SHEET_TIPS, SHEET_TIP_PREFIX, isSameTip } from '../../content/sheetTips';
 
 interface Props {
   model: SheetModel;
@@ -40,6 +46,10 @@ interface Props {
 
 const { model, uid } = Astro.props;
 const segments = ringedParts(model.steps);
+const tip = SHEET_TIPS[model.code];
+const notes = model.steps.map((step) =>
+  step.note && tip && isSameTip(step.note, tip) ? undefined : step.note,
+);
 const titleSize = Math.min(80, Math.floor(640 / (model.title.length * 0.47)));
 const fields = [
   { label: 'blatt', value: model.code },
@@ -73,7 +83,7 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
       <div class="za__plan-title">Arbeitsplan</div>
       <div class="za__columns">
         <span>phase</span>
-        <span>ag</span>
+        <span>nr.</span>
         <span>arbeitsgang</span>
         <span class="za__right">dauer</span>
       </div>
@@ -92,10 +102,10 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
             ))}
           </span>
           <span class="za__duration">{step.duration}</span>
-          {step.note && (
+          {notes[index] && (
             <span class="za__note" data-sheet-note>
               <MarginNote arrowDirection="up-left" size={12} rotate={-1.5} arrowWidth={26}>
-                <HandDigits text={step.note} />
+                <HandDigits text={notes[index]} />
               </MarginNote>
             </span>
           )}
@@ -104,6 +114,11 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
       <div class="za__closing">
         <HandDigits text={model.closing} />
       </div>
+      {tip && (
+        <div class="za__tip" data-sheet-tip>
+          <HandDigits text={`${SHEET_TIP_PREFIX}${tip}`} />
+        </div>
+      )}
     </div>
 
     <div class="za__side" data-fit-zone="randspalte">
@@ -367,6 +382,17 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
     font-family: var(--font-hand);
     font-size: 20px;
     line-height: 1.05;
+    color: var(--pencil);
+  }
+
+  /* The tip under the closing line: the size of the step notes, a step
+   * smaller than the closing line. */
+  .za__tip {
+    margin-top: 6px;
+    font-family: var(--font-hand);
+    font-size: 18px;
+    line-height: 1.1;
+    text-wrap: balance;
     color: var(--pencil);
   }
 

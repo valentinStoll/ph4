@@ -597,6 +597,10 @@ test.describe('15. PDF sheets: short lines, nothing cut', () => {
     [/Dehnen und Falten/i, /falten/],
     [/Vorformen|vorformen/, /vorformen/],
   ];
+  // Valentin's text pass (2026-12-22, part 6): the sheet lines of the
+  // Quellstück and the Kochstück keep only "(auch am vorabend)" or the
+  // cooling time; the fridge there is an option, not a step of the plan.
+  const OPTIONAL_FRIDGE = /schon am Vorabend/;
 
   test('every sheet line keeps the actions of its step', ({}, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
@@ -610,6 +614,7 @@ test.describe('15. PDF sheets: short lines, nothing cut', () => {
           const line = sheetLineText(step).toLowerCase();
           for (const [inStep, onSheet] of ACTIONS) {
             if (!inStep.test(step.text)) continue;
+            if (onSheet.source === 'kühlschrank' && OPTIONAL_FRIDGE.test(step.text)) continue;
             expect(line, `${file} ${plan.id}: ${step.text}`).toMatch(onSheet);
             checked += 1;
           }
