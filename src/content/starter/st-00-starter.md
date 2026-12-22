@@ -24,7 +24,7 @@ sections:
       - "1:1:1 sind Anteile von Starter, Mehl und Wasser. Zum Beispiel 50 g Starter, 50 g Mehl und 50 g Wasser. Ein höheres Verhältnis, z. B. 1:3:3, füttere ich ab und zu, wenn es sehr warm ist oder ich erst zu einem späteren Zeitpunkt backen will."
   - heading: Temperatur und Zeit
     body:
-      - "Je wärmer, desto schneller erreicht der Starter seinen Peak. Bei Zimmertemperatur erreicht mein Starter nach etwa 3–6 h sein Maximum. Du wirst aber merken, dass das im Sommer schneller geht als im Winter."
+      - "Je wärmer, desto schneller erreicht der Starter seinen Peak. Bei Raumtemperatur erreicht mein Starter nach etwa 3–6 h sein Maximum. Du wirst aber merken, dass das im Sommer schneller geht als im Winter."
     note:
       text: "Wenn es mal schnell gehen soll: Starter in den Ofen und Licht an. Bei 26–28 °C erreicht der Starter oft schon nach 2–3 h seinen Peak."
   - heading: Welches Mehl
