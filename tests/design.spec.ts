@@ -853,8 +853,11 @@ test.describe('M-13 mono minimum', () => {
         if (box.width === 0 || style.visibility === 'hidden') continue;
         if (!style.fontFamily.includes('Martian Mono')) continue;
         // A label inside a scaled drawing counts with the size it has on screen
-        // (work-step drawing 05: 6.667 units at 1.5px per unit).
-        const scale = element instanceof SVGGraphicsElement ? (element.getScreenCTM()?.a ?? 1) : 1;
+        // (work-step drawing 05: 6.667 units at 1.5px per unit). The length of
+        // the matrix's x column, so a label turned by 90° (the height on the
+        // dimension sheet, N4-02) counts with its size and not as 0.
+        const matrix = element instanceof SVGGraphicsElement ? element.getScreenCTM() : null;
+        const scale = matrix ? Math.hypot(matrix.a, matrix.b) : 1;
         if (Math.round(parseFloat(style.fontSize) * scale * 100) / 100 >= 10) continue;
         if (element.closest('.title-block')) continue;
         found.add(`${element.tagName.toLowerCase()}.${element.classList[0] ?? ''}`);

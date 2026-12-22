@@ -259,6 +259,23 @@ const layouts = [
     display: none;
   }
 
+  /* Words in a drawing are 10px on screen (SPEC §12). The drawing scales
+   * with the sheet, so where the sheet is narrower than the viewBox the
+   * words grow in drawing units: a straight line just above 10 × box / width
+   * (a secant of that curve, so never under 10px), wide 481–555px, narrow
+   * 240–354px. */
+  @container loaf-sheet (max-width: 555px) {
+    .loaf-sheet__drawing--wide .drawing__label {
+      font-size: calc(10.1px + (555px - 100cqw) * 0.0209);
+    }
+  }
+
+  @container loaf-sheet (max-width: 354px) {
+    .loaf-sheet__drawing--narrow .drawing__label {
+      font-size: calc(10.1px + (354px - 100cqw) * 0.0417);
+    }
+  }
+
   /* A narrow sheet (phones, the head of a tablet): the narrow drawing, so
    * the 10px words stay about 10px. */
   @container loaf-sheet (max-width: 480px) {
