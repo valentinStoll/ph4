@@ -4,6 +4,60 @@ Stand: 2026-12-22, Agent LG (Opus). Geprüft auf `design/aesthetik` bei Commit c
 
 Ich bin kein Anwalt. Teil 2 ist eine Recherche, keine Rechtsberatung.
 
+## Stand der Entscheidungen (2026-12-22, Agent L)
+
+Deine Entscheidungen zum Livegang stehen wörtlich in `progress.md`, Abschnitt „Go-live decisions (Valentin, 2026-12-22, verbatim)“. Was daraus umgesetzt ist und was offen bleibt:
+
+| Punkt | Entscheidung | Stand |
+| --- | --- | --- |
+| Repo | ganze Geschichte öffentlich, `valentinStoll/ph4` gibt es noch, gepusht ist nichts | Privatsphäre-Prüfung der Geschichte läuft getrennt (Agent P, nur Bericht). Teil 3 „Wege, falls die Geschichte nicht öffentlich sein soll“ ist damit erledigt |
+| Uni-Mail in den Commits | darf bleiben | nichts zu tun |
+| Domain | `ph4-sauerteig.de`, noch nicht gekauft | Standard in `astro.config.mjs` ist jetzt die Domain (nur für die Sitemap). Der Workflow baut weiter für `valentinstoll.github.io/ph4/`, bis du umschaltest. Schritte: Abschnitt „Domain“ unten |
+| Lizenz | Code MIT, Texte, Fotos, Zeichnungen und Handschrift ausgenommen | `LICENSE` (MIT, mit Hinweis auf den Geltungsbereich), `CONTENT-LICENSE.md` (alle Rechte vorbehalten, fremde Schriften und Texturen), Lizenztexte in `licenses/`, README-Abschnitt „Licence“ |
+| Mailadresse | neue Adresse, kommt noch | `CONTACT_EMAIL` in `src/config.ts` bleibt leer. Datenschutz zeigt dann keinen Mail-Satz, das Impressum eine neutrale Zeile („Eine E-Mail-Adresse für den Kontakt folgt.“, entwurf). Sobald gesetzt: Mail-Link auf beiden Seiten |
+| Impressum | „Ich gebe vorerst keine Anschrift an … die Seite mit noindex und die Adresse als Bild statt als Text.“ | `/impressum/` gebaut: Name, Kontakt-Hinweis, noindex, nicht in der Sitemap, Link im Footer. Platz für die Anschrift als Bild vorbereitet (siehe „Anschrift einfügen“) |
+| `valentin.jpg` | von dir bzw. deiner Freundin, passt | erledigt |
+| Maße Focaccia und Ciabatta | kommen noch | offen, nichts Sichtbares (ohne Maße keine Maßlinie) |
+
+### Anschrift einfügen (wenn du so weit bist)
+
+1. `npm run impressum:anschrift -- "Straße Nr" "PLZ Ort"` (jede Zeile ein Argument). Das Skript setzt die Zeilen in der Schrift der Seite (Schibsted Grotesk, 19 px, Tinte) auf transparentem Grund, doppelt aufgelöst, und schreibt `src/assets/imprint/anschrift.png`. Es läuft lokal mit dem Chromium aus `.playwright-browsers`, nichts geht ins Netz.
+2. In `src/config.ts`: `IMPRINT_ADDRESS_IMAGE = 'anschrift.png'`.
+3. Bild und `config.ts` committen (der Workflow baut aus dem Repo). Fehlt die Datei, bricht der Build mit einer klaren Meldung ab.
+
+Bedenke: Das Bild liegt dann im öffentlichen Repo und auf der Seite. Es schützt vor einfachem Auslesen durch Programme, nicht vor Menschen und nicht vor Texterkennung.
+
+**Alternativtext:** absichtlich allgemein, `Postanschrift von Valentin Stoll, als Bild` (`IMPRINT_ADDRESS_ALT`, Entwurf). Ein Alternativtext mit der Anschrift würde das Bild sinnlos machen, denn er steht als Text im HTML. Ein allgemeiner Text lässt Menschen mit Screenreader ohne Anschrift. Deshalb steht neben dem Bild der Satz „Die Anschrift steht oben als Bild; als Text schicke ich sie dir gern per E-Mail.“ (Entwurf, erscheint nur mit Bild und Mailadresse). Das ist der vorsichtige Weg, solange du die Anschrift nicht als Text zeigen willst. Ob ein Impressum nur als Bild „leicht erkennbar“ im Sinn von § 18 MStV ist, ist umstritten; der rechtlich sicherste Weg bleibt die Anschrift als Text.
+
+### Domain
+
+`ph4-sauerteig.de` ist noch nicht gekauft. Deshalb so, dass es heute auf github.io geht und später mit wenigen Schritten umschaltet:
+
+- **Heute:** Der Workflow baut ohne Eingaben für `https://valentinstoll.github.io/ph4/`. Das funktioniert, sobald das Repo öffentlich und Pages an ist.
+- **`astro.config.mjs`:** Der Standard ohne `PH4_SITE` ist jetzt `https://ph4-sauerteig.de` mit Basis `/` (vorher `https://example.org`). Er wirkt nur auf die Sitemap lokaler Builds. Canonical, `og:url`, die Sitemap-Zeile in `robots.txt` und die Adresse im PDF kommen weiter nur, wenn `PH4_SITE` gesetzt ist, also im Workflow. So wirbt kein lokaler Build für eine Adresse, die noch nicht antwortet.
+- **Keine `CNAME`-Datei.** GitHub schreibt: Bei einem Deploy mit eigenem Actions-Workflow „no `CNAME` file is created, and any existing `CNAME` file is ignored and is not required“. Die Domain steht nur in den Pages-Einstellungen.
+
+**Umschalten, wenn die Domain gekauft ist (Reihenfolge so):**
+
+1. Domain bestätigen (empfohlen, schützt vor Übernahme): GitHub › dein Profil › Settings › Pages › „Add a domain“, `ph4-sauerteig.de` eintragen, den angezeigten TXT-Eintrag (`_github-pages-challenge-valentinStoll.ph4-sauerteig.de`) beim Domain-Anbieter anlegen, dann „Verify“.
+2. DNS beim Anbieter:
+   - Apex `ph4-sauerteig.de`: vier A-Einträge `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` und vier AAAA-Einträge `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
+   - `www`: CNAME auf `valentinstoll.github.io` (ohne `/ph4`).
+   - Alte A-, AAAA- oder Weiterleitungs-Einträge des Anbieters für diese Namen löschen.
+3. Repo › Settings › Secrets and variables › Actions › Variables: `PH4_SITE=https://ph4-sauerteig.de` und `PH4_BASE=/`.
+4. Repo › Settings › Pages › Custom domain: `ph4-sauerteig.de` eintragen, Save. GitHub prüft das DNS. Die Weiterleitung zwischen `www` und Apex richtet GitHub selbst ein.
+5. Workflow neu starten (Actions › „Deploy to GitHub Pages“ › Run workflow, Felder leer). Ohne neuen Build stimmen Pfade und Canonical nicht.
+6. „Enforce HTTPS“ in Settings › Pages anhaken, sobald es geht (kann bis zu 24 h dauern, bis das Zertifikat da ist).
+7. Prüfen: `https://ph4-sauerteig.de/`, `https://www.ph4-sauerteig.de/` leitet um, `https://valentinstoll.github.io/ph4/` leitet um, `robots.txt` und `sitemap-index.xml` nennen die Domain.
+
+Quelle: GitHub Docs, „Managing a custom domain for your GitHub Pages site“, https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site (abgerufen 2026-12-22).
+
+### Datenschutz: was ergänzt ist
+
+Ergänzt nach Teil 2 (alles Entwurf, mit „entwurf“-Marke auf der Seite): Link zum Impressum, Anbieter GitHub B.V., Zweck und Rechtsgrundlage (Art. 6 Abs. 1 lit. f DSGVO), Übermittlung in die USA (Data Privacy Framework, Standardvertragsklauseln), Speicherdauer mit Link auf GitHubs Erklärung, Video lokal, `sessionStorage` der Navigation, externe Links, deine Rechte (Art. 15 bis 21), Beschwerderecht (Art. 77), Stand-Datum („Dezember 2026“). Die Mailadresse ist jetzt ein Link, sobald sie gesetzt ist.
+
+Nicht erwähnt: `localStorage` `ph4-transition`. Das setzt nur der Test-Schalter `?transition=…` (Übergangsvarianten aus Aufgabe 5.3b). Normale Besucher lösen das nie aus. Sauberer wäre, diesen Testcode vor dem Livegang aus der echten Seite zu nehmen (Teil 1, „Kann später“); dann stimmt die Erklärung ohne Einschränkung.
+
 ## Zusammenfassung
 
 Die Seite ist technisch fast bereit. Der Build läuft sauber durch (150 PDFs, keine Warnungen). Workflow, 404, robots.txt, Sitemap, Favicons und OG-Bilder sind da.
@@ -17,10 +71,10 @@ Der wichtigste Punkt: GitHub Pages ist mit einem kostenlosen Konto nur für **ö
 1. Die laufenden Nachtaufgaben abschließen und integrieren (Laib, Echtheit, Starter, FAQ, Text-Dokument, Gesamt-Durchsicht, Integration I2). Erst dann ist der Stand fertig.
 2. Sichtbare Platzhalter weg: `TODO(valentin): maße` steht sichtbar im Kopf von Focaccia und Ciabatta. Die Mailadresse auf der Datenschutzseite ist ein TODO. **Technisch erledigt (TF, 2026-12-22):** Ohne Maße gibt es keine Maßlinie, ohne Mailadresse fehlt der Satz mit der Adresse. Es bleiben deine Angaben: Maße für Focaccia und Ciabatta (`loaf` im Rezept, `sizePlaceholder` raus) und die Mailadresse (`CONTACT_EMAIL` in `src/config.ts`).
 3. Die 12 „entwurf“-Marken (Startseite 3, Mehl 8, Starter 1) entweder freigeben oder die Texte ersetzen.
-4. Entscheiden: Repo öffentlich mit ganzer Geschichte, oder ein frischer Zweig ohne Geschichte (Teil 3).
-5. Commit-Mailadresse: entscheiden, ob deine Uni-Adresse öffentlich sein darf. Sonst vor dem Push umschreiben oder frischen Zweig nehmen.
+4. ~~Entscheiden: Repo öffentlich mit ganzer Geschichte, oder ein frischer Zweig ohne Geschichte (Teil 3).~~ Entschieden: ganze Geschichte öffentlich.
+5. ~~Commit-Mailadresse: entscheiden, ob deine Uni-Adresse öffentlich sein darf.~~ Entschieden: darf bleiben.
 6. `.npmrc` mit deinem lokalen Pfad: bricht sehr wahrscheinlich `npm ci` im Workflow (Linux kennt `/Users/...` nicht). **Erledigt (TF):** `.npmrc` ist nicht mehr im Repo und steht in `.gitignore`, siehe „Lokaler npm-Cache“ unten.
-7. Rechtliches: Name und Anschrift auf die Seite (Empfehlung, siehe Teil 2). Datenschutzseite um die fehlenden Pflichtpunkte ergänzen.
+7. Rechtliches: **Umgesetzt (L):** `/impressum/` mit Name und Kontakt-Hinweis, Anschrift vorbereitet als Bild (du gibst vorerst keine an); Datenschutz um die Punkte aus Teil 2 ergänzt (Entwürfe). Offen: Mailadresse, Freigabe der Entwürfe, Anschrift wenn du willst.
 8. GitHub: Repo anlegen bzw. Sichtbarkeit klären, Pages-Quelle „GitHub Actions“, den Workflow einmal von `main` starten.
 
 ---
@@ -30,7 +84,7 @@ Der wichtigste Punkt: GitHub Pages ist mit einem kostenlosen Konto nur für **ö
 ### Was schon da ist
 
 - **Workflow** `.github/workflows/deploy.yml`: richtig für Astro. Nur von Hand (`workflow_dispatch`). Er setzt `PH4_SITE` und `PH4_BASE`. Ohne Angaben wird es `https://valentinstoll.github.io/ph4/`. Er baut mit Chromium (PDFs, Icons), prüft `npm run check` und `test:content` und wirft `/test/` aus dem Ergebnis.
-- **astro.config.mjs**: `site` und `base` kommen aus der Umgebung, Standard `https://example.org`. Lokal steht deshalb example.org in der Sitemap. Im Workflow wird es richtig gesetzt.
+- **astro.config.mjs**: `site` und `base` kommen aus der Umgebung, Standard seit L `https://ph4-sauerteig.de` mit `/` (vorher `https://example.org`). Lokal steht deshalb die Domain in der Sitemap. Im Workflow wird es richtig gesetzt.
 - **404**: `dist/404.html` mit Laib, `noindex`. GitHub Pages zeigt sie von selbst.
 - **robots.txt**: erlaubt alles außer `/test/`. Die Sitemap-Zeile kommt nur, wenn `PH4_SITE` gesetzt ist. Gut so.
 - **Sitemap**: 11 Seiten (Start, Mehl, Starter, Datenschutz, 7 Rezepte). `/test/`, `/pdf/`, `/og/` und `/aesthetik/` sind draußen.
@@ -69,7 +123,7 @@ Der wichtigste Punkt: GitHub Pages ist mit einem kostenlosen Konto nur für **ö
 | Repo öffentlich mit Geschichte oder frischer Zweig (Teil 3) | Valentin entscheidet, Agent bereitet vor | 10 min |
 | Commit-Mail: Uni-Adresse öffentlich ja/nein (Teil 3) | Valentin | 5 min |
 | ~~`.npmrc` mit `cache=/Users/…`: aus dem Repo nehmen und ignorieren~~ erledigt (TF) | Agent | – |
-| Impressum-Angaben (Name, Anschrift) und Datenschutz vervollständigen (Teil 2) | Valentin liefert Angaben, Agent baut | 30 min |
+| Impressum und Datenschutz: gebaut bzw. ergänzt (L). Offen: Mailadresse, Entwürfe freigeben, Anschrift (vorerst keine) | Valentin | 15 min |
 | `/test/`-Seiten: bleiben im Build, der Workflow löscht sie. Nur bestätigen | Valentin | 1 min |
 | Merge: `main` ist Vorfahr von `design/aesthetik` (708 Commits voraus). Ein Fast-Forward reicht, kein Merge-Commit nötig | Valentin führt aus | 5 min |
 | GitHub: Settings › Pages › Source „GitHub Actions“; Workflow von `main` starten (die Umgebung `github-pages` erlaubt standardmäßig nur den Standardzweig) | Valentin | 10 min |
@@ -79,13 +133,13 @@ Der wichtigste Punkt: GitHub Pages ist mit einem kostenlosen Konto nur für **ö
 
 | Punkt | Wer | Aufwand |
 |---|---|---|
-| Adresse festlegen: `valentinstoll.github.io/ph4/` oder eigene Domain. Bei eigener Domain `PH4_SITE` und `PH4_BASE=/` als Repo-Variablen setzen, CNAME in den Pages-Settings | Valentin | 15 min (Domain extra) |
+| Domain `ph4-sauerteig.de` kaufen und umschalten (Schritte oben, „Domain“) | Valentin | 30 min (dazu DNS-Wartezeit) |
 | README für das Portfolio neu: was pH4 ist, Bild, Link zur Seite, Stack, wie man baut. Heute ist es eine knappe Entwickler-Notiz | Agent schreibt, Valentin gibt frei | 1 h |
-| Lizenz festlegen. Heute gibt es keine. Ohne Lizenz gilt „alle Rechte vorbehalten“. Vorschlag: Code MIT, Texte, Fotos, Zeichnungen und Handschrift ausdrücklich ausgenommen | Valentin entscheidet | 15 min |
+| ~~Lizenz festlegen~~ erledigt (L): `LICENSE` MIT für den Code, `CONTENT-LICENSE.md` für die Ausnahmen und fremde Lizenzen | – | – |
 | Repo-Beschreibung und Website-Feld auf GitHub, Themen (astro, sourdough) | Valentin | 5 min |
 | `.gitignore` ergänzen: `.DS_Store` (liegt heute unversioniert im Repo und in `docs/`) | Agent | 2 min |
-| Rock Salt (`src/aesthetik/echtheit/assets/rock-salt-400.woff2`) ohne Lizenzdatei. Apache 2.0 verlangt, die Lizenz mitzugeben. Lizenz daneben legen oder Datei vor dem Livegang entfernen | Agent | 5 min |
-| Datenschutz: `sessionStorage` erwähnen (Navigation merkt sich die zuletzt geöffnete Zeile). Kein Cookie, aber technisch eine Speicherung im Browser | Agent | 5 min |
+| ~~Rock Salt ohne Lizenzdatei~~ erledigt (L): Lizenztext in `licenses/font-rock-salt-Apache-2.0.txt`, dazu die OFL-Texte aller Schriften im Repo | – | – |
+| ~~Datenschutz: `sessionStorage` erwähnen~~ erledigt (L, Entwurf) | – | – |
 | Interne Dateien im Repo-Wurzelordner (REPORT.md 258 KB, BUGS.md, README-UEBERGABE.md, progress.md 277 KB) nach `docs/` verschieben oder bewusst so lassen | Valentin entscheidet | 10 min |
 
 ### Kann später
@@ -235,6 +289,8 @@ Mein Vorschlag: Weg 1 mit einem kurzen, aufgeräumten Stand (ohne `.claude/`, Pr
 ---
 
 ## Offene Fragen an dich
+
+Stand 2026-12-22: Fragen 1 bis 4, 6 und 8 hast du beantwortet (siehe „Stand der Entscheidungen“ oben). Frage 5: vorerst keine Anschrift. Offen bleibt Frage 7.
 
 1. Repo öffentlich mit ganzer Geschichte oder frischer Zweig? Sollen `.claude/`, `CLAUDE.md` und die Protokolle mit rein?
 2. Darf die Uni-Mailadresse öffentlich sichtbar sein?

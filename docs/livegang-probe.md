@@ -153,16 +153,18 @@ axe als Ersatz war nicht nötig, weil Lighthouse lief (Lighthouse prüft Barrier
 
 Reihenfolge genau so. Schritte 1 bis 3 sind deine Inhalte, danach baut ein Agent ein, dann gehst du live.
 
+Nachgezogen am 2026-12-22 von Agent L auf deine Entscheidungen zum Livegang (`progress.md`, „Go-live decisions“). Ganze Geschichte öffentlich, Uni-Mail bleibt, Repo `valentinStoll/ph4` gibt es, gepusht ist nichts. Domain `ph4-sauerteig.de` (noch nicht gekauft), Lizenz MIT für den Code mit Ausnahmen. Mailadresse und Anschrift kommen später, Maße für Focaccia und Ciabatta auch.
+
 ### Blockiert noch (muss vorher)
 
-1. **Impressum.** Es gibt keine Seite, `/impressum/` endet auf der 404, im Footer fehlt der Link. Du lieferst Name, ladungsfähige Anschrift und Mailadresse. Ein Agent baut `/impressum/` und den Footer-Link (Empfehlung und Quellen in `docs/livegang.md`, Teil 2).
-2. **Mailadresse** für Datenschutz und Impressum: `CONTACT_EMAIL` in `src/config.ts`. Heute fehlt der Satz mit der Adresse auf `/datenschutz/` ganz.
-3. **Datenschutz ergänzen.** Heute stehen dort nur: Verantwortlicher (ohne Mail), Hosting über GitHub mit IP-Logs, keine Cookies, kein Tracking, Schriften lokal. Es fehlen: Anbieter (GitHub B.V.), Rechtsgrundlage, Übermittlung in die USA, Speicherdauer, `sessionStorage` der Navigation, deine Rechte, Beschwerderecht, Stand-Datum. Gerüst in `docs/livegang.md`, Teil 2.
-4. **12 „entwurf“-Texte** freigeben oder ersetzen (Liste oben).
+1. ~~Impressum~~ **gebaut (L):** `/impressum/` mit Name und Kontakt-Hinweis, noindex, nicht in der Sitemap, Link im Footer (`impressum · datenschutz · github`). Anschrift: vorerst keine (deine Entscheidung), Platz als Bild vorbereitet (`docs/livegang.md`, „Anschrift einfügen“).
+2. **Mailadresse** für Datenschutz und Impressum: neu anlegen, dann `CONTACT_EMAIL` in `src/config.ts`. Bis dahin: Datenschutz ohne Mail-Satz, Impressum mit „Eine E-Mail-Adresse für den Kontakt folgt.“ (entwurf). Ein Impressum ohne erreichbaren Kontakt ist schwach; besser vor dem Livegang setzen.
+3. ~~Datenschutz ergänzen~~ **ergänzt (L), als Entwürfe:** Anbieter, Rechtsgrundlage, USA, Speicherdauer, `sessionStorage`, Links, Rechte, Beschwerderecht, Stand. Bitte lesen und freigeben; dann die „entwurf“-Marken entfernen lassen.
+4. **„entwurf“-Texte** freigeben oder ersetzen (Liste oben; dazu jetzt die Entwürfe auf `/impressum/` und `/datenschutz/`).
 5. **Backzeit-Hinweise beim Skalieren** bestätigen oder ändern (`BAKE_TIME_HINTS` in `src/content/site.ts`).
-6. **Maße für Focaccia und Ciabatta** (`loaf` im Rezept). Heute fehlt die Maßlinie dort einfach, nichts Sichtbares. Kann auch später.
-7. **Repo-Entscheidung** (`docs/livegang.md`, Teil 3): ganze Geschichte öffentlich oder frischer Zweig. Alle gut 820 Commits tragen deine Uni-Mailadresse. Wenn die nicht öffentlich sein soll: frischer Zweig oder Mail umschreiben, und zwar **vor** dem ersten Push.
-8. Laufende Nachtaufgaben fertig, integriert, volle Test-Suite grün.
+6. **Maße für Focaccia und Ciabatta** (`loaf` im Rezept): kommen noch, werden nachgetragen. Nichts Sichtbares fehlt bis dahin.
+7. ~~Repo-Entscheidung~~ **entschieden:** ganze Geschichte öffentlich, Uni-Mail bleibt. Vorher den Bericht der Privatsphäre-Prüfung (Agent P) lesen.
+8. Laufende Aufgaben fertig, integriert, volle Test-Suite grün.
 
 ### Vor dem Push (lokal)
 
@@ -181,10 +183,10 @@ Reihenfolge genau so. Schritte 1 bis 3 sind deine Inhalte, danach baut ein Agent
 
 ### Auf GitHub (nur du)
 
-11. Repo `valentinStoll/ph4` anlegen oder das alte prüfen (LG: heute ohne Anmeldung 404). Sichtbarkeit **öffentlich** (Pages mit GitHub Free nur so).
+11. Repo `valentinStoll/ph4` gibt es (bisher nichts gepusht). Sichtbarkeit auf **öffentlich** stellen (Pages mit GitHub Free nur so).
 12. Nur `main` pushen: `git push origin main`. Keine anderen Zweige.
 13. Settings › Pages › Build and deployment › Source: **GitHub Actions**.
-14. Nur bei eigener Domain: Settings › Secrets and variables › Actions › Variables: `PH4_SITE=https://deine-domain`, `PH4_BASE=/`. Dann Settings › Pages › Custom domain eintragen, DNS beim Anbieter setzen, „Enforce HTTPS“ an. Der Root-Build dafür ist geprüft (0 kaputte Links, keine Warnung). Eine `CNAME`-Datei braucht es mit Actions nicht.
+14. Erst live auf `valentinstoll.github.io/ph4/` gehen. Sobald `ph4-sauerteig.de` gekauft ist: die sieben Schritte in `docs/livegang.md`, „Domain“ (Domain bestätigen, DNS A/AAAA und `www`-CNAME, Variablen `PH4_SITE=https://ph4-sauerteig.de` und `PH4_BASE=/`, Custom domain, neu bauen, „Enforce HTTPS“). Der Root-Build dafür ist geprüft (0 kaputte Links, keine Warnung). Eine `CNAME`-Datei braucht es mit Actions nicht; GitHub ignoriert sie dort.
 15. Actions › „Deploy to GitHub Pages“ › Run workflow › Branch `main`, Felder leer lassen. Dauer etwa 5 min (Build ca. 1:20 min, dazu Chromium-Installation).
 
 ### Danach prüfen
@@ -199,6 +201,8 @@ Reihenfolge genau so. Schritte 1 bis 3 sind deine Inhalte, danach baut ein Agent
 23. Das iPhone- und Safari-Programm aus `docs/technik-check.md`, Abschnitt 5 (der Safari-Lauf ist bei TS noch offen).
 
 ## Offene Fragen an dich
+
+Stand 2026-12-22: Fragen 1, 2 und 4 sind beantwortet (Impressum ohne Anschrift, Mail kommt; ganze Geschichte öffentlich; eigene Domain). Offen: 3 und 5.
 
 1. Impressum: welcher Name, welche Anschrift, welche Mail?
 2. Repo öffentlich mit ganzer Geschichte (inkl. Uni-Mail) oder frischer Zweig?
