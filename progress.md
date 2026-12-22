@@ -1810,3 +1810,21 @@ SONSTIGES
 - Commit 9d28216: V-B is the home loaf (same drawing/animation/tap/reduced still as the test page; public/assets/loaf-oven-spring.bin 400 kB and loaf-baked.webp byte-equal to loaf-b.*; generator now scripts/loaf-oven-spring.mjs; ovenSpringLoaf.ts reads file version 3); note arrow on the top of the ear (desktop 72 %/16 %); OG previews show V-B; /aesthetik/laib/ shows "heute · v-b" + V-A. Docs: laib-plan "Entscheidung", SPEC line.
 - For I3: home first-screen baselines (laptop, mobile, ~7 % pixels) and the manifest (loaf script, index css, HTML) change. Orchestrator updated the dot-data size in docs/technik-check.md.
 - Copy w1.
+
+## Go-live decisions (Valentin, 2026-12-22, verbatim)
+"Entscheidungen zum Livegang:
+- Repo: Tendenz ganze Geschichte öffentlich. Mein Maßstab: Jemand, der meine Bewerbung bekommt und auf GitHub schaut, soll nichts Komisches finden, und kein Fremder soll sensible persönliche Sachen über mich erfahren. Alles, was ich auch auf Social Media teilen würde, ist in Ordnung. Durchsuch bitte die ganze Geschichte und alle Protokolle (progress.md, REPORT.md, docs/ usw.) nach Stellen, die dazu nicht passen, z. B. Flüche oder Persönliches in meinen wörtlichen Anweisungen. Nur berichten, nichts ändern.
+- Uni-Mail in den Commits: ist mir egal, darf bleiben.
+- Das Repo valentinStoll/ph4 gibt es noch, gepusht ist noch nichts.
+- Domain: eigene Domain, ph4-sauerteig.de, muss ich noch kaufen.
+- Lizenz: Code MIT, Texte, Fotos, Zeichnungen und Handschrift ausgenommen.
+- Mailadresse: eine neue, die ich noch erstellen muss.
+- Impressum: Anschrift kläre ich noch.
+- valentin.jpg: von mir bzw. meiner Freundin, passt so.
+- Maße für Focaccia und Ciabatta: kommen noch, werden nachgetragen."
+
+"- Impressum: Ich gebe vorerst keine Anschrift an, das ist meine Entscheidung. Bau die Impressum-Seite mit Name und Kontakthinweis per Mail. Bereite sie so vor, dass ich eine Adresse später nur noch einfügen muss: die Seite mit noindex und die Adresse als Bild statt als Text."
+
+### Plan
+- L Livegang-Vorbereitung (Opus): Impressum page (name, mail contact hint, noindex, address slot as image, prepared but empty), footer link, domain ph4-sauerteig.de as site URL (base /), licence (MIT for code, exclusions), README licence section, privacy additions from docs/livegang.md as far as factual.
+- P Privacy audit of the whole history and all protocols (Opus, read-only, report only) — starts when a slot is free (cap 3: W2, W3, L running).
