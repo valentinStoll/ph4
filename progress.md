@@ -2275,3 +2275,4 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 > - Titel am Desktop: Der Umbruch "HALBVOLL-/KORNBROT" liest sich unglücklich. Wenn getrennt werden muss, dann "HALB-/VOLLKORNBROT".
 
 - Sent to U (title break HALB-/VOLLKORNBROT) and T4 (both drafts confirmed: marks off; clock times untouched except the toast restructure).
+- Orchestrator: dust still (tokens.css --flour-drift: paused), test 'all dust lies still', SPEC; copy still: build clean, anpassung-ec 39/39. Started T4 (Opus) and EI (Fable).

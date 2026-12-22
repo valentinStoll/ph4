@@ -21,6 +21,8 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| T4 (Opus) | baker decisions, toast overnight plan, draft marks off, microscope caption, oval basket uses | recipes, scaling, starter content, FAQ, tools.ts/lib |
+| EI (Fable) | cast iron G-1–G-6, type plate fifth row | surfaces.css, TypePlate.astro, starter head, og |
 | T3 PDF (Opus) | part 6 PDF texts onto sheet A, own tips (drafts), column head | src/components/pdf/*, src/pages/pdf/*, src/lib/sheetModel.ts, pdf tests |
 | U Umbrüche (Fable) | recipe head with the longer names, line-break pass on all pages (phones first) | src/pages/rezepte/[slug].astro head, ObjectTag/PageHero styles, above-the-fold/einbau-e1 specs |
 | G Grafiken (Fable) | step drawings seed crust (BR-04) and finger test, research first | src/components/step-graphics/10-*, 11-*, src/lib/stepDrawings.ts (mapping) |
