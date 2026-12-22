@@ -1,0 +1,1429 @@
+---
+/**
+ * Test page /aesthetik/nacht/gesamtbild/ (night round, order 10; a task the
+ * orchestrator added under Valentin's point 10, 2026-12-22: "Denk dir selbst
+ * noch weitere sinnvolle Aufträge aus und mach sie").
+ *
+ * The nine night pages as one picture: (1) "pH4, nächste Fassung", the best
+ * combination of their proposals on the real pages in frames, put together
+ * from the modules of ../texturen/, ../zwanzig-prozent/ and ../details/ (see
+ * ./compose.ts), with stills of the drawn drafts beside it; (2) where the
+ * pages contradict each other; (3) a plan in three bands; (4) one question
+ * sheet for all pages, with a button that copies the answers as plain text.
+ * The site itself is untouched. All texts are working texts, marked "entwurf".
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { GITHUB_URL } from '../../../config';
+import { FLOUR_PAGE } from '../../../content/site';
+import { getStarter, getVisibleRecipes } from '../../../lib/recipes';
+import { formatRevisionStamp, recipeRevisionDate } from '../../../lib/recipeStand';
+import { withBase } from '../../../lib/url';
+import stillCrumb from '../grafiken/assets/krume.webp';
+import stillStarter from '../grafiken/assets/starter-b.webp';
+import type { TileUrls } from '../texturen/textureCss';
+import { TILE_SOURCES, VARIANTS, type TextureLayer, type TileName } from '../texturen/variants';
+import stillHomeLaptop from './assets/n4-01-laptop.webp';
+import stillHomePhone from './assets/n4-01-phone.webp';
+import stillSheetLaptop from './assets/n4-02-laptop.webp';
+import stillSheetPhone from './assets/n4-02-phone.webp';
+import stillFieldLaptop from './assets/n4-04-laptop.webp';
+import stillFieldPhone from './assets/n4-04-phone.webp';
+import stillPdf from './assets/n6-a-sheet.webp';
+import {
+  BAND_A_ELSEWHERE,
+  DETAILS_BAND_A,
+  DETAILS_NEXT,
+  EXAMPLE_START_DATE,
+  LEVERS_BAND_A,
+  LEVERS_NEXT,
+  LIVE_PARTS,
+  STAGE_PAGES,
+  STILL_PARTS,
+  type StillKey,
+} from './composition';
+import { BANDS, CONFLICTS, LEFT_OUT, NIGHT_PAGES, proposalPath } from './plan';
+import { QUESTION_COUNT, QUESTION_GROUPS } from './questions';
+import type { StageConfig, StagePage } from './stage';
+
+const starter = (await getStarter()).data;
+const recipes = await getVisibleRecipes();
+const siteStand = formatRevisionStamp(new Date());
+
+/** The tiles of ../texturen/, by name: the same files its own page serves. */
+const assetUrls = import.meta.glob<string>('../texturen/assets/*.{avif,webp}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const tileUrls = Object.fromEntries(
+  (Object.keys(TILE_SOURCES) as TileName[]).map((name) => [
+    name,
+    {
+      avif: assetUrls[`../texturen/assets/${name}.avif`],
+      webp: assetUrls[`../texturen/assets/${name}.webp`],
+    },
+  ]),
+) as Record<TileName, TileUrls>;
+
+/** Layers of one variant of ../texturen/; a missing id fails the build. */
+function textureLayers(id: string): TextureLayer[] {
+  const variant = VARIANTS.find((candidate) => candidate.id === id);
+  if (!variant) throw new Error(`gesamtbild: no texture variant ${id}`);
+  return variant.layers;
+}
+/** T-01 on the wall; of T-09 only the type plate, not the heads of the lists. */
+const nextTextures = [
+  ...textureLayers('T-01'),
+  ...textureLayers('T-09').filter((layer) => layer.target === 'plate'),
+];
+
+const VERSION_LABELS = {
+  heute: 'heute',
+  a: 'vor dem livegang',
+  next: 'nächste fassung',
+} as const;
+
+const stageConfig: StageConfig = {
+  pages: Object.fromEntries(STAGE_PAGES.map((page) => [page.key, withBase(page.path)])) as Record<
+    StagePage,
+    string
+  >,
+  labels: VERSION_LABELS,
+  tiles: tileUrls,
+  // N9-09 (construction lines) is not part of a version; its path stays empty.
+  detailOptions: {
+    startDate: EXAMPLE_START_DATE,
+    month: new Date().getMonth() + 1,
+    bowlWall: '',
+  },
+  frame: {
+    homeHref: withBase('/'),
+    privacyHref: withBase('/datenschutz/'),
+    githubHref: GITHUB_URL,
+    siteStand,
+    sheets: [
+      { code: starter.code, title: starter.title, href: withBase('/starter/'), stand: siteStand },
+      {
+        code: FLOUR_PAGE.code,
+        title: FLOUR_PAGE.title,
+        href: withBase('/mehl/'),
+        stand: siteStand,
+      },
+      ...recipes.map((entry) => ({
+        code: entry.data.code,
+        title: entry.data.title,
+        href: withBase(`/rezepte/${entry.id}/`),
+        stand: formatRevisionStamp(recipeRevisionDate(entry)),
+      })),
+    ],
+  },
+  versions: {
+    heute: { levers: [], details: [], textures: [] },
+    a: { levers: LEVERS_BAND_A, details: DETAILS_BAND_A, textures: [] },
+    next: { levers: LEVERS_NEXT, details: DETAILS_NEXT, textures: nextTextures },
+  },
+};
+
+/** A still: one picture, or a laptop and a phone picture of the same draft. */
+const STILLS: Record<
+  StillKey,
+  { laptop: ImageMetadata; phone?: ImageMetadata; ground: string; from: string }
+> = {
+  'n4-01': {
+    laptop: stillHomeLaptop,
+    phone: stillHomePhone,
+    ground: 'wall',
+    from: 'standbild von der testseite erster eindruck',
+  },
+  'n4-02': {
+    laptop: stillSheetLaptop,
+    phone: stillSheetPhone,
+    ground: 'wall',
+    from: 'standbild von der testseite erster eindruck',
+  },
+  'n4-04': {
+    laptop: stillFieldLaptop,
+    phone: stillFieldPhone,
+    ground: 'wall',
+    from: 'standbild von der testseite erster eindruck',
+  },
+  'n6-a': { laptop: stillPdf, ground: 'sheet', from: 'bild des muster-pdfs br-01' },
+  'n2-01': { laptop: stillStarter, ground: 'paper', from: 'endbild des films, datei von n2' },
+  'n2-02': { laptop: stillCrumb, ground: 'paper', from: 'endbild des films, datei von n2' },
+};
+
+const pageName = (key: StagePage) => STAGE_PAGES.find((page) => page.key === key)?.label ?? key;
+const pagesWithStills = new Set(STILL_PARTS.map((part) => part.page));
+const today = new Date();
+const sheetDate = `${String(today.getDate()).padStart(2, '0')}.${String(today.getMonth() + 1).padStart(2, '0')}.${today.getFullYear()}`;
+---
+
+<BaseLayout
+  title="Gesamtbild"
+  description="Testseite: die Nachtrunde als ein Bild, mit Plan und Fragen-Bogen."
+  noindex
+>
+  <div class="page gb gb--head">
+    <header>
+      <p class="t-mono gb__kicker">
+        <a href={withBase('/aesthetik/nacht/')}>nachtrunde</a>, testseite, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="gb__title">Gesamtbild</h1>
+      <p class="gb__lead">
+        Neun Testseiten, über 70 Vorschläge, 85 Fragen. Hier ist daraus eine Seite geworden: die
+        beste Kombination auf deinen echten Seiten, ein Plan in drei Bändern und ein Bogen, auf dem
+        du alle Fragen an einer Stelle ankreuzt. Wenn du heute nur eine Seite der Nacht liest, dann
+        diese. <span class="draft-tag">entwurf</span>
+      </p>
+    </header>
+    <nav class="gb__index" aria-label="Inhalt dieser Seite">
+      <ol class="t-mono">
+        <li>
+          <a href="#fassung">1 ph4, nächste fassung</a>
+        </li>
+        <li>
+          <a href="#widersprueche">2 wo sich die seiten widersprechen</a>
+        </li>
+        <li>
+          <a href="#plan">3 plan in drei bändern</a>
+        </li>
+        <li>
+          <a href="#fragen">4 fragen-bogen, {QUESTION_COUNT} fragen</a>
+        </li>
+        <li>
+          <a href="#seiten">5 die neun seiten der nacht</a>
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <section
+    class="gb-stage"
+    id="fassung"
+    aria-labelledby="gb-stage-title"
+    data-gb-stage
+    data-mode="laptop"
+    data-page="start"
+    data-version="next"
+    data-config={JSON.stringify(stageConfig)}
+  >
+    <div class="page gb">
+      <h2 class="gb__heading" id="gb-stage-title">
+        pH4, nächste Fassung
+      </h2>
+      <p class="gb__text">
+        Links die Seite von heute, rechts die gewählte Fassung. Beide Rahmen zeigen deine echten
+        Seiten und scrollen zusammen. „Vor dem Livegang“ ist nur Band a des Plans. „Nächste Fassung“
+        ist Band a und b. <span class="draft-tag">entwurf</span>
+      </p>
+      <div class="gb-stage__controls">
+        <fieldset class="gb-choice">
+          <legend class="t-mono">fassung</legend>
+          <div class="gb-choice__row">
+            {(['heute', 'a', 'next'] as const).map((key) => (
+              <label class="gb-chip">
+                <input
+                  class="visually-hidden"
+                  type="radio"
+                  name="gb-version"
+                  value={key}
+                  checked={key === 'next'}
+                />
+                <span class="t-mono">{VERSION_LABELS[key]}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="gb-choice">
+          <legend class="t-mono">seite</legend>
+          <div class="gb-choice__row">
+            {STAGE_PAGES.map((page, index) => (
+              <label class="gb-chip">
+                <input
+                  class="visually-hidden"
+                  type="radio"
+                  name="gb-page"
+                  value={page.key}
+                  checked={index === 0}
+                />
+                <span class="t-mono">{page.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="gb-choice gb-choice--mode">
+          <legend class="t-mono">ansicht</legend>
+          <div class="gb-choice__row">
+            <label class="gb-chip">
+              <input class="visually-hidden" type="radio" name="gb-mode" value="laptop" checked />
+              <span class="t-mono">laptop 1280, verkleinert</span>
+            </label>
+            <label class="gb-chip">
+              <input class="visually-hidden" type="radio" name="gb-mode" value="handy" />
+              <span class="t-mono">handy 390</span>
+            </label>
+            <label class="gb-chip">
+              <input class="visually-hidden" type="radio" name="gb-mode" value="voll" />
+              <span class="t-mono">ein rahmen, ganze breite</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="gb-stage__frames" data-gb-frames>
+      <figure class="gb-frame gb-frame--today" data-gb-frame="today">
+        <figcaption class="t-mono">heute</figcaption>
+        <div class="gb-frame__window">
+          <iframe
+            title="Die Seite, wie sie heute ist"
+            loading="lazy"
+            data-gb-iframe="today"
+          ></iframe>
+        </div>
+      </figure>
+      <figure class="gb-frame gb-frame--version" data-gb-frame="version">
+        <figcaption class="t-mono" data-gb-version-label>
+          nächste fassung
+        </figcaption>
+        <div class="gb-frame__window">
+          <iframe
+            title="Die Seite in der gewählten Fassung"
+            src={stageConfig.pages.start}
+            loading="lazy"
+            data-gb-iframe="version"
+          ></iframe>
+        </div>
+      </figure>
+    </div>
+
+    <div class="page gb">
+      <div class="gb-parts">
+        <div class="gb-parts__live">
+          <h3 class="gb__subheading">Im Rahmen, echt</h3>
+          <p class="gb-parts__none t-mono" data-only-version="heute">
+            die seite von heute, nichts ist dazugelegt.
+          </p>
+          <ul class="gb-parts__list">
+            {LIVE_PARTS.map((part) => (
+              <li data-from={part.from} data-pages={part.pages.join(' ')}>
+                <a class="t-mono gb-id" href={withBase(proposalPath(part.id))}>
+                  {part.id}
+                </a>
+                <span>{part.look}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="gb-parts__elsewhere" data-only-version="a">
+            Zu Band a gehört auch, was kein Rahmen zeigt:{' '}
+            {BAND_A_ELSEWHERE.map((part, index) => (
+              <>
+                {index > 0 && (index === BAND_A_ELSEWHERE.length - 1 ? ' und ' : ', ')}
+                {part.text} (<a href={withBase(proposalPath(part.id))}>{part.id}</a>)
+              </>
+            ))}
+            . <span class="draft-tag">entwurf</span>
+          </p>
+        </div>
+
+        <div class="gb-parts__stills" data-only-version="next">
+          <h3 class="gb__subheading">Dazu, als Bild</h3>
+          <p class="gb__text gb__text--small">
+            Was eine Zeichnung oder ein Film ist, lässt sich nicht in den Rahmen legen. Es steht
+            hier als Standbild. Die Bilder zeigen noch die Wand von heute.{' '}
+            <span class="draft-tag">entwurf</span>
+          </p>
+          {STAGE_PAGES.filter((page) => !pagesWithStills.has(page.key)).map((page) => (
+            <p class="gb-parts__none t-mono" data-only-page={page.key}>
+              auf der seite {page.label} kommt kein bild dazu. das sieb (n2-03) wartet in band c.
+            </p>
+          ))}
+          <ul class="gb-stills">
+            {STILL_PARTS.map((part) => {
+              const still = STILLS[part.still];
+              return (
+                <li class="gb-still" data-only-page={part.page}>
+                  <p class="t-mono gb-still__id">
+                    <a class="gb-id" href={withBase(proposalPath(part.id))}>
+                      {part.id}
+                    </a>{' '}
+                    {pageName(part.page)}
+                  </p>
+                  <h4 class="gb-still__name">{part.name}</h4>
+                  <p class="gb-still__place">{part.place}</p>
+                  <div
+                    class:list={[
+                      'gb-still__pictures',
+                      `gb-still__pictures--${still.ground}`,
+                      still.phone && 'gb-still__pictures--pair',
+                    ]}
+                  >
+                    <Image
+                      src={still.laptop}
+                      alt={`Entwurf ${part.id}: ${part.name}`}
+                      widths={[480, still.laptop.width]}
+                      sizes="(min-width: 1100px) 560px, 90vw"
+                      loading="lazy"
+                    />
+                    {still.phone && (
+                      <Image
+                        src={still.phone}
+                        alt={`Entwurf ${part.id} am Handy: ${part.name}`}
+                        loading="lazy"
+                      />
+                    )}
+                  </div>
+                  <p class="t-mono gb-still__from">{still.from}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page gb gb--body">
+    <section class="gb__group" id="widersprueche" aria-labelledby="gb-conflicts-title">
+      <h2 class="gb__heading" id="gb-conflicts-title">
+        Wo sich die Seiten widersprechen
+      </h2>
+      <p class="gb__text">
+        Neun Agenten haben nebeneinander gearbeitet. An zwölf Stellen wollen mehrere dasselbe Stück
+        Seite, oder sie schließen sich aus. So ist es in der nächsten Fassung entschieden. Jede
+        Entscheidung kannst du im Fragen-Bogen umdrehen. <span class="draft-tag">entwurf</span>
+      </p>
+      <ol class="gb-conflicts">
+        {CONFLICTS.map((conflict, index) => (
+          <li class="gb-conflict">
+            <p class="t-mono gb-conflict__number">{String(index + 1).padStart(2, '0')}</p>
+            <div class="gb-conflict__head">
+              <h3 class="gb-conflict__title">{conflict.title}</h3>
+              <p class="t-mono gb-ids">
+                {conflict.ids.map((id) => (
+                  <a class="gb-id" href={withBase(proposalPath(id))}>
+                    {id}
+                  </a>
+                ))}
+              </p>
+            </div>
+            <dl class="gb-conflict__pair">
+              <div>
+                <dt class="t-mono">widerspruch</dt>
+                <dd>{conflict.clash}</dd>
+              </div>
+              <div class="gb-conflict__ruling">
+                <dt class="t-mono">in der nächsten fassung</dt>
+                <dd>{conflict.ruling}</dd>
+              </div>
+            </dl>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="gb__group" id="plan" aria-labelledby="gb-plan-title">
+      <h2 class="gb__heading" id="gb-plan-title">
+        Plan in drei Bändern
+      </h2>
+      <p class="gb__text">
+        Streng sortiert: Der Livegang in ein bis zwei Tagen zählt mehr als der Feinschliff. Jede
+        Zeile führt auf ihre Testseite. Die Zeiten sind die der Agenten, die den Vorschlag gebaut
+        haben, für einen Agenten mit Tests. <span class="draft-tag">entwurf</span>
+      </p>
+      <nav class="gb-bands__nav t-mono" aria-label="Bänder des Plans">
+        {BANDS.map((band) => (
+          <a href={`#band-${band.key}`}>
+            band {band.key}: {band.title.toLowerCase()}, {band.items.length} zeilen
+          </a>
+        ))}
+      </nav>
+      {BANDS.map((band) => (
+        <section class="gb-band" id={`band-${band.key}`} aria-labelledby={`band-${band.key}-title`}>
+          <div class="gb-band__head">
+            <p class="gb-band__letter" aria-hidden="true">
+              {band.key}
+            </p>
+            <div>
+              <h3 class="gb-band__title" id={`band-${band.key}-title`}>
+                <span class="visually-hidden">Band {band.key}: </span>
+                {band.title}
+              </h3>
+              <p class="gb-band__lead">{band.lead}</p>
+              <p class="t-mono gb-band__sum">{band.sum}</p>
+            </div>
+          </div>
+          <ol class="gb-items">
+            {band.items.map((item, index) => (
+              <li class="gb-item">
+                <p class="t-mono gb-item__number">
+                  {band.key}
+                  {index + 1}
+                </p>
+                <div class="gb-item__main">
+                  <h4 class="gb-item__name">{item.name}</h4>
+                  <p class="t-mono gb-ids">
+                    {item.ids.map((id) => (
+                      <a class="gb-id" href={withBase(proposalPath(id))}>
+                        {id}
+                      </a>
+                    ))}
+                  </p>
+                  <p class="gb-item__why">{item.why}</p>
+                </div>
+                <dl class="gb-item__facts">
+                  <div>
+                    <dt class="t-mono">aufwand</dt>
+                    <dd>{item.cost}</dd>
+                  </div>
+                  {item.needs && (
+                    <div class="gb-item__needs">
+                      <dt class="t-mono">von dir</dt>
+                      <dd>{item.needs}</dd>
+                    </div>
+                  )}
+                </dl>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+      <section class="gb-band gb-band--out" aria-labelledby="band-out-title">
+        <h3 class="gb__subheading" id="band-out-title">
+          Fällt in dieser Fassung weg
+        </h3>
+        <ul class="gb-out">
+          {LEFT_OUT.map((entry) => (
+            <li>
+              <span class="t-mono gb-ids">
+                {entry.ids.map((id) => (
+                  <a class="gb-id" href={withBase(proposalPath(id))}>
+                    {id}
+                  </a>
+                ))}
+              </span>
+              <span>{entry.reason}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="gb__text gb__text--small">
+          Was du selbst vor dem Livegang liefern musst (Maße, Mailadresse, die Texte mit der Marke
+          „entwurf“, die Entscheidung zum Repo), steht in <code>docs/livegang.md</code>. Das ist
+          nicht Teil dieses Plans. <span class="draft-tag">entwurf</span>
+        </p>
+      </section>
+    </section>
+
+    <section class="gb__group" id="fragen" aria-labelledby="gb-questions-title">
+      <h2 class="gb__heading" id="gb-questions-title">
+        Fragen-Bogen
+      </h2>
+      <p class="gb__text">
+        Alle offenen Fragen der neun Seiten in einer Liste, {QUESTION_COUNT} Stück. Doppelte sind
+        zusammengelegt, drei Fragen zum Ganzen stehen am Anfang. Die blau unterstrichene Antwort ist
+        meine Empfehlung, sie passt zur nächsten Fassung oben. Kreuz an, was du willst, lass offen,
+        was du noch nicht weißt, und drück unten auf „antworten kopieren“. Den Text fügst du beim
+        Orchestrator ein. Die Kreuze liegen nur in diesem Browser, nichts wird verschickt.{' '}
+        <span class="draft-tag">entwurf</span>
+      </p>
+      <form class="gb-sheet" data-gb-sheet data-date={sheetDate}>
+        <div class="gb-sheet__bar">
+          <button type="button" class="gb-button t-mono" data-gb-do="picks">
+            alle empfehlungen ankreuzen
+          </button>
+          <button type="button" class="gb-button t-mono" data-gb-do="clear">
+            bogen leeren
+          </button>
+          <p class="t-mono gb-sheet__count" data-gb-count>
+            0 von {QUESTION_COUNT} beantwortet
+          </p>
+        </div>
+        {QUESTION_GROUPS.map((group) => (
+          <fieldset class="gb-qgroup">
+            <legend class="gb-qgroup__title">
+              <span class="t-mono">{group.code}</span> {group.title}
+            </legend>
+            {group.slug !== 'gesamtbild' && (
+              <p class="t-mono gb-qgroup__link">
+                <a href={withBase(`/aesthetik/nacht/${group.slug}/`)}>zur testseite</a>
+              </p>
+            )}
+            <ol class="gb-questions">
+              {group.questions.map((question) => (
+                <li
+                  class="gb-question"
+                  data-gb-question={question.key}
+                  data-gb-group={`${group.code} ${group.title}`}
+                  data-gb-ref={question.ref}
+                  data-gb-text={question.text}
+                  data-gb-pick={question.pick}
+                >
+                  <p class="gb-question__text" id={`q-${question.key}`}>
+                    <span class="t-mono gb-question__ref">{question.ref}</span> {question.text}
+                  </p>
+                  {question.options.length > 0 && (
+                    <div
+                      class="gb-question__options"
+                      role="radiogroup"
+                      aria-labelledby={`q-${question.key}`}
+                    >
+                      {question.options.map((option) => (
+                        <label
+                          class:list={['gb-chip', option === question.pick && 'gb-chip--pick']}
+                        >
+                          <input
+                            class="visually-hidden"
+                            type="radio"
+                            name={question.key}
+                            value={option}
+                          />
+                          <span class="t-mono">
+                            {option}
+                            {option === question.pick && (
+                              <span class="visually-hidden"> (Empfehlung)</span>
+                            )}
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                  )}
+                  {question.field && (
+                    <label class="gb-field">
+                      <span class="t-mono">{question.field}</span>
+                      <input type={question.fieldType ?? 'text'} data-gb-field />
+                    </label>
+                  )}
+                  {(question.note || question.alsoAnswers) && (
+                    <p class="gb-question__note">
+                      {question.note}
+                      {question.alsoAnswers && (
+                        <span class="t-mono gb-question__also">
+                          {' '}
+                          beantwortet auch: {question.alsoAnswers}
+                        </span>
+                      )}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </fieldset>
+        ))}
+        <div class="gb-sheet__end">
+          <div class="gb-sheet__bar">
+            <button type="button" class="gb-button gb-button--main t-mono" data-gb-do="copy">
+              antworten kopieren
+            </button>
+            <p class="t-mono gb-sheet__status" role="status" data-gb-status></p>
+          </div>
+          <label class="gb-sheet__output">
+            <span class="t-mono">das wird kopiert</span>
+            <textarea rows="10" readonly spellcheck="false" data-gb-output></textarea>
+          </label>
+        </div>
+      </form>
+    </section>
+
+    <section class="gb__group" id="seiten" aria-labelledby="gb-pages-title">
+      <h2 class="gb__heading" id="gb-pages-title">
+        Die neun Seiten der Nacht
+      </h2>
+      <ul class="gb-pages">
+        {NIGHT_PAGES.map((page) => (
+          <li>
+            <a href={withBase(`/aesthetik/nacht/${page.slug}/`)}>
+              <span class="t-mono">{page.code}</span>
+              <span class="gb-pages__title">{page.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { onEachPageLoad } from '../../../lib/pageInit';
+  import { startAnswerSheet } from './answerSheet';
+  import { startStage } from './stage';
+
+  onEachPageLoad('[data-gb-stage]', startStage);
+  onEachPageLoad('[data-gb-sheet]', (sheet) => startAnswerSheet(sheet as HTMLFormElement));
+</script>
+
+<style>
+  .gb--head {
+    padding-top: var(--space-m);
+  }
+
+  .gb--body {
+    padding-bottom: var(--page-end-gap);
+  }
+
+  .gb :is(p, dd, li) {
+    text-wrap: pretty;
+  }
+
+  .gb a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .gb__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--hero-title-size);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .gb__lead,
+  .gb__text {
+    max-width: 62ch;
+    margin-top: var(--space-s);
+  }
+
+  .gb__text--small {
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  .gb__index {
+    margin-top: var(--space-m);
+  }
+
+  .gb__index ol {
+    display: grid;
+    gap: var(--space-2xs) var(--space-l);
+    list-style: none;
+  }
+
+  .gb__index a,
+  .gb-bands__nav a,
+  .gb-qgroup__link a {
+    display: inline-block;
+    padding-block: 12px;
+  }
+
+  .gb__heading {
+    padding-top: var(--space-m);
+    border-top: var(--rule) solid var(--ink);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-2xl);
+    line-height: 0.9;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .gb__subheading {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-m);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .gb__group,
+  .gb-stage {
+    margin-top: var(--space-xl);
+    scroll-margin-top: var(--space-m);
+  }
+
+  /* A proposal id: a small label that leads to its test page. */
+  .gb-ids {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+  }
+
+  .gb a.gb-id {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding-inline: 6px;
+    border: var(--rule-thin) solid var(--ink);
+    background: var(--paper);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .gb a.gb-id:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ---------- Stage ---------- */
+  .gb-stage__controls {
+    display: grid;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+  }
+
+  .gb-choice {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .gb-choice legend {
+    margin-bottom: var(--space-2xs);
+  }
+
+  .gb-choice__row,
+  .gb-question__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+  }
+
+  .gb-chip {
+    display: block;
+    /* Holds its hidden input, so the input never widens the page. */
+    position: relative;
+    cursor: pointer;
+  }
+
+  .gb-chip > span,
+  .gb-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 4px var(--space-xs);
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .gb-button {
+    padding-inline: var(--space-s);
+    cursor: pointer;
+  }
+
+  .gb-chip input:checked + span,
+  .gb-button:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .gb-chip input:focus-visible + span {
+    outline: var(--rule) solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .gb-stage__frames {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-m);
+    margin-top: var(--space-m);
+    padding-inline: var(--page-margin);
+  }
+
+  .gb-frame {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .gb-frame figcaption {
+    margin-bottom: var(--space-2xs);
+  }
+
+  .gb-frame__window {
+    overflow: hidden;
+    border: var(--rule) solid var(--ink);
+    background: var(--concrete);
+  }
+
+  .gb-frame iframe {
+    display: block;
+    border: 0;
+  }
+
+  /* Two laptop pages, 1280 px wide each, scaled down to half the stage. */
+  .gb-stage[data-mode='laptop'] .gb-frame__window {
+    height: var(--gb-window-height, 560px);
+  }
+
+  .gb-stage[data-mode='laptop'] .gb-frame iframe {
+    width: 1280px;
+    height: calc(var(--gb-window-height, 560px) / var(--gb-scale, 0.45));
+    transform: scale(var(--gb-scale, 0.45));
+    transform-origin: 0 0;
+  }
+
+  /* Two phones, 390 px each. */
+  .gb-stage[data-mode='handy'] .gb-frame {
+    flex: 0 1 394px;
+  }
+
+  .gb-stage[data-mode='handy'] .gb-frame iframe {
+    width: 100%;
+    height: min(86vh, 844px);
+  }
+
+  /* One frame at the full width of the screen; today is one of the three versions. */
+  .gb-stage[data-mode='voll'] .gb-stage__frames {
+    display: block;
+    padding-inline: 0;
+  }
+
+  .gb-stage[data-mode='voll'] .gb-frame--today,
+  .gb-stage[data-mode='voll'] .gb-frame figcaption {
+    display: none;
+  }
+
+  .gb-stage[data-mode='voll'] .gb-frame__window {
+    border-inline: 0;
+  }
+
+  .gb-stage[data-mode='voll'] .gb-frame iframe {
+    width: 100%;
+    height: min(86vh, 900px);
+  }
+
+  /* ---------- What a version consists of ---------- */
+  .gb-parts {
+    display: grid;
+    gap: var(--space-l);
+    margin-top: var(--space-l);
+  }
+
+  .gb-parts__list {
+    display: grid;
+    gap: var(--space-xs);
+    margin-top: var(--space-s);
+    list-style: none;
+  }
+
+  .gb-parts__list li {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: var(--space-xs);
+    align-items: start;
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  .gb-parts__list .gb-id {
+    justify-content: center;
+  }
+
+  .gb-parts__none,
+  .gb-parts__elsewhere {
+    max-width: 62ch;
+    margin-top: var(--space-s);
+  }
+
+  .gb-parts__elsewhere {
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  /* The lists follow the stage: its page and its version. */
+  .gb-parts__list li,
+  .gb-stage:not([data-version='heute']) [data-only-version='heute'],
+  .gb-stage:not([data-version='a']) [data-only-version='a'],
+  .gb-stage:not([data-version='next']) [data-only-version='next'],
+  .gb-stage:not([data-page='start']) [data-only-page='start'],
+  .gb-stage:not([data-page='rezept']) [data-only-page='rezept'],
+  .gb-stage:not([data-page='starter']) [data-only-page='starter'],
+  .gb-stage:not([data-page='mehl']) [data-only-page='mehl'] {
+    display: none;
+  }
+
+  .gb-stage[data-page='start'][data-version='next'] .gb-parts__list li[data-pages~='start'],
+  .gb-stage[data-page='rezept'][data-version='next'] .gb-parts__list li[data-pages~='rezept'],
+  .gb-stage[data-page='starter'][data-version='next'] .gb-parts__list li[data-pages~='starter'],
+  .gb-stage[data-page='mehl'][data-version='next'] .gb-parts__list li[data-pages~='mehl'],
+  .gb-stage[data-page='start'][data-version='a']
+    .gb-parts__list
+    li[data-from='a'][data-pages~='start'],
+  .gb-stage[data-page='rezept'][data-version='a']
+    .gb-parts__list
+    li[data-from='a'][data-pages~='rezept'],
+  .gb-stage[data-page='starter'][data-version='a']
+    .gb-parts__list
+    li[data-from='a'][data-pages~='starter'],
+  .gb-stage[data-page='mehl'][data-version='a']
+    .gb-parts__list
+    li[data-from='a'][data-pages~='mehl'] {
+    display: grid;
+  }
+
+  .gb-stills {
+    display: grid;
+    gap: var(--space-l);
+    margin-top: var(--space-s);
+    list-style: none;
+  }
+
+  .gb-still__name {
+    margin-top: var(--space-2xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-l);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .gb-still__place {
+    max-width: 56ch;
+    margin-top: var(--space-xs);
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  .gb-still__pictures {
+    display: flex;
+    gap: var(--space-xs);
+    align-items: flex-start;
+    margin-top: var(--space-s);
+  }
+
+  .gb-still__pictures img {
+    display: block;
+    min-width: 0;
+    height: auto;
+    border: var(--rule) solid var(--ink);
+  }
+
+  /* A laptop and a phone still at the same height: 960 × 602 beside 390 × 840. */
+  .gb-still__pictures--pair img:first-child {
+    flex: 3.43 1 0;
+  }
+
+  .gb-still__pictures--pair img:last-child {
+    flex: 1 1 0;
+  }
+
+  /* The end frame of a stipple film is ink on white: it lies on paper, as on the site. */
+  .gb-still__pictures--paper {
+    max-width: 420px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .gb-still__pictures--paper img {
+    width: 100%;
+    border: 0;
+    mix-blend-mode: multiply;
+  }
+
+  .gb-still__pictures--sheet {
+    max-width: 420px;
+  }
+
+  .gb-still__from {
+    margin-top: var(--space-2xs);
+  }
+
+  /* ---------- Conflicts ---------- */
+  .gb-conflicts {
+    margin-top: var(--space-m);
+    list-style: none;
+  }
+
+  .gb-conflict {
+    display: grid;
+    gap: var(--space-xs) var(--space-m);
+    padding-block: var(--space-s);
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .gb-conflict:last-child {
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  .gb-conflict__title,
+  .gb-item__name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-m);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .gb-conflict__head .gb-ids,
+  .gb-item__main .gb-ids {
+    margin-top: var(--space-xs);
+  }
+
+  .gb-conflict__pair {
+    display: grid;
+    gap: var(--space-xs);
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  .gb-conflict__pair > div {
+    padding: var(--space-xs);
+    border: var(--rule-thin) solid var(--ink);
+  }
+
+  .gb-conflict__pair dd {
+    margin-top: var(--space-2xs);
+  }
+
+  .gb-conflict__ruling {
+    background: var(--paper);
+  }
+
+  /* ---------- Plan ---------- */
+  .gb-bands__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-m);
+    margin-top: var(--space-s);
+  }
+
+  .gb-band {
+    margin-top: var(--space-l);
+    scroll-margin-top: var(--space-m);
+  }
+
+  .gb-band__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-s);
+    align-items: start;
+    padding-top: var(--space-s);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .gb-band__letter {
+    min-width: 0.7em;
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: var(--fs-display-3xl);
+    line-height: 0.8;
+    text-transform: uppercase;
+  }
+
+  .gb-band__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-l);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .gb-band__lead {
+    max-width: 62ch;
+    margin-top: var(--space-xs);
+  }
+
+  .gb-band__sum {
+    max-width: 62ch;
+    margin-top: var(--space-xs);
+  }
+
+  .gb-items {
+    margin-top: var(--space-s);
+    list-style: none;
+  }
+
+  .gb-item {
+    display: grid;
+    gap: var(--space-xs) var(--space-m);
+    padding-block: var(--space-s);
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .gb-item__why {
+    max-width: 58ch;
+    margin-top: var(--space-xs);
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  .gb-item__facts {
+    display: grid;
+    gap: var(--space-xs);
+    align-content: start;
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  .gb-item__facts dd {
+    margin-top: 2px;
+  }
+
+  /* What only Valentin can deliver: marked like a measure. */
+  .gb-item__needs {
+    padding-left: var(--space-xs);
+    border-left: var(--rule) solid var(--accent);
+  }
+
+  .gb-out {
+    display: grid;
+    gap: var(--space-xs);
+    margin-top: var(--space-s);
+    list-style: none;
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  .gb-out li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-xs);
+    align-items: center;
+  }
+
+  .gb-band--out {
+    padding-top: var(--space-s);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  /* ---------- Question sheet ---------- */
+  .gb-sheet {
+    margin-top: var(--space-m);
+  }
+
+  .gb-sheet__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-xs);
+    align-items: center;
+  }
+
+  .gb-sheet__count {
+    margin-left: var(--space-xs);
+  }
+
+  .gb-qgroup {
+    min-width: 0;
+    margin: var(--space-l) 0 0;
+    padding: 0;
+    border: 0;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .gb-qgroup__title {
+    float: left;
+    width: 100%;
+    padding-top: var(--space-s);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-l);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .gb-qgroup__title .t-mono {
+    margin-right: var(--space-2xs);
+    vertical-align: 0.5em;
+    font-weight: 400;
+  }
+
+  .gb-qgroup__link,
+  .gb-questions {
+    clear: both;
+  }
+
+  .gb-questions {
+    margin-top: var(--space-xs);
+    list-style: none;
+  }
+
+  .gb-question {
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-s) 0 var(--space-s) var(--space-xs);
+    border-top: var(--rule-thin) solid var(--ink);
+    border-left: var(--rule) solid transparent;
+  }
+
+  /* An answered question carries an ink edge: the sheet shows what is still open. */
+  .gb-question[data-gb-answered] {
+    border-left-color: var(--ink);
+  }
+
+  .gb-question__text {
+    max-width: 62ch;
+  }
+
+  .gb-question__ref {
+    margin-right: var(--space-2xs);
+    padding: 2px 6px;
+    border: var(--rule-thin) solid var(--ink);
+    white-space: nowrap;
+  }
+
+  /* The recommended answer: a blue line marks it. Ink fills what is chosen. */
+  .gb-chip--pick > span {
+    box-shadow: inset 0 -4px 0 var(--accent);
+  }
+
+  .gb-chip > span {
+    text-align: center;
+  }
+
+  .gb-question__note {
+    max-width: 62ch;
+    font-size: var(--fs-small);
+    line-height: var(--lh-table);
+  }
+
+  .gb-field {
+    display: grid;
+    gap: var(--space-2xs);
+    max-width: 420px;
+  }
+
+  .gb-field input,
+  .gb-sheet__output textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px var(--space-xs);
+    border: var(--rule) solid var(--ink);
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .gb-field input:focus-visible,
+  .gb-sheet__output textarea:focus-visible {
+    outline: var(--rule) solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .gb-sheet__end {
+    display: grid;
+    gap: var(--space-s);
+    margin-top: var(--space-l);
+    padding-top: var(--space-s);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .gb-button--main {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .gb-button--main:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .gb-sheet__output {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .gb-sheet__output textarea {
+    resize: vertical;
+    font-size: 12px;
+    white-space: pre;
+  }
+
+  /* ---------- The nine pages ---------- */
+  .gb-pages {
+    display: grid;
+    margin-top: var(--space-m);
+    list-style: none;
+  }
+
+  .gb-pages a {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: baseline;
+    min-height: 44px;
+    padding-block: var(--space-xs);
+    border-top: var(--rule-thin) solid var(--ink);
+    text-decoration: none;
+  }
+
+  .gb-pages a:hover .gb-pages__title {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .gb-pages__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-m);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  /* Narrow screens: always one frame at the width of the screen. */
+  @media (max-width: 899px) {
+    .gb-choice--mode {
+      display: none;
+    }
+  }
+
+  @media (min-width: 700px) {
+    .gb__index ol {
+      display: block;
+      max-width: 720px;
+      columns: 2;
+      column-gap: var(--space-l);
+    }
+
+    .gb-conflict__pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gb-pages {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-l);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .gb-stage__controls {
+      grid-template-columns: auto auto auto;
+      justify-content: start;
+      column-gap: var(--space-l);
+    }
+
+    .gb-parts {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .gb-conflict {
+      grid-template-columns: 40px minmax(0, 3fr) minmax(0, 9fr);
+    }
+
+    .gb-item {
+      grid-template-columns: 40px minmax(0, 8fr) minmax(0, 4fr);
+    }
+
+    .gb-pages {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .gb__heading {
+      font-size: 44px;
+    }
+
+    .gb-band__letter {
+      font-size: var(--fs-display-2xl);
+    }
+
+    /* Ids are targets on a phone. */
+    .gb a.gb-id {
+      min-height: 44px;
+      padding-inline: 10px;
+    }
+
+    .gb-parts__list li {
+      grid-template-columns: 84px minmax(0, 1fr);
+    }
+  }
+</style>
