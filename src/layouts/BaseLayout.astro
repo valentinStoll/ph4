@@ -13,6 +13,7 @@ import displayFont from '@fontsource/big-shoulders-display/files/big-shoulders-d
 import bodyFont from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff2?url';
 import monoFont from '@fontsource/martian-mono/files/martian-mono-latin-400-normal.woff2?url';
 import { ClientRouter } from 'astro:transitions';
+import FlourGround from '../components/FlourGround.astro';
 import Footer from '../components/Footer.astro';
 import MorphNav from '../components/MorphNav.astro';
 import AesthetikPanel from '../aesthetik/AesthetikPanel.astro';
@@ -21,6 +22,7 @@ import AreaBBody from '../aesthetik/b/AreaBBody.astro';
 import AreaBHead from '../aesthetik/b/AreaBHead.astro';
 import { DEFAULT_OG_IMAGE, SITE_NAME, THEME_COLOR } from '../config';
 import { AESTHETIK_ENABLED } from '../lib/aesthetik';
+import { hasFlourGround } from '../lib/flourGround';
 import { absoluteUrl, withBase } from '../lib/url';
 import { getSiteSheets, isHomePath, sheetAt } from '../lib/sheets';
 import { sourceTitleBlock } from '../lib/sourceTitleBlock';
@@ -134,6 +136,8 @@ const sourceBlock = sourceTitleBlock(sheetLabel, sheet?.stand);
     <meta name="twitter:image" content={ogImageUrl} />
   </head>
   <body>
+    {/* F-Staub b: flour dust on the concrete of the flour, starter and recipe pages. */}
+    {hasFlourGround(Astro.url.pathname) && <FlourGround />}
     <a class="skip-link" href="#inhalt">
       Zum Inhalt
     </a>

@@ -1,0 +1,102 @@
+/*
+ * Flour dust in the ground (second authenticity round, F-Staub b; Valentin,
+ * 2026-12-22: "F-Staub b (ein Teil treibt langsam) nehmen."). Markup:
+ * FlourGround.astro; tiles: src/lib/flourGround.ts, drawn at build time.
+ *
+ * - `.flour-ground` is as long as the page and sits between the concrete and
+ *   the content (z-index -1 in the body's own stacking context, after the
+ *   concrete's second layer). The settled dust is its background.
+ * - `.flour-ground__air` is fixed to the window. In it two layers of loose
+ *   specks sway: each on two axes with different periods (the outer element
+ *   moves across, the inner one up and down), so a speck draws a slow open
+ *   curve, never stops and never jumps. About 3 to 8 px a second at most: the eye
+ *   sees it move within a second or two, and it stays calm.
+ * - Only `translate` is animated, on two layers the size of the window: the
+ *   compositor moves them, nothing is painted again. The browser stops the
+ *   animation while the page is hidden.
+ * - Its own clock, like the light on the concrete: --dur-flour and --ease-sway
+ *   (tokens.css); the four periods are multiples of it that never meet.
+ * - Reduced motion: all of it lies still.
+ */
+.flour-ground {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+  background: url('/assets/textures/flour-ground-still.svg') 0 0 / 1300px 1000px;
+}
+
+.flour-ground__air {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.flour-ground__sway,
+.flour-ground__rise {
+  position: absolute;
+  /* Room for the sway, so no edge of a layer ever comes into the window. */
+  inset: -110px;
+  /* A sine-like ease, back and forth: slow at the turn, never a jolt. */
+  animation: flour-ground-drift var(--ease-sway) infinite alternate;
+}
+
+.flour-ground__rise {
+  inset: 0;
+  will-change: translate;
+}
+
+.flour-ground__sway--a {
+  --flour-dx: 220px;
+  animation-duration: calc(var(--dur-flour) * 1.49);
+  animation-delay: calc(var(--dur-flour) * -0.58);
+}
+
+.flour-ground__rise--a {
+  /* Custom properties inherit: the inner layer must not sway across again. */
+  --flour-dx: 0px;
+  --flour-dy: 150px;
+  animation-duration: var(--dur-flour);
+  animation-delay: calc(var(--dur-flour) * -0.21);
+  background: url('/assets/textures/flour-ground-air-a.svg') 0 0 / 900px 700px;
+}
+
+.flour-ground__sway--b {
+  --flour-dx: -180px;
+  animation-duration: calc(var(--dur-flour) * 1.3);
+  animation-delay: calc(var(--dur-flour) * -0.33);
+}
+
+.flour-ground__rise--b {
+  --flour-dx: 0px;
+  --flour-dy: -200px;
+  animation-duration: calc(var(--dur-flour) * 1.84);
+  animation-delay: calc(var(--dur-flour) * -0.72);
+  background: url('/assets/textures/flour-ground-air-b.svg') 0 0 / 1100px 800px;
+}
+
+@keyframes flour-ground-drift {
+  from {
+    translate: calc(var(--flour-dx, 0px) * -0.5) calc(var(--flour-dy, 0px) * -0.5);
+  }
+  to {
+    translate: calc(var(--flour-dx, 0px) * 0.5) calc(var(--flour-dy, 0px) * 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flour-ground__sway,
+  .flour-ground__rise {
+    animation: none;
+  }
+}
+
+/* Print and forced colours: a clean wall. */
+@media print, (forced-colors: active) {
+  .flour-ground {
+    display: none;
+  }
+}
