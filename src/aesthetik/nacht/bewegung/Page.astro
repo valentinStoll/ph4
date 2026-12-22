@@ -1,0 +1,750 @@
+---
+/**
+ * Test page /aesthetik/nacht/bewegung/ (night round, N5; Valentin,
+ * 2026-12-22: "Entwirf wenige, dafür richtig gute Bewegungen für die Seite,
+ * jeweils mit Varianten zum Vergleichen."). Write-up:
+ * docs/aesthetik/nacht/bewegung.md.
+ *
+ * Four movements, each in three variants side by side. Variant a is the site
+ * as it is (real components and, where one exists, the real script); b and c
+ * are drawn by the scripts of this folder on the real components or on
+ * faithful copies. Recipe texts, amounts and times are the wheat bread's,
+ * unchanged. All other texts are working texts, marked "entwurf".
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getDefaultVariant, getVisibleRecipes } from '../../../lib/recipes';
+import { withBase } from '../../../lib/url';
+import PartsDrawer from './PartsDrawer.astro';
+import PlanSwitch from './PlanSwitch.astro';
+import StepsDone from './StepsDone.astro';
+import Variant from './Variant.astro';
+import WeighList from './WeighList.astro';
+
+const recipe = (await getVisibleRecipes()).find(({ data }) => data.code === 'BR-01');
+if (!recipe) throw new Error('The motion test page needs the recipe BR-01.');
+const { data } = recipe;
+const variant = getDefaultVariant(data);
+const basket = data.loaf.basket ?? '';
+const nightPlan = data.plans.find((plan) => plan.id === data.recommendedPlan) ?? data.plans[0];
+/** Night plan first: it is the one the recipe page opens with. */
+const plans = [nightPlan, ...data.plans.filter((plan) => plan !== nightPlan)];
+const firstSteps = nightPlan.steps.slice(0, 6);
+const pageSteps = nightPlan.steps.slice(2, 6);
+
+const MOVEMENTS = [
+  { id: 'N5-01', name: 'Nachwiegen', where: 'Stückliste, andere Menge' },
+  { id: 'N5-02', name: 'Der Zeitplan rechnet um', where: 'Beispiel-Zeitplan, Planwechsel' },
+  { id: 'N5-03', name: 'Schritt erledigt', where: 'Arbeitsplan, neu' },
+  { id: 'N5-04', name: 'Das Blatt am Finger', where: 'Stückliste am Handy' },
+];
+const anchor = (id: string) => id.toLowerCase();
+---
+
+<BaseLayout
+  title="Bewegung"
+  description="Testseite der Nachtrunde: vier Bewegungen mit Fassungen zum Vergleichen."
+  noindex
+>
+  <div class="page n5" data-n5-page>
+    <header class="n5__head">
+      <p class="t-mono n5__kicker">
+        <a href={withBase('/aesthetik/nacht/')}>nachtrunde</a>, testseite, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="n5__title">Bewegung</h1>
+      <p class="n5__lead">
+        Vier Bewegungen, jede in drei Fassungen. Fassung a ist immer die Seite von heute. Jede
+        Bewegung läuft einmal, sobald sie im Bild ist. Der Knopf daneben zeigt sie nochmal, und
+        alles lässt sich selbst bedienen.
+        <span class="draft-tag">entwurf</span>
+      </p>
+      <button type="button" class="n5__still t-mono" aria-pressed="false" data-n5-still-switch>
+        ohne bewegung zeigen
+      </button>
+    </header>
+
+    <section class="n5__diagnosis" aria-labelledby="n5-diagnose">
+      <h2 class="n5__h2" id="n5-diagnose">
+        Warum die erste Runde schlecht war
+      </h2>
+      <ol class="n5__reasons">
+        <li>
+          <strong>Sie hat verpackt, nicht gezeigt.</strong> Fast jeder Vorschlag war eine neue Art,
+          etwas erscheinen zu lassen: Überschrift, Seite, Foto, Schublade. Der Inhalt war davor und
+          danach derselbe.
+        </li>
+        <li>
+          <strong>Sie hat getauscht, was schon entschieden war.</strong> Sweep gegen Schnitt, weiche
+          gegen harte Kurve. Ein Tausch ist kein Gewinn.
+        </li>
+        <li>
+          <strong>Sie kam aus einem Vokabular, nicht aus der Sache.</strong> Schneiden, einrasten,
+          stempeln. Eine Überschrift wird aber nicht geschnitten.
+        </li>
+        <li>
+          <strong>Die Fassungen unterschieden sich in Zehntelsekunden.</strong> Das sieht man nicht,
+          also kann man nicht wählen.
+        </li>
+        <li>
+          <strong>Sie lief von allein.</strong> Bewegung, die niemand ausgelöst hat und die nichts
+          Neues zeigt, ist ein Auftritt.
+        </li>
+        <li>
+          <strong>Der Laib ist gut, weil er einen echten Vorgang zeigt,</strong> in der Reihenfolge
+          deiner Fotos: aufgehen, Riss in die Breite, Ohr hoch, bräunen. Das Bild selbst bewegt
+          sich, nicht sein Rahmen. Einmal, langsam, dann steht es.
+        </li>
+      </ol>
+      <p class="n5__rule">
+        Die Regel für diese Seite: Eine Bewegung zeigt, was sich geändert hat (eine Menge, eine
+        Zeit, ein Stand), oder sie folgt der Hand. Alles andere steht.
+        <span class="draft-tag">entwurf</span>
+      </p>
+    </section>
+
+    <nav class="n5__index" aria-label="Die vier Bewegungen">
+      <ol>
+        {MOVEMENTS.map((movement) => (
+          <li>
+            <a href={`#${anchor(movement.id)}`}>
+              <span class="t-mono">{movement.id}</span>
+              <span class="n5__index-name">{movement.name}</span>
+              <span class="t-mono">{movement.where.toLowerCase()}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <section class="n5__movement" id="n5-01" aria-labelledby="n5-01-title">
+      <header class="n5__movement-head">
+        <p class="t-mono n5__id">N5-01 · stückliste, andere menge</p>
+        <h2 class="n5__h2" id="n5-01-title">
+          Nachwiegen
+        </h2>
+        <dl class="n5__why">
+          <dt>bedeutet</dt>
+          <dd>Du änderst die Menge, also wird neu gewogen.</dd>
+          <dt>hilft</dt>
+          <dd>Man sieht, welche Zahlen sich geändert haben und dass sie zusammengehören.</dd>
+          <dt>kein schmuck</dt>
+          <dd>Sie läuft nur als Antwort auf deinen Klick, und die Zahl ist nie verdeckt.</dd>
+        </dl>
+      </header>
+      <div class="n5__variants n5__variants--three">
+        <Variant
+          id="N5-01a"
+          name="Zählwerk (heute)"
+          replay="1× ↔ 2×"
+          numbers={[
+            '0,2 s je zeichen · linear',
+            'weg: eine zeilenhöhe, etwa 21 px',
+            'je stelle 0,05 s später, von rechts',
+            'alle zeilen zugleich',
+          ]}
+          still="die mengen stehen in einem schritt"
+        >
+          <WeighList mode="roll" variant={variant} basket={basket} />
+          <Fragment slot="text">
+            <p>Nur die Zeichen, die sich ändern, rollen eine Zeile nach oben.</p>
+          </Fragment>
+        </Variant>
+        <Variant
+          id="N5-01b"
+          name="Waage"
+          replay="1× ↔ 2×"
+          numbers={[
+            '6 anzeigen je menge in 0,4 s',
+            'abstände 60 · 70 · 80 · 90 · 100 ms',
+            'zeilen von oben, je 0,06 s später',
+            '5 zeilen: 0,64 s · kein weg, die ziffern stehen',
+          ]}
+          still="die mengen stehen in einem schritt"
+          pick
+        >
+          <WeighList mode="scale" variant={variant} basket={basket} />
+          <Fragment slot="text">
+            <p>
+              Jede Menge läuft über echte Zwischenwerte zum neuen Wert, erst schnell, dann
+              langsamer, wie eine Waage, die sich beruhigt. Eine Zutat nach der anderen, wie beim
+              Abwiegen.
+            </p>
+          </Fragment>
+        </Variant>
+        <Variant
+          id="N5-01c"
+          name="Linie ist Gewicht"
+          replay="1× ↔ 2×"
+          numbers={[
+            'zahl: ein schritt',
+            'linie: 0,35 s · linear',
+            'längste linie: halbes blatt bei 1×, ganzes bei 2×',
+          ]}
+          still="die linien stehen sofort in der neuen länge"
+        >
+          <WeighList mode="rule" variant={variant} basket={basket} />
+          <Fragment slot="text">
+            <p>
+              Die Linie unter jeder Zeile ist so lang, wie die Zutat schwer ist. Beim Umrechnen
+              wachsen alle Linien im selben Verhältnis: Man sieht, dass der Teig derselbe bleibt.
+            </p>
+            <p>Das ist auch ein neues, festes Element in der Stückliste.</p>
+          </Fragment>
+        </Variant>
+      </div>
+      <p class="n5__cost">
+        <span class="t-mono">einbau</span> b: klein, ein Skript von etwa 60 Zeilen ersetzt das
+        Zählwerk. c: mittel, weil die Linie auch im Blatt am Handy und beim Mehlwechsel stimmen
+        muss.
+      </p>
+    </section>
+
+    <section class="n5__movement" id="n5-02" aria-labelledby="n5-02-title">
+      <header class="n5__movement-head">
+        <p class="t-mono n5__id">N5-02 · beispiel-zeitplan, planwechsel</p>
+        <h2 class="n5__h2" id="n5-02-title">
+          Der Zeitplan rechnet um
+        </h2>
+        <dl class="n5__why">
+          <dt>bedeutet</dt>
+          <dd>
+            Der andere Plan ist derselbe Teig mit anderer Zeit. Jede Strecke wandert an ihren neuen
+            Platz.
+          </dd>
+          <dt>hilft</dt>
+          <dd>
+            Man sieht den Unterschied: Der Vorabend und die Nacht im Kühlschrank fallen weg, bis zum
+            Formen bleibt alles gleich.
+          </dd>
+          <dt>kein schmuck</dt>
+          <dd>
+            Heute zeichnet sich der Plan bei jedem Wechsel neu. Das dauert bis zu 4,4 s und zeigt
+            den Unterschied nicht.
+          </dd>
+        </dl>
+      </header>
+      <div class="n5__variants n5__variants--stack">
+        <Variant
+          id="N5-02a"
+          wide
+          name="Neu gezeichnet (heute)"
+          replay="plan wechseln"
+          numbers={[
+            'stift: 1,4 s · linear · ganze länge',
+            'dann texte: 2 bis 3 s, notizen buchstabe für buchstabe',
+            'zusammen 3,4 bis 4,4 s',
+          ]}
+          still="der neue plan steht sofort"
+        >
+          <PlanSwitch mode="pen" plans={plans} />
+          <Fragment slot="text">
+            <p>
+              Der neue Plan entsteht aus dem Nichts. Der alte ist weg, bevor man vergleichen kann.
+            </p>
+          </Fragment>
+        </Variant>
+        <Variant
+          id="N5-02b"
+          wide
+          name="Direkt"
+          replay="plan wechseln"
+          numbers={[
+            '0,7 s · cubic-bezier(.65, 0, .35, 1)',
+            'jede strecke vom alten an den neuen platz',
+            'texte danach in einem schritt',
+          ]}
+          still="der neue plan steht sofort"
+        >
+          <PlanSwitch mode="direct" plans={plans} />
+          <Fragment slot="text">
+            <p>
+              Alles wandert in einem Zug. Schnell, aber man sieht nur, dass sich alles verschiebt,
+              nicht warum.
+            </p>
+          </Fragment>
+        </Variant>
+        <Variant
+          id="N5-02c"
+          wide
+          name="Erst die Nacht, dann der Tag"
+          replay="plan wechseln"
+          numbers={[
+            '1. stunden: 0,7 s · 2. halt: 0,1 s · 3. maßstab: 0,5 s',
+            'zusammen 1,3 s · cubic-bezier(.65, 0, .35, 1)',
+            'weizenbrot: 38,4 h werden 13,9 h, die leiste auf 36 %',
+            'texte danach in einem schritt',
+          ]}
+          still="der neue plan steht sofort"
+          pick
+        >
+          <PlanSwitch mode="night" plans={plans} />
+          <Fragment slot="text">
+            <p>
+              Zwei Schritte. Zuerst im alten Maßstab: Vorabend und Kühlschrank schließen sich, Ofen
+              und Auskühlen rücken nach, alles bis zum Formen steht still. Dann wird der Tag auf die
+              volle Breite gezogen. Zurück läuft es umgekehrt.
+            </p>
+          </Fragment>
+        </Variant>
+      </div>
+      <p class="n5__cost">
+        <span class="t-mono">einbau</span> mittel. Das Zeichnen mit dem Stift bleibt für das erste
+        Erscheinen, nur der Wechsel wird neu. Voraussetzung: Die Strecken beider Pläne heißen
+        gleich. Das muss bei jedem Rezept geprüft werden.
+      </p>
+    </section>
+
+    <section class="n5__movement" id="n5-03" aria-labelledby="n5-03-title">
+      <header class="n5__movement-head">
+        <p class="t-mono n5__id">N5-03 · arbeitsplan, neu</p>
+        <h2 class="n5__h2" id="n5-03-title">
+          Schritt erledigt
+        </h2>
+        <dl class="n5__why">
+          <dt>bedeutet</dt>
+          <dd>Dieser Schritt ist getan. Antippen: die Nummer links.</dd>
+          <dt>hilft</dt>
+          <dd>
+            Zwischen zwei Schritten liegen Stunden. Wer zum Handy zurückkommt, sieht sofort, wo er
+            ist.
+          </dd>
+          <dt>kein schmuck</dt>
+          <dd>Die Bewegung ist der Bleistift. So hakt man auf Papier ab.</dd>
+        </dl>
+      </header>
+      <div class="n5__variants n5__variants--three">
+        <Variant
+          id="N5-03a"
+          name="Haken"
+          numbers={[
+            '0,25 s · linear · ein gezogener strich',
+            'strich etwa 40 px, erst ab, dann auf',
+            'sonst ändert sich nichts',
+          ]}
+          still="der haken steht in einem schritt"
+        >
+          <StepsDone mode="tick" steps={firstSteps} />
+          <Fragment slot="text">
+            <p>Ein Bleistifthaken über der Nummer. Nochmal antippen nimmt ihn weg.</p>
+          </Fragment>
+        </Variant>
+        <Variant
+          id="N5-03b"
+          name="Zusammengelegt"
+          numbers={[
+            'haken 0,25 s, dann schließt der schritt',
+            '0,35 s · linear · auf eine zeile',
+            'weg: höhe des schritts minus eine zeile',
+          ]}
+          still="der schritt steht sofort als eine zeile"
+        >
+          <StepsDone mode="fold" steps={firstSteps} />
+          <Fragment slot="text">
+            <p>
+              Erledigte Schritte werden eine Zeile. Was groß auf dem Bildschirm bleibt, ist das, was
+              noch zu tun ist.
+            </p>
+          </Fragment>
+        </Variant>
+        <Variant
+          id="N5-03c"
+          name="Lesezeichen"
+          numbers={[
+            'balken 4 px, blau: blau markiert',
+            '1,2 px je ms · linear · 0,2 bis 0,5 s',
+            'haken, sobald der balken vorbei ist',
+          ]}
+          still="balken und haken stehen in einem schritt"
+          pick
+        >
+          <StepsDone mode="mark" steps={firstSteps} />
+          <Fragment slot="text">
+            <p>
+              Ein Balken steht neben dem Schritt, bei dem du bist. Tipp auf einen Schritt: Der
+              Balken fährt hin, und alles, woran er vorbeikommt, bekommt seinen Haken. Tipp auf den
+              aktuellen Schritt: einen weiter.
+            </p>
+          </Fragment>
+        </Variant>
+      </div>
+      <p class="n5__cost">
+        <span class="t-mono">einbau</span> mittel bis groß: eine neue Funktion im Arbeitsplan, am
+        Laptop und am Handy, mit Tests. Sinnvoll nur, wenn sich die Seite den Stand merkt (im
+        Browser, ohne Konto).
+      </p>
+    </section>
+
+    <section class="n5__movement" id="n5-04" aria-labelledby="n5-04-title">
+      <header class="n5__movement-head">
+        <p class="t-mono n5__id">N5-04 · stückliste am handy</p>
+        <h2 class="n5__h2" id="n5-04-title">
+          Das Blatt am Finger
+        </h2>
+        <dl class="n5__why">
+          <dt>bedeutet</dt>
+          <dd>
+            Die Stückliste ist ein Blatt unter dem Plan. Man zieht es an der schwarzen Leiste hoch.
+          </dd>
+          <dt>hilft</dt>
+          <dd>Kurz nachsehen, wie viel Wasser: ein Stück hochziehen, lesen, loslassen.</dd>
+          <dt>kein schmuck</dt>
+          <dd>Die Bewegung macht der Finger. Die Seite folgt nur.</dd>
+        </dl>
+      </header>
+      <div class="n5__variants n5__variants--three">
+        <Variant
+          id="N5-04a"
+          name="Tippen (heute)"
+          replay="auf ↔ zu"
+          numbers={[
+            'auf: 0,35 s · linear',
+            'zu: 0,2 s · cubic-bezier(.65, 0, .35, 1)',
+            'weg: die höhe der liste, etwa 300 px',
+          ]}
+          still="das blatt steht in einem schritt"
+        >
+          <PartsDrawer mode="tap" variant={variant} basket={basket} steps={pageSteps} />
+          <Fragment slot="text">
+            <p>Ein Tipp auf die Leiste öffnet, ein zweiter schließt. Ziehen geht nicht.</p>
+          </Fragment>
+        </Variant>
+        <Variant
+          id="N5-04b"
+          name="Ziehen"
+          replay="auf ↔ zu"
+          numbers={[
+            'am finger: 1 zu 1, ohne verzögerung',
+            'loslassen: in fingerrichtung ab 0,4 px je ms, sonst zur näheren seite',
+            'rest: mind. 1,2 px je ms · linear · 0,08 bis 0,25 s',
+          ]}
+          still="am finger wie sonst, nach dem loslassen ein schritt"
+          pick
+        >
+          <PartsDrawer mode="drag" variant={variant} basket={basket} steps={pageSteps} />
+          <Fragment slot="text">
+            <p>
+              Tippen geht wie heute. Zusätzlich lässt sich die Leiste ziehen, und das Blatt bleibt
+              am Finger. Die Liste kommt mit, die erste Zeile zuerst.
+            </p>
+          </Fragment>
+        </Variant>
+        <Variant
+          id="N5-04c"
+          name="Deckel"
+          replay="auf ↔ zu"
+          numbers={[
+            'wie b, aber die liste steht still',
+            'die leiste fährt hoch und gibt die zeilen frei',
+            'die letzte zeile zuerst',
+          ]}
+          still="am finger wie sonst, nach dem loslassen ein schritt"
+        >
+          <PartsDrawer mode="lid" variant={variant} basket={basket} steps={pageSteps} />
+          <Fragment slot="text">
+            <p>
+              Die Liste liegt schon an ihrem Platz, die Leiste hebt sich wie ein Deckel. Die Zeilen
+              bewegen sich nicht, also kann man sie beim Ziehen lesen.
+            </p>
+          </Fragment>
+        </Variant>
+      </div>
+      <p class="n5__cost">
+        <span class="t-mono">einbau</span> mittel. Leiste und Blatt sind heute zwei Teile (das Blatt
+        ist ein Dialog). Zum Ziehen müssen sie eins werden, mit Tests am echten Handy.
+      </p>
+    </section>
+
+    <section class="n5__movement" aria-labelledby="n5-nicht">
+      <h2 class="n5__h2" id="n5-nicht">
+        Was ich nicht vorschlage
+      </h2>
+      <ul class="n5__list">
+        <li>
+          <strong>Das erste Erscheinen einer Seite.</strong> Dort laufen schon der Sweep der
+          Überschrift, das Foto am Schnitt, der Stempel, der Anhänger und der Laib. Mehr wäre wieder
+          Auftritt.
+        </li>
+        <li>
+          <strong>Den Seitenwechsel.</strong> „Die Zeile geht auf“ ist gut und bleibt. Drei
+          Ersatzfassungen hast du in der ersten Runde abgelehnt.
+        </li>
+        <li>
+          <strong>Hover, Fokus, FAQ, Filter.</strong> Schalten in einem Schritt. Das stimmt so.
+        </li>
+        <li>
+          <strong>Den Starter.</strong> Die vier Schritte stehen seit heute nebeneinander, da öffnet
+          sich nichts mehr.
+        </li>
+      </ul>
+    </section>
+
+    <section class="n5__movement" aria-labelledby="n5-auswahl">
+      <h2 class="n5__h2" id="n5-auswahl">
+        Meine Auswahl
+      </h2>
+      <ol class="n5__list n5__list--numbered">
+        <li>
+          <a href="#n5-02c">N5-02c</a> Erst die Nacht, dann der Tag. Die einzige Bewegung hier, die
+          etwas erklärt, das sonst nirgends steht.
+        </li>
+        <li>
+          <a href="#n5-03c">N5-03c</a> Lesezeichen. Macht aus der Seite ein Werkzeug für die Küche.
+        </li>
+        <li>
+          <a href="#n5-01b">N5-01b</a> Waage. Klein, schnell eingebaut, und es fühlt sich nach
+          Abwiegen an.
+        </li>
+      </ol>
+      <p class="n5__after">
+        Danach: <a href="#n5-04b">N5-04b</a> Ziehen.
+      </p>
+    </section>
+
+    <section class="n5__movement" aria-labelledby="n5-fragen">
+      <h2 class="n5__h2" id="n5-fragen">
+        Fragen an Valentin
+      </h2>
+      <ol class="n5__list n5__list--numbered">
+        <li>Nachwiegen: a, b oder c?</li>
+        <li>
+          Die Linie als Gewicht (N5-01c) als festes Element der Stückliste, auch ohne Bewegung: ja
+          oder nein?
+        </li>
+        <li>Zeitplan beim Planwechsel: a, b oder c?</li>
+        <li>Schritte abhaken überhaupt einbauen: ja oder nein? Wenn ja: a, b oder c?</li>
+        <li>
+          Soll sich die Seite den Stand im Browser merken, bis das Brot fertig ist: ja oder nein?
+        </li>
+        <li>Blatt am Handy: a, b oder c?</li>
+      </ol>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .n5 {
+    padding-block: var(--space-m) var(--page-end-gap);
+  }
+
+  .n5 a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .n5__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--hero-title-size);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .n5__lead {
+    max-width: 62ch;
+    margin-top: var(--space-s);
+  }
+
+  .n5__still {
+    min-height: 44px;
+    margin-top: var(--space-s);
+    padding: 0 var(--space-s);
+    border: var(--rule) solid var(--ink);
+    cursor: pointer;
+  }
+
+  .n5__still[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .n5__h2 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-xl);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .n5__diagnosis,
+  .n5__movement {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-m);
+    border-top: var(--rule) solid var(--ink);
+    scroll-margin-top: var(--space-l);
+  }
+
+  .n5__diagnosis {
+    margin-top: var(--space-l);
+  }
+
+  .n5__reasons {
+    display: grid;
+    gap: var(--space-xs) var(--space-l);
+    max-width: 1100px;
+    margin-top: var(--space-m);
+    padding-left: 1.4em;
+  }
+
+  .n5__reasons li::marker {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+  }
+
+  .n5__rule {
+    max-width: 48ch;
+    margin-top: var(--space-m);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-m);
+    line-height: 1.02;
+    text-transform: uppercase;
+  }
+
+  .n5__rule .draft-tag {
+    vertical-align: middle;
+  }
+
+  .n5__index {
+    margin-top: var(--space-l);
+  }
+
+  .n5__index ol {
+    list-style: none;
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .n5__index a {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 0 var(--space-xs);
+    align-items: baseline;
+    min-height: 44px;
+    padding: var(--space-2xs) 0;
+    border-top: var(--rule) solid var(--ink);
+    text-decoration: none;
+  }
+
+  .n5__index a > :last-child {
+    grid-column: 2;
+  }
+
+  .n5__index a:hover .n5__index-name {
+    color: var(--accent);
+  }
+
+  .n5__index-name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-l);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .n5__id {
+    text-transform: none;
+  }
+
+  .n5__movement-head .n5__h2 {
+    margin-top: var(--space-2xs);
+  }
+
+  .n5__why {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: var(--space-2xs) var(--space-xs);
+    max-width: 780px;
+    margin-top: var(--space-s);
+  }
+
+  .n5__why dt {
+    padding-top: 0.35em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    line-height: 1.6;
+  }
+
+  .n5__variants {
+    display: grid;
+    gap: var(--space-l) var(--space-m);
+    margin-top: var(--space-l);
+  }
+
+  .n5__variants--stack {
+    gap: var(--space-xl);
+  }
+
+  .n5__cost {
+    max-width: 78ch;
+    margin-top: var(--space-l);
+    padding-top: var(--space-xs);
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .n5__cost .t-mono {
+    margin-right: 0.8em;
+  }
+
+  .n5__list {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 78ch;
+    margin-top: var(--space-m);
+    padding-left: 1.2em;
+    list-style: square;
+  }
+
+  .n5__list--numbered {
+    padding-left: 1.6em;
+    list-style: decimal;
+  }
+
+  .n5__list--numbered li::marker {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+  }
+
+  .n5__after {
+    margin-top: var(--space-s);
+  }
+
+  @media (min-width: 900px) {
+    .n5__reasons {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .n5__variants--three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+    }
+
+    .n5__index a {
+      grid-template-columns: 64px minmax(0, 1fr) auto;
+    }
+
+    .n5__index a > :last-child {
+      grid-column: 3;
+    }
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../../../lib/pageInit';
+  import { setStill } from './demo';
+
+  // The switch of the page: everything stands as under reduced motion.
+  onEachPageLoad('[data-n5-still-switch]', (button) => {
+    const onClick = () => {
+      const still = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(still));
+      setStill(still);
+    };
+    button.addEventListener('click', onClick);
+    return () => {
+      button.removeEventListener('click', onClick);
+      setStill(false);
+    };
+  });
+</script>

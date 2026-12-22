@@ -1,0 +1,162 @@
+---
+/**
+ * N5-03 "Schritt erledigt": a few steps of the Arbeitsplan as on a phone (a
+ * copy of the phone layout of WorkPlan.astro: phase line, AG number, text,
+ * duration; the texts are the recipe's, unchanged) and one of three ways to
+ * mark a step as done (stepsDone.ts): `tick` draws a pencil tick, `fold`
+ * also folds the step to one line, `mark` moves one place mark through the
+ * plan.
+ */
+import type { RecipeStep } from '../../../lib/recipes';
+
+interface Props {
+  mode: 'tick' | 'fold' | 'mark';
+  steps: RecipeStep[];
+}
+
+const { mode, steps } = Astro.props;
+const number = (index: number) => String((index + 1) * 10).padStart(3, '0');
+---
+
+<ol class="n5-steps" data-n5-steps={mode}>
+  {steps.map((step, index) => (
+    <li class="n5-step" data-n5-step>
+      {step.phase !== steps[index - 1]?.phase && <p class="n5-step__phase">{step.phase}</p>}
+      <button
+        type="button"
+        class="n5-step__number"
+        aria-pressed="false"
+        aria-label={`Schritt ${number(index)} erledigt`}
+      >
+        <span>{number(index)}</span>
+        <svg class="n5-step__tick" viewBox="0 0 30 34" width="30" height="34" aria-hidden="true">
+          <path d="M2.5 22 C5 23.6 7.6 26.8 9.4 30.6 C12.6 20.4 18.6 10.4 27.6 3" pathLength="1" />
+        </svg>
+      </button>
+      <div class="n5-step__body">
+        <p class="n5-step__text">{step.text}</p>
+        <p class="n5-step__duration">{step.duration}</p>
+      </div>
+    </li>
+  ))}
+  {mode === 'mark' && <li class="n5-steps__mark" aria-hidden="true" data-n5-mark />}
+</ol>
+
+<style>
+  .n5-steps {
+    position: relative;
+    list-style: none;
+  }
+
+  .n5-steps[data-n5-steps='mark'] {
+    padding-left: 12px;
+  }
+
+  /* Phone layout of the Arbeitsplan (WorkPlan.astro, copied). */
+  .n5-step {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    border-top: var(--rule-thin) solid var(--rule-soft);
+  }
+
+  .n5-step:has(.n5-step__phase) {
+    margin-top: 22px;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .n5-step:first-child {
+    margin-top: 0;
+  }
+
+  .n5-step__phase {
+    grid-column: 1 / -1;
+    padding: 8px 0 4px;
+    border-bottom: var(--rule-thin) solid var(--rule-soft);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 28px;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  /* The AG number is the button: 44px wide, as tall as the first lines. */
+  .n5-step__number {
+    position: relative;
+    align-self: start;
+    min-height: 50px;
+    padding: 16px 0 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  /* The tick: pencil, drawn by hand. It sets down under the number and
+   * pulls up to its right, so the number stays readable. */
+  .n5-step__tick {
+    position: absolute;
+    top: 8px;
+    left: 9px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--pencil);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    pointer-events: none;
+  }
+
+  .n5-step[data-done] .n5-step__tick {
+    stroke-dashoffset: 0;
+  }
+
+  .n5-step__body {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .n5-step__text {
+    padding-top: 12px;
+    font-size: var(--fs-body);
+    font-weight: 500;
+    line-height: var(--lh-body);
+  }
+
+  .n5-step__duration {
+    padding: 6px 0 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  /* Folded (mode "fold"): one line of the text, the duration beside nothing. */
+  .n5-step[data-folded] .n5-step__text {
+    padding-bottom: 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .n5-step[data-folded] .n5-step__duration {
+    display: none;
+  }
+
+  /* The place mark (mode "mark"): one accent bar beside the step at hand. */
+  .n5-steps__mark {
+    position: absolute;
+    left: 0;
+    width: 4px;
+    background: var(--accent);
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../../../lib/pageInit';
+  import { initStepsDone } from './stepsDone';
+
+  onEachPageLoad('[data-n5-steps]', initStepsDone);
+</script>

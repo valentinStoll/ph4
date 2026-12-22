@@ -1,0 +1,145 @@
+---
+/**
+ * Frame of one variant on the motion test page (night round, N5): letter and
+ * name, a replay button, the live demo (slot), the numbers of the movement
+ * and its still alternative under reduced motion.
+ */
+interface Props {
+  /** Id of the variant, e.g. "N5-01b". */
+  id: string;
+  name: string;
+  /** Label of the replay button. */
+  replay?: string;
+  /** Timing, easing and distance, one short mono line each. */
+  numbers: string[];
+  /** What stands instead under reduced motion. */
+  still: string;
+  /** This is the pick of the movement. */
+  pick?: boolean;
+  /** A variant over the full width: numbers and text stand side by side below it. */
+  wide?: boolean;
+}
+
+const { id, name, replay = 'nochmal', numbers, still, pick = false, wide = false } = Astro.props;
+const letter = id.slice(-1);
+---
+
+<article
+  class:list={['n5-variant', wide && 'n5-variant--wide']}
+  id={id.toLowerCase()}
+  data-n5-variant={letter}
+>
+  <header class="n5-variant__head">
+    <p class="n5-variant__id t-mono">
+      {id}
+      {pick && <span class="tag n5-variant__pick">favorit</span>}
+    </p>
+    <h3 class="n5-variant__name">{name}</h3>
+    <button type="button" class="n5-variant__replay t-mono" data-n5-replay>
+      {replay}
+    </button>
+  </header>
+  <div class="n5-variant__demo">
+    <slot />
+  </div>
+  <div class="n5-variant__foot">
+    <ul class="n5-variant__numbers t-mono">
+      {numbers.map((line) => (
+        <li>{line}</li>
+      ))}
+      <li>ohne bewegung: {still}</li>
+    </ul>
+    <div class="n5-variant__text">
+      <slot name="text" />
+    </div>
+  </div>
+</article>
+
+<style>
+  .n5-variant {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .n5-variant__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px var(--space-xs);
+    align-items: end;
+    padding-bottom: var(--space-xs);
+  }
+
+  .n5-variant__id {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    text-transform: none;
+  }
+
+  .n5-variant__name {
+    grid-column: 1;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-sub);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .n5-variant__replay {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    min-height: 44px;
+    padding: 0 var(--space-xs);
+    border: var(--rule) solid var(--ink);
+    cursor: pointer;
+  }
+
+  .n5-variant__replay:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .n5-variant {
+    scroll-margin-top: var(--space-l);
+  }
+
+  .n5-variant__foot {
+    margin-top: var(--space-xs);
+    padding-top: var(--space-2xs);
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .n5-variant__numbers {
+    list-style: none;
+    line-height: 1.7;
+  }
+
+  @media (min-width: 900px) {
+    .n5-variant--wide .n5-variant__foot {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-m);
+    }
+
+    .n5-variant--wide .n5-variant__text {
+      margin-top: 0;
+    }
+  }
+
+  .n5-variant__text {
+    max-width: 52ch;
+    margin-top: var(--space-xs);
+  }
+
+  .n5-variant__text :global(p + p) {
+    margin-top: var(--space-2xs);
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../../../lib/pageInit';
+  import { initReplayButton } from './demo';
+
+  onEachPageLoad('[data-n5-replay]', initReplayButton);
+</script>

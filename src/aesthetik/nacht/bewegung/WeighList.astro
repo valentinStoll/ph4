@@ -1,0 +1,53 @@
+---
+/**
+ * N5-01 "Nachwiegen": the real Stückliste (PartsList, unchanged) with the
+ * amount buttons open, and one of three ways to show a new amount
+ * (weighList.ts): `roll` is the counter of the site, `scale` runs through
+ * readings like a kitchen scale, `rule` turns the rule under every row into
+ * the measure of its weight.
+ */
+import PartsList from '../../../components/PartsList.astro';
+import type { RecipeVariant } from '../../../lib/recipes';
+
+interface Props {
+  mode: 'roll' | 'scale' | 'rule';
+  variant: RecipeVariant;
+  basket: string;
+}
+
+const { mode, variant, basket } = Astro.props;
+---
+
+<div class="n5-weigh" data-n5-weigh={mode}>
+  <PartsList
+    variants={[variant]}
+    activeVariant={variant.id}
+    basket={basket}
+    idPrefix={`n5-weigh-${mode}`}
+  />
+</div>
+
+<style>
+  .n5-weigh {
+    position: relative;
+  }
+
+  /* The rule under a row as the measure of its weight (mode "rule"): a 3px
+   * ink line from the left edge of the sheet, laid on the row rule. */
+  .n5-weigh :global(.n5-weigh__measure) {
+    position: absolute;
+    left: 2px;
+    height: 3px;
+    margin-top: -2px;
+    background: var(--ink);
+    pointer-events: none;
+    transform-origin: 0 50%;
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../../../lib/pageInit';
+  import { initWeighList } from './weighList';
+
+  onEachPageLoad('[data-n5-weigh]', initWeighList);
+</script>

@@ -1,0 +1,110 @@
+---
+/**
+ * N5-02 "Der Zeitplan rechnet um": the real Beispiel-Zeitplan of both plans
+ * (ScheduleBar, unchanged) with a copy of the plan toggle, and one of three
+ * ways to get from one plan to the other (planSwitch.ts): `pen` is the site
+ * (the plan draws itself again), `direct` moves every stretch to its new
+ * place in one go, `night` first lets the night fall away at the same scale
+ * and then pulls the day to the full width.
+ */
+import ScheduleBar from '../../../components/ScheduleBar.astro';
+import type { RecipePlan } from '../../../lib/recipes';
+import { SCHEDULE_DAY_INDEX, clockToHours, scheduleSpan } from '../../../lib/schedule';
+
+interface Props {
+  mode: 'pen' | 'direct' | 'night';
+  plans: RecipePlan[];
+}
+
+const { mode, plans } = Astro.props;
+/** Where each plan lies on the clock: its first hour since midnight of the evening before, and its length. */
+const axes = Object.fromEntries(
+  plans.map((plan) => {
+    const { start, end } = scheduleSpan(plan.schedule);
+    const first =
+      SCHEDULE_DAY_INDEX[plan.schedule.start.day] * 24 +
+      clockToHours(plan.schedule.start.clock) +
+      start;
+    return [
+      plan.id,
+      {
+        first,
+        hours: end - start,
+        segments: plan.schedule.segments.map((segment) => ({
+          from: first + segment.from - start,
+          to: first + segment.to - start,
+          name: `${segment.label} ${segment.duration}`,
+          kind: segment.kind,
+        })),
+        ticks: plan.schedule.ticks.map((tick) => first + tick - start),
+      },
+    ];
+  }),
+);
+---
+
+<div class="n5-plan" data-n5-plan={mode} data-n5-axes={JSON.stringify(axes)}>
+  <div class="n5-plan__toggle" role="group" aria-label="Plan">
+    {plans.map((plan, index) => (
+      <button
+        type="button"
+        class="n5-plan__button"
+        data-n5-plan-option={plan.id}
+        aria-pressed={index === 0 ? 'true' : 'false'}
+      >
+        {plan.label}
+      </button>
+    ))}
+  </div>
+  <div class="n5-plan__bars">
+    {plans.map((plan, index) => (
+      <ScheduleBar plan={plan} hidden={index !== 0} />
+    ))}
+  </div>
+</div>
+
+<style>
+  /* Copy of the plan toggle (PlanToggle.astro): square segments, 2px frame. */
+  .n5-plan__toggle {
+    display: inline-flex;
+    border: var(--rule) solid var(--ink);
+  }
+
+  .n5-plan__button {
+    height: 44px;
+    padding: 0 14px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-s);
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .n5-plan__button + .n5-plan__button {
+    border-left: var(--rule) solid var(--ink);
+  }
+
+  .n5-plan__button[aria-pressed='true'] {
+    background-color: var(--accent);
+    color: var(--paper);
+  }
+
+  .n5-plan__bars {
+    margin-top: var(--space-s);
+  }
+
+  /* A stretch that only the plan before had, while it closes. */
+  .n5-plan :global(.n5-plan__ghost) {
+    z-index: 1;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../../../lib/pageInit';
+  import { initPlanSwitch } from './planSwitch';
+
+  onEachPageLoad('[data-n5-plan]', initPlanSwitch);
+</script>
