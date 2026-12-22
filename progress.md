@@ -1971,3 +1971,11 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - For I4: regression laptop+mobile home/starter/br-01 first screen/br-01 work plan, starter feeding list laptop; pdf br-01 (E1 sheet A); manifest. Pre-existing red: design M-13 drawing labels < 10 px on br-01 (E1), durchsicht:144 loaf note tablet (E2). scripts/export-texts.mjs reads only LegalSection in the imprint (5 of 10 lines after N8-08), does not know footer fields, zeros, soll/ist → TEXTE.md not regenerated (I4). Open: /test/transitions/ ships and writes localStorage after a click (zeros still true) → decide whether /test/ ships.
 - Copies e5, e5base.
 - Started wave 3: F Handy-Durchgang (Fable).
+
+### F Handy-Durchgang done (Fable)
+- 96dae55 home on phones: "Erst der Starter" one line at 44 px (was 64 px, two touching lines; F's reading of "Umbruch bei Starter"), starter jar 28 px closer, centred at 767; stage rows min(28px,7vw); "Sauerteig-Toast" one word; equipment: overflow at 360 fixed, 3/3/2, drawing centred, side by side from 600 px; flour shelf five in a row from 540 px. ba53679 starter jar, stage rows, Merkhilfe cell padding 6 px (360 overflow). b9bb210 recipe title min(64px,15.8vw) ("Vollkornbrot" whole at 390), no 48 px dimension gap where no line ever shows (BR-04, Focaccia, Ciabatta), schedule legend ratios. fce1f4f SPEC after the night build-in, §13 Phones.
+- Only inside MOBILE_QUERY; desktop 1280/1512 pixel-identical on 13 pages. Shots .shots/einbau-nacht/f/{before,after}.
+- Left alone with reasons: dimension sheet left (tag), step boxes left (SPEC §12), variant text spacing (round 12), bake-mode hint, feeding steps single column at 360, about 64 px.
+- Open for Valentin: is the one-line 44 px "Erst der Starter" what he meant; recipe titles 61.6 px at 390; Safari ≥ 16 for container queries; no real iPhone.
+- For I4: mobile baselines (home, starter first screen, starter feeding list, br-01 first screen, br-01 work plan, pdf br-01), manifest; reds: bugs-k:100/220/242 (unrecorded), design M-13, round5:123, durchsicht:144.
+- Copies f, f-distbase, ftools, fsheets, fclips, f-*.log. Started I4.
