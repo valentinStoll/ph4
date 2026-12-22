@@ -228,7 +228,12 @@ test.describe('69. Über pH4 on its own sheet (variant B)', () => {
     await expectSheet(page, '.home-about .home-sheet');
     const sheet = page.locator('.home-about .home-sheet');
     await expect(sheet.locator('h2')).toHaveText('Über pH4');
-    await expect(sheet.locator('.home-about__text p')).toHaveCount(6);
+    // N8-07: the last two sentences of the sixth paragraph stand in Valentin's
+    // hand as a line of their own.
+    await expect(sheet.locator('.home-about__text p')).toHaveCount(7);
+    await expect(sheet.locator('.home-about__hand')).toHaveText(
+      "Es ist wirklich nicht so deep. Probier's einfach aus.",
+    );
     await expect(sheet.locator('.home-about__photo img')).toBeVisible();
     await expect(sheet.locator('.home-about__photo figcaption')).toHaveCount(0);
   });

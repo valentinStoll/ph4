@@ -775,7 +775,9 @@ test.describe('M-10 FAQ tag above the question (phone)', () => {
 test.describe('M-11 sheet heads', () => {
   // Since 2026-12-21 the flour parts are the chapters of the flour page; their
   // heads keep the size and leading the folds had.
-  test('"Über pH4" has the size and leading of the flour chapter heads', async ({ page }) => {
+  test('"Über pH4" has its own large head (N8-07), the flour chapter heads keep theirs', async ({
+    page,
+  }) => {
     const read = (selector: string) =>
       page
         .locator(selector)
@@ -800,14 +802,18 @@ test.describe('M-11 sheet heads', () => {
     await page.goto(`${HOME}mehl/`);
     const flour = await read('.flour-chapter__title');
     const isMobile = page.viewportSize()!.width < 768;
+    // N8-07 (Valentin, 2026-12-22: "übernehmen"): "Über pH4" has its own large
+    // head with the photo beside it (64px on phones, up to 150px), under it a
+    // rule and the two columns; the flour chapter heads stay as they were.
     if (isMobile) {
-      expect(about.size).toBe('34px');
+      expect(about.size).toBe('64px');
       expect(flour.size).toBe('34px');
       return;
     }
-    expect(about.size).toBe('72px');
-    expect(about).toEqual(flour);
-    expect(aboutGap).toBe(28);
+    expect(parseFloat(about.size)).toBeGreaterThanOrEqual(72);
+    expect(parseFloat(about.size)).toBeLessThanOrEqual(150);
+    expect(flour.size).toBe('72px');
+    expect(aboutGap).toBeGreaterThanOrEqual(28);
   });
 });
 

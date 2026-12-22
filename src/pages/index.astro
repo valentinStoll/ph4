@@ -28,6 +28,13 @@ import { homeFrontCss } from '../lib/homeFront';
 const recipes = await getVisibleRecipes();
 const starter = (await getStarter()).data;
 const starterHref = withBase('/starter/');
+// N8-07: the last two sentences of "Über pH4" in Valentin's hand, word for word.
+const ABOUT_BY_HAND = "Es ist wirklich nicht so deep. Probier's einfach aus.";
+const aboutLast = ABOUT.story.at(-1) ?? '';
+if (!aboutLast.endsWith(ABOUT_BY_HAND)) {
+  throw new Error('home: the last sentences of ABOUT changed; check the handwritten line');
+}
+const aboutStory = [...ABOUT.story.slice(0, -1), aboutLast.slice(0, -ABOUT_BY_HAND.length).trim()];
 // Round 6, block 32: one word of the starter lead in italics.
 const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
   HOME_INTRO.starterLeadEmphasis,
@@ -115,30 +122,37 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
 
     <HomeLessons topics={getLessonTopics(await getGeneralFaq())} />
 
-    <!-- Round 11, block 67: Valentin's text, verbatim, with his photo beside
-         the whole section (desktop right, phone between heading and text).
-         Round 12, block 69: on its own sheet (variant B). -->
+    <!-- Round 11, block 67: Valentin's text, verbatim, with his photo. Round
+         12, block 69: on its own sheet (variant B). N8-07 (Valentin,
+         2026-12-22: "übernehmen"): the same words in the same order; the
+         heading large with the photo beside it, the text in two columns,
+         the last two sentences in his hand. -->
     <section class="home-about" aria-labelledby="ueber" data-home-section="about">
       <HomeSheet class="home-about__sheet">
-        <div class="home-section-head home-about__head">
-          <Reveal as="h2" id="ueber" class="home-recipes__heading">
+        <div class="home-about__head">
+          <Reveal as="h2" id="ueber" class="home-about__heading">
             Über pH4
           </Reveal>
+          <DetailPhoto
+            src={findPhoto(ABOUT.photo)}
+            alt={ABOUT.photoAlt}
+            sizes="(max-width: 767px) 150px, (pointer: coarse) and (max-height: 500px) 150px, 230px"
+            class="home-about__photo"
+          />
         </div>
-        <DetailPhoto
-          src={findPhoto(ABOUT.photo)}
-          alt={ABOUT.photoAlt}
-          sizes="(max-width: 767px) calc(100vw - 72px), (pointer: coarse) and (max-height: 500px) calc(100vw - 72px), 400px"
-          class="home-about__photo"
-        />
         <div class="home-about__text">
-          {ABOUT.intro.map((paragraph) => (
-            <p>{paragraph}</p>
-          ))}
-          <h3 class="home-about__subheading">{ABOUT.subheading}</h3>
-          {ABOUT.story.map((paragraph) => (
-            <p>{paragraph}</p>
-          ))}
+          <div class="home-about__column">
+            {ABOUT.intro.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+          <div class="home-about__column">
+            <h3 class="home-about__subheading">{ABOUT.subheading}</h3>
+            {aboutStory.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+            <p class="home-about__hand">{ABOUT_BY_HAND}</p>
+          </div>
         </div>
       </HomeSheet>
     </section>
@@ -345,51 +359,67 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     margin-top: 28px;
   }
 
-  /* "Über pH4" (round 11, block 67): text in the body measure, Valentin's
-   * photo beside the whole section (heading and text) on the right, in the
-   * grid of the recipe page (8/12 + 4/12, gap 56px). Round 12, block 69: all
-   * of it on its own sheet (HomeSheet). */
+  /* "Über pH4" (round 11, block 67; on its own sheet, round 12, block 69).
+   * N8-07 (Valentin, 2026-12-22: "übernehmen"): the heading large with
+   * Valentin's photo beside it (its own ratio), a rule, then the two parts of
+   * the text side by side; the last two sentences in his hand. */
   .home-about {
     padding-bottom: var(--page-end-gap);
   }
 
-  .home-about :global(.home-about__sheet) {
-    display: grid;
-    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-    grid-template-areas:
-      'head photo'
-      'text photo';
-    grid-template-rows: auto 1fr;
-    column-gap: 56px;
-    align-items: start;
+  .home-about__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-m);
+    padding-bottom: 26px;
+    border-bottom: var(--rule) solid var(--ink);
   }
 
-  .home-about__head {
-    grid-area: head;
+  .home :global(.home-about__heading) {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(72px, 11vw, 150px);
+    line-height: 0.8;
+    text-transform: uppercase;
   }
 
   .home-about :global(.home-about__photo) {
-    grid-area: photo;
+    flex: none;
+    width: 230px;
   }
 
   .home-about__text {
-    grid-area: text;
-    max-width: 68ch;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 56px;
+    margin-top: 28px;
   }
 
-  .home-about__text p + p {
+  .home-about__column p + p {
     margin-top: 0.7em;
   }
 
   /* Small subheading: the style of the in-text subheadings on the starter
    * page and in the FAQ answers (Display 24px, uppercase). */
   .home-about__subheading {
-    margin: 1.3em 0 6px;
+    margin: 0 0 6px;
     font-family: var(--font-display);
     font-weight: 900;
     font-size: var(--fs-display-sub);
     line-height: 1.1;
     text-transform: uppercase;
+  }
+
+  /* Valentin's hand, a size larger than the margin notes: the end of the text. */
+  .home-about__column .home-about__hand {
+    margin-top: 0.9em;
+    color: var(--pencil);
+    font-family: var(--font-hand);
+    font-size: calc(24px * var(--hand-scale));
+    line-height: var(--lh-hand);
+    rotate: -2deg;
+    transform-origin: 0 50%;
   }
 
   /* Section heads. */
@@ -411,18 +441,6 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     font-size: var(--fs-display-l);
     line-height: 1;
     text-transform: uppercase;
-  }
-
-  /* Design round M-11: "Über pH4" is the same sheet as the old "Mehle" (block
-   * 76), so its head has the same size, leading and gap to the content as
-   * the chapter heads of the flour page (72px / 0.9 / 28px). Phones keep 34px (rules below). */
-  .home-about__head {
-    margin-bottom: var(--space-m);
-  }
-
-  .home-about__head :global(.home-recipes__heading) {
-    font-size: var(--fs-display-2xl);
-    line-height: 0.9;
   }
 
   .home-recipes__count {
@@ -483,19 +501,28 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
       font-size: 10px;
     }
 
-    /* "Über pH4": heading, then Valentin's photo above the text. The gap
-     * above it belongs to the FAQ (HomeLessons), as on desktop. */
-    .home-about :global(.home-about__sheet) {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas:
-        'head'
-        'photo'
-        'text';
-      grid-template-rows: auto;
+    /* "Über pH4": heading and photo side by side, the two parts of the text
+     * one under the other. */
+    .home :global(.home-about__heading) {
+      font-size: 64px;
+    }
+
+    .home-about__head {
+      padding-bottom: 16px;
     }
 
     .home-about :global(.home-about__photo) {
-      margin-bottom: 20px;
+      width: 120px;
+    }
+
+    .home-about__text {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 26px;
+      margin-top: 18px;
+    }
+
+    .home-about__column .home-about__hand {
+      font-size: calc(20px * var(--hand-scale));
     }
   }
 </style>
