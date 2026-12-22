@@ -89,6 +89,12 @@ for (const version of builtVersions(2310)) {
         // no longer draws itself again; its stretches travel to their new places.
         await page.locator('.plan-toggle__button[aria-pressed="false"]').first().click();
         await expect(page.locator('[data-schedule-drawing]')).toHaveCount(0);
+        // The click scrolls up to the toggle; a travel that starts after the
+        // plan has left the view waits until it is seen again (it plays in
+        // view, like every film), so bring the plan back before waiting.
+        await page.evaluate(() =>
+          document.querySelector('.recipe-schedule')!.scrollIntoView({ block: 'start' }),
+        );
         await expect(page.locator('[data-schedule-travelling]')).toHaveCount(0, { timeout: 3000 });
       },
     );

@@ -15,6 +15,10 @@ async function openRoute(page: Page, route: string) {
 }
 
 test('every route is valid for all WCAG 2.2 AA and best-practice axe rules', async ({ page }) => {
+  // One full axe run per route, all 12 routes in one test (the recipe pages
+  // are large): ~28 s alone, more in the full suite, past the 30 s default.
+  // Triple the time instead of dropping routes.
+  test.slow();
   for (const route of ROUTES) {
     await openRoute(page, route);
     const { violations } = await new AxeBuilder({ page }).withTags(AA_TAGS).analyze();

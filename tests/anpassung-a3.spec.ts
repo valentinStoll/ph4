@@ -82,9 +82,7 @@ test('head: the whole jar stays in the first screen', async ({ page }, testInfo)
   }
 });
 
-test('photo of the jar: optically centred inside its frame, square, the file whole', async ({
-  page,
-}) => {
+test('photo of the jar: square and whole, not zoomed or cropped', async ({ page }) => {
   await openStarter(page);
   const photo = page.locator('.starter-aside__photo');
   await photo.scrollIntoViewIfNeeded();
@@ -98,15 +96,15 @@ test('photo of the jar: optically centred inside its frame, square, the file who
       left: shown.left - frame.left,
       bottom: shown.bottom - frame.bottom,
       zoom: shown.width / frame.width,
-      clips: getComputedStyle(picture).overflow,
       natural: [img.naturalWidth, img.naturalHeight],
     };
   });
   expect(measured.frame[0]).toBeCloseTo(measured.frame[1], 0);
   expect(measured.natural[0]).toBe(measured.natural[1]);
-  // Held at its lower left corner, 1.2 % larger: the cut is steel only.
+  // The 1.2 % zoom that centred the jar was reverted (bae5874): it cropped
+  // 17px, and Valentin's photos are shown whole, never cropped (round 10).
+  // Real centring needs his own crop of the file.
   expect(measured.left).toBeCloseTo(0, 0);
   expect(measured.bottom).toBeCloseTo(0, 0);
-  expect(measured.zoom).toBeCloseTo(1400 / 1383, 3);
-  expect(measured.clips).toBe('hidden');
+  expect(measured.zoom).toBeCloseTo(1, 3);
 });

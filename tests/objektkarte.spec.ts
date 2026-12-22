@@ -930,16 +930,15 @@ test.describe('where the tag hangs, measured on the real pages', () => {
     if (isReduced(project)) expect(measured.motion).toBe('still');
     else expect(['release', 'rest']).toContain(measured.motion);
     if (!isMobile(project)) {
-      // Apart from the title (Valentin, 2026-12-21: "Der Text (Untertitel)
-      // kommt wieder unter die Überschrift, dafür hängt der Anhänger weiter
-      // rechts."): the card's upper left corner on the line where the rhythm
-      // rows under the head begin, the nail 20px right of it, at the height
-      // of the title.
+      // Valentin, 2026-12-22 ("Den Tag lieber näher an die Überschrift"):
+      // the nail right after the title's ink, no longer on the line where the
+      // rhythm rows begin; at the height of the title.
       expect(STARTER_TAG_SPOT.at).toBe('line');
       const line = measured.titleLines.at(-1)!;
-      const rows = (await page.locator('.starter-jar__stages').boundingBox())!;
-      expect(measured.nail.x - rows.x, 'starter: nail on the line of the rows').toBeGreaterThan(14);
-      expect(measured.nail.x - rows.x, 'starter: nail on the line of the rows').toBeLessThan(26);
+      expect(measured.nail.x - line.right, 'starter: nail right after the title').toBeGreaterThan(
+        20,
+      );
+      expect(measured.nail.x - line.right, 'starter: nail right after the title').toBeLessThan(110);
       expect(measured.nail.y, 'starter: nail at the height of the title').toBeLessThan(line.bottom);
       expect(measured.nail.y, 'starter: nail at the height of the title').toBeGreaterThan(
         line.bottom - 0.9 * measured.titleSize,

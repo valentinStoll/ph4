@@ -83,9 +83,14 @@ test('home, laptop and desktop: the wordmark a touch smaller, the loaf larger, a
     [1280, 800, 631, 536],
   ]) {
     await page.setViewportSize({ width, height });
-    const fontSize = await page
-      .locator('.home-wordmark')
-      .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+    const wordmarkSize = () =>
+      page
+        .locator('.home-wordmark')
+        .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+    // The composition follows the new window a frame or two later (seen in the
+    // full suite: the size of the window before was read once).
+    await expect.poll(wordmarkSize).toBeLessThan(wordmarkBefore * 0.97);
+    const fontSize = await wordmarkSize();
     const loaf = (await page
       .locator('[data-home-section="intro"] [data-oven-spring-loaf]')
       .boundingBox())!;
