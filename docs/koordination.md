@@ -22,7 +22,9 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | Agent | Task | Files |
 |---|---|---|
 | GD Durchsicht (Fable) | review all pages, fix directly | whole real site except TF's spots until TF commits and src/aesthetik/; docs/durchsicht.md |
-| TF Technik-Fixes (Opus) | OG jpeg, .npmrc, visible TODO, concrete fallback | src/pages/og/*, scripts/build-icons.mjs, .npmrc, .gitignore, recipe head dimension line, base.css concrete, docs/livegang.md note |
+| N1 Texturen (Fable) | night round: web textures on the real pages | src/aesthetik/nacht/texturen/, tests/nacht-texturen.spec.ts, docs/aesthetik/nacht/texturen.md |
+| N2 Grafiken (Fable) | night round: 3–4 animated stipple drawings | src/aesthetik/nacht/grafiken/, tests/nacht-grafiken.spec.ts, docs/aesthetik/nacht/grafiken.md |
+| N5 Bewegung (Fable) | night round: few good movements, variants | src/aesthetik/nacht/bewegung/, tests/nacht-bewegung.spec.ts, docs/aesthetik/nacht/bewegung.md |
 
 ## Anfragen
 
@@ -30,6 +32,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 ## Fertig
 
+- TF Technik-Fixes (Opus): 41af362, bd4475c, 2f884c8, 10d4a97. Orchestrator: night-round infra e36b1bc.
 | Agent | Task | Commits |
 |---|---|---|
 | MS Mehl-Seite | flour page /mehl/, home block, nav | 8027ed7, a5e4c68, 52198e9, c024d44 |
