@@ -2163,3 +2163,9 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 > Dort liegt nur c4c0847. Du darfst die Geschichte umschreiben, sobald kein Agent mehr läuft. Mach vorher die Sicherung aus deiner Anleitung.
 
 - Plan: run A6's runbook ($TMPDIR/a6-runbook.md) after the text round, when no agent runs; bundle backup first; re-run the pattern scan on the then-current HEAD (new commits since A6).
+
+### I5 done
+- 0386f50 export-texts (TOOL_WALL.optional out, scoring film label from rezepte/[slug].astro) → TEXTE.md 1622 texts (`npm run texte` reads dist/: only in a copy with a fresh build), d59d0d4 SPEC (A1, A2, A3, A4, EC incl. continuous-drift exception, no /test/, domain + mail), f496221 comments, ca207dc tests (objektkarte starter tag, anpassung-a3 photo whole, anpassung-a1 timing, aesthetik-2310 schedule back in view, accessibility test.slow), 88b1a42 fix: flour-dust tiles produced 3 build warnings / would break under /ph4/ → URLs with base path as CSS variables (B3 took it over). The gate grep was case-sensitive and missed "[WARN]" → use `grep -iE` (briefs updated). 86badc4 baselines (home laptop A1; starter laptop A3+EC; br-01 work plan laptop+mobile A1+EC; regression runs reduced motion with animations paused), 2045663 manifest.
+- Gates: build 150 PDFs 0 warnings, /ph4/ and domain builds 0 warnings, build:aesthetik, check 0/0/0, prettier, test:content, texte, check-links 0. Full suite 5772 passed, 1 failed (nacht-handy:152 desktop-reduced timeout under load, 6/6 alone), 1594 skipped.
+- After B1/B3: TEXTE.md, starter + dust baselines, manifest, full suite. Open: unused public/assets/dither-*.png. Copies i5, i5b, i5-*.log, i5b-*.log.
+- Started T2 (other page texts).
