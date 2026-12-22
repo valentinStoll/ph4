@@ -1939,3 +1939,10 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - For I4: baselines pdf-br-01, starter, home (mask + E2); manifest (StarterJar, public/assets/films/, all pdf pages, mehl, starter, index). public/pdf/concrete-print.jpg now unused. scripts/texte-durchsicht.mjs still refers to old PDF tip rows.
 - Question for Valentin: BR-05 sheet title is just the variant name, e.g. "Dinkelvollkorn" — ok?
 - Copy e3.
+
+### E1 Rezeptseite Bilder done
+- beb6d72 shared stipple-film runtime (src/lib/stippleFilm.ts, StippleFilm.astro; lazy dot loading; files in public/assets/films/), 3c06d8f N4-02 dimension sheet in the 4:3 photo frame with "foto folgt" on every loaf with sizes and no loaf photo (BR-02 Hell mit Weizen, also BR-01 Pain de Campagne = BR-01's default variant, BR-03 Bauernbrot, BR-04; Focaccia/Ciabatta keep the frame), 93569a4 N2-02 crumb film in the crumb frame where no crumb photo (not on phones, as today), cbc3eac N2-04 scoring film 200 px under the bake step text on loaves, 6a4ec5e K-4 blueprint paper on step drawings and the carousel (sheet-kraft, ambientCG Paper006 CC0; also on /starter/ feeding steps), 1d9a662 N9-10 winter underline Dec–Feb, 6b7ad41 N9-11 water line + tests/einbau-e1.spec.ts.
+- LEFT OUT: N4-03 poster head (would realign the whole head incl. nav on black, tag place, tablet layout; 1–1,5 days; conflicts with the dimension sheet).
+- For I4: regression BR-01 first screen + work plan, starter first screen; manifest (films, textures).
+- Copy e1.
+- E5 got: sheet-kraft licence line, N7-03b (owns MorphNav). Started E4 Rezeptseite Bedienung (Opus).
