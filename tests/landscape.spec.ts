@@ -18,6 +18,13 @@ async function openPage(page: import('@playwright/test').Page, path: string) {
   await page.goto(path);
   await page.evaluate(() => document.fonts.ready);
   await page.locator('[data-recipe][data-active-factor]').waitFor({ state: 'attached' });
+  // Valentin (2026-12-22): a phone on its side opens the bake mode over the
+  // recipe page (tests/bake-mode-landscape.spec.ts). These tests are about
+  // the page itself, so they leave it with "zur seite" first.
+  const bakeMode = page.locator('[data-bake-mode]');
+  await expect(bakeMode).toHaveJSProperty('open', true);
+  await bakeMode.locator('[data-bake-leave]').tap();
+  await expect(bakeMode).toHaveJSProperty('open', false);
 }
 
 test('landscape: parts bar is visible and the step text column is wide enough', async ({
@@ -186,8 +193,9 @@ test('landscape: starter jar and 404 loaf are capped by height', async ({ page }
   expect(jar).toBeLessThanOrEqual(JAR_MAX_VH * viewportHeight(page));
   await page.goto(`${basePath()}404.html`);
   await page.evaluate(() => document.fonts.ready);
+  // N4-09 (Valentin, 2026-12-22): the squashed loaf is part of the 404 drawing.
   const loaf = await page
-    .locator('.not-found__loaf')
+    .locator('.not-found__drawing')
     .evaluate((el) => el.getBoundingClientRect().height);
   expect(loaf).toBeLessThanOrEqual(PHOTO_MAX_VH * viewportHeight(page));
 });

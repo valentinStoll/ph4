@@ -22,6 +22,15 @@ async function prepare(page: Page, path: string, size: { width: number; height: 
   await page.goto(path);
   await page.evaluate(() => document.fonts.ready);
   await page.locator('.morph-nav[data-morph-nav-ready]').first().waitFor({ state: 'attached' });
+  // Valentin (2026-12-22): a phone on its side opens the bake mode over a
+  // recipe page (tests/bake-mode-landscape.spec.ts). These tests are about the
+  // page itself, so they leave it with "zur seite" first.
+  const bakeMode = page.locator('[data-bake-mode]');
+  if (size.width > size.height && (await bakeMode.count()) > 0) {
+    await expect(bakeMode).toHaveJSProperty('open', true);
+    await bakeMode.locator('[data-bake-leave]').tap();
+    await expect(bakeMode).toHaveJSProperty('open', false);
+  }
 }
 
 async function openNav(page: Page) {

@@ -1,0 +1,406 @@
+---
+/**
+ * Bake mode (night round N7-01 / N7-05, lying down only). Valentin,
+ * 2026-12-22, verbatim: "Backmodus (N7-01/N7-05): coole Idee, aber hochkant
+ * mit Knopf sprengt es jetzt den Scope. Stattdessen: Der Backmodus wird nur
+ * aktiviert, wenn man das Handy quer stellt. Probier das aus und
+ * implementier es. Dazu ein kleiner unauffälliger Hinweis auf der
+ * Rezeptseite. Das ist dann eher ein Hidden Feature fürs Handy, aber ein
+ * sehr cooles."
+ *
+ * A phone turned on its side leans against the flour bag: one step fills the
+ * screen. Left the number of the step (96px, seen from across the kitchen)
+ * and its phase, beside it the words (27px, 21px next to a drawing), right
+ * the drawings of the step. Below: "←" and "weiter", the progress as a thin
+ * line, the wake switch and "zur seite". No clock (N7-02 left out, Valentin).
+ *
+ * This is only the shell (a modal dialog in the recipe root); the steps are
+ * made from the page's work plan when it opens (src/lib/bakeMode.ts), so the
+ * plan, flour and amount chosen on the page are in them. The quiet hint on
+ * the page is in WorkPlan.astro.
+ */
+import DraftTag from './DraftTag.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<dialog class="bake-mode" aria-label={`Backmodus: ${title}`} data-bake-mode>
+  <div
+    class="bake-mode__track"
+    role="group"
+    tabindex="0"
+    aria-label="Arbeitsschritte, einer je Bild"
+    data-bake-track
+  ></div>
+  <ol class="bake-mode__progress" aria-hidden="true" data-bake-progress></ol>
+  <nav class="bake-mode__nav" aria-label="Schritt wechseln">
+    <button type="button" class="bake-mode__back focus-outline" data-bake-prev>
+      <span aria-hidden="true">←</span>
+      <span class="visually-hidden">Schritt zurück</span>
+    </button>
+    <div class="bake-mode__tools">
+      {/* TODO(valentin): draft wording of the switch and of "zur seite". */}
+      <button
+        type="button"
+        class="bake-mode__tool bake-mode__awake focus-outline"
+        aria-pressed="false"
+        hidden
+        data-bake-awake
+      >
+        <span class="bake-mode__awake-mark" aria-hidden="true"></span>
+        <span data-bake-awake-label>bildschirm an lassen</span>
+      </button>
+      <button type="button" class="bake-mode__tool bake-mode__leave focus-outline" data-bake-leave>
+        zur seite
+      </button>
+      <DraftTag class="bake-mode__draft" />
+      <p class="visually-hidden" aria-live="polite" data-bake-pos></p>
+    </div>
+    <button type="button" class="bake-mode__next focus-outline" data-bake-next>
+      weiter <span aria-hidden="true">→</span>
+    </button>
+  </nav>
+</dialog>
+
+<script>
+  import { onEachPageLoad } from '../lib/pageInit';
+  import { initBakeMode } from '../lib/bakeMode';
+
+  onEachPageLoad('[data-bake-mode]', (element) => initBakeMode(element as HTMLDialogElement));
+</script>
+
+<style>
+  /* The bake mode only opens lying down (bakeMode.ts); its layout is that one. */
+  .bake-mode[open] {
+    --bake-margin: 22px;
+    --bake-nav: 60px;
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) 6px var(--bake-nav);
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    border: 0;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    /* The concrete of the page (layer A, base.css). */
+    background-color: var(--concrete-tint);
+    background-blend-mode: multiply;
+    background-image: image-set(
+      url('/assets/concrete-a.avif') type('image/avif'),
+      url('/assets/concrete-a.jpg') type('image/jpeg')
+    );
+    background-size: var(--tile-concrete) var(--tile-concrete);
+    color: var(--ink);
+  }
+
+  .bake-mode::backdrop {
+    background: var(--concrete-tint);
+  }
+
+  /* ---------- The steps, side by side ---------- */
+  .bake-mode__track {
+    display: flex;
+    min-height: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+
+  .bake-mode__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bake-mode__track:focus-visible {
+    outline: var(--rule) solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .bake-mode__track :global(.bake-mode__slide) {
+    display: grid;
+    flex: 0 0 100%;
+    grid-template-columns: 136px minmax(0, 1fr);
+    gap: 0 24px;
+    align-content: start;
+    min-width: 0;
+    padding: 16px var(--bake-margin) 22px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scrollbar-width: none;
+  }
+
+  /* The number of the step, as large as the page titles; under it the phase. */
+  .bake-mode__track :global(.bake-mode__head) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .bake-mode__track :global(.bake-mode__number) {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 96px;
+    line-height: 0.8;
+    letter-spacing: var(--track-name);
+  }
+
+  .bake-mode__track :global(.bake-mode__phase) {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 26px;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .bake-mode__track :global(.bake-mode__body) {
+    min-width: 0;
+  }
+
+  .bake-mode__track :global(.bake-mode__slide--pictures .bake-mode__body) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 24px;
+    align-items: start;
+  }
+
+  /* Read from an arm's length away. */
+  .bake-mode__track :global(.bake-mode__text) {
+    font-size: 27px;
+    font-weight: 500;
+    line-height: 1.24;
+    text-wrap: pretty;
+  }
+
+  .bake-mode__track :global(.bake-mode__slide--pictures .bake-mode__text) {
+    font-size: 21px;
+  }
+
+  .bake-mode__track :global(.bake-mode__uses) {
+    width: 100%;
+    max-width: 360px;
+    margin-top: 14px;
+    border-collapse: collapse;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .bake-mode__track :global(.bake-mode__uses caption) {
+    padding: 3px 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-align: left;
+  }
+
+  .bake-mode__track :global(.bake-mode__uses tr + tr) {
+    border-top: var(--rule-thin) solid var(--rule-soft-sheet);
+  }
+
+  .bake-mode__track :global(.bake-mode__uses :is(th, td)) {
+    padding: 5px 10px;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: left;
+  }
+
+  .bake-mode__track :global(.bake-mode__uses .bake-mode__amount) {
+    width: 5.6em;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* The pencil notes of the step, unchanged, as plain lines in pencil. */
+  .bake-mode__track :global(.bake-mode__note) {
+    max-width: 34ch;
+    margin-top: 12px;
+    color: var(--pencil);
+    font-family: var(--font-hand);
+    font-size: calc(13px * var(--hand-scale));
+    line-height: var(--lh-hand);
+    transform: rotate(-1.2deg);
+    transform-origin: left center;
+  }
+
+  .bake-mode__track :global(:is(.bake-mode__hint, .bake-mode__duration)) {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .bake-mode__track :global(.bake-mode__pictures .step-carousel) {
+    margin: 0;
+  }
+
+  /* ---------- Progress: a thin line, one cell per step ---------- */
+  .bake-mode__progress {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bake-mode__progress :global(li) {
+    flex: 1;
+    border-right: var(--rule-thin) solid var(--concrete);
+    background: var(--rule-soft);
+  }
+
+  .bake-mode__progress :global(li[data-state='done']) {
+    background: var(--ink);
+  }
+
+  /* Blue marks the one selected thing: the step you are at. */
+  .bake-mode__progress :global(li[data-state='now']) {
+    background: var(--accent);
+  }
+
+  /* ---------- Bottom: back, tools, on ---------- */
+  .bake-mode__nav {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) minmax(180px, 30%);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .bake-mode__back,
+  .bake-mode__next {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 30px;
+    line-height: 1;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .bake-mode__back {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .bake-mode__next {
+    display: flex;
+    gap: 0.4em;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 var(--bake-margin);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .bake-mode__next:focus-visible {
+    outline-color: var(--focus-on-ink);
+    outline-offset: -6px;
+  }
+
+  .bake-mode__back:disabled,
+  .bake-mode__next:disabled {
+    cursor: default;
+  }
+
+  .bake-mode__back:disabled {
+    color: var(--rule-soft);
+  }
+
+  .bake-mode__next:disabled {
+    background: none;
+    color: var(--ink);
+  }
+
+  .bake-mode__tools {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    min-width: 0;
+    padding: 0 var(--bake-margin);
+  }
+
+  .bake-mode__tool {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .bake-mode__tool[hidden] {
+    display: none;
+  }
+
+  .bake-mode__leave {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .bake-mode__awake-mark {
+    width: 12px;
+    height: 12px;
+    border: var(--rule) solid var(--ink);
+  }
+
+  .bake-mode__awake[aria-pressed='true'] .bake-mode__awake-mark {
+    background: var(--ink);
+  }
+
+  .bake-mode__tools :global(.bake-mode__draft) {
+    margin-left: auto;
+  }
+
+  /* A short phone on its side (iPhone SE): the number column and the gaps give way. */
+  @media (max-width: 700px) {
+    .bake-mode[open] {
+      --bake-margin: 16px;
+    }
+
+    .bake-mode__track :global(.bake-mode__slide) {
+      grid-template-columns: 104px minmax(0, 1fr);
+      gap: 0 16px;
+    }
+
+    .bake-mode__track :global(.bake-mode__number) {
+      font-size: 72px;
+    }
+
+    .bake-mode__track :global(.bake-mode__phase) {
+      font-size: 22px;
+    }
+
+    .bake-mode__nav {
+      grid-template-columns: 84px minmax(0, 1fr) minmax(150px, 28%);
+    }
+
+    .bake-mode__tools {
+      gap: 12px;
+    }
+
+    .bake-mode__tools :global(.bake-mode__draft) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bake-mode__track {
+      scroll-behavior: smooth;
+    }
+  }
+</style>

@@ -49,6 +49,7 @@ import { formatNumber } from '../../lib/scaling';
 const VARIANT_NOTE_TODO = 'TODO(valentin): hinweis zu dieser variante';
 import { withBase } from '../../lib/url';
 import PartsFollow from '../../components/PartsFollow.astro';
+import BakeMode from '../../components/BakeMode.astro';
 import DrawingPatterns from '../../components/DrawingPatterns.astro';
 
 export const getStaticPaths = (async () => {
@@ -443,6 +444,8 @@ const pdfLinkData = {
       />
     )}
     <PartsFollow recipe={recipe} />
+    {/* N7-01/N7-05: a phone on its side shows one step per screen (Valentin, 2026-12-22). */}
+    <BakeMode title={recipe.title} />
     <DrawingPatterns />
   </div>
 </BaseLayout>
