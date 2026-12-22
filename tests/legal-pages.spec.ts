@@ -172,7 +172,6 @@ test('Datenschutz: facts, go-live additions and the Impressum link', async ({ pa
     'IP-Adresse',
     'keine Cookies',
     'kein Tracking',
-    'Schriften',
     // Additions from docs/livegang.md, part 2 (drafts).
     'GitHub B.V.',
     'Art. 6 Abs. 1',
@@ -183,6 +182,12 @@ test('Datenschutz: facts, go-live additions and the Impressum link', async ({ pa
     'Stand:',
   ])
     expect(text).toContain(fact);
+  // Valentin, 2026-12-23: no draft marks; the "Links" paragraph and the
+  // sentences on fonts and video are struck, the browser storage stays.
+  await expect(page.locator('.legal-page .draft-tag')).toHaveCount(0);
+  await expect(page.locator('#links')).toHaveCount(0);
+  expect(text).not.toContain('Schriften liegen');
+  expect(text).not.toContain('Video');
   await expect(sections.getByRole('link', { name: 'Impressum' })).toHaveAttribute(
     'href',
     `${BASE}impressum/`,

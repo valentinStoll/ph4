@@ -2,20 +2,21 @@
 /**
  * Datenschutz (round 5, block 20): a few whole sentences.
  * Hosting via GitHub Pages with IP addresses in GitHub's server logs, no
- * cookies, no tracking, fonts served from this site. Valentin's e-mail
- * address is still a TODO(valentin) (CONTACT_EMAIL in src/config.ts); until it
- * is set the sentence with the address is left out, so no TODO text shows.
+ * cookies, no tracking. Contact address: CONTACT_EMAIL in src/config.ts.
  *
- * Go-live (agent L, 2026-12-22): the factual additions from docs/livegang.md,
- * part 2 (provider GitHub B.V., legal basis, transfer to the USA, storage
- * period, sessionStorage of the navigation, links, rights, complaint, date)
- * and a link to the Impressum. TODO(valentin): entwurf. The new sentences are
- * drafts, not his words, and carry the "entwurf" mark; no legal advice.
+ * Go-live (agent L, 2026-12-22): provider GitHub B.V., legal basis, transfer
+ * to the USA, storage period, sessionStorage, rights, complaint, date, and a
+ * link to the Impressum. No legal advice.
+ *
+ * Valentin, 2026-12-23: "Der Text passt so, die Entwurfsmarken können weg.
+ * Die drei Nullen bleiben." and "Streich den Absatz "Links" und die Sätze zu
+ * Schriften und Video im Absatz "Cookies, Tracking und Schriften". Der Teil
+ * zum Browser-Speicher bleibt." Without the fonts sentence the heading says
+ * "Cookies und Tracking"; the third zero still stands for fonts.
  *
  * N4-08 "Dreimal null" (Valentin, 2026-12-22: "umsetzen, sofern das stimmt.
  * Prüf, wofür die drei Nullen stehen und ob jede davon wahr ist."): three
- * stencil zeros before the first section, one per fact of the section
- * "Cookies, Tracking und Schriften". Checked against the build (E5,
+ * stencil zeros before the first section. Checked against the build (E5,
  * 2026-12-22, docs/aesthetik/nacht/erster-eindruck.md):
  *   - cookies: no script sets document.cookie, no page or asset sets one;
  *     the host (GitHub Pages) serves static files.
@@ -26,14 +27,12 @@
  * The browser storage the site does use (sessionStorage for the way back to
  * a recipe row and for the work-plan bookmark, src/lib/workPlanBookmark.ts)
  * is neither and is named in the text below.
- * TODO(valentin): entwurf, the three words under the zeros.
  */
 import { CONTACT_EMAIL } from '../config';
 import { withBase } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import LegalSection from '../components/LegalSection.astro';
-import DraftTag from '../components/DraftTag.astro';
 
 const ZERO_FACTS = ['cookies', 'tracking', 'schriften von fremden servern'];
 
@@ -45,13 +44,10 @@ const GITHUB_PRIVACY_URL =
   <div class="page legal-page">
     <PageHero code="DSGVO" title="Datenschutz" titleId="datenschutz-title" />
     <ul class="privacy-zeros">
-      {ZERO_FACTS.map((fact, index) => (
+      {ZERO_FACTS.map((fact) => (
         <li>
           <span class="privacy-zeros__zero t-stencil">0</span>
-          <span class="privacy-zeros__word">
-            {fact}
-            {index === ZERO_FACTS.length - 1 && <DraftTag />}
-          </span>
+          <span class="privacy-zeros__word">{fact}</span>
         </li>
       ))}
     </ul>
@@ -68,7 +64,6 @@ const GITHUB_PRIVACY_URL =
         </p>
         <p>
           Die Angaben zu mir stehen im <a href={withBase('/impressum/')}>Impressum</a>.
-          <DraftTag />
         </p>
       </LegalSection>
       <LegalSection id="hosting" title="Hosting">
@@ -82,35 +77,21 @@ const GITHUB_PRIVACY_URL =
           die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1
           lit. f DSGVO: Ich habe ein berechtigtes Interesse daran, dass die Seite sicher und
           zuverlässig erreichbar ist.
-          <DraftTag />
         </p>
         <p>
           GitHub verarbeitet Daten auch in den USA und stützt sich dafür auf das EU-US Data Privacy
           Framework und auf Standardvertragsklauseln. Ich selbst speichere nichts. Wie lange GitHub
           die Daten aufbewahrt, steht in der{' '}
           <a href={GITHUB_PRIVACY_URL}>Datenschutzerklärung von GitHub</a>.
-          <DraftTag />
         </p>
       </LegalSection>
-      <LegalSection id="cookies" title="Cookies, Tracking und Schriften">
+      <LegalSection id="cookies" title="Cookies und Tracking">
+        <p>pH4 setzt keine Cookies und nutzt kein Tracking.</p>
         <p>
-          pH4 setzt keine Cookies und nutzt kein Tracking. Die Schriften liegen auf dieser Seite
-          selbst und werden nicht von fremden Servern geladen.
-        </p>
-        <p>
-          Das gilt auch für das Video auf der Mehlseite. Im Speicher deines Browsers
-          (sessionStorage) merkt sich die Seite nur zwei Dinge: über welche Rezeptzeile du ein
-          Rezept geöffnet hast, damit der Weg zurück dort ansetzt, und bei welchem Schritt im
-          Arbeitsplan dein Lesezeichen steht. Das verlässt deinen Browser nicht und ist weg, sobald
-          du den Tab schließt.
-          <DraftTag />
-        </p>
-      </LegalSection>
-      <LegalSection id="links" title="Links">
-        <p>
-          Links zu anderen Seiten, etwa zu GitHub, übertragen erst Daten, wenn du sie anklickst.
-          Dann gilt die Datenschutzerklärung der Seite, auf der du landest.
-          <DraftTag />
+          Im Speicher deines Browsers (sessionStorage) merkt sich die Seite nur zwei Dinge: über
+          welche Rezeptzeile du ein Rezept geöffnet hast, damit der Weg zurück dort ansetzt, und bei
+          welchem Schritt im Arbeitsplan dein Lesezeichen steht. Das verlässt deinen Browser nicht
+          und ist weg, sobald du den Tab schließt.
         </p>
       </LegalSection>
       <LegalSection id="rechte" title="Deine Rechte">
@@ -118,12 +99,8 @@ const GITHUB_PRIVACY_URL =
           Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
           Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Außerdem kannst du dich bei
           einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).
-          <DraftTag />
         </p>
-        <p>
-          Stand: Dezember 2026
-          <DraftTag />
-        </p>
+        <p>Stand: Dezember 2026</p>
       </LegalSection>
     </div>
   </div>
@@ -160,10 +137,6 @@ const GITHUB_PRIVACY_URL =
     letter-spacing: var(--track-mono);
     line-height: 1.6;
     text-transform: lowercase;
-  }
-
-  .privacy-zeros__word :global(.draft-tag) {
-    margin-left: 6px;
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
