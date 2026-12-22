@@ -25,9 +25,10 @@ export default defineConfig({
     devPdf(),
     // Aesthetics round: gallery /aesthetik/ in dev and in the aesthetics build only (see scripts/aesthetik-integration.mjs).
     aesthetik(),
-    // Internal check pages (/test/), the PDF print pages (/pdf/), the image sources (/og/) and the aesthetics gallery stay out of the sitemap.
+    // Internal check pages (/test/), the PDF print pages (/pdf/), the image sources (/og/) and the aesthetics gallery stay out of the sitemap,
+    // and so does the Impressum (noindex, Valentin 2026-12-22).
     sitemap({
-      filter: (page) => !/\/(test|pdf|og|aesthetik)\//.test(new URL(page).pathname),
+      filter: (page) => !/\/(test|pdf|og|aesthetik|impressum)\//.test(new URL(page).pathname),
     }),
   ],
 });

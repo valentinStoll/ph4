@@ -14,7 +14,8 @@
     "test:content": "node scripts/check-content-invalid.mjs",
     "shoot": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node scripts/shoot.mjs",
     "texte": "node scripts/export-texts.mjs && prettier --write docs/TEXTE.md",
-    "fotos": "tools/fotos.sh"
+    "fotos": "tools/fotos.sh",
+    "impressum:anschrift": "node scripts/render-imprint-address.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

@@ -3,7 +3,9 @@
 import { GITHUB_URL } from '../config';
 import { withBase } from '../lib/url';
 
+// Impressum next to Datenschutz (Valentin, 2026-12-22; go-live probe G: missing).
 const links = [
+  { label: 'impressum', href: withBase('/impressum/') },
   { label: 'datenschutz', href: withBase('/datenschutz/') },
   { label: 'github', href: GITHUB_URL },
 ];

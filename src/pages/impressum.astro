@@ -1,0 +1,105 @@
+---
+/**
+ * Impressum (Valentin, 2026-12-22: "Ich gebe vorerst keine Anschrift an, das
+ * ist meine Entscheidung. Bau die Impressum-Seite mit Name und Kontakthinweis
+ * per Mail. Bereite sie so vor, dass ich eine Adresse später nur noch einfügen
+ * muss: die Seite mit noindex und die Adresse als Bild statt als Text.").
+ *
+ * Same build as /datenschutz/. noindex, and kept out of the sitemap
+ * (astro.config.mjs). The name is the one the privacy page already gives.
+ *
+ * - Mail: CONTACT_EMAIL (src/config.ts). Unset: a neutral draft line instead
+ *   of the link (TODO(valentin): E-Mail-Adresse).
+ * - Address: IMPRINT_ADDRESS_IMAGE names a PNG in src/assets/imprint/ (made by
+ *   `npm run impressum:anschrift`). Unset: no address. The address is never
+ *   in the HTML as text; the alt text stays generic (IMPRINT_ADDRESS_ALT).
+ *
+ * TODO(valentin): entwurf. The sentences here are drafts, not his words.
+ */
+import type { ImageMetadata } from 'astro';
+import { CONTACT_EMAIL, IMPRINT_ADDRESS_ALT, IMPRINT_ADDRESS_IMAGE } from '../config';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import LegalSection from '../components/LegalSection.astro';
+import DraftTag from '../components/DraftTag.astro';
+
+const addressImages = import.meta.glob<{ default: ImageMetadata }>('../assets/imprint/*.png', {
+  eager: true,
+});
+let addressImage: ImageMetadata | undefined;
+if (IMPRINT_ADDRESS_IMAGE) {
+  const found = Object.entries(addressImages).find(([path]) =>
+    path.endsWith(`/${IMPRINT_ADDRESS_IMAGE}`),
+  );
+  if (!found) {
+    throw new Error(
+      `IMPRINT_ADDRESS_IMAGE is '${IMPRINT_ADDRESS_IMAGE}', but src/assets/imprint/${IMPRINT_ADDRESS_IMAGE} does not exist (npm run impressum:anschrift).`,
+    );
+  }
+  addressImage = found[1].default;
+}
+---
+
+<BaseLayout title="Impressum" description="Wer hinter pH4 steht." noindex>
+  <div class="page legal-page">
+    <PageHero code="MStV" title="Impressum" titleId="impressum-title" />
+    <div class="legal-page__sections">
+      <LegalSection id="anbieter" title="Anbieter">
+        <p>Valentin Stoll</p>
+        {addressImage && (
+          <img
+            class="imprint-address"
+            src={addressImage.src}
+            width={Math.round(addressImage.width / 2)}
+            height={Math.round(addressImage.height / 2)}
+            alt={IMPRINT_ADDRESS_ALT}
+            style={`--imprint-address-width: ${Math.round(addressImage.width / 2)}px`}
+            decoding="async"
+          />
+        )}
+      </LegalSection>
+      <LegalSection id="kontakt" title="Kontakt">
+        {CONTACT_EMAIL ? (
+          <p>
+            Du erreichst mich per E-Mail unter{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+            {addressImage && (
+              <>
+                {' '}
+                Die Anschrift steht oben als Bild; als Text schicke ich sie dir gern per E-Mail.
+                <DraftTag />
+              </>
+            )}
+          </p>
+        ) : (
+          <p>
+            Eine E-Mail-Adresse für den Kontakt folgt.
+            <DraftTag />
+          </p>
+        )}
+      </LegalSection>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal-page__sections {
+    display: grid;
+    gap: var(--space-l);
+    padding-bottom: var(--page-end-gap);
+  }
+
+  /* Rendered at the desktop body size (19px, 2x), right under the name like
+     a second line of it; on phones scaled to their body size (16px, tokens.css). */
+  .imprint-address {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .imprint-address {
+      width: calc(var(--imprint-address-width) * 16 / 19);
+    }
+  }
+</style>
