@@ -17,3 +17,10 @@ export const EQUIPMENT_KINDS = [
 ] as const;
 
 export type EquipmentKind = (typeof EQUIPMENT_KINDS)[number];
+
+let figureCount = 0;
+/** A new id for the clip paths of one half section (EquipmentFigure). */
+export function nextEquipmentFigureId(): string {
+  figureCount += 1;
+  return `ph4-equipment-${figureCount}`;
+}

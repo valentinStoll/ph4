@@ -469,7 +469,11 @@ test.describe('M-06 section rhythm', () => {
     expect(await gapBetween(page, '.home-flour-block .home-sheet', '.home-recipes__heading')).toBe(
       sectionGap,
     );
-    expect(await gapBetween(page, '.home-recipes .recipe-list', '.home-lessons__heading')).toBe(
+    // N8-01b (Valentin, 2026-12-22): the tool wall stands between recipes and FAQ.
+    expect(await gapBetween(page, '.home-recipes .recipe-list', '.tool-wall__heading')).toBe(
+      sectionGap,
+    );
+    expect(await gapBetween(page, '#tool-wall-sheet-EQ-03', '.home-lessons__heading')).toBe(
       sectionGap,
     );
     // FAQ -> "Über pH4", ink to ink: the last question has no rule below it,

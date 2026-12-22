@@ -1,0 +1,154 @@
+/**
+ * Valentin's equipment as one inventory for the tool wall on the home page
+ * (N8-01b "Werkzeugwand mit Datenblatt", Valentin 2026-12-22: "als Abschnitt
+ * auf der Startseite übernehmen"), built from what the site already says:
+ *
+ * - pieces, names and measures: the answer "Welches Equipment benutze ich?"
+ *   (src/content/faq/general.md, `equipment`);
+ * - Valentin's words on a piece: the section of the answer "Was brauche ich
+ *   am Anfang?" that names it, word for word; the pot rule (TOOL_NOTES) is a
+ *   draft written after his decision;
+ * - where a piece is used: the step texts of the recipes, searched for the
+ *   word of the piece (first plan of every recipe, step numbers as in the
+ *   work plan: 010, 020, …), with Valentin's rule for the pot (2026-12-22:
+ *   "Der Topf ist z. B. für alle Laibe gleich, also entweder Ikea oder Le
+ *   Creuset. Den kann man auch für Focaccia verwenden, wenn man mag, oder
+ *   dort eben ein normales Backblech."): pot and roaster serve the same
+ *   loaves, and the focaccia may use either.
+ */
+import { answerBlocks, answerSections } from './answerBlocks';
+import type { EquipmentKind } from './equipment';
+import { getGeneralFaq, getVisibleRecipes } from './recipes';
+import { TOOL_NOTES } from '../content/tools';
+
+export interface ToolUse {
+  /** Code of the page: "BR-01", "ST-00". */
+  code: string;
+  /** Short name of the page. */
+  name: string;
+  /** Address without base. */
+  href: string;
+  /** Step numbers of the work plan that name the piece. */
+  steps: string[];
+  /** The piece may be used here, it need not (the pot for the focaccia). */
+  optional?: boolean;
+}
+
+export interface ToolWords {
+  text: string;
+  draft: boolean;
+}
+
+export interface Tool {
+  /** Inventory number: "EQ-01". */
+  code: string;
+  kind: EquipmentKind;
+  name: string;
+  width?: string;
+  height?: string;
+  detail?: string;
+  /** Valentin's own sentences on this piece, then the draft notes. */
+  words: ToolWords[];
+  uses: ToolUse[];
+}
+
+/** Which section of "Was brauche ich am Anfang?" speaks about which piece (paragraph index in the section). */
+const WORDS_FROM: Partial<Record<EquipmentKind, { section: string; paragraph: number }>> = {
+  'starter-jar': { section: 'Gläser', paragraph: 0 },
+  pot: { section: 'Topf', paragraph: 0 },
+  'basket-round': { section: 'Gärkorb', paragraph: 0 },
+  mixer: { section: 'Rühren und Kneten', paragraph: 1 },
+};
+
+/** The word of a piece in a step text. The roaster is the other pot (Valentin's rule). */
+const STEP_WORD: Partial<Record<EquipmentKind, RegExp>> = {
+  'basket-round': /Gärkorb/,
+  pot: /\bTopf\b/,
+  roaster: /\bTopf\b/,
+  'loaf-tin': /\bForm\b/,
+  blade: /einschneiden/,
+  // "10 min kneten", not "nie kneten".
+  mixer: /\d+ min kneten/,
+};
+
+/** Which recipes a piece can belong to at all, by the vessel the recipe names (`loaf.basket`). */
+const VESSEL: Partial<Record<EquipmentKind, RegExp>> = {
+  'basket-round': /^gärkorb rund/,
+  'loaf-tin': /^kastenform/,
+};
+
+/** Pieces a recipe may use without naming them: the pot for the focaccia (baked in a tray). */
+const OPTIONAL_FOR: Partial<Record<EquipmentKind, RegExp>> = {
+  pot: /^backform/,
+  roaster: /^backform/,
+};
+
+export async function getTools(): Promise<Tool[]> {
+  const faq = await getGeneralFaq();
+  const pieces = faq.find((entry) => entry.equipment)?.equipment;
+  const start = faq.find((entry) => entry.figures);
+  if (!pieces || !start) throw new Error('tools: the equipment answers are missing');
+  const sections = answerSections(answerBlocks(start.answer));
+  const recipes = await getVisibleRecipes();
+
+  return pieces.map((piece, index) => {
+    const source = WORDS_FROM[piece.kind];
+    const paragraph = source
+      ? sections.find((section) => section.heading === source.section)?.paragraphs[source.paragraph]
+      : undefined;
+    if (source && !paragraph) {
+      throw new Error(`tools: no words for "${piece.kind}" in section "${source.section}"`);
+    }
+    const word = STEP_WORD[piece.kind];
+    const vessel = VESSEL[piece.kind];
+    const optional = OPTIONAL_FOR[piece.kind];
+    const uses: ToolUse[] = [];
+    if (piece.kind === 'starter-jar') {
+      uses.push({ code: 'ST-00', name: 'Starter', href: '/starter/', steps: [] });
+    }
+    for (const { id, data } of recipes) {
+      const basket = data.loaf?.basket ?? '';
+      const use = {
+        code: data.code,
+        name: data.overviewTitle ?? data.title,
+        href: `/rezepte/${id}/`,
+      };
+      if (word && (!vessel || vessel.test(basket))) {
+        const steps = data.plans[0].steps
+          .map((step, stepIndex) => ({
+            hit: word.test(step.text),
+            number: String((stepIndex + 1) * 10).padStart(3, '0'),
+          }))
+          .filter((step) => step.hit)
+          .map((step) => step.number);
+        if (steps.length > 0) {
+          uses.push({ ...use, steps });
+          continue;
+        }
+      }
+      if (optional?.test(basket)) uses.push({ ...use, steps: [], optional: true });
+    }
+    const notes = TOOL_NOTES[piece.kind] ?? [];
+    return {
+      code: `EQ-${String(index + 1).padStart(2, '0')}`,
+      kind: piece.kind,
+      name: piece.name,
+      width: piece.width,
+      height: piece.height,
+      detail: piece.detail,
+      words: [
+        ...(paragraph ? [{ text: paragraph.text, draft: Boolean(paragraph.draft) }] : []),
+        ...notes.map((text) => ({ text, draft: true })),
+      ],
+      uses,
+    };
+  });
+}
+
+/** The vessels that are drawn as a half section (EquipmentFigure `half`). */
+export const HALF_SECTION_KINDS: readonly EquipmentKind[] = [
+  'pot',
+  'roaster',
+  'loaf-tin',
+  'basket-round',
+];

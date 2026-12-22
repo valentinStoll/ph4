@@ -563,10 +563,9 @@ test('home starter button: one line, at least 44px tall (round 5: the only one)'
 });
 
 // Equipment drawings (ideas round I-05 b, Valentin 2026-12-19): one line
-// drawing beside each section of "Was brauche ich am Anfang?", and the sheet
-// of Valentin's own equipment in "Welches Equipment benutze ich?".
+// drawing beside each section of "Was brauche ich am Anfang?" (vessels as half
+// sections since N8-02); Valentin's own equipment is the tool wall (N8-01b).
 test.describe('equipment drawings', () => {
-  const ACCENT = 'rgb(21, 45, 176)';
   const INK = 'rgb(10, 10, 10)';
   const AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
   const isMobile = (projectName: string) => projectName.startsWith('mobile');
@@ -616,7 +615,11 @@ test.describe('equipment drawings', () => {
     await expect(drawings.locator('text')).toHaveCount(0);
     expect(
       await drawings
-        .locator(':is(path, ellipse, rect, circle):not([stroke="none"])')
+        // Half sections (N8-02, Valentin 2026-12-22): cut walls are filled ink, the
+        // clip paths draw nothing.
+        .locator(
+          ':is(path, ellipse, rect, circle):not([stroke="none"]):not(.drawing__section):not(clipPath *)',
+        )
         .evaluateAll((all) => [...new Set(all.map((shape) => getComputedStyle(shape).stroke))]),
     ).toEqual([INK]);
     for (const drawing of await drawings.all()) {
@@ -649,7 +652,8 @@ test.describe('equipment drawings', () => {
       has: page.locator('h4:text-is("Gärkorb")'),
     });
     await expect(basket.locator('.draft-tag')).toHaveText('entwurf');
-    await expect(item.locator('.draft-tag')).toHaveCount(1);
+    // Plus the draft link to the tool wall (N8-01b, Valentin 2026-12-22).
+    await expect(item.locator('.draft-tag')).toHaveCount(2);
     await expect(basket.locator('p')).not.toContainText('Entwurf:');
 
     const results = await new AxeBuilder({ page })
@@ -659,9 +663,10 @@ test.describe('equipment drawings', () => {
     expect(results.violations).toEqual([]);
   });
 
-  test("the sheet of Valentin's own equipment: drawings with his measures", async ({
-    page,
-  }, testInfo) => {
+  // N8-01b (Valentin, 2026-12-22: "N8-01b als Abschnitt auf der Startseite
+  // übernehmen"): the sheet of Valentin's own equipment moved to the tool wall
+  // (tests/tool-wall.spec.ts); both equipment answers end with a link to it.
+  test('the equipment answers link to the tool wall', async ({ page }) => {
     const item = await openAnswer(page, 'Welches Equipment benutze ich?');
     // The question follows "Was brauche ich am Anfang?" and is marked as a draft.
     // FQ1: both close "Erste Schritte".
@@ -674,114 +679,15 @@ test.describe('equipment drawings', () => {
       'Welches Equipment benutze ich?',
     ]);
     await expect(item.locator('.faq-item__question .draft-tag')).toHaveText('entwurf');
+    await expect(item.locator('[data-equipment-sheet]')).toHaveCount(0);
 
-    const sheet = item.locator('[data-equipment-sheet]');
-    await expect(sheet).toBeVisible();
-    await expect(sheet).toHaveCSS('background-color', 'rgb(236, 234, 228)');
-    await expect(sheet).toHaveCSS('box-shadow', 'none');
-    await expect(sheet.locator('.equipment-sheet__name')).toHaveText([
-      'Gärkorb rund',
-      'Gärkorb oval',
-      'Ikea VARDAGEN Topf',
-      'Le Creuset ovaler Bräter',
-      'Städter Brotbackform mit Deckel',
-      'Starterglas',
-      'Klinge',
-      'Knetmaschine',
-    ]);
-    expect(
-      await sheet
-        .locator('svg')
-        .evaluateAll((all) => all.map((svg) => svg.getAttribute('data-equipment'))),
-    ).toEqual([
-      'basket-round',
-      'basket-oval',
-      'pot',
-      'roaster',
-      'loaf-tin',
-      'starter-jar',
-      'blade',
-      'mixer',
-    ]);
-    // Only Valentin's numbers stand at the dimension lines.
-    expect(
-      await sheet
-        .locator('li')
-        .evaluateAll((all) =>
-          all.map((piece) => [...piece.querySelectorAll('svg text')].map((t) => t.textContent)),
-        ),
-    ).toEqual([
-      ['ø 22 cm', '9,5 cm'],
-      ['25 cm', '15 cm'],
-      ['ø 22 cm', '11 cm'],
-      ['29 cm'],
-      ['21,5 cm', '11 cm'],
-      [],
-      [],
-      [],
-    ]);
-    await expect(sheet.locator('.equipment-sheet__detail')).toHaveText([
-      '',
-      '8 cm hoch',
-      'gusseisen, 3 l',
-      'gusseisen, 4,7 l',
-      'edelstahl, 12 cm breit, 2,36 l',
-      '',
-      '',
-      '',
-    ]);
-    // Mono 10px on screen: 8 units at 1.25 px per unit.
-    for (const label of await sheet.locator('svg text').all()) {
-      await expect(label).toHaveCSS('font-size', '8px');
+    for (const question of ['Welches Equipment benutze ich?', 'Was brauche ich am Anfang?']) {
+      const link = itemOf(page, question).locator('a.faq-item__page[href$="/#equipment"]');
+      await expect(link).toHaveCount(1);
+      await expect(link).toContainText('Equipment');
     }
-    // Every drawing has a spoken name with its measures.
-    await expect(sheet.locator('svg').first()).toHaveAttribute(
-      'aria-label',
-      'Gärkorb rund, ø 22 cm, 9,5 cm',
-    );
-    // Blue is the one measure of the round basket, nothing else.
-    await expect(sheet.locator('.drawing__measure')).toHaveCount(2);
-    await expect(sheet.locator('li').first().locator('.drawing__measure')).toHaveCount(2);
-    expect(
-      (
-        await sheet
-          .locator('svg :is(path, ellipse, rect, circle):not([stroke="none"])')
-          .evaluateAll((all) => [...new Set(all.map((shape) => getComputedStyle(shape).stroke))])
-      ).sort(),
-    ).toEqual([INK, ACCENT].sort());
-    // The blade stands upright: taller than wide.
-    const blade = await sheet
-      .locator('svg[data-equipment="blade"] path.drawing__edge')
-      .evaluateAll((paths) => {
-        const boxes = paths.map((path) => (path as SVGGraphicsElement).getBBox());
-        const left = Math.min(...boxes.map((box) => box.x));
-        const right = Math.max(...boxes.map((box) => box.x + box.width));
-        const top = Math.min(...boxes.map((box) => box.y));
-        const bottom = Math.max(...boxes.map((box) => box.y + box.height));
-        return { width: right - left, height: bottom - top };
-      });
-    expect(blade.height).toBeGreaterThan(blade.width * 3);
-
-    const sheetBox = (await sheet.boundingBox())!;
-    expect(sheetBox.x + sheetBox.width).toBeLessThanOrEqual(page.viewportSize()!.width);
-    // Base lines: y = 96 of every frame.
-    const baseLines = await sheet.locator('svg').evaluateAll((all) =>
-      all.map((svg) => {
-        const box = svg.getBoundingClientRect();
-        return {
-          x: Math.round(box.x),
-          base: Math.round(box.bottom - (svg.hasAttribute('data-bare') ? 4 : 28) * 1.25),
-        };
-      }),
-    );
-    if (isMobile(testInfo.project.name)) {
-      // One below the other, on one left edge.
-      expect(new Set(baseLines.map((line) => line.x)).size).toBe(1);
-    } else {
-      // Rows of pieces standing on one base line each.
-      const rows = new Set(baseLines.map((line) => line.base));
-      expect(rows.size).toBe(Math.ceil(8 / (page.viewportSize()!.width >= 1100 ? 4 : 3)));
-    }
+    await item.locator('a.faq-item__page[href$="/#equipment"]').click();
+    await expect(page.locator('#equipment')).toBeInViewport();
 
     const results = await new AxeBuilder({ page })
       .include('.home-lessons')

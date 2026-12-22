@@ -4,7 +4,8 @@
  * Order (Valentin round 5, block 9; 2026-12-21 the flour block): wordmark,
  * intro (lead + loaf), starter ("Erst der Starter", jar, the only starter
  * button), the flour block (the way to the flour page /mehl/, which took over
- * "Alles zum Mehl"), recipe list, lessons (FAQ), "Über pH4", footer (MorphNav
+ * "Alles zum Mehl"), recipe list, the tool wall (N8-01b), lessons (FAQ),
+ * "Über pH4", footer (MorphNav
  * and footer come from BaseLayout).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -19,6 +20,7 @@ import MarginNote from '../components/MarginNote.astro';
 import { ABOUT, HOME_INTRO, META_DESCRIPTIONS } from '../content/site';
 import DetailPhoto from '../components/DetailPhoto.astro';
 import HomeSheet from '../components/HomeSheet.astro';
+import ToolWall from '../components/ToolWall.astro';
 import { findPhoto } from '../lib/photos';
 import { getGeneralFaq, getLessonTopics, getVisibleRecipes, getStarter } from '../lib/recipes';
 import { SITE_NAME } from '../config';
@@ -119,6 +121,9 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
       </div>
       <RecipeList recipes={recipes} />
     </section>
+
+    <!-- N8-01b (Valentin, 2026-12-22): the tool wall as a section of its own. -->
+    <ToolWall />
 
     <HomeLessons topics={getLessonTopics(await getGeneralFaq())} />
 

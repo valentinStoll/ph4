@@ -1,0 +1,64 @@
+---
+/**
+ * The dot raster "Teig" at the two extra scales of EquipmentFigure (0.75 and
+ * 2.5px per unit), and a light copy for drawings on a dark ground (the tool
+ * wall). A pattern takes its colour where it is defined, not where it is
+ * used, so light dots need a field of their own. Render once per page, after
+ * <DrawingPatterns /> (the scaled patterns take its dots).
+ */
+import { DOUGH_FIELD, doughDotLayers } from '../lib/doughDots';
+
+const layers = doughDotLayers();
+---
+
+<svg class="equipment-patterns" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern
+      id="ph4-equipment-dots-75"
+      href="#ph4-drawing-dots"
+      patternTransform={`scale(${1 / 0.75})`}
+    ></pattern>
+    <pattern
+      id="ph4-equipment-dots-250"
+      href="#ph4-drawing-dots"
+      patternTransform="scale(0.4)"
+    ></pattern>
+    <pattern
+      id="ph4-equipment-dots-light"
+      class="equipment-patterns__light"
+      width={DOUGH_FIELD}
+      height={DOUGH_FIELD}
+      patternUnits="userSpaceOnUse"
+    >
+      {layers.map((layer) => (
+        <path stroke-width={layer.width} d={layer.d} />
+      ))}
+    </pattern>
+    <pattern
+      id="ph4-equipment-dots-light-125"
+      href="#ph4-equipment-dots-light"
+      patternTransform="scale(0.8)"
+    ></pattern>
+    <pattern
+      id="ph4-equipment-dots-light-250"
+      href="#ph4-equipment-dots-light"
+      patternTransform="scale(0.4)"
+    ></pattern>
+  </defs>
+</svg>
+
+<style>
+  .equipment-patterns {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  /* The tool wall's paper tone on its plate. */
+  .equipment-patterns__light path {
+    fill: none;
+    stroke: var(--sheet);
+    stroke-linecap: round;
+  }
+</style>

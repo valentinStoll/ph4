@@ -11,7 +11,17 @@ const ROW = '[data-recipe-row]';
 /** Hover photo: gap to the row's own name; rotation adds up to ~7px to its bounding box (px). */
 const PHOTO_NAME_GAP_MIN_PX = 8;
 const PHOTO_ROW_OVERHANG_PX = 24 + 8;
-const SECTION_ORDER = ['wordmark', 'intro', 'starter', 'flour', 'recipes', 'lessons', 'about'];
+// The tool wall after the recipes (N8-01b, Valentin 2026-12-22).
+const SECTION_ORDER = [
+  'wordmark',
+  'intro',
+  'starter',
+  'flour',
+  'recipes',
+  'equipment',
+  'lessons',
+  'about',
+];
 /** Collection ids = recipe file names of the published recipes (the production build). */
 const RECIPE_IDS = builtRecipeIds();
 /** Rows with a photo (recipes without photos show a placeholder frame, no <picture>). */

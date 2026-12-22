@@ -1,0 +1,549 @@
+---
+/**
+ * The tool wall on the home page (N8-01b "Werkzeugwand mit Datenblatt",
+ * docs/aesthetik/nacht/equipment.md; Valentin, 2026-12-22: "N8-01b als
+ * Abschnitt auf der Startseite übernehmen"). A black plate with Valentin's
+ * pieces as light drawings on one line, one scale for all; one piece is
+ * chosen, and under the plate lies its data sheet on paper: the drawing at
+ * twice the scale with its measures, a title block, Valentin's words and the
+ * recipes that use it (src/lib/tools.ts). The vessels are half sections
+ * (N8-02, EquipmentFigure `half`).
+ *
+ * The choice is a group of radio buttons (no script): the drawing is the
+ * label, the arrow keys move along the plate, and `:has()` shows the sheet
+ * of the checked piece (the CSS under the markup, written per piece). A
+ * browser without `:has()` shows all sheets one under the other. Below
+ * 1200px the plate shows the small views; phones wrap them in rows (four or
+ * three), the sheet drawing at 5px per cm.
+ */
+import DraftTag from './DraftTag.astro';
+import EquipmentFigure from './EquipmentFigure.astro';
+import EquipmentPatterns from './EquipmentPatterns.astro';
+import Reveal from './Reveal.astro';
+import { HALF_SECTION_KINDS, getTools } from '../lib/tools';
+import { TOOL_WALL } from '../content/tools';
+import { withBase } from '../lib/url';
+
+const tools = await getTools();
+/** Shown first: the pot, the piece every loaf needs. */
+const firstChosen = tools.find((tool) => tool.kind === 'pot') ?? tools[0];
+const inputId = (code: string) => `tool-wall-${code}`;
+const sheetId = (code: string) => `tool-wall-sheet-${code}`;
+const sheetCss = [
+  `.tool-wall__sheet{display:none}`,
+  ...tools.map(
+    (tool) => `.tool-wall:has(#${inputId(tool.code)}:checked) #${sheetId(tool.code)}{display:grid}`,
+  ),
+  `@supports not selector(:has(*)){.tool-wall__sheet{display:grid}}`,
+].join('\n');
+const measureOf = (tool: (typeof tools)[number]) =>
+  [tool.width, tool.height].filter(Boolean).join(' × ');
+---
+
+<section
+  class="tool-wall"
+  id="equipment"
+  aria-labelledby="equipment-heading"
+  data-home-section="equipment"
+>
+  <EquipmentPatterns />
+  <div class="tool-wall__head">
+    <Reveal as="h2" id="equipment-heading" class="tool-wall__heading">
+      {TOOL_WALL.heading}
+    </Reveal>
+    {/* TODO(valentin): the kicker is a draft. */}
+    <p class="t-mono tool-wall__kicker">
+      {TOOL_WALL.kicker.replace('{count}', String(tools.length))}
+    </p>
+  </div>
+  <fieldset class="tool-wall__plate">
+    <legend class="visually-hidden">{TOOL_WALL.choose}</legend>
+    <ol class="tool-wall__pieces">
+      {tools.map((tool, index) => (
+        <li class="tool-wall__item">
+          <label class="tool-wall__piece">
+            <input
+              class="tool-wall__input visually-hidden"
+              type="radio"
+              name="tool-wall"
+              id={inputId(tool.code)}
+              value={tool.code}
+              checked={tool === firstChosen}
+              aria-controls={sheetId(tool.code)}
+            />
+            <span class="visually-hidden">{tool.name}</span>
+            <span class="tool-wall__drawing tool-wall__drawing--wide">
+              <EquipmentFigure
+                kind={tool.kind}
+                scale={1.25}
+                half={HALF_SECTION_KINDS.includes(tool.kind)}
+                light
+              />
+            </span>
+            <span class="tool-wall__drawing tool-wall__drawing--narrow">
+              <EquipmentFigure kind={tool.kind} scale={0.75} light />
+            </span>
+            <span class="tool-wall__number t-mono" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+          </label>
+        </li>
+      ))}
+    </ol>
+  </fieldset>
+  {tools.map((tool) => (
+    <section
+      class="tool-wall__sheet"
+      id={sheetId(tool.code)}
+      aria-label={`Datenblatt ${tool.name}`}
+      data-tool-sheet={tool.kind}
+    >
+      <div class="tool-wall__large">
+        <span class="tool-wall__large--wide">
+          <EquipmentFigure
+            kind={tool.kind}
+            scale={2.5}
+            half={HALF_SECTION_KINDS.includes(tool.kind)}
+            accent
+            width={tool.width}
+            height={tool.height}
+            label={tool.name}
+          />
+        </span>
+        <span class="tool-wall__large--narrow">
+          <EquipmentFigure
+            kind={tool.kind}
+            scale={1.25}
+            half={HALF_SECTION_KINDS.includes(tool.kind)}
+            accent
+            width={tool.width}
+            height={tool.height}
+          />
+        </span>
+      </div>
+      {/* TODO(valentin): the field names of the title block are drafts. */}
+      <dl class="tool-wall__block">
+        <div class="tool-wall__block-name">
+          <dt>
+            {TOOL_WALL.fields.piece} <span class="tool-wall__code">{tool.code}</span>
+          </dt>
+          <dd>{tool.name}</dd>
+        </div>
+        {measureOf(tool) && (
+          <div>
+            <dt>{TOOL_WALL.fields.measures}</dt>
+            <dd>{measureOf(tool)}</dd>
+          </div>
+        )}
+        {tool.detail && (
+          <div>
+            <dt>{TOOL_WALL.fields.detail}</dt>
+            <dd>{tool.detail}</dd>
+          </div>
+        )}
+        <div>
+          <dt>{TOOL_WALL.fields.scale}</dt>
+          <dd>
+            <span class="tool-wall__scale--wide">{TOOL_WALL.scale}</span>
+            <span class="tool-wall__scale--narrow">{TOOL_WALL.scalePhone}</span>
+          </dd>
+        </div>
+        {HALF_SECTION_KINDS.includes(tool.kind) && (
+          <div>
+            <dt>{TOOL_WALL.fields.view}</dt>
+            <dd>{TOOL_WALL.halfView}</dd>
+          </div>
+        )}
+      </dl>
+      <div class="tool-wall__text">
+        {tool.words.length > 0 ? (
+          tool.words.map((word) => (
+            <p>
+              {word.text}
+              {word.draft && <DraftTag />}
+            </p>
+          ))
+        ) : (
+          <p>
+            <span class="tag">{TOOL_WALL.noWords}</span>
+          </p>
+        )}
+        <p class="t-mono tool-wall__label">{TOOL_WALL.usedIn}</p>
+        {tool.uses.length > 0 ? (
+          <ul class="tool-wall__uses">
+            {tool.uses.map((use) => (
+              <li>
+                <a class="tool-wall__use" href={withBase(use.href)}>
+                  <span class="tag tag--code">{use.code}</span>
+                  <span class="visually-hidden">{use.name}</span>
+                  {use.steps.length > 0 && (
+                    <span class="tool-wall__steps">
+                      <span class="visually-hidden">Schritt</span> {use.steps.join(' ')}
+                    </span>
+                  )}
+                  {use.optional && <span class="tool-wall__steps">{TOOL_WALL.optional}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="t-mono tool-wall__none">{TOOL_WALL.noUse}</p>
+        )}
+      </div>
+    </section>
+  ))}
+</section>
+<Fragment set:html={`<style>${sheetCss}</style>`} />
+
+<style>
+  .tool-wall {
+    /* The plate: ink is paper and paper is ink for everything drawn on it. */
+    --plate: var(--ink);
+    --plate-ink: var(--sheet);
+    padding-bottom: var(--section-gap);
+  }
+
+  .tool-wall__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-s);
+    margin-bottom: 14px;
+  }
+
+  .tool-wall :global(.tool-wall__heading) {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-l);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .tool-wall__kicker {
+    white-space: nowrap;
+  }
+
+  .tool-wall__plate {
+    --ink: var(--plate-ink);
+    --drawing-paper: var(--plate);
+    --paper: var(--plate);
+    --accent: var(--plate-ink);
+    margin: 0;
+    padding: 56px 34px 46px;
+    border: 0;
+    background: var(--plate);
+    color: var(--plate-ink);
+  }
+
+  .tool-wall__pieces {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tool-wall__item {
+    display: flex;
+  }
+
+  .tool-wall__piece {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .tool-wall__drawing {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .tool-wall__drawing--narrow {
+    display: none;
+  }
+
+  .tool-wall__number {
+    padding: 1px 5px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  /* Chosen: its number is a paper field, and a paper tab reaches down to the sheet. */
+  .tool-wall__piece:has(:checked) .tool-wall__number {
+    background: var(--plate-ink);
+    color: var(--plate);
+  }
+
+  .tool-wall__piece:has(:checked)::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -46px;
+    width: 2px;
+    height: 24px;
+    margin-left: -1px;
+    background: var(--plate-ink);
+  }
+
+  .tool-wall__piece:hover .tool-wall__number {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Keyboard focus: the viewfinder corners (focus.css), in the plate's ink. */
+  .tool-wall__piece:has(:focus-visible)::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--vf-offset));
+    pointer-events: none;
+    background:
+      linear-gradient(var(--plate-ink), var(--plate-ink)) left top / var(--vf-size) var(--vf-stroke),
+      linear-gradient(var(--plate-ink), var(--plate-ink)) left top / var(--vf-stroke) var(--vf-size),
+      linear-gradient(var(--plate-ink), var(--plate-ink)) right top / var(--vf-size)
+        var(--vf-stroke),
+      linear-gradient(var(--plate-ink), var(--plate-ink)) right top / var(--vf-stroke)
+        var(--vf-size),
+      linear-gradient(var(--plate-ink), var(--plate-ink)) left bottom / var(--vf-size)
+        var(--vf-stroke),
+      linear-gradient(var(--plate-ink), var(--plate-ink)) left bottom / var(--vf-stroke)
+        var(--vf-size),
+      linear-gradient(var(--plate-ink), var(--plate-ink)) right bottom / var(--vf-size)
+        var(--vf-stroke),
+      linear-gradient(var(--plate-ink), var(--plate-ink)) right bottom / var(--vf-stroke)
+        var(--vf-size);
+    background-repeat: no-repeat;
+  }
+
+  /* The data sheet (shown by the CSS written per piece above). */
+  .tool-wall__sheet {
+    --drawing-paper: var(--sheet);
+    grid-template-columns: 420px 300px minmax(0, 1fr);
+    gap: 0 40px;
+    align-items: start;
+    padding: 34px 40px 38px 28px;
+    border: var(--rule) solid var(--ink);
+    border-top: 0;
+    background: var(--sheet);
+  }
+
+  .tool-wall__large {
+    display: flex;
+  }
+
+  .tool-wall__large--narrow,
+  .tool-wall__scale--narrow {
+    display: none;
+  }
+
+  .tool-wall__block {
+    margin: 8px 0 0;
+    border: var(--rule) solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    text-transform: lowercase;
+  }
+
+  .tool-wall__block > div {
+    padding: 7px 10px 8px;
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .tool-wall__block > div:first-child {
+    border-top: 0;
+  }
+
+  .tool-wall__block dt {
+    font-size: 10px;
+  }
+
+  .tool-wall__code {
+    text-transform: none;
+  }
+
+  .tool-wall__block dd {
+    margin: 2px 0 0;
+  }
+
+  .tool-wall__block-name dd {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 30px;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .tool-wall__text {
+    display: grid;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .tool-wall__label {
+    margin-top: 10px;
+    font-size: 10px;
+  }
+
+  .tool-wall__uses {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tool-wall__use {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    color: inherit;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* A code keeps its case, as in the menu and the parts list. */
+  .tool-wall__use .tag--code {
+    text-transform: none;
+  }
+
+  .tool-wall__use:hover .tag--code {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .tool-wall__steps {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tool-wall__none {
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* Laptops below 1200px: the sheet's text goes under the drawing and block. */
+  @media (max-width: 1199px) {
+    .tool-wall__sheet {
+      grid-template-columns: minmax(0, 1fr) 300px;
+      row-gap: 28px;
+    }
+
+    .tool-wall__text {
+      grid-column: 1 / -1;
+      max-width: 68ch;
+    }
+
+    .tool-wall__plate {
+      padding-inline: 16px;
+    }
+
+    /* The half sections need 1200px; below, the plate shows the small views. */
+    .tool-wall__drawing--wide {
+      display: none;
+    }
+
+    .tool-wall__drawing--narrow {
+      display: flex;
+    }
+  }
+
+  /* Tablets: the title block goes under the large drawing. */
+  @media (max-width: 1023px) {
+    .tool-wall__sheet {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tool-wall__block {
+      max-width: 360px;
+    }
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    /* As every home section on phones: the gap above, none below. */
+    .tool-wall {
+      padding: var(--section-gap) 0 0;
+    }
+
+    .tool-wall__head {
+      margin-bottom: 12px;
+    }
+
+    .tool-wall :global(.tool-wall__heading) {
+      font-size: var(--fs-display-xl);
+      line-height: 0.9;
+    }
+
+    .tool-wall__kicker {
+      font-size: 10px;
+    }
+
+    .tool-wall__plate {
+      margin-inline: calc(-1 * var(--page-margin));
+      padding: 30px 8px 32px;
+    }
+
+    /* Pieces wrap in rows at one scale: four a row at 390px, three at 360px. */
+    .tool-wall__pieces {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 30px 10px;
+    }
+
+    .tool-wall__item {
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .tool-wall__piece {
+      gap: 10px;
+    }
+
+    .tool-wall__piece:has(:checked)::after {
+      display: none;
+    }
+
+    .tool-wall__sheet {
+      grid-template-columns: minmax(0, 1fr);
+      margin-inline: calc(-1 * var(--page-margin));
+      padding: 22px var(--page-margin) 26px;
+      border-width: 0 0 var(--rule);
+    }
+
+    .tool-wall__large--wide,
+    .tool-wall__scale--wide {
+      display: none;
+    }
+
+    .tool-wall__large--narrow,
+    .tool-wall__scale--narrow {
+      display: inline;
+    }
+
+    .tool-wall__block {
+      margin-top: 14px;
+    }
+
+    .tool-wall__block-name dd {
+      font-size: 26px;
+    }
+
+    .tool-wall__text {
+      margin-top: 18px;
+    }
+
+    .tool-wall__use {
+      min-height: 44px;
+    }
+  }
+</style>

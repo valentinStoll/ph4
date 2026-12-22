@@ -29,15 +29,19 @@
  *
  * Equipment (Valentin, 2026-12-19): an entry with `figures` shows one line
  * drawing to the right of each named section, the text stays in the left
- * half (phones: drawing below the text); an entry with `equipment` ends with
- * the sheet of Valentin's own things. Drafts carry the small "entwurf" mark:
+ * half (phones: drawing below the text); the vessels are half sections
+ * (N8-02). Since N8-01b (Valentin, 2026-12-22) the sheet of Valentin's own
+ * things is the tool wall on the home page: both equipment answers end with
+ * a link to it, so the pieces stand in one place. Drafts carry the small "entwurf" mark:
  * at the question (`draft: true`) or at the end of a draft paragraph.
  */
 import { answerBlocks, answerSections } from '../lib/answerBlocks';
 import { glueUnits } from '../lib/typography';
 import DraftTag from './DraftTag.astro';
+import { TOOL_WALL } from '../content/tools';
+import { HALF_SECTION_KINDS } from '../lib/tools';
+import { withBase } from '../lib/url';
 import EquipmentFigure from './EquipmentFigure.astro';
-import EquipmentSheet from './EquipmentSheet.astro';
 import Tag from './Tag.astro';
 import type { FaqRefPage } from '../lib/faqRefs';
 import type { GeneralFaqEntry } from '../lib/recipes';
@@ -167,7 +171,7 @@ if (unknownSection) {
             {section.heading && figures[section.heading] && (
               <div class="faq-item__figure" data-section-figure={section.heading}>
                 {figures[section.heading].map((kind) => (
-                  <EquipmentFigure kind={kind} />
+                  <EquipmentFigure kind={kind} half={HALF_SECTION_KINDS.includes(kind)} />
                 ))}
               </div>
             )}
@@ -188,7 +192,18 @@ if (unknownSection) {
         )}
       </div>
     )}
-    {entry.equipment && <EquipmentSheet pieces={entry.equipment} />}
+    {(entry.equipment || entry.figures) && (
+      <p class="faq-item__pages">
+        {/* TODO(valentin): the link text is a draft. */}
+        <a class="faq-item__page" href={withBase('/#equipment')}>
+          <span class="faq-item__page-name">
+            {TOOL_WALL.faqLink}: {TOOL_WALL.heading}
+          </span>
+          <span aria-hidden="true">↑</span>
+        </a>
+        <DraftTag />
+      </p>
+    )}
     {refPages && refPages.length > 0 && (
       <p class="faq-item__pages">
         {refPages.map((page) => (

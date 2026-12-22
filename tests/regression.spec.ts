@@ -88,7 +88,12 @@ test.describe('home /', () => {
       { name: 'nav toggle', selector: '.morph-nav__toggle', text: false },
       { name: 'intro lead', selector: '.home-intro__lead' },
       { name: 'loaf art', selector: '.home-intro__loaf-art', text: false },
-      { name: 'loaf note', selector: '.home-intro__loaf .margin-note' },
+      // N4-01 (Valentin, 2026-12-22): on phones the loaf stands in the 4 and
+      // its note has no room above the ear, so it shows on wide screens only.
+      ...(isMobileViewport(page)
+        ? []
+        : [{ name: 'loaf note', selector: '.home-intro__loaf .margin-note' }]),
+      { name: 'tool wall', selector: '#equipment .tool-wall__sheet' },
       {
         name: 'dimension line',
         selector: '.home-intro__loaf .dimension-line .dimension-line__label',
