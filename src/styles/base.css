@@ -107,7 +107,6 @@ button {
 html {
   background-color: var(--concrete-tint);
   background-blend-mode: multiply;
-  background-image: url('/assets/concrete-a.jpg');
   background-image: image-set(
     url('/assets/concrete-a.avif') type('image/avif'),
     url('/assets/concrete-a.jpg') type('image/jpeg')
@@ -135,7 +134,6 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: url('/assets/concrete-b.jpg');
   background-image: image-set(
     url('/assets/concrete-b.avif') type('image/avif'),
     url('/assets/concrete-b.jpg') type('image/jpeg')
@@ -147,6 +145,23 @@ body::before {
   background-blend-mode: multiply;
   opacity: 0.5;
   animation: concrete-light var(--dur-light) linear infinite alternate;
+}
+
+/*
+ * JPEG fallback for browsers without image-set() type() (Safari below 17,
+ * docs/technik-check.md N10). A plain url() declaration before the image-set()
+ * one does not survive the build: the minifier keeps only the last
+ * background-image. Modern browsers skip this block and keep the AVIF. The
+ * test uses a string, not url(): nothing is fetched or link-checked.
+ */
+@supports not (background-image: image-set('x.avif' type('image/avif'))) {
+  html {
+    background-image: url('/assets/concrete-a.jpg');
+  }
+
+  body::before {
+    background-image: url('/assets/concrete-b.jpg');
+  }
 }
 
 @keyframes concrete-light {
