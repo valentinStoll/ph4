@@ -63,6 +63,16 @@ interface Props {
 const { entry } = Astro.props;
 const recipe = entry.data;
 /**
+ * The controls (`[data-recipe-controls]`) are rendered `hidden` so that
+ * without JS they stay away. recipeControls.ts reveals them, but a module
+ * runs after the first paint, and on phones the toggles then pushed the
+ * page down (Lighthouse CLS 0.134 on BR-01, docs/livegang-probe.md). This
+ * inline copy of that one step runs right after the controls are parsed,
+ * before the first paint; the module still does it (page swaps included).
+ */
+const revealControlsScript =
+  "document.querySelectorAll('[data-recipe-controls][hidden]').forEach(function (control) { control.hidden = false; });";
+/**
  * Photos (round 7, block 47). A recipe whose variants carry their own photos
  * (BR-01 Landbrot, BR-02 Dunkel mit Weizen + Dinkel) shows per variant its loaf
  * and crumb photo, or the calm "foto folgt" area; they switch with the Mehl
@@ -264,7 +274,7 @@ const pdfLinkData = {
         <FlourOverviewNote href={overviewHref} text={OVERVIEW_NOTE} />
       </div>
     )}
-
+    <script is:inline set:html={revealControlsScript} />
     <div class="recipe-body">
       <aside class="recipe-aside" aria-label="Stückliste und Schriftfeld">
         <PartsList
@@ -310,6 +320,7 @@ const pdfLinkData = {
             recommendedPlan={recipe.recommendedPlan}
             class="recipe-work__plan-toggle"
           />
+          <script is:inline set:html={revealControlsScript} />
         </div>
         <WorkPlan
           plans={recipe.plans}
