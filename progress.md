@@ -1694,3 +1694,8 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 - Text/content findings for Valentin (untouched): BR-05 step 030 note vs. starter already mixed in; type plate "angesetzt" + today's date reads as started today; handwriting "?" too high and "240 °C" as "24 0" in the Ciabatta PDF (font file); BR-05 "Kneten" image second line empty; visible "entwurf" marks (7 flour, 2 home, 1 starter), "foto folgt" on all recipes but toast.
 - Open for I2: aesthetik-echtheit.spec.ts:49 timed out in all projects; no full run after the last two test commits.
 - Copies gd, gd2. Started I2 integration (Opus).
+
+### N4 Erster Eindruck done
+- Commits 74b19af, 236b618, 0070461, 51ec9de. Page /aesthetik/nacht/erster-eindruck/: 9 stills beside the real pages at 1280/390: N4-01 loaf in front of a bigger logo; N4-02 dimension sheet (loaf in three views with the recipe's sizes) instead of the empty photo frame; N4-03 poster head (black block, BR-05); N4-04 dark field microscope on the starter; N4-05 flour title dusted through a stencil; N4-06 register of all 21 questions; N4-07 tool wall for equipment; N4-08 privacy "dreimal null"; N4-09 404 "soll und ist". Top 3: N4-02, N4-01, N4-04. Warns: at most one of the black fields (03, 05, 07) next to 04. 11 questions.
+- Note: drafts use cut-outs of the built real page (make-layers.mjs); rerun when the real page changes. My brief wrongly said "red" as signal colour; the agent correctly used the site's blue accent.
+- Copy n-erster-eindruck.
