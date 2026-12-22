@@ -1,0 +1,690 @@
+---
+/**
+ * Test page /aesthetik/nacht/grafiken/ (night round, order 2; Valentin,
+ * 2026-12-22: "Weitere Grafiken wie der Laib: 3–4 Stück, mit Animation. Die
+ * Motive suchst du aus."). Three motifs in the dots of the loaf, each with
+ * one film that follows the real process: the starter in its jar (two
+ * endings, a and b), the crumb, the sieve. Plan: docs/aesthetik/nacht/grafiken.md.
+ *
+ * The route exists only in `astro dev` and in the aesthetics build. "Heute"
+ * shows the real components of the site, unchanged; the places the films
+ * would take are mock-ups in this file. Texts are working texts, marked
+ * "entwurf"; nothing personal is invented.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import StarterJar from '../../../components/StarterJar.astro';
+import PhotoPlaceholder from '../../../components/PhotoPlaceholder.astro';
+import DrawingPatterns from '../../../components/DrawingPatterns.astro';
+import SieveDiagram from '../../../components/flour-page/SieveDiagram.astro';
+import { getStarter } from '../../../lib/recipes';
+import { withBase } from '../../../lib/url';
+import photoStarter from '../../../assets/photos/starter-glas.jpg';
+import photoCrumb from '../../../assets/photos/weizenbrot-krume-mittig.jpg';
+import StippleFilm from './StippleFilm.astro';
+import dotsStarterA from './assets/starter-a.bin?url';
+import dotsStarterB from './assets/starter-b.bin?url';
+import dotsCrumb from './assets/krume.bin?url';
+import dotsSieve from './assets/sieb.bin?url';
+import stillStarterA from './assets/starter-a.webp';
+import stillStarterB from './assets/starter-b.webp';
+import stillCrumb from './assets/krume.webp';
+import stillSieve from './assets/sieb.webp';
+
+const starter = (await getStarter()).data;
+const stages = starter.jarStages;
+
+/** Where the band and the doubled level meet the jar's right wall (make/scene-starter.mjs). */
+const JAR_MARKS = { wall: 83.5, start: 67.6, doubled: 48 };
+const jarMarkStyle = `--jar-wall: ${JAR_MARKS.wall}%; --jar-start: ${JAR_MARKS.start}%; --jar-doubled: ${JAR_MARKS.doubled}%`;
+
+const PROPOSALS = [
+  { id: 'N2-01', anchor: 'starter', title: 'Starter im Glas', place: 'Starter-Seite, Kopf' },
+  { id: 'N2-02', anchor: 'krume', title: 'Krume', place: 'Rezeptseite, Krume-Rahmen' },
+  { id: 'N2-03', anchor: 'sieb', title: 'Sieb', place: 'Mehl-Seite, Kopf' },
+];
+
+/** File sizes and dots, from make/make.mjs; frame time measured in tests (docs/aesthetik/nacht/grafiken.md). */
+const NUMBERS = [
+  {
+    name: 'Laib (heute, zum Vergleich)',
+    dots: '40 400',
+    file: '291 kB',
+    still: '125 kB',
+    time: '7,0 s',
+  },
+  { name: 'N2-01a Starter', dots: '12 600', file: '64 kB', still: '40 kB', time: '6,5 s' },
+  { name: 'N2-01b Starter, fällt', dots: '13 100', file: '67 kB', still: '36 kB', time: '8,5 s' },
+  { name: 'N2-02 Krume', dots: '19 400', file: '125 kB', still: '72 kB', time: '7,0 s' },
+  { name: 'N2-03 Sieb', dots: '24 600', file: '170 kB', still: '65 kB', time: '7,5 s' },
+];
+---
+
+<BaseLayout
+  title="Grafiken wie der Laib"
+  description="Testseite: drei weitere Punkt-Grafiken mit Animation."
+  noindex
+>
+  <DrawingPatterns />
+  <div class="page grafiken" data-grafiken-page>
+    <header class="grafiken__head">
+      <p class="t-mono grafiken__kicker">
+        <a href={withBase('/aesthetik/nacht/')}>nachtrunde</a>, testseite, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="grafiken__title">Grafiken wie der Laib</h1>
+      <p class="grafiken__lead">
+        Drei weitere Motive in den Punkten des Laibs. Jedes zeigt einen echten Vorgang und spielt
+        einmal, sobald es im Bild ist. Antippen spielt es neu. Bei reduzierter Bewegung steht das
+        Endbild.
+        <span class="draft-tag">entwurf</span>
+      </p>
+      <button type="button" class="grafiken__again t-mono" data-grafiken-again>
+        alle neu abspielen
+      </button>
+      <ol class="grafiken__index t-mono">
+        {PROPOSALS.map((proposal) => (
+          <li>
+            <a href={`#${proposal.anchor}`}>
+              <span>{proposal.id}</span>
+              <span>{proposal.title}</span>
+              <span class="grafiken__index-place">{proposal.place}</span>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="#zahlen">
+            <span>–</span>
+            <span>Zahlen</span>
+          </a>
+        </li>
+        <li>
+          <a href="#fragen">
+            <span>–</span>
+            <span>Fragen an Valentin</span>
+          </a>
+        </li>
+      </ol>
+    </header>
+
+    <!-- N2-01 -->
+    <section class="grafiken__section" id="starter" aria-labelledby="starter-titel">
+      <p class="t-mono grafiken__id">N2-01</p>
+      <h2 class="grafiken__name" id="starter-titel">
+        Starter im Glas
+      </h2>
+      <div class="grafiken__text">
+        <p>
+          Das Glas von der Seite, leicht von oben. Am Stand nach dem Füttern sitzt das Gummiband.
+          Der Starter steigt erst langsam, dann schnell, dann wieder langsam. An der Glaswand gehen
+          Blasen auf und wachsen, die Oberfläche wölbt sich.
+          <span class="draft-tag">entwurf</span>
+        </p>
+        <p>
+          Ort: Kopf der Starter-Seite, an Stelle des Glases aus Zeichen. Die Zeilen daneben bleiben.
+          Aufwand: klein, die Technik steht. Die Zeilen müssten mit dem Film mitlaufen.
+        </p>
+      </div>
+
+      <div class="grafiken__pair grafiken__pair--starter">
+        <figure class="grafiken__side grafiken__side--full">
+          <figcaption class="t-mono grafiken__label">heute</figcaption>
+          <div class="grafiken__today">
+            <StarterJar stages={stages} />
+          </div>
+        </figure>
+
+        <figure class="grafiken__side" data-proposal="N2-01a">
+          <figcaption class="t-mono grafiken__label">
+            N2-01a · bis zum Höchststand, 6,5 s
+          </figcaption>
+          <div class="jar-mock">
+            <div class="jar-mock__jar" style={jarMarkStyle}>
+              <StippleFilm
+                dots={dotsStarterA}
+                still={stillStarterA.src}
+                width={400}
+                height={540}
+                label="Gestippeltes Glas mit Starter, der bis zum Doppelten aufgeht"
+              />
+              <span class="jar-mock__mark jar-mock__mark--doubled t-mono" aria-hidden="true">
+                ×2
+              </span>
+              <span class="jar-mock__mark t-mono" aria-hidden="true">
+                start
+              </span>
+            </div>
+            <ol class="jar-mock__rows">
+              {stages.map((stage, index) => (
+                <li class:list={['jar-mock__row', index === 1 && 'jar-mock__row--now']}>
+                  <span class="t-mono">{stage.time}</span>
+                  <span class="jar-mock__stage">{stage.label}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <p class="grafiken__note">
+            Endet bei „verdoppelt, jetzt backen“. Das ist der Moment, um den es auf der Seite geht.
+          </p>
+        </figure>
+
+        <figure class="grafiken__side" data-proposal="N2-01b">
+          <figcaption class="t-mono grafiken__label">N2-01b · steigt und fällt, 8,5 s</figcaption>
+          <div class="jar-mock">
+            <div class="jar-mock__jar" style={jarMarkStyle}>
+              <StippleFilm
+                dots={dotsStarterB}
+                still={stillStarterB.src}
+                width={400}
+                height={540}
+                label="Gestippeltes Glas mit Starter, der aufgeht und wieder zusammenfällt"
+              />
+              <span class="jar-mock__mark jar-mock__mark--doubled t-mono" aria-hidden="true">
+                ×2
+              </span>
+              <span class="jar-mock__mark t-mono" aria-hidden="true">
+                start
+              </span>
+            </div>
+            <ol class="jar-mock__rows">
+              {stages.map((stage, index) => (
+                <li class:list={['jar-mock__row', index === 2 && 'jar-mock__row--now']}>
+                  <span class="t-mono">{stage.time}</span>
+                  <span class="jar-mock__stage">{stage.label}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <p class="grafiken__note">
+            Geht weiter bis „fällt wieder zusammen“: Erst sinkt die Kuppe ein, dann der Stand. Am
+            Glas bleibt der Rand des Höchststands stehen, mit Schlieren darunter.
+          </p>
+        </figure>
+      </div>
+
+      <figure class="grafiken__reference">
+        <Image
+          src={photoStarter}
+          width={240}
+          alt="Foto: mein aktiver Starter im Glas, von oben, mit Blasen."
+        />
+        <figcaption class="t-mono">vorbild: starter-glas.jpg (blasen, weizenvollkorn)</figcaption>
+      </figure>
+    </section>
+
+    <!-- N2-02 -->
+    <section class="grafiken__section" id="krume" aria-labelledby="krume-titel">
+      <p class="t-mono grafiken__id">N2-02</p>
+      <h2 class="grafiken__name" id="krume-titel">
+        Krume
+      </h2>
+      <div class="grafiken__text">
+        <p>
+          Ein Laib im Schnitt, von vorn. Der Film ist das Backen von innen: Der Teigling mit den
+          kleinen Blasen der Gare geht auf, viel mehr in die Höhe als in die Breite. Die Blasen
+          öffnen sich zu Poren, jede in ihrem Tempo. Dann klappt das Ohr hoch, zuletzt bräunt die
+          Kruste von außen nach innen.
+          <span class="draft-tag">entwurf</span>
+        </p>
+        <p>
+          Ort: der Krume-Rahmen auf Rezeptseiten, solange dort „foto folgt“ steht. Kommt das Foto,
+          geht die Grafik. Aufwand: klein. Zweiter möglicher Ort: neben dem Backschritt im
+          Arbeitsplan.
+        </p>
+      </div>
+
+      <div class="grafiken__pair">
+        <figure class="grafiken__side">
+          <figcaption class="t-mono grafiken__label">heute · rezept ohne krume-foto</figcaption>
+          <div class="crumb-mock detail-photo">
+            <PhotoPlaceholder />
+          </div>
+        </figure>
+
+        <figure class="grafiken__side" data-proposal="N2-02">
+          <figcaption class="t-mono grafiken__label">N2-02 · 7 s</figcaption>
+          <div class="crumb-mock crumb-mock--film">
+            <StippleFilm
+              dots={dotsCrumb}
+              still={stillCrumb.src}
+              width={760}
+              height={460}
+              label="Gestippelter Schnitt durch einen Laib: Die Poren öffnen sich beim Backen"
+            />
+            <p class="crumb-mock__caption t-mono">
+              <span class="crumb-mock__tag">schnitt</span>
+              krume, gezeichnet. foto folgt
+              <span class="draft-tag">entwurf</span>
+            </p>
+          </div>
+        </figure>
+      </div>
+
+      <figure class="grafiken__reference">
+        <Image
+          src={photoCrumb}
+          width={240}
+          alt="Foto: mein Weizenbrot im Anschnitt, mit offener Krume und Ohr."
+        />
+        <figcaption class="t-mono">vorbild: weizenbrot-krume-mittig.jpg (poren, ohr)</figcaption>
+      </figure>
+    </section>
+
+    <!-- N2-03 -->
+    <section class="grafiken__section" id="sieb" aria-labelledby="sieb-titel">
+      <p class="t-mono grafiken__id">N2-03</p>
+      <h2 class="grafiken__name" id="sieb-titel">
+        Sieb
+      </h2>
+      <div class="grafiken__text">
+        <p>
+          Vollkornschrot liegt im Sieb. Das Sieb wird gerüttelt, bei jedem Stoß fällt ein Schwall
+          Mehl durch, Korn für Korn. Unten wächst ein weicher Hügel. Im Sieb sinkt der Stand, und
+          was nicht durchpasst, bleibt liegen: die Kleie auf dem Drahtgewebe. Die Punkte sind hier
+          das Mehl selbst.
+          <span class="draft-tag">entwurf</span>
+        </p>
+        <p>
+          Ort: Kopf der Mehl-Seite. Am Handy steht dort heute keine Zeichnung, da wäre es das Bild
+          der Seite. Am Desktop bleibt die Zeichnung „Vom Korn in die Tüte“; das Sieb könnte vor
+          Kapitel 01 stehen. Aufwand: klein am Handy, mittel am Desktop (Platz finden).
+        </p>
+      </div>
+
+      <div class="grafiken__pair">
+        <figure class="grafiken__side">
+          <figcaption class="t-mono grafiken__label">
+            heute · kopf der mehl-seite (am handy ohne zeichnung)
+          </figcaption>
+          <div class="grafiken__today grafiken__today--scroll">
+            <SieveDiagram />
+          </div>
+        </figure>
+
+        <figure class="grafiken__side" data-proposal="N2-03">
+          <figcaption class="t-mono grafiken__label">N2-03 · 7,5 s</figcaption>
+          <div class="sieve-mock">
+            <StippleFilm
+              dots={dotsSieve}
+              still={stillSieve.src}
+              width={480}
+              height={572}
+              label="Gestippeltes Sieb: Mehl fällt durch und bildet einen Hügel, die Kleie bleibt im Sieb"
+            />
+            <span class="sieve-mock__word sieve-mock__word--bran t-mono" aria-hidden="true">
+              bleibt im sieb
+            </span>
+            <span class="sieve-mock__word sieve-mock__word--flour t-mono" aria-hidden="true">
+              fällt durch
+            </span>
+          </div>
+          <p class="grafiken__note">
+            Die zwei Wörter sind Entwürfe. <span class="draft-tag">entwurf</span>
+          </p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="grafiken__section" id="zahlen" aria-labelledby="zahlen-titel">
+      <h2 class="grafiken__name" id="zahlen-titel">
+        Zahlen
+      </h2>
+      <div class="grafiken__table-wrap">
+        <table class="grafiken__table t-mono">
+          <thead>
+            <tr>
+              <th scope="col">grafik</th>
+              <th scope="col">punkte</th>
+              <th scope="col">punkte-datei</th>
+              <th scope="col">endbild</th>
+              <th scope="col">dauer</th>
+            </tr>
+          </thead>
+          <tbody>
+            {NUMBERS.map((row) => (
+              <tr>
+                <th scope="row">{row.name}</th>
+                <td>{row.dots}</td>
+                <td>{row.file}</td>
+                <td>{row.still}</td>
+                <td>{row.time}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="grafiken__lead">
+        Alle drei sind kleiner als der Laib. Geladen wird nur die Datei der Seite, auf der die
+        Grafik steht. Ein Bild rechnet auch auf einem langsamen Handy in wenigen Millisekunden; die
+        Messung steht im Plan.
+        <span class="draft-tag">entwurf</span>
+      </p>
+    </section>
+
+    <section class="grafiken__section" id="fragen" aria-labelledby="fragen-titel">
+      <h2 class="grafiken__name" id="fragen-titel">
+        Fragen an Valentin
+      </h2>
+      <ol class="grafiken__questions">
+        <li>Starter: Ende a (Höchststand) oder b (fällt wieder zusammen)? (a / b)</li>
+        <li>
+          Starter: Soll das gestippelte Glas das Glas aus Zeichen im Kopf ersetzen? (ja / nein)
+        </li>
+        <li>Starter: Gummiband am Stand, bleibt es? (ja / nein)</li>
+        <li>
+          Krume: im Krume-Rahmen, solange das Foto fehlt, neben dem Backschritt, oder beides?
+          (rahmen / backschritt / beides / nein)
+        </li>
+        <li>Sieb: auf die Mehl-Seite? (handy / handy und desktop / nein)</li>
+        <li>Welche der drei zuerst einbauen? (01 / 02 / 03)</li>
+        <li>Ein viertes Motiv? Vorschlag: die Klinge schneidet den Teigling ein. (ja / nein)</li>
+      </ol>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .grafiken {
+    padding-block: var(--space-m) var(--page-end-gap);
+  }
+
+  .grafiken__kicker a,
+  .grafiken__index a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .grafiken__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--hero-title-size);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .grafiken__lead {
+    max-width: 62ch;
+    margin-top: var(--space-s);
+  }
+
+  .grafiken__again {
+    min-height: 44px;
+    margin-top: var(--space-s);
+    padding: 0 var(--space-s);
+    border: var(--rule) solid var(--ink);
+    cursor: pointer;
+  }
+
+  .grafiken__again:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .grafiken__index {
+    max-width: 62ch;
+    margin-top: var(--space-m);
+    border-top: var(--rule-thin) solid var(--ink);
+    list-style: none;
+  }
+
+  .grafiken__index a {
+    display: grid;
+    grid-template-columns: 7ch 1fr;
+    gap: 0 var(--space-xs);
+    align-items: center;
+    min-height: 44px;
+    padding-block: var(--space-2xs);
+    border-bottom: var(--rule-thin) solid var(--ink);
+    text-decoration: none;
+  }
+
+  .grafiken__index a:hover span:nth-child(2) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .grafiken__index-place {
+    grid-column: 2;
+  }
+
+  .grafiken__section {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-m);
+    border-top: var(--rule) solid var(--ink);
+    scroll-margin-top: var(--space-l);
+  }
+
+  .grafiken__name {
+    margin-top: var(--space-2xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 40px;
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .grafiken__text {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 62ch;
+    margin-top: var(--space-s);
+  }
+
+  .grafiken__pair {
+    display: grid;
+    gap: var(--space-l) var(--space-m);
+    margin-top: var(--space-l);
+  }
+
+  .grafiken__side {
+    min-width: 0;
+  }
+
+  .grafiken__label {
+    padding-bottom: var(--space-2xs);
+    margin-bottom: var(--space-s);
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  .grafiken__note {
+    max-width: 46ch;
+    margin-top: var(--space-s);
+  }
+
+  .grafiken__today--scroll {
+    overflow-x: auto;
+  }
+
+  .grafiken__reference {
+    max-width: 240px;
+    margin-top: var(--space-l);
+  }
+
+  .grafiken__reference img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .grafiken__reference figcaption {
+    margin-top: var(--space-2xs);
+  }
+
+  /* N2-01: the jar with its two marks, the stage rows beside or below it. */
+  .jar-mock {
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .jar-mock__jar {
+    position: relative;
+    width: min(100%, 330px);
+  }
+
+  .jar-mock__mark {
+    position: absolute;
+    left: calc(var(--jar-wall) + 2%);
+    top: var(--jar-start);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1;
+    transform: translateY(-50%);
+    white-space: nowrap;
+  }
+
+  .jar-mock__mark::before {
+    content: '';
+    width: 18px;
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .jar-mock__mark--doubled {
+    top: var(--jar-doubled);
+  }
+
+  /* Blue measures: the doubled level is the one blue line, as on the jar of today. */
+  .jar-mock__mark--doubled::before {
+    width: 26px;
+    border-top: var(--rule) solid var(--accent);
+  }
+
+  .jar-mock__rows {
+    border-top: var(--rule-thin) solid var(--ink);
+    list-style: none;
+  }
+
+  .jar-mock__row {
+    display: grid;
+    grid-template-columns: 7ch 1fr;
+    gap: var(--space-xs);
+    align-items: baseline;
+    padding-block: var(--space-2xs);
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  .jar-mock__stage {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 26px;
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .jar-mock__row--now .jar-mock__stage {
+    color: var(--accent);
+  }
+
+  /* N2-02: the crumb frame of a recipe page (DetailPhoto: 2px ink frame, caption bar). */
+  .crumb-mock {
+    max-width: 560px;
+  }
+
+  .crumb-mock--film {
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .crumb-mock--film :global(.stipple-film) {
+    margin: var(--space-s) var(--space-xs) var(--space-xs);
+    width: auto;
+  }
+
+  .crumb-mock__caption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px var(--space-xs);
+    align-items: center;
+    padding: var(--space-xs);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .crumb-mock__tag {
+    padding: 2px 6px;
+    border: var(--rule-thin) solid var(--ink);
+  }
+
+  /* N2-03: the sieve with its two words. */
+  .sieve-mock {
+    position: relative;
+    width: min(100%, 420px);
+    padding-block: var(--space-s);
+  }
+
+  .sieve-mock__word {
+    position: absolute;
+    right: 0;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .sieve-mock__word--bran {
+    top: 0;
+  }
+
+  .sieve-mock__word--flour {
+    bottom: 0;
+  }
+
+  .grafiken__table-wrap {
+    max-width: 100%;
+    margin-top: var(--space-m);
+    overflow-x: auto;
+  }
+
+  .grafiken__table {
+    min-width: 560px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .grafiken__table :is(th, td) {
+    padding: var(--space-2xs) var(--space-s) var(--space-2xs) 0;
+    border-bottom: var(--rule-thin) solid var(--ink);
+    font-weight: 400;
+    text-align: left;
+  }
+
+  .grafiken__table td {
+    text-align: right;
+  }
+
+  .grafiken__questions {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 62ch;
+    margin-top: var(--space-s);
+    padding-left: 1.4em;
+  }
+
+  @media (min-width: 900px) {
+    .grafiken__pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+
+    .grafiken__side--full {
+      grid-column: 1 / -1;
+    }
+
+    .jar-mock__rows {
+      max-width: 420px;
+    }
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../../../lib/pageInit';
+
+  // One button plays all films again: each film already plays again on a click.
+  onEachPageLoad('[data-grafiken-again]', (button) => {
+    const again = () => {
+      document
+        .querySelectorAll<HTMLElement>('[data-grafiken-page] [data-stipple-film]')
+        .forEach((film) => film.click());
+    };
+    button.addEventListener('click', again);
+    return () => button.removeEventListener('click', again);
+  });
+</script>
