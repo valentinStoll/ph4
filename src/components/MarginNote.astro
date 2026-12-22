@@ -319,6 +319,11 @@ const anchoredStyle = anchored
     stroke-linejoin: round;
   }
 
+  /* An arrow that a page draws smaller (the mill note on phones) keeps its line. */
+  .margin-note__arrow path {
+    vector-effect: non-scaling-stroke;
+  }
+
   .margin-note__arrow--mirrored {
     transform: scaleX(-1);
   }
@@ -347,10 +352,6 @@ const anchoredStyle = anchored
     width: 100%;
     height: 100%;
     overflow: visible;
-  }
-
-  .margin-note__shaft path {
-    vector-effect: non-scaling-stroke;
   }
 
   .margin-note__head {
