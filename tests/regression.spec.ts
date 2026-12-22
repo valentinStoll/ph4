@@ -98,7 +98,12 @@ test.describe('home /', () => {
       { name: 'starter box', selector: '.home-starter__full' },
       { name: 'starter heading', selector: '.home-starter__heading' },
       { name: 'starter sentence', selector: '.home-starter__intro' },
-      { name: 'jar', selector: '.home-starter__full .starter-jar__art', text: false },
+      // N2-01b (Valentin, 2026-12-22): the stippled jar.
+      {
+        name: 'jar',
+        selector: '.home-starter__full .starter-jar [data-stipple-film]',
+        text: false,
+      },
       { name: 'jar scale', selector: '.home-starter__full .starter-jar__scale-mark', min: 2 },
       { name: 'jar stages', selector: '.home-starter__full .starter-jar__stage', min: 3 },
       { name: 'starter button', selector: '.home-starter__button' },
@@ -119,7 +124,7 @@ test.describe('home /', () => {
     await open(page, '');
     await expect(page).toHaveScreenshot('home.png', {
       ...SHOT,
-      mask: [page.locator('.starter-jar__art-wrap')],
+      mask: [page.locator('.starter-jar__film-wrap')],
     });
   });
 });
@@ -131,7 +136,7 @@ test.describe('starter /starter/', () => {
       { name: 'code', selector: '.page-hero__code' },
       { name: 'title', selector: '.page-hero__name' },
       { name: 'subtitle', selector: '.page-hero__subtitle' },
-      { name: 'jar', selector: '.starter-jar__art', text: false },
+      { name: 'jar', selector: '.starter-jar [data-stipple-film]', text: false },
       { name: 'jar note', selector: '.starter-jar .margin-note' },
       { name: 'stage note', selector: '.starter-jar__stage-note' },
       { name: 'section notes', selector: '.starter-work__note', min: 2 },
@@ -155,7 +160,7 @@ test.describe('starter /starter/', () => {
       // The type plate's date is written by an inline script on every visit
       // (today's date), so only that one field is masked.
       mask: [
-        page.locator('.starter-jar__art-wrap'),
+        page.locator('.starter-jar__film-wrap'),
         page.locator('.title-block'),
         page.locator('[data-type-plate-date]'),
       ],

@@ -176,8 +176,9 @@ test('landscape: the active row photo is at most 0.6 x the viewport height', asy
 test('landscape: starter jar and 404 loaf are capped by height', async ({ page }) => {
   await page.goto(`${basePath()}starter/`);
   await page.evaluate(() => document.fonts.ready);
+  // The stippled jar (N2-01b, Valentin 2026-12-22).
   const jar = await page
-    .locator('.starter-jar__art')
+    .locator('.starter-jar [data-stipple-film]')
     .first()
     .evaluate((el) => el.getBoundingClientRect().height);
   expect(jar).toBeLessThanOrEqual(JAR_MAX_VH * viewportHeight(page));
@@ -223,7 +224,7 @@ for (const size of SMALL_LANDSCAPES) {
     await page.goto(`${basePath()}starter/`);
     await page.evaluate(() => document.fonts.ready);
     const jar = await page
-      .locator('.starter-jar__art')
+      .locator('.starter-jar [data-stipple-film]')
       .first()
       .evaluate((el) => el.getBoundingClientRect().height);
     expect(jar).toBeLessThanOrEqual(vh);

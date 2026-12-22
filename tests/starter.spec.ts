@@ -49,26 +49,30 @@ test('home starter sentence is Valentin’s (round 6, block 32)', async ({ page 
   );
 });
 
-test('jar animates, or stays static under reduced motion', async ({ page }, testInfo) => {
-  const jar = page.locator('[data-starter-jar]');
+// Night round N2-01b (Valentin, 2026-12-22: "N2-01b ist gut, übernehmen"):
+// the jar is a stippled film that plays once in view.
+test('jar plays, or shows its last frame under reduced motion', async ({ page }, testInfo) => {
+  const film = page.locator('[data-starter-jar] [data-stipple-film]');
   const reduced = testInfo.project.name.includes('reduced');
-  await expect(jar).toHaveAttribute('data-running', String(!reduced));
-  if (!reduced) {
-    const first = await jar.locator('[data-starter-jar-art]').textContent();
+  if (reduced) {
+    await expect(film).toHaveCSS('background-image', /starter\.webp/);
+    expect(await film.getAttribute('data-film-state')).toBeNull();
+  } else {
+    await film.scrollIntoViewIfNeeded();
     await expect
-      .poll(async () => jar.locator('[data-starter-jar-art]').textContent(), { timeout: 3000 })
-      .not.toBe(first);
+      .poll(() => film.getAttribute('data-film-state'), { timeout: 5000 })
+      .toMatch(/^(playing|done)$/);
   }
 });
 
-test('hero and the whole jar art are in the first screen (laptop, desktop)', async ({
+test('hero and the whole jar are in the first screen (laptop, desktop)', async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name.startsWith('mobile'), 'desktop rule');
   const viewport = page.viewportSize()!;
   const heroBox = (await page.locator('.page-hero').boundingBox())!;
   expect(heroBox.y + heroBox.height).toBeLessThanOrEqual(viewport.height);
-  const jarBox = (await page.locator('[data-starter-jar-art]').boundingBox())!;
+  const jarBox = (await page.locator('.starter-jar [data-stipple-film]').boundingBox())!;
   expect(jarBox.y + jarBox.height).toBeLessThanOrEqual(viewport.height);
 });
 

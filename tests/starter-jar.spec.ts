@@ -2,162 +2,70 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 
-// Starter jar (task 2.3) on the internal check page.
+// Starter jar on the internal check page. Since the night round the jar is
+// the stippled film N2-01b (Valentin, 2026-12-22: "N2-01b ist gut,
+// übernehmen"): it plays once in view, rises to double and falls back; the
+// rhythm rows follow it; a tap replays it; reduced motion shows the last frame.
 const PAGE = `${basePath()}test/starter-jar/`;
-const BEAT_MS = 350;
-const LOOP_MS = 16_800;
+const FILM_MS = 8500;
 
-interface JarState {
-  art: string;
-  stage: number;
-  level: number;
-  /** data-stage-index of the highlighted (accent) row. */
-  highlighted: number[];
-  /** The "×2" tick is the blue level mark. */
-  markBlue: boolean;
-}
-
-async function readJar(page: Page): Promise<JarState> {
+/** data-stage-index of the rows drawn in the accent colour. */
+async function highlightedRows(page: Page): Promise<number[]> {
   return page.evaluate(() => {
     const root = document.querySelector<HTMLElement>('[data-starter-jar]')!;
-    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
     const probe = document.createElement('span');
-    probe.style.color = accent;
+    probe.style.color = getComputedStyle(document.documentElement).getPropertyValue('--accent');
     document.body.append(probe);
-    const accentRgb = getComputedStyle(probe).color;
+    const accent = getComputedStyle(probe).color;
     probe.remove();
-    const highlighted = [...root.querySelectorAll<HTMLElement>('[data-stage-index]')]
-      .filter((row) => getComputedStyle(row).color === accentRgb)
+    return [...root.querySelectorAll<HTMLElement>('[data-stage-index]')]
+      .filter((row) => getComputedStyle(row).color === accent)
       .map((row) => Number(row.dataset.stageIndex));
-    const mark = root.querySelector('.starter-jar__tick--double')!;
-    return {
-      markBlue: getComputedStyle(mark).borderTopColor === accentRgb,
-      art: root.querySelector('[data-starter-jar-art]')!.textContent ?? '',
-      stage: Number(root.dataset.stage),
-      level: Number(root.dataset.level),
-      highlighted,
-    };
   });
 }
 
-/** Row (0 = top) of the highest starter character in the jar. */
-function surfaceRow(art: string): number {
-  return art.split('\n').findIndex((line) => /[~:oO]/.test(line));
-}
+const filmState = (page: Page) =>
+  page.locator('[data-starter-jar] [data-stipple-film]').getAttribute('data-film-state');
 
-test('jar loops in 16.8 s, bubbles climb, the rows and the ×2 mark follow its level', async ({
-  page,
-}, testInfo) => {
-  test.skip(testInfo.project.name.endsWith('-reduced'), 'animation runs without reduced motion');
-  // Paused fake clock: timers only advance through runFor.
-  await page.clock.install({ time: 0 });
-  await page.clock.pauseAt(1_000);
+test('the film plays once in view and the rows follow it', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.endsWith('-reduced'), 'motion only');
+  test.setTimeout(30_000);
   await page.goto(PAGE);
-  const serverFrame = await readJar(page);
   await page.locator('[data-starter-jar]').scrollIntoViewIfNeeded();
-  // The IntersectionObserver starts the timer at the level of the server
-  // frame (the hold at the peak), so the first draw only adds bubbles.
-  await expect(page.locator('[data-starter-jar]')).toHaveAttribute('data-running', 'true');
-  await page.clock.runFor(BEAT_MS / 2);
+  await expect.poll(() => filmState(page), { timeout: 5000 }).toBe('playing');
+  await expect.poll(() => highlightedRows(page), { timeout: 2000 }).toEqual([0]);
+  await expect.poll(() => highlightedRows(page), { timeout: FILM_MS }).toEqual([1]);
+  await expect.poll(() => highlightedRows(page), { timeout: FILM_MS }).toEqual([2]);
+  await expect.poll(() => filmState(page), { timeout: FILM_MS }).toBe('done');
+  // No loop: the last frame stays.
+  await page.waitForTimeout(1500);
+  expect(await filmState(page)).toBe('done');
+  expect(await highlightedRows(page)).toEqual([2]);
 
-  const start = await readJar(page);
-  expect(start.stage).toBe(1);
-  expect(start.highlighted).toEqual([1]);
-  expect(start.level).toBe(serverFrame.level);
-  expect(surfaceRow(start.art)).toBe(surfaceRow(serverFrame.art));
-
-  const samples: JarState[] = [start];
-  for (let elapsed = BEAT_MS; elapsed <= LOOP_MS; elapsed += BEAT_MS) {
-    await page.clock.runFor(BEAT_MS);
-    samples.push(await readJar(page));
-  }
-
-  for (const sample of samples) {
-    // Exactly one row is highlighted and it is the jar's stage.
-    expect(sample.highlighted).toEqual([sample.stage]);
-    // The blue level mark stands on "×2" exactly while the starter has doubled.
-    expect(sample.markBlue).toBe(sample.stage === 1);
-    // The starter is made of the four characters only.
-    expect(sample.art).toMatch(/^[\s:oO~]+$/);
-  }
-
-  // During the hold the level stays, but the bubbles move.
-  const hold = samples.slice(0, 10);
-  expect(new Set(hold.map((sample) => sample.level)).size).toBe(1);
-  expect(new Set(hold.map((sample) => sample.art)).size).toBeGreaterThan(5);
-
-  const peak = samples.reduce((best, sample) => (sample.level > best.level ? sample : best));
-  const trough = samples.reduce((low, sample) => (sample.level < low.level ? sample : low));
-  expect(peak.level).toBeGreaterThan(0.8);
-  // The surface at the peak is clearly higher (smaller row) than when fed.
-  expect(surfaceRow(peak.art)).toBeLessThan(surfaceRow(trough.art) - 10);
-
-  // Every stage occurs, in order 1 → 2 → 0 → 1 within one loop.
-  const stages = samples.map((sample) => sample.stage);
-  const changes = stages.filter((stage, i) => i === 0 || stage !== stages[i - 1]);
-  expect(changes).toEqual([1, 2, 0, 1]);
-
-  // Period: after 16.8 s (48 beats) level and stage repeat; the bubbles
-  // climb on their own beat.
-  const last = samples[samples.length - 1];
-  expect(last.level).toBe(start.level);
-  expect(last.stage).toBe(start.stage);
-  expect(surfaceRow(last.art)).toBe(surfaceRow(start.art));
+  // A tap on the finished film plays it again from "gefüttert".
+  await page.locator('[data-starter-jar] [data-stipple-film]').click();
+  await expect.poll(() => filmState(page), { timeout: 2000 }).toBe('playing');
+  expect(await highlightedRows(page)).toEqual([0]);
 });
 
-test('jar pauses while offscreen', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name.endsWith('-reduced'), 'animation runs without reduced motion');
-  await page.clock.install();
-  await page.setViewportSize({ width: 1280, height: 900 });
+test('reduced motion: the last frame as an image, the last row', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(PAGE);
-  await page.locator('[data-starter-jar]').scrollIntoViewIfNeeded();
-  await expect(page.locator('[data-starter-jar]')).toHaveAttribute('data-running', 'true');
-  await page.clock.runFor(BEAT_MS * 10);
-  await page.evaluate(() => {
-    const spacer = document.createElement('div');
-    spacer.style.height = '5000px';
-    document.querySelector('main')!.prepend(spacer);
-    window.scrollTo(0, 0);
-  });
-  await expect(page.locator('[data-starter-jar]')).toHaveAttribute('data-running', 'false');
-  const hidden = await readJar(page);
-  await page.clock.runFor(BEAT_MS * 20);
-  expect((await readJar(page)).art).toBe(hidden.art);
-});
-
-test('reduced motion: static jar, no row cycling', async ({ page }, testInfo) => {
-  test.skip(!testInfo.project.name.endsWith('-reduced'), 'reduced-motion projects only');
-  // Paused fake clock: timers only advance through runFor.
-  await page.clock.install({ time: 0 });
-  await page.clock.pauseAt(1_000);
-  await page.goto(PAGE);
-  await page.locator('[data-starter-jar]').scrollIntoViewIfNeeded();
-  const first = await readJar(page);
-  // Representative frame: doubled, near the peak, that row highlighted.
-  expect(first.stage).toBe(1);
-  expect(first.level).toBeGreaterThan(0.8);
-  expect(first.highlighted).toEqual([1]);
-  for (let i = 0; i < 6; i++) {
-    await page.clock.runFor(2_500);
-    const later = await readJar(page);
-    expect(later.art).toBe(first.art);
-    expect(later.stage).toBe(1);
-    expect(later.highlighted).toEqual([1]);
-    expect(later.markBlue).toBe(true);
-  }
-  await expect(page.locator('[data-starter-jar]')).not.toHaveAttribute('data-running', 'true');
+  const film = page.locator('[data-starter-jar] [data-stipple-film]');
+  await expect(film).toHaveCSS('background-image', /starter\.webp/);
+  await expect(film.locator('canvas')).toBeHidden();
+  await page.waitForTimeout(1000);
+  expect(await film.getAttribute('data-film-state')).toBeNull();
+  expect(await highlightedRows(page)).toEqual([2]);
 });
 
 test('jar fits its column and has a text alternative', async ({ page }) => {
   await page.goto(PAGE);
-  const art = page.locator('[data-starter-jar-art]');
-  await expect(art).toHaveAttribute('role', 'img');
-  await expect(art).toHaveAttribute('aria-label', /ASCII-Glas mit Starter/);
-  await expect(page.getByRole('img', { name: /ASCII-Glas mit Starter/ })).toHaveCount(1);
+  await expect(page.getByRole('img', { name: /Glas mit Starter/ })).toHaveCount(1);
   const fits = await page.locator('[data-starter-jar]').evaluate((jar) => {
     const figure = jar.querySelector('figure')!.getBoundingClientRect();
-    const wrap = jar.querySelector('.starter-jar__art-wrap')!.getBoundingClientRect();
-    return wrap.left >= figure.left - 1 && wrap.right <= figure.right + 1;
+    const film = jar.querySelector('[data-stipple-film]')!.getBoundingClientRect();
+    return film.left >= figure.left - 1 && film.right <= figure.right + 1 && film.height > 100;
   });
   expect(fits).toBe(true);
   // Row labels come from the starter content.
@@ -168,34 +76,30 @@ test('jar fits its column and has a text alternative', async ({ page }) => {
   ]);
 });
 
-test('drawn glass: 2 px line, scale with one blue line, no stage word inside', async ({ page }) => {
-  // The still frame: doubled, so the level mark stands on "×2".
+test('scale: "start" and "×2" with the one blue line, no stage word in the glass', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(PAGE);
   const jar = page.locator('[data-starter-jar]');
-  await expect(jar.locator('.starter-jar__glass')).toHaveCSS('border-bottom-width', '2px');
   await expect(jar.locator('.starter-jar__scale-mark')).toHaveText(['start', '×2']);
-  const accent = await page.evaluate(() => {
+  const marks = await jar.locator('.starter-jar__scale-mark').evaluateAll((elements) => {
     const probe = document.createElement('span');
     probe.style.color = getComputedStyle(document.documentElement).getPropertyValue('--accent');
     document.body.append(probe);
-    const color = getComputedStyle(probe).color;
+    const accent = getComputedStyle(probe).color;
     probe.remove();
-    return color;
+    return elements.map((mark) => ({
+      top: mark.getBoundingClientRect().top,
+      blue: getComputedStyle(mark, '::before').borderTopColor === accent,
+    }));
   });
-  const blueTicks = await jar
-    .locator('.starter-jar__tick')
-    .evaluateAll(
-      (ticks, color) => ticks.filter((tick) => getComputedStyle(tick).borderTopColor === color),
-      accent,
-    );
-  expect(blueTicks).toHaveLength(1);
+  // "×2" stands above "start", and only "×2" is blue.
+  expect(marks[1].top).toBeLessThan(marks[0].top);
+  expect(marks.map((mark) => mark.blue)).toEqual([false, true]);
   // The stage is named by the rows beside the jar only (Valentin, 2026-12-21).
   const figureText = ((await jar.locator('figure').textContent()) ?? '').toLowerCase();
   for (const label of await jar.locator('.starter-jar__label').allTextContents()) {
     expect(figureText).not.toContain(label.trim().toLowerCase());
   }
-  // No legend under the glass (Valentin, 2026-12-21: "Glas: keine Legende").
-  await expect(jar.locator('.starter-jar__legend')).toHaveCount(0);
-  expect(figureText).not.toContain('kleine blase');
 });

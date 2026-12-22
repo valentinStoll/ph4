@@ -342,14 +342,15 @@ test.describe('9. home structure', () => {
         .locator('.starter-jar__scale-mark')
         .evaluateAll((marks) => marks.map((mark) => mark.getBoundingClientRect().top));
       expect(double).toBeLessThan(start);
-      // "start" sits on the line of its long tick at the glass.
+      // "start" sits on the rubber band of the stippled jar (N2-01b, Valentin
+      // 2026-12-22), 67.6 % down the film's frame (src/lib/starterFilm.ts).
       const offset = await page
         .locator('[data-starter-jar]')
         .first()
         .evaluate((jar) => {
-          const tick = jar.querySelector('.starter-jar__tick--start')!.getBoundingClientRect();
+          const film = jar.querySelector('[data-stipple-film]')!.getBoundingClientRect();
           const mark = jar.querySelector('.starter-jar__scale-mark')!.getBoundingClientRect();
-          return Math.abs(tick.top - (mark.top + mark.height / 2));
+          return Math.abs(film.top + film.height * 0.676 - (mark.top + mark.height / 2));
         });
       expect(offset).toBeLessThanOrEqual(3);
     }

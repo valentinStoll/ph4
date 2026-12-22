@@ -1,43 +1,29 @@
 ---
 /**
- * Starter section body (SPEC §4 item 4, Final-Start): the drawn jar on the
- * left, rhythm rows on the right, highlighted in sync with the jar.
+ * Starter section body (SPEC §4 item 4, Final-Start): the jar on the left,
+ * rhythm rows on the right, highlighted in step with the jar.
  *
- * - The glass is a 2 px line of the drawing family (aesthetics round, 2203c):
- *   open rim, 1 px scale ticks at the right wall, "×2" as the one blue line.
- *   Line and characters share one grid, so they fit at every size.
- * - The starter inside is text of four characters (src/lib/starterJar.ts).
- *   Motion (2306b): every place keeps its character, the level climbs one
- *   row per beat with a hold at the peak (16.8 s loop), bubbles climb as
- *   gaps and burst at the surface. No legend (Valentin, 2026-12-21: "Glas:
- *   keine Legende. Die Blasen passen.").
+ * - The jar is the stippled film of the night round (N2-01b; Valentin,
+ *   2026-12-22: "N2-01b ist gut, übernehmen"), replacing the jar of
+ *   characters: the starter rises to double after feeding and falls back,
+ *   the rim of the high level stays on the glass. Dots: public/assets/films/
+ *   starter.bin, last frame starter.webp (written by
+ *   src/aesthetik/nacht/grafiken/make/), runtime src/components/StippleFilm.astro.
+ *   It plays once when in view, a tap replays it, reduced motion and no
+ *   script show the last frame.
+ * - The rows follow the film (src/lib/starterFilm.ts): "gefüttert" while it
+ *   rises, "verdoppelt" around the high level, "fällt wieder zusammen" from
+ *   the fall on and in the last frame.
  * - Scale labels right of the jar like on a measuring jug (Valentin round 5):
- *   "start" at the fed level, "×2" at the doubled level. The stage itself is
- *   named only by the rows beside the jar, not inside the glass (Valentin,
- *   2026-12-21: "ohne den doppelten Text im Glas selbst").
- * - The server renders a static frame (doubled stage), so without JS and
- *   under reduced motion nothing moves and no timer starts.
- * - The inline script animates every `[data-starter-jar]` and pauses while
- *   it is offscreen or the tab is hidden.
+ *   "start" at the fed level, "×2" at the doubled level with the one blue
+ *   line. No legend in the glass (Valentin, 2026-12-21).
  *
  * Slots: default (heading + text above the rows), `actions` (button below
  * the rows).
  */
 import MarginNote from './MarginNote.astro';
-import {
-  JAR_BOTTOM,
-  JAR_COLS,
-  JAR_DOUBLE_ROW,
-  JAR_LEFT,
-  JAR_RIGHT,
-  JAR_ROWS,
-  JAR_STAGE_COUNT,
-  JAR_START_ROW,
-  JAR_STILL_BEAT,
-  JAR_TICK_ROWS,
-  JAR_TOP,
-  renderJarFrame,
-} from '../lib/starterJar';
+import StippleFilm from './StippleFilm.astro';
+import { STARTER_FILM } from '../lib/starterFilm';
 
 interface Stage {
   label: string;
@@ -56,54 +42,29 @@ interface Props {
 }
 
 const { stages, stageNotes = false, class: extraClass } = Astro.props;
-if (stages.length !== JAR_STAGE_COUNT) {
-  throw new Error(`StarterJar needs ${JAR_STAGE_COUNT} stages, got ${stages.length}`);
+if (stages.length !== STARTER_FILM.stageStarts.length) {
+  throw new Error(
+    `StarterJar needs ${STARTER_FILM.stageStarts.length} stages, got ${stages.length}`,
+  );
 }
-
-const frame = renderJarFrame(JAR_STILL_BEAT, { bubbles: false });
-const gridVariables = [
-  `--jar-cols: ${JAR_COLS}`,
-  `--jar-rows: ${JAR_ROWS}`,
-  `--jar-left: ${JAR_LEFT}`,
-  `--jar-right: ${JAR_RIGHT}`,
-  `--jar-top: ${JAR_TOP}`,
-  `--jar-bottom: ${JAR_BOTTOM}`,
-].join('; ');
+const { marks } = STARTER_FILM;
+const markStyle = `--jar-wall: ${marks.wall}%; --jar-start: ${marks.start}%; --jar-double: ${marks.double}%`;
 ---
 
-<div
-  class:list={['starter-jar', extraClass]}
-  data-starter-jar
-  data-stage={frame.stage}
-  data-level={frame.level.toFixed(2)}
->
+<div class:list={['starter-jar', extraClass]} data-starter-jar data-stage={STARTER_FILM.stillStage}>
   <figure class="starter-jar__figure">
-    <div class="starter-jar__art-wrap" style={gridVariables}>
-      <pre
-        class="starter-jar__art"
-        role="img"
-        aria-label="ASCII-Glas mit Starter, der aufgeht und wieder fällt."
-        data-starter-jar-art
-      >{frame.art}</pre>
-      <span class="starter-jar__glass" aria-hidden="true">
-        {JAR_TICK_ROWS.map((row) => (
-          <span
-            class:list={[
-              'starter-jar__tick',
-              row === JAR_START_ROW && 'starter-jar__tick--start',
-              row === JAR_DOUBLE_ROW && 'starter-jar__tick--double',
-            ]}
-            style={`--tick-row: ${row}`}
-          />
-        ))}
-      </span>
+    <div class="starter-jar__film-wrap" style={markStyle}>
+      <StippleFilm
+        dots={STARTER_FILM.dots}
+        still={STARTER_FILM.still}
+        width={STARTER_FILM.width}
+        height={STARTER_FILM.height}
+        label="Gezeichnetes Glas mit Starter: Er geht nach dem Füttern auf das Doppelte auf und fällt wieder zusammen."
+        class="starter-jar__film"
+      />
       <span class="starter-jar__scale" aria-hidden="true" data-jar-scale>
-        <span class="starter-jar__scale-mark" style={`--mark-row: ${JAR_START_ROW}`}>
-          start
-        </span>
-        <span class="starter-jar__scale-mark" style={`--mark-row: ${JAR_DOUBLE_ROW}`}>
-          ×2
-        </span>
+        <span class="starter-jar__scale-mark starter-jar__scale-mark--start">start</span>
+        <span class="starter-jar__scale-mark starter-jar__scale-mark--double">×2</span>
       </span>
     </div>
   </figure>
@@ -149,93 +110,50 @@ const gridVariables = [
 </div>
 
 <script>
-  import { REDUCED_MOTION_QUERY, onEachPageLoad } from '../lib/pageInit';
-  import { JAR_BEAT_MS, JAR_STILL_BEAT, renderJarFrame } from '../lib/starterJar';
+  import { onEachPageLoad } from '../lib/pageInit';
+  import { STARTER_FILM, starterStageAt } from '../lib/starterFilm';
 
-  const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
+  /** The rows follow the film: its states come from StippleFilm.astro. */
+  function followFilm(root: HTMLElement) {
+    const film = root.querySelector<HTMLElement>('[data-stipple-film]');
+    if (!film) return;
+    let frame = 0;
+    let startedAt = 0;
 
-  /** Animates one jar; the cleanup stops the timer and drops all listeners. */
-  function animateJar(root: HTMLElement) {
-    const art = root.querySelector<HTMLElement>('[data-starter-jar-art]');
-    if (!art) return;
-    // The static server frame stays as long as the jar has not moved.
-    const staticArt = art.textContent ?? '';
-    const staticStage = root.dataset.stage ?? '';
-    const staticLevel = root.dataset.level ?? '';
-    // Start at the level of the server frame (the start of the hold at the
-    // peak), so the first draw only adds the bubbles.
-    let beat = JAR_STILL_BEAT;
-    let timer: number | undefined;
-    let onScreen = false;
-
-    function draw() {
-      const frame = renderJarFrame(beat);
-      if (art!.textContent !== frame.art) art!.textContent = frame.art;
-      root.dataset.stage = String(frame.stage);
-      root.dataset.level = frame.level.toFixed(2);
+    function show(stage: number) {
+      root.dataset.stage = String(stage);
     }
 
-    function stop() {
-      window.clearInterval(timer);
-      timer = undefined;
-    }
-
-    function update() {
-      const shouldRun = onScreen && !document.hidden && !reducedMotion.matches;
-      if (shouldRun && timer === undefined) {
-        draw();
-        timer = window.setInterval(() => {
-          beat += 1;
-          draw();
-        }, JAR_BEAT_MS);
-      } else if (!shouldRun && timer !== undefined) {
-        stop();
+    function tick(now: number) {
+      const progress = (now - startedAt) / STARTER_FILM.durationMs;
+      show(starterStageAt(progress));
+      if (progress < 1 && film!.dataset.filmState === 'playing') {
+        frame = requestAnimationFrame(tick);
       }
-      // State hook for tests and debugging.
-      root.dataset.running = String(timer !== undefined);
     }
 
-    function onMotionPreferenceChange() {
-      if (reducedMotion.matches) {
-        art!.textContent = staticArt;
-        root.dataset.stage = staticStage;
-        root.dataset.level = staticLevel;
-      }
-      update();
+    function follow() {
+      cancelAnimationFrame(frame);
+      const state = film!.dataset.filmState;
+      if (state === 'first') show(0);
+      else if (state === 'playing') {
+        startedAt = performance.now();
+        show(0);
+        frame = requestAnimationFrame(tick);
+      } else show(STARTER_FILM.stillStage);
     }
 
-    const observer = new IntersectionObserver((entries) => {
-      onScreen = entries.some((entry) => entry.isIntersecting);
-      update();
-    });
-    observer.observe(root);
-    const listeners = new AbortController();
-    document.addEventListener('visibilitychange', update, { signal: listeners.signal });
-    reducedMotion.addEventListener('change', onMotionPreferenceChange, {
-      signal: listeners.signal,
-    });
-
+    const observer = new MutationObserver(follow);
+    observer.observe(film, { attributes: true, attributeFilter: ['data-film-state'] });
+    if (film.dataset.filmState) follow();
     return () => {
       observer.disconnect();
-      stop();
-      listeners.abort();
+      cancelAnimationFrame(frame);
     };
   }
 
-  onEachPageLoad('[data-starter-jar]', animateJar);
+  onEachPageLoad('[data-starter-jar]', followFilm);
 </script>
-
-<style is:global>
-  /* Martian Mono 500 for the jar's characters: ink, not grey, one step
-   * heavier than the 400 of the text. Loaded only where the jar is. */
-  @font-face {
-    font-family: 'Martian Mono Jar';
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
-    src: url('@fontsource/martian-mono/files/martian-mono-latin-500-normal.woff2') format('woff2');
-  }
-</style>
 
 <style>
   /* Final-Start: 5fr / 7fr, 56px gap, centred vertically. */
@@ -251,98 +169,44 @@ const gridVariables = [
     container-type: inline-size;
   }
 
-  /* The character grid: 0.7em per column (Martian Mono advance), 1.1em per
-   * row. 13 px, smaller only when the column is narrower than the art or the
-   * art would be taller than half the viewport (the whole jar stays in the
-   * first screen of the starter page at 1280 × 800). */
-  .starter-jar__art-wrap {
-    --jar-font-size: min(
-      13px,
-      100cqi / (var(--jar-cols) * 0.7),
-      calc(50vh / (var(--jar-rows) * 1.1))
-    );
+  /* The film: as wide as the column allows, at most 330 px, and never
+   * taller than half the viewport (the whole jar stays in the first screen
+   * of the starter page at 1280 × 800). 400 × 540 is the film's frame. */
+  .starter-jar__film-wrap {
     position: relative;
-    width: fit-content;
-    font-family: 'Martian Mono Jar', var(--font-mono);
-    font-weight: 500;
-    font-size: var(--jar-font-size);
-    color: var(--ink);
+    width: min(100%, 330px, calc(50vh * 400 / 540));
   }
 
-  .starter-jar__art {
-    margin: 0;
-    font: inherit;
-    line-height: 1.1;
-    color: inherit;
-    white-space: pre;
-  }
-
-  /* The glass as a 2 px line around the starter's columns and rows. */
-  .starter-jar__glass {
-    position: absolute;
-    left: calc((var(--jar-left) + 0.5) * 0.7em - 1px);
-    top: calc(var(--jar-top) * 1.1em);
-    width: calc((var(--jar-right) - var(--jar-left)) * 0.7em + 2px);
-    height: calc((var(--jar-bottom) - var(--jar-top) + 0.5) * 1.1em);
-    box-sizing: border-box;
-    border: 2px solid currentColor;
-    border-top: 0;
-    /* The rounded foot of the glass is part of the drawing; radii stand in
-       variables (smoke.spec: built CSS stays flat). */
-    --jar-foot-radius: 0.9em;
-    border-radius: 0 0 var(--jar-foot-radius) var(--jar-foot-radius);
-  }
-
-  /* The open rim: two short lips turned outwards. */
-  .starter-jar__glass::before,
-  .starter-jar__glass::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    width: 0.7em;
-    border-top: 2px solid currentColor;
-  }
-
-  .starter-jar__glass::before {
-    right: 100%;
-  }
-
-  .starter-jar__glass::after {
-    left: 100%;
-  }
-
-  /* The scale: 1 px ticks outside the right wall, on the rows of the characters. */
-  .starter-jar__tick {
-    position: absolute;
-    left: 100%;
-    top: calc((var(--tick-row) - var(--jar-top) + 0.5) * 1.1em);
-    width: 0.8em;
-    border-top: 1px solid currentColor;
-  }
-
-  .starter-jar__tick--start {
-    width: 2em;
-  }
-
-  /* "×2" is the one blue line: the level mark snaps onto it in one step
-   * while the starter has doubled (2306b), and stands there in the still
-   * frame. */
-  .starter-jar__tick--double {
-    width: 2em;
-  }
-
-  .starter-jar[data-stage='1'] .starter-jar__tick--double {
-    margin-top: -0.5px;
-    border-top: 2px solid var(--accent);
-  }
-
-  /* "start" and "×2" at the ends of their ticks. */
+  /* "start" and "×2" right of the glass wall, at their levels in the frame
+   * (src/lib/starterFilm.ts). */
   .starter-jar__scale-mark {
     position: absolute;
-    left: calc((var(--jar-right) + 4) * 0.7em);
-    top: calc(var(--mark-row) * 1.1em);
-    line-height: 1.1;
+    left: calc(var(--jar-wall) + 2%);
+    top: var(--jar-start);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    line-height: 1;
     white-space: nowrap;
+    transform: translateY(-50%);
+  }
+
+  .starter-jar__scale-mark::before {
+    content: '';
+    width: 18px;
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  /* "×2" is the one blue line. */
+  .starter-jar__scale-mark--double {
+    top: var(--jar-double);
+  }
+
+  .starter-jar__scale-mark--double::before {
+    width: 26px;
+    border-top: var(--rule) solid var(--accent);
   }
 
   .starter-jar__stages {
@@ -436,12 +300,8 @@ const gridVariables = [
       gap: var(--space-m);
     }
 
-    .starter-jar__art-wrap {
-      --jar-font-size: min(
-        13px,
-        100cqi / (var(--jar-cols) * 0.7),
-        calc(58vh / (var(--jar-rows) * 1.1))
-      );
+    .starter-jar__film-wrap {
+      width: min(100%, 330px, calc(58vh * 400 / 540));
     }
   }
 </style>

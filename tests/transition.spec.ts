@@ -136,9 +136,9 @@ test('reveal headings and starter jar work after client-side navigation', async 
   const jar = page.locator('[data-starter-jar]:visible').first();
   if (reduced || isMobile(testInfo.project.name)) return;
   await jar.scrollIntoViewIfNeeded();
-  const level = () => jar.getAttribute('data-level');
-  const first = await level();
-  await expect.poll(level, { timeout: 8000 }).not.toBe(first);
+  // The stippled jar (N2-01b, Valentin 2026-12-22) starts again on the returned page.
+  const state = () => jar.locator('[data-stipple-film]').getAttribute('data-film-state');
+  await expect.poll(state, { timeout: 8000 }).toMatch(/^(playing|done)$/);
   // The wordmark revealed again on the returned page.
   await expect(page.locator('[data-reveal="load"]').first()).toHaveAttribute(
     'data-reveal-done',
