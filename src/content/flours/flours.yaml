@@ -22,7 +22,7 @@ groups:
       - name: "T65"
         protein: "11,1 g"
         fiber: "1,4 g"
-        description: "Mit Malz, bräunt gut und schmeckt kräftig. Gut für Baguette, Landbrot und Standardbrot."
+        description: "Mit Malz, bräunt gut und schmeckt kräftig. Gut für Pain de Campagne oder auch Baguette."
   - heading: "Heimatsmühle"
     flours:
       - name: "550 S-Fit"
@@ -56,8 +56,8 @@ groups:
         fiber: "13 g"
         description: "Viel Aroma, hält das Brot lange saftig. Zum Füttern vom Starter und für 10–20 % im Brot."
 # Round 8, block 54: small print directly under the cards (replaces the three
-# rule paragraphs; Valentin's wording).
-finePrint: "Wie stark ein Mehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu."
+# rule paragraphs; Valentin's wording, his text pass of 2026-12-22).
+finePrint: "Wie stark ein helles Weizenmehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich helle Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu."
 # Round 5: loop video of the mill (`video`, a media stem): files in
 # public/media/<stem>.mp4 (MP4 only, round 7 block 48) and <stem>-poster.jpg.
 # Missing files = framed "video folgt" placeholder.

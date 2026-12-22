@@ -42,7 +42,7 @@ export const META_DESCRIPTIONS = {
 export const HOME_INTRO = {
   /** Intro paragraph next to the loaf (Valentin round 5, block 9: the intro is
    * wordmark, this lead and the loaf; no button). */
-  lead: 'pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. Hier zeige ich dir, wie ich meine Brote backe und was ich bisher in meiner Sauerteig-Journey gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze.',
+  lead: 'pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. Hier zeige ich dir, wie ich meine Brote backe, was ich bisher in meiner Sauerteig-Journey gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze.',
   /** Sentence under "Erst der Starter", above the jar (round 6, block 32,
    * Valentin's wording); the word `starterLeadEmphasis` is set in italics. */
   starterLead: 'Da sich hier alles um Sauerteig dreht, brauchen wir zuerst einen aktiven Starter.',
@@ -107,43 +107,45 @@ export const FLOUR_PAGE = {
   intro:
     'Vom Korn zum Brot. Woher meine Mehle kommen, was ich daraus backe und was du mit deinem Mehl heute backen kannst.',
   // TODO(valentin): draft (round 2: "oben kurz sagen, dass ich auf den
-  // Eiweißgehalt achte, damit man weiß, warum ich ihn angebe").
+  // Eiweißgehalt achte, damit man weiß, warum ich ihn angebe"); wording from
+  // Valentin's text pass (2026-12-22).
   protein:
-    'Beim Mehl schaue ich vor allem auf den Eiweißgehalt, nicht auf die Type. Deshalb steht er bei jedem Mehl dabei.',
+    'Bei hellem Weizenmehl schaue ich vor allem auf den Eiweißgehalt, nicht auf die Type. Er steht bei jedem Mehl dabei.',
   chapters: {
     // TODO(valentin): headings from the order, half sentences drafts.
     origin: {
       id: 'herkunft',
       number: '01',
       title: 'Woher meine Mehle kommen',
-      sub: 'wo ich mein Mehl kaufe, jedes Mehl mit seinem Eiweiß und wofür ich es nehme',
+      sub: 'wo ich mein Mehl kaufe, wie viel Eiweiß es hat und wofür ich es nehme',
     },
     menu: {
       id: 'speisekarte',
       number: '02',
       title: 'Was ich daraus backe',
-      sub: 'jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt',
+      sub: 'welche Mischung welches Brot ergibt und wie es schmeckt',
     },
     finder: {
       id: 'finder',
       number: '03',
       title: 'Was kannst du heute backen?',
-      sub: 'auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen',
+      sub: 'wähl aus, welche Mehle du zu Hause hast, und sieh, was du damit backen kannst',
     },
   },
-  // TODO(valentin): drafts, in the hand (the transitions: intro → 01 → 02 → 03).
+  // TODO(valentin): drafts, in the hand (the transitions: intro → 01 → 02 → 03);
+  // first and last in the wording of Valentin's text pass (2026-12-22).
   transitions: {
-    introToOrigin: 'zuerst das mehl selbst: wo ich es kaufe',
+    introToOrigin: 'zuerst das mehl selbst',
     originToMenu: 'aus diesen mehlen backe ich meine brote',
-    menuToFinder: 'und was geht mit dem mehl, das bei dir im schrank steht?',
+    menuToFinder: 'was kann ich mit meinem mehl backen?',
   },
   /** The flour block on the home page, between the starter and the recipes. */
   homeBlock: {
     // TODO(valentin): draft, in the pattern of "Erst der Starter".
     heading: 'Dann das Mehl',
-    // TODO(valentin): draft.
+    // TODO(valentin): draft; wording from Valentin's text pass (2026-12-22).
     sentence:
-      'Welche Mehle ich benutze, was ich daraus backe und welches Brot mit deinem Mehl geht.',
+      'Welche Mehle ich benutze, was ich daraus backe und was du mit deinem Mehl backen kannst.',
     /** Valentin's old sheet head, now the way to the page. */
     link: 'Alles zum Mehl',
   },

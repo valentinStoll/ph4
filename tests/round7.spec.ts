@@ -465,7 +465,8 @@ test.describe('49. Mehle as menu cards', () => {
         [
           'T65',
           '11,1 g',
-          'Mit Malz, bräunt gut und schmeckt kräftig. Gut für Baguette, Landbrot und Standardbrot.',
+          // Valentin's text pass (2026-12-22).
+          'Mit Malz, bräunt gut und schmeckt kräftig. Gut für Pain de Campagne oder auch Baguette.',
         ],
       ],
     ],

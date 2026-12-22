@@ -372,7 +372,8 @@ test.describe('what can I bake with my flour', () => {
     const errors = await openSection(page);
     const root = page.locator(`${SECTION} [data-flour-finder]`);
     await expect(root).toHaveAttribute('data-enhanced', '');
-    await expect(root.getByRole('group', { name: 'ich habe zu hause' })).toBeVisible();
+    // Valentin's text pass (2026-12-22): "im schrank", "kannst du backen".
+    await expect(root.getByRole('group', { name: 'im schrank' })).toBeVisible();
     await expect(root.getByRole('checkbox')).toHaveCount(5);
     // The light flour is chosen when the page loads (Valentin, 2026-12-19), the others are not.
     const light = root.getByRole('checkbox', { name: 'T55/T65/550 S-Fit', exact: true });
@@ -413,7 +414,7 @@ test.describe('what can I bake with my flour', () => {
     );
     expect(bread('BR-04').state).toBe('missing');
     expect(bread('BR-06').state).toBe('works');
-    await expect(root.locator('[data-count]')).toHaveText('kann ich backen: 5 von 15');
+    await expect(root.locator('[data-count]')).toHaveText('kannst du backen: 5 von 15');
 
     // Greyed: the same drawing, muted; the square is filled or dashed (not colour alone).
     const drawing = (code: string) =>
@@ -431,7 +432,7 @@ test.describe('what can I bake with my flour', () => {
     now = await breads(page);
     expect(now.every((entry) => entry.state === 'missing')).toBe(true);
     await expect(drawing('BR-06')).toHaveCSS('opacity', '0.5');
-    await expect(root.locator('[data-count]')).toHaveText('kann ich backen: 0 von 15');
+    await expect(root.locator('[data-count]')).toHaveText('kannst du backen: 0 von 15');
 
     // By keyboard: the bag takes the focus, the viewfinder corners stand around it.
     const second = root.getByRole('checkbox', { name: '1050' });
@@ -747,7 +748,7 @@ test.describe('what can I bake with my flour, without JavaScript', () => {
     await expect(root.locator('[data-bread]')).toHaveCount(7);
     await expect(root.locator('[data-needs] a')).toHaveCount(15);
     for (const link of await root.locator('[data-needs] a').all()) await expect(link).toBeVisible();
-    // Nothing to choose and no "ich habe zu hause" where nothing answers; no dead eye.
+    // Nothing to choose and no "im schrank" where nothing answers; no dead eye.
     await expect(root.locator('input:enabled')).toHaveCount(0);
     await expect(root.locator('legend')).toBeHidden();
     await expect(root.locator('.bread__eye:visible')).toHaveCount(0);

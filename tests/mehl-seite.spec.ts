@@ -531,7 +531,8 @@ test.describe('flour page', () => {
     await expect(rye).toBeChecked();
     await expect.poll(() => works.count()).toBeGreaterThan(before);
     await light.click({ force: true });
-    await expect(finder.locator('[data-count]')).toContainText('kann ich backen:');
+    // Valentin's text pass (2026-12-22): "kannst du backen".
+    await expect(finder.locator('[data-count]')).toContainText('kannst du backen:');
   });
 
   test('?mehl=<id> chooses that flour alone; an unknown id keeps the light flour', async ({

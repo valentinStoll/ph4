@@ -795,8 +795,9 @@ test.describe('19. recipe margin notes', () => {
 test.describe('21. home intro', () => {
   test('Valentin’s intro, word for word', async ({ page }) => {
     await open(page, '');
+    // Valentin's text pass (2026-12-22): a comma instead of "und".
     await expect(page.locator('.home-intro__lead')).toHaveText(
-      'pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. Hier zeige ich dir, wie ich meine Brote backe und was ich bisher in meiner Sauerteig-Journey gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze.',
+      'pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. Hier zeige ich dir, wie ich meine Brote backe, was ich bisher in meiner Sauerteig-Journey gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze.',
     );
   });
 });

@@ -341,8 +341,9 @@ test.describe('54. Mehle section', () => {
     ]);
     await expect(section).not.toContainText('Für helle Brote, gemischt mit stärkerem Mehl.');
     const finePrint = section.locator('.flour-sheet__fine-print');
+    // Valentin's text pass (2026-12-22): "helles Weizenmehl", "helle Mehle".
     expect(plain(await finePrint.innerText())).toBe(
-      'Wie stark ein Mehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu.',
+      'Wie stark ein helles Weizenmehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich helle Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu.',
     );
     // Small print: smaller than the intro, muted, no box; right under the cards.
     const intro = parseFloat(

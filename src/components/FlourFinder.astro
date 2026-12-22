@@ -32,9 +32,10 @@
  * bags are a plain drawing (their checkboxes are disabled and mark nothing).
  * Motion is colour, opacity and transform only; nothing changes size (CLS 0).
  *
- * TODO(valentin): drafts are the legend "ich habe zu hause" and the hidden
- * texts for screen readers ("fehlt: …", "kann ich backen: … von …"); further
- * drafts are listed in BreadList.astro.
+ * The legend "im schrank" and the count for screen readers ("kannst du
+ * backen: … von …") are Valentin's words (text pass, 2026-12-22).
+ * TODO(valentin): drafts are the hidden "fehlt: …"; further drafts are
+ * listed in BreadList.astro.
  */
 import FlourBag from './flour-finder/FlourBag.astro';
 import BreadList from './flour-finder/BreadList.astro';
@@ -55,7 +56,7 @@ const PRESELECTED_FLOUR: PantryFlourId = 'hell';
 
 <div class="finder" data-flour-finder>
   <fieldset class="finder__shelf">
-    <legend class="finder__legend">ich habe zu hause</legend>
+    <legend class="finder__legend">im schrank</legend>
     <ul class="finder__bags">
       {PANTRY_FLOURS.map((flour) => (
         <li class="finder__place">
@@ -109,8 +110,8 @@ const PRESELECTED_FLOUR: PantryFlourId = 'hell';
       for (const bread of breads) {
         bread.dataset.state = bread.querySelector('[data-state="works"]') ? 'works' : 'missing';
       }
-      // TODO(valentin): the count is a draft (screen readers only).
-      if (count) count.textContent = `kann ich backen: ${works} von ${names.length}`;
+      // Screen readers only; wording from Valentin's text pass (2026-12-22).
+      if (count) count.textContent = `kannst du backen: ${works} von ${names.length}`;
     };
 
     for (const bag of bags) bag.disabled = false;
