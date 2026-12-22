@@ -1755,3 +1755,9 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 - Small, left as notes: pdf page "10." hangs left of the measure; handy N7-01 at 390 "AB JETZT" touches the WEITER bar; erster-eindruck N4-04 phone circle cut on the right (intended?); copied answer lines carry question id and proposal id; the fixed "ästhetik" panel button covers the left text edge while scrolling (old gallery button); in dev the real pages in frames lack PDF previews and favicons (build-only files).
 - Copies v-nacht, v-nacht2, v2shots, vcrop.
 - Follow-ups after V: eb03a31 (pdf: "10." inside the measure), 9a1a706 (handy N7-01: step clock as a strip on the button bar, fast "weiter" no longer falls back a step).
+
+### TF2 done (~05:15)
+- Commits 73c9734 (texture URLs as --texture-* in tokens.css: /ph4/ build 0 warnings instead of 3), 9736d5d (CLS: flour buttons, variant text and plan button revealed by a small inline script before first paint; BR-01 phone CLS 0,134 → 0, BR-03 0,099 → 0), 0961527 (starter tables: row labels as th scope=row, look unchanged), fb1cb2e (manifest).
+- Gates in its copy: both builds clean, check 0/0/0, prettier, test:content, texte unchanged; affected spec files 1686 + 644 green; pixel regression unchanged; Lighthouse a11y 100.
+- Copies tf2, tf2-*.
+- Orchestrator: final full run on HEAD in $TMPDIR/final-0522.

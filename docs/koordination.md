@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| TF2 Technik-Fixes 2 (Opus) | Vite warnings under /ph4/, CLS BR-01 phone, td-has-header starter; no visual change | CSS url() of wear/paper textures, recipe head/photo frame sizing, starter feeding table |
 
 ## Anfragen
 
@@ -31,6 +30,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| TF2 Technik-Fixes 2 (Opus) | base-path warnings, CLS, starter table headers | 73c9734, 9736d5d, 0961527, fb1cb2e |
 | V Prüfung Nachtseiten (Opus) | read-only verification of all night pages | (report only) |
 | G Livegang-Generalprobe (Opus) | workflow build, Pages checks, Lighthouse, runbook | 5ca9ffc |
 | N10 Gesamtbild (Fable) | night round: next version, conflicts, 3-band plan, question sheet | 4742b3c, 53cffc4 |
