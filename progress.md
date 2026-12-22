@@ -1859,3 +1859,75 @@ SONSTIGES
 - Gates on 3c977d7: both builds clean (base path 0 warnings), aesthetics build, check 0/0/0, prettier, test:content, texte unchanged, check-links 0/0; full suite 5901 passed, 1 failed (tag-swing mobile, known flaky, 5/5 alone).
 - Copies i3, i3-old, i3-final; scratchpad i3/.
 - No agent running.
+
+## Decisions on the night test pages (Valentin, 2026-12-22, ~14:20, verbatim)
+"Entscheidungen zu den Nacht-Testseiten. Alles Gewählte darf vor dem Livegang direkt eingebaut werden, so viel wie geht. Livegang mache ich heute Abend oder morgen.
+
+TEXTUREN
+- Der Hintergrund bleibt, wie er heute ist.
+- Übernehmen: T-07, T-10 und K-4 (Zeichenfelder als Lichtpause, nur das Papier der Arbeitsschritte ändert sich).
+- Die heutigen Texturen stammen von einer Seite, deren Texturen man verwenden darf.
+
+GRAFIKEN
+- N2-01b ist gut, übernehmen.
+- N2-02 übernehmen, wo noch kein Foto ist. "foto folgt" soll noch als Hinweis stehen. Die Krume kommt dahin, wo die Krume eigentlich hinkommt.
+- N2-03 ist eine coole Grafik für die Mehl-Seite. Die Mehl-/Korn-Grafik bleibt oben. N2-03 woanders auf der Seite platzieren, wo es gut aussieht.
+- N2-04 übernehmen, eventuell ein bisschen kleiner, damit der Arbeitsplan nicht allzu groß wird. Sie kommt dazu, weil der Stil ja ganz anders ist. Die Anleitung bleibt gleich, es ist nur noch eine schöne Zusatzgrafik.
+
+20 PROZENT
+- Übernehmen: Z-01, Z-02, Z-04b, Z-05, Z-07, Z-08.
+- Z-03: Ich merke keinen Unterschied, entscheide du, ob übernehmen.
+- Z-06: nicht übernehmen.
+- Generell nochmal ein Fable-Durchgang, der die Handy-Sachen alle optimiert, z. B. Startseite, Umbruch bei "Starter". Außerdem schauen, welche Grafiken noch zentriert gehören usw.
+
+ERSTER EINDRUCK
+- N4-01 übernehmen.
+- N4-02 bei Rezept ohne Foto (BR-02) übernehmen. Das Maßblatt steht da, wo der Laib normalerweise steht.
+- N4-03 übernehmen, aber nur, wenn es nicht noch mehr Probleme macht und sich dadurch alles verschiebt. Gerne dann auch mit Textur. Entscheide selbst, ob es sich lohnt und geht, ohne dass alles nochmal neu ausgerichtet werden muss.
+- N4-04 nicht umsetzen.
+- N4-05 nur umsetzen, wenn der Balken oben am Desktop durchgezogen wird, die Grafik dann entsprechend invertiert und rechts neben der Überschrift platziert. Nur umsetzen, wenn es so geht. Dann braucht der Starter oben eigentlich auch einen schwarzen Hintergrund, damit es einheitlich ist. Das dann auch umsetzen.
+- N4-06, N4-07, N4-09 umsetzen.
+- N4-08 umsetzen, sofern das stimmt. Prüf, wofür die drei Nullen stehen und ob jede davon wahr ist.
+
+BEWEGUNG
+- N5-01a, wie heute, nichts ändern.
+- N5-02b nehmen.
+- N5-03c übernehmen.
+- N5-04b übernehmen.
+
+HANDY
+- Backmodus (N7-01/N7-05): coole Idee, aber hochkant mit Knopf sprengt es jetzt den Scope. Stattdessen: Der Backmodus wird nur aktiviert, wenn man das Handy quer stellt. Probier das aus und implementier es. Dazu ein kleiner unauffälliger Hinweis auf der Rezeptseite. Das ist dann eher ein Hidden Feature fürs Handy, aber ein sehr cooles. Falls es nicht geht oder buggt, eigenständig weglassen.
+- N7-02, N7-04, N7-06 weglassen. Der Beispiel-Zeitplan reicht.
+- N7-03 nur b, kein mitlaufendes Menü.
+- N7-07 einbauen, aber schauen, dass es keine Probleme macht. Ansonsten selbst wieder ausbauen.
+
+PDF
+- Zeichnungsblatt A übernehmen, nur diese eine Version.
+- Auf dem Blatt steht der Name des Brotes, nicht der Überbegriff Weizenbrot. Die Zeile "mehl: pain de campagne" kommt dann raus, weil das der Name des Brotes ist.
+
+EQUIPMENT UND VERNACHLÄSSIGTES
+- N8-01b als Abschnitt auf der Startseite übernehmen. Inhaltlich prüfen: Der Topf ist z. B. für alle Laibe gleich, also entweder Ikea oder Le Creuset. Den kann man auch für Focaccia verwenden, wenn man mag, oder dort eben ein normales Backblech.
+- N8-02 Halbschnitt passt.
+- N8-03 nein, weglassen, ist too much.
+- N8-04 nein, wir haben ja jetzt schon ein PDF ausgewählt.
+- N8-05 passt.
+- N8-06 nicht umsetzen.
+- N8-07 und N8-08 passen, übernehmen. Falls sich N8-08 mit der neuen Impressum-Seite überschneidet, führ beides zusammen.
+
+DETAILS
+- Ja: N9-03, N9-07, N9-10, N9-11, N9-12.
+- N9-05 ja, wenn es zum anderen Stil passt.
+- N9-08 ja, falls noch relevant, ansonsten nicht.
+- Nein: N9-01, N9-02, N9-04, N9-06, N9-09.
+- Bei N9-03 den pH-Wert vor dem Einbau nachschlagen, falls dort eine Zahl steht.
+
+Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und was du weggelassen hast."
+
+### Plan (orchestrator), tag sicherung-vor-nacht-einbau before wave 1
+- Wave 1 (3 Opus agents, disjoint files, no global CSS):
+  - E1 Rezeptseite Bilder: N2-02 crumb (recipes without photo, "foto folgt" stays), N4-02 dimension sheet on BR-02 in the loaf/photo spot, N2-04 scoring film at the bake step (smaller), K-4 blueprint paper of step drawings, N9-10, N9-11, N4-03 only if it does not shift everything.
+  - E2 Startseite + Equipment: N4-01, N8-01b tool wall section on home (+ content check of tools per recipe), N8-02 half sections, N8-07 about, N4-06 FAQ register first view.
+  - E3 Starter + Mehl + PDF: N2-01b starter jar (home starter block too), N2-03 sieve film elsewhere on /mehl/, N4-05 only as specified (+ black starter head), Z-04b square cards on /mehl/, N6-A drawing sheet (bread name, no "mehl:" line), N9-05 if it fits, N9-08 if relevant.
+- Wave 2: E4 Rezeptseite Interaktion (N5-02b, N5-03c, N5-04b, N7-03b, landscape bake mode with a quiet hint), E5 global (Z-01, Z-02, Z-03 decided: take it, harmless, Z-04b rules, Z-05 + N9-03 footer, Z-07, Z-08, N9-07, N9-12, N7-07, T-07, T-10, N4-08 verified, N4-09, N8-05, N8-08 merged with Impressum, texture origin note in CONTENT-LICENSE).
+- Wave 3: F phone pass (Fable) over everything; then I4 integration + full suite; report.
+- Not built (Valentin): textures background change, N4-04, N5-01 (stays), Z-06, N7-01 portrait/N7-02/04/06, N7-03a, N8-03, N8-04, N8-06, N9-01/02/04/06/09, PDF variants B/C.
