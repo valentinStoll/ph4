@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| I4 Integration (Opus) | baselines, manifest, export-texts/TEXTE.md, foreign test fixes, full suite | tests/*, tests/**/*-snapshots, scripts/export-texts.mjs, scripts/texte-durchsicht.mjs, docs/TEXTE.md |
 
 ## Anfragen
 
@@ -31,6 +30,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| I4 Integration (Opus) | baselines, manifest, test fixes, export-texts, gates | 16d8bde, 075087b, 9d41773, 432ee0c, 20a976a, 8dbd002, 8764094 |
 | F Handy-Durchgang (Fable) | phone pass, centred graphics, SPEC | 96dae55, ba53679, b9bb210, fce1f4f |
 | E5 Seitenweit (Opus) | Z-01/02/03/04b/05/07/08, N9-03/07/12, T-07, T-10, N7-07, N7-03b, N4-08, N4-09, N8-05, N8-08 | 70159ed, 8de10bb, ac05f2f, 46b7362, a3ef4f9, 8376c1f, a8c112f |
 | E4 Rezeptseite Bedienung (Opus) | N5-02b, N5-03c, N5-04b, landscape bake mode | 1735f08, 55d5cc5, 26f7431, 35c6133, e613ca8 |

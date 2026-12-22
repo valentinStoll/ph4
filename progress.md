@@ -1979,3 +1979,9 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Open for Valentin: is the one-line 44 px "Erst der Starter" what he meant; recipe titles 61.6 px at 390; Safari ≥ 16 for container queries; no real iPhone.
 - For I4: mobile baselines (home, starter first screen, starter feeding list, br-01 first screen, br-01 work plan, pdf br-01), manifest; reds: bugs-k:100/220/242 (unrecorded), design M-13, round5:123, durchsicht:144.
 - Copies f, f-distbase, ftools, fsheets, fclips, f-*.log. Started I4.
+
+### I4 Integration done
+- 16d8bde dimension-sheet words grow to 10 px on narrow sheets (SPEC §12; M-13 also measured rotated words as 0 px), 075087b assertions follow the night decisions (bugs-k:100/220/242, round5:123, durchsicht:144, round11 ×2, 2402, 2209, 2310, echtheit-2, zwanzig-prozent), 9d41773 archive variants over the new page marked "nicht mehr schaltbar" (2205a/b, 2208a/b, 2402c, 2403a/b/c, 2405b; code and gallery kept) + handy test page draft N7-03a pins its own menu, 432ee0c 12 baselines renewed (each diff tied to N4-01, F, N2-01b, T-10, T-07, N4-02, N5-03c, K-4, N2-04, Z-02/03, sheet A; 3 stable re-runs; 20-basis untouched), 20a976a manifest (hash ignores the N9-12 ASCII title block with build date/commit), 8dbd002 export-texts (imprint title block 12 lines, footer fields, zeros, 404, dimension sheet, films alt, bookmark, bake mode, tool wall, register) → TEXTE.md 1623 texts (440 fertig, 1172 entwurf, 11 TODO), 8764094 base-path: bake-mode concrete texture via --concrete-a (0 warnings).
+- Gates on 8764094: build 150 PDFs clean, base path 0 warnings, build:aesthetik, check 0/0/0, prettier, test:content, texte stable, check-links 0 broken, full suite 5786 passed, 0 failed, 1527 skipped, no flaky.
+- Open: footer "stand" shows build month → manifest breaks in January (regenerate then); whether /test/ ships; docs/texte-durchsicht.md not regenerated (needs git).
+- Copies i4, i4b, i4base, i4-*, i4b-*.
