@@ -21,12 +21,12 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| EC (Fable) | F4a cast iron, F5a blind emboss, F-E4b faint grid, F-Staub b drifting dust | global styles, BaseLayout, new components, public/assets/textures, CONTENT-LICENSE |
 | A1 (Fable) | home loaf bigger, heading smaller; scoring film a/b/c | index.astro hero, OvenSpringLoaf, loaf/wordmark styles, scoring film, WorkPlan (film only) |
 | A2 (Fable) | sieve film on /mehl/ | mehl.astro, flour-page/*, FlourTable |
 | A3 (Fable) | starter detail shot centred, tag/plate composition, plate field "fütterung" | starter.astro, starter/*, StarterJar, DetailPhoto |
 | A4 (Opus) | hydration line out, "Meine Empfehlung", Focaccia options, Toast PDF title | PlanToggle, tag component, ToolWall + data, Focaccia content, pdf/* |
 | A5 (Opus) | remove /test/ pages and test switches | src/pages/test/*, pageWipe, pageVariants, tests using /test/ |
-| A6 (Opus) | history findings in HEAD + rewrite runbook (no rewrite) | docs with findings |
 
 ## Anfragen
 
@@ -36,6 +36,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| A6 (Opus) | history findings neutralised in HEAD docs; rewrite runbook (not run) | 3aa97c9, ac1b751, fc0a1e3, a42fae0 |
 | I4 Integration (Opus) | baselines, manifest, test fixes, export-texts, gates | 16d8bde, 075087b, 9d41773, 432ee0c, 20a976a, 8dbd002, 8764094 |
 | F Handy-Durchgang (Fable) | phone pass, centred graphics, SPEC | 96dae55, ba53679, b9bb210, fce1f4f |
 | E5 Seitenweit (Opus) | Z-01/02/03/04b/05/07/08, N9-03/07/12, T-07, T-10, N7-07, N7-03b, N4-08, N4-09, N8-05, N8-08 | 70159ed, 8de10bb, ac05f2f, 46b7362, a3ef4f9, 8376c1f, a8c112f |

@@ -2049,3 +2049,9 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 > - Nein, bleibt wie heute: F1, F2, F3, F6, F7, F8, F9, F10, F11, F12.
 
 - Plan: one Fable agent "EC" (build-in of F4a cast-iron black surface, F5a blind emboss of the mark, F-E4b weakened shifted grid, F-Staub b on /mehl/, /starter/, recipe pages with motion made truly visible), started as soon as a slot is free (cap 6 after 21:50); avoids A1–A4 files until they are done. CLAUDE.md: emboss now also allowed for F5a.
+
+### A6 done
+- 3aa97c9 quota talk, ac1b751 colloquial words ("20 % besser", quotes marked "sinngemäß"), fc0a1e3 neutral test persona, a42fae0 repo-relative paths. Remaining in CLAUDE.md, progress.md, docs/koordination.md, src/aesthetik/nacht/* and tests/nacht-zwanzig-prozent.spec.ts: listed by A6; the history rewrite would clean them too.
+- History rewrite: feasible without force-push (no finding in or before c4c0847 = origin/main, origin/build/overnight). fast-export | filter | fast-import, ~1 min for 938 commits; build and check pass on the result; all hashes after commit 6 change (hash references in files rewritten, map old→new written); all local branches/tags/stash rewritten. Runbook $TMPDIR/a6-runbook.md with bundle backup and rollback. Not run: needs Valentin's go and `git ls-remote origin` (no GitHub credentials in the sandbox). Extra finding: author address is the uni mail on all commits (Valentin said earlier the uni mail may stay).
+- Copies a6-clone, a6-mirror.git, a6-rewritten*.git, a6-build, a6-*.txt.
+- Started EC (Fable).
