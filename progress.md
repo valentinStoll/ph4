@@ -1953,3 +1953,11 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Questions: Focaccia recipe says "Form (backform ca. 30 × 20 cm)" vs. "normales Backblech" — change the recipe?; oval banneton in no recipe, blade and loaf tin without his sentence ("notiz folgt"); many new draft words (list in its report: Equipment, "8 teile, ein maßstab", field names …); register "n fragen" shows the topic total with a filter set; SPEC §4.6 outdated (I4/F to update).
 - For I4: home baselines, manifest (index, starter, recipes with EquipmentFigure, faq-layout test page, chunks). Foreign failures it saw: design M-13 small labels in LoafSheet (E1 N4-02), round5 "foto folgt" (E1).
 - Copies e2, e2tools.
+
+### E4 Rezeptseite Bedienung done
+- 1735f08 N5-02b schedule segments travel 0,7 s on plan switch (pairing by name, label, kind; ghost bars for dropped segments; checked on all 7 two-plan recipes; reduced motion jumps), 55d5cc5 N5-03c bookmark bar + pencil ticks (sessionStorage per recipe and plan; 44 px targets; hidden in print), 26f7431 N5-04b parts sheet follows the finger 1:1 (touch-action none only on bar and close button), 35c6133 tests, e613ca8 landscape bake mode on touch phones (SHORT_TOUCH_LANDSCAPE_QUERY): one step per page with number, phase, text, "kommt jetzt rein" amounts, notes, carousels; swipe or "← / weiter →"; wake-lock toggle only where supported; no clock; opens at the bookmark and moves it; portrait returns to the same step; quantity and flour variant carried over (also from URL); "zur seite"/Esc closes until portrait; hint "quer halten: backmodus" 10 px mono above the work plan on touch phones only.
+- Not tested on a real iPhone/Safari (wake lock, rotation, snap end, hint placement).
+- New draft words: "quer halten: backmodus", "zur seite", "weiter", "bildschirm an lassen / bleibt an", "kommt jetzt rein", "dauer …", aria labels; not in export-texts/TEXTE.md yet (I4).
+- Privacy: bookmark in sessionStorage → sent to E5 (legal pages).
+- For I4: regression br-01 work plan (laptop, mobile), maybe first screen mobile; manifest (recipe pages). Full suite in its copy: 150 red also on plain HEAD (pending baselines/manifest from all E agents), its own 2 fixed.
+- Copies e4, e4b, e4h, e4probe.
