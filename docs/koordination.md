@@ -21,6 +21,12 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| A1 (Fable) | home loaf bigger, heading smaller; scoring film a/b/c | index.astro hero, OvenSpringLoaf, loaf/wordmark styles, scoring film, WorkPlan (film only) |
+| A2 (Fable) | sieve film on /mehl/ | mehl.astro, flour-page/*, FlourTable |
+| A3 (Fable) | starter detail shot centred, tag/plate composition, plate field "fütterung" | starter.astro, starter/*, StarterJar, DetailPhoto |
+| A4 (Opus) | hydration line out, "Meine Empfehlung", Focaccia options, Toast PDF title | PlanToggle, tag component, ToolWall + data, Focaccia content, pdf/* |
+| A5 (Opus) | remove /test/ pages and test switches | src/pages/test/*, pageWipe, pageVariants, tests using /test/ |
+| A6 (Opus) | history findings in HEAD + rewrite runbook (no rewrite) | docs with findings |
 
 ## Anfragen
 
