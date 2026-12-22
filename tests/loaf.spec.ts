@@ -44,8 +44,9 @@ test('loaf bakes once when it is in view, and again on a tap', async ({ page }, 
 });
 
 // Valentin, 2026-12-21: the score first opens in width; only then the ear
-// folds up. The order is in the curves of the dots file (version 2: fourteen
-// header ints, five floats, then rise, open and ear with steps + 1 values).
+// folds up. The order is in the curves of the dots file (version 3, V-B since
+// Valentin 2026-12-22: fourteen header ints, six floats, then rise, open and
+// ear with steps + 1 values).
 test('the score is open in width before the ear folds up', async ({ page }) => {
   await page.goto(PAGE);
   const source = await page.locator(LOAF).getAttribute('data-loaf-src');
@@ -54,7 +55,7 @@ test('the score is open in width before the ear folds up', async ({ page }) => {
     const ints = new Uint32Array(file, 0, 14);
     const steps = ints[9];
     const curve = (index: number) =>
-      Array.from(new Float32Array(file, 14 * 4 + 5 * 4 + index * (steps + 1) * 4, steps + 1));
+      Array.from(new Float32Array(file, 14 * 4 + 6 * 4 + index * (steps + 1) * 4, steps + 1));
     const open = curve(1);
     const ear = curve(2);
     const earStarts = ear.findIndex((value) => value > 0.02);
@@ -68,14 +69,15 @@ test('the score is open in width before the ear folds up', async ({ page }) => {
       earAtEnd: ear[steps],
     };
   }, source);
-  expect(order.version).toBe(2);
+  expect(order.version).toBe(3);
   expect(order.durationMs).toBe(7000);
   expect(order.openWhenEarStarts).toBeGreaterThan(0.85);
   expect(order.earWhenOpenIsDone).toBeLessThan(0.25);
   expect(order.openAtEnd).toBeCloseTo(1, 3);
   expect(order.earAtEnd).toBeCloseTo(1, 3);
-  // No larger than the first version of the dots (332 888 bytes).
-  expect(order.bytes).toBeLessThanOrEqual(332_888);
+  // Valentin took V-B "so wie er jetzt ist" (2026-12-22): its dots are 400 328
+  // bytes; the bound only guards against the file growing further.
+  expect(order.bytes).toBeLessThanOrEqual(400_328);
 });
 
 test('reduced motion: the baked loaf is one image, nothing is loaded or drawn', async ({

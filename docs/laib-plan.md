@@ -146,3 +146,16 @@ Nur eine Änderung: Die schwarze Linie unter dem Ohr ist unruhig. Sie wird breit
 - Ungleiches Aufgehen: Die rechte Seite ist voraus, die linke bis etwa eine halbe Sekunde dahinter. Der Fuß läuft auf der gemeinsamen Uhr, damit der Schatten passt.
 - Punkte-Dateien: V-A 322 kB, V-B 400 kB (heute 298 kB). Für die echte Seite müsste V-B kleiner werden.
 - Die Notiz „das ohr!“ ist für die Varianten nicht eingepasst. Wird eine Variante übernommen, muss die Ohrlinie wieder durch die beiden festen Punkte laufen.
+
+### Entscheidung (2026-12-22)
+
+Valentin, wörtlich: „Ich nehme V-B, so wie er jetzt ist. Er ersetzt den echten Laib. Die anderen Laib-Fragen sind damit nicht mehr relevant.“
+
+Umsetzung (Agent W1):
+
+- V-B ist jetzt der Laib der Startseite, unverändert: dieselben Punkte (400 kB), dieselbe Zeichenroutine, 7 Sekunden, Antippen backt neu, reduzierte Bewegung zeigt das Endbild.
+- Der Erzeuger ist jetzt `scripts/loaf-oven-spring.mjs` (vorher `src/aesthetik/laib/make-variants.mjs`). Ohne Angabe schreibt er V-B nach `public/assets/` (`loaf-oven-spring.bin`, `loaf-baked.webp`), mit `a` V-A für die Testseite. Die Dateien sind Byte für Byte die der Testseite.
+- Die Zeichenroutine `src/lib/ovenSpringLoaf.ts` liest Dateiversion 3. Der erste Laib ist nur noch in der Git-Geschichte.
+- Das Endbild `loaf-baked.webp` ist auch das Vorschaubild für Links.
+- Die Notiz „damit dein brot genauso aufgeht“ zeigt wieder auf die Oberkante des Ohrs: 72 % / 16 % des Bildes (Handy 80 % / 18 %), auf der bemehlten Kappe direkt über dem dunklen Riss.
+- Testseite `/aesthetik/laib/`: oben „heute · v-b“ (die echte Komponente), darunter V-A.

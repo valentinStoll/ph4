@@ -1,6 +1,8 @@
 /**
- * The oven spring of the home page's loaf: reads the dots written by
- * scripts/loaf-oven-spring.mjs and draws the loaf at any moment of its bake.
+ * The oven spring of the home page's loaf (V-B, Valentin 2026-12-22): reads
+ * the dots written by scripts/loaf-oven-spring.mjs and draws the loaf at any
+ * moment of its bake. File version 3 has the uneven rise: every dot rises on
+ * its own clock (`riseLag`, `riseWarp`). Also draws V-A on /aesthetik/laib/.
  *
  * Every dot is a point of the loaf's skin. It has its place on the baked
  * loaf, up to three offsets (how far the rise, the opening score and the
@@ -11,9 +13,11 @@
  */
 
 const MAGIC = 0x46414f4c; // 'LOAF'
-const VERSION = 2;
+const VERSION = 3;
 const HEADER_INTS = 14;
-const HEADER_FLOATS = 5;
+const HEADER_FLOATS = 6;
+/** The rise lag is stored in 255 steps. */
+const LAG_STEPS = 255;
 /** Baked positions are stored in 12 bits per axis: this many steps over the frame. */
 const POSITION_STEPS = 4096;
 /** Spans are stored in steps of 1/254 of the bake; 255 as an end means "to the end". */
@@ -42,8 +46,10 @@ export interface LoafDots {
   riseUnit: number;
   openUnit: number;
   earUnit: number;
-  /** How much the ends of the score lag behind its middle. */
+  /** How much the last place of the score lags behind the first. */
   spread: number;
+  /** A dot with rise lag 1 rises on the clock progress^(1 + riseWarp). */
+  riseWarp: number;
   curveSteps: number;
   riseCurve: Float32Array;
   openCurve: Float32Array;
@@ -63,6 +69,8 @@ export interface LoafDots {
   openX: Int8Array;
   earX: Int8Array;
   earY: Int8Array;
+  /** All but the board: 0 ahead … 255 behind. */
+  riseLag: Uint8Array;
 }
 
 /** Reads the file; throws when it is not a loaf file of this version. */
@@ -134,6 +142,7 @@ export function parseLoafDots(file: ArrayBuffer): LoafDots {
     openUnit: floats[2],
     earUnit: floats[3],
     spread: floats[4],
+    riseWarp: floats[5],
     riseCurve,
     openCurve,
     earCurve,
@@ -148,6 +157,7 @@ export function parseLoafDots(file: ArrayBuffer): LoafDots {
     openX: column(Int8Array, earCount),
     earX: column(Int8Array, earCount),
     earY: column(Int8Array, earCount),
+    riseLag: column(Uint8Array, rising),
   };
 }
 
@@ -207,13 +217,19 @@ export function createLoafPainter(
   const firstEar = dots.count - dots.earCount;
   const maxX = width - stampSize;
   const maxY = height - stampSize;
+  /** What is left of the rise, per rise lag, for the frame being drawn. */
+  const riseRest = new Float32Array(LAG_STEPS + 1);
 
   function paint(progress: number) {
-    const rest = 1 - curveValue(dots.riseCurve, dots.curveSteps, progress);
+    const clock = Math.min(1, Math.max(0, progress));
+    for (let lag = 0; lag <= LAG_STEPS; lag++) {
+      const own = Math.pow(clock, 1 + (dots.riseWarp * lag) / LAG_STEPS);
+      riseRest[lag] =
+        (1 - curveValue(dots.riseCurve, dots.curveSteps, own)) * dots.riseUnit * scale;
+    }
     const open = curveValue(dots.openCurve, dots.curveSteps, progress);
     const ear = curveValue(dots.earCurve, dots.curveSteps, progress);
     const step = progress >= 1 ? SPAN_OPEN_END : Math.floor(Math.max(0, progress) * TIME_STEPS);
-    const riseScale = rest * dots.riseUnit * scale;
     const openScale = dots.openUnit * scale;
     const earScale = dots.earUnit * scale;
     const lead = 1 + dots.spread;
@@ -224,10 +240,11 @@ export function createLoafPainter(
       let x = dots.x[index] * scale;
       let y = dots.y[index] * scale;
       if (index >= boardCount) {
+        const riseScale = riseRest[dots.riseLag[index - boardCount]];
         x -= dots.riseX[index - boardCount] * riseScale;
         y -= dots.riseY[index - boardCount] * riseScale;
         if (index >= firstMoving) {
-          // The score opens from its middle: the ends follow later.
+          // The score opens from one place: the rest follows later.
           const at = index - firstMoving;
           const held = (dots.spread * dots.lag[at]) / 255;
           const openRest = 1 - Math.min(1, Math.max(0, open * lead - held));

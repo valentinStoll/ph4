@@ -3,11 +3,12 @@
  * One loaf variant of the test page /aesthetik/laib/: the same behaviour as
  * src/components/OvenSpringLoaf.astro (bakes once in 7 s when it comes into
  * view, a tap on the baked loaf bakes it again, reduced motion shows the
- * baked loaf as one image), with the dots of make-variants.mjs and the
- * painter of ./loafVariant.ts.
+ * baked loaf as one image), with the dots of scripts/loaf-oven-spring.mjs
+ * and the painter of src/lib/ovenSpringLoaf.ts. Since V-B became the site's
+ * loaf (Valentin, 2026-12-22) only V-A is drawn with it.
  */
 interface Props {
-  /** URL of the dots file (assets/loaf-a.bin or loaf-b.bin). */
+  /** URL of the dots file (assets/loaf-a.bin). */
   dots: string;
   /** URL of the baked loaf as an image. */
   still: string;
@@ -72,7 +73,7 @@ const { dots, still, label } = Astro.props;
 
 <script>
   import { REDUCED_MOTION_QUERY, onEachPageLoad } from '../../lib/pageInit';
-  import { createLoafPainter, parseLoafDots } from './loafVariant';
+  import { createLoafPainter, parseLoafDots } from '../../lib/ovenSpringLoaf';
 
   /** The dough is seen for a moment before it starts to rise. */
   const REST_BEFORE_BAKE_MS = 500;

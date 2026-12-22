@@ -5,10 +5,13 @@ import { aesthetikTest } from './aesthetik-fixtures';
 import { PROJECT_ROOT, basePath } from '../scripts/serve-dist.mjs';
 
 // Loaf variants on /aesthetik/laib/ (docs/laib-plan.md, "Varianten";
-// src/aesthetik/laib/): the loaf of the site beside V-A and V-B. The page
-// exists only in the aesthetics build (dist-aesthetik/).
+// src/aesthetik/laib/): the loaf of the site beside V-A. Valentin chose V-B
+// (2026-12-22: "Ich nehme V-B, so wie er jetzt ist. Er ersetzt den echten
+// Laib."), so the site's loaf is V-B and only V-A is left as a variant. The
+// page exists only in the aesthetics build (dist-aesthetik/).
 const PAGE = `${basePath()}aesthetik/laib/`;
-const VARIANTS = ['a', 'b'];
+const VARIANTS = ['a'];
+const SITE_LOAF = '[data-laib="heute"] [data-oven-spring-loaf]';
 const variantLoaf = (id: string) => `[data-laib="${id}"] [data-loaf-variant]`;
 
 test.describe('normal build does not know the loaf variants', () => {
@@ -21,23 +24,23 @@ test.describe('normal build does not know the loaf variants', () => {
 });
 
 aesthetikTest.describe('loaf variants', () => {
-  aesthetikTest('the page shows the loaf of the site and both variants', async ({ page }) => {
+  aesthetikTest('the page shows the loaf of the site (V-B) and V-A', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page.getByRole('heading', { level: 1, name: 'Laib, Varianten' })).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
-    await expect(page.locator('[data-laib="heute"] [data-oven-spring-loaf]')).toHaveCount(1);
+    await expect(page.locator(SITE_LOAF)).toHaveCount(1);
     for (const id of VARIANTS) {
       const loaf = page.locator(variantLoaf(id));
       await expect(loaf).toHaveAttribute('role', 'img');
       await expect(loaf).toHaveAttribute('aria-label', /Variante/);
     }
-    await expect(page.locator('.laib__still-list img')).toHaveCount(3);
+    await expect(page.locator('.laib__still-list img')).toHaveCount(2);
   });
 
-  aesthetikTest('each variant is a 7 s bake with an uneven rise', async ({ page }) => {
+  aesthetikTest('V-A and the site loaf are 7 s bakes with an uneven rise', async ({ page }) => {
     await page.goto(PAGE);
-    for (const id of VARIANTS) {
-      const source = await page.locator(variantLoaf(id)).getAttribute('data-loaf-src');
+    for (const loafSelector of [...VARIANTS.map(variantLoaf), SITE_LOAF]) {
+      const source = await page.locator(loafSelector).getAttribute('data-loaf-src');
       const file = await page.evaluate(async (url) => {
         const buffer = await (await fetch(url!)).arrayBuffer();
         const ints = new Uint32Array(buffer, 0, 14);
@@ -98,7 +101,7 @@ aesthetikTest.describe('loaf variants', () => {
       );
       const dotRequests: string[] = [];
       page.on('request', (request) => {
-        if (/loaf-[ab]\.[^/]*bin/.test(request.url())) dotRequests.push(request.url());
+        if (/loaf-(a|oven-spring)\.[^/]*bin/.test(request.url())) dotRequests.push(request.url());
       });
       await page.goto(PAGE);
       for (const id of VARIANTS) {
