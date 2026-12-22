@@ -3,8 +3,9 @@
 # ("Was ich gelernt habe", #gelernt), grouped by topic in the order of
 # GENERAL_FAQ_TOPICS (src/lib/faqTopics.ts) and, within a topic, in the
 # order a baker meets them; recipe pages link here.
-# FAQ revision FQ1 (2026-12-22, docs/faq-ueberarbeitung.md): 2 questions
-# dropped, 1 merged, new order, one tag scheme.
+# FAQ revision FQ1 (2026-12-22, docs/faq-ueberarbeitung.md): 1 merged, new
+# order, one tag scheme. "Lieblingsbrot" and "Discard" are back (Valentin,
+# 2026-12-22: "Die habe ich beide selbst formuliert, die sollen drinbleiben.").
 # Each entry: topic, tag?, refs?, question, answer.
 #   tag  = the kind of question, one of FAQ_TAGS (ging schief / abkürzung /
 #          faustregel); every question outside "Erste Schritte" has one.
@@ -17,16 +18,23 @@ entries:
   - topic: Erste Schritte
     question: "Ich will anfangen. Was sollte ich wissen?"
     answer: "Probier es einfach aus. Es ist wirklich gar nicht so schwer, und du hast schnell Erfolge. Bei mir hat tatsächlich schon das allererste Brot richtig gut geklappt. Die ganzen Feinheiten lernst du im Prozess, und du entwickelst langsam ein Verständnis dafür, worauf es wirklich ankommt."
-  # TODO(valentin): baker review, finding 3: "Abends den Starter rausstellen, morgens
-  # füttern" differs from the overnight plans (fed in the evening). Your call.
+  # TODO(valentin): draft (2026-12-22). The feeding sentence follows your rule
+  # ("Wenn man den Starter aus dem Kühlschrank nimmt, füttert man direkt. Wenn man
+  # dann am nächsten Tag backt, füttert man morgens ein paar Stunden vorher
+  # nochmal."). Was: "Abends den Starter rausstellen, morgens füttern und am
+  # Nachmittag einmal kurz den Teig machen." The "Entwurf: " marks the paragraph.
   - topic: Erste Schritte
     question: "Wie oft backe ich, und passt das in den Alltag?"
     answer: |-
       Ich backe in der Regel 1 bis 2 Mal die Woche, meistens direkt 2 Brote auf einmal. Das lässt sich eigentlich gut in den Alltag integrieren, gerade wenn man mal einen Nachmittag in der Woche von zu Hause aus lernen oder arbeiten kann.
 
-      Abends den Starter rausstellen, morgens füttern und am Nachmittag einmal kurz den Teig machen. Dann lerne ich meistens weiter und gehe alle 30 Minuten kurz in die Küche, um den Teig zu falten.
+      Entwurf: Abends den Starter rausstellen und direkt füttern, morgens nochmal füttern und am Nachmittag einmal kurz den Teig machen. Dann lerne ich meistens weiter und gehe alle 30 Minuten kurz in die Küche, um den Teig zu falten.
 
       Auf den ersten Blick wirkt das alles sehr aufwendig, aber die meiste Zeit wartest du einfach und lässt den Teig arbeiten.
+  # Valentin's own wording, restored from before FQ1 (Valentin, 2026-12-22).
+  - topic: Erste Schritte
+    question: "Was ist dein Lieblingsbrot?"
+    answer: "Momentan ist mein Lieblingsbrot das Saatenbrot. Aber ein klassisches, reines Weizenbrot ist auch immer richtig gut."
   # TODO(valentin): the section "Gärkorb" in this answer is a draft ("Entwurf: ");
   # FQ1 changed "weiter oben" to "weiter unten" (the basket question now stands below).
   - topic: Erste Schritte
@@ -95,6 +103,18 @@ entries:
     refs: [ST-00]
     question: "Mein Starter ist zu früh fertig."
     answer: "Wenn du nicht die Möglichkeit hast, den Starter später zu füttern, kannst du ihn auch einfach in einem höheren Verhältnis wie 1:5:5 füttern. Dadurch hat er mehr Futter und braucht entsprechend länger, bis er an seinem Peak ankommt. Bei so einem Verhältnis würde ich je nach Temperatur grob von 10–16 h ausgehen. Im Sommer schneller, im Winter langsamer."
+  # Valentin's own wording, restored from before FQ1 (Valentin, 2026-12-22). Discard
+  # comes off at feeding, so it stands between feeding and putting back.
+  # TODO(valentin): tag "faustregel" chosen by the build-in (every Starter question
+  # needs one kind; before FQ1 it had none).
+  - topic: Starter
+    tag: faustregel
+    refs: [ST-00]
+    question: "Was ist Discard, und muss ich den wegwerfen?"
+    answer: |-
+      Discard ist der Teil, der jedes Mal beim Füttern des Starters übrig bleibt. Man muss ihn nicht wegschmeißen, man kann ihn auch sammeln und für andere Rezepte verwenden. Damit habe ich allerdings selbst noch keine Erfahrung gemacht.
+
+      Schau einfach mal auf TikTok oder in Instagram-Reels. Das ist immer eine gute Inspirationsquelle für neue und ausgefallene Sauerteig-Rezepte.
   - topic: Starter
     tag: abkürzung
     refs: [ST-00]
