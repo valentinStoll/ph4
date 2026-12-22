@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-22. Gesamt: **1519 Texte**, davon **432 fertig**, **1073 Entwurf**, **14 TODO(valentin)**.
+Stand: 2026-12-22. Gesamt: **1548 Texte**, davon **437 fertig**, **1100 Entwurf**, **11 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -107,7 +107,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-156 Texte: 65 fertig, 91 Entwurf, 0 TODO(valentin).
+156 Texte: 64 fertig, 92 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -135,7 +135,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Starter · Bereich, vorgelesen · index.astro | Starter | fertig |
 | Starter · Code · st-00-starter.md › code | ST-00 | fertig |
 | Starter · Überschrift · index.astro | Erst der Starter | fertig |
-| Starter · Glas, vorgelesen · StarterJar.astro | ASCII-Glas mit Starter, der aufgeht und wieder fällt. | fertig |
+| Starter · Glas, vorgelesen · StarterJar.astro | Gezeichnetes Glas mit Starter: Er geht nach dem Füttern auf das Doppelte auf und fällt wieder zusammen. | Entwurf |
 | Starter · Glas-Stufe 1 (Zeit / Text) · st-00-starter.md › jarStages[0] | 0 h / gefüttert | fertig |
 | Starter · Glas-Stufe 2 (Zeit / Text) · st-00-starter.md › jarStages[1] | 3–6 h / verdoppelt, jetzt backen | fertig |
 | Starter · Glas-Stufe 3 (Zeit / Text) · st-00-starter.md › jarStages[2] | danach / fällt wieder zusammen | fertig |
@@ -272,7 +272,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 Seite /starter/.
 
-45 Texte: 38 fertig, 7 Entwurf, 0 TODO(valentin).
+45 Texte: 37 fertig, 8 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -283,7 +283,7 @@ Seite /starter/.
 | Hero · Code · st-00-starter.md › code | ST-00 | fertig |
 | Hero · Titel · st-00-starter.md › title | Starter | fertig |
 | Hero · Untertitel · st-00-starter.md › subtitle | Ein Starter ist Mehl und Wasser, in dem wilde Hefen und Milchsäurebakterien leben. Die Hefen lassen das Brot aufgehen, die Bakterien machen es sauer. | fertig |
-| Glas · vorgelesen · StarterJar.astro | ASCII-Glas mit Starter, der aufgeht und wieder fällt. | fertig |
+| Glas · vorgelesen · StarterJar.astro | Gezeichnetes Glas mit Starter: Er geht nach dem Füttern auf das Doppelte auf und fällt wieder zusammen. | Entwurf |
 | Glas · Stufe 1 (Zeit / Text) · st-00-starter.md › jarStages[0] | 0 h / gefüttert | fertig |
 | Glas · Stufe 2 (Zeit / Text) · st-00-starter.md › jarStages[1] | 3–6 h / verdoppelt, jetzt backen | fertig |
 | Glas · Stufe 3 (Zeit / Text) · st-00-starter.md › jarStages[2] | danach / fällt wieder zusammen | fertig |
@@ -326,7 +326,7 @@ Seite /starter/.
 
 Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
 
-85 Texte: 61 fertig, 24 Entwurf, 0 TODO(valentin).
+87 Texte: 61 fertig, 26 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -368,6 +368,8 @@ Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
 | Mehle · flours.yaml › finePrint (Kleingedrucktes unter den Karten) | Wie stark ein Mehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu. | Entwurf |
 | Mehle · Notiz neben dem Mühlen-Video · FlourTable.astro | hier wird das mehl noch ganz traditionell gemahlen | fertig |
 | Sieb-Zeichnung · Wörter · SieveDiagram.astro › PART_LABELS / sieveDiagram.ts | mehlkörper / schale / keimling / gemahlen / fein gesiebt / grob gesiebt / ungesiebt | fertig |
+| Kapitel 01 · Sieb-Film · Wörter · flour-page/SieveFilm.astro | bleibt im sieb / fällt durch | Entwurf |
+| Kapitel 01 · Sieb-Film · vorgelesen · flour-page/SieveFilm.astro | Gezeichnetes Sieb: Mehl fällt durch und bildet unten einen Hügel, die Kleie bleibt im Sieb. | Entwurf |
 | Übergang 01 → 02 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.originToMenu | aus diesen mehlen backe ich meine brote | Entwurf |
 | Kapitel 02 · Überschrift · site.ts › FLOUR_PAGE.chapters.menu.title | Was ich daraus backe | Entwurf |
 | Kapitel 02 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.menu.sub | jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt | Entwurf |
@@ -1424,95 +1426,111 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 
 ## PDF
 
-Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 0,75×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind kurze Fassungen der Arbeitsgänge (pro Arbeitsgang die eigene PDF-Zeile „pdf“ im Rezept, nie abgeschnitten; alle Zutaten, Temperaturen und Handgriffe bleiben drin), dazu die Dauer. Unten ein Tipp in einer Zeile. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.
+Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin, 2026-12-22: „Zeichnungsblatt A übernehmen, nur diese eine Version“). Pro Rezept gibt es ein Blatt je Mehl, Plan und Menge (0,5×, 0,75×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Oben der Name des Brotes (bei Rezepten mit benannten Varianten der Name der Variante, z. B. „Pain de Campagne“), darunter der Untertitel. Links der Arbeitsplan als Tabelle: Phase, Arbeitsgang-Nummer, die kurze PDF-Zeile („pdf“ im Rezept) und die Dauer, dazu die Randnotizen in der Hand, so viele wie auf das Blatt passen (von oben). Rechts die Brotzeichnung mit Maß, die Stückliste, ein Feld „notizen“ aus Millimeterpapier und das Schriftfeld. Unten der Beispiel-Zeitplan. Unten steht pro Rezept das Standard-Blatt (erstes Mehl, erster Plan, 1×).
 
-177 Texte: 21 fertig, 153 Entwurf, 3 TODO(valentin).
+204 Texte: 28 fertig, 176 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
-| Allgemein · Dateititel · pdf/[sheet].astro | ‹Rezeptname› (PDF) · pH4 | fertig |
-| Allgemein · Wortmarke links · pdf/[sheet].astro | pH4 | fertig |
-| Allgemein · Stückliste · Überschrift · pdf/[sheet].astro | Stückliste | fertig |
-| Allgemein · Notizseite · Überschrift · pdf/[sheet].astro | So mach ich's: | fertig |
+| Allgemein · Dateititel · pdf/[sheet].astro | ‹Brotname› (PDF) · pH4 | fertig |
+| Allgemein · Wortmarke im Schriftfeld · DrawingSheet.astro | pH4 | fertig |
+| Allgemein · Arbeitsplan · Überschrift · DrawingSheet.astro | Arbeitsplan | fertig |
+| Allgemein · Arbeitsplan · Spaltenköpfe · DrawingSheet.astro | phase / ag / arbeitsgang / dauer | Entwurf |
+| Allgemein · Stückliste · Überschrift · DrawingSheet.astro | Stückliste | fertig |
+| Allgemein · Feld für eigene Notizen · DrawingSheet.astro | notizen | Entwurf |
+| Allgemein · Schriftfeld · Feldnamen · DrawingSheet.astro (mehl nur bei Rezepten mit Mehl-Auswahl wie BR-02) | objekt / blatt / stand / mehl / plan / dauer / menge | Entwurf |
+| Allgemein · Zeitplan · Überschrift · DrawingSheet.astro | beispiel-zeitplan | fertig |
 | Allgemein · Schlusssatz (klein geschrieben) · site.ts › SITE_NOTES.closing | geh nach dem teig, nicht nach der uhr. | fertig (bestätigen) |
-| Allgemein · Tipp · Vorsatz · pdf/[sheet].astro (Tipp = erste Randnotiz des Plans, sonst erste Antwort aus „Was ich gelernt habe“) | tipp: ‹Text› | fertig |
-| Allgemein · Unterschrift · pdf/[sheet].astro | – Valentin, ‹MM/JJ› | fertig |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Code / Titel · pdf/[sheet].astro aus br-01-weizenbrot.md | BR-01 / Weizenbrot | fertig |
+| Allgemein · Unterschrift · DrawingSheet.astro | – Valentin, ‹MM/JJ› | fertig |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-01-weizenbrot.md | BR-01 / Pain de Campagne | fertig |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Untertitel · pdf/[sheet].astro aus br-01-weizenbrot.md | Krachende Kruste, offene Krume und gerade so viel Säure, dass man es merkt. | fertig |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Weizenmehl T65 / 290 g | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Weizenmehl T55 / 285 g | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Wasser / 365 g | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Starter / 120 g | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-01-weizenbrot.md | Salz / 11 g | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-01-weizenbrot.md | Pain de Campagne / 1 laib, gärkorb rund ø 22 cm / über nacht, ca. 24 h | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-01-weizenbrot.md | vorabend | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-01-weizenbrot.md | 5 minstarter raus, füttern | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-01-weizenbrot.md | morgens | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-01-weizenbrot.md | 3–6 hstarter füttern, etwas mehr ansetzen, bis verdoppelt | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 3 · pdf/[sheet].astro aus br-01-weizenbrot.md | mittags | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-01-weizenbrot.md | 45 minmehl + wasser mischen (autolyse), noch ohne starter + salz | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-01-weizenbrot.md | starter einarbeiten, 30 min ruhen | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-01-weizenbrot.md | salz einarbeiten, 30 min ruhen | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-01-weizenbrot.md | nachmittags | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-01-weizenbrot.md | 4–5 hstockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), bis +50 % (5–6 h ab starter) | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-01-weizenbrot.md | abends | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-01-weizenbrot.md | 40 minvorformen, 20 min ruhen, straff formen, naht oben in den gärkorb, vernähen | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-01-weizenbrot.md | 12–14 habgedeckt in den kühlschrank | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 9 · pdf/[sheet].astro aus br-01-weizenbrot.md | tag 2 | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-01-weizenbrot.md | topf 50 min auf 250 °C vorheizen / kalt stürzen, bemehlen, 1 cm einschneiden / 20 min mit deckel 250 °C / 20–25 min ohne deckel 220 °C | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-01-weizenbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-01-weizenbrot.md | tipp: gärkorb großzügig bemehlen | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Schriftfeld · pdf/[sheet].astro aus br-01-weizenbrot.md | blatt: BR-01 / stand: 12/2026 / plan: über nacht / dauer: ca. 24 h / menge: 1 laib / hydration: 67 % | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 010 · pdf/[sheet].astro aus br-01-weizenbrot.md | vorabend | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Arbeitsgang 010 · pdf/[sheet].astro aus br-01-weizenbrot.md | starter raus, füttern (5 min) | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 020 · pdf/[sheet].astro aus br-01-weizenbrot.md | morgens | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Arbeitsgang 020 · pdf/[sheet].astro aus br-01-weizenbrot.md | starter füttern, etwas mehr ansetzen, bis verdoppelt (3–6 h) | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 030 · pdf/[sheet].astro aus br-01-weizenbrot.md | mittags | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Arbeitsgang 030 · pdf/[sheet].astro aus br-01-weizenbrot.md | mehl + wasser mischen (autolyse), noch ohne starter + salz (45 min) | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Arbeitsgang 040 · pdf/[sheet].astro aus br-01-weizenbrot.md | starter einarbeiten, 30 min ruhen | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Arbeitsgang 050 · pdf/[sheet].astro aus br-01-weizenbrot.md | salz einarbeiten, 30 min ruhen | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 060 · pdf/[sheet].astro aus br-01-weizenbrot.md | nachmittags | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Arbeitsgang 060 · pdf/[sheet].astro aus br-01-weizenbrot.md | stockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), bis +50 % (5–6 h ab starter) (4–5 h) | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 070 · pdf/[sheet].astro aus br-01-weizenbrot.md | abends | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Arbeitsgang 070 · pdf/[sheet].astro aus br-01-weizenbrot.md | vorformen, 20 min ruhen, straff formen, naht oben in den gärkorb, vernähen (40 min) | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Arbeitsgang 080 · pdf/[sheet].astro aus br-01-weizenbrot.md | abgedeckt in den kühlschrank (12–14 h) | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 090 · pdf/[sheet].astro aus br-01-weizenbrot.md | tag 2 | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Arbeitsgang 090 · pdf/[sheet].astro aus br-01-weizenbrot.md | topf 50 min auf 250 °C vorheizen / kalt stürzen, bemehlen, 1 cm einschneiden / 20 min mit deckel 250 °C / 20–25 min ohne deckel 220 °C | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Arbeitsgang 100 · pdf/[sheet].astro aus br-01-weizenbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Randnotiz 1 · pdf/[sheet].astro aus br-01-weizenbrot.md | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-01-weizenbrot.md | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-01-weizenbrot.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-01-weizenbrot.md | gärkorb großzügig bemehlen | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-01-weizenbrot.md | – Valentin, 12/26 | fertig |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Code / Titel · pdf/[sheet].astro aus br-02-vollkornbrot.md | BR-02 / Vollkornbrot | fertig |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-02-vollkornbrot.md | BR-02 / Vollkornbrot | fertig |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Untertitel · pdf/[sheet].astro aus br-02-vollkornbrot.md | Saftige Krume und volles Getreidearoma. Ein Brot, das lange satt hält und tagelang frisch bleibt. | fertig |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Weizenmehl T65/T55/550 S-Fit / 285 g | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Weizenvollkornmehl / 290 g | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Wasser / 395 g | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Starter / 120 g | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-02-vollkornbrot.md | Salz / 11 g | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-02-vollkornbrot.md | Hell mit Weizen / 1 laib, gärkorb rund ø 22 cm / über nacht, ca. 23 h | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-02-vollkornbrot.md | vorabend | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 5 minstarter raus, füttern | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-02-vollkornbrot.md | morgens | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 3–6 hstarter füttern, etwas mehr ansetzen, bis verdoppelt | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 3 · pdf/[sheet].astro aus br-02-vollkornbrot.md | mittags | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 45 minmehl + wasser mischen (autolyse), noch ohne starter + salz | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-02-vollkornbrot.md | starter einarbeiten, 30 min ruhen | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-02-vollkornbrot.md | salz einarbeiten, 30 min ruhen, teig sehr fest? 10–15 g wasser dazu | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-02-vollkornbrot.md | nachmittags | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 3–4 hstockgare, 3× sanft falten alle 30 min (dehnen, dann coil folds), bis +30–40 % (4–5 h ab starter) | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-02-vollkornbrot.md | abends | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 40 minvorformen, 20 min ruhen, straff formen, naht oben in den gärkorb, vernähen | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-02-vollkornbrot.md | 12–14 habgedeckt in den kühlschrank | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 9 · pdf/[sheet].astro aus br-02-vollkornbrot.md | tag 2 | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-02-vollkornbrot.md | topf 50 min auf 250 °C vorheizen / kalt stürzen, bemehlen, 1 cm einschneiden / 20 min mit deckel 250 °C / 25–30 min ohne deckel 220 °C | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-02-vollkornbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
-| BR-02 Vollkornbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-02-vollkornbrot.md | tipp: gärkorb großzügig bemehlen | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Schriftfeld · pdf/[sheet].astro aus br-02-vollkornbrot.md | blatt: BR-02 / stand: 12/2026 / mehl: hell mit weizen / plan: über nacht / dauer: ca. 23 h / menge: 1 laib / hydration: 72 % / vollkorn: ca. 55 % | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 010 · pdf/[sheet].astro aus br-02-vollkornbrot.md | vorabend | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Arbeitsgang 010 · pdf/[sheet].astro aus br-02-vollkornbrot.md | starter raus, füttern (5 min) | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 020 · pdf/[sheet].astro aus br-02-vollkornbrot.md | morgens | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Arbeitsgang 020 · pdf/[sheet].astro aus br-02-vollkornbrot.md | starter füttern, etwas mehr ansetzen, bis verdoppelt (3–6 h) | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 030 · pdf/[sheet].astro aus br-02-vollkornbrot.md | mittags | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Arbeitsgang 030 · pdf/[sheet].astro aus br-02-vollkornbrot.md | mehl + wasser mischen (autolyse), noch ohne starter + salz (45 min) | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Arbeitsgang 040 · pdf/[sheet].astro aus br-02-vollkornbrot.md | starter einarbeiten, 30 min ruhen | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Arbeitsgang 050 · pdf/[sheet].astro aus br-02-vollkornbrot.md | salz einarbeiten, 30 min ruhen, teig sehr fest? 10–15 g wasser dazu | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 060 · pdf/[sheet].astro aus br-02-vollkornbrot.md | nachmittags | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Arbeitsgang 060 · pdf/[sheet].astro aus br-02-vollkornbrot.md | stockgare, 3× sanft falten alle 30 min (dehnen, dann coil folds), bis +30–40 % (4–5 h ab starter) (3–4 h) | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 070 · pdf/[sheet].astro aus br-02-vollkornbrot.md | abends | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Arbeitsgang 070 · pdf/[sheet].astro aus br-02-vollkornbrot.md | vorformen, 20 min ruhen, straff formen, naht oben in den gärkorb, vernähen (40 min) | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Arbeitsgang 080 · pdf/[sheet].astro aus br-02-vollkornbrot.md | abgedeckt in den kühlschrank (12–14 h) | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 090 · pdf/[sheet].astro aus br-02-vollkornbrot.md | tag 2 | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Arbeitsgang 090 · pdf/[sheet].astro aus br-02-vollkornbrot.md | topf 50 min auf 250 °C vorheizen / kalt stürzen, bemehlen, 1 cm einschneiden / 20 min mit deckel 250 °C / 25–30 min ohne deckel 220 °C | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Arbeitsgang 100 · pdf/[sheet].astro aus br-02-vollkornbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Randnotiz 1 · pdf/[sheet].astro aus br-02-vollkornbrot.md | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-02-vollkornbrot.md | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-02-vollkornbrot.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| BR-02 Vollkornbrot („Über Nacht“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-02-vollkornbrot.md | gärkorb großzügig bemehlen | Entwurf |
 | BR-02 Vollkornbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-02-vollkornbrot.md | – Valentin, 12/26 | fertig |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Code / Titel · pdf/[sheet].astro aus br-03-roggenmischbrot.md | BR-03 / Roggenmischbrot | fertig |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-03-roggenmischbrot.md | BR-03 / Mischbrot | fertig |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Untertitel · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch. | fertig |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Weizenmehl T65/T55/550 S-Fit / 460 g | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Roggenvollkornmehl / 115 g | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Wasser / 390 g | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Starter / 120 g | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Salz / 11 g | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-03-roggenmischbrot.md | Mischbrot / 1 laib, gärkorb rund ø 22 cm / über nacht, ca. 23 h | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | vorabend | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 5 minstarter raus, füttern | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | morgens | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 3–6 hstarter füttern, etwas mehr ansetzen, bis verdoppelt | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 3 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | mittags | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 45 minmehl + wasser mischen (autolyse), noch ohne starter + salz | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | starter einarbeiten, 30 min ruhen | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | salz einarbeiten, 30 min ruhen | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | nachmittags | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 3,5–4 hstockgare, 3–4× sanft falten alle 30 min (dehnen, dann coil folds, 4,5–5 h ab starter) | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | abends | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 40 minvorformen, 20 min ruhen, straff formen, naht oben in den gärkorb, vernähen | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | 12–14 habgedeckt in den kühlschrank | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 9 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | tag 2 | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | topf 50 min auf 250 °C vorheizen / kalt stürzen, bemehlen, 1 cm einschneiden / 15–20 min mit deckel 250 °C / 25–30 min ohne deckel 220 °C, letzte 10 min ohne topf aufs rost | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-03-roggenmischbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
-| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-03-roggenmischbrot.md | tipp: gärkorb großzügig bemehlen | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Schriftfeld · pdf/[sheet].astro aus br-03-roggenmischbrot.md | blatt: BR-03 / stand: 12/2026 / plan: über nacht / dauer: ca. 23 h / menge: 1 laib / hydration: 71 % / vollkorn: ca. 28 % / davon roggen: ca. 18 % | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 010 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | vorabend | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Arbeitsgang 010 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | starter raus, füttern (5 min) | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 020 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | morgens | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Arbeitsgang 020 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | starter füttern, etwas mehr ansetzen, bis verdoppelt (3–6 h) | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 030 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | mittags | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Arbeitsgang 030 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | mehl + wasser mischen (autolyse), noch ohne starter + salz (45 min) | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Arbeitsgang 040 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | starter einarbeiten, 30 min ruhen | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Arbeitsgang 050 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | salz einarbeiten, 30 min ruhen | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 060 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | nachmittags | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Arbeitsgang 060 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | stockgare, 3–4× sanft falten alle 30 min (dehnen, dann coil folds, 4,5–5 h ab starter) (3,5–4 h) | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 070 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | abends | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Arbeitsgang 070 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | vorformen, 20 min ruhen, straff formen, naht oben in den gärkorb, vernähen (40 min) | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Arbeitsgang 080 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | abgedeckt in den kühlschrank (12–14 h) | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 090 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | tag 2 | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Arbeitsgang 090 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | topf 50 min auf 250 °C vorheizen / kalt stürzen, bemehlen, 1 cm einschneiden / 15–20 min mit deckel 250 °C / 25–30 min ohne deckel 220 °C, letzte 10 min ohne topf aufs rost | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Arbeitsgang 100 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Randnotiz 1 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | mit nassen händen arbeiten, roggen macht den teig klebriger. | Entwurf |
+| BR-03 Roggenmischbrot („Über Nacht“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-03-roggenmischbrot.md | gärkorb großzügig bemehlen | Entwurf |
 | BR-03 Roggenmischbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-03-roggenmischbrot.md | – Valentin, 12/26 | fertig |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Code / Titel · pdf/[sheet].astro aus br-04-saatenbrot.md | BR-04 / Saatenbrot | fertig |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-04-saatenbrot.md | BR-04 / Saatenbrot | fertig |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Untertitel · pdf/[sheet].astro aus br-04-saatenbrot.md | Hanf und Leinsamen. Nussiges Aroma, saftige Krume und knusprige Leinsamen auf der Kruste. | fertig |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Weizenmehl T65/T55/550 S-Fit / 475 g | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Weizenvollkornmehl / 100 g | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Wasser / 385 g | Entwurf |
@@ -1522,28 +1540,33 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 07 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Wasser, kochend (Quellstück) / 60 g | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 08 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Hanfsamen / 20 g | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Stückliste · Zeile 09 (Zutat / Menge) · pdf/[sheet].astro aus br-04-saatenbrot.md | Leinsamen für die Kruste / 1 Handvoll | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-04-saatenbrot.md | 1 laib, gärkorb rund ø 22 cm / über nacht, ca. 25 h | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-04-saatenbrot.md | vorabend | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-04-saatenbrot.md | 5 minstarter raus, füttern | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-04-saatenbrot.md | 5 min30 g leinsamen mit 60 g kochendem wasser (quellstück), mind. 2 h, ganz abkühlen | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 3 · pdf/[sheet].astro aus br-04-saatenbrot.md | morgens | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-04-saatenbrot.md | 3–6 hstarter füttern, etwas mehr ansetzen, bis verdoppelt | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 4 · pdf/[sheet].astro aus br-04-saatenbrot.md | mittags | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-04-saatenbrot.md | 45 minmehl + wasser mischen (autolyse), noch ohne starter + salz | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-04-saatenbrot.md | starter einarbeiten, 30 min ruhen | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-04-saatenbrot.md | salz, quellstück + 20 g hanfsamen einarbeiten, 30 min ruhen | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · pdf/[sheet].astro aus br-04-saatenbrot.md | nachmittags | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-04-saatenbrot.md | 4–5 hstockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), bis +30–40 % (5–6 h ab starter) | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-04-saatenbrot.md | abends | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-04-saatenbrot.md | 35 minvorformen, 20 min ruhen, straff formen | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-04-saatenbrot.md | 5 minoben anfeuchten, in leinsamen, saatenseite unten in gärkorb, vernähen | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · pdf/[sheet].astro aus br-04-saatenbrot.md | 12–14 habgedeckt in kühlschrank | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 11 · pdf/[sheet].astro aus br-04-saatenbrot.md | tag 2 | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 11 (aus Arbeitsgang 110) · pdf/[sheet].astro aus br-04-saatenbrot.md | topf 50 min auf 250 °C vorheizen / kalt stürzen, bemehlen, 1 cm einschneiden / 20 min mit deckel 250 °C / 25–30 min ohne deckel 220 °C | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Zeile 12 (aus Arbeitsgang 120) · pdf/[sheet].astro aus br-04-saatenbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Tipp · pdf/[sheet].astro aus br-04-saatenbrot.md | tipp: gärkorb großzügig bemehlen | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Schriftfeld · pdf/[sheet].astro aus br-04-saatenbrot.md | blatt: BR-04 / stand: 12/2026 / plan: über nacht / dauer: ca. 25 h / menge: 1 laib / hydration: 70 % / vollkorn: ca. 25 % / saaten: ca. 8 % | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 010 · pdf/[sheet].astro aus br-04-saatenbrot.md | vorabend | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Arbeitsgang 010 · pdf/[sheet].astro aus br-04-saatenbrot.md | starter raus, füttern (5 min) | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Arbeitsgang 020 · pdf/[sheet].astro aus br-04-saatenbrot.md | 30 g leinsamen mit 60 g kochendem wasser (quellstück), mind. 2 h, ganz abkühlen (5 min) | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 030 · pdf/[sheet].astro aus br-04-saatenbrot.md | morgens | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Arbeitsgang 030 · pdf/[sheet].astro aus br-04-saatenbrot.md | starter füttern, etwas mehr ansetzen, bis verdoppelt (3–6 h) | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 040 · pdf/[sheet].astro aus br-04-saatenbrot.md | mittags | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Arbeitsgang 040 · pdf/[sheet].astro aus br-04-saatenbrot.md | mehl + wasser mischen (autolyse), noch ohne starter + salz (45 min) | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Arbeitsgang 050 · pdf/[sheet].astro aus br-04-saatenbrot.md | starter einarbeiten, 30 min ruhen | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Arbeitsgang 060 · pdf/[sheet].astro aus br-04-saatenbrot.md | salz, quellstück + 20 g hanfsamen einarbeiten, 30 min ruhen | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 070 · pdf/[sheet].astro aus br-04-saatenbrot.md | nachmittags | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Arbeitsgang 070 · pdf/[sheet].astro aus br-04-saatenbrot.md | stockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), bis +30–40 % (5–6 h ab starter) (4–5 h) | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 080 · pdf/[sheet].astro aus br-04-saatenbrot.md | abends | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Arbeitsgang 080 · pdf/[sheet].astro aus br-04-saatenbrot.md | vorformen, 20 min ruhen, straff formen (35 min) | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Arbeitsgang 090 · pdf/[sheet].astro aus br-04-saatenbrot.md | oben anfeuchten, in leinsamen, saatenseite unten in gärkorb, vernähen (5 min) | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Arbeitsgang 100 · pdf/[sheet].astro aus br-04-saatenbrot.md | abgedeckt in kühlschrank (12–14 h) | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Phase ab Arbeitsgang 110 · pdf/[sheet].astro aus br-04-saatenbrot.md | tag 2 | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Arbeitsgang 110 · pdf/[sheet].astro aus br-04-saatenbrot.md | topf 50 min auf 250 °C vorheizen / kalt stürzen, bemehlen, 1 cm einschneiden / 20 min mit deckel 250 °C / 25–30 min ohne deckel 220 °C | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Arbeitsgang 120 · pdf/[sheet].astro aus br-04-saatenbrot.md | mind. 2 h auf dem gitter auskühlen | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Randnotiz 1 · pdf/[sheet].astro aus br-04-saatenbrot.md | leinsamen müssen vorher quellen, sonst ziehen sie dem teig das wasser. | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-04-saatenbrot.md | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-04-saatenbrot.md | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-04-saatenbrot.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-04-saatenbrot.md | gärkorb großzügig bemehlen | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-04-saatenbrot.md | – Valentin, 12/26 | fertig |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Code / Titel · pdf/[sheet].astro aus br-05-sauerteig-toast.md | BR-05 / Sauerteig-Toast | fertig |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-05-sauerteig-toast.md | BR-05 / Buttertoast | fertig |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Untertitel · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Duftet schon im Ofen nach Butter. Goldbraun, fluffig und so, wie Toast eigentlich schmecken sollte. | fertig |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Weizenmehl T65/T55/550 S-Fit (Kochstück) / 25 g | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Haferdrink (Kochstück) / 125 g | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Weizenmehl T65/T55/550 S-Fit / 415 g | Entwurf |
@@ -1552,60 +1575,66 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 06 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Zucker / 15 g | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 07 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Salz / 9 g | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Stückliste · Zeile 08 (Zutat / Menge) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Butter, weich / 50 g | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Buttertoast / 1 Toastbrot, kastenform 21,5 × 12 cm / an einem tag, ca. 12 h | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | morgens | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 3–6 hstarter füttern, etwas mehr ansetzen, bis verdoppelt | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 1 hkochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend) | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | kochstück, mehl, haferdrink, starter + zucker mischen, 30 min ruhen | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tageszeit ab Zeile 5 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | mittags | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | stockgare warm bis +50 % (3–4 h ab kneten), nach 30 min einmal dehnen (dinkel 2,5–3,5 h) | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | nachmittags | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 30 min3 gleiche stücke, rund formen, 15 min ruhen, flach drücken, eng aufrollen, naht unten in die gefettete form | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 3–4 hstückgare bis 1,5–2 cm unter den rand, deckel drauf | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | abends | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | ofen auf 200 °C vorheizen / 35–40 min mit deckel 200 °C | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | sofort stürzen, 2 h auskühlen | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tipp · pdf/[sheet].astro aus br-05-sauerteig-toast.md | TODO(valentin): ein kurzer Tipp (bis dahin ohne Tipp) | TODO(valentin) |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Schriftfeld · pdf/[sheet].astro aus br-05-sauerteig-toast.md | blatt: BR-05 / stand: 12/2026 / plan: an einem tag / dauer: ca. 12 h / menge: 1 Toastbrot / hydration: 62 % / butter: ca. 10 % | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Phase ab Arbeitsgang 010 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | morgens | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Arbeitsgang 010 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | starter füttern, etwas mehr ansetzen, bis verdoppelt (3–6 h) | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Arbeitsgang 020 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | kochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend) (1 h) | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Arbeitsgang 030 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | kochstück, mehl, haferdrink, starter + zucker mischen, 30 min ruhen | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Arbeitsgang 040 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Phase ab Arbeitsgang 050 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | mittags | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Arbeitsgang 050 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | stockgare warm bis +50 % (3–4 h ab kneten), nach 30 min einmal dehnen (dinkel 2,5–3,5 h) | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Phase ab Arbeitsgang 060 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | nachmittags | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Arbeitsgang 060 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | 3 gleiche stücke, rund formen, 15 min ruhen, flach drücken, eng aufrollen, naht unten in die gefettete form (30 min) | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Arbeitsgang 070 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | stückgare bis 1,5–2 cm unter den rand, deckel drauf (3–4 h) | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Phase ab Arbeitsgang 080 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | abends | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Arbeitsgang 080 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | ofen auf 200 °C vorheizen / 35–40 min mit deckel 200 °C | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Arbeitsgang 090 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | sofort stürzen, 2 h auskühlen | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Randnotiz 1 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet. | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Unterschrift · pdf/[sheet].astro aus br-05-sauerteig-toast.md | – Valentin, 12/26 | fertig |
-| BR-06 Focaccia („An einem Tag“, 1×) · Code / Titel · pdf/[sheet].astro aus br-06-focaccia.md | BR-06 / Focaccia | fertig |
+| BR-06 Focaccia („An einem Tag“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-06-focaccia.md | BR-06 / Focaccia | fertig |
+| BR-06 Focaccia („An einem Tag“, 1×) · Untertitel · pdf/[sheet].astro aus br-06-focaccia.md | Viel Wasser, gutes Olivenöl und Meersalz. Außen knusprig, innen luftig mit großen Poren. | fertig |
 | BR-06 Focaccia („An einem Tag“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Weizenmehl T55, mind. 12 % Eiweiß / 500 g | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Wasser / 390 g | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Starter / 120 g | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Olivenöl (im Teig) / 15 ml | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Salz / 10 g | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-06-focaccia.md | 1 Focaccia, backform, ca. 30 × 20 cm / an einem tag, ca. 10 h | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-06-focaccia.md | morgens | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-06-focaccia.md | 3–6 hstarter füttern, etwas mehr ansetzen, bis verdoppelt | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Tageszeit ab Zeile 2 · pdf/[sheet].astro aus br-06-focaccia.md | mittags | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-06-focaccia.md | mehl, wasser + starter mischen, salz + 15 ml olivenöl rein | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Tageszeit ab Zeile 3 · pdf/[sheet].astro aus br-06-focaccia.md | nachmittags | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-06-focaccia.md | stockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), nie kneten (ca. 5 h ab starter) | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Tageszeit ab Zeile 4 · pdf/[sheet].astro aus br-06-focaccia.md | abends | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-06-focaccia.md | form mit backpapier + viel öl, teig rein, in die ecken schieben, 45 min ruhen | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-06-focaccia.md | ofen auf 220 °C vorheizen / dellen, öl, grobes meersalz, belag / unten 22–25 min bei 220 °C | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-06-focaccia.md | 15–20 minsofort aus der form, auskühlen | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Tipp · pdf/[sheet].astro aus br-06-focaccia.md | TODO(valentin): ein kurzer Tipp (bis dahin ohne Tipp) | TODO(valentin) |
+| BR-06 Focaccia („An einem Tag“, 1×) · Schriftfeld · pdf/[sheet].astro aus br-06-focaccia.md | blatt: BR-06 / stand: 12/2026 / plan: an einem tag / dauer: ca. 10 h / menge: 1 Focaccia / hydration: 80 % | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Phase ab Arbeitsgang 010 · pdf/[sheet].astro aus br-06-focaccia.md | morgens | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Arbeitsgang 010 · pdf/[sheet].astro aus br-06-focaccia.md | starter füttern, etwas mehr ansetzen, bis verdoppelt (3–6 h) | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Phase ab Arbeitsgang 020 · pdf/[sheet].astro aus br-06-focaccia.md | mittags | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Arbeitsgang 020 · pdf/[sheet].astro aus br-06-focaccia.md | mehl, wasser + starter mischen, salz + 15 ml olivenöl rein | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Phase ab Arbeitsgang 030 · pdf/[sheet].astro aus br-06-focaccia.md | nachmittags | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Arbeitsgang 030 · pdf/[sheet].astro aus br-06-focaccia.md | stockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), nie kneten (ca. 5 h ab starter) | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Phase ab Arbeitsgang 040 · pdf/[sheet].astro aus br-06-focaccia.md | abends | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Arbeitsgang 040 · pdf/[sheet].astro aus br-06-focaccia.md | form mit backpapier + viel öl, teig rein, in die ecken schieben, 45 min ruhen | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Arbeitsgang 050 · pdf/[sheet].astro aus br-06-focaccia.md | ofen auf 220 °C vorheizen / dellen, öl, grobes meersalz, belag / unten 22–25 min bei 220 °C | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Arbeitsgang 060 · pdf/[sheet].astro aus br-06-focaccia.md | sofort aus der form, auskühlen (15–20 min) | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Randnotiz 1 · pdf/[sheet].astro aus br-06-focaccia.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-06-focaccia.md | mit geölten fingern in die ecken schieben und kleine kuhlen in den teig drücken. | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Unterschrift · pdf/[sheet].astro aus br-06-focaccia.md | – Valentin, 12/26 | fertig |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Code / Titel · pdf/[sheet].astro aus br-07-ciabatta.md | BR-07 / Ciabatta | fertig |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-07-ciabatta.md | BR-07 / Ciabatta | fertig |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Untertitel · pdf/[sheet].astro aus br-07-ciabatta.md | Dünne, splittrige Kruste und eine offene, glänzende Krume. Zum Belegen oder einfach mit Olivenöl. | fertig |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Weizenmehl T55, mind. 12 % Eiweiß / 500 g | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Stückliste · Zeile 02 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Wasser / 370 g | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Stückliste · Zeile 03 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Wasser (mit dem Salz) / 30 g | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Stückliste · Zeile 04 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Starter / 120 g | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Stückliste · Zeile 05 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Salz / 10 g | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile unter der Stückliste · pdf/[sheet].astro aus br-07-ciabatta.md | 2 Ciabatta, blech mit backpapier / an einem tag, ca. 10 h | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Tageszeit ab Zeile 1 · pdf/[sheet].astro aus br-07-ciabatta.md | morgens | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 1 (aus Arbeitsgang 010) · pdf/[sheet].astro aus br-07-ciabatta.md | 3–6 hstarter füttern, etwas mehr ansetzen, bis verdoppelt | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 2 (aus Arbeitsgang 020) · pdf/[sheet].astro aus br-07-ciabatta.md | 45 minmehl + 370 g wasser mischen (autolyse) | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 3 (aus Arbeitsgang 030) · pdf/[sheet].astro aus br-07-ciabatta.md | starter einarbeiten, 30 min ruhen | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-07-ciabatta.md | salz + 30 g wasser einarbeiten, 30 min ruhen | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Tageszeit ab Zeile 5 · pdf/[sheet].astro aus br-07-ciabatta.md | mittags | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-07-ciabatta.md | ca. 3 hstockgare, 4–5× falten alle 30 min (dehnen, dann coil folds), nasse hände, bis +70 % | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Tageszeit ab Zeile 6 · pdf/[sheet].astro aus br-07-ciabatta.md | nachmittags | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-07-ciabatta.md | 30–40 minauf bemehlte fläche kippen, nicht entgasen, 2 streifen, auf backpapier, leicht lang ziehen, ruhen | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-07-ciabatta.md | ofen mit blech + wasserschale auf 240 °C vorheizen / mit papier aufs heiße blech, 10 min mit dampf / wasser raus, 10–15 min fertig | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-07-ciabatta.md | 30–40 minauskühlen | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Tipp · pdf/[sheet].astro aus br-07-ciabatta.md | TODO(valentin): ein kurzer Tipp (bis dahin ohne Tipp) | TODO(valentin) |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Schriftfeld · pdf/[sheet].astro aus br-07-ciabatta.md | blatt: BR-07 / stand: 12/2026 / plan: an einem tag / dauer: ca. 10 h / menge: 2 Ciabatta / hydration: 82 % | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Phase ab Arbeitsgang 010 · pdf/[sheet].astro aus br-07-ciabatta.md | morgens | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Arbeitsgang 010 · pdf/[sheet].astro aus br-07-ciabatta.md | starter füttern, etwas mehr ansetzen, bis verdoppelt (3–6 h) | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Arbeitsgang 020 · pdf/[sheet].astro aus br-07-ciabatta.md | mehl + 370 g wasser mischen (autolyse) (45 min) | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Arbeitsgang 030 · pdf/[sheet].astro aus br-07-ciabatta.md | starter einarbeiten, 30 min ruhen | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Arbeitsgang 040 · pdf/[sheet].astro aus br-07-ciabatta.md | salz + 30 g wasser einarbeiten, 30 min ruhen | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Phase ab Arbeitsgang 050 · pdf/[sheet].astro aus br-07-ciabatta.md | mittags | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Arbeitsgang 050 · pdf/[sheet].astro aus br-07-ciabatta.md | stockgare, 4–5× falten alle 30 min (dehnen, dann coil folds), nasse hände, bis +70 % (ca. 3 h) | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Phase ab Arbeitsgang 060 · pdf/[sheet].astro aus br-07-ciabatta.md | nachmittags | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Arbeitsgang 060 · pdf/[sheet].astro aus br-07-ciabatta.md | auf bemehlte fläche kippen, nicht entgasen, 2 streifen, auf backpapier, leicht lang ziehen, ruhen (30–40 min) | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Arbeitsgang 070 · pdf/[sheet].astro aus br-07-ciabatta.md | ofen mit blech + wasserschale auf 240 °C vorheizen / mit papier aufs heiße blech, 10 min mit dampf / wasser raus, 10–15 min fertig | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Arbeitsgang 080 · pdf/[sheet].astro aus br-07-ciabatta.md | auskühlen (30–40 min) | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Randnotiz 1 · pdf/[sheet].astro aus br-07-ciabatta.md | autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein. | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-07-ciabatta.md | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-07-ciabatta.md | nasse hände, sonst klebt alles. | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-07-ciabatta.md | nicht mehr formen, nur teilen. die luft soll im teig bleiben. | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Unterschrift · pdf/[sheet].astro aus br-07-ciabatta.md | – Valentin, 12/26 | fertig |
 
 ## 404

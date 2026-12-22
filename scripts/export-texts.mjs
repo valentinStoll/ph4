@@ -394,10 +394,11 @@ row('Einleitung · Maßlinie unter dem Laib · HomeIntro.astro', 'ca. 25 × 20 c
 row('Starter · Bereich, vorgelesen · index.astro', 'Starter', F);
 row('Starter · Code · st-00-starter.md › code', 'ST-00', F);
 row('Starter · Überschrift · index.astro', 'Erst der Starter', F);
+// N2-01b (Valentin, 2026-12-22): the stippled jar; its alt text is new.
 row(
   'Starter · Glas, vorgelesen · StarterJar.astro',
-  'ASCII-Glas mit Starter, der aufgeht und wieder fällt.',
-  F,
+  'Gezeichnetes Glas mit Starter: Er geht nach dem Füttern auf das Doppelte auf und fällt wieder zusammen.',
+  E,
 );
 starter.jarStages.forEach((s, i) =>
   row(
@@ -496,8 +497,8 @@ row('Hero · Titel · st-00-starter.md › title', starter.title, F);
 row('Hero · Untertitel · st-00-starter.md › subtitle', starter.subtitle, auto(starter.subtitle, F));
 row(
   'Glas · vorgelesen · StarterJar.astro',
-  'ASCII-Glas mit Starter, der aufgeht und wieder fällt.',
-  F,
+  'Gezeichnetes Glas mit Starter: Er geht nach dem Füttern auf das Doppelte auf und fällt wieder zusammen.',
+  E,
 );
 starter.jarStages.forEach((s, i) =>
   row(
@@ -686,6 +687,17 @@ row(
   'Sieb-Zeichnung · Wörter · SieveDiagram.astro › PART_LABELS / sieveDiagram.ts',
   'mehlkörper / schale / keimling / gemahlen / fein gesiebt / grob gesiebt / ungesiebt',
   F,
+);
+// N2-03 (Valentin, 2026-12-22): the sieve film at the foot of chapter 01.
+row(
+  'Kapitel 01 · Sieb-Film · Wörter · flour-page/SieveFilm.astro',
+  'bleibt im sieb / fällt durch',
+  E,
+);
+row(
+  'Kapitel 01 · Sieb-Film · vorgelesen · flour-page/SieveFilm.astro',
+  'Gezeichnetes Sieb: Mehl fällt durch und bildet unten einen Hügel, die Kleie bleibt im Sieb.',
+  E,
 );
 row(
   'Übergang 01 → 02 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.originToMenu',
@@ -1068,43 +1080,62 @@ for (const { file, slug, data } of recipes) {
 // ---------- PDF ----------
 group(
   'PDF',
-  'Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0,5×, 0,75×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Die Zeilen auf dem Blatt sind kurze Fassungen der Arbeitsgänge (pro Arbeitsgang die eigene PDF-Zeile „pdf“ im Rezept, nie abgeschnitten; alle Zutaten, Temperaturen und Handgriffe bleiben drin), dazu die Dauer. Unten ein Tipp in einer Zeile. Unten steht pro Rezept das Standard-Blatt (erster Plan, 1×). Bei anderer Menge ändern sich nur die Mengen, die Ertragszeile („2× menge“, „bei 1×: …“) und beim Backschritt der Zusatz aus „Überall“.',
+  'Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin, 2026-12-22: „Zeichnungsblatt A übernehmen, nur diese eine Version“). Pro Rezept gibt es ein Blatt je Mehl, Plan und Menge (0,5×, 0,75×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Oben der Name des Brotes (bei Rezepten mit benannten Varianten der Name der Variante, z. B. „Pain de Campagne“), darunter der Untertitel. Links der Arbeitsplan als Tabelle: Phase, Arbeitsgang-Nummer, die kurze PDF-Zeile („pdf“ im Rezept) und die Dauer, dazu die Randnotizen in der Hand, so viele wie auf das Blatt passen (von oben). Rechts die Brotzeichnung mit Maß, die Stückliste, ein Feld „notizen“ aus Millimeterpapier und das Schriftfeld. Unten der Beispiel-Zeitplan. Unten steht pro Rezept das Standard-Blatt (erstes Mehl, erster Plan, 1×).',
 );
-row('Allgemein · Dateititel · pdf/[sheet].astro', '<Rezeptname> (PDF) · pH4', F);
-row('Allgemein · Wortmarke links · pdf/[sheet].astro', 'pH4', F);
-row('Allgemein · Stückliste · Überschrift · pdf/[sheet].astro', 'Stückliste', F);
-row('Allgemein · Notizseite · Überschrift · pdf/[sheet].astro', "So mach ich's:", F);
+row('Allgemein · Dateititel · pdf/[sheet].astro', '<Brotname> (PDF) · pH4', F);
+row('Allgemein · Wortmarke im Schriftfeld · DrawingSheet.astro', 'pH4', F);
+row('Allgemein · Arbeitsplan · Überschrift · DrawingSheet.astro', 'Arbeitsplan', F);
+row(
+  'Allgemein · Arbeitsplan · Spaltenköpfe · DrawingSheet.astro',
+  'phase / ag / arbeitsgang / dauer',
+  E,
+);
+row('Allgemein · Stückliste · Überschrift · DrawingSheet.astro', 'Stückliste', F);
+row('Allgemein · Feld für eigene Notizen · DrawingSheet.astro', 'notizen', E);
+row(
+  'Allgemein · Schriftfeld · Feldnamen · DrawingSheet.astro (mehl nur bei Rezepten mit Mehl-Auswahl wie BR-02)',
+  'objekt / blatt / stand / mehl / plan / dauer / menge',
+  E,
+);
+row('Allgemein · Zeitplan · Überschrift · DrawingSheet.astro', 'beispiel-zeitplan', F);
 row(
   'Allgemein · Schlusssatz (klein geschrieben) · site.ts › SITE_NOTES.closing',
   'geh nach dem teig, nicht nach der uhr.',
   FB,
 );
-row(
-  'Allgemein · Tipp · Vorsatz · pdf/[sheet].astro (Tipp = erste Randnotiz des Plans, sonst erste Antwort aus „Was ich gelernt habe“)',
-  'tipp: <Text>',
-  F,
-);
-row('Allgemein · Unterschrift · pdf/[sheet].astro', '– Valentin, <MM/JJ>', F);
+row('Allgemein · Unterschrift · DrawingSheet.astro', '– Valentin, <MM/JJ>', F);
 for (const { file, slug, data } of recipes) {
   const html = readFileSync(join('dist/pdf', slug, 'index.html'), 'utf8').replace(
     /<style[\s\S]*?<\/style>/g,
     '',
   );
-  const meta = /<p class="side__meta"[^>]*>([\s\S]*?)<\/p>/.exec(html)[1];
-  // Without a fitting note the placeholder tip is left out of the sheet (no visible TODO).
-  const tipHtml = /<p class="tip"[^>]*>([\s\S]*?)<\/p>/.exec(html)?.[1];
-  const tip = tipHtml ? strip(tipHtml) : 'TODO(valentin): ein kurzer Tipp (bis dahin ohne Tipp)';
-  const sig = strip(/<p class="signature"[^>]*>([\s\S]*?)<\/p>/.exec(html)[1]);
-  const lines = [...html.matchAll(/<div class="line[^"]*"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => {
-    const spans = m[1];
-    const label = /class="underline"[^>]*>([^<]*)</.exec(spans)?.[1];
-    const body = spans.replace(/^<span[^>]*>(?:<span[^>]*>[^<]*<\/span>)?<\/span>/, '');
-    return { label: label && decode(label), text: strip(body) };
-  });
+  const field = (pattern) => (pattern.exec(html)?.[1] ?? '').trim();
+  const title = strip(field(/<div class="za__title"[^>]*>([\s\S]*?)<\/div>/));
+  const subtitle = strip(field(/<div class="za__subtitle"[^>]*>([\s\S]*?)<\/div>/));
+  const sig = strip(field(/za__signature"[^>]*>([\s\S]*?)<\/div>/));
+  const fields = [
+    ...html.matchAll(
+      /<span class="za__field-label"[^>]*>([^<]*)<\/span>\s*<span class="za__field-value"[^>]*>([^<]*)</g,
+    ),
+  ].map((m) => `${decode(m[1])}: ${decode(m[2])}`);
+  const steps = [
+    ...html.matchAll(
+      /<span class="za__phase"[^>]*>([^<]*)<\/span>\s*<span class="za__number"[^>]*>([^<]*)<\/span>\s*<span class="za__text"[^>]*>([\s\S]*?)<\/span>\s*<span class="za__duration"[^>]*>([^<]*)<\/span>/g,
+    ),
+  ].map((m) => ({
+    phase: decode(m[1]).trim(),
+    number: decode(m[2]),
+    text: strip(m[3]),
+    duration: decode(m[4]).trim(),
+  }));
+  const notes = [...html.matchAll(/<span class="za__note"[^>]*>([\s\S]*?)<\/div>\s*<\/span>/g)].map(
+    (m) => strip(m[1]),
+  );
   const plan = data.plans[0];
   const P = `${data.code} ${data.title} („${plan.label}“, 1×)`;
   const S = ` · pdf/[sheet].astro aus ${file}`;
-  row(`${P} · Code / Titel${S}`, `${data.code} / ${data.title}`, F);
+  row(`${P} · Code / Name des Brotes${S}`, `${data.code} / ${title}`, F);
+  row(`${P} · Untertitel${S}`, subtitle, auto(subtitle, F));
   // The default sheet shows the default variant (src/lib/recipes.ts getDefaultVariant).
   const defaultVariant =
     (data.variantAxes &&
@@ -1119,16 +1150,13 @@ for (const { file, slug, data } of recipes) {
       auto(ing.name),
     ),
   );
-  row(`${P} · Zeile unter der Stückliste${S}`, strip(meta), auto(strip(meta)));
-  lines.forEach((l, i) => {
-    if (l.label) row(`${P} · Tageszeit ab Zeile ${i + 1}${S}`, l.label, E);
-    row(
-      `${P} · Zeile ${i + 1} (aus Arbeitsgang ${String((i + 1) * 10).padStart(3, '0')})${S}`,
-      l.text,
-      auto(l.text),
-    );
+  row(`${P} · Schriftfeld${S}`, fields.join(' / '), E);
+  steps.forEach((step) => {
+    if (step.phase) row(`${P} · Phase ab Arbeitsgang ${step.number}${S}`, step.phase, E);
+    const text = step.duration ? `${step.text} (${step.duration})` : step.text;
+    row(`${P} · Arbeitsgang ${step.number}${S}`, text, auto(text));
   });
-  row(`${P} · Tipp${S}`, tip, auto(tip));
+  notes.forEach((note, i) => row(`${P} · Randnotiz ${i + 1}${S}`, note, auto(note)));
   row(`${P} · Unterschrift${S}`, sig, F);
 }
 
