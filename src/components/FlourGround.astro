@@ -9,10 +9,18 @@
  * are the dust in the air: each is as large as the window, stays in it and
  * sways slowly (styles and measures: src/styles/flour-ground.css).
  * Decoration only: hidden from assistive tech, no pointer events.
+ *
+ * The tiles are built by an endpoint (src/pages/assets/textures/), so Vite
+ * cannot resolve them from the stylesheet: their URLs come from here, with
+ * the base path (GitHub Pages /ph4/).
  */
+import { withBase } from '../lib/url';
+
+const tile = (name: string) => `url('${withBase(`assets/textures/flour-ground-${name}.svg`)}')`;
+const tiles = `--flour-still: ${tile('still')}; --flour-air-a: ${tile('air-a')}; --flour-air-b: ${tile('air-b')}`;
 ---
 
-<div class="flour-ground" aria-hidden="true" data-flour-ground>
+<div class="flour-ground" aria-hidden="true" data-flour-ground style={tiles}>
   <div class="flour-ground__air">
     <div class="flour-ground__sway flour-ground__sway--a">
       <div class="flour-ground__rise flour-ground__rise--a" data-flour-drift="a"></div>

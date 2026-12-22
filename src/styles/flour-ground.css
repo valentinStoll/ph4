@@ -25,7 +25,7 @@
   overflow: hidden;
   overflow: clip;
   pointer-events: none;
-  background: url('/assets/textures/flour-ground-still.svg') 0 0 / 1300px 1000px;
+  background: var(--flour-still) 0 0 / 1300px 1000px;
 }
 
 .flour-ground__air {
@@ -61,7 +61,7 @@
   --flour-dy: 150px;
   animation-duration: var(--dur-flour);
   animation-delay: calc(var(--dur-flour) * -0.21);
-  background: url('/assets/textures/flour-ground-air-a.svg') 0 0 / 900px 700px;
+  background: var(--flour-air-a) 0 0 / 900px 700px;
 }
 
 .flour-ground__sway--b {
@@ -75,7 +75,7 @@
   --flour-dy: -200px;
   animation-duration: calc(var(--dur-flour) * 1.84);
   animation-delay: calc(var(--dur-flour) * -0.72);
-  background: url('/assets/textures/flour-ground-air-b.svg') 0 0 / 1100px 800px;
+  background: var(--flour-air-b) 0 0 / 1100px 800px;
 }
 
 @keyframes flour-ground-drift {
