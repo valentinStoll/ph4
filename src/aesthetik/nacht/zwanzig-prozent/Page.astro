@@ -8,7 +8,7 @@
  * Eight site-wide levers. The stage shows the real pages of the site in two
  * frames, today on the left and the chosen levers on the right. A script of
  * this page adds a <style> element to the framed document (same origin, the
- * technique of ../texturen/) and, for three levers, a few elements. The site
+ * technique of ../texturen/) and, for two levers, a few elements. The site
  * itself is untouched. All texts are working texts, marked "entwurf".
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -727,7 +727,7 @@ const TOP_PICKS = [
 
 <script>
   import { onEachPageLoad } from '../../../lib/pageInit';
-  import { applyLevers, forgetPage, type FrameConfig } from './frameLevers';
+  import { applyLevers, type FrameConfig } from './frameLevers';
   import type { Lever, LeverId, StageMode, StagePage } from './levers';
 
   interface StageConfig {
@@ -826,10 +826,7 @@ const TOP_PICKS = [
       if (!wiredDocuments.has(framed)) {
         wiredDocuments.add(framed);
         // The site swaps its pages without a reload; the swap drops what this page added.
-        framed.addEventListener('astro:after-swap', () => {
-          forgetPage(framed);
-          paint(frame);
-        });
+        framed.addEventListener('astro:after-swap', () => paint(frame));
         frame.contentWindow?.addEventListener('scroll', () => followScroll(frame), {
           passive: true,
         });

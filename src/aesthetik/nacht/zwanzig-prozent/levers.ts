@@ -94,9 +94,9 @@ export const LEVERS: Lever[] = [
     before:
       'Viele Absätze enden auf ein einzelnes Wort in der letzten Zeile. Im Arbeitsplan des Weizenbrots sind das „füttern.“, „ist.“ und „dazu.“ direkt untereinander. Auf sechs Seiten habe ich am Laptop 47 solche Zeilen gezählt, am Handy 49.',
     after:
-      'Der Browser gleicht die Zeilen eines Absatzes aus. Überschriften, Fragen und der Vorspann laufen in gleich langen Zeilen. Zwischen Zahl und Einheit steht ein festes Leerzeichen, „250 °C“ wird nie getrennt. Es bleiben 17 und 14 Zeilen, fast alle davon sind eine Marke „entwurf“ am Absatzende.',
+      'Der Browser gleicht die Zeilen eines Absatzes aus. Überschriften, Fragen und der Vorspann laufen in gleich langen Zeilen. Es bleiben 17 und 12 Zeilen, fast alle davon sind eine Marke „entwurf“ am Absatzende.',
     why: 'Das ist die Arbeit eines Setzers, und man sieht sie in jedem Absatz. Der Text wirkt ruhiger, ohne dass sich ein Wort ändert.',
-    cost: 'Vier Zeilen CSS und ein kleiner Helfer für das Leerzeichen beim Bauen. Eine Stunde. Browser, die das nicht können, zeigen den Stand von heute.',
+    cost: 'Vier Zeilen CSS, eine Viertelstunde. Browser, die das nicht können, zeigen den Stand von heute.',
     effect: 2,
     effort: 1,
   },
@@ -195,7 +195,7 @@ export const ALL_TOGETHER: LeverId[] = [
 export const NOT_PROPOSED = [
   'Farben von Wand, Papier und Tinte: seit dem Thema Rohbau stimmen die Abstände. Das Material der Flächen zeigt die Seite Texturen (T-01 bis K-4).',
   'Zahlen im Schritttext in der Mono-Schrift der Stückliste: ausprobiert und verworfen. Der Absatz wird unruhig, und die Dauer steht schon rechts in Mono.',
-  'Striche zwischen Zahlen: geprüft, die Texte haben schon den richtigen Strich (3–6 h).',
+  'Striche zwischen Zahlen und das feste Leerzeichen vor der Einheit: geprüft, beides setzt die Seite schon richtig (3–6 h, 250 °C).',
   'Kleine Mono-Schrift größer (12 auf 13 px): viele Felder sind in Zeichen gemessen, der Gewinn ist klein.',
   'Nummern vor jedem Abschnitt wie auf der Mehl-Seite: wäre eine Nummer ohne Bedeutung, und der Bauplan war dir zu geordnet.',
   'Weniger Handnotizen pro Bildschirm: das sind deine Texte, also deine Entscheidung.',

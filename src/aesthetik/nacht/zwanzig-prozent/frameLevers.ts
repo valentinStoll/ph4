@@ -1,11 +1,11 @@
 /**
  * Applies the chosen levers to one real page shown in a frame of the test
  * page /aesthetik/nacht/zwanzig-prozent/ (same origin). Styles come from
- * ./leverStyles; four levers also touch the framed document: Z-03 binds
- * figures to their units in text nodes, Z-05 builds the title block at the
- * foot, Z-06 the row to the neighbouring sheets, Z-08 notes the white before the
- * first letter of each large heading. Every change is taken back when
- * its lever is switched off. The site itself is untouched.
+ * ./leverStyles; three levers also touch the framed document: Z-05 builds the
+ * title block at the foot, Z-06 the row to the neighbouring sheets, Z-08
+ * notes the white before the first letter of each large heading. What a
+ * lever built is taken away when it is switched off. The site itself is
+ * untouched.
  */
 import { EDGE_HEADINGS, GUIDE_FLAG, LEVER_STYLE_SHEET, leverFlag } from './leverStyles';
 import type { LeverId } from './levers';
@@ -31,19 +31,6 @@ export interface FrameConfig {
 /** Id of the <style> element in a framed document. */
 export const STYLE_ID = 'nacht-zwanzig-prozent';
 const MADE = 'data-zp-made';
-const NBSP = '\u00a0';
-const UNITS = 'kg|g|ml|l|h|min|cm|mm|µm|°C|%';
-/** Text these rules leave alone: drawings, the hand, labels in mono, tables of amounts. */
-const SKIP_TEXT =
-  'script, style, svg, template, input, textarea, dl, .parts-list, .schedule, [class*="margin-note"], .t-hand, .t-mono, .visually-hidden';
-
-interface TextChange {
-  node: Text;
-  original: string;
-}
-
-const textChanges = new WeakMap<Document, TextChange[]>();
-
 /**
  * White before the ink of a capital in Big Shoulders Display 900, in em
  * (measured in the browser, 2026-12-22). Letters not listed start with a
@@ -72,41 +59,6 @@ function noteEdges(framed: Document) {
     const first = heading.textContent?.trim().charAt(0).toUpperCase() ?? '';
     heading.style.setProperty('--zp-edge', `${LEFT_BEARING[first] ?? STEM_BEARING}em`);
   }
-}
-
-/** A framed document was swapped for another page: what was noted about the old one is void. */
-export function forgetPage(framed: Document) {
-  textChanges.delete(framed);
-}
-
-/** A fixed space between a figure and its unit, so a line never ends between them. */
-export function bindUnits(text: string): string {
-  return text
-    .replace(new RegExp(`(\\d) (?=(?:${UNITS})(?![A-Za-zÄÖÜäöüß]))`, 'g'), `$1${NBSP}`)
-    .replace(/\b(ca\.|etwa|mind\.) (?=\d)/g, `$1${NBSP}`)
-    .replace(/\bz\. ?B\./g, `z.${NBSP}B.`);
-}
-
-function restoreText(framed: Document) {
-  for (const change of textChanges.get(framed) ?? []) change.node.data = change.original;
-  textChanges.delete(framed);
-}
-
-function rewriteText(framed: Document) {
-  restoreText(framed);
-  const main = framed.querySelector('main');
-  if (!main) return;
-  const changes: TextChange[] = [];
-  const walker = framed.createTreeWalker(main, NodeFilter.SHOW_TEXT);
-  while (walker.nextNode()) {
-    const node = walker.currentNode as Text;
-    if (!node.parentElement || node.parentElement.closest(SKIP_TEXT)) continue;
-    const next = bindUnits(node.data);
-    if (next === node.data) continue;
-    changes.push({ node, original: node.data });
-    node.data = next;
-  }
-  textChanges.set(framed, changes);
 }
 
 function element<K extends keyof HTMLElementTagNameMap>(
@@ -269,12 +221,6 @@ export function applyLevers(
   const root = framed.documentElement;
   if (flags.length > 0) root.setAttribute('data-zp', flags.join(' '));
   else root.removeAttribute('data-zp');
-
-  const wantText = active.has('Z-03');
-  if (wantText !== textChanges.has(framed)) {
-    if (wantText) rewriteText(framed);
-    else restoreText(framed);
-  }
 
   if (active.has('Z-08')) noteEdges(framed);
   place(framed, 'foot', active.has('Z-05'), () => buildFoot(framed, config));
