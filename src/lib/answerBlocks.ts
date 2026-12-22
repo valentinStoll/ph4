@@ -58,3 +58,27 @@ export function answerSections(blocks: AnswerBlock[]): AnswerSection[] {
   }
   return sections;
 }
+
+/** A piece of a paragraph: plain text, or the words of a link to an address of the site. */
+export interface AnswerTextPart {
+  text: string;
+  /** Address without base ("/mehl/"). */
+  href?: string;
+}
+
+/**
+ * A paragraph split at its links. A link is written `[words](/address/)`
+ * (Valentin's text pass, 2026-12-22: "Mehl-Seite" links to the flour page);
+ * only addresses of the site itself, so the base path can be added.
+ */
+export function answerTextParts(text: string): AnswerTextPart[] {
+  const parts: AnswerTextPart[] = [];
+  let rest = 0;
+  for (const match of text.matchAll(/\[([^\]]+)\]\((\/[^)\s]*)\)/g)) {
+    if (match.index > rest) parts.push({ text: text.slice(rest, match.index) });
+    parts.push({ text: match[1], href: match[2] });
+    rest = match.index + match[0].length;
+  }
+  if (rest < text.length) parts.push({ text: text.slice(rest) });
+  return parts;
+}

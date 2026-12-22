@@ -25,7 +25,9 @@
  * reduced-motion rule ends the fade instantly.
  * Answers keep Valentin's wording and are split into paragraphs and small
  * Display subheadings (src/lib/answerBlocks.ts; same style as the starter page
- * subheadings, QA Q8/Q26).
+ * subheadings, QA Q8/Q26); `[words](/address/)` in a paragraph is a link.
+ * An answer may be empty: the equipment question (Valentin's text pass,
+ * 2026-12-22) shows only the link to the tool wall.
  *
  * Equipment (Valentin, 2026-12-19): an entry with `figures` shows one line
  * drawing to the right of each named section, the text stays in the left
@@ -35,7 +37,7 @@
  * a link to it, so the pieces stand in one place. Drafts carry the small "entwurf" mark:
  * at the question (`draft: true`) or at the end of a draft paragraph.
  */
-import { answerBlocks, answerSections } from '../lib/answerBlocks';
+import { answerBlocks, answerSections, answerTextParts } from '../lib/answerBlocks';
 import { glueUnits } from '../lib/typography';
 import DraftTag from './DraftTag.astro';
 import { TOOL_WALL } from '../content/tools';
@@ -163,7 +165,13 @@ if (unknownSection) {
               {section.heading && <h4 class="faq-item__subheading">{section.heading}</h4>}
               {section.paragraphs.map((block) => (
                 <p>
-                  {glueUnits(block.text)}
+                  {answerTextParts(block.text).map((part) =>
+                    part.href ? (
+                      <a href={withBase(part.href)}>{glueUnits(part.text)}</a>
+                    ) : (
+                      glueUnits(part.text)
+                    ),
+                  )}
                   {block.draft && <DraftTag />}
                 </p>
               ))}
@@ -178,20 +186,26 @@ if (unknownSection) {
           </div>
         ))}
       </div>
-    ) : (
+    ) : blocks.length > 0 ? (
       <div class="faq-item__answer">
         {blocks.map((block) =>
           block.kind === 'subheading' ? (
             <h4 class="faq-item__subheading">{block.text}</h4>
           ) : (
             <p>
-              {glueUnits(block.text)}
+              {answerTextParts(block.text).map((part) =>
+                part.href ? (
+                  <a href={withBase(part.href)}>{glueUnits(part.text)}</a>
+                ) : (
+                  glueUnits(part.text)
+                ),
+              )}
               {block.draft && <DraftTag />}
             </p>
           ),
         )}
       </div>
-    )}
+    ) : null}
     {(entry.equipment || entry.figures) && (
       <p class="faq-item__pages">
         {/* TODO(valentin): the link text is a draft. */}

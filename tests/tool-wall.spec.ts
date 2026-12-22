@@ -114,7 +114,8 @@ test("each sheet: Valentin's name, measures and details, a blue measure", async 
     },
     'starter-jar': { name: 'Starterglas', texts: [], block: [] },
     blade: { name: 'Klinge', texts: [], block: [] },
-    mixer: { name: 'Knetmaschine', texts: [], block: [] },
+    // Valentin's text pass (2026-12-22): Küchenmaschine everywhere.
+    mixer: { name: 'Küchenmaschine', texts: [], block: [] },
   };
   for (const [index, kind] of PIECES.entries()) {
     await page.locator('.tool-wall__piece').nth(index).click();

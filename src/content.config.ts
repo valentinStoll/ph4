@@ -407,7 +407,8 @@ const generalFaqEntrySchema = z.object({
     .transform((codes) => [...codes].sort(compareFaqRefs))
     .optional(),
   question: z.string().min(1),
-  answer: z.string().min(1),
+  // Empty only where the answer is the drawing of the equipment (checked below).
+  answer: z.string(),
   // Question and labels are a draft Valentin has not approved yet: the question
   // carries the small "entwurf" mark. (A single draft paragraph of an answer
   // starts with "Entwurf: " instead, src/lib/answerBlocks.ts.)
@@ -442,6 +443,14 @@ const generalFaqSchema = z.object({
     .min(1)
     .superRefine((entries, ctx) => {
       entries.forEach((entry, index) => {
+        // Valentin's text pass (2026-12-22): the equipment question has no text.
+        if (entry.answer.trim() === '' && !entry.equipment) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [index, 'answer'],
+            message: 'answer: only the equipment question may have none',
+          });
+        }
         if ((entry.topic === UNTAGGED_FAQ_TOPIC) !== (entry.tag === undefined)) {
           ctx.addIssue({
             code: 'custom',

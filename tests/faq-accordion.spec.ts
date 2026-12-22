@@ -148,7 +148,8 @@ test.describe('FAQ revision FQ1', () => {
   const ORDER = {
     'Erste Schritte': [
       'Ich will anfangen. Was sollte ich wissen?',
-      'Wie oft backe ich, und passt das in den Alltag?',
+      // Valentin's text pass (2026-12-22): the shorter question.
+      'Wie oft backe ich?',
       // Back in (Valentin 2026-12-22: "Die habe ich beide selbst formuliert").
       'Was ist dein Lieblingsbrot?',
       'Was brauche ich am Anfang?',
@@ -534,15 +535,26 @@ test.describe('FAQ design FQ2', () => {
     await expect(kind).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   });
 
-  test('feeding answer: fed when taken out, fed again in the morning (draft)', async ({ page }) => {
+  // Valentin's text pass (2026-12-22, part 2, item 4): "Mehl-Seite" is a link.
+  test('the fluffier-bread answer links to the flour page', async ({ page }) => {
     await open(page, '/');
-    const item = page.locator('#frage-wie-oft-backe-ich-und-passt-das-in-den-alltag');
+    const item = page.locator('#frage-wie-wird-das-brot-fluffiger');
+    await item.locator('summary').click();
+    const link = item.locator('.faq-item__answer a', { hasText: 'Mehl-Seite' });
+    await expect(link).toHaveAttribute('href', /\/mehl\/$/);
+    await expect(item.locator('.faq-item__answer')).not.toContainText('](');
+  });
+
+  // Valentin's text pass (2026-12-22): his own wording, so no draft mark any more.
+  test('feeding answer: fed when taken out, fed again in the morning', async ({ page }) => {
+    await open(page, '/');
+    const item = page.locator('#frage-wie-oft-backe-ich');
     await item.locator('summary').click();
     const paragraph = item.locator('.faq-item__answer p').nth(1);
     await expect(paragraph).toContainText(
-      'Abends den Starter rausstellen und direkt füttern, morgens nochmal füttern und am Nachmittag einmal kurz den Teig machen.',
+      'Abends den Starter rausstellen und füttern, morgens nochmal füttern und am Nachmittag einmal kurz den Teig machen.',
     );
-    await expect(paragraph.locator('.draft-tag')).toHaveCount(1);
+    await expect(paragraph.locator('.draft-tag')).toHaveCount(0);
   });
 
   test('the page blocks pass axe', async ({ page }) => {
@@ -603,7 +615,9 @@ test.describe('equipment drawings', () => {
     await open(page, '/');
     const item = itemOf(page, question);
     await item.locator('summary').click();
-    await expect(item.locator('.faq-item__answer')).toBeVisible();
+    // Valentin's text pass (2026-12-22): the equipment answer has no text, only
+    // the link to the tool wall, so the open body is what shows.
+    await expect(item.locator('.faq-item__body')).toBeVisible();
     return item;
   }
 
@@ -664,13 +678,13 @@ test.describe('equipment drawings', () => {
       expect(figure.x).toBeCloseTo(text.x, 0);
       expect(figure.x + figure.width).toBeLessThanOrEqual(page.viewportSize()!.width);
     }
-    // The new section is a draft and says so.
+    // Valentin's text pass (2026-12-22): the section is in his words now, no draft.
     const basket = item.locator('.faq-item__section', {
       has: page.locator('h4:text-is("Gärkorb")'),
     });
-    await expect(basket.locator('.draft-tag')).toHaveText('entwurf');
-    // Plus the draft link to the tool wall (N8-01b, Valentin 2026-12-22).
-    await expect(item.locator('.draft-tag')).toHaveCount(2);
+    await expect(basket.locator('.draft-tag')).toHaveCount(0);
+    // Only the draft link to the tool wall (N8-01b, Valentin 2026-12-22).
+    await expect(item.locator('.draft-tag')).toHaveCount(1);
     await expect(basket.locator('p')).not.toContainText('Entwurf:');
 
     const results = await new AxeBuilder({ page })
