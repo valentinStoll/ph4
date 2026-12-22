@@ -6,11 +6,12 @@
  * frame that steps around them, the code in the stencil of the page codes,
  * and four fields.
  *
- * Flour and storage are the values of the list "Fütterung" (content of the
- * starter). The field "fütterung" says when the starter is fed (Valentin,
- * 2026-12-22: "Typenschild, Feld "fütterung": ändern in "vor dem backen,
- * sonst alle 5–7 tage", als Entwurf."), stamped smaller on two lines, as
- * long values are on real plates. The date is today's
+ * Flour, feeding ratio and storage are the values of the list "Fütterung"
+ * (content of the starter; Valentin, 2026-12-22: "1:1:1 soll zurück aufs
+ * Schild."). Behind the ratio the field "fütterung" says how often the
+ * starter is fed (Valentin, 2026-12-22: "Nimm nur "5–7 tage"."), both on one
+ * stamped line, parted by an engraved stroke, as two values share a field
+ * on real plates. The date is today's
  * (Valentin, 2026-12-21: "Beim Datum immer das heutige Datum nehmen, es soll
  * sich jeden Tag aktualisieren."): the build writes its own day, the inline
  * script below writes the visitor's day over it before the first paint and
@@ -35,11 +36,13 @@ interface Props {
   /** Page code, e.g. "ST-00". */
   code: string;
   flour: string;
+  /** Feeding ratio, e.g. "1:1:1". */
+  ratio: string;
   storage?: string;
   class?: string;
 }
 
-const { code, flour, storage, class: extraClass } = Astro.props;
+const { code, flour, ratio, storage, class: extraClass } = Astro.props;
 
 const WIDTH = 316;
 const HEIGHT = 224;
@@ -83,8 +86,8 @@ const FIELD_LABELS = {
   feeding: 'fütterung',
   storage: 'lagerung',
 } as const;
-// TODO(valentin): draft wording (2026-12-22), one stamped line each.
-const FEEDING = ['vor dem backen,', 'sonst alle 5–7 tage'];
+// TODO(valentin): draft wording (2026-12-22: "Nimm nur "5–7 tage".").
+const FEEDING_RHYTHM = '5–7 tage';
 // TODO(valentin): draft, read by screen readers only.
 const DRAFT_NAME = `Typenschild ${code}`;
 
@@ -133,12 +136,11 @@ const buildDay = new Date();
         <dt>{FIELD_LABELS.flour}</dt>
         <dd data-type-plate-flour>{flour}</dd>
       </div>
-      <div class="type-plate__field type-plate__field--tall">
+      <div class="type-plate__field">
         <dt>{FIELD_LABELS.feeding}</dt>
-        <dd class="type-plate__lines" data-type-plate-feeding>
-          {FEEDING.map((line) => (
-            <span>{line}</span>
-          ))}
+        <dd class="type-plate__pair">
+          <span data-type-plate-ratio>{ratio}</span>
+          <span data-type-plate-feeding>{FEEDING_RHYTHM}</span>
         </dd>
       </div>
       {storage && (
@@ -292,18 +294,17 @@ const buildDay = new Date();
     white-space: nowrap;
   }
 
-  /* A long value: two lines of the smallest stamp of the scale (16px), in a
-   * row a quarter higher than the others. */
-  .type-plate__field--tall {
-    flex: 1.25;
+  /* Two values in one field: an engraved stroke between them, as high as
+   * the stamp. */
+  .type-plate__field dd.type-plate__pair {
+    display: flex;
+    align-items: stretch;
+    gap: 9px;
   }
 
-  .type-plate__field dd.type-plate__lines {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    font-size: 16px;
-    line-height: 0.9;
+  .type-plate__pair > span + span {
+    padding-left: 9px;
+    border-left: 1px solid var(--paper);
   }
 
   @media print {

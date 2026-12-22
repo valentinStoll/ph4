@@ -28,7 +28,7 @@ import { withBase } from '../../lib/url';
  */
 type Thing =
   | { kind: 'loaf' }
-  | { kind: 'plate'; code: string; flour: string; storage?: string }
+  | { kind: 'plate'; code: string; flour: string; ratio: string; storage?: string }
   | { kind: 'bags' }
   | { kind: 'photo'; image: ImageMetadata };
 
@@ -61,6 +61,7 @@ export const getStaticPaths = (async () => {
         kind: 'plate',
         code: starter.code,
         flour: starter.flour,
+        ratio: starter.feeding.ratio,
         storage: starter.feeding.storage,
       },
     },
@@ -141,6 +142,7 @@ const stylesheetVars = {
               <TypePlate
                 code={card.thing.code}
                 flour={card.thing.flour}
+                ratio={card.thing.ratio}
                 storage={card.thing.storage}
                 class="og__plate"
               />
