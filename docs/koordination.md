@@ -22,7 +22,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | Agent | Task | Files |
 |---|---|---|
 | UE Echtheit übernehmen (Opus) | E1, E2, E3b, E5a, E6a, E7a, E9a, E9d, E10 on the real site | drawings, ObjectTag look, concrete, margin notes, parts list, SPEC, baselines after I1 |
-| ZK Zukunft (Opus) | doc only | docs/zukunft.md |
+| TS Technik (Opus) | analysis only | docs/technik-check.md, scripts/check-*.mjs |
 | E2R Echtheit 2 (Fable) | test page /aesthetik/echtheit-2/ | src/aesthetik/echtheit-2/*, aesthetics route, gallery links, tests/aesthetik-echtheit-2.spec.ts, docs/aesthetik/echtheit-2.md |
 
 ## Anfragen

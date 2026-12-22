@@ -1628,11 +1628,11 @@ Night queue (2–3 agents; editing tasks one after another; Fable first for go-l
 - [x] L3 Laib variants (Fable): 3d8db00 (real loaf: uneven line under the ear), 7ab152b (plan), b8f4ed8 (/aesthetik/laib/: today, V-A natural irregular, V-B after mischbrot.jpg with white floured cap and dark burst; shots .shots/laib-3/). Open: gallery link to /aesthetik/laib/, SPEC line for the uneven line, home baselines stale again. Original task: 2 more variants of drawing and animation (natural, irregular, slightly curved score, micro cracks); line under the ear more uneven.
 - [x] FQ1 (Opus): c4d2ff8, a6dfefa, docs/faq-ueberarbeitung.md. 21 of 24 questions (1 merged, 2 dropped: Lieblingsbrot, Discard; full text in the doc), 4 groups, tags "ging schief" / "abkürzung" / "faustregel" (new), page refs in data. Placement options A/B/C, recommends C. 9 questions for Valentin in the doc.
 - [x] FQ2 (Fable): 5b16d32, 8ff7b64. Version 2 "Spalten rechts" (kind + page code in two columns before the +), legend with a CSS-only filter, anchors per group and question, option C: the full list stays on home, ST-00 shows its 4 questions, BR-05 2, BR-02 1. Baselines home and starter affected. Questions for Valentin in docs/faq-ueberarbeitung.md (version 2 or 3, keep the filter, page questions open or only links). Shots .shots/faq-2/.
-- [ ] ZK Zukunft (Opus, doc) = night 6. Running.
+- [x] ZK Zukunft (Opus): f7a3878, docs/zukunft.md. Today a new recipe with 3 photos takes ~6–9 h plus 2–4 loops; target 1–2 h after 5 changes (~17–23 h of work): tests read the recipes, `npm run pruefen`, step drawings chosen by step text, a template plus `npm run neu:rezept`, safe defaults instead of hand-measured values. The dry run with a dummy BR-09: 23 tests red from fixed lists/rules; "foto folgt" despite photos; no slot for a third photo. Questions for Valentin in the doc.
 - [ ] E2R second authenticity round (Fable, test page, running since 01:16): new directions plus the weakened E4, flour dust in the background, internet textures (licence-checked).
 - [ ] GD Gesamt-Durchsicht (Fable, edits) = night 1, after all other edits.
-- [ ] TS Technik + Safari (Opus) = night 7, 8.
+- [ ] TS Technik + Safari (Opus) = night 7, 8. Analysis pass running since ~01:25 (docs/technik-check.md); fixes in a later pass after GD.
 - [ ] TX Text-Dokument (Opus collects, Fable proposals) = night 4, last.
 - [ ] I2 final integration with the full suite.
 - Agent cap (Valentin, 2026-12-22): up to 4 from 02:00 to 04:00, otherwise 2–3.
-- Running: UE (Opus), ZK (Opus), E2R (Fable).
+- Running: UE (Opus), E2R (Fable), TS (Opus, analysis).
