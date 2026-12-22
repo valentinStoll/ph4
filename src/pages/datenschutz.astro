@@ -3,8 +3,10 @@
  * Datenschutz (round 5, block 20): a few whole sentences, no Impressum.
  * Hosting via GitHub Pages with IP addresses in GitHub's server logs, no
  * cookies, no tracking, fonts served from this site. Valentin's e-mail
- * address is still a TODO(valentin).
+ * address is still a TODO(valentin) (CONTACT_EMAIL in src/config.ts); until it
+ * is set the sentence with the address is left out, so no TODO text shows.
  */
+import { CONTACT_EMAIL } from '../config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import LegalSection from '../components/LegalSection.astro';
@@ -16,8 +18,8 @@ import LegalSection from '../components/LegalSection.astro';
     <div class="legal-page__sections">
       <LegalSection id="verantwortlich" title="Verantwortlich">
         <p>
-          Verantwortlich für diese Seite ist Valentin Stoll. Du erreichst mich per E-Mail unter
-          TODO(valentin): E-Mail-Adresse.
+          Verantwortlich für diese Seite ist Valentin Stoll.
+          {CONTACT_EMAIL && <>Du erreichst mich per E-Mail unter {CONTACT_EMAIL}.</>}
         </p>
       </LegalSection>
       <LegalSection id="hosting" title="Hosting">

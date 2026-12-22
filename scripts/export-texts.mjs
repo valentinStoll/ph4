@@ -1067,7 +1067,9 @@ for (const { file, slug, data } of recipes) {
     '',
   );
   const meta = /<p class="side__meta"[^>]*>([\s\S]*?)<\/p>/.exec(html)[1];
-  const tip = strip(/<p class="tip"[^>]*>([\s\S]*?)<\/p>/.exec(html)[1]);
+  // Without a fitting note the placeholder tip is left out of the sheet (no visible TODO).
+  const tipHtml = /<p class="tip"[^>]*>([\s\S]*?)<\/p>/.exec(html)?.[1];
+  const tip = tipHtml ? strip(tipHtml) : 'TODO(valentin): ein kurzer Tipp (bis dahin ohne Tipp)';
   const sig = strip(/<p class="signature"[^>]*>([\s\S]*?)<\/p>/.exec(html)[1]);
   const lines = [...html.matchAll(/<div class="line[^"]*"[^>]*>([\s\S]*?)<\/div>/g)].map((m) => {
     const spans = m[1];
@@ -1133,7 +1135,12 @@ const legal = (file) => {
     /<LegalSection id="[^"]+" title="([^"]+)">([\s\S]*?)<\/LegalSection>/g,
   )) {
     row(`Abschnitt „${m[1]}“ · Überschrift · ${file}`, m[1], F);
-    const body = strip(m[2]);
+    // The address sentence shows once CONTACT_EMAIL (src/config.ts) is set.
+    const body = strip(
+      m[2]
+        .replace(/\{CONTACT_EMAIL && <>([\s\S]*?)<\/>\}/g, '$1')
+        .replace(/\{CONTACT_EMAIL\}/g, 'TODO(valentin): E-Mail-Adresse'),
+    );
     row(`Abschnitt „${m[1]}“ · Text · ${file}`, body, auto(body));
   }
 };

@@ -150,3 +150,23 @@ test.describe('published recipes have both plans', () => {
     expect(unpublished.map((recipe) => recipe.id)).toEqual(['br-08-baguette']);
   });
 });
+
+// Go-live (docs/livegang.md): no "TODO" text reaches a reader. Placeholders keep
+// their TODO(valentin) in the source only; HTML comments, scripts and styles do
+// not show. /test/ pages are dev tooling and are not published.
+test.describe('no TODO text is visible in the build', () => {
+  test.skip(!existsSync(DIST), 'dist/ missing, run npm run build first');
+
+  test('public HTML pages and PDF sheets show no TODO', () => {
+    const hits = walk(DIST)
+      .filter((file) => file.endsWith('.html') && !relative(DIST, file).startsWith('test/'))
+      .flatMap((file) => {
+        const shown = readFileSync(file, 'utf8')
+          .replace(/<!--[\s\S]*?-->/g, '')
+          .replace(/<script[\s\S]*?<\/script>/g, '')
+          .replace(/<style[\s\S]*?<\/style>/g, '');
+        return shown.includes('TODO') ? [relative(DIST, file)] : [];
+      });
+    expect(hits).toEqual([]);
+  });
+});

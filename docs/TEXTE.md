@@ -1558,7 +1558,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tageszeit ab Zeile 8 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | abends | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | ofen auf 200 °C vorheizen / 35–40 min mit deckel 200 °C | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Zeile 9 (aus Arbeitsgang 090) · pdf/[sheet].astro aus br-05-sauerteig-toast.md | sofort stürzen, 2 h auskühlen | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tipp · pdf/[sheet].astro aus br-05-sauerteig-toast.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Tipp · pdf/[sheet].astro aus br-05-sauerteig-toast.md | TODO(valentin): ein kurzer Tipp (bis dahin ohne Tipp) | TODO(valentin) |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Unterschrift · pdf/[sheet].astro aus br-05-sauerteig-toast.md | – Valentin, 12/26 | fertig |
 | BR-06 Focaccia („An einem Tag“, 1×) · Code / Titel · pdf/[sheet].astro aus br-06-focaccia.md | BR-06 / Focaccia | fertig |
 | BR-06 Focaccia („An einem Tag“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-06-focaccia.md | Weizenmehl T55, mind. 12 % Eiweiß / 500 g | Entwurf |
@@ -1577,7 +1577,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-06 Focaccia („An einem Tag“, 1×) · Zeile 4 (aus Arbeitsgang 040) · pdf/[sheet].astro aus br-06-focaccia.md | form mit backpapier + viel öl, teig rein, in die ecken schieben, 45 min ruhen | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Zeile 5 (aus Arbeitsgang 050) · pdf/[sheet].astro aus br-06-focaccia.md | ofen auf 220 °C vorheizen / dellen, öl, grobes meersalz, belag / unten 22–25 min bei 220 °C | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-06-focaccia.md | 15–20 minsofort aus der form, auskühlen | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Tipp · pdf/[sheet].astro aus br-06-focaccia.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
+| BR-06 Focaccia („An einem Tag“, 1×) · Tipp · pdf/[sheet].astro aus br-06-focaccia.md | TODO(valentin): ein kurzer Tipp (bis dahin ohne Tipp) | TODO(valentin) |
 | BR-06 Focaccia („An einem Tag“, 1×) · Unterschrift · pdf/[sheet].astro aus br-06-focaccia.md | – Valentin, 12/26 | fertig |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Code / Titel · pdf/[sheet].astro aus br-07-ciabatta.md | BR-07 / Ciabatta | fertig |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Stückliste · Zeile 01 (Zutat / Menge) · pdf/[sheet].astro aus br-07-ciabatta.md | Weizenmehl T55, mind. 12 % Eiweiß / 500 g | Entwurf |
@@ -1597,7 +1597,7 @@ Das Rezept-PDF (ein A4-Blatt). Pro Rezept gibt es ein Blatt je Plan und Menge (0
 | BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 6 (aus Arbeitsgang 060) · pdf/[sheet].astro aus br-07-ciabatta.md | 30–40 minauf bemehlte fläche kippen, nicht entgasen, 2 streifen, auf backpapier, leicht lang ziehen, ruhen | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 7 (aus Arbeitsgang 070) · pdf/[sheet].astro aus br-07-ciabatta.md | ofen mit blech + wasserschale auf 240 °C vorheizen / mit papier aufs heiße blech, 10 min mit dampf / wasser raus, 10–15 min fertig | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 8 (aus Arbeitsgang 080) · pdf/[sheet].astro aus br-07-ciabatta.md | 30–40 minauskühlen | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Tipp · pdf/[sheet].astro aus br-07-ciabatta.md | TODO(valentin): ein kurzer Tipp | TODO(valentin) |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Tipp · pdf/[sheet].astro aus br-07-ciabatta.md | TODO(valentin): ein kurzer Tipp (bis dahin ohne Tipp) | TODO(valentin) |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Unterschrift · pdf/[sheet].astro aus br-07-ciabatta.md | – Valentin, 12/26 | fertig |
 
 ## 404

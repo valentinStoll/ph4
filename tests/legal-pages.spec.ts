@@ -101,9 +101,10 @@ test('round 5, block 20: no Impressum, Datenschutz in a few sentences', async ({
   expect(response?.status()).toBe(404);
   await page.goto(`${BASE}datenschutz/`);
   const text = (await page.locator('.legal-page__sections').textContent()) ?? '';
+  // Go-live: the address sentence waits for CONTACT_EMAIL (src/config.ts); no TODO shows.
+  expect(text).not.toContain('TODO');
   for (const fact of [
     'Valentin Stoll',
-    'TODO(valentin)',
     'GitHub Pages',
     'IP-Adresse',
     'keine Cookies',

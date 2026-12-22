@@ -244,6 +244,8 @@ test.describe('BR-01', () => {
         await expect(hint).toBeHidden();
       } else {
         await expect(hint).toContainText('schätzung');
+        // Go-live: the hint is an unconfirmed estimate, shown without its TODO marker.
+        await expect(hint).not.toContainText('TODO');
         // B-059, B-103 (round 12: comma): "schätzung" never wraps alone.
         expect(await hint.innerText()).toMatch(/\S,\u00A0schätzung$/);
       }

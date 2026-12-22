@@ -31,6 +31,7 @@
  * because everything is applied to the whole root.
  */
 import { BAKE_TIME_HINTS } from '../content/site';
+import { stripTodoMarker } from './draftText';
 import {
   formatBasket,
   formatFactor,
@@ -86,7 +87,9 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
   root.querySelectorAll<HTMLElement>('[data-plan]').forEach((element) => {
     element.hidden = element.dataset.plan !== state.plan;
   });
-  const hintText = BAKE_TIME_HINTS[state.factor as ScaleFactor];
+  // The hints are unconfirmed estimates (TODO(valentin) in site.ts): shown without the marker.
+  const hint = BAKE_TIME_HINTS[state.factor as ScaleFactor];
+  const hintText = hint && stripTodoMarker(hint);
   root.querySelectorAll<HTMLElement>('[data-factor-hint]').forEach((element) => {
     element.hidden = !hintText;
     // ", schätzung" stays on the line of the hint's end (B-103; round 12: comma).

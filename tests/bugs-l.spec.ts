@@ -287,7 +287,7 @@ test.describe('B-107: the draft marker is never rendered', () => {
   });
 });
 
-test.describe('B-110: placeholder sizes are shown as TODO, with the right noun', () => {
+test.describe('B-110: placeholder sizes are not shown, measures with the right noun', () => {
   test('hero dimension line and its spoken text', async ({ page }, testInfo) => {
     desktopOnly(testInfo);
     for (const slug of slugs) {
@@ -296,19 +296,19 @@ test.describe('B-110: placeholder sizes are shown as TODO, with the right noun',
       const loaf = !/^loaf: \{[^\n]*yieldLabel:/m.test(text);
       await open(page, `rezepte/${slug}/`);
       const line = page.locator('.recipe-hero__photo [data-dimension-line]');
+      if (placeholder) {
+        // Go-live (docs/livegang.md): no TODO text visible, so no dimension line
+        // until Valentin's measures are in; the TODO stays in the recipe file.
+        await expect(line, slug).toHaveCount(0);
+        continue;
+      }
       const label = await line.locator('[data-dimension-label]').textContent();
       const spoken = (await line.locator('.visually-hidden').textContent()) ?? '';
-      if (placeholder) {
-        expect(label?.trim(), slug).toBe('TODO(valentin): maße');
-        expect(spoken, slug).toContain('TODO(valentin): maße');
-        expect(spoken, slug).not.toMatch(/\d/);
-      } else {
-        // Valentin's measures (2026-12-19): "ca. 25 × 20 cm, höhe ca. 10 cm",
-        // the toast names its tin: "form 21,5 × 12 cm, höhe 11 cm".
-        expect(label?.trim().replace(/\u00A0/g, ' '), slug).toMatch(
-          /^(form )?(ca\. )?[\d,]+ × [\d,]+ cm(, höhe (ca\. )?[\d,]+ cm)?$/,
-        );
-      }
+      // Valentin's measures (2026-12-19): "ca. 25 × 20 cm, höhe ca. 10 cm",
+      // the toast names its tin: "form 21,5 × 12 cm, höhe 11 cm".
+      expect(label?.trim().replace(/\u00A0/g, ' '), slug).toMatch(
+        /^(form )?(ca\. )?[\d,]+ × [\d,]+ cm(, höhe (ca\. )?[\d,]+ cm)?$/,
+      );
       expect(spoken.includes('Laib'), slug).toBe(loaf);
     }
   });

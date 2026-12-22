@@ -24,6 +24,7 @@ import {
   toSheetLines,
   SHEET_PART_SEPARATOR,
 } from '../../lib/pdfLines';
+import { stripTodoMarker } from '../../lib/draftText';
 import { pdfSheetName } from '../../lib/pdfAssets';
 import {
   SCALE_FACTORS,
@@ -73,9 +74,9 @@ const plan = recipe.plans.find((candidate) => candidate.id === planId)!;
 // yet), so the hint cannot push the sheet past one page. "backzeit" is
 // dropped: on the sheet the hint directly follows the bake times (B-087).
 // Recipes with `bakeTimeHint: false` (tin and tray bakes) get none (B-103).
-const bakeHint = recipe.bakeTimeHint
-  ? BAKE_TIME_HINTS[factor]?.replace('backzeit ', '')
-  : undefined;
+// The hints are unconfirmed estimates: shown without their TODO(valentin) marker.
+const factorHint = recipe.bakeTimeHint ? BAKE_TIME_HINTS[factor] : undefined;
+const bakeHint = factorHint && stripTodoMarker(factorHint).replace('backzeit ', '');
 const sheetLines = toSheetLines(
   deriveSheetLines(plan.steps, factor)
     // Weighed amounts in the steps follow the factor like the parts list (B-091).
@@ -181,7 +182,8 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
           ))}
         </div>
         <p class="closing">{SITE_NOTES.closing.toLowerCase()}</p>
-        <p class="tip">{tip.isPlaceholder ? tip.text : `${TIP_PREFIX}${glueUnits(tip.text)}`}</p>
+        {/* Without a fitting note the tip is a TODO(valentin) placeholder: left out. */}
+        {!tip.isPlaceholder && <p class="tip">{`${TIP_PREFIX}${glueUnits(tip.text)}`}</p>}
         <p class="signature">– Valentin, {signature}</p>
       </main>
     </div>

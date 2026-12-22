@@ -208,6 +208,8 @@ test.describe('B-092 / B-090: rendered sheets', () => {
     test(`${slug}: the tip is one line`, async ({ page }) => {
       await page.goto(`${basePath()}pdf/${slug}/`);
       await page.evaluate(() => document.fonts.ready);
+      // A placeholder tip (TODO(valentin)) is left out of the sheet (go-live).
+      if ((await page.locator('.tip').count()) === 0) return;
       const lines = await page
         .locator('.tip')
         .evaluate(
