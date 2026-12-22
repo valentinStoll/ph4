@@ -54,6 +54,10 @@ const variantSchema = z.object({
   // ergibt welches Brot?" (round 7, block 41: Valentin's exact wording).
   taste: z.string().min(1).optional(),
   axes: z.record(z.string(), z.string()).optional(),
+  // The bread in the crumb caption ("krume vom <crumbName>") where the label
+  // names a flour, not a bread (BR-05 "Dinkelvollkorn": "dinkelvollkorn-toast",
+  // Valentin's text pass, 2026-12-22). Without it the label stands there.
+  crumbName: z.string().min(1).optional(),
   // Own loaf photo; without it the recipe photo shows with a "foto folgt" note.
   photo: photoPathSchema.optional(),
   // Round 6, block 34: crumb photo of this bread for the picture icon in
@@ -70,10 +74,11 @@ const variantAxisSchema = z.object({
     .min(2),
 });
 
-// Durations read like "45 min", "3–4 h", "1–1,5 h", "ca. 24 h" or "über nacht".
+// Durations read like "45 min", "3–4 h", "1–1,5 h", "ca. 24 h", "mind. 2 h" or
+// "über nacht" ("mind." since Valentin's text pass, 2026-12-22: "mind. 2 h" auskühlen).
 // Unquoted YAML flow values break at the comma ("1–1,5 h" -> "1–1"), so a value
 // without a unit fails the build instead of printing wrong.
-const DURATION_PATTERN = /^(über nacht|(ca\. )?\d+(,\d+)?(–\d+(,\d+)?)? (min|h))$/;
+const DURATION_PATTERN = /^(über nacht|(ca\. |mind\. )?\d+(,\d+)?(–\d+(,\d+)?)? (min|h))$/;
 const durationSchema = z
   .string()
   .regex(
@@ -120,6 +125,10 @@ const stepSchema = z.object({
   // Own short wording for the PDF sheet line (B-092); without it the sheet
   // shows the full step text. Never cut automatically.
   pdf: z.string().min(1).optional(),
+  // Valentin's text pass (2026-12-22, answer 3): a short handwritten note under
+  // the duration, the room temperature the time holds at ("bei etwa 22 °C"),
+  // once per plan at its Stockgare. TODO(valentin): the wording is a draft.
+  durationNote: z.string().min(1).optional(),
   // Bake step: the hint for other amounts ("andere menge") sits next to its time.
   bake: z.boolean().optional(),
   // Wording at other amounts where the step itself changes, not only its grams

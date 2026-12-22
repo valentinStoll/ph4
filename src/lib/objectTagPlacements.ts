@@ -64,10 +64,10 @@ const UNDER_THE_TITLE: ObjectTagSpot = { at: 'under', ink: 99, phone: 99 };
 const RECIPE_TAG_SPOTS: Record<string, ObjectTagSpot> = {
   // "Weizenbrot", one line.
   'BR-01': { at: 'under', ink: 4.56, phone: 4.67 },
-  // "Vollkorn-" / "brot": next to "brot".
-  'BR-02': { at: 'beside', ink: 4.14, last: 1.82, whole: 5.87, phone: 5.63 },
-  // "Roggen-" / "mischbrot": the last line is the long one.
-  'BR-03': { at: 'under', ink: 4.19, phone: 7.19 },
+  // "Halbvoll-" / "kornbrot" (src/lib/titleBreaks.ts, Valentin's text pass 2026-12-22).
+  'BR-02': { at: 'under', ink: 3.77, phone: 7.45 },
+  // "Weizen-" / "roggenbrot": the last line is the long one.
+  'BR-03': { at: 'under', ink: 4.67, phone: 7.57 },
   // "Saatenbrot", one line.
   'BR-04': { at: 'under', ink: 4.51, phone: 4.61 },
   // "Sauerteig-" / "Toast": next to "Toast".
@@ -105,7 +105,7 @@ export const KNOWN_CONFLICTS: Record<'laptop' | 'desktop' | 'mobile', Record<str
   // the box beside the round loaf).
   mobile: {
     'br-01-weizenbrot mild': ['laib'],
-    'br-02-vollkornbrot standard': ['laib'],
-    'br-03-roggenmischbrot mild': ['laib'],
+    'br-02-halbvollkornbrot standard': ['laib'],
+    'br-03-weizenroggenbrot mild': ['laib'],
   },
 };

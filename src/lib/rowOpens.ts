@@ -182,6 +182,16 @@ function glyphsOf(element: Element): Glyph[] {
     for (let offset = 0; offset < text.length; offset += 1, index += 1) {
       range.setStart(node, offset);
       range.setEnd(node, offset + 1);
+      // A soft hyphen (the long names, src/lib/titleBreaks.ts) is no letter.
+      // Where the head breaks there, the letter before it takes the hyphen's
+      // box, as at an automatic break (see below).
+      if (text[offset] === '\u00AD') {
+        const shown = [...range.getClientRects()].find((rect) => rect.width > 0);
+        const before = glyphs.at(-1);
+        if (shown && before) before.right = Math.max(before.right, shown.right);
+        index -= 1;
+        continue;
+      }
       // The first letter after an automatic hyphen has two boxes (the hyphen at
       // the end of the line above and the letter itself): the letter is the last.
       const box = [...range.getClientRects()]

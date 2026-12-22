@@ -13,6 +13,7 @@ import BreadDrawing from './flour-finder/BreadDrawing.astro';
 import { BREAD_KINDS } from '../lib/breadDrawings';
 import { getDefaultVariant, type RecipeEntry } from '../lib/recipes';
 import { formatRevisionStamp, recipeRevisionDate } from '../lib/recipeStand';
+import { titleWithBreaks } from '../lib/titleBreaks';
 
 interface Props {
   entry: RecipeEntry;
@@ -31,7 +32,7 @@ const breadKind = BREAD_KINDS[recipe.code];
 <ObjectTag hanging={hanging} class={extraClass}>
   <TitleBlock
     fields={[
-      { label: 'objekt', value: recipe.title, object: true, hideOnMobile: true },
+      { label: 'objekt', value: titleWithBreaks(recipe.title), object: true, hideOnMobile: true },
       { label: 'blatt', value: recipe.code },
       {
         label: 'plan',

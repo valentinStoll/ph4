@@ -91,7 +91,12 @@ const tagStyle = hasTag
 >
   <div class="page-hero__text">
     <span class="page-hero__code">{code}</span>
-    <Reveal as="h1" trigger="load" id={titleId} class="page-hero__name">
+    <Reveal
+      as="h1"
+      trigger="load"
+      id={titleId}
+      class:list={['page-hero__name', title.includes('\u00AD') && 'page-hero__name--breaks']}
+    >
       {title}
     </Reveal>
     {subtitle && <p class="page-hero__subtitle">{subtitle}</p>}
@@ -152,6 +157,11 @@ const tagStyle = hasTag
     text-transform: uppercase;
     hyphens: auto;
     overflow-wrap: break-word;
+  }
+
+  /* A name with its own breaks (src/lib/titleBreaks.ts) breaks only there. */
+  .page-hero :global(.page-hero__name--breaks) {
+    hyphens: manual;
   }
 
   .page-hero__subtitle {

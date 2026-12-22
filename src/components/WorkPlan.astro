@@ -126,7 +126,7 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
       <thead>
         <tr>
           <th scope="col">phase</th>
-          <th scope="col">ag</th>
+          <th scope="col">nr.</th>
           <th scope="col">arbeitsgang</th>
           <th scope="col" class="work-plan__duration-head">
             dauer
@@ -245,7 +245,12 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
                   )}
                 </div>
               </td>
-              <td class="work-plan__duration">{step.duration}</td>
+              <td class="work-plan__duration">
+                {step.duration}
+                {step.durationNote && (
+                  <span class="work-plan__duration-note">{step.durationNote}</span>
+                )}
+              </td>
             </tr>
           ))}
         </tbody>
@@ -375,6 +380,20 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
     width: var(--duration-width);
     text-align: right;
     white-space: nowrap;
+  }
+
+  /* The room temperature the time holds at (Valentin's text pass, 2026-12-22):
+   * pencil under the time, like a margin note without an arrow. */
+  .work-plan__duration-note {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-hand);
+    font-size: calc(13px * var(--hand-scale));
+    line-height: var(--lh-hand);
+    color: var(--pencil);
+    white-space: normal;
+    transform: rotate(-2deg);
+    transform-origin: right center;
   }
 
   .work-plan__text {
@@ -578,6 +597,14 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
       border-top: 0;
       font-size: 10px;
       text-align: left;
+    }
+
+    /* Under the text the note follows the time on its line. */
+    .work-plan__duration-note {
+      display: inline;
+      margin: 0 0 0 10px;
+      font-size: calc(12px * var(--hand-scale));
+      transform: none;
     }
 
     /* Mobile: the text column ends at the page margin, no overhang. */

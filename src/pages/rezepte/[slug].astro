@@ -26,6 +26,7 @@ import RecipeToggles from '../../components/RecipeToggles.astro';
 import FlourOverviewNote from '../../components/FlourOverviewNote.astro';
 import { OVERVIEW_NOTE } from '../../lib/overviewNote';
 import { crumbCaption } from '../../lib/crumbCaption';
+import { titleWithBreaks } from '../../lib/titleBreaks';
 import PlanToggle from '../../components/PlanToggle.astro';
 import DetailPhoto from '../../components/DetailPhoto.astro';
 import PartsList from '../../components/PartsList.astro';
@@ -240,7 +241,7 @@ const pdfLinkData = {
   >
     <PageHero
       code={recipe.code}
-      title={recipe.title}
+      title={titleWithBreaks(recipe.title)}
       subtitle={recipe.subtitle}
       titleId="recipe-title"
       tagSpot={recipeTagSpot(recipe.code)}
@@ -442,9 +443,9 @@ const pdfLinkData = {
       </div>
       <div class="recipe-pdf__action">
         <SectionHeading id="pdf-heading">Rezept zum Mitnehmen</SectionHeading>
-        <!-- TODO(valentin): replace this neutral draft line with your own wording. -->
+        <!-- Valentin's text pass (2026-12-22). -->
         <p class="recipe-pdf__text">
-          Stückliste und Ablauf auf einer Seite, zum Ausdrucken oder Aufhängen in der Küche.
+          Stückliste und Arbeitsplan auf einen Blick. Zum Ausdrucken und Aufhängen in der Küche.
         </p>
         <Button
           href={pdfHref}

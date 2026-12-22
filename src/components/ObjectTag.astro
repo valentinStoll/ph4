@@ -305,7 +305,7 @@ const strings = [
     font-size: var(--fs-display-s);
   }
 
-  /* The longest object name (Roggenmischbrot) and the bread share a line:
+  /* The longest object names (Halbvollkornbrot, Weizenroggenbrot) and the bread share a line:
    * the bread 60px wide, no padding between the two. */
   .object-tag :global(.object-tag__block .title-block__drawing > svg) {
     width: 60px;
@@ -313,6 +313,17 @@ const strings = [
 
   .object-tag :global(.object-tag__block .title-block__field--object) {
     padding-right: 0;
+  }
+
+  /* Valentin's text pass (2026-12-22): Halbvollkornbrot and Weizenroggenbrot
+   * are too long for the line beside the bread. The name keeps its line with
+   * the bread and breaks at its soft hyphen, as in the page head. */
+  .object-tag :global(.object-tag__block .title-block__head) {
+    flex-basis: 0;
+  }
+
+  .object-tag :global(.object-tag__block .title-block__object) {
+    hyphens: manual;
   }
 
   /* The string, in the px of the pendulum (src/lib/tagString.ts): two

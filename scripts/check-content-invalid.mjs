@@ -30,8 +30,9 @@ const CASES = [
   {
     // YAML flow trap (B-026): the comma ends an unquoted value, leaving "1–1".
     name: 'unquoted duration with a comma',
-    find: 'duration: "1–1,5 h" }',
-    replace: 'duration: 1–1,5 h }',
+    // Valentin's text pass (2026-12-22): BR-01 has no "1–1,5 h" any more.
+    find: 'duration: "1–2 h" }',
+    replace: 'duration: 1–2,5 h }',
     expect: 'duration must look like',
   },
   {
