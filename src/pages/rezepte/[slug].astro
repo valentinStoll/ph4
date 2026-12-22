@@ -108,6 +108,23 @@ const crumbRatios = [
       }),
   ),
 ];
+/**
+ * N2-02 (Valentin, 2026-12-22): a loaf recipe without its crumb photo shows
+ * the crumb film in the crumb frame, with the "foto folgt" tag. The film is
+ * a scored round loaf, so tin and tray bakes (yieldLabel) keep the frame.
+ */
+const crumbFilm =
+  recipe.loaf.yieldLabel === undefined
+    ? {
+        dots: '/assets/films/krume.bin',
+        still: '/assets/films/krume.webp',
+        width: 760,
+        height: 460,
+        // TODO(valentin): draft text alternative of the crumb film.
+        label:
+          'Gezeichneter Schnitt durch einen Laib: Beim Backen geht er auf, die Poren öffnen sich',
+      }
+    : undefined;
 const crumbPlaceholderRatio = crumbRatios.length === 1 ? crumbRatios[0] : undefined;
 const crumbFrames = (
   recipe.variants.length > 1
@@ -326,6 +343,7 @@ const pdfLinkData = {
             <DetailPhoto
               src={frame.src}
               pending={photosPending}
+              film={crumbFilm}
               ratio={crumbPlaceholderRatio}
               alt={`Anschnitt von ${recipe.title}`}
               caption={frame.caption}

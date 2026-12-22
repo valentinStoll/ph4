@@ -6,11 +6,27 @@
  * starter page (starter jar), so the element looks the same everywhere
  * (QA Q8). Without a photo it shows the "foto folgt" placeholder.
  * The photo opens once at a cut line when it comes into view (src/lib/photoCut.ts).
+ *
+ * Night round N2-02 (Valentin, 2026-12-22: "übernehmen, wo noch kein Foto
+ * ist. \"foto folgt\" soll noch als Hinweis stehen."): without a photo a
+ * frame may show a stipple film instead (`film`), framed like a photo, in
+ * the frame's ratio, with the small "foto folgt" tag. The film never
+ * replaces a photo: as soon as `src` is set, the photo shows.
  */
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import type { HTMLAttributes } from 'astro/types';
 import PhotoPlaceholder from './PhotoPlaceholder.astro';
+import StippleFilm from './StippleFilm.astro';
+
+/** A stipple film shown while the photo is missing (StippleFilm props). */
+export interface DetailFilm {
+  dots: string;
+  still: string;
+  width: number;
+  height: number;
+  label: string;
+}
 
 /** Other figure attributes (e.g. data-variant, hidden) pass through. */
 interface Props extends Omit<HTMLAttributes<'figure'>, 'class'> {
@@ -30,6 +46,8 @@ interface Props extends Omit<HTMLAttributes<'figure'>, 'class'> {
   sizes?: string;
   /** Round 7, block 47: the photo will be replaced; shows a small "foto folgt" tag. */
   pending?: boolean;
+  /** N2-02: shown instead of the placeholder when there is no photo. */
+  film?: DetailFilm;
   class?: string;
 }
 
@@ -40,6 +58,7 @@ const {
   label = 'detail',
   ratio: frameRatio,
   pending = false,
+  film,
   sizes = '(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), 380px',
   class: extraClass,
   ...figureAttributes
@@ -68,10 +87,16 @@ const height = Math.round((width * ratioHeight) / ratioWidth);
       decoding="async"
       class="detail-photo__img"
     />
+  ) : film ? (
+    <span class="detail-photo__img detail-photo__film">
+      <StippleFilm {...film} />
+    </span>
   ) : (
     <PhotoPlaceholder class="detail-photo__img" />
   )}
-  {src && pending && <span class="photo-pending-tag detail-photo__pending">foto folgt</span>}
+  {(src ? pending : film) && (
+    <span class="photo-pending-tag detail-photo__pending">foto folgt</span>
+  )}
   {caption && (
     <figcaption class="detail-photo__caption">
       <span class="detail-photo__label">{label}</span>
@@ -100,6 +125,14 @@ const height = Math.round((width * ratioHeight) / ratioWidth);
     /* Round 12, block 70: the frame takes the file's ratio, so the photo is
      * shown whole; no object-fit: cover on Valentin's photos. */
     aspect-ratio: var(--detail-ratio);
+  }
+
+  /* N2-02: the film stands in the frame's ratio, on the paper, centred. */
+  .detail-photo__film {
+    display: grid;
+    place-items: center;
+    padding: 36px 12px 12px;
+    box-sizing: border-box;
   }
 
   /* The figure frame already draws the edge; no inner border (B-099). */

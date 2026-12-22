@@ -90,6 +90,8 @@ const { dots, still, width, height, label, class: extraClass } = Astro.props;
   const REST_BEFORE_PLAY_MS = 500;
   /** How much of the film must be in view before it plays. */
   const IN_VIEW_SHARE = 0.5;
+  /** How far ahead of the view the dots start to load. */
+  const NEAR_VIEW_MARGIN = '50% 0px';
   /** Dots are never drawn finer than this many canvas px per frame px. */
   const MAX_SCALE = 2;
 
@@ -124,74 +126,97 @@ const { dots, still, width, height, label, class: extraClass } = Astro.props;
     let stopped = false;
     let frame = 0;
     let timer: number | undefined;
+    let nearObserver: IntersectionObserver | undefined;
     let observer: IntersectionObserver | undefined;
     let resizeObserver: ResizeObserver | undefined;
     let onClick: (() => void) | undefined;
 
-    loadFilm(source)
-      .then((film) => {
-        if (stopped) return;
-        let progress = 0;
-        let painter = null as ReturnType<typeof createFilmPainter>;
+    function start(film: StippleFilm) {
+      let progress = 0;
+      let painter = null as ReturnType<typeof createFilmPainter>;
 
-        /** Fits the canvas to its box and draws the current moment. */
-        function fit() {
-          const width = Math.min(
-            Math.round(film.frameWidth * MAX_SCALE),
-            Math.round(root.clientWidth * window.devicePixelRatio),
-          );
-          if (!width || width === canvas!.width) return;
-          canvas!.width = width;
-          canvas!.height = Math.round((width * film.frameHeight) / film.frameWidth);
-          painter = createFilmPainter(film, canvas!, inkOf(root));
-          painter?.paint(progress);
-        }
-
-        function play() {
-          // Paint the first moment at once, so `playing` never shows the last
-          // frame of the run before.
-          progress = 0;
-          painter?.paint(progress);
-          root.dataset.filmState = 'playing';
-          const start = performance.now();
-          const tick = (now: number) => {
-            progress = Math.min(1, Math.max(0, (now - start) / film.durationMs));
-            painter?.paint(progress);
-            if (progress < 1) frame = requestAnimationFrame(tick);
-            else root.dataset.filmState = 'done';
-          };
-          frame = requestAnimationFrame(tick);
-        }
-
-        fit();
-        if (!painter) throw new Error('stipple film: no canvas');
-        root.dataset.filmState = 'first';
-        resizeObserver = new ResizeObserver(fit);
-        resizeObserver.observe(root);
-
-        observer = new IntersectionObserver(
-          (entries) => {
-            if (!entries.some((entry) => entry.isIntersecting)) return;
-            observer?.disconnect();
-            timer = window.setTimeout(play, REST_BEFORE_PLAY_MS);
-          },
-          { threshold: IN_VIEW_SHARE },
+      /** Fits the canvas to its box and draws the current moment. */
+      function fit() {
+        const width = Math.min(
+          Math.round(film.frameWidth * MAX_SCALE),
+          Math.round(root.clientWidth * window.devicePixelRatio),
         );
-        observer.observe(root);
+        // A hidden film (an inactive variant) has no width yet: it is fitted
+        // by the resize observer once it shows.
+        if (!width || width === canvas!.width) return;
+        canvas!.width = width;
+        canvas!.height = Math.round((width * film.frameHeight) / film.frameWidth);
+        painter = createFilmPainter(film, canvas!, inkOf(root));
+        if (!painter) throw new Error('stipple film: no canvas');
+        painter.paint(progress);
+      }
 
-        onClick = () => {
-          if (root.dataset.filmState === 'done') play();
+      function play() {
+        // Paint the first moment at once, so `playing` never shows the last
+        // frame of the run before.
+        progress = 0;
+        painter?.paint(progress);
+        root.dataset.filmState = 'playing';
+        const startedAt = performance.now();
+        const tick = (now: number) => {
+          progress = Math.min(1, Math.max(0, (now - startedAt) / film.durationMs));
+          painter?.paint(progress);
+          if (progress < 1) frame = requestAnimationFrame(tick);
+          else root.dataset.filmState = 'done';
         };
-        root.addEventListener('click', onClick);
-      })
-      .catch(() => {
-        if (!stopped) root.dataset.filmState = 'still';
+        frame = requestAnimationFrame(tick);
+      }
+
+      fit();
+      root.dataset.filmState = 'first';
+      resizeObserver = new ResizeObserver(() => {
+        try {
+          fit();
+        } catch {
+          root.dataset.filmState = 'still';
+        }
       });
+      resizeObserver.observe(root);
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer?.disconnect();
+          timer = window.setTimeout(play, REST_BEFORE_PLAY_MS);
+        },
+        { threshold: IN_VIEW_SHARE },
+      );
+      observer.observe(root);
+
+      onClick = () => {
+        if (root.dataset.filmState === 'done') play();
+      };
+      root.addEventListener('click', onClick);
+    }
+
+    // The dots load only when the film comes near the view: a hidden film
+    // (phones hide the crumb frame, inactive variants) never loads them.
+    nearObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        nearObserver?.disconnect();
+        loadFilm(source)
+          .then((film) => {
+            if (!stopped) start(film);
+          })
+          .catch(() => {
+            if (!stopped) root.dataset.filmState = 'still';
+          });
+      },
+      { rootMargin: NEAR_VIEW_MARGIN },
+    );
+    nearObserver.observe(root);
 
     return () => {
       stopped = true;
       cancelAnimationFrame(frame);
       window.clearTimeout(timer);
+      nearObserver?.disconnect();
       observer?.disconnect();
       resizeObserver?.disconnect();
       if (onClick) root.removeEventListener('click', onClick);
