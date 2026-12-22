@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| I3 Integration (Opus) | gates, baselines (home loaf), manifest, text doc, full suite | tests/*, tests/aesthetik-normal-build.json, scripts/texte-durchsicht*.mjs, docs/texte-durchsicht.* |
 
 ## Anfragen
 
@@ -31,6 +30,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| I3 Integration (Opus) | gates, home baselines (loaf), manifest, text docs, full suite | b2a1303, 62a493e, e052b04, 3c977d7 |
 | L Livegang-Vorbereitung (Opus) | Impressum, footer, domain default, licence, privacy drafts, runbook | 1816567, 72333c4, c724052, 1d5bcb9, e8c2176, ec8b0c7 |
 | W3 Kleinkram (Opus) | autolyse note, tag shadow, starter lagerung + caption, sieve mark, PDF digits | d1eaf1a, 9497d29, 41cc3c6, 2f1f76c, 6f5b618, 749e2ea |
 | P Geschichte (Opus) | read-only privacy audit of history and protocols | (report only) |
