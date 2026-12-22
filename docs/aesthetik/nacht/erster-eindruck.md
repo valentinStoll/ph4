@@ -104,6 +104,11 @@ Stand 2026-12-22, Modell Fable. Nur Entwürfe. An der echten Seite ist nichts ge
 
 - Woher: Schweizer Plakat, eine Zahl als Bild.
 - Die drei Wörter unter den Nullen sind neu („cookies“, „tracking“, „schriften von fremden servern“), gebildet aus Valentins Satz. Der Text der Seite bleibt gleich.
+- **Geprüft vor dem Einbau (E5, 2026-12-22)**, Valentin: „sofern das stimmt. Prüf, wofür die drei Nullen stehen und ob jede davon wahr ist.“ Alle drei stimmen:
+  - Cookies 0: Kein Skript der Seite setzt `document.cookie`, keine Seite und keine Datei setzt ein Cookie. GitHub Pages liefert nur statische Dateien.
+  - Tracking 0: keine Statistik, kein Pixel, kein fremdes Skript.
+  - Schriften von fremden Servern 0: Alle Schriften liegen auf der Seite selbst (`@fontsource`). Die einzigen fremden Adressen im Bau sind gewöhnliche Links (GitHub), die erst beim Klick laden.
+  - Was die Seite im Browser speichert, ist weder Cookie noch Tracking: `sessionStorage` für den Weg zurück zur Rezeptzeile und für das Lesezeichen im Arbeitsplan (N5-03c, E4; beides steht im Text der Seite, der Satz zum Lesezeichen ist ein Entwurf). Die Testseite `/test/transitions/` schreibt `localStorage` „ph4-transition“, aber nur, wenn man dort eine Variante wählt. Die Server-Logs von GitHub stehen im Abschnitt Hosting; sie gehören zu keiner der drei Nullen.
 
 ### N4-09 Soll und Ist
 

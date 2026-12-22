@@ -11,6 +11,22 @@
  * period, sessionStorage of the navigation, links, rights, complaint, date)
  * and a link to the Impressum. TODO(valentin): entwurf. The new sentences are
  * drafts, not his words, and carry the "entwurf" mark; no legal advice.
+ *
+ * N4-08 "Dreimal null" (Valentin, 2026-12-22: "umsetzen, sofern das stimmt.
+ * Prüf, wofür die drei Nullen stehen und ob jede davon wahr ist."): three
+ * stencil zeros before the first section, one per fact of the section
+ * "Cookies, Tracking und Schriften". Checked against the build (E5,
+ * 2026-12-22, docs/aesthetik/nacht/erster-eindruck.md):
+ *   - cookies: no script sets document.cookie, no page or asset sets one;
+ *     the host (GitHub Pages) serves static files.
+ *   - tracking: no analytics, no pixel, no third-party script.
+ *   - fonts from other servers: every font is self-hosted (@fontsource);
+ *     the only external addresses in dist/ are plain links (GitHub), loaded
+ *     only on a click.
+ * The browser storage the site does use (sessionStorage for the way back to
+ * a recipe row and for the work-plan bookmark, src/lib/workPlanBookmark.ts)
+ * is neither and is named in the text below.
+ * TODO(valentin): entwurf, the three words under the zeros.
  */
 import { CONTACT_EMAIL } from '../config';
 import { withBase } from '../lib/url';
@@ -19,6 +35,8 @@ import PageHero from '../components/PageHero.astro';
 import LegalSection from '../components/LegalSection.astro';
 import DraftTag from '../components/DraftTag.astro';
 
+const ZERO_FACTS = ['cookies', 'tracking', 'schriften von fremden servern'];
+
 const GITHUB_PRIVACY_URL =
   'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
 ---
@@ -26,6 +44,17 @@ const GITHUB_PRIVACY_URL =
 <BaseLayout title="Datenschutz" description="Wie pH4 mit deinen Daten umgeht.">
   <div class="page legal-page">
     <PageHero code="DSGVO" title="Datenschutz" titleId="datenschutz-title" />
+    <ul class="privacy-zeros">
+      {ZERO_FACTS.map((fact, index) => (
+        <li>
+          <span class="privacy-zeros__zero t-stencil">0</span>
+          <span class="privacy-zeros__word">
+            {fact}
+            {index === ZERO_FACTS.length - 1 && <DraftTag />}
+          </span>
+        </li>
+      ))}
+    </ul>
     <div class="legal-page__sections">
       <LegalSection id="verantwortlich" title="Verantwortlich">
         <p>
@@ -70,9 +99,10 @@ const GITHUB_PRIVACY_URL =
         </p>
         <p>
           Das gilt auch für das Video auf der Mehlseite. Im Speicher deines Browsers
-          (sessionStorage) merkt sich die Seite nur, über welche Rezeptzeile du ein Rezept geöffnet
-          hast, damit der Weg zurück dort ansetzt. Das verlässt deinen Browser nicht und ist weg,
-          sobald du den Tab schließt.
+          (sessionStorage) merkt sich die Seite nur zwei Dinge: über welche Rezeptzeile du ein
+          Rezept geöffnet hast, damit der Weg zurück dort ansetzt, und bei welchem Schritt im
+          Arbeitsplan dein Lesezeichen steht. Das verlässt deinen Browser nicht und ist weg, sobald
+          du den Tab schließt.
           <DraftTag />
         </p>
       </LegalSection>
@@ -100,6 +130,65 @@ const GITHUB_PRIVACY_URL =
 </BaseLayout>
 
 <style>
+  /* N4-08: a number as a picture (Swiss poster); three facts, three zeros. */
+  .privacy-zeros {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+    margin: 0 0 var(--space-l);
+    padding: 0 0 22px;
+    list-style: none;
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .privacy-zeros li {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .privacy-zeros__zero {
+    margin-left: -0.035em;
+    font-size: clamp(160px, 20vw, 280px);
+    line-height: 0.78;
+  }
+
+  .privacy-zeros__word {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    letter-spacing: var(--track-mono);
+    line-height: 1.6;
+    text-transform: lowercase;
+  }
+
+  .privacy-zeros__word :global(.draft-tag) {
+    margin-left: 6px;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .privacy-zeros {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding-bottom: 14px;
+    }
+
+    .privacy-zeros li {
+      flex-direction: row;
+      gap: 16px;
+      align-items: flex-end;
+      padding: 8px 0;
+    }
+
+    .privacy-zeros__zero {
+      font-size: 132px;
+    }
+
+    .privacy-zeros__word {
+      padding-bottom: 6px;
+    }
+  }
+
   .legal-page__sections {
     display: grid;
     gap: var(--space-l);
