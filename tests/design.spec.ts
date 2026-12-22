@@ -743,8 +743,12 @@ test.describe('M-10 FAQ tag above the question (phone)', () => {
     const isMobile = testInfo.project.name.startsWith('mobile');
     for (const row of rows) {
       if (!isMobile) {
-        // Desktop unchanged: the tag keeps its own column on the left.
-        if (row.tagAbove !== null) expect(row.tagLeft).toBe(0);
+        // Desktop (FQ2, 2026-12-22): the question starts at the left edge, the
+        // tag stands in its column on the right of it.
+        expect(row.questionLeft).toBe(0);
+        if (row.tagLeft !== null) {
+          expect(row.tagLeft).toBeGreaterThanOrEqual(row.questionLeft + row.questionWidth);
+        }
         continue;
       }
       // Full width minus the 10px gap and the 20px "+" column.
