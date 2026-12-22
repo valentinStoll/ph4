@@ -62,8 +62,15 @@ test.describe('B-094: buttons never wrap and are touch sized', () => {
     await open(page, 'starter/');
     // FQ2 (2026-12-22): the starter questions close the text column, ending
     // with the "Noch Fragen?" box (round 5: the Merkhilfe table was last).
-    const last = (await page.locator('.starter-work .page-questions .lessons-link').boundingBox())!;
-    const back = (await page.locator('.starter-back a.button').boundingBox())!;
+    // Both boxes in one pass after the fonts settle: measured one after the
+    // other, a late font swap between the two reads made the gap negative.
+    await page.evaluate(() => document.fonts.ready);
+    const [last, back] = await page.evaluate(() =>
+      ['.starter-work .page-questions .lessons-link', '.starter-back a.button'].map((selector) => {
+        const rect = document.querySelector(selector)!.getBoundingClientRect();
+        return { x: rect.x, y: rect.y + window.scrollY, height: rect.height };
+      }),
+    );
     await expect(page.locator('.starter-back a.button')).toHaveCSS('white-space', 'nowrap');
     expect(Math.abs(back.x - last.x)).toBeLessThanOrEqual(1);
     const gap = back.y - (last.y + last.height);
