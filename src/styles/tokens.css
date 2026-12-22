@@ -164,7 +164,9 @@
     --fs-body: 16px;
     --page-margin: 18px;
     --grid-gutter: 16px;
-    --hero-title-size: 64px;
+    /* Phone pass (2026-12-22): 64px, a little smaller on phones under 406px
+       so "Vollkornbrot" stands on one line at 360 and 390px. */
+    --hero-title-size: min(64px, 15.8vw);
     --fs-display-xl: 44px; /* section headings on mobile (Z-01) */
     /* Z-02 "Luft am Handy" (Valentin, 2026-12-22: "Übernehmen: … Z-02"). */
     --section-gap: 64px;

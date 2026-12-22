@@ -745,6 +745,17 @@ const pdfLinkData = {
       padding-bottom: 48px;
     }
 
+    /* Phone pass (2026-12-22): the room under the picture is the room of
+     * the dimension line. Where no line can ever show (no line at all, or
+     * every variant shows the dimension sheet, which carries the measures
+     * itself), the room closes, so the toggles follow the picture. */
+    .recipe-hero__photo:not(:has(:global(.dimension-line))),
+    .recipe-hero__photo:has(:global(.recipe-hero__sheet)):not(
+        :has(:global(img), :global(.photo-placeholder))
+      ) {
+      padding-bottom: 0;
+    }
+
     /* Phone landscape: photo at most 52vh tall (SPEC §5), 4:3, left-aligned. */
     @media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
       .recipe-hero__photo {

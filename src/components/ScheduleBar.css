@@ -195,8 +195,11 @@
 }
 
 @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+  /* Phone pass (2026-12-22): the first column holds the longest word
+   * ("kühlschrank"), the last the shortest; at 360px equal thirds let it
+   * run into the next swatch. */
   .schedule__legend {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.85fr);
   }
 }
 
