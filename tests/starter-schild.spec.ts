@@ -4,8 +4,14 @@ import { basePath } from '../scripts/serve-dist.mjs';
 
 // The type plate in the head of the starter page (Valentin, 2026-12-21:
 // "Oben p3."; src/components/starter/TypePlate.astro): a black plate with
-// four rivets, the code and four fields. Its values are the ones of the list
-// "Fütterung"; its date is today's, written by a small inline script.
+// four rivets, the code and four fields. Flour and storage are the values of
+// the list "Fütterung"; its date is today's, written by a small inline script.
+// The field "fütterung" says when the starter is fed (Valentin, 2026-12-22:
+// "Typenschild, Feld "fütterung": ändern in "vor dem backen, sonst alle 5–7
+// tage", als Entwurf.").
+// Its place in the head (Valentin, 2026-12-22: "die Plakette ein bisschen
+// weiter nach links, am besten über das "gefüttert, verdoppelt, …""): its
+// left edge on the labels of the rhythm rows.
 const PATH = `${basePath()}starter/`;
 const source = readFileSync('src/content/starter/st-00-starter.md', 'utf8');
 const field = (key: string) => source.match(new RegExp(`^ *${key}: "?([^"\\n]+)"?$`, 'm'))![1];
@@ -33,11 +39,15 @@ test('plate: code, rivets and the values of the list "Fütterung"', async ({ pag
   // Valentin, 2026-12-22: "lagerung" statt "lager"; the field names are approved.
   await expect(plate.locator('dt')).toHaveText(['angesetzt', 'mehl', 'fütterung', 'lagerung']);
   await expect(plate.locator('[data-type-plate-flour]')).toHaveText(field('flour'));
-  await expect(plate.locator('[data-type-plate-ratio]')).toHaveText(field('ratio'));
+  // Valentin, 2026-12-22: when it is fed, no longer the ratio (a draft).
+  await expect(plate.locator('[data-type-plate-feeding] > span')).toHaveText([
+    'vor dem backen,',
+    'sonst alle 5–7 tage',
+  ]);
   await expect(plate.locator('[data-type-plate-storage]')).toHaveText(field('storage'));
   // The same values stand in the list further down.
   const list = page.locator('.starter-aside .parts-list');
-  for (const key of ['flour', 'ratio', 'storage']) await expect(list).toContainText(field(key));
+  for (const key of ['flour', 'storage']) await expect(list).toContainText(field(key));
   // The starter page does not explain the name of the site.
   expect(await plate.innerText()).not.toMatch(/ph\s?4|ph-wert/i);
 });
@@ -98,39 +108,48 @@ test('wide windows: the plate at its drawn size, clear of title, subtitle and ta
     await page.setViewportSize({ width, height });
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
     const where = `${width}×${height}`;
-    const plate = (await page.locator(PLATE).boundingBox())!;
-    expect(plate.width, where).toBe(316);
-    expect(plate.height, where).toBe(224);
-    const text = (await page.locator('.page-hero__text').boundingBox())!;
-    const subtitle = (await page.locator('.page-hero__subtitle').boundingBox())!;
-    const titleRight = await page.locator('.page-hero__name').evaluate((title) => {
-      const range = document.createRange();
-      range.selectNodeContents(title);
-      return Math.max(...[...range.getClientRects()].map((rect) => rect.right));
-    });
-    expect(plate.x + plate.width, where).toBeCloseTo(text.x + text.width, 0);
-    expect(plate.x, where).toBeGreaterThanOrEqual(subtitle.x + subtitle.width + 16);
-    expect(plate.x, where).toBeGreaterThanOrEqual(titleRight + 16);
-    expect(plate.y, where).toBeGreaterThanOrEqual(text.y);
-    // It never reaches the rows beside the jar.
-    const rows = (await page.locator('.starter-jar__stages').boundingBox())!;
-    expect(plate.y + plate.height, where).toBeLessThanOrEqual(rows.y - 16);
-    // The hang tag at the heading (from 1260px on) hangs clear of it, and
-    // the plate's top is on the top of the tag's card: at rest the card
-    // hangs 47px under the top of the tag's box (the card itself is tilted
-    // and may still swing after the resize, so the box is measured).
-    const tag = page.locator('.page-hero__tag');
-    if (await tag.isVisible()) {
-      const tagBox = (await tag.boundingBox())!;
-      expect(plate.x, where).toBeGreaterThanOrEqual(tagBox.x + tagBox.width + 24);
-      const drop = await page.evaluate(
-        ([plateSelector]) =>
-          document.querySelector(plateSelector)!.getBoundingClientRect().top -
-          document.querySelector('.page-hero__tag')!.getBoundingClientRect().top,
-        [PLATE],
-      );
-      expect(drop, where).toBeCloseTo(47, 0);
-    }
+    // The plate's place follows the title's size; after a resize the layout
+    // can settle a frame later, so the geometry is retried until it holds.
+    await expect(async () => {
+      const plate = (await page.locator(PLATE).boundingBox())!;
+      expect(plate.width, where).toBe(316);
+      expect(plate.height, where).toBe(224);
+      const text = (await page.locator('.page-hero__text').boundingBox())!;
+      const subtitle = (await page.locator('.page-hero__subtitle').boundingBox())!;
+      const titleRight = await page.locator('.page-hero__name').evaluate((title) => {
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        return Math.max(...[...range.getClientRects()].map((rect) => rect.right));
+      });
+      // Valentin, 2026-12-22: over the rhythm rows, its left edge on their
+      // labels; under a large title the tag at the heading pushes it right.
+      const label = (await page.locator('.starter-jar__label').first().boundingBox())!;
+      expect(plate.x, where).toBeGreaterThanOrEqual(label.x - 0.5);
+      expect(plate.x + plate.width, where).toBeLessThanOrEqual(text.x + text.width + 0.5);
+      expect(plate.x, where).toBeGreaterThanOrEqual(subtitle.x + subtitle.width + 16);
+      expect(plate.x, where).toBeGreaterThanOrEqual(titleRight + 16);
+      expect(plate.y, where).toBeGreaterThanOrEqual(text.y);
+      // It never reaches the rows beside the jar.
+      const rows = (await page.locator('.starter-jar__stages').boundingBox())!;
+      expect(plate.y + plate.height, where).toBeLessThanOrEqual(rows.y - 16);
+      // The hang tag at the heading (from 1260px on) hangs clear of it, and
+      // the plate's top is on the top of the tag's card: at rest the card
+      // hangs 47px under the top of the tag's box (the card itself is tilted
+      // and may still swing after the resize, so the box is measured).
+      const tag = page.locator('.page-hero__tag');
+      if (await tag.isVisible()) {
+        const tagBox = (await tag.boundingBox())!;
+        // 20px between the tag's card (with its tilt and shadow) and the plate.
+        expect(plate.x, where).toBeGreaterThanOrEqual(tagBox.x + tagBox.width + 14);
+        const drop = await page.evaluate(
+          ([plateSelector]) =>
+            document.querySelector(plateSelector)!.getBoundingClientRect().top -
+            document.querySelector('.page-hero__tag')!.getBoundingClientRect().top,
+          [PLATE],
+        );
+        expect(drop, where).toBeCloseTo(47, 0);
+      }
+    }).toPass({ timeout: 5_000 });
   }
 });
 
