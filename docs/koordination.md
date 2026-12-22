@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| W3 Kleinkram (Opus) | flour note centring, tag shadow, starter lagerung + caption, sieve mark, PDF 24 0, autolyse note BR-05/06 | ObjectTag, flour note, TypePlate, culture field, SieveDiagram, src/pages/pdf/[sheet].astro, br-05/br-06 .md, their tests |
 | L Livegang-Vorbereitung (Opus) | Impressum, footer link, domain default, licence, privacy additions, runbook | src/pages/impressum*, legal pages, footer, src/config.ts (CONTACT/imprint keys), astro.config.mjs, .github/workflows/deploy.yml, LICENSE*, README.md, docs/livegang*.md, legal tests |
 
 ## Anfragen
@@ -32,6 +31,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| W3 Kleinkram (Opus) | autolyse note, tag shadow, starter lagerung + caption, sieve mark, PDF digits | d1eaf1a, 9497d29, 41cc3c6, 2f1f76c, 6f5b618, 749e2ea |
 | P Geschichte (Opus) | read-only privacy audit of history and protocols | (report only) |
 | W2 FAQ (Opus) | register, no questions on recipes, Lieblingsbrot + Discard back, feeding draft | b091e55, 813b3d2, a506b80, 1d92612, d294a18 (SPEC lines inside W1's 9d28216) |
 | W1 Laib V-B (Opus) | V-B replaces the real loaf | 9d28216 |

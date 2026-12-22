@@ -1841,3 +1841,10 @@ SONSTIGES
 - 13 low findings, all also in HEAD (so a history rewrite would remove nothing): internal usage-limit/model-quota talk (CLAUDE.md agents section, progress.md), two colloquial words in quotes, a family member as test persona in docs/review/3-usability.md and docs/OFFENE-FRAGEN.md, absolute local paths in two docs, the application purpose stated openly, question whether the handwriting font name is a real person's first name.
 - Verdict: full history public is fine as is; optional small HEAD edits. Note: origin/main and origin/build/overnight exist locally at c4c0847 (first commit, 2026-12-15) — maybe it was pushed once; check with `git ls-remote origin`.
 - Work folder p-audit.
+
+### W3 Kleinkram done
+- d1eaf1a autolyse note out of BR-05/BR-06 (both plans); 9497d29 tag: shadow visible through the hole (hole cut through paper only, shadow has its own offset hole; no box-shadow); 41cc3c6 starter "lagerung", field TODO marks gone, microscope caption draft "Weizensauerteig unter dem Mikroskop, als Schema: Hefezellen und Milchsäurebakterien, ungefähr im echten Größenverhältnis." (figure/figcaption); 2f1f76c sieve "entwurf" mark gone; 6f5b618 + 749e2ea "24 0 °C" fixed via HandDigits (calt off on digit runs) on all 150 sheets, text identical; website handwriting has no such gap.
+- Flour note centring tried and NOT taken: at 1280 the short text floats between rule and arrow (arrow 14 px away instead of ~2), both text ends move on switching; only at 390 slightly better. Shots .shots/einbau-1222/w3/flour/.
+- For I3: manifest (mehl, objectTagPlacements, starter css; HTML of starter, mehl, recipes, pdf). Regression baselines green in its copy.
+- Note: TEXTE.md does not cover type plate, microscope caption, sieve words (export-texts does not know those components).
+- Copies w3, w3-before, swc, w3-* files.
