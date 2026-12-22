@@ -90,6 +90,42 @@ aesthetikTest.describe('phone test page', () => {
     await expect(bake.locator('[data-n7-progress][data-state="done"]')).toHaveCount(0);
   });
 
+  aesthetikTest('the wake switch holds a screen wake lock and gives it back', async ({ page }) => {
+    // The test origin is not a secure context, so the API is stood in for here.
+    await page.addInitScript(() => {
+      const held = { count: 0 };
+      (window as unknown as { n7WakeLocks: typeof held }).n7WakeLocks = held;
+      Object.defineProperty(navigator, 'wakeLock', {
+        value: {
+          request: async () => {
+            held.count += 1;
+            return {
+              release: async () => {
+                held.count -= 1;
+              },
+              addEventListener: () => {},
+            };
+          },
+        },
+      });
+    });
+    await openPage(page);
+    const awake = page.locator('#n7-01 [data-n7-awake]');
+    const heldLocks = () =>
+      page.evaluate(
+        () => (window as unknown as { n7WakeLocks: { count: number } }).n7WakeLocks.count,
+      );
+    await expect(awake).toBeEnabled();
+    await expect(awake).toHaveText('bildschirm an lassen');
+    await awake.click();
+    await expect(awake).toHaveAttribute('aria-pressed', 'true');
+    await expect(awake).toHaveText('bildschirm bleibt an');
+    await expect.poll(heldLocks).toBe(1);
+    await awake.click();
+    await expect(awake).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(heldLocks).toBe(0);
+  });
+
   aesthetikTest('the clock of a step: a window and the fold rounds', async ({ page }) => {
     await page.clock.setFixedTime(AFTERNOON);
     await openPage(page);
