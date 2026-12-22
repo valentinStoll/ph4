@@ -1946,3 +1946,10 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - For I4: regression BR-01 first screen + work plan, starter first screen; manifest (films, textures).
 - Copy e1.
 - E5 got: sheet-kraft licence line, N7-03b (owns MorphNav). Started E4 Rezeptseite Bedienung (Opus).
+
+### E2 Startseite + Equipment done
+- 8edf492 N4-01 (loaf in front of the bigger wordmark, the wall gets a loaf-shaped hole that grows while baking; whole loaf on the first phone screen; arrow note on the ear, hidden on phone/tablet portrait/landscape phone), a606e3b N8-07 (about: same words, two columns, last line in handwriting), 04247b6 N8-01b + N8-02 (section "Equipment" /#equipment between recipes and FAQ: black plate with 8 tools to scale, CSS-only selection, data sheet with sizes, text and recipes computed from data; pot and roaster: BR-01–04 + BR-06 "wahlweise" + draft sentence after Valentin's rule; the two FAQ equipment answers end with a link to the wall; half sections), d385082 N4-06 (register entry view: per topic a column with big number, "n fragen", questions with number and a kind square; 4 columns from 1200 px; phones keep the list), db920d7.
+- Deviation: questions stay Display 24 px per SPEC §4.6 (draft had body text) → at 1512×860 22 of 23 fit the first screen.
+- Questions: Focaccia recipe says "Form (backform ca. 30 × 20 cm)" vs. "normales Backblech" — change the recipe?; oval banneton in no recipe, blade and loaf tin without his sentence ("notiz folgt"); many new draft words (list in its report: Equipment, "8 teile, ein maßstab", field names …); register "n fragen" shows the topic total with a filter set; SPEC §4.6 outdated (I4/F to update).
+- For I4: home baselines, manifest (index, starter, recipes with EquipmentFigure, faq-layout test page, chunks). Foreign failures it saw: design M-13 small labels in LoafSheet (E1 N4-02), round5 "foto folgt" (E1).
+- Copies e2, e2tools.

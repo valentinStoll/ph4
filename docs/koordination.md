@@ -22,7 +22,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | Agent | Task | Files |
 |---|---|---|
 | E4 Rezeptseite Bedienung (Opus) | N5-02b, N5-03c, N5-04b, landscape bake mode | ScheduleBar, WorkPlan (bookmark), PartsSheet, BakeMode, recipe script, [slug].astro mounting, tests |
-| E2 Startseite + Equipment (Opus) | N4-01, N8-01b, N8-02, N8-07, N4-06 | home sections, HomeIntro, HomeLessons (N4-06), about, tool wall, EquipmentFigure + data, home tests |
 | E5 Seitenweit (Opus) | Z-01/02/03/04/05/07/08, N9-03/07/12, N7-07, T-07, T-10, N4-08, N4-09, N8-05, N8-08 | src/styles/*, BaseLayout, footer, MorphNav (targets), legal pages, 404, og + build-icons, CONTENT-LICENSE.md, public/assets textures, tests |
 
 ## Anfragen
@@ -33,6 +32,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| E2 Startseite + Equipment (Opus) | N4-01, N8-01b, N8-02, N8-07, N4-06 | 8edf492, a606e3b, 04247b6, d385082, db920d7 |
 | E1 Rezeptseite Bilder (Opus) | stipple-film runtime, N4-02, N2-02, N2-04, K-4, N9-10, N9-11; N4-03 left out | beb6d72, 3c06d8f, 93569a4, cbc3eac, 6a4ec5e, 1d9a662, 6b7ad41 |
 | E3 Starter + Mehl + PDF (Opus) | N6-A + N9-05 + N9-08, N2-01b, N2-03, Z-04b on /mehl/; N4-05 left out | 5636584, a3910a2, 9393ff3, 34b6694, 0eed364, c4a2261, 48267df |
 | I3 Integration (Opus) | gates, home baselines (loaf), manifest, text docs, full suite | b2a1303, 62a493e, e052b04, 3c977d7 |
