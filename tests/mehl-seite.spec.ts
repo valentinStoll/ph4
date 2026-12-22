@@ -336,7 +336,7 @@ test.describe('flour page', () => {
     await page.goto(PAGE);
     const figure = page.locator('[data-drawing-slot="sieve-diagram"] [data-sieve-diagram]');
     await expect(figure).toHaveCount(1);
-    // It carries meaning: one picture with a text for screen readers, a draft.
+    // It carries meaning: one picture with a text for screen readers.
     await expect(figure).toHaveAttribute('role', 'img');
     await expect(figure).toHaveAttribute('aria-label', /^Vom Korn in die Tüte/);
     // Point 4: "Typenmehle ohne Keimling, 1050 mit mehr Schale, nur Vollkorn mit allem."
@@ -349,9 +349,9 @@ test.describe('flour page', () => {
       'aria-hidden',
       /.*/,
     );
-    // One draft mark for the whole drawing (the three words of the kernel).
-    await expect(figure.locator('.draft-tag')).toHaveCount(1);
-    await expect(figure.locator('.draft-tag')).toHaveText('entwurf');
+    // Valentin, 2026-12-22: "Sieb-Grafik: Die Wörter hatte ich freigegeben, die
+    // \"entwurf\"-Marke kann weg." No draft mark on the drawing.
+    await expect(figure.locator('.draft-tag')).toHaveCount(0);
     for (const layout of ['wide', 'medium', 'narrow']) {
       const svg = figure.locator(`svg[data-sieve-layout="${layout}"]`);
       // The three wheat bags of the finder, by their names there.
@@ -397,7 +397,6 @@ test.describe('flour page', () => {
           (svg) => box(svg).width > 0,
         );
         const svg = box(shown[0]);
-        const tag = box(document.querySelector('[data-sieve-diagram] .draft-tag')!);
         const overlaps = (other: DOMRect, gap = 0) =>
           other.left < svg.right + gap &&
           other.right + gap > svg.left &&
@@ -408,17 +407,6 @@ test.describe('flour page', () => {
           range.selectNodeContents(document.querySelector(selector)!);
           return range.getBoundingClientRect();
         };
-        const tagHits = [...document.querySelectorAll('[data-sieve-diagram] text')].filter(
-          (text) => {
-            const other = box(text);
-            return (
-              other.left < tag.right &&
-              other.right > tag.left &&
-              other.top < tag.bottom &&
-              other.bottom > tag.top
-            );
-          },
-        ).length;
         return {
           shown: shown.map((element) => element.getAttribute('data-sieve-layout')),
           svg: svg.toJSON(),
@@ -428,7 +416,6 @@ test.describe('flour page', () => {
           onIndex: [...document.querySelectorAll('[data-chapter-link]')].some((link) =>
             overlaps(box(link), 24),
           ),
-          tagHits,
           scrollWidth: document.documentElement.scrollWidth,
         };
       });
@@ -442,7 +429,6 @@ test.describe('flour page', () => {
       expect(layout.onTitle, `${width}`).toBe(false);
       expect(layout.onIntro, `${width}`).toBe(false);
       expect(layout.onIndex, `${width}`).toBe(false);
-      expect(layout.tagHits, `${width}`).toBe(0);
       expect(layout.scrollWidth, `${width}`).toBe(width);
     }
   });
