@@ -85,6 +85,7 @@ const PAGE = {
   Mehl: { prefix: 'MH-00', files: ['dist/mehl/index.html', 'dist/og/mehl/index.html'] },
   PDF: { prefix: 'PDF', files: recipeSlugs.map((s) => `dist/pdf/${s}/index.html`) },
   404: { prefix: '404', files: ['dist/404.html'] },
+  Impressum: { prefix: 'IM', files: ['dist/impressum/index.html'] },
   Datenschutz: { prefix: 'DS', files: ['dist/datenschutz/index.html'] },
 };
 for (const g of recipeGroups) {
@@ -818,7 +819,11 @@ for (const row of rows) {
         (!m.ort || row.ort.includes(m.ort)),
     );
     if (hit)
-      row.hints.push(`${finding.source}, ${finding.no} (${finding.severity}): ${finding.summary}`);
+      row.hints.push(
+        finding.settled
+          ? `${finding.source}, ${finding.no} (erledigt): ${finding.settled} Früher (${finding.severity}): ${finding.summary}`
+          : `${finding.source}, ${finding.no} (${finding.severity}): ${finding.summary}`,
+      );
   }
   if (row.visibleDraft)
     row.hints.push(
@@ -1211,9 +1216,9 @@ function proposalSummary() {
       why: 'Ciabatta: +70 % in etwa 4 h passen nicht zu den anderen Rezepten (Fund 21). Vorschlag „Stockgare warm“ mit deiner Temperatur.',
     },
     {
-      id: 'START.faq.entries.06.answer',
+      id: 'START.faq.entries.07.answer',
       why: 'Fragen: Es fehlt, wann ein Starter wirklich weg muss (Fund 25). Dazu die Kerntemperatur als Zahl (Fund 29):',
-      more: ['START.faq.entries.19.answer'],
+      more: ['START.faq.entries.21.answer'],
     },
     {
       id: 'BR-06.loaf.sizeplaceholder',

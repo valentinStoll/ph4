@@ -8,12 +8,14 @@
 //   text:  substring of the current text (case-insensitive, spaces folded);
 //   exact: the whole text must equal `text`;
 //   ort:   optional substring of the place (e.g. a plan name).
+// settled: optional; Valentin decided it. The document shows the decision
+//          first and the old finding after it ("erledigt: … Früher: …").
 
 const BP = 'Bäcker-Prüfung (docs/baecker-pruefung.md)';
 const TP = 'Textvorschlag';
 const GD = 'Durchsicht (docs/durchsicht.md, Gesamt-Durchsicht GD)';
 
-/** @type {{ source: string, no: string, severity: string, summary: string, match: { pages: string[], text: string, exact?: boolean, ort?: string }[] }[]} */
+/** @type {{ source: string, no: string, severity: string, summary: string, settled?: string, match: { pages: string[], text: string, exact?: boolean, ort?: string }[] }[]} */
 export const FINDINGS = [
   {
     source: BP,
@@ -40,6 +42,8 @@ export const FINDINGS = [
     severity: 'missverständlich',
     summary:
       'Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.',
+    settled:
+      'Valentin, 22.12.: Aus dem Kühlschrank direkt füttern, am Backtag morgens ein paar Stunden vorher nochmal. Die Antwort in den Fragen ist daran angeglichen, als Entwurf.',
     match: [
       { pages: ['BR-*'], text: 'Starter aus dem Kühlschrank nehmen und füttern' },
       { pages: ['START'], text: 'Abends den Starter rausstellen' },
@@ -62,6 +66,7 @@ export const FINDINGS = [
     severity: 'missverständlich',
     summary:
       'Die Autolyse-Notiz steht an Schritten, in denen der Starter schon drin ist. Vorschlag: bei BR-05 und BR-06 streichen.',
+    settled: 'Valentin, 22.12.: bei BR-05 und BR-06 gestrichen. Die Notiz steht dort nicht mehr.',
     match: [{ pages: ['BR-05', 'BR-06'], text: 'autolyse lasse ich meistens weg' }],
   },
   {
@@ -487,6 +492,7 @@ export const FINDINGS = [
     severity: 'passt nicht',
     summary:
       'Die Notiz steht unter einem Schritt, in dem der Starter schon mit eingemischt wird. Sie passt zu den Broten mit Autolyse, beim Toast nicht.',
+    settled: 'Valentin, 22.12.: bei BR-05 und BR-06 gestrichen. Die Notiz steht dort nicht mehr.',
     match: [{ pages: ['BR-05'], text: 'autolyse lasse ich meistens weg' }],
   },
   {
@@ -495,6 +501,8 @@ export const FINDINGS = [
     severity: 'missverständlich',
     summary:
       '„angesetzt“ mit dem heutigen Datum liest sich, als sei der Starter heute angesetzt worden. Das Datum war dein Wunsch, das Wort ist noch ein Entwurf.',
+    settled:
+      'Valentin, 22.12.: „angesetzt“ mit dem heutigen Datum passt so. Das Feld ist freigegeben.',
     match: [{ pages: ['ST-00'], text: 'angesetzt', exact: true }],
   },
   {
@@ -511,6 +519,8 @@ export const FINDINGS = [
     severity: 'Darstellung',
     summary:
       'Im PDF der Ciabatta steht in der Handschrift „24 0 °C“ mit Lücke. Das liegt an der Schriftdatei (Abstand zwischen 4 und 0), nicht am Text.',
+    settled:
+      'Valentin, 22.12.: behoben. Die Ziffern stehen in allen 150 PDFs ohne Lücke („240 °C“).',
     match: [{ pages: ['PDF'], text: '240 °C', ort: 'Ciabatta' }],
   },
   {

@@ -2,11 +2,11 @@
 
 <!-- For agents adding wording proposals: write them as "- **Vorschlag 1:** …" and "- **Vorschlag 2:** …" lines right after the vorschlag marker of a block, only where needed. Do not change ids or the other lines; refresh with node scripts/texte-durchsicht.mjs after npm run build (it keeps proposals and "Deine Fassung" and syncs the .tsv). -->
 
-Stand: 2026-12-22, Build von `ce824a3`. Alle Texte, die man auf pH4 liest oder hört, nach Seiten in Lesereihenfolge. Geändert wird nichts an der Seite; dieses Dokument ist nur zum Durchsehen und Eintragen.
+Stand: 2026-12-22, Build von `b2a1303`. Alle Texte, die man auf pH4 liest oder hört, nach Seiten in Lesereihenfolge. Geändert wird nichts an der Seite; dieses Dokument ist nur zum Durchsehen und Eintragen.
 
 ## Wo ich Vorschläge gemacht habe
 
-Vorschläge stehen bei **130 von 1629 Texten**. Viele Sätze stehen wortgleich in mehreren Rezepten, es sind deshalb nur 93 verschiedene Formulierungen. Alle anderen Texte haben keinen Vorschlag, weil ich dort keinen Bedarf sehe.
+Vorschläge stehen bei **126 von 1648 Texten**. Viele Sätze stehen wortgleich in mehreren Rezepten, es sind deshalb nur 92 verschiedene Formulierungen. Alle anderen Texte haben keinen Vorschlag, weil ich dort keinen Bedarf sehe.
 
 - Vorschlag 1 ist immer die kleinste Änderung, Vorschlag 2 (wenn es einen gibt) die freiere Fassung.
 - ‹deine …› in einem Vorschlag heißt: Hier fehlt ein Wert, den nur du kennst. Ich habe keine Zahl erfunden.
@@ -16,20 +16,21 @@ Vorschläge stehen bei **130 von 1629 Texten**. Viele Sätze stehen wortgleich i
 
 | Seite | Texte mit Vorschlag | Texte gesamt |
 | --- | --- | --- |
-| Überall (auf jeder Seite oder jeder Rezeptseite) | 9 | 133 |
-| Startseite | 15 | 159 |
-| Starter (ST-00) | 2 | 57 |
-| Mehl (MH-00) | 14 | 98 |
+| Überall (auf jeder Seite oder jeder Rezeptseite) | 9 | 134 |
+| Startseite | 15 | 165 |
+| Starter (ST-00) | 2 | 56 |
+| Mehl (MH-00) | 14 | 96 |
 | BR-01 Weizenbrot | 6 | 143 |
 | BR-02 Vollkornbrot | 7 | 160 |
 | BR-03 Roggenmischbrot | 19 | 139 |
 | BR-04 Saatenbrot | 11 | 139 |
-| BR-05 Sauerteig-Toast | 16 | 160 |
-| BR-06 Focaccia | 12 | 108 |
+| BR-05 Sauerteig-Toast | 14 | 158 |
+| BR-06 Focaccia | 10 | 106 |
 | BR-07 Ciabatta | 9 | 140 |
 | PDF (Rezept zum Mitnehmen) | 10 | 177 |
 | 404 (Seite nicht gefunden) | 0 | 6 |
-| Datenschutz | 0 | 10 |
+| Impressum | 0 | 10 |
+| Datenschutz | 0 | 19 |
 
 Die 10 wichtigsten:
 
@@ -41,7 +42,7 @@ Die 10 wichtigsten:
 6. [`BR-05.plans.tag.steps.02.text`](#t-br-05-plans-tag-steps-02-text): Toast: Das Kochstück vom Vorabend gehört in den Kühlschrank (Fund 17).
 7. [`BR-05.plans.nacht.steps.09.text`](#t-br-05-plans-nacht-steps-09-text): Toast über Nacht: 1–2 h am Morgen sind wahrscheinlich knapp (Fund 16). Der Vorschlag stellt die Höhe als Ziel nach vorn und lässt deine Zeit stehen.
 8. [`BR-07.plans.tag.steps.05.text`](#t-br-07-plans-tag-steps-05-text): Ciabatta: +70 % in etwa 4 h passen nicht zu den anderen Rezepten (Fund 21). Vorschlag „Stockgare warm“ mit deiner Temperatur.
-9. [`START.faq.entries.06.answer`](#t-start-faq-entries-06-answer): Fragen: Es fehlt, wann ein Starter wirklich weg muss (Fund 25). Dazu die Kerntemperatur als Zahl (Fund 29): [`START.faq.entries.19.answer`](#t-start-faq-entries-19-answer)
+9. [`START.faq.entries.07.answer`](#t-start-faq-entries-07-answer): Fragen: Es fehlt, wann ein Starter wirklich weg muss (Fund 25). Dazu die Kerntemperatur als Zahl (Fund 29): [`START.faq.entries.21.answer`](#t-start-faq-entries-21-answer)
 10. [`BR-06.loaf.sizeplaceholder`](#t-br-06-loaf-sizeplaceholder): Maße von Focaccia und Ciabatta: Seit TF steht auf der Seite keine Maßzeile mehr, solange die Maße fehlen; das TODO steht nur noch in der Rezeptdatei. Deine Maße fehlen weiter. Ebenso fehlt der Tipp in drei PDFs (sie erscheinen bis dahin ohne Tipp): [`BR-07.loaf.sizeplaceholder`](#t-br-07-loaf-sizeplaceholder), [`PDF.br-05-sauerteig-toast-an.tipp`](#t-pdf-br-05-sauerteig-toast-an-tipp), [`PDF.br-06-focaccia-an-einem.tipp`](#t-pdf-br-06-focaccia-an-einem-tipp), [`PDF.br-07-ciabatta-an-einem.tipp`](#t-pdf-br-07-ciabatta-an-einem-tipp)
 
 ## So gehst du vor
@@ -59,27 +60,26 @@ Die 10 wichtigsten:
 
 ## Zahlen
 
-- Texte gesamt: **1629** (davon 137 aus dem Build ergänzt, die in der alten Textliste fehlten)
-- Valentins Text: 168
-- Entwurf: **1152** (davon 13 Platzhalter mit TODO)
-- technisches Label: 309
-- Texte mit Hinweisen: **196** (davon 132 mit einem Fund der Bäcker-Prüfung oder der Gesamt-Durchsicht)
-- heute sichtbare Entwürfe: **22**
+- Texte gesamt: **1648** (davon 129 aus dem Build ergänzt, die in der alten Textliste fehlten)
+- Valentins Text: 170
+- Entwurf: **1159** (davon 14 Platzhalter mit TODO)
+- technisches Label: 319
+- Texte mit Hinweisen: **195** (davon 128 mit einem Fund der Bäcker-Prüfung oder der Gesamt-Durchsicht)
+- heute sichtbare Entwürfe: **24**
 
 Fund 23 der Bäcker-Prüfung (heißes Wasser aufs Blech) betrifft BR-08 Baguette. Das Rezept ist nicht veröffentlicht und steht deshalb nicht in diesem Dokument.
 
 ## Heute sichtbare Entwürfe
 
-Texte, die heute mit der Marke „entwurf“ oder mit einem sichtbaren TODO auf der Seite stehen (docs/livegang.md, „Muss vor dem Livegang“). Heute sind es 12 Marken (START 3, ST-00 1, MH-00 8); eine Marke kann für mehrere Texte stehen, z. B. für alle Wörter einer Zeichnung. Diese zuerst freigeben oder ersetzen.
+Texte, die heute mit der Marke „entwurf“ oder mit einem sichtbaren TODO auf der Seite stehen (docs/livegang.md, „Muss vor dem Livegang“). Heute sind es 20 Marken (START 4, ST-00 1, MH-00 7, IM 1, DS 7); eine Marke kann für mehrere Texte stehen, z. B. für alle Wörter einer Zeichnung. Diese zuerst freigeben oder ersetzen.
 
 - [`START.site.flour_page.homeblock.sentence`](#t-start-site-flour-page-homeblock-sentence) · Startseite · Welche Mehle ich benutze, was ich daraus backe und welches Brot mit deinem Mehl geht.
-- [`START.faq.entries.03.answer.10`](#t-start-faq-entries-03-answer-10) · Startseite · Einen Gärkorb würde ich mir von Anfang an besorgen, weil er für die Gare wirklich wichti …
-- [`START.faq.entries.04.question`](#t-start-faq-entries-04-question) · Startseite · Welches Equipment benutze ich?
+- [`START.faq.entries.02.answer.2`](#t-start-faq-entries-02-answer-2) · Startseite · Abends den Starter rausstellen und direkt füttern, morgens nochmal füttern und am Nachmi …
+- [`START.faq.entries.04.answer.10`](#t-start-faq-entries-04-answer-10) · Startseite · Einen Gärkorb würde ich mir von Anfang an besorgen, weil er für die Gare wirklich wichti …
+- [`START.faq.entries.05.question`](#t-start-faq-entries-05-question) · Startseite · Welches Equipment benutze ich?
+- [`ST-00.culturefield-astro.draft_caption`](#t-st-00-culturefield-astro-draft-caption) · Starter · Weizensauerteig unter dem Mikroskop, als Schema: Hefezellen und Milchsäurebakterien, ung …
 - [`ST-00.extra.milchsaeurebakterien`](#t-st-00-extra-milchsaeurebakterien) · Starter · milchsäurebakterien
-- [`ST-00.extra.machen-es-sauer`](#t-st-00-extra-machen-es-sauer) · Starter · machen es sauer
 - [`ST-00.extra.hefe`](#t-st-00-extra-hefe) · Starter · hefe
-- [`ST-00.extra.laesst-das-brot-aufgehen`](#t-st-00-extra-laesst-das-brot-aufgehen) · Starter · lässt das brot aufgehen
-- [`ST-00.extra.10-m`](#t-st-00-extra-10-m) · Starter · 10 µm
 - [`MH-00.site.flour_page.intro`](#t-mh-00-site-flour-page-intro) · Mehl · Vom Korn zum Brot. Woher meine Mehle kommen, was ich daraus backe und was du mit deinem  …
 - [`MH-00.site.flour_page.protein`](#t-mh-00-site-flour-page-protein) · Mehl · Beim Mehl schaue ich vor allem auf den Eiweißgehalt, nicht auf die Type. Deshalb steht e …
 - [`MH-00.site.flour_page.transitions.introtoorigin`](#t-mh-00-site-flour-page-transitions-introtoorigin) · Mehl · zuerst das mehl selbst: wo ich es kaufe
@@ -88,16 +88,25 @@ Texte, die heute mit der Marke „entwurf“ oder mit einem sichtbaren TODO auf 
 - [`MH-00.site.flour_page.chapters.menu.sub`](#t-mh-00-site-flour-page-chapters-menu-sub) · Mehl · jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt
 - [`MH-00.site.flour_page.transitions.menutofinder`](#t-mh-00-site-flour-page-transitions-menutofinder) · Mehl · und was geht mit dem mehl, das bei dir im schrank steht?
 - [`MH-00.site.flour_page.chapters.finder.sub`](#t-mh-00-site-flour-page-chapters-finder-sub) · Mehl · auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen
-- [`MH-00.extra.schale`](#t-mh-00-extra-schale) · Mehl · schale
-- [`MH-00.extra.mehlkoerper`](#t-mh-00-extra-mehlkoerper) · Mehl · mehlkörper
-- [`MH-00.extra.keimling`](#t-mh-00-extra-keimling) · Mehl · keimling
-- [`MH-00.extra.fein-gesiebt`](#t-mh-00-extra-fein-gesiebt) · Mehl · fein gesiebt
-- [`MH-00.extra.grob-gesiebt`](#t-mh-00-extra-grob-gesiebt) · Mehl · grob gesiebt
-- [`MH-00.extra.ungesiebt`](#t-mh-00-extra-ungesiebt) · Mehl · ungesiebt
+- [`IM.abschnitt-kontakt.text.absatz-2`](#t-im-abschnitt-kontakt-text-absatz-2) · Impressum · Eine E-Mail-Adresse für den Kontakt folgt.
+- [`DS.abschnitt-verantwortlich.text.absatz-2`](#t-ds-abschnitt-verantwortlich-text-absatz-2) · Datenschutz · Die Angaben zu mir stehen im Impressum.
+- [`DS.abschnitt-hosting.text.absatz-2`](#t-ds-abschnitt-hosting-text-absatz-2) · Datenschutz · Anbieter ist für Nutzer in der EU die GitHub B.V. in Amsterdam. GitHub nutzt die Daten,  …
+- [`DS.abschnitt-hosting.text.absatz-3`](#t-ds-abschnitt-hosting-text-absatz-3) · Datenschutz · GitHub verarbeitet Daten auch in den USA und stützt sich dafür auf das EU-US Data Privac …
+- [`DS.abschnitt-cookies-tracking-und-schriften.text.absatz-2`](#t-ds-abschnitt-cookies-tracking-und-schriften-text-absatz-2) · Datenschutz · Das gilt auch für das Video auf der Mehlseite. Im Speicher deines Browsers (sessionStora …
+- [`DS.abschnitt-links.ueberschrift`](#t-ds-abschnitt-links-ueberschrift) · Datenschutz · Links
+- [`DS.abschnitt-links.text`](#t-ds-abschnitt-links-text) · Datenschutz · Links zu anderen Seiten, etwa zu GitHub, übertragen erst Daten, wenn du sie anklickst. D …
+- [`DS.abschnitt-deine-rechte.text.absatz-1`](#t-ds-abschnitt-deine-rechte-text-absatz-1) · Datenschutz · Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,  …
+- [`DS.abschnitt-deine-rechte.text.absatz-2`](#t-ds-abschnitt-deine-rechte-text-absatz-2) · Datenschutz · Stand: Dezember 2026
+
+## Im Build nicht gefunden
+
+Diese Zeilen der alten Textliste stehen so nicht im Build von HEAD. Meist hat sich der Text geändert und die Liste nicht. Den heutigen Text findest du dann meist als eigenen Block „aus dem Build“ auf derselben Seite.
+
+- `IM.config-ts.imprint_address_alt` · Postanschrift von Valentin Stoll, als Bild
 
 ## Überall (auf jeder Seite oder jeder Rezeptseite)
 
-133 Texte: 4 Valentins Text, 38 Entwurf, 91 technisches Label.
+134 Texte: 4 Valentins Text, 38 Entwurf, 92 technisches Label.
 
 Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtlich):
 
@@ -105,7 +114,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### Sprunglink (nur Tastatur)
 
-**`ALL.sprunglink-nur-tastatur`** · Valentins Text · Sprunglink (nur Tastatur) · `src/layouts/BaseLayout.astro:124` <a id="t-all-sprunglink-nur-tastatur"></a>
+**`ALL.sprunglink-nur-tastatur`** · Valentins Text · Sprunglink (nur Tastatur) · `src/layouts/BaseLayout.astro:125` <a id="t-all-sprunglink-nur-tastatur"></a>
 
 - **Aktuell:** Zum Inhalt
 <!-- vorschlag -->
@@ -197,35 +206,42 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### Fußzeile
 
-**`ALL.fusszeile.wortmarke`** · technisches Label · Fußzeile · Wortmarke · `src/components/Footer.astro:17` <a id="t-all-fusszeile-wortmarke"></a>
+**`ALL.fusszeile.wortmarke`** · technisches Label · Fußzeile · Wortmarke · `src/components/Footer.astro:19` <a id="t-all-fusszeile-wortmarke"></a>
 
 - **Aktuell:** pH4
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`ALL.fusszeile.wortmarke-vorgelesen`** · technisches Label · Fußzeile · Wortmarke, vorgelesen · `src/components/Footer.astro:17` <a id="t-all-fusszeile-wortmarke-vorgelesen"></a>
+**`ALL.fusszeile.wortmarke-vorgelesen`** · technisches Label · Fußzeile · Wortmarke, vorgelesen · `src/components/Footer.astro:19` <a id="t-all-fusszeile-wortmarke-vorgelesen"></a>
 
 - **Aktuell:** pH4, zur Startseite
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`ALL.fusszeile.bereich-vorgelesen`** · technisches Label · Fußzeile · Bereich, vorgelesen · `src/components/Footer.astro:21` <a id="t-all-fusszeile-bereich-vorgelesen"></a>
+**`ALL.fusszeile.bereich-vorgelesen`** · technisches Label · Fußzeile · Bereich, vorgelesen · `src/components/Footer.astro:23` <a id="t-all-fusszeile-bereich-vorgelesen"></a>
 
 - **Aktuell:** Rechtliches und Quellcode
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`ALL.fusszeile.link-1`** · technisches Label · Fußzeile · Link 1 · `src/components/Footer.astro:7` <a id="t-all-fusszeile-link-1"></a>
+**`ALL.fusszeile.link-1`** · technisches Label · Fußzeile · Link 1 · `src/components/Footer.astro:6` <a id="t-all-fusszeile-link-1"></a>
+
+- **Aktuell:** impressum
+<!-- vorschlag -->
+- **Hinweise:** –
+- **Deine Fassung:**
+
+**`ALL.fusszeile.link-2`** · technisches Label · Fußzeile · Link 2 · `src/components/Footer.astro:6` <a id="t-all-fusszeile-link-2"></a>
 
 - **Aktuell:** datenschutz
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`ALL.fusszeile.link-2`** · technisches Label · Fußzeile · Link 2 · `src/components/Footer.astro:3` <a id="t-all-fusszeile-link-2"></a>
+**`ALL.fusszeile.link-3`** · technisches Label · Fußzeile · Link 3 · `src/components/Footer.astro:3` <a id="t-all-fusszeile-link-3"></a>
 
 - **Aktuell:** github
 <!-- vorschlag -->
@@ -261,7 +277,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### Rezept-Foto
 
-**`ALL.rezept-foto.hinweis-bei-mehl-varianten-ohne`** · technisches Label · Rezept-Foto · Hinweis bei Mehl-Varianten ohne eigenes Foto · `src/pages/rezepte/[slug].astro:68` <a id="t-all-rezept-foto-hinweis-bei-mehl-varianten-ohne"></a>
+**`ALL.rezept-foto.hinweis-bei-mehl-varianten-ohne`** · technisches Label · Rezept-Foto · Hinweis bei Mehl-Varianten ohne eigenes Foto · `src/pages/rezepte/[slug].astro:77` <a id="t-all-rezept-foto-hinweis-bei-mehl-varianten-ohne"></a>
 
 - **Aktuell:** foto folgt
 <!-- vorschlag -->
@@ -321,7 +337,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`ALL.rezeptseite.seitenspalte-vorgelesen`** · technisches Label · Rezeptseite · Seitenspalte, vorgelesen · `src/pages/rezepte/[slug].astro:269` <a id="t-all-rezeptseite-seitenspalte-vorgelesen"></a>
+**`ALL.rezeptseite.seitenspalte-vorgelesen`** · technisches Label · Rezeptseite · Seitenspalte, vorgelesen · `src/pages/rezepte/[slug].astro:278` <a id="t-all-rezeptseite-seitenspalte-vorgelesen"></a>
 
 - **Aktuell:** Stückliste und Schriftfeld
 <!-- vorschlag -->
@@ -335,7 +351,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`ALL.rezeptseite.stueckliste.tabellenbeschriftung-vorgelesen`** · technisches Label · Rezeptseite · Stückliste · Tabellenbeschriftung, vorgelesen · `src/components/PartsList.astro:188` <a id="t-all-rezeptseite-stueckliste-tabellenbeschriftung-vorgelesen"></a>
+**`ALL.rezeptseite.stueckliste.tabellenbeschriftung-vorgelesen`** · technisches Label · Rezeptseite · Stückliste · Tabellenbeschriftung, vorgelesen · `src/components/PartsList.astro:198` <a id="t-all-rezeptseite-stueckliste-tabellenbeschriftung-vorgelesen"></a>
 
 - **Aktuell:** Zutaten ‹Mehl-Variante›
 <!-- vorschlag -->
@@ -455,7 +471,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`ALL.rezeptseite.schriftfeld.feldnamen`** · technisches Label · Rezeptseite · Schriftfeld · Feldnamen · `src/pages/rezepte/[slug].astro:433` <a id="t-all-rezeptseite-schriftfeld-feldnamen"></a>
+**`ALL.rezeptseite.schriftfeld.feldnamen`** · technisches Label · Rezeptseite · Schriftfeld · Feldnamen · `src/pages/rezepte/[slug].astro:442` <a id="t-all-rezeptseite-schriftfeld-feldnamen"></a>
 
 - **Aktuell:** objekt / blatt / plan / dauer / stand
 <!-- vorschlag -->
@@ -469,7 +485,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`ALL.rezeptseite.arbeitsplan.ueberschrift`** · technisches Label · Rezeptseite · Arbeitsplan · Überschrift · `src/pages/rezepte/[slug].astro:302` <a id="t-all-rezeptseite-arbeitsplan-ueberschrift"></a>
+**`ALL.rezeptseite.arbeitsplan.ueberschrift`** · technisches Label · Rezeptseite · Arbeitsplan · Überschrift · `src/pages/rezepte/[slug].astro:311` <a id="t-all-rezeptseite-arbeitsplan-ueberschrift"></a>
 
 - **Aktuell:** Arbeitsplan
 <!-- vorschlag -->
@@ -621,14 +637,14 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`ALL.rezeptseite.pdf-bereich.ueberschrift`** · Valentins Text · Rezeptseite · PDF-Bereich · Überschrift · `src/pages/rezepte/[slug].astro:361` <a id="t-all-rezeptseite-pdf-bereich-ueberschrift"></a>
+**`ALL.rezeptseite.pdf-bereich.ueberschrift`** · Valentins Text · Rezeptseite · PDF-Bereich · Überschrift · `src/pages/rezepte/[slug].astro:370` <a id="t-all-rezeptseite-pdf-bereich-ueberschrift"></a>
 
 - **Aktuell:** Rezept zum Mitnehmen
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`ALL.rezeptseite.pdf-bereich.text`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Rezeptseite · PDF-Bereich · Text · `src/pages/rezepte/[slug].astro:364` <a id="t-all-rezeptseite-pdf-bereich-text"></a>
+**`ALL.rezeptseite.pdf-bereich.text`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Rezeptseite · PDF-Bereich · Text · `src/pages/rezepte/[slug].astro:373` <a id="t-all-rezeptseite-pdf-bereich-text"></a>
 
 - **Aktuell:** Stückliste und Ablauf auf einer Seite, zum Ausdrucken oder Aufhängen in der Küche.
 <!-- vorschlag -->
@@ -637,7 +653,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Textvorschlag, Grund (uneinheitlich): Der Ablauf heißt auf der Seite und im PDF sonst „Arbeitsplan“.
 - **Deine Fassung:**
 
-**`ALL.rezeptseite.pdf-bereich.knopf`** · technisches Label · Rezeptseite · PDF-Bereich · Knopf · `src/pages/rezepte/[slug].astro:374` <a id="t-all-rezeptseite-pdf-bereich-knopf"></a>
+**`ALL.rezeptseite.pdf-bereich.knopf`** · technisches Label · Rezeptseite · PDF-Bereich · Knopf · `src/pages/rezepte/[slug].astro:383` <a id="t-all-rezeptseite-pdf-bereich-knopf"></a>
 
 - **Aktuell:** PDF laden
 <!-- vorschlag -->
@@ -697,7 +713,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`ALL.extra.st-00-so-fuettere-ich-den`** · technisches Label · vorgelesen · bei „Stückliste“ · auf BR-01, BR-02, BR-03, BR-04, BR-05, BR-06, BR-07 · `src/content/faq/general.md:82` <a id="t-all-extra-st-00-so-fuettere-ich-den"></a>
+**`ALL.extra.st-00-so-fuettere-ich-den`** · technisches Label · vorgelesen · bei „Stückliste“ · auf BR-01, BR-02, BR-03, BR-04, BR-05, BR-06, BR-07 · `src/content/faq/general.md:90` <a id="t-all-extra-st-00-so-fuettere-ich-den"></a>
 
 - **Aktuell:** ST-00, so füttere ich den Starter
 <!-- vorschlag -->
@@ -1077,7 +1093,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ## Startseite
 
-159 Texte: 32 Valentins Text, 94 Entwurf, 33 technisches Label.
+165 Texte: 32 Valentins Text, 99 Entwurf, 34 technisches Label.
 
 Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtlich):
 
@@ -1155,7 +1171,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Textvorschlag, Grund (Grammatik): Die Aufzählung hat zweimal „und“. Der fast gleiche Absatz in „Über pH4“ löst sie mit Komma. Beide stehen auf der Startseite.
 - **Deine Fassung:**
 
-**`START.einleitung.laib-grafik-vorgelesen`** · technisches Label · Einleitung · Laib-Grafik, vorgelesen · `src/components/OvenSpringLoaf.astro:34` <a id="t-start-einleitung-laib-grafik-vorgelesen"></a>
+**`START.einleitung.laib-grafik-vorgelesen`** · technisches Label · Einleitung · Laib-Grafik, vorgelesen · `src/components/OvenSpringLoaf.astro:38` <a id="t-start-einleitung-laib-grafik-vorgelesen"></a>
 
 - **Aktuell:** Gestippelte Grafik meines Laibs, der im Ofen aufgeht
 <!-- vorschlag -->
@@ -1364,28 +1380,28 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.topic`** · Valentins Text · Was ich gelernt habe · Thema · Überschrift · `src/content/faq/general.md:10` <a id="t-start-faq-topic"></a>
+**`START.faq.topic`** · Valentins Text · Was ich gelernt habe · Thema · Überschrift · `src/content/faq/general.md:11` <a id="t-start-faq-topic"></a>
 
 - **Aktuell:** Erste Schritte
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.topic.2`** · Valentins Text · Was ich gelernt habe · Thema · Überschrift · `src/content/faq/general.md:20` <a id="t-start-faq-topic-2"></a>
+**`START.faq.topic.2`** · Valentins Text · Was ich gelernt habe · Thema · Überschrift · `src/content/faq/general.md:22` <a id="t-start-faq-topic-2"></a>
 
 - **Aktuell:** Starter
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.topic.3`** · Valentins Text · Was ich gelernt habe · Thema · Überschrift · `src/content/faq/general.md:103` <a id="t-start-faq-topic-3"></a>
+**`START.faq.topic.3`** · Valentins Text · Was ich gelernt habe · Thema · Überschrift · `src/content/faq/general.md:123` <a id="t-start-faq-topic-3"></a>
 
 - **Aktuell:** Teig & Gare
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.topic.4`** · Valentins Text · Was ich gelernt habe · Thema · Überschrift · `src/content/faq/general.md:143` <a id="t-start-faq-topic-4"></a>
+**`START.faq.topic.4`** · Valentins Text · Was ich gelernt habe · Thema · Überschrift · `src/content/faq/general.md:163` <a id="t-start-faq-topic-4"></a>
 
 - **Aktuell:** Backen & Aufbewahren
 <!-- vorschlag -->
@@ -1394,106 +1410,120 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### Was ich gelernt habe · Thema „Erste Schritte“
 
-**`START.faq.entries.01.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Frage · `src/content/faq/general.md:18` <a id="t-start-faq-entries-01-question"></a>
+**`START.faq.entries.01.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Frage · `src/content/faq/general.md:19` <a id="t-start-faq-entries-01-question"></a>
 
 - **Aktuell:** Ich will anfangen. Was sollte ich wissen?
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.01.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · `src/content/faq/general.md:19` <a id="t-start-faq-entries-01-answer"></a>
+**`START.faq.entries.01.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · `src/content/faq/general.md:20` <a id="t-start-faq-entries-01-answer"></a>
 
 - **Aktuell:** Probier es einfach aus. Es ist wirklich gar nicht so schwer, und du hast schnell Erfolge. Bei mir hat tatsächlich schon das allererste Brot richtig gut geklappt. Die ganzen Feinheiten lernst du im Prozess, und du entwickelst langsam ein Verständnis dafür, worauf es wirklich ankommt.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.02.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Frage · `src/content/faq/general.md:23` <a id="t-start-faq-entries-02-question"></a>
+**`START.faq.entries.02.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Frage · `src/content/faq/general.md:27` <a id="t-start-faq-entries-02-question"></a>
 
 - **Aktuell:** Wie oft backe ich, und passt das in den Alltag?
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): TODO(valentin): baker review, finding 3: "Abends den Starter rausstellen, morgens füttern" differs from the overnight plans (fed in the evening). Your call.
+- **Hinweise:** Notiz im Code (englisch): TODO(valentin): draft (2026-12-22). The feeding sentence follows your rule ("Wenn man den Starter aus dem Kühlschrank nimmt, füttert man direkt. Wenn man dann am nächsten Tag backt, füttert man morgens ein paar Stunden vorher nochmal."). Was: "Abends den Starter rausstellen, morgens füttern und am Nachmittag einmal kurz den Teig machen." The "Entwurf: " marks the paragraph.
 - **Deine Fassung:**
 
-**`START.faq.entries.02.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · `src/content/faq/general.md:25` <a id="t-start-faq-entries-02-answer"></a>
+**`START.faq.entries.02.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · `src/content/faq/general.md:29` <a id="t-start-faq-entries-02-answer"></a>
 
 - **Aktuell:** Ich backe in der Regel 1 bis 2 Mal die Woche, meistens direkt 2 Brote auf einmal. Das lässt sich eigentlich gut in den Alltag integrieren, gerade wenn man mal einen Nachmittag in der Woche von zu Hause aus lernen oder arbeiten kann.
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): TODO(valentin): baker review, finding 3: "Abends den Starter rausstellen, morgens füttern" differs from the overnight plans (fed in the evening). Your call.
+- **Hinweise:** Notiz im Code (englisch): TODO(valentin): draft (2026-12-22). The feeding sentence follows your rule ("Wenn man den Starter aus dem Kühlschrank nimmt, füttert man direkt. Wenn man dann am nächsten Tag backt, füttert man morgens ein paar Stunden vorher nochmal."). Was: "Abends den Starter rausstellen, morgens füttern und am Nachmittag einmal kurz den Teig machen." The "Entwurf: " marks the paragraph.
 - **Deine Fassung:**
 
-**`START.faq.entries.02.answer.2`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 2 · `src/content/faq/general.md:27` <a id="t-start-faq-entries-02-answer-2"></a>
+**`START.faq.entries.02.answer.2`** · Entwurf: Im Text als „Entwurf:“ markiert; auf der Seite mit der Marke „entwurf“. · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 2 · `src/content/faq/general.md:31` <a id="t-start-faq-entries-02-answer-2"></a>
 
-- **Aktuell:** Abends den Starter rausstellen, morgens füttern und am Nachmittag einmal kurz den Teig machen. Dann lerne ich meistens weiter und gehe alle 30 Minuten kurz in die Küche, um den Teig zu falten.
+- **Aktuell:** Abends den Starter rausstellen und direkt füttern, morgens nochmal füttern und am Nachmittag einmal kurz den Teig machen. Dann lerne ich meistens weiter und gehe alle 30 Minuten kurz in die Küche, um den Teig zu falten.
 <!-- vorschlag -->
 - **Vorschlag 1:** Abends den Starter rausnehmen und füttern, morgens nochmal füttern und am Nachmittag einmal kurz den Teig machen. Dann lerne ich meistens weiter und gehe alle 30 Minuten kurz in die Küche, um den Teig zu falten.
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“. · Notiz im Code (englisch): TODO(valentin): baker review, finding 3: "Abends den Starter rausstellen, morgens füttern" differs from the overnight plans (fed in the evening). Your call.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (erledigt): Valentin, 22.12.: Aus dem Kühlschrank direkt füttern, am Backtag morgens ein paar Stunden vorher nochmal. Die Antwort in den Fragen ist daran angeglichen, als Entwurf. Früher (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“. · Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): draft (2026-12-22). The feeding sentence follows your rule ("Wenn man den Starter aus dem Kühlschrank nimmt, füttert man direkt. Wenn man dann am nächsten Tag backt, füttert man morgens ein paar Stunden vorher nochmal."). Was: "Abends den Starter rausstellen, morgens füttern und am Nachmittag einmal kurz den Teig machen." The "Entwurf: " marks the paragraph.
 - **Deine Fassung:**
 
-**`START.faq.entries.02.answer.3`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 3 · `src/content/faq/general.md:29` <a id="t-start-faq-entries-02-answer-3"></a>
+**`START.faq.entries.02.answer.3`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 3 · `src/content/faq/general.md:33` <a id="t-start-faq-entries-02-answer-3"></a>
 
 - **Aktuell:** Auf den ersten Blick wirkt das alles sehr aufwendig, aber die meiste Zeit wartest du einfach und lässt den Teig arbeiten.
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): TODO(valentin): baker review, finding 3: "Abends den Starter rausstellen, morgens füttern" differs from the overnight plans (fed in the evening). Your call.
+- **Hinweise:** Notiz im Code (englisch): TODO(valentin): draft (2026-12-22). The feeding sentence follows your rule ("Wenn man den Starter aus dem Kühlschrank nimmt, füttert man direkt. Wenn man dann am nächsten Tag backt, füttert man morgens ein paar Stunden vorher nochmal."). Was: "Abends den Starter rausstellen, morgens füttern und am Nachmittag einmal kurz den Teig machen." The "Entwurf: " marks the paragraph.
 - **Deine Fassung:**
 
-**`START.faq.entries.03.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Frage · `src/content/faq/general.md:33` <a id="t-start-faq-entries-03-question"></a>
+**`START.faq.entries.03.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Frage · `src/content/faq/general.md:36` <a id="t-start-faq-entries-03-question"></a>
+
+- **Aktuell:** Was ist dein Lieblingsbrot?
+<!-- vorschlag -->
+- **Hinweise:** –
+- **Deine Fassung:**
+
+**`START.faq.entries.03.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · `src/content/faq/general.md:37` <a id="t-start-faq-entries-03-answer"></a>
+
+- **Aktuell:** Momentan ist mein Lieblingsbrot das Saatenbrot. Aber ein klassisches, reines Weizenbrot ist auch immer richtig gut.
+<!-- vorschlag -->
+- **Hinweise:** –
+- **Deine Fassung:**
+
+**`START.faq.entries.04.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Frage · `src/content/faq/general.md:41` <a id="t-start-faq-entries-04-question"></a>
 
 - **Aktuell:** Was brauche ich am Anfang?
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.03.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · `src/content/faq/general.md:35` <a id="t-start-faq-entries-03-answer"></a>
+**`START.faq.entries.04.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · `src/content/faq/general.md:43` <a id="t-start-faq-entries-04-answer"></a>
 
 - **Aktuell:** Ich kann gar nicht genau sagen, was man am Anfang wirklich braucht. Als ich angefangen habe, habe ich direkt ein Sauerteig-Starter-Kit mit Gärkorb, Starterglas, Messer und Topf bekommen. Mehr braucht man definitiv nicht.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.03.answer.2`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 2 · `src/content/faq/general.md:37` <a id="t-start-faq-entries-03-answer-2"></a>
+**`START.faq.entries.04.answer.2`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 2 · `src/content/faq/general.md:45` <a id="t-start-faq-entries-04-answer-2"></a>
 
 - **Aktuell:** Gläser
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.03.answer.3`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 3 · `src/content/faq/general.md:39` <a id="t-start-faq-entries-03-answer-3"></a>
+**`START.faq.entries.04.answer.3`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 3 · `src/content/faq/general.md:47` <a id="t-start-faq-entries-04-answer-3"></a>
 
 - **Aktuell:** Was die Arbeit angenehmer macht, sind 2 bis 3 alte Gläser für den Starter, da tun es auch Joghurtgläser.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.03.answer.4`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 4 · `src/content/faq/general.md:35` <a id="t-start-faq-entries-03-answer-4"></a>
+**`START.faq.entries.04.answer.4`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 4 · `src/content/faq/general.md:43` <a id="t-start-faq-entries-04-answer-4"></a>
 
 - **Aktuell:** Topf
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.03.answer.5`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 5 · `src/content/faq/general.md:43` <a id="t-start-faq-entries-03-answer-5"></a>
+**`START.faq.entries.04.answer.5`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 5 · `src/content/faq/general.md:51` <a id="t-start-faq-entries-04-answer-5"></a>
 
 - **Aktuell:** Als Topf habe ich mir damals einfach einen Gusseisentopf von Ikea geholt. Der kostet unter 50 € und macht seinen Job wirklich gut. Ich habe ehrlich gesagt keinen Unterschied zu einem Topf von Le Creuset gemerkt, außer dass der deutlich cooler aussieht, haha.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.03.answer.6`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 6 · `src/content/faq/general.md:45` <a id="t-start-faq-entries-03-answer-6"></a>
+**`START.faq.entries.04.answer.6`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 6 · `src/content/faq/general.md:53` <a id="t-start-faq-entries-04-answer-6"></a>
 
 - **Aktuell:** Rühren und Kneten
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.03.answer.7`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 7 · `src/content/faq/general.md:47` <a id="t-start-faq-entries-03-answer-7"></a>
+**`START.faq.entries.04.answer.7`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 7 · `src/content/faq/general.md:55` <a id="t-start-faq-entries-04-answer-7"></a>
 
 - **Aktuell:** Den Danish Dough Whisk, also diesen Stab zum Umrühren, finde ich dagegen extrem unpraktisch und verwende ihn kaum. Ich rühre am Anfang lieber alles mit einem Löffel um und knete den Teig dann mit der Hand.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.03.answer.8`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 8 · `src/content/faq/general.md:49` <a id="t-start-faq-entries-03-answer-8"></a>
+**`START.faq.entries.04.answer.8`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 8 · `src/content/faq/general.md:57` <a id="t-start-faq-entries-04-answer-8"></a>
 
 - **Aktuell:** Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm.
 <!-- vorschlag -->
@@ -1501,14 +1531,14 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Textvorschlag, Grund (uneinheitlich): Hier „Küchenmaschine“, in der nächsten Frage und im Equipment „Knetmaschine“.
 - **Deine Fassung:**
 
-**`START.faq.entries.03.answer.9`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 9 · `src/content/faq/general.md:35` <a id="t-start-faq-entries-03-answer-9"></a>
+**`START.faq.entries.04.answer.9`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 9 · `src/content/faq/general.md:43` <a id="t-start-faq-entries-04-answer-9"></a>
 
 - **Aktuell:** Gärkorb
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.03.answer.10`** · Entwurf: Im Text als „Entwurf:“ markiert; auf der Seite mit der Marke „entwurf“. · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 10 · `src/content/faq/general.md:53` <a id="t-start-faq-entries-03-answer-10"></a>
+**`START.faq.entries.04.answer.10`** · Entwurf: Im Text als „Entwurf:“ markiert; auf der Seite mit der Marke „entwurf“. · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 10 · `src/content/faq/general.md:61` <a id="t-start-faq-entries-04-answer-10"></a>
 
 - **Aktuell:** Einen Gärkorb würde ich mir von Anfang an besorgen, weil er für die Gare wirklich wichtig ist. Im Notfall geht am Anfang aber auch eine Schüssel. Was du dabei beachten solltest, steht weiter unten bei der Frage zum zu kleinen Gärkorb.
 <!-- vorschlag -->
@@ -1517,28 +1547,28 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen.
 - **Deine Fassung:**
 
-**`START.faq.entries.03.answer.11`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 11 · `src/content/faq/general.md:55` <a id="t-start-faq-entries-03-answer-11"></a>
+**`START.faq.entries.04.answer.11`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 11 · `src/content/faq/general.md:63` <a id="t-start-faq-entries-04-answer-11"></a>
 
 - **Aktuell:** Für den Anfang
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.03.answer.12`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 12 · `src/content/faq/general.md:57` <a id="t-start-faq-entries-03-answer-12"></a>
+**`START.faq.entries.04.answer.12`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 12 · `src/content/faq/general.md:65` <a id="t-start-faq-entries-04-answer-12"></a>
 
 - **Aktuell:** Zusammengefasst tun es für den Anfang ein Gärkorb und ein Glas für den Starter. Einen Gusseisentopf kannst du dir besorgen, wenn du merkst, dass dir das Backen Spaß macht. Vorher reicht auch eine Schale Wasser im Ofen, so wie beim Ciabatta.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Frage · `src/content/faq/general.md:68` <a id="t-start-faq-entries-04-question"></a>
+**`START.faq.entries.05.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Frage · `src/content/faq/general.md:76` <a id="t-start-faq-entries-05-question"></a>
 
 - **Aktuell:** Welches Equipment benutze ich?
 <!-- vorschlag -->
 - **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen.
 - **Deine Fassung:**
 
-**`START.faq.entries.04.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · `src/content/faq/general.md:69` <a id="t-start-faq-entries-04-answer"></a>
+**`START.faq.entries.05.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · `src/content/faq/general.md:77` <a id="t-start-faq-entries-05-answer"></a>
 
 - **Aktuell:** Das sind die Sachen, mit denen ich backe. Die Knetmaschine hilft und macht es entspannter, vor allem beim Toast, den man länger kneten muss.
 <!-- vorschlag -->
@@ -1546,147 +1576,147 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Textvorschlag, Grund (Doppelung): Der zweite Satz sagt dasselbe wie der Absatz „Rühren und Kneten“ in der Frage davor.
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.01.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Name · `src/content/faq/general.md:71` <a id="t-start-faq-entries-04-equipment-01-name"></a>
+**`START.faq.entries.05.equipment.01.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Name · `src/content/faq/general.md:79` <a id="t-start-faq-entries-05-equipment-01-name"></a>
 
 - **Aktuell:** Gärkorb rund
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.01.width`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Maß (Breite) · `src/content/faq/general.md:71` <a id="t-start-faq-entries-04-equipment-01-width"></a>
+**`START.faq.entries.05.equipment.01.width`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Maß (Breite) · `src/content/faq/general.md:79` <a id="t-start-faq-entries-05-equipment-01-width"></a>
 
 - **Aktuell:** ø 22 cm
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.01.height`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Maß (Höhe) · `src/content/faq/general.md:71` <a id="t-start-faq-entries-04-equipment-01-height"></a>
+**`START.faq.entries.05.equipment.01.height`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Maß (Höhe) · `src/content/faq/general.md:79` <a id="t-start-faq-entries-05-equipment-01-height"></a>
 
 - **Aktuell:** 9,5 cm
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.02.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Name · `src/content/faq/general.md:72` <a id="t-start-faq-entries-04-equipment-02-name"></a>
+**`START.faq.entries.05.equipment.02.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Name · `src/content/faq/general.md:80` <a id="t-start-faq-entries-05-equipment-02-name"></a>
 
 - **Aktuell:** Gärkorb oval
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.02.width`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Maß (Breite) · `src/content/faq/general.md:72` <a id="t-start-faq-entries-04-equipment-02-width"></a>
+**`START.faq.entries.05.equipment.02.width`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Maß (Breite) · `src/content/faq/general.md:80` <a id="t-start-faq-entries-05-equipment-02-width"></a>
 
 - **Aktuell:** 25 cm
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.02.height`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Maß (Höhe) · `src/content/faq/general.md:72` <a id="t-start-faq-entries-04-equipment-02-height"></a>
+**`START.faq.entries.05.equipment.02.height`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Maß (Höhe) · `src/content/faq/general.md:80` <a id="t-start-faq-entries-05-equipment-02-height"></a>
 
 - **Aktuell:** 15 cm
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.02.detail`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Zusatzzeile · `src/content/faq/general.md:72` <a id="t-start-faq-entries-04-equipment-02-detail"></a>
+**`START.faq.entries.05.equipment.02.detail`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Zusatzzeile · `src/content/faq/general.md:80` <a id="t-start-faq-entries-05-equipment-02-detail"></a>
 
 - **Aktuell:** 8 cm hoch
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.03.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Name · `src/content/faq/general.md:73` <a id="t-start-faq-entries-04-equipment-03-name"></a>
+**`START.faq.entries.05.equipment.03.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Name · `src/content/faq/general.md:81` <a id="t-start-faq-entries-05-equipment-03-name"></a>
 
 - **Aktuell:** Ikea VARDAGEN Topf
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.03.width`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Maß (Breite) · `src/content/faq/general.md:73` <a id="t-start-faq-entries-04-equipment-03-width"></a>
+**`START.faq.entries.05.equipment.03.width`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Maß (Breite) · `src/content/faq/general.md:81` <a id="t-start-faq-entries-05-equipment-03-width"></a>
 
 - **Aktuell:** ø 22 cm
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.03.height`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Maß (Höhe) · `src/content/faq/general.md:73` <a id="t-start-faq-entries-04-equipment-03-height"></a>
+**`START.faq.entries.05.equipment.03.height`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Maß (Höhe) · `src/content/faq/general.md:81` <a id="t-start-faq-entries-05-equipment-03-height"></a>
 
 - **Aktuell:** 11 cm
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.03.detail`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Zusatzzeile · `src/content/faq/general.md:73` <a id="t-start-faq-entries-04-equipment-03-detail"></a>
+**`START.faq.entries.05.equipment.03.detail`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Zusatzzeile · `src/content/faq/general.md:81` <a id="t-start-faq-entries-05-equipment-03-detail"></a>
 
 - **Aktuell:** gusseisen, 3 l
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.04.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 4 · Name · `src/content/faq/general.md:74` <a id="t-start-faq-entries-04-equipment-04-name"></a>
+**`START.faq.entries.05.equipment.04.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 4 · Name · `src/content/faq/general.md:82` <a id="t-start-faq-entries-05-equipment-04-name"></a>
 
 - **Aktuell:** Le Creuset ovaler Bräter
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.04.width`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 4 · Maß (Breite) · `src/content/faq/general.md:74` <a id="t-start-faq-entries-04-equipment-04-width"></a>
+**`START.faq.entries.05.equipment.04.width`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 4 · Maß (Breite) · `src/content/faq/general.md:82` <a id="t-start-faq-entries-05-equipment-04-width"></a>
 
 - **Aktuell:** 29 cm
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.04.detail`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 4 · Zusatzzeile · `src/content/faq/general.md:74` <a id="t-start-faq-entries-04-equipment-04-detail"></a>
+**`START.faq.entries.05.equipment.04.detail`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 4 · Zusatzzeile · `src/content/faq/general.md:82` <a id="t-start-faq-entries-05-equipment-04-detail"></a>
 
 - **Aktuell:** gusseisen, 4,7 l
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.05.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Name · `src/content/faq/general.md:75` <a id="t-start-faq-entries-04-equipment-05-name"></a>
+**`START.faq.entries.05.equipment.05.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Name · `src/content/faq/general.md:83` <a id="t-start-faq-entries-05-equipment-05-name"></a>
 
 - **Aktuell:** Städter Brotbackform mit Deckel
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.05.width`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Maß (Breite) · `src/content/faq/general.md:75` <a id="t-start-faq-entries-04-equipment-05-width"></a>
+**`START.faq.entries.05.equipment.05.width`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Maß (Breite) · `src/content/faq/general.md:83` <a id="t-start-faq-entries-05-equipment-05-width"></a>
 
 - **Aktuell:** 21,5 cm
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.05.height`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Maß (Höhe) · `src/content/faq/general.md:75` <a id="t-start-faq-entries-04-equipment-05-height"></a>
+**`START.faq.entries.05.equipment.05.height`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Maß (Höhe) · `src/content/faq/general.md:83` <a id="t-start-faq-entries-05-equipment-05-height"></a>
 
 - **Aktuell:** 11 cm
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.05.detail`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Zusatzzeile · `src/content/faq/general.md:75` <a id="t-start-faq-entries-04-equipment-05-detail"></a>
+**`START.faq.entries.05.equipment.05.detail`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Zusatzzeile · `src/content/faq/general.md:83` <a id="t-start-faq-entries-05-equipment-05-detail"></a>
 
 - **Aktuell:** edelstahl, 12 cm breit, 2,36 l
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.06.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 6 · Name · `src/content/faq/general.md:76` <a id="t-start-faq-entries-04-equipment-06-name"></a>
+**`START.faq.entries.05.equipment.06.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 6 · Name · `src/content/faq/general.md:84` <a id="t-start-faq-entries-05-equipment-06-name"></a>
 
 - **Aktuell:** Starterglas
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.07.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 7 · Name · `src/content/faq/general.md:77` <a id="t-start-faq-entries-04-equipment-07-name"></a>
+**`START.faq.entries.05.equipment.07.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 7 · Name · `src/content/faq/general.md:85` <a id="t-start-faq-entries-05-equipment-07-name"></a>
 
 - **Aktuell:** Klinge
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.04.equipment.08.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 8 · Name · `src/content/faq/general.md:78` <a id="t-start-faq-entries-04-equipment-08-name"></a>
+**`START.faq.entries.05.equipment.08.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 8 · Name · `src/content/faq/general.md:86` <a id="t-start-faq-entries-05-equipment-08-name"></a>
 
 - **Aktuell:** Knetmaschine
 <!-- vorschlag -->
@@ -1695,49 +1725,49 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### Was ich gelernt habe · Thema „Starter“
 
-**`START.faq.entries.05.tag`** · technisches Label · Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · `src/content/faq/general.md:81` <a id="t-start-faq-entries-05-tag"></a>
+**`START.faq.entries.06.tag`** · technisches Label · Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · `src/content/faq/general.md:89` <a id="t-start-faq-entries-06-tag"></a>
 
 - **Aktuell:** abkürzung
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.05.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Frage · `src/content/faq/general.md:83` <a id="t-start-faq-entries-05-question"></a>
+**`START.faq.entries.06.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Frage · `src/content/faq/general.md:91` <a id="t-start-faq-entries-06-question"></a>
 
 - **Aktuell:** Woher bekomme ich einen Starter?
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.05.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · `src/content/faq/general.md:85` <a id="t-start-faq-entries-05-answer"></a>
+**`START.faq.entries.06.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · `src/content/faq/general.md:93` <a id="t-start-faq-entries-06-answer"></a>
 
 - **Aktuell:** Ich habe meinen Starter bei der KEEK Bakkerij in Utrecht gekauft. Der Starter ist bereits über 10 Jahre alt. Das ist der einfachste und schnellste Weg, um an eine schon richtig aktive Sauerteigkultur zu kommen.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.05.answer.2`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 2 · `src/content/faq/general.md:87` <a id="t-start-faq-entries-05-answer-2"></a>
+**`START.faq.entries.06.answer.2`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 2 · `src/content/faq/general.md:95` <a id="t-start-faq-entries-06-answer-2"></a>
 
 - **Aktuell:** Ehrlich gesagt habe ich keine andere Möglichkeit getestet. Ich habe einfach einmal einen gekauft und pflege ihn seitdem. Ich würde dir also empfehlen, bei deiner Bäckerei vor Ort oder bei Freunden nachzufragen.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.06.tag`** · technisches Label · Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · `src/content/faq/general.md:89` <a id="t-start-faq-entries-06-tag"></a>
+**`START.faq.entries.07.tag`** · technisches Label · Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · `src/content/faq/general.md:97` <a id="t-start-faq-entries-07-tag"></a>
 
 - **Aktuell:** ging schief
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.06.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Frage · `src/content/faq/general.md:91` <a id="t-start-faq-entries-06-question"></a>
+**`START.faq.entries.07.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Frage · `src/content/faq/general.md:99` <a id="t-start-faq-entries-07-question"></a>
 
 - **Aktuell:** Da steht Flüssigkeit auf meinem Starter. Ist der kaputt?
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.06.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · `src/content/faq/general.md:92` <a id="t-start-faq-entries-06-answer"></a>
+**`START.faq.entries.07.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · `src/content/faq/general.md:100` <a id="t-start-faq-entries-07-answer"></a>
 
 - **Aktuell:** Das ist ganz normal. Der Starter wurde einfach länger nicht gefüttert. Ich schütte die Flüssigkeit weg und füttere ihn wie gewohnt. Es kann ein paar Fütterungen dauern, bis er wieder bei alter Stärke ist.
 <!-- vorschlag -->
@@ -1745,42 +1775,70 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 25 (missverständlich): Es fehlt, wann ein Starter weg muss. Vorschlag: „Nur bei Schimmel oder rosa und orangen Stellen kommt er weg.“
 - **Deine Fassung:**
 
-**`START.faq.entries.07.tag`** · technisches Label · Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · `src/content/faq/general.md:94` <a id="t-start-faq-entries-07-tag"></a>
+**`START.faq.entries.08.tag`** · technisches Label · Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · `src/content/faq/general.md:102` <a id="t-start-faq-entries-08-tag"></a>
 
 - **Aktuell:** abkürzung
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.07.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Frage · `src/content/faq/general.md:96` <a id="t-start-faq-entries-07-question"></a>
+**`START.faq.entries.08.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Frage · `src/content/faq/general.md:104` <a id="t-start-faq-entries-08-question"></a>
 
 - **Aktuell:** Mein Starter ist zu früh fertig.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.07.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · `src/content/faq/general.md:97` <a id="t-start-faq-entries-07-answer"></a>
+**`START.faq.entries.08.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · `src/content/faq/general.md:105` <a id="t-start-faq-entries-08-answer"></a>
 
 - **Aktuell:** Wenn du nicht die Möglichkeit hast, den Starter später zu füttern, kannst du ihn auch einfach in einem höheren Verhältnis wie 1:5:5 füttern. Dadurch hat er mehr Futter und braucht entsprechend länger, bis er an seinem Peak ankommt. Bei so einem Verhältnis würde ich je nach Temperatur grob von 10–16 h ausgehen. Im Sommer schneller, im Winter langsamer.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.08.tag`** · technisches Label · Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · `src/content/faq/general.md:99` <a id="t-start-faq-entries-08-tag"></a>
+**`START.faq.entries.09.tag`** · technisches Label · Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · `src/content/faq/general.md:111` <a id="t-start-faq-entries-09-tag"></a>
+
+- **Aktuell:** faustregel
+<!-- vorschlag -->
+- **Hinweise:** –
+- **Deine Fassung:**
+
+**`START.faq.entries.09.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Frage · `src/content/faq/general.md:113` <a id="t-start-faq-entries-09-question"></a>
+
+- **Aktuell:** Was ist Discard, und muss ich den wegwerfen?
+<!-- vorschlag -->
+- **Hinweise:** Notiz im Code (englisch): Valentin's own wording, restored from before FQ1 (Valentin, 2026-12-22). Discard comes off at feeding, so it stands between feeding and putting back. TODO(valentin): tag "faustregel" chosen by the build-in (every Starter question needs one kind; before FQ1 it had none).
+- **Deine Fassung:**
+
+**`START.faq.entries.09.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · `src/content/faq/general.md:115` <a id="t-start-faq-entries-09-answer"></a>
+
+- **Aktuell:** Discard ist der Teil, der jedes Mal beim Füttern des Starters übrig bleibt. Man muss ihn nicht wegschmeißen, man kann ihn auch sammeln und für andere Rezepte verwenden. Damit habe ich allerdings selbst noch keine Erfahrung gemacht.
+<!-- vorschlag -->
+- **Hinweise:** Notiz im Code (englisch): Valentin's own wording, restored from before FQ1 (Valentin, 2026-12-22). Discard comes off at feeding, so it stands between feeding and putting back. TODO(valentin): tag "faustregel" chosen by the build-in (every Starter question needs one kind; before FQ1 it had none).
+- **Deine Fassung:**
+
+**`START.faq.entries.09.answer.2`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 2 · `src/content/faq/general.md:117` <a id="t-start-faq-entries-09-answer-2"></a>
+
+- **Aktuell:** Schau einfach mal auf TikTok oder in Instagram-Reels. Das ist immer eine gute Inspirationsquelle für neue und ausgefallene Sauerteig-Rezepte.
+<!-- vorschlag -->
+- **Hinweise:** Notiz im Code (englisch): Valentin's own wording, restored from before FQ1 (Valentin, 2026-12-22). Discard comes off at feeding, so it stands between feeding and putting back. TODO(valentin): tag "faustregel" chosen by the build-in (every Starter question needs one kind; before FQ1 it had none).
+- **Deine Fassung:**
+
+**`START.faq.entries.10.tag`** · technisches Label · Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · `src/content/faq/general.md:119` <a id="t-start-faq-entries-10-tag"></a>
 
 - **Aktuell:** abkürzung
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.08.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Frage · `src/content/faq/general.md:101` <a id="t-start-faq-entries-08-question"></a>
+**`START.faq.entries.10.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Frage · `src/content/faq/general.md:121` <a id="t-start-faq-entries-10-question"></a>
 
 - **Aktuell:** Welcher Teil des Starters kommt zurück in den Kühlschrank?
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.08.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · `src/content/faq/general.md:102` <a id="t-start-faq-entries-08-answer"></a>
+**`START.faq.entries.10.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · `src/content/faq/general.md:122` <a id="t-start-faq-entries-10-answer"></a>
 
 - **Aktuell:** Ich möchte immer einen möglichst aktiven und gesunden Starter behalten. Deshalb nehme ich direkt beim Teigmischen eine kleine Menge vom aktiven Starter und füttere sie nochmal im Verhältnis 1:1:1. Dann lasse ich sie noch 1 h bei Zimmertemperatur stehen, bevor sie in den Kühlschrank kommt. Dort lasse ich den Starter bis zu einer Woche, aber meistens brauche ich ihn eh schon vorher wieder.
 <!-- vorschlag -->
@@ -1789,98 +1847,98 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### Was ich gelernt habe · Thema „Teig & Gare“
 
-**`START.faq.entries.09.tag`** · technisches Label · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · `src/content/faq/general.md:106` <a id="t-start-faq-entries-09-tag"></a>
+**`START.faq.entries.11.tag`** · technisches Label · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · `src/content/faq/general.md:126` <a id="t-start-faq-entries-11-tag"></a>
 
 - **Aktuell:** abkürzung
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.09.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · `src/content/faq/general.md:108` <a id="t-start-faq-entries-09-question"></a>
+**`START.faq.entries.11.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · `src/content/faq/general.md:128` <a id="t-start-faq-entries-11-question"></a>
 
 - **Aktuell:** Geht es beim Toast auch ohne Kochstück?
 <!-- vorschlag -->
 - **Hinweise:** Notiz im Code (englisch): Teig & Gare: mixing, bulk, basket; then what changes the bread. From BR-05 (draft question; the answer is Valentin's text).
 - **Deine Fassung:**
 
-**`START.faq.entries.09.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · `src/content/faq/general.md:109` <a id="t-start-faq-entries-09-answer"></a>
+**`START.faq.entries.11.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · `src/content/faq/general.md:129` <a id="t-start-faq-entries-11-answer"></a>
 
 - **Aktuell:** Das Kochstück kannst du auch weglassen. Dann gibst du die 25 g Mehl und die 125 g Haferdrink einfach direkt mit in den Teig.
 <!-- vorschlag -->
 - **Hinweise:** Notiz im Code (englisch): Teig & Gare: mixing, bulk, basket; then what changes the bread. From BR-05 (draft question; the answer is Valentin's text).
 - **Deine Fassung:**
 
-**`START.faq.entries.10.tag`** · technisches Label · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · `src/content/faq/general.md:111` <a id="t-start-faq-entries-10-tag"></a>
+**`START.faq.entries.12.tag`** · technisches Label · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · `src/content/faq/general.md:131` <a id="t-start-faq-entries-12-tag"></a>
 
 - **Aktuell:** faustregel
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.10.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · `src/content/faq/general.md:112` <a id="t-start-faq-entries-10-question"></a>
+**`START.faq.entries.12.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · `src/content/faq/general.md:132` <a id="t-start-faq-entries-12-question"></a>
 
 - **Aktuell:** Woran erkenne ich, dass die Stockgare fertig ist?
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.10.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · `src/content/faq/general.md:113` <a id="t-start-faq-entries-10-answer"></a>
+**`START.faq.entries.12.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · `src/content/faq/general.md:133` <a id="t-start-faq-entries-12-answer"></a>
 
 - **Aktuell:** Vor allem am Volumen. Bei hellem Teig sind es etwa 50 % mehr, bei Vollkorn oder Saaten eher 30 bis 40 %. Am einfachsten markierst du dir den Anfangsstand mit einem Klebeband am Gefäß. Außerdem ist der Teig dann schön gewölbt und hat am Rand und an der Oberfläche Blasen.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.11.tag`** · technisches Label · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · `src/content/faq/general.md:115` <a id="t-start-faq-entries-11-tag"></a>
+**`START.faq.entries.13.tag`** · technisches Label · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · `src/content/faq/general.md:135` <a id="t-start-faq-entries-13-tag"></a>
 
 - **Aktuell:** abkürzung
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.11.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · `src/content/faq/general.md:116` <a id="t-start-faq-entries-11-question"></a>
+**`START.faq.entries.13.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · `src/content/faq/general.md:136` <a id="t-start-faq-entries-13-question"></a>
 
 - **Aktuell:** Mein Gärkorb ist eigentlich zu klein.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.11.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · `src/content/faq/general.md:118` <a id="t-start-faq-entries-11-answer"></a>
+**`START.faq.entries.13.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · `src/content/faq/general.md:138` <a id="t-start-faq-entries-13-answer"></a>
 
 - **Aktuell:** Wenn der Gärkorb schon von Beginn an mehr als zu zwei Dritteln gefüllt ist, wäre ich vorsichtig. Der Teig geht im Kühlschrank nochmal ein bisschen auf, und übergelaufener Teig im Kühlschrank macht keinen Spaß.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.11.answer.2`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 2 · `src/content/faq/general.md:120` <a id="t-start-faq-entries-11-answer-2"></a>
+**`START.faq.entries.13.answer.2`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 2 · `src/content/faq/general.md:140` <a id="t-start-faq-entries-13-answer-2"></a>
 
 - **Aktuell:** Du kannst dir aber auch einen Gärkorb aus einem Nudelsieb und einem gut bemehlten Küchentuch bauen. Das funktioniert genauso.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.11.answer.3`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 3 · `src/content/faq/general.md:122` <a id="t-start-faq-entries-11-answer-3"></a>
+**`START.faq.entries.13.answer.3`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 3 · `src/content/faq/general.md:142` <a id="t-start-faq-entries-13-answer-3"></a>
 
 - **Aktuell:** Zur Not kannst du den Teig auch einfach über Nacht in eine Schüssel geben, so habe ich auch angefangen. Allerdings kommt dann keine Luft an den Teig, und er bleibt klebrig und lässt sich schlecht stürzen und einschneiden.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.12.tag`** · technisches Label · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · `src/content/faq/general.md:124` <a id="t-start-faq-entries-12-tag"></a>
+**`START.faq.entries.14.tag`** · technisches Label · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · `src/content/faq/general.md:144` <a id="t-start-faq-entries-14-tag"></a>
 
 - **Aktuell:** ging schief
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.12.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · `src/content/faq/general.md:125` <a id="t-start-faq-entries-12-question"></a>
+**`START.faq.entries.14.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · `src/content/faq/general.md:145` <a id="t-start-faq-entries-14-question"></a>
 
 - **Aktuell:** Der Teig klebt am Gärkorb fest.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.12.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · `src/content/faq/general.md:127` <a id="t-start-faq-entries-12-answer"></a>
+**`START.faq.entries.14.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · `src/content/faq/general.md:147` <a id="t-start-faq-entries-14-answer"></a>
 
 - **Aktuell:** Ich würde auf jeden Fall empfehlen, das Gärkörbchen richtig großzügig zu bemehlen, genauso wie den Topf. Hau lieber etwas zu viel Mehl drauf, es darf gerne überall eine richtige Schicht sein.
 <!-- vorschlag -->
@@ -1888,56 +1946,56 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 31 (Geschmackssache): Reismehl, Roggenmehl oder Stärke kleben weniger als Weizenmehl; den Topf zu bemehlen ist unüblich. So lassen. · Textvorschlag, Grund (uneinheitlich): Sonst heißt er überall „Gärkorb“, hier einmal „Gärkörbchen“.
 - **Deine Fassung:**
 
-**`START.faq.entries.12.answer.2`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 2 · `src/content/faq/general.md:129` <a id="t-start-faq-entries-12-answer-2"></a>
+**`START.faq.entries.14.answer.2`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 2 · `src/content/faq/general.md:149` <a id="t-start-faq-entries-14-answer-2"></a>
 
 - **Aktuell:** Durch die Feuchtigkeit im Kühlschrank ist die Gefahr groß, dass der Teig am Gärkorb hängen bleibt. Und nichts ist ärgerlicher, als wenn ein perfektes Brot im letzten Schritt beim Stürzen in den Topf aufreißt.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.12.answer.3`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 3 · `src/content/faq/general.md:131` <a id="t-start-faq-entries-12-answer-3"></a>
+**`START.faq.entries.14.answer.3`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 3 · `src/content/faq/general.md:151` <a id="t-start-faq-entries-14-answer-3"></a>
 
 - **Aktuell:** Hab keine Angst vor zu viel Mehl. Nach dem Backen kannst du es ganz einfach wieder abklopfen.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.13.tag`** · technisches Label · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · `src/content/faq/general.md:133` <a id="t-start-faq-entries-13-tag"></a>
+**`START.faq.entries.15.tag`** · technisches Label · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · `src/content/faq/general.md:153` <a id="t-start-faq-entries-15-tag"></a>
 
 - **Aktuell:** faustregel
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.13.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · `src/content/faq/general.md:134` <a id="t-start-faq-entries-13-question"></a>
+**`START.faq.entries.15.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · `src/content/faq/general.md:154` <a id="t-start-faq-entries-15-question"></a>
 
 - **Aktuell:** Mild oder sauer, woran liegt das?
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.13.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · `src/content/faq/general.md:135` <a id="t-start-faq-entries-13-answer"></a>
+**`START.faq.entries.15.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · `src/content/faq/general.md:155` <a id="t-start-faq-entries-15-answer"></a>
 
 - **Aktuell:** Es kommt immer darauf an. Als grobe Regel kann man sich aber merken, dass ein Teig, der warm und kurz geht, eher mild wird. Geht er lange und kalt, zum Beispiel über Nacht im Kühlschrank, wird das Brot saurer und aromatischer.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.14.tag`** · technisches Label · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · `src/content/faq/general.md:139` <a id="t-start-faq-entries-14-tag"></a>
+**`START.faq.entries.16.tag`** · technisches Label · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · `src/content/faq/general.md:159` <a id="t-start-faq-entries-16-tag"></a>
 
 - **Aktuell:** faustregel
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.14.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · `src/content/faq/general.md:141` <a id="t-start-faq-entries-14-question"></a>
+**`START.faq.entries.16.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Frage · `src/content/faq/general.md:161` <a id="t-start-faq-entries-16-question"></a>
 
 - **Aktuell:** Wie wird das Brot fluffiger?
 <!-- vorschlag -->
 - **Hinweise:** Notiz im Code (englisch): TODO(valentin): "weiter oben" points to the flour block above the FAQ; the flours themselves are on /mehl/ (MH-00) now.
 - **Deine Fassung:**
 
-**`START.faq.entries.14.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · `src/content/faq/general.md:142` <a id="t-start-faq-entries-14-answer"></a>
+**`START.faq.entries.16.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · `src/content/faq/general.md:162` <a id="t-start-faq-entries-16-answer"></a>
 
 - **Aktuell:** Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres Mehl gebracht. Welche Mehle ich benutze, findest du weiter oben.
 <!-- vorschlag -->
@@ -1947,119 +2005,119 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### Was ich gelernt habe · Thema „Backen & Aufbewahren“
 
-**`START.faq.entries.15.tag`** · technisches Label · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · `src/content/faq/general.md:146` <a id="t-start-faq-entries-15-tag"></a>
+**`START.faq.entries.17.tag`** · technisches Label · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · `src/content/faq/general.md:166` <a id="t-start-faq-entries-17-tag"></a>
 
 - **Aktuell:** ging schief
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.15.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · `src/content/faq/general.md:148` <a id="t-start-faq-entries-15-question"></a>
+**`START.faq.entries.17.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · `src/content/faq/general.md:168` <a id="t-start-faq-entries-17-question"></a>
 
 - **Aktuell:** Der Toast geht in der Form nicht bis zum Deckel auf.
 <!-- vorschlag -->
 - **Hinweise:** Notiz im Code (englisch): Backen & Aufbewahren: last proof in the tin, scoring, oven, cooling, keeping. From BR-05 (draft question; the answer is Valentin's text).
 - **Deine Fassung:**
 
-**`START.faq.entries.15.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · `src/content/faq/general.md:149` <a id="t-start-faq-entries-15-answer"></a>
+**`START.faq.entries.17.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · `src/content/faq/general.md:169` <a id="t-start-faq-entries-17-answer"></a>
 
 - **Aktuell:** Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied.
 <!-- vorschlag -->
 - **Hinweise:** Notiz im Code (englisch): Backen & Aufbewahren: last proof in the tin, scoring, oven, cooling, keeping. From BR-05 (draft question; the answer is Valentin's text).
 - **Deine Fassung:**
 
-**`START.faq.entries.16.tag`** · technisches Label · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · `src/content/faq/general.md:152` <a id="t-start-faq-entries-16-tag"></a>
+**`START.faq.entries.18.tag`** · technisches Label · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · `src/content/faq/general.md:172` <a id="t-start-faq-entries-18-tag"></a>
 
 - **Aktuell:** ging schief
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.16.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · `src/content/faq/general.md:154` <a id="t-start-faq-entries-16-question"></a>
+**`START.faq.entries.18.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · `src/content/faq/general.md:174` <a id="t-start-faq-entries-18-question"></a>
 
 - **Aktuell:** Der Schnitt saß zu weit an der Seite.
 <!-- vorschlag -->
 - **Hinweise:** Notiz im Code (englisch): Rewritten in the review round from Valentin's note on the first Vollkornbrot (draft).
 - **Deine Fassung:**
 
-**`START.faq.entries.16.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · `src/content/faq/general.md:155` <a id="t-start-faq-entries-16-answer"></a>
+**`START.faq.entries.18.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · `src/content/faq/general.md:175` <a id="t-start-faq-entries-18-answer"></a>
 
 - **Aktuell:** Das ist mir bei meinem ersten Vollkornbrot passiert. Der Laib ist dadurch etwas breit gelaufen. Seitdem schneide ich oben auf dem Laib ein und forme ihn straffer.
 <!-- vorschlag -->
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 9 (missverständlich): Nach den Leitsätzen heißt ein Brot erst ab 90 % Vollkorn „Vollkornbrot“, hier 55 %. So lassen oder z. B. „Vollkorn-Mischbrot“. · Notiz im Code (englisch): Rewritten in the review round from Valentin's note on the first Vollkornbrot (draft).
 - **Deine Fassung:**
 
-**`START.faq.entries.17.tag`** · technisches Label · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · `src/content/faq/general.md:157` <a id="t-start-faq-entries-17-tag"></a>
+**`START.faq.entries.19.tag`** · technisches Label · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · `src/content/faq/general.md:177` <a id="t-start-faq-entries-19-tag"></a>
 
 - **Aktuell:** faustregel
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.17.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · `src/content/faq/general.md:158` <a id="t-start-faq-entries-17-question"></a>
+**`START.faq.entries.19.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · `src/content/faq/general.md:178` <a id="t-start-faq-entries-19-question"></a>
 
 - **Aktuell:** Wie viel soll das Brot im Ofen noch aufgehen?
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.17.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · `src/content/faq/general.md:159` <a id="t-start-faq-entries-17-answer"></a>
+**`START.faq.entries.19.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · `src/content/faq/general.md:179` <a id="t-start-faq-entries-19-answer"></a>
 
 - **Aktuell:** Je nach Brotsorte etwa 20 bis 50 %. Ein helles Weizenbrot geht eher mehr auf, Brote mit Vollkorn oder Saaten eher weniger. Das meiste passiert direkt in den ersten 15 bis 20 Minuten. Sobald du den Deckel abnimmst, siehst du also direkt, ob es geklappt hat.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.18.tag`** · technisches Label · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · `src/content/faq/general.md:164` <a id="t-start-faq-entries-18-tag"></a>
+**`START.faq.entries.20.tag`** · technisches Label · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · `src/content/faq/general.md:184` <a id="t-start-faq-entries-20-tag"></a>
 
 - **Aktuell:** ging schief
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.18.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · `src/content/faq/general.md:165` <a id="t-start-faq-entries-18-question"></a>
+**`START.faq.entries.20.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · `src/content/faq/general.md:185` <a id="t-start-faq-entries-20-question"></a>
 
 - **Aktuell:** Mein Brot geht im Ofen kaum auf.
 <!-- vorschlag -->
 - **Hinweise:** Notiz im Code (englisch): TODO(valentin): FQ1 merged "Welcher Fehler ist mir am häufigsten passiert?" in here: its last sentence ("Deshalb forme ich ihn erst vor …") closes the second paragraph, its first two sentences said the same as that paragraph. Words unchanged.
 - **Deine Fassung:**
 
-**`START.faq.entries.18.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · `src/content/faq/general.md:167` <a id="t-start-faq-entries-18-answer"></a>
+**`START.faq.entries.20.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · `src/content/faq/general.md:187` <a id="t-start-faq-entries-20-answer"></a>
 
 - **Aktuell:** Wenn man danach googelt oder TikTok oder eine KI fragt, heißt es immer gleich Übergare oder ein zu inaktiver Starter. Das kann natürlich sein, war bei mir aber in den seltensten Fällen das Problem.
 <!-- vorschlag -->
 - **Hinweise:** Notiz im Code (englisch): TODO(valentin): FQ1 merged "Welcher Fehler ist mir am häufigsten passiert?" in here: its last sentence ("Deshalb forme ich ihn erst vor …") closes the second paragraph, its first two sentences said the same as that paragraph. Words unchanged.
 - **Deine Fassung:**
 
-**`START.faq.entries.18.answer.2`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 2 · `src/content/faq/general.md:169` <a id="t-start-faq-entries-18-answer-2"></a>
+**`START.faq.entries.20.answer.2`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 2 · `src/content/faq/general.md:189` <a id="t-start-faq-entries-20-answer-2"></a>
 
 - **Aktuell:** Bei mir lag es meistens daran, dass mein Teig nicht genug Spannung hatte und im Topf eher in die Breite ging, als schön nach oben aufzugehen. Deshalb forme ich ihn erst vor, lasse ihn kurz ruhen und forme ihn dann richtig straff.
 <!-- vorschlag -->
 - **Hinweise:** Notiz im Code (englisch): TODO(valentin): FQ1 merged "Welcher Fehler ist mir am häufigsten passiert?" in here: its last sentence ("Deshalb forme ich ihn erst vor …") closes the second paragraph, its first two sentences said the same as that paragraph. Words unchanged.
 - **Deine Fassung:**
 
-**`START.faq.entries.18.answer.3`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 3 · `src/content/faq/general.md:171` <a id="t-start-faq-entries-18-answer-3"></a>
+**`START.faq.entries.20.answer.3`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 3 · `src/content/faq/general.md:191` <a id="t-start-faq-entries-20-answer-3"></a>
 
 - **Aktuell:** Außerdem sollte man gerade bei Broten mit viel Vollkorn oder Saaten nicht zu viel erwarten. Die gehen in der Regel nicht so weit auf wie ein reines Weizenbrot.
 <!-- vorschlag -->
 - **Hinweise:** Notiz im Code (englisch): TODO(valentin): FQ1 merged "Welcher Fehler ist mir am häufigsten passiert?" in here: its last sentence ("Deshalb forme ich ihn erst vor …") closes the second paragraph, its first two sentences said the same as that paragraph. Words unchanged.
 - **Deine Fassung:**
 
-**`START.faq.entries.19.tag`** · technisches Label · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · `src/content/faq/general.md:175` <a id="t-start-faq-entries-19-tag"></a>
+**`START.faq.entries.21.tag`** · technisches Label · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · `src/content/faq/general.md:195` <a id="t-start-faq-entries-21-tag"></a>
 
 - **Aktuell:** faustregel
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.19.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · `src/content/faq/general.md:176` <a id="t-start-faq-entries-19-question"></a>
+**`START.faq.entries.21.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · `src/content/faq/general.md:196` <a id="t-start-faq-entries-21-question"></a>
 
 - **Aktuell:** Woran erkenne ich, dass das Brot fertig ist?
 <!-- vorschlag -->
 - **Hinweise:** Notiz im Code (englisch): From the recipe margin note (round 5, block 18), written by Claude from Valentin's note: draft. TODO(valentin): baker review, finding 29: core temperature as a number?
 - **Deine Fassung:**
 
-**`START.faq.entries.19.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · `src/content/faq/general.md:177` <a id="t-start-faq-entries-19-answer"></a>
+**`START.faq.entries.21.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · `src/content/faq/general.md:197` <a id="t-start-faq-entries-21-answer"></a>
 
 - **Aktuell:** Ich drehe den Laib um und klopfe auf den Boden. Klingt er hohl, ist das Brot fertig. Die Farbe ist nur ein grober Hinweis, zu dunkel sollte es nicht werden. Sicher geht es mit einem Thermometer, vor allem bei großen Laiben.
 <!-- vorschlag -->
@@ -2067,21 +2125,21 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 29 (missverständlich): Das Thermometer hat keine Zahl. Vorschlag: „… mit einem Thermometer: im Kern etwa 96–98 °C.“ · Notiz im Code (englisch): From the recipe margin note (round 5, block 18), written by Claude from Valentin's note: draft. TODO(valentin): baker review, finding 29: core temperature as a number?
 - **Deine Fassung:**
 
-**`START.faq.entries.20.tag`** · technisches Label · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · `src/content/faq/general.md:179` <a id="t-start-faq-entries-20-tag"></a>
+**`START.faq.entries.22.tag`** · technisches Label · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · `src/content/faq/general.md:199` <a id="t-start-faq-entries-22-tag"></a>
 
 - **Aktuell:** ging schief
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.20.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · `src/content/faq/general.md:180` <a id="t-start-faq-entries-20-question"></a>
+**`START.faq.entries.22.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · `src/content/faq/general.md:200` <a id="t-start-faq-entries-22-question"></a>
 
 - **Aktuell:** Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.20.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · `src/content/faq/general.md:181` <a id="t-start-faq-entries-20-answer"></a>
+**`START.faq.entries.22.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · `src/content/faq/general.md:201` <a id="t-start-faq-entries-22-answer"></a>
 
 - **Aktuell:** Das passiert mir, wenn ich es nicht mehr abwarten kann und das Brot zu früh anschneide. Das Auskühlen ist wirklich wichtig, dabei entweicht noch einiges an Feuchtigkeit aus dem Brot. Falls das nichts bringt, kannst du auch versuchen, den Deckel im Ofen ein paar Minuten früher abzunehmen. Denn solange der Deckel drauf ist, entweicht kaum Feuchtigkeit.
 <!-- vorschlag -->
@@ -2089,21 +2147,21 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 30 (Geschmackssache): Klebrige Krume kommt öfter von zu kurzer Gare oder nicht durchgebackenem Brot. Höchstens: „oder das Brot war noch nicht ganz durch“.
 - **Deine Fassung:**
 
-**`START.faq.entries.21.tag`** · technisches Label · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · `src/content/faq/general.md:183` <a id="t-start-faq-entries-21-tag"></a>
+**`START.faq.entries.23.tag`** · technisches Label · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · `src/content/faq/general.md:203` <a id="t-start-faq-entries-23-tag"></a>
 
 - **Aktuell:** abkürzung
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.21.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · `src/content/faq/general.md:184` <a id="t-start-faq-entries-21-question"></a>
+**`START.faq.entries.23.question`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · `src/content/faq/general.md:204` <a id="t-start-faq-entries-23-question"></a>
 
 - **Aktuell:** Wie halte ich mein Brot länger frisch?
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.faq.entries.21.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · `src/content/faq/general.md:185` <a id="t-start-faq-entries-21-answer"></a>
+**`START.faq.entries.23.answer`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · `src/content/faq/general.md:205` <a id="t-start-faq-entries-23-answer"></a>
 
 - **Aktuell:** Wenn ich mein Brot nicht innerhalb der nächsten 2 bis 3 Tage aufbrauche, schneide ich es in Scheiben und friere sie ein. Dann einfach wieder auftauen, kurz in der Pfanne, im Toaster oder im Airfryer warm machen, und man hat wieder ein (fast) perfektes, frisches Brot. Ich muss allerdings sagen, dass es natürlich nicht 100 % das Gleiche ist wie ein frisch gebackenes Brot. Aber der Unterschied ist wirklich klein, und für den Alltag ist das einfach viel praktischer.
 <!-- vorschlag -->
@@ -2185,42 +2243,42 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.extra.fragen-filtern`** · technisches Label · vorgelesen · bei „Was ich gelernt habe“ · `src/components/HomeLessons.astro:59` <a id="t-start-extra-fragen-filtern"></a>
+**`START.extra.fragen-filtern`** · technisches Label · vorgelesen · bei „Was ich gelernt habe“ · `src/components/HomeLessons.astro:62` <a id="t-start-extra-fragen-filtern"></a>
 
 - **Aktuell:** Fragen filtern
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.extra.gaerkorb-rund-22-cm-9-5`** · Entwurf: Im Code als Entwurf oder offen markiert. · vorgelesen · bei „Erste Schritte“ · `src/content/faq/general.md:71` <a id="t-start-extra-gaerkorb-rund-22-cm-9-5"></a>
+**`START.extra.gaerkorb-rund-22-cm-9-5`** · Entwurf: Im Code als Entwurf oder offen markiert. · vorgelesen · bei „Erste Schritte“ · `src/content/faq/general.md:79` <a id="t-start-extra-gaerkorb-rund-22-cm-9-5"></a>
 
 - **Aktuell:** Gärkorb rund, ø 22 cm, 9,5 cm
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.extra.gaerkorb-oval-25-cm-15-cm`** · Entwurf: Im Code als Entwurf oder offen markiert. · vorgelesen · bei „Erste Schritte“ · `src/content/faq/general.md:72` <a id="t-start-extra-gaerkorb-oval-25-cm-15-cm"></a>
+**`START.extra.gaerkorb-oval-25-cm-15-cm`** · Entwurf: Im Code als Entwurf oder offen markiert. · vorgelesen · bei „Erste Schritte“ · `src/content/faq/general.md:80` <a id="t-start-extra-gaerkorb-oval-25-cm-15-cm"></a>
 
 - **Aktuell:** Gärkorb oval, 25 cm, 15 cm
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.extra.ikea-vardagen-topf-22-cm-11`** · Entwurf: Im Code als Entwurf oder offen markiert. · vorgelesen · bei „Erste Schritte“ · `src/content/faq/general.md:73` <a id="t-start-extra-ikea-vardagen-topf-22-cm-11"></a>
+**`START.extra.ikea-vardagen-topf-22-cm-11`** · Entwurf: Im Code als Entwurf oder offen markiert. · vorgelesen · bei „Erste Schritte“ · `src/content/faq/general.md:81` <a id="t-start-extra-ikea-vardagen-topf-22-cm-11"></a>
 
 - **Aktuell:** Ikea VARDAGEN Topf, ø 22 cm, 11 cm
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.extra.le-creuset-ovaler-braeter-29-cm`** · Entwurf: Im Code als Entwurf oder offen markiert. · vorgelesen · bei „Erste Schritte“ · `src/content/faq/general.md:74` <a id="t-start-extra-le-creuset-ovaler-braeter-29-cm"></a>
+**`START.extra.le-creuset-ovaler-braeter-29-cm`** · Entwurf: Im Code als Entwurf oder offen markiert. · vorgelesen · bei „Erste Schritte“ · `src/content/faq/general.md:82` <a id="t-start-extra-le-creuset-ovaler-braeter-29-cm"></a>
 
 - **Aktuell:** Le Creuset ovaler Bräter, 29 cm
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`START.extra.staedter-brotbackform-mit-deckel-21-5`** · Entwurf: Im Code als Entwurf oder offen markiert. · vorgelesen · bei „Erste Schritte“ · `src/content/faq/general.md:75` <a id="t-start-extra-staedter-brotbackform-mit-deckel-21-5"></a>
+**`START.extra.staedter-brotbackform-mit-deckel-21-5`** · Entwurf: Im Code als Entwurf oder offen markiert. · vorgelesen · bei „Erste Schritte“ · `src/content/faq/general.md:83` <a id="t-start-extra-staedter-brotbackform-mit-deckel-21-5"></a>
 
 - **Aktuell:** Städter Brotbackform mit Deckel, 21,5 cm, 11 cm
 <!-- vorschlag -->
@@ -2243,7 +2301,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ## Starter (ST-00)
 
-57 Texte: 24 Valentins Text, 14 Entwurf, 19 technisches Label.
+56 Texte: 24 Valentins Text, 14 Entwurf, 18 technisches Label.
 
 ### Browser-Tab, Suchmaschinen und Link-Vorschau
 
@@ -2421,6 +2479,38 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
+### Typenschild
+
+**`ST-00.typeplate-astro.kind`** · technisches Label · Typenschild · Art (zwei Zeilen) · `src/components/starter/TypePlate.astro:24` <a id="t-st-00-typeplate-astro-kind"></a>
+
+- **Aktuell:** sauerteigkultur / weizen
+<!-- vorschlag -->
+- **Hinweise:** –
+- **Deine Fassung:**
+
+**`ST-00.typeplate-astro.field_labels`** · technisches Label · Typenschild · Feldnamen · `src/components/starter/TypePlate.astro:80` <a id="t-st-00-typeplate-astro-field-labels"></a>
+
+- **Aktuell:** angesetzt / mehl / fütterung / lagerung
+<!-- vorschlag -->
+- **Hinweise:** Durchsicht (docs/durchsicht.md, Gesamt-Durchsicht GD), Texte 2 (erledigt): Valentin, 22.12.: „angesetzt“ mit dem heutigen Datum passt so. Das Feld ist freigegeben. Früher (missverständlich): „angesetzt“ mit dem heutigen Datum liest sich, als sei der Starter heute angesetzt worden. Das Datum war dein Wunsch, das Wort ist noch ein Entwurf.
+- **Deine Fassung:**
+
+**`ST-00.typeplate-astro.draft_name`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Typenschild · vorgelesen · `src/components/starter/TypePlate.astro` <a id="t-st-00-typeplate-astro-draft-name"></a>
+
+- **Aktuell:** Typenschild ST-00
+<!-- vorschlag -->
+- **Hinweise:** –
+- **Deine Fassung:**
+
+### Kultur (Mikroskop-Bild)
+
+**`ST-00.culturefield-astro.draft_caption`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Kultur (Mikroskop-Bild) · Bildunterschrift · `src/components/starter/CultureField.astro:50` <a id="t-st-00-culturefield-astro-draft-caption"></a>
+
+- **Aktuell:** Weizensauerteig unter dem Mikroskop, als Schema: Hefezellen und Milchsäurebakterien, ungefähr im echten Größenverhältnis.
+<!-- vorschlag -->
+- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): draft, the caption under the drawing.
+- **Deine Fassung:**
+
 ### Hauptteil
 
 **`ST-00.hauptteil.ueberschrift`** · Valentins Text · Hauptteil · Überschrift · `src/pages/starter.astro:25` <a id="t-st-00-hauptteil-ueberschrift"></a>
@@ -2592,86 +2682,51 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`ST-00.extra.typenschild-st-00`** · technisches Label · vorgelesen · bei „Starter“ · Quelle nicht gefunden <a id="t-st-00-extra-typenschild-st-00"></a>
-
-- **Aktuell:** Typenschild ST-00
-<!-- vorschlag -->
-- **Hinweise:** –
-- **Deine Fassung:**
-
-**`ST-00.extra.sauerteigkultur`** · technisches Label · sichtbar · bei „Typenschild ST-00“ · `src/components/starter/TypePlate.astro:76` <a id="t-st-00-extra-sauerteigkultur"></a>
-
-- **Aktuell:** sauerteigkultur
-<!-- vorschlag -->
-- **Hinweise:** –
-- **Deine Fassung:**
-
-**`ST-00.extra.weizen`** · technisches Label · sichtbar · bei „Typenschild ST-00“ · `src/components/starter/TypePlate.astro:76` <a id="t-st-00-extra-weizen"></a>
-
-- **Aktuell:** weizen
-<!-- vorschlag -->
-- **Hinweise:** –
-- **Deine Fassung:**
-
-**`ST-00.extra.angesetzt`** · Entwurf: Im Code als Entwurf oder offen markiert. · sichtbar · bei „Typenschild ST-00“ · `src/components/starter/TypePlate.astro:79` <a id="t-st-00-extra-angesetzt"></a>
-
-- **Aktuell:** angesetzt
-<!-- vorschlag -->
-- **Hinweise:** Durchsicht (docs/durchsicht.md, Gesamt-Durchsicht GD), Texte 2 (missverständlich): „angesetzt“ mit dem heutigen Datum liest sich, als sei der Starter heute angesetzt worden. Das Datum war dein Wunsch, das Wort ist noch ein Entwurf. · Notiz im Code (englisch): TODO(valentin): drafts, the field names on the plate.
-- **Deine Fassung:**
-
-**`ST-00.extra.lager`** · Entwurf: Im Code als Entwurf oder offen markiert. · sichtbar · bei „Typenschild ST-00“ · `src/components/starter/TypePlate.astro:82` <a id="t-st-00-extra-lager"></a>
-
-- **Aktuell:** lager
-<!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): TODO(valentin): drafts, the field names on the plate.
-- **Deine Fassung:**
-
-**`ST-00.extra.der-starter-unter-dem-mikroskop-als`** · Entwurf: Im Code als Entwurf oder offen markiert. · vorgelesen · bei „Fütterung“ · `src/components/starter/CultureField.astro:44` <a id="t-st-00-extra-der-starter-unter-dem-mikroskop-als"></a>
+**`ST-00.extra.der-starter-unter-dem-mikroskop-als`** · Entwurf: Im Code als Entwurf oder offen markiert. · vorgelesen · bei „Fütterung“ · `src/components/starter/CultureField.astro:53` <a id="t-st-00-extra-der-starter-unter-dem-mikroskop-als"></a>
 
 - **Aktuell:** Der Starter unter dem Mikroskop, als Schema: wenige große, ovale Hefezellen zwischen vielen kleinen Stäbchen, den Milchsäurebakterien. Hefe lässt das Brot aufgehen, Milchsäurebakterien machen es sauer. Maßstab: 10 µm.
 <!-- vorschlag -->
 - **Hinweise:** Notiz im Code (englisch): TODO(valentin): draft, read by screen readers only.
 - **Deine Fassung:**
 
-**`ST-00.extra.milchsaeurebakterien`** · Entwurf: Steht auf der Seite mit der Marke „entwurf“. · Wort in der Zeichnung · bei „Fütterung, Foto, Schriftfeld und Kultur“ · `src/components/starter/CultureField.astro:40` <a id="t-st-00-extra-milchsaeurebakterien"></a>
+**`ST-00.extra.milchsaeurebakterien`** · Entwurf: Steht auf der Seite mit der Marke „entwurf“. · Wort in der Zeichnung · bei „Fütterung, Foto, Schriftfeld und Kultur“ · `src/components/starter/CultureField.astro:46` <a id="t-st-00-extra-milchsaeurebakterien"></a>
 
 - **Aktuell:** milchsäurebakterien
 <!-- vorschlag -->
 - **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): drafts, the words in the drawing.
 - **Deine Fassung:**
 
-**`ST-00.extra.machen-es-sauer`** · Entwurf: Steht auf der Seite mit der Marke „entwurf“. · Wort in der Zeichnung · bei „Fütterung, Foto, Schriftfeld und Kultur“ · `src/components/starter/CultureField.astro:40` <a id="t-st-00-extra-machen-es-sauer"></a>
+**`ST-00.extra.machen-es-sauer`** · Entwurf: Im Code als Entwurf oder offen markiert. · Wort in der Zeichnung · bei „Fütterung, Foto, Schriftfeld und Kultur“ · `src/components/starter/CultureField.astro:46` <a id="t-st-00-extra-machen-es-sauer"></a>
 
 - **Aktuell:** machen es sauer
 <!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): drafts, the words in the drawing.
+- **Hinweise:** Notiz im Code (englisch): TODO(valentin): drafts, the words in the drawing.
 - **Deine Fassung:**
 
-**`ST-00.extra.hefe`** · Entwurf: Steht auf der Seite mit der Marke „entwurf“. · Wort in der Zeichnung · bei „Fütterung, Foto, Schriftfeld und Kultur“ · `src/components/starter/CultureField.astro:39` <a id="t-st-00-extra-hefe"></a>
+**`ST-00.extra.hefe`** · Entwurf: Steht auf der Seite mit der Marke „entwurf“. · Wort in der Zeichnung · bei „Fütterung, Foto, Schriftfeld und Kultur“ · `src/components/starter/CultureField.astro:45` <a id="t-st-00-extra-hefe"></a>
 
 - **Aktuell:** hefe
 <!-- vorschlag -->
 - **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): drafts, the words in the drawing.
 - **Deine Fassung:**
 
-**`ST-00.extra.laesst-das-brot-aufgehen`** · Entwurf: Steht auf der Seite mit der Marke „entwurf“. · Wort in der Zeichnung · bei „Fütterung, Foto, Schriftfeld und Kultur“ · `src/components/starter/CultureField.astro:39` <a id="t-st-00-extra-laesst-das-brot-aufgehen"></a>
+**`ST-00.extra.laesst-das-brot-aufgehen`** · Entwurf: Im Code als Entwurf oder offen markiert. · Wort in der Zeichnung · bei „Fütterung, Foto, Schriftfeld und Kultur“ · `src/components/starter/CultureField.astro:45` <a id="t-st-00-extra-laesst-das-brot-aufgehen"></a>
 
 - **Aktuell:** lässt das brot aufgehen
 <!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): drafts, the words in the drawing.
+- **Hinweise:** Notiz im Code (englisch): TODO(valentin): drafts, the words in the drawing.
 - **Deine Fassung:**
 
-**`ST-00.extra.10-m`** · Entwurf: Steht auf der Seite mit der Marke „entwurf“. · Wort in der Zeichnung · bei „Fütterung, Foto, Schriftfeld und Kultur“ · `src/components/starter/CultureField.astro:45` <a id="t-st-00-extra-10-m"></a>
+**`ST-00.extra.10-m`** · Entwurf: Im Code als Entwurf oder offen markiert. · Wort in der Zeichnung · bei „Fütterung, Foto, Schriftfeld und Kultur“ · `src/components/starter/CultureField.astro:54` <a id="t-st-00-extra-10-m"></a>
 
 - **Aktuell:** 10 µm
 <!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): draft, read by screen readers only.
+- **Hinweise:** Notiz im Code (englisch): TODO(valentin): draft, read by screen readers only.
 - **Deine Fassung:**
 
 ## Mehl (MH-00)
 
-98 Texte: 51 Valentins Text, 31 Entwurf, 16 technisches Label.
+96 Texte: 51 Valentins Text, 25 Entwurf, 20 technisches Label.
 
 Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtlich):
 
@@ -2952,6 +3007,15 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 **`MH-00.mehle.notiz-neben-dem-muehlen-video`** · technisches Label · Mehle · Notiz neben dem Mühlen-Video · `src/components/FlourTable.astro:58` <a id="t-mh-00-mehle-notiz-neben-dem-muehlen-video"></a>
 
 - **Aktuell:** hier wird das mehl noch ganz traditionell gemahlen
+<!-- vorschlag -->
+- **Hinweise:** –
+- **Deine Fassung:**
+
+### Sieb-Zeichnung
+
+**`MH-00.sievediagram-astro.part_labels-sievediagram.ts`** · technisches Label · Sieb-Zeichnung · Wörter · `src/components/flour-page/SieveDiagram.astro:25` <a id="t-mh-00-sievediagram-astro-part-labels-sievediagram-ts"></a>
+
+- **Aktuell:** mehlkörper / schale / keimling / gemahlen / fein gesiebt / grob gesiebt / ungesiebt
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
@@ -3315,46 +3379,25 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 27 (Geschmackssache): Die Sieb-Grafik vereinfacht (auch 550 hat feine Schalenteile). Vorschlag nur für den vorgelesenen Text: „fast nur der Mehlkörper“. · Notiz im Code (englisch): TODO(valentin): draft, read by screen readers only.
 - **Deine Fassung:**
 
-**`MH-00.extra.schale`** · Entwurf: Steht auf der Seite mit der Marke „entwurf“. · Wort in der Zeichnung · bei „Mehl“ · `src/components/flour-page/SieveDiagram.astro:44` <a id="t-mh-00-extra-schale"></a>
+**`MH-00.extra.fein`** · technisches Label · Wort in der Zeichnung · bei „Mehl“ · `src/lib/sieveDiagram.ts:222` <a id="t-mh-00-extra-fein"></a>
 
-- **Aktuell:** schale
+- **Aktuell:** fein
 <!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): drafts, the words for the parts of the kernel.
+- **Hinweise:** –
 - **Deine Fassung:**
 
-**`MH-00.extra.mehlkoerper`** · Entwurf: Steht auf der Seite mit der Marke „entwurf“. · Wort in der Zeichnung · bei „Mehl“ · `src/components/flour-page/SieveDiagram.astro:44` <a id="t-mh-00-extra-mehlkoerper"></a>
+**`MH-00.extra.gesiebt`** · technisches Label · Wort in der Zeichnung · bei „Mehl“ · `src/lib/sieveDiagram.ts:222` <a id="t-mh-00-extra-gesiebt"></a>
 
-- **Aktuell:** mehlkörper
+- **Aktuell:** gesiebt
 <!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): drafts, the words for the parts of the kernel.
+- **Hinweise:** –
 - **Deine Fassung:**
 
-**`MH-00.extra.keimling`** · Entwurf: Steht auf der Seite mit der Marke „entwurf“. · Wort in der Zeichnung · bei „Mehl“ · `src/components/flour-page/SieveDiagram.astro:44` <a id="t-mh-00-extra-keimling"></a>
+**`MH-00.extra.grob`** · technisches Label · Wort in der Zeichnung · bei „Mehl“ · `src/lib/sieveDiagram.ts:223` <a id="t-mh-00-extra-grob"></a>
 
-- **Aktuell:** keimling
+- **Aktuell:** grob
 <!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): drafts, the words for the parts of the kernel.
-- **Deine Fassung:**
-
-**`MH-00.extra.fein-gesiebt`** · Entwurf: Steht auf der Seite mit der Marke „entwurf“. · Wort in der Zeichnung · bei „Mehl“ · `src/components/flour-page/SieveDiagram.astro:48` <a id="t-mh-00-extra-fein-gesiebt"></a>
-
-- **Aktuell:** fein gesiebt
-<!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): draft, read by screen readers only.
-- **Deine Fassung:**
-
-**`MH-00.extra.grob-gesiebt`** · Entwurf: Steht auf der Seite mit der Marke „entwurf“. · Wort in der Zeichnung · bei „Mehl“ · `src/components/flour-page/SieveDiagram.astro:50` <a id="t-mh-00-extra-grob-gesiebt"></a>
-
-- **Aktuell:** grob gesiebt
-<!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): draft, read by screen readers only.
-- **Deine Fassung:**
-
-**`MH-00.extra.ungesiebt`** · Entwurf: Steht auf der Seite mit der Marke „entwurf“. · Wort in der Zeichnung · bei „Mehl“ · `src/lib/sieveDiagram.ts:224` <a id="t-mh-00-extra-ungesiebt"></a>
-
-- **Aktuell:** ungesiebt
-<!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen.
+- **Hinweise:** –
 - **Deine Fassung:**
 
 **`MH-00.extra.die-muehle-von-molen-de-windotter`** · technisches Label · vorgelesen · bei „Molen de Windotter“ · Quelle nicht gefunden <a id="t-mh-00-extra-die-muehle-von-molen-de-windotter"></a>
@@ -3503,7 +3546,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`BR-01.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:144` <a id="t-br-01-hero-masslinie-vorgelesen"></a>
+**`BR-01.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:153` <a id="t-br-01-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Laib etwa 25 cm lang, 20 cm breit und etwa 10 cm hoch
 <!-- vorschlag -->
@@ -3808,7 +3851,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Aktuell:** Starter aus dem Kühlschrank nehmen und füttern.
 <!-- vorschlag -->
 - **Vorschlag 1:** Starter aus dem Kühlschrank nehmen und im Verhältnis ‹dein Verhältnis am Vorabend› füttern.
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (erledigt): Valentin, 22.12.: Aus dem Kühlschrank direkt füttern, am Backtag morgens ein paar Stunden vorher nochmal. Die Antwort in den Fragen ist daran angeglichen, als Entwurf. Früher (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
 - **Deine Fassung:**
 
 **`BR-01.plans.nacht.steps.01.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 010 · Dauer · `src/content/recipes/br-01-weizenbrot.md:66` <a id="t-br-01-plans-nacht-steps-01-duration"></a>
@@ -4440,7 +4483,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### PDF-Bereich
 
-**`BR-01.pdf-bereich.vorschaubild-vorgelesen`** · technisches Label · PDF-Bereich · Vorschaubild, vorgelesen · `src/pages/rezepte/[slug].astro:353` <a id="t-br-01-pdf-bereich-vorschaubild-vorgelesen"></a>
+**`BR-01.pdf-bereich.vorschaubild-vorgelesen`** · technisches Label · PDF-Bereich · Vorschaubild, vorgelesen · `src/pages/rezepte/[slug].astro:362` <a id="t-br-01-pdf-bereich-vorschaubild-vorgelesen"></a>
 
 - **Aktuell:** Vorschau: erste Seite des Rezept-PDFs Weizenbrot
 <!-- vorschlag -->
@@ -4570,7 +4613,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`BR-02.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:144` <a id="t-br-02-hero-masslinie-vorgelesen"></a>
+**`BR-02.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:153` <a id="t-br-02-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Laib etwa 25 cm lang, 20 cm breit und etwa 10 cm hoch
 <!-- vorschlag -->
@@ -4964,7 +5007,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Aktuell:** Starter aus dem Kühlschrank nehmen und füttern.
 <!-- vorschlag -->
 - **Vorschlag 1:** Starter aus dem Kühlschrank nehmen und im Verhältnis ‹dein Verhältnis am Vorabend› füttern.
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (erledigt): Valentin, 22.12.: Aus dem Kühlschrank direkt füttern, am Backtag morgens ein paar Stunden vorher nochmal. Die Antwort in den Fragen ist daran angeglichen, als Entwurf. Früher (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
 - **Deine Fassung:**
 
 **`BR-02.plans.nacht.steps.01.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 010 · Dauer · `src/content/recipes/br-02-vollkornbrot.md:90` <a id="t-br-02-plans-nacht-steps-01-duration"></a>
@@ -5611,7 +5654,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### PDF-Bereich
 
-**`BR-02.pdf-bereich.vorschaubild-vorgelesen`** · technisches Label · PDF-Bereich · Vorschaubild, vorgelesen · `src/pages/rezepte/[slug].astro:353` <a id="t-br-02-pdf-bereich-vorschaubild-vorgelesen"></a>
+**`BR-02.pdf-bereich.vorschaubild-vorgelesen`** · technisches Label · PDF-Bereich · Vorschaubild, vorgelesen · `src/pages/rezepte/[slug].astro:362` <a id="t-br-02-pdf-bereich-vorschaubild-vorgelesen"></a>
 
 - **Aktuell:** Vorschau: erste Seite des Rezept-PDFs Vollkornbrot
 <!-- vorschlag -->
@@ -5752,7 +5795,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`BR-03.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:144` <a id="t-br-03-hero-masslinie-vorgelesen"></a>
+**`BR-03.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:153` <a id="t-br-03-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Laib etwa 25 cm lang, 20 cm breit und etwa 10 cm hoch
 <!-- vorschlag -->
@@ -5999,7 +6042,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Aktuell:** Starter aus dem Kühlschrank nehmen und füttern.
 <!-- vorschlag -->
 - **Vorschlag 1:** Starter aus dem Kühlschrank nehmen und im Verhältnis ‹dein Verhältnis am Vorabend› füttern.
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (erledigt): Valentin, 22.12.: Aus dem Kühlschrank direkt füttern, am Backtag morgens ein paar Stunden vorher nochmal. Die Antwort in den Fragen ist daran angeglichen, als Entwurf. Früher (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
 - **Deine Fassung:**
 
 **`BR-03.plans.nacht.steps.01.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 010 · Dauer · `src/content/recipes/br-03-roggenmischbrot.md:50` <a id="t-br-03-plans-nacht-steps-01-duration"></a>
@@ -6650,7 +6693,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### PDF-Bereich
 
-**`BR-03.pdf-bereich.vorschaubild-vorgelesen`** · technisches Label · PDF-Bereich · Vorschaubild, vorgelesen · `src/pages/rezepte/[slug].astro:353` <a id="t-br-03-pdf-bereich-vorschaubild-vorgelesen"></a>
+**`BR-03.pdf-bereich.vorschaubild-vorgelesen`** · technisches Label · PDF-Bereich · Vorschaubild, vorgelesen · `src/pages/rezepte/[slug].astro:362` <a id="t-br-03-pdf-bereich-vorschaubild-vorgelesen"></a>
 
 - **Aktuell:** Vorschau: erste Seite des Rezept-PDFs Roggenmischbrot
 <!-- vorschlag -->
@@ -6783,7 +6826,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`BR-04.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:144` <a id="t-br-04-hero-masslinie-vorgelesen"></a>
+**`BR-04.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:153` <a id="t-br-04-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Laib etwa 25 cm lang, 20 cm breit und etwa 10 cm hoch
 <!-- vorschlag -->
@@ -6978,7 +7021,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Aktuell:** Starter aus dem Kühlschrank nehmen und füttern.
 <!-- vorschlag -->
 - **Vorschlag 1:** Starter aus dem Kühlschrank nehmen und im Verhältnis ‹dein Verhältnis am Vorabend› füttern.
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (erledigt): Valentin, 22.12.: Aus dem Kühlschrank direkt füttern, am Backtag morgens ein paar Stunden vorher nochmal. Die Antwort in den Fragen ist daran angeglichen, als Entwurf. Früher (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
 - **Deine Fassung:**
 
 **`BR-04.plans.nacht.steps.01.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 010 · Dauer · `src/content/recipes/br-04-saatenbrot.md:34` <a id="t-br-04-plans-nacht-steps-01-duration"></a>
@@ -7687,7 +7730,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### PDF-Bereich
 
-**`BR-04.pdf-bereich.vorschaubild-vorgelesen`** · technisches Label · PDF-Bereich · Vorschaubild, vorgelesen · `src/pages/rezepte/[slug].astro:353` <a id="t-br-04-pdf-bereich-vorschaubild-vorgelesen"></a>
+**`BR-04.pdf-bereich.vorschaubild-vorgelesen`** · technisches Label · PDF-Bereich · Vorschaubild, vorgelesen · `src/pages/rezepte/[slug].astro:362` <a id="t-br-04-pdf-bereich-vorschaubild-vorgelesen"></a>
 
 - **Aktuell:** Vorschau: erste Seite des Rezept-PDFs Saatenbrot
 <!-- vorschlag -->
@@ -7728,7 +7771,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ## BR-05 Sauerteig-Toast
 
-160 Texte: 7 Valentins Text, 127 Entwurf, 26 technisches Label.
+158 Texte: 7 Valentins Text, 125 Entwurf, 26 technisches Label.
 
 Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtlich):
 
@@ -7824,7 +7867,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`BR-05.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:130` <a id="t-br-05-hero-masslinie-vorgelesen"></a>
+**`BR-05.hero.masslinie-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:139` <a id="t-br-05-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Form 21,5 cm lang, 12 cm breit und 11 cm hoch
 <!-- vorschlag -->
@@ -8262,14 +8305,6 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`BR-05.plans.tag.steps.03.note`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 030 · Randnotiz · `src/content/recipes/br-05-sauerteig-toast.md:82` <a id="t-br-05-plans-tag-steps-03-note"></a>
-
-- **Aktuell:** autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein.
-<!-- vorschlag -->
-- **Vorschlag 1:** (Notiz hier streichen: in diesem Schritt ist der Starter schon drin)
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 5 (missverständlich): Die Autolyse-Notiz steht an Schritten, in denen der Starter schon drin ist. Vorschlag: bei BR-05 und BR-06 streichen. · Durchsicht (docs/durchsicht.md, Gesamt-Durchsicht GD), Texte 1 (passt nicht): Die Notiz steht unter einem Schritt, in dem der Starter schon mit eingemischt wird. Sie passt zu den Broten mit Autolyse, beim Toast nicht.
-- **Deine Fassung:**
-
 **`BR-05.plans.tag.steps.04.text`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 040 · Arbeitsgang · `src/content/recipes/br-05-sauerteig-toast.md:83` <a id="t-br-05-plans-tag-steps-04-text"></a>
 
 - **Aktuell:** Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten.
@@ -8392,7 +8427,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Aktuell:** Starter aus dem Kühlschrank nehmen und füttern.
 <!-- vorschlag -->
 - **Vorschlag 1:** Starter aus dem Kühlschrank nehmen und im Verhältnis ‹dein Verhältnis am Vorabend› füttern.
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (erledigt): Valentin, 22.12.: Aus dem Kühlschrank direkt füttern, am Backtag morgens ein paar Stunden vorher nochmal. Die Antwort in den Fragen ist daran angeglichen, als Entwurf. Früher (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
 - **Deine Fassung:**
 
 **`BR-05.plans.nacht.steps.01.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 010 · Dauer · `src/content/recipes/br-05-sauerteig-toast.md:112` <a id="t-br-05-plans-nacht-steps-01-duration"></a>
@@ -8452,14 +8487,6 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Aktuell:** 30 min
 <!-- vorschlag -->
 - **Hinweise:** –
-- **Deine Fassung:**
-
-**`BR-05.plans.nacht.steps.04.note`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 040 · Randnotiz · `src/content/recipes/br-05-sauerteig-toast.md:115` <a id="t-br-05-plans-nacht-steps-04-note"></a>
-
-- **Aktuell:** autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein.
-<!-- vorschlag -->
-- **Vorschlag 1:** (Notiz hier streichen: in diesem Schritt ist der Starter schon drin)
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 5 (missverständlich): Die Autolyse-Notiz steht an Schritten, in denen der Starter schon drin ist. Vorschlag: bei BR-05 und BR-06 streichen. · Durchsicht (docs/durchsicht.md, Gesamt-Durchsicht GD), Texte 1 (passt nicht): Die Notiz steht unter einem Schritt, in dem der Starter schon mit eingemischt wird. Sie passt zu den Broten mit Autolyse, beim Toast nicht.
 - **Deine Fassung:**
 
 **`BR-05.plans.nacht.steps.05.text`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 050 · Arbeitsgang · `src/content/recipes/br-05-sauerteig-toast.md:116` <a id="t-br-05-plans-nacht-steps-05-text"></a>
@@ -8816,7 +8843,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### PDF-Bereich
 
-**`BR-05.pdf-bereich.vorschaubild-vorgelesen`** · technisches Label · PDF-Bereich · Vorschaubild, vorgelesen · `src/pages/rezepte/[slug].astro:353` <a id="t-br-05-pdf-bereich-vorschaubild-vorgelesen"></a>
+**`BR-05.pdf-bereich.vorschaubild-vorgelesen`** · technisches Label · PDF-Bereich · Vorschaubild, vorgelesen · `src/pages/rezepte/[slug].astro:362` <a id="t-br-05-pdf-bereich-vorschaubild-vorgelesen"></a>
 
 - **Aktuell:** Vorschau: erste Seite des Rezept-PDFs Sauerteig-Toast
 <!-- vorschlag -->
@@ -8920,7 +8947,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ## BR-06 Focaccia
 
-108 Texte: 7 Valentins Text, 90 Entwurf, 11 technisches Label.
+106 Texte: 7 Valentins Text, 88 Entwurf, 11 technisches Label.
 
 Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtlich):
 
@@ -9001,7 +9028,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Textvorschlag, Grund (Platzhalter): Ein Übergang im Muster von „foto folgt“, bis du die Maße nachreichst. · Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle. · Notiz im Code (englisch): TODO(valentin): Form und Maße (Valentin, 2026-12-19: reiche ich nach); 30 × 20 from incoming/rezepte-sauerteig.md is not shown as a measure
 - **Deine Fassung:**
 
-**`BR-06.hero.masslinie-vorgelesen`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:123` <a id="t-br-06-hero-masslinie-vorgelesen"></a>
+**`BR-06.hero.masslinie-vorgelesen`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:132` <a id="t-br-06-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Focaccia, TODO(valentin): maße
 <!-- vorschlag -->
@@ -9200,14 +9227,6 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`BR-06.plans.tag.steps.02.note`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 020 · Randnotiz · `src/content/recipes/br-06-focaccia.md:28` <a id="t-br-06-plans-tag-steps-02-note"></a>
-
-- **Aktuell:** autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein.
-<!-- vorschlag -->
-- **Vorschlag 1:** (Notiz hier streichen: in diesem Schritt ist der Starter schon drin)
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 5 (missverständlich): Die Autolyse-Notiz steht an Schritten, in denen der Starter schon drin ist. Vorschlag: bei BR-05 und BR-06 streichen.
-- **Deine Fassung:**
-
 **`BR-06.plans.tag.steps.02.extranote`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 020 · zweite Randnotiz · `src/content/recipes/br-06-focaccia.md:28` <a id="t-br-06-plans-tag-steps-02-extranote"></a>
 
 - **Aktuell:** das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon.
@@ -9316,7 +9335,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Aktuell:** Starter aus dem Kühlschrank nehmen und füttern.
 <!-- vorschlag -->
 - **Vorschlag 1:** Starter aus dem Kühlschrank nehmen und im Verhältnis ‹dein Verhältnis am Vorabend› füttern.
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (erledigt): Valentin, 22.12.: Aus dem Kühlschrank direkt füttern, am Backtag morgens ein paar Stunden vorher nochmal. Die Antwort in den Fragen ist daran angeglichen, als Entwurf. Früher (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
 - **Deine Fassung:**
 
 **`BR-06.plans.nacht.steps.01.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 010 · Dauer · `src/content/recipes/br-06-focaccia.md:53` <a id="t-br-06-plans-nacht-steps-01-duration"></a>
@@ -9361,14 +9380,6 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Aktuell:** Mehl, Wasser und Starter mischen. Dann Salz und 15 ml Olivenöl einarbeiten.
 <!-- vorschlag -->
 - **Hinweise:** –
-- **Deine Fassung:**
-
-**`BR-06.plans.nacht.steps.03.note`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 030 · Randnotiz · `src/content/recipes/br-06-focaccia.md:55` <a id="t-br-06-plans-nacht-steps-03-note"></a>
-
-- **Aktuell:** autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein.
-<!-- vorschlag -->
-- **Vorschlag 1:** (Notiz hier streichen: in diesem Schritt ist der Starter schon drin)
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 5 (missverständlich): Die Autolyse-Notiz steht an Schritten, in denen der Starter schon drin ist. Vorschlag: bei BR-05 und BR-06 streichen.
 - **Deine Fassung:**
 
 **`BR-06.plans.nacht.steps.03.extranote`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 030 · zweite Randnotiz · `src/content/recipes/br-06-focaccia.md:55` <a id="t-br-06-plans-nacht-steps-03-extranote"></a>
@@ -9667,7 +9678,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### PDF-Bereich
 
-**`BR-06.pdf-bereich.vorschaubild-vorgelesen`** · technisches Label · PDF-Bereich · Vorschaubild, vorgelesen · `src/pages/rezepte/[slug].astro:353` <a id="t-br-06-pdf-bereich-vorschaubild-vorgelesen"></a>
+**`BR-06.pdf-bereich.vorschaubild-vorgelesen`** · technisches Label · PDF-Bereich · Vorschaubild, vorgelesen · `src/pages/rezepte/[slug].astro:362` <a id="t-br-06-pdf-bereich-vorschaubild-vorgelesen"></a>
 
 - **Aktuell:** Vorschau: erste Seite des Rezept-PDFs Focaccia
 <!-- vorschlag -->
@@ -9810,7 +9821,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Textvorschlag, Grund (Platzhalter): Ein Übergang im Muster von „foto folgt“, bis du die Maße nachreichst. · Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle. · Notiz im Code (englisch): TODO(valentin): echte Maße
 - **Deine Fassung:**
 
-**`BR-07.hero.masslinie-vorgelesen`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:123` <a id="t-br-07-hero-masslinie-vorgelesen"></a>
+**`BR-07.hero.masslinie-vorgelesen`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:132` <a id="t-br-07-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Ciabatta, TODO(valentin): maße
 <!-- vorschlag -->
@@ -10185,7 +10196,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Aktuell:** Starter aus dem Kühlschrank nehmen und füttern.
 <!-- vorschlag -->
 - **Vorschlag 1:** Starter aus dem Kühlschrank nehmen und im Verhältnis ‹dein Verhältnis am Vorabend› füttern.
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (erledigt): Valentin, 22.12.: Aus dem Kühlschrank direkt füttern, am Backtag morgens ein paar Stunden vorher nochmal. Die Antwort in den Fragen ist daran angeglichen, als Entwurf. Früher (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
 - **Deine Fassung:**
 
 **`BR-07.plans.nacht.steps.01.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 010 · Dauer · `src/content/recipes/br-07-ciabatta.md:66` <a id="t-br-07-plans-nacht-steps-01-duration"></a>
@@ -10648,7 +10659,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### PDF-Bereich
 
-**`BR-07.pdf-bereich.vorschaubild-vorgelesen`** · technisches Label · PDF-Bereich · Vorschaubild, vorgelesen · `src/pages/rezepte/[slug].astro:353` <a id="t-br-07-pdf-bereich-vorschaubild-vorgelesen"></a>
+**`BR-07.pdf-bereich.vorschaubild-vorgelesen`** · technisches Label · PDF-Bereich · Vorschaubild, vorgelesen · `src/pages/rezepte/[slug].astro:362` <a id="t-br-07-pdf-bereich-vorschaubild-vorgelesen"></a>
 
 - **Aktuell:** Vorschau: erste Seite des Rezept-PDFs Ciabatta
 <!-- vorschlag -->
@@ -10782,21 +10793,21 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.allgemein.wortmarke-links`** · technisches Label · Allgemein · Wortmarke links · `src/pages/pdf/[sheet].astro:98` <a id="t-pdf-allgemein-wortmarke-links"></a>
+**`PDF.allgemein.wortmarke-links`** · technisches Label · Allgemein · Wortmarke links · `src/pages/pdf/[sheet].astro:99` <a id="t-pdf-allgemein-wortmarke-links"></a>
 
 - **Aktuell:** pH4
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.allgemein.stueckliste.ueberschrift`** · technisches Label · Allgemein · Stückliste · Überschrift · `src/pages/pdf/[sheet].astro:125` <a id="t-pdf-allgemein-stueckliste-ueberschrift"></a>
+**`PDF.allgemein.stueckliste.ueberschrift`** · technisches Label · Allgemein · Stückliste · Überschrift · `src/pages/pdf/[sheet].astro:126` <a id="t-pdf-allgemein-stueckliste-ueberschrift"></a>
 
 - **Aktuell:** Stückliste
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.allgemein.notizseite.ueberschrift`** · Valentins Text · Allgemein · Notizseite · Überschrift · `src/pages/pdf/[sheet].astro:158` <a id="t-pdf-allgemein-notizseite-ueberschrift"></a>
+**`PDF.allgemein.notizseite.ueberschrift`** · Valentins Text · Allgemein · Notizseite · Überschrift · `src/pages/pdf/[sheet].astro:159` <a id="t-pdf-allgemein-notizseite-ueberschrift"></a>
 
 - **Aktuell:** So mach ich's:
 <!-- vorschlag -->
@@ -10818,7 +10829,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.allgemein.unterschrift`** · technisches Label · Allgemein · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-allgemein-unterschrift"></a>
+**`PDF.allgemein.unterschrift`** · technisches Label · Allgemein · Unterschrift · `src/pages/pdf/[sheet].astro:199` <a id="t-pdf-allgemein-unterschrift"></a>
 
 - **Aktuell:** – Valentin, ‹MM/JJ›
 <!-- vorschlag -->
@@ -10995,7 +11006,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.br-01-weizenbrot-ueber-nacht.unterschrift`** · technisches Label · BR-01 Weizenbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-br-01-weizenbrot-ueber-nacht-unterschrift"></a>
+**`PDF.br-01-weizenbrot-ueber-nacht.unterschrift`** · technisches Label · BR-01 Weizenbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:199` <a id="t-pdf-br-01-weizenbrot-ueber-nacht-unterschrift"></a>
 
 - **Aktuell:** – Valentin, 12/26
 <!-- vorschlag -->
@@ -11173,7 +11184,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.br-02-vollkornbrot-ueber-nacht.unterschrift`** · technisches Label · BR-02 Vollkornbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-br-02-vollkornbrot-ueber-nacht-unterschrift"></a>
+**`PDF.br-02-vollkornbrot-ueber-nacht.unterschrift`** · technisches Label · BR-02 Vollkornbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:199` <a id="t-pdf-br-02-vollkornbrot-ueber-nacht-unterschrift"></a>
 
 - **Aktuell:** – Valentin, 12/26
 <!-- vorschlag -->
@@ -11353,7 +11364,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.br-03-roggenmischbrot-ueber-nacht.unterschrift`** · technisches Label · BR-03 Roggenmischbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-br-03-roggenmischbrot-ueber-nacht-unterschrift"></a>
+**`PDF.br-03-roggenmischbrot-ueber-nacht.unterschrift`** · technisches Label · BR-03 Roggenmischbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:199` <a id="t-pdf-br-03-roggenmischbrot-ueber-nacht-unterschrift"></a>
 
 - **Aktuell:** – Valentin, 12/26
 <!-- vorschlag -->
@@ -11574,7 +11585,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`PDF.br-04-saatenbrot-ueber-nacht.unterschrift`** · technisches Label · BR-04 Saatenbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-br-04-saatenbrot-ueber-nacht-unterschrift"></a>
+**`PDF.br-04-saatenbrot-ueber-nacht.unterschrift`** · technisches Label · BR-04 Saatenbrot („Über Nacht“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:199` <a id="t-pdf-br-04-saatenbrot-ueber-nacht-unterschrift"></a>
 
 - **Aktuell:** – Valentin, 12/26
 <!-- vorschlag -->
@@ -11754,7 +11765,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle.
 - **Deine Fassung:**
 
-**`PDF.br-05-sauerteig-toast-an.unterschrift`** · technisches Label · BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-br-05-sauerteig-toast-an-unterschrift"></a>
+**`PDF.br-05-sauerteig-toast-an.unterschrift`** · technisches Label · BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:199` <a id="t-pdf-br-05-sauerteig-toast-an-unterschrift"></a>
 
 - **Aktuell:** – Valentin, 12/26
 <!-- vorschlag -->
@@ -11891,7 +11902,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle. · Notiz im Code (englisch): TODO(valentin): Form und Maße (Valentin, 2026-12-19: reiche ich nach); 30 × 20 from incoming/rezepte-sauerteig.md is not shown as a measure
 - **Deine Fassung:**
 
-**`PDF.br-06-focaccia-an-einem.unterschrift`** · technisches Label · BR-06 Focaccia („An einem Tag“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-br-06-focaccia-an-einem-unterschrift"></a>
+**`PDF.br-06-focaccia-an-einem.unterschrift`** · technisches Label · BR-06 Focaccia („An einem Tag“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:199` <a id="t-pdf-br-06-focaccia-an-einem-unterschrift"></a>
 
 - **Aktuell:** – Valentin, 12/26
 <!-- vorschlag -->
@@ -12016,7 +12027,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** ofen mit blech + wasserschale auf 240 °C vorheizen / mit papier aufs heiße blech, 10 min mit dampf / wasser raus, 10–15 min fertig
 <!-- vorschlag -->
-- **Hinweise:** Durchsicht (docs/durchsicht.md, Gesamt-Durchsicht GD), Texte 4 (Darstellung): Im PDF der Ciabatta steht in der Handschrift „24 0 °C“ mit Lücke. Das liegt an der Schriftdatei (Abstand zwischen 4 und 0), nicht am Text.
+- **Hinweise:** Durchsicht (docs/durchsicht.md, Gesamt-Durchsicht GD), Texte 4 (erledigt): Valentin, 22.12.: behoben. Die Ziffern stehen in allen 150 PDFs ohne Lücke („240 °C“). Früher (Darstellung): Im PDF der Ciabatta steht in der Handschrift „24 0 °C“ mit Lücke. Das liegt an der Schriftdatei (Abstand zwischen 4 und 0), nicht am Text.
 - **Deine Fassung:**
 
 **`PDF.br-07-ciabatta-an-einem.zeile-8-aus-arbeitsgang-080`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · BR-07 Ciabatta („An einem Tag“, 1×) · Zeile 8 (aus Arbeitsgang 080) · `src/content/recipes/br-07-ciabatta.md` <a id="t-pdf-br-07-ciabatta-an-einem-zeile-8-aus-arbeitsgang-080"></a>
@@ -12035,7 +12046,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle. · Notiz im Code (englisch): TODO(valentin): echte Maße
 - **Deine Fassung:**
 
-**`PDF.br-07-ciabatta-an-einem.unterschrift`** · technisches Label · BR-07 Ciabatta („An einem Tag“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:187` <a id="t-pdf-br-07-ciabatta-an-einem-unterschrift"></a>
+**`PDF.br-07-ciabatta-an-einem.unterschrift`** · technisches Label · BR-07 Ciabatta („An einem Tag“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:199` <a id="t-pdf-br-07-ciabatta-an-einem-unterschrift"></a>
 
 - **Aktuell:** – Valentin, 12/26
 <!-- vorschlag -->
@@ -12100,9 +12111,95 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** Notiz im Code (englisch): TODO(valentin): confirm wording (copied from the approved 404 mockup, variant b) 404 page. \*/
 - **Deine Fassung:**
 
+## Impressum
+
+10 Texte: 1 Valentins Text, 4 Entwurf, 5 technisches Label.
+
+### Browser-Tab, Suchmaschinen und Link-Vorschau
+
+**`IM.browser-tab`** · technisches Label · Browser-Tab · `src/pages/impressum.astro:3` <a id="t-im-browser-tab"></a>
+
+- **Aktuell:** Impressum · pH4
+<!-- vorschlag -->
+- **Hinweise:** –
+- **Deine Fassung:**
+
+### Beschreibung
+
+**`IM.beschreibung`** · Valentins Text · Beschreibung · `src/pages/impressum.astro:43` <a id="t-im-beschreibung"></a>
+
+- **Aktuell:** Wer hinter pH4 steht.
+<!-- vorschlag -->
+- **Hinweise:** –
+- **Deine Fassung:**
+
+### Hero
+
+**`IM.hero.code`** · technisches Label · Hero · Code · `src/pages/impressum.astro:45` <a id="t-im-hero-code"></a>
+
+- **Aktuell:** MStV
+<!-- vorschlag -->
+- **Hinweise:** –
+- **Deine Fassung:**
+
+**`IM.hero.titel`** · technisches Label · Hero · Titel · `src/pages/impressum.astro:3` <a id="t-im-hero-titel"></a>
+
+- **Aktuell:** Impressum
+<!-- vorschlag -->
+- **Hinweise:** –
+- **Deine Fassung:**
+
+### Abschnitt „Anbieter“
+
+**`IM.abschnitt-anbieter.ueberschrift`** · technisches Label · Abschnitt „Anbieter“ · Überschrift · `src/pages/impressum.astro:47` <a id="t-im-abschnitt-anbieter-ueberschrift"></a>
+
+- **Aktuell:** Anbieter
+<!-- vorschlag -->
+- **Hinweise:** –
+- **Deine Fassung:**
+
+**`IM.abschnitt-anbieter.text`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Anbieter“ · Text · `src/pages/impressum.astro:48` <a id="t-im-abschnitt-anbieter-text"></a>
+
+- **Aktuell:** Valentin Stoll
+<!-- vorschlag -->
+- **Hinweise:** –
+- **Deine Fassung:**
+
+### Abschnitt „Kontakt“
+
+**`IM.abschnitt-kontakt.ueberschrift`** · technisches Label · Abschnitt „Kontakt“ · Überschrift · `src/pages/impressum.astro:4` <a id="t-im-abschnitt-kontakt-ueberschrift"></a>
+
+- **Aktuell:** Kontakt
+<!-- vorschlag -->
+- **Hinweise:** –
+- **Deine Fassung:**
+
+**`IM.abschnitt-kontakt.text.absatz-1`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Abschnitt „Kontakt“ · Text · Absatz 1 · `src/pages/impressum.astro:64` <a id="t-im-abschnitt-kontakt-text-absatz-1"></a>
+
+- **Aktuell:** Du erreichst mich per E-Mail unter TODO(valentin): E-Mail-Adresse. (nur mit Anschrift-Bild:) Die Anschrift steht oben als Bild; als Text schicke ich sie dir gern per E-Mail.
+<!-- vorschlag -->
+- **Hinweise:** Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle.
+- **Deine Fassung:**
+
+**`IM.abschnitt-kontakt.text.absatz-2`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Kontakt“ · Text · Absatz 2 · `src/pages/impressum.astro:76` <a id="t-im-abschnitt-kontakt-text-absatz-2"></a>
+
+- **Aktuell:** Eine E-Mail-Adresse für den Kontakt folgt.
+<!-- vorschlag -->
+- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen.
+- **Deine Fassung:**
+
+### Anschrift als Bild
+
+**`IM.config-ts.imprint_address_alt`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Anschrift als Bild · Alternativtext · `src/config.ts:31` <a id="t-im-config-ts-imprint-address-alt"></a>
+
+- **Aktuell:** Postanschrift von Valentin Stoll, als Bild
+<!-- vorschlag -->
+- **Hinweise:** Im Build von HEAD so nicht gefunden: die Textliste (scripts/export-texts.mjs) ist hier veraltet oder der Text wird anders zusammengesetzt. Bitte an der Seite prüfen. · Notiz im Code (englisch):  Alt text of the address image. Deliberately generic, so the address is never in the HTML as text (that would defeat the image); the contact line beside it is the way to ask for it as text. TODO(valentin): entwurf. 
+- **Deine Fassung:**
+
 ## Datenschutz
 
-10 Texte: 2 Valentins Text, 3 Entwurf, 5 technisches Label.
+19 Texte: 3 Valentins Text, 11 Entwurf, 5 technisches Label.
 
 ### Browser-Tab, Suchmaschinen und Link-Vorschau
 
@@ -12115,7 +12212,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### Beschreibung
 
-**`DS.beschreibung`** · Valentins Text · Beschreibung · `src/pages/datenschutz.astro:15` <a id="t-ds-beschreibung"></a>
+**`DS.beschreibung`** · Valentins Text · Beschreibung · `src/pages/datenschutz.astro:26` <a id="t-ds-beschreibung"></a>
 
 - **Aktuell:** Wie pH4 mit deinen Daten umgeht.
 <!-- vorschlag -->
@@ -12124,7 +12221,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### Hero
 
-**`DS.hero.code`** · technisches Label · Hero · Code · `src/pages/datenschutz.astro:17` <a id="t-ds-hero-code"></a>
+**`DS.hero.code`** · technisches Label · Hero · Code · `src/pages/datenschutz.astro:28` <a id="t-ds-hero-code"></a>
 
 - **Aktuell:** DSGVO
 <!-- vorschlag -->
@@ -12140,18 +12237,25 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 ### Abschnitt „Verantwortlich“
 
-**`DS.abschnitt-verantwortlich.ueberschrift`** · technisches Label · Abschnitt „Verantwortlich“ · Überschrift · `src/pages/datenschutz.astro:19` <a id="t-ds-abschnitt-verantwortlich-ueberschrift"></a>
+**`DS.abschnitt-verantwortlich.ueberschrift`** · technisches Label · Abschnitt „Verantwortlich“ · Überschrift · `src/pages/datenschutz.astro:30` <a id="t-ds-abschnitt-verantwortlich-ueberschrift"></a>
 
 - **Aktuell:** Verantwortlich
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`DS.abschnitt-verantwortlich.text`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Abschnitt „Verantwortlich“ · Text · `src/pages/datenschutz.astro:21` <a id="t-ds-abschnitt-verantwortlich-text"></a>
+**`DS.abschnitt-verantwortlich.text.absatz-1`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Abschnitt „Verantwortlich“ · Text · Absatz 1 · `src/pages/datenschutz.astro:32` <a id="t-ds-abschnitt-verantwortlich-text-absatz-1"></a>
 
 - **Aktuell:** Verantwortlich für diese Seite ist Valentin Stoll. Du erreichst mich per E-Mail unter TODO(valentin): E-Mail-Adresse.
 <!-- vorschlag -->
 - **Hinweise:** Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle.
+- **Deine Fassung:**
+
+**`DS.abschnitt-verantwortlich.text.absatz-2`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Verantwortlich“ · Text · Absatz 2 · `src/pages/datenschutz.astro` <a id="t-ds-abschnitt-verantwortlich-text-absatz-2"></a>
+
+- **Aktuell:** Die Angaben zu mir stehen im Impressum.
+<!-- vorschlag -->
+- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen.
 - **Deine Fassung:**
 
 ### Abschnitt „Hosting“
@@ -12163,25 +12267,113 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`DS.abschnitt-hosting.text`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Hosting“ · Text · `src/pages/datenschutz.astro:27` <a id="t-ds-abschnitt-hosting-text"></a>
+**`DS.abschnitt-hosting.text.absatz-1`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Hosting“ · Text · Absatz 1 · `src/pages/datenschutz.astro:47` <a id="t-ds-abschnitt-hosting-text-absatz-1"></a>
 
 - **Aktuell:** Die Seite wird über GitHub Pages ausgeliefert, einen Dienst von GitHub. Wenn du sie aufrufst, speichert GitHub in seinen Server-Logs technische Daten, darunter deine IP-Adresse.
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
+**`DS.abschnitt-hosting.text.absatz-2`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Hosting“ · Text · Absatz 2 · `src/pages/datenschutz.astro:52` <a id="t-ds-abschnitt-hosting-text-absatz-2"></a>
+
+- **Aktuell:** Anbieter ist für Nutzer in der EU die GitHub B.V. in Amsterdam. GitHub nutzt die Daten, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO: Ich habe ein berechtigtes Interesse daran, dass die Seite sicher und zuverlässig erreichbar ist.
+<!-- vorschlag -->
+- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen.
+- **Deine Fassung:**
+
+**`DS.abschnitt-hosting.text.absatz-3`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Hosting“ · Text · Absatz 3 · `src/pages/datenschutz.astro:59` <a id="t-ds-abschnitt-hosting-text-absatz-3"></a>
+
+- **Aktuell:** GitHub verarbeitet Daten auch in den USA und stützt sich dafür auf das EU-US Data Privacy Framework und auf Standardvertragsklauseln. Ich selbst speichere nichts. Wie lange GitHub die Daten aufbewahrt, steht in der Datenschutzerklärung von GitHub.
+<!-- vorschlag -->
+- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen.
+- **Deine Fassung:**
+
 ### Abschnitt „Cookies, Tracking und Schriften“
 
-**`DS.abschnitt-cookies-tracking-und-schriften.ueberschrift`** · Valentins Text · Abschnitt „Cookies, Tracking und Schriften“ · Überschrift · `src/pages/datenschutz.astro:32` <a id="t-ds-abschnitt-cookies-tracking-und-schriften-ueberschrift"></a>
+**`DS.abschnitt-cookies-tracking-und-schriften.ueberschrift`** · Valentins Text · Abschnitt „Cookies, Tracking und Schriften“ · Überschrift · `src/pages/datenschutz.astro:66` <a id="t-ds-abschnitt-cookies-tracking-und-schriften-ueberschrift"></a>
 
 - **Aktuell:** Cookies, Tracking und Schriften
 <!-- vorschlag -->
 - **Hinweise:** –
 - **Deine Fassung:**
 
-**`DS.abschnitt-cookies-tracking-und-schriften.text`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Cookies, Tracking und Schriften“ · Text · `src/pages/datenschutz.astro:34` <a id="t-ds-abschnitt-cookies-tracking-und-schriften-text"></a>
+**`DS.abschnitt-cookies-tracking-und-schriften.text.absatz-1`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Cookies, Tracking und Schriften“ · Text · Absatz 1 · `src/pages/datenschutz.astro:68` <a id="t-ds-abschnitt-cookies-tracking-und-schriften-text-absatz-1"></a>
 
 - **Aktuell:** pH4 setzt keine Cookies und nutzt kein Tracking. Die Schriften liegen auf dieser Seite selbst und werden nicht von fremden Servern geladen.
 <!-- vorschlag -->
 - **Hinweise:** –
+- **Deine Fassung:**
+
+**`DS.abschnitt-cookies-tracking-und-schriften.text.absatz-2`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Cookies, Tracking und Schriften“ · Text · Absatz 2 · `src/pages/datenschutz.astro:72` <a id="t-ds-abschnitt-cookies-tracking-und-schriften-text-absatz-2"></a>
+
+- **Aktuell:** Das gilt auch für das Video auf der Mehlseite. Im Speicher deines Browsers (sessionStorage) merkt sich die Seite nur, über welche Rezeptzeile du ein Rezept geöffnet hast, damit der Weg zurück dort ansetzt. Das verlässt deinen Browser nicht und ist weg, sobald du den Tab schließt.
+<!-- vorschlag -->
+- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen.
+- **Deine Fassung:**
+
+### Abschnitt „Links“
+
+**`DS.abschnitt-links.ueberschrift`** · Entwurf: Steht auf der Seite mit der Marke „entwurf“. · Abschnitt „Links“ · Überschrift · `src/pages/datenschutz.astro:11` <a id="t-ds-abschnitt-links-ueberschrift"></a>
+
+- **Aktuell:** Links
+<!-- vorschlag -->
+- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch):  Datenschutz (round 5, block 20): a few whole sentences. Hosting via GitHub Pages with IP addresses in GitHub's server logs, no cookies, no tracking, fonts served from this site. Valentin's e-mail address is still a TODO(valentin) (CONTACT\_EMAIL in src/config.ts); until it is set the sentence with the address is left out, so no TODO text shows.  Go-live (agent L, 2026-12-22): the factual additions from docs/livegang.md, part 2 (provider GitHub B.V., legal basis, transfer to the USA, storage
+- **Deine Fassung:**
+
+**`DS.abschnitt-links.text`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Links“ · Text · `src/pages/datenschutz.astro:81` <a id="t-ds-abschnitt-links-text"></a>
+
+- **Aktuell:** Links zu anderen Seiten, etwa zu GitHub, übertragen erst Daten, wenn du sie anklickst. Dann gilt die Datenschutzerklärung der Seite, auf der du landest.
+<!-- vorschlag -->
+- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen.
+- **Deine Fassung:**
+
+### Abschnitt „Deine Rechte“
+
+**`DS.abschnitt-deine-rechte.ueberschrift`** · Valentins Text · Abschnitt „Deine Rechte“ · Überschrift · `src/pages/datenschutz.astro:86` <a id="t-ds-abschnitt-deine-rechte-ueberschrift"></a>
+
+- **Aktuell:** Deine Rechte
+<!-- vorschlag -->
+- **Hinweise:** –
+- **Deine Fassung:**
+
+**`DS.abschnitt-deine-rechte.text.absatz-1`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Deine Rechte“ · Text · Absatz 1 · `src/pages/datenschutz.astro:88` <a id="t-ds-abschnitt-deine-rechte-text-absatz-1"></a>
+
+- **Aktuell:** Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).
+<!-- vorschlag -->
+- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen.
+- **Deine Fassung:**
+
+**`DS.abschnitt-deine-rechte.text.absatz-2`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Abschnitt „Deine Rechte“ · Text · Absatz 2 · `src/pages/datenschutz.astro:94` <a id="t-ds-abschnitt-deine-rechte-text-absatz-2"></a>
+
+- **Aktuell:** Stand: Dezember 2026
+<!-- vorschlag -->
+- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen.
+- **Deine Fassung:**
+
+## Einträge ohne aktuellen Text
+
+Diese Kennungen gibt es nicht mehr (der Text wurde geändert oder entfernt). Deine Einträge bleiben hier stehen.
+
+**`BR-05.plans.tag.steps.03.note`** · nicht mehr im Build
+
+<!-- vorschlag -->
+- **Vorschlag 1:** (Notiz hier streichen: in diesem Schritt ist der Starter schon drin)
+- **Deine Fassung:**
+
+**`BR-05.plans.nacht.steps.04.note`** · nicht mehr im Build
+
+<!-- vorschlag -->
+- **Vorschlag 1:** (Notiz hier streichen: in diesem Schritt ist der Starter schon drin)
+- **Deine Fassung:**
+
+**`BR-06.plans.tag.steps.02.note`** · nicht mehr im Build
+
+<!-- vorschlag -->
+- **Vorschlag 1:** (Notiz hier streichen: in diesem Schritt ist der Starter schon drin)
+- **Deine Fassung:**
+
+**`BR-06.plans.nacht.steps.03.note`** · nicht mehr im Build
+
+<!-- vorschlag -->
+- **Vorschlag 1:** (Notiz hier streichen: in diesem Schritt ist der Starter schon drin)
 - **Deine Fassung:**
