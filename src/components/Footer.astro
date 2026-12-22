@@ -1,7 +1,55 @@
 ---
-/** Site footer (SPEC §3): stencil wordmark (link home) left, mono links right, 2px rule. */
+/**
+ * Site footer as the title block of the sheet (Z-05, Valentin 2026-12-22:
+ * "Übernehmen: Z-01, Z-02, Z-04b, Z-05 …"; design: /aesthetik/nacht/zwanzig-prozent/).
+ * Head: stencil logo (link home) and three fields blatt / titel / stand.
+ * Body: all sheets with their code, the current one underlined, and the links
+ * impressum, datenschutz, github. Nothing is invented: code, title and stand
+ * are the ones of the hang tags (src/lib/sheets.ts); pages without a date of
+ * their own show the month of the build. On the home page the field "titel"
+ * is "blätter" with the number of sheets (as on the test page Valentin chose).
+ *
+ * N9-03 (Valentin: "Ja: N9-03"): the top edge of the block is a pH scale.
+ * Fifteen ticks, 0 to 14; the one at 4 is longer and blue. A ripe wheat
+ * sourdough lies at about pH 4 (Oshiro et al. 2020, Biosci Microbiota Food
+ * Health 39(3):152–159, doi:10.12938/bmfh.2019-038: "eventually reaching a pH
+ * of approximately 4.0"; Sevgili et al. 2023, Curr Res Food Sci 6:100479,
+ * doi:10.1016/j.crfs.2023.100479: wheat sourdoughs pH 4.05 to 4.80; checked
+ * 2026-12-22, docs/aesthetik/nacht/details.md). No number, no word: the
+ * scale is decoration (aria-hidden).
+ */
 import { GITHUB_URL } from '../config';
+import { BUILD_STAND, getSiteSheets, isHomePath, sheetAt } from '../lib/sheets';
 import { withBase } from '../lib/url';
+
+interface Props {
+  /** The page title (BaseLayout `title`), for pages that are not a sheet. */
+  pageTitle: string;
+}
+
+const { pageTitle } = Astro.props;
+const sheets = await getSiteSheets();
+const here = sheetAt(sheets, Astro.url.pathname);
+let fields: [string, string][];
+if (here) {
+  fields = [
+    ['blatt', here.code],
+    ['titel', here.title],
+    ['stand', here.stand],
+  ];
+} else if (isHomePath(Astro.url.pathname)) {
+  fields = [
+    ['blatt', 'Start'],
+    ['blätter', String(sheets.length)],
+    ['stand', BUILD_STAND],
+  ];
+} else {
+  fields = [
+    ['blatt', '–'],
+    ['titel', pageTitle],
+    ['stand', BUILD_STAND],
+  ];
+}
 
 // Impressum next to Datenschutz (Valentin, 2026-12-22; go-live probe G: missing).
 const links = [
@@ -9,78 +57,323 @@ const links = [
   { label: 'datenschutz', href: withBase('/datenschutz/') },
   { label: 'github', href: GITHUB_URL },
 ];
+const PH_TICKS = Array.from({ length: 15 }, (_, value) => value);
+const PH_MARK = 4;
 ---
 
 <div class="page">
   <footer class="site-footer">
-    <a
-      class="site-footer__wordmark t-stencil"
-      href={withBase('/')}
-      aria-label="pH4, zur Startseite"
-    >
-      pH4
-    </a>
-    <nav aria-label="Rechtliches und Quellcode">
-      <ul class="site-footer__links">
-        {links.map((link) => (
-          <li>
-            <a href={link.href}>{link.label}</a>
-          </li>
+    <div class="site-footer__ph" aria-hidden="true">
+      {PH_TICKS.map((value) => (
+        <span
+          class:list={['site-footer__tick', value === PH_MARK && 'site-footer__tick--mark']}
+          style={`--ph-at: ${value / 14}`}
+        />
+      ))}
+    </div>
+    <div class="site-footer__head">
+      <a
+        class="site-footer__wordmark t-stencil"
+        href={withBase('/')}
+        aria-label="pH4, zur Startseite"
+      >
+        pH4
+      </a>
+      <dl class="site-footer__fields">
+        {fields.map(([label, value]) => (
+          <div class="site-footer__field">
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
         ))}
-      </ul>
-    </nav>
+      </dl>
+    </div>
+    <div class="site-footer__body">
+      <nav class="site-footer__sheets-cell" aria-label="Alle Blätter">
+        <p class="site-footer__label">alle blätter</p>
+        <ul class="site-footer__sheets">
+          {sheets.map((sheet) => (
+            <li>
+              <a href={sheet.href} aria-current={sheet === here ? 'page' : undefined}>
+                <span class="site-footer__code" aria-hidden="true">
+                  {sheet.code}
+                </span>
+                <span class="site-footer__name">{sheet.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <nav class="site-footer__links-cell" aria-label="Rechtliches und Quellcode">
+        <ul class="site-footer__links">
+          {links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
   </footer>
 </div>
 
 <style>
-  /* Final-Start / Final-Rezept footer. */
   .site-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 24px;
-    padding: 24px 0 40px;
-    border-top: var(--rule) solid var(--ink);
+    position: relative;
+    margin-bottom: 40px;
+    border: var(--rule) solid var(--ink);
+    /* On paper, like every sheet (T-07 lays the flour over it, surfaces.css). */
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .site-footer a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .site-footer a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  /* N9-03: the pH scale hangs from the top edge, inside the block. */
+  .site-footer__ph {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 14px;
+    pointer-events: none;
+  }
+
+  .site-footer__tick {
+    position: absolute;
+    top: 0;
+    left: calc(var(--ph-at) * (100% - var(--rule)));
+    width: var(--rule);
+    height: 5px;
+    background: var(--ink);
+  }
+
+  .site-footer__tick--mark {
+    height: 14px;
+    background: var(--accent);
+  }
+
+  .site-footer__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    border-bottom: var(--rule) solid var(--ink);
   }
 
   .site-footer__wordmark {
-    font-size: 20px;
+    display: flex;
+    align-items: center;
+    padding: 18px 28px 12px 20px;
+    border-right: var(--rule) solid var(--ink);
+    font-size: 64px;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+  }
+
+  .site-footer__fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .site-footer__field {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+    padding: 18px 14px 12px;
+  }
+
+  .site-footer__field + .site-footer__field {
+    border-left: var(--rule-thin) solid var(--ink);
+  }
+
+  .site-footer__field dt,
+  .site-footer__label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: var(--track-mono);
+    text-transform: lowercase;
+  }
+
+  .site-footer__field dd {
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-m);
     line-height: 1;
-    text-decoration: none;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .site-footer__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .site-footer__sheets-cell {
+    padding: 10px 14px 12px 20px;
+  }
+
+  .site-footer__sheets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 0 var(--space-m);
+    margin-top: 4px;
+    list-style: none;
+  }
+
+  .site-footer__sheets a {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    padding-block: 5px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    line-height: 1.4;
+    letter-spacing: var(--track-mono);
+    text-transform: lowercase;
+  }
+
+  .site-footer__sheets a[aria-current='page'] .site-footer__name {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .site-footer__code {
+    flex: none;
+    width: 5.5ch;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  .site-footer__name {
+    min-width: 0;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .site-footer__links-cell {
+    display: flex;
+    min-width: 170px;
+    border-left: var(--rule-thin) solid var(--ink);
   }
 
   .site-footer__links {
     display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 2px;
+    padding: 10px 14px 12px;
     list-style: none;
     font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.6;
+    font-size: var(--fs-mono);
+    line-height: 1.4;
+    letter-spacing: var(--track-mono);
     text-transform: lowercase;
   }
 
-  /* Touch (desktop mouse keeps the small focus corners): link boxes
-     grow to 44px tall without moving the layout. Wrapped rows keep a gap of
-     at least 2 x 15px so the enlarged boxes never overlap. */
-  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    .site-footer__links {
-      row-gap: 30px;
-    }
+  .site-footer__links a {
+    display: inline-block;
+    padding-block: 5px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
-  /* Hit areas only (no visual change), so touch tablets get them too. */
-  @media (max-width: 767px), (pointer: coarse) {
-    .site-footer__links a,
-    .site-footer__wordmark {
-      display: inline-block;
-      padding-block: 15px;
-      margin-block: -15px;
+  /* Phone (= MOBILE_QUERY): logo above the fields, the sheets in two columns,
+     every link 44px tall (N7-07). */
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .site-footer__head {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .site-footer__wordmark {
-      padding-inline: 7px;
-      margin-inline: -7px;
+      padding: 20px 14px 14px;
+      border-right: 0;
+      border-bottom: var(--rule) solid var(--ink);
+      font-size: 56px;
+    }
+
+    .site-footer__fields {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+    }
+
+    .site-footer__field {
+      padding: 8px 10px 10px;
+    }
+
+    .site-footer__field:first-child {
+      padding-left: 14px;
+    }
+
+    /* Narrow fields: a long title breaks instead of being cut. */
+    .site-footer__field dd {
+      font-size: var(--fs-display-s);
+      white-space: normal;
+      text-overflow: clip;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+
+    .site-footer__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .site-footer__sheets-cell {
+      padding: 10px 14px 6px;
+    }
+
+    .site-footer__sheets {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0 var(--space-xs);
+    }
+
+    .site-footer__sheets a,
+    .site-footer__links a {
+      align-items: center;
+      min-height: 44px;
+      padding-block: 0;
+    }
+
+    /* Code above the name: the names fit their half without breaking. */
+    .site-footer__sheets a {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0;
+      padding-block: 4px;
+    }
+
+    .site-footer__code {
+      width: auto;
+      font-size: 10px;
+    }
+
+    .site-footer__links a {
+      display: inline-flex;
+    }
+
+    .site-footer__links-cell {
+      border-top: var(--rule-thin) solid var(--ink);
+      border-left: 0;
+    }
+
+    .site-footer__links {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      column-gap: var(--space-m);
+      row-gap: 0;
+      padding: 0 14px;
     }
   }
 </style>

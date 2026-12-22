@@ -22,6 +22,8 @@ import AreaBHead from '../aesthetik/b/AreaBHead.astro';
 import { DEFAULT_OG_IMAGE, SITE_NAME, THEME_COLOR } from '../config';
 import { AESTHETIK_ENABLED } from '../lib/aesthetik';
 import { absoluteUrl, withBase } from '../lib/url';
+import { getSiteSheets, isHomePath, sheetAt } from '../lib/sheets';
+import { sourceTitleBlock } from '../lib/sourceTitleBlock';
 
 interface Props {
   title: string;
@@ -46,9 +48,20 @@ const canonicalUrl = canonical
   ? absoluteUrl(canonical, Astro.site)
   : new URL(Astro.url.pathname, Astro.site).href;
 const ogImageUrl = siteIsReal ? absoluteUrl(ogImage, Astro.site) : withBase(ogImage);
+
+// N9-12 (Valentin, 2026-12-22: "Ja: … N9-12"): a title block in plain text for
+// those who read the source or open the console.
+const sheet = sheetAt(await getSiteSheets(), Astro.url.pathname);
+const sheetLabel = sheet
+  ? `${sheet.code} ${sheet.title.toLowerCase()}`
+  : isHomePath(Astro.url.pathname)
+    ? 'start'
+    : title.toLowerCase();
+const sourceBlock = sourceTitleBlock(sheetLabel, sheet?.stand);
 ---
 
 <!doctype html>
+<Fragment set:html={`<!--\n${sourceBlock}\n-->`} />
 <html lang="de">
   <head>
     <meta charset="utf-8" />
@@ -130,7 +143,38 @@ const ogImageUrl = siteIsReal ? absoluteUrl(ogImage, Astro.site) : withBase(ogIm
     <main id="inhalt" tabindex="-1" class="focus-outline">
       <slot />
     </main>
-    <Footer />
+    <Footer pageTitle={title} />
+    <!-- Z-08: the white before the first capital of each large heading (Big Shoulders
+         Display 900, measured 2026-12-22); type.css pulls the heading left by it.
+         Runs before first paint and again after every client navigation. -->
+    <script is:inline data-astro-rerun>
+      (function () {
+        var bearing = {
+          A: 0.01,
+          C: 0.035,
+          G: 0.035,
+          O: 0.035,
+          Q: 0.035,
+          S: 0.025,
+          T: 0.006,
+          V: 0.01,
+          W: 0.017,
+          Y: 0.01,
+          Z: 0.018,
+          Ü: 0.031,
+          Ö: 0.035,
+          Ä: 0.01,
+        };
+        var headings = document.querySelectorAll(
+          '.page-hero__name, .section-heading, .home-starter__heading, .home-recipes__heading, .home-flour-block__heading, .home-lessons__heading, .home-lessons__topic-heading, .flour-chapter__title, .recipe-row__name',
+        );
+        for (var i = 0; i < headings.length; i++) {
+          var first = (headings[i].textContent || '').trim().charAt(0).toUpperCase();
+          if (bearing[first] !== undefined)
+            headings[i].style.setProperty('--edge-bearing', bearing[first] + 'em');
+        }
+      })();
+    </script>
     {AESTHETIK_ENABLED && <AesthetikPanel />}
     {AESTHETIK_ENABLED && <AreaBBody />}
   </body>
@@ -138,6 +182,7 @@ const ogImageUrl = siteIsReal ? absoluteUrl(ogImage, Astro.site) : withBase(ogIm
 
 <script>
   import '../lib/pageWipe';
+  import '../lib/consoleTitleBlock';
   import '../lib/rowOpens';
 </script>
 

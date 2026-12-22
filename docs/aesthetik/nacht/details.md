@@ -77,6 +77,10 @@ In der Reihenfolge, in der ich sie bauen würde.
 - **Was:** 15 kurze Striche hängen an der Linie über dem Fuß, von 0 bis 14. Der Strich bei 4 ist länger und blau. Keine Zahl, kein Wort.
 - **Warum:** Ein reifer Sauerteig liegt bei etwa pH 4 (in der Literatur 3,5 bis 4,3). Der Name der Seite steht so in jeder Fußlinie, ohne dass ihn jemand erklärt.
 - **Bau:** Nur `Footer.astro`. Verträgt sich mit Z-05 (Schriftfeld am Fuß): Dann ist die Skala dessen obere Linie.
+- **Nachgeschlagen vor dem Einbau (E5, 2026-12-22):** Valentin: „Bei N9-03 den pH-Wert vor dem Einbau nachschlagen, falls dort eine Zahl steht.“ Die Skala zeigt keine Zahl, aber die Marke steht bei 4. Das stimmt:
+  - Oshiro, Tanaka, Zendo, Nakayama (2020): Impact of pH on succession of sourdough lactic acid bacteria communities and their fermentation properties. Bioscience of Microbiota, Food and Health 39(3), 152–159, doi:10.12938/bmfh.2019-038. Der pH fällt, bis die Milchsäurebakterien sich eingependelt haben, „eventually reaching a pH of approximately 4.0“; im Versuch ab der 4. Auffrischung stets 4,0.
+  - Sevgili, Can, Isler Ceyhan, Erkmen (2023): Molecular identification of LAB and yeasts from traditional sourdoughs … Current Research in Food Science 6, 100479, doi:10.1016/j.crfs.2023.100479. Weizen-Sauerteige: pH 4,05 bis 4,80.
+  - Die Spanne „3,5 bis 4,3“ oben habe ich in keiner wissenschaftlichen Quelle gefunden. Belegt ist: ein reifer Weizensauerteig liegt um pH 4, eher etwas darüber. Die Marke bleibt bei 4; der Satz „in der Literatur 3,5 bis 4,3“ ist so nicht belegt.
 
 ### N9-04 Das Teiggewicht unter der Stückliste
 
