@@ -749,10 +749,11 @@ test.describe('M-10 FAQ tag above the question (phone)', () => {
     const isMobile = testInfo.project.name.startsWith('mobile');
     for (const row of rows) {
       if (!isMobile) {
-        // Desktop (register, Valentin 2026-12-22): the number stands at the
-        // left edge, the question after the 60px column and its 16px gap.
+        // Desktop (register N4-06, Valentin 2026-12-22): the number at the
+        // left edge of its column, the square of the kind, then the question
+        // (22px number, 9px square, two 10px gaps between them and after).
         expect(row.tagLeft).toBe(0);
-        expect(row.questionLeft).toBe(76);
+        expect(row.questionLeft).toBe(51);
         continue;
       }
       // Full width minus the 10px gap and the 20px "+" column.

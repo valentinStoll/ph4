@@ -287,7 +287,17 @@ test.describe('9. home structure', () => {
     const order = await page
       .locator('[data-home-section]')
       .evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).dataset.homeSection));
-    expect(order).toEqual(['wordmark', 'intro', 'starter', 'flour', 'recipes', 'lessons', 'about']);
+    // The tool wall after the recipes (N8-01b, Valentin 2026-12-22).
+    expect(order).toEqual([
+      'wordmark',
+      'intro',
+      'starter',
+      'flour',
+      'recipes',
+      'equipment',
+      'lessons',
+      'about',
+    ]);
     await expect(page.locator('.home-intro a, .home-intro button')).toHaveCount(0);
     const starterLinks = page.locator('main a[href$="/starter/"]:visible');
     await expect(starterLinks).toHaveCount(1);

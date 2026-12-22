@@ -46,13 +46,31 @@ test.describe('home lessons', () => {
       expect(await item.evaluate((element) => element.tagName)).toBe('DETAILS');
       expect(await isOpen(item)).toBe(false);
     }
-    // Full width: every topic starts at the same x and is as wide as the section.
-    const section = await page.locator('.home-lessons').boundingBox();
-    for (const topic of await topics.all()) {
-      const box = await topic.boundingBox();
-      expect(Math.abs(box!.x - section!.x)).toBeLessThan(2);
-      expect(Math.abs(box!.width - section!.width)).toBeLessThan(2);
+    // Register (N4-06, Valentin 2026-12-22): outside phones one column per
+    // topic, four from 1200px, two below, side by side from the same top;
+    // phones keep the list, every topic full width.
+    const section = (await page.locator('.home-lessons').boundingBox())!;
+    const boxes = await Promise.all(
+      (await topics.all()).map(async (topic) => (await topic.boundingBox())!),
+    );
+    const width = page.viewportSize()!.width;
+    const phone = await page.evaluate(
+      () => matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)').matches,
+    );
+    const perRow = phone ? 1 : width >= 1200 ? 4 : 2;
+    for (const [index, box] of boxes.entries()) {
+      if (perRow === 1) {
+        expect(Math.abs(box.x - section.x)).toBeLessThan(2);
+        expect(Math.abs(box.width - section.width)).toBeLessThan(2);
+        continue;
+      }
+      expect(Math.abs(box.width - boxes[0].width)).toBeLessThan(2);
+      expect(Math.abs(box.y - boxes[index - (index % perRow)].y)).toBeLessThan(2);
+      if (index % perRow === 0) expect(Math.abs(box.x - section.x)).toBeLessThan(2);
     }
+    // Every column head: its number, its count, its name.
+    await expect(page.locator('.home-lessons__topic-number')).toHaveText(['01', '02', '03', '04']);
+    await expect(page.locator('.home-lessons__topic-count').first()).toHaveText(/^\d+ fragen$/);
     // Tags stay on tagged questions; untagged topics show none.
     // Register (Valentin 2026-12-22): the kind is plain type, no `.tag` label.
     await expect(topics.nth(0).locator('.faq-item__kind')).toHaveCount(0);
@@ -253,43 +271,51 @@ test.describe('FAQ design FQ2', () => {
   test.describe('desktop', () => {
     test.use({ viewport: { width: 1512, height: 900 } });
 
-    // Register (Fassung 3, Valentin 2026-12-22): the number column on the
-    // left, the question after it (60px column + 16px gap).
-    test('numbers on the left edge, labels stand in two columns before the "+"', async ({
-      page,
-    }) => {
+    // Register N4-06 (Valentin 2026-12-22, on Fassung 3): in every topic
+    // column the number at the left edge, the square of the kind, the
+    // question, the "+" at the right edge. Kind and codes stay for screen
+    // readers, not on screen; the square says the kind.
+    test('in each column: number, square of the kind, question, "+"', async ({ page }) => {
       await open(page, '/');
-      const section = (await page.locator('.home-lessons').boundingBox())!;
-      const rows = await page.locator('.home-lessons .faq-item__summary').evaluateAll((summaries) =>
-        summaries.map((summary) => {
-          const left = (selector: string) =>
-            summary.querySelector(selector)?.getBoundingClientRect().left ?? null;
-          const right = (selector: string) =>
-            summary.querySelector(selector)?.getBoundingClientRect().right ?? null;
+      const rows = await page.locator('.home-lessons__item').evaluateAll((items) =>
+        items.map((item) => {
+          const column = item.closest('.home-lessons__topic')!.getBoundingClientRect();
+          const box = (selector: string) => item.querySelector(selector)?.getBoundingClientRect();
+          const mark = item.querySelector('.faq-item__mark')!;
           return {
-            number: left('.faq-item__number'),
-            question: left('.faq-item__question'),
-            tag: left('.faq-item__tag .faq-item__kind'),
-            code: left('.faq-item__codes .faq-item__code'),
-            codeRight: right('.faq-item__codes .faq-item__code'),
-            questionRight: right('.faq-item__question'),
-            plus: left('.faq-item__plus'),
+            kind: item.getAttribute('data-faq-kind'),
+            mark: mark.className,
+            number: box('.faq-item__number')!.left - column.left,
+            square: box('.faq-item__mark')!.width,
+            question: box('.faq-item__question')!.left - column.left,
+            plus: column.right - box('.faq-item__plus')!.right,
+            labels: box('.faq-item__labels')!.width,
+            labelText: item.querySelector('.faq-item__labels')!.textContent!.trim(),
           };
         }),
       );
       expect(rows.length).toBeGreaterThanOrEqual(20);
+      const MARK = { 'ging schief': 'failed', abkürzung: 'shortcut', faustregel: 'rule' } as const;
       for (const row of rows) {
-        expect(Math.abs(row.number! - section.x)).toBeLessThan(1);
-        expect(Math.abs(row.question! - section.x - 76)).toBeLessThan(1);
+        expect(Math.abs(row.number)).toBeLessThan(1);
+        expect(Math.abs(row.question - 51)).toBeLessThan(1);
+        expect(Math.abs(row.plus)).toBeLessThan(1);
+        expect(row.square).toBe(9);
+        expect(row.labels).toBeLessThanOrEqual(1);
+        if (row.kind) {
+          expect(row.mark).toContain(`faq-item__mark--${MARK[row.kind as keyof typeof MARK]}`);
+          expect(row.labelText).toContain(row.kind);
+        } else {
+          expect(row.mark).not.toContain('faq-item__mark--');
+        }
       }
-      const tagLefts = new Set(rows.filter((row) => row.tag !== null).map((row) => row.tag));
-      const codeLefts = new Set(rows.filter((row) => row.code !== null).map((row) => row.code));
-      expect(tagLefts.size).toBe(1);
-      expect(codeLefts.size).toBe(1);
-      for (const row of rows) {
-        if (row.tag !== null) expect(row.tag).toBeGreaterThanOrEqual(row.questionRight!);
-        if (row.tag !== null && row.code !== null) expect(row.code).toBeGreaterThan(row.tag);
-        if (row.codeRight !== null) expect(row.codeRight).toBeLessThanOrEqual(row.plus!);
+      // The key shows the same squares before its words.
+      for (const [kind, mark] of Object.entries(MARK)) {
+        await expect(
+          page
+            .locator('.home-lessons__kind', { hasText: kind })
+            .locator(`.home-lessons__kind-mark--${mark}`),
+        ).toBeVisible();
       }
     });
   });
@@ -582,9 +608,7 @@ test.describe('equipment drawings', () => {
     return item;
   }
 
-  test('one drawing to the right of each section, the text in the left half', async ({
-    page,
-  }, testInfo) => {
+  test('one drawing under the text of each section', async ({ page }) => {
     const item = await openAnswer(page, 'Was brauche ich am Anfang?');
     await expect(item.locator('.faq-item__answer h4')).toHaveText([
       'Gläser',
@@ -635,16 +659,10 @@ test.describe('equipment drawings', () => {
       const text = (await section.locator('.faq-item__section-text').boundingBox())!;
       const figure = (await section.locator('.faq-item__figure').boundingBox())!;
       expect(text.x).toBeCloseTo(answer.x, 0);
-      if (isMobile(testInfo.project.name)) {
-        // Phones: the drawing below the text, on the left.
-        expect(figure.y).toBeGreaterThanOrEqual(text.y + text.height);
-        expect(figure.x).toBeCloseTo(text.x, 0);
-      } else {
-        // Text up to half the width, the drawing right of it.
-        expect(text.x + text.width).toBeLessThanOrEqual(answer.x + answer.width / 2 + 1);
-        expect(figure.x).toBeGreaterThanOrEqual(answer.x + answer.width / 2);
-        expect(figure.y + figure.height).toBeLessThanOrEqual(text.y + text.height + 130);
-      }
+      // The drawing below the text, on the left: on phones, and since the
+      // register (N4-06, Valentin 2026-12-22) in the answer's column too.
+      expect(figure.y).toBeGreaterThanOrEqual(text.y + text.height);
+      expect(figure.x).toBeCloseTo(text.x, 0);
       expect(figure.x + figure.width).toBeLessThanOrEqual(page.viewportSize()!.width);
     }
     // The new section is a draft and says so.

@@ -74,6 +74,12 @@ interface Props {
   answerLayout?: 'default' | 'aside' | 'columns' | 'large';
   /** Topic name for the aside variant ("aus: ‹topic›"). */
   topic?: string;
+  /**
+   * Register (N4-06): outside phones the question stands in a column of the
+   * register, its kind a small square before it instead of the word; the
+   * words and codes stay for screen readers.
+   */
+  register?: boolean;
 }
 
 const {
@@ -86,7 +92,10 @@ const {
   class: extraClass,
   answerLayout = 'default',
   topic,
+  register = false,
 } = Astro.props;
+/** The square of a kind in the register: blue, open, ink (N4-06). */
+const KIND_MARK = { 'ging schief': 'failed', abkürzung: 'shortcut', faustregel: 'rule' } as const;
 const hasLabels = showTag || refPages !== undefined;
 const blocks = answerBlocks(entry.answer);
 // Two columns only pay off for answers with several paragraphs.
@@ -109,6 +118,7 @@ if (unknownSection) {
     number && 'faq-item--numbered',
     answerLayout !== 'default' && `faq-item--answer-${answerLayout}`,
     isLong && 'faq-item--long',
+    register && 'faq-item--register',
     extraClass,
   ]}
   id={id}
@@ -120,6 +130,12 @@ if (unknownSection) {
       <span class="faq-item__number" aria-hidden="true">
         {number}
       </span>
+    )}
+    {register && (
+      <span
+        class:list={['faq-item__mark', entry.tag && `faq-item__mark--${KIND_MARK[entry.tag]}`]}
+        aria-hidden="true"
+      />
     )}
     <span class="faq-item__question">
       {glueUnits(entry.question)}
@@ -244,14 +260,14 @@ if (unknownSection) {
   }
 
   /* Labels: one fixed column per kind of label, so each kind stands in a
-   * line down the list. 96px holds bar and "ging schief", 40px one code. */
+    * line down the list. 96px holds bar and "ging schief", 40px one code. */
   .faq-item--tagged .faq-item__summary,
   .faq-item--refs .faq-item__summary {
     grid-template-columns: minmax(0, 1fr) auto 40px;
   }
 
   /* Register: the number column on the left; number, question, labels and
-   * "+" stand on the first baseline, as in a printed index. */
+    * "+" stand on the first baseline, as in a printed index. */
   .faq-item--numbered .faq-item__summary {
     grid-template-columns: 60px minmax(0, 1fr) 40px;
     align-items: baseline;
@@ -280,9 +296,9 @@ if (unknownSection) {
   }
 
   /* The labels as plain type (register): mono 10px like every small label,
-   * no frame, no ground. The colour follows the row (inverted rows stay
-   * legible). The kind is lower case; a code keeps its case, as in the menu
-   * and the parts list. */
+    * no frame, no ground. The colour follows the row (inverted rows stay
+    * legible). The kind is lower case; a code keeps its case, as in the menu
+    * and the parts list. */
   .faq-item__kind,
   .faq-item__code,
   .faq-item__number {
@@ -303,8 +319,8 @@ if (unknownSection) {
   }
 
   /* "ging schief": a 3px accent bar before the word (a line: 3:1 holds on
-   * the wall), the word in ink (7.4:1). The other kinds keep the same inset,
-   * so all words start on one line. */
+    * the wall), the word in ink (7.4:1). The other kinds keep the same inset,
+    * so all words start on one line. */
   .faq-item__kind {
     padding-left: 9px;
     border-left: 3px solid transparent;
@@ -372,8 +388,8 @@ if (unknownSection) {
   }
 
   /* Subheading inside a long answer (Valentin round 4): same style as the
-   * starter page subheadings (Display, uppercase), so it stands out clearly
-   * between the 40px question and the 19px answer text. */
+    * starter page subheadings (Display, uppercase), so it stands out clearly
+    * between the 40px question and the 19px answer text. */
   .faq-item__subheading {
     margin: 1.3em 0 6px;
     font-family: var(--font-display);
@@ -384,7 +400,7 @@ if (unknownSection) {
   }
 
   /* Answer with drawings: each section is a row of two halves, text left,
-   * its one drawing right, standing on the last line of the section. */
+    * its one drawing right, standing on the last line of the section. */
   .faq-item__answer--figures {
     max-width: none;
   }
@@ -522,9 +538,9 @@ if (unknownSection) {
     }
 
     /* Design round M-10: the labels sit above the question, on the left
-     * (FQ2: kind first, then the codes, in one line). The question gets the
-     * full width in every list (QA Q8, B-096). A question without a label
-     * reserves no space. */
+      * (FQ2: kind first, then the codes, in one line). The question gets the
+      * full width in every list (QA Q8, B-096). A question without a label
+      * reserves no space. */
     .faq-item--tagged .faq-item__summary,
     .faq-item--refs .faq-item__summary {
       grid-template-areas:
@@ -534,8 +550,8 @@ if (unknownSection) {
     }
 
     /* Register on the phone: the number opens the label line, so every row
-     * has the same small line above its question and the question keeps the
-     * full width. */
+      * has the same small line above its question and the question keeps the
+      * full width. */
     .faq-item--numbered .faq-item__summary,
     .faq-item--numbered.faq-item--tagged .faq-item__summary,
     .faq-item--numbered.faq-item--refs .faq-item__summary {
@@ -617,6 +633,92 @@ if (unknownSection) {
     .faq-item--answer-large .faq-item__answer {
       margin: 0 0 14px;
       font-size: var(--fs-body);
+    }
+  }
+
+  /* Register (N4-06, Valentin 2026-12-22: "N4-06 umsetzen"): outside phones
+    * (the inverse of the phone query) a question is a line of an index in its
+    * column: number, the square of its kind, the question (Display, as
+  * everywhere, SPEC wins over the body type of the mock), "+".
+    * Kind and codes stay in the markup for screen readers. The answer opens
+    * in the column, one under the other. */
+  .faq-item__mark {
+    display: none;
+  }
+
+  @media (min-width: 768px) and (min-height: 501px), (min-width: 768px) and (pointer: fine) {
+    /* Thin rules, as the lines of an index. */
+    .faq-item--register,
+    .faq-item--register:last-of-type {
+      border-top-width: var(--rule-thin);
+      border-bottom-width: var(--rule-thin);
+    }
+
+    .faq-item--register .faq-item__summary,
+    .faq-item--register.faq-item--tagged .faq-item__summary,
+    .faq-item--register.faq-item--refs .faq-item__summary {
+      grid-template-columns: 22px 9px minmax(0, 1fr) 20px;
+      column-gap: 10px;
+      align-items: baseline;
+      padding: 12px 0;
+    }
+
+    .faq-item--register .faq-item__mark {
+      display: block;
+      width: 9px;
+      height: 9px;
+      border: var(--rule-thin) solid transparent;
+    }
+
+    .faq-item--register .faq-item__mark--failed {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .faq-item--register .faq-item__mark--shortcut {
+      border-color: var(--ink);
+      background: var(--paper);
+    }
+
+    .faq-item--register .faq-item__mark--rule {
+      border-color: var(--ink);
+      background: var(--ink);
+    }
+
+    .faq-item--register .faq-item__labels {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .faq-item--register .faq-item__body {
+      padding-left: 51px;
+    }
+
+    .faq-item--register .faq-item__answer {
+      max-width: none;
+      margin-bottom: 16px;
+    }
+
+    .faq-item--register .faq-item__subheading {
+      font-size: var(--fs-display-s);
+    }
+
+    .faq-item--register .faq-item__section {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 10px;
+    }
+
+    .faq-item--register .faq-item__pages {
+      gap: 8px 20px;
+      margin-bottom: 16px;
+    }
+
+    .faq-item--register .faq-item__page {
+      font-size: var(--fs-display-s);
     }
   }
 </style>
