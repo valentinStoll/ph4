@@ -21,13 +21,14 @@ The code that renders, animates or lays out these parts is MIT licensed; the par
 
 ## Textures on the site under CC0
 
-Creative Commons CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/), no attribution required. Converted to grey tiles (`src/aesthetik/nacht/texturen/make-textures.mjs`); details per file in `src/aesthetik/nacht/texturen/QUELLEN.md`.
+Creative Commons CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/), no attribution required. Converted to grey tiles (`src/aesthetik/nacht/texturen/make-textures.mjs`); details per file in `src/aesthetik/nacht/texturen/QUELLEN.md`. The iron tile was made the same way by `src/aesthetik/echtheit-2/make-textures.mjs` (see `docs/aesthetik/echtheit-2.md`).
 
 | File | Used for | Source | Author |
 | --- | --- | --- | --- |
 | `public/assets/textures/sheet-flour.*` | T-07, flour as paper under every sheet | Poly Haven "Flour", https://polyhaven.com/a/flour | Jenelle van Heerden |
 | `public/assets/textures/ink-flour-dust.*` | T-10, flour dust on the black heads and the type plate | Poly Haven "Macro Flour", https://polyhaven.com/a/macro_flour | Jenelle van Heerden (photo), Dario Barresi (processing) |
 | `public/assets/textures/sheet-kraft.*` | K-4, blueprint paper of the work-step drawings | ambientCG "Paper 006", https://ambientcg.com/a/Paper006 | ambientCG |
+| `public/assets/textures/ink-iron.*` | F4a, cast iron as the surface of the black equipment plate | ambientCG "Metal 046 B", https://ambientcg.com/a/Metal046B | ambientCG |
 
 Licence pages, checked 2026-12-22: https://polyhaven.com/license and https://docs.ambientcg.com/license/.
 

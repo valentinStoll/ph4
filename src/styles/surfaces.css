@@ -72,6 +72,10 @@ html:root .photo-placeholder {
     url('/assets/textures/ink-flour-dust.avif') type('image/avif'),
     url('/assets/textures/ink-flour-dust.webp') type('image/webp')
   );
+  --texture-ink-iron: image-set(
+    url('/assets/textures/ink-iron.avif') type('image/avif'),
+    url('/assets/textures/ink-iron.webp') type('image/webp')
+  );
   --tile-sheet-flour: 640px;
 }
 
@@ -113,4 +117,17 @@ html:root :is(.parts-list__head, .step-graphic__caption, .type-plate__face) {
   background-image: var(--texture-ink-flour-dust);
   background-size: 1024px 1024px;
   background-blend-mode: screen;
+}
+
+/* ---------- F4a: black as a material (Valentin: "F4a übernehmen") ---------- */
+/*
+ * ambientCG "Metal 046 B" (CC0), a dark grey 1280px tile: the one large black
+ * surface of the site, the plate the equipment hangs on (ToolWall), has the
+ * surface of cast iron, clouded and dull like the pot drawn on it. Only
+ * there: the narrow black heads keep their flour dust (T-10), the two never
+ * meet on one surface.
+ */
+html:root .tool-wall__plate {
+  background-image: var(--texture-ink-iron);
+  background-size: 1280px 1280px;
 }
