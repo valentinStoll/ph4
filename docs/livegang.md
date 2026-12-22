@@ -12,7 +12,7 @@ Deine Entscheidungen zum Livegang stehen wörtlich in `progress.md`, Abschnitt �
 | --- | --- | --- |
 | Repo | ganze Geschichte öffentlich, `valentinStoll/ph4` gibt es noch, gepusht ist nichts | Privatsphäre-Prüfung der Geschichte läuft getrennt (Agent P, nur Bericht). Teil 3 „Wege, falls die Geschichte nicht öffentlich sein soll“ ist damit erledigt |
 | Uni-Mail in den Commits | darf bleiben | nichts zu tun |
-| Domain | `ph4-sauerteig.de`, gekauft bei INWX (22.12.) | Standard in `astro.config.mjs` ist jetzt die Domain (nur für die Sitemap). Der Workflow baut weiter für `valentinstoll.github.io/ph4/`, bis du umschaltest. Schritte: Abschnitt „Domain“ unten |
+| Domain | `ph4-sauerteig.de`, gekauft bei INWX (22.12.); bei GitHub bestätigt, DNS gesetzt, Repo-Variablen gesetzt (23.12.) | Mit `PH4_SITE=https://ph4-sauerteig.de` und `PH4_BASE=/` baut der Workflow jetzt für die Domain. Offen: Schritt 4 bis 7 im Abschnitt „Domain“ unten |
 | Lizenz | Code MIT, Texte, Fotos, Zeichnungen und Handschrift ausgenommen | `LICENSE` (MIT, mit Hinweis auf den Geltungsbereich), `CONTENT-LICENSE.md` (alle Rechte vorbehalten, fremde Schriften und Texturen), Lizenztexte in `licenses/`, README-Abschnitt „Licence“ |
 | Mailadresse | `kontakt@ph4-sauerteig.de` (22.12.), Weiterleitung über ein INWX-Mail-Paket | `CONTACT_EMAIL` in `src/config.ts` ist gesetzt: Mail-Link auf Datenschutz und Impressum. Die MX-Einträge der Domain müssen bleiben (siehe „Domain“) |
 | Impressum | „Ich gebe vorerst keine Anschrift an … die Seite mit noindex und die Adresse als Bild statt als Text.“ | `/impressum/` gebaut: Name, Kontakt-Hinweis, noindex, nicht in der Sitemap, Link im Footer. Platz für die Anschrift als Bild vorbereitet (siehe „Anschrift einfügen“) |
@@ -37,24 +37,25 @@ Bedenke: Das Bild liegt dann im öffentlichen Repo und auf der Seite. Es schütz
 - **`astro.config.mjs`:** Der Standard ohne `PH4_SITE` ist jetzt `https://ph4-sauerteig.de` mit Basis `/` (vorher `https://example.org`). Er wirkt nur auf die Sitemap lokaler Builds. Canonical, `og:url`, die Sitemap-Zeile in `robots.txt` und die Adresse im PDF kommen weiter nur, wenn `PH4_SITE` gesetzt ist, also im Workflow. So wirbt kein lokaler Build für eine Adresse, die noch nicht antwortet.
 - **Keine `CNAME`-Datei.** GitHub schreibt: Bei einem Deploy mit eigenem Actions-Workflow „no `CNAME` file is created, and any existing `CNAME` file is ignored and is not required“. Die Domain steht nur in den Pages-Einstellungen.
 
-**Umschalten, wenn die Domain gekauft ist (Reihenfolge so):**
+**Umschalten (Reihenfolge so).** Stand 23.12.: Schritt 1 bis 3 erledigt, offen sind Schritt 4 bis 7.
 
-1. Domain bestätigen (empfohlen, schützt vor Übernahme): GitHub › dein Profil › Settings › Pages › „Add a domain“, `ph4-sauerteig.de` eintragen, den angezeigten TXT-Eintrag (`_github-pages-challenge-valentinStoll.ph4-sauerteig.de`) beim Domain-Anbieter anlegen, dann „Verify“.
-2. DNS beim Anbieter (INWX). **Wichtig: Die MX-Einträge (und ein vorhandener SPF-TXT-Eintrag) des INWX-Mail-Pakets bleiben unverändert stehen**, sonst kommt an `kontakt@ph4-sauerteig.de` keine Mail mehr an. Nur die A-/AAAA-Einträge des Apex und `www` ändern; vorhandene A-/AAAA-/CNAME-Einträge von INWX (z. B. Parkseite) für Apex und `www` ersetzen, alles andere lassen:
+
+1. **Erledigt (23.12.):** `ph4-sauerteig.de` ist bei GitHub bestätigt. Domain bestätigen (empfohlen, schützt vor Übernahme): GitHub › dein Profil › Settings › Pages › „Add a domain“, `ph4-sauerteig.de` eintragen, den angezeigten TXT-Eintrag (`_github-pages-challenge-valentinStoll.ph4-sauerteig.de`) beim Domain-Anbieter anlegen, dann „Verify“.
+2. **Erledigt (23.12.):** bei INWX stehen die vier A- und vier AAAA-Einträge für den Apex und `www` als CNAME auf `valentinstoll.github.io`; die Mail-Einträge sind unverändert, die Mail kommt an. DNS beim Anbieter (INWX). **Wichtig: Die MX-Einträge (und ein vorhandener SPF-TXT-Eintrag) des INWX-Mail-Pakets bleiben unverändert stehen**, sonst kommt an `kontakt@ph4-sauerteig.de` keine Mail mehr an. Nur die A-/AAAA-Einträge des Apex und `www` ändern; vorhandene A-/AAAA-/CNAME-Einträge von INWX (z. B. Parkseite) für Apex und `www` ersetzen, alles andere lassen:
    - Apex `ph4-sauerteig.de`: vier A-Einträge `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` und vier AAAA-Einträge `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
    - `www`: CNAME auf `valentinstoll.github.io` (ohne `/ph4`).
    - Alte A-, AAAA- oder Weiterleitungs-Einträge des Anbieters für diese Namen löschen.
-3. Repo › Settings › Secrets and variables › Actions › Variables: `PH4_SITE=https://ph4-sauerteig.de` und `PH4_BASE=/`.
-4. Repo › Settings › Pages › Custom domain: `ph4-sauerteig.de` eintragen, Save. GitHub prüft das DNS. Die Weiterleitung zwischen `www` und Apex richtet GitHub selbst ein.
-5. Workflow neu starten (Actions › „Deploy to GitHub Pages“ › Run workflow, Felder leer). Ohne neuen Build stimmen Pfade und Canonical nicht.
-6. „Enforce HTTPS“ in Settings › Pages anhaken, sobald es geht (kann bis zu 24 h dauern, bis das Zertifikat da ist).
-7. Prüfen: `https://ph4-sauerteig.de/`, `https://www.ph4-sauerteig.de/` leitet um, `https://valentinstoll.github.io/ph4/` leitet um, `robots.txt` und `sitemap-index.xml` nennen die Domain.
+3. **Erledigt (23.12.):** die Variablen sind gesetzt. Repo › Settings › Secrets and variables › Actions › Variables: `PH4_SITE=https://ph4-sauerteig.de` und `PH4_BASE=/`.
+4. **Offen.** Repo › Settings › Pages › Custom domain: `ph4-sauerteig.de` eintragen, Save. GitHub prüft das DNS. Die Weiterleitung zwischen `www` und Apex richtet GitHub selbst ein.
+5. **Offen.** Workflow neu starten (Actions › „Deploy to GitHub Pages“ › Run workflow, Felder leer). Ohne neuen Build stimmen Pfade und Canonical nicht.
+6. **Offen.** „Enforce HTTPS“ in Settings › Pages anhaken, sobald es geht (kann bis zu 24 h dauern, bis das Zertifikat da ist).
+7. **Offen.** Prüfen: `https://ph4-sauerteig.de/`, `https://www.ph4-sauerteig.de/` leitet um, `https://valentinstoll.github.io/ph4/` leitet um, `robots.txt` und `sitemap-index.xml` nennen die Domain.
 
 Quelle: GitHub Docs, „Managing a custom domain for your GitHub Pages site“, https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site (abgerufen 2026-12-22).
 
 ### Datenschutz: was ergänzt ist
 
-Ergänzt nach Teil 2 (alles Entwurf, mit „entwurf“-Marke auf der Seite): Link zum Impressum, Anbieter GitHub B.V., Zweck und Rechtsgrundlage (Art. 6 Abs. 1 lit. f DSGVO), Übermittlung in die USA (Data Privacy Framework, Standardvertragsklauseln), Speicherdauer mit Link auf GitHubs Erklärung, Video lokal, `sessionStorage` der Navigation, externe Links, deine Rechte (Art. 15 bis 21), Beschwerderecht (Art. 77), Stand-Datum („Dezember 2026“). Die Mailadresse ist jetzt ein Link, sobald sie gesetzt ist.
+Ergänzt nach Teil 2: Link zum Impressum, Anbieter GitHub B.V., Zweck und Rechtsgrundlage (Art. 6 Abs. 1 lit. f DSGVO), Übermittlung in die USA (Data Privacy Framework, Standardvertragsklauseln), Speicherdauer mit Link auf GitHubs Erklärung, `sessionStorage` (Rezeptzeile und Lesezeichen), deine Rechte (Art. 15 bis 21), Beschwerderecht (Art. 77), Stand-Datum („Dezember 2026“), Mailadresse als Link. Am 23.12. auf Valentins Wunsch: keine Entwurfsmarken mehr, der Absatz „Links“ und die Sätze zu Schriften und Video sind gestrichen, die Überschrift heißt „Cookies und Tracking“; die drei Nullen bleiben.
 
 Der Test-Schalter `?transition=…` mit `localStorage` `ph4-transition` (Übergangsvarianten aus Aufgabe 5.3b) ist ausgebaut (Anpassung A5, 2026-12-22). Die Seite speichert im Browser nur noch, was die Erklärung nennt.
 
@@ -133,7 +134,7 @@ Der wichtigste Punkt: GitHub Pages ist mit einem kostenlosen Konto nur für **ö
 
 | Punkt | Wer | Aufwand |
 |---|---|---|
-| Domain `ph4-sauerteig.de` umschalten (gekauft; Schritte oben, „Domain“; MX bleiben) | Valentin | 30 min (dazu DNS-Wartezeit) |
+| Domain `ph4-sauerteig.de` umschalten: Schritt 4 bis 7 (1 bis 3 erledigt am 23.12.; Schritte oben, „Domain“; MX bleiben) | Valentin | 30 min (dazu DNS-Wartezeit) |
 | README für das Portfolio neu: was pH4 ist, Bild, Link zur Seite, Stack, wie man baut. Heute ist es eine knappe Entwickler-Notiz | Agent schreibt, Valentin gibt frei | 1 h |
 | ~~Lizenz festlegen~~ erledigt (L): `LICENSE` MIT für den Code, `CONTENT-LICENSE.md` für die Ausnahmen und fremde Lizenzen | – | – |
 | Repo-Beschreibung und Website-Feld auf GitHub, Themen (astro, sourdough) | Valentin | 5 min |
