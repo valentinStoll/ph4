@@ -1,0 +1,108 @@
+---
+/**
+ * N4-09 "Soll und Ist": the 404 page as a measured drawing of its own joke.
+ * The flat loaf (the baked still, squashed as today) lies under the dashed
+ * outline of the loaf it should have become; two measures say "soll" and
+ * "ist". Dashed means "expected" everywhere on the site, blue is the one
+ * measure. Text and button are the real page (layer base-404).
+ */
+import '../../../../styles/drawing.css';
+import Layer from './Layer.astro';
+import { withBase } from '../../../../lib/url';
+
+interface Props {
+  phone?: boolean;
+}
+
+const { phone = false } = Astro.props;
+const loafUrl = withBase('/assets/loaf-baked.webp');
+/** Shown loaf: width, the height it should have, and how flat it lies (as on the real 404). */
+const loafWidth = phone ? 300 : 520;
+const full = Math.round((loafWidth * 581) / 900);
+const flat = Math.round(full * 0.45);
+const pad = 46;
+const tick = 5;
+// The outline of the risen loaf, after its silhouette in the 900 × 581 frame.
+const outline =
+  'M22 352C8 250 120 96 330 44C520 2 760 60 850 250C900 360 880 470 800 520C640 590 300 580 110 500C50 470 28 410 22 352Z';
+---
+
+<div class:list={['nf', phone && 'nf--phone']}>
+  {phone ? (
+    <Layer name="base-404-phone" x={0} y={0} width={390} height={844} />
+  ) : (
+    <Layer name="base-404" x={0} y={0} width={1280} height={800} />
+  )}
+  <div class="nf__stage" style={`width: ${loafWidth + 2 * pad}px; height: ${full + 8}px;`}>
+    <img
+      class="nf__loaf"
+      src={loafUrl}
+      width="900"
+      height="581"
+      alt=""
+      style={`left: ${pad}px; width: ${loafWidth}px; height: ${full}px;`}
+    />
+    <svg
+      class="drawing nf__drawing"
+      viewBox={`0 0 ${loafWidth + 2 * pad} ${full + 8}`}
+      width={loafWidth + 2 * pad}
+      height={full + 8}
+    >
+      <g transform={`translate(${pad} 4) scale(${loafWidth / 900})`}>
+        <path class="drawing__hidden" d={outline}></path>
+      </g>
+      <path
+        class="drawing__thin"
+        d={`M${pad - 22} 8V${full + 4}M${pad - 22 - tick} 8h${2 * tick}M${pad - 22 - tick} ${full + 4}h${2 * tick}`}
+      ></path>
+      <path
+        class="drawing__measure"
+        d={`M${pad + loafWidth + 22} ${full + 4 - flat}V${full + 4}M${pad + loafWidth + 22 - tick} ${full + 4 - flat}h${2 * tick}M${pad + loafWidth + 22 - tick} ${full + 4}h${2 * tick}`}
+      ></path>
+      <text
+        class="drawing__label"
+        transform={`translate(${pad - 30} ${full / 2 + 4}) rotate(-90)`}
+        text-anchor="middle"
+      >
+        soll
+      </text>
+      <text
+        class="drawing__label"
+        transform={`translate(${pad + loafWidth + 36} ${full + 4 - flat / 2}) rotate(-90)`}
+        text-anchor="middle"
+      >
+        ist
+      </text>
+    </svg>
+  </div>
+</div>
+
+<style>
+  .nf {
+    position: absolute;
+    inset: 0;
+  }
+
+  .nf__stage {
+    position: absolute;
+    left: 652px;
+    top: 238px;
+  }
+
+  .nf__loaf {
+    position: absolute;
+    bottom: 4px;
+    transform: scaleY(0.45);
+    transform-origin: bottom;
+  }
+
+  .nf__drawing {
+    position: absolute;
+    inset: 0;
+  }
+
+  .nf--phone .nf__stage {
+    left: -1px;
+    top: 520px;
+  }
+</style>

@@ -1,0 +1,213 @@
+---
+/**
+ * N4-02 "Maßblatt": a recipe without a photo shows the loaf as a measured
+ * drawing in three views instead of an empty frame. The measures are the
+ * ones of the recipe (BR-02: ca. 25 × 20 cm, Höhe ca. 10 cm). Everything
+ * around the sheet is the real page (layer base-br-02).
+ */
+import '../../../../styles/drawing.css';
+import Layer from './Layer.astro';
+
+interface Props {
+  phone?: boolean;
+}
+
+const { phone = false } = Astro.props;
+
+// The loaf of BR-02 in cm (src/content/recipes/br-02-vollkornbrot.md).
+const LENGTH = 25;
+const WIDTH = 20;
+const HEIGHT = 10;
+/** Px per cm on the sheet. */
+const scale = phone ? 7.2 : 9;
+// Phone: the sheet also takes the room of the dimension line under the frame.
+const sheet = phone ? { width: 354, height: 318 } : { width: 555, height: 416 };
+
+const length = LENGTH * scale;
+const width = WIDTH * scale;
+const height = HEIGHT * scale;
+// Front view top left, plan under it, side view beside it: the three views
+// share their edges as on a drawing sheet.
+// Phone: no room for the side view, the width is measured at the plan.
+const front = { x: phone ? 76 : 62, y: phone ? 28 : 44 };
+const plan = { x: front.x, y: front.y + height + (phone ? 24 : 34) };
+const side = { x: front.x + length + 64, y: front.y };
+const widthMeasureX = plan.x + length + 24;
+
+/** A loaf seen from the side: flat on the base, rounded shoulders. */
+function dome(x: number, y: number, w: number, h: number): string {
+  const foot = h * 0.16;
+  return [
+    `M${x + foot} ${y + h}`,
+    `L${x + w - foot} ${y + h}`,
+    `Q${x + w} ${y + h} ${x + w} ${y + h - foot}`,
+    `C${x + w} ${y + h * 0.3} ${x + w * 0.78} ${y} ${x + w / 2} ${y}`,
+    `C${x + w * 0.22} ${y} ${x} ${y + h * 0.3} ${x} ${y + h - foot}`,
+    `Q${x} ${y + h} ${x + foot} ${y + h}Z`,
+  ].join('');
+}
+
+const planCentre = { x: plan.x + length / 2, y: plan.y + width / 2 };
+// The cut: one long, slightly curved stroke, off the middle.
+const cut = `M${plan.x + length * 0.14} ${planCentre.y + width * 0.1}Q${planCentre.x} ${planCentre.y - width * 0.34} ${plan.x + length * 0.88} ${planCentre.y - width * 0.02}`;
+// From the front the cut shows as the ear: a short lip standing off the top.
+const ear = `M${front.x + length * 0.34} ${front.y + height * 0.05}l${length * 0.2} ${-height * 0.1}l${length * 0.14} ${height * 0.09}`;
+const tick = 5;
+---
+
+<Layer
+  name={phone ? 'base-br-02-phone' : 'base-br-02'}
+  x={0}
+  y={0}
+  width={phone ? 390 : 1280}
+  height={phone ? 844 : 800}
+/>
+<div class:list={['rs mm-paper', phone && 'rs--phone']}>
+  <svg
+    class="drawing"
+    viewBox={`0 0 ${sheet.width} ${sheet.height}`}
+    width={sheet.width}
+    height={sheet.height}
+  >
+    <!-- centre lines -->
+    <path
+      class="drawing__axis"
+      d={`M${planCentre.x} ${front.y - 12}V${plan.y + width + 12}M${plan.x - 12} ${planCentre.y}H${plan.x + length + 12}`}
+    ></path>
+    <!-- front view -->
+    <path class="drawing__thin drawing__dots" d={dome(front.x, front.y, length, height)}></path>
+    <path class="drawing__thin" d={ear}></path>
+    {!phone && (
+      <>
+        <path
+          class="drawing__axis"
+          d={`M${side.x + width / 2} ${side.y - 12}V${side.y + height + 12}`}
+        />
+        <path class="drawing__thin drawing__dots" d={dome(side.x, side.y, width, height)} />
+        <path
+          class="drawing__edge"
+          d={`M${side.x - 14} ${side.y + height}H${side.x + width + 14}`}
+        />
+        <path
+          class="drawing__thin"
+          d={`M${side.x} ${side.y + height + 22}H${side.x + width}M${side.x} ${side.y + height + 22 - tick}v${2 * tick}M${side.x + width} ${side.y + height + 22 - tick}v${2 * tick}`}
+        />
+        <text
+          class="drawing__label"
+          x={side.x + width / 2}
+          y={side.y + height + 40}
+          text-anchor="middle"
+        >
+          ca. {WIDTH} cm
+        </text>
+      </>
+    )}
+    {phone && (
+      <>
+        <path
+          class="drawing__thin"
+          d={`M${widthMeasureX} ${plan.y}V${plan.y + width}M${widthMeasureX - tick} ${plan.y}h${2 * tick}M${widthMeasureX - tick} ${plan.y + width}h${2 * tick}`}
+        />
+        <text
+          class="drawing__label"
+          transform={`translate(${widthMeasureX + 16} ${planCentre.y}) rotate(-90)`}
+          text-anchor="middle"
+        >
+          ca. {WIDTH} cm
+        </text>
+      </>
+    )}
+    <!-- plan -->
+    <ellipse
+      class="drawing__thin drawing__dots"
+      cx={planCentre.x}
+      cy={planCentre.y}
+      rx={length / 2}
+      ry={width / 2}
+    ></ellipse>
+    <path class="drawing__edge" d={cut}></path>
+    <!-- base lines -->
+    <path
+      class="drawing__edge"
+      d={`M${front.x - 14} ${front.y + height}H${front.x + length + 14}`}
+    ></path>
+    <!-- measures: the length is the one blue measure -->
+    <path
+      class="drawing__measure"
+      d={`M${plan.x} ${plan.y + width + 22}H${plan.x + length}M${plan.x} ${plan.y + width + 22 - tick}v${2 * tick}M${plan.x + length} ${plan.y + width + 22 - tick}v${2 * tick}`}
+    ></path>
+    <path
+      class="drawing__thin"
+      d={`M${front.x - 24} ${front.y}V${front.y + height}M${front.x - 24 - tick} ${front.y}h${2 * tick}M${front.x - 24 - tick} ${front.y + height}h${2 * tick}`}
+    ></path>
+    <text class="drawing__label" x={planCentre.x} y={plan.y + width + 40} text-anchor="middle">
+      ca. {LENGTH} cm
+    </text>
+    <text
+      class="drawing__label"
+      transform={`translate(${front.x - 32} ${front.y + height / 2}) rotate(-90)`}
+      text-anchor="middle"
+    >
+      ca. {HEIGHT} cm
+    </text>
+    {!phone && (
+      <>
+        <text class="drawing__label rs__code" x={side.x} y={plan.y + 46}>
+          BR-02
+        </text>
+        <text class="drawing__label" x={side.x} y={plan.y + 62}>
+          vollkornbrot
+        </text>
+        <text class="drawing__label" x={side.x} y={plan.y + 78}>
+          von vorn, von oben,
+        </text>
+        <text class="drawing__label" x={side.x} y={plan.y + 94}>
+          von der seite
+        </text>
+      </>
+    )}
+  </svg>
+  <span class="photo-pending-tag rs__pending">foto folgt</span>
+</div>
+{phone && <Layer name="tag-br-02-phone" x={242} y={285} width={132} height={83} />}
+
+<style>
+  .rs {
+    position: absolute;
+    left: 685px;
+    top: 97px;
+    width: 555px;
+    height: 416px;
+    border: var(--rule) solid var(--ink);
+    --drawing-paper: var(--sheet);
+  }
+
+  .rs svg {
+    position: absolute;
+    left: -2px;
+    top: -2px;
+  }
+
+  .rs__code {
+    text-transform: none;
+  }
+
+  .rs__pending {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .rs--phone {
+    left: 18px;
+    top: 308px;
+    width: 354px;
+    height: 318px;
+  }
+
+  .rs--phone .rs__pending {
+    right: auto;
+    left: 8px;
+    bottom: 8px;
+  }
+</style>

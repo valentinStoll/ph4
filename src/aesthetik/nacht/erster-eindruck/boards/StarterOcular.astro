@@ -1,0 +1,228 @@
+---
+/**
+ * N4-04 "Dunkelfeld": the first thing on the starter page is what lives in
+ * the starter, seen through the microscope in dark field: one large black
+ * disc, the cells light. The same schema and the same true scale as the
+ * small culture field of the page (starter/cultureField.ts: 4px per µm,
+ * 100 rods per yeast cell), only nine times the field (darkField.ts). The jar with its
+ * three rows follows on the first scroll, unchanged.
+ */
+import BoardNav from './BoardNav.astro';
+import Layer from './Layer.astro';
+import TypePlate from '../../../../components/starter/TypePlate.astro';
+import { getStarter } from '../../../../lib/recipes';
+import {
+  PX_PER_MICROMETRE,
+  RODS_PER_YEAST,
+  SCALE_BAR_MICROMETRES,
+} from '../../../../components/starter/cultureField';
+import { darkField, ROD_WIDTH } from '../darkField';
+
+interface Props {
+  phone?: boolean;
+}
+
+const { phone = false } = Astro.props;
+const starter = (await getStarter()).data;
+
+const radius = phone ? 196 : 306;
+const field = darkField(radius, phone ? 4 : 9, phone ? 44 : 4);
+const size = radius * 2 + 4;
+const bar = SCALE_BAR_MICROMETRES * PX_PER_MICROMETRE;
+---
+
+<div class:list={['so', phone && 'so--phone']}>
+  <BoardNav />
+  <span class="so__code t-stencil">{starter.code}</span>
+  <p class="so__name t-display">{starter.title}</p>
+  <p class="so__lead">{starter.subtitle}</p>
+  <div class="so__plate">
+    <TypePlate
+      code={starter.code}
+      flour={starter.flour}
+      ratio={starter.feeding.ratio}
+      storage={starter.feeding.storage}
+    />
+  </div>
+  {!phone && <Layer name="tag-st-00" x={262} y={400} width={274} height={235} />}
+  <svg
+    class="so__field"
+    viewBox={`${-size / 2} ${-size / 2} ${size} ${size}`}
+    width={size}
+    height={size}
+  >
+    <circle class="so__disc" r={radius}></circle>
+    <path
+      class="so__rods"
+      d={field.rodPath}
+      stroke-width={ROD_WIDTH}
+      data-rods={field.rodCount}
+    ></path>
+    {field.yeasts.map((yeast) => (
+      <g transform={`translate(${yeast.x} ${yeast.y}) rotate(${yeast.rotation})`}>
+        <ellipse class="so__yeast" rx={field.yeastRadii.rx} ry={field.yeastRadii.ry} />
+        <circle class="so__vacuole" cx="-2" cy="3" r="5" />
+        {yeast.bud && (
+          <ellipse class="so__yeast" cx="0" cy={-field.yeastRadii.ry - 5} rx="5" ry="5.5" />
+        )}
+      </g>
+    ))}
+  </svg>
+  <div class="so__bar" style={`width: ${bar}px;`}>
+    <span>10 µm</span>
+  </div>
+  <p class="so__label fv-mono">
+    1 hefe auf {RODS_PER_YEAST}
+    {phone ? <br /> : ' '}milchsäurebakterien
+  </p>
+</div>
+
+<style>
+  .so {
+    position: absolute;
+    inset: 0;
+  }
+
+  .so__code {
+    position: absolute;
+    left: 40px;
+    top: 100px;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .so__name {
+    position: absolute;
+    left: 40px;
+    top: 126px;
+    margin: 0;
+    font-size: 112px;
+    line-height: 0.9;
+    letter-spacing: var(--track-name);
+  }
+
+  .so__lead {
+    position: absolute;
+    left: 40px;
+    top: 244px;
+    width: 420px;
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.45;
+  }
+
+  .so__plate {
+    position: absolute;
+    left: 40px;
+    top: 430px;
+  }
+
+  .so__plate :global(.type-plate) {
+    --type-plate-scale: 0.62;
+  }
+
+  .so__field {
+    position: absolute;
+    left: 614px;
+    top: 112px;
+    overflow: visible;
+  }
+
+  .so__disc {
+    fill: var(--ink);
+  }
+
+  .so__rods {
+    fill: none;
+    stroke: var(--paper);
+    stroke-linecap: round;
+  }
+
+  .so__yeast {
+    fill: var(--ink);
+    stroke: var(--paper);
+    stroke-width: 1.5px;
+  }
+
+  .so__vacuole {
+    fill: none;
+    stroke: var(--paper);
+    stroke-width: 1px;
+  }
+
+  /* The one blue: the measure, outside the disc where blue reads. */
+  .so__bar {
+    position: absolute;
+    left: 640px;
+    top: 742px;
+    height: 9px;
+    border: solid var(--accent);
+    border-width: 0 2px 2px;
+  }
+
+  .so__bar span {
+    position: absolute;
+    left: calc(100% + 10px);
+    top: -1px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .so__label {
+    position: absolute;
+    margin: 0;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .so__label {
+    left: 790px;
+    top: 739px;
+  }
+
+  .so--phone .so__code {
+    left: 18px;
+    top: 74px;
+  }
+
+  .so--phone .so__name {
+    left: 18px;
+    top: 96px;
+    font-size: 72px;
+  }
+
+  .so--phone .so__lead {
+    left: 18px;
+    top: 176px;
+    width: 354px;
+    font-size: 16px;
+  }
+
+  .so--phone .so__plate {
+    left: 268px;
+    top: 86px;
+  }
+
+  .so--phone .so__plate :global(.type-plate) {
+    --type-plate-scale: 0.33;
+  }
+
+  .so--phone .so__field {
+    left: 46px;
+    top: 290px;
+  }
+
+  .so--phone .so__bar {
+    left: 18px;
+    top: 690px;
+  }
+
+  .so--phone .so__label {
+    left: 130px;
+    top: 686px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+</style>

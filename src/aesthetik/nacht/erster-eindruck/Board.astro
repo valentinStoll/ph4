@@ -1,0 +1,121 @@
+---
+/**
+ * One screen of the test page "Erster Eindruck": a first view at a fixed
+ * size (1280 × 800 or 390 × 844), scaled down to the width it gets. Either
+ * the real page in a frame (`src`, "heute") or a drawn draft (the slot).
+ * The scale is set by fitBoards.ts; without script the board keeps its size
+ * and its frame scrolls sideways.
+ */
+interface Props {
+  /** "heute" or "entwurf": the word in the caption. */
+  kind: 'heute' | 'entwurf';
+  phone?: boolean;
+  /** Real page for the frame, with base. */
+  src?: string;
+  /** What the frame shows, for its title. */
+  name: string;
+  /** Extra words in the caption. */
+  note?: string;
+}
+
+const { kind, phone = false, src, name, note } = Astro.props;
+const width = phone ? 390 : 1280;
+const height = phone ? 844 : 800;
+---
+
+<figure class:list={['board', phone && 'board--phone', `board--${kind}`]}>
+  <figcaption class="t-mono board__caption">
+    <span class:list={['board__kind', kind === 'entwurf' && 'board__kind--draft']}>{kind}</span>
+    <span>
+      {width} × {height}
+      {note ? `, ${note}` : ''}
+    </span>
+  </figcaption>
+  <div
+    class="board__window"
+    data-board
+    style={`--board-w: ${width}; --board-h: ${height};`}
+    tabindex={src ? undefined : 0}
+    role={src ? undefined : 'img'}
+    aria-label={src ? undefined : `Entwurf: ${name}, ${width} Pixel breit`}
+  >
+    <div class="board__sheet" data-board-sheet>
+      {src ? (
+        <iframe
+          src={src}
+          title={`Heute: ${name}, ${width} Pixel breit`}
+          width={width}
+          height={height}
+          loading="lazy"
+          tabindex="-1"
+        />
+      ) : (
+        <div class:list={['fv', phone && 'fv--phone']} aria-hidden="true">
+          <slot />
+        </div>
+      )}
+    </div>
+  </div>
+</figure>
+
+<style>
+  .board {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .board--phone {
+    width: min(100%, 390px);
+  }
+
+  .board__caption {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .board__kind {
+    padding: 2px 6px;
+    border: var(--rule-thin) solid var(--ink);
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .board__kind--draft {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .board__window {
+    --board-scale: 1;
+    position: relative;
+    width: 100%;
+    height: calc(var(--board-h) * var(--board-scale) * 1px + 4px);
+    overflow: auto hidden;
+    border: var(--rule) solid var(--ink);
+  }
+
+  .board__window[data-fitted] {
+    overflow: hidden;
+  }
+
+  .board__sheet {
+    width: calc(var(--board-w) * 1px);
+    height: calc(var(--board-h) * 1px);
+    transform: scale(var(--board-scale));
+    transform-origin: 0 0;
+  }
+
+  .board iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* The real page in the frame is for looking, not for getting lost in. */
+  .board--heute iframe {
+    pointer-events: none;
+  }
+</style>

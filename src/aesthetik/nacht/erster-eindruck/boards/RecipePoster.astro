@@ -1,0 +1,189 @@
+---
+/**
+ * N4-03 "Plakatkopf": the head of a recipe as a poster. A black slab from
+ * the top edge, the name set across the whole width in paper, the photo
+ * (uncropped, its own ratio) stands half on the slab and half on the wall.
+ * Texts, measures and photo are the ones of BR-05; the row of flour toggles
+ * below is the real one (layer strip-br-05).
+ */
+import BoardNav from './BoardNav.astro';
+import Layer from './Layer.astro';
+import { getVisibleRecipes } from '../../../../lib/recipes';
+import { resolvePhoto } from '../../../../lib/photos';
+
+interface Props {
+  phone?: boolean;
+}
+
+const { phone = false } = Astro.props;
+const entry = (await getVisibleRecipes()).find((recipe) => recipe.data.code === 'BR-05');
+if (!entry) throw new Error('RecipePoster: BR-05 is not a visible recipe');
+const recipe = entry.data;
+if (!recipe.photos) throw new Error('RecipePoster: BR-05 has no photos');
+const photo = resolvePhoto(recipe.photos.loaf);
+const duration = recipe.plans[0].duration;
+// The name breaks where the real page breaks it on a phone.
+const [firstLine, secondLine] = ['Sauerteig-', 'Toast'];
+---
+
+<div class:list={['rp', phone && 'rp--phone']}>
+  <div class="rp__slab"></div>
+  <BoardNav />
+  <span class="rp__code t-stencil">{recipe.code}</span>
+  <span class="rp__duration fv-mono">{duration}</span>
+  {phone ? (
+    <p class="rp__name t-display">
+      <span data-fit="354" data-fit-parent>
+        {firstLine}
+      </span>
+      <br />
+      {secondLine}
+    </p>
+  ) : (
+    <p class="rp__name t-display">
+      <span data-fit="1200" data-fit-parent>
+        {recipe.title}
+      </span>
+    </p>
+  )}
+  <p class="rp__subtitle">{recipe.subtitle}</p>
+  <img
+    class="rp__photo"
+    src={photo.src}
+    width={photo.width}
+    height={photo.height}
+    alt=""
+    loading="lazy"
+  />
+  <div class="fv-dim rp__dim">
+    <span>form 21,5 × 12 cm, höhe 11 cm</span>
+  </div>
+  {phone ? (
+    <>
+      <Layer name="tag-br-05-phone" x={254} y={250} width={132} height={83} />
+      <Layer name="bar-br-05-phone" x={0} y={786} width={390} height={58} />
+    </>
+  ) : (
+    <>
+      <Layer name="tag-br-05" x={446} y={384} width={274} height={248} />
+      <Layer name="strip-br-05" x={0} y={694} width={1280} height={222} />
+    </>
+  )}
+</div>
+
+<style>
+  .rp {
+    position: absolute;
+    inset: 0;
+  }
+
+  .rp__slab {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 416px;
+    background: var(--ink);
+  }
+
+  .rp__code {
+    position: absolute;
+    left: 40px;
+    top: 92px;
+    color: var(--paper);
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .rp__duration {
+    position: absolute;
+    right: 40px;
+    top: 94px;
+    color: var(--paper);
+  }
+
+  .rp__name {
+    position: absolute;
+    left: 40px;
+    top: 122px;
+    margin: 0;
+    color: var(--paper);
+    font-size: 168px;
+    line-height: 0.86;
+    white-space: nowrap;
+  }
+
+  .rp__name span {
+    display: inline-block;
+  }
+
+  /* Phone: the second line takes the size the first one was fitted to. */
+  .rp__name span[data-fit] {
+    font-size: 1em;
+  }
+
+  .rp__subtitle {
+    position: absolute;
+    left: 40px;
+    top: 304px;
+    width: 400px;
+    margin: 0;
+    color: var(--paper);
+    font-size: 20px;
+    line-height: 1.45;
+  }
+
+  .rp__photo {
+    position: absolute;
+    left: 760px;
+    top: 290px;
+    width: 480px;
+    height: auto;
+  }
+
+  .rp__dim {
+    position: absolute;
+    left: 760px;
+    top: 664px;
+    width: 480px;
+  }
+
+  .rp--phone .rp__slab {
+    height: 356px;
+  }
+
+  .rp--phone .rp__code {
+    left: 18px;
+    top: 70px;
+  }
+
+  .rp--phone .rp__duration {
+    right: 18px;
+    top: 72px;
+  }
+
+  .rp--phone .rp__name {
+    left: 18px;
+    top: 96px;
+    font-size: 84px;
+  }
+
+  .rp--phone .rp__subtitle {
+    left: 18px;
+    top: 590px;
+    width: 354px;
+    color: var(--ink);
+    font-size: 17px;
+  }
+
+  .rp--phone .rp__photo {
+    left: 18px;
+    top: 262px;
+    width: 354px;
+  }
+
+  .rp--phone .rp__dim {
+    left: 18px;
+    top: 540px;
+    width: 354px;
+  }
+</style>

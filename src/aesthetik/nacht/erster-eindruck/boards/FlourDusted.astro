@@ -1,0 +1,98 @@
+---
+/**
+ * N4-05 "Durch die Schablone": the title of the flour page is dusted with
+ * flour through a stencil onto a black slab, as bakers dust a mark onto a
+ * loaf. The letters are single specks (flourTitle.ts draws them on a canvas,
+ * seeded, still), and a little flour lies beside the edges. Code, intro,
+ * chapter fields and the sieve drawing are the real ones (layers).
+ */
+import BoardNav from './BoardNav.astro';
+import Layer from './Layer.astro';
+import { FLOUR_PAGE } from '../../../../content/site';
+
+interface Props {
+  phone?: boolean;
+}
+
+const { phone = false } = Astro.props;
+const canvas = phone
+  ? { width: 390, height: 300, fontSize: 168, x: 16, baseline: 238 }
+  : { width: 860, height: 470, fontSize: 306, x: 36, baseline: 384 };
+---
+
+<div class:list={['fd', phone && 'fd--phone']}>
+  <div class="fd__slab"></div>
+  <BoardNav />
+  <span class="fd__code t-stencil">{FLOUR_PAGE.code}</span>
+  <canvas
+    class="fd__title"
+    width={canvas.width * 2}
+    height={canvas.height * 2}
+    style={`width: ${canvas.width}px; height: ${canvas.height}px;`}
+    data-flour-title={FLOUR_PAGE.title}
+    data-font-size={canvas.fontSize}
+    data-x={canvas.x}
+    data-baseline={canvas.baseline}
+  >
+    {FLOUR_PAGE.title}
+  </canvas>
+  {phone ? (
+    <>
+      <Layer name="flour-intro-phone" x={18} y={282} width={354} height={139} />
+      <Layer name="flour-index-phone" x={18} y={438} width={354} height={148} />
+      <Layer name="flour-rest-phone" x={0} y={596} width={390} height={348} />
+    </>
+  ) : (
+    <>
+      <Layer name="flour-intro" x={40} y={436} width={611} height={116} />
+      <Layer name="flour-index" x={40} y={584} width={640} height={101} />
+      <Layer name="sieve" x={772} y={300} width={482} height={289} />
+      <Layer name="flour-rest" x={0} y={716} width={1280} height={240} />
+    </>
+  )}
+</div>
+
+<style>
+  .fd {
+    position: absolute;
+    inset: 0;
+  }
+
+  .fd__slab {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 736px;
+    height: 404px;
+    background: var(--ink);
+  }
+
+  .fd__code {
+    position: absolute;
+    left: 40px;
+    top: 96px;
+    color: var(--paper);
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .fd__title {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-weight: 900;
+  }
+
+  .fd--phone .fd__slab {
+    width: 390px;
+    height: 258px;
+  }
+
+  .fd--phone .fd__code {
+    left: 18px;
+    top: 74px;
+  }
+</style>

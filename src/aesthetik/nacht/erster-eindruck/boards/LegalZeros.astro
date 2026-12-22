@@ -1,0 +1,94 @@
+---
+/**
+ * N4-08 "Dreimal null": the privacy page says its three facts as three
+ * large stencil zeros before the first sentence: no cookies, no tracking,
+ * no fonts from other servers. Head and sections are the real page (layers);
+ * the sections only move down.
+ */
+import Layer from './Layer.astro';
+
+interface Props {
+  phone?: boolean;
+}
+
+const { phone = false } = Astro.props;
+// TODO(valentin): drafts, the three words under the zeros (after the
+// sentence under "Cookies, Tracking und Schriften").
+const DRAFT_FACTS = ['cookies', 'tracking', 'schriften von fremden servern'];
+---
+
+<div class:list={['lz', phone && 'lz--phone']}>
+  {phone ? (
+    <Layer name="base-legal-phone" x={0} y={0} width={390} height={150} />
+  ) : (
+    <Layer name="base-legal" x={0} y={0} width={1280} height={240} />
+  )}
+  <ul class="lz__facts">
+    {DRAFT_FACTS.map((fact) => (
+      <li>
+        <span class="lz__zero t-stencil">0</span>
+        <span class="lz__word fv-mono">{fact}</span>
+      </li>
+    ))}
+  </ul>
+  {phone ? (
+    <Layer name="legal-sections-phone" x={18} y={560} width={354} height={514} />
+  ) : (
+    <Layer name="legal-sections" x={40} y={590} width={1200} height={511} />
+  )}
+</div>
+
+<style>
+  .lz {
+    position: absolute;
+    inset: 0;
+  }
+
+  .lz__facts {
+    position: absolute;
+    left: 40px;
+    top: 272px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 1200px;
+    margin: 0;
+    padding: 0 0 22px;
+    list-style: none;
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .lz__facts li {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .lz__zero {
+    margin-left: -0.04em;
+    font-size: 280px;
+    line-height: 0.78;
+  }
+
+  .lz--phone .lz__facts {
+    left: 18px;
+    top: 164px;
+    grid-template-columns: 1fr;
+    width: 354px;
+    padding-bottom: 14px;
+  }
+
+  .lz--phone .lz__facts li {
+    flex-direction: row;
+    gap: 16px;
+    align-items: flex-end;
+    padding: 8px 0;
+  }
+
+  .lz--phone .lz__zero {
+    font-size: 132px;
+  }
+
+  .lz--phone .lz__word {
+    padding-bottom: 6px;
+  }
+</style>

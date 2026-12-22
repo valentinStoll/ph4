@@ -1,0 +1,211 @@
+---
+/**
+ * N4-01 "Der Laib steht vor der Wand": the wordmark is painted on the wall,
+ * almost twice as large as today, and the loaf stands in front of it and
+ * covers part of the "4", as a head covers the masthead on a magazine cover.
+ * The loaf is the baked still of the real one; its body is closed with the
+ * wall's own concrete (assets/loaf-mask.webp, make-loaf-mask.mjs).
+ */
+import BoardNav from './BoardNav.astro';
+import { HOME_INTRO, SITE_NOTES } from '../../../../content/site';
+import { withBase } from '../../../../lib/url';
+import maskUrl from '../assets/loaf-mask.webp?url';
+
+interface Props {
+  phone?: boolean;
+}
+
+const { phone = false } = Astro.props;
+const loafUrl = withBase('/assets/loaf-baked.webp');
+---
+
+<div class:list={['hf', phone && 'hf--phone']} style={`--hf-mask: url("${maskUrl}");`}>
+  <BoardNav />
+  <p class="hf__word t-stencil">
+    <span data-fit={phone ? 354 : 980}>pH4</span>
+  </p>
+  <p class="fv-hand hf__note-name">
+    {HOME_INTRO.wordmarkNote}
+    <svg
+      class="fv-arrow hf__arrow-name"
+      viewBox={phone ? '0 0 44 180' : '0 0 60 40'}
+      width={phone ? 44 : 60}
+      height={phone ? 180 : 40}
+    >
+      {phone ? (
+        <path d="M40 176 C10 170 2 90 14 6 M14 6 l-7 9 M14 6 l5 10" />
+      ) : (
+        <path d="M54 8 C38 4 22 10 8 24 M8 24 l3 -10 M8 24 l10 -2" />
+      )}
+    </svg>
+  </p>
+  <div class="hf__loaf">
+    <span class="hf__body"></span>
+    <img src={loafUrl} width="900" height="581" alt="" />
+  </div>
+  <p class="fv-hand hf__note-loaf">
+    {SITE_NOTES.loafNote.map((line, index) => (
+      <>
+        {index > 0 && <br />}
+        {line}
+      </>
+    ))}
+    <svg class="fv-arrow hf__arrow-loaf" viewBox="0 0 50 90" width="50" height="90">
+      <path d="M6 4 C34 6 44 40 38 84 M38 84 l-7 -8 M38 84 l6 -9" />
+    </svg>
+  </p>
+  <div class="fv-dim hf__dim">
+    <span>ca. 25 × 20 cm</span>
+  </div>
+  <p class="hf__lead">{HOME_INTRO.lead}</p>
+</div>
+
+<style>
+  .hf {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hf__word {
+    position: absolute;
+    left: 34px;
+    top: 78px;
+    margin: 0;
+    font-size: 0;
+    line-height: 0;
+    white-space: nowrap;
+  }
+
+  /* The size is set to the measure by fitBoards.ts; this is the size it lands on. */
+  .hf__word span {
+    display: inline-block;
+    font-size: 640px;
+    line-height: 0.8;
+  }
+
+  .hf__loaf {
+    --x: 652px;
+    --y: 370px;
+    --w: 600px;
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    aspect-ratio: 900 / 581;
+  }
+
+  .hf__loaf img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* The body of the loaf: the same concrete as the wall, in register with it. */
+  .hf__body {
+    position: absolute;
+    inset: 0;
+    background-color: var(--concrete-tint);
+    background-image: var(--fv-concrete);
+    background-blend-mode: multiply;
+    background-size: 1024px 1024px;
+    background-position: calc(-1 * var(--x)) calc(-1 * var(--y));
+    mask-image: var(--hf-mask);
+    mask-size: 100% 100%;
+    -webkit-mask-image: var(--hf-mask);
+    -webkit-mask-size: 100% 100%;
+  }
+
+  .hf__note-name {
+    position: absolute;
+    left: 1076px;
+    top: 104px;
+    width: 180px;
+    font-size: 25px;
+    transform: rotate(-2.6deg);
+  }
+
+  .hf__arrow-name {
+    position: absolute;
+    left: -14px;
+    top: 100%;
+  }
+
+  .hf__note-loaf {
+    position: absolute;
+    left: 1010px;
+    top: 262px;
+    font-size: 25px;
+    transform: rotate(-3deg);
+    white-space: nowrap;
+  }
+
+  .hf__arrow-loaf {
+    position: absolute;
+    left: 86%;
+    top: 62%;
+  }
+
+  .hf__dim {
+    position: absolute;
+    left: 652px;
+    top: 766px;
+    width: 588px;
+  }
+
+  .hf__lead {
+    position: absolute;
+    left: 40px;
+    top: 648px;
+    width: 540px;
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.45;
+  }
+
+  .hf--phone .hf__word {
+    left: 16px;
+    top: 62px;
+  }
+
+  .hf--phone .hf__word span {
+    font-size: 224px;
+  }
+
+  .hf--phone .hf__loaf {
+    --x: 74px;
+    --y: 196px;
+    --w: 326px;
+  }
+
+  .hf--phone .hf__note-name {
+    left: 62px;
+    top: 452px;
+    width: 300px;
+    font-size: 20px;
+    transform: rotate(-2deg);
+  }
+
+  .hf--phone .hf__arrow-name {
+    left: -44px;
+    top: auto;
+    bottom: 30%;
+  }
+
+  .hf--phone .hf__note-loaf {
+    display: none;
+  }
+
+  .hf--phone .hf__dim {
+    left: 74px;
+    top: 414px;
+    width: 298px;
+  }
+
+  .hf--phone .hf__lead {
+    left: 18px;
+    top: 530px;
+    width: 354px;
+    font-size: 17px;
+  }
+</style>

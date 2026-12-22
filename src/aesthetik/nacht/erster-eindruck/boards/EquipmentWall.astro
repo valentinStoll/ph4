@@ -1,0 +1,144 @@
+---
+/**
+ * N4-07 "Werkzeugwand": the equipment gets a first view of its own instead
+ * of an answer inside a question: one black plate, the eight pieces as light
+ * line drawings on two base lines, all at one scale. The drawings are the
+ * real EquipmentFigure, unchanged, with the colours of the plate; names,
+ * measures and details are the ones of the answer "Welches Equipment
+ * benutze ich?".
+ */
+import EquipmentFigure from '../../../../components/EquipmentFigure.astro';
+import { getGeneralFaq } from '../../../../lib/recipes';
+
+interface Props {
+  phone?: boolean;
+}
+
+const { phone = false } = Astro.props;
+const pieces = (await getGeneralFaq()).find((entry) => entry.equipment)?.equipment;
+if (!pieces) throw new Error('EquipmentWall: no equipment in the general FAQ');
+const number = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<div class:list={['ew', phone && 'ew--phone']}>
+  <p class="ew__heading t-display">Equipment</p>
+  <p class="ew__count fv-mono">{pieces.length} teile, ein maßstab</p>
+  <ul class="ew__plate">
+    {pieces.map((piece, index) => (
+      <li>
+        <span class="ew__number fv-mono">{number(index)}</span>
+        <span class="ew__figure">
+          <EquipmentFigure kind={piece.kind} width={piece.width} height={piece.height} />
+        </span>
+        <span class="ew__name t-display">{piece.name}</span>
+        {piece.detail && <span class="ew__detail fv-mono">{piece.detail}</span>}
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .ew {
+    position: absolute;
+    inset: 0;
+    padding: 44px 40px 0;
+  }
+
+  .ew__heading {
+    margin: 0;
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: var(--track-name);
+  }
+
+  .ew__count {
+    position: absolute;
+    right: 40px;
+    top: 84px;
+    margin: 0;
+  }
+
+  /* The plate: ink is paper and paper is ink for everything drawn on it. */
+  .ew__plate {
+    --ink: #f0eee9;
+    --drawing-paper: #0a0a0a;
+    --paper: #0a0a0a;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 30px 0 0;
+    padding: 18px 28px 26px;
+    list-style: none;
+    background: #0a0a0a;
+    color: #f0eee9;
+  }
+
+  .ew__plate li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 0 20px;
+  }
+
+  .ew__number {
+    position: absolute;
+    left: 0;
+    top: 22px;
+    font-size: 10px;
+  }
+
+  .ew__figure {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: 128px;
+    zoom: 1.3;
+  }
+
+  .ew__name {
+    margin-top: 12px;
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .ew__detail {
+    margin-top: 6px;
+    font-size: 11px;
+  }
+
+  .ew--phone {
+    padding: 28px 18px 0;
+  }
+
+  .ew--phone .ew__heading {
+    font-size: 44px;
+  }
+
+  .ew--phone .ew__count {
+    position: static;
+    margin-top: 8px;
+  }
+
+  .ew--phone .ew__plate {
+    grid-template-columns: repeat(2, 1fr);
+    margin: 16px -18px 0;
+    padding: 6px 12px 20px;
+  }
+
+  .ew--phone .ew__plate li {
+    padding: 16px 0 10px;
+  }
+
+  .ew--phone .ew__figure {
+    height: 150px;
+    zoom: 0.92;
+  }
+
+  .ew--phone .ew__name {
+    font-size: 19px;
+  }
+
+  .ew--phone .ew__detail {
+    font-size: 10px;
+  }
+</style>

@@ -1,0 +1,214 @@
+---
+/**
+ * N4-06 "Register": the first view of "Was ich gelernt habe" is the index of
+ * the whole section, as the contents page of a monograph: four columns, a
+ * number per group, every question on one screen. Questions, groups and
+ * kinds are the real ones (general FAQ); a mark before a question is its kind.
+ */
+import { getGeneralFaq, getLessonTopics, type FaqTag } from '../../../../lib/recipes';
+
+interface Props {
+  phone?: boolean;
+}
+
+const { phone = false } = Astro.props;
+const entries = await getGeneralFaq();
+const topics = getLessonTopics(entries);
+const KINDS: FaqTag[] = ['ging schief', 'abkürzung', 'faustregel'];
+const kindClass = (tag?: FaqTag) => (tag ? `fr__mark--${KINDS.indexOf(tag)}` : 'fr__mark--none');
+const number = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<div class:list={['fr', phone && 'fr--phone']}>
+  <p class="fr__heading t-display">Was ich gelernt habe</p>
+  <p class="fr__key fv-mono">
+    {KINDS.map((kind) => (
+      <span>
+        <i class:list={['fr__mark', kindClass(kind)]} />
+        {kind} {entries.filter((entry) => entry.tag === kind).length}
+      </span>
+    ))}
+  </p>
+  <div class="fr__columns">
+    {topics.map(({ topic, entries: questions }, index) => (
+      <section class="fr__column">
+        <header>
+          <span class="fr__number t-stencil">{number(index)}</span>
+          <span class="fr__count fv-mono">{questions.length} fragen</span>
+          <span class="fr__topic t-display">{topic}</span>
+        </header>
+        <ol>
+          {questions.map((entry) => (
+            <li>
+              <i class:list={['fr__mark', kindClass(entry.tag)]} />
+              <span>{entry.question}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</div>
+
+<style>
+  .fr {
+    position: absolute;
+    inset: 0;
+    padding: 44px 40px 0;
+  }
+
+  .fr__heading {
+    margin: 0;
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: var(--track-name);
+  }
+
+  .fr__key {
+    position: absolute;
+    right: 40px;
+    top: 84px;
+    display: flex;
+    gap: 22px;
+    margin: 0;
+  }
+
+  .fr__key span {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+  }
+
+  /* The kind of a question as a small mark: blue, ink, open. */
+  .fr__mark {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--ink);
+  }
+
+  .fr__mark--0 {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  .fr__mark--1 {
+    background: var(--paper);
+  }
+
+  .fr__mark--2 {
+    background: var(--ink);
+  }
+
+  .fr__mark--none {
+    border-color: transparent;
+  }
+
+  .fr__columns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 32px;
+    margin-top: 34px;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .fr__column header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    padding-top: 14px;
+  }
+
+  .fr__number {
+    font-size: 168px;
+    line-height: 0.8;
+  }
+
+  .fr__count {
+    justify-self: end;
+    padding-top: 2px;
+  }
+
+  .fr__topic {
+    grid-column: 1 / -1;
+    min-height: 60px;
+    margin-top: 12px;
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .fr__column ol {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .fr__column li {
+    display: grid;
+    grid-template-columns: 9px 1fr;
+    gap: 10px;
+    align-items: baseline;
+    padding: 9px 0 10px;
+    border-bottom: var(--rule-thin) solid var(--rule-soft);
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .fr--phone {
+    padding: 28px 18px 0;
+  }
+
+  .fr--phone .fr__heading {
+    font-size: 44px;
+    line-height: 0.95;
+  }
+
+  .fr--phone .fr__key {
+    position: static;
+    gap: 14px;
+    margin-top: 14px;
+    font-size: 10px;
+  }
+
+  .fr--phone .fr__columns {
+    grid-template-columns: 1fr;
+    margin-top: 18px;
+  }
+
+  .fr--phone .fr__column header {
+    grid-template-columns: 96px 1fr auto;
+    align-items: center;
+    padding: 12px 0 10px;
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .fr--phone .fr__number {
+    font-size: 72px;
+    line-height: 0.8;
+  }
+
+  .fr--phone .fr__topic {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+    margin: 0;
+    font-size: 26px;
+  }
+
+  .fr--phone .fr__count {
+    grid-column: 3;
+    grid-row: 1;
+    padding: 0;
+  }
+
+  /* Phone: the first group lies open, the others are their head only. */
+  .fr--phone .fr__column ol {
+    margin: 0;
+    border-top: 0;
+  }
+
+  .fr--phone .fr__column:not(:first-child) ol {
+    display: none;
+  }
+</style>

@@ -1,0 +1,574 @@
+---
+/**
+ * Test page /aesthetik/nacht/erster-eindruck/ (night round, order 4;
+ * Valentin, 2026-12-22: "Erster Eindruck: nicht nur der Kopf der Startseite,
+ * sondern überall. Stellen, bei denen man beim ersten Sehen denkt 'wow, das
+ * ist stark' […] Entwürfe dafür.").
+ *
+ * Per page of the site one draft of its first screen, at 1280 × 800 and at
+ * 390 × 844, each beside the real page in a frame ("heute"). A draft is a
+ * drawn board (boards/): what it changes is built new, what it keeps is cut
+ * out of the real page (assets/, make-layers.mjs). Nothing moves; these are
+ * stills. All texts of this page are working texts, marked "entwurf".
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DrawingPatterns from '../../../components/DrawingPatterns.astro';
+import { withBase } from '../../../lib/url';
+import Board from './Board.astro';
+import HomeFront from './boards/HomeFront.astro';
+import RecipeSheet from './boards/RecipeSheet.astro';
+import RecipePoster from './boards/RecipePoster.astro';
+import StarterOcular from './boards/StarterOcular.astro';
+import FlourDusted from './boards/FlourDusted.astro';
+import FaqRegister from './boards/FaqRegister.astro';
+import EquipmentWall from './boards/EquipmentWall.astro';
+import LegalZeros from './boards/LegalZeros.astro';
+import NotFoundMeasure from './boards/NotFoundMeasure.astro';
+
+const PROPOSALS = [
+  {
+    id: 'N4-01',
+    anchor: 'start',
+    page: 'Startseite',
+    name: 'Der Laib steht vor der Wand',
+    today: '/',
+    Draft: HomeFront,
+    text: [
+      'Das Logo ist auf die Wand gemalt, fast doppelt so groß wie heute. Der Laib steht davor und verdeckt ein Stück der 4, wie ein Kopf den Titel auf einem Magazin verdeckt.',
+      'Heute stehen Logo und Laib nebeneinander. So liegen sie hintereinander: Die Seite bekommt Tiefe, ohne Schatten und ohne Effekt. Am Handy ist der ganze Laib im ersten Bildschirm, heute schneidet ihn der Rand ab.',
+    ],
+    cost: 'Mittel. Layout des Kopfs neu, dazu eine Maske, die den Laib schließt. Die Animation muss die Maske mitzeichnen, sonst steht beim Aufgehen ein heller Rand um den Laib. Etwa ein Tag.',
+  },
+  {
+    id: 'N4-02',
+    anchor: 'massblatt',
+    page: 'Rezept ohne Foto (BR-02)',
+    name: 'Maßblatt',
+    today: '/rezepte/br-02-vollkornbrot/',
+    Draft: RecipeSheet,
+    text: [
+      'Wo noch kein Foto ist, steht kein leerer Rahmen mehr. Dort liegt ein Blatt mit dem Laib in drei Ansichten: von vorn, von oben, von der Seite, mit seinen Maßen.',
+      'Der leere Rahmen ist heute der schwächste erste Eindruck der Seite, und er steht auf mehreren Rezepten. Das Maßblatt ist genau die Idee von pH4: Brot, gezeichnet wie ein Bauteil. Die Maße stehen schon im Rezept, es wird nichts erfunden.',
+    ],
+    cost: 'Klein bis mittel. Eine Komponente, die aus Länge, Breite und Höhe des Rezepts zeichnet. Drei Formen: ovaler Laib, runder Laib, Kasten. Kommt ein Foto, verschwindet das Blatt von selbst. Etwa ein halber Tag.',
+  },
+  {
+    id: 'N4-03',
+    anchor: 'plakatkopf',
+    page: 'Rezept mit Foto (BR-05)',
+    name: 'Plakatkopf',
+    today: '/rezepte/br-05-sauerteig-toast/',
+    Draft: RecipePoster,
+    text: [
+      'Der Kopf des Rezepts wird ein Plakat: ein schwarzer Block von der Oberkante, der Name in Papierfarbe über die ganze Breite. Das Foto steht halb auf dem Block und halb auf der Wand.',
+      'Das nimmt auf, was dir an Monolith gefallen hat, den Kopf und die Plakatschrift, aber nur einmal pro Seite und nur oben. Darunter bleibt alles, wie es ist. Das Foto ist nicht beschnitten.',
+    ],
+    cost: 'Mittel. Kopf der Rezeptseite neu, die Schrift muss sich an jede Namenslänge anpassen (Roggenmischbrot ist lang, Focaccia kurz). Menü und Anhänger müssen auf Schwarz geprüft werden. Etwa ein Tag, mit Tests eher anderthalb.',
+  },
+  {
+    id: 'N4-04',
+    anchor: 'dunkelfeld',
+    page: 'Starter',
+    name: 'Dunkelfeld',
+    today: '/starter/',
+    Draft: StarterOcular,
+    text: [
+      'Das Erste auf der Starter-Seite ist das, was im Starter lebt: eine große schwarze Scheibe wie der Blick durchs Mikroskop im Dunkelfeld. Helle Stäbchen sind die Milchsäurebakterien, die wenigen Ovale die Hefen.',
+      'Es ist dein kleines Mikroskop-Bild von weiter unten, im selben Maßstab, nur neunmal so groß. Das Verhältnis stimmt: 100 Stäbchen auf eine Hefezelle. Das Glas mit den drei Zeilen kommt direkt danach, unverändert.',
+    ],
+    cost: 'Klein. Die Zeichnung rechnet sich selbst, ohne Skript im Browser. Das kleine Feld weiter unten fällt dann weg oder bleibt als Detail. Etwa ein halber Tag. Neue Wörter: „1 hefe auf 100 milchsäurebakterien“.',
+  },
+  {
+    id: 'N4-05',
+    anchor: 'schablone',
+    page: 'Mehl',
+    name: 'Durch die Schablone',
+    today: '/mehl/',
+    Draft: FlourDusted,
+    text: [
+      'Der Titel der Mehl-Seite ist mit Mehl durch eine Schablone auf eine schwarze Platte gestäubt, so wie man ein Zeichen auf einen Laib stäubt. Die Buchstaben bestehen aus einzelnen Körnchen, an den Kanten liegt etwas Mehl daneben.',
+      'Die Seite hat damit ihr eigenes Material im Kopf, und das Sieb rechts erzählt dieselbe Geschichte weiter. Einleitung, Kapitel und Sieb sind unverändert.',
+    ],
+    cost: 'Klein bis mittel. Am besten als fertiges Bild pro Breite (kein Skript auf der Seite), der echte Titel bleibt für Screenreader im Code. Etwa ein halber Tag.',
+  },
+  {
+    id: 'N4-06',
+    anchor: 'register',
+    page: 'Was ich gelernt habe',
+    name: 'Register',
+    today: '/#gelernt',
+    Draft: FaqRegister,
+    text: [
+      'Der Abschnitt beginnt mit seinem Inhaltsverzeichnis: vier Spalten, jede Gruppe mit ihrer Nummer, alle Fragen auf einem Bildschirm. Ein kleines Zeichen vor der Frage sagt, ob etwas schiefging, eine Abkürzung oder eine Faustregel ist.',
+      'Heute sieht man beim Ankommen vier Fragen und muss zwei Bildschirme weit scrollen, um zu wissen, was es gibt. Ein Klick auf eine Frage öffnet sie darunter wie heute. Am Handy stehen die vier Gruppen als Zeilen, die erste ist offen.',
+    ],
+    cost: 'Mittel. Neue Anordnung des Abschnitts, die Antworten brauchen einen Platz (unter dem Register oder in der Spalte). Der Filter von heute wird zur Legende. Etwa ein Tag.',
+  },
+  {
+    id: 'N4-07',
+    anchor: 'werkzeugwand',
+    page: 'Equipment',
+    name: 'Werkzeugwand',
+    today: '/#frage-welches-equipment-benutze-ich',
+    Draft: EquipmentWall,
+    text: [
+      'Das Equipment bekommt einen eigenen ersten Blick statt einer Antwort in einer Frage: eine schwarze Platte, die acht Teile als helle Zeichnungen auf zwei Linien, alle im selben Maßstab.',
+      'Heute ist das Equipment zugeklappt, man sieht beim Ankommen nichts davon. Die Zeichnungen sind die von heute, nur hell auf Schwarz. Wie der Abschnitt innen aussieht, klärt die Equipment-Seite der Nachtrunde.',
+    ],
+    cost: 'Klein für die Platte selbst (Farben umdrehen, zwei Zeilen). Offen ist, wo sie steht: als eigener Abschnitt auf der Startseite oder oben in der Frage. Etwa ein halber Tag.',
+  },
+  {
+    id: 'N4-08',
+    anchor: 'null',
+    page: 'Datenschutz',
+    name: 'Dreimal null',
+    today: '/datenschutz/',
+    Draft: LegalZeros,
+    text: [
+      'Die Datenschutz-Seite sagt ihre drei Tatsachen als drei große Nullen, bevor der erste Satz kommt: keine Cookies, kein Tracking, keine Schriften von fremden Servern.',
+      'Eine Pflichtseite, die niemand liest, wird so in einer Sekunde verstanden. Der Text darunter bleibt Wort für Wort gleich und rückt nur nach unten.',
+    ],
+    cost: 'Sehr klein. Eine Zeile mit drei Ziffern und drei Wörtern. Eine Stunde. Die drei Wörter unter den Nullen sind neu.',
+  },
+  {
+    id: 'N4-09',
+    anchor: 'soll-ist',
+    page: '404',
+    name: 'Soll und Ist',
+    today: '/diese-seite-gibt-es-nicht/',
+    Draft: NotFoundMeasure,
+    text: [
+      'Die 404-Seite zeichnet ihren eigenen Witz nach: Der flache Laib liegt unter dem gestrichelten Umriss des Laibs, der er hätte werden sollen. Zwei Maße sagen „soll“ und „ist“.',
+      'Gestrichelt heißt auf der Seite überall „erwartet“, Blau ist das eine Maß. Der Laib ist nicht mehr blass, sondern voll gezeichnet. Text und Knopf bleiben.',
+    ],
+    cost: 'Sehr klein. Ein Umriss und zwei Maßlinien über dem Laib, der schon da ist. Ein bis zwei Stunden.',
+  },
+];
+
+const TOP = [
+  {
+    id: 'N4-02',
+    reason:
+      'Maßblatt. Es behebt den schwächsten ersten Eindruck, der heute auf mehreren Rezepten steht, und es ist pH4 in einem Bild: Brot als technische Zeichnung. Kosten: etwa ein halber Tag.',
+  },
+  {
+    id: 'N4-01',
+    reason:
+      'Der Laib vor der Wand. Die Startseite ist die Seite, die jeder sieht. Logo und Laib sind schon da, sie rücken nur zusammen und werden ein Bild. Kosten: etwa ein Tag, das meiste für die Animation mit Maske.',
+  },
+  {
+    id: 'N4-04',
+    reason:
+      'Dunkelfeld. Das stärkste neue Bild der Runde und das einzige große Schwarz, das etwas bedeutet. Kosten: etwa ein halber Tag.',
+  },
+];
+
+const QUESTIONS = [
+  'N4-01 Startseite: Laib vor das Logo stellen? (ja / nein)',
+  'N4-01: Darf der Laib ein Stück der 4 verdecken, oder soll er nur bis an die Buchstaben heran? (verdecken / heran)',
+  'N4-02 Maßblatt statt leerem Rahmen auf allen Rezepten ohne Foto? (ja / nein)',
+  'N4-02: Soll das Maßblatt auch bei Rezepten mit Foto vorkommen, weiter unten als zweites Bild? (ja / nein)',
+  'N4-03 Plakatkopf auf den Rezeptseiten: (a) so, schwarz, (b) nur die große Schrift, ohne Schwarz, (c) nein?',
+  'N4-04 Dunkelfeld oben auf der Starter-Seite? (ja / nein) Wenn ja: Bleibt das kleine Mikroskop-Bild unten? (bleibt / weg)',
+  'N4-05 Titel der Mehl-Seite aus Mehl? (ja / nein)',
+  'N4-06 Register als Anfang von „Was ich gelernt habe“? (ja / nein)',
+  'N4-07 Equipment als eigene Platte: (a) eigener Abschnitt auf der Startseite, (b) oben in der Frage, (c) nein?',
+  'N4-08 Dreimal null auf der Datenschutz-Seite? (ja / nein)',
+  'N4-09 Soll und Ist auf der 404-Seite? (ja / nein)',
+];
+---
+
+<BaseLayout
+  title="Erster Eindruck"
+  description="Testseite: der erste Bildschirm jeder Seite, neu entworfen."
+  noindex
+>
+  <DrawingPatterns />
+  <div
+    class="page ee"
+    style={`--fv-concrete: image-set(url("${withBase('/assets/concrete-a.avif')}") type("image/avif"), url("${withBase('/assets/concrete-a.jpg')}") type("image/jpeg"));`}
+  >
+    <header>
+      <p class="t-mono ee__kicker">
+        <a href={withBase('/aesthetik/nacht/')}>nachtrunde</a>, testseite, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="ee__title">Erster Eindruck</h1>
+      <p class="ee__lead">
+        Der erste Bildschirm jeder Seite, neu entworfen. Neun Entwürfe, je am Laptop (1280) und am
+        Handy (390), immer mit der Seite von heute daneben. Es sind Standbilder: Was sich bewegen
+        würde, steht im Text. <span class="draft-tag">entwurf</span>
+      </p>
+    </header>
+    <nav class="ee__index" aria-label="Inhalt dieser Seite">
+      <ol class="t-mono">
+        {PROPOSALS.map((proposal) => (
+          <li>
+            <a href={`#${proposal.anchor}`}>
+              {proposal.id} {proposal.page}: {proposal.name}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="#urteil">meine drei</a>
+        </li>
+        <li>
+          <a href="#fragen">fragen an valentin</a>
+        </li>
+      </ol>
+    </nav>
+
+    {PROPOSALS.map(({ id, anchor, page, name, today, Draft, text, cost }) => (
+      <section
+        class="ee__proposal"
+        id={anchor}
+        data-proposal={id}
+        aria-labelledby={`${anchor}-title`}
+      >
+        <div class="ee__head">
+          <p class="t-mono ee__id">
+            {id}, {page}
+          </p>
+          <h2 class="ee__heading" id={`${anchor}-title`}>
+            {name}
+          </h2>
+          <div class="ee__text">
+            {text.map((paragraph, index) => (
+              <p>
+                {paragraph}
+                {index === text.length - 1 && (
+                  <>
+                    {' '}
+                    <span class="draft-tag">entwurf</span>
+                  </>
+                )}
+              </p>
+            ))}
+            <p class="ee__cost">
+              <span class="t-mono">aufwand</span> {cost}
+            </p>
+          </div>
+        </div>
+        <div class="ee__desktop">
+          <Board kind="heute" name={page} src={withBase(today)} />
+          <Board kind="entwurf" name={name}>
+            <Draft />
+          </Board>
+        </div>
+        <div class="ee__phones">
+          <Board kind="heute" phone name={page} src={withBase(today)} />
+          <Board kind="entwurf" phone name={name}>
+            <Draft phone />
+          </Board>
+        </div>
+      </section>
+    ))}
+
+    <section class="ee__verdict" id="urteil" aria-labelledby="urteil-title">
+      <h2 class="ee__heading" id="urteil-title">
+        Meine drei
+      </h2>
+      <ol class="ee__top">
+        {TOP.map((pick) => (
+          <li>
+            <a
+              class="t-mono"
+              href={`#${PROPOSALS.find((proposal) => proposal.id === pick.id)?.anchor}`}
+            >
+              {pick.id}
+            </a>
+            <span>
+              {pick.reason} <span class="draft-tag">entwurf</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p class="ee__text">
+        Am billigsten sind N4-08 und N4-09: zusammen ein halber Vormittag, und zwei Seiten, die
+        sonst niemand gestaltet, sind fertig. <span class="draft-tag">entwurf</span>
+      </p>
+    </section>
+
+    <section class="ee__questions" id="fragen" aria-labelledby="fragen-title">
+      <h2 class="ee__heading" id="fragen-title">
+        Fragen an Valentin
+      </h2>
+      <ol>
+        {QUESTIONS.map((question) => (
+          <li>{question}</li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { startBoards } from './fitBoards';
+  import { startFlourTitles } from './flourTitle';
+
+  document.addEventListener('astro:page-load', () => {
+    startBoards();
+    startFlourTitles();
+  });
+</script>
+
+<style>
+  .ee {
+    padding-block: var(--space-m) var(--page-end-gap);
+  }
+
+  .ee__kicker a,
+  .ee__index a,
+  .ee__top a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ee__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(56px, 9vw, 112px);
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .ee__lead {
+    max-width: 62ch;
+    margin-top: var(--space-s);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-body);
+  }
+
+  .ee__index {
+    margin-top: var(--space-m);
+  }
+
+  .ee__index ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    gap: 0 var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .ee__index a {
+    display: block;
+    padding: 13px 0;
+    text-decoration: none;
+    border-bottom: var(--rule-thin) solid var(--rule-soft);
+  }
+
+  .ee__proposal,
+  .ee__verdict,
+  .ee__questions {
+    margin-top: var(--section-gap);
+    scroll-margin-top: 90px;
+  }
+
+  .ee__head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-s) var(--grid-gutter);
+    align-items: end;
+    padding-top: var(--space-s);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .ee__id {
+    grid-column: 1 / -1;
+  }
+
+  .ee__heading {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(var(--fs-display-l), 6vw, var(--fs-display-2xl));
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+
+  .ee__text {
+    max-width: 62ch;
+    font-size: var(--fs-table);
+    line-height: var(--lh-body);
+  }
+
+  .ee__text p + p {
+    margin-top: var(--space-xs);
+  }
+
+  .ee__cost .t-mono {
+    margin-right: 6px;
+    padding: 2px 6px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 10px;
+  }
+
+  .ee__desktop {
+    display: grid;
+    gap: var(--space-m);
+    margin-top: var(--space-l);
+  }
+
+  .ee__phones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m) var(--space-l);
+    margin-top: var(--space-l);
+  }
+
+  .ee__top {
+    display: grid;
+    gap: var(--space-s);
+    max-width: 78ch;
+    margin: var(--space-m) 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: pick;
+  }
+
+  .ee__top li {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: var(--space-s);
+    padding-top: var(--space-xs);
+    border-top: var(--rule-thin) solid var(--ink);
+    font-size: var(--fs-table);
+    line-height: var(--lh-body);
+  }
+
+  .ee__top a {
+    display: inline-block;
+    min-height: 44px;
+  }
+
+  .ee__questions ol {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 78ch;
+    margin-top: var(--space-m);
+    padding-left: 1.4em;
+    font-size: var(--fs-table);
+    line-height: var(--lh-body);
+  }
+
+  @media (max-width: 767px) {
+    .ee__head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ee__index a {
+      padding: 15px 0;
+    }
+  }
+</style>
+
+<style is:global>
+  /* ---------- A drawn board: a first screen at a fixed size ---------- */
+  .fv {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--concrete-tint);
+    background-image: var(--fv-concrete);
+    background-blend-mode: multiply;
+    background-size: 1024px 1024px;
+    color: var(--ink);
+    font-family: var(--font-body);
+  }
+
+  .fv p {
+    max-width: none;
+  }
+
+  .fv-layer {
+    position: absolute;
+    max-width: none;
+  }
+
+  /* The closed menu, as on every page. */
+  .fv-nav {
+    position: absolute;
+    left: 50%;
+    top: 20px;
+    z-index: 2;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    width: 164px;
+    height: 44px;
+    margin-left: -82px;
+    padding: 0 16px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .fv--phone .fv-nav {
+    top: 12px;
+    width: 150px;
+    height: 40px;
+    margin-left: -75px;
+    gap: 18px;
+    padding: 0 12px;
+  }
+
+  .fv-nav__mark {
+    font-size: 23px;
+    line-height: 1;
+  }
+
+  .fv-nav__word {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .fv-mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: var(--track-mono);
+    text-transform: lowercase;
+  }
+
+  .fv-hand {
+    margin: 0;
+    color: var(--pencil);
+    font-family: var(--font-hand);
+    line-height: 0.95;
+  }
+
+  .fv-arrow {
+    overflow: visible;
+    fill: none;
+    stroke: var(--pencil);
+    stroke-width: 1.8px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* The blue dimension line with its end ticks and its label. */
+  .fv-dim {
+    height: 12px;
+    border: solid var(--accent);
+    border-width: 0 2px;
+    background: linear-gradient(var(--accent), var(--accent)) 0 50% / 100% 2px no-repeat;
+  }
+
+  .fv-dim span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--track-mono);
+    text-align: center;
+    text-transform: lowercase;
+    white-space: nowrap;
+  }
+</style>

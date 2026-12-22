@@ -1,0 +1,26 @@
+---
+/** One layer of a board: a part of the real page, placed in px on the board. */
+import { layerUrl } from '../layers';
+
+interface Props {
+  name: string;
+  x: number;
+  y: number;
+  /** Shown size in px (half the file). */
+  width: number;
+  height: number;
+}
+
+const { name, x, y, width, height } = Astro.props;
+---
+
+<img
+  class="fv-layer"
+  src={layerUrl(name)}
+  width={width}
+  height={height}
+  alt=""
+  loading="lazy"
+  decoding="async"
+  style={`left: ${x}px; top: ${y}px;`}
+/>
