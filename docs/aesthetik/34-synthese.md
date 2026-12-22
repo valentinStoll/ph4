@@ -2,6 +2,8 @@
 
 Agent 34 „Synthese-Skizzen“, Stand 2026-12-21. Modell: Opus. Nur Skizzen. Auf der echten Seite ändert sich nichts.
 
+**Entscheidung (Valentin, 2026-12-22):** „Die Synthese-Skizzen von Agent 34: Davon nehmen wir nichts.“ Keine der drei Richtungen wird gebaut. Dieses Dokument bleibt als Archiv.
+
 ## Oberste Leitlinie
 
 Wortlaut von Valentin (2026-12-19). Gilt vor allem anderen.

@@ -2177,3 +2177,21 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 ### K Bäcker-Prüfung 2 done (Fable, report only)
 - 7080d3c docs/baecker-pruefung-2.md. Verdicts: Focaccia one day stimmt; overnight stimmt mit Einschränkung (cold cast-iron pot: morning may take 2–3 h); bake hints 0.5×/0.75× stimmt, 1.5× rather "10–15 min länger" + "größerer topf", 2× ÄNDERN (2× = 2 loaves baked one after another, each as long as 1×; draft "backzeit pro laib wie bei 1×. der zweite laib wartet im kühlschrank."); banneton effect right, reason not quite (draft: absorbs moisture); protein → fluffier stimmt; starter 2–3 h to peak at 26–28 °C is the fast edge (King Arthur 4–6 h); Halbvollkornbrot not in the Leitsätze but honest, Weizenroggenbrot follows the logic (officially Weizenmischbrot); BR-03 variant "Mischbrot" legally means 50/50 → draft "Hell mit Roggen"; flouring the hot pot his way; total durations within ½ h except toast overnight; soaker fine; focaccia in the pot 25–30 min is the lower edge (draft doneness cue); toast overnight: shape and straight into the fridge (Perfect Loaf), fridge time "8–12 h" does not fit the flow (14–16 h actual) → draft "12–16 h", total "ca. 25 h"; ciabatta at 22 °C without warmth fits, rather 6 h, cue draft.
 - None of this is built in (times/amounts are Valentin's): goes to Valentin as questions in the final report.
+
+## Answers on docs/zukunft.md and the synthesis sketches (Valentin, 2026-12-22, night, verbatim)
+
+> Zum Zukunft-Dokument (docs/zukunft.md), meine Antworten:
+>
+> 1. Drittes Foto: nicht unbedingt nötig.
+> 2. Jedes Rezept mit beiden Plänen ("über Nacht" und "an einem Tag"): keine Pflicht, wäre aber cool.
+> 3. Eine vorhandene Brot-Zeichnung für ein neues Brot leihen: nein, das finde ich nicht gut.
+> 4. Die Seite wählt die Anleitungsgrafiken selbst, wenn die passenden Wörter im Schritt stehen: ja.
+> 5. Ein neues Rezept läuft erst als unsichtbare Vorschau, bis ich es freigebe: ja.
+>
+> Die Synthese-Skizzen von Agent 34: Davon nehmen wir nichts.
+>
+> Start des Umbaus: nach dem Livegang.
+>
+> "Ohne Deckel immer 220 °C" und "Backzeit-Hinweis nur bei Laiben im Topf" sind keine festen Regeln für neue Rezepte.
+
+- Recorded in docs/zukunft.md ("Antworten von Valentin") and docs/aesthetik/34-synthese.md (decision: nothing taken). The rebuild (zukunft proposals 1–8) starts after go-live; nothing started now.

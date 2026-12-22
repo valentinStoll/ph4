@@ -279,3 +279,27 @@ Gilt, sobald die Vorschläge 1 bis 5 gebaut sind.
 3. **Brot-Zeichnung:** Reicht für ein neues Brot eine vorhandene Zeichnung (`brotform`), bis Fable eine eigene macht? Oder lieber gar keine Zeichnung als eine geliehene?
 4. **Schritt-Bilder nach Regel:** Darf der Build die Bilder selbst wählen, wenn der Text die Wörter sagt? Oder willst du jedes Bild einzeln freigeben?
 5. **Vorschau:** Soll ein neues Rezept erst mit `published: false` und `PH4_SHOW_UNPUBLISHED=1` als Vorschau laufen, oder gleich sichtbar sein?
+
+## Antworten von Valentin (2026-12-22)
+
+Wortlaut:
+
+> 1. Drittes Foto: nicht unbedingt nötig.
+> 2. Jedes Rezept mit beiden Plänen ("über Nacht" und "an einem Tag"): keine Pflicht, wäre aber cool.
+> 3. Eine vorhandene Brot-Zeichnung für ein neues Brot leihen: nein, das finde ich nicht gut.
+> 4. Die Seite wählt die Anleitungsgrafiken selbst, wenn die passenden Wörter im Schritt stehen: ja.
+> 5. Ein neues Rezept läuft erst als unsichtbare Vorschau, bis ich es freigebe: ja.
+>
+> "Ohne Deckel immer 220 °C" und "Backzeit-Hinweis nur bei Laiben im Topf" sind keine festen Regeln für neue Rezepte.
+>
+> Start des Umbaus: nach dem Livegang.
+
+Was daraus folgt:
+
+- **Drittes Foto:** kein Platz nötig. Ein Rezept hat weiter Laib und Krume.
+- **Pläne:** Ein Rezept darf nur einen Plan haben. Die Prüfung „jedes Rezept hat `nacht` und `tag`“ wird zu einem Hinweis, nicht zu einem Fehler.
+- **Brot-Zeichnung:** Ein neues Brot bekommt keine geliehene Zeichnung. Bis Fable eine eigene zeichnet, steht es ohne Zeichnung da.
+- **Schritt-Bilder:** Vorschlag 3 gilt. Der Build wählt die Bilder aus den Wörtern im Schritt.
+- **Vorschau:** Ein neues Rezept startet mit `published: false` und ist nur mit `PH4_SHOW_UNPUBLISHED=1` zu sehen, bis Valentin es freigibt.
+- **Keine festen Regeln:** „ohne Deckel immer 220 °C“ (`round5.spec.ts`) und „Backzeit-Hinweis nur bei Laiben im Topf“ (`bugs-l.spec.ts`) prüfen künftig nur die heutigen Rezepte, nicht jedes neue.
+- **Zeitpunkt:** Der Umbau (Vorschläge 1 bis 8) beginnt nach dem Livegang.
