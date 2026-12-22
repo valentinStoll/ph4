@@ -61,6 +61,8 @@ function sheetLines(sheet: string): string[] {
   const html = readFileSync(`dist/pdf/${sheet}/index.html`, 'utf8');
   return [...html.matchAll(/<div class="line[^"]*"[^>]*>([\s\S]*?)<\/div>/g)].map(([, inner]) =>
     inner
+      // Digits in the hand stand in their own span (HandDigits, N6-P01 "24 0 °C").
+      .replace(/<span class="hand-digits"[^>]*>([^<]*)<\/span>/g, '$1')
       .replace(/<span class="underline"[^>]*>[^<]*<\/span>/, '')
       // Round 12: the duration column goes, the bake step's lines read as parts.
       .replace(/<span class="line__duration"[^>]*>[^<]*<\/span>/, '')

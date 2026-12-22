@@ -29,11 +29,15 @@ const nextFrames = (page: Page) =>
 
 /** Visible text of a built print sheet (word joiner and no-break space normalised). */
 function sheetText(sheet: string): string {
-  return readFileSync(`dist/pdf/${sheet}/index.html`, 'utf8')
-    .replace(/<style[\s\S]*?<\/style>/g, '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/⁠/g, '')
-    .replace(/ |&nbsp;/g, ' ');
+  return (
+    readFileSync(`dist/pdf/${sheet}/index.html`, 'utf8')
+      .replace(/<style[\s\S]*?<\/style>/g, '')
+      // Digits in the hand stand in their own span (HandDigits, N6-P01 "24 0 °C").
+      .replace(/<span class="hand-digits"[^>]*>([^<]*)<\/span>/g, '$1')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/⁠/g, '')
+      .replace(/ |&nbsp;/g, ' ')
+  );
 }
 
 test.describe('B-102: horizontal schedule chips stay in their segment and off the ticks', () => {
