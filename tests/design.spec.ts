@@ -869,26 +869,23 @@ test.describe('M-13 mono minimum', () => {
 
 // ---------- M-14: PDF tip without synthetic bold ----------
 
-test.describe('M-14 PDF tip weight', () => {
+test.describe('M-14 PDF hand weight', () => {
+  // Night round N6-A (Valentin, 2026-12-22: "Zeichnungsblatt A übernehmen"):
+  // the sheet has no tip line any more; the hand writes the closing line.
   for (const sheet of ['br-01-weizenbrot', 'br-04-saatenbrot-nacht-1-5x']) {
-    test(`/pdf/${sheet}/: the handwritten tip is set in its real weight`, async ({ page }) => {
+    test(`/pdf/${sheet}/: the handwritten closing line is set in its real weight`, async ({
+      page,
+    }) => {
       await page.goto(`${basePath()}pdf/${sheet}/`);
       await page.evaluate(() => document.fonts.ready);
-      const tip = await page.locator('.tip').evaluate((element) => {
+      const closing = await page.locator('.za__closing').evaluate((element) => {
         const style = getComputedStyle(element);
         return {
           family: style.fontFamily.split(',')[0].replace(/"/g, ''),
           weight: style.fontWeight,
-          size: style.fontSize,
-          lines: Math.round(element.getBoundingClientRect().height / parseFloat(style.lineHeight)),
         };
       });
-      expect(tip).toEqual({
-        family: 'Leonie Handschrift',
-        weight: '400',
-        size: '19.2px',
-        lines: 1,
-      });
+      expect(closing).toEqual({ family: 'Leonie Handschrift', weight: '400' });
     });
   }
 });

@@ -4,9 +4,8 @@
 // them on demand, under the same names, from the running dev server's print
 // page /pdf/<sheet>/ with Playwright and caches them for a minute. The dev
 // server injects the Astro dev toolbar into every page; it is removed before
-// printing, so neither the PDF nor the preview shows it (B-077). The print page's textures are public files
-// (public/pdf/concrete-print.jpg, public/assets/paper-fine.jpg), so they load
-// under `astro dev` too.
+// printing, so neither the PDF nor the preview shows it (B-077). The sheet
+// (src/components/pdf/DrawingSheet.astro) is white paper without textures.
 // Fallbacks when Chromium is unavailable: the PDF URL redirects to the print
 // page (which opens fine in the browser), the preview is a plain SVG frame.
 import { join } from 'node:path';
@@ -57,14 +56,16 @@ export async function hideDevUi(page) {
 
 /**
  * Renders the open print page (794 x 1123 viewport) to the PDF and the preview
- * image. Same CDP call as scripts/build-pdfs.mjs: `printBackground` keeps the
- * textures, and page.pdf() fails in the sandboxed Chromium.
+ * image, once the sheet is fitted (`data-sheet-fitted`, src/pages/pdf/[sheet].astro).
+ * Same CDP call as scripts/build-pdfs.mjs: `printBackground` keeps the ink
+ * fields, and page.pdf() fails in the sandboxed Chromium.
  * @param {import('@playwright/test').Page} page
  * @param {import('@playwright/test').BrowserContext} context
  * @param {(input: Buffer) => import('sharp').Sharp} sharp
  */
 export async function renderPrintAssets(page, context, sharp) {
   await page.evaluate(() => document.fonts.ready);
+  await page.waitForSelector('[data-sheet-fitted]', { state: 'attached' });
   await hideDevUi(page);
   const session = await context.newCDPSession(page);
   const { data } = await session.send('Page.printToPDF', {

@@ -1,42 +1,29 @@
 ---
 /**
- * Print page of one recipe sheet (SPEC §8, PDF3-4-Lebendig-Spalte): the A4
- * sheet that scripts/build-pdfs.mjs renders to dist/pdf/<sheet>.pdf. One page
- * per plan × amount factor of the recipe page (Valentin round 3 C2), and per
- * flour variant where a recipe has several (B-105); names from pdfSheetName
- * (src/lib/pdfAssets.ts). The default sheet (default plan,
- * 1×) also gives the preview image. Own minimal layout: no navigation,
- * footer, page wipe or client JS; noindex and not in the sitemap.
+ * Print page of one recipe sheet: the A4 sheet that scripts/build-pdfs.mjs
+ * renders to dist/pdf/<sheet>.pdf. One page per plan × amount factor of the
+ * recipe page (Valentin round 3 C2), and per flour variant where a recipe has
+ * several (B-105); names from pdfSheetName (src/lib/pdfAssets.ts). The
+ * default sheet (default plan, 1×) also gives the preview image.
+ *
+ * The sheet is the drawing sheet of the night round (N6-A; Valentin,
+ * 2026-12-22: "Zeichnungsblatt A übernehmen, nur diese eine Version"),
+ * src/components/pdf/DrawingSheet.astro, with the bread's name as its title.
+ * Own minimal layout: no navigation, footer or page wipe; noindex and not in
+ * the sitemap. One small inline script fits the sheet: once the fonts are
+ * there it sets the right column closer where it overflows, drops hand notes
+ * from the bottom while the work plan overflows, then marks the sheet
+ * `data-sheet-fitted` (build-pdfs.mjs waits for it).
  */
 import type { GetStaticPaths } from 'astro';
-import { glueHyphens, glueUnits } from '../../lib/typography';
 import '../../styles/fonts.css';
 import '../../styles/tokens.css';
 import { SITE_NAME } from '../../config';
-import { BAKE_TIME_HINTS, SITE_NOTES } from '../../content/site';
+import DrawingSheet from '../../components/pdf/DrawingSheet.astro';
 import { getDefaultVariant, getVisibleRecipes, type RecipeEntry } from '../../lib/recipes';
-import { formatRevisionStampShort, recipeRevisionDate } from '../../lib/recipeStand';
-import {
-  TIP_PREFIX,
-  deriveSheetLines,
-  pickTip,
-  splitRingedValues,
-  toSheetLines,
-  SHEET_PART_SEPARATOR,
-} from '../../lib/pdfLines';
-import { stripTodoMarker } from '../../lib/draftText';
 import { pdfSheetName } from '../../lib/pdfAssets';
-import {
-  SCALE_FACTORS,
-  formatAmount,
-  formatBasket,
-  formatYield,
-  scaleAmount,
-  scaleStepText,
-  type ScaleFactor,
-} from '../../lib/scaling';
-import { withBase } from '../../lib/url';
-import HandDigits from '../../components/HandDigits.astro';
+import { SCALE_FACTORS, type ScaleFactor } from '../../lib/scaling';
+import { buildSheetModel } from '../../lib/sheetModel';
 
 export const getStaticPaths = (async () => {
   const recipes = await getVisibleRecipes();
@@ -67,44 +54,8 @@ interface Props {
 }
 
 const { entry, variantId, planId, factor } = Astro.props;
-const recipe = entry.data;
-const variant = recipe.variants.find((candidate) => candidate.id === variantId)!;
-const plan = recipe.plans.find((candidate) => candidate.id === planId)!;
-// Bake-time hint of the factor, after the bake step's line as on the recipe
-// page. Left out while the bake step itself is a placeholder (no time to adjust
-// yet), so the hint cannot push the sheet past one page. "backzeit" is
-// dropped: on the sheet the hint directly follows the bake times (B-087).
-// Recipes with `bakeTimeHint: false` (tin and tray bakes) get none (B-103).
-// The hints are unconfirmed estimates: shown without their TODO(valentin) marker.
-const factorHint = recipe.bakeTimeHint ? BAKE_TIME_HINTS[factor] : undefined;
-const bakeHint = factorHint && stripTodoMarker(factorHint).replace('backzeit ', '');
-const sheetLines = toSheetLines(
-  deriveSheetLines(plan.steps, factor)
-    // Weighed amounts in the steps follow the factor like the parts list (B-091).
-    .map((line) => ({ ...line, text: scaleStepText(line.text, factor) }))
-    .map((line, index) =>
-      bakeHint && plan.steps[index].bake && !line.text.includes('TODO(valentin)')
-        ? // Round 12 ("·" list, 12/13): the hint is a part of its own line.
-          { ...line, text: `${line.text}${SHEET_PART_SEPARATOR}${bakeHint}, schätzung` }
-        : line,
-    ),
-);
-const tip = pickTip(plan.steps, [], factor);
-const segments = splitRingedValues(sheetLines.map((line) => glueUnits(line.text)));
-// "MM/JJ" for the signature. The 1024 px sidebar texture lives in public/pdf/
-// (smaller than the web texture, keeps the PDFs small); being a public file it
-// also exists under `astro dev`.
-const signature = formatRevisionStampShort(recipeRevisionDate(entry));
-// Site address at the bottom of the sidebar: host and base path of `site`.
-// Omitted when PH4_SITE is not set (the default example.org is not an address).
-const siteAddress = process.env.PH4_SITE
-  ? `${Astro.site!.host}${withBase('/').replace(/\/$/, '')}`
-  : '';
-const stylesheetVars = {
-  'concrete-url': `url(${withBase('/pdf/concrete-print.jpg')})`,
-  'paper-texture': `url(${withBase('/assets/paper-fine.jpg')})`,
-};
-const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
+const model = buildSheetModel({ entry, variantId, planId, factor });
+const title = `${model.title} (PDF) · ${SITE_NAME}`;
 ---
 
 <!doctype html>
@@ -116,94 +67,24 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
     <title>{title}</title>
   </head>
   <body>
-    <div class="sheet-a4" data-pdf-sheet>
-      <aside class="side">
-        <span class="side__mark">pH4</span>
-        <div>
-          <span class="side__code">{recipe.code}</span>
-          <h1 class="side__title">{recipe.title}</h1>
-        </div>
-        <section class="parts mm-paper" aria-label="Stückliste">
-          <h2 class="parts__title">Stückliste</h2>
-          {variant.ingredients.map((ingredient) => (
-            <div class="parts__row">
-              <span class="parts__name">{glueHyphens(ingredient.name)}</span>
-              <span class="parts__amount">
-                {formatAmount(
-                  ingredient.fixed
-                    ? ingredient.amount
-                    : scaleAmount(ingredient.amount, ingredient.unit, factor),
-                  ingredient.unit,
-                )}
-              </span>
-            </div>
-          ))}
-        </section>
-        <p class="side__meta">
-          {/* Round 5, block 16: the variant's name where a recipe has several. */}
-          {recipe.variants.length > 1 && (
-            <>
-              <span data-sheet-variant>{variant.label}</span>
-              <br />
-            </>
-          )}
-          {formatYield(factor, recipe.loaf.yieldLabel, recipe.loaf.scaledYields)},{' '}
-          {formatBasket(factor, recipe.loaf.basket)}
-          <br />
-          {plan.label.toLowerCase()}, {plan.duration}
-        </p>
-        {siteAddress && <p class="side__url">{siteAddress}</p>}
-      </aside>
-
-      <main class="notes mm-paper">
-        <h2 class="notes__heading">So mach ich's:</h2>
-        <div class="notes__lines">
-          {sheetLines.map((line, index) => (
-            <div
-              class:list={['line', { 'line--first': line.partLabel && index > 0 }]}
-              style={`transform: rotate(${line.tilt}deg)`}
-            >
-              <span>{line.partLabel && <span class="underline">{line.partLabel}</span>}</span>
-              <span>
-                {line.duration && (
-                  <span class="line__duration">
-                    <HandDigits text={glueUnits(line.duration)} />
-                  </span>
-                )}
-                {segments[index].map((segment) =>
-                  segment.ringed ? (
-                    <span class="ring">
-                      <HandDigits text={segment.text} />
-                    </span>
-                  ) : (
-                    segment.text.split(SHEET_PART_SEPARATOR).map((part, partIndex) => (
-                      <>
-                        {partIndex > 0 && <br />}
-                        <HandDigits text={part} />
-                      </>
-                    ))
-                  ),
-                )}
-              </span>
-            </div>
-          ))}
-        </div>
-        <p class="closing">{SITE_NOTES.closing.toLowerCase()}</p>
-        {/* Without a fitting note the tip is a TODO(valentin) placeholder: left out. */}
-        {!tip.isPlaceholder && (
-          <p class="tip">
-            <HandDigits text={`${TIP_PREFIX}${glueUnits(tip.text)}`} />
-          </p>
-        )}
-        <p class="signature">
-          <HandDigits text={`– Valentin, ${signature}`} />
-        </p>
-      </main>
-    </div>
+    <DrawingSheet model={model} uid="sheet" />
+    <script is:inline>
+      document.fonts.ready.then(() => {
+        const sheet = document.querySelector('[data-pdf-sheet]');
+        const overflows = (zone) => zone.scrollHeight > zone.clientHeight + 1;
+        if (overflows(sheet.querySelector('[data-fit-zone="randspalte"]'))) {
+          sheet.dataset.sheetCompact = '';
+        }
+        const plan = sheet.querySelector('[data-fit-zone="arbeitsplan"]');
+        const notes = [...sheet.querySelectorAll('[data-sheet-note]')];
+        while (notes.length > 0 && overflows(plan)) notes.pop().remove();
+        sheet.dataset.sheetFitted = String(notes.length);
+      });
+    </script>
   </body>
 </html>
 
-<style is:global define:vars={stylesheetVars}>
+<style is:global>
   @page {
     size: A4;
     margin: 0;
@@ -212,217 +93,8 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
   html,
   body {
     margin: 0;
-    background: var(--paper);
+    background: #fff;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-  }
-
-  /* 794 × 1123 CSS px = A4 at 96 dpi. */
-  .sheet-a4 {
-    display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
-    width: 794px;
-    height: 1123px;
-    overflow: hidden;
-    color: var(--ink);
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  .sheet-a4 .mm-paper {
-    background:
-      linear-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1px) 0 0/8px 8px,
-      linear-gradient(90deg, rgba(255, 255, 255, 0.55) 1px, transparent 1px) 0 0/8px 8px,
-      linear-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1px) 0 0/40px 40px,
-      linear-gradient(90deg, rgba(255, 255, 255, 0.9) 1px, transparent 1px) 0 0/40px 40px,
-      linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)),
-      var(--paper-texture) 0 0 / 512px 512px var(--sheet);
-  }
-
-  .side {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding: 40px 26px;
-    background: var(--concrete-url) 0 0 / 1024px 1024px var(--concrete);
-  }
-
-  .side__mark {
-    font-family: var(--font-stencil);
-    font-weight: 900;
-    font-size: 54px;
-    line-height: 0.8;
-    text-transform: uppercase;
-  }
-
-  .side__code,
-  .side__meta,
-  .side__url {
-    font-family: var(--font-mono);
-    font-size: 10px;
-  }
-
-  .side__code {
-    white-space: nowrap;
-  }
-
-  .side__title {
-    margin: 4px 0 0;
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 44px;
-    line-height: 0.85;
-    text-transform: uppercase;
-    hyphens: auto;
-    overflow-wrap: break-word;
-  }
-
-  .side__meta {
-    margin: 0;
-    line-height: 1.6;
-    text-transform: lowercase;
-    text-wrap: balance;
-  }
-
-  .side__url {
-    margin: auto 0 0;
-  }
-
-  .parts {
-    border: 2px solid var(--ink);
-    padding: 0 10px 6px;
-  }
-
-  .parts__title {
-    margin: 0;
-    padding: 8px 0;
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 18px;
-    line-height: normal;
-    text-transform: uppercase;
-  }
-
-  .parts__row {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 6px 0;
-    border-top: 1px solid var(--ink);
-    align-items: baseline;
-  }
-
-  .parts__name {
-    font-family: var(--font-body);
-    font-size: 14px;
-  }
-
-  .parts__amount {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    white-space: nowrap;
-  }
-
-  /* Handwritten side (the own hand is the PDF body face). 23px / 1.1 (SPEC ~29px,
-   * Caveat had 27px): the hand's letters are wider than Caveat's, and the uncut
-   * step lines (B-092) of the longest plans (BR-04 overnight) must fit one page. */
-  .notes {
-    position: relative;
-    /* Round 12: 40px on top like the sidebar (was 50px). */
-    padding: 40px 40px 40px 36px;
-    font-family: var(--font-pdf-hand);
-    font-weight: 400;
-    font-size: 23px;
-    line-height: 1.1;
-    color: #2e2e2e;
-  }
-
-  .notes__heading {
-    margin: 0;
-    font-weight: 400;
-    font-size: 40px;
-    line-height: 1.1;
-    color: var(--ink);
-  }
-
-  .notes__lines {
-    margin-top: 2px;
-  }
-
-  /* 126px: "nachmittags" (117px at 23px) plus a gap. */
-  .line {
-    display: grid;
-    grid-template-columns: 126px minmax(0, 1fr);
-    /* Round 12: 2px (was 3px), room for the bake step's one-line parts. */
-    margin-top: 2px;
-  }
-
-  /* Round 5, block 15: 3px tighter than before, so the longest sheets
-   * (BR-04 overnight at 0,5×/1,5×/2×) keep every action on one A4 page. */
-  /* Round 12 ("·" list, 11): the duration right-aligned on the step's first
-   * line, as in the recipe page's column; the lines below keep the full width,
-   * so the longest sheets still fit one page. */
-  .line__duration {
-    float: right;
-    padding-left: 14px;
-    white-space: nowrap;
-  }
-
-  .line--first {
-    margin-top: 5px;
-    padding-top: 4px;
-    border-top: 1.5px solid rgba(46, 46, 46, 0.35);
-  }
-
-  .underline {
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
-  }
-
-  .ring {
-    display: inline-block;
-    padding: 0 6px;
-    border: 2px solid var(--accent);
-    border-radius: 50%;
-    line-height: 1.05;
-  }
-
-  /* 16px (mockup 26px): the ten-step overnight plan of BR-05 must still fit. */
-  .closing {
-    margin: 10px 0 0;
-  }
-
-  .tip {
-    /* Never wraps (round 5, block 19): umlauts make some 32-character tips
-     * wider than 260px; the notes column has room for them. */
-    width: max-content;
-    max-width: calc(100% - 34px);
-    white-space: nowrap;
-    /* One line (pickTip, MAX_TIP_CHARS); 18px (mockup 28px) for the uncut lines. */
-    margin: 10px 0 0 34px;
-    font-family: var(--font-hand);
-    /* The hand has one weight: never a faux bold (design round M-14). */
-    font-weight: 400;
-    font-size: calc(12px * var(--hand-scale));
-    /* 1.2 (Rock Salt had 1.7): the larger hand keeps the old line box. */
-    line-height: 1.2;
-    color: var(--accent);
-    transform: rotate(-2deg);
-  }
-
-  /* Digits in the hand as plain figures (src/components/HandDigits.astro):
-   * without the contextual alternates "240" is never "24 0" (N6-P01). */
-  .hand-digits {
-    font-feature-settings: 'calt' 0;
-  }
-
-  .signature {
-    position: absolute;
-    left: 36px;
-    bottom: 36px;
-    margin: 0;
-    font-size: 24px;
   }
 </style>

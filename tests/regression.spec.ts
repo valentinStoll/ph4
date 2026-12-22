@@ -269,32 +269,33 @@ test.describe('recipe /rezepte/br-01-weizenbrot/', () => {
 test.describe('PDF print page /pdf/br-01-weizenbrot/', () => {
   const PATH = 'pdf/br-01-weizenbrot/';
 
+  // Night round N6-A (Valentin, 2026-12-22: "Zeichnungsblatt A übernehmen,
+  // nur diese eine Version"): the drawing sheet replaced the concrete sidebar.
   test('elements are present', async ({ page }) => {
     await open(page, PATH);
     await assertPresent(page, [
-      { name: 'sheet', selector: '.sheet-a4' },
-      { name: 'sidebar', selector: '.side' },
-      { name: 'code', selector: '.side__code' },
-      { name: 'title', selector: '.side__title' },
-      { name: 'sidebar parts', selector: '.parts__row', min: 5 },
-      { name: 'sidebar part amounts', selector: '.parts__amount', min: 5 },
-      { name: 'notes heading', selector: '.notes__heading' },
-      { name: 'steps', selector: '.notes__lines .line', min: 1 },
-      { name: 'tip', selector: '.tip' },
-      { name: 'signature', selector: '.signature' },
+      { name: 'sheet', selector: '[data-pdf-sheet]' },
+      { name: 'code', selector: '.za__code' },
+      { name: 'title', selector: '.za__title' },
+      { name: 'work plan', selector: '[data-fit-zone="arbeitsplan"]' },
+      { name: 'steps', selector: '.za__step', min: 1 },
+      { name: 'parts', selector: '.za__part', min: 5 },
+      { name: 'part amounts', selector: '.za__part-amount', min: 5 },
+      { name: 'bread drawing', selector: '.za__object svg' },
+      { name: 'notes field', selector: '.za__own' },
+      { name: 'title block', selector: '.za__fields' },
+      { name: 'signature', selector: '.za__signature' },
+      { name: 'schedule', selector: '.sheet-schedule' },
+      { name: 'punch mark', selector: '[data-punch-mark]' },
     ]);
   });
 
-  test('textures are applied', async ({ page }) => {
+  test('the notes field is millimetre paper', async ({ page }) => {
     await open(page, PATH);
-    // Computed background-image of the sheet or the sidebar must be a texture.
-    const images = await page.evaluate(() =>
-      ['.sheet-a4', '.side', 'body'].map((sel) => {
-        const el = document.querySelector(sel)!;
-        return getComputedStyle(el).backgroundImage;
-      }),
-    );
-    expect(images.some((image) => image !== 'none')).toBe(true);
+    const image = await page
+      .locator('.za__own')
+      .evaluate((field) => getComputedStyle(field).backgroundImage);
+    expect(image).toContain('linear-gradient');
   });
 
   test('full page baseline', async ({ page }) => {
@@ -302,7 +303,7 @@ test.describe('PDF print page /pdf/br-01-weizenbrot/', () => {
     await expect(page).toHaveScreenshot('pdf-br-01.png', {
       ...SHOT,
       fullPage: true,
-      mask: [page.locator('.signature')],
+      mask: [page.locator('.za__signature')],
     });
   });
 });

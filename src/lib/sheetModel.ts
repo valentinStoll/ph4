@@ -1,0 +1,174 @@
+/**
+ * Everything the PDF sheet prints (src/pages/pdf/[sheet].astro, drawing sheet
+ * src/components/pdf/DrawingSheet.astro; night round N6-A, Valentin
+ * 2026-12-22: "Zeichnungsblatt A übernehmen"), taken from the recipe: the
+ * same amounts, scaled sheet lines, bake-time hint, yield and basket words as
+ * the recipe page. Nothing is worded here.
+ */
+import { BAKE_TIME_HINTS, SITE_NOTES } from '../content/site';
+import { bakersFields, type BakersField } from './bakersFields';
+import { BREAD_KINDS, type BreadKind } from './breadDrawings';
+import { stripTodoMarker } from './draftText';
+import {
+  SHEET_PART_SEPARATOR,
+  deriveSheetLines,
+  splitRingedValues,
+  type TextSegment,
+} from './pdfLines';
+import { formatRevisionStamp, formatRevisionStampShort, recipeRevisionDate } from './recipeStand';
+import type { RecipeEntry, RecipeSchedule } from './recipes';
+import {
+  formatAmount,
+  formatBasket,
+  formatNumber,
+  formatYield,
+  scaleAmount,
+  scaleStepText,
+  type ScaleFactor,
+} from './scaling';
+import { noteShowsAt } from './stepVersions';
+import { glueHyphens, glueUnits } from './typography';
+
+export interface SheetPart {
+  /** "01", "02", as in the parts list of the recipe page. */
+  position: string;
+  name: string;
+  amount: string;
+}
+
+export interface SheetStep {
+  /** Daypart or plan phase, lowercase ("mittags", "tag 2"). */
+  phase: string;
+  /** True on the first step of a phase. */
+  opensPhase: boolean;
+  /** Work step number as on the recipe page: "010", "020". */
+  number: string;
+  /** The sheet line (Valentin's short wording), one entry per " · " part. */
+  parts: string[];
+  duration?: string;
+  bake: boolean;
+  /** The hand note of the step, where it shows at this amount. */
+  note?: string;
+}
+
+export interface SheetModel {
+  code: string;
+  /**
+   * The bread's name (Valentin, 2026-12-22: "Auf dem Blatt steht der Name des
+   * Brotes, nicht der Überbegriff Weizenbrot"): the variant's name where the
+   * recipe has several named variants ("Pain de Campagne"), else the title.
+   */
+  title: string;
+  subtitle: string;
+  /**
+   * The flour variant as a title-block field, only where the variant's label
+   * is no bread name but a flour choice (recipes with `variantAxes`, BR-02:
+   * "Dunkel mit Weizen + Dinkel"). Named variants are the title instead.
+   */
+  variant?: string;
+  breadKind?: BreadKind;
+  /** "ca. 25 × 20 cm, höhe ca. 10 cm"; only at 1× and when the sizes are real. */
+  dimension?: string;
+  parts: SheetPart[];
+  bakers: BakersField[];
+  yieldLabel: string;
+  basket: string;
+  plan: string;
+  duration: string;
+  /** "12/2026" for the title block, "12/26" for the signature. */
+  stand: string;
+  signature: string;
+  steps: SheetStep[];
+  closing: string;
+  schedule: RecipeSchedule;
+}
+
+export interface SheetChoice {
+  entry: RecipeEntry;
+  variantId?: string;
+  planId?: string;
+  factor?: ScaleFactor;
+}
+
+export function buildSheetModel({ entry, variantId, planId, factor = 1 }: SheetChoice): SheetModel {
+  const recipe = entry.data;
+  const variant =
+    recipe.variants.find((candidate) => candidate.id === variantId) ?? recipe.variants[0];
+  const plan = recipe.plans.find((candidate) => candidate.id === planId) ?? recipe.plans[0];
+  const factorHint = recipe.bakeTimeHint ? BAKE_TIME_HINTS[factor] : undefined;
+  const bakeHint = factorHint && stripTodoMarker(factorHint).replace('backzeit ', '');
+  const lines = deriveSheetLines(plan.steps, factor);
+
+  const steps = plan.steps.map((step, index): SheetStep => {
+    const line = lines[index];
+    const text = scaleStepText(line.text, factor);
+    const withHint =
+      bakeHint && step.bake && !text.includes('TODO(valentin)')
+        ? `${text}${SHEET_PART_SEPARATOR}${bakeHint}, schätzung`
+        : text;
+    return {
+      phase: line.part,
+      opensPhase: index === 0 || lines[index - 1].part !== line.part,
+      number: String((index + 1) * 10).padStart(3, '0'),
+      parts: withHint.split(SHEET_PART_SEPARATOR).map((part) => glueUnits(part)),
+      duration: line.duration && glueUnits(line.duration),
+      bake: Boolean(step.bake),
+      note: step.note && noteShowsAt(step.noteFactors, factor) ? step.note : undefined,
+    };
+  });
+
+  const { loaf } = recipe;
+  const approx = loaf.sizeApprox ? 'ca. ' : '';
+  const dimension =
+    factor === 1 && !loaf.sizePlaceholder
+      ? [
+          `${loaf.sizeOf ? `${loaf.sizeOf} ` : ''}${approx}${formatNumber(loaf.lengthCm)} × ${formatNumber(loaf.widthCm)} cm`,
+          loaf.heightCm && `höhe ${approx}${formatNumber(loaf.heightCm)} cm`,
+        ]
+          .filter(Boolean)
+          .join(', ')
+      : undefined;
+
+  const revision = recipeRevisionDate(entry);
+  const severalVariants = recipe.variants.length > 1;
+  const namedVariants = severalVariants && !recipe.variantAxes;
+
+  return {
+    code: recipe.code,
+    title: namedVariants ? variant.label : recipe.title,
+    subtitle: recipe.subtitle,
+    variant: severalVariants && !namedVariants ? variant.label : undefined,
+    breadKind: BREAD_KINDS[recipe.code],
+    dimension: dimension && glueUnits(dimension),
+    parts: variant.ingredients.map((ingredient, index) => ({
+      position: String(index + 1).padStart(2, '0'),
+      name: glueHyphens(ingredient.name),
+      amount: formatAmount(
+        ingredient.fixed
+          ? ingredient.amount
+          : scaleAmount(ingredient.amount, ingredient.unit, factor),
+        ingredient.unit,
+      ),
+    })),
+    bakers: bakersFields(variant.ingredients, factor),
+    yieldLabel: formatYield(factor, loaf.yieldLabel, loaf.scaledYields),
+    basket: formatBasket(factor, loaf.basket),
+    plan: plan.label.toLowerCase(),
+    duration: glueUnits(plan.duration),
+    stand: formatRevisionStamp(revision),
+    signature: formatRevisionStampShort(revision),
+    steps,
+    closing: SITE_NOTES.closing.toLowerCase(),
+    schedule: plan.schedule,
+  };
+}
+
+/**
+ * The parts of every step as text segments, the first percentage of the whole
+ * sheet marked `ringed` (the one pen ring of the sheet, src/lib/pdfLines.ts).
+ */
+export function ringedParts(steps: SheetStep[]): TextSegment[][][] {
+  const flat = splitRingedValues(steps.flatMap((step) => step.parts));
+  let index = 0;
+  return steps.map((step) => step.parts.map(() => flat[index++]));
+}

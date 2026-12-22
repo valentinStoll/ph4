@@ -220,6 +220,10 @@ const doughTotal: DetailBuilder = (framed) => {
 const punchMark: DetailBuilder = (framed) => {
   const sheet = framed.querySelector('[data-pdf-sheet]');
   if (!sheet) return NOTHING;
+  // Built into the real sheet (src/components/pdf/DrawingSheet.astro, E3,
+  // Valentin 2026-12-22: "N9-05 ja, wenn es zum anderen Stil passt").
+  const built = sheet.querySelector('[data-punch-mark]');
+  if (built) return { target: built, tight: true, cleanup: () => {} };
   const unflag = flag(framed, '05');
   const mark = element(framed, 'span', 'n9-punch');
   mark.setAttribute('aria-hidden', 'true');
@@ -305,6 +309,10 @@ const flourSelection: DetailBuilder = (framed) => {
 
 /* ---------- N9-08: millimetre paper in millimetres ---------- */
 const trueMillimetres: DetailBuilder = (framed) => {
+  // Built into the real sheet's notes field (DrawingSheet.astro, E3,
+  // Valentin 2026-12-22: "N9-08 ja, falls noch relevant").
+  const built = framed.querySelector('[data-pdf-sheet] .za__own');
+  if (built) return { target: built, cleanup: () => {} };
   const notes = framed.querySelector('.sheet-a4 .notes');
   if (!notes) return NOTHING;
   const unflag = flag(framed, '08');
@@ -461,13 +469,19 @@ export const TODAY_PLACES: Record<string, (framed: Document) => BuiltDetail> = {
       framed.querySelector('[data-parts-bar]'),
     cleanup: () => {},
   }),
-  '05': (framed) => ({ target: framed.querySelector('.sheet-a4 .parts'), cleanup: () => {} }),
+  '05': (framed) => ({
+    target: framed.querySelector('.sheet-a4 .parts, [data-pdf-sheet] .za__parts'),
+    cleanup: () => {},
+  }),
   '06': (framed) => ({
     target: [...framed.querySelectorAll('.work-plan__number')].filter(isShown)[3] ?? null,
     cleanup: () => {},
   }),
   '07': selectSubtitle,
-  '08': (framed) => ({ target: framed.querySelector('.sheet-a4 .parts'), cleanup: () => {} }),
+  '08': (framed) => ({
+    target: framed.querySelector('.sheet-a4 .parts, [data-pdf-sheet] .za__own'),
+    cleanup: () => {},
+  }),
   '09': (framed) => ({
     target:
       [...framed.querySelectorAll('svg.drawing')].find(

@@ -1,0 +1,288 @@
+---
+/**
+ * The example schedule of a plan as one SVG for print (drawing sheet of
+ * the PDF, src/components/pdf/DrawingSheet.astro). The same drawing as the bar of the recipe page
+ * (ScheduleBar.css): starter hatched, dough in set dots, the fridge black
+ * with light dots, the oven in heat lines, cooling white, the hand steps as
+ * ticks, example clock times and day names below. The fills are plain paths
+ * (src/lib/sheetScheduleFills.ts), so the bar stays vector in the PDF and prints on a
+ * black-and-white printer as it is.
+ */
+import type { RecipeSchedule } from '../../lib/recipes';
+import { SEGMENT_KIND_LABELS, buildScheduleView } from '../../lib/schedule';
+import { segmentFill } from '../../lib/sheetScheduleFills';
+
+interface Props {
+  schedule: RecipeSchedule;
+  /** Width of the drawing in px. */
+  width: number;
+  barHeight?: number;
+  /** Mono size of the clock and day labels. */
+  labelSize?: number;
+  /** The row with the fills and their names. */
+  legend?: boolean;
+  /** Label and duration inside the long segments. */
+  chips?: boolean;
+}
+
+const { schedule, width, barHeight = 26, labelSize = 8, legend = true, chips = true } = Astro.props;
+const view = buildScheduleView(schedule);
+const END_WIDTH = Math.round(labelSize * 7.4);
+const END_GAP = 6;
+const TICK_OVER = 5;
+const barWidth = width - END_WIDTH - END_GAP;
+const toPx = (percent: string) => (parseFloat(percent) / 100) * barWidth;
+const barTop = TICK_OVER;
+const clockTop = barTop + barHeight;
+const clockBase = clockTop + 6 + labelSize;
+const dayBase = clockBase + labelSize + 5;
+const legendTop = dayBase + 8;
+const legendHeight = legend ? labelSize + 8 : 0;
+const height = legendTop + legendHeight;
+/** A chip needs about this much room: 2 mono lines of up to 11 characters. */
+const chipWidth = labelSize * 0.62 * 11 + 8;
+const tickPositions = view.ticks.map(toPx);
+const segments = view.segments.map((segment) => {
+  const x = toPx(segment.offset);
+  const w = toPx(segment.length);
+  // The chip stands in the widest stretch of the segment that no tick crosses.
+  const edges = [x, ...tickPositions.filter((tick) => tick > x + 1 && tick < x + w - 1), x + w];
+  const gaps = edges.slice(1).map((end, index) => ({ start: edges[index], end }));
+  const widest = gaps.reduce((best, gap) =>
+    gap.end - gap.start > best.end - best.start ? gap : best,
+  );
+  const fits = chips && segment.hasChip && widest.end - widest.start >= chipWidth + 10;
+  return {
+    ...segment,
+    x,
+    w,
+    fill: segmentFill(segment.kind, x, barTop, w, barHeight),
+    chipX: fits ? widest.end - chipWidth - 5 : undefined,
+  };
+});
+/** A day name shows only where its band has room for it. */
+const dayLabels = view.dayBands
+  .filter((band) => band.label)
+  .map((band) => ({ label: band.label, x: toPx(band.offset), room: toPx(band.length) }))
+  .filter((band) => band.label.length * labelSize * 0.62 + 6 <= band.room);
+const legendStep = Math.min(104, width / (view.legend.length + 1));
+---
+
+<svg
+  class="sheet-schedule"
+  width={width}
+  height={height}
+  viewBox={`0 0 ${width} ${height}`}
+  aria-hidden="true"
+  focusable="false"
+>
+  {segments.map((segment) => (
+    <>
+      <rect
+        class:list={[
+          'sheet-schedule__segment',
+          segment.kind === 'fridge' && 'sheet-schedule__segment--night',
+        ]}
+        x={segment.x}
+        y={barTop}
+        width={segment.w}
+        height={barHeight}
+      />
+      {segment.fill.map((path) => (
+        <path
+          class:list={[
+            'sheet-schedule__fill',
+            path.round && 'sheet-schedule__fill--dot',
+            path.light && 'sheet-schedule__fill--light',
+          ]}
+          stroke-width={path.width}
+          d={path.d}
+        />
+      ))}
+    </>
+  ))}
+  {segments.map(
+    (segment) =>
+      segment.chipX !== undefined && (
+        <g
+          class:list={[
+            'sheet-schedule__chip',
+            segment.kind === 'fridge' && 'sheet-schedule__chip--night',
+          ]}
+        >
+          <rect x={segment.chipX} y={barTop + 3} width={chipWidth} height={barHeight - 6} />
+          <text x={segment.chipX + 4} y={barTop + barHeight / 2 - 1.5} font-size={labelSize - 0.5}>
+            {segment.label}
+          </text>
+          <text
+            x={segment.chipX + 4}
+            y={barTop + barHeight / 2 + labelSize - 0.5}
+            font-size={labelSize - 0.5}
+          >
+            {segment.duration}
+          </text>
+        </g>
+      ),
+  )}
+  {view.ticks.map((tick) => (
+    <rect
+      class="sheet-schedule__ink"
+      x={toPx(tick) - 1}
+      y="0"
+      width="2.5"
+      height={barHeight + TICK_OVER * 2}
+    />
+  ))}
+  <rect
+    class="sheet-schedule__end"
+    x={barWidth + END_GAP}
+    y={barTop}
+    width={END_WIDTH}
+    height={barHeight}
+  ></rect>
+  <text
+    class="sheet-schedule__end-word"
+    x={barWidth + END_GAP + END_WIDTH / 2}
+    y={barTop + barHeight / 2}
+    font-size={labelSize * 1.45}
+    text-anchor="middle"
+    dominant-baseline="central"
+  >
+    GENIESSEN
+  </text>
+
+  {view.clockLabels.map((label) => (
+    <>
+      <rect class="sheet-schedule__ink" x={toPx(label.offset)} y={clockTop} width="1" height="5" />
+      <text
+        class="sheet-schedule__label"
+        x={toPx(label.offset)}
+        y={clockBase}
+        font-size={labelSize}
+      >
+        {label.clock}
+      </text>
+    </>
+  ))}
+  {dayLabels.map((band) => (
+    <>
+      <rect
+        class="sheet-schedule__ink"
+        x={band.x}
+        y={dayBase - labelSize}
+        width="1"
+        height={labelSize + 2}
+      />
+      <text class="sheet-schedule__label" x={band.x + 4} y={dayBase} font-size={labelSize}>
+        {band.label}
+      </text>
+    </>
+  ))}
+
+  {legend && (
+    <g transform={`translate(0 ${legendTop})`}>
+      <rect class="sheet-schedule__ink" x="0" y="0" width="2.5" height={labelSize + 3} />
+      <text class="sheet-schedule__label" x="7" y={labelSize + 1} font-size={labelSize}>
+        du
+      </text>
+      {view.legend.map((entry, index) => (
+        <g transform={`translate(${(index + 1) * legendStep - legendStep * 0.55} 0)`}>
+          <rect
+            class:list={[
+              'sheet-schedule__segment',
+              'sheet-schedule__segment--swatch',
+              entry.kind === 'fridge' && 'sheet-schedule__segment--night',
+            ]}
+            x="0.5"
+            y="0.5"
+            width="18"
+            height={labelSize + 2}
+          />
+          {segmentFill(entry.kind, 0.5, 0.5, 18, labelSize + 2).map((path) => (
+            <path
+              class:list={[
+                'sheet-schedule__fill',
+                path.round && 'sheet-schedule__fill--dot',
+                path.light && 'sheet-schedule__fill--light',
+              ]}
+              stroke-width={path.width}
+              d={path.d}
+            />
+          ))}
+          <text class="sheet-schedule__label" x="24" y={labelSize + 1} font-size={labelSize}>
+            {SEGMENT_KIND_LABELS[entry.kind]}
+          </text>
+        </g>
+      ))}
+    </g>
+  )}
+</svg>
+
+<style>
+  .sheet-schedule {
+    display: block;
+    overflow: visible;
+  }
+
+  .sheet-schedule__ink {
+    fill: var(--ink);
+  }
+
+  .sheet-schedule__fill {
+    fill: none;
+    stroke: var(--ink);
+  }
+
+  .sheet-schedule__fill--dot {
+    stroke-linecap: round;
+  }
+
+  .sheet-schedule__fill--light {
+    stroke: #fff;
+  }
+
+  .sheet-schedule__segment {
+    fill: #fff;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+
+  .sheet-schedule__segment--night {
+    fill: var(--ink);
+  }
+
+  .sheet-schedule__segment--swatch {
+    stroke-width: 1;
+  }
+
+  .sheet-schedule__chip rect {
+    fill: #fff;
+    stroke: var(--ink);
+    stroke-width: 0.75;
+  }
+
+  .sheet-schedule__chip text,
+  .sheet-schedule__label {
+    fill: var(--ink);
+    font-family: var(--font-mono);
+  }
+
+  .sheet-schedule__chip--night rect {
+    fill: var(--ink);
+    stroke: none;
+  }
+
+  .sheet-schedule__chip--night text {
+    fill: #fff;
+  }
+
+  .sheet-schedule__end {
+    fill: var(--accent);
+  }
+
+  .sheet-schedule__end-word {
+    fill: #fff;
+    font-family: var(--font-display);
+    font-weight: 900;
+  }
+</style>

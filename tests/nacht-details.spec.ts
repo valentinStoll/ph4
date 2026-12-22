@@ -136,7 +136,8 @@ aesthetikTest.describe('details test page', () => {
       await expect(total.locator('.parts-list__amount-whole')).toHaveText('1071');
 
       const sheet = await openCard(page, '05');
-      const top = await sheet.locator('.n9-punch').evaluate((mark) => {
+      // Built into the real sheet (E3, Valentin 2026-12-22: "N9-05 ja").
+      const top = await sheet.locator('[data-punch-mark]').evaluate((mark) => {
         const page = mark.closest('[data-pdf-sheet]')!.getBoundingClientRect();
         return mark.getBoundingClientRect().top - page.top;
       });
@@ -168,20 +169,13 @@ aesthetikTest.describe('details test page', () => {
     expect(colours.paper).toBe('#f0eee9');
     expect(colours.background).toBe('rgb(240, 238, 233)');
 
+    // Built into the real sheet's notes field (E3, Valentin 2026-12-22: "N9-08 ja").
     const sheet = await openCard(page, '08');
     const size = await sheet
-      .locator('.sheet-a4 .notes')
+      .locator('[data-pdf-sheet] .za__own')
       .evaluate((notes) => getComputedStyle(notes).backgroundSize);
-    // Computed in pixels: 2 mm = 7.559 px, 10 mm = 37.795 px.
-    expect(size).toMatch(/^7\.559\d*px 7\.559\d*px, 7\.559\d*px 7\.559\d*px, 37\.795\d*px /);
-    await chip(card(page, '08'), 'data-detail-state', 'heute').click();
-    await expect
-      .poll(() =>
-        sheet
-          .locator('.sheet-a4 .notes')
-          .evaluate((notes) => getComputedStyle(notes).backgroundSize),
-      )
-      .toContain('8px 8px');
+    // Computed in pixels: 10 mm = 37.795 px, 2 mm = 7.559 px.
+    expect(size).toMatch(/^37\.79\d*px 37\.79\d*px, 37\.79\d*px 37\.79\d*px, 7\.559\d*px /);
   });
 
   aesthetikTest('N9-09 to N9-11: construction lines, winter note, water line', async ({ page }) => {

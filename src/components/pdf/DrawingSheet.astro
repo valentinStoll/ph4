@@ -1,0 +1,562 @@
+---
+/**
+ * The PDF sheet of a recipe (night round N6-A "Zeichnungsblatt"; Valentin,
+ * 2026-12-22: "Zeichnungsblatt A übernehmen, nur diese eine Version"): the
+ * recipe as a technical drawing sheet. A frame with a filing margin, the
+ * bread as the drawing with its one blue measure, the work plan as a table
+ * with the work step numbers of the recipe page, the example schedule, and
+ * bottom right the right column of a workshop drawing: the object, its parts
+ * list, and in the bottom corner the title block. Between them a field of
+ * millimetre paper for the baker's own notes. The hand is the exception, as
+ * on the site: the notes at the steps, one pen ring, the closing line and the
+ * signature.
+ *
+ * - Title: the bread's name, not the umbrella title (src/lib/sheetModel.ts).
+ * - Filing margin (N9-05, Valentin: "ja, wenn es zum anderen Stil passt"):
+ *   the two punch holes (ISO 838: 80 mm apart, 12 mm from the edge) and
+ *   between them the punch mark of DIN 5008 at half the A4 height (148.5 mm),
+ *   one solution with the holes.
+ * - Notes field (N9-08, "ja, falls noch relevant"): real millimetre paper,
+ *   2 mm and 1 cm, so it matches a ruler on the printed sheet.
+ * - Fitting (src/pages/pdf/[sheet].astro): every hand note of the plan at
+ *   this amount; the print page drops them from the bottom while the work
+ *   plan does not fit (`data-sheet-note`), and sets `data-sheet-compact`
+ *   when the right column does not fit.
+ *
+ * White paper, no texture: it prints on a home printer in black and white,
+ * and nothing runs into the unprintable edge.
+ */
+import BreadDrawing from '../flour-finder/BreadDrawing.astro';
+import HandDigits from '../HandDigits.astro';
+import MarginNote from '../MarginNote.astro';
+import SheetSchedule from './SheetSchedule.astro';
+import { ringedParts, type SheetModel } from '../../lib/sheetModel';
+
+interface Props {
+  model: SheetModel;
+  /** Unique on the page. */
+  uid: string;
+}
+
+const { model, uid } = Astro.props;
+const segments = ringedParts(model.steps);
+const titleSize = Math.min(80, Math.floor(640 / (model.title.length * 0.47)));
+const fields = [
+  { label: 'blatt', value: model.code },
+  { label: 'stand', value: model.stand },
+  ...(model.variant ? [{ label: 'mehl', value: model.variant.toLowerCase(), wide: true }] : []),
+  { label: 'plan', value: model.plan },
+  { label: 'dauer', value: model.duration },
+  { label: 'menge', value: model.yieldLabel },
+  ...model.bakers.map((field) => ({ label: field.label, value: field.value })),
+];
+const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
+---
+
+<div class="za" data-sheet={uid} data-pdf-sheet>
+  {/* Filing margin: where the punch goes (ISO 838: two holes 80 mm apart, 12 mm from the edge),
+      and the punch mark at half the height (DIN 5008, N9-05). */}
+  <span class="za__punch za__punch--top"></span>
+  <span class="za__punch-mark" data-punch-mark></span>
+  <span class="za__punch za__punch--bottom"></span>
+
+  <div class="za__frame">
+    <div class="za__head" data-fit-zone="kopf">
+      <div class="za__code">{model.code}</div>
+      <div class="za__title" style={`font-size: ${titleSize}px`}>
+        {model.title}
+      </div>
+      <div class="za__subtitle">{model.subtitle}</div>
+    </div>
+
+    <div class="za__plan" data-fit-zone="arbeitsplan">
+      <div class="za__plan-title">Arbeitsplan</div>
+      <div class="za__columns">
+        <span>phase</span>
+        <span>ag</span>
+        <span>arbeitsgang</span>
+        <span class="za__right">dauer</span>
+      </div>
+      {model.steps.map((step, index) => (
+        <div class:list={['za__step', { 'za__step--phase': step.opensPhase }]}>
+          <span class="za__phase">{step.opensPhase && step.phase}</span>
+          <span class="za__number">{step.number}</span>
+          <span class="za__text">
+            {segments[index].map((part, partIndex) => (
+              <>
+                {partIndex > 0 && <br />}
+                {part.map((segment) =>
+                  segment.ringed ? <span class="za__ring">{segment.text}</span> : segment.text,
+                )}
+              </>
+            ))}
+          </span>
+          <span class="za__duration">{step.duration}</span>
+          {step.note && (
+            <span class="za__note" data-sheet-note>
+              <MarginNote arrowDirection="up-left" size={12} rotate={-1.5} arrowWidth={26}>
+                <HandDigits text={step.note} />
+              </MarginNote>
+            </span>
+          )}
+        </div>
+      ))}
+      <div class="za__closing">
+        <HandDigits text={model.closing} />
+      </div>
+    </div>
+
+    <div class="za__side" data-fit-zone="randspalte">
+      {model.breadKind && (
+        <div class="za__object">
+          <BreadDrawing kind={model.breadKind} uid={`${uid}-bread`} />
+          {model.dimension && (
+            <>
+              <span class="za__measure"></span>
+              <span class="za__measure-label">{model.dimension}</span>
+            </>
+          )}
+        </div>
+      )}
+      <div class="za__parts">
+        <div class="za__parts-head">
+          <span>Stückliste</span>
+          <span class="za__parts-yield">{model.yieldLabel}</span>
+        </div>
+        {model.parts.map((part) => (
+          <div class="za__part">
+            <span class="za__part-position">{part.position}</span>
+            <span class="za__part-amount">{part.amount}</span>
+            <span class="za__part-name">{part.name}</span>
+          </div>
+        ))}
+        <div class="za__parts-foot">{model.basket}</div>
+      </div>
+      <div class="za__own">
+        <span class="za__label">notizen</span>
+      </div>
+      <div class="za__fields">
+        <div class="za__field za__field--object">
+          <span class="za__field-label">objekt</span>
+          <span class="za__object-name">{model.title}</span>
+          <span class="za__mark">pH4</span>
+        </div>
+        {fields.map((field, index) => (
+          <div
+            class:list={[
+              'za__field',
+              {
+                'za__field--wide': 'wide' in field || (loneLast && index === fields.length - 1),
+              },
+            ]}
+          >
+            <span class="za__field-label">{field.label}</span>
+            <span class="za__field-value">{field.value}</span>
+          </div>
+        ))}
+        <div class="za__field za__field--wide za__signature">
+          <span>
+            <HandDigits text={`– Valentin, ${model.signature}`} />
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="za__schedule">
+      <div class="za__label">beispiel-zeitplan</div>
+      <SheetSchedule schedule={model.schedule} width={640} />
+    </div>
+  </div>
+</div>
+
+<style>
+  /* 794 × 1123 px = A4 at 96 dpi. Margins: 20 mm on the filing side, 10 mm elsewhere. */
+  .za {
+    position: relative;
+    box-sizing: border-box;
+    width: 794px;
+    height: 1123px;
+    overflow: hidden;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    line-height: 1.32;
+    text-align: left;
+  }
+
+  .za :global(*) {
+    box-sizing: border-box;
+  }
+
+  .za__punch {
+    position: absolute;
+    left: 34px;
+    width: 23px;
+    height: 23px;
+    border: 1px dashed var(--ink);
+    border-radius: 50%;
+  }
+
+  .za__punch--top {
+    top: 399px;
+  }
+
+  .za__punch--bottom {
+    top: 701px;
+  }
+
+  /* N9-05: the punch mark, 5 mm long at 148.5 mm, between the holes. It
+   * starts 2 mm in: a home printer does not print the outermost millimetres. */
+  .za__punch-mark {
+    position: absolute;
+    top: 148.5mm;
+    left: 2mm;
+    width: 5mm;
+    border-top: 1px solid var(--ink);
+  }
+
+  /* The hand's digits as plain figures (HandDigits, N6-P01 "24 0 °C"). */
+  .za :global(.hand-digits) {
+    font-feature-settings: 'calt' 0;
+  }
+
+  .za__frame {
+    position: absolute;
+    inset: 38px 38px 38px 76px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 236px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    border: 2px solid var(--ink);
+  }
+
+  .za__head {
+    grid-column: 1 / -1;
+    overflow: hidden;
+    padding: 14px 20px 12px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .za__code,
+  .za__label,
+  .za__columns,
+  .za__number,
+  .za__duration,
+  .za__measure-label,
+  .za__parts-yield,
+  .za__parts-foot,
+  .za__part-position,
+  .za__part-amount,
+  .za__field-label,
+  .za__field-value {
+    font-family: var(--font-mono);
+    letter-spacing: var(--track-mono);
+  }
+
+  .za__code {
+    font-size: 11px;
+  }
+
+  .za__title {
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.84;
+    letter-spacing: var(--track-name);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .za__subtitle {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .za__plan {
+    --za-columns: 88px 24px minmax(0, 1fr) 50px;
+    padding: 12px 16px 8px 20px;
+    overflow: hidden;
+  }
+
+  .za__plan-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 26px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .za__columns,
+  .za__step {
+    display: grid;
+    grid-template-columns: var(--za-columns);
+    column-gap: 10px;
+  }
+
+  .za__columns {
+    margin-top: 8px;
+    padding-bottom: 4px;
+    font-size: 8px;
+  }
+
+  .za__right {
+    text-align: right;
+  }
+
+  .za__step {
+    align-items: start;
+  }
+
+  /* Thin rule from the number column on; a phase opens with the full ink rule. */
+  .za__step > :global(span) {
+    padding: 4px 0 5px;
+    border-top: 1px solid var(--rule-soft-sheet);
+  }
+
+  .za__step > .za__phase {
+    border-top-color: transparent;
+  }
+
+  .za__step--phase > :global(span),
+  .za__step--phase > .za__phase {
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .za__phase {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 17px;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .za__number,
+  .za__duration {
+    padding-top: 6px !important;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .za__duration {
+    text-align: right;
+  }
+
+  .za__ring {
+    display: inline-block;
+    margin: -3px 0;
+    padding: 1px 6px 2px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    rotate: -2deg;
+  }
+
+  /* The hand note under its step, as on the recipe page, a step smaller:
+   * a note on a sheet, not on a wall. */
+  .za__step > .za__note {
+    --hand-scale: 1.36;
+    grid-column: 3 / -1;
+    min-width: 0;
+    padding: 0 0 7px 4px;
+    border-top: 0;
+  }
+
+  .za__closing {
+    padding-top: 8px;
+    border-top: 1.5px solid var(--ink);
+    font-family: var(--font-hand);
+    font-size: 20px;
+    line-height: 1.05;
+    color: var(--pencil);
+  }
+
+  .za__side {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-left: 2px solid var(--ink);
+  }
+
+  .za__object {
+    display: grid;
+    gap: 5px;
+    padding: 16px 30px 12px;
+  }
+
+  /* A long parts list (BR-04, BR-05 whole grain): the print page sets
+   * `data-sheet-compact` when the right column does not fit; the drawing gets
+   * smaller and the rows closer, the column keeps its order. */
+  .za[data-sheet-compact] .za__object {
+    padding: 8px 52px 6px;
+  }
+
+  .za[data-sheet-compact] .za__part {
+    padding-block: 2px;
+  }
+
+  /* The one blue measure of the sheet, with its end ticks. */
+  .za__measure {
+    height: 9px;
+    margin: 2px 12px 0;
+    border-inline: 1px solid var(--accent);
+    background: linear-gradient(var(--accent), var(--accent)) center / 100% 1px no-repeat;
+  }
+
+  .za__measure-label {
+    font-size: 8px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .za__parts-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 6px 10px 5px;
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 19px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .za__parts-yield {
+    font-weight: 400;
+    font-size: 8px;
+    text-transform: lowercase;
+  }
+
+  .za__part {
+    display: grid;
+    grid-template-columns: 14px max-content minmax(0, 1fr);
+    column-gap: 8px;
+    align-items: baseline;
+    padding: 3px 10px;
+    border-bottom: 1px solid var(--rule-soft-sheet);
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .za__part-position {
+    font-size: 7.5px;
+  }
+
+  .za__part-amount {
+    min-width: 44px;
+    font-size: 10.5px;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .za__parts-foot {
+    padding: 6px 10px;
+    border-bottom: 2px solid var(--ink);
+    font-size: 8px;
+  }
+
+  /* Millimetre paper for the baker's own notes: what is left of the column.
+   * N9-08: in real millimetres (2 mm and 1 cm), true to a ruler on paper. */
+  .za__own {
+    container-type: size;
+    flex: 1;
+    min-height: 0;
+    padding: 6px 10px;
+    background:
+      linear-gradient(rgba(10, 10, 10, 0.3) 0.5px, transparent 0.5px) 0 -0.5px / 10mm 10mm,
+      linear-gradient(90deg, rgba(10, 10, 10, 0.3) 0.5px, transparent 0.5px) -0.5px 0 / 10mm 10mm,
+      linear-gradient(rgba(10, 10, 10, 0.13) 0.5px, transparent 0.5px) 0 -0.5px / 2mm 2mm,
+      linear-gradient(90deg, rgba(10, 10, 10, 0.13) 0.5px, transparent 0.5px) -0.5px 0 / 2mm 2mm;
+  }
+
+  .za__label {
+    display: block;
+    font-size: 8px;
+  }
+
+  .za__own .za__label {
+    width: max-content;
+    padding: 1px 4px;
+    background: #fff;
+  }
+
+  @container (max-height: 56px) {
+    .za__own .za__label {
+      display: none;
+    }
+  }
+
+  /* The title block: its rules are the ink ground showing through 1px gaps. */
+  .za__fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    border-top: 2px solid var(--ink);
+    background: var(--ink);
+  }
+
+  .za__field {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    padding: 5px 10px 6px;
+    background: #fff;
+  }
+
+  .za__field--wide,
+  .za__field--object {
+    grid-column: 1 / -1;
+  }
+
+  .za__field--object {
+    position: relative;
+  }
+
+  .za__field-label {
+    font-size: 7.5px;
+  }
+
+  .za__field-value {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .za__object-name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 21px;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .za__mark {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: 15px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .za__signature {
+    padding-block: 7px 8px;
+    font-family: var(--font-hand);
+    font-size: 19px;
+    line-height: 1;
+    color: var(--pencil);
+  }
+
+  .za__schedule {
+    grid-column: 1 / -1;
+    padding: 10px 20px 12px;
+    border-top: 2px solid var(--ink);
+  }
+
+  .za__schedule .za__label {
+    margin-bottom: 7px;
+  }
+</style>

@@ -56,16 +56,20 @@ function recipePlans(slug: string): { id: string; steps: SourceStep[] }[] {
     }));
 }
 
-/** Visible text of a built print sheet's lines (no-break space and word joiner normalised). */
+/**
+ * Visible text of a built print sheet's work plan lines (no-break space and
+ * word joiner normalised). Night round N6-A (Valentin, 2026-12-22:
+ * "Zeichnungsblatt A übernehmen"): one table row per step, its text in
+ * `.za__text`, the " · " parts on lines of their own.
+ */
 function sheetLines(sheet: string): string[] {
   const html = readFileSync(`dist/pdf/${sheet}/index.html`, 'utf8');
-  return [...html.matchAll(/<div class="line[^"]*"[^>]*>([\s\S]*?)<\/div>/g)].map(([, inner]) =>
+  return [
+    ...html.matchAll(
+      /<span class="za__text"[^>]*>([\s\S]*?)<\/span>\s*<span class="za__duration"/g,
+    ),
+  ].map(([, inner]) =>
     inner
-      // Digits in the hand stand in their own span (HandDigits, N6-P01 "24 0 °C").
-      .replace(/<span class="hand-digits"[^>]*>([^<]*)<\/span>/g, '$1')
-      .replace(/<span class="underline"[^>]*>[^<]*<\/span>/, '')
-      // Round 12: the duration column goes, the bake step's lines read as parts.
-      .replace(/<span class="line__duration"[^>]*>[^<]*<\/span>/, '')
       .replace(/<br[^>]*>/g, ' · ')
       .replace(/<[^>]+>/g, '')
       .replace(/\u2060/g, '')
@@ -206,26 +210,23 @@ test.describe('B-092 / B-090: rendered sheets', () => {
     await page.setViewportSize({ width: 794, height: 1123 });
   });
 
+  // Night round N6-A (Valentin, 2026-12-22: "Zeichnungsblatt A übernehmen"):
+  // the sheet has no one-line tip any more; the hand notes stand at their
+  // steps and the print page keeps as many as fit the work plan.
   for (const slug of slugs) {
-    test(`${slug}: the tip is one line`, async ({ page }) => {
+    test(`${slug}: the work plan with its hand notes fits the sheet`, async ({ page }) => {
       await page.goto(`${basePath()}pdf/${slug}/`);
-      await page.evaluate(() => document.fonts.ready);
-      // A placeholder tip (TODO(valentin)) is left out of the sheet (go-live).
-      if ((await page.locator('.tip').count()) === 0) return;
-      const lines = await page
-        .locator('.tip')
-        .evaluate(
-          (tip) =>
-            tip.getBoundingClientRect().height / parseFloat(getComputedStyle(tip).lineHeight),
-        );
-      // Rotated by 2°: the box grows a little, a second line would double it.
-      expect(lines).toBeLessThan(1.5);
+      await page.locator('[data-sheet-fitted]').waitFor({ state: 'attached' });
+      const room = await page
+        .locator('[data-fit-zone="arbeitsplan"]')
+        .evaluate((plan) => plan.clientHeight - plan.scrollHeight);
+      expect(room).toBeGreaterThanOrEqual(-1);
     });
   }
 
   test('BR-02: the ring encloses the whole "+30–40 %"', async ({ page }) => {
     await page.goto(`${basePath()}pdf/br-02-vollkornbrot/`);
-    const ring = page.locator('.ring');
+    const ring = page.locator('.za__ring');
     await expect(ring).toHaveCount(1);
     const text = (await ring.textContent()) ?? '';
     expect(text.replace(/\u2060/g, '').replace(/\u00a0/g, ' ')).toBe('+30–40 %');

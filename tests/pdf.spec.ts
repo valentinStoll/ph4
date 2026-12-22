@@ -49,8 +49,7 @@ function expectOneA4Page(file: string) {
   const pdf = readFileSync(file).toString('latin1');
   expect(pdf.startsWith('%PDF'), file).toBe(true);
   expect(pdf.match(/\/Type\s*\/Page(?![A-Za-z])/g), file).toHaveLength(1);
-  // Concrete and millimetre-paper textures are embedded (B-072).
-  expect(pdf.match(/\/Subtype\s*\/Image/g)?.length ?? 0, file).toBeGreaterThanOrEqual(2);
+  // Night round N6-A: the drawing sheet is white paper; no texture images to check.
   // A4 in points (595 x 842).
   expect(pdf, file).toMatch(/\/MediaBox\s*\[\s*0 0 59[45]\.\d+ 841\.\d+\s*\]/);
 }
@@ -237,18 +236,17 @@ for (const slug of slugs) {
       FONT_FACES.body,
       FONT_FACES.mono,
     ]);
-    await expect(page.getByRole('heading', { level: 2, name: "So mach ich's:" })).toBeVisible();
-    const sidebar = await page.locator('.side').boundingBox();
-    expect(sidebar?.width).toBe(260);
-    const sheet = await page.locator('[data-pdf-sheet]').boundingBox();
-    expect([sheet?.width, sheet?.height]).toEqual([794, 1123]);
-    // B-003: no URL line unless PH4_SITE names a real address.
-    if (process.env.PH4_SITE) {
-      await expect(page.locator('.side__url')).toContainText(new URL(process.env.PH4_SITE).host);
-    } else {
-      await expect(page.locator('.side__url')).toHaveCount(0);
-      await expect(page.locator('body')).not.toContainText('example.org');
-    }
+    // Night round N6-A (Valentin, 2026-12-22: "Zeichnungsblatt A übernehmen,
+    // nur diese eine Version"): the drawing sheet, white A4 with the title,
+    // the work plan, the right column and the example schedule.
+    const sheet = page.locator('[data-pdf-sheet]');
+    expect(await sheet.boundingBox()).toMatchObject({ width: 794, height: 1123 });
+    await expect(sheet.locator('.za__plan-title')).toHaveText('Arbeitsplan');
+    const column = await sheet.locator('.za__side').boundingBox();
+    expect(Math.round(column?.width ?? 0)).toBe(236);
+    await expect(sheet.locator('.sheet-schedule')).toHaveCount(1);
+    // The sheet has no address line (sheet A has none); never the example host.
+    await expect(page.locator('body')).not.toContainText('example.org');
   });
 }
 
@@ -310,7 +308,7 @@ test.describe('PDF dev fallbacks', () => {
 });
 
 test.describe('dev PDF route (B-072)', () => {
-  test('renderPrintAssets of the dev integration yields a one-page PDF with textures', async ({
+  test('renderPrintAssets of the dev integration yields a one-page PDF and the preview', async ({
     page,
     context,
   }, testInfo) => {
@@ -334,21 +332,21 @@ test.describe('dev PDF route (B-072)', () => {
     const text = pdf.toString('latin1');
     expect(text.startsWith('%PDF')).toBe(true);
     expect(text.match(/\/Type\s*\/Page(?![A-Za-z])/g)).toHaveLength(1);
-    expect(text.match(/\/Subtype\s*\/Image/g)?.length ?? 0).toBeGreaterThanOrEqual(2);
+    // Night round N6-A: the drawing sheet is white paper, no texture images.
     expect((await sharp(preview).metadata()).width).toBe(PREVIEW_WIDTH);
   });
 });
 
 test.describe('PDF sheet content is derived from the recipe (B-072)', () => {
-  test('BR-01 print page lists steps per daypart and a tip, without TODO lines', async ({
+  test('BR-01 print page lists steps per daypart, without TODO lines', async ({
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'fixed A4 layout, runs once');
     await page.goto(`${basePath()}pdf/br-01-weizenbrot/`);
-    // The lines; the tip may be the one-line placeholder (B-092).
-    const notes = page.locator('.notes__lines');
-    await expect(notes).not.toContainText('TODO');
-    await expect(page.locator('.underline')).toHaveText([
+    // Night round N6-A: the work plan is a table; a phase names its first step.
+    const plan = page.locator('[data-fit-zone="arbeitsplan"]');
+    await expect(plan).not.toContainText('TODO');
+    await expect(page.locator('.za__step--phase .za__phase')).toHaveText([
       'vorabend',
       'morgens',
       'mittags',
@@ -356,8 +354,11 @@ test.describe('PDF sheet content is derived from the recipe (B-072)', () => {
       'abends',
       'tag 2',
     ]);
-    await expect(page.locator('.ring')).toHaveCount(1);
-    await expect(page.locator('.tip')).toContainText(/^(tipp: |TODO\(valentin\))/);
+    await expect(page.locator('.za__ring')).toHaveCount(1);
+    // Valentin, 2026-12-22: the bread's name, not the umbrella title, and no
+    // "mehl:" line for a named variant.
+    await expect(page.locator('.za__title')).toHaveText('Pain de Campagne');
+    await expect(page.locator('.za__field-label', { hasText: /^mehl$/ })).toHaveCount(0);
   });
 });
 
@@ -492,18 +493,21 @@ test('print page of a plan × factor: scaled amounts, plan steps, plan and amoun
   test.skip(testInfo.project.name !== 'desktop', 'fixed A4 layout, runs once');
   const slug = 'br-01-weizenbrot';
   await page.goto(`${basePath()}pdf/${slug}/`);
-  const baseAmounts = await page.locator('.parts__amount').allTextContents();
+  const baseAmounts = await page.locator('.za__part-amount').allTextContents();
   await page.goto(`${basePath()}pdf/${slug}-tag-2x/`);
-  const amounts = await page.locator('.parts__amount').allTextContents();
+  const amounts = await page.locator('.za__part-amount').allTextContents();
   expect(amounts).toHaveLength(baseAmounts.length);
   amounts.forEach((amount, index) => {
     const base = Number(baseAmounts[index].split(' ')[0].replace(',', '.'));
     const value = Number(amount.split(' ')[0].replace(',', '.'));
     expect(Math.abs(value - base * 2)).toBeLessThanOrEqual(0.5);
   });
-  const meta = page.locator('.side__meta');
-  await expect(meta).toContainText('2 laibe');
-  await expect(meta).toContainText('an einem tag');
+  // Night round N6-A: plan and amount stand in the title block.
+  const fields = page.locator('.za__fields');
+  await expect(fields).toContainText('2 laibe');
+  await expect(fields).toContainText('an einem tag');
   // The same-day plan has no "vorabend" daypart.
-  expect(await page.locator('.underline').allTextContents()).not.toContain('vorabend');
+  expect(await page.locator('.za__step--phase .za__phase').allTextContents()).not.toContain(
+    'vorabend',
+  );
 });

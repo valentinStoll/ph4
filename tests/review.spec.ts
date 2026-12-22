@@ -206,7 +206,8 @@ test.describe('P-14: "S-Fit" stays whole on the PDF sheets', () => {
       await page.setViewportSize({ width: 794, height: 1123 });
       await page.goto(`${basePath()}pdf/${sheet}/`);
       await page.evaluate(() => document.fonts.ready);
-      const lines = await page.locator('.parts__name').evaluateAll((names) =>
+      // Night round N6-A: the parts list of the drawing sheet.
+      const lines = await page.locator('.za__part-name').evaluateAll((names) =>
         names
           .filter((name) => (name.textContent ?? '').includes('S-'))
           .map((name) => {

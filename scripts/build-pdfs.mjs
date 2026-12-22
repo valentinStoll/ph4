@@ -12,7 +12,10 @@
 // rendered from (rendering the PDF itself to an image would need an extra
 // rasteriser).
 // Fails (exit 1) when a recipe has no PDF, a PDF has not exactly one page, or
-// the sheet content overflows the A4 page.
+// the sheet content overflows the A4 page. The sheet is the drawing sheet
+// (src/components/pdf/DrawingSheet.astro, night round N6-A); the print page
+// fits its hand notes once the fonts are loaded and then sets
+// `data-sheet-fitted`, which is awaited here.
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FONT_FACES } from './font-check.mjs';
@@ -54,38 +57,24 @@ function previewWidth(recipeHtml) {
 }
 
 /**
- * Reports content that `.sheet-a4 { overflow: hidden }` would clip silently:
- * the notes column, any sidebar child below the sheet bottom, and the notes
- * text running into the absolutely positioned signature. Returns '' when fine.
+ * Reports content that the sheet would clip silently: every zone of the sheet
+ * (`data-fit-zone`: title, work plan, right column) that is taller or wider
+ * than its box. Returns '' when fine.
  */
 function findOverflow() {
   const sheet = document.querySelector('[data-pdf-sheet]');
-  const side = sheet?.querySelector('.side');
-  const notes = sheet?.querySelector('.notes');
-  const signature = sheet?.querySelector('.signature');
-  if (!sheet || !side || !notes || !signature) return 'print sheet not found';
-  const sheetBottom = sheet.getBoundingClientRect().bottom;
+  if (!sheet) return 'print sheet not found';
   const problems = [];
-  if (notes.scrollHeight > notes.clientHeight)
-    problems.push(`notes overflow by ${notes.scrollHeight - notes.clientHeight}px`);
-  if (side.scrollHeight > side.clientHeight)
-    problems.push(`sidebar overflows by ${side.scrollHeight - side.clientHeight}px`);
-  for (const child of side.children) {
-    const bottom = child.getBoundingClientRect().bottom;
-    if (bottom > sheetBottom) {
-      problems.push(
-        `sidebar .${child.className.split(' ')[0] || child.tagName} ends ${Math.round(bottom - sheetBottom)}px below the sheet`,
-      );
-    }
+  const box = sheet.getBoundingClientRect();
+  if (Math.round(box.width) !== 794 || Math.round(box.height) !== 1123)
+    problems.push(`sheet is ${box.width} x ${box.height}px, not A4`);
+  for (const zone of sheet.querySelectorAll('[data-fit-zone]')) {
+    const name = zone.getAttribute('data-fit-zone');
+    if (zone.scrollHeight > zone.clientHeight + 1)
+      problems.push(`${name} overflows by ${zone.scrollHeight - zone.clientHeight}px`);
+    if (zone.scrollWidth > zone.clientWidth + 1)
+      problems.push(`${name} is ${zone.scrollWidth - zone.clientWidth}px too wide`);
   }
-  const signatureTop = signature.getBoundingClientRect().top;
-  const lastBottom = Math.max(
-    ...[...notes.children]
-      .filter((child) => child !== signature)
-      .map((child) => child.getBoundingClientRect().bottom),
-  );
-  if (lastBottom > signatureTop)
-    problems.push(`notes run ${Math.round(lastBottom - signatureTop)}px into the signature`);
   return problems.join('; ');
 }
 
@@ -105,6 +94,7 @@ for (const sheet of printSheets) {
     await withDistPage(
       { path: `pdf/${sheet}/`, viewport: PAGE, deviceScaleFactor: 2, fonts: PRINT_FONTS },
       async ({ page, context }) => {
+        await page.waitForSelector('[data-sheet-fitted]', { state: 'attached' });
         const overflow = await page.evaluate(findOverflow);
         if (overflow) throw new Error(`sheet content does not fit A4: ${overflow}`);
 
@@ -120,13 +110,6 @@ for (const sheet of printSheets) {
         writeFileSync(pdfFile, Buffer.from(data, 'base64'));
         const pages = countPdfPages(readFileSync(pdfFile));
         if (pages !== 1) throw new Error(`PDF has ${pages} pages, expected 1`);
-        // Both textures (concrete sidebar, millimetre paper) are embedded images.
-        const images = (
-          readFileSync(pdfFile)
-            .toString('latin1')
-            .match(/\/Subtype\s*\/Image/g) ?? []
-        ).length;
-        if (images < 2) throw new Error(`PDF embeds ${images} images, background textures missing`);
 
         const bytes = statSync(pdfFile).size;
         totalBytes += bytes;

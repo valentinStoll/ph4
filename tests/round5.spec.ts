@@ -565,7 +565,7 @@ test.describe('14. Saatenbrot seed crust', () => {
     ]) {
       await open(page, `pdf/${sheet}/`);
       await expect(
-        page.locator('.parts__row').filter({ hasText: 'Leinsamen für die Kruste' }),
+        page.locator('.za__part').filter({ hasText: 'Leinsamen für die Kruste' }),
       ).toContainText('1 Handvoll');
     }
   });
