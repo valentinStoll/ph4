@@ -43,6 +43,7 @@
  */
 import MarginNote from './MarginNote.astro';
 import OriginVideo from './OriginVideo.astro';
+import SieveFilm from './flour-page/SieveFilm.astro';
 import SmallFlourBag from './flour-page/SmallFlourBag.astro';
 import { bagOfFlour } from '../lib/flourBagSymbols';
 import { glueUnits } from '../lib/typography';
@@ -118,7 +119,12 @@ const VIDEO_NOTE = 'hier wird das mehl noch ganz traditionell gemahlen';
       </section>
     ))}
   </div>
-  <p class="flour-sheet__fine-print">{glueUnits(flours.finePrint)}</p>
+  {/* N2-03 (Valentin, 2026-12-22): the sieve film beside the sentence on
+      protein and type, at the foot of the chapter. */}
+  <div class="flour-sheet__foot">
+    <p class="flour-sheet__fine-print">{glueUnits(flours.finePrint)}</p>
+    <SieveFilm class="flour-sheet__sieve" />
+  </div>
 </div>
 
 <style>
@@ -164,9 +170,20 @@ const VIDEO_NOTE = 'hier wird das mehl noch ganz traditionell gemahlen';
   }
 
   /* Round 8, block 54: small print directly under the cards, no box. */
-  .flour-sheet__fine-print {
-    max-width: 70ch;
+  /* The fine print left, the sieve film right, both on the foot line. */
+  .flour-sheet__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-m) var(--space-l);
     margin-top: 12px;
+  }
+
+  .flour-sheet__fine-print {
+    flex: 1 1 32ch;
+    max-width: 70ch;
+    margin: 0;
     color: var(--muted);
     font-size: var(--fs-small);
     line-height: var(--lh-body);
@@ -194,6 +211,11 @@ const VIDEO_NOTE = 'hier wird das mehl noch ganz traditionell gemahlen';
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .flour-sheet__intro {
       font-size: var(--fs-body);
+    }
+
+    /* Phones: the film under the fine print, a little smaller. */
+    .flour-sheet__foot :global(.flour-sheet__sieve) {
+      --sieve-film-width: 180px;
     }
 
     .flour-sheet__card--video .flour-sheet__body {
