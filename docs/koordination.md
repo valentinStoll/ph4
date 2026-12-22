@@ -22,7 +22,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | Agent | Task | Files |
 |---|---|---|
 | V Prüfung Nachtseiten (Opus) | verify every night page works (read-only, report) | none (report only) |
-| G Livegang-Generalprobe (Opus) | build as the workflow does, Lighthouse, runbook | docs/livegang-probe.md |
+| TF2 Technik-Fixes 2 (Opus) | Vite warnings under /ph4/, CLS BR-01 phone, td-has-header starter; no visual change | CSS url() of wear/paper textures, recipe head/photo frame sizing, starter feeding table |
 
 ## Anfragen
 
@@ -32,6 +32,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| G Livegang-Generalprobe (Opus) | workflow build, Pages checks, Lighthouse, runbook | 5ca9ffc |
 | N10 Gesamtbild (Fable) | night round: next version, conflicts, 3-band plan, question sheet | 4742b3c, 53cffc4 |
 | N9 Details (Fable) | night round: 12 small surprises | f6257a5, 4d74a49 |
 | N2 Grafiken (Fable) | night round: 4 animated stipple drawings | ac2408a, 9967dac, 72ad8ae |
