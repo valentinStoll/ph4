@@ -352,7 +352,7 @@ test.describe('flour page', () => {
     // One draft mark for the whole drawing (the three words of the kernel).
     await expect(figure.locator('.draft-tag')).toHaveCount(1);
     await expect(figure.locator('.draft-tag')).toHaveText('entwurf');
-    for (const layout of ['wide', 'narrow']) {
+    for (const layout of ['wide', 'medium', 'narrow']) {
       const svg = figure.locator(`svg[data-sieve-layout="${layout}"]`);
       // The three wheat bags of the finder, by their names there.
       await expect(svg.locator('[data-sieve-flour]')).toHaveText([
@@ -382,8 +382,9 @@ test.describe('flour page', () => {
       return;
     }
     await expect(figure).toBeVisible();
-    const SIZES = { wide: 553, narrow: 276 };
-    for (const width of [1024, 1140, 1280, 1339, 1340, 1512, 1728]) {
+    // A middle size from 1200px (Valentin, 2026-12-22: "Mittlere Größe ab etwa 1200 px").
+    const SIZES = { wide: 553, medium: 454, narrow: 276 };
+    for (const width of [1024, 1140, 1199, 1200, 1280, 1339, 1340, 1512, 1728]) {
       await page.setViewportSize({ width, height: 900 });
       // The layout of the new width is there after the next frames.
       await page.waitForFunction((expected) => window.innerWidth === expected, width);
@@ -431,7 +432,7 @@ test.describe('flour page', () => {
           scrollWidth: document.documentElement.scrollWidth,
         };
       });
-      const expected = width >= 1340 ? 'wide' : 'narrow';
+      const expected = width >= 1340 ? 'wide' : width >= 1200 ? 'medium' : 'narrow';
       // One fixed size per range, beside the text, inside the head, on none of its words.
       expect(layout.shown, `${width}`).toEqual([expected]);
       expect(layout.svg.width, `${width}`).toBe(SIZES[expected]);

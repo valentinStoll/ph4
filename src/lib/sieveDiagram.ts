@@ -22,10 +22,13 @@
  *   brush      the hairs at the top
  * Bran pieces are short arcs in the bran's 2px line; flour is dots.
  *
- * Two layouts of the same content (Valentin: "Schmalere Fassung. Unter den
- * Text rücken am Desktop fände ich blöd."):
+ * Three layouts of the same content (Valentin: "Schmalere Fassung. Unter den
+ * Text rücken am Desktop fände ich blöd."; 2026-12-22: "Mittlere Größe ab
+ * etwa 1200 px: ja, von mir aus."):
  *   wide    the mockup: the kernel left with its words, the rail to the
  *           right over the three columns (553px);
+ *   medium  the same arrangement, smaller: a smaller grain, tighter columns,
+ *           the column words on two lines (454px);
  *   narrow  the kernel over the columns, its words at its right, the meal
  *           falls into a rail over the columns; tighter columns, smaller
  *           grain, the column words on two lines (276px).
@@ -211,7 +214,7 @@ function crossingAt(polygon: Point[], y: number, side: 'left' | 'right') {
 /* The diagram                                                         */
 /* ------------------------------------------------------------------ */
 
-export type SieveLayout = 'wide' | 'narrow';
+export type SieveLayout = 'wide' | 'medium' | 'narrow';
 export type SieveStep = 'fine' | 'coarse' | 'none';
 
 /** The three columns: the step, its words (one line wide, two narrow), the bag under it. */
@@ -238,6 +241,10 @@ interface LayoutSpec {
   /** From the mesh to the top of the bag. */
   fall: number;
   bagWidth: number;
+  /** The column words on one line ("fein gesiebt") or two ("fein" / "gesiebt"). */
+  wordLines: 1 | 2;
+  /** The germ's word below right of the kernel: how far its bent leader reaches out. */
+  germReach: number;
   width: number;
 }
 
@@ -253,7 +260,24 @@ const LAYOUTS: Record<SieveLayout, LayoutSpec> = {
     sieveDepth: 20,
     fall: 58,
     bagWidth: 60,
+    wordLines: 1,
+    germReach: 26,
     width: 553,
+  },
+  medium: {
+    kernelScale: 0.78,
+    kernel: [86, 30],
+    columnsLeft: 204,
+    pitch: 80,
+    rail: 60,
+    sieveHalf: 23,
+    sieveTop: 82,
+    sieveDepth: 18,
+    fall: 50,
+    bagWidth: 52,
+    wordLines: 2,
+    germReach: 14,
+    width: 454,
   },
   narrow: {
     kernelScale: 0.56,
@@ -266,6 +290,8 @@ const LAYOUTS: Record<SieveLayout, LayoutSpec> = {
     sieveDepth: 16,
     fall: 44,
     bagWidth: 44,
+    wordLines: 2,
+    germReach: 0,
     width: 276,
   },
 };
@@ -372,16 +398,17 @@ export function sieveDiagram(layout: SieveLayout): SieveDiagram {
     return `M${round(fx)} ${round(fy)}L${round(tx)} ${round(ty)}`;
   }).join('');
 
-  // The words of the kernel: wide at its left, narrow at its right.
-  const side = layout === 'wide' ? 'left' : 'right';
+  // The words of the kernel: wide and medium at its left, narrow at its right.
+  const beside = layout !== 'narrow';
+  const side = beside ? 'left' : 'right';
   const kernelLeft = kernelX - 4;
   const kernelRight = kernelX + kernelWidth;
-  const wordsAt = layout === 'wide' ? kernelLeft - 12 : kernelRight + 24;
-  const leaderEnd = layout === 'wide' ? kernelLeft - 8 : kernelRight + 20;
+  const wordsAt = beside ? kernelLeft - 12 : kernelRight + 24;
+  const leaderEnd = beside ? kernelLeft - 8 : kernelRight + 20;
   const lineY = (share: number) => Math.round(kernelY + kernelHeight * share) + 0.5;
   let leaders = '';
   const parts: SieveDiagram['parts'] = [];
-  const anchor = layout === 'wide' ? 'end' : 'start';
+  const anchor = beside ? 'end' : 'start';
 
   const branY = lineY(0.26);
   leaders += `M${leaderEnd} ${branY}H${round(crossingAt(wallPolygon, branY, side))}`;
@@ -396,12 +423,13 @@ export function sieveDiagram(layout: SieveLayout): SieveDiagram {
   parts.push({ part: 'endosperm', x: wordsAt, y: endospermY + 3.5, anchor });
 
   const [germX, germY] = place(GERM_POINT);
-  if (layout === 'wide') {
+  if (beside) {
     // The germ's word below right of the kernel, its leader bent once.
     const gx = round(germX);
     const gy = lineY(0.86);
-    leaders += `M${gx} ${round(gy - 6)}L${round(gx + 26)} ${gy + 14}H${round(gx + 34)}`;
-    parts.push({ part: 'germ', x: round(gx + 38), y: gy + 17.5, anchor: 'start' });
+    const out = spec.germReach;
+    leaders += `M${gx} ${round(gy - 6)}L${round(gx + out)} ${gy + 14}H${round(gx + out + 8)}`;
+    parts.push({ part: 'germ', x: round(gx + out + 12), y: gy + 17.5, anchor: 'start' });
   } else {
     // The germ's word at the right as the other two, its leader straight out.
     const gy = lineY(0.86);
@@ -409,14 +437,14 @@ export function sieveDiagram(layout: SieveLayout): SieveDiagram {
     parts.push({ part: 'germ', x: wordsAt, y: gy + 3.5, anchor });
   }
 
-  // The rail: wide from the kernel's back to the right over the columns;
-  // narrow from the kernel's base down into a rail over the columns.
+  // The rail: wide and medium from the kernel's back to the right over the
+  // columns; narrow from the kernel's base down into a rail over the columns.
   const centre = (index: number) =>
     Math.round(spec.columnsLeft + spec.pitch * index + spec.pitch / 2) + 0.5;
   const railY = spec.rail + 0.5;
   let rail: string;
   let milled: SieveDiagram['milled'];
-  if (layout === 'wide') {
+  if (beside) {
     const from = round(crossingAt(wallPolygon, spec.rail, 'right') + 1);
     rail = `M${from} ${railY}H${centre(2)}`;
     milled = { x: round(from + 14), y: spec.rail - 10, anchor: 'start' };
@@ -445,8 +473,8 @@ export function sieveDiagram(layout: SieveLayout): SieveDiagram {
     arrowLines += `M${cx} ${railY}V${tip - 6}`;
     arrowHeads += `M${cx - 2.5} ${tip - 7}H${cx + 2.5}L${cx} ${tip}Z`;
 
-    // The words over the rail: one line wide, two lines narrow.
-    const lines = layout === 'wide' ? [column.words.join(' ')] : column.words;
+    // The words over the rail: on one line or on two.
+    const lines = spec.wordLines === 1 ? [column.words.join(' ')] : column.words;
     const words = lines.map((text, line) => ({
       text,
       x: cx,

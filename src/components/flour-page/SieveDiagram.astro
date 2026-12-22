@@ -14,9 +14,11 @@
  * the cut bran and the sieves 2px, everything else 1px, flour as dots, ink
  * only, words in mono 10px lower case. Static SVG, no script, no motion.
  *
- * Two fixed sizes, never fluid (point 3: "Schmalere Fassung. Unter den Text
- * rücken am Desktop fände ich blöd."): the wide drawing from 1340px on, the
- * narrow one from 1024px to 1339px, both beside the head text. Phones do
+ * Three fixed sizes, never fluid (point 3: "Schmalere Fassung. Unter den Text
+ * rücken am Desktop fände ich blöd."; 2026-12-22: "Mittlere Größe ab etwa
+ * 1200 px: ja, von mir aus."): the wide drawing from 1340px on, the medium
+ * one from 1200px to 1339px, the narrow one from 1024px to 1199px, all
+ * beside the head text. Phones do
  * not show it (point 2: "Okay, wenn das Korn am Handy nicht abgebildet
  * wird."); the slot `end` of PageHero is hidden there.
  *
@@ -59,7 +61,7 @@ const nameLines = (id: string) => {
     : [flour.label];
 };
 
-const LAYOUTS: SieveLayout[] = ['wide', 'narrow'];
+const LAYOUTS: SieveLayout[] = ['wide', 'medium', 'narrow'];
 const diagrams = LAYOUTS.map(sieveDiagram);
 ---
 
@@ -169,12 +171,23 @@ const diagrams = LAYOUTS.map(sieveDiagram);
     --drawing-paper: var(--sheet);
   }
 
+  .sieve-diagram__frame--medium,
   .sieve-diagram__frame--narrow {
     display: none;
   }
 
   @media (max-width: 1339px) {
     .sieve-diagram__frame--wide {
+      display: none;
+    }
+
+    .sieve-diagram__frame--medium {
+      display: block;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .sieve-diagram__frame--medium {
       display: none;
     }
 
@@ -194,8 +207,8 @@ const diagrams = LAYOUTS.map(sieveDiagram);
     text-transform: none;
   }
 
-  /* The mark stands in the free corner: wide bottom left under the words of
-   * the kernel, narrow top left beside the kernel. */
+  /* The mark stands in the free corner: wide and medium bottom left under
+   * the words of the kernel, narrow top left beside the kernel. */
   .sieve-diagram :global(.sieve-diagram__draft) {
     position: absolute;
     left: 0;
@@ -203,7 +216,7 @@ const diagrams = LAYOUTS.map(sieveDiagram);
     margin: 0;
   }
 
-  @media (max-width: 1339px) {
+  @media (max-width: 1199px) {
     .sieve-diagram :global(.sieve-diagram__draft) {
       top: 0;
       bottom: auto;
