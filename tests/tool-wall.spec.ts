@@ -108,7 +108,8 @@ test("each sheet: Valentin's name, measures and details, a blue measure", async 
       block: ['29 cm', 'gusseisen, 4,7 l'],
     },
     'loaf-tin': {
-      name: 'Städter Brotbackform mit Deckel',
+      // Valentin, 2026-12-22: "Die Brotbackform ist eher meine Toastform ... Bitte so nennen."
+      name: 'Städter Toastform mit Deckel',
       texts: ['21,5 cm', '11 cm'],
       block: ['21,5 cm × 11 cm', 'edelstahl, 12 cm breit, 2,36 l'],
     },
@@ -233,4 +234,24 @@ test('no accessibility violations on the tool wall', async ({ page }) => {
   await openWall(page);
   const results = await new AxeBuilder({ page }).include('#equipment').withTags(AA_TAGS).analyze();
   expect(results.violations).toEqual([]);
+});
+
+// Valentin, 2026-12-22: his own sentences for blade, toast tin and oval basket,
+// shown without a draft mark.
+test("the blade, the toast tin and the oval basket carry Valentin's own words", async ({
+  page,
+}) => {
+  await openWall(page);
+  const words: Record<string, string> = {
+    blade: 'Das ist ein klassisches Bäckermesser',
+    'loaf-tin': 'Das ist meine Toastform.',
+    'basket-oval': 'Den ovalen Gärkorb nehme ich vor allem für den länglichen Bräter',
+  };
+  for (const [kind, start] of Object.entries(words)) {
+    const index = PIECES.indexOf(kind);
+    await page.locator('.tool-wall__piece').nth(index).click();
+    const sheet = sheetOf(page, kind);
+    await expect(sheet).toBeVisible();
+    await expect(sheet).toContainText(start);
+  }
 });

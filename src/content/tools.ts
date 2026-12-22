@@ -11,6 +11,23 @@
  */
 import type { EquipmentKind } from '../lib/equipment';
 
+/**
+ * Valentin's own sentences on a piece (2026-12-22, word for word; not drafts).
+ * They stand after the words from "Was brauche ich am Anfang?" and before the
+ * draft notes.
+ */
+export const TOOL_WORDS: Partial<Record<EquipmentKind, string[]>> = {
+  blade: [
+    'Das ist ein klassisches Bäckermesser, eine Rasierklinge an einem Stab. Damit schneide ich den Teig kurz vor dem Backen ein, damit das Brot im Ofen genau an dieser Stelle aufreißt.',
+  ],
+  'loaf-tin': [
+    'Das ist meine Toastform. Der Deckel hält den Teig beim Backen in Form, deshalb wird der Toast auf allen Seiten gerade und schön eckig.',
+  ],
+  'basket-oval': [
+    'Den ovalen Gärkorb nehme ich vor allem für den länglichen Bräter, weil er dem Laib gleich die passende Form gibt. Er ist etwas kleiner als der runde und passt deshalb gut zur 0,75-fachen Menge.',
+  ],
+};
+
 /** Notes on a piece after Valentin's own words (drafts). */
 export const TOOL_NOTES: Partial<Record<EquipmentKind, string[]>> = {
   pot: [

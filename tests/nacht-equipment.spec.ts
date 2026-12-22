@@ -138,7 +138,8 @@ aesthetikTest.describe('equipment test page', () => {
       await expect(wheat.first().locator('.parts-tools__steps')).toHaveText('070');
       const toast = page.locator('[data-parts-after="BR-05"] [data-parts-tools] li');
       await expect(toast).toHaveCount(2);
-      await expect(toast.first()).toContainText('Brotbackform');
+      // Renamed by Valentin, 2026-12-22: "Toastform".
+      await expect(toast.first()).toContainText('Toastform');
     },
   );
 

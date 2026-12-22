@@ -22,7 +22,7 @@
 import { answerBlocks, answerSections } from './answerBlocks';
 import type { EquipmentKind } from './equipment';
 import { getGeneralFaq, getVisibleRecipes } from './recipes';
-import { TOOL_NOTES } from '../content/tools';
+import { TOOL_NOTES, TOOL_WORDS } from '../content/tools';
 
 export interface ToolUse {
   /** Code of the page: "BR-01", "ST-00". */
@@ -139,6 +139,7 @@ export async function getTools(): Promise<Tool[]> {
       detail: piece.detail,
       words: [
         ...(paragraph ? [{ text: paragraph.text, draft: Boolean(paragraph.draft) }] : []),
+        ...(TOOL_WORDS[piece.kind] ?? []).map((text) => ({ text, draft: false })),
         ...notes.map((text) => ({ text, draft: true })),
       ],
       uses,
