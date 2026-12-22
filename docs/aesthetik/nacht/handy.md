@@ -55,6 +55,7 @@ Jeder Entwurf steht in einem Handy-Rahmen von 390 px neben der Seite von heute. 
 - **Was:** Ein Schritt füllt den Bildschirm. Text 24 px statt 16. Wischen oder der schwarze Knopf unten rechts geht weiter, der helle links zurück. Oben zehn Felder: erledigt schwarz, jetzt blau, offen leer. Wo etwas in die Schüssel kommt, stehen die Gramm im Schritt (aus `stepUses.ts`). Die Bleistift-Notiz und die Zeichnungen des Schritts stehen darunter, unverändert. Oben rechts der Schalter „bildschirm an lassen“.
 - **Warum:** Beim Backen braucht man genau einen Schritt, und den aus einem halben Meter. Die Seite zum Lesen bleibt, wie sie ist. Der Backmodus ist ein zweiter Blick auf dasselbe Rezept.
 - **Technik:** Die Schritte liegen nebeneinander in einer Spur mit `scroll-snap`. Das Wischen macht der Browser, es folgt dem Finger. Kein Gesten-Code, keine Bibliothek. Wachbleiben über die Screen Wake Lock API (`navigator.wakeLock`), in Safari ab iOS 16.4, in Chrome und Edge seit Jahren, in Firefox ab 126. Wo es fehlt, steht das am Schalter. Der Browser gibt die Sperre frei, sobald die Seite verdeckt ist; bei der Rückkehr holt die Seite sie wieder.
+- **Die Uhr des Schritts** ist ein Papierstreifen direkt über den beiden Knöpfen. In einem langen Schritt bleibt er dort stehen, der Schritt scrollt darunter durch. So liegt „ab jetzt“ immer am Daumen und wird nie halb verdeckt.
 - **Ohne Bewegung:** Der Wechsel springt.
 - **Einbau: groß.** Neues Bauteil (etwa 400 Zeilen mit Stil), ein Knopf „backen“ auf der Rezeptseite, Tests, Prüfung an allen sieben Rezepten. Offen: Mengenwahl und Mehl-Variante müssen in den Modus mitkommen (heute im Entwurf: 1×, erste Variante).
 - **Die leichte Fassung** ohne neuen Modus ist N5-03c (Lesezeichen im Arbeitsplan). Beides zusammen geht: Das Lesezeichen merkt sich den Schritt, der Backmodus öffnet dort.
@@ -144,5 +145,5 @@ Alle Wörter der Entwürfe außer den Rezepttexten sind Arbeitstexte und müsste
 - Echt und unverändert eingebunden: `StepCarousel.astro` mit allen Zeichnungen, `stepUses.ts`, `stepDrawings.ts`, `scaling.ts`, `schedule.ts`, `SITE_NOTES.closing`. Die Rahmen „heute“ sind die echten Seiten.
 - Rezept: BR-01 Weizenbrot, erste Variante, 1×; N7-01 „Über Nacht“, N7-05 „An einem Tag“. Starter: ST-00.
 - Kein Canvas, keine Bibliothek. Das Wischen ist `scroll-snap`, der Rest sind Knöpfe.
-- Test: `tests/nacht-handy.spec.ts`, 10 Fälle in 6 Projekten.
+- Test: `tests/nacht-handy.spec.ts`, 12 Fälle in 6 Projekten.
 - Beim Testen gefunden und behoben: Der liegende Rahmen hat am Handy vor dem ersten Skriptlauf die ganze Seite auf 844 px gezogen. Sein Raum schneidet jetzt ab.

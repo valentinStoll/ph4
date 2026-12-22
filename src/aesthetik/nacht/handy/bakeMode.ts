@@ -210,15 +210,24 @@ export function initBakeMode(root: HTMLElement): PageInitCleanup {
     render(clamped);
   };
 
+  // The step is read from the track once a scroll has come to rest. Where the
+  // browser says so (scrollend) that is exact; elsewhere a pause in the scroll
+  // events stands in for it. A stutter in the middle of a glide must not count
+  // as rest, or the step would fall back to the one it left.
   let settle: number | undefined;
-  track.addEventListener(
-    'scroll',
-    () => {
-      window.clearTimeout(settle);
-      settle = window.setTimeout(() => render(indexFromScroll()), 60);
-    },
-    { signal, passive: true },
-  );
+  const atRest = () => render(indexFromScroll());
+  if ('onscrollend' in window) {
+    track.addEventListener('scrollend', atRest, { signal });
+  } else {
+    track.addEventListener(
+      'scroll',
+      () => {
+        window.clearTimeout(settle);
+        settle = window.setTimeout(atRest, 150);
+      },
+      { signal, passive: true },
+    );
+  }
   previous.addEventListener('click', () => go(index - 1), { signal });
   next.addEventListener('click', () => go(index + 1), { signal });
   track.addEventListener(

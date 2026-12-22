@@ -90,6 +90,29 @@ aesthetikTest.describe('phone test page', () => {
     await expect(bake.locator('[data-n7-progress][data-state="done"]')).toHaveCount(0);
   });
 
+  aesthetikTest('"ab jetzt" stands clear of the bar below at every step', async ({ page }) => {
+    await openPage(page);
+    const bake = page.locator('#n7-01 [data-n7-bake]');
+    await bake.scrollIntoViewIfNeeded();
+    for (let step = 0; step < 2; step += 1) await bake.locator('[data-n7-prev]').click();
+    await expect(bake.locator('[data-n7-prev]')).toBeDisabled();
+    const steps = await bake.locator('[data-n7-slide]').count();
+    for (let step = 0; step < steps; step += 1) {
+      await expect(bake.locator('[data-n7-progress][data-state="done"]')).toHaveCount(step);
+      // How far the button reaches under the bar or over the top of its step (0 = clear).
+      const covered = await bake.evaluate((root) => {
+        const slide = root.querySelector<HTMLElement>('[data-n7-slide]:not([inert])')!;
+        const start = slide.querySelector<HTMLElement>('[data-n7-clock-start]');
+        if (!start) return 0;
+        const box = start.getBoundingClientRect();
+        const bar = root.querySelector<HTMLElement>('.bake__nav')!.getBoundingClientRect();
+        return Math.max(0, box.bottom - bar.top, slide.getBoundingClientRect().top - box.top);
+      });
+      expect(covered, `step ${step + 1}`).toBe(0);
+      if (step < steps - 1) await bake.locator('[data-n7-next]').click();
+    }
+  });
+
   aesthetikTest('the wake switch holds a screen wake lock and gives it back', async ({ page }) => {
     // The test origin is not a secure context, so the API is stood in for here.
     await page.addInitScript(() => {

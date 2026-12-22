@@ -129,64 +129,6 @@ const startIndex = Math.max(
               </table>
             )}
             {step.note && <p class="bake__note">{step.note}</p>}
-            {duration && (
-              <div
-                class="bake__clock"
-                data-n7-clock
-                data-min={duration.min}
-                data-max={duration.max}
-                data-rounds={rounds?.atMost}
-                data-rounds-sure={rounds?.atLeast}
-                data-rounds-every={rounds?.everyMinutes}
-              >
-                <p class="t-mono bake__duration">
-                  dauer <strong>{step.duration}</strong>
-                </p>
-                <button
-                  type="button"
-                  class="t-display bake__start focus-outline"
-                  data-n7-clock-start
-                >
-                  ab jetzt
-                </button>
-                <div class="bake__times" data-n7-clock-out hidden>
-                  <dl class="bake__window" data-n7-clock-window />
-                  <div class="bake__bar" data-n7-clock-bar aria-hidden="true">
-                    <span class="bake__bar-fill" data-n7-clock-fill />
-                    <span class="bake__bar-early" data-n7-clock-early />
-                  </div>
-                  <p class="t-mono bake__state" data-n7-clock-state aria-live="polite" />
-                  {rounds && (
-                    <ol class="bake__rounds" aria-label="Runden Dehnen und Falten">
-                      {Array.from({ length: rounds.atMost }, (_, round) => (
-                        <li>
-                          <label
-                            class:list={[
-                              'bake__round',
-                              round >= rounds.atLeast && 'bake__round--maybe',
-                            ]}
-                          >
-                            <input type="checkbox" class="focus-outline" data-n7-round={round} />
-                            <span class="t-mono">runde {round + 1}</span>
-                            <span class="bake__round-time" data-n7-round-time />
-                          </label>
-                        </li>
-                      ))}
-                    </ol>
-                  )}
-                  {duration.min !== duration.max && (
-                    <p class="bake__note bake__note--closing">{SITE_NOTES.closing}</p>
-                  )}
-                  <button
-                    type="button"
-                    class="t-mono bake__reset focus-outline"
-                    data-n7-clock-reset
-                  >
-                    uhr löschen
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
           {hasPictures && (
             <div class="bake__pictures">
@@ -194,6 +136,56 @@ const startIndex = Math.max(
             </div>
           )}
         </div>
+        {duration && (
+          <div
+            class="bake__clock"
+            data-n7-clock
+            data-min={duration.min}
+            data-max={duration.max}
+            data-rounds={rounds?.atMost}
+            data-rounds-sure={rounds?.atLeast}
+            data-rounds-every={rounds?.everyMinutes}
+          >
+            <p class="t-mono bake__duration">
+              dauer <strong>{step.duration}</strong>
+            </p>
+            <button type="button" class="t-display bake__start focus-outline" data-n7-clock-start>
+              ab jetzt
+            </button>
+            <div class="bake__times" data-n7-clock-out hidden>
+              <dl class="bake__window" data-n7-clock-window />
+              <div class="bake__bar" data-n7-clock-bar aria-hidden="true">
+                <span class="bake__bar-fill" data-n7-clock-fill />
+                <span class="bake__bar-early" data-n7-clock-early />
+              </div>
+              <p class="t-mono bake__state" data-n7-clock-state aria-live="polite" />
+              {rounds && (
+                <ol class="bake__rounds" aria-label="Runden Dehnen und Falten">
+                  {Array.from({ length: rounds.atMost }, (_, round) => (
+                    <li>
+                      <label
+                        class:list={[
+                          'bake__round',
+                          round >= rounds.atLeast && 'bake__round--maybe',
+                        ]}
+                      >
+                        <input type="checkbox" class="focus-outline" data-n7-round={round} />
+                        <span class="t-mono">runde {round + 1}</span>
+                        <span class="bake__round-time" data-n7-round-time />
+                      </label>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {duration.min !== duration.max && (
+                <p class="bake__note bake__note--closing">{SITE_NOTES.closing}</p>
+              )}
+              <button type="button" class="t-mono bake__reset focus-outline" data-n7-clock-reset>
+                uhr löschen
+              </button>
+            </div>
+          </div>
+        )}
       </article>
     ))}
   </div>
@@ -314,7 +306,10 @@ const startIndex = Math.max(
   .bake__slide {
     flex: 0 0 100%;
     min-width: 0;
-    padding: 14px var(--bake-margin) 22px;
+    /* A column: the clock of the step is its last row and stands on the bar below. */
+    display: flex;
+    flex-direction: column;
+    padding: 14px var(--bake-margin) 0;
     overflow-y: auto;
     scroll-snap-align: start;
     scroll-snap-stop: always;
@@ -407,14 +402,33 @@ const startIndex = Math.max(
   }
 
   /* ---------- The clock of a step ---------- */
+  .bake__body {
+    flex: none;
+    padding-bottom: 22px;
+  }
+
+  /*
+   * The clock is a band of paper over the whole width, directly on the bar
+   * with the two buttons. In a long step it stays there while the step
+   * scrolls under it, so "ab jetzt" is never half covered and always at the
+   * thumb. Once started it is part of the step and scrolls with it.
+   */
   .bake__clock {
+    flex: none;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0 var(--space-xs);
     align-items: center;
-    margin-top: 22px;
-    padding-top: 10px;
-    border-top: var(--rule-thin) solid var(--rule-soft);
+    margin: auto calc(-1 * var(--bake-margin)) 0;
+    padding: 10px var(--bake-margin);
+    border-top: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .bake__clock:not([data-started]) {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
   }
 
   .bake__duration {
@@ -682,6 +696,21 @@ const startIndex = Math.max(
     grid-template-columns: 150px minmax(0, 1fr);
     gap: 0 28px;
     padding: 16px var(--bake-margin) 22px;
+  }
+
+  /* Lying down the clock is a plain row under the words, as wide as they are. */
+  .bake[data-layout='landscape'] .bake__body {
+    padding-bottom: 0;
+  }
+
+  .bake[data-layout='landscape'] .bake__clock,
+  .bake[data-layout='landscape'] .bake__clock:not([data-started]) {
+    position: static;
+    grid-column: 2;
+    margin: 22px 0 0;
+    padding: 10px 0 0;
+    border-top: var(--rule-thin) solid var(--rule-soft);
+    background: none;
   }
 
   .bake[data-layout='landscape'] .bake__phase {
