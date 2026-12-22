@@ -6,6 +6,9 @@
  * the same accordion as in the full list on the home page (FaqItem), with
  * its kind label and without the page code (the reader is on that page).
  * The text lives once in the data. A page without questions renders nothing.
+ * Register (Valentin 2026-12-22): each question keeps its number of the full
+ * list. Only the starter page shows its questions ("Beim Starter finde ich es
+ * okay, bei den Broten nicht."); the recipe pages keep just "Noch Fragen? →".
  *
  * `moreAnchor`: closes the list with the "Noch Fragen? →" box, leading to
  * that anchor of the full list. Left out where the page has the box already
@@ -14,7 +17,7 @@
 import FaqItem from './FaqItem.astro';
 import LessonsLink from './LessonsLink.astro';
 import SectionHeading from './SectionHeading.astro';
-import { getPageQuestions } from '../lib/faqRefs';
+import { getFaqNumbers, getPageQuestions } from '../lib/faqRefs';
 
 interface Props {
   /** Sheet code of the page: "ST-00", "BR-05". */
@@ -25,6 +28,7 @@ interface Props {
 
 const { code, moreAnchor, class: extraClass } = Astro.props;
 const entries = await getPageQuestions(code);
+const numbers = await getFaqNumbers();
 const headingId = 'fragen-zur-seite';
 ---
 
@@ -37,7 +41,12 @@ const headingId = 'fragen-zur-seite';
     <SectionHeading id={headingId}>Was ich gelernt habe</SectionHeading>
     <div class="page-questions__list">
       {entries.map((entry) => (
-        <FaqItem entry={entry} showTag class="page-questions__item" />
+        <FaqItem
+          entry={entry}
+          number={numbers.get(entry.question)}
+          showTag
+          class="page-questions__item"
+        />
       ))}
     </div>
     {moreAnchor && <LessonsLink anchor={moreAnchor} class="page-questions__more" />}

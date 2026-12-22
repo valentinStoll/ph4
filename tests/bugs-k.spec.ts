@@ -160,7 +160,7 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
     // Mobile: tags do not overlap their question. Design round M-10: the tag
     // sits above the question now (was: in a column right of it).
     if (!isMobile(page)) return;
-    const overlaps = await page.locator('.faq-item--tagged summary .tag').evaluateAll(
+    const overlaps = await page.locator('.faq-item--tagged summary .faq-item__kind').evaluateAll(
       (tags) =>
         tags.filter((tag) => {
           const question = tag.closest('summary')!.querySelector('.faq-item__question')!;

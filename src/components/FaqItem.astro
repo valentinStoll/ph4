@@ -6,13 +6,19 @@
  * (Enter/Space) and touch come from the browser, the expanded state is
  * exposed to assistive tech.
  *
- * Summary = question (Display 40px) · the small labels (kind of question,
- * codes of the pages it belongs to) · "+" that turns 45° when open. FAQ
- * design FQ2 (2026-12-22): the question starts at the left edge in every
- * list; the labels stand in two fixed columns on the right, before the "+",
- * so they read as a margin column and do not push the questions in. Phones:
- * the labels stand in one line above the question. An open answer ends with
- * the link to each of its pages (code and name, as in the menu). The "+" is a child span: ::after on summary is reserved for the focus
+ * Summary = running number · question (Display 40px) · the small labels
+ * (kind of question, codes of the pages it belongs to) · "+" that turns 45°
+ * when open. FAQ design "Register" (FQ2's Fassung 3, chosen by Valentin
+ * 2026-12-22: "Darstellung: Option 3 nehmen."): the number of the question in
+ * the full list stands in a narrow column on the left (01 …), the labels
+ * stand as plain mono type without a frame in two fixed columns on the
+ * right, before the "+". "ging schief" is the blue one: the accent as small
+ * type on the concrete has only 3.85:1 (docs/aesthetik/24-farbe-typo.md, rule
+ * of agent 21: on the wall blue is a line, never small type), so the word
+ * stays ink and a short blue bar stands before it, like a revision mark in
+ * the margin of a drawing. Phones: number and labels in one line above the
+ * question, the question keeps the full width. An open answer ends with the
+ * link to each of its pages (code and name, as in the menu). The "+" is a child span: ::after on summary is reserved for the focus
  * corners (src/styles/focus.css). Mobile: question stays Display (smaller
  * step), answer in body type, so both read apart (Valentin round 3, B-080).
  * The answer fades in; there is no height animation, and the global
@@ -51,6 +57,8 @@ interface Props {
    * Left out (a list on the page itself): no code column, no links.
    */
   refPages?: FaqRefPage[];
+  /** Running number in the full list ("01"), shown in the left column. */
+  number?: string;
   open?: boolean;
   class?: string;
   /**
@@ -69,6 +77,7 @@ const {
   id,
   showTag = false,
   refPages,
+  number,
   open = false,
   class: extraClass,
   answerLayout = 'default',
@@ -93,6 +102,7 @@ if (unknownSection) {
     'faq-item',
     showTag && 'faq-item--tagged',
     refPages && 'faq-item--refs',
+    number && 'faq-item--numbered',
     answerLayout !== 'default' && `faq-item--answer-${answerLayout}`,
     isLong && 'faq-item--long',
     extraClass,
@@ -102,17 +112,35 @@ if (unknownSection) {
   open={open}
 >
   <summary class="faq-item__summary">
+    {number && (
+      <span class="faq-item__number" aria-hidden="true">
+        {number}
+      </span>
+    )}
     <span class="faq-item__question">
       {glueUnits(entry.question)}
       {entry.draft && <DraftTag />}
     </span>
     {hasLabels && (
       <span class="faq-item__labels">
-        {showTag && <span class="faq-item__tag">{entry.tag && <Tag label={entry.tag} />}</span>}
+        {showTag && (
+          <span class="faq-item__tag">
+            {entry.tag && (
+              <span
+                class:list={[
+                  'faq-item__kind',
+                  entry.tag === 'ging schief' && 'faq-item__kind--failed',
+                ]}
+              >
+                {entry.tag}
+              </span>
+            )}
+          </span>
+        )}
         {refPages && (
           <span class="faq-item__codes">
             {refPages.map((page) => (
-              <span class="tag tag--code">{page.code}</span>
+              <span class="faq-item__code">{page.code}</span>
             ))}
           </span>
         )}
@@ -201,32 +229,88 @@ if (unknownSection) {
   }
 
   /* Labels: one fixed column per kind of label, so each kind stands in a
-   * line down the list. 88px holds "ging schief", 52px one code. */
+   * line down the list. 96px holds bar and "ging schief", 40px one code. */
   .faq-item--tagged .faq-item__summary,
   .faq-item--refs .faq-item__summary {
     grid-template-columns: minmax(0, 1fr) auto 40px;
   }
 
+  /* Register: the number column on the left; number, question, labels and
+   * "+" stand on the first baseline, as in a printed index. */
+  .faq-item--numbered .faq-item__summary {
+    grid-template-columns: 60px minmax(0, 1fr) 40px;
+    align-items: baseline;
+  }
+
+  .faq-item--numbered.faq-item--tagged .faq-item__summary,
+  .faq-item--numbered.faq-item--refs .faq-item__summary {
+    grid-template-columns: 60px minmax(0, 1fr) auto 40px;
+  }
+
   .faq-item__labels {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    align-items: baseline;
+    gap: 24px;
   }
 
   .faq-item__tag {
     display: flex;
-    width: 88px;
+    width: 96px;
   }
 
   .faq-item__codes {
     display: flex;
-    gap: 6px;
-    min-width: 52px;
+    gap: 12px;
+    min-width: 40px;
   }
 
-  /* A code keeps its case, as in the menu and the parts list. */
+  /* The labels as plain type (register): mono 10px like every small label,
+   * no frame, no ground. The colour follows the row (inverted rows stay
+   * legible). The kind is lower case; a code keeps its case, as in the menu
+   * and the parts list. */
+  .faq-item__kind,
+  .faq-item__code,
+  .faq-item__number {
+    color: inherit;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .faq-item__number {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .faq-item__kind {
+    text-transform: lowercase;
+  }
+
+  /* "ging schief": a 3px accent bar before the word (a line: 3:1 holds on
+   * the wall), the word in ink (7.4:1). The other kinds keep the same inset,
+   * so all words start on one line. */
+  .faq-item__kind {
+    padding-left: 9px;
+    border-left: 3px solid transparent;
+  }
+
+  .faq-item__kind--failed {
+    border-left-color: var(--accent);
+  }
+
+  .faq-item__code {
+    text-transform: none;
+  }
+
+  /* The code label in the page links of an open answer keeps its case too. */
   .faq-item :global(.tag--code) {
     text-transform: none;
+  }
+
+  /* Register: the answer stands in the question's column. */
+  .faq-item--numbered .faq-item__body {
+    padding-left: 76px;
   }
 
   .faq-item__summary::-webkit-details-marker {
@@ -434,10 +518,34 @@ if (unknownSection) {
       row-gap: 0;
     }
 
+    /* Register on the phone: the number opens the label line, so every row
+     * has the same small line above its question and the question keeps the
+     * full width. */
+    .faq-item--numbered .faq-item__summary,
+    .faq-item--numbered.faq-item--tagged .faq-item__summary,
+    .faq-item--numbered.faq-item--refs .faq-item__summary {
+      grid-template-columns: auto minmax(0, 1fr) 20px;
+      grid-template-areas:
+        'number labels labels'
+        'question question plus';
+      align-items: center;
+      column-gap: 10px;
+      row-gap: 0;
+    }
+
+    .faq-item__number {
+      grid-area: number;
+      margin-bottom: 6px;
+    }
+
+    .faq-item--numbered .faq-item__body {
+      padding-left: 0;
+    }
+
     .faq-item__labels {
       grid-area: labels;
       justify-self: start;
-      gap: 6px;
+      gap: 14px;
       margin-bottom: 6px;
     }
 
@@ -449,7 +557,7 @@ if (unknownSection) {
 
     .faq-item__tag:empty,
     .faq-item__codes:empty,
-    .faq-item__labels:not(:has(.tag)) {
+    .faq-item__labels:not(:has(.faq-item__kind, .faq-item__code)) {
       display: none;
     }
 

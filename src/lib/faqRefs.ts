@@ -4,7 +4,13 @@
  * and every visible recipe, as the menu lists them.
  */
 import { FLOUR_PAGE } from '../content/site';
-import { getGeneralFaq, getStarter, getVisibleRecipes, type GeneralFaqEntry } from './recipes';
+import {
+  getGeneralFaq,
+  getLessonTopics,
+  getStarter,
+  getVisibleRecipes,
+  type GeneralFaqEntry,
+} from './recipes';
 import { withBase } from './url';
 
 export interface FaqRefPage {
@@ -37,4 +43,17 @@ export function refPagesOf(entry: GeneralFaqEntry, pages: Map<string, FaqRefPage
 /** The general questions that belong to the page with this code, in list order. */
 export async function getPageQuestions(code: string): Promise<GeneralFaqEntry[]> {
   return (await getGeneralFaq()).filter((entry) => entry.refs?.includes(code));
+}
+
+/**
+ * Running number of every question in the full list on the home page, by
+ * question ("01", "02", …; FAQ design "Register", Valentin 2026-12-22). The
+ * same number stands at the question wherever it is shown, so the starter
+ * page and the home page agree.
+ */
+export async function getFaqNumbers(): Promise<Map<string, string>> {
+  const ordered = getLessonTopics(await getGeneralFaq()).flatMap(({ entries }) => entries);
+  return new Map(
+    ordered.map((entry, index) => [entry.question, String(index + 1).padStart(2, '0')]),
+  );
 }

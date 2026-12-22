@@ -11,9 +11,11 @@
  * Size jump (aesthetics 2402b, Valentin 2026-12-21): the topic is the event
  * (96px, larger than the section heading), the questions a list (24px).
  *
- * FAQ design FQ2 (2026-12-22, docs/faq-ueberarbeitung.md "Gestaltung"):
- * - Every question starts at the left edge; the kind of question and the page
- *   codes stand in two fixed columns on the right (FaqItem).
+ * FAQ design FQ2 (2026-12-22, docs/faq-ueberarbeitung.md "Gestaltung"),
+ * shown as the register (Fassung 3, Valentin 2026-12-22):
+ * - Every question carries its running number (01 …) in a narrow column on
+ *   the left; the kind of question and the page codes stand as plain type in
+ *   two fixed columns on the right (FaqItem).
  * - Under the heading the three kinds stand once as a key, each with its
  *   count. The key is also the filter: a ticked kind shows only its
  *   questions (several ticked: all of them), no tick shows everything. Plain
@@ -28,7 +30,7 @@ import FaqItem from './FaqItem.astro';
 import Reveal from './Reveal.astro';
 import Tag from './Tag.astro';
 import { FAQ_TAGS } from '../content.config';
-import { getFaqRefPages, refPagesOf } from '../lib/faqRefs';
+import { getFaqNumbers, getFaqRefPages, refPagesOf } from '../lib/faqRefs';
 import { faqAnchor, faqTopicAnchor } from '../lib/faqTopics';
 import type { FaqTag, LessonTopic } from '../lib/recipes';
 
@@ -38,6 +40,7 @@ interface Props {
 
 const { topics } = Astro.props;
 const pages = await getFaqRefPages();
+const numbers = await getFaqNumbers();
 const allEntries = topics.flatMap(({ entries }) => entries);
 
 const anchors = allEntries.map((entry) => faqAnchor(entry.question));
@@ -75,6 +78,7 @@ const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
         <FaqItem
           entry={entry}
           id={faqAnchor(entry.question)}
+          number={numbers.get(entry.question)}
           showTag
           refPages={refPagesOf(entry, pages)}
           class="home-lessons__item"

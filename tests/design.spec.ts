@@ -722,7 +722,9 @@ test.describe('M-10 FAQ tag above the question (phone)', () => {
         const own = summary.getBoundingClientRect();
         const question = box('.faq-item__question')!;
         const plus = box('.faq-item__plus')!;
-        const tag = box('.tag');
+        // Register (Valentin 2026-12-22): every row has the number line above
+        // its question on the phone; number, kind and codes share it.
+        const tag = box('.faq-item__number');
         const style = getComputedStyle(summary);
         return {
           height: own.height,
@@ -743,12 +745,10 @@ test.describe('M-10 FAQ tag above the question (phone)', () => {
     const isMobile = testInfo.project.name.startsWith('mobile');
     for (const row of rows) {
       if (!isMobile) {
-        // Desktop (FQ2, 2026-12-22): the question starts at the left edge, the
-        // tag stands in its column on the right of it.
-        expect(row.questionLeft).toBe(0);
-        if (row.tagLeft !== null) {
-          expect(row.tagLeft).toBeGreaterThanOrEqual(row.questionLeft + row.questionWidth);
-        }
+        // Desktop (register, Valentin 2026-12-22): the number stands at the
+        // left edge, the question after the 60px column and its 16px gap.
+        expect(row.tagLeft).toBe(0);
+        expect(row.questionLeft).toBe(76);
         continue;
       }
       // Full width minus the 10px gap and the 20px "+" column.
