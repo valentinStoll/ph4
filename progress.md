@@ -1835,3 +1835,9 @@ SONSTIGES
 - Not changed, near the feeding rule: starter field "fütterung" lacks the second feeding on bake day; Merkhilfe "nächster Morgen · 1:5:5" and "zu früh fertig" describe evening-feed-bake-morning. texte-durchsicht-hinweise Fund 3 now answered (I3).
 - For I3: manifest (FaqItem css, PageQuestions chunk gone, LessonsLink css new, HTML pages).
 - Copy w2. Started P (read-only history audit).
+
+### P history audit done (report only)
+- 862 commits, all branches and tags, all patches, commit messages, quotes, binary metadata. Clean: no swearing, raw notes never in git, no secrets, no phone/address, no other private mail, no EXIF/GPS, incoming/ and .shots/ never tracked.
+- 13 low findings, all also in HEAD (so a history rewrite would remove nothing): internal usage-limit/model-quota talk (CLAUDE.md agents section, progress.md), two colloquial words in quotes, a family member as test persona in docs/review/3-usability.md and docs/OFFENE-FRAGEN.md, absolute local paths in two docs, the application purpose stated openly, question whether the handwriting font name is a real person's first name.
+- Verdict: full history public is fine as is; optional small HEAD edits. Note: origin/main and origin/build/overnight exist locally at c4c0847 (first commit, 2026-12-15) — maybe it was pushed once; check with `git ls-remote origin`.
+- Work folder p-audit.
