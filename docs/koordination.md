@@ -23,6 +23,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 |---|---|---|
 | E1 Rezeptseite Bilder (Opus) | N2-02, N4-02, N2-04, K-4, N9-10, N9-11, N4-03 if clean | recipe head/photo/crumb, step drawings + bake step, hydration field, margin notes, [slug].astro (these spots), shared stipple-film runtime in src/lib/, recipe tests |
 | E2 Startseite + Equipment (Opus) | N4-01, N8-01b, N8-02, N8-07, N4-06 | home sections, HomeIntro, HomeLessons (N4-06), about, tool wall, EquipmentFigure + data, home tests |
+| E5 Seitenweit (Opus) | Z-01/02/03/04/05/07/08, N9-03/07/12, N7-07, T-07, T-10, N4-08, N4-09, N8-05, N8-08 | src/styles/*, BaseLayout, footer, MorphNav (targets), legal pages, 404, og + build-icons, CONTENT-LICENSE.md, public/assets textures, tests |
 
 ## Anfragen
 
