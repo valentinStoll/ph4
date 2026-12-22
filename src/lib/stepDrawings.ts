@@ -198,6 +198,16 @@ export function goalPercents(goal: string): number[] {
  *   handwritten note, no longer step text). Not at the toast, which is only
  *   stretched once.
  *
+ * - seed-crust (10, "Saatenkruste") and poke-test (11, "Fingerprobe"): new
+ *   with Valentin's text pass (2026-12-22, orders 5 and 6). They are not
+ *   listed per step: they stand at every step that says their words
+ *   (`SAID_GRAPHICS`), so a plan that gains or loses a step keeps them. The
+ *   seed crust at the Saatenbrot's step that wets the loaf, presses it into
+ *   the linseed and lays it seed side down in the basket (before "Vernähen");
+ *   the finger test at the "Stückgare im Gärkorb" that names it (the day
+ *   plans of the loaves; the fridge plans do not name it, and a cold dough
+ *   springs back fast whatever its proof).
+ *
  * A step "says" a word when its text at that amount has it, or one of its
  * margin notes that shows at that amount (notes are lowercase, so they are
  * compared without case). 07 "Starter füttern" stands on the starter page.
@@ -208,13 +218,15 @@ export function goalPercents(goal: string): number[] {
  * drawings themselves are the same for every bread; temperatures and times
  * belong to the work plan and are given per bread (`bake` with `phases`).
  *
- * - bake at a bread that is not baked in the pot (toast, focaccia, ciabatta,
+ * - bake at a bread that is not a loaf in the pot (toast, focaccia, ciabatta,
  *   baguette): drawing 06 with the temperatures and times of that bread and
- *   another vessel: the loaf tin of the equipment sheet (toast), the tin of
- *   the focaccia and the tray of the ciabatta in section (shared-tray.ts,
- *   Valentin, 2026-12-20: "Blech-Zeichnung ja"), or none where no drawing of
- *   the vessel exists (the baguette, not published). Every number and word
- *   of such a phase is checked against the step text (`said`).
+ *   its vessel: the loaf tin of the equipment sheet (toast), the pot without
+ *   its lid with the focaccia in it (Valentin's text pass, 2026-12-22: he
+ *   bakes it in the pot; shared-pot.ts), the tray of the ciabatta in section
+ *   (shared-tray.ts, Valentin, 2026-12-20: "Blech-Zeichnung ja"), or none
+ *   where no drawing of the vessel exists (the baguette, not published).
+ *   Every number and word of such a phase is checked against the step text
+ *   (`said`).
  */
 export type StepGraphic =
   | { kind: 'stretch-fold' }
@@ -222,6 +234,8 @@ export type StepGraphic =
   | { kind: 'roll-up' }
   | { kind: 'bench-tension' }
   | { kind: 'stitch' }
+  | { kind: 'seed-crust' }
+  | { kind: 'poke-test' }
   | { kind: 'kneader' }
   /** `cutMeasure`: the measure of the cut of this step, set by `stepPicturesOf`. */
   | { kind: 'basket-to-pot'; cutMeasure?: string }
@@ -241,7 +255,7 @@ export interface OvenPhase {
 
 /** A bake outside the pot: the vessel drawn (if a drawing of it exists) and its phases. */
 export interface OvenBake {
-  vessel: 'loaf-tin' | 'focaccia-tin' | 'tray' | 'none';
+  vessel: 'loaf-tin' | 'focaccia-pot' | 'tray' | 'none';
   phases: OvenPhase[];
   /** What the bake step must say, word for word, for these phases to stand. */
   said: string[];
@@ -261,6 +275,16 @@ function saidByGraphic(graphic: StepGraphic): string[] {
     case 'stitch':
       // The draft sentence (TODO(valentin)), not the word "vernähen".
       return ['im Wechsel von links und von rechts über die Naht ziehen'];
+    case 'seed-crust':
+      // The three frames: "oben anfeuchten", "in die leinsamen drücken", "saatenseite nach unten".
+      return [
+        'oben kurz anfeuchten',
+        'in eine Schüssel mit Leinsamen drücken',
+        'mit der Saatenseite nach unten in den Gärkorb legen',
+      ];
+    case 'poke-test':
+      // The basket of frame 1 and the reading of the frame "genau richtig".
+      return ['Stückgare im Gärkorb', 'Fingerprobe', 'langsam zurückfedert'];
     case 'kneader':
       return ['kneten'];
     case 'basket-to-pot':
@@ -277,6 +301,11 @@ const COIL_FOLD: StepGraphic = { kind: 'coil-fold' };
 const SHAPING: StepGraphic[] = [{ kind: 'roll-up' }, { kind: 'bench-tension' }];
 /** Drawing 04, after the loaf lies seam up in the basket. */
 const STITCH: StepGraphic = { kind: 'stitch' };
+/**
+ * Drawings 10 and 11: at every step that says their words, at every amount
+ * (no step numbers to keep in step with the plans).
+ */
+const SAID_GRAPHICS: StepGraphic[] = [{ kind: 'seed-crust' }, { kind: 'poke-test' }];
 /** Drawing 09, the stand mixer of the equipment (toast). */
 const KNEADER: StepGraphic = { kind: 'kneader' };
 const INTO_THE_POT: StepGraphic[] = [{ kind: 'basket-to-pot' }, { kind: 'bake' }];
@@ -299,9 +328,9 @@ const BAKE_TOAST: StepGraphic = {
 const BAKE_FOCACCIA: StepGraphic = {
   kind: 'bake',
   oven: {
-    // TODO(valentin): the focaccia is baked in the pot since the text pass;
-    // the drawing still shows the tin (a new drawing is not part of the texts).
-    vessel: 'focaccia-tin',
+    // Valentin's text pass (2026-12-22): the focaccia is baked in the pot,
+    // without the lid (the steps before say "Topf", this one "ohne Deckel").
+    vessel: 'focaccia-pot',
     phases: [{ degrees: '220', minutes: '25–30', label: 'unterste schiene' }],
     said: ['Auf der untersten Schiene ohne Deckel bei 220 °C backen'],
   },
@@ -422,7 +451,17 @@ export function stepGraphicsOf(
   recipeCode: string,
   plan: RecipePlan,
 ): Record<string, StepGraphic[]> {
-  const graphics = STEP_GRAPHICS[recipeCode]?.[plan.id] ?? {};
+  const graphics = { ...(STEP_GRAPHICS[recipeCode]?.[plan.id] ?? {}) };
+  // Drawings 10 and 11 join the listed ones wherever a step says their words.
+  plan.steps.forEach((step, index) => {
+    const said = SAID_GRAPHICS.filter((graphic) =>
+      SCALE_FACTORS.every((factor) =>
+        saidByGraphic(graphic).every((words) => stepSays(step, factor, words)),
+      ),
+    );
+    const number = String((index + 1) * 10).padStart(3, '0');
+    if (said.length > 0) graphics[number] = [...(graphics[number] ?? []), ...said];
+  });
   for (const [number, atStep] of Object.entries(graphics)) {
     const step = plan.steps[Number(number) / 10 - 1];
     for (const graphic of atStep) {
@@ -510,7 +549,10 @@ const PICTURES: [PictureKind, { label: string; frames: number }][] = [
   ['rise', { label: 'Stockgare', frames: 1 }],
   ['roll-up', { label: 'Einrollen', frames: 5 }],
   ['bench-tension', { label: 'Spannen', frames: 5 }],
+  // "Saatenkruste" and "Fingerprobe": the names Valentin gave the two drawings in his order (2026-12-22).
+  ['seed-crust', { label: 'Saatenkruste', frames: 3 }],
   ['stitch', { label: 'Vernähen', frames: 3 }],
+  ['poke-test', { label: 'Fingerprobe', frames: 4 }],
   ['rolls', { label: 'Formen', frames: 1 }],
   ['tin-rise', { label: 'Stückgare', frames: 1 }],
   ['divide', { label: 'Teilen', frames: 2 }],

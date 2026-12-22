@@ -31,8 +31,8 @@ import '../../styles/drawing.css';
 import './step-frame.css';
 import StepCaption from './StepCaption.astro';
 import EquipmentFigure from '../EquipmentFigure.astro';
-import { LOAF_IN_POT, LOAF_RISEN_IN_POT, POT, POT_SCALE } from './shared-pot';
-import { CIABATTA_TRAY, FOCACCIA_TIN } from './shared-tray';
+import { FOCACCIA_IN_POT, LOAF_IN_POT, LOAF_RISEN_IN_POT, POT, POT_SCALE } from './shared-pot';
+import { CIABATTA_TRAY } from './shared-tray';
 import { sketch } from '../../lib/handDrawn';
 
 /** One state of the bake: what stands above and below its pot. */
@@ -70,13 +70,15 @@ interface Props {
   /**
    * What the bread is baked in (work-plan rebuild, 2026-12-20). The drawing is
    * not redrawn per bread: "pot" is this drawing; "loaf-tin" reuses the tin
-   * with its lid from the equipment sheet as it is; "focaccia-tin" and "tray"
-   * are the side sections of shared-tray.ts (Valentin, 2026-12-20:
+   * with its lid from the equipment sheet as it is; "focaccia-pot" is the pot
+   * of this drawing without its lid, with the focaccia in it (Valentin's text
+   * pass, 2026-12-22: the focaccia is baked in the pot; shared-pot.ts);
+   * "tray" is the side section of shared-tray.ts (Valentin, 2026-12-20:
    * "Blech-Zeichnung ja"); "none" where no drawing of the vessel exists (the
    * baguette): temperature and time stand alone. With another vessel than the
    * pot, `phases` is required.
    */
-  vessel?: 'pot' | 'loaf-tin' | 'focaccia-tin' | 'tray' | 'none';
+  vessel?: 'pot' | 'loaf-tin' | 'focaccia-pot' | 'tray' | 'none';
   /** Kept for the callers; the drawing has no ids of its own any more. */
   instance?: string;
   /** The move of the hands in the strip of every frame ("Backen"); the step carousel gives it. */
@@ -131,7 +133,8 @@ const phases = (givenPhases ?? (await phasesOfRecipe())).map((phase) => ({
 const SPOKEN = {
   pot: 'Zwei Töpfe im Schnitt. Links mit Deckel: der eingeschnittene Laib. Rechts ohne Deckel: der Laib ist höher, der Schnitt ist aufgegangen.',
   'loaf-tin': 'Die Toastform mit Deckel von der langen Seite.',
-  'focaccia-tin': 'Die Form im Schnitt von der Seite, darin die Focaccia mit ihren Dellen.',
+  'focaccia-pot':
+    'Der Topf im Schnitt, ohne Deckel. Darin die Focaccia, sie füllt den Boden bis an den Rand und hat ihre Dellen.',
   tray: 'Das Blech im Schnitt von der Seite, darauf ein Stück Ciabatta. Im ersten Bild steht darunter die Wasserschale, Dampf steigt auf. Im zweiten Bild ist die Schale weg und das Stück ist höher.',
   none: `Backen: ${phases.map((phase) => `${phase.minutes} min bei ${phase.degrees} °C, ${phase.label}`).join(', dann ')}.`,
 }[vessel];
@@ -166,19 +169,20 @@ const LOAF_RISEN = LOAF_RISEN_IN_POT;
         <div class="step-graphic-06__picture">
           <p class="step-graphic-06__temperature">{glued(phase.degrees, '°C')}</p>
           {vessel === 'loaf-tin' && <EquipmentFigure kind="loaf-tin" />}
-          {vessel === 'focaccia-tin' && (
+          {vessel === 'focaccia-pot' && (
             <svg
-              class="drawing"
-              viewBox={`0 0 ${FOCACCIA_TIN.width} ${FOCACCIA_TIN.height}`}
-              width={FOCACCIA_TIN.width}
-              height={FOCACCIA_TIN.height}
+              class="drawing drawing--scale-150"
+              viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.width} ${FRAME.height}`}
+              width={FRAME.width * SCALE}
+              height={FRAME.height * SCALE}
               aria-hidden="true"
               focusable="false"
             >
-              <path class="drawing__thin" d={FOCACCIA_TIN.baseLine} />
-              <path class="drawing__dots" stroke="none" d={FOCACCIA_TIN.dough} />
-              <path class="drawing__thin" d={sketch(FOCACCIA_TIN.surface)} data-bake="dough" />
-              <path class="drawing__edge" d={FOCACCIA_TIN.tin} data-bake="tin" />
+              <path class="drawing__thin" d={BASE_LINE} />
+              <path class="drawing__dots" stroke="none" d={FOCACCIA_IN_POT.dough} />
+              <path class="drawing__thin" d={sketch(FOCACCIA_IN_POT.surface)} data-bake="dough" />
+              <path class="drawing__section" d={POT.body} data-bake="pot" />
+              <path class="drawing__edge" d={POT.handles} />
             </svg>
           )}
           {vessel === 'tray' && (

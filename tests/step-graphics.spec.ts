@@ -30,6 +30,13 @@ const SHAPING = ['03', '08', '04'];
 const INTO_THE_POT = ['05', '06'];
 /** The bake outside the pot: drawing 06 with the bread's own temperature. */
 const OVEN = ['06'];
+/**
+ * Drawings 10 "Saatenkruste" and 11 "Fingerprobe" (Valentin's text pass,
+ * 2026-12-22, orders 5 and 6; tests/texte-g.spec.ts): the seed crust before
+ * "Vernähen" at the Saatenbrot's basket step, the finger test at the
+ * "Stückgare im Gärkorb" of the day plans.
+ */
+const POKE_TEST = ['11'];
 
 /**
  * Slug → plan → step number → drawings (file numbers, in the order shown).
@@ -39,21 +46,27 @@ const OVEN = ['06'];
 const PLACES: Record<string, Record<string, Record<string, string[]>>> = {
   'br-01-weizenbrot': {
     nacht: { '060': FOLDS, '070': SHAPING, '090': INTO_THE_POT },
-    tag: { '060': FOLDS, '070': SHAPING, '100': INTO_THE_POT },
+    tag: { '060': FOLDS, '070': SHAPING, '080': POKE_TEST, '100': INTO_THE_POT },
   },
   'br-02-halbvollkornbrot': {
     nacht: { '060': FOLDS, '070': SHAPING, '090': INTO_THE_POT },
-    tag: { '060': FOLDS, '070': SHAPING, '100': INTO_THE_POT },
+    tag: { '060': FOLDS, '070': SHAPING, '080': POKE_TEST, '100': INTO_THE_POT },
   },
   'br-03-weizenroggenbrot': {
     nacht: { '060': FOLDS, '070': SHAPING, '090': INTO_THE_POT },
-    tag: { '060': FOLDS, '070': SHAPING, '100': INTO_THE_POT },
+    tag: { '060': FOLDS, '070': SHAPING, '080': POKE_TEST, '100': INTO_THE_POT },
   },
   // The Saatenbrot is shaped in the words of the other loaves and stitched at
   // the next step, in the basket with its seeds.
   'br-04-saatenbrot': {
-    nacht: { '070': FOLDS, '080': ['03', '08'], '090': ['04'], '110': INTO_THE_POT },
-    tag: { '070': FOLDS, '080': ['03', '08'], '090': ['04'], '120': INTO_THE_POT },
+    nacht: { '070': FOLDS, '080': ['03', '08'], '090': ['10', '04'], '110': INTO_THE_POT },
+    tag: {
+      '070': FOLDS,
+      '080': ['03', '08'],
+      '090': ['10', '04'],
+      '100': POKE_TEST,
+      '120': INTO_THE_POT,
+    },
   },
   // The toast: the kneading machine, one round of Dehnen (no Coil Folds), the tin in the oven.
   'br-05-sauerteig-toast': {
@@ -77,6 +90,12 @@ const SAID: Record<string, string[]> = {
   // Valentin, 2026-12-20: the step does not say "die Naht vernähen" (draft sentence).
   '04': ['im Wechsel von links und von rechts über die Naht ziehen'],
   '09': ['kneten'],
+  '10': [
+    'oben kurz anfeuchten',
+    'in eine Schüssel mit Leinsamen drücken',
+    'mit der Saatenseite nach unten in den Gärkorb legen',
+  ],
+  '11': ['Stückgare im Gärkorb', 'Fingerprobe', 'langsam zurückfedert'],
   '05': ['stürzen', 'einschneiden', 'mit Deckel'],
   // Every bake names its temperature; what else it says is checked per bread below.
   '06': ['°C'],
@@ -160,6 +179,8 @@ const LABELS: Record<string, string> = {
   '05': 'Vom Gärkorb in den Topf',
   '06': 'Backen',
   '09': 'Kneten',
+  '10': 'Saatenkruste',
+  '11': 'Fingerprobe',
 };
 
 for (const [slug, plans] of Object.entries(PLACES)) {
@@ -262,7 +283,7 @@ test('the pictures of a step: drawings and work-step drawings in one row, in the
   expect(picturesAt('BR-04', 'br-04-saatenbrot').nacht).toEqual({
     '070': ['Dehnen 3', 'Falten (Coil Folds) 4', 'Stockgare 1'],
     '080': ['Einrollen 5', 'Spannen 5'],
-    '090': ['Vernähen 3'],
+    '090': ['Saatenkruste 3', 'Vernähen 3'],
     '110': ['Vom Gärkorb in den Topf 5', 'Backen 2'],
   });
   expect(picturesAt('BR-05', 'br-05-sauerteig-toast').tag).toEqual({
@@ -313,15 +334,17 @@ test('Backen shows the times and temperatures of its own step, in both plans', a
 
 // Valentin, 2026-12-20: temperature and times belong to the work plan and may
 // differ per bread; the drawing is the same. Toast, Focaccia and Ciabatta bake
-// outside the pot: the toast shows the loaf tin of the equipment sheet, the
-// focaccia its tin and the ciabatta its tray in section (shared-tray.ts;
-// Valentin, 2026-12-20: "Blech-Zeichnung ja").
+// outside the pot: the toast shows the loaf tin of the equipment sheet and
+// the ciabatta its tray in section (shared-tray.ts; Valentin, 2026-12-20:
+// "Blech-Zeichnung ja"). The focaccia is baked in the pot since Valentin's
+// text pass (2026-12-22): the pot of the drawing without its lid, the
+// focaccia in it.
 test("Backen outside the pot: the bread's own temperature and time, as its step says them", async ({
   page,
 }) => {
   for (const [slug, vessel, phases] of [
     ['br-05-sauerteig-toast', 'loaf-tin', [['200 °C', '35–40 min, mit deckel']]],
-    ['br-06-focaccia', 'focaccia-tin', [['220 °C', '25–30 min, unterste schiene']]],
+    ['br-06-focaccia', 'focaccia-pot', [['220 °C', '25–30 min, unterste schiene']]],
     [
       'br-07-ciabatta',
       'tray',
@@ -390,7 +413,7 @@ test("Backen outside the pot: the bread's own temperature and time, as its step 
 
 // Valentin, 2026-12-20: "Focaccia: Beim Backen fehlt die Grafik komplett.
 // Ciabatta: Beim Backen fehlen zwei Grafiken, einmal mit Dampf, einmal ohne."
-test('the tray drawings: tin and tray are 2px, dough 1px with the raster, steam as three arrows', async ({
+test('the focaccia in the pot and the tray: cast iron is solid ink, the tray 2px, dough 1px with the raster, steam as three arrows', async ({
   page,
 }) => {
   const partsOf = (_slug: string) =>
@@ -406,7 +429,10 @@ test('the tray drawings: tin and tray are 2px, dough 1px with the raster, steam 
             svg.querySelector<SVGGraphicsElement>(`[data-bake="${name}"]`)?.getBBox();
           return {
             steam: svg.getAttribute('data-steam'),
-            tin: widths('tin'),
+            pot: [...svg.querySelectorAll('[data-bake="pot"]')].map((part) => {
+              const style = getComputedStyle(part);
+              return `${style.fill} ${style.stroke}`;
+            }),
             tray: widths('tray'),
             dish: widths('dish'),
             dough: widths('dough'),
@@ -414,7 +440,7 @@ test('the tray drawings: tin and tray are 2px, dough 1px with the raster, steam 
             arrows: svg.querySelectorAll('[data-bake="steam"]').length,
             heads: svg.querySelectorAll('.drawing__arrowhead').length,
             dots: svg.querySelectorAll('.drawing__dots').length,
-            tinWidth: box('tin')?.width,
+            potWidth: box('pot')?.width,
             doughHeight: box('dough')?.height,
             blue: [...svg.querySelectorAll('path')].filter(
               (path) => getComputedStyle(path).stroke === 'rgb(21, 45, 176)',
@@ -427,15 +453,17 @@ test('the tray drawings: tin and tray are 2px, dough 1px with the raster, steam 
   const [focaccia, ...noMore] = await partsOf('br-06-focaccia');
   expect(noMore).toEqual([]);
   expect(focaccia).toMatchObject({
-    tin: ['2px'],
+    // Cast iron in section: solid ink, no line (Valentin's text pass,
+    // 2026-12-22: the focaccia is baked in the pot, no longer in a tin).
+    pot: ['rgb(10, 10, 10) none'],
     dough: ['1px'],
     dots: 1,
     arrows: 0,
     blue: 0,
     texts: 0,
   });
-  // The tin across its short side: 20 cm at 6px per cm, and the lips of its rim.
-  expect(focaccia.tinWidth).toBe(126);
+  // The pot of drawings 05 and 06: ø 22 cm at 4 units per cm, with the bead of its rim.
+  expect(focaccia.potWidth).toBe(91);
 
   await openPage(page, recipeUrl('br-07-ciabatta'));
   const [withSteam, without] = await partsOf('br-07-ciabatta');
@@ -650,11 +678,15 @@ test('switching the plan and back: the drawings stand where they stood, nothing 
     '03',
     '08',
     '04',
+    // The day plan proofs in the basket at room temperature: the finger test (drawing 11).
+    '11',
     '05',
     '06',
   ]);
-  // Same drawings, same heights in both plans.
-  expect(inOtherPlan.map(([, , height]) => height)).toEqual(before.map(([, , height]) => height));
+  // The drawings both plans share have the same heights in both.
+  expect(inOtherPlan.filter(([graphic]) => graphic !== '11').map(([, , height]) => height)).toEqual(
+    before.map(([, , height]) => height),
+  );
   await page.locator('[data-recipe-option="plan"][data-value="nacht"]').first().click();
   await expect(page.locator('.work-plan__table[data-plan="nacht"]')).toBeVisible();
   expect(await positions()).toEqual(before);

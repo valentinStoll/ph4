@@ -124,3 +124,37 @@ export function loafCutDetail(base: number) {
     top,
   };
 }
+
+/**
+ * The focaccia baked in the pot, without the lid (Valentin's text pass,
+ * 2026-12-22: "Den Topf mit Backpapier auslegen … Auf der untersten Schiene
+ * ohne Deckel bei 220 °C backen"; before, drawing 06 showed a tin). The dough
+ * fills the floor from wall to wall, about 2,5 cm thick, with four of its
+ * dimples in section: between two dimples the crumb has puffed up a little,
+ * a dimple is what the bake left of it (the shapes of the tin drawing it
+ * replaces, at the scale of the pot).
+ */
+function focacciaInPot() {
+  const [left, right] = [29, 111];
+  const floor = POT_INSIDE_FLOOR;
+  const top = floor - 10;
+  const dimples = 4;
+  const span = (right - left) / dimples;
+  const [reach, depth, puff] = [3.4, 4.7, 2];
+  let surface = `M${left} ${top}`;
+  for (let index = 0; index < dimples; index += 1) {
+    const centre = round(left + span * (index + 0.5));
+    const from = index === 0 ? left : round(centre - span + reach);
+    surface += `Q${round((from + centre - reach) / 2)} ${top - puff} ${round(centre - reach)} ${top}`;
+    surface += `C${round(centre - 1.7)} ${top} ${centre - 2} ${top + depth} ${centre} ${top + depth}`;
+    surface += `C${centre + 2} ${top + depth} ${round(centre + 1.7)} ${top} ${round(centre + reach)} ${top}`;
+  }
+  const lastCentre = round(left + span * (dimples - 0.5));
+  surface += `Q${round((lastCentre + reach + right) / 2)} ${top - puff} ${right} ${top}`;
+  return {
+    surface,
+    /** Closed along the inner wall and the floor of the pot, with its round corners. */
+    dough: `${surface}V${floor - 4}Q${right} ${floor} ${right - 4} ${floor}H${left + 4}Q${left} ${floor} ${left} ${floor - 4}Z`,
+  };
+}
+export const FOCACCIA_IN_POT = focacciaInPot();

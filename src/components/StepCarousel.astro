@@ -60,6 +60,8 @@ import Bake from './step-graphics/06-backen.astro';
 import BenchTension from './step-graphics/08-rolle-spannen.astro';
 import StarterFeeding from './step-graphics/07-starter-fuettern.astro';
 import Kneader from './step-graphics/09-knetmaschine.astro';
+import SeedCrust from './step-graphics/10-saatenkruste.astro';
+import PokeTest from './step-graphics/11-fingerprobe.astro';
 import { straightArrow } from './step-graphics/shared-arrow';
 import { AESTHETIK_ENABLED } from '../lib/aesthetik';
 import CarouselStep from '../aesthetik/2303-carousel/CarouselStep.astro';
@@ -139,6 +141,12 @@ const DRAFT_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as c
           )}
           {picture.from === 'graphic' && picture.graphic.kind === 'stitch' && (
             <Stitch title={picture.label} />
+          )}
+          {picture.from === 'graphic' && picture.graphic.kind === 'seed-crust' && (
+            <SeedCrust instance={instance} title={picture.label} />
+          )}
+          {picture.from === 'graphic' && picture.graphic.kind === 'poke-test' && (
+            <PokeTest title={picture.label} />
           )}
           {picture.from === 'graphic' && picture.graphic.kind === 'kneader' && (
             <Kneader title={picture.label} />

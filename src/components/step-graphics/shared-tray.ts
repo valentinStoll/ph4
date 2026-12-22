@@ -1,17 +1,15 @@
 /**
- * The bakes outside the pot, for work-step drawing 06 (Valentin, 2026-12-20:
- * "Focaccia: Beim Backen fehlt die Grafik komplett. Blech-Zeichnung ja.
- * Ciabatta: Beim Backen fehlen zwei Grafiken, einmal mit Dampf, einmal ohne.
- * Blech-Zeichnung ja."). Both are side sections at the scale "Arbeit" (6px
- * per cm, 1px per unit) in the frame of the family, 164px wide, and lower
- * than wide, so they fit a square picture.
+ * The bake on the tray, for work-step drawing 06 (Valentin, 2026-12-20:
+ * "Ciabatta: Beim Backen fehlen zwei Grafiken, einmal mit Dampf, einmal ohne.
+ * Blech-Zeichnung ja."): a side section at the scale "Arbeit" (6px per cm,
+ * 1px per unit) in the frame of the family, 164px wide, and lower than wide,
+ * so it fits a square picture. The focaccia had its tin here; since
+ * Valentin's text pass (2026-12-22) it is baked in the pot (shared-pot.ts,
+ * `FOCACCIA_IN_POT`).
  *
  * Sheet metal in section is the 2px line, dough the 1px line with the raster
  * "Teig" (src/styles/drawing.css). No size is written anywhere.
  *
- * - Focaccia: the tin cut across its short side (20 cm, 4 cm high) on the
- *   base line, the dough 2,5 cm thick with its dimples, a third of the way down after the bake. The long side (30 cm)
- *   would be 180px and does not fit the frame.
  * - Ciabatta: one piece along its length (25 cm) on the tray. The other
  *   pieces lie behind it, so the drawing is the same at every amount. Below,
  *   on the floor of the oven, the dish of water; the steam is three thin
@@ -25,36 +23,6 @@ const round = (value: number) => Math.round(value * 100) / 100;
 
 /** Width of both frames, as every frame of the work-step drawings. */
 export const TRAY_FRAME_WIDTH = 164;
-
-function focacciaTin() {
-  const rim = 18;
-  const floor = 42;
-  const height = floor + 4;
-  const top = 27;
-  const [left, right] = [26, 138];
-  const dimples = 4;
-  const span = (right - left) / dimples;
-  // Between two dimples the crumb has puffed up a little; a dimple is what the bake left of it.
-  let surface = `M${left} ${top}`;
-  for (let index = 0; index < dimples; index += 1) {
-    const centre = round(left + span * (index + 0.5));
-    const from = index === 0 ? left : round(centre - span + 5);
-    surface += `Q${round((from + centre - 5) / 2)} ${top - 3} ${centre - 5} ${top}`;
-    surface += `C${centre - 2.5} ${top} ${centre - 3} ${top + 7} ${centre} ${top + 7}`;
-    surface += `C${centre + 3} ${top + 7} ${centre + 2.5} ${top} ${centre + 5} ${top}`;
-  }
-  const lastCentre = round(left + span * (dimples - 0.5));
-  surface += `Q${round((lastCentre + 5 + right) / 2)} ${top - 3} ${right} ${top}`;
-  return {
-    width: TRAY_FRAME_WIDTH,
-    height,
-    baseLine: `M0 ${floor + 2.5}H${TRAY_FRAME_WIDTH}`,
-    // Flared walls, round corners, a short lip at the rim: one 2px line.
-    tin: `M19 ${rim}H22L24.5 ${floor - 4}Q25 ${floor} 29 ${floor}H135Q139 ${floor} 139.5 ${floor - 4}L142 ${rim}H145`,
-    dough: `${surface}L137 ${floor}H27Z`,
-    surface,
-  };
-}
 
 /** One piece of ciabatta from its long side, `height` px high, lying on y = `base`. */
 function slipper(base: number, height: number) {
@@ -85,5 +53,4 @@ function ciabattaTray() {
   };
 }
 
-export const FOCACCIA_TIN = focacciaTin();
 export const CIABATTA_TRAY = ciabattaTray();
