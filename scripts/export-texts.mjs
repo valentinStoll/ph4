@@ -293,15 +293,14 @@ row(
 row('Rezeptseite · Maßblatt · Hinweis · LoafSheet.astro', 'foto folgt', F);
 {
   const recipePage = readFileSync('src/pages/rezepte/[slug].astro', 'utf8');
-  const workPlanSource = readFileSync('src/components/WorkPlan.astro', 'utf8');
   row(
     'Rezeptseite · Krume ohne Foto · gezeichneter Film, vorgelesen · rezepte/[slug].astro',
     /draft text alternative of the crumb film\.\s*label:\s*'([^']+)'/.exec(recipePage)?.[1] ?? '',
     E,
   );
   row(
-    'Rezeptseite · Arbeitsplan · Backschritt bei Laiben · Einschneide-Film, vorgelesen · WorkPlan.astro',
-    /SCORING_FILM_LABEL =\s*'([^']+)'/.exec(workPlanSource)?.[1] ?? '',
+    'Rezeptseite · Beispiel-Zeitplan · Einschneide-Film, vorgelesen · rezepte/[slug].astro',
+    /SCORING_FILM_LABEL =\s*'([^']+)'/.exec(recipePage)?.[1] ?? '',
     E,
   );
 }
@@ -594,11 +593,6 @@ row(
 row(
   'Equipment · Datenblatt · Zeile über den Rezepten · tools.ts › TOOL_WALL.usedIn',
   toolWord('usedIn'),
-  E,
-);
-row(
-  'Equipment · Datenblatt · Zusatz am Rezept (Topf bei der Focaccia) · tools.ts › TOOL_WALL.optional',
-  toolWord('optional'),
   E,
 );
 row('Equipment · Datenblatt · ohne Rezept · tools.ts › TOOL_WALL.noUse', toolWord('noUse'), E);

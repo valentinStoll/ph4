@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-22. Gesamt: **1623 Texte**, davon **440 fertig**, **1172 Entwurf**, **11 TODO(valentin)**.
+Stand: 2026-12-22. Gesamt: **1622 Texte**, davon **440 fertig**, **1171 Entwurf**, **11 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -98,7 +98,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezeptseite · Maßblatt · vorgelesen · LoafSheet.astro | Maßblatt: ‹Brot› von vorn, von oben und von der Seite gezeichnet, ‹etwa› ‹L› cm lang, ‹B› cm breit und ‹H› cm hoch | Entwurf |
 | Rezeptseite · Maßblatt · Hinweis · LoafSheet.astro | foto folgt | fertig |
 | Rezeptseite · Krume ohne Foto · gezeichneter Film, vorgelesen · rezepte/[slug].astro | Gezeichneter Schnitt durch einen Laib: Beim Backen geht er auf, die Poren öffnen sich | Entwurf |
-| Rezeptseite · Arbeitsplan · Backschritt bei Laiben · Einschneide-Film, vorgelesen · WorkPlan.astro | Gezeichneter Teigling von oben: Eine Klinge zieht einen gebogenen Schnitt, der sich öffnet | Entwurf |
+| Rezeptseite · Beispiel-Zeitplan · Einschneide-Film, vorgelesen · rezepte/[slug].astro | Gezeichneter Teigling von oben: Eine Klinge zieht einen gebogenen Schnitt, der sich öffnet | Entwurf |
 | Rezeptseite · Arbeitsplan · Lesezeichen je Schritt, vorgelesen · workPlanBookmark.ts | lesezeichen: schritt ‹AG› / lesezeichen: schritt ‹AG›, erledigt | Entwurf |
 | Rezeptseite · Arbeitsplan · Hinweis auf den Backmodus (nur Handy mit Touch) · WorkPlan.astro | quer halten: backmodus | Entwurf |
 | Rezeptseite · Backmodus (Handy quer) · vorgelesen · BakeMode.astro | Backmodus: ‹Rezept› | Entwurf |
@@ -135,7 +135,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-196 Texte: 64 fertig, 132 Entwurf, 0 TODO(valentin).
+195 Texte: 64 fertig, 131 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -193,7 +193,6 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Equipment · Datenblatt · Maßstab (Desktop / Handy) · tools.ts › TOOL_WALL.scale, scalePhone | 10 px pro cm / 5 px pro cm | Entwurf |
 | Equipment · Datenblatt · Ansicht beim Halbschnitt · tools.ts › TOOL_WALL.halfView | links ansicht, rechts schnitt | Entwurf |
 | Equipment · Datenblatt · Zeile über den Rezepten · tools.ts › TOOL_WALL.usedIn | gebraucht in | Entwurf |
-| Equipment · Datenblatt · Zusatz am Rezept (Topf bei der Focaccia) · tools.ts › TOOL_WALL.optional | wahlweise | Entwurf |
 | Equipment · Datenblatt · ohne Rezept · tools.ts › TOOL_WALL.noUse | in keinem rezept genannt | Entwurf |
 | Equipment · Datenblatt · ohne eigenen Satz · tools.ts › TOOL_WALL.noWords | notiz folgt | Entwurf |
 | Equipment · Link am Ende der Equipment-Antworten · FaqItem.astro + tools.ts › TOOL_WALL.faqLink | Alle Teile mit Maßen: Equipment ↑ | Entwurf |
@@ -205,11 +204,11 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Equipment · Datenblatt „Gärkorb oval“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | in keinem rezept genannt | Entwurf |
 | Equipment · Datenblatt „Ikea VARDAGEN Topf“ · Schriftfeld · ToolWall.astro | teil EQ-03: Ikea VARDAGEN Topf / maße: ø 22 cm × 11 cm / stoff, inhalt: gusseisen, 3 l / maßstab: 10 px pro cm / 5 px pro cm / ansicht: links ansicht, rechts schnitt | Entwurf |
 | Equipment · Datenblatt „Ikea VARDAGEN Topf“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Als Topf habe ich mir damals einfach einen Gusseisentopf von Ikea geholt. Der kostet unter 50 € und macht seinen Job wirklich gut. Ich habe ehrlich gesagt keinen Unterschied zu einem Topf von Le Creuset gemerkt, außer dass der deutlich cooler aussieht, haha. | Entwurf |
-| Equipment · Datenblatt „Ikea VARDAGEN Topf“ · Text 2 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Für die Focaccia kannst du ihn auch nehmen, wenn du magst, sonst geht ein normales Backblech. | Entwurf |
-| Equipment · Datenblatt „Ikea VARDAGEN Topf“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 090 / BR-02 Vollkornbrot · schritt 090 / BR-03 Roggenmischbrot · schritt 090 / BR-04 Saatenbrot · schritt 110 / BR-06 Focaccia wahlweise | Entwurf |
+| Equipment · Datenblatt „Ikea VARDAGEN Topf“ · Text 2 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Auch die Focaccia backe ich im Topf. Sie geht aber genauso in einer Backform oder auf dem Blech. | Entwurf |
+| Equipment · Datenblatt „Ikea VARDAGEN Topf“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 090 / BR-02 Vollkornbrot · schritt 090 / BR-03 Roggenmischbrot · schritt 090 / BR-04 Saatenbrot · schritt 110 / BR-06 Focaccia | Entwurf |
 | Equipment · Datenblatt „Le Creuset ovaler Bräter“ · Schriftfeld · ToolWall.astro | teil EQ-04: Le Creuset ovaler Bräter / maße: 29 cm / stoff, inhalt: gusseisen, 4,7 l / maßstab: 10 px pro cm / 5 px pro cm / ansicht: links ansicht, rechts schnitt | Entwurf |
-| Equipment · Datenblatt „Le Creuset ovaler Bräter“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Für die Focaccia kannst du ihn auch nehmen, wenn du magst, sonst geht ein normales Backblech. | Entwurf |
-| Equipment · Datenblatt „Le Creuset ovaler Bräter“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 090 / BR-02 Vollkornbrot · schritt 090 / BR-03 Roggenmischbrot · schritt 090 / BR-04 Saatenbrot · schritt 110 / BR-06 Focaccia wahlweise | Entwurf |
+| Equipment · Datenblatt „Le Creuset ovaler Bräter“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Auch die Focaccia backe ich im Topf. Sie geht aber genauso in einer Backform oder auf dem Blech. | Entwurf |
+| Equipment · Datenblatt „Le Creuset ovaler Bräter“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 090 / BR-02 Vollkornbrot · schritt 090 / BR-03 Roggenmischbrot · schritt 090 / BR-04 Saatenbrot · schritt 110 / BR-06 Focaccia | Entwurf |
 | Equipment · Datenblatt „Städter Brotbackform mit Deckel“ · Schriftfeld · ToolWall.astro | teil EQ-05: Städter Brotbackform mit Deckel / maße: 21,5 cm × 11 cm / stoff, inhalt: edelstahl, 12 cm breit, 2,36 l / maßstab: 10 px pro cm / 5 px pro cm / ansicht: links ansicht, rechts schnitt | Entwurf |
 | Equipment · Datenblatt „Städter Brotbackform mit Deckel“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | notiz folgt | Entwurf |
 | Equipment · Datenblatt „Städter Brotbackform mit Deckel“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-05 Toast · schritt 060 070 090 | Entwurf |
@@ -1278,7 +1277,7 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Stückliste · Pos. 03 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[2] | 120 g / Starter | Entwurf |
 | Stückliste · Pos. 04 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[3] | 15 ml / Olivenöl (im Teig) | Entwurf |
 | Stückliste · Pos. 05 (Menge / Zutat) · br-06-focaccia.md › variants[0].ingredients[4] | 10 g / Salz | Entwurf |
-| Stückliste · Fußzeile (Gärkorb/Form) · br-06-focaccia.md › loaf.basket | backform, ca. 30 × 20 cm | Entwurf |
+| Stückliste · Fußzeile (Gärkorb/Form) · br-06-focaccia.md › loaf.basket | topf, backform ca. 30 × 20 cm oder blech | Entwurf |
 | Schriftfeld · plan, nur Desktop („An einem Tag“) · br-06-focaccia.md › plans.tag.label | An einem Tag | fertig |
 | Schriftfeld · dauer, nur Desktop („An einem Tag“) · br-06-focaccia.md › plans.tag.duration | ca. 10 h | Entwurf |
 | Schriftfeld · plan, nur Desktop („Über Nacht“) · br-06-focaccia.md › plans.nacht.label | Über Nacht | fertig |
