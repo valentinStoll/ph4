@@ -1,0 +1,149 @@
+---
+/**
+ * Night round N8: one screen at a fixed size, scaled down to the width it
+ * gets (after the board of the page "Erster Eindruck", with a free height: an
+ * equipment area is longer than one screen). Either the real page in a frame
+ * (`src`), a picture of the real page (`picture`) or a drawn draft (the slot).
+ * The scale is set by fitBoards.ts; without script the board keeps its size
+ * and its window scrolls sideways.
+ */
+interface Props {
+  kind: 'heute' | 'entwurf';
+  width: number;
+  height: number;
+  /** Real page for the frame, with base. */
+  src?: string;
+  /** In the framed page: a <details> to open and a part to bring to the top. */
+  open?: string;
+  click?: string;
+  show?: string;
+  showOffset?: number;
+  /** A picture of the real page (print view), with its alt text. */
+  picture?: { src: string; alt: string };
+  /** What the board shows, for its accessible name. */
+  name: string;
+  /** Extra words in the caption. */
+  note?: string;
+  /** Ground of a draft: the wall of the site, plain paper (print) or none. */
+  ground?: 'wall' | 'white';
+}
+
+const {
+  kind,
+  width,
+  height,
+  src,
+  open,
+  click,
+  show,
+  showOffset,
+  picture,
+  name,
+  note,
+  ground = 'wall',
+} = Astro.props;
+const phone = width <= 430;
+---
+
+<figure class:list={['board', phone && 'board--phone', `board--${kind}`]}>
+  <figcaption class="t-mono board__caption">
+    <span class:list={['board__kind', kind === 'entwurf' && 'board__kind--draft']}>{kind}</span>
+    <span>
+      {width} × {height}
+      {note ? `, ${note}` : ''}
+    </span>
+  </figcaption>
+  <div
+    class="board__window"
+    data-board
+    style={`--board-w: ${width}; --board-h: ${height}; max-width: ${width}px;`}
+    tabindex={src || picture ? undefined : 0}
+    role={src || picture ? undefined : 'img'}
+    aria-label={src || picture ? undefined : `Entwurf: ${name}, ${width} Pixel breit`}
+  >
+    <div class="board__sheet" data-board-sheet>
+      {src && (
+        <iframe
+          src={src}
+          title={`Heute: ${name}, ${width} Pixel breit`}
+          width={width}
+          height={height}
+          loading="lazy"
+          tabindex="-1"
+          data-open={open}
+          data-click={click}
+          data-show={show}
+          data-show-offset={showOffset}
+        />
+      )}
+      {picture && (
+        <img src={picture.src} alt={picture.alt} width={width} height={height} loading="lazy" />
+      )}
+      {!src && !picture && (
+        <div class:list={['eqb', phone && 'eqb--phone', `eqb--${ground}`]} aria-hidden="true">
+          <slot />
+        </div>
+      )}
+    </div>
+  </div>
+</figure>
+
+<style>
+  .board {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .board__caption {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .board__kind {
+    padding: 2px 6px;
+    border: var(--rule-thin) solid var(--ink);
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .board__kind--draft {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .board__window {
+    --board-scale: 1;
+    position: relative;
+    width: 100%;
+    height: calc(var(--board-h) * var(--board-scale) * 1px + 4px);
+    overflow: auto hidden;
+    border: var(--rule) solid var(--ink);
+  }
+
+  .board__window[data-fitted] {
+    overflow: hidden;
+  }
+
+  .board__sheet {
+    width: calc(var(--board-w) * 1px);
+    height: calc(var(--board-h) * 1px);
+    transform: scale(var(--board-scale));
+    transform-origin: 0 0;
+  }
+
+  .board iframe,
+  .board img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border: 0;
+  }
+
+  /* The real page in the frame is for looking, not for getting lost in. */
+  .board--heute iframe {
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+/**
+ * Where a piece is used: the code of each page as the small label of the
+ * site, with the step numbers of the work plan behind it. A piece no recipe
+ * names says so.
+ */
+import type { ToolUse } from '../tools';
+
+interface Props {
+  uses: ToolUse[];
+  /** Codes only, no step numbers. */
+  short?: boolean;
+}
+
+const { uses, short = false } = Astro.props;
+---
+
+{uses.length > 0 ? (
+  <ul class:list={['tool-uses', short && 'tool-uses--short']}>
+    {uses.map((use) => (
+      <li>
+        <span class="tag tag--code">{use.code}</span>
+        {!short && use.steps.length > 0 && (
+          <span class="tool-uses__steps">{use.steps.join(' ')}</span>
+        )}
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="tool-uses tool-uses--none">in keinem rezept genannt</p>
+)}
+
+<style>
+  .tool-uses {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 6px 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .tool-uses li {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .tool-uses--short {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .tool-uses--none {
+    display: block;
+    color: var(--muted);
+  }
+
+  /* A code keeps its case, as in the menu and the parts list. */
+  .tool-uses .tag--code {
+    text-transform: none;
+  }
+
+  .tool-uses__steps {
+    font-variant-numeric: tabular-nums;
+  }
+</style>

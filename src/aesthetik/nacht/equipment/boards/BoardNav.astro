@@ -1,0 +1,12 @@
+---
+/** The closed menu as on every page, drawn for a board. */
+interface Props {
+  phone?: boolean;
+}
+const { phone = false } = Astro.props;
+---
+
+<div class:list={['eqb-nav', phone && 'eqb-nav--phone']}>
+  <span class="eqb-nav__mark t-stencil">pH4</span>
+  <span class="eqb-nav__word eqb-mono">rezepte +</span>
+</div>

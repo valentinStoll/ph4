@@ -1,0 +1,185 @@
+---
+/**
+ * N8-06 "Menü mit zweiter Gruppe": the open menu as today (the sheets with
+ * their codes), and what it lacks: the duration of each bread at the right
+ * edge, the sheet one is on marked with an ink square, and under the sheets a
+ * second, small group for what is no sheet (the questions, about, privacy).
+ * EQ-00 stands in the list only if the equipment gets a sheet (N8-01a).
+ */
+import { getGeneralFaq, getVisibleRecipes } from '../../../../lib/recipes';
+
+interface Props {
+  phone?: boolean;
+}
+
+const { phone = false } = Astro.props;
+const recipes = await getVisibleRecipes();
+const questions = (await getGeneralFaq()).length;
+const sheets = [
+  { code: 'ST-00', name: 'Starter', meta: '' },
+  { code: 'MH-00', name: 'Mehl', meta: '' },
+  { code: 'EQ-00', name: 'Equipment', meta: '', maybe: true },
+  ...recipes.map(({ data }) => ({
+    code: data.code,
+    name: data.title,
+    meta: data.plans[0].duration,
+    here: data.code === 'BR-01',
+  })),
+];
+// TODO(valentin): the three names of the small group are working words.
+const more = [
+  { name: 'Was ich gelernt habe', meta: `${questions} fragen` },
+  { name: 'Über pH4', meta: '' },
+  { name: 'Datenschutz', meta: '' },
+];
+---
+
+<div class:list={['mc', phone && 'mc--phone']}>
+  <div class="mc__card">
+    <p class="mc__bar">
+      <span class="t-stencil mc__mark">pH4</span>
+      <span class="eqb-mono">schließen ×</span>
+    </p>
+    <ol class="mc__sheets">
+      {sheets.map((sheet) => (
+        <li class:list={['here' in sheet && sheet.here && 'mc__here']}>
+          <span class="mc__code">{sheet.code}</span>
+          <span class="mc__name t-display">{sheet.name}</span>
+          <span class="mc__meta eqb-mono">
+            {'maybe' in sheet ? <span class="eqb-pending">mit N8-01a</span> : sheet.meta}
+          </span>
+        </li>
+      ))}
+    </ol>
+    <ol class="mc__more">
+      {more.map((entry) => (
+        <li>
+          <span class="t-display">{entry.name}</span>
+          <span class="eqb-mono">{entry.meta}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>
+
+<style>
+  .mc {
+    position: absolute;
+    inset: 0;
+  }
+
+  .mc__card {
+    position: absolute;
+    left: 50%;
+    top: 20px;
+    width: 420px;
+    margin-left: -210px;
+    padding: 0 16px 14px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .mc__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 40px;
+  }
+
+  .mc__bar .eqb-mono {
+    font-size: 11px;
+  }
+
+  .mc__mark {
+    font-size: 23px;
+    line-height: 1;
+  }
+
+  .mc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mc__sheets {
+    margin-top: 10px;
+  }
+
+  .mc__sheets li {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr) auto;
+    align-items: baseline;
+    padding: 9px 0 4px;
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .mc__code {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  .mc__name {
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .mc__meta {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  /* The sheet one is on: an ink square before its code. */
+  .mc__here .mc__code::before {
+    content: '';
+    position: absolute;
+    left: -11px;
+    top: 3px;
+    width: 7px;
+    height: 7px;
+    background: var(--ink);
+  }
+
+  .mc__more {
+    padding-top: 10px;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .mc__more li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 3px 0 3px 60px;
+  }
+
+  .mc__more .t-display {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .mc__more .eqb-mono {
+    font-size: 10px;
+  }
+
+  .mc--phone .mc__card {
+    left: 18px;
+    right: 18px;
+    top: 12px;
+    width: auto;
+    margin-left: 0;
+    padding: 0 12px 12px;
+  }
+
+  .mc--phone .mc__sheets li {
+    grid-template-columns: 54px minmax(0, 1fr) auto;
+    padding: 12px 0 7px;
+  }
+
+  .mc--phone .mc__name {
+    font-size: 27px;
+  }
+
+  .mc--phone .mc__more li {
+    padding: 8px 0 8px 54px;
+  }
+</style>

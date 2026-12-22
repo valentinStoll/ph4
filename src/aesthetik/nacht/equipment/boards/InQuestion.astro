@@ -1,0 +1,190 @@
+---
+/**
+ * N8-01c "In der Frage": the equipment stays where it is, an answer under
+ * "Was ich gelernt habe", and only the sheet is brought up to date: numbers,
+ * the vessels in half section, the codes of the recipes under each piece.
+ * Phones: two by two at the overview scale, measures as words, so the sheet
+ * is a third as long as today.
+ */
+import ToolDrawing from '../ToolDrawing.astro';
+import ToolUses from './ToolUses.astro';
+import { getGeneralFaq } from '../../../../lib/recipes';
+import { getTools } from '../tools';
+
+interface Props {
+  phone?: boolean;
+}
+
+const { phone = false } = Astro.props;
+const tools = await getTools();
+const entry = (await getGeneralFaq()).find((candidate) => candidate.equipment)!;
+const firstMeasured = tools.findIndex((tool) => tool.width);
+const measures = (tool: (typeof tools)[number]) =>
+  [[tool.width, tool.height].filter(Boolean).join(' × '), tool.detail].filter(Boolean).join(', ');
+---
+
+<div class:list={['inq', phone && 'inq--phone']}>
+  <p class="inq__topic t-display">Erste Schritte</p>
+  <p class="inq__closed t-display">
+    Was brauche ich am Anfang? <span>+</span>
+  </p>
+  <div class="inq__item">
+    <p class="inq__question t-display">
+      {entry.question} <span>×</span>
+    </p>
+    <p class="inq__answer">{entry.answer}</p>
+    <ol class="inq__sheet">
+      {tools.map((tool, index) => (
+        <li>
+          <span class="inq__code eqb-mono">{tool.code}</span>
+          <span class="inq__stand">
+            {phone ? (
+              <ToolDrawing kind={tool.kind} scale={0.75} />
+            ) : (
+              <ToolDrawing
+                kind={tool.kind}
+                half
+                width={tool.width}
+                height={tool.height}
+                accent={index === firstMeasured}
+              />
+            )}
+          </span>
+          <span class="inq__name t-display">{tool.name}</span>
+          <span class="inq__detail eqb-mono">{phone ? measures(tool) : tool.detail}</span>
+          <ToolUses uses={tool.uses} short />
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>
+
+<style>
+  .inq {
+    padding: 40px 40px 56px;
+  }
+
+  .inq__topic {
+    font-size: 96px;
+    line-height: 0.86;
+  }
+
+  .inq__closed,
+  .inq__question {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-bottom: 8px;
+    border-bottom: var(--rule) solid var(--ink);
+    font-size: 26px;
+    line-height: 1.15;
+  }
+
+  .inq__question {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .inq__item {
+    padding-bottom: 28px;
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .inq__answer {
+    max-width: 60ch;
+    margin-top: 6px;
+    font-size: 19px;
+    line-height: 1.45;
+  }
+
+  .inq__sheet {
+    --drawing-paper: var(--sheet);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 26px 28px;
+    width: 1000px;
+    margin: 20px 0 0;
+    padding: 20px 24px 22px;
+    list-style: none;
+    border: var(--rule) solid var(--ink);
+    background: var(--sheet);
+  }
+
+  .inq__sheet li {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+    row-gap: 0;
+    justify-items: start;
+  }
+
+  .inq__code {
+    font-size: 10px;
+    text-transform: none;
+  }
+
+  .inq__stand {
+    display: flex;
+    align-self: end;
+  }
+
+  /* A bare drawing stands on the base line of the measured ones (24 units lower frame). */
+  .inq__stand :global([data-bare]) {
+    margin-bottom: 30px;
+  }
+
+  .inq__name {
+    margin-top: 6px;
+    font-size: 17px;
+    line-height: 1.1;
+  }
+
+  .inq__detail {
+    min-height: 15px;
+    margin-top: 4px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .inq__sheet :global(.tool-uses) {
+    margin-top: 8px;
+  }
+
+  /* ---------- phone ---------- */
+  .inq--phone {
+    padding: 24px 18px 40px;
+  }
+
+  .inq--phone .inq__topic {
+    font-size: 48px;
+  }
+
+  .inq--phone .inq__closed,
+  .inq--phone .inq__question {
+    font-size: 21px;
+  }
+
+  .inq--phone .inq__answer {
+    font-size: 16px;
+  }
+
+  .inq--phone .inq__sheet {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 14px;
+    width: auto;
+    padding: 14px 14px 18px;
+  }
+
+  .inq--phone .inq__stand {
+    height: 80px;
+    align-items: flex-end;
+  }
+
+  .inq--phone .inq__stand :global([data-bare]) {
+    margin-bottom: 0;
+  }
+
+  .inq--phone .inq__name {
+    font-size: 17px;
+  }
+</style>

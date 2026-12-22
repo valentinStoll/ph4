@@ -1,0 +1,272 @@
+---
+/**
+ * N8-01b "Werkzeugwand mit Datenblatt": the black plate of N4-07 as a section
+ * of the home page, taken further. The plate shows the pieces only, light on
+ * black, on one line. One piece is chosen; under the plate lies its data
+ * sheet on paper: the drawing at twice the scale with its measures, a title
+ * block, Valentin's words and the recipes that use it. The draft shows the
+ * pot chosen (laptop) and the round basket (phone).
+ */
+import ToolDrawing from '../ToolDrawing.astro';
+import ToolUses from './ToolUses.astro';
+import { getTools } from '../tools';
+
+interface Props {
+  phone?: boolean;
+}
+
+const { phone = false } = Astro.props;
+const tools = await getTools();
+const chosen = tools.find((tool) => tool.kind === (phone ? 'basket-round' : 'pot'))!;
+const measure = [chosen.width, chosen.height].filter(Boolean).join(' × ');
+---
+
+<div class:list={['wall', phone && 'wall--phone']}>
+  <div class="wall__head">
+    <p class="wall__title t-display">Equipment</p>
+    <p class="eqb-mono">{tools.length} teile, ein maßstab</p>
+  </div>
+  <ol class="wall__plate">
+    {tools.map((tool, index) => (
+      <li class:list={[tool === chosen && 'wall__piece--chosen']}>
+        <ToolDrawing kind={tool.kind} scale={phone ? 0.75 : 1.25} half={!phone} light />
+        <span class="wall__number eqb-mono">{String(index + 1).padStart(2, '0')}</span>
+      </li>
+    ))}
+  </ol>
+  <div class="wall__sheet">
+    <div class="wall__drawing">
+      <ToolDrawing
+        kind={chosen.kind}
+        scale={phone ? 1.25 : 2.5}
+        half
+        accent
+        width={chosen.width}
+        height={chosen.height}
+      />
+    </div>
+    <dl class="wall__block">
+      <div class="wall__block-name">
+        <dt>
+          teil <span class="wall__code">{chosen.code}</span>
+        </dt>
+        <dd class="t-display">{chosen.name}</dd>
+      </div>
+      <div>
+        <dt>maße</dt>
+        <dd>{measure}</dd>
+      </div>
+      {chosen.detail && (
+        <div>
+          <dt>stoff, inhalt</dt>
+          <dd>{chosen.detail}</dd>
+        </div>
+      )}
+      <div>
+        <dt>maßstab</dt>
+        <dd>{phone ? '5' : '10'} px pro cm</dd>
+      </div>
+      <div>
+        <dt>ansicht</dt>
+        <dd>links ansicht, rechts schnitt</dd>
+      </div>
+    </dl>
+    <div class="wall__text">
+      {chosen.words.map((word) => (
+        <p>{word.text}</p>
+      ))}
+      <p class="eqb-mono wall__label">gebraucht in</p>
+      <ToolUses uses={chosen.uses} />
+    </div>
+  </div>
+</div>
+
+<style>
+  .wall {
+    padding: 56px 40px 64px;
+  }
+
+  .wall__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .wall__title {
+    font-size: 72px;
+    line-height: 0.9;
+    letter-spacing: var(--track-name);
+  }
+
+  .wall__head .eqb-mono {
+    margin-bottom: 6px;
+  }
+
+  /* The plate: ink is paper and paper is ink for everything drawn on it. */
+  .wall__plate {
+    --ink: #f0eee9;
+    --drawing-paper: #0a0a0a;
+    --paper: #0a0a0a;
+    --accent: #f0eee9;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin: 26px 0 0;
+    padding: 56px 34px 46px;
+    list-style: none;
+    background: #0a0a0a;
+    color: #f0eee9;
+  }
+
+  .wall__plate li {
+    position: relative;
+    display: flex;
+  }
+
+  .wall__number {
+    position: absolute;
+    left: 50%;
+    bottom: -24px;
+    translate: -50% 0;
+    padding: 1px 5px;
+    font-size: 10px;
+  }
+
+  /* Chosen: its number is a paper field, and a paper tab reaches down to the sheet. */
+  .wall__piece--chosen .wall__number {
+    background: #f0eee9;
+    color: #0a0a0a;
+  }
+
+  .wall__piece--chosen::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -46px;
+    width: 2px;
+    height: 22px;
+    margin-left: -1px;
+    background: #f0eee9;
+  }
+
+  .wall__sheet {
+    --drawing-paper: var(--sheet);
+    display: grid;
+    grid-template-columns: 420px 300px minmax(0, 1fr);
+    gap: 0 40px;
+    align-items: start;
+    padding: 34px 40px 38px 28px;
+    border: var(--rule) solid var(--ink);
+    border-top: 0;
+    background: var(--sheet);
+  }
+
+  .wall__block {
+    margin: 8px 0 0;
+    border: var(--rule) solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    text-transform: lowercase;
+  }
+
+  .wall__block > div {
+    padding: 7px 10px 8px;
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .wall__block > div:first-child {
+    border-top: 0;
+  }
+
+  .wall__block dt {
+    font-size: 9px;
+  }
+
+  .wall__code {
+    text-transform: none;
+  }
+
+  .wall__block dd {
+    margin: 2px 0 0;
+  }
+
+  .wall__block-name dd {
+    font-size: 30px;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .wall__text {
+    display: grid;
+    gap: 12px;
+    margin-top: 6px;
+    font-size: 17px;
+    line-height: 1.42;
+  }
+
+  .wall__label {
+    margin-top: 10px;
+    font-size: 10px;
+  }
+
+  /* ---------- phone ---------- */
+  .wall--phone {
+    padding: 30px 18px 40px;
+  }
+
+  .wall--phone .wall__head {
+    display: block;
+  }
+
+  .wall--phone .wall__title {
+    font-size: 48px;
+  }
+
+  .wall--phone .wall__head .eqb-mono {
+    margin: 8px 0 0;
+  }
+
+  .wall--phone .wall__plate {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 46px 4px;
+    margin: 16px -18px 0;
+    padding: 34px 8px 40px;
+  }
+
+  .wall--phone .wall__plate li {
+    justify-content: center;
+    align-self: end;
+  }
+
+  .wall--phone .wall__piece--chosen::after {
+    display: none;
+  }
+
+  .wall--phone .wall__sheet {
+    display: block;
+    margin: 0 -18px;
+    padding: 22px 18px 26px;
+    border-width: 0 0 var(--rule);
+  }
+
+  /* The measured frame is empty above the piece. */
+  .wall--phone .wall__drawing {
+    margin-top: -56px;
+  }
+
+  .wall--phone .wall__block {
+    margin-top: 14px;
+  }
+
+  .wall--phone .wall__block-name dd {
+    font-size: 26px;
+  }
+
+  .wall--phone .wall__text {
+    margin-top: 18px;
+    font-size: 16px;
+  }
+</style>

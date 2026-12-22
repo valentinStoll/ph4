@@ -1,0 +1,1180 @@
+---
+/**
+ * Test page /aesthetik/nacht/equipment/ (night round, order 8; Valentin,
+ * 2026-12-22: "Equipment: Das wollte ich eh nochmal anpassen und
+ * überarbeiten. Generell: Vorschläge, alles nochmal zu verbessern, was ich
+ * jetzt ein bisschen vernachlässigt habe und was vom Stil vielleicht noch
+ * hinterherhängt.").
+ *
+ * Part 1: the equipment. Three places for it as a whole (N8-01 a/b/c), each
+ * as a drawn board at 1280 and 390 beside the real page; the drawings
+ * themselves (N8-02) and the link from the recipes (N8-03) as live pieces.
+ * Part 2: the five places of the site that lag most behind the current
+ * style (N8-04 to N8-08), each beside today. The ranked rest is in
+ * docs/aesthetik/nacht/equipment.md.
+ *
+ * Every piece, name, measure and sentence of the equipment is read from the
+ * site's own content (tools.ts). All other texts are working texts, marked
+ * "entwurf".
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DrawingPatterns from '../../../components/DrawingPatterns.astro';
+import EquipmentFigure from '../../../components/EquipmentFigure.astro';
+import PartsList from '../../../components/PartsList.astro';
+import { getDefaultVariant, getVisibleRecipes } from '../../../lib/recipes';
+import { withBase } from '../../../lib/url';
+import Board from './Board.astro';
+import PartsTools from './PartsTools.astro';
+import ToolDrawing from './ToolDrawing.astro';
+import ToolPatterns from './ToolPatterns.astro';
+import Inventory from './boards/Inventory.astro';
+import ToolWall from './boards/ToolWall.astro';
+import InQuestion from './boards/InQuestion.astro';
+import PrintSheet from './boards/PrintSheet.astro';
+import LinkCard from './boards/LinkCard.astro';
+import MenuCard from './boards/MenuCard.astro';
+import AboutSheet from './boards/AboutSheet.astro';
+import Imprint from './boards/Imprint.astro';
+import TypePlate from '../../../components/starter/TypePlate.astro';
+import FlourBag from '../../../components/flour-finder/FlourBag.astro';
+import { Image } from 'astro:assets';
+import { FLOUR_PAGE } from '../../../content/site';
+import { PANTRY_FLOURS } from '../../../lib/flourMixes';
+import { resolvePhoto } from '../../../lib/photos';
+import { getStarter } from '../../../lib/recipes';
+import printToday from './assets/print-heute.jpg';
+import { getTools, toolsOf } from './tools';
+
+const tools = await getTools();
+const vessels = tools.filter((tool) =>
+  ['basket-round', 'pot', 'roaster', 'loaf-tin'].includes(tool.kind),
+);
+const recipes = await getVisibleRecipes();
+const wheat = recipes.find(({ data }) => data.code === 'BR-01')!;
+const toast = recipes.find(({ data }) => data.code === 'BR-05')!;
+const partsOf = [wheat, toast].map((entry) => ({
+  entry,
+  tools: toolsOf(tools, entry.data.code),
+}));
+
+const starter = (await getStarter()).data;
+const toastPlan = toast.data.plans[0];
+/** The link previews of today and their drafts; the mono lines are the ones of the real cards. */
+const LINK_CARDS = [
+  {
+    slug: 'starter',
+    code: starter.code,
+    title: starter.title,
+    meta: [starter.feeding.ratio, starter.feeding.schedule],
+  },
+  {
+    slug: 'mehl',
+    code: FLOUR_PAGE.code,
+    title: FLOUR_PAGE.title,
+    meta: ['mühlen und marken', 'mehl-finder'],
+  },
+  {
+    slug: toast.id,
+    code: toast.data.code,
+    title: toast.data.title,
+    meta: [toastPlan.label.toLowerCase(), toastPlan.duration],
+  },
+];
+
+const EQUIPMENT_TODAY = {
+  src: withBase('/'),
+  open: '#frage-welches-equipment-benutze-ich',
+  show: '#frage-welches-equipment-benutze-ich',
+};
+
+const PLACES = [
+  {
+    id: 'N8-01a',
+    anchor: 'bestand',
+    name: 'Bestand',
+    where: 'eigenes Blatt EQ-00',
+    Draft: Inventory,
+    size: { desktop: 1560, phone: 1420 },
+    text: [
+      'Das Equipment wird ein eigenes Blatt mit der Nummer EQ-00, neben ST-00 und MH-00. Oben stehen alle acht Teile auf einer Linie, im selben Maßstab. Darunter der Bestand als Liste: Nummer, Name, Maße, dein Satz dazu, und in welchem Rezept bei welchem Schritt das Teil gebraucht wird.',
+      'Heute steht dasselbe in zwei Antworten: Die Zeichnungen in „Welches Equipment benutze ich?“, deine Sätze dazu in „Was brauche ich am Anfang?“. Hier steht beides an einem Ort. Deine Sätze sind Wort für Wort die von heute.',
+    ],
+    cost: 'Mittel. Eine neue Seite, ein Eintrag im Menü, die zwei Fragen verweisen dorthin. Die Schritte findet der Bau selbst im Rezepttext. Etwa ein Tag.',
+  },
+  {
+    id: 'N8-01b',
+    anchor: 'wand',
+    name: 'Werkzeugwand mit Datenblatt',
+    where: 'Abschnitt auf der Startseite',
+    Draft: ToolWall,
+    size: { desktop: 830, phone: 1030 },
+    text: [
+      'Die schwarze Platte aus „Erster Eindruck“ (N4-07), weitergedacht: Auf der Platte stehen nur die Teile, hell auf Schwarz, auf einer Linie. Tippt man eines an, liegt darunter sein Datenblatt: die Zeichnung doppelt so groß mit Maßen, ein Schriftfeld, dein Satz und die Rezepte.',
+      'Die Platte ist das Bild, das Blatt ist der Inhalt. So bleibt die Startseite ruhig und das Equipment ist trotzdem ohne Aufklappen zu sehen. Im Entwurf ist der Topf gewählt, am Handy der runde Gärkorb.',
+    ],
+    cost: 'Mittel. Ein neuer Abschnitt mit einem kleinen Umschalter (geht ohne Skript). Achtung: Schwarz steht dann zwischen Rezeptliste und Fragen, dazu passt höchstens ein weiteres schwarzes Feld auf der Startseite. Etwa ein Tag.',
+  },
+  {
+    id: 'N8-01c',
+    anchor: 'frage',
+    name: 'In der Frage, aufgeräumt',
+    where: 'bleibt, wo es ist',
+    Draft: InQuestion,
+    size: { desktop: 1000, phone: 1310 },
+    text: [
+      'Die vorsichtige Fassung: Das Equipment bleibt eine Antwort unter „Was ich gelernt habe“. Nur das Blatt wird nachgezogen: Nummern, Gefäße im Halbschnitt, unter jedem Teil die Rezepte, die es brauchen.',
+      'Am Handy stehen die Teile zu zweit nebeneinander, die Maße als Wörter. Das Blatt ist dort halb so lang wie heute.',
+    ],
+    cost: 'Klein. Nur das Blatt und die Zeichnungen. Etwa ein halber Tag.',
+  },
+];
+
+const AUDIT = [
+  { id: 'N8-04', anchor: 'druck', name: 'Druckansicht' },
+  { id: 'N8-05', anchor: 'vorschau', name: 'Link-Vorschau' },
+  { id: 'N8-06', anchor: 'menue', name: 'Menü mit zweiter Gruppe' },
+  { id: 'N8-07', anchor: 'ueber', name: 'Über pH4' },
+  { id: 'N8-08', anchor: 'impressum', name: 'Impressum' },
+];
+
+const TOP = [
+  {
+    id: 'N8-02',
+    anchor: 'halbschnitt',
+    reason:
+      'Halbschnitt. Wenig Arbeit, und das Equipment sieht danach aus wie der Rest der Zeichnungen: Man sieht den Stoff und den Teig.',
+  },
+  {
+    id: 'N8-01a',
+    anchor: 'bestand',
+    reason:
+      'Bestand als eigenes Blatt. Alles zum Equipment an einem Ort, mit deinen Sätzen und dem Weg zu den Rezepten. Zusammen mit N8-03 ist der Kreis zu.',
+  },
+  {
+    id: 'N8-04',
+    anchor: 'druck',
+    reason:
+      'Druckansicht. Heute kommen neun Seiten aus dem Drucker. Das ist die größte Lücke der Seite, und sie ist an einem halben Tag zu.',
+  },
+];
+
+// TODO(valentin): the questions are working texts.
+const QUESTIONS = [
+  'N8-01 Wo soll das Equipment stehen: (a) eigenes Blatt EQ-00, (b) Platte auf der Startseite, (c) in der Frage wie heute?',
+  'N8-01 Zu vier Teilen gibt es noch keinen Satz von dir (Gärkorb oval, Bräter, Brotbackform, Klinge). Schreibst du je einen? (ja / nein, die Zeile bleibt leer)',
+  'N8-01 Gärkorb oval und Bräter nennt kein Rezept. In welchen Broten benutzt du sie? (Rezept-Nummern)',
+  'N8-01 Löffel und Dough Whisk stehen heute nur bei „Was brauche ich am Anfang?“. Sollen sie in den Bestand? (ja / nein)',
+  'N8-02 Gefäße im Halbschnitt, links Ansicht, rechts Schnitt mit Teig? (ja / nein)',
+  'N8-03 Werkzeug als zweiter Teil der Stückliste? (ja / nein)',
+  'N8-04 Druckansicht bauen, zwei Blätter statt neun Seiten? (ja / nein, das PDF reicht)',
+  'N8-05 Jede Seite ihr eigenes Bild in der Link-Vorschau? (ja / nein)',
+  'N8-06 Menü: (a) Dauer am Rand, (b) kleine zweite Gruppe, (c) beides, (d) lassen?',
+  'N8-07 Über pH4: die letzten zwei Sätze mit der Hand? (ja / nein) Und zwei Spalten? (ja / nein)',
+  'N8-08 Impressum als eigene Seite in dieser Form? (ja / nein) Wenn ja: Anschrift und Kontakt brauche ich von dir.',
+];
+---
+
+<BaseLayout
+  title="Equipment und Vernachlässigtes"
+  description="Testseite: das Equipment neu, und fünf Stellen, die dem Stil hinterherhängen."
+  noindex
+>
+  <DrawingPatterns />
+  <ToolPatterns />
+  <div
+    class="page eq"
+    style={`--eqb-concrete: image-set(url("${withBase('/assets/concrete-a.avif')}") type("image/avif"), url("${withBase('/assets/concrete-a.jpg')}") type("image/jpeg"));`}
+  >
+    <header>
+      <p class="t-mono eq__kicker">
+        <a href={withBase('/aesthetik/nacht/')}>nachtrunde</a>, testseite, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="eq__title">Equipment und Vernachlässigtes</h1>
+      <p class="eq__lead">
+        Teil 1: das Equipment neu gedacht, als Ganzes und im Detail. Teil 2: fünf Stellen der Seite,
+        die dem Stil von Laib, Typenschild und Mehl-Seite hinterherhängen. Immer mit heute daneben,
+        am Laptop (1280) und am Handy (390). <span class="draft-tag">entwurf</span>
+      </p>
+    </header>
+
+    <nav class="eq__index" aria-label="Inhalt dieser Seite">
+      <ol class="t-mono">
+        <li>
+          <a href="#befund">equipment heute: der befund</a>
+        </li>
+        {PLACES.map((place) => (
+          <li>
+            <a href={`#${place.anchor}`}>
+              {place.id} {place.name}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="#halbschnitt">N8-02 Halbschnitt</a>
+        </li>
+        <li>
+          <a href="#stueckliste">N8-03 Werkzeug in der Stückliste</a>
+        </li>
+        <li>
+          <a href="#durchsicht">was hinterherhängt</a>
+        </li>
+        {AUDIT.map((entry) => (
+          <li>
+            <a href={`#${entry.anchor}`}>
+              {entry.id} {entry.name}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="#urteil">meine drei</a>
+        </li>
+        <li>
+          <a href="#fragen">fragen an valentin</a>
+        </li>
+      </ol>
+    </nav>
+
+    <section class="eq__proposal" id="befund" aria-labelledby="befund-title">
+      <div class="eq__head">
+        <p class="t-mono eq__id">teil 1, equipment</p>
+        <h2 class="eq__heading" id="befund-title">
+          Der Befund
+        </h2>
+        <div class="eq__text">
+          <ul>
+            <li>Das Equipment ist die vierte Frage einer Gruppe. Zugeklappt sieht man nichts.</li>
+            <li>
+              Es steht an zwei Stellen: die Zeichnungen in einer Antwort, deine Sätze dazu in einer
+              anderen.
+            </li>
+            <li>
+              Die Zeichnungen sind reine Umrisse. Den Stoff sieht man nicht: Gusseisen, Blech und
+              Rohr sehen gleich aus.
+            </li>
+            <li>
+              Kein Rezept verweist darauf. In der Stückliste steht nur „gärkorb rund ø 22 cm“.
+            </li>
+            <li>Am Handy ist das Blatt 1900 px lang, ein Teil pro Bildschirm.</li>
+          </ul>
+          <p>
+            <span class="draft-tag">entwurf</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {PLACES.map(({ id, anchor, name, where, Draft, size, text, cost }) => (
+      <section
+        class="eq__proposal"
+        id={anchor}
+        data-proposal={id}
+        aria-labelledby={`${anchor}-title`}
+      >
+        <div class="eq__head">
+          <p class="t-mono eq__id">
+            {id}, {where}
+          </p>
+          <h2 class="eq__heading" id={`${anchor}-title`}>
+            {name}
+          </h2>
+          <div class="eq__text">
+            {text.map((paragraph, index) => (
+              <p>
+                {paragraph}
+                {index === text.length - 1 && (
+                  <>
+                    {' '}
+                    <span class="draft-tag">entwurf</span>
+                  </>
+                )}
+              </p>
+            ))}
+            <p class="eq__cost">
+              <span class="t-mono">aufwand</span> {cost}
+            </p>
+          </div>
+        </div>
+        <div class="eq__desktop">
+          <Board
+            kind="heute"
+            width={1280}
+            height={800}
+            name="Equipment"
+            {...EQUIPMENT_TODAY}
+            showOffset={90}
+          />
+          <Board kind="entwurf" width={1280} height={size.desktop} name={name}>
+            <Draft />
+          </Board>
+        </div>
+        <div class="eq__phones">
+          <Board
+            kind="heute"
+            width={390}
+            height={844}
+            name="Equipment"
+            {...EQUIPMENT_TODAY}
+            showOffset={70}
+          />
+          <Board kind="entwurf" width={390} height={size.phone} name={name}>
+            <Draft phone />
+          </Board>
+        </div>
+      </section>
+    ))}
+
+    <section
+      class="eq__proposal"
+      id="halbschnitt"
+      data-proposal="N8-02"
+      aria-labelledby="halbschnitt-title"
+    >
+      <div class="eq__head">
+        <p class="t-mono eq__id">N8-02, die Zeichnungen</p>
+        <h2 class="eq__heading" id="halbschnitt-title">
+          Halbschnitt
+        </h2>
+        <div class="eq__text">
+          <p>
+            Die vier Gefäße werden gezeichnet, wie man ein Drehteil zeichnet: links der Mittellinie
+            die Ansicht, rechts der Schnitt. Im Schnitt sieht man, woraus das Teil ist und was drin
+            liegt. Gusseisen ist eine schwarze Wand, Blech eine Linie, der Gärkorb eine Kette aus
+            Ringen, der Teig das Punktraster.
+          </p>
+          <p>
+            Die Regeln dafür stehen schon fest, es sind die der Arbeitsschritt-Zeichnungen. Form,
+            Maßstab und Maße sind unverändert. Glas, Klinge, Knetmaschine und der ovale Korb von
+            oben bleiben, wie sie sind. <span class="draft-tag">entwurf</span>
+          </p>
+          <p class="eq__cost">
+            <span class="t-mono">aufwand</span> Klein. Vier Zeichnungen bekommen eine zweite Hälfte,
+            der Topf-Schnitt ist schon da. Zwei, drei Stunden. Der Teig im Bräter und in der Form
+            ist neu gezeichnet und sollte von dir einmal angesehen werden.
+          </p>
+        </div>
+      </div>
+      <div class="eq__pair">
+        <figure class="eq__live">
+          <figcaption class="t-mono">
+            <span class="eq__kind">heute</span> ansicht, 5 px pro cm
+          </figcaption>
+          <div class="eq__paper eq__row">
+            {vessels.map((tool) => (
+              <EquipmentFigure
+                kind={tool.kind}
+                width={tool.width}
+                height={tool.height}
+                label={`Heute: ${tool.name}`}
+              />
+            ))}
+          </div>
+        </figure>
+        <figure class="eq__live" data-half-row>
+          <figcaption class="t-mono">
+            <span class="eq__kind eq__kind--draft">entwurf</span> halbschnitt, 5 px pro cm
+          </figcaption>
+          <div class="eq__paper eq__row">
+            {vessels.map((tool) => (
+              <ToolDrawing
+                kind={tool.kind}
+                half
+                width={tool.width}
+                height={tool.height}
+                label={`Entwurf: ${tool.name} im Halbschnitt`}
+              />
+            ))}
+          </div>
+        </figure>
+        <figure class="eq__live">
+          <figcaption class="t-mono">
+            <span class="eq__kind eq__kind--draft">entwurf</span> aus der nähe, 10 px pro cm
+          </figcaption>
+          <div class="eq__paper eq__row eq__row--large">
+            <ToolDrawing
+              kind="pot"
+              half
+              scale={2.5}
+              accent
+              width={vessels.find((tool) => tool.kind === 'pot')?.width}
+              height={vessels.find((tool) => tool.kind === 'pot')?.height}
+              label="Entwurf: der Topf im Halbschnitt, doppelt so groß"
+            />
+            <ToolDrawing
+              kind="basket-round"
+              half
+              scale={2.5}
+              width={vessels.find((tool) => tool.kind === 'basket-round')?.width}
+              height={vessels.find((tool) => tool.kind === 'basket-round')?.height}
+              label="Entwurf: der runde Gärkorb im Halbschnitt, doppelt so groß"
+            />
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section
+      class="eq__proposal"
+      id="stueckliste"
+      data-proposal="N8-03"
+      aria-labelledby="stueckliste-title"
+    >
+      <div class="eq__head">
+        <p class="t-mono eq__id">N8-03, der Weg vom Rezept zum Equipment</p>
+        <h2 class="eq__heading" id="stueckliste-title">
+          Werkzeug in der Stückliste
+        </h2>
+        <div class="eq__text">
+          <p>
+            Eine Stückliste nennt Teile und Werkzeug. Unter den Zutaten steht deshalb ein zweiter
+            Teil: die Stücke aus dem Bestand, die dieses Rezept braucht, klein gezeichnet, mit dem
+            Schritt, bei dem sie drankommen.
+          </p>
+          <p>
+            Die Zeile „gärkorb rund ø 22 cm“ von heute geht darin auf. Welches Teil zu welchem
+            Schritt gehört, liest der Bau aus dem Rezepttext, es wird nichts doppelt gepflegt.
+            <span class="draft-tag">entwurf</span>
+          </p>
+          <p class="eq__cost">
+            <span class="t-mono">aufwand</span> Klein bis mittel. Ein Block unter der Stückliste,
+            auch im Blatt am Handy. Auf dem PDF nur, wenn Platz ist. Etwa ein halber Tag.
+          </p>
+        </div>
+      </div>
+      <div class="eq__parts">
+        {partsOf.map(({ entry, tools: used }) => (
+          <>
+            <figure class="eq__live">
+              <figcaption class="t-mono">
+                <span class="eq__kind">heute</span> {entry.data.code}
+              </figcaption>
+              <PartsList
+                variants={entry.data.variants}
+                activeVariant={getDefaultVariant(entry.data).id}
+                basket={entry.data.loaf.basket}
+                yieldLabel={entry.data.loaf.yieldLabel}
+                scaledYields={entry.data.loaf.scaledYields}
+                idPrefix={`n8-before-${entry.data.code}`}
+              />
+            </figure>
+            <figure class="eq__live eq__parts-after" data-parts-after={entry.data.code}>
+              <figcaption class="t-mono">
+                <span class="eq__kind eq__kind--draft">entwurf</span> {entry.data.code}
+              </figcaption>
+              <PartsList
+                variants={entry.data.variants}
+                activeVariant={getDefaultVariant(entry.data).id}
+                basket={entry.data.loaf.basket}
+                yieldLabel={entry.data.loaf.yieldLabel}
+                scaledYields={entry.data.loaf.scaledYields}
+                idPrefix={`n8-after-${entry.data.code}`}
+              />
+              <PartsTools tools={used} />
+            </figure>
+          </>
+        ))}
+      </div>
+    </section>
+
+    <section class="eq__proposal" id="durchsicht" aria-labelledby="durchsicht-title">
+      <div class="eq__head">
+        <p class="t-mono eq__id">teil 2, vernachlässigtes</p>
+        <h2 class="eq__heading" id="durchsicht-title">
+          Was hinterherhängt
+        </h2>
+        <div class="eq__text">
+          <p>
+            Ich bin die ganze Seite durchgegangen und habe gefragt: Was ist seit dem Laib, dem
+            Typenschild und der Mehl-Seite stehen geblieben? Hier stehen die fünf Stellen, die heute
+            Nacht noch niemand angefasst hat und bei denen sich ein Entwurf lohnt.
+          </p>
+          <p>
+            Die ganze Rangliste mit 24 Stellen steht in{' '}
+            <code>docs/aesthetik/nacht/equipment.md</code>, auch mit dem, was die anderen Seiten der
+            Nachtrunde schon abdecken (Fußzeile, 404, Datenschutz, leere Fotorahmen, Starter-Block).{' '}
+            <span class="draft-tag">entwurf</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="eq__proposal" id="druck" data-proposal="N8-04" aria-labelledby="druck-title">
+      <div class="eq__head">
+        <p class="t-mono eq__id">N8-04, jedes Rezept, Drucken aus dem Browser</p>
+        <h2 class="eq__heading" id="druck-title">
+          Druckansicht
+        </h2>
+        <div class="eq__text">
+          <p>
+            Wer auf einem Rezept Drucken wählt, bekommt heute neun Seiten: das Menü, die Schalter,
+            die Knöpfe, alle Bilder eines Schritts untereinander. Die Seite hat keine Druckansicht.
+            Das PDF ist gut, aber nicht jeder findet es, und es zeigt nur die Kurzfassung.
+          </p>
+          <p>
+            Der Entwurf: zwei Blätter, Tinte auf Weiß. Blatt 1 mit Kopf, Stückliste und Arbeitsplan
+            im vollen Wortlaut, deine Notizen klein dabei. Blatt 2 mit Zeitplan und Zeichnungen.
+            Gedruckt wird die Variante und der Plan, die gerade gewählt sind.
+            <span class="draft-tag">entwurf</span>
+          </p>
+          <p class="eq__cost">
+            <span class="t-mono">aufwand</span> Klein bis mittel. Nur Regeln für den Druck, die
+            Seite am Bildschirm bleibt gleich. Etwa ein halber Tag, dazu ein Test, der die Blattzahl
+            prüft.
+          </p>
+        </div>
+      </div>
+      <div class="eq__two">
+        <Board
+          kind="heute"
+          width={794}
+          height={1123}
+          name="Rezept, gedruckt"
+          note="seite 1 von 9, mit hintergrund"
+          picture={{
+            src: printToday.src,
+            alt: 'Heute: die erste von neun Druckseiten des Weizenbrots, mit Menü, Schaltern und leerem Fotorahmen.',
+          }}
+        />
+        <Board
+          kind="entwurf"
+          width={794}
+          height={1123}
+          name="Druckansicht, Blatt 1"
+          note="blatt 1 von 2"
+          ground="white"
+        >
+          <PrintSheet entry={wheat} />
+        </Board>
+      </div>
+    </section>
+
+    <section
+      class="eq__proposal"
+      id="vorschau"
+      data-proposal="N8-05"
+      aria-labelledby="vorschau-title"
+    >
+      <div class="eq__head">
+        <p class="t-mono eq__id">N8-05, das Bild, wenn jemand einen Link verschickt</p>
+        <h2 class="eq__heading" id="vorschau-title">
+          Link-Vorschau
+        </h2>
+        <div class="eq__text">
+          <p>
+            Jede Seite verschickt heute dasselbe Bild: den Weizenlaib. Auch der Toast, die Focaccia,
+            der Starter und das Mehl. Für viele ist diese Karte das Erste, was sie von pH4 sehen.
+          </p>
+          <p>
+            Der Entwurf lässt die linke Hälfte, wie sie ist, und zeigt rechts das, worum es auf der
+            Seite geht: beim Starter das Typenschild, beim Mehl drei Tüten auf dem Regal, bei einem
+            Rezept mit Foto das Foto. Rezepte ohne Foto behalten den Laib.
+            <span class="draft-tag">entwurf</span>
+          </p>
+          <p class="eq__cost">
+            <span class="t-mono">aufwand</span> Klein. Die Karten werden schon beim Bau gezeichnet,
+            es kommen nur drei Fälle dazu. Zwei, drei Stunden. Die Wörter „mühlen und marken,
+            mehl-finder“ sind noch von der alten Mehl-Seite.
+          </p>
+        </div>
+      </div>
+      {LINK_CARDS.map((card) => (
+        <div class="eq__two" data-link-card={card.slug}>
+          <Board
+            kind="heute"
+            width={1200}
+            height={630}
+            name={`Link-Vorschau ${card.title}`}
+            picture={{
+              src: withBase(`/og/${card.slug}.jpg`),
+              alt: `Heute: die Link-Vorschau von ${card.title}, mit dem Weizenlaib.`,
+            }}
+          />
+          <Board kind="entwurf" width={1200} height={630} name={`Link-Vorschau ${card.title}`}>
+            <LinkCard code={card.code} title={card.title} meta={card.meta}>
+              {card.slug === 'starter' && (
+                <TypePlate
+                  code={starter.code}
+                  flour={starter.flour}
+                  ratio={starter.feeding.ratio}
+                  storage={starter.feeding.storage}
+                  class="eq__thing-plate"
+                />
+              )}
+              {card.slug === 'mehl' && (
+                <div class="eq__thing-bags">
+                  {PANTRY_FLOURS.slice(0, 3).map((flour) => (
+                    <FlourBag flour={flour} name="n8-link-card" />
+                  ))}
+                </div>
+              )}
+              {card.slug === toast.id && toast.data.photos && (
+                <Image
+                  src={resolvePhoto(toast.data.photos.loaf)}
+                  alt=""
+                  width={470}
+                  class="eq__thing-photo"
+                />
+              )}
+            </LinkCard>
+          </Board>
+        </div>
+      ))}
+    </section>
+
+    <section class="eq__proposal" id="menue" data-proposal="N8-06" aria-labelledby="menue-title">
+      <div class="eq__head">
+        <p class="t-mono eq__id">N8-06, das Menü auf jeder Seite</p>
+        <h2 class="eq__heading" id="menue-title">
+          Menü mit zweiter Gruppe
+        </h2>
+        <div class="eq__text">
+          <p>
+            Das Menü ist stark, aber es kennt nur Blätter. Zu „Was ich gelernt habe“, „Über pH4“ und
+            zum Datenschutz kommt man nur über die Startseite und die Fußzeile. Und es sagt nicht,
+            wo man gerade ist.
+          </p>
+          <p>
+            Der Entwurf lässt die Liste, wie sie ist, und ergänzt drei kleine Dinge: die Dauer jedes
+            Brots am rechten Rand, ein Tintenquadrat vor dem Blatt, auf dem man steht, und unter der
+            Liste eine zweite, kleine Gruppe für alles, was kein Blatt ist.
+            <span class="draft-tag">entwurf</span>
+          </p>
+          <p class="eq__cost">
+            <span class="t-mono">aufwand</span> Klein. Die Dauer steht im Rezept, die drei Ziele
+            gibt es. Zwei, drei Stunden mit Tests. Am Handy wird das Menü drei Zeilen länger.
+          </p>
+        </div>
+      </div>
+      <div class="eq__desktop">
+        <Board
+          kind="heute"
+          width={1280}
+          height={800}
+          name="Menü"
+          src={withBase('/rezepte/br-01-weizenbrot/')}
+          click=".morph-nav__toggle"
+        />
+        <Board kind="entwurf" width={1280} height={800} name="Menü mit zweiter Gruppe">
+          <MenuCard />
+        </Board>
+      </div>
+      <div class="eq__phones">
+        <Board
+          kind="heute"
+          width={390}
+          height={844}
+          name="Menü"
+          src={withBase('/rezepte/br-01-weizenbrot/')}
+          click=".morph-nav__toggle"
+        />
+        <Board kind="entwurf" width={390} height={844} name="Menü mit zweiter Gruppe">
+          <MenuCard phone />
+        </Board>
+      </div>
+    </section>
+
+    <section class="eq__proposal" id="ueber" data-proposal="N8-07" aria-labelledby="ueber-title">
+      <div class="eq__head">
+        <p class="t-mono eq__id">N8-07, Startseite, ganz unten</p>
+        <h2 class="eq__heading" id="ueber-title">
+          Über pH4
+        </h2>
+        <div class="eq__text">
+          <p>
+            Der persönlichste Abschnitt der Seite ist ihr unauffälligster: ein Blatt mit sechs
+            gleich schweren Absätzen und einem Foto. Er ist seit Runde 11 unverändert.
+          </p>
+          <p>
+            Der Entwurf ändert kein Wort und keine Reihenfolge. Die Überschrift bekommt die Größe
+            der anderen Abschnitte, die zwei Teile des Textes stehen nebeneinander, das Foto steht
+            unbeschnitten neben der Überschrift. Und deine letzten zwei Sätze stehen nicht mehr
+            gesetzt da, sondern mit deiner Hand geschrieben. <span class="draft-tag">entwurf</span>
+          </p>
+          <p class="eq__cost">
+            <span class="t-mono">aufwand</span> Klein. Ein Abschnitt, keine neuen Texte. Zwei
+            Stunden.
+          </p>
+        </div>
+      </div>
+      <div class="eq__desktop">
+        <Board
+          kind="heute"
+          width={1280}
+          height={800}
+          name="Über pH4"
+          src={withBase('/')}
+          show=".home-about"
+          showOffset={40}
+        />
+        <Board kind="entwurf" width={1280} height={1030} name="Über pH4">
+          <AboutSheet />
+        </Board>
+      </div>
+      <div class="eq__phones">
+        <Board
+          kind="heute"
+          width={390}
+          height={844}
+          name="Über pH4"
+          src={withBase('/')}
+          show=".home-about"
+          showOffset={60}
+        />
+        <Board kind="entwurf" width={390} height={1520} name="Über pH4">
+          <AboutSheet phone />
+        </Board>
+      </div>
+    </section>
+
+    <section
+      class="eq__proposal"
+      id="impressum"
+      data-proposal="N8-08"
+      aria-labelledby="impressum-title"
+    >
+      <div class="eq__head">
+        <p class="t-mono eq__id">N8-08, eine Seite, die es noch nicht gibt</p>
+        <h2 class="eq__heading" id="impressum-title">
+          Impressum
+        </h2>
+        <div class="eq__text">
+          <p>
+            Die Prüfung zum Livegang empfiehlt ein Impressum. Die Seite gibt es noch nicht: Wer
+            <code>/impressum/</code> aufruft, landet heute auf der 404.
+          </p>
+          <p>
+            Ein Impressum besteht aus wenigen Angaben. Der Entwurf setzt sie als Schriftfeld einer
+            Zeichnung: ein Feld pro Angabe, unter demselben Kopf wie der Datenschutz. Die Fußzeile
+            bekommt den dritten Link. Anschrift und Kontakt sind Platzhalter, was genau drinstehen
+            muss, steht in <code>docs/livegang.md</code>. <span class="draft-tag">entwurf</span>
+          </p>
+          <p class="eq__cost">
+            <span class="t-mono">aufwand</span> Sehr klein, sobald deine Angaben da sind. Eine
+            Stunde.
+          </p>
+        </div>
+      </div>
+      <div class="eq__desktop">
+        <Board
+          kind="heute"
+          width={1280}
+          height={800}
+          name="Impressum"
+          note="die seite gibt es nicht"
+          src={withBase('/impressum/')}
+        />
+        <Board kind="entwurf" width={1280} height={800} name="Impressum">
+          <Imprint />
+        </Board>
+      </div>
+      <div class="eq__phones">
+        <Board
+          kind="heute"
+          width={390}
+          height={844}
+          name="Impressum"
+          note="die seite gibt es nicht"
+          src={withBase('/impressum/')}
+        />
+        <Board kind="entwurf" width={390} height={844} name="Impressum">
+          <Imprint phone />
+        </Board>
+      </div>
+    </section>
+
+    <section class="eq__proposal" id="urteil" aria-labelledby="urteil-title">
+      <h2 class="eq__heading" id="urteil-title">
+        Meine drei
+      </h2>
+      <ol class="eq__rank">
+        {TOP.map((pick) => (
+          <li>
+            <a class="t-mono" href={`#${pick.anchor}`}>
+              {pick.id}
+            </a>
+            <span>
+              {pick.reason} <span class="draft-tag">entwurf</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="eq__questions" id="fragen" aria-labelledby="fragen-title">
+      <h2 class="eq__heading" id="fragen-title">
+        Fragen an Valentin
+      </h2>
+      <ol>
+        {QUESTIONS.map((question) => (
+          <li>{question}</li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { startBoards } from './fitBoards';
+
+  document.addEventListener('astro:page-load', startBoards);
+</script>
+
+<style>
+  .eq {
+    padding-block: var(--space-m) var(--page-end-gap);
+  }
+
+  .eq__kicker a,
+  .eq__index a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .eq__title {
+    max-width: 14ch;
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(48px, 8vw, 104px);
+    line-height: 0.9;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .eq__lead {
+    max-width: 62ch;
+    margin-top: var(--space-s);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-body);
+  }
+
+  .eq__index {
+    margin-top: var(--space-m);
+  }
+
+  .eq__index ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    gap: 0 var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .eq__index a {
+    display: block;
+    padding: 13px 0;
+    text-decoration: none;
+    border-bottom: var(--rule-thin) solid var(--rule-soft);
+  }
+
+  .eq__proposal,
+  .eq__questions {
+    margin-top: var(--section-gap);
+    scroll-margin-top: 90px;
+  }
+
+  .eq__head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-s) var(--grid-gutter);
+    align-items: end;
+    padding-top: var(--space-s);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .eq__id {
+    grid-column: 1 / -1;
+  }
+
+  .eq__heading {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(var(--fs-display-l), 6vw, var(--fs-display-2xl));
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+
+  .eq__text {
+    max-width: 62ch;
+    font-size: var(--fs-table);
+    line-height: var(--lh-body);
+  }
+
+  .eq__text p + p,
+  .eq__text ul + p {
+    margin-top: var(--space-xs);
+  }
+
+  .eq__text ul {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding-left: 1.1em;
+  }
+
+  .eq__cost .t-mono {
+    margin-right: 6px;
+    padding: 2px 6px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 10px;
+  }
+
+  .eq__desktop {
+    display: grid;
+    gap: var(--space-m);
+    margin-top: var(--space-l);
+  }
+
+  .eq__phones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m) var(--space-l);
+    align-items: flex-start;
+    margin-top: var(--space-l);
+  }
+
+  .eq__phones > :global(*) {
+    width: min(100%, 390px);
+  }
+
+  .eq__pair {
+    display: grid;
+    gap: var(--space-m);
+    margin-top: var(--space-l);
+  }
+
+  .eq__live {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .eq__live figcaption {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .eq__kind {
+    padding: 2px 6px;
+    border: var(--rule-thin) solid var(--ink);
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .eq__kind--draft {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .eq__paper {
+    --drawing-paper: var(--sheet);
+    padding: var(--space-s);
+    border: var(--rule) solid var(--ink);
+    background: var(--sheet);
+    overflow-x: auto;
+  }
+
+  .eq__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+    align-items: flex-end;
+  }
+
+  .eq__row--large {
+    gap: var(--space-m) var(--space-l);
+  }
+
+  .eq__parts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-l) var(--space-m);
+    align-items: start;
+    margin-top: var(--space-l);
+  }
+
+  /* In the draft the basket line of the footer has moved into the tool rows.
+     (The control "andere menge" of that line would move to the head.) */
+  .eq__parts-after :global(.parts-list__foot) {
+    display: none;
+  }
+
+  .eq__two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m);
+    align-items: start;
+    margin-top: var(--space-l);
+  }
+
+  .eq__two + .eq__two {
+    margin-top: var(--space-m);
+  }
+
+  .eq__rank {
+    display: grid;
+    max-width: 78ch;
+    margin: var(--space-m) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--rule) solid var(--ink);
+    font-size: var(--fs-table);
+    line-height: var(--lh-body);
+  }
+
+  .eq__rank li {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: var(--space-xs);
+    padding: 12px 0;
+    border-bottom: var(--rule-thin) solid var(--rule-soft);
+  }
+
+  .eq__rank a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* The things on the link previews. */
+  .eq__thing-bags {
+    display: flex;
+    gap: 14px;
+    align-items: flex-end;
+    padding: 0 18px;
+    border-bottom: var(--rule) solid var(--ink);
+    zoom: 1.5;
+  }
+
+  .eq :global(.eq__thing-plate) {
+    --type-plate-scale: 1.5;
+  }
+
+  .eq :global(.eq__thing-photo) {
+    display: block;
+    width: 470px;
+    height: auto;
+    border: var(--rule) solid var(--ink);
+  }
+
+  .eq__questions ol {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 78ch;
+    margin: var(--space-m) 0 0;
+    padding-left: 1.4em;
+    font-size: var(--fs-table);
+    line-height: var(--lh-body);
+  }
+
+  @media (max-width: 1239px) {
+    .eq__parts {
+      grid-template-columns: repeat(2, minmax(0, 340px));
+    }
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .eq__parts,
+    .eq__two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eq__head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<style is:global>
+  /* ---------- A drawn board: a part of a page at a fixed size ---------- */
+  .eqb {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    color: var(--ink);
+    font-family: var(--font-body);
+  }
+
+  .eqb--wall {
+    /* On the wall a drawing has no paper of its own. */
+    --drawing-paper: transparent;
+    background-color: var(--concrete-tint);
+    background-image: var(--eqb-concrete);
+    background-blend-mode: multiply;
+    background-size: 1024px 1024px;
+  }
+
+  .eqb--white {
+    background: #fff;
+  }
+
+  .eqb p {
+    max-width: none;
+    margin: 0;
+  }
+
+  .eqb .t-display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .eqb-nav {
+    position: absolute;
+    left: 50%;
+    top: 20px;
+    z-index: 2;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    width: 164px;
+    height: 44px;
+    margin-left: -82px;
+    padding: 0 16px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .eqb-nav--phone {
+    top: 12px;
+    width: 150px;
+    height: 40px;
+    margin-left: -75px;
+    gap: 18px;
+    padding: 0 12px;
+  }
+
+  .eqb-nav__mark {
+    font-size: 23px;
+    line-height: 1;
+  }
+
+  .eqb-nav__word {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .eqb-mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: var(--track-mono);
+    text-transform: lowercase;
+  }
+
+  /* Something that is still to come: dashed, as "foto folgt". */
+  .eqb-pending {
+    justify-self: start;
+    padding: 2px 6px;
+    border: var(--rule-thin) dashed var(--ink);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.4;
+    text-transform: lowercase;
+  }
+</style>

@@ -1,0 +1,168 @@
+---
+/**
+ * N8-08 "Impressum als Schriftfeld": the page the site does not have yet
+ * (docs/livegang.md recommends one). A legal page of a few facts is set as
+ * the title block of a drawing: one field per fact. The page keeps the head
+ * of the privacy page; the footer gets its third link.
+ *
+ * Nothing personal is invented: the name is the one of the privacy page;
+ * address and contact are placeholders.
+ */
+import BoardNav from './BoardNav.astro';
+
+interface Props {
+  phone?: boolean;
+}
+
+const { phone = false } = Astro.props;
+// TODO(valentin): your address and a contact; the field names and "Impressum" are working words.
+const FIELDS = [
+  { label: 'verantwortlich', value: 'Valentin Stoll', wide: true },
+  { label: 'anschrift', pending: 'anschrift folgt', wide: true },
+  { label: 'kontakt', pending: 'e-mail folgt' },
+  { label: 'blatt', value: 'IM-00' },
+];
+---
+
+<div class:list={['im', phone && 'im--phone']}>
+  <BoardNav phone={phone} />
+  <p class="im__code t-display">IM-00</p>
+  <p class="im__title t-display">Impressum</p>
+  <dl class="im__block">
+    {FIELDS.map((field) => (
+      <div class:list={[field.wide && 'im__wide']}>
+        <dt class="eqb-mono">{field.label}</dt>
+        <dd class:list={[field.value && 't-display']}>
+          {field.value ?? <span class="eqb-pending">{field.pending}</span>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <p class="im__foot eqb-mono">
+    <span class="t-stencil im__mark">pH4</span>
+    <span>
+      <u>datenschutz</u>
+      <u class="im__here">impressum</u>
+      <u>github</u>
+    </span>
+  </p>
+</div>
+
+<style>
+  .im {
+    position: absolute;
+    inset: 0;
+    padding: 96px 40px 0;
+  }
+
+  .im__code {
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .im__title {
+    margin-top: 4px;
+    font-size: 150px;
+    line-height: 0.82;
+    letter-spacing: var(--track-name);
+  }
+
+  .im__block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 640px;
+    margin: 44px 0 0;
+    border: var(--rule) solid var(--ink);
+    background: var(--sheet);
+  }
+
+  .im__block > div {
+    padding: 10px 14px 12px;
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .im__block > div:first-child {
+    border-top: 0;
+  }
+
+  .im__block > div:not(.im__wide) + div:not(.im__wide) {
+    border-left: var(--rule-thin) solid var(--ink);
+  }
+
+  .im__wide {
+    grid-column: 1 / -1;
+  }
+
+  .im__block dt {
+    font-size: 10px;
+  }
+
+  .im__block dd {
+    margin: 5px 0 0;
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .im__block dd .eqb-pending {
+    display: inline-block;
+    margin: 4px 0 2px;
+  }
+
+  .im__foot {
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 24px 0 40px;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .im__foot u {
+    margin-left: 24px;
+    text-underline-offset: 3px;
+  }
+
+  .im__foot .im__here {
+    text-decoration: none;
+  }
+
+  .im__mark {
+    font-size: 23px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .im--phone {
+    padding: 72px 18px 0;
+  }
+
+  .im--phone .im__code {
+    font-size: 20px;
+  }
+
+  .im--phone .im__title {
+    font-size: 72px;
+  }
+
+  .im--phone .im__block {
+    width: auto;
+    margin-top: 28px;
+  }
+
+  .im--phone .im__block dd {
+    font-size: 24px;
+  }
+
+  .im--phone .im__foot {
+    left: 18px;
+    right: 18px;
+    padding: 18px 0 28px;
+  }
+
+  .im--phone .im__foot u {
+    margin-left: 14px;
+  }
+</style>

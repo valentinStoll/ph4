@@ -1,0 +1,214 @@
+---
+/**
+ * N8-04 "Druckansicht": what Cmd+P on a recipe would give with a print
+ * stylesheet: page one of two on A4, ink on white. Menu, buttons, switches,
+ * the wall and the footer are gone; the head, the parts list and the work
+ * plan stand in the grid of the page. Everything is read from the recipe
+ * (first variant, first plan); the pencil notes of the plan stay, small.
+ * Page two (not drawn) holds the schedule and the drawings of the steps.
+ */
+import { getDefaultVariant, type RecipeEntry } from '../../../../lib/recipes';
+import { formatAmount } from '../../../../lib/scaling';
+
+interface Props {
+  entry: RecipeEntry;
+}
+
+const { entry } = Astro.props;
+const recipe = entry.data;
+const variant = getDefaultVariant(recipe);
+const plan = recipe.plans[0];
+const steps = plan.steps.map((step, index) => ({
+  ...step,
+  number: String((index + 1) * 10).padStart(3, '0'),
+  firstOfPhase: index === 0 || plan.steps[index - 1].phase !== step.phase,
+}));
+---
+
+<div class="ps">
+  <p class="ps__run eqb-mono">
+    <span class="t-stencil ps__mark">pH4</span>
+    <span>{recipe.code}, blatt 1 von 2</span>
+  </p>
+  <p class="ps__title t-display">{recipe.title}</p>
+  <p class="ps__sub">{recipe.subtitle}</p>
+  <p class="ps__meta eqb-mono">
+    {variant.label}, {variant.flours} / {plan.label}, {plan.duration} / {recipe.loaf.basket}
+  </p>
+  <div class="ps__body">
+    <div class="ps__parts">
+      <p class="ps__head t-display">Stückliste</p>
+      <ol>
+        {variant.ingredients.map((ingredient, index) => (
+          <li>
+            <span class="eqb-mono">{String(index + 1).padStart(2, '0')}</span>
+            <span class="ps__amount">{formatAmount(ingredient.amount, ingredient.unit)}</span>
+            <span>{ingredient.name}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="ps__plan">
+      <p class="ps__head t-display">Arbeitsplan</p>
+      <ol>
+        {steps.map((step) => (
+          <li class:list={[step.firstOfPhase && 'ps__step--first']}>
+            <span class="ps__phase t-display">{step.firstOfPhase ? step.phase : ''}</span>
+            <span class="eqb-mono">{step.number}</span>
+            <span class="ps__text">
+              {step.text}
+              {step.note && <span class="ps__note">{step.note}</span>}
+            </span>
+            <span class="eqb-mono ps__duration">{step.duration}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+  <p class="ps__foot eqb-mono">
+    <span>blatt 2: beispiel-zeitplan und die zeichnungen der schritte</span>
+    <span>1 / 2</span>
+  </p>
+</div>
+
+<style>
+  .ps {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 46px 52px 40px;
+  }
+
+  .ps__run {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 8px;
+    border-bottom: var(--rule) solid var(--ink);
+    font-size: 9px;
+  }
+
+  .ps__run span:last-child {
+    text-transform: none;
+  }
+
+  .ps__mark {
+    font-size: 26px;
+    line-height: 0.8;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .ps__title {
+    margin-top: 22px;
+    font-size: 84px;
+    line-height: 0.82;
+    letter-spacing: var(--track-name);
+  }
+
+  .ps__sub {
+    max-width: 440px;
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .ps__meta {
+    margin-top: 10px;
+    font-size: 9px;
+    text-transform: none;
+  }
+
+  .ps__body {
+    display: grid;
+    grid-template-columns: 208px minmax(0, 1fr);
+    gap: 0 28px;
+    align-items: start;
+    margin-top: 20px;
+  }
+
+  .ps__head {
+    padding-bottom: 6px;
+    border-bottom: var(--rule) solid var(--ink);
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .ps ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ps__parts li {
+    display: grid;
+    grid-template-columns: 20px 52px minmax(0, 1fr);
+    gap: 0 6px;
+    align-items: baseline;
+    padding: 6px 0;
+    border-bottom: var(--rule-thin) solid var(--ink);
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+
+  .ps__parts .eqb-mono {
+    font-size: 8px;
+  }
+
+  .ps__amount {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .ps__plan li {
+    display: grid;
+    grid-template-columns: 92px 26px minmax(0, 1fr) 54px;
+    gap: 0 8px;
+    align-items: baseline;
+    padding: 4px 0 5px;
+    font-size: 11.5px;
+    line-height: 1.34;
+  }
+
+  .ps__plan li.ps__step--first {
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .ps__plan li:first-child {
+    border-top: 0;
+  }
+
+  .ps__phase {
+    font-size: 15px;
+    line-height: 1.1;
+  }
+
+  .ps__plan .eqb-mono {
+    font-size: 8px;
+  }
+
+  .ps__duration {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .ps__note {
+    display: block;
+    margin-top: 3px;
+    color: var(--pencil);
+    font-family: var(--font-hand);
+    font-size: 15px;
+    line-height: 0.95;
+  }
+
+  .ps__foot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: var(--rule) solid var(--ink);
+    font-size: 9px;
+  }
+</style>

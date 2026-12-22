@@ -1,0 +1,351 @@
+---
+/**
+ * N8-01a "Bestand": the equipment as a sheet of its own (EQ-00, as ST-00 and
+ * MH-00). On top one shelf line with all pieces at one scale, the vessels in
+ * half section; below it the inventory as rows: number, name and measures,
+ * Valentin's own words, and the recipes and steps that use the piece.
+ * Phones: the pieces two by two at the overview scale; a tap opens the row
+ * (the draft shows one row open).
+ */
+import ToolDrawing from '../ToolDrawing.astro';
+import BoardNav from './BoardNav.astro';
+import ToolUses from './ToolUses.astro';
+import { getGeneralFaq } from '../../../../lib/recipes';
+import { getTools } from '../tools';
+
+interface Props {
+  phone?: boolean;
+}
+
+const { phone = false } = Astro.props;
+const tools = await getTools();
+const lead = (await getGeneralFaq()).find((entry) => entry.equipment)?.answer;
+const measures = (tool: (typeof tools)[number]) =>
+  [[tool.width, tool.height].filter(Boolean).join(' × '), tool.detail].filter(Boolean).join(', ');
+/** The row the phone draft shows open. */
+const OPEN = 'pot';
+const open = tools.find((tool) => tool.kind === OPEN);
+/** The open row lies under the pair of cells its piece stands in. */
+const openAfter = open ? tools.indexOf(open) - (tools.indexOf(open) % 2) + 1 : -1;
+---
+
+<div class:list={['inv', phone && 'inv--phone']}>
+  <BoardNav phone={phone} />
+  <header class="inv__head">
+    <div>
+      <p class="inv__code t-display">EQ-00</p>
+      <p class="inv__title t-display">Equipment</p>
+      <p class="inv__lead">{lead}</p>
+    </div>
+    <ul class="inv__facts eqb-mono">
+      <li>{tools.length} teile</li>
+      <li>ein maßstab, 5 px pro cm</li>
+      <li>gefäße: links ansicht, rechts schnitt</li>
+    </ul>
+  </header>
+
+  {!phone && (
+    <>
+      <ol class="inv__shelf">
+        {tools.map((tool, index) => (
+          <li>
+            <ToolDrawing kind={tool.kind} half />
+            <span class="inv__number eqb-mono">{String(index + 1).padStart(2, '0')}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="inv__scale eqb-mono">
+        <span class="inv__bar" />
+        10 cm
+      </p>
+      <ol class="inv__rows">
+        {tools.map((tool) => (
+          <li>
+            <span class="inv__row-code eqb-mono">{tool.code}</span>
+            <span class="inv__what">
+              <span class="inv__name t-display">{tool.name}</span>
+              <span class="eqb-mono">{measures(tool)}</span>
+            </span>
+            <span class="inv__words">
+              {tool.words.length > 0 ? (
+                tool.words.map((word) => <span>{word.text}</span>)
+              ) : (
+                <span class="eqb-pending">notiz folgt</span>
+              )}
+            </span>
+            <ToolUses uses={tool.uses} />
+          </li>
+        ))}
+      </ol>
+    </>
+  )}
+
+  {phone && (
+    <ol class="inv__cells">
+      {tools.map((tool, index) => (
+        <>
+          <li
+            class:list={[
+              index % 2 === 1 && 'inv__cell--right',
+              tool.kind === OPEN && 'inv__cell--open',
+            ]}
+          >
+            <span class="inv__row-code eqb-mono">{tool.code}</span>
+            <span class="inv__stand">
+              <ToolDrawing kind={tool.kind} scale={0.75} />
+            </span>
+            <span class="inv__name t-display">{tool.name}</span>
+            <span class="eqb-mono">{measures(tool)}</span>
+          </li>
+          {index === openAfter && open && (
+            <li class="inv__open">
+              {open.words.map((word) => (
+                <span class="inv__words">{word.text}</span>
+              ))}
+              <ToolUses uses={open.uses} />
+            </li>
+          )}
+        </>
+      ))}
+    </ol>
+  )}
+</div>
+
+<style>
+  .inv {
+    padding: 96px 40px 56px;
+  }
+
+  .inv__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 48px;
+  }
+
+  .inv__code {
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .inv__title {
+    margin-top: 4px;
+    font-size: 150px;
+    line-height: 0.82;
+    letter-spacing: var(--track-name);
+  }
+
+  .inv__lead {
+    max-width: 560px;
+    margin-top: 26px;
+    font-size: 20px;
+    line-height: 1.45;
+  }
+
+  .inv__facts {
+    margin: 0 0 4px;
+    padding: 0;
+    list-style: none;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* One shelf: every piece stands on the same line, at the same scale. */
+  .inv__shelf {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin: 64px 0 0;
+    padding: 0 6px;
+    list-style: none;
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  .inv__shelf li {
+    position: relative;
+    display: flex;
+    /* The base line of a drawing lies 4 units (5px) above its lower edge,
+       7 units with a centre line: it comes to lie on the shelf line. */
+    margin-bottom: -5px;
+  }
+
+  .inv__shelf li:has([data-half]) {
+    margin-bottom: -8.75px;
+  }
+
+  .inv__number {
+    position: absolute;
+    left: 0;
+    bottom: -22px;
+    font-size: 10px;
+  }
+
+  .inv__shelf li:has([data-half]) .inv__number {
+    bottom: -18.25px;
+  }
+
+  .inv__scale {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    align-items: center;
+    margin: 34px 0 0;
+    font-size: 10px;
+  }
+
+  /* 10 cm at 5px per cm: the one blue measure of the sheet. */
+  .inv__bar {
+    position: relative;
+    width: 50px;
+    height: 9px;
+    border: solid var(--accent);
+    border-width: 0 1px;
+  }
+
+  .inv__bar::before {
+    content: '';
+    position: absolute;
+    inset: 4px 0 auto;
+    border-top: 1px solid var(--accent);
+  }
+
+  .inv__rows {
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .inv__rows li {
+    display: grid;
+    grid-template-columns: 70px 330px minmax(0, 1fr) 268px;
+    gap: 0 28px;
+    align-items: start;
+    padding: 15px 0 17px;
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  .inv__row-code {
+    padding-top: 9px;
+    font-size: 11px;
+    text-transform: none;
+  }
+
+  .inv__what {
+    display: grid;
+    gap: 5px;
+  }
+
+  .inv__what .eqb-mono {
+    font-size: 11px;
+  }
+
+  .inv__name {
+    font-size: 34px;
+    line-height: 0.95;
+  }
+
+  .inv__words {
+    display: grid;
+    gap: 6px;
+    padding-top: 5px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .inv__rows :global(.tool-uses) {
+    padding-top: 7px;
+  }
+
+  /* ---------- phone ---------- */
+  .inv--phone {
+    padding: 72px 18px 40px;
+  }
+
+  .inv--phone .inv__head {
+    display: block;
+  }
+
+  .inv--phone .inv__code {
+    font-size: 20px;
+  }
+
+  .inv--phone .inv__title {
+    font-size: 72px;
+  }
+
+  .inv--phone .inv__lead {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+
+  .inv--phone .inv__facts {
+    margin-top: 14px;
+    text-align: left;
+    font-size: 10px;
+  }
+
+  .inv__cells {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .inv__cells > li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 10px 10px 14px 0;
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  .inv__cells > li.inv__cell--right {
+    padding-left: 10px;
+    border-left: var(--rule-thin) solid var(--ink);
+  }
+
+  .inv__cells .inv__row-code {
+    padding: 0;
+    font-size: 10px;
+  }
+
+  .inv__stand {
+    display: flex;
+    align-items: flex-end;
+    height: 84px;
+    margin-bottom: 8px;
+  }
+
+  .inv__cells .inv__name {
+    font-size: 21px;
+  }
+
+  .inv__cells .eqb-mono {
+    margin-top: 4px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  /* The open row: the words and the recipes of the piece above it. */
+  .inv__cells > li.inv__open {
+    grid-column: 1 / -1;
+    gap: 12px;
+    padding: 14px 12px 16px;
+    border: var(--rule) solid var(--ink);
+    border-top: 0;
+    background: var(--sheet);
+  }
+
+  .inv__cells > li.inv__cell--open {
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .inv__open .inv__words {
+    padding: 0;
+    font-size: 15px;
+  }
+</style>

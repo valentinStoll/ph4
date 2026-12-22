@@ -1,0 +1,143 @@
+---
+/**
+ * N8-07 "Über pH4, der letzte Satz mit der Hand": the same sheet, the same
+ * words in the same order. What changes is the setting: the heading at the
+ * size of the home headings, the two parts of the text side by side, the
+ * photo at its own ratio beside the heading, and the last two sentences of
+ * Valentin's text ("Es ist wirklich nicht so deep. Probier's einfach aus.")
+ * written by hand at the end instead of set in type.
+ */
+import { Image } from 'astro:assets';
+import { ABOUT } from '../../../../content/site';
+import { findPhoto } from '../../../../lib/photos';
+
+interface Props {
+  phone?: boolean;
+}
+
+const { phone = false } = Astro.props;
+const photo = findPhoto(ABOUT.photo);
+/** The sentences that go to the hand: the end of the last paragraph, word for word. */
+const BY_HAND = "Es ist wirklich nicht so deep. Probier's einfach aus.";
+const last = ABOUT.story.at(-1) ?? '';
+if (!last.endsWith(BY_HAND)) throw new Error('AboutSheet: the last sentences of ABOUT changed');
+const story = [...ABOUT.story.slice(0, -1), last.slice(0, -BY_HAND.length).trim()];
+---
+
+<div class:list={['ab', phone && 'ab--phone']}>
+  <div class="ab__sheet">
+    <div class="ab__head">
+      <p class="ab__title t-display">Über pH4</p>
+      {photo && <Image src={photo} alt="" width={phone ? 150 : 230} class="ab__photo" />}
+    </div>
+    <div class="ab__columns">
+      <div class="ab__text">
+        {ABOUT.intro.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+      <div class="ab__text">
+        <p class="ab__sub t-display">{ABOUT.subheading}</p>
+        {story.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+        <p class="ab__hand">{BY_HAND}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ab {
+    padding: 40px;
+  }
+
+  .ab__sheet {
+    padding: 44px 48px 52px;
+    border: var(--rule) solid var(--ink);
+    background: var(--sheet);
+  }
+
+  .ab__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 26px;
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .ab__title {
+    font-size: 150px;
+    line-height: 0.8;
+    letter-spacing: var(--track-name);
+  }
+
+  .ab__head :global(.ab__photo) {
+    display: block;
+    height: auto;
+    border: var(--rule) solid var(--ink);
+  }
+
+  .ab__columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 56px;
+    margin-top: 28px;
+  }
+
+  .ab__text {
+    display: grid;
+    gap: 13px;
+    align-content: start;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  .ab__sub {
+    font-size: 24px;
+    line-height: 1.1;
+  }
+
+  .ab__hand {
+    margin-top: 16px !important;
+    color: var(--pencil);
+    font-family: var(--font-hand);
+    font-size: 40px;
+    line-height: 0.95;
+    rotate: -2deg;
+  }
+
+  .ab--phone {
+    padding: 18px 0;
+  }
+
+  .ab--phone .ab__sheet {
+    padding: 24px 18px 34px;
+    border-width: var(--rule) 0;
+  }
+
+  .ab--phone .ab__head {
+    padding-bottom: 16px;
+  }
+
+  .ab--phone .ab__title {
+    font-size: 64px;
+  }
+
+  .ab--phone .ab__columns {
+    display: block;
+    margin-top: 18px;
+  }
+
+  .ab--phone .ab__text {
+    font-size: 16px;
+  }
+
+  .ab--phone .ab__text + .ab__text {
+    margin-top: 26px;
+  }
+
+  .ab--phone .ab__hand {
+    font-size: 32px;
+  }
+</style>

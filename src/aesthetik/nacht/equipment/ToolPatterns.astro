@@ -1,0 +1,51 @@
+---
+/**
+ * Night round N8: the dot raster "Teig" at the two extra scales of
+ * ToolDrawing (0.75 and 2.5px per unit), and a light copy for drawings on a
+ * dark plate. A pattern takes its colour where it is defined, not where it is
+ * used, so light dots need a field of their own. Render once per page, after
+ * <DrawingPatterns />.
+ */
+import { DOUGH_FIELD, doughDotLayers } from '../../../lib/doughDots';
+
+const layers = doughDotLayers();
+---
+
+<svg class="tool-patterns" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern
+      id="n8-dots-75"
+      href="#ph4-drawing-dots"
+      patternTransform={`scale(${1 / 0.75})`}
+    ></pattern>
+    <pattern id="n8-dots-250" href="#ph4-drawing-dots" patternTransform="scale(0.4)"></pattern>
+    <pattern
+      id="n8-dots-light"
+      class="tool-patterns__light"
+      width={DOUGH_FIELD}
+      height={DOUGH_FIELD}
+      patternUnits="userSpaceOnUse"
+    >
+      {layers.map((layer) => (
+        <path stroke-width={layer.width} d={layer.d} />
+      ))}
+    </pattern>
+    <pattern id="n8-dots-light-125" href="#n8-dots-light" patternTransform="scale(0.8)"></pattern>
+    <pattern id="n8-dots-light-250" href="#n8-dots-light" patternTransform="scale(0.4)"></pattern>
+  </defs>
+</svg>
+
+<style>
+  .tool-patterns {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .tool-patterns__light path {
+    fill: none;
+    stroke: var(--paper);
+    stroke-linecap: round;
+  }
+</style>

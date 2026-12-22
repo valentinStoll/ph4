@@ -1,0 +1,129 @@
+---
+/**
+ * N8-03 "Werkzeug in der Stückliste": the pieces a recipe needs, as a second
+ * part of its parts list: a small shelf with the drawings at the overview
+ * scale, then one row per piece with the steps that use it. Names, measures
+ * and steps come from the inventory (tools.ts); nothing is typed in here.
+ * A draft beside the real PartsList, which stays untouched.
+ */
+import ToolDrawing from './ToolDrawing.astro';
+import type { Tool } from './tools';
+
+interface Props {
+  tools: (Tool & { steps: string[] })[];
+}
+
+const { tools } = Astro.props;
+const measures = (tool: Tool) =>
+  [[tool.width, tool.height].filter(Boolean).join(' × '), tool.detail].filter(Boolean).join(', ');
+---
+
+<div class="parts-tools mm-paper" data-parts-tools>
+  <p class="parts-tools__head">
+    <span>werkzeug</span>
+    <span>schritt</span>
+  </p>
+  <div class="parts-tools__shelf" aria-hidden="true">
+    {tools.map((tool) => (
+      <ToolDrawing kind={tool.kind} scale={0.75} />
+    ))}
+  </div>
+  <ol class="parts-tools__rows">
+    {tools.map((tool, index) => (
+      <li>
+        <span class="parts-tools__pos">w{index + 1}</span>
+        <span class="parts-tools__name">
+          {tool.name}
+          {measures(tool) && <span class="parts-tools__measure">{measures(tool)}</span>}
+        </span>
+        <span class="parts-tools__steps">{tool.steps.join(' ')}</span>
+      </li>
+    ))}
+  </ol>
+  <p class="parts-tools__foot">
+    <span>alle teile</span>
+    <span class="tag tag--code">EQ-00 →</span>
+  </p>
+</div>
+
+<style>
+  .parts-tools {
+    --drawing-paper: transparent;
+    margin-top: calc(-1 * var(--rule));
+    border: var(--rule) solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+    text-transform: lowercase;
+  }
+
+  .parts-tools__head,
+  .parts-tools__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    padding: 8px 12px;
+  }
+
+  .parts-tools__head {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .parts-tools__shelf {
+    display: flex;
+    gap: 22px;
+    align-items: flex-end;
+    margin: 16px 12px 0;
+    padding: 0 6px;
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  /* The base line of a drawing (3 units above its lower edge) lies on the shelf line. */
+  .parts-tools__shelf :global(svg) {
+    margin-bottom: -3px;
+  }
+
+  .parts-tools__rows {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .parts-tools__rows li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    gap: 0 8px;
+    align-items: baseline;
+    padding: 9px 12px;
+    border-top: var(--rule-thin) solid var(--rule-soft-sheet);
+  }
+
+  .parts-tools__name {
+    font-family: var(--font-body);
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+    text-transform: none;
+  }
+
+  .parts-tools__measure {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+    text-transform: lowercase;
+  }
+
+  .parts-tools .tag--code {
+    text-transform: none;
+  }
+
+  .parts-tools__steps {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .parts-tools__foot {
+    border-top: var(--rule-thin) solid var(--rule-soft-sheet);
+  }
+</style>

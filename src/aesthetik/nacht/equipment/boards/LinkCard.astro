@@ -1,0 +1,71 @@
+---
+/**
+ * N8-05 "Link-Vorschau": a link preview (1200 × 630) that shows the thing of
+ * its page instead of the wheat loaf every card has today. Left stays as it
+ * is: word mark, title, three mono lines (the lines are the ones of the real
+ * card). Right: the slot.
+ */
+interface Props {
+  code: string;
+  title: string;
+  meta: readonly string[];
+}
+
+const { code, title, meta } = Astro.props;
+---
+
+<div class="lc">
+  <p class="lc__mark t-stencil">pH4</p>
+  <p class="lc__title t-display">{title}</p>
+  <p class="lc__meta">
+    <span class="lc__code">{code}</span>
+    {meta.map((line) => (
+      <span>{line}</span>
+    ))}
+  </p>
+  <div class="lc__thing">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .lc {
+    position: absolute;
+    inset: 0;
+    padding: 57px 63px;
+  }
+
+  .lc__mark {
+    font-size: 70px;
+    line-height: 1;
+  }
+
+  .lc__title {
+    max-width: 560px;
+    margin-top: 44px;
+    font-size: 112px;
+    line-height: 0.85;
+  }
+
+  .lc__meta {
+    position: absolute;
+    left: 63px;
+    bottom: 52px;
+    display: grid;
+    font-family: var(--font-mono);
+    max-width: 520px;
+    font-size: 30px;
+    line-height: 1.25;
+  }
+
+  .lc__thing {
+    position: absolute;
+    right: 63px;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 520px;
+  }
+</style>
