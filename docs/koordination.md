@@ -23,7 +23,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 |---|---|---|
 | GD Durchsicht (Fable) | review all pages, fix directly | whole real site except TF's spots until TF commits and src/aesthetik/; docs/durchsicht.md |
 | TF Technik-Fixes (Opus) | OG jpeg, .npmrc, visible TODO, concrete fallback | src/pages/og/*, scripts/build-icons.mjs, .npmrc, .gitignore, recipe head dimension line, base.css concrete, docs/livegang.md note |
-| TX2 Texte-Vorschläge (Fable) | proposals in the text doc | docs/texte-durchsicht.md/.tsv, scripts/texte-durchsicht-hinweise.mjs |
 
 ## Anfragen
 
