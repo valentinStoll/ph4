@@ -1,0 +1,385 @@
+---
+/**
+ * Draft "Wann anfangen?" (night round N7-06): the example schedule of a recipe
+ * with the reader's own clock times. The reader sets when to begin, or when
+ * the bread should be ready, and every hand move of the schedule gets its
+ * time. Hand moves that land in the night are marked in black, the way the
+ * fridge night is black on the site. The hours between the moves are the
+ * ones of the example schedule (plans[].schedule), nothing is added.
+ */
+import { getVisibleRecipes } from '../../../lib/recipes';
+import { clockToHours, notesInTimeOrder, scheduleSpan } from '../../../lib/schedule';
+
+interface Props {
+  /** Recipe code, e.g. "BR-01". */
+  code: string;
+}
+
+const { code } = Astro.props;
+const entry = (await getVisibleRecipes()).find(({ data }) => data.code === code);
+if (!entry) throw new Error(`BakePlanner: no recipe ${code}`);
+const recipe = entry.data;
+
+const plans = recipe.plans.map((plan) => ({
+  id: plan.id,
+  label: plan.label,
+  /** Minutes after midnight at which the example schedule starts. */
+  startMinutes: Math.round(clockToHours(plan.schedule.start.clock) * 60),
+  /** Minutes from the first hand move to the end of cooling. */
+  spanMinutes: Math.round(scheduleSpan(plan.schedule).end * 60),
+  moves: notesInTimeOrder(plan.schedule.notes).map((note) => ({
+    at: Math.round(note.at * 60),
+    text: note.text,
+  })),
+}));
+const first = plans.find((plan) => plan.id === recipe.recommendedPlan) ?? plans[0];
+---
+
+<div class="planner" data-n7-planner data-plans={JSON.stringify(plans)}>
+  <header class="planner__head">
+    <p class="t-mono planner__where">
+      <span class="t-stencil planner__code">{recipe.code}</span>
+      {recipe.title}
+    </p>
+    <h3 class="t-display planner__title">Wann anfangen?</h3>
+  </header>
+
+  <fieldset class="planner__switch">
+    <legend class="visually-hidden">Plan</legend>
+    {plans.map((plan) => (
+      <label>
+        <input type="radio" name="n7-plan" value={plan.id} checked={plan.id === first.id} />
+        <span class="t-display">{plan.label}</span>
+      </label>
+    ))}
+  </fieldset>
+  <fieldset class="planner__switch planner__switch--anchor">
+    <legend class="visually-hidden">Welche Uhrzeit du einstellst</legend>
+    <label>
+      <input type="radio" name="n7-anchor" value="start" checked />
+      <span class="t-mono">ich fange an um</span>
+    </label>
+    <label>
+      <input type="radio" name="n7-anchor" value="end" />
+      <span class="t-mono">genießen um</span>
+    </label>
+  </fieldset>
+
+  <div class="planner__dial">
+    <button type="button" class="t-display focus-outline" data-n7-shift="-30">
+      <span aria-hidden="true">−</span>
+      <span class="visually-hidden">30 Minuten früher</span>
+    </button>
+    {/* The time shows in 24 hours on every phone; the field of the system lies over it, unseen, and opens its wheel. */}
+    <label class="planner__time">
+      <span class="t-display" data-n7-dial aria-hidden="true"></span>
+      <input type="time" step="300" aria-label="Uhrzeit" data-n7-time />
+    </label>
+    <button type="button" class="t-display focus-outline" data-n7-shift="30">
+      <span aria-hidden="true">+</span>
+      <span class="visually-hidden">30 Minuten später</span>
+    </button>
+  </div>
+
+  <ol class="planner__moves" data-n7-moves aria-live="polite"></ol>
+  <p class="t-mono planner__night" data-n7-night></p>
+</div>
+
+<style>
+  .planner {
+    --tool-margin: 18px;
+    height: 100%;
+    padding: 12px var(--tool-margin) 24px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    color: var(--ink);
+  }
+
+  .planner__where {
+    font-size: 10px;
+  }
+
+  .planner__code {
+    margin-right: 0.5em;
+    font-size: 16px;
+    vertical-align: -1px;
+  }
+
+  .planner__title {
+    margin-top: 6px;
+    font-size: 48px;
+    letter-spacing: var(--track-name);
+  }
+
+  .planner__switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 16px 0 0;
+    padding: 0;
+    border: var(--rule) solid var(--ink);
+  }
+
+  .planner__switch--anchor {
+    margin-top: 8px;
+  }
+
+  .planner__switch label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    cursor: pointer;
+  }
+
+  .planner__switch label + label {
+    border-left: var(--rule) solid var(--ink);
+  }
+
+  .planner__switch input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .planner__switch .t-display {
+    font-size: 20px;
+  }
+
+  .planner__switch .t-mono {
+    font-size: 11px;
+  }
+
+  .planner__switch label:has(input:checked) {
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  .planner__switch label:has(input:focus-visible) {
+    outline: var(--rule) solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* The dial: minus and plus at the edges, where the thumbs are. */
+  .planner__dial {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 64px;
+    margin-top: 8px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .planner__dial button {
+    min-height: 76px;
+    font-size: 40px;
+    cursor: pointer;
+  }
+
+  .planner__time {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    border-inline: var(--rule) solid var(--ink);
+    font-size: 60px;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  .planner__time input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .planner__time:has(input:focus-visible) {
+    outline: var(--rule) solid var(--accent);
+    outline-offset: -6px;
+  }
+
+  .planner__moves {
+    margin: 16px 0 0;
+    padding: 0;
+    border-bottom: var(--rule) solid var(--ink);
+    list-style: none;
+  }
+
+  .planner__moves :global(li) {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 0 12px;
+    align-items: center;
+    min-height: 46px;
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  .planner__moves :global(li.is-day) {
+    min-height: 0;
+    padding: 12px 0 4px;
+    border-top: var(--rule) solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .planner__moves :global(time) {
+    align-self: stretch;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 28px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .planner__moves :global(span) {
+    padding: 8px 0;
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  /* A hand move in the night: black, like the fridge night on the site. */
+  .planner__moves :global(li.is-night time) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* The end of the schedule carries the label of the site: blue. */
+  .planner__moves :global(li.is-end span) {
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 22px;
+    text-transform: uppercase;
+  }
+
+  .planner__night {
+    min-height: 2.4em;
+    margin-top: 10px;
+    font-size: 11px;
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../../../lib/pageInit';
+
+  interface PlannerPlan {
+    id: string;
+    label: string;
+    startMinutes: number;
+    spanMinutes: number;
+    moves: { at: number; text: string }[];
+  }
+
+  const DAY = 24 * 60;
+  /** A hand move between these hours is one in the night. */
+  const NIGHT = { from: 23 * 60, to: 6 * 60 };
+  /** Label of the end of the schedule, as on the schedule bar of the site. */
+  const END_LABEL = 'genießen';
+
+  const two = (value: number) => String(value).padStart(2, '0');
+  const wrap = (minutes: number) => ((minutes % DAY) + DAY) % DAY;
+  const clock = (minutes: number) =>
+    `${two(Math.floor(wrap(minutes) / 60))}:${two(wrap(minutes) % 60)}`;
+  const isNight = (minutes: number) => wrap(minutes) >= NIGHT.from || wrap(minutes) < NIGHT.to;
+
+  onEachPageLoad('[data-n7-planner]', (root) => {
+    const plans = JSON.parse(root.dataset.plans ?? '[]') as PlannerPlan[];
+    const time = root.querySelector<HTMLInputElement>('[data-n7-time]');
+    const list = root.querySelector<HTMLElement>('[data-n7-moves]');
+    const night = root.querySelector<HTMLElement>('[data-n7-night]');
+    const shown = root.querySelector<HTMLElement>('[data-n7-dial]');
+    if (!time || !list || !night || !shown || plans.length === 0) return;
+
+    const chosen = (name: string) =>
+      root.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value;
+    const plan = () => plans.find((candidate) => candidate.id === chosen('n7-plan')) ?? plans[0];
+    const fromEnd = () => chosen('n7-anchor') === 'end';
+    /** Minutes after midnight shown in the dial. */
+    let dial = plan().startMinutes;
+
+    const render = () => {
+      const current = plan();
+      time.value = clock(dial);
+      shown.textContent = clock(dial);
+      // Minutes after midnight of day 1 at which the first hand move happens.
+      const start = fromEnd() ? dial - current.spanMinutes : dial;
+      const firstDay = Math.floor(start / DAY);
+      const rows: HTMLElement[] = [];
+      let day = Number.NaN;
+      let nightMoves = 0;
+      const add = (at: number, text: string, isEnd: boolean) => {
+        const minutes = start + at;
+        const rowDay = Math.floor(minutes / DAY) - firstDay;
+        if (rowDay !== day) {
+          day = rowDay;
+          const head = document.createElement('li');
+          head.className = 'is-day';
+          head.textContent = `tag ${day + 1}`;
+          rows.push(head);
+        }
+        const row = document.createElement('li');
+        const when = document.createElement('time');
+        when.textContent = clock(minutes);
+        const what = document.createElement('span');
+        what.textContent = text;
+        row.append(when, what);
+        if (isEnd) row.classList.add('is-end');
+        else if (isNight(minutes)) {
+          row.classList.add('is-night');
+          nightMoves += 1;
+        }
+        rows.push(row);
+      };
+      for (const move of current.moves) add(move.at, move.text, false);
+      add(current.spanMinutes, END_LABEL, true);
+      list.replaceChildren(...rows);
+      night.textContent =
+        nightMoves === 0
+          ? 'kein handgriff zwischen 23 und 6 uhr'
+          : `${nightMoves} ${nightMoves === 1 ? 'handgriff liegt' : 'handgriffe liegen'} zwischen 23 und 6 uhr`;
+    };
+
+    /** The dial shows the example time of the chosen plan and anchor. */
+    const toExample = () => {
+      const current = plan();
+      dial = wrap(current.startMinutes + (fromEnd() ? current.spanMinutes : 0));
+      render();
+    };
+
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    root.addEventListener(
+      'change',
+      (event) => {
+        const input = event.target as HTMLInputElement;
+        if (input === time) {
+          const [hours, minutes] = time.value.split(':').map(Number);
+          if (Number.isFinite(hours) && Number.isFinite(minutes)) dial = hours * 60 + minutes;
+          render();
+        } else if (input.name === 'n7-plan' || input.name === 'n7-anchor') {
+          toExample();
+        }
+      },
+      { signal },
+    );
+    root.addEventListener(
+      'click',
+      (event) => {
+        const button = (event.target as HTMLElement).closest<HTMLElement>('[data-n7-shift]');
+        if (!button) return;
+        dial = wrap(dial + Number(button.dataset.n7Shift));
+        render();
+      },
+      { signal },
+    );
+
+    toExample();
+    return () => listeners.abort();
+  });
+</script>

@@ -1,0 +1,854 @@
+---
+/**
+ * Test page /aesthetik/nacht/handy/ (night round, order 7; Valentin,
+ * 2026-12-22: "Handy: die Seite am Handy als eigenes Erlebnis, Entwürfe.").
+ *
+ * Every proposal shows the site of today (the real page in a frame of the
+ * same origin, 390 px wide) next to a draft in a phone frame. The drafts are
+ * components of this folder and work: swipe, tap, start a clock. Recipe
+ * texts, amounts, times and pencil notes come from the content unchanged
+ * (BR-01 Weizenbrot, ST-00). All other words are working texts, marked
+ * "entwurf". Write-up: docs/aesthetik/nacht/handy.md.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { withBase } from '../../../lib/url';
+import BakeMode from './BakeMode.astro';
+import BakePlanner from './BakePlanner.astro';
+import PhoneFrame from './PhoneFrame.astro';
+import Stage from './Stage.astro';
+import StarterClock from './StarterClock.astro';
+import landscapeToday from './assets/heute-quer-060.webp';
+import { THUMB_BAR_VARIANTS } from './thumbBar';
+
+const RECIPE = withBase('/rezepte/br-01-weizenbrot/');
+const STARTER = withBase('/starter/');
+
+const PROPOSALS = [
+  {
+    id: 'N7-01',
+    name: 'Backmodus',
+    line: 'ein Schritt je Bildschirm, groß, der Bildschirm bleibt an',
+  },
+  {
+    id: 'N7-02',
+    name: 'Die Uhr im Schritt',
+    line: 'aus der Dauer wird eine Uhrzeit, aus der Spanne ein Fenster',
+  },
+  {
+    id: 'N7-03',
+    name: 'Leiste am Daumen',
+    line: 'das Menü unten, in einer Leiste mit der Stückliste',
+  },
+  { id: 'N7-04', name: 'Starter-Uhr', line: 'wann gefüttert, wann bereit, wann wieder füttern' },
+  {
+    id: 'N7-05',
+    name: 'Quer auf der Arbeitsplatte',
+    line: 'das Handy lehnt an der Mehltüte, die Nummer liest man durch die Küche',
+  },
+  {
+    id: 'N7-06',
+    name: 'Wann anfangen?',
+    line: 'der Zeitplan mit deiner Uhrzeit, vorwärts oder rückwärts',
+  },
+  { id: 'N7-07', name: 'Griffgrößen', line: 'alles, was man antippt, mindestens 44 px' },
+];
+
+/** What is only shrunk today; numbers measured on the built site at 390 px (docs/aesthetik/nacht/handy.md). */
+const SHRUNK = [
+  {
+    head: 'Der Arbeitsplan ist die Tabelle vom Laptop',
+    text: 'Der Schritt steht in 16 px, Nummer und Dauer in 10 px. Mit Teig an den Händen liegt das Handy einen halben Meter weg.',
+  },
+  {
+    head: 'Die Seite weiß nicht, wo du bist',
+    text: 'Das Weizenbrot ist am Handy sieben Bildschirme lang. Zwischen zwei Schritten liegen Stunden, danach suchst du die Stelle neu.',
+  },
+  {
+    head: 'Der Bildschirm geht aus',
+    text: 'Dann entsperrst du mit Teigfingern. Die Seite kann das Handy wach halten, sie tut es nicht.',
+  },
+  {
+    head: 'Das Menü sitzt oben in der Mitte',
+    text: 'Es ist 36 px hoch und liegt dort, wo der Daumen am schlechtesten hinkommt.',
+  },
+  {
+    head: 'Der Zeitplan rechnet nicht für dich',
+    text: 'Er zeigt ein Beispiel ab 21:00. Die eigene Uhrzeit rechnet man im Kopf um.',
+  },
+  {
+    head: 'Die Starter-Seite erklärt, sie hilft nicht',
+    text: 'Wann habe ich gefüttert, wann ist er so weit? Das Handy liegt daneben und weiß es nicht.',
+  },
+  {
+    head: 'Quer gehalten bleibt alles klein',
+    text: 'Die Leiste der Stückliste nimmt 58 von 390 px, der Text bleibt bei 16 px, das Bild ist abgeschnitten.',
+  },
+  {
+    head: 'Kleine Ziele',
+    text: 'Auf der Mehl-Seite sind 35 von 76 Zielen kleiner als 44 px. Auf der Startseite sind die Links unter den Antworten 20 px hoch.',
+  },
+];
+
+const TOP_PICKS = [
+  {
+    id: 'N7-01',
+    name: 'Backmodus, mit N7-05 quer',
+    cost: 'groß',
+    detail:
+      'Ein neues Bauteil und ein Knopf auf jeder Rezeptseite. Etwa 400 Zeilen, dazu Tests und eine Prüfung an allen sieben Rezepten. Das Querformat ist danach eine Medienabfrage.',
+    reason:
+      'Das ist der Moment, für den die Seite am Handy da ist. Heute ist er eine verkleinerte Tabelle.',
+  },
+  {
+    id: 'N7-06',
+    name: 'Wann anfangen?',
+    cost: 'mittel',
+    detail:
+      'Eine kleine Insel über dem Zeitplan. Die Zeiten stehen schon im Rezept. Etwa 150 Zeilen und ein Test.',
+    reason:
+      'Die Frage stellt man im Bett oder in der Bahn, also am Handy. Die Seite hat alle Zahlen dafür.',
+  },
+  {
+    id: 'N7-04',
+    name: 'Starter-Uhr',
+    cost: 'mittel',
+    detail:
+      'Eine Insel am Kopf der Starter-Seite, etwa 200 Zeilen. Die Zeit bleibt auf dem Handy. Die Datenschutz-Seite braucht dafür einen Satz.',
+    reason:
+      'Damit kommt man wieder. Ein Rezept liest man einmal, den Starter füttert man jede Woche.',
+  },
+];
+
+const QUESTIONS = [
+  'Backmodus (N7-01) bauen? ja / nein',
+  'Wenn ja: Einstieg als Knopf „backen“ unten in der Leiste, oder oben am Arbeitsplan? leiste / arbeitsplan',
+  'Die Uhr im Schritt (N7-02): a nur Uhrzeiten, b mit Balken, oder keine Uhr? a / b / keine',
+  'Darf „Geh nach dem Teig, nicht nach der Uhr.“ unter jedem Zeitfenster stehen? ja / nein',
+  'Leiste am Daumen (N7-03): a, b oder wie heute? a / b / heute',
+  'Starter-Uhr (N7-04) bauen? Sie merkt sich die Zeit auf dem Handy (kein Server). ja / nein',
+  'Wann anfangen? (N7-06) bauen? ja / nein',
+  'Griffgrößen (N7-07) gleich mit in den nächsten Einbau? ja / nein',
+  'Soll die Seite sich auf den Home-Bildschirm legen lassen (eigenes Symbol, ohne Browser-Leiste)? ja / nein',
+];
+---
+
+<BaseLayout
+  title="Handy"
+  description="Testseite: die Seite am Handy als eigenes Werkzeug, Entwürfe neben der Seite von heute."
+  noindex
+>
+  <div class="page n7" data-n7-page>
+    <header>
+      <p class="t-mono n7__kicker">
+        <a href={withBase('/aesthetik/nacht/')}>nachtrunde</a>, testseite, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="n7__title">Handy</h1>
+      <p class="n7__lead">
+        Am Laptop liest man ein Rezept. Am Handy backt man damit. Die Seite ist am Handy heute der
+        Laptop in schmal. Hier sind sieben Entwürfe, in denen das Handy ein Werkzeug ist. Links
+        steht jeweils die Seite von heute, rechts der Entwurf. Die Entwürfe funktionieren: wischen,
+        tippen, Uhr starten. <span class="draft-tag">entwurf</span>
+      </p>
+    </header>
+
+    <nav class="n7__index" aria-label="Inhalt dieser Seite">
+      <ol>
+        <li>
+          <a href="#diagnose">
+            <span class="t-mono n7__id">zuerst</span>
+            <span class="n7__index-name">Was heute nur verkleinert ist</span>
+          </a>
+        </li>
+        {PROPOSALS.map((proposal) => (
+          <li>
+            <a href={`#${proposal.id.toLowerCase()}`}>
+              <span class="t-mono n7__id">{proposal.id}</span>
+              <span class="n7__index-name">{proposal.name}</span>
+              <span class="n7__index-line">{proposal.line}</span>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="#rangfolge">
+            <span class="t-mono n7__id">danach</span>
+            <span class="n7__index-name">Rangfolge und Fragen</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+
+    <section class="n7__section" id="diagnose" aria-labelledby="diagnose-name">
+      <h2 class="n7__h2" id="diagnose-name">
+        Was heute nur verkleinert ist
+      </h2>
+      <p class="n7__lead">
+        Ich habe die echte Seite bei 390, 360 und 430 px Seite für Seite benutzt, als stünde die
+        Schüssel daneben. Das ist aufgefallen. <span class="draft-tag">entwurf</span>
+      </p>
+      <ol class="n7__shrunk">
+        {SHRUNK.map((entry) => (
+          <li>
+            <strong>{entry.head}.</strong> {entry.text}
+          </li>
+        ))}
+      </ol>
+      <p class="n7__keep">
+        Schon heute ein eigenes Handy-Bild, das bleibt: die Stückliste als schwarze Leiste mit
+        Blatt, der Zeitplan hochkant, die Rezeptliste mit dem Foto unter dem Namen.
+      </p>
+    </section>
+
+    <Stage id="N7-01" name="Backmodus">
+      <Fragment slot="frames">
+        <PhoneFrame
+          kind="heute"
+          label="390 px, arbeitsplan"
+          src={RECIPE}
+          step="030"
+          title="Weizenbrot heute, Arbeitsplan"
+        />
+        <PhoneFrame kind="entwurf" label="backmodus, über nacht">
+          <BakeMode code="BR-01" planId="nacht" startAt="030" />
+        </PhoneFrame>
+      </Fragment>
+      <dl>
+        <dt>was</dt>
+        <dd>
+          Ein Schritt füllt den Bildschirm. Der Text steht in 24 px statt 16. Wischen oder der
+          schwarze Knopf am Daumen geht weiter. Oben zeigen zehn Felder, wo du bist. Wo etwas in die
+          Schüssel kommt, stehen die Gramm gleich dabei. Der Schalter oben rechts hält den
+          Bildschirm an.
+        </dd>
+        <dt>warum</dt>
+        <dd>
+          Beim Backen braucht man genau einen Schritt, und den aus einem halben Meter. Dein Text,
+          deine Notizen und die Zeichnungen sind dieselben, nichts ist gekürzt. Die Seite zum Lesen
+          bleibt, wie sie ist. Der Backmodus ist ein zweiter Blick auf dasselbe Rezept.
+        </dd>
+        <dt>einbau</dt>
+        <dd>
+          Groß. Ein neues Bauteil (etwa 400 Zeilen), ein Knopf „backen“ auf der Rezeptseite, Tests,
+          alle sieben Rezepte prüfen. Wachbleiben geht in Safari ab iOS 16.4 und in Chrome. Die
+          leichte Fassung ohne neuen Modus ist das Lesezeichen aus N5-03c.
+        </dd>
+      </dl>
+      <p class="t-mono n7__hint">
+        probier: wischen, „weiter“, schritt 060 und 070 (mit zeichnung), „ab jetzt“.
+      </p>
+    </Stage>
+
+    <Stage id="N7-02" name="Die Uhr im Schritt">
+      <Fragment slot="frames">
+        <PhoneFrame
+          kind="heute"
+          label="390 px, schritt 060"
+          src={RECIPE}
+          step="060"
+          title="Weizenbrot heute, Arbeitsplan mit Dauer"
+        />
+        <PhoneFrame kind="entwurf" label="uhr, schritt 060">
+          <BakeMode code="BR-01" planId="nacht" startAt="060" clock="times" pictures={false} />
+        </PhoneFrame>
+      </Fragment>
+      <dl>
+        <dt>was</dt>
+        <dd>
+          Jeder Schritt mit einer Dauer hat den Knopf „ab jetzt“. Danach steht dort eine Uhrzeit.
+          Steht im Rezept eine Spanne (4–5 h), wird daraus ein Fenster: frühestens, spätestens. Beim
+          Dehnen und Falten bekommt jede Runde ihre Zeit zum Abhaken. Die vierte Runde ist
+          gestrichelt, weil im Rezept „3–4“ steht.
+        </dd>
+        <dt>warum</dt>
+        <dd>
+          „30 min“ heißt am Handy: Wann genau? Die Seite hat die Zahl, also kann sie rechnen. Ein
+          Fenster statt eines Weckers passt zu deinem Satz: Die Uhr sagt, ab wann du schauen sollst,
+          nicht, wann der Teig fertig ist. Es klingelt nichts. Eine Webseite kann bei gesperrtem
+          Handy nicht zuverlässig klingeln, und ich will nichts versprechen, was dann ausbleibt.
+        </dd>
+        <dt>fassungen</dt>
+        <dd>
+          a zeigt nur die Uhrzeiten, es bewegt sich nichts. b legt einen Balken darunter, der sich
+          mit der Zeit füllt. Die blaue Klammer ist das Fenster.
+        </dd>
+        <dt>einbau</dt>
+        <dd>
+          Mittel, auf N7-01. Alle Dauern der acht Rezepte lassen sich so lesen, bis auf „über
+          nacht“. Eine Dauer, die die Seite nicht lesen kann, bekommt einfach keine Uhr.
+        </dd>
+      </dl>
+      <div class="stage__controls" slot="controls">
+        <fieldset class="n7__choice">
+          <legend class="t-mono">fassung</legend>
+          <label>
+            <input
+              type="radio"
+              name="n7-clock-kind"
+              value="times"
+              data-n7-sets="[data-n7-bake]@data-clock"
+              checked
+            />
+            <span class="t-mono">a: uhrzeiten</span>
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="n7-clock-kind"
+              value="bar"
+              data-n7-sets="[data-n7-bake]@data-clock"
+            />
+            <span class="t-mono">b: mit balken</span>
+          </label>
+        </fieldset>
+        <div class="n7__wind">
+          <p class="t-mono">zum ausprobieren: erst „ab jetzt“, dann zeit vorspulen</p>
+          <p class="n7__wind-buttons">
+            <button type="button" class="t-mono focus-outline" data-n7-wind="30">
+              + 30 min
+            </button>
+            <button type="button" class="t-mono focus-outline" data-n7-wind="120">
+              + 2 h
+            </button>
+            <button type="button" class="t-mono focus-outline" data-n7-wind="0">
+              echte zeit
+            </button>
+          </p>
+          <p class="t-mono n7__wind-now" data-n7-clock-now aria-live="polite"></p>
+        </div>
+      </div>
+    </Stage>
+
+    <Stage id="N7-03" name="Leiste am Daumen">
+      <Fragment slot="frames">
+        <PhoneFrame
+          kind="heute"
+          label="390 px, menü oben"
+          src={RECIPE}
+          title="Weizenbrot heute, Menü oben"
+        />
+        <PhoneFrame
+          kind="entwurf"
+          label="die echte seite, umgestellt"
+          src={RECIPE}
+          title="Weizenbrot mit dem Menü unten"
+          thumbBar
+        />
+      </Fragment>
+      <dl>
+        <dt>was</dt>
+        <dd>
+          a: Das Menü sitzt unten links, in einer Leiste mit der Stückliste. Es geht nach oben auf,
+          über die ganze Breite, und versteckt sich nicht mehr beim Scrollen. b: Es gibt kein
+          mitlaufendes Menü. Es steht am Seitenanfang und scrollt weg, unten ist nur die Stückliste.
+        </dd>
+        <dt>warum</dt>
+        <dd>
+          Oben in der Mitte ist am Handy die teuerste Stelle: weit weg vom Daumen und mitten im
+          Bild. Unten liegt schon die Stückliste. Eine Leiste für beides ist ein Gegenstand statt
+          zwei. b ist die strenge Fassung: Wer backt, wechselt die Seite nicht.
+        </dd>
+        <dt>einbau</dt>
+        <dd>
+          a klein bis mittel: etwa 40 Zeilen in MorphNav.css und in der Stückliste, das Verstecken
+          beim Scrollen fällt am Handy weg, die Tests zum Menü anpassen. b klein: zwei Zeilen. Der
+          Rahmen rechts ist die echte Seite mit genau diesen Zeilen.
+        </dd>
+      </dl>
+      <div class="stage__controls" slot="controls">
+        <fieldset class="n7__choice">
+          <legend class="t-mono">fassung</legend>
+          {Object.entries(THUMB_BAR_VARIANTS).map(([key, variant]) => (
+            <label>
+              <input type="radio" name="n7-thumb-bar" value={key} checked={key === 'a'} />
+              <span class="t-mono">{variant.label}</span>
+            </label>
+          ))}
+        </fieldset>
+        <p class="t-mono n7__hint">probier: „rezepte +“ antippen, scrollen, stückliste öffnen.</p>
+      </div>
+    </Stage>
+
+    <Stage id="N7-04" name="Starter-Uhr">
+      <Fragment slot="frames">
+        <PhoneFrame
+          kind="heute"
+          label="390 px, starter"
+          src={STARTER}
+          title="Starter-Seite heute"
+        />
+        <PhoneFrame kind="entwurf" label="starter-uhr">
+          <StarterClock />
+        </PhoneFrame>
+      </Fragment>
+      <dl>
+        <dt>was</dt>
+        <dd>
+          Der Kopf der Starter-Seite fragt am Handy: Wann backst du? Die drei Zeilen sind deine
+          Merkhilfe (1:1:1, 1:3:3, 1:5:5). Ein Tipp auf „jetzt gefüttert“ schreibt die Uhrzeit auf.
+          Danach steht dort, ab wann er bereit ist und bis wann, und wann das Glas im Kühlschrank
+          wieder Futter will. Beim nächsten Besuch steht es noch da.
+        </dd>
+        <dt>warum</dt>
+        <dd>
+          Das ist die Frage, die man wirklich ans Handy stellt: Habe ich gestern gefüttert oder
+          vorgestern? Die Seite hat alle Zahlen dafür. Kein Pegel, der so tut, als sähe er ins Glas:
+          nur Zeiten und die drei Stufen, die du schon beschreibst.
+        </dd>
+        <dt>einbau</dt>
+        <dd>
+          Mittel. Eine Insel, etwa 200 Zeilen. Die Zeit liegt nur auf dem Handy (localStorage), es
+          gibt kein Konto und keinen Server. Die Datenschutz-Seite braucht dafür einen Satz. Am
+          Laptop bleibt der Kopf, wie er ist; das Werkzeug steht dort darunter oder gar nicht.
+        </dd>
+      </dl>
+      <div class="stage__controls" slot="controls">
+        <div class="n7__wind">
+          <p class="t-mono">zum ausprobieren: erst „jetzt gefüttert“, dann zeit vorspulen</p>
+          <p class="n7__wind-buttons">
+            <button type="button" class="t-mono focus-outline" data-n7-wind="30">
+              + 30 min
+            </button>
+            <button type="button" class="t-mono focus-outline" data-n7-wind="120">
+              + 2 h
+            </button>
+            <button type="button" class="t-mono focus-outline" data-n7-wind="0">
+              echte zeit
+            </button>
+          </p>
+          <p class="t-mono n7__wind-now" data-n7-clock-now aria-live="polite"></p>
+        </div>
+      </div>
+    </Stage>
+
+    <Stage id="N7-05" name="Quer auf der Arbeitsplatte" orientation="landscape">
+      <Fragment slot="frames">
+        <PhoneFrame
+          kind="heute"
+          label="844 × 390 px, ein bild der seite von heute"
+          orientation="landscape"
+          image={{
+            src: landscapeToday.src,
+            width: landscapeToday.width,
+            height: landscapeToday.height,
+            alt: 'Das Weizenbrot heute im Querformat: Schritt 060 in kleiner Schrift, die Zeichnung ist unten abgeschnitten, die Leiste der Stückliste nimmt den unteren Rand.',
+          }}
+        />
+        <PhoneFrame kind="entwurf" label="backmodus quer, an einem tag" orientation="landscape">
+          <BakeMode code="BR-01" planId="tag" layout="landscape" startAt="050" />
+        </PhoneFrame>
+      </Fragment>
+      <dl>
+        <dt>was</dt>
+        <dd>
+          Dreht man das Handy im Backmodus, liegt der Schritt quer: links die Nummer so groß wie ein
+          Seitentitel, daneben der Text in 21 bis 27 px, rechts die Zeichnung in voller Größe. Unten
+          eine Leiste mit „weiter“ über die halbe Breite.
+        </dd>
+        <dt>warum</dt>
+        <dd>
+          Quer lehnt das Handy an der Mehltüte und steht von allein. Die Nummer liest man vom
+          anderen Ende der Arbeitsplatte, den Knopf trifft man mit dem Knöchel.
+        </dd>
+        <dt>einbau</dt>
+        <dd>
+          Klein, wenn N7-01 steht: eine Medienabfrage, etwa 60 Zeilen CSS, kein neues Skript. Halte
+          dein Handy quer, dann siehst du den Entwurf in echter Größe.
+        </dd>
+      </dl>
+    </Stage>
+
+    <Stage id="N7-06" name="Wann anfangen?">
+      <Fragment slot="frames">
+        <PhoneFrame
+          kind="heute"
+          label="390 px, beispiel-zeitplan"
+          src={`${RECIPE}#zeitplan`}
+          title="Weizenbrot heute, Beispiel-Zeitplan"
+        />
+        <PhoneFrame kind="entwurf" label="zeitplan mit deiner uhrzeit">
+          <BakePlanner code="BR-01" />
+        </PhoneFrame>
+      </Fragment>
+      <dl>
+        <dt>was</dt>
+        <dd>
+          Du stellst eine Uhrzeit ein: wann du anfängst, oder wann das Brot fertig sein soll. Die
+          Handgriffe aus deinem Zeitplan bekommen ihre Uhrzeit. Minus und Plus sitzen an den
+          Rändern, bei den Daumen. Ein Handgriff zwischen 23 und 6 Uhr wird schwarz, so wie die
+          Nacht im Kühlschrank auf der Seite schwarz ist.
+        </dd>
+        <dt>warum</dt>
+        <dd>
+          Das Beispiel ab 21:00 ist gut zum Verstehen. Zum Planen rechnet man es um, und genau das
+          kann die Seite. Am Anfang steht dein Beispiel, unverändert. Erst wenn man dreht, wird es
+          der eigene Plan.
+        </dd>
+        <dt>einbau</dt>
+        <dd>
+          Mittel. Etwa 150 Zeilen, die Abstände stehen schon im Rezept. Die Liste kann über dem
+          gezeichneten Zeitplan stehen oder ihn am Handy ersetzen. Die Wörter der Handgriffe sind
+          die Notizen aus deinem Zeitplan.
+        </dd>
+      </dl>
+      <p class="t-mono n7__hint">probier: plus und minus, „genießen um“, den anderen plan.</p>
+    </Stage>
+
+    <Stage id="N7-07" name="Griffgrößen" compare={false}>
+      <Fragment slot="frames">
+        <table class="n7__targets">
+          <caption class="t-mono">gemessen bei 390 px, alles unter 44 px</caption>
+          <thead>
+            <tr>
+              <th scope="col">wo</th>
+              <th scope="col">was</th>
+              <th scope="col">heute</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>alle seiten</td>
+              <td>Menü: „pH4“ und „rezepte +“</td>
+              <td>36 px hoch</td>
+            </tr>
+            <tr>
+              <td>start</td>
+              <td>Links unter den Antworten („ST-00 Starter →“), 8 Stück</td>
+              <td>20 px hoch</td>
+            </tr>
+            <tr>
+              <td>mehl</td>
+              <td>Brotnamen in der Übersicht, 12 Stück</td>
+              <td>21 px hoch</td>
+            </tr>
+            <tr>
+              <td>mehl</td>
+              <td>Auge „Krume ansehen“, 12 Stück</td>
+              <td>40 × 40 px</td>
+            </tr>
+            <tr>
+              <td>mehl</td>
+              <td>Rezeptnamen über den Gruppen, 4 Stück</td>
+              <td>14 px hoch</td>
+            </tr>
+            <tr>
+              <td>mehl</td>
+              <td>Rezeptnamen in „Welches Brot“, 7 Stück</td>
+              <td>42 px hoch</td>
+            </tr>
+            <tr>
+              <td>rezept</td>
+              <td>„welches mehl für welches brot“</td>
+              <td>41 px hoch</td>
+            </tr>
+          </tbody>
+        </table>
+      </Fragment>
+      <dl>
+        <dt>was</dt>
+        <dd>
+          Jedes Ziel bekommt 44 px Höhe. Das Bild ändert sich fast nicht: Die Schrift bleibt, die
+          Fläche zum Tippen wächst unsichtbar.
+        </dd>
+        <dt>warum</dt>
+        <dd>
+          Mit nassen oder bemehlten Fingern trifft man schlechter. Die Regel steht schon im
+          Pflichtenheft, an diesen Stellen ist sie durchgerutscht.
+        </dd>
+        <dt>einbau</dt>
+        <dd>Klein. Je Stelle zwei bis vier Zeilen CSS und ein Test, der alle Ziele misst.</dd>
+      </dl>
+    </Stage>
+
+    <section class="n7__section" id="rangfolge" aria-labelledby="rangfolge-name">
+      <h2 class="n7__h2" id="rangfolge-name">
+        Rangfolge
+      </h2>
+      <ol class="n7__picks">
+        {TOP_PICKS.map((pick, index) => (
+          <li>
+            <p class="t-mono n7__id">
+              platz {index + 1}, {pick.id}, aufwand {pick.cost}
+            </p>
+            <h3 class="n7__pick-name">{pick.name}</h3>
+            <p>{pick.reason}</p>
+            <p class="n7__pick-cost">{pick.detail}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="n7__keep">
+        Danach: N7-07 Griffgrößen (klein, gehört einfach gemacht), N7-03a Leiste am Daumen, N7-02
+        die Uhr im Schritt. <span class="draft-tag">entwurf</span>
+      </p>
+    </section>
+
+    <section class="n7__section" aria-labelledby="fragen-name">
+      <h2 class="n7__h2" id="fragen-name">
+        Fragen an Valentin
+      </h2>
+      <ol class="n7__questions">
+        {QUESTIONS.map((question) => (
+          <li>{question}</li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .n7 {
+    padding-block: var(--space-m) var(--page-end-gap);
+  }
+
+  .n7 a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .n7__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--hero-title-size);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .n7__lead {
+    max-width: 62ch;
+    margin-top: var(--space-s);
+  }
+
+  .n7__h2 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-xl);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .n7__id {
+    text-transform: none;
+  }
+
+  .n7__index {
+    margin-top: var(--space-l);
+  }
+
+  .n7__index ol {
+    border-bottom: var(--rule) solid var(--ink);
+    list-style: none;
+  }
+
+  .n7__index a {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 0 var(--space-xs);
+    align-items: baseline;
+    min-height: 44px;
+    padding: var(--space-2xs) 0;
+    border-top: var(--rule) solid var(--ink);
+    text-decoration: none;
+  }
+
+  .n7__index a:hover .n7__index-name {
+    color: var(--accent);
+  }
+
+  .n7__index-name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-l);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .n7__index-line {
+    grid-column: 2;
+  }
+
+  .n7__section {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-m);
+    border-top: var(--rule) solid var(--ink);
+    scroll-margin-top: var(--space-l);
+  }
+
+  .n7__shrunk {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: var(--space-xs) var(--space-l);
+    max-width: 1100px;
+    margin-top: var(--space-m);
+    padding-left: 1.6em;
+  }
+
+  .n7__shrunk li::marker {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+  }
+
+  .n7__keep {
+    max-width: 62ch;
+    margin-top: var(--space-m);
+  }
+
+  .n7__hint {
+    margin-top: var(--space-s);
+  }
+
+  /* ---------- Switches and the clock buttons next to a draft ---------- */
+  .n7__choice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .n7__choice legend {
+    padding-bottom: var(--space-2xs);
+  }
+
+  .n7__choice label {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-right: -2px;
+    padding: 0 var(--space-xs);
+    border: var(--rule) solid var(--ink);
+    cursor: pointer;
+  }
+
+  .n7__choice input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .n7__choice label:has(input:checked) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .n7__choice label:has(input:focus-visible) {
+    outline: var(--rule) solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .n7__wind {
+    margin-top: var(--space-s);
+  }
+
+  .n7__wind-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: var(--space-2xs);
+  }
+
+  .n7__wind-buttons button {
+    min-height: 44px;
+    margin-right: -2px;
+    padding: 0 var(--space-xs);
+    border: var(--rule) solid var(--ink);
+    cursor: pointer;
+  }
+
+  .n7__wind-now {
+    margin-top: var(--space-2xs);
+  }
+
+  /* ---------- N7-07: the list of small targets ---------- */
+  .n7__targets {
+    width: min(100%, 808px);
+    border-collapse: collapse;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .n7__targets caption {
+    padding: 6px 12px;
+    background: var(--ink);
+    color: var(--paper);
+    text-align: left;
+  }
+
+  .n7__targets th,
+  .n7__targets td {
+    padding: 9px 12px;
+    border-top: var(--rule-thin) solid var(--rule-soft-sheet);
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+    text-align: left;
+    vertical-align: baseline;
+  }
+
+  .n7__targets th,
+  .n7__targets td:first-child,
+  .n7__targets td:last-child {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  /* ---------- Ranking and questions ---------- */
+  .n7__picks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--space-m) var(--space-l);
+    margin-top: var(--space-m);
+    list-style: none;
+  }
+
+  .n7__picks li {
+    padding-top: var(--space-xs);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .n7__pick-name {
+    margin-block: var(--space-2xs) var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-l);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .n7__pick-cost {
+    margin-top: var(--space-xs);
+    font-size: var(--fs-small);
+  }
+
+  .n7__questions {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 76ch;
+    margin-top: var(--space-m);
+    padding-left: 1.6em;
+  }
+
+  .n7__questions li::marker {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+  }
+
+  @media (max-width: 859px) {
+    .n7__targets td:first-child,
+    .n7__targets th:first-child {
+      display: none;
+    }
+
+    .n7__targets {
+      margin-inline: var(--page-margin);
+      width: calc(100% - 2 * var(--page-margin));
+    }
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../../../lib/pageInit';
+  import { initPhonePage } from './phoneFrames';
+
+  onEachPageLoad('[data-n7-page]', initPhonePage);
+</script>

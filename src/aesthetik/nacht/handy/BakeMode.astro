@@ -1,0 +1,760 @@
+---
+/**
+ * Draft "Backmodus" (night round N7-01, N7-02, N7-05): the work plan of a
+ * recipe as one step per screen, for the phone next to the bowl. Not on the
+ * site; texts, amounts, times and pencil notes are the recipe's own.
+ *
+ * - The steps lie side by side in a track with scroll snap: a swipe follows
+ *   the finger (the browser does it), the two buttons at the thumb do the
+ *   same. No library, no gesture code.
+ * - A step that adds ingredients shows their amounts (src/lib/stepUses.ts).
+ * - A step with drawings shows the real carousel of the site, unchanged.
+ * - A step with a duration has a clock: "ab jetzt" writes down the time and
+ *   shows when it is over, as a window when the recipe gives a range
+ *   (durations.ts). Fold rounds get their own times.
+ * - "bildschirm an lassen" asks for a screen wake lock (bakeMode.ts).
+ *
+ * `layout="landscape"`: the same steps lying down (N7-05), for the phone
+ * leaning on the counter; on the site this would be a media query.
+ */
+import StepCarousel from '../../../components/StepCarousel.astro';
+import { SITE_NOTES } from '../../../content/site';
+import { getDefaultVariant, getVisibleRecipes } from '../../../lib/recipes';
+import { formatAmount } from '../../../lib/scaling';
+import { stepPicturesOf } from '../../../lib/stepDrawings';
+import { resolveStepUses } from '../../../lib/stepUses';
+import { parseDuration, parseFoldRounds } from './durations';
+
+interface Props {
+  /** Recipe code, e.g. "BR-01". */
+  code: string;
+  /** Plan id of the recipe, e.g. "nacht". */
+  planId: string;
+  layout?: 'portrait' | 'landscape';
+  /** How a started clock shows: times only, or times and a bar that fills. */
+  clock?: 'times' | 'bar';
+  /** AG number of the step that is open at the start ("060"). */
+  startAt?: string;
+  /** Show the drawings of the steps (the real carousel). Off where a second copy would repeat ids. */
+  pictures?: boolean;
+}
+
+const {
+  code,
+  planId,
+  layout = 'portrait',
+  clock = 'times',
+  startAt,
+  pictures = true,
+} = Astro.props;
+
+const entry = (await getVisibleRecipes()).find(({ data }) => data.code === code);
+if (!entry) throw new Error(`BakeMode: no recipe ${code}`);
+const recipe = entry.data;
+const plan = recipe.plans.find((candidate) => candidate.id === planId);
+if (!plan) throw new Error(`BakeMode: ${code} has no plan "${planId}"`);
+const variant = getDefaultVariant(recipe);
+const uses = resolveStepUses(recipe)?.steps[plan.id] ?? {};
+const stepPictures = pictures ? stepPicturesOf(recipe.code, plan) : {};
+
+const steps = plan.steps.map((step, index) => {
+  const number = String((index + 1) * 10).padStart(3, '0');
+  return {
+    step,
+    number,
+    ingredients: (uses[number]?.[variant.id] ?? []).map((row) => variant.ingredients[row]),
+    hasPictures: (stepPictures[number] ?? []).length > 0,
+    duration: parseDuration(step.duration),
+    rounds: parseFoldRounds(step.text),
+  };
+});
+const startIndex = Math.max(
+  0,
+  steps.findIndex(({ number }) => number === startAt),
+);
+---
+
+<div class="bake" data-n7-bake data-layout={layout} data-clock={clock} data-start={startIndex}>
+  <header class="bake__top">
+    <p class="t-mono bake__where">
+      <span class="t-stencil bake__code">{recipe.code}</span>
+      {recipe.title}, {plan.label}
+    </p>
+    <button
+      type="button"
+      class="t-mono bake__awake focus-outline"
+      aria-pressed="false"
+      data-n7-awake
+    >
+      <span class="bake__awake-mark" aria-hidden="true"></span>
+      <span data-n7-awake-label>bildschirm an lassen</span>
+    </button>
+  </header>
+
+  <ol class="bake__progress" aria-hidden="true">
+    {steps.map(() => (
+      <li data-n7-progress />
+    ))}
+  </ol>
+
+  <div class="bake__track" data-n7-track tabindex="0" aria-label="Arbeitsschritte, einer je Bild">
+    {steps.map(({ step, number, ingredients, hasPictures, duration, rounds }, index) => (
+      <article
+        class:list={['bake__slide', hasPictures && 'bake__slide--pictures']}
+        data-n7-slide
+        aria-label={`Schritt ${index + 1} von ${steps.length}, ${step.phase}`}
+      >
+        <p class="bake__phase">
+          <span class="t-display">{step.phase}</span>
+          <span class="t-mono">
+            {number} <span class="bake__of">/ {String(steps.length * 10).padStart(3, '0')}</span>
+          </span>
+        </p>
+        <div class="bake__body">
+          <div class="bake__main">
+            <p class="bake__text">{step.text}</p>
+            {ingredients.length > 0 && (
+              <table class="bake__uses">
+                <caption class="t-mono">kommt jetzt rein</caption>
+                <tbody>
+                  {ingredients.map((ingredient) => (
+                    <tr>
+                      <td class="bake__amount">
+                        {formatAmount(ingredient.amount, ingredient.unit)}
+                      </td>
+                      <th scope="row">{ingredient.name}</th>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            {step.note && <p class="bake__note">{step.note}</p>}
+            {duration && (
+              <div
+                class="bake__clock"
+                data-n7-clock
+                data-min={duration.min}
+                data-max={duration.max}
+                data-rounds={rounds?.atMost}
+                data-rounds-sure={rounds?.atLeast}
+                data-rounds-every={rounds?.everyMinutes}
+              >
+                <p class="t-mono bake__duration">
+                  dauer <strong>{step.duration}</strong>
+                </p>
+                <button
+                  type="button"
+                  class="t-display bake__start focus-outline"
+                  data-n7-clock-start
+                >
+                  ab jetzt
+                </button>
+                <div class="bake__times" data-n7-clock-out hidden>
+                  <dl class="bake__window" data-n7-clock-window />
+                  <div class="bake__bar" data-n7-clock-bar aria-hidden="true">
+                    <span class="bake__bar-fill" data-n7-clock-fill />
+                    <span class="bake__bar-early" data-n7-clock-early />
+                  </div>
+                  <p class="t-mono bake__state" data-n7-clock-state aria-live="polite" />
+                  {rounds && (
+                    <ol class="bake__rounds" aria-label="Runden Dehnen und Falten">
+                      {Array.from({ length: rounds.atMost }, (_, round) => (
+                        <li>
+                          <label
+                            class:list={[
+                              'bake__round',
+                              round >= rounds.atLeast && 'bake__round--maybe',
+                            ]}
+                          >
+                            <input type="checkbox" class="focus-outline" data-n7-round={round} />
+                            <span class="t-mono">runde {round + 1}</span>
+                            <span class="bake__round-time" data-n7-round-time />
+                          </label>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                  {duration.min !== duration.max && (
+                    <p class="bake__note bake__note--closing">{SITE_NOTES.closing}</p>
+                  )}
+                  <button
+                    type="button"
+                    class="t-mono bake__reset focus-outline"
+                    data-n7-clock-reset
+                  >
+                    uhr löschen
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+          {hasPictures && (
+            <div class="bake__pictures">
+              <StepCarousel recipeCode={recipe.code} plan={plan} number={number} />
+            </div>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <nav class="bake__nav" aria-label="Schritt wechseln">
+    <button type="button" class="t-display bake__back focus-outline" data-n7-prev>
+      <span aria-hidden="true">←</span>
+      <span class="visually-hidden">Schritt zurück</span>
+    </button>
+    <p class="t-mono bake__pos" data-n7-pos aria-live="polite"></p>
+    <button type="button" class="t-display bake__next focus-outline" data-n7-next>
+      weiter <span aria-hidden="true">→</span>
+    </button>
+  </nav>
+</div>
+
+<style>
+  .bake {
+    --bake-margin: 18px;
+    --bake-nav: 72px;
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) var(--bake-nav);
+    height: 100%;
+    color: var(--ink);
+  }
+
+  /* ---------- Top: where am I, and the wake switch ---------- */
+  .bake__top {
+    display: flex;
+    gap: var(--space-xs);
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px var(--bake-margin) 0;
+  }
+
+  .bake__where {
+    min-width: 0;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bake__code {
+    margin-right: 0.5em;
+    font-size: 16px;
+    vertical-align: -1px;
+  }
+
+  .bake__awake {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    font-size: 10px;
+    cursor: pointer;
+  }
+
+  .bake__awake:disabled {
+    cursor: default;
+  }
+
+  .bake__awake-mark {
+    width: 12px;
+    height: 12px;
+    border: var(--rule) solid var(--ink);
+  }
+
+  .bake__awake[aria-pressed='true'] .bake__awake-mark {
+    background: var(--ink);
+  }
+
+  /* ---------- Progress: one cell per step ---------- */
+  .bake__progress {
+    display: flex;
+    gap: 3px;
+    margin: 0;
+    padding: 0 var(--bake-margin);
+    list-style: none;
+  }
+
+  .bake__progress li {
+    flex: 1;
+    height: 10px;
+    border: var(--rule) solid var(--ink);
+  }
+
+  .bake__progress li[data-state='done'] {
+    background: var(--ink);
+  }
+
+  /* Blue marks the one selected thing: the step you are at. */
+  .bake__progress li[data-state='now'] {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  /* ---------- The steps, side by side ---------- */
+  .bake__track {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .bake__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bake__track:focus-visible {
+    outline: var(--rule) solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .bake__slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    padding: 14px var(--bake-margin) 22px;
+    overflow-y: auto;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scrollbar-width: none;
+  }
+
+  .bake__phase {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 8px;
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .bake__phase .t-display {
+    font-size: 40px;
+  }
+
+  .bake__phase .t-mono {
+    font-size: 13px;
+  }
+
+  .bake__of {
+    color: var(--muted);
+  }
+
+  /* Read from an arm's length away: 24 px instead of 16. */
+  .bake__text {
+    margin-top: 16px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.24;
+    text-wrap: pretty;
+  }
+
+  .bake__uses {
+    width: 100%;
+    margin-top: 18px;
+    border-collapse: collapse;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .bake__uses caption {
+    padding: 4px 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 10px;
+    text-align: left;
+  }
+
+  .bake__uses tr + tr {
+    border-top: var(--rule-thin) solid var(--rule-soft-sheet);
+  }
+
+  .bake__uses th,
+  .bake__uses td {
+    padding: 9px 10px;
+    font-size: 18px;
+    line-height: 1.2;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .bake__uses .bake__amount {
+    width: 5.2em;
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .bake__note {
+    max-width: 30ch;
+    margin: 18px 0 0 auto;
+    color: var(--pencil);
+    font-family: var(--font-hand);
+    font-size: var(--fs-hand);
+    line-height: var(--lh-hand);
+    transform: rotate(-1.6deg);
+  }
+
+  .bake__note--closing {
+    margin: 14px auto 0 0;
+  }
+
+  .bake__pictures {
+    margin-top: 20px;
+  }
+
+  /* ---------- The clock of a step ---------- */
+  .bake__clock {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 var(--space-xs);
+    align-items: center;
+    margin-top: 22px;
+    padding-top: 10px;
+    border-top: var(--rule-thin) solid var(--rule-soft);
+  }
+
+  .bake__duration {
+    font-size: 11px;
+  }
+
+  .bake__duration strong {
+    margin-left: 0.6em;
+    font-size: 15px;
+    font-weight: 400;
+    text-transform: none;
+  }
+
+  .bake__start {
+    min-height: 48px;
+    padding: 0 18px;
+    border: var(--rule) solid var(--ink);
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .bake__clock[data-started] .bake__start {
+    display: none;
+  }
+
+  .bake__times {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+  }
+
+  .bake__window {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 10px;
+  }
+
+  .bake__window :global(div) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bake__window :global(dt) {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .bake__window :global(dd) {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 34px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .bake__window :global(dd small) {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* The window is what is measured: blue, like a dimension. */
+  .bake__window :global(.is-window dd) {
+    color: var(--accent);
+  }
+
+  .bake__bar {
+    display: none;
+    position: relative;
+    height: 26px;
+    margin-top: 12px;
+    border: var(--rule) solid var(--ink);
+  }
+
+  .bake[data-clock='bar'] .bake__bar {
+    display: block;
+  }
+
+  .bake__bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--n7-passed, 0%);
+    background: var(--ink);
+  }
+
+  /* From "frühestens" to the end: the window, as a blue bracket under the bar. */
+  .bake__bar-early {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: -2px;
+    left: var(--n7-early, 100%);
+    height: 7px;
+    border: var(--rule) solid var(--accent);
+    border-top: 0;
+  }
+
+  .bake__state {
+    margin-top: 10px;
+    font-size: 11px;
+  }
+
+  .bake[data-clock='bar'] .bake__state {
+    margin-top: 18px;
+  }
+
+  .bake__rounds {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bake__round {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 76px;
+    padding: 6px 8px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    cursor: pointer;
+  }
+
+  /* The fourth round is "3–4": maybe, so dashed. */
+  .bake__round--maybe {
+    border-style: dashed;
+  }
+
+  .bake__round input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: var(--rule) solid var(--ink);
+    border-radius: 0;
+    appearance: none;
+    background: none;
+  }
+
+  .bake__round input:checked {
+    background: var(--ink);
+  }
+
+  .bake__round:has(input:checked) {
+    background: none;
+  }
+
+  .bake__round .t-mono {
+    font-size: 10px;
+  }
+
+  .bake__round-time {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 22px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .bake__reset {
+    min-height: 44px;
+    margin-top: 6px;
+    font-size: 10px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  /* ---------- Bottom: the two buttons at the thumb ---------- */
+  .bake__nav {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    position: relative;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .bake__back,
+  .bake__next {
+    font-size: 30px;
+    cursor: pointer;
+  }
+
+  .bake__back {
+    background: var(--paper);
+  }
+
+  .bake__next {
+    display: flex;
+    gap: 0.4em;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 var(--bake-margin);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .bake__next:focus-visible {
+    outline-color: var(--focus-on-ink);
+    outline-offset: -6px;
+  }
+
+  .bake__back:disabled,
+  .bake__next:disabled {
+    cursor: default;
+  }
+
+  .bake__back:disabled {
+    color: var(--rule-soft);
+  }
+
+  .bake__next:disabled {
+    background: none;
+    color: var(--ink);
+  }
+
+  .bake__pos {
+    position: absolute;
+    bottom: 100%;
+    right: var(--bake-margin);
+    display: none;
+  }
+
+  /* ---------- Lying down (N7-05): picture left, words right ---------- */
+  .bake[data-layout='landscape'] {
+    --bake-margin: 22px;
+    --bake-nav: 60px;
+    grid-template-rows: minmax(0, 1fr) var(--bake-nav);
+  }
+
+  .bake[data-layout='landscape'] .bake__top {
+    display: none;
+  }
+
+  .bake[data-layout='landscape'] .bake__progress {
+    position: absolute;
+    right: 0;
+    bottom: var(--bake-nav);
+    left: 0;
+    z-index: 1;
+    gap: 0;
+    padding: 0;
+  }
+
+  .bake[data-layout='landscape'] .bake__progress li {
+    height: 6px;
+    border-width: 0 var(--rule-thin) 0 0;
+    border-color: var(--concrete);
+    background: var(--rule-soft);
+  }
+
+  .bake[data-layout='landscape'] .bake__progress li[data-state='done'] {
+    background: var(--ink);
+  }
+
+  .bake[data-layout='landscape'] .bake__progress li[data-state='now'] {
+    background: var(--accent);
+  }
+
+  .bake[data-layout='landscape'] .bake__slide {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 0 28px;
+    padding: 16px var(--bake-margin) 22px;
+  }
+
+  .bake[data-layout='landscape'] .bake__phase {
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+  }
+
+  /* The number of the step, as large as the page titles: seen from across the kitchen. */
+  .bake[data-layout='landscape'] .bake__phase .t-mono {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 96px;
+    line-height: 0.8;
+    letter-spacing: var(--track-name);
+  }
+
+  .bake[data-layout='landscape'] .bake__of {
+    display: none;
+  }
+
+  .bake[data-layout='landscape'] .bake__phase .t-display {
+    font-size: 26px;
+  }
+
+  .bake[data-layout='landscape'] .bake__body {
+    min-width: 0;
+  }
+
+  .bake[data-layout='landscape'] .bake__slide--pictures .bake__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 24px;
+    align-items: start;
+  }
+
+  .bake[data-layout='landscape'] .bake__text {
+    margin-top: 0;
+    font-size: 27px;
+  }
+
+  .bake[data-layout='landscape'] .bake__slide--pictures .bake__text {
+    font-size: 21px;
+  }
+
+  .bake[data-layout='landscape'] .bake__pictures {
+    margin-top: 0;
+  }
+
+  .bake[data-layout='landscape'] .bake__nav {
+    grid-template-columns: 120px minmax(0, 1fr) 260px;
+  }
+
+  .bake[data-layout='landscape'] .bake__pos {
+    position: static;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--bake-margin);
+    font-size: 11px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bake__track {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../../../lib/pageInit';
+  import { initBakeMode } from './bakeMode';
+
+  onEachPageLoad('[data-n7-bake]', initBakeMode);
+</script>

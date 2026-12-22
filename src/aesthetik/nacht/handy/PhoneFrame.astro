@@ -1,0 +1,168 @@
+---
+/**
+ * One phone on the test page (night round N7): a frame of 390 px (or
+ * 844 × 390 px lying down) with a label above it. "heute" frames hold the real
+ * page in an iframe of the same origin, "entwurf" frames hold a draft built in
+ * this folder. A lying frame is laid out at 844 px and scaled down to the
+ * room it has (phoneFrames.ts), so a phone held upright still shows all of it.
+ */
+interface Props {
+  /** "heute" = the real page, "entwurf" = a draft. */
+  kind: 'heute' | 'entwurf';
+  /** Words after the kind, e.g. "390 px" or "a: uhrzeiten". */
+  label?: string;
+  orientation?: 'portrait' | 'landscape';
+  /** Site path of the real page (already with base) for a "heute" frame. */
+  src?: string;
+  /** Title of the iframe for screen readers. */
+  title?: string;
+  /** AG number of the work-plan step the framed page scrolls to ("060"). */
+  step?: string;
+  /** The framed page gets the style sheet of draft N7-03 (thumbBar.ts). */
+  thumbBar?: boolean;
+  /** A picture of the page instead of the page itself (where a frame cannot show it). */
+  image?: { src: string; width: number; height: number; alt: string };
+}
+
+const { kind, label, orientation = 'portrait', src, title, step, thumbBar, image } = Astro.props;
+---
+
+<figure
+  class="phone"
+  data-n7-phone={kind}
+  data-orientation={orientation}
+  data-n7-thumb-bar={thumbBar ? '' : undefined}
+>
+  <figcaption class="t-mono phone__label">
+    <span class:list={['phone__kind', kind === 'entwurf' && 'phone__kind--draft']}>{kind}</span>
+    {label && <span data-n7-phone-label>{label}</span>}
+  </figcaption>
+  <div class="phone__room">
+    <div class="phone__screen" data-n7-screen>
+      {image ? (
+        <img
+          src={image.src}
+          width={image.width}
+          height={image.height}
+          alt={image.alt}
+          loading="lazy"
+          decoding="async"
+        />
+      ) : src ? (
+        <iframe
+          src={src}
+          title={title ?? 'Die Seite, wie sie heute ist'}
+          loading="lazy"
+          data-n7-step={step}
+        />
+      ) : (
+        <slot />
+      )}
+    </div>
+  </div>
+</figure>
+
+<style>
+  .phone {
+    --phone-width: 390px;
+    --phone-height: 720px;
+    width: var(--phone-width);
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .phone[data-orientation='landscape'] {
+    --phone-width: 844px;
+    --phone-height: 390px;
+  }
+
+  .phone__label {
+    display: flex;
+    gap: 0.8em;
+    align-items: center;
+    min-height: 28px;
+    margin-bottom: var(--space-2xs);
+  }
+
+  .phone__kind {
+    padding: 2px 8px;
+    border: var(--rule-thin) solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Dashed means "not yet" on the site: a draft. */
+  .phone__kind--draft {
+    border-style: dashed;
+    background: none;
+    color: var(--ink);
+  }
+
+  .phone__room {
+    position: relative;
+    width: 100%;
+    /* The room keeps the proportion of the screen while the screen is scaled. */
+    aspect-ratio: auto;
+  }
+
+  .phone__screen {
+    position: relative;
+    width: 100%;
+    height: var(--phone-height);
+    border: var(--rule) solid var(--ink);
+    overflow: hidden;
+    /* Sizes inside a draft may follow the frame, not the window. */
+    container-type: size;
+  }
+
+  /* The room clips: before the script has set the scale, the 844 px must not widen the page. */
+  .phone[data-orientation='landscape'] .phone__room {
+    aspect-ratio: 844 / 390;
+    overflow: hidden;
+  }
+
+  .phone[data-orientation='landscape'] .phone__screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 844px;
+    height: 390px;
+    transform: scale(var(--n7-scale, 1));
+    transform-origin: 0 0;
+  }
+
+  .phone img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .phone iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: var(--concrete);
+  }
+
+  /* On a phone the frame is the phone: full width, no side borders. */
+  @media (max-width: 859px) {
+    .phone[data-orientation='portrait'] {
+      width: 100%;
+      --phone-height: min(78svh, 720px);
+    }
+
+    .phone[data-orientation='portrait'] .phone__label {
+      padding-inline: var(--page-margin);
+    }
+
+    .phone[data-orientation='portrait'] .phone__screen {
+      border-inline: 0;
+    }
+
+    .phone[data-orientation='landscape'] .phone__label {
+      padding-inline: var(--page-margin);
+    }
+  }
+</style>

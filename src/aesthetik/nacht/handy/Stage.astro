@@ -1,0 +1,194 @@
+---
+/**
+ * One proposal of the phone test page (night round N7): head with id and
+ * name, the reasons, and the frames (today next to the draft). On a narrow
+ * screen one frame shows at a time and two buttons switch between them.
+ */
+interface Props {
+  /** Proposal id, e.g. "N7-01"; lower-cased it is the anchor. */
+  id: string;
+  name: string;
+  /** Lying frames stand one under the other and both stay visible on a phone. */
+  orientation?: 'portrait' | 'landscape';
+  /** False when the proposal has no frame of today next to the draft. */
+  compare?: boolean;
+}
+
+const { id, name, orientation = 'portrait', compare = true } = Astro.props;
+const anchor = id.toLowerCase();
+---
+
+<section
+  class="stage"
+  id={anchor}
+  aria-labelledby={`${anchor}-name`}
+  data-n7-stage
+  data-orientation={orientation}
+  data-show="entwurf"
+>
+  <header class="stage__head">
+    <p class="t-mono stage__id">{id}</p>
+    <h2 class="stage__name" id={`${anchor}-name`}>
+      {name}
+    </h2>
+  </header>
+  <div class="stage__grid">
+    <div class="stage__frames">
+      {compare && orientation === 'portrait' && (
+        <p class="stage__show">
+          <button
+            type="button"
+            class="t-mono focus-outline"
+            data-n7-show="entwurf"
+            aria-pressed="true"
+          >
+            entwurf
+          </button>
+          <button
+            type="button"
+            class="t-mono focus-outline"
+            data-n7-show="heute"
+            aria-pressed="false"
+          >
+            heute
+          </button>
+        </p>
+      )}
+      <slot name="frames" />
+    </div>
+    <div class="stage__text">
+      <slot name="controls" />
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .stage {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-m);
+    border-top: var(--rule) solid var(--ink);
+    scroll-margin-top: var(--space-l);
+  }
+
+  .stage__id {
+    text-transform: none;
+  }
+
+  .stage__name {
+    margin-top: var(--space-2xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-xl);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .stage__grid {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-m) var(--space-l);
+    align-items: start;
+    margin-top: var(--space-m);
+  }
+
+  .stage[data-orientation='landscape'] .stage__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage__frames {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .stage[data-orientation='landscape'] .stage__frames {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .stage[data-orientation='landscape'] .stage__frames > :global(*) {
+    width: min(100%, 844px);
+  }
+
+  .stage__show {
+    display: none;
+  }
+
+  .stage__text {
+    max-width: 62ch;
+    font-size: var(--fs-table);
+  }
+
+  .stage__text :global(dl) {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: var(--space-xs) var(--space-xs);
+  }
+
+  .stage__text :global(dt) {
+    padding-top: 0.35em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    line-height: 1.6;
+  }
+
+  .stage__text :global(.stage__controls) {
+    margin-bottom: var(--space-m);
+    padding-bottom: var(--space-s);
+    border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  /* Below two phones side by side plus text: the text goes under the frames. */
+  @media (max-width: 1239px) {
+    .stage__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Narrow screens: the frame is the phone, over the full width. */
+  @media (max-width: 859px) {
+    .stage__frames {
+      margin-inline: calc(-1 * var(--page-margin));
+      gap: var(--space-s);
+    }
+
+    .stage__frames > :global(*) {
+      flex: 1 1 100%;
+    }
+
+    .stage__show {
+      padding-inline: var(--page-margin);
+    }
+
+    .stage__show button {
+      min-width: 96px;
+      min-height: 44px;
+      border: var(--rule) solid var(--ink);
+      cursor: pointer;
+    }
+
+    .stage__show button + button {
+      border-left: 0;
+    }
+
+    .stage__show button[aria-pressed='true'] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    @media (scripting: enabled) {
+      .stage__show {
+        display: flex;
+        flex: 1 1 100%;
+      }
+
+      .stage[data-orientation='portrait'][data-show='entwurf'] :global([data-n7-phone='heute']),
+      .stage[data-orientation='portrait'][data-show='heute'] :global([data-n7-phone='entwurf']) {
+        display: none;
+      }
+    }
+  }
+</style>
