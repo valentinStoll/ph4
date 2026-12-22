@@ -1,0 +1,622 @@
+---
+/**
+ * Test page /aesthetik/nacht/details/ (night round, order 9; Valentin,
+ * 2026-12-22: "Kleine Überraschungen: Details, die man erst beim zweiten
+ * Hinsehen entdeckt.").
+ *
+ * Twelve small details in the order of their rank. Each stands where it
+ * belongs: a frame holds the real page (same origin), a script of this page
+ * builds the detail into the framed document (./frameDetails.ts) and the
+ * button "zeig mir wo" draws a frame around it. The site itself is untouched.
+ * All texts are working texts, marked "entwurf".
+ */
+import { execFileSync } from 'node:child_process';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { BOWL_WALL } from '../../../components/step-graphics/shared-bowl';
+import { GITHUB_URL } from '../../../config';
+import { withBase } from '../../../lib/url';
+import { ALREADY_THERE, DETAILS, LEFT_OUT, QUESTIONS, TOP_PICKS } from './details';
+
+/**
+ * TODO(valentin): the day the starter was set up. This date is an example for
+ * the test page only; the field on the page takes the real one.
+ */
+const EXAMPLE_START_DATE = '2025-03-01';
+
+const MONTH_NAMES = [
+  'januar',
+  'februar',
+  'märz',
+  'april',
+  'mai',
+  'juni',
+  'juli',
+  'august',
+  'september',
+  'oktober',
+  'november',
+  'dezember',
+];
+const buildDate = new Date();
+const thisMonth = buildDate.getMonth() + 1;
+
+/** Short hash of the commit the page was built from; a copy without git has none. */
+function commitHash(): string {
+  try {
+    return execFileSync('git', ['rev-parse', '--short', 'HEAD'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+  } catch {
+    return '';
+  }
+}
+
+const twoDigits = (value: number) => String(value).padStart(2, '0');
+const buildStamp = `${twoDigits(buildDate.getDate())}.${twoDigits(buildDate.getMonth() + 1)}.${buildDate.getFullYear()}`;
+
+/** The title block for the console and the page source, in plain ASCII so every font keeps the columns. */
+function titleBlock(rows: [string, string][]): string {
+  const labelWidth = Math.max(...rows.map(([label]) => label.length));
+  const valueWidth = Math.max(...rows.map(([, value]) => value.length));
+  const rule = `+${'-'.repeat(labelWidth + 2)}+${'-'.repeat(valueWidth + 2)}+`;
+  const head = `| ${'pH4'.padEnd(labelWidth + valueWidth + 3)} |`;
+  return [
+    `+${'-'.repeat(labelWidth + valueWidth + 5)}+`,
+    head,
+    rule,
+    ...rows.map(
+      ([label, value]) => `| ${label.padEnd(labelWidth)} | ${value.padEnd(valueWidth)} |`,
+    ),
+    rule,
+  ].join('\n');
+}
+
+const consoleBlock = titleBlock([
+  ['blatt', 'BR-01 weizenbrot'],
+  ['stand', '12/2026'],
+  ['gebaut', buildStamp],
+  ['code', commitHash() || 'ohne git gebaut'],
+  ['werkzeug', 'astro, statisch, ohne tracker'],
+  ['quelltext', GITHUB_URL.replace('https://', '')],
+]);
+
+const anchor = (id: string) => `n9-${id}`;
+const titleOf = (id: string) => DETAILS.find((detail) => detail.id === id)?.title ?? '';
+---
+
+<BaseLayout
+  title="Kleine Überraschungen"
+  description="Testseite: kleine Details für den zweiten Blick, auf den echten Seiten gezeigt."
+  noindex
+>
+  <div class="page n9">
+    <header>
+      <p class="t-mono n9__kicker">
+        <a href={withBase('/aesthetik/nacht/')}>nachtrunde</a>, testseite, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="n9__title">Kleine Überraschungen</h1>
+      <p class="n9__lead">
+        Zwölf Details, die man erst beim zweiten Hinsehen findet. Keines ist ein Spiel. Jedes sagt
+        etwas Wahres über Sauerteig oder darüber, wie die Seite gebaut ist. Sie stehen in der
+        Reihenfolge, in der ich sie bauen würde. In jedem Rahmen läuft deine echte Seite. Der Knopf
+        „zeig mir wo“ rahmt das Detail ein, denn sie sind mit Absicht schwer zu finden.{' '}
+        <span class="draft-tag">entwurf</span>
+      </p>
+    </header>
+
+    <nav class="n9__index" aria-label="Inhalt dieser Seite">
+      <ol class="t-mono">
+        {DETAILS.map((detail) => (
+          <li>
+            <a href={`#${anchor(detail.id)}`}>
+              n9-{detail.id} {detail.title.toLowerCase()}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="#auswahl">meine drei</a>
+        </li>
+        <li>
+          <a href="#fragen">fragen an valentin</a>
+        </li>
+      </ol>
+    </nav>
+
+    {DETAILS.map((detail, index) => (
+      <section
+        class="n9-card"
+        id={anchor(detail.id)}
+        aria-labelledby={`${anchor(detail.id)}-title`}
+        data-detail={detail.page ? detail.id : undefined}
+        data-bowl-wall={detail.id === '09' ? BOWL_WALL : undefined}
+        data-width="breit"
+      >
+        <p class="t-mono n9-card__id">
+          N9-{detail.id} · rang {index + 1} · {detail.where}
+        </p>
+        <h2 class="n9-card__title" id={`${anchor(detail.id)}-title`}>
+          {detail.title}
+        </h2>
+
+        {detail.page && (
+          <div class="n9-card__bar">
+            <fieldset class="n9-choice">
+              <legend class="visually-hidden">Ansicht</legend>
+              <label class="n9-chip">
+                <input
+                  class="visually-hidden"
+                  type="radio"
+                  name={`n9-${detail.id}-state`}
+                  value="heute"
+                  data-detail-state
+                />
+                <span class="t-mono">heute</span>
+              </label>
+              <label class="n9-chip">
+                <input
+                  class="visually-hidden"
+                  type="radio"
+                  name={`n9-${detail.id}-state`}
+                  value="detail"
+                  data-detail-state
+                  checked
+                />
+                <span class="t-mono">mit detail</span>
+              </label>
+            </fieldset>
+
+            {detail.control === 'start-date' && (
+              <label class="n9-field t-mono">
+                <span>angesetzt am (beispiel, dein datum fehlt)</span>
+                <input type="date" value={EXAMPLE_START_DATE} data-detail-start />
+              </label>
+            )}
+
+            {detail.control === 'frame-width' && (
+              <fieldset class="n9-choice n9-choice--width">
+                <legend class="visually-hidden">Breite des Rahmens</legend>
+                {['breit', 'handy'].map((width) => (
+                  <label class="n9-chip">
+                    <input
+                      class="visually-hidden"
+                      type="radio"
+                      name={`n9-${detail.id}-width`}
+                      value={width}
+                      data-detail-width
+                      checked={width === 'breit'}
+                    />
+                    <span class="t-mono">{width}</span>
+                  </label>
+                ))}
+              </fieldset>
+            )}
+
+            {detail.control === 'month' && (
+              <fieldset class="n9-choice">
+                <legend class="visually-hidden">Monat</legend>
+                {[thisMonth, thisMonth === 7 ? 1 : 7].map((month, position) => (
+                  <label class="n9-chip">
+                    <input
+                      class="visually-hidden"
+                      type="radio"
+                      name={`n9-${detail.id}-month`}
+                      value={month}
+                      data-detail-month
+                      checked={position === 0}
+                    />
+                    <span class="t-mono">
+                      {position === 0
+                        ? `heute (${MONTH_NAMES[month - 1]})`
+                        : `im ${MONTH_NAMES[month - 1]}`}
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
+            )}
+
+            <button type="button" class="n9-show t-mono" aria-pressed="false" data-detail-show>
+              zeig mir wo
+            </button>
+          </div>
+        )}
+
+        {detail.page ? (
+          <div class="n9-frame">
+            <iframe
+              src={withBase(detail.page)}
+              title={`${detail.title}: die echte Seite`}
+              loading="lazy"
+              data-detail-frame
+            />
+          </div>
+        ) : (
+          <div class="n9-console" data-console-block={consoleBlock}>
+            <p class="t-mono n9-console__label">konsole des browsers</p>
+            <pre
+              class="n9-console__text"
+              tabindex="0"
+              aria-label="Schriftfeld in der Konsole"
+            >{consoleBlock}</pre>
+            <p class="t-mono n9-console__label">erste zeilen des quelltexts</p>
+            <pre
+              class="n9-console__text"
+              tabindex="0"
+              aria-label="Schriftfeld im Quelltext"
+            >{`<!doctype html>\n<!--\n${consoleBlock}\n-->\n<html lang="de">`}</pre>
+          </div>
+        )}
+
+        <dl class="n9-card__text">
+          <div>
+            <dt class="t-mono">was</dt>
+            <dd>{detail.what}</dd>
+          </div>
+          <div>
+            <dt class="t-mono">warum</dt>
+            <dd>{detail.why}</dd>
+          </div>
+          <div>
+            <dt class="t-mono">aufwand</dt>
+            <dd>
+              {detail.cost} <span class="draft-tag">entwurf</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    ))}
+
+    <section class="n9__group" id="auswahl" aria-labelledby="n9-auswahl-title">
+      <h2 class="n9__heading" id="n9-auswahl-title">
+        Meine drei
+      </h2>
+      <ol class="n9__picks">
+        {TOP_PICKS.map((pick) => (
+          <li>
+            <p class="n9__pick-name">
+              <a href={`#${anchor(pick.id)}`}>N9-{pick.id}</a> {titleOf(pick.id)}
+            </p>
+            <p>
+              {pick.reason} <span class="draft-tag">entwurf</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+      <p class="n9__note">
+        Zusammen sind das etwa drei Stunden. Danach kämen N9-04 (Teiggewicht) und N9-05 (Lochmarke),
+        weil beide beim Backen und Abheften wirklich helfen. N9-07 kostet zehn Minuten und kann
+        immer mit. <span class="draft-tag">entwurf</span>
+      </p>
+    </section>
+
+    <section class="n9__group" aria-labelledby="n9-da-title">
+      <h2 class="n9__heading" id="n9-da-title">
+        Gibt es schon
+      </h2>
+      <p class="n9__note">
+        Die Seite hat solche Stellen bereits. Sie stehen hier, damit nichts doppelt gebaut wird.
+      </p>
+      <ul class="n9__list">
+        {ALREADY_THERE.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="n9__group" aria-labelledby="n9-nicht-title">
+      <h2 class="n9__heading" id="n9-nicht-title">
+        Angesehen, nicht vorgeschlagen
+      </h2>
+      <ul class="n9__list">
+        {LEFT_OUT.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="n9__group" id="fragen" aria-labelledby="n9-fragen-title">
+      <h2 class="n9__heading" id="n9-fragen-title">
+        Fragen an Valentin
+      </h2>
+      <ol class="n9__list n9__list--numbered">
+        {QUESTIONS.map((question) => (
+          <li>{question}</li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .n9 {
+    padding-top: var(--space-m);
+    padding-bottom: var(--page-end-gap);
+  }
+
+  .n9__kicker a,
+  .n9__index a,
+  .n9__picks a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .n9__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(56px, 9vw, 130px);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .n9__lead {
+    max-width: 62ch;
+    margin-top: var(--space-s);
+  }
+
+  .n9__index {
+    margin-top: var(--space-m);
+  }
+
+  .n9__index ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--grid-gutter);
+    list-style: none;
+  }
+
+  .n9__index a {
+    display: inline-block;
+    padding-block: 5px;
+  }
+
+  /* ---------- One detail ---------- */
+  .n9-card,
+  .n9__group {
+    margin-top: var(--space-xl);
+    scroll-margin-top: var(--space-m);
+  }
+
+  .n9-card {
+    padding-top: var(--space-s);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .n9-card__title,
+  .n9__heading {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-xl);
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .n9-card__title {
+    max-width: 22ch;
+    margin-top: var(--space-2xs);
+  }
+
+  .n9__heading {
+    padding-top: var(--space-m);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .n9-card__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-xs) var(--space-s);
+    margin-top: var(--space-s);
+  }
+
+  .n9-choice {
+    display: flex;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .n9-chip {
+    display: block;
+    /* Holds its hidden radio, so the radio never widens the page. */
+    position: relative;
+    cursor: pointer;
+  }
+
+  .n9-chip + .n9-chip {
+    margin-left: calc(-1 * var(--rule));
+  }
+
+  .n9-chip span,
+  .n9-show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: var(--space-xs);
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .n9-chip input:checked + span,
+  .n9-show[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .n9-chip input:focus-visible + span {
+    outline: var(--rule) solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .n9-show {
+    margin-left: auto;
+    cursor: pointer;
+  }
+
+  .n9-show:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .n9-field {
+    display: grid;
+    gap: 4px;
+  }
+
+  .n9-field input {
+    min-height: 44px;
+    padding-inline: var(--space-xs);
+    border: var(--rule) solid var(--ink);
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  /* The frame runs from edge to edge of the page column and beyond its margins:
+     the framed page gets the width of the window, so it shows its real layout. */
+  .n9-frame {
+    margin: var(--space-xs) calc(-1 * var(--page-margin)) 0;
+    border-block: var(--rule) solid var(--ink);
+    background: var(--concrete);
+  }
+
+  .n9-frame iframe {
+    display: block;
+    width: 100%;
+    /* Above 500 px: lower windows get the compact layouts of the site. */
+    height: 560px;
+    margin-inline: auto;
+    border: 0;
+  }
+
+  .n9-card[data-width='handy'] .n9-frame iframe {
+    width: 390px;
+    max-width: 100%;
+  }
+
+  .n9-card__text {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-s) var(--grid-gutter);
+    margin-top: var(--space-s);
+  }
+
+  .n9-card__text dt {
+    margin-bottom: var(--space-2xs);
+  }
+
+  .n9-card__text dd {
+    margin: 0;
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  /* ---------- N9-12: the console ---------- */
+  .n9-console {
+    margin-top: var(--space-s);
+    padding: var(--space-s);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .n9-console__label + .n9-console__text {
+    margin-top: var(--space-2xs);
+  }
+
+  .n9-console__text + .n9-console__label {
+    margin-top: var(--space-s);
+  }
+
+  .n9-console__text {
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .n9-console__text:focus-visible {
+    outline: var(--rule) solid var(--focus-on-ink);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Lists at the end ---------- */
+  .n9__picks,
+  .n9__list {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 70ch;
+    margin-top: var(--space-s);
+  }
+
+  .n9__picks {
+    gap: var(--space-s);
+    padding-left: 1.4em;
+  }
+
+  .n9__pick-name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-sub);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .n9__list {
+    padding-left: 1.2em;
+  }
+
+  .n9__list--numbered {
+    padding-left: 1.6em;
+  }
+
+  .n9__note {
+    max-width: 70ch;
+    margin-top: var(--space-s);
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .n9__index ol,
+    .n9-card__text {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .n9-card,
+    .n9__group {
+      margin-top: var(--space-l);
+    }
+
+    .n9-card__title,
+    .n9__heading {
+      font-size: var(--fs-display-l);
+    }
+
+    .n9-show {
+      margin-left: 0;
+    }
+
+    .n9-frame iframe {
+      height: 540px;
+    }
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../../../lib/pageInit';
+  import { wireDetailCard } from './frameController';
+
+  onEachPageLoad('[data-detail]', wireDetailCard);
+
+  /* N9-12 is shown for real: the title block stands in the console of this page. */
+  onEachPageLoad('[data-console-block]', (block) => {
+    console.info(`%c${block.dataset.consoleBlock ?? ''}`, 'font-family: monospace');
+  });
+</script>
