@@ -235,7 +235,7 @@ test.describe('M-02 viewfinder corners', () => {
 // ---------- M-03: type scale ----------
 
 test.describe('M-03 type scale', () => {
-  const PAGES = ['', 'rezepte/br-01-weizenbrot/', 'rezepte/br-03-roggenmischbrot/', 'starter/'];
+  const PAGES = ['', 'rezepte/br-01-weizenbrot/', 'rezepte/br-03-weizenroggenbrot/', 'starter/'];
   /** --fs-display-xs … --fs-display-3xl (tokens.css). */
   const DISPLAY_SCALE = [16, 20, 24, 30, 34, 40, 56, 72, 96];
   /** --fs-lead, --fs-body, --fs-step, --fs-table, --fs-small. */
@@ -318,11 +318,11 @@ test.describe('M-03 type scale', () => {
     // Since 2026-12-21 the flour sheet is chapter 01 of the flour page.
     await page.goto(`${basePath()}mehl/`);
     expect(await sizeOf('.flour-sheet__fine-print')).toBe('15px');
-    await page.goto(`${basePath()}rezepte/br-03-roggenmischbrot/`);
+    await page.goto(`${basePath()}rezepte/br-03-weizenroggenbrot/`);
     expect(await sizeOf('.sh__end')).toBe('16px');
     // The Schriftfeld is the smaller hang tag since 2026-12-20: its name is 20px.
     expect(await sizeOf('.title-block__object')).toBe('20px');
-    // "Roggenmischbrot" stays on one line in the title block.
+    // "Weizenroggenbrot" stays on one line in the title block.
     const lineCount = await page
       .locator('.title-block__object')
       .first()
@@ -909,7 +909,7 @@ test.describe('M-14 PDF hand weight', () => {
 // ---------- M-15: "S-Fit" never breaks on the web page ----------
 
 test.describe('M-15 hyphenated flour names stay whole', () => {
-  for (const slug of ['br-03-roggenmischbrot', 'br-05-sauerteig-toast']) {
+  for (const slug of ['br-03-weizenroggenbrot', 'br-05-sauerteig-toast']) {
     test(`${slug}: "S-Fit" is on one line in the parts list`, async ({ page }) => {
       await page.goto(`${basePath()}rezepte/${slug}/`);
       await page.evaluate(() => document.fonts.ready);

@@ -12,7 +12,7 @@ const BODY_MAX_PX = 21;
 const PHONE_WIDTHS = [390, 360];
 /** The Schriftfeld test loops over many pages and variants. */
 const LONG_TEST_MS = 120_000;
-const BR02 = `${BASE}rezepte/br-02-vollkornbrot/`;
+const BR02 = `${BASE}rezepte/br-02-halbvollkornbrot/`;
 
 type Page = import('@playwright/test').Page;
 

@@ -116,8 +116,8 @@ test('scoring film: at the heading of the Beispiel-Zeitplan of a scored loaf, no
 }, testInfo) => {
   for (const slug of [
     'br-01-weizenbrot',
-    'br-02-vollkornbrot',
-    'br-03-roggenmischbrot',
+    'br-02-halbvollkornbrot',
+    'br-03-weizenroggenbrot',
     'br-04-saatenbrot',
   ]) {
     await open(page, recipe(slug));

@@ -139,7 +139,9 @@ aesthetikTest.describe('lever test page', () => {
     await chip(page, 'zp-lever', 'Z-06').click();
     const next = frame.locator('.zp-next');
     await expect(next.locator('.zp-next__link--prev .zp-next__code')).toHaveText('MH-00');
-    await expect(next.locator('.zp-next__link--next .zp-next__name')).toHaveText('Vollkornbrot');
+    await expect(next.locator('.zp-next__link--next .zp-next__name')).toHaveText(
+      'Halbvollkornbrot',
+    );
     const overflow = await frame
       .locator('html')
       .evaluate((root) => root.scrollWidth - root.clientWidth);

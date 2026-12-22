@@ -110,7 +110,8 @@ test.describe('B-091: weighed amounts in step texts follow the factor', () => {
     // Temperatures, times and percentages stay.
     await expect(plan).toContainText('250 °C');
     await expect(plan).toContainText(/\+30–\u2060?40\u00a0%/);
-    await expect(plan).toContainText('mindestens 2 h');
+    // Valentin's text pass (2026-12-22): the time stands in the dauer column.
+    await expect(plan).toContainText('mind. 2 h');
     await page.locator('.recipe-aside [data-recipe-option="factor"][data-value="0.5"]').click();
     await expect(plan).toContainText('15 g Leinsamen mit 30 g kochendem Wasser');
     await expect(plan).toContainText('10 g Hanfsamen');
@@ -225,7 +226,7 @@ test.describe('B-092 / B-090: rendered sheets', () => {
   }
 
   test('BR-02: the ring encloses the whole "+30–40 %"', async ({ page }) => {
-    await page.goto(`${basePath()}pdf/br-02-vollkornbrot/`);
+    await page.goto(`${basePath()}pdf/br-02-halbvollkornbrot/`);
     const ring = page.locator('.za__ring');
     await expect(ring).toHaveCount(1);
     const text = (await ring.textContent()) ?? '';

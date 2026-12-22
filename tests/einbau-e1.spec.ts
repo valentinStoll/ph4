@@ -21,7 +21,7 @@ test.describe('N4-02 dimension sheet', () => {
   test('BR-02 opens on a variant without photo: the sheet stands in the 4:3 photo box, no dimension line', async ({
     page,
   }) => {
-    await open(page, recipe('br-02-vollkornbrot'));
+    await open(page, recipe('br-02-halbvollkornbrot'));
     const sheet = page.locator('.recipe-hero__photo .loaf-sheet:visible');
     await expect(sheet).toHaveCount(1);
     await expect(sheet).toHaveAttribute('aria-label', /25 cm lang, 20 cm breit und 10 cm hoch/);

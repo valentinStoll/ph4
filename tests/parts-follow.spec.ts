@@ -89,9 +89,10 @@ test.describe('the Stückliste reads along', () => {
     expect(await barLine(page)).toBe('01–02 2 zutaten');
     await readStep(page, '040');
     expect(await barLine(page)).toBe('03 120 g starter');
-    // "An einem Tag" numbers its steps differently.
+    // Valentin's text pass (2026-12-22): "An einem Tag" starts with the
+    // evening feed too, the starter is step 040 in both plans.
     await openPage(page, recipeUrl(WHEAT, '?plan=tag'));
-    await readStep(page, '030');
+    await readStep(page, '040');
     expect(await barLine(page)).toBe('04 120 g starter');
   });
 
@@ -108,7 +109,7 @@ test.describe('the Stückliste reads along', () => {
 
   test('phone: a recipe without an entry keeps the plain bar', async ({ page }, testInfo) => {
     test.skip(!isMobile(testInfo.project.name), 'the bar is a phone element');
-    await openPage(page, recipeUrl('br-02-vollkornbrot'));
+    await openPage(page, recipeUrl('br-02-halbvollkornbrot'));
     await expect(page.locator('[data-parts-follow]')).toHaveCount(0);
     await readStep(page, '040');
     await expect(bar(page)).not.toHaveAttribute('data-follow');

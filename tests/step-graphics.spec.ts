@@ -31,33 +31,37 @@ const INTO_THE_POT = ['05', '06'];
 /** The bake outside the pot: drawing 06 with the bread's own temperature. */
 const OVEN = ['06'];
 
-/** Slug → plan → step number → drawings (file numbers, in the order shown). */
+/**
+ * Slug → plan → step number → drawings (file numbers, in the order shown).
+ * Step numbers of Valentin's text pass (2026-12-22): every plan starts with
+ * the evening feed, the rests after starter and salt are gone.
+ */
 const PLACES: Record<string, Record<string, Record<string, string[]>>> = {
   'br-01-weizenbrot': {
     nacht: { '060': FOLDS, '070': SHAPING, '090': INTO_THE_POT },
-    tag: { '050': FOLDS, '060': SHAPING, '090': INTO_THE_POT },
+    tag: { '060': FOLDS, '070': SHAPING, '100': INTO_THE_POT },
   },
-  'br-02-vollkornbrot': {
+  'br-02-halbvollkornbrot': {
     nacht: { '060': FOLDS, '070': SHAPING, '090': INTO_THE_POT },
-    tag: { '050': FOLDS, '060': SHAPING, '090': INTO_THE_POT },
+    tag: { '060': FOLDS, '070': SHAPING, '100': INTO_THE_POT },
   },
-  'br-03-roggenmischbrot': {
+  'br-03-weizenroggenbrot': {
     nacht: { '060': FOLDS, '070': SHAPING, '090': INTO_THE_POT },
-    tag: { '050': FOLDS, '060': SHAPING, '090': INTO_THE_POT },
+    tag: { '060': FOLDS, '070': SHAPING, '100': INTO_THE_POT },
   },
   // The Saatenbrot is shaped in the words of the other loaves and stitched at
   // the next step, in the basket with its seeds.
   'br-04-saatenbrot': {
     nacht: { '070': FOLDS, '080': ['03', '08'], '090': ['04'], '110': INTO_THE_POT },
-    tag: { '060': FOLDS, '070': ['03', '08'], '080': ['04'], '110': INTO_THE_POT },
+    tag: { '070': FOLDS, '080': ['03', '08'], '090': ['04'], '120': INTO_THE_POT },
   },
   // The toast: the kneading machine, one round of Dehnen (no Coil Folds), the tin in the oven.
   'br-05-sauerteig-toast': {
-    nacht: { '050': ['09'], '060': STRETCH_FOLD, '100': OVEN },
-    tag: { '040': ['09'], '050': STRETCH_FOLD, '080': OVEN },
+    nacht: { '060': ['09'], '070': STRETCH_FOLD, '110': OVEN },
+    tag: { '060': ['09'], '070': STRETCH_FOLD, '100': OVEN },
   },
-  'br-06-focaccia': { nacht: { '040': FOLDS, '070': OVEN }, tag: { '030': FOLDS, '050': OVEN } },
-  'br-07-ciabatta': { nacht: { '060': FOLDS, '100': OVEN }, tag: { '050': FOLDS, '070': OVEN } },
+  'br-06-focaccia': { nacht: { '060': FOLDS, '090': OVEN }, tag: { '060': FOLDS, '080': OVEN } },
+  'br-07-ciabatta': { nacht: { '060': FOLDS, '100': OVEN }, tag: { '060': FOLDS, '080': OVEN } },
 };
 
 /**
@@ -249,10 +253,11 @@ test('the pictures of a step: drawings and work-step drawings in one row, in the
     '070': ['Einrollen 5', 'Spannen 5', 'Vernähen 3'],
     '090': ['Vom Gärkorb in den Topf 5', 'Backen 2'],
   });
-  // The Roggenmischbrot names no goal of the Stockgare: no drawing of it.
-  expect(picturesAt('BR-03', 'br-03-roggenmischbrot').tag['050']).toEqual([
+  // Valentin's text pass (2026-12-22): the Weizenroggenbrot names its goal (+40 %).
+  expect(picturesAt('BR-03', 'br-03-weizenroggenbrot').tag['060']).toEqual([
     'Dehnen 3',
     'Falten (Coil Folds) 4',
+    'Stockgare 1',
   ]);
   expect(picturesAt('BR-04', 'br-04-saatenbrot').nacht).toEqual({
     '070': ['Dehnen 3', 'Falten (Coil Folds) 4', 'Stockgare 1'],
@@ -261,22 +266,22 @@ test('the pictures of a step: drawings and work-step drawings in one row, in the
     '110': ['Vom Gärkorb in den Topf 5', 'Backen 2'],
   });
   expect(picturesAt('BR-05', 'br-05-sauerteig-toast').tag).toEqual({
-    '040': ['Kneten 1'],
-    '050': ['Dehnen 3', 'Stockgare 1'],
-    '060': ['Formen 1'],
-    '070': ['Stückgare 1'],
-    '080': ['Backen 1'],
+    '060': ['Kneten 1'],
+    '070': ['Dehnen 3', 'Stockgare 1'],
+    '080': ['Formen 1'],
+    '090': ['Stückgare 1'],
+    '100': ['Backen 1'],
   });
   expect(picturesAt('BR-06', 'br-06-focaccia').tag).toEqual({
-    '030': ['Dehnen 3', 'Falten (Coil Folds) 4'],
+    '060': ['Dehnen 3', 'Falten (Coil Folds) 4', 'Stockgare 1'],
     // The dimple in section has two frames: pressed, then sprung back.
-    '050': ['Dellen 1', 'Delle im Schnitt 2', 'Backen 1'],
+    '080': ['Dellen 1', 'Delle im Schnitt 2', 'Backen 1'],
   });
   expect(picturesAt('BR-07', 'br-07-ciabatta').tag).toEqual({
-    '050': ['Dehnen 3', 'Falten (Coil Folds) 4', 'Stockgare 1'],
+    '060': ['Dehnen 3', 'Falten (Coil Folds) 4', 'Stockgare 1'],
     // Two frames: the cut with the dough card, then the pieces on the baking paper.
-    '060': ['Teilen 2'],
-    '070': ['Backen 2'],
+    '070': ['Teilen 2'],
+    '080': ['Backen 2'],
   });
 });
 
@@ -316,7 +321,7 @@ test("Backen outside the pot: the bread's own temperature and time, as its step 
 }) => {
   for (const [slug, vessel, phases] of [
     ['br-05-sauerteig-toast', 'loaf-tin', [['200 °C', '35–40 min, mit deckel']]],
-    ['br-06-focaccia', 'focaccia-tin', [['220 °C', '22–25 min, unterste schiene']]],
+    ['br-06-focaccia', 'focaccia-tin', [['220 °C', '25–30 min, unterste schiene']]],
     [
       'br-07-ciabatta',
       'tray',
@@ -348,9 +353,15 @@ test("Backen outside the pot: the bread's own temperature and time, as its step 
         .textContent())!
         .replace(/[\u2060\u200B\uFEFF]/g, '')
         .replace(/\s+/g, ' ');
+      // Valentin's text pass (2026-12-22): a bake time that is the whole step
+      // stands in the dauer column only.
+      const duration = (await figure
+        .locator('xpath=ancestor::tr')
+        .locator('.work-plan__duration')
+        .textContent())!.replace(/\s+/g, ' ');
       for (const [degrees, time] of phases) {
         expect(stepText).toContain(degrees);
-        expect(stepText).toContain(time.split(' min')[0]);
+        expect(`${stepText} ${duration}`).toContain(time.split(' min')[0]);
       }
       // The pot is not drawn at a bread that is not baked in it.
       await expect(figure.locator('[data-lid]')).toHaveCount(0);
@@ -460,8 +471,8 @@ test('the tray drawings: tin and tray are 2px, dough 1px with the raster, steam 
 test('how the cut is set: a frame of drawing 05, before the lid goes on', async ({ page }) => {
   for (const slug of [
     'br-01-weizenbrot',
-    'br-02-vollkornbrot',
-    'br-03-roggenmischbrot',
+    'br-02-halbvollkornbrot',
+    'br-03-weizenroggenbrot',
     'br-04-saatenbrot',
   ]) {
     for (const plan of ['nacht', 'tag']) {

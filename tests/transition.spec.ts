@@ -355,7 +355,7 @@ test('rapid double navigation ends in a clean state', async ({ page }) => {
 // head; back runs backwards. Every other page change stays the blue wipe.
 test.describe('the row opens', () => {
   const ROW = '.recipe-list__item:nth-child(3) .recipe-row';
-  const RECIPE = /\/rezepte\/br-03-roggenmischbrot\/$/;
+  const RECIPE = /\/rezepte\/br-03-weizenroggenbrot\/$/;
 
   interface PieceSample {
     name: string;
@@ -567,10 +567,14 @@ test.describe('the row opens', () => {
       // The code, one piece per line of the name, and the hyphen of every broken word.
       expect(names.filter((name) => partOf(name) === 'code')).toHaveLength(1);
       expect(lineNames).toHaveLength(lines);
-      const nameTexts = lineNames.map(
-        (name) => seen.pieces.find((piece) => piece.name === name)!.text,
+      const nameTexts = lineNames.map((name) =>
+        seen.pieces.find((piece) => piece.name === name)!.text.replace(/\u00AD/g, ''),
       );
-      const headText = (await page.locator('.page-hero__name').innerText()).replace(/\s/g, '');
+      // Valentin's text pass (2026-12-22): the longer names carry soft hyphens.
+      const headText = (await page.locator('.page-hero__name').innerText()).replace(
+        /[\s\u00AD]/g,
+        '',
+      );
       expect(nameTexts.join('').replace(/\s/g, '').toLowerCase()).toBe(headText.toLowerCase());
       // Valentin (2026-12-19, Einbau 22): a name the head breaks breaks on the
       // way, at the pace of the whole movement. Every line starts on its own
@@ -617,7 +621,9 @@ test.describe('the row opens', () => {
       }
       // A hyphen is not in the row: it starts invisible behind the last letter
       // of its line and comes in over the whole travel.
-      const rawHead = (await page.locator('.page-hero__name').innerText()).toLowerCase();
+      const rawHead = (await page.locator('.page-hero__name').innerText())
+        .replace(/\u00AD/g, '')
+        .toLowerCase();
       const brokenWords = nameTexts.filter((text, line) => {
         const next = nameTexts[line + 1];
         const joined = `${text.trim()}${next?.trim() ?? ''}`.toLowerCase();

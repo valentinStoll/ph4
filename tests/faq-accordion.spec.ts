@@ -512,7 +512,7 @@ test.describe('FAQ design FQ2', () => {
   // nicht. [...] Bei den Broten also bitte nicht." Back to the state before
   // FQ2: the recipe pages only lead to the full list.
   test('recipe pages show no questions, only "Noch Fragen?"', async ({ page }) => {
-    for (const path of ['/rezepte/br-05-sauerteig-toast/', '/rezepte/br-02-vollkornbrot/']) {
+    for (const path of ['/rezepte/br-05-sauerteig-toast/', '/rezepte/br-02-halbvollkornbrot/']) {
       await open(page, path);
       await expect(page.locator('[data-page-questions]'), path).toHaveCount(0);
       await expect(page.locator('.faq-item'), path).toHaveCount(0);

@@ -269,7 +269,7 @@ test('BR-01: the dough risen in the bowl at the Stockgare, in the style of the w
 test('a goal with a range is drawn at its middle (BR-02), another plan has its own goal (BR-07)', async ({
   page,
 }) => {
-  await openPage(page, recipeUrl('br-02-vollkornbrot'));
+  await openPage(page, recipeUrl('br-02-halbvollkornbrot'));
   const [range] = await shownDrawings(page);
   expect(range).toMatchObject({
     kind: 'rise',
@@ -298,8 +298,9 @@ test('toast: no cut; three pieces rolled into the tin, then the rise in the tin'
 }) => {
   const place = 'carousel';
   for (const [query, steps] of [
-    ['', ['050', '060', '070']],
-    ['?plan=nacht', ['060', '070', '090']],
+    // Valentin's text pass (2026-12-22): new step numbers.
+    ['', ['070', '080', '090']],
+    ['?plan=nacht', ['070', '080', '100']],
   ] as const) {
     await openPage(page, recipeUrl('br-05-sauerteig-toast', query));
     const toast = await shownDrawings(page);
@@ -335,9 +336,9 @@ test('toast: no cut; three pieces rolled into the tin, then the rise in the tin'
     expect(tinRise).toMatchObject({
       place,
       // No word "start": the dashed line is "before", as at the Stockgare.
-      labels: ['1,5–2 cm'],
-      // Valentin, 2026-12-21: reworded (draft).
-      numbered: '1,5–2 cm luft zum rand',
+      // Valentin's text pass (2026-12-22): the step says 1–2 cm, the drawing too.
+      labels: ['1–2 cm'],
+      numbered: '1–2 cm luft zum rand',
       wordsHeight: 15,
       frame: [164, 164],
       saidInStep: true,
@@ -416,12 +417,15 @@ test('focaccia: the tin from above with its dimples and one dimple in section in
 }) => {
   const place = 'carousel';
   for (const [query, step] of [
-    ['', '050'],
-    ['?plan=nacht', '070'],
+    // Valentin's text pass (2026-12-22): new step numbers, and the Stockgare names
+    // its goal, so its rise drawing stands first.
+    ['', '080'],
+    ['?plan=nacht', '090'],
   ] as const) {
     await openPage(page, recipeUrl('br-06-focaccia', query));
-    const [tin, pressed, sprung, ...rest] = await shownDrawings(page);
+    const [rise, tin, pressed, sprung, ...rest] = await shownDrawings(page);
     expect(rest).toEqual([]);
+    expect(rise).toMatchObject({ kind: 'rise', step: '060' });
     expect(tin).toMatchObject({
       kind: 'dimples',
       step,
@@ -540,9 +544,10 @@ test('ciabatta: cut in two with the dough card, then both pieces upright on the 
   await openPage(page, recipeUrl('br-07-ciabatta'));
   const [rise, divide, apart, ...rest] = await shownDrawings(page);
   expect(rest).toEqual([]);
-  expect(rise).toMatchObject({ kind: 'rise', step: '050' });
+  // Valentin's text pass (2026-12-22): new step numbers.
+  expect(rise).toMatchObject({ kind: 'rise', step: '060' });
   const common = {
-    step: '060',
+    step: '070',
     place,
     wordsHeight: 15,
     // Views from above: no base line.
@@ -597,11 +602,12 @@ test('ciabatta: cut in two with the dough card, then both pieces upright on the 
 // Valentin, 2026-12-19: the pieces follow the amount. 0,5× and 0,75× one piece (not
 // divided), 1× two, 1,5× three, 2× four: step text, head of the parts list and drawing.
 for (const [factor, pieces, says, head] of [
-  ['0.5', 1, 'Nicht teilen, auf Backpapier heben', '1 Ciabatta'],
-  ['0.75', 1, 'Nicht teilen, auf Backpapier heben', '1 großes Ciabatta'],
-  ['1', 2, 'In 2 Streifen teilen, auf Backpapier heben', '2 Ciabatta'],
-  ['1.5', 3, 'In 3 Streifen teilen, auf Backpapier heben', '3 Ciabatta'],
-  ['2', 4, 'In 4 Streifen teilen, auf Backpapier heben', '4 Ciabatta'],
+  // Valentin's text pass (2026-12-22): one piece is only lifted; "Ciabattas".
+  ['0.5', 1, 'Auf Backpapier heben', '1 Ciabatta'],
+  ['0.75', 1, 'Auf Backpapier heben', '1 großes Ciabatta'],
+  ['1', 2, 'In 2 Streifen teilen, auf Backpapier heben', '2 Ciabattas'],
+  ['1.5', 3, 'In 3 Streifen teilen, auf Backpapier heben', '3 Ciabattas'],
+  ['2', 4, 'In 4 Streifen teilen, auf Backpapier heben', '4 Ciabattas'],
 ] as const) {
   test(`ciabatta at ${factor}×: ${pieces} piece(s) in the text, the head and the drawing`, async ({
     page,
@@ -619,7 +625,7 @@ for (const [factor, pieces, says, head] of [
         .replace(/\s+/g, ' ')
         .trim();
       expect(text).toBe(
-        `Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. ${says} und leicht in die Länge ziehen. 30–40 min ruhen lassen.`,
+        `Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. ${says} und leicht in die Länge ziehen. Ruhen lassen.`,
       );
       // Valentin, 2026-12-20: the note "nur teilen" and the schedule note "teilen"
       // show only where the dough is divided; the other notes stay.
@@ -640,7 +646,8 @@ for (const [factor, pieces, says, head] of [
       }
       await expect(scheduleNotes.filter({ hasText: 'ab in den ofen' })).toHaveCount(1);
       await expect(scheduleNotes).toHaveCount(
-        plan === 'nacht' ? 8 - Number(pieces === 1) : 6 - Number(pieces === 1),
+        // Valentin's text pass (2026-12-22): the day plan starts with the evening feed too.
+        plan === 'nacht' ? 8 - Number(pieces === 1) : 7 - Number(pieces === 1),
       );
       await expect(page.locator('[data-yield]').first()).toHaveText(head);
 
@@ -734,7 +741,7 @@ test('ciabatta: the amount buttons change text and drawing in place', async ({ p
     .filter({ hasText: 'bemehlte Fläche' });
   await expect(step).toContainText('In 4 Streifen teilen');
   await page.goto(recipeUrl('br-07-ciabatta', '?menge=0.5'));
-  await expect(step).toContainText('Nicht teilen');
+  await expect(step).toContainText('Auf Backpapier heben');
   await expect(step).not.toContainText('Streifen');
 });
 
@@ -785,11 +792,14 @@ test.describe('ciabatta without the script', () => {
   });
 });
 
-test('the Roggenmischbrot names no goal of the Stockgare: no small drawing, the cut stands in drawing 05', async ({
+// Valentin's text pass (2026-12-22): the Weizenroggenbrot names its goal (+40 %).
+test('the Weizenroggenbrot: the rise drawing at the Stockgare, the cut stands in drawing 05', async ({
   page,
 }) => {
-  await openPage(page, recipeUrl('br-03-roggenmischbrot'));
-  expect((await shownDrawings(page)).map((drawing) => drawing.kind)).toEqual([]);
+  await openPage(page, recipeUrl('br-03-weizenroggenbrot'));
+  expect((await shownDrawings(page)).map((drawing) => [drawing.kind, drawing.step])).toEqual([
+    ['rise', '060'],
+  ]);
   await expect(
     page.locator('.work-plan__table:not([hidden]) [data-step-graphic="05"] [data-frame="cut"]'),
   ).toHaveCount(1);

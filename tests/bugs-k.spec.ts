@@ -296,7 +296,7 @@ test.describe('B-100: mobile Schriftfeld and PDF button', () => {
 });
 
 test.describe('B-101: day labels on the vertical mobile schedule', () => {
-  for (const slug of ['br-01-weizenbrot', 'br-02-vollkornbrot', 'br-05-sauerteig-toast']) {
+  for (const slug of ['br-01-weizenbrot', 'br-02-halbvollkornbrot', 'br-05-sauerteig-toast']) {
     test(slug, async ({ page }) => {
       test.skip(!isMobile(page), 'vertical schedule is mobile only');
       await open(page, `rezepte/${slug}/`);

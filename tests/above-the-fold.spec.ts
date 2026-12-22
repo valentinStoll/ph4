@@ -11,8 +11,8 @@ const RECIPE_PATH = '/rezepte/br-01-weizenbrot/';
 /** Round 12 (Valentin's answer 1): every recipe with the Mehl toggle and its note. */
 const RECIPE_PATHS = [
   RECIPE_PATH,
-  '/rezepte/br-02-vollkornbrot/',
-  '/rezepte/br-03-roggenmischbrot/',
+  '/rezepte/br-02-halbvollkornbrot/',
+  '/rezepte/br-03-weizenroggenbrot/',
   '/rezepte/br-05-sauerteig-toast/',
 ];
 

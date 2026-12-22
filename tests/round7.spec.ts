@@ -32,12 +32,13 @@ const MENU: [string, [string, string, string][]][] = [
     ],
   ],
   [
-    'VOLLKORNBROT',
+    'HALBVOLLKORNBROT',
     [
       [
         'T65/T55/550 S-Fit + Weizenvollkorn',
         'Hell mit Weizen',
-        'Helle, lockere Krume. Mild und weizig.',
+        // Valentin's text pass (2026-12-22); "weizig" out (draft at Dunkel mit Weizen).
+        'Helle, lockere Krume und ein milder Geschmack.',
       ],
       [
         'T65/T55/550 S-Fit + Weizen- und Dinkelvollkorn',
@@ -47,7 +48,7 @@ const MENU: [string, [string, string, string][]][] = [
       [
         '1050 + Weizenvollkorn',
         'Dunkel mit Weizen',
-        'Dunkle Krume und ein kräftiger, weiziger Geschmack.',
+        'Dunkle Krume und ein kräftiger, voller Geschmack.',
       ],
       [
         '1050 + Weizen- und Dinkelvollkorn',
@@ -57,12 +58,12 @@ const MENU: [string, [string, string, string][]][] = [
     ],
   ],
   [
-    'ROGGENMISCHBROT',
+    'WEIZENROGGENBROT',
     [
       [
         'T65/T55/550 S-Fit + Roggenvollkorn',
         'Mischbrot',
-        'Feine Roggensäure, helle Kruste und lange frisch.',
+        'Feine Roggensäure, helle Kruste und hält lange frisch.',
       ],
       [
         '1050 + Roggenvollkorn',
@@ -222,7 +223,7 @@ test.describe('41/44. flour overview as menu cards', () => {
     for (const path of [
       '',
       'rezepte/br-01-weizenbrot/',
-      'rezepte/br-02-vollkornbrot/',
+      'rezepte/br-02-halbvollkornbrot/',
       'rezepte/br-05-sauerteig-toast/',
     ]) {
       await open(page, path);
@@ -244,7 +245,8 @@ test.describe('Answer 4. basket line per factor', () => {
     expect(plain(formatBasket(1, 'gärkorb rund ø 22 cm'))).toBe('gärkorb rund ø 22 cm');
     expect(formatBasket(0.5, 'gärkorb rund ø 22 cm')).toBe('kleinerer gärkorb');
     expect(plain(formatBasket(0.75, 'gärkorb rund ø 22 cm'))).toBe('gärkorb oval 25 × 15 cm');
-    expect(formatBasket(1.5, 'gärkorb rund ø 22 cm')).toBe('größerer gärkorb');
+    // Valentin's text pass (2026-12-22).
+    expect(formatBasket(1.5, 'gärkorb rund ø 22 cm')).toBe('größerer gärkorb, größerer topf');
     expect(formatBasket(2, 'gärkorb rund ø 22 cm')).toBe('2 gärkörbe');
     // A loaf tin names the tin per factor.
     expect(formatBasket(0.5, 'kastenform mit deckel')).toBe('kleinere form');
@@ -368,10 +370,10 @@ test.describe('47. photos per variant', () => {
   });
 
   test('BR-02: only Dunkel mit Weizen + Dinkel has the photos', async ({ page }) => {
-    await open(page, 'rezepte/br-02-vollkornbrot/?variante=standard');
+    await open(page, 'rezepte/br-02-halbvollkornbrot/?variante=standard');
     await expect(heroImage(page)).toHaveAttribute(
       'alt',
-      'Vollkornbrot, Dunkel mit Weizen + Dinkel',
+      'Halbvollkornbrot, Dunkel mit Weizen + Dinkel',
     );
     await page.locator('.recipe-toggles [data-axis="basis"][data-value="mild"]').click();
     // N4-02 (Valentin, 2026-12-22): "bei Rezept ohne Foto (BR-02) übernehmen".
@@ -407,7 +409,7 @@ test.describe('47. photos per variant', () => {
     if (desktop) {
       await expect(crumb(page).locator('img')).toHaveCount(1);
       await expect(crumb(page).locator('.detail-photo__caption')).toHaveText(
-        /krume vom dinkelvollkorn$/,
+        /krume vom dinkelvollkorn-toast$/,
       );
     }
     for (const name of ['Weizenvollkorn']) {
@@ -418,7 +420,8 @@ test.describe('47. photos per variant', () => {
         await expect(crumb(page).locator('img')).toHaveCount(0);
         await expect(crumb(page).locator('.photo-placeholder')).toHaveCount(1);
         await expect(crumb(page).locator('.detail-photo__caption')).toHaveText(
-          new RegExp(`krume vom ${name.toLowerCase()}$`),
+          // Valentin's text pass (2026-12-22): "krume vom weizenvollkorn-toast".
+          new RegExp(`krume vom ${name.toLowerCase()}-toast$`),
         );
       }
     }
@@ -438,7 +441,7 @@ test.describe('47. photos per variant', () => {
         .evaluate((el) => getComputedStyle(el).fontFamily),
     ).toContain('Leonie Handschrift');
     // 2026-12-20: Mischbrot has its photos; Bauernbrot shows the sheet in 4:3.
-    await open(page, 'rezepte/br-03-roggenmischbrot/?variante=herzhaft');
+    await open(page, 'rezepte/br-03-weizenroggenbrot/?variante=herzhaft');
     const sheetBox = (await heroSheet(page).boundingBox())!;
     expect(Math.abs(sheetBox.width / sheetBox.height - 4 / 3)).toBeLessThan(0.02);
     // The crumb film takes the ratio of the recipe's crumb photos (square
@@ -585,7 +588,7 @@ test.describe('43. Vollkorn variant boxes', () => {
   test('one row when wide, otherwise Hell | Dunkel above Weizen | Weizen + Dinkel, aligned', async ({
     page,
   }, testInfo) => {
-    await open(page, 'rezepte/br-02-vollkornbrot/');
+    await open(page, 'rezepte/br-02-halbvollkornbrot/');
     const firstBox = (axis: string) =>
       page
         .locator(`.recipe-toggles__button[data-axis="${axis}"]`)
@@ -639,7 +642,7 @@ test.describe('Answers round 7', () => {
       'href',
       /pdf\/br-01-weizenbrot\.pdf$/,
     );
-    await open(page, 'rezepte/br-02-vollkornbrot/');
+    await open(page, 'rezepte/br-02-halbvollkornbrot/');
     await expect(
       page.locator('[data-axis="basis"][aria-pressed="true"] .recipe-toggles__name'),
     ).toHaveText('Hell');

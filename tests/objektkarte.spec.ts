@@ -23,8 +23,8 @@ import {
 const BASE = basePath();
 const RECIPES: Record<string, string> = {
   'br-01-weizenbrot': 'BR-01',
-  'br-02-vollkornbrot': 'BR-02',
-  'br-03-roggenmischbrot': 'BR-03',
+  'br-02-halbvollkornbrot': 'BR-02',
+  'br-03-weizenroggenbrot': 'BR-03',
   'br-04-saatenbrot': 'BR-04',
   'br-05-sauerteig-toast': 'BR-05',
   'br-06-focaccia': 'BR-06',
@@ -292,7 +292,11 @@ test.describe('Objektkarte on the recipe pages', () => {
           clipped: shown
             .filter((cell) => cell.scrollWidth > cell.clientWidth + 1)
             .map((cell) => cell.textContent!.trim()),
-          name: name && name.getClientRects().length > 0 ? name.textContent!.trim() : null,
+          // Soft hyphens of a long name (Valentin's text pass, 2026-12-22) are no letters.
+          name:
+            name && name.getClientRects().length > 0
+              ? name.textContent!.replace(/\u00AD/g, '').trim()
+              : null,
           nameLines: (() => {
             if (!name || name.getClientRects().length === 0) return 1;
             const range = document.createRange();
@@ -313,9 +317,14 @@ test.describe('Objektkarte on the recipe pages', () => {
       }
       expect(card.empty, id).toBe(0);
       expect(card.clipped, id).toEqual([]);
-      expect(card.nameLines, id).toBe(1);
+      // Valentin's text pass (2026-12-22): the long names break at their soft
+      // hyphen beside the bread (src/lib/titleBreaks.ts).
+      expect(card.nameLines, id).toBe(
+        !mobile && ['br-02-halbvollkornbrot', 'br-03-weizenroggenbrot'].includes(id) ? 2 : 1,
+      );
       if (!mobile) {
-        const title = await page.locator('#recipe-title').innerText();
+        // The soft hyphens of a long name (src/lib/titleBreaks.ts) are no letters.
+        const title = (await page.locator('#recipe-title').innerText()).replace(/\u00AD/g, '');
         expect(card.name!.toLowerCase(), id).toBe(title.trim().toLowerCase());
       }
       // Label 9px, value 11px, object name 20px (hidden on phones).

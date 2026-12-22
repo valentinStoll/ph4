@@ -190,8 +190,9 @@ test('one frame at a time in a box: a light square, a dark strip with the move a
   // A step with one picture has a box and no arrows (the toast's kneading machine); its strip
   // holds the move only.
   await openPage(page, recipeUrl('br-05-sauerteig-toast'));
-  await expect(carouselOf(page, '040').locator('button')).toHaveCount(0);
-  await expect(carouselOf(page, '040').locator('.step-graphic__caption')).toHaveText('Kneten');
+  // Valentin's text pass (2026-12-22): the kneading step is 060 of the same-day plan.
+  await expect(carouselOf(page, '060').locator('button')).toHaveCount(0);
+  await expect(carouselOf(page, '060').locator('.step-graphic__caption')).toHaveText('Kneten');
 });
 
 test('one square for every picture of the site: no drawing is scaled, cut or hangs out of it', async ({
@@ -199,8 +200,8 @@ test('one square for every picture of the site: no drawing is scaled, cut or han
 }) => {
   for (const slug of [
     'br-01-weizenbrot',
-    'br-02-vollkornbrot',
-    'br-03-roggenmischbrot',
+    'br-02-halbvollkornbrot',
+    'br-03-weizenroggenbrot',
     'br-04-saatenbrot',
     'br-05-sauerteig-toast',
     'br-06-focaccia',

@@ -65,8 +65,8 @@ test.describe('unpublished recipes stay out of the production build', () => {
 // home page lists and the nav links all seven, BR-08 Baguette is not built.
 const ONLINE_RECIPES = [
   'br-01-weizenbrot',
-  'br-02-vollkornbrot',
-  'br-03-roggenmischbrot',
+  'br-02-halbvollkornbrot',
+  'br-03-weizenroggenbrot',
   'br-04-saatenbrot',
   'br-05-sauerteig-toast',
   'br-06-focaccia',
@@ -125,7 +125,13 @@ test.describe('published recipes have both plans', () => {
       expect(tag).not.toContain('kind: fridge');
       const tagStepTexts = [...tag.matchAll(/text: "([^"]*)"/g)].map((match) => match[1]);
       expect(tagStepTexts.length).toBeGreaterThan(0);
-      expect(tagStepTexts.filter((text) => FRIDGE_TEXT.test(text))).toEqual([]);
+      // Valentin's text pass (2026-12-22): the same-day plan also starts with the
+      // starter out of the fridge, and a Quellstück or Kochstück made the evening
+      // before may wait there; the dough itself never goes in.
+      const AHEAD = /Starter aus dem Kühlschrank|am Vorabend/;
+      expect(tagStepTexts.filter((text) => FRIDGE_TEXT.test(text) && !AHEAD.test(text))).toEqual(
+        [],
+      );
       // Both plans share the recipe's variants (one ingredient list per variant).
       expect(recipe.source.match(/^variants:/gm)).toHaveLength(1);
     });

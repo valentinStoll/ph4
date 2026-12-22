@@ -32,9 +32,10 @@ test.describe('50. variant hints', () => {
       ],
     ],
     [
-      'br-02-vollkornbrot',
+      'br-02-halbvollkornbrot',
       [
-        [['Hell', 'Weizen'], 'Schön locker und mild, lässt sich gut formen.'],
+        // Valentin's text pass (2026-12-22).
+        [['Hell', 'Weizen'], 'Schön locker und mild.'],
         [
           ['Hell', 'Weizen + Dinkel'],
           'Etwas vorsichtiger kneten und falten, der Dinkel reißt schneller.',
@@ -50,7 +51,7 @@ test.describe('50. variant hints', () => {
       ],
     ],
     [
-      'br-03-roggenmischbrot',
+      'br-03-weizenroggenbrot',
       [
         [['Mischbrot'], 'Der Roggen bringt eine feine Säure und hält das Brot länger frisch.'],
         [['Bauernbrot'], 'Das 1050 bindet mehr Wasser, deshalb kommt hier etwas mehr rein.'],
@@ -65,7 +66,7 @@ test.describe('50. variant hints', () => {
         ],
         [
           ['Dinkelvollkorn'],
-          'Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt. Kürzer kneten als beim hellen, der Dinkel verträgt nicht so viel.',
+          'Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt. Kürzer kneten als beim Buttertoast, der Dinkel verträgt nicht so viel.',
         ],
         [['Weizenvollkorn'], 'Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt.'],
       ],
@@ -111,8 +112,8 @@ test.describe('51. plan notes', () => {
   };
   const NOTES: [string, string, Record<string, string[]>][] = [
     ['br-01-weizenbrot', 'nacht', BREAD],
-    ['br-02-vollkornbrot', 'nacht', BREAD],
-    ['br-03-roggenmischbrot', 'nacht', BREAD],
+    ['br-02-halbvollkornbrot', 'nacht', BREAD],
+    ['br-03-weizenroggenbrot', 'nacht', BREAD],
     ['br-04-saatenbrot', 'nacht', BREAD],
     [
       'br-05-sauerteig-toast',
@@ -227,12 +228,13 @@ test.describe('52. yield words per factor', () => {
     ],
     [
       'br-06-focaccia',
-      ['mini Focaccia', 'kleines Focaccia', '1 Focaccia', 'großes Focaccia', '2 Focaccias'],
+      // Valentin's text pass (2026-12-22).
+      ['mini Focaccia', 'kleine Focaccia', '1 Focaccia', 'große Focaccia', '2 Focaccias'],
     ],
     // TODO(valentin): noch nicht final bestätigt.
     [
       'br-07-ciabatta',
-      ['1 Ciabatta', '1 großes Ciabatta', '2 Ciabatta', '3 Ciabatta', '4 Ciabatta'],
+      ['1 Ciabatta', '1 großes Ciabatta', '2 Ciabattas', '3 Ciabattas', '4 Ciabattas'],
     ],
   ];
 
@@ -259,7 +261,7 @@ test.describe('52. yield words per factor', () => {
 
 test.describe('53. recipe button', () => {
   test('"Noch Fragen? →" in the same place, to the home FAQ', async ({ page }, testInfo) => {
-    await open(page, 'rezepte/br-03-roggenmischbrot/');
+    await open(page, 'rezepte/br-03-weizenroggenbrot/');
     const link = page.locator('.lessons-link:visible');
     await expect(link).toHaveCount(1);
     const label = (await link.locator('.lessons-link__label').textContent()) ?? '';

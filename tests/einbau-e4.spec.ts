@@ -12,8 +12,8 @@ import { pairStretches, type ScheduleAxis } from '../src/lib/scheduleTravel';
 const RECIPE = `${basePath()}rezepte/br-01-weizenbrot/`;
 const TWO_PLAN_RECIPES = [
   'br-01-weizenbrot',
-  'br-02-vollkornbrot',
-  'br-03-roggenmischbrot',
+  'br-02-halbvollkornbrot',
+  'br-03-weizenroggenbrot',
   'br-04-saatenbrot',
   'br-05-sauerteig-toast',
   'br-06-focaccia',
@@ -107,8 +107,9 @@ test.describe('N5-02b: the schedule travels to the other plan', () => {
     });
     expect(run.durations).toEqual([700]);
     expect(run.moving).toBe(run.segments);
-    // The evening's starter closes and the night keeps its black on its way.
-    expect(run.ghosts).toBe(2);
+    // Valentin's text pass (2026-12-22): both plans start with the evening's
+    // starter now, so only the night keeps its black on its way.
+    expect(run.ghosts).toBe(1);
     // Not drawn again.
     expect(run.pen).toBe(0);
     await expect(bars).not.toHaveAttribute('data-schedule-travelling');

@@ -142,7 +142,7 @@ test.describe('3. recipes and flour variants', () => {
   });
 
   test('BR-02 has two axes that pick one of four amount sets', async ({ page }) => {
-    await open(page, 'rezepte/br-02-vollkornbrot/');
+    await open(page, 'rezepte/br-02-halbvollkornbrot/');
     const axis = (id: string) => page.locator(`.recipe-toggles [data-axis="${id}"]`);
     await expect(axis('basis')).toHaveCount(2);
     await expect(axis('vollkorn')).toHaveCount(2);
@@ -161,7 +161,7 @@ test.describe('3. recipes and flour variants', () => {
   });
 
   test('BR-03 and BR-05 offer the listed variants', async ({ page }) => {
-    await open(page, 'rezepte/br-03-roggenmischbrot/');
+    await open(page, 'rezepte/br-03-weizenroggenbrot/');
     await expect(variantButtons(page).locator('.recipe-toggles__name')).toHaveText([
       'Mischbrot',
       'Bauernbrot',
@@ -204,7 +204,7 @@ test.describe('4. flour overview on home', () => {
   });
 
   test('the recipe link next to the flour toggle lands on the overview', async ({ page }) => {
-    await open(page, 'rezepte/br-03-roggenmischbrot/');
+    await open(page, 'rezepte/br-03-weizenroggenbrot/');
     // Round 12, block 68: the Mehl note under the description.
     await page.locator('[data-flour-overview-note]').click();
     await expect(page).toHaveURL(/#speisekarte$/);
@@ -224,8 +224,8 @@ test.describe('5. FAQ', () => {
 
 test.describe('6. media', () => {
   test('BR-02 detail frame shows the new crumb photo', async ({ page }) => {
-    await open(page, 'rezepte/br-02-vollkornbrot/');
-    const crumb = page.locator('img[alt="Anschnitt von Vollkornbrot"]');
+    await open(page, 'rezepte/br-02-halbvollkornbrot/');
+    const crumb = page.locator('img[alt="Anschnitt von Halbvollkornbrot"]');
     await expect(crumb).toHaveAttribute('src', /vollkornbrot-krume/);
   });
 });
@@ -438,9 +438,11 @@ test.describe('11. recipe subtitles', () => {
   const SUBTITLES: Record<string, string> = {
     'br-01-weizenbrot':
       'Krachende Kruste, offene Krume und gerade so viel Säure, dass man es merkt.',
-    'br-02-vollkornbrot':
-      'Saftige Krume und volles Getreidearoma. Ein Brot, das lange satt hält und tagelang frisch bleibt.',
-    'br-03-roggenmischbrot': '20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch.',
+    'br-02-halbvollkornbrot':
+      // Valentin's text pass (2026-12-22).
+      'Saftige Krume und volles Getreidearoma. Ein rustikales Brot, das lange satt hält und tagelang frisch bleibt.',
+    'br-03-weizenroggenbrot':
+      'Knapp 20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch.',
     'br-04-saatenbrot':
       'Hanf und Leinsamen. Nussiges Aroma, saftige Krume und knusprige Leinsamen auf der Kruste.',
     'br-05-sauerteig-toast':
@@ -618,8 +620,9 @@ test.describe('15. PDF sheets: short lines, nothing cut', () => {
 
   test('the sentence next to the preview is unchanged', async ({ page }) => {
     await open(page, 'rezepte/br-01-weizenbrot/');
+    // Valentin's text pass (2026-12-22).
     await expect(page.locator('.recipe-pdf')).toContainText(
-      'Stückliste und Ablauf auf einer Seite, zum Ausdrucken oder Aufhängen in der Küche.',
+      'Stückliste und Arbeitsplan auf einen Blick. Zum Ausdrucken und Aufhängen in der Küche.',
     );
   });
 });
@@ -631,7 +634,7 @@ test.describe('16. variant names', () => {
     for (const name of ['Pain de Campagne', 'Weißbrot', 'Landbrot', 'Mischbrot', 'Bauernbrot'])
       await expect(overview).toContainText(name);
     await expect(overview).not.toContainText(/\b(Malzig|Herzhaft)\b/);
-    await open(page, 'rezepte/br-02-vollkornbrot/');
+    await open(page, 'rezepte/br-02-halbvollkornbrot/');
     await expect(
       page.locator('.recipe-toggles [data-axis="basis"] .recipe-toggles__name'),
     ).toHaveText(['Hell', 'Dunkel']);
@@ -641,7 +644,7 @@ test.describe('16. variant names', () => {
     test.skip(testInfo.project.name !== 'desktop', 'runs once');
     await open(page, 'pdf/br-01-weizenbrot-mild/');
     await expect(page.locator('body')).toContainText(/weißbrot/i);
-    await open(page, 'pdf/br-03-roggenmischbrot-herzhaft/');
+    await open(page, 'pdf/br-03-weizenroggenbrot-herzhaft/');
     await expect(page.locator('body')).toContainText(/bauernbrot/i);
   });
 });
@@ -671,7 +674,8 @@ test.describe('17. starter times', () => {
       );
       for (const plan of data.plans) {
         for (const step of plan.steps)
-          if (/warten bis er verdoppelt ist/.test(step.text)) {
+          // Valentin's text pass (2026-12-22): "warten, bis …", and every plan feeds the starter.
+          if (/warten, bis er verdoppelt ist/.test(step.text)) {
             expect(step.duration, `${file} ${plan.id}`).toBe('3–6 h');
             steps += 1;
           }
@@ -680,7 +684,8 @@ test.describe('17. starter times', () => {
             expect(segment.duration, `${file} ${plan.id}`).toBe('3–6 h');
       }
     }
-    expect(steps).toBe(16);
+    // 7 recipes × 2 plans; BR-08 (not in the text pass) keeps "warten bis".
+    expect(steps).toBe(14);
   });
 });
 
@@ -704,7 +709,13 @@ test.describe('18. FAQ additions', () => {
 });
 
 test.describe('19. recipe margin notes', () => {
-  const AUTOLYSE = 'autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein.';
+  // Valentin's text pass (2026-12-22): the notes of part 4, in every plan the same
+  // starter note, "der starter" in the autolyse note.
+  const STARTER =
+    'ich setze immer deutlich mehr an. wenn ich 120 g brauche, mache ich etwa 200 g. im glas bleibt immer was hängen, und so reicht es noch für den nächsten starter.';
+  const AUTOLYSE = 'autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein.';
+  const BAGUETTE_AUTOLYSE =
+    'autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein.';
   const SALT =
     'das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon.';
   const BASKET = 'gärkorb großzügig bemehlen';
@@ -715,16 +726,23 @@ test.describe('19. recipe margin notes', () => {
   // The sugar stays in the mixing step (order point 4), so the note names salt and butter.
   const KNEAD =
     'salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet.';
-  const EXPECTED: Record<string, string[]> = {
-    'br-01-weizenbrot': [AUTOLYSE, SALT, FOLD, BASKET],
-    'br-02-vollkornbrot': [
+  const LOAF = [STARTER, AUTOLYSE, SALT, FOLD, BASKET];
+  const SLIDE =
+    'mit geölten fingern bis an den rand schieben. die dellen kommen erst vor dem backen.';
+  const TIN = 'form oder blech gehen auch. ungefähr so groß wie der topf oder etwas größer.';
+  /** Per recipe the notes of every plan, or per plan id where the plans differ. */
+  const EXPECTED: Record<string, string[] | Record<string, string[]>> = {
+    'br-01-weizenbrot': LOAF,
+    'br-02-halbvollkornbrot': [
+      STARTER,
       AUTOLYSE,
       SALT,
       FOLD,
       'dinkel reißt schneller, beim dehnen und falten vorsichtiger sein.',
       BASKET,
     ],
-    'br-03-roggenmischbrot': [
+    'br-03-weizenroggenbrot': [
+      STARTER,
       AUTOLYSE,
       SALT,
       'mit nassen händen arbeiten, roggen macht den teig klebriger.',
@@ -732,28 +750,46 @@ test.describe('19. recipe margin notes', () => {
       BASKET,
     ],
     'br-04-saatenbrot': [
+      STARTER,
       'leinsamen müssen vorher quellen, sonst ziehen sie dem teig das wasser.',
       AUTOLYSE,
       SALT,
       FOLD,
       BASKET,
     ],
-    // Valentin, 2026-12-22: the autolyse note is removed from BR-05 and BR-06; there the
-    // starter is already in the mixing step.
-    'br-05-sauerteig-toast': [KNEAD],
-    'br-06-focaccia': [
-      SALT,
-      FOLD,
-      'mit geölten fingern in die ecken schieben und kleine kuhlen in den teig drücken.',
-    ],
-    'br-07-ciabatta': [
+    'br-05-sauerteig-toast': [
+      STARTER,
       AUTOLYSE,
-      SALT,
-      'nasse hände, sonst klebt alles.',
-      FOLD,
-      'nicht mehr formen, nur teilen. die luft soll im teig bleiben.',
+      KNEAD,
+      'warm heißt bei mir in einer warmen küche oder im ofen, nur mit licht. so 26–28 °C sind gut.',
+      'mit dinkelvollkorn sind es eher 2,5–3,5 h.',
+      'die 15 min ruhe skippe ich sogar meistens.',
     ],
-    'br-08-baguette': [AUTOLYSE, SALT, FOLD, 'naht richtig fest verschließen.'],
+    'br-06-focaccia': {
+      nacht: [STARTER, AUTOLYSE, SALT, FOLD, TIN, SLIDE],
+      tag: [STARTER, AUTOLYSE, SALT, FOLD, SLIDE, TIN],
+    },
+    'br-07-ciabatta': {
+      nacht: [
+        STARTER,
+        AUTOLYSE,
+        SALT,
+        'nasse hände, sonst klebt alles.',
+        FOLD,
+        'schüssel einölen, damit der teig am morgen gut rausrutscht.',
+        'nicht mehr formen, nur teilen. die luft soll im teig bleiben.',
+      ],
+      tag: [
+        STARTER,
+        AUTOLYSE,
+        SALT,
+        'nasse hände, sonst klebt alles.',
+        FOLD,
+        'nicht mehr formen, nur teilen. die luft soll im teig bleiben.',
+      ],
+    },
+    // BR-08 is not part of the text pass.
+    'br-08-baguette': [BAGUETTE_AUTOLYSE, SALT, FOLD, 'naht richtig fest verschließen.'],
   };
 
   test('every plan carries exactly Valentin’s notes, in step order', ({}, testInfo) => {
@@ -769,7 +805,7 @@ test.describe('19. recipe margin notes', () => {
             ...(step.extraNote ? [step.extraNote.text] : []),
           ],
         );
-        expect(found, `${id} ${plan.id}`).toEqual(notes);
+        expect(found, `${id} ${plan.id}`).toEqual(Array.isArray(notes) ? notes : notes[plan.id]);
       }
     }
   });
@@ -777,7 +813,7 @@ test.describe('19. recipe margin notes', () => {
   test('BR-02: the Dinkel note shows only for the Dinkel variants', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name.startsWith('mobile'), 'toggles tested on desktop');
     // Since 2026-12-20 the page opens on Hell mit Weizen (no Dinkel); the link opens a Dinkel one.
-    await open(page, 'rezepte/br-02-vollkornbrot/?variante=standard');
+    await open(page, 'rezepte/br-02-halbvollkornbrot/?variante=standard');
     const note = page.locator('.work-plan__table:not([hidden]) .margin-note', {
       hasText: 'dinkel reißt schneller',
     });
@@ -845,8 +881,8 @@ test.describe('26. Merkhilfe times', () => {
 test.describe('33. times: no times on the home rows, rough totals, recommended plan', () => {
   const RECOMMENDED: Record<string, string | undefined> = {
     'br-01-weizenbrot': 'Über Nacht',
-    'br-02-vollkornbrot': 'Über Nacht',
-    'br-03-roggenmischbrot': 'Über Nacht',
+    'br-02-halbvollkornbrot': 'Über Nacht',
+    'br-03-weizenroggenbrot': 'Über Nacht',
     'br-04-saatenbrot': 'Über Nacht',
     'br-05-sauerteig-toast': 'An einem Tag',
     // Valentin, 2026-12-19: Focaccia and Ciabatta recommend the one-day plan.
@@ -909,7 +945,7 @@ test.describe('34. flour overview and flours, open on the flour page', () => {
   });
 
   test('the recipe link leads to the overview chapter', async ({ page }) => {
-    await open(page, 'rezepte/br-02-vollkornbrot/');
+    await open(page, 'rezepte/br-02-halbvollkornbrot/');
     // Round 12, block 68: the Mehl note under the description.
     await page.locator('[data-flour-overview-note]').click();
     await expect(page).toHaveURL(/\/mehl\/#speisekarte$/);
@@ -925,7 +961,7 @@ test.describe('35. light flours as one entry', () => {
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name.startsWith('mobile'), 'the aside list is desktop only');
-    await open(page, 'rezepte/br-02-vollkornbrot/');
+    await open(page, 'rezepte/br-02-halbvollkornbrot/');
     await expect(
       page.locator('.recipe-toggles [data-axis="basis"][data-value="mild"]'),
     ).toContainText('T65/T55/550 S-Fit');
@@ -937,7 +973,7 @@ test.describe('35. light flours as one entry', () => {
     await page.locator('.recipe-toggles [data-axis="basis"][data-value="herzhaft"]').click();
     await expect(lightRow(page)).toHaveText('Weizenmehl 1050');
 
-    await open(page, 'rezepte/br-03-roggenmischbrot/');
+    await open(page, 'rezepte/br-03-weizenroggenbrot/');
     await expect(lightRow(page)).toContainText(lightFlour);
 
     await open(page, 'rezepte/br-05-sauerteig-toast/');
@@ -953,8 +989,8 @@ test.describe('35. light flours as one entry', () => {
 test.describe('36. every flour variant has a hint', () => {
   for (const id of [
     'br-01-weizenbrot',
-    'br-02-vollkornbrot',
-    'br-03-roggenmischbrot',
+    'br-02-halbvollkornbrot',
+    'br-03-weizenroggenbrot',
     'br-05-sauerteig-toast',
   ]) {
     test(`${id}: one hint per variant, a TODO where there is no note`, async ({ page }) => {

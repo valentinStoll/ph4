@@ -102,7 +102,7 @@ test.describe('built CSS stays flat', () => {
 });
 
 test('numbers and units are glued with a non-breaking space (BR-02 "+30–40 %")', () => {
-  const html = readFileSync(`dist/rezepte/br-02-vollkornbrot/index.html`, 'utf8');
+  const html = readFileSync(`dist/rezepte/br-02-halbvollkornbrot/index.html`, 'utf8');
   expect(html).toContain('40 %');
   expect(html).not.toContain('40 %');
 });

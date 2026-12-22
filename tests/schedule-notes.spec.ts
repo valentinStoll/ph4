@@ -8,7 +8,7 @@ import { basePath } from '../scripts/serve-dist.mjs';
 // tick, clusters fan out (first steepest) and the notes do not share a baseline.
 const RECIPES = [
   'br-01-weizenbrot',
-  'br-02-vollkornbrot',
+  'br-02-halbvollkornbrot',
   'br-04-saatenbrot',
   'br-05-sauerteig-toast',
 ];

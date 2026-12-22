@@ -205,9 +205,11 @@ test.describe('B-104: amount ranges in step texts scale', () => {
     );
   });
 
-  test('BR-02 "10–15 g Wasser" on the page at 0,5× and 2×', async ({ page }, testInfo) => {
+  // Valentin's text pass (2026-12-22) drops the BR-02 sentence with "10–15 g Wasser";
+  // no step names a weighed range any more (the scaling of ranges stays tested above).
+  test.skip('BR-02 "10–15 g Wasser" on the page at 0,5× and 2×', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name.startsWith('mobile'), 'scale control in the aside');
-    await open(page, 'rezepte/br-02-vollkornbrot/');
+    await open(page, 'rezepte/br-02-halbvollkornbrot/');
     const plan = page.locator('.work-plan__table:not([hidden])');
     const normalised = async () =>
       ((await plan.textContent()) ?? '').replace(/⁠/g, '').replace(/ /g, ' ');
@@ -219,13 +221,13 @@ test.describe('B-104: amount ranges in step texts scale', () => {
     expect(await normalised()).toContain('20–30 g Wasser');
   });
 
-  test('BR-02 "10–15 g wasser" on the PDF sheets at 0,5× and 2×', ({}, testInfo) => {
+  test.skip('BR-02 "10–15 g wasser" on the PDF sheets at 0,5× and 2×', ({}, testInfo) => {
     desktopOnly(testInfo);
     for (const plan of ['nacht', 'tag']) {
-      expect(sheetText(`br-02-vollkornbrot-${plan}-0-5x`)).toContain('5–7,5 g wasser');
-      expect(sheetText(`br-02-vollkornbrot-${plan}-2x`)).toContain('20–30 g wasser');
+      expect(sheetText(`br-02-halbvollkornbrot-${plan}-0-5x`)).toContain('5–7,5 g wasser');
+      expect(sheetText(`br-02-halbvollkornbrot-${plan}-2x`)).toContain('20–30 g wasser');
     }
-    expect(sheetText('br-02-vollkornbrot')).toContain('10–15 g wasser');
+    expect(sheetText('br-02-halbvollkornbrot')).toContain('10–15 g wasser');
   });
 });
 
@@ -263,7 +265,7 @@ test.describe('B-105: PDFs follow the flour variant', () => {
     desktopOnly(testInfo);
     expect(sheetText('br-05-sauerteig-toast-dinkelvollkorn')).toContain('Dinkelvollkornmehl');
     expect(sheetText('br-05-sauerteig-toast')).not.toContain('Dinkelvollkornmehl');
-    expect(sheetText('br-03-roggenmischbrot-herzhaft-nacht-1-5x')).toContain('großer laib');
+    expect(sheetText('br-03-weizenroggenbrot-herzhaft-nacht-1-5x')).toContain('großer laib');
   });
 });
 

@@ -8,9 +8,9 @@ import { VIEWPORTS } from '../scripts/viewports.mjs';
 // src/components/ObjectTag.astro, src/lib/tagSwing.ts.
 const PAGES = [
   'rezepte/br-01-weizenbrot/',
-  'rezepte/br-02-vollkornbrot/',
+  'rezepte/br-02-halbvollkornbrot/',
   'starter/',
-  'rezepte/br-03-roggenmischbrot/',
+  'rezepte/br-03-weizenroggenbrot/',
   'rezepte/br-04-saatenbrot/',
   'rezepte/br-05-sauerteig-toast/',
   'rezepte/br-06-focaccia/',

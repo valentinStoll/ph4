@@ -5,7 +5,7 @@ import { glueHyphens } from '../src/lib/typography';
 
 // Review round (docs/review/4-plan.md): focused tests for the P items.
 
-const BR02 = `${basePath()}rezepte/br-02-vollkornbrot/`;
+const BR02 = `${basePath()}rezepte/br-02-halbvollkornbrot/`;
 const SHEET = '#parts-sheet';
 
 const isMobile = (name: string) => name.startsWith('mobile');
@@ -82,7 +82,7 @@ test.describe('P-08: variant, plan and amount kept in the address', () => {
     for (const link of await page.locator('[data-pdf-link]').all()) {
       await expect(link).toHaveAttribute(
         'href',
-        `${basePath()}pdf/br-02-vollkornbrot-herzhaft-weizen-tag-2x.pdf`,
+        `${basePath()}pdf/br-02-halbvollkornbrot-herzhaft-weizen-tag-2x.pdf`,
       );
     }
   });
@@ -173,7 +173,8 @@ test.describe('P-13: parts list head in lowercase', () => {
   const heads: Array<[string, string]> = [
     ['br-05-sauerteig-toast', '1 toastbrot'],
     ['br-06-focaccia', '1 focaccia'],
-    ['br-07-ciabatta', '2 ciabatta'],
+    // Valentin's text pass (2026-12-22): "2 Ciabattas".
+    ['br-07-ciabatta', '2 ciabattas'],
   ];
   for (const [slug, head] of heads) {
     test(`${slug}: "${head}"`, async ({ page }, testInfo) => {

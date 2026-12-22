@@ -104,7 +104,8 @@ test('BR-05 offers both plans (same day first) and shows the duration in the her
   page,
 }) => {
   await openPage(page, BR05);
-  await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText('ca. 12 h');
+  // Valentin's text pass (2026-12-22): BR-05 an einem Tag ca. 11 h.
+  await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText('ca. 11 h');
   await expect(page.getByRole('group', { name: 'plan' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Über Nacht' })).toHaveCount(1);
 });
@@ -116,7 +117,8 @@ test.describe('BR-01', () => {
     await expect(page).toHaveTitle('Weizenbrot · pH4');
     await expect(page.locator('h1')).toHaveText('Weizenbrot');
     await expect(page.locator('.page-hero__code')).toHaveText('BR-01');
-    await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText('ca. 24 h');
+    // Valentin's text pass (2026-12-22): BR-01 über nacht ca. 23 h, an einem Tag ca. 11 h.
+    await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText('ca. 23 h');
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
       new RegExp(`/og/${BR01}\\.jpg$`),
@@ -198,12 +200,12 @@ test.describe('BR-01', () => {
     await oneDay.click();
     await expect(oneDay).toHaveAttribute('aria-pressed', 'true');
     await expect(overnight).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText('ca. 12 h');
+    await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText('ca. 11 h');
     await expect(page.locator('.work-plan__table[data-plan="tag"]')).toBeVisible();
     await expect(page.locator('.work-plan__table[data-plan="nacht"]')).toBeHidden();
     await expect(page.locator('[data-schedule][data-plan="tag"]')).toBeVisible();
     await expect(page.locator('[data-schedule][data-plan="nacht"]')).toBeHidden();
-    await expect(page.locator(SHOWN_CARD)).toContainText('ca. 12 h');
+    await expect(page.locator(SHOWN_CARD)).toContainText('ca. 11 h');
     // Amounts do not depend on the plan.
     const ingredients = defaultIngredients(BR01);
     expect(await visibleAmounts(page)).toEqual(ingredients.map((i) => expectedAmount(i, 1)));
@@ -387,13 +389,13 @@ test.describe('hydration and flour shares', () => {
       mild: ['hydration 68 %'],
       herzhaft: ['hydration 69 %'],
     },
-    'br-02-vollkornbrot': {
+    'br-02-halbvollkornbrot': {
       standard: ['hydration 72 %', 'vollkorn ca. 55 %', 'davon dinkel ca. 20 %'],
       'herzhaft-weizen': ['hydration 73 %', 'vollkorn ca. 55 %'],
       'mild-weizen-dinkel': ['hydration 71 %', 'vollkorn ca. 55 %', 'davon dinkel ca. 20 %'],
       'mild-weizen': ['hydration 72 %', 'vollkorn ca. 55 %'],
     },
-    'br-03-roggenmischbrot': {
+    'br-03-weizenroggenbrot': {
       mild: ['hydration 71 %', 'vollkorn ca. 28 %', 'davon roggen ca. 18 %'],
       herzhaft: ['hydration 72 %', 'vollkorn ca. 28 %', 'davon roggen ca. 18 %'],
     },
@@ -456,7 +458,7 @@ test.describe('hydration and flour shares', () => {
 
   test('the fields follow the variant and the amount', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name.startsWith('mobile'), 'aside list: laptop layout');
-    await openPage(page, 'br-02-vollkornbrot');
+    await openPage(page, 'br-02-halbvollkornbrot');
     const shown = () =>
       page
         .locator(`${ASIDE} [data-bakers-fields]:not([hidden]) .bakers-fields__field`)
@@ -468,12 +470,12 @@ test.describe('hydration and flour shares', () => {
           ),
         );
     // Valentin, 2026-12-20: BR-02 opens on the first button of each row, Hell + Weizen.
-    expect(await shown()).toEqual(EXPECTED['br-02-vollkornbrot']['mild-weizen']);
-    await page.goto(`${recipePath('br-02-vollkornbrot')}?variante=herzhaft-weizen`);
-    expect(await shown()).toEqual(EXPECTED['br-02-vollkornbrot']['herzhaft-weizen']);
+    expect(await shown()).toEqual(EXPECTED['br-02-halbvollkornbrot']['mild-weizen']);
+    await page.goto(`${recipePath('br-02-halbvollkornbrot')}?variante=herzhaft-weizen`);
+    expect(await shown()).toEqual(EXPECTED['br-02-halbvollkornbrot']['herzhaft-weizen']);
 
     // Every amount: computed from the grams shown at that amount (the variant with Dinkel).
-    await page.goto(`${recipePath('br-02-vollkornbrot')}?variante=standard`);
+    await page.goto(`${recipePath('br-02-halbvollkornbrot')}?variante=standard`);
     await page.locator(`${LIST} [data-scale-toggle]`).click();
     const factors = await page
       .locator(`${LIST} [data-recipe-option="factor"]`)
@@ -506,7 +508,7 @@ test.describe('hydration and flour shares', () => {
     if (mobile) {
       // Phones show the small tag at the heading (N1, Valentin 2026-12-21:
       // "viel, viel kleiner"): the sheet number and the drawing, no second row.
-      for (const id of ['br-02-vollkornbrot', 'br-05-sauerteig-toast']) {
+      for (const id of ['br-02-halbvollkornbrot', 'br-05-sauerteig-toast']) {
         await page.goto(recipePath(id));
         await expect(page.locator(`${ASIDE} [data-bakers-fields]:visible`), id).toHaveCount(0);
         await expect(page.locator(`${ASIDE} .title-block__field:visible dt`), id).toHaveText([
@@ -515,7 +517,7 @@ test.describe('hydration and flour shares', () => {
       }
       return;
     }
-    for (const id of ['br-02-vollkornbrot', 'br-05-sauerteig-toast']) {
+    for (const id of ['br-02-halbvollkornbrot', 'br-05-sauerteig-toast']) {
       // Variants with three fields (BR-02 opens on Hell mit Weizen, two fields, since 2026-12-20).
       await page.goto(
         `${recipePath(id)}${id.startsWith('br-05') ? '?variante=dinkelvollkorn' : '?variante=standard'}`,

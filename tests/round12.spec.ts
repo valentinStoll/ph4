@@ -47,7 +47,7 @@ function expectWhole(frames: Awaited<ReturnType<typeof photoFrames>>, where: str
 test.describe('70. photos are never cut', () => {
   for (const path of [
     'rezepte/br-01-weizenbrot/?variante=herzhaft',
-    'rezepte/br-02-vollkornbrot/?variante=standard',
+    'rezepte/br-02-halbvollkornbrot/?variante=standard',
     'rezepte/br-05-sauerteig-toast/',
     'starter/',
   ]) {
@@ -110,7 +110,7 @@ test.describe('70. photos are never cut', () => {
 });
 
 test.describe('68. Mehl note under the description, short arrow at it', () => {
-  for (const slug of ['br-01-weizenbrot', 'br-02-vollkornbrot', 'br-05-sauerteig-toast']) {
+  for (const slug of ['br-01-weizenbrot', 'br-02-halbvollkornbrot', 'br-05-sauerteig-toast']) {
     test(`${slug}: under the description on every width, nothing crossed`, async ({
       page,
     }, testInfo) => {
@@ -169,8 +169,8 @@ test.describe('68. Mehl note under the description, short arrow at it', () => {
 test.describe('77. the Mehl note does not move on a variant switch', () => {
   for (const slug of [
     'br-01-weizenbrot',
-    'br-02-vollkornbrot',
-    'br-03-roggenmischbrot',
+    'br-02-halbvollkornbrot',
+    'br-03-weizenroggenbrot',
     'br-05-sauerteig-toast',
   ]) {
     test(`${slug}: the description keeps the height of the longest, note and body stay put`, async ({
@@ -271,10 +271,15 @@ test.describe('75. variant names "mit" and crumb captions per variant', () => {
   const captions: Array<[string, string, string]> = [
     ['br-01-weizenbrot', 'herzhaft', 'krume vom landbrot'],
     ['br-01-weizenbrot', 'malzig', 'krume vom pain de campagne'],
-    ['br-02-vollkornbrot', 'standard', 'krume vom vollkornbrot, dunkel mit weizen + dinkel'],
-    ['br-02-vollkornbrot', 'mild-weizen', 'krume vom vollkornbrot, hell mit weizen'],
-    ['br-03-roggenmischbrot', 'mild', 'krume vom mischbrot'],
-    ['br-05-sauerteig-toast', 'dinkelvollkorn', 'krume vom dinkelvollkorn'],
+    [
+      'br-02-halbvollkornbrot',
+      'standard',
+      'krume vom halbvollkornbrot, dunkel mit weizen + dinkel',
+    ],
+    ['br-02-halbvollkornbrot', 'mild-weizen', 'krume vom halbvollkornbrot, hell mit weizen'],
+    ['br-03-weizenroggenbrot', 'mild', 'krume vom mischbrot'],
+    // Valentin's text pass (2026-12-22).
+    ['br-05-sauerteig-toast', 'dinkelvollkorn', 'krume vom dinkelvollkorn-toast'],
     ['br-04-saatenbrot', '', 'krume vom saatenbrot'],
     ['br-06-focaccia', '', 'krume von der focaccia'],
   ];
@@ -293,11 +298,11 @@ test.describe('75. variant names "mit" and crumb captions per variant', () => {
   test('BR-02 shows "… mit …" on the page and in the overview links; old ids still work', async ({
     page,
   }) => {
-    await open(page, 'rezepte/br-02-vollkornbrot/?variante=herzhaft-weizen');
+    await open(page, 'rezepte/br-02-halbvollkornbrot/?variante=herzhaft-weizen');
     const caption = page.locator(
       '.recipe-aside__crumb[data-variant="herzhaft-weizen"] .detail-photo__caption',
     );
-    await expect(caption).toHaveText(/krume vom vollkornbrot, dunkel mit weizen$/);
+    await expect(caption).toHaveText(/krume vom halbvollkornbrot, dunkel mit weizen$/);
     await expect(
       page.locator('.recipe-aside__crumb[data-variant="herzhaft-weizen"]'),
     ).not.toHaveAttribute('hidden');
@@ -306,7 +311,7 @@ test.describe('75. variant names "mit" and crumb captions per variant', () => {
     expect(html).not.toContain('Hell · Weizen');
     await open(page, 'mehl/');
     const links = await page
-      .locator('#speisekarte a[href*="br-02-vollkornbrot"]')
+      .locator('#speisekarte a[href*="br-02-halbvollkornbrot"]')
       .evaluateAll((anchors) => anchors.map((a) => (a.textContent ?? '').trim()));
     expect(links).toEqual(
       expect.arrayContaining([

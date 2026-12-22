@@ -5,7 +5,7 @@ import { basePath } from '../scripts/serve-dist.mjs';
 // 2026-12-21: "Fotos am Schnitt, mit Stempel: ja"). src/lib/photoCut.ts.
 // The "entwurf" marks are stamped too; the production build has none, the
 // drafts build checks them.
-const RECIPE = `${basePath()}rezepte/br-02-vollkornbrot/`;
+const RECIPE = `${basePath()}rezepte/br-02-halbvollkornbrot/`;
 const STARTER = `${basePath()}starter/`;
 const isReduced = (name: string) => name.endsWith('-reduced');
 

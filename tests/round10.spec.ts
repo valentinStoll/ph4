@@ -33,7 +33,7 @@ test.describe('62. photos shown whole in their own ratio', () => {
   // one with the photo.
   const CRUMBS: [string, string][] = [
     ['br-01-weizenbrot/?variante=herzhaft', 'src/assets/photos/weizenbrot-krume-mittig.jpg'],
-    ['br-02-vollkornbrot/?variante=standard', 'src/assets/photos/vollkornbrot-krume.jpg'],
+    ['br-02-halbvollkornbrot/?variante=standard', 'src/assets/photos/vollkornbrot-krume.jpg'],
     ['br-05-sauerteig-toast/', 'src/assets/photos/toastscheibe-quadrat.jpg'],
   ];
 
