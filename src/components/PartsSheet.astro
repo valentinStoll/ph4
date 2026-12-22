@@ -9,6 +9,10 @@
  * statically): pure CSS, no script needed for the closed bar, so it is there
  * on the very first paint. Without JS a <noscript><style> in BaseLayout turns
  * the bar off and the stacked list back on. Mobile only (≤767px).
+ *
+ * N5-04b (Valentin, 2026-12-22): the bar can be pulled up and the open
+ * sheet pulled down at its bar; the sheet follows the finger
+ * (src/lib/partsSheet.ts). Tapping works as before.
  */
 import { DEFAULT_YIELD_LABEL, formatIngredientCount, formatYield } from '../lib/scaling';
 import type { RecipeVariant } from '../lib/recipes';
@@ -193,6 +197,23 @@ const initialCount = variants.find((variant) => variant.id === activeVariant)?.i
       border-top: var(--rule) solid var(--ink);
       background: var(--ink);
       color: var(--paper);
+    }
+
+    /* N5-04b: a pull on either bar moves the sheet, never the page. */
+    .parts-bar,
+    .parts-sheet__close {
+      touch-action: none;
+    }
+
+    /* While the finger holds the sheet (and while it runs out after a pull)
+     * the script places it; the dimming follows the opening. */
+    .parts-sheet[data-state='dragging'] {
+      transition: none;
+    }
+
+    .parts-sheet[data-state='dragging']::backdrop {
+      opacity: var(--parts-sheet-open, 1);
+      transition: none;
     }
 
     .parts-sheet__body {
