@@ -1,0 +1,200 @@
+---
+/**
+ * One stipple film (crumb, scoring, starter, sieve): the same behaviour as
+ * the loaf of the home page (src/components/OvenSpringLoaf.astro).
+ * It shows its first moment, plays once when it comes into view, and a tap on
+ * the finished film plays it again. With reduced motion, without scripting
+ * and when the dots cannot be loaded, the last frame is one image and nothing
+ * is drawn. Dots: public/assets/films/ (written by
+ * src/aesthetik/nacht/grafiken/make/); painter: src/lib/stippleFilm.ts.
+ *
+ * States on the element (`data-film-state`): none while the dots load,
+ * `first`, `playing`, `done`, and `still` when the dots could not be loaded.
+ */
+interface Props {
+  /** Site path of the dots file (base is added here). */
+  dots: string;
+  /** Site path of the last frame as an image (base is added here). */
+  still: string;
+  /** Frame size of the film, for the box's ratio. */
+  width: number;
+  height: number;
+  /** German text alternative. */
+  label: string;
+  class?: string;
+}
+
+import { withBase } from '../lib/url';
+
+const { dots, still, width, height, label, class: extraClass } = Astro.props;
+---
+
+<div
+  class:list={['stipple-film', extraClass]}
+  style={`--film-still: url(${withBase(still)}); aspect-ratio: ${width} / ${height}`}
+  data-stipple-film
+  data-film-src={withBase(dots)}
+  role="img"
+  aria-label={label}
+>
+  <canvas class="stipple-film__dots" aria-hidden="true"></canvas>
+</div>
+
+<style>
+  .stipple-film {
+    position: relative;
+    width: 100%;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    /* The dots take the ink of the page. */
+    color: var(--ink);
+    mix-blend-mode: multiply;
+    cursor: pointer;
+  }
+
+  .stipple-film__dots {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* The last frame as an image, where nothing is drawn. */
+  .stipple-film[data-film-state='still'] {
+    background-image: var(--film-still);
+  }
+
+  @media (scripting: none) {
+    .stipple-film {
+      background-image: var(--film-still);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stipple-film {
+      background-image: var(--film-still);
+      cursor: auto;
+    }
+
+    .stipple-film__dots {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { REDUCED_MOTION_QUERY, onEachPageLoad } from '../lib/pageInit';
+  import { createFilmPainter, parseStippleFilm, type StippleFilm } from '../lib/stippleFilm';
+
+  /** The first moment is seen for a while before the film starts. */
+  const REST_BEFORE_PLAY_MS = 500;
+  /** How much of the film must be in view before it plays. */
+  const IN_VIEW_SHARE = 0.5;
+  /** Dots are never drawn finer than this many canvas px per frame px. */
+  const MAX_SCALE = 2;
+
+  const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
+  const loaded = new Map<string, Promise<StippleFilm>>();
+  async function fetchFilm(source: string): Promise<StippleFilm> {
+    const response = await fetch(source);
+    if (!response.ok) throw new Error(`stipple film: ${response.status}`);
+    return parseStippleFilm(await response.arrayBuffer());
+  }
+  /** One download per page visit, also when a film is shown twice. */
+  function loadFilm(source: string): Promise<StippleFilm> {
+    let film = loaded.get(source);
+    if (!film) {
+      film = fetchFilm(source);
+      loaded.set(source, film);
+    }
+    return film;
+  }
+
+  function inkOf(element: HTMLElement): [number, number, number] {
+    const parts = getComputedStyle(element).color.match(/[\d.]+/g) ?? [];
+    return [Number(parts[0] ?? 0), Number(parts[1] ?? 0), Number(parts[2] ?? 0)];
+  }
+
+  onEachPageLoad('[data-stipple-film]', (root) => {
+    const canvas = root.querySelector('canvas');
+    const source = root.dataset.filmSrc;
+    // With reduced motion the stylesheet shows the last frame as an image.
+    if (!canvas || !source || reducedMotion.matches) return;
+
+    let stopped = false;
+    let frame = 0;
+    let timer: number | undefined;
+    let observer: IntersectionObserver | undefined;
+    let resizeObserver: ResizeObserver | undefined;
+    let onClick: (() => void) | undefined;
+
+    loadFilm(source)
+      .then((film) => {
+        if (stopped) return;
+        let progress = 0;
+        let painter = null as ReturnType<typeof createFilmPainter>;
+
+        /** Fits the canvas to its box and draws the current moment. */
+        function fit() {
+          const width = Math.min(
+            Math.round(film.frameWidth * MAX_SCALE),
+            Math.round(root.clientWidth * window.devicePixelRatio),
+          );
+          if (!width || width === canvas!.width) return;
+          canvas!.width = width;
+          canvas!.height = Math.round((width * film.frameHeight) / film.frameWidth);
+          painter = createFilmPainter(film, canvas!, inkOf(root));
+          painter?.paint(progress);
+        }
+
+        function play() {
+          // Paint the first moment at once, so `playing` never shows the last
+          // frame of the run before.
+          progress = 0;
+          painter?.paint(progress);
+          root.dataset.filmState = 'playing';
+          const start = performance.now();
+          const tick = (now: number) => {
+            progress = Math.min(1, Math.max(0, (now - start) / film.durationMs));
+            painter?.paint(progress);
+            if (progress < 1) frame = requestAnimationFrame(tick);
+            else root.dataset.filmState = 'done';
+          };
+          frame = requestAnimationFrame(tick);
+        }
+
+        fit();
+        if (!painter) throw new Error('stipple film: no canvas');
+        root.dataset.filmState = 'first';
+        resizeObserver = new ResizeObserver(fit);
+        resizeObserver.observe(root);
+
+        observer = new IntersectionObserver(
+          (entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            observer?.disconnect();
+            timer = window.setTimeout(play, REST_BEFORE_PLAY_MS);
+          },
+          { threshold: IN_VIEW_SHARE },
+        );
+        observer.observe(root);
+
+        onClick = () => {
+          if (root.dataset.filmState === 'done') play();
+        };
+        root.addEventListener('click', onClick);
+      })
+      .catch(() => {
+        if (!stopped) root.dataset.filmState = 'still';
+      });
+
+    return () => {
+      stopped = true;
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      observer?.disconnect();
+      resizeObserver?.disconnect();
+      if (onClick) root.removeEventListener('click', onClick);
+    };
+  });
+</script>
