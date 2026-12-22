@@ -243,8 +243,24 @@ const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
     /* Clear gap before the first topic, so the 34px section heading and
      * the 48px topic heading do not read as one heading (B-096). */
     .home-lessons__key {
-      gap: 0 20px;
+      gap: 0 8px;
       margin-bottom: 28px;
+    }
+
+    /* The three kinds stay on one line on phones (full review): tighter
+     * inside, and below 380px without the counts. */
+    .home-lessons__kind {
+      gap: 5px;
+    }
+
+    .home-lessons__kind-count {
+      margin-left: -2px;
+    }
+
+    @media (max-width: 379px) {
+      .home-lessons__kind-count {
+        display: none;
+      }
     }
 
     .home-lessons__topic + .home-lessons__topic {
@@ -286,5 +302,25 @@ const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
   .home-lessons:has(.home-lessons__kind-input[value='faustregel']:checked)
     .home-lessons__item[data-faq-kind='faustregel'] {
     display: block;
+  }
+
+  /* Rules only between the questions that show: with a tick set, a question
+   * has its rule above only if a showing question of its topic stands before
+   * it, so no rule lies directly under a topic heading (full review). */
+  .home-lessons:has(.home-lessons__kind-input:checked) .home-lessons__item {
+    border-top-style: none;
+    border-bottom-style: none;
+  }
+
+  .home-lessons:has(.home-lessons__kind-input[value='ging schief']:checked)
+    .home-lessons__item[data-faq-kind='ging schief']
+    ~ .home-lessons__item,
+  .home-lessons:has(.home-lessons__kind-input[value='abkürzung']:checked)
+    .home-lessons__item[data-faq-kind='abkürzung']
+    ~ .home-lessons__item,
+  .home-lessons:has(.home-lessons__kind-input[value='faustregel']:checked)
+    .home-lessons__item[data-faq-kind='faustregel']
+    ~ .home-lessons__item {
+    border-top-style: solid;
   }
 </style>
