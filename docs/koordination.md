@@ -23,7 +23,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 |---|---|---|
 | E1 Rezeptseite Bilder (Opus) | N2-02, N4-02, N2-04, K-4, N9-10, N9-11, N4-03 if clean | recipe head/photo/crumb, step drawings + bake step, hydration field, margin notes, [slug].astro (these spots), shared stipple-film runtime in src/lib/, recipe tests |
 | E2 Startseite + Equipment (Opus) | N4-01, N8-01b, N8-02, N8-07, N4-06 | home sections, HomeIntro, HomeLessons (N4-06), about, tool wall, EquipmentFigure + data, home tests |
-| E3 Starter + Mehl + PDF (Opus) | N2-01b, N2-03, N4-05 (+starter head) if clean, Z-04b on /mehl/, N6-A, N9-05, N9-08 | StarterJar + starter head, home jar only, /mehl/ components, src/pages/pdf/[sheet].astro + PDF script, tests |
 
 ## Anfragen
 
@@ -33,6 +32,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| E3 Starter + Mehl + PDF (Opus) | N6-A + N9-05 + N9-08, N2-01b, N2-03, Z-04b on /mehl/; N4-05 left out | 5636584, a3910a2, 9393ff3, 34b6694, 0eed364, c4a2261, 48267df |
 | I3 Integration (Opus) | gates, home baselines (loaf), manifest, text docs, full suite | b2a1303, 62a493e, e052b04, 3c977d7 |
 | L Livegang-Vorbereitung (Opus) | Impressum, footer, domain default, licence, privacy drafts, runbook | 1816567, 72333c4, c724052, 1d5bcb9, e8c2176, ec8b0c7 |
 | W3 Kleinkram (Opus) | autolyse note, tag shadow, starter lagerung + caption, sieve mark, PDF digits | d1eaf1a, 9497d29, 41cc3c6, 2f1f76c, 6f5b618, 749e2ea |

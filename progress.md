@@ -1931,3 +1931,11 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Wave 2: E4 Rezeptseite Interaktion (N5-02b, N5-03c, N5-04b, N7-03b, landscape bake mode with a quiet hint), E5 global (Z-01, Z-02, Z-03 decided: take it, harmless, Z-04b rules, Z-05 + N9-03 footer, Z-07, Z-08, N9-07, N9-12, N7-07, T-07, T-10, N4-08 verified, N4-09, N8-05, N8-08 merged with Impressum, texture origin note in CONTENT-LICENSE).
 - Wave 3: F phone pass (Fable) over everything; then I4 integration + full suite; report.
 - Not built (Valentin): textures background change, N4-04, N5-01 (stays), Z-06, N7-01 portrait/N7-02/04/06, N7-03a, N8-03, N8-04, N8-06, N9-01/02/04/06/09, PDF variants B/C.
+
+### E3 Starter + Mehl + PDF done
+- 5636584 PDF sheet A for all 150 sheets (DrawingSheet, SheetSchedule, sheetModel, fit script; title = bread/variant name, no "mehl:" line where the variant is the bread name; BR-02 keeps "Vollkornbrot" + mehl field because its variants are flour mixes; 11,9 MB instead of 29 MB) with N9-05 punch mark and N9-08 real mm grid; a3910a2 + 9393ff3 stippled starter jar (N2-01b) on /starter/ and home, lines "gefüttert / verdoppelt / fällt wieder zusammen" follow the film; 34b6694 sieve film (N2-03) at the foot of chapter 01 beside "Wie stark ein Mehl ist …"; 0eed364 Z-04b square cards on /mehl/ only; c4a2261 TEXTE.md; 48267df regression test fix.
+- LEFT OUT: N4-05 and the black starter head (condition not met: the 250 px drawing does not fit beside the heading in a band; on /starter/ tag and plate hang over the band edge; would need a PageHero rebuild). Prototype shots .shots/einbau-nacht/e3/proto-n405-*.
+- Mistake: 0eed364 staged all of tests/round7.spec.ts incl. E1's unfinished hunks (told E1).
+- For I4: baselines pdf-br-01, starter, home (mask + E2); manifest (StarterJar, public/assets/films/, all pdf pages, mehl, starter, index). public/pdf/concrete-print.jpg now unused. scripts/texte-durchsicht.mjs still refers to old PDF tip rows.
+- Question for Valentin: BR-05 sheet title is just the variant name, e.g. "Dinkelvollkorn" — ok?
+- Copy e3.
