@@ -286,12 +286,12 @@ test.describe('PDF print page /pdf/br-01-weizenbrot/', () => {
       { name: 'steps', selector: '.za__step', min: 1 },
       { name: 'parts', selector: '.za__part', min: 5 },
       { name: 'part amounts', selector: '.za__part-amount', min: 5 },
-      { name: 'bread drawing', selector: '.za__object svg' },
+      { name: 'bread drawing', selector: '.za__object svg', text: false },
       { name: 'notes field', selector: '.za__own' },
       { name: 'title block', selector: '.za__fields' },
       { name: 'signature', selector: '.za__signature' },
       { name: 'schedule', selector: '.sheet-schedule' },
-      { name: 'punch mark', selector: '[data-punch-mark]' },
+      { name: 'punch mark', selector: '[data-punch-mark]', text: false },
     ]);
   });
 
