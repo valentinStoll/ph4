@@ -36,6 +36,7 @@ import {
   type ScaleFactor,
 } from '../../lib/scaling';
 import { withBase } from '../../lib/url';
+import HandDigits from '../../components/HandDigits.astro';
 
 export const getStaticPaths = (async () => {
   const recipes = await getVisibleRecipes();
@@ -164,15 +165,21 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
             >
               <span>{line.partLabel && <span class="underline">{line.partLabel}</span>}</span>
               <span>
-                {line.duration && <span class="line__duration">{glueUnits(line.duration)}</span>}
+                {line.duration && (
+                  <span class="line__duration">
+                    <HandDigits text={glueUnits(line.duration)} />
+                  </span>
+                )}
                 {segments[index].map((segment) =>
                   segment.ringed ? (
-                    <span class="ring">{segment.text}</span>
+                    <span class="ring">
+                      <HandDigits text={segment.text} />
+                    </span>
                   ) : (
                     segment.text.split(SHEET_PART_SEPARATOR).map((part, partIndex) => (
                       <>
                         {partIndex > 0 && <br />}
-                        {part}
+                        <HandDigits text={part} />
                       </>
                     ))
                   ),
@@ -183,8 +190,14 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
         </div>
         <p class="closing">{SITE_NOTES.closing.toLowerCase()}</p>
         {/* Without a fitting note the tip is a TODO(valentin) placeholder: left out. */}
-        {!tip.isPlaceholder && <p class="tip">{`${TIP_PREFIX}${glueUnits(tip.text)}`}</p>}
-        <p class="signature">– Valentin, {signature}</p>
+        {!tip.isPlaceholder && (
+          <p class="tip">
+            <HandDigits text={`${TIP_PREFIX}${glueUnits(tip.text)}`} />
+          </p>
+        )}
+        <p class="signature">
+          <HandDigits text={`– Valentin, ${signature}`} />
+        </p>
       </main>
     </div>
   </body>
@@ -397,6 +410,12 @@ const title = `${recipe.title} (PDF) · ${SITE_NAME}`;
     line-height: 1.2;
     color: var(--accent);
     transform: rotate(-2deg);
+  }
+
+  /* Digits in the hand as plain figures (src/components/HandDigits.astro):
+   * without the contextual alternates "240" is never "24 0" (N6-P01). */
+  .hand-digits {
+    font-feature-settings: 'calt' 0;
   }
 
   .signature {

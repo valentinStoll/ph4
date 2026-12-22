@@ -1,0 +1,19 @@
+---
+/**
+ * Text in the handwriting with its digits set as plain figures: every run of
+ * digits gets the class `hand-digits`, which turns the font's contextual
+ * alternates (`calt`) off. The hand (Leonie Handschrift) picks a variant of a
+ * glyph by its neighbour; after a 2 it set a raised 4 with a wide gap, so
+ * "240 °C" read "24 0 °C" on the PDF sheets (N6-P01; Valentin, 2026-12-22:
+ * '"24 0 °C" im Ciabatta-PDF: bitte beheben.'). The letters keep their
+ * variants; a style that uses this component sets the class.
+ */
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const parts = text.split(/(\d+)/);
+---
+
+{parts.map((part, index) => (index % 2 === 1 ? <span class="hand-digits">{part}</span> : part))}
