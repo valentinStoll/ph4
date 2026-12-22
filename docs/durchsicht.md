@@ -112,5 +112,6 @@ Was noch offen ist:
 
 - Neu: `tests/durchsicht.spec.ts` (Pfeile, Tablet, FAQ-Filter, Legende, Zutatennamen).
 - Angepasst: `tests/mehl-seite.spec.ts` erwartet das Vorschaubild der Mehl-Seite jetzt als `.jpg` (TF hat die Vorschaubilder von PNG auf JPG umgestellt).
+- Angepasst: `tests/round7.spec.ts`, Test „43. Vollkorn variant boxes“. Er verkleinert das Fenster auf 784 px und las die zwei Kästchen nacheinander. Mit der neuen Tablet-Anordnung lag manchmal ein Umbruch dazwischen (etwa 1 von 10 Läufen). Jetzt liest er beide in einem Zug.
 - `tests/aesthetik-echtheit.spec.ts`, Test „the gallery links to it“: läuft nur mit dem Ästhetik-Build, nicht mit dem normalen. Kein Fehler der Seite.
 - Bild-Baselines (`tests/regression.spec.ts-snapshots/`) habe ich nicht erneuert. Welche jetzt abweichen, steht im Bericht der Durchsicht.
