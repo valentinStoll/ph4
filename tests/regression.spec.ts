@@ -1,6 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
+import { GENERAL_FAQ_TOPICS } from '../src/lib/faqTopics';
 
 // Regression guard for the four key pages (home, starter, BR-01, PDF print
 // page) at 1512x860 (project "laptop") and 390x844 (project "mobile").
@@ -104,8 +105,8 @@ test.describe('home /', () => {
       { name: 'recipe rows', selector: '.recipe-row', min: 3 },
       { name: 'recipe codes', selector: '.recipe-row__code', min: 3 },
       { name: 'lessons heading', selector: '.home-lessons__heading' },
-      // Review round (P-06): five topics since "Mehl" was removed.
-      { name: 'lesson topics', selector: '.home-lessons__topic', min: 5 },
+      // One topic per group of the general FAQ (FQ1: four groups).
+      { name: 'lesson topics', selector: '.home-lessons__topic', min: GENERAL_FAQ_TOPICS.length },
       { name: 'lesson items', selector: '.home-lessons__item', min: 3 },
       { name: 'about heading', selector: '[data-home-section="about"] h2' },
       { name: 'about text', selector: '.home-about__text' },
