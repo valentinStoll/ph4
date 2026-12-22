@@ -1,0 +1,921 @@
+---
+/**
+ * Test page /aesthetik/nacht/texturen/ (night round, order 1; Valentin,
+ * 2026-12-22: "Such im Web nach frei nutzbaren Texturen, lade Kandidaten
+ * herunter, notiere Quelle und Lizenz und zeig sie mir auf einer Testseite
+ * direkt auf meiner Seite eingesetzt, auch kombiniert.").
+ *
+ * The stage shows the real pages of the site in frames. A script of this page
+ * adds a <style> element to the framed document (same origin) and so lays the
+ * chosen textures over the real surfaces. The site itself is untouched.
+ * Tiles: ./assets/, made by ./make-textures.mjs. Sources and licences:
+ * ./QUELLEN.md. All texts are working texts, marked "entwurf".
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { withBase } from '../../../lib/url';
+import tileSizes from './tiles.json';
+import type { TileUrls } from './textureCss';
+import {
+  STAGE_PAGES,
+  TILE_SOURCES,
+  VARIANTS,
+  tilesOf,
+  type StagePage,
+  type TextureLayer,
+  type TileName,
+} from './variants';
+
+const assetUrls = import.meta.glob<string>('./assets/*.{avif,webp}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const tileNames = Object.keys(TILE_SOURCES) as TileName[];
+const tileUrls = Object.fromEntries(
+  tileNames.map((name) => [
+    name,
+    { avif: assetUrls[`./assets/${name}.avif`], webp: assetUrls[`./assets/${name}.webp`] },
+  ]),
+) as Record<TileName, TileUrls>;
+
+const pageUrls = Object.fromEntries(
+  STAGE_PAGES.map((page) => [page.key, withBase(page.path)]),
+) as Record<StagePage, string>;
+
+/** What the script of the stage needs, handed over as JSON. */
+const stageConfig = {
+  tiles: tileUrls,
+  pages: pageUrls,
+  variants: Object.fromEntries(
+    VARIANTS.map((variant) => [
+      variant.id,
+      { name: variant.name, page: variant.page, layers: variant.layers },
+    ]),
+  ) as Record<string, { name: string; page: StagePage; layers: TextureLayer[] }>,
+};
+
+const singles = VARIANTS.filter((variant) => variant.kind === 'single');
+const combos = VARIANTS.filter((variant) => variant.kind === 'combo');
+
+const kilobytes = (bytes: number) => `${Math.round(bytes / 1024)} kB`;
+
+/** Ground a tile lies on in its swatch: wall, sheet or ink. */
+function swatchGround(tile: TileName): 'wall' | 'sheet' | 'ink' {
+  if (tile.startsWith('wall-')) return 'wall';
+  return tile.startsWith('ink-') ? 'ink' : 'sheet';
+}
+
+function swatchStyle(tile: TileName, size: number): string {
+  const urls = tileUrls[tile];
+  return `background-image: image-set(url("${urls.avif}") type("image/avif"), url("${urls.webp}") type("image/webp")); background-size: ${size}px ${size}px;`;
+}
+
+/** Tile edge on the page per tile of a variant (the first layer that uses it). */
+function swatches(layers: TextureLayer[]): { tile: TileName; size: number }[] {
+  const seen = new Map<TileName, number>();
+  for (const layer of layers) if (!seen.has(layer.tile)) seen.set(layer.tile, layer.size);
+  return [...seen].map(([tile, size]) => ({ tile, size }));
+}
+
+const TOP_PICKS = [
+  {
+    id: 'T-01',
+    place: 'Wand, alle Seiten',
+    reason:
+      'Der kleinste Schritt mit der größten Wirkung. Die Wand ist danach Beton und keine graue Wolke mehr, und nichts lenkt vom Inhalt ab.',
+  },
+  {
+    id: 'T-09',
+    place: 'Typenschild der Starter-Seite, wenn du magst auch die schwarzen Köpfe',
+    reason:
+      'Das Schild wird ein Gegenstand. Schwarz bekommt eine Oberfläche, ohne dass die Schrift schlechter lesbar ist.',
+  },
+  {
+    id: 'T-02',
+    place: 'Wand, statt T-01, wenn es mutiger sein darf',
+    reason:
+      'Die Fassung mit dem stärksten ersten Eindruck. Fugen und Ankerlöcher erkennt jeder sofort als Sichtbeton, und die Fugen stehen auf dem Raster der Seite.',
+  },
+];
+
+const NOT_SHOWN = [
+  'Terrazzo 004 und 005 (ambientCG): als Wand zu laut, wirkt wie ein Tarnmuster.',
+  'Concrete Floor Worn 001 (Poly Haven): dunkler, verkratzter Boden für das Schwarz. Der Stahl passt besser zum Schild.',
+  'Wood Textured Concrete (Poly Haven): grobe Bretter, wie F2b aus der zweiten Echtheits-Runde.',
+  'Concrete 014, 016 und 046, Plaster 001, Plaster Grey 04, White Stucco, Plastered Wall 04: wolkig wie der Beton von heute, kein Gewinn.',
+  'Cardboard 004 und Paper 005 (ambientCG): Wellpappe und geknittertes Packpapier. Beide leben von der braunen Farbe, in Grau bleibt wenig.',
+  'Hessian 230 (Poly Haven) und Fabric 066 (ambientCG): Jute und grobes Gewebe, das Muster flimmert in kleinen Flächen.',
+];
+---
+
+<BaseLayout
+  title="Texturen"
+  description="Testseite: frei nutzbare Texturen, direkt auf den Seiten eingesetzt."
+  noindex
+>
+  <div class="page tex tex--head">
+    <header>
+      <p class="t-mono tex__kicker">
+        <a href={withBase('/aesthetik/nacht/')}>nachtrunde</a>, testseite, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="tex__title">Texturen</h1>
+      <p class="tex__lead">
+        Zehn Texturen aus dem Netz, alle frei nutzbar (CC0, ohne Nennung, auch gewerblich). Jede
+        liegt hier direkt auf deinen echten Seiten. Wähle unten eine Seite und eine Variante. Alle
+        Texturen sind grau: Die Farbe kommt weiter von den Tönen der Seite.
+        <span class="draft-tag">entwurf</span>
+      </p>
+    </header>
+    <nav class="tex__index" aria-label="Inhalt dieser Seite">
+      <ol class="t-mono">
+        <li>
+          <a href="#auf-der-seite">auf der seite ansehen</a>
+        </li>
+        <li>
+          <a href="#einzeln">einzeln: t-01 bis t-10</a>
+        </li>
+        <li>
+          <a href="#kombiniert">kombiniert: k-1 bis k-4</a>
+        </li>
+        <li>
+          <a href="#urteil">mein urteil</a>
+        </li>
+        <li>
+          <a href="#nicht-gezeigt">angesehen, nicht gezeigt</a>
+        </li>
+        <li>
+          <a href="#fragen">fragen an valentin</a>
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <section
+    class="tex-stage"
+    id="auf-der-seite"
+    aria-labelledby="tex-stage-title"
+    data-tex-stage
+    data-width="desktop"
+    data-config={JSON.stringify(stageConfig)}
+  >
+    <div class="page">
+      <h2 class="tex__heading" id="tex-stage-title">
+        Auf der Seite
+      </h2>
+      <div class="tex-stage__controls">
+        <fieldset class="tex-choice">
+          <legend class="t-mono">seite</legend>
+          <div class="tex-choice__row">
+            {STAGE_PAGES.map((page, index) => (
+              <label class="tex-chip">
+                <input
+                  class="visually-hidden"
+                  type="radio"
+                  name="tex-page"
+                  value={page.key}
+                  checked={index === 0}
+                />
+                <span class="t-mono">{page.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="tex-choice tex-choice--width">
+          <legend class="t-mono">breite</legend>
+          <div class="tex-choice__row">
+            <label class="tex-chip">
+              <input
+                class="visually-hidden"
+                type="radio"
+                name="tex-width"
+                value="desktop"
+                checked
+              />
+              <span class="t-mono">ganze breite</span>
+            </label>
+            <label class="tex-chip">
+              <input class="visually-hidden" type="radio" name="tex-width" value="handy" />
+              <span class="t-mono">handy 390, heute daneben</span>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="tex-choice tex-choice--variant">
+          <legend class="t-mono">variante</legend>
+          <div class="tex-choice__row">
+            <label class="tex-chip">
+              <input
+                class="visually-hidden"
+                type="radio"
+                name="tex-variant"
+                value="heute"
+                checked
+              />
+              <span class="t-mono">heute</span>
+            </label>
+            {VARIANTS.map((variant) => (
+              <label class="tex-chip" title={variant.name}>
+                <input class="visually-hidden" type="radio" name="tex-variant" value={variant.id} />
+                <span class="t-mono">{variant.id.toLowerCase()}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+      <div class="tex-stage__status">
+        <p class="tex-stage__now" aria-live="polite" data-tex-now>
+          heute: die Seite, wie sie ist
+        </p>
+        <button
+          type="button"
+          class="tex-stage__compare t-mono"
+          aria-pressed="false"
+          data-tex-compare
+        >
+          kurz heute zeigen
+        </button>
+      </div>
+    </div>
+
+    <div class="tex-stage__frames">
+      <figure class="tex-frame tex-frame--before" data-tex-frame="before">
+        <figcaption class="t-mono">heute</figcaption>
+        <iframe
+          title="Die Seite, wie sie heute ist"
+          loading="lazy"
+          data-tex-iframe="before"
+        ></iframe>
+      </figure>
+      <figure class="tex-frame tex-frame--after" data-tex-frame="after">
+        <figcaption class="t-mono" data-tex-after-label>
+          heute
+        </figcaption>
+        <iframe
+          title="Die Seite mit der gewählten Textur"
+          src={pageUrls.start}
+          loading="lazy"
+          data-tex-iframe="after"
+        ></iframe>
+      </figure>
+    </div>
+    <div class="page">
+      <p class="t-mono tex-stage__hint">
+        die rahmen zeigen die echten seiten. du kannst darin scrollen und klicken. im
+        handy-vergleich scrollen beide rahmen zusammen.
+      </p>
+    </div>
+  </section>
+
+  <div class="page tex tex--body">
+    {[
+      { id: 'einzeln', title: 'Einzeln', list: singles },
+      { id: 'kombiniert', title: 'Kombiniert', list: combos },
+    ].map((group) => (
+      <section class="tex__group" id={group.id} aria-labelledby={`tex-${group.id}-title`}>
+        <h2 class="tex__heading" id={`tex-${group.id}-title`}>
+          {group.title}
+        </h2>
+        <ul class="tex__cards">
+          {group.list.map((variant) => (
+            <li class="tex-card" id={variant.id.toLowerCase()}>
+              <div class="tex-card__swatches">
+                {swatches(variant.layers).map(({ tile, size }) => (
+                  <span
+                    class:list={[
+                      'tex-card__swatch',
+                      `tex-card__swatch--${swatchGround(tile)}`,
+                      { 'tex-card__swatch--blueprint': variant.id === 'K-4' },
+                    ]}
+                    style={swatchStyle(tile, tile === 'wall-panels' ? 1200 : size)}
+                  />
+                ))}
+              </div>
+              <p class="t-mono tex-card__id">
+                {variant.id.toLowerCase()} · {variant.verdict}
+              </p>
+              <h3 class="tex-card__name">{variant.name}</h3>
+              <p class="tex-card__text">
+                {variant.what} {variant.why} <span class="draft-tag">entwurf</span>
+              </p>
+              <p class="tex-card__text tex-card__cost">Aufwand: {variant.cost}</p>
+              <ul class="t-mono tex-card__sources">
+                {tilesOf(variant).map((tile) => (
+                  <li>
+                    <a href={TILE_SOURCES[tile].url} rel="noopener noreferrer">
+                      {TILE_SOURCES[tile].asset}
+                    </a>
+                    , {TILE_SOURCES[tile].library}, cc0 · {tileSizes[tile].edge} px ·{' '}
+                    {kilobytes(tileSizes[tile].avif)}
+                  </li>
+                ))}
+              </ul>
+              <button type="button" class="tex-card__show t-mono" data-tex-show={variant.id}>
+                auf der seite zeigen
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section class="tex__group" id="urteil" aria-labelledby="tex-urteil-title">
+      <h2 class="tex__heading" id="tex-urteil-title">
+        Mein Urteil
+      </h2>
+      <ol class="tex__picks">
+        {TOP_PICKS.map((pick) => (
+          <li>
+            <p class="t-mono">
+              <a href={`#${pick.id.toLowerCase()}`}>{pick.id.toLowerCase()}</a> · {pick.place}
+            </p>
+            <p class="tex__pick-reason">
+              {pick.reason} <span class="draft-tag">entwurf</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+      <p class="tex__note">
+        Zusammen ist das K-1: Beton mit Korn, Mehl als Papier, Stahl am Schild. Mehr als drei
+        Materialien würde ich nicht nehmen, K-3 zeigt warum. Eine neue Wand ersetzt die zwei
+        Beton-Dateien von heute. Das wandernde Licht im Beton fällt dann weg, weil es aus zwei
+        überblendeten Schichten besteht.
+        <span class="draft-tag">entwurf</span>
+      </p>
+    </section>
+
+    <section class="tex__group" id="nicht-gezeigt" aria-labelledby="tex-rest-title">
+      <h2 class="tex__heading" id="tex-rest-title">
+        Angesehen, nicht gezeigt
+      </h2>
+      <ul class="tex__plain-list">
+        {NOT_SHOWN.map((line) => (
+          <li>{line}</li>
+        ))}
+        <li>
+          Nicht frei gefunden: Lichtpauspapier, Transparentpapier, Zeitungspapier, Backpapier. K-4
+          mischt die Lichtpause deshalb aus Papierfaser und dem Blau der Seite.
+        </li>
+      </ul>
+      <p class="tex__note">
+        Quellen:{' '}
+        <a href="https://ambientcg.com" rel="noopener noreferrer">
+          ambientCG
+        </a>{' '}
+        und
+        <a href="https://polyhaven.com" rel="noopener noreferrer">
+          Poly Haven
+        </a>
+        . Beide geben alles unter CC0 1.0 frei. Geprüft am 22.12.2026 auf den Lizenzseiten selbst.
+        Name, Urheber, Größe und Bearbeitung je Datei stehen in{' '}
+        <code>src/aesthetik/nacht/texturen/QUELLEN.md</code>.
+      </p>
+    </section>
+
+    <section class="tex__group" id="fragen" aria-labelledby="tex-fragen-title">
+      <h2 class="tex__heading" id="tex-fragen-title">
+        Fragen an Valentin
+      </h2>
+      <ol class="tex__plain-list tex__plain-list--numbered">
+        <li>Wand: T-01, T-02, T-03, T-04 oder heute?</li>
+        <li>Blätter: T-05, T-06, T-07 oder heute?</li>
+        <li>Schwarz: Stahl (T-09), Mehlstaub (T-10) oder heute?</li>
+        <li>Wenn Stahl: nur am Typenschild oder auch an den schwarzen Köpfen der Listen?</li>
+        <li>Leinen unter den Fotos (T-08): ja oder nein?</li>
+        <li>Zeichenfelder als Lichtpause (K-4): ja oder nein?</li>
+        <li>Wenn T-02: Fugen auf dem Raster der Seite, ja oder nein?</li>
+        <li>Darf das wandernde Licht im Beton wegfallen: ja oder nein?</li>
+      </ol>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .tex--head {
+    padding-top: var(--space-m);
+  }
+
+  .tex--body {
+    padding-bottom: var(--page-end-gap);
+  }
+
+  .tex__kicker a,
+  .tex__index a,
+  .tex-card__sources a,
+  .tex__picks a,
+  .tex__note a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tex__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--hero-title-size);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .tex__lead {
+    max-width: 62ch;
+    margin-top: var(--space-s);
+  }
+
+  .tex__index {
+    margin-top: var(--space-m);
+  }
+
+  .tex__index ol {
+    display: grid;
+    gap: var(--space-2xs);
+    list-style: none;
+  }
+
+  .tex__index a {
+    display: inline-block;
+    padding-block: 4px;
+  }
+
+  .tex__heading {
+    padding-top: var(--space-m);
+    border-top: var(--rule) solid var(--ink);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-xl);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .tex__group,
+  .tex-stage {
+    margin-top: var(--space-xl);
+    scroll-margin-top: var(--space-m);
+  }
+
+  /* ---------- Stage ---------- */
+  .tex-stage__controls {
+    display: grid;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+  }
+
+  .tex-choice {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .tex-choice legend {
+    margin-bottom: var(--space-2xs);
+  }
+
+  .tex-choice__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+  }
+
+  .tex-chip {
+    display: block;
+    /* Holds its hidden radio, so the radio never widens the page. */
+    position: relative;
+    cursor: pointer;
+  }
+
+  .tex-chip span {
+    display: flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: var(--space-xs);
+    justify-content: center;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .tex-chip input:checked + span {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .tex-chip input:focus-visible + span {
+    outline: var(--rule) solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .tex-stage__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    margin-top: var(--space-s);
+  }
+
+  .tex-stage__now {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-sub);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .tex-stage__compare,
+  .tex-card__show {
+    min-height: 44px;
+    padding: 0 var(--space-s);
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    cursor: pointer;
+  }
+
+  .tex-stage__compare:hover,
+  .tex-card__show:hover,
+  .tex-stage__compare[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .tex-stage__frames {
+    margin-top: var(--space-s);
+  }
+
+  .tex-frame figcaption {
+    display: none;
+  }
+
+  .tex-frame iframe {
+    display: block;
+    width: 100%;
+    height: min(86vh, 900px);
+    border: 0;
+    border-block: var(--rule) solid var(--ink);
+    background: var(--concrete);
+  }
+
+  .tex-frame--before {
+    display: none;
+  }
+
+  /* Phone width: today and the variant side by side, 390 px each. */
+  .tex-stage[data-width='handy'] .tex-stage__frames {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-l);
+    padding-inline: var(--page-margin);
+  }
+
+  .tex-stage[data-width='handy'] .tex-frame {
+    display: block;
+    flex: 0 1 394px;
+    min-width: 0;
+  }
+
+  .tex-stage[data-width='handy'] .tex-frame figcaption {
+    display: block;
+    margin-bottom: var(--space-2xs);
+  }
+
+  .tex-stage[data-width='handy'] .tex-frame iframe {
+    height: min(86vh, 844px);
+    border: var(--rule) solid var(--ink);
+  }
+
+  .tex-stage__hint {
+    max-width: 62ch;
+    margin-top: var(--space-xs);
+  }
+
+  /* Narrow screens: one frame at the width of the screen, today on the button. */
+  @media (max-width: 859px) {
+    .tex-choice--width,
+    .tex-stage[data-width] .tex-frame--before {
+      display: none;
+    }
+
+    .tex-stage[data-width] .tex-stage__frames {
+      display: block;
+      padding-inline: 0;
+    }
+
+    .tex-stage[data-width] .tex-frame figcaption {
+      display: none;
+    }
+
+    .tex-stage[data-width] .tex-frame iframe {
+      height: 78vh;
+      border: 0;
+      border-block: var(--rule) solid var(--ink);
+    }
+  }
+
+  /* ---------- Cards ---------- */
+  .tex__cards {
+    display: grid;
+    gap: var(--space-l) var(--space-m);
+    margin-top: var(--space-m);
+    list-style: none;
+  }
+
+  .tex-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    scroll-margin-top: var(--space-m);
+  }
+
+  .tex-card__swatches {
+    display: flex;
+    align-self: stretch;
+    height: 180px;
+    border: var(--rule) solid var(--ink);
+  }
+
+  .tex-card__swatch {
+    flex: 1;
+    min-width: 0;
+    background-blend-mode: multiply;
+  }
+
+  .tex-card__swatch + .tex-card__swatch {
+    border-left: var(--rule) solid var(--ink);
+  }
+
+  .tex-card__swatch--wall {
+    background-color: var(--concrete-tint);
+  }
+
+  .tex-card__swatch--sheet {
+    background-color: var(--sheet);
+  }
+
+  .tex-card__swatch--blueprint {
+    background-color: color-mix(in srgb, var(--accent) 9%, var(--sheet));
+  }
+
+  .tex-card__swatch--ink {
+    background-color: var(--ink);
+    background-blend-mode: screen;
+  }
+
+  .tex-card__id {
+    margin-top: var(--space-xs);
+  }
+
+  .tex-card__name {
+    margin-top: var(--space-2xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-m);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .tex-card__text {
+    max-width: 52ch;
+    margin-top: var(--space-xs);
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  .tex-card__cost {
+    margin-top: var(--space-2xs);
+  }
+
+  .tex-card__sources {
+    margin-top: var(--space-xs);
+    list-style: none;
+  }
+
+  .tex-card__sources li + li {
+    margin-top: 2px;
+  }
+
+  .tex-card__sources a {
+    display: inline-block;
+    padding-block: 4px;
+  }
+
+  .tex-card__show {
+    margin-top: var(--space-s);
+  }
+
+  /* ---------- Verdict, rest, questions ---------- */
+  .tex__picks {
+    display: grid;
+    gap: var(--space-s);
+    max-width: 62ch;
+    margin-top: var(--space-m);
+    padding-left: 1.4em;
+  }
+
+  .tex__pick-reason {
+    margin-top: var(--space-2xs);
+  }
+
+  .tex__note {
+    max-width: 62ch;
+    margin-top: var(--space-m);
+  }
+
+  .tex__note code {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    overflow-wrap: anywhere;
+  }
+
+  .tex__plain-list {
+    display: grid;
+    gap: var(--space-2xs);
+    max-width: 62ch;
+    margin-top: var(--space-m);
+    padding-left: 1.1em;
+    list-style: square;
+  }
+
+  .tex__plain-list--numbered {
+    padding-left: 1.4em;
+    list-style: decimal;
+  }
+
+  @media (min-width: 700px) {
+    .tex__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tex-stage__controls {
+      grid-template-columns: auto auto;
+      justify-content: start;
+      column-gap: var(--space-l);
+    }
+
+    .tex-choice--variant {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .tex__cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../../../lib/pageInit';
+  import { textureStyleSheet, type TileUrls } from './textureCss';
+  import type { StagePage, TextureLayer, TileName } from './variants';
+
+  interface StageConfig {
+    tiles: Record<TileName, TileUrls>;
+    pages: Record<StagePage, string>;
+    variants: Record<string, { name: string; page: StagePage; layers: TextureLayer[] }>;
+  }
+
+  /** The variant that shows the site as it is. */
+  const TODAY = 'heute';
+  /** Id of the <style> element this page adds to a framed document. */
+  const STYLE_ID = 'nacht-texturen';
+
+  onEachPageLoad('[data-tex-stage]', (stage) => {
+    const config = JSON.parse(stage.dataset.config ?? '{}') as StageConfig;
+    const beforeFrame = stage.querySelector<HTMLIFrameElement>('[data-tex-iframe="before"]');
+    const afterFrame = stage.querySelector<HTMLIFrameElement>('[data-tex-iframe="after"]');
+    const now = stage.querySelector<HTMLElement>('[data-tex-now]');
+    const afterLabel = stage.querySelector<HTMLElement>('[data-tex-after-label]');
+    const compare = stage.querySelector<HTMLButtonElement>('[data-tex-compare]');
+    if (!beforeFrame || !afterFrame || !now || !afterLabel || !compare) return;
+
+    let variantId = TODAY;
+    let pageKey: StagePage = 'start';
+    let showToday = false;
+    const wiredDocuments = new WeakSet<Document>();
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    const layersFor = (frame: HTMLIFrameElement): TextureLayer[] =>
+      frame === beforeFrame || showToday || variantId === TODAY
+        ? []
+        : config.variants[variantId].layers;
+
+    /** Writes the style sheet of the current choice into one framed page. */
+    const paint = (frame: HTMLIFrameElement) => {
+      const framed = frame.contentDocument;
+      if (!framed?.head) return;
+      let style = framed.getElementById(STYLE_ID);
+      if (!style) {
+        style = framed.createElement('style');
+        style.id = STYLE_ID;
+        framed.head.append(style);
+      }
+      style.textContent = textureStyleSheet(layersFor(frame), config.tiles);
+    };
+
+    /** Keeps the two phone frames at the same scroll position. */
+    const followScroll = (frame: HTMLIFrameElement) => {
+      const other = frame === beforeFrame ? afterFrame : beforeFrame;
+      const source = frame.contentWindow;
+      const target = other.contentWindow;
+      if (!source || !target || !other.getAttribute('src')) return;
+      if (Math.abs(target.scrollY - source.scrollY) > 1) target.scrollTo(0, source.scrollY);
+    };
+
+    /** A framed page loaded: paint it, and paint again after each of its own page changes. */
+    const wire = (frame: HTMLIFrameElement) => {
+      const framed = frame.contentDocument;
+      if (!framed || wiredDocuments.has(framed)) return paint(frame);
+      wiredDocuments.add(framed);
+      // The site swaps its pages without a reload; the swap drops foreign styles from the head.
+      framed.addEventListener('astro:after-swap', () => paint(frame));
+      frame.contentWindow?.addEventListener('scroll', () => followScroll(frame), { passive: true });
+      paint(frame);
+    };
+
+    const isShown = (frame: HTMLIFrameElement) =>
+      getComputedStyle(frame.closest('[data-tex-frame]') ?? frame).display !== 'none';
+
+    /** Loads the chosen page into a frame, only when the frame is on screen and shows another page. */
+    const load = (frame: HTMLIFrameElement) => {
+      if (!isShown(frame)) return;
+      if (frame.dataset.texPage === pageKey && frame.getAttribute('src')) return;
+      frame.dataset.texPage = pageKey;
+      frame.setAttribute('src', config.pages[pageKey]);
+    };
+
+    const render = () => {
+      const variant = variantId === TODAY ? null : config.variants[variantId];
+      const label = variant ? `${variantId}: ${variant.name}` : 'heute: die Seite, wie sie ist';
+      now.textContent = showToday && variant ? `heute (statt ${variantId})` : label;
+      afterLabel.textContent = variant ? variantId.toLowerCase() : TODAY;
+      compare.setAttribute('aria-pressed', String(showToday));
+      compare.disabled = !variant;
+      load(afterFrame);
+      load(beforeFrame);
+      paint(afterFrame);
+      paint(beforeFrame);
+    };
+
+    const check = (name: string, value: string) => {
+      const input = stage.querySelector<HTMLInputElement>(
+        `input[name="${name}"][value="${value}"]`,
+      );
+      if (input) input.checked = true;
+    };
+
+    for (const frame of [beforeFrame, afterFrame]) {
+      frame.addEventListener('load', () => wire(frame), { signal });
+    }
+    afterFrame.dataset.texPage = pageKey;
+
+    stage.addEventListener(
+      'change',
+      (event) => {
+        const input = event.target as HTMLInputElement;
+        if (input.name === 'tex-variant') {
+          variantId = input.value;
+          showToday = false;
+        }
+        if (input.name === 'tex-page') pageKey = input.value as StagePage;
+        if (input.name === 'tex-width') stage.dataset.width = input.value;
+        render();
+      },
+      { signal },
+    );
+
+    compare.addEventListener(
+      'click',
+      () => {
+        showToday = !showToday;
+        render();
+      },
+      { signal },
+    );
+
+    // The buttons on the cards: choose the variant and the page that shows it best, go to the stage.
+    document.addEventListener(
+      'click',
+      (event) => {
+        const button = (event.target as HTMLElement).closest<HTMLElement>('[data-tex-show]');
+        const chosen = button?.dataset.texShow;
+        if (!chosen || !config.variants[chosen]) return;
+        variantId = chosen;
+        pageKey = config.variants[chosen].page;
+        showToday = false;
+        check('tex-variant', variantId);
+        check('tex-page', pageKey);
+        render();
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        stage.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      },
+      { signal },
+    );
+
+    // The frame for "heute" only exists on wide screens in the phone comparison.
+    window.addEventListener('resize', () => load(beforeFrame), { signal });
+
+    wire(afterFrame);
+    render();
+    return () => controller.abort();
+  });
+</script>

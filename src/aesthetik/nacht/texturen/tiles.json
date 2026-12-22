@@ -1,0 +1,52 @@
+{
+  "wall-aggregate": {
+    "edge": 1024,
+    "avif": 51783,
+    "webp": 76274
+  },
+  "wall-panels": {
+    "edge": 2048,
+    "avif": 92131,
+    "webp": 124572
+  },
+  "wall-boards": {
+    "edge": 1280,
+    "avif": 76220,
+    "webp": 129826
+  },
+  "wall-plaster": {
+    "edge": 1280,
+    "avif": 40530,
+    "webp": 48976
+  },
+  "sheet-creased": {
+    "edge": 1024,
+    "avif": 8624,
+    "webp": 11336
+  },
+  "sheet-kraft": {
+    "edge": 768,
+    "avif": 82649,
+    "webp": 71876
+  },
+  "sheet-flour": {
+    "edge": 1024,
+    "avif": 115221,
+    "webp": 98554
+  },
+  "sheet-linen": {
+    "edge": 768,
+    "avif": 69528,
+    "webp": 109242
+  },
+  "ink-steel": {
+    "edge": 1024,
+    "avif": 18825,
+    "webp": 34938
+  },
+  "ink-flour-dust": {
+    "edge": 1024,
+    "avif": 29585,
+    "webp": 48840
+  }
+}
