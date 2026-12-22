@@ -254,6 +254,27 @@ export function initPlanSwitch(root: HTMLElement): PageInitCleanup {
       );
     }
 
+    // The night is black only while the hours change: before the day is pulled
+    // wide it is already the short proof, and it turns black when the night opens.
+    if (twoSteps) {
+      const shown = longerIsBefore ? [1, 0, 0] : [0, 0, 1];
+      ghosts
+        .filter((ghost) => ghost.dataset.kind === 'fridge')
+        .forEach((ghost) =>
+          animations.push(
+            ghost.animate(
+              [
+                { opacity: shown[0], offset: 0, easing: 'step-end' },
+                { opacity: shown[1], offset: offsets[1], easing: 'step-end' },
+                { opacity: shown[2], offset: offsets[2], easing: 'step-end' },
+                { opacity: shown[2], offset: 1 },
+              ],
+              timing,
+            ),
+          ),
+        );
+    }
+
     // A "du" mark keeps its place inside its stretch: the same mark where both
     // plans have as many inside it, else the same share of the stretch.
     const inside = (marks: number[], [from, to]: Span) =>
