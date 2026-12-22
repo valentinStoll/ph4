@@ -575,8 +575,17 @@ test.describe('43. Vollkorn variant boxes', () => {
       // Narrow desktop: the groups wrap, but the boxes start at the same x.
       await page.setViewportSize({ width: 784, height: 1000 });
     }
-    const basis = await firstBox('basis');
-    const vollkorn = await firstBox('vollkorn');
+    // Both boxes in one reading: from 768 to 1023px the page goes to one
+    // column (full review), and a reading on each side of that layout pass
+    // compares two different layouts.
+    const [basis, vollkorn] = await page.evaluate(() =>
+      ['basis', 'vollkorn'].map((axis) => {
+        const box = document
+          .querySelector(`.recipe-toggles__button[data-axis="${axis}"]`)!
+          .getBoundingClientRect();
+        return { x: Math.round(box.left), y: Math.round(box.top) };
+      }),
+    );
     expect(vollkorn.y).toBeGreaterThan(basis.y);
     expect(vollkorn.x).toBe(basis.x);
   });
