@@ -2,7 +2,50 @@
 
 <!-- For agents adding wording proposals: write them as "- **Vorschlag 1:** …" and "- **Vorschlag 2:** …" lines right after the vorschlag marker of a block, only where needed. Do not change ids or the other lines; refresh with node scripts/texte-durchsicht.mjs after npm run build (it keeps proposals and "Deine Fassung" and syncs the .tsv). -->
 
-Stand: 2026-12-22, Build von `2ec33b4`. Alle Texte, die man auf pH4 liest oder hört, nach Seiten in Lesereihenfolge. Geändert wird nichts an der Seite; dieses Dokument ist nur zum Durchsehen und Eintragen.
+Stand: 2026-12-22, Build von `f80d595`. Alle Texte, die man auf pH4 liest oder hört, nach Seiten in Lesereihenfolge. Geändert wird nichts an der Seite; dieses Dokument ist nur zum Durchsehen und Eintragen.
+
+<!-- tx2-summary:start -->
+## Wo ich Vorschläge gemacht habe
+
+Vorschläge stehen bei **130 von 1629 Texten**. Viele Sätze stehen wortgleich in mehreren Rezepten, es sind deshalb nur 93 verschiedene Formulierungen. Alle anderen Texte haben keinen Vorschlag, weil ich dort keinen Bedarf sehe.
+
+- Vorschlag 1 ist immer die kleinste Änderung, Vorschlag 2 (wenn es einen gibt) die freiere Fassung.
+- ‹deine …› in einem Vorschlag heißt: Hier fehlt ein Wert, den nur du kennst. Ich habe keine Zahl erfunden.
+- Mengen, Zeiten und Temperaturen sind in allen Vorschlägen unverändert.
+- Wo keine Prüfung etwas gesagt hatte, steht der Grund für den Vorschlag unter „Hinweise“ („Textvorschlag, Grund …“).
+- Schnell finden: im Dokument nach „Vorschlag 1:“ suchen, oder in der Tabelle die Spalte `vorschlag_1` filtern.
+
+| Seite | Texte mit Vorschlag | Texte gesamt |
+| --- | --- | --- |
+| Überall (auf jeder Seite oder jeder Rezeptseite) | 9 | 133 |
+| Startseite | 15 | 159 |
+| Starter (ST-00) | 2 | 57 |
+| Mehl (MH-00) | 14 | 98 |
+| BR-01 Weizenbrot | 6 | 143 |
+| BR-02 Vollkornbrot | 7 | 160 |
+| BR-03 Roggenmischbrot | 19 | 139 |
+| BR-04 Saatenbrot | 11 | 139 |
+| BR-05 Sauerteig-Toast | 16 | 160 |
+| BR-06 Focaccia | 12 | 108 |
+| BR-07 Ciabatta | 9 | 140 |
+| PDF (Rezept zum Mitnehmen) | 10 | 177 |
+| 404 (Seite nicht gefunden) | 0 | 6 |
+| Datenschutz | 0 | 10 |
+
+Die 10 wichtigsten:
+
+1. [`ALL.site.site_notes.closing`](#t-all-site-site-notes-closing): Die Küchentemperatur zu deinen Zeiten fehlt (Bäcker-Prüfung, Fund 1). Ein Satz am Schlusssatz löst es für alle Rezepte. Die Zahl setzt du ein.
+2. [`BR-01.plans.tag.steps.01.text`](#t-br-01-plans-tag-steps-01-text): Plan „An einem Tag“: Die Fütterung am Vorabend fehlt (Fund 2). Derselbe Vorschlag steht bei allen 7 Rezepten.
+3. [`BR-03.title`](#t-br-03-title): „Roggenmischbrot“ ist der einzige Fund mit „falsch“ (Fund 10): Vorschlag „Weizenmischbrot“ oder „Mischbrot mit Roggen“, an allen Stellen mit dem Namen.
+4. [`MH-00.mehle.fineprint`](#t-mh-00-mehle-fineprint): Der Leitsatz der Mehl-Seite gilt nur für helles Weizenmehl (Fund 26). Dazu gehört der Satz im Kopf: [`MH-00.site.flour_page.protein`](#t-mh-00-site-flour-page-protein)
+5. [`BR-04.plans.nacht.steps.02.text`](#t-br-04-plans-nacht-steps-02-text): Saatenbrot über Nacht: Das Quellstück steht rund 17 h warm (Fund 14). Vorschlag 1 stellt es kühl, Vorschlag 2 setzt es erst morgens an.
+6. [`BR-05.plans.tag.steps.02.text`](#t-br-05-plans-tag-steps-02-text): Toast: Das Kochstück vom Vorabend gehört in den Kühlschrank (Fund 17).
+7. [`BR-05.plans.nacht.steps.09.text`](#t-br-05-plans-nacht-steps-09-text): Toast über Nacht: 1–2 h am Morgen sind wahrscheinlich knapp (Fund 16). Der Vorschlag stellt die Höhe als Ziel nach vorn und lässt deine Zeit stehen.
+8. [`BR-07.plans.tag.steps.05.text`](#t-br-07-plans-tag-steps-05-text): Ciabatta: +70 % in etwa 4 h passen nicht zu den anderen Rezepten (Fund 21). Vorschlag „Stockgare warm“ mit deiner Temperatur.
+9. [`START.faq.entries.06.answer`](#t-start-faq-entries-06-answer): Fragen: Es fehlt, wann ein Starter wirklich weg muss (Fund 25). Dazu die Kerntemperatur als Zahl (Fund 29): [`START.faq.entries.19.answer`](#t-start-faq-entries-19-answer)
+10. [`BR-06.loaf.sizeplaceholder`](#t-br-06-loaf-sizeplaceholder): Sichtbare TODOs: „maße folgen“ statt „TODO(valentin): maße“ bei Focaccia und Ciabatta, dazu ein Tipp für die drei PDFs ohne Tipp: [`BR-07.loaf.sizeplaceholder`](#t-br-07-loaf-sizeplaceholder), [`PDF.br-05-sauerteig-toast-an.tipp`](#t-pdf-br-05-sauerteig-toast-an-tipp), [`PDF.br-06-focaccia-an-einem.tipp`](#t-pdf-br-06-focaccia-an-einem-tipp), [`PDF.br-07-ciabatta-an-einem.tipp`](#t-pdf-br-07-ciabatta-an-einem-tipp)
+
+<!-- tx2-summary:end -->
 
 ## So gehst du vor
 
@@ -23,7 +66,7 @@ Stand: 2026-12-22, Build von `2ec33b4`. Alle Texte, die man auf pH4 liest oder h
 - Valentins Text: 168
 - Entwurf: **1152** (davon 13 Platzhalter mit TODO)
 - technisches Label: 309
-- Texte mit Hinweisen: **159** (davon 128 mit einem Fund der Bäcker-Prüfung)
+- Texte mit Hinweisen: **193** (davon 128 mit einem Fund der Bäcker-Prüfung)
 - heute sichtbare Entwürfe: **27**
 
 Fund 23 der Bäcker-Prüfung (heißes Wasser aufs Blech) betrifft BR-08 Baguette. Das Rezept ist nicht veröffentlicht und steht deshalb nicht in diesem Dokument.
@@ -395,6 +438,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** größerer gärkorb
 <!-- vorschlag -->
+- **Vorschlag 1:** größerer gärkorb, größerer topf
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 8 (Geschmackssache): Einschneiden im heißen Topf; bei 1,5× ist der 3-l-Topf zu klein (Vorschlag: zusätzlich „größerer topf“); 50 min Vorheizen sind reichlich.
 - **Deine Fassung:**
 
@@ -451,41 +495,52 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** phase / ag / arbeitsgang / dauer
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** phase / nr. / arbeitsgang / dauer
+- **Hinweise:** Textvorschlag, Grund (unklar): „ag“ steht für die Nummer des Arbeitsgangs. Das Kürzel versteht ein Leser kaum.
 - **Deine Fassung:**
 
 **`ALL.site.bake_time_hints`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,5× · `src/content/site.ts:11` <a id="t-all-site-bake-time-hints"></a>
 
 - **Aktuell:** TODO(valentin): backzeit grob 10–15 min kürzer · schätzung
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): TODO(valentin): confirm wording (from mockup)
+- **Vorschlag 1:** backzeit grob 10–15 min kürzer (schätzung)
+- **Vorschlag 2:** etwa 10–15 min kürzer backen · geschätzt, nicht getestet
+- **Hinweise:** Textvorschlag, Grund (Platzhalter): Die Vorschläge lassen nur das Wort TODO weg. Die Zahlen sind unverändert die Schätzung aus dem Mockup. · Notiz im Code (englisch): TODO(valentin): confirm wording (from mockup)
 - **Deine Fassung:**
 
 **`ALL.site.bake_time_hints.2`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,75× · `src/content/site.ts:11` <a id="t-all-site-bake-time-hints-2"></a>
 
 - **Aktuell:** TODO(valentin): backzeit etwas kürzer · schätzung
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): TODO(valentin): confirm wording (from mockup)
+- **Vorschlag 1:** backzeit etwas kürzer (schätzung)
+- **Vorschlag 2:** etwas kürzer backen · geschätzt, nicht getestet
+- **Hinweise:** Textvorschlag, Grund (Platzhalter): Die Vorschläge lassen nur das Wort TODO weg. Die Zahlen sind unverändert die Schätzung aus dem Mockup. · Notiz im Code (englisch): TODO(valentin): confirm wording (from mockup)
 - **Deine Fassung:**
 
 **`ALL.site.bake_time_hints.3`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 1,5× · `src/content/site.ts:11` <a id="t-all-site-bake-time-hints-3"></a>
 
 - **Aktuell:** TODO(valentin): backzeit grob 10 min länger · schätzung
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): TODO(valentin): confirm wording (from mockup)
+- **Vorschlag 1:** backzeit grob 10 min länger (schätzung)
+- **Vorschlag 2:** etwa 10 min länger backen · geschätzt, nicht getestet
+- **Hinweise:** Textvorschlag, Grund (Platzhalter): Die Vorschläge lassen nur das Wort TODO weg. Die Zahlen sind unverändert die Schätzung aus dem Mockup. · Notiz im Code (englisch): TODO(valentin): confirm wording (from mockup)
 - **Deine Fassung:**
 
 **`ALL.site.bake_time_hints.4`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 2× · `src/content/site.ts:11` <a id="t-all-site-bake-time-hints-4"></a>
 
 - **Aktuell:** TODO(valentin): backzeit grob 15–20 min länger · schätzung
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): TODO(valentin): confirm wording (from mockup)
+- **Vorschlag 1:** backzeit grob 15–20 min länger (schätzung)
+- **Vorschlag 2:** etwa 15–20 min länger backen · geschätzt, nicht getestet
+- **Hinweise:** Textvorschlag, Grund (Platzhalter): Die Vorschläge lassen nur das Wort TODO weg. Die Zahlen sind unverändert die Schätzung aus dem Mockup. · Notiz im Code (englisch): TODO(valentin): confirm wording (from mockup)
 - **Deine Fassung:**
 
 **`ALL.site.site_notes.closing`** · Entwurf: Aus dem freigegebenen Mockup übernommen, im Code aber noch „bitte bestätigen“. · Rezeptseite · Arbeitsplan · Schlusssatz · `src/content/site.ts:13` <a id="t-all-site-site-notes-closing"></a>
 
 - **Aktuell:** Geh nach dem Teig, nicht nach der Uhr.
 <!-- vorschlag -->
+- **Vorschlag 1:** Geh nach dem Teig, nicht nach der Uhr. Meine Zeiten gelten bei etwa ‹deine Küchentemperatur› °C in der Küche.
+- **Vorschlag 2:** Meine Zeiten gelten bei etwa ‹deine Küchentemperatur› °C in der Küche. Ist es kühler, dauert alles länger. Geh nach dem Teig, nicht nach der Uhr.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 1 (missverständlich): Bei keiner Zeit steht, bei welcher Küchentemperatur sie gilt. Vorschlag: ein Satz für alle Rezepte, „Meine Zeiten gelten bei etwa ‹x› °C in der Küche“. · Notiz im Code (englisch): TODO(valentin): confirm wording (from mockup) Closing line under the work steps, on the recipe page and (lowercase) on the PDF. \*/
 - **Deine Fassung:**
 
@@ -528,6 +583,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** zeitplan folgt · TODO(valentin)
 <!-- vorschlag -->
+- **Vorschlag 1:** zeitplan folgt
 - **Hinweise:** Erscheint nur in einem Sonderfall und steht heute auf keiner Seite.
 - **Deine Fassung:**
 
@@ -584,7 +640,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Stückliste und Ablauf auf einer Seite, zum Ausdrucken oder Aufhängen in der Küche.
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** Stückliste und Arbeitsplan auf einer Seite, zum Ausdrucken oder Aufhängen in der Küche.
+- **Vorschlag 2:** Stückliste und Arbeitsplan auf einem Blatt. Zum Ausdrucken und Aufhängen in der Küche.
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): Der Ablauf heißt auf der Seite und im PDF sonst „Arbeitsplan“.
 - **Deine Fassung:**
 
 **`ALL.rezeptseite.pdf-bereich.knopf`** · technisches Label · Rezeptseite · PDF-Bereich · Knopf · `src/pages/rezepte/[slug].astro:374` <a id="t-all-rezeptseite-pdf-bereich-knopf"></a>
@@ -1100,7 +1158,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. Hier zeige ich dir, wie ich meine Brote backe und was ich bisher in meiner Sauerteig-Journey gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze.
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. Hier zeige ich dir, wie ich meine Brote backe, was ich bisher in meiner Sauerteig-Journey gelernt habe, was bei mir schiefgelaufen ist und welches Equipment und Mehl ich selbst benutze.
+- **Vorschlag 2:** pH4 ist mein persönliches Notizbuch für Sauerteig-Rezepte. Hier zeige ich dir, wie ich meine Brote backe, was ich dabei gelernt habe und was bei mir schiefgelaufen ist.
+- **Hinweise:** Textvorschlag, Grund (Grammatik): Die Aufzählung hat zweimal „und“. Der fast gleiche Absatz in „Über pH4“ löst sie mit Komma. Beide stehen auf der Startseite.
 - **Deine Fassung:**
 
 **`START.einleitung.laib-grafik-vorgelesen`** · technisches Label · Einleitung · Laib-Grafik, vorgelesen · `src/components/OvenSpringLoaf.astro:34` <a id="t-start-einleitung-laib-grafik-vorgelesen"></a>
@@ -1158,7 +1218,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** ASCII-Glas mit Starter, der aufgeht und wieder fällt.
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** Glas mit Starter, der aufgeht und wieder zusammenfällt.
+- **Hinweise:** Textvorschlag, Grund (unklar): „ASCII“ ist ein Technikwort und wird hier vorgelesen.
 - **Deine Fassung:**
 
 **`START.starter.jarstages.01`** · Valentins Text · Starter · Glas-Stufe 1 (Zeit / Text) · `src/content/starter/st-00-starter.md:12` <a id="t-start-starter-jarstages-01"></a>
@@ -1209,6 +1270,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Welche Mehle ich benutze, was ich daraus backe und welches Brot mit deinem Mehl geht.
 <!-- vorschlag -->
+- **Vorschlag 1:** Welche Mehle ich benutze, was ich daraus backe und was du mit deinem Mehl backen kannst.
 - **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): draft. /  The flour page /mehl/ (Valentin, 2026-12-21: "Die Seite soll eine flüssige Geschichte erzählen, vom Korn zum Brot"): intro, three numbered chapters, a handwritten transition between two chapters, and the flour block on the home page that leads there.  TODO(valentin): every text here is a draft by the build agent ("entwurf" on the page), except \`title\` (the menu item of the order) and \`homeBlock.link\` (the old sheet head "Alles zum Mehl"). The chapter headings are the words of the order. 
 - **Deine Fassung:**
 
@@ -1260,6 +1322,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** BR-02 / Vollkornbrot
 <!-- vorschlag -->
+- **Vorschlag 1:** BR-02 / Vollkorn-Mischbrot
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 9 (missverständlich): Nach den Leitsätzen heißt ein Brot erst ab 90 % Vollkorn „Vollkornbrot“, hier 55 %. So lassen oder z. B. „Vollkorn-Mischbrot“.
 - **Deine Fassung:**
 
@@ -1267,6 +1330,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** BR-03 / Roggenmischbrot
 <!-- vorschlag -->
+- **Vorschlag 1:** BR-03 / Weizenmischbrot
+- **Vorschlag 2:** BR-03 / Mischbrot mit Roggen
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 10 (falsch): „Roggenmischbrot“ heißt nach den Leitsätzen mehr als 50 % Roggen; dieses hat 20 %, ist also ein Weizenmischbrot. Vorschlag: „Weizenmischbrot“ oder „Mischbrot mit Roggen“.
 - **Deine Fassung:**
 
@@ -1369,6 +1434,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Abends den Starter rausstellen, morgens füttern und am Nachmittag einmal kurz den Teig machen. Dann lerne ich meistens weiter und gehe alle 30 Minuten kurz in die Küche, um den Teig zu falten.
 <!-- vorschlag -->
+- **Vorschlag 1:** Abends den Starter rausnehmen und füttern, morgens nochmal füttern und am Nachmittag einmal kurz den Teig machen. Dann lerne ich meistens weiter und gehe alle 30 Minuten kurz in die Küche, um den Teig zu falten.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“. · Notiz im Code (englisch): TODO(valentin): baker review, finding 3: "Abends den Starter rausstellen, morgens füttern" differs from the overnight plans (fed in the evening). Your call.
 - **Deine Fassung:**
 
@@ -1439,7 +1505,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm.
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** Wenn du eine Knetmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm.
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): Hier „Küchenmaschine“, in der nächsten Frage und im Equipment „Knetmaschine“.
 - **Deine Fassung:**
 
 **`START.faq.entries.03.answer.9`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 9 · `src/content/faq/general.md:35` <a id="t-start-faq-entries-03-answer-9"></a>
@@ -1453,6 +1520,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Einen Gärkorb würde ich mir von Anfang an besorgen, weil er für die Gare wirklich wichtig ist. Im Notfall geht am Anfang aber auch eine Schüssel. Was du dabei beachten solltest, steht weiter unten bei der Frage zum zu kleinen Gärkorb.
 <!-- vorschlag -->
+- **Vorschlag 1:** Einen Gärkorb würde ich mir von Anfang an besorgen, weil er für die Gare wirklich wichtig ist. Im Notfall geht am Anfang aber auch eine Schüssel. Was du dabei beachten solltest, steht weiter unten bei „Mein Gärkorb ist eigentlich zu klein.“
+- **Vorschlag 2:** Einen Gärkorb würde ich mir von Anfang an besorgen, er ist für die Gare wirklich wichtig. Zur Not geht am Anfang auch eine Schüssel. Mehr dazu weiter unten bei „Mein Gärkorb ist eigentlich zu klein.“
 - **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen.
 - **Deine Fassung:**
 
@@ -1481,7 +1550,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Das sind die Sachen, mit denen ich backe. Die Knetmaschine hilft und macht es entspannter, vor allem beim Toast, den man länger kneten muss.
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** Das sind die Sachen, mit denen ich backe.
+- **Hinweise:** Textvorschlag, Grund (Doppelung): Der zweite Satz sagt dasselbe wie der Absatz „Rühren und Kneten“ in der Frage davor.
 - **Deine Fassung:**
 
 **`START.faq.entries.04.equipment.01.name`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Name · `src/content/faq/general.md:71` <a id="t-start-faq-entries-04-equipment-01-name"></a>
@@ -1679,6 +1749,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Das ist ganz normal. Der Starter wurde einfach länger nicht gefüttert. Ich schütte die Flüssigkeit weg und füttere ihn wie gewohnt. Es kann ein paar Fütterungen dauern, bis er wieder bei alter Stärke ist.
 <!-- vorschlag -->
+- **Vorschlag 1:** Das ist ganz normal. Der Starter wurde einfach länger nicht gefüttert. Ich schütte die Flüssigkeit weg und füttere ihn wie gewohnt. Es kann ein paar Fütterungen dauern, bis er wieder bei alter Stärke ist. Nur bei Schimmel oder rosa und orangen Stellen kommt er weg.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 25 (missverständlich): Es fehlt, wann ein Starter weg muss. Vorschlag: „Nur bei Schimmel oder rosa und orangen Stellen kommt er weg.“
 - **Deine Fassung:**
 
@@ -1821,7 +1892,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Ich würde auf jeden Fall empfehlen, das Gärkörbchen richtig großzügig zu bemehlen, genauso wie den Topf. Hau lieber etwas zu viel Mehl drauf, es darf gerne überall eine richtige Schicht sein.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 31 (Geschmackssache): Reismehl, Roggenmehl oder Stärke kleben weniger als Weizenmehl; den Topf zu bemehlen ist unüblich. So lassen.
+- **Vorschlag 1:** Ich würde auf jeden Fall empfehlen, den Gärkorb richtig großzügig zu bemehlen, genauso wie den Topf. Hau lieber etwas zu viel Mehl drauf, es darf gerne überall eine richtige Schicht sein.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 31 (Geschmackssache): Reismehl, Roggenmehl oder Stärke kleben weniger als Weizenmehl; den Topf zu bemehlen ist unüblich. So lassen. · Textvorschlag, Grund (uneinheitlich): Sonst heißt er überall „Gärkorb“, hier einmal „Gärkörbchen“.
 - **Deine Fassung:**
 
 **`START.faq.entries.12.answer.2`** · Entwurf: Deine Fragen und Antworten, wörtlich übernommen, aber noch nicht bestätigt (draft: true). · Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 2 · `src/content/faq/general.md:129` <a id="t-start-faq-entries-12-answer-2"></a>
@@ -1877,6 +1949,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres Mehl gebracht. Welche Mehle ich benutze, findest du weiter oben.
 <!-- vorschlag -->
+- **Vorschlag 1:** Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres Mehl gebracht. Welche Mehle ich benutze, steht auf der Mehl-Seite.
 - **Hinweise:** Notiz im Code (englisch): TODO(valentin): "weiter oben" points to the flour block above the FAQ; the flours themselves are on /mehl/ (MH-00) now.
 - **Deine Fassung:**
 
@@ -1998,6 +2071,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Ich drehe den Laib um und klopfe auf den Boden. Klingt er hohl, ist das Brot fertig. Die Farbe ist nur ein grober Hinweis, zu dunkel sollte es nicht werden. Sicher geht es mit einem Thermometer, vor allem bei großen Laiben.
 <!-- vorschlag -->
+- **Vorschlag 1:** Ich drehe den Laib um und klopfe auf den Boden. Klingt er hohl, ist das Brot fertig. Die Farbe ist nur ein grober Hinweis, zu dunkel sollte es nicht werden. Sicher geht es mit einem Thermometer, vor allem bei großen Laiben: im Kern etwa ‹deine Kerntemperatur› °C.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 29 (missverständlich): Das Thermometer hat keine Zahl. Vorschlag: „… mit einem Thermometer: im Kern etwa 96–98 °C.“ · Notiz im Code (englisch): From the recipe margin note (round 5, block 18), written by Claude from Valentin's note: draft. TODO(valentin): baker review, finding 29: core temperature as a number?
 - **Deine Fassung:**
 
@@ -2019,6 +2093,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Das passiert mir, wenn ich es nicht mehr abwarten kann und das Brot zu früh anschneide. Das Auskühlen ist wirklich wichtig, dabei entweicht noch einiges an Feuchtigkeit aus dem Brot. Falls das nichts bringt, kannst du auch versuchen, den Deckel im Ofen ein paar Minuten früher abzunehmen. Denn solange der Deckel drauf ist, entweicht kaum Feuchtigkeit.
 <!-- vorschlag -->
+- **Vorschlag 1:** Das passiert mir, wenn ich es nicht mehr abwarten kann und das Brot zu früh anschneide, oder wenn es noch nicht ganz durch war. Das Auskühlen ist wirklich wichtig, dabei entweicht noch einiges an Feuchtigkeit aus dem Brot. Falls das nichts bringt, kannst du auch versuchen, den Deckel im Ofen ein paar Minuten früher abzunehmen. Denn solange der Deckel drauf ist, entweicht kaum Feuchtigkeit.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 30 (Geschmackssache): Klebrige Krume kommt öfter von zu kurzer Gare oder nicht durchgebackenem Brot. Höchstens: „oder das Brot war noch nicht ganz durch“.
 - **Deine Fassung:**
 
@@ -2084,6 +2159,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Dazu kommt, dass ich mich gerne bewusst ernähre. Statt irgendeinem Industriebrot habe ich jetzt immer frisches, selbstgebackenes Brot zu Hause, das auch noch viel besser verträglich ist. Heute backe ich meistens ein- bis zweimal pro Woche, und das lässt sich super in den Alltag integrieren.
 <!-- vorschlag -->
+- **Vorschlag 1:** Dazu kommt, dass ich mich gerne bewusst ernähre. Statt irgendeinem Industriebrot habe ich jetzt immer frisches, selbstgebackenes Brot zu Hause, das ich auch noch viel besser vertrage. Heute backe ich meistens ein- bis zweimal pro Woche, und das lässt sich super in den Alltag integrieren.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 4 (missverständlich): „bessere Verträglichkeit“ ist eine Gesundheitsaussage; für die Nacht im Kühlschrank nicht belegt. Vorschlag: nur „für mehr aroma“, in „Über pH4“ als eigene Erfahrung.
 - **Deine Fassung:**
 
@@ -2236,7 +2312,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** ASCII-Glas mit Starter, der aufgeht und wieder fällt.
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** Glas mit Starter, der aufgeht und wieder zusammenfällt.
+- **Hinweise:** Textvorschlag, Grund (unklar): „ASCII“ ist ein Technikwort und wird hier vorgelesen.
 - **Deine Fassung:**
 
 **`ST-00.jarstages.01`** · Valentins Text · Glas · Stufe 1 (Zeit / Text) · `src/content/starter/st-00-starter.md:12` <a id="t-st-00-jarstages-01"></a>
@@ -2393,6 +2470,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Wenn es mal schnell gehen soll: Starter in den Ofen und Licht an. Bei 26–28 °C erreicht der Starter oft schon nach 2–3 h seinen Peak.
 <!-- vorschlag -->
+- **Vorschlag 1:** Wenn es mal schnell gehen soll: Starter in den Ofen und Licht an. Bei 26–28 °C erreicht der Starter oft schon nach 2–3 h seinen Peak. Einmal mit dem Thermometer prüfen, und einen Zettel an den Ofen.
+- **Vorschlag 2:** Wenn es mal schnell gehen soll: Starter in den Ofen und Licht an. Bei 26–28 °C erreicht der Starter oft schon nach 2–3 h seinen Peak. Miss einmal nach, wie warm dein Ofen mit Licht wird, und häng einen Zettel dran, damit ihn niemand vorheizt.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 24 (missverständlich): Die Ofenlampe macht je nach Ofen 35–40 °C, und man vergisst das Glas beim Vorheizen. Vorschlag: „einmal mit dem Thermometer prüfen, und einen Zettel an den Ofen.“
 - **Deine Fassung:**
 
@@ -2658,6 +2737,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Vom Korn zum Brot. Woher meine Mehle kommen, was ich daraus backe und was du mit deinem Mehl heute backen kannst.
 <!-- vorschlag -->
+- **Vorschlag 1:** Vom Korn zum Brot. Meine Mehle, meine Brote und was du mit deinem Mehl heute backen kannst.
 - **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): draft.
 - **Deine Fassung:**
 
@@ -2665,6 +2745,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Beim Mehl schaue ich vor allem auf den Eiweißgehalt, nicht auf die Type. Deshalb steht er bei jedem Mehl dabei.
 <!-- vorschlag -->
+- **Vorschlag 1:** Bei hellem Weizenmehl schaue ich vor allem auf den Eiweißgehalt, nicht auf die Type. Er steht bei jedem Mehl dabei.
+- **Vorschlag 2:** Beim Mehl schaue ich vor allem auf den Eiweißgehalt, nicht auf die Type. Deshalb steht er bei jedem Mehl dabei. Bei Vollkorn, Dinkel und Roggen sagt die Zahl weniger.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 26 (missverständlich): Das Eiweiß zeigt die Backstärke nur bei hellem Weizenmehl. Vorschlag: „Wie stark ein helles Weizenmehl ist, …“, dazu „Bei Vollkorn, Dinkel und Roggen sagt die Zahl weniger.“ · Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): draft (round 2: "oben kurz sagen, dass ich auf den Eiweißgehalt achte, damit man weiß, warum ich ihn angebe").
 - **Deine Fassung:**
 
@@ -2688,7 +2770,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** zuerst das mehl selbst: wo ich es kaufe
 <!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): drafts, in the hand (the transitions: intro → 01 → 02 → 03).
+- **Vorschlag 1:** zuerst das mehl selbst
+- **Hinweise:** Textvorschlag, Grund (Doppelung): Der Halbsatz direkt darunter beginnt auch mit „wo ich mein Mehl kaufe“. · Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): drafts, in the hand (the transitions: intro → 01 → 02 → 03).
 - **Deine Fassung:**
 
 ### Kapitel 01
@@ -2704,6 +2787,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** wo ich mein Mehl kaufe, jedes Mehl mit seinem Eiweiß und wofür ich es nehme
 <!-- vorschlag -->
+- **Vorschlag 1:** wo ich mein Mehl kaufe, wie viel Eiweiß es hat und wofür ich es nehme
 - **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): headings from the order, half sentences drafts.
 - **Deine Fassung:**
 
@@ -2748,7 +2832,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Mit Malz, bräunt gut und schmeckt kräftig. Gut für Baguette, Landbrot und Standardbrot.
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** Mit Malz, bräunt gut und schmeckt kräftig. Gut für Baguette und Pain de Campagne.
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): Ein „Standardbrot“ gibt es auf der Seite nicht, und das Landbrot ist im Rezept 550 S-Fit + 1050, nicht T65.
 - **Deine Fassung:**
 
 **`MH-00.mehle.groups.02.heading`** · Valentins Text · Mehle · `src/content/flours/flours.yaml:26` <a id="t-mh-00-mehle-groups-02-heading"></a>
@@ -2867,6 +2952,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Wie stark ein Mehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu.
 <!-- vorschlag -->
+- **Vorschlag 1:** Wie stark ein helles Weizenmehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich helle Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu.
+- **Vorschlag 2:** Wie stark ein helles Weizenmehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich helle Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Bei Vollkorn, Dinkel und Roggen sagt die Zahl weniger. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 26 (missverständlich): Das Eiweiß zeigt die Backstärke nur bei hellem Weizenmehl. Vorschlag: „Wie stark ein helles Weizenmehl ist, …“, dazu „Bei Vollkorn, Dinkel und Roggen sagt die Zahl weniger.“
 - **Deine Fassung:**
 
@@ -2883,6 +2970,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** aus diesen mehlen backe ich meine brote
 <!-- vorschlag -->
+- **Vorschlag 1:** und das backe ich daraus
 - **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen. · Notiz im Code (englisch): TODO(valentin): drafts, in the hand (the transitions: intro → 01 → 02 → 03).
 - **Deine Fassung:**
 
@@ -2899,6 +2987,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt
 <!-- vorschlag -->
+- **Vorschlag 1:** welche Mischung welches Brot ergibt und wie es schmeckt
 - **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen.
 - **Deine Fassung:**
 
@@ -2957,6 +3046,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** VOLLKORNBROT
 <!-- vorschlag -->
+- **Vorschlag 1:** VOLLKORN-MISCHBROT
 - **Hinweise:** –
 - **Deine Fassung:**
 
@@ -3020,6 +3110,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** ROGGENMISCHBROT
 <!-- vorschlag -->
+- **Vorschlag 1:** WEIZENMISCHBROT
+- **Vorschlag 2:** MISCHBROT MIT ROGGEN
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 10 (falsch): „Roggenmischbrot“ heißt nach den Leitsätzen mehr als 50 % Roggen; dieses hat 20 %, ist also ein Weizenmischbrot. Vorschlag: „Weizenmischbrot“ oder „Mischbrot mit Roggen“.
 - **Deine Fassung:**
 
@@ -3157,6 +3249,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen
 <!-- vorschlag -->
+- **Vorschlag 1:** Mehle antippen, die du zu Hause hast, und sehen, welche Brote damit gehen
 - **Hinweise:** Livegang (docs/livegang.md): steht heute mit der Marke „entwurf“ auf der Seite. Vor dem Livegang freigeben oder ersetzen.
 - **Deine Fassung:**
 
@@ -3166,7 +3259,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** ich habe zu hause
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** du hast zu hause
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): Hier spricht der Leser als „ich“. Überall sonst bist du „ich“, und die Überschrift fragt „Was kannst du heute backen?“.
 - **Deine Fassung:**
 
 **`MH-00.mehl-vorrat.tueten-etiketten-auch-im-mehl`** · Valentins Text · Mehl-Vorrat · Tüten, Etiketten (auch im Mehl-Block der Startseite) · `src/lib/flourMixes.ts:11` <a id="t-mh-00-mehl-vorrat-tueten-etiketten-auch-im-mehl"></a>
@@ -3180,7 +3274,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** kann ich backen: ‹n› von ‹alle›
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch):  The flour finder, "Was kann ich heute backen?"; since 2026-12-21 the content of chapter 03 of the flour page /mehl/ ("Was kannst du heute backen?"), the chapter brings the heading (FlourChapter.astro). "I have flour at home or want to buy some: what can I bake with it?" Version 05 "Tüten neu" of the check page, built in on Valentin's word of 2026-12-20 ("Fassung 05 passt (Grauton und Toast-Ecken so lassen). Bitte jetzt auf der fertigen Seite einbauen, anstelle der bisherigen Fassung."); it replaces the flour bars of FlourPantry (point E, 2026-12-19).  On top the shelf with the five flours to have at home, each a bag (flour-finder/FlourBag.astro: "die Tüte von Vorschlag B, aber das, was auf der Tüte ist, von Vorschlag C, auch mit dem Mehlhaufen davor"); below it the breads as drawings with their variants (flour-finder/BreadList.astro: "Liste: A.", the photo at the name, greyed breads). Choosing bags marks which variants work: the script sets \`data-state\` (\`works\` / \`missing\`) on every name and on every bread (a bread works when one of its variants does) and the text for screen readers.  Which variant needs which flours comes from the recipes (src/lib/flourFinderRows.ts: the dough's own flours, no starter; an unknown flour name stops the build). The light flour is chosen when the page loads, unless the address names another one: the bags of the home flour block link here with \`?mehl=‹id›#finder\` (FLOUR\_PARAM), and the script then chooses that flour alone.  Shown a little smaller since 2026-12-20 (Valentin: "Insgesamt etwas kleiner darstellen. Auf dem Handy darf alles kleiner wirken."): bags 108px wide (88px on the phone), each place as wide as its bag and gutter.  Without JavaScript every bread stands there, every name is a link and the bags are a plain drawing (their checkboxes are disabled and mark nothing). Motion is colour, opacity and transform only; nothing changes size (CLS 0).  TODO(valentin): drafts are the legend "ich habe zu hause" and the hidden
+- **Vorschlag 1:** kannst du backen: ‹n› von ‹alle›
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): Hier spricht der Leser als „ich“. Überall sonst bist du „ich“, und die Überschrift fragt „Was kannst du heute backen?“. · Notiz im Code (englisch):  The flour finder, "Was kann ich heute backen?"; since 2026-12-21 the content of chapter 03 of the flour page /mehl/ ("Was kannst du heute backen?"), the chapter brings the heading (FlourChapter.astro). "I have flour at home or want to buy some: what can I bake with it?" Version 05 "Tüten neu" of the check page, built in on Valentin's word of 2026-12-20 ("Fassung 05 passt (Grauton und Toast-Ecken so lassen). Bitte jetzt auf der fertigen Seite einbauen, anstelle der bisherigen Fassung."); it replaces the flour bars of FlourPantry (point E, 2026-12-19).  On top the shelf with the five flours to have at home, each a bag (flour-finder/FlourBag.astro: "die Tüte von Vorschlag B, aber das, was auf der Tüte ist, von Vorschlag C, auch mit dem Mehlhaufen davor"); below it the breads as drawings with their variants (flour-finder/BreadList.astro: "Liste: A.", the photo at the name, greyed breads). Choosing bags marks which variants work: the script sets \`data-state\` (\`works\` / \`missing\`) on every name and on every bread (a bread works when one of its variants does) and the text for screen readers.  Which variant needs which flours comes from the recipes (src/lib/flourFinderRows.ts: the dough's own flours, no starter; an unknown flour name stops the build). The light flour is chosen when the page loads, unless the address names another one: the bags of the home flour block link here with \`?mehl=‹id›#finder\` (FLOUR\_PARAM), and the script then chooses that flour alone.  Shown a little smaller since 2026-12-20 (Valentin: "Insgesamt etwas kleiner darstellen. Auf dem Handy darf alles kleiner wirken."): bags 108px wide (88px on the phone), each place as wide as its bag and gutter.  Without JavaScript every bread stands there, every name is a link and the bags are a plain drawing (their checkboxes are disabled and mark nothing). Motion is colour, opacity and transform only; nothing changes size (CLS 0).  TODO(valentin): drafts are the legend "ich habe zu hause" and the hidden
 - **Deine Fassung:**
 
 **`MH-00.mehl-vorrat.variante-geht-nicht-vorgelesen`** · Entwurf: Neutraler Satz, von Claude ohne Vorlage geschrieben. · Mehl-Vorrat · Variante geht nicht (vorgelesen) · `src/components/FlourFinder.astro:36` <a id="t-mh-00-mehl-vorrat-variante-geht-nicht-vorgelesen"></a>
@@ -3224,6 +3319,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Vom Korn in die Tüte: Das Weizenkorn hat drei Teile, Mehlkörper, Schale und Keimling. Es wird gemahlen und dann gesiebt. Fein gesiebt bleiben Schale und Keimling im Sieb, nur der Mehlkörper fällt durch: das helle Mehl, T55, T65 und 550 S-Fit. Grob gesiebt fällt ein Teil der Schale mit durch, der Keimling bleibt im Sieb: 1050. Ungesiebt kommt das ganze Korn in die Tüte, mit Schale und Keimling: Weizenvollkorn.
 <!-- vorschlag -->
+- **Vorschlag 1:** Vom Korn in die Tüte: Das Weizenkorn hat drei Teile, Mehlkörper, Schale und Keimling. Es wird gemahlen und dann gesiebt. Fein gesiebt bleiben Schale und Keimling im Sieb, fast nur der Mehlkörper fällt durch: das helle Mehl, T55, T65 und 550 S-Fit. Grob gesiebt fällt ein Teil der Schale mit durch, der Keimling bleibt im Sieb: 1050. Ungesiebt kommt das ganze Korn in die Tüte, mit Schale und Keimling: Weizenvollkorn.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 27 (Geschmackssache): Die Sieb-Grafik vereinfacht (auch 550 hat feine Schalenteile). Vorschlag nur für den vorgelesenen Text: „fast nur der Mehlkörper“. · Notiz im Code (englisch): TODO(valentin): draft, read by screen readers only.
 - **Deine Fassung:**
 
@@ -3485,6 +3581,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** meine empfehlung / für mehr aroma und bessere verträglichkeit
 <!-- vorschlag -->
+- **Vorschlag 1:** meine empfehlung / für mehr aroma
+- **Vorschlag 2:** meine empfehlung / für mehr aroma, und ich vertrage es besser
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 4 (missverständlich): „bessere Verträglichkeit“ ist eine Gesundheitsaussage; für die Nacht im Kühlschrank nicht belegt. Vorschlag: nur „für mehr aroma“, in „Über pH4“ als eigene Erfahrung.
 - **Deine Fassung:**
 
@@ -3598,7 +3696,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** 285 g / Weizenmehl Type 1050
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** 285 g / Weizenmehl 1050
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): BR-02 schreibt „Weizenmehl 1050“ und die Mehl-Seite „1050“, hier steht „Type 1050“.
 - **Deine Fassung:**
 
 **`BR-01.variants.03.ingredients.03`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Stückliste „Landbrot“ · Pos. 03 (Menge / Zutat) · `src/content/recipes/br-01-weizenbrot.md:51` <a id="t-br-01-variants-03-ingredients-03"></a>
@@ -3716,6 +3815,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter aus dem Kühlschrank nehmen und füttern.
 <!-- vorschlag -->
+- **Vorschlag 1:** Starter aus dem Kühlschrank nehmen und im Verhältnis ‹dein Verhältnis am Vorabend› füttern.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
 - **Deine Fassung:**
 
@@ -3737,7 +3837,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“.
+- **Vorschlag 1:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.
+- **Vorschlag 2:** Starter füttern, bei mir je ‹deine Menge› g Starter, Mehl und Wasser. Das ist etwas mehr, als das Rezept braucht, so bleibt genug für einen frischen Starter übrig. Warten, bis er verdoppelt ist.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“. · Textvorschlag, Grund (Grammatik): Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).
 - **Deine Fassung:**
 
 **`BR-01.plans.nacht.steps.02.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 020 · Dauer · `src/content/recipes/br-01-weizenbrot.md:67` <a id="t-br-01-plans-nacht-steps-02-duration"></a>
@@ -3870,6 +3972,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Abgedeckt in den Kühlschrank.
 <!-- vorschlag -->
+- **Vorschlag 1:** Abgedeckt in den Kühlschrank. Meiner hat ‹deine Kühlschrank-Temperatur› °C.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 7 (Geschmackssache): Der Kühlschrank hat keine Temperatur. Höchstens eine Randnotiz „mein kühlschrank hat ‹x› °C“.
 - **Deine Fassung:**
 
@@ -3928,7 +4031,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 2 (missverständlich): Im Plan „An einem Tag“ fehlt die Fütterung am Vorabend; ein Starter direkt aus dem Kühlschrank verdoppelt in 3–6 h oft nicht. · Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“.
+- **Vorschlag 1:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist. War er länger im Kühlschrank, füttere ich ihn am Vorabend schon einmal.
+- **Vorschlag 2:** Starter füttern, bei mir je ‹deine Menge› g Starter, Mehl und Wasser. Das ist etwas mehr, als das Rezept braucht, so bleibt genug für einen frischen Starter übrig. Warten, bis er verdoppelt ist. War er länger im Kühlschrank, füttere ich ihn am Vorabend schon einmal.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 2 (missverständlich): Im Plan „An einem Tag“ fehlt die Fütterung am Vorabend; ein Starter direkt aus dem Kühlschrank verdoppelt in 3–6 h oft nicht. · Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“. · Textvorschlag, Grund (Grammatik): Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).
 - **Deine Fassung:**
 
 **`BR-01.plans.tag.steps.01.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 010 · Dauer · `src/content/recipes/br-01-weizenbrot.md:102` <a id="t-br-01-plans-tag-steps-01-duration"></a>
@@ -4413,6 +4518,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Vollkornbrot
 <!-- vorschlag -->
+- **Vorschlag 1:** Vollkorn-Mischbrot
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 9 (missverständlich): Nach den Leitsätzen heißt ein Brot erst ab 90 % Vollkorn „Vollkornbrot“, hier 55 %. So lassen oder z. B. „Vollkorn-Mischbrot“.
 - **Deine Fassung:**
 
@@ -4560,6 +4666,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** meine empfehlung / für mehr aroma und bessere verträglichkeit
 <!-- vorschlag -->
+- **Vorschlag 1:** meine empfehlung / für mehr aroma
+- **Vorschlag 2:** meine empfehlung / für mehr aroma, und ich vertrage es besser
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 4 (missverständlich): „bessere Verträglichkeit“ ist eine Gesundheitsaussage; für die Nacht im Kühlschrank nicht belegt. Vorschlag: nur „für mehr aroma“, in „Über pH4“ als eigene Erfahrung.
 - **Deine Fassung:**
 
@@ -4863,6 +4971,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter aus dem Kühlschrank nehmen und füttern.
 <!-- vorschlag -->
+- **Vorschlag 1:** Starter aus dem Kühlschrank nehmen und im Verhältnis ‹dein Verhältnis am Vorabend› füttern.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
 - **Deine Fassung:**
 
@@ -4884,7 +4993,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“.
+- **Vorschlag 1:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.
+- **Vorschlag 2:** Starter füttern, bei mir je ‹deine Menge› g Starter, Mehl und Wasser. Das ist etwas mehr, als das Rezept braucht, so bleibt genug für einen frischen Starter übrig. Warten, bis er verdoppelt ist.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“. · Textvorschlag, Grund (Grammatik): Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).
 - **Deine Fassung:**
 
 **`BR-02.plans.nacht.steps.02.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 020 · Dauer · `src/content/recipes/br-02-vollkornbrot.md:91` <a id="t-br-02-plans-nacht-steps-02-duration"></a>
@@ -5024,6 +5135,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Abgedeckt in den Kühlschrank.
 <!-- vorschlag -->
+- **Vorschlag 1:** Abgedeckt in den Kühlschrank. Meiner hat ‹deine Kühlschrank-Temperatur› °C.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 7 (Geschmackssache): Der Kühlschrank hat keine Temperatur. Höchstens eine Randnotiz „mein kühlschrank hat ‹x› °C“.
 - **Deine Fassung:**
 
@@ -5082,7 +5194,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 2 (missverständlich): Im Plan „An einem Tag“ fehlt die Fütterung am Vorabend; ein Starter direkt aus dem Kühlschrank verdoppelt in 3–6 h oft nicht. · Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“.
+- **Vorschlag 1:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist. War er länger im Kühlschrank, füttere ich ihn am Vorabend schon einmal.
+- **Vorschlag 2:** Starter füttern, bei mir je ‹deine Menge› g Starter, Mehl und Wasser. Das ist etwas mehr, als das Rezept braucht, so bleibt genug für einen frischen Starter übrig. Warten, bis er verdoppelt ist. War er länger im Kühlschrank, füttere ich ihn am Vorabend schon einmal.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 2 (missverständlich): Im Plan „An einem Tag“ fehlt die Fütterung am Vorabend; ein Starter direkt aus dem Kühlschrank verdoppelt in 3–6 h oft nicht. · Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“. · Textvorschlag, Grund (Grammatik): Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).
 - **Deine Fassung:**
 
 **`BR-02.plans.tag.steps.01.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 010 · Dauer · `src/content/recipes/br-02-vollkornbrot.md:126` <a id="t-br-02-plans-tag-steps-01-duration"></a>
@@ -5222,7 +5336,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Stückgare im Gärkorb bei Raumtemperatur. Vollkorn gärt schneller, also früh prüfen.
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** Stückgare im Gärkorb bei Zimmertemperatur. Vollkorn gärt schneller, also früh prüfen.
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): Die Starter-Seite und die Fragen sagen „Zimmertemperatur“, die Rezepte „Raumtemperatur“. Gemeint ist dasselbe.
 - **Deine Fassung:**
 
 **`BR-02.plans.tag.steps.07.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 070 · Dauer · `src/content/recipes/br-02-vollkornbrot.md:132` <a id="t-br-02-plans-tag-steps-07-duration"></a>
@@ -5558,6 +5673,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Roggenmischbrot · pH4
 <!-- vorschlag -->
+- **Vorschlag 1:** Weizenmischbrot · pH4
+- **Vorschlag 2:** Mischbrot mit Roggen · pH4
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 10 (falsch): „Roggenmischbrot“ heißt nach den Leitsätzen mehr als 50 % Roggen; dieses hat 20 %, ist also ein Weizenmischbrot. Vorschlag: „Weizenmischbrot“ oder „Mischbrot mit Roggen“.
 - **Deine Fassung:**
 
@@ -5565,6 +5682,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** 20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch.
 <!-- vorschlag -->
+- **Vorschlag 1:** Knapp 20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch.
+- **Vorschlag 2:** Mit Roggen. Etwas säuerlicher, kräftiger und länger frisch.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 11 (missverständlich): „20 % Roggen“ im Untertitel und „ca. 18 %“ im Schriftfeld sehen nebeneinander wie ein Fehler aus. Vorschlag: „knapp 20 % Roggen“ oder nur „Mit Roggen.“
 - **Deine Fassung:**
 
@@ -5572,6 +5691,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** BR-03 / Roggenmischbrot / BR-03 · über nacht · ca. 23 h
 <!-- vorschlag -->
+- **Vorschlag 1:** BR-03 / Weizenmischbrot / BR-03 · über nacht · ca. 23 h
+- **Vorschlag 2:** BR-03 / Mischbrot mit Roggen / BR-03 · über nacht · ca. 23 h
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 10 (falsch): „Roggenmischbrot“ heißt nach den Leitsätzen mehr als 50 % Roggen; dieses hat 20 %, ist also ein Weizenmischbrot. Vorschlag: „Weizenmischbrot“ oder „Mischbrot mit Roggen“.
 - **Deine Fassung:**
 
@@ -5588,6 +5709,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Roggenmischbrot
 <!-- vorschlag -->
+- **Vorschlag 1:** Weizenmischbrot
+- **Vorschlag 2:** Mischbrot mit Roggen
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 10 (falsch): „Roggenmischbrot“ heißt nach den Leitsätzen mehr als 50 % Roggen; dieses hat 20 %, ist also ein Weizenmischbrot. Vorschlag: „Weizenmischbrot“ oder „Mischbrot mit Roggen“.
 - **Deine Fassung:**
 
@@ -5595,6 +5718,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** 20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch.
 <!-- vorschlag -->
+- **Vorschlag 1:** Knapp 20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch.
+- **Vorschlag 2:** Mit Roggen. Etwas säuerlicher, kräftiger und länger frisch.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 11 (missverständlich): „20 % Roggen“ im Untertitel und „ca. 18 %“ im Schriftfeld sehen nebeneinander wie ein Fehler aus. Vorschlag: „knapp 20 % Roggen“ oder nur „Mit Roggen.“
 - **Deine Fassung:**
 
@@ -5616,6 +5741,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Roggenmischbrot, Mischbrot
 <!-- vorschlag -->
+- **Vorschlag 1:** Weizenmischbrot, Mischbrot
+- **Vorschlag 2:** Mischbrot mit Roggen, Mischbrot
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 10 (falsch): „Roggenmischbrot“ heißt nach den Leitsätzen mehr als 50 % Roggen; dieses hat 20 %, ist also ein Weizenmischbrot. Vorschlag: „Weizenmischbrot“ oder „Mischbrot mit Roggen“.
 - **Deine Fassung:**
 
@@ -5687,6 +5814,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** meine empfehlung / für mehr aroma und bessere verträglichkeit
 <!-- vorschlag -->
+- **Vorschlag 1:** meine empfehlung / für mehr aroma
+- **Vorschlag 2:** meine empfehlung / für mehr aroma, und ich vertrage es besser
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 4 (missverständlich): „bessere Verträglichkeit“ ist eine Gesundheitsaussage; für die Nacht im Kühlschrank nicht belegt. Vorschlag: nur „für mehr aroma“, in „Über pH4“ als eigene Erfahrung.
 - **Deine Fassung:**
 
@@ -5763,7 +5892,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** 460 g / Weizenmehl Type 1050
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** 460 g / Weizenmehl 1050
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): BR-02 schreibt „Weizenmehl 1050“ und die Mehl-Seite „1050“, hier steht „Type 1050“.
 - **Deine Fassung:**
 
 **`BR-03.variants.02.ingredients.02`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Stückliste „Bauernbrot“ · Pos. 02 (Menge / Zutat) · `src/content/recipes/br-03-roggenmischbrot.md:35` <a id="t-br-03-variants-02-ingredients-02"></a>
@@ -5837,6 +5967,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Anschnitt von Roggenmischbrot
 <!-- vorschlag -->
+- **Vorschlag 1:** Anschnitt von Weizenmischbrot
+- **Vorschlag 2:** Anschnitt von Mischbrot mit Roggen
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 10 (falsch): „Roggenmischbrot“ heißt nach den Leitsätzen mehr als 50 % Roggen; dieses hat 20 %, ist also ein Weizenmischbrot. Vorschlag: „Weizenmischbrot“ oder „Mischbrot mit Roggen“.
 - **Deine Fassung:**
 
@@ -5874,6 +6006,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter aus dem Kühlschrank nehmen und füttern.
 <!-- vorschlag -->
+- **Vorschlag 1:** Starter aus dem Kühlschrank nehmen und im Verhältnis ‹dein Verhältnis am Vorabend› füttern.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
 - **Deine Fassung:**
 
@@ -5895,7 +6028,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“.
+- **Vorschlag 1:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.
+- **Vorschlag 2:** Starter füttern, bei mir je ‹deine Menge› g Starter, Mehl und Wasser. Das ist etwas mehr, als das Rezept braucht, so bleibt genug für einen frischen Starter übrig. Warten, bis er verdoppelt ist.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“. · Textvorschlag, Grund (Grammatik): Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).
 - **Deine Fassung:**
 
 **`BR-03.plans.nacht.steps.02.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 020 · Dauer · `src/content/recipes/br-03-roggenmischbrot.md:51` <a id="t-br-03-plans-nacht-steps-02-duration"></a>
@@ -5979,6 +6114,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Stockgare mit 3–4 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Ab dem Starter gerechnet dauert sie etwa 4,5–5 h, also 30–60 min kürzer als beim Weizenbrot. Der Teig riecht säuerlicher, das ist normal.
 <!-- vorschlag -->
+- **Vorschlag 1:** Stockgare mit 3–4 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +‹dein Ziel› % Volumen. Ab dem Starter gerechnet dauert sie etwa 4,5–5 h, also 30–60 min kürzer als beim Weizenbrot. Der Teig riecht säuerlicher, das ist normal.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 1 (missverständlich): Bei keiner Zeit steht, bei welcher Küchentemperatur sie gilt. Vorschlag: ein Satz für alle Rezepte, „Meine Zeiten gelten bei etwa ‹x› °C in der Küche“. · Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 12 (missverständlich): Die Stockgare hat kein Volumenziel (die anderen Laibe nennen eins). Üblich wären etwa +40 %.
 - **Deine Fassung:**
 
@@ -6035,6 +6171,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Abgedeckt in den Kühlschrank.
 <!-- vorschlag -->
+- **Vorschlag 1:** Abgedeckt in den Kühlschrank. Meiner hat ‹deine Kühlschrank-Temperatur› °C.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 7 (Geschmackssache): Der Kühlschrank hat keine Temperatur. Höchstens eine Randnotiz „mein kühlschrank hat ‹x› °C“.
 - **Deine Fassung:**
 
@@ -6056,6 +6193,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Topf 50 min bei 250 °C vorheizen. Den Teig direkt aus dem Kühlschrank stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 15–20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C. Die letzten 10 min backe ich ohne Topf direkt auf dem Rost.
 <!-- vorschlag -->
+- **Vorschlag 1:** Topf 50 min bei 250 °C vorheizen. Den Teig direkt aus dem Kühlschrank stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 15–20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C. Davon die letzten 10 min ohne Topf direkt auf dem Rost.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 8 (Geschmackssache): Einschneiden im heißen Topf; bei 1,5× ist der 3-l-Topf zu klein (Vorschlag: zusätzlich „größerer topf“); 50 min Vorheizen sind reichlich. · Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 13 (missverständlich): Unklar, ob die letzten 10 min in den 25–30 min stecken. Vorschlag: „Davon die letzten 10 min ohne Topf direkt auf dem Rost.“
 - **Deine Fassung:**
 
@@ -6093,7 +6231,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 2 (missverständlich): Im Plan „An einem Tag“ fehlt die Fütterung am Vorabend; ein Starter direkt aus dem Kühlschrank verdoppelt in 3–6 h oft nicht. · Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“.
+- **Vorschlag 1:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist. War er länger im Kühlschrank, füttere ich ihn am Vorabend schon einmal.
+- **Vorschlag 2:** Starter füttern, bei mir je ‹deine Menge› g Starter, Mehl und Wasser. Das ist etwas mehr, als das Rezept braucht, so bleibt genug für einen frischen Starter übrig. Warten, bis er verdoppelt ist. War er länger im Kühlschrank, füttere ich ihn am Vorabend schon einmal.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 2 (missverständlich): Im Plan „An einem Tag“ fehlt die Fütterung am Vorabend; ein Starter direkt aus dem Kühlschrank verdoppelt in 3–6 h oft nicht. · Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“. · Textvorschlag, Grund (Grammatik): Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).
 - **Deine Fassung:**
 
 **`BR-03.plans.tag.steps.01.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 010 · Dauer · `src/content/recipes/br-03-roggenmischbrot.md:86` <a id="t-br-03-plans-tag-steps-01-duration"></a>
@@ -6177,6 +6317,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Stockgare mit 3–4 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Ab dem Starter gerechnet dauert sie etwa 4,5–5 h, also 30–60 min kürzer als beim Weizenbrot. Der Teig riecht säuerlicher, das ist normal.
 <!-- vorschlag -->
+- **Vorschlag 1:** Stockgare mit 3–4 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +‹dein Ziel› % Volumen. Ab dem Starter gerechnet dauert sie etwa 4,5–5 h, also 30–60 min kürzer als beim Weizenbrot. Der Teig riecht säuerlicher, das ist normal.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 1 (missverständlich): Bei keiner Zeit steht, bei welcher Küchentemperatur sie gilt. Vorschlag: ein Satz für alle Rezepte, „Meine Zeiten gelten bei etwa ‹x› °C in der Küche“. · Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 12 (missverständlich): Die Stockgare hat kein Volumenziel (die anderen Laibe nennen eins). Üblich wären etwa +40 %.
 - **Deine Fassung:**
 
@@ -6233,7 +6374,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Stückgare im Gärkorb bei Raumtemperatur.
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** Stückgare im Gärkorb bei Zimmertemperatur.
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): Die Starter-Seite und die Fragen sagen „Zimmertemperatur“, die Rezepte „Raumtemperatur“. Gemeint ist dasselbe.
 - **Deine Fassung:**
 
 **`BR-03.plans.tag.steps.07.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 070 · Dauer · `src/content/recipes/br-03-roggenmischbrot.md:92` <a id="t-br-03-plans-tag-steps-07-duration"></a>
@@ -6261,6 +6403,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 15–20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C. Die letzten 10 min backe ich ohne Topf direkt auf dem Rost.
 <!-- vorschlag -->
+- **Vorschlag 1:** Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 15–20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C. Davon die letzten 10 min ohne Topf direkt auf dem Rost.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 13 (missverständlich): Unklar, ob die letzten 10 min in den 25–30 min stecken. Vorschlag: „Davon die letzten 10 min ohne Topf direkt auf dem Rost.“
 - **Deine Fassung:**
 
@@ -6519,6 +6662,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Vorschau: erste Seite des Rezept-PDFs Roggenmischbrot
 <!-- vorschlag -->
+- **Vorschlag 1:** Vorschau: erste Seite des Rezept-PDFs Weizenmischbrot
+- **Vorschlag 2:** Vorschau: erste Seite des Rezept-PDFs Mischbrot mit Roggen
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 10 (falsch): „Roggenmischbrot“ heißt nach den Leitsätzen mehr als 50 % Roggen; dieses hat 20 %, ist also ein Weizenmischbrot. Vorschlag: „Weizenmischbrot“ oder „Mischbrot mit Roggen“.
 - **Deine Fassung:**
 
@@ -6675,6 +6820,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** meine empfehlung / für mehr aroma und bessere verträglichkeit
 <!-- vorschlag -->
+- **Vorschlag 1:** meine empfehlung / für mehr aroma
+- **Vorschlag 2:** meine empfehlung / für mehr aroma, und ich vertrage es besser
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 4 (missverständlich): „bessere Verträglichkeit“ ist eine Gesundheitsaussage; für die Nacht im Kühlschrank nicht belegt. Vorschlag: nur „für mehr aroma“, in „Über pH4“ als eigene Erfahrung.
 - **Deine Fassung:**
 
@@ -6754,6 +6901,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** 20 g / Hanfsamen
 <!-- vorschlag -->
+- **Vorschlag 1:** 20 g / Hanfsamen, ‹geschält oder ungeschält›
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 15 (Geschmackssache): „leicht bemehlen“ passt nicht auf die Saatenkruste; bei den Hanfsamen fehlt, ob sie geschält sind.
 - **Deine Fassung:**
 
@@ -6837,6 +6985,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter aus dem Kühlschrank nehmen und füttern.
 <!-- vorschlag -->
+- **Vorschlag 1:** Starter aus dem Kühlschrank nehmen und im Verhältnis ‹dein Verhältnis am Vorabend› füttern.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
 - **Deine Fassung:**
 
@@ -6851,6 +7000,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** 30 g Leinsamen mit 60 g kochendem Wasser übergießen und quellen lassen (Quellstück). Es braucht mindestens 2 h und muss vor dem Einarbeiten komplett abgekühlt sein.
 <!-- vorschlag -->
+- **Vorschlag 1:** 30 g Leinsamen mit 60 g kochendem Wasser übergießen und quellen lassen (Quellstück). Es braucht mindestens 2 h. Wenn es abgekühlt ist, kommt es abgedeckt über Nacht in den Kühlschrank.
+- **Vorschlag 2:** Erst am nächsten Morgen, mit der zweiten Fütterung: 30 g Leinsamen mit 60 g kochendem Wasser übergießen und quellen lassen (Quellstück). Es braucht mindestens 2 h und muss vor dem Einarbeiten komplett abgekühlt sein.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 14 (missverständlich): Das Quellstück steht im Über-Nacht-Plan rund 17 h bei Raumtemperatur. Vorschlag: erst morgens ansetzen oder abgekühlt in den Kühlschrank.
 - **Deine Fassung:**
 
@@ -6879,7 +7030,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“.
+- **Vorschlag 1:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.
+- **Vorschlag 2:** Starter füttern, bei mir je ‹deine Menge› g Starter, Mehl und Wasser. Das ist etwas mehr, als das Rezept braucht, so bleibt genug für einen frischen Starter übrig. Warten, bis er verdoppelt ist.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“. · Textvorschlag, Grund (Grammatik): Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).
 - **Deine Fassung:**
 
 **`BR-04.plans.nacht.steps.03.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 030 · Dauer · `src/content/recipes/br-04-saatenbrot.md:36` <a id="t-br-04-plans-nacht-steps-03-duration"></a>
@@ -7026,6 +7179,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Abgedeckt in den Kühlschrank.
 <!-- vorschlag -->
+- **Vorschlag 1:** Abgedeckt in den Kühlschrank. Meiner hat ‹deine Kühlschrank-Temperatur› °C.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 7 (Geschmackssache): Der Kühlschrank hat keine Temperatur. Höchstens eine Randnotiz „mein kühlschrank hat ‹x› °C“.
 - **Deine Fassung:**
 
@@ -7047,6 +7201,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Topf 50 min bei 250 °C vorheizen. Den Teig direkt aus dem Kühlschrank stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C.
 <!-- vorschlag -->
+- **Vorschlag 1:** Topf 50 min bei 250 °C vorheizen. Den Teig direkt aus dem Kühlschrank stürzen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 8 (Geschmackssache): Einschneiden im heißen Topf; bei 1,5× ist der 3-l-Topf zu klein (Vorschlag: zusätzlich „größerer topf“); 50 min Vorheizen sind reichlich. · Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 15 (Geschmackssache): „leicht bemehlen“ passt nicht auf die Saatenkruste; bei den Hanfsamen fehlt, ob sie geschält sind.
 - **Deine Fassung:**
 
@@ -7084,7 +7239,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 2 (missverständlich): Im Plan „An einem Tag“ fehlt die Fütterung am Vorabend; ein Starter direkt aus dem Kühlschrank verdoppelt in 3–6 h oft nicht. · Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“.
+- **Vorschlag 1:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist. War er länger im Kühlschrank, füttere ich ihn am Vorabend schon einmal.
+- **Vorschlag 2:** Starter füttern, bei mir je ‹deine Menge› g Starter, Mehl und Wasser. Das ist etwas mehr, als das Rezept braucht, so bleibt genug für einen frischen Starter übrig. Warten, bis er verdoppelt ist. War er länger im Kühlschrank, füttere ich ihn am Vorabend schon einmal.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 2 (missverständlich): Im Plan „An einem Tag“ fehlt die Fütterung am Vorabend; ein Starter direkt aus dem Kühlschrank verdoppelt in 3–6 h oft nicht. · Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“. · Textvorschlag, Grund (Grammatik): Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).
 - **Deine Fassung:**
 
 **`BR-04.plans.tag.steps.01.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 010 · Dauer · `src/content/recipes/br-04-saatenbrot.md:72` <a id="t-br-04-plans-tag-steps-01-duration"></a>
@@ -7252,7 +7409,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Stückgare im Gärkorb bei Raumtemperatur.
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** Stückgare im Gärkorb bei Zimmertemperatur.
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): Die Starter-Seite und die Fragen sagen „Zimmertemperatur“, die Rezepte „Raumtemperatur“. Gemeint ist dasselbe.
 - **Deine Fassung:**
 
 **`BR-04.plans.tag.steps.09.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 090 · Dauer · `src/content/recipes/br-04-saatenbrot.md:80` <a id="t-br-04-plans-tag-steps-09-duration"></a>
@@ -7280,6 +7438,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Den Teig stürzen, leicht bemehlen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C.
 <!-- vorschlag -->
+- **Vorschlag 1:** Den Teig stürzen und oben etwa 1 cm tief schräg einschneiden. 20 min mit Deckel bei 250 °C, dann 25–30 min ohne Deckel bei 220 °C.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 15 (Geschmackssache): „leicht bemehlen“ passt nicht auf die Saatenkruste; bei den Hanfsamen fehlt, ob sie geschält sind.
 - **Deine Fassung:**
 
@@ -7373,6 +7532,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** starter füttern, quellstück ansetzen
 <!-- vorschlag -->
+- **Vorschlag 1:** starter füttern, quellstück ansetzen und kühl stellen
+- **Vorschlag 2:** starter raus, füttern
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 14 (missverständlich): Das Quellstück steht im Über-Nacht-Plan rund 17 h bei Raumtemperatur. Vorschlag: erst morgens ansetzen oder abgekühlt in den Kühlschrank.
 - **Deine Fassung:**
 
@@ -7716,7 +7877,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt. Kürzer kneten als beim hellen, der Dinkel verträgt nicht so viel.
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** Etwas mehr Haferdrink, weil das Vollkorn mehr aufnimmt. Kürzer kneten als beim Buttertoast, der Dinkel verträgt nicht so viel.
+- **Hinweise:** Textvorschlag, Grund (Grammatik): „beim hellen“ steht ohne Hauptwort. Gemeint ist der Buttertoast.
 - **Deine Fassung:**
 
 ### Mehl-Variante „Weizenvollkorn“
@@ -7755,6 +7917,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** für bessere verträglichkeit und eine sauerteig-note
 <!-- vorschlag -->
+- **Vorschlag 1:** für eine deutlichere sauerteig-note
+- **Vorschlag 2:** für mehr sauerteig-note, und ich vertrage ihn besser
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 4 (missverständlich): „bessere Verträglichkeit“ ist eine Gesundheitsaussage; für die Nacht im Kühlschrank nicht belegt. Vorschlag: nur „für mehr aroma“, in „Über pH4“ als eigene Erfahrung.
 - **Deine Fassung:**
 
@@ -8040,14 +8204,16 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** krume vom dinkelvollkorn
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** krume vom dinkelvollkorn-toast
+- **Hinweise:** Textvorschlag, Grund (unklar): Liest sich wie die Krume vom Mehl, gemeint ist der Toast.
 - **Deine Fassung:**
 
 **`BR-05.krume.weizenvollkorn.bildunterschrift-rechts`** · technisches Label · Krume · „Weizenvollkorn“ · Bildunterschrift rechts · `src/pages/rezepte/[slug].astro` <a id="t-br-05-krume-weizenvollkorn-bildunterschrift-rechts"></a>
 
 - **Aktuell:** krume vom weizenvollkorn
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** krume vom weizenvollkorn-toast
+- **Hinweise:** Textvorschlag, Grund (unklar): Liest sich wie die Krume vom Mehl, gemeint ist der Toast.
 - **Deine Fassung:**
 
 ### Arbeitsplan „An einem Tag“
@@ -8063,7 +8229,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 2 (missverständlich): Im Plan „An einem Tag“ fehlt die Fütterung am Vorabend; ein Starter direkt aus dem Kühlschrank verdoppelt in 3–6 h oft nicht. · Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“.
+- **Vorschlag 1:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist. War er länger im Kühlschrank, füttere ich ihn am Vorabend schon einmal.
+- **Vorschlag 2:** Starter füttern, bei mir je ‹deine Menge› g Starter, Mehl und Wasser. Das ist etwas mehr, als das Rezept braucht, so bleibt genug für einen frischen Starter übrig. Warten, bis er verdoppelt ist. War er länger im Kühlschrank, füttere ich ihn am Vorabend schon einmal.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 2 (missverständlich): Im Plan „An einem Tag“ fehlt die Fütterung am Vorabend; ein Starter direkt aus dem Kühlschrank verdoppelt in 3–6 h oft nicht. · Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“. · Textvorschlag, Grund (Grammatik): Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).
 - **Deine Fassung:**
 
 **`BR-05.plans.tag.steps.01.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 010 · Dauer · `src/content/recipes/br-05-sauerteig-toast.md:80` <a id="t-br-05-plans-tag-steps-01-duration"></a>
@@ -8077,6 +8245,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** 25 g Mehl und 125 g Haferdrink unter Rühren erhitzen, bis eine dicke Paste entsteht (Kochstück). Abkühlen lassen. Das geht auch schon am Vorabend.
 <!-- vorschlag -->
+- **Vorschlag 1:** 25 g Mehl und 125 g Haferdrink unter Rühren erhitzen, bis eine dicke Paste entsteht (Kochstück). Abkühlen lassen. Das geht auch schon am Vorabend, dann abgedeckt in den Kühlschrank.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 17 (missverständlich): Das Kochstück vom Vorabend gehört in den Kühlschrank. Vorschlag: „Das geht auch schon am Vorabend, dann abgedeckt in den Kühlschrank.“
 - **Deine Fassung:**
 
@@ -8105,6 +8274,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein.
 <!-- vorschlag -->
+- **Vorschlag 1:** (Notiz hier streichen: in diesem Schritt ist der Starter schon drin)
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 5 (missverständlich): Die Autolyse-Notiz steht an Schritten, in denen der Starter schon drin ist. Vorschlag: bei BR-05 und BR-06 streichen.
 - **Deine Fassung:**
 
@@ -8112,6 +8282,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten.
 <!-- vorschlag -->
+- **Vorschlag 1:** Salz zugeben und 10 min kneten, bis der Teig glatt ist. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten.
+- **Vorschlag 2:** Salz zugeben und kneten, bis der Teig glatt ist. In der Maschine sind das bei mir 10 min, mit Dinkelvollkorn nur 6–8 min. Dann die Butter stückweise einkneten.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 18 (missverständlich): „warm“ ist keine Angabe (gemeint wohl 26–28 °C); beim Kneten zählt das Ergebnis („bis der Teig glatt ist“), nicht die Minuten.
 - **Deine Fassung:**
 
@@ -8133,6 +8305,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Stockgare warm, bis der Teig etwa +50 % Volumen hat. Ab dem Ende des Knetens gerechnet sind das etwa 3–4 h. Nach den ersten 30 min mache ich eine Runde Dehnen. Mit Dinkelvollkorn geht es schneller, dann sind es eher 2,5–3,5 h.
 <!-- vorschlag -->
+- **Vorschlag 1:** Stockgare warm (bei mir ‹deine Temperatur› °C), bis der Teig etwa +50 % Volumen hat. Ab dem Ende des Knetens gerechnet sind das etwa 3–4 h. Nach den ersten 30 min mache ich eine Runde Dehnen. Mit Dinkelvollkorn geht es schneller, dann sind es eher 2,5–3,5 h.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 18 (missverständlich): „warm“ ist keine Angabe (gemeint wohl 26–28 °C); beim Kneten zählt das Ergebnis („bis der Teig glatt ist“), nicht die Minuten.
 - **Deine Fassung:**
 
@@ -8226,6 +8399,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter aus dem Kühlschrank nehmen und füttern.
 <!-- vorschlag -->
+- **Vorschlag 1:** Starter aus dem Kühlschrank nehmen und im Verhältnis ‹dein Verhältnis am Vorabend› füttern.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
 - **Deine Fassung:**
 
@@ -8247,7 +8421,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“.
+- **Vorschlag 1:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.
+- **Vorschlag 2:** Starter füttern, bei mir je ‹deine Menge› g Starter, Mehl und Wasser. Das ist etwas mehr, als das Rezept braucht, so bleibt genug für einen frischen Starter übrig. Warten, bis er verdoppelt ist.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“. · Textvorschlag, Grund (Grammatik): Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).
 - **Deine Fassung:**
 
 **`BR-05.plans.nacht.steps.02.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 020 · Dauer · `src/content/recipes/br-05-sauerteig-toast.md:113` <a id="t-br-05-plans-nacht-steps-02-duration"></a>
@@ -8261,6 +8437,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** 25 g Mehl und 125 g Haferdrink unter Rühren erhitzen, bis eine dicke Paste entsteht (Kochstück). Abkühlen lassen. Das geht auch schon am Vorabend.
 <!-- vorschlag -->
+- **Vorschlag 1:** 25 g Mehl und 125 g Haferdrink unter Rühren erhitzen, bis eine dicke Paste entsteht (Kochstück). Abkühlen lassen. Das geht auch schon am Vorabend, dann abgedeckt in den Kühlschrank.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 17 (missverständlich): Das Kochstück vom Vorabend gehört in den Kühlschrank. Vorschlag: „Das geht auch schon am Vorabend, dann abgedeckt in den Kühlschrank.“
 - **Deine Fassung:**
 
@@ -8289,6 +8466,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein.
 <!-- vorschlag -->
+- **Vorschlag 1:** (Notiz hier streichen: in diesem Schritt ist der Starter schon drin)
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 5 (missverständlich): Die Autolyse-Notiz steht an Schritten, in denen der Starter schon drin ist. Vorschlag: bei BR-05 und BR-06 streichen.
 - **Deine Fassung:**
 
@@ -8296,6 +8474,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Salz zugeben und 10 min kneten. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten.
 <!-- vorschlag -->
+- **Vorschlag 1:** Salz zugeben und 10 min kneten, bis der Teig glatt ist. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten.
+- **Vorschlag 2:** Salz zugeben und kneten, bis der Teig glatt ist. In der Maschine sind das bei mir 10 min, mit Dinkelvollkorn nur 6–8 min. Dann die Butter stückweise einkneten.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 18 (missverständlich): „warm“ ist keine Angabe (gemeint wohl 26–28 °C); beim Kneten zählt das Ergebnis („bis der Teig glatt ist“), nicht die Minuten.
 - **Deine Fassung:**
 
@@ -8317,6 +8497,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Stockgare warm, bis der Teig etwa +50 % Volumen hat. Ab dem Ende des Knetens gerechnet sind das etwa 3–4 h. Nach den ersten 30 min mache ich eine Runde Dehnen. Mit Dinkelvollkorn geht es schneller, dann sind es eher 2,5–3,5 h.
 <!-- vorschlag -->
+- **Vorschlag 1:** Stockgare warm (bei mir ‹deine Temperatur› °C), bis der Teig etwa +50 % Volumen hat. Ab dem Ende des Knetens gerechnet sind das etwa 3–4 h. Nach den ersten 30 min mache ich eine Runde Dehnen. Mit Dinkelvollkorn geht es schneller, dann sind es eher 2,5–3,5 h.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 18 (missverständlich): „warm“ ist keine Angabe (gemeint wohl 26–28 °C); beim Kneten zählt das Ergebnis („bis der Teig glatt ist“), nicht die Minuten.
 - **Deine Fassung:**
 
@@ -8373,7 +8554,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Morgens 1–2 h bei Raumtemperatur stehen lassen. Wenn zum Rand nur noch 1,5–2 cm fehlen, kommt der Deckel drauf.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 16 (missverständlich): Über Nacht: 1–2 h am Morgen sind für den kalten Toast wahrscheinlich zu kurz. Vorschlag: die Höhe als Ziel, „das kann 1–4 h dauern“.
+- **Vorschlag 1:** Morgens bei Zimmertemperatur stehen lassen, bis zum Rand nur noch 1,5–2 cm fehlen. Dann kommt der Deckel drauf. Bei mir dauert das 1–2 h, direkt aus dem Kühlschrank kann es auch länger dauern.
+- **Vorschlag 2:** Morgens bei Zimmertemperatur stehen lassen, bis zum Rand nur noch 1,5–2 cm fehlen. Dann kommt der Deckel drauf. Geh hier nach der Höhe, nicht nach der Uhr: Bei mir sind es 1–2 h.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 16 (missverständlich): Über Nacht: 1–2 h am Morgen sind für den kalten Toast wahrscheinlich zu kurz. Vorschlag: die Höhe als Ziel, „das kann 1–4 h dauern“. · Textvorschlag, Grund (uneinheitlich): Die Starter-Seite und die Fragen sagen „Zimmertemperatur“, die Rezepte „Raumtemperatur“. Gemeint ist dasselbe.
 - **Deine Fassung:**
 
 **`BR-05.plans.nacht.steps.09.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 090 · Dauer · `src/content/recipes/br-05-sauerteig-toast.md:120` <a id="t-br-05-plans-nacht-steps-09-duration"></a>
@@ -8822,14 +9005,16 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** TODO(valentin): maße
 <!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): das TODO ist heute auf der Seite sichtbar. Vor dem Livegang ersetzen. · Notiz im Code (englisch): TODO(valentin): Form und Maße (Valentin, 2026-12-19: reiche ich nach); 30 × 20 from incoming/rezepte-sauerteig.md is not shown as a measure
+- **Vorschlag 1:** maße folgen
+- **Hinweise:** Textvorschlag, Grund (Platzhalter): Ein Übergang im Muster von „foto folgt“, bis du die Maße nachreichst. · Livegang (docs/livegang.md): das TODO ist heute auf der Seite sichtbar. Vor dem Livegang ersetzen. · Notiz im Code (englisch): TODO(valentin): Form und Maße (Valentin, 2026-12-19: reiche ich nach); 30 × 20 from incoming/rezepte-sauerteig.md is not shown as a measure
 - **Deine Fassung:**
 
 **`BR-06.hero.masslinie-vorgelesen`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:124` <a id="t-br-06-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Focaccia, TODO(valentin): maße
 <!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): das TODO ist heute auf der Seite sichtbar. Vor dem Livegang ersetzen.
+- **Vorschlag 1:** Focaccia, Maße folgen
+- **Hinweise:** Textvorschlag, Grund (Platzhalter): Ein Übergang im Muster von „foto folgt“, bis du die Maße nachreichst. · Livegang (docs/livegang.md): das TODO ist heute auf der Seite sichtbar. Vor dem Livegang ersetzen.
 - **Deine Fassung:**
 
 ### Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“)
@@ -8884,7 +9069,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** mini Focaccia / kleines Focaccia / großes Focaccia / 2 Focaccias
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): TODO(valentin): Form und Maße (Valentin, 2026-12-19: reiche ich nach); 30 × 20 from incoming/rezepte-sauerteig.md is not shown as a measure
+- **Vorschlag 1:** mini Focaccia / kleine Focaccia / große Focaccia / 2 Focaccias
+- **Vorschlag 2:** mini Focaccia / kleine Focaccia / große Focaccia / 2 Focacce
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): Sonst heißt es überall „die Focaccia“ und „die Ciabatta“ (z. B. „krume von der focaccia“), hier „kleines“ und „großes“. · Notiz im Code (englisch): TODO(valentin): Form und Maße (Valentin, 2026-12-19: reiche ich nach); 30 × 20 from incoming/rezepte-sauerteig.md is not shown as a measure
 - **Deine Fassung:**
 
 **`BR-06.variants.01.ingredients.01`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Stückliste · Pos. 01 (Menge / Zutat) · `src/content/recipes/br-06-focaccia.md:12` <a id="t-br-06-variants-01-ingredients-01"></a>
@@ -8995,7 +9182,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 2 (missverständlich): Im Plan „An einem Tag“ fehlt die Fütterung am Vorabend; ein Starter direkt aus dem Kühlschrank verdoppelt in 3–6 h oft nicht. · Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“.
+- **Vorschlag 1:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist. War er länger im Kühlschrank, füttere ich ihn am Vorabend schon einmal.
+- **Vorschlag 2:** Starter füttern, bei mir je ‹deine Menge› g Starter, Mehl und Wasser. Das ist etwas mehr, als das Rezept braucht, so bleibt genug für einen frischen Starter übrig. Warten, bis er verdoppelt ist. War er länger im Kühlschrank, füttere ich ihn am Vorabend schon einmal.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 2 (missverständlich): Im Plan „An einem Tag“ fehlt die Fütterung am Vorabend; ein Starter direkt aus dem Kühlschrank verdoppelt in 3–6 h oft nicht. · Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“. · Textvorschlag, Grund (Grammatik): Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).
 - **Deine Fassung:**
 
 **`BR-06.plans.tag.steps.01.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 010 · Dauer · `src/content/recipes/br-06-focaccia.md:27` <a id="t-br-06-plans-tag-steps-01-duration"></a>
@@ -9023,6 +9212,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein.
 <!-- vorschlag -->
+- **Vorschlag 1:** (Notiz hier streichen: in diesem Schritt ist der Starter schon drin)
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 5 (missverständlich): Die Autolyse-Notiz steht an Schritten, in denen der Starter schon drin ist. Vorschlag: bei BR-05 und BR-06 streichen.
 - **Deine Fassung:**
 
@@ -9072,6 +9262,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Die Form mit Backpapier auslegen und reichlich Olivenöl hineingeben. Den Teig hineingeben, mit geölten Fingern in die Ecken schieben und 45 min ruhen lassen. Nicht mehr falten.
 <!-- vorschlag -->
+- **Vorschlag 1:** Die Form mit Backpapier auslegen und reichlich Olivenöl hineingeben. Den Teig hineingeben, mit geölten Fingern in die Ecken schieben und 45 min ruhen lassen, bis er blasig ist. Nicht mehr falten.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 19 (Geschmackssache): 45 min in der Form sind kurz (üblich 1,5–3 h, bis der Teig blasig ist); 1 kg Teig auf 30 × 20 cm wird sehr hoch. Form bitte prüfen.
 - **Deine Fassung:**
 
@@ -9086,7 +9277,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** mit geölten fingern in die ecken schieben und kleine kuhlen in den teig drücken.
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** mit geölten fingern in die ecken schieben und kleine dellen in den teig drücken.
+- **Vorschlag 2:** mit geölten fingern in die ecken schieben. die dellen kommen erst vor dem backen.
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): Im Schritt, in der Zeichnung und im Zeitplan heißen sie „Dellen“, hier „Kuhlen“.
 - **Deine Fassung:**
 
 **`BR-06.plans.tag.steps.05.text`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · `src/content/recipes/br-06-focaccia.md:31` <a id="t-br-06-plans-tag-steps-05-text"></a>
@@ -9130,6 +9323,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter aus dem Kühlschrank nehmen und füttern.
 <!-- vorschlag -->
+- **Vorschlag 1:** Starter aus dem Kühlschrank nehmen und im Verhältnis ‹dein Verhältnis am Vorabend› füttern.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
 - **Deine Fassung:**
 
@@ -9151,7 +9345,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“.
+- **Vorschlag 1:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.
+- **Vorschlag 2:** Starter füttern, bei mir je ‹deine Menge› g Starter, Mehl und Wasser. Das ist etwas mehr, als das Rezept braucht, so bleibt genug für einen frischen Starter übrig. Warten, bis er verdoppelt ist.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“. · Textvorschlag, Grund (Grammatik): Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).
 - **Deine Fassung:**
 
 **`BR-06.plans.nacht.steps.02.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 020 · Dauer · `src/content/recipes/br-06-focaccia.md:54` <a id="t-br-06-plans-nacht-steps-02-duration"></a>
@@ -9179,6 +9375,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** autolyse lasse ich meistens weg. starter kommt bei mir direkt mit rein.
 <!-- vorschlag -->
+- **Vorschlag 1:** (Notiz hier streichen: in diesem Schritt ist der Starter schon drin)
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 5 (missverständlich): Die Autolyse-Notiz steht an Schritten, in denen der Starter schon drin ist. Vorschlag: bei BR-05 und BR-06 streichen.
 - **Deine Fassung:**
 
@@ -9242,7 +9439,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Den Teig bei Raumtemperatur stehen lassen, bis er weich und blasig ist. Mit geölten Fingern in die Ecken schieben, nicht mehr falten.
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** Den Teig bei Zimmertemperatur stehen lassen, bis er weich und blasig ist. Mit geölten Fingern in die Ecken schieben, nicht mehr falten.
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): Die Starter-Seite und die Fragen sagen „Zimmertemperatur“, die Rezepte „Raumtemperatur“. Gemeint ist dasselbe.
 - **Deine Fassung:**
 
 **`BR-06.plans.nacht.steps.06.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 060 · Dauer · `src/content/recipes/br-06-focaccia.md:58` <a id="t-br-06-plans-nacht-steps-06-duration"></a>
@@ -9256,7 +9454,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** mit geölten fingern in die ecken schieben und kleine kuhlen in den teig drücken.
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** mit geölten fingern in die ecken schieben und kleine dellen in den teig drücken.
+- **Vorschlag 2:** mit geölten fingern in die ecken schieben. die dellen kommen erst vor dem backen.
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): Im Schritt, in der Zeichnung und im Zeitplan heißen sie „Dellen“, hier „Kuhlen“.
 - **Deine Fassung:**
 
 **`BR-06.plans.nacht.steps.07.text`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · `src/content/recipes/br-06-focaccia.md:59` <a id="t-br-06-plans-nacht-steps-07-text"></a>
@@ -9614,14 +9814,16 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** TODO(valentin): maße
 <!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): das TODO ist heute auf der Seite sichtbar. Vor dem Livegang ersetzen. · Notiz im Code (englisch): TODO(valentin): echte Maße
+- **Vorschlag 1:** maße folgen
+- **Hinweise:** Textvorschlag, Grund (Platzhalter): Ein Übergang im Muster von „foto folgt“, bis du die Maße nachreichst. · Livegang (docs/livegang.md): das TODO ist heute auf der Seite sichtbar. Vor dem Livegang ersetzen. · Notiz im Code (englisch): TODO(valentin): echte Maße
 - **Deine Fassung:**
 
 **`BR-07.hero.masslinie-vorgelesen`** · Entwurf: Platzhalter: hier fehlt noch dein Text oder Wert (TODO(valentin)). · Hero · Maßlinie, vorgelesen · `src/pages/rezepte/[slug].astro:124` <a id="t-br-07-hero-masslinie-vorgelesen"></a>
 
 - **Aktuell:** Ciabatta, TODO(valentin): maße
 <!-- vorschlag -->
-- **Hinweise:** Livegang (docs/livegang.md): das TODO ist heute auf der Seite sichtbar. Vor dem Livegang ersetzen.
+- **Vorschlag 1:** Ciabatta, Maße folgen
+- **Hinweise:** Textvorschlag, Grund (Platzhalter): Ein Übergang im Muster von „foto folgt“, bis du die Maße nachreichst. · Livegang (docs/livegang.md): das TODO ist heute auf der Seite sichtbar. Vor dem Livegang ersetzen.
 - **Deine Fassung:**
 
 ### Mehl-Variante (nur vorgelesen, Tabellenbeschriftung „Zutaten …“)
@@ -9676,7 +9878,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** 1 Ciabatta / 1 großes Ciabatta / 3 Ciabatta / 4 Ciabatta
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): TODO(valentin): echte Maße
+- **Vorschlag 1:** 1 Ciabatta / 1 große Ciabatta / 3 Ciabatta / 4 Ciabatta
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): Sonst heißt es überall „die Focaccia“ und „die Ciabatta“ (z. B. „krume von der focaccia“), hier „kleines“ und „großes“. · Notiz im Code (englisch): TODO(valentin): echte Maße
 - **Deine Fassung:**
 
 **`BR-07.variants.01.ingredients.01`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Stückliste · Pos. 01 (Menge / Zutat) · `src/content/recipes/br-07-ciabatta.md:16` <a id="t-br-07-variants-01-ingredients-01"></a>
@@ -9787,7 +9990,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 2 (missverständlich): Im Plan „An einem Tag“ fehlt die Fütterung am Vorabend; ein Starter direkt aus dem Kühlschrank verdoppelt in 3–6 h oft nicht. · Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“.
+- **Vorschlag 1:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist. War er länger im Kühlschrank, füttere ich ihn am Vorabend schon einmal.
+- **Vorschlag 2:** Starter füttern, bei mir je ‹deine Menge› g Starter, Mehl und Wasser. Das ist etwas mehr, als das Rezept braucht, so bleibt genug für einen frischen Starter übrig. Warten, bis er verdoppelt ist. War er länger im Kühlschrank, füttere ich ihn am Vorabend schon einmal.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 2 (missverständlich): Im Plan „An einem Tag“ fehlt die Fütterung am Vorabend; ein Starter direkt aus dem Kühlschrank verdoppelt in 3–6 h oft nicht. · Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“. · Textvorschlag, Grund (Grammatik): Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).
 - **Deine Fassung:**
 
 **`BR-07.plans.tag.steps.01.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „An einem Tag“ · 010 · Dauer · `src/content/recipes/br-07-ciabatta.md:36` <a id="t-br-07-plans-tag-steps-01-duration"></a>
@@ -9864,6 +10069,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Stockgare mit 4–5 Runden Dehnen und Falten im Abstand von 30 min, mit nassen Händen. Dann weiter gehen lassen, bis der Teig etwa +70 % Volumen hat.
 <!-- vorschlag -->
+- **Vorschlag 1:** Stockgare warm (bei mir ‹deine Temperatur› °C) mit 4–5 Runden Dehnen und Falten im Abstand von 30 min, mit nassen Händen. Dann weiter gehen lassen, bis der Teig etwa +70 % Volumen hat.
+- **Vorschlag 2:** Stockgare mit 4–5 Runden Dehnen und Falten im Abstand von 30 min, mit nassen Händen. Dann weiter gehen lassen, bis der Teig etwa +70 % Volumen hat. Das Volumen zählt, nicht die Uhr: Ist es kühl, dauert es länger.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 21 (missverständlich): +70 % in etwa 4 h passt nicht zu den anderen Rezepten. Vorschlag: „Stockgare warm“ wie beim Baguette oder 5–6 h ab dem Starter.
 - **Deine Fassung:**
 
@@ -9985,6 +10192,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter aus dem Kühlschrank nehmen und füttern.
 <!-- vorschlag -->
+- **Vorschlag 1:** Starter aus dem Kühlschrank nehmen und im Verhältnis ‹dein Verhältnis am Vorabend› füttern.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 3 (missverständlich): Die Fütterung am Vorabend hat kein Verhältnis, und die Frage „Wie oft backe ich …“ sagt „abends rausstellen, morgens füttern“.
 - **Deine Fassung:**
 
@@ -10006,7 +10214,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten bis er verdoppelt ist.
 <!-- vorschlag -->
-- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“.
+- **Vorschlag 1:** Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.
+- **Vorschlag 2:** Starter füttern, bei mir je ‹deine Menge› g Starter, Mehl und Wasser. Das ist etwas mehr, als das Rezept braucht, so bleibt genug für einen frischen Starter übrig. Warten, bis er verdoppelt ist.
+- **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Lücke 4 (fehlt): Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“. · Textvorschlag, Grund (Grammatik): Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).
 - **Deine Fassung:**
 
 **`BR-07.plans.nacht.steps.02.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 020 · Dauer · `src/content/recipes/br-07-ciabatta.md:67` <a id="t-br-07-plans-nacht-steps-02-duration"></a>
@@ -10132,7 +10342,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Den Teig 1–2 h bei Raumtemperatur akklimatisieren lassen.
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** Den Teig 1–2 h bei Zimmertemperatur stehen lassen.
+- **Vorschlag 2:** Den Teig aus dem Kühlschrank nehmen und 1–2 h bei Zimmertemperatur stehen lassen, damit er nicht mehr kalt ist.
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): Die Starter-Seite und die Fragen sagen „Zimmertemperatur“, die Rezepte „Raumtemperatur“. Gemeint ist dasselbe. · Textvorschlag, Grund (uneinheitlich): Die Focaccia nennt dieselbe Phase nach dem Kühlschrank „gare“ und „stehen lassen“.
 - **Deine Fassung:**
 
 **`BR-07.plans.nacht.steps.08.duration`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Arbeitsplan „Über Nacht“ · 080 · Dauer · `src/content/recipes/br-07-ciabatta.md:73` <a id="t-br-07-plans-nacht-steps-08-duration"></a>
@@ -10360,7 +10572,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** akklimatisieren / 1–2 h
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** gare / 1–2 h
+- **Vorschlag 2:** stehen lassen / 1–2 h
+- **Hinweise:** Textvorschlag, Grund (uneinheitlich): Die Focaccia nennt dieselbe Phase nach dem Kühlschrank „gare“ und „stehen lassen“.
 - **Deine Fassung:**
 
 **`BR-07.plans.nacht.schedule.segments.07`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · Zeitplan „Über Nacht“ · Abschnitt 7 (Name / Dauer) · `src/content/recipes/br-07-ciabatta.md:87` <a id="t-br-07-plans-nacht-schedule-segments-07"></a>
@@ -10601,6 +10815,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** geh nach dem teig, nicht nach der uhr.
 <!-- vorschlag -->
+- **Vorschlag 1:** geh nach dem teig, nicht nach der uhr. meine zeiten gelten bei ca. ‹deine küchentemperatur› °C.
 - **Hinweise:** Bäcker-Prüfung (docs/baecker-pruefung.md), Fund 1 (missverständlich): Bei keiner Zeit steht, bei welcher Küchentemperatur sie gilt. Vorschlag: ein Satz für alle Rezepte, „Meine Zeiten gelten bei etwa ‹x› °C in der Küche“. · Notiz im Code (englisch): TODO(valentin): confirm wording (from mockup) Closing line under the work steps, on the recipe page and (lowercase) on the PDF. \*/
 - **Deine Fassung:**
 
@@ -10801,6 +11016,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** BR-02 / Vollkornbrot
 <!-- vorschlag -->
+- **Vorschlag 1:** BR-02 / Vollkorn-Mischbrot
 - **Hinweise:** –
 - **Deine Fassung:**
 
@@ -11090,7 +11306,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** 3,5–4 hstockgare, 3–4× sanft falten alle 30 min (dehnen, dann coil folds, 4,5–5 h ab starter)
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** 3,5–4 h / stockgare, 3–4× sanft falten alle 30 min (dehnen, dann coil folds), bis +‹dein ziel› % (4,5–5 h ab starter)
+- **Vorschlag 2:** 3,5–4 h / stockgare, 3–4× sanft falten alle 30 min (dehnen, dann coil folds), 4,5–5 h ab starter
+- **Hinweise:** Textvorschlag, Grund (Grammatik): Die Klammer schließt anders als in den anderen PDFs: dort „(dehnen, dann coil folds), bis +… % (… ab starter)“.
 - **Deine Fassung:**
 
 **`PDF.br-03-roggenmischbrot-ueber-nacht.tageszeit-ab-zeile-7`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · BR-03 Roggenmischbrot („Über Nacht“, 1×) · Tageszeit ab Zeile 7 · `src/content/recipes/br-03-roggenmischbrot.md:56` <a id="t-pdf-br-03-roggenmischbrot-ueber-nacht-tageszeit-ab-zeile-7"></a>
@@ -11125,7 +11343,8 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** topf 50 min auf 250 °C vorheizen / kalt stürzen, bemehlen, 1 cm einschneiden / 15–20 min mit deckel 250 °C / 25–30 min ohne deckel 220 °C, letzte 10 min ohne topf aufs rost
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** topf 50 min auf 250 °C vorheizen / kalt stürzen, bemehlen, 1 cm einschneiden / 15–20 min mit deckel 250 °C / 25–30 min ohne deckel 220 °C, davon die letzten 10 min ohne topf auf dem rost
+- **Hinweise:** Textvorschlag, Grund (Grammatik): Es heißt „der Rost“, also „auf dem rost“.
 - **Deine Fassung:**
 
 **`PDF.br-03-roggenmischbrot-ueber-nacht.zeile-10-aus-arbeitsgang-100`** · Entwurf: Rezepttext aus deinen Notizen übertragen, noch nicht von dir freigegeben. · BR-03 Roggenmischbrot („Über Nacht“, 1×) · Zeile 10 (aus Arbeitsgang 100) · `src/content/recipes/br-03-roggenmischbrot.md:59` <a id="t-pdf-br-03-roggenmischbrot-ueber-nacht-zeile-10-aus-arbeitsgang-100"></a>
@@ -11211,6 +11430,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** Hanfsamen / 20 g
 <!-- vorschlag -->
+- **Vorschlag 1:** Hanfsamen, ‹geschält oder ungeschält› / 20 g
 - **Hinweise:** –
 - **Deine Fassung:**
 
@@ -11246,6 +11466,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** 5 min30 g leinsamen mit 60 g kochendem wasser (quellstück), mind. 2 h, ganz abkühlen
 <!-- vorschlag -->
+- **Vorschlag 1:** 5 min / 30 g leinsamen mit 60 g kochendem wasser (quellstück), mind. 2 h, abgekühlt über nacht in den kühlschrank
 - **Hinweise:** –
 - **Deine Fassung:**
 
@@ -11458,6 +11679,7 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** 1 hkochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend)
 <!-- vorschlag -->
+- **Vorschlag 1:** 1 h / kochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend, dann in den kühlschrank)
 - **Hinweise:** –
 - **Deine Fassung:**
 
@@ -11535,7 +11757,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** TODO(valentin): ein kurzer Tipp
 <!-- vorschlag -->
-- **Hinweise:** –
+- **Vorschlag 1:** tipp: salz und butter in je 3 häppchen dazugeben, während alles knetet
+- **Vorschlag 2:** tipp: die butter erst einkneten, wenn der teig schon glatt ist
+- **Hinweise:** Textvorschlag, Grund (Platzhalter): Die Vorschläge sind aus deinen eigenen Randnotizen und Schritten dieses Rezepts gebaut.
 - **Deine Fassung:**
 
 **`PDF.br-05-sauerteig-toast-an.unterschrift`** · technisches Label · BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:185` <a id="t-pdf-br-05-sauerteig-toast-an-unterschrift"></a>
@@ -11670,7 +11894,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** TODO(valentin): ein kurzer Tipp
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): TODO(valentin): Form und Maße (Valentin, 2026-12-19: reiche ich nach); 30 × 20 from incoming/rezepte-sauerteig.md is not shown as a measure
+- **Vorschlag 1:** tipp: nur falten, nie kneten
+- **Vorschlag 2:** tipp: dellen mit geölten fingern bis zum boden drücken
+- **Hinweise:** Textvorschlag, Grund (Platzhalter): Die Vorschläge sind aus deinen eigenen Randnotizen und Schritten dieses Rezepts gebaut. · Notiz im Code (englisch): TODO(valentin): Form und Maße (Valentin, 2026-12-19: reiche ich nach); 30 × 20 from incoming/rezepte-sauerteig.md is not shown as a measure
 - **Deine Fassung:**
 
 **`PDF.br-06-focaccia-an-einem.unterschrift`** · technisches Label · BR-06 Focaccia („An einem Tag“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:185` <a id="t-pdf-br-06-focaccia-an-einem-unterschrift"></a>
@@ -11812,7 +12038,9 @@ Notizen im Code, die für viele Entwürfe dieser Seite gelten (englisch, wörtli
 
 - **Aktuell:** TODO(valentin): ein kurzer Tipp
 <!-- vorschlag -->
-- **Hinweise:** Notiz im Code (englisch): TODO(valentin): echte Maße
+- **Vorschlag 1:** tipp: nasse hände, sonst klebt alles
+- **Vorschlag 2:** tipp: nicht mehr formen, nur teilen. die luft soll im teig bleiben
+- **Hinweise:** Textvorschlag, Grund (Platzhalter): Die Vorschläge sind aus deinen eigenen Randnotizen und Schritten dieses Rezepts gebaut. · Notiz im Code (englisch): TODO(valentin): echte Maße
 - **Deine Fassung:**
 
 **`PDF.br-07-ciabatta-an-einem.unterschrift`** · technisches Label · BR-07 Ciabatta („An einem Tag“, 1×) · Unterschrift · `src/pages/pdf/[sheet].astro:185` <a id="t-pdf-br-07-ciabatta-an-einem-unterschrift"></a>

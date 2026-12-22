@@ -10,6 +10,7 @@
 //   ort:   optional substring of the place (e.g. a plan name).
 
 const BP = 'Bäcker-Prüfung (docs/baecker-pruefung.md)';
+const TP = 'Textvorschlag';
 
 /** @type {{ source: string, no: string, severity: string, summary: string, match: { pages: string[], text: string, exact?: boolean, ort?: string }[] }[]} */
 export const FINDINGS = [
@@ -299,5 +300,184 @@ export const FINDINGS = [
     summary:
       'Unklar, wie viel Starter man ansetzt (das Rezept braucht 120 g). Vorschlag: ein Halbsatz wie „je 50 g“ bei „etwas mehr ansetzen“.',
     match: [{ pages: ['BR-*'], text: 'etwas mehr ansetzen als das Rezept braucht' }],
+  },
+  // Reasons for wording proposals (agent TX2, 2026-12-22) on texts that no review had flagged.
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'uneinheitlich',
+    summary:
+      'Die Starter-Seite und die Fragen sagen „Zimmertemperatur“, die Rezepte „Raumtemperatur“. Gemeint ist dasselbe.',
+    match: [{ pages: ['BR-*'], text: 'Raumtemperatur' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'uneinheitlich',
+    summary: 'BR-02 schreibt „Weizenmehl 1050“ und die Mehl-Seite „1050“, hier steht „Type 1050“.',
+    match: [{ pages: ['BR-01', 'BR-03'], text: 'Weizenmehl Type 1050' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'uneinheitlich',
+    summary:
+      'Sonst heißt es überall „die Focaccia“ und „die Ciabatta“ (z. B. „krume von der focaccia“), hier „kleines“ und „großes“.',
+    match: [
+      { pages: ['BR-06'], text: 'kleines Focaccia' },
+      { pages: ['BR-07'], text: 'großes Ciabatta' },
+    ],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'unklar',
+    summary: '„ag“ steht für die Nummer des Arbeitsgangs. Das Kürzel versteht ein Leser kaum.',
+    match: [{ pages: ['ALL'], text: 'phase / ag / arbeitsgang / dauer', exact: true }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'unklar',
+    summary: '„ASCII“ ist ein Technikwort und wird hier vorgelesen.',
+    match: [{ pages: ['START', 'ST-00'], text: 'ASCII-Glas' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'Grammatik',
+    summary:
+      'Die Aufzählung hat zweimal „und“. Der fast gleiche Absatz in „Über pH4“ löst sie mit Komma. Beide stehen auf der Startseite.',
+    match: [{ pages: ['START'], text: 'backe und was ich bisher' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'uneinheitlich',
+    summary: 'Hier „Küchenmaschine“, in der nächsten Frage und im Equipment „Knetmaschine“.',
+    match: [{ pages: ['START'], text: 'Wenn du eine Küchenmaschine hast' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'Doppelung',
+    summary: 'Der zweite Satz sagt dasselbe wie der Absatz „Rühren und Kneten“ in der Frage davor.',
+    match: [{ pages: ['START'], text: 'Die Knetmaschine hilft und macht es entspannter' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'uneinheitlich',
+    summary: 'Sonst heißt er überall „Gärkorb“, hier einmal „Gärkörbchen“.',
+    match: [{ pages: ['START'], text: 'Gärkörbchen' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'uneinheitlich',
+    summary:
+      'Ein „Standardbrot“ gibt es auf der Seite nicht, und das Landbrot ist im Rezept 550 S-Fit + 1050, nicht T65.',
+    match: [{ pages: ['MH-00'], text: 'Landbrot und Standardbrot' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'Doppelung',
+    summary: 'Der Halbsatz direkt darunter beginnt auch mit „wo ich mein Mehl kaufe“.',
+    match: [{ pages: ['MH-00'], text: 'zuerst das mehl selbst: wo ich es kaufe', exact: true }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'uneinheitlich',
+    summary:
+      'Hier spricht der Leser als „ich“. Überall sonst bist du „ich“, und die Überschrift fragt „Was kannst du heute backen?“.',
+    match: [
+      { pages: ['MH-00'], text: 'ich habe zu hause', exact: true },
+      { pages: ['MH-00'], text: 'kann ich backen:' },
+    ],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'Grammatik',
+    summary: '„beim hellen“ steht ohne Hauptwort. Gemeint ist der Buttertoast.',
+    match: [{ pages: ['BR-05'], text: 'Kürzer kneten als beim hellen' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'unklar',
+    summary: 'Liest sich wie die Krume vom Mehl, gemeint ist der Toast.',
+    match: [
+      { pages: ['BR-05'], text: 'krume vom dinkelvollkorn', exact: true },
+      { pages: ['BR-05'], text: 'krume vom weizenvollkorn', exact: true },
+    ],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'uneinheitlich',
+    summary: 'Im Schritt, in der Zeichnung und im Zeitplan heißen sie „Dellen“, hier „Kuhlen“.',
+    match: [{ pages: ['BR-06'], text: 'kleine kuhlen' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'uneinheitlich',
+    summary: 'Die Focaccia nennt dieselbe Phase nach dem Kühlschrank „gare“ und „stehen lassen“.',
+    match: [{ pages: ['BR-07'], text: 'akklimatisieren' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'Platzhalter',
+    summary:
+      'Die Vorschläge sind aus deinen eigenen Randnotizen und Schritten dieses Rezepts gebaut.',
+    match: [{ pages: ['PDF'], text: 'TODO(valentin): ein kurzer Tipp', exact: true }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'Platzhalter',
+    summary: 'Ein Übergang im Muster von „foto folgt“, bis du die Maße nachreichst.',
+    match: [{ pages: ['BR-06', 'BR-07'], text: 'TODO(valentin): maße' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'Platzhalter',
+    summary:
+      'Die Vorschläge lassen nur das Wort TODO weg. Die Zahlen sind unverändert die Schätzung aus dem Mockup.',
+    match: [{ pages: ['ALL'], text: 'TODO(valentin): backzeit' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'uneinheitlich',
+    summary: 'Der Ablauf heißt auf der Seite und im PDF sonst „Arbeitsplan“.',
+    match: [{ pages: ['ALL'], text: 'Stückliste und Ablauf auf einer Seite' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'Grammatik',
+    summary: 'Es heißt „der Rost“, also „auf dem rost“.',
+    match: [{ pages: ['PDF'], text: 'ohne topf aufs rost' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'Grammatik',
+    summary:
+      'Die Klammer schließt anders als in den anderen PDFs: dort „(dehnen, dann coil folds), bis +… % (… ab starter)“.',
+    match: [{ pages: ['PDF'], text: 'dann coil folds, 4,5–5 h ab starter' }],
+  },
+  {
+    source: TP,
+    no: 'Grund',
+    severity: 'Grammatik',
+    summary: 'Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).',
+    match: [{ pages: ['BR-*'], text: 'warten bis er verdoppelt ist' }],
   },
 ];
