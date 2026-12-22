@@ -6,16 +6,21 @@
  * - `.flour-ground` is as long as the page and sits between the concrete and
  *   the content (z-index -1 in the body's own stacking context, after the
  *   concrete's second layer). The settled dust is its background.
- * - `.flour-ground__air` is fixed to the window. In it two layers of loose
- *   specks sway: each on two axes with different periods (the outer element
- *   moves across, the inner one up and down), so a speck draws a slow open
- *   curve, never stops and never jumps. About 3 to 8 px a second at most: the eye
- *   sees it move within a second or two, and it stays calm.
- * - Only `translate` is animated, on two layers the size of the window: the
- *   compositor moves them, nothing is painted again. The browser stops the
- *   animation while the page is hidden.
+ * - All of the dust belongs to the wall and scrolls with it (Valentin,
+ *   2026-12-22, on the first version, whose loose specks stayed in the window:
+ *   "Der bewegt sich ja beim Scrollen mit. Das will ich nicht. Er soll fest
+ *   auf dem Hintergrund bleiben."). The two layers of loose specks are as
+ *   long as the page too, and sway slowly against the wall: each on two axes
+ *   with different periods (the outer element moves across, the inner one up
+ *   and down), so a speck draws a slow open curve, never stops and never
+ *   jumps. About 3 to 8 px a second at most: the eye sees it move within a
+ *   second or two, and it stays calm.
+ * - Only `translate` is animated: the compositor moves the two layers, nothing
+ *   is painted again; the browser rasters such a long layer in pieces, only
+ *   near the window. It stops the animation while the page is hidden.
  * - Its own clock, like the light on the concrete: --dur-flour and --ease-sway
  *   (tokens.css); the four periods are multiples of it that never meet.
+ *   --flour-drift (tokens.css) is the switch: `paused` and all dust lies still.
  * - Reduced motion: all of it lies still.
  */
 .flour-ground {
@@ -28,25 +33,18 @@
   background: var(--flour-still) 0 0 / 1300px 1000px;
 }
 
-.flour-ground__air {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  overflow: clip;
-}
-
 .flour-ground__sway,
 .flour-ground__rise {
   position: absolute;
-  /* Room for the sway, so no edge of a layer ever comes into the window. */
+  /* Room for the sway, so no edge of a layer ever comes into the page. */
   inset: -110px;
   /* A sine-like ease, back and forth: slow at the turn, never a jolt. */
   animation: flour-ground-drift var(--ease-sway) infinite alternate;
+  animation-play-state: var(--flour-drift);
 }
 
 .flour-ground__rise {
   inset: 0;
-  will-change: translate;
 }
 
 .flour-ground__sway--a {

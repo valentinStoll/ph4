@@ -64,6 +64,47 @@ test.describe('F-Staub b: flour dust in the ground', () => {
     });
   }
 
+  // Valentin, 2026-12-22, on the first version (loose specks fixed to the
+  // window): "Der bewegt sich ja beim Scrollen mit. Das will ich nicht. Er
+  // soll fest auf dem Hintergrund bleiben."
+  for (const route of WITH_FLOUR_GROUND) {
+    test(`${route}: all dust belongs to the wall and scrolls with it`, async ({ page }) => {
+      await page.goto(route);
+      const measure = () =>
+        page.evaluate(() => {
+          const ground = document.querySelector<HTMLElement>('[data-flour-ground]')!;
+          const shiftY = (element: Element) =>
+            parseFloat(getComputedStyle(element).translate.split(' ')[1] ?? '0') || 0;
+          return {
+            scrollY: window.scrollY,
+            pageHeight: document.body.getBoundingClientRect().height,
+            wall: ground.getBoundingClientRect().top,
+            positions: [ground, ...ground.querySelectorAll('*')].map(
+              (element) => getComputedStyle(element).position,
+            ),
+            layers: [...ground.querySelectorAll<HTMLElement>('[data-flour-drift]')].map((rise) => ({
+              // Where the layer stands in the window, without its own slow drift.
+              top: rise.getBoundingClientRect().top - shiftY(rise) - shiftY(rise.parentElement!),
+              height: rise.getBoundingClientRect().height,
+            })),
+          };
+        });
+      const before = await measure();
+      await page.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
+      const after = await measure();
+      expect(after.scrollY - before.scrollY).toBe(300);
+      // Nothing is fixed to the window or sticks to it.
+      expect(new Set(before.positions)).toEqual(new Set(['absolute']));
+      expect(after.wall - before.wall).toBeCloseTo(-300, 1);
+      expect(before.layers).toHaveLength(2);
+      before.layers.forEach((layer, index) => {
+        expect(after.layers[index].top - layer.top).toBeCloseTo(-300, 1);
+        // As long as the page (plus the room for the sway): dust down to the footer.
+        expect(layer.height).toBeGreaterThanOrEqual(before.pageHeight);
+      });
+    });
+  }
+
   test('a part of it drifts: visibly, but slowly; still with reduced motion', async ({
     page,
   }, testInfo) => {

@@ -5,9 +5,10 @@
  *
  * The outer layer is as long as the page and lies on the concrete, behind
  * everything else, so no speck ever lies on a sheet. Its own background is
- * the dust that has settled; it scrolls with the wall. The two inner layers
- * are the dust in the air: each is as large as the window, stays in it and
- * sways slowly (styles and measures: src/styles/flour-ground.css).
+ * the dust that has settled. The two inner layers are the loose dust: each is
+ * as long as the page as well, so it scrolls with the wall like the rest
+ * (Valentin, 2026-12-22: "Er soll fest auf dem Hintergrund bleiben."), and
+ * sways slowly against it (styles and measures: src/styles/flour-ground.css).
  * Decoration only: hidden from assistive tech, no pointer events.
  *
  * The tiles are built by an endpoint (src/pages/assets/textures/), so Vite
@@ -21,12 +22,10 @@ const tiles = `--flour-still: ${tile('still')}; --flour-air-a: ${tile('air-a')};
 ---
 
 <div class="flour-ground" aria-hidden="true" data-flour-ground style={tiles}>
-  <div class="flour-ground__air">
-    <div class="flour-ground__sway flour-ground__sway--a">
-      <div class="flour-ground__rise flour-ground__rise--a" data-flour-drift="a"></div>
-    </div>
-    <div class="flour-ground__sway flour-ground__sway--b">
-      <div class="flour-ground__rise flour-ground__rise--b" data-flour-drift="b"></div>
-    </div>
+  <div class="flour-ground__sway flour-ground__sway--a">
+    <div class="flour-ground__rise flour-ground__rise--a" data-flour-drift="a"></div>
+  </div>
+  <div class="flour-ground__sway flour-ground__sway--b">
+    <div class="flour-ground__rise flour-ground__rise--b" data-flour-drift="b"></div>
   </div>
 </div>

@@ -2,8 +2,9 @@
  * Flour dust in the ground of the page (second authenticity round, F-Staub b;
  * Valentin, 2026-12-22: "F-Staub b (ein Teil treibt langsam) nehmen. Auf
  * jeden Fall auf der Mehl-Seite, aber auf Starter- und Rezeptseiten passt es
- * auch gut."). The dust lies on the concrete, behind every sheet; a part of
- * it hangs in the air and drifts (FlourGround.astro, flour-ground.css).
+ * auch gut."). The dust lies on the concrete, behind every sheet, and scrolls
+ * with it; a part of it is loose and drifts slowly against the wall
+ * (FlourGround.astro, flour-ground.css).
  *
  * Three seamless tiles, drawn with a fixed seed so every build is the same:
  * `still` lies on the wall, `air-a` and `air-b` drift.
@@ -101,7 +102,7 @@ export const FLOUR_GROUND_TILES = {
     strength: [0.3, 0.5],
     seed: 4201,
   },
-  /** In the air: only loose specks, a little larger and lighter, so the eye can follow them. */
+  /** Loose, drifting: only single specks, a little larger and lighter, so the eye can follow them. */
   'air-a': {
     width: 900,
     height: 700,
