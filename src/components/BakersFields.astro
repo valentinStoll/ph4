@@ -7,6 +7,11 @@
  * (`data-variant`); the recipe page script (recipeControls) switches the
  * variants and writes the values of the active amount (`data-bakers-values`).
  * Rule and numbers: src/lib/bakersFields.ts.
+ *
+ * N9-11, the water line (Valentin, 2026-12-22: yes): the bottom rule of the
+ * field "hydration" is blue as far as the number goes, at 72 % about three
+ * quarters of the field's width. Set at build time; the hydration of a
+ * variant is the same at every amount.
  */
 import type { RecipeVariant } from '../lib/recipes';
 import { bakersFields, bakersFieldsByFactor } from '../lib/bakersFields';
@@ -31,6 +36,14 @@ const rows = variants.map((variant) => {
     })),
   };
 });
+/** N9-11: the share of the field the water line takes, from "72 %" or "ca. 72 %". */
+function waterLine(fieldId: string, value: string): string | undefined {
+  if (fieldId !== 'hydration') return undefined;
+  const number = /\d+(?:[.,]\d+)?/.exec(value)?.[0];
+  if (!number) return undefined;
+  const percent = Number.parseFloat(number.replace(',', '.'));
+  return `--water-line: ${Math.min(Math.max(percent, 0), 100)}%`;
+}
 /** "ca." and its number, the number and its sign stay together. */
 const glue = (value: string) => value.replaceAll(' ', ' ');
 ---
@@ -49,6 +62,7 @@ const glue = (value: string) => value.replaceAll(' ', ' ');
           { 'bakers-fields__field--wide': index === 0 && row.fields.length % 2 === 1 },
         ]}
         data-bakers-field={field.id}
+        style={waterLine(field.id, field.value)}
       >
         <dt>{field.label}</dt>
         <dd data-bakers-values={JSON.stringify(field.values)}>{glue(field.value)}</dd>
@@ -78,6 +92,21 @@ const glue = (value: string) => value.replaceAll(' ', ' ');
     padding: var(--title-block-pad-y) var(--title-block-pad-x);
     border-right: var(--rule-thin) solid var(--ink);
     border-bottom: var(--rule-thin) solid var(--ink);
+  }
+
+  /* N9-11: the water line over the bottom rule of the hydration field. */
+  .bakers-fields__field[data-bakers-field='hydration'] {
+    position: relative;
+  }
+
+  .bakers-fields__field[data-bakers-field='hydration']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: calc(-1 * var(--rule-thin));
+    width: var(--water-line, 0%);
+    height: 2px;
+    background: var(--accent);
   }
 
   .bakers-fields__field--wide {
