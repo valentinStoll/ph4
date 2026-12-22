@@ -1714,3 +1714,9 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 - Gates: build 150 PDFs clean, build:aesthetik, check 0/0/0, prettier, test:content, texte unchanged. Full suite twice: 5481 passed; remaining fails media-query-sync (night pages) and tag-swing mobile (known flaky, 5/5 alone). No baseline renewed: all 12 regression baselines within tolerance. aesthetik-echtheit:49 passes with dist-aesthetik.
 - Orchestrator fixed media-query-sync: night pages texturen and erster-eindruck now use the full MOBILE_QUERY (commit after 0815004); test green.
 - Copy i2.
+
+### N8 Equipment done
+- Commits 0bc7cc9, bb6998c. Page /aesthetik/nacht/equipment/: N8-01 three places (a own sheet EQ-00 "Bestand" on one shelf line with sizes and recipe/step links; b tool wall after N4-07 with data sheet; c tidied FAQ answer), N8-02 half sections (view left, section with dough right), N8-03 tools under the parts list with step; neglected: N8-04 print view (today 9 pages → one A4 sheet), N8-05 own link preview per page, N8-06 menu, N8-07 about pH4, N8-08 Impressum sheet IM-00. Ranked list of 24 spots in docs/aesthetik/nacht/equipment.md. Top 3: N8-02, N8-01a+03, N8-04. 11 questions (4 tools have no sentence from Valentin; oval banneton and roaster used by no recipe).
+- REAL-SITE FINDING: /impressum/ leads to the 404 (no Impressum page yet; LG recommended one). For the morning report.
+- Copy n-equipment; scratchpad n8/.
+- N10 first own task: N2 resumed for the 4th motif (blade scoring), which it had offered.
