@@ -206,21 +206,19 @@ const noteId = (id: string) => notes.find((note) => note.id === id)?.domId;
     visibility: hidden;
   }
 
-  /* Pencil, not accent: small accent type does not stand on the wall (palette
-   * "Rohbau", agent 24: the accent there is line, corner, surface or large type). */
+  /* "meine empfehlung" stands out (Valentin, 2026-12-22 evening: "soll schon
+   * hervorgehoben werden, entweder dicker geschrieben oder wieder in Blau"):
+   * written thicker, in ink, as if gone over twice with the pen. Not blue:
+   * the accent on the concrete is about 3.8:1, AA needs 4.5:1 for this small
+   * hand. The hand font has one weight, so the stroke thickens it. */
   .plan-toggle__note-lead {
     display: block;
-    color: var(--pencil);
+    color: var(--ink);
+    -webkit-text-stroke: 0.9px currentColor;
   }
 
   .plan-toggle__note-body {
     display: block;
-  }
-
-  /* A note that always stands is read like running text: its first line is
-   * ink, not accent (13px accent on the concrete is 3.7:1, AA needs 4.5:1). */
-  .plan-toggle--note-stands .plan-toggle__note-lead {
-    color: var(--ink);
   }
 
   /* contain: the text never widens the toggle (that would wrap the toggle
