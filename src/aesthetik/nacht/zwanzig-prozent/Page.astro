@@ -1,0 +1,991 @@
+---
+/**
+ * Test page /aesthetik/nacht/zwanzig-prozent/ (night round, order 3; Valentin,
+ * 2026-12-22: ""20 % besser": Schau auf die ganze Seite und zeig mir die
+ * Änderungen, die die Seite insgesamt nochmal deutlich besser machen, als
+ * Skizzen mit Vorher/Nachher.").
+ *
+ * Eight site-wide levers. The stage shows the real pages of the site in two
+ * frames, today on the left and the chosen levers on the right. A script of
+ * this page adds a <style> element to the framed document (same origin, the
+ * technique of ../texturen/) and, for three levers, a few elements. The site
+ * itself is untouched. All texts are working texts, marked "entwurf".
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { GITHUB_URL } from '../../../config';
+import { FLOUR_PAGE } from '../../../content/site';
+import { getStarter, getVisibleRecipes } from '../../../lib/recipes';
+import { formatRevisionStamp, recipeRevisionDate } from '../../../lib/recipeStand';
+import { withBase } from '../../../lib/url';
+import type { FrameConfig } from './frameLevers';
+import {
+  ALL_TOGETHER,
+  LEVERS,
+  NOT_PROPOSED,
+  STAGE_PAGES,
+  type Lever,
+  type LeverId,
+  type StagePage,
+} from './levers';
+
+const starter = (await getStarter()).data;
+const recipes = await getVisibleRecipes();
+const siteStand = formatRevisionStamp(new Date());
+
+const frameConfig: FrameConfig = {
+  homeHref: withBase('/'),
+  privacyHref: withBase('/datenschutz/'),
+  githubHref: GITHUB_URL,
+  siteStand,
+  sheets: [
+    { code: starter.code, title: starter.title, href: withBase('/starter/'), stand: siteStand },
+    { code: FLOUR_PAGE.code, title: FLOUR_PAGE.title, href: withBase('/mehl/'), stand: siteStand },
+    ...recipes.map((entry) => ({
+      code: entry.data.code,
+      title: entry.data.title,
+      href: withBase(`/rezepte/${entry.id}/`),
+      stand: formatRevisionStamp(recipeRevisionDate(entry)),
+    })),
+  ],
+};
+
+const pageUrls = Object.fromEntries(
+  STAGE_PAGES.map((page) => [page.key, withBase(page.path)]),
+) as Record<StagePage, string>;
+
+/** What the script of the stage needs, handed over as JSON. */
+const stageConfig = {
+  frame: frameConfig,
+  pages: pageUrls,
+  all: ALL_TOGETHER,
+  shows: Object.fromEntries(LEVERS.map((lever) => [lever.id, lever.show])) as Record<
+    string,
+    Lever['show']
+  >,
+};
+
+const switches = LEVERS.flatMap((lever) => lever.switches);
+const allTogether = new Set<LeverId>(ALL_TOGETHER);
+const marks = (count: number) => '■'.repeat(count) + '□'.repeat(3 - count);
+
+const TOP_PICKS = [
+  {
+    id: 'Z-01',
+    reason:
+      'Der größte Sprung für die kleinste Änderung. Rezept und Starter sehen danach aus wie aus demselben Heft wie die Mehl-Seite.',
+  },
+  {
+    id: 'Z-05',
+    reason:
+      'Der einzige Hebel, der der Seite etwas Neues gibt: einen Schluss. Ein Schriftfeld erkennt jeder, der je einen Plan gesehen hat.',
+  },
+  {
+    id: 'Z-02',
+    reason:
+      'Am Handy ist die Seite heute am engsten. Zwei Zahlen ändern, und sie atmet wie am Laptop.',
+  },
+];
+---
+
+<BaseLayout
+  title="20 % besser"
+  description="Testseite: acht Hebel für die ganze Seite, jeweils vorher und nachher."
+  noindex
+>
+  <div class="page zp zp--head">
+    <header>
+      <p class="t-mono zp__kicker">
+        <a href={withBase('/aesthetik/nacht/')}>nachtrunde</a>, testseite, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="zp__title">20 % besser</h1>
+      <p class="zp__lead">
+        Acht Hebel, die nicht eine Stelle ändern, sondern jede Seite auf einmal. Jeder ist eine
+        Regel: für Größen, Abstände, Linien, Farbe, Satz und das Ende der Seite. Unten stehen deine
+        echten Seiten, links wie heute, rechts mit den gewählten Hebeln. Die Reihenfolge ist Wirkung
+        pro Aufwand. <span class="draft-tag">entwurf</span>
+      </p>
+    </header>
+    <nav class="zp__index" aria-label="Inhalt dieser Seite">
+      <ol class="t-mono">
+        <li>
+          <a href="#auf-der-seite">vorher und nachher auf der seite</a>
+        </li>
+        {LEVERS.map((lever) => (
+          <li>
+            <a href={`#${lever.id.toLowerCase()}`}>
+              {lever.id.toLowerCase()} {lever.name.toLowerCase()}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="#rangfolge">rangfolge und mein urteil</a>
+        </li>
+        <li>
+          <a href="#nicht-vorgeschlagen">angesehen, nicht vorgeschlagen</a>
+        </li>
+        <li>
+          <a href="#fragen">fragen an valentin</a>
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <section
+    class="zp-stage"
+    id="auf-der-seite"
+    aria-labelledby="zp-stage-title"
+    data-zp-stage
+    data-mode="laptop"
+    data-config={JSON.stringify(stageConfig)}
+  >
+    <div class="page">
+      <h2 class="zp__heading" id="zp-stage-title">
+        Vorher und nachher
+      </h2>
+      <div class="zp-stage__controls">
+        <fieldset class="zp-choice">
+          <legend class="t-mono">seite</legend>
+          <div class="zp-choice__row">
+            {STAGE_PAGES.map((page, index) => (
+              <label class="zp-chip">
+                <input
+                  class="visually-hidden"
+                  type="radio"
+                  name="zp-page"
+                  value={page.key}
+                  checked={index === 0}
+                />
+                <span class="t-mono">{page.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="zp-choice zp-choice--mode">
+          <legend class="t-mono">ansicht</legend>
+          <div class="zp-choice__row">
+            <label class="zp-chip">
+              <input class="visually-hidden" type="radio" name="zp-mode" value="laptop" checked />
+              <span class="t-mono">laptop 1280, verkleinert</span>
+            </label>
+            <label class="zp-chip">
+              <input class="visually-hidden" type="radio" name="zp-mode" value="handy" />
+              <span class="t-mono">handy 390</span>
+            </label>
+            <label class="zp-chip">
+              <input class="visually-hidden" type="radio" name="zp-mode" value="voll" />
+              <span class="t-mono">ein rahmen, ganze breite</span>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="zp-choice zp-choice--levers">
+          <legend class="t-mono">hebel, einzeln oder mehrere</legend>
+          <div class="zp-choice__row">
+            {switches.map((leverSwitch) => (
+              <label class="zp-chip">
+                <input
+                  class="visually-hidden"
+                  type="checkbox"
+                  name="zp-lever"
+                  value={leverSwitch.id}
+                  checked={allTogether.has(leverSwitch.id)}
+                />
+                <span class="t-mono">{leverSwitch.chip}</span>
+              </label>
+            ))}
+          </div>
+          <div class="zp-choice__row zp-choice__row--sets">
+            <button type="button" class="zp-button t-mono" data-zp-set="all">
+              alles zusammen
+            </button>
+            <button type="button" class="zp-button t-mono" data-zp-set="none">
+              nichts, wie heute
+            </button>
+            <label class="zp-chip zp-chip--guide">
+              <input class="visually-hidden" type="checkbox" name="zp-guide" />
+              <span class="t-mono">hilfslinie am seitenrand</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="zp-stage__status">
+        <p class="zp-stage__now" aria-live="polite" data-zp-now>
+          alles zusammen
+        </p>
+        <button type="button" class="zp-button t-mono" aria-pressed="false" data-zp-compare>
+          kurz heute zeigen
+        </button>
+      </div>
+    </div>
+
+    <div class="zp-stage__frames">
+      <figure class="zp-frame zp-frame--before" data-zp-frame="before">
+        <figcaption class="t-mono">heute</figcaption>
+        <div class="zp-frame__window">
+          <iframe
+            title="Die Seite, wie sie heute ist"
+            loading="lazy"
+            data-zp-iframe="before"
+          ></iframe>
+        </div>
+      </figure>
+      <figure class="zp-frame zp-frame--after" data-zp-frame="after">
+        <figcaption class="t-mono" data-zp-after-label>
+          alles zusammen
+        </figcaption>
+        <div class="zp-frame__window">
+          <iframe
+            title="Die Seite mit den gewählten Hebeln"
+            src={pageUrls.start}
+            loading="lazy"
+            data-zp-iframe="after"
+          ></iframe>
+        </div>
+      </figure>
+    </div>
+    <div class="page">
+      <p class="t-mono zp-stage__hint">
+        die rahmen zeigen die echten seiten. du kannst darin scrollen und klicken, beide rahmen
+        scrollen zusammen.
+      </p>
+    </div>
+  </section>
+
+  <div class="page zp zp--body">
+    <section class="zp__group" aria-labelledby="zp-levers-title">
+      <h2 class="zp__heading" id="zp-levers-title">
+        Die acht Hebel
+      </h2>
+      <ol class="zp__cards">
+        {LEVERS.map((lever) => (
+          <li class="zp-card" id={lever.id.toLowerCase()}>
+            <p class="t-mono zp-card__id">
+              {lever.id.toLowerCase()} · wirkung {marks(lever.effect)} · aufwand{' '}
+              {marks(lever.effort)}
+            </p>
+            <h3 class="zp-card__name">{lever.name}</h3>
+            <p class="t-mono zp-card__where">{lever.where.toLowerCase()}</p>
+            <dl class="zp-card__pair">
+              <div>
+                <dt class="t-mono">vorher</dt>
+                <dd>{lever.before}</dd>
+              </div>
+              <div>
+                <dt class="t-mono">nachher</dt>
+                <dd>{lever.after}</dd>
+              </div>
+            </dl>
+            <p class="zp-card__text">
+              {lever.why} <span class="draft-tag">entwurf</span>
+            </p>
+            <p class="zp-card__text zp-card__cost">Aufwand: {lever.cost}</p>
+            <button type="button" class="zp-button t-mono" data-zp-show={lever.id}>
+              vorher und nachher zeigen
+            </button>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="zp__group" id="rangfolge" aria-labelledby="zp-rang-title">
+      <h2 class="zp__heading" id="zp-rang-title">
+        Rangfolge
+      </h2>
+      <p class="zp__note">
+        Die Nummern sind die Rangfolge: Wirkung pro Aufwand, das Beste zuerst. Z-01 bis Z-04 und
+        Z-07 sind zusammen ein halber Tag. Z-05 und Z-06 sind neue Bauteile und brauchen einen
+        ganzen. <span class="draft-tag">entwurf</span>
+      </p>
+      <h3 class="zp__subheading">Mein Urteil</h3>
+      <ol class="zp__picks">
+        {TOP_PICKS.map((pick) => (
+          <li>
+            <p class="t-mono">
+              <a href={`#${pick.id.toLowerCase()}`}>{pick.id.toLowerCase()}</a> ·{' '}
+              {LEVERS.find((lever) => lever.id === pick.id)?.name.toLowerCase()}
+            </p>
+            <p class="zp__pick-reason">
+              {pick.reason} <span class="draft-tag">entwurf</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+      <p class="zp__note">
+        Z-03 würde ich ohne Frage dazunehmen: Es kostet nichts und kann nichts kaputt machen. Am
+        meisten Mut braucht Z-04b, weil es die runden Karten zurücknimmt.
+        <span class="draft-tag">entwurf</span>
+      </p>
+    </section>
+
+    <section class="zp__group" id="nicht-vorgeschlagen" aria-labelledby="zp-rest-title">
+      <h2 class="zp__heading" id="zp-rest-title">
+        Angesehen, nicht vorgeschlagen
+      </h2>
+      <ul class="zp__plain-list">
+        {NOT_PROPOSED.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="zp__group" id="fragen" aria-labelledby="zp-fragen-title">
+      <h2 class="zp__heading" id="zp-fragen-title">
+        Fragen an Valentin
+      </h2>
+      <ol class="zp__plain-list zp__plain-list--numbered">
+        <li>Z-01 Plakatgröße: ja oder nein?</li>
+        <li>Z-02 Luft am Handy: ja oder nein? Auch der größere Schritttext?</li>
+        <li>Z-03 Umbruch: ja oder nein?</li>
+        <li>Z-04 Linien: a, b oder heute?</li>
+        <li>Z-05 Schriftfeld am Fuß: ja oder nein?</li>
+        <li>
+          Z-05: Soll auf der Startseite im Feld „blatt“ das Wort „Start“ stehen: ja oder nein?
+        </li>
+        <li>Z-06 Nächstes Blatt: ja oder nein?</li>
+        <li>Z-07 Blau nur zum Messen und Wählen: ja oder nein?</li>
+        <li>Z-08 Kante: ja oder nein?</li>
+      </ol>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .zp--head {
+    padding-top: var(--space-m);
+  }
+
+  .zp--body {
+    padding-bottom: var(--page-end-gap);
+  }
+
+  .zp__kicker a,
+  .zp__index a,
+  .zp__picks a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .zp__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--hero-title-size);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  /* The page takes its own lever Z-03. */
+  .zp :is(p, dd, li) {
+    text-wrap: pretty;
+  }
+
+  .zp__lead {
+    max-width: 62ch;
+    margin-top: var(--space-s);
+  }
+
+  .zp__index {
+    margin-top: var(--space-m);
+  }
+
+  .zp__index ol {
+    display: grid;
+    gap: var(--space-2xs) var(--space-l);
+    list-style: none;
+  }
+
+  .zp__index a {
+    display: inline-block;
+    padding-block: 4px;
+  }
+
+  .zp__heading {
+    padding-top: var(--space-m);
+    border-top: var(--rule) solid var(--ink);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-xl);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .zp__subheading {
+    margin-top: var(--space-l);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-m);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .zp__group,
+  .zp-stage {
+    margin-top: var(--space-xl);
+    scroll-margin-top: var(--space-m);
+  }
+
+  /* ---------- Stage ---------- */
+  .zp-stage__controls {
+    display: grid;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+  }
+
+  .zp-choice {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .zp-choice legend {
+    margin-bottom: var(--space-2xs);
+  }
+
+  .zp-choice__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+  }
+
+  .zp-choice__row--sets {
+    margin-top: var(--space-xs);
+  }
+
+  .zp-chip {
+    display: block;
+    /* Holds its hidden input, so the input never widens the page. */
+    position: relative;
+    cursor: pointer;
+  }
+
+  .zp-chip span,
+  .zp-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: var(--space-xs);
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .zp-button {
+    padding-inline: var(--space-s);
+    cursor: pointer;
+  }
+
+  .zp-chip input:checked + span,
+  .zp-button:hover,
+  .zp-button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .zp-button:disabled {
+    background: transparent;
+    color: var(--ink);
+    border-style: dashed;
+    cursor: default;
+  }
+
+  .zp-chip input:focus-visible + span {
+    outline: var(--rule) solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .zp-stage__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    margin-top: var(--space-s);
+  }
+
+  .zp-stage__now {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-sub);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .zp-stage__frames {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-m);
+    margin-top: var(--space-s);
+    padding-inline: var(--page-margin);
+  }
+
+  .zp-frame {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .zp-frame figcaption {
+    margin-bottom: var(--space-2xs);
+  }
+
+  .zp-frame__window {
+    overflow: hidden;
+    border: var(--rule) solid var(--ink);
+    background: var(--concrete);
+  }
+
+  .zp-frame iframe {
+    display: block;
+    border: 0;
+  }
+
+  /* Two laptop pages, 1280 px wide each, scaled down to half the stage. */
+  .zp-stage[data-mode='laptop'] .zp-frame__window {
+    height: var(--zp-window-height, 560px);
+  }
+
+  .zp-stage[data-mode='laptop'] .zp-frame iframe {
+    width: 1280px;
+    height: calc(var(--zp-window-height, 560px) / var(--zp-scale, 0.45));
+    transform: scale(var(--zp-scale, 0.45));
+    transform-origin: 0 0;
+  }
+
+  /* Two phones, 390 px each. */
+  .zp-stage[data-mode='handy'] .zp-frame {
+    flex: 0 1 394px;
+  }
+
+  .zp-stage[data-mode='handy'] .zp-frame iframe {
+    width: 100%;
+    height: min(86vh, 844px);
+  }
+
+  /* One frame at the full width of the screen; today on the button. */
+  .zp-stage[data-mode='voll'] .zp-stage__frames {
+    display: block;
+    padding-inline: 0;
+  }
+
+  .zp-stage[data-mode='voll'] .zp-frame--before,
+  .zp-stage[data-mode='voll'] .zp-frame figcaption {
+    display: none;
+  }
+
+  .zp-stage[data-mode='voll'] .zp-frame__window {
+    border-inline: 0;
+  }
+
+  .zp-stage[data-mode='voll'] .zp-frame iframe {
+    width: 100%;
+    height: min(86vh, 900px);
+  }
+
+  .zp-stage:not([data-mode='voll']) [data-zp-compare] {
+    display: none;
+  }
+
+  .zp-stage__hint {
+    max-width: 62ch;
+    margin-top: var(--space-xs);
+  }
+
+  /* Narrow screens: always one frame at the width of the screen. */
+  @media (max-width: 899px) {
+    .zp-choice--mode {
+      display: none;
+    }
+  }
+
+  /* ---------- Cards ---------- */
+  .zp__cards {
+    display: grid;
+    gap: var(--space-l) var(--space-l);
+    margin-top: var(--space-m);
+    list-style: none;
+  }
+
+  .zp-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: var(--space-s);
+    border-top: var(--rule-thin) solid var(--ink);
+    scroll-margin-top: var(--space-m);
+  }
+
+  .zp-card__name {
+    margin-top: var(--space-2xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-l);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .zp-card__where {
+    margin-top: var(--space-2xs);
+  }
+
+  .zp-card__pair {
+    display: grid;
+    gap: var(--space-xs);
+    align-self: stretch;
+    margin-top: var(--space-s);
+  }
+
+  .zp-card__pair div {
+    padding: var(--space-xs);
+    border: var(--rule-thin) solid var(--ink);
+  }
+
+  .zp-card__pair div + div {
+    background: var(--paper);
+  }
+
+  .zp-card__pair dd {
+    margin-top: var(--space-2xs);
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  .zp-card__text {
+    max-width: 56ch;
+    margin-top: var(--space-s);
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  .zp-card__cost {
+    margin-top: var(--space-2xs);
+  }
+
+  .zp-card .zp-button {
+    margin-top: var(--space-s);
+  }
+
+  /* ---------- Verdict, rest, questions ---------- */
+  .zp__picks {
+    display: grid;
+    gap: var(--space-s);
+    max-width: 62ch;
+    margin-top: var(--space-s);
+    padding-left: 1.4em;
+  }
+
+  .zp__pick-reason {
+    margin-top: var(--space-2xs);
+  }
+
+  .zp__note {
+    max-width: 62ch;
+    margin-top: var(--space-m);
+  }
+
+  .zp__plain-list {
+    display: grid;
+    gap: var(--space-2xs);
+    max-width: 62ch;
+    margin-top: var(--space-m);
+    padding-left: 1.1em;
+    list-style: square;
+  }
+
+  .zp__plain-list--numbered {
+    padding-left: 1.4em;
+    list-style: decimal;
+  }
+
+  @media (min-width: 700px) {
+    .zp__index ol {
+      grid-template-columns: repeat(2, max-content);
+    }
+
+    .zp-card__pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .zp__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .zp-stage__controls {
+      grid-template-columns: auto auto;
+      justify-content: start;
+      column-gap: var(--space-l);
+    }
+
+    .zp-choice--levers {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<script>
+  import { onEachPageLoad } from '../../../lib/pageInit';
+  import { applyLevers, forgetPage, type FrameConfig } from './frameLevers';
+  import type { Lever, LeverId, StageMode, StagePage } from './levers';
+
+  interface StageConfig {
+    frame: FrameConfig;
+    pages: Record<StagePage, string>;
+    all: LeverId[];
+    shows: Record<string, Lever['show']>;
+  }
+
+  /** Width of a framed laptop page, in CSS px. */
+  const LAPTOP_WIDTH = 1280;
+  /** Below this width of the screen the stage shows one frame only. */
+  const TWO_FRAMES_FROM = 900;
+  /** Room the fixed navigation of a framed page takes at the top. */
+  const FRAMED_NAV_ROOM = 90;
+
+  onEachPageLoad('[data-zp-stage]', (stage) => {
+    const config = JSON.parse(stage.dataset.config ?? '{}') as StageConfig;
+    const beforeFrame = stage.querySelector<HTMLIFrameElement>('[data-zp-iframe="before"]');
+    const afterFrame = stage.querySelector<HTMLIFrameElement>('[data-zp-iframe="after"]');
+    const frames = stage.querySelector<HTMLElement>('.zp-stage__frames');
+    const now = stage.querySelector<HTMLElement>('[data-zp-now]');
+    const afterLabel = stage.querySelector<HTMLElement>('[data-zp-after-label]');
+    const compare = stage.querySelector<HTMLButtonElement>('[data-zp-compare]');
+    if (!beforeFrame || !afterFrame || !frames || !now || !afterLabel || !compare) return;
+
+    const active = new Set<LeverId>(config.all);
+    let pageKey: StagePage = 'start';
+    let wantedMode: StageMode = 'laptop';
+    let guide = false;
+    let showToday = false;
+    /** Where both frames go once the chosen page has loaded. */
+    let pendingTarget: string | null = null;
+    let settleTimer = 0;
+    const wiredDocuments = new WeakSet<Document>();
+    const controller = new AbortController();
+    const { signal } = controller;
+    const nothing: ReadonlySet<LeverId> = new Set();
+
+    const mode = (): StageMode => (window.innerWidth < TWO_FRAMES_FROM ? 'voll' : wantedMode);
+
+    /** Applies the current choice to one framed page; the frame "heute" never gets a lever. */
+    const paint = (frame: HTMLIFrameElement) => {
+      const framed = frame.contentDocument;
+      if (!framed?.body || framed.location.href === 'about:blank') return;
+      const plain = frame === beforeFrame || showToday;
+      applyLevers(framed, plain ? nothing : active, config.frame, guide);
+    };
+
+    const jump = (frame: HTMLIFrameElement, target: string) => {
+      const view = frame.contentWindow;
+      const framed = frame.contentDocument;
+      if (!view || !framed?.body) return;
+      if (target === 'top') return view.scrollTo(0, 0);
+      if (target === 'end') return view.scrollTo(0, framed.documentElement.scrollHeight);
+      const element = framed.querySelector(target);
+      if (!element) return;
+      const top = element.getBoundingClientRect().top + view.scrollY - FRAMED_NAV_ROOM;
+      view.scrollTo(0, Math.max(0, top));
+    };
+
+    /** Keeps the two frames at the same share of their scroll height. */
+    const followScroll = (frame: HTMLIFrameElement) => {
+      const other = frame === beforeFrame ? afterFrame : beforeFrame;
+      // A hidden frame keeps an old position; it must not move the one on screen.
+      if (pendingTarget || !isShown(frame) || !isShown(other)) return;
+      const source = frame.contentWindow;
+      const target = other.contentWindow;
+      if (!source || !target || !other.getAttribute('src')) return;
+      if (Math.abs(target.scrollY - source.scrollY) > 1) target.scrollTo(0, source.scrollY);
+    };
+
+    /** Both frames go to the pending target, once the chosen page stands in every frame on screen. */
+    const settle = () => {
+      if (!pendingTarget) return;
+      const target = pendingTarget;
+      const shown = [beforeFrame, afterFrame].filter(isShown);
+      const ready = shown.every((frame) => frame.dataset.zpLoaded === pageKey);
+      if (!ready) return;
+      window.clearTimeout(settleTimer);
+      // A frame that has just changed its size takes its old position again
+      // once; so the jump waits for that, and the frames follow each other
+      // only after the scroll events of the jump have passed.
+      settleTimer = window.setTimeout(() => {
+        for (const frame of shown) jump(frame, target);
+        settleTimer = window.setTimeout(() => {
+          if (pendingTarget === target) pendingTarget = null;
+        }, 300);
+      }, 80);
+    };
+
+    /** A framed page loaded: paint it, and paint again after each of its own page changes. */
+    const wire = (frame: HTMLIFrameElement) => {
+      const framed = frame.contentDocument;
+      if (!framed?.body) return;
+      if (!wiredDocuments.has(framed)) {
+        wiredDocuments.add(framed);
+        // The site swaps its pages without a reload; the swap drops what this page added.
+        framed.addEventListener('astro:after-swap', () => {
+          forgetPage(framed);
+          paint(frame);
+        });
+        frame.contentWindow?.addEventListener('scroll', () => followScroll(frame), {
+          passive: true,
+        });
+      }
+      if (framed.readyState === 'complete' && framed.location.href !== 'about:blank') {
+        frame.dataset.zpLoaded = frame.dataset.zpPage;
+      }
+      paint(frame);
+      settle();
+    };
+
+    function isShown(frame: HTMLIFrameElement) {
+      return getComputedStyle(frame.closest('[data-zp-frame]') ?? frame).display !== 'none';
+    }
+
+    /** Loads the chosen page into a frame, only when the frame is on screen and shows another page. */
+    const load = (frame: HTMLIFrameElement) => {
+      if (!isShown(frame)) return;
+      if (frame.dataset.zpPage === pageKey && frame.getAttribute('src')) return;
+      frame.dataset.zpPage = pageKey;
+      frame.dataset.zpLoaded = '';
+      frame.setAttribute('src', config.pages[pageKey]);
+    };
+
+    /** Scale of the two laptop frames: 1280 px must fit the window of a frame. */
+    const fit = () => {
+      const windowBox = afterFrame.parentElement;
+      if (!windowBox || mode() !== 'laptop') return;
+      const scale = Math.min(1, windowBox.clientWidth / LAPTOP_WIDTH);
+      const height = Math.round(Math.min(window.innerHeight * 0.8, 900 * scale));
+      frames.style.setProperty('--zp-scale', scale.toFixed(4));
+      frames.style.setProperty('--zp-window-height', `${height}px`);
+    };
+
+    const describe = (): string => {
+      if (active.size === 0) return 'nichts, wie heute';
+      if (active.size === config.all.length && config.all.every((id) => active.has(id))) {
+        return 'alles zusammen';
+      }
+      return [...active]
+        .sort()
+        .map((id) => id.toLowerCase())
+        .join(' + ');
+    };
+
+    const render = () => {
+      stage.dataset.mode = mode();
+      const label = describe();
+      now.textContent = showToday ? `heute (statt ${label})` : label;
+      afterLabel.textContent = label;
+      compare.setAttribute('aria-pressed', String(showToday));
+      compare.disabled = active.size === 0;
+      for (const input of stage.querySelectorAll<HTMLInputElement>('input[name="zp-lever"]')) {
+        input.checked = active.has(input.value as LeverId);
+      }
+      const guideInput = stage.querySelector<HTMLInputElement>('input[name="zp-guide"]');
+      if (guideInput) guideInput.checked = guide;
+      fit();
+      load(afterFrame);
+      load(beforeFrame);
+      paint(afterFrame);
+      paint(beforeFrame);
+      settle();
+    };
+
+    const check = (name: string, value: string) => {
+      const input = stage.querySelector<HTMLInputElement>(
+        `input[name="${name}"][value="${value}"]`,
+      );
+      if (input) input.checked = true;
+    };
+
+    /** The two versions of Z-04 exclude each other. */
+    const toggleLever = (id: LeverId, on: boolean) => {
+      if (on && id === 'Z-04a') active.delete('Z-04b');
+      if (on && id === 'Z-04b') active.delete('Z-04a');
+      if (on) active.add(id);
+      else active.delete(id);
+    };
+
+    for (const frame of [beforeFrame, afterFrame]) {
+      frame.addEventListener('load', () => wire(frame), { signal });
+    }
+    afterFrame.dataset.zpPage = pageKey;
+
+    stage.addEventListener(
+      'change',
+      (event) => {
+        const input = event.target as HTMLInputElement;
+        if (input.name === 'zp-lever') toggleLever(input.value as LeverId, input.checked);
+        if (input.name === 'zp-guide') guide = input.checked;
+        if (input.name === 'zp-page') pageKey = input.value as StagePage;
+        if (input.name === 'zp-mode') wantedMode = input.value as StageMode;
+        showToday = false;
+        render();
+      },
+      { signal },
+    );
+
+    stage.addEventListener(
+      'click',
+      (event) => {
+        const button = (event.target as HTMLElement).closest<HTMLElement>('[data-zp-set]');
+        if (!button) return;
+        active.clear();
+        if (button.dataset.zpSet === 'all') for (const id of config.all) active.add(id);
+        showToday = false;
+        render();
+      },
+      { signal },
+    );
+
+    compare.addEventListener(
+      'click',
+      () => {
+        showToday = !showToday;
+        render();
+      },
+      { signal },
+    );
+
+    // The buttons on the cards: this lever alone, on the page and at the spot that shows it best.
+    document.addEventListener(
+      'click',
+      (event) => {
+        const button = (event.target as HTMLElement).closest<HTMLElement>('[data-zp-show]');
+        const show = config.shows[button?.dataset.zpShow ?? ''];
+        if (!show) return;
+        active.clear();
+        active.add(show.lever);
+        pageKey = show.page;
+        wantedMode = show.mode;
+        guide = show.guide ?? false;
+        showToday = false;
+        pendingTarget = show.target;
+        check('zp-page', pageKey);
+        check('zp-mode', wantedMode);
+        render();
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        stage.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      },
+      { signal },
+    );
+
+    window.addEventListener('resize', render, { signal });
+    // The window of a frame changes its width with the view; the scale follows it.
+    const windowBox = afterFrame.parentElement;
+    const observer = new ResizeObserver(fit);
+    if (windowBox) observer.observe(windowBox);
+    signal.addEventListener('abort', () => {
+      observer.disconnect();
+      window.clearTimeout(settleTimer);
+    });
+
+    wire(afterFrame);
+    render();
+    return () => controller.abort();
+  });
+</script>
