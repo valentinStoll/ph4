@@ -21,7 +21,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| E5 Seitenweit (Opus) | Z-01/02/03/04/05/07/08, N9-03/07/12, N7-07, T-07, T-10, N4-08, N4-09, N8-05, N8-08 | src/styles/*, BaseLayout, footer, MorphNav (targets), legal pages, 404, og + build-icons, CONTENT-LICENSE.md, public/assets textures, tests |
+| F Handy-Durchgang (Fable) | phone optimisation of all pages, centred graphics, SPEC lines | src/components/*, src/pages/*, src/styles/*, docs/SPEC.md, tests touching phone layout |
 
 ## Anfragen
 
@@ -31,6 +31,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| E5 Seitenweit (Opus) | Z-01/02/03/04b/05/07/08, N9-03/07/12, T-07, T-10, N7-07, N7-03b, N4-08, N4-09, N8-05, N8-08 | 70159ed, 8de10bb, ac05f2f, 46b7362, a3ef4f9, 8376c1f, a8c112f |
 | E4 Rezeptseite Bedienung (Opus) | N5-02b, N5-03c, N5-04b, landscape bake mode | 1735f08, 55d5cc5, 26f7431, 35c6133, e613ca8 |
 | E2 Startseite + Equipment (Opus) | N4-01, N8-01b, N8-02, N8-07, N4-06 | 8edf492, a606e3b, 04247b6, d385082, db920d7 |
 | E1 Rezeptseite Bilder (Opus) | stipple-film runtime, N4-02, N2-02, N2-04, K-4, N9-10, N9-11; N4-03 left out | beb6d72, 3c06d8f, 93569a4, cbc3eac, 6a4ec5e, 1d9a662, 6b7ad41 |
