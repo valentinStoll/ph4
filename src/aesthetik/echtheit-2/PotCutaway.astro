@@ -1,0 +1,176 @@
+---
+/**
+ * F10: the cast-iron pot as a plate of a textbook. Left of the axis the pot
+ * as a view, right of it cut open, as half sections are drawn: what is cut is
+ * hatched like an engraving instead of solid ink, the loaf lies inside, and
+ * letters on leaders name the parts in the legend below ("Taf. I, Fig. 1").
+ * Same geometry as the pot of the site (step-graphics/shared-pot.ts).
+ */
+import '../../styles/drawing.css';
+import { LOAF_RISEN_IN_POT, POT, POT_VIEW } from '../../components/step-graphics/shared-pot';
+
+interface Props {
+  /** Label of the blue measure under the pot, e.g. "ø 22 cm". */
+  width?: string;
+}
+
+const { width } = Astro.props;
+const AXIS = 70;
+const PARTS = [
+  { letter: 'a', name: 'deckel', label: [133, 33], end: [97, 43.6] },
+  { letter: 'b', name: 'dampf', label: [133, 47.5], end: [87.5, 49] },
+  { letter: 'c', name: 'laib', label: [137, 77], end: [100, 76] },
+  { letter: 'd', name: 'gusseisen, geschnitten', label: [137, 90], end: [112.5, 86] },
+];
+const STEAM = [
+  'M79 54.5C77.6 52.6 80.4 51.2 79 49.3C77.6 47.4 80.4 46 79 44.2',
+  'M87.5 54.5C86.1 52.6 88.9 51.2 87.5 49.3C86.1 47.4 88.9 46.2 87.5 44.8',
+  'M96 55.5C94.6 53.6 97.4 52.2 96 50.3C94.8 48.7 96.8 47.6 96 46.4',
+];
+---
+
+<figure class="pot-cutaway">
+  <svg
+    class="drawing pot-cutaway__drawing"
+    viewBox="4 22 152 100"
+    width="380"
+    height="250"
+    role="img"
+    aria-label={`Gusseisentopf${width ? `, ${width}` : ''}, als Tafel: links der Achse die Ansicht, rechts der Schnitt mit schraffierter Wand, Laib und Dampf; Buchstaben a bis d an Hinweislinien.`}
+  >
+    <defs>
+      <clipPath id="echt2-pot-view">
+        <rect x="0" y="0" width={AXIS} height="130"></rect>
+      </clipPath>
+      <clipPath id="echt2-pot-cut">
+        <rect x={AXIS} y="0" width="90" height="130"></rect>
+      </clipPath>
+      <pattern
+        id="echt2-pot-hatch"
+        width="1.5"
+        height="1.5"
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(45)"
+      >
+        <line class="pot-cutaway__hatch-line" x1="0" y1="0.4" x2="1.5" y2="0.4"></line>
+      </pattern>
+      {/* The dot raster "Teig" at the size it has on screen: the drawing is 2.5px per unit. */}
+      <pattern id="echt2-pot-dots" href="#ph4-drawing-dots" patternTransform="scale(0.4)"></pattern>
+    </defs>
+    <path class="drawing__thin" d="M10 96H130"></path>
+    <g clip-path="url(#echt2-pot-view)">
+      <path class="drawing__edge" d={POT_VIEW.body}></path>
+      <path class="drawing__edge" d={POT_VIEW.lid}></path>
+      <path class="drawing__hidden drawing__hidden--fine" d={LOAF_RISEN_IN_POT.outline}></path>
+    </g>
+    <g clip-path="url(#echt2-pot-cut)">
+      <path class="pot-cutaway__loaf drawing__thin" d={LOAF_RISEN_IN_POT.outline}></path>
+      <path class="pot-cutaway__cut drawing__thin" d={POT.body}></path>
+      <path class="pot-cutaway__cut drawing__thin" d={POT.lid}></path>
+      {STEAM.map((d) => (
+        <path class="drawing__thin" stroke-linecap="round" d={d} />
+      ))}
+    </g>
+    <path class="drawing__edge" d={POT.handles}></path>
+    <path class="drawing__edge" d={POT.knob}></path>
+    <path class="drawing__axis" d={`M${AXIS} 25V101`}></path>
+    {PARTS.map((part) => (
+      <>
+        <path
+          class="drawing__thin"
+          d={`M${part.label[0] - 3} ${part.label[1] - 1.4}L${part.end[0]} ${part.end[1]}`}
+        />
+        <circle class="drawing__section" cx={part.end[0]} cy={part.end[1]} r="0.8" />
+        <text class="drawing__label pot-cutaway__letter" x={part.label[0]} y={part.label[1]}>
+          {part.letter}
+        </text>
+      </>
+    ))}
+    {width && (
+      <>
+        <path class="drawing__measure" d="M26 108H114M26 105.5V110.5M114 105.5V110.5" />
+        <text class="drawing__label pot-cutaway__measure" x="70" y="116.5" text-anchor="middle">
+          {width}
+        </text>
+      </>
+    )}
+  </svg>
+  <figcaption class="pot-cutaway__legend">
+    <span class="pot-cutaway__plate">Taf. I · Fig. 1</span>
+    <ul>
+      {PARTS.map((part) => (
+        <li>
+          <i>{part.letter}</i> {part.name}
+        </li>
+      ))}
+    </ul>
+  </figcaption>
+</figure>
+
+<style>
+  .pot-cutaway {
+    width: 380px;
+    max-width: 100%;
+    margin: 0;
+    border: var(--rule) solid var(--ink);
+    background: var(--sheet);
+    --drawing-paper: var(--sheet);
+  }
+
+  .pot-cutaway__drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pot-cutaway__hatch-line {
+    stroke: var(--ink);
+    stroke-width: 0.9px;
+  }
+
+  .pot-cutaway__cut {
+    fill: url('#echt2-pot-hatch');
+  }
+
+  .pot-cutaway__loaf {
+    fill: url('#echt2-pot-dots');
+  }
+
+  .pot-cutaway__letter {
+    font-size: 4.8px;
+    font-style: italic;
+  }
+
+  .pot-cutaway__measure {
+    font-size: 4px;
+  }
+
+  .pot-cutaway__legend {
+    display: grid;
+    gap: 2px;
+    padding: 8px 12px;
+    border-top: var(--rule-thin) solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    line-height: 1.5;
+    text-transform: lowercase;
+  }
+
+  .pot-cutaway__plate {
+    font-weight: 700;
+    text-transform: none;
+  }
+
+  .pot-cutaway__legend ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pot-cutaway__legend li {
+    white-space: nowrap;
+  }
+</style>

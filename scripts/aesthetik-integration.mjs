@@ -7,8 +7,8 @@
 //
 // `astro dev` and the aesthetics build (`npm run build:aesthetik`,
 // PH4_AESTHETIK=1, output dist-aesthetik/): the gallery /aesthetik/, the
-// authenticity test page /aesthetik/echtheit/ and the loaf variants
-// /aesthetik/laib/ are injected and the check videos from .shots/aesthetik/28-check/videos/ are
+// authenticity test pages /aesthetik/echtheit/ and /aesthetik/echtheit-2/ and
+// the loaf variants /aesthetik/laib/ are injected and the check videos from .shots/aesthetik/28-check/videos/ are
 // served under /aesthetik-videos/ (dev: a middleware; aesthetics build:
 // copied into dist-aesthetik/). The aesthetics build renders no PDFs,
 // previews or icons of its own; it takes them from dist/.
@@ -126,6 +126,11 @@ export default function aesthetik() {
           injectRoute({
             pattern: '/aesthetik/echtheit',
             entrypoint: './src/aesthetik/echtheit/EchtheitPage.astro',
+          });
+          // Second authenticity round (docs/aesthetik/echtheit-2.md): material, print, drawing style, light.
+          injectRoute({
+            pattern: '/aesthetik/echtheit-2',
+            entrypoint: './src/aesthetik/echtheit-2/Echtheit2Page.astro',
           });
           // Loaf variants (docs/laib-plan.md, "Varianten"): the loaf of the site beside V-A and V-B.
           injectRoute({

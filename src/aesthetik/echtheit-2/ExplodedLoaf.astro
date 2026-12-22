@@ -1,0 +1,151 @@
+---
+/**
+ * F9: the loaf as an exploded view. Four parts on one axis, pulled apart
+ * upwards, each with a position number as in an assembly drawing; the list
+ * beside it names them. What is cut (crust, base) is hatched like an
+ * engraving, the crumb is the dot raster "Teig" with its holes left free.
+ * The outlines are drawn by an unsteady hand (geometry.ts); axis, leaders and
+ * numbers are exact, they are tools.
+ */
+import '../../styles/drawing.css';
+import { LOAF_AXIS, explodedLoaf } from './geometry';
+
+const loaf = explodedLoaf();
+/** Position numbers: where the balloon stands and where its leader ends. */
+const PARTS = [
+  { number: 1, name: 'ohr', balloon: [382, 44], end: [278, 62] },
+  { number: 2, name: 'kruste', balloon: [382, 118], end: [305, 124] },
+  { number: 3, name: 'krume', balloon: [382, 258], end: [276, 262] },
+  { number: 4, name: 'boden', balloon: [382, 356], end: [300, 357] },
+];
+const BALLOON = 11;
+---
+
+<figure class="exploded-loaf">
+  <svg
+    class="drawing exploded-loaf__drawing"
+    viewBox="30 14 380 372"
+    width="380"
+    height="372"
+    role="img"
+    aria-label="Der Laib als Explosionszeichnung: Ohr, Kruste, Krume und Boden auf einer Achse auseinandergezogen, mit Positionsnummern 1 bis 4."
+  >
+    <defs>
+      <pattern
+        id="echt2-hatch"
+        width="3.5"
+        height="3.5"
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(-52)"
+      >
+        <line class="exploded-loaf__hatch-line" x1="0" y1="0.5" x2="3.5" y2="0.5"></line>
+      </pattern>
+    </defs>
+    <path class="drawing__axis" d={`M${LOAF_AXIS} 22V380`}></path>
+
+    <g transform="translate(10 -34) rotate(-9 250 90)">
+      <path class="exploded-loaf__cut drawing__edge" stroke-linejoin="round" d={loaf.ear}></path>
+    </g>
+    {loaf.shell.map((piece) => (
+      <>
+        <path class="exploded-loaf__cut drawing__thin" stroke-linejoin="round" d={piece.band} />
+        <path class="drawing__edge" stroke-linecap="round" d={piece.outer} />
+      </>
+    ))}
+    <path class="drawing__dots drawing__edge" stroke-linejoin="round" d={loaf.crumb}></path>
+    {loaf.pores.map((pore) => (
+      <path class="drawing__paper drawing__thin" d={pore.d} />
+    ))}
+    <path class="exploded-loaf__cut drawing__edge" stroke-linejoin="round" d={loaf.base}></path>
+
+    {PARTS.map((part) => (
+      <>
+        <path
+          class="drawing__thin"
+          d={`M${part.balloon[0] - BALLOON} ${part.balloon[1]}L${part.end[0]} ${part.end[1]}`}
+        />
+        <circle class="drawing__section" cx={part.end[0]} cy={part.end[1]} r="1.8" />
+        <circle
+          class="drawing__paper drawing__thin"
+          cx={part.balloon[0]}
+          cy={part.balloon[1]}
+          r={BALLOON}
+        />
+        <text
+          class="drawing__label exploded-loaf__number"
+          x={part.balloon[0]}
+          y={part.balloon[1] + 3.6}
+          text-anchor="middle"
+        >
+          {part.number}
+        </text>
+      </>
+    ))}
+  </svg>
+  <figcaption class="exploded-loaf__list">
+    <ol>
+      {PARTS.map((part) => (
+        <li>
+          <span class="exploded-loaf__pos">{part.number}</span> {part.name}
+        </li>
+      ))}
+    </ol>
+  </figcaption>
+</figure>
+
+<style>
+  .exploded-loaf {
+    width: 380px;
+    max-width: 100%;
+    margin: 0;
+    border: var(--rule) solid var(--ink);
+    background: var(--sheet);
+    --drawing-paper: var(--sheet);
+  }
+
+  .exploded-loaf__drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .exploded-loaf__hatch-line {
+    stroke: var(--ink);
+    stroke-width: 0.9px;
+  }
+
+  .exploded-loaf__cut {
+    fill: url('#echt2-hatch');
+  }
+
+  .exploded-loaf__number {
+    font-size: 11px;
+  }
+
+  .exploded-loaf__list {
+    border-top: var(--rule-thin) solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    text-transform: lowercase;
+  }
+
+  .exploded-loaf__list ol {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 4px var(--space-xs);
+    margin: 0;
+    padding: 8px 12px;
+    list-style: none;
+  }
+
+  .exploded-loaf__pos {
+    font-weight: 700;
+  }
+
+  @media (max-width: 420px) {
+    .exploded-loaf__list ol {
+      grid-template-columns: repeat(2, auto);
+    }
+  }
+</style>

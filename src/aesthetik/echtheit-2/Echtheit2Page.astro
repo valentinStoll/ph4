@@ -1,0 +1,1256 @@
+---
+/**
+ * Second authenticity round /aesthetik/echtheit-2/ (Valentin, 2026-12-22:
+ * "mehr Fokus auf das, was wir noch nicht hatten": material and textures,
+ * print technique, the drawing style rethought, light and photos). Doc:
+ * docs/aesthetik/echtheit-2.md.
+ *
+ * The route exists only in `astro dev` and in the aesthetics build (injected
+ * by scripts/aesthetik-integration.mjs), never in the normal build. Nothing
+ * here changes the site: "heute" renders the real component, "nachher" the
+ * same component under a local class, or a drawing of this folder.
+ *
+ * - F1 to F12: one pair per idea, each on its own.
+ * - F-E4: the paper grid of round 1 again, much weaker.
+ * - F-Staub: flour dust in the ground of the page.
+ *
+ * Textures: grey tiles made from CC0 maps of ambientCG (make-textures.mjs).
+ * Photos: the files in src/assets/photos/ stay as they are; every treatment
+ * is CSS on the copy the build serves. Texts are working texts, "entwurf".
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DrawingPatterns from '../../components/DrawingPatterns.astro';
+import EquipmentFigure from '../../components/EquipmentFigure.astro';
+import EquipmentSheet from '../../components/EquipmentSheet.astro';
+import OvenSpringLoaf from '../../components/OvenSpringLoaf.astro';
+import PartsList from '../../components/PartsList.astro';
+import SiteStretch from '../../components/step-graphics/01-dehnen-falten.astro';
+import { DOUGH_FIELD, doughDotLayers } from '../../lib/doughDots';
+import { getDefaultVariant, getGeneralFaq, getVisibleRecipes } from '../../lib/recipes';
+import { withBase } from '../../lib/url';
+import photoRound from '../../assets/photos/rund.jpg';
+import ExplodedLoaf from './ExplodedLoaf.astro';
+import Pair from './Pair.astro';
+import PotCutaway from './PotCutaway.astro';
+import { flourDust } from './geometry';
+
+const recipes = await getVisibleRecipes();
+const entry = recipes.find((recipe) => recipe.data.code === 'BR-01') ?? recipes[0];
+const recipe = entry.data;
+const variant = getDefaultVariant(recipe);
+const equipment = (await getGeneralFaq()).flatMap((faq) => faq.equipment ?? []);
+const baskets = equipment.filter((piece) => piece.kind.startsWith('basket'));
+const pot = equipment.find((piece) => piece.kind === 'pot');
+
+const partsProps = {
+  variants: recipe.variants,
+  activeVariant: variant.id,
+  basket: recipe.loaf.basket,
+  yieldLabel: recipe.loaf.yieldLabel,
+  scaledYields: recipe.loaf.scaledYields,
+};
+const doughLayers = doughDotLayers();
+
+/** Field of the dust drawings; they are cut to their strip (slice). */
+const DUST = { width: 1000, height: 260 };
+/** On the wall: thin, a few places with more. */
+const wallDust = flourDust({ ...DUST, loose: 300, clusters: 5, perCluster: 120, seed: 4201 });
+/** The part of it that drifts in F-Staub b: only loose specks. */
+const driftDust = flourDust({ ...DUST, loose: 150, clusters: 0, perCluster: 0, seed: 4202 });
+/** On black iron: it settles, so nearly all of it lies low. */
+const ironDust = flourDust({
+  ...DUST,
+  loose: 900,
+  clusters: 8,
+  perCluster: 150,
+  settle: 1,
+  seed: 4203,
+});
+
+/** How far each ruled line of F11 runs past its corner, in px: [start, end]. */
+const OVERSHOOT = {
+  top: [9, 14],
+  right: [6, 11],
+  bottom: [13, 7],
+  left: [10, 5],
+};
+
+const GROUPS = [
+  {
+    id: 'material',
+    title: 'Material',
+    pairs: [
+      ['F1', 'Papier'],
+      ['F2', 'Beton'],
+      ['F3', 'Leinen'],
+      ['F4', 'Schwarz'],
+    ],
+  },
+  {
+    id: 'druck',
+    title: 'Druck',
+    pairs: [
+      ['F5', 'Prägung'],
+      ['F6', 'Überdruck'],
+      ['F7', 'Halbton'],
+      ['F8', 'Lichtpause'],
+    ],
+  },
+  {
+    id: 'zeichnung',
+    title: 'Zeichnung',
+    pairs: [
+      ['F9', 'Explosion'],
+      ['F10', 'Schnitt'],
+      ['F11', 'Ecken'],
+    ],
+  },
+  { id: 'licht', title: 'Licht', pairs: [['F12', 'Hell-Dunkel']] },
+  {
+    id: 'nachtrag',
+    title: 'Nachtrag',
+    pairs: [
+      ['F-E4', 'Gitter'],
+      ['F-Staub', 'Mehlstaub'],
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Echtheit 2"
+  description="Testseite: zweite Echtheits-Runde als Vorher und Nachher."
+  noindex
+>
+  <DrawingPatterns />
+  <svg class="echt2-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      {/* F6a: the dot raster "Teig" as a second plate in blue. */}
+      <pattern
+        id="echt2-dots-blue"
+        width={DOUGH_FIELD}
+        height={DOUGH_FIELD}
+        patternUnits="userSpaceOnUse"
+      >
+        {doughLayers.map((layer) => (
+          <path stroke-width={layer.width} d={layer.d} />
+        ))}
+      </pattern>
+      {/* F8: ink becomes the one blue, paper stays (a); or the other way round (b). */}
+      <filter id="echt2-blueline" color-interpolation-filters="sRGB">
+        <feColorMatrix
+          type="matrix"
+          values="0.911 0 0 0 0.082  0 0.808 0 0 0.176  0 0 0.228 0 0.69  0 0 0 1 0"
+        ></feColorMatrix>
+      </filter>
+      <filter id="echt2-blueprint" color-interpolation-filters="sRGB">
+        <feColorMatrix
+          type="matrix"
+          values="-0.929 0 0 0 0.941  0 -0.825 0 0 0.933  0 0 -0.251 0 0.914  0 0 0 1 0"
+        ></feColorMatrix>
+      </filter>
+      {/* F12b: film grain. */}
+      <filter id="echt2-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.85"
+          numOctaves="2"
+          seed="12"
+        ></feTurbulence>
+        <feColorMatrix type="saturate" values="0"></feColorMatrix>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="page echtheit-2" data-echtheit-2>
+    <header class="echtheit-2__head">
+      <p class="t-mono echtheit-2__kicker">
+        <a href={withBase('/aesthetik/')}>ästhetik-runde</a>, testseite, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="echtheit-2__title">Echtheit 2</h1>
+      <p class="echtheit-2__lead">
+        Zweite Runde: Material, Drucktechnik, ein neu gedachter Zeichenstil, Licht. Jede Idee als
+        Paar, links die Seite von heute, rechts dieselbe Stelle mit der Idee. Jedes Paar steht für
+        sich und hat eine Nummer. Die Texturen sind echte Aufnahmen unter freier Lizenz, deine Fotos
+        bleiben unangetastet.
+        <span class="draft-tag">entwurf</span>
+      </p>
+      <nav class="echtheit-2__index" aria-label="Paare">
+        {GROUPS.map((group) => (
+          <ul>
+            {group.pairs.map(([id, name]) => (
+              <li>
+                <a href={`#${id.toLowerCase()}`}>
+                  <span class="echtheit-2__index-id">{id}</span> {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </nav>
+    </header>
+
+    <section class="echtheit-2__section" aria-labelledby="echt2-material">
+      <h2 class="echtheit-2__section-title" id="echt2-material">
+        Material
+      </h2>
+
+      <Pair id="F1" title="Papier mit Faser" reference="le labo, aesop, wabi-sabi">
+        <div slot="before" class="echt2-parts">
+          <div
+            class="echt2-picture"
+            role="img"
+            aria-label={`Stückliste von ${recipe.code}, wie sie heute ist: glattes Papier.`}
+          >
+            <div inert>
+              <PartsList {...partsProps} idPrefix="echt2-f1-before" />
+            </div>
+          </div>
+        </div>
+        <div slot="after" class="echt2-parts echt2-rough-paper">
+          <div
+            class="echt2-picture"
+            role="img"
+            aria-label={`Stückliste von ${recipe.code} auf rauem, ungestrichenem Papier.`}
+          >
+            <div inert>
+              <PartsList {...partsProps} idPrefix="echt2-f1-after" />
+            </div>
+          </div>
+        </div>
+        Das Papier der Blätter ist heute fast eine glatte Fläche. Nachher liegt darunter die
+        Aufnahme eines echten, ungestrichenen Papiers: Man sieht die Körnung, wie bei einem Bogen,
+        den man anfassen will. Gitter, Schrift und Maße bleiben. Unbeschichtetes Papier ist das
+        Material von Le Labo und Aesop: Der Luxus kommt aus dem Stoff, nicht aus dem Schmuck.
+      </Pair>
+
+      <Pair
+        id="F2"
+        title="Beton, der gegossen wurde"
+        reference="berghain, brutalismus, architektur"
+        afterLabel="sichtbeton mit lunkern"
+        afterBLabel="schalungsbeton, brettweise"
+        stacked
+      >
+        <div
+          slot="before"
+          class="echt2-wall"
+          role="img"
+          aria-label="Betongrund der Seite von heute mit einer Überschrift und einem Blatt darauf."
+        >
+          <div class="echt2-wall__sample" aria-hidden="true">
+            <span class="echt2-wall__heading">Arbeitsplan</span>
+            <span class="echt2-wall__sheet mm-paper"></span>
+          </div>
+        </div>
+        <div
+          slot="after"
+          class="echt2-wall echt2-wall--fair"
+          role="img"
+          aria-label="Sichtbeton mit feinen Luftporen als Grund, mit derselben Überschrift und demselben Blatt."
+        >
+          <div class="echt2-wall__sample" aria-hidden="true">
+            <span class="echt2-wall__heading">Arbeitsplan</span>
+            <span class="echt2-wall__sheet mm-paper"></span>
+          </div>
+        </div>
+        <div
+          slot="after-b"
+          class="echt2-wall echt2-wall--boards"
+          role="img"
+          aria-label="Schalungsbeton mit den Abdrücken der Bretter als Grund, mit derselben Überschrift und demselben Blatt."
+        >
+          <div class="echt2-wall__sample" aria-hidden="true">
+            <span class="echt2-wall__heading">Arbeitsplan</span>
+            <span class="echt2-wall__sheet mm-paper"></span>
+          </div>
+        </div>
+        Der Grund von heute ist eine ruhige graue Fläche; dass es Beton ist, muss man wissen. In a
+        ist es Sichtbeton: Schlieren vom Gießen und kleine Luftporen (Lunker). In b sieht man die
+        Bretter der Schalung, also wie die Wand gemacht wurde. Das ist der Beton der Bauten, auf die
+        sich die Leitlinie beruft. Beide Aufnahmen sind echt und frei, in der Helligkeit der Seite.
+        Zu prüfen wäre b unter langem Fließtext: Die Bretter geben dem Grund eine Richtung.
+      </Pair>
+
+      <Pair id="F3" title="Der Gärkorb liegt auf Leinen" reference="aesop, parts of four" stacked>
+        <div slot="before" class="echt2-room">
+          <EquipmentSheet pieces={baskets} />
+        </div>
+        <div slot="after" class="echt2-room echt2-room--linen">
+          <EquipmentSheet pieces={baskets} />
+        </div>
+        Aesop baut jeden Laden aus einem anderen Material, und Schrift und Flasche bleiben gleich.
+        Hier: Wo es um den Gärkorb geht, liegt das Blatt auf Leinen, dem Tuch, in dem der Teig über
+        Nacht ruht. Der Rest der Seite bleibt Beton. Es ist ein echtes Gewebe, grau wie die Seite.
+        Mehr als ein solcher Raum pro Seite wäre zu viel.
+      </Pair>
+
+      <Pair
+        id="F4"
+        title="Schwarz als Material"
+        reference="berghain, parts of four, makro"
+        afterLabel="gusseisen"
+        afterBLabel="gusseisen mit mehl"
+        stacked
+      >
+        <div
+          slot="before"
+          class="echt2-black"
+          role="img"
+          aria-label="Schwarze Fläche der Seite von heute: ein einziger, glatter Ton."
+        >
+          <div class="echt2-black__sample" aria-hidden="true">
+            <span class="echt2-black__heading">Backen</span>
+            <span class="t-mono">250 °C · topf mit deckel</span>
+          </div>
+        </div>
+        <div
+          slot="after"
+          class="echt2-black echt2-black--iron"
+          role="img"
+          aria-label="Schwarze Fläche mit der Oberfläche von Gusseisen: matt, wolkig, nicht gleichmäßig."
+        >
+          <div class="echt2-black__sample" aria-hidden="true">
+            <span class="echt2-black__heading">Backen</span>
+            <span class="t-mono">250 °C · topf mit deckel</span>
+          </div>
+        </div>
+        <div
+          slot="after-b"
+          class="echt2-black echt2-black--iron"
+          role="img"
+          aria-label="Dieselbe Gusseisen-Fläche mit Mehl, das sich unten abgesetzt hat."
+        >
+          <svg
+            class="echt2-dust"
+            viewBox={`0 0 ${DUST.width} ${DUST.height}`}
+            preserveAspectRatio="xMidYMax slice"
+            aria-hidden="true"
+          >
+            {ironDust.map((speck) => (
+              <circle cx={speck.x} cy={speck.y} r={speck.r} fill-opacity={speck.alpha} />
+            ))}
+          </svg>
+          <div class="echt2-black__sample" aria-hidden="true">
+            <span class="echt2-black__heading">Backen</span>
+            <span class="t-mono">250 °C · topf mit deckel</span>
+          </div>
+        </div>
+        Schwarz ist auf der Seite heute eine Farbe: #0a0a0a, überall gleich. Im Berghain und bei
+        Parts of Four ist Schwarz ein Material, matt neben glänzend. In a hat die schwarze Fläche
+        die Oberfläche von Gusseisen, wolkig und stumpf wie der Topf. In b liegt Mehl darauf, unten
+        dichter, weil es sich setzt. Gedacht für eine einzige große schwarze Fläche, etwa den
+        Ofen-Schritt, nicht für jede schwarze Leiste. Die Fläche ist eine Skizze, es gibt sie so
+        noch nicht.
+      </Pair>
+    </section>
+
+    <section class="echtheit-2__section" aria-labelledby="echt2-druck">
+      <h2 class="echtheit-2__section-title" id="echt2-druck">
+        Druck
+      </h2>
+
+      <Pair
+        id="F5"
+        title="Geprägt statt gedruckt"
+        reference="le labo, 44 label group"
+        afterLabel="blindprägung im blatt"
+        afterBLabel="buchdruck: die schrift beißt ins papier"
+      >
+        <div slot="before" class="echt2-parts">
+          <div
+            class="echt2-picture"
+            role="img"
+            aria-label={`Stückliste von ${recipe.code}, wie sie heute ist.`}
+          >
+            <div inert>
+              <PartsList {...partsProps} idPrefix="echt2-f5-before" />
+            </div>
+          </div>
+        </div>
+        <div slot="after" class="echt2-parts">
+          <div
+            class="echt2-picture"
+            role="img"
+            aria-label={`Stückliste von ${recipe.code} mit einer Blindprägung „pH4“ unten rechts im Papier, ohne Farbe.`}
+          >
+            <div inert>
+              <PartsList {...partsProps} idPrefix="echt2-f5-a" />
+            </div>
+            <span class="echt2-emboss" aria-hidden="true">
+              PH4
+            </span>
+          </div>
+        </div>
+        <div slot="after-b" class="echt2-parts echt2-bite">
+          <div
+            class="echt2-picture"
+            role="img"
+            aria-label={`Stückliste von ${recipe.code}, die Schrift leicht ins Papier gedrückt.`}
+          >
+            <div inert>
+              <PartsList {...partsProps} idPrefix="echt2-f5-b" />
+            </div>
+          </div>
+        </div>
+        Zwei Arten, wie Druck Papier verformt. In a sitzt unten rechts eine Blindprägung: die Marke
+        ohne Farbe, nur als Kante aus Licht und Schatten, wie der Trockenstempel auf einem Zeugnis.
+        Sie ist leise und kostet keinen Kontrast. In b ist die Schrift der Liste im Buchdruck
+        gesetzt: Jeder Buchstabe hat unten rechts eine helle Kante, weil die Letter das Papier
+        eindrückt. Beides ohne Unschärfe und ohne Verlauf. Die Prägung ist heute nur am Logo
+        erlaubt; a wäre eine zweite Stelle.
+      </Pair>
+
+      <Pair
+        id="F6"
+        title="Zweiter Druckgang in Blau"
+        reference="public domain review, technical schematic"
+        afterLabel="der teig als blaue platte"
+        afterBLabel="blauer fond unter dem raster, versetzt"
+        stacked
+      >
+        <SiteStretch slot="before" instance="-echt2-f6" title="Dehnen" />
+        <div slot="after" class="echt2-blue-plate">
+          <SiteStretch instance="-echt2-f6a" title="Dehnen" />
+        </div>
+        <div slot="after-b" class="echt2-overprint">
+          <SiteStretch instance="-echt2-f6b" title="Dehnen" />
+          <div class="echt2-overprint__tint" aria-hidden="true" inert>
+            <SiteStretch instance="-echt2-f6b-tint" title="Dehnen" />
+          </div>
+        </div>
+        Die Seite hat zwei Farben, Tinte und ein Blau, aber das Blau trägt bisher nur Maßlinien. Im
+        Zweifarbendruck bekommt die zweite Farbe eine eigene Platte. In a ist der Teig diese Platte:
+        dieselben Punkte, in Blau. Schüssel, Hand und Pfeil bleiben schwarz, und der Teig ist sofort
+        als das Lebendige zu lesen. In b bleibt das Raster schwarz, darunter liegt ein blauer Fond,
+        um zwei Pixel versetzt, wie ein Druckgang, der nicht ganz trifft. Ich halte a für die
+        klarere Fassung.
+      </Pair>
+
+      <Pair
+        id="F7"
+        title="Foto im Druckraster"
+        reference="berghain, ostgut ton, vintage armani"
+        afterLabel="halbton in tinte"
+        afterBLabel="halbton im einen blau"
+      >
+        <div slot="before" class="echt2-photo">
+          <Image
+            src={photoRound}
+            width={840}
+            alt="Foto: mein rundes Brot, wie es heute zu sehen ist."
+          />
+        </div>
+        <div slot="after" class="echt2-photo echt2-photo--print">
+          <div class="echt2-photo__ink">
+            <div class="echt2-halftone">
+              <Image
+                src={photoRound}
+                width={840}
+                alt="Dasselbe Foto als grobes Druckraster aus schwarzen Punkten auf Papier."
+              />
+            </div>
+          </div>
+        </div>
+        <div slot="after-b" class="echt2-photo echt2-photo--print echt2-photo--blue">
+          <div class="echt2-photo__ink">
+            <div class="echt2-halftone">
+              <Image
+                src={photoRound}
+                width={840}
+                alt="Dasselbe Foto als grobes Druckraster aus blauen Punkten auf Papier."
+              />
+            </div>
+          </div>
+        </div>
+        Fotos sind heute das Einzige auf der Seite, das nicht gedruckt aussieht. Hier wird das Foto
+        zum Druck: ein grobes Punktraster, dieselbe Sprache wie der gestippelte Laib und der Teig in
+        den Zeichnungen. Gedacht für kleine Fotos und für die Vorschau beim Überfahren, nicht für
+        das große Bild oben, denn Brot muss appetitlich bleiben. Die Datei bleibt unberührt, der
+        Raster entsteht erst im Browser. Die Punkte brauchen einen Verlauf als Kachel; den sieht man
+        nicht, er macht nur die Punktgröße.
+      </Pair>
+
+      <Pair
+        id="F8"
+        title="Die Zeichnung als Lichtpause"
+        reference="technical schematic, architektur"
+        afterLabel="lichtpause: blaue linie auf papier"
+        afterBLabel="blaupause: helle linie auf blau"
+        stacked
+      >
+        <SiteStretch slot="before" instance="-echt2-f8" title="Dehnen" />
+        <div slot="after" class="echt2-blueline">
+          <SiteStretch instance="-echt2-f8a" title="Dehnen" />
+        </div>
+        <div slot="after-b" class="echt2-blueprint">
+          <SiteStretch instance="-echt2-f8b" title="Dehnen" />
+        </div>
+        Technische Zeichnungen wurden nicht gedruckt, sondern gepaust: als Lichtpause mit blauer
+        Linie auf hellem Papier, früher als Blaupause mit heller Linie auf Blau. Das Blau der Seite
+        ist genau dieses Blau. In a wird jede Linie blau, das Papier bleibt. In b kehrt sich das
+        Blatt um. Das wäre ein Stil für eine einzige Art von Blatt, etwa alle Arbeitsschritte, oder
+        nur für das PDF. Nichts ist neu gezeichnet, nur die Farbe ist getauscht.
+      </Pair>
+    </section>
+
+    <section class="echtheit-2__section" aria-labelledby="echt2-zeichnung">
+      <h2 class="echtheit-2__section-title" id="echt2-zeichnung">
+        Zeichnung
+      </h2>
+
+      <Pair
+        id="F9"
+        title="Der Laib, auseinandergenommen"
+        reference="technical schematic, parts of four, public domain review"
+      >
+        <div slot="before" class="echt2-loaf">
+          <OvenSpringLoaf still label="Gestippelter Laib der Startseite, gebacken." />
+        </div>
+        <ExplodedLoaf slot="after" />
+        Die Seite zeigt den Laib von außen. Eine Explosionszeichnung zeigt, woraus er besteht: Ohr,
+        Kruste, Krume und Boden, auf einer Achse auseinandergezogen, mit Positionsnummern wie in
+        einer Montagezeichnung. Das ist die Stückliste der Seite, auf das Brot selbst angewandt. Was
+        geschnitten ist, trägt eine Schraffur wie im Kupferstich, die Krume das Punktraster mit
+        freien Poren. Die Umrisse sind von Hand gezogen, Achse und Nummern exakt. Der gestippelte
+        Laib bliebe; dies wäre ein zweites Blatt, etwa dort, wo Kruste und Krume erklärt werden.
+      </Pair>
+
+      <Pair
+        id="F10"
+        title="Der Topf als Tafel, halb im Schnitt"
+        reference="public domain review, technical schematic"
+      >
+        <div slot="before" class="echt2-figure">
+          {pot && (
+            <EquipmentFigure
+              kind="pot"
+              width={pot.width}
+              height={pot.height}
+              accent
+              label={`${pot.name}, ${pot.width}, heute`}
+            />
+          )}
+        </div>
+        <PotCutaway slot="after" width={pot?.width} />
+        Heute ist der Topf ein Umriss, der Laib darin gestrichelt. Nachher ist er eine Tafel wie aus
+        einem alten Lehrbuch: links der Achse die Ansicht, rechts der Schnitt, so wie Halbschnitte
+        gezeichnet werden. Das geschnittene Gusseisen ist schraffiert statt schwarz gefüllt, der
+        Laib liegt darin, der Dampf steht unter dem Deckel, und Buchstaben an Hinweislinien führen
+        zur Legende. Die moderne Schrift und der harte Rahmen halten es davon ab, nostalgisch zu
+        werden.
+      </Pair>
+
+      <Pair id="F11" title="Linien, über die Ecke gezogen" reference="architektur, wabi-sabi">
+        <div slot="before" class="echt2-parts">
+          <div
+            class="echt2-picture"
+            role="img"
+            aria-label={`Stückliste von ${recipe.code}, wie sie heute ist: ein geschlossener Rahmen.`}
+          >
+            <div inert>
+              <PartsList {...partsProps} idPrefix="echt2-f11-before" />
+            </div>
+          </div>
+        </div>
+        <div slot="after" class="echt2-parts echt2-ruled">
+          <div
+            class="echt2-picture"
+            role="img"
+            aria-label={`Stückliste von ${recipe.code}, der Rahmen aus vier Linien, die über die Ecken hinauslaufen.`}
+          >
+            <div inert>
+              <PartsList {...partsProps} idPrefix="echt2-f11-after" />
+            </div>
+            {Object.entries(OVERSHOOT).map(([side, [start, end]]) => (
+              <span
+                class={`echt2-ruled__line echt2-ruled__line--${side}`}
+                style={`--echt2-start: ${start}px; --echt2-end: ${end}px`}
+                aria-hidden="true"
+              />
+            ))}
+          </div>
+        </div>
+        Wer am Reißbrett einen Rahmen zieht, setzt das Lineal viermal an und zieht jede Linie ein
+        Stück über die Ecke hinaus. Daran erkennt man die Handzeichnung eines Architekten. Heute ist
+        der Rahmen eine geschlossene Form. Nachher sind es vier Linien, jede läuft verschieden weit
+        über. Das Blatt bleibt streng, aber es ist gezeichnet. Passt zu E6a: Dort lebt die Linie an
+        Hand und Teig, hier am Rahmen.
+      </Pair>
+    </section>
+
+    <section class="echtheit-2__section" aria-labelledby="echt2-licht">
+      <h2 class="echtheit-2__section-title" id="echt2-licht">
+        Licht
+      </h2>
+
+      <Pair
+        id="F12"
+        title="Hell-Dunkel am Foto"
+        reference="chiaroscuro, vintage armani"
+        afterLabel="seitenlicht, dunkler grund"
+        afterBLabel="körniges schwarzweiß"
+      >
+        <div slot="before" class="echt2-photo">
+          <Image
+            src={photoRound}
+            width={840}
+            alt="Foto: mein rundes Brot, wie es heute zu sehen ist."
+          />
+        </div>
+        <div slot="after" class="echt2-photo echt2-photo--dark">
+          <Image
+            src={photoRound}
+            width={840}
+            alt="Dasselbe Foto mit Licht von links: der Laib hell, der Rand versinkt im Dunkel."
+          />
+        </div>
+        <div slot="after-b" class="echt2-photo echt2-photo--dark echt2-photo--grey">
+          <Image
+            src={photoRound}
+            width={840}
+            alt="Dasselbe Foto in körnigem Schwarzweiß mit dunklem Rand."
+          />
+          <svg class="echt2-photo__grain" aria-hidden="true">
+            <rect width="100%" height="100%" filter="url(#echt2-grain)"></rect>
+          </svg>
+        </div>
+        Das Foto ist in der Küche entstanden: Backpapier, Schüssel, Herd. In a fällt das Licht nur
+        noch auf den Laib, alles andere versinkt, wie im holländischen Stillleben. Der Laib wird zum
+        Ausstellungsstück, ohne dass er neu fotografiert ist. In b dasselbe in körnigem Schwarzweiß,
+        wie die Kampagnen von Armani. Beides ist eine Behandlung im Browser, deine Datei bleibt, wie
+        sie ist. Hier braucht es einen Verlauf: Licht fällt nicht mit einer harten Kante ab. Ein
+        echtes Foto mit Seitenlicht wäre besser als jede Behandlung.
+      </Pair>
+    </section>
+
+    <section class="echtheit-2__section" aria-labelledby="echt2-nachtrag">
+      <h2 class="echtheit-2__section-title" id="echt2-nachtrag">
+        Nachtrag zu Runde 1
+      </h2>
+
+      <Pair
+        id="F-E4"
+        title="Gitter, sehr abgeschwächt"
+        reference="runde 1, e4; wabi-sabi"
+        afterLabel="nur verschoben, linien weiß wie heute"
+        afterBLabel="verschoben und ganz schwach gedruckt"
+      >
+        <div slot="before" class="echt2-parts">
+          <div
+            class="echt2-picture"
+            role="img"
+            aria-label={`Stückliste von ${recipe.code}, wie sie heute ist: weißes Gitter, das am Rand beginnt.`}
+          >
+            <div inert>
+              <PartsList {...partsProps} idPrefix="echt2-fe4-before" />
+            </div>
+          </div>
+        </div>
+        <div slot="after" class="echt2-parts echt2-grid-shifted">
+          <div
+            class="echt2-picture"
+            role="img"
+            aria-label={`Stückliste von ${recipe.code}: dasselbe weiße Gitter, es beginnt neben dem Rand.`}
+          >
+            <div inert>
+              <PartsList {...partsProps} idPrefix="echt2-fe4-a" />
+            </div>
+          </div>
+        </div>
+        <div slot="after-b" class="echt2-parts echt2-grid-faint">
+          <div
+            class="echt2-picture"
+            role="img"
+            aria-label={`Stückliste von ${recipe.code}: das Gitter beginnt neben dem Rand und ist ganz schwach dunkel gedruckt.`}
+          >
+            <div inert>
+              <PartsList {...partsProps} idPrefix="echt2-fe4-b" />
+            </div>
+          </div>
+        </div>
+        E4 war dir zu stark, die schwarzen Linien hatten zu viel Kontrast. In a bleibt alles wie
+        heute, nur beginnt das Gitter nicht mehr genau am Rand: Das Blatt ist irgendwo im Muster
+        geschnitten. In b ist das Gitter zusätzlich gedruckt, also dunkler als das Papier, aber mit
+        weniger als der Hälfte der Stärke von E4: Die feinen Linien haben 2,5 % Tinte statt 6 %, die
+        groben 5 % statt 12 %. Man sieht es erst beim zweiten Blick.
+      </Pair>
+
+      <Pair
+        id="F-Staub"
+        title="Mehlstaub im Grund"
+        reference="makro, wabi-sabi, flamingo estate"
+        afterLabel="staub liegt still"
+        afterBLabel="ein teil treibt langsam"
+        stacked
+      >
+        <div
+          slot="before"
+          class="echt2-wall"
+          role="img"
+          aria-label="Betongrund der Seite von heute mit einer Überschrift und einem Blatt darauf."
+        >
+          <div class="echt2-wall__sample" aria-hidden="true">
+            <span class="echt2-wall__heading">Mehl</span>
+            <span class="echt2-wall__sheet mm-paper"></span>
+          </div>
+        </div>
+        <div
+          slot="after"
+          class="echt2-wall"
+          role="img"
+          aria-label="Derselbe Betongrund mit feinem Mehlstaub: einzelne Punkte, an wenigen Stellen dichter. Das Blatt bleibt sauber."
+        >
+          <svg
+            class="echt2-dust"
+            viewBox={`0 0 ${DUST.width} ${DUST.height}`}
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            {wallDust.map((speck) => (
+              <circle cx={speck.x} cy={speck.y} r={speck.r} fill-opacity={speck.alpha} />
+            ))}
+          </svg>
+          <div class="echt2-wall__sample" aria-hidden="true">
+            <span class="echt2-wall__heading">Mehl</span>
+            <span class="echt2-wall__sheet mm-paper"></span>
+          </div>
+        </div>
+        <div
+          slot="after-b"
+          class="echt2-wall"
+          role="img"
+          aria-label="Derselbe Betongrund mit Mehlstaub, von dem ein Teil sehr langsam treibt."
+          data-echt2-drift
+        >
+          <svg
+            class="echt2-dust"
+            viewBox={`0 0 ${DUST.width} ${DUST.height}`}
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            {wallDust.map((speck) => (
+              <circle cx={speck.x} cy={speck.y} r={speck.r} fill-opacity={speck.alpha} />
+            ))}
+            <g class="echt2-dust__drift">
+              {driftDust.map((speck) => (
+                <circle cx={speck.x} cy={speck.y} r={speck.r} fill-opacity={speck.alpha} />
+              ))}
+            </g>
+          </svg>
+          <div class="echt2-wall__sample" aria-hidden="true">
+            <span class="echt2-wall__heading">Mehl</span>
+            <span class="echt2-wall__sheet mm-paper"></span>
+          </div>
+        </div>
+        Mein Vorschlag zum Mehlstaub im Hintergrund. Der Staub liegt auf dem Beton, nicht auf den
+        Blättern: einzelne Punkte, fast alle winzig, an wenigen Stellen dichter und leicht
+        verwischt, als hätte jemand mit dem Ärmel darübergewischt. Kein gleichmäßiges Rauschen. In a
+        liegt er still. In b treibt ein kleiner Teil in einer Minute um wenige Pixel und wieder
+        zurück, so langsam wie das Licht auf dem Beton. Wer Bewegung abgeschaltet hat, sieht b
+        stillstehen. Am stärksten wäre der Staub nur auf der Mehl-Seite und im Mehl-Teil der
+        Startseite, nicht überall.
+      </Pair>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .echt2-defs {
+    position: absolute;
+  }
+
+  .echt2-defs pattern path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-linecap: round;
+  }
+
+  .echtheit-2 {
+    padding-block: var(--space-m) var(--page-end-gap);
+  }
+
+  .echtheit-2__kicker {
+    text-transform: lowercase;
+  }
+
+  .echtheit-2__kicker a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .echtheit-2__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--hero-title-size);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .echtheit-2__lead {
+    max-width: 60ch;
+    margin-top: var(--space-m);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-body);
+  }
+
+  .echtheit-2__index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-m);
+    margin-top: var(--space-m);
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    text-transform: lowercase;
+  }
+
+  .echtheit-2__index ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .echtheit-2__index a {
+    display: inline-block;
+    padding-block: 6px;
+  }
+
+  @media (max-width: 767px), (pointer: coarse) {
+    .echtheit-2__index a {
+      min-height: 44px;
+      padding-block: 14px;
+    }
+  }
+
+  .echtheit-2__index-id {
+    font-weight: 700;
+  }
+
+  .echtheit-2__section {
+    margin-top: var(--space-xl);
+  }
+
+  .echtheit-2__section-title {
+    margin-bottom: var(--space-m);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-xl);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  /* ---------- The parts list as a picture of itself (F1, F5, F11, F-E4) ---------- */
+  .echt2-parts {
+    position: relative;
+    width: 400px;
+    max-width: 100%;
+  }
+
+  .echt2-picture {
+    position: relative;
+  }
+
+  /* ---------- F1: rough paper ---------- */
+  /* The tile is a grey photograph of uncoated paper; multiply lays its grain
+   * on the sheet tone. The grid stays the white grid of the site. */
+  .echt2-rough-paper :global(.mm-paper) {
+    background:
+      linear-gradient(rgb(255 255 255 / 0.6) 1px, transparent 1px) 0 0 / 8px 8px,
+      linear-gradient(90deg, rgb(255 255 255 / 0.6) 1px, transparent 1px) 0 0 / 8px 8px,
+      linear-gradient(rgb(255 255 255 / 0.95) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, rgb(255 255 255 / 0.95) 1px, transparent 1px) 0 0 / 40px 40px,
+      url('./assets/paper-rough.avif') 0 0 / 420px 420px,
+      #fffefa;
+    background-blend-mode: normal, normal, normal, normal, multiply, normal;
+  }
+
+  /* ---------- F2, F-Staub: a window onto the ground of the page ---------- */
+  .echt2-wall {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 260px;
+    border: var(--rule-thin) solid var(--ink);
+  }
+
+  .echt2-wall--fair,
+  .echt2-wall--boards {
+    background-color: #c9c8c4;
+    background-size: 1600px 1600px;
+    background-blend-mode: multiply;
+  }
+
+  .echt2-wall--fair {
+    background-image: url('./assets/concrete-fair.avif');
+  }
+
+  .echt2-wall--boards {
+    background-image: url('./assets/concrete-boards.avif');
+  }
+
+  .echt2-wall__sample {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-m);
+    height: 100%;
+    padding: var(--space-m);
+  }
+
+  .echt2-wall__heading {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-2xl);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .echt2-wall__sheet {
+    flex: none;
+    width: min(38%, 300px);
+    height: 150px;
+    border: var(--rule) solid var(--ink);
+  }
+
+  /* ---------- F-Staub, F4b: flour dust ---------- */
+  .echt2-dust {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    fill: #fff;
+  }
+
+  .echt2-dust__drift {
+    animation: echt2-drift 64s linear infinite alternate;
+  }
+
+  @keyframes echt2-drift {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 9px 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .echt2-dust__drift {
+      animation: none;
+    }
+  }
+
+  /* ---------- F3: one material per room ---------- */
+  .echt2-room {
+    padding: var(--space-m);
+    border: var(--rule-thin) solid var(--ink);
+  }
+
+  .echt2-room--linen {
+    background: url('./assets/linen.avif') 0 0 / 480px 480px #cfcdc8;
+    background-blend-mode: multiply;
+  }
+
+  /* ---------- F4: black as a material ---------- */
+  .echt2-black {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 220px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .echt2-black--iron {
+    background: url('./assets/iron.avif') 0 0 / 1280px 1280px var(--ink);
+  }
+
+  .echt2-black__sample {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+    height: 100%;
+    padding: var(--space-m);
+  }
+
+  .echt2-black__heading {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-3xl);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  /* ---------- F5: emboss and bite ---------- */
+  /* Blind emboss: no ink, only the lit and the shaded edge, no blur. */
+  .echt2-emboss {
+    position: absolute;
+    right: 14px;
+    bottom: 7px;
+    /* The face has the tone of the paper: only the two edges show. */
+    color: #f6f5f2;
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: 30px;
+    line-height: 1;
+    text-shadow:
+      -1px -1px 0 rgb(10 10 10 / 0.26),
+      1px 1px 0 #fff;
+    pointer-events: none;
+  }
+
+  /* Letterpress: the type presses in, its lower right edge catches the light. */
+  .echt2-bite :global(.parts-list__table),
+  .echt2-bite :global(.parts-list__foot) {
+    text-shadow:
+      1px 1px 0 #fff,
+      -0.5px -0.5px 0 rgb(10 10 10 / 0.3);
+  }
+
+  /* ---------- F6: the second plate ---------- */
+  .echt2-blue-plate :global(.drawing__dots) {
+    fill: url('#echt2-dots-blue');
+  }
+
+  .echt2-overprint {
+    position: relative;
+  }
+
+  /* A second copy of the drawing of which only the dough shows, as a flat
+   * blue tint, laid over the first with multiply and a little off. */
+  .echt2-overprint__tint {
+    position: absolute;
+    inset: 0;
+    translate: 2px 1.5px;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  .echt2-overprint__tint :global(.step-graphic__frame) {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .echt2-overprint__tint :global(.step-graphic__caption),
+  .echt2-overprint__tint :global(.drawing) {
+    visibility: hidden;
+  }
+
+  /* A clip path with hidden shapes would clip everything away. */
+  .echt2-overprint__tint :global(.drawing clipPath *),
+  .echt2-overprint__tint :global(.drawing__dots) {
+    visibility: visible;
+  }
+
+  .echt2-overprint__tint :global(.drawing__dots) {
+    fill: rgb(21 45 176 / 0.26);
+    stroke: none;
+  }
+
+  /* ---------- F7, F12: photos (CSS on the served copy; the files stay) ---------- */
+  .echt2-photo {
+    position: relative;
+    overflow: hidden;
+    width: 420px;
+    max-width: 100%;
+    border: var(--rule) solid var(--ink);
+    background: var(--sheet);
+  }
+
+  .echt2-photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Halftone: the grey photo and a tile of soft dots, half and half, pushed
+   * to pure black and white by contrast: the darker the photo, the larger
+   * the dot. The radial gradient is the dot of the screen, not a decoration. */
+  .echt2-photo__ink {
+    isolation: isolate;
+    background: var(--ink);
+    mix-blend-mode: multiply;
+  }
+
+  .echt2-photo--blue .echt2-photo__ink {
+    background: var(--accent);
+  }
+
+  .echt2-halftone {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    filter: contrast(28);
+    mix-blend-mode: lighten;
+  }
+
+  .echt2-halftone :global(img) {
+    filter: grayscale(1) brightness(1.08) contrast(1.05) blur(0.6px);
+  }
+
+  .echt2-halftone::after {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background: radial-gradient(circle farthest-corner at center, #000, #fff) 0 0 / 5px 5px;
+    opacity: 0.5;
+    rotate: 45deg;
+  }
+
+  /* Chiaroscuro: one light from the left on the loaf, the rest sinks. The
+   * gradients are the falloff of that light. */
+  .echt2-photo--dark :global(img) {
+    filter: contrast(1.22) brightness(0.8) saturate(0.82);
+  }
+
+  .echt2-photo--dark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 64% 68% at 44% 50%, transparent 42%, rgb(6 6 6 / 0.92) 100%),
+      linear-gradient(96deg, transparent 48%, rgb(6 6 6 / 0.5) 100%);
+    pointer-events: none;
+  }
+
+  .echt2-photo--grey :global(img) {
+    filter: grayscale(1) contrast(1.3) brightness(0.86);
+  }
+
+  .echt2-photo__grain {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    mix-blend-mode: overlay;
+    opacity: 0.42;
+    pointer-events: none;
+  }
+
+  /* ---------- F8: blueline and blueprint ---------- */
+  .echt2-blueline {
+    filter: url('#echt2-blueline');
+  }
+
+  .echt2-blueprint {
+    filter: url('#echt2-blueprint');
+  }
+
+  /* ---------- F9, F10: the drawings of today ---------- */
+  .echt2-loaf {
+    width: 380px;
+    max-width: 100%;
+  }
+
+  .echt2-figure {
+    padding: var(--space-s);
+    border: var(--rule) solid var(--ink);
+    background: var(--sheet);
+    --drawing-paper: var(--sheet);
+  }
+
+  .echt2-figure :global(svg) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* ---------- F11: ruled lines that run past the corner ---------- */
+  .echt2-ruled {
+    margin: 14px;
+    width: 372px;
+    max-width: calc(100% - 28px);
+  }
+
+  .echt2-ruled :global(.parts-list) {
+    border-color: transparent;
+  }
+
+  .echt2-ruled__line {
+    position: absolute;
+    background: var(--ink);
+    pointer-events: none;
+  }
+
+  .echt2-ruled__line--top,
+  .echt2-ruled__line--bottom {
+    left: calc(var(--echt2-start) * -1);
+    right: calc(var(--echt2-end) * -1);
+    height: var(--rule);
+  }
+
+  .echt2-ruled__line--left,
+  .echt2-ruled__line--right {
+    top: calc(var(--echt2-start) * -1);
+    bottom: calc(var(--echt2-end) * -1);
+    width: var(--rule);
+  }
+
+  .echt2-ruled__line--top {
+    top: 0;
+  }
+
+  .echt2-ruled__line--bottom {
+    bottom: 0;
+  }
+
+  .echt2-ruled__line--left {
+    left: 0;
+  }
+
+  .echt2-ruled__line--right {
+    right: 0;
+  }
+
+  /* ---------- F-E4: the grid, much weaker ---------- */
+  /* a: the white grid of the site, only cut somewhere in the pattern. */
+  .echt2-grid-shifted :global(.mm-paper) {
+    background:
+      linear-gradient(rgb(255 255 255 / 0.6) 1px, transparent 1px) 3px 5px / 8px 8px,
+      linear-gradient(90deg, rgb(255 255 255 / 0.6) 1px, transparent 1px) 3px 5px / 8px 8px,
+      linear-gradient(rgb(255 255 255 / 0.95) 1px, transparent 1px) 27px 21px / 40px 40px,
+      linear-gradient(90deg, rgb(255 255 255 / 0.95) 1px, transparent 1px) 27px 21px / 40px 40px,
+      linear-gradient(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.62)),
+      url('/assets/paper-fine.jpg') 0 0 / var(--tile-paper) var(--tile-paper) var(--sheet);
+  }
+
+  /* b: printed, at less than half the strength of E4 (0.06 and 0.12 there). */
+  .echt2-grid-faint :global(.mm-paper) {
+    background:
+      linear-gradient(rgb(10 10 10 / 0.025) 1px, transparent 1px) 3px 5px / 8px 8px,
+      linear-gradient(90deg, rgb(10 10 10 / 0.025) 1px, transparent 1px) 3px 5px / 8px 8px,
+      linear-gradient(rgb(10 10 10 / 0.05) 1px, transparent 1px) 27px 21px / 40px 40px,
+      linear-gradient(90deg, rgb(10 10 10 / 0.05) 1px, transparent 1px) 27px 21px / 40px 40px,
+      linear-gradient(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.62)),
+      url('/assets/paper-fine.jpg') 0 0 / var(--tile-paper) var(--tile-paper) var(--sheet);
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .echt2-wall__heading {
+      font-size: var(--fs-display-l);
+    }
+
+    .echt2-wall__sheet {
+      height: 110px;
+    }
+
+    .echt2-black__heading {
+      font-size: var(--fs-display-xl);
+    }
+
+    .echt2-room {
+      padding: var(--space-xs);
+    }
+  }
+</style>

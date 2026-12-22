@@ -1,0 +1,186 @@
+---
+/**
+ * One before/after pair of the second authenticity round: "heute" (the site
+ * as it is) beside "nachher" (one idea of docs/aesthetik/echtheit-2.md), with
+ * a stable id (F1, F-E4 …) Valentin can name. A pair may hold a second
+ * version of "nachher" (slot `after-b`); the versions are then F2a and F2b.
+ * The caption says what, why and what it refers to; it is a working text and
+ * marked "entwurf".
+ */
+interface Props {
+  /** Stable id, e.g. "F3" or "F-Staub". */
+  id: string;
+  title: string;
+  /** Names from the inspiration list this idea refers to. */
+  reference: string;
+  beforeLabel?: string;
+  /** Label of the first version; with two versions e.g. "sichtbeton". */
+  afterLabel?: string;
+  afterBLabel?: string;
+  /** Sides one below the other on every width (wide content). */
+  stacked?: boolean;
+}
+
+const {
+  id,
+  title,
+  reference,
+  beforeLabel = 'heute',
+  afterLabel,
+  afterBLabel,
+  stacked = false,
+} = Astro.props;
+const hasB = Astro.slots.has('after-b');
+const anchor = id.toLowerCase();
+---
+
+<section
+  class:list={['echt2-pair', stacked && 'echt2-pair--stacked']}
+  id={anchor}
+  data-echt2-pair={id}
+  aria-labelledby={`${anchor}-title`}
+>
+  <header class="echt2-pair__head">
+    <span class="echt2-pair__id">{id}</span>
+    <h3 class="echt2-pair__title" id={`${anchor}-title`}>
+      {title}
+    </h3>
+    <p class="echt2-pair__reference t-mono">bezug: {reference}</p>
+  </header>
+  <div class="echt2-pair__sides">
+    <figure class="echt2-pair__side" data-echt2-side="vorher">
+      <figcaption class="echt2-pair__label">{beforeLabel}</figcaption>
+      <div class="echt2-pair__stage">
+        <slot name="before" />
+      </div>
+    </figure>
+    <figure
+      class="echt2-pair__side"
+      data-echt2-side="nachher"
+      data-echt2-version={hasB ? `${id}a` : id}
+    >
+      <figcaption class="echt2-pair__label echt2-pair__label--after">
+        {hasB ? `${id}a · ` : ''}
+        {afterLabel ?? 'nachher'}
+      </figcaption>
+      <div class="echt2-pair__stage">
+        <slot name="after" />
+      </div>
+    </figure>
+    {hasB && (
+      <figure class="echt2-pair__side" data-echt2-side="nachher" data-echt2-version={`${id}b`}>
+        <figcaption class="echt2-pair__label echt2-pair__label--after">
+          {id}b · {afterBLabel ?? 'nachher'}
+        </figcaption>
+        <div class="echt2-pair__stage">
+          <slot name="after-b" />
+        </div>
+      </figure>
+    )}
+  </div>
+  <p class="echt2-pair__caption">
+    <slot />
+    <span class="draft-tag">entwurf</span>
+  </p>
+</section>
+
+<style>
+  .echt2-pair {
+    padding: var(--space-m) 0 var(--space-l);
+    border-top: var(--rule) solid var(--ink);
+    scroll-margin-top: var(--space-l);
+  }
+
+  .echt2-pair__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-s);
+    row-gap: 4px;
+  }
+
+  .echt2-pair__id {
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: var(--fs-display-l);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .echt2-pair__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-m);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .echt2-pair__reference {
+    margin-left: auto;
+    text-transform: lowercase;
+  }
+
+  .echt2-pair__sides {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-m) var(--space-l);
+    margin-top: var(--space-m);
+  }
+
+  .echt2-pair--stacked .echt2-pair__sides {
+    flex-direction: column;
+  }
+
+  .echt2-pair__side {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .echt2-pair--stacked .echt2-pair__side {
+    width: 100%;
+  }
+
+  .echt2-pair__label {
+    display: inline-block;
+    margin-bottom: var(--space-s);
+    padding: 3px 8px 2px;
+    border: var(--rule-thin) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    line-height: 1.4;
+    text-transform: lowercase;
+  }
+
+  .echt2-pair__label--after {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .echt2-pair__stage {
+    position: relative;
+    max-width: 100%;
+  }
+
+  .echt2-pair__caption {
+    max-width: 68ch;
+    margin-top: var(--space-m);
+    font-size: var(--fs-table);
+    line-height: var(--lh-body);
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .echt2-pair__reference {
+      margin-left: 0;
+      width: 100%;
+    }
+
+    .echt2-pair__sides {
+      flex-direction: column;
+    }
+  }
+</style>

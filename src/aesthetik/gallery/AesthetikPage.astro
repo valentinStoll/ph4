@@ -69,6 +69,21 @@ const slots = (stem: string, label: string) =>
           testseite echtheit: vorher und nachher
         </a>
       </p>
+      {/* Second authenticity round (docs/aesthetik/echtheit-2.md) and the loaf variants (docs/laib-plan.md). */}
+      <p class="aesthetik-gallery__more">
+        <a
+          class="aesthetik-gallery__see"
+          href={withBase('/aesthetik/echtheit-2/')}
+          data-echtheit-2-link
+        >
+          testseite echtheit 2: material, druck, zeichnung, licht
+        </a>
+      </p>
+      <p class="aesthetik-gallery__more">
+        <a class="aesthetik-gallery__see" href={withBase('/aesthetik/laib/')} data-laib-link>
+          testseite laib: varianten von grafik und animation
+        </a>
+      </p>
     </header>
 
     <section class="aesthetik-gallery__section" aria-labelledby="aesthetik-themen">
