@@ -316,3 +316,36 @@ Die Überschrift „Was ich gelernt habe“ auf den Seiten ist kein neuer Text. 
 - Betroffene Bild-Baselines (nicht erneuert) in `tests/regression.spec.ts`: `home-laptop-darwin.png`, `home-mobile-darwin.png`, `starter-laptop-darwin.png`, `starter-mobile-darwin.png`. Die Rezept-Baselines zeigen BR-01, das keine eigenen Fragen hat.
 - Bekannt: Mit Filter steht über der ersten sichtbaren Frage einer Gruppe manchmal eine Linie.
 - „Fragen filtern“ steht noch nicht in `docs/TEXTE.md`. Die Liste hat sich sonst nicht geändert.
+
+## Deine Entscheidung und der Einbau (2026-12-22)
+
+Deine Antworten, wörtlich:
+
+> - Darstellung: Option 3 nehmen.
+> - Filter: passt.
+> - Fragen direkt auf den Seiten: Beim Starter finde ich es okay, bei den Broten nicht. Wenn da nur 1–2 Fragen stehen, sieht das komisch aus. Bei den Broten also bitte nicht.
+> - "faustregel": ja, voll gut.
+> - "Lieblingsbrot" und "Discard": Die habe ich beide selbst formuliert, die sollen drinbleiben.
+> - Fütterung: Wenn man den Starter aus dem Kühlschrank nimmt, füttert man direkt. Wenn man dann am nächsten Tag backt, füttert man morgens ein paar Stunden vorher nochmal. Bitte die FAQ-Antwort daran angleichen, als Entwurf.
+
+Was jetzt gebaut ist:
+
+- **Register (Fassung 3).** Jede Frage hat links ihre laufende Nummer (01 bis 23). Frage und offene Antwort stehen in der Spalte danach. Art und Code stehen rechts als reine Schrift, ohne Rahmen. Nummer, Frage, Art, Code und „+“ stehen auf einer Grundlinie.
+- **„ging schief“ in Blau, lesbar.** Blaue kleine Schrift auf dem Beton hat nur 3,85 zu 1 (AA braucht 4,5). Die Regel der Seite sagt: Auf der Wand ist Blau Linie, nie kleine Schrift. Deshalb steht vor „ging schief“ ein kurzer blauer Strich, das Wort selbst bleibt schwarz. Das liest sich wie eine Änderungsmarke am Rand einer technischen Zeichnung. Die anderen Arten haben denselben Einzug, alle Wörter beginnen auf einer Linie.
+- **Handy.** Nummer, Art und Code stehen in einer Zeile über der Frage. Die Frage behält die volle Breite. Auch die Fragen ohne Art haben die Nummer darüber, so hat jede Zeile denselben Rhythmus.
+- **Legende und Filter** bleiben wie gebaut. Die Legende zeigt die Arten weiter mit Rahmen und gefülltem „ging schief“, sie erklärt die Arten einmal.
+- **Fragen auf den Seiten.** Nur noch auf der Starter-Seite (jetzt 5 Fragen, mit Discard), mit denselben Nummern wie auf der Startseite (06 bis 10). Die Rezepte zeigen wieder nur „Noch Fragen? →“, wie vor FQ2.
+- **Lieblingsbrot und Discard sind zurück**, mit deinem Wortlaut von vorher.
+  - „Was ist dein Lieblingsbrot?“ steht in „Erste Schritte“ an seiner alten Stelle, nach „Wie oft backe ich …“. Ohne Tag, wie alle Fragen dort.
+  - „Was ist Discard, und muss ich den wegwerfen?“ steht in „Starter“ zwischen „Mein Starter ist zu früh fertig.“ und „Welcher Teil des Starters kommt zurück in den Kühlschrank?“. Discard fällt beim Füttern an. Tag: faustregel, Verweis: ST-00. Vor FQ1 hatte die Frage keinen Tag. Jede Starter-Frage braucht jetzt einen. Das ist ein Vorschlag, TODO(valentin).
+  - Zählung jetzt: ging schief 6, abkürzung 6, faustregel 6. 23 Fragen.
+- **Fütterung (Entwurf).** In „Wie oft backe ich, und passt das in den Alltag?“ heißt der Satz jetzt:
+  > Abends den Starter rausstellen und direkt füttern, morgens nochmal füttern und am Nachmittag einmal kurz den Teig machen.
+
+  Vorher: „Abends den Starter rausstellen, morgens füttern und am Nachmittag einmal kurz den Teig machen.“ Neu sind nur „und direkt füttern“ und „nochmal“. Der Absatz trägt die Marke „entwurf“, TODO(valentin).
+
+Stellen, die mit der Fütterungs-Regel nicht ganz zusammenpassen (nicht geändert):
+
+- Starter-Seite, Feld „fütterung“: „am Tag vor dem Backen, sonst alle 5–7 Tage“. Kein Widerspruch, aber das zweite Füttern am Backtag steht dort nicht.
+- Starter-Seite, Merkhilfe: „nächster Morgen · 1:5:5 · 10–16 h“, und die FAQ-Antwort „Mein Starter ist zu früh fertig.“ (1:5:5, 10–16 h). Hier wird am Abend einmal gefüttert und am Morgen direkt gebacken. Das ist ein anderer Weg (ein Füttern statt zwei), kein direkter Widerspruch.
+- Die Rezepte (Über-Nacht-Pläne: „Starter aus dem Kühlschrank nehmen und füttern“, morgens „Starter füttern“) passen schon zur Regel.
