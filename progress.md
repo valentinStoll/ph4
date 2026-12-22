@@ -1703,3 +1703,8 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 ### N3 20 % besser done
 - Commits fb33609, cfb04e8, 058bf24. Page /aesthetik/nacht/zwanzig-prozent/: real pages today vs. with levers, scroll-linked; 8 levers ranked by effect per effort: Z-01 one poster size for section headings (72/44 px), Z-02 more air on phones, Z-03 no orphans (text-wrap pretty/balance), Z-04 ink rules (a; b also square cards on /mehl/, reverses round-7 radii), Z-05 title block footer on every page, Z-06 previous/next sheet, Z-07 blue only measures or selects, Z-08 optical left edge of big headings. Top 3: Z-01, Z-05, Z-02 (+Z-03 without question). Z-01..04+07 ≈ half a day, Z-05/06 a day. 9 questions.
 - Copy n-zwanzig-prozent (+dist-check, zp-tools).
+
+### N7 Handy done
+- Commits 789430f, 3532642. Page /aesthetik/nacht/handy/: diagnosis (8 merely-shrunk spots at 390), then N7-01 bake mode (one step per screen, 24 px, swipe/thumb button, wake lock), N7-02 clock in the step (a times only, b with bar; no alarm), N7-03 bar at the thumb (a menu in bottom bar, b no menu), N7-04 starter clock (localStorage), N7-05 landscape bake mode, N7-06 "wann anfangen?" forward/backward schedule, N7-07 touch targets <44 px table (menu 36 px, 8 home links 20 px, 35 on /mehl/). Top 3: N7-01(+05), N7-06, N7-04. 9 questions.
+- Caveats: wake lock only with a stubbed API; bake mode draft only 1× and first flour variant.
+- Copy n-handy.
