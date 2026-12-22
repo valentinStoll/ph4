@@ -255,7 +255,8 @@ test.describe('76. the flour block on its sheet', () => {
           box('.home-flour-block__sheet').bottom,
       };
     });
-    const expected = isMobile(testInfo.project.name) ? 30 : 120;
+    // Z-02 (Valentin, 2026-12-22: "Übernehmen: … Z-02"): 64px on phones.
+    const expected = isMobile(testInfo.project.name) ? 64 : 120;
     expect(Math.round(gaps.below)).toBe(expected);
   });
 

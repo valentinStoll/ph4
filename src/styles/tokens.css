@@ -54,7 +54,10 @@
   --fs-display-m: 30px; /* buttons, menu links, small sheet headings (Stückliste) */
   --fs-display-phase: 34px; /* work plan phases (SPEC §5), starter stages */
   --fs-display-l: 40px; /* FAQ questions and their "+", "Rezepte" */
-  --fs-display-xl: 56px; /* section headings; FAQ topics (34px on mobile, see below) */
+  /* Z-01 "Plakatgröße" (Valentin, 2026-12-22: "Übernehmen: Z-01"): one poster
+     size for every section heading, 72px on the wide layout, 44px on phones. */
+  /* min(): on tablets (768–846px) "Beispiel-Zeitplan" would be wider than the column. */
+  --fs-display-xl: min(72px, 8.5vw); /* section headings (44px on mobile, see below) */
   --fs-display-2xl: 72px; /* home section headings (desktop) */
   --fs-display-3xl: 96px; /* lesson topics on the home page (2402b, 48px on mobile) */
   /* Text (Schibsted Grotesk): five sizes. */
@@ -131,8 +134,8 @@
   --space-xl: 96px;
   --space-2xl: 120px;
   /* Page rhythm (design round M-06): one gap between sections, one before the footer. */
-  --section-gap: 120px; /* 30px on mobile (see below) */
-  --page-end-gap: 120px; /* 48px on mobile (see below) */
+  --section-gap: 120px; /* 64px on mobile (see below) */
+  --page-end-gap: 120px; /* 80px on mobile (see below) */
 
   /* Fluid page-top sizes (SPEC §4/§5 above-the-fold rule, laptop 1512x860) */
   --hero-title-size: clamp(72px, min(10vw, 14vh), 150px);
@@ -140,7 +143,7 @@
   --hero-pad-bottom: clamp(28px, 4.4vh, 60px);
   --hero-subtitle-gap: clamp(18px, 2.8vh, 30px);
   --hero-meta-gap: 14px;
-  --section-heading-leading: 1;
+  --section-heading-leading: 0.9; /* Z-01: the poster size at 0.9 (was 1) */
 
   /* Texture tile sizes (SPEC §1 surfaces) */
   --tile-concrete: 1024px;
@@ -162,9 +165,9 @@
     --page-margin: 18px;
     --grid-gutter: 16px;
     --hero-title-size: 64px;
-    --fs-display-xl: 34px; /* section headings on mobile */
-    --section-gap: 30px;
-    --page-end-gap: 48px;
-    --section-heading-leading: 0.9;
+    --fs-display-xl: 44px; /* section headings on mobile (Z-01) */
+    /* Z-02 "Luft am Handy" (Valentin, 2026-12-22: "Übernehmen: … Z-02"). */
+    --section-gap: 64px;
+    --page-end-gap: 80px;
   }
 }

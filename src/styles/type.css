@@ -141,3 +141,97 @@ html:root .detail-photo__label {
   align-self: center;
   margin: 6px 0 6px 12px;
 }
+
+/* ---------- Night round (Valentin, 2026-12-22: "Übernehmen: Z-01, Z-02, Z-04b, Z-05, Z-07, Z-08") ---------- */
+/* Design and measurements: docs/aesthetik/nacht/zwanzig-prozent.md. */
+
+/*
+ * Z-01 Plakatgröße: one size for every section heading. The section heading
+ * token is 72px / 44px (tokens.css); the two home headings that had their
+ * own 40px take the same size on the wide layout. The home starter title and
+ * the lesson topics stay larger.
+ */
+@media (min-width: 768px) and (not (pointer: coarse)), (min-width: 768px) and (min-height: 501px) {
+  /* Doubled classes: the home styles set these sizes one scope deeper. */
+  html:root
+    :is(
+      .home-recipes__heading.home-recipes__heading,
+      .home-flour-block__heading.home-flour-block__heading,
+      .tool-wall__heading.tool-wall__heading
+    ) {
+    font-size: var(--fs-display-xl);
+    line-height: 0.9;
+    letter-spacing: var(--track-name);
+  }
+
+  /* Line height 0.9: --section-heading-leading (tokens.css). */
+  html:root .section-heading {
+    letter-spacing: var(--track-name);
+  }
+}
+
+/* Z-02 Luft am Handy: the work step 17px instead of 16px (gaps: tokens.css). */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+  html:root .work-plan__step-text {
+    font-size: 17px;
+  }
+}
+
+/*
+ * Z-03 Umbruch (Valentin: "Z-03: … entscheide du"; taken: no word and no
+ * height changes, 47 → 17 single last words on the laptop): paragraphs do
+ * not end on one word, headings and leads break into even lines. Browsers
+ * without `pretty` keep today's breaks.
+ * The work plan keeps today's breaks: its margin notes are anchored to the
+ * lines as they break now (tests/margin-notes.spec.ts found a note on a
+ * changed line on the phone and one on Focaccia).
+ */
+:is(p, dd, figcaption):not(.work-plan *, .step-carousel *) {
+  text-wrap: pretty;
+}
+
+:is(h2, h3, .page-hero__subtitle, .faq-item__question) {
+  text-wrap: balance;
+}
+
+/*
+ * Z-07 Blau misst oder wählt: names, values and links of the flour page and
+ * "andere menge" are ink; links stay underlined. Blue stays for measures,
+ * levels, switches, the active step and the name under the pointer.
+ */
+html:root
+  :is(
+    .menu-card__title,
+    .menu-card__value,
+    .overview-bread__link,
+    .flour-page a,
+    .parts-list__scale-toggle,
+    .home-sheet__kicker
+  ) {
+  color: var(--ink);
+}
+
+html:root .flour-page a {
+  text-decoration-color: currentColor;
+}
+
+/*
+ * Z-08 Kante: large display type stands with its ink on the page edge. Big
+ * Shoulders 900 carries 0.04em of white before a straight stem, less before
+ * a round or slanted letter; the inline script in BaseLayout.astro sets
+ * --edge-bearing from the first letter (0.04em without script).
+ */
+html:root
+  :is(
+    .page-hero__name,
+    .section-heading,
+    .home-starter__heading,
+    .home-recipes__heading,
+    .home-flour-block__heading,
+    .home-lessons__heading,
+    .home-lessons__topic-heading,
+    .flour-chapter__title,
+    .recipe-row__name
+  ) {
+  margin-left: calc(-1 * var(--edge-bearing, 0.04em));
+}

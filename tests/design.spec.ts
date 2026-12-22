@@ -463,8 +463,9 @@ test.describe('M-06 section rhythm', () => {
   }) => {
     await page.goto(HOME);
     await page.evaluate(() => document.fonts.ready);
-    const sectionGap = isMobile(page) ? 30 : 120;
-    const pageEndGap = isMobile(page) ? 48 : 120;
+    // Z-02 (Valentin, 2026-12-22: "Übernehmen: … Z-02"): more air on phones.
+    const sectionGap = isMobile(page) ? 64 : 120;
+    const pageEndGap = isMobile(page) ? 80 : 120;
     // 2026-12-21: starter, the flour block, the recipes, the FAQ.
     expect(await gapBetween(page, '.home-flour-block .home-sheet', '.home-recipes__heading')).toBe(
       sectionGap,
@@ -499,7 +500,7 @@ test.describe('M-06 section rhythm', () => {
     test(`/${path}: page-end gap before the footer`, async ({ page }) => {
       await page.goto(`${basePath()}${path}`);
       await page.evaluate(() => document.fonts.ready);
-      expect(await gapBetween(page, last, 'footer')).toBe(isMobile(page) ? 48 : 120);
+      expect(await gapBetween(page, last, 'footer')).toBe(isMobile(page) ? 80 : 120); // Z-02
     });
   }
 
@@ -518,7 +519,7 @@ test.describe('M-06 section rhythm', () => {
         ),
       };
     });
-    expect(end).toEqual({ padding: isMobile(page) ? '48px' : '120px', gapToFooter: 0 });
+    expect(end).toEqual({ padding: isMobile(page) ? '80px' : '120px', gapToFooter: 0 }); // Z-02
     if (!isMobile(page)) return;
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const footer = (await page.locator('footer').boundingBox())!;
@@ -812,7 +813,8 @@ test.describe('M-11 sheet heads', () => {
     // rule and the two columns; the flour chapter heads stay as they were.
     if (isMobile) {
       expect(about.size).toBe('64px');
-      expect(flour.size).toBe('34px');
+      // Z-01 (Valentin, 2026-12-22): every section heading is 44px on phones.
+      expect(flour.size).toBe('44px');
       return;
     }
     expect(parseFloat(about.size)).toBeGreaterThanOrEqual(72);

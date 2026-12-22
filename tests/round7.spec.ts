@@ -134,9 +134,11 @@ test.describe('41/44. flour overview as menu cards', () => {
     page,
   }, testInfo) => {
     const overview = await openOverview(page);
-    const accent = 'rgb(21, 45, 176)';
-    await expect(overview.locator('.menu-card__title').first()).toHaveCSS('color', accent);
-    await expect(overview.locator('[data-overview-bread]').first()).toHaveCSS('color', accent);
+    // Z-07 (Valentin, 2026-12-22: "Übernehmen: … Z-07"): blue only measures
+    // or selects; titles and bread names are ink.
+    const ink = 'rgb(10, 10, 10)';
+    await expect(overview.locator('.menu-card__title').first()).toHaveCSS('color', ink);
+    await expect(overview.locator('[data-overview-bread]').first()).toHaveCSS('color', ink);
     // Round 9, block 61: flour names in Mono, descriptions upright in the
     // body font (tests/round9.spec.ts).
     const description = overview.locator('.menu-card__description').first();
@@ -198,7 +200,12 @@ test.describe('41/44. flour overview as menu cards', () => {
     const breadBox = (await row.locator('[data-overview-bread]').boundingBox())!;
     if (testInfo.project.name.startsWith('mobile')) {
       await expect(leader).toBeHidden();
-      expect(breadBox.y).toBeGreaterThanOrEqual(flourBox.y + flourBox.height - 1);
+      // N7-07: on phones the bread link carries an invisible 12px of tap area
+      // above and below its text (src/styles/targets.css).
+      const tapPad = await row
+        .locator('[data-overview-bread]')
+        .evaluate((el) => parseFloat(getComputedStyle(el).paddingTop));
+      expect(breadBox.y + tapPad).toBeGreaterThanOrEqual(flourBox.y + flourBox.height - 1);
     } else {
       await expect(leader).toBeVisible();
       await expect(leader).toHaveCSS('border-bottom-style', 'dotted');

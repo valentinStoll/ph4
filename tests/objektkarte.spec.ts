@@ -978,7 +978,14 @@ test.describe('where the tag hangs, measured on the real pages', () => {
       // The subtitle stands under the title again, left of the tag.
       const subtitle = (await page.locator('.page-hero__subtitle').boundingBox())!;
       expect(subtitle.y, 'starter: subtitle under the title').toBeGreaterThanOrEqual(line.bottom);
-      expect(subtitle.x, 'starter: subtitle under the title').toBeCloseTo(line.left, 0);
+      // Z-08 (Valentin, 2026-12-22: "Übernehmen: … Z-08"): the title box moves
+      // left by the white before its first letter, so its ink, not its box,
+      // stands on the edge of the subtitle.
+      const edge = await page
+        .locator('.page-hero__name')
+        .first()
+        .evaluate((el) => -parseFloat(getComputedStyle(el).marginLeft));
+      expect(subtitle.x, 'starter: subtitle under the title').toBeCloseTo(line.left + edge, 0);
       expect(
         measured.tag[0] - (subtitle.x + subtitle.width),
         'starter: subtitle left of the tag',
