@@ -119,7 +119,7 @@ test.describe('BR-01', () => {
     await expect(page.locator('.page-hero__meta > span:not([hidden])')).toHaveText('ca. 24 h');
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
-      new RegExp(`/og/${BR01}\\.png$`),
+      new RegExp(`/og/${BR01}\\.jpg$`),
     );
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       'content',

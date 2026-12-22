@@ -5,7 +5,7 @@
 
 const BASE = import.meta.env.BASE_URL;
 
-/** True when the last path segment looks like a file (`og/default.png`). */
+/** True when the last path segment looks like a file (`og/default.jpg`). */
 function isFilePath(path: string): boolean {
   const lastSegment = path.split('/').pop() ?? '';
   return lastSegment.includes('.');

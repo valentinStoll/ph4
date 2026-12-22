@@ -1,4 +1,5 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import sharp from 'sharp';
 import { test, expect } from './fixtures';
 import { basePath, fileForPathname } from '../scripts/serve-dist.mjs';
 
@@ -16,10 +17,14 @@ function pngSize(file: string) {
 }
 
 test.describe('generated images', () => {
-  for (const slug of ['default', 'starter', ...recipeSlugs]) {
-    test(`og/${slug}.png is 1200x630`, ({}, testInfo) => {
+  for (const slug of ['default', 'starter', 'mehl', ...recipeSlugs]) {
+    test(`og/${slug}.jpg is a 1200x630 JPEG under 200 KB`, async ({}, testInfo) => {
       test.skip(testInfo.project.name !== 'desktop', 'file-only check, runs once');
-      expect(pngSize(`dist/og/${slug}.png`)).toEqual({ width: 1200, height: 630 });
+      const file = `dist/og/${slug}.jpg`;
+      const { format, width, height } = await sharp(file).metadata();
+      expect({ format, width, height }).toEqual({ format: 'jpeg', width: 1200, height: 630 });
+      // Messengers (WhatsApp and others) drop large previews (docs/technik-check.md S1).
+      expect(statSync(file).size).toBeLessThan(200 * 1024);
     });
   }
 
@@ -88,9 +93,10 @@ test.describe('generated images', () => {
 
 test.describe('head tags resolve', () => {
   const pages = [
-    { route: '', image: 'og/default.png' },
-    { route: 'starter/', image: 'og/starter.png' },
-    ...recipeSlugs.map((slug) => ({ route: `rezepte/${slug}/`, image: `og/${slug}.png` })),
+    { route: '', image: 'og/default.jpg' },
+    { route: 'starter/', image: 'og/starter.jpg' },
+    { route: 'mehl/', image: 'og/mehl.jpg' },
+    ...recipeSlugs.map((slug) => ({ route: `rezepte/${slug}/`, image: `og/${slug}.jpg` })),
   ];
   for (const { route, image } of pages) {
     test(`${route || 'home'}: icons and og:image`, async ({ page }) => {

@@ -1,5 +1,6 @@
 // Runs after `astro build`: renders the pages under dist/og/ and writes
-//   dist/og/<slug>.png       link previews, 1200 x 630 (SPEC §10)
+//   dist/og/<slug>.jpg       link previews, 1200 x 630 (SPEC §10), JPEG about 110 KB
+//                            (PNG was about 760 KB, too big for some messengers)
 //   dist/favicon.ico         16/32/48 (PNG-compressed entries)
 //   dist/favicon.svg         stencil mark with the font embedded
 //   dist/apple-touch-icon.png (180) and dist/icon-512.png
@@ -16,6 +17,8 @@ const { default: sharp } = await import('sharp');
 
 const OG_DIR = join(DIST, 'og');
 const OG_SIZE = { width: 1200, height: 630 };
+/** Link preview encoding: 4:4:4 keeps the red accent edges of the text crisp. */
+const OG_JPEG = { quality: 85, mozjpeg: true, chromaSubsampling: '4:4:4' };
 const ICON_SIZE = { width: 512, height: 512 };
 const ICO_SIZES = [16, 32, 48];
 const SPRITE_FILE = join(PROJECT_ROOT, 'public/assets/stipple-sprite.png');
@@ -118,9 +121,10 @@ for (const slug of slugs.filter((name) => name !== 'icon')) {
         return '';
       });
       if (overflow) throw new Error(overflow);
-      writeFileSync(join(OG_DIR, `${slug}.png`), await page.screenshot({ type: 'png' }));
+      const screenshot = await page.screenshot({ type: 'png' });
+      writeFileSync(join(OG_DIR, `${slug}.jpg`), await sharp(screenshot).jpeg(OG_JPEG).toBuffer());
     });
-    console.log(`build-icons: og/${slug}.png`);
+    console.log(`build-icons: og/${slug}.jpg`);
   } catch (error) {
     failures.push(`${slug}: ${error instanceof Error ? error.message : error}`);
   }
