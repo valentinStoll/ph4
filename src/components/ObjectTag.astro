@@ -23,7 +23,12 @@
  * - the string has a thickness (src/lib/tagString.ts): a loop round the
  *   nail, two twisted strands, a knot with two ends, one strand into the hole;
  * - a small hard shadow on the wall (2px right, 3px down, no blur), the one
- *   shadow besides the logo's emboss.
+ *   shadow besides the logo's emboss. The hole is punched through the paper
+ *   only, so the shadow shows through it (Valentin, 2026-12-22: "Etikett,
+ *   Schatten durch das Loch: ja."), as at the authenticity test page, B1b.
+ *   The light that passes the hole falls on the wall with the shadow's
+ *   offset: the shadow has the same hole, moved with it, so the hole shows
+ *   a crescent of shadow at its upper left and the wall at its lower right.
  *
  * Smaller card: the cells of the TitleBlock keep their grid, with the small
  * steps of the type scale (label 9px, value 11px, object name 20px) and a
@@ -154,19 +159,20 @@ const strings = [
     position: relative;
     rotate: var(--tag-rest);
     transform-origin: var(--tag-hole-x) var(--tag-hole-y);
-    /* The punched hole: a hard-edged cut-out, not a colour gradient. It goes
-     * through the paper and its shadow; nothing rings it (Valentin,
-     * 2026-12-22: "Geht das auch ohne?"). */
-    -webkit-mask: radial-gradient(
+    /* The punched hole: a hard-edged cut-out, not a colour gradient; nothing
+     * rings it (Valentin, 2026-12-22: "Geht das auch ohne?"). Paper and
+     * shadow each take it in their own box (see the header). */
+    --tag-hole-mask: radial-gradient(
       circle var(--tag-hole-r) at var(--tag-hole-x) var(--tag-hole-y),
       transparent 96%,
       #000 100%
     );
-    mask: radial-gradient(
-      circle var(--tag-hole-r) at var(--tag-hole-x) var(--tag-hole-y),
-      transparent 96%,
-      #000 100%
-    );
+  }
+
+  .object-tag__shadow,
+  .object-tag__cut {
+    -webkit-mask: var(--tag-hole-mask);
+    mask: var(--tag-hole-mask);
   }
 
   /* The cut: two bevels that are not twins, edges that are not ruled, and the

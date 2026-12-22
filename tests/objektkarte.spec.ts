@@ -547,9 +547,16 @@ test.describe('/test/objektkarte/: the card as a hang tag', () => {
       card.style.rotate = '';
       return {
         rotate,
-        mask:
-          getComputedStyle(card).getPropertyValue('mask-image') ||
-          getComputedStyle(card).getPropertyValue('-webkit-mask-image'),
+        // The hole is punched through the paper (the cut), not the card, so the
+        // shadow shows through it (Valentin, 2026-12-22: "Etikett, Schatten durch
+        // das Loch: ja.").
+        mask: (() => {
+          const paper = card.querySelector<HTMLElement>('.object-tag__cut')!;
+          return (
+            getComputedStyle(paper).getPropertyValue('mask-image') ||
+            getComputedStyle(paper).getPropertyValue('-webkit-mask-image')
+          );
+        })(),
         fromLeft: eyelet.x - flat.left,
         fromTop: eyelet.y - flat.top,
         cardWidth: cardBox.width,

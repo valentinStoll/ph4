@@ -74,6 +74,12 @@ test('E3b: the tag is printed paper with a small hard shadow and no ring round t
       shadowImage: shadow.backgroundImage,
       shadowFilter: shadow.filter,
       shadowTranslate: shadow.translate,
+      shadowMask: shadow.maskImage || shadow.getPropertyValue('-webkit-mask-image'),
+      cardMask:
+        getComputedStyle(element.querySelector('.object-tag__card')!).maskImage ||
+        getComputedStyle(element.querySelector('.object-tag__card')!).getPropertyValue(
+          '-webkit-mask-image',
+        ),
       printTurn: getComputedStyle(element.querySelector('.object-tag__outline')!).rotate,
       ring: element.querySelectorAll('.object-tag__eyelet, [class*="__ring"]').length,
       strands: element.querySelectorAll('.object-tag__string path').length,
@@ -84,6 +90,11 @@ test('E3b: the tag is printed paper with a small hard shadow and no ring round t
   expect(look.shadowFilter).toBe('none');
   // Half as far on the small tag of the phone head.
   expect(['2px 3px', '1px 2px']).toContain(look.shadowTranslate);
+  // Valentin, 2026-12-22: "Etikett, Schatten durch das Loch: ja." The hole goes
+  // through the paper only; the shadow carries its own hole, moved with it,
+  // where the light through the hole falls on the wall.
+  expect(look.cardMask).toBe('none');
+  expect(look.shadowMask).toContain('radial-gradient');
   expect(look.printTurn).toBe('0.35deg');
   expect(look.ring).toBe(0);
   expect(look.strands).toBeGreaterThan(4);
