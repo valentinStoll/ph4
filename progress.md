@@ -2212,3 +2212,13 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - 863f3e5 head: plate back at the right end (right edge on the end of the rhythm rows, top on the tag card top); tag 24 px after the heading, at least 424 px from the left (59 px at 1512×860, 84 px at 1280×800); subtitle 4 lines again; A3's 28 px jar lift removed. 1024–1259: plate right, no tag (as before A3); tablet/phone layout unchanged.
 - Tests: anpassung-b1.spec.ts new, starter-schild, anpassung-a3 adapted. For integration: regression starter laptop, manifest (photo widths, CSS, og/starter.jpg), export-texts FEEDING patch $scratchpad/b1-export-texts.patch, STARTER_TAG_SPOT comment ("24 px and more"). Open for Valentin: tighter crop with the rim cut ok?; "1:1:1 | 5–7 TAGE" in one field ok?; tag gap up to 84 px on smaller windows ok? Copies b1, b1x, b1-*.log.
 - Orchestrator: "Zimmertemperatur" → "Raumtemperatur" in st-00-starter.md (T2's pending word).
+
+## Tool wall texts (Valentin, 2026-12-23, ~00:00, verbatim)
+
+> Texte für die Werkzeugwand, bitte einbauen:
+> - Klinge: "Das ist ein klassisches Bäckermesser, eine Rasierklinge an einem Stab. Damit schneide ich den Teig kurz vor dem Backen ein, damit das Brot im Ofen genau an dieser Stelle aufreißt."
+> - Die "Brotbackform" ist eher meine Toastform, ich verwende sie nur dafür. Bitte so nennen. Text: "Das ist meine Toastform. Der Deckel hält den Teig beim Backen in Form, deshalb wird der Toast auf allen Seiten gerade und schön eckig."
+> - Gärkorb oval: "Den ovalen Gärkorb nehme ich vor allem für den länglichen Bräter, weil er dem Laib gleich die passende Form gibt. Er ist etwas kleiner als der runde und passt deshalb gut zur 0,75-fachen Menge."
+> - Ich habe mir noch einen größeren ovalen Gärkorb gekauft. Die Maße reiche ich nach.
+
+- Built by the orchestrator: TOOL_WORDS (his own words, no draft mark) in src/content/tools.ts, shown after the FAQ words and before the draft notes; the tin is "Städter Toastform mit Deckel" (FAQ equipment list); tests tool-wall (+ words test), nacht-equipment. Gates in copy "wall": build clean, check 0/0/0, tool-wall 19/19. The larger oval banneton: not added until the measures come (needs a drawing at scale). "gebraucht in" of the oval basket stays as computed (no recipe names it in a step).
