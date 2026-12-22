@@ -2265,3 +2265,13 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Orchestrator: dust still (`--flour-drift: paused`), SPEC + test.
 - T4 (Opus): baker changes (2× and 1.5× bake hints, focaccia doneness cue, ciabatta 6 h, starter "2–4 h", toast overnight plan: dough in the evening, fridge closer to 8–12 h), draft marks off for all texts from his document, microscope caption, oval basket listed like the round one on the tool wall.
 - EI (Fable): cast iron G-1–G-6 (dust stays on the iron) + type plate fifth row ("fütterung: 1:1:1", "rhythmus: alle 5–7 tage").
+
+## Answers (Valentin, 2026-12-23, ~00:45, verbatim)
+
+> Antworten:
+> - Handnotiz "mit dinkelvollkorn sind es eher 2,5–3,5 h.": passt.
+> - "Dunkle Krume und ein kräftiger, voller Geschmack." als Ersatz für "weizig": passt.
+> - Die Uhrzeiten im Beispiel-Zeitplan schaue ich mir an, wenn alles fertig ist.
+> - Titel am Desktop: Der Umbruch "HALBVOLL-/KORNBROT" liest sich unglücklich. Wenn getrennt werden muss, dann "HALB-/VOLLKORNBROT".
+
+- Sent to U (title break HALB-/VOLLKORNBROT) and T4 (both drafts confirmed: marks off; clock times untouched except the toast restructure).
