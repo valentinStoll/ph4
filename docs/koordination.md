@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| W1 Laib V-B (Opus) | V-B replaces the real loaf | OvenSpringLoaf + helpers/assets, loaf scripts, public/assets/loaf-*, src/aesthetik/laib/, loaf tests, docs/laib-plan.md |
 | W2 FAQ (Opus) | Fassung 3 register, no questions on recipe pages, Lieblingsbrot + Discard back, feeding answer draft | FAQ data/components, page questions on recipe pages, home FAQ, FAQ tests, docs/faq-ueberarbeitung.md |
 | W3 Kleinkram (Opus) | flour note centring, tag shadow, starter lagerung + caption, sieve mark, PDF 24 0, autolyse note BR-05/06 | ObjectTag, flour note, TypePlate, culture field, SieveDiagram, src/pages/pdf/[sheet].astro, br-05/br-06 .md, their tests |
 
@@ -33,6 +32,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| W1 Laib V-B (Opus) | V-B replaces the real loaf | 9d28216 |
 | TF2 Technik-Fixes 2 (Opus) | base-path warnings, CLS, starter table headers | 73c9734, 9736d5d, 0961527, fb1cb2e |
 | V Prüfung Nachtseiten (Opus) | read-only verification of all night pages | (report only) |
 | G Livegang-Generalprobe (Opus) | workflow build, Pages checks, Lighthouse, runbook | 5ca9ffc |

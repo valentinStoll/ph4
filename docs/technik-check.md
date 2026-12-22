@@ -55,7 +55,7 @@ Zählung: Blockierend 1 (Prüflücke), Sollte 3, Schön 10. Ladezeit 3 Befunde, 
 | 404 | 390 KB | 390 KB | 390 KB | 16 KB | 6 KB | 61 KB | 6/6 |
 
 - Auf jeder Seite kommen die zwei Beton-Texturen dazu (AVIF, 90 + 87 KB). Sie sind der größte feste Posten.
-- Startseite: 291 KB davon sind die Punktdaten des Laibs (`loaf-oven-spring.bin`). Das ist gewollt.
+- Startseite: 400 KB (V-B since 2026-12-22) davon sind die Punktdaten des Laibs (`loaf-oven-spring.bin`). Das ist gewollt.
 - LCP-Element: auf den meisten Seiten die große Überschrift (`span.reveal__sharp`), auf BR-03 und BR-05 das Kopffoto, auf dem Handy oft der erste Absatz. Das Kopffoto lädt mit `fetchpriority="high"`. Gut so.
 
 ### Bilder

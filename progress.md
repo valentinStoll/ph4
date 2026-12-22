@@ -1805,3 +1805,8 @@ SONSTIGES
   - W1 Laib: V-B from /aesthetik/laib/ replaces OvenSpringLoaf on the real site (incl. still image and OG preview source loaf-baked.webp).
   - W2 FAQ: Fassung 3 register; questions on recipe pages removed (starter keeps them); Lieblingsbrot and Discard back with Valentin's own wording; feeding answer aligned as draft.
   - W3 Kleinkram: mehl note centring (try, decide), tag shadow through the hole, starter "lagerung" + drop draft marks there + microscope caption (draft), sieve "entwurf" mark off, "24 0 °C" in PDFs, autolyse note out of BR-05 and BR-06.
+
+### W1 Laib V-B done
+- Commit 9d28216: V-B is the home loaf (same drawing/animation/tap/reduced still as the test page; public/assets/loaf-oven-spring.bin 400 kB and loaf-baked.webp byte-equal to loaf-b.*; generator now scripts/loaf-oven-spring.mjs; ovenSpringLoaf.ts reads file version 3); note arrow on the top of the ear (desktop 72 %/16 %); OG previews show V-B; /aesthetik/laib/ shows "heute · v-b" + V-A. Docs: laib-plan "Entscheidung", SPEC line.
+- For I3: home first-screen baselines (laptop, mobile, ~7 % pixels) and the manifest (loaf script, index css, HTML) change. Orchestrator updated the dot-data size in docs/technik-check.md.
+- Copy w1.
