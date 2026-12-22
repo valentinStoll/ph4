@@ -26,8 +26,11 @@ const { title, id } = Astro.props;
     font-family: var(--font-display);
     font-weight: 900;
     font-size: var(--fs-display-m);
-    line-height: 0.95;
+    /* 1.05: a heading that breaks ("Cookies, Tracking und Schriften" on
+     * phones) keeps its comma off the line below (full review). */
+    line-height: 1.05;
     text-transform: uppercase;
+    text-wrap: balance;
   }
 
   .legal-section__body {

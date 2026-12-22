@@ -28,6 +28,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The names in the parts list are running text: with tabular figures the
+ * grotesque also sets comma and full stop a figure wide ("T55 , mind . 12 %";
+ * full review). */
+.parts-list__name {
+  font-variant-numeric: normal;
+}
+
 /* ---------- Tracking (2405a) ---------- */
 /*
  * Large type a little tighter, small type a little wider. Names and headings

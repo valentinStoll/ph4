@@ -403,8 +403,10 @@ export function sieveDiagram(layout: SieveLayout): SieveDiagram {
   const side = beside ? 'left' : 'right';
   const kernelLeft = kernelX - 4;
   const kernelRight = kernelX + kernelWidth;
-  const wordsAt = beside ? kernelLeft - 12 : kernelRight + 24;
-  const leaderEnd = beside ? kernelLeft - 8 : kernelRight + 20;
+  // Beside the kernel the words stand 7px off it, so the longest one
+  // ("mehlkörper", 70px) stays inside the drawing (full review).
+  const wordsAt = beside ? kernelLeft - 7 : kernelRight + 24;
+  const leaderEnd = beside ? kernelLeft - 3 : kernelRight + 20;
   const lineY = (share: number) => Math.round(kernelY + kernelHeight * share) + 0.5;
   let leaders = '';
   const parts: SieveDiagram['parts'] = [];
