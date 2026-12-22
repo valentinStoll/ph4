@@ -8,7 +8,8 @@
 // `astro dev` and the aesthetics build (`npm run build:aesthetik`,
 // PH4_AESTHETIK=1, output dist-aesthetik/): the gallery /aesthetik/, the
 // authenticity test pages /aesthetik/echtheit/ and /aesthetik/echtheit-2/ and
-// the loaf variants /aesthetik/laib/ are injected and the check videos from .shots/aesthetik/28-check/videos/ are
+// the loaf variants /aesthetik/laib/ and the night round /aesthetik/nacht/
+// (index plus one route per folder src/aesthetik/nacht/<slug>/Page.astro) are injected and the check videos from .shots/aesthetik/28-check/videos/ are
 // served under /aesthetik-videos/ (dev: a middleware; aesthetics build:
 // copied into dist-aesthetik/). The aesthetics build renders no PDFs,
 // previews or icons of its own; it takes them from dist/.
@@ -30,6 +31,18 @@ export const VIDEO_DIR = join('.shots', 'aesthetik', '28-check', 'videos');
 /** URL folder of the videos in dev and in the aesthetics build. */
 export const VIDEO_ROUTE = 'aesthetik-videos';
 const VIDEO_NAME = /^[a-z0-9-]+\.webm$/i;
+
+/** Night round (progress.md, "Zusatzauftrag für die Nacht"): one folder per test page. */
+const NIGHT_DIR = join(ROOT, 'src', 'aesthetik', 'nacht');
+const NIGHT_SLUG = /^[a-z0-9-]+$/;
+
+/** Slugs of the night-round folders that have a Page.astro. */
+export function listNightPages() {
+  if (!existsSync(NIGHT_DIR)) return [];
+  return readdirSync(NIGHT_DIR)
+    .filter((name) => NIGHT_SLUG.test(name) && existsSync(join(NIGHT_DIR, name, 'Page.astro')))
+    .sort();
+}
 
 /** True for the aesthetics build; `astro dev` always has the variants. */
 export const aesthetikBuild = () => process.env.PH4_AESTHETIK === '1';
@@ -105,7 +118,7 @@ function copyGeneratedAssets(outDir, logger) {
     }
   };
   copyMatching('pdf', /\.(pdf|webp)$/);
-  copyMatching('og', /\.png$/);
+  copyMatching('og', /\.(png|jpg)$/);
   copyMatching('', /^(favicon\.ico|favicon\.svg|apple-touch-icon\.png|icon-512\.png)$/);
   return copied;
 }
@@ -137,6 +150,17 @@ export default function aesthetik() {
             pattern: '/aesthetik/laib',
             entrypoint: './src/aesthetik/laib/LaibPage.astro',
           });
+          // Night round: index page and every folder src/aesthetik/nacht/<slug>/Page.astro.
+          injectRoute({
+            pattern: '/aesthetik/nacht',
+            entrypoint: './src/aesthetik/nacht/NachtIndex.astro',
+          });
+          for (const slug of listNightPages()) {
+            injectRoute({
+              pattern: `/aesthetik/nacht/${slug}`,
+              entrypoint: `./src/aesthetik/nacht/${slug}/Page.astro`,
+            });
+          }
         } else {
           updateConfig({ vite: { plugins: [aesthetikOffPlugin()] } });
         }

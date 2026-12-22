@@ -1,0 +1,108 @@
+---
+/**
+ * Index /aesthetik/nacht/ of the night round (progress.md, "Zusatzauftrag für
+ * die Nacht", 2026-12-22). Every folder src/aesthetik/nacht/<slug>/ with a
+ * Page.astro and a meta.ts is listed here; scripts/aesthetik-integration.mjs
+ * injects its route. Exists only in `astro dev` and the aesthetics build.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
+import type { NightPageMeta } from './types';
+
+const metaModules = import.meta.glob<{ default: NightPageMeta }>('./*/meta.ts', { eager: true });
+const pages = Object.entries(metaModules)
+  .map(([path, module]) => ({ slug: path.split('/')[1], ...module.default }))
+  .sort((a, b) => a.order - b.order);
+---
+
+<BaseLayout
+  title="Nachtrunde"
+  description="Testseiten der Nachtrunde: Entwürfe, nichts davon ist auf der Seite."
+  noindex
+>
+  <div class="page nacht" data-nacht-index>
+    <header>
+      <p class="t-mono nacht__kicker">
+        <a href={withBase('/aesthetik/')}>ästhetik-runde</a>, testseiten, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="nacht__title">Nachtrunde</h1>
+      <p class="nacht__lead">
+        Entwürfe aus der Nacht zum 22.12. Jede Seite zeigt Vorher und Nachher oder Varianten zum
+        Vergleichen. <span class="draft-tag">entwurf</span>
+      </p>
+    </header>
+    <ol class="nacht__list">
+      {pages.map((entry) => (
+        <li class="nacht__entry">
+          <a class="nacht__link" href={withBase(`/aesthetik/nacht/${entry.slug}/`)}>
+            <span class="t-mono nacht__slug">{entry.slug}</span>
+            <span class="nacht__name">{entry.title}</span>
+          </a>
+          <p class="nacht__summary">{entry.summary}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</BaseLayout>
+
+<style>
+  .nacht {
+    padding-block: var(--space-m) var(--page-end-gap);
+  }
+
+  .nacht__kicker a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .nacht__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--hero-title-size);
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .nacht__lead {
+    max-width: 62ch;
+    margin-top: var(--space-s);
+  }
+
+  .nacht__list {
+    margin-top: var(--space-l);
+    list-style: none;
+    padding: 0;
+  }
+
+  .nacht__entry {
+    padding-block: var(--space-s);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .nacht__link {
+    display: flex;
+    gap: var(--space-s);
+    align-items: baseline;
+    min-height: 44px;
+  }
+
+  .nacht__name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 24px;
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .nacht__link:hover .nacht__name {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .nacht__summary {
+    max-width: 62ch;
+    margin-top: var(--space-2xs);
+  }
+</style>
