@@ -1,0 +1,387 @@
+---
+/**
+ * Variant B, "Küchenblatt" (night round, PDF variants): the sheet for the
+ * fridge door. Read from a step away, with dough on the hands: large type,
+ * a box to tick at every part and every step, the oven temperatures as the
+ * loudest words of the work plan, and beside the example clock times a blank
+ * for the baker's own. No drawing but the schedule; no hand but the ring and
+ * the closing line.
+ *
+ * White paper, ink only where it says something: it prints at home in black
+ * and white.
+ */
+import SheetSchedule from './SheetSchedule.astro';
+import { ringedParts } from './ringed';
+import type { SheetModel } from './sheetModel';
+
+interface Props {
+  model: SheetModel;
+  /** Unique on the page. */
+  uid: string;
+}
+
+const { model, uid } = Astro.props;
+const segments = ringedParts(model.steps);
+const titleSize = Math.min(104, Math.floor(700 / (model.title.length * 0.47)));
+/** Oven temperatures stand out: "250 °C" (the unit glued with a no-break space). */
+const TEMPERATURE = /(\d{2,3}\s?°C)/;
+const withTemperatures = (text: string) =>
+  text.split(TEMPERATURE).map((piece) => ({ text: piece, hot: TEMPERATURE.test(piece) }));
+/**
+ * A long plan is set a step smaller, so every sheet keeps one page: the
+ * number of text lines the plan takes at the full size decides.
+ */
+const planLines = model.steps.reduce(
+  (sum, step) => sum + step.parts.reduce((lines, part) => lines + Math.ceil(part.length / 44), 0),
+  0,
+);
+const density = planLines > 19 ? 'tight' : planLines > 15 ? 'close' : 'open';
+const facts = [
+  ...(model.variant ? [model.variant.toLowerCase()] : []),
+  `${model.yieldLabel}, ${model.basket}`,
+  `${model.plan}, ${model.duration}`,
+];
+---
+
+<div class:list={['kb', `kb--${density}`]} data-sheet={uid}>
+  <div class="kb__head">
+    <div>
+      <div class="kb__code">{model.code}</div>
+      <div class="kb__title" style={`font-size: ${titleSize}px`}>
+        {model.title}
+      </div>
+    </div>
+    <div class="kb__facts">
+      {facts.map((fact) => (
+        <div>{fact}</div>
+      ))}
+    </div>
+  </div>
+
+  <div class="kb__body" data-fit-zone="küchenblatt">
+    <div class="kb__side">
+      <div class="kb__heading">Stückliste</div>
+      {model.parts.map((part) => (
+        <div class="kb__part">
+          <span class="kb__box"></span>
+          <span class="kb__amount">{part.amount}</span>
+          <span class="kb__name">{part.name}</span>
+        </div>
+      ))}
+
+      <div class="kb__heading kb__heading--times">
+        <span>Zeiten</span>
+        <span class="kb__own-label">bei mir</span>
+      </div>
+      {[...model.times, model.doneAt].map((time) => (
+        <div class="kb__time">
+          <span class="kb__clock">{time.clock}</span>
+          <span class="kb__time-text">{time.text}</span>
+          <span class="kb__blank"></span>
+        </div>
+      ))}
+    </div>
+
+    <div class="kb__plan">
+      <div class="kb__heading">Arbeitsplan</div>
+      {model.steps.map((step, index) => (
+        <>
+          {step.opensPhase && <div class="kb__phase">{step.phase}</div>}
+          <div class:list={['kb__step', { 'kb__step--first': step.opensPhase }]}>
+            <span class="kb__box kb__box--step"></span>
+            <span class="kb__text">
+              {segments[index].map((part, partIndex) => (
+                <>
+                  {partIndex > 0 && <br />}
+                  {part.map((segment) =>
+                    segment.ringed ? (
+                      <span class="kb__ring">{segment.text}</span>
+                    ) : (
+                      withTemperatures(segment.text).map((piece) =>
+                        piece.hot ? <span class="kb__hot">{piece.text}</span> : piece.text,
+                      )
+                    ),
+                  )}
+                </>
+              ))}
+            </span>
+            <span class="kb__duration">{step.duration}</span>
+          </div>
+        </>
+      ))}
+    </div>
+  </div>
+
+  <div class="kb__schedule">
+    <SheetSchedule
+      schedule={model.schedule}
+      uid={`${uid}-plan`}
+      width={718}
+      barHeight={34}
+      labelSize={9.5}
+    />
+  </div>
+
+  <div class="kb__foot">
+    <span class="kb__mark">pH4</span>
+    <span class="kb__closing">{model.closing}</span>
+    <span class="kb__stand">
+      {model.code}, stand {model.stand}
+    </span>
+  </div>
+</div>
+
+<style>
+  /* 794 × 1123 px = A4 at 96 dpi, 10 mm margin all round. */
+  .kb {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    box-sizing: border-box;
+    width: 794px;
+    height: 1123px;
+    padding: 38px;
+    overflow: hidden;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16.5px;
+    line-height: 1.28;
+    text-align: left;
+  }
+
+  .kb--close {
+    --kb-gap: 4px;
+    font-size: 15.5px;
+  }
+
+  .kb--tight {
+    --kb-gap: 3.5px;
+    font-size: 14.4px;
+    line-height: 1.24;
+  }
+
+  .kb--tight .kb__heading {
+    font-size: 26px;
+  }
+
+  .kb--tight .kb__body {
+    padding-top: 12px;
+  }
+
+  .kb :global(*) {
+    box-sizing: border-box;
+  }
+
+  .kb__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: end;
+    padding-bottom: 12px;
+    border-bottom: 5px solid var(--ink);
+  }
+
+  .kb__code,
+  .kb__facts,
+  .kb__amount,
+  .kb__clock,
+  .kb__duration,
+  .kb__own-label,
+  .kb__stand {
+    font-family: var(--font-mono);
+    letter-spacing: var(--track-mono);
+  }
+
+  .kb__code {
+    font-size: 13px;
+  }
+
+  .kb__title,
+  .kb__heading,
+  .kb__phase,
+  .kb__hot {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .kb__title {
+    margin-top: 4px;
+    line-height: 0.84;
+    letter-spacing: var(--track-name);
+    white-space: nowrap;
+  }
+
+  .kb__facts {
+    flex: none;
+    max-width: 230px;
+    padding-bottom: 2px;
+    font-size: 10px;
+    line-height: 1.55;
+    text-align: right;
+  }
+
+  .kb__body {
+    display: grid;
+    grid-template-columns: 252px minmax(0, 1fr);
+    gap: 30px;
+    padding-top: 16px;
+    overflow: hidden;
+  }
+
+  .kb__heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--ink);
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .kb__heading--times {
+    margin-top: calc(var(--kb-gap, 6px) * 4);
+  }
+
+  .kb__own-label {
+    font-weight: 400;
+    font-size: 9px;
+    text-transform: lowercase;
+  }
+
+  /* A box to tick with a pencil. */
+  .kb__box {
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid var(--ink);
+  }
+
+  .kb__part {
+    display: grid;
+    grid-template-columns: 15px max-content minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: center;
+    padding: calc(var(--kb-gap, 6px) + 1px) 0;
+    border-bottom: 1px solid var(--rule-soft-sheet);
+  }
+
+  .kb__amount {
+    min-width: 62px;
+    font-size: 0.92em;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .kb__name {
+    font-size: 0.92em;
+    line-height: 1.2;
+  }
+
+  .kb__time {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) 54px;
+    column-gap: 10px;
+    align-items: end;
+    padding: var(--kb-gap, 6px) 0 calc(var(--kb-gap, 6px) - 1px);
+    border-bottom: 1px solid var(--rule-soft-sheet);
+    font-size: 0.8em;
+    line-height: 1.2;
+  }
+
+  .kb__clock {
+    font-size: 0.95em;
+  }
+
+  /* The baker's own time: a line to write on. */
+  .kb__blank {
+    height: 14px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .kb__phase {
+    margin-top: calc(var(--kb-gap, 6px) * 1.6);
+    padding-top: 5px;
+    border-top: 2px solid var(--ink);
+    font-size: 1.27em;
+    line-height: 1;
+  }
+
+  .kb__heading + .kb__phase {
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  .kb__step {
+    display: grid;
+    grid-template-columns: 17px minmax(0, 1fr) max-content;
+    column-gap: 12px;
+    align-items: start;
+    padding: var(--kb-gap, 6px) 0;
+    border-top: 1px solid var(--rule-soft-sheet);
+  }
+
+  .kb__step--first {
+    border-top: 0;
+  }
+
+  .kb__box--step {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+  }
+
+  .kb__duration {
+    padding-top: 4px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  .kb__hot {
+    font-size: 1.5em;
+    line-height: 0.8;
+    white-space: nowrap;
+  }
+
+  .kb__ring {
+    display: inline-block;
+    margin: -3px 0;
+    padding: 1px 7px 2px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    rotate: -2deg;
+  }
+
+  .kb__schedule {
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+  }
+
+  .kb__foot {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: end;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 5px solid var(--ink);
+  }
+
+  .kb__mark {
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: 30px;
+    line-height: 0.8;
+    text-transform: uppercase;
+  }
+
+  .kb__closing {
+    font-family: var(--font-hand);
+    font-size: 22px;
+    line-height: 0.9;
+    color: var(--pencil);
+  }
+
+  .kb__stand {
+    font-size: 9px;
+  }
+</style>

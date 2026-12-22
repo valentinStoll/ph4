@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getVisibleRecipes } from '../../../lib/recipes';
+import SheetFrame from './SheetFrame.astro';
+import SheetDrawing from './sheets/SheetDrawing.astro';
+import SheetKitchen from './sheets/SheetKitchen.astro';
+import SheetPocket from './sheets/SheetPocket.astro';
+import { buildSheetModel } from './sheets/sheetModel';
+
+const recipes = await getVisibleRecipes();
+const entryOf = (slug: string) => recipes.find((entry) => entry.id === slug)!;
+const SAMPLES = [
+  { key: 'br-01', notes: 99, model: buildSheetModel({ entry: entryOf('br-01-weizenbrot') }) },
+  {
+    key: 'br-04-nacht-2x',
+    notes: 1,
+    model: buildSheetModel({ entry: entryOf('br-04-saatenbrot'), planId: 'nacht', factor: 2 }),
+  },
+  { key: 'br-07', notes: 99, model: buildSheetModel({ entry: entryOf('br-07-ciabatta') }) },
+];
+---
+
+<BaseLayout title="PDF-Rezepte" description="Testseite" noindex>
+  <div class="page">
+    {SAMPLES.map(({ key, model, notes }) => (
+      <SheetFrame sample={`zeichnungsblatt-${key}`} label="x">
+        <SheetDrawing model={model} uid={`a-${key}`} maxNotes={notes} />
+      </SheetFrame>
+    ))}
+    {SAMPLES.map(({ key, model }) => (
+      <SheetFrame sample={`kuechenblatt-${key}`} label="x">
+        <SheetKitchen model={model} uid={`b-${key}`} />
+      </SheetFrame>
+    ))}
+    {SAMPLES.map(({ key, model }) => (
+      <SheetFrame sample={`taschenfalz-${key}`} label="x">
+        <SheetPocket model={model} uid={`c-${key}`} />
+      </SheetFrame>
+    ))}
+  </div>
+</BaseLayout>
+
+<script>
+  import { startSheets } from './fitSheets';
+  document.addEventListener('astro:page-load', startSheets);
+</script>

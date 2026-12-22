@@ -1,0 +1,44 @@
+---
+/**
+ * One A4 sheet of the test page in a frame, scaled to the frame's width
+ * (fitSheets.ts; without script it stands at a fixed small scale). The slot is
+ * the sheet at print size; `data-sample` names the PDF that make-samples.mjs
+ * prints from it.
+ */
+interface Props {
+  /** File name of the sample PDF, without ".pdf". */
+  sample: string;
+  /** What the frame shows, for screen readers. */
+  label: string;
+  class?: string;
+}
+
+const { sample, label, class: extraClass } = Astro.props;
+---
+
+<div class:list={['sheet-frame', extraClass]} data-sheet-frame role="img" aria-label={label}>
+  <div class="sheet-frame__sheet" data-sample={sample}>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .sheet-frame {
+    --fit: 0.42;
+    position: relative;
+    aspect-ratio: 794 / 1123;
+    overflow: hidden;
+    border: var(--rule-thin) solid var(--ink);
+    background: #fff;
+  }
+
+  .sheet-frame__sheet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 794px;
+    height: 1123px;
+    transform: scale(var(--fit));
+    transform-origin: 0 0;
+  }
+</style>
