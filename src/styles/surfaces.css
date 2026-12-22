@@ -131,3 +131,57 @@ html:root .tool-wall__plate {
   background-image: var(--texture-ink-iron);
   background-size: 1280px 1280px;
 }
+
+/* ---------- F5a: blind emboss (Valentin: "F5a übernehmen") ---------- */
+/*
+ * The mark pressed into the parts list of a recipe, bottom right of its last
+ * row (the foot below holds "andere menge"), without ink: its face has the
+ * tone of the paper, only the lit and the shaded edge show, no blur. The
+ * second emboss on the site besides the logo (CLAUDE.md). Decoration: the
+ * empty alternative text keeps it out of the accessibility tree. It lies in
+ * the paper, under the print, and the name beside it breaks before it.
+ */
+html:root .parts-list:not(.parts-list--feed) {
+  isolation: isolate;
+}
+
+html:root
+  .parts-list:not(.parts-list--feed)
+  .parts-list__table
+  tbody
+  tr:last-child
+  .parts-list__name {
+  position: relative;
+  /* A long name breaks before the emboss. */
+  padding-right: 76px;
+}
+
+html:root
+  .parts-list:not(.parts-list--feed)
+  .parts-list__table
+  tbody
+  tr:last-child
+  .parts-list__name::after {
+  content: 'PH4';
+  content: 'PH4' / '';
+  position: absolute;
+  right: 12px;
+  bottom: 6px;
+  z-index: -1;
+  color: #f6f5f2;
+  font-family: var(--font-stencil);
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1;
+  text-shadow:
+    -1px -1px 0 rgb(10 10 10 / 0.26),
+    1px 1px 0 #fff;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (forced-colors: active), print {
+  html:root .parts-list .parts-list__name::after {
+    content: none;
+  }
+}

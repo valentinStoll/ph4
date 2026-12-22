@@ -68,7 +68,22 @@ test.describe('built CSS stays flat', () => {
     const css = cssFiles('dist')
       .map((file) => readFileSync(file, 'utf8'))
       .join('\n');
-    expect(css).not.toMatch(/(box|text)-shadow\s*:\s*(?!none)/);
+    expect(css).not.toMatch(/box-shadow\s*:\s*(?!none)/);
+    // Second authenticity round (Valentin, 2026-12-22: "F5a übernehmen"): the
+    // only text-shadow is the blind emboss of the mark in the parts list, two
+    // hard edges without blur (surfaces.css).
+    const embossed = [...css.matchAll(/([^{}]+)\{[^{}]*text-shadow\s*:\s*(?!none)([^;}]+)/g)];
+    for (const [, selector, shadow] of embossed) {
+      expect(selector).toMatch(/parts-list__name:{1,2}after$/);
+      // Each edge is "x y colour" or "x y 0 colour": no blur radius.
+      for (const edge of shadow.split(/,(?![^(]*\))/)) {
+        const lengths = edge
+          .replace(/#[0-9a-f]+|rgba?\([^)]*\)/gi, '')
+          .trim()
+          .split(/\s+/);
+        expect(lengths.length === 2 || (lengths.length === 3 && lengths[2] === '0')).toBe(true);
+      }
+    }
     // Round 7: the only drop-shadow is the logo emboss (Valentin's variant C)
     // on the home wordmark (the /test/logo/ variants are gone, Valentin 2026-12-22).
     const shadowSelectors = [...css.matchAll(/([^{}]+)\{[^{}]*drop-shadow\(/g)].map((m) => m[1]);
