@@ -61,6 +61,31 @@ import { META_DESCRIPTIONS } from '../content/site';
 const starter = (await getStarter()).data;
 
 const recipesHref = withBase('/#rezepte');
+/**
+ * The photo of the jar is shown in a square cut of the delivered file
+ * (Valentin, 2026-12-22: "Starter-Bild zentrieren: Ich meine das Foto. Du
+ * darfst es dafür auch zuschneiden."). This is the one exception to "photos
+ * whole, never cropped" (round 10), for this photo only; the file itself is
+ * untouched, the frame only shows this part of it.
+ *
+ * Measured on the file (1400 × 1400px): the rim of the glass is a circle
+ * around (700, 699), already in the middle. The starter in it, seen a little
+ * from the side, lies around (676, 714), so it looked pushed to the left. The
+ * cut is the square of 1200px around the starter's centre: the starter
+ * stands in the middle of the frame, the rim runs out of it on all four
+ * sides, so no uneven strip of steel is left beside the glass.
+ */
+const PHOTO_SOURCE_SIZE = 1400;
+const PHOTO_CUT = { left: 76, top: 114, size: 1200 };
+const photoZoom = PHOTO_SOURCE_SIZE / PHOTO_CUT.size;
+/** Set on the aside, read by the styles of the photo below. */
+const photoCutStyle = [
+  `--photo-zoom: ${photoZoom.toFixed(5)}`,
+  `--photo-cut-left: ${(PHOTO_CUT.left / PHOTO_CUT.size).toFixed(5)}`,
+  `--photo-cut-top: ${(PHOTO_CUT.top / PHOTO_CUT.size).toFixed(5)}`,
+].join('; ');
+/** The photo is drawn larger than its frame by the zoom of the cut. */
+const PHOTO_SIZES = `(max-width: 767px) calc((100vw - 36px) * ${photoZoom.toFixed(2)}), (pointer: coarse) and (max-height: 500px) calc((100vw - 36px) * ${photoZoom.toFixed(2)}), ${Math.round(380 * photoZoom)}px`;
 /** The Schriftfeld of the starter: objekt and blatt, the jar top right. */
 const cardFields = [
   { label: 'objekt', value: starter.title, object: true, hideOnMobile: true },
@@ -100,7 +125,11 @@ const cardFields = [
     <StarterJar stages={starter.jarStages} stageNotes class="starter-page__jar" />
 
     <div class="starter-body">
-      <aside class="starter-aside" aria-label="Fütterung, Foto, Schriftfeld und Kultur">
+      <aside
+        class="starter-aside"
+        aria-label="Fütterung, Foto, Schriftfeld und Kultur"
+        style={photoCutStyle}
+      >
         <PartsList
           feed={{
             title: 'Fütterung',
@@ -115,12 +144,15 @@ const cardFields = [
           }}
           idPrefix="feeding"
         />
+        {/* Shown in a square cut that centres the starter (PHOTO_CUT). */}
         {starter.photo && (
           <DetailPhoto
             src={resolvePhoto(starter.photo.src)}
             alt={starter.photo.alt}
             caption={starter.photo.caption}
             ratio="1 / 1"
+            widths={[480, 960, 1400]}
+            sizes={PHOTO_SIZES}
             class="starter-aside__photo"
           />
         )}
@@ -322,6 +354,22 @@ const cardFields = [
     z-index: 1;
     display: flex;
     padding-left: 12px;
+  }
+
+  /* The photo of the jar in its cut (PHOTO_CUT above): the picture is the
+   * square window, the photo behind it is larger by the zoom of the cut and
+   * moved up and left by the cut's corner (percentages of the window's
+   * width). */
+  .starter-aside :global(.starter-aside__photo picture) {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+
+  .starter-aside :global(.starter-aside__photo .detail-photo__img) {
+    width: calc(100% * var(--photo-zoom));
+    max-width: none;
+    margin: calc(-100% * var(--photo-cut-top)) 0 0 calc(-100% * var(--photo-cut-left));
   }
 
   /* The culture under the photo: a little apart, it is a drawing of its own,

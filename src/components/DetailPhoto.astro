@@ -44,6 +44,8 @@ interface Props extends Omit<HTMLAttributes<'figure'>, 'class'> {
    */
   ratio?: string;
   sizes?: string;
+  /** Widths of the files the browser picks from (default 400 and 800). */
+  widths?: number[];
   /** Round 7, block 47: the photo will be replaced; shows a small "foto folgt" tag. */
   pending?: boolean;
   /** N2-02: shown instead of the placeholder when there is no photo. */
@@ -60,6 +62,7 @@ const {
   pending = false,
   film,
   sizes = '(max-width: 767px) calc(100vw - 36px), (pointer: coarse) and (max-height: 500px) calc(100vw - 36px), 380px',
+  widths = [400, 800],
   class: extraClass,
   ...figureAttributes
 } = Astro.props;
@@ -78,7 +81,7 @@ const height = Math.round((width * ratioHeight) / ratioWidth);
     <Picture
       src={src}
       formats={['avif', 'webp']}
-      widths={[400, 800]}
+      widths={widths}
       sizes={sizes}
       width={width}
       height={height}
