@@ -14,6 +14,12 @@ import { STEP_CAROUSEL_INTERVAL_MS, STEP_CAROUSEL_RESUME_MS } from '../src/lib/s
 // tests/step-graphics.spec.ts and tests/step-drawings.spec.ts.
 const recipeUrl = (slug: string, query = '') => `${basePath()}rezepte/${slug}/${query}`;
 const BR01 = recipeUrl('br-01-weizenbrot');
+/**
+ * K-4 (Valentin, 2026-12-22: "Zeichenfelder als Lichtpause, nur das Papier der
+ * Arbeitsschritte ändert sich"): the square's ground is the sheet tone with 9 %
+ * of the accent (src/components/step-graphics/step-frame.css), under the fibre.
+ */
+const STEP_PAPER = 'color(srgb 0.849608 0.850941 0.875765)';
 const isMobile = (projectName: string) => projectName.startsWith('mobile');
 const isReduced = (projectName: string) => projectName.endsWith('-reduced');
 
@@ -157,7 +163,7 @@ test('one frame at a time in a box: a light square, a dark strip with the move a
       radius: '0px',
       width: 196,
       square: [192, 192],
-      squareGround: 'rgb(236, 234, 228)',
+      squareGround: STEP_PAPER,
       stripGround: 'rgb(10, 10, 10)',
       underlay: ['rgb(10, 10, 10)', true],
       stripTop: 194,
@@ -922,7 +928,7 @@ test.describe('without the script', () => {
     page,
   }) => {
     await page.goto(BR01);
-    const layout = await page.evaluate(() => {
+    const layout = await page.evaluate((paper) => {
       const root = document.querySelector<HTMLElement>(
         '.work-plan__table:not([hidden]) [data-step-carousel][data-step="060"]',
       )!;
@@ -949,7 +955,7 @@ test.describe('without the script', () => {
           const strip = frame.querySelector<HTMLElement>('.step-graphic__caption');
           return (
             style.borderTopWidth === '2px' &&
-            style.backgroundColor === 'rgb(236, 234, 228)' &&
+            style.backgroundColor === paper &&
             frame.getBoundingClientRect().width === 196 &&
             !!strip &&
             getComputedStyle(strip).backgroundColor === 'rgb(10, 10, 10)' &&
@@ -968,7 +974,7 @@ test.describe('without the script', () => {
         ),
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       };
-    });
+    }, STEP_PAPER);
     expect(layout.frames).toBe(8);
     expect(layout.allShown).toBe(true);
     expect(layout.apart).toBe(true);

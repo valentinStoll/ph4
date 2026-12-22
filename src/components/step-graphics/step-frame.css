@@ -43,9 +43,39 @@
   grid-template-columns: var(--step-square);
   grid-template-rows: var(--step-square) auto;
   border: var(--rule) solid var(--ink);
-  background: var(--sheet);
   /* Paper-filled parts of a drawing take the tone of the square. */
-  --drawing-paper: var(--sheet);
+  --drawing-paper: var(--step-paper);
+}
+
+/*
+ * K-4, the paper of the work steps as a blueprint (Valentin, 2026-12-22:
+ * "Zeichenfelder als Lichtpause, nur das Papier der Arbeitsschritte ändert
+ * sich"): paper fibre (ambientCG Paper006, CC0; tile sheet-kraft from the
+ * night texture round) multiplied on the sheet tone with a breath of the
+ * page's blue. The lines stay ink. Only the squares of the work-step
+ * drawings and the box of the step carousel (StepCarousel.astro) take it;
+ * inside the carousel the frames stay clear and the box carries the paper.
+ */
+.step-graphic__frame,
+.step-carousel__box {
+  --step-paper: color-mix(in srgb, var(--accent) 9%, var(--sheet));
+  --step-paper-fibre: image-set(
+    url('/assets/textures/sheet-kraft.avif') type('image/avif'),
+    url('/assets/textures/sheet-kraft.webp') type('image/webp')
+  );
+}
+
+.step-graphic__frame {
+  background: var(--step-paper-fibre) 0 0 / 512px 512px var(--step-paper);
+  background-blend-mode: multiply;
+}
+
+/* The one box of the step carousel (only with the script, on screen). */
+@media screen and (scripting: enabled) {
+  .step-carousel__box {
+    background: var(--step-paper-fibre) 0 0 / 512px 512px var(--step-paper);
+    background-blend-mode: multiply;
+  }
 }
 
 /* The picture: centred in the square. */
