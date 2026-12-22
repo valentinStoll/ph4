@@ -23,7 +23,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 |---|---|---|
 | G Grafiken (Fable) | step drawings seed crust (BR-04) and finger test, research first | src/components/step-graphics/10-*, 11-*, src/lib/stepDrawings.ts (mapping) |
 | T2 Seiten (Opus) | text pass part 5: home incl. FAQ + equipment question, mehl, 404, privacy, aria; starter texts only after B1 | index.astro + home components, content FAQ, mehl.astro + flour content, 404, datenschutz, impressum |
-| K Bäcker (Fable) | baker review of part 3 + toast overnight + ciabatta | docs/baecker-pruefung-2.md |
 | T1 Rezepte (Opus) | text pass part 4, renames BR-02/BR-03 incl. slugs, recipe-page globals | src/content/recipes/*, recipe libs, links to the renamed slugs |
 | B1 (Fable) | starter photo centred (crop allowed), plate 1:1:1 back, "5–7 tage", plate position, air at top | starter.astro, starter/*, TypePlate callers, starter-schild/anpassung-a3/b1 specs |
 | B2 (Fable) | cast-iron plan, test page /aesthetik/nacht/gusseisen/ | src/aesthetik/nacht/gusseisen/*, docs/aesthetik/nacht/gusseisen.md |
@@ -36,6 +35,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| K Bäcker (Fable) | baker review 2 (part 3, toast overnight, ciabatta) | 7080d3c |
 | B3 (Fable) | flour dust attached to the wall, drift kept | 5d37bb6 |
 | I5 Integration (Opus) | open ends of round Anpassungen, SPEC, baselines, manifest, gates | 0386f50 … 2045663 (7) |
 | EC (Fable) | F-E4b grid, F4a cast-iron plate, F5a blind emboss, F-Staub b drifting dust | 02819d3, 528412b, 78c03ae, b963d3f, 33a5a76 |
