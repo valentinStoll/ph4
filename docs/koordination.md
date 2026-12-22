@@ -23,7 +23,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 |---|---|---|
 | EC (Fable) | F4a cast iron, F5a blind emboss, F-E4b faint grid, F-Staub b drifting dust | global styles, BaseLayout, new components, public/assets/textures, CONTENT-LICENSE |
 | A1 (Fable) | home loaf bigger, heading smaller; scoring film a/b/c | index.astro hero, OvenSpringLoaf, loaf/wordmark styles, scoring film, WorkPlan (film only) |
-| A2 (Fable) | sieve film on /mehl/ | mehl.astro, flour-page/*, FlourTable |
 | A3 (Fable) | starter detail shot centred, tag/plate composition, plate field "fütterung" | starter.astro, starter/*, StarterJar, DetailPhoto |
 
 ## Anfragen
@@ -34,6 +33,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| A2 (Fable) | sieve film moved to the head of /mehl/ | ad22791 |
 | A5 (Opus) | /test/ pages and ?transition switch removed | 08d4a6b |
 | A4 (Opus) | hydration line out, "Meine Empfehlung" bolder, Focaccia options, Toast PDF title | 19ce974, 3776e79, 9fd08e1, 629d692 |
 | A6 (Opus) | history findings neutralised in HEAD docs; rewrite runbook (not run) | 3aa97c9, ac1b751, fc0a1e3, a42fae0 |
