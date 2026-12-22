@@ -268,6 +268,21 @@ const markStyle = `--jar-wall: ${marks.wall}%; --jar-start: ${marks.start}%; --j
       gap: var(--space-m);
     }
 
+    /* Phone pass (2026-12-22): jar and scale words are one group; on a
+     * wide phone layout the group stands in the middle (`safe`: on a narrow
+     * phone it starts at the left edge as before). The right margin is the
+     * room of the words "start" and "×2" beside the glass. */
+    .starter-jar__figure {
+      display: flex;
+      justify-content: safe center;
+    }
+
+    .starter-jar__film-wrap {
+      flex: none;
+      /* The film's frame is empty above the lid: the jar moves up to its text. */
+      margin: -28px 62px 0 0;
+    }
+
     .starter-jar__stage {
       gap: var(--space-xs);
     }
@@ -276,8 +291,10 @@ const markStyle = `--jar-wall: ${marks.wall}%; --jar-start: ${marks.start}%; --j
       flex-basis: 56px;
     }
 
+    /* Phone pass (2026-12-22): 28px, a little smaller under 400px, so
+     * "Verdoppelt, jetzt backen" stays on the line of its time at 360px. */
     .starter-jar__label {
-      font-size: 28px;
+      font-size: min(28px, 7vw);
     }
 
     /* Under the label: as wide as the label column, tip under its middle. */
@@ -302,6 +319,11 @@ const markStyle = `--jar-wall: ${marks.wall}%; --jar-start: ${marks.start}%; --j
 
     .starter-jar__film-wrap {
       width: min(100%, 330px, calc(58vh * 400 / 540));
+      margin: 0;
+    }
+
+    .starter-jar__figure {
+      display: block;
     }
   }
 </style>

@@ -589,11 +589,13 @@ const widths = amountWidths(variants);
       font-size: var(--fs-display-sub);
     }
 
-    /* Three-column feed tables (Merkhilfe) fit 390px: tighter cells. */
+    /* Three-column feed tables (Merkhilfe) fit 390px: tighter cells. Phone
+     * pass (2026-12-22): 6px instead of 8px, at 360px the table was 8px
+     * wider than its sheet and cut "3–6 h" at the frame. */
     .parts-list--feed .parts-list__columns th,
     .parts-list--feed .parts-list__table td,
     .parts-list--feed .parts-list__table tbody th {
-      padding-inline: 8px;
+      padding-inline: 6px;
     }
 
     .parts-list__yield,
