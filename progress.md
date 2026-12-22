@@ -1754,3 +1754,4 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 - Orchestrator fixed (commit after this entry's start): equipment "heute" link previews loaded /og/*.jpg that dev does not have → now assets of its folder; gesamtbild lead said 85 questions, sheet has 87.
 - Small, left as notes: pdf page "10." hangs left of the measure; handy N7-01 at 390 "AB JETZT" touches the WEITER bar; erster-eindruck N4-04 phone circle cut on the right (intended?); copied answer lines carry question id and proposal id; the fixed "ästhetik" panel button covers the left text edge while scrolling (old gallery button); in dev the real pages in frames lack PDF previews and favicons (build-only files).
 - Copies v-nacht, v-nacht2, v2shots, vcrop.
+- Follow-ups after V: eb03a31 (pdf: "10." inside the measure), 9a1a706 (handy N7-01: step clock as a strip on the button bar, fast "weiter" no longer falls back a step).
