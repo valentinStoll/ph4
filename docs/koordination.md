@@ -22,7 +22,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | Agent | Task | Files |
 |---|---|---|
 | GD Durchsicht (Fable) | review all pages, fix directly | whole real site except TF's spots until TF commits and src/aesthetik/; docs/durchsicht.md |
-| N1 Texturen (Fable) | night round: web textures on the real pages | src/aesthetik/nacht/texturen/, tests/nacht-texturen.spec.ts, docs/aesthetik/nacht/texturen.md |
+| N4 Erster Eindruck (Fable) | night round: wow drafts for the first view of every page | src/aesthetik/nacht/erster-eindruck/, tests/nacht-erster-eindruck.spec.ts, docs/aesthetik/nacht/erster-eindruck.md |
 | N2 Grafiken (Fable) | night round: 3–4 animated stipple drawings | src/aesthetik/nacht/grafiken/, tests/nacht-grafiken.spec.ts, docs/aesthetik/nacht/grafiken.md |
 | N5 Bewegung (Fable) | night round: few good movements, variants | src/aesthetik/nacht/bewegung/, tests/nacht-bewegung.spec.ts, docs/aesthetik/nacht/bewegung.md |
 
@@ -34,6 +34,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| N1 Texturen (Fable) | night round: 10 CC0 textures on the real pages, 4 combinations | 98de12e, 14a3cc3, 6a8652c |
 | TF Technik-Fixes (Opus) | OG jpeg, .npmrc, visible TODO, concrete fallback (+ orchestrator night infra e36b1bc) | 41af362, bd4475c, 2f884c8, 10d4a97 |
 | MS Mehl-Seite | flour page /mehl/, home block, nav | 8027ed7, a5e4c68, 52198e9, c024d44 |
 | HS Handschrift | own hand font replaces Rock Salt and Caveat | 6015722, f0eb7b7 |

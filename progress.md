@@ -1670,3 +1670,9 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 - Cap: up to 4 agents until 04:00 (GD counts), then 2–3.
 - Wave 1 (Fable): N1 texturen, N2 grafiken (3–4 animated drawings), N5 bewegung.
 - Queue: I2 integration (Opus, after GD), N4 erster-eindruck (Fable), N3 zwanzig-prozent (Fable), N7 handy (Fable), N8 equipment + neglected areas (Fable), N6 pdf (check Opus-level, variants Fable; one Fable agent), N9 details (Fable), N10 own tasks (candidates: 404 and empty states, print styles of the recipe page, recipe index page, footer/colophon, OG previews as designed objects).
+
+### N1 Texturen done (02:40)
+- Commits 98de12e, 14a3cc3, 6a8652c. Page /aesthetik/nacht/texturen/: real pages in frames, texture injected; 10 tiles (all CC0, ambientCG + Poly Haven, licence pages checked 2026-12-22; QUELLEN.md), 4 combinations K-1..K-4. Top 3: T-01 concrete with grain (wall), T-09 brushed steel (type plate), T-02 exposed concrete with joints on the page grid. 8 questions on the page.
+- Note: src/aesthetik/echtheit-2/make-textures.mjs measures on the colour original, not the grey tile (target values slightly off; untouched).
+- Copies: n-texturen, n-texturen-dl (~150 MB).
+- Started N4 erster-eindruck (Fable).
