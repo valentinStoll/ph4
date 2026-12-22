@@ -29,6 +29,13 @@ import {
 import { noteShowsAt } from './stepVersions';
 import { glueHyphens, glueUnits } from './typography';
 
+/**
+ * Named variants whose label alone is no bread name get the recipe's word
+ * after it on the sheet (Valentin, 2026-12-22: "Toast: »Dinkelvollkorn
+ * Toast« oder so, also mit dem Wort Toast"). "Buttertoast" keeps its name.
+ */
+const SHEET_TITLE_WORDS: Partial<Record<string, string>> = { 'BR-05': 'Toast' };
+
 export interface SheetPart {
   /** "01", "02", as in the parts list of the recipe page. */
   position: string;
@@ -56,7 +63,8 @@ export interface SheetModel {
   /**
    * The bread's name (Valentin, 2026-12-22: "Auf dem Blatt steht der Name des
    * Brotes, nicht der Überbegriff Weizenbrot"): the variant's name where the
-   * recipe has several named variants ("Pain de Campagne"), else the title.
+   * recipe has several named variants ("Pain de Campagne"; at BR-05 with the
+   * word "Toast", SHEET_TITLE_WORDS), else the title.
    */
   title: string;
   subtitle: string;
@@ -132,10 +140,15 @@ export function buildSheetModel({ entry, variantId, planId, factor = 1 }: SheetC
   const revision = recipeRevisionDate(entry);
   const severalVariants = recipe.variants.length > 1;
   const namedVariants = severalVariants && !recipe.variantAxes;
+  const titleWord = SHEET_TITLE_WORDS[recipe.code];
+  const variantTitle =
+    titleWord && !variant.label.toLowerCase().includes(titleWord.toLowerCase())
+      ? `${variant.label} ${titleWord}`
+      : variant.label;
 
   return {
     code: recipe.code,
-    title: namedVariants ? variant.label : recipe.title,
+    title: namedVariants ? variantTitle : recipe.title,
     subtitle: recipe.subtitle,
     variant: severalVariants && !namedVariants ? variant.label : undefined,
     breadKind: BREAD_KINDS[recipe.code],
