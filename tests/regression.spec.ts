@@ -188,9 +188,12 @@ test.describe('recipe /rezepte/br-01-weizenbrot/', () => {
       { name: 'subtitle', selector: '.page-hero__subtitle' },
       { name: 'hero meta', selector: '.page-hero__meta' },
       { name: 'hero photo', selector: '.recipe-hero__img', text: false },
+      // N4-02 (Valentin, 2026-12-22): Pain de Campagne has no photo yet; its
+      // dimension sheet carries the measures and the line under it hides.
       {
-        name: 'hero dimension line',
-        selector: '.recipe-hero__photo + .dimension-line, .dimension-line',
+        name: 'hero dimension line or sheet',
+        selector: '.recipe-hero__photo + .dimension-line, .dimension-line, .loaf-sheet',
+        text: false,
       },
       { name: 'toggles', selector: '.recipe-toggles__button', min: 2 },
       // Mobile moves the parts list into a sheet behind the bottom bar and

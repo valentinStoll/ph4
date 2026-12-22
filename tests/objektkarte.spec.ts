@@ -708,8 +708,17 @@ const measureTag = (page: Page, loafBoxOfPhoto: string | null) =>
     const media = [...document.querySelectorAll('.recipe-hero__photo .recipe-hero__img')].filter(
       shown,
     );
+    // N4-02 (Valentin, 2026-12-22): the dimension sheet in the photo's place;
+    // its bread is the three drawn views of the loaf.
+    if (media[0]?.matches('.loaf-sheet')) {
+      const views = [...media[0].querySelectorAll('.drawing__dots')].filter(shown).map(boxOf);
+      for (const view of views) {
+        const over = overlap(tagBox, view);
+        if (over) loaf.push(`laib ${Math.round(over.width)}×${Math.round(over.height)}`);
+      }
+    }
     // A pending photo ("foto folgt" frame) has no bread to cover.
-    if (loafBoxText !== null && !media[0].matches('.photo-placeholder')) {
+    else if (loafBoxText !== null && !media[0].matches('.photo-placeholder')) {
       const photo = boxOf(media[0]);
       const [left, top, right, bottom] = loafBoxText.split(' ').map(Number);
       const width = photo.right - photo.left;

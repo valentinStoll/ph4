@@ -1,0 +1,273 @@
+---
+/**
+ * Dimension sheet ("Maßblatt", night round N4-02; Valentin 2026-12-22:
+ * "bei Rezept ohne Foto (BR-02) übernehmen. Das Maßblatt steht da, wo der
+ * Laib normalerweise steht."). A recipe head without a loaf photo shows the
+ * loaf as a measured drawing in three views, built from the recipe's sizes:
+ * front view, plan with the cut, side view. It stands in the 4:3 box of the
+ * photo, so a variant switch to a photo moves nothing.
+ *
+ * Two layouts of the same drawing: the wide one with the side view and the
+ * sheet's text, and in a narrow sheet (a container query: phones and the
+ * tablet head) one without the side view; the width is measured at the plan
+ * there. Lines of the family
+ * "Zeichnung" (src/styles/drawing.css): dough 1px with the raster "Teig",
+ * dash-dot centre lines, the length the one blue measure. The rasters need
+ * <DrawingPatterns /> on the page (the recipe page has it).
+ *
+ * The words "von vorn, von oben, von der seite" are a draft (inside a
+ * drawing, no visible mark). TODO(valentin): check the three words.
+ */
+import '../styles/drawing.css';
+import { formatNumber } from '../lib/scaling';
+
+interface Props {
+  code: string;
+  title: string;
+  lengthCm: number;
+  widthCm: number;
+  heightCm: number;
+  /** "ca." before every measure. */
+  approx: boolean;
+  class?: string;
+}
+
+const { code, title, lengthCm, widthCm, heightCm, approx, class: extraClass } = Astro.props;
+const prefix = approx ? 'ca. ' : '';
+const measure = (cm: number) => `${prefix}${formatNumber(cm)} cm`;
+const spoken = approx ? 'etwa ' : '';
+const label = `Maßblatt: ${title} von vorn, von oben und von der Seite gezeichnet, ${spoken}${formatNumber(lengthCm)} cm lang, ${formatNumber(widthCm)} cm breit und ${formatNumber(heightCm)} cm hoch`;
+const TICK = 5;
+
+/** A loaf seen from the side: flat on the base, rounded shoulders. */
+function dome(x: number, y: number, w: number, h: number): string {
+  const foot = h * 0.16;
+  return [
+    `M${x + foot} ${y + h}`,
+    `L${x + w - foot} ${y + h}`,
+    `Q${x + w} ${y + h} ${x + w} ${y + h - foot}`,
+    `C${x + w} ${y + h * 0.3} ${x + w * 0.78} ${y} ${x + w / 2} ${y}`,
+    `C${x + w * 0.22} ${y} ${x} ${y + h * 0.3} ${x} ${y + h - foot}`,
+    `Q${x} ${y + h} ${x + foot} ${y + h}Z`,
+  ].join('');
+}
+
+interface Layout {
+  /** The viewBox, 4:3 like the photo box. */
+  boxWidth: number;
+  boxHeight: number;
+  /** Px per cm. */
+  scale: number;
+  front: { x: number; y: number };
+  /** Gap between front view and plan. */
+  gap: number;
+  withSide: boolean;
+}
+
+/**
+ * Geometry of one layout. The board of the night round (N4-02) drew the wide
+ * sheet at 555 × 416 with 9 px per cm; the narrow one uses the work scale
+ * of the drawings, 6 px per cm, to fit the 4:3 box of a phone.
+ */
+function drawing(layout: Layout) {
+  const length = lengthCm * layout.scale;
+  const width = widthCm * layout.scale;
+  const height = heightCm * layout.scale;
+  const { front } = layout;
+  const plan = { x: front.x, y: front.y + height + layout.gap };
+  const side = { x: front.x + length + 64, y: front.y };
+  const centre = { x: plan.x + length / 2, y: plan.y + width / 2 };
+  return { ...layout, length, width, height, plan, side, centre };
+}
+
+const wide = drawing({
+  boxWidth: 555,
+  boxHeight: 416,
+  scale: 9,
+  front: { x: 62, y: 44 },
+  gap: 34,
+  withSide: true,
+});
+const narrow = drawing({
+  boxWidth: 354,
+  boxHeight: 266,
+  scale: 6,
+  // Left in the sheet: on a phone the hang tag reaches into its top right.
+  front: { x: 62, y: 20 },
+  gap: 22,
+  withSide: false,
+});
+const layouts = [
+  { name: 'wide', geometry: wide },
+  { name: 'narrow', geometry: narrow },
+];
+---
+
+<div class:list={['loaf-sheet mm-paper', extraClass]} role="img" aria-label={label}>
+  {layouts.map(({ name, geometry: g }) => {
+    // The cut: one long, slightly curved stroke, off the middle.
+    const cut = `M${g.plan.x + g.length * 0.14} ${g.centre.y + g.width * 0.1}Q${g.centre.x} ${g.centre.y - g.width * 0.34} ${g.plan.x + g.length * 0.88} ${g.centre.y - g.width * 0.02}`;
+    // From the front the cut shows as the ear: a short lip off the top.
+    const ear = `M${g.front.x + g.length * 0.34} ${g.front.y + g.height * 0.05}l${g.length * 0.2} ${-g.height * 0.1}l${g.length * 0.14} ${g.height * 0.09}`;
+    const widthMeasureX = g.plan.x + g.length + 24;
+    return (
+      <svg
+        class={`drawing loaf-sheet__drawing loaf-sheet__drawing--${name}`}
+        viewBox={`0 0 ${g.boxWidth} ${g.boxHeight}`}
+        aria-hidden="true"
+        focusable="false"
+      >
+        {/* centre lines */}
+        <path
+          class="drawing__axis"
+          d={`M${g.centre.x} ${g.front.y - 12}V${g.plan.y + g.width + 12}M${g.plan.x - 12} ${g.centre.y}H${g.plan.x + g.length + 12}`}
+        />
+        {/* front view */}
+        <path
+          class="drawing__thin drawing__dots"
+          d={dome(g.front.x, g.front.y, g.length, g.height)}
+        />
+        <path class="drawing__thin" d={ear} />
+        <path
+          class="drawing__edge"
+          d={`M${g.front.x - 14} ${g.front.y + g.height}H${g.front.x + g.length + 14}`}
+        />
+        {g.withSide ? (
+          <>
+            {/* side view with the width */}
+            <path
+              class="drawing__axis"
+              d={`M${g.side.x + g.width / 2} ${g.side.y - 12}V${g.side.y + g.height + 12}`}
+            />
+            <path
+              class="drawing__thin drawing__dots"
+              d={dome(g.side.x, g.side.y, g.width, g.height)}
+            />
+            <path
+              class="drawing__edge"
+              d={`M${g.side.x - 14} ${g.side.y + g.height}H${g.side.x + g.width + 14}`}
+            />
+            <path
+              class="drawing__thin"
+              d={`M${g.side.x} ${g.side.y + g.height + 22}H${g.side.x + g.width}M${g.side.x} ${g.side.y + g.height + 22 - TICK}v${2 * TICK}M${g.side.x + g.width} ${g.side.y + g.height + 22 - TICK}v${2 * TICK}`}
+            />
+            <text
+              class="drawing__label"
+              x={g.side.x + g.width / 2}
+              y={g.side.y + g.height + 40}
+              text-anchor="middle"
+            >
+              {measure(widthCm)}
+            </text>
+            <text class="drawing__label loaf-sheet__code" x={g.side.x} y={g.plan.y + 46}>
+              {code}
+            </text>
+            <text class="drawing__label" x={g.side.x} y={g.plan.y + 62}>
+              {title}
+            </text>
+            <text class="drawing__label" x={g.side.x} y={g.plan.y + 78}>
+              von vorn, von oben,
+            </text>
+            <text class="drawing__label" x={g.side.x} y={g.plan.y + 94}>
+              von der seite
+            </text>
+          </>
+        ) : (
+          <>
+            {/* the width, measured at the plan */}
+            <path
+              class="drawing__thin"
+              d={`M${widthMeasureX} ${g.plan.y}V${g.plan.y + g.width}M${widthMeasureX - TICK} ${g.plan.y}h${2 * TICK}M${widthMeasureX - TICK} ${g.plan.y + g.width}h${2 * TICK}`}
+            />
+            <text
+              class="drawing__label"
+              transform={`translate(${widthMeasureX + 16} ${g.centre.y}) rotate(-90)`}
+              text-anchor="middle"
+            >
+              {measure(widthCm)}
+            </text>
+          </>
+        )}
+        {/* plan with the cut */}
+        <ellipse
+          class="drawing__thin drawing__dots"
+          cx={g.centre.x}
+          cy={g.centre.y}
+          rx={g.length / 2}
+          ry={g.width / 2}
+        />
+        <path class="drawing__edge" d={cut} />
+        {/* the length is the one blue measure */}
+        <path
+          class="drawing__measure"
+          d={`M${g.plan.x} ${g.plan.y + g.width + 22}H${g.plan.x + g.length}M${g.plan.x} ${g.plan.y + g.width + 22 - TICK}v${2 * TICK}M${g.plan.x + g.length} ${g.plan.y + g.width + 22 - TICK}v${2 * TICK}`}
+        />
+        <text
+          class="drawing__label"
+          x={g.centre.x}
+          y={g.plan.y + g.width + 38}
+          text-anchor="middle"
+        >
+          {measure(lengthCm)}
+        </text>
+        <path
+          class="drawing__thin"
+          d={`M${g.front.x - 24} ${g.front.y}V${g.front.y + g.height}M${g.front.x - 24 - TICK} ${g.front.y}h${2 * TICK}M${g.front.x - 24 - TICK} ${g.front.y + g.height}h${2 * TICK}`}
+        />
+        <text
+          class="drawing__label"
+          transform={`translate(${g.front.x - 32} ${g.front.y + g.height / 2}) rotate(-90)`}
+          text-anchor="middle"
+        >
+          {measure(heightCm)}
+        </text>
+      </svg>
+    );
+  })}
+  <span class="photo-pending-tag loaf-sheet__pending">foto folgt</span>
+</div>
+
+<style>
+  .loaf-sheet {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    aspect-ratio: 4 / 3;
+    container: loaf-sheet / inline-size;
+    border: var(--rule) solid var(--ink);
+    --drawing-paper: var(--sheet);
+  }
+
+  .loaf-sheet__drawing {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .loaf-sheet__code {
+    text-transform: none;
+  }
+
+  .loaf-sheet__pending {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .loaf-sheet__drawing--narrow {
+    display: none;
+  }
+
+  /* A narrow sheet (phones, the head of a tablet): the narrow drawing, so
+   * the 10px words stay about 10px. */
+  @container loaf-sheet (max-width: 480px) {
+    .loaf-sheet__drawing--wide {
+      display: none;
+    }
+
+    .loaf-sheet__drawing--narrow {
+      display: block;
+    }
+  }
+</style>

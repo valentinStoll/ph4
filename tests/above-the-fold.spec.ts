@@ -89,10 +89,15 @@ for (const path of RECIPE_PATHS) {
     // Rendered hidden until the controls script has run.
     await expect(toggles).toBeVisible();
     await expectInFirstScreen(page, page.locator('#recipe-title'), 'recipe name');
-    // Round 7, block 47: the photo or its "foto folgt" area.
+    // Round 7, block 47: the photo or its "foto folgt" area; N4-02 (Valentin,
+    // 2026-12-22): a loaf without its photo shows the dimension sheet there.
     await expectInFirstScreen(
       page,
-      page.locator('.page-hero img:visible, .page-hero .photo-placeholder:visible').first(),
+      page
+        .locator(
+          '.page-hero img:visible, .page-hero .photo-placeholder:visible, .page-hero .loaf-sheet:visible',
+        )
+        .first(),
       'hero photo',
     );
     await expectInFirstScreen(

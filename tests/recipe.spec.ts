@@ -130,8 +130,12 @@ test.describe('BR-01', () => {
       `${basePath()}pdf/${BR01}.pdf`,
     );
     // Valentin, 2026-12-20: the first variant of the toggle bar is preselected,
-    // Pain de Campagne, which has no photo yet ("foto folgt").
-    await expect(page.locator('.recipe-hero__photo .photo-placeholder:visible')).toHaveCount(1);
+    // Pain de Campagne, which has no photo yet ("foto folgt"). N4-02 (Valentin,
+    // 2026-12-22): its place shows the dimension sheet, with the "foto folgt" tag.
+    await expect(page.locator('.recipe-hero__photo .loaf-sheet:visible')).toHaveCount(1);
+    await expect(page.locator('.recipe-hero__photo .loaf-sheet:visible')).toContainText(
+      'foto folgt',
+    );
     await expect(page.locator('img.recipe-hero__img[data-variant="herzhaft"]')).toHaveAttribute(
       'loading',
       'lazy',

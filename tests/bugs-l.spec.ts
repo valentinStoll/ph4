@@ -306,6 +306,13 @@ test.describe('B-110: placeholder sizes are not shown, measures with the right n
         await expect(line, slug).toHaveCount(0);
         continue;
       }
+      // N4-02 (Valentin, 2026-12-22): a loaf without any loaf photo shows its
+      // dimension sheet instead; the sheet carries the measures (and says them).
+      if ((await line.count()) === 0) {
+        const sheet = page.locator('.recipe-hero__photo .loaf-sheet:visible');
+        await expect(sheet, slug).toHaveAttribute('aria-label', /cm lang, .* cm breit/);
+        continue;
+      }
       const label = await line.locator('[data-dimension-label]').textContent();
       const spoken = (await line.locator('.visually-hidden').textContent()) ?? '';
       // Valentin's measures (2026-12-19): "ca. 25 × 20 cm, höhe ca. 10 cm",
