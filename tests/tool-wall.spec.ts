@@ -22,8 +22,8 @@ const PIECES = [
   'blade',
   'mixer',
 ];
-/** Valentin: "Der Topf ist z. B. für alle Laibe gleich, also entweder Ikea oder Le Creuset.
- * Den kann man auch für Focaccia verwenden, wenn man mag." */
+/** Valentin: "Der Topf ist z. B. für alle Laibe gleich, also entweder Ikea oder Le Creuset."
+ * Focaccia (2026-12-22 evening): "Ich backe sie tatsächlich im Topf." */
 const POT_USES = ['BR-01', 'BR-02', 'BR-03', 'BR-04', 'BR-06'];
 
 async function openWall(page: Page) {
@@ -153,9 +153,7 @@ test('the vessels are half sections: view left, section right', async ({ page })
   await expect(halves).toHaveCount(width >= 1200 ? 4 : 0);
 });
 
-test('the pot and the roaster serve the same loaves; the focaccia may use them', async ({
-  page,
-}) => {
+test('the pot and the roaster serve the same loaves and the focaccia', async ({ page }) => {
   await openWall(page);
   for (const [index, kind] of [
     [2, 'pot'],
@@ -164,14 +162,16 @@ test('the pot and the roaster serve the same loaves; the focaccia may use them',
     await page.locator('.tool-wall__piece').nth(index).click();
     const sheet = sheetOf(page, kind);
     expect(await sheet.locator('.tool-wall__use .tag--code').allTextContents()).toEqual(POT_USES);
-    await expect(
-      sheet.locator('.tool-wall__use', { hasText: 'BR-06' }).locator('.tool-wall__steps'),
-    ).toHaveText('wahlweise');
+    // Valentin bakes the focaccia in the pot (2026-12-22 evening): no "wahlweise" any more.
+    await expect(sheet.locator('.tool-wall__use', { hasText: 'BR-06' })).not.toContainText(
+      'wahlweise',
+    );
     // The draft sentence with Valentin's rule carries the "entwurf" mark.
     const rule = sheet.locator('.tool-wall__text p', { hasText: 'Für alle Laibe' });
     await expect(rule).toContainText('Ikea');
     await expect(rule).toContainText('Le Creuset');
-    await expect(rule).toContainText('Backblech');
+    await expect(rule).toContainText('Backform');
+    await expect(rule).toContainText('Blech');
     await expect(rule.locator('.draft-tag')).toHaveText('entwurf');
   }
 });

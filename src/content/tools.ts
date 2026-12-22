@@ -5,17 +5,19 @@
  * the page). The pot note follows your rule of 2026-12-22, word for word as
  * far as it goes: "Der Topf ist z. B. für alle Laibe gleich, also entweder
  * Ikea oder Le Creuset. Den kann man auch für Focaccia verwenden, wenn man
- * mag, oder dort eben ein normales Backblech."
+ * mag, oder dort eben ein normales Backblech." The focaccia part follows
+ * his words of 2026-12-22 evening: "Ich backe sie tatsächlich im Topf. Man
+ * kann sie aber auch in einer Backform oder auf dem Blech machen."
  */
 import type { EquipmentKind } from '../lib/equipment';
 
 /** Notes on a piece after Valentin's own words (drafts). */
 export const TOOL_NOTES: Partial<Record<EquipmentKind, string[]>> = {
   pot: [
-    'Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Für die Focaccia kannst du ihn auch nehmen, wenn du magst, sonst geht ein normales Backblech.',
+    'Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Auch die Focaccia backe ich im Topf. Sie geht aber genauso in einer Backform oder auf dem Blech.',
   ],
   roaster: [
-    'Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Für die Focaccia kannst du ihn auch nehmen, wenn du magst, sonst geht ein normales Backblech.',
+    'Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Auch die Focaccia backe ich im Topf. Sie geht aber genauso in einer Backform oder auf dem Blech.',
   ],
 };
 
@@ -25,7 +27,6 @@ export const TOOL_WALL = {
   /** Kicker beside the heading; `{count}` is the number of pieces. */
   kicker: '{count} teile, ein maßstab',
   usedIn: 'gebraucht in',
-  optional: 'wahlweise',
   noUse: 'in keinem rezept genannt',
   noWords: 'notiz folgt',
   /** Accessible name of the choice of pieces. */

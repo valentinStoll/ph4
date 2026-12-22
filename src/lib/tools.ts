@@ -14,7 +14,10 @@
  *   "Der Topf ist z. B. für alle Laibe gleich, also entweder Ikea oder Le
  *   Creuset. Den kann man auch für Focaccia verwenden, wenn man mag, oder
  *   dort eben ein normales Backblech."): pot and roaster serve the same
- *   loaves, and the focaccia may use either.
+ *   loaves. The focaccia is baked in the pot too (Valentin, 2026-12-22
+ *   evening: "Ich backe sie tatsächlich im Topf. Man kann sie aber auch in
+ *   einer Backform oder auf dem Blech machen."): its vessel line names the
+ *   pot first, so pot and roaster list it.
  */
 import { answerBlocks, answerSections } from './answerBlocks';
 import type { EquipmentKind } from './equipment';
@@ -30,8 +33,6 @@ export interface ToolUse {
   href: string;
   /** Step numbers of the work plan that name the piece. */
   steps: string[];
-  /** The piece may be used here, it need not (the pot for the focaccia). */
-  optional?: boolean;
 }
 
 export interface ToolWords {
@@ -77,10 +78,10 @@ const VESSEL: Partial<Record<EquipmentKind, RegExp>> = {
   'loaf-tin': /^kastenform/,
 };
 
-/** Pieces a recipe may use without naming them: the pot for the focaccia (baked in a tray). */
-const OPTIONAL_FOR: Partial<Record<EquipmentKind, RegExp>> = {
-  pot: /^backform/,
-  roaster: /^backform/,
+/** Pieces a recipe uses without naming them in a step: its vessel line names them (the focaccia, "topf, …"). */
+const NAMED_IN_VESSEL: Partial<Record<EquipmentKind, RegExp>> = {
+  pot: /^topf\b/,
+  roaster: /^topf\b/,
 };
 
 export async function getTools(): Promise<Tool[]> {
@@ -101,7 +102,7 @@ export async function getTools(): Promise<Tool[]> {
     }
     const word = STEP_WORD[piece.kind];
     const vessel = VESSEL[piece.kind];
-    const optional = OPTIONAL_FOR[piece.kind];
+    const named = NAMED_IN_VESSEL[piece.kind];
     const uses: ToolUse[] = [];
     if (piece.kind === 'starter-jar') {
       uses.push({ code: 'ST-00', name: 'Starter', href: '/starter/', steps: [] });
@@ -126,7 +127,7 @@ export async function getTools(): Promise<Tool[]> {
           continue;
         }
       }
-      if (optional?.test(basket)) uses.push({ ...use, steps: [], optional: true });
+      if (named?.test(basket)) uses.push({ ...use, steps: [] });
     }
     const notes = TOOL_NOTES[piece.kind] ?? [];
     return {

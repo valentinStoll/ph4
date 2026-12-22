@@ -196,7 +196,7 @@ export const FINDINGS = [
       '45 min in der Form sind kurz (üblich 1,5–3 h, bis der Teig blasig ist); 1 kg Teig auf 30 × 20 cm wird sehr hoch. Form bitte prüfen.',
     match: [
       { pages: ['BR-06'], text: '45 min ruhen lassen' },
-      { pages: ['BR-06'], text: 'backform, ca. 30 × 20 cm' },
+      { pages: ['BR-06'], text: 'backform ca. 30 × 20 cm' },
     ],
   },
   {
