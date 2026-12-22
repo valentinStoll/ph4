@@ -106,8 +106,9 @@ row(
 row('Fußzeile · Wortmarke · Footer.astro', 'pH4', F);
 row('Fußzeile · Wortmarke, vorgelesen · Footer.astro', 'pH4, zur Startseite', F);
 row('Fußzeile · Bereich, vorgelesen · Footer.astro', 'Rechtliches und Quellcode', F);
-row('Fußzeile · Link 1 · Footer.astro', 'datenschutz', F);
-row('Fußzeile · Link 2 · Footer.astro', 'github', F);
+row('Fußzeile · Link 1 · Footer.astro', 'impressum', F);
+row('Fußzeile · Link 2 · Footer.astro', 'datenschutz', F);
+row('Fußzeile · Link 3 · Footer.astro', 'github', F);
 row('Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro', 'foto folgt', F);
 row('Mehle · Mühlen-Video, Platzhalter ohne Datei · OriginVideo.astro', 'video folgt', F);
 row(
@@ -1135,15 +1136,32 @@ const legal = (file) => {
     /<LegalSection id="[^"]+" title="([^"]+)">([\s\S]*?)<\/LegalSection>/g,
   )) {
     row(`Abschnitt „${m[1]}“ · Überschrift · ${file}`, m[1], F);
-    // The address sentence shows once CONTACT_EMAIL (src/config.ts) is set.
-    const body = strip(
-      m[2]
-        .replace(/\{CONTACT_EMAIL && <>([\s\S]*?)<\/>\}/g, '$1')
-        .replace(/\{CONTACT_EMAIL\}/g, 'TODO(valentin): E-Mail-Adresse'),
-    );
-    row(`Abschnitt „${m[1]}“ · Text · ${file}`, body, auto(body));
+    // One row per paragraph (go-live, agent L); status as before: Entwurf unless TODO.
+    const paragraphs = [...m[2].matchAll(/<p>([\s\S]*?)<\/p>/g)].map((p) => p[1]);
+    paragraphs.forEach((raw, index) => {
+      const body = strip(
+        raw
+          .replace(/\{' '\}/g, ' ')
+          // The address sentence shows once CONTACT_EMAIL (src/config.ts) is set.
+          .replace(/\{\s*CONTACT_EMAIL && \(?\s*<>([\s\S]*?)<\/>\s*\)?\s*\}/g, '$1')
+          .replace(
+            /\{\s*addressImage && \(\s*<>([\s\S]*?)<\/>\s*\)\s*\}/g,
+            '(nur mit Anschrift-Bild:) $1',
+          )
+          .replace(/\{CONTACT_EMAIL\}/g, 'TODO(valentin): E-Mail-Adresse'),
+      );
+      const where = paragraphs.length > 1 ? ` · Absatz ${index + 1}` : '';
+      row(`Abschnitt „${m[1]}“ · Text${where} · ${file}`, body, auto(body));
+    });
   }
 };
+group('Impressum', 'Seite /impressum/ (noindex). Ohne Mailadresse steht Absatz 2 statt Absatz 1.');
+legal('impressum.astro');
+row(
+  'Anschrift als Bild · Alternativtext · config.ts › IMPRINT_ADDRESS_ALT',
+  /IMPRINT_ADDRESS_ALT = '([^']+)'/.exec(readFileSync('src/config.ts', 'utf8'))[1],
+  E,
+);
 group('Datenschutz', 'Seite /datenschutz/.');
 legal('datenschutz.astro');
 

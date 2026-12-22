@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-22. Gesamt: **1494 Texte**, davon **420 fertig**, **1061 Entwurf**, **13 TODO(valentin)**.
+Stand: 2026-12-22. Gesamt: **1514 Texte**, davon **429 fertig**, **1071 Entwurf**, **14 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -22,7 +22,7 @@ Weitere Hinweise:
 
 Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hier einmal und werden bei den einzelnen Seiten nicht wiederholt.
 
-77 Texte: 71 fertig, 1 Entwurf, 5 TODO(valentin).
+78 Texte: 72 fertig, 1 Entwurf, 5 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -41,8 +41,9 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Fußzeile · Wortmarke · Footer.astro | pH4 | fertig |
 | Fußzeile · Wortmarke, vorgelesen · Footer.astro | pH4, zur Startseite | fertig |
 | Fußzeile · Bereich, vorgelesen · Footer.astro | Rechtliches und Quellcode | fertig |
-| Fußzeile · Link 1 · Footer.astro | datenschutz | fertig |
-| Fußzeile · Link 2 · Footer.astro | github | fertig |
+| Fußzeile · Link 1 · Footer.astro | impressum | fertig |
+| Fußzeile · Link 2 · Footer.astro | datenschutz | fertig |
+| Fußzeile · Link 3 · Footer.astro | github | fertig |
 | Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Mehle · Mühlen-Video, Platzhalter ohne Datei · OriginVideo.astro | video folgt | fertig |
 | Rezept · Handschrift-Notiz unter der Variantenbeschreibung, kurzer Pfeil auf die Beschreibung, Link zur Übersicht · lib/overviewNote.ts | welches mehl für welches brot | fertig |
@@ -1617,11 +1618,30 @@ Seite für Adressen, die es nicht gibt.
 | Text · site.ts › SITE_NOTES.notFound.lead | Passiert mir auch manchmal. Alle Rezepte, die funktionieren, findest du auf der Startseite. | fertig (bestätigen) |
 | Knopf · site.ts › SITE_NOTES.notFound.button | Zu allen Rezepten | fertig (bestätigen) |
 
+## Impressum
+
+Seite /impressum/ (noindex). Ohne Mailadresse steht Absatz 2 statt Absatz 1.
+
+10 Texte: 6 fertig, 3 Entwurf, 1 TODO(valentin).
+
+| Ort/Feld | Aktueller Text | Status |
+| --- | --- | --- |
+| Browser-Tab · impressum.astro | Impressum · pH4 | fertig |
+| Beschreibung · impressum.astro | Wer hinter pH4 steht. | fertig |
+| Hero · Code · impressum.astro | MStV | fertig |
+| Hero · Titel · impressum.astro | Impressum | fertig |
+| Abschnitt „Anbieter“ · Überschrift · impressum.astro | Anbieter | fertig |
+| Abschnitt „Anbieter“ · Text · impressum.astro | Valentin Stoll | Entwurf |
+| Abschnitt „Kontakt“ · Überschrift · impressum.astro | Kontakt | fertig |
+| Abschnitt „Kontakt“ · Text · Absatz 1 · impressum.astro | Du erreichst mich per E-Mail unter TODO(valentin): E-Mail-Adresse. (nur mit Anschrift-Bild:) Die Anschrift steht oben als Bild; als Text schicke ich sie dir gern per E-Mail. | TODO(valentin) |
+| Abschnitt „Kontakt“ · Text · Absatz 2 · impressum.astro | Eine E-Mail-Adresse für den Kontakt folgt. | Entwurf |
+| Anschrift als Bild · Alternativtext · config.ts › IMPRINT_ADDRESS_ALT | Postanschrift von Valentin Stoll, als Bild | Entwurf |
+
 ## Datenschutz
 
 Seite /datenschutz/.
 
-10 Texte: 7 fertig, 2 Entwurf, 1 TODO(valentin).
+19 Texte: 9 fertig, 9 Entwurf, 1 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1630,8 +1650,17 @@ Seite /datenschutz/.
 | Hero · Code · datenschutz.astro | DSGVO | fertig |
 | Hero · Titel · datenschutz.astro | Datenschutz | fertig |
 | Abschnitt „Verantwortlich“ · Überschrift · datenschutz.astro | Verantwortlich | fertig |
-| Abschnitt „Verantwortlich“ · Text · datenschutz.astro | Verantwortlich für diese Seite ist Valentin Stoll. Du erreichst mich per E-Mail unter TODO(valentin): E-Mail-Adresse. | TODO(valentin) |
+| Abschnitt „Verantwortlich“ · Text · Absatz 1 · datenschutz.astro | Verantwortlich für diese Seite ist Valentin Stoll. Du erreichst mich per E-Mail unter TODO(valentin): E-Mail-Adresse. | TODO(valentin) |
+| Abschnitt „Verantwortlich“ · Text · Absatz 2 · datenschutz.astro | Die Angaben zu mir stehen im Impressum. | Entwurf |
 | Abschnitt „Hosting“ · Überschrift · datenschutz.astro | Hosting | fertig |
-| Abschnitt „Hosting“ · Text · datenschutz.astro | Die Seite wird über GitHub Pages ausgeliefert, einen Dienst von GitHub. Wenn du sie aufrufst, speichert GitHub in seinen Server-Logs technische Daten, darunter deine IP-Adresse. | Entwurf |
+| Abschnitt „Hosting“ · Text · Absatz 1 · datenschutz.astro | Die Seite wird über GitHub Pages ausgeliefert, einen Dienst von GitHub. Wenn du sie aufrufst, speichert GitHub in seinen Server-Logs technische Daten, darunter deine IP-Adresse. | Entwurf |
+| Abschnitt „Hosting“ · Text · Absatz 2 · datenschutz.astro | Anbieter ist für Nutzer in der EU die GitHub B.V. in Amsterdam. GitHub nutzt die Daten, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO: Ich habe ein berechtigtes Interesse daran, dass die Seite sicher und zuverlässig erreichbar ist. | Entwurf |
+| Abschnitt „Hosting“ · Text · Absatz 3 · datenschutz.astro | GitHub verarbeitet Daten auch in den USA und stützt sich dafür auf das EU-US Data Privacy Framework und auf Standardvertragsklauseln. Ich selbst speichere nichts. Wie lange GitHub die Daten aufbewahrt, steht in der Datenschutzerklärung von GitHub. | Entwurf |
 | Abschnitt „Cookies, Tracking und Schriften“ · Überschrift · datenschutz.astro | Cookies, Tracking und Schriften | fertig |
-| Abschnitt „Cookies, Tracking und Schriften“ · Text · datenschutz.astro | pH4 setzt keine Cookies und nutzt kein Tracking. Die Schriften liegen auf dieser Seite selbst und werden nicht von fremden Servern geladen. | Entwurf |
+| Abschnitt „Cookies, Tracking und Schriften“ · Text · Absatz 1 · datenschutz.astro | pH4 setzt keine Cookies und nutzt kein Tracking. Die Schriften liegen auf dieser Seite selbst und werden nicht von fremden Servern geladen. | Entwurf |
+| Abschnitt „Cookies, Tracking und Schriften“ · Text · Absatz 2 · datenschutz.astro | Das gilt auch für das Video auf der Mehlseite. Im Speicher deines Browsers (sessionStorage) merkt sich die Seite nur, über welche Rezeptzeile du ein Rezept geöffnet hast, damit der Weg zurück dort ansetzt. Das verlässt deinen Browser nicht und ist weg, sobald du den Tab schließt. | Entwurf |
+| Abschnitt „Links“ · Überschrift · datenschutz.astro | Links | fertig |
+| Abschnitt „Links“ · Text · datenschutz.astro | Links zu anderen Seiten, etwa zu GitHub, übertragen erst Daten, wenn du sie anklickst. Dann gilt die Datenschutzerklärung der Seite, auf der du landest. | Entwurf |
+| Abschnitt „Deine Rechte“ · Überschrift · datenschutz.astro | Deine Rechte | fertig |
+| Abschnitt „Deine Rechte“ · Text · Absatz 1 · datenschutz.astro | Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). | Entwurf |
+| Abschnitt „Deine Rechte“ · Text · Absatz 2 · datenschutz.astro | Stand: Dezember 2026 | Entwurf |
