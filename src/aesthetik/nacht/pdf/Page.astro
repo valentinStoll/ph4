@@ -1,46 +1,841 @@
 ---
+/**
+ * Test page /aesthetik/nacht/pdf/ (night round, order 6; Valentin,
+ * 2026-12-22: "PDF-Rezepte: prüfen, ob sie zum neuen Stand passen, und
+ * Gestaltungsvarianten zeigen.").
+ *
+ * Part 1, the check: today's 150 sheets against the site as it is now, every
+ * mismatch with a picture (assets/pruef-*.webp, cut by make-samples.mjs out
+ * of the built print pages and the built recipe page).
+ * Part 2, three variants of the sheet, each live at print size in a scaled
+ * frame (sheets/, fitSheets.ts) beside today's sheet, with the sample PDFs
+ * printed from exactly this markup (samples/, make-samples.mjs).
+ * All texts of this page are working texts, marked "entwurf". The sheets
+ * print the recipes' own amounts, times and words; new are only a few labels
+ * (listed in the questions).
+ */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getVisibleRecipes } from '../../../lib/recipes';
+import { withBase } from '../../../lib/url';
 import SheetFrame from './SheetFrame.astro';
 import SheetDrawing from './sheets/SheetDrawing.astro';
 import SheetKitchen from './sheets/SheetKitchen.astro';
 import SheetPocket from './sheets/SheetPocket.astro';
 import { buildSheetModel } from './sheets/sheetModel';
 
+const pictures = import.meta.glob<{ default: ImageMetadata }>('./assets/*.webp', { eager: true });
+const picture = (name: string) => pictures[`./assets/${name}.webp`].default;
+const samplePdfs = import.meta.glob<string>('./samples/*.pdf', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const pdfOf = (name: string) => samplePdfs[`./samples/${name}.pdf`];
+
 const recipes = await getVisibleRecipes();
 const entryOf = (slug: string) => recipes.find((entry) => entry.id === slug)!;
+/** The three recipes every variant is printed for; `notes`: hand notes variant A takes. */
 const SAMPLES = [
-  { key: 'br-01', notes: 99, model: buildSheetModel({ entry: entryOf('br-01-weizenbrot') }) },
+  {
+    key: 'br-01',
+    today: 'br-01-weizenbrot',
+    name: 'Weizenbrot',
+    remark: 'das Blatt, das die Rezeptseite zeigt',
+    notes: 99,
+    model: buildSheetModel({ entry: entryOf('br-01-weizenbrot') }),
+  },
   {
     key: 'br-04-nacht-2x',
+    today: 'br-04-saatenbrot-nacht-2x',
+    name: 'Saatenbrot, über Nacht, 2×',
+    remark: 'das längste der 150 Blätter',
     notes: 1,
     model: buildSheetModel({ entry: entryOf('br-04-saatenbrot'), planId: 'nacht', factor: 2 }),
   },
-  { key: 'br-07', notes: 99, model: buildSheetModel({ entry: entryOf('br-07-ciabatta') }) },
+  {
+    key: 'br-07',
+    today: 'br-07-ciabatta',
+    name: 'Ciabatta',
+    remark: 'vom Blech, mit den 240 °C',
+    notes: 99,
+    model: buildSheetModel({ entry: entryOf('br-07-ciabatta') }),
+  },
+];
+
+const OK = [
+  'Farben: Tinte, Papier und Blau kommen aus denselben Werten wie die Seite. Das Blau ist das neue.',
+  'Schrift: deine eigene Handschrift, dazu Big Shoulders, Schibsted und Martian Mono wie auf der Seite.',
+  'Kein „TODO“ und kein „entwurf“ auf einem der 150 Blätter.',
+  'Der Platzhalter-Tipp ist weg: 100 Blätter haben einen echten Tipp, 50 keinen.',
+  'Der Hinweis zur Backzeit steht auf 80 Blättern (0,5× bis 2×) und endet auf „schätzung“.',
+  'Jedes Blatt hat genau eine Seite, nichts läuft über. Der Build meldet keinen Fehler.',
+  'Die Vorschau auf der Rezeptseite ist das Blatt von heute, aus demselben Build.',
+  'Starter und Mehl haben kein Blatt. Typenschild, Kultur und Sieb können also nicht veraltet sein.',
+  'Die neu gezeichneten Pfeile der Handnotizen fehlen nicht: Das Blatt hatte nie Pfeile.',
+];
+
+const FINDINGS = [
+  {
+    id: 'N6-P01',
+    anchor: 'p01',
+    name: '„240 °C“ steht als „24 0 °C“ da',
+    pictures: [
+      { name: 'pruef-ziffern-blatt', caption: 'blatt heute, ciabatta', wide: true },
+      {
+        name: 'pruef-ziffern-behoben',
+        caption: 'dasselbe blatt, ziffern ohne varianten',
+        wide: true,
+      },
+    ],
+    text: [
+      'Auf allen 10 Ciabatta-Blättern reißt die Zahl auseinander. Deine Schrift setzt für die 4 nach einer 2 eine hochgestellte Variante mit breitem Abstand ein. 220 °C und 250 °C sind nicht betroffen.',
+      'Der Fehler steckt in der Schriftdatei, lässt sich auf dem Blatt aber umgehen: Die Ziffern bekommen keine Varianten mehr, die Buchstaben behalten sie. Das zweite Bild ist so gebaut.',
+    ],
+    fix: 'Eine Zeile im Blatt, ohne die Schrift anzufassen. Eine halbe Stunde mit Tests. Die drei Entwürfe unten haben das Problem nicht, weil dort keine Zahl mehr in der Handschrift steht.',
+  },
+  {
+    id: 'N6-P02',
+    anchor: 'p02',
+    name: 'Die Wand ist noch die alte',
+    pictures: [
+      { name: 'pruef-wand-blatt', caption: 'blatt heute, helligkeit 179 von 255' },
+      { name: 'pruef-wand-seite', caption: 'seite heute, helligkeit 158 von 255' },
+    ],
+    text: [
+      'Die Seite hat seit „Rohbau“ eine dunklere Wand. Die Betonspalte des Blatts ist ein eigenes Bild und wurde nicht mitgezogen. Sie ist deutlich heller und flacher als die Seite.',
+    ],
+    fix: 'Das Bild neu ableiten: eine Stunde. Besser: die Betonspalte ganz weglassen, siehe N6-P07.',
+  },
+  {
+    id: 'N6-P03',
+    anchor: 'p03',
+    name: 'Die Stückliste ist eine andere',
+    pictures: [
+      { name: 'pruef-liste-blatt', caption: 'blatt heute' },
+      { name: 'pruef-liste-seite', caption: 'seite heute' },
+    ],
+    text: [
+      'Auf der Seite hat die Stückliste einen schwarzen Kopf, Positionsnummern und die Menge vor dem Namen. Auf dem Blatt steht die erste Fassung: heller Kopf, Name vor Menge, keine Nummern, keine Angabe „1 laib“.',
+    ],
+    fix: 'Klein, eine Stunde. In allen drei Entwürfen ist es die Liste der Seite.',
+  },
+  {
+    id: 'N6-P04',
+    anchor: 'p04',
+    name: 'Keine einzige Zeichnung',
+    pictures: [
+      { name: 'pruef-anhaenger-seite', caption: 'seite heute: anhänger mit laib' },
+      { name: 'pruef-kasten-seite', caption: 'seite heute: kasten im arbeitsplan' },
+    ],
+    text: [
+      'Die Seite lebt inzwischen von ihren Zeichnungen: der Laib im Anhänger, die Kästen im Arbeitsplan, alles in einem Stil. Das Blatt zeigt davon nichts. Es ist die einzige Stelle von pH4 ohne Bild.',
+      'Der Anhänger trägt außerdem Hydration und Stand. Auf dem Blatt steht der Stand nur als „12/26“ in der Unterschrift, die Hydration gar nicht.',
+    ],
+    fix: 'Der Laib des Rezepts ist eine fertige Zeichnung und lässt sich ohne neue Arbeit einsetzen. Entwürfe A und C tun das.',
+  },
+  {
+    id: 'N6-P05',
+    anchor: 'p05',
+    name: 'Der Zeitplan fehlt',
+    pictures: [{ name: 'pruef-zeitplan-seite', caption: 'seite heute', wide: true }],
+    text: [
+      'Der Zeitplan ist das eigenste Bild der Seite: Starter gestreift, Teig gepunktet, der Kühlschrank schwarz, der Ofen in Wellen. Gerade am Kühlschrank wäre er nützlich. Das Blatt hat ihn nicht.',
+    ],
+    fix: 'Für den Druck neu gezeichnet, als Linien und Punkte statt als Muster-Kachel. Mit der Kachel der Seite wurde ein Blatt 5,7 MB groß, so sind es 50 bis 100 kB. Steckt in allen drei Entwürfen.',
+  },
+  {
+    id: 'N6-P06',
+    anchor: 'p06',
+    name: 'Die Handschrift ist die Regel, nicht die Ausnahme',
+    pictures: [
+      { name: 'pruef-hand-blatt', caption: 'blatt heute' },
+      { name: 'pruef-hand-seite', caption: 'seite heute' },
+    ],
+    text: [
+      'Auf der Seite ist die Hand eine Notiz am Rand: Bleistift, mit Pfeil, eine Ausnahme neben gesetztem Text. Auf dem Blatt ist das ganze Rezept von Hand geschrieben, in Tinte, ohne Pfeil.',
+      'Das war so gewollt und hat Wärme. Seit deiner eigenen Schrift hat es aber einen Preis: Die Ziffern tanzen. „5“, „45“ und „50“ stehen höher als das „min“ daneben, und Mengen und Temperaturen sind das, was man am Blatt zuerst sucht.',
+    ],
+    fix: 'Eine Entscheidung, keine Reparatur. Die Entwürfe setzen Rezept und Zahlen, und lassen der Hand Notizen, Kringel, Schlusssatz und Unterschrift.',
+  },
+  {
+    id: 'N6-P07',
+    anchor: 'p07',
+    name: 'Das Blatt ist für den Bildschirm gebaut, nicht für den Drucker',
+    pictures: [],
+    text: [
+      'Die Betonspalte und das Millimeterpapier laufen bis an die Papierkante. Ein Drucker zuhause lässt etwa 5 mm Rand frei: Er schneidet die Fläche ab oder verkleinert das ganze Blatt.',
+      'Die Betonspalte ist ein Drittel der Seite in Grau. Im Mittel sind 14,5 % des Blatts bedruckt, bei den Entwürfen 5 bis 10 %. In Schwarzweiß wird das Blau des Kringels grau, das Raster ein Schleier.',
+      'Bei kurzen Rezepten wie Weizenbrot und Ciabatta bleibt das untere Drittel leer.',
+    ],
+    fix: 'Weißes Papier, 10 mm Rand, Flächen nur dort, wo sie etwas sagen. Das ist der Ausgangspunkt aller drei Entwürfe.',
+  },
+];
+
+const VARIANTS = [
+  {
+    id: 'N6-A',
+    anchor: 'zeichnungsblatt',
+    file: 'zeichnungsblatt',
+    name: 'Zeichnungsblatt',
+    Sheet: SheetDrawing,
+    text: [
+      'Das Rezept als technische Zeichnung. Ein Rahmen mit Heftrand, links der Arbeitsplan mit den Arbeitsgang-Nummern der Seite, rechts die Spalte eines Werkstattblatts: das Objekt mit seinem einen blauen Maß, die Stückliste, und unten in der Ecke das Schriftfeld mit deiner Unterschrift. Darunter der Zeitplan.',
+      'Die Hand ist wieder die Ausnahme: deine Notizen an den Schritten mit den neuen Pfeilen, der Kringel um „+50 %“, der Schlusssatz. Zwischen Stückliste und Schriftfeld bleibt ein Feld Millimeterpapier für eigene Notizen. Es ist so groß, wie das Rezept Platz lässt.',
+      'Die gestrichelten Kreise am Rand zeigen, wo der Locher ansetzt. Gestrichelt heißt auf der Seite „später“.',
+    ],
+    cost: 'Etwa ein Tag. Vorlage tauschen, dazu eine Regel für lange Pläne: Der Build nimmt so viele Handnotizen, wie auf das Blatt passen (Saatenbrot über Nacht bei 2×: eine von fünf). Vorschau auf der Rezeptseite und Tests ziehen mit.',
+  },
+  {
+    id: 'N6-B',
+    anchor: 'kuechenblatt',
+    file: 'kuechenblatt',
+    name: 'Küchenblatt',
+    Sheet: SheetKitchen,
+    text: [
+      'Das Blatt für die Kühlschranktür. Gebaut für einen Schritt Abstand und Teig an den Händen: große Schrift, ein Kästchen zum Abhaken an jeder Zutat und jedem Schritt, die Ofentemperaturen als lauteste Wörter des Plans.',
+      'Links stehen die Uhrzeiten des Beispiel-Zeitplans, daneben eine Linie für die eigene Zeit. Unten der Zeitplan in groß. Keine Zeichnung, kaum Hand: Hier zählt, was man als Nächstes tut.',
+      'Lange Pläne werden eine Stufe kleiner gesetzt, damit jedes Rezept auf einer Seite bleibt.',
+    ],
+    cost: 'Etwa ein halber Tag als zweites Blatt neben A, ein Tag allein. Auf der Rezeptseite bräuchte es einen zweiten Knopf.',
+  },
+  {
+    id: 'N6-C',
+    anchor: 'taschenfalz',
+    file: 'taschenfalz',
+    name: 'Taschenfalz',
+    Sheet: SheetPocket,
+    text: [
+      'Der Abschnitt auf der Seite heißt „Rezept zum Mitnehmen“. Dieses Blatt nimmt das wörtlich: ein A4, einseitig gedruckt, zweimal gefaltet, und es ist ein Heft in A6. Vorn der Laib und der Name, hinten die Stückliste zum Einkaufen, innen eine Doppelseite mit Arbeitsplan und Zeitplan.',
+      'Die obere Hälfte steht auf dem Kopf. Das ist richtig so: Nach dem ersten Falz liegt sie hinten und liest sich beim Aufschlagen richtig herum. Kleine Marken am Rand zeigen, wo gefaltet wird: erst quer nach hinten, dann längs nach hinten.',
+    ],
+    cost: 'Etwa ein halber Tag als zweites Blatt. Vor dem Einbau einmal ausdrucken und falten: Ob die Reihenfolge der Seiten stimmt, habe ich nur am Bildschirm geprüft.',
+  },
+];
+
+const INK = [
+  { name: 'Blatt heute', value: '14,5 %' },
+  { name: 'A Zeichnungsblatt', value: '8,2 %' },
+  { name: 'B Küchenblatt', value: '9,6 %' },
+  { name: 'C Taschenfalz', value: '6,6 %' },
+];
+
+const QUESTIONS = [
+  'Welches Blatt wird das PDF der Rezepte? (heute / A / B / C)',
+  'Soll es ein zweites Blatt als zweiten Knopf geben? (nein / A / B / C)',
+  'N6-P01: Das „24 0 °C“ auf den Ciabatta-Blättern sofort beheben, auch wenn das Blatt von heute bleibt? (ja / nein)',
+  'A: Welche Handnotizen kommen aufs Blatt? (alle, die passen / nur eine wie heute / keine)',
+  'A: Das Feld „notizen“ aus Millimeterpapier zum Selbstschreiben? (ja / nein)',
+  'A: Die Lochmarken am Heftrand? (ja / nein)',
+  'B: Kästchen zum Abhaken und die Linie „bei mir“ für eigene Zeiten? (beides / nur kästchen / nein)',
+  'Alle Entwürfe nehmen deine kurzen Blatt-Zeilen wie heute, gesetzt statt geschrieben. Oder lieber den vollen Text der Rezeptseite? (kurz / voll)',
+  'Neue Wörter auf den Blättern: „notizen“, „zeiten“, „bei mir“, „falz 1“, „falz 2“. In Ordnung? (ja / ändern)',
+  'Der Starter hat kein Blatt. Ein eigenes ST-00 mit dem Fütterplan für die Kühlschranktür? (ja / nein)',
 ];
 ---
 
-<BaseLayout title="PDF-Rezepte" description="Testseite" noindex>
-  <div class="page">
-    {SAMPLES.map(({ key, model, notes }) => (
-      <SheetFrame sample={`zeichnungsblatt-${key}`} label="x">
-        <SheetDrawing model={model} uid={`a-${key}`} maxNotes={notes} />
-      </SheetFrame>
+<BaseLayout
+  title="PDF-Rezepte"
+  description="Testseite: die Rezeptblätter geprüft, dazu drei neue Blätter."
+  noindex
+>
+  <div class="page pv">
+    <header>
+      <p class="t-mono pv__kicker">
+        <a href={withBase('/aesthetik/nacht/')}>nachtrunde</a>, testseite, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="pv__title">PDF-Rezepte</h1>
+      <p class="pv__lead">
+        Zwei Teile. Erst die Prüfung: Passen die 150 Blätter noch zur Seite, wie sie jetzt ist? Dann
+        drei neue Blätter, jedes als echtes PDF zum Laden, immer neben dem Blatt von heute.{' '}
+        <span class="draft-tag">entwurf</span>
+      </p>
+      <label class="pv__switch t-mono">
+        <input type="checkbox" id="pv-grey" />
+        <span>alle blätter wie aus dem schwarzweiß-drucker zeigen</span>
+      </label>
+    </header>
+
+    <nav class="pv__index" aria-label="Inhalt dieser Seite">
+      <ol class="t-mono">
+        <li>
+          <a href="#pruefung">teil 1: prüfung</a>
+        </li>
+        {FINDINGS.map((finding) => (
+          <li>
+            <a href={`#${finding.anchor}`}>
+              {finding.id} {finding.name}
+            </a>
+          </li>
+        ))}
+        {VARIANTS.map((variant) => (
+          <li>
+            <a href={`#${variant.anchor}`}>
+              {variant.id} {variant.name}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="#druck">druck in schwarzweiß</a>
+        </li>
+        <li>
+          <a href="#urteil">mein urteil</a>
+        </li>
+        <li>
+          <a href="#fragen">fragen an valentin</a>
+        </li>
+      </ol>
+    </nav>
+
+    <section class="pv__section" id="pruefung" aria-labelledby="pruefung-title">
+      <p class="t-mono pv__id">teil 1</p>
+      <h2 class="pv__heading" id="pruefung-title">
+        Prüfung
+      </h2>
+      <div class="pv__text">
+        <p>
+          Alle 150 Blätter kommen aus einer Vorlage. Der Build öffnet sie in Chromium, einmal pro
+          Rezept, Mehl, Plan und Menge, und druckt sie als PDF. Geprüft habe ich die fertigen PDFs
+          aus einem frischen Build, als Bild gerendert, neben der Rezeptseite bei 1280.
+          <span class="draft-tag">entwurf</span>
+        </p>
+      </div>
+      <div class="pv__ok">
+        <h3 class="t-mono">was passt</h3>
+        <ul>
+          {OK.map((line) => (
+            <li>{line}</li>
+          ))}
+        </ul>
+        <figure class="pv__figure">
+          <img
+            src={picture('pruef-schaetzung-blatt').src}
+            width={picture('pruef-schaetzung-blatt').width}
+            height={picture('pruef-schaetzung-blatt').height}
+            alt="Ausschnitt des Blatts Saatenbrot bei doppelter Menge: unter den Backzeiten steht von Hand „grob 15–20 min länger, schätzung“."
+          />
+          <figcaption class="t-mono">
+            blatt heute, saatenbrot 2×: der hinweis als schätzung
+          </figcaption>
+        </figure>
+      </div>
+      <p class="pv__text pv__text--after">
+        Was nicht mehr passt, sind sieben Punkte. Einer ist ein Fehler (P01), die anderen sechs
+        sagen dasselbe: Die Seite ist weitergezogen, das Blatt ist stehen geblieben.
+        <span class="draft-tag">entwurf</span>
+      </p>
+    </section>
+
+    {FINDINGS.map((finding) => (
+      <section
+        class="pv__section pv__finding"
+        id={finding.anchor}
+        data-proposal={finding.id}
+        aria-labelledby={`${finding.anchor}-title`}
+      >
+        <p class="t-mono pv__id">{finding.id}</p>
+        <h3 class="pv__subheading" id={`${finding.anchor}-title`}>
+          {finding.name}
+        </h3>
+        <div class="pv__finding-body">
+          <div class="pv__text">
+            {finding.text.map((paragraph, index) => (
+              <p>
+                {paragraph}
+                {index === finding.text.length - 1 && (
+                  <>
+                    {' '}
+                    <span class="draft-tag">entwurf</span>
+                  </>
+                )}
+              </p>
+            ))}
+            <p class="pv__cost">
+              <span class="t-mono">abhilfe</span> {finding.fix}
+            </p>
+          </div>
+          <div class="pv__pictures">
+            {finding.pictures.map((shot) => (
+              <figure class:list={['pv__figure', { 'pv__figure--wide': 'wide' in shot }]}>
+                <img
+                  src={picture(shot.name).src}
+                  width={picture(shot.name).width}
+                  height={picture(shot.name).height}
+                  alt={`Ausschnitt: ${shot.caption}.`}
+                />
+                <figcaption class="t-mono">{shot.caption}</figcaption>
+              </figure>
+            ))}
+            {finding.id === 'N6-P07' && (
+              <figure class="pv__figure pv__figure--print">
+                <div class="pv__printable">
+                  <img
+                    src={picture('heute-br-07-ciabatta').src}
+                    width={picture('heute-br-07-ciabatta').width}
+                    height={picture('heute-br-07-ciabatta').height}
+                    alt="Das Ciabatta-Blatt von heute in Graustufen. Eine gestrichelte Linie zeigt den Rand, den ein Drucker frei lässt: Die graue Spalte und das Raster laufen darüber hinaus."
+                  />
+                </div>
+                <figcaption class="t-mono">
+                  blatt heute in graustufen. gestrichelt: was ein drucker zuhause etwa bedruckt
+                </figcaption>
+              </figure>
+            )}
+          </div>
+        </div>
+      </section>
     ))}
-    {SAMPLES.map(({ key, model }) => (
-      <SheetFrame sample={`kuechenblatt-${key}`} label="x">
-        <SheetKitchen model={model} uid={`b-${key}`} />
-      </SheetFrame>
+
+    {VARIANTS.map(({ id, anchor, file, name, Sheet, text, cost }, variantIndex) => (
+      <section
+        class="pv__section pv__variant"
+        id={anchor}
+        data-proposal={id}
+        aria-labelledby={`${anchor}-title`}
+      >
+        <p class="t-mono pv__id">
+          {variantIndex === 0 && 'teil 2: drei blätter. '}
+          {id}
+        </p>
+        <h2 class="pv__heading" id={`${anchor}-title`}>
+          {name}
+        </h2>
+        <div class="pv__text">
+          {text.map((paragraph, index) => (
+            <p>
+              {paragraph}
+              {index === text.length - 1 && (
+                <>
+                  {' '}
+                  <span class="draft-tag">entwurf</span>
+                </>
+              )}
+            </p>
+          ))}
+          <p class="pv__cost">
+            <span class="t-mono">aufwand</span> {cost}
+          </p>
+        </div>
+
+        <div class="pv__pair">
+          <figure class="pv__figure">
+            <img
+              class="pv__today"
+              src={picture(`heute-${SAMPLES[0].today}`).src}
+              width={picture(`heute-${SAMPLES[0].today}`).width}
+              height={picture(`heute-${SAMPLES[0].today}`).height}
+              alt="Das Weizenbrot-Blatt von heute: links eine graue Betonspalte mit Logo, Name und Stückliste, rechts das Rezept von Hand auf Millimeterpapier."
+            />
+            <figcaption class="t-mono">heute, weizenbrot</figcaption>
+          </figure>
+          <figure class="pv__figure">
+            <SheetFrame
+              sample={`${file}-${SAMPLES[0].key}`}
+              label={`Entwurf ${name}, Weizenbrot. Das Blatt gibt es darunter als PDF.`}
+            >
+              <Sheet
+                model={SAMPLES[0].model}
+                uid={`${file}-${SAMPLES[0].key}`}
+                maxNotes={SAMPLES[0].notes}
+              />
+            </SheetFrame>
+            <figcaption class="t-mono">
+              {id} {name.toLowerCase()}, weizenbrot
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="pv__more">
+          {SAMPLES.slice(1).map((sample) => (
+            <figure class="pv__figure">
+              <SheetFrame
+                sample={`${file}-${sample.key}`}
+                label={`Entwurf ${name}, ${sample.name}. Das Blatt gibt es darunter als PDF.`}
+              >
+                <Sheet model={sample.model} uid={`${file}-${sample.key}`} maxNotes={sample.notes} />
+              </SheetFrame>
+              <figcaption class="t-mono">
+                {sample.name.toLowerCase()}: {sample.remark}
+              </figcaption>
+            </figure>
+          ))}
+          <div class="pv__downloads">
+            <h3 class="t-mono">muster als pdf</h3>
+            <ul>
+              {SAMPLES.map((sample) => (
+                <li>
+                  <a
+                    href={pdfOf(`${file}-${sample.key}`)}
+                    download={`ph4-${file}-${sample.key}.pdf`}
+                  >
+                    {name}, {sample.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p class="t-mono">a4, eine seite, gedruckt aus genau diesem entwurf</p>
+          </div>
+        </div>
+      </section>
     ))}
-    {SAMPLES.map(({ key, model }) => (
-      <SheetFrame sample={`taschenfalz-${key}`} label="x">
-        <SheetPocket model={model} uid={`c-${key}`} />
-      </SheetFrame>
-    ))}
+
+    <section class="pv__section" id="druck" aria-labelledby="druck-title">
+      <h2 class="pv__heading" id="druck-title">
+        Druck in Schwarzweiß
+      </h2>
+      <div class="pv__text">
+        <p>
+          Der Schalter oben zeigt alle Blätter dieser Seite in Graustufen. Die Zahl sagt, wie viel
+          der Fläche im Mittel bedruckt ist, gemessen am Weizenbrot. Die Entwürfe brauchen halb so
+          viel Toner wie das Blatt von heute, lassen 10 mm Rand und haben keine Fläche, die bis an
+          die Kante läuft. Das Blau kommt nur als Maß, Kringel und „genießen“ vor und trägt nirgends
+          allein eine Aussage. <span class="draft-tag">entwurf</span>
+        </p>
+      </div>
+      <dl class="pv__ink t-mono">
+        {INK.map((row) => (
+          <div>
+            <dt>{row.name}</dt>
+            <dd>{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="pv__section" id="urteil" aria-labelledby="urteil-title">
+      <h2 class="pv__heading" id="urteil-title">
+        Mein Urteil
+      </h2>
+      <div class="pv__text">
+        <p>
+          <strong>A, das Zeichnungsblatt, passt am besten zum neuen Stand.</strong> Es ist pH4 auf
+          einem Blatt Papier: Rahmen, Schriftfeld, Stückliste, Zeitplan, der Laib als Zeichnung, und
+          deine Hand dort, wo sie auch auf der Seite steht. Es behebt alle sieben Punkte der Prüfung
+          auf einmal.
+        </p>
+        <p>
+          B ist das nützlichste Blatt, aber das am wenigsten besondere. Wenn es ein zweites Blatt
+          geben soll, dann dieses: A zum Abheften, B für den Kühlschrank.
+        </p>
+        <p>
+          C ist die schönste Idee und das kleinste Publikum. Wer faltet, freut sich. Ich würde es
+          erst bauen, wenn A steht.
+        </p>
+        <p>
+          Unabhängig davon: P01 sofort beheben. Das ist ein sichtbarer Fehler auf zehn Blättern, und
+          er kostet eine Zeile. <span class="draft-tag">entwurf</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="pv__section" id="fragen" aria-labelledby="fragen-title">
+      <h2 class="pv__heading" id="fragen-title">
+        Fragen an Valentin
+      </h2>
+      <ol class="pv__questions">
+        {QUESTIONS.map((question) => (
+          <li>{question}</li>
+        ))}
+      </ol>
+    </section>
   </div>
 </BaseLayout>
 
 <script>
   import { startSheets } from './fitSheets';
+
   document.addEventListener('astro:page-load', startSheets);
 </script>
+
+<style>
+  .pv {
+    padding-block: var(--space-m) var(--page-end-gap);
+  }
+
+  .pv a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pv__title {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(56px, 9vw, 112px);
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .pv__lead {
+    max-width: 62ch;
+    margin-top: var(--space-s);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-body);
+  }
+
+  .pv__switch {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-s);
+    padding: 0 14px 0 10px;
+    border: var(--rule) solid var(--ink);
+    background: var(--paper);
+    cursor: pointer;
+  }
+
+  .pv__switch input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--ink);
+  }
+
+  /* The switch: every sheet of the page as a black-and-white printer gives it. */
+  .pv:has(#pv-grey:checked) :global(.sheet-frame),
+  .pv:has(#pv-grey:checked) .pv__today,
+  .pv__printable img {
+    filter: grayscale(1);
+  }
+
+  .pv__index {
+    margin-top: var(--space-m);
+  }
+
+  .pv__index ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    gap: 0 var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .pv__index a {
+    display: block;
+    padding: 13px 0;
+    text-decoration: none;
+    border-bottom: var(--rule-thin) solid var(--rule-soft);
+  }
+
+  .pv__section {
+    margin-top: var(--section-gap);
+    padding-top: var(--space-s);
+    border-top: var(--rule) solid var(--ink);
+    scroll-margin-top: 90px;
+  }
+
+  .pv__finding {
+    margin-top: var(--space-l);
+    border-top-width: var(--rule-thin);
+  }
+
+  .pv__heading {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(var(--fs-display-l), 6vw, var(--fs-display-2xl));
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+
+  .pv__subheading {
+    margin-top: var(--space-2xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-m);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .pv__text {
+    max-width: 62ch;
+    margin-top: var(--space-s);
+    font-size: var(--fs-table);
+    line-height: var(--lh-body);
+  }
+
+  .pv__text p + p {
+    margin-top: var(--space-xs);
+  }
+
+  .pv__text strong {
+    font-weight: 500;
+  }
+
+  .pv__cost .t-mono {
+    margin-right: 6px;
+    padding: 2px 6px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 10px;
+  }
+
+  .pv__ok {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-s) var(--grid-gutter);
+    align-items: start;
+    margin-top: var(--space-m);
+  }
+
+  .pv__ok h3 {
+    grid-column: 1 / -1;
+  }
+
+  .pv__ok ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--rule-thin) solid var(--ink);
+    font-size: var(--fs-table);
+    line-height: var(--lh-table);
+  }
+
+  .pv__ok li {
+    padding: 9px 0;
+    border-bottom: var(--rule-thin) solid var(--rule-soft);
+  }
+
+  .pv__finding-body {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-s) var(--grid-gutter);
+    align-items: start;
+  }
+
+  .pv__pictures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-s);
+    align-items: start;
+    margin-top: var(--space-s);
+  }
+
+  .pv__figure {
+    margin: 0;
+  }
+
+  .pv__figure--wide,
+  .pv__figure--print {
+    grid-column: 1 / -1;
+  }
+
+  .pv__figure--print {
+    max-width: 380px;
+  }
+
+  .pv__figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--rule-thin) solid var(--ink);
+  }
+
+  .pv__figure figcaption {
+    margin-top: 8px;
+  }
+
+  /* What a home printer reaches: about 5 mm short of every edge of an A4 sheet. */
+  .pv__printable {
+    position: relative;
+  }
+
+  .pv__printable::after {
+    content: '';
+    position: absolute;
+    inset: 1.7% 2.4%;
+    border: 2px dashed var(--accent);
+  }
+
+  .pv__pair,
+  .pv__more {
+    display: grid;
+    gap: var(--space-m) var(--grid-gutter);
+    align-items: start;
+    margin-top: var(--space-l);
+  }
+
+  .pv__pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pv__more {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pv__downloads ul {
+    margin: var(--space-xs) 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .pv__downloads a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-bottom: var(--rule-thin) solid var(--rule-soft);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-s);
+    line-height: 1.05;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .pv__ink {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-s);
+    max-width: 880px;
+    margin: var(--space-m) 0 0;
+  }
+
+  .pv__ink div {
+    padding-top: var(--space-xs);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .pv__ink dd {
+    margin: 6px 0 0;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--fs-display-xl);
+    line-height: 1;
+  }
+
+  .pv__questions {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 78ch;
+    margin-top: var(--space-m);
+    padding-left: 1.6em;
+    font-size: var(--fs-table);
+    line-height: var(--lh-body);
+  }
+
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .pv__ok,
+    .pv__finding-body,
+    .pv__pictures,
+    .pv__pair,
+    .pv__more {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pv__ink {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pv__index a {
+      padding: 15px 0;
+    }
+
+    .pv__switch {
+      padding-block: 8px;
+    }
+  }
+</style>

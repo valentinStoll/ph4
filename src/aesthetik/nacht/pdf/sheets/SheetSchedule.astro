@@ -4,9 +4,9 @@
  * variants). The same drawing as the bar of the recipe page
  * (ScheduleBar.css): starter hatched, dough in set dots, the fridge black
  * with light dots, the oven in heat lines, cooling white, the hand steps as
- * 3px ticks, example clock times and day names below. The fills are SVG
- * patterns, so the bar stays vector in the PDF (the page's CSS masks would be
- * rasterised) and prints on a black-and-white printer as it is.
+ * ticks, example clock times and day names below. The fills are plain paths
+ * (scheduleFills.ts), so the bar stays vector in the PDF and prints on a
+ * black-and-white printer as it is.
  */
 import type { RecipeSchedule } from '../../../../lib/recipes';
 import { SEGMENT_KIND_LABELS, buildScheduleView } from '../../../../lib/schedule';
@@ -14,8 +14,6 @@ import { segmentFill } from './scheduleFills';
 
 interface Props {
   schedule: RecipeSchedule;
-  /** Unique on the page: prefix of the pattern ids. */
-  uid: string;
   /** Width of the drawing in px. */
   width: number;
   barHeight?: number;
@@ -27,15 +25,7 @@ interface Props {
   chips?: boolean;
 }
 
-const {
-  schedule,
-  uid,
-  width,
-  barHeight = 26,
-  labelSize = 8,
-  legend = true,
-  chips = true,
-} = Astro.props;
+const { schedule, width, barHeight = 26, labelSize = 8, legend = true, chips = true } = Astro.props;
 const view = buildScheduleView(schedule);
 const END_WIDTH = Math.round(labelSize * 7.4);
 const END_GAP = 6;
