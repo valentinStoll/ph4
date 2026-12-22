@@ -9,6 +9,7 @@ import { writeFilm } from './stipple-kit.mjs';
 import { starterScene } from './scene-starter.mjs';
 import { krumeScene } from './scene-krume.mjs';
 import { siebScene } from './scene-sieb.mjs';
+import { schnittScene } from './scene-schnitt.mjs';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 const SCENES = {
@@ -16,6 +17,7 @@ const SCENES = {
   'starter-b': () => starterScene('b'),
   krume: krumeScene,
   sieb: siebScene,
+  schnitt: schnittScene,
 };
 const flagAt = process.argv.indexOf('--strip');
 const wanted = process.argv.slice(2, flagAt > 0 ? flagAt : undefined);

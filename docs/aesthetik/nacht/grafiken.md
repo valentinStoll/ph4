@@ -23,7 +23,7 @@ Maßstab ist der Laib der Startseite (`docs/laib-plan.md`): Punkte einer Größe
 
 ## Auswahl
 
-Drei Motive, das erste mit zwei Enden. Jedes gehört an einen echten Ort der Seite und zeigt einen echten Vorgang.
+Vier Motive, das erste mit zwei Enden. Das vierte kam auf Wunsch des Orchestrators dazu. Jedes gehört an einen echten Ort der Seite und zeigt einen echten Vorgang.
 
 | Nr. | Motiv | Ort | Vorgang |
 | --- | --- | --- | --- |
@@ -31,13 +31,13 @@ Drei Motive, das erste mit zwei Enden. Jedes gehört an einen echten Ort der Sei
 | N2-01b | Starter im Glas | wie a | steigt und fällt wieder zusammen |
 | N2-02 | Krume | Rezeptseite, Krume-Rahmen ohne Foto; oder neben dem Backschritt | der Laib backt, von innen gesehen |
 | N2-03 | Sieb | Mehl-Seite, Kopf (am Handy steht dort heute nichts) | Mehl fällt durchs Sieb, die Kleie bleibt |
+| N2-04 | Einschneiden | Rezeptseite, Backschritt im Arbeitsplan | die Klinge zieht den Schnitt, die Haut gibt nach |
 
 Nicht gewählt:
 
 - Teig in der Wanne (Stockgare): zu nah am Starter im Glas.
 - Dampf im Topf: Dampf ist hell. Mit dunklen Punkten auf hellem Grund wird er Rauch.
 - Dehnen und Falten: braucht Hände. Die gibt es schon als Strichzeichnung.
-- Klinge schneidet ein: nah am Laib. Als viertes Motiv möglich, siehe Fragen.
 
 ## Plan je Motiv
 
@@ -80,6 +80,20 @@ Nicht gewählt:
   - Ende: Kleie im Sieb, heller Hügel unten.
 - Offen: zwei Wörter am Bild („bleibt im sieb“, „fällt durch“) sind Entwürfe.
 
+### N2-04 Einschneiden
+
+- Vorbild: `rund.jpg` und `mischbrot.jpg` für den Blick von schräg oben, die Mehlringe des Gärkorbs und den gebogenen Schnitt. Der Text des Backschritts: „leicht bemehlen und oben etwa 1 cm tief schräg einschneiden“.
+- Bild: der Teigling des Laibs der Startseite (gleiche Maße), von schräg oben (52°), Licht wie beim Laib. Klinge und Griff sind schwarz. Eine Hand ist nicht gezeichnet.
+- Ablauf, 5,5 s:
+  - 0–0,8 s: Die Klinge kommt flach von links an den Teigling.
+  - 0,8–3,5 s: ein Zug, erst vorsichtig, dann zügig. Der Schnitt ist ein Bogen mit einem kleinen Haken am Ansatz, nicht ganz gleichmäßig.
+  - Hinter der Klinge klafft der Schnitt sofort etwa zur Hälfte auf, dann langsam weiter (kalter Teig). Die Haut rutscht nach beiden Seiten.
+  - Die ferne Kante hängt über, darunter ist der Schnitt schwarz. Die Schnittfläche ist feuchter Teig, dunkler als die bemehlte Haut.
+  - Das Mehl reißt an beiden Rändern in kurzen Rissen quer zum Schnitt, unregelmäßig verteilt.
+  - 3,5–4,3 s: Die Klinge hebt ab. Bis 5,5 s gibt der Schnitt noch etwas nach.
+- Der Film endet, wo der Laib der Startseite anfängt.
+- Grenze: Punkte unter der Klinge lassen sich nicht ausblenden. Deshalb ist das Werkzeug schwarz, so scheint nichts durch.
+
 ## Technik
 
 - Ein Baukasten macht die Technik des Laibs allgemein: `src/aesthetik/nacht/grafiken/make/stipple-kit.mjs`. Eine Szene beschreibt Bewegungen (Kurven über die Zeit), Orte der Punkte und die Dunkelheit je Ort und Zeit. Der Baukasten verteilt die Punkte, rechnet je Punkt Weg und Zeitspanne und schreibt Punkte-Datei und Endbild.
@@ -97,8 +111,9 @@ Nicht gewählt:
 | N2-01b Starter, fällt | 13 200 | 67 kB | 37 kB | 8,5 s | 400 × 540 |
 | N2-02 Krume | 19 100 | 124 kB | 71 kB | 7,0 s | 760 × 460 |
 | N2-03 Sieb | 24 600 | 170 kB | 65 kB | 7,5 s | 480 × 572 |
+| N2-04 Einschneiden | 16 900 | 77 kB | 68 kB | 5,5 s | 760 × 600 |
 
-- Bildrate: gemessen in Chromium bei 390 px Breite, 3-facher Pixeldichte und 4-fach gedrosseltem Prozessor. Alle vier Filme laufen mit 60 Bildern pro Sekunde (Median 16,7 ms, 95 % unter 16,8 ms). Ein echtes Handy und Safari sind nicht gemessen.
+- Bildrate: gemessen in Chromium bei 390 px Breite, 3-facher Pixeldichte und 4-fach gedrosseltem Prozessor. Alle Filme laufen mit 60 Bildern pro Sekunde (Median 16,7 ms, 95 % unter 16,8 ms). Ein echtes Handy und Safari sind nicht gemessen.
 - Die Zeichenfläche ist höchstens doppelt so groß wie der Rahmen (am Handy bis 960 × 1144 Punkte).
 - Geladen wird nur die Datei der Seite, auf der die Grafik steht, und erst, wenn sie gebraucht wird.
 
@@ -108,6 +123,7 @@ Nicht gewählt:
 - N2-01: `StarterJar.astro` behält die Zeilen und bekommt den Film an Stelle der Zeichen. Die drei Zeilen müssen mit dem Film mitlaufen (blau wird die Zeile, bei der der Film gerade ist). Die Marken „start“ und „×2“ bleiben als Text neben dem Glas. Das Glas der Startseite (Starter-Block) wäre mitbetroffen: gleiche Komponente.
 - N2-02: `PhotoPlaceholder` an den großen Orten bekommt für die Krume die Grafik. Eine Zeile Bildunterschrift ist zu schreiben (Entwurf auf der Testseite).
 - N2-03: am Handy unter den Kopftext der Mehl-Seite. Am Desktop braucht es einen Platz; der Kopf ist mit der Zeichnung besetzt.
+- N2-04: im Arbeitsplan am Backschritt (`bake: true`), über oder neben dem Schritttext. Dort steht heute die Zeichnung des Schritts; zu klären ist, ob der Film dazukommt oder sie ersetzt.
 - Bildvergleiche der betroffenen Seiten sind danach zu erneuern.
 
 ## Grenzen
@@ -123,5 +139,6 @@ Nicht gewählt:
 3. Starter: Gummiband am Stand, bleibt es? (ja / nein)
 4. Krume: im Krume-Rahmen, solange das Foto fehlt, neben dem Backschritt, oder beides? (rahmen / backschritt / beides / nein)
 5. Sieb: auf die Mehl-Seite? (handy / handy und desktop / nein)
-6. Welche der drei zuerst einbauen? (01 / 02 / 03)
-7. Ein viertes Motiv? Vorschlag: die Klinge schneidet den Teigling ein. (ja / nein)
+6. Welche zuerst einbauen? (01 / 02 / 03 / 04)
+7. Einschneiden: an den Backschritt im Arbeitsplan? (ja / nein)
+8. Einschneiden: Klinge und Griff schwarz, passt das? (ja / heller)

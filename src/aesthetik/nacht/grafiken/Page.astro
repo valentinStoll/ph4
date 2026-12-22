@@ -2,9 +2,9 @@
 /**
  * Test page /aesthetik/nacht/grafiken/ (night round, order 2; Valentin,
  * 2026-12-22: "Weitere Grafiken wie der Laib: 3–4 Stück, mit Animation. Die
- * Motive suchst du aus."). Three motifs in the dots of the loaf, each with
+ * Motive suchst du aus."). Four motifs in the dots of the loaf, each with
  * one film that follows the real process: the starter in its jar (two
- * endings, a and b), the crumb, the sieve. Plan: docs/aesthetik/nacht/grafiken.md.
+ * endings, a and b), the crumb, the sieve, the score. Plan: docs/aesthetik/nacht/grafiken.md.
  *
  * The route exists only in `astro dev` and in the aesthetics build. "Heute"
  * shows the real components of the site, unchanged; the places the films
@@ -17,7 +17,7 @@ import StarterJar from '../../../components/StarterJar.astro';
 import PhotoPlaceholder from '../../../components/PhotoPlaceholder.astro';
 import DrawingPatterns from '../../../components/DrawingPatterns.astro';
 import SieveDiagram from '../../../components/flour-page/SieveDiagram.astro';
-import { getStarter } from '../../../lib/recipes';
+import { getSortedRecipes, getStarter } from '../../../lib/recipes';
 import { withBase } from '../../../lib/url';
 import photoStarter from '../../../assets/photos/starter-glas.jpg';
 import photoCrumb from '../../../assets/photos/weizenbrot-krume-mittig.jpg';
@@ -26,13 +26,20 @@ import dotsStarterA from './assets/starter-a.bin?url';
 import dotsStarterB from './assets/starter-b.bin?url';
 import dotsCrumb from './assets/krume.bin?url';
 import dotsSieve from './assets/sieb.bin?url';
+import dotsScore from './assets/schnitt.bin?url';
 import stillStarterA from './assets/starter-a.webp';
 import stillStarterB from './assets/starter-b.webp';
 import stillCrumb from './assets/krume.webp';
 import stillSieve from './assets/sieb.webp';
+import stillScore from './assets/schnitt.webp';
 
 const starter = (await getStarter()).data;
 const stages = starter.jarStages;
+
+/** The bake step of the wheat bread, as the work plan writes it: the step that scores. */
+const wheatBread = (await getSortedRecipes()).find((entry) => entry.data.code === 'BR-01');
+const bakeStep = wheatBread?.data.plans[0]?.steps.find((step) => step.bake);
+if (!bakeStep) throw new Error('grafiken: BR-01 has no bake step');
 
 /** Where the band and the doubled level meet the jar's right wall (make/scene-starter.mjs). */
 const JAR_MARKS = { wall: 83.5, start: 67.6, doubled: 48 };
@@ -42,6 +49,7 @@ const PROPOSALS = [
   { id: 'N2-01', anchor: 'starter', title: 'Starter im Glas', place: 'Starter-Seite, Kopf' },
   { id: 'N2-02', anchor: 'krume', title: 'Krume', place: 'Rezeptseite, Krume-Rahmen' },
   { id: 'N2-03', anchor: 'sieb', title: 'Sieb', place: 'Mehl-Seite, Kopf' },
+  { id: 'N2-04', anchor: 'schnitt', title: 'Einschneiden', place: 'Rezeptseite, Backschritt' },
 ];
 
 /** File sizes and dots, from make/make.mjs; frame time measured in tests (docs/aesthetik/nacht/grafiken.md). */
@@ -57,12 +65,13 @@ const NUMBERS = [
   { name: 'N2-01b Starter, fällt', dots: '13 200', file: '67 kB', still: '37 kB', time: '8,5 s' },
   { name: 'N2-02 Krume', dots: '19 100', file: '124 kB', still: '71 kB', time: '7,0 s' },
   { name: 'N2-03 Sieb', dots: '24 600', file: '170 kB', still: '65 kB', time: '7,5 s' },
+  { name: 'N2-04 Einschneiden', dots: '16 900', file: '77 kB', still: '68 kB', time: '5,5 s' },
 ];
 ---
 
 <BaseLayout
   title="Grafiken wie der Laib"
-  description="Testseite: drei weitere Punkt-Grafiken mit Animation."
+  description="Testseite: vier weitere Punkt-Grafiken mit Animation."
   noindex
 >
   <DrawingPatterns />
@@ -74,7 +83,7 @@ const NUMBERS = [
       </p>
       <h1 class="grafiken__title">Grafiken wie der Laib</h1>
       <p class="grafiken__lead">
-        Drei weitere Motive in den Punkten des Laibs. Jedes zeigt einen echten Vorgang und spielt
+        Vier weitere Motive in den Punkten des Laibs. Jedes zeigt einen echten Vorgang und spielt
         einmal, sobald es im Bild ist. Antippen spielt es neu. Bei reduzierter Bewegung steht das
         Endbild.
         <span class="draft-tag">entwurf</span>
@@ -325,6 +334,57 @@ const NUMBERS = [
       </div>
     </section>
 
+    <!-- N2-04 -->
+    <section class="grafiken__section" id="schnitt" aria-labelledby="schnitt-titel">
+      <p class="t-mono grafiken__id">N2-04</p>
+      <h2 class="grafiken__name" id="schnitt-titel">
+        Einschneiden
+      </h2>
+      <div class="grafiken__text">
+        <p>
+          Der Teigling, gestürzt und bemehlt, von schräg oben. Die Klinge kommt flach von links,
+          zieht in einem Zug durch die Haut und hebt ab. Der Schnitt ist ein Bogen, nicht mit dem
+          Lineal gezogen. Hinter der Klinge gibt die Haut nach: Der Schnitt klafft sofort ein wenig,
+          dann langsam weiter. Das Mehl dehnt sich nicht mit und reißt an den Rändern.
+          <span class="draft-tag">entwurf</span>
+        </p>
+        <p>
+          Ort: der Backschritt im Arbeitsplan, dort steht „einschneiden“. Der Film endet, wo der
+          Laib der Startseite anfängt. Aufwand: klein. Das Werkzeug ist schwarz, wie das Gummiband
+          am Glas.
+        </p>
+      </div>
+
+      <div class="grafiken__pair">
+        <figure class="grafiken__side">
+          <figcaption class="t-mono grafiken__label">heute · backschritt, weizenbrot</figcaption>
+          <div class="step-mock">
+            <p class="t-mono step-mock__phase">
+              {bakeStep.phase} · {bakeStep.duration}
+            </p>
+            <p class="step-mock__text">{bakeStep.text}</p>
+          </div>
+        </figure>
+
+        <figure class="grafiken__side" data-proposal="N2-04">
+          <figcaption class="t-mono grafiken__label">N2-04 · 5,5 s</figcaption>
+          <div class="step-mock">
+            <p class="t-mono step-mock__phase">
+              {bakeStep.phase} · {bakeStep.duration}
+            </p>
+            <StippleFilm
+              dots={dotsScore}
+              still={stillScore.src}
+              width={760}
+              height={600}
+              label="Gestippelter Teigling von oben: Eine Klinge zieht einen gebogenen Schnitt, der sich öffnet"
+            />
+            <p class="step-mock__text">{bakeStep.text}</p>
+          </div>
+        </figure>
+      </div>
+    </section>
+
     <section class="grafiken__section" id="zahlen" aria-labelledby="zahlen-titel">
       <h2 class="grafiken__name" id="zahlen-titel">
         Zahlen
@@ -354,7 +414,7 @@ const NUMBERS = [
         </table>
       </div>
       <p class="grafiken__lead">
-        Alle drei sind kleiner als der Laib. Geladen wird nur die Datei der Seite, auf der die
+        Alle vier sind kleiner als der Laib. Geladen wird nur die Datei der Seite, auf der die
         Grafik steht. Ein Bild rechnet auch auf einem langsamen Handy in wenigen Millisekunden; die
         Messung steht im Plan.
         <span class="draft-tag">entwurf</span>
@@ -376,8 +436,9 @@ const NUMBERS = [
           (rahmen / backschritt / beides / nein)
         </li>
         <li>Sieb: auf die Mehl-Seite? (handy / handy und desktop / nein)</li>
-        <li>Welche der drei zuerst einbauen? (01 / 02 / 03)</li>
-        <li>Ein viertes Motiv? Vorschlag: die Klinge schneidet den Teigling ein. (ja / nein)</li>
+        <li>Welche zuerst einbauen? (01 / 02 / 03 / 04)</li>
+        <li>Einschneiden: an den Backschritt im Arbeitsplan? (ja / nein)</li>
+        <li>Einschneiden: Klinge und Griff schwarz, passt das? (ja / heller)</li>
       </ol>
     </section>
   </div>
@@ -603,6 +664,15 @@ const NUMBERS = [
   .crumb-mock__tag {
     padding: 2px 6px;
     border: var(--rule-thin) solid var(--ink);
+  }
+
+  /* N2-04: one step of the work plan, as the recipe page sets it. */
+  .step-mock {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 560px;
+    padding-top: var(--space-xs);
+    border-top: var(--rule) solid var(--ink);
   }
 
   /* N2-03: the sieve with its two words. */
