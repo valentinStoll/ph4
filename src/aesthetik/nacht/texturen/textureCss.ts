@@ -57,7 +57,7 @@ function wallOnGridRules(image: string): string {
   background-size: var(--tex-panel-tile) var(--tex-panel-tile) !important;
   background-position: calc(50% + var(--tex-panel-tile) * ${0.5 - PANEL_JOINT}) 0 !important;
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
   html {
     --tex-panel-tile: 1800px;
     background-position: calc(var(--page-margin) - var(--tex-panel-tile) * ${PANEL_JOINT}) 0 !important;
