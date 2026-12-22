@@ -1761,3 +1761,8 @@ Reihenfolge und Umfang entscheidest du. Am Morgen will ich einen Bericht für al
 - Gates in its copy: both builds clean, check 0/0/0, prettier, test:content, texte unchanged; affected spec files 1686 + 644 green; pixel regression unchanged; Lighthouse a11y 100.
 - Copies tf2, tf2-*.
 - Orchestrator: final full run on HEAD in $TMPDIR/final-0522.
+
+### Final run and morning report (05:20–05:40)
+- Final run on HEAD (copy final-0522): both builds clean (150 PDFs, 0 warnings), check 0/0/0, prettier, test:content; suite 5857 passed, 3 failed: tag-swing mobile and nacht-handy "ab jetzt" (both green alone), bugs-k starter back link (flaky, 1 in ~36): fixed in 80ad764 (both boxes measured in one pass after fonts.ready), 90/90 green.
+- Morning report: docs/morgenbericht-2026-12-22.md (where to look, what changed on the real site, go-live blockers, open questions, cleanup command).
+- Night round finished; no agent running.
