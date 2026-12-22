@@ -1828,3 +1828,10 @@ SONSTIGES
 ### Plan
 - L Livegang-Vorbereitung (Opus): Impressum page (name, mail contact hint, noindex, address slot as image, prepared but empty), footer link, domain ph4-sauerteig.de as site URL (base /), licence (MIT for code, exclusions), README licence section, privacy additions from docs/livegang.md as far as factual.
 - P Privacy audit of the whole history and all protocols (Opus, read-only, report only) — starts when a slot is free (cap 3: W2, W3, L running).
+
+### W2 FAQ done
+- Commits b091e55 (register: numbers 01–23 in a 60 px column, kind and code as plain mono right; on phones in one line above the question), 813b3d2 (no questions on recipe pages, "Noch Fragen? →" as before FQ2), a506b80 (Lieblingsbrot and Discard back in Valentin's wording; feeding sentence draft: "Abends den Starter rausstellen und direkt füttern, morgens nochmal füttern und am Nachmittag einmal kurz den Teig machen."), 1d92612, d294a18. SPEC lines landed inside W1's 9d28216.
+- "ging schief" stays black with a 3 px blue mark (blue small type on concrete only 3,85:1). Discard tagged faustregel (proposal). Starter shows 5 questions (06–10).
+- Not changed, near the feeding rule: starter field "fütterung" lacks the second feeding on bake day; Merkhilfe "nächster Morgen · 1:5:5" and "zu früh fertig" describe evening-feed-bake-morning. texte-durchsicht-hinweise Fund 3 now answered (I3).
+- For I3: manifest (FaqItem css, PageQuestions chunk gone, LessonsLink css new, HTML pages).
+- Copy w2. Started P (read-only history audit).
