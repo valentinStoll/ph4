@@ -79,13 +79,13 @@ export const ABOUT = {
  * work-plan step marked `bake: true`; none at 1× (the plan's time applies).
  * Neutral on loaf count: "2×" may be two loaves or one big one.
  */
+// Valentin's text pass (2026-12-22): wording confirmed (the baker check of
+// the numbers is still open, docs part 3).
 export const BAKE_TIME_HINTS: Partial<Record<ScaleFactor, string>> = {
-  // TODO(valentin): confirm wording
-  0.5: 'TODO(valentin): backzeit grob 10–15 min kürzer',
-  // New step (2026-12-19): no number is known for it yet, so none is made up.
-  0.75: 'TODO(valentin): backzeit etwas kürzer',
-  1.5: 'TODO(valentin): backzeit grob 10 min länger',
-  2: 'TODO(valentin): backzeit grob 15–20 min länger',
+  0.5: 'backzeit grob 10–15 min kürzer',
+  0.75: 'backzeit etwas kürzer',
+  1.5: 'backzeit grob 10 min länger',
+  2: 'backzeit grob 15–20 min länger',
 };
 
 /**

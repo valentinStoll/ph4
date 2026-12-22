@@ -96,7 +96,8 @@ export function formatYield(
 export const BASKET_HINTS: Record<number, string> = {
   0.5: 'kleinerer gärkorb',
   0.75: 'gärkorb oval 25 × 15 cm',
-  1.5: 'größerer gärkorb',
+  // Valentin's text pass (2026-12-22).
+  1.5: 'größerer gärkorb, größerer topf',
   2: '2 gärkörbe',
 };
 
