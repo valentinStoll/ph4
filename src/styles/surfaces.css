@@ -92,13 +92,16 @@ html:root
 }
 
 /* The millimetre paper keeps its grid; the flour replaces the fine paper fibre
-   under a lighter white wash (45 % instead of 62 %, so the grain shows). */
+   under a lighter white wash (45 % instead of 62 %, so the grain shows).
+   F-E4b (Valentin, 2026-12-22: "F-E4b übernehmen"): the grid is printed, not
+   white, and very faint (2.5 % ink the fine lines, 5 % the coarse ones), and
+   it does not begin at the edge: the sheet was cut somewhere in the pattern. */
 html:root :is(.mm-paper, .object-tag__face, .object-tag__cut) {
   background:
-    linear-gradient(rgba(255, 255, 255, 0.6) 1px, transparent 1px) 0 0 / 8px 8px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.6) 1px, transparent 1px) 0 0 / 8px 8px,
-    linear-gradient(rgba(255, 255, 255, 0.95) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.95) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(rgb(10 10 10 / 0.025) 1px, transparent 1px) 3px 5px / 8px 8px,
+    linear-gradient(90deg, rgb(10 10 10 / 0.025) 1px, transparent 1px) 3px 5px / 8px 8px,
+    linear-gradient(rgb(10 10 10 / 0.05) 1px, transparent 1px) 27px 21px / 40px 40px,
+    linear-gradient(90deg, rgb(10 10 10 / 0.05) 1px, transparent 1px) 27px 21px / 40px 40px,
     linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)),
     var(--texture-sheet-flour) 0 0 / var(--tile-sheet-flour) var(--tile-sheet-flour) var(--sheet);
   background-blend-mode: normal, normal, normal, normal, normal, multiply;
