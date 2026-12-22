@@ -25,12 +25,16 @@ const roundedBoxes = (page: Page) =>
     return [...found].sort();
   });
 
-aesthetikTest('without ?stil= the cards of the flour sheet are rounded', async ({ page }) => {
-  // The flour sheet is the flour page since 2026-12-21.
-  await page.goto(`${HOME}mehl/`);
-  const rounded = await roundedBoxes(page);
-  expect(rounded).toContain('menu-card');
-});
+aesthetikTest(
+  'without ?stil= the cards of the flour sheet are square (Z-04b)',
+  async ({ page }) => {
+    // The flour sheet is the flour page since 2026-12-21. Z-04b (Valentin,
+    // 2026-12-22: "Übernehmen: … Z-04b"): the cards are square on every page.
+    await page.goto(`${HOME}mehl/`);
+    const rounded = await roundedBoxes(page);
+    expect(rounded).not.toContain('menu-card');
+  },
+);
 
 for (const version of builtVersions(2209)) {
   aesthetikTest.describe(`?stil=2209${version}`, () => {

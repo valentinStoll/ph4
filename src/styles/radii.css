@@ -27,10 +27,16 @@
  * the own radius, and the own radius otherwise.
  */
 
+/*
+ * Z-04b (Valentin, 2026-12-22: "Übernehmen: … Z-04b"): the cards are square
+ * on every page. This takes back the round cards of round 7 (block 42); the
+ * concentric machinery stays, so a radius set again here rounds every nested
+ * box consistently. With 0 every concentric radius below is 0.
+ */
 :root {
-  /* Own default radii (the only rounded boxes are the menu cards). */
-  --radius-card: 20px;
-  --radius-row: 12px; /* hover area of a card row */
+  /* Own default radii (the menu cards were the only rounded boxes). */
+  --radius-card: 0px;
+  --radius-row: 0px; /* hover area of a card row */
   --radius-frame: 0px; /* 2px ink frames (photos, video) are square on their own */
 }
 

@@ -37,6 +37,20 @@
   transform: translate(-50%, calc(-100% - var(--morph-top) - 4px));
 }
 
+/*
+ * N7-03 b (Valentin, 2026-12-22: "N7-03 nur b, kein mitlaufendes Menü"): on
+ * phones the menu stands at the top of the page and scrolls away with it;
+ * the bottom belongs to the parts list alone. It no longer hides on scroll
+ * (the class the script sets has no effect here).
+ */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+  .morph-nav,
+  .morph-nav.morph-nav--hidden {
+    position: absolute;
+    transform: translateX(-50%);
+  }
+}
+
 .morph-nav__frame {
   display: flex;
   flex-direction: column;

@@ -1,0 +1,113 @@
+/*
+ * Surfaces and rules of the site (night round, built in 2026-12-22 from
+ * Valentin's decisions). Imported by global.css only, so the PDF sheets
+ * (which import tokens.css alone) keep their own greys and paper.
+ *
+ *   Z-04  every rule is ink: 2px where a part begins or a thing is framed,
+ *         1px between rows (/aesthetik/nacht/zwanzig-prozent/).
+ *   N9-07 selected text is dusted with flour (/aesthetik/nacht/details/).
+ *   T-07  flour as paper under every sheet, T-10 flour dust on the black
+ *         heads and the type plate (/aesthetik/nacht/texturen/). Tiles: CC0,
+ *         see CONTENT-LICENSE.md. The wall stays as it is ("Der Hintergrund
+ *         bleibt, wie er heute ist"); the drawing fields have their own
+ *         blueprint paper (K-4, step-frame.css).
+ */
+
+/* ---------- Z-04: rules in ink (Valentin: "Übernehmen: … Z-04b") ---------- */
+:root {
+  --rule-soft: var(--ink);
+  --rule-soft-sheet: var(--ink);
+}
+
+/* The questions are rows: 1px, on every width. */
+html:root .faq-item {
+  border-top-width: var(--rule-thin);
+}
+
+html:root :is(.menu-card, .bread__variants, .bread__variant, .recipe-row__img) {
+  border-color: var(--ink);
+}
+
+/* Dotted still leads from the name to the value; now in ink. */
+html:root .menu-card__leader {
+  border-bottom: var(--rule-thin) dotted var(--ink);
+}
+
+html:root .photo-placeholder {
+  border-color: var(--ink);
+}
+
+/* ---------- N9-07: selection (Valentin: "Ja: … N9-07") ---------- */
+/* On the wall and on black: paper white. On a sheet: ink with paper type. */
+::selection {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+:is(.mm-paper, .site-footer, .home-sheet, .menu-card, .equipment-sheet, .recipe-pdf__sheet)
+  ::selection,
+:is(
+  .mm-paper,
+  .site-footer,
+  .home-sheet,
+  .menu-card,
+  .equipment-sheet,
+  .recipe-pdf__sheet
+)::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- T-07: flour as paper (Valentin: "Übernehmen: T-07") ---------- */
+/*
+ * Poly Haven "Flour" (CC0), a grey 1024px tile shown at 640px, laid over the
+ * sheet colour with multiply: the tone stays the sheet's, the grain is flour.
+ */
+:root {
+  --texture-sheet-flour: image-set(
+    url('/assets/textures/sheet-flour.avif') type('image/avif'),
+    url('/assets/textures/sheet-flour.webp') type('image/webp')
+  );
+  --texture-ink-flour-dust: image-set(
+    url('/assets/textures/ink-flour-dust.avif') type('image/avif'),
+    url('/assets/textures/ink-flour-dust.webp') type('image/webp')
+  );
+  --tile-sheet-flour: 640px;
+}
+
+html:root
+  :is(
+    .site-footer,
+    .home-sheet,
+    .menu-card,
+    .equipment-sheet,
+    .recipe-pdf__sheet,
+    .detail-photo:not(:has(> .photo-placeholder)),
+    .detail-photo:not(:has(> .photo-placeholder)) .detail-photo__caption,
+    .photo-placeholder:not(.recipe-hero__photo *, .detail-photo > *)
+  ) {
+  background-image: var(--texture-sheet-flour);
+  background-size: var(--tile-sheet-flour) var(--tile-sheet-flour);
+  background-blend-mode: multiply;
+}
+
+/* The millimetre paper keeps its grid; the flour replaces the fine paper fibre
+   under a lighter white wash (45 % instead of 62 %, so the grain shows). */
+html:root :is(.mm-paper, .object-tag__face, .object-tag__cut) {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.6) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.6) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(rgba(255, 255, 255, 0.95) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.95) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)),
+    var(--texture-sheet-flour) 0 0 / var(--tile-sheet-flour) var(--tile-sheet-flour) var(--sheet);
+  background-blend-mode: normal, normal, normal, normal, normal, multiply;
+}
+
+/* ---------- T-10: flour dust on black (Valentin: "Übernehmen: … T-10") ---------- */
+/* Poly Haven "Macro Flour" (CC0): only the fine grain, light on black (screen). */
+html:root :is(.parts-list__head, .step-graphic__caption, .type-plate__face) {
+  background-image: var(--texture-ink-flour-dust);
+  background-size: 1024px 1024px;
+  background-blend-mode: screen;
+}

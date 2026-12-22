@@ -187,6 +187,9 @@ test('every page type offers a way home (wordmark and footer links)', async ({ p
 });
 
 test('hides on scroll down, returns on scroll up', async ({ page }) => {
+  // N7-03 b (Valentin, 2026-12-22: "N7-03 nur b, kein mitlaufendes Menü"): on
+  // phones the menu stands at the top of the page and scrolls away with it.
+  test.skip(page.viewportSize()!.width < 768, 'phones: the menu does not travel (N7-03 b)');
   // Make sure the page is long enough to scroll.
   await page.evaluate(() => {
     document.querySelector('main')!.style.minHeight = '3000px';

@@ -15,9 +15,21 @@
 
 The code that renders, animates or lays out these parts is MIT licensed; the parts themselves are not.
 
-## Not yet clarified
+## Textures from the design handoff (source name still to add)
 
-- **Textures on the site** (`public/assets/concrete-a.*`, `concrete-b.*`, `paper-fine.jpg`, `wear-fine.png`, `wear-coarse.png`, `dither-*.png`, `stipple-sprite.*`, `grade-sprite.jpg`, `public/pdf/concrete-print.jpg`): origin not documented (they came with the design handoff). Not covered by the MIT licence until their source is confirmed. TODO(valentin)
+- **Textures on the site** (`public/assets/concrete-a.*`, `concrete-b.*`, `paper-fine.jpg`, `wear-fine.png`, `wear-coarse.png`, `dither-*.png`, `stipple-sprite.*`, `grade-sprite.jpg`, `public/pdf/concrete-print.jpg`): they came with the design handoff. Valentin, 2026-12-22: "Die heutigen Texturen stammen von einer Seite, deren Texturen man verwenden darf." So they may be used on this site. They are not covered by the MIT licence; the licence of that source applies. Name and licence of the source: TODO(valentin).
+
+## Textures on the site under CC0
+
+Creative Commons CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/), no attribution required. Converted to grey tiles (`src/aesthetik/nacht/texturen/make-textures.mjs`); details per file in `src/aesthetik/nacht/texturen/QUELLEN.md`.
+
+| File | Used for | Source | Author |
+| --- | --- | --- | --- |
+| `public/assets/textures/sheet-flour.*` | T-07, flour as paper under every sheet | Poly Haven "Flour", https://polyhaven.com/a/flour | Jenelle van Heerden |
+| `public/assets/textures/ink-flour-dust.*` | T-10, flour dust on the black heads and the type plate | Poly Haven "Macro Flour", https://polyhaven.com/a/macro_flour | Jenelle van Heerden (photo), Dario Barresi (processing) |
+| `public/assets/textures/sheet-kraft.*` | K-4, blueprint paper of the work-step drawings | ambientCG "Paper 006", https://ambientcg.com/a/Paper006 | ambientCG |
+
+Licence pages, checked 2026-12-22: https://polyhaven.com/license and https://docs.ambientcg.com/license/.
 
 ## Third-party material (own licences)
 
