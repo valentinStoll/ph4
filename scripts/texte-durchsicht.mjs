@@ -451,6 +451,9 @@ const WORDING_ORT = /Randnotiz|Satz|Absatz|Überschrift|Zeile darunter|Text\b|Ha
 const isContentPath = (p) => p?.startsWith('src/content/');
 /** Rows of the list that describe a rare case or stand for other texts. */
 const SPECIAL_CASE = /solange|ohne Datei|ohne JavaScript|\(siehe /;
+/** A placeholder the build leaves out until Valentin's value is there (TF: no TODO visible to readers). */
+const hiddenPlaceholder = (row) =>
+  !row.inBuild && /TODO\(valentin\)/.test(row.text) && !SPECIAL_CASE.test(row.ort + ' ' + row.text);
 
 const rows = [];
 for (const g of groups) {
@@ -825,7 +828,11 @@ for (const row of rows) {
     row.hints.push(
       'Livegang (docs/livegang.md): das TODO ist heute auf der Seite sichtbar. Vor dem Livegang ersetzen.',
     );
-  if (!row.inBuild && SPECIAL_CASE.test(row.ort + ' ' + row.text))
+  if (hiddenPlaceholder(row))
+    row.hints.push(
+      'Steht heute nicht auf der Seite: Solange dein Text oder Wert fehlt, lässt der Build die Stelle weg (kein sichtbares TODO). Was du hier einträgst, kommt an diese Stelle.',
+    );
+  else if (!row.inBuild && SPECIAL_CASE.test(row.ort + ' ' + row.text))
     row.hints.push('Erscheint nur in einem Sonderfall und steht heute auf keiner Seite.');
   else if (!row.inBuild)
     row.hints.push(
@@ -943,7 +950,9 @@ const withFindings = count((r) =>
 );
 const visible = rows.filter((r) => r.visibleDraft || r.visibleTodo);
 const fromBuild = count((r) => r.origin === 'build');
-const notInBuild = rows.filter((r) => !r.inBuild && !SPECIAL_CASE.test(r.ort + ' ' + r.text));
+const notInBuild = rows.filter(
+  (r) => !r.inBuild && !hiddenPlaceholder(r) && !SPECIAL_CASE.test(r.ort + ' ' + r.text),
+);
 const srcRef = (r) =>
   r.path ? `\`${r.path}${r.line ? `:${r.line}` : ''}\`` : 'Quelle nicht gefunden';
 
@@ -958,6 +967,7 @@ out.push(
   `Stand: ${new Date().toISOString().slice(0, 10)}, Build von \`${gitHead()}\`. Alle Texte, die man auf pH4 liest oder hört, nach Seiten in Lesereihenfolge. Geändert wird nichts an der Seite; dieses Dokument ist nur zum Durchsehen und Eintragen.`,
 );
 out.push('');
+out.push(...proposalSummary());
 out.push('## So gehst du vor');
 out.push('');
 out.push(
@@ -998,7 +1008,7 @@ out.push(
 );
 out.push(`- technisches Label: ${count((r) => r.state === STATUS_LABEL)}`);
 out.push(
-  `- Texte mit Hinweisen: **${withHints}** (davon ${withFindings} mit einem Fund der Bäcker-Prüfung)`,
+  `- Texte mit Hinweisen: **${withHints}** (davon ${withFindings} mit einem Fund der Bäcker-Prüfung oder der Gesamt-Durchsicht)`,
 );
 out.push(`- heute sichtbare Entwürfe: **${visible.length}**`);
 out.push('');
@@ -1157,4 +1167,108 @@ function gitHead() {
   } catch {
     return 'unbekannt';
   }
+}
+
+/**
+ * Section "Wo ich Vorschläge gemacht habe" (TX2): how many texts carry a
+ * proposal, per page, and the ten most important ones with a short reason.
+ * Counts come from the proposals kept in the document; an id of the top list
+ * that no longer exists is left out and reported on the console.
+ */
+function proposalSummary() {
+  const TOP_PROPOSALS = [
+    {
+      id: 'ALL.site.site_notes.closing',
+      why: 'Die Küchentemperatur zu deinen Zeiten fehlt (Bäcker-Prüfung, Fund 1). Ein Satz am Schlusssatz löst es für alle Rezepte. Die Zahl setzt du ein.',
+    },
+    {
+      id: 'BR-01.plans.tag.steps.01.text',
+      why: 'Plan „An einem Tag“: Die Fütterung am Vorabend fehlt (Fund 2). Derselbe Vorschlag steht bei allen 7 Rezepten.',
+    },
+    {
+      id: 'BR-03.title',
+      why: '„Roggenmischbrot“ ist der einzige Fund mit „falsch“ (Fund 10): Vorschlag „Weizenmischbrot“ oder „Mischbrot mit Roggen“, an allen Stellen mit dem Namen.',
+    },
+    {
+      id: 'MH-00.mehle.fineprint',
+      why: 'Der Leitsatz der Mehl-Seite gilt nur für helles Weizenmehl (Fund 26). Dazu gehört der Satz im Kopf:',
+      more: ['MH-00.site.flour_page.protein'],
+    },
+    {
+      id: 'BR-04.plans.nacht.steps.02.text',
+      why: 'Saatenbrot über Nacht: Das Quellstück steht rund 17 h warm (Fund 14). Vorschlag 1 stellt es kühl, Vorschlag 2 setzt es erst morgens an.',
+    },
+    {
+      id: 'BR-05.plans.tag.steps.02.text',
+      why: 'Toast: Das Kochstück vom Vorabend gehört in den Kühlschrank (Fund 17).',
+    },
+    {
+      id: 'BR-05.plans.nacht.steps.09.text',
+      why: 'Toast über Nacht: 1–2 h am Morgen sind wahrscheinlich knapp (Fund 16). Der Vorschlag stellt die Höhe als Ziel nach vorn und lässt deine Zeit stehen.',
+    },
+    {
+      id: 'BR-07.plans.tag.steps.05.text',
+      why: 'Ciabatta: +70 % in etwa 4 h passen nicht zu den anderen Rezepten (Fund 21). Vorschlag „Stockgare warm“ mit deiner Temperatur.',
+    },
+    {
+      id: 'START.faq.entries.06.answer',
+      why: 'Fragen: Es fehlt, wann ein Starter wirklich weg muss (Fund 25). Dazu die Kerntemperatur als Zahl (Fund 29):',
+      more: ['START.faq.entries.19.answer'],
+    },
+    {
+      id: 'BR-06.loaf.sizeplaceholder',
+      why: 'Maße von Focaccia und Ciabatta: Seit TF steht auf der Seite keine Maßzeile mehr, solange die Maße fehlen; das TODO steht nur noch in der Rezeptdatei. Deine Maße fehlen weiter. Ebenso fehlt der Tipp in drei PDFs (sie erscheinen bis dahin ohne Tipp):',
+      more: [
+        'BR-07.loaf.sizeplaceholder',
+        'PDF.br-05-sauerteig-toast-an.tipp',
+        'PDF.br-06-focaccia-an-einem.tipp',
+        'PDF.br-07-ciabatta-an-einem.tipp',
+      ],
+    },
+  ];
+  const link = (id) => `[\`${id}\`](#${anchor(id)})`;
+  const hasProposal = (r) => Boolean(kept.get(r.id) && proposalText(kept.get(r.id).proposals, 1));
+  const perPage = new Map();
+  for (const r of rows) {
+    const page = pageTitle(r.group);
+    const entry = perPage.get(page) ?? { withProposal: 0, all: 0 };
+    entry.all += 1;
+    if (hasProposal(r)) entry.withProposal += 1;
+    perPage.set(page, entry);
+  }
+  const withProposal = rows.filter(hasProposal);
+  const distinct = new Set(
+    withProposal.map((r) => `${r.text}\u0000${proposalText(kept.get(r.id).proposals, 1)}`),
+  ).size;
+  const missing = [];
+  const known = (id) => ids.has(id) || (missing.push(id), false);
+  const lines = [
+    '## Wo ich Vorschläge gemacht habe',
+    '',
+    `Vorschläge stehen bei **${withProposal.length} von ${total} Texten**. Viele Sätze stehen wortgleich in mehreren Rezepten, es sind deshalb nur ${distinct} verschiedene Formulierungen. Alle anderen Texte haben keinen Vorschlag, weil ich dort keinen Bedarf sehe.`,
+    '',
+    '- Vorschlag 1 ist immer die kleinste Änderung, Vorschlag 2 (wenn es einen gibt) die freiere Fassung.',
+    '- ‹deine …› in einem Vorschlag heißt: Hier fehlt ein Wert, den nur du kennst. Ich habe keine Zahl erfunden.',
+    '- Mengen, Zeiten und Temperaturen sind in allen Vorschlägen unverändert.',
+    '- Wo keine Prüfung etwas gesagt hatte, steht der Grund für den Vorschlag unter „Hinweise“ („Textvorschlag, Grund …“).',
+    '- Schnell finden: im Dokument nach „Vorschlag 1:“ suchen, oder in der Tabelle die Spalte `vorschlag_1` filtern.',
+    '',
+    '| Seite | Texte mit Vorschlag | Texte gesamt |',
+    '| --- | --- | --- |',
+    ...[...perPage].map(([page, n]) => `| ${page} | ${n.withProposal} | ${n.all} |`),
+    '',
+    'Die 10 wichtigsten:',
+    '',
+  ];
+  let n = 0;
+  for (const { id, why, more = [] } of TOP_PROPOSALS) {
+    if (!known(id)) continue;
+    const extra = more.filter(known);
+    n += 1;
+    lines.push(`${n}. ${link(id)}: ${why}${extra.length ? ' ' + extra.map(link).join(', ') : ''}`);
+  }
+  lines.push('');
+  if (missing.length)
+    console.warn(`texte-durchsicht: summary ids no longer in the document: ${missing.join(', ')}`);
+  return lines;
 }

@@ -11,6 +11,7 @@
 
 const BP = 'Bäcker-Prüfung (docs/baecker-pruefung.md)';
 const TP = 'Textvorschlag';
+const GD = 'Durchsicht (docs/durchsicht.md, Gesamt-Durchsicht GD)';
 
 /** @type {{ source: string, no: string, severity: string, summary: string, match: { pages: string[], text: string, exact?: boolean, ort?: string }[] }[]} */
 export const FINDINGS = [
@@ -479,5 +480,45 @@ export const FINDINGS = [
     severity: 'Grammatik',
     summary: 'Vor „bis“ fehlt ein Komma („warten, bis er verdoppelt ist“).',
     match: [{ pages: ['BR-*'], text: 'warten bis er verdoppelt ist' }],
+  },
+  {
+    source: GD,
+    no: 'Texte 1',
+    severity: 'passt nicht',
+    summary:
+      'Die Notiz steht unter einem Schritt, in dem der Starter schon mit eingemischt wird. Sie passt zu den Broten mit Autolyse, beim Toast nicht.',
+    match: [{ pages: ['BR-05'], text: 'autolyse lasse ich meistens weg' }],
+  },
+  {
+    source: GD,
+    no: 'Texte 2',
+    severity: 'missverständlich',
+    summary:
+      '„angesetzt“ mit dem heutigen Datum liest sich, als sei der Starter heute angesetzt worden. Das Datum war dein Wunsch, das Wort ist noch ein Entwurf.',
+    match: [{ pages: ['ST-00'], text: 'angesetzt', exact: true }],
+  },
+  {
+    source: GD,
+    no: 'Texte 3',
+    severity: 'Darstellung',
+    summary:
+      'In der Handschrift sitzt das „?“ zu hoch und zu weit links und ragt in die Zeile darüber. Das liegt an der Schriftdatei, nicht am Text.',
+    match: [{ pages: ['MH-00'], text: 'im schrank steht?' }],
+  },
+  {
+    source: GD,
+    no: 'Texte 4',
+    severity: 'Darstellung',
+    summary:
+      'Im PDF der Ciabatta steht in der Handschrift „24 0 °C“ mit Lücke. Das liegt an der Schriftdatei (Abstand zwischen 4 und 0), nicht am Text.',
+    match: [{ pages: ['PDF'], text: '240 °C', ort: 'Ciabatta' }],
+  },
+  {
+    source: GD,
+    no: 'Texte 5',
+    severity: 'fehlt',
+    summary:
+      'Der dunkle Streifen des Bildes „Kneten“ hat nur den Titel, die zweite Zeile ist leer. Bei den anderen Bildern steht dort ein Stichwort.',
+    match: [{ pages: ['BR-05'], text: 'Kneten', exact: true, ort: 'Arbeitsplan' }],
   },
 ];
