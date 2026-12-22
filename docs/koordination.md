@@ -21,7 +21,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| EC (Fable) | F4a cast iron, F5a blind emboss, F-E4b faint grid, F-Staub b drifting dust | global styles, BaseLayout, new components, public/assets/textures, CONTENT-LICENSE |
+| I5 Integration (Opus) | open ends of round Anpassungen, baselines, manifest, texts, SPEC, full suite | tests/*, snapshots, scripts/export-texts.mjs, docs/TEXTE.md, docs/SPEC.md, small fixes |
 
 ## Anfragen
 
@@ -31,6 +31,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| EC (Fable) | F-E4b grid, F4a cast-iron plate, F5a blind emboss, F-Staub b drifting dust | 02819d3, 528412b, 78c03ae, b963d3f, 33a5a76 |
 | A3 (Fable) | starter head (tag at heading, plate over row labels), plate field "fütterung"; photo zoom reverted | bd00893, 7247e6f (fecb1a4 reverted by bae5874) |
 | A1 (Fable) | home loaf bigger/heading smaller; scoring film to the schedule heading (a) | ab6089b, 3bcd92f |
 | A2 (Fable) | sieve film moved to the head of /mehl/ | ad22791 |
