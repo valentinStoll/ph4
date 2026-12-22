@@ -241,7 +241,7 @@ a:hover {
     linear-gradient(rgba(255, 255, 255, 0.95) 1px, transparent 1px) 0 0/40px 40px,
     linear-gradient(90deg, rgba(255, 255, 255, 0.95) 1px, transparent 1px) 0 0/40px 40px,
     linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.62)),
-    url('/assets/paper-fine.jpg') 0 0 / var(--tile-paper) var(--tile-paper) var(--sheet);
+    var(--texture-paper-fine) 0 0 / var(--tile-paper) var(--tile-paper) var(--sheet);
 }
 
 /* ---------- Layout ---------- */

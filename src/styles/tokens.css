@@ -145,6 +145,15 @@
   /* Texture tile sizes (SPEC §1 surfaces) */
   --tile-concrete: 1024px;
   --tile-paper: 512px;
+
+  /* Texture files (public/assets/). Component <style> blocks use these
+   * variables instead of url('/assets/…'): Vite rewrites a public URL in a
+   * component style twice under a base path (PH4_BASE=/ph4/) and warns that
+   * the already prefixed URL does not resolve. Here, in a plain stylesheet,
+   * it is prefixed once. */
+  --texture-paper-fine: url('/assets/paper-fine.jpg');
+  --texture-wear-fine: url('/assets/wear-fine.png');
+  --texture-wear-coarse: url('/assets/wear-coarse.png');
 }
 
 @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
