@@ -21,6 +21,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| T5 (Opus) | content answers: FAQ 16, toast overnight, focaccia sentence, durations, toast tin, 18–25, clock check | recipes, faq/general.md, site.ts, flours data |
 | G (Fable, resumed) | finger test panel 1 without "bemehlt", real finger; 404 unrisen home loaf | 11-fingerprobe.astro, src/pages/404.astro, new 404 drawing |
 | V1 (Fable) | home loaf note off the loaf, home bread titles in iron, microscope caption on one line | HomeIntro.astro, home recipe list, surfaces.css, CultureField/starter caption |
 | Z (Fable) | schedule bar plaques in the site's style | ScheduleBar*.astro, ScheduleBar.css, ScheduleChip.astro |
