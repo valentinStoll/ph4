@@ -2487,3 +2487,9 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 > - Lange Brotnamen am Handy: zweizeilig in voller Größe passt.
 > - 320 px brauchen wir nicht. Es reicht, wenn die Seite auf iPhones ab dem iPhone 12 und auf gängigen Android- und Google-Geräten passt, also ab 360 px Breite. Das gilt auch für die Nachtaufgabe.
 > - Backmodus: Lange Schritte dürfen scrollen.
+
+### FAQ build-in decision (Valentin, 2026-12-23 ~05:00, verbatim)
+> FAQ: Bau Zettel 3 (Laborbuch) mit Entwurf C ein.
+> - Statt "gelernt:" steht auf dem Zettel die Kategorie der gewählten Frage, also grundlagen, fail, faustregel oder tipp.
+> - Am Handy wäre es cool, wenn man das Laborbuch auch ein bisschen erkennt. Aber nur, wenn es optisch passt.
+- Sent to FQ (resumed): live build-in; touches HomeLessons/FaqItem/faqTopics only after T5 and M committed.
