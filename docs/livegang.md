@@ -121,7 +121,7 @@ Der wichtigste Punkt: GitHub Pages ist mit einem kostenlosen Konto nur für **ö
 - **/aesthetik/** ist nicht im normalen Build. Sie geht nicht live.
 - **/test/** gibt es nicht mehr (Anpassung A5, 2026-12-22): Testseiten und Test-Schalter sind ausgebaut. `tests/anpassung-a5.spec.ts` prüft das am Build.
 - **Keine fremden Server**: Die gebaute Seite lädt nichts von außen. Einziger externer Link: dein GitHub-Profil.
-- Größe des Ergebnisses: 80 MB (davon 33 MB PDFs). Grenze bei Pages: 1 GB.
+- Größe des Ergebnisses: 59 MB, 660 Dateien (Generalprobe 2, 23.12.). Grenze bei Pages: 1 GB.
 
 ### Zählung aus dem Build (öffentliche Seiten)
 
