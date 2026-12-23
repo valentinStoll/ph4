@@ -21,6 +21,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| K (Opus) | consistency proposals only, patches + before/after | docs/nacht/k-konsistenz.md, docs/nacht/k-vorschlaege/ |
 | H (Fable, resumed) | HP findings S2 S3 S4 K1 K7 + SPEC rules | HomeLessons.css, reveal.ts, home starter rows, FlourOverview, BakeMode.astro CSS, SPEC |
 | FX (Opus) | clear fixes from SP/OG/PF | datenschutz.astro, content/recipes+faq commas, BaseLayout og meta, homeLessons.ts, bakeMode.ts, textures |
 
