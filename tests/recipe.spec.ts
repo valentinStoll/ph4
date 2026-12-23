@@ -172,10 +172,12 @@ test.describe('BR-01', () => {
 
     const workPlan = page.locator('.work-plan__table:not([hidden])');
     await expect(workPlan.locator('.work-plan__number').first()).toHaveText('010');
-    // Mittags has three consecutive steps: one row header spanning all.
+    // Mittags has four consecutive steps: one row header spanning all. The
+    // Stockgare starts 13:45, so it is Mittags too (Valentin, 2026-12-23,
+    // answer 19: Mittags from 12:00, Nachmittags from 14:00).
     await expect(workPlan.locator('.work-plan__phase', { hasText: /^Mittags$/ })).toHaveAttribute(
       'rowspan',
-      '3',
+      '4',
     );
     // Margin notes (round 5, blocks 18/19): one per step note of the default plan.
     const data = YAML.parse(readFileSync(`${RECIPES_DIR}/${BR01}.md`, 'utf8').split(/^---$/m)[1]);

@@ -346,11 +346,12 @@ test.describe('PDF sheet content is derived from the recipe (B-072)', () => {
     // Night round N6-A: the work plan is a table; a phase names its first step.
     const plan = page.locator('[data-fit-zone="arbeitsplan"]');
     await expect(plan).not.toContainText('TODO');
+    // The overnight Stockgare starts 13:45 and is "mittags" (Valentin,
+    // 2026-12-23, answer 19: Mittags from 12:00, Nachmittags from 14:00).
     await expect(page.locator('.za__step--phase .za__phase')).toHaveText([
       'vorabend',
       'morgens',
       'mittags',
-      'nachmittags',
       'abends',
       'tag 2',
     ]);

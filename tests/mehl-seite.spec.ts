@@ -338,9 +338,10 @@ test.describe('flour page', () => {
     await expect(figure.locator('.draft-tag')).toHaveCount(0);
     for (const layout of ['wide', 'medium', 'narrow']) {
       const svg = figure.locator(`svg[data-sieve-layout="${layout}"]`);
-      // The three wheat bags of the finder, by their names there.
+      // The three wheat bags of the finder, by their names there (light label
+      // T65/T55/550 S-Fit as everywhere, Valentin 2026-12-23, answer 21).
       await expect(svg.locator('[data-sieve-flour]')).toHaveText([
-        'T55/T65/550 S-Fit',
+        'T65/T55/550 S-Fit',
         '1050',
         'Weizenvollkorn',
       ]);

@@ -377,7 +377,8 @@ test.describe('what can I bake with my flour', () => {
     await expect(root.getByRole('group', { name: 'im schrank' })).toBeVisible();
     await expect(root.getByRole('checkbox')).toHaveCount(5);
     // The light flour is chosen when the page loads (Valentin, 2026-12-19), the others are not.
-    const light = root.getByRole('checkbox', { name: 'T55/T65/550 S-Fit', exact: true });
+    // Label order T65/T55/550 S-Fit as everywhere (Valentin, 2026-12-23, answer 21).
+    const light = root.getByRole('checkbox', { name: 'T65/T55/550 S-Fit', exact: true });
     await expect(light).toBeChecked();
     for (const name of ['1050', 'Weizenvollkorn', 'Dinkelvollkorn', 'Roggenvollkorn'])
       await expect(root.getByRole('checkbox', { name, exact: true })).not.toBeChecked();
@@ -428,7 +429,7 @@ test.describe('what can I bake with my flour', () => {
     await expect(square('Landbrot')).toHaveCSS('stroke-dasharray', '2.5px, 2.5px');
 
     // Nothing chosen: every bread greyed, the focaccia (one recipe) too.
-    await root.locator('label', { hasText: 'T55/T65/550 S-Fit' }).click();
+    await root.locator('label', { hasText: 'T65/T55/550 S-Fit' }).click();
     await expect(light).not.toBeChecked();
     now = await breads(page);
     expect(now.every((entry) => entry.state === 'missing')).toBe(true);
@@ -758,7 +759,7 @@ test.describe('what can I bake with my flour, without JavaScript', () => {
       .locator('.bag__name')
       .evaluateAll((all) => all.map((label) => label.textContent!.replace(/[\u200b\u00ad]/g, '')));
     expect(labels).toEqual([
-      'T55/T65/550 S-Fit',
+      'T65/T55/550 S-Fit',
       '1050',
       'Weizenvollkorn',
       'Dinkelvollkorn',

@@ -606,12 +606,13 @@ test('ciabatta: cut in two with the dough card, then both pieces upright on the 
 // Valentin, 2026-12-19: the pieces follow the amount. 0,5× and 0,75× one piece (not
 // divided), 1× two, 1,5× three, 2× four: step text, head of the parts list and drawing.
 for (const [factor, pieces, says, head] of [
-  // Valentin's text pass (2026-12-22): one piece is only lifted; "Ciabattas".
-  ['0.5', 1, 'Auf Backpapier heben', '1 Ciabatta'],
-  ['0.75', 1, 'Auf Backpapier heben', '1 großes Ciabatta'],
-  ['1', 2, 'In 2 Streifen teilen, auf Backpapier heben', '2 Ciabattas'],
-  ['1.5', 3, 'In 3 Streifen teilen, auf Backpapier heben', '3 Ciabattas'],
-  ['2', 4, 'In 4 Streifen teilen, auf Backpapier heben', '4 Ciabattas'],
+  // Valentin's text pass (2026-12-22): one piece is only lifted; "Ciabattas"
+  // (lowercase since Valentin's answer 24, 2026-12-23).
+  ['0.5', 1, 'Auf Backpapier heben', '1 ciabatta'],
+  ['0.75', 1, 'Auf Backpapier heben', '1 großes ciabatta'],
+  ['1', 2, 'In 2 Streifen teilen, auf Backpapier heben', '2 ciabattas'],
+  ['1.5', 3, 'In 3 Streifen teilen, auf Backpapier heben', '3 ciabattas'],
+  ['2', 4, 'In 4 Streifen teilen, auf Backpapier heben', '4 ciabattas'],
 ] as const) {
   test(`ciabatta at ${factor}×: ${pieces} piece(s) in the text, the head and the drawing`, async ({
     page,

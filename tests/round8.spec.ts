@@ -221,20 +221,20 @@ test.describe('51. plan notes', () => {
 
 test.describe('52. yield words per factor', () => {
   const YIELDS: [string, string[]][] = [
-    // Valentin, 2026-12-19: five steps (0,5× / 0,75× / 1× / 1,5× / 2×), his words.
+    // Valentin, 2026-12-19: five steps (0,5× / 0,75× / 1× / 1,5× / 2×), his words;
+    // all lowercase like "1 laib" (Valentin, 2026-12-23, answer 24).
     [
       'br-05-sauerteig-toast',
-      ['mini Toast', 'kleiner Toast', '1 Toastbrot', 'großer Toast', '2 Toastbrote'],
+      ['mini toast', 'kleiner toast', '1 toastbrot', 'großer toast', '2 toastbrote'],
     ],
     [
       'br-06-focaccia',
       // Valentin's text pass (2026-12-22).
-      ['mini Focaccia', 'kleine Focaccia', '1 Focaccia', 'große Focaccia', '2 Focaccias'],
+      ['mini focaccia', 'kleine focaccia', '1 focaccia', 'große focaccia', '2 focaccias'],
     ],
-    // TODO(valentin): noch nicht final bestätigt.
     [
       'br-07-ciabatta',
-      ['1 Ciabatta', '1 großes Ciabatta', '2 Ciabattas', '3 Ciabattas', '4 Ciabattas'],
+      ['1 ciabatta', '1 großes ciabatta', '2 ciabattas', '3 ciabattas', '4 ciabattas'],
     ],
   ];
 
@@ -255,7 +255,7 @@ test.describe('52. yield words per factor', () => {
   test('PDF sheets carry the same words', async ({ page }, testInfo) => {
     test.skip(isMobile(testInfo.project.name), 'file check, desktop only');
     await open(page, 'pdf/br-06-focaccia-nacht-2x/');
-    await expect(page.locator('body')).toContainText('2 Focaccias');
+    await expect(page.locator('body')).toContainText('2 focaccias');
   });
 });
 

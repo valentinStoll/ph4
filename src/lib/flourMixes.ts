@@ -8,7 +8,7 @@
  *
  * The flours one can have at home are counted by kind, not by mill; the
  * light wheat flours are one kind, as Valentin lists them
- * ("T55/T65/550 S-Fit").
+ * ("T65/T55/550 S-Fit", Valentin 2026-12-23, answer 21).
  *
  * An ingredient counts as flour when its name contains "mehl". Every such
  * name must stand in FLOUR_NAMES, otherwise the build stops with an error
@@ -16,7 +16,7 @@
  */
 
 export const PANTRY_FLOURS = [
-  { id: 'hell', label: 'T55/T65/550 S-Fit' },
+  { id: 'hell', label: 'T65/T55/550 S-Fit' },
   { id: '1050', label: '1050' },
   { id: 'weizenvollkorn', label: 'Weizenvollkorn' },
   { id: 'dinkelvollkorn', label: 'Dinkelvollkorn' },

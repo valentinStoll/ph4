@@ -4,7 +4,7 @@ title: Sauerteig-Toast
 overviewTitle: Toast
 subtitle: "Duftet schon im Ofen nach Butter. Goldbraun, fluffig und so, wie Toast eigentlich schmecken sollte."
 order: 5
-loaf: { lengthCm: 21.5, widthCm: 12, heightCm: 11, sizeOf: form, basket: "kastenform 21,5 × 12 cm", yieldLabel: "1 Toastbrot", scaledYields: { 0.5: "mini Toast", 0.75: "kleiner Toast", 1.5: "großer Toast", 2: "2 Toastbrote" } }  # Valentin, 2026-12-19: the tin, 21,5 × 12 cm, Höhe 11 cm
+loaf: { lengthCm: 21.5, widthCm: 12, heightCm: 11, sizeOf: form, basket: "kastenform 21,5 × 12 cm", yieldLabel: "1 toastbrot", scaledYields: { 0.5: "mini toast", 0.75: "kleiner toast", 1.5: "großer toast", 2: "2 toastbrote" } }  # Valentin, 2026-12-19: the tin, 21,5 × 12 cm, Höhe 11 cm
 photos: { loaf: /photos/toast.jpg, crumb: /photos/toastscheibe-quadrat.jpg }
 # Round 5: Buttertoast (was "Hell") · Dinkelvollkorn · Weizenvollkorn
 # (incoming/rezepte-sauerteig.md).
@@ -83,13 +83,13 @@ plans:
       - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h", note: "ich setze immer deutlich mehr an. wenn ich 120 g brauche, mache ich etwa 200 g. im glas bleibt immer was hängen, und so reicht es noch für den nächsten starter." }
       - { phase: Morgens, text: "25 g Mehl und 125 g Haferdrink unter Rühren erhitzen, bis eine dicke Paste entsteht (Kochstück). Abkühlen lassen. Das geht auch schon am Vorabend, dann abgedeckt in den Kühlschrank.", pdf: "kochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend)", duration: "1 h" }
       - { phase: Morgens, text: "Das Kochstück mit Mehl, Haferdrink und Zucker mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "kochstück, mehl, haferdrink + zucker mischen (autolyse), noch ohne starter + salz", duration: "45 min", note: "autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein." }
-      - { phase: Morgens, text: "Starter einarbeiten.", pdf: "starter einarbeiten", duration: "" }
-      - { phase: Morgens, text: "Salz zugeben und 10 min kneten, bis der Teig glatt ist. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten.", pdf: "salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein", duration: "", note: "salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet." }
+      - { phase: Mittags, text: "Starter einarbeiten.", pdf: "starter einarbeiten", duration: "" }
+      - { phase: Mittags, text: "Salz zugeben und 10 min kneten, bis der Teig glatt ist. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten.", pdf: "salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein", duration: "", note: "salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet." }
       - { phase: Mittags, text: "Stockgare warm, bis der Teig etwa +50 % Volumen hat. Nach den ersten 30 min mache ich eine Runde Dehnen. Mit Dinkelvollkorn geht es schneller.", pdf: "stockgare warm bis +50 % (ab kneten), nach 30 min einmal dehnen (dinkel 2,5–3,5 h)", duration: "3–4 h", note: "warm heißt bei mir in einer warmen küche oder im ofen, nur mit licht. so 26–28 °C sind gut.", extraNote: { text: "mit dinkelvollkorn sind es eher 2,5–3,5 h.", variants: [dinkelvollkorn] } }
       - { phase: Nachmittags, text: "Den Teig in 3 gleich schwere Stücke teilen, rund formen und 15 min ruhen lassen. Dann flach drücken, die Luft herausdrücken, eng aufrollen und mit der Naht nach unten in die gefettete Form legen.", pdf: "3 gleiche stücke, rund formen, 15 min ruhen, flach drücken, eng aufrollen, naht unten in die gefettete form", duration: "30 min", note: "die 15 min ruhe skippe ich sogar meistens." }
       - { phase: Nachmittags, text: "Stückgare in der Form, der Deckel kommt direkt drauf. Wenn zum Rand nur noch 1–2 cm fehlen, ist der Toast bereit für den Ofen.", pdf: "stückgare mit deckel, bis 1–2 cm unter den rand", duration: "3–4 h" }
       - { phase: Abends, text: "Den Ofen auf 200 °C vorheizen, am besten schon, während der Teig noch geht. Den Toast mit Deckel bei 200 °C backen.", pdf: "ofen auf 200 °C vorheizen · 35–40 min mit deckel 200 °C", duration: "35–40 min", bake: true }
-      - { phase: Abends, text: "Sofort aus der Form stürzen und auf dem Gitter auskühlen lassen.", pdf: "sofort stürzen, auf dem gitter auskühlen", duration: "2 h" }
+      - { phase: Abends, text: "Sofort aus der Form stürzen und auf dem Gitter auskühlen lassen.", pdf: "sofort stürzen, auf dem gitter auskühlen", duration: "mind. 2 h" }
     schedule:
       start: { day: vorabend, clock: "21:00" }
       segments:
@@ -125,7 +125,7 @@ plans:
       - { phase: Abends, text: "Den Deckel draufsetzen und die Form direkt in den Kühlschrank stellen. Über Nacht wird der Toast etwas säuerlicher.", pdf: "deckel drauf, direkt in den kühlschrank", duration: "10–14 h" }
       - { phase: Tag 2, text: "Morgens bei Raumtemperatur stehen lassen, bis zum Rand nur noch 1–2 cm fehlen. Geh hier nach der Höhe, nicht nach der Uhr.", pdf: "bei raumtemperatur, bis 1–2 cm unter den rand", duration: "2–4 h" }
       - { phase: Tag 2, text: "Den Ofen auf 200 °C vorheizen, am besten schon, während der Teig noch geht. Den Toast mit Deckel bei 200 °C backen.", pdf: "ofen auf 200 °C vorheizen · 35–40 min mit deckel 200 °C", duration: "35–40 min", bake: true }
-      - { phase: Tag 2, text: "Sofort aus der Form stürzen und auf dem Gitter auskühlen lassen.", pdf: "sofort stürzen, auf dem gitter auskühlen", duration: "2 h" }
+      - { phase: Tag 2, text: "Sofort aus der Form stürzen und auf dem Gitter auskühlen lassen.", pdf: "sofort stürzen, auf dem gitter auskühlen", duration: "mind. 2 h" }
     # Valentin, 2026-12-23 (answer 5): no feeding the evening before, the
     # morning feeding is enough; fridge 10–14 h (drawn 12 h, the mean, as in
     # the other plans); the dough is in the fridge at about 20:00 so the toast

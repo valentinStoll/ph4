@@ -207,7 +207,7 @@ export const FINDINGS = [
       'Die Stückliste sagt „T55, mind. 12 % Eiweiß“, der Finder wirft alle hellen Mehle in eine Tüte. So lassen oder im Finder bei Focaccia und Ciabatta „mind. 12 % eiweiß“.',
     match: [
       { pages: ['BR-06', 'BR-07', 'PDF'], text: 'mind. 12 % Eiweiß' },
-      { pages: ['MH-00'], text: 'T55/T65/550 S-Fit /' },
+      { pages: ['MH-00'], text: 'T65/T55/550 S-Fit /' },
     ],
   },
   {
