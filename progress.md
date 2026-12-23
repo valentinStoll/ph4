@@ -2435,3 +2435,13 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - d44a999 home loaf note above the loaf (leader length from the loaf height, 17–20 px air); still hidden ≤ 768 and landscape phones (earlier decision). b2aa316 home recipe-list names in iron like the recipe title (veil 40 %, 640 px tile, four crops, fallbacks; hover/focus/middle row stay accent blue). 432c05e microscope caption on one line down to 280 px (runs 3 px past the drawing). tests/fehlersuche-v1.spec.ts.
 - Red not from V1: design.spec:305 (4), home:117 hover photo 6.57 px, transition:542 flaky, accessibility:17 / anpassung-a1:114 timeouts under load. Side finding: /starter/ 12 px too wide at 320 (feeding table). SPEC/gusseisen.md should name the home list names. Question: show the loaf note on tablet/phone too? Copies v1, v1-dist-before, v1-*.log, v1-texte-before.md.
 
+
+### Item 14 and FAQ tags (Valentin, 2026-12-23 ~03:45, verbatim)
+> Punkt 14, der Satz lautet: "Focaccia und Ciabatta lasse ich länger gehen, wenn ich sie an einem Tag backe. Da darf der Teig etwa 70 % größer werden."
+>
+> Punkt 12, Kategorien der FAQ: Es gibt vier, und jede Frage bekommt eine. "ging schief" heißt jetzt "fail", "abkürzung" heißt jetzt "tipp", "grundlagen" kommt neu dazu, "faustregel" bleibt.
+> - grundlagen: 01, 02, 04, 05, 06, 08, 09, 14, 15
+> - fail: 07, 13, 16, 18, 20
+> - faustregel: 11, 17, 19
+> - tipp: 03, 10, 12, 21
+- Sent to T5 (groups J and K).
