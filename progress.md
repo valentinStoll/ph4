@@ -2386,3 +2386,41 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 > Gärkorb: In der Stückliste steht pro Menge nur ein Korb mit Maß, kein "oder oval". Bei 0,75× ist es der ovale (25 × 15 × 8 cm), bei 1× der runde (ø 22 cm). Die Form ist egal, es geht um die Größe. Der ovale steht auf der Werkzeugwand deshalb nur für die 0,75×-Menge. Den neuen größeren ovalen lassen wir vorerst weg.
 - Answers open question 6 (no "oder oval"). Sent to W (owns ToolWall): BASKET_HINTS[0.75] "gärkorb oval 25 × 15 × 8 cm"; oval basket on the tool wall only for 0,75× (link ?menge=0.75, "0,75×" marker), T4's shared uses (457ba9a) undone; tests tool-wall, round7:248.
 
+
+### Answers 1–25 and more (Valentin, 2026-12-23 ~03:20, verbatim; this version counts)
+> 1: Entwurfsliste, Antwort nach den Nummern in docs/entwurfsmarken-liste.md:
+> - 1 und 2: Letzter Satz neu: "Du kannst sie aber genauso in einer Backform oder auf dem Blech backen." Der Rest passt.
+> - 3: Der Link "Alle Teile mit Maßen: Equipment" kommt raus.
+> - 5: raus.
+> - 6: "8 teile, ein maßstab" kommt ganz raus. Der Maßstab passt ja nicht mal.
+> - 7: Auch im Datenblatt den Maßstab rausnehmen ("maßstab", "10 px pro cm", "5 px pro cm"). Der Rest passt.
+> - 12: "faustregel" passt bei der Discard-Frage nicht. Schau nochmal über die Kategorien aller FAQ-Fragen. Die Fragen in 01 haben noch gar keine, und auch sonst passen sie glaube ich noch nicht ganz. Zeig mir eine Liste aller Fragen mit der jetzigen Kategorie und deinem Vorschlag. Ich entscheide dann.
+> - 43: Die Soll-Ist-Zeichnung auf der 404-Seite kommt weg. Stattdessen einfach der Laib von der Startseite, wie er nicht aufgegangen ist. Dafür braucht es vielleicht eine neue Zeichnung.
+> - 22 und 32 bis 41: kommen noch.
+> - Alle anderen: ok.
+> 2: Entwurf C. Das Blatt mit der Antwort klebt aber oben noch an den Boxen 01 02 03 04, das sieht noch nicht gut aus. Es soll eher wie ein Notizzettel sein, auf den ich schreibe, was ich gelernt habe. Vielleicht noch ein paar mehr coole Details. Vorstellen könnte ich mir zum Beispiel ein abgerissenes Papier. Es soll zum Stil der Seite passen. Arbeite mir dafür verschiedene Vorschläge aus, ich entscheide dann.
+> 3 und 4: Die Antwort auf "Wie wird das Brot fluffiger?" lautet jetzt: "Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres helles Weizenmehl gebracht. Welche Mehle ich benutze, steht auf der Mehl-Seite. Wichtig ist aber auch die Gare. Wenn der Teig zu kurz oder zu lang geht, wird das Brot nicht so locker."
+> 5: Die Fütterung am Vorabend fällt weg, morgens füttern reicht. Im Kühlschrank 10–14 h statt 8–12 h. Der Teig soll abends etwa um 20 Uhr fertig sein, damit man morgens früher backen kann. Lass den Bäcker prüfen, ob Fütterung und Zeiten so aufgehen.
+> 6: Nein, kein "oder oval". Pro Menge steht nur ein Korb mit Maß da: bei 0,75× der ovale (25 × 15 × 8 cm), bei 1× der runde (ø 22 cm). Die Form ist egal, es geht um die Größe. Der ovale steht auf der Werkzeugwand deshalb nur für die 0,75×-Menge. Den neuen größeren ovalen lassen wir vorerst weg.
+> 7: Ja, als normaler Text.
+> 8: Der Tipp bleibt wenn möglich immer drin. Von den Handnotizen bleiben wenn möglich die rezeptspezifischen und wichtigsten, das entscheidest du. Allgemeinere, zum Beispiel zum Starter, weichen zuerst.
+> 9: Der Schleier bleibt.
+> 10: Ja, die Eisenplatte bitte.
+> 11, 12, 13: ja.
+> 14: Zeig mir den genauen Satz, bevor er reinkommt.
+> 15: Laut Händler 21,5 × 12 × 11 cm (L × B × H).
+> 16 bis 21: ja.
+> 22: Das Quellstück mache ich, bevor ich mit dem Teig anfange. Bis es in den Teig kommt, ist dann etwa eine Stunde vergangen. Die Mehl-Notiz gehört an den Schritt, zu dem sie inhaltlich passt.
+> 23, 24: ja.
+> 25: Mittelwert nehmen, wenn es bei den anderen Rezepten auch so gemacht ist.
+>
+> Außerdem:
+> - PDF-Tipps: Die Texte für Toast, Focaccia und Ciabatta passen. Jeder Tipp soll beim Schritt stehen, zu dem er gehört. Das gilt für alle Rezepte, auch für "gärkorb großzügig bemehlen".
+> - Starter-Schild: passt.
+> - Alle Zeitpläne: Prüf, ob die Uhrzeiten realistisch sind. Vor 6 Uhr macht keiner etwas, und nach 22 Uhr will keiner mehr backen.
+> - Fingerprobe, erstes Bild: "bemehlt" weglassen. Der Finger ist viel zu lang und nicht als Finger zu erkennen. Schöner umsetzen und mich danach direkt darauf hinweisen, dass ich es mir anschauen soll.
+> - Unten rechts sehe ich lokal noch die Ästhetik-Auswahl. Bestätige mir, dass sie auf der echten Seite nicht vorkommt.
+> (Night task repeated, same as above.)
+>
+> Entwurfsliste 22 und 32 bis 41: ok. Damit ist die ganze Liste beantwortet, und du kannst alle Marken entfernen.
+- Numbering refers to my consolidated list (1 draft list, 2 FAQ draft, 3–4 FAQ 16, 5 toast overnight, 6 basket, 7 focaccia baker sentence, 8 PDF tip vs notes, 9 PDF title veil, 10 "objekt" iron plate, 11 "?" field dark, 12 phone titles, 13 durations by his rule, 14 FAQ bulk sentence, 15 toast tin, 16 akklimatisieren/stückgare stay, 17 "(ab kneten)" stays, 18 "auf … vorheizen", 19 Mittags ≥12/Nachmittags ≥14, 20 "mind. 2 h", 21 "T65/T55/550 S-Fit", 22 BR-04 soaker, 23 PDF titles bread names, 24 lowercase yield line, 25 ciabatta overnight fridge mean).
