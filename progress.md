@@ -2683,3 +2683,10 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Proposals (need Valentin's approval): K1 PDF code tracking -0.01em → 0.04em; K2 /mehl/ chapter titles, "Über pH4", 404 title get the -0.01em of all other large headings; K3 "mehl" toggle label tracking like "plan"; K4 work-plan phase column 180 → 196 px (BR-01-04 jump 13 px between plans; overnight text column 16 px narrower); K5 flour-finder bread code 0.08em → --track-mono; K6 PDF schedule strokes 1.5/1 px → 2 px; K7 starter-page question kinds squares like home (visible; SPEC also allows the bar).
 - Noted: BR-04 Saatenkruste hand is not in the SPEC list of frames with a hand (add it if it stays).
 
+### H HP fixes done (Fable)
+- e226589 S2 (home FAQ phone list ends with the chosen topic; desktop height fixed), S3 (fully visible on load = revealed at once), S4 (starter stages 768-879 all stacked), K1 (glueBlend "Weizen + Dinkel"), SPEC bullet "Widths in between (night task H)" with nine sub-rules. 5ce22bd specs, home-mobile baseline (diff checked), manifest.
+- K7 not fixed: bottom padding only moves the cut (13 cut lines without, 31 with 12 px); "long steps may scroll" stays.
+- Board now 14 pairs .shots/nacht-h/vergleich.html. .shots/nacht-h is 5.6 GB (prune after the morning).
+- Open: /mehl/ 12 px overflow at 360-368 in mouse context only (hover popup).
+- Next: point 9 history rewrite (no agent active), then 10 dress rehearsal incl. one full suite, then T test visitor.
+

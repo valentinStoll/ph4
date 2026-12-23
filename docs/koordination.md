@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| H (Fable, resumed) | HP findings S2 S3 S4 K1 K7 + SPEC rules | HomeLessons.css, reveal.ts, home starter rows, FlourOverview, BakeMode.astro CSS, SPEC |
 
 ## Anfragen
 
@@ -31,6 +30,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| H (Fable) | HP findings S2 S3 S4 K1 + SPEC | e226589, 5ce22bd |
 | K (Opus) | consistency proposals (patches, not applied) | 1a1a621 |
 | FX (Opus) | clear fixes from SP/OG/PF + HP K6 | bac2563, 3026655, 44d84d8, 0018a4b, 04e889a |
 | HP (Opus) | point 2b review | e1b262c |
