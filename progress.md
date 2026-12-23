@@ -2372,3 +2372,13 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 ### Agents paused (2026-12-23, about 02:15–02:30)
 - U, Z, W and V1 stopped early with uncommitted work in the tree (U's head already in 8e47b6b). Resumed at 02:45 with SendMessage; each continues from its saved state and commits only its own files.
 
+### Night task after the integration (Valentin, 2026-12-23 ~03:00, verbatim)
+> Nachtaufgabe nach der Zusammenführung, mit Fable: Geh die ganze Seite am Handy und in kleineren Desktopbreiten durch.
+> - Schau dir viele Breiten an, auch die Zwischenstufen. Es soll auf allen Geräten gut aussehen und auch, wenn man das Fenster langsam kleiner zieht.
+> - Im Moment gibt es dabei plötzliche, teils extreme Sprünge, zum Beispiel beim Starter-Schild. Zieh das glatt und achte darauf, ab wann was verschwindet.
+> - Auf der Startseite oben ist der Pfeil am Handy komisch.
+> - Überarbeite alles, was wirklich komisch oder fehlplatziert ist. Am Handy lieber etwas weglassen, das nicht so relevant ist.
+> - Ein zweiter Agent, der nichts davon gebaut hat, prüft danach alle Seiten noch einmal anhand von Screenshots.
+> - Zeig mir am Ende Vorher-Nachher-Bilder der größten Änderungen und eine Liste, was am Handy weggefallen ist.
+- Plan: wait for U, Z, W, V1 → I6 integration (Opus: gates, red tests, baselines, manifest, mechanical KO fixes, export-texts) → H responsive pass (Fable, sweep 320–1512 in small steps) → HP independent screenshot review (Fable, built nothing of it) → H fixes the findings → before/after board and "am Handy weggefallen" list for Valentin.
+
