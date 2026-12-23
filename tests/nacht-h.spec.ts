@@ -164,7 +164,8 @@ test.describe('home FAQ on phones', () => {
       });
       expect(measured.hidden.length, `${width}px`).toBeGreaterThan(0);
       expect(new Set(measured.hidden), `${width}px`).toEqual(new Set(['none']));
-      expect(measured.stackEnd - measured.listEnd, `${width}px`).toBeLessThanOrEqual(1);
+      // The page of the open notebook ends right under its list (its own padding).
+      expect(measured.stackEnd - measured.listEnd, `${width}px`).toBeLessThanOrEqual(24);
     }
   });
 

@@ -313,9 +313,10 @@ test.describe('M-03 type scale', () => {
         .first()
         .evaluate((element) => getComputedStyle(element).fontSize);
     await page.goto(HOME);
-    // The lessons on the home page are the lab notebook (Valentin 2026-12-23):
-    // the lines of the questions keep 24px, the question on the sheet is 40px.
-    expect(await sizeOf('.lessons-line__question')).toBe('24px');
+    // The lessons on the home page are the open notebook (Valentin 2026-12-23,
+    // draft B): the lines of the questions are 20px, so the answer page is the
+    // main thing; the question on it is 40px.
+    expect(await sizeOf('.lessons-line__question')).toBe('20px');
     expect(await sizeOf('.lessons-panel__question')).toBe('40px');
     // Since 2026-12-21 the flour sheet is chapter 01 of the flour page.
     await page.goto(`${basePath()}mehl/`);
@@ -712,11 +713,10 @@ test.describe('M-09 parts sheet timing', () => {
 
 // Lab notebook (Valentin 2026-12-23: "FAQ: Bau Zettel 3 (Laborbuch) mit Entwurf
 // C ein."): the tag above the question (M-10) and the register columns are
-// gone. Every question is a line: number, square of its kind, question.
+// gone. Every question is a line: number and question (the square of the kind
+// went with draft B, Valentin 2026-12-23).
 test.describe('M-10 FAQ lines', () => {
-  test('number, square and question on one line, 44px to tap on phones', async ({
-    page,
-  }, testInfo) => {
+  test('number and question on one line, 44px to tap on phones', async ({ page }, testInfo) => {
     await page.goto(HOME);
     await page.evaluate(() => document.fonts.ready);
     // On phones the topics that are not chosen take no room (night task H, HP
@@ -728,14 +728,13 @@ test.describe('M-10 FAQ lines', () => {
           const box = (selector: string) => line.querySelector(selector)!.getBoundingClientRect();
           const own = line.getBoundingClientRect();
           const number = box('.lessons-line__number');
-          const mark = box('.lessons-mark');
           const question = box('.lessons-line__question');
           return {
             height: own.height,
             numberLeft: Math.round(number.left - own.left),
-            order: number.right <= mark.left && mark.right <= question.left,
+            order: number.right <= question.left,
             questionRight: Math.round(own.right - question.right),
-            sameLine: number.top < question.bottom && mark.top < question.bottom,
+            sameLine: number.top < question.bottom,
           };
         }),
     );

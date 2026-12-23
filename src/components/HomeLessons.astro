@@ -1,34 +1,38 @@
 ---
 /**
- * Home "Was ich gelernt habe" (SPEC §4 item 6): the general questions as a
- * lab notebook (Valentin, 2026-12-23: "FAQ: Bau Zettel 3 (Laborbuch) mit
- * Entwurf C ein."; drafts: /aesthetik/nacht/faq/). He was bothered by two
- * things in the four-column register before it: opening several questions
- * pushed the page far down, and the thin columns were tiring to read.
+ * Home "Was ich gelernt habe" (SPEC §4 item 6): the general questions as an
+ * open lab notebook (Valentin, 2026-12-23: "FAQ: Bau Entwurf B ein
+ * (aufgeschlagenes Buch)"; drafts: .shots/faq-v3/). It replaces the note
+ * sheet beside a bar of four big topic boxes: the bar and the list stuck to
+ * each other, the sheet was too small (answers scrolled inside it) and the
+ * cast-iron surfaces and numbers were too many.
  *
- * - The four topics (getLessonTopics) are switches in one row, a tablist:
- *   number in stencil, name, count. One topic shows at a time.
- * - Left under them the questions of the topic as index lines (running
- *   number 01 …, the square of the kind, the question); at most six, so the
- *   list never scrolls. The topics lie on one another, so the section is as
- *   high as the longest one and nothing below moves.
- * - Right the answer on a note sheet that stands free of the switches: a
- *   leaf of the squared lab notebook with four punched holes and the blue
- *   margin line. Its height is fixed; a long answer scrolls inside it. In
- *   the margin the kind of the question stands in Valentin's hand
- *   ("Statt 'gelernt:' steht auf dem Zettel die Kategorie der gewählten
- *   Frage"). Two buttons turn to the question before and after.
- * - Phones: topics two by two, the questions of the topic, and the answer
- *   comes up on a sheet from the bottom edge (a modal <dialog>, the idiom of
- *   the parts sheet), with the margin line and two holes of the notebook.
- * - The key under the heading is the legend and the filter (FQ2): a ticked
- *   kind shows only its questions, no tick shows all (src/lib/homeLessons.ts
- *   keeps counts, topic and answer in step).
- * - Anchors (FQ2): every topic (faqTopicAnchor, on its switch) and every
+ * - The notebook lies open: one sheet of squared paper with two pages. Left
+ *   the questions of the chosen topic as its contents (running number 01 …
+ *   and the question; no square of the kind any more), right the answer.
+ *   The fold, the four punched holes and the blue margin line stand between
+ *   the pages.
+ * - The four topics (getLessonTopics) are small register tabs on the top
+ *   edge of the book, a tablist: only the name. The chosen tab is the one
+ *   piece of cast iron of the section.
+ * - On the answer page: the kind of the question in Valentin's hand ("Statt
+ *   'gelernt:' steht auf dem Zettel die Kategorie der gewählten Frage"),
+ *   topic and position ("07 / 21"), the question, the answer. Nothing
+ *   scrolls inside the page: on wide screens the answers lie on one another,
+ *   so the book is as tall as the longest of them and no change of question
+ *   moves the page; only the equipment answer with its drawings, far longer
+ *   than all others, stays out of the pile and lets the book grow.
+ * - Phones: one page at a time. A tap on a question turns from the contents
+ *   to the answer; the bar on top of the answer ("←" and the topic), Escape
+ *   or a register tab turns back. No dialog: the answer stands in the page.
+ * - The key under the heading is the filter (FQ2): the four kinds as labels;
+ *   a ticked kind shows only its questions, no tick shows all
+ *   (src/lib/homeLessons.ts keeps topics and answer in step).
+ * - Anchors (FQ2): every topic (faqTopicAnchor, on its tab) and every
  *   question (faqAnchor, on its answer) has a fixed one. Called with the
  *   anchor of a question the page shows its topic and its answer.
  * - Without JS and in print all answers stand one under the other, each
- *   with its number, topic, kind and question.
+ *   with its kind, topic, position and question.
  */
 import DrawingPatterns from './DrawingPatterns.astro';
 import Reveal from './Reveal.astro';
@@ -57,19 +61,8 @@ const anchors = allEntries.map((entry) => faqAnchor(entry.question));
 const repeated = anchors.find((anchor, index) => anchors.indexOf(anchor) !== index);
 if (repeated) throw new Error(`HomeLessons: two questions share the anchor "${repeated}"`);
 
-/** The square of a kind: in the key and before every question. */
-const KIND_MARK: Record<FaqTag, string> = {
-  grundlagen: 'basics',
-  fail: 'failed',
-  faustregel: 'rule',
-  tipp: 'shortcut',
-};
-const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
-  tag,
-  count: allEntries.filter((entry) => entry.tag === tag).length,
-})).filter(({ count }) => count > 0);
+const kinds: FaqTag[] = FAQ_TAGS.filter((tag) => allEntries.some((entry) => entry.tag === tag));
 const first = allEntries[0];
-const countLabel = (count: number) => `${count} ${count === 1 ? 'frage' : 'fragen'}`;
 /** The holes of the leaf, top to bottom. */
 const HOLES = [0, 1, 2, 3];
 ---
@@ -82,22 +75,16 @@ const HOLES = [0, 1, 2, 3];
     </Reveal>
     <fieldset class="home-lessons__key" data-faq-filter>
       <legend class="visually-hidden">Fragen filtern</legend>
-      {kinds.map(({ tag, count }) => (
+      {kinds.map((tag) => (
         <label class="home-lessons__kind">
           <input class="home-lessons__kind-input" type="checkbox" value={tag} />
-          <span class="home-lessons__kind-box" aria-hidden="true" />
-          <span
-            class:list={['lessons-mark', `lessons-mark--${KIND_MARK[tag]}`]}
-            aria-hidden="true"
-          />
           <Tag label={tag} />
-          <span class="home-lessons__kind-count">{count}</span>
         </label>
       ))}
     </fieldset>
   </div>
   <div class="lessons-tabs" role="tablist" aria-labelledby="gelernt" data-lessons-tabs>
-    {topics.map(({ topic, entries }, index) => (
+    {topics.map(({ topic }, index) => (
       <button
         type="button"
         role="tab"
@@ -105,18 +92,14 @@ const HOLES = [0, 1, 2, 3];
         id={faqTopicAnchor(topic)}
         aria-controls={`${faqTopicAnchor(topic)}-liste`}
         aria-selected={index === 0 ? 'true' : 'false'}
+        data-lessons-topic={topic}
       >
-        <span class="lessons-tab__number" aria-hidden="true">
-          {String(index + 1).padStart(2, '0')}
-        </span>
         <span class="lessons-tab__name">{topic}</span>
-        <span class="lessons-tab__count" data-lessons-count>
-          {countLabel(entries.length)}
-        </span>
       </button>
     ))}
   </div>
   <div class="lessons-book">
+    <span class="lessons-book__paper mm-paper" aria-hidden="true"></span>
     <div class="lessons-stack">
       {topics.map(({ topic, entries }, index) => (
         <div
@@ -124,6 +107,7 @@ const HOLES = [0, 1, 2, 3];
           role="tabpanel"
           id={`${faqTopicAnchor(topic)}-liste`}
           aria-labelledby={faqTopicAnchor(topic)}
+          data-lessons-group
           data-lessons-off={index === 0 ? undefined : ''}
         >
           <ul class="lessons-lines">
@@ -140,10 +124,6 @@ const HOLES = [0, 1, 2, 3];
                   <span class="lessons-line__number" aria-hidden="true">
                     {numberOf(entry.question)}
                   </span>
-                  <span
-                    class:list={['lessons-mark', `lessons-mark--${KIND_MARK[entry.tag]}`]}
-                    aria-hidden="true"
-                  />
                   <span class="lessons-line__question">{glueUnits(entry.question)}</span>
                   <span class="visually-hidden">, {entry.tag}</span>
                 </button>
@@ -154,45 +134,50 @@ const HOLES = [0, 1, 2, 3];
       ))}
     </div>
     <div class="lessons-note" data-lessons-field>
-      <span class="lessons-note__paper mm-paper" aria-hidden="true"></span>
       {HOLES.map((hole) => (
         <span class="lessons-note__hole" data-hole={hole} aria-hidden="true" />
       ))}
-      <div class="lessons-panels" aria-live="polite" data-lessons-panels>
-        {topics.map(({ topic, entries }) =>
-          entries.map((entry) => (
-            <article
-              class="lessons-panel"
-              id={faqAnchor(entry.question)}
-              aria-labelledby={`${faqAnchor(entry.question)}-titel`}
-              data-lessons-panel
-              data-faq-kind={entry.tag}
-              hidden={entry !== first}
-            >
-              <header class="lessons-panel__head">
-                <span class="lessons-panel__number" aria-hidden="true">
-                  {numberOf(entry.question)}
-                </span>
-                <div class="lessons-panel__title">
+      <span class="lessons-note__line" aria-hidden="true"></span>
+      <div class="lessons-note__inner">
+        <button type="button" class="lessons-back" data-lessons-back>
+          <span aria-hidden="true">←</span>
+          <span class="visually-hidden">Zurück zu</span>
+          <span data-lessons-back-topic>{topics[0].topic}</span>
+        </button>
+        <div class="lessons-panels" aria-live="polite">
+          {topics.map(({ topic, entries }) =>
+            entries.map((entry) => (
+              <article
+                class="lessons-panel"
+                id={faqAnchor(entry.question)}
+                aria-labelledby={`${faqAnchor(entry.question)}-titel`}
+                data-lessons-panel
+                data-lessons-long={entry.figures ? '' : undefined}
+                data-faq-kind={entry.tag}
+                hidden={entry !== first}
+              >
+                <header class="lessons-panel__head">
                   <p class="lessons-panel__meta">
-                    <span>{topic}</span>
-                    <span class="lessons-panel__count" aria-hidden="true">
-                      {numberOf(entry.question)} / {total}
+                    <span class="lessons-panel__kind t-hand">{entry.tag}</span>
+                    <span class="lessons-panel__place">
+                      <span class="lessons-panel__topic">{topic}</span>
+                      <span class="lessons-panel__count" aria-hidden="true">
+                        {numberOf(entry.question)} / {total}
+                      </span>
                     </span>
                   </p>
                   <h3 class="lessons-panel__question" id={`${faqAnchor(entry.question)}-titel`}>
                     {glueUnits(entry.question)}
                   </h3>
+                </header>
+                <div class="lessons-panel__body">
+                  <LessonAnswer entry={entry} refPages={refPagesOf(entry, pages)} />
                 </div>
-              </header>
-              <div class="lessons-panel__scroll" data-lessons-scroll>
-                <p class="lessons-panel__kind t-hand">{entry.tag}</p>
-                <LessonAnswer entry={entry} refPages={refPagesOf(entry, pages)} />
-              </div>
-            </article>
-          )),
-        )}
-        <div class="lessons-panels__foot">
+              </article>
+            )),
+          )}
+        </div>
+        <div class="lessons-pager">
           <button
             type="button"
             class="lessons-turn"
@@ -213,46 +198,30 @@ const HOLES = [0, 1, 2, 3];
       </div>
     </div>
   </div>
-  <dialog class="lessons-sheet" aria-label="Antwort" data-lessons-sheet>
-    <button type="button" class="lessons-sheet__close focus-outline" data-lessons-close>
-      <span class="lessons-sheet__title">Was ich gelernt habe</span>
-      <span class="lessons-sheet__label">
-        schließen <span aria-hidden="true">×</span>
-      </span>
-    </button>
-    <div class="lessons-sheet__body" data-lessons-sheet-body>
-      <span class="lessons-sheet__paper mm-paper" aria-hidden="true"></span>
-      <span class="lessons-sheet__hole" data-hole="0" aria-hidden="true"></span>
-      <span class="lessons-sheet__hole" data-hole="1" aria-hidden="true"></span>
-    </div>
-  </dialog>
-  {/* No JS: the switches and lines cannot choose, so every answer shows. */}
+  {/* No JS: tabs and lines cannot choose, so every answer shows. */}
   <noscript>
     <style>
       .lessons-tabs,
       .lessons-stack,
-      .lessons-panels__foot,
+      .lessons-pager,
+      .lessons-back,
       .home-lessons__key,
       .lessons-note__hole {
         display: none !important;
       }
-      .lessons-book {
+      .lessons-book,
+      .lessons-note,
+      .lessons-panels {
         display: block !important;
       }
       .lessons-note {
-        display: block !important;
-        min-height: 0 !important;
-        margin-top: 0 !important;
+        border-left: 0 !important;
       }
-      .lessons-panels {
-        position: static !important;
-        display: block !important;
+      .lessons-book__paper {
+        mask-image: none !important;
       }
       .lessons-panel[hidden] {
         display: block !important;
-      }
-      .lessons-panel__scroll {
-        overflow: visible !important;
       }
     </style>
   </noscript>

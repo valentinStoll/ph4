@@ -3,16 +3,19 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { basePath } from '../scripts/serve-dist.mjs';
 
-// Home "Was ich gelernt habe" as a lab notebook (Valentin, 2026-12-23: "FAQ:
-// Bau Zettel 3 (Laborbuch) mit Entwurf C ein. Statt 'gelernt:' steht auf dem
-// Zettel die Kategorie der gewählten Frage … Am Handy wäre es cool, wenn man
-// das Laborbuch auch ein bisschen erkennt."). It replaces the four-column
-// register: the page no longer slides down and the answer has a wide column.
+// Home "Was ich gelernt habe" as an open lab notebook (Valentin, 2026-12-23:
+// "FAQ: Bau Entwurf B ein (aufgeschlagenes Buch)": the squares before the
+// questions go, the numbers stay, the register tabs get smaller, the kind
+// stays on the sheet). Left page the questions of the topic, right page the
+// answer; nothing scrolls inside the book. Phones turn from the questions to
+// the answer, in the page (no dialog).
 const HOME = basePath();
 const AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const TOPICS = ['Erste Schritte', 'Starter', 'Teig & Gare', 'Backen & Aufbewahren'];
 const QUESTION_COUNT = 21;
 const EARLY = 'frage-mein-starter-ist-zu-frueh-fertig';
+/** The one answer with drawings: far longer than the others, the book grows for it. */
+const EQUIPMENT = 'frage-was-brauche-ich-am-anfang';
 
 /**
  * The questions that show: those of the chosen topic that the filter lets
@@ -39,13 +42,10 @@ test.describe('home lessons as a lab notebook', () => {
     const section = await open(page);
     const tabs = section.getByRole('tab');
     await expect(tabs.locator('.lessons-tab__name')).toHaveText(TOPICS);
-    await expect(tabs.locator('.lessons-tab__number')).toHaveText(['01', '02', '03', '04']);
-    await expect(tabs.locator('.lessons-tab__count')).toHaveText([
-      '4 fragen',
-      '5 fragen',
-      '6 fragen',
-      '6 fragen',
-    ]);
+    // Only the names: no numbers in the tabs, no counts, no squares of the kinds.
+    await expect(section.locator('.lessons-tab__number, .lessons-tab__count')).toHaveCount(0);
+    await expect(section.locator('.lessons-mark, .home-lessons__kind-count')).toHaveCount(0);
+    await expect(section).not.toContainText(/\d+ fragen?\b/);
     await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
     await expect(section.getByRole('tabpanel')).toHaveCount(1);
 
@@ -75,24 +75,35 @@ test.describe('home lessons as a lab notebook', () => {
     const pick = section.locator(`[data-lessons-pick="${EARLY}"]`);
     await pick.click();
     await expect(section.locator(`#${EARLY}`)).toBeVisible();
-    await expect(section.locator('[data-lessons-panel]:not([hidden])')).toHaveCount(1);
-    // Phones: the list ends where the chosen topic ends (night task H, HP S2),
-    // so the page below may grow or shrink; what is on screen stays put.
-    if (!isMobile) expect(await pageHeight(page)).toBe(heightBefore);
-    expect(await scrollY(page)).toBe(scrollBefore);
+    await expect(section.locator('[data-lessons-panel]:visible')).toHaveCount(1);
+    // No dialog any more: the answer stands in the page.
+    await expect(section.locator('dialog')).toHaveCount(0);
 
-    const sheet = section.locator('[data-lessons-sheet]');
     if (isMobile) {
-      // Phones: the answer stands on a modal sheet; Escape gives the focus back.
-      await expect(sheet).toHaveJSProperty('open', true);
-      await expect(sheet).toHaveAttribute('aria-labelledby', `${EARLY}-titel`);
-      await page.keyboard.press('Escape');
-      await expect(sheet).toHaveJSProperty('open', false);
-      await expect(pick).toBeFocused();
+      // Phones: the book turns from the questions to the answer. The bar on
+      // top takes the focus; Escape turns back and gives it to the question.
+      await expect(section).toHaveAttribute('data-lessons-reading', '');
+      await expect(section.locator('.lessons-stack')).toBeHidden();
+      const back = section.locator('[data-lessons-back]');
+      await expect(back).toBeFocused();
+      await expect(back).toHaveText(/Zurück zu\s*Starter/);
       expect(await scrollY(page)).toBe(scrollBefore);
+      await page.keyboard.press('Escape');
+      await expect(section).not.toHaveAttribute('data-lessons-reading', '');
+      await expect(pick).toBeFocused();
+      await expect(section.locator('.lessons-note')).toBeHidden();
+      // The bar turns back too, and so does a register tab.
+      await pick.click();
+      await back.click();
+      await expect(pick).toBeFocused();
+      await pick.click();
+      await tabs.nth(2).click();
+      await expect(section).not.toHaveAttribute('data-lessons-reading', '');
+      await expect(section.locator(LINES)).toHaveCount(6);
       return;
     }
-    await expect(sheet).toHaveJSProperty('open', false);
+    expect(await pageHeight(page)).toBe(heightBefore);
+    expect(await scrollY(page)).toBe(scrollBefore);
     await expect(pick).toHaveAttribute('aria-current', 'true');
     await expect(section.locator('.lessons-line[aria-current]')).toHaveCount(1);
     // The whole section fits one screen.
@@ -107,6 +118,72 @@ test.describe('home lessons as a lab notebook', () => {
     // Back in the second topic the question read there shows again.
     await tabs.nth(1).click();
     await expect(section.locator(`#${EARLY}`)).toBeVisible();
+  });
+
+  test('no answer scrolls inside the book, none leaves it or runs into another part', async ({
+    page,
+    isMobile,
+  }) => {
+    test.slow();
+    const section = await open(page);
+    const ids = await section
+      .locator('[data-lessons-panel]')
+      .evaluateAll((panels) => panels.map((panel) => panel.id));
+    const heights = new Set<number>();
+    for (const id of ids) {
+      await page.evaluate((anchor) => {
+        history.replaceState(null, '', location.pathname);
+        location.hash = `#${anchor}`;
+      }, id);
+      await expect(section.locator(`#${id}`), id).toBeVisible();
+      const result = await section.evaluate((root, anchor) => {
+        const problems: string[] = [];
+        const panel = document.getElementById(anchor)!;
+        const bookElement = root.querySelector<HTMLElement>('.lessons-book')!;
+        for (const element of [bookElement, ...bookElement.querySelectorAll<HTMLElement>('*')]) {
+          const style = getComputedStyle(element);
+          if (style.visibility === 'hidden' || element.clientHeight <= 2) continue;
+          if (
+            /auto|scroll/.test(style.overflowY) &&
+            element.scrollHeight > element.clientHeight + 1
+          ) {
+            problems.push(`scrolls: ${element.className}`);
+          }
+          if (style.overflowX !== 'visible' && element.scrollWidth > element.clientWidth + 1) {
+            problems.push(`clipped: ${element.className}`);
+          }
+        }
+        const rect = (selector: string, scope: ParentNode = panel) =>
+          scope.querySelector(selector)!.getBoundingClientRect();
+        const book = rect('.lessons-book', root);
+        for (const part of panel.querySelectorAll('h3, h4, p, a, svg')) {
+          const box = part.getBoundingClientRect();
+          if (box.width === 0) continue;
+          if (box.left < book.left - 1 || box.right > book.right + 1 || box.bottom > book.bottom) {
+            problems.push(`outside the book: ${part.className || part.tagName}`);
+          }
+        }
+        const kind = rect('.lessons-panel__kind');
+        const place = rect('.lessons-panel__place');
+        if (kind.right > place.left && kind.bottom > place.top && place.bottom > kind.top) {
+          problems.push('kind runs into topic and position');
+        }
+        if (kind.bottom > rect('.lessons-panel__question').top + 6) {
+          problems.push('kind runs into the question');
+        }
+        if (rect('.lesson-answer').bottom > rect('.lessons-pager', root).top + 1) {
+          problems.push('answer runs into the turn buttons');
+        }
+        const sideways =
+          document.documentElement.scrollWidth - document.documentElement.clientWidth;
+        if (sideways > 0) problems.push(`page scrolls sideways by ${sideways}px`);
+        return { problems, book: Math.round(book.height) };
+      }, id);
+      expect(result.problems, id).toEqual([]);
+      if (id !== EQUIPMENT) heights.add(result.book);
+    }
+    // Wide screens: the book keeps one height for all answers but the long one.
+    if (!isMobile) expect([...heights]).toHaveLength(1);
   });
 
   test('keyboard: arrows through the topics, questions are buttons, arrows turn', async ({
@@ -146,36 +223,65 @@ test.describe('home lessons as a lab notebook', () => {
     await expect(section.locator('[data-lessons-step="-1"]')).toBeDisabled();
   });
 
-  test('the sheet is a leaf of the lab notebook, free of the topic boxes', async ({
+  test('the book: register tabs on its edge, two pages, holes and margin line at the fold', async ({
     page,
     isMobile,
   }) => {
     const section = await open(page);
+    const paper = section.locator('.lessons-book__paper');
+    // Cast iron once: the chosen tab. The chosen question is no black field.
+    const iron = await section.evaluate(
+      (root) =>
+        [...root.querySelectorAll<HTMLElement>('*')].filter((element) =>
+          getComputedStyle(element).backgroundImage.includes('iron'),
+        ).length,
+    );
+    expect(iron).toBe(1);
+    expect(
+      await section
+        .locator('[role="tab"][aria-selected="true"] .lessons-tab__name')
+        .evaluate((element) => getComputedStyle(element).backgroundImage),
+    ).toContain('iron');
     if (isMobile) {
-      // Phones: the margin line and two holes on the sheet from below.
+      // Phones: the margin line and two holes on the answer page.
       await section.locator(LINES).first().click();
-      const body = section.locator('[data-lessons-sheet-body]');
-      await expect(body.locator('.lessons-sheet__hole')).toHaveCount(2);
-      const paper = body.locator('.lessons-sheet__paper');
+      await expect(section.locator('.lessons-note__hole:visible')).toHaveCount(2);
       expect(await paper.evaluate((element) => getComputedStyle(element).maskImage)).toContain(
         'radial-gradient',
       );
-      const line = await body.evaluate((element) => getComputedStyle(element, '::after').width);
-      expect(line).toBe('1px');
+      const line = (await section.locator('.lessons-note__line').boundingBox())!;
+      expect(line.width).toBe(1);
       // The answer keeps a readable column beside the margin.
-      const text = (await body.locator('.lesson-answer:visible').boundingBox())!;
-      expect(text.width).toBeGreaterThanOrEqual(page.viewportSize()!.width - 70);
+      const text = (await section.locator('.lesson-answer:visible').boundingBox())!;
+      expect(text.width).toBeGreaterThanOrEqual(page.viewportSize()!.width - 110);
       return;
     }
-    const gap = await section.evaluate((root) => {
-      const boxes = root.querySelector('[data-lessons-tabs]')!.getBoundingClientRect();
-      const paper = root.querySelector('.lessons-note__paper')!.getBoundingClientRect();
-      return paper.top - boxes.bottom;
+    const layout = await section.evaluate((root) => {
+      const rect = (selector: string) => root.querySelector(selector)!.getBoundingClientRect();
+      const names = [...root.querySelectorAll('.lessons-tab__name')].map((name) =>
+        name.getBoundingClientRect(),
+      );
+      return {
+        tabsBottom: Math.max(...names.map((name) => name.bottom)),
+        tabHeight: Math.max(...names.map((name) => name.height)),
+        paperTop: rect('.lessons-book__paper').top,
+        firstLineTop: rect('.lessons-stack__group:not([data-lessons-off]) .lessons-line').top,
+        stackRight: rect('.lessons-stack').right,
+        noteLeft: rect('.lessons-note').left,
+        noteWidth: rect('.lessons-note').width,
+        stackWidth: rect('.lessons-stack').width,
+      };
     });
-    expect(gap).toBeGreaterThanOrEqual(32);
+    // The small tabs stand on the top edge of the book …
+    expect(Math.abs(layout.tabsBottom - layout.paperTop - 2)).toBeLessThanOrEqual(1);
+    expect(layout.tabHeight).toBeLessThanOrEqual(34);
+    // … and the questions keep clear of them, inside the page.
+    expect(layout.firstLineTop - layout.tabsBottom).toBeGreaterThanOrEqual(16);
+    // Left the questions, right the wider answer page.
+    expect(layout.stackRight).toBeLessThanOrEqual(layout.noteLeft + 1);
+    expect(layout.noteWidth).toBeGreaterThan(layout.stackWidth);
     await expect(section.locator('.lessons-note__hole')).toHaveCount(4);
     // The holes are cut with a mask: nothing of the gradient is painted.
-    const paper = section.locator('.lessons-note__paper');
     expect(await paper.evaluate((element) => getComputedStyle(element).maskImage)).toContain(
       'radial-gradient',
     );
@@ -202,6 +308,11 @@ test.describe('home lessons as a lab notebook', () => {
     await section.locator(`[data-lessons-pick="${EARLY}"]`).click();
     await expect(hand).toHaveText('fail');
     await expect(hand).toBeVisible();
+    // Position in the full list; the topic beside it where the page is wide.
+    const answer = section.locator('[data-lessons-panel]:not([hidden])');
+    await expect(answer.locator('.lessons-panel__count')).toHaveText('07 / 21');
+    await expect(answer.locator('.lessons-panel__number')).toHaveCount(0);
+    if (!isMobile) await expect(answer.locator('.lessons-panel__topic')).toHaveText('Starter');
     await expect(section).not.toContainText('gelernt:');
     if (isMobile) await page.keyboard.press('Escape');
   });
@@ -226,11 +337,12 @@ test.describe('home lessons as a lab notebook', () => {
     const section = await open(page, `#${EARLY}`);
     await expect(section.getByRole('tab').nth(1)).toHaveAttribute('aria-selected', 'true');
     await expect(section.locator(`#${EARLY}`)).toBeVisible();
+    await expect(section.locator(`#${EARLY}`)).toBeInViewport();
+    await expect(section.locator(`#${EARLY} h3`)).toHaveText('Mein Starter ist zu früh fertig.');
     if (isMobile) {
-      await expect(section.locator('[data-lessons-sheet]')).toHaveJSProperty('open', true);
+      await expect(section).toHaveAttribute('data-lessons-reading', '');
       await page.keyboard.press('Escape');
     } else {
-      await expect(section.locator(`#${EARLY}`)).toBeInViewport();
       await expect(section.locator(`[data-lessons-pick="${EARLY}"]`)).toHaveAttribute(
         'aria-current',
         'true',
@@ -242,44 +354,134 @@ test.describe('home lessons as a lab notebook', () => {
       location.hash = '#frage-der-teig-klebt-am-gaerkorb-fest';
     });
     await expect(section.locator('#frage-der-teig-klebt-am-gaerkorb-fest')).toBeVisible();
+    await expect(section.locator('#frage-der-teig-klebt-am-gaerkorb-fest')).toBeInViewport();
     await expect(section.getByRole('tab').nth(2)).toHaveAttribute('aria-selected', 'true');
     await expect(section.locator('.home-lessons__kind-input:checked')).toHaveCount(0);
   });
 
-  test('the starter page leads on to its topic through the page swap', async ({ page }) => {
-    await page.goto(`${HOME}starter/`);
-    const more = page.locator('.page-questions__more a, a.page-questions__more').first();
-    await expect(more).toHaveAttribute('href', `${HOME}#fragen-starter`);
+  test('every question anchor lands on its own answer', async ({ page }) => {
+    test.slow();
+    const section = await open(page);
+    const targets = await section.locator('[data-lessons-panel]').evaluateAll((panels) =>
+      panels.map((panel) => ({
+        id: panel.id,
+        question: panel.querySelector('h3')!.textContent!.trim(),
+      })),
+    );
+    expect(targets).toHaveLength(QUESTION_COUNT);
+    for (const { id, question } of targets) {
+      // A fresh load with the anchor, as a link from another page arrives.
+      await page.goto(`${HOME}#${id}`);
+      await expect(section).toHaveAttribute('data-lessons-ready', '');
+      const shown = section.locator('[data-lessons-panel]:visible');
+      await expect(shown, id).toHaveCount(1);
+      await expect(shown, id).toHaveAttribute('id', id);
+      await expect(shown.locator('h3'), id).toHaveText(question);
+      await expect(shown.locator('h3'), id).toBeInViewport();
+    }
+  });
+
+  test('the links from the other pages land in the section', async ({ page }) => {
+    // Recipe pages: "Noch Fragen? →" leads to the heading, through the page swap.
+    await page.goto(`${HOME}rezepte/br-01-weizenbrot/`);
+    const more = page.locator('.lessons-link:visible');
+    await expect(more).toHaveAttribute('href', `${HOME}#gelernt`);
     await more.click();
-    await page.waitForURL(`**/#fragen-starter`);
+    await page.waitForURL('**/#gelernt');
     const section = lessons(page);
+    await expect(section).toHaveAttribute('data-lessons-ready', '');
+    await expect(section.locator('#gelernt')).toBeInViewport();
+    await expect(section.getByRole('tab').nth(0)).toHaveAttribute('aria-selected', 'true');
+    // The anchor of a topic still opens its tab.
+    await page.goto(`${HOME}#fragen-starter`);
     await expect(section.getByRole('tab').nth(1)).toHaveAttribute('aria-selected', 'true');
     await expect(section.locator(LINES)).toHaveCount(5);
     await expect(section.getByRole('tab').nth(1)).toBeInViewport();
   });
 
-  test('the key names the four kinds with their counts and filters the list', async ({
+  // Browser report B1 (viewport-fit=cover): the answer stands in the page, so
+  // it follows --page-margin and keeps clear of the notch; the hand-written
+  // kind stays above the question and the answer.
+  test('lying phone: the answer keeps clear of the notch, the kind of the text', async ({
+    page,
+    context,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, 'touch phones only');
+    await page.setViewportSize({ width: 852, height: 393 });
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Emulation.setSafeAreaInsetsOverride', {
+      insets: { top: 0, left: 59, right: 59, bottom: 21 },
+    });
+    for (const anchor of [EARLY, EQUIPMENT]) {
+      await page.goto(`${HOME}#${anchor}`);
+      const section = lessons(page);
+      await expect(section).toHaveAttribute('data-lessons-ready', '');
+      const boxes = await section.evaluate((root, id) => {
+        const box = (selector: string, scope: ParentNode = root) =>
+          scope.querySelector(selector)!.getBoundingClientRect();
+        const answer = root.ownerDocument.getElementById(id)!;
+        return {
+          book: box('.lessons-book'),
+          kind: box('.lessons-panel__kind', answer),
+          question: box('.lessons-panel__question', answer),
+          body: box('.lessons-panel__body', answer),
+          width: window.innerWidth,
+        };
+      }, anchor);
+      expect(boxes.book.left, anchor).toBeGreaterThanOrEqual(59);
+      expect(boxes.book.right, anchor).toBeLessThanOrEqual(boxes.width - 59);
+      expect(boxes.kind.bottom, anchor).toBeLessThanOrEqual(boxes.question.top + 6);
+      expect(boxes.question.bottom, anchor).toBeLessThanOrEqual(boxes.body.top + 1);
+    }
+  });
+
+  test('the starter page has no question list and no link into the questions', async ({ page }) => {
+    // Valentin, 2026-12-23: "Der FAQ-Teil mit den Fragen unten kommt ganz weg."
+    await page.goto(`${HOME}starter/`);
+    await expect(page.locator('#fragen-zur-seite, [data-page-questions], .faq-item')).toHaveCount(
+      0,
+    );
+    await expect(page.locator('.lessons-link')).toHaveCount(0);
+    await expect(page.locator('a[href*="#frage"]')).toHaveCount(0);
+    await expect(page.locator('main')).not.toContainText('Was ich gelernt habe');
+    // No page points to the list that is gone.
+    for (const path of ['', 'rezepte/br-01-weizenbrot/', 'mehl/']) {
+      await page.goto(`${HOME}${path}`);
+      await expect(page.locator('a[href*="fragen-zur-seite"]'), path).toHaveCount(0);
+    }
+  });
+
+  test('the key names the four kinds as labels and filters the list', async ({
     page,
     isMobile,
   }) => {
     const section = await open(page);
     const key = section.locator('.home-lessons__key');
     await expect(key.locator('.tag')).toHaveText(['grundlagen', 'fail', 'faustregel', 'tipp']);
-    await expect(key.locator('.home-lessons__kind-count')).toHaveText(['9', '5', '3', '4']);
-    await expect(key.locator('.lessons-mark')).toHaveCount(4);
+    // Only the label: no tick box, no square, no count.
+    expect(
+      await key
+        .locator('.home-lessons__kind')
+        .evaluateAll((kinds) => kinds.map((kind) => kind.textContent!.trim())),
+    ).toEqual(['grundlagen', 'fail', 'faustregel', 'tipp']);
+    await expect(key.locator('.home-lessons__kind-box, .lessons-mark')).toHaveCount(0);
     for (const kind of await key.locator('.home-lessons__kind').all()) {
       expect((await kind.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     }
 
     await key.locator('.home-lessons__kind', { hasText: 'fail' }).click();
     const tabs = section.getByRole('tab');
-    await expect(tabs.locator('.lessons-tab__count')).toHaveText([
-      '0 fragen',
-      '1 frage',
-      '1 frage',
-      '3 fragen',
-    ]);
+    // The ticked kind is underlined, the others step back.
+    const failKind = key.locator('.home-lessons__kind', { hasText: 'fail' });
+    expect(await failKind.evaluate((kind) => getComputedStyle(kind, '::after').height)).toBe('2px');
+    await expect(key.locator('.home-lessons__kind', { hasText: 'tipp' }).locator('.tag')).toHaveCSS(
+      'opacity',
+      '0.4',
+    );
     await expect(tabs.nth(0)).toHaveAttribute('data-lessons-empty', '');
+    await expect(tabs.nth(0)).toHaveAttribute('aria-disabled', 'true');
+    await expect(section.locator('[role="tab"][data-lessons-empty]')).toHaveCount(1);
     // The first topic has no such question: the next topic that has one shows.
     await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
     await expect(section.locator(LINES)).toHaveCount(1);
@@ -304,10 +506,12 @@ test.describe('home lessons as a lab notebook', () => {
     }
     // Two kinds: both show. No tick: everything.
     await key.locator('.home-lessons__kind', { hasText: 'tipp' }).click();
-    await expect(tabs.locator('.lessons-tab__count').first()).toHaveText('1 frage');
+    await expect(section.locator('[data-lessons-empty]')).toHaveCount(0);
+    await tabs.nth(0).click();
+    await expect(section.locator(LINES)).toHaveCount(1);
     await key.locator('.home-lessons__kind', { hasText: 'fail' }).click();
     await key.locator('.home-lessons__kind', { hasText: 'tipp' }).click();
-    await expect(tabs.locator('.lessons-tab__count').first()).toHaveText('4 fragen');
+    await expect(section.locator(LINES)).toHaveCount(4);
     await expect(section.locator('[data-lessons-empty]')).toHaveCount(0);
   });
 
@@ -333,18 +537,17 @@ test.describe('home lessons as a lab notebook', () => {
     await expect(equipment).toBeVisible();
     expect(await equipment.locator('[data-section-figure] svg').count()).toBeGreaterThanOrEqual(4);
     await expect(equipment.locator('a[href$="#equipment"]')).toHaveCount(0);
-    if (isMobile) {
-      await page.keyboard.press('Escape');
-    } else {
-      // The long answer scrolls inside the sheet and takes keyboard focus.
-      await expect(equipment.locator('[data-lessons-scroll]')).toHaveAttribute('tabindex', '0');
-    }
+    // The long answer stands in full: nothing in the book scrolls or takes the focus for it.
+    await expect(
+      section.locator('[data-lessons-scroll], .lessons-book [tabindex="0"]'),
+    ).toHaveCount(0);
+    if (isMobile) await page.keyboard.press('Escape');
   });
 
   test('controls are at least 44px tall', async ({ page }) => {
     const section = await open(page);
     const heights = await section
-      .locator('.lessons-tab, .lessons-line, .lessons-turn, .home-lessons__kind')
+      .locator('.lessons-tab, .lessons-line, .lessons-turn, .lessons-back, .home-lessons__kind')
       .evaluateAll((targets) =>
         targets
           .filter((target) => (target as HTMLElement).offsetParent !== null)
@@ -359,10 +562,10 @@ test.describe('home lessons as a lab notebook', () => {
     await page.emulateMedia({ media: 'print' });
     await expect(section.locator('[data-lessons-panel]:visible')).toHaveCount(QUESTION_COUNT);
     await expect(section.locator('.lessons-tabs')).toBeHidden();
-    await expect(section.locator('.lessons-panels__foot')).toBeHidden();
+    await expect(section.locator('.lessons-pager')).toBeHidden();
   });
 
-  test('no accessibility violations, closed and with the phone sheet open', async ({
+  test('no accessibility violations, also with the answer page open on a phone', async ({
     page,
     isMobile,
   }) => {
@@ -374,21 +577,19 @@ test.describe('home lessons as a lab notebook', () => {
     expect(closed.violations).toEqual([]);
     if (!isMobile) return;
     await section.locator(LINES).first().click();
-    await expect(section.locator('[data-lessons-sheet][open]')).toHaveCount(1);
-    // The sheet has come in before the contrast is measured.
-    await page.waitForTimeout(500);
-    const sheet = await new AxeBuilder({ page })
+    await expect(section).toHaveAttribute('data-lessons-reading', '');
+    const reading = await new AxeBuilder({ page })
       .withTags(AA_TAGS)
-      .include('[data-lessons-sheet][open]')
+      .include('[data-home-section="lessons"]')
       .analyze();
-    expect(sheet.violations).toEqual([]);
+    expect(reading.violations).toEqual([]);
   });
 });
 
 test.describe('home lessons without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('every answer is readable, with number, topic, kind and question', async ({ page }) => {
+  test('every answer is readable, with kind, topic, position and question', async ({ page }) => {
     await page.goto(HOME);
     const section = lessons(page);
     await expect(section.locator('[data-lessons-panel]:visible')).toHaveCount(QUESTION_COUNT);
@@ -396,6 +597,8 @@ test.describe('home lessons without JavaScript', () => {
     const last = section.locator('[data-lessons-panel]').last();
     await expect(last.locator('h3')).toBeVisible();
     await expect(last.locator('.lessons-panel__kind')).toBeVisible();
+    await expect(last.locator('.lessons-panel__topic')).toHaveText('Backen & Aufbewahren');
+    await expect(last.locator('.lessons-panel__count')).toHaveText('21 / 21');
     await expect(last.locator('.lesson-answer')).toBeVisible();
   });
 });

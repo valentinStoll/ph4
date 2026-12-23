@@ -37,25 +37,26 @@ const lessons = (page: Page) =>
 // section heading; the topics are tabs (Display 30px, phones 20px) and the
 // questions lines (24px, phones 22px).
 aesthetikTest(
-  'without ?stil= the size jump stands on the note sheet (the site)',
-  async ({ page }, testInfo) => {
+  'without ?stil= the home questions are the open notebook, without a size jump (the site)',
+  async ({ page }) => {
     await page.goto(HOME);
-    const phone = testInfo.project.name.startsWith('mobile') ? 1 : 0;
     const today = await page.evaluate(() => {
       const section = document.querySelector('.home-lessons')!;
       const style = (selector: string) => getComputedStyle(section.querySelector(selector)!);
       return {
         topic: parseFloat(style('.lessons-tab__name').fontSize),
-        number: parseFloat(style('.lessons-panel__number').fontSize),
+        numbers: section.querySelectorAll('.lessons-panel__number').length,
         heading: parseFloat(style('h2').fontSize),
         question: parseFloat(style('.lessons-line__question').fontSize),
         questionFamily: style('.lessons-line__question').fontFamily,
       };
     });
-    expect(today.topic).toBe([30, 20][phone]);
-    expect(today.number).toBe(112);
-    expect(today.number).toBeGreaterThan(today.heading);
-    expect(today.question).toBe([24, 22][phone]);
+    // Valentin, 2026-12-23 (draft B): small register tabs, no stencil number
+    // on the answer page, the questions 20px.
+    expect(today.topic).toBe(16);
+    expect(today.numbers).toBe(0);
+    expect(today.topic).toBeLessThan(today.heading);
+    expect(today.question).toBe(20);
     expect(today.questionFamily).toContain('Big Shoulders');
   },
 );

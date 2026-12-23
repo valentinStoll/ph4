@@ -60,17 +60,21 @@ test.describe('B-094: buttons never wrap and are touch sized', () => {
     page,
   }) => {
     await open(page, 'starter/');
-    // FQ2 (2026-12-22): the starter questions close the text column, ending
-    // with the "Noch Fragen?" box (round 5: the Merkhilfe table was last).
-    // Both boxes in one pass after the fonts settle: measured one after the
-    // other, a late font swap between the two reads made the gap negative.
+    // Valentin, 2026-12-23: the question list of the starter page is gone,
+    // so the block before the link closes the text column again (round 5:
+    // the Merkhilfe table). Both boxes in one pass after the fonts settle:
+    // measured one after the other, a late font swap between the two reads
+    // made the gap negative.
     await page.evaluate(() => document.fonts.ready);
-    const [last, back] = await page.evaluate(() =>
-      ['.starter-work .page-questions .lessons-link', '.starter-back a.button'].map((selector) => {
-        const rect = document.querySelector(selector)!.getBoundingClientRect();
+    await expect(page.locator('.starter-work .page-questions')).toHaveCount(0);
+    const [last, back] = await page.evaluate(() => {
+      const link = document.querySelector('.starter-back a.button')!;
+      const before = document.querySelector('.starter-back')!.previousElementSibling!;
+      return [before, link].map((element) => {
+        const rect = element.getBoundingClientRect();
         return { x: rect.x, y: rect.y + window.scrollY, height: rect.height };
-      }),
-    );
+      });
+    });
     await expect(page.locator('.starter-back a.button')).toHaveCSS('white-space', 'nowrap');
     expect(Math.abs(back.x - last.x)).toBeLessThanOrEqual(1);
     const gap = back.y - (last.y + last.height);
@@ -97,24 +101,28 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
     await open(page, '');
   });
 
-  // Lab notebook (Valentin 2026-12-23: "FAQ: Bau Zettel 3 (Laborbuch) mit
-  // Entwurf C ein."): the register columns are gone. The size jump is the
-  // stencil number of the question on the note sheet; the tabs of the topics
-  // stand clear of the section heading.
-  test('the number on the note sheet is larger than the section heading, the tabs clear of it', async ({
+  // Open notebook (Valentin 2026-12-23: "FAQ: Bau Entwurf B ein"): the big
+  // stencil number of the note sheet is gone (the numbers overwhelmed), the
+  // section heading is the largest type of the section; the register tabs
+  // stand clear of it.
+  test('no stencil number on the answer page, the register tabs clear of the heading', async ({
     page,
   }) => {
-    const size = (selector: string) =>
-      page
-        .locator(selector)
-        .first()
-        .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
-    const section = await size('#gelernt');
-    const number = await size('.lessons-panel__number');
-    expect(number).toBeGreaterThan(section);
+    await expect(page.locator('.home-lessons .lessons-panel__number')).toHaveCount(0);
+    const sizes = await page
+      .locator(
+        '.home-lessons :is(.lessons-tab__name, .lessons-line__question, .lessons-panel__question)',
+      )
+      .evaluateAll((elements) =>
+        elements.map((element) => parseFloat(getComputedStyle(element).fontSize)),
+      );
+    const section = await page
+      .locator('#gelernt')
+      .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+    expect(Math.max(...sizes)).toBeLessThan(section);
     const heading = (await page.locator('#gelernt').boundingBox())!;
-    const tabs = (await page.locator('.lessons-tabs').boundingBox())!;
-    expect(tabs.y - (heading.y + heading.height)).toBeGreaterThanOrEqual(isMobile(page) ? 36 : 44);
+    const tab = (await page.locator('.lessons-tab__name').first().boundingBox())!;
+    expect(tab.y - (heading.y + heading.height)).toBeGreaterThanOrEqual(isMobile(page) ? 36 : 44);
   });
 
   test('no rule above the first line of a topic, one under every line', async ({ page }) => {
@@ -147,9 +155,10 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
     for (const value of values) expect(value).toMatch(/Eiweiß$/);
   });
 
-  // Lab notebook (Valentin 2026-12-23): the kind is the square before the
-  // question; the squares and the questions each stand in one column.
-  test('one column for the squares of the kinds, one for the questions', async ({ page }) => {
+  // Open notebook (Valentin 2026-12-23: "Die Kästchen vor den Fragen kommen
+  // weg. Die Nummern bleiben."): the numbers and the questions each stand in
+  // one column.
+  test('one column for the numbers, one for the questions', async ({ page }) => {
     // On phones the topics that are not chosen take no room (night task H, HP
     // S2), so only the lines that are laid out are measured.
     const offsets = await page.locator('.home-lessons .lessons-line').evaluateAll((lines) =>
@@ -157,7 +166,7 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
         .filter((line) => line.getClientRects().length > 0)
         .map((line) => {
           const own = line.getBoundingClientRect();
-          const mark = line.querySelector('.lessons-mark')!.getBoundingClientRect();
+          const mark = line.querySelector('.lessons-line__number')!.getBoundingClientRect();
           const question = line.querySelector('.lessons-line__question')!.getBoundingClientRect();
           return {
             mark: Math.round(mark.left - own.left),

@@ -179,21 +179,20 @@ test('FAQ filter: no rule above the first line that is left', async ({ page }) =
   }
 });
 
-// Valentin, 2026-12-23: four kinds. They stand on one line; under 430px four
-// do not fit, so they stand two by two (no kind alone on a second line).
-test('FAQ key: the four kinds stand on one line, two by two on narrow phones', async ({ page }) => {
+// Valentin, 2026-12-23: four kinds. Since the open notebook the key holds
+// only the four labels (no box, no square, no count), so they stand on one
+// line at every width from 360px on.
+test('FAQ key: the four kinds stand on one line', async ({ page }) => {
   await page.goto(BASE);
-  const tops = await page
-    .locator('.home-lessons__kind')
-    .evaluateAll((kinds) => kinds.map((kind) => Math.round(kind.getBoundingClientRect().top)));
-  expect(tops.length).toBe(4);
-  if (page.viewportSize()!.width >= 430) {
-    expect(new Set(tops).size).toBe(1);
-  } else {
-    expect(tops[0]).toBe(tops[1]);
-    expect(tops[2]).toBe(tops[3]);
-    expect(tops[2]).toBeGreaterThan(tops[0]);
-  }
+  const boxes = await page.locator('.home-lessons__kind').evaluateAll((kinds) =>
+    kinds.map((kind) => {
+      const box = kind.getBoundingClientRect();
+      return { top: Math.round(box.top), right: box.right };
+    }),
+  );
+  expect(boxes.length).toBe(4);
+  expect(new Set(boxes.map((box) => box.top)).size).toBe(1);
+  expect(boxes[3].right).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
 
 test('parts list: names are running text, no tabular punctuation', async ({ page }) => {

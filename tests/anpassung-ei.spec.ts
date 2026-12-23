@@ -173,9 +173,13 @@ test.describe('G-6: page titles and the 404', () => {
       const title = await surface(page, '.page-hero__name .reveal__sharp');
       expect(title.image, JSON.stringify(media)).toBe('none');
       expect(title.color, JSON.stringify(media)).not.toBe('rgba(0, 0, 0, 0)');
-      for (const selector of ['.type-plate__face', '.parts-list__head', '.lessons-link__mark']) {
+      for (const selector of ['.type-plate__face', '.parts-list__head']) {
         expect((await surface(page, selector)).image, selector).toBe('none');
       }
+      // "Noch Fragen?" stands on the recipe pages only (the starter page lost
+      // its question list, Valentin 2026-12-23).
+      await page.goto(RECIPE);
+      expect((await surface(page, '.lessons-link__mark')).image, 'lessons-link').toBe('none');
     }
   });
 });

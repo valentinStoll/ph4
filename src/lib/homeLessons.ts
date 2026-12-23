@@ -1,23 +1,25 @@
 /**
- * Behaviour of the home section "Was ich gelernt habe" (HomeLessons.astro):
+ * Behaviour of the home section "Was ich gelernt habe" (HomeLessons.astro),
+ * the open lab notebook:
  *
  * - topics: a tablist (arrow keys, Home, End); one topic shows its questions.
- * - answer: one answer shows on the note sheet; the lines of the index pick
- *   it, two buttons turn to the question before and after. Turning past the
- *   end of a topic takes the topic along.
- * - phones: the answers move into a modal <dialog> that comes up from the
- *   bottom edge; closing it gives the focus back to the question.
- * - filter: with a kind ticked only its questions show; counts, topic and
- *   answer follow.
+ * - answer: one answer shows on the right page; the lines of the contents
+ *   pick it, two buttons turn to the question before and after. Turning past
+ *   the end of a topic takes the topic along. Nothing scrolls inside the
+ *   page: the book is as tall as its answer needs (CSS).
+ * - phones: one page at a time. A tap on a question turns from the contents
+ *   to its answer (`data-lessons-reading` on the section); the bar on top of
+ *   the answer, Escape or a register tab turns back, and the focus returns
+ *   to the question.
+ * - filter: with a kind ticked only its questions show; topics and answer
+ *   follow.
  * - anchors: called with the anchor of a question (from a recipe or the
  *   starter page) the section shows its topic and its answer.
  *
- * Nothing here animates; the sheet and the answer come in with CSS, which
- * the global reduced-motion rule cuts short.
+ * Nothing here animates; the answer comes in with CSS, which the global
+ * reduced-motion rule cuts short.
  */
 import { MOBILE_QUERY, type PageInitCleanup } from './pageInit';
-
-const countLabel = (count: number) => `${count} ${count === 1 ? 'frage' : 'fragen'}`;
 
 export function initHomeLessons(section: HTMLElement): PageInitCleanup | void {
   const tabs = [...section.querySelectorAll<HTMLElement>('[role="tab"]')];
@@ -25,11 +27,10 @@ export function initHomeLessons(section: HTMLElement): PageInitCleanup | void {
   const panels = [...section.querySelectorAll<HTMLElement>('[data-lessons-panel]')];
   const steps = [...section.querySelectorAll<HTMLButtonElement>('[data-lessons-step]')];
   const filters = [...section.querySelectorAll<HTMLInputElement>('[data-faq-filter] input')];
-  const field = section.querySelector<HTMLElement>('[data-lessons-field]');
-  const wrapper = section.querySelector<HTMLElement>('[data-lessons-panels]');
-  const sheet = section.querySelector<HTMLDialogElement>('[data-lessons-sheet]');
-  const sheetBody = sheet?.querySelector<HTMLElement>('[data-lessons-sheet-body]');
-  if (!field || !wrapper || !sheet || !sheetBody || panels.length === 0) return;
+  const tablist = section.querySelector<HTMLElement>('[data-lessons-tabs]');
+  const back = section.querySelector<HTMLElement>('[data-lessons-back]');
+  const backTopic = section.querySelector<HTMLElement>('[data-lessons-back-topic]');
+  if (!tablist || !back || panels.length === 0) return;
 
   const phone = window.matchMedia(MOBILE_QUERY);
   const ids = panels.map((panel) => panel.id);
@@ -58,23 +59,6 @@ export function initHomeLessons(section: HTMLElement): PageInitCleanup | void {
       .filter(allowed);
 
   // ---------- Answer ----------
-  // An answer longer than the sheet scrolls inside it: then the scrolling
-  // part takes keyboard focus, so the arrow keys reach the rest of the text.
-  const measure = () => {
-    const panel = panels[ids.indexOf(current)];
-    const scroll = panel?.querySelector<HTMLElement>('[data-lessons-scroll]');
-    if (!scroll) return;
-    if (scroll.scrollHeight > scroll.clientHeight + 1) {
-      scroll.tabIndex = 0;
-      scroll.setAttribute('role', 'group');
-      scroll.setAttribute('aria-labelledby', panel.getAttribute('aria-labelledby') ?? '');
-    } else {
-      scroll.removeAttribute('tabindex');
-      scroll.removeAttribute('role');
-      scroll.removeAttribute('aria-labelledby');
-    }
-  };
-
   /** The question before (-1) or after (1) the one that shows, within the filter. */
   const neighbour = (direction: number) => {
     for (
@@ -107,6 +91,7 @@ export function initHomeLessons(section: HTMLElement): PageInitCleanup | void {
       group?.toggleAttribute('data-lessons-off', !selected);
       if (group) group.inert = !selected;
     });
+    if (backTopic) backTopic.textContent = tab.dataset.lessonsTopic ?? '';
     if (focus) tab.focus();
   };
 
@@ -123,11 +108,7 @@ export function initHomeLessons(section: HTMLElement): PageInitCleanup | void {
       lastOf.set(tab, id);
       if (tab.getAttribute('aria-selected') !== 'true') selectTab(tab);
     }
-    sheet.setAttribute('aria-labelledby', `${id}-titel`);
-    const scroll = panels[ids.indexOf(id)].querySelector<HTMLElement>('[data-lessons-scroll]');
-    if (scroll) scroll.scrollTop = 0;
     syncSteps();
-    measure();
   };
 
   /** A topic shows the question last read in it, else its first one the filter lets through. */
@@ -139,25 +120,19 @@ export function initHomeLessons(section: HTMLElement): PageInitCleanup | void {
     if (id) show(id);
   };
 
-  // ---------- Sheet (phones) ----------
-  const openSheet = () => {
-    sheetBody.append(wrapper);
-    if (!sheet.open) sheet.showModal();
-    // The page behind the sheet does not scroll along.
-    document.documentElement.style.overflow = 'hidden';
-    measure();
+  // ---------- Phones: contents page or answer page ----------
+  const isReading = () => section.hasAttribute('data-lessons-reading');
+  /** Turns to the answer; the book comes into view if its top edge is not. */
+  const turnToAnswer = () => {
+    section.toggleAttribute('data-lessons-reading', true);
+    tablist.scrollIntoView({ block: 'nearest' });
   };
-  const closeSheet = () => {
-    if (sheet.open) sheet.close();
-  };
-  const onSheetClose = () => {
-    document.documentElement.style.overflow = '';
-    field.append(wrapper);
-    measure();
-  };
-  // A tap beside the sheet (on the dimmed page) closes it.
-  const onSheetClick = (event: MouseEvent) => {
-    if (event.target === sheet) closeSheet();
+  const turnBack = () => section.removeAttribute('data-lessons-reading');
+  /** Back to the contents by hand: the focus returns to the question read. */
+  const leaveAnswer = () => {
+    if (!isReading()) return;
+    turnBack();
+    pickOf(current)?.focus({ preventScroll: true });
   };
 
   // ---------- Wiring ----------
@@ -180,7 +155,9 @@ export function initHomeLessons(section: HTMLElement): PageInitCleanup | void {
     tab.addEventListener(
       'click',
       () => {
-        if (!isEmpty(tab)) openTab(tab);
+        if (isEmpty(tab)) return;
+        turnBack();
+        openTab(tab);
       },
       { signal },
     );
@@ -199,7 +176,9 @@ export function initHomeLessons(section: HTMLElement): PageInitCleanup | void {
         if (!find) return;
         event.preventDefault();
         const target = find();
-        if (target) openTab(target, true);
+        if (!target) return;
+        turnBack();
+        openTab(target, true);
       },
       { signal },
     );
@@ -210,7 +189,10 @@ export function initHomeLessons(section: HTMLElement): PageInitCleanup | void {
       'click',
       () => {
         show(pick.dataset.lessonsPick ?? '');
-        if (phone.matches) openSheet();
+        if (!phone.matches) return;
+        turnToAnswer();
+        // The line is gone with its page: the focus goes to the bar that turns back.
+        back.focus({ preventScroll: true });
       },
       { signal },
     ),
@@ -227,18 +209,28 @@ export function initHomeLessons(section: HTMLElement): PageInitCleanup | void {
     ),
   );
 
+  back.addEventListener('click', leaveAnswer, { signal });
+  section.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.key === 'Escape' && isReading()) {
+        event.preventDefault();
+        leaveAnswer();
+      }
+    },
+    { signal },
+  );
+
   const applyFilter = () => {
     picks.forEach((pick) => {
       const line = pick.closest('li');
       if (line) line.hidden = !allowed(pick.dataset.lessonsPick ?? '');
     });
     tabs.forEach((tab) => {
-      const count = allowedIn(tab).length;
-      tab.toggleAttribute('data-lessons-empty', count === 0);
-      if (count === 0) tab.setAttribute('aria-disabled', 'true');
+      const empty = allowedIn(tab).length === 0;
+      tab.toggleAttribute('data-lessons-empty', empty);
+      if (empty) tab.setAttribute('aria-disabled', 'true');
       else tab.removeAttribute('aria-disabled');
-      const label = tab.querySelector('[data-lessons-count]');
-      if (label) label.textContent = countLabel(count);
     });
     if (!allowed(current)) {
       // The answer that shows was filtered out: the next one of its topic,
@@ -250,11 +242,8 @@ export function initHomeLessons(section: HTMLElement): PageInitCleanup | void {
     syncSteps();
   };
   filters.forEach((input) => input.addEventListener('change', applyFilter, { signal }));
-
-  sheet.addEventListener('close', onSheetClose, { signal });
-  sheet.addEventListener('click', onSheetClick, { signal });
-  sheet.querySelector('[data-lessons-close]')?.addEventListener('click', closeSheet, { signal });
-  phone.addEventListener('change', closeSheet, { signal });
+  // Leaving the phone layout: both pages show again.
+  phone.addEventListener('change', turnBack, { signal });
 
   // Called with the anchor of a question: show it. A filter would hide it,
   // so the ticks are taken out first. The answer itself may be hidden (the
@@ -263,23 +252,19 @@ export function initHomeLessons(section: HTMLElement): PageInitCleanup | void {
     const id = decodeURIComponent(location.hash.slice(1));
     if (!ids.includes(id)) {
       const tab = tabs.find((candidate) => candidate.id === id);
-      if (tab) openTab(tab);
+      if (tab) {
+        turnBack();
+        openTab(tab);
+      }
       return;
     }
     filters.forEach((input) => (input.checked = false));
     applyFilter();
     show(id);
-    if (phone.matches) {
-      pickOf(id)?.scrollIntoView({ block: 'center' });
-      openSheet();
-    } else {
-      section.scrollIntoView({ block: 'start' });
-    }
+    if (phone.matches) section.toggleAttribute('data-lessons-reading', true);
+    section.scrollIntoView({ block: 'start' });
   };
   window.addEventListener('hashchange', openTarget, { signal });
-
-  const observer = new ResizeObserver(measure);
-  observer.observe(wrapper);
 
   const firstTab = tabOf(current) ?? tabs[0];
   if (firstTab) selectTab(firstTab);
@@ -290,8 +275,6 @@ export function initHomeLessons(section: HTMLElement): PageInitCleanup | void {
 
   return () => {
     controller.abort();
-    observer.disconnect();
-    closeSheet();
-    document.documentElement.style.overflow = '';
+    turnBack();
   };
 }
