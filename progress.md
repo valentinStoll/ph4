@@ -2619,3 +2619,10 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 ### Agent cap raised (Valentin, 2026-12-23 ~05:40, verbatim)
 > falls es möglich ist kannst du auch wieder normal mit 2-3 agents arbeiten ab jetzt
 - Reading: cap 3 from now; point 2 still only after 07:40 (not changed). Read-only audits RM (maths) and OG (meta/preview) start now parallel to I6; their fixes only after point 2.
+
+### OG link preview audit done (Opus, point 7 read-only)
+- c3780b1 docs/nacht/og-linkvorschau.md; preview shots .shots/nacht/og/og-home.png, og-rezept-br-01.png, og-starter.png.
+- No hard errors (domain, canonical, og/twitter tags, lang, favicons, OG images 1200x630 73-112 KB all OK).
+- Technical fixes for later: T1 og:image:alt + twitter:image:alt (fallback fullTitle), T2 og:image:type, T3 unused icon-512.png, T4 /og/ and /pdf/ helper pages deployed (noindex, harmless).
+- For Valentin: V1 home title only "pH4" (proposal "pH4 · Sauerteig-Rezepte"), V3 all recipe OG images same round loaf, V4 alt wording, V5 starter OG image has build date baked in, V6 square-crop safe zone, V7 Impressum noindex vs Datenschutz indexed.
+

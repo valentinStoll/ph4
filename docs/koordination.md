@@ -21,8 +21,8 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| SP (Opus) | point 5 spelling audit, read-only | docs/nacht/sp-rechtschreibung.md |
 | RM (Opus) | point 4 recipe maths audit, read-only | docs/nacht/rm-rezeptrechnung.md |
-| OG (Opus) | point 7 titles/descriptions/OG audit, read-only | docs/nacht/og-linkvorschau.md |
 | I6 (Opus) | integration of the night round, full suite green | everything listed in the I6 brief |
 
 ## Anfragen
@@ -33,6 +33,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| OG (Opus) | point 7 link preview audit | c3780b1 |
 | FQ (Fable) | live FAQ lab notebook (draft C, sheet 3) | f0878f1 |
 | HA (Fable) | all hands in one language + SPEC rule | bf50a36, 1a651db |
 | G (Fable) | 404 flat loaf with flour rings | b665ebc |
