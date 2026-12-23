@@ -33,7 +33,7 @@
  *   factor must say that number (src/lib/stepVersions.ts).
  *
  * Since 2026-12-20 each of the five has its words in the dark strip under its
- * frame (StepDrawings.astro, `DRAFT_CAPTIONS`); `saidBy` names the words of
+ * frame (StepDrawings.astro, `FRAME_CAPTIONS`); `saidBy` names the words of
  * the step they follow.
  */
 import type { RecipePlan } from './recipes';
@@ -274,7 +274,7 @@ function saidByGraphic(graphic: StepGraphic): string[] {
     case 'bench-tension':
       return ['auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist'];
     case 'stitch':
-      // The draft sentence (TODO(valentin)), not the word "vernähen".
+      // The caption sentence, not the word "vernähen".
       return ['im Wechsel von links und von rechts über die Naht ziehen'];
     case 'seed-crust':
       // The three frames: "oben anfeuchten", "in die leinsamen drücken", "saatenseite nach unten".
@@ -312,8 +312,8 @@ const KNEADER: StepGraphic = { kind: 'kneader' };
 const INTO_THE_POT: StepGraphic[] = [{ kind: 'basket-to-pot' }, { kind: 'bake' }];
 /**
  * The bakes outside the pot. Numbers and words are those of the bake step
- * (`said` is checked by the build). TODO(valentin): the words after the time
- * are drafts, like every word at the drawings.
+ * (`said` is checked by the build). The words after the time are approved
+ * (Valentin, 2026-12-23, docs/entwurfsmarken-liste.md item 38).
  */
 // Valentin's text pass (2026-12-22): the bake time of the toast and the
 // focaccia stands in the duration column only; the build finds it there
@@ -540,8 +540,8 @@ type PictureKind = StepGraphic['kind'] | ShownDrawing['kind'];
  * Label and number of frames of every kind, in the order of the work at one
  * step. The labels of 01 to 09 are the titles Valentin gave the drawings;
  * 03 and 03b stand here with his short titles "Einrollen" and "Spannen"
- * (2026-12-20). TODO(valentin): the labels of the small drawings (before:
- * the mono line under each) and "Kneten" are drafts.
+ * (2026-12-20). The labels of the small drawings and "Kneten" are approved
+ * (Valentin, 2026-12-23, docs/entwurfsmarken-liste.md item 27).
  */
 const PICTURES: [PictureKind, { label: string; frames: number }][] = [
   ['kneader', { label: 'Kneten', frames: 1 }],
