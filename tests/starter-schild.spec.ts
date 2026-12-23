@@ -4,11 +4,13 @@ import { basePath } from '../scripts/serve-dist.mjs';
 
 // The type plate in the head of the starter page (Valentin, 2026-12-21:
 // "Oben p3."; src/components/starter/TypePlate.astro): a black plate with
-// four rivets, the code and four fields. Flour, ratio and storage are the
+// four rivets, the code and five fields. Flour, ratio and storage are the
 // values of the list "Fütterung"; its date is today's, written by a small
-// inline script. The field "fütterung" holds the ratio and how often the
-// starter is fed (Valentin, 2026-12-22: "1:1:1 soll zurück aufs Schild." and
-// "Nimm nur "5–7 tage"."; the second a draft).
+// inline script. The field "fütterung" holds the ratio (Valentin, 2026-12-22:
+// "1:1:1 soll zurück aufs Schild."), the field "rhythmus" under it how often
+// the starter is fed (Valentin, 2026-12-23: "Bei "1:1:1 | 5–7 TAGE" checkt
+// man nicht, dass man das alle 5–7 Tage macht. Es darf eine Zeile
+// dazukommen: "fütterung: 1:1:1" und "rhythmus: alle 5–7 tage".").
 // Its place in the head (Valentin, 2026-12-22, after it stood on the labels
 // of the rhythm rows: "Das Schild ist jetzt zu weit links, und oben wirkt
 // alles sehr eng."): at the right end of the head, its right edge on the
@@ -38,28 +40,35 @@ test('plate: code, rivets and the values of the list "Fütterung"', async ({ pag
   // Valentin's wording (2026-12-22): "sauerteigkultur weizen", on two lines.
   await expect(plate.locator('.type-plate__kind > span')).toHaveText(['sauerteigkultur', 'weizen']);
   // Valentin, 2026-12-22: "lagerung" statt "lager"; the field names are approved.
-  await expect(plate.locator('dt')).toHaveText(['angesetzt', 'mehl', 'fütterung', 'lagerung']);
+  // Valentin, 2026-12-23: a fifth row "rhythmus".
+  await expect(plate.locator('dt')).toHaveText([
+    'angesetzt',
+    'mehl',
+    'fütterung',
+    'rhythmus',
+    'lagerung',
+  ]);
   await expect(plate.locator('[data-type-plate-flour]')).toHaveText(field('flour'));
-  // Valentin, 2026-12-22: the ratio is back, behind it "5–7 tage" (a draft),
-  // both on one line of the stamp of the other fields.
+  // Valentin, 2026-12-23 (replaces "1:1:1 | 5–7 tage" in one field): the
+  // ratio alone, the rhythm in its own row, in the stamp of the other fields.
   await expect(plate.locator('[data-type-plate-ratio]')).toHaveText(field('ratio'));
-  await expect(plate.locator('[data-type-plate-feeding]')).toHaveText('5–7 tage');
+  await expect(plate.locator('[data-type-plate-rhythm]')).toHaveText('alle 5–7 tage');
   const stamps = await plate
-    .locator('[data-type-plate-flour], [data-type-plate-ratio], [data-type-plate-feeding]')
+    .locator('[data-type-plate-flour], [data-type-plate-ratio], [data-type-plate-rhythm]')
     .evaluateAll((values) =>
       values.map((value) => ({
         size: getComputedStyle(value).fontSize,
-        bottom: Math.round(value.getBoundingClientRect().bottom * 10) / 10,
+        right: Math.round(value.getBoundingClientRect().right * 10) / 10,
       })),
     );
   expect(new Set(stamps.map((stamp) => stamp.size)).size).toBe(1);
-  expect(stamps[1].bottom).toBe(stamps[2].bottom);
-  // The row is as high as the rows of date and flour (no taller row).
+  expect(new Set(stamps.map((stamp) => stamp.right)).size).toBe(1);
+  // Five rows; the four with a line under them are of one height.
   const rows = await plate
     .locator('.type-plate__field')
     .evaluateAll((fields) => fields.map((row) => Math.round(row.getBoundingClientRect().height)));
-  expect(rows[2]).toBe(rows[0]);
-  expect(rows[2]).toBe(rows[1]);
+  expect(rows).toHaveLength(5);
+  expect(new Set(rows.slice(0, 4)).size).toBe(1);
   await expect(plate.locator('[data-type-plate-storage]')).toHaveText(field('storage'));
   // The same values stand in the list further down.
   const list = page.locator('.starter-aside .parts-list');
@@ -129,7 +138,8 @@ test('wide windows: the plate at its drawn size, clear of title, subtitle and ta
     await expect(async () => {
       const plate = (await page.locator(PLATE).boundingBox())!;
       expect(plate.width, where).toBe(316);
-      expect(plate.height, where).toBe(224);
+      // Five rows (Valentin, 2026-12-23): 34px taller than with four.
+      expect(plate.height, where).toBe(258);
       const text = (await page.locator('.page-hero__text').boundingBox())!;
       const subtitle = (await page.locator('.page-hero__subtitle').boundingBox())!;
       const titleRight = await page.locator('.page-hero__name').evaluate((title) => {

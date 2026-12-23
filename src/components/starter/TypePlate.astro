@@ -4,21 +4,21 @@
  * "Typenschild" of docs/starter-grafik-vorschlaege.md): the starter as a
  * machine with its plate. A black plate with four rivets and an engraved
  * frame that steps around them, the code in the stencil of the page codes,
- * and four fields.
+ * and five fields.
  *
  * Flour, feeding ratio and storage are the values of the list "Fütterung"
  * (content of the starter; Valentin, 2026-12-22: "1:1:1 soll zurück aufs
- * Schild."). Behind the ratio the field "fütterung" says how often the
- * starter is fed (Valentin, 2026-12-22: "Nimm nur "5–7 tage"."), both on one
- * stamped line, parted by an engraved stroke, as two values share a field
- * on real plates. The date is today's
+ * Schild."). How often the starter is fed has its own row under the ratio
+ * (Valentin, 2026-12-23: "Bei "1:1:1 | 5–7 TAGE" checkt man nicht, dass man
+ * das alle 5–7 Tage macht. Es darf eine Zeile dazukommen: "fütterung: 1:1:1"
+ * und "rhythmus: alle 5–7 tage"."). The date is today's
  * (Valentin, 2026-12-21: "Beim Datum immer das heutige Datum nehmen, es soll
  * sich jeden Tag aktualisieren."): the build writes its own day, the inline
  * script below writes the visitor's day over it before the first paint and
  * again at midnight. The field is right-aligned in a row of fixed height, so
  * nothing moves when the date changes.
  *
- * A fixed size, 316 × 224px, never fluid. `--type-plate-scale` (default 1)
+ * A fixed size, 316 × 258px (five rows of 34px), never fluid. `--type-plate-scale` (default 1)
  * shrinks the whole plate to a small plaque (phones; Valentin: "kann ganz
  * klein noch irgendwo sein, als kleine Plakette. Ist nicht so relevant, dass
  * man sie unbedingt gut lesen muss."); its words stay real text for screen
@@ -45,7 +45,7 @@ interface Props {
 const { code, flour, ratio, storage, class: extraClass } = Astro.props;
 
 const WIDTH = 316;
-const HEIGHT = 224;
+const HEIGHT = 258;
 /** The engraved frame: this far in from the edge of the plate. */
 const INSET = 6;
 /** It steps around each rivet in a quarter circle of this radius. */
@@ -79,15 +79,16 @@ const rivets = [
 
 /** The kind of the starter, on two lines (Valentin, 2026-12-22). */
 const KIND = ['sauerteigkultur', 'weizen'];
-/** The field names on the plate (approved, Valentin 2026-12-22). */
+/** The field names on the plate (approved, Valentin 2026-12-22; "rhythmus" his, 2026-12-23). */
 const FIELD_LABELS = {
   date: 'angesetzt',
   flour: 'mehl',
   feeding: 'fütterung',
+  rhythm: 'rhythmus',
   storage: 'lagerung',
 } as const;
-// TODO(valentin): draft wording (2026-12-22: "Nimm nur "5–7 tage".").
-const FEEDING_RHYTHM = '5–7 tage';
+/** Valentin's wording (2026-12-23: "rhythmus: alle 5–7 tage"). */
+const FEEDING_RHYTHM = 'alle 5–7 tage';
 // TODO(valentin): draft, read by screen readers only.
 const DRAFT_NAME = `Typenschild ${code}`;
 
@@ -138,10 +139,11 @@ const buildDay = new Date();
       </div>
       <div class="type-plate__field">
         <dt>{FIELD_LABELS.feeding}</dt>
-        <dd class="type-plate__pair">
-          <span data-type-plate-ratio>{ratio}</span>
-          <span data-type-plate-feeding>{FEEDING_RHYTHM}</span>
-        </dd>
+        <dd data-type-plate-ratio>{ratio}</dd>
+      </div>
+      <div class="type-plate__field">
+        <dt>{FIELD_LABELS.rhythm}</dt>
+        <dd data-type-plate-rhythm>{FEEDING_RHYTHM}</dd>
       </div>
       {storage && (
         <div class="type-plate__field">
@@ -292,19 +294,6 @@ const buildDay = new Date();
     letter-spacing: 0.01em;
     text-transform: uppercase;
     white-space: nowrap;
-  }
-
-  /* Two values in one field: an engraved stroke between them, as high as
-   * the stamp. */
-  .type-plate__field dd.type-plate__pair {
-    display: flex;
-    align-items: stretch;
-    gap: 9px;
-  }
-
-  .type-plate__pair > span + span {
-    padding-left: 9px;
-    border-left: 1px solid var(--paper);
   }
 
   @media print {

@@ -273,6 +273,15 @@ const cardFields = [
     }
   }
 
+  /* Without the tag (below TAG_AT_HEADING) the plate has no card to stand
+   * level with: it starts one row (34px) higher, so its fifth row (Valentin,
+   * 2026-12-23) ends where the four ended, clear of the rhythm rows. */
+  @media (min-width: 1024px) and (max-width: 1259px) and (min-height: 501px) {
+    .starter-page :global(.page-hero__end) {
+      top: 41px;
+    }
+  }
+
   /* With the tag at the heading (TAG_AT_HEADING): the narrower subtitle
    * breaks in even lines. */
   @media (min-width: 1260px) and (min-height: 501px) {
@@ -305,7 +314,7 @@ const cardFields = [
    * the jar's scale; the head makes room for it. */
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .starter-page :global(.page-hero) {
-      padding-bottom: calc(10px + 74px + 14px);
+      padding-bottom: calc(10px + 85px + 14px);
     }
 
     .starter-page :global(.page-hero__end) {

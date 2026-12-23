@@ -769,15 +769,11 @@ row('Schriftfeld · blatt · starter.astro', `blatt / ${starter.code}`, F);
 row('Typenschild · Art (zwei Zeilen) · TypePlate.astro › KIND', 'sauerteigkultur / weizen', F);
 row(
   'Typenschild · Feldnamen · TypePlate.astro › FIELD_LABELS',
-  'angesetzt / mehl / fütterung / lagerung',
+  'angesetzt / mehl / fütterung / rhythmus / lagerung',
   F,
 );
-// Valentin, 2026-12-22: the field "fütterung" says when, as a draft.
-row(
-  'Typenschild · Feld "fütterung" (zwei Zeilen) · TypePlate.astro › FEEDING',
-  'vor dem backen, / sonst alle 5–7 tage',
-  E,
-);
+// Valentin, 2026-12-23: "fütterung: 1:1:1" und "rhythmus: alle 5–7 tage".
+row('Typenschild · Feld "rhythmus" · TypePlate.astro › FEEDING_RHYTHM', 'alle 5–7 tage', F);
 row('Typenschild · vorgelesen · TypePlate.astro › DRAFT_NAME', `Typenschild ${starter.code}`, E);
 row(
   'Kultur (Mikroskop-Bild) · Bildunterschrift · CultureField.astro › DRAFT_CAPTION',

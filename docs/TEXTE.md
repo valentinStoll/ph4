@@ -367,8 +367,8 @@ Seite /starter/.
 | Schriftfeld · objekt (nur Desktop) · starter.astro | objekt / Starter | fertig |
 | Schriftfeld · blatt · starter.astro | blatt / ST-00 | fertig |
 | Typenschild · Art (zwei Zeilen) · TypePlate.astro › KIND | sauerteigkultur / weizen | fertig |
-| Typenschild · Feldnamen · TypePlate.astro › FIELD_LABELS | angesetzt / mehl / fütterung / lagerung | fertig |
-| Typenschild · Feld "fütterung" (zwei Zeilen) · TypePlate.astro › FEEDING | vor dem backen, / sonst alle 5–7 tage | Entwurf |
+| Typenschild · Feldnamen · TypePlate.astro › FIELD_LABELS | angesetzt / mehl / fütterung / rhythmus / lagerung | fertig |
+| Typenschild · Feld "rhythmus" · TypePlate.astro › FEEDING_RHYTHM | alle 5–7 tage | fertig |
 | Typenschild · vorgelesen · TypePlate.astro › DRAFT_NAME | Typenschild ST-00 | Entwurf |
 | Kultur (Mikroskop-Bild) · Bildunterschrift · CultureField.astro › DRAFT_CAPTION | Weizensauerteig unter dem Mikroskop, als Schema: Hefezellen und Milchsäurebakterien, ungefähr im echten Größenverhältnis. | Entwurf |
 | Hauptteil · Überschrift · starter.astro | So füttere ich ihn | fertig |
