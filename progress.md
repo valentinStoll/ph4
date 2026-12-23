@@ -2469,3 +2469,11 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Questions for Valentin: phone long titles two lines full size (built) or one line smaller? Support 320 px? Bake mode long steps may scroll?
 - Hints: BR-03 bake mode shows no "kommt jetzt rein" tables; hyphen instead of en dash "15-20 min", "25-30 min" (BR-03 step 090), "10-20 %" (/mehl/) -> I6. Red not from U: e5:112, step-carousel:567, schedule:97, anpassung-a4:27, anpassung-a3:26 (plate 818 px with fifth row). Copies u, u2, u-dist-before, u2-dist-before, u-*.log, u2-*.log, u-sync.sh, u-abuild.sh.
 
+
+### Mehl-Seite and equipment (Valentin, 2026-12-23 ~04:30, verbatim)
+> Mehl-Seite:
+> - Kapitel 01 "Woher meine Mehle kommen": Hier waren die gepunkteten Striche völlig okay und gut. Mach das bitte wieder so wie vorher, mit dem Eiweiß am rechten Rand. Gestört haben mich die Striche nur in Kapitel 02, weil es dort so komisch umgebrochen ist.
+> - Kapitel 02 "Was ich daraus backe" (Screenshot): Ohne die Striche ist es jetzt besser. Es braucht aber mehr Abstand zwischen der oberen Zeile (Mehlmischung links, Brotname rechts) und der Beschreibung darunter. Im Moment berühren sich der Text von links und der von rechts fast.
+>
+> Equipment am Handy: Passt so, der Topf darf länger sein.
+- Sent to W (resumed).

@@ -21,6 +21,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| W (Fable, resumed) | /mehl/ chapter 01 leaders back, chapter 02 spacing | FlourOverview, FlourTable, menu-card.css |
 | M Marken (Opus) | all draft marks off per Valentin's list, items 1/2, 3, 5, 6, 7 | ToolWall, tools.ts, FaqItem link, BakeMode, starter.astro, DraftTag users (not T5/G/P files) |
 | P (Fable, resumed) | PDF: tips at their steps, note priority, "objekt" iron plate | src/components/pdf/*, sheet fitting in sheetModel.ts, sheetTips.ts |
 | FQ (Fable, resumed) | note-paper proposals for the answer sheet of draft C | src/aesthetik/nacht/faq/ |
