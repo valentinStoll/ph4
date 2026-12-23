@@ -22,7 +22,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | Agent | Task | Files |
 |---|---|---|
 | FQ (Fable) | four FAQ layout drafts A–D on aesthetik test pages | src/aesthetik/ (new), tests/fehlersuche-fq.spec.ts |
-| P (Fable) | cast iron and site style on PDF sheet A | src/components/pdf/*, src/pages/pdf/*, sheetModel.ts (sheet), src/styles/surfaces.css |
 | Z (Fable) | schedule bar plaques in the site's style | ScheduleBar*.astro, ScheduleBar.css, ScheduleChip.astro |
 | W (Fable) | /mehl/ flour rows without stub leaders; tool wall centring and steady box | flour row component(s), ToolWall.astro |
 | R (Opus) | FAQ 05 and 18 out; list of all draft marks (docs/entwurfsmarken-liste.md) | faq/general.md, FAQ counts/tests, docs/entwurfsmarken-liste.md |
@@ -36,6 +35,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| P (Fable) | cast iron and site style on PDF sheet A | 15945c6 |
 | KO Abgleich (Opus) | read-only consistency pass, 19 findings | none (report $TMPDIR/ko-bericht.md) |
 | T4 (Opus) | baker answers, toast overnight, draft marks off, microscope caption, oval basket | ee1b629, 56018dc, 457ba9a, d943562 |
 | EI (Fable) | cast iron G-1–G-6, type plate fifth row | 953cc1e, 59e1578 |

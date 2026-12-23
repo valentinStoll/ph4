@@ -2351,3 +2351,9 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 (Screenshots: /mehl/ flour finder rows with dotted leaders; schedule bar plaques "starter über nacht", "stockgare 4–5 h", "auskühlen 2 h"; home FAQ with 05 and 18 open.)
 - Fingerprobe check (orchestrator): it is only in the "tag" plans of BR-01–04 (step "Stückgare im Gärkorb"), not in the toast, not in night plans, not in the FAQ. Q16 = "Wie wird das Brot fluffiger?".
 
+### P done (Fable)
+- 15945c6 PDF sheet A: title iron in the letters under the 40 % veil, "Stückliste" head iron with dust (two JPEG crops public/assets/textures/sheet-iron-title.jpg 15 kB, sheet-iron-head.jpg 10 kB, made by scripts/make-sheet-iron.mjs; Chromium embeds JPEG as is); rules ink 1 px / 2 px at phase starts; code in stencil 15 px; sheet schedule plaques without frame (follows Z's work in progress); fridge, phases, title block stay ink. PDFs about +29 kB each (max 143 kB, all 150: 16.2 MB instead of 12.1). tests/fehlersuche-p.spec.ts.
+- Open: gusseisen.md still says "PDF plain black" (superseded); SPEC §8 sentence; CONTENT-LICENSE.md should name sheet-iron-*.jpg; preview webp and baselines change; SheetSchedule must follow if Z changes. Title text searchability not checked.
+- Questions for Valentin: title without the veil (texture visible, anthracite)? "objekt" field as an iron plate with light letters?
+- Copies p, p-before, p-tools, p-build*.log, p-texte-before.md.
+
