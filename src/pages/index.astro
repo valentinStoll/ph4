@@ -17,7 +17,7 @@ import StarterJar from '../components/StarterJar.astro';
 import RecipeList from '../components/RecipeList.astro';
 import HomeFlourBlock from '../components/HomeFlourBlock.astro';
 import MarginNote from '../components/MarginNote.astro';
-import { ABOUT, HOME_INTRO, META_DESCRIPTIONS } from '../content/site';
+import { ABOUT, HOME_INTRO, HOME_SHARE_TITLE, META_DESCRIPTIONS } from '../content/site';
 import DetailPhoto from '../components/DetailPhoto.astro';
 import HomeSheet from '../components/HomeSheet.astro';
 import ToolWall from '../components/ToolWall.astro';
@@ -43,13 +43,19 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
 );
 ---
 
-<BaseLayout title={SITE_NAME} description={META_DESCRIPTIONS.home}>
+<BaseLayout title={SITE_NAME} description={META_DESCRIPTIONS.home} shareTitle={HOME_SHARE_TITLE}>
   <div class="page home">
     <!-- N4-01 (Valentin, 2026-12-22: "übernehmen"): wordmark, notes and intro
          are one composition, measured in em of the wordmark (homeFront.ts). -->
     <div class="home-front">
       <div class="home-wordmark-row">
-        <Reveal as="h1" trigger="load" class="home-wordmark" data-home-section="wordmark">
+        <Reveal
+          as="h1"
+          trigger="load"
+          stillOnPhone
+          class="home-wordmark"
+          data-home-section="wordmark"
+        >
           pH4
         </Reveal>
         <!-- Valentin round 5: what the name means, arrow at the wordmark. -->

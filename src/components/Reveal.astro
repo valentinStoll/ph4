@@ -10,15 +10,22 @@
  * enters the viewport. The slot should be text (inline markup and <br> are
  * kept in the heading; the blurred ghost copy uses the plain text).
  * Styles: src/styles/reveal.css; logic: src/lib/reveal.ts.
+ *
+ * `stillOnPhone` shows the heading at once on phones (MOBILE_QUERY), without
+ * the sweep (Valentin, 2026-12-23: "Titel am Handy sofort zeigen, ohne
+ * Einblendung"; PF report P6). An inline script right behind the heading marks
+ * it done before the first paint, so the hidden start state never shows.
  */
 import type { HTMLAttributes, HTMLTag } from 'astro/types';
+import { MOBILE_QUERY } from '../lib/pageInit';
 
 type Props = {
   as?: HTMLTag;
   trigger?: 'load' | 'enter';
+  stillOnPhone?: boolean;
 } & HTMLAttributes<'h1'>;
 
-const { as: Tag = 'h2', trigger = 'enter', ...attributes } = Astro.props;
+const { as: Tag = 'h2', trigger = 'enter', stillOnPhone = false, ...attributes } = Astro.props;
 
 const slotHtml = await Astro.slots.render('default');
 const NAMED_ENTITIES: Record<string, string> = {
@@ -64,6 +71,13 @@ const ghostText = decodeEntities(
     <span class="reveal__band" aria-hidden="true"></span>
   </span>
 </Tag>
+{stillOnPhone && <script is:inline define:vars={{ phoneQuery: MOBILE_QUERY }}>
+  var heading = document.currentScript && document.currentScript.previousElementSibling;
+  if (heading && window.matchMedia(phoneQuery).matches) {
+    heading.setAttribute('data-revealed', '');
+    heading.setAttribute('data-reveal-done', '');
+  }
+</script>}
 
 <script>
   import { initReveal } from '../lib/reveal';

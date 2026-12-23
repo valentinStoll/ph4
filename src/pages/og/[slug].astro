@@ -21,7 +21,7 @@ import { withBase } from '../../lib/url';
 /**
  * N8-05 (Valentin, 2026-12-22: "N8-05 passt"; design /aesthetik/nacht/equipment/):
  * every card shows the thing of its page on the right. The starter its type
- * plate (with the day of the build), the flour page three bags of the
+ * plate (without a date; Valentin, 2026-12-23: "Datum raus"), the flour page three bags of the
  * pantry, a recipe with its own photo that photo uncropped; recipes whose
  * photo is still a stand-in ("foto folgt") and the default card keep the
  * baked loaf.
@@ -144,6 +144,7 @@ const stylesheetVars = {
                 flour={card.thing.flour}
                 ratio={card.thing.ratio}
                 storage={card.thing.storage}
+                undated
                 class="og__plate"
               />
             )}

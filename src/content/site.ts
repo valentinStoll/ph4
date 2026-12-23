@@ -38,6 +38,12 @@ export const META_DESCRIPTIONS = {
 } as const;
 
 /**
+ * Title of the home page in link previews (og:title, twitter:title; Valentin,
+ * 2026-12-23, OG report V1). The browser tab keeps "pH4".
+ */
+export const HOME_SHARE_TITLE = 'pH4 Sauerteig-Rezepte';
+
+/**
  * Home intro, Valentin's final wording (round 5, use exactly).
  */
 export const HOME_INTRO = {

@@ -39,10 +39,13 @@ interface Props {
   /** Feeding ratio, e.g. "1:1:1". */
   ratio: string;
   storage?: string;
+  /** Leave the date field empty (link preview: messengers keep the image for
+   * long, a fixed day would soon be wrong; Valentin, 2026-12-23: "Datum raus"). */
+  undated?: boolean;
   class?: string;
 }
 
-const { code, flour, ratio, storage, class: extraClass } = Astro.props;
+const { code, flour, ratio, storage, undated = false, class: extraClass } = Astro.props;
 
 const WIDTH = 316;
 const HEIGHT = 258;
@@ -132,9 +135,11 @@ const buildDay = new Date();
       <div class="type-plate__field">
         <dt>{FIELD_LABELS.date}</dt>
         <dd>
-          <time datetime={plateDateTime(buildDay)} data-type-plate-date>
-            {formatPlateDate(buildDay)}
-          </time>
+          {!undated && (
+            <time datetime={plateDateTime(buildDay)} data-type-plate-date>
+              {formatPlateDate(buildDay)}
+            </time>
+          )}
         </dd>
       </div>
       <div class="type-plate__field">

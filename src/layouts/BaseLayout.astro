@@ -35,11 +35,21 @@ interface Props {
   /** Site path of the canonical page; defaults to the current page. */
   canonical?: string;
   noindex?: boolean;
+  /** Title in link previews (og:title, twitter:title) where it differs from the page title. */
+  shareTitle?: string;
 }
 
-const { title, description, ogImage = DEFAULT_OG_IMAGE, canonical, noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  ogImage = DEFAULT_OG_IMAGE,
+  canonical,
+  noindex = false,
+  shareTitle,
+} = Astro.props;
 
 const fullTitle = title === SITE_NAME ? SITE_NAME : `${title} · ${SITE_NAME}`;
+const previewTitle = shareTitle ?? fullTitle;
 if (!Astro.site) throw new Error('BaseLayout: `site` is not configured in astro.config.mjs');
 // Astro.url.pathname already includes the base.
 // Without PH4_SITE the site is only the astro.config.mjs fallback (the planned
@@ -67,7 +77,10 @@ const sourceBlock = sourceTitleBlock(sheetLabel, sheet?.stand);
 <html lang="de">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* viewport-fit=cover: env(safe-area-inset-*) works on the iPhone (notch,
+        home bar; browser report B1, Valentin 2026-12-23). The sides follow
+        --page-margin (tokens.css), fixed bars pad themselves. */}
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!-- Before first paint: arms the reveal start state, only when motion is allowed
          (src/lib/reveal.ts). Failsafe: if the reveal module never ran, disarm
          so headings cannot stay hidden. The media query string is an inline copy of
@@ -124,7 +137,7 @@ const sourceBlock = sourceTitleBlock(sheetLabel, sheet?.stand);
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_DE" />
     <meta property="og:site_name" content={SITE_NAME} />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:title" content={previewTitle} />
     <meta property="og:description" content={description} />
     {!noindex && siteIsReal && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={ogImageUrl} />
@@ -133,7 +146,7 @@ const sourceBlock = sourceTitleBlock(sheetLabel, sheet?.stand);
     {/\.jpe?g$/i.test(ogImage) && <meta property="og:image:type" content="image/jpeg" />}
     <meta property="og:image:alt" content={fullTitle} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:title" content={previewTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={fullTitle} />
