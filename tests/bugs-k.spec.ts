@@ -150,19 +150,23 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
   // Lab notebook (Valentin 2026-12-23): the kind is the square before the
   // question; the squares and the questions each stand in one column.
   test('one column for the squares of the kinds, one for the questions', async ({ page }) => {
+    // On phones the topics that are not chosen take no room (night task H, HP
+    // S2), so only the lines that are laid out are measured.
     const offsets = await page.locator('.home-lessons .lessons-line').evaluateAll((lines) =>
-      lines.map((line) => {
-        const own = line.getBoundingClientRect();
-        const mark = line.querySelector('.lessons-mark')!.getBoundingClientRect();
-        const question = line.querySelector('.lessons-line__question')!.getBoundingClientRect();
-        return {
-          mark: Math.round(mark.left - own.left),
-          question: Math.round(question.left - own.left),
-          clear: mark.right <= question.left,
-        };
-      }),
+      lines
+        .filter((line) => line.getClientRects().length > 0)
+        .map((line) => {
+          const own = line.getBoundingClientRect();
+          const mark = line.querySelector('.lessons-mark')!.getBoundingClientRect();
+          const question = line.querySelector('.lessons-line__question')!.getBoundingClientRect();
+          return {
+            mark: Math.round(mark.left - own.left),
+            question: Math.round(question.left - own.left),
+            clear: mark.right <= question.left,
+          };
+        }),
     );
-    expect(offsets.length).toBeGreaterThanOrEqual(20);
+    expect(offsets.length).toBeGreaterThanOrEqual(isMobile(page) ? 2 : 20);
     expect(new Set(offsets.map((line) => line.mark)).size).toBe(1);
     expect(new Set(offsets.map((line) => line.question)).size).toBe(1);
     expect(offsets.every((line) => line.clear)).toBe(true);
