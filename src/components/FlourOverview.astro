@@ -4,9 +4,12 @@
  * cards); since 2026-12-21 the content of chapter 02 of the flour page /mehl/
  * ("Was ich daraus backe"), the chapter brings the heading (FlourChapter). One card per recipe with flour variants: a small accent heading
  * (recipe title, or `overviewTitle`), then one row per variant. A row reads
- * like a menu line: the flour on the left (large, medium weight), a dotted
- * leader, the bread name in the accent colour. Below the line the variant's
- * description (`variants[].taste`) in the body font, muted (round 9, block 61).
+ * like a menu line: the flour on the left (mono), the bread name at the right
+ * edge. Below the line the variant's description (`variants[].taste`) in the
+ * body font, muted (round 9, block 61). No dotted leader between the two
+ * (Valentin, 2026-12-23: "Die gepunkteten Striche stören, gerade die ganz
+ * kurzen."): a 1px ink rule between the rows holds each pair together, as in
+ * the parts list (menu-card.css, `.menu-card__rows--ruled`).
  *
  * Round 8, block 55: the bread name links to its recipe with exactly that
  * variant preselected (`?variante=<id>`, read by recipeControls). With a
@@ -118,7 +121,7 @@ const columns = splitIntoColumns(cards, (card) => 1 + card.rows.length);
             <h3 class="menu-card__title" id={`${card.id}-overview`}>
               <a href={card.href}>{card.title}</a>
             </h3>
-            <ul class="menu-card__rows">
+            <ul class="menu-card__rows menu-card__rows--ruled">
               {card.rows.map((row) => (
                 <li class="menu-card__row concentric" data-overview-row>
                   <p class="menu-card__line">
@@ -131,7 +134,6 @@ const columns = splitIntoColumns(cards, (card) => 1 + card.rows.length);
                     <span class="menu-card__name" data-overview-flours>
                       {glueUnits(row.flours)}
                     </span>
-                    <span class="menu-card__leader" aria-hidden="true" />
                     <span class="menu-card__value overview-bread">
                       <a class="overview-bread__link" href={row.href} data-overview-bread>
                         {row.bread}

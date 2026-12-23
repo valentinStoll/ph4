@@ -32,7 +32,10 @@ async function flourSheet(page: import('@playwright/test').Page) {
       ),
       radius: style('.menu-card').borderTopLeftRadius,
       rowRadius: style('.menu-card__row').borderTopLeftRadius,
-      leader: style('#herkunft .menu-card__leader').borderBottomStyle,
+      // Valentin, 2026-12-23: "Die gepunkteten Striche stören": the site has no leader any more.
+      leader: document.querySelector('#herkunft .menu-card__leader')
+        ? style('#herkunft .menu-card__leader').borderBottomStyle
+        : 'none',
       titleColour: style('#herkunft .menu-card__title').color,
       valueColour: style('#herkunft .menu-card__value').color,
       breadColour: style('#speisekarte .overview-bread__link').color,

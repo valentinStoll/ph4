@@ -193,14 +193,17 @@ test.describe('41/44. flour overview as menu cards', () => {
     expect(row).toBe(Math.max(0, card.radius - card.padding - card.border));
   });
 
-  test('leader on desktop; stacked without leader on mobile', async ({ page }, testInfo) => {
+  // Valentin, 2026-12-23: "Die gepunkteten Striche stören, gerade die ganz
+  // kurzen." No leader any more (tests/fehlersuche-w.spec.ts has the rows).
+  test('bread right of the flours on desktop; stacked on mobile; no leader', async ({
+    page,
+  }, testInfo) => {
     const overview = await openOverview(page);
     const row = overview.locator('[data-overview-row]').first();
-    const leader = row.locator('.menu-card__leader');
+    await expect(overview.locator('.menu-card__leader')).toHaveCount(0);
     const flourBox = (await row.locator('[data-overview-flours]').boundingBox())!;
     const breadBox = (await row.locator('[data-overview-bread]').boundingBox())!;
     if (testInfo.project.name.startsWith('mobile')) {
-      await expect(leader).toBeHidden();
       // N7-07: on phones the bread link carries an invisible 12px of tap area
       // above and below its text (src/styles/targets.css).
       const tapPad = await row
@@ -208,8 +211,6 @@ test.describe('41/44. flour overview as menu cards', () => {
         .evaluate((el) => parseFloat(getComputedStyle(el).paddingTop));
       expect(breadBox.y + tapPad).toBeGreaterThanOrEqual(flourBox.y + flourBox.height - 1);
     } else {
-      await expect(leader).toBeVisible();
-      await expect(leader).toHaveCSS('border-bottom-style', 'dotted');
       expect(breadBox.x).toBeGreaterThan(flourBox.x + flourBox.width);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -505,9 +506,7 @@ test.describe('49. Mehle as menu cards', () => {
     ],
   ];
 
-  test('one card per brand with Valentin’s lines, every flour with protein and leader', async ({
-    page,
-  }) => {
+  test('one card per brand with Valentin’s lines, every flour with protein', async ({ page }) => {
     await open(page, 'mehl/');
     const section = page.locator('#herkunft');
     const cards = section.locator('[data-flour-brand]');
@@ -524,7 +523,8 @@ test.describe('49. Mehle as menu cards', () => {
         expect(plain(await row.locator('[data-flour-protein]').innerText())).toBe(
           `${protein} Eiweiß`,
         );
-        await expect(row.locator('.menu-card__leader')).toHaveCount(1);
+        // Valentin, 2026-12-23: "Die gepunkteten Striche stören": no leader.
+        await expect(row.locator('.menu-card__leader')).toHaveCount(0);
       }
     }
     // No fibre values and no "keine Angabe" on the cards (the rule text below

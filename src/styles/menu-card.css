@@ -3,8 +3,15 @@
  * incoming/referenz-mehl-brot.html with the site's colours and type. Used by
  * "Welches Mehl ergibt welches Brot?" (FlourOverview) and "Mehle"
  * (FlourTable). Cards stacked in full width, no grid; inside, one row per
- * entry: name on the left, a dotted leader, the value on the right in the
- * accent colour, and one line below in the muted colour.
+ * entry: name on the left, the value on the right in the accent colour, and
+ * one line below in the muted colour.
+ *
+ * No dotted leaders (Valentin, 2026-12-23: "Die gepunkteten Striche stören,
+ * gerade die ganz kurzen."). What holds name and value together instead:
+ * in the menu of chapter 02 a 1px ink rule between the rows, as in the parts
+ * list (`.menu-card__rows--ruled`; the bread stands at the right edge of its
+ * row); for a flour of chapter 01 the protein stands in a column of its own
+ * right beside the name, the same place in every row.
  *
  * Round 9, block 61: only the site's families, as Valentin set them: Display
  * for headings, Mono for labels and flour specs (flour names, protein
@@ -19,8 +26,7 @@
  * left); narrower, the stacks lie one under the other with the cards' own
  * gap, so nothing changes there. `.menu-card__bag-slot` is the place for a
  * drawing before a blend of chapter 02; it stays empty and takes no room.
- * `.menu-card__spec` holds the leader and the protein of a flour
- * (FlourTable) as one unit.
+ * `.menu-card__spec` holds the protein of a flour (FlourTable).
  *
  * Variant 3 "Sieb" (Valentin, 2026-12-21: "Variante 3 (Sieb) so nehmen."):
  * a flour of chapter 01 is a `.menu-card__row--bag`: its bag of the finder,
@@ -101,16 +107,47 @@
   background: color-mix(in srgb, var(--ink) 5%, transparent);
 }
 
+/* The menu of chapter 02: a 1px rule between the rows, as wide as the text. */
+.menu-card__rows--ruled > .menu-card__row + .menu-card__row {
+  position: relative;
+}
+
+.menu-card__rows--ruled > .menu-card__row + .menu-card__row::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 12px;
+  left: 12px;
+  border-top: var(--rule-thin) solid var(--ink);
+}
+
+/* Name left, value at the right edge; a long name wraps in its own column
+ * and never under the value. */
 .menu-card__line {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: 10px;
+  column-gap: 24px;
   margin: 0;
   line-height: 1.35;
 }
 
+/* A flour with its bag: the name in a column of its own, the protein right
+ * beside it, its figures on one edge down the card. */
+.menu-card__row--bag .menu-card__line {
+  grid-template-columns: minmax(16ch, max-content) minmax(14ch, max-content);
+  justify-content: start;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.menu-card__row--bag .menu-card__value {
+  text-align: right;
+}
+
 .menu-card__name {
   min-width: 0;
+  text-wrap: balance;
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 400;
@@ -150,17 +187,9 @@
   min-width: 0;
 }
 
-/* Leader and value as one unit (FlourTable): no box of its own. */
+/* The protein of a flour (FlourTable): no box of its own. */
 .menu-card__spec {
   display: contents;
-}
-
-/* Dotted leader between name and value. */
-.menu-card__leader {
-  flex: 1;
-  min-width: 20px;
-  border-bottom: 2px dotted var(--concrete);
-  transform: translateY(-4px);
 }
 
 .menu-card__value {
@@ -209,25 +238,32 @@
   --own-radius: var(--radius-frame);
 }
 
-/* 390: name above the value, no leader. */
+/* 390: name above the value. */
 @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
   /* The mill video sits 12px inside the card body here (FlourTable). */
   .menu-card .origin-video {
     --frame-gap: 12px;
   }
 
-  .menu-card__line {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
+  .menu-card__line,
+  .menu-card__row--bag .menu-card__line {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    row-gap: 2px;
   }
 
-  .menu-card__leader {
-    display: none;
+  .menu-card__row--bag .menu-card__value {
+    text-align: left;
+  }
+
+  /* A blend that fills the line breaks at its end, not at an even middle
+   * (which splits "S-Fit" at its hyphen). */
+  .menu-card__name {
+    text-wrap: wrap;
   }
 
   /* A flour with its bag: tighter, the name on its line and the protein
-   * under it, without the dots (the general rule above). */
+   * under it (the general rule above). */
   .menu-card__row--bag {
     gap: 14px;
     padding-right: 8px;
