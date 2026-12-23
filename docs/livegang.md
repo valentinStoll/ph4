@@ -4,6 +4,34 @@ Stand: 2026-12-22, Agent LG (Opus). Geprüft auf `design/aesthetik` bei Commit c
 
 Ich bin kein Anwalt. Teil 2 ist eine Recherche, keine Rechtsberatung.
 
+## Livegang: Reihenfolge (Stand 2026-12-23 abends)
+
+Diese Liste ersetzt die verstreuten Schritte weiter unten. Die Abschnitte darunter bleiben als Hintergrund.
+
+0. **Prüfen, was auf GitHub liegt:**
+   ```
+   cd ~/Projects/ph4
+   git ls-remote origin
+   ```
+   Die Ausgabe darf nur `c4c0847…` zeigen (für `main` und `build/overnight`). Steht dort etwas anderes, nicht pushen. Ein Force-Push ist nie nötig.
+1. **`main` nachziehen und pushen** (Fast-Forward, `main` ist Vorfahr von `design/aesthetik`):
+   ```
+   git switch main
+   git merge --ff-only design/aesthetik
+   git push origin main
+   git switch design/aesthetik
+   ```
+   Nur `main` pushen, keine anderen Zweige und keine Tags.
+2. **Repo öffentlich stellen, bevor du Pages einschaltest.** GitHub Pages gibt es mit einem kostenlosen Konto nur für öffentliche Repos. Repo › Settings › General › ganz unten „Danger Zone“ › „Change repository visibility“ › „Make public“. Damit ist die ganze gepushte Geschichte öffentlich (so entschieden, siehe „Stand der Entscheidungen“).
+3. **Pages-Quelle:** Repo › Settings › Pages › Source: „GitHub Actions“.
+4. **Custom domain:** Settings › Pages › Custom domain: `ph4-sauerteig.de` eintragen, Save. GitHub prüft das DNS (bestätigt am 23.12.).
+5. **Workflow starten:** Actions › „Deploy to GitHub Pages“ › Run workflow vom Zweig `main`, Felder leer lassen. Der Workflow startet nur von Hand und baut mit den Repo-Variablen `PH4_SITE=https://ph4-sauerteig.de` und `PH4_BASE=/`.
+6. **„Enforce HTTPS“** in Settings › Pages anhaken, sobald es geht (das Zertifikat kann bis zu 24 h dauern).
+7. **Prüfen:** `https://ph4-sauerteig.de/` lädt; `https://www.ph4-sauerteig.de/` und `https://valentinstoll.github.io/ph4/` leiten um; `robots.txt` und `sitemap-index.xml` nennen die Domain. Beim ersten Lauf darauf achten, dass `npm ci` und die Chromium-Installation unter Linux grün sind (ließ sich lokal nicht prüfen).
+8. **About-Feld** (Beschreibung, Website, Themen) setzt du selbst.
+
+Die MX- und SPF-Einträge bei INWX bleiben dabei unverändert.
+
 ## Stand der Entscheidungen (2026-12-22, Agent L)
 
 Deine Entscheidungen zum Livegang stehen wörtlich in `progress.md`, Abschnitt „Go-live decisions (Valentin, 2026-12-22, verbatim)“. Was daraus umgesetzt ist und was offen bleibt:
@@ -33,8 +61,8 @@ Bedenke: Das Bild liegt dann im öffentlichen Repo und auf der Seite. Es schütz
 
 `ph4-sauerteig.de` ist seit dem 22.12. bei INWX gekauft. Die Seite ist trotzdem so gebaut, dass es heute auf github.io geht und später mit wenigen Schritten umschaltet:
 
-- **Heute:** Der Workflow baut ohne Eingaben für `https://valentinstoll.github.io/ph4/`. Das funktioniert, sobald das Repo öffentlich und Pages an ist.
-- **`astro.config.mjs`:** Der Standard ohne `PH4_SITE` ist jetzt `https://ph4-sauerteig.de` mit Basis `/` (vorher `https://example.org`). Er wirkt nur auf die Sitemap lokaler Builds. Canonical, `og:url`, die Sitemap-Zeile in `robots.txt` und die Adresse im PDF kommen weiter nur, wenn `PH4_SITE` gesetzt ist, also im Workflow. So wirbt kein lokaler Build für eine Adresse, die noch nicht antwortet.
+- **Workflow:** Seit dem 23.12. sind die Repo-Variablen `PH4_SITE=https://ph4-sauerteig.de` und `PH4_BASE=/` gesetzt, der Workflow baut also ohne Eingaben für die Domain. Ohne die Variablen baute er für `https://valentinstoll.github.io/ph4/`.
+- **`astro.config.mjs`:** Der Standard ohne `PH4_SITE` ist jetzt `https://ph4-sauerteig.de` mit Basis `/` (vorher `https://example.org`). Er wirkt nur auf die Sitemap lokaler Builds. Canonical, `og:url` und die Sitemap-Zeile in `robots.txt` kommen weiter nur, wenn `PH4_SITE` gesetzt ist, also im Workflow. Im PDF steht seit dem Zeichnungsblatt A (einbau-e3) keine Adresse mehr; das ist so gewollt. So wirbt kein lokaler Build für eine Adresse, die noch nicht antwortet.
 - **Keine `CNAME`-Datei.** GitHub schreibt: Bei einem Deploy mit eigenem Actions-Workflow „no `CNAME` file is created, and any existing `CNAME` file is ignored and is not required“. Die Domain steht nur in den Pages-Einstellungen.
 
 **Umschalten (Reihenfolge so).** Stand 23.12.: Schritt 1 bis 3 erledigt, offen sind Schritt 4 bis 7.
