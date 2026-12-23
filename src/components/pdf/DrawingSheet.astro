@@ -53,6 +53,7 @@ import SheetSchedule from './SheetSchedule.astro';
 import { ringedParts, type SheetModel } from '../../lib/sheetModel';
 import { TIP_RANK, sheetNoteRank } from '../../lib/sheetNotes';
 import { SHEET_TIP_PREFIX } from '../../content/sheetTips';
+import { withBase } from '../../lib/url';
 
 interface Props {
   model: SheetModel;
@@ -73,9 +74,16 @@ const fields = [
   ...model.bakers.map((field) => ({ label: field.label, value: field.value })),
 ];
 const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
+/**
+ * The three iron cuts as custom properties with the base path (GitHub Pages
+ * /ph4/): written in the stylesheet, Vite warned in the base-path build that
+ * it could not resolve them (the same way as FlourGround.astro).
+ */
+const iron = (name: string) => `url('${withBase(`assets/textures/sheet-iron-${name}.jpg`)}')`;
+const ironCuts = `--sheet-iron-title: ${iron('title')}; --sheet-iron-head: ${iron('head')}; --sheet-iron-plate: ${iron('plate')}`;
 ---
 
-<div class="za" data-sheet={uid} data-pdf-sheet>
+<div class="za" data-sheet={uid} data-pdf-sheet style={ironCuts}>
   {/* Filing margin: where the punch goes (ISO 838: two holes 80 mm apart, 12 mm from the edge),
       and the punch mark at half the height (DIN 5008, N9-05). */}
   <span class="za__punch za__punch--top"></span>
@@ -306,7 +314,7 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
    * legible as ink; where the browser cannot clip to the glyphs it is ink. */
   @supports ((background-clip: text) or (-webkit-background-clip: text)) {
     .za__title {
-      background: url('/assets/textures/sheet-iron-title.jpg') 0 0 / 640px 84px no-repeat var(--ink);
+      background: var(--sheet-iron-title) 0 0 / 640px 84px no-repeat var(--ink);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -462,7 +470,7 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
     padding: 6px 10px 5px;
     /* G-4, T-10: cast iron with the flour dust on it, as the head of the
      * parts list on the recipe page. */
-    background: url('/assets/textures/sheet-iron-head.jpg') 0 0 / 240px 36px no-repeat var(--ink);
+    background: var(--sheet-iron-head) 0 0 / 240px 36px no-repeat var(--ink);
     color: #fff;
     font-family: var(--font-display);
     font-weight: 900;
@@ -562,7 +570,7 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
    * light letters, as on the type plate of the starter. */
   .za__field--object {
     position: relative;
-    background: url('/assets/textures/sheet-iron-plate.jpg') 0 0 / 240px 60px no-repeat var(--ink);
+    background: var(--sheet-iron-plate) 0 0 / 240px 60px no-repeat var(--ink);
     color: #fff;
   }
 
