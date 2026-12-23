@@ -47,7 +47,10 @@ aesthetikTest.describe('2210: fewer open notes in the work plan', () => {
     '2210a: the first note of a phase is open, the others wait behind a mark',
     async ({ page }, testInfo) => {
       for (const recipe of RECIPES) {
-        await page.goto(recipe);
+        // `?stil=aus`: the choice of the previous recipe is kept in
+        // sessionStorage (AesthetikRuntime) and must not carry over; since
+        // Valentin's text pass (2026-12-22) the focaccia has marks too.
+        await page.goto(`${recipe}?stil=aus`);
         const before = await planNotes(page);
         expect(before.flat().every((step) => !step.marked && step.open.every(Boolean))).toBe(true);
         await page.goto(`${recipe}?stil=2210a`);

@@ -100,9 +100,9 @@ for (const planId of PLANS) {
     if ((await root.count()) === 0) return; // placeholder plan
     const mobile = await isMobile(page);
     const labels = await visibleBoxes(root.locator('.schedule__clock-label'));
-    await expect(root.locator('.schedule__clock-label:visible').first()).toHaveText(
-      planId === 'nacht' ? '21:00' : '09:30',
-    );
+    // Valentin's text pass (2026-12-22, part 4): both BR-01 plans start the
+    // evening before (starter feeding at 21:00).
+    await expect(root.locator('.schedule__clock-label:visible').first()).toHaveText('21:00');
     const centre = (box: Box) => (mobile ? box.y + box.height / 2 : box.x + box.width / 2);
     for (const label of labels.slice(1)) {
       expect(centre(label) - centre(labels[0])).toBeGreaterThanOrEqual(40);

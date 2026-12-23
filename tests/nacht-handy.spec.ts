@@ -71,9 +71,8 @@ aesthetikTest.describe('phone test page', () => {
     await expect(bake.locator('[data-n7-progress][data-state="now"]')).toHaveCount(1);
 
     await bake.locator('[data-n7-next]').click();
-    await expect(open.locator('.bake__text')).toHaveText(
-      'Starter einarbeiten und 30 min ruhen lassen.',
-    );
+    // Valentin's text pass (2026-12-22, part 4): "Starter einarbeiten."
+    await expect(open.locator('.bake__text')).toHaveText('Starter einarbeiten.');
     await expect(open.locator('.bake__amount')).toHaveText(['120 g']);
     await expect(bake.locator('[data-n7-progress][data-state="done"]')).toHaveCount(3);
 
@@ -160,13 +159,14 @@ aesthetikTest.describe('phone test page', () => {
       button.scrollIntoView({ block: 'nearest', inline: 'nearest' }),
     );
     await start.click();
-    // "4–5 h" from 14:05.
+    // "5–6 h" from 14:05 (Valentin's text pass, 2026-12-22: the bulk of the
+    // BR-01 night plan is 5–6 h).
     await expect(open.locator('[data-n7-clock-window] dt')).toHaveText([
       'angefangen',
       'frühestens',
       'spätestens',
     ]);
-    await expect(open.locator('[data-n7-clock-window] dd')).toHaveText(['14:05', '18:05', '19:05']);
+    await expect(open.locator('[data-n7-clock-window] dd')).toHaveText(['14:05', '19:05', '20:05']);
     // "3–4 Runden … im Abstand von 30 min": four rounds, the fourth a maybe.
     await expect(open.locator('[data-n7-round-time]')).toHaveText([
       'jetzt',
@@ -175,11 +175,11 @@ aesthetikTest.describe('phone test page', () => {
       '15:35',
     ]);
     await expect(open.locator('.bake__round--maybe')).toHaveCount(1);
-    await expect(open.locator('[data-n7-clock-state]')).toHaveText('noch 4 h bis frühestens');
+    await expect(open.locator('[data-n7-clock-state]')).toHaveText('noch 5 h bis frühestens');
 
     await stage.locator('[data-n7-wind="30"]').click();
     await expect(open.locator('[data-n7-clock-state]')).toHaveText(
-      'noch 3 h 30 min bis frühestens',
+      'noch 4 h 30 min bis frühestens',
     );
     // The bar only shows in variant b.
     await expect(open.locator('[data-n7-clock-bar]')).toBeHidden();
@@ -251,7 +251,9 @@ aesthetikTest.describe('phone test page', () => {
 
     await planner.locator('label', { hasText: 'An einem Tag' }).click();
     await planner.locator('label', { hasText: 'ich fange an um' }).click();
-    await expect(times.first()).toHaveText('09:30');
+    // Valentin's text pass (2026-12-22, part 4): the same-day plan starts
+    // the evening before with the starter feeding at 21:00 too.
+    await expect(times.first()).toHaveText('21:00');
   });
 
   aesthetikTest(

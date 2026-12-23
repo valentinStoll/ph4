@@ -47,11 +47,14 @@ for (const version of builtVersions(2209)) {
       aesthetikTest(`only the hole of the object tag is round, ${name}`, async ({ page }) => {
         await page.goto(`${path}?stil=2209${version}`);
         const rounded = await roundedBoxes(page);
-        // Round in the thing itself: the hole and the eyelet of the tag, and the
-        // bottom of the drawn starter glass (2203c, the site since 2026-12-21).
+        // Round in the thing itself: the hole and the eyelet of the tag, the
+        // bottom of the drawn starter glass (2203c, the site since 2026-12-21)
+        // and the punched holes of the FAQ note sheet (Valentin, 2026-12-23:
+        // "Bau Zettel 3 (Laborbuch) mit Entwurf C ein.").
+        const ROUND_THINGS = ['starter-jar__glass', 'lessons-note__hole', 'lessons-sheet__hole'];
         expect(
           rounded.filter(
-            (entry) => !entry.startsWith('object-tag') && entry !== 'starter-jar__glass',
+            (entry) => !entry.startsWith('object-tag') && !ROUND_THINGS.includes(entry),
           ),
         ).toEqual([]);
       });

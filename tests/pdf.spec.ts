@@ -507,8 +507,9 @@ test('print page of a plan × factor: scaled amounts, plan steps, plan and amoun
   const fields = page.locator('.za__fields');
   await expect(fields).toContainText('2 laibe');
   await expect(fields).toContainText('an einem tag');
-  // The same-day plan has no "vorabend" daypart.
-  expect(await page.locator('.za__step--phase .za__phase').allTextContents()).not.toContain(
-    'vorabend',
-  );
+  // Valentin's text pass (2026-12-22, part 4): the same-day plan starts the
+  // evening before with the starter feeding, so "vorabend" is in it too; what
+  // tells it from the night plan is that it has no "tag 2".
+  const phases = await page.locator('.za__step--phase .za__phase').allTextContents();
+  expect(phases.map((phase) => phase.trim().toLowerCase())).not.toContain('tag 2');
 });

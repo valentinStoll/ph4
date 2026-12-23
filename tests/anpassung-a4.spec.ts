@@ -24,12 +24,12 @@ test('"meine empfehlung" is written thicker, in ink', async ({ page }) => {
   expect(style.stroke).toBeGreaterThan(0);
 });
 
-test('the focaccia names the pot first, then tin or tray', async ({ page }, testInfo) => {
+// Valentin's text pass (2026-12-22, br-06-focaccia.md loaf.basket): the parts
+// list names only the pot; tin or tray is a hand note at the step.
+test('the focaccia names the pot in the parts list', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name.startsWith('mobile'), 'runs once per desktop project');
   await open(page, 'rezepte/br-06-focaccia/');
-  await expect(page.locator('[data-basket]').first()).toHaveText(
-    /^topf, backform ca\. 30\s×\s20\scm oder\sblech$/,
-  );
+  await expect(page.locator('[data-basket]').first()).toHaveText('topf');
 });
 
 test('the toast sheets carry the word "Toast"', async ({ page }, testInfo) => {

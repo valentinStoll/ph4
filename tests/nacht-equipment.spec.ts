@@ -111,9 +111,16 @@ aesthetikTest.describe('equipment test page', () => {
     for (const sentence of words) expect(answers).toContain(sentence.trim());
     // A piece without words shows the placeholder, never a made-up sentence.
     await expect(rows.locator('.eqb-pending')).toHaveCount(4);
-    // The pot is used where the work plans say "Topf".
+    // The pot is used where the work plans say "Topf" (since Valentin's text
+    // pass, 2026-12-22, the focaccia bakes in the pot too).
     const pot = rows.filter({ hasText: 'Topf' }).first();
-    await expect(pot.locator('.tag--code')).toHaveText(['BR-01', 'BR-02', 'BR-03', 'BR-04']);
+    await expect(pot.locator('.tag--code')).toHaveText([
+      'BR-01',
+      'BR-02',
+      'BR-03',
+      'BR-04',
+      'BR-06',
+    ]);
   });
 
   aesthetikTest('four vessels are drawn in half section, at the real size', async ({ page }) => {
@@ -137,7 +144,9 @@ aesthetikTest.describe('equipment test page', () => {
       const wheat = page.locator('[data-parts-after="BR-01"] [data-parts-tools] li');
       await expect(wheat).toHaveCount(3);
       await expect(wheat.first()).toContainText('Gärkorb rund');
-      await expect(wheat.first().locator('.parts-tools__steps')).toHaveText('070');
+      // The basket at shaping (070) and when the loaf is tipped out of it
+      // into the pot (090, Valentin's text pass 2026-12-22).
+      await expect(wheat.first().locator('.parts-tools__steps')).toHaveText('070 090');
       const toast = page.locator('[data-parts-after="BR-05"] [data-parts-tools] li');
       await expect(toast).toHaveCount(2);
       // Renamed by Valentin, 2026-12-22: "Toastform".

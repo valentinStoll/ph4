@@ -54,6 +54,11 @@ test.describe('N5-02b: the schedule travels to the other plan', () => {
         partner.forEach((beforeIndex, afterIndex) => {
           const own = after.segments[afterIndex];
           if (beforeIndex < 0) {
+            // Valentin, 2026-12-23: the toast night plan has no feeding the
+            // evening before ("Ohne Fütterung am Vorabend gilt nur für den
+            // Toast über Nacht"), so the same-day plan's starter night has
+            // no partner there.
+            if (slug === 'br-05-sauerteig-toast' && own.name === 'starter über nacht') return;
             // Only steps of the longer plan (the night) open or close.
             expect(after.hours, `${slug}: ${own.name} opens`).toBeGreaterThan(before.hours);
             return;

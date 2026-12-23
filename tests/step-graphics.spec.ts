@@ -70,7 +70,9 @@ const PLACES: Record<string, Record<string, Record<string, string[]>>> = {
   },
   // The toast: the kneading machine, one round of Dehnen (no Coil Folds), the tin in the oven.
   'br-05-sauerteig-toast': {
-    nacht: { '060': ['09'], '070': STRETCH_FOLD, '110': OVEN },
+    // Valentin, 2026-12-23: the toast night plan has no feeding the evening
+    // before, so its steps are one number earlier than the same-day plan's.
+    nacht: { '050': ['09'], '060': STRETCH_FOLD, '100': OVEN },
     tag: { '060': ['09'], '070': STRETCH_FOLD, '100': OVEN },
   },
   'br-06-focaccia': { nacht: { '060': FOLDS, '090': OVEN }, tag: { '060': FOLDS, '080': OVEN } },
