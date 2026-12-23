@@ -436,6 +436,9 @@ const generalFaqEntrySchema = z.object({
         kind: z.enum(EQUIPMENT_KINDS),
         name: z.string().min(1),
         width: z.string().min(1).optional(),
+        // Second plan measure, only in the title block (L × B × H of the toast
+        // tin, Valentin 2026-12-23, answer 15); it is not drawn.
+        depth: z.string().min(1).optional(),
         height: z.string().min(1).optional(),
         detail: z.string().min(1).optional(),
       }),

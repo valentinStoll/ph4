@@ -115,14 +115,14 @@ export const TIN_HINTS: Record<number, string> = {
 
 /**
  * Basket/tin line. A proofing basket ("gärkorb …") names the basket to use at
- * the other factors (BASKET_HINTS), a loaf tin ("kastenform …") the tin
+ * the other factors (BASKET_HINTS), a loaf tin ("toastform …") the tin
  * (TIN_HINTS); trays and cloths are marked as the 1× reference ("bei 1×: …").
  * Sizes are glued ("25 × 15 cm" stays on one line).
  */
 export function formatBasket(factor: number, basket: string): string {
   if (factor === 1) return glueUnits(basket);
   if (basket.startsWith('gärkorb') && BASKET_HINTS[factor]) return glueUnits(BASKET_HINTS[factor]);
-  if (basket.startsWith('kastenform') && TIN_HINTS[factor]) return TIN_HINTS[factor];
+  if (basket.startsWith('toastform') && TIN_HINTS[factor]) return TIN_HINTS[factor];
   return glueUnits(`bei 1×: ${basket}`);
 }
 

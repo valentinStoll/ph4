@@ -112,7 +112,8 @@ test("each sheet: Valentin's name, measures and details, a blue measure", async 
       // Valentin, 2026-12-22: "Die Brotbackform ist eher meine Toastform ... Bitte so nennen."
       name: 'Städter Toastform mit Deckel',
       texts: ['21,5 cm', '11 cm'],
-      block: ['21,5 cm × 11 cm', 'edelstahl, 12 cm breit, 2,36 l'],
+      // L × B × H as the shop states (Valentin, 2026-12-23, answer 15).
+      block: ['21,5 cm × 12 cm × 11 cm', 'edelstahl, 2,36 l'],
     },
     'starter-jar': { name: 'Starterglas', texts: [], block: [] },
     blade: { name: 'Klinge', texts: [], block: [] },

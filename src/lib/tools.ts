@@ -50,6 +50,8 @@ export interface Tool {
   kind: EquipmentKind;
   name: string;
   width?: string;
+  /** The second plan measure (the toast tin's 12 cm): title block only, not drawn. */
+  depth?: string;
   height?: string;
   detail?: string;
   /** Valentin's own sentences on this piece, then the draft notes. */
@@ -89,7 +91,7 @@ const STEP_WORD: Partial<Record<EquipmentKind, RegExp>> = {
 const VESSEL: Partial<Record<EquipmentKind, RegExp>> = {
   'basket-round': /^gärkorb rund/,
   'basket-oval': /^gärkorb rund/,
-  'loaf-tin': /^kastenform/,
+  'loaf-tin': /^toastform/,
 };
 
 /** The one amount a piece belongs to (scaling.ts, BASKET_HINTS); without an entry: every amount. */
@@ -156,6 +158,7 @@ export async function getTools(): Promise<Tool[]> {
       kind: piece.kind,
       name: piece.name,
       width: piece.width,
+      depth: piece.depth,
       height: piece.height,
       detail: piece.detail,
       words: [

@@ -66,7 +66,7 @@ const isLong = (tool: (typeof tools)[number]) => tool.words.length > 1;
 /** Rows of the longest "gebraucht in" list (two links a row): every sheet keeps this room. */
 const useRows = Math.ceil(Math.max(...tools.map((tool) => tool.uses.length)) / 2);
 const measureOf = (tool: (typeof tools)[number]) =>
-  [tool.width, tool.height].filter(Boolean).join(' × ');
+  [tool.width, tool.depth, tool.height].filter(Boolean).join(' × ');
 ---
 
 <section

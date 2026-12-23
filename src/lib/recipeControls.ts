@@ -16,7 +16,7 @@
  *   state and get `aria-pressed`;
  * - `[data-bakers-values]` (hydration and flour shares, JSON per factor) show
  *   the value of the active factor;
- * - `[data-yield]` (with `data-yield-label`) and `[data-basket]` follow the factor ("2 laibe", "2 gärkörbe", "bei 1×: kastenform …");
+ * - `[data-yield]` (with `data-yield-label`) and `[data-basket]` follow the factor ("2 laibe", "2 gärkörbe", "bei 1×: blech mit backpapier");
  * - `[data-parts-factor]` (closed mobile bar) shows the factor unless it is 1×;
  * - `[data-parts-count]` shows the ingredient count of the active variant;
  * - `[data-scale-toggle]` opens its `aria-controls` panel;

@@ -250,11 +250,11 @@ test.describe('Answer 4. basket line per factor', () => {
     // Valentin's text pass (2026-12-22).
     expect(formatBasket(1.5, 'gärkorb rund ø 22 cm')).toBe('größerer gärkorb, größerer topf');
     expect(formatBasket(2, 'gärkorb rund ø 22 cm')).toBe('2 gärkörbe');
-    // A loaf tin names the tin per factor.
-    expect(formatBasket(0.5, 'kastenform mit deckel')).toBe('kleinere form');
-    expect(formatBasket(0.75, 'kastenform mit deckel')).toBe('kleinere form');
-    expect(formatBasket(1.5, 'kastenform mit deckel')).toBe('größere form');
-    expect(formatBasket(2, 'kastenform mit deckel')).toBe('2 formen');
+    // A loaf tin names the tin per factor ("toastform …", Valentin 2026-12-23, answer 15).
+    expect(formatBasket(0.5, 'toastform mit deckel')).toBe('kleinere form');
+    expect(formatBasket(0.75, 'toastform mit deckel')).toBe('kleinere form');
+    expect(formatBasket(1.5, 'toastform mit deckel')).toBe('größere form');
+    expect(formatBasket(2, 'toastform mit deckel')).toBe('2 formen');
     expect(plain(formatBasket(2, 'backform, ca. 30 × 20 cm'))).toBe(
       'bei 1×: backform, ca. 30 × 20 cm',
     );
