@@ -6,6 +6,13 @@ Valentin, wörtlich (23.12.2026): „GUSSEISEN - Ja: G-1, G-2, G-3, G-4, G-5, G-
 
 Eingebaut sind G-1 bis G-6 (`src/styles/surfaces.css`, die Wortmarke in `src/pages/index.astro`, Tests in `tests/anpassung-ei.spec.ts`). G-7 und G-8 bleiben Tinte. Der Rest dieses Dokuments ist der Plan vom 22.12.2026, wie er vor der Entscheidung stand.
 
+Nachträge, Valentin wörtlich (23.12.2026):
+
+- „Auf der Rezeptseite ist der Titel des Brotes in Gusseisen, auf der Startseite nicht. Auch auf der Startseite einbauen.“ Eingebaut: Die Brotnamen der Rezeptliste auf der Startseite sind Eisen wie die Seitentitel (G-6: Schleier 40 %, gleiche Kachel); Hover, Fokus und die aktive Zeile bleiben blau (`src/styles/surfaces.css`).
+- „Gusseisen auch im PDF einbauen. Generell das PDF dem Stil angleichen, wo es sinnvoll ist.“ und „Der Schleier bleibt.“ und „Ja, die Eisenplatte bitte.“ Eingebaut: Titel des PDF-Blatts in Eisen unter dem Schleier, Kopf „Stückliste“ Eisen mit Staub, Feld „objekt“ als Eisenplatte mit hellen Buchstaben (`scripts/make-sheet-iron.mjs`, `public/assets/textures/sheet-iron-*.jpg`, `src/components/pdf/DrawingSheet.astro`).
+
+Damit gelten im Plan unten die Sätze „Rezeptnamen in der Liste der Startseite … bleiben Tinte“ und „PDF-Blätter … schlichtes Schwarz“ nicht mehr.
+
 ## Oberste Leitlinie
 
 Wortlaut von Valentin (2026-12-19). Gilt vor allem anderen.
