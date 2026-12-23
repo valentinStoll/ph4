@@ -2540,3 +2540,7 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - For Valentin: baker sentence at the ciabatta (focaccia too?); "gärkorb großzügig bemehlen" stays at the seed step (that step puts the dough into the basket) — confirm; BR-01 overnight stays ca. 23 h; clock spans listed in the report.
 - Open: SPEC §3/§4 kinds; export-texts lacks the new tool-wall measure; red already on HEAD pdf.spec:491, schedule.spec:97. Copies t5, t5tools.
 
+### M done (Opus)
+- 616a30d tool wall (1–3, 6–9: new last sentence "Du kannst sie aber genauso in einer Backform oder auf dem Blech backen.", FAQ equipment link out, "8 teile, ein maßstab" out, scale field out), 75e633f bake-mode mark off, 7c602fc starter TODO comment out, 44da14b impressum marks, fb05db7 source notes (TODO(valentin) removed, DRAFT_ constants renamed, faq/flours draft: false), 6e76ce0 export-texts + TEXTE.md (587 final / 1072 draft) + tests/fehlersuche-m.spec.ts (dist has no "entwurf", draft-tag or TODO), b45a697 stepDrawings. BR-08 preview mark stays (never live).
+- Left in source only: [slug].astro TODO comments 28/29 (export-texts regex reads "draft text alternative of the crumb film"), 11-fingerprobe DRAFT_PRESS/DRAFT_STATES, 404 (43), sheetTips/pdf (42) → I6. PDF text not extracted (no pdftotext/pypdf in M's copy). Red seen (T5's toast plan): step-graphics:188, step-drawings:296, einbau-e4:39, step-carousel:567 laptop. Copies fehlersuche-m, fehlersuche-m2.
+
