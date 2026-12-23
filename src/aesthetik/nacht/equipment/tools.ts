@@ -61,7 +61,8 @@ const STEP_WORD: Partial<Record<EquipmentKind, RegExp>> = {
 /** Which recipes a piece can belong to at all, by the vessel the recipe names (`loaf.basket`). */
 const VESSEL: Partial<Record<EquipmentKind, RegExp>> = {
   'basket-round': /^gärkorb rund/,
-  'loaf-tin': /^kastenform/,
+  // Valentin, 2026-12-22: the tin is called "toastform" now.
+  'loaf-tin': /^(kastenform|toastform)/,
 };
 
 export async function getTools(): Promise<Tool[]> {

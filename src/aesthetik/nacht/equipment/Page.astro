@@ -101,7 +101,9 @@ const PLACES = [
     name: 'Bestand',
     where: 'eigenes Blatt EQ-00',
     Draft: Inventory,
-    size: { desktop: 1560, phone: 1420 },
+    // Taller since 2026-12-23: the answer "Was brauche ich am Anfang?" holds
+    // the whole equipment list now (Valentin, FAQ 05 out).
+    size: { desktop: 2220, phone: 2120 },
     text: [
       'Das Equipment wird ein eigenes Blatt mit der Nummer EQ-00, neben ST-00 und MH-00. Oben stehen alle acht Teile auf einer Linie, im selben Maßstab. Darunter der Bestand als Liste: Nummer, Name, Maße, dein Satz dazu, und in welchem Rezept bei welchem Schritt das Teil gebraucht wird.',
       'Heute steht dasselbe in zwei Antworten: Die Zeichnungen in „Welches Equipment benutze ich?“, deine Sätze dazu in „Was brauche ich am Anfang?“. Hier steht beides an einem Ort. Deine Sätze sind Wort für Wort die von heute.',
@@ -127,7 +129,8 @@ const PLACES = [
     name: 'In der Frage, aufgeräumt',
     where: 'bleibt, wo es ist',
     Draft: InQuestion,
-    size: { desktop: 1000, phone: 1310 },
+    // Taller since 2026-12-23, as N8-01a.
+    size: { desktop: 1500, phone: 2010 },
     text: [
       'Die vorsichtige Fassung: Das Equipment bleibt eine Antwort unter „Was ich gelernt habe“. Nur das Blatt wird nachgezogen: Nummern, Gefäße im Halbschnitt, unter jedem Teil die Rezepte, die es brauchen.',
       'Am Handy stehen die Teile zu zweit nebeneinander, die Maße als Wörter. Das Blatt ist dort gut ein Drittel kürzer als heute.',
