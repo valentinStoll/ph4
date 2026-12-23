@@ -111,7 +111,8 @@ const STEP_DRAWINGS: Record<string, Record<string, Record<string, StepDrawing[]>
     tag: { '070': [rise('+30–40 %')], '120': [LOAF_CUT] },
   },
   'BR-05': {
-    nacht: { '070': [rise('+50 %')], '080': [ROLLS], '100': [TIN_RISE] },
+    // Toast overnight without the eve feeding (Valentin, 2026-12-23): one step fewer.
+    nacht: { '060': [rise('+50 %')], '070': [ROLLS], '090': [TIN_RISE] },
     tag: { '070': [rise('+50 %')], '080': [ROLLS], '090': [TIN_RISE] },
   },
   'BR-06': {
@@ -413,7 +414,7 @@ const STEP_GRAPHICS: Record<string, Record<string, Record<string, StepGraphic[]>
   },
   // The toast: kneaded in the machine, then one round of Dehnen, no Coil Folds.
   'BR-05': {
-    nacht: { '060': [KNEADER], '070': [STRETCH_FOLD], '110': [BAKE_TOAST] },
+    nacht: { '050': [KNEADER], '060': [STRETCH_FOLD], '100': [BAKE_TOAST] },
     tag: { '060': [KNEADER], '070': [STRETCH_FOLD], '100': [BAKE_TOAST] },
   },
   'BR-06': {
