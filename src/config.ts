@@ -8,7 +8,7 @@ export const GITHUB_URL = 'https://github.com/valentinStoll';
 /**
  * Contact address on /datenschutz/ and /impressum/ (Valentin, 2026-12-22: "Die Mailadresse ist
  * kontakt@ph4-sauerteig.de"; a forward via the domain's INWX mail package). Both pages show it as a
- * mailto link; undefined would leave the privacy sentence out and show a neutral draft line in the
+ * mailto link; undefined would leave the privacy sentence out and show a neutral line in the
  * Impressum.
  */
 export const CONTACT_EMAIL: string | undefined = 'kontakt@ph4-sauerteig.de';
@@ -26,7 +26,7 @@ export const IMPRINT_ADDRESS_IMAGE: string | undefined = undefined;
 /**
  * Alt text of the address image. Deliberately generic, so the address is never in the HTML as text
  * (that would defeat the image); the contact line beside it is the way to ask for it as text.
- * TODO(valentin): entwurf.
+ * Approved by Valentin (2026-12-23).
  */
 export const IMPRINT_ADDRESS_ALT = 'Postanschrift von Valentin Stoll, als Bild';
 
