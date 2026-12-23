@@ -2493,3 +2493,7 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 > - Statt "gelernt:" steht auf dem Zettel die Kategorie der gewählten Frage, also grundlagen, fail, faustregel oder tipp.
 > - Am Handy wäre es cool, wenn man das Laborbuch auch ein bisschen erkennt. Aber nur, wenn es optisch passt.
 - Sent to FQ (resumed): live build-in; touches HomeLessons/FaqItem/faqTopics only after T5 and M committed.
+
+### W follow-up done (Fable)
+- f810e81 /mehl/ chapter 01 back to the dotted leader with protein at the right edge (as before 359527d); chapter 02 without leader, description 10 px below the top line (phone 6 px), fixed 32 px gutter between mix and bread name (tested for all 12 rows at 8 widths). .menu-card__leader in surfaces.css is in use again. W saw HEAD not building (BR-05 night step 100 "1–2 cm" at 0.5×) with T5's fix uncommitted in stepDrawings.ts; T5 committed it in f118aac.
+

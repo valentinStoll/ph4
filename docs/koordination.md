@@ -22,7 +22,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | Agent | Task | Files |
 |---|---|---|
 | FQ (Fable, resumed) | live FAQ: draft C with lab-notebook sheet 3 | new FAQ components, then HomeLessons/FaqItem/faqTopics after T5 and M |
-| W (Fable, resumed) | /mehl/ chapter 01 leaders back, chapter 02 spacing | FlourOverview, FlourTable, menu-card.css |
 | M Marken (Opus) | all draft marks off per Valentin's list, items 1/2, 3, 5, 6, 7 | ToolWall, tools.ts, FaqItem link, BakeMode, starter.astro, DraftTag users (not T5/G/P files) |
 | P (Fable, resumed) | PDF: tips at their steps, note priority, "objekt" iron plate | src/components/pdf/*, sheet fitting in sheetModel.ts, sheetTips.ts |
 | T5 (Opus) | content answers: FAQ 16, toast overnight, focaccia sentence, durations, toast tin, 18–25, clock check | recipes, faq/general.md, site.ts, flours data |
@@ -36,6 +35,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| W (Fable) | /mehl/ chapter 01 leaders back, chapter 02 spacing | f810e81 |
 | FQ (Fable) | note-sheet variants 1–4 of draft C | 0d9be74 |
 | U Umbrüche (Fable) | recipe head with long names, line-break pass | 8e47b6b, af6b93e |
 | Z (Fable) | schedule labels as lettering in the fill | 14cfc9a |
