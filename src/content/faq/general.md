@@ -124,8 +124,9 @@ entries:
     answer: "Das Kochstück kannst du auch weglassen. Dann gibst du die 25 g Mehl und die 125 g Haferdrink einfach direkt mit in den Teig."
   - topic: Teig & Gare
     tag: faustregel
+    # Focaccia/Ciabatta sentence: Valentin, 2026-12-23 (answer 14), word for word.
     question: "Woran erkenne ich, dass die Stockgare fertig ist?"
-    answer: "Vor allem am Volumen. Bei hellem Teig sind es etwa 50 % mehr, bei Vollkorn oder Saaten eher 30 bis 40 %. Am einfachsten markierst du dir den Anfangsstand mit einem Klebeband am Gefäß. Außerdem ist der Teig dann schön gewölbt und hat am Rand und an der Oberfläche Blasen."
+    answer: "Vor allem am Volumen. Bei hellem Teig sind es etwa 50 % mehr, bei Vollkorn oder Saaten eher 30 bis 40 %. Focaccia und Ciabatta lasse ich länger gehen, wenn ich sie an einem Tag backe. Da darf der Teig etwa 70 % größer werden. Am einfachsten markierst du dir den Anfangsstand mit einem Klebeband am Gefäß. Außerdem ist der Teig dann schön gewölbt und hat am Rand und an der Oberfläche Blasen."
   - topic: Teig & Gare
     tag: abkürzung
     question: "Mein Gärkorb ist eigentlich zu klein."
