@@ -300,7 +300,8 @@ test('toast: no cut; three pieces rolled into the tin, then the rise in the tin'
   for (const [query, steps] of [
     // Valentin's text pass (2026-12-22): new step numbers.
     ['', ['070', '080', '090']],
-    ['?plan=nacht', ['070', '080', '100']],
+    // Toast overnight without the eve feeding (Valentin, 2026-12-23): one step fewer.
+    ['?plan=nacht', ['060', '070', '090']],
   ] as const) {
     await openPage(page, recipeUrl('br-05-sauerteig-toast', query));
     const toast = await shownDrawings(page);

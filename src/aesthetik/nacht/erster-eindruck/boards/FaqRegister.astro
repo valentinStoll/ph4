@@ -14,7 +14,8 @@ interface Props {
 const { phone = false } = Astro.props;
 const entries = await getGeneralFaq();
 const topics = getLessonTopics(entries);
-const KINDS: FaqTag[] = ['ging schief', 'abkürzung', 'faustregel'];
+// Old night board: the renamed kinds (Valentin, 2026-12-23) keep their marks.
+const KINDS: FaqTag[] = ['fail', 'tipp', 'faustregel'];
 const kindClass = (tag?: FaqTag) => (tag ? `fr__mark--${KINDS.indexOf(tag)}` : 'fr__mark--none');
 const number = (index: number) => String(index + 1).padStart(2, '0');
 ---

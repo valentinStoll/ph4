@@ -393,6 +393,16 @@ const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
       }
     }
 
+    /* Four kinds (Valentin, 2026-12-23) do not fit one line on a phone: two
+     * by two, so no kind stands alone on a second line. */
+    @media (max-width: 429px) {
+      .home-lessons__key {
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+        column-gap: 24px;
+      }
+    }
+
     /* The list: no columns; each topic opens with the row "01 TOPIC
      * n fragen" over a rule (N4-06). */
     .home-lessons__register {
