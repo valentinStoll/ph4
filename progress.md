@@ -2369,3 +2369,6 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - 61fa996 four FAQ drafts on /aesthetik/nacht/faq/ (#entwurf-a … #entwurf-d), real 21 questions: A list left + fixed reading field right (phone: sheet from below); B topic tabs + one wide column, one answer open; C "Ein Blick": topics on top, max six questions left, answer right, fits one screen (phone: tabs 2 × 2 + sheet); D today's register as table of contents, answer as a wide sheet from the right (dialog). Prev/next arrows and "07 / 21" counter in A/C/D. Recommendation C; D the smallest change.
 - New words (TODO in source): "schließen ×", counter, "n fragen" on tabs; screen-reader words. Not rebuilt in drafts: #frage-… anchors and the kind filter (for the build-in). Shots .shots/fehlersuche/fq/ (72). Manifest test red but not from FQ (normal build identical with/without FQ files). Copy fq, scratchpad/fq/shoot.mjs.
 
+### Agents paused (2026-12-23, about 02:15–02:30)
+- U, Z, W and V1 stopped early with uncommitted work in the tree (U's head already in 8e47b6b). Resumed at 02:45 with SendMessage; each continues from its saved state and commits only its own files.
+
