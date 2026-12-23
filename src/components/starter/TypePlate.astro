@@ -39,8 +39,9 @@ interface Props {
   /** Feeding ratio, e.g. "1:1:1". */
   ratio: string;
   storage?: string;
-  /** Leave the date field empty (link preview: messengers keep the image for
-   * long, a fixed day would soon be wrong; Valentin, 2026-12-23: "Datum raus"). */
+  /** Leave out the date row (link preview: messengers keep the image for
+   * long, a fixed day would soon be wrong; Valentin, 2026-12-23: "Datum raus",
+   * then "das Feld 'gefüttert' ganz weglassen"). The plate is one row lower. */
   undated?: boolean;
   class?: string;
 }
@@ -48,7 +49,9 @@ interface Props {
 const { code, flour, ratio, storage, undated = false, class: extraClass } = Astro.props;
 
 const WIDTH = 316;
-const HEIGHT = 258;
+/** Five rows of 34px make 258px; without the date row the plate is 34px lower. */
+const ROW_HEIGHT = 34;
+const HEIGHT = 258 - (undated ? ROW_HEIGHT : 0);
 /** The engraved frame: this far in from the edge of the plate. */
 const INSET = 6;
 /** It steps around each rivet in a quarter circle of this radius. */
@@ -132,16 +135,16 @@ const buildDay = new Date();
       </span>
     </div>
     <dl class="type-plate__fields">
-      <div class="type-plate__field">
-        <dt>{FIELD_LABELS.date}</dt>
-        <dd>
-          {!undated && (
+      {!undated && (
+        <div class="type-plate__field">
+          <dt>{FIELD_LABELS.date}</dt>
+          <dd>
             <time datetime={plateDateTime(buildDay)} data-type-plate-date>
               {formatPlateDate(buildDay)}
             </time>
-          )}
-        </dd>
-      </div>
+          </dd>
+        </div>
+      )}
       <div class="type-plate__field">
         <dt>{FIELD_LABELS.flour}</dt>
         <dd data-type-plate-flour>{flour}</dd>

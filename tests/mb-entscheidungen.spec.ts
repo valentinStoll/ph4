@@ -31,8 +31,11 @@ test.describe('share preview', () => {
     expect(readFileSync('dist/og/starter/index.html', 'utf8')).not.toMatch(/\d{2}\.\d{2}\.\d{4}/);
     await page.goto(`${basePath()}og/starter/`);
     const plate = page.locator('[data-type-plate]');
-    await expect(plate).toContainText('gefüttert');
+    // Valentin, 2026-12-23: the field "gefüttert" is left out altogether.
+    await expect(plate).not.toContainText('gefüttert');
     await expect(plate.locator('[data-type-plate-date]')).toHaveCount(0);
+    await expect(plate.locator('dt')).toHaveText(['mehl', 'fütterung', 'rhythmus', 'lagerung']);
+    expect((await plate.boundingBox())!.height).toBe(224);
   });
 });
 
