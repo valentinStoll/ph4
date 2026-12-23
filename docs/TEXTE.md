@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-23. Gesamt: **1670 Texte**, davon **587 fertig**, **1072 Entwurf**, **11 TODO(valentin)**.
+Stand: 2026-12-23. Gesamt: **1675 Texte**, davon **591 fertig**, **1077 Entwurf**, **7 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -22,7 +22,7 @@ Weitere Hinweise:
 
 Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hier einmal und werden bei den einzelnen Seiten nicht wiederholt.
 
-107 Texte: 88 fertig, 14 Entwurf, 5 TODO(valentin).
+106 Texte: 91 fertig, 14 Entwurf, 1 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezeptseite · Krume · Beschriftung links · rezepte/[slug].astro | detail | fertig |
 | Rezeptseite · Arbeitsplan · Überschrift · rezepte/[slug].astro | Arbeitsplan | fertig |
 | Rezeptseite · Arbeitsplan · Tabellenbeschriftung, vorgelesen · WorkPlan.astro | Arbeitsplan „‹Plan›“ | fertig |
-| Rezeptseite · Arbeitsplan · Spaltenköpfe · WorkPlan.astro | phase / ag / arbeitsgang / dauer | fertig |
+| Rezeptseite · Arbeitsplan · Spaltenköpfe · WorkPlan.astro | phase / nr. / arbeitsgang / dauer | fertig |
 | Rezeptseite · Maßblatt statt Laib-Foto (Laibe ohne Foto) · Ansichten · LoafSheet.astro | von vorn, von oben, / von der seite | fertig |
 | Rezeptseite · Maßblatt · vorgelesen · LoafSheet.astro | Maßblatt: ‹Brot› von vorn, von oben und von der Seite gezeichnet, ‹etwa› ‹L› cm lang, ‹B› cm breit und ‹H› cm hoch | fertig |
 | Rezeptseite · Maßblatt · Hinweis · LoafSheet.astro | foto folgt | fertig |
@@ -112,11 +112,10 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezeptseite · Backmodus · Knopf vor · BakeMode.astro | weiter → | Entwurf |
 | Rezeptseite · Backmodus · Bildschirm-Schalter (nur wo der Browser es kann) · bakeMode.ts | bildschirm an lassen / bildschirm bleibt an | fertig |
 | Rezeptseite · Backmodus · Schließen · BakeMode.astro | zur seite | fertig |
-| Rezeptseite · Backmodus · Marke · DraftTag.astro | entwurf | fertig |
-| Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,5× · site.ts › BAKE_TIME_HINTS | TODO(valentin): backzeit grob 10–15 min kürzer · schätzung | TODO(valentin) |
-| Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,75× · site.ts › BAKE_TIME_HINTS | TODO(valentin): backzeit etwas kürzer · schätzung | TODO(valentin) |
-| Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 1,5× · site.ts › BAKE_TIME_HINTS | TODO(valentin): backzeit grob 10 min länger · schätzung | TODO(valentin) |
-| Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 2× · site.ts › BAKE_TIME_HINTS | TODO(valentin): backzeit grob 15–20 min länger · schätzung | TODO(valentin) |
+| Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,5× · site.ts › BAKE_TIME_HINTS | backzeit grob 10–15 min kürzer, schätzung | fertig |
+| Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,75× · site.ts › BAKE_TIME_HINTS | backzeit etwas kürzer, schätzung | fertig |
+| Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 1,5× · site.ts › BAKE_TIME_HINTS | backzeit grob 10–15 min länger, schätzung | fertig |
+| Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 2× · site.ts › BAKE_TIME_HINTS | backzeit pro laib wie bei 1×. der zweite laib wartet im kühlschrank. | fertig |
 | Rezeptseite · Arbeitsplan · Schlusssatz · site.ts › SITE_NOTES.closing | Geh nach dem Teig, nicht nach der Uhr. | fertig (bestätigen) |
 | Rezeptseite · Zeitplan · Überschrift · rezepte/[slug].astro | Beispiel-Zeitplan | fertig |
 | Rezeptseite · Zeitplan · Ende der Leiste · ScheduleBarHorizontal.astro | genießen | fertig |
@@ -172,7 +171,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Starter · Glas, Skala · StarterJar.astro | start / ×2 | fertig |
 | Starter · Knopf (der einzige auf der Startseite) · index.astro | So füttere ich ihn | fertig |
 | Mehl · Überschrift · site.ts › FLOUR_PAGE.homeBlock.heading | Dann das Mehl | Entwurf |
-| Mehl · Satz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.homeBlock.sentence | Welche Mehle ich benutze, was ich daraus backe und welches Brot mit deinem Mehl geht. | Entwurf |
+| Mehl · Satz · site.ts › FLOUR_PAGE.homeBlock.sentence | Welche Mehle ich benutze, was ich daraus backe und was du mit deinem Mehl backen kannst. | Entwurf |
 | Mehl · Knopf zur Mehl-Seite · site.ts › FLOUR_PAGE.homeBlock.link | Alles zum Mehl | fertig |
 | Mehl · Tüten, vorgelesen · HomeFlourBlock.astro | Mehle im Mehl-Finder | fertig |
 | Mehl · Tüten (je ein Link zum Mehl-Finder mit diesem Mehl) · flourMixes.ts | Etiketten wie im Mehl-Finder (siehe Mehl) | fertig |
@@ -332,7 +331,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 Seite /starter/.
 
-46 Texte: 40 fertig, 6 Entwurf, 0 TODO(valentin).
+47 Texte: 41 fertig, 6 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -364,6 +363,7 @@ Seite /starter/.
 | Typenschild · Feld "rhythmus" · TypePlate.astro › FEEDING_RHYTHM | alle 5–7 tage | fertig |
 | Typenschild · vorgelesen · TypePlate.astro › PLATE_NAME | Typenschild ST-00 | fertig |
 | Kultur (Mikroskop-Bild) · vorgelesen · CultureField.astro › TEXT_ALTERNATIVE | Der Starter unter dem Mikroskop, als Schema: wenige große, ovale Hefezellen zwischen vielen kleinen Stäbchen, den Milchsäurebakterien. Hefe lässt das Brot aufgehen, Milchsäurebakterien machen es sauer. Maßstab: 10 µm. | fertig |
+| Kultur (Mikroskop-Bild) · Bildunterschrift · CultureField.astro › CAPTION | Der Starter unter dem Mikroskop | fertig |
 | Hauptteil · Überschrift · starter.astro | So füttere ich ihn | fertig |
 | Hauptteil · Abschnitt 1 · Überschrift · st-00-starter.md › sections[0].heading | Was 1:1:1 heißt | Entwurf |
 | Hauptteil · Abschnitt 1 · Absatz 1 · st-00-starter.md › sections[0].body[0] | 1:1:1 sind Anteile von Starter, Mehl und Wasser. Zum Beispiel 50 g Starter, 50 g Mehl und 50 g Wasser. Ein höheres Verhältnis, z. B. 1:3:3, füttere ich ab und zu, wenn es sehr warm ist oder ich erst zu einem späteren Zeitpunkt backen will. | fertig |
@@ -397,13 +397,13 @@ Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
 | Navigation · Eintrag · MorphNav.astro | Mehl | fertig |
 | Kopf · Code · site.ts › FLOUR_PAGE.code | MH-00 | Entwurf |
 | Kopf · Überschrift · site.ts › FLOUR_PAGE.title | Mehl | fertig |
-| Kopf · Einleitung (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.intro | Vom Korn zum Brot. Woher meine Mehle kommen, was ich daraus backe und was du mit deinem Mehl heute backen kannst. | Entwurf |
-| Kopf · Satz zum Eiweiß, nach der Einleitung (eine Marke „entwurf“ für beide) · site.ts › FLOUR_PAGE.protein | Beim Mehl schaue ich vor allem auf den Eiweißgehalt, nicht auf die Type. Deshalb steht er bei jedem Mehl dabei. | Entwurf |
+| Kopf · Einleitung · site.ts › FLOUR_PAGE.intro | Vom Korn zum Brot. Woher meine Mehle kommen, was ich daraus backe und was du mit deinem Mehl heute backen kannst. | Entwurf |
+| Kopf · Satz zum Eiweiß, nach der Einleitung · site.ts › FLOUR_PAGE.protein | Bei hellem Weizenmehl schaue ich vor allem auf den Eiweißgehalt, nicht auf die Type. Er steht bei jedem Mehl dabei. | Entwurf |
 | Kopf · Kapitelliste, vorgelesen · mehl.astro | Kapitel | Entwurf |
 | Kopf · Kapitelliste (Nummer und Überschrift, je ein Link) · mehl.astro | 01 Woher meine Mehle kommen / 02 Was ich daraus backe / 03 Was kannst du heute backen? | Entwurf |
-| Übergang Einleitung → 01 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.introToOrigin | zuerst das mehl selbst: wo ich es kaufe | Entwurf |
+| Übergang Einleitung → 01 (Handschrift) · site.ts › FLOUR_PAGE.transitions.introToOrigin | zuerst das mehl selbst | Entwurf |
 | Kapitel 01 · Überschrift · site.ts › FLOUR_PAGE.chapters.origin.title | Woher meine Mehle kommen | Entwurf |
-| Kapitel 01 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.origin.sub | wo ich mein Mehl kaufe, jedes Mehl mit seinem Eiweiß und wofür ich es nehme | Entwurf |
+| Kapitel 01 · Halbsatz · site.ts › FLOUR_PAGE.chapters.origin.sub | wo ich mein Mehl kaufe, wie viel Eiweiß es hat und wofür ich es nehme | Entwurf |
 | Mehle · flours.yaml › intro | Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g. | fertig |
 | Mehle · flours.yaml › groups[0].heading (Karte, mit Mühlenvideo) | MOLEN DE WINDOTTER | fertig |
 | Mehle · flours.yaml › groups[0].flours[0] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | T55 / 14,1 g Eiweiß | fertig |
@@ -430,9 +430,9 @@ Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
 | Mehle · Notiz neben dem Mühlen-Video · FlourTable.astro | hier wird das mehl noch ganz traditionell gemahlen | fertig |
 | Sieb-Zeichnung · Wörter · SieveDiagram.astro › PART_LABELS / sieveDiagram.ts | mehlkörper / schale / keimling / gemahlen / fein gesiebt / grob gesiebt / ungesiebt | fertig |
 | Kopf · Sieb-Film · vorgelesen · flour-page/SieveFilm.astro | Gezeichnetes Sieb: Mehl fällt durch und bildet unten einen Hügel, die Kleie bleibt im Sieb. | fertig |
-| Übergang 01 → 02 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.originToMenu | aus diesen mehlen backe ich meine brote | Entwurf |
+| Übergang 01 → 02 (Handschrift) · site.ts › FLOUR_PAGE.transitions.originToMenu | aus diesen mehlen backe ich meine brote | Entwurf |
 | Kapitel 02 · Überschrift · site.ts › FLOUR_PAGE.chapters.menu.title | Was ich daraus backe | Entwurf |
-| Kapitel 02 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.menu.sub | jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt | Entwurf |
+| Kapitel 02 · Halbsatz · site.ts › FLOUR_PAGE.chapters.menu.sub | welche Mischung welches Brot ergibt und wie es schmeckt | Entwurf |
 | Mehl-Übersicht · Karte BR-01 · Überschrift · br-01-weizenbrot.md › title | WEIZENBROT | fertig |
 | Mehl-Übersicht · BR-01 „Pain de Campagne“ · Mehl · br-01-weizenbrot.md › variants[0].flours | T65 + T55 | fertig |
 | Mehl-Übersicht · BR-01 „Pain de Campagne“ · Beschreibung · br-01-weizenbrot.md › variants[0].taste | Krachende Kruste, offene Krume und eine feine Säure. | fertig |
@@ -466,9 +466,9 @@ Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
 | Mehl-Übersicht · Foto-Overlay, Foto (vorgelesen) · crumbOverlay.ts | Anschnitt von ‹brot› | fertig |
 | Mehl-Übersicht · Foto-Overlay, X (vorgelesen) · FlourOverview.astro | Schließen | fertig |
 | Mehl-Übersicht · Foto-Overlay ohne Foto · PhotoPlaceholder.astro | foto folgt | fertig |
-| Übergang 02 → 03 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.menuToFinder | und was geht mit dem mehl, das bei dir im schrank steht? | Entwurf |
+| Übergang 02 → 03 (Handschrift) · site.ts › FLOUR_PAGE.transitions.menuToFinder | was kann ich mit meinem mehl backen? | Entwurf |
 | Kapitel 03 · Überschrift · site.ts › FLOUR_PAGE.chapters.finder.title | Was kannst du heute backen? | Entwurf |
-| Kapitel 03 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.finder.sub | auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen | Entwurf |
+| Kapitel 03 · Halbsatz · site.ts › FLOUR_PAGE.chapters.finder.sub | wähl aus, welche Mehle du zu Hause hast, und sieh, was du damit backen kannst | Entwurf |
 | Mehl-Vorrat · Über den Tüten · FlourFinder.astro | ich habe zu hause | Entwurf |
 | Mehl-Vorrat · Tüten, Etiketten (auch im Mehl-Block der Startseite) · flourMixes.ts | T55/T65/550 S-Fit / 1050 / Weizenvollkorn / Dinkelvollkorn / Roggenvollkorn | fertig |
 | Mehl-Vorrat · Zählzeile (vorgelesen) · FlourFinder.astro | kann ich backen: ‹n› von ‹alle› | Entwurf |
@@ -1312,7 +1312,7 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Arbeitsplan „An einem Tag“ · 040 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[3].text | Starter einarbeiten. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 050 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[4].text | Salz und 15 ml Olivenöl einarbeiten. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 050 · Randnotiz · br-06-focaccia.md › plans.tag.steps[4].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[5].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten. Dann weiter gehen lassen bis etwa +70 % Volumen. Die Zeit zählt ab dem Starter. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[5].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten. Dann weiter gehen lassen bis etwa +70 % Volumen. Er wackelt dann und hat Blasen an der Oberfläche. Die Zeit zählt ab dem Starter. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Dauer · br-06-focaccia.md › plans.tag.steps[5].duration | 5–6 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Randnotiz · br-06-focaccia.md › plans.tag.steps[5].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 070 · br-06-focaccia.md › plans.tag.steps[6].phase | Nachmittags | Entwurf |
@@ -1533,14 +1533,14 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 
 Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin, 2026-12-22: „Zeichnungsblatt A übernehmen, nur diese eine Version“). Pro Rezept gibt es ein Blatt je Mehl, Plan und Menge (0,5×, 0,75×, 1×, 1,5×, 2×); alle Blätter entstehen aus denselben Daten wie die Rezeptseite. Oben der Name des Brotes (bei Rezepten mit benannten Varianten der Name der Variante, z. B. „Pain de Campagne“), darunter der Untertitel. Links der Arbeitsplan als Tabelle: Phase, Arbeitsgang-Nummer, die kurze PDF-Zeile („pdf“ im Rezept) und die Dauer, dazu die Randnotizen in der Hand, so viele wie auf das Blatt passen (von oben). Rechts die Brotzeichnung mit Maß, die Stückliste, ein Feld „notizen“ aus Millimeterpapier und das Schriftfeld. Unten der Beispiel-Zeitplan. Unten steht pro Rezept das Standard-Blatt (erstes Mehl, erster Plan, 1×).
 
-216 Texte: 28 fertig, 188 Entwurf, 0 TODO(valentin).
+223 Texte: 28 fertig, 195 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
 | Allgemein · Dateititel · pdf/[sheet].astro | ‹Brotname› (PDF) · pH4 | fertig |
 | Allgemein · Wortmarke im Schriftfeld · DrawingSheet.astro | pH4 | fertig |
 | Allgemein · Arbeitsplan · Überschrift · DrawingSheet.astro | Arbeitsplan | fertig |
-| Allgemein · Arbeitsplan · Spaltenköpfe · DrawingSheet.astro | phase / ag / arbeitsgang / dauer | Entwurf |
+| Allgemein · Arbeitsplan · Spaltenköpfe · DrawingSheet.astro | phase / nr. / arbeitsgang / dauer | Entwurf |
 | Allgemein · Stückliste · Überschrift · DrawingSheet.astro | Stückliste | fertig |
 | Allgemein · Feld für eigene Notizen · DrawingSheet.astro | notizen | Entwurf |
 | Allgemein · Schriftfeld · Feldnamen · DrawingSheet.astro (mehl nur bei Rezepten mit Mehl-Auswahl wie BR-02) | objekt / blatt / stand / mehl / plan / dauer / menge | Entwurf |
@@ -1574,6 +1574,7 @@ Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin,
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-01-weizenbrot.md | autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein. | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-01-weizenbrot.md | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-01-weizenbrot.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-01-weizenbrot.md | tipp: gärkorb großzügig bemehlen | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-01-weizenbrot.md | – Valentin, 12/26 | fertig |
 | BR-02 Halbvollkornbrot („Über Nacht“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-02-halbvollkornbrot.md | BR-02 / Halbvollkornbrot | fertig |
 | BR-02 Halbvollkornbrot („Über Nacht“, 1×) · Untertitel · pdf/[sheet].astro aus br-02-halbvollkornbrot.md | Saftige Krume und volles Getreidearoma. Ein rustikales Brot, das lange satt hält und tagelang frisch bleibt. | fertig |
@@ -1602,6 +1603,7 @@ Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin,
 | BR-02 Halbvollkornbrot („Über Nacht“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-02-halbvollkornbrot.md | autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein. | Entwurf |
 | BR-02 Halbvollkornbrot („Über Nacht“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-02-halbvollkornbrot.md | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | BR-02 Halbvollkornbrot („Über Nacht“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-02-halbvollkornbrot.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| BR-02 Halbvollkornbrot („Über Nacht“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-02-halbvollkornbrot.md | tipp: gärkorb großzügig bemehlen | Entwurf |
 | BR-02 Halbvollkornbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-02-halbvollkornbrot.md | – Valentin, 12/26 | fertig |
 | BR-03 Weizenroggenbrot („Über Nacht“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-03-weizenroggenbrot.md | BR-03 / Mischbrot | fertig |
 | BR-03 Weizenroggenbrot („Über Nacht“, 1×) · Untertitel · pdf/[sheet].astro aus br-03-weizenroggenbrot.md | Knapp 20 % Roggen. Etwas säuerlicher, kräftiger und bleibt länger frisch. | fertig |
@@ -1630,6 +1632,7 @@ Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin,
 | BR-03 Weizenroggenbrot („Über Nacht“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-03-weizenroggenbrot.md | autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein. | Entwurf |
 | BR-03 Weizenroggenbrot („Über Nacht“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-03-weizenroggenbrot.md | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | BR-03 Weizenroggenbrot („Über Nacht“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-03-weizenroggenbrot.md | mit nassen händen arbeiten, roggen macht den teig klebriger. | Entwurf |
+| BR-03 Weizenroggenbrot („Über Nacht“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-03-weizenroggenbrot.md | tipp: gärkorb großzügig bemehlen | Entwurf |
 | BR-03 Weizenroggenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-03-weizenroggenbrot.md | – Valentin, 12/26 | fertig |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-04-saatenbrot.md | BR-04 / Saatenbrot | fertig |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Untertitel · pdf/[sheet].astro aus br-04-saatenbrot.md | Hanf und Leinsamen. Nussiges Aroma, saftige Krume und knusprige Leinsamen auf der Kruste. | fertig |
@@ -1665,6 +1668,7 @@ Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin,
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-04-saatenbrot.md | autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein. | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-04-saatenbrot.md | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-04-saatenbrot.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Randnotiz 6 · pdf/[sheet].astro aus br-04-saatenbrot.md | tipp: gärkorb großzügig bemehlen | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-04-saatenbrot.md | – Valentin, 12/26 | fertig |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-05-sauerteig-toast.md | BR-05 / Buttertoast | fertig |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Untertitel · pdf/[sheet].astro aus br-05-sauerteig-toast.md | Duftet schon im Ofen nach Butter. Goldbraun, fluffig und so, wie Toast eigentlich schmecken sollte. | fertig |
@@ -1695,9 +1699,10 @@ Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin,
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Arbeitsgang 110 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | sofort stürzen, auf dem gitter auskühlen (mind. 2 h) | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Randnotiz 1 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | ich setze immer deutlich mehr an. wenn ich 120 g brauche, mache ich etwa 200 g. im glas bleibt immer was hängen, und so reicht es noch für den nächsten starter. | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein. | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet. | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | warm heißt bei mir in einer warmen küche oder im ofen, nur mit licht. so 26–28 °C sind gut. | Entwurf |
-| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | die 15 min ruhe skippe ich sogar meistens. | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | tipp: die butter erst einkneten, wenn der teig schon glatt ist. | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet. | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | warm heißt bei mir in einer warmen küche oder im ofen, nur mit licht. so 26–28 °C sind gut. | Entwurf |
+| BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Randnotiz 6 · pdf/[sheet].astro aus br-05-sauerteig-toast.md | die 15 min ruhe skippe ich sogar meistens. | Entwurf |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Unterschrift · pdf/[sheet].astro aus br-05-sauerteig-toast.md | – Valentin, 12/26 | fertig |
 | BR-06 Focaccia („An einem Tag“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-06-focaccia.md | BR-06 / Focaccia | fertig |
 | BR-06 Focaccia („An einem Tag“, 1×) · Untertitel · pdf/[sheet].astro aus br-06-focaccia.md | Viel Wasser, gutes Olivenöl und Meersalz. Außen knusprig, innen luftig mit großen Poren. | fertig |
@@ -1725,7 +1730,8 @@ Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin,
 | BR-06 Focaccia („An einem Tag“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-06-focaccia.md | autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein. | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-06-focaccia.md | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-06-focaccia.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-06-focaccia.md | mit geölten fingern bis an den rand schieben. die dellen kommen erst vor dem backen. | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-06-focaccia.md | tipp: beim olivenöl nicht sparen. es kommt reichlich in den topf und nochmal obendrauf. | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Randnotiz 6 · pdf/[sheet].astro aus br-06-focaccia.md | mit geölten fingern bis an den rand schieben. die dellen kommen erst vor dem backen. | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Unterschrift · pdf/[sheet].astro aus br-06-focaccia.md | – Valentin, 12/26 | fertig |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-07-ciabatta.md | BR-07 / Ciabatta | fertig |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Untertitel · pdf/[sheet].astro aus br-07-ciabatta.md | Dünne, splittrige Kruste und eine offene, glänzende Krume. Zum Belegen oder einfach mit Olivenöl. | fertig |
@@ -1739,7 +1745,7 @@ Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin,
 | BR-07 Ciabatta („An einem Tag“, 1×) · Arbeitsgang 010 · pdf/[sheet].astro aus br-07-ciabatta.md | starter raus, füttern (5 min) | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Phase ab Arbeitsgang 020 · pdf/[sheet].astro aus br-07-ciabatta.md | morgens | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Arbeitsgang 020 · pdf/[sheet].astro aus br-07-ciabatta.md | starter füttern, etwas mehr ansetzen, bis verdoppelt (3–6 h) | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Arbeitsgang 030 · pdf/[sheet].astro aus br-07-ciabatta.md | mehl + 370 g wasser mischen (autolyse) (45 min) | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Arbeitsgang 030 · pdf/[sheet].astro aus br-07-ciabatta.md | mehl + 370 g wasser mischen (autolyse), noch ohne starter + salz (45 min) | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Arbeitsgang 040 · pdf/[sheet].astro aus br-07-ciabatta.md | starter einarbeiten | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Arbeitsgang 050 · pdf/[sheet].astro aus br-07-ciabatta.md | salz + 30 g wasser einarbeiten | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Arbeitsgang 060 · pdf/[sheet].astro aus br-07-ciabatta.md | stockgare, 4–5× falten alle 30 min (dehnen, dann coil folds), nasse hände, bis +70 % (ab starter) (6 h) | Entwurf |
@@ -1751,14 +1757,15 @@ Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin,
 | BR-07 Ciabatta („An einem Tag“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-07-ciabatta.md | autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein. | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-07-ciabatta.md | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-07-ciabatta.md | nasse hände, sonst klebt alles. | Entwurf |
-| BR-07 Ciabatta („An einem Tag“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-07-ciabatta.md | nicht mehr formen, nur teilen. die luft soll im teig bleiben. | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-07-ciabatta.md | tipp: die arbeitsfläche stark bemehlen. dann klebt der teig nicht, und die luft bleibt drin. | Entwurf |
+| BR-07 Ciabatta („An einem Tag“, 1×) · Randnotiz 6 · pdf/[sheet].astro aus br-07-ciabatta.md | nicht mehr formen, nur teilen. die luft soll im teig bleiben. | Entwurf |
 | BR-07 Ciabatta („An einem Tag“, 1×) · Unterschrift · pdf/[sheet].astro aus br-07-ciabatta.md | – Valentin, 12/26 | fertig |
 
 ## 404
 
 Seite für Adressen, die es nicht gibt.
 
-8 Texte: 6 fertig, 2 Entwurf, 0 TODO(valentin).
+6 Texte: 6 fertig, 0 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1768,8 +1775,6 @@ Seite für Adressen, die es nicht gibt.
 | Überschrift · site.ts › SITE_NOTES.notFound.title | Diese Seite ist nicht aufgegangen. | fertig (bestätigen) |
 | Text · site.ts › SITE_NOTES.notFound.lead | Passiert mir auch manchmal. Alle Rezepte, die funktionieren, findest du auf der Startseite. | fertig (bestätigen) |
 | Knopf · site.ts › SITE_NOTES.notFound.button | Zu allen Rezepten | fertig |
-| Zeichnung · Maß links (gestrichelter Umriss) · 404.astro | soll | Entwurf |
-| Zeichnung · Maß rechts (der flache Laib) · 404.astro | ist | Entwurf |
 
 ## Impressum
 

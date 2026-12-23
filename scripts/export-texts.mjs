@@ -55,6 +55,9 @@ const answerBlocks = (text) =>
         : { heading: false, text: part.replace(/\s*\n\s*/g, ' ') },
     );
 
+// site.ts holds most fixed texts; Node runs it as is (type stripping).
+const SITE = await import(join(ROOT, 'src/content/site.ts'));
+const FLOUR = SITE.FLOUR_PAGE;
 const general = fm('src/content/faq/general.md');
 const starter = fm('src/content/starter/st-00-starter.md');
 const recipeFiles = readdirSync('src/content/recipes')
@@ -278,7 +281,7 @@ row(
 );
 row(
   'Rezeptseite · Arbeitsplan · Spaltenköpfe · WorkPlan.astro',
-  'phase / ag / arbeitsgang / dauer',
+  'phase / nr. / arbeitsgang / dauer',
   F,
 );
 // Night build-in (Valentin, 2026-12-22): pictures in the head and the work plan.
@@ -297,7 +300,7 @@ row('Rezeptseite · Maßblatt · Hinweis · LoafSheet.astro', 'foto folgt', F);
   const recipePage = readFileSync('src/pages/rezepte/[slug].astro', 'utf8');
   row(
     'Rezeptseite · Krume ohne Foto · gezeichneter Film, vorgelesen · rezepte/[slug].astro',
-    /draft text alternative of the crumb film\.\s*label:\s*'([^']+)'/.exec(recipePage)?.[1] ?? '',
+    /Text alternative of the crumb film[^\n]*\n\s*label:\s*'([^']+)'/.exec(recipePage)?.[1] ?? '',
     F,
   );
   row(
@@ -342,27 +345,19 @@ row(
   F,
 );
 row('Rezeptseite · Backmodus · Schließen · BakeMode.astro', 'zur seite', F);
-row('Rezeptseite · Backmodus · Marke · DraftTag.astro', 'entwurf', F);
-row(
-  'Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,5× · site.ts › BAKE_TIME_HINTS',
-  'TODO(valentin): backzeit grob 10–15 min kürzer · schätzung',
-  T,
-);
-row(
-  'Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,75× · site.ts › BAKE_TIME_HINTS',
-  'TODO(valentin): backzeit etwas kürzer · schätzung',
-  T,
-);
-row(
-  'Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 1,5× · site.ts › BAKE_TIME_HINTS',
-  'TODO(valentin): backzeit grob 10 min länger · schätzung',
-  T,
-);
-row(
-  'Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 2× · site.ts › BAKE_TIME_HINTS',
-  'TODO(valentin): backzeit grob 15–20 min länger · schätzung',
-  T,
-);
+// Read from site.ts (BAKE_TIME_HINTS): estimates end in ", schätzung" on the
+// page; the 2× hint is whole sentences (isBakeTimeEstimate).
+{
+  const site = readFileSync('src/content/site.ts', 'utf8');
+  const hints = /BAKE_TIME_HINTS[^{]*\{([^}]*)\}/.exec(site)?.[1] ?? '';
+  for (const [, factor, hint] of hints.matchAll(/([\d.]+):\s*'([^']+)'/g)) {
+    row(
+      `Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei ${factor.replace('.', ',')}× · site.ts › BAKE_TIME_HINTS`,
+      hint.endsWith('.') ? hint : `${hint}, schätzung`,
+      F,
+    );
+  }
+}
 row(
   'Rezeptseite · Arbeitsplan · Schlusssatz · site.ts › SITE_NOTES.closing',
   'Geh nach dem Teig, nicht nach der Uhr.',
@@ -529,11 +524,7 @@ starter.jarStages.forEach((s, i) =>
 row('Starter · Glas, Skala · StarterJar.astro', 'start / ×2', F);
 row('Starter · Knopf (der einzige auf der Startseite) · index.astro', 'So füttere ich ihn', F);
 row('Mehl · Überschrift · site.ts › FLOUR_PAGE.homeBlock.heading', 'Dann das Mehl', E);
-row(
-  'Mehl · Satz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.homeBlock.sentence',
-  'Welche Mehle ich benutze, was ich daraus backe und welches Brot mit deinem Mehl geht.',
-  E,
-);
+row('Mehl · Satz · site.ts › FLOUR_PAGE.homeBlock.sentence', FLOUR.homeBlock.sentence, E);
 row('Mehl · Knopf zur Mehl-Seite · site.ts › FLOUR_PAGE.homeBlock.link', 'Alles zum Mehl', F);
 row('Mehl · Tüten, vorgelesen · HomeFlourBlock.astro', 'Mehle im Mehl-Finder', F);
 row(
@@ -562,11 +553,7 @@ const toolWallBlock = toolsSource.slice(toolsSource.indexOf('export const TOOL_W
 // Top-level keys are indented by two spaces, the field names by four.
 const toolWord = (key, indent = 2) =>
   new RegExp(`^ {${indent}}${key}: '([^']+)'`, 'm').exec(toolWallBlock)?.[1] ?? '';
-row(
-  'Equipment · Überschrift · tools.ts › TOOL_WALL.heading',
-  toolWord('heading'),
-  F,
-);
+row('Equipment · Überschrift · tools.ts › TOOL_WALL.heading', toolWord('heading'), F);
 row(
   'Equipment · Auswahl der Teile, vorgelesen · tools.ts › TOOL_WALL.choose',
   toolWord('choose'),
@@ -779,6 +766,13 @@ row(
     .join(''),
   F,
 );
+row(
+  'Kultur (Mikroskop-Bild) · Bildunterschrift · CultureField.astro › CAPTION',
+  /CAPTION = '([^']+)'/.exec(
+    readFileSync('src/components/starter/CultureField.astro', 'utf8'),
+  )?.[1] ?? '',
+  F,
+);
 row('Hauptteil · Überschrift · starter.astro', 'So füttere ich ihn', F);
 starter.sections.forEach((section, i) => {
   row(
@@ -833,16 +827,8 @@ row(
 row('Navigation · Eintrag · MorphNav.astro', 'Mehl', F);
 row('Kopf · Code · site.ts › FLOUR_PAGE.code', 'MH-00', E);
 row('Kopf · Überschrift · site.ts › FLOUR_PAGE.title', 'Mehl', F);
-row(
-  'Kopf · Einleitung (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.intro',
-  'Vom Korn zum Brot. Woher meine Mehle kommen, was ich daraus backe und was du mit deinem Mehl heute backen kannst.',
-  E,
-);
-row(
-  'Kopf · Satz zum Eiweiß, nach der Einleitung (eine Marke „entwurf“ für beide) · site.ts › FLOUR_PAGE.protein',
-  'Beim Mehl schaue ich vor allem auf den Eiweißgehalt, nicht auf die Type. Deshalb steht er bei jedem Mehl dabei.',
-  E,
-);
+row('Kopf · Einleitung · site.ts › FLOUR_PAGE.intro', FLOUR.intro, E);
+row('Kopf · Satz zum Eiweiß, nach der Einleitung · site.ts › FLOUR_PAGE.protein', FLOUR.protein, E);
 row('Kopf · Kapitelliste, vorgelesen · mehl.astro', 'Kapitel', E);
 row(
   'Kopf · Kapitelliste (Nummer und Überschrift, je ein Link) · mehl.astro',
@@ -850,18 +836,18 @@ row(
   E,
 );
 row(
-  'Übergang Einleitung → 01 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.introToOrigin',
-  'zuerst das mehl selbst: wo ich es kaufe',
+  'Übergang Einleitung → 01 (Handschrift) · site.ts › FLOUR_PAGE.transitions.introToOrigin',
+  FLOUR.transitions.introToOrigin,
   E,
 );
 row(
   'Kapitel 01 · Überschrift · site.ts › FLOUR_PAGE.chapters.origin.title',
-  'Woher meine Mehle kommen',
+  FLOUR.chapters.origin.title,
   E,
 );
 row(
-  'Kapitel 01 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.origin.sub',
-  'wo ich mein Mehl kaufe, jedes Mehl mit seinem Eiweiß und wofür ich es nehme',
+  'Kapitel 01 · Halbsatz · site.ts › FLOUR_PAGE.chapters.origin.sub',
+  FLOUR.chapters.origin.sub,
   E,
 );
 // Chapter 01 "Woher meine Mehle kommen" (FlourTable.astro).
@@ -909,20 +895,16 @@ row(
   F,
 );
 row(
-  'Übergang 01 → 02 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.originToMenu',
-  'aus diesen mehlen backe ich meine brote',
+  'Übergang 01 → 02 (Handschrift) · site.ts › FLOUR_PAGE.transitions.originToMenu',
+  FLOUR.transitions.originToMenu,
   E,
 );
 row(
   'Kapitel 02 · Überschrift · site.ts › FLOUR_PAGE.chapters.menu.title',
-  'Was ich daraus backe',
+  FLOUR.chapters.menu.title,
   E,
 );
-row(
-  'Kapitel 02 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.menu.sub',
-  'jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt',
-  E,
-);
+row('Kapitel 02 · Halbsatz · site.ts › FLOUR_PAGE.chapters.menu.sub', FLOUR.chapters.menu.sub, E);
 // Round 7, block 41: one menu card per recipe (heading, then flour → bread
 // name and Valentin's description per variant).
 for (const { file, data } of recipes) {
@@ -960,18 +942,18 @@ row(
 row('Mehl-Übersicht · Foto-Overlay, X (vorgelesen) · FlourOverview.astro', 'Schließen', F);
 row('Mehl-Übersicht · Foto-Overlay ohne Foto · PhotoPlaceholder.astro', 'foto folgt', F);
 row(
-  'Übergang 02 → 03 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.menuToFinder',
-  'und was geht mit dem mehl, das bei dir im schrank steht?',
+  'Übergang 02 → 03 (Handschrift) · site.ts › FLOUR_PAGE.transitions.menuToFinder',
+  FLOUR.transitions.menuToFinder,
   E,
 );
 row(
   'Kapitel 03 · Überschrift · site.ts › FLOUR_PAGE.chapters.finder.title',
-  'Was kannst du heute backen?',
+  FLOUR.chapters.finder.title,
   E,
 );
 row(
-  'Kapitel 03 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.finder.sub',
-  'auswählen, welche Mehle zu Hause stehen, und sehen, welche Brote damit gehen',
+  'Kapitel 03 · Halbsatz · site.ts › FLOUR_PAGE.chapters.finder.sub',
+  FLOUR.chapters.finder.sub,
   E,
 );
 // "Was kann ich heute backen?": version 05 built in (FlourFinder.astro,
@@ -1296,7 +1278,7 @@ row('Allgemein · Wortmarke im Schriftfeld · DrawingSheet.astro', 'pH4', F);
 row('Allgemein · Arbeitsplan · Überschrift · DrawingSheet.astro', 'Arbeitsplan', F);
 row(
   'Allgemein · Arbeitsplan · Spaltenköpfe · DrawingSheet.astro',
-  'phase / ag / arbeitsgang / dauer',
+  'phase / nr. / arbeitsgang / dauer',
   E,
 );
 row('Allgemein · Stückliste · Überschrift · DrawingSheet.astro', 'Stückliste', F);
@@ -1381,9 +1363,7 @@ row(
   FB,
 );
 row('Knopf · site.ts › SITE_NOTES.notFound.button', 'Zu allen Rezepten', F);
-// N4-09 (Valentin, 2026-12-22): "soll und ist", the loaf under the outline it should have had.
-row('Zeichnung · Maß links (gestrichelter Umriss) · 404.astro', 'soll', E);
-row('Zeichnung · Maß rechts (der flache Laib) · 404.astro', 'ist', E);
+// Valentin, 2026-12-23: the soll/ist drawing is gone; the flat loaf has no words.
 
 // ---------- Legal ----------
 const legal = (file) => {
