@@ -36,8 +36,9 @@
  * the hand and the finger a thin outline on paper: the hand of drawing 01
  * and the finger of the focaccia (shared-hand.ts, HandStrokes.astro). All ink, no accent. Static SVG, fixed size, no script.
  *
- * TODO(valentin): the words in and under the frames and the text alternative
- * are drafts. "Zu früh" and "zu spät" are not in the step text.
+ * The words in and under the frames and the text alternative were approved by
+ * Valentin (finger test panel 1 decision). "Zu früh" and "zu spät" are not in
+ * the step text.
  */
 import '../../styles/drawing.css';
 import './step-frame.css';
@@ -56,14 +57,14 @@ interface Props {
 const { title } = Astro.props;
 const round = (value: number) => Math.round(value * 100) / 100;
 
-// TODO(valentin): draft words.
-const DRAFT_PRESS = { caption: 'finger sanft eindrücken' };
-const DRAFT_STATES = [
+// Words in and under the frames (approved by Valentin).
+const PRESS_WORDS = { caption: 'finger sanft eindrücken' };
+const PROOF_STATES = [
   { state: 'early', verdict: 'zu früh', caption: 'federt sofort zurück' },
   { state: 'ready', verdict: 'genau richtig', caption: 'federt langsam zurück' },
   { state: 'late', verdict: 'zu spät', caption: 'die delle bleibt' },
 ] as const;
-// TODO(valentin): draft of the text alternative.
+// Text alternative (approved by Valentin).
 const TEXT_ALTERNATIVE =
   'Fingerprobe in vier Bildern. 1: Der Teigling liegt im Gärkorb, im Schnitt gezeichnet. Ein Zeigefinger drückt neben der Naht etwa einen Zentimeter tief in die Oberfläche. 2: Die Delle federt sofort ganz zurück, es ist noch zu früh. 3: Die Delle federt langsam zurück und bleibt flach sichtbar, jetzt ist es genau richtig. 4: Die Delle bleibt, wie sie gedrückt wurde, es ist zu spät.';
 
@@ -157,11 +158,11 @@ const breakSide = (x: number, from: number, to: number) => {
 };
 const breakBottom = `C${DETAIL.right - 40} ${DETAIL.bottom + 5} ${DETAIL.left + 40} ${DETAIL.bottom - 5} ${DETAIL.left} ${DETAIL.bottom}`;
 const [leftTop, rightTop] = [round(surfaceY(DETAIL.left)), round(surfaceY(DETAIL.right))];
-const details = DRAFT_STATES.map((draft) => {
-  const left = LEFT_OF_DENT[draft.state];
+const details = PROOF_STATES.map((proofState) => {
+  const left = LEFT_OF_DENT[proofState.state];
   const surface = surfaceLine(left.depth, left.halfWidth);
   return {
-    ...draft,
+    ...proofState,
     surface,
     body: `${surface}${breakSide(DETAIL.right, rightTop, DETAIL.bottom)}${breakBottom}${breakSide(DETAIL.left, DETAIL.bottom, leftTop)}Z`,
   };
@@ -209,7 +210,7 @@ const VERDICT_AT = [DETAIL.left, DETAIL.bottom + 20];
         <path class="drawing__thin" d={pressArrow.line}></path>
         <path class="drawing__arrowhead" d={pressArrow.head}></path>
       </svg>
-      <StepCaption title={title}>{DRAFT_PRESS.caption}</StepCaption>
+      <StepCaption title={title}>{PRESS_WORDS.caption}</StepCaption>
     </li>
 
     {details.map((detail) => (
