@@ -184,6 +184,12 @@ test('Fingerprobe: the press and the three readings, only where the step names t
           };
         }),
         fingers: root.querySelectorAll('[data-poke-test="finger"]').length,
+        // Frame 1 (Valentin, 2026-12-23: "'bemehlt' weglassen. Der Finger ist viel zu lang
+        // und nicht als Finger zu erkennen."): a hand with a nail, no word in the drawing.
+        nails: root.querySelectorAll(
+          '[data-frame="1"] [data-poke-test="hand"] [data-poke-test="nail"]',
+        ).length,
+        wordsInFirst: text(root.querySelector('[data-frame="1"] svg.drawing')),
         measures: root.querySelectorAll('.drawing__measure').length,
         spoken: text(root.querySelector('figcaption')),
       };
@@ -201,6 +207,9 @@ test('Fingerprobe: the press and the three readings, only where the step names t
       expect(frame.pressed.every((dashes) => plain(dashes) !== 'none')).toBe(true);
     }
     expect(shown.fingers).toBe(1);
+    expect(shown.nails).toBe(1);
+    expect(shown.wordsInFirst).toBe('');
+    expect(shown.spoken).not.toContain('bemehlt');
     // The step names no depth, so the drawing writes none.
     expect(shown.measures).toBe(0);
     expect(shown.spoken).toContain('federt langsam zurück');
