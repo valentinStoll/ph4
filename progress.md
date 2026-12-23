@@ -2357,3 +2357,6 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Questions for Valentin: title without the veil (texture visible, anthracite)? "objekt" field as an iron plate with light letters?
 - Copies p, p-before, p-tools, p-build*.log, p-texte-before.md.
 
+### K3 done (Fable, read-only)
+- FAQ 16 "Wie wird das Brot fluffiger?": no sentence wrong. Sentence 2 holds only for light wheat flour (highest protein on /mehl/ is a wholegrain spelt, 14.2 g); proposal "… ein eiweißreicheres helles Weizenmehl gebracht." Optional, only if his experience: "…, allen voran die Gare." Review $TMPDIR/k3-frage16.md (copy in scratchpad). → Valentin decides.
+

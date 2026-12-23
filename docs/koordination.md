@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| K3 Bäcker (Fable) | read-only check of FAQ 16 "Wie wird das Brot fluffiger?" | none ($TMPDIR/k3-frage16.md) |
 | FQ (Fable) | four FAQ layout drafts A–D on aesthetik test pages | src/aesthetik/ (new), tests/fehlersuche-fq.spec.ts |
 | Z (Fable) | schedule bar plaques in the site's style | ScheduleBar*.astro, ScheduleBar.css, ScheduleChip.astro |
 | W (Fable) | /mehl/ flour rows without stub leaders; tool wall centring and steady box | flour row component(s), ToolWall.astro |
@@ -36,6 +35,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| K3 Bäcker (Fable) | FAQ 16 check: correct, "helles Weizenmehl" proposed | none ($TMPDIR/k3-frage16.md) |
 | P (Fable) | cast iron and site style on PDF sheet A | 15945c6 |
 | KO Abgleich (Opus) | read-only consistency pass, 19 findings | none (report $TMPDIR/ko-bericht.md) |
 | T4 (Opus) | baker answers, toast overnight, draft marks off, microscope caption, oval basket | ee1b629, 56018dc, 457ba9a, d943562 |
