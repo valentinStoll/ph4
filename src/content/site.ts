@@ -20,7 +20,7 @@ export const SITE_NOTES = {
     // Title and lead: Valentin's text pass (2026-12-22, incoming/ph4-texte-gesamtstand.md part 5); no draft (2026-12-23).
     title: 'Diese Seite ist nicht aufgegangen.',
     lead: 'Passiert mir auch manchmal. Alle Rezepte, die funktionieren, findest du auf der Startseite.',
-    // TODO(valentin): confirm wording (not in the text pass).
+    // Approved by Valentin (2026-12-23, docs/entwurfsmarken-liste.md item 44).
     button: 'Zu allen Rezepten',
   },
 } as const;

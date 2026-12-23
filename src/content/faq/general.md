@@ -12,8 +12,9 @@
 #          "Es gibt vier, und jede Frage bekommt eine.").
 #   refs = codes of the pages the question belongs to (ST-00, MH-00, BR-xx),
 #          only where it belongs to one page, not to every recipe.
-# Valentin's own texts (round 4), kept word for word; draft until he confirms.
-draft: true
+# Valentin's own texts (round 4), kept word for word; approved by him on
+# 2026-12-23 (docs/entwurfsmarken-liste.md item 13).
+draft: false
 entries:
   # Erste Schritte: before the first bake.
   - topic: Erste Schritte
@@ -105,8 +106,6 @@ entries:
     answer: "Wenn du nicht die Möglichkeit hast, den Starter später zu füttern, kannst du ihn auch einfach in einem höheren Verhältnis wie 1:5:5 füttern. Dadurch hat er mehr Futter und braucht entsprechend länger, bis er an seinem Peak ankommt. Bei so einem Verhältnis würde ich je nach Temperatur grob von 10–16 h ausgehen. Im Sommer schneller, im Winter langsamer."
   # Valentin's own wording, restored from before FQ1 (Valentin, 2026-12-22). Discard
   # comes off at feeding, so it stands between feeding and putting back.
-  # TODO(valentin): tag "faustregel" chosen by the build-in (every Starter question
-  # needs one kind; before FQ1 it had none).
   - topic: Starter
     tag: grundlagen
     refs: [ST-00]

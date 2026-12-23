@@ -3,9 +3,7 @@
  * The handwritten lead-in of a chapter of the flour page (Valentin,
  * 2026-12-21: "Zwischen den Kapiteln steht jeweils ein kurzer Übergang in
  * Handschrift, der zum nächsten Kapitel überleitet."): a margin note in the
- * own hand. The words are drafts and carry the "entwurf" mark, directly
- * behind the last word (round 2: "'entwurf' näher ans Wort"): the last word
- * and the mark never break apart.
+ * own hand (approved by Valentin, no draft marks since 2026-12-23).
  *
  * Since 2026-12-21 (Valentin: "Die Handnotiz ... kommt neben die
  * 01-Überschrift. Gleiches gilt für die anderen Handnotizen") the note is
@@ -16,19 +14,13 @@
  * across anything).
  */
 import MarginNote from '../MarginNote.astro';
-import DraftTag from '../DraftTag.astro';
 
 interface Props {
   text: string;
-  /** The text is a working text. */
-  draft?: boolean;
   class?: string;
 }
 
-const { text, draft = false, class: extraClass } = Astro.props;
-const lastSpace = text.lastIndexOf(' ');
-const lead = text.slice(0, lastSpace + 1);
-const lastWord = text.slice(lastSpace + 1);
+const { text, class: extraClass } = Astro.props;
 ---
 
 <div class:list={['flour-transition', extraClass]} data-flour-transition>
@@ -39,17 +31,7 @@ const lastWord = text.slice(lastSpace + 1);
     arrowWidth={46}
     class="flour-transition__note"
   >
-    {draft ? (
-      <>
-        {lead}
-        <span class="flour-transition__last">
-          {lastWord}
-          <DraftTag class="flour-transition__draft" />
-        </span>
-      </>
-    ) : (
-      text
-    )}
+    {text}
   </MarginNote>
 </div>
 
@@ -57,15 +39,5 @@ const lastWord = text.slice(lastSpace + 1);
   .flour-transition :global(.flour-transition__note) {
     width: fit-content;
     max-width: 30em;
-  }
-
-  .flour-transition__last {
-    white-space: nowrap;
-  }
-
-  /* The mark leans with the words it belongs to. */
-  .flour-transition :global(.flour-transition__draft) {
-    margin-left: 8px;
-    vertical-align: 0.2em;
   }
 </style>

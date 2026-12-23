@@ -122,14 +122,14 @@ async function phasesOfRecipe(): Promise<BakePhase[]> {
 /** "20 min" and "250 °C" with the glued space of the site. */
 const glued = (value: string, unit: string) => `${value} ${unit}`;
 
-// TODO(valentin): the words at the drawing are drafts (the numbers are from the recipe).
-const DRAFT_LABELS = { lidOn: 'mit deckel', lidOff: 'ohne deckel' };
+// Words at the drawing (approved by Valentin, 2026-12-23); the numbers are from the recipe.
+const DRAWING_LABELS = { lidOn: 'mit deckel', lidOff: 'ohne deckel' };
 const phases = (givenPhases ?? (await phasesOfRecipe())).map((phase) => ({
   ...phase,
-  label: phase.label ?? (phase.lid ? DRAFT_LABELS.lidOn : DRAFT_LABELS.lidOff),
+  label: phase.label ?? (phase.lid ? DRAWING_LABELS.lidOn : DRAWING_LABELS.lidOff),
 }));
 
-// TODO(valentin): text alternatives of the drawing, drafts.
+// Text alternatives of the drawing.
 const SPOKEN = {
   pot: 'Zwei Töpfe im Schnitt. Links mit Deckel: der eingeschnittene Laib. Rechts ohne Deckel: der Laib ist höher, der Schnitt ist aufgegangen.',
   'loaf-tin': 'Die Toastform mit Deckel von der langen Seite.',

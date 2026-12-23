@@ -65,18 +65,18 @@ const FRAME = { left: 70 - 82 / SCALE, top: -24, width: 164 / SCALE, height: 124
 const BASE_LINE = `M${FRAME.left} 97.667H${FRAME.left + FRAME.width}`;
 const round = (value: number) => Math.round(value * 100) / 100;
 
-// TODO(valentin): the words inside the drawing are drafts.
-const DRAFT_LABELS = { seamUp: 'naht oben', hot: 'heiß' };
-// TODO(valentin): draft words, one per frame.
-const DRAFT_CAPTIONS = [
+// Words inside the drawing (approved by Valentin, 2026-12-23).
+const DRAWING_LABELS = { seamUp: 'naht oben', hot: 'heiß' };
+// Words, one per frame.
+const FRAME_CAPTIONS = [
   'laib im gärkorb',
   'über dem topf umdrehen',
   'einschneiden',
   'deckel drauf',
 ];
-// TODO(valentin): draft, the caption of the cut frame; the measure before it is from the step.
-const DRAFT_CUT_CAPTION = 'tief, schräg';
-// TODO(valentin): text alternative of the drawing, a draft.
+// Caption of the cut frame; the measure before it is from the step.
+const CUT_CAPTION = 'tief, schräg';
+// Text alternative of the drawing.
 const SPOKEN = `${cutMeasure ? 'Fünf' : 'Vier'} Bilder: Der Laib liegt mit der Naht nach oben im Gärkorb. Der Korb wird über dem heißen Topf umgedreht, der Laib fällt heraus. Der Laib liegt mit der Naht nach unten im Topf und wird schräg eingeschnitten.${cutMeasure ? ` Der Schnitt sitzt links neben der Mitte und geht ${cutMeasure} tief.` : ''} Der Deckel kommt drauf.`;
 
 const standing = { basket: basket(57.7, false), loaf: loafFromBasket(57.7, false) };
@@ -145,10 +145,10 @@ const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
           d={`M${standing.loaf.seamAt[0]} ${standing.loaf.seamAt[1] - 1.5}L78 43H124`}
         />
         <text class="drawing__label" x="80" y="40">
-          {DRAFT_LABELS.seamUp}
+          {DRAWING_LABELS.seamUp}
         </text>
       </svg>
-      <StepCaption title={title}>{DRAFT_CAPTIONS[0]}</StepCaption>
+      <StepCaption title={title}>{FRAME_CAPTIONS[0]}</StepCaption>
     </li>
 
     <li class="step-graphic__frame" data-frame="2">
@@ -171,10 +171,10 @@ const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
         <path class="drawing__section" d={POT.body} />
         <path class="drawing__edge" d={POT.handles} />
         <text class="drawing__label" x="34" y="88.5">
-          {DRAFT_LABELS.hot}
+          {DRAWING_LABELS.hot}
         </text>
       </svg>
-      <StepCaption title={title}>{DRAFT_CAPTIONS[1]}</StepCaption>
+      <StepCaption title={title}>{FRAME_CAPTIONS[1]}</StepCaption>
     </li>
 
     <li class="step-graphic__frame" data-frame="3">
@@ -205,7 +205,7 @@ const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
         <path class="drawing__section" d={POT.body} />
         <path class="drawing__edge" d={POT.handles} />
       </svg>
-      <StepCaption title={title}>{DRAFT_CAPTIONS[2]}</StepCaption>
+      <StepCaption title={title}>{FRAME_CAPTIONS[2]}</StepCaption>
     </li>
 
     {cutMeasure && (
@@ -242,7 +242,7 @@ const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
             {glued(cutMeasure)}
           </text>
         </svg>
-        <StepCaption title={title}>{`${glued(cutMeasure)} ${DRAFT_CUT_CAPTION}`}</StepCaption>
+        <StepCaption title={title}>{`${glued(cutMeasure)} ${CUT_CAPTION}`}</StepCaption>
       </li>
     )}
 
@@ -266,7 +266,7 @@ const detailClipId = `sg05-detail${Astro.props.instance ?? ''}`;
         <path class="drawing__section" d={POT.lid} />
         <path class="drawing__edge" d={POT.knob} />
       </svg>
-      <StepCaption title={title}>{DRAFT_CAPTIONS[3]}</StepCaption>
+      <StepCaption title={title}>{FRAME_CAPTIONS[3]}</StepCaption>
     </li>
   </ol>
   <figcaption class="visually-hidden">{SPOKEN}</figcaption>

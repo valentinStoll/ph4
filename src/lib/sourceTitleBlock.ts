@@ -34,7 +34,6 @@ export function sourceTitleBlock(sheet: string, stand = BUILD_STAND): string {
     ['stand', stand],
     ['gebaut', BUILD_DATE],
     ['code', COMMIT],
-    // TODO(valentin): entwurf, working words of the test page.
     ['werkzeug', 'astro, statisch, ohne tracker'],
     ['quelltext', GITHUB_URL.replace('https://', '')],
   ];

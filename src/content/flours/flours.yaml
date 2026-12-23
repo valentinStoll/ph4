@@ -5,7 +5,8 @@
 # Values per 100 g from the pack or the maker's shop; "–" = no reliable value
 # ("keine Angabe"). `fiber` stays in the data but is NOT shown on the site:
 # Valentin's warning, the fibre values are not reliable.
-draft: true
+# Approved by Valentin (2026-12-23, docs/entwurfsmarken-liste.md item 16).
+draft: false
 intro: "Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g."
 # Round 7, block 49: menu cards (name · dotted line · Eiweiß, one italic line
 # below), Valentin's wording verbatim; every flour has a protein value (Luna e

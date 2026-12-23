@@ -24,8 +24,8 @@
  * All ink, no accent. Static SVG, fixed size, no script; the three frames
  * share one base line.
  *
- * TODO(valentin): the words in and under the frames and the text alternative
- * are drafts.
+ * The words in and under the frames and the text alternative are approved by
+ * Valentin (2026-12-23).
  */
 import '../../styles/drawing.css';
 import './step-frame.css';
@@ -57,10 +57,10 @@ const { instance = '', title } = Astro.props;
 const clipId = (part: string) => `sg10-${part}${instance}`;
 const round = (value: number) => Math.round(value * 100) / 100;
 
-// TODO(valentin): draft words, one per frame, and the word at the seam.
-const DRAFT_CAPTIONS = ['oben anfeuchten', 'in die leinsamen drücken', 'saatenseite nach unten'];
-const DRAFT_LABELS = { seamUp: 'naht oben', wet: 'nass' };
-// TODO(valentin): draft of the text alternative.
+// Words, one per frame, and the word at the seam.
+const FRAME_CAPTIONS = ['oben anfeuchten', 'in die leinsamen drücken', 'saatenseite nach unten'];
+const DRAWING_LABELS = { seamUp: 'naht oben', wet: 'nass' };
+// Text alternative.
 const TEXT_ALTERNATIVE =
   'Saatenkruste in drei Bildern, alles im Schnitt. 1: Der geformte Teigling liegt mit der Naht nach unten auf der Arbeitsfläche, eine nasse Hand streicht über seine Oberseite. 2: Der Teigling wird umgedreht und mit der feuchten Seite in eine Schüssel mit Leinsamen gedrückt. 3: Er liegt mit der Saatenseite nach unten und der Naht nach oben im Gärkorb.';
 
@@ -208,7 +208,7 @@ const seamLeader = `M${standing.loaf.seamAt[0] + 1} ${standing.loaf.seamAt[1] - 
         <path class="drawing__arrow" d={stroke}></path>
         <path class="drawing__thin" d={wetLeader}></path>
         <text class="drawing__label" x={WET_AT[0]} y={WET_AT[1]} data-seed-crust="wet">
-          {DRAFT_LABELS.wet}
+          {DRAWING_LABELS.wet}
         </text>
         <g clip-path={`url(#${clipId('frame')})`}>
           <g
@@ -219,7 +219,7 @@ const seamLeader = `M${standing.loaf.seamAt[0] + 1} ${standing.loaf.seamAt[1] - 
           </g>
         </g>
       </svg>
-      <StepCaption title={title}>{DRAFT_CAPTIONS[0]}</StepCaption>
+      <StepCaption title={title}>{FRAME_CAPTIONS[0]}</StepCaption>
     </li>
 
     <li class="step-graphic__frame" data-frame="2">
@@ -256,7 +256,7 @@ const seamLeader = `M${standing.loaf.seamAt[0] + 1} ${standing.loaf.seamAt[1] - 
           <path class="drawing__arrowhead" d={press.head}></path>
         </g>
       </svg>
-      <StepCaption title={title}>{DRAFT_CAPTIONS[1]}</StepCaption>
+      <StepCaption title={title}>{FRAME_CAPTIONS[1]}</StepCaption>
     </li>
 
     <li class="step-graphic__frame" data-frame="3">
@@ -288,10 +288,10 @@ const seamLeader = `M${standing.loaf.seamAt[0] + 1} ${standing.loaf.seamAt[1] - 
         ))}
         <path class="drawing__thin" d={seamLeader}></path>
         <text class="drawing__label" x="82" y="44">
-          {DRAFT_LABELS.seamUp}
+          {DRAWING_LABELS.seamUp}
         </text>
       </svg>
-      <StepCaption title={title}>{DRAFT_CAPTIONS[2]}</StepCaption>
+      <StepCaption title={title}>{FRAME_CAPTIONS[2]}</StepCaption>
     </li>
   </ol>
   <figcaption class="visually-hidden">{TEXT_ALTERNATIVE}</figcaption>

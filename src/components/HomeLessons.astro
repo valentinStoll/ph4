@@ -77,7 +77,6 @@ const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
     <Reveal as="h2" id="gelernt" class="home-lessons__heading">
       Was ich gelernt habe
     </Reveal>
-    {/* TODO(valentin): "Fragen filtern" is a draft label (screen readers only). */}
     <fieldset class="home-lessons__key" data-faq-filter>
       <legend class="visually-hidden">Fragen filtern</legend>
       {kinds.map(({ tag, count }) => (
@@ -101,7 +100,6 @@ const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
           <span class="home-lessons__topic-number" aria-hidden="true">
             {String(index + 1).padStart(2, '0')}
           </span>
-          {/* TODO(valentin): "n fragen" is a draft label (N4-06). */}
           <span class="home-lessons__topic-count">
             {entries.length} {entries.length === 1 ? 'frage' : 'fragen'}
           </span>

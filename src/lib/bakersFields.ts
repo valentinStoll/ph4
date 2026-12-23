@@ -130,7 +130,6 @@ export function bakersFields(ingredients: Ingredient[], factor = 1): BakersField
   share('spelt', 'davon dinkel', grams['whole-spelt']);
   share('rye', 'davon roggen', grams['whole-rye']);
   share('seeds', 'saaten', grams.seeds);
-  // TODO(valentin): label "butter" is a draft.
   share('butter', 'butter', grams.butter);
   return fields;
 }

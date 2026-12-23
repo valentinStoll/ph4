@@ -101,8 +101,8 @@ const ARROWS = {
   previous: straightArrow([ARROW.width - 1, ARROW.height / 2], [1, ARROW.height / 2]),
   next: straightArrow([1, ARROW.height / 2], [ARROW.width - 1, ARROW.height / 2]),
 };
-// TODO(valentin): the names of the arrows and the position for screen readers are drafts.
-const DRAFT_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as const;
+// Names of the arrows for screen readers.
+const ARROW_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as const;
 ---
 
 {pictures.length > 0 && (
@@ -180,7 +180,7 @@ const DRAFT_NAMES = { previous: 'Vorheriges Bild', next: 'Nächstes Bild' } as c
             type="button"
             class={`step-carousel__arrow step-carousel__arrow--${direction}`}
             data-carousel-arrow={direction}
-            aria-label={DRAFT_NAMES[direction]}
+            aria-label={ARROW_NAMES[direction]}
           >
             <svg
               width={ARROW.width}

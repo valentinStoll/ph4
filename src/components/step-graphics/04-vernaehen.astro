@@ -19,7 +19,8 @@
  * once on the page). All ink, no accent. Fixed size (1 unit = 1px); the
  * frames wrap to the width of their container.
  *
- * TODO(valentin): the words in the frames and the text alternative are drafts.
+ * The words in the frames and the text alternative are approved by Valentin
+ * (2026-12-23).
  */
 import '../../styles/drawing.css';
 import './step-frame.css';
@@ -148,14 +149,14 @@ function frameWith(flapsLaid: number, showMove: boolean) {
   };
 }
 
-// TODO(valentin): draft words, one per frame, and the word at the seam.
+// Words, one per frame, and the word at the seam.
 const SEAM_WORD = 'naht';
 const FRAMES = [
   { ...frameWith(1, true), word: 'von links' },
   { ...frameWith(2, true), word: 'von rechts' },
   { ...frameWith(FLAP_COUNT, false), word: 'im wechsel bis vorn' },
 ];
-// TODO(valentin): draft of the text alternative.
+// Text alternative.
 const TEXT_ALTERNATIVE =
   'Vernähen in drei Bildern, der Laib im Gärkorb von oben, Naht oben. 1: Am hinteren Ende eine kleine Teiglasche vom linken Rand über die Naht ziehen. 2: Die nächste Lasche vom rechten Rand darüberlegen. 3: Im Wechsel weiter bis zum vorderen Ende, die Laschen überlappen sich im Zickzack.';
 

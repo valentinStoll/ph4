@@ -9,7 +9,7 @@
  *
  * The chapter is a section with its own id, so it can be linked
  * (/mehl/#herkunft, #speisekarte, #finder). Heading and half sentence are
- * drafts; the row carries one "entwurf" mark, at the end of the half sentence.
+ * Valentin's (no draft marks since 2026-12-23).
  *
  * `note`: the handwritten lead-in into the chapter (FlourTransition.astro).
  * Valentin, 2026-12-21: "Die Handnotiz ... kommt neben die 01-Überschrift.
@@ -22,7 +22,6 @@
  */
 import FlourTransition from './FlourTransition.astro';
 import Reveal from '../Reveal.astro';
-import DraftTag from '../DraftTag.astro';
 import HomeSheet from '../HomeSheet.astro';
 
 interface Props {
@@ -30,28 +29,14 @@ interface Props {
   number: string;
   title: string;
   sub: string;
-  /** Heading or half sentence is a working text. */
-  draft?: boolean;
   /** The handwritten lead-in beside the heading. */
   note?: string;
-  /** The lead-in is a working text. */
-  noteDraft?: boolean;
   /** The first chapter: right under the page head, no gap above. */
   first?: boolean;
   class?: string;
 }
 
-const {
-  id,
-  number,
-  title,
-  sub,
-  draft = false,
-  note,
-  noteDraft = false,
-  first = false,
-  class: extraClass,
-} = Astro.props;
+const { id, number, title, sub, note, first = false, class: extraClass } = Astro.props;
 const titleId = `${id}-titel`;
 ---
 
@@ -62,17 +47,14 @@ const titleId = `${id}-titel`;
   data-flour-chapter={number}
 >
   <header class="flour-chapter__head">
-    {note && <FlourTransition text={note} draft={noteDraft} class="flour-chapter__note" />}
+    {note && <FlourTransition text={note} class="flour-chapter__note" />}
     <span class="flour-chapter__number" data-chapter-number>
       {number}
     </span>
     <Reveal as="h2" id={titleId} class="flour-chapter__title">
       {title}
     </Reveal>
-    <p class="flour-chapter__sub">
-      {sub}
-      {draft && <DraftTag class="flour-chapter__draft" />}
-    </p>
+    <p class="flour-chapter__sub">{sub}</p>
   </header>
   <HomeSheet class="flour-chapter__sheet">
     <slot />
@@ -190,11 +172,6 @@ const titleId = `${id}-titel`;
     font-size: var(--fs-lead);
     line-height: var(--lh-body);
     text-wrap: balance;
-  }
-
-  .flour-chapter :global(.flour-chapter__draft) {
-    margin-left: 10px;
-    vertical-align: 0.15em;
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {

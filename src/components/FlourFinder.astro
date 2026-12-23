@@ -34,8 +34,7 @@
  *
  * The legend "im schrank" and the count for screen readers ("kannst du
  * backen: … von …") are Valentin's words (text pass, 2026-12-22).
- * TODO(valentin): drafts are the hidden "fehlt: …"; further drafts are
- * listed in BreadList.astro.
+ * The hidden "fehlt: …" is approved too (Valentin, 2026-12-23).
  */
 import FlourBag from './flour-finder/FlourBag.astro';
 import BreadList from './flour-finder/BreadList.astro';
@@ -103,7 +102,7 @@ const PRESELECTED_FLOUR: PantryFlourId = 'hell';
           .map((id) => labels.get(id));
         name.dataset.state = missing.length ? 'missing' : 'works';
         if (!missing.length) works += 1;
-        // TODO(valentin): "fehlt: …" is a draft (screen readers only).
+        // "fehlt: …" for screen readers only.
         const status = name.querySelector('[data-status]');
         if (status) status.textContent = missing.length ? ` fehlt: ${missing.join(', ')}` : '';
       }

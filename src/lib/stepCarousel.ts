@@ -82,7 +82,7 @@ function pick(carousel: Carousel, index: number) {
   if (carousel.status) {
     const label = carousel.root.querySelector<HTMLElement>('.step-carousel__picture.is-active')
       ?.dataset.label;
-    // TODO(valentin): draft wording, heard by screen readers only.
+    // Heard by screen readers only.
     carousel.status.textContent =
       `Bild ${carousel.index + 1} von ${carousel.frames.length}` + (label ? `: ${label}` : '');
   }

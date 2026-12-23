@@ -80,7 +80,7 @@ function bindTable(
   const key = `${BOOKMARK_STORAGE_PREFIX}${window.location.pathname}:${plan}`;
   const cells = [...table.querySelectorAll<HTMLElement>('.work-plan__row > .work-plan__number')];
   const numbers = cells.map((cell) => cell.textContent?.trim() ?? '');
-  // TODO(valentin): draft wording, heard by screen readers only.
+  // Heard by screen readers only.
   const labelOf = (index: number, done: boolean) =>
     `lesezeichen: schritt ${numbers[index]}${done ? ', erledigt' : ''}`;
   const buttons = cells.map((cell, index) => {

@@ -37,15 +37,15 @@ const starter = (await getStarter()).data;
 /** "1:1:1" from the starter content, set with thin spaces around the colons. */
 const ratio = starter.feeding.ratio.replace(/:/g, ' : ');
 
-// TODO(valentin): all words in and under this drawing are drafts.
-const DRAFT_LABELS = {
+// All words in and under this drawing (approved by Valentin, 2026-12-23).
+const DRAWING_LABELS = {
   starter: 'starter',
   flour: 'mehl',
   water: 'wasser',
   start: 'start',
   doubled: '×2',
 } as const;
-const DRAFT_CAPTIONS = [
+const FRAME_CAPTIONS = [
   'rest im glas',
   'gleiche teile,',
   'umrühren',
@@ -117,7 +117,7 @@ const STIR_ARROW_HEAD = arrowHead(64.6, 28.2, -16);
         <path class="drawing__thin" d={sketch(REST_SURFACE)}></path>
         <path class="drawing__edge" d={GLASS}></path>
       </svg>
-      <StepCaption title={title}>{DRAFT_CAPTIONS[0]}</StepCaption>
+      <StepCaption title={title}>{FRAME_CAPTIONS[0]}</StepCaption>
     </li>
 
     <li class="step-graphic__frame" data-frame="parts">
@@ -144,17 +144,17 @@ const STIR_ARROW_HEAD = arrowHead(64.6, 28.2, -16);
         <path class="drawing__edge" d={GLASS}></path>
         <path class="drawing__thin" d={scale([level(3), level(2), level(1), FLOOR])}></path>
         <text class="drawing__label" x={LABEL_X} y={level(3) + 12}>
-          {DRAFT_LABELS.water}
+          {DRAWING_LABELS.water}
         </text>
         <text class="drawing__label" x={LABEL_X} y={level(2) + 12}>
-          {DRAFT_LABELS.flour}
+          {DRAWING_LABELS.flour}
         </text>
         <text class="drawing__label" x={LABEL_X} y={level(1) + 12}>
-          {DRAFT_LABELS.starter}
+          {DRAWING_LABELS.starter}
         </text>
       </svg>
       <StepCaption title={title}>
-        {`${DRAFT_CAPTIONS[1]} `}
+        {`${FRAME_CAPTIONS[1]} `}
         <span class="step-graphic-07__ratio">{ratio}</span>
       </StepCaption>
     </li>
@@ -191,7 +191,7 @@ const STIR_ARROW_HEAD = arrowHead(64.6, 28.2, -16);
         <path class="drawing__thin" d="M86 27.9A20 7 0 1 1 63.1 28.6"></path>
         <polygon class="drawing__arrowhead" points={STIR_ARROW_HEAD}></polygon>
       </svg>
-      <StepCaption title={title}>{DRAFT_CAPTIONS[2]}</StepCaption>
+      <StepCaption title={title}>{FRAME_CAPTIONS[2]}</StepCaption>
     </li>
 
     <li class="step-graphic__frame" data-frame="mark">
@@ -227,13 +227,13 @@ const STIR_ARROW_HEAD = arrowHead(64.6, 28.2, -16);
         ></rect>
         <path class="drawing__measure" d={scale([level(6), level(3), FLOOR])}></path>
         <text class="drawing__label" x={LABEL_X} y={level(3) + 3.5}>
-          {DRAFT_LABELS.start}
+          {DRAWING_LABELS.start}
         </text>
         <text class="drawing__label" x={LABEL_X} y={level(6) + 3.5}>
-          {DRAFT_LABELS.doubled}
+          {DRAWING_LABELS.doubled}
         </text>
       </svg>
-      <StepCaption title={title}>{DRAFT_CAPTIONS[3]}</StepCaption>
+      <StepCaption title={title}>{FRAME_CAPTIONS[3]}</StepCaption>
     </li>
   </ol>
 </figure>

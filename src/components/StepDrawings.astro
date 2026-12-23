@@ -48,8 +48,8 @@
  *   paper. One version per amount (`data-factors` names the amounts it
  *   stands at, the recipe controls show the one of the chosen amount and
  *   without the script the 1× version stands).
- * The words are drafts (TODO(valentin) below); the page does not say so
- * (Valentin, 2026-12-20: the line "beschriftungen entwurf" goes).
+ * The words are approved by Valentin (2026-12-23, docs/entwurfsmarken-liste.md
+ * item 41).
  *
  * Lines (docs/SPEC.md §12): dough is the 1px line with the raster "Teig",
  * the 2px edge is for tin and dough card, baking paper is a thin sheet (1px);
@@ -549,23 +549,23 @@ const divideVersions =
           .values(),
       ]
     : [];
-/* TODO(valentin): draft, the caption of the Stockgare: "bis +50 % volumen" (the step says "bis etwa +50 % Volumen"). */
-const DRAFT_RISE_CAPTION = { before: 'bis', after: 'volumen' };
-/* TODO(valentin): drafts, Einbau 24: the words inside the drawings. */
-const DRAFT_LABELS = {
+/* The caption of the Stockgare: "bis +50 % volumen" (the step says "bis etwa +50 % Volumen"). */
+const RISE_CAPTION = { before: 'bis', after: 'volumen' };
+/* Einbau 24: the words inside the drawings. */
+const DRAWING_LABELS = {
   seamDown: 'naht unten',
   doughCard: 'teigkarte',
   gap: 'abstand',
 };
 /*
- * TODO(valentin): drafts, the words in the dark strip under each frame, one
+ * The words in the dark strip under each frame, one
  * line each (24 signs fit). They follow the words of the step: "in 3 gleich
  * schwere Stücke teilen … eng aufrollen", "Wenn zum Rand nur noch 1–2 cm
  * fehlen", "Mit geölten Fingern Dellen in den Teig drücken", "In 2 Streifen
  * teilen, auf Backpapier heben" (src/lib/stepDrawings.ts checks them).
  * "bis zum boden" and "federt zurück" stood inside the drawing before.
  */
-const DRAFT_CAPTIONS = {
+const FRAME_CAPTIONS = {
   rolls: '3 stücke eng aufrollen',
   /** After the measure: "1–2 cm luft zum rand" (Valentin's text pass, 2026-12-22). */
   belowTheRim: 'luft zum rand',
@@ -631,7 +631,7 @@ const divides = divideVersions.map((version) => ({
           </svg>
         </span>
         <StepCaption title={title}>
-          {`${DRAFT_RISE_CAPTION.before} ${glued(drawing.goal)} ${DRAFT_RISE_CAPTION.after}`}
+          {`${RISE_CAPTION.before} ${glued(drawing.goal)} ${RISE_CAPTION.after}`}
         </StepCaption>
       </div>
     )}
@@ -696,11 +696,11 @@ const divides = divideVersions.map((version) => ({
               y={rolls.labelAt[1]}
               text-anchor="middle"
             >
-              {glued(DRAFT_LABELS.seamDown)}
+              {glued(DRAWING_LABELS.seamDown)}
             </text>
           </svg>
         </span>
-        <StepCaption title={title}>{DRAFT_CAPTIONS.rolls}</StepCaption>
+        <StepCaption title={title}>{FRAME_CAPTIONS.rolls}</StepCaption>
       </div>
     )}
     {drawing.kind === 'tin-rise' && tinRising && (
@@ -733,7 +733,7 @@ const divides = divideVersions.map((version) => ({
           </svg>
         </span>
         <StepCaption title={title}>
-          {`${glued(drawing.measure)} ${DRAFT_CAPTIONS.belowTheRim}`}
+          {`${glued(drawing.measure)} ${FRAME_CAPTIONS.belowTheRim}`}
         </StepCaption>
       </div>
     )}
@@ -759,7 +759,7 @@ const divides = divideVersions.map((version) => ({
             <path class="drawing__edge" d={dimples.pot} data-dimples-part="pot" />
           </svg>
         </span>
-        <StepCaption title={title}>{DRAFT_CAPTIONS.dimples}</StepCaption>
+        <StepCaption title={title}>{FRAME_CAPTIONS.dimples}</StepCaption>
       </div>
     )}
     {section &&
@@ -800,7 +800,7 @@ const divides = divideVersions.map((version) => ({
             </svg>
           </span>
           <StepCaption title={title}>
-            {state === 'pressed' ? DRAFT_CAPTIONS.toTheBottom : DRAFT_CAPTIONS.springsBack}
+            {state === 'pressed' ? FRAME_CAPTIONS.toTheBottom : FRAME_CAPTIONS.springsBack}
           </StepCaption>
         </div>
       ))}
@@ -840,7 +840,7 @@ const divides = divideVersions.map((version) => ({
                       y={divide.drawn.cardLabelAt[1]}
                       text-anchor="end"
                     >
-                      {DRAFT_LABELS.doughCard}
+                      {DRAWING_LABELS.doughCard}
                     </text>
                   </>
                 )}
@@ -856,8 +856,8 @@ const divides = divideVersions.map((version) => ({
                 hidden={!divide.factors.includes('1')}
               >
                 {divide.pieces === 1
-                  ? DRAFT_CAPTIONS.undivided
-                  : DRAFT_CAPTIONS.strips(divide.pieces)}
+                  ? FRAME_CAPTIONS.undivided
+                  : FRAME_CAPTIONS.strips(divide.pieces)}
               </span>
             ))}
           </StepCaption>
@@ -896,14 +896,14 @@ const divides = divideVersions.map((version) => ({
                       y={divide.drawn.gapLabelAt[1]}
                       text-anchor="middle"
                     >
-                      {DRAFT_LABELS.gap}
+                      {DRAWING_LABELS.gap}
                     </text>
                   </>
                 )}
               </svg>
             </span>
           ))}
-          <StepCaption title={title}>{DRAFT_CAPTIONS.ontoThePaper}</StepCaption>
+          <StepCaption title={title}>{FRAME_CAPTIONS.ontoThePaper}</StepCaption>
         </div>
       </>
     )}

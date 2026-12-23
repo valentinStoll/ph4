@@ -28,7 +28,7 @@ export function initPhotoOverlay(root: HTMLElement): PageInitCleanup | void {
   const open = (button: HTMLButtonElement) => {
     opener = button;
     const { photoSrc, photoWidth, photoHeight, photoPending, photoName } = button.dataset;
-    // TODO(valentin): "Foto: …" is a draft (screen readers only).
+    // "Foto: …" for screen readers only.
     const label = `Foto: ${photoName ?? ''}`;
     dialog.setAttribute('aria-label', label);
     image.hidden = !photoSrc;
