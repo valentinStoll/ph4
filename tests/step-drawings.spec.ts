@@ -532,8 +532,10 @@ test('focaccia: the pot from above with its dimples and one dimple in section in
   expect(depths.sprung).toBeGreaterThan(0.35);
   expect(depths.sprung).toBeLessThan(0.7);
   expect(depths.thickness).toBeCloseTo(30, 0);
+  // The finger is the forefinger of the finger test, drawn by a hand (hands
+  // round, Valentin 2026-12-23): its sides tremble by less than half a unit.
+  expect(Math.abs(depths.fingerWidth - 19)).toBeLessThan(1);
   expect(depths).toMatchObject({
-    fingerWidth: 19,
     doughWidth: 132,
     sameDough: true,
     tinStroke: '2px',

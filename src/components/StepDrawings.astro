@@ -83,6 +83,8 @@ import {
   BOWL_WALL,
 } from './step-graphics/shared-bowl';
 import { sketch } from '../lib/handDrawn';
+import HandStrokes from './step-graphics/HandStrokes.astro';
+import { fingerFromTheBack } from './step-graphics/shared-hand';
 
 interface Props {
   /** The drawing shown (src/lib/stepDrawings.ts). The cut is a frame of drawing 05, not shown here. */
@@ -337,7 +339,8 @@ function dimpleSection() {
   // The finger presses the dough down to a hair above the floor.
   const pressed = profile(floor - 2.5, true);
   const sprung = profile(round(top + thickness * 0.55), false);
-  const tip = floor - 4;
+  // The hand's line rounds the tip off by about half a unit, so it is set that much lower.
+  const tip = floor - 3.4;
   const arrowX = centre + pressed.reach + 8.5;
   return {
     width: FRAME_WIDTH,
@@ -348,8 +351,8 @@ function dimpleSection() {
     breaks: `M${left} ${top}${breakLine(left, top, floor)}M${right} ${top}${breakLine(right, top, floor)}`,
     pressed: { fill: body(pressed.surface), surface: pressed.surface, dip: pressed.dip },
     sprung: { fill: body(sprung.surface), surface: sprung.surface },
-    // The finger: two sides and a round tip, open at the top (it comes from above).
-    finger: `M${centre - finger} 0V${tip - finger}A${finger} ${finger} 0 0 0 ${centre + finger} ${tip - finger}V0`,
+    // The finger: the forefinger of the finger test (shared-hand.ts), open at the top (it comes from above).
+    finger: fingerFromTheBack({ centre, halfWidth: finger, tip, top: 0, inDough: true }),
     arrow: straightArrow([arrowX, 14], [arrowX, 48]),
   };
 }
@@ -786,10 +789,9 @@ const divides = divideVersions.map((version) => ({
               <path class="drawing__edge" d={section.tin} data-dimple="tin" />
               {state === 'pressed' ? (
                 <>
-                  <path
-                    class="drawing__paper drawing__thin"
-                    d={sketch(section.finger, { amount: 0.45, wave: 38 })}
-                    data-dimple="finger"
+                  <HandStrokes
+                    strokes={section.finger}
+                    outlineAttributes={{ 'data-dimple': 'finger' }}
                   />
                   <path class="drawing__thin" d={section.arrow.line} />
                   <path class="drawing__arrowhead" d={section.arrow.head} />
