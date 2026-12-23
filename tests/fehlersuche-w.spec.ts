@@ -5,8 +5,9 @@ import { basePath } from '../scripts/serve-dist.mjs';
 // Round "Fehlersuche" (Valentin, 2026-12-23), agent W.
 //
 // Flour page: "Die gepunkteten Striche stören, gerade die ganz kurzen. Das
-// sieht noch nicht gut aus." No dotted leader in the menu cards; in chapter
-// 02 a 1px ink rule between the rows, the bread at the right edge.
+// sieht noch nicht gut aus." No dotted leader in the menu of chapter 02: a
+// 1px ink rule between the rows, the bread at the right edge. Chapter 01
+// keeps its leader (his second message, below).
 //
 // Tool wall: "Starterglas, Klinge und Küchenmaschine sind irgendwie rechts an
 // der Box ausgerichtet, die anderen Teile sitzen mittiger. Außerdem springt
@@ -19,9 +20,9 @@ const isMobile = (projectName: string) => projectName.startsWith('mobile');
 const WIDTHS = { desktop: [1512, 1280, 1200, 1024, 768], mobile: [430, 390, 360] };
 
 test.describe('flour page: rows without dotted leaders', () => {
-  test('no leader anywhere; rows of the menu are ruled in ink', async ({ page }, testInfo) => {
+  test('no leader in the menu; its rows are ruled in ink', async ({ page }, testInfo) => {
     await page.goto(FLOUR_PAGE);
-    await expect(page.locator('.menu-card__leader')).toHaveCount(0);
+    await expect(page.locator('[data-flour-overview] .menu-card__leader')).toHaveCount(0);
     const rows = await page.locator('[data-overview-card]').evaluateAll((cards) =>
       cards.flatMap((card) =>
         [...card.querySelectorAll('[data-overview-row]')].map((row, index) => {
@@ -70,28 +71,68 @@ test.describe('flour page: rows without dotted leaders', () => {
     }
   });
 
-  test('chapter 01: the protein stands in one column right of the names', async ({
+  // Valentin, 2026-12-23 (second message): "Kapitel 01 … Hier waren die
+  // gepunkteten Striche völlig okay und gut. Mach das bitte wieder so wie
+  // vorher, mit dem Eiweiß am rechten Rand."
+  test('chapter 01 keeps its dotted leader, the protein at the right edge', async ({
     page,
   }, testInfo) => {
-    test.skip(isMobile(testInfo.project.name), 'phones stack name and protein');
+    test.skip(isMobile(testInfo.project.name), 'phones stack name and protein, no dots');
     await page.goto(FLOUR_PAGE);
-    const cards = await page.locator('[data-flour-brand]').evaluateAll((all) =>
-      all.map((card) =>
-        [...card.querySelectorAll('[data-flour-row]')].map((row) => {
-          const name = row.querySelector('[data-flour-name]')!.getBoundingClientRect();
-          const protein = row.querySelector('[data-flour-protein]')!.getBoundingClientRect();
-          return { nameLeft: name.left, proteinRight: protein.right };
-        }),
-      ),
+    const rows = await page.locator('[data-flour-row]').evaluateAll((all) =>
+      all.map((row) => {
+        const leader = row.querySelector('.menu-card__leader')!;
+        const line = row.querySelector('.menu-card__line')!.getBoundingClientRect();
+        const protein = row.querySelector('[data-flour-protein]')!.getBoundingClientRect();
+        return {
+          style: getComputedStyle(leader).borderBottomStyle,
+          length: leader.getBoundingClientRect().width,
+          edge: Math.abs(protein.right - line.right),
+        };
+      }),
     );
-    for (const rows of cards) {
+    expect(rows).toHaveLength(9);
+    for (const row of rows) {
+      expect(row.style).toBe('dotted');
+      expect(row.length).toBeGreaterThan(100);
+      expect(row.edge).toBeLessThanOrEqual(1);
+    }
+  });
+
+  // "Es braucht aber mehr Abstand zwischen der oberen Zeile (Mehlmischung
+  // links, Brotname rechts) und der Beschreibung darunter. Im Moment berühren
+  // sich der Text von links und der von rechts fast."
+  test('chapter 02: the description keeps clear of the line above, the bread of the mix', async ({
+    page,
+  }, testInfo) => {
+    const widths = isMobile(testInfo.project.name) ? WIDTHS.mobile : WIDTHS.desktop;
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(FLOUR_PAGE);
+      await page.evaluate(() => document.fonts.ready);
+      const rows = await page.locator('[data-overview-row]').evaluateAll((all) =>
+        all.map((row) => {
+          const textBox = (selector: string) => {
+            const range = document.createRange();
+            range.selectNodeContents(row.querySelector(selector)!);
+            return range.getBoundingClientRect();
+          };
+          const mix = textBox('[data-overview-flours]');
+          const bread = textBox('[data-overview-bread]');
+          const description = textBox('.menu-card__description');
+          return {
+            name: row.querySelector('[data-overview-flours]')!.textContent!.trim(),
+            below: description.top - Math.max(mix.bottom, bread.bottom),
+            beside: bread.left - mix.right,
+            stacked: bread.top >= mix.bottom - 2,
+          };
+        }),
+      );
+      expect(rows).toHaveLength(12);
       for (const row of rows) {
-        expect(row.proteinRight - row.nameLeft).toBeCloseTo(
-          rows[0].proteinRight - rows[0].nameLeft,
-          0,
-        );
-        // Close to the name, not at the far edge of the card.
-        expect(row.proteinRight - row.nameLeft).toBeLessThan(320);
+        const label = `${row.name} at ${width}`;
+        expect(row.below, label).toBeGreaterThanOrEqual(isMobile(testInfo.project.name) ? 4 : 8);
+        if (!row.stacked) expect(row.beside, label).toBeGreaterThanOrEqual(32);
       }
     }
   });

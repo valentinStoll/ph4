@@ -246,9 +246,7 @@ test.describe('flour page', () => {
   }, testInfo) => {
     // 2026-12-21, Valentin: "Fehler mit 'Weizenvollkorn' über der Punktlinie
     // am Handy: ja, beheben." Phones are checked at 360, 390 and 430: beside
-    // the bag the protein stands under the name. Valentin, 2026-12-23: "Die
-    // gepunkteten Striche stören": no dots on any width; on desktop the
-    // protein stands in a column right of the name.
+    // the bag the protein stands under the name, without the dots.
     const widths = isMobile(testInfo.project.name) ? [360, 390, 430] : [0];
     for (const width of widths) {
       if (width) await page.setViewportSize({ width, height: 844 });
@@ -262,11 +260,12 @@ test.describe('flour page', () => {
           const range = document.createRange();
           range.selectNodeContents(row.querySelector('[data-flour-name]')!);
           const text = range.getBoundingClientRect();
+          const leader = row.querySelector('.menu-card__leader')!;
           return {
             name: row.querySelector('[data-flour-name]')!.textContent!.trim(),
             bag: box('[data-small-bag]'),
             text: { left: text.left, right: text.right, top: text.top, bottom: text.bottom },
-            leaders: row.querySelectorAll('.menu-card__leader').length,
+            leader: { ...box('.menu-card__leader'), shown: getComputedStyle(leader).display },
             protein: box('[data-flour-protein]'),
             description: box('.menu-card__description'),
             line: box('.menu-card__line'),
@@ -286,16 +285,17 @@ test.describe('flour page', () => {
         // The bag's top near the name's line.
         expect(Math.abs(row.bag.top - row.text.top), label).toBeLessThan(6);
         expect(row.protein.right, label).toBeLessThanOrEqual(row.card.right);
-        expect(row.leaders, label).toBe(0);
         if (width) {
-          // Name, then the protein under it.
+          // Name, then the protein under it; no dots.
+          expect(row.leader.shown, label).toBe('none');
           expect(row.protein.top, label).toBeGreaterThanOrEqual(row.text.bottom - 1);
           expect(row.protein.left, label).toBeCloseTo(row.text.left, 0);
           expect(row.text.right, label).toBeLessThanOrEqual(row.card.right);
         } else {
-          // Name and protein on one line, in this order, apart.
-          expect(row.protein.left, label).toBeGreaterThanOrEqual(row.text.right + 16);
-          expect(Math.abs(row.protein.top - row.text.top), label).toBeLessThan(4);
+          // Name, dots and protein on one line, in this order, apart.
+          expect(row.leader.left, label).toBeGreaterThanOrEqual(row.text.right + 4);
+          expect(row.leader.right - row.leader.left, label).toBeGreaterThanOrEqual(16);
+          expect(row.protein.left, label).toBeGreaterThanOrEqual(row.leader.right + 4);
           expect(row.protein.right, label).toBeLessThanOrEqual(row.line.right + 0.5);
         }
       }

@@ -200,6 +200,7 @@ test.describe('41/44. flour overview as menu cards', () => {
   }, testInfo) => {
     const overview = await openOverview(page);
     const row = overview.locator('[data-overview-row]').first();
+    // Only the menu of chapter 02 lost it ("Gestört haben mich die Striche nur in Kapitel 02").
     await expect(overview.locator('.menu-card__leader')).toHaveCount(0);
     const flourBox = (await row.locator('[data-overview-flours]').boundingBox())!;
     const breadBox = (await row.locator('[data-overview-bread]').boundingBox())!;
@@ -507,7 +508,9 @@ test.describe('49. Mehle as menu cards', () => {
     ],
   ];
 
-  test('one card per brand with Valentin’s lines, every flour with protein', async ({ page }) => {
+  test('one card per brand with Valentin’s lines, every flour with protein and leader', async ({
+    page,
+  }) => {
     await open(page, 'mehl/');
     const section = page.locator('#herkunft');
     const cards = section.locator('[data-flour-brand]');
@@ -524,8 +527,8 @@ test.describe('49. Mehle as menu cards', () => {
         expect(plain(await row.locator('[data-flour-protein]').innerText())).toBe(
           `${protein} Eiweiß`,
         );
-        // Valentin, 2026-12-23: "Die gepunkteten Striche stören": no leader.
-        await expect(row.locator('.menu-card__leader')).toHaveCount(0);
+        // Valentin, 2026-12-23: "Kapitel 01 … Hier waren die gepunkteten Striche völlig okay und gut."
+        await expect(row.locator('.menu-card__leader')).toHaveCount(1);
       }
     }
     // No fibre values and no "keine Angabe" on the cards (the rule text below

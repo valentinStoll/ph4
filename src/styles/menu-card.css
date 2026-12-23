@@ -6,12 +6,15 @@
  * entry: name on the left, the value on the right in the accent colour, and
  * one line below in the muted colour.
  *
- * No dotted leaders (Valentin, 2026-12-23: "Die gepunkteten Striche stören,
- * gerade die ganz kurzen."). What holds name and value together instead:
- * in the menu of chapter 02 a 1px ink rule between the rows, as in the parts
- * list (`.menu-card__rows--ruled`; the bread stands at the right edge of its
- * row); for a flour of chapter 01 the protein stands in a column of its own
- * right beside the name, the same place in every row.
+ * The dotted leader (Valentin, 2026-12-23): it stays for a flour of chapter
+ * 01, name, dots, protein at the right edge ("Hier waren die gepunkteten
+ * Striche völlig okay und gut."); the menu of chapter 02 has none ("Gestört
+ * haben mich die Striche nur in Kapitel 02, weil es dort so komisch
+ * umgebrochen ist."): there a 1px ink rule between the rows holds each pair
+ * together, as in the parts list (`.menu-card__rows--ruled`), the bread
+ * stands at the right edge of its row behind a fixed gutter, and the
+ * description keeps clear of that line ("Es braucht aber mehr Abstand
+ * zwischen der oberen Zeile … und der Beschreibung darunter.").
  *
  * Round 9, block 61: only the site's families, as Valentin set them: Display
  * for headings, Mono for labels and flour specs (flour names, protein
@@ -26,7 +29,8 @@
  * left); narrower, the stacks lie one under the other with the cards' own
  * gap, so nothing changes there. `.menu-card__bag-slot` is the place for a
  * drawing before a blend of chapter 02; it stays empty and takes no room.
- * `.menu-card__spec` holds the protein of a flour (FlourTable).
+ * `.menu-card__spec` holds the leader and the protein of a flour
+ * (FlourTable) as one unit.
  *
  * Variant 3 "Sieb" (Valentin, 2026-12-21: "Variante 3 (Sieb) so nehmen."):
  * a flour of chapter 01 is a `.menu-card__row--bag`: its bag of the finder,
@@ -132,17 +136,23 @@
   line-height: 1.35;
 }
 
-/* A flour with its bag: the name in a column of its own, the protein right
- * beside it, its figures on one edge down the card. */
-.menu-card__row--bag .menu-card__line {
-  grid-template-columns: minmax(16ch, max-content) minmax(14ch, max-content);
-  justify-content: start;
-  font-family: var(--font-mono);
-  font-size: 13px;
+/* The menu of chapter 02: a wider gutter before the bread, and the
+ * description clear of the line above (the bread is the larger type and
+ * carries an underline). */
+.menu-card__rows--ruled .menu-card__line {
+  column-gap: 32px;
 }
 
-.menu-card__row--bag .menu-card__value {
-  text-align: right;
+.menu-card__rows--ruled .menu-card__description {
+  margin-top: 10px;
+}
+
+/* A flour with its bag (chapter 01): name, dotted leader, protein at the
+ * right edge, on one line. */
+.menu-card__row--bag .menu-card__line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
 }
 
 .menu-card__name {
@@ -187,9 +197,17 @@
   min-width: 0;
 }
 
-/* The protein of a flour (FlourTable): no box of its own. */
+/* Leader and value as one unit (FlourTable): no box of its own. */
 .menu-card__spec {
   display: contents;
+}
+
+/* Dotted leader between name and value (chapter 01 only). */
+.menu-card__leader {
+  flex: 1;
+  min-width: 20px;
+  border-bottom: 2px dotted var(--concrete);
+  transform: translateY(-4px);
 }
 
 .menu-card__value {
@@ -245,15 +263,24 @@
     --frame-gap: 12px;
   }
 
-  .menu-card__line,
-  .menu-card__row--bag .menu-card__line {
+  .menu-card__line {
     grid-template-columns: minmax(0, 1fr);
     justify-items: start;
     row-gap: 2px;
   }
 
-  .menu-card__row--bag .menu-card__value {
-    text-align: left;
+  .menu-card__row--bag .menu-card__line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .menu-card__leader {
+    display: none;
+  }
+
+  .menu-card__rows--ruled .menu-card__description {
+    margin-top: 6px;
   }
 
   /* A blend that fills the line breaks at its end, not at an even middle
