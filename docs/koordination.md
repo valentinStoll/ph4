@@ -21,6 +21,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| KO Abgleich (Opus) | read-only consistency pass over all texts, report in $TMPDIR/ko-bericht.md | none (read-only) |
 | U Umbrüche (Fable) | recipe head with the longer names, line-break pass on all pages (phones first) | src/pages/rezepte/[slug].astro head, ObjectTag/PageHero styles, above-the-fold/einbau-e1 specs |
 
 ## Anfragen
