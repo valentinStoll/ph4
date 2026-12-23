@@ -259,25 +259,65 @@ const cardFields = [
     --hero-tag-line: max(var(--tag-ink) * var(--hero-title-size) + 24px, 424px);
   }
 
-  /* The type plate (PageHero, slot `end`), from 1024px on at its drawn size:
-   * at the right end of the head, its right edge on the right end of the
-   * rhythm rows under it, its top on the top of the tag's card (the title's
-   * row starts 28px under the top of the text, the card hangs 47px under
-   * that). It may reach into the gap under the head, never onto the rows
-   * beside the jar. */
-  @media (min-width: 1024px) and (min-height: 501px) {
+  /* The type plate (PageHero, slot `end`). Its default, for phones and very
+   * low windows: a small plaque, as wide as the small tag of the phones, at
+   * the right end of the head, its bottom on the bottom of the subtitle. */
+  .starter-page :global(.page-hero__text) {
+    position: relative;
+  }
+
+  .starter-page :global(.page-hero__end) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: block;
+  }
+
+  .starter-page :global(.starter-page__plate) {
+    --type-plate-scale: 0.33;
+  }
+
+  /* Wider windows: at the right end of the head, its
+   * right edge on the right end of the rhythm rows under it, its top on the
+   * top of the tag's card (the title's row starts 28px under the top of the
+   * text, the card hangs 47px under that). It may reach into the gap under
+   * the head, never onto the rows beside the jar. From 1024px on at its drawn
+   * size; from there down to the phone layout it shrinks evenly to the small
+   * plaque of the phones (night task H, Valentin 2026-12-23: "plötzliche,
+   * teils extreme Sprünge, zum Beispiel beim Starter-Schild. Zieh das
+   * glatt"; it used to drop from 316 to 104px at 1024px). */
+  @media (min-width: 768px) and (min-height: 501px) {
     .starter-page :global(.page-hero__end) {
       top: 75px;
       bottom: auto;
+    }
+
+    .starter-page :global(.starter-page__plate) {
+      --type-plate-scale: 1;
     }
   }
 
   /* Without the tag (below TAG_AT_HEADING) the plate has no card to stand
    * level with: it starts one row (34px) higher, so its fifth row (Valentin,
    * 2026-12-23) ends where the four ended, clear of the rhythm rows. */
-  @media (min-width: 1024px) and (max-width: 1259px) and (min-height: 501px) {
+  @media (min-width: 768px) and (max-width: 1259px) and (min-height: 501px) {
     .starter-page :global(.page-hero__end) {
       top: 41px;
+    }
+  }
+
+  /* 768 to 1023px: the plaque (0.33) at 768px, the drawn size at 1024px, a
+   * straight line between. tan(atan2(a, b)) is a / b as a plain number;
+   * browsers without it keep the plaque. */
+  @media (min-width: 768px) and (max-width: 1023px) and (min-height: 501px) {
+    .starter-page :global(.starter-page__plate) {
+      --type-plate-scale: 0.33;
+    }
+
+    @supports (width: calc(1px * tan(atan2(1px, 1px)))) {
+      .starter-page :global(.starter-page__plate) {
+        --type-plate-scale: clamp(0.33, 0.33 + 0.67 * tan(atan2(100vw - 768px, 256px)), 1);
+      }
     }
   }
 
@@ -286,26 +326,6 @@ const cardFields = [
   @media (min-width: 1260px) and (min-height: 501px) {
     .starter-page :global(.page-hero__subtitle) {
       text-wrap: balance;
-    }
-  }
-
-  /* Narrower windows: the same plate as a small plaque, as wide as the small
-   * tag of the phones. Between the phone layout and 1024px it stands at the
-   * right end of the head, its bottom on the bottom of the subtitle. */
-  @media (max-width: 1023px), (max-height: 500px) {
-    .starter-page :global(.page-hero__text) {
-      position: relative;
-    }
-
-    .starter-page :global(.page-hero__end) {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      display: block;
-    }
-
-    .starter-page :global(.starter-page__plate) {
-      --type-plate-scale: 0.33;
     }
   }
 

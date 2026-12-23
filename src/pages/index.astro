@@ -63,14 +63,16 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
           {HOME_INTRO.wordmarkNote}
         </MarginNote>
         <!-- Phones and tablets upright: the loaf stands on the wordmark's lower
-             edge, so the note sits under the loaf and its arrow climbs left of
-             the loaf to the "p" (only one of the two is displayed). -->
+             edge, so the note sits under the loaf's measure, right above the
+             lead, and its short arrow points down at the lead's first word,
+             "pH4" (night task H, Valentin 2026-12-23: "Auf der Startseite oben
+             ist der Pfeil am Handy komisch."; the arrow used to climb past the
+             whole loaf to the "p"). Only one of the two notes is displayed. -->
         <MarginNote
           anchored
-          arrowDirection="up-left"
-          arrowSize={[18, 160]}
-          arrowHeight="var(--front-note-arrow)"
-          maxWidth="16em"
+          arrowDirection="down-left"
+          arrowSize={[20, 46]}
+          maxWidth="17em"
           size={13}
           rotate={-2}
           class="home-wordmark-note home-wordmark-note--narrow"
@@ -205,20 +207,20 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     display: none;
   }
 
-  /* Phones and tablets upright: the note under the loaf's measure, its arrow
-   * from there up to the stem of the "p" (0.1em in, its foot at 0.8em). */
+  /* Phones and tablets upright: the note under the loaf's measure (its label
+   * ends 67px under the loaf), two lines of 13px; its arrow comes down beside
+   * them and its tip lands just over the middle of the lead's first word. */
   .home-wordmark-row :global(.home-wordmark-note--narrow) {
-    --anchor-x: calc(0.1 * var(--wm));
-    --anchor-y: calc(8px + 0.8 * var(--wm));
+    --anchor-x: 17px;
+    --anchor-y: calc(var(--front-note-end) - 3px);
     z-index: 2;
   }
 
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     .home-front {
       --wm: calc(100cqw / 1.44);
-      /* The note's text under the measure's label (its bottom 112px under the loaf). */
-      --front-note-arrow: calc(var(--front-loaf-end) + 112px - 8px - 0.8 * var(--wm));
-      --front-note-end: calc(8px + 0.8 * var(--wm) + var(--front-note-arrow));
+      /* The end of the note under the measure: where the lead starts. */
+      --front-note-end: calc(var(--front-loaf-end) + 126px);
     }
 
     .home-wordmark-row :global(.home-wordmark-note--wide) {
@@ -259,8 +261,7 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
   @media (min-width: 768px) and (max-width: 1023px) and (min-height: 650px) {
     .home-front {
       --wm: calc(100cqw / 1.44);
-      --front-note-arrow: calc(var(--front-loaf-end) + 116px - 8px - 0.8 * var(--wm));
-      --front-note-end: calc(8px + 0.8 * var(--wm) + var(--front-note-arrow));
+      --front-note-end: calc(var(--front-loaf-end) + 126px);
     }
 
     .home-wordmark-row :global(.home-wordmark-note--wide) {
