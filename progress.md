@@ -2580,3 +2580,22 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 >
 > Mach zuerst die Zusammenführung fertig und sag mir Bescheid, wenn ich mir alles auf localhost:4321 ansehen kann. Das Go für die Nacht gebe ich danach.
 - Into I6: focaccia gets the baker sentence too (normal text, at the doneness/bulk cue where it fits, both focaccia plans only where the ciabatta has it: the same-day plan); CONTENT-LICENSE: no invented source, replace the TODO with "Valentin checked at the time that he may use them; the source name is not recorded"; 2× sheet bake line complete. Night: iPhone check before go-live (morning report: how to open on the phone, what to look at).
+
+### Go for the night + agent caps (Valentin, 2026-12-23 ~04:15 real clock, verbatim except one planning note given in sense; earlier "~05:xx/~06:xx" stamps in this file since ~04:00 were estimated too late)
+> Ich gehe jetzt schlafen und gebe dir das Go für alles. Warte nicht mehr darauf, dass ich mir localhost:4321 ansehe. Mach die Hände, die FAQ und die Zusammenführung fertig und starte danach direkt mit dem Nachtprogramm, so wie im Plan besprochen.
+>
+> - Starte Punkt 2 erst, wenn die Testsuite nach der Zusammenführung grün ist.
+> - Nichts pushen und nichts veröffentlichen.
+> - Wenn du eine Entscheidung brauchst, schreib sie in den Morgenbericht und mach mit dem nächsten Punkt weiter.
+> - FAQ, Hände und alle anderen neuen Sachen schaue ich mir morgen an. Schreib mir in den Morgenbericht, wo ich was finde, und den Befehl für localhost:4321.
+> - Wenn ich danach noch etwas ändern lasse, wiederhol vor dem Livegang kurz die Generalprobe.
+>
+> (Planungshinweis, sinngemäß: bis 7:40 sparsam arbeiten, Fable für Änderungen am Vormittag aufheben.)
+>
+> - Bis 7:40: höchstens 2 Agenten gleichzeitig. Mach die Hände, die FAQ und die Zusammenführung fertig. Wenn danach noch Zeit ist, nur die Prüfungen mit Opus (Rezepte nachrechnen, Rechtschreibung, Linkvorschau, README-Entwurf).
+> - Punkt 2 (Handy und kleinere Fenster) startet erst nach 7:40. Falls du vorher fertig bist, warte mit einem Timer bis 7:45 und mach dann von selbst weiter. Prüf die Uhrzeit mit "date".
+> - Ab 7:40: höchstens 3 Agenten gleichzeitig.
+> - Fable nur noch für: Hände und FAQ fertig machen, Punkt 2. Alles andere macht Opus, auch der Prüfer 2b, die Konsistenzprüfung und der Testbesucher.
+> - Wenn Fable stoppt, mach die Aufgabe mit Opus weiter und warte nicht.
+> - Committe nach jedem Schritt, damit nichts verloren geht.
+- Schedule: HA + FQ (Fable) → I6 (Opus) → until 07:40 max 2 agents, only Opus audits (RM maths incl. clock 06–22 and 2× bake line, spelling audit, meta/preview audit, README draft) → 07:45 timer → point 2 H (Fable) once the suite is green, max 3 agents → 2b HP (Opus) → fixes of 4/5/7 (Opus) → 3 browsers (Opus) → 6 perf (Opus) → K consistency proposals (Opus) → 9 history rewrite → 10 dress rehearsal (Opus) → T test visitor (Opus) → morning report.
