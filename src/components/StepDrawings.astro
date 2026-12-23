@@ -339,7 +339,7 @@ function dimpleSection() {
   // The finger presses the dough down to a hair above the floor.
   const pressed = profile(floor - 2.5, true);
   const sprung = profile(round(top + thickness * 0.55), false);
-  // The hand's line rounds the tip off by about half a unit, so it is set that much lower.
+  // The tip of the finger stands a hair above the line of the dimple.
   const tip = floor - 3.4;
   const arrowX = centre + pressed.reach + 8.5;
   return {
@@ -352,7 +352,7 @@ function dimpleSection() {
     pressed: { fill: body(pressed.surface), surface: pressed.surface, dip: pressed.dip },
     sprung: { fill: body(sprung.surface), surface: sprung.surface },
     // The finger: the forefinger of the finger test (shared-hand.ts), open at the top (it comes from above).
-    finger: fingerFromTheBack({ centre, halfWidth: finger, tip, top: 0, inDough: true }),
+    finger: fingerFromTheBack({ centre, halfWidth: finger, tip, top: 0 }),
     arrow: straightArrow([arrowX, 14], [arrowX, 48]),
   };
 }

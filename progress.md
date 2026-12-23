@@ -2771,3 +2771,10 @@ Assumptions
 - 1,5×: stays "1 Handvoll" ("das ist ja nur ein größerer Laib"); only 2× reads "1 Handvoll pro Laib".
 - README: the sections on `npm run fotos` and the Pages setup do not come back.
 - Starter link preview: the field "gefüttert" is left out altogether (9426fdd3; plate 224px high there).
+
+### Hands v2: variant A for every hand (Valentin, 2026-12-23)
+- Valentin on last night's hands: "wie zusammengewachsen", "Fingerspitzen ausgefranst", the forefinger of the finger test "wie angesetzt". He chose variant A of the board (`.shots/haende-v2/varianten.html`) for all graphics, the finger test included, with a calm arm ("ohne Zittern").
+- `shared-hand.ts` / `HandStrokes.astro`: four fingers with their own half-round tips and lengths, gap lines from the notches, a thumb with a web; no tremble, no second pull, no ink dots. Pointing hand of 11 seen on its back (forefinger out, three folded, thumb folded at the side), placed by a transform. Lifted finger (11 frames 2 to 4) and focaccia finger calm, with the same nail.
+- Changed drawings: 01 (3 frames), 02 (near hand; the far hand lies behind the dough and shows its outline only), 08 (two hands, 4 frames), 10 frame 1, 11 frames 1 to 4, focaccia "Delle im Schnitt"; the "site" hand of the authenticity test page follows.
+- SPEC "Hands" and the E6a line rewritten; tests/haende.spec.ts (new test for single fingers and the calm line), tests/echtheit.spec.ts, tests/step-drawings.spec.ts; aesthetik manifest. Sheets: `.shots/haende-v2/nachher-alle.png`, `nachher-alle-gross.png`.
+- Assumption: the hand of 11 is 1.25 times (not 1.4 times) the hand of 01, as on the board Valentin chose from; larger pushes the wrist out of the frame.

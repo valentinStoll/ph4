@@ -1,25 +1,22 @@
 ---
 /**
- * The hand of the work-step drawings as a hand draws it (authenticity E6a,
- * docs/aesthetik/31-echtheit.md proposal 6; Valentin 2026-12-22): the outline
- * trembles a little (shared-hand.ts), a second, thin pull lies on it only in
- * places, where the pencil pressed harder, and a dot of ink sits where the
- * pen set down for each finger gap. Static, no motion. Place it inside the
- * <g> that turns and moves the hand.
+ * The hand of the work-step drawings (shared-hand.ts; Valentin 2026-12-23,
+ * variant A of the hands board): one calm outline on paper, the lines
+ * between the fingers and, on a finger that tests or presses, its nail. No
+ * tremble, no second pull, no ink dots. Place it inside the <g> that turns
+ * and moves the hand.
  *
  * Without `strokes` it is the flat hand of drawings 01, 02, 08 and 10. The
  * pointing hand of drawing 11 and the finger of a detail come as `strokes`
  * (shared-hand.ts `pointingHand`, `fingerFromTheBack`), so every hand and
  * finger of the site is drawn by the same strokes.
  */
-import { SKETCHED_HAND, type HandStrokeSet } from './shared-hand';
+import { SITE_HAND, type HandStrokeSet } from './shared-hand';
 
 interface Props {
-  /** The finger gaps and their ink dots; the far hand of 02 shows only its outline. */
+  /** The lines between the fingers; off for a hand whose fingers lie hidden behind the dough (the far hand of 02). */
   detail?: boolean;
   strokes?: HandStrokeSet;
-  /** Units of the strokes per px on screen (a hand written finer than 1px per unit). */
-  fine?: number;
   /** Attributes of the outline and of the nail (hooks of the drawing that places the hand). */
   outlineAttributes?: Record<string, string>;
   nailAttributes?: Record<string, string>;
@@ -27,8 +24,7 @@ interface Props {
 
 const {
   detail = true,
-  strokes = SKETCHED_HAND,
-  fine = 1,
+  strokes = SITE_HAND,
   outlineAttributes = {},
   nailAttributes = {},
 } = Astro.props;
@@ -40,7 +36,9 @@ const {
   d={strokes.outline}
   {...outlineAttributes}
 />
-{detail && strokes.gaps && <path class="drawing__thin" stroke-linecap="round" d={strokes.gaps} />}
+{detail && strokes.gaps && (
+  <path class="drawing__thin hand-strokes__gaps" stroke-linecap="round" d={strokes.gaps} />
+)}
 {strokes.nail && (
   <path
     class="drawing__thin hand-strokes__nail"
@@ -49,28 +47,3 @@ const {
     {...nailAttributes}
   />
 )}
-{strokes.press && (
-  <path
-    class="drawing__thin hand-strokes__press"
-    transform={`translate(${0.45 * fine} ${0.3 * fine})`}
-    d={strokes.press}
-  />
-)}
-{detail &&
-  (strokes.inkDots ?? []).map(([x, y]) => (
-    <circle class="hand-strokes__ink" cx={x} cy={y} r={0.75 * fine} />
-  ))}
-
-<style>
-  /* The second pull: only in places, where the pencil pressed (the stroke does not scale, so its dashes are px). */
-  .hand-strokes__press {
-    fill: none;
-    stroke-dasharray: 13 21 7 34 19 11 5 27;
-    stroke-linecap: round;
-  }
-
-  .hand-strokes__ink {
-    fill: var(--ink);
-    stroke: none;
-  }
-</style>

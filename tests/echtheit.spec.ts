@@ -26,8 +26,9 @@ test('E5a, E6a, E7a, E10 on a recipe page', async ({ page }) => {
       doughCircles: dough.querySelectorAll('circle').length,
       doughSize: dough.getAttribute('width'),
       scaledHref: scaled.getAttribute('href'),
-      // The hand drawn by a hand: its second pull and its ink dots.
-      press: document.querySelectorAll('.hand-strokes__press').length,
+      // The hand is a calm line since 2026-12-23 (hands round v2): no second pull, no ink dots.
+      press: document.querySelectorAll('.hand-strokes__press, .hand-strokes__ink').length,
+      hands: document.querySelectorAll('.hand-strokes__outline').length,
       // One flour trace on the head of the list, hidden from screen readers.
       flour: [...document.querySelectorAll('.parts-list__flour')].map((svg) =>
         svg.getAttribute('aria-hidden'),
@@ -39,7 +40,8 @@ test('E5a, E6a, E7a, E10 on a recipe page', async ({ page }) => {
   expect(look.doughCircles).toBe(0);
   expect(look.doughSize).toBe('120');
   expect(look.scaledHref).toBe('#ph4-drawing-dots');
-  expect(look.press).toBeGreaterThan(0);
+  expect(look.press).toBe(0);
+  expect(look.hands).toBeGreaterThan(0);
   expect(look.flour).toEqual(['true']);
   expect(look.measure).toBe('0.5px 0.5px');
 });

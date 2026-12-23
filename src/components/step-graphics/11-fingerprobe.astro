@@ -47,7 +47,7 @@ import { BASKET_CENTRE, CANE, basket, loafFromBasket } from './shared-basket';
 import { straightArrow } from './shared-arrow';
 import { sketch } from '../../lib/handDrawn';
 import HandStrokes from './HandStrokes.astro';
-import { fingerFromTheBack, pointingHand } from './shared-hand';
+import { fingerFromTheBack, pointingHand, POINTING_ARM } from './shared-hand';
 
 interface Props {
   /** The move of the hands in the strip of every frame ("Fingerprobe"); the step carousel gives it. */
@@ -101,27 +101,23 @@ const surfaceAtFinger = standing.loaf.surface.reduce((nearest, point) =>
 const fingerTip = standing.loaf.y(surfaceAtFinger[1] + FINGER.depth) - 0.5;
 /**
  * The hand that presses: the hand of the site with its forefinger out
- * (shared-hand.ts), 1.4 times the hand of drawing 01 because the loaf is
- * drawn that much larger here, seen on its back and leaning to the right; it
- * leaves the frame at the top. The thumb is on the left, so the hand is
- * mirrored. Its paths are written three times as fine as the frame
- * (`HAND_FINE`), so that `sketch`, which walks a line in steps of 5, keeps
- * the folded fingers.
+ * (shared-hand.ts), 1.25 times the hand of drawing 01 because the loaf is
+ * drawn larger here, seen on its back and leaning to the right; its arm
+ * ends at the top of the frame. Drawn in its own axes, the fingertip at 0 0
+ * and the finger along -y, then turned about the tip.
  */
 const HAND_TURN = 20;
-const HAND_FINE = 3;
-const HAND_SCALE = 1.4 / SCALE;
+const HAND_SCALE = 1.26 / SCALE;
 function pressingHand() {
   const angle = (HAND_TURN * Math.PI) / 180;
-  const [sin, cos] = [Math.sin(angle), Math.cos(angle)];
-  /** The leaning finger meets the surface right of its tip, so the tip stands a little left. */
-  const place = (x: number, y: number): [number, number] => [
-    (FINGER.x - 0.9 + HAND_SCALE * (-x * cos - y * sin)) * HAND_FINE,
-    (fingerTip + HAND_SCALE * (-x * sin + y * cos)) * HAND_FINE,
-  ];
   /** How far a side of the arm runs up until it meets the top of the frame. */
-  const toTop = (x: number) => (fingerTip - VIEW.top) / (HAND_SCALE * cos) - x * Math.tan(angle);
-  return pointingHand({ place, fine: HAND_FINE / SCALE, arm: [toTop(-18), toTop(0)] });
+  const toTop = (x: number) =>
+    (fingerTip - VIEW.top) / (HAND_SCALE * Math.cos(angle)) + x * Math.tan(angle);
+  return {
+    strokes: pointingHand([toTop(POINTING_ARM.left), toTop(POINTING_ARM.right)]),
+    /** The leaning finger meets the surface right of its tip, so the tip stands a little left. */
+    transform: `translate(${round(FINGER.x - 0.8)} ${round(fingerTip + 0.4)}) rotate(${HAND_TURN}) scale(${round(HAND_SCALE)})`,
+  };
 }
 const hand = pressingHand();
 const pressArrow = straightArrow([FINGER.x - 18, 26], [FINGER.x - 18, 48], SCALE);
@@ -199,10 +195,9 @@ const VERDICT_AT = [DETAIL.left, DETAIL.bottom + 20];
         {standing.basket.rings.map((ring) => (
           <circle class="drawing__thin" cx={ring.cx} cy={ring.cy} r={CANE} />
         ))}
-        <g data-poke-test="hand" transform={`scale(${1 / HAND_FINE})`}>
+        <g data-poke-test="hand" transform={hand.transform}>
           <HandStrokes
-            strokes={hand}
-            fine={HAND_FINE / SCALE}
+            strokes={hand.strokes}
             outlineAttributes={{ 'data-poke-test': 'finger' }}
             nailAttributes={{ 'data-poke-test': 'nail' }}
           />

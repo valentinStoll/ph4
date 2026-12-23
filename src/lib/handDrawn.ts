@@ -8,8 +8,8 @@
  *   the same way without a seed being handed around.
  * - `sketch`: E6a, a path redrawn by a hand: a slow wave and a smaller, faster
  *   one push it across itself by well under a pixel. The shape stays, the
- *   ruler goes. Only for what lives (dough, hands); vessels, tools, arrows and
- *   measures stay exact.
+ *   ruler goes. Only for the dough; hands (a calm line since 2026-12-23), vessels,
+ *   tools, arrows and measures stay exact.
  * - `smoothPath`: a smooth curve through the middles of a polyline.
  */
 
