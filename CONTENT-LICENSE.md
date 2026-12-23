@@ -10,14 +10,14 @@
 
 - **Texts**: all German texts of the site and the PDFs: recipes, notes, FAQ, flour and starter pages, captions, labels in drawings (for example `src/content/`, `src/lib/` and the page and component files that hold site text).
 - **Photos and video**: `src/assets/photos/`, `public/photos/`, `public/media/` and any image made from them (for example the link preview images).
-- **Drawings**: the bread, loaf, work-step, flour bag, grain, sieve, starter and other drawings and illustrations, including those written as SVG markup or drawing code in components (for example `src/components/StepDrawings.astro`, `src/components/OvenSpringLoaf.astro`, `src/components/StarterCardDrawing.astro`, `src/components/flour-page/`, `src/components/flour-finder/`) and their data files (for example `public/assets/loaf-*`).
+- **Drawings**: the bread, loaf, work-step, flour bag, grain, sieve, starter and other drawings and illustrations, including those written as SVG markup or drawing code in components (for example `src/components/StepDrawings.astro`, `src/components/OvenSpringLoaf.astro`, `src/components/StarterCardDrawing.astro`, `src/components/flour-page/`, `src/components/flour-finder/`) and their data files and renders (for example `public/assets/loaf-*`, including the flat loaf of the 404 page `public/assets/loaf-flat.webp`).
 - **Handwriting**: the handwriting font `src/assets/fonts/leonie-handschrift-400.woff2` (made with Calligraphr from handwriting; Calligraphr leaves all rights with the creator) and every image of handwriting.
 
 The code that renders, animates or lays out these parts is MIT licensed; the parts themselves are not.
 
-## Textures from the design handoff (source name still to add)
+## Textures from the design handoff
 
-- **Textures on the site** (`public/assets/concrete-a.*`, `concrete-b.*`, `paper-fine.jpg`, `wear-fine.png`, `wear-coarse.png`, `dither-*.png`, `stipple-sprite.*`, `grade-sprite.jpg`, `public/pdf/concrete-print.jpg`): they came with the design handoff. Valentin, 2026-12-22: "Die heutigen Texturen stammen von einer Seite, deren Texturen man verwenden darf." So they may be used on this site. They are not covered by the MIT licence; the licence of that source applies. Name and licence of the source: TODO(valentin).
+- **Textures on the site** (`public/assets/concrete-a.*`, `concrete-b.*`, `paper-fine.jpg`, `wear-fine.png`, `wear-coarse.png`, `dither-*.png`, `stipple-sprite.*`, `grade-sprite.jpg`, `public/pdf/concrete-print.jpg`): they came with the design handoff. Valentin, 2026-12-22: "Die heutigen Texturen stammen von einer Seite, deren Texturen man verwenden darf." So they may be used on this site. They are not covered by the MIT licence; the licence of that source applies. Valentin checked at the time that these textures may be used here; the name of the source site is not recorded.
 
 ## Textures on the site under CC0
 
@@ -29,6 +29,7 @@ Creative Commons CC0 1.0 Universal (https://creativecommons.org/publicdomain/zer
 | `public/assets/textures/ink-flour-dust.*` | T-10, flour dust on the black heads and the type plate | Poly Haven "Macro Flour", https://polyhaven.com/a/macro_flour | Jenelle van Heerden (photo), Dario Barresi (processing) |
 | `public/assets/textures/sheet-kraft.*` | K-4, blueprint paper of the work-step drawings | ambientCG "Paper 006", https://ambientcg.com/a/Paper006 | ambientCG |
 | `public/assets/textures/ink-iron.*` | F4a, cast iron as the surface of the black equipment plate | ambientCG "Metal 046 B", https://ambientcg.com/a/Metal046B | ambientCG |
+| `public/assets/textures/sheet-iron-title.jpg`, `sheet-iron-head.jpg`, `sheet-iron-plate.jpg` | cast iron on the PDF sheet (title, head of the parts list, field "objekt"), cut from `ink-iron.*` with the flour dust of `ink-flour-dust.*` by `scripts/make-sheet-iron.mjs` | as `ink-iron.*` and `ink-flour-dust.*` | ambientCG; Jenelle van Heerden, Dario Barresi |
 
 Licence pages, checked 2026-12-22: https://polyhaven.com/license and https://docs.ambientcg.com/license/.
 
