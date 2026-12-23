@@ -582,20 +582,26 @@ test.describe('14. Saatenbrot seed crust', () => {
         .first()
         .locator('.parts-list__amount'),
     ).toHaveText('770 g');
+    // Valentin, 2026-12-23: only at 2× it reads "1 Handvoll pro Laib".
+    await expect(row.locator('.parts-list__amount')).toHaveText('1 Handvoll pro Laib');
+    await page.locator(`${scope} [data-recipe-option="factor"][data-value="0.75"]`).click();
     await expect(row.locator('.parts-list__amount')).toHaveText('1 Handvoll');
   });
 
   test('PDF sheets keep "1 Handvoll" at every size', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'runs once');
-    for (const sheet of [
-      'br-04-saatenbrot',
-      'br-04-saatenbrot-nacht-2x',
-      'br-04-saatenbrot-tag-0-5x',
+    for (const [sheet, amount] of [
+      ['br-04-saatenbrot', '1 Handvoll'],
+      ['br-04-saatenbrot-nacht-2x', '1 Handvoll pro Laib'],
+      ['br-04-saatenbrot-tag-0-5x', '1 Handvoll'],
     ]) {
       await open(page, `pdf/${sheet}/`);
       await expect(
-        page.locator('.za__part').filter({ hasText: 'Leinsamen für die Kruste' }),
-      ).toContainText('1 Handvoll');
+        page
+          .locator('.za__part')
+          .filter({ hasText: 'Leinsamen für die Kruste' })
+          .locator('.za__part-amount'),
+      ).toHaveText(amount);
     }
   });
 });

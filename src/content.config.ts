@@ -36,6 +36,9 @@ const ingredientSchema = z.object({
   name: z.string().min(1),
   // Round 5, block 14: a rough amount ("1 Handvoll") that scaling leaves alone.
   fixed: z.boolean().optional(),
+  // The wording of a `fixed` amount at other factors, where it differs (JSON
+  // keys are factors; src/lib/scaling.ts, formatFixedAmount).
+  scaledAmounts: z.record(z.string(), z.string().min(1)).optional(),
 });
 
 // Round 5: flour variants. `label` is the working title (easy to rename in

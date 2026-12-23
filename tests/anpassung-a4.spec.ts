@@ -36,8 +36,8 @@ test('the toast sheets carry the word "Toast"', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name.startsWith('mobile'), 'runs once per desktop project');
   for (const [sheet, title] of [
     ['br-05-sauerteig-toast', 'Buttertoast'],
-    ['br-05-sauerteig-toast-dinkelvollkorn', 'Dinkelvollkorn Toast'],
-    ['br-05-sauerteig-toast-weizenvollkorn-nacht-2x', 'Weizenvollkorn Toast'],
+    ['br-05-sauerteig-toast-dinkelvollkorn', 'Dinkelvollkorn-Toast'],
+    ['br-05-sauerteig-toast-weizenvollkorn-nacht-2x', 'Weizenvollkorn-Toast'],
   ]) {
     await open(page, `pdf/${sheet}/`);
     const heading = page.locator('.za__title');

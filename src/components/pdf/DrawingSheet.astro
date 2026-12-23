@@ -161,7 +161,7 @@ const ironCuts = `--sheet-iron-title: ${iron('title')}; --sheet-iron-head: ${iro
           <span class="za__parts-yield">{model.yieldLabel}</span>
         </div>
         {model.parts.map((part) => (
-          <div class="za__part">
+          <div class="za__part" data-amount-breaks={part.amountBreaks}>
             <span class="za__part-position">{part.position}</span>
             <span class="za__part-amount">{part.amount}</span>
             <span class="za__part-name">{part.name}</span>
@@ -505,6 +505,15 @@ const ironCuts = `--sheet-iron-title: ${iron('title')}; --sheet-iron-head: ${iro
     font-size: 10.5px;
     text-align: right;
     white-space: nowrap;
+  }
+
+  /* "1 Handvoll pro Laib" (2×) takes two lines, as wide as "1 Handvoll". */
+  .za__part[data-amount-breaks] {
+    grid-template-columns: 14px min-content minmax(0, 1fr);
+  }
+
+  .za__part[data-amount-breaks] .za__part-amount {
+    white-space: normal;
   }
 
   .za__parts-foot {

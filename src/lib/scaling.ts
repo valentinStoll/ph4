@@ -41,6 +41,30 @@ export function formatAmount(value: number, unit: string): string {
   return `${formatNumber(value)} ${unit}`;
 }
 
+/**
+ * A rough amount that scaling leaves alone (`fixed`, "1 Handvoll") in its
+ * wording at a factor: `scaledAmounts` holds the recipe's own words where they
+ * differ (Valentin, 2026-12-23: Saatenbrot "1 Handvoll" at every amount, only
+ * at 2× "1 Handvoll pro Laib").
+ */
+export function formatFixedAmount(
+  ingredient: { amount: number; unit: string; scaledAmounts?: Record<string, string> },
+  factor: number,
+): string {
+  return (
+    ingredient.scaledAmounts?.[String(factor)] ?? formatAmount(ingredient.amount, ingredient.unit)
+  );
+}
+
+/**
+ * A fixed amount of more than two words breaks only in its middle ("1 Handvoll"
+ * / "pro Laib"), so its cell in the Stückliste keeps the width of "1 Handvoll".
+ * Typographic only, the wording is untouched.
+ */
+export function glueFixedAmount(text: string): string {
+  return text.replace(/^(\S+) /, '$1\u00A0').replace(/ (\S+)$/, '\u00A0$1');
+}
+
 /** Ingredient count with singular/plural ("1 zutat", "5 zutaten"). */
 export function formatIngredientCount(count: number): string {
   return `${count} ${count === 1 ? 'zutat' : 'zutaten'}`;

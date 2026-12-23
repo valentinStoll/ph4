@@ -23,7 +23,9 @@ import {
   formatAmount,
   formatBasket,
   formatFactor,
+  formatFixedAmount,
   formatYield,
+  glueFixedAmount,
 } from '../lib/scaling';
 import {
   AMOUNT_REST_CLASS,
@@ -89,6 +91,18 @@ const scalePanelId = `${idPrefix}-scale`;
 /** E7a: the flour trace on the head of the recipe list (the same on every list). */
 const flourLayers = flourTrace();
 const position = (index: number) => String(index + 1).padStart(2, '0');
+/** A fixed amount with its own words at some factors: its wording per factor (JSON) for the client. */
+const fixedAmounts = (ingredient: RecipeVariant['ingredients'][number]) =>
+  ingredient.fixed && ingredient.scaledAmounts
+    ? JSON.stringify(
+        Object.fromEntries(
+          SCALE_FACTORS.map((factor) => [
+            factor,
+            glueFixedAmount(formatFixedAmount(ingredient, factor)),
+          ]),
+        ),
+      )
+    : undefined;
 /** Round 5, block 13: the starter row links to the starter page (ST-00). */
 const STARTER_CODE = 'ST-00';
 const starterHref = withBase('/starter/');
@@ -211,9 +225,10 @@ const widths = amountWidths(variants);
                   class="parts-list__amount"
                   data-amount={ingredient.fixed ? undefined : ingredient.amount}
                   data-unit={ingredient.fixed ? undefined : ingredient.unit}
+                  data-fixed-amounts={fixedAmounts(ingredient)}
                 >
                   {ingredient.fixed ? (
-                    formatAmount(ingredient.amount, ingredient.unit)
+                    glueFixedAmount(formatFixedAmount(ingredient, 1))
                   ) : (
                     <Fragment
                       set:html={(({ whole, rest }) =>
@@ -367,6 +382,12 @@ const widths = amountWidths(variants);
     font-size: 13px;
     text-align: right;
     white-space: nowrap;
+  }
+
+  /* "1 Handvoll pro Laib" (2×) breaks after "Handvoll", so the column keeps
+     its width at every amount (src/lib/scaling.ts, glueFixedAmount). */
+  .parts-list__amount[data-fixed-amounts] {
+    white-space: normal;
   }
 
   /* An amount keeps its digits in place (src/lib/amountCell.ts): whole number

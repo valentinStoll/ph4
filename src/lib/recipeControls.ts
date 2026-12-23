@@ -14,6 +14,8 @@
  *   shows the bake-time hint of the active factor and stays hidden at 1×;
  * - buttons `[data-recipe-option="variant|plan|factor"][data-value]` set the
  *   state and get `aria-pressed`;
+ * - `[data-fixed-amounts]` (a fixed amount's wording per factor, JSON) show
+ *   the wording of the active factor;
  * - `[data-bakers-values]` (hydration and flour shares, JSON per factor) show
  *   the value of the active factor;
  * - `[data-yield]` (with `data-yield-label`) and `[data-basket]` follow the factor ("2 laibe", "2 gärkörbe", "bei 1×: blech mit backpapier");
@@ -136,6 +138,12 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
     // A cell of the Stückliste keeps its digits in place (two fixed-width parts).
     if (element.classList.contains('parts-list__amount')) writeAmountCell(element, text);
     else element.textContent = text;
+  });
+  // A fixed amount with its own words at some factors ("1 Handvoll pro Laib" at 2×).
+  root.querySelectorAll<HTMLElement>('[data-fixed-amounts]').forEach((element) => {
+    const texts: Record<string, string> = JSON.parse(element.dataset.fixedAmounts ?? '{}');
+    const text = texts[String(state.factor)];
+    if (text && element.textContent !== text) element.textContent = text;
   });
   // Hydration and shares are computed from the grams of the active amount.
   root.querySelectorAll<HTMLElement>('[data-bakers-values]').forEach((element) => {

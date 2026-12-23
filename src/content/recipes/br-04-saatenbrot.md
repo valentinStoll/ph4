@@ -18,7 +18,8 @@ variants:
       - { amount: 30, unit: g, name: "Leinsamen (Quellstück)" }
       - { amount: 60, unit: g, name: "Wasser, kochend (Quellstück)" }
       - { amount: 20, unit: g, name: Hanfsamen }
-      - { amount: 1, unit: Handvoll, name: Leinsamen für die Kruste, fixed: true }
+      # Valentin, 2026-12-23: "1 Handvoll" stays at every amount; only at 2× "1 Handvoll pro Laib".
+      - { amount: 1, unit: Handvoll, name: Leinsamen für die Kruste, fixed: true, scaledAmounts: { "2": "1 Handvoll pro Laib" } }
 # Round 6, block 33: Valentin recommends this plan (it is also the default).
 recommendedPlan: nacht
 # 2026-12-20 (order point 3): the fold sentence is a margin note now (Valentin's words);

@@ -21,8 +21,10 @@ import type { RecipeEntry, RecipeSchedule } from './recipes';
 import {
   formatAmount,
   formatBasket,
+  formatFixedAmount,
   formatNumber,
   formatYield,
+  glueFixedAmount,
   scaleAmount,
   scaleStepText,
   type ScaleFactor,
@@ -33,7 +35,8 @@ import { glueHyphens, glueUnits } from './typography';
 /**
  * Named variants whose label alone is no bread name get the recipe's word
  * after it on the sheet (Valentin, 2026-12-22: "Toast: »Dinkelvollkorn
- * Toast« oder so, also mit dem Wort Toast"). "Buttertoast" keeps its name.
+ * Toast« oder so, also mit dem Wort Toast"), joined by a hyphen
+ * (Valentin, 2026-12-23: "Dinkelvollkorn-Toast"). "Buttertoast" keeps its name.
  */
 const SHEET_TITLE_WORDS: Partial<Record<string, string>> = { 'BR-05': 'Toast' };
 
@@ -42,6 +45,8 @@ export interface SheetPart {
   position: string;
   name: string;
   amount: string;
+  /** A fixed amount of more words ("1 Handvoll pro Laib", 2×) breaks in its middle. */
+  amountBreaks?: true;
 }
 
 export interface SheetStep {
@@ -169,7 +174,7 @@ export function buildSheetModel({ entry, variantId, planId, factor = 1 }: SheetC
   const titleWord = SHEET_TITLE_WORDS[recipe.code];
   const variantTitle =
     titleWord && !variant.label.toLowerCase().includes(titleWord.toLowerCase())
-      ? `${variant.label} ${titleWord}`
+      ? `${variant.label}-${titleWord}`
       : variant.label;
 
   return {
@@ -182,12 +187,12 @@ export function buildSheetModel({ entry, variantId, planId, factor = 1 }: SheetC
     parts: variant.ingredients.map((ingredient, index) => ({
       position: String(index + 1).padStart(2, '0'),
       name: glueHyphens(ingredient.name),
-      amount: formatAmount(
-        ingredient.fixed
-          ? ingredient.amount
-          : scaleAmount(ingredient.amount, ingredient.unit, factor),
-        ingredient.unit,
-      ),
+      amount: ingredient.fixed
+        ? glueFixedAmount(formatFixedAmount(ingredient, factor))
+        : formatAmount(scaleAmount(ingredient.amount, ingredient.unit, factor), ingredient.unit),
+      ...(ingredient.fixed && glueFixedAmount(formatFixedAmount(ingredient, factor)).includes(' ')
+        ? { amountBreaks: true as const }
+        : {}),
     })),
     bakers: bakersFields(variant.ingredients, factor),
     yieldLabel: formatYield(factor, loaf.yieldLabel, loaf.scaledYields),
