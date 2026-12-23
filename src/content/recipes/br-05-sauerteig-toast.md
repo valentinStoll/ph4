@@ -113,45 +113,44 @@ plans:
   - id: nacht
     label: Über Nacht
     choiceNote: "für bessere verträglichkeit und eine sauerteig-note"
-    duration: ca. 21 h
+    duration: ca. 22 h
     steps:
-      - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter raus, füttern", duration: "5 min" }
-      - { phase: Nachmittags, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h", note: "ich setze immer deutlich mehr an. wenn ich 120 g brauche, mache ich etwa 200 g. im glas bleibt immer was hängen, und so reicht es noch für den nächsten starter." }
+      - { phase: Morgens, text: "Starter aus dem Kühlschrank nehmen und füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.", pdf: "starter raus, füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h", note: "ich setze immer deutlich mehr an. wenn ich 120 g brauche, mache ich etwa 200 g. im glas bleibt immer was hängen, und so reicht es noch für den nächsten starter." }
       - { phase: Nachmittags, text: "25 g Mehl und 125 g Haferdrink unter Rühren erhitzen, bis eine dicke Paste entsteht (Kochstück). Abkühlen lassen. Das geht auch schon am Vorabend, dann abgedeckt in den Kühlschrank.", pdf: "kochstück, 25 g mehl + 125 g haferdrink zur dicken paste erhitzen, abkühlen (auch am vorabend)", duration: "1 h" }
-      - { phase: Abends, text: "Das Kochstück mit Mehl, Haferdrink und Zucker mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "kochstück, mehl, haferdrink + zucker mischen (autolyse), noch ohne starter + salz", duration: "45 min", note: "autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein." }
-      - { phase: Abends, text: "Starter einarbeiten.", pdf: "starter einarbeiten", duration: "" }
-      - { phase: Abends, text: "Salz zugeben und 10 min kneten, bis der Teig glatt ist. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten.", pdf: "salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein", duration: "", note: "salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet." }
-      - { phase: Abends, text: "Stockgare warm, bis der Teig etwa +50 % Volumen hat. Nach den ersten 30 min mache ich eine Runde Dehnen. Mit Dinkelvollkorn geht es schneller.", pdf: "stockgare warm bis +50 % (ab kneten), nach 30 min einmal dehnen (dinkel 2,5–3,5 h)", duration: "3–4 h", note: "warm heißt bei mir in einer warmen küche oder im ofen, nur mit licht. so 26–28 °C sind gut.", extraNote: { text: "mit dinkelvollkorn sind es eher 2,5–3,5 h.", variants: [dinkelvollkorn] } }
+      - { phase: Nachmittags, text: "Das Kochstück mit Mehl, Haferdrink und Zucker mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "kochstück, mehl, haferdrink + zucker mischen (autolyse), noch ohne starter + salz", duration: "45 min", note: "autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein." }
+      - { phase: Nachmittags, text: "Starter einarbeiten.", pdf: "starter einarbeiten", duration: "" }
+      - { phase: Nachmittags, text: "Salz zugeben und 10 min kneten, bis der Teig glatt ist. Mit Dinkelvollkorn knete ich nur 6–8 min. Dann die Butter stückweise einkneten.", pdf: "salz rein, 10 min kneten (dinkel 6–8 min), butter stückweise rein", duration: "", note: "salz und butter gebe ich meistens jeweils in 3 häppchen dazu, während alles knetet." }
+      - { phase: Nachmittags, text: "Stockgare warm, bis der Teig etwa +50 % Volumen hat. Nach den ersten 30 min mache ich eine Runde Dehnen. Mit Dinkelvollkorn geht es schneller.", pdf: "stockgare warm bis +50 % (ab kneten), nach 30 min einmal dehnen (dinkel 2,5–3,5 h)", duration: "3–4 h", note: "warm heißt bei mir in einer warmen küche oder im ofen, nur mit licht. so 26–28 °C sind gut.", extraNote: { text: "mit dinkelvollkorn sind es eher 2,5–3,5 h.", variants: [dinkelvollkorn] } }
       - { phase: Abends, text: "Den Teig in 3 gleich schwere Stücke teilen, rund formen und 15 min ruhen lassen. Dann flach drücken, die Luft herausdrücken, eng aufrollen und mit der Naht nach unten in die gefettete Form legen.", pdf: "3 gleiche stücke, rund formen, 15 min ruhen, flach drücken, eng aufrollen, naht unten in die gefettete form", duration: "30 min", note: "die 15 min ruhe skippe ich sogar meistens." }
-      - { phase: Abends, text: "Den Deckel draufsetzen und die Form direkt in den Kühlschrank stellen. Über Nacht wird der Toast etwas säuerlicher.", pdf: "deckel drauf, direkt in den kühlschrank", duration: "8–12 h" }
+      - { phase: Abends, text: "Den Deckel draufsetzen und die Form direkt in den Kühlschrank stellen. Über Nacht wird der Toast etwas säuerlicher.", pdf: "deckel drauf, direkt in den kühlschrank", duration: "10–14 h" }
       - { phase: Tag 2, text: "Morgens bei Raumtemperatur stehen lassen, bis zum Rand nur noch 1–2 cm fehlen. Geh hier nach der Höhe, nicht nach der Uhr.", pdf: "bei raumtemperatur, bis 1–2 cm unter den rand", duration: "2–4 h" }
       - { phase: Tag 2, text: "Den Ofen auf 200 °C vorheizen, am besten schon, während der Teig noch geht. Den Toast mit Deckel bei 200 °C backen.", pdf: "ofen auf 200 °C vorheizen · 35–40 min mit deckel 200 °C", duration: "35–40 min", bake: true }
       - { phase: Tag 2, text: "Sofort aus der Form stürzen und auf dem Gitter auskühlen lassen.", pdf: "sofort stürzen, auf dem gitter auskühlen", duration: "2 h" }
-    # Valentin, 2026-12-23 (baker check 2, question 12): the dough is made in
-    # the evening, so the fridge comes close to its 8–12 h (drawn 10 h). The
-    # second feeding moves to the afternoon so the starter peaks in the evening.
+    # Valentin, 2026-12-23 (answer 5): no feeding the evening before, the
+    # morning feeding is enough; fridge 10–14 h (drawn 12 h, the mean, as in
+    # the other plans); the dough is in the fridge at about 20:00 so the toast
+    # bakes earlier in the morning. Timetable checked by the baker (K4): the
+    # cold starter is drawn 4,25 h, one stretch after 30 min.
     schedule:
-      start: { day: vorabend, clock: "21:00" }
+      start: { day: tag 1, clock: "11:00" }
       segments:
-        - { from: 0, to: 17, kind: starter, label: starter, duration: "über nacht" }
-        - { from: 17, to: 20.5, kind: starter, label: starter, duration: "3–6 h" }
-        - { from: 20.5, to: 21.25, kind: dough, label: autolyse, duration: "45 min" }
-        - { from: 21.25, to: 24.75, kind: dough, label: stockgare, duration: "3–4 h" }
-        - { from: 24.75, to: 25.25, kind: dough, label: formen, duration: "30 min" }
-        - { from: 25.25, to: 35.25, kind: fridge, label: kühlschrank, duration: "8–12 h" }
-        - { from: 35.25, to: 38.25, kind: dough, label: stückgare, duration: "2–4 h" }
-        - { from: 38.25, to: 38.88, kind: oven, label: ofen, duration: "35–40 min" }
-        - { from: 38.88, to: 40.88, kind: cool, label: auskühlen, duration: "2 h" }
-      ticks: [0, 17, 19.5, 20.5, 21.25, 21.75, 24.75, 25.25, 35.25, 38.25]
+        - { from: 0, to: 4.25, kind: starter, label: starter, duration: "3–6 h" }
+        - { from: 4.25, to: 5, kind: dough, label: autolyse, duration: "45 min" }
+        - { from: 5, to: 8.5, kind: dough, label: stockgare, duration: "3–4 h" }
+        - { from: 8.5, to: 9, kind: dough, label: formen, duration: "30 min" }
+        - { from: 9, to: 21, kind: fridge, label: kühlschrank, duration: "10–14 h" }
+        - { from: 21, to: 24, kind: dough, label: stückgare, duration: "2–4 h" }
+        - { from: 24, to: 24.63, kind: oven, label: ofen, duration: "35–40 min" }
+        - { from: 24.63, to: 26.63, kind: cool, label: auskühlen, duration: "2 h" }
+      ticks: [0, 3.25, 4.25, 5, 5.5, 8.5, 9, 21, 24]
       notes:
         - { at: 0, text: "starter raus, füttern", row: 0, align: left }
-        - { at: 17, text: "nochmal füttern", row: 1, align: left }
-        - { at: 19.5, text: "kochstück kochen", row: 2, align: left }
-        - { at: 21.25, text: "kneten, butter rein", row: 0, align: left }
-        - { at: 21.75, text: "einmal dehnen", row: 1, align: left }
-        - { at: 24.75, text: "formen, deckel drauf, kühlschrank", row: 2, align: left }
-        - { at: 35.25, text: "raus aus dem kühlschrank", row: 1, align: left }
-        - { at: 38.25, text: "ab in den ofen", row: 0, align: right }
+        - { at: 3.25, text: "kochstück kochen", row: 2, align: left }
+        - { at: 5, text: "kneten, butter rein", row: 0, align: left }
+        - { at: 5.5, text: "einmal dehnen", row: 1, align: left }
+        - { at: 8.5, text: "formen, deckel drauf, kühlschrank", row: 2, align: left }
+        - { at: 21, text: "raus aus dem kühlschrank", row: 1, align: left }
+        - { at: 24, text: "ab in den ofen", row: 0, align: right }
 bakeTimeHint: false  # loaf hint does not fit tin/tray bakes, TODO(valentin): eigene werte
 published: true
 ---
