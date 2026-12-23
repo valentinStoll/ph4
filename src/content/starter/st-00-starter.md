@@ -25,8 +25,9 @@ sections:
   - heading: Temperatur und Zeit
     body:
       - "Je wärmer, desto schneller erreicht der Starter seinen Peak. Bei Raumtemperatur erreicht mein Starter nach etwa 3–6 h sein Maximum. Du wirst aber merken, dass das im Sommer schneller geht als im Winter."
+    # Valentin, 2026-12-23 (baker check 2, question 6): "2–4 h" instead of "2–3 h".
     note:
-      text: "Wenn es mal schnell gehen soll: Starter in den Ofen und Licht an. Bei 26–28 °C erreicht der Starter oft schon nach 2–3 h seinen Peak."
+      text: "Wenn es mal schnell gehen soll: Starter in den Ofen und Licht an. Bei 26–28 °C erreicht der Starter oft schon nach 2–4 h seinen Peak."
   - heading: Welches Mehl
     body:
       - "Roggenvollkorn ist eigentlich das beste Futter für den Starter. Da ich aber nicht in allen Broten einen Roggenanteil haben will, nehme ich meistens Weizenvollkorn. Das passt für alle meine Rezepte."

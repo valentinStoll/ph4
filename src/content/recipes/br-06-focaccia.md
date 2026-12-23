@@ -8,7 +8,7 @@ loaf: { lengthCm: 30, widthCm: 20, sizePlaceholder: true, basket: "topf", yieldL
 variants:
   - id: standard
     label: Standard
-    ingredients:  # Entwurf aus incoming/rezepte-sauerteig.md (80 % Hydration), TODO(valentin): prüfen
+    ingredients:  # from incoming/rezepte-sauerteig.md (80 % Hydration); amounts as in Valentin's text pass (part 4)
       - { amount: 500, unit: g, name: "Weizenmehl T55, mind. 12 % Eiweiß" }
       - { amount: 390, unit: g, name: Wasser }
       - { amount: 120, unit: g, name: Starter }
@@ -20,6 +20,7 @@ recommendedPlan: tag
 # 2026-12-20 (order point 3): the fold sentence is a margin note now (Valentin's words).
 # Valentin's text pass (2026-12-22, incoming/ph4-texte-gesamtstand.md part 4): steps, times,
 # hand notes and schedules. Work plan and schedule show the same times; step texts only part-times.
+# Valentin, 2026-12-23 (baker check 2, question 11): the doneness cue ends the bake step.
 plans:
   - id: tag
     label: An einem Tag
@@ -33,7 +34,7 @@ plans:
       - { phase: Mittags, text: "Salz und 15 ml Olivenöl einarbeiten.", pdf: "salz + 15 ml olivenöl einarbeiten", duration: "", note: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." }
       - { phase: Nachmittags, text: "Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten. Dann weiter gehen lassen bis etwa +70 % Volumen. Die Zeit zählt ab dem Starter.", pdf: "stockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), nie kneten, bis +70 % (ab starter)", duration: "5–6 h", note: "meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist.", durationNote: "bei etwa 22 °C" }
       - { phase: Abends, text: "Den Topf mit Backpapier auslegen und reichlich Olivenöl hineingeben. Den Teig hineingeben, mit geölten Fingern bis an den Rand schieben und ruhen lassen, bis er weich und blasig ist. Nicht mehr falten.", pdf: "topf mit backpapier + viel öl, teig rein, bis an den rand schieben, ruhen, bis er weich und blasig ist", duration: "1,5–2 h", note: "mit geölten fingern bis an den rand schieben. die dellen kommen erst vor dem backen.", extraNote: { text: "form oder blech gehen auch. ungefähr so groß wie der topf oder etwas größer." } }
-      - { phase: Abends, text: "Den Ofen auf 220 °C vorheizen, am besten schon, während der Teig noch geht. Mit geölten Fingern Dellen in den Teig drücken, Olivenöl und grobes Meersalz darauf geben, dazu Belag nach Wahl. Auf der untersten Schiene ohne Deckel bei 220 °C backen.", pdf: "ofen auf 220 °C vorheizen · dellen, öl, grobes meersalz, belag · unten 25–30 min ohne deckel bei 220 °C", duration: "25–30 min", bake: true }
+      - { phase: Abends, text: "Den Ofen auf 220 °C vorheizen, am besten schon, während der Teig noch geht. Mit geölten Fingern Dellen in den Teig drücken, Olivenöl und grobes Meersalz darauf geben, dazu Belag nach Wahl. Auf der untersten Schiene ohne Deckel bei 220 °C backen. Sie ist fertig, wenn sie oben kräftig goldbraun und am Boden knusprig ist.", pdf: "ofen auf 220 °C vorheizen · dellen, öl, grobes meersalz, belag · unten 25–30 min ohne deckel bei 220 °C, bis oben goldbraun + boden knusprig", duration: "25–30 min", bake: true }
       - { phase: Abends, text: "Sofort aus dem Topf nehmen und auf dem Gitter auskühlen lassen.", pdf: "sofort aus dem topf, auf dem gitter auskühlen", duration: "15–20 min" }
     schedule:
       start: { day: vorabend, clock: "21:00" }
@@ -67,7 +68,7 @@ plans:
       - { phase: Mittags, text: "Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten. Sie läuft hier nur bis etwa +40 % Volumen. Die Zeit zählt ab dem Starter.", pdf: "stockgare, 3–4× falten alle 30 min (dehnen, dann coil folds), nie kneten, nur bis +40 % (ab starter)", duration: "3–4 h", note: "meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist.", durationNote: "bei etwa 22 °C" }
       - { phase: Nachmittags, text: "Den Topf mit Backpapier auslegen und reichlich Olivenöl hineingeben. Den Teig in den Topf geben, abdecken und in den Kühlschrank stellen.", pdf: "topf mit backpapier + viel öl, teig rein, abgedeckt in den kühlschrank", duration: "12–16 h", note: "form oder blech gehen auch. ungefähr so groß wie der topf oder etwas größer." }
       - { phase: Tag 2, text: "Den Teig bei Raumtemperatur stehen lassen, bis er weich und blasig ist. Mit geölten Fingern bis an den Rand schieben, nicht mehr falten.", pdf: "bei raumtemperatur, bis er weich und blasig ist, mit geölten fingern bis an den rand schieben", duration: "1,5–2 h", note: "mit geölten fingern bis an den rand schieben. die dellen kommen erst vor dem backen." }
-      - { phase: Tag 2, text: "Den Ofen auf 220 °C vorheizen, am besten schon, während der Teig noch geht. Mit geölten Fingern Dellen in den Teig drücken, Olivenöl und grobes Meersalz darauf geben, dazu Belag nach Wahl. Auf der untersten Schiene ohne Deckel bei 220 °C backen.", pdf: "ofen auf 220 °C vorheizen · dellen, öl, grobes meersalz, belag · unten 25–30 min ohne deckel bei 220 °C", duration: "25–30 min", bake: true }
+      - { phase: Tag 2, text: "Den Ofen auf 220 °C vorheizen, am besten schon, während der Teig noch geht. Mit geölten Fingern Dellen in den Teig drücken, Olivenöl und grobes Meersalz darauf geben, dazu Belag nach Wahl. Auf der untersten Schiene ohne Deckel bei 220 °C backen. Sie ist fertig, wenn sie oben kräftig goldbraun und am Boden knusprig ist.", pdf: "ofen auf 220 °C vorheizen · dellen, öl, grobes meersalz, belag · unten 25–30 min ohne deckel bei 220 °C, bis oben goldbraun + boden knusprig", duration: "25–30 min", bake: true }
       - { phase: Tag 2, text: "Sofort aus dem Topf nehmen und auf dem Gitter auskühlen lassen.", pdf: "sofort aus dem topf, auf dem gitter auskühlen", duration: "15–20 min" }
     schedule:
       start: { day: vorabend, clock: "21:00" }

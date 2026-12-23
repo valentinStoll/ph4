@@ -11,7 +11,7 @@ loaf: { lengthCm: 30, widthCm: 12, sizePlaceholder: true, basket: "blech mit bac
 variants:
   - id: standard
     label: Standard
-    ingredients:  # Entwurf aus incoming/rezepte-sauerteig.md (82 % Hydration, gerechnet; kein Öl), TODO(valentin): prüfen
+    ingredients:  # from incoming/rezepte-sauerteig.md (82 % Hydration, gerechnet; kein Öl); amounts as in Valentin's text pass (part 4)
       - { amount: 500, unit: g, name: "Weizenmehl T55, mind. 12 % Eiweiß" }
       - { amount: 370, unit: g, name: Wasser }
       - { amount: 30, unit: g, name: "Wasser (mit dem Salz)" }
@@ -23,6 +23,7 @@ recommendedPlan: tag
 # 2026-12-20 (order point 3): the fold sentence is a margin note now (Valentin's words);
 # Valentin's text pass (2026-12-22, incoming/ph4-texte-gesamtstand.md part 4): steps, times,
 # hand notes and schedules. Work plan and schedule show the same times; step texts only part-times.
+# Valentin, 2026-12-23 (baker check 2, question 13): one-day bulk at 22 °C "6 h".
 plans:
   - id: tag
     label: An einem Tag
@@ -34,7 +35,7 @@ plans:
       - { phase: Morgens, text: "Mehl mit 370 g Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "mehl + 370 g wasser mischen (autolyse)", duration: "45 min", note: "autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein." }
       - { phase: Morgens, text: "Starter einarbeiten.", pdf: "starter einarbeiten", duration: "" }
       - { phase: Morgens, text: "Salz mit den restlichen 30 g Wasser einarbeiten.", pdf: "salz + 30 g wasser einarbeiten", duration: "", note: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." }
-      - { phase: Mittags, text: "Stockgare mit 4–5 Runden Dehnen und Falten im Abstand von 30 min, mit nassen Händen. Dann weiter gehen lassen, bis der Teig etwa +70 % Volumen hat. Das Volumen zählt, nicht die Uhr. Ist es kühl, dauert es länger. Die Zeit zählt ab dem Starter.", pdf: "stockgare, 4–5× falten alle 30 min (dehnen, dann coil folds), nasse hände, bis +70 % (ab starter)", duration: "5–6 h", note: "nasse hände, sonst klebt alles.", extraNote: { text: "meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist." }, durationNote: "bei etwa 22 °C" }
+      - { phase: Mittags, text: "Stockgare mit 4–5 Runden Dehnen und Falten im Abstand von 30 min, mit nassen Händen. Dann weiter gehen lassen, bis der Teig etwa +70 % Volumen hat. Das Volumen zählt, nicht die Uhr. Ist es kühl, dauert es länger. Die Zeit zählt ab dem Starter.", pdf: "stockgare, 4–5× falten alle 30 min (dehnen, dann coil folds), nasse hände, bis +70 % (ab starter)", duration: "6 h", note: "nasse hände, sonst klebt alles.", extraNote: { text: "meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist." }, durationNote: "bei etwa 22 °C" }
       - { phase: Nachmittags, text: "Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 2 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. Ruhen lassen.", pdf: "auf bemehlte fläche kippen, nicht entgasen, 2 streifen, auf backpapier, leicht lang ziehen, ruhen", duration: "30–40 min", note: "nicht mehr formen, nur teilen. die luft soll im teig bleiben.", noteFactors: [1, 1.5, 2], textByFactor: { "0.5": "Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. Auf Backpapier heben und leicht in die Länge ziehen. Ruhen lassen.", "0.75": "Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. Auf Backpapier heben und leicht in die Länge ziehen. Ruhen lassen.", "1.5": "Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 3 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. Ruhen lassen.", "2": "Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 4 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. Ruhen lassen." }, pdfByFactor: { "0.5": "auf bemehlte fläche kippen, nicht entgasen, auf backpapier, leicht lang ziehen, ruhen", "0.75": "auf bemehlte fläche kippen, nicht entgasen, auf backpapier, leicht lang ziehen, ruhen", "1.5": "auf bemehlte fläche kippen, nicht entgasen, 3 streifen, auf backpapier, leicht lang ziehen, ruhen", "2": "auf bemehlte fläche kippen, nicht entgasen, 4 streifen, auf backpapier, leicht lang ziehen, ruhen" } }
       - { phase: Nachmittags, text: "Den Ofen mit Blech und einer Schale Wasser auf 240 °C vorheizen, am besten schon während der Ruhezeit. Die Ciabattas mit dem Backpapier aufs heiße Blech setzen und 10 min mit Dampf backen. Dann die Wasserschale herausnehmen und 10–15 min fertig backen.", pdf: "ofen mit blech + wasserschale auf 240 °C vorheizen · mit papier aufs heiße blech, 10 min mit dampf · wasser raus, 10–15 min fertig", duration: "20–25 min", bake: true }
       - { phase: Nachmittags, text: "Auf dem Gitter auskühlen lassen.", pdf: "auf dem gitter auskühlen", duration: "30–40 min" }
@@ -44,19 +45,19 @@ plans:
         - { from: 0, to: 9.5, kind: starter, label: starter, duration: "über nacht" }
         - { from: 9.5, to: 13, kind: starter, label: starter, duration: "3–6 h" }
         - { from: 13, to: 13.75, kind: dough, label: autolyse, duration: "45 min" }
-        - { from: 13.75, to: 19, kind: dough, label: stockgare, duration: "5–6 h" }
-        - { from: 19, to: 19.58, kind: dough, label: ruhen, duration: "30–40 min" }
-        - { from: 19.58, to: 19.96, kind: oven, label: ofen, duration: "20–25 min" }
-        - { from: 19.96, to: 20.54, kind: cool, label: auskühlen, duration: "30–40 min" }
-      ticks: [0, 9.5, 13, 13.75, 14.25, 14.75, 15.25, 15.75, 16.25, 19, 19.58]
+        - { from: 13.75, to: 19.75, kind: dough, label: stockgare, duration: "6 h" }
+        - { from: 19.75, to: 20.33, kind: dough, label: ruhen, duration: "30–40 min" }
+        - { from: 20.33, to: 20.71, kind: oven, label: ofen, duration: "20–25 min" }
+        - { from: 20.71, to: 21.29, kind: cool, label: auskühlen, duration: "30–40 min" }
+      ticks: [0, 9.5, 13, 13.75, 14.25, 14.75, 15.25, 15.75, 16.25, 19.75, 20.33]
       notes:
         - { at: 0, text: "starter raus, füttern", row: 0, align: left }
         - { at: 9.5, text: "nochmal füttern", row: 1, align: left }
         - { at: 13, text: "mehl + wasser mischen", row: 2, align: left }
         - { at: 13.75, text: "starter + salz rein", row: 0, align: left }
         - { at: 14.75, text: "falten, nasse hände", row: 1, align: left }
-        - { at: 19, text: "teilen", row: 2, align: left, factors: [1, 1.5, 2] }
-        - { at: 19.58, text: "ab in den ofen", row: 0, align: right }
+        - { at: 19.75, text: "teilen", row: 2, align: left, factors: [1, 1.5, 2] }
+        - { at: 20.33, text: "ab in den ofen", row: 0, align: right }
   - id: nacht
     label: Über Nacht
     choiceNote: "für ein stärkeres sauerteig-aroma"
