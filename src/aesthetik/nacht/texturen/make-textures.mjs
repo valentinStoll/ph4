@@ -75,7 +75,7 @@ const TILES = [
     size: 768,
     mean: 249,
     spread: 4,
-    quality: 80,
+    quality: 70,
     webpQuality: 90,
   },
   {
@@ -84,7 +84,7 @@ const TILES = [
     size: 1024,
     mean: 249,
     spread: 4,
-    quality: 80,
+    quality: 70,
     webpQuality: 90,
   },
   {
