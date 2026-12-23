@@ -178,6 +178,21 @@ test('the pot and the roaster serve the same loaves and the focaccia', async ({ 
   }
 });
 
+// Valentin, 2026-12-23: "Ovaler Gärkorb: Den kann man genauso wie den runden
+// nehmen. Er soll bei den Rezepten auftauchen wie der runde."
+test('the oval basket serves the same recipes and steps as the round one', async ({ page }) => {
+  await openWall(page);
+  const usesOf = async (index: number, kind: string) => {
+    await page.locator('.tool-wall__piece').nth(index).click();
+    return sheetOf(page, kind)
+      .locator('.tool-wall__use')
+      .evaluateAll((all) => all.map((use) => use.textContent!.replace(/\s+/g, ' ').trim()));
+  };
+  const round = await usesOf(0, 'basket-round');
+  expect(round.length).toBeGreaterThan(0);
+  expect(await usesOf(1, 'basket-oval')).toEqual(round);
+});
+
 test('every recipe link leads to the recipe it names', async ({ page }) => {
   await openWall(page);
   const links = await page

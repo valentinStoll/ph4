@@ -61,9 +61,15 @@ const WORDS_FROM: Partial<Record<EquipmentKind, { section: string; paragraph: nu
   mixer: { section: 'Rühren und Kneten', paragraph: 1 },
 };
 
-/** The word of a piece in a step text. The roaster is the other pot (Valentin's rule). */
+/**
+ * The word of a piece in a step text. The roaster is the other pot (Valentin's
+ * rule), the oval basket the other basket (Valentin, 2026-12-23: "Den kann man
+ * genauso wie den runden nehmen. Er soll bei den Rezepten auftauchen wie der
+ * runde.").
+ */
 const STEP_WORD: Partial<Record<EquipmentKind, RegExp>> = {
   'basket-round': /Gärkorb/,
+  'basket-oval': /Gärkorb/,
   pot: /\bTopf\b/,
   roaster: /\bTopf\b/,
   'loaf-tin': /\bForm\b/,
@@ -75,6 +81,7 @@ const STEP_WORD: Partial<Record<EquipmentKind, RegExp>> = {
 /** Which recipes a piece can belong to at all, by the vessel the recipe names (`loaf.basket`). */
 const VESSEL: Partial<Record<EquipmentKind, RegExp>> = {
   'basket-round': /^gärkorb rund/,
+  'basket-oval': /^gärkorb rund/,
   'loaf-tin': /^kastenform/,
 };
 
