@@ -19,8 +19,10 @@
  * 2026-12-22: "Mikroskop-Bild: vielleicht noch eine Bildunterschrift mit
  * kurzer Erklärung, als Entwurf."; 2026-12-23: "kürzen zu 'der starter unter
  * dem mikroskop'", his words, no mark), in the small mono of the photo
- * caption above it. The caption is as wide as the drawing and never widens
- * the figure.
+ * caption above it. The caption never widens the figure and stands on one
+ * line (Valentin, 2026-12-23: "nicht umbrechen, wenn es nicht unbedingt nötig
+ * ist"): it is about 3px longer than the drawing is wide and runs that far
+ * past it. It breaks only where the screen cannot hold the line.
  *
  * The words in the drawing are in Valentin's text pass (2026-12-22, part 5),
  * no drafts any more. TODO(valentin): draft is the text for screen readers.
@@ -168,7 +170,7 @@ const rodPath = culture.rods.map((rod) => `M${rod.x1} ${rod.y1}L${rod.x2} ${rod.
   }
 
   /* As wide as the drawing (width 0, at least the figure's width), so it
-   * wraps instead of widening the figure. Type as the photo caption above. */
+   * never widens the figure. One line; type as the photo caption above. */
   .culture-field__caption {
     width: 0;
     min-width: 100%;
@@ -177,5 +179,15 @@ const rodPath = culture.rods.map((rod) => `M${rod.x1} ${rod.y1}L${rod.x2} ${rod.
     font-size: 10px;
     line-height: 1.6;
     text-transform: lowercase;
+    white-space: nowrap;
+  }
+
+  /* Narrower than any phone: the line (about 217px) no longer fits beside the
+   * page margins, so it breaks between words, in two lines of like length. */
+  @media (max-width: 279px) {
+    .culture-field__caption {
+      white-space: normal;
+      text-wrap: balance;
+    }
   }
 </style>
