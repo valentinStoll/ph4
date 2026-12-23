@@ -2678,3 +2678,8 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Assumptions: commas also in br-07/br-08 (same sentence); P1 re-encoded from the current AVIF (the CC0 source downloads are not in the repo).
 - Not done (for Valentin / later): P2 .bin gzip, P7 SVG dedupe, viewport-fit=cover, handwriting font metrics in Safari, "Dinkelvollkorn-Toast", SP (b), OG T3/T4, V1-V7.
 
+### K consistency proposals done (Opus, proposals only)
+- 1a1a621 docs/nacht/k-konsistenz.md + docs/nacht/k-vorschlaege/01-07-*.patch (each applies alone to current HEAD). Board .shots/nacht/k/vergleich.html. Nothing in src/ changed.
+- Proposals (need Valentin's approval): K1 PDF code tracking -0.01em → 0.04em; K2 /mehl/ chapter titles, "Über pH4", 404 title get the -0.01em of all other large headings; K3 "mehl" toggle label tracking like "plan"; K4 work-plan phase column 180 → 196 px (BR-01-04 jump 13 px between plans; overnight text column 16 px narrower); K5 flour-finder bread code 0.08em → --track-mono; K6 PDF schedule strokes 1.5/1 px → 2 px; K7 starter-page question kinds squares like home (visible; SPEC also allows the bar).
+- Noted: BR-04 Saatenkruste hand is not in the SPEC list of frames with a hand (add it if it stays).
+
