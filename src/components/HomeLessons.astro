@@ -3,8 +3,8 @@
  * Home "Was ich gelernt habe" (SPEC §4 item 6): the general questions grouped
  * by topic (Valentin round 4, variant A), fed by getLessonTopics(). Each topic
  * is a Display heading with its FaqItem accordions below, full width, no rule
- * between topics. A question keeps its small tag (ging schief / abkürzung /
- * faustregel; FQ1: every question outside "Erste Schritte" has one);
+ * between topics. A question keeps its small tag (grundlagen / fail /
+ * faustregel / tipp; Valentin 2026-12-23: every question has one);
  * in a topic where any question has a tag the tag column is reserved for all,
  * so the questions line up. All start closed. The flour table is its own
  * section above (FlourTable, round 5 block 22).
@@ -16,7 +16,7 @@
  * - Every question carries its running number (01 …) in a narrow column on
  *   the left; the kind of question and the page codes stand as plain type in
  *   two fixed columns on the right (FaqItem).
- * - Under the heading the three kinds stand once as a key, each with its
+ * - Under the heading the four kinds stand once as a key, each with its
  *   count. The key is also the filter: a ticked kind shows only its
  *   questions (several ticked: all of them), no tick shows everything. Plain
  *   checkboxes and CSS `:has()`, no script; a browser without `:has()` shows
@@ -31,7 +31,7 @@
  * number (stencil), its count and its name; under it the questions as
  * index lines with their running number and the square of their kind
  * (FaqItem `register`). Four columns from 1200px, two below. A question
- * opens in its column. The key gets the three squares, so it stays the
+ * opens in its column. The key gets the four squares, so it stays the
  * legend and the filter in one. Phones keep the list; each topic opens with
  * a row "01 TOPIC n fragen".
  */
@@ -60,9 +60,10 @@ if (repeated) throw new Error(`HomeLessons: two questions share the anchor "${re
 /** Value of the filter checkbox and of `data-faq-kind` on the question. */
 /** The square of a kind, as before every question in the register (FaqItem). */
 const KIND_MARK: Record<FaqTag, string> = {
-  'ging schief': 'failed',
-  abkürzung: 'shortcut',
+  grundlagen: 'basics',
+  fail: 'failed',
   faustregel: 'rule',
+  tipp: 'shortcut',
 };
 const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
   tag,
@@ -173,7 +174,7 @@ const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
     line-height: 0.9;
   }
 
-  /* The key: the three kinds once, each with a tick box and its count. Clear
+  /* The key: the four kinds once, each with a tick box and its count. Clear
    * gap before the first topic heading, so the Display lines do not read as
    * one block. */
   .home-lessons__key {
@@ -240,6 +241,12 @@ const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
     width: 9px;
     height: 9px;
     border: var(--rule-thin) solid var(--ink);
+  }
+
+  /* "grundlagen": lower half in ink, as before the questions (FaqItem). */
+  .home-lessons__kind-mark--basics {
+    background: var(--paper);
+    box-shadow: inset 0 -4px 0 var(--ink);
   }
 
   .home-lessons__kind-mark--failed {
@@ -370,7 +377,7 @@ const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
       margin-bottom: 28px;
     }
 
-    /* The three kinds stay on one line on phones (full review): tighter
+    /* The kinds stay close on phones (full review): tighter
      * inside, and below 380px without the counts. */
     .home-lessons__kind {
       gap: 5px;
@@ -439,16 +446,20 @@ const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
     display: none;
   }
 
-  .home-lessons:has(.home-lessons__kind-input[value='ging schief']:checked)
-    .home-lessons__topic:has(.home-lessons__item[data-faq-kind='ging schief']),
-  .home-lessons:has(.home-lessons__kind-input[value='abkürzung']:checked)
-    .home-lessons__topic:has(.home-lessons__item[data-faq-kind='abkürzung']),
+  .home-lessons:has(.home-lessons__kind-input[value='grundlagen']:checked)
+    .home-lessons__topic:has(.home-lessons__item[data-faq-kind='grundlagen']),
+  .home-lessons:has(.home-lessons__kind-input[value='fail']:checked)
+    .home-lessons__topic:has(.home-lessons__item[data-faq-kind='fail']),
+  .home-lessons:has(.home-lessons__kind-input[value='tipp']:checked)
+    .home-lessons__topic:has(.home-lessons__item[data-faq-kind='tipp']),
   .home-lessons:has(.home-lessons__kind-input[value='faustregel']:checked)
     .home-lessons__topic:has(.home-lessons__item[data-faq-kind='faustregel']),
-  .home-lessons:has(.home-lessons__kind-input[value='ging schief']:checked)
-    .home-lessons__item[data-faq-kind='ging schief'],
-  .home-lessons:has(.home-lessons__kind-input[value='abkürzung']:checked)
-    .home-lessons__item[data-faq-kind='abkürzung'],
+  .home-lessons:has(.home-lessons__kind-input[value='grundlagen']:checked)
+    .home-lessons__item[data-faq-kind='grundlagen'],
+  .home-lessons:has(.home-lessons__kind-input[value='fail']:checked)
+    .home-lessons__item[data-faq-kind='fail'],
+  .home-lessons:has(.home-lessons__kind-input[value='tipp']:checked)
+    .home-lessons__item[data-faq-kind='tipp'],
   .home-lessons:has(.home-lessons__kind-input[value='faustregel']:checked)
     .home-lessons__item[data-faq-kind='faustregel'] {
     display: block;
@@ -462,11 +473,14 @@ const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
     border-bottom-style: none;
   }
 
-  .home-lessons:has(.home-lessons__kind-input[value='ging schief']:checked)
-    .home-lessons__item[data-faq-kind='ging schief']
+  .home-lessons:has(.home-lessons__kind-input[value='grundlagen']:checked)
+    .home-lessons__item[data-faq-kind='grundlagen']
     ~ .home-lessons__item,
-  .home-lessons:has(.home-lessons__kind-input[value='abkürzung']:checked)
-    .home-lessons__item[data-faq-kind='abkürzung']
+  .home-lessons:has(.home-lessons__kind-input[value='fail']:checked)
+    .home-lessons__item[data-faq-kind='fail']
+    ~ .home-lessons__item,
+  .home-lessons:has(.home-lessons__kind-input[value='tipp']:checked)
+    .home-lessons__item[data-faq-kind='tipp']
     ~ .home-lessons__item,
   .home-lessons:has(.home-lessons__kind-input[value='faustregel']:checked)
     .home-lessons__item[data-faq-kind='faustregel']

@@ -6,21 +6,24 @@
 # FAQ revision FQ1 (2026-12-22, docs/faq-ueberarbeitung.md): 1 merged, new
 # order, one tag scheme. "Lieblingsbrot" and "Discard" are back (Valentin,
 # 2026-12-22: "Die habe ich beide selbst formuliert, die sollen drinbleiben.").
-# Each entry: topic, tag?, refs?, question, answer.
-#   tag  = the kind of question, one of FAQ_TAGS (ging schief / abkürzung /
-#          faustregel); every question outside "Erste Schritte" has one.
+# Each entry: topic, tag, refs?, question, answer.
+#   tag  = the kind of question, one of FAQ_TAGS (grundlagen / fail /
+#          faustregel / tipp); every question has one (Valentin, 2026-12-23:
+#          "Es gibt vier, und jede Frage bekommt eine.").
 #   refs = codes of the pages the question belongs to (ST-00, MH-00, BR-xx),
 #          only where it belongs to one page, not to every recipe.
 # Valentin's own texts (round 4), kept word for word; draft until he confirms.
 draft: true
 entries:
-  # Erste Schritte: before the first bake. No kind tag here (orientation questions).
+  # Erste Schritte: before the first bake.
   - topic: Erste Schritte
+    tag: grundlagen
     question: "Ich will anfangen. Was sollte ich wissen?"
     answer: "Probier es einfach aus. Es ist wirklich gar nicht so schwer, und du hast schnell Erfolge. Bei mir hat tatsächlich schon das allererste Brot richtig gut geklappt. Die ganzen Feinheiten lernst du im Prozess, und du entwickelst langsam ein Verständnis dafür, worauf es wirklich ankommt."
   # Valentin's text pass (2026-12-22, ph4-texte-gesamtstand.md): question and
   # feeding sentence in his words, so the paragraph is no draft any more.
   - topic: Erste Schritte
+    tag: grundlagen
     question: "Wie oft backe ich?"
     answer: |-
       Ich backe in der Regel 1 bis 2 Mal die Woche, meistens direkt 2 Brote auf einmal. Das lässt sich eigentlich gut in den Alltag integrieren, gerade wenn man mal einen Nachmittag in der Woche von zu Hause aus lernen oder arbeiten kann.
@@ -30,11 +33,13 @@ entries:
       Auf den ersten Blick wirkt das alles sehr aufwendig, aber die meiste Zeit wartest du einfach und lässt den Teig arbeiten.
   # Valentin's own wording, restored from before FQ1 (Valentin, 2026-12-22).
   - topic: Erste Schritte
+    tag: tipp
     question: "Was ist dein Lieblingsbrot?"
     answer: "Momentan ist mein Lieblingsbrot das Saatenbrot. Aber ein klassisches, reines Weizenbrot ist auch immer richtig gut."
   # Valentin's text pass (2026-12-22): first paragraph, "Gläser", "Topf" and
   # "Gärkorb" in his words (the "Gärkorb" section is no draft any more).
   - topic: Erste Schritte
+    tag: grundlagen
     question: "Was brauche ich am Anfang?"
     answer: |-
       Man braucht eigentlich nicht viel. Gärkorb, Starterglas, Messer und Topf reichen für den Anfang völlig aus. Ich habe mir damals direkt ein Sauerteig-Starter-Kit gekauft, in dem schon alles drin war, und dazu einen Gusseisentopf.
@@ -81,7 +86,7 @@ entries:
       - { kind: mixer, name: "Küchenmaschine" }
   # Starter: from getting one to putting it back in the fridge.
   - topic: Starter
-    tag: abkürzung
+    tag: grundlagen
     refs: [ST-00]
     question: "Woher bekomme ich einen Starter?"
     answer: |-
@@ -89,12 +94,12 @@ entries:
 
       Ehrlich gesagt habe ich keine andere Möglichkeit getestet. Ich habe einfach einmal einen gekauft und pflege ihn seitdem. Ich würde dir also empfehlen, bei deiner Bäckerei vor Ort oder bei Freunden nachzufragen.
   - topic: Starter
-    tag: ging schief
+    tag: grundlagen
     refs: [ST-00]
     question: "Da steht Flüssigkeit auf meinem Starter. Ist der kaputt?"
     answer: "Nein. Das ist ganz normal. Der Starter wurde einfach länger nicht gefüttert. Schütte einfach die Flüssigkeit weg und füttere ihn wie gewohnt. Es kann ein paar Fütterungen dauern, bis er wieder bei alter Stärke ist. Wenn er aber schimmelt oder rosa oder orange Stellen hat, solltest du ihn auf jeden Fall wegschmeißen."
   - topic: Starter
-    tag: abkürzung
+    tag: fail
     refs: [ST-00]
     question: "Mein Starter ist zu früh fertig."
     answer: "Wenn du nicht die Möglichkeit hast, den Starter später zu füttern, kannst du ihn auch einfach in einem höheren Verhältnis wie 1:5:5 füttern. Dadurch hat er mehr Futter und braucht entsprechend länger, bis er an seinem Peak ankommt. Bei so einem Verhältnis würde ich je nach Temperatur grob von 10–16 h ausgehen. Im Sommer schneller, im Winter langsamer."
@@ -103,7 +108,7 @@ entries:
   # TODO(valentin): tag "faustregel" chosen by the build-in (every Starter question
   # needs one kind; before FQ1 it had none).
   - topic: Starter
-    tag: faustregel
+    tag: grundlagen
     refs: [ST-00]
     question: "Was ist Discard, und muss ich den wegwerfen?"
     answer: |-
@@ -111,14 +116,14 @@ entries:
 
       Schau einfach mal auf TikTok oder in Instagram-Reels. Das ist immer eine gute Inspirationsquelle für neue und ausgefallene Sauerteig-Rezepte.
   - topic: Starter
-    tag: abkürzung
+    tag: grundlagen
     refs: [ST-00]
     question: "Welcher Teil des Starters kommt zurück in den Kühlschrank?"
     answer: "Ich möchte immer einen möglichst aktiven und gesunden Starter behalten. Deshalb nehme ich direkt beim Teigmischen eine kleine Menge vom aktiven Starter und füttere sie nochmal im Verhältnis 1:1:1. Dann lasse ich sie noch 1 h bei Raumtemperatur stehen, bevor sie in den Kühlschrank kommt. Dort lasse ich den Starter bis zu einer Woche, aber meistens brauche ich ihn eh schon vorher wieder."
   # Teig & Gare: mixing, bulk, basket; then what changes the bread.
   # From BR-05; question and answer in Valentin's text pass (2026-12-22).
   - topic: Teig & Gare
-    tag: abkürzung
+    tag: tipp
     refs: [BR-05]
     question: "Geht es beim Toast auch ohne Kochstück?"
     answer: "Das Kochstück kannst du auch weglassen. Dann gibst du die 25 g Mehl und die 125 g Haferdrink einfach direkt mit in den Teig."
@@ -128,7 +133,7 @@ entries:
     question: "Woran erkenne ich, dass die Stockgare fertig ist?"
     answer: "Vor allem am Volumen. Bei hellem Teig sind es etwa 50 % mehr, bei Vollkorn oder Saaten eher 30 bis 40 %. Focaccia und Ciabatta lasse ich länger gehen, wenn ich sie an einem Tag backe. Da darf der Teig etwa 70 % größer werden. Am einfachsten markierst du dir den Anfangsstand mit einem Klebeband am Gefäß. Außerdem ist der Teig dann schön gewölbt und hat am Rand und an der Oberfläche Blasen."
   - topic: Teig & Gare
-    tag: abkürzung
+    tag: tipp
     question: "Mein Gärkorb ist eigentlich zu klein."
     answer: |-
       Wenn der Gärkorb schon von Beginn an mehr als zu zwei Dritteln gefüllt ist, wäre ich vorsichtig. Der Teig geht im Kühlschrank nochmal ein bisschen auf, und übergelaufener Teig im Kühlschrank macht keinen Spaß.
@@ -137,7 +142,7 @@ entries:
 
       Zur Not geht auch eine Schüssel, so habe ich auch angefangen. Leg am besten auch da ein gut bemehltes Küchentuch rein. Ohne Tuch bleibt der Teig klebrig und lässt sich schlecht stürzen und einschneiden.
   - topic: Teig & Gare
-    tag: ging schief
+    tag: fail
     question: "Der Teig klebt am Gärkorb fest."
     answer: |-
       Ist mir am Anfang auch oft passiert. Bemehl den Gärkorb richtig großzügig, genauso wie den Topf. Lieber etwas zu viel Mehl als zu wenig, es darf gerne überall eine richtige Schicht sein.
@@ -146,21 +151,21 @@ entries:
 
       Hab keine Angst vor zu viel Mehl. Nach dem Backen kannst du es ganz einfach wieder abklopfen.
   - topic: Teig & Gare
-    tag: faustregel
+    tag: grundlagen
     question: "Mild oder sauer, woran liegt das?"
     answer: "Es kommt immer darauf an. Als grobe Regel kann man sich aber merken, dass ein Teig, der warm und kurz geht, eher mild wird. Geht er lange und kalt, zum Beispiel über Nacht im Kühlschrank, wird das Brot saurer und aromatischer."
   # Valentin's text pass (2026-12-22): "Mehl-Seite" links to /mehl/ (a link in
   # an answer is written [text](/address/), src/lib/answerBlocks.ts). Answer as
   # Valentin's answers 3 and 4 of 2026-12-23.
   - topic: Teig & Gare
-    tag: faustregel
+    tag: grundlagen
     refs: [MH-00]
     question: "Wie wird das Brot fluffiger?"
     answer: "Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres helles Weizenmehl gebracht. Welche Mehle ich benutze, steht auf der [Mehl-Seite](/mehl/). Wichtig ist aber auch die Gare. Wenn der Teig zu kurz oder zu lang geht, wird das Brot nicht so locker."
   # Backen & Aufbewahren: last proof in the tin, scoring, oven, cooling, keeping.
   # From BR-05; question and answer in Valentin's text pass (2026-12-22).
   - topic: Backen & Aufbewahren
-    tag: ging schief
+    tag: fail
     refs: [BR-05]
     question: "Der Toast geht in der Form nicht bis zum Deckel auf."
     answer: "Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied."
@@ -172,7 +177,7 @@ entries:
   # sentence ("Deshalb forme ich ihn erst vor …") closes the second paragraph. Valentin's
   # text pass (2026-12-22) has the answer in this form.
   - topic: Backen & Aufbewahren
-    tag: ging schief
+    tag: fail
     question: "Mein Brot geht im Ofen kaum auf."
     answer: |-
       Wenn man danach googelt, heißt es immer gleich Übergare oder ein zu inaktiver Starter. Das kann natürlich sein, war bei mir aber in den seltensten Fällen das Problem.
@@ -187,11 +192,11 @@ entries:
     question: "Woran erkenne ich, dass das Brot fertig ist?"
     answer: "Nach dem Backen drehe ich den Laib um und klopfe auf den Boden. Klingt er hohl, ist das Brot fertig. Falls nicht, schieb es einfach nochmal kurz in den Ofen. Die Farbe ist nur ein grober Hinweis, zu dunkel sollte es nicht werden. Sicher geht es mit einem Thermometer, vor allem bei großen Laiben. Im Kern sollte es dann etwa 96 bis 98 °C haben."
   - topic: Backen & Aufbewahren
-    tag: ging schief
+    tag: fail
     question: "Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht."
     answer: "Bei mir lag das meistens daran, dass ich es nicht abwarten konnte und das Brot zu früh angeschnitten habe, oder dass es noch nicht ganz durch war. Das Auskühlen ist wirklich wichtig, dabei entweicht noch einiges an Feuchtigkeit aus dem Brot. Falls das nichts bringt, kannst du auch versuchen, den Deckel im Ofen ein paar Minuten früher abzunehmen. Denn solange der Deckel drauf ist, entweicht kaum Feuchtigkeit."
   - topic: Backen & Aufbewahren
-    tag: abkürzung
+    tag: tipp
     question: "Wie halte ich mein Brot länger frisch?"
     answer: "Wenn ich mein Brot nicht innerhalb der nächsten 2 bis 3 Tage aufbrauche, schneide ich es in Scheiben und friere sie ein. Dann einfach wieder auftauen, kurz in der Pfanne, im Toaster oder im Airfryer warm machen, und man hat wieder ein (fast) perfektes, frisches Brot. Ganz wie frisch gebacken ist es natürlich nicht. Der Unterschied ist aber wirklich klein, und im Alltag ist es so viel praktischer."
 ---

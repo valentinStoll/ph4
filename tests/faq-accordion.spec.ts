@@ -71,15 +71,16 @@ test.describe('home lessons', () => {
     // Every column head: its number, its count, its name.
     await expect(page.locator('.home-lessons__topic-number')).toHaveText(['01', '02', '03', '04']);
     await expect(page.locator('.home-lessons__topic-count').first()).toHaveText(/^\d+ fragen$/);
-    // Tags stay on tagged questions; untagged topics show none.
+    // Every question has its kind (Valentin, 2026-12-23: "jede Frage bekommt
+    // eine"), "Erste Schritte" too.
     // Register (Valentin 2026-12-22): the kind is plain type, no `.tag` label.
-    await expect(topics.nth(0).locator('.faq-item__kind')).toHaveCount(0);
+    await expect(topics.nth(0).locator('.faq-item__kind')).toHaveCount(4);
     await expect(
       topics
         .nth(1)
         .locator('.home-lessons__item', { hasText: 'Flüssigkeit' })
         .locator('.faq-item__tag .faq-item__kind'),
-    ).toHaveText('ging schief');
+    ).toHaveText('grundlagen');
   });
 
   test('flour section shows one menu card per brand (round 7, block 49)', async ({ page }) => {
@@ -182,7 +183,9 @@ test.describe('FAQ revision FQ1', () => {
       'Wie halte ich mein Brot länger frisch?',
     ],
   };
-  const TAGS = ['ging schief', 'abkürzung', 'faustregel'];
+  // Valentin, 2026-12-23: four kinds, "ging schief" is "fail", "abkürzung" is
+  // "tipp", "grundlagen" is new.
+  const TAGS = ['grundlagen', 'fail', 'faustregel', 'tipp'];
 
   const topicsOnPage = (page: Page) =>
     page.locator('.home-lessons__topic').evaluateAll((topics) =>
@@ -205,21 +208,28 @@ test.describe('FAQ revision FQ1', () => {
     ).toEqual(ORDER);
   });
 
-  test('one kind tag per question outside "Erste Schritte", none inside', async ({ page }) => {
+  test('one kind tag per question', async ({ page }) => {
     await open(page, '/');
-    for (const { heading, items } of await topicsOnPage(page)) {
-      for (const { question, tag } of items) {
-        if (heading === 'Erste Schritte') expect(tag, question).toBeNull();
-        else expect(TAGS, question).toContain(tag);
-      }
-    }
-    // Register (Valentin 2026-12-22): only "ging schief" carries the blue,
+    // Valentin, 2026-12-23, his list by the home numbers 01–21.
+    const KIND_BY_NUMBER: Record<string, string> = {
+      grundlagen: '01 02 04 05 06 08 09 14 15',
+      fail: '07 13 16 18 20',
+      faustregel: '11 17 19',
+      tipp: '03 10 12 21',
+    };
+    const expected = Object.entries(KIND_BY_NUMBER).flatMap(([kind, numbers]) =>
+      numbers.split(' ').map((number) => [number, kind] as const),
+    );
+    const tags = (await topicsOnPage(page)).flatMap(({ items }) => items.map((i) => i.tag));
+    expect(tags).toEqual(expected.sort(([a], [b]) => a.localeCompare(b)).map(([, kind]) => kind));
+    for (const tag of tags) expect(TAGS).toContain(tag);
+    // Register (Valentin 2026-12-22): only "fail" (was "ging schief") carries the blue,
     // as a bar before the word.
     const bar = (kind: Locator) =>
       kind.evaluate((element) => getComputedStyle(element).borderLeftColor);
     const rule = page.locator('.home-lessons .faq-item__kind', { hasText: 'faustregel' }).first();
     const failed = page.locator('.home-lessons .faq-item__kind--failed').first();
-    await expect(failed).toHaveText('ging schief');
+    await expect(failed).toHaveText('fail');
     expect(await bar(rule)).not.toBe(await bar(failed));
   });
 
@@ -297,7 +307,13 @@ test.describe('FAQ design FQ2', () => {
         }),
       );
       expect(rows.length).toBeGreaterThanOrEqual(20);
-      const MARK = { 'ging schief': 'failed', abkürzung: 'shortcut', faustregel: 'rule' } as const;
+      // Valentin, 2026-12-23: four kinds; "grundlagen" is the half-ink square.
+      const MARK = {
+        grundlagen: 'basics',
+        fail: 'failed',
+        faustregel: 'rule',
+        tipp: 'shortcut',
+      } as const;
       for (const row of rows) {
         expect(Math.abs(row.number)).toBeLessThan(1);
         expect(Math.abs(row.question - 51)).toBeLessThan(1);
@@ -394,12 +410,12 @@ test.describe('FAQ design FQ2', () => {
       .toBe(true);
   });
 
-  test('the key names the three kinds with their counts and filters the list', async ({ page }) => {
+  test('the key names the four kinds with their counts and filters the list', async ({ page }) => {
     await open(page, '/');
     const key = page.locator('.home-lessons__key');
-    await expect(key.locator('.tag')).toHaveText(['ging schief', 'abkürzung', 'faustregel']);
-    // Valentin 2026-12-23: questions 05 and 18 out, 18 was "ging schief".
-    await expect(key.locator('.home-lessons__kind-count')).toHaveText(['5', '6', '6']);
+    // Valentin, 2026-12-23: four kinds in this order, every question has one.
+    await expect(key.locator('.tag')).toHaveText(['grundlagen', 'fail', 'faustregel', 'tipp']);
+    await expect(key.locator('.home-lessons__kind-count')).toHaveText(['9', '5', '3', '4']);
     const visible = () =>
       page
         .locator('.home-lessons__item')
@@ -423,18 +439,17 @@ test.describe('FAQ design FQ2', () => {
     await rule.focus();
     await page.keyboard.press('Space');
     await expect(rule).toBeChecked();
-    expect(await visible()).toEqual(Array(6).fill('faustregel'));
-    // "Erste Schritte" has no kind at all (Discard is the starter's rule of thumb).
-    expect(await headings()).toEqual(['Starter', 'Teig & Gare', 'Backen & Aufbewahren']);
+    expect(await visible()).toEqual(Array(3).fill('faustregel'));
+    expect(await headings()).toEqual(['Teig & Gare', 'Backen & Aufbewahren']);
 
     // A second tick adds its questions.
-    await key.getByRole('checkbox', { name: /ging schief/ }).check({ force: true });
-    expect((await visible()).length).toBe(11);
+    await key.getByRole('checkbox', { name: /fail/ }).check({ force: true });
+    expect((await visible()).length).toBe(8);
     expect(await headings()).toEqual(['Starter', 'Teig & Gare', 'Backen & Aufbewahren']);
 
     // No tick: everything again.
     await rule.uncheck({ force: true });
-    await key.getByRole('checkbox', { name: /ging schief/ }).uncheck({ force: true });
+    await key.getByRole('checkbox', { name: /fail/ }).uncheck({ force: true });
     expect((await visible()).length).toBe(21);
 
     // A question called by its anchor shows even when the filter would hide it.

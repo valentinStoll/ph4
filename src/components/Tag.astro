@@ -2,8 +2,8 @@
 /**
  * Small mono label on steps and FAQ entries (SPEC §3 tags). Takes the content
  * value of a FAQ tag and renders it as text:
- * "ging schief" = accent fill, paper text; "abkürzung" and "faustregel" =
- * 1px ink outline.
+ * "fail" = accent fill, paper text; "grundlagen", "faustregel" and "tipp" =
+ * 1px ink outline (tags renamed by Valentin, 2026-12-23).
  */
 import type { FaqTag } from '../lib/recipes';
 
@@ -11,10 +11,11 @@ interface Props {
   label: FaqTag;
 }
 
-const MODIFIER_BY_TAG: Record<FaqTag, 'failed' | 'shortcut' | 'rule'> = {
-  'ging schief': 'failed',
-  abkürzung: 'shortcut',
+const MODIFIER_BY_TAG: Record<FaqTag, 'basics' | 'failed' | 'rule' | 'shortcut'> = {
+  grundlagen: 'basics',
+  fail: 'failed',
   faustregel: 'rule',
+  tipp: 'shortcut',
 };
 
 const { label } = Astro.props;
@@ -23,7 +24,7 @@ const { label } = Astro.props;
 <span class:list={['tag', `tag--${MODIFIER_BY_TAG[label]}`]}>{label}</span>
 
 <style>
-  /* The build of the label (frame, type, the filled "ging schief") is the
+  /* The build of the label (frame, type, the filled "fail") is the
    * one of all small labels: src/styles/type.css (aesthetics 2407a). */
   .tag {
     display: inline-block;

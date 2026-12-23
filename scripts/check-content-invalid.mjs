@@ -41,20 +41,21 @@ const CASES = [
     replace: '',
     expect: 'published',
   },
-  // FQ1: the tag scheme of the FAQ (docs/faq-ueberarbeitung.md).
+  // The tag scheme of the FAQ: four kinds, every question has one (Valentin,
+  // 2026-12-23; the old "abkürzung" is "tipp" now).
   {
     name: 'FAQ: unknown tag',
     target: 'faq',
     find: 'tag: faustregel',
-    replace: 'tag: tipp',
+    replace: 'tag: abkürzung',
     expect: 'tag',
   },
   {
-    name: 'FAQ: question outside "Erste Schritte" without a tag',
+    name: 'FAQ: question without a tag',
     target: 'faq',
-    find: /^ {4}tag: ging schief\n/m,
+    find: /^ {4}tag: grundlagen\n/m,
     replace: '',
-    expect: 'all others have one',
+    expect: 'tag',
   },
   {
     name: 'FAQ: ref to a recipe that does not exist',

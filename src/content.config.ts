@@ -224,14 +224,17 @@ const planSchema = z.object({
 });
 
 /**
- * FAQ tags (SPEC §3): the kind of a question, in sort order. Tag.astro maps
- * them to its visual modifiers. FAQ revision FQ1 (2026-12-22): "faustregel"
- * added for questions answered by a rule of thumb or a sign to look for.
- *   ging schief = something went wrong; the answer says why and what helps.
- *   abkürzung   = it also works simpler, or without a step or a tool.
- *   faustregel  = a rule of thumb, or how to tell that something is ready.
+ * FAQ tags (SPEC §3): the kind of a question, in the order of the filter key.
+ * Tag.astro maps them to its visual modifiers. Valentin, 2026-12-23: "Es gibt
+ * vier, und jede Frage bekommt eine. "ging schief" heißt jetzt "fail",
+ * "abkürzung" heißt jetzt "tipp", "grundlagen" kommt neu dazu, "faustregel"
+ * bleibt."
+ *   grundlagen = what one should know: how it works, what it is.
+ *   fail       = something went wrong; the answer says why and what helps.
+ *   faustregel = a rule of thumb, or how to tell that something is ready.
+ *   tipp       = it also works simpler, or another way that helps.
  */
-export const FAQ_TAGS = ['ging schief', 'abkürzung', 'faustregel'] as const;
+export const FAQ_TAGS = ['grundlagen', 'fail', 'faustregel', 'tipp'] as const;
 
 const hasUniqueIds = (items: { id: string }[]) =>
   new Set(items.map((item) => item.id)).size === items.length;
@@ -405,9 +408,9 @@ const faqRefSchema = z
 
 const generalFaqEntrySchema = z.object({
   topic: z.enum(GENERAL_FAQ_TOPICS),
-  // The kind of question (FAQ_TAGS). Every question outside "Erste Schritte"
-  // has one (checked below); the orientation questions there have none.
-  tag: z.enum(FAQ_TAGS).optional(),
+  // The kind of question (FAQ_TAGS); every question has one (Valentin,
+  // 2026-12-23).
+  tag: z.enum(FAQ_TAGS),
   // Pages the question belongs to (FQ1), only where it belongs to one page,
   // not to every recipe. Sorted with compareFaqRefs: ST-00, MH-00, BR-xx.
   refs: z
@@ -449,24 +452,8 @@ const generalFaqEntrySchema = z.object({
 
 // General questions, shown once on the home page (SPEC §9); recipe files only
 // carry recipe-specific entries.
-// Topic whose orientation questions carry no kind tag (FQ1).
-const UNTAGGED_FAQ_TOPIC: (typeof GENERAL_FAQ_TOPICS)[number] = 'Erste Schritte';
-
 const generalFaqSchema = z.object({
-  entries: z
-    .array(generalFaqEntrySchema)
-    .min(1)
-    .superRefine((entries, ctx) => {
-      entries.forEach((entry, index) => {
-        if ((entry.topic === UNTAGGED_FAQ_TOPIC) !== (entry.tag === undefined)) {
-          ctx.addIssue({
-            code: 'custom',
-            path: [index, 'tag'],
-            message: `tag: questions in "${UNTAGGED_FAQ_TOPIC}" have none, all others have one`,
-          });
-        }
-      });
-    }),
+  entries: z.array(generalFaqEntrySchema).min(1),
   // Texts are still a draft; remove once checked.
   draft: z.boolean(),
 });
