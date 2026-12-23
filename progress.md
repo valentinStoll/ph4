@@ -2445,3 +2445,9 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 > - faustregel: 11, 17, 19
 > - tipp: 03, 10, 12, 21
 - Sent to T5 (groups J and K).
+
+### W done (Fable)
+- 359527d /mehl/ flour rows without dotted leaders (chapter 02: 1 px ink rule between rows, mix left, bread right; chapter 01: protein column next to the flour name). bc22757 tool wall: unmeasured parts on the same frame/axis; one sheet size from 768 px (as tall as the pot), "gebraucht in" at the foot from 1200 px, title block beside the drawing 880–1023 px; phone: one size for seven parts, the pot longer. 0b2b6fe basket: 0,75× "gärkorb oval 25 × 15 × 8 cm"; oval basket on the wall only BR-01–04 with "0,75×" (link ?menge=0.75), ToolUse.amount.
+- Questions for Valentin: phone one size for all eight (up to ~500 px empty paper)? Chapter 01 protein next to the name or back at the right edge?
+- Open: dead .menu-card__leader rules in surfaces.css and two aesthetik files; SPEC lines; baselines /mehl/ and home equipment and below; aesthetik-2205 adapted, not run. Red not from W: home:117, e5-seitenweit:112 (Mehl-Seite link 20 px), pdf.spec:490, nacht-pdf:47 (stale dist-aesthetik). Copies w, w-shoot.mjs, w-proto.mjs, scratchpad/w.
+
