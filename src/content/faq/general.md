@@ -149,12 +149,13 @@ entries:
     question: "Mild oder sauer, woran liegt das?"
     answer: "Es kommt immer darauf an. Als grobe Regel kann man sich aber merken, dass ein Teig, der warm und kurz geht, eher mild wird. Geht er lange und kalt, zum Beispiel über Nacht im Kühlschrank, wird das Brot saurer und aromatischer."
   # Valentin's text pass (2026-12-22): "Mehl-Seite" links to /mehl/ (a link in
-  # an answer is written [text](/address/), src/lib/answerBlocks.ts).
+  # an answer is written [text](/address/), src/lib/answerBlocks.ts). Answer as
+  # Valentin's answers 3 and 4 of 2026-12-23.
   - topic: Teig & Gare
     tag: faustregel
     refs: [MH-00]
     question: "Wie wird das Brot fluffiger?"
-    answer: "Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres Mehl gebracht. Welche Mehle ich benutze, steht auf der [Mehl-Seite](/mehl/)."
+    answer: "Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres helles Weizenmehl gebracht. Welche Mehle ich benutze, steht auf der [Mehl-Seite](/mehl/). Wichtig ist aber auch die Gare. Wenn der Teig zu kurz oder zu lang geht, wird das Brot nicht so locker."
   # Backen & Aufbewahren: last proof in the tin, scoring, oven, cooling, keeping.
   # From BR-05; question and answer in Valentin's text pass (2026-12-22).
   - topic: Backen & Aufbewahren
