@@ -146,12 +146,12 @@ row(
   row(
     'Quelltext und Konsole · Schriftfeld · Feldnamen · sourceTitleBlock.ts',
     labels.join(' / '),
-    E,
+    F,
   );
   row(
     'Quelltext und Konsole · Schriftfeld · Zeile werkzeug · sourceTitleBlock.ts',
     /\['werkzeug', '([^']+)'\]/.exec(titleBlock)?.[1] ?? '',
-    E,
+    F,
   );
   row(
     'Quelltext und Konsole · Schriftfeld · code ohne Git · sourceTitleBlock.ts',
@@ -285,12 +285,12 @@ row(
 row(
   'Rezeptseite · Maßblatt statt Laib-Foto (Laibe ohne Foto) · Ansichten · LoafSheet.astro',
   'von vorn, von oben, / von der seite',
-  E,
+  F,
 );
 row(
   'Rezeptseite · Maßblatt · vorgelesen · LoafSheet.astro',
   'Maßblatt: ‹Brot› von vorn, von oben und von der Seite gezeichnet, ‹etwa› ‹L› cm lang, ‹B› cm breit und ‹H› cm hoch',
-  E,
+  F,
 );
 row('Rezeptseite · Maßblatt · Hinweis · LoafSheet.astro', 'foto folgt', F);
 {
@@ -298,23 +298,23 @@ row('Rezeptseite · Maßblatt · Hinweis · LoafSheet.astro', 'foto folgt', F);
   row(
     'Rezeptseite · Krume ohne Foto · gezeichneter Film, vorgelesen · rezepte/[slug].astro',
     /draft text alternative of the crumb film\.\s*label:\s*'([^']+)'/.exec(recipePage)?.[1] ?? '',
-    E,
+    F,
   );
   row(
     'Rezeptseite · Beispiel-Zeitplan · Einschneide-Film, vorgelesen · rezepte/[slug].astro',
     /SCORING_FILM_LABEL =\s*'([^']+)'/.exec(recipePage)?.[1] ?? '',
-    E,
+    F,
   );
 }
 row(
   'Rezeptseite · Arbeitsplan · Lesezeichen je Schritt, vorgelesen · workPlanBookmark.ts',
   'lesezeichen: schritt ‹AG› / lesezeichen: schritt ‹AG›, erledigt',
-  E,
+  F,
 );
 row(
   'Rezeptseite · Arbeitsplan · Hinweis auf den Backmodus (nur Handy mit Touch) · WorkPlan.astro',
   'quer halten: backmodus',
-  E,
+  F,
 );
 row('Rezeptseite · Backmodus (Handy quer) · vorgelesen · BakeMode.astro', 'Backmodus: ‹Rezept›', E);
 row(
@@ -327,7 +327,7 @@ row(
   'Schritt ‹n› von ‹m›, ‹Phase› / schritt ‹n› von ‹m›',
   E,
 );
-row('Rezeptseite · Backmodus · Mengen im Schritt · bakeMode.ts', 'kommt jetzt rein', E);
+row('Rezeptseite · Backmodus · Mengen im Schritt · bakeMode.ts', 'kommt jetzt rein', F);
 row('Rezeptseite · Backmodus · Dauer im Schritt · bakeMode.ts', 'dauer ‹Dauer›', E);
 row('Rezeptseite · Backmodus · Leiste, vorgelesen · BakeMode.astro', 'Schritt wechseln', E);
 row(
@@ -339,9 +339,9 @@ row('Rezeptseite · Backmodus · Knopf vor · BakeMode.astro', 'weiter →', E);
 row(
   'Rezeptseite · Backmodus · Bildschirm-Schalter (nur wo der Browser es kann) · bakeMode.ts',
   'bildschirm an lassen / bildschirm bleibt an',
-  E,
+  F,
 );
-row('Rezeptseite · Backmodus · Schließen · BakeMode.astro', 'zur seite', E);
+row('Rezeptseite · Backmodus · Schließen · BakeMode.astro', 'zur seite', F);
 row('Rezeptseite · Backmodus · Marke · DraftTag.astro', 'entwurf', F);
 row(
   'Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,5× · site.ts › BAKE_TIME_HINTS',
@@ -508,7 +508,7 @@ row('Einleitung · Maßlinie unter dem Laib · HomeIntro.astro', 'ca. 25 × 20 c
 row(
   'Einleitung · Maßlinie unter dem Laib, vorgelesen · HomeIntro.astro',
   'Laib etwa 25 cm lang und 20 cm breit',
-  E,
+  F,
 );
 row('Starter · Bereich, vorgelesen · index.astro', 'Starter', F);
 row('Starter · Code · st-00-starter.md › code', 'ST-00', F);
@@ -535,7 +535,7 @@ row(
   E,
 );
 row('Mehl · Knopf zur Mehl-Seite · site.ts › FLOUR_PAGE.homeBlock.link', 'Alles zum Mehl', F);
-row('Mehl · Tüten, vorgelesen · HomeFlourBlock.astro', 'Mehle im Mehl-Finder', E);
+row('Mehl · Tüten, vorgelesen · HomeFlourBlock.astro', 'Mehle im Mehl-Finder', F);
 row(
   'Mehl · Tüten (je ein Link zum Mehl-Finder mit diesem Mehl) · flourMixes.ts',
   'Etiketten wie im Mehl-Finder (siehe Mehl)',
@@ -554,7 +554,8 @@ for (const { file, data } of recipes) {
   if (!data.published) row(`Rezepte · Zeile ${data.code} · Marke · DraftTag.astro`, 'entwurf', F);
 }
 // N8-01b + N8-02 (Valentin, 2026-12-22): the tool wall "Equipment" between
-// recipes and questions. Labels from src/content/tools.ts (drafts); the
+// recipes and questions. Labels from src/content/tools.ts (approved by
+// Valentin, 2026-12-23, docs/entwurfsmarken-liste.md items 1–9); the
 // sheets (Valentin's words, the pot rule, where a piece is used) from dist/.
 const toolsSource = readFileSync('src/content/tools.ts', 'utf8');
 const toolWallBlock = toolsSource.slice(toolsSource.indexOf('export const TOOL_WALL'));
@@ -562,51 +563,36 @@ const toolWallBlock = toolsSource.slice(toolsSource.indexOf('export const TOOL_W
 const toolWord = (key, indent = 2) =>
   new RegExp(`^ {${indent}}${key}: '([^']+)'`, 'm').exec(toolWallBlock)?.[1] ?? '';
 row(
-  'Equipment · Überschrift (auch Link in den Fragen) · tools.ts › TOOL_WALL.heading',
+  'Equipment · Überschrift · tools.ts › TOOL_WALL.heading',
   toolWord('heading'),
-  E,
-);
-row(
-  'Equipment · Zeile neben der Überschrift · tools.ts › TOOL_WALL.kicker',
-  toolWord('kicker').replace('{count}', '‹Anzahl›'),
-  E,
+  F,
 );
 row(
   'Equipment · Auswahl der Teile, vorgelesen · tools.ts › TOOL_WALL.choose',
   toolWord('choose'),
-  E,
+  F,
 );
-row('Equipment · Datenblatt, vorgelesen · ToolWall.astro', 'Datenblatt ‹Teil›', E);
+row('Equipment · Datenblatt, vorgelesen · ToolWall.astro', 'Datenblatt ‹Teil›', F);
 row(
   'Equipment · Datenblatt · Feldnamen · tools.ts › TOOL_WALL.fields',
-  ['piece', 'measures', 'detail', 'scale', 'view'].map((key) => toolWord(key, 4)).join(' / '),
-  E,
-);
-row(
-  'Equipment · Datenblatt · Maßstab (Desktop / Handy) · tools.ts › TOOL_WALL.scale, scalePhone',
-  `${toolWord('scale')} / ${toolWord('scalePhone')}`,
-  E,
+  ['piece', 'measures', 'detail', 'view'].map((key) => toolWord(key, 4)).join(' / '),
+  F,
 );
 row(
   'Equipment · Datenblatt · Ansicht beim Halbschnitt · tools.ts › TOOL_WALL.halfView',
   toolWord('halfView'),
-  E,
+  F,
 );
 row(
   'Equipment · Datenblatt · Zeile über den Rezepten · tools.ts › TOOL_WALL.usedIn',
   toolWord('usedIn'),
-  E,
+  F,
 );
-row('Equipment · Datenblatt · ohne Rezept · tools.ts › TOOL_WALL.noUse', toolWord('noUse'), E);
+row('Equipment · Datenblatt · ohne Rezept · tools.ts › TOOL_WALL.noUse', toolWord('noUse'), F);
 row(
   'Equipment · Datenblatt · ohne eigenen Satz · tools.ts › TOOL_WALL.noWords',
   toolWord('noWords'),
-  E,
-);
-row(
-  'Equipment · Link am Ende der Equipment-Antworten · FaqItem.astro + tools.ts › TOOL_WALL.faqLink',
-  `${toolWord('faqLink')}: ${toolWord('heading')} ↑`,
-  E,
+  F,
 );
 {
   const homeHtml = readFileSync('dist/index.html', 'utf8').replace(/<svg[\s\S]*?<\/svg>/g, '');
@@ -618,7 +604,7 @@ row(
     const fields = [...sheet[0].matchAll(/<dt[^>]*>([\s\S]*?)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/g)]
       .map((m) => `${strip(m[1])}: ${strip(m[2].replace(/<\/span>\s*<span/g, '</span> / <span'))}`)
       .join(' / ');
-    row(`${at} · Schriftfeld · ToolWall.astro`, fields, E);
+    row(`${at} · Schriftfeld · ToolWall.astro`, fields, F);
     const text = sheet[0].slice(sheet[0].indexOf('tool-wall__text'));
     const paragraphs = [...text.matchAll(/<p(?: [^>]*)?>([\s\S]*?)<\/p>/g)]
       .map((m) => strip(m[1]).replace(/\s*entwurf$/, ''))
@@ -627,7 +613,7 @@ row(
       row(
         `${at} · Text ${n + 1} · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES`,
         line,
-        E,
+        F,
       ),
     );
     const uses = [...text.matchAll(/<a class="tool-wall__use"[^>]*>([\s\S]*?)<\/a>/g)].map((m) =>
@@ -636,7 +622,7 @@ row(
     row(
       `${at} · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts`,
       uses.length > 0 ? uses.join(' / ') : toolWord('noUse'),
-      E,
+      F,
     );
   }
 }
@@ -645,9 +631,9 @@ row('Was ich gelernt habe · Überschrift · HomeLessons.astro', 'Was ich gelern
 row(
   'Was ich gelernt habe · Filter der Markierungen, vorgelesen · HomeLessons.astro',
   'Fragen filtern',
-  E,
+  F,
 );
-row('Was ich gelernt habe · Zähler je Thema · HomeLessons.astro', '‹n› fragen / 1 frage', E);
+row('Was ich gelernt habe · Zähler je Thema · HomeLessons.astro', '‹n› fragen / 1 frage', F);
 // Topics in the order of src/lib/faqTopics.ts (read as text, no TS import).
 const TOPICS = [...readFileSync('src/lib/faqTopics.ts', 'utf8').matchAll(/^\s+'([^']+)',$/gm)].map(
   (match) => match[1],
@@ -664,14 +650,14 @@ for (const topic of TOPICS) {
     row(
       `${at} · Frage · general.md › entries[${i}].question`,
       entry.question,
-      auto(entry.question),
+      auto(entry.question, general.draft ? E : F),
     );
     if (entry.answer) {
       answerBlocks(entry.answer).forEach((block, n) =>
         row(
           `${at} · Antwort ${block.heading ? 'Zwischenüberschrift' : 'Absatz'} ${n + 1} · general.md › entries[${i}].answer`,
           block.text,
-          auto(entry.answer),
+          auto(entry.answer, general.draft ? E : F),
         ),
       );
     }
@@ -679,10 +665,13 @@ for (const topic of TOPICS) {
     (entry.equipment ?? []).forEach((piece, n) => {
       const where = `${at} · Equipment-Blatt · Teil ${n + 1}`;
       const path = `general.md › entries[${i}].equipment[${n}]`;
-      row(`${where} · Name · ${path}.name`, piece.name, E);
-      if (piece.width) row(`${where} · Maß (Breite) · ${path}.width`, piece.width, E);
-      if (piece.height) row(`${where} · Maß (Höhe) · ${path}.height`, piece.height, E);
-      if (piece.detail) row(`${where} · Zusatzzeile · ${path}.detail`, piece.detail, E);
+      row(`${where} · Name · ${path}.name`, piece.name, general.draft ? E : F);
+      if (piece.width)
+        row(`${where} · Maß (Breite) · ${path}.width`, piece.width, general.draft ? E : F);
+      if (piece.height)
+        row(`${where} · Maß (Höhe) · ${path}.height`, piece.height, general.draft ? E : F);
+      if (piece.detail)
+        row(`${where} · Zusatzzeile · ${path}.detail`, piece.detail, general.draft ? E : F);
     });
   }
 }
@@ -776,11 +765,19 @@ row(
 );
 // Valentin, 2026-12-23: "fütterung: 1:1:1" und "rhythmus: alle 5–7 tage".
 row('Typenschild · Feld "rhythmus" · TypePlate.astro › FEEDING_RHYTHM', 'alle 5–7 tage', F);
-row('Typenschild · vorgelesen · TypePlate.astro › DRAFT_NAME', `Typenschild ${starter.code}`, E);
+row('Typenschild · vorgelesen · TypePlate.astro › PLATE_NAME', `Typenschild ${starter.code}`, F);
 row(
-  'Kultur (Mikroskop-Bild) · Bildunterschrift · CultureField.astro › DRAFT_CAPTION',
-  'Weizensauerteig unter dem Mikroskop, als Schema: Hefezellen und Milchsäurebakterien, ungefähr im echten Größenverhältnis.',
-  E,
+  'Kultur (Mikroskop-Bild) · vorgelesen · CultureField.astro › TEXT_ALTERNATIVE',
+  [
+    ...(
+      /TEXT_ALTERNATIVE =([\s\S]*?);/.exec(
+        readFileSync('src/components/starter/CultureField.astro', 'utf8'),
+      )?.[1] ?? ''
+    ).matchAll(/'([^']+)'/g),
+  ]
+    .map((m) => m[1])
+    .join(''),
+  F,
 );
 row('Hauptteil · Überschrift · starter.astro', 'So füttere ich ihn', F);
 starter.sections.forEach((section, i) => {
@@ -909,7 +906,7 @@ row(
 row(
   'Kopf · Sieb-Film · vorgelesen · flour-page/SieveFilm.astro',
   'Gezeichnetes Sieb: Mehl fällt durch und bildet unten einen Hügel, die Kleie bleibt im Sieb.',
-  E,
+  F,
 );
 row(
   'Übergang 01 → 02 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.originToMenu',
@@ -990,14 +987,14 @@ row(
   'kann ich backen: <n> von <alle>',
   E,
 );
-row('Mehl-Vorrat · Variante geht nicht (vorgelesen) · FlourFinder.astro', 'fehlt: <mehle>', E);
+row('Mehl-Vorrat · Variante geht nicht (vorgelesen) · FlourFinder.astro', 'fehlt: <mehle>', F);
 row(
   'Mehl-Vorrat · Augen-Symbol (Touch), vorgelesen · BreadList.astro',
   'Foto von <brot> ansehen',
-  E,
+  F,
 );
-row('Mehl-Vorrat · Foto-Overlay, Foto (vorgelesen) · breadPhotoOverlay.ts', 'Foto: <brot>', E);
-row('Mehl-Vorrat · Foto-Overlay, X (vorgelesen) · BreadList.astro', 'Schließen', E);
+row('Mehl-Vorrat · Foto-Overlay, Foto (vorgelesen) · breadPhotoOverlay.ts', 'Foto: <brot>', F);
+row('Mehl-Vorrat · Foto-Overlay, X (vorgelesen) · BreadList.astro', 'Schließen', F);
 row('Mehl-Vorrat · Foto am Namen ohne Foto · PhotoPlaceholder.astro', 'foto folgt', F);
 
 // ---------- Recipes ----------
@@ -1383,7 +1380,7 @@ row(
   'Passiert mir auch manchmal. Alle Rezepte, die funktionieren, findest du auf der Startseite.',
   FB,
 );
-row('Knopf · site.ts › SITE_NOTES.notFound.button', 'Zu allen Rezepten', FB);
+row('Knopf · site.ts › SITE_NOTES.notFound.button', 'Zu allen Rezepten', F);
 // N4-09 (Valentin, 2026-12-22): "soll und ist", the loaf under the outline it should have had.
 row('Zeichnung · Maß links (gestrichelter Umriss) · 404.astro', 'soll', E);
 row('Zeichnung · Maß rechts (der flache Laib) · 404.astro', 'ist', E);
@@ -1441,7 +1438,7 @@ group(
   ];
   for (const [, label, body] of fields) {
     const name = label.trim();
-    row(`Schriftfeld „${name}“ · Feldname · ${file}`, name, E);
+    row(`Schriftfeld „${name}“ · Feldname · ${file}`, name, F);
     if (/<img/.test(body)) {
       row(
         `Schriftfeld „${name}“ · Inhalt · ${file}`,
@@ -1468,14 +1465,14 @@ group(
           .replace(/\{CONTACT_EMAIL\}/g, 'TODO(valentin): E-Mail-Adresse'),
       );
       const where = paragraphs.length > 1 ? ` · Absatz ${index + 1}` : '';
-      row(`Schriftfeld „${name}“ · Inhalt${where} · ${file}`, text, auto(text));
+      row(`Schriftfeld „${name}“ · Inhalt${where} · ${file}`, text, auto(text, F));
     });
   }
 }
 row(
   'Anschrift als Bild · Alternativtext · config.ts › IMPRINT_ADDRESS_ALT',
   /IMPRINT_ADDRESS_ALT = '([^']+)'/.exec(readFileSync('src/config.ts', 'utf8'))[1],
-  E,
+  F,
 );
 group('Datenschutz', 'Seite /datenschutz/.');
 legal('datenschutz.astro');

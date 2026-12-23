@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-23. Gesamt: **1673 Texte**, davon **444 fertig**, **1218 Entwurf**, **11 TODO(valentin)**.
+Stand: 2026-12-23. Gesamt: **1670 Texte**, davon **587 fertig**, **1072 Entwurf**, **11 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -22,7 +22,7 @@ Weitere Hinweise:
 
 Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hier einmal und werden bei den einzelnen Seiten nicht wiederholt.
 
-107 Texte: 77 fertig, 25 Entwurf, 5 TODO(valentin).
+107 Texte: 88 fertig, 14 Entwurf, 5 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -51,8 +51,8 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Fußzeile · Liste aller Blätter · Überschrift · Footer.astro | alle blätter | Entwurf |
 | Fußzeile · Liste aller Blätter, vorgelesen · Footer.astro | Alle Blätter | Entwurf |
 | Fußzeile · Liste aller Blätter · Einträge · Footer.astro (aus lib/sheets.ts) | ‹Code› ‹Titel› je Blatt (Starter, Mehl, alle Rezepte) | fertig |
-| Quelltext und Konsole · Schriftfeld · Feldnamen · sourceTitleBlock.ts | blatt / stand / gebaut / code / werkzeug / quelltext | Entwurf |
-| Quelltext und Konsole · Schriftfeld · Zeile werkzeug · sourceTitleBlock.ts | astro, statisch, ohne tracker | Entwurf |
+| Quelltext und Konsole · Schriftfeld · Feldnamen · sourceTitleBlock.ts | blatt / stand / gebaut / code / werkzeug / quelltext | fertig |
+| Quelltext und Konsole · Schriftfeld · Zeile werkzeug · sourceTitleBlock.ts | astro, statisch, ohne tracker | fertig |
 | Quelltext und Konsole · Schriftfeld · code ohne Git · sourceTitleBlock.ts | ohne git gebaut | Entwurf |
 | Fotoplatzhalter (Rezepte ohne Foto) · PhotoPlaceholder.astro | foto folgt | fertig |
 | Mehle · Mühlen-Video, Platzhalter ohne Datei · OriginVideo.astro | video folgt | fertig |
@@ -95,23 +95,23 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezeptseite · Arbeitsplan · Überschrift · rezepte/[slug].astro | Arbeitsplan | fertig |
 | Rezeptseite · Arbeitsplan · Tabellenbeschriftung, vorgelesen · WorkPlan.astro | Arbeitsplan „‹Plan›“ | fertig |
 | Rezeptseite · Arbeitsplan · Spaltenköpfe · WorkPlan.astro | phase / ag / arbeitsgang / dauer | fertig |
-| Rezeptseite · Maßblatt statt Laib-Foto (Laibe ohne Foto) · Ansichten · LoafSheet.astro | von vorn, von oben, / von der seite | Entwurf |
-| Rezeptseite · Maßblatt · vorgelesen · LoafSheet.astro | Maßblatt: ‹Brot› von vorn, von oben und von der Seite gezeichnet, ‹etwa› ‹L› cm lang, ‹B› cm breit und ‹H› cm hoch | Entwurf |
+| Rezeptseite · Maßblatt statt Laib-Foto (Laibe ohne Foto) · Ansichten · LoafSheet.astro | von vorn, von oben, / von der seite | fertig |
+| Rezeptseite · Maßblatt · vorgelesen · LoafSheet.astro | Maßblatt: ‹Brot› von vorn, von oben und von der Seite gezeichnet, ‹etwa› ‹L› cm lang, ‹B› cm breit und ‹H› cm hoch | fertig |
 | Rezeptseite · Maßblatt · Hinweis · LoafSheet.astro | foto folgt | fertig |
-| Rezeptseite · Krume ohne Foto · gezeichneter Film, vorgelesen · rezepte/[slug].astro | Gezeichneter Schnitt durch einen Laib: Beim Backen geht er auf, die Poren öffnen sich | Entwurf |
-| Rezeptseite · Beispiel-Zeitplan · Einschneide-Film, vorgelesen · rezepte/[slug].astro | Gezeichneter Teigling von oben: Eine Klinge zieht einen gebogenen Schnitt, der sich öffnet | Entwurf |
-| Rezeptseite · Arbeitsplan · Lesezeichen je Schritt, vorgelesen · workPlanBookmark.ts | lesezeichen: schritt ‹AG› / lesezeichen: schritt ‹AG›, erledigt | Entwurf |
-| Rezeptseite · Arbeitsplan · Hinweis auf den Backmodus (nur Handy mit Touch) · WorkPlan.astro | quer halten: backmodus | Entwurf |
+| Rezeptseite · Krume ohne Foto · gezeichneter Film, vorgelesen · rezepte/[slug].astro | Gezeichneter Schnitt durch einen Laib: Beim Backen geht er auf, die Poren öffnen sich | fertig |
+| Rezeptseite · Beispiel-Zeitplan · Einschneide-Film, vorgelesen · rezepte/[slug].astro | Gezeichneter Teigling von oben: Eine Klinge zieht einen gebogenen Schnitt, der sich öffnet | fertig |
+| Rezeptseite · Arbeitsplan · Lesezeichen je Schritt, vorgelesen · workPlanBookmark.ts | lesezeichen: schritt ‹AG› / lesezeichen: schritt ‹AG›, erledigt | fertig |
+| Rezeptseite · Arbeitsplan · Hinweis auf den Backmodus (nur Handy mit Touch) · WorkPlan.astro | quer halten: backmodus | fertig |
 | Rezeptseite · Backmodus (Handy quer) · vorgelesen · BakeMode.astro | Backmodus: ‹Rezept› | Entwurf |
 | Rezeptseite · Backmodus · Schritte, vorgelesen · BakeMode.astro | Arbeitsschritte, einer je Bild | Entwurf |
 | Rezeptseite · Backmodus · Schritt, vorgelesen · bakeMode.ts | Schritt ‹n› von ‹m›, ‹Phase› / schritt ‹n› von ‹m› | Entwurf |
-| Rezeptseite · Backmodus · Mengen im Schritt · bakeMode.ts | kommt jetzt rein | Entwurf |
+| Rezeptseite · Backmodus · Mengen im Schritt · bakeMode.ts | kommt jetzt rein | fertig |
 | Rezeptseite · Backmodus · Dauer im Schritt · bakeMode.ts | dauer ‹Dauer› | Entwurf |
 | Rezeptseite · Backmodus · Leiste, vorgelesen · BakeMode.astro | Schritt wechseln | Entwurf |
 | Rezeptseite · Backmodus · Knopf zurück (vorgelesen) · BakeMode.astro | ← / Schritt zurück | Entwurf |
 | Rezeptseite · Backmodus · Knopf vor · BakeMode.astro | weiter → | Entwurf |
-| Rezeptseite · Backmodus · Bildschirm-Schalter (nur wo der Browser es kann) · bakeMode.ts | bildschirm an lassen / bildschirm bleibt an | Entwurf |
-| Rezeptseite · Backmodus · Schließen · BakeMode.astro | zur seite | Entwurf |
+| Rezeptseite · Backmodus · Bildschirm-Schalter (nur wo der Browser es kann) · bakeMode.ts | bildschirm an lassen / bildschirm bleibt an | fertig |
+| Rezeptseite · Backmodus · Schließen · BakeMode.astro | zur seite | fertig |
 | Rezeptseite · Backmodus · Marke · DraftTag.astro | entwurf | fertig |
 | Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,5× · site.ts › BAKE_TIME_HINTS | TODO(valentin): backzeit grob 10–15 min kürzer · schätzung | TODO(valentin) |
 | Rezeptseite · Arbeitsplan · Backschritt · Zusatz bei 0,75× · site.ts › BAKE_TIME_HINTS | TODO(valentin): backzeit etwas kürzer · schätzung | TODO(valentin) |
@@ -136,7 +136,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-190 Texte: 67 fertig, 123 Entwurf, 0 TODO(valentin).
+187 Texte: 184 fertig, 3 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -161,7 +161,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Einleitung · Laib-Grafik, vorgelesen · OvenSpringLoaf.astro | Gestippelte Grafik meines Laibs, der im Ofen aufgeht | fertig |
 | Einleitung · Randnotiz am Laib (zwei Zeilen) · site.ts › SITE_NOTES.loafNote | damit dein brot / genauso aufgeht | fertig |
 | Einleitung · Maßlinie unter dem Laib · HomeIntro.astro | ca. 25 × 20 cm | fertig |
-| Einleitung · Maßlinie unter dem Laib, vorgelesen · HomeIntro.astro | Laib etwa 25 cm lang und 20 cm breit | Entwurf |
+| Einleitung · Maßlinie unter dem Laib, vorgelesen · HomeIntro.astro | Laib etwa 25 cm lang und 20 cm breit | fertig |
 | Starter · Bereich, vorgelesen · index.astro | Starter | fertig |
 | Starter · Code · st-00-starter.md › code | ST-00 | fertig |
 | Starter · Überschrift · index.astro | Erst der Starter | fertig |
@@ -174,7 +174,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Mehl · Überschrift · site.ts › FLOUR_PAGE.homeBlock.heading | Dann das Mehl | Entwurf |
 | Mehl · Satz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.homeBlock.sentence | Welche Mehle ich benutze, was ich daraus backe und welches Brot mit deinem Mehl geht. | Entwurf |
 | Mehl · Knopf zur Mehl-Seite · site.ts › FLOUR_PAGE.homeBlock.link | Alles zum Mehl | fertig |
-| Mehl · Tüten, vorgelesen · HomeFlourBlock.astro | Mehle im Mehl-Finder | Entwurf |
+| Mehl · Tüten, vorgelesen · HomeFlourBlock.astro | Mehle im Mehl-Finder | fertig |
 | Mehl · Tüten (je ein Link zum Mehl-Finder mit diesem Mehl) · flourMixes.ts | Etiketten wie im Mehl-Finder (siehe Mehl) | fertig |
 | Rezepte · Überschrift · index.astro | Rezepte | fertig |
 | Über pH4 · Überschrift · index.astro | Über pH4 | fertig |
@@ -186,156 +186,153 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezepte · Zeile BR-05 (Code / Name) · br-05-sauerteig-toast.md › code, title | BR-05 / Sauerteig-Toast | fertig |
 | Rezepte · Zeile BR-06 (Code / Name) · br-06-focaccia.md › code, title | BR-06 / Focaccia | fertig |
 | Rezepte · Zeile BR-07 (Code / Name) · br-07-ciabatta.md › code, title | BR-07 / Ciabatta | fertig |
-| Equipment · Überschrift (auch Link in den Fragen) · tools.ts › TOOL_WALL.heading | Equipment | Entwurf |
-| Equipment · Zeile neben der Überschrift · tools.ts › TOOL_WALL.kicker | ‹Anzahl› teile, ein maßstab | Entwurf |
-| Equipment · Auswahl der Teile, vorgelesen · tools.ts › TOOL_WALL.choose | Teil wählen | Entwurf |
-| Equipment · Datenblatt, vorgelesen · ToolWall.astro | Datenblatt ‹Teil› | Entwurf |
-| Equipment · Datenblatt · Feldnamen · tools.ts › TOOL_WALL.fields | teil / maße / stoff, inhalt / maßstab / ansicht | Entwurf |
-| Equipment · Datenblatt · Maßstab (Desktop / Handy) · tools.ts › TOOL_WALL.scale, scalePhone | 10 px pro cm / 5 px pro cm | Entwurf |
-| Equipment · Datenblatt · Ansicht beim Halbschnitt · tools.ts › TOOL_WALL.halfView | links ansicht, rechts schnitt | Entwurf |
-| Equipment · Datenblatt · Zeile über den Rezepten · tools.ts › TOOL_WALL.usedIn | gebraucht in | Entwurf |
-| Equipment · Datenblatt · ohne Rezept · tools.ts › TOOL_WALL.noUse | in keinem rezept genannt | Entwurf |
-| Equipment · Datenblatt · ohne eigenen Satz · tools.ts › TOOL_WALL.noWords | notiz folgt | Entwurf |
-| Equipment · Link am Ende der Equipment-Antworten · FaqItem.astro + tools.ts › TOOL_WALL.faqLink | Alle Teile mit Maßen: Equipment ↑ | Entwurf |
-| Equipment · Datenblatt „Gärkorb rund“ · Schriftfeld · ToolWall.astro | teil EQ-01: Gärkorb rund / maße: ø 22 cm × 9,5 cm / maßstab: 10 px pro cm / 5 px pro cm / ansicht: links ansicht, rechts schnitt | Entwurf |
-| Equipment · Datenblatt „Gärkorb rund“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Einen Gärkorb würde ich mir von Anfang an holen. Zur Not tut es am Anfang aber auch eine Schüssel. Im Gärkorb kommt von allen Seiten Luft an den Teig, deshalb wird er nicht so klebrig wie in der Schüssel. | Entwurf |
-| Equipment · Datenblatt „Gärkorb rund“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 070 090 / BR-02 Halbvollkornbrot · schritt 070 090 / BR-03 Weizenroggenbrot · schritt 070 090 / BR-04 Saatenbrot · schritt 080 090 110 | Entwurf |
-| Equipment · Datenblatt „Gärkorb oval“ · Schriftfeld · ToolWall.astro | teil EQ-02: Gärkorb oval / maße: 25 cm × 15 cm / stoff, inhalt: 8 cm hoch / maßstab: 10 px pro cm / 5 px pro cm | Entwurf |
-| Equipment · Datenblatt „Gärkorb oval“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Den ovalen Gärkorb nehme ich vor allem für den länglichen Bräter, weil er dem Laib gleich die passende Form gibt. Er ist etwas kleiner als der runde und passt deshalb gut zur 0,75-fachen Menge. | Entwurf |
-| Equipment · Datenblatt „Gärkorb oval“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot 0,75× bei 0,75-facher Menge / BR-02 Halbvollkornbrot 0,75× bei 0,75-facher Menge / BR-03 Weizenroggenbrot 0,75× bei 0,75-facher Menge / BR-04 Saatenbrot 0,75× bei 0,75-facher Menge | Entwurf |
-| Equipment · Datenblatt „Le Creuset ovaler Bräter“ · Schriftfeld · ToolWall.astro | teil EQ-04: Le Creuset ovaler Bräter / maße: 29 cm / stoff, inhalt: gusseisen, 4,7 l / maßstab: 10 px pro cm / 5 px pro cm / ansicht: links ansicht, rechts schnitt | Entwurf |
-| Equipment · Datenblatt „Le Creuset ovaler Bräter“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Auch die Focaccia backe ich im Topf. Sie geht aber genauso in einer Backform oder auf dem Blech. | Entwurf |
-| Equipment · Datenblatt „Le Creuset ovaler Bräter“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 090 / BR-02 Halbvollkornbrot · schritt 090 / BR-03 Weizenroggenbrot · schritt 090 / BR-04 Saatenbrot · schritt 110 / BR-06 Focaccia · schritt 070 090 | Entwurf |
-| Equipment · Datenblatt „Städter Toastform mit Deckel“ · Schriftfeld · ToolWall.astro | teil EQ-05: Städter Toastform mit Deckel / maße: 21,5 cm × 12 cm × 11 cm / stoff, inhalt: edelstahl, 2,36 l / maßstab: 10 px pro cm / 5 px pro cm / ansicht: links ansicht, rechts schnitt | Entwurf |
-| Equipment · Datenblatt „Städter Toastform mit Deckel“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Das ist meine Toastform. Der Deckel hält den Teig beim Backen in Form, deshalb wird der Toast auf allen Seiten gerade und schön eckig. | Entwurf |
-| Equipment · Datenblatt „Städter Toastform mit Deckel“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-05 Toast · schritt 080 090 110 | Entwurf |
-| Equipment · Datenblatt „Starterglas“ · Schriftfeld · ToolWall.astro | teil EQ-06: Starterglas / maßstab: 10 px pro cm / 5 px pro cm | Entwurf |
-| Equipment · Datenblatt „Starterglas“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Was die Arbeit angenehmer macht, sind 2 bis 3 Gläser für den Starter, da tun es auch Joghurtgläser. | Entwurf |
-| Equipment · Datenblatt „Starterglas“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | ST-00 Starter | Entwurf |
-| Equipment · Datenblatt „Klinge“ · Schriftfeld · ToolWall.astro | teil EQ-07: Klinge / maßstab: 10 px pro cm / 5 px pro cm | Entwurf |
-| Equipment · Datenblatt „Klinge“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Das ist ein klassisches Bäckermesser, eine Rasierklinge an einem Stab. Damit schneide ich den Teig kurz vor dem Backen ein, damit das Brot im Ofen genau an dieser Stelle aufreißt. | Entwurf |
-| Equipment · Datenblatt „Klinge“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 090 / BR-02 Halbvollkornbrot · schritt 090 / BR-03 Weizenroggenbrot · schritt 090 / BR-04 Saatenbrot · schritt 110 | Entwurf |
-| Equipment · Datenblatt „Küchenmaschine“ · Schriftfeld · ToolWall.astro | teil EQ-08: Küchenmaschine / maßstab: 10 px pro cm / 5 px pro cm | Entwurf |
-| Equipment · Datenblatt „Küchenmaschine“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | Entwurf |
-| Equipment · Datenblatt „Küchenmaschine“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-05 Toast · schritt 060 | Entwurf |
+| Equipment · Überschrift · tools.ts › TOOL_WALL.heading | Equipment | fertig |
+| Equipment · Auswahl der Teile, vorgelesen · tools.ts › TOOL_WALL.choose | Teil wählen | fertig |
+| Equipment · Datenblatt, vorgelesen · ToolWall.astro | Datenblatt ‹Teil› | fertig |
+| Equipment · Datenblatt · Feldnamen · tools.ts › TOOL_WALL.fields | teil / maße / stoff, inhalt / ansicht | fertig |
+| Equipment · Datenblatt · Ansicht beim Halbschnitt · tools.ts › TOOL_WALL.halfView | links ansicht, rechts schnitt | fertig |
+| Equipment · Datenblatt · Zeile über den Rezepten · tools.ts › TOOL_WALL.usedIn | gebraucht in | fertig |
+| Equipment · Datenblatt · ohne Rezept · tools.ts › TOOL_WALL.noUse | in keinem rezept genannt | fertig |
+| Equipment · Datenblatt · ohne eigenen Satz · tools.ts › TOOL_WALL.noWords | notiz folgt | fertig |
+| Equipment · Datenblatt „Gärkorb rund“ · Schriftfeld · ToolWall.astro | teil EQ-01: Gärkorb rund / maße: ø 22 cm × 9,5 cm / ansicht: links ansicht, rechts schnitt | fertig |
+| Equipment · Datenblatt „Gärkorb rund“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Einen Gärkorb würde ich mir von Anfang an holen. Zur Not tut es am Anfang aber auch eine Schüssel. Im Gärkorb kommt von allen Seiten Luft an den Teig, deshalb wird er nicht so klebrig wie in der Schüssel. | fertig |
+| Equipment · Datenblatt „Gärkorb rund“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 070 090 / BR-02 Halbvollkornbrot · schritt 070 090 / BR-03 Weizenroggenbrot · schritt 070 090 / BR-04 Saatenbrot · schritt 080 090 110 | fertig |
+| Equipment · Datenblatt „Gärkorb oval“ · Schriftfeld · ToolWall.astro | teil EQ-02: Gärkorb oval / maße: 25 cm × 15 cm / stoff, inhalt: 8 cm hoch | fertig |
+| Equipment · Datenblatt „Gärkorb oval“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Den ovalen Gärkorb nehme ich vor allem für den länglichen Bräter, weil er dem Laib gleich die passende Form gibt. Er ist etwas kleiner als der runde und passt deshalb gut zur 0,75-fachen Menge. | fertig |
+| Equipment · Datenblatt „Gärkorb oval“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot 0,75× bei 0,75-facher Menge / BR-02 Halbvollkornbrot 0,75× bei 0,75-facher Menge / BR-03 Weizenroggenbrot 0,75× bei 0,75-facher Menge / BR-04 Saatenbrot 0,75× bei 0,75-facher Menge | fertig |
+| Equipment · Datenblatt „Le Creuset ovaler Bräter“ · Schriftfeld · ToolWall.astro | teil EQ-04: Le Creuset ovaler Bräter / maße: 29 cm / stoff, inhalt: gusseisen, 4,7 l / ansicht: links ansicht, rechts schnitt | fertig |
+| Equipment · Datenblatt „Le Creuset ovaler Bräter“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Auch die Focaccia backe ich im Topf. Du kannst sie aber genauso in einer Backform oder auf dem Blech backen. | fertig |
+| Equipment · Datenblatt „Le Creuset ovaler Bräter“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 090 / BR-02 Halbvollkornbrot · schritt 090 / BR-03 Weizenroggenbrot · schritt 090 / BR-04 Saatenbrot · schritt 110 / BR-06 Focaccia · schritt 070 090 | fertig |
+| Equipment · Datenblatt „Städter Toastform mit Deckel“ · Schriftfeld · ToolWall.astro | teil EQ-05: Städter Toastform mit Deckel / maße: 21,5 cm × 12 cm × 11 cm / stoff, inhalt: edelstahl, 2,36 l / ansicht: links ansicht, rechts schnitt | fertig |
+| Equipment · Datenblatt „Städter Toastform mit Deckel“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Das ist meine Toastform. Der Deckel hält den Teig beim Backen in Form, deshalb wird der Toast auf allen Seiten gerade und schön eckig. | fertig |
+| Equipment · Datenblatt „Städter Toastform mit Deckel“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-05 Toast · schritt 080 090 110 | fertig |
+| Equipment · Datenblatt „Starterglas“ · Schriftfeld · ToolWall.astro | teil EQ-06: Starterglas | fertig |
+| Equipment · Datenblatt „Starterglas“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Was die Arbeit angenehmer macht, sind 2 bis 3 Gläser für den Starter, da tun es auch Joghurtgläser. | fertig |
+| Equipment · Datenblatt „Starterglas“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | ST-00 Starter | fertig |
+| Equipment · Datenblatt „Klinge“ · Schriftfeld · ToolWall.astro | teil EQ-07: Klinge | fertig |
+| Equipment · Datenblatt „Klinge“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Das ist ein klassisches Bäckermesser, eine Rasierklinge an einem Stab. Damit schneide ich den Teig kurz vor dem Backen ein, damit das Brot im Ofen genau an dieser Stelle aufreißt. | fertig |
+| Equipment · Datenblatt „Klinge“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 090 / BR-02 Halbvollkornbrot · schritt 090 / BR-03 Weizenroggenbrot · schritt 090 / BR-04 Saatenbrot · schritt 110 | fertig |
+| Equipment · Datenblatt „Küchenmaschine“ · Schriftfeld · ToolWall.astro | teil EQ-08: Küchenmaschine | fertig |
+| Equipment · Datenblatt „Küchenmaschine“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | fertig |
+| Equipment · Datenblatt „Küchenmaschine“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-05 Toast · schritt 060 | fertig |
 | Was ich gelernt habe · Überschrift · HomeLessons.astro | Was ich gelernt habe | fertig |
-| Was ich gelernt habe · Filter der Markierungen, vorgelesen · HomeLessons.astro | Fragen filtern | Entwurf |
-| Was ich gelernt habe · Zähler je Thema · HomeLessons.astro | ‹n› fragen / 1 frage | Entwurf |
+| Was ich gelernt habe · Filter der Markierungen, vorgelesen · HomeLessons.astro | Fragen filtern | fertig |
+| Was ich gelernt habe · Zähler je Thema · HomeLessons.astro | ‹n› fragen / 1 frage | fertig |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Erste Schritte | fertig |
 | Was ich gelernt habe · Thema „Erste Schritte“ · Frage · Markierung · general.md › entries[0].tag | grundlagen | fertig |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[0].question | Ich will anfangen. Was sollte ich wissen? | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[0].answer | Probier es einfach aus. Es ist wirklich gar nicht so schwer, und du hast schnell Erfolge. Bei mir hat tatsächlich schon das allererste Brot richtig gut geklappt. Die ganzen Feinheiten lernst du im Prozess, und du entwickelst langsam ein Verständnis dafür, worauf es wirklich ankommt. | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[0].question | Ich will anfangen. Was sollte ich wissen? | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[0].answer | Probier es einfach aus. Es ist wirklich gar nicht so schwer, und du hast schnell Erfolge. Bei mir hat tatsächlich schon das allererste Brot richtig gut geklappt. Die ganzen Feinheiten lernst du im Prozess, und du entwickelst langsam ein Verständnis dafür, worauf es wirklich ankommt. | fertig |
 | Was ich gelernt habe · Thema „Erste Schritte“ · Frage · Markierung · general.md › entries[1].tag | grundlagen | fertig |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[1].question | Wie oft backe ich? | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[1].answer | Ich backe in der Regel 1 bis 2 Mal die Woche, meistens direkt 2 Brote auf einmal. Das lässt sich eigentlich gut in den Alltag integrieren, gerade wenn man mal einen Nachmittag in der Woche von zu Hause aus lernen oder arbeiten kann. | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 2 · general.md › entries[1].answer | Abends den Starter rausstellen und füttern, morgens nochmal füttern und am Nachmittag einmal kurz den Teig machen. Dann lerne ich meistens weiter und gehe alle 30 Minuten kurz in die Küche, um den Teig zu falten. | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 3 · general.md › entries[1].answer | Auf den ersten Blick wirkt das alles sehr aufwendig, aber die meiste Zeit wartest du einfach und lässt den Teig arbeiten. | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[1].question | Wie oft backe ich? | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[1].answer | Ich backe in der Regel 1 bis 2 Mal die Woche, meistens direkt 2 Brote auf einmal. Das lässt sich eigentlich gut in den Alltag integrieren, gerade wenn man mal einen Nachmittag in der Woche von zu Hause aus lernen oder arbeiten kann. | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 2 · general.md › entries[1].answer | Abends den Starter rausstellen und füttern, morgens nochmal füttern und am Nachmittag einmal kurz den Teig machen. Dann lerne ich meistens weiter und gehe alle 30 Minuten kurz in die Küche, um den Teig zu falten. | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 3 · general.md › entries[1].answer | Auf den ersten Blick wirkt das alles sehr aufwendig, aber die meiste Zeit wartest du einfach und lässt den Teig arbeiten. | fertig |
 | Was ich gelernt habe · Thema „Erste Schritte“ · Frage · Markierung · general.md › entries[2].tag | tipp | fertig |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[2].question | Was ist dein Lieblingsbrot? | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[2].answer | Momentan ist mein Lieblingsbrot das Saatenbrot. Aber ein klassisches, reines Weizenbrot ist auch immer richtig gut. | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[2].question | Was ist dein Lieblingsbrot? | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[2].answer | Momentan ist mein Lieblingsbrot das Saatenbrot. Aber ein klassisches, reines Weizenbrot ist auch immer richtig gut. | fertig |
 | Was ich gelernt habe · Thema „Erste Schritte“ · Frage · Markierung · general.md › entries[3].tag | grundlagen | fertig |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[3].question | Was brauche ich am Anfang? | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[3].answer | Man braucht eigentlich nicht viel. Gärkorb, Starterglas, Messer und Topf reichen für den Anfang völlig aus. Ich habe mir damals direkt ein Sauerteig-Starter-Kit gekauft, in dem schon alles drin war, und dazu einen Gusseisentopf. | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 2 · general.md › entries[3].answer | Gläser | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 3 · general.md › entries[3].answer | Was die Arbeit angenehmer macht, sind 2 bis 3 Gläser für den Starter, da tun es auch Joghurtgläser. | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 4 · general.md › entries[3].answer | Topf | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 5 · general.md › entries[3].answer | Als Topf habe ich mir damals einfach einen Gusseisentopf von Ikea geholt. Der kostet unter 50 € und macht seinen Job wirklich gut. Ich habe ehrlich gesagt keinen Unterschied zu einem Topf von Le Creuset gemerkt, außer dass der natürlich deutlich cooler aussieht, haha. | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 6 · general.md › entries[3].answer | Rühren und Kneten | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 7 · general.md › entries[3].answer | Den Danish Dough Whisk, also diesen Stab zum Umrühren, finde ich dagegen extrem unpraktisch und verwende ihn kaum. Ich rühre am Anfang lieber alles mit einem Löffel um und knete den Teig dann mit der Hand. | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 8 · general.md › entries[3].answer | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 9 · general.md › entries[3].answer | Gärkorb | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 10 · general.md › entries[3].answer | Einen Gärkorb würde ich mir von Anfang an holen. Zur Not tut es am Anfang aber auch eine Schüssel. Im Gärkorb kommt von allen Seiten Luft an den Teig, deshalb wird er nicht so klebrig wie in der Schüssel. | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 11 · general.md › entries[3].answer | Für den Anfang | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 12 · general.md › entries[3].answer | Zusammengefasst tun es für den Anfang ein Gärkorb und ein Glas für den Starter. Einen Gusseisentopf kannst du dir besorgen, wenn du merkst, dass dir das Backen Spaß macht. Vorher reicht auch eine Schale Wasser im Ofen, so wie beim Ciabatta. | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Name · general.md › entries[3].equipment[0].name | Gärkorb rund | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Maß (Breite) · general.md › entries[3].equipment[0].width | ø 22 cm | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Maß (Höhe) · general.md › entries[3].equipment[0].height | 9,5 cm | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Name · general.md › entries[3].equipment[1].name | Gärkorb oval | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Maß (Breite) · general.md › entries[3].equipment[1].width | 25 cm | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Maß (Höhe) · general.md › entries[3].equipment[1].height | 15 cm | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Zusatzzeile · general.md › entries[3].equipment[1].detail | 8 cm hoch | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Name · general.md › entries[3].equipment[2].name | Ikea VARDAGEN Topf | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Maß (Breite) · general.md › entries[3].equipment[2].width | ø 22 cm | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Maß (Höhe) · general.md › entries[3].equipment[2].height | 11 cm | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Zusatzzeile · general.md › entries[3].equipment[2].detail | gusseisen, 3 l | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 4 · Name · general.md › entries[3].equipment[3].name | Le Creuset ovaler Bräter | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 4 · Maß (Breite) · general.md › entries[3].equipment[3].width | 29 cm | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 4 · Zusatzzeile · general.md › entries[3].equipment[3].detail | gusseisen, 4,7 l | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Name · general.md › entries[3].equipment[4].name | Städter Toastform mit Deckel | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Maß (Breite) · general.md › entries[3].equipment[4].width | 21,5 cm | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Maß (Höhe) · general.md › entries[3].equipment[4].height | 11 cm | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Zusatzzeile · general.md › entries[3].equipment[4].detail | edelstahl, 2,36 l | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 6 · Name · general.md › entries[3].equipment[5].name | Starterglas | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 7 · Name · general.md › entries[3].equipment[6].name | Klinge | Entwurf |
-| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 8 · Name · general.md › entries[3].equipment[7].name | Küchenmaschine | Entwurf |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Frage · general.md › entries[3].question | Was brauche ich am Anfang? | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 1 · general.md › entries[3].answer | Man braucht eigentlich nicht viel. Gärkorb, Starterglas, Messer und Topf reichen für den Anfang völlig aus. Ich habe mir damals direkt ein Sauerteig-Starter-Kit gekauft, in dem schon alles drin war, und dazu einen Gusseisentopf. | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 2 · general.md › entries[3].answer | Gläser | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 3 · general.md › entries[3].answer | Was die Arbeit angenehmer macht, sind 2 bis 3 Gläser für den Starter, da tun es auch Joghurtgläser. | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 4 · general.md › entries[3].answer | Topf | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 5 · general.md › entries[3].answer | Als Topf habe ich mir damals einfach einen Gusseisentopf von Ikea geholt. Der kostet unter 50 € und macht seinen Job wirklich gut. Ich habe ehrlich gesagt keinen Unterschied zu einem Topf von Le Creuset gemerkt, außer dass der natürlich deutlich cooler aussieht, haha. | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 6 · general.md › entries[3].answer | Rühren und Kneten | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 7 · general.md › entries[3].answer | Den Danish Dough Whisk, also diesen Stab zum Umrühren, finde ich dagegen extrem unpraktisch und verwende ihn kaum. Ich rühre am Anfang lieber alles mit einem Löffel um und knete den Teig dann mit der Hand. | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 8 · general.md › entries[3].answer | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 9 · general.md › entries[3].answer | Gärkorb | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 10 · general.md › entries[3].answer | Einen Gärkorb würde ich mir von Anfang an holen. Zur Not tut es am Anfang aber auch eine Schüssel. Im Gärkorb kommt von allen Seiten Luft an den Teig, deshalb wird er nicht so klebrig wie in der Schüssel. | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Zwischenüberschrift 11 · general.md › entries[3].answer | Für den Anfang | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Antwort Absatz 12 · general.md › entries[3].answer | Zusammengefasst tun es für den Anfang ein Gärkorb und ein Glas für den Starter. Einen Gusseisentopf kannst du dir besorgen, wenn du merkst, dass dir das Backen Spaß macht. Vorher reicht auch eine Schale Wasser im Ofen, so wie beim Ciabatta. | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Name · general.md › entries[3].equipment[0].name | Gärkorb rund | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Maß (Breite) · general.md › entries[3].equipment[0].width | ø 22 cm | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 1 · Maß (Höhe) · general.md › entries[3].equipment[0].height | 9,5 cm | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Name · general.md › entries[3].equipment[1].name | Gärkorb oval | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Maß (Breite) · general.md › entries[3].equipment[1].width | 25 cm | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Maß (Höhe) · general.md › entries[3].equipment[1].height | 15 cm | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 2 · Zusatzzeile · general.md › entries[3].equipment[1].detail | 8 cm hoch | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Name · general.md › entries[3].equipment[2].name | Ikea VARDAGEN Topf | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Maß (Breite) · general.md › entries[3].equipment[2].width | ø 22 cm | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Maß (Höhe) · general.md › entries[3].equipment[2].height | 11 cm | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 3 · Zusatzzeile · general.md › entries[3].equipment[2].detail | gusseisen, 3 l | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 4 · Name · general.md › entries[3].equipment[3].name | Le Creuset ovaler Bräter | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 4 · Maß (Breite) · general.md › entries[3].equipment[3].width | 29 cm | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 4 · Zusatzzeile · general.md › entries[3].equipment[3].detail | gusseisen, 4,7 l | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Name · general.md › entries[3].equipment[4].name | Städter Toastform mit Deckel | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Maß (Breite) · general.md › entries[3].equipment[4].width | 21,5 cm | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Maß (Höhe) · general.md › entries[3].equipment[4].height | 11 cm | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 5 · Zusatzzeile · general.md › entries[3].equipment[4].detail | edelstahl, 2,36 l | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 6 · Name · general.md › entries[3].equipment[5].name | Starterglas | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 7 · Name · general.md › entries[3].equipment[6].name | Klinge | fertig |
+| Was ich gelernt habe · Thema „Erste Schritte“ · Equipment-Blatt · Teil 8 · Name · general.md › entries[3].equipment[7].name | Küchenmaschine | fertig |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Starter | fertig |
 | Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · general.md › entries[4].tag | grundlagen | fertig |
-| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[4].question | Woher bekomme ich einen Starter? | Entwurf |
-| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[4].answer | Ich habe meinen Starter bei der KEEK Bakkerij in Utrecht gekauft. Der Starter ist bereits über 10 Jahre alt. Das ist der einfachste und schnellste Weg, um an eine schon richtig aktive Sauerteigkultur zu kommen. | Entwurf |
-| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 2 · general.md › entries[4].answer | Ehrlich gesagt habe ich keine andere Möglichkeit getestet. Ich habe einfach einmal einen gekauft und pflege ihn seitdem. Ich würde dir also empfehlen, bei deiner Bäckerei vor Ort oder bei Freunden nachzufragen. | Entwurf |
+| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[4].question | Woher bekomme ich einen Starter? | fertig |
+| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[4].answer | Ich habe meinen Starter bei der KEEK Bakkerij in Utrecht gekauft. Der Starter ist bereits über 10 Jahre alt. Das ist der einfachste und schnellste Weg, um an eine schon richtig aktive Sauerteigkultur zu kommen. | fertig |
+| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 2 · general.md › entries[4].answer | Ehrlich gesagt habe ich keine andere Möglichkeit getestet. Ich habe einfach einmal einen gekauft und pflege ihn seitdem. Ich würde dir also empfehlen, bei deiner Bäckerei vor Ort oder bei Freunden nachzufragen. | fertig |
 | Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · general.md › entries[5].tag | grundlagen | fertig |
-| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[5].question | Da steht Flüssigkeit auf meinem Starter. Ist der kaputt? | Entwurf |
-| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[5].answer | Nein. Das ist ganz normal. Der Starter wurde einfach länger nicht gefüttert. Schütte einfach die Flüssigkeit weg und füttere ihn wie gewohnt. Es kann ein paar Fütterungen dauern, bis er wieder bei alter Stärke ist. Wenn er aber schimmelt oder rosa oder orange Stellen hat, solltest du ihn auf jeden Fall wegschmeißen. | Entwurf |
+| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[5].question | Da steht Flüssigkeit auf meinem Starter. Ist der kaputt? | fertig |
+| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[5].answer | Nein. Das ist ganz normal. Der Starter wurde einfach länger nicht gefüttert. Schütte einfach die Flüssigkeit weg und füttere ihn wie gewohnt. Es kann ein paar Fütterungen dauern, bis er wieder bei alter Stärke ist. Wenn er aber schimmelt oder rosa oder orange Stellen hat, solltest du ihn auf jeden Fall wegschmeißen. | fertig |
 | Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · general.md › entries[6].tag | fail | fertig |
-| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[6].question | Mein Starter ist zu früh fertig. | Entwurf |
-| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[6].answer | Wenn du nicht die Möglichkeit hast, den Starter später zu füttern, kannst du ihn auch einfach in einem höheren Verhältnis wie 1:5:5 füttern. Dadurch hat er mehr Futter und braucht entsprechend länger, bis er an seinem Peak ankommt. Bei so einem Verhältnis würde ich je nach Temperatur grob von 10–16 h ausgehen. Im Sommer schneller, im Winter langsamer. | Entwurf |
+| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[6].question | Mein Starter ist zu früh fertig. | fertig |
+| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[6].answer | Wenn du nicht die Möglichkeit hast, den Starter später zu füttern, kannst du ihn auch einfach in einem höheren Verhältnis wie 1:5:5 füttern. Dadurch hat er mehr Futter und braucht entsprechend länger, bis er an seinem Peak ankommt. Bei so einem Verhältnis würde ich je nach Temperatur grob von 10–16 h ausgehen. Im Sommer schneller, im Winter langsamer. | fertig |
 | Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · general.md › entries[7].tag | grundlagen | fertig |
-| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[7].question | Was ist Discard, und muss ich den wegwerfen? | Entwurf |
-| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[7].answer | Discard ist der Teil, der jedes Mal beim Füttern des Starters übrig bleibt. Man muss ihn nicht wegschmeißen, man kann ihn auch sammeln und für andere Rezepte verwenden. Damit habe ich allerdings selbst noch keine Erfahrung gemacht. | Entwurf |
-| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 2 · general.md › entries[7].answer | Schau einfach mal auf TikTok oder in Instagram-Reels. Das ist immer eine gute Inspirationsquelle für neue und ausgefallene Sauerteig-Rezepte. | Entwurf |
+| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[7].question | Was ist Discard, und muss ich den wegwerfen? | fertig |
+| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[7].answer | Discard ist der Teil, der jedes Mal beim Füttern des Starters übrig bleibt. Man muss ihn nicht wegschmeißen, man kann ihn auch sammeln und für andere Rezepte verwenden. Damit habe ich allerdings selbst noch keine Erfahrung gemacht. | fertig |
+| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 2 · general.md › entries[7].answer | Schau einfach mal auf TikTok oder in Instagram-Reels. Das ist immer eine gute Inspirationsquelle für neue und ausgefallene Sauerteig-Rezepte. | fertig |
 | Was ich gelernt habe · Thema „Starter“ · Frage · Markierung · general.md › entries[8].tag | grundlagen | fertig |
-| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[8].question | Welcher Teil des Starters kommt zurück in den Kühlschrank? | Entwurf |
-| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[8].answer | Ich möchte immer einen möglichst aktiven und gesunden Starter behalten. Deshalb nehme ich direkt beim Teigmischen eine kleine Menge vom aktiven Starter und füttere sie nochmal im Verhältnis 1:1:1. Dann lasse ich sie noch 1 h bei Raumtemperatur stehen, bevor sie in den Kühlschrank kommt. Dort lasse ich den Starter bis zu einer Woche, aber meistens brauche ich ihn eh schon vorher wieder. | Entwurf |
+| Was ich gelernt habe · Thema „Starter“ · Frage · general.md › entries[8].question | Welcher Teil des Starters kommt zurück in den Kühlschrank? | fertig |
+| Was ich gelernt habe · Thema „Starter“ · Antwort Absatz 1 · general.md › entries[8].answer | Ich möchte immer einen möglichst aktiven und gesunden Starter behalten. Deshalb nehme ich direkt beim Teigmischen eine kleine Menge vom aktiven Starter und füttere sie nochmal im Verhältnis 1:1:1. Dann lasse ich sie noch 1 h bei Raumtemperatur stehen, bevor sie in den Kühlschrank kommt. Dort lasse ich den Starter bis zu einer Woche, aber meistens brauche ich ihn eh schon vorher wieder. | fertig |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Teig & Gare | fertig |
 | Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[9].tag | tipp | fertig |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[9].question | Geht es beim Toast auch ohne Kochstück? | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[9].answer | Das Kochstück kannst du auch weglassen. Dann gibst du die 25 g Mehl und die 125 g Haferdrink einfach direkt mit in den Teig. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[9].question | Geht es beim Toast auch ohne Kochstück? | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[9].answer | Das Kochstück kannst du auch weglassen. Dann gibst du die 25 g Mehl und die 125 g Haferdrink einfach direkt mit in den Teig. | fertig |
 | Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[10].tag | faustregel | fertig |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[10].question | Woran erkenne ich, dass die Stockgare fertig ist? | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[10].answer | Vor allem am Volumen. Bei hellem Teig sind es etwa 50 % mehr, bei Vollkorn oder Saaten eher 30 bis 40 %. Focaccia und Ciabatta lasse ich länger gehen, wenn ich sie an einem Tag backe. Da darf der Teig etwa 70 % größer werden. Am einfachsten markierst du dir den Anfangsstand mit einem Klebeband am Gefäß. Außerdem ist der Teig dann schön gewölbt und hat am Rand und an der Oberfläche Blasen. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[10].question | Woran erkenne ich, dass die Stockgare fertig ist? | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[10].answer | Vor allem am Volumen. Bei hellem Teig sind es etwa 50 % mehr, bei Vollkorn oder Saaten eher 30 bis 40 %. Focaccia und Ciabatta lasse ich länger gehen, wenn ich sie an einem Tag backe. Da darf der Teig etwa 70 % größer werden. Am einfachsten markierst du dir den Anfangsstand mit einem Klebeband am Gefäß. Außerdem ist der Teig dann schön gewölbt und hat am Rand und an der Oberfläche Blasen. | fertig |
 | Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[11].tag | tipp | fertig |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[11].question | Mein Gärkorb ist eigentlich zu klein. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[11].answer | Wenn der Gärkorb schon von Beginn an mehr als zu zwei Dritteln gefüllt ist, wäre ich vorsichtig. Der Teig geht im Kühlschrank nochmal ein bisschen auf, und übergelaufener Teig im Kühlschrank macht keinen Spaß. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 2 · general.md › entries[11].answer | Du kannst dir aber auch einen Gärkorb aus einem Nudelsieb und einem gut bemehlten Küchentuch bauen. Das funktioniert genauso. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 3 · general.md › entries[11].answer | Zur Not geht auch eine Schüssel, so habe ich auch angefangen. Leg am besten auch da ein gut bemehltes Küchentuch rein. Ohne Tuch bleibt der Teig klebrig und lässt sich schlecht stürzen und einschneiden. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[11].question | Mein Gärkorb ist eigentlich zu klein. | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[11].answer | Wenn der Gärkorb schon von Beginn an mehr als zu zwei Dritteln gefüllt ist, wäre ich vorsichtig. Der Teig geht im Kühlschrank nochmal ein bisschen auf, und übergelaufener Teig im Kühlschrank macht keinen Spaß. | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 2 · general.md › entries[11].answer | Du kannst dir aber auch einen Gärkorb aus einem Nudelsieb und einem gut bemehlten Küchentuch bauen. Das funktioniert genauso. | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 3 · general.md › entries[11].answer | Zur Not geht auch eine Schüssel, so habe ich auch angefangen. Leg am besten auch da ein gut bemehltes Küchentuch rein. Ohne Tuch bleibt der Teig klebrig und lässt sich schlecht stürzen und einschneiden. | fertig |
 | Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[12].tag | fail | fertig |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[12].question | Der Teig klebt am Gärkorb fest. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[12].answer | Ist mir am Anfang auch oft passiert. Bemehl den Gärkorb richtig großzügig, genauso wie den Topf. Lieber etwas zu viel Mehl als zu wenig, es darf gerne überall eine richtige Schicht sein. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 2 · general.md › entries[12].answer | Durch die Feuchtigkeit im Kühlschrank ist die Gefahr groß, dass der Teig am Gärkorb hängen bleibt. Und nichts ist ärgerlicher, als wenn ein perfektes Brot im letzten Schritt beim Stürzen in den Topf aufreißt. | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 3 · general.md › entries[12].answer | Hab keine Angst vor zu viel Mehl. Nach dem Backen kannst du es ganz einfach wieder abklopfen. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[12].question | Der Teig klebt am Gärkorb fest. | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[12].answer | Ist mir am Anfang auch oft passiert. Bemehl den Gärkorb richtig großzügig, genauso wie den Topf. Lieber etwas zu viel Mehl als zu wenig, es darf gerne überall eine richtige Schicht sein. | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 2 · general.md › entries[12].answer | Durch die Feuchtigkeit im Kühlschrank ist die Gefahr groß, dass der Teig am Gärkorb hängen bleibt. Und nichts ist ärgerlicher, als wenn ein perfektes Brot im letzten Schritt beim Stürzen in den Topf aufreißt. | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 3 · general.md › entries[12].answer | Hab keine Angst vor zu viel Mehl. Nach dem Backen kannst du es ganz einfach wieder abklopfen. | fertig |
 | Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[13].tag | grundlagen | fertig |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[13].question | Mild oder sauer, woran liegt das? | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[13].answer | Es kommt immer darauf an. Als grobe Regel kann man sich aber merken, dass ein Teig, der warm und kurz geht, eher mild wird. Geht er lange und kalt, zum Beispiel über Nacht im Kühlschrank, wird das Brot saurer und aromatischer. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[13].question | Mild oder sauer, woran liegt das? | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[13].answer | Es kommt immer darauf an. Als grobe Regel kann man sich aber merken, dass ein Teig, der warm und kurz geht, eher mild wird. Geht er lange und kalt, zum Beispiel über Nacht im Kühlschrank, wird das Brot saurer und aromatischer. | fertig |
 | Was ich gelernt habe · Thema „Teig & Gare“ · Frage · Markierung · general.md › entries[14].tag | grundlagen | fertig |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[14].question | Wie wird das Brot fluffiger? | Entwurf |
-| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[14].answer | Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres helles Weizenmehl gebracht. Welche Mehle ich benutze, steht auf der [Mehl-Seite](/mehl/). Wichtig ist aber auch die Gare. Wenn der Teig zu kurz oder zu lang geht, wird das Brot nicht so locker. | Entwurf |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Frage · general.md › entries[14].question | Wie wird das Brot fluffiger? | fertig |
+| Was ich gelernt habe · Thema „Teig & Gare“ · Antwort Absatz 1 · general.md › entries[14].answer | Da gibt es viele Einflussfaktoren. Den größten Effekt hat bei mir ein eiweißreicheres helles Weizenmehl gebracht. Welche Mehle ich benutze, steht auf der [Mehl-Seite](/mehl/). Wichtig ist aber auch die Gare. Wenn der Teig zu kurz oder zu lang geht, wird das Brot nicht so locker. | fertig |
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Backen & Aufbewahren | fertig |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[15].tag | fail | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[15].question | Der Toast geht in der Form nicht bis zum Deckel auf. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[15].answer | Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[15].question | Der Toast geht in der Form nicht bis zum Deckel auf. | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[15].answer | Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied. | fertig |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[16].tag | faustregel | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[16].question | Wie viel soll das Brot im Ofen noch aufgehen? | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[16].answer | Je nach Brotsorte etwa 20 bis 50 %. Ein helles Weizenbrot geht eher mehr auf, Brote mit Vollkorn oder Saaten eher weniger. Das meiste passiert direkt in den ersten 15 bis 20 Minuten. Sobald du den Deckel abnimmst, siehst du also direkt, ob es geklappt hat. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[16].question | Wie viel soll das Brot im Ofen noch aufgehen? | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[16].answer | Je nach Brotsorte etwa 20 bis 50 %. Ein helles Weizenbrot geht eher mehr auf, Brote mit Vollkorn oder Saaten eher weniger. Das meiste passiert direkt in den ersten 15 bis 20 Minuten. Sobald du den Deckel abnimmst, siehst du also direkt, ob es geklappt hat. | fertig |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[17].tag | fail | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[17].question | Mein Brot geht im Ofen kaum auf. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[17].answer | Wenn man danach googelt, heißt es immer gleich Übergare oder ein zu inaktiver Starter. Das kann natürlich sein, war bei mir aber in den seltensten Fällen das Problem. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 2 · general.md › entries[17].answer | Bei mir lag es meistens daran, dass mein Teig nicht genug Spannung hatte und im Topf eher in die Breite ging, als schön nach oben aufzugehen. Deshalb forme ich ihn erst vor, lasse ihn kurz ruhen und forme ihn dann richtig straff. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 3 · general.md › entries[17].answer | Außerdem sollte man gerade bei Broten mit viel Vollkorn oder Saaten nicht zu viel erwarten. Die gehen in der Regel nicht so weit auf wie ein reines Weizenbrot. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[17].question | Mein Brot geht im Ofen kaum auf. | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[17].answer | Wenn man danach googelt, heißt es immer gleich Übergare oder ein zu inaktiver Starter. Das kann natürlich sein, war bei mir aber in den seltensten Fällen das Problem. | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 2 · general.md › entries[17].answer | Bei mir lag es meistens daran, dass mein Teig nicht genug Spannung hatte und im Topf eher in die Breite ging, als schön nach oben aufzugehen. Deshalb forme ich ihn erst vor, lasse ihn kurz ruhen und forme ihn dann richtig straff. | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 3 · general.md › entries[17].answer | Außerdem sollte man gerade bei Broten mit viel Vollkorn oder Saaten nicht zu viel erwarten. Die gehen in der Regel nicht so weit auf wie ein reines Weizenbrot. | fertig |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[18].tag | faustregel | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[18].question | Woran erkenne ich, dass das Brot fertig ist? | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[18].answer | Nach dem Backen drehe ich den Laib um und klopfe auf den Boden. Klingt er hohl, ist das Brot fertig. Falls nicht, schieb es einfach nochmal kurz in den Ofen. Die Farbe ist nur ein grober Hinweis, zu dunkel sollte es nicht werden. Sicher geht es mit einem Thermometer, vor allem bei großen Laiben. Im Kern sollte es dann etwa 96 bis 98 °C haben. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[18].question | Woran erkenne ich, dass das Brot fertig ist? | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[18].answer | Nach dem Backen drehe ich den Laib um und klopfe auf den Boden. Klingt er hohl, ist das Brot fertig. Falls nicht, schieb es einfach nochmal kurz in den Ofen. Die Farbe ist nur ein grober Hinweis, zu dunkel sollte es nicht werden. Sicher geht es mit einem Thermometer, vor allem bei großen Laiben. Im Kern sollte es dann etwa 96 bis 98 °C haben. | fertig |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[19].tag | fail | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[19].question | Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht. | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[19].answer | Bei mir lag das meistens daran, dass ich es nicht abwarten konnte und das Brot zu früh angeschnitten habe, oder dass es noch nicht ganz durch war. Das Auskühlen ist wirklich wichtig, dabei entweicht noch einiges an Feuchtigkeit aus dem Brot. Falls das nichts bringt, kannst du auch versuchen, den Deckel im Ofen ein paar Minuten früher abzunehmen. Denn solange der Deckel drauf ist, entweicht kaum Feuchtigkeit. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[19].question | Die Krume ist feucht und klebrig, obwohl die Kruste perfekt aussieht. | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[19].answer | Bei mir lag das meistens daran, dass ich es nicht abwarten konnte und das Brot zu früh angeschnitten habe, oder dass es noch nicht ganz durch war. Das Auskühlen ist wirklich wichtig, dabei entweicht noch einiges an Feuchtigkeit aus dem Brot. Falls das nichts bringt, kannst du auch versuchen, den Deckel im Ofen ein paar Minuten früher abzunehmen. Denn solange der Deckel drauf ist, entweicht kaum Feuchtigkeit. | fertig |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[20].tag | tipp | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[20].question | Wie halte ich mein Brot länger frisch? | Entwurf |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[20].answer | Wenn ich mein Brot nicht innerhalb der nächsten 2 bis 3 Tage aufbrauche, schneide ich es in Scheiben und friere sie ein. Dann einfach wieder auftauen, kurz in der Pfanne, im Toaster oder im Airfryer warm machen, und man hat wieder ein (fast) perfektes, frisches Brot. Ganz wie frisch gebacken ist es natürlich nicht. Der Unterschied ist aber wirklich klein, und im Alltag ist es so viel praktischer. | Entwurf |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[20].question | Wie halte ich mein Brot länger frisch? | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[20].answer | Wenn ich mein Brot nicht innerhalb der nächsten 2 bis 3 Tage aufbrauche, schneide ich es in Scheiben und friere sie ein. Dann einfach wieder auftauen, kurz in der Pfanne, im Toaster oder im Airfryer warm machen, und man hat wieder ein (fast) perfektes, frisches Brot. Ganz wie frisch gebacken ist es natürlich nicht. Der Unterschied ist aber wirklich klein, und im Alltag ist es so viel praktischer. | fertig |
 
 ## Starter
 
 Seite /starter/.
 
-46 Texte: 38 fertig, 8 Entwurf, 0 TODO(valentin).
+46 Texte: 40 fertig, 6 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -365,8 +362,8 @@ Seite /starter/.
 | Typenschild · Art (zwei Zeilen) · TypePlate.astro › KIND | sauerteigkultur / weizen | fertig |
 | Typenschild · Feldnamen · TypePlate.astro › FIELD_LABELS | angesetzt / mehl / fütterung / rhythmus / lagerung | fertig |
 | Typenschild · Feld "rhythmus" · TypePlate.astro › FEEDING_RHYTHM | alle 5–7 tage | fertig |
-| Typenschild · vorgelesen · TypePlate.astro › DRAFT_NAME | Typenschild ST-00 | Entwurf |
-| Kultur (Mikroskop-Bild) · Bildunterschrift · CultureField.astro › DRAFT_CAPTION | Weizensauerteig unter dem Mikroskop, als Schema: Hefezellen und Milchsäurebakterien, ungefähr im echten Größenverhältnis. | Entwurf |
+| Typenschild · vorgelesen · TypePlate.astro › PLATE_NAME | Typenschild ST-00 | fertig |
+| Kultur (Mikroskop-Bild) · vorgelesen · CultureField.astro › TEXT_ALTERNATIVE | Der Starter unter dem Mikroskop, als Schema: wenige große, ovale Hefezellen zwischen vielen kleinen Stäbchen, den Milchsäurebakterien. Hefe lässt das Brot aufgehen, Milchsäurebakterien machen es sauer. Maßstab: 10 µm. | fertig |
 | Hauptteil · Überschrift · starter.astro | So füttere ich ihn | fertig |
 | Hauptteil · Abschnitt 1 · Überschrift · st-00-starter.md › sections[0].heading | Was 1:1:1 heißt | Entwurf |
 | Hauptteil · Abschnitt 1 · Absatz 1 · st-00-starter.md › sections[0].body[0] | 1:1:1 sind Anteile von Starter, Mehl und Wasser. Zum Beispiel 50 g Starter, 50 g Mehl und 50 g Wasser. Ein höheres Verhältnis, z. B. 1:3:3, füttere ich ab und zu, wenn es sehr warm ist oder ich erst zu einem späteren Zeitpunkt backen will. | fertig |
@@ -390,7 +387,7 @@ Seite /starter/.
 
 Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
 
-86 Texte: 61 fertig, 25 Entwurf, 0 TODO(valentin).
+86 Texte: 68 fertig, 18 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -407,7 +404,7 @@ Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
 | Übergang Einleitung → 01 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.introToOrigin | zuerst das mehl selbst: wo ich es kaufe | Entwurf |
 | Kapitel 01 · Überschrift · site.ts › FLOUR_PAGE.chapters.origin.title | Woher meine Mehle kommen | Entwurf |
 | Kapitel 01 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.origin.sub | wo ich mein Mehl kaufe, jedes Mehl mit seinem Eiweiß und wofür ich es nehme | Entwurf |
-| Mehle · flours.yaml › intro | Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g. | Entwurf |
+| Mehle · flours.yaml › intro | Das sind die Mehle, die ich gerade benutze. Alle Werte sind pro 100 g. | fertig |
 | Mehle · flours.yaml › groups[0].heading (Karte, mit Mühlenvideo) | MOLEN DE WINDOTTER | fertig |
 | Mehle · flours.yaml › groups[0].flours[0] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | T55 / 14,1 g Eiweiß | fertig |
 | Mehle · flours.yaml › groups[0].flours[0].description | Mit Weizengluten aufgestärkt, mein stärkstes Mehl. Gut für Ciabatta, Focaccia und Toast. | fertig |
@@ -429,10 +426,10 @@ Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
 | Mehle · flours.yaml › groups[2].flours[1].description | Bis ca. 30 % im Brot. | fertig |
 | Mehle · flours.yaml › groups[2].flours[2] (Name / Eiweiß; Ballaststoffe nicht angezeigt) | Roggenvollkorn / 9,5 g Eiweiß | fertig |
 | Mehle · flours.yaml › groups[2].flours[2].description | Viel Aroma, hält das Brot lange saftig. Zum Füttern vom Starter und für 10–20 % im Brot. | fertig |
-| Mehle · flours.yaml › finePrint (Kleingedrucktes unter den Karten) | Wie stark ein helles Weizenmehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich helle Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu. | Entwurf |
+| Mehle · flours.yaml › finePrint (Kleingedrucktes unter den Karten) | Wie stark ein helles Weizenmehl ist, zeigt das Eiweiß und nicht die Type. Für Brot nehme ich helle Mehle ab 11 g, für eine höhere Hydration 12 bis 14 g. Vollkorn zieht mehr Wasser und gärt schneller, deshalb gebe ich dort ein paar Gramm Wasser mehr dazu. | fertig |
 | Mehle · Notiz neben dem Mühlen-Video · FlourTable.astro | hier wird das mehl noch ganz traditionell gemahlen | fertig |
 | Sieb-Zeichnung · Wörter · SieveDiagram.astro › PART_LABELS / sieveDiagram.ts | mehlkörper / schale / keimling / gemahlen / fein gesiebt / grob gesiebt / ungesiebt | fertig |
-| Kopf · Sieb-Film · vorgelesen · flour-page/SieveFilm.astro | Gezeichnetes Sieb: Mehl fällt durch und bildet unten einen Hügel, die Kleie bleibt im Sieb. | Entwurf |
+| Kopf · Sieb-Film · vorgelesen · flour-page/SieveFilm.astro | Gezeichnetes Sieb: Mehl fällt durch und bildet unten einen Hügel, die Kleie bleibt im Sieb. | fertig |
 | Übergang 01 → 02 (Handschrift, mit Marke „entwurf“) · site.ts › FLOUR_PAGE.transitions.originToMenu | aus diesen mehlen backe ich meine brote | Entwurf |
 | Kapitel 02 · Überschrift · site.ts › FLOUR_PAGE.chapters.menu.title | Was ich daraus backe | Entwurf |
 | Kapitel 02 · Halbsatz (mit Marke „entwurf“) · site.ts › FLOUR_PAGE.chapters.menu.sub | jede Mehlmischung mit dem Brot, das daraus wird, und wie es schmeckt | Entwurf |
@@ -475,10 +472,10 @@ Seite /mehl/. Bis 2026-12-21 das Blatt „Alles zum Mehl“ auf der Startseite.
 | Mehl-Vorrat · Über den Tüten · FlourFinder.astro | ich habe zu hause | Entwurf |
 | Mehl-Vorrat · Tüten, Etiketten (auch im Mehl-Block der Startseite) · flourMixes.ts | T55/T65/550 S-Fit / 1050 / Weizenvollkorn / Dinkelvollkorn / Roggenvollkorn | fertig |
 | Mehl-Vorrat · Zählzeile (vorgelesen) · FlourFinder.astro | kann ich backen: ‹n› von ‹alle› | Entwurf |
-| Mehl-Vorrat · Variante geht nicht (vorgelesen) · FlourFinder.astro | fehlt: ‹mehle› | Entwurf |
-| Mehl-Vorrat · Augen-Symbol (Touch), vorgelesen · BreadList.astro | Foto von ‹brot› ansehen | Entwurf |
-| Mehl-Vorrat · Foto-Overlay, Foto (vorgelesen) · breadPhotoOverlay.ts | Foto: ‹brot› | Entwurf |
-| Mehl-Vorrat · Foto-Overlay, X (vorgelesen) · BreadList.astro | Schließen | Entwurf |
+| Mehl-Vorrat · Variante geht nicht (vorgelesen) · FlourFinder.astro | fehlt: ‹mehle› | fertig |
+| Mehl-Vorrat · Augen-Symbol (Touch), vorgelesen · BreadList.astro | Foto von ‹brot› ansehen | fertig |
+| Mehl-Vorrat · Foto-Overlay, Foto (vorgelesen) · breadPhotoOverlay.ts | Foto: ‹brot› | fertig |
+| Mehl-Vorrat · Foto-Overlay, X (vorgelesen) · BreadList.astro | Schließen | fertig |
 | Mehl-Vorrat · Foto am Namen ohne Foto · PhotoPlaceholder.astro | foto folgt | fertig |
 
 ## BR-01 Weizenbrot
@@ -1770,7 +1767,7 @@ Seite für Adressen, die es nicht gibt.
 | Große Zahl · 404.astro | 404 | fertig |
 | Überschrift · site.ts › SITE_NOTES.notFound.title | Diese Seite ist nicht aufgegangen. | fertig (bestätigen) |
 | Text · site.ts › SITE_NOTES.notFound.lead | Passiert mir auch manchmal. Alle Rezepte, die funktionieren, findest du auf der Startseite. | fertig (bestätigen) |
-| Knopf · site.ts › SITE_NOTES.notFound.button | Zu allen Rezepten | fertig (bestätigen) |
+| Knopf · site.ts › SITE_NOTES.notFound.button | Zu allen Rezepten | fertig |
 | Zeichnung · Maß links (gestrichelter Umriss) · 404.astro | soll | Entwurf |
 | Zeichnung · Maß rechts (der flache Laib) · 404.astro | ist | Entwurf |
 
@@ -1778,7 +1775,7 @@ Seite für Adressen, die es nicht gibt.
 
 Seite /impressum/ (noindex). Seit N8-08 (Valentin, 2026-12-22) stehen die Angaben in einem Schriftfeld, ein Feld je Angabe. Das Feld „anschrift“ steht nur, wenn es das Anschrift-Bild gibt. Ohne Mailadresse steht im Feld „kontakt“ Absatz 2 statt Absatz 1.
 
-12 Texte: 5 fertig, 6 Entwurf, 1 TODO(valentin).
+12 Texte: 11 fertig, 0 Entwurf, 1 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -1786,14 +1783,14 @@ Seite /impressum/ (noindex). Seit N8-08 (Valentin, 2026-12-22) stehen die Angabe
 | Beschreibung · impressum.astro | Wer hinter pH4 steht. | fertig |
 | Hero · Code · impressum.astro | MStV | fertig |
 | Hero · Titel · impressum.astro | Impressum | fertig |
-| Schriftfeld „verantwortlich“ · Feldname · impressum.astro | verantwortlich | Entwurf |
-| Schriftfeld „verantwortlich“ · Inhalt · impressum.astro | Valentin Stoll | Entwurf |
-| Schriftfeld „anschrift“ · Feldname · impressum.astro | anschrift | Entwurf |
+| Schriftfeld „verantwortlich“ · Feldname · impressum.astro | verantwortlich | fertig |
+| Schriftfeld „verantwortlich“ · Inhalt · impressum.astro | Valentin Stoll | fertig |
+| Schriftfeld „anschrift“ · Feldname · impressum.astro | anschrift | fertig |
 | Schriftfeld „anschrift“ · Inhalt · impressum.astro | (nur mit Anschrift-Bild:) Anschrift als Bild, Alternativtext siehe unten | fertig |
-| Schriftfeld „kontakt“ · Feldname · impressum.astro | kontakt | Entwurf |
+| Schriftfeld „kontakt“ · Feldname · impressum.astro | kontakt | fertig |
 | Schriftfeld „kontakt“ · Inhalt · Absatz 1 · impressum.astro | Du erreichst mich per E-Mail unter TODO(valentin): E-Mail-Adresse. (nur mit Anschrift-Bild:) Die Anschrift steht oben als Bild; als Text schicke ich sie dir gern per E-Mail. | TODO(valentin) |
-| Schriftfeld „kontakt“ · Inhalt · Absatz 2 · impressum.astro | Eine E-Mail-Adresse für den Kontakt folgt. | Entwurf |
-| Anschrift als Bild · Alternativtext · config.ts › IMPRINT_ADDRESS_ALT | Postanschrift von Valentin Stoll, als Bild | Entwurf |
+| Schriftfeld „kontakt“ · Inhalt · Absatz 2 · impressum.astro | Eine E-Mail-Adresse für den Kontakt folgt. | fertig |
+| Anschrift als Bild · Alternativtext · config.ts › IMPRINT_ADDRESS_ALT | Postanschrift von Valentin Stoll, als Bild | fertig |
 
 ## Datenschutz
 
