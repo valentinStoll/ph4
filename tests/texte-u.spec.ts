@@ -198,3 +198,113 @@ test('the long names stand on one line of the tag, a step smaller', async ({ pag
     expect(shown.gapToBread, `${slug}: name and bread do not touch`).toBeGreaterThanOrEqual(4);
   }
 });
+
+// Line-break pass (same message: "alles nochmal auf Umbrüche prüfen, vor allem
+// am Handy"). No word of Valentin's changes; only where a line may break.
+
+test('home list: a long name is whole on one line of its row on narrow screens', async ({
+  page,
+}, testInfo) => {
+  test.skip(isMobile(testInfo.project.name), 'the phones have their own name size');
+  for (const width of [768, 820, 900, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(basePath());
+    await page.evaluate(() => document.fonts.ready);
+    const rows = await page.locator('.recipe-row').evaluateAll((list) =>
+      list.map((row) => {
+        const name = row.querySelector('.recipe-row__name')!;
+        const box = name.getBoundingClientRect();
+        return {
+          name: name.textContent!.trim(),
+          lines: Math.round(box.height / (parseFloat(getComputedStyle(name).fontSize) * 0.82)),
+          over: box.right - row.getBoundingClientRect().right,
+          size: parseFloat(getComputedStyle(name).fontSize),
+        };
+      }),
+    );
+    expect(rows).toHaveLength(7);
+    for (const row of rows) {
+      expect(row.lines, `${width}px ${row.name}`).toBe(1);
+      expect(row.over, `${width}px ${row.name} ends inside its row`).toBeLessThanOrEqual(0);
+    }
+    // From 1024px on every name has the full size again.
+    if (width === 1024) expect(new Set(rows.map((row) => row.size)).size).toBe(1);
+  }
+});
+
+test('footer: the recipe names break only between their words', async ({ page }, testInfo) => {
+  await page.goto(`${basePath()}rezepte/br-03-weizenroggenbrot/`);
+  await page.evaluate(() => document.fonts.ready);
+  const widths = isMobile(testInfo.project.name) ? [390, 360] : [1512, 1280, 1024, 768];
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    const names = await page.locator('.site-footer__name').evaluateAll((list) =>
+      list.map((name) => {
+        const range = document.createRange();
+        range.selectNodeContents(name);
+        return {
+          text: name.textContent!.trim(),
+          hyphens: getComputedStyle(name).hyphens,
+          lines: new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size,
+          cut: name.scrollWidth - name.clientWidth,
+        };
+      }),
+    );
+    for (const name of names) {
+      expect(name.hyphens, name.text).toBe('manual');
+      // Wide layout and 390px: one line. At 360px a long name may take two.
+      if (width !== 360) expect(name.lines, `${width}px ${name.text}`).toBe(1);
+    }
+    expect(names.map((name) => name.text)).toContain('Weizen\u00ADroggenbrot');
+    expect(names.map((name) => name.text)).toContain('Halb\u00ADvollkornbrot');
+    const title = page.locator('.site-footer__field dd').nth(1);
+    expect(await title.textContent()).toBe('Weizen\u00ADroggenbrot');
+  }
+});
+
+test('"S-Fit" and "12 %" never break apart', async ({ page }) => {
+  await page.goto(`${basePath()}rezepte/br-05-sauerteig-toast/`);
+  const flours = await page.locator('.recipe-toggles__flours').allTextContents();
+  expect(flours.join(' ')).toContain('S-\u2060Fit');
+  expect(flours.join(' ')).not.toMatch(/S-Fit/);
+  await page.goto(`${basePath()}rezepte/br-06-focaccia/`);
+  const parts = (await page.locator('.parts-list').first().textContent()) ?? '';
+  expect(parts).toMatch(/12\u00A0%/);
+});
+
+test('nav menu: every recipe name is whole on its line on narrow phones', async ({
+  page,
+}, testInfo) => {
+  test.skip(!isMobile(testInfo.project.name), 'the phone menu');
+  for (const width of [360, 320]) {
+    await page.setViewportSize({ width, height: 700 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(basePath());
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('[data-morph-nav-toggle]').click();
+    await expect(page.locator('.morph-nav__link').first()).toBeVisible();
+    const links = await page.locator('.morph-nav__link').evaluateAll((list) =>
+      list.map((link) => {
+        // The name is the link's own text (the code before it is an element).
+        const nameNode = [...link.childNodes].find(
+          (node) => node.nodeType === Node.TEXT_NODE && node.textContent!.trim() !== '',
+        )!;
+        const range = document.createRange();
+        range.selectNodeContents(nameNode);
+        const rects = [...range.getClientRects()].filter((rect) => rect.width > 0);
+        const panel = link.closest('.morph-nav')!.getBoundingClientRect();
+        return {
+          text: link.textContent!.replace(/\s+/g, ' ').trim(),
+          lines: new Set(rects.map((rect) => Math.round(rect.top))).size,
+          // 8px: the name moves in by that much when touched.
+          room: panel.right - Math.max(...rects.map((rect) => rect.right)) - 8,
+        };
+      }),
+    );
+    expect(links.length).toBeGreaterThanOrEqual(7);
+    for (const link of links) {
+      expect(link.lines, `${width}px ${link.text}`).toBe(1);
+      expect(link.room, `${width}px ${link.text}`).toBeGreaterThanOrEqual(0);
+    }
+  }
+});

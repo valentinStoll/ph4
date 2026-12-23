@@ -321,7 +321,13 @@ test.describe('M-03 type scale', () => {
     await page.goto(`${basePath()}rezepte/br-03-weizenroggenbrot/`);
     expect(await sizeOf('.sh__end')).toBe('16px');
     // The Schriftfeld is the smaller hang tag since 2026-12-20: its name is 20px.
+    // Text revision (agent U, 2026-12-23; Valentin: the new names "sind länger
+    // als die alten"): a long name takes the next step down, 16px, so it stays
+    // on one line beside the bread (tests/texte-u.spec.ts).
+    expect(await sizeOf('.title-block__object')).toBe('16px');
+    await page.goto(`${basePath()}rezepte/br-01-weizenbrot/`);
     expect(await sizeOf('.title-block__object')).toBe('20px');
+    await page.goto(`${basePath()}rezepte/br-03-weizenroggenbrot/`);
     // "Weizenroggenbrot" stays on one line in the title block.
     const lineCount = await page
       .locator('.title-block__object')

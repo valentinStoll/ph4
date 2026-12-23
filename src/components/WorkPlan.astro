@@ -533,6 +533,9 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
     color: var(--pencil);
     transform: rotate(-1.5deg);
     transform-origin: left center;
+    /* Where it needs two lines (phones), no word stands alone on the second
+     * ("Geh nach dem Teig, nicht nach der" / "Uhr."). */
+    text-wrap: balance;
   }
 
   /* Mobile: phase as a heading line, AG number left, duration below the text. */

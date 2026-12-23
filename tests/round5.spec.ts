@@ -100,11 +100,12 @@ test.describe('3. recipes and flour variants', () => {
       'Weißbrot',
       'Landbrot',
     ]);
-    await expect(variantButtons(page).locator('.recipe-toggles__flours')).toHaveText([
-      'T65 + T55',
-      '550 S-Fit',
-      '550 S-Fit + 1050',
-    ]);
+    // Line-break pass (agent U, 2026-12-23; Valentin: "alles nochmal auf Umbrüche
+    // prüfen, vor allem am Handy"): the flour line carries a word joiner after
+    // the hyphen, as the parts list does, so "S-Fit" never breaks.
+    await expect(variantButtons(page).locator('.recipe-toggles__flours')).toHaveText(
+      ['T65 + T55', '550 S-Fit', '550 S-Fit + 1050'].map(glueHyphens),
+    );
     const rows = await page
       .locator('.parts-list__table[data-variant="malzig"]')
       .first()
@@ -969,7 +970,7 @@ test.describe('35. light flours as one entry', () => {
     await open(page, 'rezepte/br-02-halbvollkornbrot/');
     await expect(
       page.locator('.recipe-toggles [data-axis="basis"][data-value="mild"]'),
-    ).toContainText('T65/T55/550 S-Fit');
+    ).toContainText(glueHyphens('T65/T55/550 S-Fit'));
     await page.locator('.recipe-toggles [data-axis="basis"][data-value="mild"]').click();
     // Valentin's answer (round 7): amounts confirmed, no TODO marker.
     // Design round M-15: parts list names carry a word joiner after the hyphen.

@@ -194,6 +194,19 @@
   .morph-nav__panel {
     padding: 10px 14px 14px;
   }
+
+  /* Narrow phones: every name stays whole on its line, also moved in by its
+   * 8px when touched ("Weizenroggenbrot" ended 5px before the edge at 360px
+   * and was cut off below). Room for a name: the panel less its padding, the
+   * code (48px), the gap (12px) and the 8px; a sign of the display face is
+   * at most 0.48em wide (as in RecipeToggles). All names share the size. */
+  .morph-nav__link {
+    font-size: min(
+      var(--fs-display-m),
+      (var(--morph-open-width) - 2 * var(--morph-border) - 96px) /
+        (var(--morph-name-signs, 16) * 0.48)
+    );
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

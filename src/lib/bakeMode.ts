@@ -259,7 +259,12 @@ export function initBakeMode(dialog: HTMLDialogElement): PageInitCleanup | void 
       line.textContent = factorHint.textContent;
       words.append(line);
     }
-    const duration = row.querySelector('.work-plan__duration')?.textContent?.trim();
+    // The cell holds the duration and, in a block of its own, its hand note
+    // ("bei etwa 22 °C"): one line here, a space between the two.
+    const duration = [...(row.querySelector('.work-plan__duration')?.childNodes ?? [])]
+      .map((part) => part.textContent?.trim() ?? '')
+      .filter(Boolean)
+      .join(' ');
     if (duration) {
       const line = document.createElement('p');
       line.className = 'bake-mode__duration';

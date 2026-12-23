@@ -38,11 +38,13 @@ const entries: NavEntry[] = [
     unpublished: !data.published,
   })),
 ];
+/** Signs of the longest name: narrow phones set the list as small as it needs. */
+const longestNameSigns = Math.max(...entries.map((entry) => entry.title.length));
 ---
 
 <header class="site-header">
   <nav aria-label="Hauptnavigation">
-    <div class="morph-nav">
+    <div class="morph-nav" style={`--morph-name-signs: ${longestNameSigns}`}>
       <div class="morph-nav__frame morph-nav__frame--closed">
         <div class="morph-nav__bar">
           <a class="morph-nav__wordmark t-stencil" href={homeHref} aria-label="pH4, zur Startseite">

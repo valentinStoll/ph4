@@ -20,6 +20,7 @@
  */
 import { GITHUB_URL } from '../config';
 import { BUILD_STAND, getSiteSheets, isHomePath, sheetAt } from '../lib/sheets';
+import { titleWithBreaks } from '../lib/titleBreaks';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -83,7 +84,7 @@ const PH_MARK = 4;
         {fields.map(([label, value]) => (
           <div class="site-footer__field">
             <dt>{label}</dt>
-            <dd>{value}</dd>
+            <dd>{titleWithBreaks(value)}</dd>
           </div>
         ))}
       </dl>
@@ -98,7 +99,7 @@ const PH_MARK = 4;
                 <span class="site-footer__code" aria-hidden="true">
                   {sheet.code}
                 </span>
-                <span class="site-footer__name">{sheet.title}</span>
+                <span class="site-footer__name">{titleWithBreaks(sheet.title)}</span>
               </a>
             </li>
           ))}
@@ -226,7 +227,9 @@ const PH_MARK = 4;
   .site-footer__sheets {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap: 0 var(--space-m);
+    /* 20px: five columns at 1512px are then wide enough for the longest
+     * names ("weizenroggenbrot" was 2px too wide and broke). */
+    gap: 0 var(--space-s);
     margin-top: 4px;
     list-style: none;
   }
@@ -256,10 +259,13 @@ const PH_MARK = 4;
     white-space: nowrap;
   }
 
+  /* A name stands on one line. In the two narrow columns of a phone a long
+   * one breaks between its words (src/lib/titleBreaks.ts: "halb-" /
+   * "vollkornbrot"), not where automatic hyphenation would. */
   .site-footer__name {
     min-width: 0;
-    hyphens: auto;
-    overflow-wrap: anywhere;
+    hyphens: manual;
+    white-space: nowrap;
   }
 
   .site-footer__links-cell {
@@ -315,13 +321,14 @@ const PH_MARK = 4;
       padding-left: 14px;
     }
 
-    /* Narrow fields: a long title breaks instead of being cut. */
+    /* Narrow fields: a long title breaks instead of being cut, a recipe
+     * name between its words ("Weizen-" / "roggenbrot", titleBreaks.ts). */
     .site-footer__field dd {
       font-size: var(--fs-display-s);
       white-space: normal;
       text-overflow: clip;
       overflow-wrap: break-word;
-      hyphens: auto;
+      hyphens: manual;
     }
 
     .site-footer__body {
@@ -335,6 +342,11 @@ const PH_MARK = 4;
     .site-footer__sheets {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 0 var(--space-xs);
+    }
+
+    .site-footer__name {
+      overflow-wrap: anywhere;
+      white-space: normal;
     }
 
     .site-footer__sheets a,

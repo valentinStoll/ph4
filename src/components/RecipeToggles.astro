@@ -16,6 +16,7 @@
  * Brot?" stands under the variant description (FlourOverviewNote), no
  * longer at the boxes.
  */
+import { glueHyphens } from '../lib/typography';
 
 interface ToggleOption {
   id: string;
@@ -132,7 +133,10 @@ function tightClass(group: Group): string | undefined {
               }
             >
               <span class="recipe-toggles__name">{option.label}</span>
-              {option.flours && <span class="recipe-toggles__flours">{option.flours}</span>}
+              {/* "S-Fit" stays one word ("550 S-" / "Fit" on the toast at 360px). */}
+              {option.flours && (
+                <span class="recipe-toggles__flours">{glueHyphens(option.flours)}</span>
+              )}
             </button>
           ))}
         </div>

@@ -24,6 +24,7 @@ import { resolvePhoto } from '../lib/photos';
 import DraftTag from './DraftTag.astro';
 import PhotoPlaceholder from './PhotoPlaceholder.astro';
 import type { RecipeEntry } from '../lib/recipes';
+import { titleFit } from '../lib/titleBreaks';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -45,11 +46,17 @@ const { recipes } = Astro.props;
     const longestWord = Math.max(...data.title.split(/\s+/).map((word) => word.length));
     const mobileNameSize =
       longestWord > 11 ? `min(52px, calc((100vw - 36px) / ${longestWord * 0.5}))` : undefined;
+    // Wide layout: a long name never leaves its row (it was cut off at the
+    // page edge between 768px and about 900px); its width in em of the size.
+    const wideNameEms = titleFit(data.title)?.whole;
     return (
       <li class="recipe-list__item">
         <a href={withBase(`/rezepte/${id}/`)} class="recipe-row" data-recipe-row>
           <span class="recipe-row__code">{data.code}</span>
-          <span class="recipe-row__name-cell">
+          <span
+            class:list={['recipe-row__name-cell', wideNameEms && 'recipe-row__name-cell--fit']}
+            style={wideNameEms && `--name-ems: ${wideNameEms}`}
+          >
             <span
               class="recipe-row__name viewfinder"
               style={mobileNameSize && `--mobile-name-size: ${mobileNameSize}`}
@@ -318,6 +325,16 @@ const { recipes } = Astro.props;
     line-height: 0.82;
     text-transform: uppercase;
     transition: color var(--dur-fast) var(--ease);
+  }
+
+  /* A long name stands on one line and takes the size at which it ends inside
+     its row (the row less the 110px code column); it may run under the empty
+     meta column, as the hover photo does. The photo follows the size. Wide
+     rows keep the full size: "Weizenroggenbrot" fits from about 900px on. */
+  .recipe-row__name-cell--fit {
+    --name-size: min(clamp(84px, 9.5vw, 136px), calc((100cqw - 110px) / var(--name-ems)));
+    max-width: none;
+    white-space: nowrap;
   }
 
   .recipe-row__meta {
