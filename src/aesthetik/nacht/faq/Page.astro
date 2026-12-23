@@ -1,0 +1,164 @@
+---
+/**
+ * Test page /aesthetik/nacht/faq/ (Valentin, 2026-12-23, "FAQ-Section
+ * überarbeiten": "Wenn man mehrere Fragen aufklappt, verschiebt sich die
+ * Seite extrem nach unten. Und die dünnen Spalten sind zum Lesen echt
+ * nervig. Bau mir vier kurze Entwürfe im Stil meiner Seite").
+ *
+ * Four drafts of the home section "Was ich gelernt habe", each standing as
+ * the section would stand on the home page, with the real questions (without
+ * the two Valentin took out) and working interaction (faqDrafts.ts). A and B
+ * are Valentin's, C and D are proposals. The live FAQ components are not
+ * touched. The notes are working texts.
+ */
+import DrawingPatterns from '../../../components/DrawingPatterns.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { withBase } from '../../../lib/url';
+import LayoutA from './LayoutA.astro';
+import LayoutB from './LayoutB.astro';
+import LayoutC from './LayoutC.astro';
+import LayoutD from './LayoutD.astro';
+import { getDraftTopics, questionCount } from './questions';
+import './faq-drafts.css';
+
+const topics = await getDraftTopics();
+const total = questionCount(topics);
+
+const DRAFTS = [
+  {
+    id: 'a',
+    name: 'Liste links, Lesefeld rechts',
+    origin: 'dein Layout A',
+    Layout: LayoutA,
+    solves: `Die Seite bewegt sich nie: Die Antwort steht immer im selben Feld, und alle ${total} Fragen bleiben sichtbar. Die Antwort hat eine breite Spalte.`,
+    costs:
+      'Die Liste ist höher als ein Bildschirm, das Lesefeld wandert beim Scrollen mit. Eine sehr lange Antwort scrollt im Feld. Es ist immer genau eine Antwort offen.',
+    phone:
+      'Nur die Liste. Die Antwort kommt als Blatt von unten, wie die Stückliste im Rezept; die Seite dahinter bleibt stehen.',
+  },
+  {
+    id: 'b',
+    name: 'Thema wählen, eine breite Spalte',
+    origin: 'dein Layout B',
+    Layout: LayoutB,
+    solves:
+      'Nur vier bis sechs Fragen auf einmal, in voller Breite und großer Schrift. Es ist nur eine Antwort offen, die Seite wächst also höchstens um eine Antwort, und die angetippte Frage bleibt an ihrer Stelle stehen.',
+    costs:
+      'Die Seite bewegt sich weiter, nur viel weniger. Die anderen drei Themen sieht man erst nach einem Klick, der Überblick über alle Fragen fehlt.',
+    phone:
+      'Die vier Themen als 2 × 2 Felder, darunter die Fragen des Themas. Die Antwort klappt unter der Frage auf.',
+  },
+  {
+    id: 'c',
+    name: 'Ein Blick',
+    origin: 'Vorschlag',
+    Layout: LayoutC,
+    solves:
+      'A und B zusammen: Themen oben, höchstens sechs Fragen links, die Antwort rechts im festen Feld. Der ganze Abschnitt passt auf einen Bildschirm, nichts bewegt sich, auch das Lesefeld nicht.',
+    costs:
+      'Wie bei B sieht man nur ein Thema auf einmal, und es sind zwei Schritte: erst das Thema, dann die Frage. Eine sehr lange Antwort scrollt im Feld.',
+    phone:
+      'Die vier Themen als 2 × 2 Felder, darunter die Fragen des Themas. Die Antwort kommt als Blatt von unten.',
+  },
+  {
+    id: 'd',
+    name: 'Register bleibt, Antwort als Blatt',
+    origin: 'Vorschlag',
+    Layout: LayoutD,
+    solves:
+      'Das Register mit den vier Spalten bleibt, wie es heute ist, aber nur noch als Inhaltsverzeichnis. Die Antwort kommt als breites Blatt vom rechten Rand, die Seite bewegt sich nie. Der kleinste Umbau.',
+    costs:
+      'Das Blatt liegt über der Seite und muss wieder geschlossen werden (×, Esc oder ein Klick daneben). Die schmalen Spalten bleiben, aber nur für die Fragen.',
+    phone:
+      'Die Liste von heute. Neu: Es ist nur noch eine Antwort offen, und die angetippte Frage bleibt an ihrer Stelle stehen.',
+  },
+];
+---
+
+<BaseLayout
+  title="Fragen"
+  description="Testseite: vier Entwürfe für den Abschnitt „Was ich gelernt habe“."
+  noindex
+>
+  <DrawingPatterns />
+  <div class="page fq-page">
+    <header class="fq-page__head">
+      <p class="t-mono fq-page__kicker">
+        <a href={withBase('/aesthetik/nacht/')}>nachtrunde</a>, testseite, nichts davon ist auf der
+        seite
+      </p>
+      <h1 class="fq-page__title">Fragen</h1>
+      <p class="fq-page__lead">
+        Vier Entwürfe für „Was ich gelernt habe“. Zwei Dinge sollen weg: Die Seite rutscht nach
+        unten, wenn mehrere Fragen offen sind, und die Antworten stehen in dünnen Spalten. Jeder
+        Entwurf steht hier so, wie er auf der Startseite stünde, mit den echten {total} Fragen (ohne
+        die zwei gestrichenen) und zum Ausprobieren.
+      </p>
+      <nav class="fq-page__index" aria-label="Die vier Entwürfe">
+        <ol>
+          {DRAFTS.map((draft) => (
+            <li>
+              <a href={`#entwurf-${draft.id}`}>
+                <span class="fq-page__letter" aria-hidden="true">
+                  {draft.id}
+                </span>
+                <span class="fq-page__name">
+                  <span class="visually-hidden">Entwurf {draft.id.toUpperCase()}: </span>
+                  {draft.name}
+                </span>
+                <span class="t-mono">{draft.origin}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </header>
+    {DRAFTS.map(({ id, name, origin, Layout, solves, costs, phone }) => (
+      <div class="fq-draft" id={`entwurf-${id}`} data-fq-draft={id}>
+        <div class="fq-draft__label">
+          <span class="fq-draft__letter" aria-hidden="true">
+            {id}
+          </span>
+          <h2 class="fq-draft__name">
+            <span class="visually-hidden">Entwurf {id.toUpperCase()}: </span>
+            {name}
+          </h2>
+          <span class="t-mono fq-draft__origin">{origin}</span>
+        </div>
+        <dl class="fq-draft__note">
+          <div>
+            <dt>löst</dt>
+            <dd>{solves}</dd>
+          </div>
+          <div>
+            <dt>kostet</dt>
+            <dd>{costs}</dd>
+          </div>
+          <div>
+            <dt>handy</dt>
+            <dd>{phone}</dd>
+          </div>
+        </dl>
+        <Layout topics={topics} />
+      </div>
+    ))}
+  </div>
+  <noscript>
+    <style>
+      .fq-panel[hidden] {
+        display: grid !important;
+      }
+      .fq-field {
+        position: static !important;
+        height: auto !important;
+      }
+      .fq-panels__foot {
+        display: none !important;
+      }
+    </style>
+  </noscript>
+</BaseLayout>
+
+<script>
+  import './faqDrafts';
+</script>

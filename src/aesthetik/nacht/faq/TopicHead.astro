@@ -1,0 +1,20 @@
+---
+/** Head of a topic in a full list (drafts A and D): number in stencil, name, count. */
+import type { DraftTopic } from './questions';
+
+interface Props {
+  topic: DraftTopic;
+}
+
+const { number, topic, questions } = Astro.props.topic;
+---
+
+<div class="fq-topic__head">
+  <span class="fq-topic__number" aria-hidden="true">
+    {number}
+  </span>
+  <span class="fq-topic__count">
+    {`${questions.length} ${questions.length === 1 ? 'frage' : 'fragen'}`}
+  </span>
+  <h3 class="fq-topic__name">{topic}</h3>
+</div>

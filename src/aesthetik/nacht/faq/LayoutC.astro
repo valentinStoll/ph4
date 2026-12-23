@@ -1,0 +1,52 @@
+---
+/**
+ * Draft C ("Ein Blick"): the topic switches of B on top, the questions of
+ * the chosen topic on the left (at most six, so they never scroll), the
+ * reading field of A on the right at a fixed height. The whole section fits
+ * one screen and nothing in it ever moves. Phones: the answer comes up as a
+ * sheet.
+ */
+import Groups from './Groups.astro';
+import Line from './Line.astro';
+import Panels from './Panels.astro';
+import Sheet from './Sheet.astro';
+import type { DraftTopic } from './questions';
+
+interface Props {
+  topics: DraftTopic[];
+}
+
+const { topics } = Astro.props;
+const first = topics[0].questions[0].number;
+---
+
+<section class="fq fqc" aria-label="Was ich gelernt habe, Entwurf C" data-fq-layout="c">
+  <h2 class="fq__heading" id="fqc-heading">
+    Was ich gelernt habe
+  </h2>
+  <Groups topics={topics} prefix="fqc" />
+  <div class="fqc__grid">
+    <div class="fq-stack">
+      {topics.map((topic) => (
+        <div
+          class="fq-stack__group"
+          role="tabpanel"
+          id={`fqc-group-${topic.number}`}
+          aria-labelledby={`fqc-tab-${topic.number}`}
+        >
+          <ul class="fq-lines fq-lines--large">
+            {topic.questions.map((question) => (
+              <li>
+                <Line question={question} prefix="fqc" current={question.number === first} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="fqc__field fq-field mm-paper" aria-live="polite" data-fq-field>
+      <Panels topics={topics} prefix="fqc" first={first} />
+    </div>
+  </div>
+  <Sheet prefix="fqc" />
+</section>

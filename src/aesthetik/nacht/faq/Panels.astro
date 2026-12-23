@@ -1,0 +1,73 @@
+---
+/**
+ * The reading field of the drafts A, C and D: one panel per question (big
+ * number, topic, kind, the question, the answer in a wide column) and a foot
+ * with the two buttons that turn to the question before and after. One panel
+ * shows at a time (faqDrafts.ts); without JS all stand one under the other.
+ */
+import { glueUnits } from '../../../lib/typography';
+import Answer from './Answer.astro';
+import { KIND_MARK, questionCount, type DraftTopic } from './questions';
+
+interface Props {
+  topics: DraftTopic[];
+  /** Id prefix of the draft ("fqa"). */
+  prefix: string;
+  /** Number of the question that shows first; none: all hidden (a sheet that opens later). */
+  first?: string;
+}
+
+const { topics, prefix, first } = Astro.props;
+const total = String(questionCount(topics)).padStart(2, '0');
+const questions = topics.flatMap(({ questions: list }) => list);
+---
+
+<div class="fq-panels" data-fq-panels>
+  {questions.map((question) => (
+    <article
+      class="fq-panel"
+      id={`${prefix}-panel-${question.number}`}
+      aria-labelledby={`${prefix}-question-${question.number}`}
+      data-fq-panel={question.number}
+      hidden={question.number !== first}
+    >
+      <header class="fq-panel__head">
+        <span class="fq-panel__number" aria-hidden="true">
+          {question.number}
+        </span>
+        <div class="fq-panel__title">
+          <p class="fq-panel__meta">
+            <span>{question.topic}</span>
+            {question.entry.tag && (
+              <span class="fq-panel__kind">
+                <span
+                  class:list={['fq-mark', `fq-mark--${KIND_MARK[question.entry.tag]}`]}
+                  aria-hidden="true"
+                />
+                {question.entry.tag}
+              </span>
+            )}
+            <span class="fq-panel__count" aria-hidden="true">
+              {question.number} / {total}
+            </span>
+          </p>
+          <h3 class="fq-panel__question" id={`${prefix}-question-${question.number}`}>
+            {glueUnits(question.entry.question)}
+          </h3>
+        </div>
+      </header>
+      <div class="fq-panel__scroll" data-fq-scroll>
+        <Answer question={question} />
+      </div>
+    </article>
+  ))}
+  {/* TODO(valentin): "Vorherige Frage", "Nächste Frage" are draft labels (screen readers only). */}
+  <div class="fq-panels__foot">
+    <button type="button" class="fq-turn" data-fq-step="-1" aria-label="Vorherige Frage">
+      <span aria-hidden="true">←</span>
+    </button>
+    <button type="button" class="fq-turn" data-fq-step="1" aria-label="Nächste Frage">
+      <span aria-hidden="true">→</span>
+    </button>
+  </div>
+</div>

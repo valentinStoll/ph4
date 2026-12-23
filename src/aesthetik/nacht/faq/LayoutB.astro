@@ -1,0 +1,37 @@
+---
+/**
+ * Draft B (Valentin's): the four topics as switches on top, below only the
+ * questions of the chosen topic in one wide column. The answer opens under
+ * its question, one at a time.
+ */
+import Groups from './Groups.astro';
+import Row from './Row.astro';
+import type { DraftTopic } from './questions';
+
+interface Props {
+  topics: DraftTopic[];
+}
+
+const { topics } = Astro.props;
+---
+
+<section class="fq fqb" aria-label="Was ich gelernt habe, Entwurf B" data-fq-layout="b">
+  <h2 class="fq__heading" id="fqb-heading">
+    Was ich gelernt habe
+  </h2>
+  <Groups topics={topics} prefix="fqb" />
+  <div class="fq-stack">
+    {topics.map((topic) => (
+      <div
+        class="fq-stack__group"
+        role="tabpanel"
+        id={`fqb-group-${topic.number}`}
+        aria-labelledby={`fqb-tab-${topic.number}`}
+      >
+        {topic.questions.map((question) => (
+          <Row question={question} name="fqb" wide />
+        ))}
+      </div>
+    ))}
+  </div>
+</section>

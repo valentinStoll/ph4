@@ -1,0 +1,33 @@
+---
+/**
+ * The sheet an answer comes up on (drafts A and C on phones, D everywhere):
+ * a modal <dialog>, so focus, Escape and the screen reader come from the
+ * browser. Phones: from the bottom edge, like the parts sheet of a recipe.
+ * `side`: on wide screens it stands at the right edge, full height.
+ */
+interface Props {
+  /** Id prefix of the draft ("fqa"). */
+  prefix: string;
+  side?: boolean;
+}
+
+const { prefix, side = false } = Astro.props;
+---
+
+{/* TODO(valentin): "Antwort" and "schließen" are draft labels. */}
+<dialog
+  class:list={['fq-sheet', side && 'fq-sheet--side']}
+  id={`${prefix}-sheet`}
+  aria-label="Antwort"
+  data-fq-sheet
+>
+  <button type="button" class="fq-sheet__close focus-outline" data-fq-close>
+    <span class="fq-sheet__close-title">Was ich gelernt habe</span>
+    <span class="fq-sheet__close-label">
+      schließen <span aria-hidden="true">×</span>
+    </span>
+  </button>
+  <div class="fq-sheet__body mm-paper" data-fq-sheet-body>
+    <slot />
+  </div>
+</dialog>

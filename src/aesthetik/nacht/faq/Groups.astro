@@ -1,0 +1,37 @@
+---
+/**
+ * The four topics as a row of switches (drafts B and C): a tablist, one
+ * topic shows at a time. Number in stencil, name, count.
+ */
+import type { DraftTopic } from './questions';
+
+interface Props {
+  topics: DraftTopic[];
+  /** Id prefix of the draft ("fqb"). */
+  prefix: string;
+}
+
+const { topics, prefix } = Astro.props;
+---
+
+{/* TODO(valentin): "Themen" is a draft label (screen readers only). */}
+<div class="fq-groups" role="tablist" aria-label="Themen" data-fq-tabs>
+  {topics.map(({ number, topic, questions }, index) => (
+    <button
+      type="button"
+      role="tab"
+      class="fq-group focus-outline"
+      id={`${prefix}-tab-${number}`}
+      aria-controls={`${prefix}-group-${number}`}
+      aria-selected={index === 0 ? 'true' : 'false'}
+    >
+      <span class="fq-group__number" aria-hidden="true">
+        {number}
+      </span>
+      <span class="fq-group__name">{topic}</span>
+      <span class="fq-group__count">
+        {questions.length} {questions.length === 1 ? 'frage' : 'fragen'}
+      </span>
+    </button>
+  ))}
+</div>

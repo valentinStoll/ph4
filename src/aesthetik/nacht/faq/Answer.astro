@@ -1,0 +1,74 @@
+---
+/**
+ * The answer of one question in the FAQ drafts: Valentin's text in
+ * paragraphs and small subheadings (src/lib/answerBlocks.ts), the drawings of
+ * the equipment answer beside their sections where the column is wide
+ * enough, and at the end the links to the pages of the question. Same
+ * content as FaqItem; the draft marks are left out.
+ */
+import EquipmentFigure from '../../../components/EquipmentFigure.astro';
+import { TOOL_WALL } from '../../../content/tools';
+import { answerBlocks, answerSections, answerTextParts } from '../../../lib/answerBlocks';
+import { HALF_SECTION_KINDS } from '../../../lib/tools';
+import { glueUnits } from '../../../lib/typography';
+import { withBase } from '../../../lib/url';
+import type { DraftQuestion } from './questions';
+
+interface Props {
+  question: DraftQuestion;
+}
+
+const { entry, refPages } = Astro.props.question;
+const { figures } = entry;
+const sections = answerSections(answerBlocks(entry.answer));
+---
+
+<div class:list={['fq-answer', figures && 'fq-answer--figures']}>
+  {sections.map((section) => {
+    const kinds = (section.heading && figures?.[section.heading]) || [];
+    return (
+      <div class:list={['fq-answer__section', kinds.length > 0 && 'fq-answer__section--figure']}>
+        <div class="fq-answer__text">
+          {section.heading && <h4 class="fq-answer__subheading">{section.heading}</h4>}
+          {section.paragraphs.map((block) => (
+            <p>
+              {answerTextParts(block.text).map((part) =>
+                part.href ? (
+                  <a href={withBase(part.href)}>{glueUnits(part.text)}</a>
+                ) : (
+                  glueUnits(part.text)
+                ),
+              )}
+            </p>
+          ))}
+        </div>
+        {kinds.length > 0 && (
+          <div class="fq-answer__figure">
+            {kinds.map((kind) => (
+              <EquipmentFigure kind={kind} half={HALF_SECTION_KINDS.includes(kind)} />
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  })}
+  {(figures || refPages.length > 0) && (
+    <p class="fq-answer__pages">
+      {figures && (
+        <a class="fq-answer__page" href={withBase('/#equipment')}>
+          <span>
+            {TOOL_WALL.faqLink}: {TOOL_WALL.heading}
+          </span>
+          <span aria-hidden="true">↑</span>
+        </a>
+      )}
+      {refPages.map((page) => (
+        <a class="fq-answer__page" href={page.href}>
+          <span class="tag tag--code">{page.code}</span>
+          <span>{page.title}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      ))}
+    </p>
+  )}
+</div>

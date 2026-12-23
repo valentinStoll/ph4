@@ -1,0 +1,1152 @@
+/*
+ * The four FAQ drafts (/aesthetik/nacht/faq/). One sheet for all of them,
+ * because faqDrafts.ts moves the reading field between its place in the page
+ * and the sheet. Only tokens of the site: ink, paper, cast iron, the three
+ * type roles, rules of 1px and 2px. Wide screens first; the phone rules
+ * stand at the end of each part.
+ */
+
+/* ---------- The test page around the drafts ---------- */
+.fq-page {
+  padding-block: var(--space-m) var(--page-end-gap);
+}
+
+.fq-page__kicker a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fq-page__title {
+  margin-top: var(--space-xs);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--hero-title-size);
+  line-height: var(--lh-display);
+  text-transform: uppercase;
+}
+
+.fq-page__lead {
+  max-width: 62ch;
+  margin-top: var(--space-s);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+}
+
+.fq-page__index ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: var(--space-l) 0 0;
+  padding: 0;
+  border: var(--rule) solid var(--ink);
+  list-style: none;
+}
+
+.fq-page__index li + li {
+  border-left: var(--rule) solid var(--ink);
+}
+
+.fq-page__index a {
+  display: grid;
+  gap: 8px;
+  height: 100%;
+  padding: 14px 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.fq-page__letter,
+.fq-draft__letter {
+  font-family: var(--font-stencil);
+  font-weight: 900;
+  font-size: 72px;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.fq-page__name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-sub);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.fq-draft {
+  margin-top: var(--section-gap);
+  scroll-margin-top: 72px;
+}
+
+/* The label of a draft: a bar of cast iron, as the heads of the sheets. */
+.fq-draft__label {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 14px 16px 12px;
+  background: var(--ink) var(--texture-ink-iron) 0 0 / var(--tile-iron-small) var(--tile-iron-small);
+  color: var(--paper);
+}
+
+.fq-draft__letter {
+  font-size: 56px;
+}
+
+.fq-draft__name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-m);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.fq-draft__origin {
+  margin-left: auto;
+}
+
+.fq-draft__note {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 32px;
+  margin: 0 0 var(--space-xl);
+  padding: 14px 16px 18px;
+  border: var(--rule) solid var(--ink);
+  border-top: 0;
+}
+
+.fq-draft__note dt {
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  text-transform: lowercase;
+}
+
+.fq-draft__note dd {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-table);
+}
+
+/* ---------- Shared: heading, kind mark, answer ---------- */
+.fq__heading {
+  margin-bottom: 36px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-2xl);
+  line-height: 0.9;
+  letter-spacing: var(--track-name);
+  text-transform: uppercase;
+}
+
+/* The square of a kind (register of the home page): blue, open, ink. */
+.fq-mark {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: var(--rule-thin) solid transparent;
+}
+
+.fq-mark--failed {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.fq-mark--shortcut {
+  border-color: var(--ink);
+  background: var(--paper);
+}
+
+.fq-mark--rule {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.fq-answer {
+  container-type: inline-size;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.fq-answer__text {
+  max-width: 62ch;
+}
+
+.fq-answer p + p {
+  margin-top: 0.7em;
+}
+
+.fq-answer a:not(.fq-answer__page) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fq-answer__section + .fq-answer__section {
+  margin-top: 1.3em;
+}
+
+.fq-answer__subheading {
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-sub);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.fq-answer__figure {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-s);
+  margin-top: 10px;
+}
+
+/* A wide column: the drawing stands right of its section, on its last line. */
+@container (min-width: 660px) {
+  .fq-answer__section--figure {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-l);
+    align-items: end;
+  }
+
+  .fq-answer--figures .fq-answer__text {
+    max-width: 48ch;
+  }
+
+  .fq-answer__section--figure .fq-answer__text {
+    align-self: start;
+  }
+
+  .fq-answer__figure {
+    margin-top: 0;
+  }
+}
+
+.fq-answer__pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 20px;
+}
+
+.fq-answer__page {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-s);
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.fq-answer__page .tag--code {
+  text-transform: none;
+}
+
+@media (hover: hover) {
+  .fq-answer__page:hover {
+    color: var(--accent);
+  }
+}
+
+/* ---------- Topic head (A, D) ---------- */
+.fq-topic__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'number name count';
+  align-items: end;
+  column-gap: 12px;
+  padding: 0 10px 8px;
+  border-bottom: var(--rule) solid var(--ink);
+}
+
+.fq-topic__number {
+  grid-area: number;
+  font-family: var(--font-stencil);
+  font-weight: 900;
+  font-size: 56px;
+  line-height: 0.8;
+}
+
+.fq-topic__name {
+  grid-area: name;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.fq-topic__count {
+  grid-area: count;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  text-transform: lowercase;
+}
+
+.fq-topic + .fq-topic {
+  margin-top: 44px;
+}
+
+/* ---------- Index lines that pick an answer (A, C) ---------- */
+.fq-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fq-line {
+  display: grid;
+  grid-template-columns: 22px 9px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: baseline;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 10px;
+  border-bottom: var(--rule-thin) solid var(--ink);
+  color: var(--ink);
+  text-align: left;
+}
+
+.fq-line__number {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.fq-line__question {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.fq-lines--large .fq-line {
+  padding-block: 15px;
+}
+
+.fq-lines--large .fq-line__question {
+  font-size: var(--fs-display-sub);
+}
+
+@media (hover: hover) {
+  .fq-line:not([aria-current]):hover .fq-line__question {
+    color: var(--accent);
+  }
+}
+
+/* The chosen question: the line turns to cast iron, type in paper white. */
+.fq-line[aria-current] {
+  background: var(--ink) var(--texture-ink-iron) -120px -350px / var(--tile-iron-small)
+    var(--tile-iron-small);
+  color: var(--paper);
+}
+
+.fq-line[aria-current] .fq-mark--rule,
+.fq-line[aria-current] .fq-mark--shortcut {
+  border-color: var(--paper);
+}
+
+/* ---------- The reading field (A, C) and its panels (A, C, D) ---------- */
+.fq-field {
+  display: flex;
+  border: var(--rule) solid var(--ink);
+  container-type: inline-size;
+}
+
+.fq-panels {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%;
+  min-height: 0;
+}
+
+.fq-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+}
+
+.fq-panel[hidden] {
+  display: none;
+}
+
+.fq-panel__head {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: start;
+  padding: 26px 32px 22px;
+  border-bottom: var(--rule) solid var(--ink);
+}
+
+.fq-panel__number {
+  font-family: var(--font-stencil);
+  font-weight: 900;
+  font-size: 112px;
+  line-height: 0.8;
+}
+
+.fq-panel__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 24px;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  text-transform: lowercase;
+}
+
+.fq-panel__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fq-panel__count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.fq-panel__question {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 0.95;
+  letter-spacing: var(--track-name);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* The answer starts under the question, not under the number. */
+.fq-panel__scroll {
+  padding: 24px 32px 28px 176px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+
+.fq-panel__scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+@container (max-width: 699px) {
+  .fq-panel__head {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 16px;
+    padding: 20px 20px 16px;
+  }
+
+  .fq-panel__number {
+    font-size: 72px;
+  }
+
+  .fq-panel__question {
+    font-size: var(--fs-display-m);
+  }
+
+  .fq-panel__scroll {
+    padding: 18px 20px 22px;
+  }
+}
+
+/* Foot: the two buttons that turn the page, at the right edge. */
+.fq-panels__foot {
+  display: flex;
+  justify-content: flex-end;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.fq-turn {
+  width: 60px;
+  height: 48px;
+  border-left: var(--rule) solid var(--ink);
+  background: var(--ink) var(--texture-ink-iron) -230px -310px / var(--tile-iron-small)
+    var(--tile-iron-small);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-sub);
+  line-height: 1;
+}
+
+.fq-turn:disabled {
+  background: none;
+  color: var(--ink);
+  cursor: default;
+}
+
+.fq-turn:disabled span {
+  opacity: 0.3;
+}
+
+/* ---------- A: the list left, the field right ---------- */
+.fqa__grid,
+.fqc__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+  column-gap: var(--grid-gutter);
+  align-items: start;
+}
+
+/* The field stays in view under the menu while the list scrolls past. */
+.fqa__field {
+  position: sticky;
+  top: 72px;
+  height: min(700px, calc(100dvh - 96px));
+}
+
+/* ---------- The four topics as switches (B, C) ---------- */
+.fq-groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: var(--rule) solid var(--ink);
+}
+
+.fq-group {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'number count'
+    'name name';
+  align-content: space-between;
+  row-gap: 14px;
+  padding: 14px 16px;
+  color: var(--ink);
+  text-align: left;
+}
+
+.fq-group + .fq-group {
+  border-left: var(--rule) solid var(--ink);
+}
+
+.fq-group__number {
+  grid-area: number;
+  font-family: var(--font-stencil);
+  font-weight: 900;
+  font-size: 72px;
+  line-height: 0.8;
+}
+
+.fq-group__count {
+  grid-area: count;
+  justify-self: end;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  text-transform: lowercase;
+}
+
+.fq-group__name {
+  grid-area: name;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.fq-group[aria-selected='true'] {
+  background: var(--ink) var(--texture-ink-iron) 0 0 / var(--tile-iron-small) var(--tile-iron-small);
+  color: var(--paper);
+}
+
+.fq-group:nth-child(2)[aria-selected='true'] {
+  background-position: -230px -310px;
+}
+
+.fq-group:nth-child(3)[aria-selected='true'] {
+  background-position: -410px -150px;
+}
+
+.fq-group:nth-child(4)[aria-selected='true'] {
+  background-position: -120px -350px;
+}
+
+.fq-group:focus-visible {
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .fq-group[aria-selected='false']:hover .fq-group__name {
+    color: var(--accent);
+  }
+}
+
+/* The groups lie on one another, so the section is as high as its longest
+   topic and a change of topic moves nothing below. Only with the script. */
+[data-fq-ready] .fq-stack {
+  display: grid;
+}
+
+[data-fq-ready] .fq-stack__group {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.fq-stack__group[data-fq-off] {
+  visibility: hidden;
+}
+
+/* ---------- Rows that open (B wide, D register) ---------- */
+.fq-row {
+  border-bottom: var(--rule-thin) solid var(--ink);
+}
+
+.fq-row__summary {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) auto 40px;
+  column-gap: 16px;
+  align-items: baseline;
+  padding: 16px 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.fq-row__summary::-webkit-details-marker {
+  display: none;
+}
+
+.fq-row__number,
+.fq-row__kind,
+.fq-row__codes {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.fq-row__number {
+  padding-left: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fq-row__question {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-l);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.fq-row__labels {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+
+/* "ging schief": a blue bar before the word, as on the site. */
+.fq-row__kind {
+  width: 96px;
+  padding-left: 9px;
+  border-left: 3px solid transparent;
+  text-transform: lowercase;
+}
+
+.fq-row:has(.fq-mark--failed) .fq-row__kind {
+  border-left-color: var(--accent);
+}
+
+.fq-row__codes {
+  display: flex;
+  gap: 12px;
+  min-width: 40px;
+}
+
+.fq-row__plus {
+  justify-self: end;
+  padding-right: 10px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-l);
+  line-height: 1;
+}
+
+.fq-row[open] .fq-row__plus {
+  transform: rotate(45deg);
+  transform-origin: calc(50% - 5px) 50%;
+}
+
+.fq-row--wide .fq-mark {
+  display: none;
+}
+
+.fq-row__body {
+  padding: 4px 0 28px 76px;
+}
+
+.fq-row[open] .fq-row__body {
+  animation: fq-answer-in var(--dur-half) var(--ease);
+}
+
+@keyframes fq-answer-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) {
+  .fq-row__summary:hover .fq-row__question {
+    color: var(--accent);
+  }
+}
+
+/* ---------- C: one screen ---------- */
+/* Tablist, list and field are one object: the field hangs on the frame. It
+   is as high as the longest list of a topic (the groups lie on one another),
+   at least the measure below; the answer takes no part in the height. */
+.fqc__grid {
+  align-items: stretch;
+}
+
+.fqc__field {
+  position: relative;
+  min-height: clamp(400px, calc(100dvh - 400px), 520px);
+  border-top: 0;
+}
+
+[data-fq-ready] .fqc__field .fq-panels {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- D: today's register as an index ---------- */
+.fqd__register {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-xl) 32px;
+  border-top: var(--rule) solid var(--ink);
+}
+
+@media (min-width: 1200px) {
+  .fqd__register {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.fqd .fq-topic + .fq-topic {
+  margin-top: 0;
+}
+
+/* ---------- The sheet (A and C on phones, D everywhere) ---------- */
+.fq-sheet {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--concrete);
+  color: var(--ink);
+}
+
+.fq-sheet[open] {
+  position: fixed;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 88dvh;
+  animation: fq-sheet-up var(--dur-panel) var(--ease);
+}
+
+.fq-sheet::backdrop {
+  background: var(--scrim);
+}
+
+@keyframes fq-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fq-sheet-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+.fq-sheet__close {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+  padding: 0 var(--page-margin);
+  background: var(--ink) var(--texture-ink-iron) -120px -350px / var(--tile-iron-small)
+    var(--tile-iron-small);
+  color: var(--paper);
+}
+
+.fq-sheet__close:focus-visible {
+  outline-color: var(--focus-on-ink);
+  outline-offset: -6px;
+}
+
+.fq-sheet__close-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.fq-sheet__close-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: lowercase;
+}
+
+.fq-sheet__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  container-type: inline-size;
+}
+
+@media (forced-colors: active) {
+  .fq-draft__label,
+  .fq-line[aria-current],
+  .fq-turn,
+  .fq-group[aria-selected='true'],
+  .fq-sheet__close {
+    background-image: none;
+  }
+}
+
+/* ---------- Wide screens only (the inverse of the phone query) ---------- */
+@media (min-width: 768px) and (min-height: 501px), (min-width: 768px) and (pointer: fine) {
+  /* D: the sheet stands at the right edge, full height. */
+  .fq-sheet--side[open] {
+    inset: 0 0 0 auto;
+    width: min(920px, 78vw);
+    height: 100dvh;
+    border-left: var(--rule) solid var(--ink);
+    animation-name: fq-sheet-in;
+  }
+
+  .fq-sheet--side .fq-sheet__close {
+    padding: 0 32px;
+  }
+
+  /* D: a question is a line of the register, as today. */
+  .fq-topic--column .fq-topic__head {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'number count'
+      'name name';
+    align-items: start;
+    padding: 14px 0 0;
+    border-bottom-width: var(--rule-thin);
+  }
+
+  .fq-topic--column .fq-topic__number {
+    font-size: 112px;
+  }
+
+  .fq-topic--column .fq-topic__count {
+    justify-self: end;
+    padding-top: 2px;
+  }
+
+  .fq-topic--column .fq-topic__name {
+    min-height: 2em;
+    margin: 12px 0 14px;
+    font-size: var(--fs-display-m);
+    text-wrap: balance;
+  }
+
+  .fq-row:not(.fq-row--wide) .fq-row__summary {
+    grid-template-columns: 22px 9px minmax(0, 1fr) 20px;
+    column-gap: 10px;
+    padding: 12px 0;
+  }
+
+  .fq-row:not(.fq-row--wide) .fq-row__number {
+    padding-left: 0;
+  }
+
+  .fq-row:not(.fq-row--wide) .fq-row__question {
+    font-size: var(--fs-display-sub);
+    line-height: 1;
+  }
+
+  .fq-row:not(.fq-row--wide) .fq-row__labels {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .fq-row:not(.fq-row--wide) .fq-row__plus {
+    padding-right: 0;
+    font-size: var(--fs-display-sub);
+  }
+
+  .fq-row:not(.fq-row--wide) .fq-row__body {
+    padding: 0 0 16px 51px;
+  }
+
+  .fq-topic--column .fq-row:last-of-type {
+    border-bottom: 0;
+  }
+
+  /* With the script the line opens the sheet: an arrow instead of the "+". */
+  .fqd[data-fq-ready] .fq-row__plus {
+    font-size: 0;
+  }
+
+  .fqd[data-fq-ready] .fq-row__plus::before {
+    content: '→';
+    font-size: var(--fs-display-s);
+  }
+}
+
+/* Tablets: the names of the switches and the wide rows a step smaller. */
+@media (max-width: 1100px) {
+  .fq-group__name {
+    font-size: 22px;
+  }
+
+  .fq-group__number {
+    font-size: 56px;
+  }
+
+  .fq-row--wide .fq-row__question,
+  .fq-row--wide .fq-row__plus {
+    font-size: var(--fs-display-m);
+  }
+
+  .fqa__grid,
+  .fqc__grid {
+    column-gap: 28px;
+  }
+
+  .fq-topic__name {
+    font-size: 22px;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+  .fq-page__index ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fq-page__index li:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .fq-page__index li:nth-child(n + 3) {
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .fq-page__letter {
+    font-size: 48px;
+  }
+
+  .fq-page__name {
+    font-size: var(--fs-display-s);
+  }
+
+  .fq-draft__label {
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    padding: 12px;
+  }
+
+  .fq-draft__letter {
+    font-size: 40px;
+  }
+
+  .fq-draft__name {
+    flex: 1;
+    font-size: 22px;
+  }
+
+  .fq-draft__origin {
+    width: 100%;
+    margin: 0;
+  }
+
+  .fq-draft__note {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: var(--section-gap);
+    padding: 12px;
+  }
+
+  .fq__heading {
+    margin-bottom: 24px;
+    font-size: var(--fs-display-xl);
+    letter-spacing: 0;
+  }
+
+  /* A, C: the list alone; the field waits in the sheet. */
+  .fqa__grid,
+  .fqc__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-fq-ready] .fq-field {
+    display: none;
+  }
+
+  .fq-field {
+    position: static;
+    height: auto;
+    min-height: 0;
+  }
+
+  .fq-topic__head {
+    padding-inline: 0;
+  }
+
+  .fq-topic__number {
+    font-size: 56px;
+  }
+
+  .fq-line {
+    padding-inline: 0;
+  }
+
+  /* No line stays chosen on a phone: the sheet is closed again. */
+  .fq-line[aria-current] {
+    background: none;
+    color: var(--ink);
+  }
+
+  .fq-line[aria-current] .fq-mark--rule,
+  .fq-line[aria-current] .fq-mark--shortcut {
+    border-color: var(--ink);
+  }
+
+  .fq-lines--large .fq-line {
+    padding-block: 13px;
+  }
+
+  .fq-lines--large .fq-line__question {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  /* B, C: the four topics as two by two fields. */
+  .fq-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fq-group {
+    row-gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .fq-group:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .fq-group:nth-child(n + 3) {
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .fq-group__number {
+    font-size: 40px;
+  }
+
+  .fq-group__name {
+    font-size: var(--fs-display-s);
+  }
+
+  /* Rows: number and labels in a small line above the question. */
+  .fq-row__summary {
+    grid-template-columns: auto minmax(0, 1fr) 20px;
+    grid-template-areas:
+      'number labels labels'
+      'question question plus';
+    column-gap: 10px;
+    align-items: center;
+    padding: 14px 0;
+  }
+
+  .fq-row .fq-mark {
+    display: none;
+  }
+
+  .fq-row__number {
+    grid-area: number;
+    margin-bottom: 6px;
+    padding-left: 0;
+  }
+
+  .fq-row__labels {
+    grid-area: labels;
+    justify-self: start;
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+
+  .fq-row__kind,
+  .fq-row__codes {
+    width: auto;
+    min-width: 0;
+  }
+
+  .fq-row__kind:empty,
+  .fq-row__codes:empty {
+    display: none;
+  }
+
+  .fq-row__question {
+    grid-area: question;
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .fq-row--wide .fq-row__question {
+    font-size: 22px;
+  }
+
+  .fq-row__plus,
+  .fq-row--wide .fq-row__plus {
+    grid-area: plus;
+    padding-right: 0;
+    font-size: var(--fs-display-sub);
+  }
+
+  .fq-row[open] .fq-row__plus {
+    transform-origin: center;
+  }
+
+  .fq-row__body {
+    padding: 0 0 16px;
+  }
+
+  .fq-answer__subheading {
+    font-size: 18px;
+  }
+
+  /* D: the list of today, each topic under its row "01 TOPIC n fragen". */
+  .fqd__register {
+    display: block;
+    border-top: 0;
+  }
+
+  .fqd .fq-topic + .fq-topic {
+    margin-top: 56px;
+  }
+
+  .fqd .fq-topic__head {
+    align-items: center;
+  }
+}

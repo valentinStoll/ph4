@@ -1,0 +1,40 @@
+---
+/**
+ * Draft D ("Register bleibt"): today's register of four columns stays as it
+ * is, but as a pure index: a question no longer opens in its thin column,
+ * its answer comes up on a wide sheet at the right edge (the idiom of the
+ * parts sheet). Phones: today's list, one answer open at a time.
+ * The answers stand twice in the markup (in the rows for phones and without
+ * JS, in the sheet for wide screens); a build-in would keep one.
+ */
+import Panels from './Panels.astro';
+import Row from './Row.astro';
+import Sheet from './Sheet.astro';
+import TopicHead from './TopicHead.astro';
+import type { DraftTopic } from './questions';
+
+interface Props {
+  topics: DraftTopic[];
+}
+
+const { topics } = Astro.props;
+---
+
+<section class="fq fqd" aria-label="Was ich gelernt habe, Entwurf D" data-fq-layout="d">
+  <h2 class="fq__heading" id="fqd-heading">
+    Was ich gelernt habe
+  </h2>
+  <div class="fqd__register">
+    {topics.map((topic) => (
+      <div class="fq-topic fq-topic--column">
+        <TopicHead topic={topic} />
+        {topic.questions.map((question) => (
+          <Row question={question} name="fqd" />
+        ))}
+      </div>
+    ))}
+  </div>
+  <Sheet prefix="fqd" side>
+    <Panels topics={topics} prefix="fqd" />
+  </Sheet>
+</section>

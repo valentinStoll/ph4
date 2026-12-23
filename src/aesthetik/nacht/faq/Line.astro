@@ -1,0 +1,37 @@
+---
+/**
+ * One question as a line of an index that picks its answer (drafts A and C):
+ * running number, the square of its kind, the question. The kind stays as a
+ * word for screen readers.
+ */
+import { glueUnits } from '../../../lib/typography';
+import { KIND_MARK, type DraftQuestion } from './questions';
+
+interface Props {
+  question: DraftQuestion;
+  /** Id prefix of the draft ("fqa"). */
+  prefix: string;
+  current?: boolean;
+}
+
+const { question, prefix, current = false } = Astro.props;
+const { number, entry } = question;
+---
+
+<button
+  type="button"
+  class="fq-line"
+  data-fq-pick={number}
+  aria-controls={`${prefix}-panel-${number}`}
+  aria-current={current ? 'true' : undefined}
+>
+  <span class="fq-line__number" aria-hidden="true">
+    {number}
+  </span>
+  <span
+    class:list={['fq-mark', entry.tag && `fq-mark--${KIND_MARK[entry.tag]}`]}
+    aria-hidden="true"
+  ></span>
+  <span class="fq-line__question">{glueUnits(entry.question)}</span>
+  {entry.tag && <span class="visually-hidden">, {entry.tag}</span>}
+</button>

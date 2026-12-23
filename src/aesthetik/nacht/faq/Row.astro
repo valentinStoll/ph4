@@ -1,0 +1,49 @@
+---
+/**
+ * One question as a row that opens (drafts B and D): native <details>, so it
+ * works without JS; faqDrafts.ts keeps one open at a time and holds the row
+ * in place while another one closes above it.
+ * `wide` (B): the row of the old full-width list, kind and page codes as
+ * words on the right. Otherwise (D): the index line of today's register.
+ */
+import { glueUnits } from '../../../lib/typography';
+import Answer from './Answer.astro';
+import { KIND_MARK, type DraftQuestion } from './questions';
+
+interface Props {
+  question: DraftQuestion;
+  /** Shared name of the rows of one list: the browser closes the others. */
+  name: string;
+  wide?: boolean;
+}
+
+const { question, name, wide = false } = Astro.props;
+const { number, entry, refPages } = question;
+---
+
+<details class:list={['fq-row', wide && 'fq-row--wide']} name={name} data-fq-row={number}>
+  <summary class="fq-row__summary">
+    <span class="fq-row__number" aria-hidden="true">
+      {number}
+    </span>
+    <span
+      class:list={['fq-mark', entry.tag && `fq-mark--${KIND_MARK[entry.tag]}`]}
+      aria-hidden="true"
+    ></span>
+    <span class="fq-row__question">{glueUnits(entry.question)}</span>
+    <span class="fq-row__labels">
+      <span class="fq-row__kind">{entry.tag}</span>
+      <span class="fq-row__codes">
+        {refPages.map((page) => (
+          <span>{page.code}</span>
+        ))}
+      </span>
+    </span>
+    <span class="fq-row__plus" aria-hidden="true">
+      +
+    </span>
+  </summary>
+  <div class="fq-row__body">
+    <Answer question={question} />
+  </div>
+</details>

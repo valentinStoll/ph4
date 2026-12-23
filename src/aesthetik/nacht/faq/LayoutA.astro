@@ -1,0 +1,46 @@
+---
+/**
+ * Draft A (Valentin's): all questions on the left as a list in the four
+ * topics, the answer of the chosen one on the right in a fixed, wide reading
+ * field that stays in view while the list scrolls. Phones: the list alone,
+ * the answer comes up as a sheet.
+ */
+import Line from './Line.astro';
+import Panels from './Panels.astro';
+import Sheet from './Sheet.astro';
+import TopicHead from './TopicHead.astro';
+import type { DraftTopic } from './questions';
+
+interface Props {
+  topics: DraftTopic[];
+}
+
+const { topics } = Astro.props;
+const first = topics[0].questions[0].number;
+---
+
+<section class="fq fqa" aria-label="Was ich gelernt habe, Entwurf A" data-fq-layout="a">
+  <h2 class="fq__heading" id="fqa-heading">
+    Was ich gelernt habe
+  </h2>
+  <div class="fqa__grid">
+    <div class="fqa__index">
+      {topics.map((topic) => (
+        <div class="fq-topic">
+          <TopicHead topic={topic} />
+          <ul class="fq-lines">
+            {topic.questions.map((question) => (
+              <li>
+                <Line question={question} prefix="fqa" current={question.number === first} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="fqa__field fq-field mm-paper" aria-live="polite" data-fq-field>
+      <Panels topics={topics} prefix="fqa" first={first} />
+    </div>
+  </div>
+  <Sheet prefix="fqa" />
+</section>
