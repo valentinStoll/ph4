@@ -7,7 +7,6 @@ import { getFaqRefPages, refPagesOf, type FaqRefPage } from '../../../lib/faqRef
 import {
   getGeneralFaq,
   getLessonTopics,
-  type FaqTag,
   type GeneralFaqEntry,
   type GeneralFaqTopic,
 } from '../../../lib/recipes';
@@ -22,12 +21,23 @@ const REMOVED_QUESTIONS = [
   'Der Schnitt saß zu weit an der Seite.',
 ];
 
-/** The square of a kind, as in the register of the home page (N4-06). */
-export const KIND_MARK: Record<FaqTag, 'failed' | 'shortcut' | 'rule'> = {
+/**
+ * The square of a kind, as in the register of the home page (N4-06). By
+ * name, old and new (Valentin, 2026-12-23: "ging schief" becomes "fail",
+ * "abkürzung" becomes "tipp", "grundlagen" is new), so the drafts build
+ * before and after the rename. A kind without a square of its own gets none.
+ */
+const KIND_MARKS: Record<string, string> = {
   'ging schief': 'failed',
+  fail: 'failed',
   abkürzung: 'shortcut',
+  tipp: 'shortcut',
   faustregel: 'rule',
 };
+
+/** Class of the square of a kind. */
+export const kindMark = (tag: string | undefined) =>
+  `fq-mark--${(tag && KIND_MARKS[tag]) || 'plain'}`;
 
 export interface DraftQuestion {
   /** Running number in the full list, "01" … */

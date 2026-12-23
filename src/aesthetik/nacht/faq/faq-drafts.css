@@ -1150,3 +1150,286 @@
     align-items: center;
   }
 }
+
+/* ---------- Round two: draft C with the answer on a note sheet ---------- */
+/*
+ * The reading field stands free of the topic boxes. Its paper is a layer of
+ * its own behind the panels (.fqn__paper), so an edge can be torn or punched
+ * without clipping the focus corners of the buttons. All details are drawn:
+ * flat tones and ink lines, no shadow.
+ */
+.fq-page__round {
+  margin-top: calc(var(--section-gap) + var(--space-l));
+  padding-top: var(--space-l);
+  border-top: var(--rule) solid var(--ink);
+}
+
+.fq-page__title--round {
+  margin-top: 0;
+  font-size: var(--fs-display-2xl);
+}
+
+.fqn .fqc__field {
+  min-height: clamp(420px, calc(100dvh - 360px), 540px);
+  margin-top: 40px;
+  border: 0;
+  isolation: isolate;
+}
+
+.fqn__paper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: var(--rule) solid var(--ink);
+}
+
+.fqn .fq-panels {
+  position: relative;
+  z-index: 1;
+}
+
+[data-fq-ready].fqn .fqc__field .fq-panels {
+  position: absolute;
+  inset: var(--rule);
+  width: auto;
+}
+
+/* The answer steps into place in two positions when the question changes. */
+.fqn .fq-panel:not([hidden]) {
+  animation: fq-note-in var(--dur-snap) var(--ease-snap);
+}
+
+@keyframes fq-note-in {
+  from {
+    transform: translateY(-6px);
+  }
+}
+
+/* A word in the own hand in the margin beside the answer. */
+.fq-panel__scroll {
+  position: relative;
+}
+
+.fq-panel__hand {
+  position: absolute;
+  top: 20px;
+  left: 32px;
+}
+
+@container (max-width: 699px) {
+  .fq-panel__hand {
+    display: none;
+  }
+}
+
+/* z1: torn off a pad. The paper is cut along the tear, the line is drawn on it. */
+.fqn--z1 .fqn__paper {
+  border-top: 0;
+  clip-path: var(--fq-tear);
+}
+
+.fqn__tear {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  height: 12px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.fqn__tear polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+[data-fq-ready].fqn--z1 .fqc__field .fq-panels {
+  top: 14px;
+}
+
+/* z2: taped to the wall, a second sheet behind it. */
+.fqn--z2 .fqn__paper {
+  border-width: var(--rule-thin);
+}
+
+.fqn--z2 .fqc__field::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: var(--rule-thin) solid var(--ink);
+  background: var(--paper);
+  transform: translate(7px, 8px) rotate(0.7deg);
+}
+
+.fqn__tape {
+  position: absolute;
+  top: -17px;
+  left: calc(50% - 66px);
+  z-index: 3;
+  width: 132px;
+  height: 34px;
+  border: var(--rule-thin) solid var(--ink);
+  background: rgb(240 238 233 / 0.6);
+  transform: rotate(-2deg);
+}
+
+[data-fq-ready].fqn--z2 .fqc__field .fq-panels {
+  inset: var(--rule-thin);
+}
+
+/* z3: a leaf of the squared notebook. The holes are cut out of the paper
+   (a mask, nothing is painted), each with its ring; the margin line is the
+   one blue line. */
+.fqn--z3 .fqn__paper {
+  mask-image:
+    radial-gradient(circle at 28px 14%, transparent 7.5px, #000 8px),
+    radial-gradient(circle at 28px 38%, transparent 7.5px, #000 8px),
+    radial-gradient(circle at 28px 62%, transparent 7.5px, #000 8px),
+    radial-gradient(circle at 28px 86%, transparent 7.5px, #000 8px);
+  mask-composite: intersect;
+}
+
+.fqn__hole {
+  position: absolute;
+  top: calc(14% + var(--fq-hole) * 24%);
+  left: 20px;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border: var(--rule-thin) solid var(--ink);
+  border-radius: 50%;
+}
+
+.fqn--z3 .fqc__field::after {
+  content: '';
+  position: absolute;
+  top: var(--rule);
+  bottom: var(--rule);
+  left: 56px;
+  z-index: 2;
+  width: var(--rule-thin);
+  background: var(--accent);
+}
+
+[data-fq-ready].fqn--z3 .fqc__field .fq-panels {
+  left: 57px;
+}
+
+/* z4: a form. Perforation on top, title block at the foot beside the arrows. */
+.fqn--z4 .fqn__paper::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 0;
+  left: 0;
+  border-top: var(--rule-thin) dashed var(--ink);
+}
+
+[data-fq-ready].fqn--z4 .fqc__field .fq-panels {
+  top: 15px;
+}
+
+.fqn--z4 .fq-panel__meta {
+  display: none;
+}
+
+.fqn--z4 .fq-panel {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+}
+
+.fq-panel__block {
+  display: flex;
+  min-height: 50px;
+  margin: 0;
+  padding-right: 122px;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.fq-panel__block > div {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  padding: 6px 18px;
+  border-right: var(--rule-thin) solid var(--ink);
+}
+
+.fq-panel__block dt {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.2;
+  text-transform: lowercase;
+}
+
+.fq-panel__block dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The arrows stand in the row of the title block. */
+.fqn--z4 .fq-panels {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.fqn--z4 .fq-panels__foot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+@container (max-width: 699px) {
+  .fqn--z4 .fq-panels {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .fqn--z4 .fq-panels__foot {
+    position: static;
+  }
+
+  .fq-panel__block {
+    padding-right: 0;
+  }
+
+  .fq-panel__block > div {
+    padding-inline: 12px;
+  }
+
+  .fq-panel__block > div:last-child {
+    border-right: 0;
+  }
+}
+
+/* Phones: the three fields of the title block share one line. */
+@container (max-width: 479px) {
+  .fq-panel__block {
+    overflow: hidden;
+  }
+
+  .fq-panel__block > div {
+    padding-inline: 10px;
+  }
+
+  .fq-panel__block dd {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+  .fq-page__title--round {
+    font-size: var(--fs-display-xl);
+  }
+}

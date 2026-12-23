@@ -212,21 +212,22 @@ onEachPageLoad('[data-fq-layout]', (root) => {
     cleanups.push(() => phone.removeEventListener('change', listener));
   };
 
-  if (layout === 'a' || layout === 'c') {
+  // The note sheets (z1 …) are draft C with another reading field.
+  const likeC = layout === 'c' || layout?.startsWith('z') === true;
+  if (layout === 'a' || likeC) {
     const field = root.querySelector<HTMLElement>('[data-fq-field]') ?? undefined;
     const panels = setUpPanels(root);
     const sheet = setUpSheet(root, panels, phone, field);
     const firstOf = new Map<HTMLElement, string>();
-    const tabs =
-      layout === 'c'
-        ? setUpTabs(root, (group) => {
-            // A topic shows the question last read in it, at first its first one.
-            const number =
-              firstOf.get(group) ??
-              group.querySelector<HTMLElement>('[data-fq-pick]')?.dataset.fqPick;
-            if (number) panels.show(number);
-          })
-        : null;
+    const tabs = likeC
+      ? setUpTabs(root, (group) => {
+          // A topic shows the question last read in it, at first its first one.
+          const number =
+            firstOf.get(group) ??
+            group.querySelector<HTMLElement>('[data-fq-pick]')?.dataset.fqPick;
+          if (number) panels.show(number);
+        })
+      : null;
     const picks = [...root.querySelectorAll<HTMLElement>('[data-fq-pick]')];
     panels.onShow((number) => {
       const pick = picks.find((candidate) => candidate.dataset.fqPick === number);

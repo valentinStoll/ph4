@@ -8,7 +8,7 @@
  */
 import { glueUnits } from '../../../lib/typography';
 import Answer from './Answer.astro';
-import { KIND_MARK, type DraftQuestion } from './questions';
+import { kindMark, type DraftQuestion } from './questions';
 
 interface Props {
   question: DraftQuestion;
@@ -26,10 +26,7 @@ const { number, entry, refPages } = question;
     <span class="fq-row__number" aria-hidden="true">
       {number}
     </span>
-    <span
-      class:list={['fq-mark', entry.tag && `fq-mark--${KIND_MARK[entry.tag]}`]}
-      aria-hidden="true"
-    ></span>
+    <span class:list={['fq-mark', kindMark(entry.tag)]} aria-hidden="true"></span>
     <span class="fq-row__question">{glueUnits(entry.question)}</span>
     <span class="fq-row__labels">
       <span class="fq-row__kind">{entry.tag}</span>

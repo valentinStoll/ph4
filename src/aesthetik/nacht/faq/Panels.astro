@@ -7,7 +7,7 @@
  */
 import { glueUnits } from '../../../lib/typography';
 import Answer from './Answer.astro';
-import { KIND_MARK, questionCount, type DraftTopic } from './questions';
+import { kindMark, questionCount, type DraftTopic } from './questions';
 
 interface Props {
   topics: DraftTopic[];
@@ -15,9 +15,13 @@ interface Props {
   prefix: string;
   /** Number of the question that shows first; none: all hidden (a sheet that opens later). */
   first?: string;
+  /** Note sheets: a small word in the own hand in the margin beside the answer. */
+  hand?: string;
+  /** Note sheet "Formblatt": topic, kind and sheet number in a title block under the answer. */
+  titleBlock?: boolean;
 }
 
-const { topics, prefix, first } = Astro.props;
+const { topics, prefix, first, hand, titleBlock = false } = Astro.props;
 const total = String(questionCount(topics)).padStart(2, '0');
 const questions = topics.flatMap(({ questions: list }) => list);
 ---
@@ -40,10 +44,7 @@ const questions = topics.flatMap(({ questions: list }) => list);
             <span>{question.topic}</span>
             {question.entry.tag && (
               <span class="fq-panel__kind">
-                <span
-                  class:list={['fq-mark', `fq-mark--${KIND_MARK[question.entry.tag]}`]}
-                  aria-hidden="true"
-                />
+                <span class:list={['fq-mark', kindMark(question.entry.tag)]} aria-hidden="true" />
                 {question.entry.tag}
               </span>
             )}
@@ -57,8 +58,37 @@ const questions = topics.flatMap(({ questions: list }) => list);
         </div>
       </header>
       <div class="fq-panel__scroll" data-fq-scroll>
+        {hand && (
+          <span class="fq-panel__hand t-hand" aria-hidden="true">
+            {hand}
+          </span>
+        )}
         <Answer question={question} />
       </div>
+      {/* TODO(valentin): "thema", "art", "blatt" are draft labels of the title block. */}
+      {titleBlock && (
+        <dl class="fq-panel__block">
+          <div>
+            <dt>thema</dt>
+            <dd>{question.topic}</dd>
+          </div>
+          {question.entry.tag && (
+            <div>
+              <dt>art</dt>
+              <dd>
+                <span class:list={['fq-mark', kindMark(question.entry.tag)]} aria-hidden="true" />
+                {question.entry.tag}
+              </dd>
+            </div>
+          )}
+          <div>
+            <dt>blatt</dt>
+            <dd>
+              {question.number} / {total}
+            </dd>
+          </div>
+        </dl>
+      )}
     </article>
   ))}
   {/* TODO(valentin): "Vorherige Frage", "Nächste Frage" are draft labels (screen readers only). */}

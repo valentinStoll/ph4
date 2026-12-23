@@ -237,6 +237,49 @@ aesthetikTest.describe('FAQ drafts', () => {
     },
   );
 
+  // Round two (Valentin, 2026-12-23: "Entwurf C. Das Blatt mit der Antwort
+  // klebt aber oben noch an den Boxen 01 02 03 04 … eher wie ein Notizzettel").
+  for (const variant of ['z1', 'z2', 'z3', 'z4']) {
+    aesthetikTest(
+      `note sheet ${variant}: free of the topic boxes, works like draft C`,
+      async ({ page, isMobile }) => {
+        const root = await open(page, variant);
+        const heightBefore = await pageHeight(page);
+        const tabs = root.getByRole('tab');
+        await tabs.nth(1).click();
+        await root.locator('[data-fq-pick="07"]').click();
+        await expect(root.locator('[data-fq-panel="07"]')).toBeVisible();
+        await expect(root.locator('[data-fq-panel]:not([hidden])')).toHaveCount(1);
+        expect(await pageHeight(page)).toBe(heightBefore);
+
+        if (isMobile) {
+          const sheet = root.locator('[data-fq-sheet]');
+          await expect(sheet).toHaveJSProperty('open', true);
+          await page.keyboard.press('Escape');
+          await expect(sheet).toHaveJSProperty('open', false);
+          return;
+        }
+        // The sheet keeps a clear distance from the four boxes.
+        const gap = await root.evaluate((section) => {
+          const boxes = section.querySelector('[data-fq-tabs]')!.getBoundingClientRect();
+          const paper = section.querySelector('.fqn__paper')!.getBoundingClientRect();
+          return paper.top - boxes.bottom;
+        });
+        expect(gap).toBeGreaterThanOrEqual(32);
+        // The answer keeps the body type of the site.
+        const answer = root.locator('[data-fq-panel="07"] .fq-answer');
+        const size = await answer.evaluate((element) => getComputedStyle(element).fontSize);
+        expect(size).toBe('19px');
+        // The whole section still fits the screen.
+        const box = await root.boundingBox();
+        expect(box?.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+        await root.locator('[data-fq-step="1"]').click();
+        await expect(root.locator('[data-fq-panel="08"]')).toBeVisible();
+        await expect(root.locator('[data-fq-pick="08"]')).toHaveAttribute('aria-current', 'true');
+      },
+    );
+  }
+
   aesthetikTest('controls are at least 44px tall', async ({ page }) => {
     await page.goto(PAGE);
     await expect(draft(page, 'd')).toHaveAttribute('data-fq-ready', '');

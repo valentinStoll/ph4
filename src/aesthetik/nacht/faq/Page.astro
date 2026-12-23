@@ -18,6 +18,7 @@ import LayoutA from './LayoutA.astro';
 import LayoutB from './LayoutB.astro';
 import LayoutC from './LayoutC.astro';
 import LayoutD from './LayoutD.astro';
+import LayoutNote from './LayoutNote.astro';
 import { getDraftTopics, questionCount } from './questions';
 import './faq-drafts.css';
 
@@ -73,6 +74,45 @@ const DRAFTS = [
       'Die Liste von heute. Neu: Es ist nur noch eine Antwort offen, und die angetippte Frage bleibt an ihrer Stelle stehen.',
   },
 ];
+
+/**
+ * Round two (Valentin, 2026-12-23: "Entwurf C. … Es soll eher wie ein
+ * Notizzettel sein, auf den ich schreibe, was ich gelernt habe. … Arbeite
+ * mir dafür verschiedene Vorschläge aus, ich entscheide dann."): draft C
+ * with the answer on a note sheet that stands free of the topic boxes.
+ */
+const NOTES = [
+  {
+    variant: 'z1',
+    name: 'Abgerissen',
+    idea: 'Ein Blatt vom Block: Die obere Kante ist abgerissen, als saubere, unregelmäßige Linie gezeichnet. Es hängt frei unter den vier Feldern.',
+    details:
+      'Risskante oben, „gelernt:“ in deiner Handschrift am Rand neben der Antwort, das Blatt rückt beim Wechsel der Frage in zwei Stellungen nach.',
+  },
+  {
+    variant: 'z2',
+    name: 'Angeklebt',
+    idea: 'Ein Zettel, mit einem Streifen Klebeband an die Betonwand geklebt. Dahinter schaut ein zweiter hervor: Es gibt noch mehr Notizen.',
+    details:
+      'Klebestreifen oben, dünner Rand statt dickem Rahmen, zweites Blatt versetzt dahinter (gezeichnet, kein Schatten), „gelernt:“ am Rand.',
+  },
+  {
+    variant: 'z3',
+    name: 'Laborbuch',
+    idea: 'Eine Seite aus dem karierten Laborbuch: vier gestanzte Löcher, durch die man die Wand sieht, und die blaue Randlinie.',
+    details:
+      'Lochung links, Randlinie in Blau (die einzige Farbe der Seite, als Linie), „gelernt:“ am Rand. Das Millimeterpapier ist das der Seite.',
+  },
+  {
+    variant: 'z4',
+    name: 'Formblatt',
+    idea: 'Ein Blatt vom Abreißblock mit Schriftfeld, wie eine technische Zeichnung: Thema, Art und Blattnummer stehen unten in Feldern.',
+    details:
+      'Perforation oben, Schriftfeld unten neben den Pfeilen, keine Handschrift. Am strengsten, am wenigsten Notizzettel.',
+  },
+] as const;
+const NOTE_PHONE =
+  'Wie Entwurf C: Themen als 2 × 2 Felder, die Antwort kommt als Blatt von unten. Die Details des Zettels bleiben den breiten Schirmen.';
 ---
 
 <BaseLayout
@@ -140,6 +180,63 @@ const DRAFTS = [
           </div>
         </dl>
         <Layout topics={topics} />
+      </div>
+    ))}
+    <header class="fq-page__round" id="zettel">
+      <h2 class="fq-page__title fq-page__title--round">Notizzettel</h2>
+      <p class="fq-page__lead">
+        Runde zwei: Entwurf C ist gewählt. Hier steht die Antwort auf einem Zettel, der nicht mehr
+        an den vier Feldern klebt. Vier Vorschläge, Bedienung und Texte sind überall gleich.
+      </p>
+      <nav class="fq-page__index" aria-label="Die vier Notizzettel">
+        <ol>
+          {NOTES.map((note, index) => (
+            <li>
+              <a href={`#zettel-${index + 1}`}>
+                <span class="fq-page__letter" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <span class="fq-page__name">
+                  <span class="visually-hidden">Notizzettel {index + 1}: </span>
+                  {note.name}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </header>
+    {NOTES.map(({ variant, name, idea, details }, index) => (
+      <div class="fq-draft" id={`zettel-${index + 1}`} data-fq-note={variant}>
+        <div class="fq-draft__label">
+          <span class="fq-draft__letter" aria-hidden="true">
+            {index + 1}
+          </span>
+          <h2 class="fq-draft__name">
+            <span class="visually-hidden">Notizzettel {index + 1}: </span>
+            {name}
+          </h2>
+          <span class="t-mono fq-draft__origin">entwurf c als notizzettel</span>
+        </div>
+        <dl class="fq-draft__note">
+          <div>
+            <dt>idee</dt>
+            <dd>{idea}</dd>
+          </div>
+          <div>
+            <dt>details</dt>
+            <dd>{details}</dd>
+          </div>
+          <div>
+            <dt>handy</dt>
+            <dd>{NOTE_PHONE}</dd>
+          </div>
+        </dl>
+        <LayoutNote
+          topics={topics}
+          variant={variant}
+          label={`Was ich gelernt habe, Notizzettel ${index + 1}`}
+        />
       </div>
     ))}
   </div>

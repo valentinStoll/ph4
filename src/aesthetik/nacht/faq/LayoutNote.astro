@@ -1,0 +1,115 @@
+---
+/**
+ * Draft C with the answer on a note sheet (Valentin, 2026-12-23: "Entwurf C.
+ * Das Blatt mit der Antwort klebt aber oben noch an den Boxen 01 02 03 04 …
+ * Es soll eher wie ein Notizzettel sein, auf den ich schreibe, was ich
+ * gelernt habe. … zum Beispiel ein abgerissenes Papier.").
+ *
+ * Same parts and behaviour as LayoutC; the reading field stands free of the
+ * topic boxes and is drawn as a sheet of paper:
+ *   z1 torn off a pad: an irregular top edge, drawn as a line
+ *   z2 taped to the wall, a second sheet behind it
+ *   z3 a leaf of a squared notebook: punched holes, margin line
+ *   z4 a form: perforation on top, title block at the foot
+ * The paper is its own layer behind the panels (faqDrafts.ts moves the
+ * panels into the sheet on phones; the paper stays).
+ */
+import Groups from './Groups.astro';
+import Line from './Line.astro';
+import Panels from './Panels.astro';
+import Sheet from './Sheet.astro';
+import type { DraftTopic } from './questions';
+
+interface Props {
+  topics: DraftTopic[];
+  variant: 'z1' | 'z2' | 'z3' | 'z4';
+  /** Accessible name of the section. */
+  label: string;
+}
+
+const { topics, variant, label } = Astro.props;
+const prefix = `fq${variant}`;
+const first = topics[0].questions[0].number;
+
+// TODO(valentin): "gelernt:" is a draft note in the own hand.
+const HAND = variant === 'z4' ? undefined : 'gelernt:';
+
+/**
+ * The torn edge (z1): points across the width (x in %, y in px), the same
+ * for the clip of the paper and for the drawn line. A fixed sequence, so
+ * every build tears the same way.
+ */
+const TEAR_DEPTH = 12;
+const TEAR_STEPS = [5, 9, 3, 10, 6, 1, 8, 4, 11, 7, 2, 9, 5, 0, 7, 10, 3, 8, 1, 6, 11, 4, 9, 2];
+const tear = [
+  { x: 0, y: 6 },
+  ...Array.from({ length: 47 }, (_, index) => ({
+    x:
+      Math.round(((index + 1) * 100 * 10) / 48) / 10 +
+      (index % 3 === 0 ? 0.4 : index % 3 === 1 ? -0.3 : 0),
+    y: TEAR_STEPS[(index * 7) % TEAR_STEPS.length],
+  })),
+  { x: 100, y: 4 },
+];
+const tearClip = `polygon(${tear.map(({ x, y }) => `${x}% ${y}px`).join(', ')}, 100% 100%, 0 100%)`;
+const tearLine = tear.map(({ x, y }) => `${x},${y}`).join(' ');
+---
+
+<section
+  class:list={['fq', 'fqc', 'fqn', `fqn--${variant}`]}
+  aria-label={label}
+  data-fq-layout={variant}
+>
+  <h2 class="fq__heading">Was ich gelernt habe</h2>
+  <Groups topics={topics} prefix={prefix} />
+  <div class="fqc__grid">
+    <div class="fq-stack">
+      {topics.map((topic) => (
+        <div
+          class="fq-stack__group"
+          role="tabpanel"
+          id={`${prefix}-group-${topic.number}`}
+          aria-labelledby={`${prefix}-tab-${topic.number}`}
+        >
+          <ul class="fq-lines fq-lines--large">
+            {topic.questions.map((question) => (
+              <li>
+                <Line question={question} prefix={prefix} current={question.number === first} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="fqc__field fq-field" aria-live="polite" data-fq-field>
+      <span
+        class="fqn__paper mm-paper"
+        style={variant === 'z1' ? `--fq-tear: ${tearClip}` : undefined}
+        aria-hidden="true"
+      ></span>
+      {variant === 'z1' && (
+        <svg
+          class="fqn__tear"
+          viewBox={`0 0 100 ${TEAR_DEPTH}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <polyline points={tearLine} />
+        </svg>
+      )}
+      {variant === 'z2' && <span class="fqn__tape" aria-hidden="true" />}
+      {variant === 'z3' &&
+        [0, 1, 2, 3].map((hole) => (
+          <span class="fqn__hole" style={`--fq-hole: ${hole}`} aria-hidden="true" />
+        ))}
+      <Panels
+        topics={topics}
+        prefix={prefix}
+        first={first}
+        hand={HAND}
+        titleBlock={variant === 'z4'}
+      />
+    </div>
+  </div>
+  <Sheet prefix={prefix} />
+</section>
