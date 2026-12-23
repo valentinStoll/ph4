@@ -2690,3 +2690,10 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Open: /mehl/ 12 px overflow at 360-368 in mouse context only (hover popup).
 - Next: point 9 history rewrite (no agent active), then 10 dress rehearsal incl. one full suite, then T test visitor.
 
+### Point 9 history rewrite done (orchestrator, 2026-12-23 ~10:20)
+- Runbook of A6 followed. Backup bundle .sicherung/ph4-vor-history-rewrite-20261223-1011.bundle (150 MB, verified; .sicherung/ is in .git/info/exclude, never committed). Rules = A6 rules + 13 new ones for the wording of this night (copy .sicherung/rewrite-rules-20261223.py).
+- 1162 commits mapped, 711 data blocks changed; all hash references in files and messages remapped. Old → new map: .sicherung/commit-map-20261223-1011.txt (full old sha, full new sha).
+- Checks on the copy: fsck clean, scan of all blobs of all refs empty, -G quick check 0, commit messages clean, build 150 PDFs without warnings, check 0 errors, test:content pass. HEAD tree differs only in 52 text files (wording + remapped hashes).
+- main, origin/main, origin/build/overnight unchanged (c4c0847): no force-push needed. origin could not be listed from here (private repo, no credentials): Valentin runs `git ls-remote origin` before pushing; if any ref other than c4c0847 shows, stop.
+- Rollback while the bundle exists: see the runbook (fetch the bundle refs back).
+
