@@ -380,6 +380,11 @@ export function initBakeMode(dialog: HTMLDialogElement): PageInitCleanup | void 
     const bookmark = Number(table.dataset.bookmark ?? 0);
     const start = Math.min(steps.length - 1, Math.max(0, Number.isFinite(bookmark) ? bookmark : 0));
     dialog.showModal();
+    // K6 (review HP): the dialog's own focus on the track drew the full focus
+    // frame; a focus set by script shows none (keyboard focus still does).
+    // It already sits on the track, so it is taken off first.
+    track.blur();
+    track.focus({ preventScroll: true, focusVisible: false });
     track.scrollTo({ left: start * track.clientWidth, behavior: 'instant' });
     render(start, false);
     enteredAt = start;
@@ -393,6 +398,8 @@ export function initBakeMode(dialog: HTMLDialogElement): PageInitCleanup | void 
     const moved = index !== enteredAt;
     const row = steps[index]?.row;
     dialog.close();
+    // K3: the focus goes back to the bookmark button of the step at hand, not to body.
+    row?.querySelector<HTMLButtonElement>('.work-plan__mark')?.focus({ preventScroll: true });
     drop();
     track.replaceChildren();
     progress.replaceChildren();

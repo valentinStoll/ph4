@@ -164,23 +164,42 @@ export function initHomeLessons(section: HTMLElement): PageInitCleanup | void {
   const controller = new AbortController();
   const { signal } = controller;
 
+  /** A topic the filter emptied is inactive (C1): not chosen by click or arrow key. */
+  const isEmpty = (tab: HTMLElement) => tab.getAttribute('aria-disabled') === 'true';
+
+  /** The next topic from `start` in `step` direction (wrapping) that is not empty. */
+  const nextActive = (start: number, step: number) => {
+    for (let offset = 0; offset < tabs.length; offset += 1) {
+      const candidate = tabs[(((start + step * offset) % tabs.length) + tabs.length) % tabs.length];
+      if (!isEmpty(candidate)) return candidate;
+    }
+    return undefined;
+  };
+
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => openTab(tab), { signal });
+    tab.addEventListener(
+      'click',
+      () => {
+        if (!isEmpty(tab)) openTab(tab);
+      },
+      { signal },
+    );
     tab.addEventListener(
       'keydown',
       (event) => {
         const last = tabs.length - 1;
-        const target = {
-          ArrowRight: index === last ? 0 : index + 1,
-          ArrowDown: index === last ? 0 : index + 1,
-          ArrowLeft: index === 0 ? last : index - 1,
-          ArrowUp: index === 0 ? last : index - 1,
-          Home: 0,
-          End: last,
+        const find = {
+          ArrowRight: () => nextActive(index + 1, 1),
+          ArrowDown: () => nextActive(index + 1, 1),
+          ArrowLeft: () => nextActive(index - 1, -1),
+          ArrowUp: () => nextActive(index - 1, -1),
+          Home: () => nextActive(0, 1),
+          End: () => nextActive(last, -1),
         }[event.key];
-        if (target === undefined) return;
+        if (!find) return;
         event.preventDefault();
-        openTab(tabs[target], true);
+        const target = find();
+        if (target) openTab(target, true);
       },
       { signal },
     );
@@ -216,6 +235,8 @@ export function initHomeLessons(section: HTMLElement): PageInitCleanup | void {
     tabs.forEach((tab) => {
       const count = allowedIn(tab).length;
       tab.toggleAttribute('data-lessons-empty', count === 0);
+      if (count === 0) tab.setAttribute('aria-disabled', 'true');
+      else tab.removeAttribute('aria-disabled');
       const label = tab.querySelector('[data-lessons-count]');
       if (label) label.textContent = countLabel(count);
     });
