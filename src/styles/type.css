@@ -52,7 +52,10 @@
       .recipe-row__name,
       .home-starter__heading,
       .home-fold__heading,
-      .home-lessons__heading
+      .home-lessons__heading,
+      .home-about__heading,
+      .flour-chapter__title,
+      .not-found__title
     ) {
     letter-spacing: var(--track-name);
   }
@@ -77,6 +80,7 @@ html:root
     .parts-list__yield,
     .parts-list__columns th,
     .plan-toggle__label,
+    .recipe-toggles__label,
     .schedule__chip,
     .schedule__clock-label,
     .schedule__day-label,
@@ -187,6 +191,16 @@ html:root .detail-photo__label {
  * changed line on the phone and one on Focaccia).
  */
 :is(p, dd, figcaption):not(.work-plan *, .step-carousel *) {
+  text-wrap: pretty;
+}
+
+/*
+ * K4 line check (Valentin, 2026-12-23): the step text of the work plan does
+ * not end on one word either (83 of 87 single last words at 1280/390/360
+ * gone, no step gets a line more). Only the step text: the notes, the box
+ * and the carousel keep their breaks.
+ */
+.work-plan__step-text {
   text-wrap: pretty;
 }
 

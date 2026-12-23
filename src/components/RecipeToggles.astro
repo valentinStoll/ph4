@@ -179,9 +179,10 @@ function tightClass(group: Group): string | undefined {
   /* Round 7, block 43: with two flour axes (BR-02) the groups wrap below each
    * other at narrow desktop widths (768–808px). Labels as wide as the
    * longest ("vollkorn", 8 mono characters) keep the boxes in one column:
-   * Hell | Dunkel above Weizen | Weizen + Dinkel. */
+   * Hell | Dunkel above Weizen | Weizen + Dinkel. The label tracks
+   * +0.03em like "plan" (K3), so eight letters take their tracking too. */
   .recipe-toggles--axes .recipe-toggles__label {
-    min-width: 8ch;
+    min-width: calc(8ch + 8 * var(--track-mono));
   }
 
   .recipe-toggles__segments {

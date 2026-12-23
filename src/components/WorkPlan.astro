@@ -352,8 +352,10 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
     border-top: var(--rule) solid var(--ink);
   }
 
+  /* Wide enough for the longest phase name ("Nachmittags", 177px at 34px),
+   * so every plan and every recipe keeps the same columns. */
   .work-plan__phase {
-    width: 180px;
+    width: 196px;
     padding: 14px 16px 14px 0;
     font-family: var(--font-display);
     font-weight: 900;
