@@ -21,8 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| RD (Opus) | README draft and repo description (night 8) | docs/readme-entwurf.md (new) |
-| RM (Opus) | recipe maths audit, read-only first (night 4) | none ($TMPDIR/rm-audit.md) |
 | FQ (Fable, resumed) | live FAQ: draft C with lab-notebook sheet 3 | new FAQ components, then HomeLessons/FaqItem/faqTopics after T5 and M |
 | M Marken (Opus) | all draft marks off per Valentin's list, items 1/2, 3, 5, 6, 7 | ToolWall, tools.ts, FaqItem link, BakeMode, starter.astro, DraftTag users (not T5/G/P files) |
 | T5 (Opus) | content answers: FAQ 16, toast overnight, focaccia sentence, durations, toast tin, 18–25, clock check | recipes, faq/general.md, site.ts, flours data |

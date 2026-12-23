@@ -2530,3 +2530,5 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 >
 > Morgen früh will ich einen kurzen Bericht: Was ist erledigt, was muss ich entscheiden, was soll ich mir ansehen. Dazu die genauen Schritte zum Live-Schalten.
 - Plan: read-only preparation in parallel where it touches no shared files (8 README draft in a new file, 4 recipe maths audit as a report, 7 meta audit, 5 spelling audit); fixes go in order after the integration. Decisions for Valentin collect in docs/morgenbericht-2026-12-23.md.
+- Valentin (~05:35): "wait. noch nicht mit dem nachtprogramm anfangen. erst wenn ich das go gebe" → RD and RM stopped right after their start (nothing committed). The night programme waits for his go; only the running tasks T5, M, FQ continue.
+
