@@ -217,9 +217,14 @@ test.describe('5. FAQ', () => {
   // Round 7, block 49: the brand headings are menu-card titles now (tests/round7.spec.ts).
   // The answer-width variants and their test page are gone (Valentin, 2026-12-22:
   // "Testseiten unter /test/ vor dem Livegang ausbauen").
+  // Lab notebook (Valentin 2026-12-23: "FAQ: Bau Zettel 3 (Laborbuch) mit
+  // Entwurf C ein."): the topics are tabs, every line carries its kind.
   test('FAQ stays grouped by topic with tags', async ({ page }) => {
     await open(page, '');
-    expect(await page.locator('.home-lessons .faq-item__tag').count()).toBeGreaterThan(0);
+    await expect(page.locator('.home-lessons .lessons-tab')).toHaveCount(4);
+    expect(
+      await page.locator('.home-lessons .lessons-line[data-faq-kind]').count(),
+    ).toBeGreaterThan(0);
   });
 });
 
@@ -426,7 +431,8 @@ test.describe('10. FAQ only on the home page', () => {
 
   test('home FAQ has the moved recipe questions', async ({ page }) => {
     await open(page, '');
-    const questions = page.locator('.home-lessons .faq-item__question');
+    // Lab notebook (Valentin 2026-12-23): the questions are the lines.
+    const questions = page.locator('.home-lessons .lessons-line__question');
     // Review round (P-02): the BR-04 draft "Wohin mit den Saaten?" was removed
     // (it repeated the Saatenbrot step and margin note), so it is no longer expected.
     await expect(
@@ -700,7 +706,8 @@ test.describe('18. FAQ additions', () => {
     await open(page, '');
     const lessons = page.locator('.home-lessons');
     await expect(
-      lessons.locator('.faq-item__question', {
+      // Lab notebook (Valentin 2026-12-23): the questions are the lines.
+      lessons.locator('.lessons-line__question', {
         hasText: 'Woran erkenne ich, dass das Brot fertig ist?',
       }),
     ).toHaveCount(1);
@@ -853,7 +860,8 @@ test.describe('22. flours as own section', () => {
     await open(page, '');
     await expect(page.locator('.home-lessons .flour-sheet')).toHaveCount(0);
     await expect(
-      page.locator('.home-lessons__item', { hasText: 'Welche Mehle verwende ich?' }),
+      // Lab notebook (Valentin 2026-12-23): the questions are the lines.
+      page.locator('.home-lessons .lessons-line', { hasText: 'Welche Mehle verwende ich?' }),
     ).toHaveCount(0);
     // One mill video, in the Windotter card (round 7, blocks 46/49);
     // flour rows carry no origin.

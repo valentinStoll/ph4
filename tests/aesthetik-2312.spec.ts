@@ -69,9 +69,12 @@ for (const version of builtVersions(2312)) {
       await expect(page.locator('.morph-nav__frame--open')).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(page.locator('.morph-nav__frame--closed')).toBeVisible();
-      const item = page.locator('.home-lessons .faq-item').first();
-      await item.locator('summary').click();
-      await expect(item).toHaveAttribute('open', '');
+      // Lab notebook (Valentin 2026-12-23: "FAQ: Bau Zettel 3 (Laborbuch) mit
+      // Entwurf C ein."): the home questions are lines that choose an answer.
+      await expect(page.locator('.home-lessons')).toHaveAttribute('data-lessons-ready', '');
+      const line = page.locator('.home-lessons .lessons-line').nth(1);
+      await line.click();
+      await expect(line).toHaveAttribute('aria-current', 'true');
     });
 
     aesthetikTest(

@@ -154,20 +154,22 @@ test.describe('tablets, 768–1023px', () => {
   });
 });
 
-test('FAQ filter: no rule directly under a topic heading', async ({ page }) => {
+// Lab notebook (Valentin 2026-12-23: "FAQ: Bau Zettel 3 (Laborbuch) mit Entwurf
+// C ein."): the topics are tabs; under them the first line the filter leaves
+// has no rule above it.
+test('FAQ filter: no rule above the first line that is left', async ({ page }) => {
   await page.goto(BASE);
   const section = page.locator('.home-lessons');
+  await expect(section).toHaveAttribute('data-lessons-ready', '');
   for (const index of [0, 1, 2]) {
     const input = section.locator('.home-lessons__kind-input').nth(index);
     await input.check({ force: true });
     const topRules = await section.evaluate((root) =>
-      [...root.querySelectorAll('.home-lessons__topic')]
-        .filter((topic) => topic.getClientRects().length > 0)
-        .map((topic) => {
-          const first = [...topic.querySelectorAll('.home-lessons__item')].find(
-            (item) => item.getClientRects().length > 0,
-          )!;
-          const style = getComputedStyle(first);
+      [...root.querySelectorAll('.lessons-stack__group')]
+        .map((group) => group.querySelector('li:not([hidden]) .lessons-line'))
+        .filter((line) => line !== null)
+        .map((line) => {
+          const style = getComputedStyle(line!);
           return style.borderTopStyle === 'none' ? 0 : parseFloat(style.borderTopWidth);
         }),
     );
@@ -177,12 +179,21 @@ test('FAQ filter: no rule directly under a topic heading', async ({ page }) => {
   }
 });
 
-test('FAQ key: the three kinds stand on one line', async ({ page }) => {
+// Valentin, 2026-12-23: four kinds. They stand on one line; under 430px four
+// do not fit, so they stand two by two (no kind alone on a second line).
+test('FAQ key: the four kinds stand on one line, two by two on narrow phones', async ({ page }) => {
   await page.goto(BASE);
   const tops = await page
     .locator('.home-lessons__kind')
     .evaluateAll((kinds) => kinds.map((kind) => Math.round(kind.getBoundingClientRect().top)));
-  expect(new Set(tops).size).toBe(1);
+  expect(tops.length).toBe(4);
+  if (page.viewportSize()!.width >= 430) {
+    expect(new Set(tops).size).toBe(1);
+  } else {
+    expect(tops[0]).toBe(tops[1]);
+    expect(tops[2]).toBe(tops[3]);
+    expect(tops[2]).toBeGreaterThan(tops[0]);
+  }
 });
 
 test('parts list: names are running text, no tabular punctuation', async ({ page }) => {

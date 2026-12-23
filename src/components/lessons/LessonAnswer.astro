@@ -1,0 +1,85 @@
+---
+/**
+ * The answer of one general question on the note sheet of the home page
+ * (HomeLessons): Valentin's text in paragraphs and small subheadings
+ * (src/lib/answerBlocks.ts; `[words](/address/)` is a link), the line
+ * drawings of the equipment answer with their sections (right of the text
+ * where the sheet is wide enough, below it otherwise; the vessels are half
+ * sections, N8-02), and at the end the links to the pages of the question.
+ * Same content as an open FaqItem.
+ */
+import { answerBlocks, answerSections, answerTextParts } from '../../lib/answerBlocks';
+import type { FaqRefPage } from '../../lib/faqRefs';
+import type { GeneralFaqEntry } from '../../lib/recipes';
+import { HALF_SECTION_KINDS } from '../../lib/tools';
+import { glueUnits } from '../../lib/typography';
+import { withBase } from '../../lib/url';
+import DraftTag from '../DraftTag.astro';
+import EquipmentFigure from '../EquipmentFigure.astro';
+
+interface Props {
+  entry: GeneralFaqEntry;
+  /** The pages of the question (code, name, address). */
+  refPages: FaqRefPage[];
+}
+
+const { entry, refPages } = Astro.props;
+const { figures } = entry;
+const sections = answerSections(answerBlocks(entry.answer));
+const unknownSection = Object.keys(figures ?? {}).find(
+  (heading) => !sections.some((section) => section.heading === heading),
+);
+if (unknownSection) {
+  throw new Error(
+    `LessonAnswer: "${entry.question}" has no section "${unknownSection}" for its figure`,
+  );
+}
+---
+
+<div class:list={['lesson-answer', figures && 'lesson-answer--figures']}>
+  {sections.map((section) => {
+    const kinds = (section.heading && figures?.[section.heading]) || [];
+    return (
+      <div
+        class:list={[
+          'lesson-answer__section',
+          kinds.length > 0 && 'lesson-answer__section--figure',
+        ]}
+      >
+        <div class="lesson-answer__text">
+          {section.heading && <h4 class="lesson-answer__subheading">{section.heading}</h4>}
+          {section.paragraphs.map((block) => (
+            <p>
+              {answerTextParts(block.text).map((part) =>
+                part.href ? (
+                  <a href={withBase(part.href)}>{glueUnits(part.text)}</a>
+                ) : (
+                  glueUnits(part.text)
+                ),
+              )}
+              {block.draft && <DraftTag />}
+            </p>
+          ))}
+        </div>
+        {kinds.length > 0 && (
+          <div class="lesson-answer__figure" data-section-figure={section.heading}>
+            {kinds.map((kind) => (
+              <EquipmentFigure kind={kind} half={HALF_SECTION_KINDS.includes(kind)} />
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  })}
+  {refPages.length > 0 && (
+    <p class="lesson-answer__pages">
+      {refPages.map((page) => (
+        <a class="lesson-answer__page" href={page.href}>
+          <span class="tag tag--code">{page.code}</span>
+          <span class="lesson-answer__page-name">{page.title}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      ))}
+    </p>
+  )}
+</div>

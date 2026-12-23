@@ -31,29 +31,41 @@ const lessons = (page: Page) =>
     };
   });
 
+// Lab notebook (Valentin 2026-12-23: "FAQ: Bau Zettel 3 (Laborbuch) mit Entwurf
+// C ein."): the register with its topic headings is gone. On the site the jump
+// is the stencil number of the question on the note sheet (112px) over the
+// section heading; the topics are tabs (Display 30px, phones 20px) and the
+// questions lines (24px, phones 22px).
 aesthetikTest(
-  'without ?stil= the size jump of 2402b stands (the site)',
+  'without ?stil= the size jump stands on the note sheet (the site)',
   async ({ page }, testInfo) => {
     await page.goto(HOME);
-    const today = await lessons(page);
     const phone = testInfo.project.name.startsWith('mobile') ? 1 : 0;
-    // Register entry view (N4-06, Valentin 2026-12-22: "N4-06 … umsetzen";
-    // SPEC §4.6): the topic's name is Display 30px (phones 28px) beside its
-    // stencil number, which now carries the jump (112px, phones 56px).
-    expect(today.topic).toBe([30, 28][phone]);
-    const number = await page
-      .locator('.home-lessons__topic-number')
-      .first()
-      .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
-    expect(number).toBe([112, 56][phone]);
-    expect(number).toBeGreaterThan(today.heading);
-    expect(today.question).toBe(SIZES.b.question[phone]);
+    const today = await page.evaluate(() => {
+      const section = document.querySelector('.home-lessons')!;
+      const style = (selector: string) => getComputedStyle(section.querySelector(selector)!);
+      return {
+        topic: parseFloat(style('.lessons-tab__name').fontSize),
+        number: parseFloat(style('.lessons-panel__number').fontSize),
+        heading: parseFloat(style('h2').fontSize),
+        question: parseFloat(style('.lessons-line__question').fontSize),
+        questionFamily: style('.lessons-line__question').fontFamily,
+      };
+    });
+    expect(today.topic).toBe([30, 20][phone]);
+    expect(today.number).toBe(112);
+    expect(today.number).toBeGreaterThan(today.heading);
+    expect(today.question).toBe([24, 22][phone]);
     expect(today.questionFamily).toContain('Big Shoulders');
   },
 );
 
+// The versions of 2402 restyle the topic headings and the folds of the old
+// register (src/aesthetik/2402-size-jump/). With the lab notebook they have
+// nothing left to style, so their checks are skipped until the test variant
+// is taken out with the aesthetics round.
 for (const version of builtVersions(2402)) {
-  aesthetikTest.describe(`?stil=2402${version}`, () => {
+  aesthetikTest.describe.skip(`?stil=2402${version}`, () => {
     aesthetikTest('topics are large, questions small', async ({ page }, testInfo) => {
       await page.goto(`${HOME}?stil=2402${version}`);
       const phone = testInfo.project.name.startsWith('mobile') ? 1 : 0;

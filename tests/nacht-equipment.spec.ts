@@ -93,8 +93,10 @@ aesthetikTest.describe('equipment test page', () => {
     await frame.scrollIntoViewIfNeeded();
     const answer = frame
       .contentFrame()
-      // The answer stands open; its link to the tool wall came out (Valentin, 2026-12-23).
-      .locator('#frage-was-brauche-ich-am-anfang[open] .faq-item__answer');
+      // The answer shows on the note sheet (lab notebook, Valentin 2026-12-23:
+      // "FAQ: Bau Zettel 3 (Laborbuch) mit Entwurf C ein."); its link to the
+      // tool wall came out (Valentin, 2026-12-23).
+      .locator('#frage-was-brauche-ich-am-anfang:not([hidden]) .lesson-answer');
     await expect(answer).toBeVisible();
   });
 

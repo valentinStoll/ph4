@@ -116,8 +116,10 @@ test.describe('home /', () => {
       { name: 'recipe codes', selector: '.recipe-row__code', min: 3 },
       { name: 'lessons heading', selector: '.home-lessons__heading' },
       // One topic per group of the general FAQ (FQ1: four groups).
-      { name: 'lesson topics', selector: '.home-lessons__topic', min: GENERAL_FAQ_TOPICS.length },
-      { name: 'lesson items', selector: '.home-lessons__item', min: 3 },
+      // Lab notebook (Valentin 2026-12-23: "FAQ: Bau Zettel 3 (Laborbuch) mit
+      // Entwurf C ein."): the topics are tabs, the questions lines.
+      { name: 'lesson topics', selector: '.lessons-tab', min: GENERAL_FAQ_TOPICS.length },
+      { name: 'lesson items', selector: '.lessons-line', min: 3 },
       { name: 'about heading', selector: '[data-home-section="about"] h2' },
       { name: 'about text', selector: '.home-about__text' },
       { name: 'footer', selector: '.site-footer' },

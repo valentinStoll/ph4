@@ -1,0 +1,893 @@
+/*
+ * Home "Was ich gelernt habe" as a lab notebook (HomeLessons.astro; Valentin,
+ * 2026-12-23: "FAQ: Bau Zettel 3 (Laborbuch) mit Entwurf C ein."). Global,
+ * because src/lib/homeLessons.ts moves the answers between the note sheet
+ * and the phone sheet. Only tokens of the site: ink, paper, cast iron, the
+ * type roles, rules of 1px and 2px. Wide screens first; tablets and phones
+ * at the end.
+ */
+
+.home-lessons {
+  padding-bottom: var(--section-gap);
+}
+
+/* ---------- Head: the heading, the key on its right on its baseline ---------- */
+.home-lessons__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0 var(--space-m);
+  /* 44px of air between the heading and the tabs (16px under the heading). */
+  margin-bottom: 28px;
+}
+
+.home-lessons__heading {
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-2xl);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+/* The key: the four kinds once, each with a tick box, its square and its
+   count. It is the legend of the squares and the filter. */
+.home-lessons__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.home-lessons__kind {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* The real checkbox lies over the whole label, unseen: pointer, keyboard
+   and screen reader use it; the drawn box shows its state. */
+.home-lessons__kind-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.home-lessons__kind-box {
+  width: 12px;
+  height: 12px;
+  border: var(--rule-thin) solid var(--ink);
+  background: var(--paper);
+}
+
+/* An ink square with a paper ring inside the frame, drawn with the padding box. */
+.home-lessons__kind-input:checked + .home-lessons__kind-box {
+  padding: 2px;
+  background: var(--ink) content-box;
+}
+
+.home-lessons__kind:has(.home-lessons__kind-input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.home-lessons__kind-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* The square of a kind, in the key and before every question: half ink
+   (grundlagen), blue (fail), ink (faustregel), open (tipp). Flat fills. */
+.lessons-mark {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: var(--rule-thin) solid var(--ink);
+  background: var(--paper);
+}
+
+.lessons-mark--basics {
+  background: linear-gradient(var(--ink), var(--ink)) bottom / 100% 4px no-repeat var(--paper);
+}
+
+.lessons-mark--failed {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.lessons-mark--rule {
+  background: var(--ink);
+}
+
+/* ---------- The four topics as switches ---------- */
+.lessons-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: var(--rule) solid var(--ink);
+}
+
+.lessons-tab {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'number count'
+    'name name';
+  align-content: space-between;
+  row-gap: 14px;
+  padding: 14px 16px;
+  color: var(--ink);
+  text-align: left;
+}
+
+.lessons-tab + .lessons-tab {
+  border-left: var(--rule) solid var(--ink);
+}
+
+.lessons-tab__number {
+  grid-area: number;
+  font-family: var(--font-stencil);
+  font-weight: 900;
+  font-size: 72px;
+  line-height: 0.8;
+}
+
+.lessons-tab__count {
+  grid-area: count;
+  justify-self: end;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  text-transform: lowercase;
+}
+
+.lessons-tab__name {
+  grid-area: name;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-m);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* The chosen topic is cast iron (G-5: controls), each a different cut of the tile. */
+.lessons-tab[aria-selected='true'] {
+  background: var(--ink) var(--texture-ink-iron) 0 0 / var(--tile-iron-small) var(--tile-iron-small);
+  color: var(--paper);
+}
+
+.lessons-tab:nth-child(2)[aria-selected='true'] {
+  background-position: -230px -310px;
+}
+
+.lessons-tab:nth-child(3)[aria-selected='true'] {
+  background-position: -410px -150px;
+}
+
+.lessons-tab:nth-child(4)[aria-selected='true'] {
+  background-position: -120px -350px;
+}
+
+.lessons-tab:focus-visible {
+  outline-offset: 4px;
+}
+
+/* A topic without a question of the ticked kinds steps back. */
+.lessons-tab[data-lessons-empty] > * {
+  opacity: 0.35;
+}
+
+@media (hover: hover) {
+  .lessons-tab[aria-selected='false']:hover .lessons-tab__name {
+    color: var(--accent);
+  }
+}
+
+/* ---------- Questions left, note sheet right ---------- */
+.lessons-book {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+  column-gap: var(--grid-gutter);
+  align-items: stretch;
+}
+
+/* The topics lie on one another, so the section is as high as its longest
+   topic and a change of topic moves nothing below. */
+.lessons-stack {
+  display: grid;
+  align-content: start;
+}
+
+.lessons-stack__group {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* A topic shows in the same step as its switch: with reduced motion the
+   global rule gives every property a transition of 0.01ms, and the lines
+   (they inherit `visibility`) would stay unseen, and out of reach of the
+   keyboard, for one more frame. */
+.lessons-stack__group,
+.lessons-stack__group * {
+  transition-property: none;
+}
+
+.lessons-stack__group[data-lessons-off] {
+  visibility: hidden;
+}
+
+.lessons-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lessons-line {
+  display: grid;
+  grid-template-columns: 22px 9px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: baseline;
+  width: 100%;
+  min-height: 44px;
+  padding: 15px 10px;
+  border-bottom: var(--rule-thin) solid var(--ink);
+  color: var(--ink);
+  text-align: left;
+}
+
+.lessons-line__number {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.lessons-line__question {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-sub);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .lessons-line:not([aria-current]):hover .lessons-line__question {
+    color: var(--accent);
+  }
+}
+
+/* The chosen question: the line turns to cast iron, type in paper white. */
+.lessons-line[aria-current] {
+  background: var(--ink) var(--texture-ink-iron) -120px -350px / var(--tile-iron-small)
+    var(--tile-iron-small);
+  color: var(--paper);
+}
+
+.lessons-line[aria-current] .lessons-mark:not(.lessons-mark--failed) {
+  border-color: var(--paper);
+}
+
+/* ---------- The note sheet: a leaf of the squared lab notebook ---------- */
+/*
+ * The sheet stands free of the switches. Its paper is a layer of its own
+ * behind the answers, so the holes can be punched out of it: a CSS mask
+ * (the radial-gradient is the shape of the cut, nothing of it is painted),
+ * each hole with a drawn ring. The margin line is the one blue line.
+ * Its height is fixed: at least the measure below, else that of the longest
+ * list; the answer takes no part in it.
+ */
+.lessons-note {
+  --note-margin: 56px;
+  position: relative;
+  min-height: clamp(420px, calc(100dvh - 360px), 540px);
+  margin-top: 40px;
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+.lessons-note__paper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: var(--rule) solid var(--ink);
+  mask-image:
+    radial-gradient(circle at 28px 14%, transparent 7.5px, #000 8px),
+    radial-gradient(circle at 28px 38%, transparent 7.5px, #000 8px),
+    radial-gradient(circle at 28px 62%, transparent 7.5px, #000 8px),
+    radial-gradient(circle at 28px 86%, transparent 7.5px, #000 8px);
+  mask-composite: intersect;
+}
+
+.lessons-note__hole,
+.lessons-sheet__hole {
+  position: absolute;
+  left: 20px;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border: var(--rule-thin) solid var(--ink);
+  border-radius: 50%;
+}
+
+.lessons-note__hole[data-hole='0'] {
+  top: 14%;
+}
+
+.lessons-note__hole[data-hole='1'] {
+  top: 38%;
+}
+
+.lessons-note__hole[data-hole='2'] {
+  top: 62%;
+}
+
+.lessons-note__hole[data-hole='3'] {
+  top: 86%;
+}
+
+.lessons-note::after {
+  content: '';
+  position: absolute;
+  top: var(--rule);
+  bottom: var(--rule);
+  left: var(--note-margin);
+  z-index: 2;
+  width: var(--rule-thin);
+  background: var(--accent);
+}
+
+.lessons-panels {
+  position: absolute;
+  inset: var(--rule) var(--rule) var(--rule) calc(var(--note-margin) + var(--rule-thin));
+  z-index: 1;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+}
+
+.lessons-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  /* The answer steps into place in two positions when the question changes. */
+  animation: lessons-note-in var(--dur-snap) var(--ease-snap);
+}
+
+.lessons-panel[hidden] {
+  display: none;
+}
+
+@keyframes lessons-note-in {
+  from {
+    transform: translateY(-6px);
+  }
+}
+
+.lessons-panel__head {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: start;
+  padding: 26px 32px 22px;
+  border-bottom: var(--rule) solid var(--ink);
+}
+
+.lessons-panel__number {
+  font-family: var(--font-stencil);
+  font-weight: 900;
+  font-size: 112px;
+  line-height: 0.8;
+}
+
+.lessons-panel__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 24px;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  text-transform: lowercase;
+}
+
+.lessons-panel__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.lessons-panel__question {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-l);
+  line-height: 0.95;
+  letter-spacing: var(--track-name);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* The answer starts under the question, not under the number; the kind of
+   the question stands in the margin beside it, in the own hand. */
+.lessons-panel__scroll {
+  position: relative;
+  padding: 24px 32px 28px 176px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+
+.lessons-panel__scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+.lessons-panel__kind {
+  position: absolute;
+  top: 20px;
+  left: 32px;
+}
+
+/* A narrow sheet (tablets, the phone sheet): smaller head, the answer over
+   the full width, the kind above it. */
+@container (max-width: 699px) {
+  .lessons-panel__head {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 16px;
+    padding: 20px 20px 16px;
+  }
+
+  .lessons-panel__number {
+    font-size: 72px;
+  }
+
+  .lessons-panel__question {
+    font-size: var(--fs-display-m);
+  }
+
+  .lessons-panel__scroll {
+    padding: 14px 20px 22px;
+  }
+
+  .lessons-panel__kind {
+    position: static;
+    margin-bottom: 6px;
+  }
+}
+
+/* Foot: the two buttons that turn the page, at the right edge. */
+.lessons-panels__foot {
+  display: flex;
+  justify-content: flex-end;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.lessons-turn {
+  width: 60px;
+  height: 48px;
+  border-left: var(--rule) solid var(--ink);
+  background: var(--ink) var(--texture-ink-iron) -230px -310px / var(--tile-iron-small)
+    var(--tile-iron-small);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-sub);
+  line-height: 1;
+}
+
+.lessons-turn:disabled {
+  background: none;
+  color: var(--ink);
+  cursor: default;
+}
+
+.lessons-turn:disabled span {
+  opacity: 0.3;
+}
+
+/* ---------- The answer ---------- */
+.lesson-answer {
+  container-type: inline-size;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.lesson-answer__text {
+  max-width: 62ch;
+}
+
+.lesson-answer p + p {
+  margin-top: 0.7em;
+}
+
+.lesson-answer__section + .lesson-answer__section {
+  margin-top: 1.3em;
+}
+
+/* Subheading inside a long answer: Display, as on the starter page. */
+.lesson-answer__subheading {
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-sub);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.lesson-answer__figure {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-s);
+  margin-top: 10px;
+}
+
+/* A wide column: the drawing stands right of its section, on its last line. */
+@container (min-width: 660px) {
+  .lesson-answer__section--figure {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-l);
+    align-items: end;
+  }
+
+  .lesson-answer--figures .lesson-answer__text {
+    max-width: 48ch;
+  }
+
+  .lesson-answer__section--figure .lesson-answer__text {
+    align-self: start;
+  }
+
+  .lesson-answer__figure {
+    margin-top: 0;
+  }
+}
+
+/* Page links closing an answer: code as the label, name in Display. */
+.lesson-answer__pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 20px;
+}
+
+.lesson-answer__page {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-display-s);
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.lesson-answer__page .tag--code {
+  text-transform: none;
+}
+
+@media (hover: hover) {
+  .lesson-answer__page:hover {
+    color: var(--accent);
+  }
+}
+
+/* ---------- The sheet of the phones ---------- */
+.lessons-sheet {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--concrete);
+  color: var(--ink);
+}
+
+.lessons-sheet[open] {
+  position: fixed;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 88dvh;
+  animation: lessons-sheet-up var(--dur-panel) var(--ease);
+}
+
+.lessons-sheet::backdrop {
+  background: var(--scrim);
+}
+
+@keyframes lessons-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.lessons-sheet__close {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+  padding: 0 var(--page-margin);
+  background: var(--ink) var(--texture-ink-iron) -120px -350px / var(--tile-iron-small)
+    var(--tile-iron-small);
+  color: var(--paper);
+}
+
+.lessons-sheet__close:focus-visible {
+  outline-color: var(--focus-on-ink);
+  outline-offset: -6px;
+}
+
+.lessons-sheet__title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.lessons-sheet__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: lowercase;
+}
+
+/* The leaf of the notebook, narrow: the margin line and two holes. */
+.lessons-sheet__body {
+  --note-margin: 30px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+.lessons-sheet__paper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  mask-image:
+    radial-gradient(circle at 15px 34%, transparent 5.5px, #000 6px),
+    radial-gradient(circle at 15px 66%, transparent 5.5px, #000 6px);
+  mask-composite: intersect;
+}
+
+.lessons-sheet__hole {
+  left: 9px;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+}
+
+.lessons-sheet__hole[data-hole='0'] {
+  top: 34%;
+}
+
+.lessons-sheet__hole[data-hole='1'] {
+  top: 66%;
+}
+
+.lessons-sheet__body::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--note-margin);
+  z-index: 2;
+  width: var(--rule-thin);
+  background: var(--accent);
+}
+
+.lessons-sheet__body .lessons-panels {
+  inset: 0 0 0 calc(var(--note-margin) + var(--rule-thin));
+}
+
+.lessons-sheet__body .lessons-panel__head {
+  padding-inline: 14px 18px;
+}
+
+.lessons-sheet__body .lessons-panel__scroll {
+  padding-inline: 14px 18px;
+}
+
+@media (forced-colors: active), print {
+  .lessons-tab[aria-selected='true'],
+  .lessons-line[aria-current],
+  .lessons-turn,
+  .lessons-sheet__close {
+    background-image: none;
+  }
+}
+
+/* ---------- Tablets: one step smaller ---------- */
+@media (max-width: 1100px) {
+  .lessons-tab__name {
+    font-size: 22px;
+  }
+
+  .lessons-tab__number {
+    font-size: 56px;
+  }
+
+  .lessons-book {
+    column-gap: 28px;
+  }
+
+  .lessons-note {
+    --note-margin: 44px;
+  }
+
+  .lessons-note__paper {
+    mask-image:
+      radial-gradient(circle at 22px 14%, transparent 7.5px, #000 8px),
+      radial-gradient(circle at 22px 38%, transparent 7.5px, #000 8px),
+      radial-gradient(circle at 22px 62%, transparent 7.5px, #000 8px),
+      radial-gradient(circle at 22px 86%, transparent 7.5px, #000 8px);
+  }
+
+  .lessons-note__hole {
+    left: 14px;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+  .home-lessons {
+    padding: var(--section-gap) 0;
+  }
+
+  .home-lessons__head {
+    display: block;
+    margin-bottom: 0;
+  }
+
+  .home-lessons__heading {
+    margin-bottom: 8px;
+    font-size: var(--fs-display-xl);
+    line-height: 0.9;
+  }
+
+  .home-lessons__key {
+    gap: 0 8px;
+    margin-bottom: 20px;
+  }
+
+  .home-lessons__kind {
+    gap: 5px;
+  }
+
+  .home-lessons__kind-count {
+    margin-left: -2px;
+  }
+
+  /* Four kinds do not fit one line on a phone: two by two, so no kind
+     stands alone on a second line (Valentin, 2026-12-23: four kinds). */
+  @media (max-width: 429px) {
+    .home-lessons__key {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+      column-gap: 24px;
+    }
+  }
+
+  /* The four topics as two by two fields. */
+  .lessons-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lessons-tab {
+    row-gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .lessons-tab:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .lessons-tab:nth-child(n + 3) {
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .lessons-tab__number {
+    font-size: 40px;
+  }
+
+  .lessons-tab__name {
+    font-size: var(--fs-display-s);
+  }
+
+  /* The list alone; the note sheet waits in the sheet from below. */
+  .lessons-book {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lessons-note {
+    display: none;
+  }
+
+  .lessons-line {
+    padding: 13px 0;
+  }
+
+  .lessons-line__question {
+    font-size: 22px;
+  }
+
+  /* No line stays chosen on a phone: the sheet is closed again. */
+  .lessons-line[aria-current] {
+    background: none;
+    color: var(--ink);
+  }
+
+  .lessons-line[aria-current] .lessons-mark:not(.lessons-mark--failed) {
+    border-color: var(--ink);
+  }
+
+  .lesson-answer__subheading {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Print: every answer, one under the other ---------- */
+@media print {
+  .lessons-tabs,
+  .lessons-stack,
+  .lessons-panels__foot,
+  .lessons-note__hole,
+  .lessons-sheet,
+  .home-lessons__key {
+    display: none;
+  }
+
+  .lessons-book,
+  .lessons-note,
+  .lessons-panels {
+    display: block;
+  }
+
+  .lessons-note {
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .lessons-note::after {
+    content: none;
+  }
+
+  .lessons-note__paper {
+    mask-image: none;
+  }
+
+  .lessons-panels {
+    position: static;
+  }
+
+  .lessons-panel[hidden] {
+    display: block;
+  }
+
+  .lessons-panel {
+    break-inside: avoid;
+    animation: none;
+  }
+
+  .lessons-panel__scroll {
+    overflow: visible;
+  }
+}

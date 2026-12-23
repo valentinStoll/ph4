@@ -1,8 +1,9 @@
 ---
 /**
  * One "Was ich gelernt habe" accordion entry (SPEC §5 item 6, Final-Rezept),
- * shared by the recipe FAQ and the home lessons so the same element looks the
- * same everywhere (QA Q8). Native <details>: works without JS, keyboard
+ * used by the question lists on the pages themselves (PageQuestions; the
+ * home page shows its questions as the lab notebook, HomeLessons, Valentin
+ * 2026-12-23). Native <details>: works without JS, keyboard
  * (Enter/Space) and touch come from the browser, the expanded state is
  * exposed to assistive tech.
  *
@@ -65,12 +66,6 @@ interface Props {
   number?: string;
   open?: boolean;
   class?: string;
-  /**
-   * Register (N4-06): outside phones the question stands in a column of the
-   * register, its kind a small square before it instead of the word; the
-   * words and codes stay for screen readers.
-   */
-  register?: boolean;
 }
 
 const {
@@ -81,15 +76,7 @@ const {
   number,
   open = false,
   class: extraClass,
-  register = false,
 } = Astro.props;
-/** The square of a kind in the register: half ink, blue, ink, open (N4-06). */
-const KIND_MARK = {
-  grundlagen: 'basics',
-  fail: 'failed',
-  faustregel: 'rule',
-  tipp: 'shortcut',
-} as const;
 const hasLabels = showTag || refPages !== undefined;
 const blocks = answerBlocks(entry.answer);
 const { figures } = entry;
@@ -108,7 +95,6 @@ if (unknownSection) {
     showTag && 'faq-item--tagged',
     refPages && 'faq-item--refs',
     number && 'faq-item--numbered',
-    register && 'faq-item--register',
     extraClass,
   ]}
   id={id}
@@ -120,12 +106,6 @@ if (unknownSection) {
       <span class="faq-item__number" aria-hidden="true">
         {number}
       </span>
-    )}
-    {register && (
-      <span
-        class:list={['faq-item__mark', entry.tag && `faq-item__mark--${KIND_MARK[entry.tag]}`]}
-        aria-hidden="true"
-      />
     )}
     <span class="faq-item__question">
       {glueUnits(entry.question)}
@@ -547,100 +527,6 @@ if (unknownSection) {
     .faq-item__answer {
       margin: 0 0 14px;
       font-size: var(--fs-body);
-    }
-  }
-
-  /* Register (N4-06, Valentin 2026-12-22: "N4-06 umsetzen"): outside phones
-    * (the inverse of the phone query) a question is a line of an index in its
-    * column: number, the square of its kind, the question (Display, as
-  * everywhere, SPEC wins over the body type of the mock), "+".
-    * Kind and codes stay in the markup for screen readers. The answer opens
-    * in the column, one under the other. */
-  .faq-item__mark {
-    display: none;
-  }
-
-  @media (min-width: 768px) and (min-height: 501px), (min-width: 768px) and (pointer: fine) {
-    /* Thin rules, as the lines of an index. */
-    .faq-item--register,
-    .faq-item--register:last-of-type {
-      border-top-width: var(--rule-thin);
-      border-bottom-width: var(--rule-thin);
-    }
-
-    .faq-item--register .faq-item__summary,
-    .faq-item--register.faq-item--tagged .faq-item__summary,
-    .faq-item--register.faq-item--refs .faq-item__summary {
-      grid-template-columns: 22px 9px minmax(0, 1fr) 20px;
-      column-gap: 10px;
-      align-items: baseline;
-      padding: 12px 0;
-    }
-
-    .faq-item--register .faq-item__mark {
-      display: block;
-      width: 9px;
-      height: 9px;
-      border: var(--rule-thin) solid transparent;
-    }
-
-    /* "grundlagen" (Valentin, 2026-12-23): the open square with its lower
-     * half in ink, between "tipp" (open) and "faustregel" (ink). */
-    .faq-item--register .faq-item__mark--basics {
-      border-color: var(--ink);
-      background: var(--paper);
-      box-shadow: inset 0 -4px 0 var(--ink);
-    }
-
-    .faq-item--register .faq-item__mark--failed {
-      border-color: var(--accent);
-      background: var(--accent);
-    }
-
-    .faq-item--register .faq-item__mark--shortcut {
-      border-color: var(--ink);
-      background: var(--paper);
-    }
-
-    .faq-item--register .faq-item__mark--rule {
-      border-color: var(--ink);
-      background: var(--ink);
-    }
-
-    .faq-item--register .faq-item__labels {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-
-    .faq-item--register .faq-item__body {
-      padding-left: 51px;
-    }
-
-    .faq-item--register .faq-item__answer {
-      max-width: none;
-      margin-bottom: 16px;
-    }
-
-    .faq-item--register .faq-item__subheading {
-      font-size: var(--fs-display-s);
-    }
-
-    .faq-item--register .faq-item__section {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 10px;
-    }
-
-    .faq-item--register .faq-item__pages {
-      gap: 8px 20px;
-      margin-bottom: 16px;
-    }
-
-    .faq-item--register .faq-item__page {
-      font-size: var(--fs-display-s);
     }
   }
 </style>

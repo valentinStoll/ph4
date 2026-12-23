@@ -97,34 +97,34 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
     await open(page, '');
   });
 
-  test('topic headings are larger than the section heading, clear of it', async ({ page }) => {
+  // Lab notebook (Valentin 2026-12-23: "FAQ: Bau Zettel 3 (Laborbuch) mit
+  // Entwurf C ein."): the register columns are gone. The size jump is the
+  // stencil number of the question on the note sheet; the tabs of the topics
+  // stand clear of the section heading.
+  test('the number on the note sheet is larger than the section heading, the tabs clear of it', async ({
+    page,
+  }) => {
     const size = (selector: string) =>
       page
         .locator(selector)
         .first()
         .evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
     const section = await size('#gelernt');
-    // Size jump (2402b): the topic is the event, larger than the section heading.
-    // Since the register entry view (N4-06, Valentin 2026-12-22: "N4-06 …
-    // umsetzen"; SPEC §4.6) the jump is the topic's stencil number (112px,
-    // phones 56px) beside its name in Display 30px (phones 28px).
-    const topic = await size('.home-lessons__topic-number');
-    expect(topic).toBeGreaterThan(section);
+    const number = await size('.lessons-panel__number');
+    expect(number).toBeGreaterThan(section);
     const heading = (await page.locator('#gelernt').boundingBox())!;
-    const firstTopic = (await page.locator('.home-lessons__topic-heading').first().boundingBox())!;
-    expect(firstTopic.y - (heading.y + heading.height)).toBeGreaterThanOrEqual(
-      isMobile(page) ? 36 : 44,
-    );
+    const tabs = (await page.locator('.lessons-tabs').boundingBox())!;
+    expect(tabs.y - (heading.y + heading.height)).toBeGreaterThanOrEqual(isMobile(page) ? 36 : 44);
   });
 
-  test('no rule under a topic heading, none closing a topic', async ({ page }) => {
-    const result = await page.locator('.home-lessons__topic').evaluateAll((topics) =>
-      topics.map((topic) => {
-        const items = [...topic.querySelectorAll('.home-lessons__item')];
+  test('no rule above the first line of a topic, one under every line', async ({ page }) => {
+    const result = await page.locator('.home-lessons .lessons-stack__group').evaluateAll((groups) =>
+      groups.map((group) => {
+        const lines = [...group.querySelectorAll('.lessons-line')];
         return {
-          first: getComputedStyle(items[0]).borderTopStyle,
-          last: getComputedStyle(items[items.length - 1]).borderBottomStyle,
-          between: items.slice(1).map((item) => getComputedStyle(item).borderTopStyle),
+          first: getComputedStyle(lines[0]).borderTopStyle,
+          firstItem: getComputedStyle(lines[0].parentElement!).borderTopStyle,
+          under: lines.map((line) => getComputedStyle(line).borderBottomStyle),
         };
       }),
     );
@@ -132,8 +132,8 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
     expect(result.length).toBe(4);
     for (const topic of result) {
       expect(topic.first).toBe('none');
-      expect(topic.last).toBe('none');
-      expect(topic.between.every((style) => style === 'solid')).toBe(true);
+      expect(topic.firstItem).toBe('none');
+      expect(topic.under.every((style) => style === 'solid')).toBe(true);
     }
   });
 
@@ -147,30 +147,25 @@ test.describe('B-096: home FAQ hierarchy, rules, flour sheet, tag column', () =>
     for (const value of values) expect(value).toMatch(/Eiweiß$/);
   });
 
-  test('one tag column width for every question of a tagged topic', async ({ page }) => {
-    const widths = await page.locator('.home-lessons__topic').evaluateAll((topics) =>
-      topics.map((topic) =>
-        [...topic.querySelectorAll('.faq-item--tagged')].map((item) => {
-          const summary = item.querySelector('summary')!.getBoundingClientRect();
-          const question = item.querySelector('.faq-item__question')!.getBoundingClientRect();
-          return Math.round(summary.right - question.right);
-        }),
-      ),
+  // Lab notebook (Valentin 2026-12-23): the kind is the square before the
+  // question; the squares and the questions each stand in one column.
+  test('one column for the squares of the kinds, one for the questions', async ({ page }) => {
+    const offsets = await page.locator('.home-lessons .lessons-line').evaluateAll((lines) =>
+      lines.map((line) => {
+        const own = line.getBoundingClientRect();
+        const mark = line.querySelector('.lessons-mark')!.getBoundingClientRect();
+        const question = line.querySelector('.lessons-line__question')!.getBoundingClientRect();
+        return {
+          mark: Math.round(mark.left - own.left),
+          question: Math.round(question.left - own.left),
+          clear: mark.right <= question.left,
+        };
+      }),
     );
-    const tagged = widths.filter((topic) => topic.length > 0);
-    expect(tagged.length).toBeGreaterThan(0);
-    for (const topic of tagged) expect(new Set(topic).size).toBe(1);
-    // Mobile: tags do not overlap their question. Design round M-10: the tag
-    // sits above the question now (was: in a column right of it).
-    if (!isMobile(page)) return;
-    const overlaps = await page.locator('.faq-item--tagged summary .faq-item__kind').evaluateAll(
-      (tags) =>
-        tags.filter((tag) => {
-          const question = tag.closest('summary')!.querySelector('.faq-item__question')!;
-          return tag.getBoundingClientRect().bottom > question.getBoundingClientRect().top;
-        }).length,
-    );
-    expect(overlaps).toBe(0);
+    expect(offsets.length).toBeGreaterThanOrEqual(20);
+    expect(new Set(offsets.map((line) => line.mark)).size).toBe(1);
+    expect(new Set(offsets.map((line) => line.question)).size).toBe(1);
+    expect(offsets.every((line) => line.clear)).toBe(true);
   });
 });
 
@@ -212,7 +207,9 @@ test.describe('B-097: keyboard focus on a home recipe row (mobile)', () => {
 test('B-098: no tap highlight', async ({ page }) => {
   await open(page, '');
   const colour = await page.evaluate(() =>
-    getComputedStyle(document.querySelector('summary')!).getPropertyValue(
+    // The home page has no <summary> any more (lab notebook, Valentin
+    // 2026-12-23): the lines of the questions are what one taps.
+    getComputedStyle(document.querySelector('.lessons-line')!).getPropertyValue(
       '-webkit-tap-highlight-color',
     ),
   );

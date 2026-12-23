@@ -109,8 +109,9 @@ test.describe('M-01 motion tokens', () => {
       );
     const EASE = 'linear';
     expect(await read('.morph-nav')).toBe('0.2s | cubic-bezier(0.65, 0, 0.35, 1)');
-    // 2309b: the "+" changes instead of turning, colours switch in one step.
-    expect(await read('.faq-item__plus')).toBe('0s | ease');
+    // 2309b: colours switch in one step. Lab notebook (Valentin 2026-12-23:
+    // "FAQ: Bau Zettel 3 (Laborbuch) mit Entwurf C ein."): the line of a question.
+    expect(await read('.lessons-line')).toBe('0s | ease');
     expect(await read('.recipe-row__name')).toBe(`0s | ${EASE}`);
     expect(await read('.starter-button--frame')).toBe(`0.35s, 0s | steps(4), ${EASE}`);
   });
@@ -312,9 +313,10 @@ test.describe('M-03 type scale', () => {
         .first()
         .evaluate((element) => getComputedStyle(element).fontSize);
     await page.goto(HOME);
-    // The lessons on the home page are a list under a large topic (2402b).
-    expect(await sizeOf('.faq-item__plus')).toBe('24px');
-    expect(await sizeOf('.faq-item__question')).toBe('24px');
+    // The lessons on the home page are the lab notebook (Valentin 2026-12-23):
+    // the lines of the questions keep 24px, the question on the sheet is 40px.
+    expect(await sizeOf('.lessons-line__question')).toBe('24px');
+    expect(await sizeOf('.lessons-panel__question')).toBe('40px');
     // Since 2026-12-21 the flour sheet is chapter 01 of the flour page.
     await page.goto(`${basePath()}mehl/`);
     expect(await sizeOf('.flour-sheet__fine-print')).toBe('15px');
@@ -483,19 +485,10 @@ test.describe('M-06 section rhythm', () => {
     expect(await gapBetween(page, '#tool-wall-sheet-EQ-03', '.home-lessons__heading')).toBe(
       sectionGap,
     );
-    // FAQ -> "Über pH4", ink to ink: the last question has no rule below it,
-    // so the gap counts from the question row without its bottom padding.
-    const faqToAbout = await page.evaluate(() => {
-      const summaries = document.querySelectorAll('.home-lessons .faq-item__summary');
-      const last = summaries[summaries.length - 1];
-      const inkBottom =
-        last.getBoundingClientRect().bottom - parseFloat(getComputedStyle(last).paddingBottom);
-      const sheetTop = document
-        .querySelector('.home-about .home-sheet')!
-        .getBoundingClientRect().top;
-      return Math.round(sheetTop - inkBottom);
-    });
-    expect(faqToAbout).toBe(sectionGap);
+    // FAQ -> "Über pH4": from the notebook (lab notebook, Valentin 2026-12-23).
+    expect(await gapBetween(page, '.home-lessons .lessons-book', '.home-about .home-sheet')).toBe(
+      sectionGap,
+    );
     expect(await gapBetween(page, '.home-about .home-sheet', 'footer')).toBe(pageEndGap);
   });
 
@@ -715,69 +708,41 @@ test.describe('M-09 parts sheet timing', () => {
   });
 });
 
-// ---------- M-10: FAQ on the phone, tag above the question ----------
+// ---------- M-10: FAQ lines (lab notebook) ----------
 
-test.describe('M-10 FAQ tag above the question (phone)', () => {
-  test('tag above on the left, question full width, untagged questions reserve nothing', async ({
+// Lab notebook (Valentin 2026-12-23: "FAQ: Bau Zettel 3 (Laborbuch) mit Entwurf
+// C ein."): the tag above the question (M-10) and the register columns are
+// gone. Every question is a line: number, square of its kind, question.
+test.describe('M-10 FAQ lines', () => {
+  test('number, square and question on one line, 44px to tap on phones', async ({
     page,
   }, testInfo) => {
     await page.goto(HOME);
     await page.evaluate(() => document.fonts.ready);
-    const rows = await page.locator('.home-lessons .faq-item__summary').evaluateAll((summaries) =>
-      summaries.map((summary) => {
-        const box = (selector: string) => {
-          const element = summary.querySelector(selector);
-          const rect = element?.getBoundingClientRect();
-          return rect && rect.width > 0 ? rect : null;
-        };
-        const own = summary.getBoundingClientRect();
-        const question = box('.faq-item__question')!;
-        const plus = box('.faq-item__plus')!;
-        // Register (Valentin 2026-12-22): every row has the number line above
-        // its question on the phone; number, kind and codes share it.
-        const tag = box('.faq-item__number');
-        const style = getComputedStyle(summary);
+    const rows = await page.locator('.home-lessons .lessons-line').evaluateAll((lines) =>
+      lines.map((line) => {
+        const box = (selector: string) => line.querySelector(selector)!.getBoundingClientRect();
+        const own = line.getBoundingClientRect();
+        const number = box('.lessons-line__number');
+        const mark = box('.lessons-mark');
+        const question = box('.lessons-line__question');
         return {
           height: own.height,
-          contentWidth: own.width,
-          questionWidth: question.width,
-          questionLeft: question.left - own.left,
-          plusWidth: plus.width,
-          plusCentredOnQuestion: Math.abs(
-            (plus.top + plus.bottom) / 2 - (question.top + question.bottom) / 2,
-          ),
-          tagAbove: tag ? question.top - tag.bottom : null,
-          tagLeft: tag ? tag.left - own.left : null,
-          topToQuestion: question.top - own.top - parseFloat(style.paddingTop),
+          numberLeft: Math.round(number.left - own.left),
+          order: number.right <= mark.left && mark.right <= question.left,
+          questionRight: Math.round(own.right - question.right),
+          sameLine: number.top < question.bottom && mark.top < question.bottom,
         };
       }),
     );
     expect(rows.length).toBeGreaterThan(10);
     const isMobile = testInfo.project.name.startsWith('mobile');
+    expect(new Set(rows.map((row) => row.numberLeft)).size).toBe(1);
     for (const row of rows) {
-      if (!isMobile) {
-        // Desktop (register N4-06, Valentin 2026-12-22): the number at the
-        // left edge of its column, the square of the kind, then the question
-        // (22px number, 9px square, two 10px gaps between them and after).
-        expect(row.tagLeft).toBe(0);
-        expect(row.questionLeft).toBe(51);
-        continue;
-      }
-      // Full width minus the 10px gap and the 20px "+" column.
-      expect(Math.abs(row.questionWidth - (row.contentWidth - 30))).toBeLessThanOrEqual(1);
-      expect(row.questionLeft).toBe(0);
-      expect(row.plusCentredOnQuestion).toBeLessThanOrEqual(1);
-      expect(row.height).toBeGreaterThanOrEqual(44);
-      if (row.tagAbove === null) {
-        // No tag: the question starts right at the top padding.
-        expect(row.topToQuestion).toBeLessThanOrEqual(1);
-      } else {
-        expect(row.tagLeft).toBe(0);
-        // 6px under the tag; a one-line question sits up to 1px lower because
-        // the row centres on the taller "+".
-        expect(row.tagAbove).toBeGreaterThanOrEqual(6);
-        expect(row.tagAbove).toBeLessThanOrEqual(7.5);
-      }
+      expect(row.order).toBe(true);
+      expect(row.sameLine).toBe(true);
+      expect(row.questionRight).toBeGreaterThanOrEqual(0);
+      if (isMobile) expect(row.height).toBeGreaterThanOrEqual(44);
     }
   });
 });

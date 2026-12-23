@@ -1,48 +1,45 @@
 ---
 /**
- * Home "Was ich gelernt habe" (SPEC §4 item 6): the general questions grouped
- * by topic (Valentin round 4, variant A), fed by getLessonTopics(). Each topic
- * is a Display heading with its FaqItem accordions below, full width, no rule
- * between topics. A question keeps its small tag (grundlagen / fail /
- * faustregel / tipp; Valentin 2026-12-23: every question has one);
- * in a topic where any question has a tag the tag column is reserved for all,
- * so the questions line up. All start closed. The flour table is its own
- * section above (FlourTable, round 5 block 22).
- * Size jump (aesthetics 2402b, Valentin 2026-12-21): the topic is the event
- * (96px, larger than the section heading), the questions a list (24px).
+ * Home "Was ich gelernt habe" (SPEC §4 item 6): the general questions as a
+ * lab notebook (Valentin, 2026-12-23: "FAQ: Bau Zettel 3 (Laborbuch) mit
+ * Entwurf C ein."; drafts: /aesthetik/nacht/faq/). He was bothered by two
+ * things in the four-column register before it: opening several questions
+ * pushed the page far down, and the thin columns were tiring to read.
  *
- * FAQ design FQ2 (2026-12-22, docs/faq-ueberarbeitung.md "Gestaltung"),
- * shown as the register (Fassung 3, Valentin 2026-12-22):
- * - Every question carries its running number (01 …) in a narrow column on
- *   the left; the kind of question and the page codes stand as plain type in
- *   two fixed columns on the right (FaqItem).
- * - Under the heading the four kinds stand once as a key, each with its
- *   count. The key is also the filter: a ticked kind shows only its
- *   questions (several ticked: all of them), no tick shows everything. Plain
- *   checkboxes and CSS `:has()`, no script; a browser without `:has()` shows
- *   the whole list.
- * - Every topic and question has a fixed anchor (faqTopicAnchor, faqAnchor).
- *   Called with the anchor of a question the page opens it (script below;
- *   without JS the page still scrolls to the closed question).
- *
- * Register (N4-06, Valentin 2026-12-22: "N4-06 umsetzen"; the contents page
- * of a monograph, docs/aesthetik/nacht/erster-eindruck.md): outside phones
- * the section starts as its own index. Every topic is a column with its
- * number (stencil), its count and its name; under it the questions as
- * index lines with their running number and the square of their kind
- * (FaqItem `register`). Four columns from 1200px, two below. A question
- * opens in its column. The key gets the four squares, so it stays the
- * legend and the filter in one. Phones keep the list; each topic opens with
- * a row "01 TOPIC n fragen".
+ * - The four topics (getLessonTopics) are switches in one row, a tablist:
+ *   number in stencil, name, count. One topic shows at a time.
+ * - Left under them the questions of the topic as index lines (running
+ *   number 01 …, the square of the kind, the question); at most six, so the
+ *   list never scrolls. The topics lie on one another, so the section is as
+ *   high as the longest one and nothing below moves.
+ * - Right the answer on a note sheet that stands free of the switches: a
+ *   leaf of the squared lab notebook with four punched holes and the blue
+ *   margin line. Its height is fixed; a long answer scrolls inside it. In
+ *   the margin the kind of the question stands in Valentin's hand
+ *   ("Statt 'gelernt:' steht auf dem Zettel die Kategorie der gewählten
+ *   Frage"). Two buttons turn to the question before and after.
+ * - Phones: topics two by two, the questions of the topic, and the answer
+ *   comes up on a sheet from the bottom edge (a modal <dialog>, the idiom of
+ *   the parts sheet), with the margin line and two holes of the notebook.
+ * - The key under the heading is the legend and the filter (FQ2): a ticked
+ *   kind shows only its questions, no tick shows all (src/lib/homeLessons.ts
+ *   keeps counts, topic and answer in step).
+ * - Anchors (FQ2): every topic (faqTopicAnchor, on its switch) and every
+ *   question (faqAnchor, on its answer) has a fixed one. Called with the
+ *   anchor of a question the page shows its topic and its answer.
+ * - Without JS and in print all answers stand one under the other, each
+ *   with its number, topic, kind and question.
  */
 import DrawingPatterns from './DrawingPatterns.astro';
-import FaqItem from './FaqItem.astro';
 import Reveal from './Reveal.astro';
 import Tag from './Tag.astro';
+import LessonAnswer from './lessons/LessonAnswer.astro';
 import { FAQ_TAGS } from '../content.config';
-import { getFaqNumbers, getFaqRefPages, refPagesOf } from '../lib/faqRefs';
+import { getFaqRefPages, refPagesOf } from '../lib/faqRefs';
 import { faqAnchor, faqTopicAnchor } from '../lib/faqTopics';
 import type { FaqTag, LessonTopic } from '../lib/recipes';
+import { glueUnits } from '../lib/typography';
+import './HomeLessons.css';
 
 interface Props {
   topics: LessonTopic[];
@@ -50,15 +47,17 @@ interface Props {
 
 const { topics } = Astro.props;
 const pages = await getFaqRefPages();
-const numbers = await getFaqNumbers();
 const allEntries = topics.flatMap(({ entries }) => entries);
+const total = String(allEntries.length).padStart(2, '0');
+/** Running number of a question in the full list: "01" … */
+const numberOf = (question: string) =>
+  String(allEntries.findIndex((entry) => entry.question === question) + 1).padStart(2, '0');
 
 const anchors = allEntries.map((entry) => faqAnchor(entry.question));
 const repeated = anchors.find((anchor, index) => anchors.indexOf(anchor) !== index);
 if (repeated) throw new Error(`HomeLessons: two questions share the anchor "${repeated}"`);
 
-/** Value of the filter checkbox and of `data-faq-kind` on the question. */
-/** The square of a kind, as before every question in the register (FaqItem). */
+/** The square of a kind: in the key and before every question. */
 const KIND_MARK: Record<FaqTag, string> = {
   grundlagen: 'basics',
   fail: 'failed',
@@ -69,6 +68,10 @@ const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
   tag,
   count: allEntries.filter((entry) => entry.tag === tag).length,
 })).filter(({ count }) => count > 0);
+const first = allEntries[0];
+const countLabel = (count: number) => `${count} ${count === 1 ? 'frage' : 'fragen'}`;
+/** The holes of the leaf, top to bottom. */
+const HOLES = [0, 1, 2, 3];
 ---
 
 <section class="home-lessons" aria-labelledby="gelernt" data-home-section="lessons">
@@ -84,7 +87,7 @@ const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
           <input class="home-lessons__kind-input" type="checkbox" value={tag} />
           <span class="home-lessons__kind-box" aria-hidden="true" />
           <span
-            class:list={['home-lessons__kind-mark', `home-lessons__kind-mark--${KIND_MARK[tag]}`]}
+            class:list={['lessons-mark', `lessons-mark--${KIND_MARK[tag]}`]}
             aria-hidden="true"
           />
           <Tag label={tag} />
@@ -93,406 +96,171 @@ const kinds: { tag: FaqTag; count: number }[] = FAQ_TAGS.map((tag) => ({
       ))}
     </fieldset>
   </div>
-  <div class="home-lessons__register">
+  <div class="lessons-tabs" role="tablist" aria-labelledby="gelernt" data-lessons-tabs>
     {topics.map(({ topic, entries }, index) => (
-      <div class="home-lessons__topic" id={faqTopicAnchor(topic)}>
-        <div class="home-lessons__topic-head">
-          <span class="home-lessons__topic-number" aria-hidden="true">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <span class="home-lessons__topic-count">
-            {entries.length} {entries.length === 1 ? 'frage' : 'fragen'}
-          </span>
-          <h3 class="home-lessons__topic-heading">{topic}</h3>
-        </div>
-        {entries.map((entry) => (
-          <FaqItem
-            entry={entry}
-            id={faqAnchor(entry.question)}
-            number={numbers.get(entry.question)}
-            showTag
-            refPages={refPagesOf(entry, pages)}
-            register
-            class="home-lessons__item"
-          />
-        ))}
-      </div>
+      <button
+        type="button"
+        role="tab"
+        class="lessons-tab focus-outline"
+        id={faqTopicAnchor(topic)}
+        aria-controls={`${faqTopicAnchor(topic)}-liste`}
+        aria-selected={index === 0 ? 'true' : 'false'}
+      >
+        <span class="lessons-tab__number" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <span class="lessons-tab__name">{topic}</span>
+        <span class="lessons-tab__count" data-lessons-count>
+          {countLabel(entries.length)}
+        </span>
+      </button>
     ))}
   </div>
+  <div class="lessons-book">
+    <div class="lessons-stack">
+      {topics.map(({ topic, entries }, index) => (
+        <div
+          class="lessons-stack__group"
+          role="tabpanel"
+          id={`${faqTopicAnchor(topic)}-liste`}
+          aria-labelledby={faqTopicAnchor(topic)}
+          data-lessons-off={index === 0 ? undefined : ''}
+        >
+          <ul class="lessons-lines">
+            {entries.map((entry) => (
+              <li data-faq-kind={entry.tag}>
+                <button
+                  type="button"
+                  class="lessons-line"
+                  data-lessons-pick={faqAnchor(entry.question)}
+                  data-faq-kind={entry.tag}
+                  aria-controls={faqAnchor(entry.question)}
+                  aria-current={entry === first ? 'true' : undefined}
+                >
+                  <span class="lessons-line__number" aria-hidden="true">
+                    {numberOf(entry.question)}
+                  </span>
+                  <span
+                    class:list={['lessons-mark', `lessons-mark--${KIND_MARK[entry.tag]}`]}
+                    aria-hidden="true"
+                  />
+                  <span class="lessons-line__question">{glueUnits(entry.question)}</span>
+                  <span class="visually-hidden">, {entry.tag}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="lessons-note" data-lessons-field>
+      <span class="lessons-note__paper mm-paper" aria-hidden="true"></span>
+      {HOLES.map((hole) => (
+        <span class="lessons-note__hole" data-hole={hole} aria-hidden="true" />
+      ))}
+      <div class="lessons-panels" aria-live="polite" data-lessons-panels>
+        {topics.map(({ topic, entries }) =>
+          entries.map((entry) => (
+            <article
+              class="lessons-panel"
+              id={faqAnchor(entry.question)}
+              aria-labelledby={`${faqAnchor(entry.question)}-titel`}
+              data-lessons-panel
+              data-faq-kind={entry.tag}
+              hidden={entry !== first}
+            >
+              <header class="lessons-panel__head">
+                <span class="lessons-panel__number" aria-hidden="true">
+                  {numberOf(entry.question)}
+                </span>
+                <div class="lessons-panel__title">
+                  <p class="lessons-panel__meta">
+                    <span>{topic}</span>
+                    <span class="lessons-panel__count" aria-hidden="true">
+                      {numberOf(entry.question)} / {total}
+                    </span>
+                  </p>
+                  <h3 class="lessons-panel__question" id={`${faqAnchor(entry.question)}-titel`}>
+                    {glueUnits(entry.question)}
+                  </h3>
+                </div>
+              </header>
+              <div class="lessons-panel__scroll" data-lessons-scroll>
+                <p class="lessons-panel__kind t-hand">{entry.tag}</p>
+                <LessonAnswer entry={entry} refPages={refPagesOf(entry, pages)} />
+              </div>
+            </article>
+          )),
+        )}
+        <div class="lessons-panels__foot">
+          <button
+            type="button"
+            class="lessons-turn"
+            data-lessons-step="-1"
+            aria-label="Vorherige Frage"
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+          <button
+            type="button"
+            class="lessons-turn"
+            data-lessons-step="1"
+            aria-label="Nächste Frage"
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dialog class="lessons-sheet" aria-label="Antwort" data-lessons-sheet>
+    <button type="button" class="lessons-sheet__close focus-outline" data-lessons-close>
+      <span class="lessons-sheet__title">Was ich gelernt habe</span>
+      <span class="lessons-sheet__label">
+        schließen <span aria-hidden="true">×</span>
+      </span>
+    </button>
+    <div class="lessons-sheet__body" data-lessons-sheet-body>
+      <span class="lessons-sheet__paper mm-paper" aria-hidden="true"></span>
+      <span class="lessons-sheet__hole" data-hole="0" aria-hidden="true"></span>
+      <span class="lessons-sheet__hole" data-hole="1" aria-hidden="true"></span>
+    </div>
+  </dialog>
+  {/* No JS: the switches and lines cannot choose, so every answer shows. */}
+  <noscript>
+    <style>
+      .lessons-tabs,
+      .lessons-stack,
+      .lessons-panels__foot,
+      .home-lessons__key,
+      .lessons-note__hole {
+        display: none !important;
+      }
+      .lessons-book {
+        display: block !important;
+      }
+      .lessons-note {
+        display: block !important;
+        min-height: 0 !important;
+        margin-top: 0 !important;
+      }
+      .lessons-panels {
+        position: static !important;
+        display: block !important;
+      }
+      .lessons-panel[hidden] {
+        display: block !important;
+      }
+      .lessons-panel__scroll {
+        overflow: visible !important;
+      }
+    </style>
+  </noscript>
 </section>
 
 <script>
+  import { initHomeLessons } from '../lib/homeLessons';
   import { onEachPageLoad } from '../lib/pageInit';
 
-  // Called with the anchor of a question (from a recipe or the starter page):
-  // open it. A filter would hide it, so the ticks are taken out first.
-  onEachPageLoad('[data-home-section="lessons"]', (section) => {
-    const openTarget = () => {
-      const id = decodeURIComponent(location.hash.slice(1));
-      const target = id ? document.getElementById(id) : null;
-      if (!(target instanceof HTMLDetailsElement) || !section.contains(target)) return;
-      section
-        .querySelectorAll<HTMLInputElement>('[data-faq-filter] input:checked')
-        .forEach((input) => (input.checked = false));
-      target.open = true;
-      target.scrollIntoView({ block: 'start' });
-    };
-    openTarget();
-    window.addEventListener('hashchange', openTarget);
-    return () => window.removeEventListener('hashchange', openTarget);
-  });
+  onEachPageLoad('[data-home-section="lessons"]', initHomeLessons);
 </script>
-
-<style>
-  /* The last question has no rule below it (see below), so the bottom
-   * padding of its summary row (FaqItem: 16px, 14px on phones) is empty space.
-   * --lessons-tail takes it off the gap, so the next section starts
-   * --section-gap below the last question itself (design round M-06). */
-  .home-lessons {
-    --lessons-tail: 12px;
-    padding-bottom: calc(var(--section-gap) - var(--lessons-tail));
-  }
-
-  /* Head: the heading, the key on its right on the heading's baseline. */
-  .home-lessons__head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 0 var(--space-m);
-    margin-bottom: 20px;
-  }
-
-  .home-lessons :global(.home-lessons__heading) {
-    font-family: var(--font-display);
-    font-weight: 900;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-    font-size: var(--fs-display-2xl);
-    line-height: 0.9;
-  }
-
-  /* The key: the four kinds once, each with a tick box and its count. Clear
-   * gap before the first topic heading, so the Display lines do not read as
-   * one block. */
-  .home-lessons__key {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 28px;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .home-lessons__kind {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    cursor: pointer;
-  }
-
-  /* The real checkbox lies over the whole label, unseen: pointer, keyboard
-   * and screen reader use it; the drawn box shows its state. */
-  .home-lessons__kind-input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-
-  .home-lessons__kind-box {
-    width: 12px;
-    height: 12px;
-    border: var(--rule-thin) solid var(--ink);
-    background: var(--paper);
-  }
-
-  .home-lessons__kind-input:checked + .home-lessons__kind-box {
-    /* An ink square with a paper ring inside the frame; drawn with the
-     * padding box, the built CSS carries no box-shadow (smoke spec). */
-    padding: 2px;
-    background: var(--ink) content-box;
-  }
-
-  /* Keyboard focus: the accent outline of form controls (base.css), drawn
-   * round the whole label. */
-  .home-lessons__kind:has(.home-lessons__kind-input:focus-visible) {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
-  }
-
-  .home-lessons__kind-count {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1;
-  }
-
-  /* The square of a kind in the key, as before the questions (register
-   * only; phones keep the words). */
-  .home-lessons__kind-mark {
-    display: none;
-    width: 9px;
-    height: 9px;
-    border: var(--rule-thin) solid var(--ink);
-  }
-
-  /* "grundlagen": lower half in ink, as before the questions (FaqItem). */
-  .home-lessons__kind-mark--basics {
-    background: var(--paper);
-    box-shadow: inset 0 -4px 0 var(--ink);
-  }
-
-  .home-lessons__kind-mark--failed {
-    border-color: var(--accent);
-    background: var(--accent);
-  }
-
-  .home-lessons__kind-mark--shortcut {
-    background: var(--paper);
-  }
-
-  .home-lessons__kind-mark--rule {
-    background: var(--ink);
-  }
-
-  @media (min-width: 768px) and (min-height: 501px), (min-width: 768px) and (pointer: fine) {
-    .home-lessons__kind-mark {
-      display: block;
-    }
-  }
-
-  /* Register: one column per topic, four from 1200px, two below; a rule
-   * over all of them, as under the head of a contents page. */
-  .home-lessons__register {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: var(--space-xl) 32px;
-    border-top: var(--rule) solid var(--ink);
-  }
-
-  @media (min-width: 1200px) {
-    .home-lessons__register {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  /* The head of a column: the number in stencil, the count on its right,
-   * the name below on two lines' room, so the lists start on one line. */
-  .home-lessons__topic-head {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    padding-top: 14px;
-    border-bottom: var(--rule-thin) solid var(--ink);
-  }
-
-  .home-lessons__topic-number {
-    font-family: var(--font-stencil);
-    font-weight: 900;
-    font-size: 112px;
-    line-height: 0.8;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .home-lessons__topic-count {
-    justify-self: end;
-    padding-top: 2px;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    line-height: 1.4;
-    text-transform: lowercase;
-  }
-
-  /* Rules only between questions: none directly under a topic heading and
-   * none closing a topic (no rule between topics, none above the footer
-   * rule; QA Q5, B-096). */
-  .home-lessons__topic :global(.home-lessons__item:first-of-type) {
-    border-top: 0;
-  }
-
-  .home-lessons__topic :global(.home-lessons__item:last-of-type) {
-    border-bottom: 0;
-  }
-
-  /* Topic name under its number (N4-06; was the 96px event of 2402b). */
-  .home-lessons__topic-heading {
-    grid-column: 1 / -1;
-    min-height: 2em;
-    margin: 12px 0 14px;
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 30px;
-    line-height: 1;
-    text-transform: uppercase;
-    text-wrap: balance;
-  }
-
-  /* 12px on every row. The topic class lifts this above FaqItem's own phone
-   * padding of tagged rows (14px), so tagged and untagged rows match and the
-   * tail above holds when a topic ends on a tagged question (FQ1). */
-  .home-lessons .home-lessons__topic :global(.faq-item__summary) {
-    padding: 12px 0;
-  }
-
-  .home-lessons :global(.faq-item__question) {
-    font-size: var(--fs-display-sub);
-    line-height: 1;
-  }
-
-  .home-lessons :global(.faq-item__plus) {
-    font-size: var(--fs-display-sub);
-  }
-
-  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-    /* --section-gap above (the Mehl sheet ends flush) and below, less the
-     * empty tail of the last question (design round M-06). */
-    .home-lessons {
-      --lessons-tail: 12px;
-      padding: var(--section-gap) 0 calc(var(--section-gap) - var(--lessons-tail));
-    }
-
-    .home-lessons__head {
-      display: block;
-      margin-bottom: 0;
-    }
-
-    .home-lessons :global(.home-lessons__heading) {
-      margin-bottom: 8px;
-      font-size: var(--fs-display-xl);
-      line-height: 0.9;
-    }
-
-    /* Clear gap before the first topic, so the 34px section heading and
-     * the 48px topic heading do not read as one heading (B-096). */
-    .home-lessons__key {
-      gap: 0 8px;
-      margin-bottom: 28px;
-    }
-
-    /* The kinds stay close on phones (full review): tighter
-     * inside, and below 380px without the counts. */
-    .home-lessons__kind {
-      gap: 5px;
-    }
-
-    .home-lessons__kind-count {
-      margin-left: -2px;
-    }
-
-    @media (max-width: 379px) {
-      .home-lessons__kind-count {
-        display: none;
-      }
-    }
-
-    /* Four kinds (Valentin, 2026-12-23) do not fit one line on a phone: two
-     * by two, so no kind stands alone on a second line. */
-    @media (max-width: 429px) {
-      .home-lessons__key {
-        display: grid;
-        grid-template-columns: repeat(2, max-content);
-        column-gap: 24px;
-      }
-    }
-
-    /* The list: no columns; each topic opens with the row "01 TOPIC
-     * n fragen" over a rule (N4-06). */
-    .home-lessons__register {
-      display: block;
-      border-top: 0;
-    }
-
-    .home-lessons__topic + .home-lessons__topic {
-      margin-top: 56px;
-    }
-
-    .home-lessons__topic-head {
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      align-items: center;
-      column-gap: 12px;
-      padding: 0 0 8px;
-      border-bottom: var(--rule) solid var(--ink);
-    }
-
-    .home-lessons__topic-number {
-      font-size: 56px;
-    }
-
-    .home-lessons__topic-heading {
-      grid-column: 2;
-      grid-row: 1;
-      min-height: 0;
-      margin: 0;
-      font-size: 28px;
-    }
-
-    .home-lessons__topic-count {
-      grid-column: 3;
-      grid-row: 1;
-      padding: 0;
-    }
-
-    .home-lessons :global(.faq-item__question),
-    .home-lessons :global(.faq-item__plus) {
-      font-size: var(--fs-display-s);
-    }
-  }
-</style>
-
-<style is:global>
-  /* Filter (FQ2). With a tick set, a question shows only if its kind is
-   * ticked; a topic shows only if one of its questions does. Global, because
-   * the rules reach from the tick boxes into the FaqItem roots. */
-  .home-lessons:has(.home-lessons__kind-input:checked) .home-lessons__topic,
-  .home-lessons:has(.home-lessons__kind-input:checked) .home-lessons__item {
-    display: none;
-  }
-
-  .home-lessons:has(.home-lessons__kind-input[value='grundlagen']:checked)
-    .home-lessons__topic:has(.home-lessons__item[data-faq-kind='grundlagen']),
-  .home-lessons:has(.home-lessons__kind-input[value='fail']:checked)
-    .home-lessons__topic:has(.home-lessons__item[data-faq-kind='fail']),
-  .home-lessons:has(.home-lessons__kind-input[value='tipp']:checked)
-    .home-lessons__topic:has(.home-lessons__item[data-faq-kind='tipp']),
-  .home-lessons:has(.home-lessons__kind-input[value='faustregel']:checked)
-    .home-lessons__topic:has(.home-lessons__item[data-faq-kind='faustregel']),
-  .home-lessons:has(.home-lessons__kind-input[value='grundlagen']:checked)
-    .home-lessons__item[data-faq-kind='grundlagen'],
-  .home-lessons:has(.home-lessons__kind-input[value='fail']:checked)
-    .home-lessons__item[data-faq-kind='fail'],
-  .home-lessons:has(.home-lessons__kind-input[value='tipp']:checked)
-    .home-lessons__item[data-faq-kind='tipp'],
-  .home-lessons:has(.home-lessons__kind-input[value='faustregel']:checked)
-    .home-lessons__item[data-faq-kind='faustregel'] {
-    display: block;
-  }
-
-  /* Rules only between the questions that show: with a tick set, a question
-   * has its rule above only if a showing question of its topic stands before
-   * it, so no rule lies directly under a topic heading (full review). */
-  .home-lessons:has(.home-lessons__kind-input:checked) .home-lessons__item {
-    border-top-style: none;
-    border-bottom-style: none;
-  }
-
-  .home-lessons:has(.home-lessons__kind-input[value='grundlagen']:checked)
-    .home-lessons__item[data-faq-kind='grundlagen']
-    ~ .home-lessons__item,
-  .home-lessons:has(.home-lessons__kind-input[value='fail']:checked)
-    .home-lessons__item[data-faq-kind='fail']
-    ~ .home-lessons__item,
-  .home-lessons:has(.home-lessons__kind-input[value='tipp']:checked)
-    .home-lessons__item[data-faq-kind='tipp']
-    ~ .home-lessons__item,
-  .home-lessons:has(.home-lessons__kind-input[value='faustregel']:checked)
-    .home-lessons__item[data-faq-kind='faustregel']
-    ~ .home-lessons__item {
-    border-top-style: solid;
-  }
-</style>

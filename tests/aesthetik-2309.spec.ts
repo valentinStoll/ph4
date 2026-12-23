@@ -1,10 +1,13 @@
 import { aesthetikTest, expect } from './aesthetik-fixtures';
-import { HOME, builtVersions, colourOf, expectAxeClean } from './aesthetik-b-helpers';
+import { HOME, STARTER, builtVersions, colourOf, expectAxeClean } from './aesthetik-b-helpers';
 
 // Aesthetics round, builder 27: proposal 23-9, hover and focus hard instead
 // of soft (`?stil=2309c`, src/aesthetik/2309-hard-hover/). Version b is the
 // site since the takeover (2026-12-21), so the shared checks of b and c run
 // without a switch too.
+// Lab notebook (Valentin 2026-12-23: "FAQ: Bau Zettel 3 (Laborbuch) mit Entwurf
+// C ein."): the home page has no accordion any more, so what these checks say
+// about a fold is read on the starter page, where the questions still fold.
 const isPhone = (name: string) => name.startsWith('mobile');
 const isReduced = (name: string) => name.endsWith('-reduced');
 
@@ -27,22 +30,24 @@ for (const { name, query } of CASES) {
           const style = (selector: string) => getComputedStyle(document.querySelector(selector)!);
           return {
             name: style('.recipe-row__name').transitionDuration,
-            question: style('.faq-item__question').transitionDuration,
-            plus: style('.faq-item__plus').transitionDuration,
-            answer: style('.faq-item__answer').animationName,
+            // The line of a question in the notebook.
+            line: style('.lessons-line').transitionDuration,
             photo: style('.recipe-row__photo').transitionDuration,
             // The fill (first transition) rises in four steps.
             starter: style('.starter-button--frame').transitionTimingFunction.split(',')[0],
           };
         });
-        expect(now).toEqual({
-          name: '0s',
-          question: '0s',
-          plus: '0s',
-          answer: 'none',
-          photo: '0s',
-          starter: 'steps(4)',
+        expect(now).toEqual({ name: '0s', line: '0s', photo: '0s', starter: 'steps(4)' });
+        await page.goto(`${STARTER}?${query}aesthetik-panel=aus`);
+        const fold = await page.evaluate(() => {
+          const style = (selector: string) => getComputedStyle(document.querySelector(selector)!);
+          return {
+            question: style('.faq-item__question').transitionDuration,
+            plus: style('.faq-item__plus').transitionDuration,
+            answer: style('.faq-item__answer').animationName,
+          };
         });
+        expect(fold).toEqual({ question: '0s', plus: '0s', answer: 'none' });
       },
     );
 
@@ -50,8 +55,8 @@ for (const { name, query } of CASES) {
       'the focus corners jump in two positions and are there at once',
       async ({ page }, testInfo) => {
         aesthetikTest.skip(isReduced(testInfo.project.name), 'corners stand with reduced motion');
-        await page.goto(`${HOME}?${query}aesthetik-panel=aus`);
-        const summary = page.locator('.home-lessons .faq-item__summary').first();
+        await page.goto(`${STARTER}?${query}aesthetik-panel=aus`);
+        const summary = page.locator('.faq-item__summary').first();
         await summary.focus();
         await page.keyboard.press('Shift+Tab');
         await page.keyboard.press('Tab');
@@ -76,8 +81,8 @@ for (const { name, query } of CASES) {
     );
 
     aesthetikTest('a fold still opens and closes', async ({ page }) => {
-      await page.goto(`${HOME}?${query}aesthetik-panel=aus`);
-      const item = page.locator('.home-lessons .faq-item').first();
+      await page.goto(`${STARTER}?${query}aesthetik-panel=aus`);
+      const item = page.locator('.faq-item').first();
       await item.locator('summary').click();
       await expect(item).toHaveAttribute('open', '');
       await expect(item.locator('.faq-item__answer').first()).toBeVisible();
@@ -119,10 +124,6 @@ if (builtVersions(2309).includes('c')) {
         await row.hover();
         await expect(row).toHaveCSS('background-color', ink);
         await expect(row.locator('.recipe-row__name')).toHaveCSS('color', paper);
-        const summary = page.locator('.home-lessons .faq-item__summary').first();
-        await summary.hover();
-        await expect(summary).toHaveCSS('background-color', ink);
-        await expect(summary.locator('.faq-item__question')).toHaveCSS('color', paper);
         // The menu pill is at the top of the page.
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.locator('[data-morph-nav-toggle]').click();
@@ -130,6 +131,12 @@ if (builtVersions(2309).includes('c')) {
         await link.hover();
         await expect(link).toHaveCSS('background-color', ink);
         await expect(link).toHaveCSS('color', paper);
+        // A question that folds (starter page).
+        await page.goto(`${STARTER}?stil=2309c&aesthetik-panel=aus`);
+        const summary = page.locator('.faq-item__summary').first();
+        await summary.hover();
+        await expect(summary).toHaveCSS('background-color', ink);
+        await expect(summary.locator('.faq-item__question')).toHaveCSS('color', paper);
       },
     );
   });
