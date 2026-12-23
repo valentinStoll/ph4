@@ -496,6 +496,16 @@
   opacity: 0.3;
 }
 
+/* Reduced motion: the turn buttons change their state (the script sets
+   `disabled` at the first and last question) at once, without the global
+   0.01ms transition still running when the page is checked. */
+@media (prefers-reduced-motion: reduce) {
+  .lessons-turn,
+  .lessons-turn * {
+    transition-property: none;
+  }
+}
+
 /* ---------- The answer ---------- */
 .lesson-answer {
   container-type: inline-size;
