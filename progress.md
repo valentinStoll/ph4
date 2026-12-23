@@ -2451,3 +2451,10 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Questions for Valentin: phone one size for all eight (up to ~500 px empty paper)? Chapter 01 protein next to the name or back at the right edge?
 - Open: dead .menu-card__leader rules in surfaces.css and two aesthetik files; SPEC lines; baselines /mehl/ and home equipment and below; aesthetik-2205 adapted, not run. Red not from W: home:117, e5-seitenweit:112 (Mehl-Seite link 20 px), pdf.spec:490, nacht-pdf:47 (stale dist-aesthetik). Copies w, w-shoot.mjs, w-proto.mjs, scratchpad/w.
 
+
+### Toast and loaf note (Valentin, 2026-12-23 ~04:00, verbatim)
+> - Toast über Nacht: Es bleibt bei 12 h im Kühlschrank und Ofen um 11:00.
+> - "Ohne Fütterung am Vorabend" gilt nur für den Toast über Nacht.
+> - Gesamtdauer "ca. 22 h" passt.
+> - Die Notiz am Laib fehlt auf Tablet und Handy weiter.
+- Matches what T5 builds (K4 timetable); V1's state stays.
