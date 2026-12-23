@@ -2766,3 +2766,8 @@ Assumptions
 - K4 phase column 196px for every plan and recipe (WorkPlan.astro): 196 / 52 / 431 / 84 at 1280 in both plans, no jump on a plan switch.
 - K4 line check (Valentin): all 447 step texts (7 recipes × 2 plans × 1280/390/360) measured; 87 ended on a single word (8 of them new by K4: BR-01–04 "Über Nacht" steps 010/020 at 1280), one split "2 | Streifen" (BR-07 at 390). Fix within the existing Z-03 rule: `.work-plan__step-text { text-wrap: pretty }` (type.css): 4 left (360 only, long last words "zurückfedert." BR-01/BR-04, "einarbeiten." BR-06), no step gets a line more, margin-notes tests pass. Board `.shots/k-einbau/vergleich.html`, crops `.shots/k-einbau/umbrueche/`.
 - SPEC §1 (tracking, type and rhythm), §5 work plan, sheet A updated. Baseline recipe-br-01-work-plan-laptop, aesthetik manifest.
+
+### Morning report rest, Valentin's answers (2026-12-23)
+- 1,5×: stays "1 Handvoll" ("das ist ja nur ein größerer Laib"); only 2× reads "1 Handvoll pro Laib".
+- README: the sections on `npm run fotos` and the Pages setup do not come back.
+- Starter link preview: the field "gefüttert" is left out altogether (9426fdd3; plate 224px high there).
