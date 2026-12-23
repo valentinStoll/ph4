@@ -2626,3 +2626,9 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Technical fixes for later: T1 og:image:alt + twitter:image:alt (fallback fullTitle), T2 og:image:type, T3 unused icon-512.png, T4 /og/ and /pdf/ helper pages deployed (noindex, harmless).
 - For Valentin: V1 home title only "pH4" (proposal "pH4 · Sauerteig-Rezepte"), V3 all recipe OG images same round loaf, V4 alt wording, V5 starter OG image has build date baked in, V6 square-crop safe zone, V7 Impressum noindex vs Datenschutz indexed.
 
+### I6 integration done (Opus)
+- Commits 2183386, da36e20 (2x bake line keeps "backzeit" on all 20 loaf sheets; BR-07 autolyse pdf line; focaccia baker sentence in the same-day plan after "+70 % Volumen"), 89e6a9e (B-088 chip maths), 219d064 (dead FAQ CSS), 26c629f (CONTENT-LICENSE: no invented source, iron textures + loaf-flat added), 8221d34 (export-texts + TEXTE.md), 602018a (SPEC + gusseisen.md), ef429b8 (work-plan box under the "bei etwa 22 °C" note on laptop), 44d8814 (FAQ reduced motion), 0ecb0e1 (equipment test page), d5458cf (test expectations with decisions cited), f62bd1d (6 regression baselines + manifest, every diff checked: starter plate, BR-01 plan, PDF BR-01), 978bcfd + 1604cea (PDF iron URLs via withBase; base-path WARN gone).
+- Gates all clean: build 150 PDFs, base-path + domain build with check-links 0 broken, build:aesthetik, check 0/0/0, prettier, test:content, no entwurf/TODO in dist HTML or PDF text.
+- Full suite 8369 tests, 18.4 min: 6594 passed, 1773 skipped, 2 failed only under load (tag-swing:143 mobile, einbau-e4:80 mobile-reduced; both 15/15 alone). Flaky with evidence: faq-accordion:131 phone (also at HEAD, FQ code), schedule:391 laptop. Counted as green for the point-2 gate.
+- localhost: `cd ~/Projects/ph4 && npm run build && npx astro preview --port 4321` (not verifiable here: sandbox blocks local port binding).
+
