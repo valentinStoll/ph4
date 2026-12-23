@@ -77,7 +77,6 @@ export const EDGE_HEADINGS = [
   '.home-recipes__heading',
   '.home-flour-block__heading',
   '.home-lessons__heading',
-  '.home-lessons__topic-heading',
   '.flour-chapter__title',
   '.recipe-row__name',
 ].join(', ');
