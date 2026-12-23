@@ -2299,3 +2299,10 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Deviations: titles keep the bread names (22.12 decision); "line under the parts list" split over head/foot/title block; no "So mach ich's:" (sheet A has no notes page); times in the dauer column, not in the text (cooling, toast "(ab kneten)", focaccia "ruhen"); toast "(während der teig geht)" dropped per document; BR-04 keeps "in den gärkorb"; "(dinkel 2,5–3,5 h)" on all toast sheets.
 - Open: fitting drops hand notes on some sheets (toast overnight and BR-04 2× down to 0) → integration / ask Valentin. export-texts and texte-durchsicht do not know SHEET_TIPS yet. Red not from T3: anpassung-a4 "focaccia names the pot", pdf.spec:490 same-day vorabend (T1). Baselines pdf-br-01* and previews. Copy t3.
 
+### EI done (Fable)
+- 953cc1e type plate five rows (angesetzt, mehl, fütterung 1:1:1, rhythmus alle 5–7 tage, lagerung), 316 × 258, phone 104 × 85; export-texts adapted, TEXTE.md plate lines by hand.
+- 59e1578 cast iron G-1–G-6 in surfaces.css (wordmark in index.astro): plate, parts-list/feeding/Merkhilfe heads, drawing labels with dust; bake-mode head iron without dust (not seen); wordmark iron under the 40 % veil; three /mehl/ tiles; PDF bar, sheet head, "weiter"; all page titles and 404 iron in the letters under the veil (print/forced colours plain ink). G-7, G-8 ink. Iron tile 88 kB AVIF on every page with a title. tests/anpassung-ei.spec.ts; starter-schild, anpassung-ec, nacht-gusseisen adapted.
+- Assumptions: 1024–1259 px plate starts one row higher (top 41px), else only 18 px to the rhythm rows; the "?" field lies under the dark veil (nearly black) because pure iron read grey in the ink frame.
+- Questions for Valentin: "?" field under the veil or brighter pure iron; G-6 practically invisible on phones, keep?
+- Open: e5-seitenweit:112 on / (unclassed link 20 px, likely T2's Mehl-Seite link); aesthetik tests and full suite not run; SPEC lacks G-1–G-6 and fifth row. Baselines home, starter, mehl, recipe-br-01*, 404, legal titles; manifest CSS, starter HTML, og/starter.jpg. Copy ei.
+
