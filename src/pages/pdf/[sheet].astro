@@ -12,7 +12,9 @@
  * Own minimal layout: no navigation, footer or page wipe; noindex and not in
  * the sitemap. One small inline script fits the sheet: once the fonts are
  * there it sets the right column closer where it overflows, drops hand notes
- * from the bottom while the work plan overflows, then marks the sheet
+ * while the work plan overflows (lowest `data-drop-rank` first, the general
+ * notes before the recipe's own, the tip last; src/lib/sheetNotes.ts; within
+ * a rank from the bottom), puts back what fits again, then marks the sheet
  * `data-sheet-fitted` (build-pdfs.mjs waits for it).
  */
 import type { GetStaticPaths } from 'astro';
@@ -76,9 +78,26 @@ const title = `${model.title} (PDF) · ${SITE_NAME}`;
           sheet.dataset.sheetCompact = '';
         }
         const plan = sheet.querySelector('[data-fit-zone="arbeitsplan"]');
-        const notes = [...sheet.querySelectorAll('[data-sheet-note]')];
-        while (notes.length > 0 && overflows(plan)) notes.pop().remove();
-        sheet.dataset.sheetFitted = String(notes.length);
+        // First to go last in the list: highest rank first, then top to bottom.
+        const notes = [...sheet.querySelectorAll('[data-sheet-note]')]
+          .map((note, position) => ({ note, position, rank: Number(note.dataset.dropRank) }))
+          .sort((a, b) => b.rank - a.rank || a.position - b.position)
+          .map(({ note }) => note);
+        const dropped = [];
+        while (notes.length > 0 && overflows(plan)) {
+          const note = notes.pop();
+          dropped.push({ note, step: note.parentNode, before: note.nextSibling });
+          note.remove();
+        }
+        // A long note may have freed more room than was needed: put back what
+        // fits again, the most important first.
+        let kept = notes.length;
+        for (const { note, step, before } of dropped.reverse()) {
+          step.insertBefore(note, before && before.parentNode === step ? before : null);
+          if (overflows(plan)) note.remove();
+          else kept += 1;
+        }
+        sheet.dataset.sheetFitted = String(kept);
       });
     </script>
   </body>

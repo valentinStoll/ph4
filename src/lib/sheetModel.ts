@@ -5,6 +5,7 @@
  * same amounts, scaled sheet lines, bake-time hint, yield and basket words as
  * the recipe page. Nothing is worded here.
  */
+import { SHEET_TIPS, isSameTip, tipStepIndex } from '../content/sheetTips';
 import { BAKE_TIME_HINTS, SITE_NOTES, isBakeTimeEstimate } from '../content/site';
 import { bakersFields, type BakersField } from './bakersFields';
 import { BREAD_KINDS, type BreadKind } from './breadDrawings';
@@ -56,6 +57,11 @@ export interface SheetStep {
   bake: boolean;
   /** The hand note of the step, where it shows at this amount. */
   note?: string;
+  /**
+   * The tip of the sheet (src/content/sheetTips.ts), on the one step it
+   * belongs to. A step note with the same words is left out there.
+   */
+  tip?: string;
 }
 
 export interface SheetModel {
@@ -107,6 +113,16 @@ export function buildSheetModel({ entry, variantId, planId, factor = 1 }: SheetC
   const bakeHint = factorHint && stripTodoMarker(factorHint).replace('backzeit ', '');
   const lines = deriveSheetLines(plan.steps, factor);
 
+  const tip = SHEET_TIPS[recipe.code];
+  const tipStep = tipStepIndex(
+    recipe.code,
+    plan.steps.map((step, index) => ({
+      line: lines[index].text,
+      text: step.text,
+      bake: Boolean(step.bake),
+    })),
+  );
+
   const steps = plan.steps.map((step, index): SheetStep => {
     const line = lines[index];
     const text = scaleStepText(line.text, factor);
@@ -121,7 +137,11 @@ export function buildSheetModel({ entry, variantId, planId, factor = 1 }: SheetC
       parts: withHint.split(SHEET_PART_SEPARATOR).map((part) => glueUnits(part)),
       duration: line.duration && glueUnits(line.duration),
       bake: Boolean(step.bake),
-      note: step.note && noteShowsAt(step.noteFactors, factor) ? step.note : undefined,
+      note:
+        step.note && noteShowsAt(step.noteFactors, factor) && !(tip && isSameTip(step.note, tip))
+          ? step.note
+          : undefined,
+      tip: index === tipStep ? tip : undefined,
     };
   });
 
