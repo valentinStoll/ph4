@@ -2502,3 +2502,8 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Question for Valentin: toast knead step shows the tip and his butter note ("in 3 häppchen") together, both about butter — keep?
 - Open: npm run check 2 errors on HEAD from T5's tag rename in src/aesthetik/nacht/erster-eindruck/boards/FaqRegister.astro (sent to T5); SPEC §8; CONTENT-LICENSE sheet-iron-*.jpg; previews/baselines. Copies p, p-before, p-tools, p-build0–6.log, p-audit*.txt, p-texte-before.md.
 
+### G round 3 done (Fable)
+- 0780e4b finger test panel 1: no "bemehlt", a hand from above with forefinger (nail, two joint strokes, ~7 cm in scale), arrow moved; panels 2–4 keep the plain finger. Alt text "Ein Zeigefinger drückt …". Shots .shots/texte/g/fingerprobe-*. Shown to Valentin.
+- 5975318 404: soll/ist drawing gone; the home loaf flat (not risen, closed cut, no ear) as a new render public/assets/loaf-flat.webp (785 × 530, 86 kB) via `node scripts/loaf-oven-spring.mjs --flat`; home loaf files byte-identical; no new words. Shots .shots/fehlersuche/g/404-*. e5-seitenweit and legal-pages specs adapted.
+- Open: export-texts.mjs lines ~1386 still list "soll"/"ist" (file has others' changes) → I6; SPEC §9; manifest and baselines (404, finger test steps). Copies g, g2–g5.
+
