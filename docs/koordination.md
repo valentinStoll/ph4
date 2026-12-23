@@ -21,8 +21,8 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| PF (Opus) | point 6 load time/images/contrast/keyboard, read-only | docs/nacht/pf-leistung.md |
 | H (Fable) | point 2 responsive pass 360-1512 | CSS/layout of all pages, tests, .shots/nacht-h/ |
-| BR (Opus) | point 3 browser check, read-only | docs/nacht/br-browser.md |
 
 ## Anfragen
 
@@ -32,6 +32,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| BR (Opus) | point 3 browser check phase 1 | ba3404f |
 | RM (Opus) | point 4 recipe maths audit | c728cf0 |
 | SP (Opus) | point 5 spelling audit | eabbd91 |
 | RD (Opus) | point 8 README draft | 55aa91a |

@@ -2650,3 +2650,8 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 ### Point 2 starts (07:45 by `date`)
 - Timer ended 07:45:04; suite green after I6. H (Fable) responsive pass started with h-responsive-brief.md. In parallel BR (Opus) read-only browser check (point 3 phase 1: WebKit/Firefox launch, console errors, screenshots); its fixes come after H.
 
+### BR browser check phase 1 done (Opus, point 3 read-only)
+- ba3404f docs/nacht/br-browser.md. Firefox 162 + WebKit 27.2 installed into the git-ignored .playwright-browsers, but neither launches in this sandbox (WebKit: XPC hiservices blocked, launch timeout; Firefox: "Could not find profile folder."). Chromium 24 pages x 2 sizes: no console/page errors, no failed requests, no overflow; all interactions OK.
+- Fixes for after H: B1 viewport-fit=cover missing (env(safe-area-inset) is 0 in Safari; PartsSheet, BakeMode), B2 Safari may ignore ascent/descent-override of the handwriting font (measure with check-safari.mjs), B4 scrollbar-width fallback (optional). B3 range media queries (iOS < 16.4) and B5/B6 noted only.
+- For Valentin (outside the sandbox): `PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node .shots/nacht/br/sweep.mjs webkit` (and firefox), `node scripts/check-safari.mjs webkit`; iPhone check list in the report.
+
