@@ -2556,3 +2556,7 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 > - Konsistenz prüfen: Passen die einzelnen Elemente auf der ganzen Seite zusammen, zum Beispiel Zeichnungen, Hände, Linien, Beschriftungen, Abstände, Schilder und Knöpfe? Genau so etwas wie die unterschiedlichen Hände soll dabei auffallen. Setz deine Verbesserungen gleich um, aber nur als Vorschlag mit Vorher-Nachher-Bild. Auf die Seite kommt jeder erst, wenn ich ihn freigegeben habe.
 > - Testbesucher, ganz am Ende: Ein Agent, der die Seite noch nicht kennt, geht sie am Laptop und am Handy durch und versucht, ein Brot nur nach der Seite zu backen. Er schreibt auf, was unklar ist oder fehlt, und ändert nichts. Danach nichts Neues mehr anfangen.
 - Before I6: HA (Fable) unifies all hands; G (resumed) 404 flour rings like the home loaf. Night programme additions noted (consistency proposals as before/after only; test visitor read-only at the very end).
+
+### G 404 rings done (Fable)
+- b665ebc flat loaf carries the banneton flour rings over the whole top (the --flat path drops the white cap behind the cut that the risen loaf has); home loaf files byte-identical (MD5 checked). Shots .shots/fehlersuche/g/404-ringe-*.
+

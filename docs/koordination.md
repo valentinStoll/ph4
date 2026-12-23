@@ -22,7 +22,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | Agent | Task | Files |
 |---|---|---|
 | HA (Fable) | all hands in the drawings in one language | src/components/step-graphics/*, StepDrawings.astro, SPEC drawing rule |
-| G (Fable, resumed) | 404 flat loaf with the home flour rings | scripts/loaf-oven-spring.mjs, public/assets/loaf-flat.webp |
 | FQ (Fable, resumed) | live FAQ: draft C with lab-notebook sheet 3 | new FAQ components, then HomeLessons/FaqItem/faqTopics after T5 and M |
 
 ## Anfragen
@@ -33,6 +32,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| G (Fable) | 404 flat loaf with flour rings | b665ebc |
 | M Marken (Opus) | all draft marks off | 616a30d, 75e633f, 7c602fc, 44da14b, fb05db7, 6e76ce0, b45a697 |
 | T5 (Opus) | content answers A–K | 5882512 … e55cb86 (14) |
 | G (Fable) | finger test hand, 404 flat loaf | 0780e4b, 5975318 |
