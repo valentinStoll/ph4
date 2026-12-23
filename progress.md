@@ -2615,3 +2615,7 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - For I6: still red nacht-equipment :63/:103/:133 (test page data), regression baselines starter first screen / BR-01 plan / PDF BR-01, manifest. Dead leftovers .home-lessons__topic-heading in type.css:232, BaseLayout.astro:173, leverStyles.ts:80.
 - Copies: $TMPDIR/fq, scratchpad/fq/.
 
+
+### Agent cap raised (Valentin, 2026-12-23 ~05:40, verbatim)
+> falls es möglich ist kannst du auch wieder normal mit 2-3 agents arbeiten ab jetzt
+- Reading: cap 3 from now; point 2 still only after 07:40 (not changed). Read-only audits RM (maths) and OG (meta/preview) start now parallel to I6; their fixes only after point 2.
