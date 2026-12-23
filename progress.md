@@ -2458,3 +2458,8 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 > - Gesamtdauer "ca. 22 h" passt.
 > - Die Notiz am Laib fehlt auf Tablet und Handy weiter.
 - Matches what T5 builds (K4 timetable); V1's state stays.
+
+### Z done (Fable)
+- 14cfc9a schedule labels: horizontal bar lettering in a recess of the fill, no frame (white ground, ink ground with paper letters in the fridge), one build for all; vertical bar: two lines behind a 1 px rule like the day marks. Texts, times, positions unchanged. PDF (P, 15945c6) already matches. tests/fehlersuche-z.spec.ts 84/84; schedule.spec "ink on paper" test now checks the recess.
+- Open: SPEC §6 lines 146/152/68 and type.css comment; CHIP_FRAME_PX 14 in schedule.ts still counts 2 px frame (harmless); B-088 red on HEAD: toast overnight 768/800 server positions overlap 2.2 px (letter-spacing missing in the ch maths in schedule.ts) → I6. Known red schedule:97 (T1), laptop animation :391. Copies fz, fz-head, fz-*.log, scratchpad/fz.
+
