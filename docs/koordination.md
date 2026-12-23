@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| K4 Bäcker (Fable) | read-only toast overnight timetable check | none ($TMPDIR/k4-toast-nacht.md) |
 | G (Fable, resumed) | finger test panel 1 without "bemehlt", real finger; 404 unrisen home loaf | 11-fingerprobe.astro, src/pages/404.astro, new 404 drawing |
 | V1 (Fable) | home loaf note off the loaf, home bread titles in iron, microscope caption on one line | HomeIntro.astro, home recipe list, surfaces.css, CultureField/starter caption |
 | Z (Fable) | schedule bar plaques in the site's style | ScheduleBar*.astro, ScheduleBar.css, ScheduleChip.astro |
@@ -36,6 +35,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| K4 Bäcker (Fable) | toast overnight timetable, one morning feeding | none ($TMPDIR/k4-toast-nacht.md) |
 | FQ (Fable) | four FAQ layout drafts A–D on /aesthetik/nacht/faq/ | 61fa996 |
 | R (Opus) | FAQ 05 and 18 out, draft mark list (51 entries) | b7226e5, bb1dbcf |
 | K3 Bäcker (Fable) | FAQ 16 check: correct, "helles Weizenmehl" proposed | none ($TMPDIR/k3-frage16.md) |

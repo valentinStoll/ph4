@@ -2427,3 +2427,7 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Orchestrator: aesthetik picker confirmed not on the live site: AESTHETIK_ENABLED (src/lib/aesthetik.ts) is true only in `astro dev` and with PH4_AESTHETIK=1 (build:aesthetik); the Pages workflow runs `npm run build`; aesthetik-infra compares the normal build against the manifest.
 - Queue: K4 toast plan → T5 content (Opus: FAQ 16 text, toast overnight per K4, focaccia baker sentence, durations 13, toast tin 15, 18–21, BR-04 soaker 22, lowercase yields 24, ciabatta mean 25, schedule clock check 06–22) → P PDF (tips at their steps, note priority, "objekt" iron plate) → FQ note-paper proposals for C → M draft marks off + list items 1/2 new sentence, 3, 5, 6, 7 (after W) → FAQ tag list shown to Valentin → I6 → H → HP.
 
+### K4 done (Fable, read-only)
+- Toast overnight works with one morning feeding: feed 11:00 (cold start, 4.25 h drawn), Kochstück 14:15, autolyse 15:15, knead 16:00, bulk warm 26–28 °C to +50 % until 19:30 (one stretch 16:30), shape 19:30, fridge 20:00 drawn 12 h (mean of 10–14 h like the others), proof 08:00–11:00, oven 11:00, cool 2 h; "ca. 22 h" by the rule (was 21). Report $TMPDIR/k4-toast-nacht.md (copy in scratchpad).
+- For Valentin: draw 12 h (oven 11:00) or 11 h (oven 10:00)? Does dropping the eve feeding hold only for the toast overnight? Confirm "ca. 22 h". Bulk 3–4 h only holds warm (26–28 °C; note exists).
+
