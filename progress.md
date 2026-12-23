@@ -2759,3 +2759,10 @@ Assumptions
 - 1,5× keeps "1 Handvoll" (Valentin named only 2×).
 - The tab title stays "pH4"; only the preview title changed.
 - Sides lying down: the whole page margin follows the notch inset; the FAQ leaf gets concrete beside it instead of running under the notch.
+
+### Consistency K1–K6 built (Opus, 2026-12-23; K7 rejected by Valentin)
+- K1 PDF sheet code `.za__code` +0.04em like every stencil code (DrawingSheet.astro). K6 PDF schedule segments and legend swatches 2px like the bar of the page (SheetSchedule.astro).
+- K2 −0.01em on the flour chapter titles, "Über pH4" and the 404 title (type.css, ≥ 768px). K3 label "mehl" with `--track-mono` like "plan"; the axes label `min-width` takes the tracking (`calc(8ch + 8 * var(--track-mono))`, RecipeToggles.astro), so BR-02 keeps Hell | Dunkel above Weizen | Weizen + Dinkel aligned (round7 43). K5 bread code on /mehl/ with `--track-mono` (BreadList.astro).
+- K4 phase column 196px for every plan and recipe (WorkPlan.astro): 196 / 52 / 431 / 84 at 1280 in both plans, no jump on a plan switch.
+- K4 line check (Valentin): all 447 step texts (7 recipes × 2 plans × 1280/390/360) measured; 87 ended on a single word (8 of them new by K4: BR-01–04 "Über Nacht" steps 010/020 at 1280), one split "2 | Streifen" (BR-07 at 390). Fix within the existing Z-03 rule: `.work-plan__step-text { text-wrap: pretty }` (type.css): 4 left (360 only, long last words "zurückfedert." BR-01/BR-04, "einarbeiten." BR-06), no step gets a line more, margin-notes tests pass. Board `.shots/k-einbau/vergleich.html`, crops `.shots/k-einbau/umbrueche/`.
+- SPEC §1 (tracking, type and rhythm), §5 work plan, sheet A updated. Baseline recipe-br-01-work-plan-laptop, aesthetik manifest.
