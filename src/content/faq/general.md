@@ -167,7 +167,7 @@ entries:
     tag: fail
     refs: [BR-05]
     question: "Der Toast geht in der Form nicht bis zum Deckel auf."
-    answer: "Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied."
+    answer: "Kein Problem, vorausgesetzt, du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied."
   - topic: Backen & Aufbewahren
     tag: faustregel
     question: "Wie viel soll das Brot im Ofen noch aufgehen?"

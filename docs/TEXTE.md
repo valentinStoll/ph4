@@ -308,7 +308,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Was ich gelernt habe · Thema · Überschrift · general.md › topic | Backen & Aufbewahren | fertig |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[15].tag | fail | fertig |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[15].question | Der Toast geht in der Form nicht bis zum Deckel auf. | fertig |
-| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[15].answer | Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied. | fertig |
+| Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[15].answer | Kein Problem, vorausgesetzt, du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied. | fertig |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · Markierung · general.md › entries[16].tag | faustregel | fertig |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Frage · general.md › entries[16].question | Wie viel soll das Brot im Ofen noch aufgehen? | fertig |
 | Was ich gelernt habe · Thema „Backen & Aufbewahren“ · Antwort Absatz 1 · general.md › entries[16].answer | Je nach Brotsorte etwa 20 bis 50 %. Ein helles Weizenbrot geht eher mehr auf, Brote mit Vollkorn oder Saaten eher weniger. Das meiste passiert direkt in den ersten 15 bis 20 Minuten. Sobald du den Deckel abnimmst, siehst du also direkt, ob es geklappt hat. | fertig |
@@ -552,7 +552,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Arbeitsplan „Über Nacht“ · 050 · Randnotiz · br-01-weizenbrot.md › plans.nacht.steps[4].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[5].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +50 % Volumen, der Teig ist gewölbt und hat Blasen am Rand. Die Zeit zählt ab dem Starter. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[5].duration | 5–6 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 060 · Randnotiz · br-01-weizenbrot.md › plans.nacht.steps[5].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 060 · Randnotiz · br-01-weizenbrot.md › plans.nacht.steps[5].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 070 · br-01-weizenbrot.md › plans.nacht.steps[6].phase | Abends | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-01-weizenbrot.md › plans.nacht.steps[6].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. Dann den Teig im Wechsel von links und von rechts über die Naht ziehen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Dauer · br-01-weizenbrot.md › plans.nacht.steps[6].duration | 40 min | Entwurf |
@@ -580,7 +580,7 @@ Seite /rezepte/br-01-weizenbrot/. Quelle: br-01-weizenbrot.md.
 | Arbeitsplan „An einem Tag“ · 050 · Randnotiz · br-01-weizenbrot.md › plans.tag.steps[4].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[5].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +50 % Volumen, der Teig ist gewölbt und hat Blasen am Rand. Die Zeit zählt ab dem Starter. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Dauer · br-01-weizenbrot.md › plans.tag.steps[5].duration | 5–6 h | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Randnotiz · br-01-weizenbrot.md › plans.tag.steps[5].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Randnotiz · br-01-weizenbrot.md › plans.tag.steps[5].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 070 · br-01-weizenbrot.md › plans.tag.steps[6].phase | Nachmittags | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-01-weizenbrot.md › plans.tag.steps[6].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. Dann den Teig im Wechsel von links und von rechts über die Naht ziehen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Dauer · br-01-weizenbrot.md › plans.tag.steps[6].duration | 40 min | Entwurf |
@@ -718,7 +718,7 @@ Seite /rezepte/br-02-halbvollkornbrot/. Quelle: br-02-halbvollkornbrot.md.
 | Arbeitsplan „Über Nacht“ · 050 · Randnotiz · br-02-halbvollkornbrot.md › plans.nacht.steps[4].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-02-halbvollkornbrot.md › plans.nacht.steps[5].text | Stockgare mit 3 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +30–40 % Volumen. Die Zeit zählt ab dem Starter. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Dauer · br-02-halbvollkornbrot.md › plans.nacht.steps[5].duration | 4–5 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 060 · Randnotiz · br-02-halbvollkornbrot.md › plans.nacht.steps[5].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 060 · Randnotiz · br-02-halbvollkornbrot.md › plans.nacht.steps[5].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · zweite Randnotiz (nur bei standard, mild-weizen-dinkel) · br-02-halbvollkornbrot.md › plans.nacht.steps[5].extraNote | dinkel reißt schneller, beim dehnen und falten vorsichtiger sein. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 070 · br-02-halbvollkornbrot.md › plans.nacht.steps[6].phase | Abends | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-02-halbvollkornbrot.md › plans.nacht.steps[6].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. Dann den Teig im Wechsel von links und von rechts über die Naht ziehen. | Entwurf |
@@ -747,7 +747,7 @@ Seite /rezepte/br-02-halbvollkornbrot/. Quelle: br-02-halbvollkornbrot.md.
 | Arbeitsplan „An einem Tag“ · 050 · Randnotiz · br-02-halbvollkornbrot.md › plans.tag.steps[4].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-02-halbvollkornbrot.md › plans.tag.steps[5].text | Stockgare mit 3 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +30–40 % Volumen. Die Zeit zählt ab dem Starter. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Dauer · br-02-halbvollkornbrot.md › plans.tag.steps[5].duration | 4–5 h | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Randnotiz · br-02-halbvollkornbrot.md › plans.tag.steps[5].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Randnotiz · br-02-halbvollkornbrot.md › plans.tag.steps[5].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · zweite Randnotiz (nur bei standard, mild-weizen-dinkel) · br-02-halbvollkornbrot.md › plans.tag.steps[5].extraNote | dinkel reißt schneller, beim dehnen und falten vorsichtiger sein. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 070 · br-02-halbvollkornbrot.md › plans.tag.steps[6].phase | Nachmittags | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-02-halbvollkornbrot.md › plans.tag.steps[6].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. Dann den Teig im Wechsel von links und von rechts über die Naht ziehen. | Entwurf |
@@ -865,7 +865,7 @@ Seite /rezepte/br-03-weizenroggenbrot/. Quelle: br-03-weizenroggenbrot.md.
 | Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-03-weizenroggenbrot.md › plans.nacht.steps[5].text | Stockgare mit 3–4 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +40 % Volumen. Das geht etwas schneller als beim Weizenbrot. Der Teig riecht säuerlicher, das ist normal. Die Zeit zählt ab dem Starter. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Dauer · br-03-weizenroggenbrot.md › plans.nacht.steps[5].duration | 4,5–5 h | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Randnotiz · br-03-weizenroggenbrot.md › plans.nacht.steps[5].note | mit nassen händen arbeiten, roggen macht den teig klebriger. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 060 · zweite Randnotiz · br-03-weizenroggenbrot.md › plans.nacht.steps[5].extraNote | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 060 · zweite Randnotiz · br-03-weizenroggenbrot.md › plans.nacht.steps[5].extraNote | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 070 · br-03-weizenroggenbrot.md › plans.nacht.steps[6].phase | Abends | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-03-weizenroggenbrot.md › plans.nacht.steps[6].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. Dann den Teig im Wechsel von links und von rechts über die Naht ziehen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Dauer · br-03-weizenroggenbrot.md › plans.nacht.steps[6].duration | 40 min | Entwurf |
@@ -894,7 +894,7 @@ Seite /rezepte/br-03-weizenroggenbrot/. Quelle: br-03-weizenroggenbrot.md.
 | Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-03-weizenroggenbrot.md › plans.tag.steps[5].text | Stockgare mit 3–4 sanften Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +40 % Volumen. Das geht etwas schneller als beim Weizenbrot. Der Teig riecht säuerlicher, das ist normal. Die Zeit zählt ab dem Starter. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Dauer · br-03-weizenroggenbrot.md › plans.tag.steps[5].duration | 4,5–5 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Randnotiz · br-03-weizenroggenbrot.md › plans.tag.steps[5].note | mit nassen händen arbeiten, roggen macht den teig klebriger. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · zweite Randnotiz · br-03-weizenroggenbrot.md › plans.tag.steps[5].extraNote | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · zweite Randnotiz · br-03-weizenroggenbrot.md › plans.tag.steps[5].extraNote | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 070 · br-03-weizenroggenbrot.md › plans.tag.steps[6].phase | Nachmittags | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-03-weizenroggenbrot.md › plans.tag.steps[6].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Mit der Naht nach oben in den bemehlten Gärkorb legen. Dann den Teig im Wechsel von links und von rechts über die Naht ziehen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Dauer · br-03-weizenroggenbrot.md › plans.tag.steps[6].duration | 40 min | Entwurf |
@@ -1006,7 +1006,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 | Arbeitsplan „Über Nacht“ · 060 · Randnotiz · br-04-saatenbrot.md › plans.nacht.steps[5].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-04-saatenbrot.md › plans.nacht.steps[6].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +30–40 % Volumen. Die Zeit zählt ab dem Starter. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[6].duration | 5–6 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 070 · Randnotiz · br-04-saatenbrot.md › plans.nacht.steps[6].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 070 · Randnotiz · br-04-saatenbrot.md › plans.nacht.steps[6].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 080 · br-04-saatenbrot.md › plans.nacht.steps[7].phase | Abends | Entwurf |
 | Arbeitsplan „Über Nacht“ · 080 · Arbeitsgang · br-04-saatenbrot.md › plans.nacht.steps[7].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Statt Gärkorb geht auch eine Schüssel mit Tuch, sie sollte aber höchstens zu zwei Dritteln voll sein. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 080 · Dauer · br-04-saatenbrot.md › plans.nacht.steps[7].duration | 35 min | Entwurf |
@@ -1039,7 +1039,7 @@ Seite /rezepte/br-04-saatenbrot/. Quelle: br-04-saatenbrot.md.
 | Arbeitsplan „An einem Tag“ · 060 · Randnotiz · br-04-saatenbrot.md › plans.tag.steps[5].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[6].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min, pro Runde 4 Züge. Dann weiter gehen lassen bis etwa +30–40 % Volumen. Die Zeit zählt ab dem Starter. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Dauer · br-04-saatenbrot.md › plans.tag.steps[6].duration | 5–6 h | Entwurf |
-| Arbeitsplan „An einem Tag“ · 070 · Randnotiz · br-04-saatenbrot.md › plans.tag.steps[6].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 070 · Randnotiz · br-04-saatenbrot.md › plans.tag.steps[6].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 080 · br-04-saatenbrot.md › plans.tag.steps[7].phase | Nachmittags | Entwurf |
 | Arbeitsplan „An einem Tag“ · 080 · Arbeitsgang · br-04-saatenbrot.md › plans.tag.steps[7].text | Vorformen und 20 min offen ruhen lassen. Dann falten, aufrollen und mit der Naht nach unten auf der unbemehlten Fläche zu dir ziehen, bis die Oberfläche straff ist. Statt Gärkorb geht auch eine Schüssel mit Tuch, sie sollte aber höchstens zu zwei Dritteln voll sein. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 080 · Dauer · br-04-saatenbrot.md › plans.tag.steps[7].duration | 35 min | Entwurf |
@@ -1314,7 +1314,7 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Arbeitsplan „An einem Tag“ · 050 · Randnotiz · br-06-focaccia.md › plans.tag.steps[4].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[5].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten. Dann weiter gehen lassen bis etwa +70 % Volumen. Er wackelt dann und hat Blasen an der Oberfläche. Die Zeit zählt ab dem Starter. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Dauer · br-06-focaccia.md › plans.tag.steps[5].duration | 5–6 h | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · Randnotiz · br-06-focaccia.md › plans.tag.steps[5].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · Randnotiz · br-06-focaccia.md › plans.tag.steps[5].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 070 · br-06-focaccia.md › plans.tag.steps[6].phase | Nachmittags | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-06-focaccia.md › plans.tag.steps[6].text | Den Topf mit Backpapier auslegen und reichlich Olivenöl hineingeben. Den Teig hineingeben, mit geölten Fingern bis an den Rand schieben und ruhen lassen, bis er weich und blasig ist. Nicht mehr falten. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Dauer · br-06-focaccia.md › plans.tag.steps[6].duration | 1,5–2 h | Entwurf |
@@ -1341,7 +1341,7 @@ Seite /rezepte/br-06-focaccia/. Quelle: br-06-focaccia.md.
 | Arbeitsplan „Über Nacht“ · 050 · Randnotiz · br-06-focaccia.md › plans.nacht.steps[4].note | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-06-focaccia.md › plans.nacht.steps[5].text | Stockgare mit 3–4 Runden Dehnen und Falten im Abstand von 30 min. Nur falten, nie kneten. Sie läuft hier nur bis etwa +40 % Volumen. Die Zeit zählt ab dem Starter. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Dauer · br-06-focaccia.md › plans.nacht.steps[5].duration | 3–4 h | Entwurf |
-| Arbeitsplan „Über Nacht“ · 060 · Randnotiz · br-06-focaccia.md › plans.nacht.steps[5].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 060 · Randnotiz · br-06-focaccia.md › plans.nacht.steps[5].note | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 070 · br-06-focaccia.md › plans.nacht.steps[6].phase | Nachmittags | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-06-focaccia.md › plans.nacht.steps[6].text | Den Topf mit Backpapier auslegen und reichlich Olivenöl hineingeben. Den Teig in den Topf geben, abdecken und in den Kühlschrank stellen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Dauer · br-06-focaccia.md › plans.nacht.steps[6].duration | 12–16 h | Entwurf |
@@ -1444,7 +1444,7 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Arbeitsplan „An einem Tag“ · 060 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[5].text | Stockgare mit 4–5 Runden Dehnen und Falten im Abstand von 30 min, mit nassen Händen. Dann weiter gehen lassen, bis der Teig etwa +70 % Volumen hat. Er wackelt dann und hat Blasen an der Oberfläche. Das Volumen zählt, nicht die Uhr. Ist es kühl, dauert es länger. Die Zeit zählt ab dem Starter. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Dauer · br-07-ciabatta.md › plans.tag.steps[5].duration | 6 h | Entwurf |
 | Arbeitsplan „An einem Tag“ · 060 · Randnotiz · br-07-ciabatta.md › plans.tag.steps[5].note | nasse hände, sonst klebt alles. | Entwurf |
-| Arbeitsplan „An einem Tag“ · 060 · zweite Randnotiz · br-07-ciabatta.md › plans.tag.steps[5].extraNote | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| Arbeitsplan „An einem Tag“ · 060 · zweite Randnotiz · br-07-ciabatta.md › plans.tag.steps[5].extraNote | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | Arbeitsplan „An einem Tag“ · Phase ab 070 · br-07-ciabatta.md › plans.tag.steps[6].phase | Nachmittags | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang · br-07-ciabatta.md › plans.tag.steps[6].text | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 2 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. Ruhen lassen. | Entwurf |
 | Arbeitsplan „An einem Tag“ · 070 · Arbeitsgang bei 2× · br-07-ciabatta.md › plans.tag.steps[6].textByFactor | Den Teig auf eine stark bemehlte Fläche kippen und nicht entgasen. In 4 Streifen teilen, auf Backpapier heben und leicht in die Länge ziehen. Ruhen lassen. | Entwurf |
@@ -1474,7 +1474,7 @@ Seite /rezepte/br-07-ciabatta/. Quelle: br-07-ciabatta.md.
 | Arbeitsplan „Über Nacht“ · 060 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[5].text | Stockgare mit 4–5 Runden Dehnen und Falten im Abstand von 30 min, mit nassen Händen. Sie läuft hier nur bis etwa +40 % Volumen. Die Zeit zählt ab dem Starter. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Dauer · br-07-ciabatta.md › plans.nacht.steps[5].duration | 3–4 h | Entwurf |
 | Arbeitsplan „Über Nacht“ · 060 · Randnotiz · br-07-ciabatta.md › plans.nacht.steps[5].note | nasse hände, sonst klebt alles. | Entwurf |
-| Arbeitsplan „Über Nacht“ · 060 · zweite Randnotiz · br-07-ciabatta.md › plans.nacht.steps[5].extraNote | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| Arbeitsplan „Über Nacht“ · 060 · zweite Randnotiz · br-07-ciabatta.md › plans.nacht.steps[5].extraNote | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | Arbeitsplan „Über Nacht“ · Phase ab 070 · br-07-ciabatta.md › plans.nacht.steps[6].phase | Nachmittags | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Arbeitsgang · br-07-ciabatta.md › plans.nacht.steps[6].text | Den Teig in der Schüssel abdecken und in den Kühlschrank stellen. | Entwurf |
 | Arbeitsplan „Über Nacht“ · 070 · Dauer · br-07-ciabatta.md › plans.nacht.steps[6].duration | 12–16 h | Entwurf |
@@ -1573,7 +1573,7 @@ Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin,
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Randnotiz 1 · pdf/[sheet].astro aus br-01-weizenbrot.md | ich setze immer deutlich mehr an. wenn ich 120 g brauche, mache ich etwa 200 g. im glas bleibt immer was hängen, und so reicht es noch für den nächsten starter. | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-01-weizenbrot.md | autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein. | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-01-weizenbrot.md | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
-| BR-01 Weizenbrot („Über Nacht“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-01-weizenbrot.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| BR-01 Weizenbrot („Über Nacht“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-01-weizenbrot.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-01-weizenbrot.md | tipp: gärkorb großzügig bemehlen | Entwurf |
 | BR-01 Weizenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-01-weizenbrot.md | – Valentin, 12/26 | fertig |
 | BR-02 Halbvollkornbrot („Über Nacht“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-02-halbvollkornbrot.md | BR-02 / Halbvollkornbrot | fertig |
@@ -1602,7 +1602,7 @@ Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin,
 | BR-02 Halbvollkornbrot („Über Nacht“, 1×) · Randnotiz 1 · pdf/[sheet].astro aus br-02-halbvollkornbrot.md | ich setze immer deutlich mehr an. wenn ich 120 g brauche, mache ich etwa 200 g. im glas bleibt immer was hängen, und so reicht es noch für den nächsten starter. | Entwurf |
 | BR-02 Halbvollkornbrot („Über Nacht“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-02-halbvollkornbrot.md | autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein. | Entwurf |
 | BR-02 Halbvollkornbrot („Über Nacht“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-02-halbvollkornbrot.md | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
-| BR-02 Halbvollkornbrot („Über Nacht“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-02-halbvollkornbrot.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| BR-02 Halbvollkornbrot („Über Nacht“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-02-halbvollkornbrot.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | BR-02 Halbvollkornbrot („Über Nacht“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-02-halbvollkornbrot.md | tipp: gärkorb großzügig bemehlen | Entwurf |
 | BR-02 Halbvollkornbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-02-halbvollkornbrot.md | – Valentin, 12/26 | fertig |
 | BR-03 Weizenroggenbrot („Über Nacht“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-03-weizenroggenbrot.md | BR-03 / Mischbrot | fertig |
@@ -1667,7 +1667,7 @@ Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin,
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-04-saatenbrot.md | leinsamen müssen vorher quellen, sonst ziehen sie dem teig das wasser. | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-04-saatenbrot.md | autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein. | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-04-saatenbrot.md | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
-| BR-04 Saatenbrot („Über Nacht“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-04-saatenbrot.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| BR-04 Saatenbrot („Über Nacht“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-04-saatenbrot.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Randnotiz 6 · pdf/[sheet].astro aus br-04-saatenbrot.md | tipp: gärkorb großzügig bemehlen | Entwurf |
 | BR-04 Saatenbrot („Über Nacht“, 1×) · Unterschrift · pdf/[sheet].astro aus br-04-saatenbrot.md | – Valentin, 12/26 | fertig |
 | BR-05 Sauerteig-Toast („An einem Tag“, 1×) · Code / Name des Brotes · pdf/[sheet].astro aus br-05-sauerteig-toast.md | BR-05 / Buttertoast | fertig |
@@ -1729,7 +1729,7 @@ Das Rezept-PDF (ein A4-Blatt, das Zeichnungsblatt der Nachtrunde N6-A; Valentin,
 | BR-06 Focaccia („An einem Tag“, 1×) · Randnotiz 1 · pdf/[sheet].astro aus br-06-focaccia.md | ich setze immer deutlich mehr an. wenn ich 120 g brauche, mache ich etwa 200 g. im glas bleibt immer was hängen, und so reicht es noch für den nächsten starter. | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Randnotiz 2 · pdf/[sheet].astro aus br-06-focaccia.md | autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein. | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Randnotiz 3 · pdf/[sheet].astro aus br-06-focaccia.md | das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon. | Entwurf |
-| BR-06 Focaccia („An einem Tag“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-06-focaccia.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist. | Entwurf |
+| BR-06 Focaccia („An einem Tag“, 1×) · Randnotiz 4 · pdf/[sheet].astro aus br-06-focaccia.md | meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist. | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Randnotiz 5 · pdf/[sheet].astro aus br-06-focaccia.md | tipp: beim olivenöl nicht sparen. es kommt reichlich in den topf und nochmal obendrauf. | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Randnotiz 6 · pdf/[sheet].astro aus br-06-focaccia.md | mit geölten fingern bis an den rand schieben. die dellen kommen erst vor dem backen. | Entwurf |
 | BR-06 Focaccia („An einem Tag“, 1×) · Unterschrift · pdf/[sheet].astro aus br-06-focaccia.md | – Valentin, 12/26 | fertig |

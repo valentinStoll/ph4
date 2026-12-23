@@ -734,7 +734,7 @@ test.describe('19. recipe margin notes', () => {
   const BASKET = 'gärkorb großzügig bemehlen';
   // Valentin, 2026-12-20: the fold sentence moved from the step text into a note.
   const FOLD =
-    'meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem wie weit der teig schon ist.';
+    'meistens ist die erste runde nur dehnen, danach mache ich coil folds, je nachdem, wie weit der teig schon ist.';
   // Valentin, 2026-12-20: the toast has no salt note; draft wording, TODO(valentin).
   // The sugar stays in the mixing step (order point 4), so the note names salt and butter.
   const KNEAD =
