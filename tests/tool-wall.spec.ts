@@ -6,7 +6,8 @@ import { basePath } from '../scripts/serve-dist.mjs';
 // The tool wall on the home page (N8-01b, Valentin 2026-12-22: "N8-01b als
 // Abschnitt auf der Startseite übernehmen") with the vessels as half
 // sections (N8-02: "Halbschnitt passt"). It took over the sheet of Valentin's
-// own equipment from the FAQ answer "Welches Equipment benutze ich?".
+// own equipment from the FAQ answer "Welches Equipment benutze ich?" (out
+// since 2026-12-23; the list now stands at "Was brauche ich am Anfang?").
 const PAGE = basePath();
 const AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const ACCENT = 'rgb(21, 45, 176)';

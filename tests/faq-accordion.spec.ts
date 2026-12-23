@@ -153,7 +153,8 @@ test.describe('FAQ revision FQ1', () => {
       // Back in (Valentin 2026-12-22: "Die habe ich beide selbst formuliert").
       'Was ist dein Lieblingsbrot?',
       'Was brauche ich am Anfang?',
-      'Welches Equipment benutze ich?',
+      // "Welches Equipment benutze ich?" is out (Valentin, 2026-12-23: "Das
+      // Equipment steht direkt darüber.").
     ],
     Starter: [
       'Woher bekomme ich einen Starter?',
@@ -172,7 +173,8 @@ test.describe('FAQ revision FQ1', () => {
     ],
     'Backen & Aufbewahren': [
       'Der Toast geht in der Form nicht bis zum Deckel auf.',
-      'Der Schnitt saß zu weit an der Seite.',
+      // "Der Schnitt saß zu weit an der Seite." is out (Valentin, 2026-12-23:
+      // "Den Text habe ich so nie freigegeben.").
       'Wie viel soll das Brot im Ofen noch aufgehen?',
       'Mein Brot geht im Ofen kaum auf.',
       'Woran erkenne ich, dass das Brot fertig ist?',
@@ -265,7 +267,6 @@ test.describe('FAQ design FQ2', () => {
     'Geht es beim Toast auch ohne Kochstück?': 'BR-05',
     'Wie wird das Brot fluffiger?': 'MH-00',
     'Der Toast geht in der Form nicht bis zum Deckel auf.': 'BR-05',
-    'Der Schnitt saß zu weit an der Seite.': 'BR-02',
   };
   const TOAST = '#frage-geht-es-beim-toast-auch-ohne-kochstueck';
 
@@ -397,7 +398,8 @@ test.describe('FAQ design FQ2', () => {
     await open(page, '/');
     const key = page.locator('.home-lessons__key');
     await expect(key.locator('.tag')).toHaveText(['ging schief', 'abkürzung', 'faustregel']);
-    await expect(key.locator('.home-lessons__kind-count')).toHaveText(['6', '6', '6']);
+    // Valentin 2026-12-23: questions 05 and 18 out, 18 was "ging schief".
+    await expect(key.locator('.home-lessons__kind-count')).toHaveText(['5', '6', '6']);
     const visible = () =>
       page
         .locator('.home-lessons__item')
@@ -414,7 +416,7 @@ test.describe('FAQ design FQ2', () => {
             .filter((heading) => (heading as HTMLElement).offsetParent !== null)
             .map((heading) => heading.textContent!.trim()),
         );
-    expect((await visible()).length).toBe(23);
+    expect((await visible()).length).toBe(21);
 
     // Keyboard: the boxes are real checkboxes, Space ticks them.
     const rule = key.getByRole('checkbox', { name: /faustregel/ });
@@ -427,13 +429,13 @@ test.describe('FAQ design FQ2', () => {
 
     // A second tick adds its questions.
     await key.getByRole('checkbox', { name: /ging schief/ }).check({ force: true });
-    expect((await visible()).length).toBe(12);
+    expect((await visible()).length).toBe(11);
     expect(await headings()).toEqual(['Starter', 'Teig & Gare', 'Backen & Aufbewahren']);
 
     // No tick: everything again.
     await rule.uncheck({ force: true });
     await key.getByRole('checkbox', { name: /ging schief/ }).uncheck({ force: true });
-    expect((await visible()).length).toBe(23);
+    expect((await visible()).length).toBe(21);
 
     // A question called by its anchor shows even when the filter would hide it.
     await rule.check({ force: true });
@@ -495,7 +497,8 @@ test.describe('FAQ design FQ2', () => {
     await expect(block.locator('.faq-item__code')).toHaveCount(0);
     await expect(block.locator('.faq-item__tag .faq-item__kind')).toHaveCount(5);
     // The same numbers as in the full list on the home page.
-    await expect(block.locator('.faq-item__number')).toHaveText(['06', '07', '08', '09', '10']);
+    // Valentin 2026-12-23: question 05 out, the starter questions move up by one.
+    await expect(block.locator('.faq-item__number')).toHaveText(['05', '06', '07', '08', '09']);
     const first = block.locator('.faq-item').first();
     expect(await isOpen(first)).toBe(false);
     await first.locator('summary').focus();
@@ -523,11 +526,12 @@ test.describe('FAQ design FQ2', () => {
     }
   });
 
-  test('register: running numbers 01 to 23 down the list', async ({ page }) => {
+  // Valentin 2026-12-23: questions 05 and 18 out, the numbers close up.
+  test('register: running numbers 01 to 21 down the list', async ({ page }) => {
     await open(page, '/');
     const numbers = await page.locator('.home-lessons .faq-item__number').allTextContents();
     expect(numbers).toEqual(
-      Array.from({ length: 23 }, (_, index) => String(index + 1).padStart(2, '0')),
+      Array.from({ length: 21 }, (_, index) => String(index + 1).padStart(2, '0')),
     );
     // The labels are plain type: no frame, no ground.
     const kind = page.locator('.home-lessons .faq-item__kind').first();
@@ -696,29 +700,25 @@ test.describe('equipment drawings', () => {
 
   // N8-01b (Valentin, 2026-12-22: "N8-01b als Abschnitt auf der Startseite
   // übernehmen"): the sheet of Valentin's own equipment moved to the tool wall
-  // (tests/tool-wall.spec.ts); both equipment answers end with a link to it.
-  test('the equipment answers link to the tool wall', async ({ page }) => {
-    const item = await openAnswer(page, 'Welches Equipment benutze ich?');
-    // The question follows "Was brauche ich am Anfang?".
-    // FQ1: both close "Erste Schritte".
+  // (tests/tool-wall.spec.ts). Since 2026-12-23 "Welches Equipment benutze
+  // ich?" is out (Valentin: "Das Equipment steht direkt darüber."): only
+  // "Was brauche ich am Anfang?" links to the wall, and it closes "Erste Schritte".
+  test('the equipment answer links to the tool wall', async ({ page }) => {
+    const item = await openAnswer(page, 'Was brauche ich am Anfang?');
     const questions = await page
       .locator('.home-lessons__topic', { has: page.locator('h3:text-is("Erste Schritte")') })
       .locator('.faq-item__question')
       .evaluateAll((all) => all.map((question) => question.firstChild?.textContent?.trim()));
-    expect(questions.slice(-2)).toEqual([
-      'Was brauche ich am Anfang?',
-      'Welches Equipment benutze ich?',
-    ]);
-    // The question is in Valentin's text pass: no mark (Valentin, 2026-12-23).
-    await expect(item.locator('.faq-item__question .draft-tag')).toHaveCount(0);
+    expect(questions.at(-1)).toBe('Was brauche ich am Anfang?');
+    await expect(
+      page.locator('.home-lessons .faq-item__question', { hasText: 'Welches Equipment' }),
+    ).toHaveCount(0);
     await expect(item.locator('[data-equipment-sheet]')).toHaveCount(0);
 
-    for (const question of ['Welches Equipment benutze ich?', 'Was brauche ich am Anfang?']) {
-      const link = itemOf(page, question).locator('a.faq-item__page[href$="/#equipment"]');
-      await expect(link).toHaveCount(1);
-      await expect(link).toContainText('Equipment');
-    }
-    await item.locator('a.faq-item__page[href$="/#equipment"]').click();
+    const link = item.locator('a.faq-item__page[href$="/#equipment"]');
+    await expect(link).toHaveCount(1);
+    await expect(link).toContainText('Equipment');
+    await link.click();
     await expect(page.locator('#equipment')).toBeInViewport();
 
     const results = await new AxeBuilder({ page })

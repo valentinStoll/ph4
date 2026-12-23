@@ -3,8 +3,9 @@
  * (N8-01b "Werkzeugwand mit Datenblatt", Valentin 2026-12-22: "als Abschnitt
  * auf der Startseite übernehmen"), built from what the site already says:
  *
- * - pieces, names and measures: the answer "Welches Equipment benutze ich?"
- *   (src/content/faq/general.md, `equipment`);
+ * - pieces, names and measures: the list `equipment` at the answer "Was
+ *   brauche ich am Anfang?" (src/content/faq/general.md; until 2026-12-23 at
+ *   the question "Welches Equipment benutze ich?", which Valentin took out);
  * - Valentin's words on a piece: the section of the answer "Was brauche ich
  *   am Anfang?" that names it, word for word; the pot rule (TOOL_NOTES) is a
  *   draft written after his decision;

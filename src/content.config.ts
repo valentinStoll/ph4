@@ -417,8 +417,9 @@ const generalFaqEntrySchema = z.object({
     .transform((codes) => [...codes].sort(compareFaqRefs))
     .optional(),
   question: z.string().min(1),
-  // Empty only where the answer is the drawing of the equipment (checked below).
-  answer: z.string(),
+  // Every answer has text since the equipment question is out (Valentin,
+  // 2026-12-23: "Das Equipment steht direkt darüber.").
+  answer: z.string().refine((answer) => answer.trim() !== '', 'answer: empty'),
   // Question and labels are a draft Valentin has not approved yet: the question
   // carries the small "entwurf" mark. (A single draft paragraph of an answer
   // starts with "Entwurf: " instead, src/lib/answerBlocks.ts.)
@@ -426,8 +427,9 @@ const generalFaqEntrySchema = z.object({
   // Line drawings beside sections of the answer: subheading → pieces
   // (src/components/EquipmentFigure.astro). The text stays in the left half.
   figures: z.record(z.string(), z.array(z.enum(EQUIPMENT_KINDS)).min(1)).optional(),
-  // Valentin's own equipment, drawn on a paper sheet below the answer. `width`
-  // and `height` are his measures; each becomes a dimension line of the drawing.
+  // Valentin's own equipment, the inventory of the tool wall on the home page
+  // (src/lib/tools.ts); the answer ends with a link to it. `width` and
+  // `height` are his measures; each becomes a dimension line of the drawing.
   equipment: z
     .array(
       z.object({
@@ -453,14 +455,6 @@ const generalFaqSchema = z.object({
     .min(1)
     .superRefine((entries, ctx) => {
       entries.forEach((entry, index) => {
-        // Valentin's text pass (2026-12-22): the equipment question has no text.
-        if (entry.answer.trim() === '' && !entry.equipment) {
-          ctx.addIssue({
-            code: 'custom',
-            path: [index, 'answer'],
-            message: 'answer: only the equipment question may have none',
-          });
-        }
         if ((entry.topic === UNTAGGED_FAQ_TOPIC) !== (entry.tag === undefined)) {
           ctx.addIssue({
             code: 'custom',

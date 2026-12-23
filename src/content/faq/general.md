@@ -66,13 +66,10 @@ entries:
       Topf: [pot]
       Rühren und Kneten: [spoon, dough-whisk]
       Gärkorb: [basket-round]
-  # Valentin's text pass (2026-12-22): the answer has no text, under the
-  # question stands only the drawing. The drawing is the tool wall on the home
-  # page (N8-01b), so the open answer is only its link (FaqItem.astro). The
-  # question is in his document, so no draft mark (Valentin, 2026-12-23).
-  - topic: Erste Schritte
-    question: "Welches Equipment benutze ich?"
-    answer: ""
+    # Valentin's own equipment with his measures, the inventory of the tool wall
+    # on the home page (src/lib/tools.ts). It stood under the question "Welches
+    # Equipment benutze ich?", which is out (Valentin, 2026-12-23: "Das
+    # Equipment steht direkt darüber.").
     equipment:
       - { kind: basket-round, name: "Gärkorb rund", width: "ø 22 cm", height: "9,5 cm" }
       - { kind: basket-oval, name: "Gärkorb oval", width: "25 cm", height: "15 cm", detail: "8 cm hoch" }
@@ -165,13 +162,6 @@ entries:
     refs: [BR-05]
     question: "Der Toast geht in der Form nicht bis zum Deckel auf."
     answer: "Kein Problem, vorausgesetzt du hast der Gare lange genug Zeit gegeben. Falls der Teig immer noch nicht bis etwa 2 cm unter den Rand der Form geht, kannst du ihn trotzdem backen. Im Ofen geht er nochmal auf. Vielleicht bekommst du dann ein oben abgerundetes Brot statt eines perfekt eckigen, aber das macht keinen Unterschied."
-  # Rewritten in the review round from Valentin's note on his first loaf of BR-02;
-  # Valentin's text pass (2026-12-22) names it Halbvollkornbrot.
-  - topic: Backen & Aufbewahren
-    tag: ging schief
-    refs: [BR-02]
-    question: "Der Schnitt saß zu weit an der Seite."
-    answer: "Das ist mir bei meinem ersten Halbvollkornbrot passiert. Der Laib ist dadurch etwas breit gelaufen. Seitdem schneide ich oben auf dem Laib ein und forme ihn straffer."
   - topic: Backen & Aufbewahren
     tag: faustregel
     question: "Wie viel soll das Brot im Ofen noch aufgehen?"

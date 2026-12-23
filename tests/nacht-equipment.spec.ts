@@ -94,7 +94,7 @@ aesthetikTest.describe('equipment test page', () => {
     const answer = frame
       .contentFrame()
       // Since N8-01b (Valentin, 2026-12-22) the answer links to the tool wall.
-      .locator('#frage-welches-equipment-benutze-ich[open] a[href$="#equipment"]');
+      .locator('#frage-was-brauche-ich-am-anfang[open] a[href$="#equipment"]');
     await expect(answer).toBeVisible();
   });
 
