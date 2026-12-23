@@ -2647,3 +2647,6 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - For Valentin: (1) hydration shifts 1 point at 0.75x (computed from rounded grams, deliberate; switch in bakersFields.ts:110); (2) at 2x the schedule counts one bake, second loaf ends by 21:16 at the latest, pot reheat not counted; "der zweite laib wartet im kühlschrank" also in one-day plans; (3) BR-04 "1 Handvoll" seeds fixed at every factor; (4) starter note "120 g → 200 g" does not scale; (5) BR-04 soaker note 15 min before the autolyse segment.
 - Waiting for the 07:45 timer to start point 2.
 
+### Point 2 starts (07:45 by `date`)
+- Timer ended 07:45:04; suite green after I6. H (Fable) responsive pass started with h-responsive-brief.md. In parallel BR (Opus) read-only browser check (point 3 phase 1: WebKit/Firefox launch, console errors, screenshots); its fixes come after H.
+

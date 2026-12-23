@@ -21,6 +21,8 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| H (Fable) | point 2 responsive pass 360-1512 | CSS/layout of all pages, tests, .shots/nacht-h/ |
+| BR (Opus) | point 3 browser check, read-only | docs/nacht/br-browser.md |
 
 ## Anfragen
 
