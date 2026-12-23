@@ -2697,3 +2697,10 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - main, origin/main, origin/build/overnight unchanged (c4c0847): no force-push needed. origin could not be listed from here (private repo, no credentials): Valentin runs `git ls-remote origin` before pushing; if any ref other than c4c0847 shows, stop.
 - Rollback while the bundle exists: see the runbook (fetch the bundle refs back).
 
+### Point 10 dress rehearsal done (Opus, GP)
+- 0b6b099e docs/nacht/gp-generalprobe.md: ready to go live. Fresh clone, npm ci, workflow steps with the domain: check 0/0/0, test:content pass, build clean, 150 PDFs; check-links 0 broken; all 150 PDF combinations reachable and valid, no TODO/entwurf in PDF text or dist; 404 at root and deep paths; no CNAME (as intended), robots/sitemap with the domain; no ?stil switch, no source maps.
+- 092962c5 test fixes only: tests/aesthetik-fixtures.ts skip as auto fixture (was a top-level beforeEach that only bound to the first file per worker, so aesthetik specs ran against the normal build without dist-aesthetik), bugs-k:152 measures only laid-out lines on phones.
+- Full suite after the fix: 5427 passed, 1 failed (faq-accordion:131 mobile flake, 3/3 alone), 3055 skipped.
+- Open: livegang.md line 37 note about the site address in the PDF is out of date (intended since einbau-e3); Node 22 / Linux Chromium only testable on the first real workflow run.
+- Next: T test visitor (Opus, read-only), last step; nothing new after it.
+
