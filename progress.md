@@ -2560,3 +2560,23 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 ### G 404 rings done (Fable)
 - b665ebc flat loaf carries the banneton flour rings over the whole top (the --flat path drops the white cap behind the cut that the risen loaf has); home loaf files byte-identical (MD5 checked). Shots .shots/fehlersuche/g/404-ringe-*.
 
+
+### Plan approved with answers (Valentin, 2026-12-23 ~06:30, verbatim)
+> Der Plan passt, mit diesen Antworten und Ergänzungen:
+>
+> Deine fünf Fragen:
+> 1. "Er wackelt dann und hat Blasen an der Oberfläche": bei beiden, Focaccia und Ciabatta.
+> 2. "gärkorb großzügig bemehlen" beim Saatenbrot: passt so.
+> 3. BR-01 über Nacht: "ca. 23 h" passt.
+> 4. Texturen: Wir haben damals geprüft, dass ich sie verwenden darf. Den Namen der Seite weiß ich nicht mehr. Das Thema ist abgehakt. Erfinde in CONTENT-LICENSE.md keine Quelle.
+> 5. main: ja, bereite die Schritte so vor, dass ich main auf den Stand bringe und dann pushe.
+>
+> Ergänzungen:
+> - Der README-Entwurf und die reinen Prüfungen von 4, 5 und 7 dürfen parallel zu Punkt 2 laufen, die Korrekturen erst danach.
+> - Die Konsistenzprüfung läuft auf jeden Fall heute Nacht. Setz die Verbesserungen als Vorschlag um und zeig sie mir morgen mit Vorher-Nachher-Bild. Auf die Seite kommen sie nach meiner Freigabe.
+> - Der Test auf meinem echten iPhone kommt vor den Livegang, nicht danach. Schreib mir in den Morgenbericht, wie ich die Seite auf dem iPhone öffne und was ich mir dort ansehen soll. Falls Safari bei dir nicht startet, ist das besonders wichtig.
+> - Prüf bei Punkt 4 auch die Uhrzeiten aller Zeitpläne: nichts vor 6 Uhr, und nach 22 Uhr backt keiner mehr.
+> - Prüf im PDF bei 2×, ob die Zeile "backzeit pro laib wie bei 1×" jetzt vollständig dasteht. Sie war abgeschnitten.
+>
+> Mach zuerst die Zusammenführung fertig und sag mir Bescheid, wenn ich mir alles auf localhost:4321 ansehen kann. Das Go für die Nacht gebe ich danach.
+- Into I6: focaccia gets the baker sentence too (normal text, at the doneness/bulk cue where it fits, both focaccia plans only where the ciabatta has it: the same-day plan); CONTENT-LICENSE: no invented source, replace the TODO with "Valentin checked at the time that he may use them; the source name is not recorded"; 2× sheet bake line complete. Night: iPhone check before go-live (morning report: how to open on the phone, what to look at).
