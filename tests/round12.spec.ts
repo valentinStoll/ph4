@@ -312,7 +312,10 @@ test.describe('75. variant names "mit" and crumb captions per variant', () => {
     await open(page, 'mehl/');
     const links = await page
       .locator('#speisekarte a[href*="br-02-halbvollkornbrot"]')
-      .evaluateAll((anchors) => anchors.map((a) => (a.textContent ?? '').trim()));
+      // The blend names hold their plus with no-break spaces (night task H, HP K1).
+      .evaluateAll((anchors) =>
+        anchors.map((a) => (a.textContent ?? '').replaceAll('\u00a0', ' ').trim()),
+      );
     expect(links).toEqual(
       expect.arrayContaining([
         'Hell mit Weizen',

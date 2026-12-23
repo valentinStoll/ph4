@@ -719,24 +719,28 @@ test.describe('M-10 FAQ lines', () => {
   }, testInfo) => {
     await page.goto(HOME);
     await page.evaluate(() => document.fonts.ready);
+    // On phones the topics that are not chosen take no room (night task H, HP
+    // S2), so only the lines that are laid out are measured.
     const rows = await page.locator('.home-lessons .lessons-line').evaluateAll((lines) =>
-      lines.map((line) => {
-        const box = (selector: string) => line.querySelector(selector)!.getBoundingClientRect();
-        const own = line.getBoundingClientRect();
-        const number = box('.lessons-line__number');
-        const mark = box('.lessons-mark');
-        const question = box('.lessons-line__question');
-        return {
-          height: own.height,
-          numberLeft: Math.round(number.left - own.left),
-          order: number.right <= mark.left && mark.right <= question.left,
-          questionRight: Math.round(own.right - question.right),
-          sameLine: number.top < question.bottom && mark.top < question.bottom,
-        };
-      }),
+      lines
+        .filter((line) => line.getClientRects().length > 0)
+        .map((line) => {
+          const box = (selector: string) => line.querySelector(selector)!.getBoundingClientRect();
+          const own = line.getBoundingClientRect();
+          const number = box('.lessons-line__number');
+          const mark = box('.lessons-mark');
+          const question = box('.lessons-line__question');
+          return {
+            height: own.height,
+            numberLeft: Math.round(number.left - own.left),
+            order: number.right <= mark.left && mark.right <= question.left,
+            questionRight: Math.round(own.right - question.right),
+            sameLine: number.top < question.bottom && mark.top < question.bottom,
+          };
+        }),
     );
-    expect(rows.length).toBeGreaterThan(10);
     const isMobile = testInfo.project.name.startsWith('mobile');
+    expect(rows.length).toBeGreaterThan(isMobile ? 3 : 10);
     expect(new Set(rows.map((row) => row.numberLeft)).size).toBe(1);
     for (const row of rows) {
       expect(row.order).toBe(true);

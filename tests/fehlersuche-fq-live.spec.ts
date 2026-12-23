@@ -76,7 +76,9 @@ test.describe('home lessons as a lab notebook', () => {
     await pick.click();
     await expect(section.locator(`#${EARLY}`)).toBeVisible();
     await expect(section.locator('[data-lessons-panel]:not([hidden])')).toHaveCount(1);
-    expect(await pageHeight(page)).toBe(heightBefore);
+    // Phones: the list ends where the chosen topic ends (night task H, HP S2),
+    // so the page below may grow or shrink; what is on screen stays put.
+    if (!isMobile) expect(await pageHeight(page)).toBe(heightBefore);
     expect(await scrollY(page)).toBe(scrollBefore);
 
     const sheet = section.locator('[data-lessons-sheet]');
