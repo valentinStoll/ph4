@@ -2642,3 +2642,8 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Clear fixes for after point 2: datenschutz.astro:57 missing space "Stoll.Du"; comma "je nachdem, wie weit" (br-01/02/03/04/06 two lines each); comma "vorausgesetzt, du hast" (faq/general.md:170).
 - Held for Valentin, not auto: "Dinkelvollkorn Toast" vs "Dinkelvollkorn-Toast" in BR-05 sheet titles (his own note wrote it with a space); "1 bis 2 Mal", "Weizen- + Dinkelvollkorn", "darauf geben", "aufgestärkt", "Statt irgendeinem".
 
+### RM recipe maths audit done (Opus, point 4 read-only)
+- c728cf0 docs/nacht/rm-rezeptrechnung.md. 7 recipes, factors 0.5/0.75/1/1.5/2, 150 combinations page = schedule = PDF (pdfjs text): identical. No clear errors. 06:00/22:00 rule: no violations (earliest 06:30 BR-07 tag, latest oven end at 1x 20:28 BR-04 tag). 2x line complete on all 20 loaf PDFs.
+- For Valentin: (1) hydration shifts 1 point at 0.75x (computed from rounded grams, deliberate; switch in bakersFields.ts:110); (2) at 2x the schedule counts one bake, second loaf ends by 21:16 at the latest, pot reheat not counted; "der zweite laib wartet im kühlschrank" also in one-day plans; (3) BR-04 "1 Handvoll" seeds fixed at every factor; (4) starter note "120 g → 200 g" does not scale; (5) BR-04 soaker note 15 min before the autolyse segment.
+- Waiting for the 07:45 timer to start point 2.
+
