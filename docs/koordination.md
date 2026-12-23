@@ -23,7 +23,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 |---|---|---|
 | FQ (Fable, resumed) | live FAQ: draft C with lab-notebook sheet 3 | new FAQ components, then HomeLessons/FaqItem/faqTopics after T5 and M |
 | M Marken (Opus) | all draft marks off per Valentin's list, items 1/2, 3, 5, 6, 7 | ToolWall, tools.ts, FaqItem link, BakeMode, starter.astro, DraftTag users (not T5/G/P files) |
-| T5 (Opus) | content answers: FAQ 16, toast overnight, focaccia sentence, durations, toast tin, 18–25, clock check | recipes, faq/general.md, site.ts, flours data |
 
 ## Anfragen
 
@@ -33,6 +32,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| T5 (Opus) | content answers A–K | 5882512 … e55cb86 (14) |
 | G (Fable) | finger test hand, 404 flat loaf | 0780e4b, 5975318 |
 | P (Fable) | PDF tips at their steps, note priority, iron plate | d2d3392, 296a15d |
 | W (Fable) | /mehl/ chapter 01 leaders back, chapter 02 spacing | f810e81 |
