@@ -190,6 +190,9 @@ test.describe('F5a: blind emboss of the mark in the parts list', () => {
 });
 
 test.describe('F4a: black as a material', () => {
+  // Valentin, 2026-12-23 (G-4, "Der Mehlstaub bleibt auch auf dem Eisen
+  // liegen."): the heads are iron too now, the dust on it
+  // (tests/anpassung-ei.spec.ts).
   test('the equipment plate is cast iron; the narrow black heads keep their flour dust', async ({
     page,
   }) => {
@@ -204,6 +207,6 @@ test.describe('F4a: black as a material', () => {
       .first()
       .evaluate((element) => getComputedStyle(element).backgroundImage);
     expect(head).toContain('ink-flour-dust');
-    expect(head).not.toContain('ink-iron');
+    expect(head).toContain('ink-iron');
   });
 });

@@ -287,11 +287,17 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
   /* Worn print (Valentin round 5): a barely visible white speck texture on
    * the letters only. The texture is clipped to the glyphs of the sharp text
    * layer, so the concrete around them stays clean (public/assets/wear-fine.png,
-   * scripts/make-wear-texture.mjs). Forced colours: plain text. */
+   * scripts/make-wear-texture.mjs). Forced colours: plain text.
+   * G-2 (Valentin, 2026-12-23): the letters are cast iron under the wear
+   * (surfaces.css), the tile 1:1 as on the equipment plate, darkened by the
+   * flat wash so the black stays black. */
   .home :global(.home-wordmark .reveal__sharp) {
     background-color: var(--ink);
-    background-image: var(--texture-wear-fine);
-    background-size: 256px 256px;
+    background-image: var(--texture-wear-fine), var(--iron-letter-wash), var(--texture-ink-iron);
+    background-size:
+      256px 256px,
+      auto,
+      1280px 1280px;
     background-repeat: repeat;
     -webkit-background-clip: text;
     background-clip: text;

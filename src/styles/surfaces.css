@@ -8,7 +8,9 @@
  *   N9-07 selected text is dusted with flour (/aesthetik/nacht/details/).
  *   T-07  flour as paper under every sheet, T-10 flour dust on the black
  *         heads and the type plate (/aesthetik/nacht/texturen/). Tiles: CC0,
- *         see CONTENT-LICENSE.md. The wall stays as it is ("Der Hintergrund
+ *         see CONTENT-LICENSE.md.
+ *   G-1 to G-6  black that is an object is cast iron, the dust lies on it
+ *         (/aesthetik/nacht/gusseisen/). The wall stays as it is ("Der Hintergrund
  *         bleibt, wie er heute ist"); the drawing fields have their own
  *         blueprint paper (K-4, step-frame.css).
  */
@@ -112,24 +114,144 @@ html:root :is(.mm-paper, .object-tag__face, .object-tag__cut) {
 }
 
 /* ---------- T-10: flour dust on black (Valentin: "Übernehmen: … T-10") ---------- */
-/* Poly Haven "Macro Flour" (CC0): only the fine grain, light on black (screen). */
+/* Poly Haven "Macro Flour" (CC0): only the fine grain, light on black
+   (screen). Since G-1/G-4 it lies on cast iron (Valentin, 2026-12-23: "Der
+   Mehlstaub bleibt auch auf dem Eisen liegen."): two layers, the dust
+   lightened onto the iron under it. */
 html:root :is(.parts-list__head, .step-graphic__caption, .type-plate__face) {
-  background-image: var(--texture-ink-flour-dust);
-  background-size: 1024px 1024px;
-  background-blend-mode: screen;
+  background-image: var(--texture-ink-flour-dust), var(--texture-ink-iron);
+  background-size:
+    1024px 1024px,
+    var(--tile-iron-small) var(--tile-iron-small);
+  background-blend-mode: screen, normal;
 }
 
 /* ---------- F4a: black as a material (Valentin: "F4a übernehmen") ---------- */
 /*
- * ambientCG "Metal 046 B" (CC0), a dark grey 1280px tile: the one large black
- * surface of the site, the plate the equipment hangs on (ToolWall), has the
- * surface of cast iron, clouded and dull like the pot drawn on it. Only
- * there: the narrow black heads keep their flour dust (T-10), the two never
- * meet on one surface.
+ * ambientCG "Metal 046 B" (CC0), a dark grey 1280px tile: the plate the
+ * equipment hangs on (ToolWall) has the surface of cast iron, clouded and
+ * dull like the pot drawn on it, the tile 1:1.
  */
 html:root .tool-wall__plate {
   background-image: var(--texture-ink-iron);
   background-size: 1280px 1280px;
+}
+
+/* ---------- G-1 to G-6: cast iron (Valentin, 2026-12-23) ---------- */
+/*
+ * Plan: docs/aesthetik/nacht/gusseisen.md; Valentin: "Ja: G-1, G-2, G-3,
+ * G-4, G-5, G-6. Nein: G-7, G-8." Black that is an object is cast iron
+ * (plate, tile, head, bar, button); black that is print stays ink, except
+ * the wordmark (G-2, src/pages/index.astro) and the page titles (G-6).
+ * Small black (step numbers, marks, the fridge of the schedule) stays ink:
+ * under about 40px no texture shows.
+ *
+ *   G-1  type plate of the starter, G-4 heads of parts list, feeding and
+ *        Merkhilfe and the labels of the step drawings: iron under the
+ *        flour dust they carry (rule above).
+ *   G-3  tiles 01–03 of the flour page, G-4 the head in the bake mode,
+ *        G-5 controls: iron alone.
+ *
+ * Small surfaces show the 1280px tile at half its size: the clouds are small
+ * enough for a head of 55px and sharp on dense screens. Surfaces that repeat
+ * show different cuts of the tile. The tile (88 kB AVIF) is one file for the
+ * whole site: every page with a title loads it once, then it is cached.
+ * Print and forced colours: plain ink.
+ */
+:root {
+  --tile-iron-small: 640px;
+  /* A dark wash over the iron inside letters: the type stays black (about
+     7.0:1 on the wall; ink has 7.5:1, the plain tile 6.3:1). One flat tone. */
+  --iron-letter-wash: linear-gradient(rgb(10 10 10 / 0.4), rgb(10 10 10 / 0.4));
+  --tile-iron-letters: 640px;
+}
+
+html:root
+  :is(
+    .flour-page__index a,
+    .bake-mode__track .bake-mode__uses caption,
+    .parts-bar,
+    .parts-sheet__close,
+    .bake-mode__next:not(:disabled)
+  ) {
+  background-image: var(--texture-ink-iron);
+  background-size: var(--tile-iron-small) var(--tile-iron-small);
+}
+
+/* Different cuts: three tiles, the labels of a row of drawings, the bar and
+   the head of the sheet it pulls up. */
+html:root .flour-page__index li:nth-child(2) a {
+  background-position: -230px -310px;
+}
+
+html:root .flour-page__index li:nth-child(3) a {
+  background-position: -410px -150px;
+}
+
+html:root :nth-child(2n) > :is(.step-graphic, .step-graphic__frames) .step-graphic__caption,
+html:root .step-graphic__frame:nth-child(2n) > .step-graphic__caption {
+  background-position:
+    0 0,
+    -190px -270px;
+}
+
+html:root :nth-child(3n) > :is(.step-graphic, .step-graphic__frames) .step-graphic__caption,
+html:root .step-graphic__frame:nth-child(3n) > .step-graphic__caption {
+  background-position:
+    0 0,
+    -430px -90px;
+}
+
+html:root .parts-sheet__close {
+  background-position: -120px -350px;
+}
+
+/* The field with the question mark (54px) stands in a frame of ink: under
+   the wash of the letters it stays as black as its frame, not grey. */
+html:root .lessons-link__mark {
+  background-image: var(--iron-letter-wash), var(--texture-ink-iron);
+  background-size:
+    auto,
+    var(--tile-iron-small) var(--tile-iron-small);
+}
+
+/*
+ * G-6: the titles of the pages and the 404 are cast too (Valentin wants it
+ * against the plan's advice). The iron is clipped to the letters under the
+ * dark wash, so the title stays black and as legible as in ink. Only on
+ * screens, only where the browser clips a background to the glyphs, never in
+ * forced colours; everywhere else the title is plain ink text. A finer cut
+ * of the tile than on the surfaces: the strokes are about 25px wide.
+ */
+@media screen and (forced-colors: none) {
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    html:root :is(.page-hero__name .reveal__sharp, .not-found__code) {
+      background:
+        var(--iron-letter-wash),
+        var(--texture-ink-iron) 0 0 / var(--tile-iron-letters) var(--tile-iron-letters) var(--ink);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
+@media (forced-colors: active), print {
+  html:root
+    :is(
+      .parts-list__head,
+      .step-graphic__caption,
+      .type-plate__face,
+      .tool-wall__plate,
+      .flour-page__index a,
+      .bake-mode__track .bake-mode__uses caption,
+      .parts-bar,
+      .parts-sheet__close,
+      .bake-mode__next,
+      .lessons-link__mark
+    ) {
+    background-image: none;
+  }
 }
 
 /* ---------- F5a: blind emboss (Valentin: "F5a übernehmen") ---------- */

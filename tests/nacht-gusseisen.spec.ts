@@ -90,8 +90,12 @@ aesthetikTest.describe('cast-iron test page', () => {
         .poll(() => backgroundImage(page, '.type-plate__face'))
         .not.toContain('ink-flour-dust');
 
+      // "Today" is the site: since Valentin's yes to G-1 (2026-12-23) the
+      // plate is iron with its dust there too.
       await page.locator('[data-iron-compare]').click();
-      await expect.poll(() => backgroundImage(page, '.type-plate__face')).not.toContain('ink-iron');
+      await expect
+        .poll(() => backgroundImage(page, '.type-plate__face'))
+        .toContain('ink-flour-dust');
     },
   );
 
@@ -131,12 +135,13 @@ aesthetikTest.describe('cast-iron test page', () => {
     const before = page.frameLocator('[data-iron-iframe="before"]');
     await expect(before.locator('.flour-page__index a').first()).toBeAttached();
     await expect.poll(() => backgroundImage(page, '.flour-page__index a')).toContain('ink-iron');
+    // The frame "heute" is the site, where G-3 is built in (Valentin, 2026-12-23).
     expect(
       await before
         .locator('.flour-page__index a')
         .first()
         .evaluate((element) => getComputedStyle(element).backgroundImage),
-    ).toBe('none');
+    ).toContain('ink-iron');
     const width = await page
       .locator('[data-iron-iframe="after"]')
       .evaluate((frame) => frame.getBoundingClientRect().width);

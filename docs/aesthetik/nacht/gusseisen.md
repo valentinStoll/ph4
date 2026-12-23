@@ -1,6 +1,10 @@
 # Gusseisen: Plan für die schwarzen Flächen
 
-Stand: 22.12.2026. Testseite, nichts davon ist auf der Seite.
+Stand: 23.12.2026. Entschieden und eingebaut.
+
+Valentin, wörtlich (23.12.2026): „GUSSEISEN - Ja: G-1, G-2, G-3, G-4, G-5, G-6. - Nein: G-7, G-8.“ und „Der Mehlstaub bleibt auch auf dem Eisen liegen.“
+
+Eingebaut sind G-1 bis G-6 (`src/styles/surfaces.css`, die Wortmarke in `src/pages/index.astro`, Tests in `tests/anpassung-ei.spec.ts`). G-7 und G-8 bleiben Tinte. Der Rest dieses Dokuments ist der Plan vom 22.12.2026, wie er vor der Entscheidung stand.
 
 ## Oberste Leitlinie
 
