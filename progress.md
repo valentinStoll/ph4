@@ -2637,3 +2637,8 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Finding: there are no React islands (no @astrojs/react, no client: directives); interactivity is Astro <script> modules. CLAUDE.md / PLAN 0.1 are out of date on that point (for Valentin; I do not edit CLAUDE.md).
 - Placeholders for Valentin: why pH4 exists (own words), optional line about himself; four screenshots to take; GitHub About fields set by him; Lighthouse claim left out (no evidence in repo).
 
+### SP spelling audit done (Opus, point 5 read-only)
+- eabbd91 docs/nacht/sp-rechtschreibung.md. 174 HTML pages incl. the PDF source pages (no pdftotext in the sandbox; I6 extracted PDF text with pdfjs separately). Texts very clean.
+- Clear fixes for after point 2: datenschutz.astro:57 missing space "Stoll.Du"; comma "je nachdem, wie weit" (br-01/02/03/04/06 two lines each); comma "vorausgesetzt, du hast" (faq/general.md:170).
+- Held for Valentin, not auto: "Dinkelvollkorn Toast" vs "Dinkelvollkorn-Toast" in BR-05 sheet titles (his own note wrote it with a space); "1 bis 2 Mal", "Weizen- + Dinkelvollkorn", "darauf geben", "aufgestärkt", "Statt irgendeinem".
+
