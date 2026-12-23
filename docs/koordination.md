@@ -21,9 +21,9 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| FQ (Fable, resumed) | note-paper proposals for the answer sheet of draft C | src/aesthetik/nacht/faq/ |
 | T5 (Opus) | content answers: FAQ 16, toast overnight, focaccia sentence, durations, toast tin, 18–25, clock check | recipes, faq/general.md, site.ts, flours data |
 | G (Fable, resumed) | finger test panel 1 without "bemehlt", real finger; 404 unrisen home loaf | 11-fingerprobe.astro, src/pages/404.astro, new 404 drawing |
-| V1 (Fable) | home loaf note off the loaf, home bread titles in iron, microscope caption on one line | HomeIntro.astro, home recipe list, surfaces.css, CultureField/starter caption |
 | Z (Fable) | schedule bar plaques in the site's style | ScheduleBar*.astro, ScheduleBar.css, ScheduleChip.astro |
 | W (Fable) | /mehl/ flour rows without stub leaders; tool wall centring and steady box | flour row component(s), ToolWall.astro |
 | U Umbrüche (Fable) | recipe head with the longer names, line-break pass on all pages (phones first) | src/pages/rezepte/[slug].astro head, ObjectTag/PageHero styles, above-the-fold/einbau-e1 specs |
@@ -36,6 +36,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| V1 (Fable) | home loaf note, home names in iron, microscope caption | d44a999, b2aa316, 432c05e |
 | K4 Bäcker (Fable) | toast overnight timetable, one morning feeding | none ($TMPDIR/k4-toast-nacht.md) |
 | FQ (Fable) | four FAQ layout drafts A–D on /aesthetik/nacht/faq/ | 61fa996 |
 | R (Opus) | FAQ 05 and 18 out, draft mark list (51 entries) | b7226e5, bb1dbcf |

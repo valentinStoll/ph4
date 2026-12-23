@@ -2431,3 +2431,7 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Toast overnight works with one morning feeding: feed 11:00 (cold start, 4.25 h drawn), Kochstück 14:15, autolyse 15:15, knead 16:00, bulk warm 26–28 °C to +50 % until 19:30 (one stretch 16:30), shape 19:30, fridge 20:00 drawn 12 h (mean of 10–14 h like the others), proof 08:00–11:00, oven 11:00, cool 2 h; "ca. 22 h" by the rule (was 21). Report $TMPDIR/k4-toast-nacht.md (copy in scratchpad).
 - For Valentin: draw 12 h (oven 11:00) or 11 h (oven 10:00)? Does dropping the eve feeding hold only for the toast overnight? Confirm "ca. 22 h". Bulk 3–4 h only holds warm (26–28 °C; note exists).
 
+### V1 done (Fable)
+- d44a999 home loaf note above the loaf (leader length from the loaf height, 17–20 px air); still hidden ≤ 768 and landscape phones (earlier decision). b2aa316 home recipe-list names in iron like the recipe title (veil 40 %, 640 px tile, four crops, fallbacks; hover/focus/middle row stay accent blue). 432c05e microscope caption on one line down to 280 px (runs 3 px past the drawing). tests/fehlersuche-v1.spec.ts.
+- Red not from V1: design.spec:305 (4), home:117 hover photo 6.57 px, transition:542 flaky, accessibility:17 / anpassung-a1:114 timeouts under load. Side finding: /starter/ 12 px too wide at 320 (feeding table). SPEC/gusseisen.md should name the home list names. Question: show the loaf note on tablet/phone too? Copies v1, v1-dist-before, v1-*.log, v1-texte-before.md.
+
