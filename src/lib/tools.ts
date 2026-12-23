@@ -23,6 +23,7 @@
 import { answerBlocks, answerSections } from './answerBlocks';
 import type { EquipmentKind } from './equipment';
 import { getGeneralFaq, getVisibleRecipes } from './recipes';
+import { FACTOR_PARAM } from './recipeControls';
 import { TOOL_NOTES, TOOL_WORDS } from '../content/tools';
 
 export interface ToolUse {
@@ -34,6 +35,8 @@ export interface ToolUse {
   href: string;
   /** Step numbers of the work plan that name the piece. */
   steps: string[];
+  /** The piece belongs to the recipe at this amount only (the oval basket: 0.75); the address opens it. */
+  amount?: number;
 }
 
 export interface ToolWords {
@@ -64,9 +67,12 @@ const WORDS_FROM: Partial<Record<EquipmentKind, { section: string; paragraph: nu
 
 /**
  * The word of a piece in a step text. The roaster is the other pot (Valentin's
- * rule), the oval basket the other basket (Valentin, 2026-12-23: "Den kann man
- * genauso wie den runden nehmen. Er soll bei den Rezepten auftauchen wie der
- * runde.").
+ * rule). The oval basket is the basket of the 0,75× amount (Valentin,
+ * 2026-12-23: "In der Stückliste steht pro Menge nur ein Korb mit Maß, kein
+ * 'oder oval'. Bei 0,75× ist es der ovale (25 × 15 × 8 cm), bei 1× der runde
+ * (ø 22 cm). Die Form ist egal, es geht um die Größe. Der ovale steht auf der
+ * Werkzeugwand deshalb nur für die 0,75×-Menge."): it lists the recipes and
+ * steps of the round one, each for that amount (USE_AMOUNT).
  */
 const STEP_WORD: Partial<Record<EquipmentKind, RegExp>> = {
   'basket-round': /Gärkorb/,
@@ -84,6 +90,11 @@ const VESSEL: Partial<Record<EquipmentKind, RegExp>> = {
   'basket-round': /^gärkorb rund/,
   'basket-oval': /^gärkorb rund/,
   'loaf-tin': /^kastenform/,
+};
+
+/** The one amount a piece belongs to (scaling.ts, BASKET_HINTS); without an entry: every amount. */
+const USE_AMOUNT: Partial<Record<EquipmentKind, number>> = {
+  'basket-oval': 0.75,
 };
 
 /** Pieces a recipe uses without naming them in a step: its vessel line names them (the focaccia, "topf, …"). */
@@ -111,6 +122,7 @@ export async function getTools(): Promise<Tool[]> {
     const word = STEP_WORD[piece.kind];
     const vessel = VESSEL[piece.kind];
     const named = NAMED_IN_VESSEL[piece.kind];
+    const amount = USE_AMOUNT[piece.kind];
     const uses: ToolUse[] = [];
     if (piece.kind === 'starter-jar') {
       uses.push({ code: 'ST-00', name: 'Starter', href: '/starter/', steps: [] });
@@ -120,7 +132,8 @@ export async function getTools(): Promise<Tool[]> {
       const use = {
         code: data.code,
         name: data.overviewTitle ?? data.title,
-        href: `/rezepte/${id}/`,
+        href: amount ? `/rezepte/${id}/?${FACTOR_PARAM}=${amount}` : `/rezepte/${id}/`,
+        ...(amount ? { amount } : {}),
       };
       if (word && (!vessel || vessel.test(basket))) {
         const steps = data.plans[0].steps

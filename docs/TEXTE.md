@@ -79,7 +79,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Rezeptseite · Stückliste · Fußzeile Kastenform bei 1,5× · scaling.ts › TIN_HINTS | größere form | fertig |
 | Rezeptseite · Stückliste · Fußzeile Kastenform bei 2× · scaling.ts › TIN_HINTS | 2 formen | fertig |
 | Rezeptseite · Stückliste · Fußzeile Gärkorb bei 0,5× · scaling.ts › BASKET_HINTS | kleinerer gärkorb | fertig |
-| Rezeptseite · Stückliste · Fußzeile Gärkorb bei 0,75× · scaling.ts › BASKET_HINTS | gärkorb oval 25 × 15 cm | fertig |
+| Rezeptseite · Stückliste · Fußzeile Gärkorb bei 0,75× · scaling.ts › BASKET_HINTS | gärkorb oval 25 × 15 × 8 cm | fertig |
 | Rezeptseite · Stückliste · Fußzeile Gärkorb bei 1,5× · scaling.ts › BASKET_HINTS | größerer gärkorb | fertig |
 | Rezeptseite · Stückliste · Fußzeile Gärkorb bei 2× · scaling.ts › BASKET_HINTS | 2 gärkörbe | fertig |
 | Rezeptseite · Stückliste · Standard-Ertrag, wenn das Rezept keinen eigenen nennt · scaling.ts | 1 laib | fertig |

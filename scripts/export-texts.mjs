@@ -234,7 +234,7 @@ for (const [factor, hint] of [
 // Valentin round 7: the proofing-basket line per factor.
 for (const [factor, hint] of [
   ['0,5×', 'kleinerer gärkorb'],
-  ['0,75×', 'gärkorb oval 25 × 15 cm'],
+  ['0,75×', 'gärkorb oval 25 × 15 × 8 cm'],
   ['1,5×', 'größerer gärkorb'],
   ['2×', '2 gärkörbe'],
 ])

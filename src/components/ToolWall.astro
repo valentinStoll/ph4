@@ -6,7 +6,10 @@
  * pieces as light drawings on one line, one scale for all; one piece is
  * chosen, and under the plate lies its data sheet on paper: the drawing at
  * twice the scale with its measures, a title block, Valentin's words and the
- * recipes that use it (src/lib/tools.ts). The vessels are half sections
+ * recipes that use it (src/lib/tools.ts; a piece that belongs to one amount
+ * only, the oval basket, shows the amount in place of the step numbers:
+ * "0,75×", and its link opens the recipe at that amount; the steps are those
+ * of the round basket and stand there). The vessels are half sections
  * (N8-02, EquipmentFigure `half`).
  *
  * The choice is a group of radio buttons (no script): the drawing is the
@@ -41,6 +44,7 @@ import EquipmentFigure from './EquipmentFigure.astro';
 import EquipmentPatterns from './EquipmentPatterns.astro';
 import Reveal from './Reveal.astro';
 import { HALF_SECTION_KINDS, getTools } from '../lib/tools';
+import { formatFactor } from '../lib/scaling';
 import { TOOL_WALL } from '../content/tools';
 import { withBase } from '../lib/url';
 
@@ -202,7 +206,15 @@ const measureOf = (tool: (typeof tools)[number]) =>
                   <a class="tool-wall__use" href={withBase(use.href)}>
                     <span class="tag tag--code">{use.code}</span>
                     <span class="visually-hidden">{use.name}</span>
-                    {use.steps.length > 0 && (
+                    {use.amount && (
+                      <span class="tool-wall__amount">
+                        <span aria-hidden="true">{formatFactor(use.amount)}</span>
+                        <span class="visually-hidden">
+                          bei {formatFactor(use.amount).replace('×', '')}-facher Menge
+                        </span>
+                      </span>
+                    )}
+                    {!use.amount && use.steps.length > 0 && (
                       <span class="tool-wall__steps">
                         <span class="visually-hidden">Schritt</span> {use.steps.join(' ')}
                       </span>
@@ -491,7 +503,8 @@ const measureOf = (tool: (typeof tools)[number]) =>
     color: var(--paper);
   }
 
-  .tool-wall__steps {
+  .tool-wall__steps,
+  .tool-wall__amount {
     font-variant-numeric: tabular-nums;
   }
 

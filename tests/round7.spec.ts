@@ -245,7 +245,8 @@ test.describe('Answer 4. basket line per factor', () => {
     // Valentin, 2026-12-19: the round basket at 1×, the oval one at 0,75×.
     expect(plain(formatBasket(1, 'gärkorb rund ø 22 cm'))).toBe('gärkorb rund ø 22 cm');
     expect(formatBasket(0.5, 'gärkorb rund ø 22 cm')).toBe('kleinerer gärkorb');
-    expect(plain(formatBasket(0.75, 'gärkorb rund ø 22 cm'))).toBe('gärkorb oval 25 × 15 cm');
+    // Valentin, 2026-12-23: "Bei 0,75× ist es der ovale (25 × 15 × 8 cm), bei 1× der runde (ø 22 cm)."
+    expect(plain(formatBasket(0.75, 'gärkorb rund ø 22 cm'))).toBe('gärkorb oval 25 × 15 × 8 cm');
     // Valentin's text pass (2026-12-22).
     expect(formatBasket(1.5, 'gärkorb rund ø 22 cm')).toBe('größerer gärkorb, größerer topf');
     expect(formatBasket(2, 'gärkorb rund ø 22 cm')).toBe('2 gärkörbe');

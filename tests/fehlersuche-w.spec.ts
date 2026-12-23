@@ -145,6 +145,8 @@ test.describe('tool wall: one sheet size, every drawing on one axis', () => {
   test('choosing a piece moves nothing: sheet, drawing frame and page stay', async ({
     page,
   }, testInfo) => {
+    // Up to five widths with eight pieces each.
+    test.setTimeout(120_000);
     const widths = isMobile(testInfo.project.name) ? WIDTHS.mobile : WIDTHS.desktop;
     for (const width of widths) {
       const wall = await openWall(page, width);

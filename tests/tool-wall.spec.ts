@@ -179,19 +179,53 @@ test('the pot and the roaster serve the same loaves and the focaccia', async ({ 
   }
 });
 
-// Valentin, 2026-12-23: "Ovaler Gärkorb: Den kann man genauso wie den runden
-// nehmen. Er soll bei den Rezepten auftauchen wie der runde."
-test('the oval basket serves the same recipes and steps as the round one', async ({ page }) => {
+// Valentin, 2026-12-23 (replaces "Er soll bei den Rezepten auftauchen wie der
+// runde"): "In der Stückliste steht pro Menge nur ein Korb mit Maß, kein 'oder
+// oval'. Bei 0,75× ist es der ovale (25 × 15 × 8 cm), bei 1× der runde
+// (ø 22 cm). Die Form ist egal, es geht um die Größe. Der ovale steht auf der
+// Werkzeugwand deshalb nur für die 0,75×-Menge."
+test('the oval basket stands for the 0,75× amount of the round basket’s recipes', async ({
+  page,
+}) => {
   await openWall(page);
   const usesOf = async (index: number, kind: string) => {
     await page.locator('.tool-wall__piece').nth(index).click();
     return sheetOf(page, kind)
       .locator('.tool-wall__use')
-      .evaluateAll((all) => all.map((use) => use.textContent!.replace(/\s+/g, ' ').trim()));
+      .evaluateAll((all) =>
+        all.map((use) => ({
+          code: use.querySelector('.tag--code')!.textContent!.trim(),
+          steps: use.querySelector('.tool-wall__steps')?.textContent!.replace(/\s+/g, ' ').trim(),
+          amount: use.querySelector('.tool-wall__amount [aria-hidden]')?.textContent!.trim(),
+          spoken: use
+            .querySelector('.tool-wall__amount .visually-hidden')
+            ?.textContent!.replace(/\s+/g, ' ')
+            .trim(),
+          search: new URL((use as HTMLAnchorElement).href).search,
+        })),
+      );
   };
   const round = await usesOf(0, 'basket-round');
-  expect(round.length).toBeGreaterThan(0);
-  expect(await usesOf(1, 'basket-oval')).toEqual(round);
+  expect(round.map((use) => use.code)).toEqual(['BR-01', 'BR-02', 'BR-03', 'BR-04']);
+  for (const use of round) {
+    expect(use.amount, use.code).toBeUndefined();
+    expect(use.search, use.code).toBe('');
+  }
+  const oval = await usesOf(1, 'basket-oval');
+  expect(oval.map((use) => use.code)).toEqual(round.map((use) => use.code));
+  for (const use of oval) {
+    // The amount stands in place of the step numbers (they stand at the round basket).
+    expect(use.steps, use.code).toBeUndefined();
+    expect(use.amount, use.code).toBe('0,75×');
+    expect(use.spoken, use.code).toBe('bei 0,75-facher Menge');
+    expect(use.search, use.code).toBe('?menge=0.75');
+  }
+  // The link opens the recipe at 0,75×, where the parts list names the oval basket.
+  await sheetOf(page, 'basket-oval').locator('.tool-wall__use').first().click();
+  await expect(page).toHaveURL(/\/rezepte\/[^/]+\/\?menge=0\.75$/);
+  await expect(page.locator('.recipe-aside .parts-list__foot span').first()).toHaveText(
+    /gärkorb\soval\s25.×.15.×.8.cm/,
+  );
 });
 
 test('every recipe link leads to the recipe it names', async ({ page }) => {

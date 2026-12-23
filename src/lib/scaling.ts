@@ -92,10 +92,14 @@ export function formatYield(
 /**
  * The proofing-basket line per factor for loaf breads (Valentin round 7; his
  * words of 2026-12-19: the oval basket belongs to 0,75×, the round one to 1×).
+ * One basket with its measure per amount (Valentin, 2026-12-23: "In der
+ * Stückliste steht pro Menge nur ein Korb mit Maß, kein 'oder oval'. Bei
+ * 0,75× ist es der ovale (25 × 15 × 8 cm), bei 1× der runde (ø 22 cm). Die
+ * Form ist egal, es geht um die Größe.").
  */
 export const BASKET_HINTS: Record<number, string> = {
   0.5: 'kleinerer gärkorb',
-  0.75: 'gärkorb oval 25 × 15 cm',
+  0.75: 'gärkorb oval 25 × 15 × 8 cm',
   // Valentin's text pass (2026-12-22).
   1.5: 'größerer gärkorb, größerer topf',
   2: '2 gärkörbe',
