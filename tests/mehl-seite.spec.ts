@@ -368,8 +368,17 @@ test.describe('flour page', () => {
     }
     await expect(figure).toBeVisible();
     // A middle size from 1200px (Valentin, 2026-12-22: "Mittlere Größe ab etwa 1200 px").
-    const SIZES = { wide: 553, medium: 454, narrow: 276 };
-    for (const width of [1024, 1140, 1199, 1200, 1280, 1339, 1340, 1512, 1728]) {
+    // Below 1200px the diagram is not shown, the sieve film is the head's
+    // drawing (night task H, Valentin 2026-12-23: "achte darauf, ab wann was
+    // verschwindet"; the upright diagram of 1024 to 1199px is no longer shown).
+    for (const width of [1024, 1140, 1199]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForFunction((expected) => window.innerWidth === expected, width);
+      await expect(figure, `${width}`).toBeHidden();
+      await expect(page.locator('[data-drawing-slot="sieve-film"]'), `${width}`).toBeVisible();
+    }
+    const SIZES = { wide: 553, medium: 454 };
+    for (const width of [1200, 1280, 1339, 1340, 1512, 1728]) {
       await page.setViewportSize({ width, height: 900 });
       // The layout of the new width is there after the next frames.
       await page.waitForFunction((expected) => window.innerWidth === expected, width);
@@ -404,7 +413,7 @@ test.describe('flour page', () => {
           scrollWidth: document.documentElement.scrollWidth,
         };
       });
-      const expected = width >= 1340 ? 'wide' : width >= 1200 ? 'medium' : 'narrow';
+      const expected = width >= 1340 ? 'wide' : 'medium';
       // One fixed size per range, beside the text, inside the head, on none of its words.
       expect(layout.shown, `${width}`).toEqual([expected]);
       expect(layout.svg.width, `${width}`).toBe(SIZES[expected]);

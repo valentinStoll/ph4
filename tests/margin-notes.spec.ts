@@ -115,8 +115,10 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
             // (5 to 50 % of the height: since the larger loaf of 2026-12-22
             // evening, "den Laib größer", the note stands at the top of the
             // stem, clear of the loaf note); on phones the note stands under the
-            // loaf and its arrow climbs to the foot of the "p" (first quarter
-            // of the width, just below the letters).
+            // loaf's measure and its short arrow points down at the lead's
+            // first word, "pH4" (night task H, Valentin 2026-12-23: "Auf der
+            // Startseite oben ist der Pfeil am Handy komisch."; it used to
+            // climb past the whole loaf to the foot of the "p").
             const word = pageRect(block.getBoundingClientRect());
             if (note.dataset.direction === 'left') {
               const textRange = document.createRange();
@@ -134,11 +136,16 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
                 y: Math.min(Math.max(tip.y, zone.y0), zone.y1),
               };
             } else {
+              const lead = document.querySelector('.home-intro__lead')!;
+              const first = document.createRange();
+              first.setStart(lead.firstChild!, 0);
+              first.setEnd(lead.firstChild!, 'pH4'.length);
+              const name = pageRect(first.getBoundingClientRect());
               const zone = {
-                x0: word.x,
-                x1: word.x + word.width * 0.25,
-                y0: word.y + word.height * 0.9,
-                y1: word.y + word.height + 16,
+                x0: name.x,
+                x1: name.x + name.width,
+                y0: name.y - 12,
+                y1: name.y,
               };
               target = {
                 x: Math.min(Math.max(tip.x, zone.x0), zone.x1),
