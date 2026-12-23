@@ -2599,3 +2599,12 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 > - Wenn Fable stoppt, mach die Aufgabe mit Opus weiter und warte nicht.
 > - Committe nach jedem Schritt, damit nichts verloren geht.
 - Schedule: HA + FQ (Fable) → I6 (Opus) → until 07:40 max 2 agents, only Opus audits (RM maths incl. clock 06–22 and 2× bake line, spelling audit, meta/preview audit, README draft) → 07:45 timer → point 2 H (Fable) once the suite is green, max 3 agents → 2b HP (Opus) → fixes of 4/5/7 (Opus) → 3 browsers (Opus) → 6 perf (Opus) → K consistency proposals (Opus) → 9 history rewrite → 10 dress rehearsal (Opus) → T test visitor (Opus) → morning report.
+
+### HA hands unified (Fable, done 04:28)
+- bf50a36 code + tests (tests/haende.spec.ts), 1a651db SPEC "Hands" rule (one hand, model = the approved E6a hand from 01/02/08; pointing hand = same hand with forefinger out; nail only on the testing/pressing finger; 24 px, 1.4x in the finger-test basket section).
+- Changed: finger test panel 1 rebuilt from the shared hand (about 12 % smaller than G's, second stroke + ink dots, joint lines gone, nail stays); panels 2-4 and focaccia "Delle im Schnitt" now the forefinger with nail instead of the plain tube. 01/02/08/10 unchanged.
+- Shots: .shots/haende/vorher-alle.png, nachher-alle.png, vergleich-1280.png, vergleich-390.png, seite/, vorher/, nachher/.
+- For Valentin: hand in panel 1 slightly smaller than G's version; joint lines removed (one line to restore).
+- For I6: red already at HEAD (not HA): step-graphics:188 br-05 night graphic 06 at step 100 vs expected 110 (T5 toast change), step-carousel:567 laptop. Manifest changes on all seven recipe index.html + CSS bundle. 11-fingerprobe.astro still has three TODO(valentin) comments from G. FQ's SPEC lines 111/124 left in the working tree.
+- Copies: $TMPDIR/ha, $TMPDIR/ha-old.
+
