@@ -27,8 +27,8 @@ Nichts ist gepusht oder veröffentlicht. Alles liegt auf `design/aesthetik`.
 - **README:** Der Entwurf liegt in `docs/readme-entwurf.md`.
 - **Konsistenz:** 7 Vorschläge, nur als Patch. Auf der Seite ist davon nichts.
 - **Git-Geschichte:** umgeschrieben nach dem Runbook. Die Sicherung und die Liste alt → neu liegen in `.sicherung/` (nicht im Repo). `main` ist unverändert, deshalb ist kein Force-Push nötig.
-- **Generalprobe:** siehe Abschnitt 6.
-- **Testbesucher:** siehe Abschnitt 7.
+- **Generalprobe:** bestanden, siehe Abschnitt 6.
+- **Testbesucher:** fertig, siehe Abschnitt 7. Seine Fragen sind die Punkte 25–30.
 
 ## 2. Was du entscheiden musst
 
@@ -127,11 +127,36 @@ Wenn du außerhalb der Sandbox auch WebKit und Firefox automatisch prüfen wills
 
 ## 6. Generalprobe
 
-(folgt)
+Bestanden, die Seite ist bereit. Bericht: `docs/nacht/gp-generalprobe.md`.
+
+- Frische Kopie, gebaut genau wie der GitHub-Workflow mit `ph4-sauerteig.de`: `check` 0/0/0, Build ohne Warnung, 150 PDFs.
+- 0 kaputte Links. Alle 150 PDF-Kombinationen sind erreichbar und gültig.
+- Die 404 funktioniert, auch auf tiefen Pfaden.
+- `robots.txt` und Sitemap nennen die Domain.
+- Kein „Entwurf“, kein TODO, kein Testschalter.
+- Zwei Fehler, beide nur in den Tests, sind behoben. Danach ist die volle Suite grün, bis auf eine bekannte Prüfung am Handy, die ab und zu scheitert.
+- In `docs/livegang.md` steht noch, dass das PDF die Adresse der Seite zeigt. Das ist seit dem Zeichenblatt nicht mehr so. Das ist gewollt, nur die Notiz ist veraltet.
+- Node 22 und Chromium unter Linux lassen sich erst beim ersten echten Lauf des Workflows prüfen.
 
 ## 7. Testbesucher
 
-(folgt)
+Er kannte die Seite nicht und hat nur mit ihr versucht zu backen, am Laptop und am Handy. Geändert hat er nichts. Bericht: `docs/nacht/t-testbesucher.md`, Bilder: `.shots/nacht/t/`.
+
+**Fazit:** Mit einem aktiven Starter hätte er BR-01 backen können. Stückliste, Arbeitsplan mit Bildern, Fingerprobe, Zeitplan, FAQ, PDF und Backmodus tragen.
+
+**Wo er hängen geblieben ist.** Das sind Fragen an dich, gebaut ist dazu nichts:
+
+25. **Kein Weg zum eigenen Starter (blockiert).** Die Seite sagt „Erst der Starter“, erklärt aber nicht, wie man bei null anfängt und wie lange das dauert. Die FAQ rät nur zu Bäckerei oder Freunden.
+26. **Welches Mehl in Deutschland?** T55/T65 und „550 S-Fit“. Ob normales 550 aus dem Supermarkt reicht, steht nirgends.
+27. **Schritt 010 sagt nur „füttern“.** Kein Verhältnis (die Starter-Seite nennt 1:5:5), und das Weizenvollkorn zum Füttern fehlt in der Stückliste.
+28. **Ohne Gärkorb und Gusseisentopf:** Der Ersatz steht nur verstreut in der FAQ. Darf ein normaler Topf bei 250 °C in den Ofen?
+29. **Dauer und Zeitplan:** Oben steht „ca. 11 h“ für „An einem Tag“, aber auch dieser Plan beginnt am Vorabend um 21:00 mit dem Füttern.
+30. **Kleiner:**
+    - Kein Hinweis, mit welchem Brot man anfängt.
+    - „Autolyse“ im Plan, daneben „lasse ich meistens weg“.
+    - Die Startzeit 21:00 ist fest.
+    - „foto folgt“ kommt mehrmals vor.
+    - Das Etikett am Starter zeigt „angesetzt“ mit dem heutigen Datum, obwohl der Starter laut FAQ über zehn Jahre alt ist.
 
 ## 8. Livegang, genaue Schritte
 
@@ -162,12 +187,13 @@ Lässt du danach noch etwas ändern, wiederhole ich vor dem Livegang kurz die Ge
 
 ## 9. Aufräumen
 
-Die Arbeitskopien liegen außerhalb des Repos. Die Sandbox lässt mich nicht löschen, deshalb bitte selbst ausführen:
+Die Arbeitskopien liegen außerhalb des Repos in `/private/tmp/claude-501`, zusammen etwa 40 GB. Löschen kann ich sie hier nicht, deshalb bitte selbst ausführen, am besten wenn du diese Sitzung beendet hast. Der Befehl lässt die Ordner der Sitzungen und der anderen Projekte stehen:
 
 ```
-(folgt)
+find /private/tmp/claude-501 -mindepth 1 -maxdepth 1 ! -name '-Users-*' ! -name 'bash-edit-diff' ! -name 's' -exec rm -rf {} +
 ```
 
 Zusätzlich:
+
 - `.shots/nacht-h/` ist 5,6 GB groß. Nach dem Ansehen kann der Ordner weg.
-- Die Sicherung `.sicherung/` bitte behalten, bis die Seite live und gepusht ist.
+- `.sicherung/` bitte behalten, bis die Seite live und gepusht ist. Darin liegen die Sicherung, die Liste alt → neu, die Regeln und das Runbook. Der Ordner ist nur lokal von Git ausgenommen und kommt nie ins Repo.

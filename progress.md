@@ -2704,3 +2704,7 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Open: livegang.md line 37 note about the site address in the PDF is out of date (intended since einbau-e3); Node 22 / Linux Chromium only testable on the first real workflow run.
 - Next: T test visitor (Opus, read-only), last step; nothing new after it.
 
+### T test visitor done (Opus, read-only) and morning report
+- a2ba357d docs/nacht/t-testbesucher.md, shots .shots/nacht/t/. Could bake BR-01 with an active starter. Blocked: no way to make an own starter from zero. Confused: which flour to buy in Germany; step 010 "füttern" without ratio and feeding flour missing in the parts list; substitutes for basket/pot scattered in the FAQ; "ca. 11 h" vs one-day plan starting the eve before at 21:00. Small: which bread first, autolyse "meistens weg", fixed 21:00 start, "foto folgt", starter label date = today. All as questions for Valentin, nothing built.
+- docs/morgenbericht-2026-12-23.md complete (done, 30 decision points, where to look, localhost, iPhone test, go-live steps, cleanup). Night programme finished; nothing new after the test visitor.
+

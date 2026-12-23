@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| T (Opus) | test visitor, read-only | docs/nacht/t-testbesucher.md |
 
 ## Anfragen
 
@@ -31,6 +30,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| T (Opus) | test visitor | a2ba357d |
 | GP (Opus) | point 10 dress rehearsal | 092962c5, 0b6b099e |
 | H (Fable) | HP findings S2 S3 S4 K1 + SPEC | e226589, 5ce22bd |
 | K (Opus) | consistency proposals (patches, not applied) | 1a1a621 |
