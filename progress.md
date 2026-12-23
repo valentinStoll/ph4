@@ -2660,3 +2660,11 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Invisible fixes for after H/HP: P1 re-encode sheet-flour/sheet-kraft AVIF (larger than WebP; A/B shot first), P2 gzip the dot .bin data (or check Pages gzip after go-live), C1 filtered-out FAQ tab aria-disabled + skip in arrow keys, K3 bake mode returns focus on leave, P7 SVG <symbol>/<use> dedupe (2-4 h, probably after go-live).
 - For Valentin: K1 focus off-screen under the tall sticky parts list at 1280x800 (BR-03/04/05), P5 mill video 3.45 MB on /mehl/ desktop, P6 reveal LCP, B1 soft PDF preview / 404 loaf on retina, B2 BR-05 photos limited by originals, K2 tab order parts list before plan toggle.
 
+### H responsive pass done (Fable, point 2)
+- Commits 414d6fd (scripts/shoot-widths.mjs, scripts/jump-sweep.mjs), a8e5400 (starter type plate fluid 1024-768; home wordmark note with a short arrow onto "pH4" on phones/upright tablets), 04574f0 (/mehl/ sieve film at every width + diagram from 1200; five equal home flour bags; tablet wordmark capped so loaf + measure stay in the first screen), de24e80 (tests/nacht-h.spec.ts + updated tests), b3533fa (/mehl/ eye stays beside a long name at 360), 9408eea, 7bcc9f1 (manifest).
+- Board .shots/nacht-h/vergleich.html (11 pairs). Nothing new dropped on phones except the long arrow (replaced); the upright sieve diagram 1024-1199 no longer shows.
+- Assumptions: the short arrow also on upright tablets (same component). Questions for Valentin: (1) drop the 104 px starter plaque on phones? (2) sieve rule on /mehl/ ok? (3) feeding pictures two-up from 360 if the drawing loses 4 px ground line each side?
+- Gates clean; full suite under load 58 red, followed up: aesthetik failures were a half-built dist-aesthetik (rerun green), regression:130 mobile home first screen expected (refresh after HP), faq-accordion:131 mobile fails here also before H, reveal:76 reduced flaky also before H, tag-swing/einbau-e4 rerun green.
+- SPEC to record: type plate fluid 768-1024; sieve film always + diagram from 1200; phone wordmark note points at the lead.
+- Next: HP (Opus) reviewer by screenshots; in parallel FX (Opus) invisible/clear fixes from SP/OG/PF in files H did not touch.
+
