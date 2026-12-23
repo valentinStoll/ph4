@@ -2737,3 +2737,6 @@ Assumptions
 - Point 4: the rule is the height of the first screen, without a lower width limit: at 800px height it acts from about 615px on (no step at 640px); upright phones are not touched (photo lower than the cap). Head allowance 249px (two-line description, one-line name); a two-line name at these widths would put the label under the bar again.
 - Point 5: under 384px the frame is narrower than the drawing (164px). Clipping, as proposed by H ("loses 4px of ground line"), does not work: at 360px it is 6px per side and the label "starter" ran over the frame. The drawing follows the frame's width there instead (360px: 152px, 93 %), against the family rule "never scaled" for these 24px of width only. Alternative for Valentin: move the labels in drawing 07 (file of the hands agent, not touched).
 - Point 2: "tablet" is read as touch screen; touch laptops with a mouse as first pointer keep the note.
+
+### Points 1–6 confirmed (Valentin, 2026-12-23)
+- "Nein, die Fütterungsbilder bleiben so. Die Abweichungen bei den Punkten 1 bis 6 passen alle." Accepted as built in e166ec09: loaf note hidden on every touch-only device (also iPad Pro), wordmark centring by formula across 768–1023 px, recipe photo cap driven by window height, feeding drawings scaled to 93 % at 360–383 px (labels in 07-starter-fuettern.astro not moved).
