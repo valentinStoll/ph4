@@ -147,7 +147,7 @@ async function openWall(page: Page, width: number) {
   return wall;
 }
 
-/** The sheet that shows, and where its drawing stands in it. */
+/** The sheet that shows, and where its drawing, title block and text stand in it. */
 function shownSheet(page: Page) {
   return page.evaluate(() => {
     const shown = [...document.querySelectorAll<HTMLElement>('.tool-wall__sheet')].filter(
@@ -155,35 +155,70 @@ function shownSheet(page: Page) {
     );
     const sheet = shown[0];
     const box = sheet.getBoundingClientRect();
-    const drawing = [...sheet.querySelectorAll('.tool-wall__large svg')]
-      .map((svg) => svg.getBoundingClientRect())
-      .find((rect) => rect.width > 0)!;
-    const frame = [...sheet.querySelectorAll<HTMLElement>('.tool-wall__large > span')]
-      .map((span) => span.getBoundingClientRect())
-      .find((rect) => rect.width > 0)!;
-    const label = sheet.querySelector('.tool-wall__label')!.getBoundingClientRect();
+    const svg = [...sheet.querySelectorAll<SVGSVGElement>('.tool-wall__large svg')].find(
+      (drawing) => drawing.getBoundingClientRect().width > 0,
+    )!;
+    const frame = svg.getBoundingClientRect();
+    // What is drawn (not the frame): the union of all shapes of the drawing.
+    const ink = { top: Infinity, bottom: -Infinity };
+    for (const shape of svg.querySelectorAll('path, line, rect, circle, ellipse, polyline')) {
+      if (shape.closest('defs, clipPath')) continue;
+      const rect = shape.getBoundingClientRect();
+      if (!rect.width && !rect.height) continue;
+      ink.top = Math.min(ink.top, rect.top);
+      ink.bottom = Math.max(ink.bottom, rect.bottom);
+    }
+    const viewBox = svg.viewBox.baseVal;
+    const unit = frame.width / viewBox.width;
+    const top = (selector: string) => {
+      const found = sheet.querySelector(selector);
+      return found ? Math.round(found.getBoundingClientRect().top - box.top) : null;
+    };
+    const left = (selector: string) =>
+      Math.round(sheet.querySelector(selector)!.getBoundingClientRect().left - box.left);
     const text = sheet.querySelector('.tool-wall__text')!.getBoundingClientRect();
-    const last = sheet.querySelector('.tool-wall__text')!.lastElementChild!.getBoundingClientRect();
+    const words = sheet.querySelector('.tool-wall__words');
+    const label = sheet.querySelector('.tool-wall__label')!.getBoundingClientRect();
+    const note = sheet.querySelector('.tool-wall__note')?.getBoundingClientRect();
+    const lowest = Math.max(
+      ...[...sheet.querySelectorAll('.tool-wall__block, .tool-wall__text, .tool-wall__note')].map(
+        (part) => part.getBoundingClientRect().bottom,
+      ),
+      ink.bottom,
+    );
     return {
       count: shown.length,
       kind: sheet.dataset.toolSheet!,
       top: Math.round(box.top + window.scrollY),
       height: Math.round(box.height),
       right: box.right,
-      frameLeft: Math.round(frame.left - box.left),
-      frameWidth: Math.round(frame.width),
-      frameHeight: Math.round(frame.height),
-      drawingInFrame: drawing.left >= frame.left - 0.5 && drawing.right <= frame.right + 0.5,
+      inkTop: Math.round(ink.top - box.top),
+      // The axis of the drawing: x = 70 of the measured frame (160 wide), the middle of a bare one.
+      axis: Math.round(
+        (viewBox.width === 160 ? frame.left + 70 * unit : (frame.left + frame.right) / 2) -
+          box.left,
+      ),
+      blockTop: top('.tool-wall__block')!,
+      blockLeft: left('.tool-wall__block'),
+      textTop: Math.round(text.top - box.top),
+      textLeft: Math.round(text.left - box.left),
       labelTop: Math.round(label.top - box.top),
+      labelLeft: Math.round(label.left - box.left),
+      // "gebraucht in" directly after the words (or beside them on their line).
+      labelAfterWords: words ? Math.round(label.top - words.getBoundingClientRect().bottom) : 0,
+      noteTop: note ? Math.round(note.top - box.top) : null,
+      blank: Math.round(box.bottom - lowest),
       textBottom: Math.round(text.bottom - box.top),
-      lastBottom: Math.round(last.bottom - box.top),
       pageBottom: document.documentElement.scrollHeight,
     };
   });
 }
 
-test.describe('tool wall: one sheet size, every drawing on one axis', () => {
-  test('choosing a piece moves nothing: sheet, drawing frame and page stay', async ({
+/** Sheet heights before the evening of 2026-12-23 (the pot's two paragraphs set them). */
+const HEIGHT_BEFORE: Record<number, number> = { 1280: 651, 1024: 769, 390: 797, 360: 797 };
+
+test.describe('tool wall: one sheet size, shared lines', () => {
+  test('choosing a piece moves nothing: sheet, top line, axis and columns stay', async ({
     page,
   }, testInfo) => {
     // Up to five widths with eight pieces each.
@@ -203,8 +238,8 @@ test.describe('tool wall: one sheet size, every drawing on one axis', () => {
       }
       const first = sheets[0];
       // Phones (Valentin's fallback: "bei mehreren Teilen gleich bleibt und
-      // nur bei manchen springt"): the pot, the one sheet with two
-      // paragraphs, is longer than the common size.
+      // nur bei manchen springt"): the pot, the one sheet with words and a
+      // hand note, is longer than the common size, at its foot only.
       const phone = isMobile(testInfo.project.name);
       for (const sheet of sheets) {
         const label = `${sheet.kind} at ${width}`;
@@ -216,58 +251,49 @@ test.describe('tool wall: one sheet size, every drawing on one axis', () => {
           expect(sheet.height, label).toBe(first.height);
           expect(sheet.pageBottom, label).toBe(first.pageBottom);
         }
-        // One frame for every drawing: same place, same size; the pieces
-        // without measures (jar, blade, mixer) stand in it like the others.
-        expect(sheet.frameLeft, label).toBe(first.frameLeft);
-        expect(sheet.frameWidth, label).toBe(first.frameWidth);
-        expect(sheet.frameHeight, label).toBe(first.frameHeight);
-        expect(sheet.drawingInFrame, label).toBe(true);
-        // From 1200px "gebraucht in" keeps its place at the foot of the sheet.
-        if (width >= 1200) expect(sheet.labelTop, label).toBe(first.labelTop);
-        expect(sheet.lastBottom, label).toBeLessThanOrEqual(sheet.textBottom);
+        // Valentin, 2026-12-23 evening: "Im Moment hängen die Zeichnungen auf
+        // unterschiedlichen Höhen, die Klinge ganz oben und der Topf in der
+        // Mitte … Zeichnung, Tabelle und Text sollen zusammengehören und an
+        // gemeinsamen Linien stehen." One top line for every drawn piece and
+        // one axis; the title block at one place.
+        expect(Math.abs(sheet.inkTop - first.inkTop), label).toBeLessThanOrEqual(1);
+        expect(sheet.axis, label).toBe(first.axis);
+        expect(sheet.blockTop, label).toBe(first.blockTop);
+        expect(sheet.blockLeft, label).toBe(first.blockLeft);
+        expect(sheet.textLeft, label).toBe(first.textLeft);
+        expect(sheet.labelLeft, label).toBe(first.labelLeft);
+        if (!phone) {
+          // Drawing, title block and text begin on one line (the text's
+          // line box starts a little above its letters).
+          expect(Math.abs(sheet.inkTop - sheet.blockTop), label).toBeLessThanOrEqual(1);
+          expect(sheet.textTop, label).toBe(first.textTop);
+          if (width >= 1200) {
+            expect(sheet.blockTop - sheet.textTop, label).toBeGreaterThanOrEqual(0);
+            expect(sheet.blockTop - sheet.textTop, label).toBeLessThanOrEqual(8);
+          } else {
+            // "gebraucht in" beside the words: at one place on every sheet.
+            expect(sheet.labelTop, label).toBe(first.labelTop);
+          }
+        }
+        // "gebraucht in" klebt nicht mehr unten: it follows the words.
+        expect(sheet.labelAfterWords, label).toBeLessThanOrEqual(24);
         expect(sheet.textBottom, label).toBeLessThanOrEqual(sheet.height);
         expect(sheet.right, label).toBeLessThanOrEqual(width + 1);
       }
+      // The hand note of pot and roaster: at one place on wide screens.
+      const [pot, roaster] = [sheets[2], sheets[3]];
+      expect(pot.noteTop, `note at ${width}`).not.toBeNull();
+      if (!phone) expect(roaster.noteTop, `note at ${width}`).toBe(pot.noteTop);
+      // The sheet is as tall as its fullest piece needs and no taller: one
+      // sheet fills it down to the bottom padding, and it is lower than before.
+      const fullest = phone ? sheets.filter((sheet) => sheet.kind !== 'pot') : sheets;
+      expect(Math.min(...fullest.map((sheet) => sheet.blank)), `blank at ${width}`).toBeLessThan(
+        48,
+      );
+      if (HEIGHT_BEFORE[width]) {
+        expect(first.height, `height at ${width}`).toBeLessThan(HEIGHT_BEFORE[width] - 100);
+      }
     }
-  });
-
-  test('the pieces without measures stand on the axis and base line of the others', async ({
-    page,
-  }, testInfo) => {
-    const width = isMobile(testInfo.project.name) ? 390 : 1280;
-    const wall = await openWall(page, width);
-    const unit = isMobile(testInfo.project.name) ? 1.25 : 2.5;
-    const place: Record<string, { centre: number; bottom: number }> = {};
-    for (const [index, kind] of [
-      [2, 'pot'],
-      [5, 'starter-jar'],
-      [6, 'blade'],
-      [7, 'mixer'],
-    ] as const) {
-      await wall.locator('.tool-wall__input').nth(index).check({ force: true });
-      await expect(page.locator(`[data-tool-sheet="${kind}"]`)).toBeVisible();
-      place[kind] = await page.evaluate((shownKind) => {
-        const sheet = document.querySelector(`[data-tool-sheet="${shownKind}"]`)!;
-        const frame = [...sheet.querySelectorAll('.tool-wall__large > span')]
-          .map((span) => span.getBoundingClientRect())
-          .find((rect) => rect.width > 0)!;
-        const svg = [...sheet.querySelectorAll('.tool-wall__large svg')]
-          .map((drawing) => drawing.getBoundingClientRect())
-          .find((rect) => rect.width > 0)!;
-        return {
-          centre: (svg.left + svg.right) / 2 - frame.left,
-          bottom: svg.bottom - frame.top,
-        };
-      }, kind);
-    }
-    // The measured frame is 160 × 124 units; the piece stands on x = 70,
-    // the bare frames end at y = 100.
-    for (const kind of ['starter-jar', 'blade', 'mixer']) {
-      expect(place[kind].centre, kind).toBeCloseTo(70 * unit, 0);
-      expect(place[kind].bottom, kind).toBeCloseTo(100 * unit, 0);
-    }
-    expect(place.pot.centre).toBeCloseTo(80 * unit, 0);
-    expect(place.pot.bottom).toBeCloseTo(124 * unit, 0);
   });
 
   test('the hidden sheets are out of the tab order and the accessibility tree', async ({

@@ -7,8 +7,9 @@
  *   brauche ich am Anfang?" (src/content/faq/general.md; until 2026-12-23 at
  *   the question "Welches Equipment benutze ich?", which Valentin took out);
  * - Valentin's words on a piece: the section of the answer "Was brauche ich
- *   am Anfang?" that names it, word for word; the pot rule (TOOL_NOTES) was
- *   written after his decision and approved by him on 2026-12-23;
+ *   am Anfang?" that names it, word for word; the pot rule is his own hand
+ *   note on the sheets of pot and roaster (TOOL_HAND_NOTES, 2026-12-23), not
+ *   part of the running text;
  * - where a piece is used: the step texts of the recipes, searched for the
  *   word of the piece (first plan of every recipe, step numbers as in the
  *   work plan: 010, 020, …), with Valentin's rule for the pot (2026-12-22:
@@ -24,7 +25,7 @@ import { answerBlocks, answerSections } from './answerBlocks';
 import type { EquipmentKind } from './equipment';
 import { getGeneralFaq, getVisibleRecipes } from './recipes';
 import { FACTOR_PARAM } from './recipeControls';
-import { TOOL_NOTES, TOOL_WORDS } from '../content/tools';
+import { TOOL_HAND_NOTES, TOOL_WORDS } from '../content/tools';
 
 export interface ToolUse {
   /** Code of the page: "BR-01", "ST-00". */
@@ -53,8 +54,10 @@ export interface Tool {
   depth?: string;
   height?: string;
   detail?: string;
-  /** Valentin's own sentences on this piece, then the notes. */
+  /** Valentin's own sentences on this piece (the running text of its sheet). */
   words: ToolWords[];
+  /** His hand note at the foot of the sheet (the pot rule on pot and roaster). */
+  handNote?: string;
   uses: ToolUse[];
 }
 
@@ -151,7 +154,6 @@ export async function getTools(): Promise<Tool[]> {
       }
       if (named?.test(basket)) uses.push({ ...use, steps: [] });
     }
-    const notes = TOOL_NOTES[piece.kind] ?? [];
     return {
       code: `EQ-${String(index + 1).padStart(2, '0')}`,
       kind: piece.kind,
@@ -163,8 +165,8 @@ export async function getTools(): Promise<Tool[]> {
       words: [
         ...(paragraph ? [{ text: paragraph.text }] : []),
         ...(TOOL_WORDS[piece.kind] ?? []).map((text) => ({ text })),
-        ...notes.map((text) => ({ text })),
       ],
+      handNote: TOOL_HAND_NOTES[piece.kind],
       uses,
     };
   });

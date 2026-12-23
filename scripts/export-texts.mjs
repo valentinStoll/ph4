@@ -584,7 +584,7 @@ row(
 {
   const homeHtml = readFileSync('dist/index.html', 'utf8').replace(/<svg[\s\S]*?<\/svg>/g, '');
   for (const sheet of homeHtml.matchAll(
-    /<section class="tool-wall__sheet"[^>]*aria-label="Datenblatt ([^"]+)"[\s\S]*?<\/section>/g,
+    /<section class="tool-wall__sheet[^"]*"[^>]*aria-label="Datenblatt ([^"]+)"[\s\S]*?<\/section>/g,
   )) {
     const name = decode(sheet[1]);
     const at = `Equipment · Datenblatt „${name}“`;
@@ -598,11 +598,18 @@ row(
       .filter((line) => line && line !== toolWord('usedIn') && line !== toolWord('noUse'));
     paragraphs.forEach((line, n) =>
       row(
-        `${at} · Text ${n + 1} · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES`,
+        `${at} · Text ${n + 1} · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_WORDS`,
         line,
         F,
       ),
     );
+    // The pot rule: Valentin's hand note at the foot of the sheet (2026-12-23).
+    const handNote = /<p [^>]*class="[^"]*tool-wall__note[^"]*"[^>]*>([\s\S]*?)<\/p>/.exec(
+      sheet[0],
+    );
+    if (handNote) {
+      row(`${at} · Handnotiz · tools.ts › TOOL_HAND_NOTES`, strip(handNote[1]), F);
+    }
     const uses = [...text.matchAll(/<a class="tool-wall__use"[^>]*>([\s\S]*?)<\/a>/g)].map((m) =>
       strip(m[1].replace(/<\/span>/g, '</span> ')).replace(/\s+Schritt\s+/, ' · schritt '),
     );

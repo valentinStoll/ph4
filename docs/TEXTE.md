@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-23. Gesamt: **1675 Texte**, davon **591 fertig**, **1077 Entwurf**, **7 TODO(valentin)**.
+Stand: 2026-12-23. Gesamt: **1679 Texte**, davon **595 fertig**, **1077 Entwurf**, **7 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -135,7 +135,7 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 
 ## Startseite
 
-187 Texte: 184 fertig, 3 Entwurf, 0 TODO(valentin).
+191 Texte: 188 fertig, 3 Entwurf, 0 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -194,25 +194,29 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Equipment · Datenblatt · ohne Rezept · tools.ts › TOOL_WALL.noUse | in keinem rezept genannt | fertig |
 | Equipment · Datenblatt · ohne eigenen Satz · tools.ts › TOOL_WALL.noWords | notiz folgt | fertig |
 | Equipment · Datenblatt „Gärkorb rund“ · Schriftfeld · ToolWall.astro | teil EQ-01: Gärkorb rund / maße: ø 22 cm × 9,5 cm / ansicht: links ansicht, rechts schnitt | fertig |
-| Equipment · Datenblatt „Gärkorb rund“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Einen Gärkorb würde ich mir von Anfang an holen. Zur Not tut es am Anfang aber auch eine Schüssel. Im Gärkorb kommt von allen Seiten Luft an den Teig, deshalb wird er nicht so klebrig wie in der Schüssel. | fertig |
+| Equipment · Datenblatt „Gärkorb rund“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_WORDS | Einen Gärkorb würde ich mir von Anfang an holen. Zur Not tut es am Anfang aber auch eine Schüssel. Im Gärkorb kommt von allen Seiten Luft an den Teig, deshalb wird er nicht so klebrig wie in der Schüssel. | fertig |
 | Equipment · Datenblatt „Gärkorb rund“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 070 090 / BR-02 Halbvollkornbrot · schritt 070 090 / BR-03 Weizenroggenbrot · schritt 070 090 / BR-04 Saatenbrot · schritt 080 090 110 | fertig |
 | Equipment · Datenblatt „Gärkorb oval“ · Schriftfeld · ToolWall.astro | teil EQ-02: Gärkorb oval / maße: 25 cm × 15 cm / stoff, inhalt: 8 cm hoch | fertig |
-| Equipment · Datenblatt „Gärkorb oval“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Den ovalen Gärkorb nehme ich vor allem für den länglichen Bräter, weil er dem Laib gleich die passende Form gibt. Er ist etwas kleiner als der runde und passt deshalb gut zur 0,75-fachen Menge. | fertig |
+| Equipment · Datenblatt „Gärkorb oval“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_WORDS | Den ovalen Gärkorb nehme ich vor allem für den länglichen Bräter, weil er dem Laib gleich die passende Form gibt. Er ist etwas kleiner als der runde und passt deshalb gut zur 0,75-fachen Menge. | fertig |
 | Equipment · Datenblatt „Gärkorb oval“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot 0,75× bei 0,75-facher Menge / BR-02 Halbvollkornbrot 0,75× bei 0,75-facher Menge / BR-03 Weizenroggenbrot 0,75× bei 0,75-facher Menge / BR-04 Saatenbrot 0,75× bei 0,75-facher Menge | fertig |
+| Equipment · Datenblatt „Ikea VARDAGEN Topf“ · Schriftfeld · ToolWall.astro | teil EQ-03: Ikea VARDAGEN Topf / maße: ø 22 cm × 11 cm / stoff, inhalt: gusseisen, 3 l / ansicht: links ansicht, rechts schnitt | fertig |
+| Equipment · Datenblatt „Ikea VARDAGEN Topf“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_WORDS | Als Topf habe ich mir damals einfach einen Gusseisentopf von Ikea geholt. Der kostet unter 50 € und macht seinen Job wirklich gut. Ich habe ehrlich gesagt keinen Unterschied zu einem Topf von Le Creuset gemerkt, außer dass der natürlich deutlich cooler aussieht, haha. | fertig |
+| Equipment · Datenblatt „Ikea VARDAGEN Topf“ · Handnotiz · tools.ts › TOOL_HAND_NOTES | für alle laibe nehme ich einen der beiden töpfe. auch die focaccia backe ich darin. die focaccia kannst du aber genauso in einer backform oder auf dem blech backen. | fertig |
+| Equipment · Datenblatt „Ikea VARDAGEN Topf“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 090 / BR-02 Halbvollkornbrot · schritt 090 / BR-03 Weizenroggenbrot · schritt 090 / BR-04 Saatenbrot · schritt 110 / BR-06 Focaccia · schritt 070 090 | fertig |
 | Equipment · Datenblatt „Le Creuset ovaler Bräter“ · Schriftfeld · ToolWall.astro | teil EQ-04: Le Creuset ovaler Bräter / maße: 29 cm / stoff, inhalt: gusseisen, 4,7 l / ansicht: links ansicht, rechts schnitt | fertig |
-| Equipment · Datenblatt „Le Creuset ovaler Bräter“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Auch die Focaccia backe ich im Topf. Du kannst sie aber genauso in einer Backform oder auf dem Blech backen. | fertig |
+| Equipment · Datenblatt „Le Creuset ovaler Bräter“ · Handnotiz · tools.ts › TOOL_HAND_NOTES | für alle laibe nehme ich einen der beiden töpfe. auch die focaccia backe ich darin. die focaccia kannst du aber genauso in einer backform oder auf dem blech backen. | fertig |
 | Equipment · Datenblatt „Le Creuset ovaler Bräter“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 090 / BR-02 Halbvollkornbrot · schritt 090 / BR-03 Weizenroggenbrot · schritt 090 / BR-04 Saatenbrot · schritt 110 / BR-06 Focaccia · schritt 070 090 | fertig |
 | Equipment · Datenblatt „Städter Toastform mit Deckel“ · Schriftfeld · ToolWall.astro | teil EQ-05: Städter Toastform mit Deckel / maße: 21,5 cm × 12 cm × 11 cm / stoff, inhalt: edelstahl, 2,36 l / ansicht: links ansicht, rechts schnitt | fertig |
-| Equipment · Datenblatt „Städter Toastform mit Deckel“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Das ist meine Toastform. Der Deckel hält den Teig beim Backen in Form, deshalb wird der Toast auf allen Seiten gerade und schön eckig. | fertig |
+| Equipment · Datenblatt „Städter Toastform mit Deckel“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_WORDS | Das ist meine Toastform. Der Deckel hält den Teig beim Backen in Form, deshalb wird der Toast auf allen Seiten gerade und schön eckig. | fertig |
 | Equipment · Datenblatt „Städter Toastform mit Deckel“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-05 Toast · schritt 080 090 110 | fertig |
 | Equipment · Datenblatt „Starterglas“ · Schriftfeld · ToolWall.astro | teil EQ-06: Starterglas | fertig |
-| Equipment · Datenblatt „Starterglas“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Was die Arbeit angenehmer macht, sind 2 bis 3 Gläser für den Starter, da tun es auch Joghurtgläser. | fertig |
+| Equipment · Datenblatt „Starterglas“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_WORDS | Was die Arbeit angenehmer macht, sind 2 bis 3 Gläser für den Starter, da tun es auch Joghurtgläser. | fertig |
 | Equipment · Datenblatt „Starterglas“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | ST-00 Starter | fertig |
 | Equipment · Datenblatt „Klinge“ · Schriftfeld · ToolWall.astro | teil EQ-07: Klinge | fertig |
-| Equipment · Datenblatt „Klinge“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Das ist ein klassisches Bäckermesser, eine Rasierklinge an einem Stab. Damit schneide ich den Teig kurz vor dem Backen ein, damit das Brot im Ofen genau an dieser Stelle aufreißt. | fertig |
+| Equipment · Datenblatt „Klinge“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_WORDS | Das ist ein klassisches Bäckermesser, eine Rasierklinge an einem Stab. Damit schneide ich den Teig kurz vor dem Backen ein, damit das Brot im Ofen genau an dieser Stelle aufreißt. | fertig |
 | Equipment · Datenblatt „Klinge“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-01 Weizenbrot · schritt 090 / BR-02 Halbvollkornbrot · schritt 090 / BR-03 Weizenroggenbrot · schritt 090 / BR-04 Saatenbrot · schritt 110 | fertig |
 | Equipment · Datenblatt „Küchenmaschine“ · Schriftfeld · ToolWall.astro | teil EQ-08: Küchenmaschine | fertig |
-| Equipment · Datenblatt „Küchenmaschine“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_NOTES | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | fertig |
+| Equipment · Datenblatt „Küchenmaschine“ · Text 1 · lib/tools.ts (aus den Fragen) und tools.ts › TOOL_WORDS | Wenn du eine Küchenmaschine hast, ist das natürlich viel entspannter. Gerade beim Toast, den man eine Weile kneten sollte, erleichtert das den Ablauf enorm. | fertig |
 | Equipment · Datenblatt „Küchenmaschine“ · gebraucht in (aus den Arbeitsplänen) · lib/tools.ts | BR-05 Toast · schritt 060 | fertig |
 | Was ich gelernt habe · Überschrift · HomeLessons.astro | Was ich gelernt habe | fertig |
 | Was ich gelernt habe · Filter der Markierungen, vorgelesen · HomeLessons.astro | Fragen filtern | fertig |

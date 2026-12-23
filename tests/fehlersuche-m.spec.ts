@@ -36,13 +36,16 @@ test('no built page carries the "entwurf" mark or a TODO', ({}, testInfo) => {
   expect(marked).toEqual([]);
 });
 
-test('items 1 and 2: the pot note ends with Valentin’s new sentence', async ({ page }) => {
+// Superseded on the evening of 2026-12-23: the pot rule left the running text
+// and is Valentin's hand note on both sheets, with his new words.
+test('items 1 and 2: the pot rule is the hand note of pot and roaster', async ({ page }) => {
   await open(page, '');
   for (const kind of ['pot', 'roaster']) {
     const sheet = page.locator(`[data-tool-sheet="${kind}"]`);
-    const note = sheet.locator('.tool-wall__text p', { hasText: 'Für alle Laibe' });
-    await expect(note).toHaveText(
-      'Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Auch die Focaccia backe ich im Topf. Du kannst sie aber genauso in einer Backform oder auf dem Blech backen.',
+    await expect(sheet.locator('.tool-wall__text p', { hasText: 'Für alle Laibe' })).toHaveCount(0);
+    const note = sheet.locator('.tool-wall__note .margin-note__text');
+    expect((await note.textContent())!.replace(/\s+/g, ' ').trim()).toBe(
+      'für alle laibe nehme ich einen der beiden töpfe. auch die focaccia backe ich darin. die focaccia kannst du aber genauso in einer backform oder auf dem blech backen.',
     );
   }
 });

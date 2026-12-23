@@ -170,16 +170,18 @@ test('the pot and the roaster serve the same loaves and the focaccia', async ({ 
     await expect(sheet.locator('.tool-wall__use', { hasText: 'BR-06' })).not.toContainText(
       'wahlweise',
     );
-    // The sentence with Valentin's rule, approved with his new last sentence
-    // (2026-12-23, docs/entwurfsmarken-liste.md items 1 and 2: "Du kannst sie
-    // aber genauso in einer Backform oder auf dem Blech backen."), no mark.
-    const rule = sheet.locator('.tool-wall__text p', { hasText: 'Für alle Laibe' });
-    await expect(rule).toContainText('Ikea');
-    await expect(rule).toContainText('Le Creuset');
-    await expect(rule).toContainText(
-      'Du kannst sie aber genauso in einer Backform oder auf dem Blech backen.',
+    // Valentin's rule is his hand note at the foot of both sheets (2026-12-23
+    // evening: "Der zweite Absatz kommt aus dem Fließtext raus und steht
+    // stattdessen als Handnotiz unten links"), no longer running text.
+    const note = sheet.locator('.tool-wall__note .margin-note__text');
+    await expect(note).toHaveCount(1);
+    expect((await note.textContent())!.replace(/\s+/g, ' ').trim()).toBe(
+      'für alle laibe nehme ich einen der beiden töpfe. auch die focaccia backe ich darin. die focaccia kannst du aber genauso in einer backform oder auf dem blech backen.',
     );
-    await expect(rule.locator('.draft-tag')).toHaveCount(0);
+    await expect(sheet.locator('.tool-wall__text p', { hasText: /für alle laibe/i })).toHaveCount(
+      0,
+    );
+    await expect(sheet.locator('.draft-tag')).toHaveCount(0);
   }
 });
 

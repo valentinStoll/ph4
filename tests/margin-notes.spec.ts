@@ -54,7 +54,9 @@ async function measureNotes(page: Page): Promise<NoteGeometry[]> {
     const visible = (el: Element) =>
       (el as HTMLElement).getClientRects().length > 0 && !el.closest('details:not([open])');
 
-    return [...document.querySelectorAll<HTMLElement>('[data-margin-note]')]
+    // The hand note of the tool wall has no arrow and so no target
+    // (tests/tool-wall.spec.ts and fehlersuche-w.spec.ts place it).
+    return [...document.querySelectorAll<HTMLElement>('[data-margin-note]:not(.tool-wall__note)')]
       .filter(visible)
       .map((note, index) => {
         const svg = note.querySelector('svg')!;
@@ -303,8 +305,12 @@ for (const path of OVERLAP_PAGES) {
       // A note inside a closed <details> still has boxes in Chromium; the flour
       // section's video note (round 8, block 54) lives there and is checked in
       // tests/round8.spec.ts with the section open.
+      // The tool wall keeps the sheets that are not chosen in place with
+      // `visibility: hidden`; their notes are not shown.
       const visible = (el: Element) =>
-        (el as HTMLElement).getClientRects().length > 0 && !el.closest('details:not([open])');
+        (el as HTMLElement).getClientRects().length > 0 &&
+        getComputedStyle(el).visibility !== 'hidden' &&
+        !el.closest('details:not([open])');
       const notes = [...document.querySelectorAll<HTMLElement>('[data-margin-note]')].filter(
         visible,
       );

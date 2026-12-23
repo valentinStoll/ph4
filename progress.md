@@ -2708,3 +2708,15 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - a2ba357d docs/nacht/t-testbesucher.md, shots .shots/nacht/t/. Could bake BR-01 with an active starter. Blocked: no way to make an own starter from zero. Confused: which flour to buy in Germany; step 010 "füttern" without ratio and feeding flour missing in the parts list; substitutes for basket/pot scattered in the FAQ; "ca. 11 h" vs one-day plan starting the eve before at 21:00. Small: which bread first, autolyse "meistens weg", fixed 21:00 start, "foto folgt", starter label date = today. All as questions for Valentin, nothing built.
 - docs/morgenbericht-2026-12-23.md complete (done, 30 decision points, where to look, localhost, iPhone test, go-live steps, cleanup). Night programme finished; nothing new after the test visitor.
 
+
+### Equipment v2 done (Fable, 2026-12-23 evening)
+- Valentin: box no longer jumps (keep), but too much blank paper and nothing aligned. ToolWall.astro: one top line (drawn piece via INK_TOP, title block, first text line), one axis, "gebraucht in" directly after the words; sheet as tall as the pot needs: 1280 651 → 399, 1024 769 → 539, 820 1015 → 623, 768 1015 → 645, 390 797 → 646 (pot 971 → 820).
+- Pot rule out of the running text: hand note (MarginNote, no arrow) bottom left on the sheets of pot and roaster, text `TOOL_HAND_NOTES` in src/content/tools.ts (Valentin's words, lower case). TOOL_NOTES is gone; `Tool.handNote`.
+- Tests: fehlersuche-w (shared lines, lower than before, no blank beyond the fullest sheet), tool-wall, fehlersuche-m items 1/2; manifest (index.html, index css); export-texts now also exports the pot sheet (its second class hid it) and the hand note; TEXTE.md 1679 rows.
+- Boards .shots/equipment-v2/alle-acht-1280.png, alle-acht-390.png, vorher-*.png, vergleich.html.
+
+Assumptions
+- The roaster's sheet shows the same hand note (its only text was the old pot rule; "Topf und Bräter"), so it has no running text, only "gebraucht in".
+- The hand note has no arrow (a remark on the whole sheet, like the schedule notes); an arrow would point at the measure "ø 22 cm".
+- Phones keep Valentin's earlier fallback: seven parts one size, the pot longer (one size for all eight would add about 175px of blank paper to the other seven).
+- 768–809px: the sheet drawing at 5px per cm (as on phones); beside the large drawing the title block would be 190px wide and its names would overflow.
