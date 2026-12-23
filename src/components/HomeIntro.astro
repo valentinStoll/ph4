@@ -114,8 +114,17 @@ import LoafSign from '../aesthetik/2208-loaf-sign/LoafSign.astro';
   .home-intro__loaf-art {
     --ear-x: 80%;
     --ear-y: 18%;
-    /* Long enough that the note text clears the loaf's top edge. */
-    --loaf-arrow-h: 120px;
+    /* The note's two lines stand above the loaf, never on it (Valentin,
+     * 2026-12-23: "Der Text liegt über dem Laib und überschneidet sich mit
+     * ihm, so kann man ihn nicht gut lesen."; the loaf had grown by 20 %, the
+     * arrow had not). The arrow is as long as the way from the ear up to the
+     * loaf's top edge (--ear-y of its height), plus the two lines, plus the
+     * air between them and the dome; only the arrow crosses the loaf. */
+    --loaf-note-size: 15px;
+    --loaf-note-gap: 22px;
+    --loaf-arrow-h: calc(
+      0.18 * var(--loaf-height) + 2 * 1.5 * var(--loaf-note-size) + var(--loaf-note-gap)
+    );
   }
 
   .home-intro__ear {
@@ -131,16 +140,20 @@ import LoafSign from '../aesthetik/2208-loaf-sign/LoafSign.astro';
     --anchor-y: var(--ear-y);
   }
 
+  .home-intro__loaf-art :global(.home-intro__note .margin-note__text) {
+    font-size: calc(var(--loaf-note-size) * var(--hand-scale));
+  }
+
   /* Narrower laptops: a little less room between the "4" and the ear. */
   @media (max-width: 1279px) {
-    .home-intro__loaf-art :global(.home-intro__note .margin-note__text) {
-      font-size: calc(14px * var(--hand-scale));
+    .home-intro__loaf-art {
+      --loaf-note-size: 14px;
     }
   }
 
   @media (max-width: 1099px) {
-    .home-intro__loaf-art :global(.home-intro__note .margin-note__text) {
-      font-size: calc(12px * var(--hand-scale));
+    .home-intro__loaf-art {
+      --loaf-note-size: 12px;
     }
   }
 
