@@ -185,7 +185,10 @@ test.describe('what stays ink (G-7, G-8, small black)', () => {
     page,
   }) => {
     await page.goto('/');
-    for (const selector of ['.home-starter__heading .reveal__sharp', '.recipe-row__name']) {
+    // The names in the recipe list are cast since 2026-12-23 (Valentin: "Auf der
+    // Rezeptseite ist der Titel des Brotes in Gusseisen, auf der Startseite
+    // nicht. Auch auf der Startseite einbauen."; tests/fehlersuche-v1.spec.ts).
+    for (const selector of ['.home-starter__heading .reveal__sharp']) {
       expect((await surface(page, selector)).image, selector).not.toContain(IRON);
     }
     await page.goto(RECIPE);

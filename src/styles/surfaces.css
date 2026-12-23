@@ -237,6 +237,47 @@ html:root .lessons-link__mark {
   }
 }
 
+/*
+ * The names of the breads in the recipe list of the home page are the same
+ * titles one page earlier (Valentin, 2026-12-23: "Auf der Rezeptseite ist der
+ * Titel des Brotes in Gusseisen, auf der Startseite nicht. Auch auf der
+ * Startseite einbauen."): the same iron under the same wash, the same cut of
+ * the tile, the same fallbacks. A name is a link and changes its colour
+ * (accent on hover, focus and for the centre row on phones; ink again while
+ * its row opens): the colour stays in `color`, only the fill of the glyphs is
+ * taken away, and one flat layer of that colour lies lightened over the iron.
+ * Ink is darker than the iron under the wash, so the iron shows as in the
+ * page title; the accent is lighter, so the name is plain accent. No state of
+ * the row has to be repeated here. Each row shows another cut of the tile.
+ */
+@media screen and (forced-colors: none) {
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    html:root .recipe-row__name {
+      background:
+        linear-gradient(currentColor, currentColor),
+        var(--iron-letter-wash),
+        var(--texture-ink-iron) var(--iron-cut, 0 0) / var(--tile-iron-letters)
+          var(--tile-iron-letters) var(--ink);
+      background-blend-mode: lighten, normal, normal;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    html:root .recipe-list__item:nth-child(4n + 2) .recipe-row__name {
+      --iron-cut: -230px -310px;
+    }
+
+    html:root .recipe-list__item:nth-child(4n + 3) .recipe-row__name {
+      --iron-cut: -410px -150px;
+    }
+
+    html:root .recipe-list__item:nth-child(4n) .recipe-row__name {
+      --iron-cut: -120px -470px;
+    }
+  }
+}
+
 @media (forced-colors: active), print {
   html:root
     :is(
