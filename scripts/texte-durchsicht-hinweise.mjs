@@ -502,8 +502,8 @@ export const FINDINGS = [
     summary:
       '„angesetzt“ mit dem heutigen Datum liest sich, als sei der Starter heute angesetzt worden. Das Datum war dein Wunsch, das Wort ist noch ein Entwurf.',
     settled:
-      'Valentin, 22.12.: „angesetzt“ mit dem heutigen Datum passt so. Das Feld ist freigegeben.',
-    match: [{ pages: ['ST-00'], text: 'angesetzt', exact: true }],
+      'Valentin, 23.12.: statt „angesetzt“ steht dort „gefüttert“. Der Starter ist viele Jahre alt, das heutige Datum passt nur zur Fütterung.',
+    match: [{ pages: ['ST-00'], text: 'gefüttert', exact: true }],
   },
   {
     source: GD,

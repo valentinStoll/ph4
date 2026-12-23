@@ -40,9 +40,10 @@ test('plate: code, rivets and the values of the list "Fütterung"', async ({ pag
   // Valentin's wording (2026-12-22): "sauerteigkultur weizen", on two lines.
   await expect(plate.locator('.type-plate__kind > span')).toHaveText(['sauerteigkultur', 'weizen']);
   // Valentin, 2026-12-22: "lagerung" statt "lager"; the field names are approved.
-  // Valentin, 2026-12-23: a fifth row "rhythmus".
+  // Valentin, 2026-12-23: a fifth row "rhythmus"; "gefüttert" instead of
+  // "angesetzt" (the date is today's, it only fits the feeding).
   await expect(plate.locator('dt')).toHaveText([
-    'angesetzt',
+    'gefüttert',
     'mehl',
     'fütterung',
     'rhythmus',

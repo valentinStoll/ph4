@@ -754,7 +754,7 @@ row('Schriftfeld · blatt · starter.astro', `blatt / ${starter.code}`, F);
 row('Typenschild · Art (zwei Zeilen) · TypePlate.astro › KIND', 'sauerteigkultur / weizen', F);
 row(
   'Typenschild · Feldnamen · TypePlate.astro › FIELD_LABELS',
-  'angesetzt / mehl / fütterung / rhythmus / lagerung',
+  'gefüttert / mehl / fütterung / rhythmus / lagerung',
   F,
 );
 // Valentin, 2026-12-23: "fütterung: 1:1:1" und "rhythmus: alle 5–7 tage".

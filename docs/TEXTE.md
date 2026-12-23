@@ -363,7 +363,7 @@ Seite /starter/.
 | Schriftfeld · objekt (nur Desktop) · starter.astro | objekt / Starter | fertig |
 | Schriftfeld · blatt · starter.astro | blatt / ST-00 | fertig |
 | Typenschild · Art (zwei Zeilen) · TypePlate.astro › KIND | sauerteigkultur / weizen | fertig |
-| Typenschild · Feldnamen · TypePlate.astro › FIELD_LABELS | angesetzt / mehl / fütterung / rhythmus / lagerung | fertig |
+| Typenschild · Feldnamen · TypePlate.astro › FIELD_LABELS | gefüttert / mehl / fütterung / rhythmus / lagerung | fertig |
 | Typenschild · Feld "rhythmus" · TypePlate.astro › FEEDING_RHYTHM | alle 5–7 tage | fertig |
 | Typenschild · vorgelesen · TypePlate.astro › PLATE_NAME | Typenschild ST-00 | fertig |
 | Kultur (Mikroskop-Bild) · vorgelesen · CultureField.astro › TEXT_ALTERNATIVE | Der Starter unter dem Mikroskop, als Schema: wenige große, ovale Hefezellen zwischen vielen kleinen Stäbchen, den Milchsäurebakterien. Hefe lässt das Brot aufgehen, Milchsäurebakterien machen es sauer. Maßstab: 10 µm. | fertig |
