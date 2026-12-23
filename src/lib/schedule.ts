@@ -76,8 +76,10 @@ export const MIN_CHIP_HOURS = 2;
 export const CLOCK_MARK_STEP_HOURS = 3;
 /** Horizontal chips: inset from the segment's right end (Zeit-Runde5). */
 const CHIP_INSET_PX = 6;
-/** Chip padding (2 × 6px) plus border (2 × 1px) around its mono text. */
-const CHIP_FRAME_PX = 14;
+/** Chip padding (2 × 6px) around its mono text; the lettering has no frame (Z, 2026-12-23). */
+const CHIP_FRAME_PX = 12;
+/** Letter spacing of the chip text in em (--track-mono, tokens.css), after every glyph. */
+const CHIP_TRACK_EM = 0.03;
 /** Least gap between two horizontal chips. */
 const CHIP_GAP_PX = 4;
 
@@ -89,9 +91,10 @@ function chipChars(segment: { label: string; duration: string }): number {
 /**
  * `right` of each horizontal chip (see ScheduleSegmentView.chipInset): the
  * next chip ends its own inset before its segment's end and is chipChars ch
- * wide; this chip has to end CHIP_GAP_PX before that chip starts. The next
- * chip's inset is CHIP_INSET_PX unless a third chip pushes it left in turn
- * (design-7.3: three chips in a row around a short segment, BR-05 overnight);
+ * (plus the letter spacing) wide; this chip has to end CHIP_GAP_PX before
+ * that chip starts. The next chip's inset is CHIP_INSET_PX unless a third
+ * chip pushes it left in turn (design-7.3: three chips in a row around a
+ * short segment, BR-05 overnight);
  * then its own expression is nested, with its % rescaled to this segment.
  */
 function chipInsets(segments: ScheduleInput['segments'], hasChip: boolean[]): string[] {
@@ -107,7 +110,9 @@ function chipInsets(segments: ScheduleInput['segments'], hasChip: boolean[]): st
     const frame = CHIP_FRAME_PX + CHIP_GAP_PX;
     const needed =
       nextInset === plainInset ? `${frame + CHIP_INSET_PX}px` : `${frame}px + ${nextInset}`;
-    return `max(${plainInset}, ${chipChars(next)}ch + ${needed} - ${distance.toFixed(3)}%)`;
+    const chars = chipChars(next);
+    const text = `${chars}ch + ${(chars * CHIP_TRACK_EM).toFixed(2)}em`;
+    return `max(${plainInset}, ${text} + ${needed} - ${distance.toFixed(3)}%)`;
   };
   return segments.map((segment, index) =>
     hasChip[index] ? insetOf(index, segment.to - segment.from) : plainInset,
