@@ -124,7 +124,9 @@ test.describe('K-4 blueprint paper', () => {
 test.describe('N9-10 and N9-11', () => {
   test('winter: the stroke under "winter" shows from December to February only', async ({
     page,
-  }) => {
+  }, testInfo) => {
+    // Valentin, 2026-12-23: no stage note at the jar on phones.
+    test.skip(isMobile(testInfo.project.name), 'the stage note is not shown on phones');
     const stroke = page.locator('.margin-note__word--winter .margin-note__season-stroke');
     await page.clock.install({ time: new Date(2026, 11, 22, 10, 0, 0) });
     await open(page, `${basePath()}starter/`);

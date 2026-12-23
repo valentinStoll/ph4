@@ -257,8 +257,11 @@ test('home: wordmark and loaf notes point at their targets', async ({ page }, te
 test('starter page: stage and section notes point at their targets', async ({ page }, testInfo) => {
   await page.goto(`${basePath()}starter/`);
   // Stage note and the two section notes, beside (desktop) or under (mobile)
-  // their text.
-  await checkNotes(page, testInfo, ['stage', 'section', 'section'], 'starter');
+  // their text. No stage note on phones (Valentin, 2026-12-23).
+  const labels = testInfo.project.name.startsWith('mobile')
+    ? ['section', 'section']
+    : ['stage', 'section', 'section'];
+  await checkNotes(page, testInfo, labels, 'starter');
 });
 
 test('recipe page: work plan notes point at their step', async ({ page }, testInfo) => {
