@@ -35,10 +35,11 @@
  *   dough with its three domes up to the measure below the rim (the one
  *   blue, on a shelf), the dough at the start and the lid dashed. No word
  *   "start": the dashed line is "before", as at the Stockgare.
- * - dimples (focaccia, "Dellen"): the tin from above, upright, so it is as
- *   wide as the section of the bake that follows (shared-tray.ts) and the
- *   dimples of a row of four stand where that section cuts them. A view from
- *   above has no base line (as drawings 03 and 04).
+ * - dimples (focaccia, "Dellen"): the pot from above (Valentin's text pass,
+ *   2026-12-22: the focaccia is baked in the pot; before, a tin), as wide as
+ *   the section of the bake that follows (drawing 06, shared-pot.ts), and
+ *   the dimples of its middle row of four stand where that section cuts
+ *   them. A view from above has no base line (as drawings 03 and 04).
  * - dimple-section (focaccia, "Delle im Schnitt"): two frames, a detail at
  *   twice the scale (as the cut frame of drawing 05): the finger down to the
  *   bottom, then the dimple sprung back with the pressed one dashed.
@@ -55,7 +56,7 @@
  * arrows are the one shared arrow (step-graphics/shared-arrow.ts).
  *
  * Scale: "Arbeit", 6px per cm, for the toast tin in its long section
- * (21,5 × 11 cm) and the focaccia tin from above (20 × 30 cm). The dimple in
+ * (21,5 × 11 cm) and the pot of the focaccia from above (ø 22 cm). The dimple in
  * section is a detail at 12px per cm. The ciabatta from above is an overview
  * at half the scale, 3px per cm: at 6px per cm the dough of the double amount
  * is wider than the square. No size is written anywhere, only the measure
@@ -234,43 +235,56 @@ function tinRise(measure: string) {
 }
 
 /**
- * Focaccia: the tin from above (20 × 30 cm, 6px per cm), upright, the dough
- * with evenly spread dimples in offset rows. It is as wide as the section of
- * the bake (shared-tray.ts, the tin cut across its short side), and a row of
- * four dimples stands where that section cuts its four.
+ * Focaccia: Valentin's cast-iron pot from above (ø 22 cm, 6px per cm; the
+ * measures of its section in shared-pot.ts, 4 units per cm at 1.5px), the
+ * dough from wall to wall with evenly spread dimples in offset rows. The pot
+ * is as wide as its section in the bake drawing that follows (drawing 06),
+ * and the middle row of four dimples stands where that section cuts its four.
  */
 function focacciaDimples() {
-  const tin = { x: 22, y: 2, width: 20 * CM, height: 30 * CM, rx: 12 };
-  // The dough ends at the foot of the flared wall (x 26 to 138 in the section).
-  const dough = { x: 26.5, y: 6.5, width: 111, height: 171, rx: 8 };
+  const centre = { x: FRAME_WIDTH / 2, y: 70 };
+  /** Section units of shared-pot.ts to px: the axis of the pot is x = 70. */
+  const fromAxis = (unit: number) => (unit - 70) * 1.5;
+  // The bead of the rim, the inner wall (where the dough ends) and the reach of the handles.
+  const rim = fromAxis(115.5);
+  const inside = fromAxis(111);
+  const handle = { from: fromAxis(114), reach: fromAxis(123), half: 13, corner: 3.75 };
   // A fingertip, about 1,7 cm.
   const radius = 5;
-  const rows = 7;
-  const pitch = 28;
-  const first = 40;
+  // Four dimples across the middle, as in the section (a quarter of the inside each).
+  const pitch = (2 * inside) / 4;
+  // A little closer than rows of equal triangles (26.6), so two more rows fit inside the wall.
+  const rowStep = 23;
   const dimples: { x: number; y: number }[] = [];
-  for (let row = 0; row < rows; row += 1) {
-    const count = row % 2 === 0 ? 4 : 3;
-    for (let index = 0; index < count; index += 1) {
-      dimples.push({
-        x: first + pitch * (index + (row % 2 === 0 ? 0 : 0.5)),
-        y: round(dough.y + (dough.height * (row + 0.5)) / rows),
-      });
+  for (let row = -2; row <= 2; row += 1) {
+    const shift = row % 2 === 0 ? 0.5 : 0;
+    for (let index = -2; index <= 2; index += 1) {
+      const x = pitch * (index + shift);
+      const y = row * rowStep;
+      // Every dimple lies clear of the wall.
+      if (Math.hypot(x, y) > inside - radius - 4) continue;
+      dimples.push({ x: round(centre.x + x), y: round(centre.y + y) });
     }
   }
-  const { x, y, width, height, rx } = dough;
-  const outline = `M${x + rx} ${y}H${x + width - rx}A${rx} ${rx} 0 0 1 ${x + width} ${y + rx}V${y + height - rx}A${rx} ${rx} 0 0 1 ${x + width - rx} ${y + height}H${x + rx}A${rx} ${rx} 0 0 1 ${x} ${y + height - rx}V${y + rx}A${rx} ${rx} 0 0 1 ${x + rx} ${y}Z`;
-  const ring = (dimple: { x: number; y: number }, r: number) =>
-    `M${round(dimple.x - r)} ${dimple.y}A${r} ${r} 0 1 0 ${round(dimple.x + r)} ${dimple.y}A${r} ${r} 0 1 0 ${round(dimple.x - r)} ${dimple.y}Z`;
+  const ring = (at: { x: number; y: number }, r: number) =>
+    `M${round(at.x - r)} ${at.y}A${r} ${r} 0 1 0 ${round(at.x + r)} ${at.y}A${r} ${r} 0 1 0 ${round(at.x - r)} ${at.y}Z`;
   // The far wall of each dimple: a short arc inside its rim, on the upper left.
   const wall = (dimple: { x: number; y: number }) => {
     const r = radius - 2;
     return `M${round(dimple.x - r)} ${round(dimple.y + 0.6)}A${r} ${r} 0 0 1 ${round(dimple.x + 0.6)} ${round(dimple.y - r)}`;
   };
+  // Each handle: the loop of the section, seen from above.
+  const loop = (side: 1 | -1) => {
+    const x = (distance: number) => round(centre.x + side * distance);
+    const { from, reach, half, corner } = handle;
+    return `M${x(from)} ${centre.y - half}H${x(reach - corner)}Q${x(reach)} ${centre.y - half} ${x(reach)} ${centre.y - half + corner}V${centre.y + half - corner}Q${x(reach)} ${centre.y + half} ${x(reach - corner)} ${centre.y + half}H${x(from)}`;
+  };
+  const outline = ring(centre, inside);
   return {
     width: FRAME_WIDTH,
-    height: tin.y + tin.height + 2,
-    tin,
+    height: 2 * centre.y,
+    // The rim of the pot and its two handles: cast iron seen from above, the 2px edge.
+    pot: ring(centre, rim) + loop(-1) + loop(1),
     // The raster leaves the dimples out (even-odd): they are pressed to the bottom.
     dough: outline + dimples.map((dimple) => ring(dimple, radius)).join(''),
     doughEdge: outline,
@@ -742,7 +756,7 @@ const divides = divideVersions.map((version) => ({
               data-dimples-part="dough"
             />
             <path class="drawing__thin" d={dimples.walls} />
-            <rect class="drawing__edge" {...dimples.tin} data-dimples-part="tin" />
+            <path class="drawing__edge" d={dimples.pot} data-dimples-part="pot" />
           </svg>
         </span>
         <StepCaption title={title}>{DRAFT_CAPTIONS.dimples}</StepCaption>

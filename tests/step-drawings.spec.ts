@@ -412,7 +412,7 @@ test('toast: no cut; three pieces rolled into the tin, then the rise in the tin'
   await expect(page.locator('[data-drawing="cut"]')).toHaveCount(0);
 });
 
-test('focaccia: the tin from above with its dimples and one dimple in section in two frames, no cut', async ({
+test('focaccia: the pot from above with its dimples and one dimple in section in two frames, no cut', async ({
   page,
 }) => {
   const place = 'carousel';
@@ -430,16 +430,18 @@ test('focaccia: the tin from above with its dimples and one dimple in section in
       kind: 'dimples',
       step,
       place,
-      // Offset rows of 4 and 3: evenly spread, more than a row of dots.
-      dimples: 25,
+      // Offset rows of 2, 3, 4, 3 and 2 in the round pot: evenly spread, more than a row of dots.
+      dimples: 14,
       labels: [],
       numbered: 'mit geölten fingern',
       wordsHeight: 15,
-      // 20 × 30 cm at 6px per cm, upright, in the 164px frame: no base line under a view from above.
-      frame: [164, 184],
+      // Valentin's text pass (2026-12-22): the focaccia is baked in the pot, so the
+      // view from above is the round pot (ø 22 cm at 6px per cm) in the 164px
+      // frame; no base line under a view from above.
+      frame: [164, 140],
       baseLine: null,
-      // Sheet metal 2px, dough 1px.
-      widths: { tin: '2px', dough: '1px' },
+      // The pot seen from above 2px, dough 1px.
+      widths: { pot: '2px', dough: '1px' },
       blue: 0,
       note: 'dellen',
       draftMark: 0,
@@ -479,14 +481,16 @@ test('focaccia: the tin from above with its dimples and one dimple in section in
     });
     expect(Object.keys(sprung.parts)).not.toContain('dimple:finger');
   }
-  // The tin from above is 20 × 30 cm at 6px per cm; a row of four dimples stands where
-  // the section of the bake (drawing 06, the next picture) cuts its four.
+  // The pot from above is as wide as its section in the bake (drawing 06, the next
+  // picture): handle to handle 106 units at 1.5px, round between its handles.
   const plan = page.locator('.work-plan__table:not([hidden])');
   const fromAbove = await plan.locator('[data-drawing="dimples"] svg').evaluate((svg) => {
-    const tin = svg.querySelector<SVGGraphicsElement>('[data-dimples-part="tin"]')!.getBBox();
-    return { x: tin.x, width: tin.width, height: tin.height };
+    const pot = svg.querySelector<SVGGraphicsElement>('[data-dimples-part="pot"]')!.getBBox();
+    // The box of an arc is measured, not exact: to a tenth of a unit.
+    const tenth = (value: number) => Math.round(value * 10) / 10;
+    return { x: tenth(pot.x), width: tenth(pot.width), height: tenth(pot.height) };
   });
-  expect(fromAbove).toEqual({ x: 22, width: 120, height: 180 });
+  expect(fromAbove).toEqual({ x: 2.5, width: 159, height: 136.5 });
   // The finger goes down to the bottom; afterwards the dimple is shallower.
   const depths = await plan
     .locator('[data-drawing="dimple-section"] svg')
