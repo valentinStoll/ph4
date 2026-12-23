@@ -2477,3 +2477,7 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 >
 > Equipment am Handy: Passt so, der Topf darf länger sein.
 - Sent to W (resumed).
+
+### FQ round 2 done (Fable)
+- 0d9be74 four note-sheet variants of draft C on /aesthetik/nacht/faq/#zettel-1..4: 1 torn top edge (ink line) + hand "gelernt:"; 2 taped to the wall, a second sheet peeking out; 3 squared lab notebook with four punched holes (CSS mask) and a blue margin line; 4 tear-off form with perforation and title-block fields (thema/art/blatt). Sheet 40 px below the topic boxes; reading field fixed; phone: sheet from below without the details. Recommendation 1, second 3. New words (TODO): "gelernt:", "thema", "art", "blatt". Shots .shots/fehlersuche/fq/zettel-*. Manifest unchanged. Copy fq.
+
