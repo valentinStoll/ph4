@@ -110,7 +110,13 @@ export function buildSheetModel({ entry, variantId, planId, factor = 1 }: SheetC
     recipe.variants.find((candidate) => candidate.id === variantId) ?? recipe.variants[0];
   const plan = recipe.plans.find((candidate) => candidate.id === planId) ?? recipe.plans[0];
   const factorHint = recipe.bakeTimeHint ? BAKE_TIME_HINTS[factor] : undefined;
-  const bakeHint = factorHint && stripTodoMarker(factorHint).replace('backzeit ', '');
+  // Estimates drop the word "backzeit" (the bake step already says it); the 2×
+  // hint is whole sentences and keeps it (Valentin, 2026-12-23: the line must
+  // read in full "backzeit pro laib wie bei 1×. der zweite laib wartet im
+  // kühlschrank.").
+  const cleanHint = factorHint && stripTodoMarker(factorHint);
+  const bakeHint =
+    cleanHint && (isBakeTimeEstimate(cleanHint) ? cleanHint.replace('backzeit ', '') : cleanHint);
   const lines = deriveSheetLines(plan.steps, factor);
 
   const tip = SHEET_TIPS[recipe.code];
