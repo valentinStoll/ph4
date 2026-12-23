@@ -21,6 +21,8 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| HA (Fable) | all hands in the drawings in one language | src/components/step-graphics/*, StepDrawings.astro, SPEC drawing rule |
+| G (Fable, resumed) | 404 flat loaf with the home flour rings | scripts/loaf-oven-spring.mjs, public/assets/loaf-flat.webp |
 | FQ (Fable, resumed) | live FAQ: draft C with lab-notebook sheet 3 | new FAQ components, then HomeLessons/FaqItem/faqTopics after T5 and M |
 
 ## Anfragen
