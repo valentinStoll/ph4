@@ -93,8 +93,8 @@ aesthetikTest.describe('equipment test page', () => {
     await frame.scrollIntoViewIfNeeded();
     const answer = frame
       .contentFrame()
-      // Since N8-01b (Valentin, 2026-12-22) the answer links to the tool wall.
-      .locator('#frage-was-brauche-ich-am-anfang[open] a[href$="#equipment"]');
+      // The answer stands open; its link to the tool wall came out (Valentin, 2026-12-23).
+      .locator('#frage-was-brauche-ich-am-anfang[open] .faq-item__answer');
     await expect(answer).toBeVisible();
   });
 

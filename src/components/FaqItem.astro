@@ -31,14 +31,15 @@
  * drawing to the right of each named section, the text stays in the left
  * half (phones: drawing below the text); the vessels are half sections
  * (N8-02). Since N8-01b (Valentin, 2026-12-22) the sheet of Valentin's own
- * things is the tool wall on the home page: the equipment answer ends with
- * a link to it, so the pieces stand in one place. Drafts carry the small "entwurf" mark:
+ * things is the tool wall on the home page, so the pieces stand in one
+ * place; the link from the answer to the wall came out (Valentin,
+ * 2026-12-23, docs/entwurfsmarken-liste.md item 3: "Der Link 'Alle Teile mit
+ * Maßen: Equipment' kommt raus."). Drafts carry the small "entwurf" mark:
  * at the question (`draft: true`) or at the end of a draft paragraph.
  */
 import { answerBlocks, answerSections, answerTextParts } from '../lib/answerBlocks';
 import { glueUnits } from '../lib/typography';
 import DraftTag from './DraftTag.astro';
-import { TOOL_WALL } from '../content/tools';
 import { HALF_SECTION_KINDS } from '../lib/tools';
 import { withBase } from '../lib/url';
 import EquipmentFigure from './EquipmentFigure.astro';
@@ -206,18 +207,6 @@ if (unknownSection) {
         )}
       </div>
     ) : null}
-    {(entry.equipment || entry.figures) && (
-      <p class="faq-item__pages">
-        {/* TODO(valentin): the link text is a draft. */}
-        <a class="faq-item__page" href={withBase('/#equipment')}>
-          <span class="faq-item__page-name">
-            {TOOL_WALL.faqLink}: {TOOL_WALL.heading}
-          </span>
-          <span aria-hidden="true">↑</span>
-        </a>
-        <DraftTag />
-      </p>
-    )}
     {refPages && refPages.length > 0 && (
       <p class="faq-item__pages">
         {refPages.map((page) => (

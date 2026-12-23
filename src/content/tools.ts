@@ -1,20 +1,16 @@
 /**
  * Texts of the tool wall on the home page (N8-01b, src/components/ToolWall.astro).
  *
- * TODO(valentin): everything here is a draft by the build-in ("entwurf" on
- * the page). The pot note follows your rule of 2026-12-22, word for word as
- * far as it goes: "Der Topf ist z. B. für alle Laibe gleich, also entweder
- * Ikea oder Le Creuset. Den kann man auch für Focaccia verwenden, wenn man
- * mag, oder dort eben ein normales Backblech." The focaccia part follows
- * his words of 2026-12-22 evening: "Ich backe sie tatsächlich im Topf. Man
- * kann sie aber auch in einer Backform oder auf dem Blech machen."
+ * All texts here are approved by Valentin (docs/entwurfsmarken-liste.md,
+ * answers of 2026-12-23): the pot note with his new last sentence, the
+ * kicker and the scale field removed (items 6 and 7), the rest as it was.
  */
 import type { EquipmentKind } from '../lib/equipment';
 
 /**
  * Valentin's own sentences on a piece (2026-12-22, word for word; not drafts).
  * They stand after the words from "Was brauche ich am Anfang?" and before the
- * draft notes.
+ * notes.
  */
 export const TOOL_WORDS: Partial<Record<EquipmentKind, string[]>> = {
   blade: [
@@ -28,21 +24,19 @@ export const TOOL_WORDS: Partial<Record<EquipmentKind, string[]>> = {
   ],
 };
 
-/** Notes on a piece after Valentin's own words (drafts). */
+/** Notes on a piece after Valentin's own words (approved 2026-12-23, items 1 and 2). */
 export const TOOL_NOTES: Partial<Record<EquipmentKind, string[]>> = {
   pot: [
-    'Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Auch die Focaccia backe ich im Topf. Sie geht aber genauso in einer Backform oder auf dem Blech.',
+    'Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Auch die Focaccia backe ich im Topf. Du kannst sie aber genauso in einer Backform oder auf dem Blech backen.',
   ],
   roaster: [
-    'Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Auch die Focaccia backe ich im Topf. Sie geht aber genauso in einer Backform oder auf dem Blech.',
+    'Für alle Laibe nehme ich denselben Topf, entweder den von Ikea oder den Bräter von Le Creuset. Auch die Focaccia backe ich im Topf. Du kannst sie aber genauso in einer Backform oder auf dem Blech backen.',
   ],
 };
 
-/** Labels of the wall (drafts, after the night round N8). */
+/** Labels of the wall (night round N8; approved 2026-12-23). */
 export const TOOL_WALL = {
   heading: 'Equipment',
-  /** Kicker beside the heading; `{count}` is the number of pieces. */
-  kicker: '{count} teile, ein maßstab',
   usedIn: 'gebraucht in',
   noUse: 'in keinem rezept genannt',
   noWords: 'notiz folgt',
@@ -52,12 +46,13 @@ export const TOOL_WALL = {
     piece: 'teil',
     measures: 'maße',
     detail: 'stoff, inhalt',
-    scale: 'maßstab',
     view: 'ansicht',
   },
-  scale: '10 px pro cm',
-  scalePhone: '5 px pro cm',
   halfView: 'links ansicht, rechts schnitt',
-  /** Link from the FAQ answers about equipment to the wall. */
+  /**
+   * Off the live site since 2026-12-23 (Valentin: "Der Link 'Alle Teile mit
+   * Maßen: Equipment' kommt raus."); only the FAQ draft page
+   * src/aesthetik/nacht/faq/Answer.astro still reads it.
+   */
   faqLink: 'Alle Teile mit Maßen',
 } as const;

@@ -7,8 +7,8 @@
  *   brauche ich am Anfang?" (src/content/faq/general.md; until 2026-12-23 at
  *   the question "Welches Equipment benutze ich?", which Valentin took out);
  * - Valentin's words on a piece: the section of the answer "Was brauche ich
- *   am Anfang?" that names it, word for word; the pot rule (TOOL_NOTES) is a
- *   draft written after his decision;
+ *   am Anfang?" that names it, word for word; the pot rule (TOOL_NOTES) was
+ *   written after his decision and approved by him on 2026-12-23;
  * - where a piece is used: the step texts of the recipes, searched for the
  *   word of the piece (first plan of every recipe, step numbers as in the
  *   work plan: 010, 020, …), with Valentin's rule for the pot (2026-12-22:
@@ -41,7 +41,6 @@ export interface ToolUse {
 
 export interface ToolWords {
   text: string;
-  draft: boolean;
 }
 
 export interface Tool {
@@ -54,7 +53,7 @@ export interface Tool {
   depth?: string;
   height?: string;
   detail?: string;
-  /** Valentin's own sentences on this piece, then the draft notes. */
+  /** Valentin's own sentences on this piece, then the notes. */
   words: ToolWords[];
   uses: ToolUse[];
 }
@@ -162,9 +161,9 @@ export async function getTools(): Promise<Tool[]> {
       height: piece.height,
       detail: piece.detail,
       words: [
-        ...(paragraph ? [{ text: paragraph.text, draft: Boolean(paragraph.draft) }] : []),
-        ...(TOOL_WORDS[piece.kind] ?? []).map((text) => ({ text, draft: false })),
-        ...notes.map((text) => ({ text, draft: true })),
+        ...(paragraph ? [{ text: paragraph.text }] : []),
+        ...(TOOL_WORDS[piece.kind] ?? []).map((text) => ({ text })),
+        ...notes.map((text) => ({ text })),
       ],
       uses,
     };

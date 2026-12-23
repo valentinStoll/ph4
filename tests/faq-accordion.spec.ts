@@ -702,8 +702,9 @@ test.describe('equipment drawings', () => {
       has: page.locator('h4:text-is("Gärkorb")'),
     });
     await expect(basket.locator('.draft-tag')).toHaveCount(0);
-    // Only the draft link to the tool wall (N8-01b, Valentin 2026-12-22).
-    await expect(item.locator('.draft-tag')).toHaveCount(1);
+    // The link to the tool wall came out (Valentin, 2026-12-23: "Der Link
+    // 'Alle Teile mit Maßen: Equipment' kommt raus."): no mark left.
+    await expect(item.locator('.draft-tag')).toHaveCount(0);
     await expect(basket.locator('p')).not.toContainText('Entwurf:');
 
     const results = await new AxeBuilder({ page })
@@ -717,8 +718,9 @@ test.describe('equipment drawings', () => {
   // übernehmen"): the sheet of Valentin's own equipment moved to the tool wall
   // (tests/tool-wall.spec.ts). Since 2026-12-23 "Welches Equipment benutze
   // ich?" is out (Valentin: "Das Equipment steht direkt darüber."): only
-  // "Was brauche ich am Anfang?" links to the wall, and it closes "Erste Schritte".
-  test('the equipment answer links to the tool wall', async ({ page }) => {
+  // "Was brauche ich am Anfang?" closes "Erste Schritte". Its link to the wall
+  // came out (Valentin, 2026-12-23, docs/entwurfsmarken-liste.md item 3).
+  test('the equipment answer has no link to the tool wall', async ({ page }) => {
     const item = await openAnswer(page, 'Was brauche ich am Anfang?');
     const questions = await page
       .locator('.home-lessons__topic', { has: page.locator('h3:text-is("Erste Schritte")') })
@@ -730,11 +732,8 @@ test.describe('equipment drawings', () => {
     ).toHaveCount(0);
     await expect(item.locator('[data-equipment-sheet]')).toHaveCount(0);
 
-    const link = item.locator('a.faq-item__page[href$="/#equipment"]');
-    await expect(link).toHaveCount(1);
-    await expect(link).toContainText('Equipment');
-    await link.click();
-    await expect(page.locator('#equipment')).toBeInViewport();
+    await expect(item.locator('a[href$="/#equipment"]')).toHaveCount(0);
+    await expect(item).not.toContainText('Alle Teile mit Maßen');
 
     const results = await new AxeBuilder({ page })
       .include('.home-lessons')

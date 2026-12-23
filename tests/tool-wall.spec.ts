@@ -170,13 +170,16 @@ test('the pot and the roaster serve the same loaves and the focaccia', async ({ 
     await expect(sheet.locator('.tool-wall__use', { hasText: 'BR-06' })).not.toContainText(
       'wahlweise',
     );
-    // The draft sentence with Valentin's rule carries the "entwurf" mark.
+    // The sentence with Valentin's rule, approved with his new last sentence
+    // (2026-12-23, docs/entwurfsmarken-liste.md items 1 and 2: "Du kannst sie
+    // aber genauso in einer Backform oder auf dem Blech backen."), no mark.
     const rule = sheet.locator('.tool-wall__text p', { hasText: 'Für alle Laibe' });
     await expect(rule).toContainText('Ikea');
     await expect(rule).toContainText('Le Creuset');
-    await expect(rule).toContainText('Backform');
-    await expect(rule).toContainText('Blech');
-    await expect(rule.locator('.draft-tag')).toHaveText('entwurf');
+    await expect(rule).toContainText(
+      'Du kannst sie aber genauso in einer Backform oder auf dem Blech backen.',
+    );
+    await expect(rule.locator('.draft-tag')).toHaveCount(0);
   }
 });
 

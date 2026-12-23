@@ -39,7 +39,6 @@
  * the short ones would be more than half a screen of blank paper. A long
  * sheet takes room only while it is chosen.
  */
-import DraftTag from './DraftTag.astro';
 import EquipmentFigure from './EquipmentFigure.astro';
 import EquipmentPatterns from './EquipmentPatterns.astro';
 import Reveal from './Reveal.astro';
@@ -80,10 +79,6 @@ const measureOf = (tool: (typeof tools)[number]) =>
     <Reveal as="h2" id="equipment-heading" class="tool-wall__heading">
       {TOOL_WALL.heading}
     </Reveal>
-    {/* TODO(valentin): the kicker is a draft. */}
-    <p class="t-mono tool-wall__kicker">
-      {TOOL_WALL.kicker.replace('{count}', String(tools.length))}
-    </p>
   </div>
   <fieldset class="tool-wall__plate">
     <legend class="visually-hidden">{TOOL_WALL.choose}</legend>
@@ -151,7 +146,6 @@ const measureOf = (tool: (typeof tools)[number]) =>
             />
           </span>
         </div>
-        {/* TODO(valentin): the field names of the title block are drafts. */}
         <dl class="tool-wall__block">
           <div class="tool-wall__block-name">
             <dt>
@@ -171,13 +165,6 @@ const measureOf = (tool: (typeof tools)[number]) =>
               <dd>{tool.detail}</dd>
             </div>
           )}
-          <div>
-            <dt>{TOOL_WALL.fields.scale}</dt>
-            <dd>
-              <span class="tool-wall__scale--wide">{TOOL_WALL.scale}</span>
-              <span class="tool-wall__scale--narrow">{TOOL_WALL.scalePhone}</span>
-            </dd>
-          </div>
           {HALF_SECTION_KINDS.includes(tool.kind) && (
             <div>
               <dt>{TOOL_WALL.fields.view}</dt>
@@ -187,12 +174,7 @@ const measureOf = (tool: (typeof tools)[number]) =>
         </dl>
         <div class="tool-wall__text">
           {tool.words.length > 0 ? (
-            tool.words.map((word) => (
-              <p>
-                {word.text}
-                {word.draft && <DraftTag />}
-              </p>
-            ))
+            tool.words.map((word) => <p>{word.text}</p>)
           ) : (
             <p>
               <span class="tag">{TOOL_WALL.noWords}</span>
@@ -255,10 +237,6 @@ const measureOf = (tool: (typeof tools)[number]) =>
     font-size: var(--fs-display-l);
     line-height: 1;
     text-transform: uppercase;
-  }
-
-  .tool-wall__kicker {
-    white-space: nowrap;
   }
 
   .tool-wall__plate {
@@ -391,8 +369,7 @@ const measureOf = (tool: (typeof tools)[number]) =>
     line-height: 0;
   }
 
-  .tool-wall__large--narrow,
-  .tool-wall__scale--narrow {
+  .tool-wall__large--narrow {
     display: none;
   }
 
@@ -586,21 +563,13 @@ const measureOf = (tool: (typeof tools)[number]) =>
       container: tool-wall / inline-size;
     }
 
-    /* At 360px heading and kicker do not fit one line: the kicker wraps
-     * under the heading instead of leaving the page. */
     .tool-wall__head {
-      flex-wrap: wrap;
-      gap: 4px var(--space-xs);
       margin-bottom: 12px;
     }
 
     .tool-wall :global(.tool-wall__heading) {
       font-size: var(--fs-display-xl);
       line-height: 0.9;
-    }
-
-    .tool-wall__kicker {
-      font-size: 10px;
     }
 
     .tool-wall__plate {
@@ -642,13 +611,11 @@ const measureOf = (tool: (typeof tools)[number]) =>
       display: none;
     }
 
-    .tool-wall__large--wide,
-    .tool-wall__scale--wide {
+    .tool-wall__large--wide {
       display: none;
     }
 
-    .tool-wall__large--narrow,
-    .tool-wall__scale--narrow {
+    .tool-wall__large--narrow {
       display: inline;
     }
 
