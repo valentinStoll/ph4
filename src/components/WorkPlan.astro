@@ -433,6 +433,13 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
     --box-gap: 16px;
   }
 
+  /* A duration with its room temperature under it ("bei etwa 22 °C", two
+   * lines of the hand): the box starts under the note, with the same 12px of
+   * air, so it never covers it. */
+  .work-plan__row:has(.work-plan__duration-note) {
+    --box-drop: 79px;
+  }
+
   .work-plan__step--pictured :global(.step-carousel) {
     margin-top: var(--box-gap);
   }
@@ -544,7 +551,8 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
      * enough for the box beside the text: it stays in the text cell, level
      * with the first line.
      */
-    .work-plan {
+    .work-plan,
+    .work-plan__row:has(.work-plan__duration-note) {
       --box-overhang: 0px;
       --box-drop: 3px;
       --box-gap: 12px;
