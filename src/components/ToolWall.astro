@@ -15,6 +15,26 @@
  * browser without `:has()` shows all sheets one under the other. Below
  * 1200px the plate shows the small views; phones wrap them in rows (four or
  * three), the sheet drawing at 5px per cm.
+ *
+ * One size for every sheet (Valentin, 2026-12-23: "Außerdem springt die helle
+ * Box stark, wenn man verschiedene Teile auswählt. Lieber eine große
+ * lassen."): all sheets lie in one grid cell (`.tool-wall__sheets`), so the
+ * cell is as tall as the longest sheet at every width, and the sheets that
+ * are not chosen are hidden with `visibility` (out of the tab order and the
+ * accessibility tree, but they keep their room). Inside a sheet every zone
+ * has its place: the drawing stands on one base line and one axis for all
+ * pieces (the pieces without measures get the frame of the measured ones,
+ * `.tool-wall__large--bare`: "Starterglas, Klinge und Küchenmaschine sind
+ * irgendwie rechts an der Box ausgerichtet"). From 1200px, where the words
+ * have a column of their own, "gebraucht in" stands at the foot of the sheet
+ * with room for the longest list, so it keeps its place too; narrower, the
+ * sheet is filled from the top and the rest of the paper stays blank.
+ * Phones (his fallback: "Im schlimmsten Fall so, dass sie weniger springt,
+ * also bei mehreren Teilen gleich bleibt und nur bei manchen springt"): one
+ * size for every piece but those with more than one paragraph of words
+ * (`.tool-wall__sheet--long`, today the pot); as tall as the pot's sheet,
+ * the short ones would be more than half a screen of blank paper. A long
+ * sheet takes room only while it is chosen.
  */
 import DraftTag from './DraftTag.astro';
 import EquipmentFigure from './EquipmentFigure.astro';
@@ -30,12 +50,17 @@ const firstChosen = tools.find((tool) => tool.kind === 'pot') ?? tools[0];
 const inputId = (code: string) => `tool-wall-${code}`;
 const sheetId = (code: string) => `tool-wall-sheet-${code}`;
 const sheetCss = [
-  `.tool-wall__sheet{display:none}`,
+  `.tool-wall__sheet{visibility:hidden}`,
   ...tools.map(
-    (tool) => `.tool-wall:has(#${inputId(tool.code)}:checked) #${sheetId(tool.code)}{display:grid}`,
+    (tool) =>
+      `.tool-wall:has(#${inputId(tool.code)}:checked) #${sheetId(tool.code)}{display:grid;visibility:visible}`,
   ),
-  `@supports not selector(:has(*)){.tool-wall__sheet{display:grid}}`,
+  `@supports not selector(:has(*)){.tool-wall__sheets{display:block}.tool-wall .tool-wall__sheets .tool-wall__sheet{display:grid;visibility:visible}}`,
 ].join('\n');
+/** A sheet with more than one paragraph of words: on phones it does not set the common size. */
+const isLong = (tool: (typeof tools)[number]) => tool.words.length > 1;
+/** Rows of the longest "gebraucht in" list (two links a row): every sheet keeps this room. */
+const useRows = Math.ceil(Math.max(...tools.map((tool) => tool.uses.length)) / 2);
 const measureOf = (tool: (typeof tools)[number]) =>
   [tool.width, tool.height].filter(Boolean).join(' × ');
 ---
@@ -91,106 +116,108 @@ const measureOf = (tool: (typeof tools)[number]) =>
       ))}
     </ol>
   </fieldset>
-  {tools.map((tool) => (
-    <section
-      class="tool-wall__sheet"
-      id={sheetId(tool.code)}
-      aria-label={`Datenblatt ${tool.name}`}
-      data-tool-sheet={tool.kind}
-    >
-      <div class="tool-wall__large">
-        <span class="tool-wall__large--wide">
-          <EquipmentFigure
-            kind={tool.kind}
-            scale={2.5}
-            half={HALF_SECTION_KINDS.includes(tool.kind)}
-            accent
-            width={tool.width}
-            height={tool.height}
-            label={tool.name}
-          />
-        </span>
-        <span class="tool-wall__large--narrow">
-          <EquipmentFigure
-            kind={tool.kind}
-            scale={1.25}
-            half={HALF_SECTION_KINDS.includes(tool.kind)}
-            accent
-            width={tool.width}
-            height={tool.height}
-          />
-        </span>
-      </div>
-      {/* TODO(valentin): the field names of the title block are drafts. */}
-      <dl class="tool-wall__block">
-        <div class="tool-wall__block-name">
-          <dt>
-            {TOOL_WALL.fields.piece} <span class="tool-wall__code">{tool.code}</span>
-          </dt>
-          <dd>{tool.name}</dd>
+  <div class="tool-wall__sheets" style={`--use-rows:${useRows}`}>
+    {tools.map((tool) => (
+      <section
+        class:list={['tool-wall__sheet', isLong(tool) && 'tool-wall__sheet--long']}
+        id={sheetId(tool.code)}
+        aria-label={`Datenblatt ${tool.name}`}
+        data-tool-sheet={tool.kind}
+      >
+        <div class:list={['tool-wall__large', !measureOf(tool) && 'tool-wall__large--bare']}>
+          <span class="tool-wall__large--wide">
+            <EquipmentFigure
+              kind={tool.kind}
+              scale={2.5}
+              half={HALF_SECTION_KINDS.includes(tool.kind)}
+              accent
+              width={tool.width}
+              height={tool.height}
+              label={tool.name}
+            />
+          </span>
+          <span class="tool-wall__large--narrow">
+            <EquipmentFigure
+              kind={tool.kind}
+              scale={1.25}
+              half={HALF_SECTION_KINDS.includes(tool.kind)}
+              accent
+              width={tool.width}
+              height={tool.height}
+            />
+          </span>
         </div>
-        {measureOf(tool) && (
-          <div>
-            <dt>{TOOL_WALL.fields.measures}</dt>
-            <dd>{measureOf(tool)}</dd>
+        {/* TODO(valentin): the field names of the title block are drafts. */}
+        <dl class="tool-wall__block">
+          <div class="tool-wall__block-name">
+            <dt>
+              {TOOL_WALL.fields.piece} <span class="tool-wall__code">{tool.code}</span>
+            </dt>
+            <dd>{tool.name}</dd>
           </div>
-        )}
-        {tool.detail && (
+          {measureOf(tool) && (
+            <div>
+              <dt>{TOOL_WALL.fields.measures}</dt>
+              <dd>{measureOf(tool)}</dd>
+            </div>
+          )}
+          {tool.detail && (
+            <div>
+              <dt>{TOOL_WALL.fields.detail}</dt>
+              <dd>{tool.detail}</dd>
+            </div>
+          )}
           <div>
-            <dt>{TOOL_WALL.fields.detail}</dt>
-            <dd>{tool.detail}</dd>
+            <dt>{TOOL_WALL.fields.scale}</dt>
+            <dd>
+              <span class="tool-wall__scale--wide">{TOOL_WALL.scale}</span>
+              <span class="tool-wall__scale--narrow">{TOOL_WALL.scalePhone}</span>
+            </dd>
           </div>
-        )}
-        <div>
-          <dt>{TOOL_WALL.fields.scale}</dt>
-          <dd>
-            <span class="tool-wall__scale--wide">{TOOL_WALL.scale}</span>
-            <span class="tool-wall__scale--narrow">{TOOL_WALL.scalePhone}</span>
-          </dd>
-        </div>
-        {HALF_SECTION_KINDS.includes(tool.kind) && (
-          <div>
-            <dt>{TOOL_WALL.fields.view}</dt>
-            <dd>{TOOL_WALL.halfView}</dd>
-          </div>
-        )}
-      </dl>
-      <div class="tool-wall__text">
-        {tool.words.length > 0 ? (
-          tool.words.map((word) => (
+          {HALF_SECTION_KINDS.includes(tool.kind) && (
+            <div>
+              <dt>{TOOL_WALL.fields.view}</dt>
+              <dd>{TOOL_WALL.halfView}</dd>
+            </div>
+          )}
+        </dl>
+        <div class="tool-wall__text">
+          {tool.words.length > 0 ? (
+            tool.words.map((word) => (
+              <p>
+                {word.text}
+                {word.draft && <DraftTag />}
+              </p>
+            ))
+          ) : (
             <p>
-              {word.text}
-              {word.draft && <DraftTag />}
+              <span class="tag">{TOOL_WALL.noWords}</span>
             </p>
-          ))
-        ) : (
-          <p>
-            <span class="tag">{TOOL_WALL.noWords}</span>
-          </p>
-        )}
-        <p class="t-mono tool-wall__label">{TOOL_WALL.usedIn}</p>
-        {tool.uses.length > 0 ? (
-          <ul class="tool-wall__uses">
-            {tool.uses.map((use) => (
-              <li>
-                <a class="tool-wall__use" href={withBase(use.href)}>
-                  <span class="tag tag--code">{use.code}</span>
-                  <span class="visually-hidden">{use.name}</span>
-                  {use.steps.length > 0 && (
-                    <span class="tool-wall__steps">
-                      <span class="visually-hidden">Schritt</span> {use.steps.join(' ')}
-                    </span>
-                  )}
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p class="t-mono tool-wall__none">{TOOL_WALL.noUse}</p>
-        )}
-      </div>
-    </section>
-  ))}
+          )}
+          <p class="t-mono tool-wall__label">{TOOL_WALL.usedIn}</p>
+          {tool.uses.length > 0 ? (
+            <ul class="tool-wall__uses">
+              {tool.uses.map((use) => (
+                <li>
+                  <a class="tool-wall__use" href={withBase(use.href)}>
+                    <span class="tag tag--code">{use.code}</span>
+                    <span class="visually-hidden">{use.name}</span>
+                    {use.steps.length > 0 && (
+                      <span class="tool-wall__steps">
+                        <span class="visually-hidden">Schritt</span> {use.steps.join(' ')}
+                      </span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="t-mono tool-wall__none">{TOOL_WALL.noUse}</p>
+          )}
+        </div>
+      </section>
+    ))}
+  </div>
 </section>
 <Fragment set:html={`<style>${sheetCss}</style>`} />
 
@@ -320,9 +347,19 @@ const measureOf = (tool: (typeof tools)[number]) =>
     background-repeat: no-repeat;
   }
 
+  /* All sheets in one cell: the cell is as tall as the longest of them. */
+  .tool-wall__sheets {
+    display: grid;
+  }
+
   /* The data sheet (shown by the CSS written per piece above). */
   .tool-wall__sheet {
     --drawing-paper: var(--sheet);
+    grid-area: 1 / 1;
+    display: grid;
+    /* The switch is at once, also where reduced motion gives every property
+     * a 0.01ms transition (base.css): never two sheets for a frame. */
+    transition-property: none;
     grid-template-columns: 420px 300px minmax(0, 1fr);
     gap: 0 40px;
     align-items: start;
@@ -333,12 +370,34 @@ const measureOf = (tool: (typeof tools)[number]) =>
   }
 
   .tool-wall__large {
+    /* Rendered px per unit of the drawing (EquipmentFigure `scale`). */
+    --unit: 2.5px;
     display: flex;
+  }
+
+  .tool-wall__large > span {
+    line-height: 0;
   }
 
   .tool-wall__large--narrow,
   .tool-wall__scale--narrow {
     display: none;
+  }
+
+  /* A piece without measures is drawn in its own small frame. It gets the
+   * frame of the measured pieces (160 × 124 units, the piece on the axis
+   * x = 70 and the base line y = 96; its own frame ends 4 units below). */
+  .tool-wall__large--bare > span {
+    box-sizing: content-box;
+    justify-content: center;
+    align-items: flex-end;
+    width: calc(140 * var(--unit));
+    height: calc(100 * var(--unit));
+    padding: 0 calc(20 * var(--unit)) calc(24 * var(--unit)) 0;
+  }
+
+  .tool-wall__large--bare > .tool-wall__large--wide {
+    display: flex;
   }
 
   .tool-wall__block {
@@ -379,20 +438,31 @@ const measureOf = (tool: (typeof tools)[number]) =>
     text-transform: uppercase;
   }
 
+  /* Words at the top, "gebraucht in" at the foot of the sheet. */
   .tool-wall__text {
-    display: grid;
+    --use-row: 32px;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
     gap: 12px;
     margin-top: 6px;
   }
 
   .tool-wall__label {
-    margin-top: 10px;
+    margin-top: auto;
+    padding-top: 10px;
     font-size: 10px;
+  }
+
+  .tool-wall__uses,
+  .tool-wall__none {
+    min-height: calc(var(--use-rows) * var(--use-row));
   }
 
   .tool-wall__uses {
     display: grid;
     grid-template-columns: repeat(2, max-content);
+    align-content: start;
     gap: 0 22px;
     margin: 0;
     padding: 0;
@@ -432,14 +502,27 @@ const measureOf = (tool: (typeof tools)[number]) =>
 
   /* Laptops below 1200px: the sheet's text goes under the drawing and block. */
   @media (max-width: 1199px) {
+    /* The sheet is filled from the top; what is left of it stays blank. */
     .tool-wall__sheet {
       grid-template-columns: minmax(0, 1fr) 300px;
+      align-content: start;
       row-gap: 28px;
     }
 
     .tool-wall__text {
       grid-column: 1 / -1;
+      align-self: start;
       max-width: 68ch;
+    }
+
+    .tool-wall__label {
+      margin-top: 10px;
+      padding-top: 0;
+    }
+
+    .tool-wall__uses,
+    .tool-wall__none {
+      min-height: 0;
     }
 
     .tool-wall__plate {
@@ -456,8 +539,18 @@ const measureOf = (tool: (typeof tools)[number]) =>
     }
   }
 
-  /* Tablets: the title block goes under the large drawing. */
+  /* Tablets on their side: the title block stays beside the large drawing,
+   * narrower (side by side the sheets differ less in length, so the one size
+   * leaves less paper blank). */
   @media (max-width: 1023px) {
+    .tool-wall__sheet {
+      grid-template-columns: minmax(0, 1fr) 260px;
+      column-gap: 28px;
+    }
+  }
+
+  /* Upright tablets: no room beside the drawing, the title block goes under it. */
+  @media (max-width: 879px) {
     .tool-wall__sheet {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -530,6 +623,12 @@ const measureOf = (tool: (typeof tools)[number]) =>
       border-width: 0 0 var(--rule);
     }
 
+    /* A long sheet sets the size only while it is chosen (the CSS written
+     * per piece shows it). */
+    .tool-wall__sheet--long {
+      display: none;
+    }
+
     .tool-wall__large--wide,
     .tool-wall__scale--wide {
       display: none;
@@ -538,6 +637,18 @@ const measureOf = (tool: (typeof tools)[number]) =>
     .tool-wall__large--narrow,
     .tool-wall__scale--narrow {
       display: inline;
+    }
+
+    .tool-wall__large {
+      --unit: 1.25px;
+    }
+
+    .tool-wall__large--bare > .tool-wall__large--wide {
+      display: none;
+    }
+
+    .tool-wall__large--bare > .tool-wall__large--narrow {
+      display: flex;
     }
 
     .tool-wall__block {
