@@ -19,7 +19,7 @@ Keep this guideline at the top of every design document (it also opens `docs/DES
 
 ## Hard rules
 - **Language:** site content in German. All code, comments, commit messages, log output in English.
-- **Stack:** Astro (latest stable) + React islands only where interactive. Static output. Deploy target GitHub Pages (do not deploy; only prepare the workflow file).
+- **Stack:** Astro (latest stable); interactive parts run as small Astro scripts, there are no React islands. Static output. Deploy target GitHub Pages (do not deploy; only prepare the workflow file).
 - **No new design decisions.** If something is undefined, pick the most conservative option consistent with SPEC, note it in `progress.md` under "Assumptions", and move on.
 - **Texts:** never invent personal texts for Valentin. Use the placeholders from `content/` and mark them `TODO(valentin)`. Raw notes in `content/rohmaterial-aus-chat.md` are private input; never copy them verbatim onto the site and keep the file git-ignored.
 - **Anti AI look:** no gradients, glows, emoji, generic hero illustrations, Inter/system fonts, purple. Exception decided by Valentin (round 7): the light emboss (a subtle shadow) is allowed on the logo only; since 2026-12-22 also the colourless blind emboss of the mark on the sheet (F5a, second authenticity round). Cards are square (Z-04b; the round-7 rounded-card exception was struck by Valentin on 2026-12-22). Use the Hallmark skill if installed (`github.com/nutlope/hallmark`) for a final pass.
