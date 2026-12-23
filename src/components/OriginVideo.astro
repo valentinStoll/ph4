@@ -6,8 +6,11 @@
  * desktop, under them on the phone).
  *
  * Muted, autoplay, loop, playsinline, the poster as the first frame. The
- * source attaches only when the video comes near the viewport, and it pauses
- * when it leaves. Reduced motion: the poster stays; a tap plays the loop once.
+ * source attaches only when a quarter of the video is in view (Valentin,
+ * 2026-12-23: "Mühlenvideo erst laden, wenn man hinscrollt"; PF report P5:
+ * with a margin around the viewport it loaded on the first screen at 1280),
+ * and it pauses when it leaves. Reduced motion: the poster stays; a tap plays
+ * the loop once.
  *
  * Files in public/media/: <stem>.mp4 (H.264, the only format, round 7 block
  * 48) and <stem>-poster.jpg. Without the video the poster shows; without a
@@ -97,6 +100,8 @@ const label = `Die Mühle von ${name}`;
   import { REDUCED_MOTION_QUERY, onEachPageLoad } from '../lib/pageInit';
 
   const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
+  /** Share of the video in view before its source loads. */
+  const IN_VIEW_SHARE = 0.25;
 
   function attachSource(video: HTMLVideoElement) {
     if (video.dataset.loaded || !video.dataset.src) return;
@@ -112,17 +117,18 @@ const label = `Die Mühle von ${name}`;
     const video = root.querySelector<HTMLVideoElement>('video');
     if (!video) return;
 
-    // Autoplay while visible (not with reduced motion); load only near view.
+    // Load once a quarter is in view and autoplay (not with reduced motion);
+    // pause when it has left.
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (!entry.isIntersecting) {
+          video.pause();
+        } else if (entry.intersectionRatio >= IN_VIEW_SHARE) {
           attachSource(video);
           if (!reducedMotion.matches) video.play().catch(() => undefined);
-        } else {
-          video.pause();
         }
       },
-      { rootMargin: '200px 0px' },
+      { threshold: [0, IN_VIEW_SHARE] },
     );
     observer.observe(video);
 
