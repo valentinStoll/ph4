@@ -147,7 +147,8 @@ for (const isTouch of [false, true]) {
               const second = page
                 .locator('[data-recipe-option="plan"][aria-pressed="false"]')
                 .first();
-              if ((await second.count()) > 0 && (await second.isVisible())) {
+              const bakeModeOpen = (await page.locator('dialog[open]').count()) > 0;
+              if (!bakeModeOpen && (await second.count()) > 0 && (await second.isVisible())) {
                 await second.click();
                 await page.waitForTimeout(SETTLE_REDUCED_MS);
                 const planDir = join(outRoot, `${pageName(route)}-plan2`);
