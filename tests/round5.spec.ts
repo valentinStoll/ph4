@@ -52,9 +52,17 @@ test.describe('2. starter page', () => {
     const stage = page.locator('.starter-page__jar .starter-jar__stage').nth(1);
     await expect(stage.locator('.starter-jar__time')).toHaveText('3–6 h');
     await expect(stage.locator('.starter-jar__label')).toHaveText('verdoppelt, jetzt backen');
-    await expect(stage.locator('.starter-jar__stage-note:visible')).toHaveText(
-      'im winter eher 4–6 h',
+    // Valentin, 2026-12-23: the stage note only on wider screens, not on phones.
+    const phone = await page.evaluate(
+      () => matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)').matches,
     );
+    if (phone) {
+      await expect(stage.locator('.starter-jar__stage-note:visible')).toHaveCount(0);
+    } else {
+      await expect(stage.locator('.starter-jar__stage-note:visible')).toHaveText(
+        'im winter eher 4–6 h',
+      );
+    }
     const rows = page.locator('.starter-aside .starter-feed__row');
     await expect(rows).toHaveText([
       /Verhältnis\s*1:1:1/,

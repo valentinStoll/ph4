@@ -144,8 +144,10 @@ test.describe('starter /starter/', () => {
       { name: 'title', selector: '.page-hero__name' },
       { name: 'subtitle', selector: '.page-hero__subtitle' },
       { name: 'jar', selector: '.starter-jar [data-stipple-film]', text: false },
-      { name: 'jar note', selector: '.starter-jar .margin-note' },
-      { name: 'stage note', selector: '.starter-jar__stage-note' },
+      // On phones the jar shows no note (Valentin, 2026-12-23).
+      { name: 'jar note', selector: '.starter-jar .margin-note', min: 0 },
+      // Not on phones (Valentin, 2026-12-23); its text is checked in round5.spec.ts.
+      { name: 'stage note', selector: '.starter-jar__stage-note', min: 0 },
       { name: 'section notes', selector: '.starter-work__note', min: 2 },
       { name: 'merkhilfe rows', selector: '.starter-work__guide .starter-feed__row', min: 3 },
       { name: 'rhythm rows', selector: '.starter-jar__stage', min: 3 },

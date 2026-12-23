@@ -297,15 +297,10 @@ const markStyle = `--jar-wall: ${marks.wall}%; --jar-start: ${marks.start}%; --j
       font-size: min(28px, 7vw);
     }
 
-    /* Under the label: as wide as the label column, tip under its middle. */
+    /* No stage note on phones (Valentin, 2026-12-23): the rows look even
+     * without it, and the text under the jar says it again. */
     .starter-jar__stage :global(.starter-jar__stage-note--side) {
       display: none;
-    }
-
-    .starter-jar__stage :global(.starter-jar__stage-note--below) {
-      display: flex;
-      flex: 1 1 100%;
-      margin: -8px 0 0 calc(56px + var(--space-xs));
     }
   }
 
