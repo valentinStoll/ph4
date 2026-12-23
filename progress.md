@@ -2655,3 +2655,8 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Fixes for after H: B1 viewport-fit=cover missing (env(safe-area-inset) is 0 in Safari; PartsSheet, BakeMode), B2 Safari may ignore ascent/descent-override of the handwriting font (measure with check-safari.mjs), B4 scrollbar-width fallback (optional). B3 range media queries (iOS < 16.4) and B5/B6 noted only.
 - For Valentin (outside the sandbox): `PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node .shots/nacht/br/sweep.mjs webkit` (and firefox), `node scripts/check-safari.mjs webkit`; iPhone check list in the report.
 
+### PF performance/contrast/keyboard audit done (Opus, point 6 read-only)
+- fe7aae6 docs/nacht/pf-leistung.md. Lighthouse cannot run (port binding EPERM); Playwright slow-4G + 4x CPU instead. CLS <= 0.008, TBT 0; LCP home 390 4.85 s from the title reveal (design), recipes 3.2 s. axe 0 violations on 13 pages x 2 widths; keyboard: skip link, no traps, visible focus, Escape closes sheets.
+- Invisible fixes for after H/HP: P1 re-encode sheet-flour/sheet-kraft AVIF (larger than WebP; A/B shot first), P2 gzip the dot .bin data (or check Pages gzip after go-live), C1 filtered-out FAQ tab aria-disabled + skip in arrow keys, K3 bake mode returns focus on leave, P7 SVG <symbol>/<use> dedupe (2-4 h, probably after go-live).
+- For Valentin: K1 focus off-screen under the tall sticky parts list at 1280x800 (BR-03/04/05), P5 mill video 3.45 MB on /mehl/ desktop, P6 reveal LCP, B1 soft PDF preview / 404 loaf on retina, B2 BR-05 photos limited by originals, K2 tab order parts list before plan toggle.
+
