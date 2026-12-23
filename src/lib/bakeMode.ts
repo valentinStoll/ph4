@@ -32,7 +32,7 @@ import { initStepCarousels } from './stepCarousel';
 import { BOOKMARK_SET_EVENT } from './workPlanBookmark';
 import type { ResolvedStepUses } from './stepUses';
 
-// TODO(valentin): draft wording of the wake switch.
+// Words of the wake switch (approved by Valentin, 2026-12-23).
 const WAKE_LABELS = { off: 'bildschirm an lassen', on: 'bildschirm bleibt an' };
 /** A phone: its short side fits the landscape query (tablets never get the bake mode). */
 const PHONE_SHORT_SIDE_PX = 500;
@@ -200,7 +200,6 @@ export function initBakeMode(dialog: HTMLDialogElement): PageInitCleanup | void 
     const box = document.createElement('table');
     box.className = 'bake-mode__uses';
     const caption = box.createCaption();
-    // TODO(valentin): draft wording.
     caption.textContent = 'kommt jetzt rein';
     const body = box.createTBody();
     rows.forEach((row) => {

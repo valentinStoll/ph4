@@ -19,8 +19,6 @@
  * plan, flour and amount chosen on the page are in them. The quiet hint on
  * the page is in WorkPlan.astro.
  */
-import DraftTag from './DraftTag.astro';
-
 interface Props {
   title: string;
 }
@@ -43,7 +41,6 @@ const { title } = Astro.props;
       <span class="visually-hidden">Schritt zurück</span>
     </button>
     <div class="bake-mode__tools">
-      {/* TODO(valentin): draft wording of the switch and of "zur seite". */}
       <button
         type="button"
         class="bake-mode__tool bake-mode__awake focus-outline"
@@ -57,7 +54,6 @@ const { title } = Astro.props;
       <button type="button" class="bake-mode__tool bake-mode__leave focus-outline" data-bake-leave>
         zur seite
       </button>
-      <DraftTag class="bake-mode__draft" />
       <p class="visually-hidden" aria-live="polite" data-bake-pos></p>
     </div>
     <button type="button" class="bake-mode__next focus-outline" data-bake-next>
@@ -359,10 +355,6 @@ const { title } = Astro.props;
     background: var(--ink);
   }
 
-  .bake-mode__tools :global(.bake-mode__draft) {
-    margin-left: auto;
-  }
-
   /* A short phone on its side (iPhone SE): the number column and the gaps give way. */
   @media (max-width: 700px) {
     .bake-mode[open] {
@@ -388,10 +380,6 @@ const { title } = Astro.props;
 
     .bake-mode__tools {
       gap: 12px;
-    }
-
-    .bake-mode__tools :global(.bake-mode__draft) {
-      display: none;
     }
   }
 
