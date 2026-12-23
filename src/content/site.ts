@@ -8,18 +8,19 @@ import type { ScaleFactor } from '../lib/scaling';
 export const SITE_NOTES = {
   /** Margin note at the home page loaf, one entry per line (Valentin round 5). */
   loafNote: ['damit dein brot', 'genauso aufgeht'],
-  // TODO(valentin): confirm wording (from mockup)
+  // Valentin's text pass (2026-12-22, incoming/ph4-texte-gesamtstand.md part 5); no draft (2026-12-23).
   /** Closing line under the work steps, on the recipe page and (lowercase) on the PDF. */
   closing: 'Geh nach dem Teig, nicht nach der Uhr.',
-  // TODO(valentin): confirm wording
+  // Valentin's text pass (2026-12-22, incoming/ph4-texte-gesamtstand.md part 5); no draft (2026-12-23).
   /** Link preview card (og/default.jpg) for the home page and pages without own image. */
   // Round 12 ("·" list, 8): one meta part per line.
   ogDefault: { title: 'Sauerteig-Rezepte', meta: ['stückliste', 'arbeitsplan', 'zeitplan'] },
-  // TODO(valentin): confirm wording (copied from the approved 404 mockup, variant b)
-  /** 404 page. */
+  /** 404 page (from the approved 404 mockup, variant b). */
   notFound: {
+    // Title and lead: Valentin's text pass (2026-12-22, incoming/ph4-texte-gesamtstand.md part 5); no draft (2026-12-23).
     title: 'Diese Seite ist nicht aufgegangen.',
     lead: 'Passiert mir auch manchmal. Alle Rezepte, die funktionieren, findest du auf der Startseite.',
+    // TODO(valentin): confirm wording (not in the text pass).
     button: 'Zu allen Rezepten',
   },
 } as const;
@@ -32,7 +33,7 @@ export const META_DESCRIPTIONS = {
   home: 'Mein persönliches Sauerteig-Notizbuch. Wie ich backe, was ich gelernt habe und was dabei schiefgelaufen ist.',
   starter:
     'Das Herz jedes Sauerteigs. So füttere und lagere ich meinen Starter und halte ihn ohne großen Aufwand fit.',
-  // TODO(valentin): draft (Mehl-Seite, 2026-12-21).
+  // Valentin's text pass (2026-12-22, incoming/ph4-texte-gesamtstand.md part 5); no draft (2026-12-23).
   mehl: 'Woher meine Mehle kommen, welche Brote ich daraus backe und was du mit deinem Mehl heute backen kannst.',
 } as const;
 
@@ -77,16 +78,26 @@ export const ABOUT = {
  * Rough bake-time hint per scale factor, clearly an estimate (general rule of
  * thumb, not Valentin's measured times). Shown right after the bake time in the
  * work-plan step marked `bake: true`; none at 1× (the plan's time applies).
- * Neutral on loaf count: "2×" may be two loaves or one big one.
+ * At 2× the parts list says "2 laibe": two loaves baked one after the other.
  */
-// Valentin's text pass (2026-12-22): wording confirmed (the baker check of
-// the numbers is still open, docs part 3).
+// Valentin's text pass (2026-12-22): wording confirmed. Valentin, 2026-12-23,
+// after the baker check (docs/baecker-pruefung-2.md, question 3): 1.5× "10–15 min
+// länger", 2× the baker's draft.
 export const BAKE_TIME_HINTS: Partial<Record<ScaleFactor, string>> = {
   0.5: 'backzeit grob 10–15 min kürzer',
   0.75: 'backzeit etwas kürzer',
-  1.5: 'backzeit grob 10 min länger',
-  2: 'backzeit grob 15–20 min länger',
+  1.5: 'backzeit grob 10–15 min länger',
+  2: 'backzeit pro laib wie bei 1×. der zweite laib wartet im kühlschrank.',
 };
+
+/**
+ * Whether a bake-time hint is an estimate (it then ends in ", schätzung").
+ * The 2× hint is whole sentences with a full stop and no estimate: each loaf
+ * bakes as long as at 1×.
+ */
+export function isBakeTimeEstimate(hint: string): boolean {
+  return !hint.endsWith('.');
+}
 
 /**
  * The flour page /mehl/ (Valentin, 2026-12-21: "Die Seite soll eine flüssige
@@ -94,25 +105,23 @@ export const BAKE_TIME_HINTS: Partial<Record<ScaleFactor, string>> = {
  * a handwritten transition between two chapters, and the flour block on the
  * home page that leads there.
  *
- * TODO(valentin): every text here is a draft by the build agent ("entwurf"
- * on the page), except `title` (the menu item of the order) and
- * `homeBlock.link` (the old sheet head "Alles zum Mehl"). The chapter
- * headings are the words of the order.
+ * Every text here is in Valentin's text pass (2026-12-22, part 5), so none
+ * is a draft any more (Valentin, 2026-12-23: "Die Entwurfsmarken bei allen
+ * Texten aus meinem Dokument können weg."). The chapter headings are the
+ * words of the order.
  */
 export const FLOUR_PAGE = {
   /** Sheet code, in the scheme of ST-00 and BR-01 (assumption, see progress.md). */
   code: 'MH-00',
   title: 'Mehl',
-  // TODO(valentin): draft.
   intro:
     'Vom Korn zum Brot. Woher meine Mehle kommen, was ich daraus backe und was du mit deinem Mehl heute backen kannst.',
-  // TODO(valentin): draft (round 2: "oben kurz sagen, dass ich auf den
-  // Eiweißgehalt achte, damit man weiß, warum ich ihn angebe"); wording from
-  // Valentin's text pass (2026-12-22).
+  // Round 2: "oben kurz sagen, dass ich auf den Eiweißgehalt achte, damit man
+  // weiß, warum ich ihn angebe"; wording from Valentin's text pass (2026-12-22).
   protein:
     'Bei hellem Weizenmehl schaue ich vor allem auf den Eiweißgehalt, nicht auf die Type. Er steht bei jedem Mehl dabei.',
   chapters: {
-    // TODO(valentin): headings from the order, half sentences drafts.
+    // Headings from the order, half sentences from Valentin's text pass.
     origin: {
       id: 'herkunft',
       number: '01',
@@ -132,8 +141,8 @@ export const FLOUR_PAGE = {
       sub: 'wähl aus, welche Mehle du zu Hause hast, und sieh, was du damit backen kannst',
     },
   },
-  // TODO(valentin): drafts, in the hand (the transitions: intro → 01 → 02 → 03);
-  // first and last in the wording of Valentin's text pass (2026-12-22).
+  // In the hand (the transitions: intro → 01 → 02 → 03), Valentin's text pass
+  // (2026-12-22).
   transitions: {
     introToOrigin: 'zuerst das mehl selbst',
     originToMenu: 'aus diesen mehlen backe ich meine brote',
@@ -141,9 +150,9 @@ export const FLOUR_PAGE = {
   },
   /** The flour block on the home page, between the starter and the recipes. */
   homeBlock: {
-    // TODO(valentin): draft, in the pattern of "Erst der Starter".
+    // In the pattern of "Erst der Starter" (Valentin's text pass).
     heading: 'Dann das Mehl',
-    // TODO(valentin): draft; wording from Valentin's text pass (2026-12-22).
+    // Wording from Valentin's text pass (2026-12-22).
     sentence:
       'Welche Mehle ich benutze, was ich daraus backe und was du mit deinem Mehl backen kannst.',
     /** Valentin's old sheet head, now the way to the page. */

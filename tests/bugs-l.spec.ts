@@ -158,7 +158,8 @@ test.describe('B-103: bake-time hint below the note, ", schätzung" kept togethe
     expect(atOne.insideTarget).toBe(false);
     expect(atOne.afterNote).toBe(true);
     await page.locator('.recipe-aside [data-scale-toggle]').click();
-    for (const factor of ['0.5', '1.5', '2']) {
+    // 2× has no estimate any more (Valentin, 2026-12-23: "backzeit pro laib wie bei 1×").
+    for (const factor of ['0.5', '1.5']) {
       await page
         .locator(`.recipe-aside [data-recipe-option="factor"][data-value="${factor}"]`)
         .click();
@@ -186,8 +187,9 @@ test.describe('B-103: bake-time hint below the note, ", schätzung" kept togethe
         .locator('.plan-toggle button[data-recipe-option="plan"]')
         .evaluateAll((buttons) => buttons.map((button) => (button as HTMLElement).dataset.value!));
       for (const plan of plans) {
+        // At 2× the hint says "pro laib wie bei 1×" (Valentin, 2026-12-23), no estimate.
         const sheet = pdfSheetName(slug, plan, 2, defaultPlan);
-        expect(sheetText(sheet).includes('schätzung'), sheet).toBe(withHint);
+        expect(sheetText(sheet).includes('pro laib wie bei 1×'), sheet).toBe(withHint);
       }
     }
   });

@@ -5,7 +5,7 @@
  * same amounts, scaled sheet lines, bake-time hint, yield and basket words as
  * the recipe page. Nothing is worded here.
  */
-import { BAKE_TIME_HINTS, SITE_NOTES } from '../content/site';
+import { BAKE_TIME_HINTS, SITE_NOTES, isBakeTimeEstimate } from '../content/site';
 import { bakersFields, type BakersField } from './bakersFields';
 import { BREAD_KINDS, type BreadKind } from './breadDrawings';
 import { stripTodoMarker } from './draftText';
@@ -112,7 +112,7 @@ export function buildSheetModel({ entry, variantId, planId, factor = 1 }: SheetC
     const text = scaleStepText(line.text, factor);
     const withHint =
       bakeHint && step.bake && !text.includes('TODO(valentin)')
-        ? `${text}${SHEET_PART_SEPARATOR}${bakeHint}, schätzung`
+        ? `${text}${SHEET_PART_SEPARATOR}${bakeHint}${isBakeTimeEstimate(bakeHint) ? ', schätzung' : ''}`
         : text;
     return {
       phase: line.part,

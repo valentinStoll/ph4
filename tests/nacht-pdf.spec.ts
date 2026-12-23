@@ -116,9 +116,9 @@ aesthetikTest.describe('PDF test page', () => {
     // The oven of the ciabatta in one piece: no hand, no torn number.
     const kitchen = page.locator('[data-sample="kuechenblatt-br-07"]');
     await expect(kitchen.locator('.kb__hot').first()).toHaveText('240 °C');
-    // The estimate of the bake time at the double amount.
+    // The bake time at the double amount (Valentin, 2026-12-23: each loaf as at 1×).
     await expect(page.locator('[data-sample="taschenfalz-br-04-nacht-2x"]')).toContainText(
-      'schätzung',
+      'pro laib wie bei 1×',
     );
   });
 

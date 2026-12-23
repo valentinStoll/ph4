@@ -30,7 +30,7 @@
  * Several copies of a control (e.g. the 3.3 mobile sheet) stay in sync
  * because everything is applied to the whole root.
  */
-import { BAKE_TIME_HINTS } from '../content/site';
+import { BAKE_TIME_HINTS, isBakeTimeEstimate } from '../content/site';
 import { stripTodoMarker } from './draftText';
 import {
   formatBasket,
@@ -92,8 +92,13 @@ function renderRecipeState(root: HTMLElement, state: RecipeState) {
   const hintText = hint && stripTodoMarker(hint);
   root.querySelectorAll<HTMLElement>('[data-factor-hint]').forEach((element) => {
     element.hidden = !hintText;
-    // ", schätzung" stays on the line of the hint's end (B-103; round 12: comma).
-    element.textContent = hintText ? `${hintText},\u00A0schätzung` : '';
+    // ", schätzung" stays on the line of the hint's end (B-103; round 12: comma);
+    // none after the 2× sentences (Valentin, 2026-12-23).
+    element.textContent = !hintText
+      ? ''
+      : isBakeTimeEstimate(hintText)
+        ? `${hintText},\u00A0schätzung`
+        : hintText;
   });
   // A step whose wording follows the amount: put in the wording of this factor
   // (before the amounts below, so its grams are scaled like all others).

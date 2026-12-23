@@ -248,6 +248,11 @@ test.describe('BR-01', () => {
       await expect(hint).toHaveCount(1);
       if (factor === 1) {
         await expect(hint).toBeHidden();
+      } else if (factor === 2) {
+        // Valentin, 2026-12-23 (baker check 2, question 3): two loaves, each as at 1×.
+        await expect(hint).toHaveText(
+          'backzeit pro laib wie bei 1×. der zweite laib wartet im kühlschrank.',
+        );
       } else {
         await expect(hint).toContainText('schätzung');
         // Go-live: the hint is an unconfirmed estimate, shown without its TODO marker.
