@@ -21,7 +21,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| FQ (Fable, resumed) | live FAQ: draft C with lab-notebook sheet 3 | new FAQ components, then HomeLessons/FaqItem/faqTopics after T5 and M |
+| I6 (Opus) | integration of the night round, full suite green | everything listed in the I6 brief |
 
 ## Anfragen
 
@@ -31,6 +31,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| FQ (Fable) | live FAQ lab notebook (draft C, sheet 3) | f0878f1 |
 | HA (Fable) | all hands in one language + SPEC rule | bf50a36, 1a651db |
 | G (Fable) | 404 flat loaf with flour rings | b665ebc |
 | M Marken (Opus) | all draft marks off | 616a30d, 75e633f, 7c602fc, 44da14b, fb05db7, 6e76ce0, b45a697 |

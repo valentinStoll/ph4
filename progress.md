@@ -2608,3 +2608,10 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - For I6: red already at HEAD (not HA): step-graphics:188 br-05 night graphic 06 at step 100 vs expected 110 (T5 toast change), step-carousel:567 laptop. Manifest changes on all seven recipe index.html + CSS bundle. 11-fingerprobe.astro still has three TODO(valentin) comments from G. FQ's SPEC lines 111/124 left in the working tree.
 - Copies: $TMPDIR/ha, $TMPDIR/ha-old.
 
+### FQ live FAQ done (Fable, 04:40)
+- f0878f1 home FAQ "Was ich gelernt habe" is now the lab notebook (draft C, note sheet 3): four topic tabs, question list left, punched sheet right with the category in handwriting instead of "gelernt:"; section height = longest topic (no jump); phone: answer as a sheet from below with blue margin line + two punch holes; filter by script (empty topics fade, counters), #frage-... links select topic+question (phone opens the sheet), #fragen-<topic> selects the tab; no JS / print: all answers listed. New visible words: "schließen ×", "07 / 21".
+- Shots .shots/fehlersuche/fq/live-vorher-*, live-nachher-* (1512/1280/1024/768/390/360).
+- Tests rewritten for the new markup (faq-accordion, bugs-k, design, durchsicht, round5, regression selectors, nacht-equipment:90, aesthetik-2309/2312); ?stil=2402c tests describe.skip (variant has nothing left to style). e5:112 green on phone.
+- For I6: still red nacht-equipment :63/:103/:133 (test page data), regression baselines starter first screen / BR-01 plan / PDF BR-01, manifest. Dead leftovers .home-lessons__topic-heading in type.css:232, BaseLayout.astro:173, leverStyles.ts:80.
+- Copies: $TMPDIR/fq, scratchpad/fq/.
+
