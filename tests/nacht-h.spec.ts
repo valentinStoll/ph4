@@ -141,3 +141,115 @@ test.describe('home: tablets and low windows', () => {
     expect(wordmark.width).toBeGreaterThan(768 - 80 - 4);
   });
 });
+
+// Review HP (docs/nacht/hp-pruefung.md, 2026-12-23), findings S2, S3, S4, K1.
+
+test.describe('home FAQ on phones', () => {
+  test('S2: the list ends where the open topic ends, no hole above "Über pH4"', async ({
+    page,
+  }, testInfo) => {
+    test.skip(!testInfo.project.name.startsWith('mobile'), 'phone layout');
+    for (const width of [360, 390, 430, 700]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(basePath());
+      await page.evaluate(() => document.fonts.ready);
+      const measured = await page.evaluate(() => {
+        const open = document.querySelector('.lessons-stack__group:not([data-lessons-off])')!;
+        const off = [...document.querySelectorAll('.lessons-stack__group[data-lessons-off]')];
+        return {
+          listEnd: open.getBoundingClientRect().bottom,
+          stackEnd: document.querySelector('.lessons-stack')!.getBoundingClientRect().bottom,
+          hidden: off.map((group) => getComputedStyle(group).display),
+        };
+      });
+      expect(measured.hidden.length, `${width}px`).toBeGreaterThan(0);
+      expect(new Set(measured.hidden), `${width}px`).toEqual(new Set(['none']));
+      expect(measured.stackEnd - measured.listEnd, `${width}px`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test('S2: from 768px on the topics still lie on one another, a change of topic moves nothing', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'sets its own widths');
+    for (const width of [768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(basePath());
+      const displays = await page
+        .locator('.lessons-stack__group[data-lessons-off]')
+        .evaluateAll((groups) => groups.map((group) => getComputedStyle(group).display));
+      expect(displays.length, `${width}px`).toBeGreaterThan(0);
+      expect(displays, `${width}px`).not.toContain('none');
+    }
+  });
+});
+
+test.describe('home: headings in the first screen', () => {
+  test('S3: "Erst der Starter" shows without scrolling when it lies in the lowest tenth', async ({
+    page,
+  }, testInfo) => {
+    test.skip(!testInfo.project.name.startsWith('mobile'), 'phone layout');
+    await page.setViewportSize({ width: 430, height: 900 });
+    await page.goto(basePath());
+    await page.evaluate(() => document.fonts.ready);
+    const heading = page.locator('.home-starter__heading');
+    const box = (await heading.boundingBox())!;
+    // The case of the finding: wholly on the first screen, under the observer's line.
+    expect(box.y + box.height).toBeLessThanOrEqual(900);
+    expect(box.y + box.height).toBeGreaterThan(900 * 0.9);
+    await expect(heading).toHaveAttribute('data-revealed', '');
+    await expect(heading).toHaveAttribute('data-reveal-done', '', { timeout: 4000 });
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+});
+
+test.describe('home: the starter stages on narrow tablets', () => {
+  test('S4: 768 to 879px every time stands over its name; from 880px every stage is one line', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'sets its own widths');
+    await page.goto(basePath());
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [768, 800, 850, 879, 880, 900, 1023]) {
+      await resize(page, width, 800);
+      const rows = await page.locator('.home-starter .starter-jar__stage').evaluateAll((stages) =>
+        stages.map((stage) => {
+          const time = stage.querySelector('.starter-jar__time')!.getBoundingClientRect();
+          const label = stage.querySelector('.starter-jar__label')!.getBoundingClientRect();
+          return {
+            stacked: label.top >= time.bottom - 1,
+            sameLeft: Math.abs(label.left - time.left) < 1,
+          };
+        }),
+      );
+      expect(rows, `${width}px`).toHaveLength(3);
+      for (const row of rows) {
+        expect(row.stacked, `${width}px`).toBe(width < 880);
+        if (width < 880) expect(row.sameLeft, `${width}px`).toBe(true);
+      }
+    }
+  });
+});
+
+test.describe('flour page: blend names', () => {
+  test('K1: "Weizen + Dinkel" stays together, the wording is unchanged', async ({
+    page,
+  }, testInfo) => {
+    test.skip(!testInfo.project.name.startsWith('mobile'), 'phone layout');
+    await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(`${basePath()}mehl/`);
+    await page.evaluate(() => document.fonts.ready);
+    const link = page.locator('[data-overview-bread]', { hasText: 'Dunkel mit Weizen + Dinkel' });
+    await expect(link).toHaveCount(1);
+    expect(await link.evaluate((element) => element.textContent)).toContain(
+      'Weizen\u00a0+\u00a0Dinkel',
+    );
+    // Two lines: "Dunkel mit" and "Weizen + Dinkel", never "+ Dinkel" alone.
+    const lines = await link.evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
+    });
+    expect(lines).toBeLessThanOrEqual(2);
+  });
+});

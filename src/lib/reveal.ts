@@ -67,12 +67,24 @@ function getObserver(): IntersectionObserver {
   return observer;
 }
 
+/**
+ * Whether the element lies wholly in the viewport right now. Such an element
+ * reveals at once on load: the observer waits until a heading is a tenth of
+ * the viewport inside, so a heading in the lowest tenth of the first screen
+ * stayed blank until the first scroll (review HP S3, 2026-12-23: "Erst der
+ * Starter" at 430 × 900).
+ */
+function isWhollyInView(element: HTMLElement): boolean {
+  const box = element.getBoundingClientRect();
+  return box.height > 0 && box.top >= 0 && box.bottom <= window.innerHeight;
+}
+
 /** Binds one `[data-reveal]` element; the cleanup stops pending work. */
 function bindReveal(element: HTMLElement): PageInitCleanup | void {
   if (!motionAllowed() || !('IntersectionObserver' in window)) {
     return reveal(element);
   }
-  if (element.dataset.reveal === 'load') {
+  if (element.dataset.reveal === 'load' || isWhollyInView(element)) {
     // Next frame, so the hidden start state has been painted once.
     let cleanup: PageInitCleanup | void;
     const frame = requestAnimationFrame(() => {

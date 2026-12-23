@@ -40,7 +40,7 @@
 import { getImage } from 'astro:assets';
 import PhotoPlaceholder from './PhotoPlaceholder.astro';
 import '../styles/menu-card.css';
-import { glueUnits } from '../lib/typography';
+import { glueBlend, glueUnits } from '../lib/typography';
 import { resolvePhoto } from '../lib/photos';
 import { withBase } from '../lib/url';
 import { splitIntoColumns } from '../lib/menuColumns';
@@ -136,7 +136,7 @@ const columns = splitIntoColumns(cards, (card) => 1 + card.rows.length);
                     </span>
                     <span class="menu-card__value overview-bread">
                       <a class="overview-bread__link" href={row.href} data-overview-bread>
-                        {row.bread}
+                        {glueBlend(row.bread)}
                       </a>
                       <button
                         type="button"

@@ -467,6 +467,22 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
     white-space: nowrap;
   }
 
+  /* Narrow tablets (768 to 879px): the column of the stage rows is narrower
+   * than the longest row (time, gap and "Verdoppelt, jetzt backen" need
+   * 432px), so one rule for all three: the time stands over its name. Before,
+   * each row broke on its own and the three looked different (review HP S4,
+   * 2026-12-23). */
+  @media (min-width: 768px) and (max-width: 879px) and (min-height: 501px) {
+    .home-starter__full :global(.starter-jar__stage) {
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .home-starter__full :global(.starter-jar__time) {
+      flex-basis: auto;
+    }
+  }
+
   @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
     /* Starter: heading and sentence first, then jar, stage rows and the
      * button (the jar's text column dissolves into its grid). */

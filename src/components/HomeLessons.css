@@ -758,6 +758,15 @@
 
 /* ---------- Phones ---------- */
 @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+  /* Phones: one column, the list ends where the open topic ends. A topic
+     that is not open leaves the flow, so no hole stays under a short topic
+     (review HP S2, 2026-12-23: 240 to 290px of nothing under topic 01). On
+     wider screens the topics keep lying on one another: there the answer
+     sheet beside them sets the height and a change of topic moves nothing. */
+  .lessons-stack__group[data-lessons-off] {
+    display: none;
+  }
+
   .home-lessons {
     padding: var(--section-gap) 0;
   }

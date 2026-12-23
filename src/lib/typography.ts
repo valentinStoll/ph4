@@ -3,6 +3,15 @@ const NBSP = ' ';
 const WORD_JOINER = '⁠';
 
 /**
+ * Keeps the two flours of a blend together ("Weizen + Dinkel"), so a name
+ * that needs two lines never leaves "+ Dinkel" alone on the second (review
+ * HP K1, 2026-12-23). Typographic only, the wording is untouched.
+ */
+export function glueBlend(text: string): string {
+  return text.replaceAll(' + ', `${NBSP}+${NBSP}`);
+}
+
+/**
  * Keeps a number and its unit on one line ("30 %", "250 °C", "2 h") and keeps
  * ranges together ("30–40 %"): replaces the plain space between a digit and a
  * short unit with a non-breaking space and glues "number–number" with a word
