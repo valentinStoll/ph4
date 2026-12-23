@@ -2668,3 +2668,8 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - SPEC to record: type plate fluid 768-1024; sieve film always + diagram from 1200; phone wordmark note points at the lead.
 - Next: HP (Opus) reviewer by screenshots; in parallel FX (Opus) invisible/clear fixes from SP/OG/PF in files H did not touch.
 
+### HP review done (Opus, point 2b)
+- e1b262c docs/nacht/hp-pruefung.md. No must-fix, no regression vs before, no horizontal scroll at any width. 6 should, 8 could (most already before H).
+- H (Fable, resumed) fixes S2 (home FAQ phone gap under topic 01), S3 (first-screen reveal at 430x900), S4 (starter stage rows 768-899 one rule), K1 (/mehl/ nbsp "Weizen + Dinkel"), K7 (bake mode bottom padding) + SPEC rules. FX also does K6 (bake-mode scripted focus without full frame) and S5 (datenschutz space).
+- For Valentin (morning report): S1 hide the starter plaque on phones (HP: yes), S6 loaf note on landscape tablet 1024x768 touch (does "Tablet" include landscape?), K2 centre the capped wordmark 900-1023, K3 recipe photo height 640-767 (scale only, never crop), K4 step drawing size jump at 856/1304, K5 feeding pictures two-up from 360 (HP: yes), K8 home landscape lead column. H's question 2 sieve rule: HP says fine.
+

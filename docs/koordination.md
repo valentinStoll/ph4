@@ -21,7 +21,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| HP (Opus) | point 2b reviewer by screenshots, read-only | docs/nacht/hp-pruefung.md |
+| H (Fable, resumed) | HP findings S2 S3 S4 K1 K7 + SPEC rules | HomeLessons.css, reveal.ts, home starter rows, FlourOverview, BakeMode.astro CSS, SPEC |
 | FX (Opus) | clear fixes from SP/OG/PF | datenschutz.astro, content/recipes+faq commas, BaseLayout og meta, homeLessons.ts, bakeMode.ts, textures |
 
 ## Anfragen
@@ -32,6 +32,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| HP (Opus) | point 2b review | e1b262c |
 | H (Fable) | point 2 responsive pass | 414d6fd … 7bcc9f1 |
 | PF (Opus) | point 6 audit phase 1 | fe7aae6 |
 | BR (Opus) | point 3 browser check phase 1 | ba3404f |
