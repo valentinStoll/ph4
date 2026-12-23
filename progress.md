@@ -2801,3 +2801,9 @@ Assumptions
 ### Overlap sweep (ue) done (a138fd14, 3924832c)
 - Assumption (reported to Valentin): with the Saatenbrot parts-list fix (emboss padding 12px on lists under 340px), the word "Kruste" prints slightly over the light blind emboss at 1024px, as the existing rule already allows for long names.
 - Dress rehearsal 2 started on 3924832c (report: docs/nacht/gp2-generalprobe.md).
+
+### Dress rehearsal 2 passed, ready to push (2026-12-23 evening)
+- GP2 (docs/nacht/gp2-generalprobe.md, 275bd627, d29a260e): all gates clean, suite 6712 passed / 4 known flakes, no site bug; three stale test-page expectations fixed.
+- Privacy scan of all commits since the history rewrite (f0326bb4..HEAD, messages and added lines, rules of the rewrite): nothing found, no rewrite needed.
+- docs/livegang.md: go-live order with "repo public before Pages", PDF address and build size notes fixed (16b214de and the next commit).
+- main (c4c0847) is an ancestor of design/aesthetik: fast-forward possible. Final domain build of HEAD: exit 0, 150 PDFs, no warnings, check 0/0/0, test:content ok.
