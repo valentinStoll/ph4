@@ -8,12 +8,17 @@
 //   node scripts/loaf-oven-spring.mjs              writes the two site files (V-B)
 //   node scripts/loaf-oven-spring.mjs a            writes V-A for the test page
 //   node scripts/loaf-oven-spring.mjs b --strip F  also writes a frame strip to F (PNG)
+//   node scripts/loaf-oven-spring.mjs --flat       writes only loaf-flat.webp (the 404)
 //
 // Site files (public/assets/):
 //   loaf-oven-spring.bin  every dot of the drawing with its path, for
 //                         src/lib/ovenSpringLoaf.ts
 //   loaf-baked.webp       the baked loaf as a still (reduced motion, no script,
-//                         404, link preview)
+//                         link preview)
+//   loaf-flat.webp        the same loaf as it comes out when it has not risen:
+//                         low, spread, the score still shut, no ear (the 404
+//                         page; Valentin, 2026-12-23: "einfach der Laib von der
+//                         Startseite, wie er nicht aufgegangen ist")
 // V-A, the other variant, stays on the test page only
 // (src/aesthetik/laib/assets/loaf-a.bin and .webp).
 //
@@ -32,7 +37,7 @@
 // diagonally, the cap all floured, a dark rough burst, flour that cracks open
 // on the wall as the skin stretches (also oval.jpg), a forked notch at the end.
 //
-// Nothing here runs in a build: the four files are committed.
+// Nothing here runs in a build: the five files are committed.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -116,6 +121,8 @@ const FRAME_H = 581;
 const INK = [10, 10, 10]; // --ink
 const DOT_RADIUS = 1.2;
 const DURATION_MS = 7000;
+// The stills keep 32 steps of coverage at the dots' edges: a third smaller, no visible difference.
+const STILL_ALPHA_STEPS = 31;
 
 const ELEVATION = (V.elevation * Math.PI) / 180;
 const SIN_E = Math.sin(ELEVATION);
@@ -977,9 +984,10 @@ const randomBoardPoint = () => ({
 /**
  * Throws darts level by level: a dot of a level keeps the level's distance
  * to every dot before it, so the dots up to any level are evenly spread.
- * `whereOf` gives the frame position the distance is measured at, or null.
+ * `whereOf` gives the frame position the distance is measured at, or null;
+ * `toneOf` how dark the drawing gets at a point.
  */
-function throwDarts({ grid, sources, whereOf, levels = LEVELS }) {
+function throwDarts({ grid, sources, whereOf, levels = LEVELS, toneOf = darkestTone }) {
   const dots = [];
   for (const level of levels) {
     const spacing = spacingForShade(level);
@@ -989,7 +997,7 @@ function throwDarts({ grid, sources, whereOf, levels = LEVELS }) {
         const point = draw();
         const where = whereOf(point);
         if (!where || !grid.isFree(where[0], where[1], spacing)) continue;
-        if (darkestTone(point) < level) continue;
+        if (toneOf(point) < level) continue;
         grid.add(where[0], where[1]);
         dots.push({ point, level });
       }
@@ -999,6 +1007,62 @@ function throwDarts({ grid, sources, whereOf, levels = LEVELS }) {
 }
 
 console.log(`variant ${NAME}: ${LEVELS.length} levels`);
+
+// ───────── the loaf that did not rise (404) ─────────
+// The same model in one state of its own, not a moment of the bake: the dough
+// has spread instead of rising (lower and wider than it went in), the score
+// has hardly opened and nothing lifted an ear, but the crust is baked. Its
+// dots are thrown for this state alone; nothing moves.
+if (process.argv.includes('--flat')) {
+  const FLAT_SHAPE = { length: 12.3, width: 10.8, height: 3.7, girth: 1.05, tilt: RAW_TILT };
+  const FLAT_STATE = { shape: FLAT_SHAPE, open: 0.05, ear: 0, brown: 1, rise: 0, t: 0.12 };
+  const FLAT_MARGIN = 6; // px of paper round the drawing
+  const FLAT_DARKER = 1.3;
+  const flatPosition = (point) => {
+    const spot = place(point, FLAT_SHAPE, FLAT_STATE.open, FLAT_STATE.ear);
+    return spot && spot.seen ? [spot.sx, spot.sy] : null;
+  };
+  // `toneAt` is divided by how much closer the dots lie than on the baked loaf; these dots lie here.
+  const flatTone = (point) => {
+    const tone = toneAt(point, FLAT_STATE);
+    if (point.kind === 'board' || tone === 0) return tone;
+    // So flat a loaf lies almost all in the light: a little darker, or it is no body.
+    const { squeeze } = place(point, FLAT_SHAPE, FLAT_STATE.open, FLAT_STATE.ear);
+    return Math.min(0.96, (FLAT_DARKER * tone) / squeeze);
+  };
+  const flatDots = [
+    ...throwDarts({
+      grid: new DotGrid(),
+      sources: [
+        { draw: randomSkinPoint, share: 1 },
+        { draw: randomBloomPoint, share: 0.1 },
+      ],
+      whereOf: flatPosition,
+      toneOf: flatTone,
+    }),
+    ...throwDarts({
+      grid: new DotGrid(),
+      sources: [{ draw: randomBoardPoint, share: 0.35 }],
+      whereOf: (point) => [point.sx, point.sy],
+      toneOf: flatTone,
+    }),
+  ].map(({ point }) => (point.kind === 'board' ? [point.sx, point.sy] : flatPosition(point)));
+  const reach = DOT_RADIUS + FLAT_MARGIN;
+  const left = Math.floor(Math.min(...flatDots.map(([x]) => x)) - reach);
+  const top = Math.floor(Math.min(...flatDots.map(([, y]) => y)) - reach);
+  const width = Math.ceil(Math.max(...flatDots.map(([x]) => x)) + reach) - left;
+  const height = Math.ceil(Math.max(...flatDots.map(([, y]) => y)) + reach) - top;
+  const alpha = new Float32Array(width * height);
+  for (const [x, y] of flatDots) stampDot(alpha, width, height, x - left, y - top, DOT_RADIUS);
+  alpha.forEach((value, index) => {
+    alpha[index] = Math.round(value * STILL_ALPHA_STEPS) / STILL_ALPHA_STEPS;
+  });
+  await sharp(toRgba({ alpha, width, height }), { raw: { width, height, channels: 4 } })
+    .webp({ lossless: true, effort: 6 })
+    .toFile(join(OUT, 'loaf-flat.webp'));
+  console.log(`loaf-flat.webp written: ${flatDots.length} dots, ${width} x ${height} px`);
+  process.exit(0);
+}
 // 1. Everything that shows on the baked loaf, spaced on the baked loaf.
 const bakedGrid = new DotGrid();
 const bakedPosition = (point) => {
@@ -1239,21 +1303,23 @@ function drawFrame(t, scale = 1) {
       x -= openHere * record.open[0] * OPEN_UNIT + earHere * record.ear[0] * EAR_UNIT;
       y -= openHere * record.open[1] * OPEN_UNIT + earHere * record.ear[1] * EAR_UNIT;
     }
-    const cx = x * scale;
-    const cy = y * scale;
-    const x0 = Math.max(0, Math.floor(cx - radius - 1));
-    const x1 = Math.min(width - 1, Math.ceil(cx + radius + 1));
-    const y0 = Math.max(0, Math.floor(cy - radius - 1));
-    const y1 = Math.min(height - 1, Math.ceil(cy + radius + 1));
-    for (let py = y0; py <= y1; py++) {
-      for (let px = x0; px <= x1; px++) {
-        const coverage = clamp(radius + 0.5 - Math.hypot(px + 0.5 - cx, py + 0.5 - cy));
-        const index = py * width + px;
-        if (coverage > alpha[index]) alpha[index] = coverage;
-      }
-    }
+    stampDot(alpha, width, height, x * scale, y * scale, radius);
   }
   return { alpha, width, height };
+}
+/** One dot into an alpha layer. */
+function stampDot(alpha, width, height, cx, cy, radius) {
+  const x0 = Math.max(0, Math.floor(cx - radius - 1));
+  const x1 = Math.min(width - 1, Math.ceil(cx + radius + 1));
+  const y0 = Math.max(0, Math.floor(cy - radius - 1));
+  const y1 = Math.min(height - 1, Math.ceil(cy + radius + 1));
+  for (let py = y0; py <= y1; py++) {
+    for (let px = x0; px <= x1; px++) {
+      const coverage = clamp(radius + 0.5 - Math.hypot(px + 0.5 - cx, py + 0.5 - cy));
+      const index = py * width + px;
+      if (coverage > alpha[index]) alpha[index] = coverage;
+    }
+  }
 }
 function toRgba({ alpha, width, height }, background) {
   const rgba = Buffer.alloc(width * height * 4);
@@ -1273,8 +1339,6 @@ function toRgba({ alpha, width, height }, background) {
   return rgba;
 }
 
-// The still keeps 32 steps of coverage at the dots' edges: a third smaller, no visible difference.
-const STILL_ALPHA_STEPS = 31;
 const bakedFrame = drawFrame(1);
 bakedFrame.alpha.forEach((value, index) => {
   bakedFrame.alpha[index] = Math.round(value * STILL_ALPHA_STEPS) / STILL_ALPHA_STEPS;

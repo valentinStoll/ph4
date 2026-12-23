@@ -39,17 +39,32 @@ test('404 shows heading, text and a button to the recipes, and is noindex', asyn
   await expect(page.locator('h1')).not.toHaveText('Diese Seite ist nicht aufgegangen.');
 });
 
-// N4-09 "Soll und Ist" (Valentin, 2026-12-22: "N4-09 umsetzen"): the still of
-// the baked loaf lies flat (45 %) under the dashed outline it should have had.
-test('404 loaf is flattened under its dashed outline, and static', async ({ page }) => {
+// Valentin, 2026-12-23: "Die Soll-Ist-Zeichnung auf der 404-Seite kommt weg.
+// Stattdessen einfach der Laib von der Startseite, wie er nicht aufgegangen
+// ist." The loaf is a drawing of its own (loaf-flat.webp), flatter than the
+// home page's loaf (900 by 581), shown in its own proportion, and it is a still.
+test('404 loaf is the flat loaf, undistorted and static', async ({ page }) => {
   await page.goto(NOT_FOUND);
+  const loaf = page.locator('.not-found__drawing img');
+  await expect(loaf).toHaveAttribute('src', /assets\/loaf-flat\.webp$/);
+  const shown = await loaf.evaluate(async (image: HTMLImageElement) => {
+    await image.decode();
+    const box = image.getBoundingClientRect();
+    return {
+      natural: image.naturalWidth / image.naturalHeight,
+      stated: Number(image.getAttribute('width')) / Number(image.getAttribute('height')),
+      drawn: box.width / box.height,
+    };
+  });
+  expect(shown.stated).toBeCloseTo(shown.natural, 3);
+  expect(shown.drawn).toBeCloseTo(shown.natural, 1);
   const drawing = page.locator('.not-found__drawing');
-  const transform = (await drawing.locator('image').getAttribute('transform')) ?? '';
-  expect(transform).toMatch(/scale\([\d.]+ [\d.]+\)/);
-  const [, x, y] = /scale\(([\d.]+) ([\d.]+)\)/.exec(transform)!;
-  expect(Number(y) / Number(x)).toBeCloseTo(0.45, 3);
-  await expect(drawing.locator('.drawing__hidden')).toHaveCount(1);
-  await expect(drawing.locator('animate, animateTransform')).toHaveCount(0);
+  await expect(drawing.locator('canvas, animate, animateTransform')).toHaveCount(0);
+  expect(
+    await drawing.evaluate((root) =>
+      [root, ...root.querySelectorAll('*')].every((node) => node.getAnimations().length === 0),
+    ),
+  ).toBe(true);
 });
 
 test('unknown path is answered with the 404 page', async ({ page }) => {

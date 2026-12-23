@@ -140,13 +140,16 @@ test('N4-08: three zeros on the privacy page', async ({ page }) => {
   ]);
 });
 
-test('N4-09: the 404 is a measured drawing, soll and ist', async ({ page }) => {
+// N4-09 "Soll und Ist" is gone (Valentin, 2026-12-23: "Die Soll-Ist-Zeichnung auf der
+// 404-Seite kommt weg. Stattdessen einfach der Laib von der Startseite, wie er nicht
+// aufgegangen ist."): the drawing is the flat loaf alone, without a word.
+test('the 404 shows the loaf that did not rise, no soll and ist', async ({ page }) => {
   await page.goto(`${BASE}404.html`);
   const drawing = page.locator('.not-found__drawing');
   await expect(drawing).toBeVisible();
-  await expect(drawing.locator('.not-found__label')).toHaveText(['soll', 'ist']);
-  await expect(drawing.locator('.drawing__hidden')).toHaveCount(1);
-  await expect(drawing.locator('image')).toHaveAttribute('href', `${BASE}assets/loaf-baked.webp`);
+  await expect(drawing.locator('img')).toHaveAttribute('src', `${BASE}assets/loaf-flat.webp`);
+  await expect(drawing).toHaveText('');
+  await expect(drawing.locator('svg, .not-found__label, .drawing__hidden')).toHaveCount(0);
 });
 
 test('N8-08: the Impressum is a title block', async ({ page }) => {
