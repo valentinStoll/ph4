@@ -28,8 +28,20 @@
  *   plan does not fit (`data-sheet-note`), and sets `data-sheet-compact`
  *   when the right column does not fit.
  *
- * White paper, no texture: it prints on a home printer in black and white,
- * and nothing runs into the unprintable edge.
+ * White paper: it prints on a home printer in black and white, and nothing
+ * runs into the unprintable edge.
+ *
+ * In the style of the site (Valentin, 2026-12-23: "Gusseisen auch im PDF
+ * einbauen. Generell das PDF dem Stil angleichen, wo es sinnvoll ist."):
+ * - Cast iron as on the recipe page: the title is cast (iron in the letters
+ *   under the dark wash, G-6) and the head of the parts list is iron with
+ *   the flour dust on it (G-4, T-10). Two small grey JPEGs
+ *   (scripts/make-sheet-iron.mjs), about 25 kB per PDF. Everything else is
+ *   print and stays ink: under about 40px no texture shows.
+ * - Every rule is ink (Z-04): 2px where a part begins, 1px between rows.
+ *   On paper these are the wide and the narrow line of a drawing (0.5 and
+ *   0.25 mm).
+ * - The code over the title is stencilled, as in the head of the page.
  */
 import BreadDrawing from '../flour-finder/BreadDrawing.astro';
 import HandDigits from '../HandDigits.astro';
@@ -252,7 +264,6 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
     border-bottom: 2px solid var(--ink);
   }
 
-  .za__code,
   .za__label,
   .za__columns,
   .za__number,
@@ -268,8 +279,14 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
     letter-spacing: var(--track-mono);
   }
 
+  /* Stencilled, as the code in the head of the recipe page. */
   .za__code {
-    font-size: 11px;
+    font-family: var(--font-stencil);
+    font-weight: 900;
+    font-size: 15px;
+    line-height: 1;
+    letter-spacing: var(--track-name);
+    text-transform: uppercase;
   }
 
   .za__title {
@@ -280,6 +297,18 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
     letter-spacing: var(--track-name);
     text-transform: uppercase;
     white-space: nowrap;
+  }
+
+  /* G-6: the title is cast. The iron lies inside the letters under the dark
+   * wash of the page titles (baked into the cut), so it stays black and as
+   * legible as ink; where the browser cannot clip to the glyphs it is ink. */
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .za__title {
+      background: url('/assets/textures/sheet-iron-title.jpg') 0 0 / 640px 84px no-repeat var(--ink);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
   }
 
   .za__subtitle {
@@ -323,10 +352,11 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
     align-items: start;
   }
 
-  /* Thin rule from the number column on; a phase opens with the full ink rule. */
+  /* Z-04: every rule is ink. The narrow rule from the number column on; a
+   * phase opens with the wide rule over the whole row. */
   .za__step > :global(span) {
     padding: 4px 0 5px;
-    border-top: 1px solid var(--rule-soft-sheet);
+    border-top: 1px solid var(--ink);
   }
 
   .za__step > .za__phase {
@@ -335,7 +365,7 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
 
   .za__step--phase > :global(span),
   .za__step--phase > .za__phase {
-    border-top: 1.5px solid var(--ink);
+    border-top: 2px solid var(--ink);
   }
 
   .za__phase {
@@ -378,7 +408,7 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
 
   .za__closing {
     padding-top: 8px;
-    border-top: 1.5px solid var(--ink);
+    border-top: 2px solid var(--ink);
     font-family: var(--font-hand);
     font-size: 20px;
     line-height: 1.05;
@@ -439,7 +469,9 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
     justify-content: space-between;
     align-items: baseline;
     padding: 6px 10px 5px;
-    background: var(--ink);
+    /* G-4, T-10: cast iron with the flour dust on it, as the head of the
+     * parts list on the recipe page. */
+    background: url('/assets/textures/sheet-iron-head.jpg') 0 0 / 240px 36px no-repeat var(--ink);
     color: #fff;
     font-family: var(--font-display);
     font-weight: 900;
@@ -460,7 +492,7 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
     column-gap: 8px;
     align-items: baseline;
     padding: 3px 10px;
-    border-bottom: 1px solid var(--rule-soft-sheet);
+    border-bottom: 1px solid var(--ink);
     font-size: 12px;
     line-height: 1.25;
   }

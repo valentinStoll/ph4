@@ -255,10 +255,11 @@ const legendStep = Math.min(104, width / (view.legend.length + 1));
     stroke-width: 1;
   }
 
+  /* Lettering of the drawing, no plaque, as on the bar of the recipe page
+   * (Valentin, 2026-12-23: "Die Plaketten auf dem Balken sehen noch off aus.
+   * Dem Stil anpassen."): the fill is left out around the words, no frame. */
   .sheet-schedule__chip rect {
     fill: #fff;
-    stroke: var(--ink);
-    stroke-width: 0.75;
   }
 
   .sheet-schedule__chip text,
@@ -269,7 +270,6 @@ const legendStep = Math.min(104, width / (view.legend.length + 1));
 
   .sheet-schedule__chip--night rect {
     fill: var(--ink);
-    stroke: none;
   }
 
   .sheet-schedule__chip--night text {

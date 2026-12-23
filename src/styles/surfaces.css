@@ -1,7 +1,8 @@
 /*
  * Surfaces and rules of the site (night round, built in 2026-12-22 from
- * Valentin's decisions). Imported by global.css only, so the PDF sheets
- * (which import tokens.css alone) keep their own greys and paper.
+ * Valentin's decisions). Imported by global.css only: the PDF sheets import
+ * tokens.css alone and bring their own white paper, ink rules and cuts of the
+ * cast iron (src/components/pdf/DrawingSheet.astro).
  *
  *   Z-04  every rule is ink: 2px where a part begins or a thing is framed,
  *         1px between rows (/aesthetik/nacht/zwanzig-prozent/).
