@@ -2497,3 +2497,8 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 ### W follow-up done (Fable)
 - f810e81 /mehl/ chapter 01 back to the dotted leader with protein at the right edge (as before 359527d); chapter 02 without leader, description 10 px below the top line (phone 6 px), fixed 32 px gutter between mix and bread name (tested for all 12 rows at 8 widths). .menu-card__leader in surfaces.css is in use again. W saw HEAD not building (BR-05 night step 100 "1–2 cm" at 0.5×) with T5's fix uncommitted in stepDrawings.ts; T5 committed it in f118aac.
 
+### P round 2 done (Fable)
+- d2d3392 "objekt" field as an iron plate with dust and light letters (sheet-iron-plate.jpg 19 kB; no frame/rivets, field 44 px). 296a15d tip as a hand note with arrow under its step, marked "tipp:" (BR-01–04 basket step, BR-05 knead with butter, BR-06 pot with oil, BR-07 tip onto the bench; keyword in sheetTips.ts, fallback last step before the oven), separate tip line gone, tip TODOs removed; fitting priority in src/lib/sheetNotes.ts: starter, autolyse, salt, coil folds, recipe-specific notes, tip last; notes come back if space frees. Tip on all 150 sheets once. PDFs max 158 kB, all 19.0 MB.
+- Question for Valentin: toast knead step shows the tip and his butter note ("in 3 häppchen") together, both about butter — keep?
+- Open: npm run check 2 errors on HEAD from T5's tag rename in src/aesthetik/nacht/erster-eindruck/boards/FaqRegister.astro (sent to T5); SPEC §8; CONTENT-LICENSE sheet-iron-*.jpg; previews/baselines. Copies p, p-before, p-tools, p-build0–6.log, p-audit*.txt, p-texte-before.md.
+
