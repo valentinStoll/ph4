@@ -21,6 +21,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
+| V1 (Fable) | home loaf note off the loaf, home bread titles in iron, microscope caption on one line | HomeIntro.astro, home recipe list, surfaces.css, CultureField/starter caption |
 | FQ (Fable) | four FAQ layout drafts A–D on aesthetik test pages | src/aesthetik/ (new), tests/fehlersuche-fq.spec.ts |
 | Z (Fable) | schedule bar plaques in the site's style | ScheduleBar*.astro, ScheduleBar.css, ScheduleChip.astro |
 | W (Fable) | /mehl/ flour rows without stub leaders; tool wall centring and steady box | flour row component(s), ToolWall.astro |
