@@ -2360,3 +2360,8 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 ### K3 done (Fable, read-only)
 - FAQ 16 "Wie wird das Brot fluffiger?": no sentence wrong. Sentence 2 holds only for light wheat flour (highest protein on /mehl/ is a wholegrain spelt, 14.2 g); proposal "… ein eiweißreicheres helles Weizenmehl gebracht." Optional, only if his experience: "…, allen voran die Gare." Review $TMPDIR/k3-frage16.md (copy in scratchpad). → Valentin decides.
 
+### R done (Opus)
+- b7226e5 FAQ 05 "Welches Equipment benutze ich?" and 18 "Der Schnitt saß zu weit an der Seite." out. The tool wall's equipment list moved word for word to "Was brauche ich am Anfang?" (link "Alle Teile mit Maßen: Equipment ↑" only there now); numbers 01–21; groups 4/5/6/6; filter 5/6/6; content.config requires an answer text; faq-accordion, tool-wall, nacht-equipment specs and two aesthetik night pages point to #frage-was-brauche-ich-am-anfang; TEXTE.md regenerated (1685 texts).
+- bb1dbcf docs/entwurfsmarken-liste.md: 51 entries. Visible "entwurf": 4 (pot note on VARDAGEN and Le Creuset, FAQ equipment link line, bake-mode "bildschirm an lassen"/"zur seite"); 1 HTML comment TODO on /starter/; nothing for screen readers, nothing in PDFs; 6–47 draft in source without mark; 48–51 marks that can appear later. Shown to Valentin for approval; nothing removed yet.
+- Red already on HEAD (10): regression starter first screen, PDF full page, BR-01 work plan; design.spec:305 title-block__object 16 vs 20 px (likely U's head). Home FAQ/equipment baselines change. Copies fehlersuche-r, fehlersuche-r-head, scratchpad/pdftool, pdftext, npmcache.
+

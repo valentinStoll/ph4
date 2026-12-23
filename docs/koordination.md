@@ -24,7 +24,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 | FQ (Fable) | four FAQ layout drafts A–D on aesthetik test pages | src/aesthetik/ (new), tests/fehlersuche-fq.spec.ts |
 | Z (Fable) | schedule bar plaques in the site's style | ScheduleBar*.astro, ScheduleBar.css, ScheduleChip.astro |
 | W (Fable) | /mehl/ flour rows without stub leaders; tool wall centring and steady box | flour row component(s), ToolWall.astro |
-| R (Opus) | FAQ 05 and 18 out; list of all draft marks (docs/entwurfsmarken-liste.md) | faq/general.md, FAQ counts/tests, docs/entwurfsmarken-liste.md |
 | U Umbrüche (Fable) | recipe head with the longer names, line-break pass on all pages (phones first) | src/pages/rezepte/[slug].astro head, ObjectTag/PageHero styles, above-the-fold/einbau-e1 specs |
 
 ## Anfragen
@@ -35,6 +34,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| R (Opus) | FAQ 05 and 18 out, draft mark list (51 entries) | b7226e5, bb1dbcf |
 | K3 Bäcker (Fable) | FAQ 16 check: correct, "helles Weizenmehl" proposed | none ($TMPDIR/k3-frage16.md) |
 | P (Fable) | cast iron and site style on PDF sheet A | 15945c6 |
 | KO Abgleich (Opus) | read-only consistency pass, 19 findings | none (report $TMPDIR/ko-bericht.md) |
