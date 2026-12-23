@@ -2481,3 +2481,9 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 ### FQ round 2 done (Fable)
 - 0d9be74 four note-sheet variants of draft C on /aesthetik/nacht/faq/#zettel-1..4: 1 torn top edge (ink line) + hand "gelernt:"; 2 taped to the wall, a second sheet peeking out; 3 squared lab notebook with four punched holes (CSS mask) and a blue margin line; 4 tear-off form with perforation and title-block fields (thema/art/blatt). Sheet 40 px below the topic boxes; reading field fixed; phone: sheet from below without the details. Recommendation 1, second 3. New words (TODO): "gelernt:", "thema", "art", "blatt". Shots .shots/fehlersuche/fq/zettel-*. Manifest unchanged. Copy fq.
 
+
+### Answers to U (Valentin, 2026-12-23 ~04:50, verbatim)
+> Antworten zu U:
+> - Lange Brotnamen am Handy: zweizeilig in voller Größe passt.
+> - 320 px brauchen wir nicht. Es reicht, wenn die Seite auf iPhones ab dem iPhone 12 und auf gängigen Android- und Google-Geräten passt, also ab 360 px Breite. Das gilt auch für die Nachtaufgabe.
+> - Backmodus: Lange Schritte dürfen scrollen.
