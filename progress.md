@@ -2319,3 +2319,35 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Mechanical for I6: export-texts hardcoded texts stale (bake hints, home flour sentence, /mehl/ texts, "ag" column) → read from site.ts/DrawingSheet; 2× sheet bake line: sheetModel.ts:107 strips "backzeit " only for estimates; ciabatta sheet autolyse line lacks "noch ohne starter + salz"; draft: true atop faq/general.md and flours.yaml (check against part 5 first); baguette draft nits.
 - For Valentin: total durations vs his rule (BR-01/02 overnight 23 h vs 22 h, BR-04 24 vs 23, BR-05 21 vs 20); FAQ bulk "etwa 50 %" vs focaccia/ciabatta +70 %; toast tin names and sizes (kastenform 21,5 × 12 / höhe 11 / 21,5 cm × 11 cm); akklimatisieren vs stückgare; toast "(ab kneten)"; "bei 250 °C vorheizen" vs "auf"; Mittags/Nachmittags; cooling "2 h" vs "mind. 2 h"; flour label order T55/T65 in the finder; BR-04 soaker after 45 min although it cools ~1 h; PDF titles variant names (confirm); "1 laib" vs "1 Toastbrot" case. Check: BR-07 overnight fridge drawn 16 h vs mean 14 h.
 
+### Fehlersuche, FAQ, Reste (Valentin, 2026-12-23, verbatim)
+> Fehlersuche, allgemeine Punkte:
+> - "damit dein brot genauso aufgeht": Der Text liegt über dem Laib und überschneidet sich mit ihm, so kann man ihn nicht gut lesen.
+> - "der starter unter dem mikroskop": nicht umbrechen, wenn es nicht unbedingt nötig ist.
+> - Mehl-Seite (Screenshot): Die gepunkteten Striche stören, gerade die ganz kurzen. Das sieht noch nicht gut aus.
+> - Auf der Rezeptseite ist der Titel des Brotes in Gusseisen, auf der Startseite nicht. Auch auf der Startseite einbauen.
+> - Gusseisen auch im PDF einbauen. Generell das PDF dem Stil angleichen, wo es sinnvoll ist.
+> - Zeitplan (Screenshot): Die Plaketten auf dem Balken sehen noch off aus. Dem Stil anpassen.
+> - Equipment: Starterglas, Klinge und Küchenmaschine sind irgendwie rechts an der Box ausgerichtet, die anderen Teile sitzen mittiger. Außerdem springt die helle Box stark, wenn man verschiedene Teile auswählt. Lieber eine große lassen. Im schlimmsten Fall so, dass sie weniger springt, also bei mehreren Teilen gleich bleibt und nur bei manchen springt.
+>
+> FAQ:
+> - Frage 18 "Der Schnitt saß zu weit an der Seite" raus. Den Text habe ich so nie freigegeben.
+> - Frage 05 "Welches Equipment benutze ich?" raus. Das Equipment steht direkt darüber.
+> - Frage 16: Lass aus Bäckersicht prüfen, ob die Antwort stimmt.
+>
+> Fingerprobe: Sie bleibt nur in den Plänen "An einem Tag". Frage dazu: Steht sie im Moment auch beim Toast?
+>
+> Reste vor dem Livegang: Alles wie "entwurf" oder TODO soll von der Seite weg, sie geht jetzt live und soll hübsch sein. "foto folgt" bleibt, das ist ein Hinweis für die Besucher. Bevor du die Marken entfernst, zeig mir eine Liste aller Stellen, die noch als Entwurf markiert sind, jeweils mit dem Text und wo er steht. Ich gebe sie dann frei oder ändere sie.
+>
+> FAQ-Section überarbeiten (mit Fable):
+> Mich stören zwei Dinge. Wenn man mehrere Fragen aufklappt, verschiebt sich die Seite extrem nach unten. Und die dünnen Spalten sind zum Lesen echt nervig.
+>
+> Bau mir vier kurze Entwürfe im Stil meiner Seite, damit ich mir ein Bild machen kann:
+> - Layout A: Alle Fragen stehen links als Liste, nach den vier Gruppen sortiert. Die Antwort der gewählten Frage erscheint rechts in einem festen, breiten Lesefeld. Die Liste bleibt dabei stehen.
+> - Layout B: Oben wählt man eine der vier Gruppen. Darunter stehen nur die Fragen dieser Gruppe in einer breiten Spalte. Die Antwort klappt unter der Frage auf, und es ist immer nur eine offen.
+> - Zwei weitere Vorschläge von dir.
+>
+> Die Fragen 05 und 18 sind dabei schon raus.
+
+(Screenshots: /mehl/ flour finder rows with dotted leaders; schedule bar plaques "starter über nacht", "stockgare 4–5 h", "auskühlen 2 h"; home FAQ with 05 and 18 open.)
+- Fingerprobe check (orchestrator): it is only in the "tag" plans of BR-01–04 (step "Stückgare im Gärkorb"), not in the toast, not in night plans, not in the FAQ. Q16 = "Wie wird das Brot fluffiger?".
+
