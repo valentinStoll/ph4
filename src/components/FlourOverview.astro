@@ -285,6 +285,25 @@ const columns = splitIntoColumns(cards, (card) => 1 + card.rows.length);
     }
   }
 
+  /* Phones: a name too long for its line breaks inside itself and the eye
+   * stays beside it (at 360px the eye of "Dunkel mit Weizen + Dinkel" stood
+   * alone on a second line; night task H, 2026-12-23). */
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    .overview-bread:has(.overview-bread__eye:not([hidden])) {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+    }
+
+    .overview-bread__link {
+      min-width: 0;
+    }
+
+    .overview-bread__eye {
+      flex: none;
+    }
+  }
+
   .overview-bread__eye svg {
     fill: none;
     stroke: currentColor;
