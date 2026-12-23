@@ -28,6 +28,9 @@ recommendedPlan: nacht
 # text pass (part 4), no draft any more (Valentin, 2026-12-23).
 # Valentin's text pass (2026-12-22, incoming/ph4-texte-gesamtstand.md part 4): steps, times,
 # hand notes and schedules. Work plan and schedule show the same times; step texts only part-times.
+# Valentin, 2026-12-23 (answer 22): the soaker is made before the dough work starts
+# (drawn 15 min before the autolyse), about 1 h passes until it goes in.
+# "gärkorb großzügig bemehlen" stays at the step that puts the dough into the basket.
 plans:
   - id: nacht
     label: Über Nacht
@@ -36,7 +39,7 @@ plans:
     steps:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter raus, füttern", duration: "5 min" }
       - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h", note: "ich setze immer deutlich mehr an. wenn ich 120 g brauche, mache ich etwa 200 g. im glas bleibt immer was hängen, und so reicht es noch für den nächsten starter." }
-      - { phase: Mittags, text: "30 g Leinsamen mit 60 g kochendem Wasser übergießen und quellen lassen (Quellstück). Nach etwa 1 h ist es kalt genug für den Teig. Du kannst es auch schon am Vorabend machen, dann kommt es abgekühlt in den Kühlschrank.", pdf: "30 g leinsamen mit 60 g kochendem wasser (quellstück), nach etwa 1 h kalt genug", duration: "5 min", note: "leinsamen müssen vorher quellen, sonst ziehen sie dem teig das wasser." }
+      - { phase: Mittags, text: "30 g Leinsamen mit 60 g kochendem Wasser übergießen und quellen lassen (Quellstück), noch bevor der Teig losgeht. Bis es in den Teig kommt, vergeht etwa 1 h, dann ist es kalt genug. Du kannst es auch schon am Vorabend machen, dann kommt es abgekühlt in den Kühlschrank.", pdf: "30 g leinsamen mit 60 g kochendem wasser (quellstück), vor dem teig, nach etwa 1 h kalt genug", duration: "5 min", note: "leinsamen müssen vorher quellen, sonst ziehen sie dem teig das wasser." }
       - { phase: Mittags, text: "Mehl und Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "mehl + wasser mischen (autolyse), noch ohne starter + salz", duration: "45 min", note: "autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein." }
       - { phase: Mittags, text: "Starter einarbeiten.", pdf: "starter einarbeiten", duration: "" }
       - { phase: Mittags, text: "Salz, das abgekühlte Quellstück und 20 g Hanfsamen einarbeiten. Der Teig wirkt kurz zerrissen, das gibt sich beim Falten.", pdf: "salz, quellstück + 20 g hanfsamen einarbeiten", duration: "", note: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." }
@@ -57,11 +60,11 @@ plans:
         - { from: 22.67, to: 35.67, kind: fridge, label: kühlschrank, duration: "12–14 h" }
         - { from: 35.67, to: 36.47, kind: oven, label: ofen, duration: "45–50 min" }
         - { from: 36.47, to: 38.47, kind: cool, label: auskühlen, duration: "2 h" }
-      ticks: [0, 12.5, 16, 16.75, 17.25, 17.75, 18.25, 18.75, 22, 22.67, 34.92, 35.67]
+      ticks: [0, 12.5, 15.75, 16, 16.75, 17.25, 17.75, 18.25, 18.75, 22, 22.67, 34.92, 35.67]
       notes:
         - { at: 0, text: "starter raus, füttern", row: 0, align: left }
         - { at: 12.5, text: "nochmal füttern", row: 1, align: left }
-        - { at: 16, text: "quellstück ansetzen, mehl + wasser mischen", row: 2, align: left }
+        - { at: 15.75, text: "quellstück ansetzen, mehl + wasser mischen", row: 2, align: left }
         - { at: 16.75, text: "starter + salz + saaten rein", row: 0, align: left }
         - { at: 17.75, text: "dehnen & falten", row: 1, align: left }
         - { at: 22, text: "formen", row: 2, align: left }
@@ -74,7 +77,7 @@ plans:
     steps:
       - { phase: Vorabend, text: "Starter aus dem Kühlschrank nehmen und füttern.", pdf: "starter raus, füttern", duration: "5 min" }
       - { phase: Morgens, text: "Starter füttern, etwas mehr ansetzen als das Rezept braucht (so bleibt genug für einen frischen Starter übrig), warten, bis er verdoppelt ist.", pdf: "starter füttern, etwas mehr ansetzen, bis verdoppelt", duration: "3–6 h", note: "ich setze immer deutlich mehr an. wenn ich 120 g brauche, mache ich etwa 200 g. im glas bleibt immer was hängen, und so reicht es noch für den nächsten starter." }
-      - { phase: Morgens, text: "30 g Leinsamen mit 60 g kochendem Wasser übergießen und quellen lassen (Quellstück). Nach etwa 1 h ist es kalt genug für den Teig. Du kannst es auch schon am Vorabend machen, dann kommt es abgekühlt in den Kühlschrank.", pdf: "30 g leinsamen mit 60 g kochendem wasser (quellstück), nach etwa 1 h kalt genug", duration: "5 min", note: "leinsamen müssen vorher quellen, sonst ziehen sie dem teig das wasser." }
+      - { phase: Morgens, text: "30 g Leinsamen mit 60 g kochendem Wasser übergießen und quellen lassen (Quellstück), noch bevor der Teig losgeht. Bis es in den Teig kommt, vergeht etwa 1 h, dann ist es kalt genug. Du kannst es auch schon am Vorabend machen, dann kommt es abgekühlt in den Kühlschrank.", pdf: "30 g leinsamen mit 60 g kochendem wasser (quellstück), vor dem teig, nach etwa 1 h kalt genug", duration: "5 min", note: "leinsamen müssen vorher quellen, sonst ziehen sie dem teig das wasser." }
       - { phase: Morgens, text: "Mehl und Wasser mischen und ruhen lassen (Autolyse). Starter und Salz kommen noch nicht dazu.", pdf: "mehl + wasser mischen (autolyse), noch ohne starter + salz", duration: "45 min", note: "autolyse lasse ich meistens weg. der starter kommt bei mir direkt mit rein." }
       - { phase: Mittags, text: "Starter einarbeiten.", pdf: "starter einarbeiten", duration: "" }
       - { phase: Mittags, text: "Salz, das abgekühlte Quellstück und 20 g Hanfsamen einarbeiten. Der Teig wirkt kurz zerrissen, das gibt sich beim Falten.", pdf: "salz, quellstück + 20 g hanfsamen einarbeiten", duration: "", note: "das salz gebe ich meistens direkt vor dem ersten falten dazu. das verteilt sich dann schon." }
@@ -96,11 +99,11 @@ plans:
         - { from: 21.17, to: 22.67, kind: dough, label: stückgare, duration: "1–2 h" }
         - { from: 22.67, to: 23.47, kind: oven, label: ofen, duration: "45–50 min" }
         - { from: 23.47, to: 25.47, kind: cool, label: auskühlen, duration: "2 h" }
-      ticks: [0, 11, 14.5, 15.25, 15.75, 16.25, 16.75, 17.25, 20.5, 21.17, 21.92, 22.67]
+      ticks: [0, 11, 14.25, 14.5, 15.25, 15.75, 16.25, 16.75, 17.25, 20.5, 21.17, 21.92, 22.67]
       notes:
         - { at: 0, text: "starter raus, füttern", row: 0, align: left }
         - { at: 11, text: "nochmal füttern", row: 1, align: left }
-        - { at: 14.5, text: "quellstück ansetzen, mehl + wasser mischen", row: 2, align: left }
+        - { at: 14.25, text: "quellstück ansetzen, mehl + wasser mischen", row: 2, align: left }
         - { at: 15.25, text: "starter + salz + saaten rein", row: 0, align: left }
         - { at: 16.25, text: "dehnen & falten", row: 1, align: left }
         - { at: 20.5, text: "formen", row: 2, align: left }
