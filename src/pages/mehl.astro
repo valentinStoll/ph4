@@ -176,12 +176,13 @@ const chapters = [origin, menu, finder];
    *                lengths are the diagram's (src/lib/sieveDiagram.ts): the
    *                column's centre from the right edge and the top of its
    *                words from the bottom edge, wide and medium layout.
-   *   1024–1199px  not shown (nor loaded: StippleFilm fetches its dots near
-   *                the view only): the narrow diagram stands upright, the
-   *                kernel over the columns, and leaves no place at a sieve.
-   *   below 1024px the head's drawing, where the diagram is not shown: at
-   *                the right edge of the head, the rim of the sieve on the
-   *                top of the code; the intro ends left of it. */
+   *   below 1200px the head's drawing; the diagram is not shown: at the
+   *                right edge of the head, the rim of the sieve on the top
+   *                of the code; the intro ends left of it.
+   * One order for every width (night task H, Valentin 2026-12-23: "achte
+   * darauf, ab wann was verschwindet"): the film is always there, the
+   * diagram from 1200px on. Before, the film left at 1200px and came back
+   * at 1024px, where the upright diagram left. */
   .flour-page :global(.page-hero__text) {
     --head-film-width: 148px;
     --head-film-height: calc(var(--head-film-width) * 572 / 480);
@@ -205,12 +206,10 @@ const chapters = [origin, menu, finder];
   }
 
   @media (max-width: 1199px), (max-height: 500px) {
-    .flour-page :global(.flour-page__film) {
+    .flour-page :global(.page-hero__end:has(.flour-page__sieve)) {
       display: none;
     }
-  }
 
-  @media (max-width: 1023px) {
     .flour-page :global(.page-hero__text) {
       --head-film-width: 190px;
     }
@@ -219,7 +218,6 @@ const chapters = [origin, menu, finder];
       top: calc(-0.063 * var(--head-film-height));
       right: calc(-0.03 * var(--head-film-width));
       bottom: auto;
-      display: block;
     }
 
     .flour-page__intro {

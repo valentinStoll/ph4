@@ -259,8 +259,14 @@ const [starterLeadBefore, starterLeadAfter] = HOME_INTRO.starterLead.split(
   }
 
   @media (min-width: 768px) and (max-width: 1023px) and (min-height: 650px) {
+    /* As wide as the row, but never larger than the first screen can hold
+     * with the whole loaf and its measure (a low, wide window; an upright
+     * tablet is tall enough for the full width). */
     .home-front {
-      --wm: calc(100cqw / 1.44);
+      --wm: min(
+        calc(100cqw / 1.44),
+        calc((100svh - 190px) / (var(--loaf-y) + var(--loaf-w) * 581 / 900))
+      );
       --front-note-end: calc(var(--front-loaf-end) + 126px);
     }
 

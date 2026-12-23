@@ -85,13 +85,12 @@ const { heading, sentence, link } = FLOUR_PAGE.homeBlock;
     list-style: none;
   }
 
+  /* Every place keeps its gutter, the last one too: five equal places, five
+   * equal bags (without it the last bag came out larger than the others
+   * where the places are narrower than a bag, 1100 to about 1250px). */
   .home-flour-block__place {
     padding-right: var(--bag-gutter);
     border-bottom: var(--rule) solid var(--ink);
-  }
-
-  .home-flour-block__place:last-child {
-    padding-right: 0;
   }
 
   @media (max-width: 1099px) {
@@ -127,10 +126,6 @@ const { heading, sentence, link } = FLOUR_PAGE.homeBlock;
       grid-template-columns: repeat(3, calc(var(--bag-width) + var(--bag-gutter))) minmax(0, 1fr);
       row-gap: 20px;
       padding-top: 10px;
-    }
-
-    .home-flour-block__place:last-child {
-      padding-right: var(--bag-gutter);
     }
 
     .home-flour-block__place:nth-child(3) {

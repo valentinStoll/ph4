@@ -73,17 +73,22 @@ const routes = option('routes')
       .filter(Boolean)
       .map((route) => basePath() + route.replace(/^\/+/, ''))
   : [...discoverRoutes({ distDir }).filter(isLivePage), `${basePath()}gibt-es-nicht/`];
-const sizeFilter = option('sizes')?.split(',');
-
-const variants = [
-  ...UPRIGHT_SIZES.map(([width, height]) => ({
-    width,
-    height,
-    touch: width <= PHONE_MAX_WIDTH,
-    mark: '',
-  })),
-  ...TOUCH_SIZES.map(([width, height]) => ({ width, height, touch: true, mark: '-touch' })),
-].filter(({ width, height }) => !sizeFilter || sizeFilter.includes(`${width}x${height}`));
+const upright = ([width, height]) => ({
+  width,
+  height,
+  touch: width <= PHONE_MAX_WIDTH,
+  mark: '',
+});
+const touch = ([width, height]) => ({ width, height, touch: true, mark: '-touch' });
+/** `--sizes`: any sizes, "WxH" (a phone up to 767px wide) or "WxHt" (always touch). */
+const variants = option('sizes')
+  ? option('sizes')
+      .split(',')
+      .map((size) => {
+        const [width, height] = size.replace(/t$/, '').split('x').map(Number);
+        return size.endsWith('t') ? touch([width, height]) : upright([width, height]);
+      })
+  : [...UPRIGHT_SIZES.map(upright), ...TOUCH_SIZES.map(touch)];
 
 const SETTLE_MS = 2200;
 const SETTLE_REDUCED_MS = 350;
@@ -107,19 +112,19 @@ const pageName = (route) => (route.endsWith('gibt-es-nicht/') ? '404' : routeSlu
 
 let shots = 0;
 const failures = [];
-for (const touch of [false, true]) {
+for (const isTouch of [false, true]) {
   for (const reduced of firstOnly ? [false] : [true, false]) {
-    const group = variants.filter((variant) => variant.touch === touch);
+    const group = variants.filter((variant) => variant.touch === isTouch);
     if (group.length === 0) continue;
     // One browser per context: a single-process Chromium dies with its context.
     const browser = await chromium.launch({ args: CHROMIUM_ARGS });
     try {
       const context = await browser.newContext({
-        userAgent: (touch ? devices['Pixel 7'] : devices['Desktop Chrome']).userAgent,
+        userAgent: (isTouch ? devices['Pixel 7'] : devices['Desktop Chrome']).userAgent,
         viewport: { width: group[0].width, height: group[0].height },
         deviceScaleFactor: 1,
-        isMobile: touch,
-        hasTouch: touch,
+        isMobile: isTouch,
+        hasTouch: isTouch,
         reducedMotion: reduced ? 'reduce' : 'no-preference',
       });
       await serveDist(context, { distDir });
@@ -159,7 +164,7 @@ for (const touch of [false, true]) {
             failures.push(`${route} ${name}: ${error.message.split('\n')[0]}`);
           }
         }
-        console.log(`${touch ? 'touch' : 'mouse'} ${reduced ? 'full' : 'first'} ${route}`);
+        console.log(`${isTouch ? 'touch' : 'mouse'} ${reduced ? 'full' : 'first'} ${route}`);
       }
     } finally {
       await browser.close().catch(() => {});
