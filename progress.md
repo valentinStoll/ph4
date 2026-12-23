@@ -2532,3 +2532,5 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Plan: read-only preparation in parallel where it touches no shared files (8 README draft in a new file, 4 recipe maths audit as a report, 7 meta audit, 5 spelling audit); fixes go in order after the integration. Decisions for Valentin collect in docs/morgenbericht-2026-12-23.md.
 - Valentin (~05:35): "wait. noch nicht mit dem nachtprogramm anfangen. erst wenn ich das go gebe" → RD and RM stopped right after their start (nothing committed). The night programme waits for his go; only the running tasks T5, M, FQ continue.
 
+- Valentin (~05:40, verbatim): "Kurz zur Reihenfolge: Macht erst die laufenden Aufgaben fertig (T5, M, FAQ, G) und führ dann alles zusammen, mit der vollen Testsuite. Sag mir Bescheid, wenn ich mir alles auf localhost:4321 ansehen kann. Das Nachtprogramm ab Punkt 2 startet erst, wenn ich das Go gebe."
+- Order: wait for T5, M, FQ (G done) → I6 integration with the full suite → tell Valentin to look on localhost:4321 → wait for his go for night items 2–10.
