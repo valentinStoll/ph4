@@ -35,8 +35,10 @@
  * einbauen. Generell das PDF dem Stil angleichen, wo es sinnvoll ist."):
  * - Cast iron as on the recipe page: the title is cast (iron in the letters
  *   under the dark wash, G-6) and the head of the parts list is iron with
- *   the flour dust on it (G-4, T-10). Two small grey JPEGs
- *   (scripts/make-sheet-iron.mjs), about 25 kB per PDF. Everything else is
+ *   the flour dust on it (G-4, T-10). The field "objekt" of the title block
+ *   is an iron plate with light letters, like the type plate of the starter
+ *   (G-1; Valentin, 2026-12-23: "Ja, die Eisenplatte bitte."). Three small
+ *   grey JPEGs (scripts/make-sheet-iron.mjs), about 45 kB per PDF. Everything else is
  *   print and stays ink: under about 40px no texture shows.
  * - Every rule is ink (Z-04): 2px where a part begins, 1px between rows.
  *   On paper these are the wide and the narrow line of a drawing (0.5 and
@@ -567,8 +569,12 @@ const loneLast = fields.filter((field) => !('wide' in field)).length % 2 === 1;
     grid-column: 1 / -1;
   }
 
+  /* G-1: the object stands on an iron plate with the flour dust on it,
+   * light letters, as on the type plate of the starter. */
   .za__field--object {
     position: relative;
+    background: url('/assets/textures/sheet-iron-plate.jpg') 0 0 / 240px 60px no-repeat var(--ink);
+    color: #fff;
   }
 
   .za__field-label {
