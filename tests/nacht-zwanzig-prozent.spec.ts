@@ -171,9 +171,11 @@ aesthetikTest.describe('lever test page', () => {
         .evaluate((el) => getComputedStyle(el).textWrap);
     await expect.poll(() => wrap('.work-plan__step-text')).toContain('pretty');
     expect(await wrap('h2')).toContain('balance');
-    // The same words as before: the lever changes line breaks only.
+    // The same words as before: the lever changes line breaks only. Since K4
+    // (2026-12-23, Valentin: "die ausgeglichenen Umbrüche passen") the site
+    // wraps the step text pretty itself, so it stays pretty without the lever.
     await page.locator('[data-zp-set="none"]').click();
-    await expect.poll(() => wrap('.work-plan__step-text')).not.toContain('pretty');
+    await expect.poll(() => wrap('.work-plan__step-text')).toContain('pretty');
   });
 
   aesthetikTest(

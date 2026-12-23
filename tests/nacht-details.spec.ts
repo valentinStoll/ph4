@@ -89,8 +89,11 @@ aesthetikTest.describe('details test page', () => {
     await card(page, '01').locator('[data-detail-start]').fill(today);
     await expect(field.locator('dd')).toHaveText('tag 1');
 
+    // "heute" shows the plate as the site has it: since 2026-12-23 the field
+    // reads "gefüttert" (Valentin: the starter is years old, today's date
+    // only fits the feeding).
     await chip(card(page, '01'), 'data-detail-state', 'heute').click();
-    await expect(field.locator('dt')).toHaveText('angesetzt');
+    await expect(field.locator('dt')).toHaveText('gefüttert');
     await expect(field.locator('[data-type-plate-date]')).toHaveText(/^\d\d\.\d\d\.\d{4}$/);
   });
 

@@ -10,7 +10,9 @@ const RECIPE = `${HOME}rezepte/br-01-weizenbrot/`;
 // Open notebook (Valentin 2026-12-23: "FAQ: Bau Entwurf B ein"; the question
 // list of the starter page is gone too): no page has a question that folds
 // any more, so the checks about a fold went; the focus corners are read on
-// the "Noch Fragen?" box of a recipe page.
+// a plain text link of a recipe page. Not on the "Noch Fragen?" box: it is a
+// `.viewfinder` button, whose corners stay mounted and move by transition
+// (focus.css), so it never runs the viewfinder-in animation.
 const isPhone = (name: string) => name.startsWith('mobile');
 const isReduced = (name: string) => name.endsWith('-reduced');
 
@@ -49,7 +51,9 @@ for (const { name, query } of CASES) {
       async ({ page }, testInfo) => {
         aesthetikTest.skip(isReduced(testInfo.project.name), 'corners stand with reduced motion');
         await page.goto(`${RECIPE}?${query}aesthetik-panel=aus`);
-        const summary = page.locator('.lessons-link.viewfinder:visible').first();
+        const summary = page
+          .locator('main a[href]:not(.viewfinder):not(.focus-outline):visible')
+          .first();
         await summary.focus();
         await page.keyboard.press('Shift+Tab');
         await page.keyboard.press('Tab');
