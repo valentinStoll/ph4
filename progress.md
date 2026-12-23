@@ -2544,3 +2544,15 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - 616a30d tool wall (1–3, 6–9: new last sentence "Du kannst sie aber genauso in einer Backform oder auf dem Blech backen.", FAQ equipment link out, "8 teile, ein maßstab" out, scale field out), 75e633f bake-mode mark off, 7c602fc starter TODO comment out, 44da14b impressum marks, fb05db7 source notes (TODO(valentin) removed, DRAFT_ constants renamed, faq/flours draft: false), 6e76ce0 export-texts + TEXTE.md (587 final / 1072 draft) + tests/fehlersuche-m.spec.ts (dist has no "entwurf", draft-tag or TODO), b45a697 stepDrawings. BR-08 preview mark stays (never live).
 - Left in source only: [slug].astro TODO comments 28/29 (export-texts regex reads "draft text alternative of the crumb film"), 11-fingerprobe DRAFT_PRESS/DRAFT_STATES, 404 (43), sheetTips/pdf (42) → I6. PDF text not extracted (no pdftotext/pypdf in M's copy). Red seen (T5's toast plan): step-graphics:188, step-drawings:296, einbau-e4:39, step-carousel:567 laptop. Copies fehlersuche-m, fehlersuche-m2.
 
+
+### Before the integration + night additions (Valentin, 2026-12-23 ~06:00, verbatim)
+> Vor der Zusammenführung:
+> - Hände angleichen: Den Finger in Bild 2 bis 4 der Fingerprobe angleichen. Das gilt aber auch für die anderen Grafiken. Dort haben wir auch Hände, und die sehen anders aus. Schau, was am besten an was angeglichen wird, damit alle Hände auf der Seite zusammenpassen.
+> - 404-Zeichnung: Passt an sich schon. Die Mehlringe sind aber nur unterhalb des Schnitts. Wenn es nicht viel Aufwand ist, versuch noch einmal, dass der Laib so aussieht wie auf der Startseite, nur eben nicht aufgegangen.
+> - Toast-PDF: Beide Handnotizen zur Butter bleiben.
+> - Zeitplan: Die neuen Beschriftungen passen.
+>
+> Ergänzungen zum Nachtprogramm (Start weiter erst nach meinem Go):
+> - Konsistenz prüfen: Passen die einzelnen Elemente auf der ganzen Seite zusammen, zum Beispiel Zeichnungen, Hände, Linien, Beschriftungen, Abstände, Schilder und Knöpfe? Genau so etwas wie die unterschiedlichen Hände soll dabei auffallen. Setz deine Verbesserungen gleich um, aber nur als Vorschlag mit Vorher-Nachher-Bild. Auf die Seite kommt jeder erst, wenn ich ihn freigegeben habe.
+> - Testbesucher, ganz am Ende: Ein Agent, der die Seite noch nicht kennt, geht sie am Laptop und am Handy durch und versucht, ein Brot nur nach der Seite zu backen. Er schreibt auf, was unklar ist oder fehlt, und ändert nichts. Danach nichts Neues mehr anfangen.
+- Before I6: HA (Fable) unifies all hands; G (resumed) 404 flour rings like the home loaf. Night programme additions noted (consistency proposals as before/after only; test visitor read-only at the very end).
