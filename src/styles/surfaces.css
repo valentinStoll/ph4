@@ -22,11 +22,6 @@
   --rule-soft-sheet: var(--ink);
 }
 
-/* The questions are rows: 1px, on every width. */
-html:root .faq-item {
-  border-top-width: var(--rule-thin);
-}
-
 html:root :is(.menu-card, .bread__variants, .bread__variant, .recipe-row__img) {
   border-color: var(--ink);
 }

@@ -2,7 +2,7 @@
 
 Alle Texte, die auf pH4 zu sehen sind oder vorgelesen werden, nach Seiten sortiert. Zum Durchlesen und Umschreiben; geändert wird weiterhin in den Quelldateien. Die Datei steht jeweils im letzten Teil der Spalte „Ort/Feld“ (nach dem letzten „·“), bei Inhaltsdateien mit dem Feld dahinter (nach „›“).
 
-Stand: 2026-12-23. Gesamt: **1679 Texte**, davon **595 fertig**, **1077 Entwurf**, **7 TODO(valentin)**.
+Stand: 2026-12-23. Gesamt: **1678 Texte**, davon **594 fertig**, **1077 Entwurf**, **7 TODO(valentin)**.
 
 ## So ist die Liste zu lesen
 
@@ -22,7 +22,7 @@ Weitere Hinweise:
 
 Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hier einmal und werden bei den einzelnen Seiten nicht wiederholt.
 
-106 Texte: 91 fertig, 14 Entwurf, 1 TODO(valentin).
+105 Texte: 90 fertig, 14 Entwurf, 1 TODO(valentin).
 
 | Ort/Feld | Aktueller Text | Status |
 | --- | --- | --- |
@@ -62,7 +62,6 @@ Texte, die auf jeder Seite oder auf jeder Rezeptseite gleich sind. Sie stehen hi
 | Fragen · Markierung · Tag.astro (Inhalt aus den Fragen) | fail | fertig |
 | Fragen · Markierung · Tag.astro (Inhalt aus den Fragen) | faustregel | fertig |
 | Fragen · Markierung · Tag.astro (Inhalt aus den Fragen) | tipp | fertig |
-| Fragen · Aufklapp-Zeichen · FaqItem.astro | + | fertig |
 | Rezeptseite · Hero · Marke bei unveröffentlichten Rezepten · DraftTag.astro | entwurf | fertig |
 | Rezeptseite · Umschalter · Beschriftung Mehl (nur bei mehr als einer Mehl-Variante) · RecipeToggles.astro | mehl | fertig |
 | Rezeptseite · Arbeitsplan-Kopfzeile · Umschalter, Beschriftung Plan (nur bei mehr als einem Plan) · PlanToggle.astro | plan | fertig |

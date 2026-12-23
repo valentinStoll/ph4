@@ -13,12 +13,6 @@
     margin-block: -4px;
   }
 
-  /* Home: the links under the answers ("ST-00 Starter →"), 20px. */
-  html:root .faq-item__page {
-    padding-block: 12px;
-    margin-block: -12px;
-  }
-
   /* Flour page: the recipe names above the groups (14px) and the bread
      names of the overview (21px). */
   html:root .menu-card__title a {

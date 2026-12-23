@@ -179,7 +179,6 @@ row('Fragen · Markierung · Tag.astro (Inhalt aus den Fragen)', 'grundlagen', F
 row('Fragen · Markierung · Tag.astro (Inhalt aus den Fragen)', 'fail', F);
 row('Fragen · Markierung · Tag.astro (Inhalt aus den Fragen)', 'faustregel', F);
 row('Fragen · Markierung · Tag.astro (Inhalt aus den Fragen)', 'tipp', F);
-row('Fragen · Aufklapp-Zeichen · FaqItem.astro', '+', F);
 row('Rezeptseite · Hero · Marke bei unveröffentlichten Rezepten · DraftTag.astro', 'entwurf', F);
 row(
   'Rezeptseite · Umschalter · Beschriftung Mehl (nur bei mehr als einer Mehl-Variante) · RecipeToggles.astro',
