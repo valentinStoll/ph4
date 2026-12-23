@@ -2507,3 +2507,26 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - 5975318 404: soll/ist drawing gone; the home loaf flat (not risen, closed cut, no ear) as a new render public/assets/loaf-flat.webp (785 × 530, 86 kB) via `node scripts/loaf-oven-spring.mjs --flat`; home loaf files byte-identical; no new words. Shots .shots/fehlersuche/g/404-*. e5-seitenweit and legal-pages specs adapted.
 - Open: export-texts.mjs lines ~1386 still list "soll"/"ist" (file has others' changes) → I6; SPEC §9; manifest and baselines (404, finger test steps). Copies g, g2–g5.
 
+
+### Night programme (Valentin, 2026-12-23 ~05:30, verbatim)
+> Nachtprogramm. Ziel: Morgen früh müssen wir nur noch live schalten. Arbeite der Reihe nach:
+>
+> 1. Alle laufenden Aufgaben fertig machen, zusammenführen, volle Testsuite.
+> 2. Der geplante Durchgang für Handy und kleinere Fenster, mit dem zweiten Agenten als Prüfer.
+> 3. Alle Seiten auch in Safari (WebKit) und Firefox prüfen und Fehler beheben.
+> 4. Rezepte nachrechnen: Mengen in allen Größen, Hydration, Zeiten. Seite, Zeitplan und PDF müssen übereinstimmen. Rechen- und Übertragungsfehler beheben. Wenn unklar ist, welcher Wert stimmt, mir aufschreiben.
+> 5. Rechtschreibung auf allen Seiten und PDFs. Eindeutige Tippfehler direkt beheben. Formulierungen nicht ändern, nur auflisten.
+> 6. Ladezeit, Bildgrößen, Kontraste und Tastaturbedienung prüfen und verbessern, ohne dass sich das Aussehen ändert.
+> 7. Seitentitel, Beschreibungen und Vorschaubilder für geteilte Links prüfen. Zeig mir, wie die Vorschau aussieht.
+> 8. README für das Portfolio auf Englisch neu schreiben, dazu einen Vorschlag für die Repo-Beschreibung auf GitHub. Beides gebe ich morgen frei.
+> 9. Die Git-Geschichte mit Backup umschreiben und danach noch einmal auf private Daten prüfen.
+> 10. Generalprobe: aus einer frischen Kopie so bauen wie der GitHub-Workflow, mit PH4_SITE=https://ph4-sauerteig.de und PH4_BASE=/. Alle Links, PDFs und die 404 prüfen. Es darf kein "entwurf", kein TODO, keine Testseite und keine Ästhetik-Auswahl drin sein.
+>
+> Regeln:
+> - Nichts pushen und nichts veröffentlichen.
+> - Nichts Neues gestalten und keine Texte von mir ändern, außer bei den Punkten oben.
+> - Nach jedem Punkt committen, damit nichts verloren geht, falls etwas abbricht.
+> - Wenn du eine Entscheidung brauchst, schreib sie auf und mach mit dem nächsten Punkt weiter.
+>
+> Morgen früh will ich einen kurzen Bericht: Was ist erledigt, was muss ich entscheiden, was soll ich mir ansehen. Dazu die genauen Schritte zum Live-Schalten.
+- Plan: read-only preparation in parallel where it touches no shared files (8 README draft in a new file, 4 recipe maths audit as a report, 7 meta audit, 5 spelling audit); fixes go in order after the integration. Decisions for Valentin collect in docs/morgenbericht-2026-12-23.md.
