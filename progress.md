@@ -2797,3 +2797,7 @@ Assumptions
 
 ### Hands v2 and FAQ draft B accepted (Valentin, 2026-12-23)
 - "Die Hände passen, und die FAQ passt auch." (9eacfa70; 540b6183, a8f176dd). Next: finish the overlap sweep, then the dress rehearsal with the full suite.
+
+### Overlap sweep (ue) done (a138fd14, 3924832c)
+- Assumption (reported to Valentin): with the Saatenbrot parts-list fix (emboss padding 12px on lists under 340px), the word "Kruste" prints slightly over the light blind emboss at 1024px, as the existing rule already allows for long names.
+- Dress rehearsal 2 started on 3924832c (report: docs/nacht/gp2-generalprobe.md).
