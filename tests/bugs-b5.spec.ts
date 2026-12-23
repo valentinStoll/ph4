@@ -217,6 +217,8 @@ test('B-052: Schriftfeld values stay inside their cells', async ({ page }) => {
 test('B-048: ranges stay together with their unit', async ({ page }) => {
   expect(glueUnits('+30–40 %')).toBe('+30–⁠40 %');
   expect(glueUnits('250 °C')).toBe('250 °C');
+  // Valentin, 2026-12-23: "2 Streifen" stays together.
+  expect(glueUnits('In 2 Streifen teilen')).toBe('In 2\u00a0Streifen teilen');
   await open(page, BR02);
   const text = await page
     .locator('.work-plan')
