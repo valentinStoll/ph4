@@ -1,0 +1,26 @@
+From a5ebd2083c03c52f9d7317f32434a7d07df48aa6 Mon Sep 17 00:00:00 2001
+From: K <k@local>
+Date: Wed, 23 Dec 2026 09:56:14 +0100
+Subject: [PATCH] k5: the bread code of the flour finder tracks like the other
+ mono codes
+
+---
+ src/components/flour-finder/BreadList.astro | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/components/flour-finder/BreadList.astro b/src/components/flour-finder/BreadList.astro
+index e0cec99..82f6cce 100644
+--- a/src/components/flour-finder/BreadList.astro
++++ b/src/components/flour-finder/BreadList.astro
+@@ -331,7 +331,7 @@ const breads = await Promise.all(
+     font-family: var(--font-mono);
+     font-size: 11px;
+     line-height: 1.5;
+-    letter-spacing: 0.08em;
++    letter-spacing: var(--track-mono);
+     transition: color var(--dur-fast) var(--ease);
+   }
+ 
+-- 
+2.50.1 (Apple Git-155)
+

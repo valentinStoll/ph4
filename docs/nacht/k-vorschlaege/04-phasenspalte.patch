@@ -1,0 +1,29 @@
+From 26df01e09ffb116db7f79915b5935d7aad268d00 Mon Sep 17 00:00:00 2001
+From: K <k@local>
+Date: Wed, 23 Dec 2026 09:56:14 +0100
+Subject: [PATCH] k4: one phase column width for every plan (no 13px jump on a
+ plan switch)
+
+---
+ src/components/WorkPlan.astro | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/components/WorkPlan.astro b/src/components/WorkPlan.astro
+index 76719ac..2eef99b 100644
+--- a/src/components/WorkPlan.astro
++++ b/src/components/WorkPlan.astro
+@@ -352,8 +352,10 @@ function toPhaseRuns(steps: RecipeStep[]): PhaseRun[] {
+     border-top: var(--rule) solid var(--ink);
+   }
+ 
++  /* Wide enough for the longest phase name ("Nachmittags", 177px at 34px),
++   * so every plan and every recipe keeps the same columns. */
+   .work-plan__phase {
+-    width: 180px;
++    width: 196px;
+     padding: 14px 16px 14px 0;
+     font-family: var(--font-display);
+     font-weight: 900;
+-- 
+2.50.1 (Apple Git-155)
+

@@ -1,0 +1,33 @@
+From 259c7938dab7e3fd31e7a16dd065440cc61f7db9 Mon Sep 17 00:00:00 2001
+From: K <k@local>
+Date: Wed, 23 Dec 2026 09:56:02 +0100
+Subject: [PATCH] k1: pdf sheet code tracking +0.04em like the stencil codes
+
+---
+ src/components/pdf/DrawingSheet.astro | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/src/components/pdf/DrawingSheet.astro b/src/components/pdf/DrawingSheet.astro
+index d8a5496..b8c7950 100644
+--- a/src/components/pdf/DrawingSheet.astro
++++ b/src/components/pdf/DrawingSheet.astro
+@@ -289,13 +289,14 @@ const ironCuts = `--sheet-iron-title: ${iron('title')}; --sheet-iron-head: ${iro
+     letter-spacing: var(--track-mono);
+   }
+ 
+-  /* Stencilled, as the code in the head of the recipe page. */
++  /* Stencilled, as the code in the head of the recipe page (+0.04em, like
++   * every stencil code: PageHero, RecipeList, TypePlate). */
+   .za__code {
+     font-family: var(--font-stencil);
+     font-weight: 900;
+     font-size: 15px;
+     line-height: 1;
+-    letter-spacing: var(--track-name);
++    letter-spacing: 0.04em;
+     text-transform: uppercase;
+   }
+ 
+-- 
+2.50.1 (Apple Git-155)
+

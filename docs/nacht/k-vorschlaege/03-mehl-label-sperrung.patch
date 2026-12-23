@@ -1,0 +1,25 @@
+From 10a0dde8a90770e89961e9e83ad6c6722cfcb63f Mon Sep 17 00:00:00 2001
+From: K <k@local>
+Date: Wed, 23 Dec 2026 09:56:13 +0100
+Subject: [PATCH] k3: the flour toggle label 'mehl' tracks like the plan toggle
+ label
+
+---
+ src/styles/type.css | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/styles/type.css b/src/styles/type.css
+index 8c5c032..ad5108a 100644
+--- a/src/styles/type.css
++++ b/src/styles/type.css
+@@ -80,6 +80,7 @@ html:root
+     .parts-list__yield,
+     .parts-list__columns th,
+     .plan-toggle__label,
++    .recipe-toggles__label,
+     .schedule__chip,
+     .schedule__clock-label,
+     .schedule__day-label,
+-- 
+2.50.1 (Apple Git-155)
+

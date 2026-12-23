@@ -1,0 +1,33 @@
+From 177c72b32e283cbfcbc3a37efec97a02027a61f8 Mon Sep 17 00:00:00 2001
+From: K <k@local>
+Date: Wed, 23 Dec 2026 09:56:07 +0100
+Subject: [PATCH] =?UTF-8?q?k2:=20-0.01em=20on=20the=20flour=20chapter=20ti?=
+ =?UTF-8?q?tles,=20=C3=9Cber=20pH4=20and=20the=20404=20title=20like=20ever?=
+ =?UTF-8?q?y=20large=20heading?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ src/styles/type.css | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/src/styles/type.css b/src/styles/type.css
+index 290fc5a..8c5c032 100644
+--- a/src/styles/type.css
++++ b/src/styles/type.css
+@@ -52,7 +52,10 @@
+       .recipe-row__name,
+       .home-starter__heading,
+       .home-fold__heading,
+-      .home-lessons__heading
++      .home-lessons__heading,
++      .home-about__heading,
++      .flour-chapter__title,
++      .not-found__title
+     ) {
+     letter-spacing: var(--track-name);
+   }
+-- 
+2.50.1 (Apple Git-155)
+

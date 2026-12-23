@@ -1,0 +1,62 @@
+From 215073a8d18b72d1b680e7bf61ba3b1b5db10b67 Mon Sep 17 00:00:00 2001
+From: K <k@local>
+Date: Wed, 23 Dec 2026 09:56:42 +0100
+Subject: [PATCH] k7: the kinds of the starter questions carry the squares of
+ the home notebook
+
+---
+ src/components/FaqItem.astro | 35 ++++++++++++++++++++++++++++-------
+ 1 file changed, 28 insertions(+), 7 deletions(-)
+
+diff --git a/src/components/FaqItem.astro b/src/components/FaqItem.astro
+index 0c1d87a..2facf0e 100644
+--- a/src/components/FaqItem.astro
++++ b/src/components/FaqItem.astro
+@@ -279,16 +279,37 @@ if (unknownSection) {
+     text-transform: lowercase;
+   }
+ 
+-  /* "fail": a 3px accent bar before the word (a line: 3:1 holds on
+-    * the wall), the word in ink (7.4:1). The other kinds keep the same inset,
+-    * so all words start on one line. */
++  /* The kind carries the square of the home notebook (HomeLessons.css,
++   * .lessons-mark; SPEC §4 item 6) before its word, as in the key there:
++   * grundlagen open with the lower half ink, fail blue, faustregel ink,
++   * tipp open. The word stays in ink (7.4:1). */
+   .faq-item__kind {
+-    padding-left: 9px;
+-    border-left: 3px solid transparent;
++    display: inline-flex;
++    align-items: center;
++    gap: 6px;
++  }
++
++  .faq-item__kind::before {
++    content: '';
++    flex: none;
++    width: 9px;
++    height: 9px;
++    box-sizing: border-box;
++    border: var(--rule-thin) solid var(--ink);
++    background: var(--paper);
++  }
++
++  .faq-item[data-faq-kind='grundlagen'] .faq-item__kind::before {
++    background: linear-gradient(var(--ink), var(--ink)) bottom / 100% 4px no-repeat var(--paper);
++  }
++
++  .faq-item__kind--failed::before {
++    border-color: var(--accent);
++    background: var(--accent);
+   }
+ 
+-  .faq-item__kind--failed {
+-    border-left-color: var(--accent);
++  .faq-item[data-faq-kind='faustregel'] .faq-item__kind::before {
++    background: var(--ink);
+   }
+ 
+   .faq-item__code {
+-- 
+2.50.1 (Apple Git-155)
+

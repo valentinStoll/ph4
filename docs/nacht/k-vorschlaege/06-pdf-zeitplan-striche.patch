@@ -1,0 +1,40 @@
+From 6c76870d14aebf10664692c2d9f9cbc9a646f502 Mon Sep 17 00:00:00 2001
+From: K <k@local>
+Date: Wed, 23 Dec 2026 09:56:30 +0100
+Subject: [PATCH] k6: pdf schedule strokes 2px like the bar of the recipe page
+
+---
+ src/components/pdf/SheetSchedule.astro | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/src/components/pdf/SheetSchedule.astro b/src/components/pdf/SheetSchedule.astro
+index 16fe2ee..f493e6d 100644
+--- a/src/components/pdf/SheetSchedule.astro
++++ b/src/components/pdf/SheetSchedule.astro
+@@ -241,18 +241,21 @@ const legendStep = Math.min(104, width / (view.legend.length + 1));
+     stroke: #fff;
+   }
+ 
++  /* 2px frame and 2px lines between states, as the bar of the recipe page
++   * (ScheduleBar.css, SPEC §6) and the heavy rules of the sheet. */
+   .sheet-schedule__segment {
+     fill: #fff;
+     stroke: var(--ink);
+-    stroke-width: 1.5;
++    stroke-width: 2;
+   }
+ 
+   .sheet-schedule__segment--night {
+     fill: var(--ink);
+   }
+ 
++  /* The legend swatches carry the frame of the bar, as on the recipe page. */
+   .sheet-schedule__segment--swatch {
+-    stroke-width: 1;
++    stroke-width: 2;
+   }
+ 
+   /* Lettering of the drawing, no plaque, as on the bar of the recipe page
+-- 
+2.50.1 (Apple Git-155)
+
