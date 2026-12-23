@@ -2720,3 +2720,4 @@ Assumptions
 - The hand note has no arrow (a remark on the whole sheet, like the schedule notes); an arrow would point at the measure "ø 22 cm".
 - Phones keep Valentin's earlier fallback: seven parts one size, the pot longer (one size for all eight would add about 175px of blank paper to the other seven).
 - 768–809px: the sheet drawing at 5px per cm (as on phones); beside the large drawing the title block would be 190px wide and its names would overflow.
+- Confirmed by Valentin (2026-12-23, ~13:55): "Equipment: Passt so, wie es jetzt ist, auch der Bräter und die Höhe am Handy."
