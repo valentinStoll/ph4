@@ -21,7 +21,6 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Files |
 |---|---|---|
-| RD (Opus) | point 8 README draft | docs/readme-entwurf.md |
 | SP (Opus) | point 5 spelling audit, read-only | docs/nacht/sp-rechtschreibung.md |
 | RM (Opus) | point 4 recipe maths audit, read-only | docs/nacht/rm-rezeptrechnung.md |
 
@@ -33,6 +32,7 @@ Aesthetics round (branch design/aesthetik). Build copies are $TMPDIR/ae-<nr>.
 
 | Agent | Task | Commits |
 |---|---|---|
+| RD (Opus) | point 8 README draft | 55aa91a |
 | I6 (Opus) | night round integration, full suite green | 2183386 … 1604cea |
 | OG (Opus) | point 7 link preview audit | c3780b1 |
 | FQ (Fable) | live FAQ lab notebook (draft C, sheet 3) | f0878f1 |

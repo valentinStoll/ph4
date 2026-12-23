@@ -2632,3 +2632,8 @@ Am Ende will ich wieder einen Bericht: was eingebaut ist, wo ich es ansehe und w
 - Full suite 8369 tests, 18.4 min: 6594 passed, 1773 skipped, 2 failed only under load (tag-swing:143 mobile, einbau-e4:80 mobile-reduced; both 15/15 alone). Flaky with evidence: faq-accordion:131 phone (also at HEAD, FQ code), schedule:391 laptop. Counted as green for the point-2 gate.
 - localhost: `cd ~/Projects/ph4 && npm run build && npx astro preview --port 4321` (not verifiable here: sandbox blocks local port binding).
 
+### RD README draft done (Opus, point 8)
+- 55aa91a docs/readme-entwurf.md: German note, English README draft, repo description (266 chars) + 14 topics. README.md unchanged.
+- Finding: there are no React islands (no @astrojs/react, no client: directives); interactivity is Astro <script> modules. CLAUDE.md / PLAN 0.1 are out of date on that point (for Valentin; I do not edit CLAUDE.md).
+- Placeholders for Valentin: why pH4 exists (own words), optional line about himself; four screenshots to take; GitHub About fields set by him; Lighthouse claim left out (no evidence in repo).
+
